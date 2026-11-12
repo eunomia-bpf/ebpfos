@@ -1,0 +1,162 @@
+"""LTP syscall cases on Native and on the compiled image, compared case by case.
+
+LTP is not installed in this container, so the cases are built from an LTP
+checkout (``--ltp DIR``) as static binaries in /var/tmp and run in both guests.
+A case's verdict is its exit code and its own PASS/FAIL/CONF/TBROK/TFAIL lines
+with the counters and ids removed, so two kernels that both fail a case for the
+same reason compare equal.
+
+Nothing is written under kernel/. The build tree is /var/tmp (regenerable).
+
+usage (queue): python3 experiments/correctness/ltp/run.py --tree T --out DIR --ltp DIR [--timeout 60]
+"""
+import argparse
+import csv
+import re
+import subprocess
+import sys
+import tarfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
+from tools.kvm_guest import guest  # noqa: E402
+
+SCRATCH = Path('/var/tmp/core-ltp')
+
+# Ordinary syscall paths that need no device, no filesystem image and one user.
+CASES = ('access chdir chmod chown chroot close creat dup dup3 fcntl fstat fstatfs ftruncate '
+         'getcwd getdents getpid getppid getuid getgid link lseek mkdir mknod open pipe '
+         'read readlink readv rename rmdir sendfile setgid setuid sigaction stat statfs '
+         'symlink truncate umask uname unlink utime utimes write writev').split()
+
+VERDICT = re.compile(r'^\s*(PASS|FAIL|CONF|TBROK|TFAIL|TWARN|TPASS)\b\s*:?\s*(.*)$')
+
+
+def libltp(ltp):
+    """libltp.a, built with gcc from the checkout's own library sources.
+
+    LTP's Makefile needs a configured in-tree build and a generator step this
+    container lacks; compiling lib/*.c directly with the same -DLTPLIB the
+    Makefile passes produces the same static library, and every case then links
+    against it with one gcc command.
+    """
+    target = SCRATCH / 'libltp.a'
+    objects = []
+    for source in sorted((ltp / 'lib').glob('*.c')):
+        obj = SCRATCH / 'obj' / (source.stem + '.o')
+        obj.parent.mkdir(parents=True, exist_ok=True)
+        result = subprocess.run(['gcc', '-c', '-DLTPLIB', '-static', '-O1',
+                                 '-I' + str(ltp / 'lib'), '-I' + str(ltp / 'include'),
+                                 '-I' + str(ltp / 'include' / 'old'), str(source), '-o', str(obj)],
+                                capture_output=True, text=True)
+        if result.returncode == 0:
+            objects.append(str(obj))
+    if not objects:
+        raise SystemExit('libltp built no objects from ' + str(ltp / 'lib'))
+    subprocess.run(['ar', 'rcs', str(target), *objects], check=True)
+    return target
+
+
+def build(ltp, library):
+    """Static binaries of CASES, one gcc command each against the library."""
+    binaries = []
+    for group in CASES:
+        source = ltp / 'testcases' / 'kernel' / 'syscalls' / group
+        if not source.is_dir():
+            continue
+        # A directory holds one or more cases; each top-level .c is one case.
+        for entry in sorted(source.glob('*.c')):
+            target = SCRATCH / group / entry.stem
+            target.parent.mkdir(parents=True, exist_ok=True)
+            result = subprocess.run(['gcc', '-DLTPLIB', '-static', '-O1',
+                                     '-I' + str(ltp / 'include'), '-I' + str(ltp / 'include' / 'old'),
+                                     str(entry), str(library), '-o', str(target)],
+                                    capture_output=True, text=True)
+            if result.returncode == 0:
+                binaries.append(target)
+    return binaries
+
+
+def launch(names, timeout):
+    lines = ['exec 2>/output/controller.stderr', '/bin/busybox ln -s busybox /bin/sh',
+             '/bin/busybox mkdir -p /tmp /dev/shm', '/bin/busybox mount -t tmpfs none /tmp',
+             '/bin/busybox mount -t tmpfs none /dev/shm', 'cd /tmp']
+    for name in names:
+        lines.append('/bin/busybox timeout %d /ltp/%s > /output/%s.out 2>&1; echo $? > /output/%s.rc'
+                     % (timeout, name, name, name))
+    lines.append('/bin/busybox dmesg > /output/dmesg')
+    return '\n'.join(lines) + '\n'
+
+
+def verdicts(text):
+    """The case's own verdict lines, with counters and ids removed."""
+    result = []
+    for line in text.splitlines():
+        match = VERDICT.match(line)
+        if match:
+            tail = re.sub(r'\b\d+\b', 'N', match[2]).strip()
+            result.append(match[1] + ' ' + tail[:200])
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument('--tree', type=Path, required=True)
+    parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--ltp', type=Path, help='an LTP checkout with testcases/kernel/syscalls')
+    parser.add_argument('--timeout', type=int, default=60)
+    args = parser.parse_args()
+    tree, out = args.tree.resolve(), args.out.resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    if not args.ltp or not (args.ltp / 'testcases' / 'kernel' / 'syscalls').is_dir():
+        raise SystemExit('LTP source not available: pass --ltp DIR (a checkout with testcases/kernel/syscalls)')
+    binaries = build(args.ltp, libltp(args.ltp))
+    if not binaries:
+        raise SystemExit('LTP build produced no binaries under ' + str(SCRATCH))
+    names = [path.name for path in binaries]
+    files = {'ltp/' + name: path for name, path in zip(names, binaries)}
+    script = launch(names, args.timeout)
+    subprocess.run(['bash', '-n'], input=script, text=True, check=True)
+    collected = {}
+    for arm in ('native', 'aot'):
+        work = out / ('work-' + arm)
+        work.mkdir(exist_ok=True)
+        guest(work, out / arm, tree / 'inputs' / (arm + '.bzImage'), files, script, 'run',
+              memory_mib=2048, timeout_seconds=max(1800, len(names) * args.timeout),
+              retire_staging=True)
+        archive = tarfile.open(out / arm / 'run-output.tar.gz')
+        arm_results = {}
+        for name in names:
+            def member(suffix):
+                try:
+                    return archive.extractfile('./%s.%s' % (name, suffix)).read().decode(errors='replace')
+                except KeyError:
+                    return ''
+            arm_results[name] = (member('rc').strip(), verdicts(member('out')))
+        collected[arm] = arm_results
+    rows, differences = [], []
+    for name in names:
+        native, aot = collected['native'][name], collected['aot'][name]
+        row = dict(case=name, native_rc=native[0], aot_rc=aot[0],
+                   native_lines=len(native[1]), aot_lines=len(aot[1]), same=native == aot)
+        rows.append(row)
+        if native != aot:
+            differences.append(dict(row,
+                                    only_native=' | '.join(sorted(set(native[1]) - set(aot[1])))[:400],
+                                    only_aot=' | '.join(sorted(set(aot[1]) - set(native[1])))[:400]))
+    with (out / 'results.csv').open('w', newline='') as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+    with (out / 'differences.csv').open('w', newline='') as stream:
+        writer = csv.DictWriter(stream, fieldnames=['case', 'native_rc', 'aot_rc', 'native_lines',
+                                                    'aot_lines', 'same', 'only_native', 'only_aot'])
+        writer.writeheader()
+        writer.writerows(differences)
+    print('cases %d identical %d differing %d' % (len(rows), sum(r['same'] for r in rows), len(differences)))
+    return 0 if not differences else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
