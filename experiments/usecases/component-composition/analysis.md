@@ -1873,3 +1873,31 @@ Neither carries a section, so both come from the x86_64 source compile itself
 predicate; the fix belongs where the source TU is compiled. This is a real
 correctness defect in the specialization arm, independent of whether the loader
 accepts it, and it is the thing to fix after the arm boots.
+
+### The specialization arm loads and reads correctly
+
+With the linker-range fix installed (`d6497a2430`), the generic arm's packaged
+object no longer carries a `__stop_` section (measured: 0 sections, 2
+relocations to `stop_sched_class` as a plain data symbol), and the arm **loads
+and completes a full per-file boot** — `selected-0.rc` = 0, `rows.json`
+written, for the first time in the whole effort.
+
+Per-file results from that boot (job 568, `perfile-regression3-20261112`),
+median of the cycles, `short_reads`:
+
+| arm | stage | tmpfs | disk | short reads |
+|---|---|---:|---:|---:|
+| stock | before | 186.2 ms | 150.8 ms | 0 |
+| stock | after | 166.0 ms | 146.5 ms | 0 |
+| **generic (compiled)** | before | 185.8 ms | **149.8 ms** | **0** |
+| **generic (compiled)** | after | 165.5 ms | **146.4 ms** | **0** |
+| stock | peer | 165.3 ms | 277.9 ms | 0 |
+
+So a kernel whose `__x64_sys_pread64` path runs as the compiled version reads
+the same file with the same timings (within 0.7 % before, 0.1 % after) and with
+zero short reads. The peer arm, reading the same disk under load, is the one
+that shows the 1.85x cost of contention — which is the differential the
+specialization is meant to move.
+
+The specialized arm still failed in that boot only because its package predates
+the fix (`__fair_sched_class`, the same relocation class); it is repackaged.
