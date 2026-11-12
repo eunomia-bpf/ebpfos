@@ -954,8 +954,11 @@ tool(libcomponent.so OPT 2 PLUGIN NO_LLVM
           runtime/link/cgroup_rule.c runtime/link/entry_bpf.c)
 set_target_properties(libcomponent.so PROPERTIES C_STANDARD 11 C_EXTENSIONS ON)
 
-foreach(name export image_export test_image_export_workers)
+foreach(name export image_export test-image-export-workers)
   set(inputs "runtime/aot/${name}.c")
+  if(name STREQUAL "test-image-export-workers")
+    set(inputs runtime/aot/test_image_export_workers.c)
+  endif()
   if(NOT name STREQUAL "export")
     list(APPEND inputs runtime/link/entry_bpf.c)
   endif()

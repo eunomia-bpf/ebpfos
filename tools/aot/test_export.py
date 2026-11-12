@@ -313,7 +313,7 @@ def test_export_cli_forwards_inputs_to_shared_guest_transport(tmp_path, monkeypa
     import sys
     from tools.toolchain import path
     from tools.aot import export
-    workers = path('test_image_export_workers')
+    workers = path('test-image-export-workers')
     for losses, census in [(1, False), (2, False), (1, True), (2, True)]:
         capture = tmp_path/f'worker-loss-{losses}-{int(census)}'
         capture.mkdir()

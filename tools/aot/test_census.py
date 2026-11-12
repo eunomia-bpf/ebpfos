@@ -272,12 +272,16 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
                        resume=False, verifier_inputs=[verifier])
         for loads in (True, False):
             collected.clear()
-            census_export.run(SimpleNamespace(**options))
+            with pytest.raises(RuntimeError, match='receipt.json'):
+                census_export.run(SimpleNamespace(**options))
             assert (collected and not any(collected)) if loads else not collected
+            receipt = json.loads((options['output']/'receipt.json').read_text())
+            assert receipt['status'] == 'failed' and receipt['failures'][0]['rc'] == 1
         later = time.time()+60
         os.utime(verifier, (later, later))
         collected.clear()
-        census_export.run(SimpleNamespace(**options))
+        with pytest.raises(RuntimeError, match='receipt.json'):
+            census_export.run(SimpleNamespace(**options))
         assert collected and not any(collected)
         # A tree plan names objects by unit, and a batch holds a range of
         # unit numbers, so a unit added or removed leaves other batches alone.

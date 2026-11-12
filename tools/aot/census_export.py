@@ -203,10 +203,15 @@ def _run(args):
             partial = rc and all((folder/'objects'/name).is_file()
                                  for name in ('manifest.json', 'failures.json'))
             if partial:
+                recorded_failures = json.loads((folder/'objects/failures.json').read_text())
                 failures.extend(dict(batch=label, rc=rc, function=item['function'],
                                      program=item['program'], load_error=item['load_error'],
                                      reason=item['reason'], log=str(args.run/log_name))
-                                for item in json.loads((folder/'objects/failures.json').read_text()))
+                                for item in recorded_failures)
+                # Export can fail after a successful load (for example in
+                # the JIT object writer), leaving no failed-load rows.
+                failures.extend([] if recorded_failures else [
+                    dict(batch=label, rc=rc, log=str(args.run/log_name))])
             if rc and not partial:
                 active = set()
                 serial = args.run/label/'run-serial.log.gz'
