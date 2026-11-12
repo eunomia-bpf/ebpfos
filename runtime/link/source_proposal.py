@@ -87,9 +87,15 @@ def prepare(tree, recipe, functions, out, *, source=None, overlay=None, targets=
     for recipe_file in (tree/'units').glob('*.recipe.json'):
         point(compiled/recipe_file.name, recipe_file)
     write_if_changed(makefile, chr(10).join(rules)+shared)
+    # Size the parallel lower stage from current memory, and pass it explicitly
+    # so an inherited MAKEFLAGS (-j from a parent make) cannot raise it: each
+    # census-unit process holds about 4.5 GiB, and a job list from a 61 GiB
+    # container took it out twice on 2026-11-12 (restart 7).
+    from tools.common import memory_jobs
+    jobs = max(1, memory_jobs(None))
     command = ['make', '-f', str(makefile), 'T='+str(tree), 'C='+str(compiler),
         'NATIVE='+str(inputs/'native.vmlinux'), 'PYTHON='+sys.executable,
-        'FEATURES='+str(inputs/'feature-bits.tsv')]
+        'FEATURES='+str(inputs/'feature-bits.tsv'), '-j'+str(jobs)]
     def make(targets, name):
         with (out/(name+'.log')).open('w') as log:
             subprocess.run([*command, *map(str, targets)], cwd=build,
