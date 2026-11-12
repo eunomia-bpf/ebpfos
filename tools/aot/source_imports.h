@@ -13,6 +13,7 @@
 #include "llvm/TargetParser/Triple.h"
 #include "llvm/Transforms/IPO/ExtractGV.h"
 #include "llvm/Transforms/Utils/Local.h"
+#include "llvm/Transforms/Utils/Cloning.h"
 #include <algorithm>
 #include <fstream>
 #include <map>
@@ -349,8 +350,21 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object *pr
         if (!declaration || !declaration->isDeclaration()) continue;
       }
       if (!item.path) continue;
-      auto source = loadProvider && !item.constant ? loadProvider(*item.path, item.essential) :
-          parseIRFile(*item.path, diagnostic, module->getContext());
+      // The source-objects module is already parsed and already reduced to
+      // this file's globals. Re-parsing it per import re-reads 22.6 MB of
+      // bitcode into 112 MB of IR for every constant that file answers, which
+      // took one unit of the pread chain from 465 MB to 5 GB between import
+      // 100 and 150 and on to bad_alloc (traced 2026-11-12). Clone what is
+      // already in memory instead.
+      std::unique_ptr<Module> source;
+      if (loadProvider && !item.constant) {
+        source = loadProvider(*item.path, item.essential);
+      } else if (objects && *item.path == objectSource) {
+        source = CloneModule(*objects);
+        source->setModuleIdentifier(objects->getModuleIdentifier());
+      } else {
+        source = parseIRFile(*item.path, diagnostic, module->getContext());
+      }
       if (!source) {
         diagnostic.print(item.constant ? "AOT source constants" : "AOT source imports", errs());
         return false;
