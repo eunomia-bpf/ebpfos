@@ -1,12 +1,55 @@
 """Normal-load verifier precision controls, using the AOT loader."""
 import argparse
 import csv
+from collections import defaultdict
 import json
+import os
 from pathlib import Path
 import subprocess
+import sys
 from types import SimpleNamespace
 
 from tools.aot.export import export_units, collect_verification
+
+
+def field_group(tree, output, report, baseline, rank=0):
+    """Iterate one measured class in the shared unit/preparation directories."""
+    from tools.aot.census import prepare
+    output.mkdir(parents=True, exist_ok=True)
+    groups=defaultdict(dict)
+    for page in sorted(report.glob('field-loads*.csv')):
+        for row in csv.DictReader(page.open()):
+            key=(row['base_register_class'],row['base_btf_type'],row['field_btf_type'])
+            groups[key][row['function']]=row
+    key,group=sorted(groups.items(),key=lambda item:(-len(item[1]),item[0]))[rank]
+    jobs=os.cpu_count() or 1
+    cohort=[dict(function=name,id=row['object'].removeprefix('object-').removesuffix('.o'))
+            for name,row in sorted(group.items())]
+    (output/'cohort.json').write_text(json.dumps(dict(group=key,entries=cohort),indent=2)+'\n')
+    print('Measured field group:',key,'entries:',len(cohort),flush=True)
+    subprocess.run(['make','-f','tools/aot/units.mk','T='+str(tree),'-j'+str(jobs),
+                    'JOBS='+str(jobs),*[str(tree/'units'/row['id']/'result.json') for row in cohort]],check=True)
+    plan=output/'plan'
+    prepare(tree/'units',tree/'inputs/native.o',tree/'inputs/prepared',
+            tree/'compiler/census-unit',tree/'compiler/bpf-codegen',jobs=jobs,
+            selection=set(group),providers=tree/'inputs/prepared/source-providers.json',
+            native_symbols=tree/'inputs/native-callable-symbols.txt',
+            report_output=plan)
+    subprocess.run([sys.executable,'-m','tools.aot.census_export','--verify-only',
+                    '--files',str(plan/'export/files.json'),'--constant-pools',str(plan/'export/pools.json'),
+                    '--driver',str(tree/'inputs/exporter/image_export'),
+                    '--kernel-image',str(tree/'inputs/native.bzImage'),
+                    '--run',str(output/'verification/guests'),'--output',str(output/'verification'),
+                    '--native',str(tree/'inputs/native.o'),'--objtool',str(tree/'build/tools/objtool/objtool'),
+                    '--config',str(tree/'kernel.config'),'--source-config',str(tree/'kernel.config'),
+                    '--jobs',str(jobs),'--memory-mib','2048','--batch-size','128'],check=True)
+    before={row['function']:row for row in csv.DictReader((baseline/'entries.csv').open())}
+    after=list(csv.DictReader((output/'verification/entries.csv').open()))
+    with (output/'comparison.csv').open('w') as stream:
+        writer=csv.DictWriter(stream,['function','before','after','first_diagnostic']);writer.writeheader()
+        writer.writerows(dict(function=row['function'],before=before.get(row['function'],{}).get('status','absent'),
+                              after=row['status'],first_diagnostic=row['first_diagnostic']) for row in after)
+    print('Focused field admissions:',sum(row['status']=='verified' for row in after),'/',len(after),flush=True)
 
 
 def package_crash(tree, output):
@@ -159,7 +202,13 @@ def main():
     parser.add_argument('--private-prototypes', action='store_true')
     parser.add_argument('--source-invariants', action='store_true')
     parser.add_argument('--package-crash', action='store_true')
+    parser.add_argument('--field-group', type=Path)
+    parser.add_argument('--baseline', type=Path)
+    parser.add_argument('--field-rank', type=int, default=0)
     args = parser.parse_args()
+    if args.field_group:
+        field_group(args.tree.resolve(),args.output.resolve(),args.field_group.resolve(),args.baseline.resolve(),args.field_rank)
+        return
     if args.package_crash:
         package_crash(args.tree.resolve(), args.output.resolve())
         return

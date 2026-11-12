@@ -1260,7 +1260,7 @@ static DIType *objectFieldSource(DIType *source,int64_t offset,uint64_t bytes) {
 // existing lowering. Every loaded pointer must have a matching complete object
 // layout before its offsets can reach ordinary BTF reads or writes.
 static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned pointer,DIType *source,
-                                bool &publication,bool &writer) {
+                                bool &publication,bool &writer,bool followLoadedPointers=true) {
   struct State {Value *value;unsigned object;DIType *source;int64_t offset;bool layout;};
   SmallVector<State,16> work;
   DenseMap<Value *,std::tuple<unsigned,DIType *,int64_t,bool>> seen;
@@ -1320,7 +1320,7 @@ static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned po
         if (btf_is_ptr(native)) {
           if (!load->getType()->isPointerTy())return false;
           auto *description=objectFieldSource(state.source,state.offset,width.getFixedValue());
-          if (!description || !pointee(load,*field,description))return false;
+          if (!description || (followLoadedPointers && !pointee(load,*field,description)))return false;
         } else if (load->getType()->isPointerTy())return false;
       } else if (auto *store=dyn_cast<StoreInst>(instruction)) {
         if (store->getValueOperand()==state.value) {
@@ -1584,6 +1584,17 @@ static unsigned typedObjectParameters(Module &module, ImageTypes &types,bool pub
       // source/layout walk closes; every caller, access and returned value
       // still has to satisfy its own verifier contract.
       bool closed=objectParameterUses(types,*argument,id,source,publication,writer);
+      // A loaded pointer's later cast/access is checked independently by the
+      // verifier. Its failure need not erase this enclosing input's matched
+      // record. Retain only the existing probe-safe read profile here; direct
+      // writes/publication and the established native-writer path stay as-is.
+      if(!closed && !nativeWriter) {
+        bool localPublication=false,localWriter=false;
+        if(objectParameterUses(types,*argument,id,source,localPublication,localWriter,false) &&
+            !localPublication && !localWriter) {
+          closed=true;publication=false;writer=false;
+        }
+      }
       // A source/image difference in an unused child does not erase the
       // native read interface. This independent complete use walk proves
       // every embedded scalar access against the unchanged native fields;

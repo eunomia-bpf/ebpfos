@@ -76,13 +76,17 @@ class Inputs:
 def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=False,
             reuse_lowered=None, reuse_prepared=None, refresh_symbols=False, reemit_codegen=False,
             providers=None, native_symbols=None, selection=None, finalize_entry=None,
-            codegen_options=('--source-invariants',)):
+            codegen_options=('--source-invariants',), report_output=None):
     census, output = Path(census), Path(output).resolve()
     output.mkdir(parents=True, exist_ok=True)
+    # Focused class iterations update the same canonical unit products, while
+    # their derived load plan stays separate from the whole-corpus make target.
+    report = Path(report_output).resolve() if report_output is not None else output
+    report.mkdir(parents=True, exist_ok=True)
     # A run in progress or failed publishes no entries: the last ones move
     # aside, and the next success writes them again.
     for artifact in ('manifest.json', 'entries.json'):
-        set_aside(output/artifact)
+        set_aside(report/artifact)
     image = ELF(native)
     functions = {}
     for _, name, section, _, _ in image.functions():
@@ -296,17 +300,17 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
         # Preserve every diagnostic, but never publish a partial body set as
         # if packaging failures were backend/JIT decisions to remain native.
         # preparation.csv keeps its time, so make runs census again.
-        write_tiers(output/'preparation-failed.csv', records, fieldnames=PREPARATION_FIELDS)
-        raise PipelineBug('AOT packaging pipeline bug; see '+str(output/'preparation-failed.csv'))
-    write_tiers(output/'preparation.csv', records, fieldnames=PREPARATION_FIELDS)
-    (output/'entries.json').write_text(json.dumps(entries, indent=2)+'\n')
+        write_tiers(report/'preparation-failed.csv', records, fieldnames=PREPARATION_FIELDS)
+        raise PipelineBug('AOT packaging pipeline bug; see '+str(report/'preparation-failed.csv'))
+    write_tiers(report/'preparation.csv', records, fieldnames=PREPARATION_FIELDS)
+    (report/'entries.json').write_text(json.dumps(entries, indent=2)+'\n')
     if entries:
-        prepare_image(entries, output, frame_reader=frames)
+        prepare_image(entries, report, frame_reader=frames)
     else:
         # An image whose every backend attempt failed is a valid all-native
         # result. Live publication still rejects an empty transaction.
-        (output/'image.tsv').write_text('')
-    prepare_export(output, output/'export')
+        (report/'image.tsv').write_text('')
+    prepare_export(report, report/'export')
     return records
 
 

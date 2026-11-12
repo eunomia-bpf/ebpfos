@@ -440,6 +440,16 @@ verified-prototype-controls: native $(IN)/exporter/image_export
 verified-field-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) tools/componentizer/btf/test_btf_cpp.py
 
+verified-field-input-controls:
+	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) \
+	  tools/componentizer/whole_kernel/test_record_readers.py::test_record_readers
+	$(PYTHON) -m tools.toolchain types.so --output $(C)/types.so
+
+verified-field-subset:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --field-group $(FIELD_REPORT) --baseline $(CENSUS) \
+	  --output $(RAW)/verified-field-subset-$$(date -u +%Y%m%dT%H%M%SZ)
+
 verified-field-origins:
 	@out=$(RAW)/verified-fields-$$(date -u +%Y%m%dT%H%M%SZ); mkdir -p $$out; \
 	model=$$($(PYTHON) -m tools.toolchain btf-versions) && \

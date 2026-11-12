@@ -69,3 +69,37 @@ def test_record_readers(tmp_path):
     emitted=subprocess.check_output(['llvm-dis-18',tmp_path/'production/component-0.load.bc','-o','-'],text=True)
     assert 'arg:untrusted' in emitted
     assert prepared[0]['tier']=='auto'
+
+    # A cast of a loaded header belongs to that pointer's later verification,
+    # rather than erasing the enclosing iterator's matched input type.
+    cast_source=tmp_path/'cast.c'
+    cast_source.write_text('struct header {unsigned kind;};\n'
+        'struct event {struct header header; unsigned value;};\n'
+        'struct iterator {struct header *entry; unsigned count;};\n'
+        'extern void touch(struct iterator *);\n'
+        'unsigned field_cast(struct iterator *p) {touch(p);return ((struct event *)p->entry)->value;}\n'
+        'void direct_write(struct iterator *p) {p->count=7;}\n')
+    cast_ir=tmp_path/'cast.bc';cast_image=tmp_path/'cast.o';bound=tmp_path/'cast-bound.bc'
+    subprocess.run([*common,'-emit-llvm','-c',cast_source,'-o',cast_ir],check=True)
+    subprocess.run([*common,'-c',cast_source,'-o',cast_image],check=True)
+    plugin=toolchain.path('test-btf_type_pass-plugin')
+    import os
+    def infer(image):
+        subprocess.run(['opt-18','-load-pass-plugin='+str(plugin),
+                        '-passes=ebpfos-btf-native-object-arguments,verify',cast_ir,'-o',bound],
+                       env={**os.environ,'EBPFOS_TYPE_BTF':str(image)},check=True)
+        return subprocess.check_output(['llvm-dis-18',bound,'-o','-'],text=True)
+    emitted=infer(cast_image)
+    declaration=next(line for line in emitted.splitlines() if line.startswith('define ') and '@field_cast(' in line)
+    assert '"ebpfos.inferred.read.object"' in declaration,emitted
+    assert 'arg:untrusted' in emitted
+    writer=next(line for line in emitted.splitlines() if line.startswith('define ') and '@direct_write(' in line)
+    assert '"ebpfos.inferred.read.object"' not in writer,writer
+    subprocess.run(['llvm-diff-18',cast_ir,bound,'field_cast'],check=True)
+    # A mismatched enclosing record still supplies no nominal input profile.
+    cast_source.write_text('struct iterator {unsigned count;};\n'
+                          'unsigned field_cast(struct iterator *p) {return p->count;}\n')
+    subprocess.run([*common,'-c',cast_source,'-o',cast_image],check=True)
+    emitted=infer(cast_image)
+    declaration=next(line for line in emitted.splitlines() if line.startswith('define ') and '@field_cast(' in line)
+    assert '"ebpfos.inferred.read.object"' not in declaration,declaration
