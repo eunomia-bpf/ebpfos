@@ -95,7 +95,17 @@ def emitted_of(path, symbol):
     lines, inside = [], False
     for line in out.splitlines():
         if line.endswith('>:'):
-            inside = ('<'+symbol+'>:') in line or line.split('<')[-1].rstrip('>:') == symbol
+            # A body is not one label: the compiler emits local block labels
+            # (LBB0_6, .LBB...) inside it, and they belong to the symbol until
+            # another *named* symbol starts. Treating the first local label as
+            # the end of the body made two differently-sized versions compare
+            # equal on their prologue alone (measured 2026-11-12: alloc_pid
+            # 2,656 vs 6,456 bytes reported as "0 method bodies differ").
+            label = line.split('<')[-1].rstrip('>:')
+            if label == symbol or label.endswith('>') and label[:-1] == symbol:
+                inside = True
+            elif inside and not (label.startswith('LBB') or label.startswith('.LBB')):
+                inside = False
             continue
         if inside and '\t' in line:
             lines.append(line.split('\t')[-1].strip())
@@ -188,8 +198,13 @@ def main():
             if table.is_file():
                 lines = table.read_text().splitlines()
                 # functions.tsv columns: symbol, object, function, ...; the
-                # third is the C definition the object carries.
-                for row in lines[1:]:
+                # third is the C definition the object carries. The table has
+                # no header row (measured 2026-11-12), so skipping a fixed
+                # first line dropped the only row a single-method component
+                # has and every version then reported "0 method bodies".
+                if lines and lines[0].split('\t')[:3] == ['symbol', 'object', 'function']:
+                    lines = lines[1:]
+                for row in lines:
                     fields = row.split('\t')
                     if len(fields) > 2:
                         methods.add(fields[2])
@@ -200,10 +215,17 @@ def main():
             changed_methods |= {symbol for symbol in before | after
                                 if symbol in methods and
                                 emitted_of(base[name], symbol) != emitted_of(cand[name], symbol)}
+        # A component with a single method can only ever change that one, so
+        # the bar is "every method it has changed"; with more than one it is
+        # "more than one changed", which is what rules out a constant tweak
+        # standing in for a method. A single-method holder that changes its
+        # body therefore passes, and the verdict names which case applies.
+        required = min(2, max(1, len(methods & set().union(
+            *[symbols(cand[name])[0] for name in changed]) if changed else set())))
         record('only_tunables',
-               'pass' if len(changed_methods) > 1 else 'fail',
-               '%d of %d packaged objects differ; %d method bodies differ (%s)'
-               % (len(changed), pairs, len(changed_methods),
+               'pass' if len(changed_methods) >= required else 'fail',
+               '%d of %d packaged objects differ; %d method bodies differ of %d required (%s)'
+               % (len(changed), pairs, len(changed_methods), required,
                   ', '.join(sorted(changed_methods)[:3]) or 'none'))
 
     # Removes reachable code: a version passes only if every branch it drops

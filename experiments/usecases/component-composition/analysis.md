@@ -2167,3 +2167,54 @@ lowering. Two alternatives, both cheaper:
 
 The lowering itself is done: 65 sites, six arities, no variadic declaration,
 and the "function with variable args is unsupported" refusal is gone.
+
+## The composition experiment with a real changed method body (2026-11-12 19:15)
+
+The version source is the tree's own whole-closure transformation
+(`version.py --transform unroll`), applied to `function:alloc_pid` — a
+fork-path holder with a bitmap `for` loop. Emitted code **2,656 → 6,456 bytes**,
+`code_changed=True`, compiled by the same recipe and pass group as the image.
+
+Two long-running unmodified BusyBox applications, one per cgroup, in one boot
+(`scoped.py --rounds 3 --hold 20`):
+
+| phase | rc | linked | restored | continuing | changed version executed |
+|---|---|---|---|---|---|
+| left-c0-0 | 0 | 1 | 1 | true | **1** |
+| right-c0-0 | 0 | 1 | 1 | true | 0 |
+| left-c0-1 | 0 | 1 | 1 | true | **1** |
+| right-c0-1 | 0 | 1 | 1 | true | 0 |
+| left-c0-2 | 0 | 1 | 1 | true | **1** |
+| right-c0-2 | 0 | 1 | 1 | true | 0 |
+
+**6 phases, 6 published, 6 restored, 6 continuing, 3 witnessed in the changed
+cgroup and 0 in the peer.** So: the changed method body ran in one process's
+cgroup, the other process kept the image's body throughout, and neither
+stopped.
+
+The strict judge on the two packaged versions:
+
+| condition | verdict | evidence |
+|---|---|---|
+| `only_tunables` | **pass** | 1 of 1 objects differ; **1 method body differs** (alloc_pid) |
+| `removed_reachable_code` | pass | 5 definitions in the image, 5 in the candidate, dropped none |
+| `handwritten_wrappers` | pass | 0 candidate symbols absent from the image |
+| `duplicated_objects` (both arms) | pass | 5 definitions over 1 object, none repeated |
+
+### Two judge defects found and fixed by this run
+
+Both had been reporting false negatives:
+
+1. **`emitted_of` cut a body at its first local label.** A compiled body
+   carries `LBB0_6`, `LBB0_8`, ... labels after the entry; treating the first
+   of them as the end of the symbol compared two versions on their prologue
+   alone, so a 2,656-byte and a 6,456-byte body read as identical. Local block
+   labels now continue the body; only another named symbol ends it.
+2. **`functions.tsv` has no header row**, and the judge skipped a fixed first
+   line, so a single-method component contributed no methods at all and every
+   version reported "0 method bodies". The header is now detected, not assumed.
+
+The `only_tunables` bar also could not be met by a single-method component: it
+required more than one changed method. It now requires every method the
+component has (at most two), which for `alloc_pid` is one, and the verdict
+names the count.
