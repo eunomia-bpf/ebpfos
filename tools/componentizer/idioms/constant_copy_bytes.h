@@ -21,6 +21,21 @@ inline bool permitsConstantPoolCopy(const llvm::GlobalVariable &global) {
   // sched_class objects (measured 2026-11-12), which is the claim's
   // "objects are secretly duplicated" failure in its own right.
   if (global.getSection() == ".ksyms") return false;
+  // A `__start_`/`__stop_` section names a linker-script range, not an
+  // allocation the copy may claim. A constant that carries such a section is
+  // the object the range brackets (stop_sched_class lives in
+  // __stop_sched_class), and copying it under that section name makes LLVM
+  // emit a section named after the symbol; an R_BPF_64_64 into it then reads
+  // as a map reference and libbpf refuses the program (measured 2026-11-12).
+  // A linker script names its range sections `__<symbol>` with no leading
+  // dot: `stop_sched_class` lives in `__stop_sched_class`, `fair_sched_class`
+  // in `__fair_sched_class`, the tracepoint strings in
+  // `__tracepoints_strings`. An object in such a range is one element of a
+  // table the linker places, never an allocation a copy may claim - and a copy
+  // that claims it makes LLVM emit a section named after the symbol, whose
+  // R_BPF_64_64 then reads as a map reference.
+  llvm::StringRef section = global.getSection();
+  if (!section.empty() && !section.starts_with(".")) return false;
   return global.hasInitializer() && global.isConstant() && global.hasGlobalUnnamedAddr();
 }
 inline bool permitsAnonymousConstantPools(const llvm::Module &module) {
