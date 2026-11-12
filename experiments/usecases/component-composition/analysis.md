@@ -2454,3 +2454,33 @@ the tree's own preflight, which prints the verifier's line.
 **Both facts stand**: the version source can be an agent's own code (that is
 now demonstrated end to end through compile and judge), and admission is the
 verifier's decision, not the author's.
+
+#### The refusal is a packaging defect, not a verdict
+
+Two agent variants were booted, both refused in all six phases
+(`agent-filemap-boot-20261112`, `agent-filemap-boot2-20261112`), with
+`BPF program load failed: -EINVAL`, `processed 10 insns`, `total_states 0`.
+Then the objects were measured:
+
+| artefact | size |
+|---|---:|
+| `compiled/76/program.o` (the unit's own object) | 7,568 bytes |
+| `prepared/76/program.o` (after preparation) | 13,480 bytes |
+| **`prepared/object-0.o`** (what is packaged) | **124 bytes** |
+| the unrolled variant's packaged object, which loads | 22,488 bytes |
+
+The 124-byte file holds eight **local labels** (`LBB0_1`, `LBB0_10`, …) and
+**no callable function**, while its `image.tsv` claims
+`filemap_get_entry  filemap_get_entry  verified`. So the packaging step wrote a
+stub, the loader executed ten instructions and returned `-EINVAL`, and the
+`processed 10 insns` was never a verifier verdict.
+
+The cause is in the agent route's entries: `versions.build` marks the entries
+`tier: verified` and calls `prepare_image(entries, work/'package')`, where
+`version.py` passes `frame_reader=frames, pack_objects=True`. The missing
+frame table is the likely reason the export lost the body, and the fix is to
+pass the same arguments as `version.py` does.
+
+So the ordering of facts is: an agent-authored definition compiles, changes 52
+instruction lines, passes every strict judge condition — and its packaged
+object has no body. The verifier never saw the variant.
