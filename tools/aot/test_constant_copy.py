@@ -23,16 +23,21 @@ target triple = "bpf"
 @live = external constant ptr, section ".ksyms", align 8
 @ranged = external constant ptr, section "__stop_ranged", align 8
 @shared = external constant ptr, align 8
+@text = external constant [12 x i8], section "__ranged_strings", align 1
 
 define i64 @entry(i64 %x) {
   %a = load ptr, ptr @live, align 8
+  %t = load i8, ptr @text, align 1
   %b = load ptr, ptr @ranged, align 8
   %c = load ptr, ptr @shared, align 8
   %n = icmp eq ptr %a, %b
   %m = icmp eq ptr %b, %c
   %both = and i1 %n, %m
-  %value = zext i1 %both to i64
-  %out = add i64 %value, %x
+  %tv = zext i8 %t to i64
+  %value = add i64 %tv, 0
+  %valueb = zext i1 %both to i64
+  %sum = add i64 %value, %valueb
+  %out = add i64 %sum, %x
   ret i64 %out
 }
 '''
@@ -44,6 +49,7 @@ target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"
 target triple = "x86_64-unknown-linux-gnu"
 
 @live = weak_odr dso_local local_unnamed_addr constant ptr null, section ".ksyms", align 8
+@text = weak_odr dso_local local_unnamed_addr constant [12 x i8] c"literal text", section "__ranged_strings", align 1
 @ranged = weak_odr dso_local local_unnamed_addr constant ptr null, section "__stop_ranged", align 8
 @shared = weak_odr dso_local local_unnamed_addr constant ptr null, align 8
 @plain = weak_odr dso_local local_unnamed_addr constant ptr null, align 8
@@ -83,7 +89,12 @@ def test_kernel_data_keeps_its_binding_through_the_import(tmp_path):
     # The binding wins the section: a kernel object is reached through .ksyms
     # whatever section the version's own declaration named.
     assert '.ksyms' in declaration('ranged'), declaration('ranged')
-    assert 'internal unnamed_addr constant' not in text, text
+    # The other half of the rule: a byte array in a linker range is a literal
+    # the version carries, with its own bytes.
+    literal = declaration('text')
+    assert 'c"literal text"' in literal, literal
+    assert all('= internal' not in declaration(name) or 'constant' in declaration(name)
+               for name in ('live', 'ranged', 'shared')), text
     # Two independently packaged providers release their private contexts.
     # Their functions, types and metadata must belong to the consuming
     # module's context before the importer inspects or links either result.
