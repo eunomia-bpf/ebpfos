@@ -2423,3 +2423,34 @@ So the agent-authored definition of `filemap_get_entry` — one load, one
 the entry moves — compiles into a **different body of the same size class**,
 which is what a real variant looks like. `code_changed` is now derived from a
 compile that actually read the variant.
+
+### The agent's variant is compiled, changes code, and is refused at load
+
+The pair was booted (`agent-filemap-boot-20261112`). All six phases returned
+**rc 1, linked 0, restored 0**, both applications continuing:
+
+```
+libbpf: prog 'filemap_get_entry': BPF program load failed: -EINVAL
+pipeline bug: load object-0.o: Invalid argument (-22)
+verification time 11200 usec     processed 10 insns   total_states 0
+```
+
+So the version passed the compiler and the strict judge (1 method body
+differs, 94 instruction lines, 1,084 against 1,100 bytes) and the **loader
+refused it**. The object's relocations are ordinary kernel symbols
+(`xas_load`, `__folio_put`, `preempt_schedule_thunk`) and `processed 10 insns`
+with `total_states 0` means the verifier stopped early rather than walking the
+body.
+
+This is the outcome the brief asks to observe rather than to remove: a
+behaviourally different body of a real kernel function, written for a scope,
+compiled by the image's own path, and **not admitted** — the trusted-tier
+answer is the image's own body. The exact refusal cause is not yet isolated
+(the loader gives `-EINVAL` with no verifier message where the unrolled version
+of the same function loads), and that is the next step: separate a
+verifier-level refusal from an object-level one by loading this variant with
+the tree's own preflight, which prints the verifier's line.
+
+**Both facts stand**: the version source can be an agent's own code (that is
+now demonstrated end to end through compile and judge), and admission is the
+verifier's decision, not the author's.
