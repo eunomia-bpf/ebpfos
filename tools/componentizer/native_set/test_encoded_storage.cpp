@@ -45,7 +45,7 @@ int main(int argc,char **argv) {
     unsigned size;auto *bytes=btf__raw_data(image.data,&size);FILE *out=fopen(argv[3],"wb");
     return !out || fwrite(bytes,1,size,out)!=size || fclose(out) ? 3:0;
   }
-  if(argc==5 && (StringRef(argv[1])=="coordinate" || StringRef(argv[1])=="variable-contract")) {
+  if(argc==5 && (StringRef(argv[1])=="coordinate" || StringRef(argv[1])=="extent" || StringRef(argv[1])=="variable-contract")) {
     BTF image(argv[2]);if(!image.data)return 3;unsigned selected=0;
     for(unsigned id:image.find(BTF_KIND_VAR,argv[3])) {if(selected)return 3;selected=id;}
     if(!selected)return 3;
@@ -54,8 +54,10 @@ int main(int argc,char **argv) {
     } else for(unsigned id=1;id<btf__type_cnt(image.data);++id) {
       auto *section=btf__type_by_id(image.data,id);if(!btf_is_datasec(section))continue;
       for(unsigned i=0;i<btf_vlen(section);++i)
-        if(btf_var_secinfos(section)[i].type==selected)
-          ++const_cast<btf_var_secinfo *>(btf_var_secinfos(section))[i].offset;
+        if(btf_var_secinfos(section)[i].type==selected) {
+          auto &cell=const_cast<btf_var_secinfo *>(btf_var_secinfos(section))[i];
+          if(StringRef(argv[1])=="extent")++cell.size;else ++cell.offset;
+        }
     }
     unsigned size;auto *bytes=btf__raw_data(image.data,&size);FILE *out=fopen(argv[4],"wb");
     return !out || fwrite(bytes,1,size,out)!=size || fclose(out) ? 3:0;
@@ -162,16 +164,19 @@ int main(int argc,char **argv) {
   }
   if(argc!=3 || StringRef(argv[1])!="read")return 2;
   BTF image(argv[2]);if(!image.data)return 3;json::Array rows;
+  std::set<unsigned> allocated,encoded;
+  for(unsigned id=1;id<btf__type_cnt(image.data);++id) {
+    auto *type=image.type(id);
+    if(btf_is_datasec(type))for(unsigned k=0;k<btf_vlen(type);++k)
+      allocated.insert(btf_var_secinfos(type)[k].type);
+    if(btf_is_decl_tag(type) && image.name(id)=="ebpfos.storage.encoded_value")encoded.insert(type->type);
+  }
   for(unsigned id=1;id<btf__type_cnt(image.data);++id) {
     auto *var=image.type(id);if(!btf_is_var(var))continue;
     auto value=native_set::globalStorageValue(image.data,var->type);if(!value)value=var->type;
-    auto *type=image.type(value);unsigned contracts=0;
-    for(unsigned j=1;j<btf__type_cnt(image.data);++j) {
-      auto *tag=image.type(j);
-      if(btf_is_decl_tag(tag) && tag->type==id && image.name(j)=="ebpfos.storage.encoded_value")++contracts;
-    }
+    auto *type=image.type(value);unsigned contracts=encoded.count(id);
     rows.push_back(json::Object{{"symbol",image.name(id)},{"var",id},{"value",value},
-        {"bytes",int64_t(btf__resolve_size(image.data,value))},{"encoded_contracts",contracts},
+        {"bytes",int64_t(btf__resolve_size(image.data,value))},{"encoded_contracts",contracts},{"allocated",allocated.count(id)!=0},
         {"unsigned_cell",btf_is_int(type)&&!(btf_int_encoding(type)&~BTF_INT_CHAR)}});
   }
   outs()<<json::Value(std::move(rows))<<'\n';return 0;

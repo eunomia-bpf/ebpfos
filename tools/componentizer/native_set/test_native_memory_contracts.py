@@ -197,6 +197,16 @@ int main(void) { return 0; }
     run([reader, 'compare', image, tmp_path / 'typed-image']).stdout
     variables = {x['symbol']: x for x in json.loads(run([reader, 'read', tmp_path / 'typed-image']).stdout)}
     assert variables and 'whole' not in variables and variables['legacy_words']['bytes']==16 and all(x['bytes'] in (2,8) for n,x in variables.items()if n!='legacy_words'), variables
+    # One stale extent in a retained DATASEC must not discard its neighbors.
+    stale=tmp_path/'stale.btf';stale_image=tmp_path/'stale-image'
+    run([reader, 'extent', tmp_path / 'typed-image', 'legacy_words', stale]).stdout
+    run(['llvm-objcopy-18', '--update-section=.BTF=' + str(stale), tmp_path / 'typed-image', stale_image]).stdout
+    repaired=tmp_path/'neighbors.btf';neighbors=tmp_path/'neighbors-image'
+    run([encoder, stale_image, stale, repaired, '--retained-storage']).stdout
+    run(['llvm-objcopy-18', '--update-section=.BTF=' + str(repaired), stale_image, neighbors]).stdout
+    retained={row['symbol'] for row in json.loads(run([reader, 'read', neighbors]).stdout) if row['allocated']}
+    expected={name for name,row in variables.items() if row['allocated']} - {'legacy_words'}
+    assert expected and retained == expected, (retained,expected)
     run([reader, 'vocabulary', native, 'fragments-contract', tmp_path / 'contract.btf']).stdout
     run(['llvm-objcopy-18', '--update-section=.BTF=' + str(tmp_path / 'contract.btf'), image, tmp_path / 'contract-image']).stdout
     run([encoder, tmp_path / 'contract-image', tmp_path / 'contract.btf', tmp_path / 'contract-completed.btf', '--retained-storage']).stdout

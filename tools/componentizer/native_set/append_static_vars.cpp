@@ -85,6 +85,7 @@ int main(int argc,char **argv) {
     for(unsigned k=0;oldArea && k<btf_vlen(oldArea);++k) {
       auto c=btf_var_secinfos(oldArea)[k];auto *var=old.type(c.type);uint64_t offset;
       if(!var || !btf_is_var(var) || !native_set::allocatedStorageExtent(old,var->type,c.size)) {
+        if(retainedStorage)continue;
         valid=false;break;
       }
       // Linking or symbol stripping can leave a BTF VAR without ELF identity.
@@ -96,12 +97,15 @@ int main(int argc,char **argv) {
             old.name(c.type).c_str(),section.c_str());continue;
       }
       if(!locals.location(old.name(c.type),section,c.size,offset) ||
-          offset>=extent || c.size>extent-offset) {valid=false;break;}
+          offset>=extent || c.size>extent-offset) {
+        if(retainedStorage)continue;
+        valid=false;break;
+      }
       c.offset=offset;live.push_back(c);
     }
     std::sort(live.begin(),live.end(),[](auto a,auto b){return a.offset<b.offset;});
     for(unsigned k=1;k<live.size();++k)
-      if(uint64_t(live[k-1].offset)+live[k-1].size>live[k].offset)valid=false;
+      if(!retainedStorage && uint64_t(live[k-1].offset)+live[k-1].size>live[k].offset)valid=false;
     if(!valid) {
       // Do not publish stale coordinates or stop compilation when an optional
       // allocation description no longer matches the native ELF. The source
