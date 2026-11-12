@@ -1,11 +1,35 @@
 """Normal-load verifier precision controls, using the AOT loader."""
 import argparse
+import csv
 import json
 from pathlib import Path
 import subprocess
 from types import SimpleNamespace
 
 from tools.aot.export import export_units, collect_verification
+
+
+def package_crash(tree, output):
+    """Trace the first recorded compiler crash without changing its products."""
+    output.mkdir(parents=True, exist_ok=True)
+    prepared = tree/'inputs/prepared'
+    for row in csv.DictReader((prepared/'preparation-failed.csv').open()):
+        path = prepared/row['id']/'package.pipeline-bug.json'
+        if row['status'] != 'package_failed' or not path.exists():
+            continue
+        failure = json.loads(path.read_text())
+        if failure.get('returncode') != -11:
+            continue
+        command = failure['command'][:-1] + ['/dev/null']
+        debugger = ['gdb', '--batch', '-ex', 'set pagination off',
+                    '-ex', 'set debuginfod enabled off', '-ex', 'run',
+                    '-ex', 'thread apply all bt 20', '--args', *command]
+        (output/'command.json').write_text(json.dumps(dict(input=str(path), command=debugger), indent=2)+'\n')
+        with (output/'debugger.log').open('w') as log:
+            subprocess.run(debugger, stdout=log, stderr=subprocess.STDOUT, check=True, timeout=180)
+        print('Compiler crash trace: '+str(output/'debugger.log'), flush=True)
+        return
+    raise RuntimeError('retained preparation contains no compiler SIGSEGV receipt')
 
 
 def run(tree, output, private_prototypes=False, source_invariants=False):
@@ -134,7 +158,11 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--private-prototypes', action='store_true')
     parser.add_argument('--source-invariants', action='store_true')
+    parser.add_argument('--package-crash', action='store_true')
     args = parser.parse_args()
+    if args.package_crash:
+        package_crash(args.tree.resolve(), args.output.resolve())
+        return
     run(args.tree.resolve(), args.output.resolve(), args.private_prototypes, args.source_invariants)
 
 

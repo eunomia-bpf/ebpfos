@@ -369,6 +369,10 @@ verified-global-storage: $(IN)/native.btf
 	  --source-storage=$(IN)/linked-ir.bc
 
 .PHONY: verified-storage-controls
+verified-package-crash:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --package-crash --output $(RAW)/verified-package-crash-$$(date -u +%Y%m%dT%H%M%SZ)
+
 verified-storage-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) \
 	  tools/componentizer/native_set/test_native_memory_contracts.py::test_scalar_fragment_read_contract \
