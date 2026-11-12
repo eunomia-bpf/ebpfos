@@ -326,11 +326,68 @@ def histogram_table(rows, entries):
     return lines
 
 
+def trusted_classes(tree, output):
+    """Classify every trusted body from its own verifier log, not the export note.
+
+    The export keeps the first line its pattern matched, which for a symbol
+    whose name contains "invalid" (d_invalidate, invalidate_disk) or for a log
+    with an option note ahead of the real line is not the line that ended
+    verification. So each trusted body's class is re-extracted here from the
+    retained loads record, and the recorded cause is compared with it: a
+    mismatch is reported rather than silently preferred.
+    """
+    from tools.eval.whole_image.verifier_diagnostics import classify, verifier_failure
+    # A verifier log is one CSV field and exceeds the default 128 KiB limit.
+    csv.field_size_limit(1 << 30)
+    tree, output = Path(tree), Path(output)
+    recorded = {}
+    for path in sorted(tree.glob('inputs/export/batch-*/objects/manifest.json')):
+        for entry in json.loads(read(path)):
+            rejection = entry.get('verifier_rejection')
+            if rejection:
+                recorded[entry['function']] = (rejection.get('cause') or '').strip()
+    by_class = defaultdict(Counter)
+    examples = defaultdict(list)
+    matches = Counter()
+    seen, entries = set(), Counter()
+    for path in sorted(tree.glob('raw/verification-kvm/batch-*/run/objects/loads.csv.gz')):
+        for row in csv.DictReader(read(path).splitlines()):
+            entries[row['tier']] += 1
+            if row['tier'] != 'trusted':
+                continue
+            name = row['function']
+            if name in seen:
+                continue
+            seen.add(name)
+            log = row.get('rejection', '')
+            cause, _ = verifier_failure(log) if log else ('unrecorded verifier rejection', None)
+            category = classify(cause)
+            by_class[category][cause] += 1
+            if len(examples[category]) < 3:
+                examples[category].append(name)
+            matches['agree' if recorded.get(name) == cause else
+                    'absent' if name not in recorded else 'differ'] += 1
+    rows = []
+    for name, causes in sorted(by_class.items(), key=lambda item: -sum(item[1].values())):
+        rows.append(dict(**{'class': name, 'definitions': sum(causes.values())},
+                         top_cause=causes.most_common(1)[0][0] if causes else '',
+                         causes=len(causes), examples='; '.join(examples[name])))
+    write(output, rows) if rows else None
+    return rows, entries, matches
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--config', type=Path, required=True)
+    parser.add_argument('--config', type=Path, help='site-review config for the inventory')
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--tree', type=Path,
+                        help='persistent tree: writes its trusted bodies\' classes and compares them with the export')
     args = parser.parse_args()
+    if args.tree:
+        rows, entries, matches = trusted_classes(args.tree, args.out)
+        print('\n'.join(histogram_table(rows, entries)))
+        print('recorded cause: '+' '.join('%s %d' % item for item in sorted(matches.items())))
+        return
     inventory(json.loads(args.config.read_text()), args.out)
 
 
