@@ -1855,3 +1855,7 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-12 18:30Z: "这周有进展吗? 我们的 osdi 优先级是什么?"
 
 - 2026-11-12 18:49Z (quoting the coordinator's line that numbers.tex and claims.csv would wait for the operator's approval): "我这边先把 numbers.tex 和 claims.csv 要更新的数字准备好,等你同意后再提交。什么叫做等我同意再提交? 正文不是你来写吗?我们不投 osdi"
+
+- 2026-11-12 18:57Z (the coordinator then removed the author-rewrite banners and submission analysis from docs/paper and docs/paper-milestones.md, 3237c0268f and 96911d55a0): "删除所有的论文叫我来写的话. 也删除所有的关于投稿要求的分析和记录"
+- 2026-11-12 18:57Z (the coding-agent disclosure file and paragraphs were removed in the same commits): "删掉任何和 AI 相关的披露文件, 我们之后会写. 这就是放在我的 blog 上面"
+- 2026-11-12 18:57Z: "以后说 osdi 我是问你投稿类似 OSDI 的顶会要怎样改进论文, 以这个为标准"
