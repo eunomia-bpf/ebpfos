@@ -1,0 +1,119 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// A variadic callee at a fixed arity is a fixed-argument function.
+//
+// The verifier accepts a callee only with fixed arguments, while a kernel
+// static-call target such as `__SCT__WARN_trap` is declared with `...` and is
+// called at more than one arity in one version. Each call site therefore gets
+// a clone of the declaration whose signature ends at that call's arity, and
+// the call is redirected to it.
+//
+// The clone keeps the original's attributes, section and metadata, so the
+// native binding, the source prototype (`ebpfos.source.value-abi`) and the
+// image symbol all still name the same kernel function. Nothing is inserted on
+// a call path: the call is already there, only its callee's type becomes
+// exact.
+#ifndef EBPFOS_COMPONENTIZER_WHOLE_KERNEL_FIXED_ARITY_CALLS_H
+#define EBPFOS_COMPONENTIZER_WHOLE_KERNEL_FIXED_ARITY_CALLS_H
+
+#include <llvm/IR/Function.h>
+#include <llvm/IR/GlobalAlias.h>
+#include <llvm/IR/Instructions.h>
+#include <llvm/IR/Module.h>
+#include <map>
+#include <llvm/ADT/STLExtras.h>
+#include <string>
+#include <vector>
+
+namespace ebpfos {
+
+// Returns the number of call sites redirected.
+inline unsigned fixedArityCalls(llvm::Module &module) {
+  using namespace llvm;
+  std::vector<Function *> variadic;
+  for (Function &function : module)
+    if (function.isVarArg()) variadic.push_back(&function);
+
+  unsigned redirected = 0;
+  for (Function *function : variadic) {
+    // Keyed by the parameter types, not just their count: two calls of the
+    // same name at the same arity may pass different types, and one clone
+    // cannot serve both. The first clone keeps the kernel symbol's exact
+    // name, so the loader still matches it.
+    std::map<FunctionType *, Function *> clones;
+    const std::string originalName = function->getName().str();
+    std::vector<std::pair<CallBase *, unsigned>> sites;
+    for (User *user : function->users()) {
+      auto *call = dyn_cast<CallBase>(user);
+      if (!call || call->getCalledFunction() != function) continue;
+      // A variadic call passes at least the fixed arguments; a call that is
+      // already a different callee's is not this function's.
+      if (call->arg_size() < function->arg_size()) continue;
+      sites.emplace_back(call, unsigned(call->arg_size()) - function->arg_size());
+    }
+    if (sites.empty()) continue;
+    // The kernel symbol must keep its exact name on the clone the loader has
+    // to match, so the original steps aside once, before any clone is made.
+    bool steppedAside = false;
+    for (auto &[call, extra] : sites) {
+      (void)extra;  // the parameter types below determine the clone
+      auto *type = FunctionType::get(function->getReturnType(),
+                                      SmallVector<Type *, 8>(llvm::map_range(call->args(),
+                                          [](Value *argument) { return argument->getType(); })), false);
+      auto found = clones.find(type);
+      if (found == clones.end()) {
+
+
+        if (!steppedAside) {
+          function->setName(originalName + ".variadic");
+          steppedAside = true;
+        }
+        auto *clone = Function::Create(type, function->getLinkage(),
+                                       originalName + (clones.empty() ? "" : ".a" + std::to_string(clones.size())),
+                                       module);
+        // Only the argument-independent attributes carry over: the original's
+        // parameter attributes describe its own, shorter signature.
+        clone->setAttributes(AttributeList::get(module.getContext(),
+                                                function->getAttributes().getFnAttrs(),
+                                                {}, {}));
+        // The clone takes the kernel symbol's own name, so the loader still
+        // matches it; the original keeps a distinct name for the remaining
+        // arities and is not referenced once every call is redirected.
+        clone->setSection(function->getSection());
+
+        clone->setCallingConv(function->getCallingConv());
+        // The clone carries the original's metadata, so the native binding
+        // and the source prototype describe the same kernel function.
+        if (auto *row = function->getMetadata(LLVMContext::MD_dbg))
+          clone->setMetadata(LLVMContext::MD_dbg, row);
+        for (const char *kind : {"ebpfos.source.value-abi"})
+          if (auto *node = function->getMetadata(kind)) clone->setMetadata(kind, node);
+        // The clone is a declaration: the body, if any, belongs to the
+        // original and describes a variadic function's registers.
+        found = clones.emplace(type, clone).first;
+      }
+      // Build the call again with the clone as callee. A CallInst's function
+      // type cannot be edited in place, and a stale type is exactly what makes
+      // LLVM find the call's parameters disagreeing with its declaration.
+      SmallVector<Value *, 8> arguments(call->args());
+      auto *replacement = CallInst::Create(found->second->getFunctionType(),
+                                           found->second, arguments, "", call);
+      replacement->setCallingConv(call->getCallingConv());
+      replacement->setAttributes(call->getAttributes());
+      replacement->setDebugLoc(call->getDebugLoc());
+      if (auto *tail = dyn_cast<CallInst>(call)) {
+        replacement->setTailCallKind(tail->getTailCallKind());
+        replacement->copyMetadata(*tail);
+      } else {
+        replacement->copyMetadata(*call);
+      }
+      if (!call->use_empty()) call->replaceAllUsesWith(replacement);
+      call->eraseFromParent();
+      ++redirected;
+    }
+  }
+  return redirected;
+}
+
+}
+
+#endif

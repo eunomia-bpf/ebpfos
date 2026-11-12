@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "bpf_spill_layout.h"
+#include "fixed_arity_calls.h"
 #include "../idioms/image_nonnull_contracts.h"
 #include "../debug_linkage.h"
 #include "llvm/IR/IntrinsicsBPF.h"
@@ -455,5 +456,8 @@ int main(int argc,char **argv) {
   errs()<<"LLVM ERROR: "<<reason<<'\n';
   if(!crash)std::exit(static_cast<raw_fd_ostream *>(opaque)->has_error()?5:8);
  },&output);
+ // A variadic callee called at a fixed arity becomes a fixed-argument
+ // function, the only form the verifier accepts.
+ ebpfos::fixedArityCalls(*module);
  passes.run(*module);output.close();if(output.has_error()){sys::fs::remove(outputPath);return OutputFailure;}if(failed){sys::fs::remove(outputPath);return BodyEmissionFailure;}return 0;
 }
