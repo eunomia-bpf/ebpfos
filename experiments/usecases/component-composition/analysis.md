@@ -766,6 +766,17 @@ choice between them is a measurement rather than a preference.
 |---|---:|---:|---:|---|
 | global (`inputs/components`) | 325 | 422 | 6 | 2 (`memory_fops` 51,209 hits, `cubictcp` 17,753) |
 | per-view (`inputs/components-view`) | 6,650 | 6,589 | 252 | 252 |
+| per-view, 27,006-holder catalog (job 467) | 27,006 | **26,833** | **2,669** | 2,669 |
+
+The 27,006-holder catalog is the current discovery. 173 of its definitions
+the kernel's probe parser refuses one at a time; they are named in that run's
+`skipped.txt`. Every other eligible holder's entries were probed, and the
+workload reaches **2,669 holders** instead of 252, which fills all four
+implementation classes: file systems 868, network 352, drivers 46, scheduler
+172, other 1,231. On this set no holder is excluded for an already-hooked
+struct_ops table (`raw/components/selected-view-6`). The composition runs
+below were made on the narrower set; the wide set is the pool the next boot
+must use.
 
 The global scope has 325 eligible holders and the workload reaches two of
 them, because global eligibility requires a reserved text slot for every
