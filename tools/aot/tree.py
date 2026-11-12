@@ -200,7 +200,7 @@ def recipe(tree, rung, jobs, workload_path=None):
                   census=str(tree/'units'), native_vmlinux=str(inputs/'native.vmlinux'),
                   native_source_root=str(kernel), inventory_source_root='/'.join(kernel.parts[-2:]),
                   verification_records=records, export_records=records,
-                  boot=boot, source_state=str(tree/'raw/source-state.json'),
+                  boot=boot, source_state=str(tree/'raw/source-state.json'), tree=str(tree),
                   input_scope='Persistent build tree '+str(tree)+', updated in place by tools/aot/tree.mk.')
     receipt = exported/'receipt.json'
     if receipt.is_file() and json.loads(receipt.read_text()).get('status') != 'passed':

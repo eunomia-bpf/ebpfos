@@ -6,7 +6,7 @@ not proof that the source file was used to build a retained compiler.
 """
 import argparse
 import ast
-from collections import defaultdict
+from collections import Counter, defaultdict
 import csv
 import gzip
 import json
@@ -269,6 +269,61 @@ def inventory(config, output):
         from tools.aot.link import write_tiers
         write_tiers(output/'affected-functions.csv', members)
     return records
+
+
+def refusal_histogram(tree, output):
+    """Every refused definition of the image, grouped by the verifier's own class.
+
+    The export keeps each refused program's terminating diagnostic and the shared
+    classifier's class on it (tools/aot/export.py). This reads those records:
+    it runs no compiler, verifier or guest, and it names the message that
+    occurred most often in each class, so a fix starts from the largest class.
+    """
+    tree, output = Path(tree), Path(output)
+    entries, refused_names = Counter(), set()
+    by_class = defaultdict(Counter)
+    examples = defaultdict(list)
+    for path in sorted(tree.glob('inputs/export/batch-*/objects/manifest.json')):
+        for entry in json.loads(read(path)):
+            entries[entry.get('tier', 'unknown')] += 1
+            rejection = entry.get('verifier_rejection')
+            if not rejection:
+                continue
+            # One definition can be exported as several programs (an entry and
+            # its body). Count the definition once per class, as the numbers do.
+            name = entry['function']
+            if name in refused_names:
+                continue
+            refused_names.add(name)
+            cause = (rejection.get('cause') or '').splitlines()
+            first = cause[0].strip() if cause else ''
+            by_class[rejection.get('class') or 'unrecorded'][first] += 1
+            if len(examples[rejection.get('class') or 'unrecorded']) < 3:
+                examples[rejection.get('class') or 'unrecorded'].append(name)
+    rows = []
+    for name, messages in sorted(by_class.items(), key=lambda item: -sum(item[1].values())):
+        rows.append(dict(**{'class': name, 'definitions': sum(messages.values())},
+                         top_cause=messages.most_common(1)[0][0] if messages else '',
+                         causes=len(messages), examples='; '.join(examples[name])))
+    write(output, rows) if rows else None
+    return rows, entries
+
+
+def cells(value):
+    return str(value).replace('|', '\\|').replace('\n', ' ')
+
+
+def histogram_table(rows, entries):
+    lines = ['| Class | Refused definitions | Distinct causes | Most frequent cause | Examples |',
+             '|---|---:|---:|---|---|']
+    for row in rows:
+        lines.append('| '+' | '.join(cells(row[key]) for key in
+                                      ('class', 'definitions', 'causes', 'top_cause', 'examples'))+' |')
+    if not rows:
+        lines.append('| — | None recorded | — | — | — |')
+    lines += ['', 'Exported entries by tier: '+' '.join(name+' '+str(count)
+                                                         for name, count in sorted(entries.items()))+'.']
+    return lines
 
 
 def main():

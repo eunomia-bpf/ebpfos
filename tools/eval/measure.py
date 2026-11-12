@@ -769,6 +769,15 @@ def publish_measurement(config, output, raw, rows, status, error, stage, definit
     failures = failure_classes(rows, include_live=bool(config.get('live') or config.get('runtime')))
     write_tiers(report/'failure-classes.csv', [dict(row, raw=str(raw)) for row in failures],
                 fieldnames=['phase', 'failure_class', 'evidence', 'definitions', 'examples', 'raw'])
+    # The verifier's own classes over the whole image: every refused definition,
+    # largest class first, so a lowering fix starts from the largest. A tree
+    # measurement names its export records; a supplied-image measurement has none.
+    tree = config.get('tree')
+    refusals = histogram = None
+    if tree and Path(tree).is_dir():
+        from tools.eval.refusals import histogram_table, refusal_histogram
+        refusals, entries = refusal_histogram(Path(tree), report/'refusal-histogram.csv')
+        histogram = (refusals, entries)
     receipt = dict(status=status, stage=stage, error=error, raw=str(raw),
                    definition_image=definition_image,
                    step_seconds=seconds,
@@ -820,6 +829,14 @@ def publish_measurement(config, output, raw, rows, status, error, stage, definit
               'Each class counts original C definitions, not exported copies. Classes are sorted largest first. '
               '[Complete class table](failure-classes.csv). Stage-wide errors remain in result.json; '
               'unattempted stages are not failures.']
+
+    if histogram:
+        from tools.eval.refusals import histogram_table
+        lines += ['', 'Refused definitions by verifier class, over the whole image '
+                  '(every refused definition once, largest class first; the export\'s own '
+                  'terminating diagnostic and the shared classifier name each one; '
+                  '[full table](refusal-histogram.csv)). A fix starts from the largest class:'] + \
+                 [''] + histogram_table(*histogram)
     for evidence, title in [('observed', 'Observed failures'), ('unrecorded', 'Unavailable per-definition evidence')]:
         selected = [row for row in failures if row['evidence'] == evidence]
         lines += ['', title+':', '', '| Phase | Class | Definitions | Examples |', '|---|---|---:|---|']
@@ -863,6 +880,7 @@ def measurement_main(argv=None):
     parser.add_argument('--out', type=Path, default=ROOT/'experiments/measure')
     parser.add_argument('--raw', type=Path)
     parser.add_argument('--resume', action='store_true', help='finish reporting the latest attempt; reuse recorded stage outcomes')
+    parser.add_argument('--rung', help='label for the supplied make-tree measurement recipe')
     parser.add_argument('--live-raw', type=Path,
                         help='join the live transaction already retained in this raw folder instead of running it again')
     parser.add_argument('--ladder', type=Path,
