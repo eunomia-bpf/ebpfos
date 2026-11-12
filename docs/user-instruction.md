@@ -1863,3 +1863,5 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-12 18:58Z (quoting the coordinator's memory line that the eBPFOS paper would be changed directly): "eBPFOS 论文直接改,不再等同意。论文不能改. 除非我同意."
 
 - 2026-11-12 19:00Z: "我们要求 12.1 挂 website 完稿, 按照 osdi 的标准要求."
+
+- 2026-11-12 19:02Z: "论文里面不要提及和区分任何 AI vs 人类, 我们要作为一个整体. 另外在 server manager 和所有 git workspace 里面要求确保有 git hook 拦截所有 commit message 里面的 co-authoer, 删掉 co-authoer 这句话."
