@@ -66,8 +66,10 @@ def main():
     subprocess.run(['clang-18', '-static', '-O2', str(HERE/'syscall-bench.c'), '-o', str(bench)], check=True)
     (raw/'body.c').write_text('int main(void) { return 0; }\n')
     subprocess.run(['clang-18', '-static', '-O2', str(raw/'body.c'), '-o', str(body)], check=True)
-    loops = '\n'.join('/syscall-bench %s %d > /output/%s.csv' % (mode, count, mode)
-                      for mode, count in MODES.items())
+    # The read mode needs a file that exists in this guest; every mode gets the
+    # same environment so a missing variable can never be the difference.
+    loops = '\n'.join('BENCH_FILE=/tmp/payload /syscall-bench %s %d > /output/%s.csv'
+                      % (mode, count, mode) for mode, count in MODES.items())
     launch = LAUNCH.format(loops=loops)
     subprocess.run(['bash', '-n'], input=launch, text=True, check=True)
     rows = []
@@ -82,7 +84,8 @@ def main():
               memory_mib=2048, staging_root=raw/'staging')
         measured = {}
         for mode in MODES:
-            # The guest's /output becomes out/<label>/, one .gz per file.
+            # guest(out, out, ...) writes the run under out/<label>/, and the
+            # label is the image name, so its /output sits at out/<image>/.
             import gzip
             packed = out/image/(mode+'.csv.gz')
             if not packed.is_file():
