@@ -1539,11 +1539,25 @@ gap, not a defect in the component:
 | `inputs/components/components.csv` | 2026-11-11 06:51 |
 | `units/compilation.json` (after VERIFIED's rebuild) | 2026-11-12 08:39 |
 
-The catalog was discovered against the 11-11 units; the linker joins its
-members to the 11-12 lowered IR, and the two disagree about that function's
-source type. `__alloc_frozen_pages_noprof` appears in exactly one unit of the
-current compilation, so this is not a duplicate-definition artefact: the
-catalog's recorded unit for it is stale.
+**Corrected 2026-11-12:** the timestamp gap was my first reading and it was
+wrong — a fresh discovery on the rebuilt units (`make components`, job 500)
+reproduced the same message. The cause is two defects in the source-type
+comparison itself (`tools/componentizer/component_link/unit_types.h`):
+
+- `sameSourceAnnotations` compared `DINodeArray` *pointers*, which can never
+  be equal across two separately parsed modules, so every annotated type
+  appearing in two units was refused. It now compares what the annotations
+  say (`bpf:abi-align:8`, tag names and their operands).
+- a unit carries private copies of its own inlined callees named
+  `__wk_btf_<hex of the source name>` (`whole_kernel/btf_function_names.h`);
+  the comparison treated the declaration and that copy as two different
+  source functions and refused. It now decodes the name and treats them as
+  one function, whose source type is the same by construction.
+
+Fixed in `8f4742bd1d`. With it the failing pair links to an 846,464-byte
+object and the whole 554-member `ext4_file_operations` closure to
+64,797,660 bytes, and `prepare.py` builds that closure (215,424 bytes
+baseline against 564,664 bytes candidate, executable code changed).
 
 So the composition boot on the current image needs, in this order:
 
