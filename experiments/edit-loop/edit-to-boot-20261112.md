@@ -150,8 +150,21 @@ solid figure each: the kernel builds incrementally with a real edit
 `lower_unit` processes and the pipeline has not yet cleared it twice in a row
 on this host.
 
-Pipeline run 5: **job 605**, heavy group, 40 GiB, same commits
-(`steps-edit-to-boot5`).
+Pipeline run 5 (`steps-edit-to-boot5`, job 605) failed in 107 s at the same
+`units/0_10004` codegen bug.
+
+Pipeline run 6 (`steps-edit-to-boot6`, job 607) ran the **fixed** compiler and
+cleared units and preparation, then failed in the export stage at **2,317 s
+(38.6 min)** with `export batches failed`. Its receipt records 1,989 failures,
+of which 1,985 carry **no verifier verdict at all** — their batches' guests did
+not finish (`RuntimeError: run guest incomplete`) — and only four carry a load
+error (`-524` twice, `-62` a killed worker, `-12` once). Eight concurrent
+guests inside one 40 GiB job is the likely cause, so the export width, not the
+image, is what failed.
+
+So the per-stage times from run 6 are: units and preparation cleared; export
+started at roughly 8 minutes and ran about 30; the run ended at 2,317 s. A
+per-stage total needs one more run with a narrower export.
 
 ### The unit that stopped runs 4 and 5: a compiler bug I had introduced
 
