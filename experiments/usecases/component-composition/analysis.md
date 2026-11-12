@@ -2231,3 +2231,21 @@ The two applications were pids 84 and 85. Their before/after snapshots:
 So **the same pid** (84) ran for 310 s across all six phases, and its output
 stream advanced from 3 to 25,790 lines while three versions were published and
 restored underneath it. Continuity is observed, not assumed.
+
+### Two further measurements on version sources
+
+**A release-derived body differs in source and not in code.** `versions.py
+--holder function:alloc_pid --release v7.0` on the current tree splices
+`alloc_pid`'s v7.0 source (`source_changed: ["alloc_pid"]`) and reports
+`code_changed: []`: the optimizer produces the same machine code from the two
+releases. This is the same conclusion the earlier whole-closure sweep reached
+from the other direction, now measured on one holder through the current tree.
+
+**The stale `pair-288` packages do not load on this image.** Judged on their
+objects they pass every condition (`bio_add_page`, 1 method body differs), but
+in a boot the loader returns 1 for every phase with
+`pipeline bug: load object-0.o: Permission denied (-13)` and
+`processed 16 insns`: the objects were built against a different image and the
+verifier refuses them. So a release pair must be rebuilt through the current
+tree before it can boot; their judge verdicts are still valid as version
+comparisons.
