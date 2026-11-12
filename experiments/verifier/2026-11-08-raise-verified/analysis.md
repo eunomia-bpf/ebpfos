@@ -1282,6 +1282,13 @@ baseline, including all row contents; the existing 4,804 differing functions
 remain differences, not an equivalence proof. Raw diagnostic data and shallow
 BTF model are at `raw/verified-fields-20261112T133331Z`.
 
+Job 543 subsequently passed all six loop controls (25 s), the real BTF controls
+(4 s), and the corrected field report (18 s). Its published membership rows retain
+typedef and type-tag spellings and clear overwritten register observations;
+47 rows gain their exact scalar alias names, while all counts and the largest
+group remain unchanged. The current table comes from
+`raw/verified-fields-20261112T145539Z`; both raw versions remain retained.
+
 The [field table](field-loads/field-type-groups.csv) partitions all **3,620 distinct
 definitions**, with both paginated membership CSVs retained beside it. Base classes
 include 2,358 `mem`, 226 `rdonly_untrusted_mem`, and 66 `rdonly_mem`. There are 2,320
