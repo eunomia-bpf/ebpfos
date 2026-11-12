@@ -3,6 +3,7 @@
 // The publisher owns assumption validity; the original entry ABI is retained.
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "code_dependencies.h"
+#include "../whole_kernel/native_sequence_inputs.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Transforms/IPO/GlobalDCE.h"
 #include "llvm/Transforms/IPO/StripDeadPrototypes.h"
@@ -128,6 +129,16 @@ int main(int argc, char **argv) {
      pending.push_back(callee);
   for(auto &function:*module)
    if(!function.isDeclaration() && !reached.count(&function))function.deleteBody();
+  // Inline assembly names a constant by the kernel symbol of its allocation.
+  // Linking units that carry the same native string keeps one copy under that
+  // name and renames further copies "name.N", which no kernel symbol answers.
+  // Repoint every asm operand to the base-named copy here, before dead-code
+  // elimination can drop that copy because no body references it: the loader
+  // resolves the operand's name in the running kernel's symbol table, and a
+  // private closure that keeps only the ".N" spelling is unloadable
+  // (measured: object-0.o kept 463 suffixed copies and left .str.4.28224
+  // undefined).
+  ebpfos::canonicalizeNativeSequenceConstants(*module);
   // Whole-module retention lists describe the original kernel, not this
   // private closure. Ordinary LLVM DCE then removes unrelated shared data.
   for(auto name:{"llvm.used","llvm.compiler.used"})
