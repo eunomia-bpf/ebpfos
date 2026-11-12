@@ -5,6 +5,6 @@
     "runtime/work-batch-004-c00",
     "runtime/work-batch-004-c00-a-a-a-a-b-a-b-b-b-a"
   ],
-  "timeout_seconds": 180,
+  "timeout_seconds": 900,
   "scope": "Original failing batch and the isolated __folio_put transaction, plus executable generic branch encoding and restoration controls. Uses the one current Native base."
 }

@@ -40,12 +40,17 @@ EXCLUDED = {'planned': set(), 'export_failed': set(), 'retired_init_text': set()
 ARMS = {'native': ('native', None), 'runtime': ('native', 'entry_link'), 'aot': ('aot', 'kernel_rule')}
 
 
-def launch(mode):
+def launch(mode, progress=False):
     link = ''
     if mode == 'entry_link':
         link = '/cand/image-link --result /output/transaction.json /cand/image.tsv -- '
     elif mode == 'kernel_rule':
         link = '/cand/image-link --result /output/transaction.json --cgroup /sys/fs/cgroup/a /cand/image.tsv -- '
+    # Focused diagnostics retain the loader's per-object progress even when
+    # a guest cannot export its filesystem. Keep the controller's exit code.
+    progress = progress and bool(mode)
+    pipefail = 'set -o pipefail\n' if progress else ''
+    output = '| /bin/busybox tee /output/link.out' if progress else '> /output/link.out'
     return f"""exec 2>/output/controller.stderr
 /bin/busybox ln -s busybox /bin/sh
 /bin/busybox mkdir -p /tmp /sys/fs/cgroup
@@ -54,7 +59,7 @@ def launch(mode):
 /bin/busybox mkdir /sys/fs/cgroup/a
 /bin/busybox mkdir -p /dev/shm
 /bin/busybox mount -t tmpfs none /dev/shm
-{link}/bin/sh -c '/bin/sh /workload.sh > /output/during.txt' > /output/link.out
+{pipefail}{link}/bin/sh -c '/bin/sh /workload.sh > /output/during.txt' {output}
 echo $? > /output/link.rc
 /bin/busybox dmesg > /output/dmesg
 exit 0
@@ -116,6 +121,7 @@ def main():
     parser.add_argument('--timeout', type=int, default=3600)
     parser.add_argument('--split', type=int, default=1, help='cut every batch into this many transactions')
     parser.add_argument('--no-isolate', action='store_true', help='retain a failed focused transaction without recursively halving it')
+    parser.add_argument('--progress', action='store_true', help='mirror loader progress to the serial log, preserving its exit status')
     parser.add_argument('--from-work', action='append', default=[], help='PRIOR_RAW/ARM/work-LABEL whose image.tsv is the whole plan (repeat); replaces the export batches')
     parser.add_argument('--exclusions-only', action='store_true', help='write exclusions.json and stop')
     parser.add_argument('--samples', type=int, default=100000, help='most instruction-pointer samples per guest')
@@ -232,7 +238,7 @@ def main():
                     # The launch payload is rebuildable scratch (60 MB per
                     # guest); raw keeps only the receipts, which is what the
                     # summary reads.
-                    guest(work, raw/arm/label, inputs/(kernel+'.bzImage'), supplied, launch(mode), 'run',
+                    guest(work, raw/arm/label, inputs/(kernel+'.bzImage'), supplied, launch(mode, args.progress), 'run',
                           memory_mib=4096, timeout_seconds=timeout or args.timeout, retire_staging=True,
                           staging_root=Path(control)/'staging',
                           kernel_args='loglevel=7' if args.only and args.split == 1 else '',

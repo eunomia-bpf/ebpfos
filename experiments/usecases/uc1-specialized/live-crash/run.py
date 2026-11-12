@@ -40,8 +40,9 @@ def main():
     if guest_code != '0':
         raise RuntimeError('KVM branch controls returned '+guest_code)
     command = [sys.executable, ROOT/'experiments/measure/live_transaction.py', '--tree', tree,
-               '--raw', out/'replay', '--workers', str(args.workers), '--no-isolate',
-               '--timeout', str(config['timeout_seconds']), '--samples', '1',
+               '--raw', out/'replay', '--workers', str(args.workers), '--no-isolate', '--progress',
+               '--timeout', str(config['timeout_seconds']), '--samples', '3600',
+               '--sample-delay', '1', '--sample-interval', '0.25',
                '--only', 'native:batch-004-c00', '--only', 'runtime:batch-004-c00']
     for transaction in config['transactions']:
         command += ['--from-work', tree/config['source_run']/transaction]

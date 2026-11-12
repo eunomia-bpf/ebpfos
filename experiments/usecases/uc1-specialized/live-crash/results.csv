@@ -1,0 +1,7 @@
+job,configuration,check,result,tier,raw
+542,01-minimal,canonical-link-unit,passed,,/workspaces/store/trees/edit-loop-native/raw/usecase-live-proof-01-minimal-20261112-0900-76866b5315/unit-controls.txt
+542,01-minimal,native-entry-host-controls,42 passed,,/workspaces/store/trees/edit-loop-native/raw/usecase-live-proof-01-minimal-20261112-0900-76866b5315/host-controls.txt
+542,01-minimal,native-entry-kvm-controls,42 passed; exit 0,,/workspaces/store/trees/edit-loop-native/raw/usecase-live-proof-01-minimal-20261112-0900-76866b5315/branches/run/controls.txt.gz
+542,01-minimal,isolated-folio-release,published and restored; Native output matched,trusted,/workspaces/store/trees/edit-loop-native/raw/usecase-live-proof-01-minimal-20261112-0900-76866b5315/replay/runtime/batch-004-c00-a-a-a-a-b-a-b-b-b-a/run/transaction.json.gz
+542,01-minimal,original-full-transaction,incomplete; 180-second console inactivity timeout,,/workspaces/store/trees/edit-loop-native/raw/usecase-live-proof-01-minimal-20261112-0900-76866b5315/replay/runtime/batch-004-c00/run-serial.log.gz
+542,01-minimal,overall-proof-target,failed; full transaction incomplete,,/workspaces/store/trees/edit-loop-native/raw/steps-usecase-01-minimal-20261112-0900-76866b5315/usecase-live-proof.log

@@ -28,7 +28,7 @@ published by the existing measurement path, not estimated from these statuses.
 
 | Work | Owner / status | Remaining acceptance |
 |---|---|---|
-| Minimal configuration live caller corruption, then per-file/process specialization | USECASE | Preserve decoded conditional caller branches during publication; replay the retained allocator crash in KVM, then profile removable work on the minimal, network and file systems configurations in CONFIGS order using the single shared tree. |
+| Minimal configuration live caller corruption, then per-file/process specialization | USECASE | Generic displacement repair and isolated release replay pass in KVM; the full transaction timed out and is being traced ([evidence](../experiments/usecases/uc1-specialized/live-crash/analysis.md)). Finish that replay, then profile removable work on the minimal, network and file systems configurations in CONFIGS order using the single shared tree. |
 | A3d: configured source ladder | IMAGE / RUNG2 | Share UNITS extraction/cache and keep each matching native oracle; later-rung preparation is not acceptance. Results come from the [generated table](function-status.md). |
 | Runtime component publication | LINK; MEASURE owns numbers | Continue the sole matching runtime composition and inline-holder closure. Keep the operator-authorized unlocked continuation and shared Source concurrency. Results come from the [generated table](function-status.md). LIVE owns AOT live replacement. |
 | AOT live replacement | LIVE | Complete matching publication and rollback; results come from the [generated table](function-status.md). [Input scope and history](../experiments/aot/liveaot/current-rungs/analysis.md). |
