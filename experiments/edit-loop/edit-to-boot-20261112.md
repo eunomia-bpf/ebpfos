@@ -75,7 +75,7 @@ What the pair therefore establishes, and what it does not:
 Corrected 2026-11-12 after VERIFIED's note that job 485's `sed` failed. The
 earlier version of this section called 208 s the edit's cost; it is the floor.
 
-## The real edit, committed and attempted (CORE, 21:55)
+## The real edit, committed and measured twice (CORE)
 
 The 208 s figure was a no-edit floor. A real edit was made and committed:
 
@@ -84,7 +84,7 @@ The 208 s figure was a no-edit floor. A real edit was made and committed:
   comparison instead of a 64-byte memset on a path that then fails. One
   statement moved, nothing else; parent `7845b7658d`.
 
-Pipeline run (`steps-edit-to-boot`, job 596):
+Pipeline run 1 (`steps-edit-to-boot`, job 596):
 
 ```
 Kernel: arch/x86/boot/bzImage is ready  (#1)
@@ -105,6 +105,8 @@ What is established: a source edit to one definition reaches a built kernel in
 under 235 s including whatever stages completed. What is not: the full
 edit-to-boot figure, because the run stopped before `units` and `export`.
 
-Two things to do next, in order: wait for that lane's `units.mk` edit to be
-committed or withdrawn, then re-run the same command on the same commits (the
-kernel edit is committed, so the run is reproducible).
+VERIFIED identified that failure as its own transient `units.mk` edit and
+committed the fix at 21:03 (`f5bebe8565`); its job 597 then passed in 24 s, and
+it confirmed kernel `948ca580a7` matches the current parent pin.
+
+Pipeline run 2 on the same commits: **job 598**, `steps-edit-to-boot2`.
