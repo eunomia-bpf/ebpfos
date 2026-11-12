@@ -3,6 +3,7 @@
 #include "call_witness.h"
 #include "kernel_symbol_addresses.h"
 #include "../btf/btf_debug_types.h"
+#include "../whole_kernel/fixed_arity_calls.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Verifier.h"
 #include <fstream>
@@ -24,6 +25,60 @@ int main(int argc,char **argv) {
   std::ofstream(argv[1],std::ios::binary).write(static_cast<const char *>(bytes),size);
   btf__free(native);setenv("EBPFOS_TYPE_BTF",argv[1],1);
   unsigned errors=0;
+  for (bool source : {false,true}) {
+    LLVMContext context;Module module("fixed-arity",context);
+    module.setDataLayout("e-p:64:64-i64:64-n32:64");
+    auto *word=Type::getInt64Ty(context);
+    auto *ptr=PointerType::getUnqual(context);
+    auto *target=Function::Create(FunctionType::get(word,{ptr},true),
+        GlobalValue::ExternalLinkage,"variadic_target",module);
+    target->setSection(".ksyms");
+    if(source)component_link::describePrivateSubprogram(*target,true);
+    auto *owner=Function::Create(FunctionType::get(word,{ptr},false),
+        GlobalValue::ExternalLinkage,"caller",module);
+    auto *personality=Function::Create(FunctionType::get(Type::getInt32Ty(context),true),
+        GlobalValue::ExternalLinkage,"personality",module);
+    owner->setPersonalityFn(personality);
+    IRBuilder<> b(BasicBlock::Create(context,"entry",owner));
+    auto *defined=Function::Create(FunctionType::get(word,{word},true),
+        GlobalValue::InternalLinkage,"defined",module);
+    IRBuilder<> body(BasicBlock::Create(context,"entry",defined));
+    body.CreateRet(defined->getArg(0));
+    auto *bodyCall=b.CreateCall(defined,{b.getInt64(5)});
+    auto *one=b.CreateCall(target,{owner->getArg(0)});
+    SmallVector<Value *,2> arguments{owner->getArg(0),b.getInt64(7)};
+    SmallVector<Value *,1> payload{b.getInt32(3)};
+    SmallVector<OperandBundleDef,1> bundles{OperandBundleDef("deopt",payload)};
+    auto *two=b.CreateCall(target->getFunctionType(),target,arguments,bundles);
+    auto *other=b.CreateCall(target,{owner->getArg(0),ConstantPointerNull::get(ptr)});
+    auto *normal=BasicBlock::Create(context,"normal",owner);
+    auto *unwind=BasicBlock::Create(context,"unwind",owner);
+    auto *invoke=b.CreateInvoke(target,normal,unwind,
+        {owner->getArg(0),b.getInt64(9),b.getInt32(1)});
+    b.SetInsertPoint(normal);b.CreateRet(invoke);
+    b.SetInsertPoint(unwind);
+    auto *landing=b.CreateLandingPad(StructType::get(context,{ptr,b.getInt32Ty()}),0);
+    landing->setCleanup(true);b.CreateResume(landing);
+    auto before=owner->getInstructionCount();
+    bool pass=fixedArityCalls(module)==4 && fixedArityCalls(module)==0 &&
+        bodyCall->getCalledFunction()==defined && defined->isVarArg() &&
+        owner->getInstructionCount()==before && two->getNumOperandBundles()==1 &&
+        invoke->getNormalDest()==normal && invoke->getUnwindDest()==unwind;
+    std::set<Function *> clones;
+    SmallVector<CallBase *,4> calls{one,two,other,invoke};
+    for(CallBase *call : calls) {
+      auto *callee=call->getCalledFunction();clones.insert(callee);
+      auto *scope=callee->getSubprogram();
+      pass &= !callee->isVarArg() && callee->arg_size()==call->arg_size() &&
+          nativeImportTarget(*callee)=="variadic_target" && scope && scope->getType() &&
+          scope->getType()->getTypeArray().size()==call->arg_size()+1 &&
+          scope->getName()==callee->getName();
+      if(scope && scope->getType()) for(unsigned i=1;i<scope->getType()->getTypeArray().size();++i)
+        pass &= scope->getType()->getTypeArray()[i]!=nullptr;
+    }
+    pass &= clones.size()==4 && !verifyModule(module,&errs());
+    errors+=!pass;std::cout<<"fixed_arity_"<<source<<','<<pass<<'\n';
+  }
   {
     LLVMContext context;
     auto *id=ConstantInt::get(Type::getInt32Ty(context),17);
@@ -157,5 +212,5 @@ int main(int argc,char **argv) {
     }
     errors+=!pass;std::cout<<"address_"<<test.str()<<','<<pass<<'\n';
   }
-  std::cout<<"COMPLETED,23,errors,"<<errors<<'\n';return errors ? 1:0;
+  std::cout<<"COMPLETED,25,errors,"<<errors<<'\n';return errors ? 1:0;
 }

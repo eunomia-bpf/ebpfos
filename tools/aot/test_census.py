@@ -645,6 +645,24 @@ def test_boot_body_and_native_call_survive_packaging(tmp_path):
     # same NativeSet identity while keeping distinct relocation contracts.
     subprocess.run([build('native_set/test_compiler_imports.cpp'),
                     tmp_path/'callback-imports.btf'], check=True)
+    # Real BPF emission must describe each fixed-arity extern even when the
+    # source declaration has no DISubprogram (the whole-image crash case).
+    from tools import toolchain
+    from tools.componentizer.btf.btf_report import read_btf
+    varargs=tmp_path/'varargs.c'
+    varargs.write_text('extern long variadic(void *,...);\n'
+        'long arity_entry(void *p){return variadic(p)+variadic(p,7L)+'
+        'variadic(p,(void *)0)+variadic(p,9L,3L);}\n')
+    raw=tmp_path/'varargs.bc';packaged=tmp_path/'varargs-packaged.bc'
+    subprocess.run(['clang-18','-target','bpf','-O1','-g','-emit-llvm','-c',varargs,'-o',raw],check=True)
+    subprocess.run([build('../aot/census_unit.cpp'),raw,'arity_entry',packaged],check=True)
+    for label,unit in [('raw',raw),('packaged',packaged)]:
+        obj=tmp_path/('varargs-'+label+'.o')
+        subprocess.run([toolchain.path('bpf-codegen'),unit,'-o',obj],check=True)
+        functions=read_btf(obj,tool=toolchain.path('btf-versions'))['functions']
+        prototypes=[json.loads(row['prototype']) for name,rows in functions.items()
+                    if name=='variadic' or name.startswith('variadic___') for row in rows]
+        assert sorted(len(row[2]) for row in prototypes)==[1,2,2,3],prototypes
     source = tmp_path/'boot.c'
     source.write_text('''
 extern long callee(long, long, long, long, long, long);

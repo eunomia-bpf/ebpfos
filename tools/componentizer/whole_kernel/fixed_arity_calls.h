@@ -22,6 +22,7 @@
 #include <map>
 #include <llvm/ADT/STLExtras.h>
 #include "../native_import_names.h"
+#include "../component_link/private_subprograms.h"
 #include <string>
 #include <vector>
 
@@ -32,7 +33,7 @@ inline unsigned fixedArityCalls(llvm::Module &module) {
   using namespace llvm;
   std::vector<Function *> variadic;
   for (Function &function : module)
-    if (function.isVarArg()) variadic.push_back(&function);
+    if (function.isDeclaration() && function.isVarArg()) variadic.push_back(&function);
 
   unsigned redirected = 0;
   for (Function *function : variadic) {
@@ -42,6 +43,7 @@ inline unsigned fixedArityCalls(llvm::Module &module) {
     // name, so the loader still matches it.
     std::map<FunctionType *, Function *> clones;
     const std::string originalName = function->getName().str();
+    const std::string originalTarget = nativeImportTarget(*function).str();
     std::vector<std::pair<CallBase *, unsigned>> sites;
     for (User *user : function->users()) {
       auto *call = dyn_cast<CallBase>(user);
@@ -68,50 +70,38 @@ inline unsigned fixedArityCalls(llvm::Module &module) {
           function->setName(originalName + ".variadic");
           steppedAside = true;
         }
-        // Declarations only: the kernel supplies the body, and one symbol can
-        // carry several declarations in LLVM as long as the names differ. The
-        // first keeps the exact kernel name, which is what the verifier
-        // resolves; the rest are aliases of it under a suffixed name.
+        // The existing native-import flavor mechanism gives each physical
+        // signature a distinct ELF/BTF name while retaining one native target.
+        const std::string name = nativeImportName(module, originalName, type);
         auto *clone = Function::Create(type, function->getLinkage(),
-                                       originalName, module);
-        // The clone's name must exist as a BTF row, because the loader
-        // resolves each .ksyms extern through BTF by its ELF name. The ksym
-        // declaration tag is what makes the backend emit that row, and it has
-        // to name the clone itself rather than the kernel symbol.
-        const std::string name = clones.empty() ? originalName
-            : originalName + ".arity" + std::to_string(clones.size());
-        if (name != originalName) clone->setName(name);
-        // The original may be an implicit declaration with no debug record
-        // at all - the module only ever calls it - so the clone builds one
-        // from the module's own compile unit. Without it the backend emits no
-        // BTF row, and the loader resolves a .ksyms extern through BTF.
-        DISubprogram *scope = function->getSubprogram();
-        if (!scope)
-          if (auto *units = module.getNamedMetadata("llvm.dbg.cu"))
-            if (units->getNumOperands()) {
-              auto *unit = cast<DICompileUnit>(units->getOperand(0));
-              scope = DISubprogram::get(module.getContext(), unit->getFile(), name, name,
-                                        unit->getFile(), 0, nullptr, 0, nullptr, 0, 0,
-                                        DINode::FlagPrototyped, DISubprogram::SPFlagZero,
-                                        nullptr, nullptr, nullptr, nullptr, nullptr, nullptr);
-            }
-        if (scope) {
-          SmallVector<Metadata *, 4> annotations;
-          annotations.push_back(MDTuple::get(module.getContext(), {
-              MDString::get(module.getContext(), "btf_decl_tag"),
-              // The loader resolves each extern through BTF by its ELF name,
-              // and any BTF type of that name satisfies it, so the tag names
-              // the clone itself; the kernel symbol is on the base clone.
-              MDString::get(module.getContext(), ("ksym:name:" + name).c_str())}));
-          auto flags = scope->getSPFlags() & ~DISubprogram::SPFlagDefinition &
-                       ~DISubprogram::SPFlagLocalToUnit;
-          clone->setSubprogram(DISubprogram::get(
-              module.getContext(), scope->getScope(), name, name, scope->getFile(),
-              scope->getLine(), scope->getType(), scope->getScopeLine(),
-              scope->getContainingType(), scope->getVirtualIndex(),
-              scope->getThisAdjustment(), scope->getFlags() & ~DINode::FlagAllCallsDescribed,
-              flags, scope->getUnit(), scope->getTemplateParams(), scope->getDeclaration(),
-              nullptr, scope->getThrownTypes(), MDTuple::get(module.getContext(), annotations)));
+                                       name, module);
+        // Reuse the physical ABI describer, including declarations without
+        // source DI. A null DISubroutineType crashes BTFDebug. The new shape
+        // ends exactly at this call's arity; extra pointers describe void*,
+        // never invented pointees or memory contracts.
+        component_link::describePrivateSubprogram(*clone, true);
+        if (auto *physical = clone->getSubprogram()) {
+          auto *scope = function->getSubprogram();
+          if (!scope) scope = physical;
+          SmallVector<Metadata *, 8> signature;
+          for (auto *entry : physical->getType()->getTypeArray()) signature.push_back(entry);
+          if (auto *source = scope->getType()) {
+            auto original = source->getTypeArray();
+            for (unsigned i = 0; i < signature.size() && i < original.size() &&
+                 i <= function->arg_size(); ++i)
+              if (!i || original[i]) signature[i] = original[i];
+          }
+          DIBuilder debug(module, true);
+          auto *shape = debug.createSubroutineType(debug.getOrCreateTypeArray(signature));
+          clone->setSubprogram(DISubprogram::get(module.getContext(), scope->getScope(),
+              name, name, scope->getFile(), scope->getLine(), shape, scope->getScopeLine(),
+              scope->getContainingType(), scope->getVirtualIndex(), scope->getThisAdjustment(),
+              scope->getFlags() & ~DINode::FlagAllCallsDescribed,
+              scope->getSPFlags() & ~DISubprogram::SPFlagDefinition & ~DISubprogram::SPFlagLocalToUnit,
+              nullptr, scope->getTemplateParams(), scope->getDeclaration(), nullptr,
+              scope->getThrownTypes(), scope->getAnnotations()));
+          debug.finalize();
+          renameNativeImport(*clone, name, originalTarget);
         }
         // Only the argument-independent attributes carry over: the original's
         // parameter attributes describe its own, shorter signature.
@@ -126,31 +116,15 @@ inline unsigned fixedArityCalls(llvm::Module &module) {
         clone->setCallingConv(function->getCallingConv());
         // The clone carries the original's metadata, so the native binding
         // and the source prototype describe the same kernel function.
-        if (auto *row = function->getMetadata(LLVMContext::MD_dbg))
-          clone->setMetadata(LLVMContext::MD_dbg, row);
         for (const char *kind : {"ebpfos.source.value-abi"})
           if (auto *node = function->getMetadata(kind)) clone->setMetadata(kind, node);
         // The clone is a declaration: the body, if any, belongs to the
         // original and describes a variadic function's registers.
         found = clones.emplace(type, clone).first;
       }
-      // Build the call again with the clone as callee. A CallInst's function
-      // type cannot be edited in place, and a stale type is exactly what makes
-      // LLVM find the call's parameters disagreeing with its declaration.
-      SmallVector<Value *, 8> arguments(call->args());
-      auto *replacement = CallInst::Create(found->second->getFunctionType(),
-                                           found->second, arguments, "", call);
-      replacement->setCallingConv(call->getCallingConv());
-      replacement->setAttributes(call->getAttributes());
-      replacement->setDebugLoc(call->getDebugLoc());
-      if (auto *tail = dyn_cast<CallInst>(call)) {
-        replacement->setTailCallKind(tail->getTailCallKind());
-        replacement->copyMetadata(*tail);
-      } else {
-        replacement->copyMetadata(*call);
-      }
-      if (!call->use_empty()) call->replaceAllUsesWith(replacement);
-      call->eraseFromParent();
+      // LLVM updates the function type as well as the callee. Keep invoke
+      // successors, operand bundles, tail kind and every existing instruction.
+      call->setCalledFunction(found->second);
       ++redirected;
     }
   }

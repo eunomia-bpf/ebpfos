@@ -381,6 +381,11 @@ verified-package-controls:
 	  tools/aot/test_constant_copy.py::test_kernel_data_keeps_its_binding_through_the_import
 	$(PYTHON) -m tools.toolchain census-unit --output $(C)/census-unit
 
+verified-arity-controls:
+	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) \
+	  tools/aot/test_census.py::test_boot_body_and_native_call_survive_packaging
+	$(PYTHON) -m tools.toolchain bpf-codegen --output $(C)/bpf-codegen
+
 verified-storage-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) \
 	  tools/componentizer/native_set/test_native_memory_contracts.py::test_scalar_fragment_read_contract \
