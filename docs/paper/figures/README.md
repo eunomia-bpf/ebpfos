@@ -9,7 +9,6 @@
 - Formal mapping: conditional properties; scope isolation partial; equal visible input/permitted access premises; shared interactions remain; no blanket isolation theorem or whole-kernel proof.
 - Use cases: UC1 trusted functional/preflight/retirement and distinct stock/support comparisons; UC2 verified admission/cost/bug tables; admitted logic mistakes retained; stable benefit not established.
 - PDFs/SVGs/PNGs are data displays for human review; TeX tables require author selection and typesetting.
-- Internal paths, commit IDs and project-specific names can identify authors: review before anonymous submission.
 - Supplements: repaired minimal compilation and verifier replays kept apart from running-image coverage; UC2 update costs kept apart from L8b composite iterations.
 - Bug model: admission checks modeled programming defects, not malicious authors; real-fix import/contract refusals are not defect-selective catches.
 

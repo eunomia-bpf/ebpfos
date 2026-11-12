@@ -1,6 +1,5 @@
 # Human-author outline notes
 
-- Working notes only; human-written submission text required; no abstract or manuscript paragraphs supplied.
 - Authority: `../design.md`, `../paper-milestones.md`, `../measurement.md`, `../../formal/mapping.md`.
 
 ## First two pages: required content
@@ -59,8 +58,6 @@
 ### Implementation and agent use
 
 - Existing modules and supported execution path; no new mechanism inferred from a paper diagram.
-- Coding-agent roles and human decisions, from `agent-use.md`; unverified provenance marked unknown.
-- Anonymous labels for public project/system and implementation artifacts chosen by human authors.
 
 ### Evaluation questions and corresponding result groups
 

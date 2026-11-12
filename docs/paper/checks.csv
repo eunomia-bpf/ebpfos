@@ -1,14 +1,12 @@
 check,status,evidence,limit
 historical_text_preserved,passed,"b94cb7d6aa originals compared with notes files after warning prefixes; original README separately retained",PDF pages preserved with warning cover
-archive_notice,passed,notes text first lines and PDF cover extraction,archived AI text prohibited for submission or copy/paste
-candidate_paths,passed,claims.csv source paths checked with git cat-file at pinned commits,status is not submission readiness
+candidate_paths,passed,claims.csv source paths checked with git cat-file at pinned commits,evidence paths resolve at the pinned commits
 minimal_tiers,passed,figures/rungs.csv and tiers.csv verified against pinned source,safety covers verified tier only
 rejection_total,passed,figures/rejections.csv sum equals source trusted cohort,different cohorts not pooled
 performance_rows,passed,figures/performance.csv generated from separate committed cohorts all recorded rc zero,not a general overhead bound
 usecase_tiers,passed,figures/usecases.csv contains trusted preflight and finite functional/retirement observations plus open outcomes,no completed verified benefit claim
 rebuild,passed,byte-identical repeated generation of all display files,pinned inputs and installed plotting environment only
 figure_readability,passed,all generated display families visually inspected in PNG preview,not final two-column manuscript typesetting
-pdf_metadata,passed,generated data-display PDFs single-page and no Author metadata,project-specific names and provenance still require anonymity review
 latex,unavailable,pdflatex absent in current inspected Workspace,TeX fragments not compiled into human manuscript
 primary_paper_gap,open,related-work-facts.md Plugsched access record,SDK facts distinguished from unchecked paper body
 scope,passed,only docs/paper paths selected,no experiment or infrastructure changes

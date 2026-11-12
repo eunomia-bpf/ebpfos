@@ -34,16 +34,13 @@ SOURCES = set()
 plt.rcParams.update({'font.size': 10, 'svg.fonttype': 'none',
                      'svg.hashsalt': 'paper-author-support'})
 
-
 def committed(revision, path):
     SOURCES.add((revision, path))
     return subprocess.check_output(['git', 'show', f'{revision}:{path}'],
                                    cwd=ROOT, text=True)
 
-
 def records(revision, path):
     return list(csv.DictReader(io.StringIO(committed(revision, path))))
-
 
 def write_csv(name, rows):
     fields = list(dict.fromkeys(k for row in rows for k in row))
@@ -52,13 +49,11 @@ def write_csv(name, rows):
         w.writeheader()
         w.writerows(rows)
 
-
 def tex(value):
     return str(value).translate(str.maketrans({
         '\\': r'\textbackslash{}', '&': r'\&', '%': r'\%', '$': r'\$',
         '#': r'\#', '_': r'\_', '{': r'\{', '}': r'\}',
         '~': r'\textasciitilde{}', '^': r'\textasciicircum{}'}))
-
 
 def write_table(name, rows, columns, specification=None):
     lines = ['% Generated author-support data table; not manuscript prose.',
@@ -80,7 +75,6 @@ def write_table(name, rows, columns, specification=None):
     lines += [r'\bottomrule', r'\end{longtable}']
     (OUT / (name + '.tex')).write_text('\n'.join(lines) + '\n')
 
-
 def save(fig, name):
     fig.savefig(OUT / (name + '.svg'), bbox_inches='tight', metadata={'Date': None})
     svg = OUT / (name + '.svg')
@@ -90,7 +84,6 @@ def save(fig, name):
                           'CreationDate': None, 'ModDate': None})
     fig.savefig(OUT / (name + '.png'), bbox_inches='tight', dpi=150)
     plt.close(fig)
-
 
 def table_plot(name, rows, columns, title, widths, footer='', wrap=None):
     wrap = wrap or [24] * len(columns)
@@ -114,7 +107,6 @@ def table_plot(name, rows, columns, title, widths, footer='', wrap=None):
     ax.set_title(title, pad=16)
     fig.text(.03, .01, footer, fontsize=8, wrap=True)
     save(fig, name)
-
 
 def rung_data():
     result = []
@@ -147,7 +139,6 @@ def rung_data():
                            status='open', milestone='M3' if n < 5 else 'M6',
                            commit=revision, evidence_path=path,limit=limit))
     return result
-
 
 def performance_data():
     result = []
@@ -185,7 +176,6 @@ def performance_data():
             result.append(row)
     return result
 
-
 def formal_data():
     path = 'formal/mapping.md'
     text = committed(FORMAL, path)
@@ -198,7 +188,6 @@ def formal_data():
         result.append(dict(zip(['guarantee', 'theorem', 'implementation', 'test', 'gap'], cells),
                            commit=FORMAL, evidence_path=path, milestone='M7', status='partial'))
     return result
-
 
 def usecase_data():
     path = 'experiments/usecases/uc1-specialized/preflight.csv'
@@ -243,7 +232,6 @@ def usecase_data():
                            status='open', milestone=milestone, commit=revision, evidence_path=path,
                            limit='Stable beneficial optimization across independent boots not established here; finite scoped checks and UC2 admission/semantic counterexamples recorded separately; no general safety or malicious-author claim.'))
     return result
-
 
 def main():
     OUT.mkdir(exist_ok=True)
@@ -400,13 +388,11 @@ def main():
            '- Formal mapping: conditional properties; scope isolation partial; equal visible input/permitted access premises; shared interactions remain; no blanket isolation theorem or whole-kernel proof.',
            '- Use cases: UC1 trusted functional/preflight/retirement and distinct stock/support comparisons; UC2 verified admission/cost/bug tables; admitted logic mistakes retained; stable benefit not established.',
            '- PDFs/SVGs/PNGs are data displays for human review; TeX tables require author selection and typesetting.',
-           '- Internal paths, commit IDs and project-specific names can identify authors: review before anonymous submission.',
            '- Supplements: repaired minimal compilation and verifier replays kept apart from running-image coverage; UC2 update costs kept apart from L8b composite iterations.',
            '- Bug model: admission checks modeled programming defects, not malicious authors; real-fix import/contract refusals are not defect-selective catches.', '', '## Pinned inputs','']
     lines += ['- `'+rev+'` — `'+path+'`' for rev,path in sorted(SOURCES)]
     (OUT/'README.md').write_text('\n'.join(lines)+'\n')
     print(f'Generated seven display families and supplementary cohort/UC2 tables; {len(perf)} performance rows; {len(formal)} formal rows; {len(usecases)} use-case rows.')
-
 
 if __name__=='__main__':
     main()

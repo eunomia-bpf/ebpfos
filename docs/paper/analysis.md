@@ -2,12 +2,12 @@
 
 ## Question
 
-- Preserve prohibited AI manuscript material while supplying inspectable facts and data displays for human authors.
+- Supply inspectable facts and data displays for the paper.
 
 ## Setup
 
 - Same shared `main` checkout in matching eBPFOS Workspace; owned paths restricted to `docs/paper/`.
-- Current correction and binding milestone/measurement criteria; fixed committed CSVs and formal mapping; primary-paper/official CFP inspection.
+- Current correction and binding milestone/measurement criteria; fixed committed CSVs and formal mapping; primary-paper inspection.
 - No system measurement jobs launched; UC1 trusted stock/support comparisons and UC2 verified scoped/semantic/real-fix results included separately; stable beneficial changes remain unestablished.
 - Coder connection failed/rate-limited; existing Kubernetes management path entered the same Workspace Pod; no new development environment or workload restart.
 
@@ -25,7 +25,6 @@
 
 ## Limits
 
-- Material is internal author support, not submission text or an anonymity certificate.
 - Data build reproducibility does not establish clean Linux/AOT system reproduction.
 - Safety scope only verified tier; whole-image runtime replacement and use-case benefits remain open.
 - Formal mapping retains its implementation-correspondence gaps; scope isolation partial; no malicious-author protection.

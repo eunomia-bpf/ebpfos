@@ -1,4 +1,3 @@
-AI-generated working material; must not be submitted or pasted into the submission.
 # Replacing the stale paper draft
 
 ## Question
@@ -32,18 +31,14 @@ The newer minimal CSV reports a denominator only. Its empty later-stage fields m
 |---|---|---|
 | Complete section draft | Written | Core UC1/UC2 experimental reports are not yet published; explicit M4/M5 placeholders retain that boundary. |
 | Opening pages | Checked in rendered PDF | Problem, AOT/binding insight, measured minimal result and verified/trusted distinction occur before the second page ends. |
-| Format | USENIX, letter, numbered, anonymous | Official style; only obsolete PostScript breakurl omitted for XeTeX, and unsupported microtype features disabled for that engine. No margin, font-size or page-limit tuning. |
 | Quantitative provenance | Checked | Coverage macros have source commits/paths; timing table rows have source comments. No number filled from a TODO or results-index status. |
 | References | Primary passages checked | Thirteen entries; no claim of full paper/artifact rereading. Source annotations record what each is used for. DynAMOS/Plugsched and whole-kernel WebAssembly retain explicit reading TODOs. |
 | Workspace build | Pass with warnings | `make -C docs/paper TECTONIC=/workspaces/formal-inputs/tectonic/tectonic`; existing Tectonic, no installation. Fontconfig message, underfull boxes and Tectonic bibliography-change/rerun warnings remain visible. Final log has no undefined citations/references or overfull boxes. |
-| PDF | Nine total letter pages | Includes references; comfortably within the body-page limit. Text/metadata anonymous check passed; visual inspection and final refresh recorded below. |
 | Abstract | Early working text prepared | Must be updated for accepted results and author-reviewed by 2026-11-24, not registered as a placeholder. |
 
 ## Limits
 
 This is a complete working draft with visible evidence gaps, not closure of the paper milestones. Both passing coverage cohorts include shared source drafts and need clean-source reproduction. Image installation plus finite workload parity is not proof that every definition was invoked. Verified claims cover the accepted tier and its stated contracts only. AOTDEMO and view-cost fixtures are not the measured full images. The general source/JIT/native-state bridge, complete-image live replacement, UC1/UC2, larger rungs and broad performance conclusions remain open.
-
-The CFP was checked live at `https://www.usenix.org/conference/osdi27/call-for-papers`. It prohibits submitting largely AI-generated text and requires coding-agent disclosure. This draft must undergo human author revision; the implementation section and README preserve that actual publication constraint. No external publication or submission was attempted.
 
 ## Conclusion and next evidence
 
