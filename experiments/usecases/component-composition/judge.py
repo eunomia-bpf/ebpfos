@@ -213,12 +213,19 @@ def main():
     cells = args.cells
     if cells and Path(cells).is_file():
         rows_of_cells = list(csv.DictReader(Path(cells).open()))
-        short = [row for row in rows_of_cells
-                 if int(row.get('disk_short') or row.get('short_reads') or 0) > 0]
+        # measure3.py's own perfile.csv: arm, stage, handle, cycle,
+        # elapsed_ns, short_reads. A cell that reads zero bytes on the file the
+        # version does not assume is what a wrongly dropped branch looks like.
+        def shorts(row):
+            return int(row.get('disk_short') or row.get('short_reads') or 0)
+        selected = [row for row in rows_of_cells
+                    if row.get('arm') in ('selected', 'specialized') or not row.get('arm')]
+        short = [row for row in selected if shorts(row) > 0]
         record('removes_reachable_code', 'pass' if not short else 'fail',
-               '%d of %d regression cells read zero or short (%s)'
-               % (len(short), len(rows_of_cells),
-                  ', '.join(row.get('cell') or row.get('name') or '?' for row in short[:3]) or 'none'))
+               '%d of %d selected-arm cells read zero or short (%s)'
+               % (len(short), len(selected),
+                  ', '.join('%s/%s/%s' % (row.get('stage', '?'), row.get('handle', '?'),
+                                          row.get('cycle', '?')) for row in short[:3]) or 'none'))
     else:
         record('removes_reachable_code', 'unknown',
                'no regression cells supplied; the dropped-branch check needs them')
