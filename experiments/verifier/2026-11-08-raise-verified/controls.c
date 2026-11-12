@@ -94,7 +94,11 @@ SEC("syscall") int context_control(void *context)
 	if (!fs) return 0;
 #endif
 #if CASE == 22
-	return ((volatile long *)fs)[1024];
+	/* Reuse the same pointer after option B promotes it on the first read.
+	 * Both header-exceeding reads need the existing probe load mode. */
+	long first = ((volatile long *)fs)[1024];
+	long second = ((volatile long *)fs)[1025];
+	return first + second;
 #else
 	return __builtin_preserve_access_index(fs->users);
 #endif
