@@ -717,12 +717,12 @@ Each row names an existing source module. Search the job, data type, pass name o
 | BTF's zero array count cannot distinguish a GNU zero-element array from a C flexible array. Retain that distinction from the source debug type; offsets alone must not relax an import contract. C++ observers use zero-sized arrays because they do not construct or access any flexible payload. | [btf_c_layouts.h](../tools/componentizer/btf/btf_c_layouts.h) |
 | Use normal LLVM debug nodes so recovered prototypes reach LLVM's BTF emitter. Recursive records are cached before their members are imported. | [btf_debug_types.h](../tools/componentizer/btf/btf_debug_types.h) |
 | Emit the actual prototype's type closure through libbpf, without C parsing. | [btf_header.c](../tools/componentizer/btf/btf_header.c) |
-| Read BTF type shapes, function descriptions and type versions using libbpf. | [btf_model.cpp](../tools/componentizer/btf/btf_model.cpp) |
-| Provide btf model compiler interfaces; entry points `canonical`, `sha256`, `writeJson`. | [btf_model.h](../tools/componentizer/btf/btf_model.h) |
+| Read BTF type shapes, function descriptions and type versions using libbpf; diagnostic field summaries retain nominal identities without recursive graph expansion. | [btf_model.cpp](../tools/componentizer/btf/btf_model.cpp) |
+| Provide BTF model interfaces, canonical JSON and shallow field descriptions; entry points `canonical`, `summaryShape`, `writeJson`. | [btf_model.h](../tools/componentizer/btf/btf_model.h) |
 | Retained SROA locations describe a scalar member inside the original C object. Project only an exact integer member; keep the full witness intact. | [btf_object_layout.h](../tools/componentizer/btf/btf_object_layout.h) |
 | Orchestrate the C++ BTF report tool; all type analysis stays in libbpf/C++. | [btf_report.py](../tools/componentizer/btf/btf_report.py) |
 | Internal helpers for the LLVM matching-image BTF analysis. | [btf_storage_types.h](../tools/componentizer/btf/btf_storage_types.h) |
-| Export BTF type versions and function descriptions as JSON. | [btf_versions.cpp](../tools/componentizer/btf/btf_versions.cpp) |
+| Export BTF type versions and function descriptions as JSON, with a bounded field-summary mode for refusal diagnostics. | [btf_versions.cpp](../tools/componentizer/btf/btf_versions.cpp) |
 | Provide build btf tools implementation. | [build-btf-tools.sh](../tools/componentizer/btf/build-btf-tools.sh) |
 | Provide build btf types implementation. | [build-btf-types.sh](../tools/componentizer/btf/build-btf-types.sh) |
 | Join component manifests with BTF field and ownership descriptions. | [field_ownership.cpp](../tools/componentizer/btf/field_ownership.cpp) |
@@ -2091,7 +2091,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Project saved census outcomes by explicitly recorded verifier options A-F. | [tiers.py](../tools/eval/whole_image/tiers.py) |
 | Prepare trusted bytecode and compare optional LLVM frame metadata. | [trusted.py](../tools/eval/whole_image/trusted.py) |
 | Scope offline verdict receipts to authority rows named by the loaded ELF. | [verdict_protocol.py](../tools/eval/whole_image/verdict_protocol.py) |
-| Stateless classification and parallel producer tracing of retained verifier diagnostics; no load policy. | [verifier_diagnostics.py](../tools/eval/whole_image/verifier_diagnostics.py) |
+| Classify retained verifier diagnostics and trace producers in parallel; join observed field-load bases to BTF field types and retain unresolved groups, without changing load policy. | [verifier_diagnostics.py](../tools/eval/whole_image/verifier_diagnostics.py) |
 | Stream the independent-body census to real KVM and RT, retaining named artifacts. | [whole_open.py](../tools/eval/whole_image/whole_open.py) |
 | Bound unfinished work and retire intermediates even on input loss. | [work_pool.py](../tools/eval/whole_image/work_pool.py) |
 
