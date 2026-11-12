@@ -75,6 +75,7 @@ $(T)/features.stamp: $(IN)/native.bzImage $(IN)/native.vmlinux
 # unit's result does. Each stage recipe depends on the tree's kernel.config,
 # so a configuration switch reruns exactly the stages the rung changes.
 units: native tools $(T)/units/compilation.json
+	$(UNITS) -j$(JOBS) all
 # Its time changes only when a per-CPU variable moves.
 $(IN)/percpu-layout.tsv: $(IN)/native.vmlinux tools/aot/tree.py
 	$(PYTHON) -m tools.aot.tree percpu-layout --tree $(T)
@@ -305,7 +306,10 @@ special-policy-summary:
 
 # A fresh verifier census reuses the existing lowered corpus. Only Native and
 # changed native BTF bindings can precede it; the units target is never run.
-.PHONY: verified-inputs verified-census verified-reload
+.PHONY: verified-inputs verified-census verified-reload verified-lower
+verified-lower: native
+	$(UNITS) -j$(JOBS) all
+
 verified-inputs: native
 	$(MAKE) -f tools/aot/tree.mk T=$(T) $(IN)/native.btf $(IN)/exporter/image_export
 	@if test $(IN)/native.btf -nt $(IN)/prepared/preparation.csv; then \
