@@ -1516,9 +1516,19 @@ Three consequences, all measured rather than argued:
    pool was selected from, and it is why the earlier composition runs could
    show behaviour change at all.
 
-So the claim's selection rule works, and its "differ across the whole
-closure" condition is the one still open: closure width and emitted
-difference work against each other on a clone carrying 14 nearby tags.
+**Verdict, recorded as the measured result (coordinator, 2026-11-12 09:55):
+versions taken from neighbouring Linux releases cannot differ across a whole
+closure.** 47 of 53 definitions of the widest closure have identical source,
+the optimizer erases the rest, and none of the 1,050 multi-member reached
+closures differs whole in any of the 14 releases the clone carries. Closure
+width and emitted difference work against each other at that distance.
+
+The version source for the composition experiment therefore changes to the
+project's own whole-closure transformation (per-process or per-file
+specialization, the mechanism of use case 1) as the primary source, an
+agent-proposed version for its own scope (the use case 2 pipeline) as the
+second. Both are judged against the claim's fail list and against byte-level
+differences per object.
 
 ### Why the composition boot needs a fresh discovery after a rebuild
 
