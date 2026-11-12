@@ -3,7 +3,7 @@
 #
 #   make -f tools/aot/tree.mk T=<tree> [KERNEL=<kernel checkout>] [JOBS=16] <target>
 #
-#   sync      copy changed kernel files into T/kernel; unchanged files keep their time
+#   sync      point T/kernel at the project's sole kernel submodule
 #   native    Kbuild in T/build, which relinks only when a source changed
 #   tools     compiler tools from the shared Ninja build
 #   units     Source units (tools/aot/units.mk)
@@ -326,7 +326,8 @@ verified-loop-controls:
 	  tools/eval/test_measure.py::Measurement::test_original_definitions_exclude_aliases_and_generated_helpers \
 	  tools/aot/test_census.py::test_aot_plan_keeps_the_production_target_binding \
 	  tools/aot/test_census.py::test_boot_body_and_native_call_survive_packaging \
-	  tools/aot/test_export.py::test_export_cli_forwards_inputs_to_shared_guest_transport
+	  tools/aot/test_export.py::test_export_cli_forwards_inputs_to_shared_guest_transport \
+	  tools/aot/test_rung.py::test_make_tree_sync_extraction_and_retained_native_inputs
 
 verified-refusals:
 	$(PYTHON) -m tools.eval.refusals --tree $(T) --out $(RAW)/trusted-classes-$$(date -u +%Y%m%dT%H%M%SZ).csv

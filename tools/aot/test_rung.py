@@ -139,9 +139,8 @@ def test_clock_requirement_follows_actual_workload(tmp_path, monkeypatch, timed)
 
 
 def test_make_tree_sync_extraction_and_retained_native_inputs(tmp_path, monkeypatch):
-    # Exercise the persistent tree's Git sync with a real repository. A
-    # repeated dirty sync writes nothing; commit/revert/delete/rename all
-    # preserve the untouched build inputs and their times.
+    # The persistent tree aliases the sole source. Repeated sync writes
+    # nothing; commit/restore/delete/rename all stay visible without copies.
     from tools.aot.tree import sync
     kernel, tree = tmp_path/'source-kernel', tmp_path/'persistent'
     kernel.mkdir()
@@ -155,6 +154,7 @@ def test_make_tree_sync_extraction_and_retained_native_inputs(tmp_path, monkeypa
     git('commit', '-qm', 'initial')
     sync(tree, kernel)
     target = tree/'kernel'
+    assert target.is_symlink() and target.resolve() == kernel.resolve()
     keep = (target/'keep.c').stat().st_mtime_ns
     (kernel/'edit.c').write_text('dirty edit\n')
     (kernel/'new file.c').write_text('untracked\n')
@@ -187,7 +187,7 @@ def test_make_tree_sync_extraction_and_retained_native_inputs(tmp_path, monkeypa
     assert not (target/'rename me.c').exists() and (target/'renamed.c').is_file()
     assert (target/'keep.c').read_text() == 'committed change\n'
     assert (target/'keep.c').stat().st_mtime_ns != keep
-    # Restoring a tracked dirty file must copy the committed bytes back.
+    # Restoring a tracked dirty file is immediately visible through the alias.
     (kernel/'edit.c').write_text('temporary edit\n')
     sync(tree, kernel)
     git('restore', 'edit.c')

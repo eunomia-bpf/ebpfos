@@ -2090,7 +2090,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Project saved census outcomes by explicitly recorded verifier options A-F. | [tiers.py](../tools/eval/whole_image/tiers.py) |
 | Prepare trusted bytecode and compare optional LLVM frame metadata. | [trusted.py](../tools/eval/whole_image/trusted.py) |
 | Scope offline verdict receipts to authority rows named by the loaded ELF. | [verdict_protocol.py](../tools/eval/whole_image/verdict_protocol.py) |
-| Stateless classification of retained verifier diagnostics; no load policy. | [verifier_diagnostics.py](../tools/eval/whole_image/verifier_diagnostics.py) |
+| Stateless classification and parallel producer tracing of retained verifier diagnostics; no load policy. | [verifier_diagnostics.py](../tools/eval/whole_image/verifier_diagnostics.py) |
 | Stream the independent-body census to real KVM and RT, retaining named artifacts. | [whole_open.py](../tools/eval/whole_image/whole_open.py) |
 | Bound unfinished work and retire intermediates even on input loss. | [work_pool.py](../tools/eval/whole_image/work_pool.py) |
 

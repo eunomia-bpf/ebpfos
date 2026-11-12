@@ -13,57 +13,11 @@ LEVELS = ['01-minimal', '02-network', '03-filesystems', '04-isolation', '05-bpf'
 
 
 def sync(tree, kernel):
-    """Use Git's delta, including restored dirty paths, rather than scan the tree."""
+    """Use the project's one kernel source through a stable build-tree alias."""
+    from tools.aot.outputs import point
     kernel = kernel.resolve()
-    destination = tree/'kernel'
-    state_path = tree/'sync.json'
-    previous = json.loads(state_path.read_text()) if state_path.is_file() else {}
-
-    def git(*args):
-        return subprocess.check_output(['git', *args], cwd=kernel)
-
-    def paths(*args):
-        return {os.fsdecode(path) for path in git(*args).split(b'\0') if path}
-
-    head = git('rev-parse', 'HEAD').decode().strip()
-    dirty = paths('diff', '--name-only', '--no-renames', '-z', 'HEAD')
-    dirty |= paths('ls-files', '--others', '--exclude-standard', '-z')
-    signatures = {}
-    for name in sorted(dirty):
-        try:
-            stat = (kernel/name).lstat()
-            signatures[name] = [stat.st_mode, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns]
-        except FileNotFoundError:
-            signatures[name] = None
-    state = dict(kernel=str(kernel), head=head, dirty=signatures)
-    destination.mkdir(parents=True, exist_ok=True)
-    command = ['rsync', '-rlcp']
-    if previous.get('kernel') != str(kernel):
-        # Adopt the existing rsync tree once. Subsequent syncs only inspect
-        # Git's changed paths; no generated build output is removed.
-        subprocess.run([*command, '--delete', '--exclude=.git', str(kernel)+'/',
-                        str(destination)+'/'], check=True)
-    else:
-        old_dirty = previous['dirty']
-        changed = paths('diff', '--name-only', '--no-renames', '-z', previous['head'], head)
-        changed |= dirty | set(old_dirty)
-        changed = {name for name in changed if name not in old_dirty or
-                   name not in signatures or old_dirty[name] != signatures[name]}
-        present = []
-        for name in sorted(changed):
-            source, target = kernel/name, destination/name
-            if source.exists() or source.is_symlink():
-                present.append(name)
-            elif target.exists() or target.is_symlink():
-                aside = tree/'raw/kernel-removed'/head/name
-                aside.parent.mkdir(parents=True, exist_ok=True)
-                os.replace(target, aside)
-        if present:
-            subprocess.run([*command, '--from0', '--files-from=-', str(kernel)+'/',
-                            str(destination)+'/'], input=b''.join(os.fsencode(name)+b'\0'
-                                                                 for name in present), check=True)
-    if state != previous:
-        write_if_changed(state_path, json.dumps(state, indent=2)+'\n')
+    tree.mkdir(parents=True, exist_ok=True)
+    point(tree/'kernel', kernel)
 
 
 def modules(tree):
