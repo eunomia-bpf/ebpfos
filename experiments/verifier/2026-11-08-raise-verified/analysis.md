@@ -1262,3 +1262,78 @@ assembly incidence does not prove a template caused the final rejection. The
 4.7 MiB complete MC inventory stays raw at
 `raw/verified-assembly-20261112T131659Z/inline-mc.json`. KOperation proofs remain
 pending the operator's instruction and were not built.
+
+## Field-load triage and hard job budgets, 2026-11-12 13:19–13:50 UTC
+
+The 30-minute triage extends the existing origin tracer and C++ BTF reader.
+It records the base register's observed verifier type, source-entry argument
+provenance, load width and offset. It joins typed registers directly to BTF;
+for an untyped `mem` register it reports the candidate original Native function
+parameter type. That candidate is diagnostic evidence, not a verifier-established
+nominal object identity. Missing layouts and unclosed identities stay unresolved.
+The existing C++ model's `--field-summary` mode retains nominal pointers, fields,
+qualifiers and real BTF IDs while avoiding recursive whole-kernel graph expansion.
+
+Job 539 passed the existing real Clang BTF controls (3 s), traced all independent
+census batches and grouped the fields (6 s), then completed the required pre-build
+body comparison (23 s). The diagnostic job's sampled RSS sum peaked at 1.300 GiB.
+Its body comparison has exactly the same 7,300 difference rows as the 10:19
+baseline, including all row contents; the existing 4,804 differing functions
+remain differences, not an equivalence proof. Raw diagnostic data and shallow
+BTF model are at `raw/verified-fields-20261112T133331Z`.
+
+The [field table](field-loads/field-type-groups.csv) partitions all **3,620 distinct
+definitions**, with both paginated membership CSVs retained beside it. Base classes
+include 2,358 `mem`, 226 `rdonly_untrusted_mem`, and 66 `rdonly_mem`. There are 2,320
+pointer-typed field matches and 963 unresolved field types; the remainder have
+known scalar/aggregate descriptions. The largest groups are:
+
+| Observed base | Candidate BTF object | Loaded field type | Definitions |
+|---|---|---|---:|
+| mem | trace_iterator | trace_entry pointer | 394 |
+| mem | unresolved | unresolved | 380 |
+| rdonly_untrusted_mem | unresolved | unresolved | 226 |
+| mem | super_block | void pointer | 85 |
+| mem | file | void pointer | 78 |
+| mem | inode | super_block pointer | 73 |
+| rdonly_mem | unresolved | unresolved | 66 |
+| mem | seq_file | void pointer | 62 |
+| mem | file | inode pointer | 52 |
+| mem | dentry | inode pointer | 42 |
+
+All 394 entries in the largest group load `trace_iterator.ent` at byte 16,512.
+The retained global-entry descriptor is `arg:nonnull`, giving `mem(sz=16568)`;
+ordinary memory loads become scalar in `check_mem_access`. The source lowering
+already records the BTF field and pointee in `ebpfos.btf.access` and
+`ebpfos.btf.pointee`, but the nominal argument inference closes a whole use walk
+before publishing the existing typed-object contract. Calls and source casts can
+leave that walk open, and the parameter remains byte memory. The next generic
+repair must preserve the incoming record/field fact through this existing path,
+while retaining the old caller ABI and adding no rejection or runtime check.
+
+There is also a second observed source-layout obligation: the example's field
+has nominal type `trace_entry`, which is 8 bytes, while the source casts its address
+to an enclosing event record and next reads at byte 8. Thus merely restoring the
+nominal pointer cannot establish all 394 admissions. This is a source/IR/BTF
+observation, not an executed post-fix verifier result. Its enclosing-record fact
+must be handled generically; no arbitrary scalar-to-pointer conversion or global
+bounds relaxation was implemented. The active all-retained global recovery replay
+precedes activation of the next functional lowering change.
+
+Job memory enforcement now records a declared `--memory-gib` in each new request
+(defaults: heavy 40, KVM 12, light 4). The runner tries a per-job cgroup v2 with
+`memory.max`, no swap, and group OOM killing. This container's memory controller
+cannot be delegated beneath its populated cgroup (`EBUSY`), so the actual tested
+fallback is inherited `RLIMIT_AS` plus aggregate process-tree RSS supervision.
+Address-space limits apply separately to each process; the supervisor additionally
+terminates the job's process group if their sampled RSS sum exceeds its budget.
+`memory-limit.jsonl` records the mechanism, budget, peak and exit. This is host
+OOM protection and adds no subject verifier or runtime check.
+
+Job 538 passed two storage controls and all six loop controls, including a real
+allocation failing with exit 73 under 128 MiB, two individually admissible children
+exceeding their shared budget (exit 137), a succeeding neighboring process, and
+an immediately succeeding next job. Its initial full recursive BTF report hit the
+8 GiB address-space limit and failed alone with `std::bad_alloc`; the container
+survived. The subsequent shallow job 539 succeeded within that same 8 GiB budget.
+Thus per-job failure isolation is executed evidence, not a concurrency estimate.

@@ -1,0 +1,862 @@
+base_register_type,base_btf_type,field_btf_type,definitions
+mem,trace_iterator,ptr(struct trace_entry),394
+mem,unresolved,unresolved,380
+rdonly_untrusted_mem,unresolved,unresolved,226
+mem,super_block,ptr(void),85
+mem,file,ptr(void),78
+mem,inode,ptr(struct super_block),73
+rdonly_mem,unresolved,unresolved,66
+mem,seq_file,ptr(void),62
+mem,file,ptr(struct inode),52
+mem,dentry,ptr(struct inode),42
+mem,dentry,ptr(struct super_block),40
+mem,net_device,ptr(const (anon)(struct ethtool_ops)),40
+untrusted_ptr_page,page,union#1144,28
+mem,seq_file,ptr(const (anon)(struct file)),28
+mem,device,ptr(void),25
+mem,socket,ptr(struct sock),24
+mem,list_head,ptr(struct list_head),23
+ptr_list_head,list_head,ptr(struct list_head),22
+mem,sock,unresolved,22
+mem,irq_data,ptr(struct irq_data),21
+ptr_acpi_table_list,acpi_table_list,ptr(struct acpi_table_desc),19
+mem,pci_dev,ptr(struct pci_bus),17
+untrusted_ptr_virtio_pci_modern_device,virtio_pci_modern_device,ptr(struct virtio_pci_common_cfg),16
+mem,btf_verifier_env,ptr(struct btf),16
+trusted_ptr_sk_buff,sk_buff,"ptr([""INT"",""unsigned char"",1,""(none)"",0,8])",16
+mem,sk_buff,ptr(struct sock),16
+untrusted_ptr_dentry,dentry,ptr(struct inode),15
+trusted_ptr_inode,inode,ptr(struct super_block),15
+mem,net_device,ptr(const (anon)(struct net_device_ops)),15
+mem,bpf_verifier_env,ptr(struct bpf_verifier_state),14
+mem,folio,unresolved,14
+ptr_mm_struct,mm_struct,unresolved,13
+mem,inode,ptr(void),13
+untrusted_ptr_task_struct,task_struct,ptr(struct signal_struct),13
+mem,kiocb,ptr(struct file),13
+mem,sk_buff,unresolved,13
+mem,perf_event,ptr(struct pmu),12
+mem,pci_dev,unresolved,12
+mem,bpf_verifier_env,ptr(struct bpf_prog),12
+trusted_ptr_bpf_verifier_env,bpf_verifier_env,ptr(struct bpf_insn_aux_data),12
+mem,file,ptr(const (anon)(struct file_operations)),12
+mem,vm_area_struct,ptr(struct file),11
+mem,address_space,ptr(struct inode),11
+mem,net_device,typedef possible_net_t,11
+trusted_ptr_trace_iterator,trace_iterator,ptr(struct trace_entry),10
+untrusted_ptr_or_null_address_space,address_space,ptr(struct inode),10
+mem,perf_event,ptr(struct perf_event),10
+mem,socket,ptr(const (anon)(struct proto_ops)),10
+mem,task_struct,ptr(const (anon)(struct sched_class)),9
+mem,rq,union#5099,9
+trusted_ptr_vring_virtqueue,vring_virtqueue,unresolved,9
+trusted_ptr_kiocb,kiocb,ptr(struct file),9
+rdonly_trusted_ptr_nl_table,nl_table,unresolved,9
+trusted_ptr_task_struct,task_struct,ptr(struct signal_struct),8
+ptr_x86_pmu,x86_pmu,ptr(struct x86_hybrid_pmu),8
+mem,kernfs_open_file,ptr(struct kernfs_node),8
+untrusted_ptr_vmap_area,vmap_area,union#8907,8
+mem,vm_area_struct,ptr(struct mm_struct),8
+trusted_ptr_mount,mount,ptr(struct mount),8
+mem,bpf_prog,ptr(struct bpf_prog_aux),8
+mem,tty_struct,ptr(const (anon)(struct tty_operations)),8
+trusted_ptr_file,file,ptr(struct inode),8
+mem,sk_buff,"ptr([""INT"",""unsigned char"",1,""(none)"",0,8])",8
+trusted_ptr_net_device,net_device,ptr(struct netdev_queue),8
+mem,file,union#187,7
+mem,pci_dev,struct hlist_head,7
+mem,virtio_device,ptr(const (anon)(struct virtio_config_ops)),7
+rdonly_trusted_ptr_devices_kset,devices_kset,unresolved,7
+mem,irq_data,ptr(struct irq_common_data),7
+ptr_pglist_data,pglist_data,unresolved,7
+mem,fs_context,ptr(void),7
+untrusted_ptr_or_null_page,page,union#1144,7
+trusted_ptr_ma_state,ma_state,ptr(struct maple_enode),7
+mem,device,ptr(const (anon)(struct bus_dma_region)),7
+mem,fib_info,ptr(struct nexthop),7
+mem,irq_domain,ptr(void),6
+mem,btf,ptr(struct btf),6
+untrusted_ptr_file,file,ptr(struct inode),6
+mem,inode,ptr(struct address_space),6
+untrusted_ptr_or_null_dentry,dentry,ptr(struct inode),6
+trusted_ptr_bio,bio,ptr(struct bio_vec),6
+untrusted_ptr_device,device,ptr(struct device_private),6
+mem,request,ptr(struct request_queue),6
+mem,shrinker,ptr(void),6
+trusted_ptr_dentry,dentry,ptr(struct inode),6
+mem,bpf_mprog_entry,ptr(struct bpf_mprog_bundle),6
+trusted_ptr_sock,sock,unresolved,6
+untrusted_ptr_net_device,net_device,"array[0](typedef(typedef([""INT"",""unsigned char"",1,""(none)"",0,8])))",6
+mem,fs_parameter,union#182,5
+mem,vm_fault,struct#244,5
+mem,file,unresolved,5
+untrusted_ptr_acpi_gpe_register_info,acpi_gpe_register_info,unresolved,5
+mem,pnp_dev,struct list_head,5
+mem,pci_bus,ptr(struct pci_ops),5
+rdonly_trusted_ptr_mrrm_mem_range_entry,mrrm_mem_range_entry,"typedef(typedef([""INT"",""unsigned long long"",8,""(none)"",0,64]))",5
+mem,tty_struct,ptr(void),5
+ptr_hlist_head,hlist_head,ptr(struct hlist_node),5
+mem,pt_regs,"[""INT"",""unsigned long"",8,""(none)"",0,64]",5
+trusted_ptr_bpf_prog,bpf_prog,ptr(struct bpf_prog_aux),5
+untrusted_ptr_acpi_operand_object,acpi_operand_object,unresolved,5
+untrusted_ptr_pid,pid,unresolved,5
+rdonly_trusted_ptr_system_kset,system_kset,unresolved,5
+mem,pipe_buffer,ptr(struct page),5
+mem,Qdisc,ptr(struct netdev_queue),5
+untrusted_ptr_or_null_net_device,net_device,typedef possible_net_t,5
+mem,in_device,ptr(struct net_device),5
+trusted_ptr_socket,socket,ptr(struct sock),5
+mem,nexthop,union#13956,5
+mem,ctl_table_header,ptr(struct ctl_table_set),5
+mem,module_kobject,ptr(struct module),4
+trusted_ptr_list_lru,list_lru,ptr(struct list_lru_node),4
+untrusted_ptr_folio,folio,unresolved,4
+mem,virtqueue,ptr(struct virtio_device),4
+trusted_ptr_xa_state,xa_state,ptr(struct xa_node),4
+mem,vm_area_struct,ptr(const (anon)(struct vm_operations_struct)),4
+trusted_ptr_acpi_gpe_block_info,acpi_gpe_block_info,ptr(struct acpi_gpe_register_info),4
+mem,device,unresolved,4
+mem,trace_event_call,ptr(struct trace_event_class),4
+mem,trace_kprobe,unresolved,4
+trusted_ptr_bpf_func_state,bpf_func_state,ptr(struct bpf_stack_state),4
+mem,perf_event_context,struct list_head,4
+trusted_ptr_rhashtable_iter,rhashtable_iter,ptr(struct rhashtable),4
+mem,request_queue,ptr(struct elevator_queue),4
+untrusted_ptr_pt_regs,pt_regs,"[""INT"",""unsigned long"",8,""(none)"",0,64]",4
+trusted_ptr_srcu_struct,srcu_struct,ptr(struct srcu_usage),4
+mem,blk_mq_hw_ctx,ptr(struct request_queue),4
+mem,task_struct,ptr(struct signal_struct),4
+mem,trace_event_file,ptr(struct trace_array),4
+mem,irq_desc,unresolved,4
+trusted_ptr_page,page,union#1144,4
+trusted_ptr_tty_struct,tty_struct,ptr(struct tty_struct),4
+untrusted_ptr_sk_buff,sk_buff,"ptr([""INT"",""unsigned char"",1,""(none)"",0,8])",4
+mem,platform_device,ptr(struct resource),4
+mem,file,ptr(struct address_space),4
+rdonly_trusted_ptr_vmap_nodes,vmap_nodes,unresolved,4
+trusted_ptr_srcu_struct,srcu_struct,ptr(type_tag percpu(struct srcu_ctr)),4
+mem,net_device,ptr(const (anon)(struct netdev_queue_mgmt_ops)),4
+trusted_ptr_net_device,net_device,ptr(struct netdev_rx_queue),4
+untrusted_ptr_sock,sock,unresolved,4
+trusted_ptr_irq_desc,irq_desc,unresolved,3
+mem,rcu_segcblist,array[4](ptr(ptr(struct callback_head))),3
+trusted_ptr_bpf_verifier_env,bpf_verifier_env,ptr(struct bpf_prog),3
+trusted_ptr_pcpu_chunk,pcpu_chunk,ptr(struct pcpu_block_md),3
+mem,mm_walk,ptr(const (anon)(struct mm_walk_ops)),3
+mem,splice_desc,union#9357,3
+trusted_ptr_request_queue,request_queue,ptr(struct blk_queue_stats),3
+mem,pci_bus,ptr(void),3
+trusted_ptr_rt_mutex_base,rt_mutex_base,ptr(struct task_struct),3
+trusted_ptr_bpf_prog_aux,bpf_prog_aux,ptr(struct bpf_func_info),3
+untrusted_ptr_bio,bio,ptr(struct bio_vec),3
+trusted_ptr_uart_driver,uart_driver,ptr(struct uart_state),3
+trusted_ptr_pipe_inode_info,pipe_inode_info,ptr(struct pipe_buffer),3
+trusted_ptr_printk_message,printk_message,ptr(struct printk_buffers),3
+mem,kernfs_root,ptr(struct kernfs_node),3
+mem,event_trigger_data,ptr(void),3
+untrusted_ptr_bpf_prog,bpf_prog,ptr(struct bpf_prog_aux),3
+trusted_ptr_bpf_verifier_env,bpf_verifier_env,ptr(struct bpf_verifier_state),3
+trusted_ptr_file,file,ptr(struct address_space),3
+untrusted_ptr_pci_bus,pci_bus,struct list_head,3
+mem,pnp_dev,ptr(void),3
+mem,trace_probe,ptr(struct trace_probe_event),3
+trusted_ptr_bpf_htab,bpf_htab,ptr(struct bucket),3
+untrusted_ptr_list_lru,list_lru,ptr(struct list_lru_node),3
+trusted_ptr_nameidata,nameidata,ptr(struct saved),3
+mem,resource,ptr(struct resource),3
+trusted_ptr_kernfs_node,kernfs_node,ptr(type_tag rcu(struct kernfs_node)),3
+trusted_ptr_or_null_file,file,ptr(struct address_space),3
+mem,device,ptr(struct fwnode_handle),3
+mem,range_tree,struct rb_root_cached,3
+trusted_ptr_task_struct,task_struct,ptr(type_tag rcu(struct sighand_struct)),3
+mem,kprobe,struct list_head,3
+trusted_ptr_cpudl,cpudl,ptr(struct cpudl_item),3
+mem,task_struct,ptr(void),3
+mem,bpf_map,ptr(const (anon)(struct bpf_map_ops)),3
+ptr_task_struct,task_struct,struct list_head|struct sched_info,3
+untrusted_ptr_pid,pid,array[4](struct hlist_head),3
+trusted_ptr_folio,folio,unresolved,3
+mem,rhashtable_compare_arg,ptr(const(void)),3
+mem,acpi_device,unresolved,3
+mem,tty_port,ptr(const (anon)(struct tty_port_operations)),3
+mem,rb_root,ptr(struct rb_node),3
+trusted_ptr_load_info,load_info,ptr(typedef Elf64_Shdr(struct elf64_shdr)),3
+trusted_ptr_vm_area_struct,vm_area_struct,ptr(struct mm_struct),3
+mem,msghdr,union#1919,3
+mem,netdev_hw_addr_list,struct list_head,3
+untrusted_ptr_or_null_net,net,unresolved,3
+trusted_ptr_journal_s,journal_s,ptr(typedef journal_superblock_t(struct journal_superblock_s)),3
+trusted_ptr_virtnet_info,virtnet_info,ptr(struct receive_queue),3
+mem,net_device,struct#1928,3
+trusted_ptr_net_device,net_device,"array[0](typedef(typedef([""INT"",""unsigned char"",1,""(none)"",0,8])))",3
+mem,sk_buff,union#413,3
+mem,genl_info,ptr(ptr(struct nlattr)),3
+trusted_ptr_sk_buff,sk_buff,unresolved,3
+trusted_ptr_neighbour,neighbour,ptr(struct neigh_table),3
+mem,sock,struct sk_buff_head,3
+trusted_ptr_or_null_net_device,net_device,"array[0](typedef(typedef([""INT"",""unsigned char"",1,""(none)"",0,8])))",3
+mem,net,struct netns_nexthop,3
+trusted_ptr_ext4_allocation_context,ext4_allocation_context,ptr(struct super_block),3
+trusted_ptr_napi_struct,napi_struct,ptr(struct net_device),3
+trusted_ptr_jbd2_revoke_table_s,jbd2_revoke_table_s,ptr(struct list_head),3
+mem,net_device,ptr(const (anon)(struct netdev_stat_ops)),3
+trusted_ptr_madvise_behavior,madvise_behavior,ptr(struct mm_struct),3
+mem,ns_common,ptr(const (anon)(struct proc_ns_operations)),2
+mem,kretprobe_instance,unresolved,2
+trusted_ptr_memblock_type,memblock_type,ptr(struct memblock_region),2
+mem,request_queue,ptr(const (anon)(struct blk_mq_ops)),2
+trusted_ptr_request,request,ptr(struct blk_mq_hw_ctx),2
+mem,device,ptr(const (anon)(struct bus_type)),2
+mem,block_device,ptr(struct gendisk),2
+rdonly_trusted_ptr_acpi_gbl_FACS,acpi_gbl_FACS,unresolved,2
+mem,acpi_namespace_node,ptr(union acpi_operand_object),2
+mem,class_compat,ptr(struct kobject),2
+mem,perf_event,ptr(struct perf_event_context),2
+untrusted_ptr_or_null_mm_struct,mm_struct,unresolved,2
+trusted_ptr_request,request,ptr(struct request_queue),2
+mem,ports_device,struct list_head,2
+rdonly_trusted_ptr_swnode_kset,swnode_kset,unresolved,2
+untrusted_ptr_mount,mount,ptr(struct mount),2
+mem,fasync_struct,typedef rwlock_t(struct rwlock),2
+mem,vfsmount,ptr(struct dentry),2
+mem,inode,ptr(const (anon)(struct inode_operations)),2
+mem,mount,ptr(struct mount),2
+mem,request_queue,ptr(struct blk_mq_tag_set),2
+trusted_ptr_request_queue,request_queue,ptr(struct blk_mq_tags),2
+mem,irq_data,ptr(struct irq_domain),2
+rdonly_trusted_ptr_counter_attrs,counter_attrs,unresolved,2
+mem,acpi_parse_state,ptr(union acpi_generic_state),2
+mem,gendisk,ptr(void),2
+mem,perf_output_handle,ptr(struct perf_buffer),2
+mem,memblock_type,ptr(struct memblock_region),2
+mem,request,ptr(struct bio),2
+trusted_ptr_platform_device,platform_device,ptr(struct resource),2
+mem,cpu_hw_events,ptr(struct amd_nb),2
+mem,module,ptr(type_tag rcu(struct mod_kallsyms)),2
+untrusted_ptr_or_null_list_head,list_head,ptr(struct list_head),2
+mem,bpf_map,ptr(struct btf_record),2
+mem,rb_root_cached,struct rb_root,2
+trusted_ptr_path,path,ptr(struct vfsmount),2
+mem,super_block,ptr(const (anon)(struct super_operations)),2
+mem,kobject,ptr(const (anon)(struct kobj_type)),2
+rdonly_trusted_ptr_all_counters,all_counters,unresolved,2
+trusted_ptr_acpi_gpe_block_info,acpi_gpe_block_info,ptr(struct acpi_gpe_event_info),2
+trusted_ptr_uart_8250_port,uart_8250_port,ptr(struct uart_8250_em485),2
+trusted_ptr_debug_store,debug_store,"typedef(typedef([""INT"",""unsigned long long"",8,""(none)"",0,64]))",2
+rdonly_trusted_ptr_e820_table,e820_table,"typedef(typedef([""INT"",""unsigned int"",4,""(none)"",0,32]))",2
+mem,trace_array,struct list_head,2
+mem,trace_event_file,struct list_head,2
+mem,bpf_iter_task_vma,"array[1](typedef([""INT"",""unsigned long long"",8,""(none)"",0,64]))",2
+trusted_ptr_inode,inode,ptr(struct address_space),2
+trusted_ptr_rb_node,rb_node,"[""INT"",""unsigned long"",8,""(none)"",0,64]",2
+mem,irq_data,ptr(void),2
+mem,task_struct,ptr(type_tag rcu(const (anon)(struct cred))),2
+mem,rb_node,ptr(struct rb_node),2
+mem,irq_domain,ptr(struct irq_domain),2
+rdonly_trusted_ptr_savedcmd,savedcmd,unresolved,2
+mem,vm_area_struct,ptr(void),2
+mem,vma_merge_struct,ptr(struct vm_area_struct),2
+trusted_ptr_inode,inode,union#118,2
+mem,kernfs_node,ptr(struct kernfs_iattrs),2
+untrusted_ptr_gendisk,gendisk,ptr(struct request_queue),2
+mem,blk_mq_tag_set,struct list_head,2
+mem,inode,union#121,2
+mem,rq,unresolved,2
+trusted_ptr_irq_data,irq_data,ptr(struct irq_common_data),2
+untrusted_ptr_cgroup_subsys_state,cgroup_subsys_state,struct list_head,2
+rdonly_trusted_ptr_execmem_info.15301,execmem_info.15301,unresolved,2
+mem,inode,union#118,2
+untrusted_ptr_super_block,super_block,struct list_head,2
+untrusted_ptr_or_null_dentry,dentry,ptr(struct super_block),2
+trusted_ptr_component_match,component_match,ptr(struct component_match_array),2
+mem,cacheinfo,ptr(void),2
+mem,hlist_nulls_head,ptr(struct hlist_nulls_node),2
+trusted_ptr_perf_event,perf_event,struct list_head,2
+untrusted_ptr_device,device,unresolved,2
+untrusted_ptr_or_null_buffer_page,buffer_page,struct list_head,2
+mem,srcu_struct,ptr(struct srcu_usage),2
+mem,kernfs_open_file,ptr(void),2
+untrusted_ptr_ring_buffer_iter,ring_buffer_iter,ptr(struct ring_buffer_per_cpu),2
+trusted_ptr_trace_probe,trace_probe,ptr(struct trace_probe_event),2
+trusted_ptr_mm_struct,mm_struct,unresolved,2
+untrusted_ptr_inode,inode,ptr(struct super_block),2
+mem,pt_buffer,struct list_head,2
+trusted_ptr_bpf_verifier_state,bpf_verifier_state,ptr(struct bpf_reference_state),2
+trusted_ptr_blk_mq_hw_ctx,blk_mq_hw_ctx,ptr(struct blk_mq_tags),2
+untrusted_ptr_device_driver,device_driver,ptr(struct driver_private),2
+mem,trace_probe,ptr(struct probe_entry_arg),2
+mem,gendisk,ptr(struct block_device),2
+mem,acpi_lpat_conversion_table,ptr(struct acpi_lpat),2
+trusted_ptr_dirty_throttle_control,dirty_throttle_control,ptr(struct bdi_writeback),2
+trusted_ptr_readahead_control,readahead_control,ptr(struct address_space),2
+trusted_ptr_acpi_parse_object,acpi_parse_object,unresolved,2
+untrusted_ptr_acpi_gpe_block_info,acpi_gpe_block_info,ptr(struct acpi_gpe_event_info),2
+mem,device_driver,ptr(const (anon)(struct bus_type)),2
+trusted_ptr_cpu_hw_events,cpu_hw_events,ptr(struct intel_shared_regs),2
+mem,readahead_control,ptr(struct address_space),2
+trusted_ptr_or_null_mm_struct,mm_struct,unresolved,2
+mem,notifier_block,typedef(ptr(func_proto#373)),2
+mem,mm_walk,ptr(void),2
+mem,dentry,ptr(struct dentry),2
+trusted_ptr_gendisk,gendisk,ptr(struct block_device),2
+mem,ports_device,ptr(struct virtio_device),2
+trusted_ptr_io_tlb_pool,io_tlb_pool,ptr(struct io_tlb_slot),2
+trusted_ptr_sbitmap,sbitmap,ptr(struct sbitmap_word),2
+mem,virtio_pci_modern_device,ptr(struct pci_dev),2
+mem,perf_event,ptr(struct perf_event_pmu_context),2
+ptr_pglist_data,pglist_data,ptr(type_tag percpu(struct per_cpu_nodestat))|struct cacheline_padding,2
+rdonly_trusted_ptr_blockdev_superblock,blockdev_superblock,unresolved,2
+mem,acpi_walk_state,array[9](ptr(union acpi_operand_object)),2
+mem,pnp_dev,ptr(struct pnp_protocol),2
+mem,pci_dev,ptr(struct pci_driver),2
+mem,bpf_iter_aux_info,struct#689,2
+mem,virtio_pci_modern_device,ptr(struct virtio_pci_common_cfg),2
+mem,rcu_data,unresolved,2
+untrusted_ptr_or_null_blk_mq_hw_ctx,blk_mq_hw_ctx,unresolved,2
+untrusted_ptr_or_null_gendisk,gendisk,ptr(struct block_device),2
+untrusted_ptr_gendisk,gendisk,ptr(struct block_device),2
+trusted_ptr_inet_hashinfo,inet_hashinfo,ptr(struct inet_ehash_bucket),2
+mem,ext4_buddy,ptr(struct ext4_group_info),2
+mem,buffer_head,ptr(struct buffer_head),2
+mem,net_device,struct hlist_head,2
+untrusted_ptr_sk_buff,sk_buff,unresolved,2
+trusted_ptr_bpf_dtab,bpf_dtab,ptr(struct hlist_head),2
+mem,super_block,ptr(struct dentry),2
+untrusted_ptr_net_device,net_device,"array[0](typedef([""INT"",""unsigned char"",1,""(none)"",0,8]))|union#1926",2
+mem,net_device,"array[0](typedef([""INT"",""unsigned char"",1,""(none)"",0,8]))|union#1926",2
+mem,msghdr,ptr(void),2
+mem,buffer_head,"[""INT"",""unsigned long"",8,""(none)"",0,64]",2
+mem,ext4_allocation_context,ptr(struct super_block),2
+trusted_ptr_ovl_fs,ovl_fs,ptr(struct ovl_layer),2
+mem,hlist_head,ptr(struct hlist_node),2
+trusted_ptr_bpf_shtab,bpf_shtab,ptr(struct bpf_shtab_bucket),2
+trusted_ptr_udp_table,udp_table,ptr(struct udp_hslot),2
+mem,sock,ptr(struct socket),2
+mem,net_device,unresolved,2
+untrusted_ptr_or_null_net_device,net_device,ptr(struct netdev_queue),2
+mem,sock,union#1873,2
+trusted_ptr_tcp_sock,tcp_sock,unresolved,2
+untrusted_ptr_transaction_s,transaction_s,ptr(typedef journal_t(struct journal_s)),2
+trusted_ptr_net_device,net_device,unresolved,2
+untrusted_ptr_net_device,net_device,unresolved,2
+mem,net,struct list_head|struct ref_tracker_dir,2
+untrusted_ptr_header_ops,header_ops,ptr(func_proto#2241),2
+mem,net_device,ptr(type_tag rcu(struct hwtstamp_provider)),2
+mem,ext4_renament,ptr(struct inode),2
+untrusted_ptr_net_device,net_device,ptr(struct netdev_rx_queue),2
+mem,fib_result,ptr(struct fib_nh_common),2
+trusted_ptr_net,net,unresolved,2
+mem,receive_queue,ptr(struct virtqueue),2
+trusted_ptr_sk_buff,sk_buff,union#416,2
+trusted_ptr_sem_queue,sem_queue,ptr(struct sembuf),2
+mem,in_ifaddr,ptr(struct in_device),2
+trusted_ptr_virtnet_info,virtnet_info,ptr(struct send_queue),2
+mem,vm_fault,ptr(struct page),2
+mem,net_device,ptr(struct ethtool_netdev_state),2
+trusted_ptr_net_device,net_device,struct hlist_head,2
+trusted_ptr_scm_fp_list,scm_fp_list,ptr(struct unix_edge),2
+mem,ctl_table_header,union#315,2
+mem,epitem,ptr(struct eventpoll),2
+trusted_ptr_task_struct,task_struct,ptr(struct mutex),2
+trusted_ptr_bpf_prog_aux,bpf_prog_aux,ptr(struct bpf_jit_poke_descriptor),1
+trusted_ptr_worker,worker,struct list_head,1
+mem,rq,ptr(struct root_domain),1
+mem,trace_array,ptr(struct tracer),1
+untrusted_ptr_upper_chunk,upper_chunk,unresolved,1
+mem,probe_arg,ptr(struct fetch_insn),1
+trusted_ptr_rethook_node,rethook_node,ptr(struct rethook),1
+trusted_ptr_perf_event,perf_event,ptr(struct perf_event),1
+trusted_ptr_or_null_address_space,address_space,ptr(struct inode),1
+trusted_ptr_pagetable_move_control,pagetable_move_control,ptr(struct vm_area_struct),1
+untrusted_ptr_worker_pool,worker_pool,ptr(struct workqueue_attrs),1
+trusted_ptr_fiemap_extent_info,fiemap_extent_info,ptr(type_tag user(struct fiemap_extent)),1
+trusted_ptr_bdi_writeback,bdi_writeback,unresolved,1
+trusted_ptr_bio,bio,ptr(struct block_device),1
+trusted_ptr_msi_desc,msi_desc,ptr(struct device),1
+trusted_ptr_pci_dev,pci_dev,ptr(struct pci_bus),1
+mem,acpi_pci_root,ptr(struct acpi_device),1
+untrusted_ptr_ucounts,ucounts,ptr(struct user_namespace),1
+trusted_ptr_port,port,unresolved,1
+mem,sched_change_ctx,ptr(struct task_struct),1
+mem,kset,struct list_head,1
+mem,task_struct,ptr(const (anon)(typedef cpumask_t(struct cpumask))),1
+mem,printk_record,ptr(struct printk_info),1
+trusted_ptr_load_info,load_info,ptr(typedef Elf64_Ehdr(struct elf64_hdr)),1
+mem,kernfs_open_file,ptr(struct file),1
+trusted_ptr_ring_buffer_iter,ring_buffer_iter,ptr(struct ring_buffer_per_cpu),1
+untrusted_ptr_probe_entry_arg,probe_entry_arg,ptr(struct fetch_insn),1
+trusted_ptr_perf_event,perf_event,ptr(struct perf_event_pmu_context),1
+untrusted_ptr_mount,mount,struct vfsmount,1
+mem,super_block,ptr(struct backing_dev_info),1
+mem,bdi_writeback,unresolved,1
+mem,iomap_ioend,ptr(struct inode),1
+untrusted_ptr_blk_mq_hw_ctx,blk_mq_hw_ctx,ptr(struct request_queue),1
+untrusted_ptr_acpi_pci_root,acpi_pci_root,ptr(struct acpi_device),1
+trusted_ptr_acpi_walk_state,acpi_walk_state,ptr(const (anon)(struct acpi_opcode_info)),1
+mem,pnp_card_driver,ptr(const (anon)(struct pnp_card_device_id)),1
+trusted_ptr_uart_8250_port,uart_8250_port,unresolved,1
+rdonly_trusted_ptr_class_kset,class_kset,unresolved,1
+trusted_ptr_maple_copy,maple_copy,array[3](struct#2673),1
+mem,ring_buffer_per_cpu,ptr(struct buffer_page),1
+mem,trace_array,unresolved,1
+mem,btf_field,union#794,1
+mem,perf_event,struct list_head,1
+mem,perf_cpu_context,unresolved,1
+mem,pmu,ptr(struct module),1
+mem,dentry,ptr(const (anon)(struct dentry_operations)),1
+trusted_ptr_acpi_gpe_block_info,acpi_gpe_block_info,ptr(struct acpi_gpe_xrupt_info),1
+mem,virtio_device,unresolved,1
+trusted_ptr_tty_port,tty_port,unresolved,1
+mem,ld_semaphore,struct list_head,1
+mem,optimized_kprobe,unresolved,1
+untrusted_ptr_bpf_prog,bpf_prog,ptr(func_proto#469),1
+untrusted_ptr_or_null_srcu_struct,srcu_struct,ptr(struct srcu_usage),1
+mem,task_struct,ptr(type_tag rcu(struct css_set))|struct task_io_accounting,1
+untrusted_ptr_pipe_buffer,pipe_buffer,"[""INT"",""unsigned long"",8,""(none)"",0,64]",1
+mem,bpf_link,ptr(const (anon)(struct bpf_link_ops)),1
+trusted_ptr_bpf_reg_state,bpf_reg_state,union#6635,1
+rdonly_trusted_ptr_pcpu_chunk_lists,pcpu_chunk_lists,unresolved,1
+trusted_ptr_mmu_gather,mmu_gather,ptr(struct mm_struct),1
+trusted_ptr_iomap_iter,iomap_iter,ptr(struct inode),1
+trusted_ptr_block_device,block_device,ptr(struct request_queue),1
+trusted_ptr_rhashtable_iter,rhashtable_iter,ptr(struct rhlist_head),1
+trusted_ptr_device,device,ptr(struct device_driver),1
+trusted_ptr_blk_mq_queue_data,blk_mq_queue_data,ptr(struct request),1
+trusted_ptr_bpf_aot_context,bpf_aot_context,ptr(struct bpf_aot_record),1
+mem,cfs_rq,ptr(struct sched_entity),1
+mem,cpumap,"ptr([""INT"",""unsigned long"",8,""(none)"",0,64])",1
+mem,cgroup_mgctx,struct cgroup_taskset,1
+mem,trace_event_file,ptr(type_tag rcu(struct event_filter)),1
+mem,bpf_iter_task,unresolved,1
+mem,bpf_struct_ops_desc,ptr(const (anon)(struct btf_type)),1
+mem,kmem_cache,unresolved,1
+untrusted_ptr_file,file,ptr(const (anon)(struct file_operations)),1
+trusted_ptr_fs_context,fs_context,ptr(struct dentry),1
+untrusted_ptr_kernel_xattr_ctx,kernel_xattr_ctx,ptr(struct xattr_name),1
+trusted_ptr_mount,mount,struct hlist_head,1
+mem,proc_dir_entry,typedef atomic_t,1
+trusted_ptr_request_queue,request_queue,ptr(struct elevator_queue),1
+trusted_ptr_blk_map_iter,blk_map_iter,ptr(struct bio_vec),1
+mem,acpi_create_field_info,ptr(struct acpi_namespace_node),1
+trusted_ptr_virtio_pci_device,virtio_pci_device,ptr(struct pci_dev),1
+mem,console,ptr(void),1
+mem,attribute_container,ptr(struct class),1
+mem,bpf_tramp_links,array[38](ptr(struct bpf_tramp_link)),1
+rdonly_trusted_ptr_iomem_inode,iomem_inode,unresolved,1
+mem,pid_namespace,ptr(struct ctl_table_header),1
+trusted_ptr_module_section_image,module_section_image,unresolved,1
+trusted_ptr_or_null_bpf_verifier_env,bpf_verifier_env,ptr(struct bpf_prog),1
+mem,btf,ptr(struct btf_id_dtor_kfunc_tab),1
+trusted_ptr_perf_event_context,perf_event_context,struct list_head,1
+trusted_ptr_perf_event_pmu_context,perf_event_pmu_context,struct list_head,1
+trusted_ptr_file,file,unresolved,1
+trusted_ptr_inode,inode,"typedef(typedef([""INT"",""unsigned long long"",8,""(none)"",0,64]))",1
+mem,iomap_dio,ptr(struct kiocb),1
+trusted_ptr_proc_maps_locking_ctx,proc_maps_locking_ctx,ptr(struct mm_struct),1
+mem,kernfs_node,ptr(void),1
+mem,dentry,ptr(void),1
+mem,bio,ptr(struct block_device),1
+trusted_ptr_gendisk,gendisk,ptr(struct disk_events),1
+trusted_ptr_or_null_sg_table,sg_table,ptr(struct scatterlist),1
+mem,pci_bus,unresolved,1
+trusted_ptr_acpi_pci_root_info,acpi_pci_root_info,ptr(struct acpi_device),1
+untrusted_ptr_component_match,component_match,ptr(struct component_match_array),1
+untrusted_ptr_module,module,unresolved,1
+untrusted_ptr_module_kobject,module_kobject,ptr(struct module),1
+trusted_ptr_unlink_vma_file_batch,unlink_vma_file_batch,array[8](ptr(struct vm_area_struct)),1
+trusted_ptr_mountpoint,mountpoint,ptr(struct dentry),1
+mem,fs_context,ptr(const (anon)(struct fs_context_operations)),1
+mem,acpi_device_pnp,struct list_head,1
+mem,uart_driver,ptr(struct uart_state),1
+untrusted_ptr_pci_dev,pci_dev,ptr(struct pci_bus),1
+trusted_ptr_cgroup_fs_context,cgroup_fs_context,ptr(struct cgroup_root),1
+untrusted_ptr_bpf_verifier_env,bpf_verifier_env,ptr(struct bpf_insn_aux_data),1
+trusted_ptr_dentry,dentry,ptr(struct super_block),1
+untrusted_ptr_kernfs_node,kernfs_node,union#732,1
+mem,scatterlist,"[""INT"",""unsigned long"",8,""(none)"",0,64]",1
+trusted_ptr_request_queue,request_queue,ptr(struct blk_mq_tag_set),1
+untrusted_ptr_irq_domain,irq_domain,struct list_head,1
+mem,pci_host_bridge,unresolved,1
+trusted_ptr_acpi_vendor_walk_info,acpi_vendor_walk_info,ptr(struct acpi_buffer),1
+mem,pnp_dev,ptr(struct pnp_id),1
+mem,pnp_dev,unresolved,1
+mem,fwnode_handle,ptr(const (anon)(struct fwnode_operations)),1
+mem,event_constraint,union#2693,1
+trusted_ptr_perf_event,perf_event,ptr(struct perf_addr_filter_range),1
+mem,wait_queue_head,struct list_head,1
+trusted_ptr_freq_qos_request,freq_qos_request,ptr(struct freq_constraints),1
+mem,prb_reserved_entry,ptr(struct printk_ringbuffer),1
+ptr_io_tlb_mem,io_tlb_mem,unresolved,1
+untrusted_ptr_trace_buffer,trace_buffer,ptr(struct ring_buffer_meta),1
+mem,bpf_local_storage_map,unresolved,1
+mem,perf_sample_data,ptr(struct perf_callchain_entry),1
+untrusted_ptr_linux_binprm,linux_binprm,ptr(struct mm_struct),1
+mem,iomap_read_folio_ctx,ptr(struct folio),1
+mem,bio,ptr(struct bio_vec),1
+trusted_ptr_sbitmap_queue,sbitmap_queue,unresolved,1
+mem,gendisk,ptr(struct request_queue),1
+untrusted_ptr_acpi_gpe_address,acpi_gpe_address,"typedef(typedef([""INT"",""unsigned long long"",8,""(none)"",0,64]))",1
+mem,tty_driver,ptr(void),1
+trusted_ptr_device_link,device_link,unresolved,1
+mem,ma_state,ptr(struct maple_tree),1
+untrusted_ptr_rt_mutex_base,rt_mutex_base,ptr(struct task_struct),1
+trusted_ptr_irq_data,irq_data,ptr(struct irq_domain),1
+trusted_ptr_ring_buffer_per_cpu,ring_buffer_per_cpu,ptr(struct buffer_page),1
+trusted_ptr_kthread_work,kthread_work,ptr(struct kthread_worker),1
+untrusted_ptr_irq_desc,irq_desc,unresolved,1
+mem,cgroup,"array[0]([""INT"",""int"",4,""SIGNED"",0,32])|array[0](ptr(type_tag rcu(struct cgroup_subsys_state)))|ptr(struct cgroup_root)",1
+untrusted_ptr_or_null_css_set,css_set,ptr(struct cgroup),1
+mem,bpf_reg_state,union#6635,1
+trusted_ptr_bpf_verifier_env,bpf_verifier_env,"typedef(typedef([""INT"",""unsigned int"",4,""(none)"",0,32]))",1
+mem,vm_area_struct,union#248,1
+trusted_ptr_path,path,ptr(struct dentry),1
+mem,acpi_device_info,unresolved,1
+mem,pci_host_bridge,struct list_head,1
+mem,acpi_gpe_block_info,ptr(struct acpi_namespace_node),1
+trusted_ptr_acpi_gpe_address,acpi_gpe_address,"typedef(typedef([""INT"",""unsigned long long"",8,""(none)"",0,64]))",1
+trusted_ptr_pnp_card_link,pnp_card_link,ptr(struct pnp_card),1
+trusted_ptr_device,device,ptr(struct device_private),1
+rdonly_trusted_ptr_pirq_table,pirq_table,unresolved,1
+mem,mp_chip_data,struct list_head,1
+mem,task_struct,ptr(struct callback_head),1
+trusted_ptr_bpf_rb_node,bpf_rb_node,unresolved,1
+mem,perf_cpu_pmu_context,unresolved,1
+untrusted_ptr_vm_area_struct,vm_area_struct,ptr(struct mm_struct),1
+trusted_ptr_folio_batch,folio_batch,"[""INT"",""unsigned char"",1,""(none)"",0,8]",1
+mem,vma_prepare,ptr(struct vm_area_struct),1
+trusted_ptr_file_system_type,file_system_type,struct hlist_head,1
+trusted_ptr_dentry,dentry,"[""INT"",""unsigned int"",4,""(none)"",0,32]",1
+mem,proc_dir_entry,union#9515,1
+untrusted_ptr_or_null_block_device,block_device,ptr(struct gendisk),1
+mem,rhashtable,ptr(type_tag rcu(struct bucket_table)),1
+mem,pci_bus,ptr(struct proc_dir_entry),1
+trusted_ptr_acpi_namespace_node,acpi_namespace_node,ptr(struct acpi_namespace_node),1
+untrusted_ptr_virtqueue,virtqueue,ptr(struct virtio_device),1
+mem,tty_driver,ptr(struct module),1
+untrusted_ptr_serial_port_device,serial_port_device,unresolved,1
+trusted_ptr_plist_node,plist_node,struct list_head,1
+untrusted_ptr_irq_data,irq_data,ptr(struct irq_common_data),1
+trusted_ptr_mmap_unlock_irq_work,mmap_unlock_irq_work,ptr(struct mm_struct),1
+trusted_ptr_vma_prepare,vma_prepare,ptr(struct address_space),1
+mem,super_block,ptr(struct file_system_type),1
+untrusted_ptr_or_null_pci_dev,pci_dev,ptr(struct pci_bus),1
+trusted_ptr_acpi_operand_object,acpi_operand_object,unresolved,1
+mem,acpi_gpe_event_info,ptr(struct acpi_gpe_register_info),1
+mem,acpi_device,"typedef(typedef([""INT"",""unsigned int"",4,""(none)"",0,32]))",1
+mem,uart_port,ptr(struct device),1
+trusted_ptr_xa_state,xa_state,ptr(struct xarray),1
+rdonly_trusted_ptr_real_mode_header,real_mode_header,"typedef(typedef([""INT"",""unsigned int"",4,""(none)"",0,32]))",1
+trusted_ptr_bpf_native_image,bpf_native_image,ptr(struct native_sequence),1
+trusted_ptr_task_struct,task_struct,ptr(struct task_struct),1
+mem,rq,"[""INT"",""unsigned int"",4,""(none)"",0,32]",1
+mem,device,struct dev_msi_info,1
+trusted_ptr_buffer_page,buffer_page,struct list_head,1
+trusted_ptr_trace_event_file,trace_event_file,ptr(struct trace_event_call),1
+mem,bpf_iter_css,"array[3](typedef([""INT"",""unsigned long long"",8,""(none)"",0,64]))",1
+untrusted_ptr_mm_struct,mm_struct,unresolved,1
+mem,files_struct,ptr(type_tag rcu(struct fdtable)),1
+mem,dentry,struct hlist_head,1
+trusted_ptr_pci_bus,pci_bus,ptr(struct pci_bus),1
+untrusted_ptr_pci_bus,pci_bus,ptr(struct pci_dev),1
+rdonly_trusted_ptr_serial8250_isa_devs,serial8250_isa_devs,unresolved,1
+mem,pci_bus,ptr(struct pci_dev),1
+mem,pci_root_info,struct list_head,1
+mem,user_namespace,ptr(struct ctl_table_header),1
+mem,nbcon_write_context,struct nbcon_context,1
+mem,irq_data,ptr(struct irq_chip),1
+mem,ring_buffer_event,"typedef(typedef([""INT"",""unsigned int"",4,""(none)"",0,32]))",1
+mem,bpf_verifier_env,"typedef(typedef([""INT"",""unsigned int"",4,""(none)"",0,32]))",1
+mem,file,ptr(struct fown_struct),1
+trusted_ptr_kernel_xattr_ctx,kernel_xattr_ctx,ptr(struct xattr_name),1
+mem,elevator_resources,ptr(struct elevator_tags),1
+mem,badblocks,"ptr(typedef(typedef([""INT"",""unsigned long long"",8,""(none)"",0,64])))",1
+mem,acpi_walk_state,ptr(union acpi_parse_object),1
+trusted_ptr_pnp_dev,pnp_dev,ptr(struct pnp_driver),1
+mem,uart_state,ptr(struct uart_port),1
+mem,platform_device,unresolved,1
+untrusted_ptr_subsys_private,subsys_private,ptr(struct kset),1
+trusted_ptr_kobject,kobject,ptr(struct kset),1
+mem,topo_scan,ptr(struct cpuinfo_x86),1
+trusted_ptr_worker,worker,ptr(struct worker_pool),1
+mem,irq_domain,ptr(const (anon)(struct irq_domain_ops)),1
+trusted_ptr_css_task_iter,css_task_iter,ptr(struct css_set),1
+untrusted_ptr_cgroup_subsys_state,cgroup_subsys_state,ptr(struct cgroup),1
+trusted_ptr_buffer_page,buffer_page,ptr(struct buffer_data_page),1
+mem,bpf_prog_aux,ptr(struct bpf_prog),1
+trusted_ptr_bpf_iter_aux_info,bpf_iter_aux_info,ptr(struct bpf_map),1
+mem,bpf_lru_list,unresolved,1
+trusted_ptr_pcpu_chunk,pcpu_chunk,struct list_head,1
+trusted_ptr_or_null_memblock_type,memblock_type,ptr(struct memblock_region),1
+trusted_ptr_elv_change_ctx,elv_change_ctx,ptr(struct elevator_queue),1
+mem,rq_list,ptr(struct request),1
+trusted_ptr_acpi_gpe_event_info,acpi_gpe_event_info,ptr(struct acpi_gpe_register_info),1
+mem,ma_wr_state,ptr(struct ma_state),1
+mem,pool_workqueue,ptr(struct worker_pool),1
+mem,irqaction,ptr(struct proc_dir_entry),1
+trusted_ptr_rcu_node,rcu_node,ptr(struct rcu_node),1
+mem,subprocess_info,"ptr(ptr([""INT"",""char"",1,""(none)"",0,8]))",1
+mem,cgroup,unresolved,1
+mem,cgroup_subsys_state,struct list_head,1
+mem,kprobe_insn_cache,struct list_head,1
+mem,trace_iterator,ptr(struct array_buffer),1
+untrusted_ptr_trace_iterator,trace_iterator,ptr(struct trace_entry),1
+trusted_ptr_perf_output_handle,perf_output_handle,ptr(struct perf_event),1
+mem,unmap_desc,ptr(struct vm_area_struct),1
+trusted_ptr_vfsmount,vfsmount,ptr(struct super_block),1
+mem,mount,struct list_head,1
+trusted_ptr_task_struct,task_struct,ptr(struct pid),1
+mem,blk_mq_alloc_data,ptr(struct blk_mq_hw_ctx),1
+mem,pci_dev,array[11](ptr(struct bin_attribute)),1
+rdonly_trusted_ptr_acpi_gbl_root_node,acpi_gbl_root_node,unresolved,1
+mem,pnp_dev,ptr(struct pnp_card_link),1
+mem,tty_port,ptr(const (anon)(struct tty_port_client_operations)),1
+mem,task_struct,ptr(struct task_struct),1
+untrusted_ptr_pool_workqueue,pool_workqueue,struct list_head,1
+trusted_ptr_bpf_map,bpf_map,ptr(struct btf_record),1
+mem,vm_area_desc,ptr(struct file),1
+trusted_ptr_blk_mq_alloc_data,blk_mq_alloc_data,ptr(struct blk_mq_hw_ctx),1
+mem,virtio_pci_vq_info,ptr(struct virtqueue),1
+mem,virtio_device,ptr(void),1
+mem,vector_cleanup,struct hlist_head,1
+mem,cfs_rq,struct rb_root_cached,1
+untrusted_ptr_mutex_waiter,mutex_waiter,ptr(struct task_struct),1
+mem,module,ptr(struct module_attribute),1
+mem,bpf_verifier_env,ptr(const (anon)(struct bpf_verifier_ops)),1
+mem,bpf_timer,"array[2](typedef([""INT"",""unsigned long long"",8,""(none)"",0,64]))",1
+trusted_ptr_vm_fault,vm_fault,struct#244,1
+trusted_ptr_anon_vma,anon_vma,ptr(struct anon_vma),1
+mem,vmap_area,"[""INT"",""unsigned long"",8,""(none)"",0,64]",1
+trusted_ptr_renamedata,renamedata,ptr(struct dentry),1
+mem,path,ptr(struct dentry),1
+trusted_ptr_dentry,dentry,ptr(struct dentry),1
+mem,iomap_writepage_ctx,ptr(struct inode),1
+trusted_ptr_blk_mq_hw_ctx,blk_mq_hw_ctx,unresolved,1
+mem,xa_state,ptr(struct xa_node),1
+untrusted_ptr_msi_desc,msi_desc,ptr(struct device),1
+mem,acpi_device,ptr(struct acpi_scan_handler),1
+mem,tty_ldisc,ptr(const (anon)(struct tty_ldisc_ops)),1
+mem,pt_buffer,ptr(ptr(void)),1
+untrusted_ptr_x86_cpu_id,x86_cpu_id,"typedef([""INT"",""unsigned long"",8,""(none)"",0,64])",1
+untrusted_ptr_or_null_sched_group,sched_group,ptr(struct sched_group_capacity),1
+ptr_rcu_state,rcu_state,array[2](ptr(struct rcu_node)),1
+trusted_ptr_trace_event_file,trace_event_file,ptr(struct trace_array),1
+mem,llist_node,ptr(struct llist_node),1
+untrusted_ptr_memblock_type,memblock_type,ptr(struct memblock_region),1
+trusted_ptr_kmem_cache,kmem_cache,"[""INT"",""unsigned int"",4,""(none)"",0,32]",1
+mem,slab_sheaf,union#8949,1
+trusted_ptr_super_block,super_block,ptr(struct backing_dev_info),1
+mem,msi_desc,ptr(struct device),1
+rdonly_trusted_ptr_univ8250_port_base_ops,univ8250_port_base_ops,unresolved,1
+mem,virtio_blk,ptr(struct gendisk),1
+mem,pci_host_bridge,ptr(struct pci_bus),1
+untrusted_ptr_klist_node,klist_node,unresolved,1
+trusted_ptr_ma_state,ma_state,ptr(struct maple_tree),1
+trusted_ptr_bpf_prog,bpf_prog,ptr(func_proto#469),1
+mem,rq,ptr(struct task_struct),1
+ptr___btf_global_storage_runtime_ptr_dentry_hashtable,__btf_global_storage_runtime_ptr_dentry_hashtable,ptr(struct hlist_bl_head),1
+untrusted_ptr_file,file,ptr(struct address_space),1
+trusted_ptr_proc_inode,proc_inode,ptr(struct pid),1
+mem,kobject,ptr(struct kernfs_node),1
+mem,pci_bus,ptr(struct pci_bus),1
+mem,pci_slot,ptr(struct pci_bus),1
+mem,acpi_walk_state,unresolved,1
+trusted_ptr_acpi_gpe_register_info,acpi_gpe_register_info,unresolved,1
+mem,acpi_namespace_node,ptr(struct acpi_namespace_node),1
+mem,acpi_evaluate_info,ptr(ptr(union acpi_operand_object)),1
+mem,tty_struct,ptr(struct tty_ldisc),1
+mem,task_struct,ptr(struct pid),1
+mem,sched_group,ptr(struct sched_group_capacity),1
+mem,mutex,ptr(struct mutex_waiter),1
+untrusted_ptr_cgroup,cgroup,"array[0]([""INT"",""int"",4,""SIGNED"",0,32])|array[0](ptr(type_tag rcu(struct cgroup_subsys_state)))|ptr(struct cgroup_root)",1
+trusted_ptr_splice_pipe_desc,splice_pipe_desc,ptr(struct partial_page),1
+mem,trace_event_call,union#1267,1
+trusted_ptr_bpf_prog_aux,bpf_prog_aux,ptr(struct bpf_line_info),1
+untrusted_ptr_bpf_wq,bpf_wq,"array[2](typedef([""INT"",""unsigned long long"",8,""(none)"",0,64]))",1
+mem,fs_parameter,"ptr(const([""INT"",""char"",1,""(none)"",0,8]))",1
+mem,acpi_parse_state,"ptr(typedef(typedef([""INT"",""unsigned char"",1,""(none)"",0,8])))",1
+mem,acpi_evaluate_info,ptr(union acpi_operand_object),1
+untrusted_ptr_klist_node,klist_node,struct list_head,1
+trusted_ptr_mutex_waiter,mutex_waiter,ptr(struct task_struct),1
+mem,trace_event_buffer,ptr(struct trace_event_file),1
+trusted_ptr_bpf_prog_aux,bpf_prog_aux,ptr(struct bpf_func_info_aux),1
+mem,bpf_htab,unresolved,1
+trusted_ptr_bpf_local_storage,bpf_local_storage,struct hlist_head,1
+trusted_ptr_backing_dev_info,backing_dev_info,unresolved,1
+untrusted_ptr_anon_vma,anon_vma,ptr(struct anon_vma),1
+trusted_ptr_list_head,list_head,ptr(struct list_head),1
+untrusted_ptr_list_head,list_head,ptr(struct list_head),1
+trusted_ptr_block_device,block_device,ptr(struct gendisk),1
+trusted_ptr_acpi_device,acpi_device,unresolved,1
+trusted_ptr_virtqueue,virtqueue,ptr(struct virtio_device),1
+trusted_ptr_port,port,ptr(struct ports_device),1
+mem,device,ptr(const (anon)(struct class)),1
+rdonly_trusted_ptr_cur_orc_table,cur_orc_table,unresolved,1
+ptr_task_struct,task_struct,ptr(struct signal_struct),1
+mem,lb_env,ptr(struct rq),1
+trusted_ptr_task_struct,task_struct,struct sched_rt_entity,1
+mem,irq_desc,ptr(struct irqaction),1
+mem,module_sect_attrs,unresolved,1
+trusted_ptr_cgroup_mgctx,cgroup_mgctx,struct list_head,1
+trusted_ptr_cgroup,cgroup,unresolved,1
+mem,bpf_iter_link,struct bpf_iter_aux_info,1
+rdonly_trusted_ptr___zero_page,__zero_page,unresolved,1
+trusted_ptr_alloc_context,alloc_context,ptr(struct zonelist),1
+untrusted_ptr_cred,cred,ptr(struct user_namespace),1
+untrusted_ptr_or_null_request_queue,request_queue,ptr(struct blk_mq_tag_set),1
+mem,pci_bus,struct list_head,1
+untrusted_ptr_or_null_device_driver,device_driver,ptr(struct driver_private),1
+untrusted_ptr_or_null_ma_state,ma_state,ptr(struct maple_enode),1
+trusted_ptr_rq,rq,ptr(struct root_domain),1
+untrusted_ptr_futex_hash_bucket,futex_hash_bucket,typedef atomic_t,1
+trusted_ptr_bpf_verifier_state,bpf_verifier_state,array[8](ptr(struct bpf_func_state)),1
+trusted_ptr_perf_output_handle,perf_output_handle,ptr(struct perf_buffer),1
+ptr_task_struct,task_struct,ptr(struct fs_struct),1
+trusted_ptr_blk_mq_tag_set,blk_mq_tag_set,ptr(struct blk_mq_tags),1
+untrusted_ptr_parsed_partitions,parsed_partitions,ptr(struct gendisk),1
+trusted_ptr_or_null_pci_bus,pci_bus,struct list_head,1
+trusted_ptr_acpi_pci_link,acpi_pci_link,ptr(struct acpi_device),1
+trusted_ptr_device_driver,device_driver,ptr(struct driver_private),1
+mem,bpf_aot_context,"ptr(const([""INT"",""char"",1,""(none)"",0,8]))",1
+mem,ovl_lookup_data,ptr(struct super_block),1
+mem,ovl_fs,ptr(struct ovl_layer),1
+mem,ovl_copy_up_ctx,ptr(struct dentry),1
+mem,send_queue,ptr(struct virtqueue),1
+mem,bpf_insn,"typedef([""INT"",""unsigned char"",1,""(none)"",0,8])",1
+trusted_ptr_ovl_copy_up_ctx,ovl_copy_up_ctx,ptr(struct dentry),1
+mem,scm_cookie,ptr(struct scm_fp_list),1
+untrusted_ptr_netlink_callback,netlink_callback,ptr(const (anon)(struct nlmsghdr)),1
+mem,bpf_sock_ops_kern,ptr(struct sk_buff),1
+mem,netdev_rx_queue,unresolved,1
+mem,net_device,"ptr(const([""INT"",""unsigned char"",1,""(none)"",0,8]))",1
+trusted_ptr_Qdisc,Qdisc,ptr(struct netdev_queue),1
+trusted_ptr_inet_hashinfo,inet_hashinfo,ptr(struct inet_bind_hashbucket),1
+mem,udp_hslot,union#7788,1
+mem,ext4_inode_info,unresolved,1
+mem,vfsmount,ptr(struct super_block),1
+trusted_ptr_or_null_ovl_fs,ovl_fs,ptr(struct ovl_layer),1
+mem,page_pool,ptr(const (anon)(struct memory_provider_ops)),1
+trusted_ptr_inet_hashinfo,inet_hashinfo,ptr(typedef spinlock_t(struct spinlock)),1
+rdonly_trusted_ptr_tcp_congestion_ops_type,tcp_congestion_ops_type,unresolved,1
+mem,pid_namespace,ptr(struct pid_namespace),1
+untrusted_ptr_or_null_super_block,super_block,ptr(struct user_namespace),1
+mem,buffer_head,union#9419,1
+trusted_ptr_getfsmap_info,getfsmap_info,ptr(type_tag user(struct fsmap_head)),1
+mem,super_block,unresolved,1
+trusted_ptr_journal_s,journal_s,ptr(struct block_device),1
+mem,net,unresolved,1
+mem,key_vector,"typedef([""INT"",""unsigned int"",4,""(none)"",0,32])",1
+mem,virtnet_info,ptr(struct net_device),1
+mem,ext4_filename,ptr(const (anon)(struct qstr)),1
+mem,jbd2_revoke_table_s,ptr(struct list_head),1
+trusted_ptr_sock,sock,ptr(struct proto),1
+mem,net_device,ptr(const (anon)(struct rtnl_link_ops)),1
+mem,netlink_callback,ptr(struct sk_buff),1
+untrusted_ptr_or_null_sock,sock,unresolved,1
+ptr_ping_table,ping_table,array[64](struct hlist_head),1
+trusted_ptr_or_null_sk_buff,sk_buff,"ptr([""INT"",""unsigned char"",1,""(none)"",0,8])",1
+untrusted_ptr_socket,socket,ptr(struct sock),1
+trusted_ptr_rtnl_net_dump_cb,rtnl_net_dump_cb,ptr(struct net),1
+mem,netdev_notifier_info,ptr(struct net_device),1
+trusted_ptr_fib_info,fib_info,ptr(struct dst_metrics),1
+mem,request_sock,ptr(const (anon)(struct request_sock_ops)),1
+untrusted_ptr_shm_file_data,shm_file_data,ptr(struct ipc_namespace),1
+trusted_ptr_ip_fraglist_iter,ip_fraglist_iter,ptr(struct iphdr),1
+mem,rb_node,"[""INT"",""unsigned long"",8,""(none)"",0,64]",1
+trusted_ptr_ovl_fs_context,ovl_fs_context,ptr(struct ovl_fs_context_layer),1
+trusted_ptr_failover,failover,ptr(type_tag rcu(struct net_device)),1
+trusted_ptr_sk_psock,sk_psock,struct list_head,1
+mem,net_device,ptr(type_tag rcu(struct Qdisc)),1
+trusted_ptr_xdp_bulk_queue,xdp_bulk_queue,ptr(struct bpf_cpu_map_entry),1
+mem,ext4_allocation_request,ptr(struct inode),1
+mem,net_device,ptr(const (anon)(struct header_ops)),1
+mem,fib_config,ptr(struct nlattr),1
+mem,dst_entry,ptr(struct dst_ops),1
+mem,nexthop,struct rb_node,1
+trusted_ptr_or_null_page,page,unresolved,1
+trusted_ptr_or_null_net_device,net_device,ptr(struct netdev_queue),1
+mem,seq_file,"ptr([""INT"",""char"",1,""(none)"",0,8])",1
+trusted_ptr_or_null_net,net,ptr(struct hlist_head),1
+untrusted_ptr_net,net,ptr(struct user_namespace),1
+mem,net_device,struct list_head,1
+trusted_ptr_bpf_tcp_iter_state,bpf_tcp_iter_state,ptr(union bpf_tcp_iter_batch_item),1
+untrusted_ptr_file,file,ptr(const (anon)(struct cred)),1
+mem,ovl_inode_params,ptr(struct ovl_entry),1
+mem,msg_msg,ptr(struct msg_msgseg),1
+trusted_ptr_seq_file,seq_file,"typedef(typedef(typedef([""INT"",""unsigned long"",8,""(none)"",0,64])))",1
+mem,net_device,ptr(struct netdev_queue),1
+fp-256,unresolved,unresolved,1
+trusted_ptr_ext4_inode_info,ext4_inode_info,unresolved,1
+trusted_ptr_virtnet_info,virtnet_info,unresolved,1
+trusted_ptr_net,net,ptr(struct hlist_head),1
+trusted_ptr_or_null_bpf_tcp_iter_state,bpf_tcp_iter_state,ptr(union bpf_tcp_iter_batch_item),1
+mem,rtable,struct dst_entry,1
+mem,fib_result,ptr(struct fib_info),1
+mem,ext4_xattr_entry,"typedef([""INT"",""unsigned char"",1,""(none)"",0,8])",1
+mem,fs_context,ptr(struct dentry),1
+trusted_ptr_neigh_hash_table,neigh_hash_table,ptr(struct hlist_head),1
+trusted_ptr_bpf_sock_addr_kern,bpf_sock_addr_kern,ptr(struct sock),1
+mem,ip_mc_socklist,ptr(type_tag rcu(struct ip_sf_socklist)),1
+mem,netlink_callback,ptr(const (anon)(struct nlmsghdr)),1
+mem,bpf_dtab_netdev,ptr(struct net_device),1
+trusted_ptr_net_device,net_device,ptr(struct napi_config),1
+trusted_ptr_net_device,net_device,struct netdev_hw_addr_list,1
+mem,flow_block,struct list_head,1
+trusted_ptr_inet_hashinfo,inet_hashinfo,ptr(struct inet_listen_hashbucket),1
+untrusted_ptr_or_null_proto,proto,union#1891,1
+trusted_ptr_or_null_bpf_udp_iter_state,bpf_udp_iter_state,ptr(union bpf_udp_iter_batch_item),1
+trusted_ptr_ext4_buddy,ext4_buddy,ptr(struct ext4_group_info),1
+mem,ovl_lookup_data,unresolved,1
+trusted_ptr_send_queue,send_queue,ptr(struct virtqueue),1
+ptr_net_hotdata,net_hotdata,struct packet_offload,1
+trusted_ptr_genl_family,genl_family,ptr(const (anon)(struct genl_ops)),1
+mem,net_device,ptr(type_tag rcu(struct in_device)),1
+mem,inet_listen_hashbucket,struct hlist_nulls_head,1
+trusted_ptr_bpf_udp_iter_state,bpf_udp_iter_state,ptr(union bpf_udp_iter_batch_item),1
+untrusted_ptr_unix_stream_read_state,unix_stream_read_state,ptr(struct msghdr),1
+untrusted_ptr_or_null_file,file,ptr(struct inode),1
+untrusted_ptr_ovl_fs,ovl_fs,ptr(struct ovl_layer),1
+trusted_ptr_netdev_queue,netdev_queue,ptr(type_tag rcu(struct Qdisc)),1
+mem,netlink_policy_dump_state,"[""INT"",""unsigned int"",4,""(none)"",0,32]",1
+mem,inet_timewait_sock,unresolved,1
+trusted_ptr_udp_table,udp_table,ptr(struct udp_hslot_main),1
+mem,kobject,ptr(struct kobject),1
+trusted_ptr_dx_frame,dx_frame,ptr(struct dx_entry),1
+trusted_ptr_virtnet_info,virtnet_info,ptr(struct virtio_device),1
+fp-64,unresolved,unresolved,1
+mem,neighbour,ptr(struct net_device),1
+trusted_ptr_inet_timewait_sock,inet_timewait_sock,unresolved,1
+fp-352,unresolved,unresolved,1
+rdonly_trusted_ptr_tcp_metrics_hash,tcp_metrics_hash,unresolved,1
+trusted_ptr_ext4_system_blocks,ext4_system_blocks,struct rb_root,1
+trusted_ptr_mpage_da_data,mpage_da_data,ptr(struct inode),1
+mem,ext4_sb_info,ptr(struct super_block),1
+untrusted_ptr_net_device,net_device,ptr(struct ethtool_netdev_state),1
+mem,fib_nh,struct fib_nh_common,1
+untrusted_ptr_or_null_ext4_group_info,ext4_group_info,struct list_head,1
+trusted_ptr_or_null_net_device,net_device,unresolved,1
+trusted_ptr_net,net,struct netns_unix,1
+untrusted_ptr_net_device,net_device,struct#1928,1
+trusted_ptr_nh_res_table,nh_res_table,array[0](struct nh_res_bucket),1
+fp-88,unresolved,unresolved,1
+fp-136,unresolved,unresolved,1
+mem,loop_device,ptr(struct file),1
+mem,loop_device,ptr(struct block_device),1
+untrusted_ptr_k_itimer,k_itimer,unresolved,1
+trusted_ptr_eventpoll,eventpoll,ptr(struct user_struct),1
+mem,file_lock_context,struct list_head,1
+mem,ctl_table_header,ptr(struct ctl_table_root),1
+trusted_ptr_k_itimer,k_itimer,ptr(struct signal_struct),1
+untrusted_ptr_kiocb,kiocb,ptr(struct file),1
+mem,epitem,ptr(struct eppoll_entry),1
+mem,inode,ptr(struct file_lock_context),1
+untrusted_ptr_inode,inode,ptr(struct file_lock_context),1
+untrusted_ptr_hlist_node,hlist_node,unresolved,1
+trusted_ptr_oom_control,oom_control,ptr(struct task_struct),1
+untrusted_ptr_or_null_signal_struct,signal_struct,struct list_head,1
+mem,file_lock,ptr(const (anon)(struct lock_manager_operations)),1
+mem,file,ptr(struct hlist_head),1
+mem,file_lock_core,ptr(struct file),1
+trusted_ptr_super_block,super_block,struct list_head,1
+mem,ipc_namespace,ptr(struct ctl_table_header),1
+mem,seq_file,ptr(const (anon)(struct seq_operations)),1
+mem,pm_qos_constraints,struct plist_head,1
