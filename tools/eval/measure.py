@@ -930,7 +930,15 @@ def measurement_main(argv=None):
     config = json.loads(args.config.read_text())
     if 'rungs' in config:
         return measure_ladder(args.config, args.out, raw=args.raw, resume=args.resume)
-    rung = args.rung or config.get('measurement_rung')
+    # The tree records the configuration it holds (`tools/aot/tree.py recipe`),
+    # and that record decides where the numbers are published. A caller's
+    # --rung only names one when the recipe carries none, so a command run
+    # without RUNG cannot write the isolation tree's numbers into another
+    # configuration's record (coordinator, 2026-11-12).
+    recorded = config.get('measurement_rung')
+    rung = recorded or args.rung
+    if recorded and args.rung and args.rung != recorded:
+        print('measure: recipe records '+recorded+'; ignoring --rung '+args.rung, file=sys.stderr)
     if rung:
         if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]*', rung):
             parser.error('rung must be a simple configuration name')

@@ -22,7 +22,9 @@
 PYTHON ?= python3
 JOBS ?= 16
 # The rung and its workload; the recipe depends on both (audit 2026-11-07 F28).
-RUNG ?= 01-minimal
+# The tree's own recipe records the configuration it holds, and the measurement
+# command publishes by that record; RUNG is set when a tree is (re)configured.
+RUNG ?=
 WORKLOAD ?= experiments/aot/a3d/rung$(patsubst 0%,%,$(firstword $(subst -, ,$(RUNG))))/config.json
 KERNEL ?= kernel
 IN := $(T)/inputs
@@ -401,8 +403,9 @@ $(IN)/aot.vmlinux: $(IN)/export/bound-manifest.json $(IN)/native.o $(IN)/native.
 # directory in experiments/measure/rungs/<rung>, as isolation publishes.
 .PHONY: boot
 boot: aot $(IN)/measurement.json
-	$(PYTHON) -m tools.eval.measure --config $(IN)/measurement.json --rung $(RUNG) \
-	  --out experiments/measure --raw $(RAW)/measure-$$(date -u +%Y%m%dT%H%M%SZ)
+	$(PYTHON) -m tools.eval.measure --config $(IN)/measurement.json \
+	  $(if $(RUNG),--rung $(RUNG),) --out experiments/measure \
+	  --raw $(RAW)/measure-$$(date -u +%Y%m%dT%H%M%SZ)
 
 # The live transaction (docs/measurement.md, number 5): every entry of the image published
 # through the component entry points while a workload runs, then restored, on the Native
@@ -410,8 +413,9 @@ boot: aot $(IN)/measurement.json
 .PHONY: live
 live: boot
 	$(PYTHON) -m tools.aot.tree live-config --tree $(T)
-	$(PYTHON) -m tools.eval.measure --config $(IN)/measurement-live.json --rung $(RUNG) \
-	  --out experiments/measure --raw $(RAW)/measure-live-$$(date -u +%Y%m%dT%H%M%SZ)
+	$(PYTHON) -m tools.eval.measure --config $(IN)/measurement-live.json \
+	  $(if $(RUNG),--rung $(RUNG),) --out experiments/measure \
+	  --raw $(RAW)/measure-live-$$(date -u +%Y%m%dT%H%M%SZ)
 
 # The smallest prefix of A's programs whose image fails B: one link and one
 # boot per step on the current exports, then the whole image again
