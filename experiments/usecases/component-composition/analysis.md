@@ -1384,3 +1384,33 @@ Two consequences are recorded here rather than discovered later:
 - the claim's "versions change behaviour, not tunables" now has to be shown on
   a closure whose definitions all come from the release, which is a stronger
   statement than the earlier one-definition versions.
+
+### How far a closure can differ, measured per release
+
+The `ext4_file_write_iter` closure has 72 definitions; 53 of them have a `.c`
+translation unit and are the ones a splice can reach (the other 19 are declared
+in headers). Splicing all 53 from one release succeeds for every definition —
+the versions compile — but the number that actually differs is small, because
+the releases are close together:
+
+| release | closure definitions whose text differs |
+|---|---:|
+| v6.12 | 12 |
+| v6.16 | 11 |
+| v7.0, v7.0.8, v7.0.9 | 5 |
+| v7.2-rc7 | 2 |
+| v7.1 … v7.1.7 | 1 |
+
+Across all 14 release tags together, **13 of the 53** definitions ever differ
+and 40 never do. So "the version differs across the whole closure" is a
+property of a built version, not of the release: a whole-closure splice from
+v6.12 changes 12 definitions at once and is the widest single-release version
+available, while a splice from v7.1.7 changes 1 and — measured — that one
+difference is erased by the optimizer (`inode_init_always_gfp`: text differs,
+emitted code identical).
+
+That is the honest state of item 3's condition. A version that differs across
+the whole closure at the level of emitted code needs either a release far
+enough away that the optimizer keeps the differences, or a composition of
+several releases' texts (each definition from the release where it last
+changed), which `splice` supports per file but which no run has built yet.
