@@ -82,6 +82,12 @@ class Measurement(unittest.TestCase):
             entries, causes = classify_loads(raw)
             self.assertEqual(entries, {'trusted': 1})
             self.assertEqual(causes, [('first', diagnostic)])
+            records = tree/'raw/verification-kvm/batch-000/run/objects'
+            records.mkdir(parents=True)
+            (records/'loads.csv.gz').write_bytes(raw.read_bytes())
+            classes, _ = refusal_histogram(tree, tree/'classes.csv', names)
+            self.assertEqual({row['class']: row['definitions'] for row in classes},
+                             {'other': 1, 'pointer_provenance': 1})
 
     def test_current_aot_compiler_receipts_distinguish_backend_and_pipeline_failures(self):
         with tempfile.TemporaryDirectory() as directory:

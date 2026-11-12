@@ -287,6 +287,9 @@ def refusal_histogram(tree, output, trusted=None):
     the classes add up to the trusted count instead of the entry count.
     """
     tree, output = Path(tree), Path(output)
+    if any(tree.glob('raw/verification-kvm/batch-*/run/objects/loads.csv.gz')):
+        rows, entries, _ = trusted_classes(tree, output, trusted=trusted)
+        return rows, entries
     entries, refused_names = Counter(), set()
     by_class = defaultdict(Counter)
     examples = defaultdict(list)
@@ -348,7 +351,7 @@ def histogram_table(rows, entries):
                                       ('class', 'definitions', 'causes', 'top_cause', 'examples'))+' |')
     if not rows:
         lines.append('| — | None recorded | — | — | — |')
-    lines += ['', 'Exported entries by tier: '+' '.join(name+' '+str(count)
+    lines += ['', 'Recorded entries by tier: '+' '.join(name+' '+str(count)
                                                          for name, count in sorted(entries.items()))+'.']
     return lines
 
@@ -376,7 +379,7 @@ def classify_loads(path):
     return local_entries, found
 
 
-def trusted_classes(tree, output):
+def trusted_classes(tree, output, trusted=None):
     """Classify every trusted body from its own verifier log, not the export note.
 
     The export keeps the first line its pattern matched, which for a symbol
@@ -386,7 +389,7 @@ def trusted_classes(tree, output):
     retained loads record, and the recorded cause is compared with it: a
     mismatch is reported rather than silently preferred.
     """
-    from tools.eval.whole_image.verifier_diagnostics import classify, verifier_failure
+    from tools.eval.whole_image.verifier_diagnostics import classify
     # A verifier log is one CSV field and exceeds the default 128 KiB limit.
     csv.field_size_limit(1 << 30)
     tree, output = Path(tree), Path(output)
@@ -398,7 +401,8 @@ def trusted_classes(tree, output):
                 recorded[entry['function']] = (rejection.get('cause') or '').strip()
     matches = Counter()
     by_class, examples = defaultdict(Counter), defaultdict(list)
-    trusted = trusted_definitions(tree)
+    if trusted is None:
+        trusted = trusted_definitions(tree)
     seen, entries = set(), Counter()
     folders = sorted(tree.glob('raw/verification-kvm/batch-*/run/objects/loads.csv.gz'))
     # Every verifier log is independent. Each file is read and classified on
@@ -449,7 +453,13 @@ def main():
     args = parser.parse_args()
     if args.tree:
         rows, entries, matches = trusted_classes(args.tree, args.out)
-        print('\n'.join(histogram_table(rows, entries)))
+        table = '\n'.join(histogram_table(rows, entries))+'\n'
+        args.out.with_suffix('.md').write_text(
+            '# Refused definitions by final verifier diagnostic\n\n'
+            'Trusted definitions: '+str(sum(row['definitions'] for row in rows))+'. '
+            'Each definition is counted once. Raw multiline load diagnostics '
+            'take precedence over retained export summaries.\n\n'+table)
+        print(table, end='')
         print('recorded cause: '+' '.join('%s %d' % item for item in sorted(matches.items())))
         return
     inventory(json.loads(args.config.read_text()), args.out)
