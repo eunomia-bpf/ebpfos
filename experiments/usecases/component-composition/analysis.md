@@ -1851,3 +1851,25 @@ cannot see a copy that was already a definition in the input.
 
 Measured: the version's own unit carries 18; a full build's count is the
 number that matters for the claim.
+
+#### The remaining copies are broken, not merely stale
+
+After excluding linker-range sections and `weak_odr`, six private copies
+remain, and two of them are used by comparisons in the version:
+
+```llvm
+@shmem_aops = internal unnamed_addr constant %struct.address_space_operations { ptr null, ptr null, ... }
+%411 = icmp eq ptr %410, @shmem_aops
+```
+
+The initializer is **all null pointers**, while the comparison is a test of the
+object's address (`inode->i_mapping->a_ops == shmem_aops`). A private copy has
+a different address *and* null operations, so such a test is simply false at
+run time and a call through the table would call null. `bad_inode_ops` is the
+same shape.
+
+Neither carries a section, so both come from the x86_64 source compile itself
+(`compiled/5647/source.bc` defines them), not from the constant-import
+predicate; the fix belongs where the source TU is compiled. This is a real
+correctness defect in the specialization arm, independent of whether the loader
+accepts it, and it is the thing to fix after the arm boots.
