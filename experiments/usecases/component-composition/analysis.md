@@ -1726,3 +1726,30 @@ The run's job exited non-zero after writing `scoped.csv`: the guest completed
 all 36 phases and then did not power off, so the driver's guest call raised
 after the analysis had written its table. The table is complete; the failure is
 in the guest's exit, not in the measurement.
+
+### The specialization arm now packages, and fails at a named relocation
+
+With the constant batching in `census-unit` (`ebff7a55c7`), both arms of the
+specialization package for the first time (`inputs/usecases/specialization/
+{generic,specialized}/package`, 16:24 and 16:27). The generic arm's object has
+72 defined symbols and no undefined `.str.4.28224`.
+
+The per-file regression (job 564) then loads the generic arm and stops at its
+own loader, with a verdict that names the defect:
+
+```
+libbpf: prog 'ttwu_queue_wakelist': bad map relo against '__stop_sched_class'
+       in section '__stop_sched_class'
+pipeline bug: load object-0.o: Unknown error 4005 (-4005)
+```
+
+So the version's object carries a relocation that libbpf reads as a map
+reference to a section named after a data symbol. `__stop_sched_class` is a
+section symbol of the scheduler's stop class; the lone-chain extraction keeps
+the provider's section name on a symbol that is not a map. That is a packaging
+defect in the extracted chain, not a memory or verifier problem, and it is the
+next thing to fix before any per-file or composition boot of this arm can run.
+
+The four-cell regression itself is wired and dry-run clean: `measure3.py`
+writes `perfile.csv` (arm, stage, handle, cycle, elapsed_ns, short_reads) and
+`judge.py --cells` reads it for `removes_reachable_code`.
