@@ -306,12 +306,19 @@ special-policy-summary:
 
 # A fresh verifier census reuses the existing lowered corpus. Only Native and
 # changed native BTF bindings can precede it; the units target is never run.
-.PHONY: verified-census
-verified-census: native
+.PHONY: verified-inputs verified-census verified-reload
+verified-inputs: native
 	$(MAKE) -f tools/aot/tree.mk T=$(T) $(IN)/native.btf $(IN)/exporter/image_export
 	@if test $(IN)/native.btf -nt $(IN)/prepared/preparation.csv; then \
 	  $(MAKE) -f tools/aot/tree.mk T=$(T) -o $(T)/units/compilation.json $(IN)/prepared/pools.json; \
 	fi
+
+# Reuse the same retained object preparation for a normal-verifier census
+# and a production export refresh; neither traverses the Source units target.
+verified-reload: verified-inputs
+	$(MAKE) -f tools/aot/tree.mk T=$(T) -o $(IN)/prepared/pools.json $(IN)/export/manifest.json
+
+verified-census: verified-inputs
 	@stamp=$$(date -u +%Y%m%dT%H%M%SZ); \
 	$(PYTHON) -m tools.aot.census_export --verify-only $(if $(CENSUS_PRIVATE_PROTOTYPES),--private-prototypes) \
 	  --files $(IN)/prepared/export/files.json --constant-pools $(IN)/prepared/pools.json \
@@ -323,7 +330,11 @@ verified-census: native
 	  --baseline-manifest $(IN)/export/manifest.json \
 	  $(if $(PREVIOUS_CENSUS),--previous-census $(PREVIOUS_CENSUS))
 
-.PHONY: verified-loop-controls verified-refusals
+.PHONY: verified-loop-controls verified-worker-controls verified-refusals
+verified-worker-controls:
+	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) \
+	  tools/aot/test_export.py::test_export_cli_forwards_inputs_to_shared_guest_transport
+
 verified-loop-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) \
 	  tools/eval/test_measure.py::Measurement::test_original_definitions_exclude_aliases_and_generated_helpers \
