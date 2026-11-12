@@ -1150,3 +1150,47 @@ pages. Reading all pages of one latest image report restores the denominator
 to 19,746 trusted definitions. The 16,576 total in the earlier published
 table is incomplete. The corrected final-diagnostic table and the retained
 scalar-global type repair are queued focused acceptance work.
+
+The follow-up focused controls passed in job 486 (three tests, 20.96 s)
+and job 487 (four tests, 13.33 s). These are host compiler/reader controls,
+not new kernel admissions. Job 486's re-extraction classified all 19,746
+trusted definitions in 44 s; the corrected table is published with the
+isolation measurement. Job 471's 4,151 s table read had destroyed quoted
+CSV newlines and is superseded, with its raw output retained.
+
+Job 487 traced scalar as well as nullable pointer refusals from the complete
+normal census, using its independent batch records in parallel (16 s).
+Observed origins for 6,773 register-named pointer refusals are:
+
+| Observed producer | Rejected entry attempts |
+|---|---:|
+| Field load | 3,620 |
+| Call result | 927 |
+| Entry argument | 858 |
+| Arithmetic or unrecognized producer | 702 |
+| Immediate bits | 659 |
+| Stack address | 7 |
+
+These are entry-attempt diagnostics, not final-definition coverage or
+predicted admissions. Only 27 immediate producers are zero. Many nonzero
+immediates identify native data objects whose image BTF omits their VAR;
+examples include `pause_on_oops_flag`, `keep_bootcon` and
+`cgroup_no_v1_mask`. Their lowering logs say `missing or ambiguous image
+VAR` before the scalar relocation. Extending the existing native-storage
+BTF completion is the next general mechanism to investigate.
+
+`memory_open` is a distinct precision case. Its retained object already
+describes `random_fops` as a pointer to the 272-byte `file_operations`.
+The full normal-verifier trace rejects instruction 54 on a path where R4
+is exactly zero: a preceding constant-mask membership test failed to
+refine the switch index, so verification explores an impossible null arm.
+The retained-scalar metadata repair therefore has no established gain for
+this function. No scalar was cast into a pointer capability, and no
+KOperation proof or new runtime check was added.
+
+Raw producer observations:
+`/workspaces/store/trees/edit-loop-native/raw/verified-origins-20261112T072509Z/`.
+The pre-rebuild special-instruction comparison completed in 23 s and is
+retained at `raw/verified-body-baseline-20261112T0559Z` in the same tree.
+It records existing Native/AOT differences, including trap/padding and
+barrier instructions; it is a baseline, not proof of equal instructions.

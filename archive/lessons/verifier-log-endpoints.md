@@ -35,3 +35,15 @@ Adding an exit is cheap but cannot supply bounds, lifetime or write authority an
 Compare the printed endpoint with the actual program and search for the explicit verifier diagnostic. Retain errno, stage and raw text. Use a deliberate missing-exit control and distinguish projections from rebuilt cohorts.
 
 The [copy nullability readback/CSV](../../experiments/v-verifier/COPY-NULLABILITY-20261012.md) recurs on the nofault first load: a complete 20,094-byte real-KVM log ends with `Possibly NULL pointer passed to trusted arg0`, but the parser omitted that wording and reported `no_diagnostic`. Recognizing the explicit terminal message changes only cause attribution to pointer provenance at instruction 36. The previous warning/continued-instruction and genuinely silent-store controls stay distinct. No fresh load or changed admission; the older nullable-source receipt and newer checked-window jump-limit receipt are different images.
+
+The 2026-11-12 isolation refusal reader repeated this error before diagnostic
+selection: `csv.DictReader(read(path).splitlines())` removes newlines inside
+quoted verifier-log fields. The reconstructed field joins the rejection,
+`verification time` and `stack depth`, defeating the statistics boundary and
+classifying helper refusals as stack failures. Regexes then scan giant joined
+lines; job 471 took 4,151 seconds. Reusing the streaming `csv_rows` reader
+preserves the quoted field exactly. Job 486 classified the same retained
+records in 44 seconds; its regression includes a helper refusal followed by
+stack statistics. Raw outputs remain under
+`/workspaces/store/trees/edit-loop-native/raw/steps-verified-{global-types,controls2}-20261112/`.
+The shared measurement reader now uses this same final-diagnostic extraction.
