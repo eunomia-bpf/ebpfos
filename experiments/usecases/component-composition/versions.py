@@ -111,12 +111,21 @@ def main():
     parser.add_argument('--scope', default='components-view')
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--kernel', type=Path, default=ROOT/'kernel')
+    parser.add_argument('--whole-closure', action='store_true',
+                        help='splice every definition of the closure, so the version differs across it')
     args = parser.parse_args()
     tree, out = args.tree.resolve(), args.out.resolve()
     inputs = tree/'inputs'/args.scope
     row = next(row for row in csv.DictReader((inputs/'components.csv').open())
                if row['id'] == args.holder)
     holders = json.loads(row['holder_functions'])
+    if args.whole_closure:
+        # The closure, not only the holder's entries: the version must differ
+        # across the closure (operator, 2026-11-12).
+        from runtime.link.components import Components
+        catalog = Components.open(inputs/'selection'/'catalog.json.gz').list()
+        closure = {name for component in catalog for name in component['members']}
+        holders = sorted(set(holders) | closure)
     sources = {line['function']: line['file'].replace('/ebpfos/source/', '')
                for line in csv.DictReader((inputs/'function-sources.csv').open())
                if line['function'] in holders}
@@ -125,7 +134,8 @@ def main():
     for path in sorted(set(sources.values())):
         names = sorted(name for name in holders if sources[name] == path)
         original = (tree/'kernel'/path).read_text()
-        updated, replaced, missing = splice(original, release_text(args.kernel, args.release, path), names)
+        updated, replaced, missing = splice(original, release_text(args.kernel, args.release, path), names,
+                                            whole=args.whole_closure)
         entries, baseline_work = build(tree, out, path, names, original, 'baseline')
         entries, candidate_work = build(tree, out, path, names, updated, 'candidate')
         kinds = {label: call_kinds(work/'package'/'object-0.o'
@@ -170,6 +180,7 @@ def main():
         writer.writeheader()
         writer.writerows(rows)
     summary = dict(holder=args.holder, release=args.release, scope=args.scope,
+                   whole_closure=bool(args.whole_closure),
                    functions=[row['function'] for row in rows],
                    spliced=sorted({row['function'] for row in rows if row['spliced']}),
                    source_changed=sorted({row['function'] for row in rows if row['source_changed']}),

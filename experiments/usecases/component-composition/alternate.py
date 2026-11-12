@@ -143,13 +143,16 @@ def release_text(kernel, release, path):
     return result.stdout
 
 
-def splice(image_text, release_source, names):
+def splice(image_text, release_source, names, whole=False):
     """Replace the image's definitions of these names with the release's own.
 
-    Only definitions that actually differ are replaced. A name whose image
-    and release definitions are identical, or that only the image defines,
-    keeps the image's text; one only the release defines is reported missing
-    so no definition is ever invented.
+    Only definitions that actually differ are replaced, unless `whole` asks
+    for the whole closure: then every definition the release carries is
+    spliced in, so the version differs across the closure rather than at one
+    definition (operator, 2026-11-12: a version must differ across the whole
+    closure). A name whose image and release definitions are identical, or
+    that only the image defines, keeps the image's text; one only the release
+    defines is reported missing so no definition is ever invented.
     """
     spans = scan(image_text)
     other = scan(release_source)
@@ -166,7 +169,7 @@ def splice(image_text, release_source, names):
             missing.append(name)
             continue
         for (_, start, end), (_, begin, close) in zip(mine, theirs):
-            if image_text[start:end] != release_source[begin:close]:
+            if whole or image_text[start:end] != release_source[begin:close]:
                 edits.append((start, end, release_source[begin:close]))
                 replaced.append(name)
     for start, end, text in sorted(edits, reverse=True):
@@ -182,6 +185,8 @@ def main():
     parser.add_argument('--scope', default='components-view')
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--kernel', type=Path, default=ROOT/'kernel')
+    parser.add_argument('--whole-closure', action='store_true',
+                        help='splice every definition of the closure, not only the differing ones')
     args = parser.parse_args()
     tree, out = args.tree.resolve(), args.out.resolve()
     inputs = tree/'inputs'/args.scope
@@ -200,7 +205,8 @@ def main():
     for path in sorted(set(sources.values())):
         names = sorted(name for name in holders if sources[name] == path)
         original = (tree/'kernel'/path).read_text()
-        updated, replaced, missing = splice(original, release_text(args.kernel, args.release, path), names)
+        updated, replaced, missing = splice(original, release_text(args.kernel, args.release, path), names,
+                                            whole=args.whole_closure)
         candidate = out/'source'/path
         candidate.parent.mkdir(parents=True, exist_ok=True)
         write_if_changed(candidate, updated)
