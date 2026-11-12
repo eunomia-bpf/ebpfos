@@ -25,6 +25,10 @@ def main():
     config['revision'] = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     config['kernel_revision'] = subprocess.check_output(['git', '-C', ROOT/'kernel', 'rev-parse', 'HEAD'], text=True).strip()
     (out/'config.json').write_text(json.dumps(config, indent=2)+'\n')
+    with (out/'unit-controls.txt').open('w') as stream:
+        subprocess.run([sys.executable, '-m', 'pytest', '-q',
+                        'tools/aot/test_link.py::test_aot_entries_retain_existing_jit_sites_without_padding'],
+                       cwd=ROOT, check=True, stdout=stream, stderr=subprocess.STDOUT)
     control = tree/'inputs/workloads/entry-branches'
     with (out/'host-controls.txt').open('w') as stream:
         subprocess.run([control], check=True, stdout=stream, stderr=subprocess.STDOUT)
