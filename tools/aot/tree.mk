@@ -373,6 +373,11 @@ verified-package-crash:
 	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
 	  --tree $(T) --package-crash --output $(RAW)/verified-package-crash-$$(date -u +%Y%m%dT%H%M%SZ)
 
+verified-package-controls:
+	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) \
+	  tools/aot/test_constant_copy.py::test_kernel_data_keeps_its_binding_through_the_import
+	$(PYTHON) -m tools.toolchain census-unit --output $(C)/census-unit
+
 verified-storage-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) \
 	  tools/componentizer/native_set/test_native_memory_contracts.py::test_scalar_fragment_read_contract \

@@ -16,6 +16,7 @@
 #include "../componentizer/component_link/parameter_debug.h"
 #include "../componentizer/native_set/kernel_symbol_addresses.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
+#include "llvm/Bitcode/BitcodeReader.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/FileSystem.h"
@@ -184,13 +185,19 @@ static std::unique_ptr<Module> packageModule(std::unique_ptr<Module> module,
                          native, sys::fs::exists(original) ? StringRef(original) : StringRef(),
                          nullptr, false, nullptr, types);
     if (!packaged) return nullptr;
-    // The linker consumes this module into the target's context, so the
-    // provider's own context can be released as soon as the clone exists.
-    auto moved = CloneModule(*packaged);
-    moved->setModuleIdentifier(packaged->getModuleIdentifier());
+    // CloneModule retains the original LLVMContext. Move through bitcode
+    // into the target context before releasing the provider's types and
+    // metadata; otherwise even getFunction() reads a destroyed context.
+    auto buffer = writeBitcodeToMemoryBuffer(*packaged);
+    auto moved = parseBitcodeFile(buffer->getMemBufferRef(), module->getContext());
+    if (!moved) {
+      logAllUnhandledErrors(moved.takeError(), errs(), "AOT source provider: ");
+      return nullptr;
+    }
+    (*moved)->setModuleIdentifier(packaged->getModuleIdentifier());
     packaged.reset();
     providerContexts.pop_back();
-    return moved;
+    return std::move(*moved);
   };
   if (!aot::linkSourceImports(*module, providers, native, &imported, objectSource,
                               loadProvider)) return nullptr;

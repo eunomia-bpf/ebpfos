@@ -84,3 +84,27 @@ def test_kernel_data_keeps_its_binding_through_the_import(tmp_path):
     # whatever section the version's own declaration named.
     assert '.ksyms' in declaration('ranged'), declaration('ranged')
     assert 'internal unnamed_addr constant' not in text, text
+    # Two independently packaged providers release their private contexts.
+    # Their functions, types and metadata must belong to the consuming
+    # module's context before the importer inspects or links either result.
+    root=tmp_path/'root.ll'
+    root.write_text('target triple = "bpf"\n'
+                    'declare i64 @helper_a(i64)\n'
+                    'define i64 @entry(i64 %x) {\n'
+                    ' %r=call i64 @helper_a(i64 %x)\n ret i64 %r\n}\n')
+    units=tmp_path/'units'
+    for name,body in [('helper_a','declare i64 @helper_b(i64)\n'
+                       'define i64 @helper_a(i64 %x) {\n'
+                       ' %r=call i64 @helper_b(i64 %x)\n ret i64 %r\n}\n'),
+                      ('helper_b','define i64 @helper_b(i64 %x) {\n'
+                       ' %r=add i64 %x, 19\n ret i64 %r\n}\n')]:
+        folder=units/name;folder.mkdir(parents=True)
+        original=folder/'lowered.ll';original.write_text('target triple = "bpf"\n'+body)
+        subprocess.run(['llvm-as-18',original,'-o',folder/'lowered.bc'],check=True)
+    providers.write_text(json.dumps(dict(source_root=str(units),
+                         units={name:[name,''] for name in ('helper_a','helper_b')})))
+    subprocess.run([build('aot/census_unit.cpp'),'--imports',providers,names,
+                    root,'entry',out],check=True)
+    subprocess.run(['opt-18','-passes=verify','-disable-output',out],check=True)
+    definitions=subprocess.check_output(['llvm-nm-18','--defined-only',out],text=True)
+    assert all(name in definitions for name in ('entry','helper_a','helper_b')),definitions
