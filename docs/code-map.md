@@ -1530,7 +1530,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Select an immediate only when the source x86 constraint permits it. Otherwise an allowed register alternative retains the full input value. | [asm_immediate_constraints.h](../tools/componentizer/plan/asm_immediate_constraints.h) |
 | LLVM represents an indirect output as a pointer argument even when the constraint permits a register. Select that register allocation and expose its scalar result. Operand numbers and the source template stay unchanged; the selected instructions still go through MC and FunctionEmitter. | [asm_indirect_outputs.h](../tools/componentizer/plan/asm_indirect_outputs.h) |
 | Provide asm inline constraints compiler interfaces; entry points `bind`. | [asm_inline_constraints.h](../tools/componentizer/plan/asm_inline_constraints.h) |
-| Count MC opcodes at every source site, including instructions whose effect semantics are not yet supported. Parser failures remain explicit rows. | [asm_inline_inventory.h](../tools/componentizer/plan/asm_inline_inventory.h) |
+| Decode unique inline-assembly expansions in parallel and count exact templates, constraints, MC opcodes and owning source sites; retain undecoded forms explicitly. | [asm_inline_inventory.h](../tools/componentizer/plan/asm_inline_inventory.h) |
 | Bind the source's LLVM constraints, assemble with MC, and reuse the same register/flags translator as file assembly. Ordinary memory reads can feed that computation; ordinary scalar MOV stores are IR assignments. Atomics and machine contexts need their effect lowerings. No instruction with an unsupported effect is dropped. | [asm_inline_lifter.h](../tools/componentizer/plan/asm_inline_lifter.h) |
 | The object decoder sees instruction bytes emitted by assembler directives, which the recording parser does not report as MCInsts. Keep the failed lifting attempt's diagnosis when that second parser has no instructions. | [asm_inline_requirements.h](../tools/componentizer/plan/asm_inline_requirements.h) |
 | Exact instruction-effect leaves retain their original function, pointer argument and linkage. Only caller-context stock verification can establish that this pointer denotes an IRQ-token slot and that restoration is owed. | [asm_irq_exports.h](../tools/componentizer/plan/asm_irq_exports.h) |
@@ -1947,7 +1947,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Measure one AOT image or republish its retained report without rerunning stages; configuration comes from the tree. | [measure.py](../tools/eval/measure.py) |
 | Run and extract the focused L8 KVM comparison; raw output stays in results/. | [ptview.py](../tools/eval/ptview.py) |
 | L8b capability-labelled microbenchmarks and concurrent read(2) controls. | [ptview_pcid.py](../tools/eval/ptview_pcid.py) |
-| Inventory refusal diagnostics and match them to retained function failures. | [refusals.py](../tools/eval/refusals.py) |
+| Inventory final refusal diagnostics and native-sequence source forms; template rows overlap while combined signatures partition trusted definitions. | [refusals.py](../tools/eval/refusals.py) |
 | Counts use original definitions and failed evidence stays unknown. | [test_measure.py](../tools/eval/test_measure.py) |
 
 ### tools/eval/baselines

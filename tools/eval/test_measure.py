@@ -94,6 +94,19 @@ class Measurement(unittest.TestCase):
             self.assertEqual({row['class']: row['definitions'] for row in classes},
                              {'other': 1, 'pointer_provenance': 1})
 
+        from tools.eval.refusals import assembly_template_rows
+        document = dict(templates=[
+            dict(asm='cli', constraints='', opcodes=['CLI'], status='decoded',
+                 function_names=['first','second','admitted'],
+                 function_sites=dict(first=2,second=1,admitted=9)),
+            dict(asm='unparsed', constraints='', opcodes=[], status='MC parse failed',
+                 function_names=['second'], function_sites=dict(second=4))])
+        forms, definitions, signatures = assembly_template_rows(document, {'first','second','missing'})
+        self.assertEqual(sorted(row['sites'] for row in forms), [3,4])
+        self.assertEqual(sum(row['definitions'] for row in signatures), 3)
+        self.assertEqual({row['function']: row['status'] for row in definitions},
+                         dict(first='decoded', second='partial_decode', missing='no_source_form'))
+
     def test_current_aot_compiler_receipts_distinguish_backend_and_pipeline_failures(self):
         with tempfile.TemporaryDirectory() as directory:
             p=Path(directory)

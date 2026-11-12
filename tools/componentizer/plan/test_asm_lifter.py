@@ -6,9 +6,9 @@ module is the identical template with the function renamed, so a mismatch is a
 defect in the lifter, reported with the exact failing input.
 """
 from tools import toolchain
-import shutil
 from pathlib import Path
 import os
+import json
 import subprocess
 import tempfile
 
@@ -300,8 +300,38 @@ int main(void) {
 def main():
     with tempfile.TemporaryDirectory(prefix="asm-lifter-") as directory:
         out = Path(directory)
-        plugin = out / "pass.so"
-        shutil.copy2(toolchain.path('test-plan-x86_ir_pass-plugin'), plugin)
+        plugin = toolchain.path('test-plan-x86_ir_pass-plugin')
+        inventory_input = out/'inventory.ll'
+        inventory_input.write_text(BODY + '''
+define void @inventory_one() {
+  call void asm sideeffect "cli; sti", "~{memory}"()
+  call void asm sideeffect "cli; sti", "~{memory}"()
+  ret void
+}
+define void @inventory_two() {
+  call void asm sideeffect "cli; sti", "~{memory}"()
+  ret void
+}
+define void @inventory_unknown() {
+  call void asm sideeffect "this_is_not_an_x86_opcode", "~{memory}"()
+  ret void
+}
+''')
+        reports = []
+        for jobs in (1, 4):
+            report = out/f'inventory-{jobs}.json'
+            subprocess.run(['opt', '-load-pass-plugin='+str(plugin),
+                '-passes=p-x86-inline-mc-inventory,verify', '-disable-output', str(inventory_input)],
+                check=True, env=dict(os.environ, JOBS=str(jobs), P_X86_INLINE_MC_REPORT=str(report)))
+            result = json.loads(report.read_text())
+            assert result.pop('decode_workers') == jobs
+            reports.append(result)
+        assert reports[0] == reports[1]
+        form, = [row for row in reports[0]['templates'] if row['asm'] == 'cli; sti']
+        assert form['opcodes'] == ['CLI', 'STI'] and form['sites'] == 3
+        assert form['function_sites'] == {'inventory_one': 2, 'inventory_two': 1}
+        failed, = [row for row in reports[0]['templates'] if row['asm'] == 'this_is_not_an_x86_opcode']
+        assert failed['status'] == 'MC parse failed' and not failed['opcodes']
         (out / "native.ll").write_text(BODY.replace("@lift_", "@native_"))
         (out / "input.ll").write_text(BODY)
         (out / "table.tsv").write_text("")

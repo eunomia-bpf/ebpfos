@@ -460,13 +460,88 @@ def trusted_classes(tree, output, trusted=None):
     return rows, entries, matches
 
 
+def assembly_template_rows(document, definitions):
+    """Source forms overlap; each definition has one combined-form signature."""
+    templates, memberships, opcodes, failures = [], defaultdict(list), defaultdict(set), set()
+    forms = sorted(document['templates'], key=lambda row:
+                   (row['asm'], row['constraints'], row['opcodes'], row['status']))
+    for form in forms:
+        names = sorted(set(form['function_names']) & definitions)
+        if not names:
+            continue
+        label = 'template-%05d' % (len(templates)+1)
+        templates.append(dict(template=label, assembly=form['asm'], constraints=form['constraints'],
+            mc_opcodes=json.dumps(form['opcodes']), status=form['status'], definitions=len(names),
+            sites=sum(form['function_sites'][name] for name in names), examples='; '.join(names[:3])))
+        for name in names:
+            memberships[name].append(label)
+            opcodes[name].update(form['opcodes'])
+            if form['status'] != 'decoded':
+                failures.add(name)
+    rows, groups = [], defaultdict(list)
+    for name in sorted(definitions):
+        status = ('partial_decode' if name in failures else 'decoded') if memberships[name] else 'no_source_form'
+        row = dict(function=name, templates='; '.join(memberships[name]),
+                   mc_opcodes='; '.join(sorted(opcodes[name])), status=status)
+        rows.append(row)
+        groups[(row['templates'], row['mc_opcodes'], status)].append(name)
+    signatures = [dict(templates=key[0], mc_opcodes=key[1], status=key[2],
+                       definitions=len(names), examples='; '.join(names[:3]))
+                  for key, names in sorted(groups.items(), key=lambda item: (-len(item[1]), item[0]))]
+    return templates, rows, signatures
+
+
+def assembly_template_report(tree, inventory, census, output):
+    """Join actual MC forms to trusted entries carrying native-sequence markers."""
+    trusted = trusted_definitions(tree)
+    with (census/'entries.csv').open(newline='') as stream:
+        entries = [row for row in csv.DictReader(stream)
+                   if row['native_sequence'] == 'True' and row['function'] in trusted]
+    definitions = {row['function'] for row in entries}
+    document = json.loads(inventory.read_text())
+    templates, rows, signatures = assembly_template_rows(document, definitions)
+    output.mkdir(parents=True, exist_ok=True)
+    from tools.aot.link import write_tiers
+    for name, values, fields in [
+            ('templates', templates, ['template','assembly','constraints','mc_opcodes','status','definitions','sites','examples']),
+            ('definitions', rows, ['function','templates','mc_opcodes','status']),
+            ('signatures', signatures, ['templates','mc_opcodes','status','definitions','examples'])]:
+        write_tiers(output/(name+'.csv'), values, fieldnames=fields)
+    receipt = dict(tree=str(tree), inventory=str(inventory), census=str(census),
+        trusted_native_sequence_definitions=len(definitions), template_groups=len(templates),
+        combined_signatures=len(signatures), no_source_form=sum(row['status']=='no_source_form' for row in rows),
+        partial_decode=sum(row['status']=='partial_decode' for row in rows),
+        final_unspec_rejections=len({row['function'] for row in entries if 'bpf_unspec#0' in row['first_diagnostic']}),
+        unique_expansions=document['unique_expansions'], decode_workers=document['decode_workers'],
+        scope='original retained source inline-assembly forms and MC opcodes; no admission, lowering or proof; templates can overlap, signatures partition definitions')
+    (output/'receipt.json').write_text(json.dumps(receipt, indent=2)+'\n')
+    lines = ['# Native-sequence source templates and MC opcodes', '',
+        'Trusted definitions with retained native-sequence markers: '+str(len(definitions))+'. '
+        'Source forms describe their own inline assembly; a form is not a proof that it causes the marker or the final rejection. '
+        'One definition can appear in several template rows. The combined signatures count every definition exactly once, '
+        'including missing source forms and incomplete MC decoding. KOperation proofs remain pending.', '',
+        'Full templates, constraints, opcodes, memberships and signatures are in the paginated CSV tables beside this report.', '',
+        '| Template | Definitions | Source sites | MC opcodes | Status |', '|---|---:|---:|---|---|']
+    for row in sorted(templates, key=lambda row: (-row['definitions'],row['template']))[:30]:
+        lines.append('| {template} | {definitions} | {sites} | {mc_opcodes} | {status} |'.format(**row))
+    lines += ['', 'Source inventory: `'+str(inventory)+'`.', 'Marker cohort: `'+str(census/'entries.csv')+'`.']
+    (output/'analysis.md').write_text('\n'.join(lines)+'\n')
+    print(json.dumps(receipt), flush=True)
+    return receipt
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', type=Path, help='site-review config for the inventory')
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--tree', type=Path,
                         help='persistent tree: writes its trusted bodies\' classes and compares them with the export')
+    parser.add_argument('--inline-mc-report', type=Path, help='existing LLVM MC inventory, grouped by source template')
+    parser.add_argument('--census', type=Path, help='retained normal census providing the native-sequence cohort')
     args = parser.parse_args()
+    if args.inline_mc_report:
+        assembly_template_report(args.tree, args.inline_mc_report, args.census, args.out)
+        return
     if args.tree:
         rows, entries, matches = trusted_classes(args.tree, args.out)
         table = '\n'.join(histogram_table(rows, entries))+'\n'

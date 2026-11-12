@@ -4,12 +4,22 @@
 #include "koperation_result.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/Support/JSON.h"
+#include <atomic>
+#include <cstdlib>
+#include <thread>
+#include <tuple>
 
 namespace asm_lifter {
 // Count MC opcodes at every source site, including instructions whose effect
 // semantics are not yet supported. Parser failures remain explicit rows.
 inline json::Object inlineInstructionInventory(Module &module) {
   struct Count {unsigned sites=0,instructions=0;std::set<std::string> functions;};
+  struct Form {unsigned sites=0;std::map<std::string,unsigned> functions;};
+  using SourceForm=std::tuple<std::string,std::string,std::string,std::string>;
+  std::map<SourceForm,Form> sourceForms;
+  struct Expansion {std::string text;bool decoded=false;std::vector<std::string> opcodes;};
+  std::vector<Expansion> expansions;
+  std::map<std::string,size_t> expansionIndex;
   std::map<std::string,Count> opcodes,families;
   std::map<std::string,unsigned> failures;
   std::map<std::string,json::Object> failureForms;
@@ -22,29 +32,70 @@ inline json::Object inlineInstructionInventory(Module &module) {
     ++sites;
     owners.insert(function.getName().str());
     if (!assembly->getAsmString().empty()) nonemptyOwners.insert(function.getName().str());
-    auto reject=[&](StringRef reason) {
-      ++failures[reason.str()];
-      std::string key=reason.str()+"\n"+assembly->getConstraintString()+"\n"+assembly->getAsmString();
-      auto [row,added]=failureForms.try_emplace(key,json::Object{{"reason",reason.str()},{"asm",assembly->getAsmString()},
-          {"constraints",assembly->getConstraintString()},{"first_function",function.getName()},{"sites",0}});
-      row->second["sites"]=row->second.getInteger("sites").value_or(0)+1;
-    };
-    InlineBindings binding;std::string text;
-    if (!binding.bind(*call,*assembly)) {reject(binding.failure);continue;}
-    if (!expand(assembly->getAsmString(),binding.operands,text,true)) {reject("template expansion required");continue;}
-    if (text.empty()) {++decoded;continue;}
-    SmallVector<MCInst> stream;std::unique_ptr<MCRegisterInfo> registers;std::unique_ptr<MCInstrInfo> info;
-    if (!parse(text,stream,registers,info)) {reject("MC parse failed");continue;}
-    ++decoded;std::set<std::string> seenOpcodes,seenFamilies;
-    for (const auto &inst:stream) {
-      std::string opcode=info->getName(inst.getOpcode()).str();
+    InlineBindings binding;std::string text,failure;
+    if (!binding.bind(*call,*assembly)) failure=binding.failure;
+    else if (!expand(assembly->getAsmString(),binding.operands,text,true)) failure="template expansion required";
+    auto &form=sourceForms[{assembly->getAsmString(),assembly->getConstraintString(),text,failure}];
+    ++form.sites;++form.functions[function.getName().str()];
+    if (failure.empty()) {
+      auto [where,added]=expansionIndex.try_emplace(text,expansions.size());
+      if (added)expansions.push_back({text});
+    }
+  }
+  // Bind source operands while reading LLVM IR, then decode each distinct
+  // expansion once. Independent MC contexts can run on all requested cores.
+  unsigned workers=std::max(1U,std::thread::hardware_concurrency());
+  if (const char *requested=std::getenv("JOBS"))
+    if (unsigned jobs=std::strtoul(requested,nullptr,10))workers=jobs;
+  workers=std::min(size_t(workers),expansions.size());
+  std::atomic<size_t> next{0};std::vector<std::thread> threads;
+  for (unsigned worker=0;worker<workers;++worker)threads.emplace_back([&] {
+    for (size_t index;(index=next.fetch_add(1))<expansions.size();) {
+      auto &entry=expansions[index];
+      if (entry.text.empty()) {entry.decoded=true;continue;}
+      SmallVector<MCInst> stream;std::unique_ptr<MCRegisterInfo> registers;std::unique_ptr<MCInstrInfo> info;
+      entry.decoded=parse(entry.text,stream,registers,info);
+      if (entry.decoded)for (const auto &inst:stream)
+        entry.opcodes.push_back(info->getName(inst.getOpcode()).str());
+    }
+  });
+  for (auto &thread:threads)thread.join();
+  using Template=std::tuple<std::string,std::string,std::vector<std::string>,std::string>;
+  std::map<Template,Form> templates;
+  for (auto &[source,form]:sourceForms) {
+    const auto &[assembly,constraints,text,sourceFailure]=source;
+    std::string failure=sourceFailure;std::vector<std::string> instructions;
+    if (failure.empty()) {
+      auto &entry=expansions[expansionIndex.at(text)];
+      if (!entry.decoded)failure="MC parse failed";
+      else {decoded+=form.sites;instructions=entry.opcodes;}
+    }
+    auto &templ=templates[{assembly,constraints,instructions,failure}];
+    templ.sites+=form.sites;
+    for (auto &[name,count]:form.functions)templ.functions[name]+=count;
+    if (!failure.empty()) {
+      failures[failure]+=form.sites;
+      std::string key=failure+"\n"+constraints+"\n"+assembly;
+      auto [row,added]=failureForms.try_emplace(key,json::Object{{"reason",failure},{"asm",assembly},
+          {"constraints",constraints},{"first_function",form.functions.begin()->first},{"sites",0}});
+      row->second["sites"]=row->second.getInteger("sites").value_or(0)+form.sites;
+      continue;
+    }
+    std::set<std::string> seenOpcodes,seenFamilies;
+    for (const auto &opcode:instructions) {
       unsigned end=0;while (end<opcode.size() && std::isalpha(static_cast<unsigned char>(opcode[end]))) ++end;
       std::string family=opcode.substr(0,end);
-      ++opcodes[opcode].instructions;++families[family].instructions;
+      opcodes[opcode].instructions+=form.sites;families[family].instructions+=form.sites;
       seenOpcodes.insert(opcode);seenFamilies.insert(family);
     }
-    for (auto &name:seenOpcodes) {++opcodes[name].sites;opcodes[name].functions.insert(function.getName().str());}
-    for (auto &name:seenFamilies) {++families[name].sites;families[name].functions.insert(function.getName().str());}
+    for (auto &name:seenOpcodes) {
+      opcodes[name].sites+=form.sites;
+      for (auto &[function,count]:form.functions)opcodes[name].functions.insert(function);
+    }
+    for (auto &name:seenFamilies) {
+      families[name].sites+=form.sites;
+      for (auto &[function,count]:form.functions)families[name].functions.insert(function);
+    }
   }
   auto rows=[](const std::map<std::string,Count> &counts) {
     json::Array result;
@@ -60,10 +111,23 @@ inline json::Object inlineInstructionInventory(Module &module) {
   json::Array forms;for (auto &[key,row]:failureForms) forms.push_back(std::move(row));
   json::Array nonemptyNames;
   for (const auto &name:nonemptyOwners) nonemptyNames.push_back(name);
+  json::Array templateRows;
+  for (auto &[key,form]:templates) {
+    const auto &[assembly,constraints,instructions,failure]=key;
+    json::Array names,codes;json::Object functionSites;
+    for (auto &[name,count]:form.functions) {names.push_back(name);functionSites[name]=count;}
+    for (auto &opcode:instructions)codes.push_back(opcode);
+    templateRows.push_back(json::Object{{"asm",assembly},{"constraints",constraints},
+      {"opcodes",std::move(codes)},{"status",failure.empty()?"decoded":failure},
+      {"sites",form.sites},{"function_names",std::move(names)},
+      {"function_sites",std::move(functionSites)}});
+  }
   return json::Object{{"inline_sites",sites},{"decoded_sites",decoded},{"bound_koperations",boundOperations},{"failures",std::move(rejected)},
       {"functions_with_inline_asm",owners.size()},{"functions_with_nonempty_inline_asm",nonemptyOwners.size()},
       {"function_names_with_nonempty_inline_asm",std::move(nonemptyNames)},
       {"failure_forms",std::move(forms)},
+      {"templates",std::move(templateRows)},{"unique_expansions",expansions.size()},
+      {"decode_workers",workers},
       {"opcodes",rows(opcodes)},{"families",rows(families)}};
 }
 struct InlineMCInventory:PassInfoMixin<InlineMCInventory> {

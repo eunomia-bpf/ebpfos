@@ -366,6 +366,22 @@ verified-storage-controls:
 	  tools/componentizer/native_set/test_native_memory_contracts.py::test_scalar_fragment_read_contract \
 	  tools/aot/test_census.py::test_boot_body_and_native_call_survive_packaging
 
+.PHONY: verified-assembly-controls verified-assembly-templates
+verified-assembly-controls:
+	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) \
+	  tools/eval/test_measure.py::Measurement::test_original_definitions_exclude_aliases_and_generated_helpers
+	PYTHONPATH=$(CURDIR) $(PYTHON) tools/componentizer/plan/test_asm_lifter.py
+
+ASSEMBLY_CENSUS ?= $(patsubst %/entries.csv,%,$(lastword $(sort $(wildcard $(RAW)/verified-census-*/entries.csv))))
+verified-assembly-templates:
+	@out=$(RAW)/verified-assembly-$$(date -u +%Y%m%dT%H%M%SZ); mkdir -p $$out; \
+	plugin=$$($(PYTHON) -m tools.toolchain assembly.so) && \
+	P_X86_INLINE_MC_REPORT=$$out/inline-mc.json JOBS=$(JOBS) opt-18 \
+	  -load-pass-plugin=$$plugin -passes=p-x86-inline-mc-inventory,verify \
+	  -disable-output $(IN)/linked-ir.bc && \
+	$(PYTHON) -m tools.eval.refusals --tree $(T) --inline-mc-report $$out/inline-mc.json \
+	  --census $(ASSEMBLY_CENSUS) --out $$out
+
 .PHONY: measurement-republish
 measurement-republish:
 	$(PYTHON) -m tools.eval.measure --out experiments/measure --republish $(REPUBLISH_REPORTS)
