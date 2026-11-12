@@ -341,15 +341,18 @@ def trusted_definitions(tree, rung=None):
     # The tree keeps its own runs; a measurement may also have published into
     # the checkout, which is where a configuration's results folder lives.
     folders = [Path(tree)/'measure/rungs'/rung, ROOT/'experiments/measure/rungs'/rung] if rung else []
-    for folder in folders:
-        reports = list(folder.glob('*/stages/aot-boot.csv'))
-        if reports:
-            # The unnumbered file is the first page, not just a summary.
-            # Select one completed image report; older runs may contain names
-            # and tiers that no longer belong to this image.
-            path = max(reports, key=lambda path: path.stat().st_mtime_ns)
-            return {row['function'] for row in read_tiers(path)
-                    if row.get('record') == 'function' and row['tier'] == 'trusted'}
+    reports = [path for folder in folders for path in folder.glob('*/stages/aot-boot.csv')]
+    if reports:
+        from datetime import datetime
+        def measured_at(path):
+            receipt = path.parent.parent/'result.json'
+            timestamp = json.loads(receipt.read_text()).get('timestamp') if receipt.is_file() else None
+            return datetime.fromisoformat(timestamp).timestamp() if timestamp else path.stat().st_mtime
+        # Historical republication changes file times, not the measured image.
+        # Compare both publication locations by the command's original time.
+        path = max(reports, key=measured_at)
+        return {row['function'] for row in read_tiers(path)
+                if row.get('record') == 'function' and row['tier'] == 'trusted'}
     return None
 
 

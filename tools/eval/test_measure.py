@@ -63,8 +63,21 @@ class Measurement(unittest.TestCase):
             unrelated = tree/'measure/rungs/other/newest/stages'
             unrelated.mkdir(parents=True)
             (unrelated/'aot-boot.csv').write_text(fields+'function,wrong_configuration,trusted\n')
+            (stage.parent/'result.json').write_text(json.dumps(dict(timestamp='2026-11-12T09:21:00+00:00')))
+            (old.parent/'result.json').write_text(json.dumps(dict(timestamp='2026-11-12T07:40:00+00:00')))
+            # Republishing an old receipt makes its files newer, while the
+            # most recent image remains the same measured cohort.
+            os.utime(old/'aot-boot.csv', ns=(2_000_000_000_000_000_000,)*2)
             names = trusted_definitions(tree)
             self.assertEqual(names, {'first', 'second'})
+            published = tree/'published'
+            newer = published/'experiments/measure/rungs/isolation/latest/stages'
+            newer.mkdir(parents=True)
+            (newer/'aot-boot.csv').write_text(fields+'function,latest,trusted\n')
+            (newer.parent/'result.json').write_text(json.dumps(dict(timestamp='2026-11-12T09:30:00+00:00')))
+            os.utime(newer/'aot-boot.csv', ns=(1,1))
+            with patch('tools.eval.refusals.ROOT', published):
+                self.assertEqual(trusted_definitions(tree), {'latest'})
             exports = tree/'inputs/export/batch-000/objects'
             exports.mkdir(parents=True)
             cause = dict(cause="R1 invalid mem access 'scalar'", **{'class': 'pointer_provenance'})
