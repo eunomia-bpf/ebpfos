@@ -14,6 +14,7 @@
 #include "llvm/Transforms/IPO/ExtractGV.h"
 #include "llvm/Transforms/Utils/Local.h"
 #include <algorithm>
+#include <fstream>
 #include <map>
 #include <set>
 #include <functional>
@@ -327,8 +328,17 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object *pr
                        return (a.path ? *a.path : std::string()) <
                               (b.path ? *b.path : std::string());
                      });
+    size_t itemIndex = 0;
     for (auto &item : pending) {
       auto &name = item.name;
+      if (getenv("EBPFOS_IMPORT_TRACE") && ++itemIndex % 50 == 0) {
+        std::ifstream status("/proc/self/status");
+        std::string rss;
+        for (std::string line; std::getline(status, line);)
+          if (line.rfind("VmRSS:", 0) == 0) rss = line.substr(6);
+        errs() << "IMPORT " << itemIndex << "/" << pending.size() << " rss=" << rss
+               << (item.constant ? " const" : " body") << ' ' << name << '\n';
+      }
       attempted.insert(name);
       // Earlier providers can already resolve or remove a pending external.
       if (item.constant) {
