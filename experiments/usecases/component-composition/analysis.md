@@ -1519,3 +1519,39 @@ Three consequences, all measured rather than argued:
 So the claim's selection rule works, and its "differ across the whole
 closure" condition is the one still open: closure width and emitted
 difference work against each other on a clone carrying 14 nearby tags.
+
+### Why the composition boot needs a fresh discovery after a rebuild
+
+The prepared pair in `inputs/usecases/components` cannot be rebuilt from the
+current units: `prepare.py` compiles the catalog's member closure through
+`compiler/linker --compiled-units`, and the linker stops at
+
+```
+component unit source type mismatch: __alloc_frozen_pages_noprof
+```
+
+(`tools/componentizer/component_link/link.cpp:637`). The cause is a timestamp
+gap, not a defect in the component:
+
+| product | written |
+|---|---|
+| `inputs/components/selection/catalog.json.gz` | 2026-11-11 07:22 |
+| `inputs/components/components.csv` | 2026-11-11 06:51 |
+| `units/compilation.json` (after VERIFIED's rebuild) | 2026-11-12 08:39 |
+
+The catalog was discovered against the 11-11 units; the linker joins its
+members to the 11-12 lowered IR, and the two disagree about that function's
+source type. `__alloc_frozen_pages_noprof` appears in exactly one unit of the
+current compilation, so this is not a duplicate-definition artefact: the
+catalog's recorded unit for it is stale.
+
+So the composition boot on the current image needs, in this order:
+
+1. a discovery run (`make components`) on the current units, which rewrites
+   `inputs/components{, -view}`;
+2. `prepare.py` for the pair;
+3. `scoped.py` for the two-application, per-cgroup boot.
+
+`pair.json` from the 11-11 discovery still describes six holders with two
+compiled versions each (scheduler 3, network 1, file_systems 2), and those
+packages are retained, so step 1 is what blocks steps 2 and 3.
