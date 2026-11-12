@@ -16,7 +16,9 @@
 #define EBPFOS_COMPONENTIZER_WHOLE_KERNEL_FIXED_ARITY_CALLS_H
 
 #include <llvm/IR/Function.h>
+#include <llvm/IR/DIBuilder.h>
 #include <llvm/IR/DebugInfoMetadata.h>
+#include <memory>
 #include <llvm/IR/Instructions.h>
 #include <llvm/IR/Module.h>
 #include <map>
@@ -36,6 +38,10 @@ inline unsigned fixedArityCalls(llvm::Module &module) {
     if (function.isDeclaration() && function.isVarArg()) variadic.push_back(&function);
 
   unsigned redirected = 0;
+  // One builder for the whole pass. A temporary builder finalized inside the
+  // loop destroys metadata the module still references, and the corruption
+  // surfaces as a segfault in a later unit (measured 2026-11-12).
+  std::unique_ptr<DIBuilder> builder;
   for (Function *function : variadic) {
     // Keyed by the parameter types, not just their count: two calls of the
     // same name at the same arity may pass different types, and one clone
@@ -44,6 +50,7 @@ inline unsigned fixedArityCalls(llvm::Module &module) {
     std::map<FunctionType *, Function *> clones;
     const std::string originalName = function->getName().str();
     const std::string originalTarget = nativeImportTarget(*function).str();
+
     std::vector<std::pair<CallBase *, unsigned>> sites;
     for (User *user : function->users()) {
       auto *call = dyn_cast<CallBase>(user);
@@ -91,8 +98,8 @@ inline unsigned fixedArityCalls(llvm::Module &module) {
                  i <= function->arg_size(); ++i)
               if (!i || original[i]) signature[i] = original[i];
           }
-          DIBuilder debug(module, true);
-          auto *shape = debug.createSubroutineType(debug.getOrCreateTypeArray(signature));
+          if (!builder) builder = std::make_unique<DIBuilder>(module, true);
+          auto *shape = builder->createSubroutineType(builder->getOrCreateTypeArray(signature));
           clone->setSubprogram(DISubprogram::get(module.getContext(), scope->getScope(),
               name, name, scope->getFile(), scope->getLine(), shape, scope->getScopeLine(),
               scope->getContainingType(), scope->getVirtualIndex(), scope->getThisAdjustment(),
@@ -100,7 +107,6 @@ inline unsigned fixedArityCalls(llvm::Module &module) {
               scope->getSPFlags() & ~DISubprogram::SPFlagDefinition & ~DISubprogram::SPFlagLocalToUnit,
               nullptr, scope->getTemplateParams(), scope->getDeclaration(), nullptr,
               scope->getThrownTypes(), scope->getAnnotations()));
-          debug.finalize();
           renameNativeImport(*clone, name, originalTarget);
         }
         // Only the argument-independent attributes carry over: the original's
@@ -128,6 +134,7 @@ inline unsigned fixedArityCalls(llvm::Module &module) {
       ++redirected;
     }
   }
+  if (builder) builder->finalize();
   return redirected;
 }
 
