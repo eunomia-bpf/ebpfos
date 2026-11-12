@@ -1045,6 +1045,54 @@ def test_retained_package_closes_new_source_providers(tmp_path, refresh_symbols)
     # different native callback addresses. Compose their original tags before
     # LLVM can merge the externs merely because their names happen to match.
     compiler = build('../aot/census_unit.cpp')
+    # A provider's private literal must reuse the caller's already bound
+    # Native allocation before LLVM gives it a local suffix. Native assembly
+    # resolves that operand by symbol; the suffixed copy has no kernel symbol.
+    # Exercise the inverse witness/declaration direction in the same link,
+    # and keep an unrelated source-permitted literal private.
+    folder = tmp_path/'native-literal'; folder.mkdir()
+    caller = folder/'caller.ll'
+    caller.write_text('''target triple = "bpf"
+@literal = external constant [1 x i8], section ".ksyms"
+@changed = external constant [1 x i8], section ".ksyms"
+@witness = internal unnamed_addr constant [1 x i8] zeroinitializer
+declare i64 @literal_helper()
+define i64 @literal_root() {
+  %value = call i64 @literal_helper()
+  ret i64 %value
+}
+''')
+    provider = folder/'provider.ll'
+    provider.write_text('''target triple = "bpf"
+@literal = internal unnamed_addr constant [1 x i8] zeroinitializer
+@changed = internal unnamed_addr constant [1 x i8] c"A"
+@witness = external constant [1 x i8], section ".ksyms"
+@private_literal = internal unnamed_addr constant [2 x i8] c"x\\00"
+define i64 @literal_helper() {
+  call void asm sideeffect ".pushsection .discard.literal,\\22a\\22\\0A.quad ${0:c}, ${1:c}, ${2:c}, ${3:c}\\0A.popsection", "i,i,i,i"(ptr @literal, ptr @witness, ptr @private_literal, ptr @changed)
+  ret i64 7
+}
+''')
+    providers = folder/'providers.json'
+    providers.write_text(json.dumps({'literal_helper':str(provider)}))
+    boundary = folder/'native.txt'; boundary.write_text('')
+    original = folder/'original.ll'
+    original.write_text('''target triple = "bpf"
+@literal = internal unnamed_addr constant [1 x i8] zeroinitializer
+@changed = internal unnamed_addr constant [1 x i8] zeroinitializer
+''')
+    linked = folder/'linked.bc'
+    subprocess.run([compiler, '--imports', providers, boundary,
+                    '--source-objects', original, boundary, caller, 'literal_root', linked], check=True)
+    text = subprocess.check_output(['llvm-dis-18', linked, '-o', '-'], text=True)
+    for name in ('literal', 'witness'):
+        declaration = next(line for line in text.splitlines() if line.startswith('@'+name+' ='))
+        assert 'external constant' in declaration and 'section ".ksyms"' in declaration
+        assert '@'+name+'.' not in text
+    assert '@private_literal = internal unnamed_addr constant' in text
+    assert re.search(r'@changed\.\d+ = internal unnamed_addr constant \[1 x i8\] c"A"', text)
+    assert 'ptr @literal, ptr @witness, ptr @private_literal' in text
+    subprocess.run(['opt-18', '-passes=verify', linked, '-disable-output'], check=True)
     # Native LTO can remove objects used only as ignored C-call arguments.
     # The original source body, not readnone or object size, decides whether
     # its address is unobservable. Other native bindings remain untouched.

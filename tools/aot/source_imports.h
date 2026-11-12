@@ -216,6 +216,36 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object *pr
   ebpfos::native_set::normalizeNativeFunctionAddressNames(target);
   SMDiagnostic diagnostic;
   std::unique_ptr<Module> objects;
+  auto link = [&](std::unique_ptr<Module> source) {
+    // A provider's private initializer and a caller's native declaration can
+    // denote the same original allocation. Reuse the existing native binding
+    // before LLVM renames a local definition to avoid the collision. Otherwise
+    // an asm operand can acquire a compiler-local suffix that kallsyms cannot
+    // resolve. Only the original source's identical initializer permits this
+    // substitution: a replacement's changed literal stays private even when
+    // its local spelling happens to collide. The opposite direction keeps a retained caller witness
+    // from replacing the provider's native storage with a private copy.
+    auto bind = [](GlobalVariable &copy, const GlobalVariable &binding) {
+      copy.setInitializer(nullptr);
+      copy.setLinkage(binding.getLinkage());
+      copy.copyAttributesFrom(&binding);
+      copy.setComdat(nullptr);
+      copy.clearMetadata();
+      copy.copyMetadata(&binding, 0);
+    };
+    for (GlobalVariable &global : source->globals()) {
+      auto *here = module->getGlobalVariable(global.getName(), true);
+      if (!here) continue;
+      auto *original = objects ? objects->getGlobalVariable(global.getName(), true) : nullptr;
+      if (here->isDeclaration() && here->getSection() == ".ksyms" &&
+          ebpfos::permitsConstantPoolCopy(global) && original && original->hasInitializer() &&
+          original->getInitializer() == global.getInitializer())
+        bind(global, *here);
+      else if (global.isDeclaration() && global.getSection() == ".ksyms" && here->hasInitializer())
+        bind(*here, global);
+    }
+    return !Linker::linkModules(*module, std::move(source), Linker::Flags::LinkOnlyNeeded);
+  };
   if (!objectSource.empty()) {
     objects = parseIRFile(objectSource, diagnostic, target.getContext());
     if (!objects) { diagnostic.print("AOT source objects", errs()); return false; }
@@ -372,7 +402,7 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object *pr
             global.setInitializer(nullptr);
         for (Function &function : *source) function.deleteBody();
         if (auto *flags = source->getModuleFlagsMetadata()) source->eraseNamedMetadata(flags);
-        if (Linker::linkModules(*module, std::move(source), Linker::Flags::LinkOnlyNeeded))
+        if (!link(std::move(source)))
           return false;
         for (auto *item : items) {
           attempted.insert(item->name);
@@ -468,7 +498,7 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object *pr
                 ebpfos::permitsConstantPoolCopy(global))
               global.setInitializer(nullptr);
           if (auto *flags = source->getModuleFlagsMetadata()) source->eraseNamedMetadata(flags);
-          if (Linker::linkModules(*module, std::move(source), Linker::Flags::LinkOnlyNeeded))
+          if (!link(std::move(source)))
             return false;
           continue;
         }
@@ -523,24 +553,10 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object *pr
           if (!license->use_empty()) return false;
           license->eraseFromParent();
         }
-        // The caller can retain unused source initializers as witnesses. A
-        // composed callee's native storage declaration must not bind to such
-        // a private copy merely because LLVM prefers a definition at link.
-        for (GlobalVariable &global : source->globals()) {
-          if (!global.isDeclaration() || global.getSection() != ".ksyms") continue;
-          auto *witness = module->getGlobalVariable(global.getName(), true);
-          if (!witness || !witness->hasInitializer()) continue;
-          witness->setInitializer(nullptr);
-          witness->setLinkage(global.getLinkage());
-          witness->copyAttributesFrom(&global);
-          witness->setComdat(nullptr);
-          witness->clearMetadata();
-          witness->copyMetadata(&global, 0);
-        }
         if (name != essential) definition->setName(name);
       }
       ebpfos::native_set::normalizeNativeFunctionAddressNames(*source);
-      if (Linker::linkModules(*module, std::move(source), Linker::Flags::LinkOnlyNeeded))
+      if (!link(std::move(source)))
         return false;
       if (item.constant) {
         auto *resolved = module->getGlobalVariable(name, true);
