@@ -54,9 +54,10 @@ def launch(arm):
              '/bin/busybox mount -t cgroup2 none /sys/fs/cgroup',
              '/bin/busybox mount -t ext4 -o ro /dev/vda /data',
              '/bin/busybox mkdir /sys/fs/cgroup/selected', 'set +e']
-    for stage in ('before', 'after'):
-        lines.append('%s > /output/%s.csv 2> /output/%s.time' % (work, stage, stage))
-        lines.append('echo $? > /output/%s.rc' % stage)
+    def snapshot(stage):
+        return ['%s > /output/%s.csv 2> /output/%s.time' % (work, stage, stage),
+                'echo $? > /output/%s.rc' % stage]
+    lines += snapshot('before')
     for rep in range(REPS):
         lines.append('%s > /output/peer-%d.csv 2> /output/peer-%d.time &' % (work, rep, rep))
         lines.append('peer=$!')
@@ -68,6 +69,7 @@ def launch(arm):
                          % (work, rep, rep))
         lines.append('echo $? > /output/selected-%d.rc' % rep)
         lines.append('wait $peer; echo $? > /output/peer-%d.rc' % rep)
+    lines += snapshot('after')
     lines += ['/bin/busybox dmesg > /output/dmesg', 'exit 0']
     return chr(10).join(lines) + chr(10)
 

@@ -23,6 +23,17 @@ is wrong.
 
 ## Classification (CORE, 2026-11-11)
 
+The historical `after` cells need a timing-of-observation correction
+(USECASE, 2026-11-12). The launch script executed both `before` and `after`
+before its first publication. Those old cells therefore show two
+pre-publication reads, not an observed read after restoration. The loader's
+separate restoration receipts and the selected/peer results are unchanged.
+The shared launch generator now places `after` after every loader has
+returned and every peer has finished. No historical timing or cell is
+relabelled as a new execution; a new KVM run is still required to establish
+post-restoration data correctness. The retired process-wide assumption
+remains invalid for ext4, and is not a source for the new per-object version.
+
 The earlier per-process pread result (about 1.048 against matched stock for the
 chain, 0.95 for the transform alone) came from treating `file->f_op` as the tmpfs
 operations table for every file the process reads. That is a per-object fact bound

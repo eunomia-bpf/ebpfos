@@ -113,8 +113,7 @@ def test_rung_enables_requested_features_in_kernel_kconfig(tmp_path, level):
 
 
 
-@pytest.mark.parametrize('timed', [False, True])
-def test_clock_requirement_follows_actual_workload(tmp_path, monkeypatch, timed):
+def test_clock_requirement_follows_actual_workload(tmp_path, monkeypatch):
     clocks = []
     def guest(work, raw, image, files, launch, label, **options):
         clocks.append(options['require_tsc'])
@@ -128,14 +127,47 @@ def test_clock_requirement_follows_actual_workload(tmp_path, monkeypatch, timed)
     # The older shared boot tool also collected tiers; this test concerns
     # only the independent clock contract during that tool's transition.
     monkeypatch.setattr(boot, 'image_counts', lambda *args: {}, raising=False)
-    case = dict(name='busybox', argv=['/bin/busybox', 'echo', 'ok,42'])
-    if timed:
-        case.update(elapsed_column=1, stable_csv_columns=[0])
-    boot.run(dict(native_image='native', aot_image='aot', aot_vmlinux='image',
-                  tiers_csv='tiers.csv', cycles=1, mode='jit',
-                  extra_qemu_args=['-device', 'virtio-serial-pci'],
-                  workloads=[case]), tmp_path/'raw', tmp_path/'work')
-    assert clocks == [timed, timed]
+    for timed in (False, True):
+        case = dict(name='busybox', argv=['/bin/busybox', 'echo', 'ok,42'])
+        if timed:
+            case.update(elapsed_column=1, stable_csv_columns=[0])
+        boot.run(dict(native_image='native', aot_image='aot', aot_vmlinux='image',
+                      tiers_csv='tiers.csv', cycles=1, mode='jit',
+                      extra_qemu_args=['-device', 'virtio-serial-pci'],
+                      workloads=[case]), tmp_path/str(timed)/'raw', tmp_path/str(timed)/'work')
+    assert clocks == [False, False, True, True]
+
+
+def test_file_scope_snapshots_surround_publication(tmp_path):
+    import runpy
+    import shlex
+    module = runpy.run_path(str(Path(__file__).resolve().parents[2]/
+        'experiments/usecases/uc1-specialized/codegen/e2-whole-chain/measure3.py'))
+    # Execute the generated controller with a loader that records each
+    # completed restoration. Workload snapshots observe that state, so an
+    # "after" read accidentally scheduled before publication sees zero.
+    controls = '''restored=0
+busybox() {
+  if [ "$1" = time ]; then shift 2; "$@"; fi
+}
+workload() { printf '%s\\n' "$restored"; }
+publish() {
+  while [ "$1" != -- ]; do shift; done
+  shift; "$@"
+  restored=$((restored+1))
+}
+'''
+    for arm in module['ARMS']:
+        folder = tmp_path/arm
+        folder.mkdir()
+        script = (module['launch'](arm).replace('/bin/busybox', 'busybox')
+                  .replace('/low-level', 'workload').replace('/image-link', 'publish')
+                  .replace('/output/', shlex.quote(str(folder))+'/'))
+        subprocess.run(['bash'], input=controls+script, text=True, check=True)
+        assert (folder/'before.csv').read_text().strip() == '0'
+        expected = module['REPS'] if arm in ('generic', 'specialized') else 0
+        assert (folder/'after.csv').read_text().strip() == str(expected)
+        assert (folder/'after.rc').read_text().strip() == '0'
 
 
 def test_make_tree_sync_extraction_and_retained_native_inputs(tmp_path, monkeypatch):
