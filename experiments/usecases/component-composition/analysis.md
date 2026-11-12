@@ -1757,3 +1757,28 @@ the next thing to fix before any per-file or composition boot of this arm.
 The four-cell regression itself is wired and dry-run clean: `measure3.py`
 writes `perfile.csv` (arm, stage, handle, cycle, elapsed_ns, short_reads) and
 `judge.py --cells` reads it for `removes_reachable_code`.
+
+#### Where the `__stop_sched_class` section comes from (measured)
+
+Followed through the chain, step by step:
+
+| artefact | `stop_sched_class` appears as |
+|---|---|
+| `generic.bc` (the version's IR) | `@stop_sched_class = external constant %struct.sched_class, section ".ksyms"` — correct |
+| `compiled/5647/program.o` (the unit) | `UND stop_sched_class` — correct |
+| `package/export/*.o` (before the merge) | absent |
+| `package/object-0.o` (after the merge) | **a section named `__stop_sched_class`**, a LOCAL SECTION symbol of the same name, and one `R_BPF_64_64` from `.text` to that symbol |
+
+Neither boot image (`inputs/aot.vmlinux`, `inputs/native.vmlinux`) has a
+section of that name, so it is created by the merge of this chain's inputs,
+not carried from the kernel. libbpf then reads an `R_BPF_64_64` against a
+section symbol whose section it does not know as an unspecified map reference
+and refuses the program (`libbpf.c:4821`).
+
+So the fix belongs at the merge, and it is narrow and generic: when a
+`__stop_{name}` or `__start_{name}` section symbol is the target of a
+relocation and the same section also defines a data symbol, retarget the
+relocation to that data symbol. `tools/aot/replace.py` already rewrites the
+image's symbols and relocations (`replace_functions`, and it writes an
+`STT_SECTION` symbol itself at line 260), so that is the one place to add it —
+not a per-name special case.
