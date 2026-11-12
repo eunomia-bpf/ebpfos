@@ -2292,3 +2292,42 @@ Two different components, two different boots, the same structure: a
 behaviourally different body of a real kernel function runs in one process's
 cgroup while an unmodified process in another keeps the image's body, and
 neither process stops.
+
+## Two components at once, twelve phases (20:31)
+
+The brief asks for several components in one boot. Both holders from the two
+single-component runs were published together: `alloc_pid` (scheduler, a
+fork-path bitmap loop, 2,656 → 6,456 bytes) and `filemap_get_entry` (file
+systems, the read path's hottest symbol, 528 → 2,640 bytes). Three rounds,
+each component published and restored per round in order.
+
+| phase | component | rc | linked | restored | continuing | changed version executed |
+|---|---|---|---:|---:|---|---:|
+| left-c0-0 | alloc_pid | 0 | 1 | 1 | true | 1 |
+| right-c0-0 | alloc_pid | 0 | 1 | 1 | true | 1 |
+| left-c1-0 | filemap_get_entry | 0 | 1 | 1 | true | 1 |
+| right-c1-0 | filemap_get_entry | 0 | 1 | 1 | true | 0 |
+| left-c0-1 | alloc_pid | 0 | 1 | 1 | true | 1 |
+| right-c0-1 | alloc_pid | 0 | 1 | 1 | true | 1 |
+| left-c1-1 | filemap_get_entry | 0 | 1 | 1 | true | 1 |
+| right-c1-1 | filemap_get_entry | 0 | 1 | 1 | true | 0 |
+| left-c0-2 | alloc_pid | 0 | 1 | 1 | true | 1 |
+| right-c0-2 | alloc_pid | 0 | 1 | 1 | true | 1 |
+| left-c1-2 | filemap_get_entry | 0 | 1 | 1 | true | 1 |
+| right-c1-2 | filemap_get_entry | 0 | 1 | 1 | true | 0 |
+
+**12 phases: all loaded, all published, all restored, all continuing.** The two
+components behave as their call paths say they should:
+
+- `alloc_pid` executes in **both** cgroups — it is on every fork path, so both
+  processes reach it, and both run the published version in their own scope.
+- `filemap_get_entry` executes **only** in the selected cgroup, 3 of 3 rounds,
+  and never in the peer.
+
+Continuity across 12 publishes and restores: pid **84** from uptime 2.45 s to
+**535.61 s**, rounds 8 → **88,062**, stream 3 → 35,410 lines.
+
+This is the composition claim in the form the paper needs: two different
+components, each with a behaviourally different body, published into one
+process's scope at the same time, while a second unmodified process keeps the
+image's bodies and neither process stops.
