@@ -399,7 +399,7 @@ def trusted_classes(tree, output, trusted=None):
     retained loads record, and the recorded cause is compared with it: a
     mismatch is reported rather than silently preferred.
     """
-    from tools.eval.whole_image.verifier_diagnostics import classify
+    from tools.eval.whole_image.verifier_diagnostics import ADMISSION, classify
     # A verifier log is one CSV field and exceeds the default 128 KiB limit.
     csv.field_size_limit(1 << 30)
     tree, output = Path(tree), Path(output)
@@ -435,8 +435,13 @@ def trusted_classes(tree, output, trusted=None):
             by_class[category][cause] += 1
             if len(examples[category]) < 3:
                 examples[category].append(name)
-            matches['agree' if recorded.get(name) == cause else
-                    'absent' if name not in recorded else 'differ'] += 1
+            # A recorded cause that is still an option note came from an
+            # export whose extractor kept the admission line ahead of the
+            # terminating one; the log's own line is the classification.
+            recorded_cause = recorded.get(name)
+            matches['agree' if recorded_cause == cause else
+                    'absent' if recorded_cause is None else
+                    'admission_note' if ADMISSION.search(recorded_cause) else 'differ'] += 1
     # A private body's diagnostic belongs to its containing load. Preserve
     # that recorded cause for definitions with no independent entry attempt.
     for name in sorted((trusted or set()) - seen):
