@@ -1853,3 +1853,5 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-12 11:58Z (quoting the coordinator's table row on fork performance): "fork 是 Native 的 1.203 倍(配对归因,42% 的采样落在只有编译镜像才有的代码上)	如实写进性能小节;\"接近原生\"还撑不住为啥"
 
 - 2026-11-12 18:30Z: "这周有进展吗? 我们的 osdi 优先级是什么?"
+
+- 2026-11-12 18:49Z (quoting the coordinator's line that numbers.tex and claims.csv would wait for the operator's approval): "我这边先把 numbers.tex 和 claims.csv 要更新的数字准备好,等你同意后再提交。什么叫做等我同意再提交? 正文不是你来写吗?我们不投 osdi"
