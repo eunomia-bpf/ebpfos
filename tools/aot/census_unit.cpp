@@ -188,8 +188,11 @@ static std::unique_ptr<Module> packageModule(std::unique_ptr<Module> module,
     // CloneModule retains the original LLVMContext. Move through bitcode
     // into the target context before releasing the provider's types and
     // metadata; otherwise even getFunction() reads a destroyed context.
-    auto buffer = writeBitcodeToMemoryBuffer(*packaged);
-    auto moved = parseBitcodeFile(buffer->getMemBufferRef(), module->getContext());
+    SmallVector<char, 0> bytes;
+    raw_svector_ostream encoded(bytes);
+    WriteBitcodeToFile(*packaged, encoded);
+    auto moved = parseBitcodeFile(MemoryBufferRef(StringRef(bytes.data(), bytes.size()),
+                                 packaged->getModuleIdentifier()), module->getContext());
     if (!moved) {
       logAllUnhandledErrors(moved.takeError(), errs(), "AOT source provider: ");
       return nullptr;
