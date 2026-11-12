@@ -326,14 +326,23 @@ def cells(value):
     return str(value).replace('|', '\\|').replace('\n', ' ')
 
 
-def trusted_definitions(tree):
-    """Names whose final body in this image is trusted, from its placement table."""
+def trusted_definitions(tree, rung=None):
+    """Names whose final body in the configuration's image are trusted.
+
+    The report must be the one for this tree's own configuration: several
+    configurations publish into the same results tree, so the newest report
+    anywhere can belong to another configuration's image. The tree names its
+    configuration in inputs/measurement.json.
+    """
     from tools.aot.link import read_tiers
+    if rung is None:
+        recipe = Path(tree)/'inputs/measurement.json'
+        rung = json.loads(read(recipe)).get('measurement_rung') if recipe.is_file() else None
     # The tree keeps its own runs; a measurement may also have published into
     # the checkout, which is where a configuration's results folder lives.
-    folders = [tree/'measure/rungs', ROOT/'experiments/measure/rungs']
+    folders = [Path(tree)/'measure/rungs'/rung, ROOT/'experiments/measure/rungs'/rung] if rung else []
     for folder in folders:
-        reports = list(folder.glob('*/*/stages/aot-boot.csv'))
+        reports = list(folder.glob('*/stages/aot-boot.csv'))
         if reports:
             # The unnumbered file is the first page, not just a summary.
             # Select one completed image report; older runs may contain names
