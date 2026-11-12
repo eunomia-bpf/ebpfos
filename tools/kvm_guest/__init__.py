@@ -215,16 +215,20 @@ fi
         archive, None if transport=='compare' else 'RT_COMPONENT_RESULTS')
 
 
-def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=(),kernel_args="",timeout_seconds=600,retire_staging=False,on_serial=None,require_tsc=True,cpus=4):
+def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=(),kernel_args="",timeout_seconds=600,retire_staging=False,on_serial=None,require_tsc=True,cpus=4,staging_root=None):
     from tools.eval.function_table import observe
     from tools.kvm_guest.command import qemu_command
     observe('guest', image=str(image), raw=str(out), label=label,
             input_use='retained' if Path(image).is_file() else 'unrecorded')
-    staging=work/(label+'-guest')
+    # The launch payload (initramfs, cpio listing, export helper) is rebuildable
+    # scratch, 60 MB and more per guest. Under raw it duplicates the inputs once
+    # per batch: 1,148 folders and 32 GB in one live run. A caller that keeps
+    # raw for receipts passes a scratch root; only the receipts stay in out.
+    staging=(Path(staging_root) if staging_root else work)/(label+'-guest')
     if (staging/'fs').exists():
         # A failed launch keeps its original payload and transcript. Reuse
         # the caller's stable launch path only after preserving that attempt.
-        staging.rename(work/(label+'-guest-failed-'+str(time.time_ns())))
+        staging.rename(staging.parent/(label+'-guest-failed-'+str(time.time_ns())))
     fs=staging/'fs';fs.mkdir(parents=True)
     for name in ['bin','dev','proc','sys','output','trace','tmp']:(fs/name).mkdir()
     shutil.copyfile('/bin/busybox',fs/'bin/busybox');(fs/'bin/busybox').chmod(0o755)
@@ -349,12 +353,12 @@ echo RT_COMPONENT_COMPLETE
     if b'Oops:' in kernel or b'Kernel panic' in kernel:raise RuntimeError(label+' kernel fault')
     clocks=[gzip.decompress((out/label/(name+'.gz')).read_bytes()).strip().decode() for name in ['clock-before','clock-after']]
     if require_tsc and clocks!=['tsc','tsc']:raise RuntimeError(label+' did not retain TSC: '+str(clocks))
-    if retire_staging:
-        # Raw serial/output receipts and original input files remain in out
-        # and files. These are duplicate, rebuildable guest launch inputs.
-        shutil.rmtree(fs)
-        initrd.unlink()
-        serial.unlink()
+    if retire_staging and staging_root:
+        # Scratch launch payload: the initramfs, the fast copy the export
+        # channel appends to, the cpio listing and the export helper are all
+        # rebuilt by the next guest. The receipts are in out, and out is not
+        # under the staging root, so nothing a reader needs is removed.
+        shutil.rmtree(staging)
 
 
 

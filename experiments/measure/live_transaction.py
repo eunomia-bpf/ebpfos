@@ -227,8 +227,12 @@ def main():
                 if mode:
                     sampler.start()
                 try:
+                    # The launch payload is rebuildable scratch (60 MB per
+                    # guest); raw keeps only the receipts, which is what the
+                    # summary reads.
                     guest(work, raw/arm/label, inputs/(kernel+'.bzImage'), supplied, launch(mode), 'run',
                           memory_mib=4096, timeout_seconds=timeout or args.timeout, retire_staging=True,
+                          staging_root=Path(control)/'staging',
                           kernel_args='loglevel=7' if args.only and args.split == 1 else '',
                           extra_qemu_args=['-qmp', f'unix:{socket},server=on,wait=off'] if mode else [])
                 finally:
