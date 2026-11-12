@@ -16,7 +16,7 @@
 #define EBPFOS_COMPONENTIZER_WHOLE_KERNEL_FIXED_ARITY_CALLS_H
 
 #include <llvm/IR/Function.h>
-#include <llvm/IR/GlobalAlias.h>
+#include <llvm/IR/DebugInfoMetadata.h>
 #include <llvm/IR/Instructions.h>
 #include <llvm/IR/Module.h>
 #include <map>
@@ -74,16 +74,28 @@ inline unsigned fixedArityCalls(llvm::Module &module) {
         // resolves; the rest are aliases of it under a suffixed name.
         auto *clone = Function::Create(type, function->getLinkage(),
                                        originalName, module);
-        // The kernel has one symbol and one address for it, whatever the
-        // arity of the call. Each further clone keeps a distinct ELF name and
-        // records the kernel symbol it denotes, so the loader still resolves
-        // it to that address.
-        if (auto *scope = function->getSubprogram()) clone->setSubprogram(scope);
-        else if (auto *unitScope = function->getParent()->getNamedMetadata("llvm.dbg.cu"))
-          (void)unitScope;
-        if (!clones.empty())
-          renameNativeImport(*clone, originalName + ".arity" + std::to_string(clones.size()),
-                             originalName);
+        // The clone's name must exist as a BTF row, because the loader
+        // resolves each .ksyms extern through BTF by its ELF name. The ksym
+        // declaration tag is what makes the backend emit that row, and it has
+        // to name the clone itself rather than the kernel symbol.
+        const std::string name = clones.empty() ? originalName
+            : originalName + ".arity" + std::to_string(clones.size());
+        if (name != originalName) clone->setName(name);
+        if (auto *scope = function->getSubprogram()) {
+          SmallVector<Metadata *, 4> annotations;
+          annotations.push_back(MDTuple::get(module.getContext(), {
+              MDString::get(module.getContext(), "btf_decl_tag"),
+              MDString::get(module.getContext(), ("ksym:name:" + originalName).c_str())}));
+          auto flags = scope->getSPFlags() & ~DISubprogram::SPFlagDefinition &
+                       ~DISubprogram::SPFlagLocalToUnit;
+          clone->setSubprogram(DISubprogram::get(
+              module.getContext(), scope->getScope(), name, name, scope->getFile(),
+              scope->getLine(), scope->getType(), scope->getScopeLine(),
+              scope->getContainingType(), scope->getVirtualIndex(),
+              scope->getThisAdjustment(), scope->getFlags() & ~DINode::FlagAllCallsDescribed,
+              flags, nullptr, scope->getTemplateParams(), scope->getDeclaration(),
+              nullptr, scope->getThrownTypes(), MDTuple::get(module.getContext(), annotations)));
+        }
         // Only the argument-independent attributes carry over: the original's
         // parameter attributes describe its own, shorter signature.
         clone->setAttributes(AttributeList::get(module.getContext(),

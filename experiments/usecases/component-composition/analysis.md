@@ -2118,3 +2118,24 @@ verifier sees, and libbpf can resolve each.
 
 Everything else in the arm is now measured good: 33 undefined `.str` (from
 582), no `__stop_` sections, and the kernel objects carried as declarations.
+
+##### Where the arity BTF row is (and is not) emitted
+
+Measured, in order:
+
+| stage | what the object shows |
+|---|---|
+| IR before codegen | the variadic declaration and 65 call sites at six arities |
+| after `fixedArityCalls` | six fixed-argument clones, no variadic declaration, no "variable args" refusal |
+| emitted object's `.BTF` | **no FUNC and no VAR row for any arity name**, though each name is present as a symbol (`UND __SCT__WARN_trap.arity11`) and in the string table |
+| libbpf | scans every symtab extern and requires a BTF type of that exact name: `failed to find BTF for extern '__SCT__WARN_trap.arity11'` |
+
+A `.ksyms` declaration's BTF row is produced by the ksym declaration tag that
+`census_unit.cpp` writes when it normalizes `.ksyms` declarations, not by the
+code generator. The pass adds a tag on the clone's subprogram, and the object
+still carries no row, so the normalization drops or rewrites it.
+
+So the remaining step is localised but in a different file than first assumed:
+give each arity clone its BTF row in the `.ksyms` normalization, with the base
+symbol's prototype. The lowering itself is done and committed; only the row is
+missing.
