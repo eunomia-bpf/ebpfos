@@ -156,6 +156,14 @@ static const btf_type *prototype(ImageTypes &types, Function &function) {
   // producer has renamed its debug scope. Source names remain useful for
   // specialized clones whose executable symbol has no image FUNC at all.
   auto ids=types.image.find(BTF_KIND_FUNC,function.getName());
+  // A fixed-arity clone of a kernel static-call target carries the arity in
+  // its ELF name; the image knows one FUNC for the symbol at every arity.
+  if (ids.empty()) {
+    StringRef name=function.getName();
+    if (auto mark=name.rfind(".arity"); mark!=StringRef::npos && mark+6<name.size() &&
+        llvm::all_of(name.drop_front(mark+6),[](char c){return c>='0'&&c<='9';}))
+      ids=types.image.find(BTF_KIND_FUNC,name.take_front(mark));
+  }
   if (ids.empty() && scope && !function.isDeclaration())
     ids=types.image.find(BTF_KIND_FUNC,scope->getName());
   if (ids.size()!=1) return nullptr;

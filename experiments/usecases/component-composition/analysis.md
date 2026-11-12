@@ -2078,3 +2078,25 @@ Two sound ways out, neither yet implemented: record the kernel symbol on each
 clone with the existing `renameNativeImport(function, name, actual)` annotation
 and have the exporter honour it, or strip the `.arityN` suffix when resolving.
 The first is preferred — it states the fact once, on the declaration.
+
+##### Two measurements on the loader's treatment of the arity names
+
+The fresh packages (18:39 generic, 18:52 specialized) carry the completed
+constant-copy rule: **33 undefined `.str` symbols instead of 582**, no
+`__stop_` section, and `U shmem_aops` / `U stop_sched_class` as declarations.
+The boot then fails at the arity names, with two distinct messages and no
+verifier verdict at all:
+
+```
+libbpf: failed to find BTF for extern '__SCT__WARN_trap.arity11': -2
+pipeline bug: load object-0.o: No such file or directory (-2)
+```
+
+So libbpf requires a **BTF extern row per ELF name**, and our BTF externs come
+from the image, which knows one `__SCT__WARN_trap`. The type lookup can fall
+back to the base name (added in `btf_type_pass.cpp`), but the extern row
+cannot be synthesised that way — each clone name needs its own row, or every
+clone needs the base name in ELF.
+
+That is the one remaining mechanical step for the arity lowering: emit one BTF
+extern row per clone name.
