@@ -300,9 +300,22 @@ def test_make_tree_sync_extraction_and_retained_native_inputs(tmp_path, monkeypa
             allocation = 'import time; data=bytearray(80*1024*1024); time.sleep(20)'
             assert limited_call([sys.executable, '-c', parallel, allocation], **common) == 137
             assert limited_call([sys.executable, '-c', 'pass'], **common) == 0
+            # The extractor parses once and forks workers over COW pages.
+            # Physical memory fits even though raw RSS charges it three times.
+            shared = ('import os,time; data=bytearray(64*1024*1024); children=[]\n'
+                      'for _ in range(2):\n'
+                      ' pid=os.fork()\n'
+                      ' if not pid: time.sleep(.5); os._exit(0)\n'
+                      ' children.append(pid)\n'
+                      'for pid in children: os.waitpid(pid,0)\n')
+            assert limited_call([sys.executable, '-c', shared], **common) == 0
         evidence = [json.loads(line) for line in (limit_raw/'memory-limit.jsonl').read_text().splitlines()]
-        assert len(evidence) == 6 and evidence[3]['aggregate_budget_exceeded']
+        assert len(evidence) == 8 and evidence[3]['aggregate_budget_exceeded']
         assert evidence[3]['sampled_tree_rss_peak_bytes'] > budget
+        assert evidence[3]['sampled_tree_pss_peak_bytes'] > budget
+        assert evidence[7]['sampled_tree_rss_peak_bytes'] > budget
+        assert evidence[7]['sampled_tree_pss_peak_bytes'] <= budget
+        assert not evidence[7]['aggregate_budget_exceeded']
         assert neighbor.poll() is None
     finally:
         neighbor.terminate(); neighbor.wait()

@@ -22,9 +22,14 @@ PRODUCTS = ['build/vmlinux', 'inputs/native.vmlinux', 'inputs/linked-ir.bc', 'in
             'inputs/components/components.csv', 'inputs/components-view/components.csv']
 
 
-def process_tree_rss(pid):
-    """Sample owned descendants; sum RSS includes shared pages per process."""
-    pending, seen, rss = [pid], set(), 0
+def process_tree_memory(pid, *, proportional=True):
+    """Sample descendants, keeping raw RSS and proportional resident charge.
+
+    Forked extractors share their parsed module. Summed RSS counts those
+    pages once per worker; summed PSS apportions them across their mappings.
+    An unreadable PSS uses that process's RSS as a conservative estimate.
+    """
+    pending, seen, rss, pss, fallbacks = [pid], set(), 0, 0, 0
     while pending:
         current = pending.pop()
         if current in seen:
@@ -33,7 +38,16 @@ def process_tree_rss(pid):
         base = Path('/proc')/str(current)
         try:
             resident = int((base/'statm').read_text().split()[1])
-            rss += resident*os.sysconf('SC_PAGE_SIZE')//1024
+            resident = resident*os.sysconf('SC_PAGE_SIZE')//1024
+            rss += resident
+            if proportional:
+                try:
+                    charge = int(next(line.split()[1] for line in
+                        (base/'smaps_rollup').read_text().splitlines() if line.startswith('Pss:')))
+                except (OSError, StopIteration, IndexError, ValueError):
+                    charge = resident
+                    fallbacks += 1
+                pss += charge
             # Linux records children under the thread that forked them.
             # The census spawns compilers from ThreadPoolExecutor threads.
             for task in (base/'task').iterdir():
@@ -43,7 +57,14 @@ def process_tree_rss(pid):
                     continue
         except (OSError, IndexError, ValueError):
             continue  # A sampled process can finish between either read.
-    return rss, len(seen)
+    return dict(rss_kib=rss, pss_kib=pss if proportional else None,
+                pss_fallback_processes=fallbacks, processes=len(seen))
+
+
+def process_tree_rss(pid):
+    """Raw RSS diagnostic, including shared pages once per process."""
+    sample = process_tree_memory(pid, proportional=False)
+    return sample['rss_kib'], sample['processes']
 
 
 def record_memory(output, command, *, interval=1):

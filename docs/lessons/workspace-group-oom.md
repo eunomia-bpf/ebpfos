@@ -12,6 +12,18 @@ a simulated 27 GiB available-memory budget, and mixed-cost controls stay within
 their aggregate estimate. The ongoing filesystem build remains untouched; its
 next build supplies the corresponding wall-time result.
 
+The file systems retry, job 551 on November 12, was stopped by the fallback
+job supervisor during extraction, before lowering. Its receipt records a
+12 GiB limit and 16,471,257,088 bytes of summed process RSS. The extractor
+parses one module and forks workers over its copy-on-write pages; summed
+RSS charges each shared page to every worker. The fallback now uses summed
+PSS for its resident charge, conservatively using a process's RSS when PSS
+cannot be read, and retains both observations. Address-space and delegated
+cgroup limits remain. The original receipt did not record PSS, so it does
+not establish how much physical resident memory that attempt actually used.
+The existing queue control covers shared fork pages fitting the budget and
+two private allocations exceeding it; no new host test is added.
+
 The [November4 retained-runtime batch](../../experiments/aot/runtime-rungs/retained-components/analysis.md#recheck-available-memory-for-each-actual-component-compile-2026-11-04)
 shows that an initial memory check does not cover heavy compiler jobs started
 hours later. Its linker receives SIGKILL while cgroup OOM counters are present;

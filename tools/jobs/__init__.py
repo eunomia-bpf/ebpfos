@@ -27,7 +27,7 @@ def memory_budget(spec, *, available_gib=None, reserve_gib=12):
 def limited_call(command, *, cwd, log, environment, budget, trial, interval=.2,
                  cgroup_root=Path('/sys/fs/cgroup'), declared_budget=None):
     """Keep one job's allocation failure inside its process group/cgroup."""
-    from tools.aot.step_profile import process_tree_rss
+    from tools.aot.step_profile import process_tree_memory
     group = None
     failure = None
     try:
@@ -45,15 +45,15 @@ def limited_call(command, *, cwd, log, environment, budget, trial, interval=.2,
         failure = str(error)
         group = None
     result = dict(budget_bytes=budget, declared_budget_bytes=budget if declared_budget is None else declared_budget,
-                  mechanism='cgroup-v2' if group else 'prlimit-as-and-tree-rss',
+                  mechanism='cgroup-v2' if group else 'prlimit-as-and-tree-pss',
                   cgroup=str(group) if group else None, cgroup_unavailable=failure)
     def limits():
-        # Inherited by every child; RSS supervision also bounds their sum when
+        # Inherited by every child; PSS supervision also bounds their sum when
         # the container cannot delegate its memory controller.
         resource.setrlimit(resource.RLIMIT_AS, (budget, budget))
         if group:
             (group/'cgroup.procs').write_text(str(os.getpid()))
-    peak = 0
+    peak = proportional_peak = fallbacks = 0
     exceeded = False
     with (trial/'memory-limit.jsonl').open('a') as evidence:
         evidence.write(json.dumps(dict(result, event='start'))+'\n'); evidence.flush()
@@ -61,9 +61,11 @@ def limited_call(command, *, cwd, log, environment, budget, trial, interval=.2,
                                  stdin=subprocess.DEVNULL, env=environment,
                                  start_new_session=True, preexec_fn=limits)
         while child.poll() is None:
-            rss, _ = process_tree_rss(child.pid)
-            peak = max(peak, rss*1024)
-            if not group and rss*1024 > budget:
+            sample = process_tree_memory(child.pid)
+            peak = max(peak, sample['rss_kib']*1024)
+            proportional_peak = max(proportional_peak, sample['pss_kib']*1024)
+            fallbacks = max(fallbacks, sample['pss_fallback_processes'])
+            if not group and sample['pss_kib']*1024 > budget:
                 exceeded = True
                 # This session belongs only to the queued job and its children.
                 os.killpg(child.pid, signal.SIGKILL)
@@ -74,7 +76,10 @@ def limited_call(command, *, cwd, log, environment, budget, trial, interval=.2,
                 pass
         code = child.wait()
         result.update(returncode=128-code if code < 0 else code,
-                      sampled_tree_rss_peak_bytes=peak, aggregate_budget_exceeded=exceeded)
+                      sampled_tree_rss_peak_bytes=peak,
+                      sampled_tree_pss_peak_bytes=proportional_peak,
+                      pss_fallback_processes=fallbacks,
+                      aggregate_budget_exceeded=exceeded)
         if group:
             result['memory_peak_bytes'] = int((group/'memory.peak').read_text())
             result['memory_events'] = (group/'memory.events').read_text()
