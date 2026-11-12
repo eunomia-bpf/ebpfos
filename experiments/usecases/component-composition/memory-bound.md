@@ -93,3 +93,20 @@ The remaining cost is the import round's own work: 1,088 provider modules
 have to be read and linked for one root. That is a property of the chain's
 width, not of a leak, and the next lever is to import a provider once for all
 the constants it answers instead of once per constant.
+
+## The import round's width, measured
+
+The remaining cost is the round's width, and it is fixed by deduping providers
+per file, not by a smaller chain:
+
+| quantity | count |
+|---|---:|
+| function declarations in the chain's one unit | 192 |
+| external names it imports | 636 |
+| **distinct provider files those names come from** | **80** |
+| imports the round offers | 1,088 |
+
+So 80 files answer 636 names, and the round reads and links a file once per
+name — 13 times more work than the chain needs, each link carrying that file's
+whole type graph into the target. Deduping by provider file is the next change;
+it does not reduce the chain, it stops importing the same file 13 times.
