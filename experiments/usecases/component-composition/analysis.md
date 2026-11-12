@@ -1482,3 +1482,40 @@ were selected by emitted-code difference in the first place. The honest
 statement is that closure width and emitted difference work against each
 other here: widening the splice to 53 definitions added 5 textual changes and
 0 code changes.
+
+### The pool-wide answer: no reached closure differs whole in any release
+
+The same check run over every reached holder instead of one, using the union
+of differing definitions across all 14 release tags
+(`raw/components/relatives-view-6-all/relatives.csv` against the selection in
+`raw/components/selected-view-6/selected.csv`):
+
+| holders | coverage of the closure | count |
+|---|---|---:|
+| single-member | whole (1 of 1) | 1 |
+| multi-member | partial | **1,050** |
+| multi-member | whole | **0** |
+
+**Not one of the 1,050 multi-member reached closures differs whole in any
+release this clone carries.** The single "whole" case is a one-definition
+closure, for which whole and partial mean the same thing.
+
+Three consequences, all measured rather than argued:
+
+1. A version that differs across the whole closure cannot be produced by
+   taking one release's text for the closure. It needs the closure's
+   definitions drawn from *several* releases (each from where it last
+   changed), which `splice` can do per file but which no run has built.
+2. Even then the difference must survive the backend: the one closure built
+   at width (`ext4_file_write_iter`, 53 definitions, per-file release
+   choice) changed 6 definitions' text and **0 bytes of executable code**
+   across all 16 packaged objects.
+3. The versions that *do* change code are all single-definition closures
+   (`avg_vruntime`, `place_entity`, `vruntime_eligible`, `pipe_poll`,
+   `str2hashbuf_signed`, `inet_ehashfn`). That is the set the 27-component
+   pool was selected from, and it is why the earlier composition runs could
+   show behaviour change at all.
+
+So the claim's selection rule works, and its "differ across the whole
+closure" condition is the one still open: closure width and emitted
+difference work against each other on a clone carrying 14 nearby tags.
