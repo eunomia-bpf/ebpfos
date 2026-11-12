@@ -113,6 +113,8 @@ def main():
     parser.add_argument('--kernel', type=Path, default=ROOT/'kernel')
     parser.add_argument('--whole-closure', action='store_true',
                         help='splice every definition of the closure, so the version differs across it')
+    parser.add_argument('--accepted', type=Path,
+                        help='probe_release.py accepted.json: take each file from the furthest release it accepts')
     args = parser.parse_args()
     tree, out = args.tree.resolve(), args.out.resolve()
     inputs = tree/'inputs'/args.scope
@@ -134,10 +136,17 @@ def main():
                if line['function'] in holders and line['file'].endswith('.c')}
     out.mkdir(parents=True, exist_ok=True)
     rows, packages = [], {'baseline': {}, 'candidate': {}}
+    accepted = json.loads(args.accepted.read_text()) if args.accepted else {}
+    used = {}
     for path in sorted(set(sources.values())):
         names = sorted(name for name in holders if sources.get(name) == path)
         original = (tree/'kernel'/path).read_text()
-        updated, replaced, missing = splice(original, release_text(args.kernel, args.release, path), names,
+        # A file whose further release the image's headers refuse keeps the
+        # nearest one they accept, so one refused definition does not take the
+        # file's other definitions out of the version.
+        release = (accepted.get(path) or [args.release])[0] if accepted else args.release
+        used[path] = release
+        updated, replaced, missing = splice(original, release_text(args.kernel, release, path), names,
                                             whole=args.whole_closure)
         entries, baseline_work = build(tree, out, path, names, original, 'baseline')
         entries, candidate_work = build(tree, out, path, names, updated, 'candidate')
@@ -183,6 +192,7 @@ def main():
         writer.writeheader()
         writer.writerows(rows)
     summary = dict(holder=args.holder, release=args.release, scope=args.scope,
+                   per_file_release=used if accepted else {},
                    whole_closure=bool(args.whole_closure),
                    functions=[row['function'] for row in rows],
                    spliced=sorted({row['function'] for row in rows if row['spliced']}),
