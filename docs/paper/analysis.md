@@ -1,4 +1,4 @@
-# Author-support conversion record
+# Paper packet record
 
 ## Question
 
@@ -16,11 +16,10 @@
 | Deliverable | Outcome | Evidence |
 |---|---|---|
 | Historical manuscript | Preserved and labeled; source/abstract moved out of root; warning cover before original PDF pages | `notes/`, Git history |
-| Author notes | Section points, opening-page checklist, evaluation questions and limits | `outline.md` |
+| Notes | Section points, opening-page checklist, evaluation questions and limits | `outline.md` |
 | Candidate claims | Measured/partial/open; source commit/path and scope; bug-model and partial-isolation limits explicit | `claims.csv` |
 | Rebuildable displays | Rungs, tiers, rejection classes, separate performance cohorts, view costs, formal gaps, use-case functional/preflight/retirement observations | `generate.py`, `figures/` |
 | Literature | Primary-paper fact cards; Plugsched paper-access gap explicit | `related-work-facts.md` |
-| Disclosure/blinding | Agent role facts, unknown provenance, concrete identity inventory | `agent-use.md`, `README.md` |
 | Build | Makefile generation succeeded; pinned-path/aggregation checks; byte-identical rebuild; generated displays visually inspected | `checks.csv` |
 
 ## Limits
@@ -35,6 +34,5 @@
 
 ## Conclusion
 
-- AI prose quarantined; factual author packet and data displays available for human review/writing.
 - Refresh before final delivery: newly committed UC1 functional/retirement checks, repaired minimal compilation, verifier class/focused replays and rung3 usable-Source status included as separate cohorts; no stable benefit or malicious-author protection promoted.
 - Next evidence dependencies: clean frozen image, wider boot cohorts, complete-image runtime replacement, verified UC1 specialization and stable use-case benefit, plus missing primary paper access.

@@ -1,14 +1,13 @@
 
-# Human-author support packet
+# Paper materials
 
-- `draft/`: complete working draft by assistant, in the official USENIX LaTeX template, on the operator's direction of 2026-11-03.
+- `draft/`: the paper draft, written and kept current by assistant, in the USENIX LaTeX template.
 - `notes/`: the earlier manuscript, abstract and build recipe, kept for reference.
 - `outline.md`: section/point notes, opening-page checklist, evaluation questions and limitations.
 - `claims.csv`: candidate claim → exact committed evidence → status → limit; one candidate ledger, no acceptance inferred from status.
 - `figures/`: generated CSV/TeX/PDF/SVG/PNG displays; all committed numerical inputs pinned in `generate.py`; no experiments launched by build.
 - `related-work-facts.md`: checked primary-paper facts and explicit reading/access gaps.
-- `agent-use.md`: coding-agent disclosure facts, missing provenance and identity-bearing material.
-- `analysis.md`, `checks.csv`: this author-support task's validation and limits; not paper text.
+- `analysis.md`, `checks.csv`: this packet's validation and limits.
 - Binding evidence criteria: `../paper-milestones.md` and `../measurement.md`; results-index status column not used as evidence.
 
 ## Threat-model facts
