@@ -91,8 +91,8 @@ def prepare(tree, recipe, functions, out, *, source=None, overlay=None, targets=
     # so an inherited MAKEFLAGS (-j from a parent make) cannot raise it: each
     # census-unit process holds about 4.5 GiB, and a job list from a 61 GiB
     # container took it out twice on 2026-11-12 (restart 7).
-    from tools.common import memory_jobs
-    jobs = max(1, memory_jobs(None))
+    from tools.common import memory_workers
+    jobs = memory_workers(None)
     command = ['make', '-f', str(makefile), 'T='+str(tree), 'C='+str(compiler),
         'NATIVE='+str(inputs/'native.vmlinux'), 'PYTHON='+sys.executable,
         'FEATURES='+str(inputs/'feature-bits.tsv'), '-j'+str(jobs)]

@@ -44,7 +44,7 @@ than a second source of module ownership.
 | Prepare source layout updates | [runtime/link/layout_update.py](../runtime/link/layout_update.py) |
 | Prepare native source imports | [runtime/native/native_imports.py](../runtime/native/native_imports.py) |
 | Build configured images in the persistent make tree; time committed edits through the same runner | [tools/aot/tree.mk](../tools/aot/tree.mk), [pipeline_run.sh](../experiments/edit-loop/pipeline_run.sh), [edit_loop.sh](../experiments/edit-loop/edit_loop.sh) |
-| Wall time against busy cores per pipeline stage, from the step sampler | [tools/aot/step_profile.py](../tools/aot/step_profile.py) |
+| Pipeline CPU timings and sampled whole-job process-tree RSS peaks, with append-only memory evidence across restarts. | [tools/aot/step_profile.py](../tools/aot/step_profile.py) |
 | Kernel zeroing and fill paths from user space, Native against compiled | [experiments/correctness/widen/run.py](../experiments/correctness/widen/run.py) |
 | The live transaction of the measurement (every entry published through the component entry points, then restored, per export batch) | [experiments/measure/live_transaction.py](../experiments/measure/live_transaction.py) |
 | Replay the minimal configuration's retained allocator crash with generic branch execution/restoration controls on the current Native base | [live-crash/run.py](../experiments/usecases/uc1-specialized/live-crash/run.py); uses the production live transaction runner and the existing native-entry instruction control. |
@@ -74,9 +74,9 @@ Standalone verifier work is indexed by [verifier/README.md](../verifier/README.m
 | Compiler command | `tools/compiler.py` | Dispatch the compiler's existing area commands. |
 | Runtime command | `tools/rt.py` | Expose component loading, linking, native source versions and compatibility operations. |
 | Evaluation command | `tools/eval/__main__.py`, `tools/eval/commands.py` | Dispatch evaluation to the shared compiler, runtime and guest libraries. |
-| Common host operations | `tools/common.py` | Shared command logs, labeled and text ledgers, ordered worker maps and scoped file locks. |
+| Common host operations | `tools/common.py` | Shared logs, worker maps, file locks and memory-sized compilation concurrency with reserved host headroom. |
 | Build and test entry points | `Makefile`, `conftest.py`, `pytest.ini` | Build targets, test configuration and shared collection behavior. |
-| Persistent edit loop | `tools/aot/tree.mk`, `tree.py`, `units.mk` | Alias the sole kernel submodule; use Kbuild and per-unit make dependencies in the shared configuration tree. |
+| Persistent edit loop | `tools/aot/tree.mk`, `tree.py`, `units.mk` | Alias the sole kernel submodule; use Kbuild and per-unit make dependencies, with parallelism bounded by available memory. |
 | Formal model | `formal/` | Lean definitions and proofs; its design and paper have their own owners. |
 
 ## Compiler

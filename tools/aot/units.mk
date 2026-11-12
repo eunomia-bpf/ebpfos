@@ -12,6 +12,14 @@
 # that use that type. Outputs that come out byte-identical keep their time.
 
 PYTHON ?= python3
+JOBS ?= $(shell getconf _NPROCESSORS_ONLN)
+# A command-line -j/JOBS cannot exceed the memory needed by retained units.
+# GNU make rereads MAKEFLAGS after this file, replacing an unsafe caller -j.
+override UNIT_JOBS := $(shell $(PYTHON) -m tools.common --memory-jobs $(JOBS))
+ifeq ($(strip $(UNIT_JOBS)),)
+$(error memory worker limit unavailable)
+endif
+override MAKEFLAGS += -j$(UNIT_JOBS)
 C := $(T)/compiler
 NATIVE := $(T)/inputs/native.vmlinux
 MODULES := $(T)/inputs/source-modules.json
