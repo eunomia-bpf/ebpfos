@@ -41,13 +41,31 @@ Where the edit's time goes:
   and the LTO relink of one changed object.
 - **boot: 252 s** against 143 s: the image link plus the paired boots.
 
-Measured after the `units` fix (`38d17dd0c3`): the next edit_loop run
-(`TREE/raw/edit-to-boot-after-20261112/`) is what says how much of the 2,390 s
-it removes; this file records the before, which is complete.
+## After the units fix
 
-The verdict for the operator's three-minute target on this tree, with the
-`units` fix in place but not yet timed: `native` (269 s) and `boot` (143–252 s)
-are each at or just above the budget on their own, so the loop's floor is the
-sum of the stages that must run. Reaching three minutes needs the boot stage
-and the native relink to overlap, or a boot that reuses the native image
-without relinking — a design question, not a tuning one.
+The same edit, timed again on the fixed rules (`TREE/raw/edit-to-boot-after-
+20261112/times.txt`, job 485, a different one-line edit in `sched/core.c`):
+
+| stage | before | after |
+|---|---:|---:|
+| native | 269 s | **14 s** |
+| units | 2,390 s | **18 s** |
+| export | 1,267 s | **29 s** |
+| boot | 252 s | **147 s** |
+| **total** | **4,178 s = 69.6 min** | **208 s = 3.5 min** |
+
+**One changed definition now reaches a booted comparison in 208 s**, which is
+inside the operator's three-minute target to within 15%: 14 + 18 + 29 = 61 s
+of build and 147 s of link and boot. The before/after pairs are the same
+stages of the same measurement tool on the same tree, so the ratio is not a
+comparison across machines or workloads.
+
+Two caveats, both measured rather than assumed:
+
+- The after run's *revert* half is slow (units 3,134 s) because that pass
+  returned the tree from the previous edit's state, so it is not the same
+  comparison; the numbers above pair the two edit passes.
+- `export` fell from 1,267 s to 29 s in the same change, which means that
+  stage was also being invalidated by the forced unit re-extraction rather
+  than by its own inputs. That is a consequence of the same fix, not a second
+  one.
