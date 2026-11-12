@@ -241,6 +241,17 @@ def cause_rows(config):
     return causes
 
 
+def verification_rows(config):
+    """Read normal admission separately from successful trusted export/boot."""
+    census = config.get('verification_census')
+    if not census:
+        return [dict(row, tier=row.get('load_tier') or row.get('tier', 'unknown'))
+                for row in table(config['verification_records'])]
+    return [dict(row, tier={'verified': 'verified', 'rejected': 'trusted'}.get(row['status'], 'unknown'),
+                 normal_load_status=row['status'])
+            for row in table(Path(census)/'entries.csv')]
+
+
 def definition_rows(definitions, compiled, tiers, causes, *, booted=False, live=None, admitted=False):
     installed = defaultdict(list)
     for row in tiers:
@@ -277,6 +288,10 @@ def definition_rows(definitions, compiled, tiers, causes, *, booted=False, live=
                 cause = causes.get(name, 'no_prepared_source_body')
         elif tier == 'trusted':
             cause = 'missing_recorded_diagnostic'
+        normal_load = admitted and copies and all(r.get('normal_load_status') for r in copies)
+        if normal_load and tier != 'verified':
+            cause = '; '.join(dict.fromkeys(r.get('first_diagnostic') or r['normal_load_status']
+                                           for r in copies if r['normal_load_status'] != 'verified'))
         if booted and mismatch and tier in ('verified', 'trusted'):
             tier, cause = 'unknown', 'source definition binding mismatch'
         compiler_cause = ('' if emitted == 1 else
@@ -296,7 +311,11 @@ def definition_rows(definitions, compiled, tiers, causes, *, booted=False, live=
         yield dict(id=definition['id'], function=name, source=definition.get('source', ''),
                    tier=tier if booted or admitted else 'unknown', cause=cause, compiler_cause=compiler_cause, compiled=emitted,
                    running_ebpf=int(tier in ('verified', 'trusted')) if booted and tier != 'unknown' else '',
-                   verified=int(tier == 'verified') if (booted or admitted) and tier != 'unknown' else '',
+                   # A retained failed/incomplete load establishes no accepted
+                   # program. Count accepted programs while preserving unknown
+                   # tier/native/run status; a missing record stays unknown.
+                   verified=int(all(r['normal_load_status'] == 'verified' for r in copies)) if normal_load else
+                            int(tier == 'verified') if (booted or admitted) and tier != 'unknown' else '',
                    live_replaceable=replaceable, live_cause=live_cause)
 
 
@@ -606,9 +625,8 @@ def measure(config, output, raw, *, completed=None, resume=False, live_raw=None)
         if config.get('staged'):
             checkpoint('compilation' if (Path(config['census'])/'compilation.json').exists() or compiled else 'definitions')
         stage = 'export'
-        if config.get('verification_records'):
-            tiers = [dict(row, tier=row.get('load_tier') or row.get('tier', 'unknown'))
-                     for row in table(config['verification_records'])]
+        if config.get('verification_records') or config.get('verification_census'):
+            tiers = verification_rows(config)
             admitted = True
             checkpoint('verification')
         if config.get('runtime'):
@@ -806,7 +824,8 @@ def publish_measurement(config, output, raw, rows, status, error, stage, definit
         from tools.eval.refusals import histogram_table, refusal_histogram
         refusals, entries = refusal_histogram(Path(tree), report/'refusal-histogram.csv',
                                              {row['function'] for row in rows
-                                              if row['tier'] == 'trusted'})
+                                              if row['tier'] == 'trusted'},
+                                             census=config.get('verification_census'))
         histogram = (refusals, entries)
     receipt = dict(status=status, stage=stage, error=error, raw=str(raw),
                    definition_image=definition_image,
@@ -978,6 +997,8 @@ def measurement_main(argv=None):
     parser.add_argument('--republish', type=Path, action='extend', nargs='+', default=[],
                         help='publish a retained report under its tree configuration; rerun no stages')
     parser.add_argument('--rung', help='label for the supplied make-tree measurement recipe')
+    parser.add_argument('--verification-census', type=Path,
+                        help='publish retained normal-load results as the build-time verification stage')
     parser.add_argument('--live-raw', type=Path,
                         help='join the live transaction already retained in this raw folder instead of running it again')
     parser.add_argument('--ladder', type=Path,
@@ -991,6 +1012,12 @@ def measurement_main(argv=None):
         return measure_ladder(args.ladder, args.out, raw=args.raw, resume=args.resume)
     args.config = args.config or ROOT/'experiments/measure/ladder/config.json'
     config = json.loads(args.config.read_text())
+    if args.verification_census:
+        config = {key: value for key, value in config.items()
+                  if key not in ('boot', 'runtime', 'live', 'verification_records', 'export_records', 'export_failures')}
+        config.update(staged=True, verification_census=str(args.verification_census.resolve()),
+                      input_scope='Retained normal BPF_PROG_LOAD results; accepted definitions only. '
+                                  'Failed/incomplete loads retain unknown execution/native status; no boot or live claim.')
     if 'rungs' in config:
         return measure_ladder(args.config, args.out, raw=args.raw, resume=args.resume)
     # The tree records the configuration it holds (`tools/aot/tree.py recipe`),

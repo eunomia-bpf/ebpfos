@@ -169,6 +169,35 @@ class Measurement(unittest.TestCase):
         self.assertEqual(summary['running_ebpf_from_boot'],'')
         self.assertEqual(summary['live_replaceable'],'')
 
+        # The normal-load census has no trusted retry or workload boot. A
+        # failed/incomplete attempt contributes zero accepted programs while
+        # its tier remains unknown; an absent attempt stays unknown entirely.
+        with tempfile.TemporaryDirectory() as directory:
+            p=Path(directory)
+            fields=['function','status','first_error_class','first_diagnostic']
+            with (p/'entries.csv').open('w') as stream:
+                writer=csv.DictWriter(stream,fields);writer.writeheader()
+                for name,status in [('good','verified'),('trusted','rejected'),
+                                    ('pending','incomplete'),('transport','load_infrastructure')]:
+                    writer.writerow(dict(function=name,status=status,first_error_class=status,
+                                         first_diagnostic='last rejection' if status=='rejected' else ''))
+            evidence=measure.verification_rows(dict(verification_census=str(p)))
+            definitions=[dict(id=n,function=n) for n in ('good','trusted','pending','transport')]
+            compiled={n['function']:dict(compiled=True) for n in definitions}
+            observed=list(measure.definition_rows(definitions,compiled,evidence,{},admitted=True))
+            self.assertEqual([r['verified'] for r in observed],[1,0,0,0])
+            self.assertEqual([r['tier'] for r in observed],['verified','trusted','unknown','unknown'])
+            self.assertEqual(observed[1]['cause'],'last rejection')
+            totals={r['metric']:r['value'] for r in measure.summary_rows(observed,'passed')}
+            self.assertEqual(totals['verified'],1)
+            self.assertEqual([totals[k] for k in ('running_ebpf_from_boot','native','live_replaceable')],['','',''])
+            from tools.eval.refusals import refusal_histogram
+            histogram,_=refusal_histogram(p,p/'histogram.csv',{'trusted'},census=p)
+            self.assertEqual(sum(r['definitions'] for r in histogram),1)
+            missing=list(measure.definition_rows([dict(id='absent',function='absent')],
+                         {'absent':dict(compiled=True)},evidence,{},admitted=True))
+            self.assertEqual(missing[0]['verified'],'')
+
     def test_runtime_path_counts_publication_only_after_shared_workload_comparison(self):
         with tempfile.TemporaryDirectory() as directory:
             p=Path(directory);(p/'definitions.tsv').write_text('id\tfunction\n0\tf\n')

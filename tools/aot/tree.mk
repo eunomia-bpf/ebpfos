@@ -403,6 +403,16 @@ verified-assembly-templates:
 	  --census $(ASSEMBLY_CENSUS) --out $$out
 
 .PHONY: measurement-republish
+verified-measurement-controls:
+	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) \
+	  tools/eval/test_measure.py::Measurement::test_verifier_rejection_is_trusted_before_boot_and_backend_failure_is_native \
+	  tools/eval/test_measure.py::Measurement::test_build_verdicts_are_published_before_boot_and_survive_boot_failure
+
+verified-measurement:
+	$(PYTHON) -m tools.eval measure --config $(IN)/measurement.json \
+	  --verification-census $(CENSUS) --out experiments/measure \
+	  --raw $(RAW)/measure-verification-$$(date -u +%Y%m%dT%H%M%SZ)
+
 measurement-republish:
 	$(PYTHON) -m tools.eval.measure --out experiments/measure --republish $(REPUBLISH_REPORTS)
 

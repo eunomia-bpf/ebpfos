@@ -274,7 +274,7 @@ def inventory(config, output):
     return records
 
 
-def refusal_histogram(tree, output, trusted=None):
+def refusal_histogram(tree, output, trusted=None, *, census=None):
     """Every refused definition of the image, grouped by the verifier's own class.
 
     The export keeps each refused program's terminating diagnostic and the shared
@@ -288,31 +288,39 @@ def refusal_histogram(tree, output, trusted=None):
     the classes add up to the trusted count instead of the entry count.
     """
     tree, output = Path(tree), Path(output)
-    if any(tree.glob('raw/verification-kvm/batch-*/run/objects/loads.csv.gz')):
+    if not census and any(tree.glob('raw/verification-kvm/batch-*/run/objects/loads.csv.gz')):
         rows, entries, _ = trusted_classes(tree, output, trusted=trusted)
         return rows, entries
     entries, refused_names = Counter(), set()
     by_class = defaultdict(Counter)
     examples = defaultdict(list)
-    for path in sorted(tree.glob('inputs/export/batch-*/objects/manifest.json')):
-        for entry in json.loads(read(path)):
-            entries[entry.get('tier', 'unknown')] += 1
-            rejection = entry.get('verifier_rejection')
-            if not rejection:
-                continue
-            # One definition can be exported as several programs (an entry and
-            # its body). Count the definition once per class, as the numbers do.
-            name = entry['function'].split('__batch_')[0]
-            if trusted is not None and name not in trusted:
-                continue
-            if name in refused_names:
-                continue
-            refused_names.add(name)
-            cause = (rejection.get('cause') or '').splitlines()
-            first = cause[0].strip() if cause else ''
-            by_class[rejection.get('class') or 'unrecorded'][first] += 1
-            if len(examples[rejection.get('class') or 'unrecorded']) < 3:
-                examples[rejection.get('class') or 'unrecorded'].append(name)
+    def records():
+        if census:
+            for row in csv.DictReader((Path(census)/'entries.csv').open()):
+                yield dict(function=row['function'], tier={'verified': 'verified', 'rejected': 'trusted'}.get(row['status'], 'unknown'),
+                           verifier_rejection=dict(cause=row['first_diagnostic'], **{'class': row['first_error_class']})
+                           if row['status'] == 'rejected' else None)
+        else:
+            for path in sorted(tree.glob('inputs/export/batch-*/objects/manifest.json')):
+                yield from json.loads(read(path))
+    for entry in records():
+        entries[entry.get('tier', 'unknown')] += 1
+        rejection = entry.get('verifier_rejection')
+        if not rejection:
+            continue
+        # One definition can be exported as several programs (an entry and
+        # its body). Count the definition once per class, as the numbers do.
+        name = entry['function'].split('__batch_')[0]
+        if trusted is not None and name not in trusted:
+            continue
+        if name in refused_names:
+            continue
+        refused_names.add(name)
+        cause = (rejection.get('cause') or '').splitlines()
+        first = cause[0].strip() if cause else ''
+        by_class[rejection.get('class') or 'unrecorded'][first] += 1
+        if len(examples[rejection.get('class') or 'unrecorded']) < 3:
+            examples[rejection.get('class') or 'unrecorded'].append(name)
     rows = []
     for name, messages in sorted(by_class.items(), key=lambda item: -sum(item[1].values())):
         rows.append(dict(**{'class': name, 'definitions': sum(messages.values())},
