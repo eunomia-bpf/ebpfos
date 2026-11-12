@@ -2218,3 +2218,16 @@ The `only_tunables` bar also could not be met by a single-method component: it
 required more than one changed method. It now requires every method the
 component has (at most two), which for `alloc_pid` is one, and the verdict
 names the count.
+
+#### Continuity from the guest's own snapshots
+
+The two applications were pids 84 and 85. Their before/after snapshots:
+
+| | uptime | left pid | left stream |
+|---|---:|---:|---:|
+| before | 2.47 s | 84 | 3 |
+| after | 312.13 s | 84 | 25,790 |
+
+So **the same pid** (84) ran for 310 s across all six phases, and its output
+stream advanced from 3 to 25,790 lines while three versions were published and
+restored underneath it. Continuity is observed, not assumed.
