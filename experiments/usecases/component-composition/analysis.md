@@ -2588,3 +2588,48 @@ So the composition experiment now has all three version sources measured:
 | whole-closure transform, `filemap_get_entry` | 528 → 2,640 B | 6/6 | 3 of 3 | 0 |
 | **an agent's own `filemap_get_entry`** | 1,100 → 982 B, 52 lines | **6/6** | **3 of 3** | **0** |
 | two components at once | both transform bodies | 12/12 | 3 of 3 and 3 of 3 | 0 |
+
+## The headline run: two agent-authored components at once (21:48)
+
+Both variants are an agent's own text for its own scope, compiled and packaged
+by the image's own path:
+
+| holder | change | instructions | code bytes |
+|---|---|---:|---:|
+| `alloc_pid` | argument check moved above the two zeroed stack arrays | 307 → 307, **120 lines differ** | 5,228 → **5,190** |
+| `filemap_get_entry` | confirming reload taken before the reference | 64 → 56, **52 lines differ** | 1,100 → **982** |
+
+The `alloc_pid` variant is derived from the kernel's own text by moving one
+statement, so the two differ by exactly that move.
+
+| phase | component | rc | linked | restored | continuing | agent's body executed |
+|---|---|---|---:|---:|---|---:|
+| left-c0-0 | alloc_pid | 0 | 1 | 1 | true | 1 |
+| right-c0-0 | alloc_pid | 0 | 1 | 1 | true | 1 |
+| left-c1-0 | filemap_get_entry | 0 | 1 | 1 | true | 1 |
+| right-c1-0 | filemap_get_entry | 0 | 1 | 1 | true | 0 |
+| left-c0-1 | alloc_pid | 0 | 1 | 1 | true | 1 |
+| right-c0-1 | alloc_pid | 0 | 1 | 1 | true | 1 |
+| left-c1-1 | filemap_get_entry | 0 | 1 | 1 | true | 1 |
+| right-c1-1 | filemap_get_entry | 0 | 1 | 1 | true | 0 |
+| left-c0-2 | alloc_pid | 0 | 1 | 1 | true | 1 |
+| right-c0-2 | alloc_pid | 0 | 1 | 1 | true | 1 |
+| left-c1-2 | filemap_get_entry | 0 | 1 | 1 | true | 1 |
+| right-c1-2 | filemap_get_entry | 0 | 1 | 1 | true | 0 |
+
+**12 phases: every one loaded, published, restored and continuing.** The
+pattern is exactly what the call paths predict:
+
+- **`alloc_pid` executes in both cgroups.** Every process forks, so both
+  applications reach it, and each runs the agent's version in its own scope.
+- **`filemap_get_entry` executes only in the selected cgroup** — 3 of 3
+  rounds in left, 0 of 3 in right. It is reached only by the application that
+  reads files, and only there does the agent's body run.
+
+Continuity across 12 publishes and restores: pid **84** from uptime 2.63 s to
+**534.43 s**, its output stream from 3 to **44,305 lines**.
+
+This is the composition claim (M10) in the form the brief asks for: two
+differently-written bodies of two real kernel functions, authored by an agent
+for its own scope, running in one process's cgroup at the same time, while a
+second unmodified process keeps the image's bodies and neither process stops.
