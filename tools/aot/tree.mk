@@ -154,8 +154,12 @@ $(IN)/prepared/pools.json: $(IN)/prepared/preparation.csv $(RAW)/bindings.log $(
 # object, the loader and the kernel's verifier and JIT, not on the rest of the
 # kernel. Each object's input times and last tier select its reload: a
 # verifier edit retries every tier, including old trusted verdicts.
-VERIFIER := $(wildcard $(T)/build/kernel/bpf/built-in.a)
-JIT := $(wildcard $(T)/build/kernel/bpf/core.o $(T)/build/arch/x86/net/*.o)
+# The Native link produces the verifier and JIT archives in the same run,
+# after make read this file, so they are named rather than wildcarded: an
+# empty wildcard would leave them out of the loader's identity, and a
+# verifier edit would stop retrying every retained verdict.
+VERIFIER := $(T)/build/kernel/bpf/built-in.a
+JIT := $(T)/build/kernel/bpf/core.o
 export: units $(IN)/export/manifest.json
 $(IN)/export/manifest.json: $(IN)/prepared/pools.json $(IN)/exporter/image_export $(VERIFIER) $(JIT) $(IN)/native.o \
     tools/aot/export.py tools/aot/census_export.py tools/aot/jit.py tools/aot/native_sequence.py \
@@ -374,11 +378,12 @@ $(IN)/aot.vmlinux: $(IN)/export/bound-manifest.json $(IN)/native.o $(IN)/native.
 	  --pahole scripts/pahole-globals.sh --link-only --jobs $(JOBS)
 
 # B: compare the AOT image's boot with native. A boot is an observation, so
-# every request runs it again.
+# every request runs it again. The report goes to the configuration's own
+# directory in experiments/measure/rungs/<rung>, as isolation publishes.
 .PHONY: boot
 boot: aot $(IN)/measurement.json
-	$(PYTHON) -m tools.eval.measure --config $(IN)/measurement.json --out $(T)/measure \
-	  --raw $(RAW)/measure-$$(date -u +%Y%m%dT%H%M%SZ)
+	$(PYTHON) -m tools.eval.measure --config $(IN)/measurement.json --rung $(RUNG) \
+	  --out experiments/measure --raw $(RAW)/measure-$$(date -u +%Y%m%dT%H%M%SZ)
 
 # The live transaction (docs/measurement.md, number 5): every entry of the image published
 # through the component entry points while a workload runs, then restored, on the Native
