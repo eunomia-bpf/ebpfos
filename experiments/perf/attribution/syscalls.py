@@ -28,6 +28,13 @@ from tools.kvm_guest import guest  # noqa: E402
 HERE = Path(__file__).resolve().parent
 # Iterations per mode: enough that one call is a small part of the whole, few
 # enough that a mode finishes in seconds under the guest's 4 vCPUs.
+# One application workload: the key-value server answers 20,000 requests over a
+# UNIX socket, every fourth one going through the page cache.
+APPS = {'kv': 20000}
+# Each application workload runs KV_REPEATS times per boot; the first warms
+# the page cache, so the median is taken over all of them and the spread is
+# reported rather than hidden.
+KV_REPEATS = 5
 MODES = {
     'getpid': 200000,
     'mmap': 20000,
@@ -64,12 +71,18 @@ def main():
     bench = raw/'syscall-bench'
     body = raw/'bench-body'
     subprocess.run(['clang-18', '-static', '-O2', str(HERE/'syscall-bench.c'), '-o', str(bench)], check=True)
+    kv = raw/'kv-server'
+    subprocess.run(['clang-18', '-static', '-O2', '-pthread', str(HERE/'kv-server.c'), '-o', str(kv)],
+                   check=True)
     (raw/'body.c').write_text('int main(void) { return 0; }\n')
     subprocess.run(['clang-18', '-static', '-O2', str(raw/'body.c'), '-o', str(body)], check=True)
     # The read mode needs a file that exists in this guest; every mode gets the
     # same environment so a missing variable can never be the difference.
     loops = '\n'.join('BENCH_FILE=/tmp/payload /syscall-bench %s %d > /output/%s.csv'
                       % (mode, count, mode) for mode, count in MODES.items())
+    loops += '\n' + '\n'.join('/kv-server /tmp/kv.sock %d /tmp/payload > /output/kv-%d.csv'
+                               % (count, repeat)
+                               for count in APPS.values() for repeat in range(KV_REPEATS))
     launch = LAUNCH.format(loops=loops)
     subprocess.run(['bash', '-n'], input=launch, text=True, check=True)
     rows = []
@@ -80,23 +93,35 @@ def main():
         # affinity, so the whole driver runs pinned and both arms share one CPU
         # set without a wrapper.
         guest(out, out, tree/'inputs'/('native.bzImage' if image == 'native' else 'aot.bzImage'),
-              {'syscall-bench': bench, 'bench-body': body}, launch, image,
+              {'syscall-bench': bench, 'bench-body': body, 'kv-server': kv}, launch, image,
               memory_mib=2048, staging_root=raw/'staging')
         measured = {}
-        for mode in MODES:
+        for mode in list(MODES) + list(APPS):
             # guest(out, out, ...) writes the run under out/<label>/, and the
             # label is the image name, so its /output sits at out/<image>/.
-            import gzip
+            import gzip, statistics
+            if mode in APPS:
+                samples = []
+                for repeat in range(KV_REPEATS):
+                    packed = out/image/('%s-%d.csv.gz' % (mode, repeat))
+                    _, count, elapsed = gzip.decompress(packed.read_bytes()).decode().strip().split(',')
+                    samples.append(int(elapsed)/int(count))
+                measured[mode] = statistics.median(samples)
+                spread = (min(samples), max(samples))
+                print('%s %s %d runs: median %.0f ns, range %.0f-%.0f'
+                      % (image, mode, len(samples), measured[mode], *spread), flush=True)
+                continue
             packed = out/image/(mode+'.csv.gz')
             if not packed.is_file():
                 raise SystemExit('missing %s: the guest did not finish %s' % (packed, mode))
             # "mode,iterations,nanoseconds"
             _, count, elapsed = gzip.decompress(packed.read_bytes()).decode().strip().split(',')
             measured[mode] = int(elapsed)/int(count)
-        rows.append(dict(image=image, **{mode: round(measured[mode], 1) for mode in MODES}))
+        rows.append(dict(image=image, **{mode: round(measured[mode], 1)
+                                          for mode in list(MODES) + list(APPS)}))
         print(json.dumps(rows[-1]), flush=True)
     table = []
-    for mode in MODES:
+    for mode in list(MODES) + list(APPS):
         native = next(row[mode] for row in rows if row['image'] == 'native')
         aot = next(row[mode] for row in rows if row['image'] == 'aot')
         table.append(dict(mode=mode, native_ns=native, aot_ns=aot,
