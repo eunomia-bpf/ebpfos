@@ -8,8 +8,10 @@ import argparse
 import ast
 from collections import Counter, defaultdict
 import csv
+from concurrent.futures import ThreadPoolExecutor
 import gzip
 import json
+import os
 from pathlib import Path
 import re
 
@@ -346,21 +348,30 @@ def trusted_classes(tree, output):
             rejection = entry.get('verifier_rejection')
             if rejection:
                 recorded[entry['function']] = (rejection.get('cause') or '').strip()
-    by_class = defaultdict(Counter)
-    examples = defaultdict(list)
     matches = Counter()
     seen, entries = set(), Counter()
-    for path in sorted(tree.glob('raw/verification-kvm/batch-*/run/objects/loads.csv.gz')):
+    folders = sorted(tree.glob('raw/verification-kvm/batch-*/run/objects/loads.csv.gz'))
+    # Every verifier log is independent. Each file is read and classified on
+    # a worker; the results merge in file order, so the table never depends
+    # on completion order.
+    def one(path):
+        local_entries, found = Counter(), []
         for row in csv.DictReader(read(path).splitlines()):
-            entries[row['tier']] += 1
+            local_entries[row['tier']] += 1
             if row['tier'] != 'trusted':
                 continue
-            name = row['function']
+            log = row.get('rejection', '')
+            cause, _ = verifier_failure(log) if log else ('unrecorded verifier rejection', None)
+            found.append((row['function'], cause))
+        return local_entries, found
+    with ThreadPoolExecutor(max_workers=os.cpu_count() or 8) as pool:
+        results = list(pool.map(one, folders))
+    for local_entries, found in results:
+        entries.update(local_entries)
+        for name, cause in found:
             if name in seen:
                 continue
             seen.add(name)
-            log = row.get('rejection', '')
-            cause, _ = verifier_failure(log) if log else ('unrecorded verifier rejection', None)
             category = classify(cause)
             by_class[category][cause] += 1
             if len(examples[category]) < 3:
