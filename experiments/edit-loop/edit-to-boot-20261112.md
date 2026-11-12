@@ -74,3 +74,37 @@ What the pair therefore establishes, and what it does not:
 
 Corrected 2026-11-12 after VERIFIED's note that job 485's `sed` failed. The
 earlier version of this section called 208 s the edit's cost; it is the floor.
+
+## The real edit, committed and attempted (CORE, 21:55)
+
+The 208 s figure was a no-edit floor. A real edit was made and committed:
+
+- kernel `948ca580a7`: in `alloc_pid`, the `arg_set_tid_size` check moved
+  above the two `MAX_PID_NS_LEVEL+1` stack arrays, so an invalid size costs a
+  comparison instead of a 64-byte memset on a path that then fails. One
+  statement moved, nothing else; parent `7845b7658d`.
+
+Pipeline run (`steps-edit-to-boot`, job 596):
+
+```
+Kernel: arch/x86/boot/bzImage is ready  (#1)
+...
+tools/aot/units.mk:71: *** missing separator.  Stop.
+make: *** [tools/aot/tree.mk:63: tools] Error 2
+boot rc=2 seconds=235
+```
+
+So: **the kernel built with the edit** (61 references to `pid.c`, `bzImage`
+ready), and the pipeline then failed in the `tools` target on a makefile
+syntax error at `units.mk:71` — a file with uncommitted edits from another
+lane (`git status` shows `tools/aot/units.mk` modified, adding a `touch $@` and
+a dependency after `lower_unit`). The 235 s is a failure time, **not** an
+edit-to-boot time.
+
+What is established: a source edit to one definition reaches a built kernel in
+under 235 s including whatever stages completed. What is not: the full
+edit-to-boot figure, because the run stopped before `units` and `export`.
+
+Two things to do next, in order: wait for that lane's `units.mk` edit to be
+committed or withdrawn, then re-run the same command on the same commits (the
+kernel edit is committed, so the run is reproducible).
