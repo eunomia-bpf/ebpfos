@@ -72,14 +72,18 @@ int main(int argc, char **argv) {
  // LLVM folds a guarded select whose condition folds, and inlines direct
  // callees.
  //
- // A load can differ per object: the same process reads a tmpfs file and an
- // ext4 file, and the operations table is per file. An unguarded
- // substitution served the ext4 file from the tmpfs table and returned zero
- // bytes for every 1 MiB read (codegen/e2-whole-chain/perfile-analysis.md).
- // The guard compares the loaded field with the assumed table and keeps the
- // loaded value for any other object, so one version stays correct for every
- // object its scope touches. It costs one compare and a select on the path;
- // the assumption's benefit remains only where the compare holds.
+ // The assumption must hold by construction for every object the version's
+ // scope touches - no compare and no select is inserted on the path
+ // (verifier-scope.md: "nothing is inserted on an ordinary call path";
+ // paper-milestones.md M8: "with no added dispatch"). A field that is per
+ // object, such as file.f_op, is therefore bound through the per-object
+ // scope: the version applies to the files whose f_op is the assumed table,
+ // and a process- or cgroup-scoped version may assume only what holds for
+ // every object it touches. The substitution below is unconditional, so a
+ // publisher that binds such a version to a scope containing a file with
+ // another table serves that file from this table: the regression test is
+ // codegen/e2-whole-chain/perfile-analysis.md (the ext4 file must be bound to
+ // a version that assumes its own table, or read through the original).
  for(auto option:fields) {
   auto named=option.split(':');auto argument=named.second.split(':');
   auto field=argument.second.split(':');unsigned index=0;int64_t offset=0;
@@ -96,16 +100,9 @@ int main(int argc, char **argv) {
                                                      module->getDataLayout());
      if(base!=&input || actual!=offset)continue;
      for(auto &global:module->globals())if(global.getName()==field.second) {
-      auto *assumed=llvm::ConstantExpr::getPointerCast(&global,load->getType());
-      auto *guard=llvm::ICmpInst::Create(llvm::Instruction::ICmp,llvm::CmpInst::ICMP_EQ,
-                                        load,assumed,"ebpfos.assumed.field",load->getNextNode());
-      auto *selected=llvm::SelectInst::Create(guard,assumed,load,"ebpfos.assumed.select",guard->getNextNode());
-      // The load keeps its old users: each becomes the select, except the
-      // guard's own comparison and the select's false operand.
-      for(auto &use:llvm::make_early_inc_range(load->uses()))
-        if(use.getUser()!=guard && use.getUser()!=selected)
-          use.set(selected);
-      llvm::errs()<<"ASSUMED_FIELD "<<named.first<<' '<<index<<' '<<offset<<' '<<field.second<<" GUARDED\n";
+      // Unconditional: the scope is what makes the assumption true.
+      load->replaceAllUsesWith(llvm::ConstantExpr::getPointerCast(&global,load->getType()));
+      llvm::errs()<<"ASSUMED_FIELD "<<named.first<<' '<<index<<' '<<offset<<' '<<field.second<<'\n';
      }
     }
    }
