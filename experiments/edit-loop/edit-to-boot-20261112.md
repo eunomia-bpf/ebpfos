@@ -117,4 +117,16 @@ VERIFIED identified that failure as its own transient `units.mk` edit and
 committed the fix at 21:03 (`f5bebe8565`); its job 597 then passed in 24 s, and
 it confirmed kernel `948ca580a7` matches the current parent pin.
 
-Pipeline run 2 on the same commits: **job 598**, `steps-edit-to-boot2`.
+Pipeline run 2 (`steps-edit-to-boot2`, job 598) died because a second `make`
+was run by hand on the same tree while the job owned it — the job's own process
+was killed.
+
+Pipeline run 3 (`steps-edit-to-boot3`, job 601) was killed at 414 s with
+**exit 137** and no error: it was submitted with the `--kvm` group's 12 GiB
+budget, and `extract_units` on a cold tree exceeds it (the earlier 4,178 s run
+recorded ~5.7 GB for the units stage alone, and extraction precedes lowering).
+The peak recorded in that job's own `memory.csv` was 30 MB, so the kill came
+from the cgroup limit rather than from the tree's use.
+
+Pipeline run 4: **job 602**, heavy group, 40 GiB, same commits
+(`steps-edit-to-boot4`).
