@@ -1467,7 +1467,18 @@ measured rather than assumed:
 
 That second point is the one that matters for the claim: "the version differs
 across the whole closure" cannot be established by name-keyed symbol
-comparison when the release inlines. It needs either a release whose text
-keeps those bodies (the image's own text does) or a comparison of the whole
-object's bytes rather than per-symbol slices. Both are measurable with the
-same build; neither has been run yet, and the claim is stated as open here.
+comparison when the release inlines. So the comparison was redone at object
+granularity: each of the 16 packaged file objects was disassembled whole and
+its instruction text compared between the two versions. **All 16 are
+identical.** The version therefore changes no executable byte of the closure
+at either granularity — the drift v6.16 carries into these 53 definitions is
+erased by the optimizer before code generation.
+
+The claim's "a version must differ across the whole closure" is therefore not
+yet met by a release splice at this distance. What it needs is a version
+whose difference the backend keeps; the earlier one-definition versions
+(`avg_vruntime` and the 27-component pool) did keep theirs, which is why they
+were selected by emitted-code difference in the first place. The honest
+statement is that closure width and emitted difference work against each
+other here: widening the splice to 53 definitions added 5 textual changes and
+0 code changes.
