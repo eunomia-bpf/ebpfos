@@ -48,6 +48,8 @@ class Measurement(unittest.TestCase):
         from tools.eval.refusals import trusted_definitions, refusal_histogram
         with tempfile.TemporaryDirectory() as directory:
             tree = Path(directory)
+            (tree/'inputs').mkdir()
+            (tree/'inputs/measurement.json').write_text(json.dumps(dict(measurement_rung='isolation')))
             stage = tree/'measure/rungs/isolation/current/stages'
             stage.mkdir(parents=True)
             fields = 'record,function,tier\n'
@@ -58,6 +60,9 @@ class Measurement(unittest.TestCase):
             (old/'aot-boot.csv').write_text(fields+'function,obsolete,trusted\n')
             import os
             os.utime(old/'aot-boot.csv', ns=(1, 1))
+            unrelated = tree/'measure/rungs/other/newest/stages'
+            unrelated.mkdir(parents=True)
+            (unrelated/'aot-boot.csv').write_text(fields+'function,wrong_configuration,trusted\n')
             names = trusted_definitions(tree)
             self.assertEqual(names, {'first', 'second'})
             exports = tree/'inputs/export/batch-000/objects'

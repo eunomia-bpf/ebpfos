@@ -335,9 +335,9 @@ def trusted_definitions(tree, rung=None):
     configuration in inputs/measurement.json.
     """
     from tools.aot.link import read_tiers
+    from tools.aot.tree import configuration_rung
     if rung is None:
-        recipe = Path(tree)/'inputs/measurement.json'
-        rung = json.loads(read(recipe)).get('measurement_rung') if recipe.is_file() else None
+        rung = configuration_rung(tree)
     # The tree keeps its own runs; a measurement may also have published into
     # the checkout, which is where a configuration's results folder lives.
     folders = [Path(tree)/'measure/rungs'/rung, ROOT/'experiments/measure/rungs'/rung] if rung else []
