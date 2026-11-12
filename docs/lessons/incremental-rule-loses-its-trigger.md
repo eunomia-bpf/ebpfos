@@ -31,3 +31,12 @@ is the trigger, and `make` then decides both the extract and each unit's
 stages. Before concluding that a stage is slow, run `make -n` on it and check
 that its recipe is not a `FORCE` or phony target: a phony target whose output
 is a file with real inputs hides the dependency graph behind the recipe.
+
+The converse failed on 2026-11-12: extraction added units after `SOURCES` and
+`RESULTS` had already expanded. Collection then requested a new unit's
+`result.json` that the current make graph had never scheduled. Make the included
+`stages.mk` depend on the extraction index, and advance its timestamp when that
+prerequisite changes even if its generic rules remain byte-identical. GNU make
+then restarts parsing and expands the current source set. The existing focused
+make control exercises real extraction adding a definition, compilation and
+collection in that same invocation, and unchanged result times on the next call.
