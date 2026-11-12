@@ -144,7 +144,11 @@ def main():
         # A file whose further release the image's headers refuse keeps the
         # nearest one they accept, so one refused definition does not take the
         # file's other definitions out of the version.
-        release = (accepted.get(path) or [args.release])[0] if accepted else args.release
+        choice = accepted.get(path) if accepted else None
+        # accepted.json maps a file either to its accepted releases or to the
+        # single furthest one; both shapes name the release to use.
+        release = (choice if isinstance(choice, str) else (choice or [args.release])[0]) \
+            if accepted else args.release
         used[path] = release
         updated, replaced, missing = splice(original, release_text(args.kernel, release, path), names,
                                             whole=args.whole_closure)
