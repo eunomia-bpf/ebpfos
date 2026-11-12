@@ -1393,7 +1393,7 @@ def qualify_stage_make(work):
     budget_python.write_text('#!'+sys.executable+'\nimport os, sys\n'
         'if sys.argv[1:3] == ["-m", "tools.common"]:\n'
         ' from tools.common import memory_workers\n'
-        ' print(memory_workers(16, root=sys.argv[-1], available_mib=27*1024, job_budget_mib=20*1024))\n'
+        ' print(memory_workers(16, root='+repr(str(pool))+', available_mib=27*1024, job_budget_mib=20*1024))\n'
         'else: os.execv(sys.executable, [sys.executable, *sys.argv[1:]])\n')
     ledger.write_text('')
     probe.write_text('ifeq ($(_UNIT_MEMORY_LEVEL),$(MAKELEVEL))\nprobe: '+
