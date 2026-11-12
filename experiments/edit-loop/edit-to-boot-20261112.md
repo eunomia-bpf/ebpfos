@@ -1,5 +1,13 @@
 # One changed definition, from edit to boot (2026-11-12)
 
+**Status.** The table below is the earlier attempt, whose 208 s row is a
+no-edit floor: its run's log begins `sed: can't read .../kernel/sched/core.c`,
+so no definition had actually changed. A real edit now exists and is committed
+— kernel `948ca580a7`, one statement moved inside `alloc_pid` — and the
+measurement of it is job 598 (`TREE/raw/steps-edit-to-boot2`), recorded at the
+end of this file. Read that section for the edit-to-boot figure; read the table
+for what each stage costs.
+
 Question (operator, 2026-11-07): after an edit to the kernel or the toolchain,
 does a boot with the change appear within three minutes?
 
