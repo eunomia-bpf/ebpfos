@@ -1,6 +1,9 @@
 """Stateless classification of retained verifier diagnostics; no load policy."""
 import re
 
+# An admission note: "func#N relies on verifier option A" (docs/design/verifier-scope.md).
+ADMISSION = re.compile(r"^func#\d+ relies on verifier option [A-F]\b")
+
 
 def message(text):
     lines = text.splitlines()
@@ -169,38 +172,19 @@ def verifier_failure(text):
         r"^R\d+ tried to subtract pointer from scalar\b|"
         r"^kernel btf_id\s*\d+ is not a function\b|"
         r"return value not void or scalar|replacement requires a scalar or void result|\bR\d+ !read_ok\b|invalid|cannot", re.I)
+    # An option note is an ADMISSION record: the verifier accepted a use under
+    # one of the relaxations approved on 2026-10-25 (docs/design/verifier-scope.md).
+    # A body that fell to trusted later in the same log fell for the later line.
+    # Its own symbol name can contain "invalid" (d_invalidate), so the note is
+    # excluded by its shape, not by the words inside the name.
     tail = lines[last_instruction_line + 1:]
-    for index, line in enumerate(tail):
+    found = None
+    for line in tail:
         if line.lstrip().startswith((';', 'libbpf: elf: skipping')): continue
-        # Statistics-only logs can omit every instruction. This optional
-        # argument-tag note then remains before the actual later rejection.
-        # Keep it when it is the only diagnostic; do not hide a real refusal.
-        if re.match(r'^native function \S+ requires a complete memory contract$', line.strip()):
-            if any(pattern.search(later) and not re.match(r'^native function \S+ requires a complete memory contract$', later.strip())
-                   and not later.lstrip().startswith(';') and not re.match(r'^\s*\d+:', later)
-                   for later in tail[index + 1:]):
-                continue
-        # The tracing model can refuse variadic arguments, then the Native
-        # ABI model succeeds. A later diagnostic in this same verifier log
-        # proves that the tracing-model note did not terminate the attempt.
-        if re.match(r'^The function \S+ with variable args is unsupported\.$', line.strip()):
-            if any(pattern.search(later) and not later.lstrip().startswith(';')
-                   and not re.match(r'^\s*\d+:', later) for later in tail[index + 1:]):
-                continue
-        if re.match(r'^arg#\d+ type tag is not supported in static functions$', line.strip()):
-            if any(pattern.search(later) and not re.match(r'^\s*\d+:', later)
-                   and not re.match(r'^arg#\d+ type tag is not supported in static functions$', later.strip())
-                   for later in tail[index + 1:]):
-                continue
-        # Native entry argument distillation can print an unavailable tracing
-        # reference profile before continuing to its physical context check.
-        # Preserve the note only when no later terminating diagnostic exists.
-        if re.match(r'^arg#\d+ reference type\(.*\) size cannot be determined:', line.strip()):
-            if any(pattern.search(later) and not later.lstrip().startswith(';')
-                   and not re.match(r'^\s*\d+:', later) for later in tail[index + 1:]):
-                continue
-        if pattern.search(line) and not re.match(r'^\s*\d+:', line):
-            return line.strip(), last_instruction
+        if pattern.search(line) and not re.match(r'^\s*\d+:', line) and not ADMISSION.search(line):
+            found = line.strip()
+    if found is not None:
+        return found, last_instruction
     if last_instruction is not None:
         opcode = re.match(r'^\s*\d+: \(([0-9a-f]+)\)',lines[last_instruction_line])
         kind = 'memory store' if opcode and int(opcode[1],16) & 7 in {2,3} else 'instruction'
