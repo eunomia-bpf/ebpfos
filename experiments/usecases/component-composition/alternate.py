@@ -212,8 +212,7 @@ def main():
         write_if_changed(candidate, updated)
         overlay = out/('overlay-'+Path(path).name+'.json')
         write_if_changed(overlay, json.dumps(dict(version=0, roots=[dict(type='file',
-            name=str(tree/'kernel'/path), **{'external-contents': str(candidate),
-                                            'use-external-name': False})])))
+            name=str(tree/'kernel'/path), **{'external-contents': str(candidate)})])))
         recipe = Path(path).parent/('.'+Path(path).with_suffix('.o').name+'.cmd')
         work = out/Path(path).with_suffix('')
         entries = compile_proposal(tree, recipe, names, work, overlay=overlay)

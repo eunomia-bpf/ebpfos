@@ -2370,3 +2370,37 @@ built and its splice verified, and its compile step has not been made to notice
 the change** — so the composition boots above use the tree's own whole-closure
 transformation, whose `code_changed` is measured (`528 → 2,640` and
 `2,656 → 6,456` bytes), not an agent's text.
+
+### The virtual-filesystem overlay never redirects the translation unit
+
+Four forms tested by hand with clang-18, the same compiler the build uses, each
+asking whether the preprocessed text contains a marker only the candidate file
+has:
+
+| overlay root | version | result |
+|---|---:|---|
+| `file` root, absolute path, `use-external-name: false` | 0 | candidate text absent |
+| `file` root, absolute path, no `use-external-name` | 0 | absent |
+| `file` root, absolute path, no `use-external-name` | 1 | present (**but the build rejects version 1**: `version mismatch, expected 0`) |
+| `directory` root | 0 and 1 | absent |
+
+And with `version: 1` the compile fails (`error: version mismatch, expected 0`),
+so the build is pinned to a schema in which `external-contents` is ignored.
+
+Consequences, both measured:
+
+- `versions.py --agent-source` splices the agent's text into
+  `candidate/source/mm/filemap.c` and writes an overlay naming it, and the
+  compiled `source.bc` and `packaged/object-0.o` stay **byte-identical** to the
+  baseline's (md5 equal, `xas_reload` still present).
+- The same mechanism carries `release_text` in `versions.py` and `alternate.py`,
+  so a release-derived version's `code_changed` cannot have come from the
+  spliced file either.
+
+The fix is a one-line schema change at the point the overlay is written (use the
+form clang honours, or pass the candidate file as the translation unit instead
+of redirecting), and it must be verified by the marker test above before any
+splice result is quoted again. The two composition boots reported earlier are
+unaffected: they use `version.py`, whose candidate is emitted from modified
+**IR** (`--unroll-count=4` plus `loop-unroll`), and their code sizes are read
+from the emitted objects (`528 → 2,640`, `2,656 → 6,456`).

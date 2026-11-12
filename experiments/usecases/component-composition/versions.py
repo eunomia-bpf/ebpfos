@@ -93,8 +93,7 @@ def build(tree, out, path, names, candidate_text, label):
     write_if_changed(source, candidate_text)
     overlay = out/label/('overlay-'+Path(path).name+'.json')
     write_if_changed(overlay, json.dumps(dict(version=0, roots=[dict(type='file',
-        name=str(tree/'kernel'/path), **{'external-contents': str(source),
-                                        'use-external-name': False})])))
+        name=str(tree/'kernel'/path), **{'external-contents': str(source)})])))
     recipe = Path(path).parent/('.'+Path(path).with_suffix('.o').name+'.cmd')
     work = out/label/path
     entries = compile_proposal(tree, recipe, names, work, overlay=overlay)
