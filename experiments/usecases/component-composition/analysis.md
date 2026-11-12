@@ -2100,3 +2100,21 @@ clone needs the base name in ELF.
 
 That is the one remaining mechanical step for the arity lowering: emit one BTF
 extern row per clone name.
+
+##### What the arity names need, exactly
+
+The object carries 12 `__SCT__WARN_trap` names (the base plus `arity1`,
+`arity2`, `arity3`, `arity4`, `arity5`, `arity10`, `arity11`, ...). libbpf
+wants each and every one of them in BTF as an extern with a prototype, and
+BTF rows are keyed by ELF name.
+
+The API that writes one is `btf__add_func(b, name, BTF_FUNC_GLOBAL,
+prototype)`, already used for source callable tables
+(`complete_table_entry_types.cpp:121`). So the remaining step is mechanical and
+localised: emit one BTF FUNC extern per clone name, with the base symbol's
+prototype, wherever the package's `.BTF` is assembled from its objects. With
+that, both arms have a fixed-argument declaration for every arity the
+verifier sees, and libbpf can resolve each.
+
+Everything else in the arm is now measured good: 33 undefined `.str` (from
+582), no `__stop_` sections, and the kernel objects carried as declarations.
