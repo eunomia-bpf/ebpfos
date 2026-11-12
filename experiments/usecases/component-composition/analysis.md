@@ -1782,3 +1782,33 @@ relocation to that data symbol. `tools/aot/replace.py` already rewrites the
 image's symbols and relocations (`replace_functions`, and it writes an
 `STT_SECTION` symbol itself at line 260), so that is the one place to add it —
 not a per-name special case.
+
+#### A substantive defect behind the relocation: the version copies kernel data
+
+The relocation refusal led to something larger. In the packaged unit's own
+bitcode (`prepared/5647/load.bc`), the `.ksyms` declarations have become
+**private definitions**:
+
+```llvm
+@stop_sched_class = internal unnamed_addr constant %struct.sched_class { ptr @__ebpfos_native_address_...task_stop, ... }
+@fair_sched_class = internal unnamed_addr constant %struct.sched_class { ptr @__ebpfos_native_address_...task_fair, ... }
+```
+
+Measured on that unit: **5 private `struct sched_class` copies and 11 private
+struct copies in all**, where the version should read the kernel's own objects
+through their `.ksyms` bindings. Three consequences, in order of importance:
+
+1. **It is the claim's "objects are secretly duplicated" failure.** A version
+   that carries its own copy of `stop_sched_class` reads a snapshot taken at
+   packaging time, not the kernel's live scheduler class. Every field a
+   scheduler path updates in the kernel would be stale in the version.
+2. It is what creates the `__stop_sched_class` section: a private definition
+   takes the declaration's section name, and LLVM names the output section
+   after the symbol.
+3. It is why libbpf refuses: a relocation into that section is a
+   section-symbol reference, which libbpf reads as a map reference.
+
+So the fix is not the relocation; it is keeping kernel data as `.ksyms`
+**references** in the packaged unit. That is the next change, and it must be
+judged by `duplicated_objects` — which the strict judge now measures properly —
+rather than by whether the loader accepts the object.
