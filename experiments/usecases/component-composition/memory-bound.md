@@ -50,3 +50,46 @@ was stopped before its preparation pool started: its 140 retained samples
 show a 1.432 GiB owned-tree peak while host available memory fell to 6.365 GiB.
 Its raw samples remain at
 `/workspaces/store/trees/edit-loop-native/raw/steps-verified-memory-bound3-20261112/memory.csv`.
+
+## The 830 MB chain: what grows, measured (2026-11-12)
+
+One `census-unit` of the 1,000-function, 830 MB pread chain grew about
+0.1 GB per second to 24 GB and was still rising; that is what took the
+container out twice. Measured on that exact unit
+(`__x64_sys_pread64`, `compiled/5647/lowered.bc`), with RSS sampled from
+`/proc/<pid>/status`:
+
+| boundary (traced in the binary) | RSS |
+|---|---:|
+| `packageModule` entry | 292 MB |
+| after `bindCpuCoordinates` | 297 MB |
+| after `typeNames` | 301 MB |
+| start of the import round, **1,088 pending imports** | 502 MB |
+| growth while processing those imports | ~0.1 GB/s |
+
+So the growth is entirely in the import round, and the round has **1,088
+entries**, not the 192 declarations the chain's root names. Two retentions
+were found and fixed (`749adde1e2`):
+
+1. `discardUnusedNativeArguments` parsed the same source unit once per
+   declaration (192 parses of one file), each in a fresh context. It now
+   parses each file once into a bounded 16-unit cache, and the scan runs once
+   instead of on every import round.
+2. `loadProvider` parsed every provider into the *candidate module's* context,
+   which retains each provider's whole type and metadata graph for the life of
+   the call — 1,088 times over. Each provider now gets its own context and
+   only a clone enters the target.
+
+After both fixes the same unit peaks at **17.7 GB and runs past 5 minutes**
+(my 900 s timeout killed it at that peak, so the true peak is at least 17.7 GB).
+That is bounded and survivable one job at a time, but it is **four times the
+4,608 MiB per unit that `tools/common.memory_jobs` assumes**, so the
+admission bound is wrong for this chain: a width of 9 would reserve 41 GB for
+work that needs up to 4× that. Until the per-unit cost is measured down, a
+chain of this width must be packaged one arm at a time in the heavy group with
+its peak recorded, as instructed, and its census width kept to 1–2.
+
+The remaining cost is the import round's own work: 1,088 provider modules
+have to be read and linked for one root. That is a property of the chain's
+width, not of a leak, and the next lever is to import a provider once for all
+the constants it answers instead of once per constant.
