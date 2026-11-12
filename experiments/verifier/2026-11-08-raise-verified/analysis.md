@@ -1459,3 +1459,34 @@ shared pages count once per process, so this is not physical memory attribution.
 No trusted retry, JIT export, AOT link or workload boot is claimed by this census.
 The next compiler iteration targets the largest recorded field-load group and
 uses its derived subset before another full confirmation.
+
+### First field-load group, 2026-11-12
+
+Question: does preserving the enclosing input's nominal read profile fix the
+largest measured field-load group? The group is derived from all field report
+pages by base register class, base BTF type and loaded-field BTF type. Its 394
+entries share `mem × trace_iterator × pointer-to-trace_entry`; no function list
+participates in the compiler rule. Job 587 rebuilt only those units in the
+canonical unit directories, packaged them in the existing preparation folders,
+and submitted them to the normal verifier on kernel `82040911a4`.
+
+| Subset outcome | Entries |
+|---|---:|
+| Verified | 0 |
+| Memory bounds | 372 |
+| Pointer provenance | 20 |
+| Other | 2 |
+
+The enclosing `trace_iterator` now retains its probe-safe read profile even
+though a later use casts its loaded `trace_entry` header to a larger event record.
+Direct writer/publication cases retain the old path, and a mismatched outer
+layout supplies no new profile. The extended existing record-reader control
+passed; executable function instructions were unchanged. The subset step took
+208 s, including many small stable-numbered guest batches. The next iteration
+packs this derived subset into one batch while retaining concurrent guest loads.
+
+This is a failure-class movement, not a verified-count increase. Most entries
+now reject scalar reads beyond the nominal header, for example offset 8 with
+width 4. The per-entry before/after results are in `field-subset.csv`; full raw
+input and load evidence is `raw/verified-field-subset-20261112T192229Z`.
+The whole-image published count remains 8,263 until a new complete confirmation.

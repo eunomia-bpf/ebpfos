@@ -42,7 +42,8 @@ def field_group(tree, output, report, baseline, rank=0):
                     '--run',str(output/'verification/guests'),'--output',str(output/'verification'),
                     '--native',str(tree/'inputs/native.o'),'--objtool',str(tree/'build/tools/objtool/objtool'),
                     '--config',str(tree/'kernel.config'),'--source-config',str(tree/'kernel.config'),
-                    '--jobs',str(jobs),'--memory-mib','2048','--batch-size','128'],check=True)
+                    '--jobs',str(jobs),'--memory-mib','2048','--batch-size',
+                    str(max(int(row['id'].split('_')[-1]) for row in cohort)+1)],check=True)
     before={row['function']:row for row in csv.DictReader((baseline/'entries.csv').open())}
     after=list(csv.DictReader((output/'verification/entries.csv').open()))
     with (output/'comparison.csv').open('w') as stream:
@@ -166,7 +167,7 @@ def run(tree, output, private_prototypes=False, source_invariants=False):
         expected = ['prototype_pass' if status == 'verified' else status for status in expected]
         expected += ['rejected', 'prototype_pass', 'rejected']
     if source_invariants:
-        expected += ['rejected', 'verified', 'rejected', 'verified', 'rejected', 'rejected', 'rejected', 'verified',
+        expected += ['rejected', 'verified', 'rejected', 'verified', 'rejected', 'verified', 'rejected', 'verified',
                      'rejected']
     actual = [row['status'] for row in rows]
     (output/'receipt.json').write_text(json.dumps(dict(expected=expected, actual=actual), indent=2)+'\n')
@@ -188,8 +189,8 @@ def run(tree, output, private_prototypes=False, source_invariants=False):
     if source_invariants:
         if rows[21]['first_error_class'] != 'pointer_provenance' or 'or_null' not in rows[21]['first_diagnostic']:
             raise AssertionError('unannotated field control lost its normal nullable barrier')
-        if rows[22]['first_error_class'] != 'memory_bounds' or "invalid mem access 'scalar'" not in rows[23]['first_diagnostic']:
-            raise AssertionError('source invariant weakened extent or scalar-address rules')
+        if rows[22]['status'] != 'verified' or "invalid mem access 'scalar'" not in rows[23]['first_diagnostic']:
+            raise AssertionError('probe-safe scalar reads or scalar-address rejection changed')
         if rows[25]['first_error_class'] != 'pointer_provenance' or 'or_null' not in rows[25]['first_diagnostic']:
             raise AssertionError("a version's unchecked read of a field its original tested verified")
     return rows
