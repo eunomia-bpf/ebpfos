@@ -239,7 +239,7 @@ ret
                             'verification time 1 usec\n') == ("R1 invalid mem access 'scalar'", None)
     # A sole note is what the log records; it is never dropped.
     assert verifier_failure(admitted + 'verification time 1 usec\nprocessed 33 insns\n') == \
-        ("func#0 relies on verifier option C; name='d_invalidate'", None)
+        ("func#0 relies on verifier option D; name='d_invalidate'", None)
     for message, category in [
             ('R1 is not a scalar', 'scalar_argument'),
             ('misaligned context access off 0+149 size 2', 'memory_alignment'),
