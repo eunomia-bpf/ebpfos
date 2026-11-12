@@ -391,8 +391,8 @@ boot: aot $(IN)/measurement.json
 .PHONY: live
 live: boot
 	$(PYTHON) -m tools.aot.tree live-config --tree $(T)
-	$(PYTHON) -m tools.eval.measure --config $(IN)/measurement-live.json --out $(T)/measure \
-	  --raw $(RAW)/measure-live-$$(date -u +%Y%m%dT%H%M%SZ)
+	$(PYTHON) -m tools.eval.measure --config $(IN)/measurement-live.json --rung $(RUNG) \
+	  --out experiments/measure --raw $(RAW)/measure-live-$$(date -u +%Y%m%dT%H%M%SZ)
 
 # The smallest prefix of A's programs whose image fails B: one link and one
 # boot per step on the current exports, then the whole image again
