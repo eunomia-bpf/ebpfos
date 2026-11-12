@@ -31,10 +31,26 @@ HERE = Path(__file__).resolve().parent
 # One application workload: the key-value server answers 20,000 requests over a
 # UNIX socket, every fourth one going through the page cache.
 APPS = {'kv': 20000}
+# fio is an application-level I/O workload: 4 KiB random reads from a file in
+# tmpfs, so the cost is the read path and not the device. Three repetitions,
+# because its own runtime varies by a few percent.
+FIO_JOB = '''[global]
+ioengine=psync
+rw=randread
+bs=4k
+size=8m
+iodepth=1
+direct=0
+time_based=0
+runtime=2
+[read]
+filename=/tmp/fio-file
+'''
 # Each application workload runs KV_REPEATS times per boot; the first warms
 # the page cache, so the median is taken over all of them and the spread is
 # reported rather than hidden.
 KV_REPEATS = 5
+FIO_REPEATS = 3
 MODES = {
     'getpid': 200000,
     'mmap': 20000,
@@ -74,6 +90,7 @@ def main():
     kv = raw/'kv-server'
     subprocess.run(['clang-18', '-static', '-O2', '-pthread', str(HERE/'kv-server.c'), '-o', str(kv)],
                    check=True)
+    (raw/'fio.job').write_text(FIO_JOB)
     (raw/'body.c').write_text('int main(void) { return 0; }\n')
     subprocess.run(['clang-18', '-static', '-O2', str(raw/'body.c'), '-o', str(body)], check=True)
     # The read mode needs a file that exists in this guest; every mode gets the
@@ -83,9 +100,17 @@ def main():
     loops += '\n' + '\n'.join('/kv-server /tmp/kv.sock %d /tmp/payload > /output/kv-%d.csv'
                                % (count, repeat)
                                for count in APPS.values() for repeat in range(KV_REPEATS))
+    # fio: three runs, each writing its own report; the driver reads the
+    # reported iops so the two images are compared on the workload's own
+    # measure rather than on wall clock.
+    loops += '\n/bin/busybox dd if=/dev/zero of=/tmp/fio-file bs=64k count=128 2> /dev/null'
+    loops += '\n' + '\n'.join('/fio /fio.job --output-format=json --output=/output/fio-%d.json'
+                               % repeat for repeat in range(FIO_REPEATS))
     launch = LAUNCH.format(loops=loops)
     subprocess.run(['bash', '-n'], input=launch, text=True, check=True)
     rows = []
+    import gzip
+    import statistics
     for image in ('native', 'aot'):
         out = raw/image
         out.mkdir(parents=True, exist_ok=True)
@@ -93,13 +118,23 @@ def main():
         # affinity, so the whole driver runs pinned and both arms share one CPU
         # set without a wrapper.
         guest(out, out, tree/'inputs'/('native.bzImage' if image == 'native' else 'aot.bzImage'),
-              {'syscall-bench': bench, 'bench-body': body, 'kv-server': kv}, launch, image,
+              {'syscall-bench': bench, 'bench-body': body, 'kv-server': kv,
+               'fio': tree/'inputs/workloads/e4/fio', 'fio.job': raw/'fio.job'}, launch, image,
               memory_mib=2048, staging_root=raw/'staging')
         measured = {}
+        fio = []
+        for repeat in range(FIO_REPEATS):
+            packed = out/image/('fio-%d.json.gz' % repeat)
+            if not packed.is_file():
+                raise SystemExit('missing %s: fio did not finish' % packed)
+            report = json.loads(gzip.decompress(packed.read_bytes()))
+            fio.append(report['jobs'][0]['read']['iops'])
+        measured['fio'] = statistics.median(fio)
+        print('%s fio %d runs: median %.0f iops, range %.0f-%.0f'
+              % (image, len(fio), measured['fio'], min(fio), max(fio)), flush=True)
         for mode in list(MODES) + list(APPS):
             # guest(out, out, ...) writes the run under out/<label>/, and the
             # label is the image name, so its /output sits at out/<image>/.
-            import gzip, statistics
             if mode in APPS:
                 samples = []
                 for repeat in range(KV_REPEATS):
@@ -118,10 +153,10 @@ def main():
             _, count, elapsed = gzip.decompress(packed.read_bytes()).decode().strip().split(',')
             measured[mode] = int(elapsed)/int(count)
         rows.append(dict(image=image, **{mode: round(measured[mode], 1)
-                                          for mode in list(MODES) + list(APPS)}))
+                                          for mode in list(MODES) + list(APPS) + ['fio']}))
         print(json.dumps(rows[-1]), flush=True)
     table = []
-    for mode in list(MODES) + list(APPS):
+    for mode in list(MODES) + list(APPS) + ['fio']:
         native = next(row[mode] for row in rows if row['image'] == 'native')
         aot = next(row[mode] for row in rows if row['image'] == 'aot')
         table.append(dict(mode=mode, native_ns=native, aot_ns=aot,
