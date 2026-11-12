@@ -183,3 +183,24 @@ declares 444 external constants, and each one links the same 1,558-global x86
 module. The fix is to link that module **once** with every wanted name, so its
 type graph is merged once instead of 444 times; that is a restructure of the
 import loop's constant branch, and it is the next change.
+
+## The fix, and the arm that finally packaged
+
+| import strategy | peak | outcome |
+|---|---:|---|
+| per constant, re-parsing the source module | 41.5 GB | `bad_alloc` |
+| per constant, reusing the parsed module | 6.1 GB | `SIGSEGV` |
+| a BPF-layout data module for the copied initializers | 22.7 GB | `bad_alloc` |
+| **one link per file, every wanted constant named on it** | **594 MB** | **exit 0, 44 MB object** |
+
+`ebff7a55c7`. The candidate declares 444 external constants and each one
+linked the same 1,558-global source module, so its type graph entered the
+candidate's context 444 times; naming them all on one link merges it once.
+
+With the fixed `census-unit` installed in the tree and the observer module
+rebuilt for the pinned kernel, the generic arm packaged for the first time:
+`inputs/usecases/specialization/generic/package/` written at 16:24, 4.6 MB of
+entries, 72 defined symbols in the object, and the earlier
+`.str.4.28224` undefined reference is gone (it was the base copy the
+canonicalisation could not find). Other suffixed string externals remain and
+are the next thing to check before a boot.
