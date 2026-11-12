@@ -99,11 +99,13 @@ int main(int argc,char **argv) {
       // Pahole can describe the logical flexible record in DATASEC while
       // ELF carries its initialized tail. Rebase the allocation extent,
       // preserving the nominal record and every retained type ID.
-      if(btf_var(var)->linkage==BTF_VAR_GLOBAL_ALLOCATED)
-        if(auto actual=locals.externalAllocation(old.name(c.type));
-            actual && actual->section==section && actual->bytes<=UINT32_MAX &&
-            native_set::flexibleStorageElement(old,var->type,actual->bytes))
-          c.size=actual->bytes;
+      // LTO can localize a C global without changing the BTF VAR linkage.
+      // The retained binding already uses exact named ELF storage, so its
+      // flexible extent follows that same identity for both ELF bindings.
+      if(auto actual=locals.namedAllocation(old.name(c.type));
+          actual && actual->section==section && actual->bytes<=UINT32_MAX &&
+          native_set::flexibleStorageElement(old,var->type,actual->bytes))
+        c.size=actual->bytes;
       if(!locals.location(old.name(c.type),section,c.size,offset) ||
           offset>=extent || c.size>extent-offset) {
         if(retainedStorage)continue;

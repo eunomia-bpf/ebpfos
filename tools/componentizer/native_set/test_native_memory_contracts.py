@@ -216,13 +216,17 @@ int main(void) { return 0; }
     flexible_native=tmp_path/'flexible-native';flexible_vocab=tmp_path/'flexible.btf'
     run(['clang-18','-O2','-g','-no-pie',flexible_source,'-o',flexible_native]).stdout
     run([reader,'vocabulary',flexible_native,'flexible-logical',flexible_vocab]).stdout
-    flexible_completed=tmp_path/'flexible-completed.btf';flexible_image=tmp_path/'flexible-image'
-    run([encoder,flexible_native,flexible_vocab,flexible_completed,'--retained-storage']).stdout
-    run(['llvm-objcopy-18','--add-section=.BTF='+str(flexible_completed),flexible_native,flexible_image]).stdout
-    run([reader,'graphs',flexible_vocab,flexible_image]).stdout
-    flexible_rows=json.loads(run([reader,'read',flexible_image]).stdout)
-    assert len(flexible_rows)==1 and flexible_rows[0]['allocated'],flexible_rows
-    assert flexible_rows[0]['bytes']==8 and flexible_rows[0]['allocation_bytes']==16,flexible_rows
+    localized=tmp_path/'flexible-localized'
+    run(['llvm-objcopy-18','--localize-symbol=flexible',flexible_native,localized]).stdout
+    for binding,executable in [('global',flexible_native),('local',localized)]:
+        flexible_completed=tmp_path/('flexible-'+binding+'.btf')
+        flexible_image=tmp_path/('flexible-'+binding+'-image')
+        run([encoder,executable,flexible_vocab,flexible_completed,'--retained-storage']).stdout
+        run(['llvm-objcopy-18','--add-section=.BTF='+str(flexible_completed),executable,flexible_image]).stdout
+        run([reader,'graphs',flexible_vocab,flexible_image]).stdout
+        flexible_rows=json.loads(run([reader,'read',flexible_image]).stdout)
+        assert len(flexible_rows)==1 and flexible_rows[0]['allocated'],flexible_rows
+        assert flexible_rows[0]['bytes']==8 and flexible_rows[0]['allocation_bytes']==16,flexible_rows
     run([reader, 'vocabulary', native, 'fragments-contract', tmp_path / 'contract.btf']).stdout
     run(['llvm-objcopy-18', '--update-section=.BTF=' + str(tmp_path / 'contract.btf'), image, tmp_path / 'contract-image']).stdout
     run([encoder, tmp_path / 'contract-image', tmp_path / 'contract.btf', tmp_path / 'contract-completed.btf', '--retained-storage']).stdout
