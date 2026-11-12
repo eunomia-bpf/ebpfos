@@ -256,6 +256,11 @@ def pointer_origin(text, regno, instruction):
         if move:
             regs[int(move[1])] = dict(regs.get(int(move[2]), unknown()))
             continue
+        immediate = re.fullmatch(r'[rw](\d+) = (-?(?:0x[0-9a-f]+|\d+))(?: ll)?', operation)
+        if immediate:
+            regs[int(immediate[1])] = fact('immediate', index, operation,
+                                          value=int(immediate[2], 0), opcode=code)
+            continue
         load = re.match(r'[rw](\d+) = \*\(u(\d+) \*\)\(r(\d+) ([+-])\s*(\d+)\)', operation)
         if load:
             dest, width, base, sign, off = load.groups(); address = regs.get(int(base), {})
@@ -306,33 +311,52 @@ def exported_code_bytes(baseline):
     return dict(code), missing
 
 
+def origin_batch(path):
+    """Read one independent census batch; return small records, not raw logs."""
+    import json
+    rows = json.loads(path.read_text())
+    classified = []
+    for row in rows:
+        match = re.match(r'R(\d+)\b', row['first_diagnostic'])
+        if (row['status'] != 'rejected' or not match or
+                row['first_error_class'] != 'pointer_provenance'):
+            continue
+        origin = pointer_origin(row['diagnostic'], int(match[1]), row['instruction'])
+        classified.append(dict(**{key: row[key] for key in
+            ('object', 'program', 'function', 'bodies', 'native_sequence', 'instruction', 'first_diagnostic')},
+            failed_register=int(match[1]), **origin))
+    return classified, [{key: value for key, value in row.items() if key != 'diagnostic'}
+                        for row in rows]
+
+
 def census_origins(census, output, export_manifest):
     """Classify retained refusals; neither load programs nor change tier decisions."""
     import csv
     import json
     from collections import Counter
+    from concurrent.futures import ProcessPoolExecutor
+    import os
     from pathlib import Path
     from tools.aot.census_export import target_function_rows
     from tools.aot.elf import ELF
-    rows = json.loads((census/'diagnostics.json').read_text())
+    batches = sorted(census.glob('batch-*/objects/verifications.json'))
+    # Normal censuses already retain independent batch records. Parse and
+    # trace them on workers, avoiding a single-core pass over the joined log.
+    with ProcessPoolExecutor(max_workers=os.cpu_count() or 8) as pool:
+        results = list(pool.map(origin_batch, batches or [census/'diagnostics.json']))
+    classified = [row for origins, _ in results for row in origins]
+    rows = [row for _, entries in results for row in entries]
     baseline = json.loads(export_manifest.read_text())
     targets = target_function_rows(rows, baseline)
     names = {row['function'] for row in targets}
-    classified = []
-    for row in rows:
-        match = re.search(r'R(\d+).*or_null', row['first_diagnostic'])
-        if row['status'] != 'rejected' or not match:
-            continue
-        origin = pointer_origin(row['diagnostic'], int(match[1]), row['instruction'])
-        classified.append(dict(**{key: row[key] for key in
-            ('object', 'program', 'function', 'bodies', 'native_sequence', 'instruction', 'first_diagnostic')},
-            target=row['function'] in names, failed_register=int(match[1]), **origin))
+    for row in classified:
+        row['target'] = row['function'] in names
     output.mkdir(parents=True, exist_ok=True)
     (output/'origins.json').write_text(json.dumps(classified, indent=2)+'\n')
     fields = sorted({key for row in classified for key in row})
+    from tools.aot.link import write_tiers
     for name, values in [('origins.csv', classified), ('target-origins.csv', [row for row in classified if row['target']])]:
-        with (output/name).open('w', newline='') as stream:
-            writer = csv.DictWriter(stream, fields, lineterminator='\n');writer.writeheader();writer.writerows(values)
+        write_tiers(output/name, values, fieldnames=fields)
     code, missing = exported_code_bytes(baseline)
     receipt = dict(census=str(census), export_manifest=str(export_manifest),
         verified_targets=len({row['function'] for row in targets if row['census_status'] == 'verified'}),

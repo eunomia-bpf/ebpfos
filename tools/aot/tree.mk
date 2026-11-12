@@ -325,7 +325,8 @@ verified-loop-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) \
 	  tools/eval/test_measure.py::Measurement::test_original_definitions_exclude_aliases_and_generated_helpers \
 	  tools/aot/test_census.py::test_aot_plan_keeps_the_production_target_binding \
-	  tools/aot/test_census.py::test_boot_body_and_native_call_survive_packaging
+	  tools/aot/test_census.py::test_boot_body_and_native_call_survive_packaging \
+	  tools/aot/test_export.py::test_export_cli_forwards_inputs_to_shared_guest_transport
 
 verified-refusals:
 	$(PYTHON) -m tools.eval.refusals --tree $(T) --out $(RAW)/trusted-classes-$$(date -u +%Y%m%dT%H%M%SZ).csv

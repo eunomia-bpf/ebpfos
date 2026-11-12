@@ -415,6 +415,12 @@ def test_export_cli_forwards_inputs_to_shared_guest_transport(tmp_path, monkeypa
     spill = head + "0: (7b) *(u64 *)(r10 -8) = r1\n1: (79) r7 = *(u64 *)(r10 -8)\n2: (79) r0 = *(u64 *)(r7 +0)\n"
     assert pointer_origin(spill, 7, 2)['origin'] == 'entry_argument'
     assert pointer_origin('truncated', 7, 2)['origin'] == 'unknown'
+    null = head + '0: (b7) r7 = 0\n1: (79) r0 = *(u64 *)(r7 +8)\n'
+    observed = pointer_origin(null, 7, 1)
+    assert (observed['origin'], observed['value'], observed['opcode']) == ('immediate', 0, 0xb7)
+    # Immediate bits alone are an observed producer, never a pointer proof.
+    address = head + '0: (18) r7 = 0xffffffff81234000\n1: (79) r0 = *(u64 *)(r7 +8)\n'
+    assert pointer_origin(address, 7, 1)['origin'] == 'immediate'
 
     # Prototype diagnostics keep conditional own-body results out of acceptance.
     from tools.aot.census_export import prototype_body_status, summarize_private_prototypes
