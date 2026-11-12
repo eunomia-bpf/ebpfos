@@ -221,7 +221,11 @@ def live_config(tree):
 
 
 def config(tree, kernel, rung):
-    """The rung's configuration as this tree's kernel.config."""
+    """The rung's configuration as this tree's kernel.config.
+
+    A switch changes kernel.config's bytes, and every lowering stage edge
+    depends on that file, so the tree lowers its units under the new one.
+    """
     from tools.aot.outputs import write_if_changed
     from tools.aot.rung import configure, level_fragments
     made = configure(kernel, tree/'raw'/('config-'+rung), level_fragments(rung))

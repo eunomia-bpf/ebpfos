@@ -69,7 +69,8 @@ $(T)/features.stamp: $(IN)/native.bzImage $(IN)/native.vmlinux
 	touch $@
 
 # units.mk decides which units to lower; compilation.json changes only when a
-# unit's result does.
+# unit's result does. Each stage recipe depends on the tree's kernel.config,
+# so a configuration switch reruns exactly the stages the rung changes.
 units: native tools $(T)/units/compilation.json
 # Its time changes only when a per-CPU variable moves.
 $(IN)/percpu-layout.tsv: $(IN)/native.vmlinux tools/aot/tree.py
