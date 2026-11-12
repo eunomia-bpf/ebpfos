@@ -70,7 +70,7 @@ static NOINLINE long private_word(volatile long *raw)
 #if CASE >= 25
 /* Case 26 is the original that tests the field; case 25 is a changed
  * version that reads it without the test. */
-NOINLINE long fs_users(struct task_struct *task)
+NOINLINE long fs_users(struct task_struct *task __attribute__((btf_decl_tag("arg:untrusted"))))
 {
 	struct fs_struct *fs = __builtin_preserve_access_index(task->fs);
 #if CASE == 26
@@ -100,7 +100,12 @@ SEC("syscall") int context_control(void *context)
 #endif
 #endif
 #elif CASE >= 17
-	volatile long copied = private_word(((unsigned long (*)(void))5)() & 1 ? &value : 0);
+	/* Keep the address choice as pointer spills. LLVM can turn a plain
+	 * pointer/NULL select into integer AND, which tests a different ABI. */
+	volatile long *volatile selected = 0;
+	if (((unsigned long (*)(void))5)() & 1)
+		selected = &value;
+	volatile long copied = private_word(selected);
 #if CASE == 19
 	return copied + *(volatile long *)((unsigned long (*)(void))5)();
 #else
