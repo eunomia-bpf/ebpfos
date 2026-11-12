@@ -64,6 +64,7 @@ int main(int argc,char **argv) {
   }
   if(argc==5 && StringRef(argv[1])=="vocabulary") {
     btf *image=btf__new_empty();std::string mode=argv[3];unsigned legacy=0,storageRecord=0;
+    std::string legacyName="legacy_words";unsigned legacyBytes=16;
     btf__add_int(image,"int",4,mode=="wrong-logical"?0:BTF_INT_SIGNED);
     if(StringRef(mode).starts_with("source-definitions")) {
       btf__add_int(image,"_Bool",1,BTF_INT_BOOL);
@@ -81,6 +82,14 @@ int main(int argc,char **argv) {
       btf__add_field(image,"has_btf_offset",1,0,0);btf__add_field(image,"btf_offset",1,32,0);
     }
     if(mode!="no-byte")btf__add_int(image,"unsigned char",1,BTF_INT_CHAR);
+    if(mode=="flexible-logical") {
+      unsigned word=btf__add_int(image,"unsigned long",8,0);
+      unsigned tail=btf__add_array(image,1,2,0);
+      unsigned record=btf__add_struct(image,"flexible_record",8);
+      btf__add_field(image,"head",word,0,0);btf__add_field(image,"tail",tail,64,0);
+      legacyName="flexible";legacyBytes=8;
+      legacy=btf__add_var(image,legacyName.c_str(),BTF_VAR_GLOBAL_ALLOCATED,record);
+    }
     btf__add_volatile(image,1);
     if(mode=="values") {
       btf__add_int(image,"unsigned long",8,0);btf__add_ptr(image,0);
@@ -114,7 +123,7 @@ int main(int argc,char **argv) {
       for(unsigned i=0;i<h.sh_size/h.sh_entsize;++i) {
         GElf_Sym symbol;if(!gelf_getsym(data,i,&symbol))return 3;
         const char *name=elf_strptr(elf,h.sh_link,symbol.st_name);
-        if(!strcmp(name,"legacy_words"))legacyAddress=symbol.st_value;
+        if(name==legacyName)legacyAddress=symbol.st_value;
         if(!strcmp(name,"whole")) {storageAddress=symbol.st_value;storageSection=symbol.st_shndx;}
       }
     }
@@ -131,7 +140,7 @@ int main(int argc,char **argv) {
         if(freshVar && elf_ndxscn(section)==storageSection)
           if(btf__add_datasec_var_info(image,freshVar,storageAddress-h.sh_addr+(mode=="fragments-fresh-offset"),mode=="fragments-fresh-extent"?31:32)<0)return 3;
         if(legacy && legacyAddress>=h.sh_addr && legacyAddress-h.sh_addr<h.sh_size)
-          if(btf__add_datasec_var_info(image,legacy,legacyAddress-h.sh_addr,16)<0)return 3;
+          if(btf__add_datasec_var_info(image,legacy,legacyAddress-h.sh_addr,legacyBytes)<0)return 3;
       }
     }
     unsigned size;auto *data=btf__raw_data(image,&size);FILE *out=fopen(argv[4],"wb");
@@ -164,11 +173,12 @@ int main(int argc,char **argv) {
   }
   if(argc!=3 || StringRef(argv[1])!="read")return 2;
   BTF image(argv[2]);if(!image.data)return 3;json::Array rows;
-  std::set<unsigned> allocated,encoded;
+  std::set<unsigned> allocated,encoded;std::map<unsigned,unsigned> allocationBytes;
   for(unsigned id=1;id<btf__type_cnt(image.data);++id) {
     auto *type=image.type(id);
-    if(btf_is_datasec(type))for(unsigned k=0;k<btf_vlen(type);++k)
-      allocated.insert(btf_var_secinfos(type)[k].type);
+    if(btf_is_datasec(type))for(unsigned k=0;k<btf_vlen(type);++k) {
+      auto cell=btf_var_secinfos(type)[k];allocated.insert(cell.type);allocationBytes[cell.type]=cell.size;
+    }
     if(btf_is_decl_tag(type) && image.name(id)=="ebpfos.storage.encoded_value")encoded.insert(type->type);
   }
   for(unsigned id=1;id<btf__type_cnt(image.data);++id) {
@@ -177,6 +187,7 @@ int main(int argc,char **argv) {
     auto *type=image.type(value);unsigned contracts=encoded.count(id);
     rows.push_back(json::Object{{"symbol",image.name(id)},{"var",id},{"value",value},
         {"bytes",int64_t(btf__resolve_size(image.data,value))},{"encoded_contracts",contracts},{"allocated",allocated.count(id)!=0},
+        {"allocation_bytes",allocationBytes[id]},
         {"unsigned_cell",btf_is_int(type)&&!(btf_int_encoding(type)&~BTF_INT_CHAR)}});
   }
   outs()<<json::Value(std::move(rows))<<'\n';return 0;

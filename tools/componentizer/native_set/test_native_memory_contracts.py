@@ -207,6 +207,22 @@ int main(void) { return 0; }
     retained={row['symbol'] for row in json.loads(run([reader, 'read', neighbors]).stdout) if row['allocated']}
     expected={name for name,row in variables.items() if row['allocated']} - {'legacy_words'}
     assert expected and retained == expected, (retained,expected)
+    # A flexible initializer extends ELF storage while pahole's DATASEC can
+    # still carry sizeof(record). Repair only that allocation, not the type.
+    flexible_source=tmp_path/'flexible.c'
+    flexible_source.write_text('struct flexible_record { unsigned long head; unsigned char tail[]; };\n'
+                              'struct flexible_record flexible={7,{1,2,3,4,5,6,7,8}};\n'
+                              'int main(void) {return flexible.tail[7];}\n')
+    flexible_native=tmp_path/'flexible-native';flexible_vocab=tmp_path/'flexible.btf'
+    run(['clang-18','-O2','-g','-no-pie',flexible_source,'-o',flexible_native]).stdout
+    run([reader,'vocabulary',flexible_native,'flexible-logical',flexible_vocab]).stdout
+    flexible_completed=tmp_path/'flexible-completed.btf';flexible_image=tmp_path/'flexible-image'
+    run([encoder,flexible_native,flexible_vocab,flexible_completed,'--retained-storage']).stdout
+    run(['llvm-objcopy-18','--add-section=.BTF='+str(flexible_completed),flexible_native,flexible_image]).stdout
+    run([reader,'graphs',flexible_vocab,flexible_image]).stdout
+    flexible_rows=json.loads(run([reader,'read',flexible_image]).stdout)
+    assert len(flexible_rows)==1 and flexible_rows[0]['allocated'],flexible_rows
+    assert flexible_rows[0]['bytes']==8 and flexible_rows[0]['allocation_bytes']==16,flexible_rows
     run([reader, 'vocabulary', native, 'fragments-contract', tmp_path / 'contract.btf']).stdout
     run(['llvm-objcopy-18', '--update-section=.BTF=' + str(tmp_path / 'contract.btf'), image, tmp_path / 'contract-image']).stdout
     run([encoder, tmp_path / 'contract-image', tmp_path / 'contract.btf', tmp_path / 'contract-completed.btf', '--retained-storage']).stdout

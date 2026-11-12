@@ -96,6 +96,14 @@ int main(int argc,char **argv) {
         fprintf(stderr,"retired absent allocation %s in section %s\n",
             old.name(c.type).c_str(),section.c_str());continue;
       }
+      // Pahole can describe the logical flexible record in DATASEC while
+      // ELF carries its initialized tail. Rebase the allocation extent,
+      // preserving the nominal record and every retained type ID.
+      if(btf_var(var)->linkage==BTF_VAR_GLOBAL_ALLOCATED)
+        if(auto actual=locals.externalAllocation(old.name(c.type));
+            actual && actual->section==section && actual->bytes<=UINT32_MAX &&
+            native_set::flexibleStorageElement(old,var->type,actual->bytes))
+          c.size=actual->bytes;
       if(!locals.location(old.name(c.type),section,c.size,offset) ||
           offset>=extent || c.size>extent-offset) {
         if(retainedStorage)continue;
