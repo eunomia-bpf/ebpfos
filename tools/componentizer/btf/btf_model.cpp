@@ -248,7 +248,20 @@ std::set<std::string> BtfModel::interfaceTypes(uint32_t id, std::set<uint32_t> v
   }
   return {};
 }
-BtfModel::BtfModel(const std::string &path, unsigned pointerBytes) : pointerBytes(pointerBytes) {
+std::string BtfModel::summaryShape(uint32_t id) {
+  if(!id)return "void";
+  auto *t=type(id);auto n=nominal(id,false);
+  if(!n.empty())return n;
+  if(btf_is_ptr(t))return "ptr("+summaryShape(t->type)+")";
+  if(btf_is_mod(t) || btf_is_typedef(t) || btf_is_type_tag(t))
+    return lower(kindName(btf_kind(t)))+"("+summaryShape(t->type)+")";
+  if(btf_is_array(t))return "array["+std::to_string(btf_array(t)->nelems)+"]("+summaryShape(btf_array(t)->type)+")";
+  // Anonymous composite/function graphs are deliberately represented by their
+  // real BTF identity rather than recursively expanding the whole kernel.
+  if(btf_is_composite(t) || btf_is_func_proto(t))return lower(kindName(btf_kind(t)))+"#"+std::to_string(id);
+  return shape(id);
+}
+BtfModel::BtfModel(const std::string &path, unsigned pointerBytes, bool fieldSummary) : pointerBytes(pointerBytes) {
   data = btf__parse(path.c_str(),nullptr);
   if (libbpf_get_error(data)) fail("cannot parse BTF: " + path);
   for (uint32_t id=1;id<btf__type_cnt(data);id++) {
@@ -261,19 +274,27 @@ BtfModel::BtfModel(const std::string &path, unsigned pointerBytes) : pointerByte
     t=type(root); json::Array fields, callable;
     for (unsigned i=0;i<btf_vlen(t);i++) {
       auto &m=btf_members(t)[i]; auto *text=btf__name_by_offset(data,m.name_off);
-      fields.push_back(json::Array{text && *text ? text : "(anon)",shape(m.type),
+      fields.push_back(json::Array{text && *text ? text : "(anon)",fieldSummary?summaryShape(m.type):shape(m.type),
         btf_member_bit_offset(t,i),btf_member_bitfield_size(t,i)});
-      callable.push_back(shape(m.type,true));
+      callable.push_back(fieldSummary?summaryShape(m.type):shape(m.type,true));
     }
     auto version=canonical(json::Object{{"name",n},{"size",t->size},{"fields",json::Array(fields)}});
     Layout layout{id,root,t->size,n,version,{},json::Object{
       {"btf_id",id},{"version",version},{"size",t->size},{"fields",std::move(fields)},
       {"canonical_field_types",std::move(callable)}}};
     if (root!=id) layout.json["layout_btf_id"]=root;
-    namedFields(root,0,{},layout.fields); layouts[n].push_back(std::move(layout));
+    if(!fieldSummary)namedFields(root,0,{},layout.fields);
+    layouts[n].push_back(std::move(layout));
   }
   for (uint32_t id=1;id<btf__type_cnt(data);id++) {
     auto *t=type(id); if (!btf_is_func(t)) continue;
+    if(fieldSummary) {
+      auto *prototype=type(t->type);json::Array arguments;
+      for(unsigned k=0;k<btf_vlen(prototype);++k)arguments.push_back(summaryShape(btf_params(prototype)[k].type));
+      auto description=canonical(json::Array{"fn",summaryShape(prototype->type),std::move(arguments)});
+      functions[name(id)].push_back(json::Object{{"btf_id",id},{"prototype",description},{"canonical_prototype",description}});
+      continue;
+    }
     json::Object versions;
     for (auto &n:interfaceTypes(t->type)) {
       std::set<std::string> layoutsForName;

@@ -36,7 +36,7 @@ class BtfModel {
 public:
   std::map<std::string, std::vector<Layout>> layouts;
   std::map<std::string, std::vector<llvm::json::Object>> functions;
-  BtfModel(const std::string &path, unsigned pointerBytes = 0);
+  BtfModel(const std::string &path, unsigned pointerBytes = 0, bool fieldSummary = false);
   ~BtfModel();
   BtfModel(const BtfModel &) = delete;
   uint32_t typeCount() const { return btf__type_cnt(data); }
@@ -47,6 +47,7 @@ public:
   uint32_t resolve(uint32_t id) const;
   int64_t size(uint32_t id) const;
   std::string shape(uint32_t id, bool callable = false);
+  std::string summaryShape(uint32_t id);
   std::set<std::string> interfaceTypes(uint32_t id, std::set<uint32_t> visiting = {});
   const Layout &oneLayout(const std::string &name) const;
   llvm::json::Object versionsJson() const;

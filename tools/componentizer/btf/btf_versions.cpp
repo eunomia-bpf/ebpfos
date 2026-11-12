@@ -6,9 +6,10 @@ using namespace llvm;
 static cl::opt<std::string> btfPath("btf");
 static cl::opt<std::string> elfPath("elf");
 static cl::opt<std::string> output("out",cl::Required);
+static cl::opt<bool> fieldSummary("field-summary",cl::desc("Report shallow BTF field identities without expanding every reachable layout"));
 int main(int argc,char **argv) {
   cl::ParseCommandLineOptions(argc,argv);
-  e2::BtfModel model(btfPath,elfPath.empty()?0:e2::elfPointerSize(elfPath));
+  e2::BtfModel model(btfPath,elfPath.empty()?0:e2::elfPointerSize(elfPath),fieldSummary);
   e2::Json report(json::Object{{"type_versions",model.versionsJson()},
                              {"functions",model.functionsJson()}});
   if(output=="-") outs()<<e2::canonical(report)<<'\n';

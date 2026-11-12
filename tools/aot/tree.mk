@@ -411,10 +411,13 @@ verified-prototype-controls: native $(IN)/exporter/image_export
 
 # Classify the immutable census before selecting a source-invariant rule.
 .PHONY: verified-origins
+verified-field-controls:
+	PYTHONPATH=$(CURDIR) $(PYTHON) tools/componentizer/btf/test_btf_cpp.py
+
 verified-field-origins:
 	@out=$(RAW)/verified-fields-$$(date -u +%Y%m%dT%H%M%SZ); mkdir -p $$out; \
 	model=$$($(PYTHON) -m tools.toolchain btf-versions) && \
-	$$model --btf $(IN)/native.btf --elf $(IN)/native.vmlinux --out $$out/btf.json && \
+	$$model --field-summary --btf $(IN)/native.btf --elf $(IN)/native.vmlinux --out $$out/btf.json && \
 	$(PYTHON) -m tools.eval.whole_image.verifier_diagnostics --census $(CENSUS) \
 	  --export-manifest $(IN)/export/manifest.json --btf-report $$out/btf.json --output $$out
 

@@ -45,6 +45,12 @@ int access(struct sample *p) { return p->value; }
             outputs.append(json.loads(out.read_text()))
             # Consumers need a JSON-only stdout stream, with diagnostics separate.
             assert read_btf(obj, elf=obj, tool=tools/'btf-versions') == outputs[-1]
+            summary = json.loads(subprocess.check_output([tools/'btf-versions', '--field-summary',
+                '--btf', obj, '--elf', obj, '--out', '-'], text=True))
+            sample = summary['type_versions']['sample'][0]
+            assert next(field for field in sample['fields'] if field[0]=='next')[1] == 'ptr(struct sample)'
+            assert next(field for field in sample['fields'] if field[0]=='(anon)')[1].startswith('union#')
+            assert json.loads(summary['functions']['access'][0]['canonical_prototype'])[2] == ['ptr(struct sample)']
         old, new = (item['type_versions'] for item in outputs)
         assert old['sample'][0]['version'] != new['sample'][0]['version']
         assert old['wrapped'] == new['wrapped']
