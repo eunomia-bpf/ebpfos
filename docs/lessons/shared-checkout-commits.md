@@ -715,3 +715,17 @@ and one fresh retry of actual failed modules, preserving the existing ignored
 compiler fixtures. The objtool retry also records a temporary undeclared
 variable while its owner moves the code into the proper function. Both failed
 attempts and passing retries remain under `results/aotinit-a3c/`.
+
+## A running shell can read a changed script tail
+
+On 2026-11-12, isolation job 609 completed all five targets, including a
+successful full verifier census and measurement, then returned shell status 2
+with an unterminated quote. Another committed edit had lengthened the shared
+`tree_steps.sh` while its interpreter was executing the long loop. A later
+`sh -n` on the current file passed; that does not describe the bytes the running
+interpreter resumed reading. Keep the loop in a function and parse its call and
+`exit $?` together before long work, so completion cannot read a changed tail.
+This uses the single checkout without a script copy. The existing rung control
+feeds the real script followed by an incomplete tail and exercises both a
+successful step and a step returning 7. Completed target receipts remain valid
+when reporting a separate trailing orchestration error.
