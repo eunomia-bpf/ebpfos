@@ -180,7 +180,7 @@ $(IN)/export/manifest.json: $(IN)/prepared/pools.json $(IN)/exporter/image_expor
 	  --kernel-image $(IN)/native.bzImage --run $(RAW)/verification-kvm --output $(IN)/export \
 	  --native $(IN)/native.o --objtool $(T)/build/tools/objtool/objtool \
 	  --config $(T)/kernel.config --source-config $(T)/kernel.config \
-	  --verifier-inputs $(VERIFIER) --jit-inputs $(JIT)
+	  --verifier-inputs $(VERIFIER) --jit-inputs $(JIT) $(if $(EXPORT_JOBS),--jobs $(EXPORT_JOBS),)
 	touch $@
 
 # Component discovery reads the same Native/source modules and retained

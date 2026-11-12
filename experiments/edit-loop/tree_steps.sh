@@ -16,7 +16,9 @@ trap 'kill $sampler 2>/dev/null' EXIT
 for target in "$@"; do
   start=$(date +%s)
   echo "target=$target start=$start" >> "$out/$target.log"
-  make -f tools/aot/tree.mk T="$tree" "$target" >> "$out/$target.log" 2>&1
+  # EXPORT_JOBS narrows the export width on a busy host; empty keeps the
+  # exporter's own memory-derived choice.
+  make -f tools/aot/tree.mk T="$tree" ${EXPORT_JOBS:+EXPORT_JOBS=$EXPORT_JOBS} "$target" >> "$out/$target.log" 2>&1
   rc=$?
   echo "$target rc=$rc seconds=$(( $(date +%s) - start )) start=$start" | tee -a "$out/times.txt"
   [ $rc -eq 0 ] || exit $rc
