@@ -1968,3 +1968,25 @@ after the link. `@shmem_aops` and `@stop_sched_class` are now
 come out as external declarations with no initializer, and no internal constant
 is left. It runs `census-unit` itself, so it fails if the link starts binding
 snapshots again.
+
+##### The varargs defect, precisely
+
+The specialized unit's own IR calls one varargs function at two arities:
+
+```llvm
+tail call void (ptr, ...) @__SCT__WARN_trap(ptr noundef %5)
+      call void (ptr, ...) @__SCT__WARN_trap(ptr noundef %343, ptr noundef %57, i32 %344, i32 %346)
+```
+
+The verifier accepts a callee only with fixed arguments, so this is refused
+before any body is examined. Two shapes are needed and only two: a
+one-argument and a four-argument form of the same static-call target. The
+fix is a per-arity clone of the declaration at the unit boundary — a generic
+lowering, not a per-function fix — and `batch_units.cpp` already keeps the
+source prototype (`ebpfos.source.value-abi`) that names the fixed formal
+types, so the information is present; it is not yet used to rewrite the
+declaration.
+
+The same unit also has `unreachable insn 77820`, a dangling instruction after
+the specialization's branch removal. Both are real and both are in that arm's
+own body; the generic arm has neither.
