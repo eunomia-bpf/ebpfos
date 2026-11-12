@@ -1417,6 +1417,7 @@ def qualify_stage_make(work):
         (unit/'memory.json').write_text(json.dumps(dict(peak_rss_kib=value*1024, stages={'probe':value*1024})))
         weights[number] = value+64
     lock = threading.Lock(); used = running = peak_used = peak_running = 0
+    light_wave = threading.Barrier(4)
     def measured(number):
         nonlocal used, running, peak_used, peak_running
         with unit_memory_slot(weighted/str(number), 'probe'):
@@ -1425,13 +1426,16 @@ def qualify_stage_make(work):
                 peak_used = max(peak_used,used);peak_running = max(peak_running,running)
                 assert used <= 512
             try:
+                if number >= 6:
+                    light_wave.wait(timeout=5)
                 profiled_run([sys.executable,'-c', 'import time; x=bytearray(32*1024*1024); time.sleep(.15)'], check=True)
             finally:
                 with lock:
                     used -= weights[number];running -= 1
     with ThreadPoolExecutor(max_workers=4) as workers:
-        list(workers.map(measured, range(10)))
-    assert peak_used == 512 and peak_running == 4 and used == running == 0
+        list(workers.map(measured, range(6)))
+        list(workers.map(measured, range(6,10)))
+    assert peak_used == 512 and peak_running == 4 and used == running == 0, (peak_used,peak_running,used,running)
     assert json.loads((weighted/'0/memory.json').read_text())['stages']['probe'] >= 32*1024
     with unit_memory_slot(weighted/'new', 'short'):
         claims = json.loads((weighted/'memory-active.json').read_text())
