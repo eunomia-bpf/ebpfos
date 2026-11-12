@@ -51,7 +51,8 @@ def memory_workers(requested, *, root=None, available_mib=None, job_budget_mib=N
         declared = resource.getrlimit(resource.RLIMIT_AS)[0] if job_budget_mib is None else job_budget_mib*1024*1024
         if declared != resource.RLIM_INFINITY:
             budget = min(budget, max(1, declared//(1024*1024)-2048))
-        workers = min(requested or os.cpu_count() or 1, max(1, budget//((median+1023)//1024+64)))
+        cpus = os.cpu_count() or 1
+        workers = min(requested or cpus, cpus, max(1, budget//((median+1023)//1024+64)))
         _memory_json(root/'memory-plan.json', dict(budget_mib=budget, median_peak_rss_kib=median,
                      recorded_units=len(peaks), workers=workers))
         return workers

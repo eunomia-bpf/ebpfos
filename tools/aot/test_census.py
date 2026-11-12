@@ -1388,6 +1388,8 @@ def qualify_stage_make(work):
     assert memory_workers(16, root=pool, available_mib=27*1024, job_budget_mib=20*1024) == 16
     model = json.loads((pool/'memory-plan.json').read_text())
     assert model['median_peak_rss_kib'] == 256*1024 and model['recorded_units'] == 17
+    assert memory_workers(1000, root=pool, available_mib=1024*1024,
+                          job_budget_mib=1024*1024) == min(1000,os.cpu_count() or 1)
     budget_python.write_text('#!'+sys.executable+'\nimport os, sys\n'
         'if sys.argv[1:3] == ["-m", "tools.common"]:\n'
         ' from tools.common import memory_workers\n'
