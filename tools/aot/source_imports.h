@@ -372,8 +372,12 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object *pr
           return false;
         for (auto *item : items) {
           attempted.insert(item->name);
+          // Only a constant the predicate permits may become a private copy.
+          // Kernel data (a .ksyms binding, a linker-range object, a weak_odr
+          // shared definition) keeps its external binding, so the version
+          // reads the running kernel's object rather than a snapshot.
           if (auto *here = module->getGlobalVariable(item->name, true))
-            if (here->hasInitializer()) {
+            if (here->hasInitializer() && ebpfos::permitsConstantPoolCopy(*here)) {
               here->setLinkage(GlobalValue::InternalLinkage);
               here->setUnnamedAddr(GlobalValue::UnnamedAddr::Global);
             }
