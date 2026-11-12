@@ -239,7 +239,17 @@ static std::unique_ptr<Module> packageModule(std::unique_ptr<Module> module,
       function.setSection(".ksyms");
       function.setDSOLocal(false);
       function.setVisibility(GlobalValue::DefaultVisibility);
-      auto name = ebpfos::nativeImportName(*module, function.getName(), function.getFunctionType());
+      // A fixed-arity clone of a kernel static-call target carries the arity
+      // in its ELF name; the image and BTF know the symbol once, so the
+      // binding is looked up under the base name and the clone keeps its own
+      // name to be a distinct BTF extern.
+      StringRef spelling = function.getName();
+      std::string base = spelling.str();
+      if (auto mark = spelling.rfind(".arity"); mark != StringRef::npos &&
+          mark + 6 < spelling.size() && llvm::all_of(spelling.drop_front(mark + 6),
+              [](char c) { return c >= '0' && c <= '9'; }))
+        base = spelling.take_front(mark).str();
+      auto name = ebpfos::nativeImportName(*module, base, function.getFunctionType());
       // Native LTO may give a declaration a qualified LLVM symbol while its
       // source debug name stays unqualified. BTF externs must use the ELF
       // spelling even when no LLVM rename was needed. Keep the independently
