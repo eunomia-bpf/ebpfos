@@ -208,13 +208,22 @@ def recipe(tree, rung, jobs, workload_path=None):
     write_if_changed(inputs/'measurement.json', json.dumps(result, indent=2)+'\n')
 
 
+def live_workers(memory_mib=4096, reserve_mib=12*1024):
+    """Concurrent live guests this host can hold: available memory less the
+    reserve, one guest each; never fewer than one."""
+    available = next(int(line.split()[1])//1024 for line in Path('/proc/meminfo').read_text().splitlines()
+                     if line.startswith('MemAvailable:'))
+    return max(1, (available-reserve_mib)//memory_mib)
+
+
 def live_config(tree):
     """measurement.json plus the live transaction (experiments/measure/live_transaction.py)."""
     result = json.loads((tree/'inputs/measurement.json').read_text())
     outputs = [dict(file='during.txt')]
     result['live'] = dict(
         command=[sys.executable, str(ROOT/'experiments/measure/live_transaction.py'),
-                 '--tree', str(tree), '--raw', '{raw}', '--split', '2'],
+                 '--tree', str(tree), '--raw', '{raw}', '--split', '2',
+                 '--workers', str(live_workers())],
         native_arm='native', arms=dict(runtime='runtime', aot='aot'),
         outputs=outputs, runtime_outputs=outputs)
     write_if_changed(tree/'inputs/measurement-live.json', json.dumps(result, indent=2)+'\n')
