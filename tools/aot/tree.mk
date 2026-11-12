@@ -346,6 +346,16 @@ verified-loop-controls:
 verified-refusals:
 	$(PYTHON) -m tools.eval.refusals --tree $(T) --out $(RAW)/trusted-classes-$$(date -u +%Y%m%dT%H%M%SZ).csv
 
+# Inspect the existing Native storage completer on the retained metadata.
+# The detached BTF is diagnostic output; the sole image stays in place.
+.PHONY: verified-global-storage
+verified-global-storage: $(IN)/native.btf
+	$(PYTHON) -m tools.toolchain complete-global-vars --output $(C)/complete-global-vars
+	@stamp=$$(date -u +%Y%m%dT%H%M%SZ); \
+	$(C)/complete-global-vars $(IN)/native.vmlinux $(IN)/native.btf \
+	  $(RAW)/verified-global-storage-$$stamp.btf --retained-storage \
+	  --source-storage=$(IN)/linked-ir.bc
+
 .PHONY: measurement-republish
 measurement-republish:
 	$(PYTHON) -m tools.eval.measure --out experiments/measure --republish $(REPUBLISH_REPORTS)
