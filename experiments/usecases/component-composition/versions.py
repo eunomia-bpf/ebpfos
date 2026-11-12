@@ -105,8 +105,20 @@ def build(tree, out, path, names, candidate_text, label):
     # the right symbol and no body, and that is what the loader refused
     # (measured 2026-11-12). The package directory is out/'prepared'.
     entries = compile_proposal(tree, recipe, names, work, overlay=overlay, source=source)
-    entries = [{**entry, 'tier': 'verified'} for entry in entries]
-    return entries, work
+    # Each unit's emitted object carries unresolved constant pools; binding
+    # them is what turns program.o into a loadable body. Without it the
+    # packaged object is a 124-byte stub with LBB labels and no function
+    # (measured 2026-11-12), which the loader refuses with -EINVAL.
+    from tools.aot.constant_pools import pool
+    bound = []
+    for entry in entries:
+        emitted = Path(entry['object'])
+        out_o = emitted.parent/'bound.o'
+        present = pool(emitted, out_o, emitted.parent/'constants.o')
+        bound.append({**{key: value for key, value in entry.items() if key != 'constant_pool'},
+                      'tier': 'verified', 'object': str(out_o),
+                      **({'constant_pool': str(emitted.parent/'constants.o')} if present else {})})
+    return bound, work
 
 
 def main():

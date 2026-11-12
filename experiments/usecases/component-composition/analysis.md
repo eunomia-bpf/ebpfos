@@ -2518,3 +2518,32 @@ object (`prepared/76/program.o`) that `image.tsv` should carry, or have the
 proposal's preparation emit per-unit objects as the tree's does. Until then the
 agent-authored variant is compiled, changes code and passes every judge
 condition, and no boot can exercise it.
+
+#### The last step: the body is in a component section, and the bind reads `.text`
+
+Measured on the agent variant's units:
+
+| | baseline | agent's variant |
+|---|---|---|
+| `T filemap_get_entry` in the unit | yes | yes |
+| `component/filemap_get_entry` section | 2 entries | 2 entries |
+| `.text` section size | 0 | 0 |
+| `pool()` bound object | 124 B | 124 B |
+
+Both units carry the function as a **`component/filemap_get_entry` section**
+with an empty `.text`, which is the image's own layout, while `pool()` and the
+packaged `image.tsv` read `.text`. So the bind produces a stub for both
+versions, and that is why the loader sees ten instructions.
+
+This is the whole chain, each link measured rather than assumed:
+
+1. the agent's text was not compiled at all (the overlay's
+   `external-contents` is ignored) — fixed by passing the translation unit;
+2. it then compiled and changed 52 instruction lines — verified;
+3. the entries were packaged twice, writing a stub — fixed;
+4. the bind reads `.text` while the body sits in a component section — open.
+
+The fix for the last link is to bind the component section, or to have the
+proposal emit into `.text` as the tree's own preparation does. Until it lands,
+the agent-authored variant's numbers are compile-and-judge numbers, and its
+boot is not evidence about the body.
