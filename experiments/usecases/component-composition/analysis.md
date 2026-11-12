@@ -1652,21 +1652,26 @@ scope. The second source is an agent-proposed version for its own scope (use
 case 2). Both are judged by `judge.py` against the claim's fail list and
 against byte-level differences per packaged object.
 
-**A correctness defect in that mechanism was found and fixed on the way.** A
-field assumption such as `file.f_op == shmem_file_operations` was substituted
-unconditionally — `version_object.cpp` said so: "No validation or runtime
-guard is added". Because `f_op` is per object, one version then served an ext4
+**A correctness defect in that mechanism, and its correct fix.** A field
+assumption such as `file.f_op == shmem_file_operations` was substituted
+unconditionally. Because `f_op` is per object, one version then served an ext4
 file from the tmpfs table and returned zero bytes for all 1 MiB reads
-(`codegen/e2-whole-chain/perfile-analysis.md`). The substitution now emits
+(`codegen/e2-whole-chain/perfile-analysis.md`).
 
-```llvm
-%ebpfos.assumed.field  = icmp eq ptr %load, @assumed_table
-%ebpfos.assumed.select = select i1 %ebpfos.assumed.field, ptr @assumed_table, ptr %load
-```
+A compare-and-select guard was tried and **removed**: it inserts a runtime
+check on the specialized path, which the design excludes three times —
+verifier-scope.md "nothing is inserted on an ordinary call path",
+paper-milestones.md M8 "with no added dispatch", and the operator's "可以放宽,
+不能增加" — and it cancels the specialization wherever the compare does not
+fold.
 
-so a version stays correct for every object its scope touches, and the
-constant path survives where the compare folds (proved on C source and on the
-whole-closure IR). Committed as the guard in `version_object.cpp`.
+The assumption is made true **by construction, through the scope**: a version
+that assumes a per-object field is bound per object, through the per-object
+scope the design already has, so it applies to the files whose `f_op` is the
+assumed table. A process- or cgroup-scoped version may assume only what holds
+for every object it touches. The regression test is the ext4/tmpfs
+counterexample, kept as it stands: the version is bound to the tmpfs file and
+the ext4 file reads through the original path.
 
 **Current state of that source as a composition version.** Running the
 specialization's own preflight on the rebuilt image stops at
