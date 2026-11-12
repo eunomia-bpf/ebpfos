@@ -1370,6 +1370,7 @@ def qualify_stage_make(work):
         'probe: '+ ' '.join('budget-'+str(n) for n in range(8))+'\n'
         'budget-%:\n\t@'+sys.executable+' '+str(worker)+' '+str(ledger)+'\nendif\n')
     subprocess.run(['make', '--no-print-directory', '-f', Path(__file__).resolve().parents[2]/'tools/aot/units.mk', '-f', probe,
+        '-o',work/'src/index.json',
         '-j24', 'T='+str(work), 'PYTHON='+str(budget_python), 'JOBS=1000', 'UNIT_JOBS=1000',
         'probe'], check=True, stdout=subprocess.DEVNULL)
     active = peak = 0
@@ -1400,7 +1401,7 @@ def qualify_stage_make(work):
         ' '.join('budget-'+str(n) for n in range(16))+'\n'
         'budget-%:\n\t@'+sys.executable+' '+str(worker)+' '+str(ledger)+'\nendif\n')
     subprocess.run(['make','--no-print-directory','-f',Path(__file__).resolve().parents[2]/'tools/aot/units.mk',
-        '-f',probe,'-j24','T='+str(work),'PYTHON='+str(budget_python),'JOBS=1000','probe'],
+        '-f',probe,'-o',work/'src/index.json','-j24','T='+str(work),'PYTHON='+str(budget_python),'JOBS=1000','probe'],
         check=True,stdout=subprocess.DEVNULL)
     active = peak = 0
     for value in ledger.read_text().splitlines():

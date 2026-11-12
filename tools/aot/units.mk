@@ -60,8 +60,11 @@ $(T)/src/index.json: $(T)/inputs/linked-ir.bc $(MODULES) $(C)/units
 # The recipes carry each stage's environment, read from the Native image's
 # link record and feature table.
 $(T)/units/stages.mk: tools/aot/lower_unit.py tools/aot/lower_stage.py tools/eval/whole_image/run.py runtime/link/pipeline.py \
-    $(FEATURES) $(READERS) $(wildcard $(T)/inputs/link.json)
+    $(FEATURES) $(READERS) $(wildcard $(T)/inputs/link.json) $(T)/src/index.json
 	$(PYTHON) -m tools.aot.lower_unit --make-rules $(T) --compiler $(C) --native $(NATIVE)
+	# Extraction can add units after SOURCES was expanded. Restart make even
+	# when the generic pattern rules themselves have byte-identical contents.
+	touch $@
 
 include $(T)/units/stages.mk
 

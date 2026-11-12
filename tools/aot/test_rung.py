@@ -353,6 +353,35 @@ def test_make_tree_sync_extraction_and_retained_native_inputs(tmp_path, monkeypa
     extract(persistent, extractor, native, [ir], 16)
     assert (retained['first'].read_bytes(), retained['first'].stat().st_mtime_ns) == unchanged['first']
     assert retained['second'].read_bytes() != unchanged['second'][0]
+    # A real extraction can add a unit while make is reading its prerequisite
+    # graph. The same invocation must compile it before collecting the table.
+    # Stage products are a tiny fixture here; extraction and collection use
+    # their real production modules, without building another compiler.
+    inputs=persistent/'inputs';inputs.mkdir()
+    (inputs/'source-modules.json').write_text(json.dumps([str(ir)]))
+    (inputs/'linked-ir.bc').symlink_to(ir)
+    stage_rules=('$(T)/units/%/result.json: $(T)/src/%.bc\n'
+                 '\t@mkdir -p $(@D)\n'
+                 '\t@printf \'{"stage":"compiled"}\\n\' > $@\n')
+    wrapper=persistent/'stage-python'
+    wrapper.write_text('#!'+sys.executable+'\nimport os,sys\nfrom pathlib import Path\n'
+        'if sys.argv[1:3]==["-m","tools.aot.lower_unit"] and "--make-rules" in sys.argv:\n'
+        ' tree=Path(sys.argv[sys.argv.index("--make-rules")+1]);(tree/"units").mkdir(exist_ok=True)\n'
+        ' (tree/"units/stages.mk").write_text('+repr(stage_rules)+')\n'
+        'else: os.execv(sys.executable,[sys.executable,*sys.argv[1:]])\n')
+    wrapper.chmod(0o755)
+    command=['make','--no-print-directory','-f',rung.ROOT/'tools/aot/units.mk',
+             '-j2','JOBS=2','T='+str(persistent),'C='+str(extractor.parent),
+             'NATIVE='+str(native),'PYTHON='+str(wrapper),'all']
+    subprocess.run(command,check=True,stdout=subprocess.DEVNULL)
+    source.write_text(SOURCE+'\nint first(void) { return 1; }\nint second(void) { return 3; }\nint added(void) { return 4; }\n')
+    subprocess.run(['clang-18','-O1','-g','-S','-emit-llvm',source,'-o',ir],check=True)
+    subprocess.run(command,check=True,stdout=subprocess.DEVNULL)
+    rows=json.loads((persistent/'units/compilation.json').read_text())
+    assert any(row['function']=='added' and row['stage']=='compiled' for row in rows),rows
+    stamps={p:p.stat().st_mtime_ns for p in (persistent/'units').glob('*/result.json')}
+    subprocess.run(command,check=True,stdout=subprocess.DEVNULL)
+    assert stamps=={p:p.stat().st_mtime_ns for p in (persistent/'units').glob('*/result.json')}
     from tools.aot import build
     # The same retained cohort must link after regenerable archives are
     # cleaned. Exercise real recursive GNU make, not copied flag assertions.
