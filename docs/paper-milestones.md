@@ -1,6 +1,6 @@
 # Paper milestones
 
-assistant writes the paper and keeps this file current (operator, 2026-11-12).
+assistant drafts the paper; no change goes into docs/paper without the operator's agreement (operator, 2026-11-12: "论文不能改. 除非我同意.").
 
 A result goes into the paper only when it meets every criterion below (operator, 2026-10-31: "这套标准和里程碑可以, 写进去"). Each milestone has a card. Fill in the card's evidence when the milestone is reached; until then its status says what is missing.
 
