@@ -6,7 +6,7 @@ each one is measured; the sections after them give the raw observations.
 
 | condition | result | where |
 |---|---|---|
-| versions change behaviour, not tunables | **27** components with two bodies that both compile and differ in emitted code; each changes exactly one definition, verified per component | "The corrected pool in one boot", "Three selection defects" |
+| versions change behaviour, not tunables | **27** components with two bodies that both compile and differ in emitted code; each changes exactly one definition, verified per component. **On the widened pool this must be re-done at closure width**: no reached holder's closure differs whole against one release, so a version takes each file's text from the furthest release the image's headers accept (v6.16 for 31 of 36 files of the ext4_file_write_iter closure) | "The corrected pool in one boot", "Three selection defects", "The widened pool, and what a version must differ across" |
 | components chosen by what the application executes | 6,589 of 6,650 eligible view-scope holders probed by kprobe, 293 reached; five methods a hooked `tcp_congestion_ops` table binds are then excluded, leaving 288 | "The pool at 293 reachable holders", "Three selection defects" |
 | no already-hooked implementation counted | 13 struct_ops types read from the image's own `register_bpf_struct_ops` sites; the methods their tables bind are excluded | same |
 | one boot, two processes, different compositions | `avg_vruntime` ran as program 13 in one cgroup and 19 in the other, then 52 and 58; witness-proven execution | "One boot, two compositions, one component" |
