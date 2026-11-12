@@ -68,8 +68,17 @@ int main(int argc, char **argv) {
  }
  // A scoped immutable pointer field is a producer assumption. Substitute
  // uses while retaining the load, including volatile and atomic effects.
- // LLVM folds the selected operations table and inlines direct callees.
- // No validation or runtime guard is added.
+ // LLVM folds a guarded select whose condition folds, and inlines direct
+ // callees.
+ //
+ // A load can differ per object: the same process reads a tmpfs file and an
+ // ext4 file, and the operations table is per file. An unguarded
+ // substitution served the ext4 file from the tmpfs table and returned zero
+ // bytes for every 1 MiB read (codegen/e2-whole-chain/perfile-analysis.md).
+ // The guard compares the loaded field with the assumed table and keeps the
+ // loaded value for any other object, so one version stays correct for every
+ // object its scope touches. It costs one compare and a select on the path;
+ // the assumption's benefit remains only where the compare holds.
  for(auto option:fields) {
   auto named=option.split(':');auto argument=named.second.split(':');
   auto field=argument.second.split(':');unsigned index=0;int64_t offset=0;
@@ -86,8 +95,16 @@ int main(int argc, char **argv) {
                                                      module->getDataLayout());
      if(base!=&input || actual!=offset)continue;
      for(auto &global:module->globals())if(global.getName()==field.second) {
-      load->replaceAllUsesWith(llvm::ConstantExpr::getPointerCast(&global,load->getType()));
-      llvm::errs()<<"ASSUMED_FIELD "<<named.first<<' '<<index<<' '<<offset<<' '<<field.second<<'\n';
+      auto *assumed=llvm::ConstantExpr::getPointerCast(&global,load->getType());
+      auto *guard=llvm::ICmpInst::Create(llvm::Instruction::ICmp,llvm::CmpInst::ICMP_EQ,
+                                        load,assumed,"ebpfos.assumed.field",load->getNextNode());
+      auto *selected=llvm::SelectInst::Create(guard,assumed,load,"ebpfos.assumed.select",guard->getNextNode());
+      // The load keeps its old users: each becomes the select, except the
+      // guard's own comparison and the select's false operand.
+      for(auto &use:llvm::make_early_inc_range(load->uses()))
+        if(use.getUser()!=guard && use.getUser()!=selected)
+          use.set(selected);
+      llvm::errs()<<"ASSUMED_FIELD "<<named.first<<' '<<index<<' '<<offset<<' '<<field.second<<" GUARDED\n";
      }
     }
    }
