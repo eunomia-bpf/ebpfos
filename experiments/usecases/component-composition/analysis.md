@@ -1437,3 +1437,37 @@ file's other definitions from being compiled at all, so a whole-closure version
 spanning several releases has to pick, per file, the release whose text the
 image's headers accept. That is a per-file choice the build makes, not a
 wrapper.
+
+### What a whole-closure version actually emits, measured
+
+Built at closure width twice (`raw/components/whole-closure-ext4-widest2`,
+job 491, per-file release choice: v6.16 for 31 of 36 files, v7.0.9 for 2,
+v7.1.7 for 3):
+
+| quantity | count |
+|---|---:|
+| closure definitions with a `.c` unit | 53 |
+| spliced from the release | **53** |
+| whose source text differs from the image | **6** |
+| whose emitted code differs | **0** |
+| present in the candidate object at all | 36 |
+| inlined away in the release's own text | 17 |
+
+So a whole-closure splice compiles every definition in the closure, and the
+version still changes nothing the kernel executes. Two separate reasons,
+measured rather than assumed:
+
+- **47 of the 53 definitions have identical source text** in v6.16 and the
+  image, so their bodies cannot differ. The closure is wide but the drift
+  between one release and the next is narrow.
+- **17 definitions do not appear in the candidate object**, because the
+  release's own text inlines them at their call sites; the image's text
+  keeps them as separate bodies. Their code is present but not as a symbol,
+  so a name-keyed comparison sees nothing to compare.
+
+That second point is the one that matters for the claim: "the version differs
+across the whole closure" cannot be established by name-keyed symbol
+comparison when the release inlines. It needs either a release whose text
+keeps those bodies (the image's own text does) or a comparison of the whole
+object's bytes rather than per-symbol slices. Both are measurable with the
+same build; neither has been run yet, and the claim is stated as open here.
