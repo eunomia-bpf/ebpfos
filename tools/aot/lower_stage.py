@@ -53,6 +53,12 @@ def stage_recipe(run, compiler, name, previous, plugins, passes):
 
 
 def lower_stage(compiler, native, source, unit, name, recipe):
+    from tools.common import unit_memory_slot
+    with unit_memory_slot(unit, name):
+        return _lower_stage(compiler, native, source, unit, name, recipe)
+
+
+def _lower_stage(compiler, native, source, unit, name, recipe):
     """Run one make edge, including the existing failure/diagnostic outcome."""
     from runtime.link.pipeline import BackendFailure, PipelineBug, cached_command, emit
     unit.mkdir(parents=True, exist_ok=True)

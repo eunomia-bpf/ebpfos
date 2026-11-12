@@ -230,7 +230,9 @@ def test_make_tree_sync_extraction_and_retained_native_inputs(tmp_path, monkeypa
     assert len((memory/'memory.jsonl').read_text().splitlines()) == 2
     # A real allocation fails inside the declared job while a neighboring
     # process survives. Two individually admissible children share one budget.
-    from tools.jobs import limited_call
+    from tools.jobs import limited_call, memory_budget
+    assert memory_budget(dict(group='heavy'), available_gib=27) == 15*1024**3
+    assert memory_budget(dict(group='heavy'), available_gib=56) == 40*1024**3
     limit_raw = tmp_path/'limited-job'; limit_raw.mkdir()
     unavailable = tmp_path/'unavailable-cgroup'
     budget = 128*1024*1024

@@ -14,6 +14,7 @@ from zipfile import ZipFile, ZIP_STORED
 import os
 from pathlib import Path
 import subprocess
+from tools.common import profiled_run
 
 
 class BackendFailure(subprocess.CalledProcessError):
@@ -94,7 +95,7 @@ def run(directory, name, command, *, environment=None, backend=False, success_co
         command = list(map(str, command))
         (directory/(name+'.json')).write_text(json.dumps(command)+'\n')
         with (directory/(name+'.log')).open('wb') as log:
-            result = subprocess.run(command, env={**os.environ, **(environment or {})},
+            result = profiled_run(command, env={**os.environ, **(environment or {})},
                                     stdout=log, stderr=subprocess.STDOUT, cwd=cwd)
         return command_result(result.returncode, command, backend=backend,
                               success_codes=success_codes)
@@ -231,7 +232,7 @@ def packed(path, data):
 def invoke(argv, log, env=None, timeout=None, input_bytes=None):
     argv = list(map(str, argv))
     try:
-        p = subprocess.run(argv, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        p = profiled_run(argv, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                            env=env, timeout=timeout, input=input_bytes)
         output, rc = p.stdout, p.returncode
     except subprocess.TimeoutExpired as e:

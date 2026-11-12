@@ -18,13 +18,14 @@ HOME = Path('/workspaces/store/queue')
 GIB = 1024 ** 3
 
 
-def memory_budget(spec):
-    return int(float(spec.get('memory_gib', {'heavy': 40, 'kvm': 12, 'light': 4}[
+def memory_budget(spec, *, available_gib=None, reserve_gib=12):
+    declared = int(float(spec.get('memory_gib', {'heavy': 40, 'kvm': 12, 'light': 4}[
         spec.get('group', 'heavy')])) * GIB)
+    return declared if available_gib is None else min(declared, max(0, available_gib-reserve_gib)*GIB)
 
 
 def limited_call(command, *, cwd, log, environment, budget, trial, interval=.2,
-                 cgroup_root=Path('/sys/fs/cgroup')):
+                 cgroup_root=Path('/sys/fs/cgroup'), declared_budget=None):
     """Keep one job's allocation failure inside its process group/cgroup."""
     from tools.aot.step_profile import process_tree_rss
     group = None
@@ -43,7 +44,8 @@ def limited_call(command, *, cwd, log, environment, budget, trial, interval=.2,
     except (OSError, StopIteration) as error:
         failure = str(error)
         group = None
-    result = dict(budget_bytes=budget, mechanism='cgroup-v2' if group else 'prlimit-as-and-tree-rss',
+    result = dict(budget_bytes=budget, declared_budget_bytes=budget if declared_budget is None else declared_budget,
+                  mechanism='cgroup-v2' if group else 'prlimit-as-and-tree-rss',
                   cgroup=str(group) if group else None, cgroup_unavailable=failure)
     def limits():
         # Inherited by every child; RSS supervision also bounds their sum when
@@ -174,7 +176,7 @@ def run(request, home=HOME):
             free = int(memory.splitlines()[1].split()[-1])
             disk = os.statvfs('/workspaces')
             scratch = os.statvfs('/var/tmp')
-            if (free >= minimum_memory and disk.f_bavail*disk.f_frsize >= minimum_disk*GIB
+            if (free > minimum_memory and disk.f_bavail*disk.f_frsize >= minimum_disk*GIB
                     and scratch.f_bavail*scratch.f_frsize >= minimum_scratch*GIB):
                 break
             time.sleep(30)
@@ -202,7 +204,8 @@ def run(request, home=HOME):
         scratch.mkdir(parents=True,exist_ok=True)
         with (trial/'worker.log').open('ab') as log:
             code = limited_call(command, cwd=cwd, log=log, trial=trial,
-                                budget=memory_budget(spec),
+                                budget=memory_budget(spec, available_gib=free, reserve_gib=minimum_memory),
+                                declared_budget=memory_budget(spec),
                                 environment=dict(os.environ, PYTHONDONTWRITEBYTECODE='1', TMPDIR=str(scratch)))
         # What the job left beside what it started with: a job that runs its
         # children at a memory-derived width is only proved by this reading

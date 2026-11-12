@@ -1377,6 +1377,68 @@ def qualify_stage_make(work):
     for value in events:
         active += int(value);peak = max(peak, active)
     assert len(events) == 16 and active == 0 and peak == 2
+    # A 32 GiB VM with 27 GiB available uses all 16 CPUs for ordinary
+    # units, even with a whole-chain outlier among the recorded histories.
+    from tools.common import memory_workers, unit_memory_slot, profiled_run
+    pool = work/'recorded-pool'; pool.mkdir()
+    for number in range(17):
+        unit = pool/str(number); unit.mkdir()
+        value = (40*1024 if number == 16 else 256)*1024
+        (unit/'memory.json').write_text(json.dumps(dict(peak_rss_kib=value, stages={'old':value})))
+    assert memory_workers(16, root=pool, available_mib=27*1024, job_budget_mib=20*1024) == 16
+    model = json.loads((pool/'memory-plan.json').read_text())
+    assert model['median_peak_rss_kib'] == 256*1024 and model['recorded_units'] == 17
+    budget_python.write_text('#!'+sys.executable+'\nimport os, sys\n'
+        'if sys.argv[1:3] == ["-m", "tools.common"]:\n'
+        ' from tools.common import memory_workers\n'
+        ' print(memory_workers(16, root=sys.argv[-1], available_mib=27*1024, job_budget_mib=20*1024))\n'
+        'else: os.execv(sys.executable, [sys.executable, *sys.argv[1:]])\n')
+    ledger.write_text('')
+    probe.write_text('ifeq ($(_UNIT_MEMORY_LEVEL),$(MAKELEVEL))\nprobe: '+
+        ' '.join('budget-'+str(n) for n in range(16))+'\n'
+        'budget-%:\n\t@'+sys.executable+' '+str(worker)+' '+str(ledger)+'\nendif\n')
+    subprocess.run(['make','--no-print-directory','-f',Path(__file__).resolve().parents[2]/'tools/aot/units.mk',
+        '-f',probe,'-j24','T='+str(work),'PYTHON='+str(budget_python),'JOBS=1000','probe'],
+        check=True,stdout=subprocess.DEVNULL)
+    active = peak = 0
+    for value in ledger.read_text().splitlines():
+        active += int(value);peak = max(peak, active)
+    assert active == 0 and peak == 16
+    # Actual subprocesses obey heterogeneous previous costs, rather than a
+    # single worst-case cost. New units receive the measured median.
+    from concurrent.futures import ThreadPoolExecutor
+    import threading
+    weighted = work/'weighted'; weighted.mkdir()
+    (weighted/'memory-plan.json').write_text(json.dumps(dict(budget_mib=512, median_peak_rss_kib=64*1024)))
+    weights = {}
+    for number in range(10):
+        unit = weighted/str(number);unit.mkdir()
+        value = 320 if number < 2 else 64
+        (unit/'memory.json').write_text(json.dumps(dict(peak_rss_kib=value*1024, stages={'probe':value*1024})))
+        weights[number] = value+64
+    lock = threading.Lock(); used = running = peak_used = peak_running = 0
+    def measured(number):
+        nonlocal used, running, peak_used, peak_running
+        with unit_memory_slot(weighted/str(number), 'probe'):
+            with lock:
+                used += weights[number];running += 1
+                peak_used = max(peak_used,used);peak_running = max(peak_running,running)
+                assert used <= 512
+            try:
+                profiled_run([sys.executable,'-c', 'import time; x=bytearray(32*1024*1024); time.sleep(.15)'], check=True)
+            finally:
+                with lock:
+                    used -= weights[number];running -= 1
+    with ThreadPoolExecutor(max_workers=4) as workers:
+        list(workers.map(measured, range(10)))
+    assert peak_used == 512 and peak_running == 4 and used == running == 0
+    assert json.loads((weighted/'0/memory.json').read_text())['stages']['probe'] >= 32*1024
+    with unit_memory_slot(weighted/'new', 'short'):
+        claims = json.loads((weighted/'memory-active.json').read_text())
+        assert next(iter(claims.values()))['mib'] == 128
+        profiled_run([sys.executable,'-c','x=bytearray(64*1024*1024)'], check=True)
+    assert json.loads((weighted/'new/memory.json').read_text())['peak_rss_kib'] >= 64*1024
+    assert json.loads((weighted/'memory-active.json').read_text()) == {}
     make = ['make', '--no-print-directory', '-f', work/'units/stages.mk',
             'T='+str(work), 'C='+str(compiler), 'NATIVE='+str(native),
             'CONFIG='+str(work/'kernel.config'), 'LAYOUT='+str(layout),

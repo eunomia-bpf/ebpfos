@@ -7,6 +7,11 @@ import os
 from pathlib import Path
 import subprocess
 import time
+import csv
+import resource
+import statistics
+import threading
+from contextvars import ContextVar
 
 
 def memory_jobs(requested, *, available_mib=None, per_job_mib=4608, reserve_mib=12288):
@@ -24,11 +29,169 @@ def memory_jobs(requested, *, available_mib=None, per_job_mib=4608, reserve_mib=
     return min(requested or os.cpu_count() or 1, capacity)
 
 
-def memory_workers(requested):
+def memory_workers(requested, *, root=None, available_mib=None, job_budget_mib=None):
     """Wait for one compilation slot rather than spending the host reserve."""
+    if root is not None:
+        root = Path(root); root.mkdir(parents=True, exist_ok=True)
+        paths = list(root.glob('*/memory.json'))
+        def peak(path):
+            try:
+                return int(json.loads(path.read_text())['peak_rss_kib'])
+            except (OSError, ValueError, KeyError):
+                return 0
+        with ThreadPoolExecutor(max_workers=min(32, os.cpu_count() or 1)) as pool:
+            peaks = [value for value in pool.map(peak, paths) if value > 0]
+        median = int(statistics.median(peaks)) if peaks else 512*1024
+        from tools.kvm_guest import available_memory_mib
+        available = available_mib if available_mib is not None else available_memory_mib()
+        while available is None or available < 12288:
+            time.sleep(1)
+            available = available_mib if available_mib is not None else available_memory_mib()
+        budget = available-12288
+        declared = resource.getrlimit(resource.RLIMIT_AS)[0] if job_budget_mib is None else job_budget_mib*1024*1024
+        if declared != resource.RLIM_INFINITY:
+            budget = min(budget, max(1, declared//(1024*1024)-2048))
+        workers = min(requested or os.cpu_count() or 1, max(1, budget//((median+1023)//1024+64)))
+        _memory_json(root/'memory-plan.json', dict(budget_mib=budget, median_peak_rss_kib=median,
+                     recorded_units=len(peaks), workers=workers))
+        return workers
     while not (workers := memory_jobs(requested)):
         time.sleep(1)
     return workers
+
+
+def _memory_json(path, value):
+    import tempfile
+    with tempfile.NamedTemporaryFile('w', dir=path.parent, delete=False) as stream:
+        json.dump(value, stream)
+    os.replace(stream.name, path)
+
+
+_unit_memory = ContextVar('unit_memory', default=None)
+
+
+def _record_unit_memory(state):
+    unit, stage = state['unit'], state['stage']
+    path = unit/'memory.json'
+    try:
+        record = json.loads(path.read_text())
+    except (OSError, ValueError):
+        record = dict(stages={})
+    record['stages'][stage] = state['peak_rss_kib']
+    record['peak_rss_kib'] = max(record['stages'].values())
+    _memory_json(path, record)
+    index = 0
+    ledger = unit/'memory.csv'
+    while ledger.is_file() and ledger.stat().st_size > 900_000:
+        index += 1
+        ledger = unit/f'memory-{index:03d}.csv'
+    header = not ledger.is_file()
+    with ledger.open('a', newline='') as stream:
+        writer = csv.writer(stream)
+        if header:
+            writer.writerow(['time_ns', 'stage', 'peak_rss_kib', 'seconds'])
+        writer.writerow([time.time_ns(), stage, state['peak_rss_kib'], round(time.monotonic()-state['begun'], 6)])
+
+
+class _MemoryProcess(subprocess.Popen):
+    """Keep the kernel's per-command peak, including very short commands."""
+    peak_rss_kib = 0
+    def _try_wait(self, flags):
+        try:
+            pid, status, usage = os.wait4(self.pid, flags)
+        except ChildProcessError:
+            return self.pid, 0
+        if pid:
+            self.peak_rss_kib = max(self.peak_rss_kib, usage.ru_maxrss)
+        return pid, status
+
+
+def profiled_run(command, *, input=None, timeout=None, check=False, **kwargs):
+    state = _unit_memory.get()
+    if state is None:
+        return subprocess.run(command, input=input, timeout=timeout, check=check, **kwargs)
+    if input is not None:
+        kwargs['stdin'] = subprocess.PIPE
+    with _MemoryProcess(command, **kwargs) as process:
+        stopped = threading.Event()
+        def sample():
+            while not stopped.wait(.5):
+                try:
+                    status = (Path('/proc')/str(process.pid)/'status').read_text()
+                    peak = int(next(line.split()[1] for line in status.splitlines() if line.startswith('VmHWM:')))
+                except (OSError, StopIteration, ValueError):
+                    continue
+                if peak > state['peak_rss_kib']:
+                    state['peak_rss_kib'] = peak
+                    _record_unit_memory(state)
+        sampler = threading.Thread(target=sample)
+        sampler.start()
+        try:
+            stdout, stderr = process.communicate(input, timeout=timeout)
+        except BaseException:
+            process.kill(); process.communicate()
+            raise
+        finally:
+            stopped.set(); sampler.join()
+            state['peak_rss_kib'] = max(state['peak_rss_kib'], process.peak_rss_kib)
+        result = subprocess.CompletedProcess(command, process.returncode, stdout, stderr)
+    if check:
+        result.check_returncode()
+    return result
+
+
+@contextmanager
+def unit_memory_slot(unit, stage):
+    """Admit this unit by its own previous peak; unknown units use the median."""
+    unit = Path(unit); unit.mkdir(parents=True, exist_ok=True)
+    root = unit.parent
+    plan_path = root/'memory-plan.json'
+    if not plan_path.is_file():
+        memory_workers(None, root=root)
+    plan = json.loads(plan_path.read_text())
+    try:
+        predicted = int(json.loads((unit/'memory.json').read_text())['peak_rss_kib'])
+    except (OSError, ValueError, KeyError):
+        predicted = plan['median_peak_rss_kib']
+    estimate = (predicted+1023)//1024+64
+    key = str(os.getpid())+':'+str(threading.get_native_id())
+    # Process start ticks distinguish old reservations after container restarts.
+    def start(pid):
+        try:
+            values = (Path('/proc')/str(pid)/'stat').read_text().rsplit(')', 1)[1].split()
+            return None if values[0] == 'Z' else values[19]
+        except (OSError, IndexError):
+            return None
+    active_path = root/'memory-active.json'
+    def read_active():
+        try:
+            active = json.loads(active_path.read_text())
+        except (OSError, ValueError):
+            active = {}
+        return {name: row for name, row in active.items() if start(row['pid']) == row['start']}
+    while True:
+        with file_lock(root/'memory-admission.lock'):
+            active = read_active()
+            # A unit larger than the entire estimate runs alone. The queue's
+            # hard job limit, not a guessed cost, decides an actual outlier.
+            if not active or sum(row['mib'] for row in active.values())+estimate <= plan['budget_mib']:
+                active[key] = dict(pid=os.getpid(), start=start(os.getpid()), mib=estimate)
+                _memory_json(active_path, active)
+                break
+        time.sleep(.02)
+    state = dict(peak_rss_kib=0, unit=unit, stage=stage, begun=time.monotonic())
+    token = _unit_memory.set(state)
+    try:
+        yield
+    finally:
+        _unit_memory.reset(token)
+        try:
+            if state['peak_rss_kib']:
+                _record_unit_memory(state)
+        finally:
+            with file_lock(root/'memory-admission.lock'):
+                active = read_active(); active.pop(key, None)
+                _memory_json(active_path, active)
 
 
 def run_logged(argv, log=None, *, commands=None, record=None, label=None,
@@ -152,5 +315,6 @@ if __name__ == '__main__':
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--memory-jobs', type=int, required=True)
+    parser.add_argument('--memory-root', type=Path)
     options = parser.parse_args()
-    print(memory_workers(options.memory_jobs))
+    print(memory_workers(options.memory_jobs, root=options.memory_root))
