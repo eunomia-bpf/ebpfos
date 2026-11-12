@@ -1,0 +1,17 @@
+{
+  "staged": true,
+  "measurement_rung": "04-isolation",
+  "definitions": [
+    "/workspaces/store/trees/edit-loop-native/inputs/inventory/0/functions.tsv",
+    "/workspaces/store/trees/edit-loop-native/inputs/inventory/1/functions.tsv",
+    "/workspaces/store/trees/edit-loop-native/inputs/inventory/2/functions.tsv"
+  ],
+  "census": "/workspaces/store/trees/edit-loop-native/units",
+  "native_vmlinux": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+  "native_source_root": "/workspaces/store/trees/edit-loop-native/kernel",
+  "inventory_source_root": "edit-loop-native/kernel",
+  "source_state": "/workspaces/store/trees/edit-loop-native/raw/source-state.json",
+  "tree": "/workspaces/store/trees/edit-loop-native",
+  "input_scope": "Retained normal BPF_PROG_LOAD results; accepted definitions only. Failed/incomplete loads retain unknown execution/native status; no boot or live claim.",
+  "verification_census": "/workspaces/store/trees/edit-loop-native/raw/verified-census-20261112T185617Z"
+}

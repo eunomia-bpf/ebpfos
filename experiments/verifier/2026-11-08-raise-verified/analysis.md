@@ -1418,3 +1418,44 @@ and subprocess peaks are real measurements. The current will build was left
 running; its next build picks up this policy, and its filesystem build wall time
 will be measured then. No new pytest test function, compiler semantic change,
 private kernel/build tree or source snapshot was added.
+
+### Published normal admission after retained-package recovery, 2026-11-12
+
+Question: does the complete retained corpus still admit after the provider-context
+repair and the refreshed Native storage descriptions? Job 580 used the sole pinned
+kernel `82040911a4`, the isolation configuration and all 29,422 retained entries.
+Its Native/lowering step took 1,487 s; preparation plus normal KVM admission took
+1,697 s. Every entry has a result. The provider-context crash that stopped jobs
+566 and 572 no longer stops preparation.
+
+| Result | Definitions |
+|---|---:|
+| Accepted by the normal verifier | 8,263 |
+| Rejected | 20,871 |
+| Incomplete preparation/verification | 194 |
+| Load infrastructure failure | 94 |
+| Total | 29,422 |
+
+Against job 546's 9,798 accepted entries this is one gain and 1,536 losses, a net
+loss of 1,535. Sampled losses fail with scalar memory access diagnostics; 1,028
+first fail on R1 and 276 on R2. These are measured regressions, not admissions to
+be carried forward from the old census. The remaining flexible-allocation example
+also still rejects. Multiple intervening compiler and Native metadata changes
+prevent attributing the entire delta to the context repair alone.
+
+Job 586 published these exact retained normal-load results through
+`python3 -m tools.eval measure --verification-census` to
+`experiments/measure/rungs/04-isolation/2026-11-12-08.csv`. Its six numbers are
+29,422 definitions, 29,422 compiled and 8,263 accepted; running, live-replaceable
+and native totals remain blank for this stage. Failed/incomplete loads preserve
+unknown tier and execution status, while contributing no accepted program.
+Missing attempt records still remain unknown. The prior measured running image
+remains 9,670 verified of 29,417 running definitions.
+
+Raw admission evidence is `raw/verified-census-20261112T185617Z`; job timing is
+`raw/steps-verified-context-local-flexible-loop-20261112`. The queue's sampled
+process-tree RSS sum peaked at 35,598,508,032 bytes inside its 40 GiB budget;
+shared pages count once per process, so this is not physical memory attribution.
+No trusted retry, JIT export, AOT link or workload boot is claimed by this census.
+The next compiler iteration targets the largest recorded field-load group and
+uses its derived subset before another full confirmation.

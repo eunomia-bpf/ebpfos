@@ -1,0 +1,18 @@
+class,definitions,top_cause,causes,examples
+pointer_provenance,10692,R1 invalid mem access 'scalar',125,trace_raw_output_initcall_start; phys_p4d_init; kernel_ident_mapping_free
+other,6862,program of this type cannot use helper bpf_unspec#0,58,amd_pmu_check_overflow; pmd_set_huge; perf_trace_task_prctl_unknown
+memory_bounds,1569,"invalid access to memory, mem_size=1 off=1 size=1",817,flush_sigqueue_mask; rcu_free_wq; replenish_dl_entity
+memory_write_authority,369,R1 cannot write into rdonly_untrusted_mem,10,timer_list_start; buffer_percent_write; __ftrace_set_clr_event_nolock
+loop_bound,315,infinite loop detected at insn 10,78,__balance_callbacks; __nbcon_context_update_unsafe; irq_finalize_oneshot
+offset_bounds,232,value -2147483648 makes mem pointer be out of bounds,140,add_range_with_merge; dec_ucount; info_print_prefix
+program_context,214,program must be sleepable to call sleepable kfunc _copy_from_user,35,__x64_sys_rt_sigtimedwait; btf_get_info_by_fd; post_copy_siginfo_from_user
+call_structure,188,recursive call from __nla_validate_parse() to __nla_validate_parse(),106,native_scalar_record_arg; process_kf_arg_ptr_to_btf_id; btf_native_pointer_word
+verifier_limit,137,The sequence of 65537 jumps is too complex.,2,__find_nth_and_bit; _parse_integer_limit; cred_fscmp
+register_initialization,136,R3 !read_ok,7,panic; _printk_deferred; _printk
+btf_metadata,37,struct ctl_table doesn't have field at offset 22,13,acpi_ns_detach_object; vp_notify_with_data; acpi_ns_check_acpi_compliance
+btf_prototype,36,arg#0 expected pointer to stack or const struct bpf_dynptr,18,bpf_list_push_front_impl; bpf_copy_from_user_dynptr; bpf_dynptr_memset
+pointer_member_access,35,cannot access ptr member match with moff 264 in struct regex with off 264 size 1,29,native_finalize; regex_match_full; acquire_reference_state
+ownership,24,R1 must be referenced or trusted,1,prb_read_valid; bpf_task_work_ctx_reset; fwnode_get_named_child_node_count
+stack,22,invalid size of register spill,10,proc_task_name; range_string; devt_from_devname
+return_abi,2,Global function format_decode() return value not void or scalar. Only those are supported.,2,format_decode; next_tgid
+native_variadic_abi,1,The function __SCT__WARN_trap with variable args is unsupported.,1,futex_lock_pi_atomic
