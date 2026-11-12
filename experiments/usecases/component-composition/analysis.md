@@ -2020,3 +2020,15 @@ Two conclusions, both material to the claim and neither favourable as stated:
 The first is the substantive gap: the arm is correct and boots, but the
 specialization it embodies is a constant folding, not a body selection. That is
 what a real specialization arm has to change.
+
+#### Reproduced, and what the second boot can and cannot show
+
+A second boot with the current packages (`perfile-regression5-20261112`)
+reproduces the verdict exactly: stock and generic complete with
+`selected-0.rc` = 0 and zero short reads; the specialized arm still stops at
+the verifier, since its package predates the fix.
+
+Its **timings are not comparable**: it ran while a heavyweight census job held
+the host, so the same cells read 1.1 s instead of 186 ms (a 6x slowdown of the
+stock arm itself). Only the verdicts and the short-read counts carry over from
+that boot; the timing table above is from the earlier, quiet one.
