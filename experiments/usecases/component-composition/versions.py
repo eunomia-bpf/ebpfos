@@ -135,7 +135,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     rows, packages = [], {'baseline': {}, 'candidate': {}}
     for path in sorted(set(sources.values())):
-        names = sorted(name for name in holders if sources[name] == path)
+        names = sorted(name for name in holders if sources.get(name) == path)
         original = (tree/'kernel'/path).read_text()
         updated, replaced, missing = splice(original, release_text(args.kernel, args.release, path), names,
                                             whole=args.whole_closure)
