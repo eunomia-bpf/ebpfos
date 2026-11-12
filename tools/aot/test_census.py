@@ -1360,8 +1360,9 @@ def qualify_stage_make(work):
         '  stream.write(str(value)+"\\n")\n'
         ' if value == 1: time.sleep(0.1)\n')
     probe = work/'budget.mk'
-    probe.write_text('probe: '+ ' '.join('budget-'+str(n) for n in range(8))+'\n'
-        'budget-%:\n\t@'+sys.executable+' '+str(worker)+' '+str(ledger)+'\n')
+    probe.write_text('ifeq ($(_UNIT_MEMORY_LEVEL),$(MAKELEVEL))\n'
+        'probe: '+ ' '.join('budget-'+str(n) for n in range(8))+'\n'
+        'budget-%:\n\t@'+sys.executable+' '+str(worker)+' '+str(ledger)+'\nendif\n')
     subprocess.run(['make', '--no-print-directory', '-f', Path(__file__).resolve().parents[2]/'tools/aot/units.mk', '-f', probe,
         '-j24', 'T='+str(work), 'PYTHON='+str(budget_python), 'JOBS=1000', 'UNIT_JOBS=1000',
         'probe'], check=True, stdout=subprocess.DEVNULL)

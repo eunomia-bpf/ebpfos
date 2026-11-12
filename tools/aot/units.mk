@@ -13,13 +13,21 @@
 
 PYTHON ?= python3
 JOBS ?= $(shell getconf _NPROCESSORS_ONLN)
-# A command-line -j/JOBS cannot exceed the memory needed by retained units.
-# GNU make rereads MAKEFLAGS after this file, replacing an unsafe caller -j.
+# Re-enter make with an explicit bound: assigning MAKEFLAGS inside a
+# makefile does not shrink the current make's command-line job pool.
 override UNIT_JOBS := $(shell $(PYTHON) -m tools.common --memory-jobs $(JOBS))
 ifeq ($(strip $(UNIT_JOBS)),)
 $(error memory worker limit unavailable)
 endif
-override MAKEFLAGS += -j$(UNIT_JOBS)
+ifneq ($(_UNIT_MEMORY_LEVEL),$(MAKELEVEL))
+.DEFAULT_GOAL := all
+override _UNIT_MEMORY_GOALS := $(if $(MAKECMDGOALS),$(MAKECMDGOALS),all)
+.PHONY: $(_UNIT_MEMORY_GOALS) _unit_memory_dispatch
+$(_UNIT_MEMORY_GOALS): _unit_memory_dispatch ;
+_unit_memory_dispatch:
+	+$(MAKE) $(foreach file,$(MAKEFILE_LIST),-f $(file)) -j$(UNIT_JOBS) \
+	  JOBS=$(UNIT_JOBS) _UNIT_MEMORY_LEVEL=$(shell expr $(MAKELEVEL) + 1) $(_UNIT_MEMORY_GOALS)
+else
 C := $(T)/compiler
 NATIVE := $(T)/inputs/native.vmlinux
 MODULES := $(T)/inputs/source-modules.json
@@ -59,3 +67,4 @@ include $(T)/units/stages.mk
 
 $(T)/units/compilation.json: $(RESULTS) $(T)/src/index.json
 	$(PYTHON) -m tools.aot.lower_unit --collect $(T)/units --sources $(T)/src --native $(NATIVE)
+endif
