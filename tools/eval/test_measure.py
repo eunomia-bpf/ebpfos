@@ -68,6 +68,20 @@ class Measurement(unittest.TestCase):
                 for name in ('first', 'second', 'second__batch_000_entry_2', 'admitted')]))
             classes, _ = refusal_histogram(tree, tree/'classes.csv', names)
             self.assertEqual(sum(row['definitions'] for row in classes), 2)
+            from tools.eval.refusals import classify_loads
+            import io
+            loads = io.StringIO()
+            writer = csv.DictWriter(loads, ['function', 'tier', 'rejection'])
+            writer.writeheader()
+            diagnostic = 'program of this type cannot use helper bpf_unspec#0'
+            writer.writerow(dict(function='first', tier='trusted', rejection=(
+                "func#0 relies on verifier option C; name='d_invalidate'\n"+
+                diagnostic+'\nverification time 454 usec\nstack depth 0\n')))
+            raw = tree/'loads.csv.gz'
+            raw.write_bytes(gzip.compress(loads.getvalue().encode()))
+            entries, causes = classify_loads(raw)
+            self.assertEqual(entries, {'trusted': 1})
+            self.assertEqual(causes, [('first', diagnostic)])
 
     def test_current_aot_compiler_receipts_distinguish_backend_and_pipeline_failures(self):
         with tempfile.TemporaryDirectory() as directory:

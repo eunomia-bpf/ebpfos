@@ -5,7 +5,7 @@
 int main(int argc,char **argv) {
   if(argc!=2)return 2;
   btf *types=btf__new_empty();if(libbpf_get_error(types))return 3;
-  int word=btf__add_int(types,"word",8,0);
+  int word=btf__add_int(types,"unsigned long",8,0);
   int view=btf__add_struct(types,"__btf_global_storage_1",8);
   if(word<0 || view<0 || btf__add_field(types,"__value",word,0,0)<0)return 3;
   int variable=btf__add_var(types,"sentinel",BTF_VAR_GLOBAL_ALLOCATED,view);

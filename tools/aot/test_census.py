@@ -348,7 +348,7 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
 
 
         # Legacy batches can contain distinct objects with one function name.
-        # Their original plan labels adopt trusted outputs without a guest.
+        # Their original plan labels remain distinct on a fresh verifier.
         legacy_plan = tmp_path/'legacy.tsv'
         legacy_rows = []
         for line in mixed_rows:
@@ -363,13 +363,13 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
         options['verifier_inputs'] = [verifier]
         collected.clear(); submitted.clear()
         census_export.run(SimpleNamespace(**options))
-        assert not collected and not submitted
+        assert collected and submitted == [[0, 1]]
         adopted = json.loads((options['run']/'batch-000/verdicts.json').read_text())['objects']
         assert {entry['program'] for entry in adopted.values()} == {'entry-0','entry-1'}
         assert all(entry['tier'] == 'trusted' for entry in adopted.values())
 
         # JIT code changes invalidate all attempted tiers, while a verifier
-        # edit still reloads only verified programs and a no-op writes nothing.
+        # edit also reloads every tier and a no-op writes nothing.
         jit = tmp_path/'core.o'; jit.write_bytes(b'original JIT')
         engine = dict(mixed)
         engine_rows = []
@@ -390,7 +390,7 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
         submitted.clear()
         verifier.write_bytes(b'verifier-only edit')
         census_export.run(SimpleNamespace(**options))
-        assert submitted == [[0]]
+        assert submitted == [[0, 1, 2, 3]]
         submitted.clear()
         # Migrate old per-object receipts after a sibling has loaded later.
         # A batch-wide export timestamp cannot certify a retained JIT body.

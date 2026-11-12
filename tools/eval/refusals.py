@@ -360,9 +360,13 @@ def classify_loads(path):
     log is one field well past the default 128 KiB) is set here too.
     """
     from tools.eval.whole_image.verifier_diagnostics import verifier_failure
+    from tools.aot.export import csv_rows
     csv.field_size_limit(1 << 30)
     local_entries, found = Counter(), []
-    for row in csv.DictReader(read(path).splitlines()):
+    # Verifier logs are quoted multiline CSV fields. splitlines() strips
+    # their separators before csv can reconstruct the field, joining the
+    # rejection and statistics into one giant, incorrectly classified line.
+    for row in csv_rows(path):
         local_entries[row['tier']] += 1
         if row['tier'] != 'trusted':
             continue
