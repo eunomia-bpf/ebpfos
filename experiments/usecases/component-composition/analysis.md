@@ -1606,3 +1606,26 @@ process. Two independent defects keep the other three out — one packaging
 composition mechanism. The claim's "two processes, different compositions"
 is therefore **met for the scheduler class on this boot** and not yet for the
 file-system and network classes.
+
+### The closure boot on the rebuilt image: two real failures, in order
+
+Building the 554-member `ext4_file_operations` closure works now (`prepare.py`,
+job 505: 215,424 bytes baseline, 564,664 bytes candidate, executable code
+changed). Booting it needed two fixes to existing infrastructure, both found
+from the guests' own logs:
+
+| attempt | what stopped it | cause |
+|---|---|---|
+| job 506 | guest died at `insmod /observer.ko` | the observer module in the tree was built 11-09 against an older kernel and its vermagic no longer matched; `make components-object-control` rebuilt it (10:10, `7.1.8+`) |
+| job 508 | loader exited -ENOENT before publishing | `libbpf: failed to find BTF for extern '__do_trace_contention_begin.5636': -2` |
+
+The second is a real packaging gap, not a boot problem: the image exports
+`__do_trace_contention_begin`, `.5604` and `.11943`, and the package asks for
+`.5636`, which the image does not carry. The suffix is the closure's own copy
+number, and no step renames it back to a symbol the image has. So the closure
+package for this component is not loadable yet, and the reason is a
+suffix-mangled extern.
+
+**Lesson for every later boot on this tree**: `make components-object-control`
+must run after a kernel rebuild, or the guest dies at `insmod` under `set -eu`
+and the failure looks like a missing output file.
