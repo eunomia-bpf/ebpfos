@@ -1490,3 +1490,46 @@ now reject scalar reads beyond the nominal header, for example offset 8 with
 width 4. The per-entry before/after results are in `field-subset.csv`; full raw
 input and load evidence is `raw/verified-field-subset-20261112T192229Z`.
 The whole-image published count remains 8,263 until a new complete confirmation.
+
+The next focused run, job 593 on the sole kernel `ef0acdee91`, accepted **29 of
+394** entries. Its remaining outcomes were 329 memory-bounds rejections, 14 pointer
+provenance rejections, two other rejections and 20 load-infrastructure failures.
+The infrastructure failures name missing generated string symbols after the
+Native link; they are not verifier refusals. The complete confirmation refreshes
+extraction/lowering from the current Native IR rather than treating those loads
+as accepted or substituting a name list. Raw evidence is
+`raw/verified-field-subset-20261112T195247Z`; its step took 54 s with one derived
+batch and parallel guest loads, including canonical incremental lowering and
+preparation. The table in `field-subset.csv` now carries this run.
+
+The relaxation applies only to actual scalar-producing loads through non-owned
+kernel BTF pointers that already use the existing probe mode. It adds no pointer
+capability or executable bounds test. Helpers, stores, managed allocations, NULL
+and variable offsets retain their existing treatment. Source option B can promote
+trust before bounds analysis, so the read captures its original probe eligibility.
+The 26 existing KVM controls passed, including the probe-safe scalar case and the
+scalar-address, nullable-field and bounded-stack negative cases. The fixture now
+preserves its pointer/NULL choice through volatile pointer spills and explicitly
+uses the existing probe-safe record argument for its partial CO-RE declaration;
+these repairs prevent LLVM's integer-AND optimization and a short synthetic
+record extent from testing unrelated conditions. Jobs 589 and 590 retain the
+preceding dependency and fixture failures. No failed control was relabeled as a
+pass. Later accesses after an earlier trust promotion still account for bounds
+refusals; this focused gain is not yet a whole-image count.
+
+### Specialization refusal classes over the complete corpus
+
+Using each definition's **final** diagnostic in job 580, one definition ends at
+unsupported variadic `__SCT__WARN_trap` arguments and 25 end at an unreachable
+instruction. All 26 also contain native-sequence markers. Full logs mention
+variadic arguments in 1,660 definitions and unreachable instructions in 26;
+those overlapping incidences are not the final refusal classes.
+
+The sampled unreachable block in `handle_exit_race` is a post-exit EFAULT block:
+its retained IR has a `callbr` whose inline assembly writes `__ex_table` and names
+the exceptional successor. Ordinary BPF CFG reachability omits that native edge.
+Deleting such a block as ordinary dead code would erase the original fault path.
+Native-sequence proofs remain pending; none was built or connected. CORE owns
+the generic variadic-declaration/BTF repair for the composition product, with the
+same diagnostics supplied in its handoff. These classes provide no demonstrated
+verified gain outside the marker set.

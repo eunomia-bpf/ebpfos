@@ -408,9 +408,9 @@ verified-measurement-controls:
 	  tools/eval/test_measure.py::Measurement::test_verifier_rejection_is_trusted_before_boot_and_backend_failure_is_native \
 	  tools/eval/test_measure.py::Measurement::test_build_verdicts_are_published_before_boot_and_survive_boot_failure
 
-verified-measurement:
+verified-measurement: $(IN)/inventory.stamp
 	$(PYTHON) -m tools.eval measure --config $(IN)/measurement.json \
-	  --verification-census $(CENSUS) --out experiments/measure \
+	  --verification-census $(or $(CENSUS),$(patsubst %/entries.csv,%,$(lastword $(sort $(wildcard $(RAW)/verified-census-*/entries.csv))))) --out experiments/measure \
 	  --raw $(RAW)/measure-verification-$$(date -u +%Y%m%dT%H%M%SZ)
 
 measurement-republish:
