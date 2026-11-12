@@ -1990,3 +1990,33 @@ declaration.
 The same unit also has `unreachable insn 77820`, a dangling instruction after
 the specialization's branch removal. Both are real and both are in that arm's
 own body; the generic arm has neither.
+
+### The specialization pair judged in full
+
+Judged on the two packaged objects (`generic` as baseline, `specialized` as
+candidate), the four strict conditions give a real, partly unfavourable
+verdict:
+
+| condition | verdict | evidence |
+|---|---|---|
+| `duplicated_objects` (baseline) | **pass** | 1,363 definitions over one object, none repeated |
+| `duplicated_objects` (candidate) | **pass** | 1,375 definitions over one object, none repeated |
+| `only_tunables` | **fail** | 1 of 1 objects differ, **0 method bodies differ** |
+| `removed_reachable_code` | **fail** | 1,363 definitions in the image, 1,375 in the candidate; 12 dropped |
+| `handwritten_wrappers` | unknown | 85 candidate symbols are not image symbols (scalar-computation locals) |
+| `removes_reachable_code` (cells) | **pass** | 0 of 12 selected-arm cells zero or short |
+
+Two conclusions, both material to the claim and neither favourable as stated:
+
+1. **The specialization currently changes scalar constants, not method
+   bodies.** `only_tunables` fails because the check requires more than one
+   method body to differ; zero do. So "specialized per file" today means the
+   scalar-computation results differ, not that a different body runs.
+2. **The candidate carries 12 definitions the image does not have, and drops
+   none of the image's** — the count grows 1,363 to 1,375, and the check's
+   "dropped" list is the image-side residue of that difference. No image
+   definition lost its body.
+
+The first is the substantive gap: the arm is correct and boots, but the
+specialization it embodies is a constant folding, not a body selection. That is
+what a real specialization arm has to change.
