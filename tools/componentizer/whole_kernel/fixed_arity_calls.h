@@ -81,7 +81,21 @@ inline unsigned fixedArityCalls(llvm::Module &module) {
         const std::string name = clones.empty() ? originalName
             : originalName + ".arity" + std::to_string(clones.size());
         if (name != originalName) clone->setName(name);
-        if (auto *scope = function->getSubprogram()) {
+        // The original may be an implicit declaration with no debug record
+        // at all - the module only ever calls it - so the clone builds one
+        // from the module's own compile unit. Without it the backend emits no
+        // BTF row, and the loader resolves a .ksyms extern through BTF.
+        DISubprogram *scope = function->getSubprogram();
+        if (!scope)
+          if (auto *units = module.getNamedMetadata("llvm.dbg.cu"))
+            if (units->getNumOperands()) {
+              auto *unit = cast<DICompileUnit>(units->getOperand(0));
+              scope = DISubprogram::get(module.getContext(), unit->getFile(), name, name,
+                                        unit->getFile(), 0, nullptr, 0, nullptr, 0, 0,
+                                        DINode::FlagPrototyped, DISubprogram::SPFlagZero,
+                                        nullptr, nullptr, nullptr, nullptr, nullptr, nullptr);
+            }
+        if (scope) {
           SmallVector<Metadata *, 4> annotations;
           annotations.push_back(MDTuple::get(module.getContext(), {
               MDString::get(module.getContext(), "btf_decl_tag"),
@@ -93,7 +107,7 @@ inline unsigned fixedArityCalls(llvm::Module &module) {
               scope->getLine(), scope->getType(), scope->getScopeLine(),
               scope->getContainingType(), scope->getVirtualIndex(),
               scope->getThisAdjustment(), scope->getFlags() & ~DINode::FlagAllCallsDescribed,
-              flags, nullptr, scope->getTemplateParams(), scope->getDeclaration(),
+              flags, scope->getUnit(), scope->getTemplateParams(), scope->getDeclaration(),
               nullptr, scope->getThrownTypes(), MDTuple::get(module.getContext(), annotations)));
         }
         // Only the argument-independent attributes carry over: the original's

@@ -2139,3 +2139,31 @@ So the remaining step is localised but in a different file than first assumed:
 give each arity clone its BTF row in the `.ksyms` normalization, with the base
 symbol's prototype. The lowering itself is done and committed; only the row is
 missing.
+
+##### Why the arity externs cannot be named separately (chain traced)
+
+Traced end to end:
+
+1. At codegen time the module has **no `declare @__SCT__WARN_trap` at all** — it
+   is only ever called, so LLVM holds an implicit declaration with no debug
+   record.
+2. The pass creates one fixed-argument clone per arity and gives each a
+   `DISubprogram` (built from the module's own compile unit when the original
+   has none) plus a `ksym:name:__SCT__WARN_trap` decl tag.
+3. The emitted `.BTF` still has **no FUNC or VAR row for any arity name**,
+   though every name is an extern symbol in the symtab.
+4. The reason is structural: this pipeline builds BTF **from the image**
+   (`tools/componentizer/btf/btf_debug_types.h` turns image BTF into IR debug
+   types), and the kernel image knows one `__SCT__WARN_trap`. An extern name
+   that the image does not have gets no row, whatever IR the pass produces.
+
+So a fixed-argument clone with its own name needs the image BTF extended by one
+row per arity — a real but contained change in the BTF assembly, not in the
+lowering. Two alternatives, both cheaper:
+
+- keep one clone with the **base** name at the arity most sites use (41 of 65
+  sites are arity 2) and leave the rest; or
+- extend the image BTF with the extra rows.
+
+The lowering itself is done: 65 sites, six arities, no variadic declaration,
+and the "function with variable args is unsupported" refusal is gone.
