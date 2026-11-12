@@ -329,6 +329,61 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object *pr
                        return (a.path ? *a.path : std::string()) <
                               (b.path ? *b.path : std::string());
                      });
+    // Constants from one file are linked together, once. The candidate
+    // declares 444 external constants in this chain and each of them linked
+    // the same 1,558-global source module, so its type graph entered the
+    // candidate's context 444 times (measured: 6.1 GB and a segfault). Name
+    // every wanted constant on one link instead. The set is removed from
+    // `pending` before the per-item loop runs, so the loop skips them.
+    {
+      std::map<std::string, std::vector<const PendingImport *>> byFile;
+      for (auto &item : pending)
+        if (item.constant && item.path) byFile[*item.path].push_back(&item);
+      for (auto &[path, items] : byFile) {
+        bool any = false;
+        for (auto *item : items) {
+          auto *declaration = module->getGlobalVariable(item->name, true);
+          if (declaration && declaration->isDeclaration()) { any = true; break; }
+        }
+        if (!any) continue;
+        std::unique_ptr<Module> source;
+        if (objects && path == objectSource) {
+          source = CloneModule(*objects);
+          source->setModuleIdentifier(objects->getModuleIdentifier());
+        } else {
+          source = parseIRFile(path, diagnostic, module->getContext());
+        }
+        if (!source) continue;
+        source->setModuleInlineAsm("");
+        std::set<std::string> wanted;
+        for (auto *item : items) {
+          if (source->getGlobalVariable(item->name, true)) wanted.insert(item->name);
+          else if (source->getGlobalVariable(item->essential, true)) wanted.insert(item->essential);
+        }
+        // Keep the constants this link wants and the definitions they carry;
+        // everything else in the file is irrelevant to it.
+        for (GlobalVariable &global : make_early_inc_range(source->globals()))
+          if (!wanted.count(global.getName().str()) && !global.getName().starts_with("llvm.") &&
+              !ebpfos::permitsConstantPoolCopy(global))
+            global.setInitializer(nullptr);
+        for (Function &function : *source) function.deleteBody();
+        if (auto *flags = source->getModuleFlagsMetadata()) source->eraseNamedMetadata(flags);
+        if (Linker::linkModules(*module, std::move(source), Linker::Flags::LinkOnlyNeeded))
+          return false;
+        for (auto *item : items) {
+          attempted.insert(item->name);
+          if (auto *here = module->getGlobalVariable(item->name, true))
+            if (here->hasInitializer()) {
+              here->setLinkage(GlobalValue::InternalLinkage);
+              here->setUnnamedAddr(GlobalValue::UnnamedAddr::Global);
+            }
+        }
+        if (imported) *imported = true;
+      }
+      pending.erase(std::remove_if(pending.begin(), pending.end(),
+                                   [](const PendingImport &item) { return item.constant; }),
+                    pending.end());
+    }
     size_t itemIndex = 0;
     for (auto &item : pending) {
       auto &name = item.name;
