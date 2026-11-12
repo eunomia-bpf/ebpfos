@@ -113,6 +113,10 @@ def main():
     parser.add_argument('--kernel', type=Path, default=ROOT/'kernel')
     parser.add_argument('--whole-closure', action='store_true',
                         help='splice every definition of the closure, so the version differs across it')
+    parser.add_argument('--agent-source', type=Path,
+                        help='a file holding an agent-authored definition of the holder; its '
+                             'text replaces the image definition in the candidate, through '
+                             'the same splice, compile and verifier path as a release')
     parser.add_argument('--accepted', type=Path,
                         help='probe_release.py accepted.json: take each file from the furthest release it accepts')
     args = parser.parse_args()
@@ -150,8 +154,19 @@ def main():
         release = (choice if isinstance(choice, str) else (choice or [args.release])[0]) \
             if accepted else args.release
         used[path] = release
-        updated, replaced, missing = splice(original, release_text(args.kernel, release, path), names,
-                                            whole=args.whole_closure)
+        # An agent-authored definition enters through the same splice: only the
+        # definition text differs, so preparation, compilation and
+        # verification are the image's own path in both versions.
+        if args.agent_source:
+            agent = args.agent_source.resolve()
+            if len(names) != 1:
+                raise SystemExit('--agent-source needs one definition; the holder has %s'
+                                 % ', '.join(names))
+            other = agent.read_text()
+            release, used[path] = 'agent', 'agent'
+        else:
+            other = release_text(args.kernel, release, path)
+        updated, replaced, missing = splice(original, other, names, whole=args.whole_closure)
         entries, baseline_work = build(tree, out, path, names, original, 'baseline')
         entries, candidate_work = build(tree, out, path, names, updated, 'candidate')
         kinds = {label: call_kinds(work/'package'/'object-0.o'

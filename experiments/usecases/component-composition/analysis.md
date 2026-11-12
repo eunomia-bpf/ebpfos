@@ -2331,3 +2331,42 @@ This is the composition claim in the form the paper needs: two different
 components, each with a behaviourally different body, published into one
 process's scope at the same time, while a second unmodified process keeps the
 image's bodies and neither process stops.
+
+### The agent-authored source route: built, and blocked by an incremental trigger
+
+Two additions are in place and work up to the compile:
+
+- `version.py --transform agent:PATH --script FILE` runs a caller-supplied
+  command list over the unit's IR, so an agent's edit enters the same
+  prepare → emit path as a compiler transformation.
+- `versions.py --agent-source FILE` splices an agent-authored definition of the
+  holder into the image's own copy of the translation unit and builds both
+  versions through `source_proposal.prepare`, so compile, verifier and
+  packaging are the image's own in both.
+
+`experiments/usecases/component-composition/agent-variants/filemap_get_entry.c`
+is such a variant: the same contract, with the confirming `xas_reload` and the
+reference-drop removed from the hit path.
+
+**The splice lands and the compile does not see it.** Measured on
+`raw/components/agent-filemap-20261112e`:
+
+| artefact | result |
+|---|---|
+| `candidate/source/mm/filemap.c` | contains the agent's text (grep finds it) |
+| `candidate/overlay-filemap.c.json` | maps `kernel/mm/filemap.c` to that file, `use-external-name: false` |
+| candidate `prepared/76/load.bc` | **byte-identical** to the baseline's, and still contains `xas_reload` |
+| candidate `package/object-0.o` | **byte-identical** to the baseline's |
+
+So the overlay is written and passed with `-ivfsoverlay`, and the unit is not
+recompiled from it. The proposal makefile lists the overlay's
+`external-contents` as a dependency, so this is the same class as
+`docs/lessons/incremental-rule-loses-its-trigger.md`: a rule whose dependency
+is recorded, but whose recipe still finds the file unchanged because the tree's
+build directory holds a copy the include path prefers.
+
+Until that is fixed, the honest statement is that **the agent-authored route is
+built and its splice verified, and its compile step has not been made to notice
+the change** — so the composition boots above use the tree's own whole-closure
+transformation, whose `code_changed` is measured (`528 → 2,640` and
+`2,656 → 6,456` bytes), not an agent's text.

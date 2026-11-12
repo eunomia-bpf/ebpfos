@@ -55,7 +55,18 @@ def code(path):
     return sections, calls
 
 
-def transform_commands(tree, kind):
+def transform_commands(tree, kind, script=None):
+    """The commands that rewrite one unit's IR.
+
+    `agent:<path>` runs a caller-supplied script of commands, which is how a
+    variant written for a scope enters the same path as a compiler
+    transformation: the script receives {input} and {output} and produces the
+    unit that is emitted, so nothing about preparation, emission or
+    verification differs between an agent's version and a tool's.
+    """
+    if kind.startswith('agent:') and script:
+        return [[argument for argument in command]
+                for command in json.loads(Path(script).read_text())]
     if kind.startswith('unroll'):
         return [[str(tree/'compiler/version-object'), '{input}', '{output}', '', '--unroll-count=4'],
                 ['opt-18', '-passes=loop-unroll', '-unroll-runtime', '-unroll-allow-partial',
@@ -63,13 +74,13 @@ def transform_commands(tree, kind):
     return []
 
 
-def candidate(tree, entry, kind, out, bindings):
+def candidate(tree, entry, kind, out, bindings, script=None):
     """Transform one census unit and emit it as the tree's preparation does."""
     folder = Path(entry['object']).parent
     work = out/folder.name
     work.mkdir(parents=True, exist_ok=True)
     current = folder/'load.bc'
-    for index, command in enumerate(transform_commands(tree, kind)):
+    for index, command in enumerate(transform_commands(tree, kind, script)):
         output = work/f'transform-{index}.bc'
         run(work, f'transform-{index}', [str(arg).replace('{input}', str(current)).replace(
             '{output}', str(output)) for arg in command])
@@ -99,7 +110,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--holder', required=True)
-    parser.add_argument('--transform', choices=('unroll', 'isa-v3', 'unroll-isa-v3'), required=True)
+    parser.add_argument('--transform', required=True,
+                        help='unroll | isa-v3 | unroll-isa-v3 | agent:PATH (a JSON list of '
+                             'commands over {input}/{output})')
+    parser.add_argument('--script', type=Path,
+                        help='for --transform agent:PATH, the JSON command list')
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
     tree = args.tree.resolve()
@@ -114,7 +129,8 @@ def main():
     bindings = {int(line['old_id']): {key: int(value) for key, value in line.items()}
                 for line in csv.DictReader((tree/'raw/bindings.log').open())}
     baseline = [produced[name] for name in methods]
-    changed = [candidate(tree, entry, args.transform, out/'candidate-units', bindings) for entry in baseline]
+    changed = [candidate(tree, entry, args.transform, out/'candidate-units', bindings,
+                         args.script) for entry in baseline]
     prepare_image(baseline, out/'baseline', frame_reader=frames, pack_objects=True)
     prepare_image(changed, out/'candidate', frame_reader=frames, pack_objects=True)
     rows, closure = [], set()
