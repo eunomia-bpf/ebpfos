@@ -4,6 +4,26 @@ import re
 # An admission note: "func#N relies on verifier option A" (docs/design/verifier-scope.md).
 ADMISSION = re.compile(r"^func#\d+ relies on verifier option [A-F]\b")
 
+DIAGNOSTIC = re.compile(r"native sequence requires|eBPFOS component context range crosses|Tracing programs must provide btf_id|invalid mem access|invalid access to|access beyond|type=.*expected=|invalid bpf_context|"
+    r"not allowed|disallowed|prohibited|unsupported|unreleased reference|recursive call|infinite loop|back-edge|"
+    r"too (?:many|large|complex)|out of bounds|not a scalar|exceeds|unbounded|must be|expected.*(?:type|pointer)|"
+    r"unrecognized|unknown opcode|invalid func|invalid.*BTF|BTF.*invalid|callback function not static|last insn is not an exit or jmp|"
+    r"is not a global function|arg\d+ in \S+\(\) is not a pointer to context|pointer store:|misaligned access|Possibly NULL pointer passed to trusted arg\d+|map is exclusively owned by another BPF program|write into map forbidden|only read is supported|"
+    r"arg#\d+ pointer type .* must point to scalar, or struct with scalar|arg#\d+ nonzero byte count requires a non-NULL buffer|"
+    r"^Boolean result is not zero or one$|^R\d+ native input has only its low \d+ bits initialized$|"
+    r"^kernel global store (?:requires|lacks)|^struct \S+ doesn't have field at offset \d+|"
+    r"^callx requires a non-NULL|kfunc btf_id \d+ is not registered as a KOperation|"
+    r"^native function \S+ requires a complete memory contract$|"
+    r"bad relo|undefined symbol|failed to (?:resolve|find BTF|find the address for kernel symbol)|not supported|do not support|"
+    r"^Attaching tracing programs to function '.*' is rejected\.|"
+    r"^Attaching \S+ to __noreturn function '.*' is rejected\.|"
+    r"^sleepable global function .* called in non-sleepable prog\b|"
+    r"^kernel func \S+ requires RCU critical section protection\b|"
+    r"^R\d+ tried to subtract pointer from scalar\b|"
+    r"^kernel btf_id\s*\d+ is not a function\b|"
+    r"return value not void or scalar|replacement requires a scalar or void result|\bR\d+ !read_ok\b|invalid|cannot", re.I)
+
+
 
 def message(text):
     lines = text.splitlines()
@@ -154,24 +174,7 @@ def verifier_failure(text):
         if lines[n].lstrip().startswith('Validating '):
             last_instruction_line, last_instruction = n, None
             break
-    pattern = re.compile(r"native sequence requires|eBPFOS component context range crosses|Tracing programs must provide btf_id|invalid mem access|invalid access to|access beyond|type=.*expected=|invalid bpf_context|"
-        r"not allowed|disallowed|prohibited|unsupported|unreleased reference|recursive call|infinite loop|back-edge|"
-        r"too (?:many|large|complex)|out of bounds|not a scalar|exceeds|unbounded|must be|expected.*(?:type|pointer)|"
-        r"unrecognized|unknown opcode|invalid func|invalid.*BTF|BTF.*invalid|callback function not static|last insn is not an exit or jmp|"
-        r"is not a global function|arg\d+ in \S+\(\) is not a pointer to context|pointer store:|misaligned access|Possibly NULL pointer passed to trusted arg\d+|map is exclusively owned by another BPF program|write into map forbidden|only read is supported|"
-        r"arg#\d+ pointer type .* must point to scalar, or struct with scalar|arg#\d+ nonzero byte count requires a non-NULL buffer|"
-        r"^Boolean result is not zero or one$|^R\d+ native input has only its low \d+ bits initialized$|"
-        r"^kernel global store (?:requires|lacks)|^struct \S+ doesn't have field at offset \d+|"
-        r"^callx requires a non-NULL|kfunc btf_id \d+ is not registered as a KOperation|"
-        r"^native function \S+ requires a complete memory contract$|"
-        r"bad relo|undefined symbol|failed to (?:resolve|find BTF|find the address for kernel symbol)|not supported|do not support|"
-        r"^Attaching tracing programs to function '.*' is rejected\.|"
-        r"^Attaching \S+ to __noreturn function '.*' is rejected\.|"
-        r"^sleepable global function .* called in non-sleepable prog\b|"
-        r"^kernel func \S+ requires RCU critical section protection\b|"
-        r"^R\d+ tried to subtract pointer from scalar\b|"
-        r"^kernel btf_id\s*\d+ is not a function\b|"
-        r"return value not void or scalar|replacement requires a scalar or void result|\bR\d+ !read_ok\b|invalid|cannot", re.I)
+    pattern = DIAGNOSTIC
     # An option note is an ADMISSION record: the verifier accepted a use under
     # one of the relaxations approved on 2026-10-25 (docs/design/verifier-scope.md).
     # A body that fell to trusted later in the same log fell for the later line.
