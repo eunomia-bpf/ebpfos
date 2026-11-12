@@ -35,7 +35,13 @@ inline bool permitsConstantPoolCopy(const llvm::GlobalVariable &global) {
   // that claims it makes LLVM emit a section named after the symbol, whose
   // R_BPF_64_64 then reads as a map reference.
   llvm::StringRef section = global.getSection();
-  if (!section.empty() && !section.starts_with(".")) return false;
+  // A byte array in such a range is a string literal - __tracepoints_strings
+  // is exactly that - and a version carries its own copy of a literal. Only a
+  // structured object is placed by the linker and read live.
+  auto *literal = llvm::dyn_cast<llvm::ArrayType>(global.getValueType());
+  if (!section.empty() && !section.starts_with(".") &&
+      !(literal && literal->getElementType()->isIntegerTy(8)))
+    return false;
   // `weak_odr` says the same definition exists in other translation units and
   // the linker may pick any one: a kernel object such as shmem_aops or
   // bad_inode_ops carries it, and copying that object gives the version its

@@ -377,7 +377,11 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object *pr
           // shared definition) keeps its external binding, so the version
           // reads the running kernel's object rather than a snapshot.
           if (auto *here = module->getGlobalVariable(item->name, true)) {
-            if (!ebpfos::permitsConstantPoolCopy(*here)) {
+            // A byte-array literal keeps its own definition: it is copied, not
+            // bound. Only a structured kernel object becomes a declaration.
+            auto *literal = dyn_cast<ArrayType>(here->getValueType());
+            const bool literalBytes = literal && literal->getElementType()->isIntegerTy(8);
+            if (!literalBytes && !ebpfos::permitsConstantPoolCopy(*here)) {
               // Kernel data: the link brought the provider's definition
               // across, so drop it and leave the candidate's declaration to
               // bind the running kernel's object.
