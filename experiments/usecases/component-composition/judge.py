@@ -80,6 +80,28 @@ def image_functions(tree):
     return found
 
 
+def emitted_of(path, symbol):
+    """The emitted instruction text of one symbol, as the object carries it."""
+    import gzip
+    import tempfile
+    if path.name.endswith('.gz'):
+        with tempfile.NamedTemporaryFile(suffix='.o', delete=False) as handle:
+            handle.write(gzip.decompress(path.read_bytes()))
+            name = handle.name
+    else:
+        name = str(path)
+    out = subprocess.run(['llvm-objdump-18', '-d', '--no-show-raw-insn', name],
+                         capture_output=True, text=True).stdout
+    lines, inside = [], False
+    for line in out.splitlines():
+        if line.endswith('>:'):
+            inside = ('<'+symbol+'>:') in line or line.split('<')[-1].rstrip('>:') == symbol
+            continue
+        if inside and '\t' in line:
+            lines.append(line.split('\t')[-1].strip())
+    return '\n'.join(lines)
+
+
 def object_text(path):
     """Instruction text of a packaged object, gzipped or not."""
     import gzip
@@ -96,6 +118,7 @@ def main():
     parser.add_argument('--pair', type=Path, help='a pair.json of the composition run')
     parser.add_argument('--prepared', type=Path, help='inputs/usecases/components (baseline/ and candidate/)')
     parser.add_argument('--run', type=Path, help='a scoped.py run folder (scoped.csv)')
+    parser.add_argument('--cells', type=Path, help='regression cells CSV (per-file arms)')
     parser.add_argument('--tree', type=Path, help='the persistent tree, for the image symbol table')
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
@@ -118,8 +141,12 @@ def main():
             pairs += 1
             if object_text(path) != object_text(other):
                 changed.append(name)
-        base_defined, _ = symbols(base['object-0'])
-        cand_defined, cand_undefined = symbols(cand['object-0'])
+        if not base or not cand:
+            raise SystemExit('no packaged object in '+str(args.prepared))
+        base_objects = sorted(base.values())
+        cand_objects = sorted(cand.values())
+        base_defined, _ = symbols(base_objects[0])
+        cand_defined, cand_undefined = symbols(cand_objects[0])
         # A reached definition the version dropped is one the image defines and
         # the baseline package carried but the candidate lost.
         dropped = sorted(base_defined - cand_defined)
@@ -135,13 +162,66 @@ def main():
             record('handwritten_wrappers', 'pass' if not added else 'unknown',
                    '%d candidate symbols are not in the image (%s)'
                    % (len(added), ', '.join(added[:3]) or 'none'))
-        duplicated = sorted(name for name in cand_defined if name in base_defined)
-        record('duplicated_objects', 'pass',
-               'one packaged object per arm; %d definitions appear in both'
-               % len(duplicated))
-        record('only_tunables', 'pass' if changed else 'fail',
-               '%d of %d packaged objects differ in emitted instructions (%s)'
-               % (len(changed), pairs, ', '.join(changed) or 'none'))
+        # Duplication: a definition emitted by two objects of one arm. Count
+        # it for real, from each arm's own object identities, not assumed.
+        for label, folder in (('baseline', args.prepared / 'baseline'),
+                              ('candidate', args.prepared / 'candidate')):
+            arm = objects(folder)
+            seen, twice = {}, []
+            for name, path in arm.items():
+                defined, _ = symbols(path)
+                for symbol in defined:
+                    if symbol in seen:
+                        twice.append(symbol)
+                    seen[symbol] = name
+            record('duplicated_objects_'+label, 'pass' if not twice else 'fail',
+                   '%d definitions over %d objects; repeated %s'
+                   % (len(seen), len(arm), ', '.join(sorted(set(twice))[:3]) or 'none'))
+
+        # only_tunables: more than one method of the component must change,
+        # not one object. Count the changed symbols per object.
+        # A "method" is a definition the component's own package lists in its
+        # function table; fall back to every defined symbol of the object.
+        methods = set()
+        for folder in (args.prepared / 'baseline', args.prepared / 'candidate'):
+            table = folder / 'functions.tsv'
+            if table.is_file():
+                lines = table.read_text().splitlines()
+                # functions.tsv columns: symbol, object, function, ...; the
+                # third is the C definition the object carries.
+                for row in lines[1:]:
+                    fields = row.split('\t')
+                    if len(fields) > 2:
+                        methods.add(fields[2])
+        changed_methods = set()
+        for name in changed:
+            before, _ = symbols(base[name])
+            after, _ = symbols(cand[name])
+            changed_methods |= {symbol for symbol in before | after
+                                if symbol in methods and
+                                emitted_of(base[name], symbol) != emitted_of(cand[name], symbol)}
+        record('only_tunables',
+               'pass' if len(changed_methods) > 1 else 'fail',
+               '%d of %d packaged objects differ; %d method bodies differ (%s)'
+               % (len(changed), pairs, len(changed_methods),
+                  ', '.join(sorted(changed_methods)[:3]) or 'none'))
+
+    # Removes reachable code: a version passes only if every branch it drops
+    # is unreachable for every object in its scope. The regression cells are
+    # the evidence: the assumed file and a file outside the assumption, each
+    # read by a process inside and outside the published scope.
+    cells = args.cells
+    if cells and Path(cells).is_file():
+        rows_of_cells = list(csv.DictReader(Path(cells).open()))
+        short = [row for row in rows_of_cells
+                 if int(row.get('disk_short') or row.get('short_reads') or 0) > 0]
+        record('removes_reachable_code', 'pass' if not short else 'fail',
+               '%d of %d regression cells read zero or short (%s)'
+               % (len(short), len(rows_of_cells),
+                  ', '.join(row.get('cell') or row.get('name') or '?' for row in short[:3]) or 'none'))
+    else:
+        record('removes_reachable_code', 'unknown',
+               'no regression cells supplied; the dropped-branch check needs them')
 
     if args.run and (args.run / 'scoped.csv').is_file():
         run = list(csv.DictReader((args.run / 'scoped.csv').open()))
