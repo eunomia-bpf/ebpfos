@@ -431,6 +431,8 @@ def test_export_cli_forwards_inputs_to_shared_guest_transport(tmp_path, monkeypa
     model = dict(type_versions={'t': [dict(fields=[['next', 'ptr(struct item)', 64, 0]])]}, functions={})
     fields, groups = field_type_groups([observed], model)
     assert fields[0]['field_btf_type'] == 'ptr(struct item)' and groups[0]['definitions'] == 1
+    reused = head + '0: (b7) r1 = 0\n1: (79) r7 = *(u64 *)(r1 +8)\n2: (79) r0 = *(u64 *)(r7 +0)\n'
+    assert pointer_origin(reused, 7, 2)['base_register_type'] == 'scalar'
     call = head + "0: (85) call native_result#1\n1: (bf) r8 = r0\n2: (79) r0 = *(u64 *)(r8 +0)\n"
     assert pointer_origin(call, 8, 2)['origin'] == 'call_result'
     spill = head + "0: (7b) *(u64 *)(r10 -8) = r1\n1: (79) r7 = *(u64 *)(r10 -8)\n2: (79) r0 = *(u64 *)(r7 +0)\n"

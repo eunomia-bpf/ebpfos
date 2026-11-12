@@ -243,6 +243,7 @@ def pointer_origin(text, regno, instruction):
             pending = dict(arguments={i: regs.get(i, unknown()) for i in range(1, 6)}, owner=operation[5:])
             for i in range(6):
                 regs[i] = fact('call_result' if i in (0, 3) else 'unknown', index, operation)
+                states[i] = observed.get(i, 'unknown')
             continue
         store = re.match(r'\*\(u(\d+) \*\)\(r(\d+) ([+-])\s*(\d+)\) = (.*)', operation)
         if store:
@@ -267,6 +268,7 @@ def pointer_origin(text, regno, instruction):
         if immediate:
             regs[int(immediate[1])] = fact('immediate', index, operation,
                                           value=int(immediate[2], 0), opcode=code)
+            states[int(immediate[1])] = observed.get(int(immediate[1]), 'scalar')
             continue
         load = re.match(r'[rw](\d+) = \*\(u(\d+) \*\)\(r(\d+) ([+-])\s*(\d+)\)', operation)
         if load:
@@ -281,6 +283,7 @@ def pointer_origin(text, regno, instruction):
                              base_source_argument_owner=address.get('source_argument_owner', ''),
                              field_width_bits=int(width))
             regs[int(dest)] = dict(value)
+            states[int(dest)] = observed.get(int(dest), 'scalar')
             continue
         arithmetic = re.match(r'r(\d+) ([+-])= (-?\d+)$', operation)
         if arithmetic:
@@ -292,6 +295,7 @@ def pointer_origin(text, regno, instruction):
         dest = re.match(r'[rw](\d+) (?:=|[+*/&|^<>-]+=)', operation)
         if dest:
             regs[int(dest[1])] = fact('unknown', index, operation)
+            states[int(dest[1])] = observed.get(int(dest[1]), 'unknown')
     result = dict(regs.get(regno, unknown()))
     result['failure_owner'] = owner
     return result

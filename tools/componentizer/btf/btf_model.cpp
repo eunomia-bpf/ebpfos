@@ -253,7 +253,9 @@ std::string BtfModel::summaryShape(uint32_t id) {
   auto *t=type(id);auto n=nominal(id,false);
   if(!n.empty())return n;
   if(btf_is_ptr(t))return "ptr("+summaryShape(t->type)+")";
-  if(btf_is_mod(t) || btf_is_typedef(t) || btf_is_type_tag(t))
+  if(btf_is_typedef(t) || btf_is_type_tag(t))
+    return lower(kindName(btf_kind(t)))+" "+name(id)+"("+summaryShape(t->type)+")";
+  if(btf_is_mod(t))
     return lower(kindName(btf_kind(t)))+"("+summaryShape(t->type)+")";
   if(btf_is_array(t))return "array["+std::to_string(btf_array(t)->nelems)+"]("+summaryShape(btf_array(t)->type)+")";
   // Anonymous composite/function graphs are deliberately represented by their
