@@ -1861,3 +1861,5 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-12 18:57Z: "以后说 osdi 我是问你投稿类似 OSDI 的顶会要怎样改进论文, 以这个为标准"
 
 - 2026-11-12 18:58Z (quoting the coordinator's memory line that the eBPFOS paper would be changed directly): "eBPFOS 论文直接改,不再等同意。论文不能改. 除非我同意."
+
+- 2026-11-12 19:00Z: "我们要求 12.1 挂 website 完稿, 按照 osdi 的标准要求."
