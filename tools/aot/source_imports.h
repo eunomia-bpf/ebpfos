@@ -408,6 +408,30 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object *pr
               global.eraseFromParent();
         }
         if (auto *flags = source->getModuleFlagsMetadata()) source->eraseNamedMetadata(flags);
+        // A source-objects module is x86 while the candidate is BPF, and
+        // linking the two makes the linker merge two layouts (it warns, and
+        // then crashed with SIGSEGV on this chain, 2026-11-12). A data import
+        // needs no instructions at all, so hand the linker a module of the
+        // candidate's own layout carrying just the copied initializers.
+        if (Triple(source->getTargetTriple()) != Triple(module->getTargetTriple()) &&
+            !copied.empty()) {
+          auto data = std::make_unique<Module>("source-data", module->getContext());
+          data->setTargetTriple(module->getTargetTriple());
+          data->setDataLayout(module->getDataLayout());
+          for (auto &constant : copied) {
+            auto *other = source->getGlobalVariable(constant, true);
+            if (!other || !other->hasInitializer()) continue;
+            auto *here = module->getGlobalVariable(constant, true);
+            if (!here) continue;
+            auto *moved = new GlobalVariable(*data, other->getValueType(), other->isConstant(),
+                                            GlobalValue::ExternalLinkage, other->getInitializer(),
+                                            constant, nullptr, other->getThreadLocalMode());
+            moved->copyAttributesFrom(other);
+            moved->setSection(other->getSection());
+            moved->setComdat(nullptr);
+          }
+          source = std::move(data);
+        }
       } else {
         auto *declaration = module->getFunction(name);
         StringRef essential = item.essential;
