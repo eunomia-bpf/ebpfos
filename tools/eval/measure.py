@@ -803,9 +803,9 @@ def publish_measurement(config, output, raw, rows, status, error, stage, definit
     refusals = histogram = None
     if tree and Path(tree).is_dir():
         from tools.eval.refusals import histogram_table, refusal_histogram
-        from tools.eval.refusals import trusted_definitions
         refusals, entries = refusal_histogram(Path(tree), report/'refusal-histogram.csv',
-                                             trusted_definitions(Path(tree)))
+                                             {row['function'] for row in rows
+                                              if row['tier'] == 'trusted'})
         histogram = (refusals, entries)
     receipt = dict(status=status, stage=stage, error=error, raw=str(raw),
                    definition_image=definition_image,

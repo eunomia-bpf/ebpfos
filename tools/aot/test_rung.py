@@ -196,6 +196,13 @@ def test_make_tree_sync_extraction_and_retained_native_inputs(tmp_path, monkeypa
     before = snapshot()
     sync(tree, kernel)
     assert snapshot() == before
+    # The old copy-edit invocation must never mutate the canonical checkout.
+    edit = (kernel/'edit.c').read_bytes()
+    rejected = subprocess.run(['sh', str(rung.ROOT/'experiments/edit-loop/edit_loop.sh'),
+                               str(tree), 'edit.c', 's/dirty/changed/', str(tmp_path/'raw')],
+                              capture_output=True, text=True)
+    assert rejected.returncode == 2 and (kernel/'edit.c').read_bytes() == edit
+    assert not (tmp_path/'raw').exists()
     # One parsed module feeds both workers; the driver keeps stable unit
     # files and emits no bitcode for units identical to the previous run.
     from tools.aot.extract_units import extract

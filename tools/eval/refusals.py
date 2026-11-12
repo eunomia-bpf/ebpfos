@@ -9,6 +9,7 @@ import ast
 from collections import Counter, defaultdict
 import csv
 from concurrent.futures import ProcessPoolExecutor
+from multiprocessing import get_context
 import gzip
 import json
 import os
@@ -410,7 +411,8 @@ def trusted_classes(tree, output, trusted=None):
     # on completion order.
     # A process, not a thread: the classification is Python-level regex work
     # and holds the interpreter lock, so threads kept one core busy.
-    with ProcessPoolExecutor(max_workers=os.cpu_count() or 8) as pool:
+    with ProcessPoolExecutor(max_workers=min(os.cpu_count() or 8, max(1, len(folders))),
+                             mp_context=get_context('spawn')) as pool:
         results = list(pool.map(classify_loads, folders, chunksize=1))
     for local_entries, found in results:
         entries.update(local_entries)

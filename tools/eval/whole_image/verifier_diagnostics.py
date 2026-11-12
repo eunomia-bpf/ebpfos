@@ -331,19 +331,20 @@ def origin_batch(path):
 
 def census_origins(census, output, export_manifest):
     """Classify retained refusals; neither load programs nor change tier decisions."""
-    import csv
     import json
     from collections import Counter
     from concurrent.futures import ProcessPoolExecutor
+    from multiprocessing import get_context
     import os
     from pathlib import Path
     from tools.aot.census_export import target_function_rows
-    from tools.aot.elf import ELF
     batches = sorted(census.glob('batch-*/objects/verifications.json'))
     # Normal censuses already retain independent batch records. Parse and
     # trace them on workers, avoiding a single-core pass over the joined log.
-    with ProcessPoolExecutor(max_workers=os.cpu_count() or 8) as pool:
-        results = list(pool.map(origin_batch, batches or [census/'diagnostics.json']))
+    inputs = batches or [census/'diagnostics.json']
+    with ProcessPoolExecutor(max_workers=min(os.cpu_count() or 8, len(inputs)),
+                             mp_context=get_context('spawn')) as pool:
+        results = list(pool.map(origin_batch, inputs))
     classified = [row for origins, _ in results for row in origins]
     rows = [row for _, entries in results for row in entries]
     baseline = json.loads(export_manifest.read_text())

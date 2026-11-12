@@ -43,7 +43,7 @@ than a second source of module ownership.
 | Open component versions and publish entry links | [runtime/link/component_version.py](../runtime/link/component_version.py) |
 | Prepare source layout updates | [runtime/link/layout_update.py](../runtime/link/layout_update.py) |
 | Prepare native source imports | [runtime/native/native_imports.py](../runtime/native/native_imports.py) |
-| Build configured images in the persistent make tree | [tools/aot/tree.mk](../tools/aot/tree.mk), [pipeline_run.sh](../experiments/edit-loop/pipeline_run.sh) |
+| Build configured images in the persistent make tree; time committed edits through the same runner | [tools/aot/tree.mk](../tools/aot/tree.mk), [pipeline_run.sh](../experiments/edit-loop/pipeline_run.sh), [edit_loop.sh](../experiments/edit-loop/edit_loop.sh) |
 | Wall time against busy cores per pipeline stage, from the step sampler | [tools/aot/step_profile.py](../tools/aot/step_profile.py) |
 | Kernel zeroing and fill paths from user space, Native against compiled | [experiments/correctness/widen/run.py](../experiments/correctness/widen/run.py) |
 | The live transaction of the measurement (every entry published through the component entry points, then restored, per export batch) | [experiments/measure/live_transaction.py](../experiments/measure/live_transaction.py) |
@@ -76,7 +76,7 @@ Standalone verifier work is indexed by [verifier/README.md](../verifier/README.m
 | Evaluation command | `tools/eval/__main__.py`, `tools/eval/commands.py` | Dispatch evaluation to the shared compiler, runtime and guest libraries. |
 | Common host operations | `tools/common.py` | Shared command logs, labeled and text ledgers, ordered worker maps and scoped file locks. |
 | Build and test entry points | `Makefile`, `conftest.py`, `pytest.ini` | Build targets, test configuration and shared collection behavior. |
-| Persistent edit loop | `tools/aot/tree.mk`, `tree.py`, `units.mk` | Git-delta kernel sync, Kbuild and per-unit make dependencies in the shared configuration tree. |
+| Persistent edit loop | `tools/aot/tree.mk`, `tree.py`, `units.mk` | Alias the sole kernel submodule; use Kbuild and per-unit make dependencies in the shared configuration tree. |
 | Formal model | `formal/` | Lean definitions and proofs; its design and paper have their own owners. |
 
 ## Compiler
@@ -121,7 +121,7 @@ from source compilation to native-section replacement.
 
 | Module | Path | Responsibility |
 |---|---|---|
-| AOT configuration, stock baselines and native builds | `tools/aot/tree.mk`, `tree.py`, `rung.py`, `build.py` | Reuse config and Native products by kernel/config/compiler inputs across requests; build from the read-only kernel-tree export in `store/kernel/`; normalize source/build debug roots and build timestamps; serialize links in the shared Kbuild folder; retain matching Native/source inputs. |
+| AOT configuration and native builds | `tools/aot/tree.mk`, `tree.py`, `rung.py`, `build.py` | Reuse config and Native products by kernel/config/compiler inputs across requests; build from the project's sole kernel submodule; normalize source/build debug roots and build timestamps; serialize links in the shared Kbuild folder; retain matching Native/source inputs. |
 | AOT image link | `tools/aot/link.py`, `ld.py`, `place_sections.py`, `native_sections.py` | Substitute emitted function sections through the ordinary kernel image link. |
 | AOT compiler support | Remaining `tools/aot/` passes and utilities | Prepare constants, function sections, patch/unwind records and import diagnostics. |
 | AOT export runtime | `runtime/aot/` | Build-time loader/JIT export, runtime capture and native execution controls. |
