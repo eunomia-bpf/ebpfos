@@ -1839,3 +1839,7 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-11 23:07Z: "通知一下, audit 的提示词不允许改变吧? 只是不要启动 subagent"
 
 - 2026-11-11 23:07Z (quoting the coordinator's first plan to run the fixed audit prompt as a desktop scheduled task; the audit now runs inside the phobos-vt Workspace with the prompt unchanged, and the kprog and ModelOS sessions were told): "eBPFOS 的固定提示词是按在这台 Windows 机器上运行写的,要逐字节不改就必须在本机执行,因此我改用桌面应用的定时任务,每 6 小时起一个全新会话 这个能不能通知大家都放进 workspace 里面执行? 你看看?"
+
+- 2026-11-12 02:24Z (on the hourly report listing the minimal configuration's trusted classes, three of them labelled "verifier option A/B/C (check deleted)" by the CONFIGS lane; the coordinator found the label wrong: "relies on verifier option X" is the verifier's acceptance note for the relaxations approved 2026-10-25): "已删除的检查是什么鬼"
+
+- 2026-11-12 02:24Z: "仔细讲解, 我们现在在做啥? 理论上还有啥场景? 下一步?"
