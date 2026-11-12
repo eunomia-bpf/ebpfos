@@ -1,0 +1,19 @@
+class,definitions,top_cause,causes,examples
+other,6393,program of this type cannot use helper bpf_unspec#0,69,unwind_next_frame; mp_irqdomain_free; print_PIC
+pointer_provenance,6327,R1 invalid mem access 'scalar',158,amd_nb_has_feature; hpet_cpuhp_dead; native_restore_boot_irq_mode
+memory_bounds,1708,"invalid access to memory, mem_size=1 off=1 size=1",904,find_isa_irq_apic; strpbrk; x86_pci_root_bus_resources
+memory_write_authority,484,R1 cannot write into rdonly_untrusted_mem,19,apic_update_irq_cfg; its_select_mitigation; setup_xstate_cache
+offset_bounds,357,"R4 is ptr_cpuinfo_x86 invalid variable offset: off=48, var_off=(0x0; 0x1ffffff8)",164,ioapic_mask_entry; intel_find_matching_signature; cpu_show_gds
+loop_bound,341,infinite loop detected at insn 10,81,sys_info_parse_param; serial_putc; hvc_alloc
+call_structure,226,recursive call from __nla_validate_parse() to __nla_validate_parse(),85,acpi_ut_copy_eobject_to_iobject; put_ctx; btf_native_scalar_storage
+verifier_limit,220,The sequence of 65537 jumps is too complex.,2,arch_populate_kprobe_blacklist; acpi_hw_validate_io_block; d_ancestor
+program_context,121,program must be sleepable to call sleepable kfunc _copy_from_user,19,start_creating_user_path; do_utimes; user_path_at
+register_initialization,95,R3 !read_ok,7,dev_err_probe; do_change_type; btf_show
+scalar_argument,52,R1 is not a scalar,4,rcu_check_gp_kthread_expired_fqs_timer; intel_arch_events_quirk; submit_bio_noacct
+no_diagnostic,52,no terminating verifier diagnostic,1,kill_pid_usb_asyncio; xfpregs_get; xstateregs_get
+btf_prototype,41,arg#0 expected pointer to stack or const struct bpf_dynptr,18,bpf_refcount_acquire_impl; bpf_list_push_front_impl; bpf_copy_from_user_str_dynptr
+stack,36,invalid size of register spill,17,uart_get_iso7816_config; perf_event_ksymbol; acpi_tb_print_table_header
+pointer_member_access,34,cannot access ptr member predicate_op with moff 16 in struct acpi_control_state with off 16 size 4,28,acpi_ps_complete_op; acquire_reference_state; acpi_ut_copy_iobject_to_iobject
+btf_metadata,34,struct ctl_table doesn't have field at offset 22,17,acpi_ns_check_acpi_compliance; vp_notify_with_data; acpi_ns_detach_object
+ownership,32,R1 must be referenced or trusted,1,bpf_task_work_ctx_reset; prb_read_valid; fpu_reset_from_exception_fixup
+native_variadic_abi,23,The function __SCT__WARN_trap with variable args is unsupported.,1,futex_lock_pi_atomic; put_task_struct.7832; ip_mc_msfget

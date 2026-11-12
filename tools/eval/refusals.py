@@ -273,13 +273,18 @@ def inventory(config, output):
     return records
 
 
-def refusal_histogram(tree, output):
+def refusal_histogram(tree, output, trusted=None):
     """Every refused definition of the image, grouped by the verifier's own class.
 
     The export keeps each refused program's terminating diagnostic and the shared
     classifier's class on it (tools/aot/export.py). This reads those records:
     it runs no compiler, verifier or guest, and it names the message that
     occurred most often in each class, so a fix starts from the largest class.
+
+    With `trusted` (the names whose final body is trusted, from the image's own
+    placement table), the unit is the definition: a rejected exported entry of
+    a definition that ends verified another way is not a trusted definition, so
+    the classes add up to the trusted count instead of the entry count.
     """
     tree, output = Path(tree), Path(output)
     entries, refused_names = Counter(), set()
@@ -293,7 +298,9 @@ def refusal_histogram(tree, output):
                 continue
             # One definition can be exported as several programs (an entry and
             # its body). Count the definition once per class, as the numbers do.
-            name = entry['function']
+            name = entry['function'].split('__batch_')[0]
+            if trusted is not None and name not in trusted:
+                continue
             if name in refused_names:
                 continue
             refused_names.add(name)
@@ -313,6 +320,24 @@ def refusal_histogram(tree, output):
 
 def cells(value):
     return str(value).replace('|', '\\|').replace('\n', ' ')
+
+
+def trusted_definitions(tree):
+    """Names whose final body in this image is trusted, from its placement table."""
+    tiers = {}
+    # The tree keeps its own runs; a measurement may also have published into
+    # the checkout, which is where a configuration's results folder lives.
+    folders = [tree/'measure/rungs', ROOT/'experiments/measure/rungs']
+    for folder in folders:
+        for path in sorted(folder.glob('*/*/stages/aot-boot-0*.csv')):
+            for row in csv.DictReader(path.open()):
+                if row.get('record') == 'function':
+                    tiers[row['function']] = row['tier']
+        if tiers:
+            break
+    if not tiers:
+        return None
+    return {name for name, tier in tiers.items() if tier == 'trusted'}
 
 
 def histogram_table(rows, entries):
