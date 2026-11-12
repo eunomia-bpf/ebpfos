@@ -21,6 +21,7 @@
 #include <llvm/IR/Module.h>
 #include <map>
 #include <llvm/ADT/STLExtras.h>
+#include "../native_import_names.h"
 #include <string>
 #include <vector>
 
@@ -67,9 +68,20 @@ inline unsigned fixedArityCalls(llvm::Module &module) {
           function->setName(originalName + ".variadic");
           steppedAside = true;
         }
+        // Declarations only: the kernel supplies the body, and one symbol can
+        // carry several declarations in LLVM as long as the names differ. The
+        // first keeps the exact kernel name, which is what the verifier
+        // resolves; the rest are aliases of it under a suffixed name.
         auto *clone = Function::Create(type, function->getLinkage(),
-                                       originalName + (clones.empty() ? "" : ".a" + std::to_string(clones.size())),
-                                       module);
+                                       originalName, module);
+        // The kernel has one symbol and one address for it, whatever the
+        // arity of the call. Each further clone keeps a distinct ELF name and
+        // records the kernel symbol it denotes, so the loader still resolves
+        // it to that address.
+        if (auto *scope = function->getSubprogram()) clone->setSubprogram(scope);
+        if (!clones.empty())
+          renameNativeImport(*clone, originalName + ".arity" + std::to_string(clones.size()),
+                             originalName);
         // Only the argument-independent attributes carry over: the original's
         // parameter attributes describe its own, shorter signature.
         clone->setAttributes(AttributeList::get(module.getContext(),

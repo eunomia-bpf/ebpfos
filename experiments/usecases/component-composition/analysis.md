@@ -2057,3 +2057,24 @@ Measured on the arm's unit after the correction: **560 internal constants, all
 of them string literals with their text; 0 struct copies**; `shmem_aops` and
 `stop_sched_class` external `.ksyms` references. A structured object is placed
 by the linker and read live; a byte array is a literal the version carries.
+
+##### Fixed-arity clones: the naming problem, measured
+
+The pass works as a lowering: on the specialized unit it redirects **65 call
+sites across six arities**, and the object contains no variadic declaration,
+so the verifier's "function with variable args is unsupported" no longer
+applies. Both arms call `__SCT__WARN_trap` this way (the generic arm at six
+arities too), so the defect was never specific to the specialized arm.
+
+What remains is naming. The kernel has one symbol at one address; LLVM will
+not hold two declarations with the same name and different types, so the extra
+arities need distinct names — measured as `__SCT__WARN_trap.arity1`,
+`__SCT__WARN_trap.arity10`, ... The loader resolves a kernel symbol by its
+exact name (`ldimm64 failed to find the address for kernel symbol`), and
+`__SCT__WARN_trap` appears in no export table, so the suffixed names do not
+resolve.
+
+Two sound ways out, neither yet implemented: record the kernel symbol on each
+clone with the existing `renameNativeImport(function, name, actual)` annotation
+and have the exporter honour it, or strip the `.arityN` suffix when resolving.
+The first is preferred — it states the fact once, on the declaration.
