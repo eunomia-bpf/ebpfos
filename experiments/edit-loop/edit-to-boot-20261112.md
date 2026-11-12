@@ -166,12 +166,20 @@ bpf-codegen -mtriple=bpf -mcpu=v4 -filetype=obj --source-invariants \
 and **not** reproduced without `--type-btf`, which is why the first manual
 check returned 0 and the failure looked transient.
 
-The cause was my own arity-clone pass in `bpf_codegen.cpp`: it created a
-`DIBuilder` inside the clone loop, called `finalize()` on it there, and threw it
-away. Finalizing a temporary builder destroys metadata the module still
-references; the corruption surfaced later as a segfault in a different unit.
-With one builder for the whole pass, finalized at its end, the same command on
-the same unit returns 0 (`a11b7f97e2`).
+The retained stack from job 604 identifies
+`BTFDebug::visitSubroutineType` called by `processFuncPrototypes`. The old arity
+lowering created a `DISubprogram` with a null subroutine type for an extern
+without source debug information. Commit `32a48038f6` reuses the existing
+physical ABI describer, constructs fixed-arity debug signatures, and prevents
+the original variadic debug record from overwriting them. Job 606 passed real
+object emission for four signatures with and without packaged debug metadata,
+before `a11b7f97e2` shared a builder across the pass. LLVMContext owns metadata;
+finalizing a temporary DIBuilder does not destroy those nodes. The earlier
+builder-lifetime attribution was incorrect. The later successful replay uses
+the combined changes and establishes no separate builder-lifetime cause.
+
+Raw stack: `raw/verified-package-crash-20261112T215108Z/debugger.log`;
+focused proof: `raw/steps-verified-arity-controls-20261112` in the isolation tree.
 
 So runs 4 and 5 were not mechanical failures of the measurement: they were the
 whole image exercising a compiler change of mine that the specialization arm

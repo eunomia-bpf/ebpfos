@@ -38,9 +38,8 @@ inline unsigned fixedArityCalls(llvm::Module &module) {
     if (function.isDeclaration() && function.isVarArg()) variadic.push_back(&function);
 
   unsigned redirected = 0;
-  // One builder for the whole pass. A temporary builder finalized inside the
-  // loop destroys metadata the module still references, and the corruption
-  // surfaces as a segfault in a later unit (measured 2026-11-12).
+  // Share a builder for the signature tuples. Metadata itself belongs to
+  // the LLVMContext; finalizing a builder does not destroy those nodes.
   std::unique_ptr<DIBuilder> builder;
   for (Function *function : variadic) {
     // Keyed by the parameter types, not just their count: two calls of the
