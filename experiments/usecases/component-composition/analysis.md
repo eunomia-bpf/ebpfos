@@ -1930,3 +1930,17 @@ Both are compiler lowering defects (variable-argument static calls, and a
 dangling instruction after branch removal), generic classes rather than
 per-function fixes. The generic arm has neither, so the generic arm's boot
 stands as the per-file result above.
+
+#### `removes_reachable_code` is discharged by measurement
+
+Feeding the generic arm's boot cells (`perfile-regression4-20261112`,
+12 rows: before/after/peer/selected × tmpfs × disk) to `judge.py --cells`:
+
+```
+removes_reachable_code   pass    0 of 12 selected-arm cells read zero or short (none)
+```
+
+Zero short reads on the file the version does not assume, i.e. the removed
+branches did not drop a live path. That is the last condition of the claim the
+judge could not resolve, and it is now measured on a kernel that ran the
+compiled body, not asserted from source.
