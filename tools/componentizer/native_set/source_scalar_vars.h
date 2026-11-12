@@ -75,7 +75,7 @@ inline std::vector<ComputedScalar> sourceScalarVariables(const char *sourcePath,
           auto name=variable->getLinkageName().empty()?variable->getName():variable->getLinkageName();
           logical&=name==global.getName() &&
               (!variable->isLocalToUnit() || !variable->getLinkageName().empty());
-          auto *meaning=variable->getType();bool found=false;
+          auto *meaning=scalarBasicType(variable->getType());bool found=false;
           for(unsigned id:types.image.find(BTF_KIND_INT,meaning->getName())) {
             std::set<std::pair<unsigned,DIType *>> seen;
             found|=types.describes(id,meaning,seen,false,true);

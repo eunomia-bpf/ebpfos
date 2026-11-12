@@ -5,14 +5,17 @@
 #include <set>
 namespace ebpfos::native_set {
 using namespace llvm;
-inline bool booleanType(DIType *type) {
+inline DIBasicType *scalarBasicType(DIType *type) {
   std::set<DIType *> seen;
   while (auto *derived = dyn_cast_or_null<DIDerivedType>(type)) {
     if (!seen.insert(type).second || (derived->getTag() != dwarf::DW_TAG_typedef &&
-        derived->getTag() != dwarf::DW_TAG_const_type)) return false;
+        derived->getTag() != dwarf::DW_TAG_const_type)) return nullptr;
     type = derived->getBaseType();
   }
-  auto *basic = dyn_cast_or_null<DIBasicType>(type);
+  return dyn_cast_or_null<DIBasicType>(type);
+}
+inline bool booleanType(DIType *type) {
+  auto *basic = scalarBasicType(type);
   return basic && basic->getEncoding() == dwarf::DW_ATE_boolean && basic->getSizeInBits() == 8;
 }
 // Clang describes a C _Bool register through an unsigned i1-to-byte debug

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // The same C state transitions are compiled separately for the native oracle.
-static int ordinary;
+typedef int encoded_word;
+static encoded_word ordinary;
 static int inverse=1;
 static int offset=10;
 static int negative=-3;

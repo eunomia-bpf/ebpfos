@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "debug_scalar_arguments.h"
 #include "source_static_variables.h"
 #include "scalar_storage_expression.h"
 #include "llvm/IR/IRBuilder.h"
@@ -111,7 +112,7 @@ public:
     std::optional<std::string> result;
     for(auto *description:source) {
       auto *variable=description->getVariable();
-      auto *logical=dyn_cast_or_null<DIBasicType>(variable->getType());
+      auto *logical=scalarBasicType(variable->getType());
       if(!logical || !variable->getAnnotations().empty() || !variable->isDefinition() ||
           (logical->getSizeInBits()!=8 && logical->getSizeInBits()!=16 &&
            logical->getSizeInBits()!=32 && logical->getSizeInBits()!=64) ||
@@ -179,7 +180,7 @@ public:
     if(!allocation || allocation->name!=symbol || native.expression.bytes!=expression->bytes ||
         native.expression.factor!=expression->factor || native.expression.constant!=expression->constant)return false;
     for(auto *description:source) {
-      auto *logical=dyn_cast_or_null<DIBasicType>(description->getVariable()->getType());
+      auto *logical=scalarBasicType(description->getVariable()->getType());
       if(!logical || logical->getName()!=native.name || logical->getSizeInBits()!=native.bits ||
           logical->getEncoding()!=native.encoding)return false;
     }

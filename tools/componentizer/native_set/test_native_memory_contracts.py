@@ -336,6 +336,7 @@ int main(void){return 0;}
     run(['llvm-objcopy-18', '--strip-debug', encoded_native, encoded_plain]).stdout
     run(['clang-18', '-O2', '-g', '-S', '-emit-llvm', encoded_source, '-o', encoded_ir]).stdout
     encoded_text=encoded_ir.read_text()
+    assert 'DW_TAG_typedef, name: "encoded_word"' in encoded_text
     for name in ['ordinary','inverse','offset','negative','wide']:
         encoded_text=re.sub(r'(!DIGlobalVariable\(name: "'+name+r'",)(?! linkageName:)',
                             r'\1 linkageName: "'+name+'",',encoded_text)
