@@ -184,6 +184,15 @@ int main(void) { return 0; }
     run([reader, 'vocabulary', native, 'fragments', vocab]).stdout
     run(['llvm-objcopy-18', '--add-section=.BTF=' + str(vocab), native, image]).stdout
     run([encoder, image, vocab, completed, '--retained-storage']).stdout
+    # Native Kbuild already has a nominal graph from pahole. The shared
+    # wrapper must complete it without requiring a second graph encoder.
+    from tools.componentizer.native_set.relink_registered_image import storage_encoder_wrapper
+    detached = tmp_path/'kbuild.btf';detached.write_bytes(vocab.read_bytes())
+    wrapper = tmp_path/'pahole-storage.py'
+    wrapper.write_text(storage_encoder_wrapper(None, pahole=Path('/usr/bin/true'),
+                                              storage_completer=encoder))
+    run([sys.executable, wrapper, '--btf_encode_detached='+str(detached), image]).stdout
+    assert detached.read_bytes() == completed.read_bytes()
     run(['llvm-objcopy-18', '--update-section=.BTF=' + str(completed), image, tmp_path / 'typed-image']).stdout
     run([reader, 'compare', image, tmp_path / 'typed-image']).stdout
     variables = {x['symbol']: x for x in json.loads(run([reader, 'read', tmp_path / 'typed-image']).stdout)}

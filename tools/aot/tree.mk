@@ -356,6 +356,12 @@ verified-global-storage: $(IN)/native.btf
 	  $(RAW)/verified-global-storage-$$stamp.btf --retained-storage \
 	  --source-storage=$(IN)/linked-ir.bc
 
+.PHONY: verified-storage-controls
+verified-storage-controls:
+	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) \
+	  tools/componentizer/native_set/test_native_memory_contracts.py::test_scalar_fragment_read_contract \
+	  tools/aot/test_census.py::test_boot_body_and_native_call_survive_packaging
+
 .PHONY: measurement-republish
 measurement-republish:
 	$(PYTHON) -m tools.eval.measure --out experiments/measure --republish $(REPUBLISH_REPORTS)

@@ -32,6 +32,10 @@ def make_rules(tree, compiler, native, planned=None):
         # Other Native facts still require the configuration. Per-CPU layout
         # is a census input; assembly retains source coordinates and features.
         features = ' $(CONFIG)'+(' $(FEATURES)' if name == 'assembly' else '')
+        # Newly described Native storage must revisit prior scalar address
+        # lowerings even when the source instruction stream is unchanged.
+        if name == 'kernel-globals':
+            features += ' $(NATIVE)'
         # A stage that imports Native readers reruns when their bodies change.
         if name != 'codegen' and 'EBPFOS_NATIVE_BODY_IR' in run.lowering_environment(compiler, passes):
             features += ' $(READERS)'

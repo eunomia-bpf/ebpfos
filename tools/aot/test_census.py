@@ -1334,7 +1334,8 @@ def qualify_stage_make(work):
     compiler = Path('/workspaces/store/trees/edit-loop-native/compiler')
     native = compiler.parent/'inputs/native.vmlinux'
     lower_unit.make_rules(work, compiler, native, planned=[
-        ('assembly', [], 'verify'), ('late', ['abi'], 'ebpfos-abi-debug'),
+        ('assembly', [], 'verify'), ('kernel-globals', [], 'verify'),
+        ('late', ['abi'], 'ebpfos-abi-debug'),
         ('type-names', [], 'verify')])
     make = ['make', '--no-print-directory', '-f', work/'units/stages.mk',
             'T='+str(work), 'C='+str(compiler), 'NATIVE='+str(native),
@@ -1346,16 +1347,23 @@ def qualify_stage_make(work):
         subprocess.run([*make, *map(str, options), target], check=True, stdout=subprocess.DEVNULL)
     def stamps():
         return {name: (unit/(name+'.stamp')).stat().st_mtime_ns
-                for name in ('assembly', 'late', 'type-names', 'codegen')}
+                for name in ('assembly', 'kernel-globals', 'late', 'type-names', 'codegen')}
     build()
     before = stamps()
     product = (unit/'program.o').read_bytes(), (unit/'program.o').stat().st_mtime_ns
     build()
     assert stamps() == before
-    # A newer Native BTF is absent from every lowering edge.
+    # A detached diagnostic BTF is not the kernel's actual type graph.
     (work/'inputs/native.btf').write_bytes(b'new numbering')
     build()
     assert stamps() == before
+    # Actual Native metadata wakes address binding; equal IR leaves every
+    # other stage and the emitted program asleep.
+    build('-W', native)
+    rebound = stamps()
+    assert rebound['kernel-globals'] != before['kernel-globals']
+    assert all(rebound[name] == value for name, value in before.items() if name != 'kernel-globals')
+    before = rebound
     # The exact assembly edge stays asleep when only the CPU layout changes.
     layout.write_text('counter\t384\n')
     build()

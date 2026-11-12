@@ -620,7 +620,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Select boot milestones from Linux's sections and initcall relocations. | [boot_scope.py](../tools/aot/boot_scope.py) |
 | Bind materialized BTF IDs to the final image, never to the build guest. | [btf.py](../tools/aot/btf.py) |
 | Resolve A1's symbolic scalar IDs with the image's ordinary libbpf reader. | [btf_ids.c](../tools/aot/btf_ids.c) |
-| Build native and AOT kernels with the normal Kbuild link and objtool steps. | [build.py](../tools/aot/build.py) |
+| Build native and AOT kernels with Kbuild, completing the Native detached BTF storage through the shared encoder before linking. | [build.py](../tools/aot/build.py) |
 | Build A1 guest artifacts together through CMake against the producer kernel's userspace SDK. | [build_export.py](../tools/aot/build_export.py) |
 | Carry the census compiler's bound runtime captures into its AOT manifest. | [capture_sites.py](../tools/aot/capture_sites.py) |
 | Prepare AOT load bodies directly from Source results; import providers from retained lowered IR on demand, without a full preliminary packaging pass. | [census.py](../tools/aot/census.py) |
@@ -1406,7 +1406,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | One image-driven logical C adapter for every declared native boundary. Generated source is an input to ABI/layout checking, not registration proof. | [record_adapters.cpp](../tools/componentizer/native_set/record_adapters.cpp) |
 | Native backing for generated, image-typed call frames. Only the generated typed acquire/release entries are kfuncs; these untyped internals are not. | [record_frame_memory.c](../tools/componentizer/native_set/record_frame_memory.c) |
 | Bulk native registration metadata from a generated boundary and original BTF. No bodies, prototypes, parameter tags or indirect target sets are invented. | [register_boundary.cpp](../tools/componentizer/native_set/register_boundary.cpp) |
-| Relink native registration/header bodies using retained Linux objects in place. | [relink_registered_image.py](../tools/componentizer/native_set/relink_registered_image.py) |
+| Relink retained Linux objects and provide the shared pahole/storage wrapper, including completion of an already emitted nominal graph. | [relink_registered_image.py](../tools/componentizer/native_set/relink_registered_image.py) |
 | Replay complete export classes on a consumer's native IR and catalogs. | [replay_exports.py](../tools/componentizer/native_set/replay_exports.py) |
 | Preserve source addresses and proven native call ABIs, without entry padding. | [reserve_entry_slots.cpp](../tools/componentizer/native_set/reserve_entry_slots.cpp) |
 | Keep native source initcall order when only standalone objects are rebuilt. | [retained_initcalls.py](../tools/componentizer/native_set/retained_initcalls.py) |

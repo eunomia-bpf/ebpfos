@@ -137,7 +137,9 @@ def storage_encoder_wrapper(encoder, *, btf_source=None, pahole=None, typed_glob
         prefix += ("result = subprocess.run(" + repr([str(pahole.resolve())]) + " + args)\n"
                    "if result.returncode: raise SystemExit(result.returncode)\n")
     prefix += "target = next((x.split('=', 1)[1] for x in args if x.startswith('--btf_encode_detached=')), None)\n"
-    if btf_source is not None:
+    if encoder is None:
+        command = None  # pahole already emitted this image's complete nominal graph.
+    elif btf_source is not None:
         command = repr([str(encoder), str(btf_source.resolve())] +
                        ([str(storage_btf.resolve())] if storage_btf else [])) + " + [target]"
     else:
@@ -157,10 +159,10 @@ def storage_encoder_wrapper(encoder, *, btf_source=None, pahole=None, typed_glob
     if storage_completer is not None:
         if not typed_globals:
             raise ValueError("storage completion requires typed globals")
-        mode = '--retained-storage' if btf_source is not None else '--fresh-storage'
+        mode = '--retained-storage' if btf_source is not None or encoder is None else '--fresh-storage'
         return prefix + ("if target:\n"
-            "    result = subprocess.run(" + command + ")\n"
-            "    if result.returncode: raise SystemExit(result.returncode)\n"
+            + ("    result = subprocess.run(" + command + ")\n"
+               "    if result.returncode: raise SystemExit(result.returncode)\n" if command else "") +
             "    from pathlib import Path\n"
             "    temporary = target + '.complete'\n"
             "    result = subprocess.run(" + repr([str(storage_completer)]) +

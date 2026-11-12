@@ -12,6 +12,7 @@ from tools.componentizer.native_set.compile_original_unit import recipe_commands
 
 from tools.aot.btf import required_ids, resolve
 from tools.aot.x86 import build_decoder
+from tools.aot.outputs import write_if_changed
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -162,6 +163,18 @@ def _stamp(path):
     return path.stat().st_mtime_ns if path.exists() else None
 
 
+def native_storage_encoder(inputs, pahole, native_ir):
+    """Complete Native storage in Kbuild's detached BTF before it is linked."""
+    from tools.componentizer.native_set.relink_registered_image import storage_encoder_wrapper
+    completer = inputs/'complete-global-vars'
+    toolchain.install('complete-global-vars', completer)
+    wrapper = inputs/'pahole-storage.py'
+    write_if_changed(wrapper, storage_encoder_wrapper(None, pahole=Path(pahole),
+        storage_completer=completer, storage_source=native_ir))
+    wrapper.chmod(0o755)
+    return wrapper
+
+
 def _link_mode(work, mode=None):
     """Which link produced the tree's vmlinux.o: 'native' or 'aot'."""
     marker = Path(work)/'.ebpfos-link-mode'
@@ -293,6 +306,9 @@ def _build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fal
     plugin = Path(function_pass).resolve() if function_pass else inputs/'init-sections.so'
     producer = inputs/'lto-sections.so' if function_pass else plugin
     make = ['make', '-C', str(source), 'O='+str(work), 'LLVM=-18', f'-j{jobs}']
+    original_pahole = pahole
+    if not link_only and pahole and native_ir:
+        pahole = native_storage_encoder(inputs, pahole, Path(native_ir).resolve())
     if pahole:
         make.append('PAHOLE='+str(Path(pahole).resolve()))
     if not link_only:
@@ -333,7 +349,8 @@ def _build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fal
         if mode not in ('native', 'aot'):
             _relink(work)
         _link_tools(work, [capture['lto_pass'], ROOT/'tools/aot/ld.py',
-                           os.environ.get('PAHOLE_BINARY', '')], native if mode == 'aot' else None)
+                           os.environ.get('PAHOLE_BINARY', ''), original_pahole,
+                           pahole, inputs/'complete-global-vars'], native if mode == 'aot' else None)
         native_make = [*make, 'LD='+str(ROOT/'tools/aot/ld.py'), 'bzImage', 'vmlinux']
         outputs = [work/'vmlinux.o', work/'vmlinux', work/'arch/x86/boot/bzImage']
         before = [_stamp(output) for output in outputs]
