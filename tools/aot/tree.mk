@@ -417,8 +417,12 @@ measurement-republish:
 	$(PYTHON) -m tools.eval.measure --out experiments/measure --republish $(REPUBLISH_REPORTS)
 
 .PHONY: verified-source-controls verified-source-reemit
-verified-source-controls: native tools $(IN)/exporter/image_export
-	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+verified-btf-reader:
+	mkdir -p $(T)/build/tools/bpf/bpftool
+	$(MAKE) -C $(T)/kernel/tools/bpf/bpftool OUTPUT=$(T)/build/tools/bpf/bpftool/ -j$(JOBS)
+
+verified-source-controls: native tools $(IN)/exporter/image_export verified-btf-reader
+	PATH=$(T)/build/tools/bpf/bpftool:$$PATH PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
 	  --tree $(T) --source-invariants \
 	  --output $(RAW)/verified-source-controls-$$(date -u +%Y%m%dT%H%M%SZ)
 
