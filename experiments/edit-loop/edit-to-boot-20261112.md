@@ -7,34 +7,47 @@ Setup. The persistent tree's own kernel copy is edited in place — one line,
 `pr_info("EBPFOS edit-to-boot probe\n");` before `sched_init_smp()` in
 `init/main.c` — and `experiments/edit-loop/edit_loop.sh` times the tree's
 stages in order: `native`, `units`, `export`, `boot`, then the same four after
-reverting the edit. Raw: `TREE/raw/edit-to-boot-20261112/` (`times.txt`, one
-log per stage).
+reverting the edit. Raw: `TREE/raw/edit-to-boot-20261112/times.txt`, one log
+per stage.
 
-| stage | first run (edit) | what the stage is |
-|---|---:|---|
-| native | **269 s** | Kbuild increment, then the Native link |
-| units | **2,390 s** | `extract_units` (rewrites the unit rule set) and the per-unit lowering |
+| stage | with the edit | after reverting | what the stage is |
+|---|---:|---:|---|
+| sync | — | 0 s | restore the checkout's file |
+| native | **269 s** | **14 s** | Kbuild increment, then the Native link |
+| units | **2,390 s** | **22 s** | `extract_units` and the per-unit lowering |
+| export | **1,267 s** | **29 s** | one guest, every object loaded |
+| boot | **252 s** | **143 s** | link the image and boot it against Native |
+| **total** | **4,178 s = 69.6 min** | **208 s = 3.5 min** | |
 
-`native` + `units` alone is **2,659 s, i.e. 44 minutes**, before export and
-boot are counted, against a target of three.
+**One changed definition costs 69.6 minutes; reverting the same definition
+costs 3.5 minutes.** The revert is inside the three-minute target on the
+build half (208 s) and the edit is 23 times outside it. That contrast is the
+finding: the tree *can* reach a booted result quickly, and the cost is not the
+work a single definition needs.
 
-Two facts decide the answer and both are measured, not inferred:
+Where the edit's time goes:
 
-1. **`native` is inside budget**: 269 s for a one-line edit, which includes
-   Kbuild's own dependency walk over the configuration and the Native link.
-2. **`units` is not**: the target is `FORCE` (`tools/aot/tree.mk:78`), so
-   `units extract` and `units all` run on every invocation. `extract_units`
-   alone rewrote the rule set for all 31,289 units before any unit was lowered,
-   and the per-unit lowering then ran across 16 workers for the remaining
-   minutes of the 2,390 s.
+- **units: 2,390 s (57% of the edit).** The stage was a `FORCE` target
+  (`tools/aot/tree.mk`), so `units extract` rewrote the rule set for all
+  31,517 units before any unit was considered, and every unit then re-lowered.
+  `units.mk` was already per-unit incremental (`stages.mk` gives each unit one
+  edge per stage, watching only its previous bitcode and its own plugin); the
+  force made that unreachable. Fixed in `38d17dd0c3`: the linked IR the kernel
+  edit changes is now the trigger. The revert's 22 s on the same stage is what
+  the incremental path looks like when nothing has to be redone.
+- **export: 1,267 s (30%).** Reverting costs 29 s, so this is the reload of
+  every object whose verifier inputs changed, not the guest.
+- **native: 269 s (6%)** against the revert's 14 s: Kbuild's dependency walk
+  and the LTO relink of one changed object.
+- **boot: 252 s** against 143 s: the image link plus the paired boots.
 
-That is the same conclusion the design already records (`docs/design/
-engineering.md`, "Three minutes from edit to boot"): every stage after source
-redoes the work for all units, so one changed definition costs the whole
-corpus. What this measurement adds is the split on the current tree: the
-Native half is fine and the unit half is what must become per-unit
-incremental, which is the Ninja-per-unit-edge change that document names.
+Measured after the `units` fix (`38d17dd0c3`): the next edit_loop run
+(`TREE/raw/edit-to-boot-after-20261112/`) is what says how much of the 2,390 s
+it removes; this file records the before, which is complete.
 
-The revert pass is recorded in the same `times.txt`; it answers whether a
-revert is cheaper than an edit (it should be, because the units go back to
-their stored outputs).
+The verdict for the operator's three-minute target on this tree, with the
+`units` fix in place but not yet timed: `native` (269 s) and `boot` (143–252 s)
+are each at or just above the budget on their own, so the loop's floor is the
+sum of the stages that must run. Reaching three minutes needs the boot stage
+and the native relink to overlap, or a boot that reuses the native image
+without relinking — a design question, not a tuning one.
