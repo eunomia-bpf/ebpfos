@@ -3,9 +3,32 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from contextlib import contextmanager
 import gzip
 import json
+import os
 from pathlib import Path
 import subprocess
 import time
+
+
+def memory_jobs(requested, *, available_mib=None, per_job_mib=4608, reserve_mib=12288):
+    """Bound parallel compilation by current memory, reserving host headroom."""
+    if available_mib is None:
+        from tools.kvm_guest import available_memory_mib
+        available_mib = available_memory_mib()
+        for directory in (Path('/sys/fs/cgroup'), Path('/sys/fs/cgroup/memory')):
+            limit = directory/('memory.max' if directory.name == 'cgroup' else 'memory.limit_in_bytes')
+            used = directory/('memory.current' if directory.name == 'cgroup' else 'memory.usage_in_bytes')
+            if limit.is_file() and used.is_file() and (value := limit.read_text().strip()) != 'max':
+                remaining = max(0, int(value)-int(used.read_text()))//(1024*1024)
+                available_mib = min(available_mib, remaining) if available_mib is not None else remaining
+    capacity = max(0, (available_mib-reserve_mib)//per_job_mib) if available_mib is not None else 0
+    return min(requested or os.cpu_count() or 1, capacity)
+
+
+def memory_workers(requested):
+    """Wait for one compilation slot rather than spending the host reserve."""
+    while not (workers := memory_jobs(requested)):
+        time.sleep(1)
+    return workers
 
 
 def run_logged(argv, log=None, *, commands=None, record=None, label=None,
@@ -123,3 +146,11 @@ def file_lock(path, operation=None):
     with Path(path).open('a') as stream:
         fcntl.flock(stream, fcntl.LOCK_EX if operation is None else operation)
         yield stream
+
+
+if __name__ == '__main__':
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--memory-jobs', type=int, required=True)
+    options = parser.parse_args()
+    print(memory_workers(options.memory_jobs))

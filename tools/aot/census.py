@@ -10,7 +10,7 @@ import os
 import subprocess
 from pathlib import Path
 
-from tools.common import thread_map
+from tools.common import thread_map, memory_workers
 from runtime.link.pipeline import BackendFailure, PipelineBug, cached_failure, emit, run
 from runtime.link.image import prepare as prepare_image
 from tools.aot.elf import ELF
@@ -250,7 +250,9 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
         else:
             # Retained preparations and historical compressed units supply
             # their existing canonical provider modules.
-            with thread_map(lambda row: package(row, standalone=True), selected, jobs=jobs) as packaged:
+            workers = memory_workers(jobs) if selected else 1
+            print(f'census-unit workers: {workers} (requested {jobs}; 4608 MiB/unit, 12288 MiB reserved)', flush=True)
+            with thread_map(lambda row: package(row, standalone=True), selected, jobs=workers) as packaged:
                 standalone = [record for record, _ in packaged]
             if any(record['status'] != 'prepared' for record in standalone):
                 write_tiers(output/'preparation-failed.csv', standalone, fieldnames=PREPARATION_FIELDS)
@@ -265,7 +267,9 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
             code = [Path(__file__), Path(__file__).parents[2]/'runtime/link/pipeline.py']
             inputs = Inputs(census, native_symbols, providers,
                             (compiler, codegen, type_btf, *([layout] if layout.is_file() else []), *code))
-    with thread_map(package, selected, jobs=jobs) as packaged:
+    workers = memory_workers(jobs) if selected else 1
+    print(f'census-unit workers: {workers} (requested {jobs}; 4608 MiB/unit, 12288 MiB reserved)', flush=True)
+    with thread_map(package, selected, jobs=workers) as packaged:
         results = list(packaged)
     records = [dict(id=row['id'], function=row['function'],
                     native_sections=';'.join(functions.get(row['function'], [])),
