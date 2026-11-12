@@ -14,6 +14,11 @@ $(OUT)/native-subsystems: $(ROOT)/runtime/measure/native_subsystems.c
 	mkdir -p $(OUT)
 	$(CC) -O2 -static -Wall -Wextra -Werror -pthread -D__EXPORTED_HEADERS__ $< -o $@
 
+# The existing instruction-encoding control also runs unchanged in KVM.
+$(OUT)/entry-branches: $(ROOT)/tools/componentizer/component_link/test_native_entry_slots.cpp $(ROOT)/tools/componentizer/component_link/native_entry_slots.h $(ROOT)/kernel/kernel/ebpfos/entry_slot_instruction.h
+	mkdir -p $(OUT)
+	clang++-18 -std=c++17 -O2 -static $< -o $@
+
 # The composition observations: a descriptor crossing processes and a read
 # outstanding across a switched window. One small controller, no wrappers.
 $(OUT)/compose-state: $(ROOT)/experiments/usecases/component-composition/state.c

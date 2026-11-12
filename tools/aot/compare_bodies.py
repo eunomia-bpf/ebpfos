@@ -33,6 +33,7 @@ import re
 import struct
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
@@ -150,12 +151,27 @@ class Image:
         return +found
 
 
+def replacement_entries(function_names, manifest=()):
+    """Canonical linked names come from the actual replacement manifest."""
+    entries = collections.defaultdict(list)
+    for name in function_names:
+        match = ENTRY.match(name)
+        if match:
+            entries[match.group(1)].append(name)
+    for row in manifest:
+        name = row['function']
+        if name in function_names and name not in entries[name]:
+            entries[name].append(name)
+    return entries
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('native', type=Path)
     parser.add_argument('aot', type=Path)
     parser.add_argument('features', type=Path)
     parser.add_argument('--object', type=Path, help="the AOT link's relocatable vmlinux.o")
+    parser.add_argument('--manifest', type=Path, help='bound replacement manifest for canonical function names')
     parser.add_argument('--out', type=Path)
     args = parser.parse_args()
     features = {}
@@ -163,12 +179,9 @@ def main():
         if line and not line.startswith('#'):
             bit, value = line.split('\t')[:2]
             features[int(bit)] = value == '1'
-    native, aot = Image(args.native, features), Image(args.aot, features)
-    entries = collections.defaultdict(list)
-    for name in aot.functions:
-        match = ENTRY.match(name)
-        if match:
-            entries[match.group(1)].append(name)
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        native, aot = list(pool.map(lambda path: Image(path, features), (args.native, args.aot)))
+    entries = replacement_entries(aot.functions, json.loads(args.manifest.read_text()) if args.manifest else ())
     rows, lost, gained, running = [], collections.Counter(), collections.Counter(), collections.Counter()
     for function, names in sorted(entries.items()):
         if function not in native.functions:

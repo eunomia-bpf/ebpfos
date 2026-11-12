@@ -3,6 +3,7 @@
 #include <cassert>
 #include <iostream>
 #include <limits>
+#include <sys/mman.h>
 
 using namespace ebpfos::component_link;
 struct Region {
@@ -67,6 +68,69 @@ int main() {
    }
    assert(entry_native_instruction(&slot,0,code));
    assert(!std::memcmp(code,canonical?entry_native_emulation:entry_native_nop,5));++controls;
+  }
+  // Execute both edges of real conditional tail calls. The allocator crash
+  // came from rewriting a six-byte JE as a five-byte unconditional JMP.
+  // The same displacement-only publication covers prefixes and rel8 loops.
+  {
+   auto *text=static_cast<unsigned char *>(mmap(nullptr,4096,
+     PROT_READ|PROT_WRITE|PROT_EXEC,MAP_PRIVATE|MAP_ANONYMOUS,-1,0));
+   assert(text!=MAP_FAILED);
+   std::vector<std::vector<unsigned char>> prefixes;
+   for(unsigned condition=0;condition<16;++condition)
+    prefixes.push_back({0x85,0xff,0x0f,static_cast<unsigned char>(0x80+condition)});
+   for(unsigned opcode=0xe0;opcode<=0xe3;++opcode)
+    prefixes.push_back({0x48,0x89,0xf9,0x85,0xff,static_cast<unsigned char>(opcode)});
+   prefixes.push_back({0x48,0x89,0xf9,0x85,0xff,0x67,0xe3});
+   for(const auto &prefix:prefixes) {
+    std::memset(text,0xcc,4096);
+    std::memcpy(text,prefix.data(),prefix.size());
+    unsigned width=prefix[2]==0x0f ? 4 : 1;
+    unsigned end=prefix.size()+width;
+    for(auto [offset,value]:{std::pair{end,31u},std::pair{64u,17u},
+                            std::pair{96u,41u},std::pair{128u,59u}}) {
+     text[offset]=0xb8;std::memcpy(text+offset+1,&value,4);text[offset+5]=0xc3;
+    }
+    entry_native_slot slot{};slot.ip=reinterpret_cast<unsigned long>(text+prefix.size());
+    slot.original=reinterpret_cast<unsigned long>(text+64);
+    slot.target[0]=reinterpret_cast<unsigned long>(text+96);
+    slot.target[1]=reinterpret_cast<unsigned long>(text+128);
+    slot.displacement_size=width;
+    unsigned char displacement[5];
+    assert(entry_native_instruction(&slot,0,displacement));
+    std::memcpy(text+prefix.size(),displacement,width);
+    std::vector<unsigned char> original(text,text+4096);
+    auto execute=reinterpret_cast<int (*)(long)>(text);
+    std::vector<int> expected;
+    for(long value:{-2L,0L,1L,2L,0x100000000L})expected.push_back(execute(value));
+    for(unsigned generation:{1u,2u,0u}) {
+     assert(entry_native_instruction(&slot,generation,displacement));
+     std::memcpy(text+prefix.size(),displacement,width);
+     unsigned index=0;
+     for(long value:{-2L,0L,1L,2L,0x100000000L}) {
+      int result=expected[index++];
+      if(result==17 && generation)result=generation==1 ? 41 : 59;
+      assert(execute(value)==result);
+     }
+     assert(!std::memcmp(text,prefix.data(),prefix.size()));
+     assert(!std::memcmp(text+end,original.data()+end,4096-end));
+    }
+    assert(!std::memcmp(text,original.data(),4096));++controls;
+   }
+   // Preserve the existing branch-range failure for a rel8 destination
+   // which cannot be encoded; no instruction is expanded or overwritten.
+   entry_native_slot slot{};slot.ip=0x1000;slot.displacement_size=1;
+   unsigned char displacement[5];
+   for(long distance:{-128L,127L}) {
+    slot.target[0]=slot.ip+1+distance;
+    assert(entry_native_instruction(&slot,1,displacement));
+    assert(static_cast<signed char>(displacement[0])==distance);
+   }
+   for(long distance:{-129L,128L}) {
+    slot.target[0]=slot.ip+1+distance;
+    assert(!entry_native_instruction(&slot,1,displacement));
+   }
+   assert(munmap(text,4096)==0);++controls;
   }
   {Fixture f;f.regions[2].data.assign(8,0xff);assert(f.run().empty());++controls;}
   // A body with no patch instruction cannot invalidate a different body.

@@ -438,7 +438,22 @@ percpu-candidate: tools
 .PHONY: percpu-bodies
 BODY_COMPARISON ?= $(RAW)/percpu-body-comparison
 percpu-bodies:
-	$(PYTHON) tools/aot/compare_bodies.py $(IN)/native.vmlinux $(IN)/aot.vmlinux $(IN)/feature-bits.tsv --out $(BODY_COMPARISON)
+	$(PYTHON) tools/aot/compare_bodies.py $(IN)/native.vmlinux $(IN)/aot.vmlinux $(IN)/feature-bits.tsv --manifest $(IN)/export/bound-manifest.json --out $(BODY_COMPARISON)
+
+# Regress the observed live caller corruption before the specialization run.
+# Neither target selects or changes the shared tree's configuration.
+.PHONY: usecase-live-proof usecase-headroom usecase-headroom-native usecase-headroom-aot
+USECASE_RUN ?= $(RUNG)-$$(date -u +%Y%m%dT%H%M%SZ)
+usecase-live-proof: native
+	$(MAKE) -f runtime/measure/Makefile T=$(T) $(IN)/workloads/entry-branches
+	$(PYTHON) experiments/usecases/uc1-specialized/live-crash/run.py --tree $(T) --workers $(JOBS) --out $(RAW)/usecase-live-proof-$(USECASE_RUN)
+
+usecase-headroom: aot
+	$(MAKE) -f runtime/measure/Makefile T=$(T) all
+	$(MAKE) -f tools/aot/tree.mk T=$(T) RUNG=$(RUNG) JOBS=$(JOBS) USECASE_RUN=$(USECASE_RUN) -j2 usecase-headroom-native usecase-headroom-aot
+
+usecase-headroom-native usecase-headroom-aot:
+	$(PYTHON) experiments/perf/attribution/run.py --tree $(T) --out $(RAW)/usecase-headroom/$(USECASE_RUN)/$(patsubst usecase-headroom-%,%,$@) --image $(patsubst usecase-headroom-%,%,$@) --workload pread --count 10000 --samples 36000 --timeout 3600
 
 # Read only the retained pre-rebuild catalog; this does not discover the new image.
 .PHONY: components-history-report

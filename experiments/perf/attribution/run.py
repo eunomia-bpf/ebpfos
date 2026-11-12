@@ -54,6 +54,7 @@ def main():
     parser.add_argument('--samples', type=int, default=400)
     parser.add_argument('--interval', type=float, default=0.1)
     parser.add_argument('--delay', type=float, default=3)
+    parser.add_argument('--timeout', type=int, default=900)
     args = parser.parse_args()
     tree = args.tree.resolve()
     args.out.mkdir(parents=True, exist_ok=True)
@@ -71,7 +72,7 @@ def main():
         work.mkdir()
         try:
             guest(work, args.out, image, {'low-level': tree/'inputs/workloads/low-level'}, launch, 'run',
-                  memory_mib=2048, timeout_seconds=900, retire_staging=True,
+                  memory_mib=2048, timeout_seconds=args.timeout, retire_staging=True,
                   extra_qemu_args=['-qmp', f'unix:{socket},server=on,wait=off'])
         finally:
             stop.set()

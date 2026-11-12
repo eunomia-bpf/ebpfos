@@ -47,6 +47,8 @@ than a second source of module ownership.
 | Wall time against busy cores per pipeline stage, from the step sampler | [tools/aot/step_profile.py](../tools/aot/step_profile.py) |
 | Kernel zeroing and fill paths from user space, Native against compiled | [experiments/correctness/widen/run.py](../experiments/correctness/widen/run.py) |
 | The live transaction of the measurement (every entry published through the component entry points, then restored, per export batch) | [experiments/measure/live_transaction.py](../experiments/measure/live_transaction.py) |
+| Replay the minimal configuration's retained allocator crash with generic branch execution/restoration controls on the current Native base | [live-crash/run.py](../experiments/usecases/uc1-specialized/live-crash/run.py); uses the production live transaction runner and the existing native-entry instruction control. |
+| Compare Native and compiled special instructions under the captured CPU alternatives and the bound replacement manifest, including canonical function names | [tools/aot/compare_bodies.py](../tools/aot/compare_bodies.py) |
 | Build source-matched native and AOT images | [tools/aot/build.py](../tools/aot/build.py) |
 | Replace native sections during the normal image link | [tools/aot/ld.py](../tools/aot/ld.py) |
 | Compare serial, concurrent guests and concurrent in-guest loads on retained rung inputs | [compare.py](../experiments/p-compiler/export-speed/compare.py), [warm.py](../experiments/p-compiler/export-speed/warm.py) |

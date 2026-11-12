@@ -95,6 +95,18 @@ def batches(tree):
     return result
 
 
+def healthy(folder, lines):
+    # A transaction counts when its receipt reports success and names every
+    # published target once (the serial console can drop or repeat text).
+    try:
+        receipt = json.loads(gzip.decompress((folder/'run/transaction.json.gz').read_bytes()))
+        names = [function['function'] for function in receipt['functions']]
+        return (receipt['returncode'] == 0 and receipt['publication_error'] == 0 and len(names) == len(set(names))
+                and {line.split('\t')[2] for line in lines} <= set(names))
+    except (OSError, ValueError, KeyError):
+        return False
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--tree', type=Path, required=True)
@@ -103,6 +115,7 @@ def main():
     parser.add_argument('--only', action='append', default=[], help='ARM:BATCH to run alone (repeat), with kernel messages at level 7')
     parser.add_argument('--timeout', type=int, default=3600)
     parser.add_argument('--split', type=int, default=1, help='cut every batch into this many transactions')
+    parser.add_argument('--no-isolate', action='store_true', help='retain a failed focused transaction without recursively halving it')
     parser.add_argument('--from-work', action='append', default=[], help='PRIOR_RAW/ARM/work-LABEL whose image.tsv is the whole plan (repeat); replaces the export batches')
     parser.add_argument('--exclusions-only', action='store_true', help='write exclusions.json and stop')
     parser.add_argument('--samples', type=int, default=100000, help='most instruction-pointer samples per guest')
@@ -181,17 +194,6 @@ def main():
                                               if not resident(line.split('\t')[2])})
     (raw/'exclusions.json').write_text(json.dumps(left_out, indent=1)+'\n')
 
-    def healthy(folder, lines):
-        # A transaction counts when its guest finished, its receipt reads, its returncode is 0 and
-        # the receipt names every published target once (the serial console can drop or repeat text).
-        try:
-            receipt = json.loads(gzip.decompress((folder/'run/transaction.json.gz').read_bytes()))
-            names = [function['function'] for function in receipt['functions']]
-            return (receipt['returncode'] == 0 and receipt['publication_error'] == 0 and len(names) == len(set(names))
-                    and {line.split('\t')[2] for line in lines} <= set(names))
-        except (OSError, ValueError, KeyError):
-            return False
-
     if args.exclusions_only:
         return
 
@@ -249,8 +251,8 @@ def main():
         if mode and not healthy(raw/arm/label, lines):
             # One failing transaction isolates its failing function: halve it until a single entry
             # fails alone. The halves are new folders; this folder stays as raw evidence.
-            if len(lines) == 1:
-                failed.append('%s %s: single entry %s: transaction failed' % (arm, label, lines[0].split('\t')[2]))
+            if len(lines) == 1 or args.no_isolate:
+                failed.append('%s %s: %s: transaction failed' % (arm, label, lines[0].split('\t')[2]))
                 return
             middle = len(lines) // 2
             for suffix, part in (('a', lines[:middle]), ('b', lines[middle:])):

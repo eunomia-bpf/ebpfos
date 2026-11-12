@@ -95,6 +95,14 @@ ret
 
 
 def test_aot_entries_retain_existing_jit_sites_without_padding(tmp_path):
+    from tools.aot.compare_bodies import replacement_entries
+    # Canonical AOT names need the replacement manifest; legacy renamed
+    # copies remain comparable too. Ordinary native functions stay outside it.
+    names = {'first', 'second', 'untouched', 'first__batch_0_entry_1'}
+    compared = replacement_entries(names, [{'function': 'first'}, {'function': 'second'},
+                                          {'function': 'absent'}])
+    assert {key: set(value) for key, value in compared.items()} == {
+        'first': {'first', 'first__batch_0_entry_1'}, 'second': {'second'}}
     for retained in (False, True):
         work = tmp_path/str(retained)
         work.mkdir()
