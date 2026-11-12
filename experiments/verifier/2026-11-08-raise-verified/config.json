@@ -1,0 +1,9 @@
+{
+  "tree": "/workspaces/store/trees/edit-loop-native",
+  "kernel_source": "/workspaces/repository/kernel",
+  "configuration": "/workspaces/store/trees/edit-loop-native/kernel.config",
+  "prepared_objects": "/workspaces/store/trees/edit-loop-native/inputs/prepared/export/files.json",
+  "target": "verified-census",
+  "parallel_jobs": 24,
+  "scope": "Normal verification of every retained prepared entry; no trusted retry or image relink"
+}

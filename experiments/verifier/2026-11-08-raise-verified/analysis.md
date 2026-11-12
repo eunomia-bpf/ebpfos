@@ -1118,3 +1118,35 @@ one guest test deselected. Actual backend compilation, generated BTF checks,
 25 load-only KVM controls, final-emission re-use and both complete census
 arms are queued acceptance work; they are not claimed passed here. No
 positive target-entry gain is claimed before that complete result.
+
+## Isolation configuration: complete retained-object loop, 2026-11-12
+
+Question: can the current verifier retry every retained object without
+compiling the kernel corpus again? CORE job 470 ran the existing
+`verified-census` target in the single isolation tree
+`/workspaces/store/trees/edit-loop-native`. Its Native Kbuild reported no
+vmlinux work; the exporter was rebuilt, and eleven parallel guest workers
+ran normal verification over the retained prepared objects. Source lowering,
+trusted retries, JIT-object export, AOT linking and workload boots were outside
+this census. The queue receipt records 05:33:24.754–05:49:38.705 UTC.
+
+| Retained objects attempted | Normal verifier accepts | Queue wall time |
+|---:|---:|---:|
+| 29,422 | 9,671 | 973.951 s |
+
+Raw acceptance and diagnostics:
+`/workspaces/store/trees/edit-loop-native/raw/verified-census-20261112T053350Z/`.
+Queue timing:
+`/workspaces/store/queue/job-470/trials/1794461604198741431/receipt.json`.
+The wall time includes the incremental Native check and exporter build;
+it is not an isolated verifier CPU-time measurement. All prior accepted
+entries remained accepted. This confirms the complete census path; it
+establishes no verified-count gain and does not replace the measured running
+image's 9,671 of 29,417 definitions.
+
+The earlier definition refusal report omitted `stages/aot-boot.csv`, the
+first page containing 3,170 trusted definitions, while reading its numbered
+pages. Reading all pages of one latest image report restores the denominator
+to 19,746 trusted definitions. The 16,576 total in the earlier published
+table is incomplete. The corrected final-diagnostic table and the retained
+scalar-global type repair are queued focused acceptance work.
