@@ -1944,3 +1944,27 @@ Zero short reads on the file the version does not assume, i.e. the removed
 branches did not drop a live path. That is the last condition of the claim the
 judge could not resolve, and it is now measured on a kernel that ran the
 compiled body, not asserted from source.
+
+#### The copy defect is fixed at the link, and the fix is tested
+
+Three changes, each measured on the arm's own unit:
+
+| stage | private internal constants | `.ksyms` references |
+|---|---:|---:|
+| before | 18 | 643 |
+| linker-range section excluded | 6 | 740 |
+| + `weak_odr` excluded | 6 | 740 |
+| + imported globals keep their binding unless the copy is permitted | 0 | 1,193 |
+| + a non-permitted constant loses its initializer after the link | **0** | **1,193** |
+
+The last step was needed because `LinkOnlyNeeded` brings a provider's
+definition across a candidate's declaration by design, so excluding a global
+from the copy predicate was not enough: it had to be demoted to a declaration
+after the link. `@shmem_aops` and `@stop_sched_class` are now
+`external constant ..., section ".ksyms"` with no initializer.
+
+`tools/aot/test_constant_copy.py` pins the contract on a three-name fixture: a
+`.ksyms` global, one in a `__stop_` range section, and a `weak_odr` one all
+come out as external declarations with no initializer, and no internal constant
+is left. It runs `census-unit` itself, so it fails if the link starts binding
+snapshots again.
