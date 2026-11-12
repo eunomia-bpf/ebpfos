@@ -66,6 +66,7 @@ total=$(/bin/busybox wc -l < /entries.txt)
 index=0
 step=2000
 installs=0
+: > /output/probes.txt
 : > /output/skipped.txt
 : > /output/install.err
 while [ "$index" -lt "$total" ] && [ "$installs" -lt 10000 ]; do
@@ -74,11 +75,13 @@ while [ "$index" -lt "$total" ] && [ "$installs" -lt 10000 ]; do
  size=$step
  [ "$left" -lt "$size" ] && size=$left
  /bin/busybox tail -n +$((index + 1)) /entries.txt | /bin/busybox head -n "$size" |
- /bin/busybox awk -v base="$index" '{{ printf "p:reach_%d %s\n", base + NR - 1, $0 }}' > /output/chunk
+  /bin/busybox awk -v base="$index" '{{ print (base + NR - 1) " " $0 }}' > /output/chunk
+ /bin/busybox awk '{{ print "p:reach_" $1 " " substr($0, length($1) + 2) }}' /output/chunk > /output/defs
  before=$(/bin/busybox wc -l < /sys/kernel/tracing/kprobe_events)
- /bin/busybox cat /output/chunk >> /sys/kernel/tracing/kprobe_events 2>> /output/install.err
+ /bin/busybox cat /output/defs >> /sys/kernel/tracing/kprobe_events 2>> /output/install.err
  after=$(/bin/busybox wc -l < /sys/kernel/tracing/kprobe_events)
  gained=$((after - before))
+ [ "$gained" -gt 0 ] && /bin/busybox head -n "$gained" /output/chunk >> /output/probes.txt
  index=$((index + gained))
  if [ "$index" -lt "$total" ] && [ "$gained" -lt "$size" ]; then
   name=$(/bin/busybox tail -n +$((index + 1)) /entries.txt | /bin/busybox head -n 1)
