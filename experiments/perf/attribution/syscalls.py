@@ -31,9 +31,15 @@ HERE = Path(__file__).resolve().parent
 # One application workload: the key-value server answers 20,000 requests over a
 # UNIX socket, every fourth one going through the page cache.
 APPS = {'kv': 20000}
-# fio is an application-level I/O workload: 4 KiB random reads from a file in
-# tmpfs, so the cost is the read path and not the device. Three repetitions,
-# because its own runtime varies by a few percent.
+# The project's own low-level workload, in its application shapes: a write
+# loop, a stat loop and a fault loop over a file. Static, so the guest can run
+# them, and each is one number per boot.
+LOW_LEVEL = {'file-write': 20000, 'file-stat': 20000, 'file-fault': 20000}
+# fio is a genuine application-level I/O benchmark, and the guest cannot run
+# it: the workload set's copy is a PIE needing /lib64/ld-linux-x86-64.so.2 and
+# its shared libraries, which the minimal initramfs does not carry, so the
+# shell reports "/fio: not found" and the loader is what is missing (measured
+# 2026-11-12). It stays as an option for a guest that stages the loader.
 FIO_JOB = '''[global]
 ioengine=psync
 rw=randread
@@ -46,6 +52,7 @@ runtime=2
 [read]
 filename=/tmp/fio-file
 '''
+USE_FIO = False
 # Each application workload runs KV_REPEATS times per boot; the first warms
 # the page cache, so the median is taken over all of them and the spread is
 # reported rather than hidden.
@@ -103,9 +110,12 @@ def main():
     # fio: three runs, each writing its own report; the driver reads the
     # reported iops so the two images are compared on the workload's own
     # measure rather than on wall clock.
-    loops += '\n/bin/busybox dd if=/dev/zero of=/tmp/fio-file bs=64k count=128 2> /dev/null'
-    loops += '\n' + '\n'.join('/fio /fio.job --output-format=json --output=/output/fio-%d.json'
-                               % repeat for repeat in range(FIO_REPEATS))
+    loops += '\n' + '\n'.join('/low-level %s > /output/%s.csv' % (mode, mode)
+                               for mode in LOW_LEVEL)
+    if USE_FIO:
+        loops += '\n/bin/busybox dd if=/dev/zero of=/tmp/fio-file bs=64k count=128 2> /dev/null'
+        loops += '\n' + '\n'.join('/fio /fio.job --output-format=json --output=/output/fio-%d.json'
+                                   % repeat for repeat in range(FIO_REPEATS))
     launch = LAUNCH.format(loops=loops)
     subprocess.run(['bash', '-n'], input=launch, text=True, check=True)
     rows = []
@@ -119,19 +129,28 @@ def main():
         # set without a wrapper.
         guest(out, out, tree/'inputs'/('native.bzImage' if image == 'native' else 'aot.bzImage'),
               {'syscall-bench': bench, 'bench-body': body, 'kv-server': kv,
+               'low-level': tree/'inputs/workloads/low-level',
                'fio': tree/'inputs/workloads/e4/fio', 'fio.job': raw/'fio.job'}, launch, image,
               memory_mib=2048, staging_root=raw/'staging')
         measured = {}
-        fio = []
-        for repeat in range(FIO_REPEATS):
-            packed = out/image/('fio-%d.json.gz' % repeat)
+        if USE_FIO:
+            fio = []
+            for repeat in range(FIO_REPEATS):
+                packed = out/image/('fio-%d.json.gz' % repeat)
+                if not packed.is_file():
+                    raise SystemExit('missing %s: fio did not finish' % packed)
+                report = json.loads(gzip.decompress(packed.read_bytes()))
+                fio.append(report['jobs'][0]['read']['iops'])
+            measured['fio'] = statistics.median(fio)
+            print('%s fio %d runs: median %.0f iops, range %.0f-%.0f'
+                  % (image, len(fio), measured['fio'], min(fio), max(fio)), flush=True)
+        # low-level prints one CSV row per case: case,checks,value,elapsed_ns,...
+        for mode in LOW_LEVEL:
+            packed = out/image/(mode+'.csv.gz')
             if not packed.is_file():
-                raise SystemExit('missing %s: fio did not finish' % packed)
-            report = json.loads(gzip.decompress(packed.read_bytes()))
-            fio.append(report['jobs'][0]['read']['iops'])
-        measured['fio'] = statistics.median(fio)
-        print('%s fio %d runs: median %.0f iops, range %.0f-%.0f'
-              % (image, len(fio), measured['fio'], min(fio), max(fio)), flush=True)
+                raise SystemExit('missing %s: the guest did not finish %s' % (packed, mode))
+            row = gzip.decompress(packed.read_bytes()).decode().splitlines()[0].split(',')
+            measured[mode] = float(row[3])/max(1, int(row[1]))
         for mode in list(MODES) + list(APPS):
             # guest(out, out, ...) writes the run under out/<label>/, and the
             # label is the image name, so its /output sits at out/<image>/.
@@ -153,10 +172,10 @@ def main():
             _, count, elapsed = gzip.decompress(packed.read_bytes()).decode().strip().split(',')
             measured[mode] = int(elapsed)/int(count)
         rows.append(dict(image=image, **{mode: round(measured[mode], 1)
-                                          for mode in list(MODES) + list(APPS) + ['fio']}))
+                                          for mode in list(MODES) + list(APPS) + (['fio'] if USE_FIO else [])}))
         print(json.dumps(rows[-1]), flush=True)
     table = []
-    for mode in list(MODES) + list(APPS) + ['fio']:
+    for mode in list(MODES) + list(APPS) + list(LOW_LEVEL) + (['fio'] if USE_FIO else []):
         native = next(row[mode] for row in rows if row['image'] == 'native')
         aot = next(row[mode] for row in rows if row['image'] == 'aot')
         table.append(dict(mode=mode, native_ns=native, aot_ns=aot,
