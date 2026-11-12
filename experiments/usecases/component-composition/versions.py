@@ -100,9 +100,12 @@ def build(tree, out, path, names, candidate_text, label):
     # passed explicitly: clang-18 ignores an overlay's external-contents at the
     # schema the build accepts (version 0), measured 2026-11-12, so a splice
     # that relied on the overlay alone compiled the image's own text.
+    # compile_proposal runs the census packaging and returns its entries, so
+    # they are packaged once. Preparing them again wrote a 47-byte stub with
+    # the right symbol and no body, and that is what the loader refused
+    # (measured 2026-11-12). The package directory is out/'prepared'.
     entries = compile_proposal(tree, recipe, names, work, overlay=overlay, source=source)
     entries = [{**entry, 'tier': 'verified'} for entry in entries]
-    prepare_image(entries, work/'package')
     return entries, work
 
 
@@ -172,19 +175,19 @@ def main():
         updated, replaced, missing = splice(original, other, names, whole=args.whole_closure)
         entries, baseline_work = build(tree, out, path, names, original, 'baseline')
         entries, candidate_work = build(tree, out, path, names, updated, 'candidate')
-        kinds = {label: call_kinds(work/'package'/'object-0.o'
-                                   if (work/'package'/'object-0.o').is_file() else
-                                   next(Path(p) for n, p in json.loads(
-                                       (work/'package'/'files.json').read_text()).items()
-                                        if n.endswith('.o')))
-                 for label, work in (('baseline', baseline_work), ('candidate', candidate_work))}
+        # compile_proposal returns the packaged entries; each names its own
+        # object, so the pair and the comparison read those directly.
+        def packaged(work):
+            return [Path(entry['object']) for entry in
+                    json.loads((work/'prepared/entries.json').read_text())]
+        kinds = {label: call_kinds(packaged(work)[0])
+                 for label, work in (('baseline', baseline_work),
+                                      ('candidate', candidate_work))}
         for label, work in (('baseline', baseline_work), ('candidate', candidate_work)):
-            for name, path_in in json.loads((work/'package/files.json').read_text()).items():
-                packages[label][Path(path_in).name + '-' + Path(path).name] = str(path_in)
+            for path_in in packaged(work):
+                packages[label][path_in.name + '-' + Path(path).name] = str(path_in)
         def objects(work):
-            listed = json.loads((work/'package/files.json').read_text())
-            return disassembly(next(Path(path_in) for name, path_in in sorted(listed.items())
-                                    if name.endswith('.o')), out)
+            return disassembly(packaged(work)[0], out)
         base_code, cand_code = objects(baseline_work), objects(candidate_work)
         before_spans, after_spans = scan(original), scan(updated)
         for name in names:

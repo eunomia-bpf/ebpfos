@@ -2484,3 +2484,37 @@ pass the same arguments as `version.py` does.
 So the ordering of facts is: an agent-authored definition compiles, changes 52
 instruction lines, passes every strict judge condition — and its packaged
 object has no body. The verifier never saw the variant.
+
+#### The agent route's stub object: found exactly
+
+Followed to the artefact:
+
+| file | size | what it is |
+|---|---:|---|
+| `candidate/mm/filemap.c/prepared/76/program.o` | **13,480 B** | the version's real body, compiled from the agent's text |
+| `candidate/mm/filemap.c/prepared/object-0.o` | **124 B** | a link artefact with `LBB` labels only |
+| `candidate/mm/filemap.c/prepared/image.tsv` | — | names **`object-0.o`** |
+
+So the code is compiled correctly and `image.tsv` points at the wrong
+object. The tree's own prepared image uses one object per unit
+(`object-0_0.o`, `object-0_1.o`, ...), while the proposal's prepared directory
+has a single merged `object-0.o` beside the real `76/program.o`. The loader
+therefore loads the 124-byte artefact, executes ten instructions and returns
+`-EINVAL` — never a verifier verdict about the agent's body.
+
+Fixes applied along the way, each measured:
+
+- the translation unit is passed to `frontend_command` directly (the overlay's
+  `external-contents` is ignored at the schema clang-18 accepts), which is what
+  first made `code_changed` true for an agent's text;
+- `compile_proposal` already packages, so `versions.build` no longer calls
+  `prepare_image` a second time (that double packaging is what wrote the stub
+  into `package/`);
+- `versions.py` reads the objects its entries name rather than a
+  `package/files.json` that no longer exists.
+
+What remains is one line of alignment: make the pair reference the per-unit
+object (`prepared/76/program.o`) that `image.tsv` should carry, or have the
+proposal's preparation emit per-unit objects as the tree's does. Until then the
+agent-authored variant is compiled, changes code and passes every judge
+condition, and no boot can exercise it.
