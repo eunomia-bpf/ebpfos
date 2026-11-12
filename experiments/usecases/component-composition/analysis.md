@@ -1901,3 +1901,32 @@ specialization is meant to move.
 
 The specialized arm still failed in that boot only because its package predates
 the fix (`__fair_sched_class`, the same relocation class); it is repackaged.
+
+#### The specialized arm reaches the verifier, which refuses two specific things
+
+The linker-range fix carries to the specialized arm too (no `__stop_` section),
+and it now loads far enough to be **verified** — a different failure class from
+the generic arm's, and a substantive one:
+
+```
+verified rejection	__x64_sys_pread64	-22
+The function __SCT__WARN_trap with variable args is unsupported.
+unreachable insn 77820
+verification time 364474 usec
+```
+
+Both are named defects in the specialized version's own body, not in the
+harness:
+
+1. **`__SCT__WARN_trap` is called with variable arguments.** The static-call
+   target for `WARN` was kept as a varargs function, which the verifier does
+   not support; it needs a fixed-argument form (or `WARN` to be lowered to the
+   stopped path it already is in the specialized arm).
+2. **Instruction 77820 is unreachable.** The specialization's branch removal
+   left an instruction no path reaches — exactly the shape `removes_reachable_code`
+   is meant to catch, here caught by the verifier first.
+
+Both are compiler lowering defects (variable-argument static calls, and a
+dangling instruction after branch removal), generic classes rather than
+per-function fixes. The generic arm has neither, so the generic arm's boot
+stands as the per-file result above.
