@@ -311,7 +311,21 @@ def test_empty_export_requires_success_or_a_real_jit_verdict(tmp_path, tier, err
 def test_export_cli_forwards_inputs_to_shared_guest_transport(tmp_path, monkeypatch):
     import json
     import sys
+    from tools.toolchain import path
     from tools.aot import export
+    workers = path('test_image_export_workers')
+    for losses, census in [(1, False), (2, False), (1, True), (2, True)]:
+        capture = tmp_path/f'worker-loss-{losses}-{int(census)}'
+        capture.mkdir()
+        subprocess.run([workers, capture, str(losses), str(int(census))], check=True)
+        rows = (capture/'loads.csv').read_text()
+        assert 'stable,verified,0,0' in rows
+        assert ('lost,pipeline_bug,' if census and losses == 2 else
+                'lost,trusted,0,0' if losses == 2 else 'lost,verified,0,0') in rows
+        log = (capture/'progress.log').read_text()
+        assert 'retried original lost: load worker ended during this load (signal 9)' in log
+        assert ('retried trusted' in log) == (losses == 2 and not census)
+        assert (capture/'.loads-0.csv').exists()  # Joined diagnostics remain raw evidence.
     source = tmp_path/'source.c'
     obj = tmp_path/'source.o'
     source.write_text('int root(void){return 1;}')

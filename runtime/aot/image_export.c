@@ -86,7 +86,6 @@ static int join_part(FILE *output, const char *directory, const char *kind, size
   if (fwrite(buffer, 1, length, output) != length) {fclose(input);return 1;}
  int error = ferror(input);
  fclose(input);
- if (!error) unlink(path);
  return error;
 }
 
@@ -100,8 +99,8 @@ struct export_work {
  _Atomic int result;
  _Atomic size_t current[EXPORT_MAX_WORKERS];
  _Atomic long since[EXPORT_MAX_WORKERS];
- /* Objects whose verification ended its worker with a signal. Each is loaded
-  * again at the trusted tier by a worker started after that was recorded. */
+ /* A signaled worker retries its object at the original tier first. A second
+  * loss can use the existing trusted fallback when exporting an image. */
  _Atomic size_t retry_count, retry_next;
  size_t retry[EXPORT_MAX_WORKERS * 4];
 };
@@ -142,8 +141,11 @@ static FILE *part_file(const char *directory, const char *kind, size_t index)
  return fopen(path, "w");
 }
 
+typedef int (*export_loader)(struct object *, const char *, FILE *, FILE *, unsigned, FILE *);
+
 static void export_worker(struct export_work *work, unsigned slot, struct object **units,
-                          size_t length, const char *directory, unsigned diagnostic_arm, unsigned first)
+                          size_t length, const char *directory, unsigned diagnostic_arm,
+                          unsigned first, export_loader load)
 {
  size_t index;
  for (;;) {
@@ -163,7 +165,7 @@ static void export_worker(struct export_work *work, unsigned slot, struct object
   if (!part_loads || !part_records || !timing) {atomic_store(&work->result, 1);break;}
   atomic_store(&work->since[slot], monotonic_seconds());
   atomic_store(&work->current[slot], index);
-  if (export_object(units[index], directory, part_loads, part_records, diagnostic_arm, timing))
+  if (load(units[index], directory, part_loads, part_records, diagnostic_arm, timing))
    atomic_store(&work->result, 1);
   atomic_store(&work->current[slot], SIZE_MAX);
   if (fclose(part_loads) | fclose(part_records) | fclose(timing))
@@ -200,7 +202,7 @@ static void record_stopped_load(struct export_work *work, struct object *object,
 /* Forked workers keep the production loader's mutable libbpf state private.
  * Their object exports have unique entry labels; join CSV parts in plan order. */
 static int export_parallel(unsigned jobs, const char *directory, FILE *loads,
-                           FILE *records, unsigned diagnostic_arm)
+                           FILE *records, unsigned diagnostic_arm, export_loader load)
 {
  size_t length = 0;
  for (struct object *object = objects; object; object = object->next) ++length;
@@ -229,7 +231,7 @@ static int export_parallel(unsigned jobs, const char *directory, FILE *loads,
   if (child < 0) {atomic_store(&work->result, 1);break;}
   if (!child) {
    fclose(loads);fclose(records);
-   export_worker(work, started, units, length, directory, diagnostic_arm, jobs);
+   export_worker(work, started, units, length, directory, diagnostic_arm, jobs, load);
   }
   children[started] = child;
  }
@@ -255,20 +257,23 @@ static int export_parallel(unsigned jobs, const char *directory, FILE *loads,
      snprintf(reason, sizeof(reason), "load worker ended during this load (%s %d)",
               WIFSIGNALED(status) ? "signal" : "exit",
               WIFSIGNALED(status) ? WTERMSIG(status) : WEXITSTATUS(status));
-     /* A verification that ended its worker is a verification failure: the
-      * object is loaded again at the trusted tier, once. */
+     /* Losing a worker is not a verifier verdict. Retry the original load
+      * once, including verification-only runs, before the trusted fallback. */
      size_t queued = atomic_load(&work->retry_count);
-     if (WIFSIGNALED(status) && !verification_only && !retried[held] &&
+     if (WIFSIGNALED(status) &&
+         (!retried[held] || (!verification_only && retried[held] == 1)) &&
          queued < EXPORT_MAX_WORKERS * 4) {
-      retried[held] = 1;
-      for (size_t i = 0; i < count; ++i) if (entries[i].object == units[held]) {
-       entries[i].tier = BPF_PROG_TIER_TRUSTED;entries[i].automatic = false;
-       entries[i].verified_error = -ETIME;
-       free(entries[i].rejection);entries[i].rejection = strdup(reason);
-       entries[i].rejection_log_level = 4;
-      }
+      ++retried[held];
+      if (retried[held] == 2)
+       for (size_t i = 0; i < count; ++i) if (entries[i].object == units[held]) {
+        entries[i].tier = BPF_PROG_TIER_TRUSTED;entries[i].automatic = false;
+        entries[i].verified_error = -ETIME;
+        free(entries[i].rejection);entries[i].rejection = strdup(reason);
+        entries[i].rejection_log_level = 4;
+       }
       work->retry[queued] = held;atomic_store(&work->retry_count, queued + 1);
-      if (progress) fprintf(progress, "AOT load retried trusted %s: %s\n", units[held]->path, reason);
+      if (progress) fprintf(progress, "AOT load retried %s %s: %s\n",
+                            retried[held] == 1 ? "original" : "trusted", units[held]->path, reason);
      } else
       record_stopped_load(work, units[held], held, directory, diagnostic_arm, reason);
      replace = 1;
@@ -307,7 +312,7 @@ static int export_parallel(unsigned jobs, const char *directory, FILE *loads,
    if (replacement < 0) atomic_store(&work->result, 1);
    else if (!replacement) {
     fclose(loads);fclose(records);
-    export_worker(work, started, units, length, directory, diagnostic_arm, jobs);
+    export_worker(work, started, units, length, directory, diagnostic_arm, jobs, load);
    } else {children[started++] = replacement;++active;}
   }
   if (report) fflush(progress);
@@ -330,6 +335,7 @@ static int export_parallel(unsigned jobs, const char *directory, FILE *loads,
  return result;
 }
 
+#ifndef IMAGE_EXPORT_NO_MAIN
 int main(int argc, char **argv)
 {
 	progress = fopen("/dev/console", "we");
@@ -388,7 +394,7 @@ int main(int argc, char **argv)
 	 * replace typed native pointers with unrelated syscall-buffer arguments. */
 	unsigned jobs = argc == 4 ? strtoul(argv[3], NULL, 10) : 1;
 	if (!jobs) jobs = sysconf(_SC_NPROCESSORS_ONLN);
-	if (jobs > 1) result = export_parallel(jobs, argv[2], loads, records, diagnostic_arm);
+	if (jobs > 1) result = export_parallel(jobs, argv[2], loads, records, diagnostic_arm, export_object);
 	else for (struct object *object = objects; object; object = object->next)
 		result |= export_object(object, argv[2], loads, records, diagnostic_arm, NULL);
 	fclose(loads);
@@ -396,3 +402,4 @@ int main(int argc, char **argv)
 	fclose(records);
 	return result;
 }
+#endif

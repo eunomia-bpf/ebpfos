@@ -181,6 +181,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Run the image's own verifier/fixups and x86 JIT in the build guest. | [export.c](../runtime/aot/export.c) |
 | Provide export compiler interfaces; entry points `aot_prog_info`, `aot_dump_export_failure`, `aot_export_fd`. | [export.h](../runtime/aot/export.h) |
 | CSV quoting preserves multiline verifier text without parsing it in C. Keep diagnostic artifacts quarantined even without the parameter sysfs view. | [image_export.c](../runtime/aot/image_export.c) |
+| Exercise the export worker pool with actual process loss, original-tier retry, trusted recovery and verification-only failure. | [test_image_export_workers.c](../runtime/aot/test_image_export_workers.c) |
 | Provide native result control.bpf implementation; entry points `native_result_case`. | [native_result_control.bpf.c](../runtime/aot/native_result_control.bpf.c) |
 | Use production verifier-first loading and compiler frame records. | [native_result_control.c](../runtime/aot/native_result_control.c) |
 | Provide native result control compiler interfaces; entry points `native_result_case`. | [native_result_control.h](../runtime/aot/native_result_control.h) |
