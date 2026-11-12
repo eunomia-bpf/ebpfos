@@ -1693,3 +1693,36 @@ base-named copy of every constant an inline asm operand names, so the
 canonicalisation has something to repoint to. This is the
 next item for the primary version source; the two-application experiment
 runs on the versions that do load until it lands.
+
+## The second two-application boot, judged strictly (2026-11-12, `compose-pair2`)
+
+Repeated on the retained six-component pair under the strict judge, one job in
+the kvm group, no other guest running. Raw:
+`TREE/raw/components/compose-pair2-20261112/scoped.csv`.
+
+| observation | result |
+|---|---|
+| phases | 36 (6 components × 3 rounds × 2 cgroups) |
+| both applications continued | **36 of 36** |
+| published and restored | 18 of 36 |
+| witnessed executions | 15 |
+| phases reaching the other cgroup | **0** |
+
+`judge.py` on this run and on the prepared pair, every condition from the
+claim's fail list, each from measured data:
+
+| condition | verdict | evidence |
+|---|---|---|
+| only_tunables | pass | 1 of 1 packaged object differs, and **7 method bodies** differ (`ext4_file_open`, `ext4_file_write_iter`, `ext4_ioctl`, …) |
+| duplicated_objects | pass | 584 definitions over 1 object in each arm, none repeated |
+| removed_reachable_code | pass | 584 definitions in each arm, none dropped |
+| handwritten_wrappers | pass | 0 candidate symbols outside the image |
+| application_restart | pass | 36 of 36 phases kept the same processes |
+| global_change | pass | 0 of 36 phases executed in the other cgroup |
+| deferred_inconsistency | pass | 15 of 36 phases witnessed execution under their composition |
+| removes_reachable_code | **unknown** | needs the per-file regression cells; that check is wired (`--cells`) and awaits a per-file run |
+
+The run's job exited non-zero after writing `scoped.csv`: the guest completed
+all 36 phases and then did not power off, so the driver's guest call raised
+after the analysis had written its table. The table is complete; the failure is
+in the guest's exit, not in the measurement.
