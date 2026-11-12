@@ -156,6 +156,14 @@ def filesystem_image(inputs):
     subprocess.run(['/usr/sbin/mke2fs', '-q', '-t', 'ext4', '-F', '-d', str(fixture), str(partial), '32M'], check=True)
     os.replace(partial, image)
 
+def workload_files(tree, declared):
+    """Guest files the rung's workload declares, from the tree's workload products.
+
+    runtime/measure/Makefile builds one product per declared name, so the
+    recipe names the built path, and make decides whether it runs.
+    """
+    return {name: str(tree/'inputs/workloads'/name) for name in declared}
+
 
 def recipe(tree, rung, jobs, workload_path=None):
     """The B recipe consumed by tools.eval.measure after make links the image."""
@@ -170,11 +178,12 @@ def recipe(tree, rung, jobs, workload_path=None):
     workload = json.loads(Path(workload_path).read_text())
     workload['extra_qemu_args'] = [arg.replace('/workspaces/store/trees/edit-loop-native/inputs/', str(inputs)+'/')
                                    for arg in workload['extra_qemu_args']]
-    if 'native-subsystems' in workload.get('files', {}):
-        raise SystemExit(rung+': its workload inputs are not in the tree rules yet')
+    files = workload_files(tree, workload.get('files', {}))
     if workload.get('filesystem_image_setup'):
         filesystem_image(inputs)
     boot = {key: workload[key] for key in ('workloads', 'extra_qemu_args')}
+    if files:
+        boot['files'] = files
     boot.update(mode='aot', cycles=1, memory_mib=2048, timeout_seconds=180,
                 native_image=str(inputs/'native.bzImage'), aot_image=str(inputs/'aot.bzImage'),
                 aot_vmlinux=str(inputs/'aot.vmlinux'))

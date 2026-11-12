@@ -353,7 +353,10 @@ $(IN)/export/bound-manifest.json: $(IN)/export/manifest.json $(IN)/native.o $(C)
 
 $(IN)/export/batches.json: $(IN)/export/manifest.json ;
 
+# The rung's workload binaries come from their own Makefile; a rung whose
+# workloads name them boots with them.
 $(IN)/measurement.json: $(IN)/export/bound-manifest.json $(IN)/inventory.stamp $(IN)/export/batches.json tools/aot/tree.py $(WORKLOAD)
+	$(MAKE) -f runtime/measure/Makefile T=$(T) all
 	$(PYTHON) -m tools.aot.tree recipe --tree $(T) --jobs $(JOBS) --rung $(RUNG) --workload $(WORKLOAD)
 	touch $@
 

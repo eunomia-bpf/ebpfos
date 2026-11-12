@@ -3,10 +3,16 @@
 ROOT := $(abspath $(dir $(realpath $(lastword $(MAKEFILE_LIST))))/../..)
 OUT := $(T)/inputs/workloads
 .PHONY: all
-all: $(OUT)/low-level
+all: $(OUT)/low-level $(OUT)/native-subsystems
 $(OUT)/low-level: $(ROOT)/runtime/measure/low_level_workload.c
 	mkdir -p $(OUT)
 	$(CC) -O2 -static $< -o $@
+
+# The BPF subsystem and full configuration workloads run the same controller
+# the kernel BPF check uses; the rung's workload names it /native-subsystems.
+$(OUT)/native-subsystems: $(ROOT)/runtime/measure/native_subsystems.c
+	mkdir -p $(OUT)
+	$(CC) -O2 -static -Wall -Wextra -Werror -pthread -D__EXPORTED_HEADERS__ $< -o $@
 
 # The composition observations: a descriptor crossing processes and a read
 # outstanding across a switched window. One small controller, no wrappers.
