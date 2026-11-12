@@ -55,18 +55,38 @@ set -e
 /bin/busybox mount -t tracefs nodev /sys/kernel/tracing
 /bin/busybox ifconfig lo 127.0.0.1 up
 set +e
-# Write the probe definitions in ONE append per batch. Each '>>' reopens
+# Definitions go in by append, not one open per definition: each '>>' reopens
 # the tracefs file, and a BusyBox shell doing 27,000 of them never finishes
-# inside the guest's window: the whole boot stalled before any kernel output.
+# inside the guest's window. The kernel's parser stops at the first definition
+# it refuses (trace_parse_run_command returns at the first failing createfn),
+# which would drop every later holder because of one symbol. So each append is
+# a chunk, the definitions the file gained say how far it got, and the one
+# definition after that point is named and skipped once.
+total=$(/bin/busybox wc -l < /entries.txt)
 index=0
-: > /output/defs
-while read -r function; do
- echo "p:reach_$index $function" >> /output/defs
- echo "$index $function" >> /output/probes.txt
- index=$((index + 1))
-done < /entries.txt
-/bin/busybox cat /output/defs >> /sys/kernel/tracing/kprobe_events 2>/dev/null
-set -e
+step=2000
+installs=0
+: > /output/skipped.txt
+: > /output/install.err
+while [ "$index" -lt "$total" ] && [ "$installs" -lt 10000 ]; do
+ installs=$((installs + 1))
+ left=$((total - index))
+ size=$step
+ [ "$left" -lt "$size" ] && size=$left
+ /bin/busybox tail -n +$((index + 1)) /entries.txt | /bin/busybox head -n "$size" |
+  /bin/busybox awk -v base="$index" '{ printf "p:reach_%d %s\n", base + NR - 1, $0 }' > /output/chunk
+ before=$(/bin/busybox wc -l < /sys/kernel/tracing/kprobe_events)
+ /bin/busybox cat /output/chunk >> /sys/kernel/tracing/kprobe_events 2>> /output/install.err
+ after=$(/bin/busybox wc -l < /sys/kernel/tracing/kprobe_events)
+ gained=$((after - before))
+ index=$((index + gained))
+ if [ "$index" -lt "$total" ] && [ "$gained" -lt "$size" ]; then
+  name=$(/bin/busybox tail -n +$((index + 1)) /entries.txt | /bin/busybox head -n 1)
+  echo "$index $name" >> /output/skipped.txt
+  index=$((index + 1))
+ fi
+done
+/bin/busybox wc -l < /sys/kernel/tracing/kprobe_events > /output/installed.txt
 # The device work happens inside the probe window, so a block driver's setup
 # and teardown paths are counted rather than missed. A second loop device is
 # attached, written through and detached once per round.
@@ -132,6 +152,8 @@ def main():
                              sum(hits[name] for name in probed)])
     print(json.dumps(dict(eligible=len(rows), entries=len(functions), probed=len(hits),
                           reached=sum(value > 0 for value in hits.values()),
+                          installed=read('installed.txt').strip(),
+                          skipped=read('skipped.txt').splitlines(),
                           launch_rc=read('launch.rc').strip())))
 
 
