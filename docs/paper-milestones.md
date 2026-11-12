@@ -2,6 +2,18 @@
 
 assistant drafts the paper; no change goes into docs/paper without the operator's agreement (operator, 2026-11-12: "论文不能改. 除非我同意.").
 
+## Target
+
+The finished paper goes on the website on 2026-12-01, written to the standard of a top systems venue such as OSDI (operator, 2026-11-12: "我们要求 12.1 挂 website 完稿, 按照 osdi 的标准要求."). The coordinator set these dates working back from it:
+
+| Date | Goal |
+|---|---|
+| 2026-11-19 | The headline composition experiment (M10) has a full run with real component variants; performance has multi-pair runs and application workloads |
+| 2026-11-23 | Results freeze: every paper number rerun from one clean commit and published by the measurement command |
+| 2026-11-26 | Complete draft with every section, figure and number, shown to the operator for agreement |
+| 2026-11-30 | Agreed changes in; PDF built from source |
+| 2026-12-01 | On the website |
+
 A result goes into the paper only when it meets every criterion below (operator, 2026-10-31: "这套标准和里程碑可以, 写进去"). Each milestone has a card. Fill in the card's evidence when the milestone is reached; until then its status says what is missing.
 
 ## Criteria for a paper claim
