@@ -1676,10 +1676,15 @@ ldimm64 failed to find the address for kernel symbol '.str.4.28224'
 ```
 
 which is the suffix-mangled constant class the codegen canonicalisation was
-written for (`whole_kernel/native_sequence_inputs.h`): it repoints an inline
-asm operand to the base-named copy **only when that copy is in the same
-module**, and in this chain the base copy and the `name.N` copy are separated
-by the extract boundary. So the specialization's own package is not loadable
-yet, for a reason that is named and already has a fix location. This is the
+written for (`whole_kernel/native_sequence_inputs.h`). Measured on the
+package: `object-0.o` carries 463 `.str` copies, all suffixed, and
+`.str.4.28224` appears only as **undefined** (`U`), so the loader asks the
+kernel for a name it does not export. The canonicalisation needs the base-named
+copy in the same module with identical bytes; the extract-chain step
+(`--extract-chain`, which selects the reached closure) kept the suffixed copies
+and did not keep the base one the asm names. So the specialization's package is
+not loadable yet, and the fix belongs in the chain extraction: keep the
+base-named copy of every constant an inline asm operand names, so the
+canonicalisation has something to repoint to. This is the
 next item for the primary version source; the two-application experiment
 runs on the versions that do load until it lands.
