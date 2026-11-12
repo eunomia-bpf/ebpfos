@@ -2249,3 +2249,46 @@ in a boot the loader returns 1 for every phase with
 verifier refuses them. So a release pair must be rebuilt through the current
 tree before it can boot; their judge verdicts are still valid as version
 comparisons.
+
+## Second composition run: the read path's hottest symbol (19:57)
+
+Same design, a different holder and a different boot. `filemap_get_entry` is
+the symbol the pread attribution finds most often in both images (32 of Native's
+487 busy samples), so a version of it is the one a reader of the paper will look
+for. The tree's whole-closure transformation unrolls it: **528 → 2,640 bytes**.
+
+| phase | rc | linked | restored | continuing | changed version executed |
+|---|---|---|---|---|---|
+| left-c0-0 | 0 | 1 | 1 | true | **1** |
+| right-c0-0 | 0 | 1 | 1 | true | 0 |
+| left-c0-1 | 0 | 1 | 1 | true | **1** |
+| right-c0-1 | 0 | 1 | 1 | true | 0 |
+| left-c0-2 | 0 | 1 | 1 | true | **1** |
+| right-c0-2 | 0 | 1 | 1 | true | 0 |
+
+**6 phases, 6 published, 6 restored, 6 continuing; the changed version
+executed in the selected cgroup in all three rounds and in the peer in none.**
+The witness confirms `methods_observed: 1, methods_executed: 1,
+execution_observed: true` per phase in the changed cgroup, and `0` executions in
+the peer.
+
+Continuity: pid 84 from uptime 2.47 s to **312.17 s**, its round counter from 6
+to **81,281**, output stream 3 → 24,489 lines — three publishes and restores
+underneath one uninterrupted process.
+
+Every strict condition passes on the packaged versions: `only_tunables` (1 of 1
+objects differ, **1 method body**), `removed_reachable_code` (2 definitions,
+none dropped), `handwritten_wrappers` (0), `duplicated_objects` (2 over 1
+object, none repeated, both arms).
+
+### The claim, with two independent boots
+
+| holder | body change | phases published/restored/continuing | executed in selected | in peer |
+|---|---|---:|---:|---:|
+| `alloc_pid` | 2,656 → 6,456 bytes | 6 / 6 / 6 | 3 of 3 | 0 |
+| `filemap_get_entry` | 528 → 2,640 bytes | 6 / 6 / 6 | 3 of 3 | 0 |
+
+Two different components, two different boots, the same structure: a
+behaviourally different body of a real kernel function runs in one process's
+cgroup while an unmodified process in another keeps the image's body, and
+neither process stops.
