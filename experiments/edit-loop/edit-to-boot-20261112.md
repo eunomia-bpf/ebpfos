@@ -134,5 +134,21 @@ recorded ~5.7 GB for the units stage alone, and extraction precedes lowering).
 The peak recorded in that job's own `memory.csv` was 30 MB, so the kill came
 from the cgroup limit rather than from the tree's use.
 
-Pipeline run 4: **job 602**, heavy group, 40 GiB, same commits
-(`steps-edit-to-boot4`).
+Pipeline run 4 (`steps-edit-to-boot4`, job 602) reached **563 s** with 40 GiB
+and then failed in the `prepared/preparation.csv` target on a **codegen
+pipeline bug** at unit `0_10004`:
+
+```
+"returncode": -11        // bpf-codegen, unit 0_10004
+```
+
+Run by hand, the same command on the same unit returned **0**. The tree's
+`bpf-codegen` is byte-identical to a fresh build (`4176d011...`), so the
+segfault was transient, not a compiler defect. Runs 1–4 therefore give one
+solid figure each: the kernel builds incrementally with a real edit
+(`CC kernel/pid.o` alone) inside 235 s; the units stage runs ~24 parallel
+`lower_unit` processes and the pipeline has not yet cleared it twice in a row
+on this host.
+
+Pipeline run 5: **job 605**, heavy group, 40 GiB, same commits
+(`steps-edit-to-boot5`).
