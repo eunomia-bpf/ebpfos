@@ -13,6 +13,14 @@
 namespace ebpfos {
 // Copying is a source property, independent of private linkage or ELF names.
 inline bool permitsConstantPoolCopy(const llvm::GlobalVariable &global) {
+  // A kernel symbol denotes the running kernel's own object: it is live
+  // storage, so a version must read it through its .ksyms binding rather than
+  // carry a snapshot. `unnamed_addr` alone cannot authorise the copy - a
+  // struct of function pointers in .data carries it too, and copying
+  // stop_sched_class that way made the packaged unit define 5 private
+  // sched_class objects (measured 2026-11-12), which is the claim's
+  // "objects are secretly duplicated" failure in its own right.
+  if (global.getSection() == ".ksyms") return false;
   return global.hasInitializer() && global.isConstant() && global.hasGlobalUnnamedAddr();
 }
 inline bool permitsAnonymousConstantPools(const llvm::Module &module) {

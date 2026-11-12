@@ -1812,3 +1812,42 @@ So the fix is not the relocation; it is keeping kernel data as `.ksyms`
 **references** in the packaged unit. That is the next change, and it must be
 judged by `duplicated_objects` — which the strict judge now measures properly —
 rather than by whether the loader accepts the object.
+
+#### The copies are made by the x86_64 compile, and they are 18 kernel objects
+
+The `.ksyms` predicate was not the cause. The compiled source module itself
+already defines them (`compiled/5647/source.bc`):
+
+```llvm
+@stop_sched_class = weak_odr dso_local local_unnamed_addr constant %struct.sched_class { ptr @enqueue_task_stop, ... }
+```
+
+because the version is lowered from a BPF module and linked against the
+x86_64 source objects. **18 such objects** are materialised in that one unit:
+
+| object | what it is |
+|---|---|
+| `stop_sched_class`, `fair_sched_class`, `idle_sched_class`, `rt_sched_class`, `dl_sched_class` | the five scheduler class tables, with their function pointers baked in |
+| `shmem_aops` | the shmem address-space operations |
+| `bad_inode_ops`, `utsns_operations`, `userns_operations`, `pidns_operations`, `ipcns_operations`, `cgroupns_operations` | operation tables |
+| `resource_string.*`, `default_dec_spec`, `default_flag_spec` | BPF spec structs |
+| `__const.smp_call_function_single.csd_stack` | a stack initializer |
+
+A version that reads `@stop_sched_class` therefore reads a **snapshot taken at
+compile time**, with pointers to that build's function addresses, not the
+running kernel's objects. This is the claim's "objects are secretly
+duplicated" failure at a scale the earlier comparison did not look for: the
+earlier per-file result compared *code* bytes, and these are data.
+
+It is also precisely what the reduction to a relocation error hid: the
+`__stop_sched_class` section exists because a private definition takes the
+declaration's `.ksyms` section name.
+
+The fix belongs where the BPF module is lowered against source objects: an
+object a kernel built (a `struct sched_class`, an operation table) must stay an
+external `.ksyms` reference, never be materialised. The predicate change is
+still correct on its own terms (a `.ksyms` global is live storage), but it
+cannot see a copy that was already a definition in the input.
+
+Measured: the version's own unit carries 18; a full build's count is the
+number that matters for the claim.
