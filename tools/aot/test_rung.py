@@ -217,7 +217,9 @@ def test_make_tree_sync_extraction_and_retained_native_inputs(tmp_path, monkeypa
     from tools.aot.step_profile import record_memory
     memory = tmp_path/'memory-profile'
     child = 'import time; data=bytearray(64*1024*1024); time.sleep(0.15); raise SystemExit(7)'
-    launcher = 'import subprocess,sys; raise SystemExit(subprocess.call([sys.executable,"-c",sys.argv[1]]))'
+    launcher = ('import concurrent.futures,subprocess,sys; '
+                'pool=concurrent.futures.ThreadPoolExecutor(1); '
+                'raise SystemExit(pool.submit(subprocess.call,[sys.executable,"-c",sys.argv[1]]).result())')
     assert record_memory(memory, [sys.executable, '-c', launcher, child], interval=0.01) == 7
     summary = json.loads((memory/'memory.jsonl').read_text())
     assert summary['peak_tree_rss_kib'] >= 64*1024 and summary['peak_processes'] >= 2

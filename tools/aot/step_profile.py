@@ -34,7 +34,13 @@ def process_tree_rss(pid):
         try:
             resident = int((base/'statm').read_text().split()[1])
             rss += resident*os.sysconf('SC_PAGE_SIZE')//1024
-            pending.extend(map(int, (base/'task'/str(current)/'children').read_text().split()))
+            # Linux records children under the thread that forked them.
+            # The census spawns compilers from ThreadPoolExecutor threads.
+            for task in (base/'task').iterdir():
+                try:
+                    pending.extend(map(int, (task/'children').read_text().split()))
+                except (OSError, ValueError):
+                    continue
         except (OSError, IndexError, ValueError):
             continue  # A sampled process can finish between either read.
     return rss, len(seen)
