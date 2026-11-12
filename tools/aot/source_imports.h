@@ -39,6 +39,15 @@ inline bool discardUnusedNativeArguments(llvm::Module &module,
   if (!units || !root) return false;
   bool changed=false;
   SmallVector<WeakTrackingVH,16> dead;
+  // Many declarations answer from one source unit, and a unit is tens of
+  // megabytes. Parse each file once and keep it while it is being consulted;
+  // the cache is bounded so a wide chain cannot retain the whole corpus. One
+  // unit of the 830 MB pread chain has 192 declarations and grew about 0.7 GB
+  // per second while every one of them re-parsed the same file (2026-11-12,
+  // twice OOM-killed the container).
+  struct SourceUnit { std::unique_ptr<LLVMContext> context; std::unique_ptr<Module> module; };
+  std::map<std::string, SourceUnit> unitCache;
+  constexpr size_t unitCacheLimit = 16;
   for (Function &function:module) {
     if (!function.isDeclaration() || function.isIntrinsic() || function.isVarArg() ||
         function.getCallingConv()!=CallingConv::C) continue;
@@ -57,11 +66,19 @@ inline bool discardUnusedNativeArguments(llvm::Module &module,
     sys::path::append(path,*(*unit)[0].getAsString(),"source.bc");
     // Reading optional original IR must not add metadata kinds or identified
     // structs to the candidate's LLVMContext, even when no operand changes.
-    LLVMContext originalContext;
-    SMDiagnostic diagnostic;
-    auto source=parseIRFile(path,diagnostic,originalContext);
-    if (!source) continue; // Optional optimization, never an admission gate.
-    auto *definition=source->getFunction(name);
+    // The unit keeps its own context, as before; only the number of parses
+    // changes.
+    auto cached = unitCache.find(path.str().str());
+    if (cached == unitCache.end()) {
+      if (unitCache.size() >= unitCacheLimit) unitCache.clear();
+      SMDiagnostic parseError;
+      auto context = std::make_unique<LLVMContext>();
+      auto parsed = parseIRFile(path, parseError, *context);
+      if (!parsed) continue; // Optional optimization, never an admission gate.
+      cached = unitCache.emplace(path.str().str(),
+                                 SourceUnit{std::move(context), std::move(parsed)}).first;
+    }
+    auto *definition=cached->second.module->getFunction(name);
     auto registerType=sameRegister;
     if (!definition || !definition->hasExactDefinition() || definition->isVarArg() ||
         definition->getCallingConv()!=function.getCallingConv() ||
@@ -82,6 +99,25 @@ inline bool discardUnusedNativeArguments(llvm::Module &module,
         return false;
       };
       if (physical(definition->getAttributes()) || physical(function.getAttributes())) continue;
+      // Only these facts are needed past this point, and they belong to the
+      // candidate module, so the parsed unit can be released now.
+      SmallVector<unsigned, 8> unusedArguments;
+      for (Argument &argument : definition->args())
+        if (argument.getType()->isPointerTy() && argument.use_empty())
+          unusedArguments.push_back(argument.getArgNo());
+      bool conflict = false;
+      for (unsigned index : unusedArguments) {
+        for (CallBase *call : calls) {
+          if (call->getAttributes().hasParamAttr(index, Attribute::ByVal) ||
+              call->getAttributes().hasParamAttr(index, Attribute::ByRef) ||
+              call->getAttributes().hasParamAttr(index, Attribute::StructRet) ||
+              call->getAttributes().hasParamAttr(index, Attribute::InAlloca) ||
+              call->getAttributes().hasParamAttr(index, Attribute::Preallocated) ||
+              call->hasOperandBundles()) { conflict = true; break; }
+        }
+        if (conflict) break;
+      }
+      if (conflict) continue;
       for (CallBase *call:calls) {
         if (physical(call->getAttributes()) || call->hasOperandBundles()) continue;
         auto *value=call->getArgOperand(index);
@@ -213,12 +249,16 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object *pr
   };
   std::set<std::string> attempted;
   std::map<std::string, bool> sourceEntries;
+  // Once, before the import rounds. The scan parses one source unit per
+  // unmatched declaration, so running it on every round re-parsed every one
+  // of them again; a unit of the 830 MB pread chain grew about 0.7 GB per
+  // second and reached 24 GB before it was killed (2026-11-12).
+  if (discardUnusedNativeArguments(target,providers,native)) {
+    if (imported) *imported=true;
+  }
   bool progress = true;
   while (progress) {
     progress = false;
-    if (discardUnusedNativeArguments(target,providers,native)) {
-      if (imported) *imported=true;
-    }
     SmallVector<PendingImport, 16> pending;
     for (GlobalVariable &global : module->globals()) {
       auto name = global.getName().str();
@@ -315,6 +355,20 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object *pr
           }
           global.setLinkage(GlobalValue::ExternalLinkage);
           global.setComdat(nullptr);
+        }
+        // A source unit is tens of megabytes and every constant of it is
+        // offered once per referencing name, so the linker would accumulate
+        // the unit's whole type graph for each constant. Only the copied
+        // constants are needed from here; drop every other global first, so
+        // LinkOnlyNeeded has almost nothing to carry across. That graph,
+        // retained once per constant, is what grew a unit of the 830 MB pread
+        // chain by about 0.1 GB per second to 24 GB (2026-11-12).
+        {
+          std::set<std::string> wanted(copied.begin(), copied.end());
+          for (GlobalVariable &global : make_early_inc_range(source->globals()))
+            if (!wanted.count(global.getName().str()) &&
+                !global.getName().starts_with("llvm."))
+              global.eraseFromParent();
         }
         if (auto *flags = source->getModuleFlagsMetadata()) source->eraseNamedMetadata(flags);
       } else {

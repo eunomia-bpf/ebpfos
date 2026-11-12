@@ -155,9 +155,18 @@ static std::unique_ptr<Module> packageModule(std::unique_ptr<Module> module,
     }
   root = module->getFunction(function);
   bool imported = false;
+  // Every provider is parsed into a context of its own, and the linker takes
+  // what it needs into the target's context. Parsing into the target's
+  // context retained each provider's whole type and metadata graph there for
+  // the life of the call: a unit with 1,088 pending imports grew about 0.1 GB
+  // per second to 24 GB and was OOM-killing the container (2026-11-12). The
+  // context lives as long as the module the caller receives, so a clone is
+  // taken into the target's context here, before returning.
+  std::vector<std::unique_ptr<LLVMContext>> providerContexts;
   auto loadProvider = [&](StringRef path, StringRef name) -> std::unique_ptr<Module> {
     SMDiagnostic diagnostic;
-    auto source = parseIRFile(path, diagnostic, module->getContext());
+    providerContexts.push_back(std::make_unique<LLVMContext>());
+    auto source = parseIRFile(path, diagnostic, *providerContexts.back());
     if (!source) { diagnostic.print("AOT source provider", errs()); return nullptr; }
     auto *units = providers ? providers->getObject("units") : nullptr;
     auto *unit = units ? units->getArray(name) : nullptr;
@@ -171,9 +180,17 @@ static std::unique_ptr<Module> packageModule(std::unique_ptr<Module> module,
     SmallString<256> original(*providers->getString("source_root"));
     sys::path::append(original, *(*unit)[0].getAsString(), "source.bc");
     auto section = (*unit)[1].getAsString();
-    return packageModule(std::move(source), name, bool(section), section.value_or(""),
+    auto packaged = packageModule(std::move(source), name, bool(section), section.value_or(""),
                          native, sys::fs::exists(original) ? StringRef(original) : StringRef(),
                          nullptr, false, nullptr, types);
+    if (!packaged) return nullptr;
+    // The linker consumes this module into the target's context, so the
+    // provider's own context can be released as soon as the clone exists.
+    auto moved = CloneModule(*packaged);
+    moved->setModuleIdentifier(packaged->getModuleIdentifier());
+    packaged.reset();
+    providerContexts.pop_back();
+    return moved;
   };
   if (!aot::linkSourceImports(*module, providers, native, &imported, objectSource,
                               loadProvider)) return nullptr;
