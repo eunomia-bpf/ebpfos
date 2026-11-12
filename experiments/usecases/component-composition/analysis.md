@@ -1428,3 +1428,12 @@ Both are fields the image's `struct` does not have, so the release's text is
 refused by the image's own layout rather than by the verifier. That is the
 behaviour the claim wants from a version: three minor releases of drift is
 enough for the closure to reach a field the running kernel lacks.
+
+v6.16 is the same distance: the one definition of `fs/inode.c` that differs,
+`inode_init_always_gfp`, sets `mapping->i_private_data = NULL` and assigns
+`inode->i_state = 0` where the image's field is a `struct inode_state_flags`.
+Because a splice writes the whole candidate file, that one refusal stops the
+file's other definitions from being compiled at all, so a whole-closure version
+spanning several releases has to pick, per file, the release whose text the
+image's headers accept. That is a per-file choice the build makes, not a
+wrapper.
