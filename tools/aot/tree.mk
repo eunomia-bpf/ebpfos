@@ -334,6 +334,10 @@ verified-census: verified-inputs
 	  $(if $(PREVIOUS_CENSUS),--previous-census $(PREVIOUS_CENSUS))
 
 .PHONY: verified-loop-controls verified-worker-controls verified-refusals
+verified-memory-controls:
+	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) \
+	  tools/aot/test_rung.py::test_make_tree_sync_extraction_and_retained_native_inputs
+
 verified-worker-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) \
 	  tools/aot/test_export.py::test_export_cli_forwards_inputs_to_shared_guest_transport
