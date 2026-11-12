@@ -56,8 +56,50 @@ static bool sameUnitType(llvm::Type *left, llvm::Type *right,
 }
 
 
+// An annotation list is metadata, and two units are parsed into two modules:
+// identical declarations get separate MDNodes, so comparing the array's
+// identity refuses every annotated type that appears in two units. Compare
+// what the annotations say instead - the tag name and its operands - so a
+// genuine difference still refuses and an identical one is accepted.
+inline bool sameAnnotationOperand(const llvm::Metadata *left, const llvm::Metadata *right);
+
 inline bool sameSourceAnnotations(llvm::DINodeArray left, llvm::DINodeArray right) {
-  return (left.empty() && right.empty()) || left.get() == right.get();
+  if (left.empty() && right.empty()) return true;
+  if (left.size() != right.size()) return false;
+  // DINodeArray's own operator[] casts to DINode*; the arrays here hold
+  // general operands (tag tuples, strings), so index the underlying array.
+  auto *leftNodes = left.get(), *rightNodes = right.get();
+  for (unsigned index = 0; index < left.size(); ++index)
+    if (!sameAnnotationOperand(leftNodes->getOperand(index).get(),
+                               rightNodes->getOperand(index).get())) return false;
+  return true;
+}
+
+inline bool sameAnnotationOperand(const llvm::Metadata *left, const llvm::Metadata *right) {
+  using namespace llvm;
+  const Metadata *a = left, *b = right;
+  if (a == b) return true;
+  if (!a || !b) return false;
+  if (auto *text = dyn_cast<MDString>(a))
+    return isa<MDString>(b) && text->getString() == cast<MDString>(b)->getString();
+  if (auto *node = dyn_cast<MDNode>(const_cast<Metadata *>(a))) {
+    auto *other = dyn_cast<MDNode>(b);
+    if (!other || node->getNumOperands() != other->getNumOperands()) return false;
+    for (unsigned index = 0; index < node->getNumOperands(); ++index)
+      if (!sameAnnotationOperand(node->getOperand(index).get(), other->getOperand(index).get())) return false;
+    return true;
+  }
+  if (auto *value = dyn_cast<ConstantAsMetadata>(a)) {
+    auto *other = dyn_cast<ConstantAsMetadata>(b);
+    if (!other) return false;
+    const Constant *leftValue = value->getValue(), *rightValue = other->getValue();
+    if (leftValue->getType() != rightValue->getType()) return false;
+    if (auto *integer = dyn_cast<ConstantInt>(leftValue))
+      return isa<ConstantInt>(rightValue) &&
+          integer->getValue() == cast<ConstantInt>(rightValue)->getValue();
+    return leftValue == rightValue;
+  }
+  return false;
 }
 // Clang omits C/C++ zero array lower bounds; BTF-derived descriptions spell
 // them explicitly. Only those source languages establish the missing zero.
@@ -210,6 +252,31 @@ inline bool sameUnitSourceTypes(const llvm::Function &left, const llvm::Function
   std::set<std::pair<llvm::DIType *, llvm::DIType *>> seen;
   auto *typeA=originalA ? originalA : a->getType();
   auto *typeB=originalB ? originalB : b->getType();
+  // A unit carries private copies of its own inlined callees, named
+  // __wk_btf_<hex of the source name> (whole_kernel/btf_function_names.h).
+  // Such a copy is the same source function as the declaration it stands in
+  // for, so its source type is that function's by construction; comparing
+  // the two debug scopes otherwise refuses a legitimate closure.
+  auto sameSourceFunction = [](const llvm::Function &one, const llvm::Function &other) {
+    auto source = [](llvm::StringRef name) {
+      llvm::StringRef prefix = "__wk_btf_";
+      if (!name.consume_front(prefix) || name.size() % 2) return name.str();
+      std::string decoded;
+      for (unsigned index = 0; index + 1 < name.size(); index += 2) {
+        auto digit = [](char value) -> int {
+          if (value >= '0' && value <= '9') return value - '0';
+          if (value >= 'a' && value <= 'f') return value - 'a' + 10;
+          return -1;
+        };
+        int high = digit(name[index]), low = digit(name[index+1]);
+        if (high < 0 || low < 0) return name.str();
+        decoded += char(high*16 + low);
+      }
+      return decoded;
+    };
+    return source(one.getName()) == source(other.getName());
+  };
+  if (sameSourceFunction(left, right)) return true;
   if(sameSourceType(typeA,typeB,seen))return true;
   // Keep the common exact comparison fast; consult source languages only
   // for an otherwise refused pair, then repeat the complete graph proof.
