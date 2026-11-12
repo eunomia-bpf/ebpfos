@@ -203,6 +203,17 @@ def test_make_tree_sync_extraction_and_retained_native_inputs(tmp_path, monkeypa
                               capture_output=True, text=True)
     assert rejected.returncode == 2 and (kernel/'edit.c').read_bytes() == edit
     assert not (tmp_path/'raw').exists()
+    # Queue restarts reuse OUT. Both failed attempts and their times remain
+    # raw evidence instead of the second make truncating the first log.
+    timer = rung.ROOT/'experiments/edit-loop/tree_steps.sh'
+    raw = tmp_path/'restarted-step'
+    command = ['sh', str(timer), str(tree), str(raw), 'missing-retained-target']
+    assert subprocess.run(command, capture_output=True).returncode == 2
+    first = (raw/'missing-retained-target.log').read_bytes()
+    assert subprocess.run(command, capture_output=True).returncode == 2
+    second = (raw/'missing-retained-target.log').read_bytes()
+    assert second.startswith(first) and second.count(b'target=missing-retained-target start=') == 2
+    assert len((raw/'times.txt').read_text().splitlines()) == 2
     # One parsed module feeds both workers; the driver keeps stable unit
     # files and emits no bitcode for units identical to the previous run.
     from tools.aot.extract_units import extract
