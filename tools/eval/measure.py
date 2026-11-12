@@ -747,6 +747,33 @@ def measure(config, output, raw, *, completed=None, resume=False, live_raw=None)
                                definition_image, completed)
 
 
+def cells(value):
+    return str(value).replace('|', '\\|').replace('\n', ' ')
+
+
+def live_exclusions(config, raw):
+    """What the live transaction left out and why, largest cause first.
+
+    live_transaction.py writes exclusions.json beside its arms: the definitions
+    each arm leaves out, by cause (an export failure, retired init text, a
+    function that hangs the kernel when replaced, or text outside the core
+    section the per-view rule resolves). These explain the gap between the
+    running and the replaceable numbers; they are never that gap's count.
+    """
+    spec = config.get('live') or {}
+    root = Path(spec.get('retained_raw') or raw)/'live'
+    path = root/'exclusions.json'
+    if not path.is_file():
+        return []
+    try:
+        record = json.loads(path.read_text())
+    except ValueError:
+        return []
+    rows = [(cause, len(names)) for cause, names in record.items()
+            if isinstance(names, list) and cause != 'planned' and names]
+    return sorted(rows, key=lambda row: -row[1])
+
+
 def publish_measurement(config, output, raw, rows, status, error, stage, definition_image, completed):
     """Write the existing six-field report at each completed measurement stage."""
     report = output.with_suffix('')
@@ -837,6 +864,15 @@ def publish_measurement(config, output, raw, rows, status, error, stage, definit
                   'terminating diagnostic and the shared classifier name each one; '
                   '[full table](refusal-histogram.csv)). A fix starts from the largest class:'] + \
                  [''] + histogram_table(*histogram)
+
+    # What the live transaction left out, and why, from the run's own record.
+    # A definition the run never reached keeps its unknown value; never 0.
+    counters = live_exclusions(config, raw)
+    if counters:
+        lines += ['', 'Left out of the live transaction, by cause (the run\'s own record):', '',
+                  '| Cause | Definitions |', '|---|---:|']
+        for cause, count in counters:
+            lines.append('| '+cells(cause)+' | '+str(count)+' |')
     for evidence, title in [('observed', 'Observed failures'), ('unrecorded', 'Unavailable per-definition evidence')]:
         selected = [row for row in failures if row['evidence'] == evidence]
         lines += ['', title+':', '', '| Phase | Class | Definitions | Examples |', '|---|---|---:|---|']

@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "stage": "image-tiers",
+  "error": "",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/publish-fifth-20261112/repo",
+  "definition_image": "/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux",
+  "step_seconds": 19.913843353977427,
+  "completed_items": [],
+  "timestamp": "2026-11-12T03:48:12.606426+00:00",
+  "repository": {
+    "commit": "b82332ca062316833ba1b306cceb7a13e1f668ad",
+    "drafts": "tools/eval/measure.py"
+  },
+  "images": [],
+  "stage_use": "fresh",
+  "input_use": "unrecorded",
+  "runtime_status": "passed",
+  "live_status": "passed"
+}

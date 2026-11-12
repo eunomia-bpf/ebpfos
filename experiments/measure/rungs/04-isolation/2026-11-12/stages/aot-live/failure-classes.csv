@@ -1,0 +1,7 @@
+phase,failure_class,evidence,definitions,examples,raw
+replacement,missing_unique_source_copy_coverage,unrecorded,26947,HAS_UNMAPPED_ID; IO_APIC_get_PCI_irq_vector; I_BDEV,/workspaces/store/trees/edit-loop-native/raw/publish-fifth-20261112/repo
+loading,missing_recorded_diagnostic,unrecorded,19746,BUG_func; IO_APIC_get_PCI_irq_vector; SEQ_printf,/workspaces/store/trees/edit-loop-native/raw/publish-fifth-20261112/repo
+replacement,missing_same_image_transaction_receipt,unrecorded,1883,__absent_pages_in_range; __acpi_map_table; __acpi_osi_setup_darwin,/workspaces/store/trees/edit-loop-native/raw/publish-fifth-20261112/repo
+replacement,missing_publication_record;missing_unique_source_copy_coverage,unrecorded,592,BUG_func; ___gnet_stats_copy_basic; ___slab_alloc,/workspaces/store/trees/edit-loop-native/raw/publish-fifth-20261112/repo
+loading,pipeline_bug_-524,observed,4,__x64_sys_timer_create; do_timer_create; early_init_intel,/workspaces/store/trees/edit-loop-native/raw/publish-fifth-20261112/repo
+loading,export_errno_14,observed,1,futex_unlock_pi,/workspaces/store/trees/edit-loop-native/raw/publish-fifth-20261112/repo
