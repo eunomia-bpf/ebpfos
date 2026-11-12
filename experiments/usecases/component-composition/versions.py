@@ -96,7 +96,11 @@ def build(tree, out, path, names, candidate_text, label):
         name=str(tree/'kernel'/path), **{'external-contents': str(source)})])))
     recipe = Path(path).parent/('.'+Path(path).with_suffix('.o').name+'.cmd')
     work = out/label/path
-    entries = compile_proposal(tree, recipe, names, work, overlay=overlay)
+    # The overlay is kept for the include path, and the translation unit is
+    # passed explicitly: clang-18 ignores an overlay's external-contents at the
+    # schema the build accepts (version 0), measured 2026-11-12, so a splice
+    # that relied on the overlay alone compiled the image's own text.
+    entries = compile_proposal(tree, recipe, names, work, overlay=overlay, source=source)
     entries = [{**entry, 'tier': 'verified'} for entry in entries]
     prepare_image(entries, work/'package')
     return entries, work

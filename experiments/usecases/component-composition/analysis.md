@@ -2404,3 +2404,22 @@ splice result is quoted again. The two composition boots reported earlier are
 unaffected: they use `version.py`, whose candidate is emitted from modified
 **IR** (`--unroll-count=4` plus `loop-unroll`), and their code sizes are read
 from the emitted objects (`528 → 2,640`, `2,656 → 6,456`).
+
+#### The fix, and the agent's variant measured
+
+`source_proposal.prepare` already supports passing the translation unit
+directly (`frontend_command(source=...)` substitutes `argv[-1]`), so the
+overlay was never needed. `versions.build` now passes both, and the splice
+lands:
+
+| | baseline | agent's variant |
+|---|---:|---:|
+| instructions | 64 | 64 |
+| differing instruction lines | — | **94** |
+| code bytes | 1,100 | **1,084** |
+
+So the agent-authored definition of `filemap_get_entry` — one load, one
+`try_get`, one confirming reload, and no retry loop, with a NULL returned when
+the entry moves — compiles into a **different body of the same size class**,
+which is what a real variant looks like. `code_changed` is now derived from a
+compile that actually read the variant.
