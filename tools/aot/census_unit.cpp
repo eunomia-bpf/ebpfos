@@ -240,21 +240,29 @@ static std::unique_ptr<Module> packageModule(std::unique_ptr<Module> module,
       function.setDSOLocal(false);
       function.setVisibility(GlobalValue::DefaultVisibility);
       // A fixed-arity clone of a kernel static-call target carries the arity
-      // in its ELF name; the image and BTF know the symbol once, so the
-      // binding is looked up under the base name and the clone keeps its own
-      // name to be a distinct BTF extern.
+      // in its ELF name. libbpf resolves each `.ksyms` extern through BTF by
+      // its ELF name, so the clone keeps that name in its own BTF row; only
+      // the native binding tag names the kernel symbol it denotes. Renaming
+      // the clone to the base collapsed two externs into one BTF name and
+      // left the `.arityN` symbol without a row: 89 loads refused in the
+      // 03-filesystems export, "failed to find BTF for extern ...arityN".
       StringRef spelling = function.getName();
       std::string base = spelling.str();
+      bool clone = false;
       if (auto mark = spelling.rfind(".arity"); mark != StringRef::npos &&
           mark + 6 < spelling.size() && llvm::all_of(spelling.drop_front(mark + 6),
-              [](char c) { return c >= '0' && c <= '9'; }))
+              [](char c) { return c >= '0' && c <= '9'; })) {
         base = spelling.take_front(mark).str();
-      auto name = ebpfos::nativeImportName(*module, base, function.getFunctionType());
+        clone = true;
+      }
+      auto name = clone ? spelling.str()
+          : ebpfos::nativeImportName(*module, base, function.getFunctionType());
       // Native LTO may give a declaration a qualified LLVM symbol while its
       // source debug name stays unqualified. BTF externs must use the ELF
       // spelling even when no LLVM rename was needed. Keep the independently
       // recorded native target, including ordinary user flavor semantics.
-      ebpfos::renameNativeImport(function, name, ebpfos::nativeImportTarget(function));
+      ebpfos::renameNativeImport(function, name,
+          clone ? llvm::StringRef(base) : ebpfos::nativeImportTarget(function));
     }
   }
   SmallVector<Function *, 1> nativeDefinitions;
