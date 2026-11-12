@@ -1,0 +1,33 @@
+# A FORCE target hides the incrementality a stage already has
+
+## Symptom
+
+One changed definition cost over 55 minutes before export and boot: `native`
+took 269 s, and the `units` stage was still lowering units an hour in, on 16
+workers. The per-unit work looked like a defect in the lowering.
+
+## Cause
+
+`tools/aot/units.mk` is incremental: `$(T)/src/index.json` depends on the
+linked IR, the module list and the units tool, and `stages.mk` gives every
+unit one edge per stage, each watching only its previous bitcode and its own
+plugin.
+
+`tools/aot/tree.mk` then declared the same output as
+
+    $(T)/units/compilation.json: FORCE $(T)/features.stamp $(IN)/native-readers.bc
+    	$(UNITS) extract
+    	$(UNITS) -j$(JOBS) all
+
+`FORCE` made the recipe run on every invocation, and the recipe ran
+`units extract` unconditionally, so `extract_units` rewrote the rule set for
+all 31,289 units before any unit was considered. The incrementality existed
+and could never be reached.
+
+## Fix and rule
+
+Declare the real inputs (`38d17dd0c3`): the linked IR the kernel edit changes
+is the trigger, and `make` then decides both the extract and each unit's
+stages. Before concluding that a stage is slow, run `make -n` on it and check
+that its recipe is not a `FORCE` or phony target: a phony target whose output
+is a file with real inputs hides the dependency graph behind the recipe.

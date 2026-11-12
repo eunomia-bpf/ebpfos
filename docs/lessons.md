@@ -5,6 +5,7 @@
 Start with these operational lessons for the current work. Historical compiler and verification lessons record the behavior of their original cohorts; current check integration is specified by [AGENTS.md](../AGENTS.md) and [verifier/README.md](../verifier/README.md). The grouped catalog below is a reference, not a reading assignment. Recurrences belong in the existing lesson; add a file only for a genuinely new problem.
 
 - [Shared checkout commits](lessons/shared-checkout-commits.md) — Process: explicit paths do not isolate foreign hunks within a shared file, and a failed ownership check must stop its dependent commit.
+- [Incremental rule loses its trigger](lessons/incremental-rule-loses-its-trigger.md) — Build: a `FORCE` target whose recipe runs an already-incremental stage re-does the whole corpus; declare the real inputs.
 - [Shared index maintenance](../archive/lessons/shared-index-maintenance.md#shared-document-rewrite-lost-entries) — Process: edit the live index by hand and preserve other lanes' entries.
 - [Whole-image course correction](../archive/lessons/whole-image-course-correction.md) — Process: pilots and documents support the whole-image compiler loop but do not replace it.
 - [Regressions first](../archive/lessons/regressions-before-new-rules.md) — Process: recover lost admissions before adding more compiler rules.
