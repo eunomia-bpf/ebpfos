@@ -26,9 +26,10 @@ def main():
     config['kernel_revision'] = subprocess.check_output(['git', '-C', ROOT/'kernel', 'rev-parse', 'HEAD'], text=True).strip()
     (out/'config.json').write_text(json.dumps(config, indent=2)+'\n')
     with (out/'unit-controls.txt').open('w') as stream:
-        subprocess.run([sys.executable, '-m', 'pytest', '-q',
+        subprocess.run([sys.executable, '-m', 'pytest', '-q', '-n', str(args.workers),
                         'tools/aot/test_link.py::test_aot_entries_retain_existing_jit_sites_without_padding',
                         'tools/eval/test_measure.py::Measurement::test_live_records_require_every_copy_restore_and_matching_outputs_and_images',
+                        'tools/eval/test_measure.py::Measurement::test_unknown_placement_and_receipt_only_function_publication',
                         'tools/aot/test_rung.py::test_clock_requirement_follows_actual_workload',
                         'tools/aot/test_rung.py::test_file_scope_snapshots_surround_publication'],
                        cwd=ROOT, check=True, stdout=stream, stderr=subprocess.STDOUT)

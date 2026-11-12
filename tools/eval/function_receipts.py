@@ -103,4 +103,7 @@ def pytest_runtest_makereport(item, call):
 @pytest.hookimpl(hookwrapper=True, tryfirst=True)
 def pytest_sessionfinish(session, exitstatus):
     yield  # JUnit and the other session writers finish before the one scan.
-    refresh_after_receipt()
+    # Workers retain their individual receipts. The controller aggregates
+    # once after all workers finish, rather than scanning in every teardown.
+    if not hasattr(getattr(session, 'config', None), 'workerinput'):
+        refresh_after_receipt()

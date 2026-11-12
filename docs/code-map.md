@@ -1942,7 +1942,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Census and evaluation command; calculation and orchestration live in libraries. | [cli.py](../tools/eval/cli.py) |
 | Library handlers exposed by the evaluation command. | [commands.py](../tools/eval/commands.py) |
 | Generate the documented function table from receipts without executing checks. | [function_table.py](../tools/eval/function_table.py) |
-| Record pytest function checks; refresh the table once after session writers finish. | [function_receipts.py](../tools/eval/function_receipts.py) |
+| Record pytest function checks in each worker; refresh the table once in the controller after all session writers finish. | [function_receipts.py](../tools/eval/function_receipts.py) |
 | Use the eval libraries' command-line module names in pytest too. | [conftest.py](../tools/eval/conftest.py) |
 | Measure one AOT image or republish its retained report without rerunning stages; configuration comes from the tree. | [measure.py](../tools/eval/measure.py) |
 | Run and extract the focused L8 KVM comparison; raw output stays in results/. | [ptview.py](../tools/eval/ptview.py) |

@@ -690,7 +690,15 @@ class Measurement(unittest.TestCase):
                 with self.assertRaises(StopIteration):
                     next(protocol)
                 refreshed.assert_not_called()
-                finish = function_receipts.pytest_sessionfinish(None, 0)
+                for number in range(3):
+                    worker = SimpleNamespace(config=SimpleNamespace(workerinput={'workerid': str(number)}))
+                    finish = function_receipts.pytest_sessionfinish(worker, 0)
+                    next(finish)
+                    with self.assertRaises(StopIteration):
+                        next(finish)
+                refreshed.assert_not_called()
+                controller = SimpleNamespace(config=SimpleNamespace())
+                finish = function_receipts.pytest_sessionfinish(controller, 0)
                 next(finish)
                 refreshed.assert_not_called()
                 with self.assertRaises(StopIteration):

@@ -350,9 +350,12 @@ verified-loop-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) \
 	  tools/eval/test_measure.py::Measurement::test_original_definitions_exclude_aliases_and_generated_helpers \
 	  tools/eval/test_measure.py::Measurement::test_supplied_rung_image_is_measured_without_rebuilding_its_mechanism \
+	  tools/eval/test_measure.py::Measurement::test_unknown_placement_and_receipt_only_function_publication \
 	  tools/aot/test_census.py::test_aot_plan_keeps_the_production_target_binding \
 	  tools/aot/test_census.py::test_boot_body_and_native_call_survive_packaging \
 	  tools/aot/test_export.py::test_export_cli_forwards_inputs_to_shared_guest_transport \
+	  tools/aot/test_rung.py::test_clock_requirement_follows_actual_workload \
+	  tools/aot/test_rung.py::test_file_scope_snapshots_surround_publication \
 	  tools/aot/test_rung.py::test_make_tree_sync_extraction_and_retained_native_inputs
 
 verified-refusals:
