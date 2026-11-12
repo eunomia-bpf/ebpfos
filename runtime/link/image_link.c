@@ -91,6 +91,16 @@ static void observe_control(const char *operation, int64_t begin)
         (long long)(begin < 0 || end < 0 ? -1 : end - begin));
  errno = saved;
 }
+/* The loader's reusable verifier log buffer. A log the kernel fills to its
+ * last byte carries no terminator, so every reader of it is bounded by the
+ * buffer, never by the string: strdup past the end copied adjacent heap text
+ * into the receipt and made one batch's JSON invalid. */
+#define VERIFIER_LOG_BYTES (4U * 1024U * 1024U)
+static char *log_text(const char *log)
+{
+ if (!log || !*log) return NULL;
+ return strndup(log, VERIFIER_LOG_BYTES);
+}
 static unsigned rejection_log_level = 4;
 static const struct btf *source_types;
 struct image_method {char *field, *marker;struct entry *entry;};
@@ -134,7 +144,7 @@ static int prepare_program(struct bpf_program *program,
  struct object *object = entry->object;
  if (object->loading && object->loading != entry && object->loading->automatic) {
   free(object->loading->verification);
-  object->loading->verification = strdup(object->log);
+  object->loading->verification = log_text(object->log);
   if (!object->loading->verification) return -ENOMEM;
  }
  object->loading = entry;
@@ -507,7 +517,7 @@ static int load_object_attempt(struct object *object)
   /* One reusable buffer bounds memory independently of image size. Preserve
    * each rejected program's raw log before reopening the object for retry. */
   if (entry->automatic || entry->tier == BPF_PROG_TIER_VERIFIED) {
-   bpf_program__set_log_buf(program, object->log, 4U * 1024U * 1024U);
+   bpf_program__set_log_buf(program, object->log, VERIFIER_LOG_BYTES);
    /* Stats plus unconditional diagnostics retain scope uses and failures
     * without an instruction trace that can overflow on a successful proof. */
    bpf_program__set_log_level(program, object->diagnostic == entry ? rejection_log_level : 4);
@@ -554,10 +564,12 @@ static int load_object_attempt(struct object *object)
  object->loading = NULL;
  object->log[0] = 0;
  object->load_error = rc = bpf_object__load(object->bpf);
+ /* A log the kernel filled to the last byte has no terminator of its own. */
+ object->log[VERIFIER_LOG_BYTES - 1] = 0;
  if (rc) return rc;
  if (object->loading && (object->loading->automatic || verification_only)) {
   free(object->loading->verification);
-  object->loading->verification = strdup(object->log);
+  object->loading->verification = log_text(object->log);
   if (!object->loading->verification) return -ENOMEM;
  }
  object->loading = NULL;
@@ -606,7 +618,7 @@ static bool retain_native_object(struct object *object, int rc)
   * libbpf/load errno cannot identify a JIT failure: relocation, contracts,
   * missing inputs and resource failures must remain raised pipeline bugs. */
  if (!object->native_error || object->native_error != rc) return false;
- object->native_rejection = strdup(*object->log ? object->log : strerror(-rc));
+ object->native_rejection = *object->log ? log_text(object->log) : strdup(strerror(-rc));
  if (!object->native_rejection) return false;
  object->native_error = rc;
  for (size_t i = 0; i < count; ++i)
@@ -628,7 +640,7 @@ static int load_object(struct object *object)
    rc = frames_read ? 0 : read_frames(object);frames_read = true;break;
   }
  if (rc) goto done;
- object->log = calloc(1, 4U * 1024U * 1024U);
+ object->log = calloc(1, VERIFIER_LOG_BYTES);
  if (!object->log) {rc = -ENOMEM;goto done;}
  for (;;) {
   object->load_error = 0;
@@ -641,7 +653,7 @@ static int load_object(struct object *object)
   failed->verified_error = rc;
   failed->rejection_log_level = 4;
   free(failed->rejection);
-  failed->rejection = strdup(*object->log ? object->log : strerror(-rc));
+  failed->rejection = *object->log ? log_text(object->log) : strdup(strerror(-rc));
   if (!failed->rejection) {rc = -ENOMEM;break;}
   if (!failed->automatic && !verification_only) break;
   /* A failed automatic program-load attempt receives the privileged retry.
@@ -658,7 +670,7 @@ static int load_object(struct object *object)
    object->diagnostic = NULL;
    object->native_error = 0;
    if (diagnostic_rc && object->loading == failed && *object->log) {
-    char *detail = strdup(object->log);
+    char *detail = log_text(object->log);
     if (detail) {
      free(failed->rejection);failed->rejection = detail;
      failed->rejection_log_level = rejection_log_level;
