@@ -421,6 +421,13 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
       view=dyn_cast_or_null<DIType>(descriptions.get(storage));
       if(!view || !descriptions.supported)refusal="unsupported storage description";
     }
+    // A previous scalar relocation keeps its source type as a witness, but
+    // its loader-facing description is const void. Once the allocation and
+    // source layout above match, restore that same description even when the
+    // image needs no physical-storage wrapper. Otherwise libbpf still loads
+    // this successfully bound object address as a scalar.
+    if(refusal.empty() && retainedAddress && !view)
+      view=source.front()->getVariable()->getType();
     Type *physicalStorage=global.getValueType();
     if(refusal.empty() && encoded) {
       if(!view)refusal="encoded value lacks physical storage description";

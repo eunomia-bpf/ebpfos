@@ -302,8 +302,7 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
             'object-0_5.o', 'object-0_7.o']
 
 
-        # Per-object receipts split verified/trusted dependencies. A verifier
-        # edit reloads only verified; a trusted object edit reloads that one.
+        # A verifier edit retries every tier; an object edit reloads that one.
         mixed = dict(numbered)
         mixed_rows = []
         for number, function in ((5, 'verified_fixture'), (7, 'trusted_fixture')):
@@ -314,7 +313,9 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
         mixed_plan = tmp_path/'mixed.tsv';mixed_plan.write_text('\n'.join(mixed_rows)+'\n')
         mixed['image.tsv'] = str(mixed_plan)
         supplied = tmp_path/'mixed.json';supplied.write_text(json.dumps(mixed))
-        options.update(files=supplied, output=tmp_path/'mixed-batches', run=tmp_path/'mixed-logs', verifier_inputs=[verifier])
+        jit = tmp_path/'jit.a'; jit.write_bytes(b'original JIT')
+        options.update(files=supplied, output=tmp_path/'mixed-batches', run=tmp_path/'mixed-logs',
+                       verifier_inputs=[verifier], jit_inputs=[jit])
         submitted.clear()
         census_export.run(SimpleNamespace(**options))
         assert submitted == [[0, 1]]
@@ -323,7 +324,11 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
         assert submitted == []
         verifier.write_bytes(b'edited verifier')
         census_export.run(SimpleNamespace(**options))
-        assert submitted == [[0]]
+        assert submitted == [[0, 1]]
+        submitted.clear()
+        jit.write_bytes(b'edited architecture JIT')
+        census_export.run(SimpleNamespace(**options))
+        assert submitted == [[0, 1]]
         submitted.clear()
         Path(mixed['object-0_7.o']).write_bytes(b'edited trusted object')
         census_export.run(SimpleNamespace(**options))
@@ -676,6 +681,38 @@ long boot(long a, long b, long c, long d, long e, long f) {
     for label, path in [('pruned', pruned), ('projected', projected)]:
         subprocess.run(['llvm-extract-18', '--func=boot', path, '-o', tmp_path/(label+'.root.bc')], check=True)
     subprocess.run(['llvm-diff-18', tmp_path/'pruned.root.bc', tmp_path/'projected.root.bc'], check=True)
+
+    # A retained scalar ksym must regain its original record description
+    # after the matching image becomes available, including unwrapped VARs.
+    source = tmp_path/'native-record.c'
+    source.write_text('struct native_record { unsigned long value; };\n'
+                      'struct native_record native_record __attribute__((section(".data.native_record")))={7};\n'
+                      'unsigned long observe(void){return native_record.value;}\nint main(void){return 0;}\n')
+    image, unit = tmp_path/'native-record', tmp_path/'native-record.bc'
+    subprocess.run(['clang-18', '-O2', '-g', '-gdwarf-5', '-no-pie',
+                    '-Wl,--unique=.data.native_record', source, '-o', image], check=True)
+    subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-emit-llvm', '-c',
+                    source, '-o', unit], check=True)
+    binder = build('native_set/typed_kernel_globals.cpp')
+    scalar, bound = tmp_path/'scalar.bc', tmp_path/'typed.bc'
+    subprocess.run([binder, unit, image, scalar], check=True)
+    fixture = tmp_path/'native-record.btf'
+    subprocess.run([build('native_set/test_kernel_symbol_addresses.cpp'), fixture], check=True)
+    subprocess.run(['llvm-objcopy-18', '--add-section=.BTF='+str(fixture), image], check=True)
+    subprocess.run([binder, scalar, image, bound], check=True)
+    def loader_type(path):
+        text = subprocess.check_output(['llvm-dis-18', path, '-o', '-'], text=True)
+        global_line = next(line for line in text.splitlines() if line.startswith('@native_record ='))
+        expression = re.search(r'!dbg !([0-9]+)', global_line).group(1)
+        variable = re.search(r'!'+expression+r' = !DIGlobalVariableExpression\(var: !([0-9]+)', text).group(1)
+        kind = re.search(r'!'+variable+r' = .*?DIGlobalVariable\(.*?type: !([0-9]+)', text).group(1)
+        return next(line for line in text.splitlines() if line.startswith('!'+kind+' ='))
+    assert 'DW_TAG_const_type' in loader_type(scalar)
+    assert 'DW_TAG_structure_type' in loader_type(bound) and '"native_record"' in loader_type(bound)
+    subprocess.run(['llvm-diff-18', scalar, bound, 'observe'], check=True)
+    repeated = tmp_path/'typed-again.bc'
+    subprocess.run([binder, bound, image, repeated], check=True)
+    subprocess.run(['llvm-diff-18', bound, repeated], check=True)
 
 
 @pytest.mark.parametrize('pic', [False, True])

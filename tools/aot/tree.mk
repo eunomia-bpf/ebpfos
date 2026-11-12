@@ -160,7 +160,7 @@ $(IN)/prepared/pools.json: $(IN)/prepared/preparation.csv $(RAW)/bindings.log $(
 # empty wildcard would leave them out of the loader's identity, and a
 # verifier edit would stop retrying every retained verdict.
 VERIFIER := $(T)/build/kernel/bpf/built-in.a
-JIT := $(T)/build/kernel/bpf/core.o
+JIT := $(T)/build/kernel/bpf/core.o $(T)/build/arch/x86/net/built-in.a
 export: units $(IN)/export/manifest.json
 $(IN)/export/manifest.json: $(IN)/prepared/pools.json $(IN)/exporter/image_export $(VERIFIER) $(JIT) $(IN)/native.o \
     tools/aot/export.py tools/aot/census_export.py tools/aot/jit.py tools/aot/native_sequence.py \
@@ -314,6 +314,16 @@ verified-census: native
 	  --baseline-manifest $(IN)/export/manifest.json \
 	  $(if $(PREVIOUS_CENSUS),--previous-census $(PREVIOUS_CENSUS))
 
+.PHONY: verified-loop-controls verified-refusals
+verified-loop-controls:
+	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) \
+	  tools/eval/test_measure.py::Measurement::test_original_definitions_exclude_aliases_and_generated_helpers \
+	  tools/aot/test_census.py::test_aot_plan_keeps_the_production_target_binding \
+	  tools/aot/test_census.py::test_boot_body_and_native_call_survive_packaging
+
+verified-refusals:
+	$(PYTHON) -m tools.eval.refusals --tree $(T) --out $(RAW)/trusted-classes-$$(date -u +%Y%m%dT%H%M%SZ).csv
+
 .PHONY: verified-source-controls verified-source-reemit
 verified-source-controls: native tools $(IN)/exporter/image_export
 	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
@@ -426,8 +436,9 @@ percpu-candidate: tools
 
 # Run after the final boot, against the very images that were compared there.
 .PHONY: percpu-bodies
+BODY_COMPARISON ?= $(RAW)/percpu-body-comparison
 percpu-bodies:
-	$(PYTHON) tools/aot/compare_bodies.py $(IN)/native.vmlinux $(IN)/aot.vmlinux $(IN)/feature-bits.tsv --out $(RAW)/percpu-body-comparison
+	$(PYTHON) tools/aot/compare_bodies.py $(IN)/native.vmlinux $(IN)/aot.vmlinux $(IN)/feature-bits.tsv --out $(BODY_COMPARISON)
 
 # Read only the retained pre-rebuild catalog; this does not discover the new image.
 .PHONY: components-history-report

@@ -11,6 +11,11 @@ int main(int argc,char **argv) {
   int variable=btf__add_var(types,"sentinel",BTF_VAR_GLOBAL_ALLOCATED,view);
   if(variable<0 || btf__add_datasec(types,".data.sentinel",8)<0 ||
       btf__add_datasec_var_info(types,variable,0,8)<0)return 3;
+  int record=btf__add_struct(types,"native_record",8);
+  if(record<0 || btf__add_field(types,"value",word,0,0)<0)return 3;
+  int direct=btf__add_var(types,"native_record",BTF_VAR_GLOBAL_ALLOCATED,record);
+  if(direct<0 || btf__add_datasec(types,".data.native_record",8)<0 ||
+      btf__add_datasec_var_info(types,direct,0,8)<0)return 3;
   unsigned size;auto *raw=btf__raw_data(types,&size);FILE *file=fopen(argv[1],"wb");
   if(!file || fwrite(raw,1,size,file)!=size || fclose(file))return 4;
   btf__free(types);return 0;
