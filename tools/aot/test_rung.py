@@ -228,6 +228,32 @@ def test_make_tree_sync_extraction_and_retained_native_inputs(tmp_path, monkeypa
     assert record_memory(memory, [sys.executable, '-c', 'pass'], interval=0.01) == 0
     assert (memory/'memory.csv').read_bytes().startswith(retained)
     assert len((memory/'memory.jsonl').read_text().splitlines()) == 2
+    # A real allocation fails inside the declared job while a neighboring
+    # process survives. Two individually admissible children share one budget.
+    from tools.jobs import limited_call
+    limit_raw = tmp_path/'limited-job'; limit_raw.mkdir()
+    unavailable = tmp_path/'unavailable-cgroup'
+    budget = 128*1024*1024
+    allocation = ('import sys;\ntry: data=bytearray(256*1024*1024)\n'
+                  'except MemoryError: sys.exit(73)\n')
+    neighbor = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(20)'])
+    try:
+        with (limit_raw/'worker.log').open('ab') as log:
+            common = dict(cwd=tmp_path, log=log, environment=dict(os.environ),
+                          budget=budget, trial=limit_raw, interval=.01, cgroup_root=unavailable)
+            assert limited_call([sys.executable, '-c', allocation], **common) == 73
+            parallel = ('import subprocess,sys; '
+                        'children=[subprocess.Popen([sys.executable,"-c",sys.argv[1]]) for _ in range(2)]; '
+                        '[p.wait() for p in children]')
+            allocation = 'import time; data=bytearray(80*1024*1024); time.sleep(20)'
+            assert limited_call([sys.executable, '-c', parallel, allocation], **common) == 137
+            assert limited_call([sys.executable, '-c', 'pass'], **common) == 0
+        evidence = [json.loads(line) for line in (limit_raw/'memory-limit.jsonl').read_text().splitlines()]
+        assert len(evidence) == 6 and evidence[3]['aggregate_budget_exceeded']
+        assert evidence[3]['sampled_tree_rss_peak_bytes'] > budget
+        assert neighbor.poll() is None
+    finally:
+        neighbor.terminate(); neighbor.wait()
     # One parsed module feeds both workers; the driver keeps stable unit
     # files and emits no bitcode for units identical to the previous run.
     from tools.aot.extract_units import extract

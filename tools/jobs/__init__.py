@@ -8,12 +8,76 @@ import subprocess
 import sys
 import time
 import tempfile
+import resource
+import signal
 
 from tools.common import file_lock
 
 ROOT = Path(__file__).resolve().parents[2]
 HOME = Path('/workspaces/store/queue')
 GIB = 1024 ** 3
+
+
+def memory_budget(spec):
+    return int(float(spec.get('memory_gib', {'heavy': 40, 'kvm': 12, 'light': 4}[
+        spec.get('group', 'heavy')])) * GIB)
+
+
+def limited_call(command, *, cwd, log, environment, budget, trial, interval=.2,
+                 cgroup_root=Path('/sys/fs/cgroup')):
+    """Keep one job's allocation failure inside its process group/cgroup."""
+    from tools.aot.step_profile import process_tree_rss
+    group = None
+    failure = None
+    try:
+        relative = next(line.split(':', 2)[2] for line in
+                        Path('/proc/self/cgroup').read_text().splitlines() if line.startswith('0::'))
+        parent = cgroup_root/relative.lstrip('/')
+        group = parent/('ebpfos-'+trial.parent.parent.name+'-'+trial.name)
+        group.mkdir(exist_ok=True)
+        if not (group/'memory.max').exists():
+            (parent/'cgroup.subtree_control').write_text('+memory')
+        (group/'memory.max').write_text(str(budget))
+        (group/'memory.swap.max').write_text('0')
+        (group/'memory.oom.group').write_text('1')
+    except (OSError, StopIteration) as error:
+        failure = str(error)
+        group = None
+    result = dict(budget_bytes=budget, mechanism='cgroup-v2' if group else 'prlimit-as-and-tree-rss',
+                  cgroup=str(group) if group else None, cgroup_unavailable=failure)
+    def limits():
+        # Inherited by every child; RSS supervision also bounds their sum when
+        # the container cannot delegate its memory controller.
+        resource.setrlimit(resource.RLIMIT_AS, (budget, budget))
+        if group:
+            (group/'cgroup.procs').write_text(str(os.getpid()))
+    peak = 0
+    exceeded = False
+    with (trial/'memory-limit.jsonl').open('a') as evidence:
+        evidence.write(json.dumps(dict(result, event='start'))+'\n'); evidence.flush()
+        child = subprocess.Popen(command, cwd=cwd, stdout=log, stderr=log,
+                                 stdin=subprocess.DEVNULL, env=environment,
+                                 start_new_session=True, preexec_fn=limits)
+        while child.poll() is None:
+            rss, _ = process_tree_rss(child.pid)
+            peak = max(peak, rss*1024)
+            if not group and rss*1024 > budget:
+                exceeded = True
+                # This session belongs only to the queued job and its children.
+                os.killpg(child.pid, signal.SIGKILL)
+                break
+            try:
+                child.wait(timeout=interval)
+            except subprocess.TimeoutExpired:
+                pass
+        code = child.wait()
+        result.update(returncode=128-code if code < 0 else code,
+                      sampled_tree_rss_peak_bytes=peak, aggregate_budget_exceeded=exceeded)
+        if group:
+            result['memory_peak_bytes'] = int((group/'memory.peak').read_text())
+            result['memory_events'] = (group/'memory.events').read_text()
+        evidence.write(json.dumps(dict(result, event='end'))+'\n')
+    return result['returncode']
 
 
 def client(home, *args, quiet=False):
@@ -73,6 +137,8 @@ def start(home=HOME):
 
 
 def submit(spec, *, home=HOME, after=()):
+    spec = dict(spec)
+    spec.setdefault('memory_gib', memory_budget(spec)/GIB)
     start(home)
     home = Path(home)
     with file_lock(home/'submit.lock'):
@@ -135,9 +201,9 @@ def run(request, home=HOME):
         scratch = Path(spec.get('scratch',Path('/var/tmp/ebpfos')/key/trial.name))
         scratch.mkdir(parents=True,exist_ok=True)
         with (trial/'worker.log').open('ab') as log:
-            code = subprocess.call(command, cwd=cwd, stdout=log,
-                                   stderr=log, stdin=subprocess.DEVNULL,
-                                   env=dict(os.environ, PYTHONDONTWRITEBYTECODE='1', TMPDIR=str(scratch)))
+            code = limited_call(command, cwd=cwd, log=log, trial=trial,
+                                budget=memory_budget(spec),
+                                environment=dict(os.environ, PYTHONDONTWRITEBYTECODE='1', TMPDIR=str(scratch)))
         # What the job left beside what it started with: a job that runs its
         # children at a memory-derived width is only proved by this reading
         # (2026-11-12, the container went out twice on unbounded census-unit

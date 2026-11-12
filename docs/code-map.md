@@ -55,7 +55,7 @@ than a second source of module ownership.
 | Export verifier/JIT output for AOT linking, or census every normal-verifier entry without trusted retry or export, with forked load workers and ordered records | [runtime/aot/image_export.c](../runtime/aot/image_export.c) |
 | Build retained userspace workload probes and data fixtures in the configuration tree | [runtime/measure/Makefile](../runtime/measure/Makefile); includes E1, the E7 scanner, and E4 fio/controller/ext4 inputs. |
 | Run native/AOT workload comparisons | [tools/eval/whole_image/image_workloads.py](../tools/eval/whole_image/image_workloads.py) |
-| Admit keyed builds through Pueue and retain completion receipts | [tools/jobs](../tools/jobs/) |
+| Admit keyed builds through Pueue, enforce each declared memory budget with cgroup v2 or inherited address-space limits plus process-tree RSS supervision, and retain completion receipts | [tools/jobs](../tools/jobs/) |
 | Run the declared measurement pipeline and republish retained attempts under the tree's recorded configuration | [tools/eval/measure.py](../tools/eval/measure.py); consumes the measurement recipe produced by the make tree. |
 | Recover and project historical real-fix inputs, then replay normal admission without execution | [recover.py](../experiments/usecases/uc2-agent-self-change/real-bugs/recover.py); uses the retained 103-pair manifest and the current persistent tree. |
 | Generate function results from TEST/MEASURE receipts and use-case summaries from committed experiment records | [tools/eval/function_table.py](../tools/eval/function_table.py), [tools/eval/function_receipts.py](../tools/eval/function_receipts.py) |

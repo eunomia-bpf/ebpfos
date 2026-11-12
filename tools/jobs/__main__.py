@@ -24,6 +24,8 @@ def main():
             sub.add_argument('--lane', required=True)
             sub.add_argument('--cwd', type=Path, default=Path.cwd())
             sub.add_argument('--priority', type=int, default=0)
+            sub.add_argument('--memory-gib', type=float,
+                             help='job memory budget (defaults: heavy 40, kvm 12, light 4 GiB)')
             sub.add_argument('--after', type=int, action='append', default=[])
             sub.add_argument('command', nargs=argparse.REMAINDER)
     args = parser.parse_args()
@@ -33,6 +35,10 @@ def main():
             parser.error('submit requires a command after --')
         spec = dict(command=command, cwd=str(args.cwd.resolve()),
                     lane=args.lane, group=args.group, priority=args.priority)
+        if args.memory_gib is not None:
+            if args.memory_gib <= 0:
+                parser.error('--memory-gib must be positive')
+            spec['memory_gib'] = args.memory_gib
         identity, request = submit(spec, home=args.home, after=args.after)
         print(json.dumps(dict(job=identity, receipt=str(request.parent/'receipt.json'))))
     elif args.action == 'gc':
