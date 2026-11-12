@@ -1352,3 +1352,35 @@ pause is **8.35 ms** published against **0.274 ms** plain. The pause figure
 moves between boots (12.01 and 8.35 ms) because it is a worst-case on a
 shared host; the baseline is what makes it a switch measurement, and the
 baseline is 0.27–0.61 ms.
+
+## The widened pool, and what a version must differ across (2026-11-12)
+
+The composition runs above all used the 6,650-holder catalog and its 288–293
+reached holders. On the current discovery the per-view catalog has 27,006
+eligible holders; reach probes 26,833 of them (173 are refused by the kernel's
+probe parser one at a time and are named in that run's `skipped.txt`) and the
+same unmodified BusyBox workload reaches **2,669 holders**: file systems 868,
+network 352, drivers 46, scheduler 172, other 1,231. None is excluded for an
+already-hooked struct_ops table. So all four implementation classes the claim
+needs are now populated by what the application executes, and the four
+smallest classes at least are no longer thin.
+
+**A version must differ across the whole closure.** Against any single
+neighbouring release, no reached holder's closure differs whole: 243 reached
+holders have at least one definition whose text differs, and every one of them
+is a single-member closure. Across all 15 release tags the widest ratio is 1
+of 2 definitions. A version therefore has to take the release's own text for
+every definition of the closure rather than for the one definition that
+changed; `alternate.splice(whole=True)` and `versions.py --whole-closure` do
+that, taking the closure from the selection catalog, and they reach 53 of the
+72 definitions of the `ext4_file_write_iter` closure (the other 19 are
+declared in headers, so they have no translation unit of their own).
+
+Two consequences are recorded here rather than discovered later:
+
+- the closure of a multi-member holder spans up to 103 definitions, so a
+  whole-closure version has more chances for the image's headers to refuse a
+  definition; each refusal is the layout check, not a defect to paper over;
+- the claim's "versions change behaviour, not tunables" now has to be shown on
+  a closure whose definitions all come from the release, which is a stronger
+  statement than the earlier one-definition versions.
