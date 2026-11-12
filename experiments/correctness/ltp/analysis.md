@@ -19,6 +19,28 @@ static library and binaries. 214 cases from 43 syscall directories build this
 way, and a three-case guest smoke (`getpid01`, `uname01`, `open01`) returns
 `TPASS` and exit 0 in the Native guest.
 
-The comparison table is written when the run completes (`results.csv`,
-`differences.csv`); this file records the setup and the reading rule, and the
-numbers below are filled from that run only.
+## Result: 214 of 214 cases identical
+
+Raw: `TREE/raw/ltp-20261112` (`results.csv`, `differences.csv`, per-arm
+output). Every case produces the same exit code **and** the same verdict lines
+in both images; `differences.csv` has a header and no row.
+
+| exit code | cases | what it means |
+|---|---:|---|
+| 0 | 155 | all cases in the binary passed (TPASS) |
+| 2 | 48 | at least one case reported TFAIL |
+| 32 | 6 | TBROK: the case broke its environment |
+| 139 | 2 | SIGSEGV |
+| 6 | 1 | aborted |
+| 5 | 1 | rc 5 |
+| 1 | 1 | rc 1 |
+
+What this establishes: no LTP case that passes on Native fails on the compiled
+image, and none of the 12 non-zero terminations (TFAIL, TBROK, segfault,
+abort) is new. What it does not: that the 48 TFAIL cases are kernel defects —
+they fail identically on Native in this minimal guest, which is the
+environment's limit, not the image's.
+
+Together with the kselftests (`../kselftest/analysis.md`, 125 of 125
+identical) this is 339 independent cases of the syscall interface with no
+observable difference between the two kernels.
