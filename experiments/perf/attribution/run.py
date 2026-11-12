@@ -32,8 +32,9 @@ LOOPS = {
     'pread': 'i=0\nwhile [ $i -lt {count} ]; do /low-level file-read > /dev/null; i=$((i+1)); done\n',
 }
 LAUNCH = '''exec 2>/output/controller.stderr
+set -e
 /bin/busybox ln -s busybox /bin/sh
-/bin/busybox mkdir -p /tmp /sys/fs/cgroup
+/bin/busybox mkdir -p /tmp
 /bin/busybox mount -t tmpfs none /tmp
 /bin/busybox cat /proc/kallsyms > /output/kallsyms
 read start _ < /proc/uptime

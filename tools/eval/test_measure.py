@@ -241,6 +241,20 @@ class Measurement(unittest.TestCase):
             self.assertEqual(receipt['runtime_status'],'failed')
 
     def test_live_records_require_every_copy_restore_and_matching_outputs_and_images(self):
+        # A retained transaction names functions, not reusable export ordinals.
+        # The old ordinal now holds a different function after a config change.
+        from experiments.measure.live_transaction import replay_batches
+        with tempfile.TemporaryDirectory() as directory:
+            prior = Path(directory)/'work-original'
+            prior.mkdir()
+            (prior/'image.tsv').write_text('old.o\told_entry\tf\tauto\told.tsv\n')
+            current = [('new', ['old.o\tg\tg\tauto\tother.tsv',
+                                'new.o\tnew_entry\tf\tauto\tnew.tsv'],
+                        {'old.o': '/current/g.o', 'other.tsv': '/current/g.tsv',
+                         'new.o': '/current/f.o', 'new.tsv': '/current/f.tsv'})]
+            self.assertEqual(replay_batches(current, [prior]), [
+                ('original', ['new.o\tnew_entry\tf\tauto\tnew.tsv'],
+                 {'new.o': '/current/f.o', 'new.tsv': '/current/f.tsv'})])
         with tempfile.TemporaryDirectory() as directory:
             raw=Path(directory)
             def put(path,data):

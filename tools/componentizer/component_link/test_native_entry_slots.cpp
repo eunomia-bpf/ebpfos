@@ -130,6 +130,36 @@ int main() {
     slot.target[0]=slot.ip+1+distance;
     assert(!entry_native_instruction(&slot,1,displacement));
    }
+   // External entry replacement leaves an unpadded body's rel8 backedge
+   // in its original body. Patching that byte to the remote destination
+   // used to abort an otherwise valid whole transaction with ERANGE.
+   std::memset(text,0xcc,4096);
+   const unsigned char body[]={0x85,0xff,0x74,0x04,0xff,0xcf,0x75,0xf8,
+                               0xb8,0x11,0,0,0,0xc3};
+   std::memcpy(text+64,body,sizeof(body));
+   text[0]=0xe9;
+   unsigned value=41;text[512]=0xb8;std::memcpy(text+513,&value,4);text[517]=0xc3;
+   entry_native_slot incoming{};
+   incoming.ip=reinterpret_cast<unsigned long>(text+1);
+   incoming.displacement_size=4;
+   incoming.original=reinterpret_cast<unsigned long>(text+64);
+   incoming.target[0]=reinterpret_cast<unsigned long>(text+512);
+   assert(entry_native_external_range(reinterpret_cast<unsigned long>(text),5,incoming.original));
+   for(unsigned long begin:{incoming.original,incoming.original-1})
+    assert(!entry_native_external_range(begin,sizeof(body)+1,incoming.original));
+   assert(entry_native_external_range(incoming.original+sizeof(body),5,incoming.original));
+   auto external=reinterpret_cast<int (*)(long)>(text);
+   auto original_body=reinterpret_cast<int (*)(long)>(text+64);
+   for(unsigned generation:{0u,1u,0u}) {
+    assert(entry_native_instruction(&incoming,generation,displacement));
+    std::memcpy(text+1,displacement,4);
+    for(long count:{0L,1L,4L}) {
+     assert(external(count)==(generation?41:17));
+     assert(original_body(count)==17);
+    }
+    assert(!std::memcmp(text+64,body,sizeof(body)));
+   }
+   ++controls;
    assert(munmap(text,4096)==0);++controls;
   }
   {Fixture f;f.regions[2].data.assign(8,0xff);assert(f.run().empty());++controls;}

@@ -103,8 +103,14 @@ displacements, then tries to encode the remote replacement address into one
 byte. `entry_native_pairs` returns `-ERANGE` before the stopped publication.
 An internal loop belongs to its current body; external entry replacement
 must leave it there. The generic repair is to omit the target body's own
-range from external-caller scanning. That repair and its KVM replay are
-pending; the passing conditional-release regression does not establish them.
+range from external-caller scanning. Kernel commit `82040911a` implements
+that classification for the common core/module scanner, including target
+aliases inside a resident range. The existing executable control now
+publishes and restores an external entry while its unpadded body's rel8
+backedge stays byte-identical and continues executing its original loop.
+This changes no invocation path or verifier/compiler admission rule. The
+new focused KVM replay is pending; the earlier passing conditional-release
+regression does not establish this second repair.
 
 ## Limits and conclusion
 

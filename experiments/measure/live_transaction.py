@@ -112,6 +112,29 @@ def healthy(folder, lines):
         return False
 
 
+def replay_batches(current, folders):
+    """Replay target functions using this image's objects and frame metadata.
+
+    Object ordinals are local to an export. A configuration or source change
+    can reuse an old ordinal for a different function, so retained plans supply
+    target names only; every actual loader row comes from the current export.
+    """
+    targets, available = {}, {}
+    for _, lines, files in current:
+        available.update(files)
+        for line in lines:
+            targets.setdefault(line.split('\t')[2], line)
+    result = []
+    for folder in map(Path, folders):
+        lines = [targets[line.split('\t')[2]]
+                 for line in (folder/'image.tsv').read_text().splitlines()]
+        names = {name for line in lines for name in (line.split('\t')[0], line.split('\t')[4])
+                 if name != '-'}
+        result.append((folder.name.removeprefix('work-'), lines,
+                       {name: available[name] for name in names}))
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--tree', type=Path, required=True)
@@ -135,15 +158,7 @@ def main():
     inputs = tree/'inputs'
     cut = batches(tree)
     if args.from_work:
-        # Re-cut chosen transactions of an earlier run: each work folder keeps the lines it ran.
-        everything = {}
-        for _, lines, files in cut:
-            everything.update(files)
-        cut = []
-        for folder in args.from_work:
-            lines = (Path(folder)/'image.tsv').read_text().splitlines()
-            names = {name for line in lines for name in (line.split('\t')[0], line.split('\t')[4])}
-            cut.append((Path(folder).name.removeprefix('work-'), lines, {n: p for n, p in everything.items() if n in names}))
+        cut = replay_batches(cut, args.from_work)
     if args.split > 1:
         # A hung or refused transaction costs its whole batch; smaller ones isolate the entry.
         pieces = []
