@@ -126,9 +126,12 @@ def main():
         catalog = Components.open(inputs/'selection'/'catalog.json.gz').list()
         closure = {name for component in catalog for name in component['members']}
         holders = sorted(set(holders) | closure)
+    # A member declared in a header has no translation unit of its own; the
+    # image took its definition through whichever .c file included it, so only
+    # members with a .c source of their own are spliced here.
     sources = {line['function']: line['file'].replace('/ebpfos/source/', '')
                for line in csv.DictReader((inputs/'function-sources.csv').open())
-               if line['function'] in holders}
+               if line['function'] in holders and line['file'].endswith('.c')}
     out.mkdir(parents=True, exist_ok=True)
     rows, packages = [], {'baseline': {}, 'candidate': {}}
     for path in sorted(set(sources.values())):
