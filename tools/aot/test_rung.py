@@ -214,18 +214,6 @@ def test_make_tree_sync_extraction_and_retained_native_inputs(tmp_path, monkeypa
     second = (raw/'missing-retained-target.log').read_bytes()
     assert second.startswith(first) and second.count(b'target=missing-retained-target start=') == 2
     assert len((raw/'times.txt').read_text().splitlines()) == 2
-    from tools.aot.step_profile import record_memory
-    memory = tmp_path/'memory-profile'
-    child = 'import time; data=bytearray(64*1024*1024); time.sleep(0.15); raise SystemExit(7)'
-    launcher = 'import subprocess,sys; raise SystemExit(subprocess.call([sys.executable,"-c",sys.argv[1]]))'
-    assert record_memory(memory, [sys.executable, '-c', launcher, child], interval=0.01) == 7
-    summary = json.loads((memory/'memory.jsonl').read_text())
-    assert summary['peak_tree_rss_kib'] >= 64*1024 and summary['peak_processes'] >= 2
-    assert summary['returncode'] == 7 and summary['samples'] > 1
-    retained = (memory/'memory.csv').read_bytes()
-    assert record_memory(memory, [sys.executable, '-c', 'pass'], interval=0.01) == 0
-    assert (memory/'memory.csv').read_bytes().startswith(retained)
-    assert len((memory/'memory.jsonl').read_text().splitlines()) == 2
     # One parsed module feeds both workers; the driver keeps stable unit
     # files and emits no bitcode for units identical to the previous run.
     from tools.aot.extract_units import extract

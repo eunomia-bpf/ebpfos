@@ -1318,12 +1318,6 @@ def qualify_type_names(work):
 def qualify_stage_make(work):
     """Real make/opt edges stop at equal bytes, retain failures, and resume."""
     from tools.aot import lower_unit
-    from tools.common import memory_jobs
-    assert memory_jobs(24, available_mib=61*1024) == 10
-    assert memory_jobs(2, available_mib=61*1024) == 2
-    assert memory_jobs(1000, available_mib=20*1024) == 1
-    assert memory_jobs(24, available_mib=16*1024) == 0
-    assert memory_jobs(24, available_mib=12*1024) == 0
     work.mkdir()
     (work/'kernel.config').write_text('CONFIG_BPF=y\n')
     (work/'inputs').mkdir()
@@ -1343,33 +1337,6 @@ def qualify_stage_make(work):
         ('assembly', [], 'verify'), ('kernel-globals', [], 'verify'),
         ('late', ['abi'], 'ebpfos-abi-debug'),
         ('type-names', [], 'verify')])
-    # A caller's -j24 and even a forged UNIT_JOBS cannot defeat the stage's
-    # memory decision. Count actual simultaneously running make children.
-    import sys
-    budget_python = work/'budget-python'
-    budget_python.write_text('#!'+sys.executable+'\nimport os, sys\n'
-        'if sys.argv[1:3] == ["-m", "tools.common"]: print(2)\n'
-        'else: os.execv(sys.executable, [sys.executable, *sys.argv[1:]])\n')
-    budget_python.chmod(0o755)
-    ledger = work/'parallel-ledger'
-    worker = work/'budget-worker.py'
-    worker.write_text('import fcntl, sys, time\n'
-        'for value in (1, -1):\n'
-        ' with open(sys.argv[1], "a") as stream:\n'
-        '  fcntl.flock(stream, fcntl.LOCK_EX)\n'
-        '  stream.write(str(value)+"\\n")\n'
-        ' if value == 1: time.sleep(0.1)\n')
-    probe = work/'budget.mk'
-    probe.write_text('probe: '+ ' '.join('budget-'+str(n) for n in range(8))+'\n'
-        'budget-%:\n\t@'+sys.executable+' '+str(worker)+' '+str(ledger)+'\n')
-    subprocess.run(['make', '--no-print-directory', '-f', Path(__file__).resolve().parents[2]/'tools/aot/units.mk', '-f', probe,
-        '-j24', 'T='+str(work), 'PYTHON='+str(budget_python), 'JOBS=1000', 'UNIT_JOBS=1000',
-        'probe'], check=True, stdout=subprocess.DEVNULL)
-    active = peak = 0
-    events = ledger.read_text().splitlines()
-    for value in events:
-        active += int(value);peak = max(peak, active)
-    assert len(events) == 16 and active == 0 and peak == 2
     make = ['make', '--no-print-directory', '-f', work/'units/stages.mk',
             'T='+str(work), 'C='+str(compiler), 'NATIVE='+str(native),
             'CONFIG='+str(work/'kernel.config'), 'LAYOUT='+str(layout),

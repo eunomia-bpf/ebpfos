@@ -22,5 +22,4 @@ echo "pipeline at $(git -C "$shared" log --oneline -1), kernel at $(git -C "$sha
 out=$2
 shift 2
 [ $# -gt 0 ] || set -- boot
-exec "${PYTHON:-python3}" -m tools.aot.step_profile record "$out" -- \
-  sh "$shared/experiments/edit-loop/tree_steps.sh" "$tree" "$out" "$@"
+exec sh "$shared/experiments/edit-loop/tree_steps.sh" "$tree" "$out" "$@"
