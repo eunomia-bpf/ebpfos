@@ -1,0 +1,110 @@
+{
+  "staged": true,
+  "measurement_rung": "01-minimal",
+  "definitions": [
+    "/workspaces/store/trees/edit-loop-native/inputs/inventory/0/functions.tsv",
+    "/workspaces/store/trees/edit-loop-native/inputs/inventory/1/functions.tsv",
+    "/workspaces/store/trees/edit-loop-native/inputs/inventory/2/functions.tsv"
+  ],
+  "census": "/workspaces/store/trees/edit-loop-native/units",
+  "native_vmlinux": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+  "native_source_root": "/workspaces/store/trees/edit-loop-native/kernel",
+  "inventory_source_root": "edit-loop-native/kernel",
+  "verification_records": [
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-000/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-001/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-002/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-003/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-004/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-005/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-006/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-007/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-008/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-009/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-010/objects/functions.csv"
+  ],
+  "export_records": [
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-000/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-001/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-002/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-003/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-004/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-005/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-006/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-007/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-008/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-009/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-010/objects/functions.csv"
+  ],
+  "boot": {
+    "workloads": [
+      {
+        "name": "busybox",
+        "argv": [
+          "/bin/busybox",
+          "sh",
+          "-c",
+          "echo EBPFOS | /bin/busybox cat; /bin/busybox printf '3\\n1\\n2\\n' | /bin/busybox sort -n"
+        ]
+      },
+      {
+        "name": "virtio",
+        "argv": [
+          "/bin/busybox",
+          "sh",
+          "-ec",
+          "test -c /dev/hvc0; /bin/busybox printf EBPFOS-VIRTIO-CONSOLE > /dev/hvc0; test -b /dev/vda; /bin/busybox dd if=/dev/vda of=/tmp/block-head bs=512 count=1 2>/dev/null; /bin/busybox printf 'db2df387283d23e1200249f339996ae9b5c42942b20f832789b7efeebefd2ae2  /tmp/block-head\\n' | /bin/busybox sha256sum -c -; /bin/busybox cat /sys/block/vda/size"
+        ]
+      }
+    ],
+    "extra_qemu_args": [
+      "-device",
+      "virtio-serial-pci",
+      "-chardev",
+      "null,id=rungconsole",
+      "-device",
+      "virtconsole,chardev=rungconsole",
+      "-drive",
+      "if=virtio,format=raw,file=/workspaces/store/trees/edit-loop-native/inputs/virtio-block.raw,readonly=on"
+    ],
+    "mode": "aot",
+    "cycles": 1,
+    "memory_mib": 2048,
+    "timeout_seconds": 180,
+    "native_image": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+    "aot_image": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
+    "aot_vmlinux": "/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux"
+  },
+  "source_state": "/workspaces/store/trees/edit-loop-native/raw/source-state.json",
+  "input_scope": "Persistent build tree /workspaces/store/trees/edit-loop-native, updated in place by tools/aot/tree.mk.",
+  "export_failures": "/workspaces/store/trees/edit-loop-native/inputs/export/receipt.json",
+  "live": {
+    "command": [
+      "/usr/bin/python3",
+      "/workspaces/repository/experiments/measure/live_transaction.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--raw",
+      "{raw}",
+      "--split",
+      "2",
+      "--workers",
+      "3"
+    ],
+    "native_arm": "native",
+    "arms": {
+      "runtime": "runtime",
+      "aot": "aot"
+    },
+    "outputs": [
+      {
+        "file": "during.txt"
+      }
+    ],
+    "runtime_outputs": [
+      {
+        "file": "during.txt"
+      }
+    ]
+  }
+}
