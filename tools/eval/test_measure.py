@@ -43,6 +43,32 @@ class Measurement(unittest.TestCase):
         self.assertEqual(summary['native'], 0)
         self.assertEqual(summary['live_replaceable'], '')
 
+        # Refusal classes use every page of one image's definition report.
+        # The base page carries functions too; an older run must not leak in.
+        from tools.eval.refusals import trusted_definitions, refusal_histogram
+        with tempfile.TemporaryDirectory() as directory:
+            tree = Path(directory)
+            stage = tree/'measure/rungs/isolation/current/stages'
+            stage.mkdir(parents=True)
+            fields = 'record,function,tier\n'
+            (stage/'aot-boot.csv').write_text(fields+'function,first,trusted\n')
+            (stage/'aot-boot-001.csv').write_text(fields+'function,second,trusted\nfunction,admitted,verified\n')
+            old = stage.parent.parent/'old/stages'
+            old.mkdir(parents=True)
+            (old/'aot-boot.csv').write_text(fields+'function,obsolete,trusted\n')
+            import os
+            os.utime(old/'aot-boot.csv', ns=(1, 1))
+            names = trusted_definitions(tree)
+            self.assertEqual(names, {'first', 'second'})
+            exports = tree/'inputs/export/batch-000/objects'
+            exports.mkdir(parents=True)
+            cause = dict(cause="R1 invalid mem access 'scalar'", **{'class': 'pointer_provenance'})
+            (exports/'manifest.json').write_text(json.dumps([
+                dict(function=name, tier='trusted', verifier_rejection=cause)
+                for name in ('first', 'second', 'second__batch_000_entry_2', 'admitted')]))
+            classes, _ = refusal_histogram(tree, tree/'classes.csv', names)
+            self.assertEqual(sum(row['definitions'] for row in classes), 2)
+
     def test_current_aot_compiler_receipts_distinguish_backend_and_pipeline_failures(self):
         with tempfile.TemporaryDirectory() as directory:
             p=Path(directory)

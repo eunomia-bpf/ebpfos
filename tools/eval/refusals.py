@@ -324,20 +324,20 @@ def cells(value):
 
 def trusted_definitions(tree):
     """Names whose final body in this image is trusted, from its placement table."""
-    tiers = {}
+    from tools.aot.link import read_tiers
     # The tree keeps its own runs; a measurement may also have published into
     # the checkout, which is where a configuration's results folder lives.
     folders = [tree/'measure/rungs', ROOT/'experiments/measure/rungs']
     for folder in folders:
-        for path in sorted(folder.glob('*/*/stages/aot-boot-0*.csv')):
-            for row in csv.DictReader(path.open()):
-                if row.get('record') == 'function':
-                    tiers[row['function']] = row['tier']
-        if tiers:
-            break
-    if not tiers:
-        return None
-    return {name for name, tier in tiers.items() if tier == 'trusted'}
+        reports = list(folder.glob('*/*/stages/aot-boot.csv'))
+        if reports:
+            # The unnumbered file is the first page, not just a summary.
+            # Select one completed image report; older runs may contain names
+            # and tiers that no longer belong to this image.
+            path = max(reports, key=lambda path: path.stat().st_mtime_ns)
+            return {row['function'] for row in read_tiers(path)
+                    if row.get('record') == 'function' and row['tier'] == 'trusted'}
+    return None
 
 
 def histogram_table(rows, entries):
@@ -393,6 +393,8 @@ def trusted_classes(tree, output):
             if rejection:
                 recorded[entry['function']] = (rejection.get('cause') or '').strip()
     matches = Counter()
+    by_class, examples = defaultdict(Counter), defaultdict(list)
+    trusted = trusted_definitions(tree)
     seen, entries = set(), Counter()
     folders = sorted(tree.glob('raw/verification-kvm/batch-*/run/objects/loads.csv.gz'))
     # Every verifier log is independent. Each file is read and classified on
@@ -405,6 +407,8 @@ def trusted_classes(tree, output):
     for local_entries, found in results:
         entries.update(local_entries)
         for name, cause in found:
+            if trusted is not None and name not in trusted:
+                continue
             if name in seen:
                 continue
             seen.add(name)
@@ -414,6 +418,15 @@ def trusted_classes(tree, output):
                 examples[category].append(name)
             matches['agree' if recorded.get(name) == cause else
                     'absent' if name not in recorded else 'differ'] += 1
+    # A private body's diagnostic belongs to its containing load. Preserve
+    # that recorded cause for definitions with no independent entry attempt.
+    for name in sorted((trusted or set()) - seen):
+        cause = recorded.get(name) or 'no terminating verifier diagnostic'
+        category = classify(cause)
+        by_class[category][cause] += 1
+        if len(examples[category]) < 3:
+            examples[category].append(name)
+        matches['manifest_only' if name in recorded else 'absent'] += 1
     rows = []
     for name, causes in sorted(by_class.items(), key=lambda item: -sum(item[1].values())):
         rows.append(dict(**{'class': name, 'definitions': sum(causes.values())},
