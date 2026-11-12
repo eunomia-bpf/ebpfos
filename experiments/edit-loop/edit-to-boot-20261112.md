@@ -102,6 +102,12 @@ make: *** [tools/aot/tree.mk:63: tools] Error 2
 boot rc=2 seconds=235
 ```
 
+The build was a genuine incremental one: the log shows exactly one object
+recompiled for the edit — `CC kernel/pid.o` — then `LD vmlinux.o`,
+`.tmp_vmlinux1`, `.tmp_vmlinux2`, `arch/x86/boot/compressed/vmlinux`,
+`setup.elf`, and `BUILD arch/x86/boot/bzImage`, i.e. **one definition's object
+and the link chain, nothing else**.
+
 So: **the kernel built with the edit** (61 references to `pid.c`, `bzImage`
 ready), and the pipeline then failed in the `tools` target on a makefile
 syntax error at `units.mk:71` — a file with uncommitted edits from another
