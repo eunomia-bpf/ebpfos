@@ -1,0 +1,117 @@
+/* One syscall loop per invocation, for the per-call cost on each image.
+ *
+ * Each mode runs `n` iterations of the same syscall and prints the wall time
+ * in nanoseconds and the iteration count, so the driver reads one number per
+ * run and puts the two images side by side:
+ *
+ *   exec      fork+execve of a tiny static program (the loop body is a child)
+ *   mmap      mmap 1 MiB anonymous, touch every page, munmap
+ *   read      read 64 KiB from a page-cache-resident file into a buffer
+ *   write     write 64 KiB to /dev/null through a 64 KiB buffer
+ *   pipe      write 4 KiB then read it back on one pipe
+ *   socket    a UNIX stream socketpair round trip of 1 KiB
+ *   getpid    one getpid, the cheapest syscall, as a floor
+ *
+ * Static build, no libc allocation on the loop path beyond the buffers set up
+ * once, so the number is the syscall path rather than the allocator.
+ */
+#define _GNU_SOURCE
+#include <errno.h>
+#include <fcntl.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/mman.h>
+#include <sys/socket.h>
+#include <sys/types.h>
+#include <sys/wait.h>
+#include <time.h>
+#include <unistd.h>
+
+#define PAGE 4096
+#define EXEC_PATH "/bench-body"
+
+static long now_ns(void) {
+	struct timespec ts;
+	clock_gettime(CLOCK_MONOTONIC, &ts);
+	return ts.tv_sec * 1000000000L + ts.tv_nsec;
+}
+
+static void fail(const char *what) {
+	fprintf(stderr, "%s: %s\n", what, strerror(errno));
+	exit(1);
+}
+
+/* The child of an exec iteration: exit immediately, so the parent measures
+ * the whole fork+execve+wait path and not the program's own work. */
+static void exec_once(void) {
+	pid_t child = fork();
+	if (child < 0) fail("fork");
+	if (child == 0) {
+		char *const argv[] = {(char *)EXEC_PATH, NULL};
+		char *const envp[] = {NULL};
+		execve(EXEC_PATH, argv, envp);
+		_exit(127);
+	}
+	int status = 0;
+	if (waitpid(child, &status, 0) < 0) fail("waitpid");
+}
+
+int main(int argc, char **argv) {
+	if (argc != 3) {
+		fprintf(stderr, "usage: syscall-bench MODE ITERATIONS\n");
+		return 2;
+	}
+	const char *mode = argv[1];
+	long n = strtol(argv[2], NULL, 10);
+	if (n <= 0) return 2;
+
+	char *file = getenv("BENCH_FILE");
+	char *buffer = malloc(64 * 1024);
+	if (!buffer) fail("malloc");
+	memset(buffer, 'x', 64 * 1024);
+
+	int fd = -1, pair[2] = {-1, -1};
+	if (!strcmp(mode, "read")) {
+		fd = open(file ? file : "/data/payload", O_RDONLY);
+		if (fd < 0) fail("open");
+	} else if (!strcmp(mode, "write")) {
+		fd = open("/dev/null", O_WRONLY);
+		if (fd < 0) fail("open");
+	} else if (!strcmp(mode, "pipe")) {
+		if (pipe(pair)) fail("pipe");
+	} else if (!strcmp(mode, "socket")) {
+		if (socketpair(AF_UNIX, SOCK_STREAM, 0, pair)) fail("socketpair");
+	} else if (strcmp(mode, "mmap") && strcmp(mode, "exec") && strcmp(mode, "getpid")) {
+		fprintf(stderr, "unknown mode %s\n", mode);
+		return 2;
+	}
+
+	long start = now_ns();
+	for (long i = 0; i < n; ++i) {
+		if (!strcmp(mode, "getpid")) {
+			if (getpid() <= 0) fail("getpid");
+		} else if (!strcmp(mode, "exec")) {
+			exec_once();
+		} else if (!strcmp(mode, "mmap")) {
+			char *area = mmap(NULL, 1 << 20, PROT_READ | PROT_WRITE,
+					  MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+			if (area == MAP_FAILED) fail("mmap");
+			for (int page = 0; page < (1 << 20) / PAGE; ++page) area[page * PAGE] = 1;
+			if (munmap(area, 1 << 20)) fail("munmap");
+		} else if (!strcmp(mode, "read")) {
+			if (pread(fd, buffer, 64 * 1024, 0) < 0) fail("pread");
+		} else if (!strcmp(mode, "write")) {
+			if (write(fd, buffer, 64 * 1024) != 64 * 1024) fail("write");
+		} else if (!strcmp(mode, "pipe")) {
+			if (write(pair[1], buffer, PAGE) != PAGE) fail("pipe write");
+			if (read(pair[0], buffer, PAGE) != PAGE) fail("pipe read");
+		} else if (!strcmp(mode, "socket")) {
+			if (write(pair[1], buffer, 1024) != 1024) fail("socket write");
+			if (read(pair[0], buffer, 1024) != 1024) fail("socket read");
+		}
+	}
+	long elapsed = now_ns() - start;
+	printf("%s,%ld,%ld\n", mode, n, elapsed);
+	return 0;
+}
