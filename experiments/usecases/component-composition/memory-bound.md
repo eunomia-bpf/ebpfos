@@ -110,3 +110,27 @@ So 80 files answer 636 names, and the round reads and links a file once per
 name — 13 times more work than the chain needs, each link carrying that file's
 whole type graph into the target. Deduping by provider file is the next change;
 it does not reduce the chain, it stops importing the same file 13 times.
+
+## Two fixes measured, one accepted
+
+| change | peak of the same census-unit | verdict |
+|---|---:|---|
+| none (before this turn's work) | 17.7 GB and rising | baseline |
+| `GlobalDCE` over each provider before its link | **41.5 GB, then `std::bad_alloc`** | **worse**, reverted (`644a634773`) |
+| import round sorted by provider file | measured as job 547 | pending |
+| frozen per-arm IR: `discardUnusedNativeArguments` cached by file, scan once, per-provider contexts | ~13.4 GB in 2 min | kept (`749adde1e2`) |
+
+The DCE result is the useful one: running a module pass over each of 1,088
+providers costs more than the types it drops, so the retention is not
+"unreachable definitions" — it is what `Linker::linkModules` merges and keeps
+per link. That leaves the link count itself, which is what sorting by file
+addresses.
+
+## The kernel pin
+
+The checkout now carries `82040911a4` ("USECASE: keep internal loops out of
+external caller publication"), the commit main pins. VERIFIED performed the
+`git submodule update kernel` with no job running, and the tree's Native image
+was rebuilt from it (15:08). Every earlier number in this file was measured
+against `74dc902d15`; they are honest for that commit, and a rerun from the pin
+is required before any of them is compared with a pin build.
