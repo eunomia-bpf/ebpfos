@@ -202,7 +202,7 @@ def pointer_origin(text, regno, instruction):
              if re.match(rf'^\s*{instruction}: \([0-9a-f]+\)', line)]
     if not stops:
         return dict(origin='unknown', origin_evidence='failed instruction absent')
-    regs, stack, frames = {}, {}, []
+    regs, stack, frames, states = {}, {}, [], {}
     owner, pending, location = '', None, ''
     def fact(kind, index='', evidence='', **extra):
         return dict(origin=kind, origin_owner=owner, origin_instruction=index,
@@ -213,7 +213,9 @@ def pointer_origin(text, regno, instruction):
         valid = re.match(r'Validating (.*?)\(\) func#\d+', line)
         if valid:
             owner = valid[1]; stack = {}; frames = []; pending = None
-            regs = {i: fact('entry_argument', evidence=f'R{i} at validation entry') for i in range(1, 6)}
+            regs = {i: fact('entry_argument', evidence=f'R{i} at validation entry', source_argument=i,
+                            source_argument_owner=owner) for i in range(1, 6)}
+            states = {}
             regs[10] = fact('stack_address', offset=0)
             continue
         if line.startswith(';'):
@@ -230,6 +232,9 @@ def pointer_origin(text, regno, instruction):
         if line.startswith('to caller at ') and frames:
             regs, stack, owner, pending = frames.pop()
             continue
+        before = dict(states)
+        observed = {int(r): value for r, value in re.findall(r'\bR(\d+)(?:_w)?=([^\s;]+)', line)}
+        states.update(observed)
         match = re.match(r'^\s*(\d+): \(([0-9a-f]+)\) (.*)', line)
         if not match:
             continue
@@ -255,6 +260,8 @@ def pointer_origin(text, regno, instruction):
         move = re.match(r'r(\d+) = r(\d+)$', operation)
         if move:
             regs[int(move[1])] = dict(regs.get(int(move[2]), unknown()))
+            if int(move[1]) not in observed:
+                states[int(move[1])] = before.get(int(move[2]), 'unknown')
             continue
         immediate = re.fullmatch(r'[rw](\d+) = (-?(?:0x[0-9a-f]+|\d+))(?: ll)?', operation)
         if immediate:
@@ -268,7 +275,11 @@ def pointer_origin(text, regno, instruction):
             if address.get('origin') == 'stack_address':
                 value = stack.get((address['offset'] + offset, int(width)//8), unknown())
             else:
-                value = fact('field_load', index, operation, base_register=int(base), field_offset=offset)
+                value = fact('field_load', index, operation, base_register=int(base), field_offset=offset,
+                             base_register_type=before.get(int(base), observed.get(int(base), 'unknown')),
+                             base_source_argument=address.get('source_argument', ''),
+                             base_source_argument_owner=address.get('source_argument_owner', ''),
+                             field_width_bits=int(width))
             regs[int(dest)] = dict(value)
             continue
         arithmetic = re.match(r'r(\d+) ([+-])= (-?\d+)$', operation)
@@ -329,7 +340,62 @@ def origin_batch(path):
                         for row in rows]
 
 
-def census_origins(census, output, export_manifest):
+def field_type_groups(rows, model):
+    """Join observed loads to the existing C++ BTF model; never infer capability."""
+    import json
+    from collections import Counter
+    layouts = model['type_versions']
+    functions = model['functions']
+    selected = [row for row in rows if row['origin'] == 'field_load']
+    def record_name(shape):
+        match = re.search(r'ptr\((?:const \(\s*)?struct ([\w.]+)', shape)
+        return match[1] if match else None
+    def at_offset(fields, offset):
+        found = set()
+        for name, shape, bits, width in fields:
+            if bits == offset:
+                found.add((name, shape))
+            if shape.startswith('['):
+                nested = json.loads(shape)
+                if len(nested) == 4 and isinstance(nested[3], list):
+                    found.update((name+'.'+member, typ) for member, typ in
+                                 at_offset(nested[3], offset-bits))
+        return found
+    for row in selected:
+        raw = row.get('base_register_type', 'unknown')
+        base = re.sub(r'\(.*', '', raw)
+        names = set()
+        if 'ptr_' in base:
+            names.add(base.split('ptr_', 1)[1].removeprefix('or_null_'))
+        argument = row.get('base_source_argument')
+        owner = row.get('base_source_argument_owner')
+        if argument and not names:
+            for function in functions.get(owner, []):
+                prototype = json.loads(function['canonical_prototype'])
+                if prototype[0] == 'fn' and int(argument) <= len(prototype[2]):
+                    name = record_name(prototype[2][int(argument)-1])
+                    if name:
+                        names.add(name)
+        offset = int(row['field_offset'])*8
+        displaced = re.search(r'\boff=(-?\d+)', raw)
+        if displaced:
+            offset += int(displaced[1])*8
+        fields = set()
+        for name in names:
+            for layout in layouts.get(name, []):
+                fields.update(at_offset(layout['fields'], offset))
+        row['base_register_class'] = base
+        row['base_btf_type'] = '|'.join(sorted(names)) or 'unresolved'
+        row['field_btf_type'] = '|'.join(sorted({typ for _, typ in fields})) or 'unresolved'
+        row['field_btf_name'] = '|'.join(sorted({name for name, _ in fields}))
+    counts = Counter((row['base_register_class'], row['base_btf_type'], row['field_btf_type'])
+                     for row in selected)
+    groups = [dict(base_register_type=base, base_btf_type=record, field_btf_type=field,
+                   definitions=count) for (base, record, field), count in counts.most_common()]
+    return selected, groups
+
+
+def census_origins(census, output, export_manifest, btf_report=None):
     """Classify retained refusals; neither load programs nor change tier decisions."""
     import json
     from collections import Counter
@@ -353,6 +419,13 @@ def census_origins(census, output, export_manifest):
     for row in classified:
         row['target'] = row['function'] in names
     output.mkdir(parents=True, exist_ok=True)
+    if btf_report:
+        selected, groups = field_type_groups(classified, json.loads(btf_report.read_text()))
+        from tools.aot.link import write_tiers
+        write_tiers(output/'field-type-groups.csv', groups,
+                    fieldnames=['base_register_type', 'base_btf_type', 'field_btf_type', 'definitions'])
+        write_tiers(output/'field-loads.csv', selected,
+                    fieldnames=sorted({key for row in selected for key in row}))
     (output/'origins.json').write_text(json.dumps(classified, indent=2)+'\n')
     fields = sorted({key for row in classified for key in row})
     from tools.aot.link import write_tiers
@@ -379,5 +452,6 @@ if __name__ == '__main__':
     parser.add_argument('--census', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--export-manifest', type=Path, required=True)
+    parser.add_argument('--btf-report', type=Path)
     args = parser.parse_args()
-    census_origins(args.census, args.output, args.export_manifest)
+    census_origins(args.census, args.output, args.export_manifest, args.btf_report)

@@ -424,6 +424,13 @@ def test_export_cli_forwards_inputs_to_shared_guest_transport(tmp_path, monkeypa
     assert pointer_origin(direct, 7, 1)['origin'] == 'entry_argument'
     field = head + "0: (79) r2 = *(u64 *)(r1 +8)\n1: (bf) r7 = r2\n2: (79) r0 = *(u64 *)(r7 +0)\n"
     assert pointer_origin(field, 7, 2)['origin'] == 'field_load'
+    observed = pointer_origin(field, 7, 2)
+    assert observed['base_register_type'] == 'trusted_ptr_or_null_t(id=1)'
+    assert observed['base_source_argument'] == 1 and observed['field_width_bits'] == 64
+    from tools.eval.whole_image.verifier_diagnostics import field_type_groups
+    model = dict(type_versions={'t': [dict(fields=[['next', 'ptr(struct item)', 64, 0]])]}, functions={})
+    fields, groups = field_type_groups([observed], model)
+    assert fields[0]['field_btf_type'] == 'ptr(struct item)' and groups[0]['definitions'] == 1
     call = head + "0: (85) call native_result#1\n1: (bf) r8 = r0\n2: (79) r0 = *(u64 *)(r8 +0)\n"
     assert pointer_origin(call, 8, 2)['origin'] == 'call_result'
     spill = head + "0: (7b) *(u64 *)(r10 -8) = r1\n1: (79) r7 = *(u64 *)(r10 -8)\n2: (79) r0 = *(u64 *)(r7 +0)\n"
