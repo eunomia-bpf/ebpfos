@@ -1,0 +1,17 @@
+class,definitions,top_cause,causes,examples
+other,8197,program of this type cannot use helper bpf_unspec#0,75,amd_pmu_check_overflow; page_fault_oops; __ioremap_caller
+pointer_provenance,5532,R1 invalid mem access 'scalar',157,phys_p4d_init; kernel_ident_mapping_free; emit_indirect_jump_ctx
+memory_bounds,2352,access beyond struct tracepoint_func at off 24 size 8,971,phys_pud_init; flush_sigqueue_mask; rcu_free_wq
+memory_write_authority,574,R1 cannot write into rdonly_untrusted_mem,19,default_affinity_write; timer_list_start; cgroup_show_options
+loop_bound,465,infinite loop detected at insn 10,92,__balance_callbacks; __nbcon_context_update_unsafe; irq_finalize_oneshot
+offset_bounds,435,value -2147483648 makes mem pointer be out of bounds,203,_cpu_up; add_range_with_merge; dec_ucount
+program_context,248,program must be sleepable to call sleepable kfunc _copy_from_user,37,__x64_sys_rt_sigtimedwait; btf_get_info_by_fd; post_copy_siginfo_from_user
+call_structure,208,recursive call from __nla_validate_parse() to __nla_validate_parse(),108,native_scalar_record_arg; check_ptr_to_btf_access; process_kf_arg_ptr_to_btf_id
+verifier_limit,175,The sequence of 65537 jumps is too complex.,2,__find_nth_and_bit; _parse_integer_limit; cred_fscmp
+register_initialization,144,R3 !read_ok,7,panic; _printk_deferred; _printk
+ownership,39,R1 must be referenced or trusted,2,prb_read_valid; bpf_task_work_ctx_reset; fwnode_get_named_child_node_count
+btf_prototype,34,arg#0 expected pointer to stack or const struct bpf_dynptr,16,bpf_list_push_front_impl; bpf_copy_from_user_dynptr; bpf_dynptr_memset
+btf_metadata,33,struct ctl_table doesn't have field at offset 22,16,vp_notify_with_data; virtqueue_enable_cb_prepare_packed; ptrace_setsiginfo
+stack,27,invalid size of register spill,11,proc_task_name; perf_event_ksymbol; devt_from_devname
+pointer_member_access,24,cannot access ptr member match with moff 264 in struct regex with off 264 size 1,19,regex_match_full; acquire_reference_state; acpi_remove_gpe_handler
+return_abi,2,Global function format_decode() return value not void or scalar. Only those are supported.,2,format_decode; next_tgid

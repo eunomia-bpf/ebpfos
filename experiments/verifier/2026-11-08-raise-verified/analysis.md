@@ -1533,3 +1533,62 @@ Native-sequence proofs remain pending; none was built or connected. CORE owns
 the generic variadic-declaration/BTF repair for the composition product, with the
 same diagnostics supplied in its handoff. These classes provide no demonstrated
 verified gain outside the marker set.
+
+### Complete confirmation after the field and import repairs, 2026-11-12
+
+Question: do the enclosing-record read profile, probe-safe scalar relaxation,
+typed global declaration repair and fixed-arity emission repair increase normal
+admission over the retained isolation corpus?
+
+Setup: one persistent tree, parent `2387d8c0d2` at job start, kernel
+`948ca580a7`, 24 requested workers under a 40 GiB job budget. The shared census
+selected eight concurrent export workers from its memory budget. All 29,422
+entry definitions have an outcome; accepted rows come from ordinary
+`BPF_PROG_LOAD` in KVM, without a trusted retry. Source units and the Native build
+were retained. The current clean fixed-arity controls passed in 39 s; retained
+compiler replay completed; incremental lowering took 58 s, the census 4,032 s,
+and the measurement command 25 s.
+
+| Outcome | Definitions |
+|---|---:|
+| Verified | 10,308 |
+| Rejected by the normal verifier | 18,489 |
+| Incomplete | 624 |
+| Load infrastructure | 1 |
+| Total | 29,422 |
+
+Compared with job 580's 8,263 accepted definitions, 2,087 gained admission and
+42 lost it: **net +2,045**, reaching **35.0%**. Of the 1,536 definitions lost
+between jobs 546 and 580, 1,511 recovered. Relative to job 546, the present
+result has 576 gains and 66 losses, a net increase of 510. These are combined
+changes across the cohort, not causal attribution of every gain to one patch.
+The original 394-entry field-load group now has 33 accepted and 361 rejected
+entries, with no missing-string infrastructure failures. Its focused result of
+29 accepted was not added to an older whole-image count.
+
+The shared measurement command published this result as
+`experiments/measure/rungs/04-isolation/2026-11-12-09*`. Running, live replacement
+and native execution remain unknown for this build-time result; the older
+booted cohort is separate. The final-refusal histogram sums to exactly 18,489,
+counting each rejected definition once. Incomplete and infrastructure outcomes
+remain outside that table. Incompletes include 310 instruction-budget endings,
+109 load-worker signal-9 endings and 68 jump-complexity endings; a diagnostic
+without a completed load verdict is not promoted to an accepted or rejected row.
+
+Raw census: `raw/verified-census-20261112T224011Z`; step logs:
+`raw/steps-verified-arity-confirmation-20261112`. All five targets recorded zero
+exit status. The queue's final status is nevertheless failed: after measurement,
+the shell reported an unterminated quoted string. The shared step script changed
+while that long-running interpreter held it open; its current file parses.
+This trailing orchestration failure does not erase the completed census and
+measurement receipts. Sampled process-tree PSS peaked at 35,087,671,296 bytes
+under the 40 GiB limit; the guard recorded no budget breach.
+
+Conclusion: the complete ordinary-load result rises to 10,308 and recovers most
+of the typed-global regression. The compiler crash is repaired with fixed,
+non-null debug signatures and preserved call structure; the focused tests cover
+missing/present source descriptions, four physical signatures, operand bundles
+and invoke edges. KOperation proofs remain pending. The next precision change
+returns to the largest field-load group and uses its subset before another
+complete confirmation; the remaining losses and 625 unknown outcomes limit the
+claim to the accepted count above.
