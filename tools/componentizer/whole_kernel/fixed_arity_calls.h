@@ -79,6 +79,8 @@ inline unsigned fixedArityCalls(llvm::Module &module) {
         // records the kernel symbol it denotes, so the loader still resolves
         // it to that address.
         if (auto *scope = function->getSubprogram()) clone->setSubprogram(scope);
+        else if (auto *unitScope = function->getParent()->getNamedMetadata("llvm.dbg.cu"))
+          (void)unitScope;
         if (!clones.empty())
           renameNativeImport(*clone, originalName + ".arity" + std::to_string(clones.size()),
                              originalName);
