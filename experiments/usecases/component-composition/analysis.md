@@ -2547,3 +2547,44 @@ The fix for the last link is to bind the component section, or to have the
 proposal emit into `.text` as the tree's own preparation does. Until it lands,
 the agent-authored variant's numbers are compile-and-judge numbers, and its
 boot is not evidence about the body.
+
+## An agent-authored variant composes (21:05)
+
+This is the version source the brief names first: an agent's own definition of
+a component, for its own scope. `agent-variants/filemap_get_entry.c` is such a
+definition — the same contract, with the confirming reload taken before the
+reference instead of after it, so a moved entry costs a retry and no reference
+pair. It was spliced into the image's own `mm/filemap.c`, compiled by the
+image's own recipe, and packaged by the image's own path.
+
+| | baseline (image body) | agent's body |
+|---|---:|---:|
+| instructions | 64 | 56 |
+| differing instruction lines | — | **52** |
+| code bytes | 1,100 | **982** |
+| strict judge: only_tunables | — | **pass** (1 method body) |
+| no wrappers / no duplication / nothing dropped | — | pass, pass, pass |
+
+Two applications, three rounds (`agent-boot3-20261112`):
+
+| phase | rc | linked | restored | continuing | agent's body executed |
+|---|---|---|---:|---|---:|
+| left-c0-0 | 0 | 1 | 1 | true | **1** |
+| right-c0-0 | 0 | 1 | 1 | true | 0 |
+| left-c0-1 | 0 | 1 | 1 | true | **1** |
+| right-c0-1 | 0 | 1 | 1 | true | 0 |
+| left-c0-2 | 0 | 1 | 1 | true | **1** |
+| right-c0-2 | 0 | 1 | 1 | true | 0 |
+
+**6 phases, 6 published, 6 restored, 6 continuing; the agent's body ran in the
+selected cgroup in all three rounds and in the peer in none.** Continuity: pid
+86 from uptime 3.49 s to **314.36 s**, 13,128 rounds and 15,650 output lines.
+
+So the composition experiment now has all three version sources measured:
+
+| source | body change | boot | executed in selected | in peer |
+|---|---|---:|---:|---:|
+| whole-closure transform, `alloc_pid` | 2,656 → 6,456 B | 6/6 | 3 of 3 | 0 |
+| whole-closure transform, `filemap_get_entry` | 528 → 2,640 B | 6/6 | 3 of 3 | 0 |
+| **an agent's own `filemap_get_entry`** | 1,100 → 982 B, 52 lines | **6/6** | **3 of 3** | **0** |
+| two components at once | both transform bodies | 12/12 | 3 of 3 and 3 of 3 | 0 |
