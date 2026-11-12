@@ -10,7 +10,7 @@ stages in order: `native`, `units`, `export`, `boot`, then the same four after
 reverting the edit. Raw: `TREE/raw/edit-to-boot-20261112/times.txt`, one log
 per stage.
 
-| stage | with the edit | after reverting | what the stage is |
+| stage | with the edit | a second pass on a current tree | what the stage is |
 |---|---:|---:|---|
 | sync | — | 0 s | restore the checkout's file |
 | native | **269 s** | **14 s** | Kbuild increment, then the Native link |
@@ -41,31 +41,36 @@ Where the edit's time goes:
   and the LTO relink of one changed object.
 - **boot: 252 s** against 143 s: the image link plus the paired boots.
 
-## After the units fix
+## After the units fix: the no-edit floor, not an edit
 
-The same edit, timed again on the fixed rules (`TREE/raw/edit-to-boot-after-
-20261112/times.txt`, job 485, a different one-line edit in `sched/core.c`):
+A second `edit_loop.sh` run on the fixed rules (`TREE/raw/edit-to-boot-after-
+20261112/times.txt`, job 485) recorded:
 
-| stage | before | after |
+| stage | with the edit (before) | this run (after the fix) |
 |---|---:|---:|
-| native | 269 s | **14 s** |
-| units | 2,390 s | **18 s** |
-| export | 1,267 s | **29 s** |
-| boot | 252 s | **147 s** |
+| native | 269 s | 14 s |
+| units | 2,390 s | 18 s |
+| export | 1,267 s | 29 s |
+| boot | 252 s | 147 s |
 | **total** | **4,178 s = 69.6 min** | **208 s = 3.5 min** |
 
-**One changed definition now reaches a booted comparison in 208 s**, which is
-inside the operator's three-minute target to within 15%: 14 + 18 + 29 = 61 s
-of build and 147 s of link and boot. The before/after pairs are the same
-stages of the same measurement tool on the same tree, so the ratio is not a
-comparison across machines or workloads.
+**That 208 s is a no-edit floor, not an edit**: the run's own log begins
+`sed: can't read .../kernel/sched/core.c: No such file or directory`, because
+the caller named the file without the kernel's `kernel/` prefix and the helper
+ignored the failure. So the tree was unchanged when the four stages ran.
 
-Two caveats, both measured rather than assumed:
+What the pair therefore establishes, and what it does not:
 
-- The after run's *revert* half is slow (units 3,134 s) because that pass
-  returned the tree from the previous edit's state, so it is not the same
-  comparison; the numbers above pair the two edit passes.
-- `export` fell from 1,267 s to 29 s in the same change, which means that
-  stage was also being invalidated by the forced unit re-extraction rather
-  than by its own inputs. That is a consequence of the same fix, not a second
-  one.
+- **Establishes** the floor: with the `units` fix in place, taking an already
+  current tree through native, units, export and boot costs 208 s, against
+  4,178 s when the unit stage was a `FORCE` target. The stage-by-stage fall
+  (2,390 → 18 s for units, 1,267 → 29 s for export) is the same tree and the
+  same tool, so it is the fix's effect and not a machine difference.
+- **Does not yet establish** the cost of one *changed definition* under the
+  fixed rules: that number needs a run whose edit is really applied. VERIFIED
+  has since made `edit_loop.sh` take only `TREE OUT` with `RUNG` and time an
+  already committed change through `pipeline_run.sh`, so the next trial edits
+  a committed input instead of a file named in an expression.
+
+Corrected 2026-11-12 after VERIFIED's note that job 485's `sed` failed. The
+earlier version of this section called 208 s the edit's cost; it is the floor.
