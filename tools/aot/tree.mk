@@ -341,6 +341,8 @@ verified-census: verified-inputs
 verified-memory-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) \
 	  tools/aot/test_rung.py::test_make_tree_sync_extraction_and_retained_native_inputs
+	PYTHONPATH=$(CURDIR) $(PYTHON) -m tools.aot.test_census \
+	  --memory-controls $(RAW)/verified-unit-memory-controls-$$(date -u +%Y%m%dT%H%M%SZ)
 
 verified-worker-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) \

@@ -1629,3 +1629,11 @@ def qualify_percpu_layout(work):
         subprocess.run([codegen, '--type-btf='+str(image), bound, '-o', rebound], check=True)
         assert packaged.read_bytes() == rebound.read_bytes()
     assert lowered[0] == lowered[1]
+
+
+if __name__ == '__main__':
+    import argparse
+    parser = argparse.ArgumentParser(description='Run the existing real make/memory controls without rebuilding unrelated compiler tools.')
+    parser.add_argument('--memory-controls', type=Path, required=True)
+    options = parser.parse_args()
+    qualify_stage_make(options.memory_controls)
