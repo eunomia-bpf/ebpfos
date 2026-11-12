@@ -75,7 +75,13 @@ units: native tools $(T)/units/compilation.json
 # Its time changes only when a per-CPU variable moves.
 $(IN)/percpu-layout.tsv: $(IN)/native.vmlinux tools/aot/tree.py
 	$(PYTHON) -m tools.aot.tree percpu-layout --tree $(T)
-$(T)/units/compilation.json: FORCE $(T)/features.stamp $(IN)/native-readers.bc
+# The unit stage is incremental through units.mk's own edges: extract rewrites
+# the rule set only when the linked IR, the module list, the units tool or the
+# stage recipes change, and every unit re-lowers only when its previous
+# bitcode or its own plugin changed. It must not be a FORCE target: that
+# re-extracted all 31,289 unit rules on every edit, which is what made one
+# changed definition cost the whole corpus (run 2026-11-12, times.txt).
+$(T)/units/compilation.json: $(T)/features.stamp $(IN)/native-readers.bc
 	$(UNITS) extract
 	$(UNITS) -j$(JOBS) all
 FORCE:
