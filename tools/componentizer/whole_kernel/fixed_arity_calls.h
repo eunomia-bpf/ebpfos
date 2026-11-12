@@ -99,7 +99,10 @@ inline unsigned fixedArityCalls(llvm::Module &module) {
           SmallVector<Metadata *, 4> annotations;
           annotations.push_back(MDTuple::get(module.getContext(), {
               MDString::get(module.getContext(), "btf_decl_tag"),
-              MDString::get(module.getContext(), ("ksym:name:" + originalName).c_str())}));
+              // The loader resolves each extern through BTF by its ELF name,
+              // and any BTF type of that name satisfies it, so the tag names
+              // the clone itself; the kernel symbol is on the base clone.
+              MDString::get(module.getContext(), ("ksym:name:" + name).c_str())}));
           auto flags = scope->getSPFlags() & ~DISubprogram::SPFlagDefinition &
                        ~DISubprogram::SPFlagLocalToUnit;
           clone->setSubprogram(DISubprogram::get(
