@@ -64,6 +64,10 @@ def package_crash(tree, output):
     paths += [prepared/row['id']/'package.pipeline-bug.json'
               for row in csv.DictReader((prepared/'preparation-failed.csv').open())
               if row['status'] == 'package_failed']
+    # Once a fixed compiler re-emits the unit, the current table no longer
+    # calls it a failure. Keep the captured producer receipt replayable.
+    paths += [Path(json.loads(record.read_text())['input'])
+              for record in sorted((tree/'raw').glob('verified-package-crash-*/command.json'),reverse=True)]
     for path in paths:
         if not path.exists():
             continue
