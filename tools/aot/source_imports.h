@@ -13,8 +13,6 @@
 #include "llvm/TargetParser/Triple.h"
 #include "llvm/Transforms/IPO/ExtractGV.h"
 #include "llvm/Transforms/Utils/Local.h"
-#include "llvm/Passes/PassBuilder.h"
-#include "llvm/Transforms/IPO/GlobalDCE.h"
 #include <map>
 #include <set>
 #include <functional>
@@ -412,20 +410,6 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object *pr
         if (name != essential) definition->setName(name);
       }
       ebpfos::native_set::normalizeNativeFunctionAddressNames(*source);
-      // Only the named definition is wanted from this provider, but the link
-      // merges its whole type graph into the target's context and LLVM keeps
-      // it there. A provider is one unit's own lowered IR, so dropping what
-      // nothing references first is exact, and it is what keeps a wide
-      // import round from retaining 1,088 type graphs (measured 2026-11-12:
-      // one unit grew to 24 GB this way).
-      if (!item.constant && source) {
-        ModulePassManager cleanup;
-        ModuleAnalysisManager analyses;
-        PassBuilder builder;
-        builder.registerModuleAnalyses(analyses);
-        cleanup.addPass(GlobalDCEPass());
-        cleanup.run(*source, analyses);
-      }
       if (Linker::linkModules(*module, std::move(source), Linker::Flags::LinkOnlyNeeded))
         return false;
       if (item.constant) {
