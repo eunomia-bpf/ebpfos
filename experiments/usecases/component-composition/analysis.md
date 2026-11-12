@@ -1414,3 +1414,17 @@ the whole closure at the level of emitted code needs either a release far
 enough away that the optimizer keeps the differences, or a composition of
 several releases' texts (each definition from the release where it last
 changed), which `splice` supports per file but which no run has built yet.
+
+A whole-closure splice is also the strictest layout test this image can make.
+The v6.12 version of `ext4_file_write_iter`'s closure compiles 12 definitions
+that differ from the image's, and two of them stop at the image's own headers:
+
+```
+kernel/fs/inode.c:242: error: assigning to 'struct inode_state_flags' from incompatible type 'int'
+kernel/fs/inode.c:290: error: no member named 'i_private_data' in 'struct address_space'
+```
+
+Both are fields the image's `struct` does not have, so the release's text is
+refused by the image's own layout rather than by the verifier. That is the
+behaviour the claim wants from a version: three minor releases of drift is
+enough for the closure to reach a field the running kernel lacks.
