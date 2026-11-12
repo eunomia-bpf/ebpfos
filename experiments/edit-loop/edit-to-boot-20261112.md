@@ -152,3 +152,27 @@ on this host.
 
 Pipeline run 5: **job 605**, heavy group, 40 GiB, same commits
 (`steps-edit-to-boot5`).
+
+### The unit that stopped runs 4 and 5: a compiler bug I had introduced
+
+Runs 4 and 5 both failed at `units/0_10004` with `returncode: -11`. Reproduced
+by hand with the pipeline's exact argv:
+
+```
+bpf-codegen -mtriple=bpf -mcpu=v4 -filetype=obj --source-invariants \
+  --type-btf=native.vmlinux units/0_10004/type-names.bc -o o     -> rc=139
+```
+
+and **not** reproduced without `--type-btf`, which is why the first manual
+check returned 0 and the failure looked transient.
+
+The cause was my own arity-clone pass in `bpf_codegen.cpp`: it created a
+`DIBuilder` inside the clone loop, called `finalize()` on it there, and threw it
+away. Finalizing a temporary builder destroys metadata the module still
+references; the corruption surfaced later as a segfault in a different unit.
+With one builder for the whole pass, finalized at its end, the same command on
+the same unit returns 0 (`a11b7f97e2`).
+
+So runs 4 and 5 were not mechanical failures of the measurement: they were the
+whole image exercising a compiler change of mine that the specialization arm
+alone had not. Installing the fixed binary and re-running gives run 6.
