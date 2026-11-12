@@ -246,6 +246,20 @@ def test_make_tree_sync_extraction_and_retained_native_inputs(tmp_path, monkeypa
     second = (raw/'missing-retained-target.log').read_bytes()
     assert second.startswith(first) and second.count(b'target=missing-retained-target start=') == 2
     assert len((raw/'times.txt').read_text().splitlines()) == 2
+    # The shared script can change while a queued stage runs. Feed its real
+    # code followed by an incomplete edited tail, without copying or editing
+    # the production script; completed stages retain their actual exit code.
+    step_bin=tmp_path/'step-bin';step_bin.mkdir()
+    step_make=step_bin/'make'
+    step_make.write_text('#!/bin/sh\ncase "$*" in *failed-step*) exit 7;; esac\nexit 0\n')
+    step_make.chmod(0o755)
+    stream=timer.read_bytes()+b"\n'partially edited tail\n"
+    for goal,expected in [('successful-step',0),('failed-step',7)]:
+        step_raw=tmp_path/goal
+        result=subprocess.run(['sh','-s','--',str(tree),str(step_raw),goal],input=stream,
+            env=dict(os.environ,PATH=str(step_bin)+os.pathsep+os.defpath),capture_output=True)
+        assert result.returncode==expected,result.stderr.decode()
+        assert 'rc='+str(expected) in (step_raw/'times.txt').read_text()
     from tools.aot.step_profile import record_memory
     memory = tmp_path/'memory-profile'
     child = 'import time; data=bytearray(64*1024*1024); time.sleep(0.15); raise SystemExit(7)'

@@ -13,6 +13,7 @@ mkdir -p "$out"
 ( while :; do echo "$(date +%s) $(head -n 1 /proc/stat)" >> "$out/cpu.log"; sleep 5; done ) &
 sampler=$!
 trap 'kill $sampler 2>/dev/null' EXIT
+run_steps() {
 for target in "$@"; do
   start=$(date +%s)
   echo "target=$target start=$start" >> "$out/$target.log"
@@ -23,3 +24,7 @@ for target in "$@"; do
   echo "$target rc=$rc seconds=$(( $(date +%s) - start )) start=$start" | tee -a "$out/times.txt"
   [ $rc -eq 0 ] || exit $rc
 done
+}
+# Parse the invocation and exit together before a long step. The shared
+# script may change while it runs; never resume reading its changed tail.
+run_steps "$@"; exit $?
