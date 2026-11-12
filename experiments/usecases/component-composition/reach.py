@@ -74,7 +74,7 @@ while [ "$index" -lt "$total" ] && [ "$installs" -lt 10000 ]; do
  size=$step
  [ "$left" -lt "$size" ] && size=$left
  /bin/busybox tail -n +$((index + 1)) /entries.txt | /bin/busybox head -n "$size" |
-  /bin/busybox awk -v base="$index" '{ printf "p:reach_%d %s\n", base + NR - 1, $0 }' > /output/chunk
+ /bin/busybox awk -v base="$index" '{{ printf "p:reach_%d %s\n", base + NR - 1, $0 }}' > /output/chunk
  before=$(/bin/busybox wc -l < /sys/kernel/tracing/kprobe_events)
  /bin/busybox cat /output/chunk >> /sys/kernel/tracing/kprobe_events 2>> /output/install.err
  after=$(/bin/busybox wc -l < /sys/kernel/tracing/kprobe_events)
