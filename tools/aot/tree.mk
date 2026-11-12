@@ -25,7 +25,8 @@ JOBS ?= 16
 # The tree's own recipe records the configuration it holds, and the measurement
 # command publishes by that record; RUNG is set when a tree is (re)configured.
 RUNG ?=
-WORKLOAD ?= experiments/aot/a3d/rung$(patsubst 0%,%,$(firstword $(subst -, ,$(RUNG))))/config.json
+TREE_RUNG = $(shell $(PYTHON) -m tools.aot.tree rung --tree $(T))
+WORKLOAD ?= experiments/aot/a3d/rung$(patsubst 0%,%,$(firstword $(subst -, ,$(or $(TREE_RUNG),$(RUNG)))))/config.json
 KERNEL ?= kernel
 IN := $(T)/inputs
 RAW := $(T)/raw
@@ -43,7 +44,7 @@ all: boot
 # the configuration changed.
 .PHONY: config
 config:
-	$(PYTHON) -m tools.aot.tree config --tree $(T) --kernel $(KERNEL) --rung $(RUNG)
+	$(PYTHON) -m tools.aot.tree config --tree $(T) --kernel $(KERNEL) $(if $(RUNG),--rung $(RUNG),)
 
 sync:
 	$(PYTHON) -m tools.aot.tree sync --tree $(T) --kernel $(KERNEL)
@@ -326,6 +327,7 @@ verified-census: native
 verified-loop-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) \
 	  tools/eval/test_measure.py::Measurement::test_original_definitions_exclude_aliases_and_generated_helpers \
+	  tools/eval/test_measure.py::Measurement::test_supplied_rung_image_is_measured_without_rebuilding_its_mechanism \
 	  tools/aot/test_census.py::test_aot_plan_keeps_the_production_target_binding \
 	  tools/aot/test_census.py::test_boot_body_and_native_call_survive_packaging \
 	  tools/aot/test_export.py::test_export_cli_forwards_inputs_to_shared_guest_transport \
@@ -333,6 +335,10 @@ verified-loop-controls:
 
 verified-refusals:
 	$(PYTHON) -m tools.eval.refusals --tree $(T) --out $(RAW)/trusted-classes-$$(date -u +%Y%m%dT%H%M%SZ).csv
+
+.PHONY: measurement-republish
+measurement-republish:
+	$(PYTHON) -m tools.eval.measure --out experiments/measure --republish $(REPUBLISH_REPORTS)
 
 .PHONY: verified-source-controls verified-source-reemit
 verified-source-controls: native tools $(IN)/exporter/image_export
@@ -382,7 +388,7 @@ $(IN)/export/batches.json: $(IN)/export/manifest.json ;
 # workloads name them boots with them.
 $(IN)/measurement.json: $(IN)/export/bound-manifest.json $(IN)/inventory.stamp $(IN)/export/batches.json tools/aot/tree.py $(WORKLOAD)
 	$(MAKE) -f runtime/measure/Makefile T=$(T) all
-	$(PYTHON) -m tools.aot.tree recipe --tree $(T) --jobs $(JOBS) --rung $(RUNG) --workload $(WORKLOAD)
+	$(PYTHON) -m tools.aot.tree recipe --tree $(T) --jobs $(JOBS) $(if $(RUNG),--rung $(RUNG),) --workload $(WORKLOAD)
 	touch $@
 
 # The AOT image. It is linked again when the Native object, A's objects, the

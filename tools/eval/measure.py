@@ -14,6 +14,7 @@ import os
 import posixpath
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -912,18 +913,80 @@ def main(argv=None):
             refresh_after_receipt(ROOT)
 
 
+def configured_measurement_rung(config):
+    """A live tree's selected configuration takes precedence over saved labels."""
+    from tools.aot.tree import configuration_rung
+    selected = configuration_rung(Path(config['tree'])) if config.get('tree') else None
+    return selected or config.get('measurement_rung')
+
+
+def next_measurement_output(folder, date):
+    index = 1
+    while True:
+        name = date if index == 1 else date+'-'+str(index).zfill(2)
+        output = folder/(name+'.csv')
+        if not output.exists() and not output.with_suffix('').exists():
+            return output
+        index += 1
+
+
+def republish_measurement(source, output):
+    """Reclassify retained results without executing or reading today's image."""
+    source = Path(source)
+    if source.suffix == '.csv':
+        source = source.with_suffix('')
+    config = json.loads((source/'config.json').read_text())
+    receipt = json.loads((source/'result.json').read_text())
+    rung = configured_measurement_rung(config)
+    if not rung:
+        raise ValueError('retained measurement has no recorded configuration: '+str(source))
+    folder = Path(output)/'rungs'/rung
+    folder.mkdir(parents=True, exist_ok=True)
+    runs_path = folder/'runs.csv'
+    runs = read_tiers(runs_path) if runs_path.exists() else []
+    for old in runs:
+        if old['raw'] == receipt['raw']:
+            print('Already published retained attempt '+receipt['raw']+' as '+old['run'])
+            return folder/(old['run']+'.csv')
+    date = source.name[:10] if re.match(r'^\d{4}-\d\d-\d\d', source.name) else source.name
+    target = next_measurement_output(folder, date)
+    source_table = source.with_suffix('.csv')
+    saved_rows = read_tiers(source_table)
+    # Retain the complete historical stages, timestamp, compiler identity and
+    # function rows. The raw attempt and the archived misfiled copy stay intact.
+    shutil.copytree(source, target.with_suffix(''))
+    for page in [source_table, *sorted(source.parent.glob(source.name+'-[0-9][0-9][0-9].csv'))]:
+        suffix = page.name[len(source.name):]
+        shutil.copy2(page, target.with_name(target.stem+suffix))
+    (target.with_suffix('')/'config.json').write_text(
+        json.dumps(dict(config, measurement_rung=rung), indent=2)+'\n')
+    counts = {row['metric']: row['value'] for row in saved_rows
+              if row['record'] == 'summary' and not row.get('cause')}
+    row = dict(run=target.stem, status=receipt['status'], **counts,
+               step_seconds=receipt['step_seconds'], raw=receipt['raw'])
+    write_tiers(runs_path, [old for old in runs if old['raw'] != row['raw']]+[row])
+    print('Republished '+str(source)+' -> '+str(target)+'; raw '+receipt['raw'])
+    return target
+
+
 def measurement_main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', type=Path)
     parser.add_argument('--out', type=Path, default=ROOT/'experiments/measure')
     parser.add_argument('--raw', type=Path)
     parser.add_argument('--resume', action='store_true', help='finish reporting the latest attempt; reuse recorded stage outcomes')
+    parser.add_argument('--republish', type=Path, action='extend', nargs='+', default=[],
+                        help='publish a retained report under its tree configuration; rerun no stages')
     parser.add_argument('--rung', help='label for the supplied make-tree measurement recipe')
     parser.add_argument('--live-raw', type=Path,
                         help='join the live transaction already retained in this raw folder instead of running it again')
     parser.add_argument('--ladder', type=Path,
                         help='measure every available rung recipe, retaining each daily schedule')
     args = parser.parse_args(argv)
+    if args.republish:
+        for report in args.republish:
+            republish_measurement(report, args.out)
+        return 0
     if args.ladder:
         return measure_ladder(args.ladder, args.out, raw=args.raw, resume=args.resume)
     args.config = args.config or ROOT/'experiments/measure/ladder/config.json'
@@ -935,10 +998,10 @@ def measurement_main(argv=None):
     # --rung only names one when the recipe carries none, so a command run
     # without RUNG cannot write the isolation tree's numbers into another
     # configuration's record (coordinator, 2026-11-12).
-    recorded = config.get('measurement_rung')
+    recorded = configured_measurement_rung(config)
     rung = recorded or args.rung
     if recorded and args.rung and args.rung != recorded:
-        print('measure: recipe records '+recorded+'; ignoring --rung '+args.rung, file=sys.stderr)
+        print('measure: tree records '+recorded+'; ignoring --rung '+args.rung, file=sys.stderr)
     if rung:
         if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]*', rung):
             parser.error('rung must be a simple configuration name')
@@ -956,15 +1019,15 @@ def measurement_main(argv=None):
         if args.resume:
             receipt = next(p for p in previous if json.loads(p.read_text()) == last)
             saved_config = json.loads((receipt.parent/'config.json').read_text())
-            return measure(saved_config, receipt.parent.with_suffix('.csv'), Path(last['raw']),
+            return measure(dict(saved_config, measurement_rung=rung), receipt.parent.with_suffix('.csv'), Path(last['raw']),
                            completed=last['completed_items'], resume=True)
         if not config.get('staged') and not set(completed)-set(last['completed_items']):
             print('Already measured today; no newly completed milestone.')
             return 0 if last['status'] == 'passed' and last.get('runtime_status') != 'failed' and last.get('live_status') != 'failed' else 1
-    suffix = '' if not previous else '-'+str(len(previous)+1).zfill(2)
-    name = date+suffix
+    output = next_measurement_output(args.out, date)
+    name = output.stem
     raw = args.raw or ROOT/'results'/('measure-'+(rung+'-' if rung else '')+name)
-    return measure(config, args.out/(name+'.csv'), raw, completed=completed, live_raw=args.live_raw)
+    return measure(config, output, raw, completed=completed, live_raw=args.live_raw)
 
 
 if __name__ == '__main__':

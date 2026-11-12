@@ -119,8 +119,15 @@ def workload_files(tree, declared):
     return {name: str(tree/'inputs/workloads'/name) for name in declared}
 
 
+def configuration_rung(tree):
+    """The configuration selected for this persistent tree, not a caller default."""
+    path = Path(tree)/'inputs/measurement.json'
+    return json.loads(path.read_text()).get('measurement_rung') if path.is_file() else None
+
+
 def recipe(tree, rung, jobs, workload_path=None):
     """The B recipe consumed by tools.eval.measure after make links the image."""
+    rung = configuration_rung(tree) or rung
     inputs, kernel, exported = tree/'inputs', tree/'kernel', tree/'inputs/export'
     level = LEVELS.index(rung)+1
     workload_path = workload_path or ROOT/'experiments/aot/a3d'/('rung'+str(level))/'config.json'
@@ -193,14 +200,18 @@ def config(tree, kernel, rung):
     from tools.aot.rung import configure, level_fragments
     made = configure(kernel, tree/'raw'/('config-'+rung), level_fragments(rung))
     write_if_changed(tree/'kernel.config', made.read_text())
+    record = tree/'inputs/measurement.json'
+    record.parent.mkdir(parents=True, exist_ok=True)
+    saved = json.loads(record.read_text()) if record.is_file() else {}
+    write_if_changed(record, json.dumps(dict(saved, measurement_rung=rung), indent=2)+'\n')
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('step', choices=['sync', 'roles', 'callable', 'inventory', 'percpu-layout', 'recipe', 'live-config', 'config', 'components'])
+    parser.add_argument('step', choices=['sync', 'roles', 'callable', 'inventory', 'percpu-layout', 'recipe', 'live-config', 'config', 'components', 'rung'])
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--kernel', type=Path, default=ROOT/'kernel')
-    parser.add_argument('--rung', default='01-minimal')
+    parser.add_argument('--rung')
     parser.add_argument('--workload', type=Path, help="the rung's workload; default experiments/aot/a3d/rungN/config.json")
     parser.add_argument('--jobs', type=int, default=16)
     args = parser.parse_args()
@@ -208,11 +219,16 @@ def main():
     if args.step == 'sync':
         sync(tree, args.kernel)
     elif args.step == 'config':
-        config(tree, args.kernel, args.rung)
+        selected = args.rung or configuration_rung(tree)
+        if not selected:
+            parser.error('set --rung when configuring a new tree')
+        config(tree, args.kernel, selected)
     elif args.step == 'recipe':
         recipe(tree, args.rung, args.jobs, args.workload)
     elif args.step == 'live-config':
         live_config(tree)
+    elif args.step == 'rung':
+        print(configuration_rung(tree) or '')
     else:
         {'roles': roles, 'callable': callable_symbols, 'inventory': inventory,
          'percpu-layout': percpu_layout, 'components': components}[args.step](tree)

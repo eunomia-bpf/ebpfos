@@ -56,7 +56,7 @@ than a second source of module ownership.
 | Build retained userspace workload probes and data fixtures in the configuration tree | [runtime/measure/Makefile](../runtime/measure/Makefile); includes E1, the E7 scanner, and E4 fio/controller/ext4 inputs. |
 | Run native/AOT workload comparisons | [tools/eval/whole_image/image_workloads.py](../tools/eval/whole_image/image_workloads.py) |
 | Admit keyed builds through Pueue and retain completion receipts | [tools/jobs](../tools/jobs/) |
-| Run the declared measurement pipeline | [tools/eval/measure.py](../tools/eval/measure.py); consumes the measurement recipe produced by the make tree. |
+| Run the declared measurement pipeline and republish retained attempts under the tree's recorded configuration | [tools/eval/measure.py](../tools/eval/measure.py); consumes the measurement recipe produced by the make tree. |
 | Recover and project historical real-fix inputs, then replay normal admission without execution | [recover.py](../experiments/usecases/uc2-agent-self-change/real-bugs/recover.py); uses the retained 103-pair manifest and the current persistent tree. |
 | Generate function results from TEST/MEASURE receipts and use-case summaries from committed experiment records | [tools/eval/function_table.py](../tools/eval/function_table.py), [tools/eval/function_receipts.py](../tools/eval/function_receipts.py) |
 | Build QEMU commands, transport guest inputs and collect KVM output | [tools/kvm_guest/](../tools/kvm_guest/), with shared commands in `command.py` |
@@ -1943,7 +1943,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Generate the documented function table from receipts without executing checks. | [function_table.py](../tools/eval/function_table.py) |
 | Record pytest function checks; refresh the table once after session writers finish. | [function_receipts.py](../tools/eval/function_receipts.py) |
 | Use the eval libraries' command-line module names in pytest too. | [conftest.py](../tools/eval/conftest.py) |
-| Measure one AOT image; compiler and loading decisions belong to AOTALL. | [measure.py](../tools/eval/measure.py) |
+| Measure one AOT image or republish its retained report without rerunning stages; configuration comes from the tree. | [measure.py](../tools/eval/measure.py) |
 | Run and extract the focused L8 KVM comparison; raw output stays in results/. | [ptview.py](../tools/eval/ptview.py) |
 | L8b capability-labelled microbenchmarks and concurrent read(2) controls. | [ptview_pcid.py](../tools/eval/ptview_pcid.py) |
 | Inventory refusal diagnostics and match them to retained function failures. | [refusals.py](../tools/eval/refusals.py) |

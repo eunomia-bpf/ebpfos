@@ -763,6 +763,37 @@ class Measurement(unittest.TestCase):
                 self.assertEqual(measure.measure(config,p/'today.csv',p/'raw'),0)
             self.assertEqual([call.args[1] for call in run.call_args_list],
                              ['native-definitions','final-definitions','boot'])
+            # A stale recipe/flag cannot relabel the tree's current configuration.
+            tree = p/'tree'
+            (tree/'inputs').mkdir(parents=True)
+            (tree/'inputs/measurement.json').write_text(json.dumps(dict(measurement_rung='04-isolation')))
+            report = p/'today'
+            saved = json.loads((report/'config.json').read_text())
+            (report/'config.json').write_text(json.dumps(dict(saved, tree=str(tree),
+                                                             measurement_rung='01-minimal')))
+            for flags in ([], ['--rung', '01-minimal']):
+                with patch.object(measure, 'measure', return_value=0) as execution:
+                    self.assertEqual(measure.measurement_main([
+                        '--config', str(report/'config.json'), '--out', str(p/'selected'), *flags]), 0)
+                self.assertEqual(execution.call_args.args[0]['measurement_rung'], '04-isolation')
+                self.assertEqual(execution.call_args.args[1].parent.name, '04-isolation')
+
+            # Historical publication preserves every row and receipt and never
+            # runs a stage or reads the newer image at the same path.
+            before = (report/'result.json').read_bytes()
+            original = list(csv.DictReader((p/'today.csv').open()))
+            corrected = p/'corrected'
+            with patch.object(measure, 'measure', side_effect=AssertionError('must not remeasure')):
+                for _ in range(2):
+                    self.assertEqual(measure.measurement_main([
+                        '--republish', str(report), '--out', str(corrected)]), 0)
+            published = corrected/'rungs/04-isolation/today'
+            self.assertEqual((published/'result.json').read_bytes(), before)
+            self.assertEqual(list(csv.DictReader(published.with_suffix('.csv').open())), original)
+            self.assertEqual(json.loads((published/'config.json').read_text())['measurement_rung'], '04-isolation')
+            self.assertEqual(json.loads((report/'config.json').read_text())['measurement_rung'], '01-minimal')
+            self.assertEqual(len(list(csv.DictReader((published.parent/'runs.csv').open()))), 1)
+            self.assertFalse((corrected/'rungs/01-minimal').exists())
 
     def test_tiers_come_from_the_linked_elf_table(self):
         with tempfile.TemporaryDirectory() as directory:
