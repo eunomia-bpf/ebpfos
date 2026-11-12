@@ -2,6 +2,7 @@
 /* Exercise the production fork/reaper with real worker losses. */
 #define IMAGE_EXPORT_NO_MAIN
 #include "image_export.c"
+#undef NDEBUG
 #include <assert.h>
 
 static _Atomic unsigned *attempts;
