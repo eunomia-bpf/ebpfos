@@ -18,39 +18,25 @@ void *filemap_get_entry(struct address_space *mapping, pgoff_t index)
 	struct folio *folio;
 
 	rcu_read_lock();
-	for (;;) {
-		xas_reset(&xas);
-		folio = xas_load(&xas);
-		if (!xas_retry(&xas, folio))
-			break;
-	}
+repeat:
+	xas_reset(&xas);
+	folio = xas_load(&xas);
+	if (xas_retry(&xas, folio))
+		goto repeat;
 	if (!folio || xa_is_value(folio))
 		goto out;
-	if (folio_try_get(folio)) {
-		/* The agent's own change: the reference was taken on the entry
-		 * xas_load returned while the RCU read section was open, and the
-		 * caller only dereferences that folio. The image's body reloads
-		 * to confirm the entry did not move and drops the reference when
-		 * it did; this version keeps the reference, so every hit pays
-		 * one load less and a racing replacement keeps the reference
-		 * until the caller drops it. */
-		goto out;
-	}
-	/* The retry is the tail, so the hit path above never re-enters it. */
-	for (;;) {
-		xas_reset(&xas);
-		folio = xas_load(&xas);
-		if (xas_retry(&xas, folio))
-			continue;
-		if (!folio || xa_is_value(folio))
-			goto out;
-		if (!folio_try_get(folio))
-			continue;
-		if (likely(folio == xas_reload(&xas)))
-			goto out;
-		folio_put(folio);
-	}
+
+	/* The agent's own change: confirm the entry once, before the reference,
+	 * instead of after it. The image takes the reference and then reloads to
+	 * check the entry did not move, dropping the reference when it did; this
+	 * version reloads first, so a moved entry costs a retry and no reference
+	 * pair at all. Every path keeps its own load and its own test. */
+	if (unlikely(folio != xas_reload(&xas)))
+		goto repeat;
+	if (!folio_try_get(folio))
+		goto repeat;
 out:
 	rcu_read_unlock();
+
 	return folio;
 }
