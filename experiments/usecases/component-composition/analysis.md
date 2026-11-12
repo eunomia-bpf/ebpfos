@@ -1619,12 +1619,15 @@ from the guests' own logs:
 | job 506 | guest died at `insmod /observer.ko` | the observer module in the tree was built 11-09 against an older kernel and its vermagic no longer matched; `make components-object-control` rebuilt it (10:10, `7.1.8+`) |
 | job 508 | loader exited -ENOENT before publishing | `libbpf: failed to find BTF for extern '__do_trace_contention_begin.5636': -2` |
 
-The second is a real packaging gap, not a boot problem: the image exports
-`__do_trace_contention_begin`, `.5604` and `.11943`, and the package asks for
-`.5636`, which the image does not carry. The suffix is the closure's own copy
-number, and no step renames it back to a symbol the image has. So the closure
-package for this component is not loadable yet, and the reason is a
-suffix-mangled extern.
+The second is narrower than it first looked. The image does carry
+`__do_trace_contention_begin.5636` as text (`t`, `ffffffff812aaeb0`) and the
+name is in the `.BTF` string table, and the package both uses it (`U`) and
+defines its own `.5679`. So the loader's "failed to find BTF for extern
+`.5636`" means the *BTF type entry* for that suffixed name is missing or of
+the wrong kind, not that the symbol is absent. Resolving it needs a reliable
+BTF type reader; the one available here walks the section by hand and did not
+agree with the string table, so the entry kind is **not established**, and the
+closure package for this component is not loadable yet for that reason.
 
 **Lesson for every later boot on this tree**: `make components-object-control`
 must run after a kernel rebuild, or the guest dies at `insmod` under `set -eu`
