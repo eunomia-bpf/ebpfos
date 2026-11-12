@@ -165,3 +165,21 @@ unit still fails, now with a segfault that follows the "Linking two modules of
 different data layouts" warning for that same x86 source module linked into the
 BPF candidate. The next step is that mismatch — the constant path links an
 x86 module where the target is BPF — not another memory change.
+
+## Two attempts at the cross-layout constant, both measured
+
+| change | peak | outcome |
+|---|---:|---|
+| link the x86 source-objects module into the BPF candidate (committed) | **6.1 GB** | `SIGSEGV`, after the data-layout and triple warnings |
+| build a BPF-layout data module holding the copied initializers (`555`) | **22.7 GB** | `bad_alloc` on the first constant |
+| the plain link, re-measured on the committed tree (`558`) | **6.1 GB** | `SIGSEGV`, reproducible |
+
+So the target-layout module is not the answer: constructing it copies the whole
+x86 initializer graph into the candidate's context, which costs three times
+what the link costs for the same work.
+
+**The remaining defect is the link count, not the layout.** The candidate
+declares 444 external constants, and each one links the same 1,558-global x86
+module. The fix is to link that module **once** with every wanted name, so its
+type graph is merged once instead of 444 times; that is a restructure of the
+import loop's constant branch, and it is the next change.
