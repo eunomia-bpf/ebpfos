@@ -135,9 +135,15 @@ def run(request, home=HOME):
         scratch = Path(spec.get('scratch',Path('/var/tmp/ebpfos')/key/trial.name))
         scratch.mkdir(parents=True,exist_ok=True)
         with (trial/'worker.log').open('ab') as log:
-            return subprocess.call(command, cwd=cwd, stdout=log,
+            code = subprocess.call(command, cwd=cwd, stdout=log,
                                    stderr=log, stdin=subprocess.DEVNULL,
                                    env=dict(os.environ, PYTHONDONTWRITEBYTECODE='1', TMPDIR=str(scratch)))
+        # What the job left beside what it started with: a job that runs its
+        # children at a memory-derived width is only proved by this reading
+        # (2026-11-12, the container went out twice on unbounded census-unit
+        # processes at about 4.3 GiB each).
+        (trial/'memory-after.txt').write_text(subprocess.check_output(['free', '-g'], text=True))
+        return code
 
 
 def task_request(task):
