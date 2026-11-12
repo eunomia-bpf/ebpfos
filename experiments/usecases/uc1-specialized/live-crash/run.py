@@ -27,7 +27,8 @@ def main():
     (out/'config.json').write_text(json.dumps(config, indent=2)+'\n')
     with (out/'unit-controls.txt').open('w') as stream:
         subprocess.run([sys.executable, '-m', 'pytest', '-q',
-                        'tools/aot/test_link.py::test_aot_entries_retain_existing_jit_sites_without_padding'],
+                        'tools/aot/test_link.py::test_aot_entries_retain_existing_jit_sites_without_padding',
+                        'tools/eval/test_measure.py::Measurement::test_live_records_require_every_copy_restore_and_matching_outputs_and_images'],
                        cwd=ROOT, check=True, stdout=stream, stderr=subprocess.STDOUT)
     control = tree/'inputs/workloads/entry-branches'
     with (out/'host-controls.txt').open('w') as stream:
