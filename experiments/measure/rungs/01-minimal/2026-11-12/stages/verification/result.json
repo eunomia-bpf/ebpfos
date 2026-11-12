@@ -1,0 +1,17 @@
+{
+  "status": "verified",
+  "stage": "verification",
+  "error": "",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/measure-20261112T013445Z",
+  "definition_image": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+  "step_seconds": 2.209667667746544,
+  "completed_items": [],
+  "timestamp": "2026-11-12T01:34:54.350580+00:00",
+  "repository": {
+    "commit": "59a34e07fbfcb5f0544534827170145a5cdb7a26",
+    "drafts": ""
+  },
+  "images": [],
+  "stage_use": "fresh",
+  "input_use": "unrecorded"
+}
