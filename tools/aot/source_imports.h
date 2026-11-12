@@ -265,7 +265,11 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object *pr
     SmallVector<PendingImport, 16> pending;
     for (GlobalVariable &global : module->globals()) {
       auto name = global.getName().str();
-      if (!global.isDeclaration() || global.use_empty() || attempted.count(name)) continue;
+      // A bound kernel object already has its allocation and optional typed
+      // view. Offering its x86 initializer as a constant provider can replace
+      // that view with an address-only declaration during the merge.
+      if (global.getSection() == ".ksyms" || !global.isDeclaration() ||
+          global.use_empty() || attempted.count(name)) continue;
       if (auto path = provider(name)) pending.push_back({true, name, name, path});
     }
     for (Function &function : *module) {

@@ -119,3 +119,32 @@ def test_kernel_data_keeps_its_binding_through_the_import(tmp_path):
     subprocess.run(['opt-18','-passes=verify','-disable-output',out],check=True)
     definitions=subprocess.check_output(['llvm-nm-18','--defined-only',out],text=True)
     assert all(name in definitions for name in ('entry','helper_a','helper_b')),definitions
+    # A typed native declaration is already resolved. An offered source
+    # initializer must not replace its pointer value type with const-void.
+    typed=tmp_path/'typed.ll'
+    typed.write_text(LOWERED.replace('@live = external constant ptr, section ".ksyms", align 8',
+        '@live = external constant ptr, section ".ksyms", align 8, !dbg !0')+'''
+!llvm.dbg.cu = !{!2}
+!llvm.module.flags = !{!7}
+!0 = !DIGlobalVariableExpression(var: !1, expr: !DIExpression())
+!1 = distinct !DIGlobalVariable(name: "live", linkageName: "live", scope: !2, file: !3, type: !4, isLocal: false, isDefinition: false)
+!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: "typed native binding", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !5)
+!3 = !DIFile(filename: "typed.c", directory: "/")
+!4 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !6, size: 64)
+!5 = !{!0}
+!6 = !DIBasicType(name: "unsigned long", size: 64, encoding: DW_ATE_unsigned)
+!7 = !{i32 2, !"Debug Info Version", i32 3}
+''')
+    source.write_text(SOURCE.replace('section ".ksyms", ',''))
+    subprocess.run(['llvm-as-18',source,'-o',provider],check=True)
+    providers.write_text(json.dumps({name:str(provider) for name in ('live','ranged','shared','plain','text')}))
+    subprocess.run([build('aot/census_unit.cpp'),'--imports',providers,names,
+                    '--source-objects',provider,names,typed,'entry',out],check=True)
+    typed_text=subprocess.check_output(['llvm-dis-18',out,'-o','-'],text=True)
+    import re
+    metadata=dict(re.findall(r'^!(\d+) = (.+)$',typed_text,re.M))
+    declaration=next(line for line in typed_text.splitlines() if line.startswith('@live = '))
+    expression=metadata[re.search(r'!dbg !(\d+)',declaration)[1]]
+    variable=metadata[re.search(r'var: !(\d+)',expression)[1]]
+    value_type=metadata[re.search(r'type: !(\d+)',variable)[1]]
+    assert 'DW_TAG_pointer_type' in value_type,(declaration,variable,value_type)
