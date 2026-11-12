@@ -1,0 +1,2120 @@
+template,assembly,constraints,mc_opcodes,status,definitions,sites,examples
+template-00001,,"=*rm,0,~{dirflag},~{fpsr},~{flags}",[],indirect register constraint,4,4,ktime_get_raw_ts64; ktime_get_real_ts64; ktime_get_real_ts64_mg
+template-00002,,"=r,0,~{dirflag},~{fpsr},~{flags}",[],decoded,4,7,__arch_prepare_bpf_trampoline; __get_file_rcu; __static_call_update_early
+template-00003,,"r,~{memory},~{dirflag},~{fpsr},~{flags}",[],decoded,15,21,__ip_select_ident; __skb_flow_dissect; create_elf_tables
+template-00004,,"~{dirflag},~{fpsr},~{flags}",[],decoded,1311,2195,____ip_mc_inc_group; ___neigh_create; ___ratelimit
+template-00005,,"~{memory},~{dirflag},~{fpsr},~{flags}",[],decoded,3983,9501,____ip_mc_inc_group; ___d_drop; ___neigh_create
+template-00006,"	addq $1,$0
+	adcq $2,$0
+	adcq $3,$0
+	adcq $4,$0
+	adcq $$0,$0
+","=r,*m,*m,*m,*m,0,~{dirflag},~{fpsr},~{flags}","[""ADD64rm"", ""ADC64rm"", ""ADC64rm"", ""ADC64rm"", ""ADC64ri8""]",decoded,2,2,__udp_gso_segment; ipv6_gro_complete
+template-00007,"
+1:	.pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock cmpxchgl $3, $2
+2:
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (2b) - .
+.macro extable_type_reg type:req reg:req
+.set .Lfound, 0
+.set .Lregnr, 0
+.irp rs,rax,rcx,rdx,rbx,rsp,rbp,rsi,rdi,r8,r9,r10,r11,r12,r13,r14,r15
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.set .Lregnr, 0
+.irp rs,eax,ecx,edx,ebx,esp,ebp,esi,edi,r8d,r9d,r10d,r11d,r12d,r13d,r14d,r15d
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.if (.Lfound != 1)
+.error ""extable_type_reg: bad register argument""
+.endif
+.endm
+extable_type_reg reg=$0, type=(17 $| ((-14) << 16)) 
+.purgem extable_type_reg
+ .popsection
+","=r,={ax},=*m,r,1,0,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""CMPXCHG32rm""]",decoded,3,3,fixup_pi_owner; handle_futex_death; lock_pi_update_atomic
+template-00008,"
+1:	movb $0,$1
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (${2:l}) - .
+ .long 3 
+ .popsection
+","iq,*m,!i,~{dirflag},~{fpsr},~{flags}","[""MOV8mi""]",decoded,4,4,fault_in_writeable; filldir; filldir64
+template-00009,"
+1:	movb $0,$1
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (${2:l}) - .
+ .long 3 
+ .popsection
+","iq,*m,!i,~{dirflag},~{fpsr},~{flags}","[""MOV8mr""]",decoded,5,7,copy_to_kernel_nofault; filldir; filldir64
+template-00010,"
+1:	movb $1,$0
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (${2:l}) - .
+ .long 3 
+ .popsection
+","=q,*m,!i,~{dirflag},~{fpsr},~{flags}","[""MOV8rm""]",decoded,12,16,__bpf_strncasecmp; __bpf_strnstr; bpf_strchrnul
+template-00011,"
+1:	movl $0,$1
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (${2:l}) - .
+ .long 3 
+ .popsection
+","ir,*m,!i,~{dirflag},~{fpsr},~{flags}","[""MOV32mi""]",decoded,2,2,__x64_sys_waitid; get_futex_key
+template-00012,"
+1:	movl $0,$1
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (${2:l}) - .
+ .long 3 
+ .popsection
+","ir,*m,!i,~{dirflag},~{fpsr},~{flags}","[""MOV32mr""]",decoded,9,15,__x64_sys_waitid; copy_to_kernel_nofault; ep_try_send_events
+template-00013,"
+1:	movl $1,$0
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (${2:l}) - .
+ .long 3 
+ .popsection
+","=r,*m,!i,~{dirflag},~{fpsr},~{flags}","[""MOV32rm""]",decoded,10,13,copy_compat_iovec_from_user; copy_from_kernel_nofault; fixup_pi_owner
+template-00014,"
+1:	movq $0,$1
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (${2:l}) - .
+ .long 3 
+ .popsection
+","er,*m,!i,~{dirflag},~{fpsr},~{flags}","[""MOV64mr""]",decoded,7,42,copy_to_kernel_nofault; ep_try_send_events; filldir
+template-00015,"
+1:	movq $1,$0
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (${2:l}) - .
+ .long 3 
+ .popsection
+","=r,*m,!i,~{dirflag},~{fpsr},~{flags}","[""MOV64rm""]",decoded,6,10,__x64_sys_pselect6; check_zeroed_user; copy_from_kernel_nofault
+template-00016,"
+1:	movw $0,$1
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (${2:l}) - .
+ .long 3 
+ .popsection
+","ir,*m,!i,~{dirflag},~{fpsr},~{flags}","[""MOV16mi""]",decoded,1,2,x64_setup_rt_frame
+template-00017,"
+1:	movw $0,$1
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (${2:l}) - .
+ .long 3 
+ .popsection
+","ir,*m,!i,~{dirflag},~{fpsr},~{flags}","[""MOV16mr""]",decoded,7,11,copy_to_kernel_nofault; do_sys_poll; filldir
+template-00018,"
+1:	movw $1,$0
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (${2:l}) - .
+ .long 3 
+ .popsection
+","=r,*m,!i,~{dirflag},~{fpsr},~{flags}","[""MOV16rm""]",decoded,1,1,copy_from_kernel_nofault
+template-00019,"  addl $1, $0
+  adcl $2, $0
+  adcl $3, $0
+  adcl $$0, $0
+","=r,imr,imr,imr,0,~{dirflag},~{fpsr},~{flags}","[""ADD32rr"", ""ADC32rr"", ""ADC32ri"", ""ADC32ri8""]",decoded,2,2,inet_rtm_getroute; tcp_v4_send_reset
+template-00020,"  addl $1, $0
+  adcl $2, $0
+  adcl $3, $0
+  adcl $$0, $0
+","=r,imr,imr,imr,0,~{dirflag},~{fpsr},~{flags}","[""ADD32rr"", ""ADC32rr"", ""ADC32rr"", ""ADC32ri8""]",decoded,7,7,__tcp_transmit_skb; __udp_gso_segment; tcp_v4_rcv
+template-00021,"  addl $1,$0
+  adcl $$0xffff,$0","=r,r,0,~{dirflag},~{fpsr},~{flags}","[""ADD32rr"", ""ADC32ri""]",decoded,23,32,__tcp_transmit_skb; __udp_gso_segment; bpf_prog_test_run_skb
+template-00022,"  movl ($1), $0
+  subl $$4, $2
+  jbe 2f
+  addl 4($1), $0
+  adcl 8($1), $0
+  adcl 12($1), $0
+1: adcl 16($1), $0
+  lea 4($1), $1
+  decl $2
+  jne	1b
+  adcl $$0, $0
+  movl $0, $2
+  shrl $$16, $0
+  addw ${2:w}, ${0:w}
+  adcl $$0, $0
+  notl $0
+2:","=r,=r,=r,1,2,~{memory},~{dirflag},~{fpsr},~{flags}","[""MOV32rm"", ""SUB32ri8"", ""JCC_1"", ""ADD32rm"", ""ADC32rm"", ""ADC32rm"", ""ADC32rm"", ""LEA64r"", ""DEC32r"", ""JCC_1"", ""ADC32ri8"", ""MOV32rr"", ""SHR32ri"", ""ADD16rr"", ""ADC32ri8"", ""NOT32r""]",decoded,14,14,__ip_local_out; inet_gro_receive; inet_gso_segment
+template-00023," addq  $2, $0","=*m,={@ccs},er,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""ADD64mr""]",decoded,1,1,perf_swevent_event
+template-00024," addq $1,$0","=*m,ir,*m,~{dirflag},~{fpsr},~{flags}","[""ADD64mi32""]",decoded,2,4,ring_buffer_map_get_reader; ring_buffer_read_page
+template-00025," addq $1,$0","=*m,ir,*m,~{dirflag},~{fpsr},~{flags}","[""ADD64mi8""]",decoded,1,2,virtnet_poll_tx
+template-00026," addq $1,$0","=*m,ir,*m,~{dirflag},~{fpsr},~{flags}","[""ADD64mr""]",decoded,64,92,__bpf_prog_test_run_raw_tp; __dev_queue_xmit; __icl_update_topdown_event
+template-00027," btq  $2,$1","={@ccc},*m,Ir,~{memory},~{dirflag},~{fpsr},~{flags}","[""BT64mi8""]",decoded,3,8,allocate_trace_buffer; load_module; ovl_encode_fh
+template-00028," btq  $2,$1","={@ccc},*m,Ir,~{memory},~{dirflag},~{fpsr},~{flags}","[""BT64mr""]",decoded,805,926,__amd_pmu_enable_all; __do_trace_alarmtimer_cancel; __do_trace_alarmtimer_fired
+template-00029," btrq  $1,$0","*m,Ir,~{memory},~{dirflag},~{fpsr},~{flags}","[""BTR64mi8""]",decoded,34,61,___d_drop; __cpu_map_entry_free; __d_lookup_unhash
+template-00030," btrq  $1,$0","*m,Ir,~{memory},~{dirflag},~{fpsr},~{flags}","[""BTR64mr""]",decoded,33,63,__gro_flush; __put_unused_fd; alloc_fd
+template-00031," btrq  $2,$1","={@ccc},*m,Ir,~{memory},~{dirflag},~{fpsr},~{flags}","[""BTR64mi8""]",decoded,4,5,__switch_to_xtra; mm_drop_all_locks; speculation_ctrl_update
+template-00032," btrq  $2,$1","={@ccc},*m,Ir,~{memory},~{dirflag},~{fpsr},~{flags}","[""BTR64mr""]",decoded,7,10,ext4_free_inode; intel_pmu_handle_irq; mb_free_blocks
+template-00033," btsq  $1,$0","*m,Ir,~{memory},~{dirflag},~{fpsr},~{flags}","[""BTS64mi8""]",decoded,57,101,__filemap_get_folio_mpol; __flush_work; __mmap_complete
+template-00034," btsq  $1,$0","*m,Ir,~{memory},~{dirflag},~{fpsr},~{flags}","[""BTS64mr""]",decoded,80,110,__ext4_new_inode; __lru_add_drain_all; __mmap_complete
+template-00035," btsq  $2,$1","={@ccc},*m,Ir,~{memory},~{dirflag},~{fpsr},~{flags}","[""BTS64mi8""]",decoded,7,9,__switch_to_xtra; ext4_mark_group_bitmap_corrupted; kick_defer_list_purge
+template-00036," btsq  $2,$1","={@ccc},*m,Ir,~{memory},~{dirflag},~{fpsr},~{flags}","[""BTS64mr""]",decoded,3,3,__ext4_new_inode; do_clear_cpu_cap; xas_set_mark
+template-00037, decq $0,"=*m,*m,~{dirflag},~{fpsr},~{flags}","[""DEC64m""]",decoded,18,24,__blk_mq_end_request_acct; __perf_remove_from_context; __sock_gen_cookie
+template-00038, incq $0,"=*m,*m,~{dirflag},~{fpsr},~{flags}","[""INC64m""]",decoded,70,110,__bpf_prog_enter_recur; __bpf_prog_enter_recur_rcu; __bpf_prog_enter_sleepable_recur
+template-00039," subq $1,$0","=*m,ir,*m,~{dirflag},~{fpsr},~{flags}","[""SUB64mr""]",decoded,7,13,intel_perf_event_update_pmc; perf_ibs_event_update; perf_output_sample
+template-00040," xaddq $0, $1","=r,=*m,0,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""XADD64rm""]",decoded,11,14,__rb_reserve_next; __sock_gen_cookie; add_obj_to_free_list
+template-00041,"# ALT: oldinstr
+771:
+	
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte ( 7*32+26)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	call write_ibpb
+775:
+.popsection
+","={rsp},{rsp},~{rax},~{rcx},~{rdx},~{memory},~{dirflag},~{fpsr},~{flags}","[""CALL64pcrel32""]",decoded,3,4,arch_prctl_spec_ctrl_set; ret_from_fork; switch_mm_irqs_off
+template-00042,"# ALT: oldinstr
+771:
+	
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte ( 9*32+20)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	clac
+775:
+.popsection
+","~{memory},~{dirflag},~{fpsr},~{flags}","[""CLAC""]",decoded,240,421,__htab_map_lookup_and_delete_batch; __x64_sys_adjtimex; __x64_sys_capget
+template-00043,"# ALT: oldinstr
+771:
+	
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte ( 9*32+20)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	stac
+775:
+.popsection
+","~{memory},~{dirflag},~{fpsr},~{flags}","[""STAC""]",decoded,240,397,__htab_map_lookup_and_delete_batch; __x64_sys_adjtimex; __x64_sys_capget
+template-00044,"# ALT: oldinstr
+771:
+	
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte ( 9*32+20)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	stac
+775:
+.popsection
+
+1: fxrstorq $3
+2: # ALT: oldinstr
+771:
+	
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte ( 9*32+20)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	clac
+775:
+.popsection
+
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (2b) - .
+ .long 15 
+ .popsection
+","={ax},=*m,0,*m,~{dirflag},~{fpsr},~{flags}","[""STAC"", ""FXRSTOR64"", ""CLAC""]",decoded,1,2,fpu__restore_sig
+template-00045,"# ALT: oldinstr
+771:
+	
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte ( 9*32+20)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	stac
+775:
+.popsection
+
+1: fxsaveq $1
+2: # ALT: oldinstr
+771:
+	
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte ( 9*32+20)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	clac
+775:
+.popsection
+
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (2b) - .
+ .long 15 
+ .popsection
+","={ax},=*m,0,*m,~{dirflag},~{fpsr},~{flags}","[""STAC"", ""FXSAVE64"", ""CLAC""]",decoded,1,1,copy_fpstate_to_sigframe
+template-00046,"# ALT: oldinstr
+771:
+	
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte (20*32+ 2)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	lfence
+775:
+.popsection
+","~{memory},~{dirflag},~{fpsr},~{flags}","[""LFENCE""]",decoded,9,9,__x64_sys_waitid; check_zeroed_user; copy_compat_iovec_from_user
+template-00047,"# ALT: oldinstr
+771:
+	
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte (22*32 + (1*32+ 1))
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	div $2
+	
+775:
+.popsection
+","{ax},{dx},r,~{dirflag},~{fpsr},~{flags}","[""DIV32r""]",decoded,5,5,do_syscall_64; exc_debug_user; exc_int3
+template-00048,"# ALT: oldinstr
+771:
+	
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte (22*32 + (7))
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	clflush ($1)
+775:
+.popsection
+","i,{ax},~{dirflag},~{fpsr},~{flags}","[""CLFLUSH""]",decoded,1,1,mwait_idle
+template-00049,"# ALT: oldinstr
+771:
+	# ALT: oldinstr
+771:
+	call __clear_pages_unrolled
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte ( 3*32+16)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	shrq $$3, %rcx; rep stosq
+775:
+.popsection
+
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte ( 9*32+ 9)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	rep stosb
+775:
+.popsection
+","={cx},={di},={rsp},{ax},0,1,{rsp},~{cc},~{memory},~{dirflag},~{fpsr},~{flags}","[""CALL64pcrel32"", ""SHR64ri"", ""STOSQ"", ""STOSB""]",decoded,2,2,handle_mm_fault; shmem_get_folio_gfp
+template-00050,"# ALT: oldinstr
+771:
+	# ALT: oldinstr
+771:
+	ds clflush $0
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte ( 9*32+23)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	clflushopt $0
+775:
+.popsection
+
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte ( 9*32+24)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	clwb $0
+775:
+.popsection
+","=*m,*m,~{dirflag},~{fpsr},~{flags}","[""DS_PREFIX"", ""CLFLUSH"", ""CLFLUSHOPT"", ""CLWB""]",decoded,3,6,__memcpy_flushcache; arch_wb_cache_pmem; copy_user_flushcache
+template-00051,"# ALT: oldinstr
+771:
+	# ALT: oldinstr
+771:
+	jmp 6f
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte ( 3*32+21)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	jmp ${4:l}
+775:
+.popsection
+
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte ${0:c}
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	
+775:
+.popsection
+.pushsection .altinstr_aux,""ax""
+6:
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+ testb $1, ${2:a}
+ jnz ${3:l}
+ jmp ${4:l}
+.popsection
+","i,i,i,!i,!i,~{dirflag},~{fpsr},~{flags}","[""JMP_1"", ""JMP_1"", ""TEST8mi"", ""JCC_1"", ""JMP_1""]",decoded,155,329,__apply_to_page_range; __bpf_map_area_alloc; __cpa_process_fault
+template-00052,"# ALT: oldinstr
+771:
+	# ALT: oldinstr
+771:
+	rdtsc
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte (20*32+ 2)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	lfence; rdtsc
+775:
+.popsection
+
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte ( 1*32+27)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	rdtscp
+775:
+.popsection
+","={ax},={dx},~{ecx},~{dirflag},~{fpsr},~{flags}","[""RDTSC"", ""LFENCE"", ""RDTSC"", ""RDTSCP""]",decoded,26,31,__timekeeping_advance; check_tsc_warp; delay_halt
+template-00053,"# ALT: oldinstr
+771:
+	call __sw_hweight32
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte ( 4*32+23)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	popcntl $2, $0
+775:
+.popsection
+","={ax},={rsp},{di},{rsp},~{dirflag},~{fpsr},~{flags}","[""CALL64pcrel32"", ""POPCNT32rr""]",decoded,14,22,__do_jit; __x64_sys_listns; __x64_sys_pidfd_send_signal
+template-00054,"# ALT: oldinstr
+771:
+	call __sw_hweight64
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte ( 4*32+23)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	popcntq $2, $0
+775:
+.popsection
+","={ax},={rsp},{di},{rsp},~{dirflag},~{fpsr},~{flags}","[""CALL64pcrel32"", ""POPCNT64rr""]",decoded,36,67,__group_cpus_evenly; __purge_vmap_area_lazy; build_sched_domains
+template-00055,"# ALT: oldinstr
+771:
+	ds clflush $0
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte ( 9*32+23)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	clflushopt $0
+775:
+.popsection
+","=*m,i,*m,~{dirflag},~{fpsr},~{flags}","[""DS_PREFIX"", ""CLFLUSH"", ""CLFLUSHOPT""]",decoded,3,3,arch_invalidate_pmem; change_page_attr_set_clr; clflush_cache_range
+template-00056,"# ALT: oldinstr
+771:
+	movq $2,$0
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte (16*32+16)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	movq $3,$0
+775:
+.popsection
+","=r,i,i,i,~{dirflag},~{fpsr},~{flags}","[""MOV64ri"", ""MOV64ri""]",decoded,39,63,__bad_area_nosemaphore; __do_jit; __get_unmapped_area
+template-00057,"# ALT: oldinstr
+771:
+	prefetcht0 $1
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte ( 6*32+ 8)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	prefetchw $1
+775:
+.popsection
+","i,*m,~{dirflag},~{fpsr},~{flags}","[""PREFETCHT0"", ""PREFETCHW""]",decoded,7,7,cpu_map_kthread_run; ext4_mpage_readpages; isolate_lru_folios
+template-00058,"# ALT: oldinstr
+771:
+	wbinvd
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte (13*32+ 9)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	 .byte 0xf3,0x0f,0x09 ; 
+775:
+.popsection
+","~{memory},~{dirflag},~{fpsr},~{flags}","[""WBINVD""]",decoded,2,2,__wbnoinvd; wbnoinvd
+template-00059,"# __raw_save_flags
+	pushf ; pop $0","=r,~{memory},~{dirflag},~{fpsr},~{flags}","[""PUSHF64"", ""POP64r""]",decoded,352,397,___ratelimit; ___slab_alloc; __alloc_skb
+template-00060,".byte 0x0f, 0x01, 0xfe","{ax},{cx},{dx},~{dirflag},~{fpsr},~{flags}",[],MC parse failed,3,6,arch_tlbbatch_flush; flush_tlb_kernel_range; flush_tlb_mm_range
+template-00061,".byte 0x0f, 0x01, 0xff","~{memory},~{dirflag},~{fpsr},~{flags}",[],MC parse failed,3,5,arch_tlbbatch_flush; flush_tlb_kernel_range; flush_tlb_mm_range
+template-00062,".byte 0x66, 0x0f, 0xae, 0xf1","{cx},{dx},{ax},~{dirflag},~{fpsr},~{flags}",[],MC parse failed,1,1,delay_halt_tpause
+template-00063,".byte 0xf, 0x1, 0xe8","~{memory},~{dirflag},~{fpsr},~{flags}",[],MC parse failed,5,5,__static_call_update_early; do_sync_core; serialize
+template-00064,".byte 0xf3,0x0f,0xa6,0xd0","={ax},={cx},={si},{di},0,1,2,~{memory},~{dirflag},~{fpsr},~{flags}",[],MC parse failed,1,1,sha256_blocks_phe
+template-00065,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock  btrq  $1,$0","*m,Ir,~{memory},~{dirflag},~{fpsr},~{flags}","[""BTR64mi8""]",decoded,8,11,blk_mq_unquiesce_queue; blk_unregister_queue; elevator_switch
+template-00066,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock  btrq  $1,$0","*m,Ir,~{memory},~{dirflag},~{fpsr},~{flags}","[""BTR64mr""]",decoded,50,62,__drain_all_pages; _cpu_down; _cpu_up
+template-00067,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock  btrq  $2, $0","=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""BTR64mi8""]",decoded,40,48,__blk_mq_tag_idle; __block_write_full_folio; __folio_cancel_dirty
+template-00068,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock  btrq  $2, $0","=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""BTR64mr""]",decoded,8,8,assign_cpus_to_groups; bpf_cpumask_test_and_clear_cpu; cpu_disable_common
+template-00069,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock  btsq  $1,$0","*m,Ir,~{memory},~{dirflag},~{fpsr},~{flags}","[""BTS64mi8""]",decoded,17,23,__blk_mark_disk_dead; __schedule_bug; blk_mq_destroy_queue
+template-00070,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock  btsq  $1,$0","*m,Ir,~{memory},~{dirflag},~{fpsr},~{flags}","[""BTS64mr""]",decoded,66,124,__drain_all_pages; __purge_vmap_area_lazy; __resched_curr
+template-00071,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock  btsq  $2, $0","=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""BTS64mi8""]",decoded,164,265,___d_drop; __bh_read_batch; __bio_release_pages
+template-00072,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock  btsq  $2, $0","=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""BTS64mr""]",decoded,10,12,__wait_on_bit_lock; boot_cpu_init; bpf_cpumask_test_and_set_cpu
+template-00073,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock addl $1, $0","=*m,ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""ADD32mi""]",decoded,6,6,__kernfs_remove; __page_frag_alloc_align; folio_add_pin
+template-00074,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock addl $1, $0","=*m,ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""ADD32mi8""]",decoded,21,38,__blk_mq_alloc_driver_tag; __blk_mq_alloc_requests; __first_packet_length
+template-00075,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock addl $1, $0","=*m,ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""ADD32mr""]",decoded,42,66,__blk_mq_alloc_requests; __sock_queue_rcv_skb; __udp_enqueue_schedule_skb
+template-00076,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock addl $2, $0","=*m,={@ccs},er,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""ADD32mi8""]",decoded,32,34,__copy_skb_header; __dev_queue_xmit; __neigh_event_send
+template-00077,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock addq $1, $0","=*m,er,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""ADD64mi32""]",decoded,3,3,__pmd_alloc; __pud_alloc; pmd_install
+template-00078,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock addq $1, $0","=*m,er,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""ADD64mi8""]",decoded,22,25,__bpf_tramp_enter; __percpu_ref_switch_mode; __ptrace_link
+template-00079,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock addq $1, $0","=*m,er,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""ADD64mr""]",decoded,45,68,__blk_mq_alloc_requests; __dec_node_state; __dec_zone_state
+template-00080,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock addq $2, $0","=*m,={@ccs},er,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""ADD64mi8""]",decoded,6,6,__fget_files; __fget_files_rcu; __get_file_rcu
+template-00081,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock andb ${1:b},$0","=*m,iq,*m,~{dirflag},~{fpsr},~{flags}","[""AND8mi""]",decoded,312,506,___slab_alloc; __bforget; __bh_read_batch
+template-00082,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock andl $1, $0","=*m,ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""AND32mi""]",decoded,2,2,bd_yield_claim; blkdev_ioctl
+template-00083,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock andq $1, $0","=*m,er,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""AND64mi8""]",decoded,5,7,__schedule; dup_task_struct; rwsem_down_read_slowpath
+template-00084,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock andq $1, $0","=*m,er,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""AND64mr""]",decoded,5,6,__sbitmap_queue_get_batch; sbitmap_find_bit; sbitmap_queue_clear_batch
+template-00085,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock btsl $2, $0","=*m,={@ccc},I,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""BTS32mi8""]",decoded,2,2,queued_spin_lock_slowpath; resilient_queued_spin_lock_slowpath
+template-00086,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock cmpxchg16b $1","={@ccz},=*m,={ax},={dx},{bx},{cx},*m,2,3,~{memory},~{dirflag},~{fpsr},~{flags}","[""CMPXCHG16B""]",decoded,1,1,refill_sheaf
+template-00087,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock cmpxchgl $2, $1","={ax},=*m,r,0,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""CMPXCHG32rm""]",decoded,35,41,__ext4_journal_get_write_access; __iomap_dio_rw; __ip_select_ident
+template-00088,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock cmpxchgl $3, $1","={@ccz},=*m,={ax},r,*m,2,~{memory},~{dirflag},~{fpsr},~{flags}","[""CMPXCHG32rm""]",decoded,298,373,__bpf_get_task_stack; __bpf_local_storage_insert_cache; __bpf_ringbuf_reserve
+template-00089,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock cmpxchgq $2, $1","={ax},=*m,r,0,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""CMPXCHG64rm""]",decoded,33,40,__bpf_list_add; __dst_destroy_metrics_generic; __napi_busy_loop
+template-00090,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock cmpxchgq $3, $1","={@ccz},=*m,={ax},r,*m,2,~{memory},~{dirflag},~{fpsr},~{flags}","[""CMPXCHG64rm""]",decoded,1265,2748,__acpi_probe_device_table; __alloc_pages_slowpath; __amd_smn_rw
+template-00091,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock decl $0","=*m,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""DEC32m""]",decoded,143,198,___neigh_create; __bpf_offload_dev_netdev_unregister; __brelse
+template-00092,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock decl $0","=*m,={@cce},*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""DEC32m""]",decoded,238,336,__access_remote_vm; __anon_vma_prepare; __build_id_parse
+template-00093,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock decq $0","=*m,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""DEC64m""]",decoded,33,33,__destroy_inode; __ext4_iget; __list_lru_walk_one
+template-00094,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock decq $0","=*m,={@cce},*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""DEC64m""]",decoded,19,21,__perf_remove_from_context; __x64_sys_perf_event_open; bpf_iter_create
+template-00095,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock incl $0","=*m,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""INC32m""]",decoded,310,412,____ip_mc_inc_group; ___neigh_create; ___ratelimit
+template-00096,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock incl $0","=*m,={@cce},*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""INC32m""]",decoded,2,4,folio_add_anon_rmap_ptes; folio_add_file_rmap_ptes
+template-00097,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock incq $0","=*m,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""INC64m""]",decoded,93,121,__bpf_prog_get; __ext4_iget; __ext4_new_inode
+template-00098,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock orb ${1:b},$0","=*m,iq,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""OR8mi""]",decoded,386,865,___slab_alloc; __blk_alloc_disk; __blk_mq_alloc_disk
+template-00099,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock orl $1, $0","=*m,ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""OR32mi""]",decoded,5,5,__add_disk; bdev_open; blkdev_ioctl
+template-00100,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock orl $1, $0","=*m,ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""OR32mr""]",decoded,1,1,bpf_selem_unlink_nofail
+template-00101,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock orq $1, $0","=*m,er,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""OR64mi8""]",decoded,4,6,__mutex_lock; __ww_mutex_lock; rwsem_down_write_slowpath
+template-00102,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock subl $1, $0","=*m,ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""SUB32mi""]",decoded,4,4,_raw_read_trylock; kernfs_activate_one; queued_read_lock_slowpath
+template-00103,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock subl $1, $0","=*m,ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""SUB32mi8""]",decoded,7,12,__blk_mq_free_request; __blk_mq_requeue_request; blk_mq_dispatch_rq_list
+template-00104,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock subl $1, $0","=*m,ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""SUB32mr""]",decoded,38,51,____sys_sendmsg; __jbd2_journal_unreserve_handle; __sk_destruct
+template-00105,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock subl $2, $0","=*m,={@cce},er,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""SUB32mi8""]",decoded,2,2,rcu_barrier; rcu_barrier_tasks
+template-00106,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock subl $2, $0","=*m,={@cce},er,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""SUB32mr""]",decoded,9,10,__page_frag_alloc_align; __page_frag_cache_drain; folio_unmap_invalidate
+template-00107,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock subq $1, $0","=*m,er,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""SUB64mi32""]",decoded,3,5,__zap_vma_range; bpf_struct_ops_test_run; free_pgd_range
+template-00108,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock subq $1, $0","=*m,er,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""SUB64mr""]",decoded,18,23,bpf_int_jit_compile; bpf_jit_binary_alloc; bpf_jit_binary_pack_alloc
+template-00109,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock subq $2, $0","=*m,={@cce},er,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""SUB64mi8""]",decoded,61,73,__bpf_tramp_exit; __cgroup1_procs_write; __fput
+template-00110,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock subq $2, $0","=*m,={@cce},er,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""SUB64mr""]",decoded,1,2,blk_mq_end_request_batch
+template-00111,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock xaddl $0, $1","=r,=*m,0,*m,~{memory},~{cc},~{dirflag},~{fpsr},~{flags}","[""XADD32rm""]",decoded,831,1110,____ip_mc_inc_group; ___neigh_create; ___ratelimit
+template-00112,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock xaddq ${0:q}, $1","=r,=*m,0,*m,~{memory},~{cc},~{dirflag},~{fpsr},~{flags}","[""XADD64rm""]",decoded,121,149,__dev_queue_xmit; __fput_sync; __ldsem_wake_readers
+template-00113,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock xorb $2,$1","={@ccs},=*m,iq,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""XOR8mi""]",decoded,81,132,__bio_release_pages; __block_write_full_folio; __filemap_get_folio_mpol
+template-00114,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock xorb $2,$1","={@ccs},=*m,iq,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""XOR8mr""]",decoded,7,7,__read_end_io; block_read_full_folio; end_buffer_async_read_io
+template-00115,"1:	 ud2 
+.pushsection __bug_table,""aw""
+	912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+	2:
+		.long 1b - .	# bug_entry::bug_addr
+	.long ${0:c} - .	# bug_entry::format
+	.word ${3:c}	# bug_entry::flags
+	.org 2b + ${4:c}
+.popsection
+","i,i,i,i,i,~{dirflag},~{fpsr},~{flags}","[""TRAP""]",decoded,813,1267,BUG_func; ____sys_sendmsg; __apply_relocation
+template-00116,"1:	 ud2 
+.pushsection __bug_table,""aw""
+	912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+	2:
+		.long 1b - .	# bug_entry::bug_addr
+	.long ${0:c} - .	# bug_entry::format
+	.word ${3:c}	# bug_entry::flags
+	.org 2b + ${4:c}
+.popsection
+.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 1b - ., 8; .popsection","i,i,i,i,i,~{dirflag},~{fpsr},~{flags}","[""TRAP""]",decoded,2469,3895,__UNIQUE_ID_ati_force_enable_hpet_389; ___bpf_copy_key; ___perf_sw_event
+template-00117,"1:	.pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock xaddl $0, $2
+2:
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (2b) - .
+.macro extable_type_reg type:req reg:req
+.set .Lfound, 0
+.set .Lregnr, 0
+.irp rs,rax,rcx,rdx,rbx,rsp,rbp,rsi,rdi,r8,r9,r10,r11,r12,r13,r14,r15
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.set .Lregnr, 0
+.irp rs,eax,ecx,edx,ebx,esp,ebp,esi,edi,r8d,r9d,r10d,r11d,r12d,r13d,r14d,r15d
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.if (.Lfound != 1)
+.error ""extable_type_reg: bad register argument""
+.endif
+.endm
+extable_type_reg reg=$1, type=(17 $| ((-14) << 16)) 
+.purgem extable_type_reg
+ .popsection
+","=r,=r,=*m,0,1,*m,~{dirflag},~{fpsr},~{flags}","[""XADD32rm""]",decoded,1,1,futex_wake_op
+template-00118,"1:	mov $1, $0
+2:
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (2b) - .
+ .long 20 
+ .popsection
+","=r,*m,~{dirflag},~{fpsr},~{flags}","[""MOV64rm""]",decoded,9,11,__d_lookup_rcu; __hsiphash_unaligned; __siphash_unaligned
+template-00119,"1:	movl	$2, $0
+2:	movl	$0, $3
+	andl $4, $3
+3:	.pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock cmpxchgl $3, $2
+	jnz	2b
+4:
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (4b) - .
+.macro extable_type_reg type:req reg:req
+.set .Lfound, 0
+.set .Lregnr, 0
+.irp rs,rax,rcx,rdx,rbx,rsp,rbp,rsi,rdi,r8,r9,r10,r11,r12,r13,r14,r15
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.set .Lregnr, 0
+.irp rs,eax,ecx,edx,ebx,esp,ebp,esi,edi,r8d,r9d,r10d,r11d,r12d,r13d,r14d,r15d
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.if (.Lfound != 1)
+.error ""extable_type_reg: bad register argument""
+.endif
+.endm
+extable_type_reg reg=$1, type=(17 $| ((-14) << 16)) 
+.purgem extable_type_reg
+ .popsection
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (3b) - .
+ .long (4b) - .
+.macro extable_type_reg type:req reg:req
+.set .Lfound, 0
+.set .Lregnr, 0
+.irp rs,rax,rcx,rdx,rbx,rsp,rbp,rsi,rdi,r8,r9,r10,r11,r12,r13,r14,r15
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.set .Lregnr, 0
+.irp rs,eax,ecx,edx,ebx,esp,ebp,esi,edi,r8d,r9d,r10d,r11d,r12d,r13d,r14d,r15d
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.if (.Lfound != 1)
+.error ""extable_type_reg: bad register argument""
+.endif
+.endm
+extable_type_reg reg=$1, type=(17 $| ((-14) << 16)) 
+.purgem extable_type_reg
+ .popsection
+","=&{ax},=&r,=*m,=&r,r,1,*m,~{dirflag},~{fpsr},~{flags}","[""MOV32rm"", ""MOV32rr"", ""AND32rr"", ""CMPXCHG32rm"", ""JCC_1""]",decoded,1,1,futex_wake_op
+template-00120,"1:	movl	$2, $0
+2:	movl	$0, $3
+	orl $4, $3
+3:	.pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock cmpxchgl $3, $2
+	jnz	2b
+4:
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (4b) - .
+.macro extable_type_reg type:req reg:req
+.set .Lfound, 0
+.set .Lregnr, 0
+.irp rs,rax,rcx,rdx,rbx,rsp,rbp,rsi,rdi,r8,r9,r10,r11,r12,r13,r14,r15
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.set .Lregnr, 0
+.irp rs,eax,ecx,edx,ebx,esp,ebp,esi,edi,r8d,r9d,r10d,r11d,r12d,r13d,r14d,r15d
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.if (.Lfound != 1)
+.error ""extable_type_reg: bad register argument""
+.endif
+.endm
+extable_type_reg reg=$1, type=(17 $| ((-14) << 16)) 
+.purgem extable_type_reg
+ .popsection
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (3b) - .
+ .long (4b) - .
+.macro extable_type_reg type:req reg:req
+.set .Lfound, 0
+.set .Lregnr, 0
+.irp rs,rax,rcx,rdx,rbx,rsp,rbp,rsi,rdi,r8,r9,r10,r11,r12,r13,r14,r15
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.set .Lregnr, 0
+.irp rs,eax,ecx,edx,ebx,esp,ebp,esi,edi,r8d,r9d,r10d,r11d,r12d,r13d,r14d,r15d
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.if (.Lfound != 1)
+.error ""extable_type_reg: bad register argument""
+.endif
+.endm
+extable_type_reg reg=$1, type=(17 $| ((-14) << 16)) 
+.purgem extable_type_reg
+ .popsection
+","=&{ax},=&r,=*m,=&r,r,1,*m,~{dirflag},~{fpsr},~{flags}","[""MOV32rm"", ""MOV32rr"", ""OR32rr"", ""CMPXCHG32rm"", ""JCC_1""]",decoded,1,1,futex_wake_op
+template-00121,"1:	movl	$2, $0
+2:	movl	$0, $3
+	xorl $4, $3
+3:	.pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock cmpxchgl $3, $2
+	jnz	2b
+4:
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (4b) - .
+.macro extable_type_reg type:req reg:req
+.set .Lfound, 0
+.set .Lregnr, 0
+.irp rs,rax,rcx,rdx,rbx,rsp,rbp,rsi,rdi,r8,r9,r10,r11,r12,r13,r14,r15
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.set .Lregnr, 0
+.irp rs,eax,ecx,edx,ebx,esp,ebp,esi,edi,r8d,r9d,r10d,r11d,r12d,r13d,r14d,r15d
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.if (.Lfound != 1)
+.error ""extable_type_reg: bad register argument""
+.endif
+.endm
+extable_type_reg reg=$1, type=(17 $| ((-14) << 16)) 
+.purgem extable_type_reg
+ .popsection
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (3b) - .
+ .long (4b) - .
+.macro extable_type_reg type:req reg:req
+.set .Lfound, 0
+.set .Lregnr, 0
+.irp rs,rax,rcx,rdx,rbx,rsp,rbp,rsi,rdi,r8,r9,r10,r11,r12,r13,r14,r15
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.set .Lregnr, 0
+.irp rs,eax,ecx,edx,ebx,esp,ebp,esi,edi,r8d,r9d,r10d,r11d,r12d,r13d,r14d,r15d
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.if (.Lfound != 1)
+.error ""extable_type_reg: bad register argument""
+.endif
+.endm
+extable_type_reg reg=$1, type=(17 $| ((-14) << 16)) 
+.purgem extable_type_reg
+ .popsection
+","=&{ax},=&r,=*m,=&r,r,1,*m,~{dirflag},~{fpsr},~{flags}","[""MOV32rm"", ""MOV32rr"", ""XOR32rr"", ""CMPXCHG32rm"", ""JCC_1""]",decoded,1,1,futex_wake_op
+template-00122,"1:	movl ${0:k},%ds
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (1b) - .
+.macro extable_type_reg type:req reg:req
+.set .Lfound, 0
+.set .Lregnr, 0
+.irp rs,rax,rcx,rdx,rbx,rsp,rbp,rsi,rdi,r8,r9,r10,r11,r12,r13,r14,r15
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.set .Lregnr, 0
+.irp rs,eax,ecx,edx,ebx,esp,ebp,esi,edi,r8d,r9d,r10d,r11d,r12d,r13d,r14d,r15d
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.if (.Lfound != 1)
+.error ""extable_type_reg: bad register argument""
+.endif
+.endm
+extable_type_reg reg=${0:k}, type=(17 $| ((0) << 16)) 
+.purgem extable_type_reg
+ .popsection
+","=r,0,~{memory},~{dirflag},~{fpsr},~{flags}","[""MOV32sr""]",decoded,2,2,__switch_to; start_thread
+template-00123,"1:	movl ${0:k},%es
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (1b) - .
+.macro extable_type_reg type:req reg:req
+.set .Lfound, 0
+.set .Lregnr, 0
+.irp rs,rax,rcx,rdx,rbx,rsp,rbp,rsi,rdi,r8,r9,r10,r11,r12,r13,r14,r15
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.set .Lregnr, 0
+.irp rs,eax,ecx,edx,ebx,esp,ebp,esi,edi,r8d,r9d,r10d,r11d,r12d,r13d,r14d,r15d
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.if (.Lfound != 1)
+.error ""extable_type_reg: bad register argument""
+.endif
+.endm
+extable_type_reg reg=${0:k}, type=(17 $| ((0) << 16)) 
+.purgem extable_type_reg
+ .popsection
+","=r,0,~{memory},~{dirflag},~{fpsr},~{flags}","[""MOV32sr""]",decoded,2,2,__switch_to; start_thread
+template-00124,"1:	movl ${0:k},%ss
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (1b) - .
+.macro extable_type_reg type:req reg:req
+.set .Lfound, 0
+.set .Lregnr, 0
+.irp rs,rax,rcx,rdx,rbx,rsp,rbp,rsi,rdi,r8,r9,r10,r11,r12,r13,r14,r15
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.set .Lregnr, 0
+.irp rs,eax,ecx,edx,ebx,esp,ebp,esi,edi,r8d,r9d,r10d,r11d,r12d,r13d,r14d,r15d
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.if (.Lfound != 1)
+.error ""extable_type_reg: bad register argument""
+.endif
+.endm
+extable_type_reg reg=${0:k}, type=(17 $| ((0) << 16)) 
+.purgem extable_type_reg
+ .popsection
+","=r,0,~{memory},~{dirflag},~{fpsr},~{flags}","[""MOV32sr""]",decoded,1,1,__switch_to
+template-00125,"1:	movw $0, %fs
+2:
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (2b) - .
+ .long 5 
+ .popsection
+","r,~{memory},~{dirflag},~{fpsr},~{flags}","[""MOV32sr""]",decoded,7,13,__loadsegment_fs; __switch_to; check_null_seg_clears_base
+template-00126,"1:	xchgl $0, $2
+2:
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (2b) - .
+.macro extable_type_reg type:req reg:req
+.set .Lfound, 0
+.set .Lregnr, 0
+.irp rs,rax,rcx,rdx,rbx,rsp,rbp,rsi,rdi,r8,r9,r10,r11,r12,r13,r14,r15
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.set .Lregnr, 0
+.irp rs,eax,ecx,edx,ebx,esp,ebp,esi,edi,r8d,r9d,r10d,r11d,r12d,r13d,r14d,r15d
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.if (.Lfound != 1)
+.error ""extable_type_reg: bad register argument""
+.endif
+.endm
+extable_type_reg reg=$1, type=(17 $| ((-14) << 16)) 
+.purgem extable_type_reg
+ .popsection
+","=r,=r,=*m,0,1,*m,~{dirflag},~{fpsr},~{flags}","[""XCHG32rm""]",decoded,1,1,futex_wake_op
+template-00127,"1:
+	# ALT: oldinstr
+771:
+	rep movsb
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte (((1 << 0) << 16) $| ((18*32+ 4)))
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	call rep_movs_alternative
+775:
+.popsection
+2:
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (2b) - .
+ .long 3 
+ .popsection
+","={cx},={di},={si},={rsp},0,1,2,{rsp},~{memory},~{rax},~{dirflag},~{fpsr},~{flags}","[""MOVSB"", ""CALL64pcrel32""]",decoded,208,348,__htab_map_lookup_and_delete_batch; __x64_sys_adjtimex; __x64_sys_capget
+template-00128,"1:
+	# ALT: oldinstr
+771:
+	rep stosb
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte (((1 << 0) << 16) $| ((12*32+11)))
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	call rep_stos_alternative
+775:
+.popsection
+2:
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (2b) - .
+ .long 3 
+ .popsection
+","={cx},={di},={rsp},{ax},0,1,{rsp},~{dirflag},~{fpsr},~{flags}","[""STOSB"", ""CALL64pcrel32""]",decoded,8,10,__x64_sys_file_getattr; __x64_sys_sched_getattr; copy_fpstate_to_sigframe
+template-00129,"1:  .byte 0xf2,0x0f,0x00,0xf7 ;  .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (1b) - .
+.macro extable_type_reg type:req reg:req
+.set .Lfound, 0
+.set .Lregnr, 0
+.irp rs,rax,rcx,rdx,rbx,rsp,rbp,rsi,rdi,r8,r9,r10,r11,r12,r13,r14,r15
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.set .Lregnr, 0
+.irp rs,eax,ecx,edx,ebx,esp,ebp,esi,edi,r8d,r9d,r10d,r11d,r12d,r13d,r14d,r15d
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.if (.Lfound != 1)
+.error ""extable_type_reg: bad register argument""
+.endif
+.endm
+extable_type_reg reg=${0:k}, type=(17 $| ((0) << 16)) 
+.purgem extable_type_reg
+ .popsection
+","={di},0,~{dirflag},~{fpsr},~{flags}",[],MC parse failed,6,10,__switch_to; do_arch_prctl_64; load_gs_index
+template-00130,"1: # ALT: oldinstr
+771:
+	# ALT: oldinstr
+771:
+	# ALT: oldinstr
+771:
+	xsave64 $1
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte (10*32+ 0)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	xsaveopt64 $1
+775:
+.popsection
+
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte (10*32+ 1)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	xsavec64 $1
+775:
+.popsection
+
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte (10*32+ 3)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	xsaves64 $1
+775:
+.popsection
+
+	xor $0, $0
+3:
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (3b) - .
+.macro extable_type_reg type:req reg:req
+.set .Lfound, 0
+.set .Lregnr, 0
+.irp rs,rax,rcx,rdx,rbx,rsp,rbp,rsi,rdi,r8,r9,r10,r11,r12,r13,r14,r15
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.set .Lregnr, 0
+.irp rs,eax,ecx,edx,ebx,esp,ebp,esi,edi,r8d,r9d,r10d,r11d,r12d,r13d,r14d,r15d
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.if (.Lfound != 1)
+.error ""extable_type_reg: bad register argument""
+.endif
+.endm
+extable_type_reg reg=$0, type=(17 $| ((-14) << 16)) 
+.purgem extable_type_reg
+ .popsection
+","=r,*m,{ax},{dx},~{memory},~{dirflag},~{fpsr},~{flags}","[""XSAVE64"", ""XSAVEOPT64"", ""XSAVEC64"", ""XSAVES64"", ""XOR32rr""]",decoded,1,1,save_fpregs_to_fpstate
+template-00131,"1: # ALT: oldinstr
+771:
+	xrstor64 $0
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte (10*32+ 3)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	xrstors64 $0
+775:
+.popsection
+
+3:
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (3b) - .
+ .long 6 
+ .popsection
+","*m,{ax},{dx},~{memory},~{dirflag},~{fpsr},~{flags}","[""XRSTOR64"", ""XRSTORS64""]",decoded,3,5,fpu__clear_user_states; fpu__restore_sig; restore_fpregs_from_fpstate
+template-00132,"1: fwait
+2:
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (2b) - .
+ .long 1 
+ .popsection
+","~{dirflag},~{fpsr},~{flags}","[""WAIT""]",decoded,1,1,fpu__drop
+template-00133,"1: rdmsr
+2:
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (2b) - .
+ .long 9 
+ .popsection
+","={ax},={dx},{cx},~{dirflag},~{fpsr},~{flags}","[""RDMSR""]",decoded,105,157,__apply_microcode; __apply_microcode_amd; __rdmsr
+template-00134,"1: rdmsr ; xor $0,$0
+2:
+	 .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (2b) - .
+.macro extable_type_reg type:req reg:req
+.set .Lfound, 0
+.set .Lregnr, 0
+.irp rs,rax,rcx,rdx,rbx,rsp,rbp,rsi,rdi,r8,r9,r10,r11,r12,r13,r14,r15
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.set .Lregnr, 0
+.irp rs,eax,ecx,edx,ebx,esp,ebp,esi,edi,r8d,r9d,r10d,r11d,r12d,r13d,r14d,r15d
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.if (.Lfound != 1)
+.error ""extable_type_reg: bad register argument""
+.endif
+.endm
+extable_type_reg reg=$0, type=11 
+.purgem extable_type_reg
+ .popsection
+","=r,={ax},={dx},{cx},~{dirflag},~{fpsr},~{flags}","[""RDMSR"", ""XOR32rr""]",decoded,24,39,__rdmsr_safe_on_cpu; amd_get_mmconfig_range; apic_is_x2apic_enabled
+template-00135,"1: wrmsr
+2:
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (2b) - .
+ .long 8 
+ .popsection
+","{cx},{ax},{dx},~{memory},~{dirflag},~{fpsr},~{flags}","[""WRMSR""]",decoded,123,216,__apply_microcode; __apply_microcode_amd; __intel_pmu_enable_all
+template-00136,"1: wrmsr ; xor $0,$0
+2:
+	 .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (2b) - .
+.macro extable_type_reg type:req reg:req
+.set .Lfound, 0
+.set .Lregnr, 0
+.irp rs,rax,rcx,rdx,rbx,rsp,rbp,rsi,rdi,r8,r9,r10,r11,r12,r13,r14,r15
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.set .Lregnr, 0
+.irp rs,eax,ecx,edx,ebx,esp,ebp,esi,edi,r8d,r9d,r10d,r11d,r12d,r13d,r14d,r15d
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.if (.Lfound != 1)
+.error ""extable_type_reg: bad register argument""
+.endif
+.endm
+extable_type_reg reg=$0, type=10 
+.purgem extable_type_reg
+ .popsection
+","={ax},{cx},0,{dx},~{memory},~{dirflag},~{fpsr},~{flags}","[""WRMSR"", ""XOR32rr""]",decoded,20,27,__p4_pmu_enable_event; __wrmsr_safe_on_cpu; check_hw_exists
+template-00137,"1:fxrstorq $1
+	2:
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (2b) - .
+ .long 6 
+ .popsection
+","=*m,*m,~{dirflag},~{fpsr},~{flags}","[""FXRSTOR64""]",decoded,2,2,fpu__clear_user_states; restore_fpregs_from_fpstate
+template-00138,"1:xrstor64 $1
+	xor $0, $0
+2:
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (2b) - .
+ .long 15 
+ .popsection
+","={ax},*m,{ax},{dx},~{memory},~{dirflag},~{fpsr},~{flags}","[""XRSTOR64"", ""XOR32rr""]",decoded,2,2,fpu__restore_sig; setup_init_fpu_buf
+template-00139,"1:xrstors64 $1
+	xor $0, $0
+2:
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (2b) - .
+ .long 15 
+ .popsection
+","={ax},*m,{ax},{dx},~{memory},~{dirflag},~{fpsr},~{flags}","[""XRSTORS64"", ""XOR32rr""]",decoded,2,2,setup_init_fpu_buf; xrstors
+template-00140,"1:xsave64 $1
+	xor $0, $0
+2:
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (2b) - .
+ .long 15 
+ .popsection
+","={ax},*m,{ax},{dx},~{memory},~{dirflag},~{fpsr},~{flags}","[""XSAVE64"", ""XOR32rr""]",decoded,1,1,copy_fpstate_to_sigframe
+template-00141,"1:xsaves64 $1
+	xor $0, $0
+2:
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (2b) - .
+ .long 15 
+ .popsection
+","={ax},*m,{ax},{dx},~{memory},~{dirflag},~{fpsr},~{flags}","[""XSAVES64"", ""XOR32rr""]",decoded,1,1,xsaves
+template-00142,"addl $1, %gs:$0","=*m,ri,*m,~{dirflag},~{fpsr},~{flags}","[""ADD32mi""]",decoded,82,89,__alloc_skb; __dev_direct_xmit; __dev_mc_add
+template-00143,"addl $1, %gs:$0","=*m,ri,*m,~{dirflag},~{fpsr},~{flags}","[""ADD32mr""]",decoded,17,22,__folio_mark_dirty; __local_bh_enable_ip; __percpu_counter_limited_add
+template-00144,"addl $2,$0
+	adcl $$0,$0","=r,0,rm,~{dirflag},~{fpsr},~{flags}","[""ADD32rr"", ""ADC32ri8""]",decoded,23,38,__bpf_redirect; __ip_append_data; __udp_gso_segment
+template-00145,"addq $1, %gs:$0","=*m,re,*m,~{dirflag},~{fpsr},~{flags}","[""ADD64mi32""]",decoded,1,2,ipv4_mib_init_net
+template-00146,"addq $1, %gs:$0","=*m,re,*m,~{dirflag},~{fpsr},~{flags}","[""ADD64mr""]",decoded,26,45,__blk_mq_alloc_requests; __blk_mq_end_request_acct; __napi_busy_loop
+template-00147,"addq $1,$0
+	adcq $$0,$0","=r,r,0,~{dirflag},~{fpsr},~{flags}","[""ADD64rr"", ""ADC64ri8""]",decoded,1,2,csum_partial
+template-00148,"addq $1,$0
+	adcq $2,$0
+	adcq $3,$0
+	adcq $4,$0
+	adcq $5,$0
+	adcq $$0,$0","=r,*m,*m,*m,*m,*m,0,~{dirflag},~{fpsr},~{flags}","[""ADD64rm"", ""ADC64rm"", ""ADC64rm"", ""ADC64rm"", ""ADC64rm"", ""ADC64ri8""]",decoded,1,3,csum_partial
+template-00149,"addq 0*8($1),$0
+	adcq $$0,$0","=r,r,*m,0,~{dirflag},~{fpsr},~{flags}","[""ADD64rm"", ""ADC64ri8""]",decoded,1,1,csum_partial
+template-00150,"addq 0*8($1),$0
+	adcq 1*8($1),$0
+	adcq $$0,$0","=r,r,*m,0,~{dirflag},~{fpsr},~{flags}","[""ADD64rm"", ""ADC64rm"", ""ADC64ri8""]",decoded,1,1,csum_partial
+template-00151,"addq 0*8($1),$0
+	adcq 1*8($1),$0
+	adcq 2*8($1),$0
+	adcq 3*8($1),$0
+	adcq $$0,$0","=r,r,*m,0,~{dirflag},~{fpsr},~{flags}","[""ADD64rm"", ""ADC64rm"", ""ADC64rm"", ""ADC64rm"", ""ADC64ri8""]",decoded,1,1,csum_partial
+template-00152,"andl $1, %gs:$0","=*m,ri,*m,~{dirflag},~{fpsr},~{flags}","[""AND32mi""]",decoded,8,8,__resched_curr; do_idle; fred_sysvec_reschedule_ipi
+template-00153,"bsfl $1,$0","=r,r,0,~{dirflag},~{fpsr},~{flags}","[""BSF32rr""]",decoded,7,8,__gro_flush; __hrtimer_run_queues; ext4_mb_mark_free_simple
+template-00154,"bsr $1,$0","=r,r,~{dirflag},~{fpsr},~{flags}","[""BSR64rr""]",decoded,2,2,fib_insert_alias; start_kernel
+template-00155,"bsrl $1,$0","=r,r,0,~{dirflag},~{fpsr},~{flags}","[""BSR32rr""]",decoded,53,67,__folio_mark_dirty; __folio_start_writeback; __kmalloc_node_noprof
+template-00156,"bsrq $1,${0:q}","=r,r,0,~{dirflag},~{fpsr},~{flags}","[""BSR64rr""]",decoded,59,76,__dma_direct_alloc_pages; __get_vm_area_node; __kmalloc_node_noprof
+template-00157,call __get_user_${4:c},"={ax},={rdx},={rsp},0,i,{rsp},~{dirflag},~{fpsr},~{flags}","[""CALL64pcrel32""]",decoded,45,65,__getname_maybe_null; __x64_sys_capget; __x64_sys_capset
+template-00158,call __get_user_nocheck_${4:c},"={ax},={rdx},={rsp},0,i,{rsp},~{dirflag},~{fpsr},~{flags}","[""CALL64pcrel32""]",decoded,9,17,__x64_sys_rt_sigreturn; arch_stack_walk_user; copy_fpstate_to_sigframe
+template-00159,call __put_user_${4:c},"={cx},={rsp},0,{rax},i,{rsp},~{ebx},~{dirflag},~{fpsr},~{flags}","[""CALL64pcrel32""]",decoded,73,136,__htab_map_lookup_and_delete_batch; __sys_sendmmsg; __sys_socketpair
+template-00160,call __put_user_nocheck_${4:c},"={cx},={rsp},0,{rax},i,{rsp},~{ebx},~{dirflag},~{fpsr},~{flags}","[""CALL64pcrel32""]",decoded,5,13,____sys_recvmsg; __save_altstack; copy_fpstate_to_sigframe
+template-00161,call preempt_schedule_notrace_thunk,"={rsp},{rsp},~{dirflag},~{fpsr},~{flags}","[""CALL64pcrel32""]",decoded,817,824,__bpf_prog_exit_body; __bpf_trace_sys_enter; __bpf_trace_sys_exit
+template-00162,call preempt_schedule_thunk,"={rsp},{rsp},~{dirflag},~{fpsr},~{flags}","[""CALL64pcrel32""]",decoded,1390,2109,___d_drop; ___perf_sw_event; __apply_to_page_range
+template-00163,clflush $0,"=*m,*m,~{dirflag},~{fpsr},~{flags}","[""CLFLUSH""]",decoded,1,1,mwait_play_dead
+template-00164,cli,"~{memory},~{dirflag},~{fpsr},~{flags}","[""CLI""]",decoded,312,352,___ratelimit; ___slab_alloc; __bpf_get_stackid
+template-00165,"cmp $1,$0
+	cmova $1,$0","=r,r,0,~{dirflag},~{fpsr},~{flags}","[""CMP64rr"", ""CMOV64rr""]",decoded,25,29,__x64_sys_pselect6; _copy_from_iter; _copy_from_iter_nocache
+template-00166,"cmp $1,$2; sbb $0,$0","=r,ir,r,~{cc},~{dirflag},~{fpsr},~{flags}","[""CMP32ri"", ""SBB64rr""]",decoded,1,1,do_syscall_64
+template-00167,"cmp $1,$2; sbb $0,$0","=r,ir,r,~{cc},~{dirflag},~{fpsr},~{flags}","[""CMP32ri8"", ""SBB64rr""]",decoded,4,4,__x64_sys_old_getrlimit; do_prlimit; netlink_create
+template-00168,"cmp $1,$2; sbb $0,$0","=r,ir,r,~{cc},~{dirflag},~{fpsr},~{flags}","[""CMP32rr"", ""SBB64rr""]",decoded,17,22,__do_semtimedop; __fget_files; __fget_files_rcu
+template-00169,"cmp $1,$2; sbb $0,$0","=r,ir,r,~{cc},~{dirflag},~{fpsr},~{flags}","[""CMP64ri8"", ""SBB64rr""]",decoded,4,4,__x64_sys_clock_nanosleep; bpf_prog_load; fpu_xstate_prctl
+template-00170,"cmpxchgb $3, %gs:$2","={@ccz},={ax},=*m,q,1,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""CMPXCHG8rm""]",decoded,7,10,dec_node_page_state; dec_zone_page_state; inc_node_page_state
+template-00171,"cmpxchgl $3, %gs:$2","={@ccz},={ax},=*m,r,1,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""CMPXCHG32rm""]",decoded,10,19,__schedule; call_timer_fn; do_one_initcall
+template-00172,"cmpxchgq $2, $1","={ax},=*m,r,0,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""CMPXCHG64rm""]",decoded,1,2,rb_move_tail
+template-00173,"cmpxchgq $3, $1","={@ccz},=*m,={ax},r,*m,2,~{memory},~{dirflag},~{fpsr},~{flags}","[""CMPXCHG64rm""]",decoded,17,37,bts_event_stop; bts_update; cpu_clock_event_update
+template-00174,"cmpxchgq $3, %gs:$2","={@ccz},={ax},=*m,r,1,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""CMPXCHG64rm""]",decoded,1,1,preload_this_cpu_lock
+template-00175,cpuid,"={ax},={bx},={cx},={dx},0,2,~{memory},~{dirflag},~{fpsr},~{flags}","[""CPUID""]",decoded,58,117,__apply_microcode; __get_ibs_caps; __xstate_dump_leaves
+template-00176,decl %gs:$0,"=*m,*m,~{dirflag},~{fpsr},~{flags}","[""DEC32m""]",decoded,210,308,___task_rq_lock; __balance_push_cpu_stop; __bpf_local_storage_insert_cache
+template-00177,decl %gs:$0,"=*m,={@cce},*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""DEC32m""]",decoded,2197,2923,___d_drop; ___perf_sw_event; __apply_to_page_range
+template-00178,decq %gs:$0,"=*m,*m,~{dirflag},~{fpsr},~{flags}","[""DEC64m""]",decoded,58,68,__bpf_tramp_exit; __d_instantiate; __dentry_kill
+template-00179,decw %gs:$0,"=*m,*m,~{dirflag},~{fpsr},~{flags}","[""DEC16m""]",decoded,5,6,__bpf_redirect; __dev_direct_xmit; __dev_queue_xmit
+template-00180,divq $2,"={ax},={dx},rm,0,1,~{dirflag},~{fpsr},~{flags}","[""DIV64r""]",decoded,1,2,__icl_update_topdown_event
+template-00181,"fnclex
+	emms
+	fildl $0","*m,~{dirflag},~{fpsr},~{flags}","[""FNCLEX"", ""MMX_EMMS"", ""ILD_F32m""]",decoded,1,1,restore_fpregs_from_fpstate
+template-00182,fninit,"~{dirflag},~{fpsr},~{flags}","[""FNINIT""]",decoded,2,2,fpu__init_cpu; kernel_fpu_begin_mask
+template-00183,"fninit
+	fldl $1
+	fdivl $2
+	fmull $2
+	fldl $1
+	fsubp %st,%st(1)
+	fistpl $0
+	fwait
+	fninit","=*m,*m,*m,~{dirflag},~{fpsr},~{flags}","[""FNINIT"", ""LD_F64m"", ""DIV_F64m"", ""MUL_F64m"", ""LD_F64m"", ""SUBR_FPrST0"", ""IST_FP32m"", ""WAIT"", ""FNINIT""]",decoded,1,1,fpu__init_check_bugs
+template-00184,fxsave $0,"=*m,*m,~{dirflag},~{fpsr},~{flags}","[""FXSAVE""]",decoded,1,1,fpu__init_system_generic
+template-00185,fxsaveq $0,"=*m,~{dirflag},~{fpsr},~{flags}","[""FXSAVE64""]",decoded,2,2,save_fpregs_to_fpstate; setup_init_fpu_buf
+template-00186,hlt,"~{dirflag},~{fpsr},~{flags}","[""HLT""]",decoded,1,1,fpu__init_system_early_generic
+template-00187,hlt,"~{memory},~{dirflag},~{fpsr},~{flags}","[""HLT""]",decoded,5,5,crash_nmi_callback; early_fixup_exception; hlt_play_dead
+template-00188,"inb ${1:w}, ${0:b}","={ax},N{dx},~{dirflag},~{fpsr},~{flags}","[""IN8ri""]",decoded,22,61,__initstub__kmod_i8237__167_80_i8237A_init_ops6; acpi_cmos_rtc_space_handler; default_get_nmi_reason
+template-00189,"inb ${1:w}, ${0:b}","={ax},N{dx},~{dirflag},~{fpsr},~{flags}","[""IN8rr""]",decoded,36,48,__UNIQUE_ID_ati_force_enable_hpet_389; __UNIQUE_ID_sb600_disable_hpet_bar_518; __inb
+template-00190,incl %gs:$0,"=*m,*m,~{dirflag},~{fpsr},~{flags}","[""INC32m""]",decoded,2266,2740,___d_drop; ___perf_sw_event; ___task_rq_lock
+template-00191,incq %gs:$0,"=*m,*m,~{dirflag},~{fpsr},~{flags}","[""INC64m""]",decoded,807,1587,___neigh_create; __bio_queue_enter; __blk_mq_end_request_acct
+template-00192,incw %gs:$0,"=*m,*m,~{dirflag},~{fpsr},~{flags}","[""INC16m""]",decoded,5,6,__bpf_redirect; __dev_direct_xmit; __dev_queue_xmit
+template-00193,"inl ${1:w}, $0","={ax},N{dx},~{dirflag},~{fpsr},~{flags}","[""IN32rr""]",decoded,28,50,__inl; __ioread64_hi_lo; __ioread64_lo_hi
+template-00194,int3,"~{dirflag},~{fpsr},~{flags}","[""INT3""]",decoded,1,1,native_machine_emergency_restart
+template-00195,invlpg ($0),"r,~{memory},~{dirflag},~{fpsr},~{flags}","[""INVLPG""]",decoded,2,3,__apply_microcode_amd; flush_tlb_one_user
+template-00196,"invpcid $0, $1","*m,r,~{memory},~{dirflag},~{fpsr},~{flags}","[""INVPCID64""]",decoded,2,2,__flush_tlb_all; flush_tlb_one_user
+template-00197,"inw ${1:w}, ${0:w}","={ax},N{dx},~{dirflag},~{fpsr},~{flags}","[""IN16rr""]",decoded,20,24,__inw; acpi_os_read_port; apple_airport_reset
+template-00198,"lar $1, $0
+	jz 1f
+	xorl $0, $0
+	1:","=r,rm,~{dirflag},~{fpsr},~{flags}","[""LAR32rr"", ""JCC_1"", ""XOR32rr""]",decoded,2,2,__x64_sys_rt_sigreturn; x64_setup_rt_frame
+template-00199,ldmxcsr $0,"*m,~{dirflag},~{fpsr},~{flags}","[""LDMXCSR""]",decoded,1,1,kernel_fpu_begin_mask
+template-00200,"lea (%rip), $0
+	mov %rsp, $1
+	mov %rbp, $2
+	","=r,=r,=r,~{dirflag},~{fpsr},~{flags}","[""LEA64r"", ""MOV64rr"", ""MOV64rr""]",decoded,1,1,__unwind_start
+template-00201,"lea (2f)(%rip), $0
+1:
+.pushsection __bug_table,""aw""
+	912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+	2:
+		.long 1b - .	# bug_entry::bug_addr
+	.long ${1:c} - .	# bug_entry::format
+	.word ${4:c}	# bug_entry::flags
+	.org 2b + ${5:c}
+.popsection
+","=r,i,i,i,i,i,~{dirflag},~{fpsr},~{flags}","[""LEA64r""]",decoded,1311,2196,____ip_mc_inc_group; ___neigh_create; ___ratelimit
+template-00202,"lea 0(%rip), $0","=r,~{dirflag},~{fpsr},~{flags}","[""LEA64r""]",decoded,84,89,__alloc_skb; __dev_direct_xmit; __dev_mc_add
+template-00203,lfence,"~{memory},~{dirflag},~{fpsr},~{flags}","[""LFENCE""]",decoded,1,1,loop_validate_file
+template-00204,lgdt $0,"*m,~{dirflag},~{fpsr},~{flags}","[""LGDT64m""]",decoded,7,9,cpu_init; cpu_init_exception_handling; load_direct_gdt
+template-00205,lidt $0,"*m,~{dirflag},~{fpsr},~{flags}","[""LIDT64m""]",decoded,9,9,cpu_init_exception_handling; idt_invalidate; idt_setup_apic_and_irq_gates
+template-00206,ljmpl *$0,"*m,{di},~{dirflag},~{fpsr},~{flags}","[""FARJMP32m""]",decoded,1,1,machine_real_restart
+template-00207,lldt ${0:w},"q,~{dirflag},~{fpsr},~{flags}","[""LLDT16r""]",decoded,1,1,cpu_init
+template-00208,"lock addl $$0,-4(%rsp)","~{memory},~{cc},~{dirflag},~{fpsr},~{flags}","[""ADD32mi8""]",decoded,222,353,__blk_mq_free_request; __blk_mq_sched_restart; __bpf_prog_enter_sleepable
+template-00209,ltr ${0:w},"q,~{dirflag},~{fpsr},~{flags}","[""LTRr""]",decoded,2,4,cpu_init_exception_handling; native_load_tr_desc
+template-00210,mfence,"~{memory},~{dirflag},~{fpsr},~{flags}","[""MFENCE""]",decoded,10,16,arch_invalidate_pmem; change_page_attr_set_clr; clflush_cache_range
+template-00211,monitor,"{ax},{cx},{dx},~{dirflag},~{fpsr},~{flags}","[""MONITOR64rrr""]",decoded,2,2,mwait_idle; mwait_play_dead
+template-00212,monitorx,"{ax},{cx},{dx},~{dirflag},~{fpsr},~{flags}","[""MONITORX64rrr""]",decoded,1,1,delay_halt_mwaitx
+template-00213,"mov $0, %db0","r,~{dirflag},~{fpsr},~{flags}","[""MOV64dr""]",decoded,5,5,arch_install_hw_breakpoint; cpu_init; hw_breakpoint_restore
+template-00214,"mov $0, %db1","r,~{dirflag},~{fpsr},~{flags}","[""MOV64dr""]",decoded,5,5,arch_install_hw_breakpoint; cpu_init; hw_breakpoint_restore
+template-00215,"mov $0, %db2","r,~{dirflag},~{fpsr},~{flags}","[""MOV64dr""]",decoded,5,5,arch_install_hw_breakpoint; cpu_init; hw_breakpoint_restore
+template-00216,"mov $0, %db3","r,~{dirflag},~{fpsr},~{flags}","[""MOV64dr""]",decoded,5,5,arch_install_hw_breakpoint; cpu_init; hw_breakpoint_restore
+template-00217,"mov $0, %db6","r,~{dirflag},~{fpsr},~{flags}","[""MOV64dr""]",decoded,6,6,arch_install_hw_breakpoint; cpu_init; exc_debug
+template-00218,"mov $0, %db7","r,~{dirflag},~{fpsr},~{flags}","[""MOV64dr""]",decoded,8,11,arch_install_hw_breakpoint; arch_uninstall_hw_breakpoint; cpu_init
+template-00219,"mov $0, %fs","rm,~{dirflag},~{fpsr},~{flags}","[""MOV32sr""]",decoded,1,2,fixup_exception
+template-00220,"mov $0,%cr0","=r,0,~{memory},~{dirflag},~{fpsr},~{flags}","[""MOV64cr""]",decoded,1,2,native_write_cr0
+template-00221,"mov $0,%cr2","r,~{memory},~{dirflag},~{fpsr},~{flags}","[""MOV64cr""]",decoded,2,2,exc_nmi; native_write_cr2
+template-00222,"mov $0,%cr3","r,~{memory},~{dirflag},~{fpsr},~{flags}","[""MOV64cr""]",decoded,10,13,__early_make_pgtable; ebpfos_ptview_nmi_enter; ebpfos_ptview_nmi_exit
+template-00223,"mov $0,%cr4","=r,0,~{memory},~{dirflag},~{fpsr},~{flags}","[""MOV64cr""]",decoded,1,2,native_write_cr4
+template-00224,"mov $1,$0
+1:
+.pushsection runtime_ptr_USER_PTR_MAX,""a""
+	.long 1b - ${2:c} - .
+.popsection","=r,i,i,~{dirflag},~{fpsr},~{flags}","[""MOV64ri""]",decoded,254,354,__htab_map_lookup_and_delete_batch; __import_iovec; __sys_recvfrom
+template-00225,"mov $1,$0
+1:
+.pushsection runtime_ptr___dentry_cache,""a""
+	.long 1b - ${2:c} - .
+.popsection","=r,i,i,~{dirflag},~{fpsr},~{flags}","[""MOV64ri""]",decoded,2,2,__d_alloc; dentry_free
+template-00226,"mov $1,$0
+1:
+.pushsection runtime_ptr___filp_cache,""a""
+	.long 1b - ${2:c} - .
+.popsection","=r,i,i,~{dirflag},~{fpsr},~{flags}","[""MOV64ri""]",decoded,2,2,__fput; file_free
+template-00227,"mov $1,$0
+1:
+.pushsection runtime_ptr___names_cache,""a""
+	.long 1b - ${2:c} - .
+.popsection","=r,i,i,~{dirflag},~{fpsr},~{flags}","[""MOV64ri""]",decoded,1,1,putname
+template-00228,"mov $1,$0
+1:
+.pushsection runtime_ptr_dentry_hashtable,""a""
+	.long 1b - ${2:c} - .
+.popsection","=r,i,i,~{dirflag},~{fpsr},~{flags}","[""MOV64ri""]",decoded,4,4,___d_drop; __d_lookup; __d_lookup_rcu
+template-00229,"mov %cr0,$0","=r,~{dirflag},~{fpsr},~{flags}","[""MOV64rc""]",decoded,6,6,__show_regs; cache_disable; cache_enable
+template-00230,"mov %cr2,$0","=r,~{dirflag},~{fpsr},~{flags}","[""MOV64rc""]",decoded,6,7,__show_regs; do_early_exception; early_fixup_exception
+template-00231,"mov %cr3,$0","=r,~{dirflag},~{fpsr},~{flags}","[""MOV64rc""]",decoded,9,9,__early_make_pgtable; __native_read_cr3; __show_regs
+template-00232,"mov %cr4,$0","=r,~{dirflag},~{fpsr},~{flags}","[""MOV64rc""]",decoded,7,7,__show_regs; cache_disable; cr4_init
+template-00233,"mov %db0, $0","=r,~{dirflag},~{fpsr},~{flags}","[""MOV64rd""]",decoded,2,2,__show_regs; native_get_debugreg
+template-00234,"mov %db1, $0","=r,~{dirflag},~{fpsr},~{flags}","[""MOV64rd""]",decoded,2,2,__show_regs; native_get_debugreg
+template-00235,"mov %db2, $0","=r,~{dirflag},~{fpsr},~{flags}","[""MOV64rd""]",decoded,2,2,__show_regs; native_get_debugreg
+template-00236,"mov %db3, $0","=r,~{dirflag},~{fpsr},~{flags}","[""MOV64rd""]",decoded,2,2,__show_regs; native_get_debugreg
+template-00237,"mov %db6, $0","=r,~{dirflag},~{fpsr},~{flags}","[""MOV64rd""]",decoded,4,4,__show_regs; exc_debug; native_get_debugreg
+template-00238,"mov %db7, $0","=r,~{dirflag},~{fpsr},~{flags}","[""MOV64rd""]",decoded,4,4,__show_regs; exc_debug_kernel; exc_nmi
+template-00239,"mov %ss, $0
+	pushq ${0:q}
+	pushq %rsp
+	addq $$8, (%rsp)
+	pushfq
+	mov %cs, $0
+	pushq ${0:q}
+	pushq $$1f
+	iretq
+	1:","=&r,={rsp},{rsp},~{cc},~{memory},~{dirflag},~{fpsr},~{flags}","[""MOV32rs"", ""PUSH64r"", ""PUSH64r"", ""ADD64mi8"", ""PUSHF64"", ""MOV32rs"", ""PUSH64r"", ""PUSH64i8"", ""IRET64""]",decoded,5,5,__static_call_update_early; do_sync_core; iret_to_self
+template-00240,"movb $0,$1","q,*m,~{dirflag},~{fpsr},~{flags}","[""MOV8mr""]",decoded,1,1,iowrite8_rep
+template-00241,"movb $0,$1","q,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""MOV8mr""]",decoded,3,3,acpi_os_write_memory; iowrite8; serial8250_early_out
+template-00242,"movb $1, %gs:$0","=*m,qi,~{dirflag},~{fpsr},~{flags}","[""MOV8mi""]",decoded,58,80,__dev_direct_xmit; __dev_queue_xmit; __early_set_fixmap
+template-00243,"movb $1, %gs:$0","=*m,qi,~{dirflag},~{fpsr},~{flags}","[""MOV8mr""]",decoded,13,13,__dec_node_state; __dec_zone_state; __inc_node_state
+template-00244,"movb $1,$0","=q,*m,~{dirflag},~{fpsr},~{flags}","[""MOV8rm""]",decoded,1,1,ioread8_rep
+template-00245,"movb $1,$0","=q,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""MOV8rm""]",decoded,3,3,ioread8; pci_map_rom; serial8250_early_in
+template-00246,"movb %gs:$1, $0","=q,*m,~{dirflag},~{fpsr},~{flags}","[""MOV8rm""]",decoded,60,70,__dec_node_state; __dec_zone_state; __dev_queue_xmit
+template-00247,"movl    ($0), %r8d
+movnti  %r8d,   ($1)
+","r,r,~{memory},~{r8},~{dirflag},~{fpsr},~{flags}","[""MOV32rm"", ""MOVNTImr""]",decoded,1,1,__memcpy_flushcache
+template-00248,"movl $0,$1","r,*m,~{dirflag},~{fpsr},~{flags}","[""MOV32mr""]",decoded,1,1,iowrite32_rep
+template-00249,"movl $0,$1","r,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""MOV32mr""]",decoded,13,25,__pci_restore_msix_state; acpi_os_write_memory; force_hpet_resume
+template-00250,"movl $1, %gs:$0","=*m,ri,~{dirflag},~{fpsr},~{flags}","[""MOV32mi""]",decoded,11,16,__sbitmap_queue_get_batch; ap_starting; boot_cpu_hotplug_init
+template-00251,"movl $1, %gs:$0","=*m,ri,~{dirflag},~{fpsr},~{flags}","[""MOV32mr""]",decoded,8,11,__queue_work; __sbitmap_queue_get_batch; cpumask_any_and_distribute
+template-00252,"movl $1,$0","=r,*m,~{dirflag},~{fpsr},~{flags}","[""MOV32rm""]",decoded,1,1,ioread32_rep
+template-00253,"movl $1,$0","=r,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""MOV32rm""]",decoded,21,40,__pci_read_msi_msg; apple_airport_reset; force_hpet_resume
+template-00254,"movl %ds,$0","=r,~{dirflag},~{fpsr},~{flags}","[""MOV32rs""]",decoded,1,1,getreg
+template-00255,"movl %ds,${0:k}","=r,~{dirflag},~{fpsr},~{flags}","[""MOV32rs""]",decoded,4,4,__show_regs; __switch_to; copy_thread
+template-00256,"movl %es,$0","=r,~{dirflag},~{fpsr},~{flags}","[""MOV32rs""]",decoded,1,1,getreg
+template-00257,"movl %es,${0:k}","=r,~{dirflag},~{fpsr},~{flags}","[""MOV32rs""]",decoded,4,4,__show_regs; __switch_to; copy_thread
+template-00258,"movl %fs,$0","=r,~{dirflag},~{fpsr},~{flags}","[""MOV32rs""]",decoded,1,1,getreg
+template-00259,"movl %fs,${0:k}","=r,~{dirflag},~{fpsr},~{flags}","[""MOV32rs""]",decoded,4,4,__show_regs; __switch_to; current_save_fsgs
+template-00260,"movl %gs,$0","=r,~{dirflag},~{fpsr},~{flags}","[""MOV32rs""]",decoded,1,1,getreg
+template-00261,"movl %gs,${0:k}","=r,~{dirflag},~{fpsr},~{flags}","[""MOV32rs""]",decoded,4,4,__show_regs; __switch_to; current_save_fsgs
+template-00262,"movl %gs:$1, $0","=r,*m,~{dirflag},~{fpsr},~{flags}","[""MOV32rm""]",decoded,1155,1378,___neigh_create; __alloc_pages_slowpath; __alloc_skb
+template-00263,"movl %ss,${0:k}","=r,~{dirflag},~{fpsr},~{flags}","[""MOV32rs""]",decoded,1,1,__switch_to
+template-00264,"movq	%rsp, ($3)				
+movq	$3, %rsp				
+1: call ${2:c}				
+.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 1b - ., 8; .popsection			
+popq	%rsp					
+","={r11},={rsp},i,{r11},{r11},{rsp},~{cc},~{rax},~{rcx},~{rdx},~{rsi},~{rdi},~{r8},~{r9},~{r10},~{memory},~{dirflag},~{fpsr},~{flags}","[""MOV64mr"", ""MOV64rr"", ""CALL64pcrel32"", ""POP64r""]",decoded,1,1,do_softirq
+template-00265,"movq	%rsp, ($3)				
+movq	$3, %rsp				
+call irq_enter_rcu				
+movq	$4, %rdi				
+1: call ${2:c}				
+.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 1b - ., 8; .popsection			
+call irq_exit_rcu				
+popq	%rsp					
+","={r11},={rsp},i,{r11},r,{r11},{rsp},~{cc},~{rax},~{rcx},~{rdx},~{rsi},~{rdi},~{r8},~{r9},~{r10},~{memory},~{dirflag},~{fpsr},~{flags}","[""MOV64mr"", ""MOV64rr"", ""CALL64pcrel32"", ""MOV64rr"", ""CALL64pcrel32"", ""CALL64pcrel32"", ""POP64r""]",decoded,16,16,fred_sysvec_apic_timer_interrupt; fred_sysvec_call_function; fred_sysvec_call_function_single
+template-00266,"movq	%rsp, ($3)				
+movq	$3, %rsp				
+call irq_enter_rcu				
+movq	$5, %rsi				
+movq	$4, %rdi				
+1: call ${2:c}				
+.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 1b - ., 8; .popsection			
+call irq_exit_rcu				
+popq	%rsp					
+","={r11},={rsp},i,{r11},r,r,{r11},{rsp},~{cc},~{rax},~{rcx},~{rdx},~{rsi},~{rdi},~{r8},~{r9},~{r10},~{memory},~{dirflag},~{fpsr},~{flags}","[""MOV64mr"", ""MOV64rr"", ""CALL64pcrel32"", ""MOV64rr"", ""MOV64rr"", ""CALL64pcrel32"", ""CALL64pcrel32"", ""POP64r""]",decoded,2,2,common_interrupt; spurious_interrupt
+template-00267,"movq    ($0), %r8
+movnti  %r8,   ($1)
+","r,r,~{memory},~{r8},~{dirflag},~{fpsr},~{flags}","[""MOV64rm"", ""MOVNTI_64mr""]",decoded,1,1,__memcpy_flushcache
+template-00268,"movq    ($0), %r8
+movq   8($0), %r9
+movq  16($0), %r10
+movq  24($0), %r11
+movnti  %r8,   ($1)
+movnti  %r9,  8($1)
+movnti %r10, 16($1)
+movnti %r11, 24($1)
+","r,r,~{memory},~{r8},~{r9},~{r10},~{r11},~{dirflag},~{fpsr},~{flags}","[""MOV64rm"", ""MOV64rm"", ""MOV64rm"", ""MOV64rm"", ""MOVNTI_64mr"", ""MOVNTI_64mr"", ""MOVNTI_64mr"", ""MOVNTI_64mr""]",decoded,1,1,__memcpy_flushcache
+template-00269,"movq $0,$1","r,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""MOV64mr""]",decoded,5,5,__iowrite64_hi_lo; __iowrite64_lo_hi; __iowrite64be_hi_lo
+template-00270,"movq $1, %gs:$0","=*m,re,~{dirflag},~{fpsr},~{flags}","[""MOV64mi32""]",decoded,31,34,aggr_post_handler; aggr_pre_handler; arch_cpu_idle_enter
+template-00271,"movq $1, %gs:$0","=*m,re,~{dirflag},~{fpsr},~{flags}","[""MOV64mr""]",decoded,98,129,__bpf_local_storage_insert_cache; __bpf_ringbuf_reserve; __common_interrupt
+template-00272,"movq $1,$0","=r,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""MOV64rm""]",decoded,4,4,__ioread64_hi_lo; __ioread64_lo_hi; __ioread64be_hi_lo
+template-00273,"movq %gs:$1, $0","=r,*m,~{dirflag},~{fpsr},~{flags}","[""MOV64rm""]",decoded,1051,1737,___perf_sw_event; __alloc_skb; __amd_pmu_enable_all
+template-00274,"movq %gs:${1:a}, $0","=r,i,~{dirflag},~{fpsr},~{flags}","[""MOV64rm""]",decoded,2812,3257,___migrate_enable; __acpi_probe_device_table; __alloc_frozen_pages_noprof
+template-00275,"movw $0,$1","r,*m,~{dirflag},~{fpsr},~{flags}","[""MOV16mr""]",decoded,1,1,iowrite16_rep
+template-00276,"movw $0,$1","r,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""MOV16mr""]",decoded,4,4,acpi_os_write_memory; iowrite16; iowrite16be
+template-00277,"movw $1, %gs:$0","=*m,ri,~{dirflag},~{fpsr},~{flags}","[""MOV16mi""]",decoded,3,4,choose_new_asid; handle_softirqs; initialize_tlbstate_and_flush
+template-00278,"movw $1, %gs:$0","=*m,ri,~{dirflag},~{fpsr},~{flags}","[""MOV16mr""]",decoded,1,1,switch_mm_irqs_off
+template-00279,"movw $1,$0","=r,*m,~{dirflag},~{fpsr},~{flags}","[""MOV16rm""]",decoded,1,1,ioread16_rep
+template-00280,"movw $1,$0","=r,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""MOV16rm""]",decoded,4,6,ioread16; ioread16be; pci_map_rom
+template-00281,"movw %gs:$1, $0","=r,*m,~{dirflag},~{fpsr},~{flags}","[""MOV16rm""]",decoded,20,24,__bpf_redirect; __dev_queue_xmit; __get_current_cr3_fast
+template-00282,mull %edx,"={dx},=&{ax},1,0,~{dirflag},~{fpsr},~{flags}","[""MUL32r""]",decoded,1,1,__const_udelay
+template-00283,mulq $2,"={ax},={dx},rm,0,~{dirflag},~{fpsr},~{flags}","[""MUL64r""]",decoded,1,2,__icl_update_topdown_event
+template-00284,mwait,"{ax},{cx},~{dirflag},~{fpsr},~{flags}","[""MWAITrr""]",decoded,2,2,__mwait; mwait_play_dead
+template-00285,mwaitx,"{ax},{bx},{cx},~{dirflag},~{fpsr},~{flags}","[""MWAITXrrr""]",decoded,2,2,__mwaitx; delay_halt_mwaitx
+template-00286,"orl $1, %gs:$0","=*m,ri,*m,~{dirflag},~{fpsr},~{flags}","[""OR32mi""]",decoded,1,1,__schedule
+template-00287,"orl $1, %gs:$0","=*m,ri,*m,~{dirflag},~{fpsr},~{flags}","[""OR32mr""]",decoded,1,1,__wake_up_klogd
+template-00288,"orq $1, %gs:$0","=*m,re,*m,~{dirflag},~{fpsr},~{flags}","[""OR64mi32""]",decoded,1,1,hrtimer_run_queues
+template-00289,"orq $1, %gs:$0","=*m,re,*m,~{dirflag},~{fpsr},~{flags}","[""OR64mi8""]",decoded,2,2,init_intel; update_process_times
+template-00290,"orq $1, %gs:$0","=*m,re,*m,~{dirflag},~{fpsr},~{flags}","[""OR64mr""]",decoded,1,1,raise_ktimers_thread
+template-00291,"orw $1, %gs:$0","=*m,ri,*m,~{dirflag},~{fpsr},~{flags}","[""OR16mi""]",decoded,1,1,hrtimer_run_queues
+template-00292,"orw $1, %gs:$0","=*m,ri,*m,~{dirflag},~{fpsr},~{flags}","[""OR16mi8""]",decoded,13,16,__blk_mq_complete_request_remote; __napi_schedule; __napi_schedule_irqoff
+template-00293,"orw $1, %gs:$0","=*m,ri,*m,~{dirflag},~{fpsr},~{flags}","[""OR16mr""]",decoded,6,6,__raise_softirq_irqoff; __tasklet_schedule_common; raise_softirq
+template-00294,"outb ${0:b}, ${1:w}","{ax},N{dx},~{dirflag},~{fpsr},~{flags}","[""OUT8ir""]",decoded,38,165,acpi_cmos_rtc_space_handler; arch_cpuhp_cleanup_kick_cpu; clockevent_i8253_disable
+template-00295,"outb ${0:b}, ${1:w}","{ax},N{dx},~{dirflag},~{fpsr},~{flags}","[""OUT8rr""]",decoded,41,68,__UNIQUE_ID_ati_force_enable_hpet_389; __UNIQUE_ID_sb600_disable_hpet_bar_518; __outb
+template-00296,"outb %al, $$0x80","~{dirflag},~{fpsr},~{flags}","[""OUT8ir""]",decoded,1,1,native_io_delay
+template-00297,"outb %al, $$0xed","~{dirflag},~{fpsr},~{flags}","[""OUT8ir""]",decoded,1,1,native_io_delay
+template-00298,"outl $0, ${1:w}","{ax},N{dx},~{dirflag},~{fpsr},~{flags}","[""OUT32rr""]",decoded,47,85,__iowrite64_hi_lo; __iowrite64_lo_hi; __iowrite64be_hi_lo
+template-00299,"outw ${0:w}, ${1:w}","{ax},N{dx},~{dirflag},~{fpsr},~{flags}","[""OUT16rr""]",decoded,10,10,__outw; acpi_hw_write_port; acpi_os_write_port
+template-00300,pause,"~{memory},~{dirflag},~{fpsr},~{flags}","[""PAUSE""]",decoded,170,220,___d_drop; ___task_rq_lock; __bpf_offload_dev_netdev_register
+template-00301,rdfsbase $0,"=r,~{dirflag},~{fpsr},~{flags}","[""RDFSBASE64""]",decoded,5,5,__switch_to; current_save_fsgs; rdfsbase
+template-00302,rdgsbase $0,"=r,~{dirflag},~{fpsr},~{flags}","[""RDGSBASE64""]",decoded,1,1,__rdgsbase_inactive
+template-00303,rdpmc,"={ax},={dx},{cx},~{dirflag},~{fpsr},~{flags}","[""RDPMC""]",decoded,4,5,icl_update_topdown_event; intel_pmu_save_and_restart_reload; native_read_pmc
+template-00304,rdrand $1,"={@ccc},=r,~{dirflag},~{fpsr},~{flags}","[""RDRAND64r""]",decoded,3,3,extract_entropy; random_init_early; x86_init_rdrand
+template-00305,rdseed $1,"={@ccc},=r,~{dirflag},~{fpsr},~{flags}","[""RDSEED64r""]",decoded,2,2,extract_entropy; random_init_early
+template-00306,rdtsc,"={ax},={dx},~{dirflag},~{fpsr},~{flags}","[""RDTSC""]",decoded,21,40,add_device_randomness; add_interrupt_randomness; add_timer_randomness
+template-00307,rep insb,"={di},={cx},{dx},0,1,~{memory},~{dirflag},~{fpsr},~{flags}","[""INSB""]",decoded,1,1,ioread8_rep
+template-00308,rep insl,"={di},={cx},{dx},0,1,~{memory},~{dirflag},~{fpsr},~{flags}","[""INSL""]",decoded,1,1,ioread32_rep
+template-00309,rep insw,"={di},={cx},{dx},0,1,~{memory},~{dirflag},~{fpsr},~{flags}","[""INSW""]",decoded,1,1,ioread16_rep
+template-00310,rep outsb,"={si},={cx},{dx},0,1,~{memory},~{dirflag},~{fpsr},~{flags}","[""OUTSB""]",decoded,1,1,iowrite8_rep
+template-00311,rep outsl,"={si},={cx},{dx},0,1,~{memory},~{dirflag},~{fpsr},~{flags}","[""OUTSL""]",decoded,1,1,iowrite32_rep
+template-00312,rep outsw,"={si},={cx},{dx},0,1,~{memory},~{dirflag},~{fpsr},~{flags}","[""OUTSW""]",decoded,1,1,iowrite16_rep
+template-00313,sfence,"~{memory},~{dirflag},~{fpsr},~{flags}","[""SFENCE""]",decoded,6,6,__bts_event_start; ap_starting; khvcd
+template-00314,sgdt $0,"=*m,~{dirflag},~{fpsr},~{flags}","[""SGDT64m""]",decoded,7,7,cpu_init_exception_handling; get_seg_base_limit; insn_get_code_seg_params
+template-00315,"shrl $$12,${0:k}
+1:
+.pushsection runtime_shift_d_hash_shift,""a""
+	.long 1b - 1 - .
+.popsection","=r,0,~{dirflag},~{fpsr},~{flags}","[""SHR32ri""]",decoded,4,4,___d_drop; __d_lookup; __d_lookup_rcu
+template-00316,sidt $0,"=*m,~{dirflag},~{fpsr},~{flags}","[""SIDT64m""]",decoded,2,2,page_fault_oops; store_idt
+template-00317,sldt $0,"=*m,~{dirflag},~{fpsr},~{flags}","[""SLDT16m""]",decoded,1,1,page_fault_oops
+template-00318,sti,"~{memory},~{dirflag},~{fpsr},~{flags}","[""STI""]",decoded,312,445,___ratelimit; ___slab_alloc; __bad_area_nosemaphore
+template-00319,sti; hlt,"~{memory},~{dirflag},~{fpsr},~{flags}","[""STI"", ""HLT""]",decoded,2,2,default_idle; native_safe_halt
+template-00320,sti; mwait,"{ax},{cx},~{dirflag},~{fpsr},~{flags}","[""STI"", ""MWAITrr""]",decoded,2,2,__sti_mwait; mwait_idle
+template-00321,str $0,"=r,~{dirflag},~{fpsr},~{flags}","[""STR64r""]",decoded,1,1,page_fault_oops
+template-00322,swapgs,"~{memory},~{dirflag},~{fpsr},~{flags}","[""SWAPGS""]",decoded,2,4,__rdgsbase_inactive; __wrgsbase_inactive
+template-00323,"testb $2,$1","={@ccnz},*m,i,~{memory},~{dirflag},~{fpsr},~{flags}","[""TEST8mi""]",decoded,43,87,__bh_read; __bh_read_batch; __block_write_begin_int
+template-00324,"tzcnt $1,$0","=r,r,~{dirflag},~{fpsr},~{flags}","[""TZCNT64rr""]",decoded,322,514,__alloc_pages_slowpath; __amd_pmu_enable_all; __bpf_array_map_seq_show
+template-00325,verw $0,"*m,~{cc},~{dirflag},~{fpsr},~{flags}","[""VERWm""]",decoded,9,9,crash_nmi_callback; default_idle; early_fixup_exception
+template-00326,wbinvd,"~{memory},~{dirflag},~{fpsr},~{flags}","[""WBINVD""]",decoded,7,8,__cpa_flush_all; __wbinvd; cache_disable
+template-00327,wrfsbase $0,"r,~{memory},~{dirflag},~{fpsr},~{flags}","[""WRFSBASE64""]",decoded,4,4,__switch_to; do_arch_prctl_64; wrfsbase
+template-00328,wrgsbase $0,"r,~{memory},~{dirflag},~{fpsr},~{flags}","[""WRGSBASE64""]",decoded,1,1,__wrgsbase_inactive
+template-00329,"xaddb $0, %gs:$1","=q,=*m,0,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""XADD8rm""]",decoded,4,4,__dec_node_state; __dec_zone_state; __inc_node_state
+template-00330,"xaddl $0, %gs:$1","=r,=*m,0,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""XADD32rm""]",decoded,63,75,__bpf_local_storage_insert_cache; __bpf_prog_enter_recur; __bpf_prog_enter_recur_rcu
+template-00331,"xaddw $0, %gs:$1","=r,=*m,0,*m,~{memory},~{dirflag},~{fpsr},~{flags}","[""XADD16rm""]",decoded,1,1,choose_new_asid
+template-00332,"xchgl $0, $1","=r,=*m,0,*m,~{memory},~{cc},~{dirflag},~{fpsr},~{flags}","[""XCHG32rm""]",decoded,95,107,___ratelimit; __blkdev_direct_IO; __inet_stream_connect
+template-00333,"xchgq ${0:q}, $1","=r,=*m,0,*m,~{memory},~{cc},~{dirflag},~{fpsr},~{flags}","[""XCHG64rm""]",decoded,96,129,__attach_to_pi_owner; __bpf_get_stackid; __cpu_map_entry_replace
+template-00334,"xchgw ${0:w}, $1","=r,=*m,0,*m,~{memory},~{cc},~{dirflag},~{fpsr},~{flags}","[""XCHG16rm""]",decoded,5,6,queued_spin_lock_slowpath; resilient_queued_spin_lock_slowpath; update_last_used_idx_packed
+template-00335,xgetbv,"={ax},={dx},{cx},~{dirflag},~{fpsr},~{flags}","[""XGETBV""]",decoded,2,2,copy_fpstate_to_sigframe; xgetbv
+template-00336,xsetbv,"{ax},{dx},{cx},~{dirflag},~{fpsr},~{flags}","[""XSETBV""]",decoded,3,3,fpu__init_cpu_xstate; fpu__resume_cpu; xsetbv

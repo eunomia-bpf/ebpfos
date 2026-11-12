@@ -1,0 +1,1207 @@
+function,templates,mc_opcodes,status
+trace_event_raw_event_ext4_es_find_extent_range_enter,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_es_find_extent_range_exit,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_es_insert_delayed_extent,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_es_lookup_extent_enter,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_es_lookup_extent_exit,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_es_remove_extent,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_es_shrink,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_es_shrink_scan_exit,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_evict_inode,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_ext_convert_to_initialized_enter,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_ext_convert_to_initialized_fastpath,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_ext_handle_unwritten_extents,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_ext_load_extent,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_ext_remove_space,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_ext_remove_space_done,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_ext_rm_idx,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_ext_rm_leaf,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_ext_show_extent,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_fallocate_exit,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_fc_cleanup,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_fc_commit_start,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_fc_commit_stop,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_fc_replay,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_fc_replay_scan,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_fc_stats,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_fc_track_dentry,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_fc_track_inode,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_fc_track_range,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_forget,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_free_blocks,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_free_inode,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_fsmap_class,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_get_implied_cluster_alloc_exit,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_getfsmap_class,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_insert_range,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_invalidate_folio_op,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_journal_start_inode,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_journal_start_reserved,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_journal_start_sb,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_lazy_itable_init,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_load_inode,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_mark_inode_dirty,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_mb_discard_preallocations,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_mb_release_group_pa,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_mb_release_inode_pa,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_mballoc_alloc,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_mballoc_prealloc,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_move_extent_enter,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_move_extent_exit,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_nfs_commit_metadata,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_other_inode_update_time,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_prefetch_bitmaps,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_read_block_bitmap_load,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_remove_blocks,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_request_blocks,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_request_inode,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_shutdown,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_sync_file_enter,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_sync_file_exit,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_sync_fs,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_unlink_enter,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_unlink_exit,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_update_sb,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_writepages,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ext4_writepages_result,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_fib_table_lookup,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_file_check_and_advance_wb_err,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_filelock_lease,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_filelock_lock,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_filemap_set_wb_err,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_fill_mg_cmtime,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_finish_task_reaping,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_free_vmap_area_noflush,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_generic_add_lease,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_global_dirty_state,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_guest_halt_poll_ns,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_hrtimer_class,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_hrtimer_expire_entry,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_hrtimer_rearm,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_hrtimer_setup,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_hrtimer_start,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_icmp_send,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_inet_sk_error_report,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_inet_sock_set_state,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_initcall_finish,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_initcall_level,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_initcall_start,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_iomap_add_to_ioend,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_iomap_class,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_iomap_dio_complete,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_iomap_dio_rw_begin,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_iomap_iter,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_iomap_range_class,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_iomap_readpage_class,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ipi_send_cpu,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ipi_send_cpumask,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_irq_handler_entry,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_irq_handler_exit,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_irq_matrix_cpu,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_irq_matrix_global,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_irq_matrix_global_update,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_itimer_expire,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_itimer_state,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_jbd2_checkpoint,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_jbd2_checkpoint_stats,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_jbd2_commit,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_jbd2_end_commit,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_jbd2_handle_extend,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_jbd2_handle_start_class,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_jbd2_handle_stats,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_jbd2_journal_shrink,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_jbd2_lock_buffer_stall,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_jbd2_run_stats,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_jbd2_shrink_checkpoint_list,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_jbd2_shrink_scan_exit,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_jbd2_submit_inode_data,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_jbd2_update_log_tail,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_jbd2_write_superblock,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_kfree,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_kfree_skb,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_kmalloc,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_kmem_cache_alloc,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_kmem_cache_free,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_leases_conflict,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_locks_get_lock_context,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ma_op,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ma_read,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_ma_write,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_mark_victim,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_mem_connect,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_mem_disconnect,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_migration_pte,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_mm_calculate_totalreserve_pages,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_mm_filemap_fault,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_mm_filemap_op_page_cache,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_mm_filemap_op_page_cache_range,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_mm_lru_activate,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_mm_lru_insertion,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_mm_migrate_pages,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_mm_migrate_pages_start,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_mm_page,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_mm_page_alloc,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_mm_page_alloc_extfrag,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_mm_page_free,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_mm_page_free_batched,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_mm_page_pcpu_drain,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_mm_setup_per_zone_lowmem_reserve,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_mm_setup_per_zone_wmarks,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_mm_shrink_slab_end,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_mm_shrink_slab_start,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_mm_vmscan_direct_reclaim_begin_template,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_mm_vmscan_direct_reclaim_end_template,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_mm_vmscan_kswapd_clear_hopeless,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_mm_vmscan_kswapd_reclaim_fail,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_mm_vmscan_kswapd_sleep,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_mm_vmscan_kswapd_wake,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_mm_vmscan_lru_isolate,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_mm_vmscan_lru_shrink_active,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_mm_vmscan_lru_shrink_inactive,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_mm_vmscan_node_reclaim_begin,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_mm_vmscan_reclaim_pages,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_mm_vmscan_throttled,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_mm_vmscan_wakeup_kswapd,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_mm_vmscan_write_folio,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_mmap_lock,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_mmap_lock_acquire_returned,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_module_free,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_module_load,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_module_request,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_msr_trace_class,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_napi_poll,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_neigh__update,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_neigh_create,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_neigh_update,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_net_dev_rx_exit_template,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_net_dev_rx_verbose_template,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_net_dev_start_xmit,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_net_dev_template,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_net_dev_xmit,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_net_dev_xmit_timeout,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_netlink_extack,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_nmi_handler,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_notifier_info,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_oom_score_adj_update,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_page_cache_ra_op,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_page_cache_ra_order,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_page_cache_ra_unbounded,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_page_pool_release,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_page_pool_state_hold,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_page_pool_state_release,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_page_pool_update_nid,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_pci_hp_event,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_pcie_link_event,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_pcie_ltssm_state_transition,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_percpu_alloc_percpu,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_percpu_alloc_percpu_fail,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_percpu_create_chunk,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_percpu_destroy_chunk,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_percpu_free_percpu,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_pm_qos_update,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_pstate_sample,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_purge_vmap_area_lazy,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_qdisc_create,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_qdisc_dequeue,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_qdisc_destroy,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_qdisc_drop,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_qdisc_enqueue,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_qdisc_reset,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_rcu_stall_warning,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_rcu_utilization,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_reclaim_retry_zone,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_rss_stat,template-00005; template-00161; template-00177; template-00190; template-00274,CALL64pcrel32; DEC32m; INC32m; MOV64rm,decoded
+trace_event_raw_event_sched_kthread_stop,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_sched_kthread_stop_ret,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_sched_kthread_work_execute_end,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_sched_kthread_work_execute_start,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_sched_kthread_work_queue_work,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_sched_migrate_task,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_sched_pi_setprio,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_sched_prepare_exec,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_sched_process_exec,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_sched_process_exit,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_sched_process_fork,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_sched_process_template,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_sched_process_wait,template-00005; template-00161; template-00177; template-00190; template-00274,CALL64pcrel32; DEC32m; INC32m; MOV64rm,decoded
+trace_event_raw_event_sched_stat_runtime,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_sched_switch,template-00005; template-00115; template-00155; template-00161; template-00177; template-00190; template-00274,BSR32rr; CALL64pcrel32; DEC32m; INC32m; MOV64rm; TRAP,decoded
+trace_event_raw_event_sched_wake_idle_without_ipi,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_sched_wakeup_template,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_signal_deliver,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_signal_generate,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_sk_data_ready,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_skb_copy_datagram_iovec,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_skip_task_reaping,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_sock_exceed_buf_limit,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_sock_msg_length,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_sock_rcvqueue_full,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_softirq,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_start_task_reaping,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_suspend_resume,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_swiotlb_bounced,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_sys_enter,template-00005; template-00161; template-00177; template-00190; template-00274,CALL64pcrel32; DEC32m; INC32m; MOV64rm,decoded
+trace_event_raw_event_sys_exit,template-00005; template-00161; template-00177; template-00190; template-00274,CALL64pcrel32; DEC32m; INC32m; MOV64rm,decoded
+trace_event_raw_event_task_newtask,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_task_prctl_unknown,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_task_rename,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_tasklet,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_tcp_ao_event,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_tcp_cong_state_set,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_tcp_event_sk,template-00005; template-00161; template-00162; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_tcp_event_skb,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_tcp_hash_event,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_tcp_probe,template-00005; template-00161; template-00162; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_tcp_rcvbuf_grow,template-00005; template-00161; template-00162; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_tcp_retransmit_skb,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_tcp_retransmit_synack,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_tcp_send_reset,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_tcp_sendmsg_locked,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_timer_base_idle,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_timer_class,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_timer_expire_entry,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_timer_start,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_tlb_flush,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_udp_fail_queue_rcv_skb,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_vector_activate,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_vector_alloc,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_vector_alloc_managed,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_vector_config,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_vector_free_moved,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_vector_mod,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_vector_reserve,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_vector_setup,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_vector_teardown,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_vm_unmapped_area,template-00005; template-00161; template-00177; template-00190; template-00274,CALL64pcrel32; DEC32m; INC32m; MOV64rm,decoded
+trace_event_raw_event_wake_reaper,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_wakeup_source,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_wbc_class,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_workqueue_activate_work,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_workqueue_execute_end,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_workqueue_execute_start,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_workqueue_queue_work,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_writeback_bdi_register,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_writeback_class,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_writeback_dirty_inode_template,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_writeback_folio_template,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_writeback_inode_template,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_writeback_pages_written,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_writeback_queue_io,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_writeback_sb_inodes_requeue,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_writeback_single_inode_template,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_writeback_work_class,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_writeback_write_inode_template,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_x86_fpu,template-00005; template-00161; template-00177; template-00190; template-00274,CALL64pcrel32; DEC32m; INC32m; MOV64rm,decoded
+trace_event_raw_event_x86_irq_vector,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_xdp_bulk_tx,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_xdp_cpumap_enqueue,template-00005; template-00161; template-00177; template-00190; template-00262,CALL64pcrel32; DEC32m; INC32m; MOV32rm,decoded
+trace_event_raw_event_xdp_cpumap_kthread,template-00005; template-00161; template-00177; template-00190; template-00262,CALL64pcrel32; DEC32m; INC32m; MOV32rm,decoded
+trace_event_raw_event_xdp_devmap_xmit,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_xdp_exception,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_event_xdp_redirect_template,template-00005; template-00161; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+trace_event_raw_init,template-00004; template-00116; template-00201,LEA64r; TRAP,decoded
+trace_event_reg,template-00116,TRAP,decoded
+trace_event_trigger_enable_disable,template-00081; template-00098; template-00111,AND8mi; OR8mi; XADD32rm,decoded
+trace_event_update_all,template-00116,TRAP,decoded
+trace_events_enabled,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+trace_find_cmdline,template-00005; template-00088; template-00162; template-00177; template-00190,CALL64pcrel32; CMPXCHG32rm; DEC32m; INC32m,decoded
+trace_find_next_entry,template-00116,TRAP,decoded
+trace_fn_bin,template-00116,TRAP,decoded
+trace_fn_hex,template-00116,TRAP,decoded
+trace_fn_raw,template-00116,TRAP,decoded
+trace_fn_trace,template-00116,TRAP,decoded
+trace_func_repeats_print,template-00116,TRAP,decoded
+trace_func_repeats_raw,template-00116,TRAP,decoded
+trace_function,template-00005; template-00161; template-00176; template-00177; template-00242; template-00273; template-00274,CALL64pcrel32; DEC32m; MOV64rm; MOV8mi,decoded
+trace_get_event_file,template-00090; template-00116; template-00274,CMPXCHG64rm; MOV64rm; TRAP,decoded
+trace_get_user,template-00157,CALL64pcrel32,decoded
+trace_hwlat_print,template-00116,TRAP,decoded
+trace_hwlat_raw,template-00116,TRAP,decoded
+trace_initcall_start_cb,template-00274,MOV64rm,decoded
+trace_kprobe_create_cb,template-00116,TRAP,decoded
+trace_kprobe_error_injectable,template-00116,TRAP,decoded
+trace_kprobe_module_callback,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+trace_kprobe_on_func_entry,template-00116,TRAP,decoded
+trace_last_func_repeats,template-00005; template-00161; template-00176; template-00177; template-00242; template-00273; template-00274,CALL64pcrel32; DEC32m; MOV64rm; MOV8mi,decoded
+trace_min_max_write,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+trace_module_notify,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+trace_module_notify.8973,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+trace_options_core_write,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+trace_options_init_dentry,template-00116,TRAP,decoded
+trace_options_write,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+trace_osnoise_print,template-00116,TRAP,decoded
+trace_osnoise_raw,template-00116,TRAP,decoded
+trace_pid_list_alloc,template-00116,TRAP,decoded
+trace_pid_list_set,template-00005; template-00070; template-00116,BTS64mr; TRAP,decoded
+trace_print_bprintk_msg_only,template-00116,TRAP,decoded
+trace_print_bputs_msg_only,template-00116,TRAP,decoded
+trace_print_print,template-00116,TRAP,decoded
+trace_print_printk_msg_only,template-00116,TRAP,decoded
+trace_print_raw,template-00116,TRAP,decoded
+trace_printk_seq,template-00116,TRAP,decoded
+trace_put_event_file,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+trace_raw_data,template-00116,TRAP,decoded
+trace_raw_output_pm_qos_update_flags,template-00116,TRAP,decoded
+trace_raw_output_prep,template-00116,TRAP,decoded
+trace_rb_cpu_prepare,template-00004; template-00005; template-00028; template-00070; template-00201; template-00324,BT64mr; BTS64mr; LEA64r; TZCNT64rr,decoded
+trace_remove_event_call,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+trace_reschedule_entry,,,no_source_form
+trace_reschedule_exit,,,no_source_form
+trace_seq_acquire,template-00115; template-00116,TRAP,decoded
+trace_seq_print_sym,,,no_source_form
+trace_set_clr_event,template-00116,TRAP,decoded
+trace_set_options,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+trace_stack_print,template-00116,TRAP,decoded
+trace_timerlat_print,template-00116,TRAP,decoded
+trace_timerlat_raw,template-00116,TRAP,decoded
+trace_user_fault_get,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+trace_user_fault_init,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+trace_user_fault_put,template-00090; template-00116; template-00274,CMPXCHG64rm; MOV64rm; TRAP,decoded
+trace_user_fault_read,template-00004; template-00005; template-00042; template-00043; template-00127; template-00161; template-00162; template-00177; template-00190; template-00201; template-00262; template-00273; template-00274,CALL64pcrel32; CLAC; DEC32m; INC32m; LEA64r; MOV32rm; MOV64rm; MOVSB; STAC,decoded
+trace_user_stack_print,template-00005; template-00092; template-00116; template-00162; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m; TRAP,decoded
+trace_vbprintk,template-00005; template-00059; template-00161; template-00176; template-00177; template-00190; template-00242; template-00262; template-00273; template-00274,CALL64pcrel32; DEC32m; INC32m; MOV32rm; MOV64rm; MOV8mi; POP64r; PUSHF64,decoded
+tracefs_create_file,template-00115,TRAP,decoded
+tracefs_create_instance_dir,template-00116,TRAP,decoded
+tracefs_reconfigure,template-00005; template-00162; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+traceoff_count_func,template-00116,TRAP,decoded
+traceoff_trigger,template-00116,TRAP,decoded
+traceon_count_func,template-00116,TRAP,decoded
+traceon_trigger,template-00116,TRAP,decoded
+tracepoint_add_func,template-00004; template-00005; template-00116; template-00201; template-00208,ADD32mi8; LEA64r; TRAP,decoded
+tracepoint_module_notify,template-00090; template-00116; template-00274,CMPXCHG64rm; MOV64rm; TRAP,decoded
+tracepoint_printk_sysctl,template-00004; template-00090; template-00116; template-00201; template-00274,CMPXCHG64rm; LEA64r; MOV64rm; TRAP,decoded
+tracepoint_probe_register_prio,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+tracepoint_probe_register_prio_may_exist,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+tracepoint_probe_unregister,template-00004; template-00005; template-00090; template-00116; template-00201; template-00208; template-00274,ADD32mi8; CMPXCHG64rm; LEA64r; MOV64rm; TRAP,decoded
+tracer_alloc_buffers,template-00156,BSR64rr,decoded
+tracer_init_tracefs,template-00116; template-00324,TRAP; TZCNT64rr,decoded
+tracer_init_tracefs_work_func,,,no_source_form
+tracer_tracing_disable,template-00095; template-00116,INC32m; TRAP,decoded
+tracer_tracing_enable,template-00091; template-00116,DEC32m; TRAP,decoded
+tracing_buffers_ioctl,template-00090; template-00111; template-00274,CMPXCHG64rm; MOV64rm; XADD32rm,decoded
+tracing_buffers_mmap_close,template-00116,TRAP,decoded
+tracing_buffers_open,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+tracing_buffers_read,template-00042; template-00043; template-00090; template-00116; template-00127; template-00224; template-00274,CALL64pcrel32; CLAC; CMPXCHG64rm; MOV64ri; MOV64rm; MOVSB; STAC; TRAP,decoded
+tracing_buffers_release,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+tracing_buffers_splice_read,template-00028; template-00090; template-00274,BT64mr; CMPXCHG64rm; MOV64rm,decoded
+tracing_entries_read,template-00090; template-00274; template-00324,CMPXCHG64rm; MOV64rm; TZCNT64rr,decoded
+tracing_err_log_seq_start,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+tracing_err_log_seq_stop,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+tracing_event_time_stamp,template-00005; template-00161; template-00177; template-00190; template-00273,CALL64pcrel32; DEC32m; INC32m; MOV64rm,decoded
+tracing_gen_ctx_irq_test,template-00262; template-00274,MOV32rm; MOV64rm,decoded
+tracing_init_dentry,template-00116,TRAP,decoded
+tracing_log_err,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+tracing_mark_open,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+tracing_mark_raw_write,template-00005; template-00161; template-00162; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+tracing_mark_release,,,no_source_form
+tracing_mark_write,template-00005; template-00161; template-00162; template-00177; template-00190; template-00202,CALL64pcrel32; DEC32m; INC32m; LEA64r,decoded
+tracing_open_file_tr,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+tracing_open_pipe,template-00028; template-00070; template-00090; template-00274,BT64mr; BTS64mr; CMPXCHG64rm; MOV64rm,decoded
+tracing_read_pipe,template-00004; template-00090; template-00201; template-00274,CMPXCHG64rm; LEA64r; MOV64rm,decoded
+tracing_record_cmdline,template-00242; template-00246,MOV8mi; MOV8rm,decoded
+tracing_record_taskinfo,template-00005; template-00242; template-00246,MOV8mi; MOV8rm,decoded
+tracing_record_taskinfo_sched_switch,template-00005; template-00242; template-00246,MOV8mi; MOV8rm,decoded
+tracing_release,template-00090; template-00274; template-00324,CMPXCHG64rm; MOV64rm; TZCNT64rr,decoded
+tracing_release_pipe,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+tracing_reset_all_online_cpus,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+tracing_reset_cpu,template-00091; template-00095,DEC32m; INC32m,decoded
+tracing_reset_online_cpus,template-00091; template-00095,DEC32m; INC32m,decoded
+tracing_resize_ring_buffer,template-00028; template-00090; template-00274,BT64mr; CMPXCHG64rm; MOV64rm,decoded
+tracing_saved_cmdlines_size_read,template-00005; template-00088; template-00162; template-00177; template-00190,CALL64pcrel32; CMPXCHG32rm; DEC32m; INC32m,decoded
+tracing_saved_cmdlines_size_write,template-00005; template-00088; template-00156; template-00162; template-00177; template-00190,BSR64rr; CALL64pcrel32; CMPXCHG32rm; DEC32m; INC32m,decoded
+tracing_set_clock,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+tracing_set_cpumask,template-00005; template-00028; template-00088; template-00091; template-00095; template-00164; template-00318; template-00324,BT64mr; CLI; CMPXCHG32rm; DEC32m; INC32m; STI; TZCNT64rr,decoded
+tracing_set_trace_read,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+tracing_set_tracer,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+tracing_snapshot,template-00004; template-00201,LEA64r,decoded
+tracing_snapshot_alloc,template-00004; template-00201,LEA64r,decoded
+tracing_splice_read_pipe,template-00090; template-00092; template-00274,CMPXCHG64rm; DEC32m; MOV64rm,decoded
+tracing_start_sched_switch,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+tracing_start_tr,template-00005; template-00088; template-00091; template-00116,CMPXCHG32rm; DEC32m; TRAP,decoded
+tracing_stat_open,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+tracing_stat_release,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+tracing_stats_read,template-00005; template-00028; template-00161; template-00177; template-00190,BT64mr; CALL64pcrel32; DEC32m; INC32m,decoded
+tracing_stop_sched_switch,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+tracing_stop_tr,template-00005; template-00088; template-00095,CMPXCHG32rm; INC32m,decoded
+tracing_thresh_write,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+tracing_time_stamp_mode_show,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+tracing_total_entries_read,template-00090; template-00274; template-00324,CMPXCHG64rm; MOV64rm; TZCNT64rr,decoded
+tracing_trace_options_show,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+tracing_update_buffers,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+tracing_wait_pipe,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+traffic_class_show,template-00115,TRAP,decoded
+transfer_pid,template-00005; template-00116,TRAP,decoded
+trie_delete_elem,template-00005; template-00059; template-00088; template-00162; template-00164; template-00176; template-00177; template-00190; template-00271; template-00273; template-00318; template-00330,CALL64pcrel32; CLI; CMPXCHG32rm; DEC32m; INC32m; MOV64mr; MOV64rm; POP64r; PUSHF64; STI; XADD32rm,decoded
+trie_update_elem,template-00005; template-00059; template-00088; template-00162; template-00164; template-00176; template-00177; template-00190; template-00271; template-00273; template-00318; template-00330,CALL64pcrel32; CLI; CMPXCHG32rm; DEC32m; INC32m; MOV64mr; MOV64rm; POP64r; PUSHF64; STI; XADD32rm,decoded
+trigger_data_free_init,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+trigger_kthread_fn,template-00274; template-00332; template-00333,MOV64rm; XCHG32rm; XCHG64rm,decoded
+trigger_next,template-00116,TRAP,decoded
+trigger_process_regex,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+trigger_rx_softirq,template-00005; template-00292,OR16mi8,decoded
+trigger_show,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+trigger_sigsys,template-00274,MOV64rm,decoded
+trigger_start,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+trigger_stop,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+truncate_inode_pages_final,template-00098,OR8mi,decoded
+truncate_inode_pages_range,template-00071; template-00092; template-00113,BTS64mi8; DEC32m; XOR8mi,decoded
+truncate_inode_partial_folio,template-00115; template-00116,TRAP,decoded
+try_break_deleg,template-00005; template-00111; template-00116; template-00208,ADD32mi8; TRAP; XADD32rm,decoded
+try_fill_recv,template-00038; template-00112; template-00115; template-00116,INC64m; TRAP; XADD64rm,decoded
+try_grab_folio,template-00075; template-00116,ADD32mr; TRAP,decoded
+try_grab_folio_fast,template-00075; template-00088; template-00106; template-00116,ADD32mr; CMPXCHG32rm; SUB32mr; TRAP,decoded
+try_to_claim_block,template-00098,OR8mi,decoded
+try_to_free_buffers,template-00115; template-00116,TRAP,decoded
+try_to_free_pages,template-00116; template-00274,MOV64rm; TRAP,decoded
+try_to_free_pmd_page,template-00081; template-00115,AND8mi; TRAP,decoded
+try_to_generate_entropy,template-00005; template-00054; template-00162; template-00177; template-00190; template-00262; template-00274; template-00306; template-00324,CALL64pcrel32; DEC32m; INC32m; MOV32rm; MOV64rm; POPCNT64rr; RDTSC; TZCNT64rr,decoded
+try_to_migrate,template-00116,TRAP,decoded
+try_to_migrate_one,template-00005; template-00051; template-00081; template-00092; template-00116; template-00162; template-00177; template-00208; template-00333,ADD32mi8; AND8mi; CALL64pcrel32; DEC32m; JCC_1; JMP_1; TEST8mi; TRAP; XCHG64rm,decoded
+try_to_take_rt_mutex,template-00090; template-00115; template-00333,CMPXCHG64rm; TRAP; XCHG64rm,decoded
+try_to_unlazy,template-00005; template-00115; template-00162; template-00177,CALL64pcrel32; DEC32m; TRAP,decoded
+try_to_unlazy_next,template-00005; template-00162; template-00177,CALL64pcrel32; DEC32m,decoded
+try_to_unmap_flush,template-00274,MOV64rm,decoded
+try_to_unmap_flush_dirty,template-00274,MOV64rm,decoded
+try_to_unmap_one,template-00005; template-00034; template-00051; template-00098; template-00106; template-00116; template-00162; template-00177; template-00208; template-00333,ADD32mi8; BTS64mr; CALL64pcrel32; DEC32m; JCC_1; JMP_1; OR8mi; SUB32mr; TEST8mi; TRAP; XCHG64rm,decoded
+try_to_wake_up,template-00005; template-00091; template-00116; template-00162; template-00176; template-00177; template-00190; template-00274; template-00300,CALL64pcrel32; DEC32m; INC32m; MOV64rm; PAUSE; TRAP,decoded
+tsa_apply_mitigation,template-00098; template-00116,OR8mi; TRAP,decoded
+tsc_cs_tick_stable,template-00164; template-00318,CLI; STI,decoded
+tsc_enable_sched_clock,template-00004; template-00116; template-00201,LEA64r; TRAP,decoded
+tsc_read_refs,template-00253; template-00306,MOV32rm; RDTSC,decoded
+tsc_refine_calibration_work,template-00059; template-00164; template-00253; template-00262; template-00318; template-00324,CLI; MOV32rm; POP64r; PUSHF64; STI; TZCNT64rr,decoded
+tsc_restore_sched_clock_state,template-00059; template-00164; template-00270; template-00318; template-00324,CLI; MOV64mi32; POP64r; PUSHF64; STI; TZCNT64rr,decoded
+tsc_store_and_check_tsc_adjust,template-00133; template-00135; template-00262; template-00273; template-00324,MOV32rm; MOV64rm; RDMSR; TZCNT64rr; WRMSR,decoded
+tsc_sync_check_timer_fn,template-00262; template-00324,MOV32rm; TZCNT64rr,decoded
+tsc_verify_tsc_adjust,template-00133; template-00135; template-00262; template-00273,MOV32rm; MOV64rm; RDMSR; WRMSR,decoded
+tsx_clear_cpuid,template-00051; template-00133; template-00135,JCC_1; JMP_1; RDMSR; TEST8mi; WRMSR,decoded
+tsx_disable,template-00133; template-00135,RDMSR; WRMSR,decoded
+tsx_enable,template-00133; template-00135,RDMSR; WRMSR,decoded
+tsx_init,template-00098; template-00116,OR8mi; TRAP,decoded
+ttwu_do_activate,template-00091,DEC32m,decoded
+ttwu_queue_wakelist,template-00028; template-00262,BT64mr; MOV32rm,decoded
+tty_buffer_flush,template-00005; template-00090; template-00091; template-00095; template-00274,CMPXCHG64rm; DEC32m; INC32m; MOV64rm,decoded
+tty_buffer_free,template-00090; template-00111; template-00116,CMPXCHG64rm; TRAP; XADD32rm,decoded
+tty_buffer_free_all,template-00004; template-00201; template-00332; template-00333,LEA64r; XCHG32rm; XCHG64rm,decoded
+tty_buffer_lock_exclusive,template-00090; template-00095; template-00274,CMPXCHG64rm; INC32m; MOV64rm,decoded
+tty_buffer_unlock_exclusive,template-00090; template-00091; template-00274,CMPXCHG64rm; DEC32m; MOV64rm,decoded
+tty_dev_name_to_number,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+tty_do_resize,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+tty_driver_kref_put,template-00004; template-00005; template-00111; template-00201,LEA64r; XADD32rm,decoded
+tty_driver_lookup_tty,template-00004; template-00111; template-00201,LEA64r; XADD32rm,decoded
+tty_get_pgrp,template-00004; template-00111; template-00201,LEA64r; XADD32rm,decoded
+tty_init_dev,template-00004; template-00201,LEA64r,decoded
+tty_ioctl,template-00042; template-00043; template-00081; template-00090; template-00098; template-00112; template-00127; template-00157; template-00159; template-00224; template-00274,AND8mi; CALL64pcrel32; CLAC; CMPXCHG64rm; MOV64ri; MOV64rm; MOVSB; OR8mi; STAC; XADD64rm,decoded
+tty_jobctrl_ioctl,template-00005; template-00157; template-00159; template-00162; template-00177; template-00190; template-00274,CALL64pcrel32; DEC32m; INC32m; MOV64rm,decoded
+tty_kclose,template-00081; template-00090; template-00274,AND8mi; CMPXCHG64rm; MOV64rm,decoded
+tty_kopen,template-00090; template-00098; template-00274,CMPXCHG64rm; MOV64rm; OR8mi,decoded
+tty_kref_get,template-00004; template-00111; template-00201,LEA64r; XADD32rm,decoded
+tty_kref_put,template-00004; template-00005; template-00111; template-00201,LEA64r; XADD32rm,decoded
+tty_ldisc_close,template-00081; template-00116,AND8mi; TRAP,decoded
+tty_ldisc_deref,template-00112,XADD64rm,decoded
+tty_ldisc_flush,template-00112,XADD64rm,decoded
+tty_ldisc_get,template-00274,MOV64rm,decoded
+tty_ldisc_hangup,template-00081; template-00112; template-00116,AND8mi; TRAP; XADD64rm,decoded
+tty_ldisc_lock,template-00098,OR8mi,decoded
+tty_ldisc_open,template-00071; template-00081; template-00116,AND8mi; BTS64mi8; TRAP,decoded
+tty_ldisc_put,template-00116,TRAP,decoded
+tty_ldisc_reinit,template-00115,TRAP,decoded
+tty_ldisc_release,template-00098; template-00112; template-00116,OR8mi; TRAP; XADD64rm,decoded
+tty_ldisc_unlock,template-00081; template-00112,AND8mi; XADD64rm,decoded
+tty_lock,template-00004; template-00090; template-00111; template-00201; template-00274,CMPXCHG64rm; LEA64r; MOV64rm; XADD32rm,decoded
+tty_lock_interruptible,template-00004; template-00090; template-00111; template-00201; template-00274,CMPXCHG64rm; LEA64r; MOV64rm; XADD32rm,decoded
+tty_lookup_driver,template-00004; template-00111; template-00201,LEA64r; XADD32rm,decoded
+tty_mode_ioctl,template-00157; template-00159; template-00274,CALL64pcrel32; MOV64rm,decoded
+tty_open,template-00081; template-00090; template-00274,AND8mi; CMPXCHG64rm; MOV64rm,decoded
+tty_open_proc_set_tty,template-00274,MOV64rm,decoded
+tty_perform_flush,template-00112,XADD64rm,decoded
+tty_poll,template-00112,XADD64rm,decoded
+tty_port_alloc_xmit_buf,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+tty_port_block_til_ready,template-00098; template-00274,MOV64rm; OR8mi,decoded
+tty_port_close,template-00098,OR8mi,decoded
+tty_port_close_end,template-00081,AND8mi,decoded
+tty_port_default_lookahead_buf,template-00112,XADD64rm,decoded
+tty_port_default_receive_buf,template-00112,XADD64rm,decoded
+tty_port_free_xmit_buf,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+tty_port_hangup,template-00081; template-00098,AND8mi; OR8mi,decoded
+tty_port_link_device,template-00116,TRAP,decoded
+tty_port_open,template-00081; template-00090; template-00098; template-00274,AND8mi; CMPXCHG64rm; MOV64rm; OR8mi,decoded
+tty_port_put,template-00004; template-00005; template-00111; template-00116; template-00201,LEA64r; TRAP; XADD32rm,decoded
+tty_port_register_device_attr,template-00116,TRAP,decoded
+tty_port_register_device_attr_serdev,template-00116,TRAP,decoded
+tty_port_shutdown,template-00081; template-00090; template-00274,AND8mi; CMPXCHG64rm; MOV64rm,decoded
+tty_port_tty_get,template-00004; template-00111; template-00201,LEA64r; XADD32rm,decoded
+tty_port_tty_set,template-00004; template-00111; template-00201,LEA64r; XADD32rm,decoded
+tty_read,template-00003; template-00004; template-00112; template-00201,LEA64r; XADD64rm,decoded
+tty_register_driver,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+tty_release_struct,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+tty_reopen,template-00112; template-00274,MOV64rm; XADD64rm,decoded
+tty_send_xchar,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+tty_set_ldisc,template-00081; template-00112,AND8mi; XADD64rm,decoded
+tty_set_termios,template-00112; template-00116,TRAP; XADD64rm,decoded
+tty_signal_session_leader,template-00004; template-00111; template-00201,LEA64r; XADD32rm,decoded
+tty_standard_install,template-00004; template-00111; template-00201,LEA64r; XADD32rm,decoded
+tty_throttle_safe,template-00090; template-00098; template-00274,CMPXCHG64rm; MOV64rm; OR8mi,decoded
+tty_unlock,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+tty_unlock_slave,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+tty_unregister_driver,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+tty_unthrottle,template-00067,BTR64mi8,decoded
+tty_unthrottle_safe,template-00081; template-00090; template-00274,AND8mi; CMPXCHG64rm; MOV64rm,decoded
+tty_wait_until_sent,template-00274,MOV64rm,decoded
+tty_wakeup,template-00112,XADD64rm,decoded
+tty_write,,,no_source_form
+tty_write_lock,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+tty_write_unlock,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+turbo_disabled,template-00134,RDMSR; XOR32rr,decoded
+tx_aborted_errors_show,,,no_source_form
+tx_bytes_show,,,no_source_form
+tx_carrier_errors_show,,,no_source_form
+tx_compressed_show,,,no_source_form
+tx_dropped_show,,,no_source_form
+tx_errors_show,,,no_source_form
+tx_fifo_errors_show,,,no_source_form
+tx_heartbeat_errors_show,,,no_source_form
+tx_maxrate_show,,,no_source_form
+tx_maxrate_store,template-00090; template-00115; template-00274,CMPXCHG64rm; MOV64rm; TRAP,decoded
+tx_may_stop,template-00038; template-00098,INC64m; OR8mi,decoded
+tx_packets_show,,,no_source_form
+tx_queue_len_show,template-00005; template-00162; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+tx_queue_len_store,template-00274,MOV64rm,decoded
+tx_timeout_show,,,no_source_form
+tx_window_errors_show,,,no_source_form
+type_show.12526,,,no_source_form
+type_show.27718,,,no_source_form
+type_show.29352,template-00005; template-00162; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+type_show.4777,,,no_source_form
+type_show.5920,,,no_source_form
+type_store,template-00274,MOV64rm,decoded
+uart_break_ctl,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+uart_carrier_raised,template-00088; template-00092; template-00116; template-00300,CMPXCHG32rm; DEC32m; PAUSE; TRAP,decoded
+uart_chars_in_buffer,template-00088; template-00092; template-00300,CMPXCHG32rm; DEC32m; PAUSE,decoded
+uart_dtr_rts,template-00088; template-00092,CMPXCHG32rm; DEC32m,decoded
+uart_flush_buffer,template-00088; template-00092; template-00116; template-00300,CMPXCHG32rm; DEC32m; PAUSE; TRAP,decoded
+uart_free_xmit_buf,template-00088; template-00092; template-00300,CMPXCHG32rm; DEC32m; PAUSE,decoded
+uart_get_icount,template-00088; template-00092; template-00300,CMPXCHG32rm; DEC32m; PAUSE,decoded
+uart_get_info,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+uart_get_iso7816_config,template-00042; template-00043; template-00127; template-00224; template-00300,CALL64pcrel32; CLAC; MOV64ri; MOVSB; PAUSE; STAC,decoded
+uart_get_lsr_info,template-00159,CALL64pcrel32,decoded
+uart_get_rs485_config,template-00042; template-00043; template-00127; template-00224; template-00300,CALL64pcrel32; CLAC; MOV64ri; MOVSB; PAUSE; STAC,decoded
+uart_handle_cts_change,template-00115,TRAP,decoded
+uart_handle_dcd_change,template-00112,XADD64rm,decoded
+uart_hangup,template-00004; template-00081; template-00090; template-00201; template-00274,AND8mi; CMPXCHG64rm; LEA64r; MOV64rm,decoded
+uart_ioctl,template-00088; template-00090; template-00092; template-00098; template-00274; template-00300; template-00332,CMPXCHG32rm; CMPXCHG64rm; DEC32m; MOV64rm; OR8mi; PAUSE; XCHG32rm,decoded
+uart_port_activate,template-00098,OR8mi,decoded
+uart_proc_show,template-00090; template-00274; template-00300,CMPXCHG64rm; MOV64rm; PAUSE,decoded
+uart_put_char,template-00005; template-00088; template-00092; template-00300,CMPXCHG32rm; DEC32m; PAUSE,decoded
+uart_register_driver,template-00115,TRAP,decoded
+uart_resume_port,template-00081; template-00090; template-00098; template-00274; template-00300,AND8mi; CMPXCHG64rm; MOV64rm; OR8mi; PAUSE,decoded
+uart_rs485_config,template-00116; template-00300,PAUSE; TRAP,decoded
+uart_send_xchar,template-00088; template-00092; template-00300,CMPXCHG32rm; DEC32m; PAUSE,decoded
+uart_set_info_user,template-00090; template-00098; template-00274,CMPXCHG64rm; MOV64rm; OR8mi,decoded
+uart_set_iso7816_config,template-00042; template-00043; template-00127; template-00224; template-00300,CALL64pcrel32; CLAC; MOV64ri; MOVSB; PAUSE; STAC,decoded
+uart_set_ldisc,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+uart_set_rs485_config,template-00042; template-00043; template-00116; template-00127; template-00224; template-00300,CALL64pcrel32; CLAC; MOV64ri; MOVSB; PAUSE; STAC; TRAP,decoded
+uart_set_termios,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+uart_shutdown,template-00081; template-00098,AND8mi; OR8mi,decoded
+uart_start,template-00088; template-00092; template-00300,CMPXCHG32rm; DEC32m; PAUSE,decoded
+uart_startup,template-00088; template-00092; template-00098; template-00274; template-00300,CMPXCHG32rm; DEC32m; MOV64rm; OR8mi; PAUSE,decoded
+uart_stop,template-00088; template-00092; template-00300,CMPXCHG32rm; DEC32m; PAUSE,decoded
+uart_suspend_port,template-00081; template-00090; template-00098; template-00274; template-00300,AND8mi; CMPXCHG64rm; MOV64rm; OR8mi; PAUSE,decoded
+uart_throttle,template-00088; template-00092,CMPXCHG32rm; DEC32m,decoded
+uart_tiocmget,template-00090; template-00274; template-00300,CMPXCHG64rm; MOV64rm; PAUSE,decoded
+uart_tiocmset,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+uart_tty_port_shutdown,template-00004; template-00081; template-00201; template-00300,AND8mi; LEA64r; PAUSE,decoded
+uart_unthrottle,template-00088; template-00092,CMPXCHG32rm; DEC32m,decoded
+uart_wait_until_sent,template-00088; template-00092; template-00274,CMPXCHG32rm; DEC32m; MOV64rm,decoded
+uart_write,template-00005; template-00088; template-00092; template-00116; template-00300,CMPXCHG32rm; DEC32m; PAUSE; TRAP,decoded
+uart_write_room,template-00088; template-00092; template-00300,CMPXCHG32rm; DEC32m; PAUSE,decoded
+uart_write_wakeup,template-00115,TRAP,decoded
+udp4_lib_lookup2,template-00005; template-00162; template-00177; template-00190; template-00262,CALL64pcrel32; DEC32m; INC32m; MOV32rm,decoded
+udp_abort,template-00274,MOV64rm,decoded
+udp_bpf_ioctl,template-00004; template-00005; template-00088; template-00111; template-00162; template-00177; template-00190; template-00201,CALL64pcrel32; CMPXCHG32rm; DEC32m; INC32m; LEA64r; XADD32rm,decoded
+udp_bpf_recvmsg,template-00004; template-00005; template-00081; template-00088; template-00098; template-00111; template-00162; template-00177; template-00190; template-00201; template-00274,AND8mi; CALL64pcrel32; CMPXCHG32rm; DEC32m; INC32m; LEA64r; MOV64rm; OR8mi; XADD32rm,decoded
+udp_bpf_update_proto,template-00005; template-00081,AND8mi,decoded
+udp_destroy_sock,template-00033,BTS64mi8,decoded
+udp_encap_disable,template-00004; template-00091; template-00201,DEC32m; LEA64r,decoded
+udp_encap_enable,template-00004; template-00088; template-00201,CMPXCHG32rm; LEA64r,decoded
+udp_err,template-00191,INC64m,decoded
+udp_init_sock,template-00098,OR8mi,decoded
+udp_lib_get_port,template-00004; template-00005; template-00028; template-00033; template-00111; template-00190; template-00201,BT64mr; BTS64mi8; INC32m; LEA64r; XADD32rm,decoded
+udp_lib_getsockopt,template-00042; template-00043; template-00127; template-00157; template-00159; template-00224,CALL64pcrel32; CLAC; MOV64ri; MOVSB; STAC,decoded
+udp_lib_hash,template-00115,TRAP,decoded
+udp_lib_lport_inuse,template-00034,BTS64mr,decoded
+udp_lib_setsockopt,template-00071; template-00081; template-00098; template-00274,AND8mi; BTS64mi8; MOV64rm; OR8mi,decoded
+udp_lib_unhash,template-00004; template-00111; template-00176; template-00201,DEC32m; LEA64r; XADD32rm,decoded
+udp_pernet_init,template-00155; template-00156; template-00274,BSR32rr; BSR64rr; MOV64rm,decoded
+udp_queue_rcv_one_skb,template-00074; template-00191; template-00262,ADD32mi8; INC64m; MOV32rm,decoded
+udp_queue_rcv_skb,template-00075; template-00115; template-00146,ADD32mr; ADD64mr; TRAP,decoded
+udp_rcv,template-00004; template-00005; template-00020; template-00021; template-00074; template-00111; template-00116; template-00144; template-00191; template-00201,ADC32ri; ADC32ri8; ADC32rr; ADD32mi8; ADD32rr; INC64m; LEA64r; TRAP; XADD32rm,decoded
+udp_read_skb,template-00004; template-00074; template-00088; template-00115; template-00116; template-00191; template-00201,ADD32mi8; CMPXCHG32rm; INC64m; LEA64r; TRAP,decoded
+udp_recvmsg,template-00074; template-00116; template-00191,ADD32mi8; INC64m; TRAP,decoded
+udp_send_skb,template-00020; template-00021; template-00144; template-00191,ADC32ri; ADC32ri8; ADC32rr; ADD32rr; INC64m,decoded
+udp_sendmsg,template-00005; template-00162; template-00177; template-00190; template-00191; template-00333,CALL64pcrel32; DEC32m; INC32m; INC64m; XCHG64rm,decoded
+udp_sk_rx_dst_set,template-00076; template-00333,ADD32mi8; XCHG64rm,decoded
+uevent_net_exit,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+uevent_net_init,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+uevent_net_rcv_skb,template-00112; template-00115,TRAP; XADD64rm,decoded
+uevent_seqnum_show,,,no_source_form
+uevent_show,,,no_source_form
+uid_hash_find,template-00004; template-00111; template-00201,LEA64r; XADD32rm,decoded
+uid_show,,,no_source_form
+umh_complete,template-00333,XCHG64rm,decoded
+umount_check,template-00004; template-00201,LEA64r,decoded
+umount_one,template-00116,TRAP,decoded
+umwait_cpu_offline,template-00135,WRMSR,decoded
+umwait_cpu_online,template-00164; template-00318,CLI; STI,decoded
+umwait_init,template-00133,RDMSR,decoded
+umwait_update_control_msr,template-00135,WRMSR,decoded
+unbind_clocksource_store,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+unbind_device_store,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+unbind_worker,template-00116,TRAP,decoded
+unbound_wq_update_pwq,template-00090; template-00116; template-00274,CMPXCHG64rm; MOV64rm; TRAP,decoded
+unit_alloc,template-00037; template-00040; template-00059; template-00116; template-00164; template-00318,CLI; DEC64m; POP64r; PUSHF64; STI; TRAP; XADD64rm,decoded
+unit_free,template-00037; template-00040; template-00059; template-00090; template-00164; template-00318,CLI; CMPXCHG64rm; DEC64m; POP64r; PUSHF64; STI; XADD64rm,decoded
+unit_free_rcu,template-00037; template-00040; template-00059; template-00090; template-00164; template-00318,CLI; CMPXCHG64rm; DEC64m; POP64r; PUSHF64; STI; XADD64rm,decoded
+univ8250_release_irq,template-00090; template-00116; template-00274,CMPXCHG64rm; MOV64rm; TRAP,decoded
+univ8250_setup_irq,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+unix_accept,template-00005; template-00098; template-00116,OR8mi; TRAP,decoded
+unix_autobind,template-00004; template-00005; template-00021; template-00090; template-00111; template-00201; template-00274,ADC32ri; ADD32rr; CMPXCHG64rm; LEA64r; MOV64rm; XADD32rm,decoded
+unix_bind,template-00004; template-00005; template-00021; template-00090; template-00111; template-00190; template-00201; template-00274,ADC32ri; ADD32rr; CMPXCHG64rm; INC32m; LEA64r; MOV64rm; XADD32rm,decoded
+unix_bpf_recvmsg,template-00004; template-00005; template-00081; template-00088; template-00090; template-00098; template-00111; template-00162; template-00177; template-00190; template-00201; template-00274,AND8mi; CALL64pcrel32; CMPXCHG32rm; CMPXCHG64rm; DEC32m; INC32m; LEA64r; MOV64rm; OR8mi; XADD32rm,decoded
+unix_create,template-00098,OR8mi,decoded
+unix_create1,template-00093; template-00097; template-00190,DEC64m; INC32m; INC64m,decoded
+unix_dgram_bpf_update_proto,template-00005; template-00081,AND8mi,decoded
+unix_dgram_connect,template-00004; template-00005; template-00111; template-00201,LEA64r; XADD32rm,decoded
+unix_dgram_poll,template-00098; template-00208,ADD32mi8; OR8mi,decoded
+unix_dgram_sendmsg,template-00274,MOV64rm,decoded
+unix_find_other,template-00004; template-00005; template-00021; template-00111; template-00190; template-00201; template-00274,ADC32ri; ADD32rr; INC32m; LEA64r; MOV64rm; XADD32rm,decoded
+unix_getname,template-00004; template-00005; template-00111; template-00201,LEA64r; XADD32rm,decoded
+unix_ioctl,template-00005; template-00159; template-00274,CALL64pcrel32; MOV64rm,decoded
+unix_listen,template-00004; template-00078; template-00111; template-00201; template-00274,ADD64mi8; LEA64r; MOV64rm; XADD32rm,decoded
+unix_maybe_add_creds,template-00004; template-00111; template-00201; template-00274,LEA64r; MOV64rm; XADD32rm,decoded
+unix_orphan_scm,template-00104,SUB32mr,decoded
+unix_peer_get,template-00004; template-00111; template-00201,LEA64r; XADD32rm,decoded
+unix_read_skb,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+unix_release_sock,template-00004; template-00005; template-00033; template-00111; template-00162; template-00177; template-00190; template-00201,BTS64mi8; CALL64pcrel32; DEC32m; INC32m; LEA64r; XADD32rm,decoded
+unix_scm_to_skb,template-00004; template-00111; template-00201; template-00274,LEA64r; MOV64rm; XADD32rm,decoded
+unix_shutdown,template-00004; template-00005; template-00111; template-00162; template-00177; template-00190; template-00201,CALL64pcrel32; DEC32m; INC32m; LEA64r; XADD32rm,decoded
+unix_skb_to_scm,template-00004; template-00111; template-00201,LEA64r; XADD32rm,decoded
+unix_sock_destructor,template-00004; template-00005; template-00093; template-00111; template-00176; template-00201,DEC32m; DEC64m; LEA64r; XADD32rm,decoded
+unix_socketpair,template-00004; template-00078; template-00111; template-00201; template-00274,ADD64mi8; LEA64r; MOV64rm; XADD32rm,decoded
+unix_stream_bpf_update_proto,template-00004; template-00005; template-00081; template-00111; template-00201,AND8mi; LEA64r; XADD32rm,decoded
+unix_stream_connect,template-00004; template-00005; template-00078; template-00111; template-00201; template-00274,ADD64mi8; LEA64r; MOV64rm; XADD32rm,decoded
+unix_stream_read_generic,template-00005; template-00081; template-00090; template-00098; template-00104; template-00274; template-00332,AND8mi; CMPXCHG64rm; MOV64rm; OR8mi; SUB32mr; XCHG32rm,decoded
+unix_stream_read_skb,template-00090; template-00274; template-00332,CMPXCHG64rm; MOV64rm; XCHG32rm,decoded
+unix_stream_sendmsg,template-00274,MOV64rm,decoded
+unix_wait_for_peer,template-00274,MOV64rm,decoded
+unix_write_space,template-00005; template-00162; template-00177; template-00190; template-00208,ADD32mi8; CALL64pcrel32; DEC32m; INC32m,decoded
+unknown_nmi_error,template-00143; template-00190; template-00262,ADD32mr; INC32m; MOV32rm,decoded
+unlink_anon_vmas,template-00092; template-00116,DEC32m; TRAP,decoded
+unlist_netdevice,template-00004; template-00201,LEA64r,decoded
+unlock_ExtINT_logic,template-00116; template-00188; template-00294,IN8ri; OUT8ir; TRAP,decoded
+unlock_buffer,template-00005; template-00081,AND8mi,decoded
+unlock_ctx_vma,template-00004; template-00005; template-00111; template-00201,LEA64r; XADD32rm,decoded
+unlock_device_hotplug,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+unlock_new_inode,template-00116,TRAP,decoded
+unlock_page,template-00113,XOR8mi,decoded
+unlock_rename,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+unlock_two_nondirectories,template-00116,TRAP,decoded
+unmap_mapping_range_tree,,,no_source_form
+unmap_region,,,no_source_form
+unmapped_area,template-00274,MOV64rm,decoded
+unmapped_area_topdown,template-00274,MOV64rm,decoded
+unmark_stack_slots_dynptr,template-00004; template-00116; template-00201,LEA64r; TRAP,decoded
+unmark_stack_slots_iter,template-00116,TRAP,decoded
+unmask_8259A,template-00294,OUT8ir,decoded
+unmask_8259A_irq,template-00294,OUT8ir,decoded
+unpin_folios,template-00116,TRAP,decoded
+unpin_user_pages,template-00116,TRAP,decoded
+unplug_port,template-00004; template-00005; template-00111; template-00201,LEA64r; XADD32rm,decoded
+unregister_blkdev,template-00090; template-00116; template-00274,CMPXCHG64rm; MOV64rm; TRAP,decoded
+unregister_console,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+unregister_console_locked,template-00028; template-00262,BT64mr; MOV32rm,decoded
+unregister_event_command,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+unregister_fib_notifier,template-00005; template-00162; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+unregister_ftrace_export,template-00004; template-00005; template-00090; template-00091; template-00201; template-00274,CMPXCHG64rm; DEC32m; LEA64r; MOV64rm,decoded
+unregister_kprobes,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+unregister_kretprobes,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+unregister_netdevice_many_notify,template-00004; template-00034; template-00075; template-00090; template-00111; template-00115; template-00116; template-00201; template-00274; template-00324,ADD32mr; BTS64mr; CMPXCHG64rm; LEA64r; MOV64rm; TRAP; TZCNT64rr; XADD32rm,decoded
+unregister_netdevice_queue,template-00004; template-00201,LEA64r,decoded
+unregister_netdevice_queued,template-00004; template-00201,LEA64r,decoded
+unregister_nmi_handler,template-00004; template-00201; template-00262,LEA64r; MOV32rm,decoded
+unregister_pidns_sysctls,template-00116,TRAP,decoded
+unregister_stat_tracer,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+unregister_sys_off_handler,template-00116,TRAP,decoded
+unregister_syscore,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+unregister_tracepoint_module_notifier,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+unreserve_highatomic_pageblock,template-00116,TRAP,decoded
+unshare_fd,template-00274,MOV64rm,decoded
+unshare_files,template-00274,MOV64rm,decoded
+unshare_fs_struct,template-00274,MOV64rm,decoded
+unshare_nsproxy_namespaces,template-00274,MOV64rm,decoded
+unshare_userns,template-00109,SUB64mi8,decoded
+unuse_temporary_mm,template-00059; template-00066; template-00164; template-00262; template-00273; template-00274; template-00318,BTR64mr; CLI; MOV32rm; MOV64rm; POP64r; PUSHF64; STI,decoded
+unwind_deferred_cancel,template-00005; template-00030; template-00066; template-00084; template-00090; template-00116; template-00162; template-00177; template-00190; template-00274,AND64mr; BTR64mr; CALL64pcrel32; CMPXCHG64rm; DEC32m; INC32m; MOV64rm; TRAP,decoded
+unwind_deferred_init,template-00005; template-00034; template-00090; template-00274; template-00324,BTS64mr; CMPXCHG64rm; MOV64rm; TZCNT64rr,decoded
+unwind_deferred_request,template-00059; template-00088; template-00090; template-00116; template-00164; template-00251; template-00262; template-00274; template-00318,CLI; CMPXCHG32rm; CMPXCHG64rm; MOV32mr; MOV32rm; MOV64rm; POP64r; PUSHF64; STI; TRAP,decoded
+unwind_deferred_task_exit,template-00274,MOV64rm,decoded
+unwind_deferred_task_work,template-00274,MOV64rm,decoded
+unwind_module_init,template-00090; template-00116; template-00274,CMPXCHG64rm; MOV64rm; TRAP,decoded
+unwind_next_frame,template-00005; template-00162; template-00177; template-00190; template-00274,CALL64pcrel32; DEC32m; INC32m; MOV64rm,decoded
+unwind_user,template-00157; template-00274,CALL64pcrel32; MOV64rm,decoded
+unwind_user_faultable,template-00101; template-00274,MOV64rm; OR64mi8,decoded
+up_read,template-00005; template-00083; template-00112; template-00162; template-00177; template-00190,AND64mi8; CALL64pcrel32; DEC32m; INC32m; XADD64rm,decoded
+up_write,template-00005; template-00112; template-00162; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m; XADD64rm,decoded
+update_backups,template-00005; template-00071; template-00081; template-00098,AND8mi; BTS64mi8; OR8mi,decoded
+update_cache_mode_entry,template-00115,TRAP,decoded
+update_cond_flag,template-00081; template-00098,AND8mi; OR8mi,decoded
+update_curr_dl_se,template-00116,TRAP,decoded
+update_curr_idle,template-00116,TRAP,decoded
+update_dl_revised_wakeup,template-00116,TRAP,decoded
+update_event_fields,template-00116,TRAP,decoded
+update_gds_msr,template-00116; template-00133; template-00135,RDMSR; TRAP; WRMSR,decoded
+update_io_ticks,template-00090; template-00146,ADD64mr; CMPXCHG64rm,decoded
+update_last_data,template-00090; template-00091; template-00095; template-00274,CMPXCHG64rm; DEC32m; INC32m; MOV64rm,decoded
+update_last_used_idx_packed,template-00210; template-00334,MFENCE; XCHG16rm,decoded
+update_load_avg,template-00116,TRAP,decoded
+update_other_load_avgs,template-00116,TRAP,decoded
+update_pmu_cap,template-00116; template-00133; template-00175; template-00262,CPUID; MOV32rm; RDMSR; TRAP,decoded
+update_process_times,template-00262; template-00273; template-00274; template-00289; template-00292,MOV32rm; MOV64rm; OR16mi8; OR64mi8,decoded
+update_queue,template-00004; template-00005; template-00111; template-00201,LEA64r; XADD32rm,decoded
+update_rq_avg_idle,template-00116,TRAP,decoded
+update_rq_clock,template-00116,TRAP,decoded
+update_sched_domain_debugfs,template-00030; template-00324,BTR64mr; TZCNT64rr,decoded
+update_se,template-00005; template-00079; template-00116; template-00190; template-00273,ADD64mr; INC32m; MOV64rm; TRAP,decoded
+update_spec_ctrl,template-00135; template-00271,MOV64mr; WRMSR,decoded
+update_spec_ctrl_cond,template-00051; template-00135; template-00271; template-00273,JCC_1; JMP_1; MOV64mr; MOV64rm; TEST8mi; WRMSR,decoded
+update_srbds_msr,template-00133; template-00135,RDMSR; WRMSR,decoded
+update_stibp_msr,,,no_source_form
+update_super_work,template-00081; template-00098; template-00323,AND8mi; OR8mi; TEST8mi,decoded
+update_tfa_sched,template-00116; template-00262; template-00273,MOV32rm; MOV64rm; TRAP,decoded
+update_tracer_options,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+update_wall_time,,,no_source_form
+urandom_read_iter,template-00095; template-00274,INC32m; MOV64rm,decoded
+use_temporary_mm,template-00059; template-00164; template-00213; template-00214; template-00215; template-00216; template-00218; template-00246; template-00273; template-00274; template-00318,CLI; MOV64dr; MOV64rm; MOV8rm; POP64r; PUSHF64; STI,decoded
+user_buffer_put,template-00090; template-00116; template-00274,CMPXCHG64rm; MOV64rm; TRAP,decoded
+user_disable_single_step,template-00067; template-00081,AND8mi; BTR64mi8,decoded
+user_namespace_sysctl_init,template-00005; template-00112; template-00115,TRAP; XADD64rm,decoded
+user_proactive_reclaim,template-00005; template-00071; template-00081; template-00274,AND8mi; BTS64mi8; MOV64rm,decoded
+user_shm_lock,template-00076; template-00112; template-00274,ADD32mi8; MOV64rm; XADD64rm,decoded
+user_single_step_report,template-00274,MOV64rm,decoded
+usermodehelper_read_lock_wait,template-00274,MOV64rm,decoded
+usermodehelper_read_trylock,template-00274,MOV64rm,decoded
+userns_get,template-00004; template-00005; template-00111; template-00162; template-00177; template-00190; template-00201,CALL64pcrel32; DEC32m; INC32m; LEA64r; XADD32rm,decoded
+userns_install,template-00004; template-00005; template-00111; template-00201; template-00274,LEA64r; MOV64rm; XADD32rm,decoded
+userns_may_setgroups,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+userns_put,template-00004; template-00005; template-00111; template-00201,LEA64r; XADD32rm,decoded
+usleep_range_state,template-00116; template-00274,MOV64rm; TRAP,decoded
+utsns_get,template-00004; template-00111; template-00201,LEA64r; XADD32rm,decoded
+utsns_install,template-00004; template-00005; template-00111; template-00201; template-00274,LEA64r; MOV64rm; XADD32rm,decoded
+utsns_put,template-00004; template-00005; template-00111; template-00201,LEA64r; XADD32rm,decoded
+va_alloc,template-00116; template-00270; template-00273,MOV64mi32; MOV64rm; TRAP,decoded
+validate_independent_components,template-00051; template-00116,JCC_1; JMP_1; TEST8mi; TRAP,decoded
+validate_linkmsg,template-00116; template-00191; template-00208,ADD32mi8; INC64m; TRAP,decoded
+validate_probe_symbol,template-00005; template-00162; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+validate_xmit_skb,template-00116,TRAP,decoded
+validate_xmit_skb_list,,,no_source_form
+var_wake_function,template-00005; template-00116,TRAP,decoded
+vbin_printf,,,no_source_form
+vdso_fault,template-00095; template-00116,INC32m; TRAP,decoded
+vdso_mremap,template-00274,MOV64rm,decoded
+vendor_show,,,no_source_form
+vendor_show.26431,,,no_source_form
+verify_patch,template-00004; template-00133; template-00201,LEA64r; RDMSR,decoded
+version_proc_show,template-00274,MOV64rm,decoded
+version_sysfs_builtin,template-00116,TRAP,decoded
+vertical_position_show,,,no_source_form
+vfree,template-00004; template-00092; template-00115; template-00201; template-00262,DEC32m; LEA64r; MOV32rm; TRAP,decoded
+vfree_atomic,template-00090; template-00115; template-00262; template-00273,CMPXCHG64rm; MOV32rm; MOV64rm; TRAP,decoded
+vfs_cancel_lock,template-00116,TRAP,decoded
+vfs_clone_file_range,template-00005; template-00116; template-00162; template-00176; template-00177; template-00190; template-00208,ADD32mi8; CALL64pcrel32; DEC32m; INC32m; TRAP,decoded
+vfs_copy_file_range,template-00005; template-00162; template-00176; template-00177; template-00190; template-00208; template-00274,ADD32mi8; CALL64pcrel32; DEC32m; INC32m; MOV64rm,decoded
+vfs_create,template-00005; template-00111; template-00116; template-00208; template-00274,ADD32mi8; MOV64rm; TRAP; XADD32rm,decoded
+vfs_dedupe_file_range,template-00005; template-00274,MOV64rm,decoded
+vfs_dedupe_file_range_compare,template-00005; template-00071; template-00092; template-00113,BTS64mi8; DEC32m; XOR8mi,decoded
+vfs_dedupe_file_range_one,template-00116; template-00274,MOV64rm; TRAP,decoded
+vfs_dup_fs_context,template-00004; template-00078; template-00111; template-00201,ADD64mi8; LEA64r; XADD32rm,decoded
+vfs_fallocate,,,no_source_form
+vfs_fileattr_set,template-00274,MOV64rm,decoded
+vfs_fsconfig_locked,template-00274,MOV64rm,decoded
+vfs_get_tree,template-00004; template-00005; template-00115; template-00116; template-00201; template-00208,ADD32mi8; LEA64r; TRAP,decoded
+vfs_iocb_iter_write,template-00005; template-00162; template-00176; template-00177; template-00190; template-00202; template-00208,ADD32mi8; CALL64pcrel32; DEC32m; INC32m; LEA64r,decoded
+vfs_iter_write,template-00005; template-00162; template-00176; template-00177; template-00190; template-00208,ADD32mi8; CALL64pcrel32; DEC32m; INC32m,decoded
+vfs_lock_file,template-00116,TRAP,decoded
+vfs_mkdir,template-00005; template-00111; template-00116; template-00208; template-00274,ADD32mi8; MOV64rm; TRAP; XADD32rm,decoded
+vfs_mknod,template-00005; template-00111; template-00116; template-00208; template-00274,ADD32mi8; MOV64rm; TRAP; XADD32rm,decoded
+vfs_move_mount,template-00274,MOV64rm,decoded
+vfs_open_tree,template-00053; template-00190; template-00274,CALL64pcrel32; INC32m; MOV64rm; POPCNT32rr,decoded
+vfs_path_parent_lookup,,,no_source_form
+vfs_read,template-00115; template-00224; template-00274,MOV64ri; MOV64rm; TRAP,decoded
+vfs_rmdir,template-00005; template-00111; template-00116; template-00208,ADD32mi8; TRAP; XADD32rm,decoded
+vfs_setlease,template-00274,MOV64rm,decoded
+vfs_symlink,template-00005; template-00111; template-00116; template-00208,ADD32mi8; TRAP; XADD32rm,decoded
+vfs_test_lock,template-00116,TRAP,decoded
+vfs_tmpfile,template-00274,MOV64rm,decoded
+vfs_unlink,template-00005; template-00111; template-00116; template-00208,ADD32mi8; TRAP; XADD32rm,decoded
+vfs_write,template-00005; template-00115; template-00162; template-00176; template-00177; template-00190; template-00208; template-00224; template-00274,ADD32mi8; CALL64pcrel32; DEC32m; INC32m; MOV64ri; MOV64rm; TRAP,decoded
+vfs_writev,template-00005; template-00162; template-00176; template-00177; template-00190; template-00208,ADD32mi8; CALL64pcrel32; DEC32m; INC32m,decoded
+vfsuid_root_in_currentns,template-00274,MOV64rm,decoded
+virtblk_getgeo,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+virtblk_prep_rq,template-00116,TRAP,decoded
+virtblk_probe,template-00116,TRAP,decoded
+virtblk_remove,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+virtblk_reset_done,template-00116,TRAP,decoded
+virtblk_reset_prepare,template-00274,MOV64rm,decoded
+virtcons_probe,template-00116,TRAP,decoded
+virtio_check_driver_offered_feature,template-00115,TRAP,decoded
+virtio_dev_probe,template-00116,TRAP,decoded
+virtio_dev_remove,template-00116,TRAP,decoded
+virtio_device_ready,template-00116,TRAP,decoded
+virtio_device_ready.27939,template-00116,TRAP,decoded
+virtio_queue_rq,template-00098,OR8mi,decoded
+virtio_queue_rqs,,,no_source_form
+virtio_uevent,,,no_source_form
+virtnet_commit_rss_command,template-00115,TRAP,decoded
+virtnet_config_changed_work,template-00098,OR8mi,decoded
+virtnet_free_queues,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+virtnet_get_per_queue_coalesce,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+virtnet_napi_do_enable,template-00005; template-00142; template-00202,ADD32mi; LEA64r,decoded
+virtnet_poll,template-00026; template-00038; template-00097; template-00262,ADD64mr; INC64m; MOV32rm,decoded
+virtnet_poll_tx,template-00025; template-00026; template-00262,ADD64mi8; ADD64mr; MOV32rm,decoded
+virtnet_rq_free_buf,template-00112; template-00116,TRAP; XADD64rm,decoded
+virtnet_rq_get_buf,template-00115,TRAP,decoded
+virtnet_rq_submit,,,no_source_form
+virtnet_rq_unmap_free_buf,,,no_source_form
+virtnet_rx_dim_work,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+virtnet_rx_mode_work,template-00005; template-00115; template-00142; template-00202,ADD32mi; LEA64r; TRAP,decoded
+virtnet_send_command_reply,template-00090; template-00115; template-00274; template-00300,CMPXCHG64rm; MOV64rm; PAUSE; TRAP,decoded
+virtnet_set_coalesce,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+virtnet_set_per_queue_coalesce,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+virtnet_set_queues,template-00005; template-00142; template-00202,ADD32mi; LEA64r,decoded
+virtnet_set_ringparam,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+virtnet_tx_pause,template-00038; template-00098; template-00262,INC64m; MOV32rm; OR8mi,decoded
+virtnet_tx_resume,template-00262,MOV32rm,decoded
+virtnet_tx_timeout,template-00038,INC64m,decoded
+virtnet_tx_wake_queue,template-00038,INC64m,decoded
+virtnet_xdp,template-00005; template-00079; template-00112; template-00116,ADD64mr; TRAP; XADD64rm,decoded
+virtnet_xdp_handler,template-00004; template-00026; template-00038; template-00201; template-00273,ADD64mr; INC64m; LEA64r; MOV64rm,decoded
+virtnet_xdp_xmit,template-00026; template-00115; template-00262,ADD64mr; MOV32rm; TRAP,decoded
+virtqueue_add,template-00005; template-00115; template-00116,TRAP,decoded
+virtqueue_add_inbuf,,,no_source_form
+virtqueue_add_inbuf_cache_clean,,,no_source_form
+virtqueue_add_inbuf_ctx,,,no_source_form
+virtqueue_add_inbuf_premapped,,,no_source_form
+virtqueue_add_outbuf,,,no_source_form
+virtqueue_add_outbuf_premapped,,,no_source_form
+virtqueue_add_sgs,,,no_source_form
+virtqueue_add_split,template-00005; template-00115; template-00116,TRAP,decoded
+virtqueue_detach_unused_buf,template-00115,TRAP,decoded
+virtqueue_detach_unused_buf_packed,template-00115,TRAP,decoded
+virtqueue_detach_unused_buf_split,template-00115,TRAP,decoded
+virtqueue_disable_cb,template-00115,TRAP,decoded
+virtqueue_enable_cb_delayed,template-00115,TRAP,decoded
+virtqueue_enable_cb_delayed_split,template-00210; template-00334,MFENCE; XCHG16rm,decoded
+virtqueue_enable_cb_prepare,template-00115,TRAP,decoded
+virtqueue_get_avail_addr,template-00115,TRAP,decoded
+virtqueue_get_buf_ctx,template-00005; template-00115; template-00210; template-00334,MFENCE; TRAP; XCHG16rm,decoded
+virtqueue_get_desc_addr,template-00115,TRAP,decoded
+virtqueue_get_used_addr,template-00115,TRAP,decoded
+virtqueue_kick_prepare,template-00115,TRAP,decoded
+virtqueue_map_single_attrs,template-00004; template-00051; template-00201,JCC_1; JMP_1; LEA64r; TEST8mi,decoded
+virtqueue_poll,template-00115; template-00208; template-00210,ADD32mi8; MFENCE; TRAP,decoded
+virtqueue_reset,template-00115,TRAP,decoded
+virtqueue_resize,template-00115,TRAP,decoded
+visit_groups_merge,template-00116; template-00262; template-00273,MOV32rm; MOV64rm; TRAP,decoded
+vlan_ioctl_set,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+vm_area_add_early,template-00115,TRAP,decoded
+vm_area_free,template-00116,TRAP,decoded
+vm_area_register_early,template-00051; template-00115,JCC_1; JMP_1; TEST8mi; TRAP,decoded
+vm_brk_flags,template-00005; template-00116; template-00274,MOV64rm; TRAP,decoded
+vm_flags_set,template-00116,TRAP,decoded
+vm_flags_set.14833,template-00116,TRAP,decoded
+vm_insert_page,template-00115; template-00116,TRAP,decoded
+vm_insert_pages,template-00116,TRAP,decoded
+vm_map_ram,template-00004; template-00005; template-00051; template-00115; template-00116; template-00156; template-00162; template-00177; template-00190; template-00201; template-00262; template-00273; template-00274,BSR64rr; CALL64pcrel32; DEC32m; INC32m; JCC_1; JMP_1; LEA64r; MOV32rm; MOV64rm; TEST8mi; TRAP,decoded
+vm_mmap_pgoff,template-00005; template-00116; template-00274,MOV64rm; TRAP,decoded
+vm_normal_page,,,no_source_form
+vm_unmap_ram,template-00051; template-00115; template-00116; template-00156,BSR64rr; JCC_1; JMP_1; TEST8mi; TRAP,decoded
+vma_complete,template-00004; template-00005; template-00111; template-00116; template-00201,LEA64r; TRAP; XADD32rm,decoded
+vma_end_read,template-00004; template-00005; template-00111; template-00201,LEA64r; XADD32rm,decoded
+vma_end_read.14425,template-00004; template-00005; template-00111; template-00201,LEA64r; XADD32rm,decoded
+vma_end_read.14481,template-00004; template-00005; template-00111; template-00201,LEA64r; XADD32rm,decoded
+vma_end_read.30872,template-00004; template-00005; template-00111; template-00201,LEA64r; XADD32rm,decoded
+vma_expand,template-00116,TRAP,decoded
+vma_is_stack_for_current,template-00274,MOV64rm,decoded
+vma_iter_store_overwrite,template-00116,TRAP,decoded
+vma_link,template-00005; template-00116,TRAP,decoded
+vma_merge_new_range,template-00034; template-00116,BTS64mr; TRAP,decoded
+vma_modify,template-00034; template-00116,BTS64mr; TRAP,decoded
+vma_refcount_put,template-00004; template-00005; template-00111; template-00201,LEA64r; XADD32rm,decoded
+vma_set_file,template-00004; template-00112; template-00201,LEA64r; XADD64rm,decoded
+vma_shrink,template-00116,TRAP,decoded
+vma_start_read,template-00004; template-00005; template-00088; template-00092; template-00095; template-00162; template-00177; template-00201,CALL64pcrel32; CMPXCHG32rm; DEC32m; INC32m; LEA64r,decoded
+vmalloc_fix_flags,template-00004; template-00201,LEA64r,decoded
+vmalloc_init,template-00116; template-00324,TRAP; TZCNT64rr,decoded
+vmalloc_to_page,template-00051; template-00116,JCC_1; JMP_1; TEST8mi; TRAP,decoded
+vmap,template-00116,TRAP,decoded
+vmap_init_free_space,template-00116,TRAP,decoded
+vmap_node_shrink_scan,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+vmap_page_range,,,no_source_form
+vmap_range_noflush,template-00051; template-00115; template-00116,JCC_1; JMP_1; TEST8mi; TRAP,decoded
+vmemdup_user,template-00116,TRAP,decoded
+vmemmap_alloc_block,template-00156,BSR64rr,decoded
+vmemmap_pte_populate,template-00095; template-00116,INC32m; TRAP,decoded
+vmemmap_set_pmd,template-00116,TRAP,decoded
+vmf_insert_page_mkwrite,,,no_source_form
+vmf_insert_pfn_prot,template-00005; template-00028; template-00051; template-00115; template-00162; template-00177; template-00190,BT64mr; CALL64pcrel32; DEC32m; INC32m; JCC_1; JMP_1; TEST8mi; TRAP,decoded
+vms_complete_munmap_vmas,template-00005; template-00116; template-00274,MOV64rm; TRAP,decoded
+vms_gather_munmap_vmas,template-00004; template-00005; template-00033; template-00111; template-00116; template-00201,BTS64mi8; LEA64r; TRAP; XADD32rm,decoded
+vmscape_apply_mitigation,template-00098; template-00116,OR8mi; TRAP,decoded
+vmscape_parse_cmdline,template-00098; template-00116,OR8mi; TRAP,decoded
+vmstat_shepherd,template-00005; template-00162; template-00177; template-00190; template-00262; template-00324,CALL64pcrel32; DEC32m; INC32m; MOV32rm; TZCNT64rr,decoded
+vmstat_update,template-00262; template-00273,MOV32rm; MOV64rm,decoded
+vp_active_vq,template-00115,TRAP,decoded
+vp_get,template-00115; template-00193; template-00253,IN32rr; MOV32rm; TRAP,decoded
+vp_modern_get_driver_extended_features,template-00193; template-00253,IN32rr; MOV32rm,decoded
+vp_modern_get_extended_features,template-00193; template-00253,IN32rr; MOV32rm,decoded
+vp_set,template-00115,TRAP,decoded
+vp_set_status,template-00115,TRAP,decoded
+vpanic,template-00005; template-00088; template-00164; template-00190; template-00262; template-00318,CLI; CMPXCHG32rm; INC32m; MOV32rm; STI,decoded
+vprintk_emit,template-00005; template-00059; template-00162; template-00164; template-00176; template-00177; template-00190; template-00262; template-00274; template-00300; template-00318,CALL64pcrel32; CLI; DEC32m; INC32m; MOV32rm; MOV64rm; PAUSE; POP64r; PUSHF64; STI,decoded
+vprintk_store,template-00059; template-00164; template-00262; template-00273; template-00274; template-00318,CLI; MOV32rm; MOV64rm; POP64r; PUSHF64; STI,decoded
+vread_iter,template-00005; template-00115; template-00116; template-00324,TRAP; TZCNT64rr,decoded
+vrealloc_node_align_noprof,template-00004; template-00201,LEA64r,decoded
+vring_interrupt,template-00115,TRAP,decoded
+vrm_calc_charge,template-00274,MOV64rm,decoded
+vrm_stat_account,template-00274,MOV64rm,decoded
+vsmp_cap_cpus,template-00116; template-00193; template-00253; template-00298,IN32rr; MOV32rm; OUT32rr; TRAP,decoded
+vsmp_init,template-00116,TRAP,decoded
+vsnprintf,template-00116,TRAP,decoded
+vsscanf,template-00028; template-00029; template-00034,BT64mr; BTR64mi8; BTS64mr,decoded
+vunmap,template-00004; template-00115; template-00201; template-00262,LEA64r; MOV32rm; TRAP,decoded
+vvar_fault,template-00095; template-00116,INC32m; TRAP,decoded
+wait_consider_task,template-00004; template-00005; template-00087; template-00111; template-00162; template-00177; template-00190; template-00201; template-00274,CALL64pcrel32; CMPXCHG32rm; DEC32m; INC32m; LEA64r; MOV64rm; XADD32rm,decoded
+wait_for_common,template-00274,MOV64rm,decoded
+wait_for_common_io,template-00274,MOV64rm,decoded
+wait_for_completion_io,,,no_source_form
+wait_for_completion_io_timeout,,,no_source_form
+wait_for_device_probe,template-00274,MOV64rm,decoded
+wait_for_kprobe_optimizer,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+wait_for_kprobe_optimizer_locked,template-00090; template-00274; template-00332,CMPXCHG64rm; MOV64rm; XCHG32rm,decoded
+wait_for_owner_exiting,template-00004; template-00005; template-00090; template-00111; template-00116; template-00201; template-00274,CMPXCHG64rm; LEA64r; MOV64rm; TRAP; XADD32rm,decoded
+wait_for_partner,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+wait_for_random_bytes,template-00274,MOV64rm,decoded
+wait_for_space,template-00274,MOV64rm,decoded
+wait_on_new_inode,template-00116; template-00274,MOV64rm; TRAP,decoded
+wait_port_writable,template-00274,MOV64rm,decoded
+wait_task_inactive,template-00274; template-00300; template-00332,MOV64rm; PAUSE; XCHG32rm,decoded
+wait_transaction_locked,template-00274,MOV64rm,decoded
+wait_woken,template-00274; template-00332,MOV64rm; XCHG32rm,decoded
+waiting_for_supplier_show,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+wake_bit_function,template-00005; template-00028; template-00116,BT64mr; TRAP,decoded
+wake_const_ops,template-00004; template-00005; template-00111; template-00201,LEA64r; XADD32rm,decoded
+wake_oom_reaper,template-00004; template-00005; template-00111; template-00201,LEA64r; XADD32rm,decoded
+wake_page_function,template-00005; template-00028; template-00072,BT64mr; BTS64mr,decoded
+wake_q_add,template-00004; template-00089; template-00111; template-00201,CMPXCHG64rm; LEA64r; XADD32rm,decoded
+wake_q_add_safe,template-00004; template-00005; template-00089; template-00111; template-00201,CMPXCHG64rm; LEA64r; XADD32rm,decoded
+wake_threads_waitq,template-00092,DEC32m,decoded
+wake_up_all_idle_cpus,template-00005; template-00028; template-00162; template-00177; template-00190; template-00262; template-00324,BT64mr; CALL64pcrel32; DEC32m; INC32m; MOV32rm; TZCNT64rr,decoded
+wake_up_and_wait_for_irq_thread_ready,template-00274,MOV64rm,decoded
+wake_up_if_idle,template-00005; template-00059; template-00162; template-00164; template-00176; template-00177; template-00190; template-00318,CALL64pcrel32; CLI; DEC32m; INC32m; POP64r; PUSHF64; STI,decoded
+wake_up_klogd_work_func,template-00171; template-00262,CMPXCHG32rm; MOV32rm,decoded
+wake_up_q,template-00004; template-00005; template-00111; template-00201,LEA64r; XADD32rm,decoded
+wakeup_dirtytime_writeback,template-00005; template-00162; template-00177; template-00190; template-00262,CALL64pcrel32; DEC32m; INC32m; MOV32rm,decoded
+wakeup_flusher_threads,template-00005; template-00162; template-00177; template-00190; template-00274,CALL64pcrel32; DEC32m; INC32m; MOV64rm,decoded
+wakeup_flusher_threads_bdi,template-00005; template-00162; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+wakeup_show,,,no_source_form
+walk_kernel_page_table_range,template-00116,TRAP,decoded
+walk_page_range_debug,template-00116,TRAP,decoded
+walk_page_range_mm_unsafe,template-00116,TRAP,decoded
+walk_page_range_vma_unsafe,template-00116,TRAP,decoded
+walk_page_vma,template-00116,TRAP,decoded
+walk_pgd_range,template-00005; template-00051; template-00056; template-00162; template-00177; template-00274,CALL64pcrel32; DEC32m; JCC_1; JMP_1; MOV64ri; MOV64rm; TEST8mi,decoded
+walk_pte_range_inner,template-00116,TRAP,decoded
+want_pages_array,template-00116,TRAP,decoded
+wants_mount_setattr,template-00053; template-00274,CALL64pcrel32; MOV64rm; POPCNT32rr,decoded
+warn_alloc,template-00262; template-00274,MOV32rm; MOV64rm,decoded
+warn_count_show,,,no_source_form
+warn_unsupported,template-00274,MOV64rm,decoded
+watchdog_check_skew_remote,template-00091; template-00095; template-00273,DEC32m; INC32m; MOV64rm,decoded
+watermark_scale_factor_sysctl_handler,,,no_source_form
+ways_of_associativity_show,,,no_source_form
+wb_domain_init,template-00262,MOV32rm,decoded
+wb_io_lists_depopulated,template-00081; template-00112; template-00116,AND8mi; TRAP; XADD64rm,decoded
+wb_io_lists_populated,template-00079; template-00098; template-00116,ADD64mr; OR8mi; TRAP,decoded
+wb_update_bandwidth,,,no_source_form
+wb_update_bandwidth_workfn,,,no_source_form
+wb_wait_for_completion,template-00091; template-00274,DEC32m; MOV64rm,decoded
+wb_workfn,template-00005; template-00028; template-00081; template-00098; template-00191; template-00262,AND8mi; BT64mr; INC64m; MOV32rm; OR8mi,decoded
+wb_writeback,template-00274,MOV64rm,decoded
+wb_writeout_inc,template-00059; template-00155; template-00164; template-00318,BSR32rr; CLI; POP64r; PUSHF64; STI,decoded
+wbinvd,template-00326,WBINVD,decoded
+wbnoinvd,template-00058,WBINVD,decoded
+woken_wake_function,template-00116; template-00208,ADD32mi8; TRAP,decoded
+work_busy,template-00005; template-00162; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+work_grab_pending,template-00005; template-00059; template-00071; template-00116; template-00162; template-00164; template-00177; template-00190; template-00300; template-00318,BTS64mi8; CALL64pcrel32; CLI; DEC32m; INC32m; PAUSE; POP64r; PUSHF64; STI; TRAP,decoded
+worker_attach_to_pool,template-00090; template-00116; template-00274,CMPXCHG64rm; MOV64rm; TRAP,decoded
+worker_enter_idle,template-00116,TRAP,decoded
+worker_leave_idle,template-00116,TRAP,decoded
+worker_thread,template-00090; template-00116; template-00274,CMPXCHG64rm; MOV64rm; TRAP,decoded
+workingset_activation,template-00005; template-00079; template-00162; template-00177; template-00190,ADD64mr; CALL64pcrel32; DEC32m; INC32m,decoded
+workingset_age_nonresident,template-00079,ADD64mr,decoded
+workingset_eviction,template-00079; template-00116,ADD64mr; TRAP,decoded
+workingset_test_recent,template-00005; template-00162; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+workqueue_apply_unbound_cpumask,template-00090; template-00274; template-00324,CMPXCHG64rm; MOV64rm; TZCNT64rr,decoded
+workqueue_congested,template-00005; template-00162; template-00177; template-00190; template-00262,CALL64pcrel32; DEC32m; INC32m; MOV32rm,decoded
+workqueue_init,template-00004; template-00090; template-00115; template-00201; template-00274; template-00324,CMPXCHG64rm; LEA64r; MOV64rm; TRAP; TZCNT64rr,decoded
+workqueue_init_early,template-00115; template-00324,TRAP; TZCNT64rr,decoded
+workqueue_init_topology,template-00090; template-00274; template-00324,CMPXCHG64rm; MOV64rm; TZCNT64rr,decoded
+workqueue_offline_cpu,template-00066; template-00090; template-00116; template-00262; template-00274; template-00324,BTR64mr; CMPXCHG64rm; MOV32rm; MOV64rm; TRAP; TZCNT64rr,decoded
+workqueue_online_cpu,template-00028; template-00070; template-00090; template-00116; template-00274; template-00324,BT64mr; BTS64mr; CMPXCHG64rm; MOV64rm; TRAP; TZCNT64rr,decoded
+workqueue_set_max_active,template-00090; template-00116; template-00274,CMPXCHG64rm; MOV64rm; TRAP,decoded
+workqueue_set_min_active,template-00090; template-00116; template-00274,CMPXCHG64rm; MOV64rm; TRAP,decoded
+workqueue_softirq_action,template-00262,MOV32rm,decoded
+workqueue_unbound_housekeeping_update,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+would_dump,template-00004; template-00005; template-00111; template-00201,LEA64r; XADD32rm,decoded
+wq_affinity_strict_store,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+wq_affn_dfl_set,template-00090; template-00274; template-00324,CMPXCHG64rm; MOV64rm; TZCNT64rr,decoded
+wq_affn_scope_show,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+wq_affn_scope_store,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+wq_cpu_intensive_thresh_init,template-00115,TRAP,decoded
+wq_cpumask_show,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+wq_cpumask_store,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+wq_nice_show,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+wq_nice_store,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+wq_worker_comm,template-00090; template-00116; template-00274,CMPXCHG64rm; MOV64rm; TRAP,decoded
+wq_worker_last_func,template-00116,TRAP,decoded
+wq_worker_running,template-00005; template-00116; template-00162; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m; TRAP,decoded
+wq_worker_sleeping,template-00116,TRAP,decoded
+wq_worker_tick,template-00116,TRAP,decoded
+wqattrs_pod_type,template-00115; template-00116,TRAP,decoded
+wrfsbase,template-00327,WRFSBASE64,decoded
+write_dirty_buffer,template-00005; template-00067; template-00071; template-00081; template-00095,AND8mi; BTR64mi8; BTS64mi8; INC32m,decoded
+write_marker_to_buffer,template-00005; template-00059; template-00161; template-00176; template-00177; template-00242; template-00273; template-00274,CALL64pcrel32; DEC32m; MOV64rm; MOV8mi; POP64r; PUSHF64,decoded
+write_mmp_block,template-00005; template-00162; template-00176; template-00177; template-00190; template-00208,ADD32mi8; CALL64pcrel32; DEC32m; INC32m,decoded
+write_mmp_block_thawed,template-00071; template-00095; template-00323,BTS64mi8; INC32m; TEST8mi,decoded
+write_pci_config,template-00298,OUT32rr,decoded
+write_pci_config_16,template-00298; template-00299,OUT16rr; OUT32rr,decoded
+write_pci_config_byte,template-00295; template-00298,OUT32rr; OUT8rr,decoded
+write_policy_show,,,no_source_form
+write_pool_user,template-00003; template-00274,MOV64rm,decoded
+write_raw_marker_to_buffer,template-00005; template-00059; template-00161; template-00176; template-00177; template-00242; template-00273; template-00274,CALL64pcrel32; DEC32m; MOV64rm; MOV8mi; POP64r; PUSHF64,decoded
+writeback_inodes_wb,template-00274,MOV64rm,decoded
+writeback_iter,template-00071; template-00113; template-00115; template-00116,BTS64mi8; TRAP; XOR8mi,decoded
+writeback_sb_inodes,template-00274,MOV64rm,decoded
+writeback_single_inode,template-00116,TRAP,decoded
+wrmsr_on_cpus,,,no_source_form
+wrmsrq,template-00135,WRMSR,decoded
+wrmsrq.1373,template-00135,WRMSR,decoded
+ww_mutex_lock,template-00005; template-00090; template-00162; template-00177; template-00190; template-00208; template-00274,ADD32mi8; CALL64pcrel32; CMPXCHG64rm; DEC32m; INC32m; MOV64rm,decoded
+ww_mutex_lock_interruptible,template-00005; template-00090; template-00162; template-00177; template-00190; template-00208; template-00274,ADD32mi8; CALL64pcrel32; CMPXCHG64rm; DEC32m; INC32m; MOV64rm,decoded
+ww_mutex_trylock,template-00005; template-00090; template-00162; template-00177; template-00190; template-00208; template-00274,ADD32mi8; CALL64pcrel32; CMPXCHG64rm; DEC32m; INC32m; MOV64rm,decoded
+ww_mutex_unlock,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+x64_setup_rt_frame,template-00012; template-00014; template-00016; template-00017; template-00042; template-00043; template-00046; template-00198; template-00224; template-00274,CLAC; JCC_1; LAR32rr; LFENCE; MOV16mi; MOV16mr; MOV32mr; MOV64mr; MOV64ri; MOV64rm; STAC; XOR32rr,decoded
+x64_sys_call,template-00159; template-00274; template-00332,CALL64pcrel32; MOV64rm; XCHG32rm,decoded
+x86_64_start_kernel,template-00115; template-00222; template-00232; template-00271; template-00273,MOV64cr; MOV64mr; MOV64rc; MOV64rm; TRAP,decoded
+x86_amd_ssb_disable,template-00135,WRMSR,decoded
+x86_fsbase_read_cpu,template-00133; template-00301,RDFSBASE64; RDMSR,decoded
+x86_fsbase_read_task,template-00133; template-00274; template-00301,MOV64rm; RDFSBASE64; RDMSR,decoded
+x86_fsbase_write_cpu,template-00135; template-00327,WRFSBASE64; WRMSR,decoded
+x86_fsbase_write_task,template-00116; template-00274,MOV64rm; TRAP,decoded
+x86_get_pmu,template-00116,TRAP,decoded
+x86_gsbase_read_cpu_inactive,template-00059; template-00133; template-00164; template-00318,CLI; POP64r; PUSHF64; RDMSR; STI,decoded
+x86_gsbase_read_task,template-00274,MOV64rm,decoded
+x86_gsbase_write_cpu_inactive,template-00059; template-00135; template-00164; template-00318,CLI; POP64r; PUSHF64; STI; WRMSR,decoded
+x86_gsbase_write_task,template-00116; template-00274,MOV64rm; TRAP,decoded
+x86_idle_clear_cpu_buffers,template-00325,VERWm,decoded
+x86_init_dev_msi_info,template-00116,TRAP,decoded
+x86_init_rdrand,template-00304,RDRAND64r,decoded
+x86_perf_event_set_period,template-00135; template-00271,MOV64mr; WRMSR,decoded
+x86_perf_event_update,template-00026; template-00039; template-00173; template-00303,ADD64mr; CMPXCHG64rm; RDPMC; SUB64mr,decoded
+x86_pmu_amd_ibs_dying_cpu,template-00133,RDMSR,decoded
+x86_pmu_amd_ibs_starting_cpu,template-00133; template-00135; template-00262,MOV32rm; RDMSR; WRMSR,decoded
+x86_pmu_cancel_txn,template-00116; template-00143; template-00262; template-00273,ADD32mr; MOV32rm; MOV64rm; TRAP,decoded
+x86_pmu_commit_txn,template-00116; template-00273,MOV64rm; TRAP,decoded
+x86_pmu_del,template-00034; template-00116; template-00273,BTS64mr; MOV64rm; TRAP,decoded
+x86_pmu_disable_all,template-00028; template-00133; template-00135; template-00273; template-00324,BT64mr; MOV64rm; RDMSR; TZCNT64rr; WRMSR,decoded
+x86_pmu_disable_event,template-00135; template-00273,MOV64rm; WRMSR,decoded
+x86_pmu_enable,template-00005; template-00262; template-00273,MOV32rm; MOV64rm,decoded
+x86_pmu_enable_all,template-00028; template-00273; template-00324,BT64mr; MOV64rm; TZCNT64rr,decoded
+x86_pmu_enable_event,template-00262,MOV32rm,decoded
+x86_pmu_event_mapped,template-00111; template-00116,TRAP; XADD32rm,decoded
+x86_pmu_event_unmapped,template-00092,DEC32m,decoded
+x86_pmu_handle_irq,template-00028; template-00190; template-00273; template-00324,BT64mr; INC32m; MOV64rm; TZCNT64rr,decoded
+x86_pmu_start,template-00034; template-00116; template-00273,BTS64mr; MOV64rm; TRAP,decoded
+x86_pmu_start_txn,template-00116; template-00250; template-00273,MOV32mi; MOV64rm; TRAP,decoded
+x86_pmu_stop,template-00028; template-00030; template-00116; template-00273,BT64mr; BTR64mr; MOV64rm; TRAP,decoded
+x86_read_arch_cap_msr,template-00133,RDMSR,decoded
+x86_release_hardware,template-00090; template-00274; template-00324,CMPXCHG64rm; MOV64rm; TZCNT64rr,decoded
+x86_schedule_events,template-00028; template-00116; template-00156,BSR64rr; BT64mr; TRAP,decoded
+x86_vector_activate,template-00116; template-00324,TRAP; TZCNT64rr,decoded
+x86_vector_alloc_irqs,template-00115; template-00116,TRAP,decoded
+x86_vector_deactivate,template-00324,TZCNT64rr,decoded
+xa_extract,template-00005; template-00162; template-00177; template-00190; template-00324,CALL64pcrel32; DEC32m; INC32m; TZCNT64rr,decoded
+xa_find,template-00005; template-00162; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+xa_find_after,template-00005; template-00162; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+xa_get_mark,template-00005; template-00028; template-00162; template-00177; template-00190,BT64mr; CALL64pcrel32; DEC32m; INC32m,decoded
+xa_load,template-00005; template-00162; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+xas_clear_mark,template-00032,BTR64mr,decoded
+xas_create,template-00005; template-00031; template-00035,BTR64mi8; BTS64mi8,decoded
+xas_set_mark,template-00036,BTS64mr,decoded
+xas_store,template-00005; template-00034,BTS64mr,decoded
+xattr_find_entry,,,no_source_form
+xattr_permission,template-00274,MOV64rm,decoded
+xdp_btf_struct_access,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+xdp_build_skb_from_buff,template-00115,TRAP,decoded
+xdp_build_skb_from_zc,template-00115; template-00116; template-00273,MOV64rm; TRAP,decoded
+xdp_convert_buff_to_md,template-00004; template-00111; template-00201,LEA64r; XADD32rm,decoded
+xdp_convert_md_to_buff,template-00004; template-00111; template-00201; template-00274,LEA64r; MOV64rm; XADD32rm,decoded
+xdp_copy_frags_from_zc,template-00116,TRAP,decoded
+xdp_do_flush,template-00274,MOV64rm,decoded
+xdp_do_generic_redirect,template-00274,MOV64rm,decoded
+xdp_do_redirect,template-00004; template-00201; template-00274,LEA64r; MOV64rm,decoded
+xdp_do_redirect_frame,template-00274,MOV64rm,decoded
+xdp_features_clear_redirect_target,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+xdp_features_set_redirect_target,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+xdp_linearize_page,template-00097; template-00112; template-00116,INC64m; TRAP; XADD64rm,decoded
+xdp_master_redirect,template-00274,MOV64rm,decoded
+xdp_rxq_info_reg_mem_model,template-00004; template-00201,LEA64r,decoded
+xdp_rxq_info_unreg_mem_model,template-00004; template-00201,LEA64r,decoded
+xdp_set_features_flag,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+xdp_test_run_init_page,template-00004; template-00116; template-00201,LEA64r; TRAP,decoded
+xdp_unreg_mem_model,template-00005; template-00162; template-00177; template-00190,CALL64pcrel32; DEC32m; INC32m,decoded
+xdp_warn,template-00004; template-00201,LEA64r,decoded
+xfd_update_static_branch,template-00004; template-00116; template-00201,LEA64r; TRAP,decoded
+xfeature_size,template-00116; template-00175,CPUID; TRAP,decoded
+xfpregs_get,template-00051; template-00274,JCC_1; JMP_1; MOV64rm; TEST8mi,decoded
+xfpregs_set,template-00042; template-00043; template-00051; template-00127,CALL64pcrel32; CLAC; JCC_1; JMP_1; MOVSB; STAC; TEST8mi,decoded
+xgetbv,template-00335,XGETBV,decoded
+xps_cpus_show,template-00004; template-00111; template-00115; template-00201,LEA64r; TRAP; XADD32rm,decoded
+xps_cpus_store,template-00115; template-00274,MOV64rm; TRAP,decoded
+xps_queue_show,template-00005; template-00034; template-00162; template-00177; template-00190,BTS64mr; CALL64pcrel32; DEC32m; INC32m,decoded
+xps_rxqs_show,template-00004; template-00111; template-00115; template-00201,LEA64r; TRAP; XADD32rm,decoded
+xps_rxqs_store,template-00115; template-00274,MOV64rm; TRAP,decoded
+xrstors,template-00116; template-00139,TRAP; XOR32rr; XRSTORS64,decoded
+xsaves,template-00116; template-00141,TRAP; XOR32rr; XSAVES64,decoded
+xsetbv,template-00336,XSETBV,decoded
+xsk_wakeup,template-00005; template-00090; template-00142; template-00202,ADD32mi; CMPXCHG64rm; LEA64r,decoded
+xstate_get_guest_group_perm,template-00274,MOV64rm,decoded
+xstateregs_get,template-00051; template-00274,JCC_1; JMP_1; MOV64rm; TEST8mi,decoded
+xstateregs_set,template-00051; template-00116,JCC_1; JMP_1; TEST8mi; TRAP,decoded
+yield,template-00274; template-00332,MOV64rm; XCHG32rm,decoded
+yield_task_stop,template-00115,TRAP,decoded
+zap_pages,template-00088; template-00090; template-00092; template-00274,CMPXCHG32rm; CMPXCHG64rm; DEC32m; MOV64rm,decoded
+zap_pid_ns_processes,template-00005; template-00081; template-00162; template-00177; template-00190; template-00274; template-00332,AND8mi; CALL64pcrel32; DEC32m; INC32m; MOV64rm; XCHG32rm,decoded
+zap_vma_for_reaping,,,no_source_form
+zap_vma_range,,,no_source_form
+zenbleed_check_cpu,template-00262,MOV32rm,decoded
+zerocopy_fill_skb_from_iter,template-00104,SUB32mr,decoded
+zhaoxin_pmu_disable_all,template-00135,WRMSR,decoded
+zhaoxin_pmu_disable_event,template-00135; template-00273,MOV64rm; WRMSR,decoded
+zhaoxin_pmu_disable_fixed,template-00133; template-00135,RDMSR; WRMSR,decoded
+zhaoxin_pmu_enable_all,template-00135,WRMSR,decoded
+zhaoxin_pmu_enable_event,template-00135; template-00273,MOV64rm; WRMSR,decoded
+zhaoxin_pmu_enable_fixed,template-00133; template-00135,RDMSR; WRMSR,decoded
+zhaoxin_pmu_handle_irq,template-00028; template-00032; template-00133; template-00135; template-00190; template-00273; template-00324,BT64mr; BTR64mr; INC32m; MOV64rm; RDMSR; TZCNT64rr; WRMSR,decoded
+zhaoxin_pmu_init,template-00054; template-00175,CALL64pcrel32; CPUID; POPCNT64rr,decoded
+zone_pcp_disable,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+zone_pcp_enable,template-00090; template-00274,CMPXCHG64rm; MOV64rm,decoded
+zone_pcp_reset,template-00079; template-00324,ADD64mr; TZCNT64rr,decoded

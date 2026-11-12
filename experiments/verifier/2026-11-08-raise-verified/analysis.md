@@ -1194,3 +1194,71 @@ The pre-rebuild special-instruction comparison completed in 23 s and is
 retained at `raw/verified-body-baseline-20261112T0559Z` in the same tree.
 It records existing Native/AOT differences, including trap/padding and
 barrier instructions; it is a baseline, not proof of equal instructions.
+
+## Isolation global-address replay and assembly inventory, 2026-11-12
+
+Question: does completing the Native global-storage metadata increase ordinary
+verification of every retained entry, and which source assembly forms occur in
+the trusted native-sequence cohort?
+
+The sole Native source used by job 533 was kernel `74dc902d158393a491c5869c8312896702a7e8e4`;
+the parent subsequently pins `82040911a429f2969a397ac70fa3ede69093c8d5`, which this
+run did not test. Native BTF completion recovered the previously absent storage
+for `pause_on_oops_flag` and `keep_bootcon`. Incremental retained lowering ran
+before this replay. The parallel preparation admitted eight workers for a request
+of ten, reserving 12 GiB and budgeting 4.5 GiB per census unit. The normal verifier
+ran in ten concurrent guest batches, without trusted retries.
+
+| Job 533 outcome | Entry programs |
+|---|---:|
+| Ordinary verifier accepted | 8,330 |
+| Rejected with a diagnostic | 20,894 |
+| Incomplete diagnostic | 198 |
+| Total attempted | 29,422 |
+| Newly accepted against the preceding full census | 77 |
+| Previously accepted, now rejected | 1,418 |
+
+Of the 77 gains, 76 join to the old immediate-producer cohort and one lacked a
+prior register-origin observation. The entire immediate subclass contained only
+659 of 6,773 observed register refusals (9.7%); its maximum possible contribution
+is therefore about 659 entries before other barriers. This mechanism is not a
+solution for the much larger field-load subclass.
+
+All 1,418 regressions are pointer-provenance refusals. For example, the current
+lowering loses persistent allocation bindings for `__tracepoint_tlb_flush` and
+`__supported_pte_mask` even though their VAR records remain. The storage completer
+had an all-or-nothing retained-DATASEC path: one mismatching entry discarded every
+retained allocation in its section. A generic relaxation now retains independently
+resolved neighboring entries; its existing real compiler fixture passes in job
+538, including one stale extent beside valid objects. Whole-corpus recovery remains
+to be demonstrated; the 77 gains do not establish a net improvement.
+
+The replay target took 2,151 s, including preparation and pool refresh; the complete
+job ran from 12:40:31 to 13:16:55 UTC (2,184 s). The ordinary guest portion began at
+13:01:24 UTC. Corrected one-second process-tree sampling recorded a 37.678 GiB RSS
+sum peak and a 6.908 GiB minimum host availability. Shared pages count separately
+for each process; host availability includes CORE's concurrent compiler probes,
+which were stopped after breaching the required reserve. This is sampled RSS,
+not a cgroup memory high-water measurement. All samples remain in
+`raw/steps-verified-thread-memory-20261112/memory.csv` and its final JSONL summary.
+The previous preparation attempts were interrupted and are not folded into an
+uninterrupted fast-loop timing.
+
+The current booted-image measurement remains **9,670 / 29,417 running definitions**.
+Job 533 is an entry-verification replay, not a linked-image boot measurement.
+The earlier production export remains partial and must not be used as a complete
+image. Full raw census: `raw/verified-census-20261112T130124Z`.
+
+Job 534 completed the existing assembly differential controls and parallel
+LLVM MC inventory. The published [assembly table](assembly-templates/analysis.md)
+and paginated CSVs retain exact templates, constraints, opcodes and memberships:
+11,275 measured trusted definitions contain native-sequence markers, 336 template
+groups overlap, and 2,588 combined signatures partition all 11,275 definitions.
+There are 934 definitions without a retained source form and 20 with an incomplete
+decode. The final-unspec subset contains 7,712 definitions; it is distinct from
+all marker-bearing definitions. The marker census is the prior full 09:04 replay,
+joined to the measured trusted cohort, not the new 13:01 result. Original-source
+assembly incidence does not prove a template caused the final rejection. The
+4.7 MiB complete MC inventory stays raw at
+`raw/verified-assembly-20261112T131659Z/inline-mc.json`. KOperation proofs remain
+pending the operator's instruction and were not built.

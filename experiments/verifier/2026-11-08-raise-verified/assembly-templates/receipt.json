@@ -1,0 +1,14 @@
+{
+  "tree": "/workspaces/store/trees/edit-loop-native",
+  "inventory": "/workspaces/store/trees/edit-loop-native/raw/verified-assembly-20261112T131659Z/inline-mc.json",
+  "census": "/workspaces/store/trees/edit-loop-native/raw/verified-census-20261112T090427Z",
+  "trusted_native_sequence_definitions": 11275,
+  "template_groups": 336,
+  "combined_signatures": 2588,
+  "no_source_form": 934,
+  "partial_decode": 20,
+  "final_unspec_rejections": 7712,
+  "unique_expansions": 604,
+  "decode_workers": 10,
+  "scope": "original retained source inline-assembly forms and MC opcodes; no admission, lowering or proof; templates can overlap, signatures partition definitions"
+}

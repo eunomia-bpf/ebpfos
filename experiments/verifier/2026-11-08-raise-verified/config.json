@@ -4,6 +4,9 @@
   "configuration": "/workspaces/store/trees/edit-loop-native/kernel.config",
   "prepared_objects": "/workspaces/store/trees/edit-loop-native/inputs/prepared/export/files.json",
   "target": "verified-census",
-  "parallel_jobs": 24,
+  "parallel_jobs": 10,
+  "job_memory_gib": 40,
+  "unit_memory_mib": 4608,
+  "host_memory_reserve_mib": 12288,
   "scope": "Normal verification of every retained prepared entry; no trusted retry or image relink"
 }
