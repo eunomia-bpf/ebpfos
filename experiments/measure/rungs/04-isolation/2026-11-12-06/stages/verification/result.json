@@ -1,0 +1,17 @@
+{
+  "status": "verified",
+  "stage": "verification",
+  "error": "",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/measure-20261112T074024Z",
+  "definition_image": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+  "step_seconds": 2.1941976830130443,
+  "completed_items": [],
+  "timestamp": "2026-11-12T07:41:37.560396+00:00",
+  "repository": {
+    "commit": "48c99d5439174ceb1f65546b80d858e3f3befac8",
+    "drafts": "docs/code-map.md\nexperiments/measure/rungs/01-minimal/runs.csv\ntools/aot/test_rung.py\ntools/aot/tree.mk\ntools/aot/tree.py"
+  },
+  "images": [],
+  "stage_use": "fresh",
+  "input_use": "unrecorded"
+}

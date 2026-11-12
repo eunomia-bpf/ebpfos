@@ -1,0 +1,17 @@
+{
+  "status": "verified",
+  "stage": "verification",
+  "error": "",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/measure-20261112T073659Z",
+  "definition_image": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+  "step_seconds": 2.2006515170214698,
+  "completed_items": [],
+  "timestamp": "2026-11-12T07:38:07.059967+00:00",
+  "repository": {
+    "commit": "13368e3eae20745096633f62505cc05ef244ed99",
+    "drafts": "experiments/measure/rungs/01-minimal/runs.csv"
+  },
+  "images": [],
+  "stage_use": "fresh",
+  "input_use": "unrecorded"
+}

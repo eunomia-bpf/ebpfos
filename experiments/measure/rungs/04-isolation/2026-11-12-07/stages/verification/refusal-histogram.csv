@@ -1,0 +1,19 @@
+class,definitions,top_cause,causes,examples
+other,7881,program of this type cannot use helper bpf_unspec#0,71,unwind_next_frame; mp_irqdomain_free; print_PIC
+pointer_provenance,6996,R1 invalid mem access 'scalar',153,amd_nb_has_feature; hpet_cpuhp_dead; native_restore_boot_irq_mode
+memory_bounds,2405,access beyond struct tracepoint_func at off 24 size 8,938,__traceiter_reschedule_entry; __traceiter_vector_reserve_managed; find_isa_irq_apic
+memory_write_authority,535,R1 cannot write into rdonly_untrusted_mem,19,apic_update_irq_cfg; __apic_intr_mode_select; its_select_mitigation
+loop_bound,410,infinite loop detected at insn 10,87,__acpi_acquire_global_lock; __xa_cmpxchg; sys_info_parse_param
+offset_bounds,401,"R4 is ptr_cpuinfo_x86 invalid variable offset: off=48, var_off=(0x0; 0x1ffffff8)",189,ioapic_mask_entry; __ioapic_write_entry; intel_find_matching_signature
+verifier_limit,262,The sequence of 65537 jumps is too complex.,2,arch_populate_kprobe_blacklist; acpi_hw_validate_io_block; _find_first_and_and_bit
+program_context,222,program must be sleepable to call sleepable kfunc _copy_from_user,36,__x64_sys_getxattr; start_creating_user_path; __x64_sys_execveat
+call_structure,208,recursive call from __nla_validate_parse() to __nla_validate_parse(),108,__fw_devlink_pickup_dangling_consumers; acpi_ut_copy_eobject_to_iobject; acpi_ex_do_debug_object
+no_diagnostic,208,no terminating verifier diagnostic,1,kill_pid_usb_asyncio; xfpregs_get; __vring_new_virtqueue_packed
+register_initialization,142,R3 !read_ok,7,dev_err_probe; do_change_type; btf_show
+btf_metadata,46,struct ctl_table doesn't have field at offset 22,19,acpi_ns_check_acpi_compliance; vp_notify_with_data; acpi_ns_detach_object
+stack,44,invalid size of register spill,21,uart_get_iso7816_config; perf_event_ksymbol; acpi_tb_print_table_header
+pointer_member_access,41,cannot access ptr member predicate_op with moff 16 in struct acpi_control_state with off 16 size 4,35,acpi_ps_complete_op; acquire_reference_state; regex_match_full
+btf_prototype,37,arg#0 expected pointer to stack or const struct bpf_dynptr,19,bpf_refcount_acquire_impl; bpf_list_push_front_impl; bpf_copy_from_user_str_dynptr
+ownership,34,R1 must be referenced or trusted,1,bpf_task_work_ctx_reset; prb_read_valid; fpu_reset_from_exception_fixup
+native_variadic_abi,12,The function __SCT__WARN_trap with variable args is unsupported.,1,bpf_prog_load; __sys_bpf; futex_lock_pi_atomic
+return_abi,2,Global function format_decode() return value not void or scalar. Only those are supported.,2,format_decode; next_tgid
