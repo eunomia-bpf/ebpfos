@@ -13,7 +13,10 @@ log per stage).
 | stage | first run (edit) | what the stage is |
 |---|---:|---|
 | native | **269 s** | Kbuild increment, then the Native link |
-| units | **> 1,400 s and still running** | `extract_units` (rewrites the unit rule set) and the per-unit lowering |
+| units | **2,390 s** | `extract_units` (rewrites the unit rule set) and the per-unit lowering |
+
+`native` + `units` alone is **2,659 s, i.e. 44 minutes**, before export and
+boot are counted, against a target of three.
 
 Two facts decide the answer and both are measured, not inferred:
 
@@ -22,9 +25,8 @@ Two facts decide the answer and both are measured, not inferred:
 2. **`units` is not**: the target is `FORCE` (`tools/aot/tree.mk:78`), so
    `units extract` and `units all` run on every invocation. `extract_units`
    alone rewrote the rule set for all 31,289 units before any unit was lowered,
-   and the per-unit lowering then ran across 16 workers. Twenty-three minutes
-   in, the stage had not finished, so this edit's edit-to-boot is above 28
-   minutes before export and boot are counted — twenty times the target.
+   and the per-unit lowering then ran across 16 workers for the remaining
+   minutes of the 2,390 s.
 
 That is the same conclusion the design already records (`docs/design/
 engineering.md`, "Three minutes from edit to boot"): every stage after source
