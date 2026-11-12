@@ -16,6 +16,12 @@ from tools.aot.census import prepare
 
 
 def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
+    from tools.aot.census_export import guest_capacity
+    gib = 1 << 30
+    assert guest_capacity(4096, available_bytes=61*gib, budget_bytes=40*gib) == 8
+    assert guest_capacity(4096, available_bytes=61*gib, budget_bytes=8*gib) == 1
+    assert guest_capacity(4096, available_bytes=16*gib, budget_bytes=40*gib) == 0
+    assert guest_capacity(4096, available_bytes=61*gib, budget_bytes=2*gib) == 0
     from tools.aot.prepare import prepare as prepare_export
     source, output = tmp_path/'source', tmp_path/'export'
     source.mkdir()

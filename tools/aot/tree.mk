@@ -331,6 +331,7 @@ verified-census: verified-inputs
 	  --driver $(IN)/exporter/image_export --kernel-image $(IN)/native.bzImage \
 	  --run $(RAW)/$(if $(CENSUS_PRIVATE_PROTOTYPES),verified-private-prototypes,verified-census)-$$stamp/guests \
 	  --output $(RAW)/$(if $(CENSUS_PRIVATE_PROTOTYPES),verified-private-prototypes,verified-census)-$$stamp \
+	  --jobs $(JOBS) \
 	  --native $(IN)/native.o --objtool $(T)/build/tools/objtool/objtool \
 	  --config $(T)/kernel.config --source-config $(T)/kernel.config \
 	  --baseline-manifest $(IN)/export/manifest.json \

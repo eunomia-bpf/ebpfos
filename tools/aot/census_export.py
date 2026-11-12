@@ -12,6 +12,8 @@ import sys
 from threading import Lock
 import gzip
 import re
+import resource
+import time
 
 from tools.kvm_guest import available_memory_gib
 from tools.aot.elf import ELF
@@ -19,14 +21,22 @@ from tools.aot.prepare import pool_labels
 from tools.aot.outputs import set_aside
 
 
-def guest_capacity(memory_mib):
-    available = available_memory_gib() << 30
-    group = Path('/sys/fs/cgroup')
-    limit = group/'memory.max'
-    if limit.is_file() and (value := limit.read_text().strip()) != 'max':
-        available = min(available, int(value)-int((group/'memory.current').read_text()))
-    # Keep the existing export start allowance for host work and other jobs.
-    return max(1, (available-(12 << 30))//(memory_mib << 20))
+def guest_capacity(memory_mib, *, available_bytes=None, budget_bytes=None):
+    if available_bytes is None:
+        available_bytes = available_memory_gib() << 30
+        group = Path('/sys/fs/cgroup')
+        limit = group/'memory.max'
+        if limit.is_file() and (value := limit.read_text().strip()) != 'max':
+            available_bytes = min(available_bytes, int(value)-int((group/'memory.current').read_text()))
+    # The queue inherits its declared job budget as RLIMIT_AS even when the
+    # cgroup memory controller cannot be delegated. Leave room for the host
+    # Python/exporter tree and for QEMU metadata beyond each guest's RAM.
+    available = available_bytes-(12 << 30)
+    if budget_bytes is None:
+        budget_bytes = resource.getrlimit(resource.RLIMIT_AS)[0]
+    if budget_bytes != resource.RLIM_INFINITY:
+        available = min(available, budget_bytes-(2 << 30))
+    return max(0, available//((memory_mib+512) << 20))
 
 
 def run(args):
@@ -157,7 +167,8 @@ def _run(args):
         temporary.replace(receipt_path)
         return label, folder, rc, log_name
 
-    capacity = guest_capacity(args.memory_mib)
+    while not (capacity := guest_capacity(args.memory_mib)):
+        time.sleep(1)
     workers = min(getattr(args, 'jobs', 1) or capacity, capacity)
     print('export batch workers:', workers, flush=True)
     executor = ThreadPoolExecutor(max_workers=workers)
