@@ -376,11 +376,18 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object *pr
           // Kernel data (a .ksyms binding, a linker-range object, a weak_odr
           // shared definition) keeps its external binding, so the version
           // reads the running kernel's object rather than a snapshot.
-          if (auto *here = module->getGlobalVariable(item->name, true))
-            if (here->hasInitializer() && ebpfos::permitsConstantPoolCopy(*here)) {
+          if (auto *here = module->getGlobalVariable(item->name, true)) {
+            if (!ebpfos::permitsConstantPoolCopy(*here)) {
+              // Kernel data: the link brought the provider's definition
+              // across, so drop it and leave the candidate's declaration to
+              // bind the running kernel's object.
+              if (here->hasInitializer()) here->setInitializer(nullptr);
+              here->setLinkage(GlobalValue::ExternalLinkage);
+            } else if (here->hasInitializer()) {
               here->setLinkage(GlobalValue::InternalLinkage);
               here->setUnnamedAddr(GlobalValue::UnnamedAddr::Global);
             }
+          }
         }
         if (imported) *imported = true;
       }
@@ -436,8 +443,27 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object *pr
       if (item.constant) {
         auto *definition = source->getGlobalVariable(name, true);
         // Only the original LLVM definition can permit another allocation.
-        // Named or mutable storage retains its ordinary native binding.
-        if (!definition || !ebpfos::permitsConstantPoolCopy(*definition)) continue;
+        // Named or mutable storage retains its ordinary native binding, so its
+        // initializer is dropped here: an offered constant that is kernel data
+        // (`.ksyms`, a linker range, `weak_odr`) leaves the candidate's own
+        // declaration in place instead of binding a snapshot of it.
+        if (!definition || !ebpfos::permitsConstantPoolCopy(*definition)) {
+          // Strip the provider's definition so the candidate's own
+          // declaration is what remains after the link: kernel data keeps its
+          // native binding. The unit is cached and shared, so this is set
+          // again on every visit rather than only once.
+          if (definition) definition->setInitializer(nullptr);
+          if (!definition) continue;
+          for (Function &function : *source) function.deleteBody();
+          for (GlobalVariable &global : make_early_inc_range(source->globals()))
+            if (global.getName() != name && !global.getName().starts_with("llvm.") &&
+                ebpfos::permitsConstantPoolCopy(global))
+              global.setInitializer(nullptr);
+          if (auto *flags = source->getModuleFlagsMetadata()) source->eraseNamedMetadata(flags);
+          if (Linker::linkModules(*module, std::move(source), Linker::Flags::LinkOnlyNeeded))
+            return false;
+          continue;
+        }
         // A constant provider supplies data, never native machine bodies or
         // compiler flags governing such bodies. Preserve address-significant
         // dependencies as declarations instead of copying their allocation.
