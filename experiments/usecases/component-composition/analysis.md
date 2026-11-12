@@ -1555,3 +1555,40 @@ So the composition boot on the current image needs, in this order:
 `pair.json` from the 11-11 discovery still describes six holders with two
 compiled versions each (scheduler 3, network 1, file_systems 2), and those
 packages are retained, so step 1 is what blocks steps 2 and 3.
+
+## The two-application, per-cgroup boot (2026-11-12, `compose-scoped-20261112`)
+
+Run: `scoped.py --rounds 3 --hold 20` on the retained six-component pair
+(scheduler `avg_vruntime`, `place_entity`, `vruntime_eligible`; network
+`inet_ehashfn`; file systems `pipe_poll`, `str2hashbuf_signed`), both
+applications the unmodified BusyBox workload in their own cgroup, witness on.
+Raw: `TREE/raw/components/compose-scoped-20261112/scoped.csv` and
+`witness.json`.
+
+| observation | result |
+|---|---|
+| phases run | 36 (6 components × 3 rounds × 2 cgroups) |
+| both applications continued through every phase | **36 of 36** (`same_processes` true, both round counters advancing) |
+| publication linked and restored | **18 of 36** |
+| execution observed by the witness | 15 of 36 |
+| phases whose change reached the other cgroup | **0** (`other_task_executions` 0 everywhere) |
+
+The 18 successes are exactly three components — `avg_vruntime`,
+`place_entity`, `vruntime_eligible` — publishing in both cgroups on all three
+rounds. **The three that never publish are each refused for a named reason,
+read from their own loader logs:**
+
+| component | verdict |
+|---|---|
+| `inet_ehashfn` | `ldimm64 failed to find the address for kernel symbol 'inet_ehashfn.___once_key'` (-ENOENT): the package was built against a file-local `___once_key` that the running kernel does not export |
+| `pipe_poll` | `R8 cannot write into rdonly_untrusted_mem` (-EACCES): the verifier refuses, after `func#0 relies on verifier option A` |
+| `str2hashbuf_signed` | same class as `pipe_poll` (the `rdonly_untrusted_mem` write) |
+
+So on this pair the per-cgroup protocol works and is scoped: three
+components replace, execute under the witness, and never reach the other
+process. Two independent defects keep the other three out — one packaging
+(a static symbol referenced from a package) and one verifier
+(`rdonly_untrusted_mem` write authority) — and neither is a defect of the
+composition mechanism. The claim's "two processes, different compositions"
+is therefore **met for the scheduler class on this boot** and not yet for the
+file-system and network classes.
