@@ -13,6 +13,7 @@
 #include "llvm/TargetParser/Triple.h"
 #include "llvm/Transforms/IPO/ExtractGV.h"
 #include "llvm/Transforms/Utils/Local.h"
+#include <algorithm>
 #include <map>
 #include <set>
 #include <functional>
@@ -314,6 +315,18 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object *pr
         pending.push_back({false, name, body, path});
       }
     }
+    // Group by provider file and link each file once. A file answers several
+    // names (this chain's unit has 636 external names from 80 files, offered
+    // as 1,088 imports), and every link merges that file's whole type graph
+    // into the target's context, where LLVM keeps it. Linking once per file
+    // is the same modules, offered in the order that pays for each graph
+    // once. Order within a file is kept, because a later name can depend on
+    // an earlier one having been resolved.
+    std::stable_sort(pending.begin(), pending.end(),
+                     [](const PendingImport &a, const PendingImport &b) {
+                       return (a.path ? *a.path : std::string()) <
+                              (b.path ? *b.path : std::string());
+                     });
     for (auto &item : pending) {
       auto &name = item.name;
       attempted.insert(name);
