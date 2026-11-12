@@ -307,6 +307,9 @@ special-policy-summary:
 # A fresh verifier census reuses the existing lowered corpus. Only Native and
 # changed native BTF bindings can precede it; the units target is never run.
 .PHONY: verified-inputs verified-census verified-reload verified-lower
+verified-global-tool:
+	$(PYTHON) -m tools.toolchain kernel-globals.so --output $(C)/kernel-globals.so
+
 verified-lower: native
 	$(UNITS) -j$(JOBS) all
 
