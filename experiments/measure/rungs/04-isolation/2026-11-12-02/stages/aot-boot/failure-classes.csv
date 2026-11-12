@@ -1,0 +1,5 @@
+phase,failure_class,evidence,definitions,examples,raw
+replacement,missing_same_image_transaction_receipt,unrecorded,29422,BUG_func; HAS_UNMAPPED_ID; IO_APIC_get_PCI_irq_vector,/workspaces/store/trees/edit-loop-native/raw/publish-fifth-20261112/repo
+loading,missing_recorded_diagnostic,unrecorded,19746,BUG_func; IO_APIC_get_PCI_irq_vector; SEQ_printf,/workspaces/store/trees/edit-loop-native/raw/publish-fifth-20261112/repo
+loading,pipeline_bug_-524,observed,4,__x64_sys_timer_create; do_timer_create; early_init_intel,/workspaces/store/trees/edit-loop-native/raw/publish-fifth-20261112/repo
+loading,export_errno_14,observed,1,futex_unlock_pi,/workspaces/store/trees/edit-loop-native/raw/publish-fifth-20261112/repo
