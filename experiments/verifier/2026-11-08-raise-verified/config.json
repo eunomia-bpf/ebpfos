@@ -6,7 +6,10 @@
   "target": "verified-census",
   "parallel_jobs": 10,
   "job_memory_gib": 40,
-  "unit_memory_mib": 4608,
+  "unit_memory_policy": "each unit's recorded peak; historical median for new units",
+  "unit_memory_bootstrap_mib": 512,
+  "unit_controller_allowance_mib": 64,
+  "job_orchestrator_allowance_mib": 2048,
   "host_memory_reserve_mib": 12288,
   "scope": "Normal verification of every retained prepared entry; no trusted retry or image relink"
 }

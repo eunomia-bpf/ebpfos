@@ -1344,3 +1344,77 @@ an immediately succeeding next job. Its initial full recursive BTF report hit th
 8 GiB address-space limit and failed alone with `std::bad_alloc`; the container
 survived. The subsequent shallow job 539 succeeded within that same 8 GiB budget.
 Thus per-job failure isolation is executed evidence, not a concurrency estimate.
+
+## Pinned whole-entry replay, 2026-11-12 15:47 UTC
+
+Job 546 built the sole Native base from the parent-pinned kernel
+`82040911a429f2969a397ac70fa3ede69093c8d5` and reverified all 29,422 retained
+entries. The result is **9,798 accepted**, 19,387 rejected and 237 incomplete.
+Against the preceding complete 9,671 baseline this adds 128 and loses one,
+for a net increase of 127 ordinary entry admissions. The remaining regression
+is an allocation-description gap: one retained flexible record describes
+1,216 logical bytes while its actual ELF object occupies 1,224 bytes. Its
+lowering reports `no persistent allocation`; a generic flexible-allocation
+repair remains necessary. No name-specific exception was introduced.
+
+The normal replay target took 1,221 s; the preceding incremental Native/lowering
+target took 1,337 s and controls 15 s, giving 2,573 s for the complete queued job.
+Eight memory-budgeted guests stayed below the 40 GiB job limit: the queue guardian
+sampled a 32.986 GiB process-tree RSS sum peak, and the independent one-second
+pipeline sampler recorded 32.971 GiB with at least 24.208 GiB host memory available.
+These are sampled RSS sums, with shared pages counted per process. Raw census:
+`raw/verified-census-20261112T152714Z`; logs and memory samples:
+`raw/steps-verified-pinned-budget-20261112`. The latest booted-image measurement
+remains **9,670 / 29,417 running definitions**; this replay performs no AOT link
+or workload boot and does not replace that measurement.
+
+## Recorded per-unit compiler memory, 2026-11-12
+
+Question: can ordinary units use all 16 CPUs on a 32 GiB VM with 27 GiB available,
+while a whole specialization chain retains its larger individual cost?
+The old 4.5 GiB constant admitted only three simultaneous units after the 12 GiB
+host reserve. That constant is removed from the units make entry, census
+preparation pools and proposal lowering. Existing per-job hard limits remain.
+
+Each actual compiler command now records its kernel `wait4` peak RSS; long commands
+also save live high-water samples so a killed job leaves a usable estimate.
+Each persistent unit has a derived `memory.json` containing its latest stage
+peaks, plus append-only, paginated `memory*.csv` evidence. A pool reads histories
+in parallel. Its CPU ceiling uses the measured median for new units; when no
+history exists yet, the documented bootstrap estimate is 512 MiB. It also accounts
+for 64 MiB per unit's controller and 2 GiB per job's orchestration, retaining the
+12 GiB host reserve. Each admitted unit reserves its own predicted peak, so a large
+record does not set every other unit's price. A unit whose previous peak exceeds
+the entire pool estimate runs alone and remains subject to the hard job limit.
+Abandoned reservations are identified by the owning process's actual start ticks.
+These are host scheduling facts, not verifier or runtime checks.
+
+The queue also caps its effective limit at the memory available after the host
+reserve and records both declared and effective budgets. Thus a declared 40 GiB
+job on a VM with 27 GiB available receives an effective 15 GiB ceiling; an outlier
+can fail that job before consuming the VM's remaining memory. Normal full-size
+40 GiB jobs on the 61 GiB node retain their declared ceiling when headroom permits.
+
+The focused controls execute real make children, compiler stages and allocations,
+plus a retained-preparation routing check:
+
+| Control | Observed result |
+|---|---|
+| 27 GiB available, 16 requested CPUs, ordinary 256 MiB histories plus one 40 GiB historical unit | 16 real concurrent make children |
+| Two heavy and eight light units with a 512 MiB estimated pool | Total reserved cost stayed within 512 MiB; four light units overlapped |
+| New unit | Used the historical median cost |
+| Short 64 MiB allocation | Kernel peak retained even below the sampler interval |
+| Long 48 MiB allocation | Peak persisted before the command completed |
+| Abandoned reservation | Next unit proceeded and released its own claim |
+| Changed compiler input with unchanged Native BTF | Existing retained-preparation target was scheduled, with the Source-unit table held unchanged |
+| Existing incremental LLVM/make fixture | Equal bytes preserved products and timestamps; failures and resumes retained their previous outcomes |
+
+Jobs 552, 556 and 557 passed these controls as they were extended; job 562 also
+passed the preparation-routing control. Its total duration was 20 s and its sampled
+process-tree RSS sum peak was 769.121 MiB, inside the declared 8 GiB limit.
+All fixture builds borrow the one configuration's existing compiler tools.
+The 27 GiB availability is an injected host budget on phobos-vt, while concurrency
+and subprocess peaks are real measurements. The current will build was left
+running; its next build picks up this policy, and its filesystem build wall time
+will be measured then. No new pytest test function, compiler semantic change,
+private kernel/build tree or source snapshot was added.

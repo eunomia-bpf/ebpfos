@@ -1,5 +1,17 @@
 # One process OOM killed the whole Workspace
 
+The [November 12 per-unit controls](../../experiments/verifier/2026-11-08-raise-verified/analysis.md#recorded-per-unit-compiler-memory-2026-11-12)
+separate ordinary compiler units from 17–40 GiB whole-chain units. Applying the
+chain's 4.5 GiB estimate to every unit left a 16-core, 32 GiB VM at three workers.
+The shared units/preparation/proposal paths now record each unit's actual command
+peak, use the historical median for a new unit, and reserve those individual costs.
+The queue retains a hard per-job limit, capped by available host headroom. Live
+peak samples survive an interrupted compiler; stale process reservations do not
+block the next build. A real make control reaches 16 simultaneous children under
+a simulated 27 GiB available-memory budget, and mixed-cost controls stay within
+their aggregate estimate. The ongoing filesystem build remains untouched; its
+next build supplies the corresponding wall-time result.
+
 The [November4 retained-runtime batch](../../experiments/aot/runtime-rungs/retained-components/analysis.md#recheck-available-memory-for-each-actual-component-compile-2026-11-04)
 shows that an initial memory check does not cover heavy compiler jobs started
 hours later. Its linker receives SIGKILL while cgroup OOM counters are present;
