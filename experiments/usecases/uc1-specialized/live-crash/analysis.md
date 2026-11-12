@@ -10,9 +10,10 @@ Its isolated `__folio_put` transaction reproduced the same failure in the
 **Native** allocator. That makes the compiled allocator body alone an
 insufficient explanation.
 
-The post-fix run is queued job 542, parent revision `76866b5315`, kernel
-`74dc902d1`, on will. It uses the minimal configuration and its one current
-Native base in `/workspaces/store/trees/edit-loop-native` (TREE below).
+The post-fix runs are queued jobs 542 and 544, parent revisions `76866b5315`
+and `2cca3cea1f` respectively, kernel `74dc902d1`, on will. They use the
+minimal configuration and its one current Native base in
+`/workspaces/store/trees/edit-loop-native` (TREE below).
 The source alias points to the repository's kernel submodule; its persistent
 build was updated in place. No second source tree, image or Native base was
 created. Branch controls use four vCPUs and 1 GiB; transaction guests use
@@ -54,15 +55,15 @@ check or new verifier/compiler admission check.
 
 ## Results
 
-| Check | Result in job 542 |
-|---|---|
-| Existing focused AOT link unit, including canonical comparison names | Passed, one unit |
-| Existing native-entry control on the host | Passed, 42 controls |
-| Same executable in KVM | Passed, 42 controls, guest exit 0 |
-| Isolated `__folio_put` live publication and restoration | Passed; published and restored, workload output equals Native |
-| Original full failing transaction | Incomplete after 180 seconds of console inactivity; no transaction receipt |
-| Overall proof target | Failed because the full transaction remained incomplete |
-| Headroom measurement in this job | Not reached |
+| Check | Result in job 542 | Result in job 544 |
+|---|---|---|
+| Existing focused AOT link unit, including canonical comparison names | Passed, one unit | Passed, one unit |
+| Existing native-entry control on the host | Passed, 42 controls | Passed, 42 controls |
+| Same executable in KVM | Passed, 42 controls, guest exit 0 | Passed, 42 controls, guest exit 0 |
+| Isolated `__folio_put` live publication and restoration | Passed; published and restored, workload output equals Native | Passed again; published and restored, workload output equals Native |
+| Original full failing transaction | Incomplete after 180 seconds of console inactivity; no transaction receipt | Loading completed; publication returned `-ERANGE` (-34), zero entries published |
+| Overall proof target | Failed because the full transaction remained incomplete | Failed because publication returned `-ERANGE` |
+| Headroom measurement in this job | Not reached | Not reached |
 
 The executable controls include all sixteen conditional jump encodings,
 LOOP/LOOPE/LOOPNE/JRCXZ and address-size-prefixed JECXZ. They execute original
@@ -76,20 +77,42 @@ Its tier is **trusted**. The normal verifier rejects it for the unusable
 notes, not refusal causes. This is a correctness regression result, not a
 static safety proof or an increase in the verified count.
 
-The full transaction emitted no crash trace. The only retained sample, about
-30 seconds after launch, resolves to `btf_type_is_modifier` on one vCPU and
+The full transaction in job 542 emitted no crash trace. Its only retained
+sample, about 30 seconds after launch, resolves to `btf_type_is_modifier` on one vCPU and
 the idle IRQ-disable path on the other three. That does not distinguish slow
-type processing from a stuck load. The next replay mirrors the loader's
-existing per-object progress to serial while retaining its actual return
-code, and samples throughout the longer budget. The incomplete transaction
-stays recorded as a failure.
+type processing from a stuck load. Job 544 mirrors the loader's existing
+per-object progress to serial while retaining its actual return code, and
+samples throughout the longer budget. It finished after 605 seconds with a
+transaction receipt: publication was attempted, publication error -34,
+restoration error 0, linked and restored entries both 0. Its retained kernel
+log has no poisoned-list, bad-page-map, Oops or panic diagnostic. This is a
+completed publication failure; calling this second run another timeout
+would be incorrect. Job 542's incomplete transaction stays recorded as a
+failure.
+
+The retained plan and Native disassembly expose a second generic scanner
+defect. `entry_call_scan_range` treats every decoded branch to a selected
+function's first instruction as an external caller, including a branch
+inside that very function. Five short branches to roots in this transaction
+are internal loops: `mutex_spin_on_owner+0x5b`, `console_lock+0x2e`,
+`timekeeping_max_deferment+0x28`, `btf_str_by_offset+0x11` and
+`btf_name_valid_identifier+0x11`. The first two, for example, are `EB A3`
+and `EB D0` back to their own entries. These Native bodies have no entry
+padding. The caller fallback therefore journals their internal rel8
+displacements, then tries to encode the remote replacement address into one
+byte. `entry_native_pairs` returns `-ERANGE` before the stopped publication.
+An internal loop belongs to its current body; external entry replacement
+must leave it there. The generic repair is to omit the target body's own
+range from external-caller scanning. That repair and its KVM replay are
+pending; the passing conditional-release regression does not establish them.
 
 ## Limits and conclusion
 
 The specific conditional-release corruption has a concrete encoding cause
-and a passing isolated KVM replay after the generic repair. Successful
-replacement of the entire batch remains unestablished. The isolated receipt
-does not provide an instruction-pointer hit inside that short-lived compiled
+and two passing isolated KVM replays after the generic repair. Successful
+replacement of the entire batch remains unestablished; the diagnostic retry
+now identifies an internal-loop range failure before publication. The
+isolated receipt does not provide an instruction-pointer hit inside that short-lived compiled
 body, and this workload does not exhaust all possible allocator interleavings.
 
 The earlier Native/AOT special-instruction comparison completes with the
@@ -110,7 +133,13 @@ transaction. Raw output is retained at:
 - After fix: `TREE/raw/usecase-live-proof-01-minimal-20261112-0900-76866b5315/`;
   `config.json`, `unit-controls.txt`, `host-controls.txt`, `branches/run/`,
   `replay/runtime/`, `replay/native/` and the raw two-row `results.csv`.
+- Diagnostic retry: `TREE/raw/usecase-live-proof-01-minimal-20261112-0914-3386b1155c/`,
+  with the same layout and a completed full-transaction receipt. Static loop
+  disassembly is retained at
+  `results/usecase-live-branches-resume-20261112/internal-branches.txt`.
 - Instruction comparison:
   `TREE/raw/usecase-live-proof-01-minimal-20261112-0844-751da53f3c/body-comparison/`.
 - Queue receipt:
   `/workspaces/store/queue/job-542/trials/1794474007484486976/receipt.json`.
+- Retry receipt:
+  `/workspaces/store/queue/job-544/trials/1794474873529637694/receipt.json`.
