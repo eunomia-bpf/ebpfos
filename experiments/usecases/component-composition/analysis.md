@@ -2032,3 +2032,28 @@ Its **timings are not comparable**: it ran while a heavyweight census job held
 the host, so the same cells read 1.1 s instead of 186 ms (a 6x slowdown of the
 stock arm itself). Only the verdicts and the short-read counts carry over from
 that boot; the timing table above is from the earlier, quiet one.
+
+#### Literals are not objects: the rule has two halves
+
+The first version of the linker-range rule excluded *every* constant in a
+non-dotted section from the copy, which also excluded
+`__tracepoints_strings` — a linker range whose contents are string literals.
+582 `.str` symbols then came out as `.ksyms` declarations nothing defined, and
+the loader refused the program:
+
+```
+ldimm64 failed to find the address for kernel symbol '.str.42.32963'
+```
+
+The rule needs both halves, and the discriminant is the constant's own type:
+
+| constant | copy? | result |
+|---|---|---|
+| `%struct.sched_class` in `__stop_sched_class` | no | `@stop_sched_class = external constant %struct.sched_class, section ".ksyms"` |
+| `%struct.address_space_operations` (`shmem_aops`) | no | `external ... section ".ksyms"` |
+| `[38 x i8]` in `__tracepoints_strings` | **yes** | `internal unnamed_addr constant [38 x i8] c"workqueue: cannot queue %ps on wq %s\0A\00"` |
+
+Measured on the arm's unit after the correction: **560 internal constants, all
+of them string literals with their text; 0 struct copies**; `shmem_aops` and
+`stop_sched_class` external `.ksyms` references. A structured object is placed
+by the linker and read live; a byte array is a literal the version carries.
