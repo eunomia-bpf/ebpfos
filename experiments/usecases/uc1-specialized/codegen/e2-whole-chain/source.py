@@ -294,7 +294,9 @@ def adapter_probe(tree, raw):
         out, logs = work/arm, raw/arm
         out.mkdir(parents=True, exist_ok=True)
         variant = spec.get('variants', {}).get(arm, {})
-        options = ['--share-data', '--inline-internal', '--inline-chain='+root, '--extract-chain']
+        options = ['--share-data']
+        if variant.get('inline_chain', True):
+            options += ['--inline-internal', '--inline-chain='+root, '--extract-chain']
         if variant.get('specialized', arm == 'specialized'):
             options.append('--constant-field='+':'.join([root, str(spec['argument']), path, spec['value']]))
         try:
@@ -304,7 +306,8 @@ def adapter_probe(tree, raw):
                                      '-o', out/'source.bc'])
             command(logs, 'disassemble', ['llvm-dis-18', out/'source.bc', '-o', out/'source.ll'])
             entries = compile_proposal(tree, None, [root], out/'proposal',
-                                       bitcode=out/'source.bc', direct_call_closure=True)
+                                       bitcode=out/'source.bc',
+                                       direct_call_closure=variant.get('direct_call_closure', True))
             metrics = []
             objects = {Path(entry['object']) for entry in entries}
             for obj in sorted(objects):
