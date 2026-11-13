@@ -4437,6 +4437,33 @@ neither is a composition failure:
    26,157 of them exist in the batches, and the four components' entries are
    quoted in the table above.
 
+### Where the four-component counts actually live
+
+The loader's own record is `guest/published-0.loader.log.gz` inside the run
+directory, and its counters are **tab-separated**, so a space-matching grep
+finds nothing and the serial transcript does not carry them at all. For job 728
+that file reads
+
+```
+linked 4
+restored 4
+functions	verified	1	trusted	3	native	0	pipeline_bugs	0
+```
+
+which is the four-component publication the claim rests on, quoted from the file
+rather than from a summary. The LTP run (job 717) checks the same way, and all
+three of its passes agree:
+
+```
+published-0.loader.log.gz    linked 4  restored 4
+published-1.loader.log.gz    linked 4  restored 4
+published-2.loader.log.gz    linked 4  restored 4
+```
+
+each with `functions verified 1 trusted 3 native 0 pipeline_bugs 0`. So the
+"three passes, four components" statement is read from the three loader records
+themselves rather than from the run's summary.
+
 ### The correctness clause had been measured on three components, not four
 
 The gap, found by reading the runs' own staging rather than their summaries:
