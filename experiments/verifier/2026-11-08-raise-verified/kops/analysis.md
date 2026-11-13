@@ -588,3 +588,38 @@ The 377 is the new cumulative result for this cohort, not an additional gain.
 [native-liveness-subset.csv](native-liveness-subset.csv) retains every paired
 verdict. The separate descriptor cohort remains 7 / 21, and neither result is
 added to the complete-corpus number, which remains 10,308 / 29,422.
+
+Job 706 completed the canonical Linux private-stack zero-add barrier and HLT
+return-continuation family on Native `bf15e597d7`. The zero add leaves the
+private stack word's bits unchanged, including any undefined bits, and creates
+no initialization or scalar fact. LOCK ordering and original bytes remain.
+HLT's returning interrupt frame preserves GPRs; whether and when it returns
+continues to depend on source context/progress options D/E. No ordinary-code
+check or runtime guard is added.
+
+The fixed 26-case sample passed in thirty-one seconds. Eight focused controls
+passed in five seconds (four verified, four rejected), covering the canonical
+barrier, composition with MFENCE, an alternative replacement, STI/HLT, and
+unsupported nonzero updates, other stack offsets, scalar addresses and invalid
+patch boundaries.
+
+| Job 706 source cohort | Entries | Verified | Rejected | Incomplete | Infrastructure | Gains / losses | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| ADD32mi8 incident family | 271 | 29 | 240 | 2 | 0 | 29 / 0 | 119 |
+| HLT incident family | 8 | 0 | 8 | 0 | 0 | 0 / 0 | 9 |
+
+The barrier ranking selects 272 definitions; one is absent from preparation
+and is not counted as executed. These incident groups include mixed templates;
+HLT opcode admission did not complete verification of any source entry in its
+eight-entry group. [stack-barrier-subset.csv](stack-barrier-subset.csv) and
+[halt-subset.csv](halt-subset.csv) retain each final verdict. Their counts are
+reported independently of overlapping cohorts.
+
+The existing CPU comparison passed **61 source forms, 124,928 comparisons,
+zero mismatches**, in thirty-three seconds. Both new forms use normally verified
+programs: eighteen forms give 36,864 verified-path comparisons, while forty-three
+give 88,064 trusted-path comparisons. The HLT observation uses the harness's
+actual process context with interrupts enabled; it does not establish progress
+with interrupts disabled or prove arbitrary interrupt handlers. Raw evidence
+is `raw/kops-fidelity-20261113-stack-barrier/`. The complete-corpus published
+count remains 10,308 / 29,422; no full confirmation was run for this batch.

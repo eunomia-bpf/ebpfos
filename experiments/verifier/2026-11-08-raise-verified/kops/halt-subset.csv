@@ -1,0 +1,9 @@
+function,before,after,first_diagnostic
+fpu__init_system_early_generic,rejected,rejected,R1 invalid mem access 'ptr_or_null_'
+mwait_play_dead,rejected,rejected,invalid func unknown#440
+default_idle,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+hlt_play_dead,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+stop_this_cpu,rejected,rejected,"R3 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+early_fixup_exception,rejected,rejected,R1 invalid mem access 'scalar'
+crash_nmi_callback,rejected,rejected,invalid func unknown#1968
+native_safe_halt,rejected,rejected,program of this type cannot use helper bpf_unspec#0

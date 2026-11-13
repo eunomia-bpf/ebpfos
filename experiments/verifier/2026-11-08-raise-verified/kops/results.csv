@@ -53,3 +53,6 @@ c5a9eba44c,699,descriptor_incident_source_subset,21,,7,14,0,0,14,7_verified_gain
 c5a9eba44c,699,inc_dec_incident_source_subset,3704,,226,3452,26,0,289,226_verified_gains_zero_losses_mixed_cohort
 ea190d02c4,703,absolute_gs_live_result_controls,18,12,12,6,0,0,5,pass
 ea190d02c4,703,native_liveness_inc_dec_source_subset,3704,,377,3290,37,0,214,151_additional_verified_zero_losses_same_prepared_cohort
+bf15e597d7,706,stack_barrier_controls,8,4,4,4,0,0,5,pass
+bf15e597d7,706,stack_barrier_incident_source_subset,271,,29,240,2,0,119,29_verified_gains_zero_losses_mixed_cohort
+bf15e597d7,706,halt_incident_source_subset,8,,0,8,0,0,9,zero_verified_gain_zero_losses
