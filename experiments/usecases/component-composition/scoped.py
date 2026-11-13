@@ -317,8 +317,8 @@ if [ "$witness" = 1 ] && [ -s "/output/$phase.loader.log" ]; then
   [ "$identity" = btf_function ] || continue
   ordinal=$((ordinal + 1))
   $bb printf 'COMPOSE_WITNESS_BEGIN %s %s %s %s %s %s %s\n' "$ordinal" "$phase" "$id" "$address" "$length" "$identity" "$$" > /dev/ttyS0
-  read -r reply < /dev/ttyS0
-  [ "$reply" = COMPOSE_WITNESS_GO ]
+  read -r reply < /dev/ttyS0 || reply=none
+  [ "$reply" = COMPOSE_WITNESS_GO ] || continue
   $bb sleep 1
   # The driver's component has no steady-state load of its own: nothing the
   # application does calls it, so the probe's call must happen while the
@@ -327,11 +327,17 @@ if [ "$witness" = 1 ] && [ -s "/output/$phase.loader.log" ]; then
   # Each phase asks for its own index: an index already created answers
   # -EEXIST from loop_add's idr_alloc, which would show the body ran without
   # allocating anything.
-  /loop-ctl64 "$((64 + slot))" > /output/state-loop64-$phase 2>&1
-  echo "rc=$?" >> /output/state-loop64-$phase
+  # Only for the loop driver's own row: the helper allocates, so a second
+  # call in the same phase would be answered -EEXIST and the file would keep
+  # that answer instead of the allocating one. `loop_add` is the row whose
+  # program is the driver's.
+  if [ "$program" = loop_add ]; then
+    /loop-ctl64 "$((64 + slot))" > /output/state-loop64-$phase 2>&1
+    echo "rc=$?" >> /output/state-loop64-$phase
+  fi
   $bb printf 'COMPOSE_WITNESS_DONE\n' > /dev/ttyS0
-  read -r reply < /dev/ttyS0
-  [ "$reply" = COMPOSE_WITNESS_RELEASE ]
+  read -r reply < /dev/ttyS0 || reply=none
+  [ "$reply" = COMPOSE_WITNESS_RELEASE ] || :
  done < "/output/$phase.loader.log"
 fi
 $bb sleep 2
