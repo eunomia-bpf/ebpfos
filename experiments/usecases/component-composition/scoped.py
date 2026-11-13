@@ -342,14 +342,12 @@ if [ "$witness" = 1 ] && [ -s "/output/$phase.loader.log" ]; then
 fi
 $bb sleep 2
 $bb sh -c '/compose-state block' > /output/state-block-$phase 2>&1 || :
-# A 32-bit ioctl on the loop device, inside the held window: this is the only
-# path that reaches lo_ioctl directly (through lo_compat_ioctl), because the
-# 64-bit path arrives through the block_device_operations.ioctl table and the
-# publication does not rewrite a table entry (2026-11-13).
-# LOOP_CTL_GET_FREE on /dev/loop-control: a 64-bit ioctl that takes
-# loop_control_ioctl -> loop_control_get_free -> loop_add, all direct calls.
-# This replaces the 32-bit helper, which this kernel cannot exec at all
-# (CONFIG_IA32_EMULATION unset, measured in job 702).
+# The driver component's own call, inside the held window: LOOP_CTL_ADD on
+# /dev/loop-control -> loop_control_ioctl -> loop_add(parm), a direct,
+# unconditional call on the 64-bit path this kernel can exec. The 32-bit route
+# through lo_ioctl is closed twice over: the kernel has no IA32 emulation
+# (job 702) and the 64-bit route arrives through a block_device_operations
+# table entry the publication does not rewrite.
 $bb sh -c '/compose-state pass /shared.dat' > /output/state-pass-$phase 2>&1 || :
 $bb sh -c '/compose-state split /shared.dat /sys/fs/cgroup/right/cgroup.procs' \
  > /output/state-split-$phase 2>&1 || :
