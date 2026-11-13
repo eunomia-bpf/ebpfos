@@ -11,6 +11,7 @@ from pathlib import Path
 import pytest
 
 from tests.toolchain import build
+from tools import toolchain
 from tools.aot.frames import frames
 from tools.aot.census import prepare
 
@@ -454,7 +455,7 @@ def test_current_source_results_feed_the_existing_aot_packager(tmp_path):
     logs.mkdir(parents=True)
     (logs/'codegen.gz').write_bytes(gzip.compress(b'{"rc":8,"argv":["bpf-codegen"]}\nbody emission failed'))
     prepare(compiled, native, output, build('../aot/census_unit.cpp'),
-            Path('/usr/bin/llc-18'))
+            toolchain.path('bpf-codegen'))
     entries = json.loads((output/'entries.json').read_text())
     assert [entry['target'] for entry in entries] == ['boot']
     assert entries[0]['source_sections'] == ['.init.text']
@@ -490,7 +491,7 @@ def test_current_source_results_feed_the_existing_aot_packager(tmp_path):
         '-passes=ebpfos-scalar-computations,verify',lost/'input.bc',
         '-o',lost/'compiled/7/lowered.bc'],check=True)
     (lost/'compiled/compilation.json').write_text(json.dumps([dict(id='7',function='boot',stage='compiled')]))
-    prepare(lost/'compiled',native,lost/'prepared',build('../aot/census_unit.cpp'),Path('/usr/bin/llc-18'))
+    prepare(lost/'compiled',native,lost/'prepared',build('../aot/census_unit.cpp'),toolchain.path('bpf-codegen'))
     lost_entries=json.loads((lost/'prepared/entries.json').read_text())
     lost_origins=lost_entries[0]['scope_records']['boot']['source_origins']
     assert any(record['compiler_generated'] and
@@ -565,7 +566,7 @@ def test_current_source_results_feed_the_existing_aot_packager(tmp_path):
     replacement.replace(compiled/'7/lowered.bc')
     assert (output/'7/source.bc').read_bytes() == original
     prepare(compiled, native, output, build('../aot/census_unit.cpp'),
-            Path('/usr/bin/llc-18'))
+            toolchain.path('bpf-codegen'))
     assert (output/'7/source.bc').samefile(compiled/'7/lowered.bc')
     assert previous.read_bytes() == original
 
@@ -585,7 +586,7 @@ def test_source_pass_failure_is_recorded_without_blocking_independent_functions(
         dict(id='7', function='boot', stage='compiled'),
         dict(id='8', function='failed', stage='assembly')]))
     records = prepare(compiled, tmp_path/'native.o', output, build('../aot/census_unit.cpp'),
-                      Path('/usr/bin/llc-18'))
+                      toolchain.path('bpf-codegen'))
     assert {row['function']:row['status'] for row in records} == {
         'boot':'prepared', 'failed':'lowering_failed'}
     assert [entry['target'] for entry in json.loads((output/'entries.json').read_text())] == ['boot']
@@ -1012,7 +1013,7 @@ def prepare_retained_source_provider(tmp_path, refresh_symbols=False, *, private
         dict(id='7', function='root', stage='compiled')]))
     compiler = build('../aot/census_unit.cpp')
     previous = tmp_path/'previous'
-    prepare(census, native, previous, compiler, '/usr/bin/llc-18', jobs=1)
+    prepare(census, native, previous, compiler, toolchain.path('bpf-codegen'), jobs=1)
     subprocess.run([compiler, tmp_path/'helper.bc', 'helper', tmp_path/'helper-load.bc'],
                    check=True)
     providers = tmp_path/'providers.json'
@@ -1020,7 +1021,7 @@ def prepare_retained_source_provider(tmp_path, refresh_symbols=False, *, private
     native_functions = tmp_path/'native-functions.txt'
     native_functions.write_text('helper\n' if private or noinstr else '')
     output = tmp_path/'closed'
-    prepare(census, native, output, compiler, '/usr/bin/llc-18', jobs=1,
+    prepare(census, native, output, compiler, toolchain.path('bpf-codegen'), jobs=1,
             reuse_prepared=previous, providers=providers, native_symbols=native_functions,
             refresh_symbols=refresh_symbols)
     return native, previous, output
@@ -1039,7 +1040,7 @@ def test_retained_package_closes_new_source_providers(tmp_path, refresh_symbols)
     boundary.write_text('root\nhelper\n')
     native_calls = tmp_path/'native-calls'
     prepare(tmp_path/'census', native, native_calls, build('../aot/census_unit.cpp'),
-            '/usr/bin/llc-18', jobs=1, providers=tmp_path/'providers.json', native_symbols=boundary)
+            toolchain.path('bpf-codegen'), jobs=1, providers=tmp_path/'providers.json', native_symbols=boundary)
     assert 'helper' not in names(native_calls/'7/program.o')
     # Old independently packaged providers used the same local ordinal for
     # different native callback addresses. Compose their original tags before
@@ -1172,7 +1173,7 @@ define i64 @literal_helper() {
     boundary.write_text('root\n')
     automatic = folder/'automatic'
     prepare(folder/'census', native, automatic, build('../aot/census_unit.cpp'),
-            '/usr/bin/llc-18', jobs=1, native_symbols=boundary)
+            toolchain.path('bpf-codegen'), jobs=1, native_symbols=boundary)
     assert 'helper' in names(automatic/'7/program.o')
     assert {row['target'] for row in json.loads((automatic/'entries.json').read_text())} == {'root', 'helper'}
     assert (automatic/'native-symbols.txt').read_text() == 'root\n'
@@ -1194,7 +1195,7 @@ define i64 @literal_helper() {
         canonical[name] = str(provider)
     table = reference/'providers.json';table.write_text(json.dumps(canonical))
     prepare(folder/'census', native, reference/'prepared', compiler,
-            '/usr/bin/llc-18', jobs=1, native_symbols=boundary, providers=table)
+            toolchain.path('bpf-codegen'), jobs=1, native_symbols=boundary, providers=table)
     for index in ['7', '8']:
         for name in ['load.bc', 'program.o']:
             actual,expected=automatic/index/name,reference/'prepared'/index/name
@@ -1225,7 +1226,7 @@ def test_in_place_source_import_refresh_keeps_complete_provider_modules(tmp_path
     providers.write_text(json.dumps({'helper':str(output/'7/load.bc')}))
     for _ in range(2):
         prepare(tmp_path/'census', native, output, build('../aot/census_unit.cpp'),
-                '/usr/bin/llc-18', reuse_prepared=output,
+                toolchain.path('bpf-codegen'), reuse_prepared=output,
                 providers=providers, native_symbols=tmp_path/'native-functions.txt')
         text = subprocess.check_output(['llvm-dis-18', output/'7/load.bc', '-o', '-'], text=True)
         assert any(line.startswith('define ') and '@helper(' in line
@@ -1234,7 +1235,7 @@ def test_in_place_source_import_refresh_keeps_complete_provider_modules(tmp_path
     # The same reusable directory also supports a no-change refresh. The
     # first one records what each package was made from, as make needs.
     prepare(tmp_path/'census', native, output, build('../aot/census_unit.cpp'),
-            '/usr/bin/llc-18', reuse_prepared=output)
+            toolchain.path('bpf-codegen'), reuse_prepared=output)
     assert (output/'7/inputs.json').is_file()
     original = (output/'7/program.o').read_bytes()
     from tools.aot import census as census_module
@@ -1243,7 +1244,7 @@ def test_in_place_source_import_refresh_keeps_complete_provider_modules(tmp_path
         raise AssertionError('a completed preparation must not rerun its compiler')
     monkeypatch.setattr('tools.aot.census.run', unexpected_package)
     prepare(tmp_path/'census', native, output, build('../aot/census_unit.cpp'),
-            '/usr/bin/llc-18', reuse_prepared=output)
+            toolchain.path('bpf-codegen'), reuse_prepared=output)
     assert (output/'7/program.o').read_bytes() == original
     # A newer unit packages again, like a make target with a newer input.
     later = (output/'7/inputs.json').stat().st_mtime+60
@@ -1254,18 +1255,18 @@ def test_in_place_source_import_refresh_keeps_complete_provider_modules(tmp_path
         return packager(*args, **kwargs)
     monkeypatch.setattr('tools.aot.census.run', counted_package)
     prepare(tmp_path/'census', native, output, build('../aot/census_unit.cpp'),
-            '/usr/bin/llc-18', reuse_prepared=output)
+            toolchain.path('bpf-codegen'), reuse_prepared=output)
     assert packaged
     # With an unchanged Source, a newer Native BTF must rebind the package.
     stamp = (output/'7/inputs.json').stat().st_mtime
     os.utime(tmp_path/'census/7/lowered.bc', (stamp-1, stamp-1))
     packaged.clear()
     prepare(tmp_path/'census', native, output, build('../aot/census_unit.cpp'),
-            '/usr/bin/llc-18', reuse_prepared=output)
+            toolchain.path('bpf-codegen'), reuse_prepared=output)
     assert not packaged
     os.utime(native, (stamp+1, stamp+1))
     prepare(tmp_path/'census', native, output, build('../aot/census_unit.cpp'),
-            '/usr/bin/llc-18', reuse_prepared=output)
+            toolchain.path('bpf-codegen'), reuse_prepared=output)
     assert packaged
 
 

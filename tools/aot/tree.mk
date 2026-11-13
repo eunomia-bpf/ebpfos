@@ -354,6 +354,9 @@ verified-loop-controls:
 	  tools/aot/test_census.py::test_aot_plan_keeps_the_production_target_binding \
 	  tools/aot/test_census.py::test_boot_body_and_native_call_survive_packaging \
 	  tools/aot/test_census.py::test_retained_package_closes_new_source_providers \
+	  tools/aot/test_census.py::test_current_source_results_feed_the_existing_aot_packager \
+	  tools/aot/test_census.py::test_source_pass_failure_is_recorded_without_blocking_independent_functions \
+	  tools/aot/test_census.py::test_in_place_source_import_refresh_keeps_complete_provider_modules \
 	  tools/aot/test_export.py::test_export_cli_forwards_inputs_to_shared_guest_transport \
 	  tools/aot/test_rung.py::test_clock_requirement_follows_actual_workload \
 	  tools/aot/test_rung.py::test_file_scope_snapshots_surround_publication \
