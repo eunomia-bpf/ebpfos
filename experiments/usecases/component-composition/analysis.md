@@ -5845,8 +5845,16 @@ loaded) gives 315 pairs:
 So **26 of 315 callbacks turned the flag off** — that is a per-call transition,
 not a population claim, and it is the thing the earlier summaries could not
 show. The two calls entered with IF already clear are a separate, smaller
-observation. Nothing here says *which* 26 or what they do; it says the
-transition exists, is measurable, and is not universal.
+observation.
+
+**And the 26 are the functions the warnings named.** Resolving each `RBX` gives
+`__initstub__kmod_signal__453_228_init_sigframe_sizeearly`,
+`…srcutree…srcu_bootup_announceearly`, `…posix_timers…posixtimer_init1`,
+`…core…futex_init1`, `…alternative…free_smp_locks3`, `…init…pci_arch_init3` and
+twenty more — the same set the `returned with disabled interrupts` text listed.
+So two independent measurements agree: the warnings name those callbacks from the
+`msgbuf` path, and the trace names them from the `RBX` at the call site and the
+flag at the check. 26 distinct callbacks, each clearing the flag once.
 
 Two things the table does not say. It does not show that IF is clear at **entry** as a
 rule — `call *%rbx` is IF **set** in 313 of 315 stops, so the normal entry state
