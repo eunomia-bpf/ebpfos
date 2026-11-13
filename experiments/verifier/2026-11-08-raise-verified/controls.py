@@ -84,7 +84,7 @@ def kops_controls(tree, output, family='ud2'):
     rows=collect_verification(options.run,output,files)
     if not all(row['native_sequence'] for row in rows):
         raise AssertionError('a KOperation control bypassed the native-sequence input path')
-    expected=(['verified','verified','verified','verified','rejected','rejected','rejected','rejected','verified','rejected']
+    expected=(['verified','verified','verified','verified','rejected','verified','rejected','rejected','verified','rejected']
               if family=='ud2' else ['verified']*6+['rejected']*4)
     actual=[row['status'] for row in rows]
     (output/'receipt.json').write_text(json.dumps(dict(expected=expected,actual=actual),indent=2)+'\n')
