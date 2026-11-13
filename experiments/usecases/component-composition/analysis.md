@@ -5912,6 +5912,23 @@ Second, the earlier "the WARN's own `0x10283` proves the repair ran **in this
 boot**" is only true if the trace actually reaches that stop, which it did not:
 the `if_check` Z1 re-trapped on one instruction and never reached the WARN body.
 
+**And the later window is entered with the flag already clear.** Job 778 armed
+`set_memory_nx`, `mark_rodata_ro` and the BUG: 4 stops at `set_memory_nx` with IF
+**set**, 1 stop at `mark_rodata_ro` with IF **clear**, 1 at the BUG with IF
+clear. So `mark_rodata_ro` is entered with interrupts off — the clear is
+**upstream** of it, not inside the page-attribute path. `free_initmem` runs
+immediately before it (`init/main.c:1557-1558`) and has no `cli`/`sti` of its
+own, so the candidate is one of its callees, which the trap's own trace already
+walked: `free_init_pages` → `free_reserved_area` → `__free_reserved_area` →
+`free_reserved_page` → `__free_frozen_pages`, where the allocator's
+`_raw_spin_trylock`/`_raw_spin_unlock` live.
+
+One caution about that run: `set_memory_nx` and `mark_rodata_ro` are reached by
+**direct** calls, so `RBX` at those stops is not a callee pointer (it reads like
+a return address), and the four `set_memory_nx` stops cannot be paired the way
+the initcall triples were. The IF values are unaffected — they come from the
+`EFLAGS` slot — but the callee attribution at those two sites does not.
+
 The code order at that site is:
 
 ```
