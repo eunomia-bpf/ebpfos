@@ -4007,3 +4007,44 @@ unset, or no release variant).
 The four-family boot itself is sound: the three families that can execute do
 so 4 of 4 each with a fourth component present, and every run-level criterion
 passes on the same 16 phases.
+
+### KOPS's third route: the producer needed no historical relative
+
+KOPS (2026-11-13) observed that `loop_add`'s absence from `relatives.csv` is a
+**variant-producer** limitation rather than a reachability one, since
+`loop_add` is directly called and reachable in this configuration. That was
+right, and the existing generic producer already handles it: `versions.py
+--agent-source` with a real body reports
+
+```
+"functions": ["loop_add"], "spliced": ["loop_add"],
+"source_changed": ["loop_add"], "code_changed": ["loop_add"]
+```
+
+with the two packaged objects differing (`75afcd44da0e` in baseline against
+`724d34acad16` in candidate). So no release relative is needed, and no
+substitute body was written — `agent-variants/loop_add.c` is the whole
+function with a real branch:
+
+```c
+	.max_hw_sectors = i >= 0 ? 2560u : 640u,     /* derived, not fixed */
+	...
+	if (i >= 0)
+		timer_setup(&lo->timer, NULL, 0);        /* explicit: no idle timer */
+	else
+		timer_setup(&lo->timer, loop_free_idle_workers_timer, TIMER_DEFERRABLE);
+```
+
+Two behaviours change and both are observable: an explicitly requested device
+arms no idle-worker reclaimer and reserves a quarter of the transfer cap, while
+an automatically allocated one keeps the historical behaviour.
+
+The path into it is 64-bit throughout — `LOOP_CTL_GET_FREE` (`0x4C82`) on
+`/dev/loop-control` → `loop_control_ioctl` → `loop_control_get_free` →
+`loop_add` — so it needs no `CONFIG_IA32_EMULATION`. `loop_ctl64.S` is the
+helper, a 64-bit static binary with no libc, and it returns 0 on this host
+(a free index) against a real `/dev/loop-control`.
+
+`agent-loopadd-boot-20261113` is the boot that carries it, with the other
+three families unchanged, so the driver clause's answer will come from a
+published-body witness in both cgroups rather than from an exec success.
