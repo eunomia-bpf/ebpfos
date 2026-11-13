@@ -3908,10 +3908,13 @@ clause table's margins:
 1. **Three of the four components publish at the trusted tier, and their cause
    is now recorded per component** (see "The tier column" below): `alloc_pid`
    `R6 invalid mem access 'trusted_ptr_or_null_'` (−13), `filemap_get_entry`
-   `program of this type cannot use helper bpf_unspec#0` (−22, and the `#0` is
-   the helper **id** — `verifier.c:14686` prints `cannot use helper %s#%d`, so
-   the call arrives with `imm == 0`, which is the `__SCT__`→`__SCK__` gap),
-   `loop_add`
+   `program of this type cannot use helper bpf_unspec#0` (−22; the printer
+   names an unresolved helper `bpf_unspec#0`, but the `#0` is **not** proof of
+   the `__SCT__` gap — a native sequence call is `src_reg 5, imm 0`, a valid
+   record offset the same printer also renders `#0`, and `tools/aot/jit.py:131`
+   only creates an undefined `__SCK__` companion rather than renaming
+   `__SCT__`; naming this cause needs the submitted instruction's `src` and the
+   native blob offset, which the records do not carry), `loop_add`
    `The function sprintf with variable args is unsupported.` (−13, from the BTF
    function-model check at `btf.c:8028-8033`: `sprintf`'s last argument has type
    0, i.e. a variadic signature, and the model rejects that shape); the fourth
@@ -4408,13 +4411,18 @@ neither is a composition failure:
    rows — 26,157 such rows exist in the batches, so the field is present and
    populated, and it was my earlier key that was wrong):
 
-   **What the three refusals actually refused: a small program, not the component's
-body.** The rejection text carries the verifier's own instruction count, and it
-is 4 for `alloc_pid`, 10 for `filemap_get_entry`, 41 for `loop_add`. The
-component's own prepared object for `alloc_pid`
-(`agent-allocpid-20261112/candidate/…/prepared/object-0.o`) disassembles to
-**307** instructions, so the four the verifier counted are not that body — they
-are a smaller submission, consistent with the "no entry binding" line below.
+   **What the refusals' instruction counts mean — and a correction.** The
+   rejection text reports `processed 4 insns` for `alloc_pid`, 10 for
+   `filemap_get_entry`, 41 for `loop_add`. I first read those as the length of a
+   smaller submission, since `alloc_pid`'s prepared object disassembles to 307
+   instructions. That was wrong: `verifier.c:24651` prints
+   `env->insn_processed`, the count of instructions the analysis **visited**, so
+   a 307-instruction program can fail after four visited instructions. The
+   submitted length is `insn_cnt` on `BPF_PROG_LOAD` (the ELF program's span),
+   which these records do not carry; the "much smaller program" conclusion is
+   withdrawn until it is measured. The `trusted kernel tier: … no entry
+   binding` / `safety proof skipped` line is the fallback path's own message,
+   not proof the normal check ran on a stub.
 Their verifier logs say so in words:
 
 ```
@@ -5771,9 +5779,21 @@ print **before** `mark_rodata_ro`, and the last of them is
 `__initstub__kmod_native_set__555_89_ebpfos_native_init7` — which logs
 `native kfunc set: count=129 registration=0 replacement=0` immediately before
 reporting that it returned with interrupts disabled (line 1225 of the serial,
-against `mark_rodata_ro+0x78` at 1283 and the panic at 1305). So the final
-initcall before `mark_rodata_ro` leaves the flag clear too, and it is the
-mechanism that installs the image's own kfuncs.
+against `mark_rodata_ro+0x78` at 1283 and the panic at 1305). The two zeros are
+**success return codes**, not zero registrations: `ebpfos_native_init`
+(`kernel/ebpfos/native_set.c:79-87`) prints `ret` and `tracing`, the results of
+`register_btf_kfunc_id_set`, where 0 means the call succeeded. (I first read
+them as "nothing was registered"; that was inverted.) So the final initcall
+before `mark_rodata_ro` leaves the flag clear too, and it is the mechanism that
+installs the image's own kfuncs, which succeeded.
+
+**What the warning does and does not localise.** KOPS read the checker at
+`0xffffffff81206b1e`: `pushf`/`pop %rdi`, then `and $0x200`/`test`/`jne
+0xffffffff81206b54`, with the repair `sti` at `0xffffffff81206b4a` — so it does
+read the hardware flag. But it tests IF **after** `do_trace_initcall_finish` and
+the preemption diagnostics, not immediately on return from the callback. So the
+28 warnings prove IF was clear **at that check**, not that the callback itself
+cleared it.
 
 **And the register dumps settle that they are repaired, which narrows the trap to
 a later window.** The two flag words differ, and in the right direction:
