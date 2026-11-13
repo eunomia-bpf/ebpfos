@@ -12,7 +12,7 @@
 #include <sys/ioctl.h>
 #include "../aot/export.h"
 struct inlineasm_request {
-	char name[64]; uint32_t fd, enabled;
+	char name[64]; uint32_t fd, enabled, native_abi;
 	uint64_t input, native, actual, memory_match, registers_match, irq_match;
 };
 static void *read_file(const char *path, size_t *size)
@@ -140,7 +140,7 @@ int main(int argc, char **argv)
 			uint64_t seed=UINT64_C(0x6b70726f67460001);
 			unsigned int mismatches=0;
 			for (unsigned int i=0;i<count;i++) {
-				struct inlineasm_request request={.fd=fd,.enabled=enabled,
+				struct inlineasm_request request={.fd=fd,.enabled=enabled,.native_abi=fidelity,
 					.input=fidelity?fidelity_input(i,&seed):inputs[i]};
 				strcpy(request.name,name);
 				int status=ioctl(device,0,&request);

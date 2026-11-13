@@ -21,7 +21,7 @@ EXPORT_SYMBOL_GPL(inlineasm_codegen_key);
 #endif
 struct inlineasm_request {
 	char name[64];
-	u32 fd, enabled;
+	u32 fd, enabled, native_abi;
 	u64 input, native, actual, memory_match, registers_match, irq_match;
 };
 struct inlineasm_case { const char *name; unsigned long (*function)(struct inlineasm_input *); };
@@ -62,7 +62,8 @@ static long check(struct file *file, unsigned int command, unsigned long argumen
 		if (!strcmp(request.name, cases[index].name)) break;
 	if (index == ARRAY_SIZE(cases)) return -ENOENT;
 #ifndef INLINEASM_AOT
-	program = bpf_prog_get(request.fd);
+	program = bpf_prog_get_type(request.fd, request.native_abi ?
+		BPF_PROG_TYPE_TRACING : BPF_PROG_TYPE_RAW_TRACEPOINT);
 	if (IS_ERR(program)) return PTR_ERR(program);
 #endif
 	if (request.enabled) static_branch_enable(&inlineasm_codegen_key);
