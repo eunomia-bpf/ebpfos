@@ -163,11 +163,10 @@ static std::unique_ptr<Module> packageModule(std::unique_ptr<Module> module,
   // per second to 24 GB and was OOM-killing the container (2026-11-12). The
   // context lives as long as the module the caller receives, so a clone is
   // taken into the target's context here, before returning.
-  std::vector<std::unique_ptr<LLVMContext>> providerContexts;
   auto loadProvider = [&](StringRef path, StringRef name) -> std::unique_ptr<Module> {
     SMDiagnostic diagnostic;
-    providerContexts.push_back(std::make_unique<LLVMContext>());
-    auto source = parseIRFile(path, diagnostic, *providerContexts.back());
+    LLVMContext providerContext;
+    auto source = parseIRFile(path, diagnostic, providerContext);
     if (!source) { diagnostic.print("AOT source provider", errs()); return nullptr; }
     auto *units = providers ? providers->getObject("units") : nullptr;
     auto *unit = units ? units->getArray(name) : nullptr;
@@ -176,14 +175,15 @@ static std::unique_ptr<Module> packageModule(std::unique_ptr<Module> module,
         ebpfos::component_link::bindCpuCoordinates(*source,types->nativeImage());
         ebpfos::typeNames(*source,*types,true);
       }
-      return source;
+    } else {
+      SmallString<256> original(*providers->getString("source_root"));
+      sys::path::append(original, *(*unit)[0].getAsString(), "source.bc");
+      auto section = (*unit)[1].getAsString();
+      source = packageModule(std::move(source), name, bool(section), section.value_or(""),
+                           native, sys::fs::exists(original) ? StringRef(original) : StringRef(),
+                           nullptr, false, nullptr, types);
     }
-    SmallString<256> original(*providers->getString("source_root"));
-    sys::path::append(original, *(*unit)[0].getAsString(), "source.bc");
-    auto section = (*unit)[1].getAsString();
-    auto packaged = packageModule(std::move(source), name, bool(section), section.value_or(""),
-                         native, sys::fs::exists(original) ? StringRef(original) : StringRef(),
-                         nullptr, false, nullptr, types);
+    auto packaged = std::move(source);
     if (!packaged) return nullptr;
     // CloneModule retains the original LLVMContext. Move through bitcode
     // into the target context before releasing the provider's types and
@@ -199,7 +199,6 @@ static std::unique_ptr<Module> packageModule(std::unique_ptr<Module> module,
     }
     (*moved)->setModuleIdentifier(packaged->getModuleIdentifier());
     packaged.reset();
-    providerContexts.pop_back();
     return std::move(*moved);
   };
   if (!aot::linkSourceImports(*module, providers, native, &imported, objectSource,
