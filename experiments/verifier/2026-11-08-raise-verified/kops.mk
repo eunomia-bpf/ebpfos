@@ -89,3 +89,12 @@ kops-flags-subset:
 	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
 	  --tree $(T) --assembly-group $(RAW)/kops-ranking-$(KOPS_RUN) --baseline $(KOPS_BASELINE) \
 	  --assembly-opcode '*' --assembly-requires PUSHF64,POPF64 --output $(RAW)/kops-flags-subset-$(KOPS_RUN)
+.PHONY: kops-arithmetic-controls kops-arithmetic-subset
+kops-arithmetic-controls:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --kops-controls --kops-family arithmetic --output $(RAW)/kops-arithmetic-controls-$(KOPS_RUN)
+kops-arithmetic-subset:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --assembly-group $(RAW)/kops-ranking-$(KOPS_RUN) --baseline $(KOPS_BASELINE) \
+	  --assembly-opcode INC64m,INC32m,DEC64m,DEC32m,OR8mi,AND8mi,BTS64mi8,BTR64mi8,BTC64mi8,BTS64mr,BTR64mr,BTC64mr,ADD64mr,ADD32mr,SUB64mr,SUB32mr,ADD64mi8,ADD32mi8,SUB64mi8,SUB32mi8 \
+	  --output $(RAW)/kops-arithmetic-subset-$(KOPS_RUN)
