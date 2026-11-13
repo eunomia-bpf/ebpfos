@@ -3864,12 +3864,13 @@ Two open items, both named rather than approximated:
    -2` and the call reaches the verifier with `insn->imm == 0`
    (`bpf_unspec#0`). Reported to VERIFIED with the line and both symptoms.
    Until it lands, the paper states the tier column as measured.
-2. **Both corpora have now run inside the scope**, and the selftest run is the
-   one that needs re-stating: its 5 differences are each attributable to the
-   boot rather than to the publication, but the per-pass baseline that says so
-   directly arrived afterwards. A three-pass run of the LTP corpus is queued;
-   the selftest corpus follows it with `--match` on the paths the three
-   variants change, then whole.
+2. **Both corpora have run inside the scope in the three-pass form**, each pass
+   compared against the case's or binary's own baseline: 214 LTP cases × 2
+   cgroups × 3 passes give 1,284 comparison rows and 0 outcome changes (job
+   689; the six `failed` rows are one case, `fcntl18`, failing identically on
+   both sides and on Native), and 125 selftest binaries × 2 passes give 245
+   identical and 5 differing, each difference placed on the boot rather than
+   the publication (job 683). Item closed.
 
 ### The 32-bit route is closed by the kernel's own configuration
 
