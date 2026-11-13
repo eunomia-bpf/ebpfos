@@ -5251,34 +5251,58 @@ would execute the same `ud2` at the same point. What differs is the state the
 boot arrives in, which is why the remaining question is stated as a question of
 state rather than of code.
 
-**And the state is inherited, not produced, anywhere along the measured path.**
-Three checks, each excluding a candidate:
+**Three checks, each of which excludes one thing and no more** (KOPS's
+inference limits, 2026-13 19:15 — the first draft of this passage claimed more
+than the observations support, and the corrections are his):
 
 1. No boot printed `WARN(!irqs_disabled(), "Interrupts were enabled early")`
    (`init/main.c:1100`) — checked in 728's surviving serial and in a clean
-   export boot, zero occurrences. So interrupts were correctly *off* inside
-   `start_kernel`'s `:985`–`:1102` window (the flag's own lifetime, set at `:985` and cleared at `:1102`) and correctly *on* at the moment that
-   `WARN` ran, which means `local_irq_enable()` at `:1103` did execute. The
-   fault is therefore created **after** `start_kernel`, not inside it.
-2. Nothing in the source between there and `mark_rodata_ro` asks to hold
+   export boot, zero occurrences. The polarity matters and I first had it
+   backwards: `irqs_disabled()` is `!(flags & X86_EFLAGS_IF)`
+   (`arch/x86/include/asm/irqflags.h:146`), so `!irqs_disabled()` is true when
+   interrupts are **enabled**, and the `WARN` fires when they were enabled too
+   early. Its absence therefore says IF was **clear at `:1100`**, i.e. inside
+   the window, as intended — and **nothing more**. In particular it does not
+   show that the `sti` at `:1103` executed or that interrupts stayed enabled
+   afterwards, because a `WARN` that never fires is silent about a later
+   instruction.
+2. Nothing in the source between `:1103` and `mark_rodata_ro` asks to hold
    interrupts off: `kernel/kprobes.c:2762` (`kprobe_free_init_mem`, reached
    from `init/main.c:1553`) uses `guard(mutex)`, an ordinary scoped mutex, and
    there is no `irqsave`/`local_irq` in `arch/x86/mm/init_64.c`,
-   `arch/x86/mm/init.c` or `mm/mm_init.c` at all.
+   `arch/x86/mm/init.c` or `mm/mm_init.c` at all. **Scope of this check**: it
+   covers those three translation units, so it speaks about the code written
+   there and says nothing about initcalls or callees reached earlier whose own
+   bodies could return with the flag clear.
 3. Of that segment only `free_init_pages` is a compiled body (the trace's
    `? …free_init_pages_0_1+0x5e`), and its copy contains **no**
    `cli`/`sti`/`pushf`/`popf` — the same as native's body, which contains none
-   either. So it neither clears nor restores.
+   either. So it neither clears nor restores. **This excludes that body only**:
+   it is one compiled body among the boot's many, and earlier ones remain
+   candidates.
 
-So no compiled body on the measured path touches the interrupt flag, and none
-of them is suspected of losing a restore: whatever holds IF clear arrives with
-`kernel_init`, before `free_init_pages` is called. Two things could still
-produce that, and the image alone does not separate them: an interrupt-disabled
-region in the linked code leading to `kernel_init`, or a compiled body earlier
-in that boot (one of `start_kernel`'s, or a body a published component
-replaced) that returns with the flag still clear from its own callee. That is
-the point at which a trace of which exported sequence runs is needed, and
-`loglevel=3` cannot give it.
+Taken together those three checks establish exactly this much, and no more:
+the one compiled body identified in the panic's own segment neither clears nor
+restores the flag, and none of the three source files on the way to
+`mark_rodata_ro` asks to hold interrupts off. They are **not** a control-flow
+trace, and KOPS was right to say so: the statement "IF was already clear when
+`free_init_pages` was called" still rests on the register dump and the guard,
+while *where* it became clear stays open. The candidates that remain, stated as
+candidates:
+
+- an interrupt-disabled region in the linked code leading to `kernel_init`;
+- a compiled body earlier in the boot — one of `start_kernel`'s, one reached
+  through an early initcall, or one a published component replaced — that
+  returns with the flag still clear from its own callee;
+- and the already-fixed compiler defect KOPS names: the 15:13 aot image
+  predates the full-width `FLAGS`/`coerce_reg_to_size(8)` fix (`7bd`), which
+  current Native `d8a1b60a96` carries. Pruning driven by an incorrect `FLAGS`
+  fact is a candidate for a body that loses an instruction, and it is
+  consistent with the `mfence` loss recorded above; it is not established for
+  this guard, whose bytes match native's.
+
+Separating those needs a trace of which exported sequence ran and what it did
+to the flag, which `loglevel=3` cannot give.
 
 A second register does **not** corroborate it, and is worth recording as a
 withdrawn reading. `R11` holds `0x393a` (14,650) with bit 9 clear, and it is
