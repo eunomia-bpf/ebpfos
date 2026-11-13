@@ -4405,6 +4405,18 @@ neither is a composition failure:
    and `classify("invalid access to memory, mem_size=8 off=8 size=8")` returns
    `memory_bounds`, so the column is checkable from the manifest alone.
 
+   **These refusals are the common case for this image, not something the
+   variants brought in.** Counting the same `verifier_rejection.class` field
+   over every trusted row in the batches gives 26,157 refusals, distributed
+   `pointer_provenance` 13,951, `memory_bounds` 2,093, `offset_bounds` 1,692,
+   `verifier_limit` 1,572, `memory_write_authority` 1,522, `loop_bound` 1,507,
+   `other` 1,208, `call_structure` 1,027. So the three components' class is the
+   largest in the image and the fourth's is the second largest; a component
+   landing in either says nothing about the variant body that a base-kernel
+   function does not already say. What the tier column measures is therefore the
+   **verifier's current reach over this image**, not the quality of the four
+   variants.
+
    The **previous** version of this paragraph said the cause was not
    established here.
    This file previously said it was the same `__SCT__` gap; that is unverified:
