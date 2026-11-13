@@ -356,3 +356,42 @@ full observations remain under `raw/kops-fidelity-20261113-fidelity-abi-lookup/`
 [fidelity.csv](fidelity.csv) retains compact per-form summaries for each completed
 attempt. This supports those tested forms, observation boundaries and caller
 premises; kprog's full-state refinement and Lean results are not claimed here.
+
+The completed arithmetic and exchange batches use Native `b45c634aaf` and the
+same complete November 12 baseline. Job 665 passed eighteen arithmetic controls
+(twelve verified, six rejected) and the earlier ten update controls. Job 667
+passed ten exchange controls (six verified, four rejected), eight condition
+controls (six verified, two rejected), and the fixed 26-case sample. These wider
+families differ from the earlier 334-entry update cohort; their totals are
+reported separately.
+
+| Completed source cohort | Entries | Verified | Rejected | Incomplete | Infrastructure | Gains / losses | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Arithmetic and bit updates, job 665 | 582 | 107 | 468 | 7 | 0 | 107 / 0 | 40 |
+| Exchanges, job 667 | 75 | 11 | 64 | 0 | 0 | 11 / 0 | 27 |
+| Port operations, job 685, Native 81b1d94c58 | 131 | 36 | 92 | 3 | 0 | 36 / 0 | 33 |
+
+[arithmetic-subset.csv](arithmetic-subset.csv),
+[exchange-subset.csv](exchange-subset.csv) and [port-subset.csv](port-subset.csv)
+retain each comparison. The port cohort uses retained preparation; it was not
+reprepared by this job. Its normal-load controls had already passed in job 669
+after correcting a negative fixture's accidentally valid register allocation.
+These cohorts overlap other source families and their gains are never summed.
+
+Job 685 extends the existing CPU comparison to BSF-family scans, reverse scans,
+leading-zero scans and register-indexed read-only memory BT. On Native
+`81b1d94c58`, **51 source forms**, two feature states and 1,024 inputs per state
+give **104,448 comparisons with zero mismatches**. The four new forms all execute
+normally verified programs: 8,192 new-form comparisons. Together with the four
+previously admitted forms, that is 16,384 verified-path comparisons in this run;
+the other 88,064 comparisons retain the declared trusted tier. Raw evidence is
+`raw/kops-fidelity-20261113-bits-cpu/`. This is the existing bounded CPU experiment,
+not a complete architectural-state proof.
+
+The first bit-range controls also exposed a native dependency-tracking bug:
+32-bit results in R2 reached ordinary-helper precision backtracking, which assumes
+R0 and reported `backtracking call unexpected regs 4`. The native-only repair
+uses the verifier's existing all-scalars-precise fallback instead of inventing
+independence between an opcode result and its inputs. Two read-only memory
+fixtures additionally needed an explicit non-null branch. Job 684's raw failed
+controls remain preserved; the corrected suite is tested before publication.
