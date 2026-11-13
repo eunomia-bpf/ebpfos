@@ -208,10 +208,18 @@ def main():
     # are set from a thread that waits for the stub socket to appear.
     armer = threading.Thread(target=arm_all, args=(observer, chosen), daemon=True)
     armer.start()
-    guest(out/'staging', out, tree/'inputs/aot.bzImage', files,
-          'sh /trace.sh', 'trace', memory_mib=args.memory,
-          kernel_args=args.kernel_args, timeout_seconds=900,
-          on_serial=serial, extra_qemu_args=extra)
+    # This artifact traps in mark_rodata_ro on a normal boot, so a missing
+    # completion marker is the expected outcome once the bug site is armed:
+    # the boot's job is to reach that stop and record it.
+    try:
+        guest(out/'staging', out, tree/'inputs/aot.bzImage', files,
+              'sh /trace.sh', 'trace', memory_mib=args.memory,
+              kernel_args=args.kernel_args, timeout_seconds=900,
+              on_serial=serial, extra_qemu_args=extra)
+    except RuntimeError as error:
+        if 'guest incomplete' not in str(error):
+            raise
+        (out/'incomplete.json').write_text(json.dumps(dict(reason=str(error))) + '\n')
 
     observer.save()
     try:
