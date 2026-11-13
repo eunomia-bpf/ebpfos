@@ -3222,3 +3222,31 @@ cgroup and serving that cgroup with them costs nothing measurable on eight
 syscall paths and one application, on the image measured. Combined with
 `syscalls.py` (compiled against Native, medians 1.02–1.19 per mode), the
 paper can state the composition cost and the compilation cost separately.
+
+## M10 status against the claim's clauses (2026-11-13)
+
+| clause | evidence | state |
+|---|---|---|
+| one running kernel, two unmodified applications, own cgroup | `agent-net6-20261113`: 18 phases, both applications continue (18 of 18 same processes, uptime 2.46 → 757.60 s) | done |
+| agent-written variants, file path, network path, scheduler | `agent-variants/{alloc_pid,filemap_get_entry,inet_hash_connect}` through `versions.py --agent-source` | done |
+| method bodies change | strict judge: 1 method body differs per variant, `only_tunables`/`removed_reachable_code`/`handwritten_wrappers`/`duplicated_objects` pass | done |
+| **each variant admitted by the verifier** | 6 of 18 phases verified (`inet_hash_connect`), 12 of 18 trusted (`alloc_pid` R6, `filemap_get_entry` bpf_unspec#0) | **one of three families** |
+| published for its own scope, rest of kernel shared | `global_change` 0 of 18 executed in the other cgroup | done |
+| publish and roll back repeatedly under load | 18 phases published + restored, workloads running throughout | done |
+| shared objects and descriptors pass between the applications | `shared_object_crosses` 18 of 18 (SCM_RIGHTS, reader joins the other cgroup) | done |
+| deferred work carried across switches | `deferred_inconsistency` 18 of 18 by the probe's own record (AIO result, timer fired) | done |
+| each scope's correctness (LTP, syscalls) | LTP 214 of 214 with 2,622 verdict lines compared (`ltp-20261113c`); inside the scope: `scoped-cases-20261113`, 428 case runs, 0 differences | LTP done; selftests in scope outstanding |
+| composed performance against Native, paired | composition cost: 8 of 9 workloads ratio 0.9965–1.0069 (job 682); compilation cost: 1.02–1.19 per mode (`syscalls.py`) | done |
+
+Two open items, both named rather than approximated:
+
+1. **Two of three families publish at the trusted tier.** The verifier's own
+   refusals are `R6 invalid mem access 'trusted_ptr_or_null_'` (alloc_pid, 4
+   insns) and `bpf_unspec#0` (filemap_get_entry, 10 insns). Either those two
+   classes are relaxed generically — the sanctioned direction — or the paper
+   states the tier column as measured. This is the largest remaining risk to
+   the claim's wording.
+2. **The system-call selftests have not run inside the scope.** The LTP cases
+   have (`scoped-cases-20261113`); the selftests need the same
+   `scoped_cases.py` treatment with their own binaries, which
+   `experiments/correctness/kselftest/run.py` builds.
