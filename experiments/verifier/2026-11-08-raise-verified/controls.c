@@ -132,7 +132,14 @@ SEC("syscall") int context_control(void *context)
 	void *address = __builtin_preserve_access_index(&task->saved_state);
 #endif
 #if CASE < 14
-	return *(volatile unsigned long *)address;
+	unsigned long bits = *(volatile unsigned long *)address;
+#if CASE == 13
+	/* Option A may read scalar bits across a nominal field boundary.
+	 * Those bits still supply no pointer capability for a later load. */
+	return *(volatile unsigned long *)bits;
+#else
+	return bits;
+#endif
 #endif
 #elif CASE >= 10
 	long volatile alias = (long)&value;

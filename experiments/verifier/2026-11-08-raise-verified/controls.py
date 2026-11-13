@@ -186,6 +186,8 @@ def run(tree, output, private_prototypes=False, source_invariants=False):
                               for i, row in enumerate(rows)])
     if not all(rows[i]['caller_context_calls'] for i in (2, 7)):
         raise AssertionError('negative controls did not reach their caller-context bodies')
+    if 'scalar' not in rows[13]['first_diagnostic']:
+        raise AssertionError('a field-crossing scalar read supplied a pointer capability')
     if rows[15]['first_error_class'] != 'offset_bounds':
         raise AssertionError('array-range negative failed outside the offset proof')
     if 'or_null' not in rows[16]['first_diagnostic']:
