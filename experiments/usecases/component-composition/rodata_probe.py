@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""Boot the aot image with rodata=off and report whether it reaches userspace.
+
+The 15:13 aot image traps in mark_rodata_ro (set_memory.c:449), which
+mark_readonly() skips entirely when rodata=off, so this boots the same artifact
+without reaching the panic. A pass means the panic is confined to that call and
+the image is usable for measurements that do not need mark_rodata_ro.
+
+usage: python3 experiments/usecases/component-composition/rodata_probe.py \
+    --tree T --run NAME [--kernel-args 'rodata=off'] [--memory 8192]
+"""
+import argparse
+import gzip
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[2]))
+
+from tools.kvm_guest import guest  # noqa: E402
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument('--tree', type=Path, required=True)
+    parser.add_argument('--run', required=True)
+    parser.add_argument('--kernel-args', default='rodata=off')
+    parser.add_argument('--memory', type=int, default=8192)
+    args = parser.parse_args()
+
+    tree = args.tree.resolve()
+    out = tree/'raw'/('rodata-probe-'+args.run)
+    out.mkdir(parents=True, exist_ok=True)
+
+    # The guest runs one command and records it; RT_COMPONENT_COMPLETE is the
+    # marker the launcher waits for, so the script prints it last.
+    script = '''#!/bin/sh
+echo RODATA_PROBE begin
+cat /proc/cmdline
+echo RODATA_PROBE complete
+echo RT_COMPONENT_COMPLETE
+'''
+    files = {'probe.sh': script.encode()}
+    body = guest(out/'staging', out, tree/'inputs/aot.bzImage', files,
+                 'sh /probe.sh', 'probe',
+                 memory_mib=args.memory, kernel_args=args.kernel_args,
+                 timeout_seconds=600)
+    serial = bytes(body) if body else b''
+    (out/'serial.log').write_bytes(serial)
+    text = serial.decode(errors='replace')
+    result = {
+        'kernel_args': args.kernel_args,
+        'memory_mib': args.memory,
+        'panic': 'Kernel panic' in text,
+        'rip': next((line for line in text.splitlines() if 'RIP: 0010' in line), None),
+        'cmdline_line': next((line for line in text.splitlines() if 'rodata' in line and 'BOOT_IMAGE' in line), None),
+        'complete': 'RODATA_PROBE complete' in text,
+        'rt_complete': 'RT_COMPONENT_COMPLETE' in text,
+        'serial_bytes': len(text),
+    }
+    (out/'result.json').write_text(json.dumps(result, indent=2)+'\n')
+    print(json.dumps(result, indent=2))
+    return 0 if result['rt_complete'] else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
