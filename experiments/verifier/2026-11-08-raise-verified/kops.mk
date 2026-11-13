@@ -1,5 +1,10 @@
 # KOPS uses the shared tree runner and existing inventory/census/control modules.
 # Load this experiment's targets with MAKEFILES; no separate build tree.
+KOPS_CONFIG := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))kops/config.json
+# The experiment already records its inventory and baseline. Explicit job
+# overrides remain available; a missing override uses those recorded inputs.
+KOPS_INVENTORY ?= $(T)/$(shell $(PYTHON) -c 'import json,sys; print(json.load(open(sys.argv[1]))["inventory"])' $(KOPS_CONFIG))
+KOPS_BASELINE ?= $(T)/$(shell $(PYTHON) -c 'import json,sys; print(json.load(open(sys.argv[1]))["baseline"])' $(KOPS_CONFIG))
 .PHONY: kops-ranking kops-controls kops-subset kops-host-controls
 kops-ranking:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m tools.eval.refusals --tree $(T) \
