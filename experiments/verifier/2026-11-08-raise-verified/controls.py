@@ -52,16 +52,17 @@ def assembly_group(tree, output, report, baseline, opcode):
     print('Focused '+opcode+' admissions:',sum(row['status']=='verified' for row in after),'/',len(after),flush=True)
 
 
-def kops_controls(tree, output):
+def kops_controls(tree, output, family='ud2'):
     """Real normal loads distinguish UD2 continuation semantics from byte transport."""
     output.mkdir(parents=True, exist_ok=True)
     commands=[]
+    fixture='kops_controls.c' if family=='ud2' else 'kops_percpu_controls.c'
     def build(case):
         entry='kops_control_'+str(case)
         ir,obj=output/f'case-{case}.ll',output/f'case-{case}.o'
         frontend=['clang-18','-target','bpf','-O2','-g','-DCASE='+str(case),
             '-Dkops_control='+entry,'-emit-llvm','-S','-c',
-            str(Path(__file__).with_name('kops_controls.c')),'-o',str(ir)]
+            str(Path(__file__).with_name(fixture)),'-o',str(ir)]
         backend=[str(tree/'compiler/bpf-codegen'),'--source-invariants',str(ir),'-o',str(obj)]
         for command in (frontend,backend):
             subprocess.run(command,check=True)
@@ -83,14 +84,15 @@ def kops_controls(tree, output):
     rows=collect_verification(options.run,output,files)
     if not all(row['native_sequence'] for row in rows):
         raise AssertionError('a KOperation control bypassed the native-sequence input path')
-    expected=['verified','verified','verified','verified','rejected','rejected','rejected','rejected','verified','rejected']
+    expected=(['verified','verified','verified','verified','rejected','rejected','rejected','rejected','verified','rejected']
+              if family=='ud2' else ['verified']*6+['rejected']*4)
     actual=[row['status'] for row in rows]
     (output/'receipt.json').write_text(json.dumps(dict(expected=expected,actual=actual),indent=2)+'\n')
     if actual!=expected:
         raise AssertionError([(i,row['status'],row['first_diagnostic']) for i,row in enumerate(rows)])
-    if 'scalar' not in rows[7]['first_diagnostic']:
+    if family=='ud2' and 'scalar' not in rows[7]['first_diagnostic']:
         raise AssertionError('UD2 granted a scalar address a pointer capability')
-    print('UD2 continuation controls: 10 expected normal-verifier verdicts',flush=True)
+    print(family+' KOperation controls: 10 expected normal-verifier verdicts',flush=True)
 
 
 def field_group(tree, output, report, baseline, rank=0):
@@ -302,13 +304,14 @@ def main():
     parser.add_argument('--assembly-group', type=Path)
     parser.add_argument('--assembly-opcode', default='TRAP')
     parser.add_argument('--kops-controls', action='store_true')
+    parser.add_argument('--kops-family', choices=('ud2','percpu'), default='ud2')
     args = parser.parse_args()
     if args.assembly_group:
         assembly_group(args.tree.resolve(),args.output.resolve(),args.assembly_group.resolve(),
                        args.baseline.resolve(),args.assembly_opcode)
         return
     if args.kops_controls:
-        kops_controls(args.tree.resolve(),args.output.resolve())
+        kops_controls(args.tree.resolve(),args.output.resolve(),args.kops_family)
         return
     if args.field_group:
         field_group(args.tree.resolve(),args.output.resolve(),args.field_group.resolve(),args.baseline.resolve(),args.field_rank)
