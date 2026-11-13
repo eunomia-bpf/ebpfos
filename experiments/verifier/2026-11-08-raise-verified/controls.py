@@ -1,7 +1,7 @@
 """Normal-load verifier precision controls, using the AOT loader."""
 import argparse
 import csv
-from collections import defaultdict
+from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 import json
 import os
@@ -125,18 +125,22 @@ def literal_group(tree, output, censuses):
     from tools.aot.census import prepare
     output.mkdir(parents=True, exist_ok=True)
     baseline = {}
+    cohorts = []
     selected = set()
     for census in censuses:
+        cohort = {}
         for row in csv.DictReader((census/'entries.csv').open()):
             if row['first_diagnostic'].startswith('ldimm64 failed to find the address for kernel symbol '):
                 selected.add(row['function'])
                 baseline.setdefault(row['function'], row)
+                cohort[row['function']] = row
+        cohorts.append((census, cohort))
     rows = [row for row in json.loads((tree/'units/compilation.json').read_text())
             if row['function'] in selected]
     subprocess.run(['make','-f','tools/aot/units.mk','T='+str(tree),'-j'+str(os.cpu_count() or 1),
                     *[str(tree/'units'/row['id']/'result.json') for row in rows]],check=True)
     plan = output/'plan'
-    prepare(tree/'units',tree/'inputs/native.o',tree/'inputs/prepared',
+    preparation = prepare(tree/'units',tree/'inputs/native.o',tree/'inputs/prepared',
             tree/'compiler/census-unit',tree/'compiler/bpf-codegen',jobs=os.cpu_count() or 1,
             selection=selected,providers=tree/'inputs/prepared/source-providers.json',
             native_symbols=tree/'inputs/native-callable-symbols.txt',report_output=plan)
@@ -149,15 +153,32 @@ def literal_group(tree, output, censuses):
         '--config',str(tree/'kernel.config'),'--source-config',str(tree/'kernel.config'),
         '--jobs',str(os.cpu_count() or 1),'--memory-mib','4096','--batch-size','512'],check=True)
     after=list(csv.DictReader((output/'verification/entries.csv').open()))
+    outcomes = {row['function']: dict(status=row['status'], first_diagnostic=row.get('error',''))
+                for row in preparation}
+    outcomes.update({row['function']: row for row in after})
+    fields = ['function','before','after','first_diagnostic']
+    def comparison(before):
+        return [dict(function=name,before=row['status'],after=outcomes[name]['status'],
+                     first_diagnostic=outcomes[name]['first_diagnostic'])
+                for name,row in sorted(before.items())]
     with (output/'comparison.csv').open('w') as stream:
-        writer=csv.DictWriter(stream,['function','before','after','first_diagnostic'],lineterminator='\n')
+        writer=csv.DictWriter(stream,fields,lineterminator='\n')
         writer.writeheader()
-        writer.writerows(dict(function=row['function'],before=baseline[row['function']]['status'],
-                              after=row['status'],first_diagnostic=row['first_diagnostic']) for row in after)
+        writer.writerows(comparison(baseline))
+    reports = []
+    for index,(census,before) in enumerate(cohorts):
+        rows = comparison(before)
+        destination = output/('comparison-cohort-'+str(index)+'.csv')
+        with destination.open('w') as stream:
+            writer=csv.DictWriter(stream,fields,lineterminator='\n')
+            writer.writeheader()
+            writer.writerows(rows)
+        statuses = Counter(row['after'] for row in rows)
+        reports.append(dict(census=str(census),comparison=str(destination),
+                            selected_definitions=len(rows),statuses=dict(statuses)))
+        print('Missing-kernel-object binding cohort:',census,dict(statuses),flush=True)
     (output/'cohort.json').write_text(json.dumps(dict(selected_definitions=len(selected),
-        prepared_entries=len(after),censuses=[str(p) for p in censuses]),indent=2)+'\n')
-    print('Missing-kernel-object binding class:',sum(row['status']=='verified' for row in after),
-          '/',len(after),flush=True)
+        prepared_entries=len(after),cohorts=reports),indent=2)+'\n')
 
 
 def kops_controls(tree, output, family='ud2'):
