@@ -816,8 +816,19 @@ without a verifier rejection. The initial result, including that apparent
 loss, is retained in [readonly-subset-initial.csv](readonly-subset-initial.csv).
 Job 727 retries the whole 206-entry cohort with 8,192 MiB guests and one loader
 per guest, running independent guests in parallel inside a 40 GiB job budget.
-Its result is pending; this resource failure is not reported as a proof gain
-or a recovered verification. All raw output is preserved.
+Job 727 completed in 216 seconds on the retained Native `1daf7a4ba8`
+image (the image last written at 13:26 UTC; job 723 performed no Native
+relink before the retry). It gives **84 verified, 120 rejected and two
+incomplete**, with **five gains and zero losses** against the same 79-verified
+baseline. All 79 old verified entries are retained, including the entry in
+the previously killed batch. Three gains were rejected in the baseline and
+two were incomplete. The remaining incomplete entries report the 32,000,001
+processed-instruction limit and the 65,537-jump complexity limit. This
+replaces the initial resource-limited result when reporting the cohort;
+[readonly-subset.csv](readonly-subset.csv) retains every comparison. The
+initial CSV and all raw output remain. The checkout had advanced to
+`7bd01bc8da` when the retry started, but this target does not rebuild Native;
+that source identity is not the image that admitted these entries.
 
 The CPU comparison completes **84 forms, 172,032 comparisons, zero mismatches**
 in thirty-four seconds. All nine added forms and the previously trusted

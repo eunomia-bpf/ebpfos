@@ -1,0 +1,207 @@
+function,before,after,first_diagnostic
+tracing_snapshot_alloc,verified,verified,no terminating verifier diagnostic
+init_events,verified,verified,no terminating verifier diagnostic
+check_helper_call,rejected,rejected,recursive call from btf_field_ranges() to btf_field_ranges()
+setup_func_entry,rejected,rejected,"R2 is ptr_bpf_verifier_state invalid variable offset: off=0, var_off=(0x0; 0x7fffffff8)"
+bpf_is_state_visited,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_event_ksymbol,rejected,rejected,invalid read from stack R2 off=0 size=1
+__copy_overflow,verified,verified,no terminating verifier diagnostic
+get_reg_offset,verified,verified,no terminating verifier diagnostic
+tracing_snapshot,verified,verified,no terminating verifier diagnostic
+check_ptr_to_btf_access,rejected,rejected,recursive call from btf_field_ranges() to btf_field_ranges()
+bpf_jit_subprogs,rejected,rejected,R9 invalid mem access 'trusted_ptr_or_null_'
+states_equal,rejected,rejected,"R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+insert_vmap_area_augment,rejected,rejected,R5 is ptr_rb_node invalid negative access: off=-16
+kvasprintf,verified,verified,no terminating verifier diagnostic
+ignore_event,rejected,rejected,R9 invalid mem access 'scalar'
+check_special_kfunc,rejected,rejected,R3 invalid mem access 'scalar'
+__bpf_dynptr_write,rejected,rejected,"R3 pointer arithmetic on mem_or_null prohibited, null-check it first"
+bpf_check_cfg,rejected,rejected,value -2302102470656 makes trusted_ptr_ pointer be out of bounds
+bpf_push_jmp_history,rejected,rejected,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first"
+sysfs_emit,rejected,rejected,R3 !read_ok
+refcount_warn_saturate,verified,verified,no terminating verifier diagnostic
+check_xstate_against_struct,rejected,rejected,The sequence of 65537 jumps is too complex.
+ref_set_non_owning,rejected,rejected,R1 invalid mem access 'scalar'
+scrub_special_slot,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+timestamp_truncate,rejected,rejected,R3 invalid mem access 'mem_or_null'
+remove_proc_subtree,rejected,rejected,R1 invalid mem access 'scalar'
+__platform_get_irq_byname,verified,verified,no terminating verifier diagnostic
+notifier_chain_register,rejected,rejected,R4 invalid mem access 'scalar'
+dma_common_free_remap,rejected,verified,no terminating verifier diagnostic
+__bpf_dynptr_read,rejected,rejected,"R6 pointer arithmetic on mem_or_null prohibited, null-check it first"
+insert_vmap_area,rejected,rejected,R8 is ptr_rb_node invalid negative access: off=-16
+reconfigure_super,rejected,rejected,R2 invalid mem access 'untrusted_ptr_or_null_'
+__xlate_proc_name,rejected,rejected,R9 invalid mem access 'scalar'
+device_release,verified,verified,no terminating verifier diagnostic
+reg_bounds_sanity_check,verified,verified,no terminating verifier diagnostic
+process_iter_next_call,rejected,rejected,"R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+adjust_ptr_min_max_vals,rejected,rejected,"R1 is ptr_bpf_verifier_state invalid variable offset: off=0, var_off=(0x0; 0x7fffffff8)"
+bpf_dynptr_slice,rejected,rejected,R7 invalid mem access 'scalar'
+push_insn,incomplete,incomplete,BPF program is too large. Processed 32000001 insn
+sysfs_add_file_mode_ns,rejected,rejected,R2 invalid mem access 'scalar'
+bpf_link_show_fdinfo,rejected,verified,no terminating verifier diagnostic
+driver_unregister,verified,verified,no terminating verifier diagnostic
+format_decode,rejected,rejected,Global function format_decode() return value not void or scalar. Only those are supported.
+irq_nested_primary_handler,verified,verified,no terminating verifier diagnostic
+dma_direct_map_sg,rejected,rejected,R6 invalid mem access 'scalar'
+prepare_func_exit,rejected,rejected,"R3 is ptr_bpf_verifier_state invalid variable offset: off=0, var_off=(0x0; 0x7fffffff8)"
+pci_remap_iospace,verified,verified,no terminating verifier diagnostic
+irq_forced_secondary_handler,verified,verified,no terminating verifier diagnostic
+bpf_fixup_kfunc_call,rejected,rejected,"R7 is ptr_bpf_kfunc_desc_tab invalid variable offset: off=332, var_off=(0x0; 0xfffffffff8)"
+subprog_returns_void,rejected,rejected,R1 invalid mem access 'scalar'
+process_dynptr_func,rejected,rejected,recursive call from btf_field_ranges() to btf_field_ranges()
+bpf_opt_subreg_zext_lo32_rnd_hi32,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+remove_proc_entry,rejected,rejected,R1 invalid mem access 'scalar'
+device_create_file,verified,verified,no terminating verifier diagnostic
+class_for_each_device,rejected,rejected,infinite loop detected at insn 25
+initcall_debug_enable,verified,verified,no terminating verifier diagnostic
+bpf_update_branch_counts,rejected,rejected,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+rcuref_get_slowpath,verified,verified,no terminating verifier diagnostic
+devlink_remove_symlinks,verified,verified,no terminating verifier diagnostic
+class_find_device,rejected,rejected,infinite loop detected at insn 25
+pointer,rejected,rejected,"invalid access to memory, mem_size=0 off=8 size=8"
+dynptr_type_str,verified,verified,no terminating verifier diagnostic
+__proc_create,rejected,rejected,R1 invalid mem access 'scalar'
+kernel_map_pages_in_pgd,verified,verified,no terminating verifier diagnostic
+__enable_irq,verified,verified,no terminating verifier diagnostic
+tty_init_dev,rejected,rejected,R2 invalid mem access 'untrusted_ptr_or_null_'
+exc_device_not_available,rejected,rejected,infinite loop detected at insn 135
+record_func_map,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+btf_prepare_func_arg_info,rejected,rejected,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed
+proc_register,rejected,rejected,"R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+irq_domain_associate_locked,rejected,rejected,R9 invalid mem access 'scalar'
+swiotlb_map,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+push_callback_call,rejected,rejected,"R1 is ptr_bpf_verifier_state invalid variable offset: off=0, var_off=(0x0; 0x7fffffff8)"
+mark_btf_ld_reg,rejected,rejected,"R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+kernel_unmap_pages_in_pgd,verified,verified,no terminating verifier diagnostic
+synchronize_rcu_tasks,verified,verified,no terminating verifier diagnostic
+iter_state_str,verified,verified,no terminating verifier diagnostic
+bpf_dynptr_data,rejected,rejected,R1 invalid mem access 'scalar'
+filp_flush,verified,verified,no terminating verifier diagnostic
+umount_check,verified,verified,no terminating verifier diagnostic
+swiotlb_bounce,rejected,rejected,"R3 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+check_func_call,rejected,rejected,"R2 is ptr_bpf_verifier_state invalid variable offset: off=0, var_off=(0x0; 0x7fffffff8)"
+remove_vm_area,verified,verified,no terminating verifier diagnostic
+__bio_advance,rejected,rejected,"R5 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+fw_devlink_refresh_fwnode,rejected,rejected,infinite loop detected at insn 11
+arch_set_cpu_capacity,rejected,rejected,math between rdonly_mem pointer and register with unbounded min value is not allowed
+check_kfunc_call,rejected,rejected,recursive call from btf_field_ranges() to btf_field_ranges()
+btf_check_subprog_call,rejected,rejected,recursive call from native_pointer_word() to native_pointer_word()
+enable_irq,verified,verified,no terminating verifier diagnostic
+bad_chained_irq,verified,verified,no terminating verifier diagnostic
+add_scc_backedge,rejected,rejected,R9 invalid mem access 'scalar'
+freq_qos_update_request,verified,verified,no terminating verifier diagnostic
+vrealloc_node_align_noprof,rejected,rejected,math between mem pointer and register with unbounded min value is not allowed
+__file_ref_put_badval,verified,verified,no terminating verifier diagnostic
+memtype_reserve,incomplete,verified,no terminating verifier diagnostic
+platform_get_irq_affinity,rejected,rejected,The sequence of 65537 jumps is too complex.
+add_uevent_var,rejected,rejected,R3 !read_ok
+__clocksource_update_freq_scale,verified,verified,no terminating verifier diagnostic
+check_reg_type_with_state,rejected,rejected,invalid size of register fill
+__warn_thunk,verified,verified,no terminating verifier diagnostic
+freq_qos_remove_request,verified,verified,no terminating verifier diagnostic
+ref_convert_owning_non_owning,rejected,rejected,R8 invalid mem access 'untrusted_ptr_or_null_'
+ioremap_page_range,rejected,rejected,"R3 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+kfree_nolock,rejected,rejected,R1 invalid mem access 'scalar'
+__hrtimer_cb_get_time,verified,verified,no terminating verifier diagnostic
+init_arch_pebs_on_cpu,rejected,rejected,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+freq_qos_add_request,verified,verified,no terminating verifier diagnostic
+irq_set_irq_wake,verified,verified,no terminating verifier diagnostic
+dma_common_find_pages,rejected,verified,no terminating verifier diagnostic
+__futex_wake_mark,verified,verified,no terminating verifier diagnostic
+disable_trace_on_warning,verified,verified,no terminating verifier diagnostic
+check_max_stack_depth,rejected,rejected,"R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+proc_show_options,verified,verified,no terminating verifier diagnostic
+sysfs_emit_at,rejected,rejected,R4 !read_ok
+n_tty_kick_worker,rejected,rejected,R1 cannot write into rdonly_untrusted_mem
+__netdev_printk,verified,verified,no terminating verifier diagnostic
+__netdev_has_upper_dev,rejected,rejected,R2 is ptr_list_head invalid negative access: off=-24
+netif_set_allmulti,verified,verified,no terminating verifier diagnostic
+neigh_add,rejected,rejected,recursive call from __nla_validate_parse() to __nla_validate_parse()
+page_pool_inflight,verified,verified,no terminating verifier diagnostic
+ovl_d_real,rejected,rejected,R1 invalid mem access 'scalar'
+__dev_change_flags,rejected,rejected,R1 invalid mem access 'scalar'
+unregister_netdevice_queued,verified,verified,no terminating verifier diagnostic
+neigh_delete,rejected,rejected,"R3 is ptr_nlmsghdr invalid variable offset: off=0, var_off=(0x0; 0x1fffc)"
+xdp_rxq_info_unreg_mem_model,verified,verified,no terminating verifier diagnostic
+bpf_prog_warn_on_exec,verified,verified,no terminating verifier diagnostic
+drop_reasons_unregister_subsys,verified,verified,no terminating verifier diagnostic
+drop_reasons_register_subsys,verified,verified,no terminating verifier diagnostic
+rfc2863_policy,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+call_fib4_notifiers,verified,verified,no terminating verifier diagnostic
+failover_event,rejected,rejected,R1 invalid mem access 'scalar'
+ethtool_set_link_ksettings,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+netdev_rx_handler_unregister,verified,verified,no terminating verifier diagnostic
+netif_state_change,verified,verified,no terminating verifier diagnostic
+dev_addr_check,verified,verified,no terminating verifier diagnostic
+failover_slave_register,rejected,rejected,R8 invalid mem access 'scalar'
+inet_ifa_byprefix,rejected,rejected,infinite loop detected at insn 21
+call_netdevice_notifiers_info,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+dev_addr_del,rejected,rejected,R2 invalid mem access 'scalar'
+sk_lookup,verified,verified,no terminating verifier diagnostic
+failover_slave_unregister,rejected,rejected,R8 invalid mem access 'scalar'
+netdev_is_rx_handler_busy,verified,verified,no terminating verifier diagnostic
+dev_addr_add,rejected,rejected,"R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+__inet_del_ifa,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+ip_mc_unmap,rejected,rejected,infinite loop detected at insn 39
+__netdev_upper_dev_unlink,rejected,rejected,R6 invalid mem access 'scalar'
+bpf_sk_lookup,rejected,rejected,R3 invalid mem access 'scalar'
+ip_mc_remap,rejected,rejected,infinite loop detected at insn 14
+tcx_uninstall,rejected,rejected,"R7 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+netif_set_real_num_rx_queues,verified,verified,no terminating verifier diagnostic
+xdp_warn,verified,verified,no terminating verifier diagnostic
+ip_mc_down,rejected,rejected,infinite loop detected at insn 21
+dev_get_min_mp_channel_count,rejected,rejected,"R5 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+dev_getbyhwaddr,rejected,rejected,R2 invalid mem access 'scalar'
+ip_mc_init_dev,verified,verified,no terminating verifier diagnostic
+netdev_has_upper_dev,rejected,rejected,R2 is ptr_list_head invalid negative access: off=-24
+ip_mc_up,rejected,rejected,infinite loop detected at insn 48
+ip_valid_fib_dump_req,rejected,rejected,recursive call from __nla_validate_parse() to __nla_validate_parse()
+skb_warn_bad_offload,rejected,rejected,R8 invalid mem access 'scalar'
+__netdev_notify_peers,verified,verified,no terminating verifier diagnostic
+netdev_rx_queue_reconfig,rejected,rejected,"R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__jbd2_log_start_commit,verified,verified,no terminating verifier diagnostic
+netif_set_mtu_ext,verified,verified,no terminating verifier diagnostic
+netdev_has_any_upper_dev,verified,verified,no terminating verifier diagnostic
+__bpf_sk_lookup,rejected,rejected,R0 invalid mem access 'scalar'
+tcp_rearm_rto,rejected,rejected,"R7 pointer arithmetic on btf_func_or_null prohibited, null-check it first"
+__inet_insert_ifa,rejected,rejected,"R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+ip_mc_destroy_dev,rejected,rejected,R2 cannot write into rdonly_untrusted_mem
+__dev_set_promiscuity,verified,verified,no terminating verifier diagnostic
+rtnl_offload_xstats_notify,rejected,rejected,R1 invalid mem access 'scalar'
+fib_create_info,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+bpf_dev_bound_netdev_unregister,verified,verified,no terminating verifier diagnostic
+dev_change_xdp_fd,verified,verified,no terminating verifier diagnostic
+__netdev_upper_dev_link,rejected,rejected,R1 is ptr_list_head invalid negative access: off=-16
+ip_fib_net_exit,rejected,rejected,"R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+xdp_rxq_info_reg_mem_model,verified,verified,no terminating verifier diagnostic
+__ethtool_get_link_ksettings,verified,verified,no terminating verifier diagnostic
+call_nexthop_notifiers,rejected,rejected,R2 invalid mem access 'scalar'
+unregister_netdevice_queue,verified,verified,no terminating verifier diagnostic
+ethtool_set_ethtool_phy_ops,verified,verified,no terminating verifier diagnostic
+nexthop_net_exit_rtnl,rejected,rejected,infinite loop detected at insn 18
+tcp_cleanup_rbuf,verified,verified,no terminating verifier diagnostic
+__xdp_rxq_info_reg,verified,verified,no terminating verifier diagnostic
+__ip_mc_join_group,rejected,rejected,R2 invalid mem access 'scalar'
+unlist_netdevice,rejected,rejected,"R7 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+netdev_master_upper_dev_get,rejected,rejected,R1 is ptr_list_head invalid negative access: off=-16
+ethtool_set_settings,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+netdev_lower_state_changed,verified,verified,no terminating verifier diagnostic
+netif_change_name,rejected,rejected,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first"
+register_net_sysctl_sz,rejected,rejected,"R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+set_io_from_upio,verified,verified,no terminating verifier diagnostic
+decode_vn_id,verified,verified,no terminating verifier diagnostic
+bad_io_access,verified,verified,no terminating verifier diagnostic
+netdev_reg_state,verified,verified,no terminating verifier diagnostic
+inet_hash_remove,rejected,rejected,R1 cannot write into rdonly_untrusted_mem
+vmalloc_fix_flags,verified,verified,no terminating verifier diagnostic
+bt_subprog_exit,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+bpf_map_offload_ndo,rejected,rejected,R1 invalid mem access 'scalar'
+bt_subprog_enter,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+tcp_warn_once,incomplete,verified,no terminating verifier diagnostic
+check_early_ioremap_leak,rejected,rejected,R1 invalid mem access 'scalar'
+pm_qos_get_value,rejected,rejected,R2 is ptr_list_head invalid negative access: off=-24
+s_show.8495,rejected,rejected,R1 cannot write into rdonly_untrusted_mem
+rb_check_timestamp,verified,verified,no terminating verifier diagnostic
+set_field_width,verified,verified,no terminating verifier diagnostic
+set_precision,verified,verified,no terminating verifier diagnostic

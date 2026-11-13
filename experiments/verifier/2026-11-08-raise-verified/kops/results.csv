@@ -77,3 +77,4 @@ bf8519fa8d,711,load_controls_stack_policy_expectation,24,15,16,8,0,0,3,fixture_e
 1daf7a4ba8,722,half_rmw_incident_subset,30,,14,16,0,0,28,14 gains; zero losses
 1daf7a4ba8,722,readonly_subset_initial_guest_killed,206,,83,117,6,0,48,5 gains; 1 prior verified incomplete; retry727 pending
 1daf7a4ba8,722,hardware_forms,84,,42,0,0,0,34,172032 comparisons; zero mismatch;86016 verified path
+1daf7a4ba8,727,readonly_subset_memory_retry,206,,84,120,2,0,216,5 gains; zero losses; all79 prior verified retained
