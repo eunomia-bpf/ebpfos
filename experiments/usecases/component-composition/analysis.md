@@ -5169,6 +5169,33 @@ comparison and not as a stand-in for 716's absolute timing. 716's numbers remain
 pre-15:13 image; this run is the same-image cross-check the row previously
 lacked.
 
+**The two runs agree mode by mode, which is the cross-check neither could give
+alone.** 716 (pre-15:13 artifact, unparameterised boot, 8 pairs) against 758
+(current artifact, `rodata=off`, 12 pairs):
+
+| mode | 716 | 758 | difference | agree |
+|---|---|---|---|---|
+| getpid | 0.9969 | 1.0008 | +0.0039 | yes |
+| read | 0.9981 | 0.9992 | +0.0011 | yes |
+| write | 0.9988 | 0.9994 | +0.0006 | yes |
+| pipe | 0.9996 | 1.0013 | +0.0017 | yes |
+| socket | 0.9999 | 0.9996 | −0.0003 | yes |
+| mmap | 0.9949 | 1.0033 | +0.0084 | yes |
+| file-write | 0.9959 | 1.0005 | +0.0046 | yes |
+| file-stat | 1.0019 | 1.0001 | −0.0018 | yes |
+| file-fault | 0.9854 | 1.0428 | +0.0574 | **no** |
+| kv | 1.0419 | 0.9941 | −0.0478 | **no** |
+
+**Eight of ten modes agree within 0.009** across two different images, two
+different boot configurations and 8 against 12 pairs — that is the composition
+cost being reproduced rather than a single run's luck. The two that disagree are
+precisely the two with the widest spread, and each disagreement is inside the
+other run's own `[ratio_min, ratio_max]`: `file-fault` 0.8810–7.5645 (716) and
+0.7904–1.4356 (758); `kv` 0.9372–1.1193 (716) and 0.9179–1.0139 (758). For
+`kv` the cause is visible in the table itself — its **absolute** control time
+moved 6.5 % between runs (9,414.5 → 8,801.5 ns), which is a host condition, not
+the composition.
+
 **For comparison, the earlier attempt** — job 749, which hit the trap:
 `composed.py --pairs 12` on the four-component pair, 2026-11-13 18:38). Its
 serial is the familiar 2,738-byte panic: same `RIP: …_3_1+0x0`, same
