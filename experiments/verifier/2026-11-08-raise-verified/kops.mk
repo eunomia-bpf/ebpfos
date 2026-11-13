@@ -293,3 +293,8 @@ kops-string-subset:
 	  --tree $(T) --assembly-group $(RAW)/kops-ranking-$(KOPS_RUN) --baseline $(KOPS_COMPARE_BASELINE) \
 	  --assembly-opcode '*' --assembly-requires MOVSB,STOSB \
 	  --assembly-prepared $(KOPS_PREPARED) --output $(RAW)/kops-string-subset-$(KOPS_RUN)
+
+.PHONY: kops-aot-boot
+kops-aot-boot:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/usecases/component-composition/rodata_probe.py \
+	  --tree $(T) --run $(KOPS_RUN) --kernel-args 'loglevel=8' --memory 8192

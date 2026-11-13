@@ -1226,3 +1226,39 @@ image remains the 22:01 `372152f415` image. Local follow-up `d33dba43bd`
 reduces the resident-body scratch array from 158 to its required 113 bytes
 after the compiler warned about the inlined verifier's frame size. That
 follow-up is committed, untested and unpushed at this entry.
+
+## MOVSQ alternative confirmed with ERMS disabled
+
+Job 785 restored the tracked Clang 18 / full-LTO configuration through the
+existing build entry, then rebuilt the sole Native image from `d33dba43bd`
+in 339 seconds. Its 22:58:57 image passed the 38 fixed Source controls
+(18 verified, 20 rejected) in 29 seconds and the 26 REP controls
+(11 verified, 15 rejected) in four seconds. These gates also include
+VERIFIED's ordinary readonly-memory relaxation; their expected verdicts
+were unchanged. The smaller native-proof buffer preserves its required
+113-byte maximum, but the compiler's overall 1304-byte verifier-frame
+warning remains; this entry does not claim that warning was eliminated.
+
+The processor comparison booted that same image with `clearcpuid=erms`.
+The retained command line contains the parameter, the kernel reports
+force-disabling ERMS, and all four recorded CPU flag lists omit `erms`.
+Thus its resident copy helper uses the aligned MOVSQ fallback. The complete
+108-form run took 33 seconds: 221,184 comparisons, zero differences,
+60 normally verified forms (122,880 comparisons), and 48 trusted forms
+(98,304 comparisons). Large copy/fill forms both verify normally; the
+real guard-page partial-fault form still runs at the trusted tier after
+the source-address refusal. This exercises the fallback's successful and
+fault-recovery execution without granting that source a pointer capability.
+It is bounded processor evidence, not a full refinement proof or a claim
+about every CPU feature selection. The previous default-feature run 776
+remains a separate observation and is not added to this run's counts.
+
+Kernel `d33dba43bd` was pushed after the actual gates, before parent pin
+`5bb5789bb3`. Raw evidence is `raw/steps-kops-rep-movsq-retry-20261113/`,
+`raw/verified-source-controls-20261113T225926Z/`,
+`raw/kops-string-controls-20261113-rep-movsq-retry/`, and
+`raw/kops-fidelity-20261113-rep-movsq-retry/`. A separate same-family Source
+subset follows this successful gate. The coordinator's newly assigned AOT
+boot repair uses this current Native and the shared pipeline; the old AOT
+artifact's trace evidence remains scoped to its unchanged 15:13 build until
+that pipeline replaces it.
