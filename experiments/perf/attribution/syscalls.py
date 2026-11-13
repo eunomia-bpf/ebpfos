@@ -84,6 +84,9 @@ def main():
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--run', required=True)
     parser.add_argument('--cpus', default='0-3')
+    parser.add_argument('--cycles', type=int, default=1,
+                        help='repeat the whole Native/compiled pair and take the median per mode; '
+                             'alternates the order so host drift hits both arms')
     args = parser.parse_args()
     # Pin this process, which QEMU inherits: both arms then share one CPU set.
     subprocess.run(['taskset', '-cp', args.cpus, str(__import__('os').getpid())], check=True,
@@ -121,66 +124,74 @@ def main():
     rows = []
     import gzip
     import statistics
-    for image in ('native', 'aot'):
-        out = raw/image
-        out.mkdir(parents=True, exist_ok=True)
-        # guest() builds QEMU's argv itself and QEMU inherits this process's
-        # affinity, so the whole driver runs pinned and both arms share one CPU
-        # set without a wrapper.
-        guest(out, out, tree/'inputs'/('native.bzImage' if image == 'native' else 'aot.bzImage'),
-              {'syscall-bench': bench, 'bench-body': body, 'kv-server': kv,
-               'low-level': tree/'inputs/workloads/low-level',
-               'fio': tree/'inputs/workloads/e4/fio', 'fio.job': raw/'fio.job'}, launch, image,
-              memory_mib=2048, staging_root=raw/'staging')
-        measured = {}
-        if USE_FIO:
-            fio = []
-            for repeat in range(FIO_REPEATS):
-                packed = out/image/('fio-%d.json.gz' % repeat)
-                if not packed.is_file():
-                    raise SystemExit('missing %s: fio did not finish' % packed)
-                report = json.loads(gzip.decompress(packed.read_bytes()))
-                fio.append(report['jobs'][0]['read']['iops'])
-            measured['fio'] = statistics.median(fio)
-            print('%s fio %d runs: median %.0f iops, range %.0f-%.0f'
-                  % (image, len(fio), measured['fio'], min(fio), max(fio)), flush=True)
-        # low-level prints one CSV row per case: case,checks,value,elapsed_ns,...
-        for mode in LOW_LEVEL:
-            packed = out/image/(mode+'.csv.gz')
-            if not packed.is_file():
-                raise SystemExit('missing %s: the guest did not finish %s' % (packed, mode))
-            row = gzip.decompress(packed.read_bytes()).decode().splitlines()[0].split(',')
-            measured[mode] = float(row[3])/max(1, int(row[1]))
-        for mode in list(MODES) + list(APPS):
-            # guest(out, out, ...) writes the run under out/<label>/, and the
-            # label is the image name, so its /output sits at out/<image>/.
-            if mode in APPS:
-                samples = []
-                for repeat in range(KV_REPEATS):
-                    packed = out/image/('%s-%d.csv.gz' % (mode, repeat))
-                    _, count, elapsed = gzip.decompress(packed.read_bytes()).decode().strip().split(',')
-                    samples.append(int(elapsed)/int(count))
-                measured[mode] = statistics.median(samples)
-                spread = (min(samples), max(samples))
-                print('%s %s %d runs: median %.0f ns, range %.0f-%.0f'
-                      % (image, mode, len(samples), measured[mode], *spread), flush=True)
-                continue
-            packed = out/image/(mode+'.csv.gz')
-            if not packed.is_file():
-                raise SystemExit('missing %s: the guest did not finish %s' % (packed, mode))
-            # "mode,iterations,nanoseconds"
-            _, count, elapsed = gzip.decompress(packed.read_bytes()).decode().strip().split(',')
-            measured[mode] = int(elapsed)/int(count)
-        rows.append(dict(image=image, **{mode: round(measured[mode], 1)
-                                          for mode in list(MODES) + list(APPS) + list(LOW_LEVEL)
-                                          + (['fio'] if USE_FIO else [])}))
-        print(json.dumps(rows[-1]), flush=True)
+    # A pair repeats with the order reversed, so a drift of the host lands on
+    # both arms. Each cycle keeps its own folder; the table is the median.
+    per_cycle = []
+    for cycle in range(args.cycles):
+      order = ('native', 'aot') if cycle % 2 == 0 else ('aot', 'native')
+      for image in order:
+          out = raw/(f'cycle{cycle}')/image
+          out.mkdir(parents=True, exist_ok=True)
+          # guest() builds QEMU's argv itself and QEMU inherits this process's
+          # affinity, so the whole driver runs pinned and both arms share one CPU
+          # set without a wrapper.
+          guest(out, out, tree/'inputs'/('native.bzImage' if image == 'native' else 'aot.bzImage'),
+                {'syscall-bench': bench, 'bench-body': body, 'kv-server': kv,
+                 'low-level': tree/'inputs/workloads/low-level',
+                 'fio': tree/'inputs/workloads/e4/fio', 'fio.job': raw/'fio.job'}, launch, image,
+                memory_mib=2048, staging_root=raw/'staging')
+          measured = {}
+          if USE_FIO:
+              fio = []
+              for repeat in range(FIO_REPEATS):
+                  packed = out/image/('fio-%d.json.gz' % repeat)
+                  if not packed.is_file():
+                      raise SystemExit('missing %s: fio did not finish' % packed)
+                  report = json.loads(gzip.decompress(packed.read_bytes()))
+                  fio.append(report['jobs'][0]['read']['iops'])
+              measured['fio'] = statistics.median(fio)
+              print('%s fio %d runs: median %.0f iops, range %.0f-%.0f'
+                    % (image, len(fio), measured['fio'], min(fio), max(fio)), flush=True)
+          # low-level prints one CSV row per case: case,checks,value,elapsed_ns,...
+          for mode in LOW_LEVEL:
+              packed = out/image/(mode+'.csv.gz')
+              if not packed.is_file():
+                  raise SystemExit('missing %s: the guest did not finish %s' % (packed, mode))
+              row = gzip.decompress(packed.read_bytes()).decode().splitlines()[0].split(',')
+              measured[mode] = float(row[3])/max(1, int(row[1]))
+          for mode in list(MODES) + list(APPS):
+              # guest(out, out, ...) writes the run under out/<label>/, and the
+              # label is the image name, so its /output sits at out/<image>/.
+              if mode in APPS:
+                  samples = []
+                  for repeat in range(KV_REPEATS):
+                      packed = out/image/('%s-%d.csv.gz' % (mode, repeat))
+                      _, count, elapsed = gzip.decompress(packed.read_bytes()).decode().strip().split(',')
+                      samples.append(int(elapsed)/int(count))
+                  measured[mode] = statistics.median(samples)
+                  spread = (min(samples), max(samples))
+                  print('%s %s %d runs: median %.0f ns, range %.0f-%.0f'
+                        % (image, mode, len(samples), measured[mode], *spread), flush=True)
+                  continue
+              packed = out/image/(mode+'.csv.gz')
+              if not packed.is_file():
+                  raise SystemExit('missing %s: the guest did not finish %s' % (packed, mode))
+              # "mode,iterations,nanoseconds"
+              _, count, elapsed = gzip.decompress(packed.read_bytes()).decode().strip().split(',')
+              measured[mode] = int(elapsed)/int(count)
+          rows.append(dict(image=image, **{mode: round(measured[mode], 1)
+                                            for mode in list(MODES) + list(APPS) + list(LOW_LEVEL)
+                                            + (['fio'] if USE_FIO else [])}))
+          print(json.dumps(rows[-1]), flush=True)
+    # Median per mode over the cycles, and the ratio of those medians.
     table = []
     for mode in list(MODES) + list(APPS) + list(LOW_LEVEL) + (['fio'] if USE_FIO else []):
-        native = next(row[mode] for row in rows if row['image'] == 'native')
-        aot = next(row[mode] for row in rows if row['image'] == 'aot')
-        table.append(dict(mode=mode, native_ns=native, aot_ns=aot,
-                          ratio=round(aot/native, 4) if native else None))
+        native = statistics.median(row[mode] for row in rows if row['image'] == 'native')
+        aot = statistics.median(row[mode] for row in rows if row['image'] == 'aot')
+        ratios = [row[mode] for row in rows if row['image'] == 'aot']
+        table.append(dict(mode=mode, native_ns=round(native, 1), aot_ns=round(aot, 1),
+                          ratio=round(aot/native, 4) if native else None,
+                          cycles=len(ratios)))
     with (raw/'syscalls.csv').open('w', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=['mode', 'native_ns', 'aot_ns', 'ratio'])
         writer.writeheader()
