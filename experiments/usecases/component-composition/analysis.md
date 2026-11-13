@@ -4872,10 +4872,14 @@ real `BUG_ON` whose condition was true**. Because it is a `BUG`, not a `WARN`,
 fault is entering `cpa_flush` with interrupts disabled, during
 `mark_rodata_ro` in `kernel_init`. init dies with SIGSEGV (exitcode `0xb`).
 
-**It is a new image.** `inputs/aot.bzImage` is `2026-11-13 15:13` and
-`inputs/native.bzImage` is `15:33`, both rebuilt today by another lane. Every
-measurement in this document — 716, 717, 728, and the boots 713/714 — ran
-against the previous image (`2026-11-12 09:02`). So the four-component
+**It is a new image.** `inputs/aot.bzImage` is `2026-11-13 15:13` (5,923,840
+bytes) and has not been rebuilt since; `inputs/native.bzImage` was rebuilt
+twice today and is now `18:20` (4,695,040 bytes), the private-literal repair
+KOPS reports, after a `15:33` intermediate. Every measurement in this document
+— 716, 717, 728, and the boots 713/714 — ran against the previous **aot**
+image (`2026-11-12 09:02`). Since the aot artifact is the one this boot path
+loads, its 15:13 timestamp is the identity that matters for every line below;
+the native rebuilds change no measurement here. So the four-component
 composition measurements stand for the image they name, and job 740 is the
 first of these runs to boot the newer one.
 
