@@ -325,7 +325,10 @@ $bb sh -c '/compose-state block' > /output/state-block-$phase 2>&1 || :
 # path that reaches lo_ioctl directly (through lo_compat_ioctl), because the
 # 64-bit path arrives through the block_device_operations.ioctl table and the
 # publication does not rewrite a table entry (2026-11-13).
-$bb sh -c '/loop-ioctl32' > /output/state-loop32-$phase 2>&1 || :
+# Invoked directly, not through `sh -c`: busybox sh read the ELF as a shell
+# script and said 'syntax error: unexpected "("', so the helper never ran
+# (found 2026-11-13 in job 700).
+/loop-ioctl32 > /output/state-loop32-$phase 2>&1 || :
 $bb sh -c '/compose-state pass /shared.dat' > /output/state-pass-$phase 2>&1 || :
 $bb sh -c '/compose-state split /shared.dat /sys/fs/cgroup/right/cgroup.procs' \
  > /output/state-split-$phase 2>&1 || :
