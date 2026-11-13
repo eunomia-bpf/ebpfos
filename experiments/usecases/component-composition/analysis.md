@@ -5337,6 +5337,20 @@ comparable to a shipped-configuration boot. 716's numbers remain the ones from a
 pre-15:13 image; this run is the same-image cross-check the row previously
 lacked.
 
+**Both perf runs publish all four components, checked in their own staging.** The
+published arm loads `/changed/image.tsv` (`composed.py:100-103`), and job 716's
+staging holds four such directories, one per component:
+
+```
+changed/0/image.tsv   alloc_pid
+changed/1/image.tsv   filemap_get_entry
+changed/2/image.tsv   inet_hash_connect
+changed/3/image.tsv   loop_add
+```
+
+so the cost numbers are taken with all four variants published into the target
+cgroup, which is what the claim's performance clause asserts — not with a subset.
+
 **The two runs agree mode by mode, which is the cross-check neither could give
 alone.** 716 (pre-15:13 artifact, unparameterised boot, 8 pairs) against 758
 (current artifact, `rodata=off`, 12 pairs):
