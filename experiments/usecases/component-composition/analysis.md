@@ -5797,6 +5797,17 @@ path clears it". `free_init_pages`' compiled body has no `cli`/`sti` (checked),
 (checked), and `_vm_unmap_aliases` pairs its locks (checked) — so the remaining
 place is a callee of one of those, or the `spin_lock(&cpa_lock)` region itself.
 
+The lock is worth naming precisely because it is the right shape: `cpa_lock` is
+`DEFINE_SPINLOCK(cpa_lock)` (`set_memory.c:70`), and `spin_lock` on a plain
+spinlock disables interrupts on the local CPU. The compiled
+`__change_page_attr_set_clr` (`0xffffffff81284a50`) contains **5
+`_raw_spin_lock` and 8 `_raw_spin_unlock` calls** — the counts differ because
+unlocks share exit paths across branches, which is normal, so this is not itself
+evidence of a lost unlock. What it does mean is that the pairing has to be read
+branch by branch, and that is a job for the trace rather than for another static
+census: the question is which unlock the panicking boot's control flow actually
+reaches.
+
 **What this changes.** It is the first measured instance of a compiled body
 leaving interrupts disabled — the state the `cpa_flush` trap needs — and unlike
 the earlier candidates it is the kernel itself reporting it, twice, in a boot
