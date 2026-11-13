@@ -4870,12 +4870,14 @@ late — it traps immediately and returns. Of this function's five batch-000
 entry-1005 entries, **3 start with `ud2`** and 2 with real code
 (`clflush`/`clflushopt`).
 
-And it is not confined to this function: of **20 randomly sampled** compiled
-natives from the same image, **10 start with `ud2`** —
+And it is not confined to this function: of **200 randomly sampled** compiled
+natives from the same image, **102 start with `ud2` (51 %)** —
 `__bpf_native___mmdrop_0_1`, `try_to_wake_up_2_1`,
 `shmem_add_to_page_cache_0_1`, `exit_pi_state_list_1_1`,
-`acpi_fwnode_get_name_0_1`, `anon_inode_getfile__batch_0…` among them. Each
-has the same shape: `ud2`, register restores, `leave`, `ret`.
+`acpi_fwnode_get_name_0_1`, `anon_inode_getfile__batch_0…` among them (the
+20-sample names; the 200-sample count is the 51 %). Each has the same shape:
+`ud2`, register restores, `leave`, `ret`. The image holds 17,132 compiled
+natives, so the population is about 8,700 trapping stubs.
 
 So roughly half of the compiled natives in the 15:13 image are stubs that trap
 when entered, and the panic happened because `mark_rodata_ro` called one. That
