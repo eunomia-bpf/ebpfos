@@ -4312,9 +4312,10 @@ that did not is named instead of being quoted.
 
 ### What remains, and what it blocks
 
-The claim's twelve clauses now each have a measured result on the
-four-component pair. Two things are still open, and neither is a composition
-failure:
+Eleven of the claim's twelve clauses have a measured result on the
+four-component pair; the twelfth (scope correctness) has its LTP half measured
+by job 717 and its selftest half running as job 728. Two things beyond that are
+still open, and neither is a composition failure:
 
 1. **`cells_read_full_file` cannot be evaluated** — `unknown`, not `fail`. It
    reads `measure3.py`'s `perfile.csv`, which needs the `__SCT__*` lowering
