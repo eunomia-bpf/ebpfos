@@ -4398,7 +4398,12 @@ neither is a composition failure:
    as a plain scalar where a pointer is dereferenced (`pointer_provenance`) —
    and one is a bounds complaint on an 8-byte access at offset 8
    (`memory_bounds`). `verified_error` is `-EACCES` for all four, i.e. the
-   verifier's own error, not a load or JIT failure.
+   verifier's own error, not a load or JIT failure. The `class` column is
+   reproducible from the recorded text with the repository's own classifier
+   (`tools/eval/whole_image/verifier_diagnostics.py`):
+   `classify("R6 invalid mem access 'scalar'")` returns `pointer_provenance`
+   and `classify("invalid access to memory, mem_size=8 off=8 size=8")` returns
+   `memory_bounds`, so the column is checkable from the manifest alone.
 
    The **previous** version of this paragraph said the cause was not
    established here.
