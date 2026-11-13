@@ -32,3 +32,11 @@ kops-preserving-subset:
 	  --tree $(T) --assembly-group $(RAW)/kops-ranking-$(KOPS_RUN) --baseline $(KOPS_BASELINE) \
 	  --assembly-opcode CLI,STI,PAUSE,LFENCE,MFENCE,SFENCE,CLAC,STAC,TRAP \
 	  --output $(RAW)/kops-preserving-subset-$(KOPS_RUN)
+.PHONY: kops-lea-controls kops-lea-subset
+kops-lea-controls:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --kops-controls --kops-family lea --output $(RAW)/kops-lea-controls-$(KOPS_RUN)
+kops-lea-subset:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --assembly-group $(RAW)/kops-ranking-$(KOPS_RUN) --baseline $(KOPS_BASELINE) \
+	  --assembly-opcode LEA64r --output $(RAW)/kops-lea-subset-$(KOPS_RUN)
