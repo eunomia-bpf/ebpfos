@@ -3609,3 +3609,16 @@ evidence rather than a guess.
 `pci_restore_rebar_state` stays recorded as a candidate that meets the four
 rules but whose runtime reachability depends on a PCI restore; it is the
 fallback if `lo_ioctl` proves too lightly executed.
+
+The driver pair is in the same shape the other three families are: the
+package directory `…/built/drivers/holder-0/v6.12/candidate/drivers/block/loop.c/prepared`
+holds `image.tsv`, `object-0.o`, `frames-0.tsv`, `functions.tsv`,
+`operations.tsv` and a `files.json` naming them — the identical contract
+`scoped.py` stages for `filemap_get_entry`, `inet_hash_connect` and
+`alloc_pid`. So adding the driver family to a composition boot is a `pair.json`
+with four components, not new machinery.
+
+One file at the pair level is worth noting: `pair-driver-20261113/…/candidate`
+also holds a `drivers/` directory and an `overlay-loop.c.json`, which is the
+build's own overlay record rather than a package; the package is the
+`prepared/` directory that `files.json` names.
