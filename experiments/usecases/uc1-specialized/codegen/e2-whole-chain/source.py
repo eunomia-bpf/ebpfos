@@ -243,6 +243,75 @@ def codegen_probe(tree):
                           'root_metrics':[row for row in result['rows'] if row['function'] == root]}), flush=True)
     if any(result['status'] != 'emitted' for result in results):
         raise RuntimeError('backend comparison failed; retained '+str(raw/'results.json'))
+    if CONFIG.get('adapter'):
+        adapter_probe(tree, raw/'adapter')
+
+
+def adapter_probe(tree, raw):
+    """Compose existing Linux source and shared Source units, then lower both arms."""
+    from concurrent.futures import ThreadPoolExecutor
+    from runtime.link.source_proposal import prepare as compile_proposal
+    from tools.componentizer.native_set.compile_original_unit import frontend_command
+    from runtime.native.native_entries import source_type_command
+    from tools.aot.tasks import struct_members
+    from tools.aot.elf import ELF
+    from tools.aot.frames import frames
+    spec = CONFIG['adapter']
+    root = spec['root']
+    work = tree/'inputs/usecases'/SCOPE/'adapter'
+    work.mkdir(parents=True, exist_ok=True)
+    frontend = frontend_command(tree/'build', Path(spec['recipe']), work/'frontend.bc')
+    frontend = source_type_command(frontend, [root],
+                                   tree/'inputs/source-declarations.so', work)
+    command(raw, 'frontend', frontend, cwd=tree/'build')
+    # LLVM extraction makes a selected static definition externally visible;
+    # ordinary DCE can then retain this proposed operations-table entry.
+    command(raw, 'extract', ['llvm-extract-18', '--func='+root, '--recursive',
+        '--keep-const-init', work/'frontend.bc', '-o', work/'adapter.bc'])
+    providers = json.loads((tree/'inputs/prepared/source-providers.json').read_text())
+    members = [tree/'units'/providers['units'][name][0]/'source.bc'
+               for name in spec['members']]
+    command(raw, 'compose', ['llvm-link-18', work/'adapter.bc', *members,
+                            '-o', work/'composed.bc'])
+    wanted = {}
+    for structure, field in spec['field_path']:
+        wanted.setdefault(structure, []).append(field)
+    offsets = struct_members(tree/'inputs/native.vmlinux', wanted)
+    path = ','.join(str(offsets[structure+'.'+field]) for structure, field in spec['field_path'])
+
+    def build_arm(arm):
+        out, logs = work/arm, raw/arm
+        out.mkdir(parents=True, exist_ok=True)
+        options = ['--share-data', '--inline-internal', '--inline-chain='+root, '--extract-chain']
+        if arm == 'specialized':
+            options.append('--constant-field='+':'.join([root, str(spec['argument']), path, spec['value']]))
+        try:
+            command(logs, 'assume', [tree/'compiler/version-object', work/'composed.bc',
+                                    out/'assumed.bc', '', *options])
+            command(logs, 'optimize', ['opt-18', '-passes=default<O2>', out/'assumed.bc',
+                                     '-o', out/'source.bc'])
+            command(logs, 'disassemble', ['llvm-dis-18', out/'source.bc', '-o', out/'source.ll'])
+            entries = compile_proposal(tree, None, [root], out/'proposal',
+                                       bitcode=out/'source.bc', direct_call_closure=True)
+            metrics = []
+            objects = {Path(entry['object']) for entry in entries}
+            for obj in sorted(objects):
+                sizes = frames(obj)
+                metrics.extend(dict(function=name, instruction_slots=length//8,
+                                    stack_bytes=sizes.get(name, 0))
+                               for _, name, _, _, length in ELF(obj, machine=247).functions())
+            return dict(arm=arm, status='compiled', entries=entries, metrics=metrics)
+        except (subprocess.CalledProcessError, RuntimeError) as error:
+            return dict(arm=arm, status='failed', error=str(error))
+
+    with ThreadPoolExecutor(max_workers=len(ARMS)) as pool:
+        results = list(pool.map(build_arm, ARMS))
+    record = dict(root=root, field_offsets=offsets, inputs=list(map(str, members)),
+                  results=results, limits='Compiler construction only; normal admission, per-file publication and paired speed are pending.')
+    (raw/'results.json').write_text(json.dumps(record, indent=2)+'\n')
+    print(json.dumps(record), flush=True)
+    if any(result['status'] != 'compiled' for result in results):
+        raise RuntimeError('adapter compilation failed; retained '+str(raw/'results.json'))
 
 
 def main():
