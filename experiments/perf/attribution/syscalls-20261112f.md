@@ -114,8 +114,16 @@ the ten-pair fork run (1.159x median) and the earlier exec measurement
 (1.278x) — and kv is 1.046x against the earlier 1.086x. Every mode's three
 cycles lie within a few percent, which is what the alternating order buys.
 
-The low-level shapes (`file-write`, `file-stat`, `file-fault`) come out at
-exactly 1.000x in this table, which is a **parse artefact**: their row's third
-field is a total, not a per-iteration count, so dividing by the second field
-gives a constant. Those three still need their own reader and are not quoted
-from this run.
+The three application shapes read from their own row (`case,checks,value,
+elapsed_ns`, so elapsed/checks) over the same three cycles:
+
+| mode | Native | compiled | ratio | compiled per cycle |
+|---|---:|---:|---:|---|
+| `file-fault` | 1.262 µs | 1.296 µs | **1.028x** | 1,296, 1,373, 1,132 |
+| `file-write` | 178.0 ns | 193.1 ns | **1.085x** | 192, 195, 193 |
+| `file-stat` | 292.7 ns | 347.4 ns | **1.187x** | 347, 352, 347 |
+
+These are real per-call costs (a write loop, a stat loop, a fault loop over a
+file) and they sit where the syscall table puts their equivalents: write 1.085x
+against 1.067x, stat 1.187x alongside the 1.19x measured for a million hot
+`fstat`s in the workload table.
