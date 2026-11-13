@@ -376,14 +376,22 @@ verified rejection  trace_event_raw_event_iomap_range_class  -22
 verified rejection  pidfs_remove_pid  -22
 ```
 
-**103 pipeline bugs to 16 usable functions in a 59-function piece**, and all 16
-of the fine pieces failed. So the dominant term is not one bad object and not
-the piece size: the loader reports a pipeline bug for most functions on this
-configuration, and any one of them fails the atomic publication.
+and its controller stderr names a single cause for all of them:
 
-That is the live-transaction figure's real blocker, quantified: 103 pipeline
-bugs per 59 functions. It sits in the loader path VERIFIED owns, and no amount
-of isolation makes it publish. The live-transaction figure on this
+```
+pipeline bug: load object-0_4213.o: Unknown error 524 (-524)
+```
+
+So `pipeline_bugs 103` is **one object's `-524` applied to every function the
+batch holds**, not 103 independent failures — the count is the batch size. The
+same shape appeared in the 946-function piece (`object-0_5125.o`, -22 for
+`pidfs_fh_to_dentry`) and in the other half (`object-0_6143.o`, -2 for
+`acpi_pci_root_get_mcfg_addr`).
+
+The live-transaction figure therefore waits on **one object per batch failing
+to load**, whatever its error, because the publication is atomic. Isolation
+does find it, at a cost of log2(batch) rounds per batch; the fix is for that
+object to load, which is the loader path VERIFIED owns. The live-transaction figure on this
 configuration waits on that class, which lives in the loader/verifier path
 VERIFIED now owns — and it is also why "isolate in parallel" has to be paired
 with a small piece size, since the cost is the number of halvings, not the
