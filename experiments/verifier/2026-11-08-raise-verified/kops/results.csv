@@ -28,3 +28,6 @@ b45c634aaf,670,trap_literal_source_subset,1317,,489,788,40,0,148,489_additional_
 b45c634aaf,670,preserving_literal_source_subset,1350,,506,804,40,0,146,489_additional_verified_0_losses_overlapping_cohort
 b45c634aaf,670,lea_literal_source_subset,206,,79,123,4,0,107,50_additional_verified_0_losses_overlapping_cohort
 b45c634aaf,670,percpu_literal_source_subset,822,,340,439,43,0,282,24_additional_verified_0_losses_overlapping_cohort
+b45c634aaf,669,literal_binding_controls,5,5,5,0,0,0,5,pass
+b45c634aaf,669,literal_regression_controls,6,2,2,4,0,0,4,pass
+b45c634aaf,669,port_controls_corrected_register_binding,10,6,6,4,0,0,5,pass

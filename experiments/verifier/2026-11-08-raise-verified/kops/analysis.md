@@ -331,3 +331,28 @@ Borrowed from kprog, read-only through its raw public files:
   support proving a fixed verifier body and native emit against the same operation
   once. That matches the existing KOperation direction; their kernel tree,
   simulator, proofs and reported form counts were not copied, built or rerun here.
+
+The hardware extension completed on the sole Native `b45c634aaf`. The first
+attempts exposed two harness dependencies: a legacy private libbpf path and a
+missing string-concatenation operator before guest unload commands. The runner
+now takes the existing shared bpftool library explicitly and retains all failed
+attempt logs. Its original raw-tracepoint entry checked a tracing context rather
+than this fixture's actual C object, so only three forms used normal admission.
+The source fixture now declares its real 40-byte input structure and uses the
+existing tracing/replace native-function ABI for fidelity runs. The module calls
+that native entry directly and compares the complete 64-bit return, with matching
+typed program lookup. Normal refusals are preserved before a trusted retry.
+No verifier rule or product call-path check changed for this harness repair.
+
+Job 679, actual code `01f573aecd`, passed the fixed 26-case sample and the CPU
+comparison: **47 source forms**, two feature states and 1,024 inputs per state,
+**96,256 comparisons with zero mismatches**. Four forms execute normally verified
+programs: scalar atomic XADD, MFENCE, CPUID and RDMSR; that is 8,192 verified-path
+comparisons. The remaining 43 forms use the declared trusted tier, including the
+indexed private-literal read; their 88,064 comparisons test code generation and
+native object transport rather than a KOperation admission proof. The input mix
+is 128 boundary values and 896 deterministic random values per form/state. Raw
+full observations remain under `raw/kops-fidelity-20261113-fidelity-abi-lookup/`;
+[fidelity.csv](fidelity.csv) retains compact per-form summaries for each completed
+attempt. This supports those tested forms, observation boundaries and caller
+premises; kprog's full-state refinement and Lean results are not claimed here.
