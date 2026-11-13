@@ -2724,9 +2724,13 @@ holders where unroll does change code fail elsewhere:
 
 - `tcp_ack` — the image itself refuses it (`R4 invalid mem access 'scalar'`),
   so it is trusted, and the unrolled body adds an over-read past `struct sock`.
-- `inet_addr_is_any` — verified and 744 → 720 bytes, but its package carries
-  an undefined `.str` symbol because the closure contains
-  `_printk.ebpfos.va.0`, so the loader cannot resolve `.str.1.28998`.
+- `inet_addr_is_any` — verified and 744 → 720 bytes, but it carries an
+  undefined `.str.1.28998`, and so does **the tree's own
+  `inputs/prepared/0_27256/bound.o`** for the same unit (measured:
+  `llvm-nm … | grep " U \.str"` on both). So the string is undefined *upstream
+  of `version.py`*, in how the tree prepares that unit; the tree's own export
+  tolerates it through the trusted tier, while a version cannot. Its closure
+  contains `_printk.ebpfos.va.0`, which is where the string comes from.
 
 So a network version needs a holder that is *all three*: verified, loop-bearing
 in a way unroll changes, and string-free in its closure. That is a real search
