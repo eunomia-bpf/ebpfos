@@ -5741,8 +5741,13 @@ The message is `init/main.c:1360`'s
 `msgbuf` is filled from `irqs_disabled()` (`init/main.c:1352-1356`) — and the
 same block calls `local_irq_enable()` to repair the state. So this is the kernel
 reporting, in its own words, that a compiled initcall **returned with the
-interrupt flag clear**. It occurs **twice** in the boot, for
-`init_hw_perf_events` and for `init_sigframe_size`.
+interrupt flag clear**. It occurs **28 times in the boot** — `init_hw_perf_events`,
+`init_sigframe_size`, `af_unix_init`, `acpi_init`, `inet_init`,
+`free_smp_locks`, `sched_clock_init_late`, `clocksource_done_booting`,
+`futex_init`, `bpf_jit_charge_init`, `start_dirtytime_writeback`,
+`pcibios_assign_resources`, `pci_arch_init` and the rest — across unrelated
+subsystems, so this is a property of the compiled initcall stubs as a class
+rather than one bad function.
 
 The stub itself is innocent: `__initstub__kmod_core__518_2280_init_hw_perf_eventsearly`
 (`0xffffffff82faca90`) is `call init_hw_perf_events; ret`, and
