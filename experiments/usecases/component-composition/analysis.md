@@ -4660,6 +4660,21 @@ So the correction is verified against the data rather than against the file the
 buggy code wrote, and the retained staging (336 MB for this run) is what makes
 that possible.
 
+**All three runs were re-derived this way**, with the current code and their
+own retained output, and the numbers in this document are those re-derived
+numbers:
+
+| run | rows | outcome changes |
+|---|---|---|
+| `scoped-cases-20261113b` (689) | 1,284 | **0** |
+| `scoped-cases-four-20261113` (717) | 2,996 | **0** |
+| `scoped-kst-four2-20261113` (728) | 750 | **5** (the two bins) |
+
+The two fixes — the per-side baseline key and the whole-file-skip
+classification — change nothing in the two LTP runs, which is expected: their
+corpora are deterministic and their cases print LTP verdicts rather than TAP
+plan lines.
+
 The re-derivation is the shipped code, not a private script:
 
 ```
