@@ -5747,7 +5747,9 @@ interrupt flag clear**. It occurs **28 times in the boot** — `init_hw_perf_eve
 `futex_init`, `bpf_jit_charge_init`, `start_dirtytime_writeback`,
 `pcibios_assign_resources`, `pci_arch_init` and the rest — across unrelated
 subsystems, so this is a property of the compiled initcall stubs as a class
-rather than one bad function.
+rather than one bad function. It is **reproducible**: job 763 (`earlycon` added)
+reports the same **28**, so the count is a property of the artifact and not of
+one boot.
 
 The stub itself is innocent: `__initstub__kmod_core__518_2280_init_hw_perf_eventsearly`
 (`0xffffffff82faca90`) is `call init_hw_perf_events; ret`, and
