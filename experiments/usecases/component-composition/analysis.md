@@ -5190,11 +5190,14 @@ alone.** 716 (pre-15:13 artifact, unparameterised boot, 8 pairs) against 758
 different boot configurations and 8 against 12 pairs — that is the composition
 cost being reproduced rather than a single run's luck. The two that disagree are
 precisely the two with the widest spread, and each disagreement is inside the
-other run's own `[ratio_min, ratio_max]`: `file-fault` 0.8810–7.5645 (716) and
-0.7904–1.4356 (758); `kv` 0.9372–1.1193 (716) and 0.9179–1.0139 (758). For
-`kv` the cause is visible in the table itself — its **absolute** control time
-moved 6.5 % between runs (9,414.5 → 8,801.5 ns), which is a host condition, not
-the composition.
+other run's own `[ratio_min, ratio_max]` for `file-fault` — 0.8810–7.5645 (716)
+and 0.7904–1.4356 (758), so each run's ratio sits inside the other's range. For
+`kv` that containment holds one way only: 758's 0.9941 is inside 716's
+0.9372–1.1193, while 716's 1.0419 is **just outside** 758's 0.9179–1.0139. What
+explains `kv` is visible in the table itself rather than in the ratio: its
+**absolute** control time moved 6.5 % between runs (9,414.5 → 8,801.5 ns), which
+is a host condition, not the composition, and a 12-pair run with cv 0.026 has a
+narrower band than an 8-pair run at cv 0.060.
 
 **For comparison, the earlier attempt** — job 749, which hit the trap:
 `composed.py --pairs 12` on the four-component pair, 2026-11-13 18:38). Its
