@@ -109,13 +109,21 @@ def main():
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--ltp', type=Path, help='an LTP checkout with testcases/kernel/syscalls')
+    parser.add_argument('--cases', type=Path,
+                        help='a directory of already-built static cases (ltp/<name>); used when '
+                             'no checkout is available in the container, so the same binaries '
+                             'that produced an earlier result are the ones re-run')
     parser.add_argument('--timeout', type=int, default=60)
     args = parser.parse_args()
     tree, out = args.tree.resolve(), args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
-    if not args.ltp or not (args.ltp / 'testcases' / 'kernel' / 'syscalls').is_dir():
-        raise SystemExit('LTP source not available: pass --ltp DIR (a checkout with testcases/kernel/syscalls)')
-    binaries = build(args.ltp, libltp(args.ltp))
+    if args.cases:
+        binaries = sorted(path for path in (args.cases / 'ltp').iterdir() if path.is_file())
+    elif not args.ltp or not (args.ltp / 'testcases' / 'kernel' / 'syscalls').is_dir():
+        raise SystemExit('LTP source not available: pass --ltp DIR (a checkout with '
+                         'testcases/kernel/syscalls) or --cases DIR of built cases')
+    else:
+        binaries = build(args.ltp, libltp(args.ltp))
     if not binaries:
         raise SystemExit('LTP build produced no binaries under ' + str(SCRATCH))
     names = [path.name for path in binaries]
