@@ -9,11 +9,13 @@
 set -eu
 tree=$1
 shared=/workspaces/repository
-# The lock is shared by read-only jobs and exclusive by anything that writes the
-# tree, so a census or a cohort run no longer blocks an image rebuild. A target
-# list cannot decide this: kops-subset writes inputs/prepared when
-# KOPS_REPREPARE is set and only reads it otherwise, so the caller states what
-# it knows with LINK=shared and everything else takes the exclusive lock.
+# Read-only jobs take the lock shared and writers take it exclusive. That lets
+# several readers run at once; it does NOT let a reader proceed during a rebuild
+# - an flock -s holder still blocks an flock -x writer, which is the exclusion
+# that keeps a rebuild from racing a census. A target list cannot decide which
+# a job needs: kops-subset writes inputs/prepared when KOPS_REPREPARE is set and
+# only reads it otherwise, so the caller states what it knows with LINK=shared
+# and everything else takes the exclusive lock.
 readonly_targets=${READ_ONLY_TARGETS:-}
 exec 9> "$tree/.lock"
 if [ "${LINK:-exclusive}" = shared ] || [ -n "$readonly_targets" ]; then
