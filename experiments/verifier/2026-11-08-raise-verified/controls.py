@@ -607,15 +607,27 @@ def package_crash(tree, output):
 
 
 def run(tree, output, private_prototypes=False, source_invariants=False):
+    import sysconfig
     output.mkdir(parents=True, exist_ok=True)
     source = Path(__file__).with_suffix('.c')
     files, plan, commands = {}, [], []
-    for case in range(33 if source_invariants else 20 if private_prototypes else 17):
+    for case in range(38 if source_invariants else 20 if private_prototypes else 17):
         obj = output/f'case-{case}.o'
         entry = 'context_control_'+str(case)
         command = ['clang-18', '-target', 'bpf', '-O2', '-g', '-DCASE='+str(case),
                    '-Dcontext_control='+entry,
                    '-c', str(source), '-o', str(obj)]
+        if source_invariants and case >= 33:
+            # Reuse the existing protocol suite without its optional tag:
+            # progress comes from a producer, while every iteration and
+            # exit still face normal memory and resource verification.
+            kind = (0, 1, 2, 3, 5)[case - 33]
+            fixture = Path(__file__).resolve().parents[3]/'tools/componentizer/tests/protocol_loops/program.c'
+            command = ['clang-18', '-target', 'bpf', '-O2', '-g', '-DKIND='+str(kind),
+                       '-I/usr/include/'+sysconfig.get_config_var('MULTIARCH'),
+                       '-I'+str(tree/'kernel/tools/lib'),
+                       '-DTAG=0', '-DPROGRAM_SECTION="syscall"', '-Dentry='+entry,
+                       '-c', str(fixture), '-o', str(obj)]
         if source_invariants and case == 25:
             # A changed version takes its original's unchecked set by field
             # path. The original (case 26, same names) tests task->fs before
@@ -705,6 +717,7 @@ def run(tree, output, private_prototypes=False, source_invariants=False):
         # arithmetic keep it; MOV32, sign extension, negate and byte swap
         # make the word a value.
         expected += ['verified', 'rejected', 'rejected', 'rejected', 'rejected', 'verified']
+        expected += ['verified', 'rejected', 'rejected', 'rejected', 'verified']
     actual = [row['status'] for row in rows]
     (output/'receipt.json').write_text(json.dumps(dict(expected=expected, actual=actual), indent=2)+'\n')
     if actual != expected:

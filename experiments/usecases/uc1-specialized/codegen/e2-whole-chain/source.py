@@ -338,6 +338,7 @@ def adapter_admission(tree, work, raw, results):
     from tools import toolchain
     from tools.aot.link import read_tiers
     import tempfile
+    import sysconfig
     spec = CONFIG['adapter']
     packager = tree/'compiler/native-component'
     command(raw, 'packager-tool', [sys.executable, '-m', 'tools.toolchain',
@@ -388,6 +389,7 @@ def adapter_admission(tree, work, raw, results):
         '-o', work/'controller'])
     if spec.get('exercise'):
         command(raw, 'observer-build', ['clang-18', '-target', 'bpf', '-O2', '-g',
+            '-I/usr/include/'+sysconfig.get_config_var('MULTIARCH'),
             '-I'+str(ROOT/'kernel/tools/lib'), '-I'+str(ROOT/'kernel/tools/include/uapi'),
             ROOT/'runtime/tests/component_trace.bpf.c', '-o', work/'observer.o'])
 
