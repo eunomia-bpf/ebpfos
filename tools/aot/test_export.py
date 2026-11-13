@@ -313,6 +313,69 @@ def test_export_cli_forwards_inputs_to_shared_guest_transport(tmp_path, monkeypa
     import sys
     from tools.toolchain import path
     from tools.aot import export
+    # Exercise the actual JIT request allocation/cleanup statements, with each
+    # allocator failing in turn. Keep the source program's resources live.
+    # Compile from stdin: no second kernel source/build tree is created.
+    from pathlib import Path
+    jit = (Path(__file__).resolve().parents[2]/'kernel/arch/x86/net/bpf_jit_comp.c').read_text()
+    body = jit.split('int bpf_jit_aot(', 1)[1]
+    setup = body[body.index('\tprog = kmemdup(source,'):body.index('\tfor (i = 0; i <= source->len; i++)')]
+    cleanup = body[body.index('out:\n'):body.index('\n\tkvfree(aot.records);')]
+    harness = r'''
+#include <assert.h>
+#include <stdlib.h>
+#include <string.h>
+struct bpf_prog_aux { void *native_image, *extable; int *poke_tab; size_t size_poke_tab; };
+struct bpf_prog { size_t len; struct bpf_prog_aux *aux; };
+static int calls, fail_at, allocated, released, native_released;
+static int source_native, request_native, source_poke;
+static void *allocate(size_t n) {
+ if (++calls == fail_at) return NULL;
+ void *p = malloc(n); assert(p); ++allocated; return p;
+}
+static void *kmemdup(const void *p, size_t n, int flags) {
+ void *q = allocate(n); if (q) memcpy(q, p, n); return q;
+}
+static void *kvmalloc_array(size_t n, size_t size, int flags) { return allocate(n * size); }
+static void kfree(void *p) {
+ assert(p != &source_poke && p != &source_native);
+ if (p) { ++released; free(p); }
+}
+#define kvfree kfree
+#define GFP_KERNEL 0
+#define bpf_prog_size(n) sizeof(struct bpf_prog)
+#define array_size(n, size) ((n) * (size))
+static void native_image_free(void *p) {
+ assert(p != &source_native);
+ if (p) { assert(p == &request_native); ++native_released; }
+}
+static void exercise(int failure, int has_pokes) {
+ struct bpf_prog_aux original = { .native_image=&source_native, .extable=&source_native,
+  .poke_tab=&source_poke, .size_poke_tab=has_pokes };
+ struct bpf_prog original_prog = { .len=2, .aux=&original };
+ struct bpf_prog *source=&original_prog, *prog=NULL;
+ struct bpf_prog_aux *aux=NULL;
+ int *addrs=NULL; void *image=NULL;
+ calls=allocated=released=native_released=0; fail_at=failure;
+''' + setup + r'''
+ assert(!aux->native_image && !aux->extable);
+ aux->native_image = &request_native;
+''' + cleanup + r'''
+ assert(allocated == released);
+ assert(native_released == (failure == 0));
+ assert(original.native_image == &source_native && original.poke_tab == &source_poke);
+}
+int main(void) {
+ for (int pokes=0; pokes<2; ++pokes) {
+  exercise(0, pokes);
+  for (int failure=1; failure<=3+pokes; ++failure) exercise(failure, pokes);
+ }
+}
+'''
+    allocation_control = tmp_path/'aot-request-allocation-control'
+    subprocess.run(['clang-18', '-x', 'c', '-', '-o', allocation_control],
+                   input=harness, text=True, check=True)
+    subprocess.run([allocation_control], check=True)
     workers = path('test-image-export-workers')
     for losses, census in [(1, False), (2, False), (1, True), (2, True)]:
         capture = tmp_path/f'worker-loss-{losses}-{int(census)}'
