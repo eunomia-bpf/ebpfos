@@ -164,7 +164,10 @@ def main():
                              '12 GiB reserved). The isolation hands a failing batch\'s halves to this '
                              'many guests at once (operator, 2026-11-13).')
     parser.add_argument('--only', action='append', default=[], help='ARM:BATCH to run alone (repeat), with kernel messages at level 7')
-    parser.add_argument('--timeout', type=int, default=3600)
+    parser.add_argument('--timeout', type=int, default=900,
+                        help='per-guest wall bound. A healthy piece publishes in a few minutes; a hung '
+                             'one used to hold its pool slot for an hour (3600), which is what made the '
+                             'transaction slow even with parallel isolation (2026-11-13).')
     parser.add_argument('--split', type=int, default=1, help='cut every batch into this many transactions')
     parser.add_argument('--no-isolate', action='store_true', help='retain a failed focused transaction without recursively halving it')
     parser.add_argument('--progress', action='store_true', help='mirror loader progress to the serial log, preserving its exit status')
