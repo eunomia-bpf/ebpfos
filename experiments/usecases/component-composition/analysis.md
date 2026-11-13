@@ -3884,7 +3884,7 @@ re-confirms that adding a fourth component does not disturb them.
 | shared objects and descriptors pass between the applications | job 714 on the **four-component** pair: `shared_object_crosses` **16 of 16**, each phase one descriptor across `SCM_RIGHTS` with the reader in the other cgroup. The 1-of-16 reading belongs to 713, whose phases stopped early in the harness, and is recorded with it | **done** |
 | the network path runs in both scopes, witnessed | `agent-net7-20261113b`: the witness fired in **all 18 phases**, the 526-byte variant 3 of 3 on the left and the 522-byte image body 3 of 3 on the right | done |
 | deferred work carried across switches | job 714 on the **four-component** pair: `deferred_inconsistency` **16 of 16** and `deferred_crossed_switch` **16 of 16** — queued before the switch, completed after, in the probe's own clock. Job 695's 18 of 18 over three rounds remains the under-load statement on the three-component pair | **done** |
-| each scope's correctness (LTP, syscalls) | **on the four-component pair**: LTP (job 717, `linked 4` / `restored 4` per round) 2,996 rows with **0 outcome changes**, the 14 `failed` rows being one case (`fcntl18`) that fails on Native too. Selftests (job 728, same pair) 750 rows over three passes: **123 of 125 binaries hold the same outcome in every pass and both scopes**; the two that move (`ipc__msgque` silent→failed in left, `pidfd__pidfd_autoreap_test` failed→passed in left and in right) move in both directions and not with the publication, and both were already unstable in the three-component run. Stated as stability for the remaining 123, **not** as zero selftest change. **Corpus scope**: the 214 LTP cases are file/descriptor families with no socket case, so `filemap_get_entry` is measured strongly, `alloc_pid` weakly, and `inet_hash_connect`/`loop_add` rest on the witness runs. Flat, uncomposed: 214 of 214, 0 differences (`ltp-20261113c`) | **done** |
+| each scope's correctness (LTP, syscalls) | **on the four-component pair**: LTP (job 717, `linked 4` / `restored 4` per round) 2,996 rows with **0 outcome changes**, the 14 `failed` rows being one case (`fcntl18`) that fails on Native too. Selftests (job 728, same pair) 750 rows over three passes: **123 of 125 binaries hold the same outcome in every pass and both scopes**; the two that move (`ipc__msgque` skipped→failed in left, `pidfd__pidfd_autoreap_test` failed→passed in left and in right) move in both directions and not with the publication, and both were already unstable in the three-component run. Stated as stability for the remaining 123, **not** as zero selftest change. **Corpus scope**: the 214 LTP cases are file/descriptor families with no socket case, so `filemap_get_entry` is measured strongly, `alloc_pid` weakly, and `inet_hash_connect`/`loop_add` rest on the witness runs. Flat, uncomposed: 214 of 214, 0 differences (`ltp-20261113c`) | **done** |
 | composed performance against Native, paired | **on the four-component pair** (job 716, 8 ABBA pairs): 8 of 10 modes ratio 0.9949–1.0019 with `ratio_cv` ≤ 0.069 — including the three paths the variants change (`getpid`, `file-stat`/`file-write`, `socket`); `kv` 1.0419, the same shape 682 measured at 1.0502 on three families. `file-fault` has **no defensible number at any host condition**: 682 10.2638, 692 a 0.9957 median with `ratio_max` 22.2756, 716 a 0.9854 median with `ratio_max` 7.5645 — the same pathology in all three, named as unresolved with no ratio quoted | **done** |
 
 Two open items, both named rather than approximated:
@@ -4601,8 +4601,8 @@ pidfd__pidfd_autoreap_test rolledback-0 right passed  baseline failed
 **Per side**, each scope against its own plain result:
 
 ```
-ipc__msgque               published-0  left  failed   vs silent
-ipc__msgque               rolledback-0 left  failed   vs silent
+ipc__msgque               published-0  left  failed   vs skipped
+ipc__msgque               rolledback-0 left  failed   vs skipped
 pidfd__pidfd_autoreap_test published-0 left  passed   vs failed
 pidfd__pidfd_autoreap_test rolledback-0 left passed   vs failed
 pidfd__pidfd_autoreap_test rolledback-0 right passed  vs failed
@@ -4613,7 +4613,7 @@ The two sets differ because the first compares across scopes. The plain-left
 from its own plain baseline, so the baseline it was being read against was not
 its own.
 
-**The two bins, in both directions.** `ipc__msgque` moves `silent` → `failed`
+**The two bins, in both directions.** `ipc__msgque` moves `skipped` → `failed`
 in `left`; `pidfd__pidfd_autoreap_test` moves `failed` → `passed` in `left` and
 in `right` after the rollback. So one case got worse and one got better, in the
 same run, and neither movement follows the publication: `ipc__msgque` fails in
@@ -4629,8 +4629,8 @@ too). They are reported as the corpus's own flakiness, not as composition.
 
 ### Why 37 of 250 runs "fail": the classifier is per-binary
 
-The outcome counts are 37/37/36 failed, 28/28/28 skipped, 64/65/66 passed,
-121/120/120 silent — **stable across the three passes**, which is the point:
+The outcome counts are 37/37/36 failed, 31/30/30 skipped, 64/65/66 passed,
+118/118/118 silent — **stable across the three passes**, which is the point:
 the publication moves nothing at the aggregate level. The `failed` count is
 high because these are multi-test binaries and `outcome()` marks the whole
 binary `failed` if any subtest says `not ok`. `exec__check-exec`, for example,
@@ -4673,10 +4673,23 @@ python3 experiments/usecases/component-composition/scoped_cases.py \
 against the name-keyed file is the **baseline column alone** — no `outcome`
 column moves, which is exactly the shape of a baseline-key defect.
 
-**Both files are kept** for all three runs: `scope-correctness.csv` (corrected,
-keyed by case and side) and `scope-correctness-name-keyed.csv` (as the buggy
-code wrote it). The four rows quoted above are the second file's; the five are
-the first's. Nothing is deleted and the raw `guest/` output stays beside them.
+**Both files are kept** for all three runs: `scope-correctness.csv` (corrected)
+and `scope-correctness-name-keyed.csv` (as the first version of the code wrote
+it). The four rows quoted above are the second file's; the five are the
+first's. Nothing is deleted and the raw `guest/` output stays beside them.
+
+The current `scope-correctness.csv` differs from the name-keyed file in **two**
+independent ways, and both are fixes:
+
+1. the baseline is keyed by case **and side**, so each scope is compared with
+   its own plain run;
+2. a whole-file TAP skip (`1..0 # SKIP <reason>`) is classified `skipped`
+   rather than `silent`, because the binary ran nothing and said why. Without
+   that, `ipc__msgque`'s plain-`left` run — which prints exactly that line —
+   read as a run that produced no verdicts at all.
+
+So `ipc__msgque`'s movement is `skipped` → `failed` under the current code and
+appeared as `silent` → `failed` under the first.
 
 ### The same two cases differ between scopes before any publication
 
@@ -4686,7 +4699,7 @@ same two binaries. The details settle why their per-side movement is not a
 publication effect — they differ from each other in the **plain** pass:
 
 ```
-plain        ipc__msgque   L silent  R failed   right: not ok Can't create queue: -ENOSPC
+plain        ipc__msgque   L skip    R failed   right: not ok Can't create queue: -17 (-EEXIST)
 plain        pidfd__pidfd_autoreap_test  L failed R failed
               left : not ok 6 global.autoreap_signaled | not ok 12 global.autoreap_no_new_privs_unset
               right: not ok 5 global.autoreap_basic    | not ok 10 global.nnp_sets_no_new_privs
@@ -4708,7 +4721,7 @@ timing race, and the per-side movements follow from those, not from the
 publication.
 
 So before anything is published, one scope cannot create a message queue
-(`-ENOSPC`) and the other can, and `pidfd_autoreap` fails *different subtests*
+(`-17`, `-EEXIST`) and the other can, and `pidfd_autoreap` fails *different subtests*
 in the two scopes. That is the corpus being unstable at subtest granularity,
 not the composition: the two scopes are supposed to run the same image in the
 plain pass, and these two binaries already disagree with themselves.
@@ -4722,7 +4735,7 @@ did not fail — it **skipped**:
 
 ```
 plain left       1..0 # SKIP MSG_COPY not supported
-plain right      # Totals: pass:0 fail:1 ...   (not ok Can't create queue: -ENOSPC)
+plain right      # Totals: pass:0 fail:1 ...   (not ok Can't create queue: -17, -EEXIST)
 published-0..    # Totals: pass:0 fail:1 ...
 ```
 
@@ -4731,5 +4744,10 @@ and `CONFIG_CHECKPOINT_RESTORE` **is not set** in this image
 (`ipc/msgutil.c:125`, `ipc/msg.c:1004`). So the binary's own precondition is
 absent, one run detected that and skipped, and the others reported a failure
 instead. It is not a case whose instability says anything about composition —
-it is a case this image cannot satisfy, and its `-ENOSPC` comes from a path it
-reaches only because `MSG_COPY` is missing.
+it is a case this image cannot satisfy. The two messages are different: the
+plain-`left` run **skipped** (`MSG_COPY not supported`, correct for this
+image), and the five later runs report `Can't create queue: -17` — `-EEXIST`,
+the queue key still held by the previous run's queue, because the binary
+returns early on the skip without removing it. So the first run in a scope
+decides what the rest report, and none of the six says anything about the
+composition.
