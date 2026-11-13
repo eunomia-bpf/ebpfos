@@ -391,7 +391,7 @@ def adapter_admission(tree, work, raw, results):
         command(raw, 'observer-build', ['clang-18', '-target', 'bpf', '-O2', '-g',
             '-I/usr/include/'+sysconfig.get_config_var('MULTIARCH'),
             '-I'+str(ROOT/'kernel/tools/lib'), '-I'+str(ROOT/'kernel/tools/include/uapi'),
-            ROOT/'runtime/tests/component_trace.bpf.c', '-o', work/'observer.o'])
+            '-c', ROOT/'runtime/tests/component_trace.bpf.c', '-o', work/'observer.o'])
 
     def attempt(result):
         arm = result['arm']
