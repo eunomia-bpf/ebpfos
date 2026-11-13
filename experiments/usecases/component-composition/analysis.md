@@ -3933,3 +3933,26 @@ proven to reach the loop driver), or the driver clause is stated with three
 families and this table as its reason. Nothing here needs a new mechanism —
 the 32-bit helper and the rebar pair are both ready and both blocked on a
 configuration symbol.
+
+
+### Three more driver candidates, and the same two walls
+
+The remaining driver-family holders were checked the same way, and each hits
+either "indirect call" or "no variant":
+
+| candidate | call kind | variant |
+|---|---|---|
+| `virtqueue_kick_prepare_split` | `.kick_prepare` table entry (2 entries in `virtio_ring.c`) | exists |
+| `dev_attr_store` | `.store` sysfs table entry | exists |
+| `wait_for_xmitr` | **direct** from `serial8250_console_putchar` / `serial8250_console_wait_putchar` — the console putchar path, live on every print to this guest's serial console | **none** — absent from `relatives.csv` over the 15 releases it covers |
+| `uart_get_baud_rate` | exported, called from `serial_core` | exists but on the termios path |
+
+So the pattern is now unambiguous across all 26 driver-family holders: the ones
+with a variant are reached through a function-pointer table, and the ones
+called directly have no variant. `wait_for_xmitr` is the sharpest example —
+the console putchar path is the *most* exercised driver code in the whole
+guest, called on every line of serial output, and no release in the
+comparison set changes it.
+
+That is the finding to state: the driver family's gap in this configuration is
+a coincidence of the release set and the call kinds, not a mechanism limit.
