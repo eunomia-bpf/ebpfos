@@ -4425,17 +4425,17 @@ neither is a composition failure:
    **verifier's current reach over this image**, not the quality of the four
    variants.
 
-   The **previous** version of this paragraph said the cause was not
-   established here.
-   This file previously said it was the same `__SCT__` gap; that is unverified:
-   none of job 714's four loader logs contains a `__SCT__` line or any BTF
-   complaint, and every one of them reports `pipeline_bugs 0` with a clean
-   `loaded … trusted|verified` then `linked 1` / `restored 1`. The tier itself
-   comes from the export's own record (`row['tier']`, 0 → verified, 1 →
-   trusted) and the export keeps a per-function `rejection` for trusted rows
-   (`tools/aot/export.py:93-100`); that record is what would name the cause,
-   and it is not in the package this run staged. So the column is stated as
-   measured, and its cause is left open rather than attributed.
+   Two things this paragraph previously said are now superseded, and the record
+   of them is kept so the change is visible. It first attributed the three
+   trusted verdicts to the `__SCT__` gap — that is a different, separately real
+   gap (`tools/aot/jit.py:132-134`), and none of job 714's four loader logs
+   contains a `__SCT__` line or a BTF complaint, each reporting
+   `pipeline_bugs 0` with a clean `loaded … trusted|verified`, `linked 1`,
+   `restored 1`. It then said the cause "is not in the package this run
+   staged" — that was my own wrong key: the export writes the record as
+   `verifier_rejection` on every trusted row (`tools/aot/export.py:204-207`),
+   26,157 of them exist in the batches, and the four components' entries are
+   quoted in the table above.
 
 ### The correctness clause had been measured on three components, not four
 
