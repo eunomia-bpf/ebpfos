@@ -4380,7 +4380,28 @@ neither is a composition failure:
    loaders' own logs. The clause's substance — every variant admitted, none
    refused, none left native — holds as measured (`pipeline_bugs 0`,
    `native 0`).
-   The **cause** of the three trusted verdicts is not yet established here.
+   The **cause** of the three trusted verdicts is now established, from the
+   export's own per-function record (`objects/manifest.json`, the
+   `verifier_rejection` field `tools/aot/export.py:204-207` writes for trusted
+   rows — 26,157 such rows exist in the batches, so the field is present and
+   populated, and it was my earlier key that was wrong):
+
+   | component | tier | `error` | `log_level` | cause | class |
+   |---|---|---|---|---|---|
+   | `filemap_get_entry` | trusted | −13 (`-EACCES`) | 4 | `R6 invalid mem access 'scalar'` | `pointer_provenance` |
+   | `alloc_pid` | trusted | −13 | 4 | `R6 invalid mem access 'scalar'` | `pointer_provenance` |
+   | `loop_add` | trusted | −13 | 4 | `R6 invalid mem access 'scalar'` | `pointer_provenance` |
+   | `change_page_attr_set_clr` | trusted | −13 | 4 | `invalid access to memory, mem_size=8 off=8 size=8` | `memory_bounds` |
+
+   So all four are **verifier refusals** with the log at level 4, and the four
+   split three-to-one: three are the same class — a register the verifier holds
+   as a plain scalar where a pointer is dereferenced (`pointer_provenance`) —
+   and one is a bounds complaint on an 8-byte access at offset 8
+   (`memory_bounds`). `verified_error` is `-EACCES` for all four, i.e. the
+   verifier's own error, not a load or JIT failure.
+
+   The **previous** version of this paragraph said the cause was not
+   established here.
    This file previously said it was the same `__SCT__` gap; that is unverified:
    none of job 714's four loader logs contains a `__SCT__` line or any BTF
    complaint, and every one of them reports `pipeline_bugs 0` with a clean
