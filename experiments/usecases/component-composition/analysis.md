@@ -4472,6 +4472,16 @@ So the per-component part of the claim rests on the four distinct single-phase
 addresses, with the twelve remaining phases sharing the batch address — worth
 saying because a reader could otherwise assume sixteen distinct bodies.
 
+**The network row checks the same way.** `agent-net7-20261113b`'s
+`witness.json` holds **18 entries over 18 phases**, every one `at_armed_address
+True`, with five distinct addresses (twelve phases at `0xffffffffa0400000`,
+then `a00001b0` x2, `a00001a0` x2, `a0000190` x1). And the body sizes the clause
+cites are in that run's serial as
+`COMPOSE_WITNESS_BEGIN 1 left-c2-0 34 ffffffffa00001b0 **526** btf_function 467`
+and `… right-c2-0 41 ffffffffa0000190 **522** btf_function 20654` — the 526-byte
+left variant and 522-byte right image body, at the two addresses the witness
+file names.
+
 ### The driver witnesses, read from their files
 
 Job 714's driver evidence is four files, `guest/state-loop64-{left,right}-c3-{0,1}.gz`,
