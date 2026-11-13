@@ -3899,18 +3899,26 @@ re-confirms that adding a fourth component does not disturb them.
 | the network path runs in both scopes, witnessed | `agent-net7-20261113b`: the witness fired in **all 18 phases**, the 526-byte variant 3 of 3 on the left and the 522-byte image body 3 of 3 on the right | done |
 | deferred work carried across switches | job 714 on the **four-component** pair: `deferred_inconsistency` **16 of 16** and `deferred_crossed_switch` **16 of 16** — queued before the switch, completed after, in the probe's own clock. Job 695's 18 of 18 over three rounds remains the under-load statement on the three-component pair | **done** |
 | each scope's correctness (LTP, syscalls) | **on the four-component pair**: LTP (job 717, `linked 4` / `restored 4` per round) 2,996 rows with **0 outcome changes**, the 14 `failed` rows being one case (`fcntl18`) that fails on Native too. Selftests (job 728, same pair) 750 rows over three passes: **123 of 125 binaries hold the same outcome in every pass and both scopes**; the two that move (`ipc__msgque` skipped→failed in left, `pidfd__pidfd_autoreap_test` failed→passed in left and in right) move in both directions and not with the publication, and both were already unstable in the three-component run. Stated as stability for the remaining 123, **not** as zero selftest change. **Corpus scope**: the 214 LTP cases are file/descriptor families with no socket case, so `filemap_get_entry` is measured strongly, `alloc_pid` weakly, and `inet_hash_connect`/`loop_add` rest on the witness runs. Flat, uncomposed: 214 of 214, 0 differences (`ltp-20261113c`). **The two halves are on different images**: LTP 717 at 13:03 is the pre-15:13 build and selftests 728 at 15:59 the rebuilt one, so the row is not one boot's result for both corpora. | **done, two images** |
-| composed performance against Native, paired | **on the four-component pair, twice**: job 758 on the **current** artifact with `rodata=off` (12 ABBA pairs) gives **9 of 10** modes ratio 0.9941–1.0033, `ratio_cv` ≤ 0.069, `file-fault` the only one above the bar; job 716 on the pre-15:13 artifact (8 pairs, unparameterised boot) gives 8 of 10 at 0.9949–1.0019 with `ratio_cv` ≤ 0.069 — including the three paths the variants change (`getpid`, `file-stat`/`file-write`, `socket`); `kv` 1.0419, the same shape 682 measured at 1.0502 on three families. `file-fault` has **no defensible number at any host condition**: 682 10.2638, 692 a 0.9957 median with `ratio_max` 22.2756, 716 a 0.9854 median with `ratio_max` 7.5645 — the same pathology in all three, named as unresolved with no ratio quoted | **done** |
+| composed performance against Native, paired | **primary: job 716, a normal boot of the pre-15:13 artifact** (8 ABBA pairs): 8 of 10 modes ratio 0.9949–1.0019 with `ratio_cv` ≤ 0.069; **cross-check: job 758 on the current artifact with `rodata=off`** (12 pairs): 9 of 10 at 0.9941–1.0033, `ratio_cv` ≤ 0.069, `file-fault` the only one above the bar in either run. The cross-check is a composed-vs-control contrast **for that condition**; it does not extrapolate to a normal protected boot, because a common boot parameter subtracts an additive effect and not a publication × write-protection interaction — including the three paths the variants change (`getpid`, `file-stat`/`file-write`, `socket`); `kv` 1.0419, the same shape 682 measured at 1.0502 on three families. `file-fault` has **no defensible number at any host condition**: 682 10.2638, 692 a 0.9957 median with `ratio_max` 22.2756, 716 a 0.9854 median with `ratio_max` 7.5645 — the same pathology in all three, named as unresolved with no ratio quoted | **done** |
 
 Two open items, both named rather than approximated:
 
-1. **Three of the four components publish at the trusted tier** and one verified
-   one lowering gap with an exact line rather than two unexplained refusals:
-   `__SCT__*` names are rewritten to an undefined `__SCK__*` key
-   (`tools/aot/jit.py:132-134`) and nothing defines the trampoline, so the
-   loader fails with `failed to find BTF for extern '__SCT__WARN_trap.arity11':
-   -2` and the call reaches the verifier with `insn->imm == 0`
-   (`bpf_unspec#0`). Reported to VERIFIED with the line and both symptoms.
-   Until it lands, the paper states the tier column as measured.
+1. **Three of the four components publish at the trusted tier, and their cause
+   is now recorded per component** (see "The tier column" below): three are
+   `R6 invalid mem access 'scalar'` / `pointer_provenance` and one is
+   `invalid access to memory, mem_size=8 off=8 size=8` / `memory_bounds`, all
+   with `verified_error -EACCES` at log level 4. Those classes are the two
+   largest among the image's 26,157 trusted refusals, so the tier column
+   measures the verifier's reach over this image rather than these variants.
+   **Separately**, a distinct lowering gap with an exact line was reported to
+   VERIFIED: `__SCT__*` names are rewritten to an undefined `__SCK__*` key
+   (`tools/aot/jit.py:132-134`) and nothing defines the trampoline, so a load
+   that reaches such a call fails with `failed to find BTF for extern
+   '__SCT__WARN_trap.arity11': -2` and the call reaches the verifier with
+   `insn->imm == 0` (`bpf_unspec#0`). That gap is real and separately reported;
+   it is **not** the cause recorded for these four components, whose refusals
+   carry the two classes above. Until either changes, the paper states the tier
+   column as measured.
 2. **Both corpora run inside the scope, on the four-component pair.** The
    three-component measurements stand as recorded — 1,284 rows and 0 outcome
    changes for LTP (job 689), 245 identical and 5 differing for the selftests
@@ -5199,11 +5207,15 @@ it looks: this run booted with `rodata=off` (see above), because the 15:13
 artifact traps in `mark_rodata_ro`. Both arms boot the **same** parametrised
 kernel — the control arm is that image running with nothing published
 (`composed.py:6`), the published arm the same image with the four components
-published — so the parameter is common to the two arms and cancels in the ratio.
-What it does not give is an **absolute** baseline comparable to a
-shipped-configuration boot; what it does give is a valid composed-vs-uncomposed
-ratio on the artifact that exists. So the number may be used for the claim's
-comparison and not as a stand-in for 716's absolute timing. 716's numbers remain the ones from an unparameterised boot of the
+published. So the parameter is common to the two arms, which means an additive
+effect of the parameter alone is subtracted out. It does **not** mathematically
+cancel a possible **interaction** between publication and the changed
+write-protection/boot path: if publishing were cheaper or dearer *because*
+`.rodata` is writable, that difference would survive in the ratio and this run
+could not see it. So the number is valid as a composed-vs-control contrast
+**for this condition**, and it does not extrapolate to a normal protected boot
+without a run of that kind. What it also does not give is an absolute baseline
+comparable to a shipped-configuration boot. 716's numbers remain the ones from an unparameterised boot of the
 pre-15:13 image; this run is the same-image cross-check the row previously
 lacked.
 
@@ -5225,17 +5237,22 @@ alone.** 716 (pre-15:13 artifact, unparameterised boot, 8 pairs) against 758
 | kv | 1.0419 | 0.9941 | −0.0478 | **no** |
 
 **Eight of ten modes agree within 0.009** across two different images, two
-different boot configurations and 8 against 12 pairs — that is the composition
-cost being reproduced rather than a single run's luck. The two that disagree are
+different boot configurations and 8 against 12 pairs. That is an **observed
+cross-run agreement**, not an equivalence proof: the two runs differ in
+artifact, boot parameter and pair count simultaneously, so the agreement is
+consistent with a stable composition cost without showing that any one of those
+factors is irrelevant. The two that disagree are
 precisely the two with the widest spread, and each disagreement is inside the
 other run's own `[ratio_min, ratio_max]` for `file-fault` — 0.8810–7.5645 (716)
 and 0.7904–1.4356 (758), so each run's ratio sits inside the other's range. For
 `kv` that containment holds one way only: 758's 0.9941 is inside 716's
 0.9372–1.1193, while 716's 1.0419 is **just outside** 758's 0.9179–1.0139. What
 explains `kv` is visible in the table itself rather than in the ratio: its
-**absolute** control time moved 6.5 % between runs (9,414.5 → 8,801.5 ns), which
-is a host condition, not the composition, and a 12-pair run with cv 0.026 has a
-narrower band than an 8-pair run at cv 0.060.
+**absolute** control time moved 6.5 % between runs (9,414.5 → 8,801.5 ns).
+Host noise is **one** candidate for that and is not isolated here, because the
+artifact, the boot parameter and the pair count changed in the same step as the
+baseline did; a 12-pair run at cv 0.026 simply has a narrower band than an
+8-pair run at cv 0.060, which is a fact about the runs and not a diagnosis.
 
 **For comparison, the earlier attempt** — job 749, which hit the trap:
 `composed.py --pairs 12` on the four-component pair, 2026-11-13 18:38). Its
@@ -5512,11 +5529,15 @@ A second error in the same passage: I quoted `mb()` as
 `X86_FEATURE_XMM2`; on x86_64 the definition is plain
 `#define __mb() asm volatile("mfence":::"memory")` at `barrier.h:26`.
 
-So there is **no ordering defect** here and no code change to make: both
-barrier positions are present in the full lowering, and the shared
-implementation is `idioms/hardware_fences.cpp`. What remains true from that
-section is only the comparator's raw count — `missing mfence:2` for these
-entries — which measures mnemonic loss, not barrier loss.
+**So the claim to withdraw is "the barrier is missing", not merely the
+attribution of which `mb()` macro this build uses.** The compiled body carries
+two real barriers, at `…80422` and `…80551`, bracketing the cache walk, which is
+exactly where source puts its two `mb()` calls; a memory `XCHG` is a full
+barrier on x86; and the shared implementation is
+`idioms/hardware_fences.cpp`. There is no ordering defect and no code change to
+make. What remains true from that section is only the comparator's raw count —
+`missing mfence:2` for these entries — which measures mnemonic loss, not
+barrier loss.
 
 ### A compiled body that returns with interrupts still disabled
 
@@ -5565,14 +5586,34 @@ compared. The second copy's body is therefore read from the disassembly above,
 not from the comparator. And the finding is not a population statement: this is
 one function, named, with both its copies shown.
 
-This is a candidate for how a boot can arrive at `cpa_flush` with IF clear, and
-it is a different kind of statement from the `mfence` withdrawal above: that
-one compared mnemonics and found nothing missing, while this one compares the
-**whole body** and finds the restore absent. What it does not yet show is
-reachability — whether this function is called on the path from `start_kernel`
-to `mark_rodata_ro` in a boot that panics. It is called from
-`down_trylock_console_sem()`, i.e. wherever printk competes for the console
-lock, and the panic's own `kernel BUG at …` line proves printk ran.
+**Filed as a body difference, and explicitly not (yet) as this panic's cause,
+because the obvious path from it to the trap does not survive checking.**
+
+The tempting chain is: `mark_rodata_ro` prints first (`init_64.c:1418`) and only
+then calls `set_memory_ro` (`:1421`); the print goes through `vprintk_emit`,
+which calls `console_trylock` at `…81328820`, which calls the copy without the
+restore; so `set_memory_ro` should arrive with IF clear. Walking the bytes kills
+it: `vprintk_emit` (`0xffffffff81328690`–`…3289b0`) does `pushf`, `pop %rbx`,
+`cli` at `…8843`–`…8845` and then an **unconditional `sti` at `…88fb`** before
+returning. So whatever the bad copy leaves behind, `vprintk_emit` re-enables
+interrupts on its way out, and the `set_memory_ro` call after the print does not
+inherit a cleared flag from this path.
+
+**The other call site is also ruled out, on source grounds.** The bad copy is
+reached from `console_trylock` (`printk.c:2915`), and `console_trylock` has no
+`pushf`/`sti` of its own — it calls and returns — so from *that* entry the
+cleared flag does propagate. But the two callers of `console_trylock` are
+`vprintk_emit`, which repairs it (above), and `console_unblank`
+(`printk.c:3463`), and that one is guarded by `if (oops_in_progress)`
+(`printk.c:3452`) — a flag set **during** a panic. So on a boot that panics this
+path runs *after* the trap, not before it.
+
+What remains true and checkable: one named function,
+`__down_trylock_console_sem`, is compiled into two bodies that differ in exactly
+the `irqrestore` half (`…81ba1b20` against `…81c20450`), and its call sites
+reach the two different entries. What is *not* established is that this boot's
+trap comes from it: both of its reachable callers are ruled out for the
+pre-trap window, one because it restores and one because it runs after.
 
 ### The still-open question: what clears IF, and the candidates for it
 
