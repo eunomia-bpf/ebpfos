@@ -3703,6 +3703,19 @@ and `deferred_crossed_switch` is new: the earlier runs could only report that
 deferred work completed, while this one shows it was queued before the switch
 and completed after it, for every phase.
 
+The first row's own numbers show the window rather than only the flag:
+
+| field | value |
+|---|---|
+| `switch_before_ns` | 31,588,505,327 |
+| `deferred_queued_ns` | 31,588,292,166 (queued **213 µs before** the switch) |
+| `switch_after_ns` | 62,603,035,178 (the loader returned 31.0 s later) |
+| `deferred_crossed_switch` | True |
+
+So the work was submitted before the publication began and its completion was
+collected after the loader returned — a 31-second window with the switch
+inside it, which is what "carried across switches" has to mean.
+
 This is the run the paper's composition section should cite for the
 composition behaviour; the four-family run (`agent-four-20261113`) extends the
 family count, and the correctness results come from the dedicated runs above
