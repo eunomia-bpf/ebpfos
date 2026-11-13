@@ -314,6 +314,11 @@ if [ "$witness" = 1 ] && [ -s "/output/$phase.loader.log" ]; then
   read -r reply < /dev/ttyS0
   [ "$reply" = COMPOSE_WITNESS_GO ]
   $bb sleep 1
+  # The driver's component has no steady-state load of its own: nothing the
+  # application does calls it, so the probe's call must happen while the
+  # breakpoint is armed. Issuing it before DONE is what puts it inside the
+  # window; after DONE the observer has disarmed (2026-11-13).
+  /loop-ctl64 > /output/state-loop64-$phase 2>&1; echo "rc=$?" >> /output/state-loop64-$phase
   $bb printf 'COMPOSE_WITNESS_DONE\n' > /dev/ttyS0
   read -r reply < /dev/ttyS0
   [ "$reply" = COMPOSE_WITNESS_RELEASE ]
@@ -329,7 +334,6 @@ $bb sh -c '/compose-state block' > /output/state-block-$phase 2>&1 || :
 # loop_control_ioctl -> loop_control_get_free -> loop_add, all direct calls.
 # This replaces the 32-bit helper, which this kernel cannot exec at all
 # (CONFIG_IA32_EMULATION unset, measured in job 702).
-/loop-ctl64 > /output/state-loop64-$phase 2>&1; echo "rc=$?" >> /output/state-loop64-$phase
 $bb sh -c '/compose-state pass /shared.dat' > /output/state-pass-$phase 2>&1 || :
 $bb sh -c '/compose-state split /shared.dat /sys/fs/cgroup/right/cgroup.procs' \
  > /output/state-split-$phase 2>&1 || :
