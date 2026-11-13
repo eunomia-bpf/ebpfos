@@ -5832,32 +5832,31 @@ independently: the boot enters the check with the flag clear 28 times, and
 `do_one_initcall`'s repair is what turns it on for the other 287. And the trap
 itself is observed with IF clear, in the same boot that ran the initcalls.
 
-**Paired by callee, the trace shows the transition itself.** The two sites are
-hit once each per call, and pairing them by `RBX` (the callee the call site
-loaded) gives 315 pairs:
+**Paired by callee, the trace shows the transition itself.** The call site and
+the check are hit once each per call. Job 780 armed all four sites in **one
+boot** (946 stops, per-site counts identical to the separate runs) and gives
+**315 complete per-callee triples**:
 
-| IF at `call *%rbx` | IF at the check | intervals |
-|---|---|---|
-| on | **on** | 287 |
-| on | **off** | **26** |
-| off | off | 2 |
+| `before_call` | `after_call` | check | callees |
+|---|---|---|---|
+| clear | clear | clear | 2 |
+| **set** | **clear** | **clear** | **26** |
+| set | set | set | 287 |
 
-So **26 of 315 callback-and-bookkeeping intervals end with the flag off** —
-deliberately not "26 callbacks turned the flag off". The interval spans the
-callback **plus** `do_trace_initcall_finish` **plus** the preemption
-diagnostics (`init/main.c:1348-1360`), so `RBX` identifies *which* interval
-changed, not which instruction changed it. The interval wording is KOPS's
-correction and it is the accurate one. The two calls entered with IF already clear are a separate, smaller
-observation.
+So the change falls **between `before_call` and `after_call`** — inside the
+callback — and `after_call` → check never changes the flag. That is
+**26 of 315 callback-and-bookkeeping intervals ending with the flag off**,
+deliberately not "26 callbacks turned the flag off": the interval spans the
+callback **plus** `do_trace_initcall_finish` **plus** the preemption diagnostics
+(`init/main.c:1348-1360`), so the callee identifies *which* interval changed,
+not which instruction did it (KOPS's wording, and the accurate one). The two
+calls entered with IF already clear are a separate, smaller observation.
 
-**The join KOPS asked for, and what carries it.** Pairing each `call *%rbx` stop
-with a check stop on the same `(RSP, thread, RBX)` gives **315 pairs, zero
-unpaired, and the same 26 on→off transitions**. The caveat is in the
-discriminants: of the 315 call stops there are **2 distinct `RSP` values and one
-thread**, because every initcall runs on the same boot-time stack — so the join
-is carried almost entirely by `RBX`, which is unique per call (315 distinct).
-That makes the pairing correct here, but it means `RSP` and thread do not
-independently corroborate it.
+**What carries the join, and what does not.** Pairing on `(RSP, thread, RBX)`
+gives the same 315 pairs with zero unpaired, but of the 315 call stops there are
+only **2 distinct `RSP` values and one thread** — every initcall runs on the
+same boot-time stack — so the callee carries the join almost alone and `RSP`
+does not independently corroborate it.
 
 And, as KOPS notes, the interval between the call and the check was **not
 resolved in that boot**, because `after_call` was not observed there. It has since
