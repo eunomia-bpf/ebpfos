@@ -260,10 +260,20 @@ def adapter_probe(tree, raw):
     root = spec['root']
     work = tree/'inputs/usecases'/SCOPE/'adapter'
     work.mkdir(parents=True, exist_ok=True)
-    frontend = frontend_command(tree/'build', Path(spec['recipe']), work/'frontend.bc')
-    frontend = source_type_command(frontend, [root],
-                                   tree/'inputs/source-declarations.so', work)
-    command(raw, 'frontend', frontend, cwd=tree/'build')
+    recipes = [spec['recipe'], *spec.get('sources', [])]
+
+    def capture(item):
+        index, recipe = item
+        output = work/('frontend.bc' if index == 0 else 'input-'+str(index)+'.bc')
+        frontend = frontend_command(tree/'build', Path(recipe), output)
+        if index == 0:
+            frontend = source_type_command(frontend, [root],
+                                           tree/'inputs/source-declarations.so', work)
+        command(raw, 'frontend-'+str(index), frontend, cwd=tree/'build')
+        return output
+
+    with ThreadPoolExecutor(max_workers=len(recipes)) as pool:
+        captured = list(pool.map(capture, enumerate(recipes)))
     # LLVM extraction makes a selected static definition externally visible;
     # ordinary DCE can then retain this proposed operations-table entry.
     command(raw, 'extract', ['llvm-extract-18', '--func='+root, '--recursive',
@@ -271,7 +281,7 @@ def adapter_probe(tree, raw):
     providers = json.loads((tree/'inputs/prepared/source-providers.json').read_text())
     members = [tree/'units'/providers['units'][name][0]/'source.bc'
                for name in spec['members']]
-    command(raw, 'compose', ['llvm-link-18', work/'adapter.bc', *members,
+    command(raw, 'compose', ['llvm-link-18', work/'adapter.bc', *members, *captured[1:],
                             '-o', work/'composed.bc'])
     wanted = {}
     for structure, field in spec['field_path']:
@@ -306,7 +316,7 @@ def adapter_probe(tree, raw):
 
     with ThreadPoolExecutor(max_workers=len(ARMS)) as pool:
         results = list(pool.map(build_arm, ARMS))
-    record = dict(root=root, field_offsets=offsets, inputs=list(map(str, members)),
+    record = dict(root=root, field_offsets=offsets, inputs=list(map(str, [*members, *captured])),
                   results=results, limits='Compiler construction only; normal admission, per-file publication and paired speed are pending.')
     (raw/'results.json').write_text(json.dumps(record, indent=2)+'\n')
     print(json.dumps({**{key:value for key,value in record.items() if key != 'results'},
@@ -314,7 +324,8 @@ def adapter_probe(tree, raw):
                                  for result in results]}), flush=True)
     if any(result['status'] != 'compiled' for result in results):
         raise RuntimeError('adapter compilation failed; retained '+str(raw/'results.json'))
-    adapter_admission(tree, work, raw, results)
+    if spec.get('admission', True):
+        adapter_admission(tree, work, raw, results)
 
 
 def adapter_admission(tree, work, raw, results):
