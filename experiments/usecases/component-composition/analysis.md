@@ -5003,6 +5003,45 @@ sequences, and both labels of sequence `4`, start with code. So a sequence can
 carry a trap fragment *and* further code, which is what a `WARN` inside a
 function looks like; it is not 123 broken copies of anything.
 
+**What the `ud2` actually is, from the ELF and the register dump (KOPS's
+read-only check, re-derived here).** The label
+`.__bpf_native_change_page_attr_set_clr__batch_000_entry_1005_3_1` at
+`0xffffffff81b8039f` has `st_size = 0` and type `NOTYPE`, so the `+0x0/0x190`
+in the panic line is `objdump`'s **nearest-symbol distance**, not an extent —
+one more thing I had read as a function size. Resolving `__bug_table`
+(`0xffffffff82d1fdc0`, `0x23898` bytes): entries are **12** bytes here
+(`bug_addr_disp`, `format_disp`, `flags`, pad — `HAVE_ARCH_BUG_FORMAT` is set
+on x86 and `CONFIG_DEBUG_BUGVERBOSE` is not), and exactly one entry's
+`bug_addr_disp` resolves to the fault IP under `entry_base + disp`: **index 738,
+flags 0**. `BUGFLAG_WARNING` is `1` (`include/asm-generic/bug.h:12`), so
+`flags = 0` means this is a **`BUG`, not a `WARN`** — the fragment is a
+declared, faithfully lowered trap with its metadata present. (KOPS reported the
+same conclusion at a different index; with 12-byte stride and
+`entry_base + disp` the unique hit is 738.)
+
+The fragment's bytes say which `BUG` it is:
+
+```
+pushfq; pop rdi; and rdi,0x200; test; jne; mov rdi,<bug entry>;
+movzbl (rdi),%edi; test; jne; ud2
+```
+
+`0x200` is `X86_EFLAGS_IF`, so the condition is `irqs_disabled()`, and the
+global byte it then tests is `early_boot_irqs_disabled`
+(`0xffffffff82d1c7c0`, `nm`). That is `arch/x86/mm/pat/set_memory.c:397` /
+`:449`, verbatim: `BUG_ON(irqs_disabled() && !early_boot_irqs_disabled)` in
+`cpa_flush_all` / `cpa_flush`. The register dump settles both halves:
+`EFLAGS: 0x10046` has **IF clear** (interrupts disabled) and `RDI: 0` is the
+flag byte read as false.
+
+Why that is a real failure and not a bad image: `early_boot_irqs_disabled` is
+set only for `init/main.c:985`–`:1102`, and the panic is in `mark_rodata_ro`
+(`init/main.c:1522`), long after it is cleared — so the flag being false is
+correct, and the trap fires because **IRQs were disabled at that call** in this
+boot. Native reaches the same `cpa_flush` with IRQs enabled. The open question
+is therefore precise: what in the composed path leaves interrupts disabled going
+into `mark_rodata_ro`, or fails to run with the irq state the native path has.
+
 The native lowering shows what a `WARN` fragment looks like when it works: in
 `native.vmlinux`, `change_page_attr_set_clr` (`0xffffffff8124d970`, size
 `0x432`) contains exactly **two** `ud2`, at `…da01` and `…da26`, and each is
