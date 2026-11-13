@@ -4995,3 +4995,40 @@ placeholder for not-yet-compiled bodies, or is a packaging regression, is for
 the lane that built it; what is established here is the measurement: 10 of 20
 sampled bodies trap on entry, deterministically, and one of them panicked a
 boot.
+
+### Which image each measurement used, and what actually identifies it (KOPS, 2026-11-13)
+
+KOPS asked that the old measurements be retained **with their actual old-image
+identity**. Checking what is recorded, the answer is narrower than it should be:
+
+| recorded | value |
+|---|---|
+| `observations.json` → `image` | `inputs/aot.bzImage` — a **path** |
+| `guest-command.json.gz` → `-kernel` argument | the same path |
+| size, mtime, or any digest of the kernel | **nothing** |
+
+The path no longer identifies the image: the file was rebuilt in place at 15:13,
+as the one-image rule requires, and `inputs/` holds only the current one. So
+each run's kernel is identified in practice by **when it booted**, which the raw
+artefacts do carry:
+
+| run | booted | image it could have used |
+|---|---|---|
+| 713/714 (four-component boot) | 12:41 | the pre-15:13 build |
+| 716 (cost, four components) | 12:54 | the pre-15:13 build |
+| 717 (LTP, four components) | 13:03 | the pre-15:13 build |
+| 728 (selftests, four components) | 15:59 | the **post**-15:13 build, which completed a full corpus |
+| 740/741/744 (cost retries) | 16:29–16:49 | the post-15:13 build, all panic at boot |
+
+That table is the honest identity, and it shows two things the path alone
+hides: 728's corpus result is on the **new** image (and completed before the
+trap fired in some later boot), while 713/714, 716 and 717 are on the old one.
+
+**What this does not change.** Every number quoted in this document keeps the
+run name and the boot time beside it, so which build produced it is recoverable;
+no measurement is attributed to an image it did not boot.
+
+**What would fix it properly**, for whoever owns the build: record the kernel's
+size and mtime in `observations.json` beside the path. Both are free at boot
+time and neither is a digest of our own — they are the file's own timestamps,
+the same thing make uses.
