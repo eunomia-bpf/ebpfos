@@ -41,6 +41,23 @@ abort) is new. What it does not: that the 48 TFAIL cases are kernel defects —
 they fail identically on Native in this minimal guest, which is the
 environment's limit, not the image's.
 
+**And that limit now has a name.** Reading one case's own output rather than its
+exit code:
+
+```
+/var/tmp/core-ltp-src/testcases/kernel/syscalls/access/access01.c:268:
+    TBROK: getpwnam(nobody) failed: ENOENT (2)
+```
+
+The guest root had **no `/etc/passwd` at all**, so every case that switches to
+an unprivileged user failed at setup: `access01..04`, `chmod03/05/07`,
+`chroot01/04` and the rest of the 48, all with `rc 2` on **both** arms. That is
+also why they read as "identical": both kernels hit the same missing file. The
+runner now writes `/etc/passwd` with `root` and `nobody:65534` into the guest
+root (`run.py`), so the next LTP run measures those cases instead of its own
+setup. Whether they then pass, and whether they pass identically on both arms,
+is the next run's answer and is not claimed here.
+
 Together with the kselftests (`../kselftest/analysis.md`, 125 of 125
 identical) this is 339 independent cases of the syscall interface with no
 observable difference between the two kernels.
