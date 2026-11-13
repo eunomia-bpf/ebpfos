@@ -277,6 +277,21 @@ def main():
         record('witnessed_execution', 'record',
                '%d of %d phases ran a published body under their own composition'
                % (witnessed, len(run)))
+        # Per component, not only in total: with four families in one boot a
+        # single miss is otherwise invisible, and which family missed is the
+        # finding. The phase name is <side>-c<index>-<round>.
+        tally = {}
+        for row in run:
+            parts = (row.get('phase') or '').split('-')
+            if len(parts) < 3 or not parts[1].startswith('c'):
+                continue
+            key = (row.get('phase', '').split('-')[1], row.get('component') or '?')
+            hits, seen = tally.get(key, (0, 0))
+            tally[key] = (hits + (1 if row.get('execution_observed') == 'True' else 0), seen + 1)
+        for (index, component), (hits, seen) in sorted(tally.items()):
+            record('witnessed_' + index, 'record',
+                   '%s: %d of %d phases ran its published body (%s)'
+                   % (component or index, hits, seen, component or index))
         # The deferred probe's own answer: an AIO write and a POSIX timer are
         # both queued before the link and collected after it, and the probe
         # reports the kernel's completion, so this reads a fact rather than a
