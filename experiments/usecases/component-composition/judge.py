@@ -338,7 +338,11 @@ def main():
         # the probe's own output. An exit status is not enough: 708 returned
         # 0 from LOOP_CTL_GET_FREE while never entering loop_add at all, so the
         # driver's own success line is what counts (2026-11-13).
-        loop = [row for row in run if row.get('loop32_ran') in ('True', 'False')]
+        # Only the driver component's own phases carry the call: the probe
+        # runs for that row alone, since a second call in one phase is
+        # answered -EEXIST and would hide the allocating answer.
+        loop = [row for row in run if row.get('loop32_ran') in ('True', 'False')
+                and (row.get('loop32_result') or '').strip()]
         if loop:
             def served(row):
                 text = row.get('loop32_result') or ''
