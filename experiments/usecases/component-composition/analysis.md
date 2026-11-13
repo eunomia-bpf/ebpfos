@@ -5758,7 +5758,15 @@ own, nor do `check_hw_exists`, `intel_pmu_init` or `amd_pmu_init`. So the flag
 is cleared in some deeper callee; naming it needs a trace of that initcall, not
 another static read.
 
-**The ordering in that same boot runs right up to the trap.** All 28 warnings
+**And that one boot contains the whole sequence.** It is not two boots being
+compared: job 762's serial carries the 28 warnings, then `mark_rodata_ro`, then
+the same `RIP: 0010:…_3_1+0x0/0x190` panic as the export-set boots. So a single
+log shows the compiled initcalls losing and regaining the flag 28 times, the last
+of them immediately before `mark_rodata_ro`, and then the trap — which is the
+first time the pre-trap history of a panicking boot has been readable at all
+(every export-set log is `loglevel=3` and shows none of it).
+
+**The ordering runs right up to the trap.** All 28 warnings
 print **before** `mark_rodata_ro`, and the last of them is
 `__initstub__kmod_native_set__555_89_ebpfos_native_init7` — which logs
 `native kfunc set: count=129 registration=0 replacement=0` immediately before
