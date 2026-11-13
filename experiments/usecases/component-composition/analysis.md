@@ -3921,9 +3921,15 @@ Two open items, both named rather than approximated:
    changes for LTP (job 689), 245 identical and 5 differing for the selftests
    (job 683) — and job 717 re-measures LTP on the pair the claim uses, with
    `linked 4` per round and 2,996 rows of 0 outcome changes. The selftest
-   re-run on the same pair (`scoped-kst-four2-20261113`, job 728) follows.
-   Item closed for LTP; the selftest number quoted as the claim's is the
-   four-component one once 718 lands.
+   re-run on the same pair is `scoped-kst-four2-20261113` (job 728), which
+   **has landed**: `linked 4` / `restored 4` in its loader record and 750 rows
+   in `scope-correctness.csv` (125 binaries × 3 passes × 2 scopes), with 123 of
+   125 binaries holding the same outcome in every pass and both scopes. So
+   **the item is closed for both corpora**: LTP 2,996 rows of 0 outcome changes
+   (717) and the selftests 750 rows with the stability statement above (728),
+   each on the four-component pair. The one caveat is the image: 717 booted the
+   pre-15:13 build and 728 the rebuilt one, which is why the correctness row is
+   marked "done, two images" rather than plain done.
 
 ### The 32-bit route is closed by the kernel's own configuration
 
