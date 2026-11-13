@@ -5166,3 +5166,54 @@ because a wrong one would have been citable:
 Three of these checks changed a statement (`682`'s range, the selftest
 *movements* versus zero changes, and the `ud2`-per-suffix reading), which is
 the reason for doing them.
+
+## How to re-run each measurement
+
+Every number above comes from one of these four invocations, run as a queued
+job (`python3 -m tools.jobs submit --kvm --lane CORE --memory-gib 16 -- …`),
+with `T=/workspaces/store/trees/edit-loop-native` and
+`P=$T/raw/components/pair-four-loopadd-20261113/pair.json`:
+
+**The composition boot** (jobs 713/714): two applications, one publication
+per component per side, witnesses armed at each published body.
+
+```
+python3 experiments/usecases/component-composition/scoped.py \
+  --tree $T --pair $P --run agent-loopadd5-boot-20261113 --rounds 2 --witness
+```
+
+Then `judge.py --run <dir> --out <csv>` gives the twelve criteria; the only
+one it cannot evaluate is `cells_read_full_file`, which needs a per-file arm
+this experiment does not compose.
+
+**The corpora in scope** (jobs 717/728), against each case's own baseline:
+
+```
+python3 experiments/usecases/component-composition/scoped_cases.py \
+  --tree $T --pair $P --run scoped-cases-four-20261113 \
+  --cases $T/raw/components/scoped-cases-20261113b/staging/guest-guest/fs \
+  --corpus ltp --rounds 3                 # --corpus kst --rounds 1 for selftests
+```
+
+and `--rederive` on the same arguments recomputes the comparison from that
+run's retained `guest/` output without a boot, which is how the corrected
+`scope-correctness.csv` was produced for all three runs.
+
+**The composition cost** (job 716), balanced ABBA over pairs:
+
+```
+python3 experiments/perf/attribution/composed.py \
+  --tree $T --pair $P --run composed-perf-20261113c --pairs 8
+```
+
+It prints each mode's `ratio_cv`, so a run states whether its own window was
+quiet enough to quote.
+
+**The pair itself**, if it ever needs rebuilding, comes from
+`four_family.py` over four per-family pairs, or from
+`versions.py --agent-source` for a component the producer cannot derive from a
+release relative (`loop_add`).
+
+The inputs these need are all retained: the 214 LTP binaries and 125 selftests
+in the earlier runs' `staging/`, and the four components' packages under
+`raw/components/`. Nothing here has to be rebuilt to check a number.
