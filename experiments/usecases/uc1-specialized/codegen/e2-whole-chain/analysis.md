@@ -200,3 +200,58 @@ paired performance gain. Final use case 1 remains on the file systems
 configuration against that configuration's own Native. The later mainline
 pin bf15e597d was integrated during publication; these KVM controls used the
 earlier kernel explicitly recorded above.
+
+## Read-method construction and normal admission, 2026-11-13
+
+The question is whether read-method body growth can be reduced before the
+file systems configuration's final paired comparison. These focused runs use
+the network configuration's sole Native kernel ea190d02c. They reuse its
+prepared IR, shared compiler and existing unit pipeline, without rebuilding
+Source for the allocator comparison. Both upstream allocators run in parallel.
+
+| Original read method allocator | BPF instruction slots | Frame loads / stores | Frame bytes |
+| --- | ---: | ---: | ---: |
+| greedy | 150 | 14 / 9 | 64 |
+| PBQP | 166 | 33 / 14 | 72 |
+
+Job 579 establishes that PBQP worsens this method's static code metrics. The
+production allocator stays unchanged. Frame accesses include locals as well
+as spills, and BPF slots are neither Native x86 instructions nor measured JIT
+latency.
+
+The next construction captures Linux's existing new_sync_read through the
+current fs/read_write.c Kbuild recipe, retains that static definition with the
+existing source-declaration frontend, and composes it with the shared shmem
+Source unit. The constructor substitutes only the final read_iter callback in
+the specialized arm. Current BTF gives file.f_op offset 8 and
+file_operations.read_iter offset 40. LLVM removes the temporary kiocb from
+the specialized source; the iov_iter still survives calls to external copy
+and zero helpers. The generic adapter has 87 BPF slots and an 88-byte frame;
+the specialized root has 179 slots and a 104-byte frame, plus three private
+subfunctions recorded in read-method-results.csv. The two arms have different
+actual method bodies; this is a compilation result, not a speedup.
+
+The existing component packager creates the operations marker; the existing
+rt_component_version API resolves shmem_file_operations.read from the Native
+BTF as a table-only callable, including its originally NULL slot. Jobs 583–585
+run the two ordinary load attempts in parallel guests, with no trusted retry.
+In the final old-kernel sample, both prepare the table binding successfully
+and both normal loads return -13. The unmodified adapter uses its original
+source conditions; the specialized arm inherits only facts extracted from
+the unchanged adapter and shared original method. Generic reaches 49 verifier
+instructions before a scalar pointer-read refusal; specialized reaches 13.
+The emitted read-method source assumptions describe field paths under the
+original iocb argument; inlining changes the adapter's argument paths. The
+current fact mechanism retains only matches, so it does not establish the
+missing transformed read permissions. Further diagnostics must distinguish
+this boundary from the kernel-address-word relaxation already committed by
+VERIFIED but absent from these guests.
+
+These candidates have not executed their new method bodies in Linux, been
+published live, or produced a paired timing. A new-kernel fixed sample belongs
+to CONFIGS. The next body-growth subset exposes the whole configured iterator
+implementation translation unit to the same LLVM composition, to test whether
+the remaining iterator state and dispatch disappear. Final ordinary admission,
+every-file correctness and paired measurements remain on the file systems
+configuration against its own Native; the whole-image headroom threshold
+does not substitute for the sparse method's measured generic cost.

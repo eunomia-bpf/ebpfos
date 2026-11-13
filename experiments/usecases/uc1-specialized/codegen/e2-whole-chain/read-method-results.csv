@@ -1,0 +1,8 @@
+configuration,job,arm,function,bpf_instruction_slots,frame_loads,frame_stores,stack_bytes,normal_load_error,first_diagnostic,raw
+02-network,579,greedy,shmem_file_read_iter,150,14,9,64,,,/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261113T142924Z
+02-network,579,pbqp,shmem_file_read_iter,166,33,14,72,,,/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261113T142924Z
+02-network,585,generic,new_sync_read,87,,,88,-13,R1 invalid mem access 'scalar',/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261113T145151Z/adapter/generic
+02-network,585,specialized,new_sync_read,179,,,104,-13,R1 invalid mem access 'scalar',/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261113T145151Z/adapter/specialized
+02-network,585,specialized,shmem_get_folio_gfp,345,,,56,,,/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261113T145151Z/adapter/specialized
+02-network,585,specialized,shmem_confirm_swap,37,,,56,,,/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261113T145151Z/adapter/specialized
+02-network,585,specialized,__folio_batch_add_and_move,65,,,0,,,/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261113T145151Z/adapter/specialized
