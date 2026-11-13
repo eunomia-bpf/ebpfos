@@ -4994,6 +4994,16 @@ which cannot distinguish anything.
 So the population figure of 51 % says something about how many functions embed
 a `WARN`/`BUG` fragment, not how many are defective.
 
+The native lowering shows what a `WARN` fragment looks like when it works: in
+`native.vmlinux`, `change_page_attr_set_clr` (`0xffffffff8124d970`, size
+`0x432`) contains exactly **two** `ud2`, at `…da01` and `…da26`, and each is
+followed by a `jmp` or `inc` — the code continues after the trap, which is what
+`WARN_ON_ONCE` compiles to. In the aot sequences, by contrast, the `ud2` is the
+*first* instruction of the fragment and there is no preceding `mov`/`test`
+sequence in front of it: which is exactly what a fragment laid out on its own
+looks like, and exactly why comparing its first byte with the parent function's
+first byte proved nothing.
+
 **What is established, and what is not.** Established: the boot panic is
 real and reproduced (jobs 740, 741, 744, and the shared export results from
 15:13 on); it happens in `mark_rodata_ro` → `kernel_init`; the RIP is on a
