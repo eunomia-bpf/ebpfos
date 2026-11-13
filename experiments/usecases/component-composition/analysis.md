@@ -4882,6 +4882,21 @@ whether a boot hits the trap is not: on the same unchanged binary
 and three `composed.py` boots at **16:29, 16:34 and 16:49** all panicked with
 zero windows run. So the trap fires on some boots of this image and not others.
 
+**Boot survival, measured across every run this experiment has.** Reading the
+serial log of each run directory and classifying by whether it contains
+`Kernel panic`:
+
+| booted | boots | panicked |
+|---|---|---|
+| 02:09 – 13:17 | **30** | **0** |
+| 14:10 | 1 | 1 (a 470-byte log, dead mid-boot) |
+| 16:17 – 16:49 | 5 | **4** (the fifth is 728's own export at 15:59) |
+
+So every boot up to 13:17 was clean, and from 16:17 on four of five panic.
+`aot.bzImage` was last written at 15:13 (its btime is 11-08, so it was
+modified in place), which is where the change lands; the 14:10 failure is one
+boot with a truncated log and may be the same cause or another.
+
 **It is not every boot, though.** `scoped-kst-four2-20261113` (job 728) booted
 the same post-15:13 image, exported its whole corpus at 15:59 and wrote no
 panic into that export; a later attempt in the same run directory did panic
