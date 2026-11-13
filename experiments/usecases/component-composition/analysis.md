@@ -2865,3 +2865,34 @@ pairs. So every condition the claim names holds, per phase, on one boot of
 three agent-written bodies — with the single qualification recorded above:
 the network body is published and registered but its entry is not entered, so
 "executed" is witnessed for two of the three families.
+
+### Why the network body never executes: its JIT image is 433 bytes and not page-aligned
+
+The loader reports two lines per published program, and comparing them across
+the three holders isolates the difference:
+
+```
+loaded  alloc_pid          trusted   6   4096
+jit     alloc_pid          6   ffffffffa0000000  4096  btf_function
+loaded  filemap_get_entry  verified  20  ffffffffa0000000  4096  btf_function
+loaded  tcp_ioctl          verified  33  ffffffffa020117c   433  btf_function
+```
+
+`alloc_pid` and `filemap_get_entry` publish a **4096-byte** image at an
+address **on a page boundary**, and their hardware breakpoints fire. The agent's
+`tcp_ioctl` publishes a **433-byte** image at `0xa020117c`, which is **4,476
+bytes into a page**, and its breakpoint never fires.
+
+`rt_bpf_jit_metadata` (`runtime/link/btf_slots.h`) reports
+`addresses[index]`/`lengths[index]` for the subprogram whose BTF name matches
+the source. For the two working holders the match is the program's own start;
+for `tcp_ioctl` it is an address inside a page, and the `loaded` line's own
+`433` confirms the program is that small, so the metadata is not lying about
+the size — the substitution is patching a stable native entry that is *not* the
+address the metadata names for this program.
+
+So "the network body never executes" is one concrete mismatch between the
+address the metadata reports and the address the substitution patches, which
+appears when a program's JIT image is small and not page-aligned. That is the
+statement to fix for the third family, and it explains why `alloc_pid` and
+`filemap_get_entry` were unaffected.
