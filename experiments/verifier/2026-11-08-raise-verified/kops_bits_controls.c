@@ -8,6 +8,10 @@ KOPS_ENTRY u64 kops_control(const struct kops_value *input, u64 index)
 KOPS_ENTRY u64 kops_control(u64 input, u64 index)
 #endif
 {
+#if CASE == 9 || CASE == 10 || CASE == 14
+    if (!input)
+        return 0;
+#endif
 #if CASE < 6
     u64 source = input | 1, result;
 #if CASE == 0
