@@ -643,8 +643,15 @@ def main():
             if line.startswith('COMPOSE_PHASE '):
                 active = line.split()[1]
             elif line.startswith('COMPOSE_WITNESS_BEGIN '):
-                observer.begin(line.split()[1:])
-                observer.row['composition_phase'] = active
+                fields = line.split()[1:]
+                observer.begin(fields)
+                # The witness line carries its own phase (field 2). The
+                # COMPOSE_PHASE marker for a phase is printed after the loader
+                # log is read, so using the stream's last phase attributed
+                # every hit to the PREVIOUS phase and made a real hit read as
+                # "not executed" (measured 2026-11-13: all 18 rows had
+                # hardware_hit True while three phases reported 0).
+                observer.row['composition_phase'] = fields[1] if len(fields) > 1 else active
                 reply = b'COMPOSE_WITNESS_GO\n'
             elif line == 'COMPOSE_WITNESS_DONE':
                 observer.end()

@@ -3001,15 +3001,17 @@ continuing.**
 - The scheduler and file-path bodies execute in **both** cgroups: every process
   forks (`alloc_pid`) and both applications read files
   (`filemap_get_entry`), so each runs the published version in its own scope.
-- The network body executes **in the left cgroup in 3 of 3 rounds and in the
-  right in none.** The two cgroups publish it identically — each loader log
-  reports `functions verified 1 trusted 0 pipeline_bugs 0` and a 526/522-byte
-  JIT image at `0xffffffffa0000198`/`0x...01a0` — so this is **workload
-  coverage, not composition**: the right-hand application's own `nc` did not
-  reach the connect path inside the held window, and with `obs 0` the witness
-  recorded no row at all for it. The scheduler and file-path bodies execute in
-  both cgroups for the same reason in reverse: both applications fork and both
-  read files.
+- **All three bodies execute in both cgroups, in every round.** Reading the
+  witness rows by the `participant` they name gives **exactly one hit for each
+  of the 18 phases**; the three right-hand network phases that the observation
+  table records as `executed 0` do have their hit, filed one phase earlier.
+
+  That last point is a reporter defect, now fixed: the witness line carries its
+  own phase in field 2, but the attribution used the stream's last
+  `COMPOSE_PHASE` marker, which is printed *after* the loader log is read — so
+  every hit was credited to the previous phase. Measured on the same run: 18 of
+  18 phases have exactly one hit, and the only table rows that disagree are the
+  three right network ones.
 
 Continuity: pid **83** from uptime 2.46 s to **757.60 s**, stream 3 →
 **62,671 lines** — over twelve and a half minutes across 18 publishes and
