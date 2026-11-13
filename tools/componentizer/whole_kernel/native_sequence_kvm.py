@@ -27,7 +27,7 @@ def retarget(source, lowered, work):
     subprocess.run([adapter, source, lowered], check=True)
 
 
-def build(compiler, kernel_build, output, work):
+def build(compiler, kernel_build, output, work, libbpf=None):
     output.mkdir(parents=True, exist_ok=True)
     work.mkdir(parents=True, exist_ok=True)
     shutil.copy2(kernel_build / '.config', output / 'kernel.config')
@@ -72,7 +72,7 @@ def build(compiler, kernel_build, output, work):
                         '-I' + str(ROOT / 'kernel/tools/lib'),
                         '-I' + str(ROOT / 'kernel/tools/include/uapi'),
                         ROOT / 'runtime/tests' / source,
-                        kernel_build / 'asmjit-libbpf/libbpf.a', '-lelf', '-lz', '-lzstd',
+                        libbpf or kernel_build / 'asmjit-libbpf/libbpf.a', '-lelf', '-lz', '-lzstd',
                         '-o', output / name], check=True)
 
 
@@ -194,10 +194,11 @@ if __name__ == '__main__':
     parser.add_argument('--csv', type=Path, required=True)
     parser.add_argument('--exported', type=Path, help='run AOT bodies from this prior JIT export')
     parser.add_argument('--fidelity', action='store_true', help='128 boundary and 896 random states per source form')
+    parser.add_argument('--libbpf', type=Path, help='reuse the shared kernel build library')
     args = parser.parse_args()
     if args.exported:
         aot = build_aot(args.inputs, args.kernel_build, args.exported, args.work)
         run(args.inputs, args.image, args.output, args.csv, aot=aot, fidelity=args.fidelity)
     else:
-        build(args.compiler, args.kernel_build, args.inputs, args.work)
+        build(args.compiler, args.kernel_build, args.inputs, args.work, args.libbpf)
         run(args.inputs, args.image, args.output, args.csv, fidelity=args.fidelity)

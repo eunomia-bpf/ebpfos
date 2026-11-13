@@ -131,4 +131,5 @@ kops-fidelity:
 	PYTHONPATH=$(CURDIR) $(PYTHON) tools/componentizer/whole_kernel/native_sequence_kvm.py \
 	  --compiler $(C)/bpf-codegen --kernel-build $(T)/build --image $(IN)/native.bzImage \
 	  --inputs $(IN)/native-sequence-control --work $(T)/build/native-sequence-control \
+	  --libbpf $(T)/build/tools/bpf/bpftool/libbpf/libbpf.a \
 	  --output $(RAW)/kops-fidelity-$(KOPS_RUN) --csv experiments/verifier/2026-11-08-raise-verified/kops/fidelity.csv --fidelity
