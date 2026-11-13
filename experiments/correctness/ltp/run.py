@@ -30,7 +30,11 @@ CASES = ('access chdir chmod chown chroot close creat dup dup3 fcntl fstat fstat
          'read readlink readv rename rmdir sendfile setgid setuid sigaction stat statfs '
          'symlink truncate umask uname unlink utime utimes write writev').split()
 
-VERDICT = re.compile(r'^\s*(PASS|FAIL|CONF|TBROK|TFAIL|TWARN|TPASS)\b\s*:?\s*(.*)$')
+# LTP prints "<file>.c:<line>: TBROK: ..." — the verdict follows a source
+# location, so anchoring at the start of the line matches nothing and every
+# case compared as an empty verdict list (measured 2026-11-13: all 214 rows
+# of raw/ltp-20261112 had 0 lines on both arms).
+VERDICT = re.compile(r'(?:^|\s)(PASS|FAIL|CONF|TBROK|TFAIL|TWARN|TPASS)\b\s*:?\s*(.*)$')
 
 
 def libltp(ltp):
@@ -93,7 +97,7 @@ def verdicts(text):
     """The case's own verdict lines, with counters and ids removed."""
     result = []
     for line in text.splitlines():
-        match = VERDICT.match(line)
+        match = VERDICT.search(line)
         if match:
             tail = re.sub(r'\b\d+\b', 'N', match[2]).strip()
             result.append(match[1] + ' ' + tail[:200])

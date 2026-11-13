@@ -1,0 +1,193 @@
+"""Case correctness inside the composed scope: the same binary, two scopes.
+
+The composition run (scoped.py) shows that a published variant serves its own
+cgroup and that the rest of the kernel stays shared. This asks the next
+question the claim needs: is the composed scope *correct*? Every case runs
+twice in one boot, each time in one of the two cgroups, while the variant is
+live in one of them:
+
+- in `left`, which holds the agent-written variant of the shared component, so
+  the case's syscalls run through the changed bodies;
+- in `right`, which keeps the image's own bodies, so the case's syscalls run
+  through the shared kernel unchanged.
+
+A case passes in scope when its own verdict lines and exit code are identical
+in the two cgroups. A case whose *observed* result differs between scopes is a
+composition defect even though both scopes may be individually plausible: the
+same interface answered differently depending on who calls it.
+
+The no-publication pass runs the same pairs before any variant is published,
+so a difference the boot would show anyway is not attributed to a variant.
+
+The case binaries are the ones experiments/correctness/ltp/run.py built
+(`--cases DIR` holding `ltp/<name>`), so nothing is rebuilt here.
+
+usage: scoped_cases.py --tree T --pair DIR/pair.json --run NAME --cases DIR
+"""
+import argparse
+import json
+import re
+import subprocess
+import sys
+import tarfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
+from tools.kvm_guest import guest  # noqa: E402
+
+VERDICT = re.compile(r'^\s*(PASS|FAIL|CONF|TBROK|TFAIL|TWARN|TPASS)\b\s*:?\s*(.*)$')
+
+
+def verdicts(text):
+    """A case's own verdict lines, counters and ids removed."""
+    result = []
+    for line in text.splitlines():
+        match = VERDICT.match(line)
+        if match:
+            result.append(match[1] + ' ' + re.sub(r'\b\d+\b', 'N', match[2]).strip()[:200])
+    return result
+
+
+def script(names, timeout, rounds):
+    """One boot: publish a variant into `left`, then run every case twice."""
+    lines = [r'''exec 2>/output/controller.stderr
+set -eu
+bb=/bin/busybox
+say() { $bb printf 'SCOPED_CASES %s\n' "$1" > /dev/ttyS0 2>/dev/null || :; }
+$bb ln -s busybox /bin/sh
+$bb stty -F /dev/ttyS0 raw -echo || :
+$bb mkdir -p /data /sys/fs/cgroup /output /tmp /dev/shm
+$bb mount -t tmpfs none /tmp
+$bb mount -t tmpfs none /dev/shm
+$bb losetup /dev/loop0 /disk.img
+$bb mount -t ext4 /dev/loop0 /data
+$bb ifconfig lo 127.0.0.1 up
+$bb mount -t cgroup2 none /sys/fs/cgroup 2> /output/cgroup.stderr || echo 1 > /output/cgroup.rc
+$bb mkdir -p /sys/fs/cgroup/left /sys/fs/cgroup/right
+say cgroup-mounted
+for side in changed image; do
+ : > "/$side/image.tsv"
+ for index in 0 1 2 3; do
+  [ -f "/$side/$index/image.tsv" ] || continue
+  $bb sed "s|^|$index/|" "/$side/$index/image.tsv" >> "/$side/image.tsv"
+ done
+done
+say packages-merged
+''']
+    # The uncomposed control first: the same case pairs with no publication
+    # in the boot, so a difference that every boot shows is not attributed to
+    # a variant. Then the published pass.
+    for phase in ['plain'] + ['published-%d' % index for index in range(rounds)]:
+        if phase != 'plain':
+            lines.append('/image-link --result /output/%s.transaction.json '
+                         '--jit-metadata --cgroup /sys/fs/cgroup/left '
+                         '/changed/image.tsv -- $bb sleep 1 > /output/%s.loader.log 2>&1 || :'
+                         % (phase, phase))
+            lines.append('echo $? > /output/%s.rc' % phase)
+            lines.append('$bb printf "SCOPED_PHASE %s\\n" %s > /dev/ttyS0' % (phase, phase))
+        for name in names:
+            for side in ('left', 'right'):
+                # The case runs as a member of its own cgroup, so its syscalls
+                # go through that cgroup's composition.
+                lines.append(
+                    '$bb sh -c "echo \\$\\$ > /sys/fs/cgroup/%s/cgroup.procs; exec '
+                    '/bin/busybox timeout %d /ltp/%s" > /output/%s.%s.%s.out 2>&1 '
+                    '|| true; echo $? > /output/%s.%s.%s.rc'
+                    % (side, timeout, name, phase, name, side, phase, name, side))
+        lines.append("say 'cases-%s' % phase")
+        if phase != 'plain':
+            lines.append('/image-link --result /output/%s.rollback.json '
+                         '--jit-metadata --cgroup /sys/fs/cgroup/left /dev/null '
+                         '> /output/%s.rollback.log 2>&1 || :' % (phase, phase))
+    lines.append('$bb umount /data; $bb losetup -d /dev/loop0; say done\n')
+    return '\n'.join(lines) + '\n'
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument('--tree', type=Path, required=True)
+    parser.add_argument('--pair', type=Path, required=True)
+    parser.add_argument('--run', required=True)
+    parser.add_argument('--cases', type=Path, required=True,
+                        help='a directory holding ltp/<case> binaries as staged before')
+    parser.add_argument('--timeout', type=int, default=60)
+    parser.add_argument('--rounds', type=int, default=1)
+    parser.add_argument('--cases-subset', type=int, default=0,
+                        help='run only the first N cases (0 = all), for a smoke boot')
+    args = parser.parse_args()
+    tree, pair = args.tree.resolve(), json.loads(args.pair.read_text())
+    out = tree/'raw/components'/args.run
+    out.mkdir(parents=True, exist_ok=True)
+    names = sorted(path.name for path in (args.cases/'ltp').iterdir() if path.is_file())
+    if args.cases_subset:
+        names = names[:args.cases_subset]
+    files = {'image-link': tree/'toolchain/llvm-bpf/bin/image-link',
+             'disk.img': tree/'inputs/workloads/e7/lower.img'}
+    for name in names:
+        files['ltp/' + name] = args.cases/'ltp'/name
+    # A pair.json holds one class or several; each side publishes the union
+    # of its components' packages, exactly as scoped.py stages them.
+    components = pair.get('components') or [pair]
+    changed = {component['holder']: next(
+        version for version in component['versions']
+        if version['release'] != component['versions'][0]['release']) for component in components}
+    for index, component in enumerate(components):
+        image = next(version for version in component['versions']
+                     if version['release'] == component['versions'][0]['release'])
+        for folder, version in (('changed', changed[component['holder']]), ('image', image)):
+            package = json.loads((Path(version['candidate'])/'files.json').read_text())
+            for name, path in package.items():
+                source = Path(path)
+                # The plan names its own object; keep that name exactly and
+                # let the component's directory keep the names apart, the same
+                # staging scoped.py uses.
+                target = 'image.tsv' if name.startswith('image.tsv') else source.name
+                files['%s/%d/%s' % (folder, index, target)] = source
+    subprocess.run(['bash', '-n'], input=script(names, args.timeout, args.rounds), text=True,
+                   check=True)
+    guest(out/'staging', out, tree/'inputs/aot.bzImage', files,
+          script(names, args.timeout, args.rounds), 'guest',
+          memory_mib=8192, retire_staging=True, timeout_seconds=max(3600, len(names)*args.timeout*4))
+    collected = {}
+    archive = tarfile.open(out/'guest-output.tar.gz')
+    for phase in ['plain'] + ['published-%d' % index for index in range(args.rounds)]:
+        for name in names:
+            for side in ('left', 'right'):
+                def member(suffix):
+                    try:
+                        return archive.extractfile('./%s.%s.%s.%s' % (phase, name, side, suffix)) \
+                            .read().decode(errors='replace')
+                    except KeyError:
+                        return ''
+                collected[(phase, name, side)] = (member('rc').strip(), verdicts(member('out')))
+    rows, differences = [], []
+    for phase in ['plain'] + ['published-%d' % index for index in range(args.rounds)]:
+        for name in names:
+            left, right = collected[(phase, name, 'left')], collected[(phase, name, 'right')]
+            rows.append(dict(phase=phase, case=name, left_rc=left[0], right_rc=right[0],
+                             left_lines=len(left[1]), right_lines=len(right[1]),
+                             same=left == right))
+            if left != right:
+                differences.append(dict(
+                    phase=phase, case=name, left_rc=left[0], right_rc=right[0],
+                    only_left=' | '.join(sorted(set(left[1]) - set(right[1])))[:300],
+                    only_right=' | '.join(sorted(set(right[1]) - set(left[1])))[:300]))
+    import csv
+    with (out/'cases.csv').open('w', newline='') as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+    with (out/'cases-differences.csv').open('w', newline='') as stream:
+        writer = csv.DictWriter(stream, fieldnames=['phase', 'case', 'left_rc', 'right_rc',
+                                                    'only_left', 'only_right'])
+        writer.writeheader()
+        writer.writerows(differences)
+    cases = len(names) * (1 + args.rounds)
+    print('case runs %d identical %d differing %d' %
+          (cases, sum(row['same'] for row in rows), len(differences)))
+    return 0 if not differences else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())
