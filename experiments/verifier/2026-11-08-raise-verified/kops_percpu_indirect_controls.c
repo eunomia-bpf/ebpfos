@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "kops_fixture.h"
 typedef unsigned long long u64;
-struct __percpu_layout;
+/* An external template handle, matching the compiler's existing empty record
+ * shell. Field offsets and capabilities come from resident BTF, not this C type. */
+struct __percpu_layout {};
 extern struct __percpu_layout __percpu_area __attribute__((section(".ksyms")));
 struct kops_value { u64 value; };
 #if CASE == 7
