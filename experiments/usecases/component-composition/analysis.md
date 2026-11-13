@@ -4366,3 +4366,23 @@ single differing line begins with a `TINFO` prefix that both sides share —
 so the truncation cuts before the part that differs. The authoritative
 comparison is `scope-correctness.csv`, which classifies each case's own
 outcome and reads 2,996 of 2,996 unchanged.
+
+### Adding the fourth component changed no LTP outcome
+
+The two runs differ in pass count (three against seven), so their totals are
+not comparable as written — but per pass they are identical:
+
+| | three components (job 689) | four components (job 717) |
+|---|---|---|
+| passes | 3 | 7 |
+| rows | 1,284 | 2,996 |
+| outcome changed | 0 | 0 |
+| passed per pass | 396.0 | 396.0 |
+| silent per pass | 30.0 | 30.0 |
+| failed per pass | 2.0 | 2.0 |
+
+396 passed, 30 silent and 2 failed — the two `fcntl18` rows — in every pass of
+both runs. Adding `loop_add` to the published set moved no case's outcome, in
+either scope, before a publication, during any of them, or after a rollback.
+That is the composition claim's strongest available statement in this corpus:
+the fourth component is not merely tolerated, it is invisible to the 214 cases.
