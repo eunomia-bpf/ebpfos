@@ -45,10 +45,18 @@ echo RT_COMPONENT_COMPLETE
     # with shutil.copyfile(source, target), so bytes raise FileNotFoundError.
     (out/'probe.sh').write_text(script)
     files = {'probe.sh': out/'probe.sh'}
-    body = guest(out/'staging', out, tree/'inputs/aot.bzImage', files,
-                 'sh /probe.sh', 'probe',
-                 memory_mib=args.memory, kernel_args=args.kernel_args,
-                 timeout_seconds=600)
+    # A boot of the broken artifact panics, so guest() raises 'guest
+    # incomplete' before returning. That IS the result the caller wants
+    # (panic, RIP, no completion marker), so record it rather than propagate.
+    try:
+        guest(out/'staging', out, tree/'inputs/aot.bzImage', files,
+              'sh /probe.sh', 'probe',
+              memory_mib=args.memory, kernel_args=args.kernel_args,
+              timeout_seconds=600)
+    except RuntimeError as error:
+        if 'guest incomplete' not in str(error):
+            raise
+        (out/'incomplete.json').write_text(json.dumps(dict(reason=str(error))) + '\n')
     # guest() writes the transcript as <label>-serial.log.gz; the returned body
     # is the archive, not the console text, so read the file it records.
     recorded = out/'probe-serial.log.gz'
