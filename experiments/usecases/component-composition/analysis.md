@@ -5073,6 +5073,22 @@ is ordinary source reached with IF set in native. `CONFIG_DEBUG_PAGEALLOC` is
 not set, so `free_init_pages` takes the `set_memory_nx`/`set_memory_rw` branch
 that the trace shows, in both images.
 
+**The kernel states the condition in words, so IF does not have to be inferred
+from the flags.** Every panicking log ends, before `Kernel panic - not syncing`,
+with the line
+
+```
+note: swapper/0[1] exited with irqs disabled
+```
+
+That is `do_exit`'s own report, printed when a task dies with interrupts off, and
+it says independently of my reading of `EFLAGS 0x10046` that interrupts were
+disabled at the point init died. Combined with the register `RDI: 0` (the
+`early_boot_irqs_disabled` byte false) and the resolved `BUG` entry, the whole
+statement of the failure comes from the machine: init reached
+`BUG_ON(irqs_disabled() && !early_boot_irqs_disabled)` with both operands as the
+macro reads them.
+
 **What the panicking fragment contains, and what it does not.** The fragment
 reached (`0xffffffff81b80250`–`0xffffffff81b8039f`) makes three calls before the
 `ud2`, and they are the whole `change_page_attr_set_clr` flow inlined:
