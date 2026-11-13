@@ -4274,3 +4274,20 @@ recorded condition (below ~2, zero). The `ratio_cv` column is what makes the
 numbers usable anyway: a mode whose spread exceeds 0.10 prints that its median
 is not resolvable, and nine of ten modes came in far below it. The one mode
 that did not is named instead of being quoted.
+
+### What remains, and what it blocks
+
+The claim's twelve clauses now each have a measured result on the
+four-component pair. Two things are still open, and neither is a composition
+failure:
+
+1. **`cells_read_full_file` cannot be evaluated** — `unknown`, not `fail`. It
+   reads `measure3.py`'s `perfile.csv`, which needs the `__SCT__*` lowering
+   gap closed (`tools/aot/jit.py:132-134`, reported to VERIFIED 2026-11-12,
+   still open). It is the dropped-branch check across the whole image, not a
+   statement about the four components, all of which are witnessed.
+2. **The tier column** is 1 verified and 3 trusted of four, measured from the
+   loaders' own logs. The same `__SCT__` gap is why the three are trusted
+   rather than verified; the clause's substance — every variant admitted, none
+   refused, none left native — holds as measured (`pipeline_bugs 0`,
+   `native 0`).
