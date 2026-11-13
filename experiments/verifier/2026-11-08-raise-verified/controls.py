@@ -10,7 +10,49 @@ import subprocess
 import sys
 from types import SimpleNamespace
 
-from tools.aot.export import export_units, collect_verification
+from tools.aot.export import export_units, collect_verification, csv_rows
+
+
+def aot_lifetime(tree, output):
+    """Read back native-record programs twice, then close every loaded owner."""
+    import gzip
+    output.mkdir(parents=True, exist_ok=True)
+    ir, obj = output/'pause.ll', output/'pause.o'
+    commands = [
+        ['clang-18', '-target', 'bpf', '-O2', '-g', '-DCASE=2',
+         '-Dkops_control=aot_lifetime_control', '-emit-llvm', '-S', '-c',
+         str(Path(__file__).with_name('kops_preserving_controls.c')), '-o', str(ir)],
+        [str(tree/'compiler/bpf-codegen'), '--source-invariants', str(ir), '-o', str(obj)]]
+    for command in commands:
+        subprocess.run(command, check=True)
+    (output/'build.json').write_text(json.dumps(commands, indent=2)+'\n')
+    plan = output/'image.tsv'
+    plan.write_text(''.join(f'owner-{i}.o\taot_lifetime_control\taot_lifetime_control\tauto\t-\n'
+                            for i in range(8)))
+    files = {f'owner-{i}.o': obj for i in range(8)} | {'image.tsv': plan}
+    options = SimpleNamespace(run=output/'raw', reload_plan=None,
+        driver=tree/'inputs/exporter/image_export', kernel_image=tree/'inputs/native.bzImage',
+        verify_only=False, private_prototypes=False, load_jobs=4, memory_mib=2048,
+        cpus=4, timeout_seconds=180)
+    options.run.mkdir()
+    export_units(files, options)
+    raw = options.run/'run'
+    loads = list(csv_rows(raw/'objects/loads.csv.gz'))
+    bodies = list(csv_rows(raw/'objects/objects.csv.gz'))
+    receipt = dict(loads=len(loads), bodies=len(bodies),
+                   export_rc=int(gzip.decompress((raw/'export.rc.gz').read_bytes())),
+                   tiers=[row['tier'] for row in loads],
+                   errors=[int(row['error']) for row in bodies])
+    (output/'receipt.json').write_text(json.dumps(receipt, indent=2)+'\n')
+    if (receipt['export_rc'] or len(loads) != 8 or len(bodies) != 8 or
+            any(row['tier'] != 'verified' or int(row['load_error']) for row in loads) or
+            any(int(row['error']) or not row['file'] for row in bodies)):
+        raise AssertionError(receipt)
+    for row in bodies:
+        data = gzip.decompress((raw/'objects'/(row['file']+'.gz')).read_bytes())
+        if data[:4] != b'\x7fELF' or len(data) != int(row['bytes']):
+            raise AssertionError('incomplete AOT readback: '+row['file'])
+    print('Native-record AOT readback and close: 8 independent owners passed', flush=True)
 
 
 def assembly_group(tree, output, report, baseline, opcode):
@@ -304,6 +346,7 @@ def main():
     parser.add_argument('--private-prototypes', action='store_true')
     parser.add_argument('--source-invariants', action='store_true')
     parser.add_argument('--package-crash', action='store_true')
+    parser.add_argument('--aot-lifetime', action='store_true')
     parser.add_argument('--field-group', type=Path)
     parser.add_argument('--baseline', type=Path)
     parser.add_argument('--field-rank', type=int, default=0)
@@ -312,6 +355,9 @@ def main():
     parser.add_argument('--kops-controls', action='store_true')
     parser.add_argument('--kops-family', choices=('ud2','percpu','preserving','lea','rmw'), default='ud2')
     args = parser.parse_args()
+    if args.aot_lifetime:
+        aot_lifetime(args.tree.resolve(), args.output.resolve())
+        return
     if args.assembly_group:
         assembly_group(args.tree.resolve(),args.output.resolve(),args.assembly_group.resolve(),
                        args.baseline.resolve(),args.assembly_opcode)

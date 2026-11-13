@@ -346,6 +346,11 @@ verified-worker-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) \
 	  tools/aot/test_export.py::test_export_cli_forwards_inputs_to_shared_guest_transport
 
+.PHONY: verified-aot-lifetime
+verified-aot-lifetime: native tools $(IN)/exporter/image_export
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --aot-lifetime --output $(RAW)/verified-aot-lifetime-$$(date -u +%Y%m%dT%H%M%SZ)
+
 verified-loop-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) \
 	  tools/eval/test_measure.py::Measurement::test_original_definitions_exclude_aliases_and_generated_helpers \
