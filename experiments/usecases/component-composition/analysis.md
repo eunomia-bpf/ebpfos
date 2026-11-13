@@ -4380,7 +4380,45 @@ neither is a composition failure:
    loaders' own logs. The clause's substance — every variant admitted, none
    refused, none left native — holds as measured (`pipeline_bugs 0`,
    `native 0`).
-   The **cause** of the three trusted verdicts is not yet established here.
+   The **cause** of the three trusted verdicts is now established, from the
+   export's own per-function record (`objects/manifest.json`, the
+   `verifier_rejection` field `tools/aot/export.py:204-207` writes for trusted
+   rows — 26,157 such rows exist in the batches, so the field is present and
+   populated, and it was my earlier key that was wrong):
+
+   | component | tier | `error` | `log_level` | cause | class |
+   |---|---|---|---|---|---|
+   | `filemap_get_entry` | trusted | −13 (`-EACCES`) | 4 | `R6 invalid mem access 'scalar'` | `pointer_provenance` |
+   | `alloc_pid` | trusted | −13 | 4 | `R6 invalid mem access 'scalar'` | `pointer_provenance` |
+   | `loop_add` | trusted | −13 | 4 | `R6 invalid mem access 'scalar'` | `pointer_provenance` |
+   | `change_page_attr_set_clr` | trusted | −13 | 4 | `invalid access to memory, mem_size=8 off=8 size=8` | `memory_bounds` |
+
+   So all four are **verifier refusals** with the log at level 4, and the four
+   split three-to-one: three are the same class — a register the verifier holds
+   as a plain scalar where a pointer is dereferenced (`pointer_provenance`) —
+   and one is a bounds complaint on an 8-byte access at offset 8
+   (`memory_bounds`). `verified_error` is `-EACCES` for all four, i.e. the
+   verifier's own error, not a load or JIT failure. The `class` column is
+   reproducible from the recorded text with the repository's own classifier
+   (`tools/eval/whole_image/verifier_diagnostics.py`):
+   `classify("R6 invalid mem access 'scalar'")` returns `pointer_provenance`
+   and `classify("invalid access to memory, mem_size=8 off=8 size=8")` returns
+   `memory_bounds`, so the column is checkable from the manifest alone.
+
+   **These refusals are the common case for this image, not something the
+   variants brought in.** Counting the same `verifier_rejection.class` field
+   over every trusted row in the batches gives 26,157 refusals, distributed
+   `pointer_provenance` 13,951, `memory_bounds` 2,093, `offset_bounds` 1,692,
+   `verifier_limit` 1,572, `memory_write_authority` 1,522, `loop_bound` 1,507,
+   `other` 1,208, `call_structure` 1,027. So the three components' class is the
+   largest in the image and the fourth's is the second largest; a component
+   landing in either says nothing about the variant body that a base-kernel
+   function does not already say. What the tier column measures is therefore the
+   **verifier's current reach over this image**, not the quality of the four
+   variants.
+
+   The **previous** version of this paragraph said the cause was not
+   established here.
    This file previously said it was the same `__SCT__` gap; that is unverified:
    none of job 714's four loader logs contains a `__SCT__` line or any BTF
    complaint, and every one of them reports `pipeline_bugs 0` with a clean
@@ -5402,9 +5440,10 @@ candidates:
 - and the already-fixed compiler defect KOPS names: the 15:13 aot image
   predates the full-width `FLAGS`/`coerce_reg_to_size(8)` fix (`7bd`), which
   current Native `d8a1b60a96` carries. Pruning driven by an incorrect `FLAGS`
-  fact is a candidate for a body that loses an instruction, and it is
-  consistent with the `mfence` loss recorded above; it is not established for
-  this guard, whose bytes match native's.
+  fact is a candidate for a body that loses an instruction. It is not
+  established for this guard, whose bytes match native's, and it no longer has
+  the `mfence` count as corroboration — that finding was withdrawn above as a
+  mnemonic-matching false positive.
 
 **A sample of the compiled bodies, since KOPS is right that earlier ones matter.**
 The image holds 1,214 `__ebpfos_scalar_computation` bodies. Sampling 120 of them
@@ -5442,44 +5481,98 @@ record of the flag at that call, or of which exported sequence ran with a
 `pushf` result, separates the two remaining possibilities without needing to
 change the image.
 
-### A separate defect in the same function: `mb()` is missing from the compiled body
+### A withdrawn finding: `mb()` is present in the compiled body, as an `XCHG`
 
-Running the repository's own body comparator over the two images
-(`tools/aot/compare_bodies.py native.vmlinux aot.vmlinux feature-bits.tsv`,
-read-only, 22 s) turns up a defect that is independent of the interrupt
-question and worth reporting on its own:
+I recorded here that `mb()` was missing from the compiled
+`change_page_attr_set_clr`, on the strength of
+`tools/aot/compare_bodies.py` reporting `missing mfence:2` for all 40 entries
+plus a count of `mfence` mnemonics in each image (one in aot, 21 in native).
+**That was a false positive from comparing opcode mnemonics**, and KOPS's
+counter-evidence is correct on every point:
+
+- In `0xffffffff81b80250`–`0xffffffff81b80530` the compiled body has
+  `xchg %edi,-0x4(%rbp)` at `…80422`, immediately after `xor %edi,%edi`.
+- There is a **second** at `…80551`. My range ended at `…80530`, before it.
+- Those are the two `mb()` positions in source (`set_memory.c` before and after
+  the cache walk), both lowered.
+
+The lowering is the componentizer's own idiom, not a plain `mfence`:
+`tools/componentizer/idioms/hardware_fences.cpp:90` turns the native full fence
+into `IRBuilder::CreateFence(SequentiallyConsistent)`, and `BPFFences`
+(`:170`) emits a fetching seq_cst `AtomicRMWInst::Xchg` on 4 bytes of private
+scratch between two `"~{memory}"` clobbers — "XCHG remains the fetching,
+full-order BPF operation even if its result dies. ADD with a dead result can
+become a relaxed non-fetching opcode." A memory `XCHG` is implicitly locked on
+x86, so the barrier is a full one. Counting `mfence` therefore counts the wrong
+thing.
+
+A second error in the same passage: I quoted `mb()` as
+`ALTERNATIVE("lock addl $0,-4(%%esp)", "mfence", X86_FEATURE_X86_64)` from
+`arch/x86/include/asm/barrier.h:15`. That branch is `CONFIG_X86_32` and uses
+`X86_FEATURE_XMM2`; on x86_64 the definition is plain
+`#define __mb() asm volatile("mfence":::"memory")` at `barrier.h:26`.
+
+So there is **no ordering defect** here and no code change to make: both
+barrier positions are present in the full lowering, and the shared
+implementation is `idioms/hardware_fences.cpp`. What remains true from that
+section is only the comparator's raw count — `missing mfence:2` for these
+entries — which measures mnemonic loss, not barrier loss.
+
+### A compiled body that returns with interrupts still disabled
+
+While checking whether the comparator's other "missing" counts are the same
+mnemonic false positive as `mfence`, one of them turns out to be real.
+`__down_trylock_console_sem` (`kernel/printk/printk.c:318`) must do
+`printk_safe_enter_irqsave(flags) … printk_safe_exit_irqrestore(flags)`. The two
+bodies:
+
+| | native (`0xffffffff812ad3f0`) | compiled (`0xffffffff81ba1b20`) |
+|---|---|---|
+| before | `pushf` `…d3f1` | — |
+| disable | `cli` `…d3f3` | `cli` `…1b3d` |
+| call | `down_trylock` `…d402` | `down_trylock` `…1b5e` |
+| restore | **`sti` `…d414`** | **absent** |
+| return | `ret` `…d416` | `ret` `…1b78` |
+
+`nm -n` gives the compiled entry's extent as `0xffffffff81ba1b20`–`…1b80` (the
+next symbol starts at `…1b80`), so the whole body is 0x60 bytes and the `ret`
+at `…1b78` is its last instruction — there is no `sti` beyond it to find. So this
+body **returns with the interrupt flag still clear**, where native re-enables it:
+the `irqrestore` half of the idiom was not lowered.
+
+**And the other copy of the same function is correct**, which makes this a
+copy mismatch rather than a lowering failure. There are two callers and they
+reach two *different* entries:
 
 ```
-change_page_attr_set_clr, ...__batch_000_entry_1005,  missing mfence:2, extra int3:57, native_alternatives 3, aot_alternatives 1
+…8132939b: call 0xffffffff81ba1b20   # __down_trylock_console_sem__batch_001_entry_1765
+…8132f1c4: call 0xffffffff81c20450   # the other batch entry
 ```
 
-Every one of the 40 `change_page_attr_set_clr` entries in the aot image is
-recorded as **missing `mfence:2`**. That is `mb()` at `set_memory.c:465`, the
-barrier `cpa_flush` executes before walking the PTEs:
+and the second entry **does** carry the restore: `pushf …c2046b`, `cli …c2046d`,
+`call down_trylock …c2048e`, `sti …c204a4`, `ret …c204ae`. So the same source
+function is compiled twice, one copy with the `irqrestore` and one without —
+which is the "copies of one function can differ" hazard that
+`tools/compare_bodies.py`'s own docstring describes. A boot reaching the first
+entry keeps interrupts disabled; one reaching the second does not.
 
-```c
-	if (!cache)
-		goto collapse_large_pages;
+Two notes on the evidence, so the claim is not read as more than it is. The
+comparator's row for this function is exactly one:
+`__down_trylock_console_sem__batch_001_entry_1765, missing sti:1` — it flagged
+the copy that lost the restore, and the correct copy is absent from its output
+because that file holds only the 2,465 *differing* entries out of the 10,925 it
+compared. The second copy's body is therefore read from the disassembly above,
+not from the comparator. And the finding is not a population statement: this is
+one function, named, with both its copies shown.
 
-	mb();
-	for (i = 0; i < cpa->numpages; i++) {
-```
-
-and `mb()` is `ALTERNATIVE("lock addl $0,-4(%%esp)", "mfence", X86_FEATURE_X86_64)`
-(`arch/x86/include/asm/barrier.h:15`), so it is an alternative with a default
-worth 2 bytes of `lock addl` and a replacement `mfence`.
-
-Measured in the images rather than inferred: the whole aot kernel contains
-**one** `mfence` (`0xffffffff8312cc02`), native contains **21**; and in
-`0xffffffff81b80250`–`0xffffffff81b80530` there is neither `mfence` nor
-`lock add` — while the loop that needs the barrier *is* there
-(`lookup_address_in_pgd_attr` is called at `…04e8`). So the barrier is absent,
-not merely unpatched: both the default and the alternative are gone.
-
-This is a memory-ordering gap in a page-table-walking function, and it is
-recorded here because it is the comparator's own finding on this image, not
-because it explains the panic — it does not account for interrupts being
-disabled, and no measurement ties the two together.
+This is a candidate for how a boot can arrive at `cpa_flush` with IF clear, and
+it is a different kind of statement from the `mfence` withdrawal above: that
+one compared mnemonics and found nothing missing, while this one compares the
+**whole body** and finds the restore absent. What it does not yet show is
+reachability — whether this function is called on the path from `start_kernel`
+to `mark_rodata_ro` in a boot that panics. It is called from
+`down_trylock_console_sem()`, i.e. wherever printk competes for the console
+lock, and the panic's own `kernel BUG at …` line proves printk ran.
 
 ### The still-open question: what clears IF, and the candidates for it
 
