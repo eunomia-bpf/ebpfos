@@ -682,6 +682,14 @@ long boot(long a, long b, long c, long d, long e, long f) {
     text = subprocess.check_output(['llvm-dis-18', after, '-o', '-'], text=True)
     assert 'section ".ksyms"' in text
     assert 'section "component/boot"' in text
+    # Exercise the installed backend's real allocator interface, retaining
+    # the original callable body and entry while LLVM allocates registers.
+    from tools.aot.elf import ELF
+    for allocator in ('greedy', 'pbqp'):
+        obj = tmp_path/('boot-'+allocator+'.o')
+        subprocess.run([toolchain.path('bpf-codegen'),
+                        '--llvm-option=--regalloc='+allocator, after, '-o', obj], check=True)
+        assert 'boot' in {name for _, name, _, _, _ in ELF(obj, machine=247).functions()}
     for name, path in [('before', before), ('after', after)]:
         subprocess.run(['llvm-extract-18', '--func=boot', path, '-o',
                         tmp_path/(name+'.root.bc')], check=True)

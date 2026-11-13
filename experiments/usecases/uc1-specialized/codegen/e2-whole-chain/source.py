@@ -170,6 +170,68 @@ def report(tree):
     print(json.dumps(rows), flush=True)
 
 
+def codegen_probe(tree):
+    """Compare backend variants on one current prepared method, without Source rebuilds."""
+    from concurrent.futures import ThreadPoolExecutor
+    import struct
+    from runtime.link.pipeline import emit, BackendFailure, PipelineBug
+    from tools.aot.elf import ELF
+    from tools.aot.frames import frames
+    from tools.aot.tree import configuration_rung
+    root = CONFIG['root']
+    prepared = tree/'inputs/prepared'
+    with (prepared/'preparation.csv').open() as stream:
+        unit = next(row['id'] for row in csv.DictReader(stream) if row['function'] == root)
+    source = prepared/unit/'load.bc'
+    work = tree/'inputs/usecases'/SCOPE
+    raw = tree/'raw/specialization'/SCOPE/time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())
+    raw.mkdir(parents=True, exist_ok=True)
+    variants = CONFIG['backend_variants']
+
+    def build_variant(variant):
+        name = variant['name']
+        out, logs = work/name, raw/name
+        out.mkdir(parents=True, exist_ok=True)
+        obj = out/'program.o'
+        try:
+            emit(logs, source, obj, codegen=tree/'compiler/bpf-codegen',
+                 source_invariants=True, strip_debug=True,
+                 options=['--llvm-option='+option for option in variant['options']])
+        except (BackendFailure, PipelineBug) as error:
+            return dict(variant=name, status=type(error).__name__, error=str(error), rows=[])
+        image = ELF(obj, machine=247)
+        sizes = frames(obj)
+        rows = []
+        for _, function, section, offset, length in image.functions():
+            code = image.sections[section].data[offset:offset+length]
+            insns = [struct.unpack_from('<BBhi', code, index) for index in range(0, len(code), 8)]
+            rows.append(dict(variant=name, function=function, instruction_slots=len(insns),
+                frame_loads=sum((op & 7) == 1 and (regs >> 4) == 10 and off < 0
+                                for op, regs, off, _ in insns),
+                frame_stores=sum((op & 7) in (2, 3) and (regs & 15) == 10 and off < 0
+                                 for op, regs, off, _ in insns),
+                stack_bytes=sizes.get(function, 0)))
+        return dict(variant=name, status='emitted', object=str(obj), rows=rows)
+
+    with ThreadPoolExecutor(max_workers=len(variants)) as pool:
+        results = list(pool.map(build_variant, variants))
+    record = dict(root=root, unit=unit, source=str(source), configuration=configuration_rung(tree),
+        kernel_revision=subprocess.check_output(['git', '-C', ROOT/'kernel', 'rev-parse', 'HEAD'], text=True).strip(),
+        revision=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
+        results=results, limits='Static BPF slots and frame accesses, not x86 timings, admission or executed speedup.')
+    (raw/'results.json').write_text(json.dumps(record, indent=2)+'\n')
+    with (raw/'results.csv').open('w', newline='') as stream:
+        writer = csv.DictWriter(stream, fieldnames=['variant', 'function', 'instruction_slots',
+                                'frame_loads', 'frame_stores', 'stack_bytes'], lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(row for result in results for row in result['rows'])
+    for result in results:
+        print(json.dumps({**{key:value for key,value in result.items() if key != 'rows'},
+                          'root_metrics':[row for row in result['rows'] if row['function'] == root]}), flush=True)
+    if any(result['status'] != 'emitted' for result in results):
+        raise RuntimeError('backend comparison failed; retained '+str(raw/'results.json'))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tree', type=Path, required=True)
@@ -177,7 +239,7 @@ def main():
     parser.add_argument('--config', type=Path, default=HERE/'config.json')
     parser.add_argument('--scope', default='specialization')
     parser.add_argument('--arms', default='generic,specialized')
-    parser.add_argument('phase', choices=('generate', 'package', 'admit', 'control', 'report', 'preflight'))
+    parser.add_argument('phase', choices=('generate', 'package', 'admit', 'control', 'report', 'preflight', 'codegen-probe'))
     args = parser.parse_args()
     tree = args.tree.resolve()
     load(args.config, args.scope, args.arms.split(','))
@@ -186,7 +248,8 @@ def main():
     elif args.phase == 'package':
         package(tree, args.arm)
     else:
-        {'package': package, 'admit': admit, 'control': control, 'report': report, 'preflight': preflight}[args.phase](tree)
+        {'package': package, 'admit': admit, 'control': control, 'report': report,
+         'preflight': preflight, 'codegen-probe': codegen_probe}[args.phase](tree)
 
 
 if __name__ == '__main__':

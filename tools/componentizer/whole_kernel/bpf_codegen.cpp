@@ -351,6 +351,7 @@ int main(int argc,char **argv) {
  }
  StringRef input,outputPath,cpu="v4",stackLimit="32768",operationBindings,poolNamespace,typeBtf;
  StringRef sourceFactsIn,sourceFactsOut;
+ SmallVector<const char *,8> backendOptions{argv[0]};
  bool stackSizes=false,sourceInvariants=false;
  for(int i=1;i<argc;++i) {
   StringRef argument=argv[i];
@@ -363,6 +364,7 @@ int main(int argc,char **argv) {
   if(argument.consume_front("--type-btf=")){typeBtf=argument;continue;}
   if(argument.consume_front("--aot-pool-namespace=")){poolNamespace=argument;continue;}
   if(argument.consume_front("--koperation-bindings=")){operationBindings=argument;continue;}
+  if(argument.consume_front("--llvm-option=")){backendOptions.push_back(argument.data());continue;}
   if(argument.consume_front("--bpf-stack-size=") || argument.consume_front("-bpf-stack-size=")) {
    stackLimit=argument;continue;
   }
@@ -372,7 +374,7 @@ int main(int argc,char **argv) {
  }
  if(input.empty() || (outputPath.empty() && sourceFactsOut.empty()) || (cpu!="v3" && cpu!="v4") ||
     (sourceInvariants && !sourceFactsIn.empty())) {
-  errs()<<"usage: bpf-codegen [-mtriple=bpf] [-mcpu=v3|v4] [-filetype=obj] [--bpf-stack-size=BYTES] [--source-invariants | --source-invariants-from=FACTS.json] [--source-invariant-facts=FACTS.json] [--koperation-bindings=CSV] [--aot-pool-namespace=NAME] INPUT.bc [-o OUTPUT.o]\n";return InvocationFailure;
+  errs()<<"usage: bpf-codegen [-mtriple=bpf] [-mcpu=v3|v4] [-filetype=obj] [--bpf-stack-size=BYTES] [--source-invariants | --source-invariants-from=FACTS.json] [--source-invariant-facts=FACTS.json] [--koperation-bindings=CSV] [--aot-pool-namespace=NAME] [--llvm-option=OPTION] INPUT.bc [-o OUTPUT.o]\n";return InvocationFailure;
  }
  LLVMInitializeBPFTargetInfo();LLVMInitializeBPFTarget();LLVMInitializeBPFTargetMC();
  LLVMInitializeBPFAsmPrinter();LLVMInitializeBPFAsmParser();
@@ -382,6 +384,11 @@ int main(int argc,char **argv) {
  auto *stackOption=cl::getRegisteredOptions().lookup("bpf-stack-size");
  if(!stackOption || stackOption->addOccurrence(0,"bpf-stack-size",stackLimit))return InvocationFailure;
  auto &registry=*PassRegistry::getPassRegistry();initializeCore(registry);initializeCodeGen(registry);
+ // Keep upstream register allocation and machine optimization available to
+ // focused code-quality comparisons. LLVM parses its own options; the default
+ // invocation and the module's source/ABI contracts remain unchanged.
+ if(backendOptions.size()>1)
+  cl::ParseCommandLineOptions(backendOptions.size(),backendOptions.data());
  bool failed=false;LLVMContext context;
  context.setDiagnosticHandlerCallBack([](const DiagnosticInfo &diagnostic,void *opaque){
   *static_cast<bool *>(opaque) |= diagnostic.getSeverity()==DS_Error;

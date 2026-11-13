@@ -1,0 +1,11 @@
+{
+  "question": "Can an upstream register allocator reduce read-method frame traffic without changing source semantics?",
+  "root": "shmem_file_read_iter",
+  "assumption": null,
+  "backend_variants": [
+    {"name": "greedy", "options": ["--regalloc=greedy"]},
+    {"name": "pbqp", "options": ["--regalloc=pbqp"]}
+  ],
+  "scope": "Current configuration's prepared read-method IR; final use case returns to the file systems configuration.",
+  "limits": "Static BPF instruction slots and frame accesses only. No specialization, admission or speedup is inferred. The production default stays unchanged."
+}

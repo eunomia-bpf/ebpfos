@@ -49,6 +49,7 @@ than a second source of module ownership.
 | Kernel zeroing and fill paths from user space, Native against compiled | [experiments/correctness/widen/run.py](../experiments/correctness/widen/run.py) |
 | The live transaction of the measurement (every entry published through the component entry points, then restored, per export batch); retained diagnostic plans rebind target functions to the current export's objects and frame metadata | [experiments/measure/live_transaction.py](../experiments/measure/live_transaction.py) |
 | Replay the minimal configuration's retained allocator crash with generic branch execution/restoration controls on the current Native base | [live-crash/run.py](../experiments/usecases/uc1-specialized/live-crash/run.py); uses the production live transaction runner and existing native-entry instruction control. The same runner can execute only its host/KVM controls while full-image export is pending. |
+| Generate scoped source versions with the shared compiler; compare upstream backend options on the current prepared read method without rebuilding Source or changing the default allocator. | [source.py](../experiments/usecases/uc1-specialized/codegen/e2-whole-chain/source.py); static frame accesses and BPF slots are diagnostics, separate from normal admission and paired runtime performance. |
 | Compare Native and compiled special instructions under the captured CPU alternatives and the bound replacement manifest, including canonical function names | [tools/aot/compare_bodies.py](../tools/aot/compare_bodies.py) |
 | Build source-matched native and AOT images | [tools/aot/build.py](../tools/aot/build.py) |
 | Replace native sections during the normal image link | [tools/aot/ld.py](../tools/aot/ld.py) |
@@ -1818,7 +1819,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Provide bit count fixture implementation; entry points `clz32_zero`, `ctz32_zero`, `clz64_zero`. | [bit_count_fixture.c](../tools/componentizer/whole_kernel/bit_count_fixture.c) |
 | Provide bit count fixture compiler interfaces; entry points `clz32_zero`, `ctz32_zero`, `clz64_zero`. | [bit_count_fixture.h](../tools/componentizer/whole_kernel/bit_count_fixture.h) |
 | Provide bit count program implementation; entry points `bit_counts`. | [bit_count_program.c](../tools/componentizer/whole_kernel/bit_count_program.c) |
-| Resolve image-dependent operation IDs on the retained LLVM calls. The; emits source-use invariants and stock nonnull argument annotations. | [bpf_codegen.cpp](../tools/componentizer/whole_kernel/bpf_codegen.cpp) |
+| Emit BPF with image-dependent operation IDs, source-use invariants and stock nonnull argument annotations; forward upstream LLVM backend options for focused register-allocation comparisons. | [bpf_codegen.cpp](../tools/componentizer/whole_kernel/bpf_codegen.cpp) |
 | Pack isolated four-byte BPF scalar spills after wide frame objects. | [bpf_spill_layout.h](../tools/componentizer/whole_kernel/bpf_spill_layout.h) |
 | Measurement names distinguish LTO functions whose source debug names collide. | [btf_function_names.h](../tools/componentizer/whole_kernel/btf_function_names.h) |
 | Provide build native backend implementation. | [build-native-backend.sh](../tools/componentizer/whole_kernel/build-native-backend.sh) |
