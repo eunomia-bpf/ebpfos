@@ -5894,6 +5894,22 @@ mistake — which is consistent with everything measured about the registers
 (`EFLAGS` IF clear, `RDI` 0) and rules out "a dispatcher jumped into a trap
 fragment" as the explanation.
 
+
+**A WARN fired before the trap in every panicking boot, and no log shows it.**
+Every panicking log carries `Tainted: G W` — the `W` bit is set by a
+`WARN`-class report — yet **none of the 17,562 panicking logs contains a
+`WARNING` line**. With `loglevel=3` on the command line, a `pr_warn` before the
+console is registered is not printed, so the boot can be tainted by a warning
+whose text was never emitted. Two facts follow and neither is more than that: a
+warning occurred in these boots before `mark_rodata_ro`, and the console record
+cannot say which. Job 761 boots the same artifact with `loglevel=8` to try to
+capture it; it was queued and had not run when this was written.
+
+If that warning is the `WARN(!irqs_disabled(), …)` of `init/main.c:1100`, its
+presence would mean interrupts were **enabled** early — the opposite of what the
+trap shows — so it is not a restatement of the trap's cause. If it is something
+else, it is a second symptom in the same boot. Distinguishing them needs the
+text.
 **And the fragment identifies itself twice, which is a useful check on the
 `__bug_table` reading.** Its first guard is the `irqs_disabled` one already
 resolved (`EFLAGS` bit 9, then `early_boot_irqs_disabled` at
