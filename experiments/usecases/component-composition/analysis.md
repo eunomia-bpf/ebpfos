@@ -4109,3 +4109,67 @@ to every future configuration change in this experiment:
 The current measured claim needs none of this — `loop_add` is reached on the
 64-bit path — so everything in this document at present is one configuration,
 and the three-family table is a single cohort.
+
+## The four-family boot: all four families witnessed in both scopes (job 713)
+
+`agent-loopadd4-boot-20261113` is the run that closes the driver clause, and
+it does so on KOPS's terms — a **published-body witness in both cgroups during
+the held window**, not an exit status.
+
+```
+left-c0-0  True 4096     right-c0-0 True 4096
+left-c1-0  True 4096     right-c1-0 True 4096
+left-c2-0  True  526     right-c2-0 True  522
+left-c3-0  True 4096     right-c3-0 True 4096
+left-c0-1  True 4096     right-c0-1 True 4096
+left-c1-1  True 4096     right-c1-1 True 4096
+left-c2-1  True  526     right-c2-1 True  522
+left-c3-1  True 4096     right-c3-1 True 4096
+```
+
+Sixteen of sixteen, and the strict judge agrees on the parts that survived
+the phase's own early exit:
+
+| criterion | result |
+|---|---|
+| `witnessed_c0` `alloc_pid` | **4 of 4** |
+| `witnessed_c1` `filemap_get_entry` | **4 of 4** |
+| `witnessed_c2` `inet_hash_connect` | **4 of 4** |
+| `witnessed_c3` `loop_add` | **4 of 4** |
+| `application_restart` | pass 16 of 16 |
+| `global_change` | pass, 0 of 16 executed in the other cgroup |
+| `deferred_inconsistency` | pass 16 of 16 |
+| `deferred_crossed_switch` | pass 16 of 16 |
+
+The witness detail for the driver is the strict one: `stop T05` (the hardware
+breakpoint) with `rip 0xffffffffa0000000` **inside** the published program's
+range, in both scopes. The probe's own answer at that moment was `ioctl errno
+17` — `-EEXIST` from `loop_add`'s `idr_alloc` on an index an earlier phase had
+already created — which is itself proof the body executed: that answer comes
+from inside `loop_add`, after its allocation attempt.
+
+### What the ordering defect was, and why the three families had hidden it
+
+Two separate faults, both in the harness rather than the mechanism:
+
+1. **The probe ran after the breakpoint was disarmed.** `live.py` calls
+   `observer.end()` on `COMPOSE_WITNESS_DONE`, and `w.sh` invoked the helper
+   after the witness loop. The three other families never showed this because
+   their bodies are entered by the application's own steady-state load, which
+   runs while armed; the driver component has no such load, so its *only* call
+   must be made by the probe, inside the armed interval. 710 returned `ioctl
+   errno 17` — a real execution — with `stop T02` at the window end. Moving the
+   call between the settle and `DONE` made it fire.
+2. **`set -eu` ended the phase inside the witness loop.** The `read` of the
+   observer's reply fails at EOF once it closes, and the `[ ]` test then
+   returned non-zero, exiting `w.sh` before `block`, `pass`, `split` and the
+   hold. Fourteen of 713's sixteen phases stopped there, which is why
+   `shared_object_crosses` read 1 of 16 and `driver_path_reached` read the last
+   call's text. Fixed before 714: reads default to `none`, the GO test
+   `continue`s, and the probe call is made only for the driver's own row (a
+   second call would be answered `-EEXIST` and overwrite the allocating one).
+
+The lesson, in its sixth form: **a criterion can read a harness exit and look
+like a composition failure.** Both `fail` rows in 713 were the early exit, and
+the run's own witness rows — written before any of it — say the composition
+worked.
