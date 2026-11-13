@@ -5242,6 +5242,19 @@ through the *other* fragment. That is a structural candidate for how a boot
 arrives at `cpa_flush` with IF clear, and unlike the earlier `__SCT__` guesses
 it is read off these two addresses rather than inferred.
 
+**The trapped function is in the same position, and there the answer differs.**
+`change_page_attr_set_clr` is also present as a linked function
+(`0xffffffff81284410`, 509 lines) and it **also contains `ud2`** — three of
+them, at `…507`, `…540` and `…68f`, the last reached by the same
+`jne …+0x22; ud2` shape as the exported copies. Its `ret` is at `…6b0`, and the
+bytes from `…6b1` are the separate export
+`.__bpf_native_change_page_attr_set_clr_3_1`. So unlike `start_kernel`, this
+function's *linked* body carries the guard and the trap too: whatever clears IF
+does not need an exported copy to be entered for the `BUG` to fire. The
+`RIP` the panic prints (`…_3_1+0x0`) names the copy because that is where the
+particular instruction sits, and the same instruction exists in the linked
+body.
+
 **And the split does not survive a check of the linked body.** The
 `.__bpf_native_*` symbols are the per-function exported copies; the code a
 caller actually runs is the linked `start_kernel` at `0xffffffff82fa7f00`, and
