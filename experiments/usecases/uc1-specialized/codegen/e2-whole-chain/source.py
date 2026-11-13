@@ -323,8 +323,31 @@ def adapter_admission(tree, work, raw, results):
     from runtime.link.pipeline import emit
     from tools.kvm_guest import guest
     from tools import toolchain
+    from tools.aot.link import read_tiers
     import tempfile
     spec = CONFIG['adapter']
+    # Capture permissions from the unchanged adapter and the shared original
+    # method, rather than treating the transformed version as its own source.
+    original = next(result for result in results if result['arm'] == 'generic')
+    sources = [Path(original['entries'][0]['object']).with_name('load.bc')]
+    units = {row['function']:row['id'] for row in
+             read_tiers(tree/'inputs/prepared/preparation.csv')}
+    sources += [tree/'inputs/prepared'/units[name]/'load.bc' for name in spec['members']]
+
+    def original_facts(item):
+        index, source = item
+        facts = raw/('original-'+str(index)+'.json')
+        command(raw, 'original-facts-'+str(index), [tree/'compiler/bpf-codegen',
+                '--source-invariant-facts='+str(facts), source])
+        return json.loads(facts.read_text())['functions']
+
+    facts = {}
+    with ThreadPoolExecutor(max_workers=len(sources)) as pool:
+        for module in pool.map(original_facts, enumerate(sources)):
+            for name, paths in module.items():
+                facts[name] = sorted(set(paths) & set(facts[name]) if name in facts else paths)
+    permissions = raw/'original-facts.json'
+    permissions.write_text(json.dumps(dict(functions=facts), indent=2)+'\n')
     packager = tree/'compiler/native-component'
     command(raw, 'packager-tool', [sys.executable, '-m', 'tools.toolchain',
                                   'native-component', '--output', packager])
@@ -350,7 +373,8 @@ def adapter_admission(tree, work, raw, results):
         command(logs, 'table-package', [packager, '--ir', out/'component.json', source,
                                        out/'table.bc'])
         emit(logs/'table-codegen', out/'table.bc', out/'table.o',
-             codegen=tree/'compiler/bpf-codegen', strip_debug=True)
+             codegen=tree/'compiler/bpf-codegen', strip_debug=True,
+             options=['--source-invariants-from='+str(permissions)])
         files = {'controller':work/'controller', 'candidate.o':out/'table.o'}
         with tempfile.TemporaryDirectory(prefix='uc1-adapter-', dir='/var/tmp') as scratch:
             guest(Path(scratch), logs/'admission', tree/'inputs/native.bzImage', files,
