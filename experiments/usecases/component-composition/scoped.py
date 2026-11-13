@@ -66,7 +66,16 @@ client=$!
  while [ ! -f "$stop" ]; do /tcp-inq 127.0.0.1 "$port" 200 > /dev/null 2>&1; done
 ) &
 inq=$!
-echo "$$ $server $client $inq" > "$progress.pids"
+# A fresh connect to a server OUTSIDE both application scopes, issued from this
+# process's own cgroup: the connect and its handshake are what a version of
+# the connect path serves, and the peer is in neither scope. One new socket
+# per iteration, as KOPS asked (2026-11-13), rather than reusing this
+# application's own connection.
+(
+ while [ ! -f "$stop" ]; do /tcp-inq 127.0.0.1 5002 1 > /dev/null 2>&1; done
+) &
+neither=$!
+echo "$$ $server $client $inq $neither" > "$progress.pids"
 n=0
 while [ ! -f "$stop" ]; do
  $bb mkdir -p "$dir/w/$n"
@@ -171,6 +180,13 @@ else
 fi
 say cgroup-$($bb cat /output/cgroup.rc)
 $bb mkdir -p /sys/fs/cgroup/left /sys/fs/cgroup/right
+# A neutral listener in the controller's own cgroup (the root scope), outside
+# both application scopes: each application opens a fresh connection to it from
+# inside its own cgroup, so the connect runs under that scope's composition
+# while the peer belongs to neither (KOPS, 2026-11-13: a client talking only
+# to its own peer may never reach the connect path being specialised).
+$bb sh -c 'while [ ! -f /stop-neither ]; do $bb nc -l -p 5002 > /dev/null; done' &
+say neutral-listener
 $bb uname -a > /output/uname
 $bb cat /proc/kallsyms > /output/kallsyms
 $bb sh /start.sh /sys/fs/cgroup/left /bin/busybox sh /workload.sh /data/left \
@@ -245,11 +261,13 @@ set +e
                 # into cgroup.procs is the probe's own after the exec.
                 script += (f'$bb sh -c "echo \\$\\$ > /sys/fs/cgroup/{side}/cgroup.procs; '
                            f'/compose-state pause 4" > /output/state-pause-{phase} 2>&1 &\n')
-                script += (f'/image-link --result /output/{phase}.transaction.json '
+                script += (f'/compose-state switch before > /output/switch-before-{phase} 2>&1 || :\n'
+                           f'/image-link --result /output/{phase}.transaction.json '
                            f'--jit-metadata {keep}--cgroup /sys/fs/cgroup/{side} '
                            f'{plan} -- $bb sh /w.sh {phase} '
                            f'{hold} {int(witness)} > /output/{phase}.loader.log '
                            f'2> /output/{phase}.loader.stderr\n'
+                           f'/compose-state switch after > /output/switch-after-{phase} 2>&1 || :\n'
                            f'echo $? > /output/{phase}.rc\n'
                            f'$bb printf "COMPOSE_PHASE %s\\n" {phase} > /dev/ttyS0\n'
                            f'$bb sh /snap.sh published-{phase}\n'
@@ -264,7 +282,7 @@ set +e
 read -r reply < /dev/ttyS0
 '''
     script += r'''$bb sh /snap.sh both-after
-$bb touch /stop-left /stop-right
+$bb touch /stop-left /stop-right /stop-neither
 wait "$left"
 echo $? > /output/left.rc
 wait "$right"
@@ -506,6 +524,18 @@ def analyze(out, rounds, pair, components, combined=False):
             # Deferred work of two kinds, both queued before the link: the
             # AIO write's own completion, and whether the timer wheel fired
             # the POSIX timer. Neither reads a timestamp.
+            # The switch boundary in the probe's own clock, so a deferred item
+            # can be ordered against it rather than only reported complete.
+            switch=dict(
+                before=(re.search(r'step before (\d+)', read('switch-before-' + row['phase']) or '')
+                        or [None, None])[1],
+                after=(re.search(r'step after (\d+)', read('switch-after-' + row['phase']) or '')
+                       or [None, None])[1],
+                queued=(re.search(r'step defer-submitted (\d+)',
+                                  read('state-defer-' + row['phase']) or '')
+                        or [None, None])[1],
+                completed=(re.search(r'defer events .*waited_ns', read('state-defer-' + row['phase']) or '')
+                           or [None, None])[1]),
             deferred=dict((lambda text: dict(
                 submitted='defer-submitted' in text,
                 events=(re.search(r'defer events (\d+)', text) or [None, None])[1],
@@ -576,6 +606,17 @@ def analyze(out, rounds, pair, components, combined=False):
         row['deferred_result'] = deferral.get('result')
         row['deferred_timer_armed'] = deferral.get('timer_armed')
         row['deferred_timer_fired'] = deferral.get('timer_fired')
+        crossing = each.get('switch') or {}
+        row['switch_before_ns'] = crossing.get('before')
+        row['switch_after_ns'] = crossing.get('after')
+        row['deferred_queued_ns'] = crossing.get('queued')
+        # Queued before the switch and completed after it: the ordering the
+        # claim needs, not merely a completion.
+        def _num(name):
+            value = crossing.get(name)
+            return int(value) if value and str(value).isdigit() else None
+        queued, after = _num('queued'), _num('after')
+        row['deferred_crossed_switch'] = (queued is not None and after is not None and queued < after)
         row['deferred_completed'] = (deferral.get('events') == '1' and
                                      deferral.get('result') == '1' and
                                      deferral.get('timer_fired') == '1')

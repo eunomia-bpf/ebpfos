@@ -48,7 +48,8 @@
  *
  * usage: compose-state pass PATH | compose-state block |
  *        compose-state split PATH GROUP | compose-state reclaim DELAY ID... |
- *        compose-state defer PATH SECONDS | compose-state pause SECONDS
+ *        compose-state defer PATH SECONDS | compose-state pause SECONDS |
+ *        compose-state switch NAME
  */
 #define _GNU_SOURCE
 #include <errno.h>
@@ -472,6 +473,17 @@ static int defer(const char *path, unsigned seconds)
 	return got > 0 ? 0 : 3;
 }
 
+/* The switch boundary, in the same clock the deferred probe stamps its
+ * events with: printed around the publication so a deferred item's queue time
+ * and completion time can be ordered against it. An item queued before this
+ * instant and completed after it crossed the switch; a phase that merely shows
+ * completion cannot say that (KOPS, 2026-11-13). */
+static int switch_mark(const char *which)
+{
+	step(which);
+	return 0;
+}
+
 /* The application's own view of the switch: a loop of the cheapest syscall
  * an application issues. Each call's latency is measured, so the longest gap
  * is the pause the switch produced as this process felt it. The distribution
@@ -558,6 +570,8 @@ int main(int argc, char **argv)
 		return pass(argv[2]);
 	if (argc == 2 && !strcmp(argv[1], "block"))
 		return block();
+	if (argc == 3 && !strcmp(argv[1], "switch"))
+		return switch_mark(argv[2]);
 	return 2;
 }
 

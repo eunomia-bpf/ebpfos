@@ -22,6 +22,7 @@ FAILS = (
     ('global_change', 'a change confined to one cgroup reaches no other'),
     ('deferred_inconsistency', 'deferred work completes under one composition'),
     ('shared_object_crosses', 'an object opened in one scope is read in another'),
+    ('deferred_crossed_switch', 'deferred work is queued before a switch and completes after it'),
 )
 
 
@@ -296,6 +297,17 @@ def main():
             record('shared_object_crosses', 'pass' if done == len(crossing) else 'fail',
                    '%d of %d phases read one descriptor across the two cgroups '
                    '(SCM_RIGHTS, reader in the other scope)' % (done, len(crossing)))
+
+    if args.run and (args.run / 'scoped.csv').is_file():
+        timed = [row for row in run if row.get('deferred_crossed_switch') in ('True', 'False')]
+        if timed:
+            crossed = sum(1 for row in timed if row['deferred_crossed_switch'] == 'True')
+            record('deferred_crossed_switch', 'pass' if crossed == len(timed) else 'fail',
+                   '%d of %d phases queued deferred work before the switch and completed it '
+                   'after (probe clock)' % (crossed, len(timed)))
+        else:
+            record('deferred_crossed_switch', 'unknown',
+                   'this run recorded no switch boundary; the ordering needs one')
 
     if args.pair and args.pair.is_file():
         pair = json.loads(args.pair.read_text())
