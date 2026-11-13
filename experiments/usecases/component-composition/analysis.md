@@ -5273,6 +5273,22 @@ another call site: `set_memory_nx` (`0xffffffff81288b70`) calls
 batch-entry mapping is per site, and the entry a boot takes decides which
 exported copies it can reach.
 
+**The entries are branch-target dispatchers, and the trap is a fall-through.**
+Both linked batch entries contain conditional branches whose targets are inside
+the copy symbols — `batch_000_entry_1005` (linked, `0xffffffff81b80120`) has
+`je …__4_1+0x1ec`, `je …__0_1+0x11`, `jl …__1_1+0x2`, `je …__0_1+0x2`, and
+`batch_003_entry_1156` has the same shape. So a linked entry decides which copy
+runs, by branch. But **no branch in the linked 1005 body targets
+`0xffffffff81b8039f`**, the trapped address: enumerating every target in
+`0xffffffff81b80120`–`0xffffffff81b80530` gives `…017c, …01d3, …01f9, …0219,
+…0228, …0252, …030b, …0311, …, …037e, …03c1, …03e4` and others, and `…039f` is
+not among them. The way to `…039f` is the fall-through from the guard's
+`jne …+0x22` at `…0387` not being taken. So the trap is a **guard that
+evaluated false**, reached in line, not a branch that landed on a trap by
+mistake — which is consistent with everything measured about the registers
+(`EFLAGS` IF clear, `RDI` 0) and rules out "a dispatcher jumped into a trap
+fragment" as the explanation.
+
 **And the split does not survive a check of the linked body.** The
 `.__bpf_native_*` symbols are the per-function exported copies; the code a
 caller actually runs is the linked `start_kernel` at `0xffffffff82fa7f00`, and
