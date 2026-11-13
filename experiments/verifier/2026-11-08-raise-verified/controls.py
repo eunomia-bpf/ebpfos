@@ -503,8 +503,12 @@ def field_group(tree, output, report, baseline, rank=0):
                     # follows the unit numbers rather than the cohort size: a
                     # single window over a thousands-wide cohort OOM-killed its
                     # guest and lost every entry (2026-11-13).
+                    # Two concurrent loads per guest: eight inside one 4 GiB
+                    # guest made the guest OOM-kill load workers, which costs
+                    # the entry's verdict and reads as an unexplained
+                    # incomplete (2026-11-13).
                     '--config',str(tree/'kernel.config'),'--source-config',str(tree/'kernel.config'),
-                    '--jobs',str(min(jobs,8)),'--memory-mib','4096'],check=True)
+                    '--jobs',str(min(jobs,6)),'--load-jobs','2','--memory-mib','4096'],check=True)
     before={row['function']:row for row in csv.DictReader((baseline/'entries.csv').open())}
     after=list(csv.DictReader((output/'verification/entries.csv').open()))
     with (output/'comparison.csv').open('w') as stream:
