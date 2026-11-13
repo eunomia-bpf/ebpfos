@@ -3708,3 +3708,17 @@ composition behaviour; the four-family run (`agent-four-20261113`) extends the
 family count, and the correctness results come from the dedicated runs above
 because a boot that runs 214 LTP cases in three passes is not a composition
 boot.
+
+All four holder rules are confirmed for `lo_ioctl`, on the same evidence used
+for the other three families:
+
+| rule | evidence |
+|---|---|
+| direct call site | `drivers/block/loop.c:1705` in `loop_control_ioctl` |
+| component row | `components.csv` has `function:lo_ioctl` |
+| no undefined `.str` | `llvm-nm-18 units/0_24025/program.o` → 0; the unit is `stage: compiled` with no error |
+| body changes | the pair records `functions: ["lo_ioctl"]` for v6.12, and the two `prepared/` objects differ (`62db24525925` against `acc49e80a7a2`) |
+
+So a failed driver publication would be a reachability finding, not a holder
+mistake — the same distinction that separated the `tcp_ioctl` attempt from
+`inet_hash_connect`.
