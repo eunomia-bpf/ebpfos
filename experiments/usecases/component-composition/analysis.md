@@ -4939,12 +4939,14 @@ page-attribute change, before any window runs, and whether a given boot hits it
 is not under the harness's control — the same binary survived at 15:59 and
 panicked three times between 16:29 and 16:49.
 
-Four attempts have now been spent on it (740, 741, 744 and the pre-15:13
-716). **"Some boots survive" understates it**: across the shared export results
-between the first panic at 15:59 and 17:00, 94 of roughly 9,000 boots survived
-— about 1 %. So the honest reading is that the 15:13 image fails almost always,
-728's survival was the lucky one, and a retry is worth a slot only once the
-image is fixed. Native does not have the construct at all:
+Four attempts had been spent on it at that point (740, 741, 744 and the
+pre-15:13 716). The survival figure first written here — 94 of roughly 9,000
+boots between 15:59 and 17:00, "about 1 %" — **was wrong**, and the corrected
+census below supersedes it: those survivors were boots of `native.bzImage`,
+which the same harness runs from the same directory. Taking the kernel from each
+boot's receipt `argv`, every `aot.bzImage` boot after 15:13:31 panics and every
+one before it succeeds. So the 15:13 image fails **every** boot rather than
+almost every one, and a retry is worth a slot only once the image is rebuilt. Native does not have the construct at all:
 `native.vmlinux`'s `change_page_attr_set_clr` is plain code with no
 `_batch_000_entry_1005_*` specializations.
 
@@ -5255,7 +5257,7 @@ Three checks, each excluding a candidate:
 1. No boot printed `WARN(!irqs_disabled(), "Interrupts were enabled early")`
    (`init/main.c:1100`) — checked in 728's surviving serial and in a clean
    export boot, zero occurrences. So interrupts were correctly *off* inside
-   `start_kernel`'s `:985`–`:1102` window and correctly *on* at the moment that
+   `start_kernel`'s `:985`–`:1102` window (the flag's own lifetime, set at `:985` and cleared at `:1102`) and correctly *on* at the moment that
    `WARN` ran, which means `local_irq_enable()` at `:1103` did execute. The
    fault is therefore created **after** `start_kernel`, not inside it.
 2. Nothing in the source between there and `mark_rodata_ro` asks to hold
