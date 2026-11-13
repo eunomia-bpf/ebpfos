@@ -4992,6 +4992,24 @@ function through a native sequence traps. `change_page_attr_set_clr` is one of
 the mixed three, which is why exactly one of its sequences (`_4_1`) has real
 `clflush` code and the panic happened to reach a trapping one.
 
+### The control that rules out "the source really traps"
+
+A trapping sequence could simply mirror a function that traps in source. It does
+not. Taking 30 sampled `.__bpf_native_*` sequences and keeping those that start
+with `ud2`, then looking the same function up in `native.vmlinux` (the plain
+kernel built from the same tree):
+
+| | count |
+|---|---|
+| trapping sequences whose function exists in native | 20 |
+| **native body is ordinary code** | **12** |
+| native body is also `ud2` | 1 |
+
+So for 12 of 20, the function is perfectly ordinary code in the native build and
+a trap in the aot image — the trap is introduced on the aot side, not inherited
+from the source. (The one that legitimately traps is `BUG_func`, whose whole
+body is `ud2; leave; ret` in both, which is what a `BUG()` body should be.)
+
 **What is established, and what is not.** Established: the bodies are fine;
 the trapping entries are `ud2` as their first and only instruction before the
 epilogue; which sequences trap is fixed; and the panic is `mark_rodata_ro`
