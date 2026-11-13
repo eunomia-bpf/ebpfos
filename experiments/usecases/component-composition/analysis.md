@@ -2633,3 +2633,40 @@ This is the composition claim (M10) in the form the brief asks for: two
 differently-written bodies of two real kernel functions, authored by an agent
 for its own scope, running in one process's cgroup at the same time, while a
 second unmodified process keeps the image's bodies and neither process stops.
+
+## Three families in one boot: scheduler, file systems, network (2026-11-13)
+
+C1 asks for file-system, network and scheduling components in one boot. Three
+unrolled versions were published into one process's cgroup at once:
+`alloc_pid` (scheduler), `filemap_get_entry` (file systems) and `tcp_ack`
+(network, 12,688 → 19,072 bytes with one of its closure's two methods changed).
+
+| phase | component | rc | linked | restored | continuing | executed |
+|---|---|---|---:|---:|---|---:|
+| left-c0-0 | alloc_pid | 0 | 1 | 1 | true | 1 |
+| right-c0-0 | alloc_pid | 0 | 1 | 1 | true | 1 |
+| left-c1-0 | filemap_get_entry | 0 | 1 | 1 | true | 1 |
+| right-c1-0 | filemap_get_entry | 0 | 1 | 1 | true | 0 |
+| left-c2-0 | tcp_ack | **1** | 0 | 0 | true | 0 |
+| right-c2-0 | tcp_ack | **1** | 0 | 0 | true | 0 |
+| … same shape for rounds 1 and 2 | | | | | | |
+
+**12 of 18 phases published and restored; `tcp_ack` failed in all six**, both
+cgroups, every round, with its own applications still running. The verifier's
+reason is exact:
+
+```
+verified rejection	tcp_ack	-13
+access beyond struct sock at off 1400 size 4
+```
+
+So the unrolled `tcp_ack` reads four bytes past the end of `struct sock`, the
+verifier refuses it, and the component stays with the image's body. That is the
+designed behaviour — a version the verifier refuses runs trustworthily rather
+than natively — and it is a **defect in that one transformation**, not in the
+composition: the same mechanism published `alloc_pid` and `filemap_get_entry`
+in every phase.
+
+The pattern across the two working components is unchanged from the earlier
+runs: `alloc_pid` executes in **both** cgroups (both processes fork), and
+`filemap_get_entry` executes only in the selected cgroup, 3 of 3 rounds.
