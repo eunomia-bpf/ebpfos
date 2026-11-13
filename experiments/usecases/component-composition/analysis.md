@@ -2674,3 +2674,30 @@ mechanism published `alloc_pid` and `filemap_get_entry` in every phase.
 The pattern across the two working components is unchanged from the earlier
 runs: `alloc_pid` executes in **both** cgroups (both processes fork), and
 `filemap_get_entry` executes only in the selected cgroup, 3 of 3 rounds.
+
+### Why the network component did not load: an undefined string constant
+
+`inet_addr_is_any` is verified in the image and its unroll changes code
+(744 → 720 bytes), so it was substituted for `tcp_ack` in the three-family
+pair. Its phases returned `rc 1` in both cgroups with:
+
+```
+libbpf: prog 'inet_addr_is_any': BPF program load failed: -ENOENT
+ldimm64 failed to find the address for kernel symbol '.str.1.28998'.
+```
+
+Measured cause: both its baseline and candidate packages carry **one undefined
+`.str` symbol** (`llvm-nm … | grep -c " U \.str"` = 1), while the two
+components that load carry **0**. The difference is the closure: this holder's
+two-method closure contains `_printk.ebpfos.va.0`, which needs a string
+constant, and the version's packaging leaves that constant undefined so no
+object supplies its address.
+
+That is the same class as the specialization arm's string-extern defect, now
+reached through `version.py`'s path rather than the source-proposal path, and
+it is why the third family needs either a holder whose closure needs no string
+or a fix to the constant handling.
+
+The scheduler and file-system components again published and restored in all
+**12** of their phases with the same execution pattern — `alloc_pid` in both
+cgroups, `filemap_get_entry` only in the selected one.
