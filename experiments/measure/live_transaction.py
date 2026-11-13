@@ -281,11 +281,33 @@ def main():
                     # The launch payload is rebuildable scratch (60 MB per
                     # guest); raw keeps only the receipts, which is what the
                     # summary reads.
-                    guest(work, raw/arm/label, inputs/(kernel+'.bzImage'), supplied, launch(mode, args.progress), 'run',
-                          memory_mib=4096, timeout_seconds=timeout or args.timeout, retire_staging=True,
-                          staging_root=Path(control)/'staging',
-                          kernel_args='loglevel=7' if args.only and args.split == 1 else '',
-                          extra_qemu_args=['-qmp', f'unix:{socket},server=on,wait=off'] if mode else [])
+                    # `timeout_seconds` is the console's *inactivity* bound, so a
+                    # guest whose workload keeps talking never trips it. The wall
+                    # bound below is what stops a piece that neither publishes nor
+                    # goes quiet (measured 2026-11-13: thirty minutes, 0 receipts,
+                    # guests at 100% CPU).
+                    bound = timeout or args.timeout
+                    box = {}
+                    def boot():
+                        try:
+                            guest(work, raw/arm/label, inputs/(kernel+'.bzImage'), supplied,
+                                  launch(mode, args.progress), 'run',
+                                  memory_mib=4096, timeout_seconds=bound, retire_staging=True,
+                                  staging_root=Path(control)/'staging',
+                                  kernel_args='loglevel=7' if args.only and args.split == 1 else '',
+                                  extra_qemu_args=['-qmp', f'unix:{socket},server=on,wait=off'] if mode else [])
+                        except BaseException as error:      # noqa: BLE001 - reported by the caller
+                            box['error'] = error
+                    worker = threading.Thread(target=boot, daemon=True)
+                    worker.start()
+                    # The guest's own inactivity bound plus its export, and no
+                    # more: a piece still running after this is a failed piece,
+                    # which the isolation halves like any other failure.
+                    worker.join(bound + 60)
+                    if worker.is_alive():
+                        print('guest wall bound', arm, label, bound + 60, flush=True)
+                    elif 'error' in box:
+                        raise box['error']
                 finally:
                     stop.set()
                     if mode:
