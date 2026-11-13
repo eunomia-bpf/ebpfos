@@ -80,6 +80,12 @@ storage or constant-pool binding. Retaining the actual string and bug-table
 relocation is required; substituting a guessed symbol or dropping metadata
 would not establish the original sequence's behavior.
 
+The completed state-preserving union (including TRAP) contains 1,353 entries
+and took 198 seconds: 17 verified, 703 rejected, 476 incomplete and 157 load
+infrastructure failures. Its baseline had zero verified entries, giving 17
+gains and zero losses. This cohort overlaps the TRAP cohort and must not be
+summed with it. [preserving-subset.csv](preserving-subset.csv) retains every row.
+
 The scalar-update fixture revealed that an entry's bounded scalar memory
 argument is `PTR_TO_MEM`, while the initial rule covered `PTR_TO_BTF_ID`.
 Kernel `90628abb31` extends the existing ordinary typed read/write rules to
