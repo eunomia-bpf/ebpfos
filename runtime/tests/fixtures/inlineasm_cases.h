@@ -17,7 +17,7 @@ extern struct static_key_false inlineasm_codegen_key;
 	X(x87_abs) X(x87_add) X(x87_generic) X(x87_push) X(x87_sincos) X(x87_status) \
 	X(x87_aliases) X(x87_extended) X(x87_extended_goto) X(indirect_call) X(modifier_fallback) \
 	X(full_register_name) X(x87_input_goto) X(aligned_frame) X(alignstack) X(frame_addresses)
-#define INLINEASM_DECLARE(name) unsigned long inlineasm_case_##name(void *context);
+#define INLINEASM_DECLARE(name) unsigned long inlineasm_case_##name(struct inlineasm_input *context);
 INLINEASM_CASE_LIST(INLINEASM_DECLARE)
 #undef INLINEASM_DECLARE
 #define INLINEASM_FN __attribute__((__noinline__, __used__, __no_instrument_function__)) unsigned long
@@ -38,7 +38,7 @@ typedef union {
 	struct { unsigned long fraction; unsigned short exponent; } raw;
 } inlineasm_extended;
 
-INLINEASM_FN inlineasm_case_indirect_call(void *context)
+INLINEASM_FN inlineasm_case_indirect_call(struct inlineasm_input *context)
 {
 	struct inlineasm_input *input = context;
 	unsigned long result, argument = input->value;
@@ -49,7 +49,7 @@ INLINEASM_FN inlineasm_case_indirect_call(void *context)
 	return result ^ input->counter;
 }
 
-INLINEASM_FN inlineasm_case_modifier_fallback(void *context)
+INLINEASM_FN inlineasm_case_modifier_fallback(struct inlineasm_input *context)
 {
 	struct inlineasm_input *input = context;
 	unsigned long result = input->value, other = input->value ^ 0x55;
@@ -59,7 +59,7 @@ INLINEASM_FN inlineasm_case_modifier_fallback(void *context)
 	return result;
 }
 
-INLINEASM_FN inlineasm_case_full_register_name(void *context)
+INLINEASM_FN inlineasm_case_full_register_name(struct inlineasm_input *context)
 {
 	struct inlineasm_input *input = context;
 	unsigned int result;
@@ -69,7 +69,7 @@ INLINEASM_FN inlineasm_case_full_register_name(void *context)
 	return input->value + result;
 }
 
-INLINEASM_SSE INLINEASM_FN inlineasm_case_aligned_frame(void *context)
+INLINEASM_SSE INLINEASM_FN inlineasm_case_aligned_frame(struct inlineasm_input *context)
 {
 	struct inlineasm_input *input = context;
 	unsigned long local __attribute__((aligned(32))) = input->value, observed_fp;
@@ -90,7 +90,7 @@ capture:
 	return input->words[0] ^ input->words[1] ^ tag;
 }
 
-INLINEASM_SSE INLINEASM_FN inlineasm_case_x87_input_goto(void *context)
+INLINEASM_SSE INLINEASM_FN inlineasm_case_x87_input_goto(struct inlineasm_input *context)
 {
 	struct inlineasm_input *input = context;
 	inlineasm_double a = {.bits = 0x3ff0000000000000UL | input->value << 20};
@@ -105,7 +105,7 @@ done:
 	return input->value ^ tag;
 }
 
-INLINEASM_SSE INLINEASM_FN inlineasm_case_x87_abs(void *context)
+INLINEASM_SSE INLINEASM_FN inlineasm_case_x87_abs(struct inlineasm_input *context)
 {
 	struct inlineasm_input *input = context;
 	inlineasm_double a = {.bits = 0xbff0000000000000UL | input->value << 20};
@@ -113,7 +113,7 @@ INLINEASM_SSE INLINEASM_FN inlineasm_case_x87_abs(void *context)
 	input->words[0] = a.bits;
 	return a.bits;
 }
-INLINEASM_SSE INLINEASM_FN inlineasm_case_x87_add(void *context)
+INLINEASM_SSE INLINEASM_FN inlineasm_case_x87_add(struct inlineasm_input *context)
 {
 	struct inlineasm_input *input = context;
 	inlineasm_double a = {.bits = 0x3ff0000000000000UL | input->value << 20};
@@ -122,7 +122,7 @@ INLINEASM_SSE INLINEASM_FN inlineasm_case_x87_add(void *context)
 	input->words[0] = r.bits;
 	return r.bits ^ (r.bits >> 32);
 }
-INLINEASM_SSE INLINEASM_FN inlineasm_case_x87_generic(void *context)
+INLINEASM_SSE INLINEASM_FN inlineasm_case_x87_generic(struct inlineasm_input *context)
 {
 	struct inlineasm_input *input = context;
 	inlineasm_double a = {.bits = 0x3ff0000000000000UL | input->value << 20};
@@ -131,7 +131,7 @@ INLINEASM_SSE INLINEASM_FN inlineasm_case_x87_generic(void *context)
 	input->words[0] = a.bits;
 	return a.bits ^ (a.bits >> 32);
 }
-INLINEASM_SSE INLINEASM_FN inlineasm_case_x87_push(void *context)
+INLINEASM_SSE INLINEASM_FN inlineasm_case_x87_push(struct inlineasm_input *context)
 {
 	struct inlineasm_input *input = context;
 	inlineasm_double a = {.bits = 0x3ff0000000000000UL | input->value << 20}, r;
@@ -139,7 +139,7 @@ INLINEASM_SSE INLINEASM_FN inlineasm_case_x87_push(void *context)
 	input->words[0] = r.bits;
 	return r.bits;
 }
-INLINEASM_SSE INLINEASM_FN inlineasm_case_x87_sincos(void *context)
+INLINEASM_SSE INLINEASM_FN inlineasm_case_x87_sincos(struct inlineasm_input *context)
 {
 	struct inlineasm_input *input = context;
 	inlineasm_double a = {.bits = 0x3ff0000000000000UL | input->value << 20}, c, s;
@@ -148,7 +148,7 @@ INLINEASM_SSE INLINEASM_FN inlineasm_case_x87_sincos(void *context)
 	input->words[1] = s.bits;
 	return c.bits ^ s.bits;
 }
-INLINEASM_SSE INLINEASM_FN inlineasm_case_x87_status(void *context)
+INLINEASM_SSE INLINEASM_FN inlineasm_case_x87_status(struct inlineasm_input *context)
 {
 	struct inlineasm_input *input = context;
 	inlineasm_double a = {.bits = 0x3ff0000000000000UL | input->value << 20};
@@ -157,7 +157,7 @@ INLINEASM_SSE INLINEASM_FN inlineasm_case_x87_status(void *context)
 	input->words[0] = status;
 	return status;
 }
-INLINEASM_SSE INLINEASM_FN inlineasm_case_x87_aliases(void *context)
+INLINEASM_SSE INLINEASM_FN inlineasm_case_x87_aliases(struct inlineasm_input *context)
 {
 	struct inlineasm_input *input = context;
 	union { float value; unsigned int bits; } f;
@@ -167,7 +167,7 @@ INLINEASM_SSE INLINEASM_FN inlineasm_case_x87_aliases(void *context)
 	input->words[1] = d.bits;
 	return input->words[0] ^ input->words[1];
 }
-INLINEASM_SSE INLINEASM_FN inlineasm_case_x87_extended(void *context)
+INLINEASM_SSE INLINEASM_FN inlineasm_case_x87_extended(struct inlineasm_input *context)
 {
 	struct inlineasm_input *input = context;
 	inlineasm_extended a = {.raw = {0x8000000000000000UL | input->value, 0xbfff}};
@@ -176,7 +176,7 @@ INLINEASM_SSE INLINEASM_FN inlineasm_case_x87_extended(void *context)
 	__builtin_memcpy(input->words, &a.value, 10);
 	return input->words[0] ^ input->words[1];
 }
-INLINEASM_SSE INLINEASM_FN inlineasm_case_x87_extended_goto(void *context)
+INLINEASM_SSE INLINEASM_FN inlineasm_case_x87_extended_goto(struct inlineasm_input *context)
 {
 	struct inlineasm_input *input = context;
 	inlineasm_extended a = {.raw = {0x8000000000000000UL | input->value, 0xbfff}};
@@ -191,7 +191,7 @@ capture:
 	return input->words[0] ^ input->words[1] ^ tag;
 }
 
-INLINEASM_SSE INLINEASM_FN inlineasm_case_vector_bytes(void *context)
+INLINEASM_SSE INLINEASM_FN inlineasm_case_vector_bytes(struct inlineasm_input *context)
 {
 	struct inlineasm_input *input = context;
 	inlineasm_bytes value, add = {1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16};
@@ -201,7 +201,7 @@ INLINEASM_SSE INLINEASM_FN inlineasm_case_vector_bytes(void *context)
 	return input->words[0] ^ input->words[1];
 }
 
-__attribute__((target("sse2,mmx"))) INLINEASM_FN inlineasm_case_vector_operands(void *context)
+__attribute__((target("sse2,mmx"))) INLINEASM_FN inlineasm_case_vector_operands(struct inlineasm_input *context)
 {
 	struct inlineasm_input *input = context;
 	unsigned long packed = input->value, delta = input->counter;
@@ -214,7 +214,7 @@ __attribute__((target("sse2,mmx"))) INLINEASM_FN inlineasm_case_vector_operands(
 	input->words[1] = value[1];
 	return input->words[0] ^ input->words[1];
 }
-INLINEASM_SSE INLINEASM_FN inlineasm_case_vector_early(void *context)
+INLINEASM_SSE INLINEASM_FN inlineasm_case_vector_early(struct inlineasm_input *context)
 {
 	struct inlineasm_input *input = context;
 	inlineasm_words left = {input->value, 0x12345678, 0xfedcba98, input->words[1]};
@@ -224,7 +224,7 @@ INLINEASM_SSE INLINEASM_FN inlineasm_case_vector_early(void *context)
 	__builtin_memcpy(input->words, &result, sizeof(result));
 	return input->words[0] ^ input->words[1];
 }
-INLINEASM_SSE INLINEASM_FN inlineasm_case_vector_goto(void *context)
+INLINEASM_SSE INLINEASM_FN inlineasm_case_vector_goto(struct inlineasm_input *context)
 {
 	struct inlineasm_input *input = context;
 	inlineasm_vector value = {input->value, input->words[1]}, other = {17, 0xfedcba9876543211UL};
@@ -238,7 +238,7 @@ capture:
 	__builtin_memcpy(input->words, &value, sizeof(value));
 	return input->words[0] ^ input->words[1] ^ tag;
 }
-INLINEASM_SSE INLINEASM_FN inlineasm_case_float_operands(void *context)
+INLINEASM_SSE INLINEASM_FN inlineasm_case_float_operands(struct inlineasm_input *context)
 {
 	struct inlineasm_input *input = context;
 	union { float value; unsigned int bits; } a = {.bits = 0x7fc12345U ^ input->value};
@@ -247,7 +247,7 @@ INLINEASM_SSE INLINEASM_FN inlineasm_case_float_operands(void *context)
 	input->words[0] = a.bits;
 	return a.bits;
 }
-INLINEASM_SSE INLINEASM_FN inlineasm_case_double_operands(void *context)
+INLINEASM_SSE INLINEASM_FN inlineasm_case_double_operands(struct inlineasm_input *context)
 {
 	struct inlineasm_input *input = context;
 	union { double value; unsigned long bits; } a = {.bits = 0x7ff812345678abcdUL ^ input->value};
@@ -257,7 +257,7 @@ INLINEASM_SSE INLINEASM_FN inlineasm_case_double_operands(void *context)
 	return a.bits ^ (a.bits >> 32);
 }
 
-INLINEASM_FN inlineasm_case_vector_clobber(void *context)
+INLINEASM_FN inlineasm_case_vector_clobber(struct inlineasm_input *context)
 {
 	struct inlineasm_input *input = context;
 	unsigned long value = input->value ^ 0xfedcba9876543211UL;
@@ -268,7 +268,7 @@ INLINEASM_FN inlineasm_case_vector_clobber(void *context)
 	return input->words[0] ^ (input->words[1] + input->value);
 }
 
-INLINEASM_FN inlineasm_case_named_registers(void *context)
+INLINEASM_FN inlineasm_case_named_registers(struct inlineasm_input *context)
 {
 	struct inlineasm_input *input = context;
 	unsigned long sp = inlineasm_native_sp, fp = inlineasm_native_fp, asm_sp, asm_fp;
@@ -286,7 +286,7 @@ INLINEASM_FN inlineasm_case_named_registers(void *context)
 	return input->value ^ input->words[0] ^ input->words[1];
 }
 
-INLINEASM_FN inlineasm_case_frame_addresses(void *context)
+INLINEASM_FN inlineasm_case_frame_addresses(struct inlineasm_input *context)
 {
 	struct inlineasm_input *input = context;
 	unsigned long frame, address, caller_frame;
@@ -306,7 +306,7 @@ INLINEASM_FN inlineasm_case_frame_addresses(void *context)
 	return local ^ input->words[0] ^ input->words[1];
 }
 
-INLINEASM_FN inlineasm_case_binding(void *context)
+INLINEASM_FN inlineasm_case_binding(struct inlineasm_input *context)
 {
 	struct inlineasm_input *input = context;
 	unsigned long result;
@@ -316,7 +316,7 @@ INLINEASM_FN inlineasm_case_binding(void *context)
 		: "rbx", "r10", "r11", "r12", "r13", "r14", "r15", "cc");
 	return result;
 }
-INLINEASM_FN inlineasm_case_register_map(void *context)
+INLINEASM_FN inlineasm_case_register_map(struct inlineasm_input *context)
 {
 	unsigned long a, b, c, d, e, g;
 	register unsigned long f asm("r8"), h asm("r13"), i asm("r14"), j asm("r15"), k asm("r9");
@@ -326,7 +326,7 @@ INLINEASM_FN inlineasm_case_register_map(void *context)
 		  "=b"(g), "=r"(h), "=r"(i), "=r"(j), "=r"(k));
 	return a + 3*b + 5*c + 7*d + 11*e + 13*f + 17*g + 19*h + 23*i + 29*j + 31*k;
 }
-INLINEASM_FN inlineasm_case_scratch_goto(void *context)
+INLINEASM_FN inlineasm_case_scratch_goto(struct inlineasm_input *context)
 {
 	struct inlineasm_input *input = context;
 	register unsigned long result asm("r11") = input->value;
@@ -336,7 +336,7 @@ INLINEASM_FN inlineasm_case_scratch_goto(void *context)
 odd:
 	return result ^ 0x40;
 }
-INLINEASM_FN inlineasm_case_flag_goto(void *context)
+INLINEASM_FN inlineasm_case_flag_goto(struct inlineasm_input *context)
 {
 	unsigned long value = ((struct inlineasm_input *)context)->value;
 	unsigned char carry;
@@ -345,7 +345,7 @@ INLINEASM_FN inlineasm_case_flag_goto(void *context)
 set:
 	return (value + carry) ^ 0x40;
 }
-INLINEASM_FN inlineasm_case_accumulator_choice(void *context)
+INLINEASM_FN inlineasm_case_accumulator_choice(struct inlineasm_input *context)
 {
 	unsigned long value = ((struct inlineasm_input *)context)->value;
 	unsigned int small = value;
@@ -354,14 +354,14 @@ INLINEASM_FN inlineasm_case_accumulator_choice(void *context)
 	asm volatile("addl $7,%k0" : "+A"(small) : : "cc");
 	return value + small;
 }
-INLINEASM_FN inlineasm_case_memory_high(void *context)
+INLINEASM_FN inlineasm_case_memory_high(struct inlineasm_input *context)
 {
 	struct inlineasm_input *input = context;
 	unsigned long result;
 	asm volatile("movq %H1,%0" : "=r"(result) : "m"(input->words));
 	return result;
 }
-INLINEASM_FN inlineasm_case_wide_accumulator_pair(void *context)
+INLINEASM_FN inlineasm_case_wide_accumulator_pair(struct inlineasm_input *context)
 {
 	struct inlineasm_input *input = context;
 	unsigned __int128 product;
@@ -371,7 +371,7 @@ INLINEASM_FN inlineasm_case_wide_accumulator_pair(void *context)
 	input->words[1] = product >> 64;
 	return input->words[0] ^ input->words[1] * 0x9e3779b9UL;
 }
-INLINEASM_FN inlineasm_case_wide_pair_goto(void *context)
+INLINEASM_FN inlineasm_case_wide_pair_goto(struct inlineasm_input *context)
 {
 	struct inlineasm_input *input = context;
 	unsigned __int128 value = (unsigned __int128)(input->value & 1) << 64 | input->words[1];
@@ -386,7 +386,7 @@ capture:
 	input->words[1] = value >> 64;
 	return (input->words[0] + 3 * input->words[1]) ^ tag;
 }
-INLINEASM_FN inlineasm_case_wide_register_group(void *context)
+INLINEASM_FN inlineasm_case_wide_register_group(struct inlineasm_input *context)
 {
 	struct inlineasm_input *input = context;
 	unsigned __int128 value = (unsigned __int128)input->words[1] << 64 | input->value;
@@ -395,7 +395,7 @@ INLINEASM_FN inlineasm_case_wide_register_group(void *context)
 	input->words[1] = value >> 64;
 	return input->words[0] ^ input->words[1] * 5;
 }
-INLINEASM_FN inlineasm_case_constraint_columns(void *context)
+INLINEASM_FN inlineasm_case_constraint_columns(struct inlineasm_input *context)
 {
 	unsigned long result, immediate, value = ((struct inlineasm_input *)context)->value;
 	/* The variable needs the second column; the literal can use the first.
@@ -406,13 +406,13 @@ INLINEASM_FN inlineasm_case_constraint_columns(void *context)
 	asm volatile("" : "+a,d"(result));
 	return (result ^ immediate) & 0x7fffffff;
 }
-INLINEASM_FN inlineasm_case_high_byte(void *context)
+INLINEASM_FN inlineasm_case_high_byte(struct inlineasm_input *context)
 {
 	unsigned long result, value = ((struct inlineasm_input *)context)->value;
 	asm volatile("movzbl %h1,%k0" : "=Q"(result) : "Q"(value));
 	return result;
 }
-INLINEASM_FN inlineasm_case_fixed_high_aliases(void *context)
+INLINEASM_FN inlineasm_case_fixed_high_aliases(struct inlineasm_input *context)
 {
 	struct inlineasm_input *input = context;
 	volatile unsigned char *bytes = (volatile unsigned char *)input->words;
@@ -445,25 +445,25 @@ capture:
 	bytes[7] = high & 1;
 	return input->words[0] ^ tag;
 }
-INLINEASM_FN inlineasm_case_legacy_registers(void *context)
+INLINEASM_FN inlineasm_case_legacy_registers(struct inlineasm_input *context)
 {
 	unsigned long result, value = ((struct inlineasm_input *)context)->value;
 	asm volatile("movq %1,%0; addq $7,%0" : "=R"(result) : "R"(value) : "cc");
 	return result & 0x7fffffff;
 }
-INLINEASM_FN inlineasm_case_atomic(void *context)
+INLINEASM_FN inlineasm_case_atomic(struct inlineasm_input *context)
 {
 	struct inlineasm_input *input = context;
 	unsigned long delta = input->value & 7;
 	asm volatile("lock xaddq %0,%1" : "+r"(delta), "+m"(input->counter) : : "memory", "cc");
 	return delta ^ input->counter;
 }
-INLINEASM_FN inlineasm_case_barrier(void *context)
+INLINEASM_FN inlineasm_case_barrier(struct inlineasm_input *context)
 {
 	asm volatile("mfence" : : : "memory");
 	return ((struct inlineasm_input *)context)->value;
 }
-INLINEASM_FN inlineasm_case_readonly_literal(void *context)
+INLINEASM_FN inlineasm_case_readonly_literal(struct inlineasm_input *context)
 {
 	struct inlineasm_input *input = context;
 	unsigned long result;
@@ -474,25 +474,25 @@ INLINEASM_FN inlineasm_case_readonly_literal(void *context)
 		: "i"("native literal!!"), "r"(input->value & 15) : "memory");
 	return result;
 }
-INLINEASM_FN inlineasm_case_irq(void *context)
+INLINEASM_FN inlineasm_case_irq(struct inlineasm_input *context)
 {
 	unsigned long flags;
 	asm volatile("pushfq; popq %0; cli; pushq %0; popfq" : "=&r"(flags) : : "memory", "cc");
 	return (flags >> 9) & 1;
 }
-INLINEASM_FN inlineasm_case_cpuid(void *context)
+INLINEASM_FN inlineasm_case_cpuid(struct inlineasm_input *context)
 {
 	unsigned int a, b, c, d;
 	asm volatile("cpuid" : "=a"(a), "=b"(b), "=c"(c), "=d"(d) : "0"(0), "2"(0) : "cc");
 	return (a ^ b ^ c ^ d) & 0x7fffffffU;
 }
-INLINEASM_FN inlineasm_case_msr(void *context)
+INLINEASM_FN inlineasm_case_msr(struct inlineasm_input *context)
 {
 	unsigned int low, high;
 	asm volatile("rdmsr" : "=a"(low), "=d"(high) : "c"(0xc0000080U));
 	return low ^ high;
 }
-INLINEASM_FN inlineasm_case_static_key(void *context)
+INLINEASM_FN inlineasm_case_static_key(struct inlineasm_input *context)
 {
 	asm goto("1: .byte 0x0f,0x1f,0x44,0,0\n"
 		 ".pushsection __jump_table,\"aw\"\n.balign 8\n"
@@ -502,7 +502,7 @@ INLINEASM_FN inlineasm_case_static_key(void *context)
 enabled:
 	return 22;
 }
-INLINEASM_FN inlineasm_case_alternative(void *context)
+INLINEASM_FN inlineasm_case_alternative(struct inlineasm_input *context)
 {
 	unsigned long result;
 	asm volatile("1: movl $1,%%eax\n2:\n"
@@ -511,7 +511,7 @@ INLINEASM_FN inlineasm_case_alternative(void *context)
 		 ".byte 2b-1b,4b-3b\n.popsection\n" : "=a"(result));
 	return result;
 }
-INLINEASM_FN inlineasm_case_sections(void *context)
+INLINEASM_FN inlineasm_case_sections(struct inlineasm_input *context)
 {
 	unsigned long result, value = ((struct inlineasm_input *)context)->value;
 	asm volatile(".pushsection .inlineasm.state,\"aw\",@nobits\n.balign 64\n"
@@ -524,7 +524,7 @@ INLINEASM_FN inlineasm_case_sections(void *context)
 		 : "=a"(result) : "D"(value) : "memory", "cc");
 	return result;
 }
-INLINEASM_FN inlineasm_case_exception(void *context)
+INLINEASM_FN inlineasm_case_exception(struct inlineasm_input *context)
 {
 	unsigned long result, address = ((struct inlineasm_input *)context)->words[0];
 	asm volatile("1: movq (%1),%0\n2:\n.pushsection .fixup,\"ax\"\n"

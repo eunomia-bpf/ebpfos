@@ -24,7 +24,7 @@ struct inlineasm_request {
 	u32 fd, enabled;
 	u64 input, native, actual, memory_match, registers_match, irq_match;
 };
-struct inlineasm_case { const char *name; unsigned long (*function)(void *); };
+struct inlineasm_case { const char *name; unsigned long (*function)(struct inlineasm_input *); };
 #define CASE(name) { #name, inlineasm_case_##name },
 static const struct inlineasm_case cases[] = { INLINEASM_CASE_LIST(CASE) };
 #ifdef INLINEASM_AOT
