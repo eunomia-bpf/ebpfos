@@ -5217,3 +5217,9 @@ release relative (`loop_add`).
 The inputs these need are all retained: the 214 LTP binaries and 125 selftests
 in the earlier runs' `staging/`, and the four components' packages under
 `raw/components/`. Nothing here has to be rebuilt to check a number.
+
+**These commands were run as written before being quoted here**: the
+`--rederive` line re-derived 717 from its retained output, and the `judge.py`
+line produced its eleven criteria plus the one `unknown`. The two commands that
+need a boot were checked against their parsers' own signatures rather than
+launched, since a boot needs an idle host.
