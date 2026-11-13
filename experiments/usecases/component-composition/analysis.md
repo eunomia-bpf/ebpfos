@@ -4,6 +4,11 @@ Question (paper row C1): can a whole component be replaced and composed per
 process? The conditions the claim is judged on are listed below with where
 each one is measured; the sections after them give the raw observations.
 
+The table below is the design-time condition list. **The current answer, one
+row per clause of the deliverable with the run that settles it, is "M10 status
+against the claim's clauses" at the end of this file** — that is the table to
+quote.
+
 | condition | result | where |
 |---|---|---|
 | versions change behaviour, not tunables | **27** components with two bodies that both compile and differ in emitted code; each changes exactly one definition, verified per component. **On the widened pool this must be re-done at closure width**: no reached holder's closure differs whole against one release, so a version takes each file's text from the furthest release the image's headers accept (v6.16 for 31 of 36 files of the ext4_file_write_iter closure) | "The corrected pool in one boot", "Three selection defects", "The widened pool, and what a version must differ across" |
