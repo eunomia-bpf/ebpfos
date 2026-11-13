@@ -16,6 +16,8 @@
     "table": "shmem_file_operations",
     "slot": "read",
     "admission": true,
+    "exercise": true,
+    "measure": false,
     "guest_memory_mib": 3072,
     "variants": {
       "generic": {"specialized": false, "optimization": "O2"},
