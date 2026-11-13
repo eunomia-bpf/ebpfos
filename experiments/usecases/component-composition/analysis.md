@@ -4394,18 +4394,26 @@ neither is a composition failure:
    rows — 26,157 such rows exist in the batches, so the field is present and
    populated, and it was my earlier key that was wrong):
 
-   | component | tier | `error` | `log_level` | cause | class |
-   |---|---|---|---|---|---|
-   | `filemap_get_entry` | trusted | −13 (`-EACCES`) | 4 | `R6 invalid mem access 'scalar'` | `pointer_provenance` |
-   | `alloc_pid` | trusted | −13 | 4 | `R6 invalid mem access 'scalar'` | `pointer_provenance` |
-   | `loop_add` | trusted | −13 | 4 | `R6 invalid mem access 'scalar'` | `pointer_provenance` |
-   | `change_page_attr_set_clr` | trusted | −13 | 4 | `invalid access to memory, mem_size=8 off=8 size=8` | `memory_bounds` |
+   **The numbers to use are the run's own**, from each phase's
+   `*.transaction.json.gz` in job 714, because those are the loads the claim is
+   about. They supersede the export batch's manifest rows, which I first quoted
+   here and which named the wrong fourth function (`change_page_attr_set_clr` is
+   the *panic's* function, not one of the four components):
 
-   So all four are **verifier refusals** with the log at level 4, and the four
-   split three-to-one: three are the same class — a register the verifier holds
-   as a plain scalar where a pointer is dereferenced (`pointer_provenance`) —
-   and one is a bounds complaint on an 8-byte access at offset 8
-   (`memory_bounds`). `verified_error` is `-EACCES` for all four, i.e. the
+   | component | tier | `verified_error` | rejection (first line) |
+   |---|---|---|---|
+   | `alloc_pid` | trusted | −13 | `R6 invalid mem access 'trusted_ptr_or_null_'` |
+   | `filemap_get_entry` | trusted | −22 | `program of this type cannot use helper bpf_unspec#0` |
+   | `loop_add` | trusted | −13 | `The function sprintf with variable args is unsupported.` |
+   | `inet_hash_connect` | **verified** | 0 | — |
+
+   So the four split three trusted and one verified, and the three refusals are
+   **three different causes**, not one: a pointer-provenance complaint, the
+   `bpf_unspec#0` helper gap, and the variadic-`sprintf` ABI. That matters
+   because it reverses what I wrote above from the export manifest — there, the
+   three all showed `R6 invalid mem access 'scalar'` with class
+   `pointer_provenance`, which is the text for a *different* load of the same
+   functions. The runtime record is the one that describes this claim. `verified_error` is `-EACCES` for all four, i.e. the
    verifier's own error, not a load or JIT failure. The `class` column is
    reproducible from the recorded text with the repository's own classifier
    (`tools/eval/whole_image/verifier_diagnostics.py`):
