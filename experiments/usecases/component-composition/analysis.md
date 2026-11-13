@@ -4221,3 +4221,17 @@ that carry no call (the probe runs only for the driver's row) read as failures:
 4 of 16 with every one of the four served. It now counts the phases that
 produced an answer. 713 still reads 1 of 16 under the same code, so its own
 early exit is still visible.
+
+### The composition cost with all four components (job 716)
+
+682's 0.9965–1.0069 was measured on the three-family pair, before the driver
+component existed. `composed-perf-20261113c` (job 716) is the same balanced
+ABBA measurement on `pair-four-loopadd-20261113`, so the paper's composition
+cost is measured on the pair the composition claim actually uses.
+
+It was submitted with load average 5.71 and three `qemu-system` processes from
+other lanes, which is inside neither of the conditions recorded for a definitive
+number (below ~2 and zero). It is therefore read by its own `ratio_cv`: a mode
+whose spread exceeds 0.10 prints that its median is not resolvable at that
+spread, and 682 stays the quiet-host measurement for the three families until a
+quiet window gives the four-component number the same way.
