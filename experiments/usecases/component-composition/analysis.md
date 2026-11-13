@@ -4873,6 +4873,18 @@ boot takes. A guest can therefore survive, which is worth knowing: the
 composition cost may be measurable on this image, and it was not host noise
 that made 740 and 741 fail but a deterministic path in those two boots.
 
+The panic is **early boot**, not workload: 741's own serial has zero `COMPOSE`
+markers and one `linked`, and its trace is `mark_rodata_ro` → `kernel_init`
+exactly as 728's retry. So the trigger is inside `mark_rodata_ro`'s
+page-attribute change, before any window runs, and whether a given boot hits it
+is not under the harness's control. Native does not have the construct at all:
+`native.vmlinux`'s `change_page_attr_set_clr` is plain code with no
+`_batch_000_entry_1005_*` specializations.
+
+A retry therefore has a real chance of completing, and job 742 is one: the same
+cost measurement, submitted again, with its own `ratio_cv` to say whether the
+window it landed in was usable.
+
 ### The trap is not one bad body: about half the compiled natives are `ud2` stubs
 
 Reading the exported symbols in `inputs/aot.vmlinux` (15:13) settles what the
