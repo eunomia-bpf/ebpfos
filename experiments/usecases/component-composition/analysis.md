@@ -4048,3 +4048,43 @@ helper, a 64-bit static binary with no libc, and it returns 0 on this host
 `agent-loopadd-boot-20261113` is the boot that carries it, with the other
 three families unchanged, so the driver clause's answer will come from a
 published-body witness in both cgroups rather than from an exec success.
+
+### The helper reached the driver, and `loop_add` was still not entered
+
+`agent-loopadd-boot-20261113` (job 705) fired the three families and not the
+driver: `left-c3`/`right-c3` `hardware_hit False` at 4096 B in both rounds,
+while the loader log records `linked 1` and `restored 1` in both c3 phases, so
+`loop_add` **was** published and merely not called. The helper's output was
+empty, which said nothing about why.
+
+`agent-loopadd2-boot-20261113` (job 708) made the helper report its own stage,
+and the answer is exact — identical in every phase:
+
+```
+loop-ctl free index 1
+rc=0
+```
+
+So the helper opened `/dev/loop-control`, the ioctl succeeded, and the driver
+replied. The ioctl was `LOOP_CTL_GET_FREE`, and `loop_control_get_free()`
+(`drivers/block/loop.c:2191`) walks the idr and returns the first `Lo_unbound`
+device — it calls `loop_add(-1)` only when none is free. The image creates
+`CONFIG_BLK_DEV_LOOP_MIN_COUNT=8` devices at boot, so the pool is never
+exhausted and `loop_add` is never called. The witness was correct to stay
+silent; the **ioctl was wrong for the purpose**, not the helper and not the
+publication.
+
+`LOOP_CTL_ADD` (`0x4C80`) is the command that calls `loop_add(parm)`
+unconditionally (`loop.c:2222`). The helper now requests index 32, past the
+boot pool, so a device is really allocated — and because the variant gives an
+explicit index different behaviour (no idle-worker timer, a quarter of the
+transfer cap), the call exercises the changed branch rather than the unchanged
+one. Proved on this host: `loop-ctl added index 32`, rc 0.
+
+`agent-loopadd3-boot-20261113` is the boot that carries it.
+
+This is the fifth form of the same lesson, now on the ioctl rather than the
+call kind: **a witness firing needs the executed path to include the published
+function, not merely a syscall that names the same driver.** The probe's own
+output is what distinguishes "the path was taken" from "a nearby path was
+taken" — an exit status of 0 alone would have read as success here.
