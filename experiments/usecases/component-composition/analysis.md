@@ -4930,9 +4930,11 @@ is not under the harness's control — the same binary survived at 15:59 and
 panicked three times between 16:29 and 16:49.
 
 Four attempts have now been spent on it (740, 741, 744 and the pre-15:13
-716). The measurement is worth retrying only while an idle moment coincides
-with a boot that survives; three consecutive failures at load ~25 suggest the
-two conditions have not coincided since. Native does not have the construct at all:
+716). **"Some boots survive" understates it**: across the shared export results
+between the first panic at 15:59 and 17:00, 94 of roughly 9,000 boots survived
+— about 1 %. So the honest reading is that the 15:13 image fails almost always,
+728's survival was the lucky one, and a retry is worth a slot only once the
+image is fixed. Native does not have the construct at all:
 `native.vmlinux`'s `change_page_attr_set_clr` is plain code with no
 `_batch_000_entry_1005_*` specializations.
 
