@@ -142,7 +142,41 @@ when discussing that cohort; they must not be added to those earlier figures.
 The initial alternatives source intersection restricted every other source
 opcode to the already-implemented set and selected only one entry. The affected
 incident cohort is now selected automatically from every definition carrying
-CLAC, STAC or LFENCE, including mixed source forms; its final result is pending.
+CLAC, STAC or LFENCE, including mixed source forms. That 265-entry cohort
+completed in 61 seconds: three verified, 226 rejected, 22 incomplete and 14
+infrastructure failures, with three gains and zero losses against the complete
+baseline. [alternatives-subset.csv](alternatives-subset.csv) retains each row.
+Its mixed source forms can overlap other incident cohorts; these numbers are
+not additive and do not isolate the alternative rule from all earlier opcode
+rules in the same tested kernel.
+
+Native `8ea8aef8fd` passed the fixed sample and the existing trap controls, six
+literal controls in five seconds and ten architectural-register controls in
+four seconds. Read-only PROGBITS data under `.rodata`/`.rodata.*` can accompany
+the proof; writable data, other allocation kinds and executable literal data
+stay outside it. This supplies the kernel side of the proposed compiler literal
+binding repair; it does not recover the already-externalized source strings.
+
+The fixed-register RDMSR, WRMSR, CPUID, RDTSC and RDTSCP rules consume actual
+input registers, preserve unaffected registers and expose hardware outputs only
+as zero-extended 32-bit scalars. The output-width rule follows the instruction
+definitions in the [Intel instruction-set reference](https://www.intel.com/content/dam/www/public/us/en/documents/manuals/64-ia-32-architectures-software-developer-vol-2b-manual.pdf).
+The load-only fixture retains C frontend debug/type information, then explicitly
+binds the hardware registers in its saved LLVM IR before the real BPF backend
+emits the native bytes. Incorrect bindings, unsupported instruction streams and
+dereferencing a hardware scalar are refused. CPU configuration, feature and
+exception-context obligations remain the original Linux source's; these tests
+do not execute MSR accesses or establish those system-wide obligations.
+
+The architecture incident cohort completed in 58 seconds: 290 entries, 21
+verified, 251 rejected, 12 incomplete and six infrastructure failures, giving
+21 gains and zero losses from its zero-verified baseline.
+[arch-subset.csv](arch-subset.csv) preserves the verdicts. Calls printed as
+`unknown#456` or `unknown#488` in several remaining failures are native record
+offsets, not demonstrated legacy helper IDs: the retained IR still carries
+RDMSR/WRMSR with exception tables. Those returning fault paths require a separate
+proof. The earlier compiler-owner diagnostic conjecture was corrected with this
+evidence before requesting a producer change.
 
 Limits: source/context options B and D remain assumptions. The returning UD2
 continuation preserves the interrupted register/stack state; fatal traps are

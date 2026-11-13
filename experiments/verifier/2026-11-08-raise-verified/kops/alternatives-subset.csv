@@ -1,0 +1,266 @@
+function,before,after,first_diagnostic
+ktime_get_raw_ts64,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+handle_futex_death,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+lock_pi_update_atomic,rejected,rejected,invalid func unknown#1384
+poll_select_finish,rejected,rejected,invalid func unknown#2088
+ioctl_fsgetxattr,rejected,rejected,R1 invalid mem access 'scalar'
+blkdev_ioctl,rejected,rejected,"R4 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+_copy_from_iter,rejected,rejected,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first"
+uart_get_iso7816_config,incomplete,incomplete,no terminating verifier diagnostic (last instruction: memory store)
+__x64_sys_getrlimit,rejected,rejected,invalid func unknown#1384
+put_timespec64,rejected,rejected,invalid func unknown#792
+__x64_sys_gettimeofday,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+ktime_get_raw_fast_ns,rejected,rejected,"R6 is ptr_tk_fast invalid variable offset: off=8, var_off=(0x0; 0x38)"
+handle_exit_race,rejected,rejected,unreachable insn 26
+bpf_prog_array_copy_to_user,rejected,rejected,R0 invalid mem access 'scalar'
+btf_get_info_by_fd,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+fault_in_writeable,rejected,rejected,R1 invalid mem access 'scalar'
+__x64_sys_copy_file_range,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+fiemap_fill_next_extent,rejected,rejected,"R7 pointer arithmetic on user_untrusted_ptr_or_null_ prohibited, null-check it first"
+__x64_sys_pselect6,rejected,rejected,unreachable insn 65
+__x64_sys_statmount,rejected,rejected,sleepable global function copy_mnt_id_req() called in non-sleepable prog
+create_elf_tables,rejected,rejected,invalid func unknown#1384
+copy_folio_from_iter_atomic,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+copy_user_flushcache,rejected,rejected,"R2 pointer arithmetic on mem_or_null prohibited, null-check it first"
+ptrace_request,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+__x64_sys_times,rejected,rejected,"R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+get_device_system_crosststamp,rejected,rejected,R2 invalid mem access 'scalar'
+bpf_verifier_vlog,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.4.30662'.
+__htab_map_lookup_and_delete_batch,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__x64_sys_statfs64,rejected,rejected,invalid func unknown#792
+fscontext_read,rejected,rejected,invalid func unknown#592
+kfifo_copy_to_user,rejected,rejected,invalid func unknown#1496
+kernel_termios_to_user_termio,rejected,rejected,invalid func unknown#792
+xfpregs_set,rejected,rejected,R1 invalid mem access 'scalar'
+copy_regset_to_user,rejected,rejected,"R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_event_query_prog_array,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+__x64_sys_mincore,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+filldir,rejected,rejected,R1 invalid mem access 'scalar'
+__x64_sys_fstatfs,rejected,rejected,invalid func unknown#792
+strncpy_from_user,rejected,rejected,unreachable insn 62
+tty_ioctl,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.9.26551'.
+__x64_sys_clock_adjtime,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+__x64_sys_sched_getparam,rejected,rejected,invalid func unknown#1048
+ktime_get_with_offset,rejected,rejected,invalid func unknown#704
+futex_wake_op,rejected,rejected,R6 !read_ok
+__x64_sys_fstatfs64,rejected,rejected,invalid func unknown#792
+strnlen_user,rejected,rejected,unreachable insn 43
+__x64_sys_shmctl,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+__x64_sys_getitimer,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__x64_sys_sched_getattr,rejected,rejected,invalid func unknown#1048
+__timekeeping_advance,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+generic_map_delete_batch,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+filldir64,rejected,rejected,R1 invalid mem access 'scalar'
+__x64_sys_ustat,rejected,rejected,invalid func unknown#792
+proc_pid_readlink,rejected,rejected,invalid func unknown#1496
+read_tsc,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+copy_fpstate_to_sigframe,rejected,rejected,R9 invalid mem access 'ptr_or_null_'
+__x64_sys_setitimer,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+ktime_get_ts64,rejected,rejected,invalid func unknown#704
+timekeeping_forward_now,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+bpf_prog_test_run_syscall,rejected,rejected,R1 invalid mem access 'ptr_or_null_'
+generic_map_update_batch,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+copy_compat_iovec_from_user,rejected,rejected,unreachable insn 28
+csum_and_copy_from_user,rejected,verified,no terminating verifier diagnostic
+__x64_sys_sigaltstack,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+__x64_sys_prctl,rejected,rejected,R0 !read_ok
+ktime_get_real_ts64_mg,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+futex_wait_multiple_setup,rejected,rejected,unreachable insn 201
+generic_map_lookup_batch,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+bpf_vlog_reverse_ubuf,rejected,rejected,"R9 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+handle_mm_fault,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+copy_iovec_from_user,rejected,rejected,unreachable insn 24
+csum_and_copy_to_user,rejected,verified,no terminating verifier diagnostic
+fpu__restore_sig,rejected,rejected,"R9 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+ktime_get_mono_fast_ns,rejected,rejected,"R6 is ptr_tk_fast invalid variable offset: off=8, var_off=(0x0; 0x38)"
+bpf_check_btf_line,incomplete,incomplete,no terminating verifier diagnostic
+ktime_get_update_offsets_now,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+futex_wait_setup,rejected,rejected,unreachable insn 176
+bpf_check_btf_info_early,incomplete,incomplete,no terminating verifier diagnostic
+__x64_sys_newuname,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+ktime_get_snapshot,rejected,rejected,invalid func unknown#704
+bpf_check,incomplete,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.674.9927'.
+__x64_sys_fcntl,rejected,rejected,R1 invalid mem access 'scalar'
+__x64_sys_getcwd,rejected,rejected,"R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+pidfd_ioctl,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+check_zeroed_user,rejected,rejected,unreachable insn 46
+__x64_sys_capget,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__x64_sys_rt_sigprocmask,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+__x64_sys_sigpending,rejected,rejected,invalid func unknown#792
+override_release,rejected,rejected,The sequence of 65537 jumps is too complex.
+__x64_sys_sched_getaffinity,rejected,rejected,invalid func unknown#792
+delay_halt,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+x64_setup_rt_frame,rejected,rejected,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+bpf_check_btf_info,incomplete,incomplete,no terminating verifier diagnostic
+cp_old_stat,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+simple_read_from_buffer,rejected,rejected,"R0 pointer arithmetic on mem_or_null prohibited, null-check it first"
+mem_rw,rejected,rejected,R3 cannot write into rdonly_untrusted_mem
+_copy_to_user,rejected,rejected,invalid func unknown#792
+__x64_sys_waitid,rejected,rejected,invalid func unknown#792
+__x64_sys_msgctl,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+syslog_print,rejected,rejected,R1 must be referenced or trusted
+put_old_timespec32,rejected,rejected,invalid func unknown#792
+ktime_get_raw,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+map_lookup_and_delete_elem,rejected,rejected,R1 invalid mem access 'scalar'
+__x64_sys_ioctl,rejected,rejected,R5 invalid mem access 'scalar'
+__x64_sys_splice,rejected,rejected,R6 invalid mem access 'scalar'
+__x64_sys_file_getattr,rejected,rejected,sleepable global function do_getname() called in non-sleepable prog
+procfs_procmap_ioctl,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.9.32596'.
+iov_iter_zero,rejected,rejected,invalid func unknown#792
+trace_clock_x86_tsc,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__x64_sys_rt_sigpending,rejected,rejected,invalid func unknown#792
+__x64_sys_sigprocmask,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+__x64_sys_uname,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+prctl_get_auxv,rejected,rejected,"R5 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+timekeeping_resume,rejected,rejected,R7 is ptr_list_head invalid negative access: off=-56
+finalize_log,incomplete,incomplete,no terminating verifier diagnostic
+core_sys_select,rejected,rejected,R2 invalid mem access 'ptr_or_null_'
+do_getxattr,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.4.20831'.
+proc_pid_cmdline_read,rejected,rejected,R1 is ptr_inode invalid negative access: off=-72
+_copy_from_user,rejected,rejected,invalid func unknown#792
+delay_tsc,rejected,rejected,invalid func unknown#912
+__x64_sys_rt_sigaction,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+__x64_sys_olduname,rejected,rejected,invalid func unknown#1384
+syscall_user_dispatch_get_config,rejected,rejected,invalid func unknown#792
+ktime_get_real_ts64,rejected,rejected,invalid func unknown#704
+bpf_obj_get_info_by_fd,rejected,rejected,R3 invalid mem access 'scalar'
+copy_to_user_nofault,rejected,rejected,invalid func unknown#1384
+copy_fsxattr_to_user,rejected,rejected,invalid func unknown#792
+uart_get_rs485_config,rejected,rejected,invalid func unknown#792
+copy_siginfo_to_user,rejected,rejected,invalid func unknown#792
+timekeeping_suspend,rejected,rejected,R1 invalid mem access 'scalar'
+tracing_buffers_read,rejected,rejected,R1 invalid mem access 'scalar'
+copy_from_user_nofault,rejected,rejected,invalid func unknown#1840
+_copy_to_iter,rejected,rejected,"R2 pointer arithmetic on mem_or_null prohibited, null-check it first"
+uart_set_rs485_config,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+copy_from_user_nmi,rejected,rejected,R0 !read_ok
+__x64_sys_gethostname,rejected,rejected,"R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__x64_sys_sysinfo,rejected,rejected,invalid func unknown#792
+ktime_get_real_fast_ns,rejected,rejected,"R6 is ptr_tk_fast invalid variable offset: off=8, var_off=(0x0; 0x38)"
+futex_lock_pi_atomic,rejected,rejected,unreachable insn 194
+bpf_prog_stream_read,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+rdtsc_ordered,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+cp_new_stat,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+elf_load,rejected,rejected,invalid func unknown#1976
+uart_set_iso7816_config,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+__x64_sys_old_getrlimit,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+syslog_print_all,rejected,rejected,R1 must be referenced or trusted
+put_old_itimerspec32,rejected,rejected,invalid func unknown#792
+fixup_pi_owner,rejected,rejected,unreachable insn 136
+do_sys_poll,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+ns_ioctl,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+_copy_from_iter_nocache,rejected,rejected,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first"
+msr_event_start,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+check_tsc_warp,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__x64_sys_prlimit64,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+put_itimerspec64,rejected,rejected,invalid func unknown#792
+__x64_sys_adjtimex,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+bpf_iter_link_fill_link_info,rejected,rejected,R1 invalid mem access 'scalar'
+fault_in_readable,rejected,rejected,unreachable insn 37
+readlink_copy,rejected,rejected,invalid func unknown#1496
+insn_fetch_from_user_inatomic,rejected,rejected,invalid func unknown#792
+bpf_copy_to_user,rejected,rejected,invalid func unknown#2200
+perf_read,rejected,rejected,R6 !read_ok
+listxattr,rejected,rejected,invalid func unknown#1496
+seq_buf_to_user,rejected,rejected,invalid func unknown#1496
+msr_event_update,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+devkmsg_read,rejected,rejected,invalid func unknown#592
+futex_requeue,rejected,rejected,unreachable insn 638
+map_lookup_elem,rejected,rejected,R1 invalid mem access 'scalar'
+bpf_token_get_info_by_fd,rejected,rejected,invalid func unknown#792
+__x64_sys_listmount,rejected,rejected,sleepable global function copy_mnt_id_req() called in non-sleepable prog
+read_zero,rejected,rejected,invalid func unknown#792
+__x64_sys_getrusage,rejected,rejected,invalid func unknown#1384
+__x64_sys_semctl,rejected,rejected,invalid func unknown#6616
+tk_setup_internals,rejected,rejected,R1 cannot write into rdonly_mem
+get_futex_key,rejected,rejected,unreachable insn 226
+perf_ioctl,rejected,rejected,R6 !read_ok
+cp_statx,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+environ_read,rejected,rejected,R3 cannot write into rdonly_untrusted_mem
+copy_mc_to_user,rejected,verified,no terminating verifier diagnostic
+__x64_sys_wait4,rejected,rejected,invalid func unknown#792
+ptrace_readdata,rejected,rejected,invalid func unknown#1624
+ktime_get,rejected,rejected,invalid func unknown#704
+trace_user_fault_read,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+bpf_prog_test_run_tracing,rejected,rejected,invalid func unknown#792
+bpf_mprog_query,rejected,rejected,invalid func unknown#1496
+kernel_termios_to_user_termios_1,rejected,rejected,invalid func unknown#792
+map_get_next_key,rejected,rejected,R1 invalid mem access 'scalar'
+bpf_seq_read,rejected,rejected,invalid func unknown#592
+do_pipe2,rejected,rejected,invalid func unknown#792
+fillonedir,rejected,rejected,R1 invalid mem access 'scalar'
+__x64_sys_statfs,rejected,rejected,invalid func unknown#792
+kernel_termios_to_user_termios,rejected,rejected,invalid func unknown#792
+fill_readbuf,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.18.27051'.
+put_cmsg,rejected,rejected,R1 cannot write into rdonly_untrusted_mem
+sk_get_filter,incomplete,incomplete,no terminating verifier diagnostic
+inet_gifconf,rejected,rejected,invalid func unknown#1496
+ip_mc_msfget,incomplete,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.31339'.
+ethtool_self_test,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+ip_mc_gsfget,incomplete,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.31339'.
+bpf_test_finish,rejected,rejected,invalid func unknown#1496
+ethtool_get_regs,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+bpf_prog_offload_info_fill,rejected,rejected,The sequence of 65537 jumps is too complex.
+ext4_getfsmap_format,rejected,rejected,"R2 pointer arithmetic on user_untrusted_ptr_or_null_ prohibited, null-check it first"
+bpf_ctx_finish,rejected,rejected,invalid func unknown#792
+ethtool_get_wol,rejected,rejected,invalid func unknown#792
+ethtool_get_link_ksettings,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.30619'.
+bpf_struct_ops_test_run,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+ethtool_reset,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+get_phy_tunable,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+put_user_ifreq,rejected,rejected,invalid func unknown#792
+move_addr_to_user,rejected,rejected,invalid func unknown#1496
+sock_map_bpf_prog_query,rejected,rejected,R1 invalid mem access 'scalar'
+ethtool_get_eee,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.5.30636'.
+ethtool_get_sset_info,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+ethtool_get_rxfh_indir,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+ethtool_get_fecparam,rejected,rejected,invalid func unknown#1496
+ethtool_get_link,rejected,rejected,invalid func unknown#792
+raw_getsockopt,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+ethtool_get_rxfh,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+ethtool_get_per_queue_coalesce,rejected,rejected,invalid func unknown#792
+ethtool_set_rxfh,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+ethtool_get_coalesce,rejected,rejected,invalid func unknown#792
+ethtool_get_features,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+bpf_prog_test_run_raw_tp,rejected,rejected,R3 invalid mem access 'untrusted_ptr_or_null_'
+ethtool_get_strings,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+ethtool_get_dump_flag,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+netlink_getsockopt,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+ethtool_get_ringparam,rejected,rejected,invalid func unknown#792
+ethtool_get_one_feature,rejected,rejected,invalid func unknown#1496
+ethtool_get_any_eeprom,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+ethtool_get_pauseparam,rejected,rejected,invalid func unknown#792
+ethtool_get_channels,rejected,rejected,invalid func unknown#792
+arp_ioctl,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+do_sock_getsockopt,incomplete,incomplete,no terminating verifier diagnostic
+dev_set_hwtstamp,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+ethtool_get_dump_data,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+netns_bpf_prog_query,rejected,rejected,"R9 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+store_msg,rejected,rejected,invalid func unknown#792
+dev_get_hwtstamp,rejected,incomplete,no terminating verifier diagnostic (last instruction: memory store)
+ethtool_get_stats,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+ethtool_get_ts_info,incomplete,incomplete,no terminating verifier diagnostic (last instruction: memory store)
+sk_getsockopt,incomplete,incomplete,no terminating verifier diagnostic
+ethtool_get_perm_addr,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+ethtool_get_module_info,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+dev_ethtool,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.30619'.
+do_ip_getsockopt,incomplete,incomplete,no terminating verifier diagnostic
+do_tcp_getsockopt,incomplete,incomplete,no terminating verifier diagnostic
+sock_ioctl,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.12.28057'.
+ethtool_get_settings,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.30619'.
+ethtool_get_tunable,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+ext4_ioctl,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.3.32566'.
+sock_ioctl_inout,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+groups_to_user,incomplete,incomplete,no terminating verifier diagnostic
+ip_get_mcast_msfilter,incomplete,incomplete,no terminating verifier diagnostic
+sock_getbindtodevice,incomplete,incomplete,no terminating verifier diagnostic
+ethtool_get_phy_stats,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+udp_lib_getsockopt,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+lo_ioctl,rejected,rejected,invalid func unknown#5152
+loop_validate_file,rejected,rejected,R3 is ptr_file invalid negative access: off=-648
+ep_eventpoll_ioctl,rejected,rejected,invalid func unknown#792
+ep_try_send_events,rejected,rejected,invalid func unknown#592
+aio_read_events,rejected,rejected,invalid func unknown#592
+copy_to_sockptr_offset,incomplete,incomplete,no terminating verifier diagnostic
+ethtool_rxnfc_copy_to_user,rejected,rejected,invalid func unknown#4984
+copy_to_sockptr,incomplete,incomplete,no terminating verifier diagnostic

@@ -15,3 +15,7 @@ kernel,run,family,entries,expected_verified,actual_verified,rejected,incomplete,
 6722da5d98,656,percpu_rmw_controls,10,6,6,4,0,0,4,pass
 6722da5d98,656,alternatives_controls,12,6,6,6,0,0,4,pass
 6722da5d98,656,percpu_rmw_source_subset,334,,59,246,3,26,21,13_additional_verified_zero_losses
+6722da5d98,657,alternatives_incident_source_subset,265,,3,226,22,14,61,3_verified_gains_zero_losses_mixed_cohort
+8ea8aef8fd,659,literal_controls,6,2,2,4,0,0,5,pass
+8ea8aef8fd,659,architectural_controls,10,5,5,5,0,0,4,pass
+8ea8aef8fd,659,architectural_incident_source_subset,290,,21,251,12,6,58,21_verified_gains_zero_losses_mixed_cohort

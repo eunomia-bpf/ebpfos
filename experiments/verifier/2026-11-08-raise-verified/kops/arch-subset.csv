@@ -1,0 +1,291 @@
+function,before,after,first_diagnostic
+intel_pmu_nhm_enable_all,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+intel_pmu_pebs_disable,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+knc_pmu_enable_all,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+intel_pmu_lbr_read_64,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+pt_config_start,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+ktime_get_raw_ts64,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+x86_gsbase_write_cpu_inactive,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+rdtsc,rejected,verified,no terminating verifier diagnostic
+fpu__init_system_xstate,rejected,rejected,R2 cannot write into rdonly_mem
+amd_fill_cpuid4_info,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+gds_select_mitigation,rejected,rejected,R1 cannot write into rdonly_mem
+tsx_enable,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+msr_set_bit,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+entropy_timer,rejected,rejected,access beyond struct timer_list at off 40 size 4
+x86_perf_event_set_period,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+knc_pmu_enable_event,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+p4_pmu_init,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+pt_handle_status,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+fpu__clear_user_states,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+setup_xstate_cache,rejected,rejected,R1 cannot write into rdonly_mem
+cacheinfo_hygon_init_llc_id,rejected,verified,no terminating verifier diagnostic
+update_gds_msr,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+save_microcode_in_initrd,rejected,rejected,R3 invalid mem access 'scalar'
+tsc_store_and_check_tsc_adjust,rejected,rejected,invalid func unknown#456
+ktime_get_raw_fast_ns,rejected,rejected,"R6 is ptr_tk_fast invalid variable offset: off=8, var_off=(0x0; 0x38)"
+msr_clear_bit,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+perf_clear_dirty_counters,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+amd_pmu_test_overflow_status,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+amd_pmu_lbr_init,rejected,verified,no terminating verifier diagnostic
+check_msr,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+intel_pmu_lbr_reset_64,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+pt_event_start,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+zhaoxin_pmu_enable_event,rejected,rejected,invalid func unknown#456
+do_arch_prctl_64,rejected,rejected,invalid func unknown#1048
+check_null_seg_clears_base,rejected,rejected,invalid func unknown#456
+umwait_init,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+init_zhaoxin,rejected,rejected,invalid func unknown#1920
+__apply_microcode_amd,rejected,rejected,R3 pointer arithmetic with >>= operator prohibited
+get_device_system_crosststamp,rejected,rejected,R2 invalid mem access 'scalar'
+native_read_msr_safe,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+intel_pmu_disable_all,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+intel_pmu_handle_irq,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+x86_pmu_disable_event,rejected,rejected,invalid func unknown#456
+intel_pmu_enable_bts,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+intel_pmu_lbr_reset,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+zhaoxin_pmu_disable_event,rejected,rejected,invalid func unknown#456
+speculation_ctrl_update,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+restore_fpregs_from_fpstate,rejected,rejected,invalid func unknown#456
+__apply_microcode,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+reload_ucode_amd,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+apic_is_x2apic_enabled,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+perf_ibs_handle_irq,rejected,rejected,"R6 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+intel_pmu_snapshot_arch_branch_stack,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+intel_pmu_disable_bts,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+native_calibrate_tsc,rejected,incomplete,no terminating verifier diagnostic
+__xstate_dump_leaves,rejected,verified,no terminating verifier diagnostic
+init_scattered_cpuid_features,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+identify_cpu,rejected,rejected,"invalid access to memory, mem_size=336 off=336 size=1"
+cpu_select_mitigations,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+init_counter_refs,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+umwait_cpu_offline,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+init_ia32_feat_ctl,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+amd_set_dr_addr_mask,rejected,verified,no terminating verifier diagnostic
+find_patch,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+ktime_get_with_offset,rejected,rejected,invalid func unknown#704
+__wrmsrq,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+intel_pmu_snapshot_branch_stack,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+intel_pmu_lbr_restore,rejected,rejected,"invalid access to memory, mem_size=16 off=32 size=8"
+native_calibrate_cpu_early,rejected,rejected,invalid func unknown#488
+set_cpuid_faulting,rejected,rejected,invalid func unknown#456
+check_xtile_data_against_struct,rejected,rejected,The sequence of 65537 jumps is too complex.
+microcode_loader_disabled,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+__timekeeping_advance,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+x86_fsbase_write_cpu,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__rdmsr_on_cpu,rejected,rejected,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed
+insn_get_seg_base,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+amd_pmu_v2_snapshot_branch_stack,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+intel_pmu_disable_event,rejected,rejected,invalid func unknown#5936
+intel_pmu_lbr_save,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__p4_pmu_enable_event,rejected,rejected,"invalid access to memory, mem_size=1288 off=1772 size=4"
+read_tsc,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+syscall_init,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+ktime_get_ts64,rejected,rejected,invalid func unknown#704
+timekeeping_forward_now,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+x86_fsbase_read_cpu,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__rdmsr,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+intel_pmu_lbr_sched_task,rejected,rejected,invalid func unknown#1616
+fpu__resume_cpu,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+cpu_init_exception_handling,rejected,rejected,invalid func unknown#456
+umwait_update_control_msr,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+staging_available,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+delay_with_tsc,rejected,rejected,infinite loop detected at insn 9
+hpet_counting,rejected,rejected,infinite loop detected at insn 9
+l1d_flush_evaluate,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+ktime_get_real_ts64_mg,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+add_interrupt_randomness,rejected,verified,no terminating verifier diagnostic
+amd_pmu_cpu_starting,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+perf_ibs_start,rejected,rejected,R7 invalid mem access 'untrusted_ptr_or_null_'
+intel_pmu_arch_lbr_init,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '__func__.static_key_enable.30865'.
+fpu__restore_sig,rejected,rejected,"R9 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+switch_gdt_and_percpu_base,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+slv_set_max_freq_ratio,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+init_intel,rejected,rejected,invalid func unknown#1408
+ktime_get_mono_fast_ns,rejected,rejected,"R6 is ptr_tk_fast invalid variable offset: off=8, var_off=(0x0; 0x38)"
+clockevents_program_event,rejected,rejected,invalid func unknown#1544
+perf_ibs_stop,rejected,rejected,invalid func unknown#456
+intel_pmu_read_event,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+intel_pmu_arch_lbr_reset,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+p6_pmu_disable_all,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__switch_to_xtra,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+parse_topology,rejected,verified,no terminating verifier diagnostic
+cpu_detect_cache_sizes,rejected,verified,no terminating verifier diagnostic
+cpu_init,rejected,rejected,invalid func unknown#456
+skx_set_max_freq_ratio,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+intel_detect_tlb,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+ktime_get_update_offsets_now,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__rdmsr_safe_on_cpu,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+intel_pmu_save_and_restart,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__intel_pmu_enable_all,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+p6_pmu_enable_all,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__show_regs,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.11.32351'.
+knl_set_max_freq_ratio,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+intel_unlock_cpuid_leafs,rejected,verified,no terminating verifier diagnostic
+collect_cpu_info_amd,rejected,rejected,invalid func unknown#488
+ktime_get_snapshot,rejected,rejected,invalid func unknown#704
+delay_halt,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+x86_pmu_disable_all,rejected,rejected,"R9 is ptr___percpu_layout invalid variable offset: off=0, var_off=(0x144f0; 0x8)"
+icl_update_topdown_event,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+p6_pmu_enable_event,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+parse_legacy,rejected,rejected,Func#1 ('__ebpfos_scalar_computation.parse_legacy') is safe for any args that match its prototype
+core_set_max_freq_ratio,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+microcode_bsp_resume,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+add_timer_randomness,rejected,verified,no terminating verifier diagnostic
+amd_pmu_lbr_read,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+intel_pmu_pebs_enable_all,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+knc_pmu_disable_event,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+p4_pmu_handle_irq,rejected,rejected,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+intel_pt_handle_vmx,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+setup_real_mode,rejected,rejected,"R4 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+x86_fsbase_read_task,rejected,rejected,invalid func unknown#592
+tsc_read_refs,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+detect_art,rejected,rejected,invalid func unknown#488
+arch_post_acpi_subsys_init,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '__func__.static_key_enable.30865'.
+init_xstate_size,rejected,verified,no terminating verifier diagnostic
+init_amd_cacheinfo,rejected,rejected,The sequence of 65537 jumps is too complex.
+intel_collect_cpu_info,rejected,rejected,invalid func unknown#488
+check_tsc_sync_target,rejected,rejected,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+pat_cpu_init,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+ktime_get_raw,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+lpit_read_residency_counter_us,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+calibrate_delay,rejected,rejected,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+perf_msr_probe,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+icl_set_topdown_event_period,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+perf_restore_debug_store,rejected,rejected,"R3 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+p6_pmu_disable_event,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+zhaoxin_pmu_disable_fixed,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+cyc2ns_init_boot_cpu,rejected,verified,no terminating verifier diagnostic
+cpu_detect,rejected,verified,no terminating verifier diagnostic
+turbo_disabled,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+load_ucode_bsp,rejected,rejected,R1 cannot write into rdonly_mem
+trace_clock_x86_tsc,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+timekeeping_resume,rejected,rejected,R7 is ptr_list_head invalid negative access: off=-56
+delay_tsc,rejected,rejected,invalid func unknown#912
+perf_ibs_event_update,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+intel_set_tfa,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+intel_pmu_lbr_enable_all,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+intel_pmu_arch_lbr_save,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+pt_config_stop,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+zhaoxin_pmu_enable_fixed,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+pit_hpet_ptimer_calibrate_cpu,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+get_cpu_cap,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+update_spec_ctrl_cond,rejected,rejected,invalid func unknown#456
+ktime_get_real_ts64,rejected,rejected,invalid func unknown#704
+check_hw_exists,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__x86_pmu_enable_event,rejected,rejected,invalid func unknown#456
+intel_pmu_pebs_enable,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+knc_pmu_handle_irq,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+intel_pmu_lbr_disable_all,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+intel_pmu_arch_lbr_restore,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+pt_read_offset,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+fpu__init_cpu_xstate,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+parse_topology_leaf,rejected,rejected,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+get_cpu_address_sizes,rejected,verified,no terminating verifier diagnostic
+tsx_clear_cpuid,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+load_ucode_ap,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+timekeeping_suspend,rejected,rejected,R1 invalid mem access 'scalar'
+add_device_randomness,rejected,verified,no terminating verifier diagnostic
+intel_pmu_init,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.9.32596'.
+intel_pmu_cpu_starting,rejected,rejected,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+knc_pmu_disable_all,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+intel_pmu_lbr_read_32,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+x86_gsbase_read_cpu_inactive,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+prefer_mwait_c1_over_halt,rejected,verified,no terminating verifier diagnostic
+xfeature_size,rejected,incomplete,no terminating verifier diagnostic
+cacheinfo_amd_init_llc_id,rejected,rejected,BPF program is too large. Processed 32000001 insn
+cpu_parse_topology_amd,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+x86_read_arch_cap_msr,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+update_srbds_msr,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+check_for_real_bsp,rejected,rejected,R1 invalid mem access 'scalar'
+tsx_disable,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+tsc_verify_tsc_adjust,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+ktime_get_real_fast_ns,rejected,rejected,"R6 is ptr_tk_fast invalid variable offset: off=8, var_off=(0x0; 0x38)"
+rdtsc_ordered,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+native_cpuid,rejected,verified,no terminating verifier diagnostic
+try_to_generate_entropy,rejected,rejected,R6 bitwise operator &= on pointer prohibited
+amd_pmu_test_overflow_topbit,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+intel_pmu_pebs_disable_all,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+p4_pmu_disable_all,rejected,rejected,"R3 is ptr___percpu_layout invalid variable offset: off=0, var_off=(0x144f0; 0x8)"
+__xfd_enable_feature,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+init_hygon_cacheinfo,rejected,rejected,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+early_init_amd,rejected,rejected,invalid func unknown#456
+early_init_hygon,rejected,rejected,invalid func unknown#456
+intel_get_platform_id,rejected,rejected,invalid func unknown#488
+calibrate_APIC_clock,rejected,rejected,R1 invalid mem access 'scalar'
+pat_bp_init,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+native_write_msr_safe,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+random_init,rejected,incomplete,no terminating verifier diagnostic
+perf_event_print_debug,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+amd_pmu_lbr_reset,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__get_ibs_caps,rejected,verified,no terminating verifier diagnostic
+msr_event_start,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+pt_config_buffer,rejected,rejected,R1 invalid mem access 'scalar'
+cpu_khz_from_msr,rejected,rejected,R8 invalid mem access 'scalar'
+init_intel_cacheinfo,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+bsp_init_amd,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+bsp_init_hygon,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+check_tsc_warp,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+init_amd_nbs,rejected,rejected,R2 invalid mem access 'scalar'
+extract_entropy,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+read_current_timer,rejected,verified,no terminating verifier diagnostic
+native_read_msr,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+amd_core_pmu_init,rejected,rejected,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+ibs_eilvt_valid,rejected,rejected,invalid func unknown#456
+update_pmu_cap,rejected,rejected,invalid func unknown#5008
+intel_pmu_drain_arch_pebs,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+intel_pmu_store_pebs_lbrs,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+zhaoxin_pmu_init,rejected,rejected,R1 invalid mem access 'scalar'
+set_task_blockstep,rejected,rejected,invalid func unknown#440
+init_amd,rejected,rejected,invalid func unknown#9144
+init_hygon,rejected,rejected,invalid func unknown#1368
+__wrmsr_safe_on_cpu,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+amd_pmu_v2_enable_all,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+amd_pmu_disable_event,rejected,rejected,invalid func unknown#456
+x86_pmu_amd_ibs_starting_cpu,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+msr_event_update,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+intel_pmu_disable_event_ext,rejected,rejected,"R7 is ptr___percpu_layout invalid variable offset: off=0, var_off=(0x0; 0x7fffffff8)"
+intel_pmu_config_acr,rejected,rejected,math between ptr_ pointer and register with unbounded min value is not allowed
+intel_pmu_store_lbr,rejected,rejected,"R3 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+p4_pmu_disable_event,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+pt_pmu_hw_init,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__switch_to,rejected,rejected,kernel function save_fpregs_to_fpstate args#0 expected pointer to STRUCT fpu but R1 has a pointer to STRUCT task_struct
+populate_cache_leaves,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+cpu_detect_tlb_amd,rejected,rejected,R1 cannot write into rdonly_mem
+cpu_detect_tlb_hygon,rejected,verified,no terminating verifier diagnostic
+verify_patch,rejected,rejected,invalid func unknown#840
+lapic_cal_handler,rejected,rejected,R2 invalid mem access 'scalar'
+amd_pmu_v2_disable_all,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+x86_pmu_amd_ibs_dying_cpu,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+intel_pmu_enable_event_ext,rejected,rejected,math between ptr_ pointer and register with unbounded min value is not allowed
+p4_pmu_set_period,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+zhaoxin_pmu_handle_irq,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+native_sched_clock,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+lapic_timer_shutdown,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+tk_setup_internals,rejected,rejected,R1 cannot write into rdonly_mem
+__wrmsr_on_cpu,rejected,rejected,"invalid access to memory, mem_size=4 off=16 size=8"
+amd_pmu_v2_enable_event,rejected,rejected,invalid func unknown#456
+amd_pmu_lbr_enable_all,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+zhaoxin_pmu_disable_all,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+get_xsave_compacted_size,rejected,rejected,invalid func unknown#488
+update_spec_ctrl,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+init_centaur,rejected,rejected,invalid func unknown#1920
+load_builtin_intel_microcode,rejected,verified,no terminating verifier diagnostic
+lapic_next_deadline,rejected,rejected,invalid func unknown#456
+check_x2apic,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+amd_get_mmconfig_range,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+ktime_get,rejected,rejected,invalid func unknown#704
+amd_bus_cpu_online,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+amd_pmu_v2_handle_irq,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+amd_pmu_lbr_disable_all,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+intel_pmu_lbr_reset_32,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+zhaoxin_pmu_enable_all,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+wrmsrq,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+x86_amd_ssb_disable,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+load_ucode_amd_bsp,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.5.32267'.
+ext4_mb_generate_buddy,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.50.19793'.
+native_read_msr.262,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__x86_pmu_enable_event.428,rejected,rejected,invalid func unknown#456
+native_read_msr.878,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+native_read_msr.597,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+wrmsrq.1373,rejected,rejected,program of this type cannot use helper bpf_unspec#0
