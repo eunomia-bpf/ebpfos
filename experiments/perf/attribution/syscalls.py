@@ -193,7 +193,7 @@ def main():
                           ratio=round(aot/native, 4) if native else None,
                           cycles=len(ratios)))
     with (raw/'syscalls.csv').open('w', newline='') as stream:
-        writer = csv.DictWriter(stream, fieldnames=['mode', 'native_ns', 'aot_ns', 'ratio'])
+        writer = csv.DictWriter(stream, fieldnames=['mode', 'native_ns', 'aot_ns', 'ratio', 'cycles'])
         writer.writeheader()
         writer.writerows(table)
     print(json.dumps(table))
