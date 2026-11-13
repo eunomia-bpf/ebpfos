@@ -6031,8 +6031,16 @@ the kernel submodule is at **`d8a1b60a96`** ("model bounded REP byte transfers
 and partial fault continuations"), which is the commit carrying the
 `coerce_reg_to_size(8)`/`FLAGS` fix; `inputs/native.bzImage` was rebuilt at
 18:59 from it (their job 751, Native stage 232 s, fixed33 PASS 29 s) and the
-parent repository pinned `bf04a01903`. **`inputs/aot.bzImage` is unchanged by
-all of that**, so the artifact 749 booted is the same 15:13 one — which is why
+parent repository pinned `bf04a01903`. Since then the checkout has moved on:
+`kernel/HEAD` is now `6d231fed42` ("a component's full-word load and
+kernel-address immediate are addresses") with `d8a1b60a96` below it, and the
+parent's gitlink pins `9bb7e9627` — the remote branch `ebpfos/v7.1.8`'s head,
+**one commit ahead** of the checkout (`git merge-base` is `6d231fed42` itself,
+so this is a stale checkout rather than divergent history). The two kernel
+identities above are therefore both true of different moments and neither is
+"the" current one; the checked-out commit is `6d231fed42`.
+**`inputs/aot.bzImage` is unchanged by all of that**, so the artifact 749 booted
+is the same 15:13 one — which is why
 749's panic is the same instruction in the same state, and why the aot image
 remains the only broken artifact here.
 
