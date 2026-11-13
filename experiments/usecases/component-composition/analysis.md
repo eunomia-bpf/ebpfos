@@ -4399,7 +4399,21 @@ neither is a composition failure:
    rows — 26,157 such rows exist in the batches, so the field is present and
    populated, and it was my earlier key that was wrong):
 
-   **The numbers to use are the run's own**, from each phase's
+   **A verifier change that targets exactly these refusals is in the tree and not
+yet measured.** Kernel `6d231fed42` ("a component's full-word load and
+kernel-address immediate are addresses") supplies two generic relaxations:
+a full-word read out of a component's own object memory now marks the result an
+address (511 census entries dereference such a word), and a lowered function
+naming a kernel global by link-time address arrives as an address (315 entries).
+The first is the shape of `alloc_pid`'s `trusted_ptr_or_null_` refusal and of
+the `pointer_provenance` class generally, which is the largest in this image at
+13,951 of 26,157. VERIFIED's job 757 measures the affected field group on that
+kernel and is **queued, not finished**. So the tier column below is measured on
+the kernel before those relaxations, and a re-run on `6d231fed42` could move
+some of the three trusted verdicts to verified. The column is stated as
+measured; it is not a claim about the current kernel.
+
+**The numbers to use are the run's own**, from each phase's
    `*.transaction.json.gz` in job 714, because those are the loads the claim is
    about. They supersede the export batch's manifest rows, which I first quoted
    here and which named the wrong fourth function (`change_page_attr_set_clr` is
