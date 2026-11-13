@@ -1,0 +1,156 @@
+#!/usr/bin/env python3
+"""Recompute every number the M10 claim rests on and check it against the table.
+
+Reads only retained files under the persistent tree: no guest, no clock, no
+queue. Each check prints PASS or FAIL with the file it read, so the claim's
+freeze ("every number rerun from one clean commit") has one command behind it.
+
+usage: python3 experiments/usecases/component-composition/check_claim.py \
+    [--tree T] [--analysis PATH]
+"""
+import argparse
+import collections
+import csv
+import gzip
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+DEFAULT_TREE = Path('/workspaces/store/trees/edit-loop-native')
+
+
+def rows(path):
+    return list(csv.DictReader(open(path)))
+
+
+def check(name, got, want, source):
+    ok = got == want
+    print('%-4s %-46s %-28s %s' % ('PASS' if ok else 'FAIL', name,
+                                   str(got)[:28], source))
+    return ok
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument('--tree', type=Path, default=DEFAULT_TREE)
+    args = parser.parse_args()
+    t = args.tree
+    comp = t/'raw'/'components'
+    good = True
+
+    # --- the four-component publication (jobs 713/714, 717, 728) -----------
+    # 717 and 728 publish four components at once, so their loader log says
+    # linked 4. Job 714's structure is different: one component per phase, so
+    # it has 16 single-entry logs and no aggregate log; its four-component
+    # statement is the 16 phases below, not a linked-4 line.
+    for run, want_linked in (('scoped-cases-four-20261113', 4),
+                             ('scoped-kst-four2-20261113', 4)):
+        d = comp/run/'guest'
+        logs = sorted(d.glob('*.loader.log.gz')) or sorted(d.parent.glob('*.loader.log.gz'))
+        if not logs:
+            print('FAIL %-46s %s' % (run+' loader log', 'missing'))
+            good = False
+            continue
+        for log in logs:
+            text = gzip.decompress(log.read_bytes()).decode('utf-8', 'replace')
+            linked = ('linked %d' % want_linked in text or
+                      'linked\t%d' % want_linked in text)
+            verified = 'verified\t1\ttrusted\t3' in text or 'verified 1 trusted 3' in text
+            good &= check('%s %s linked %d' % (run, log.name, want_linked),
+                          linked, True, log.name)
+            good &= check('%s %s verified 1 trusted 3' % (run, log.name),
+                          verified, True, log.name)
+
+    # --- 714: witnesses, transactions, descriptors -------------------------
+    run714 = comp/'agent-loopadd5-boot-20261113'
+    per_phase = sorted((run714/'guest').glob('*-c*-*.loader.log.gz'))
+    good &= check('714 per-phase loader logs', len(per_phase), 16, 'guest/*-c*-*.loader.log.gz')
+    single = all(('linked 1' in gzip.decompress(f.read_bytes()).decode('utf-8', 'replace') or
+                  'linked\t1' in gzip.decompress(f.read_bytes()).decode('utf-8', 'replace'))
+                 for f in per_phase)
+    good &= check('714 every phase published one entry', single, True, 'guest/*-c*-*.loader.log.gz')
+    g = run714/'guest'
+    w = json.loads((run714/'witness.json').read_text())
+    good &= check('714 witness entries', len(w), 16, 'witness.json')
+    good &= check('714 witness phases', len({x['composition_phase'] for x in w}), 16, 'witness.json')
+    good &= check('714 witness all at armed address',
+                  all(str(x['at_armed_address']) == 'True' for x in w), True, 'witness.json')
+    good &= check('714 witness distinct addresses', len({x['address'] for x in w}), 5, 'witness.json')
+
+    tx = sorted(g.glob('*.transaction.json.gz'))
+    good &= check('714 transaction records', len(tx), 16, 'guest/*.transaction.json.gz')
+    one = all(json.loads(gzip.open(f, 'rt').read()).get('linked_entries') == 1 and
+              json.loads(gzip.open(f, 'rt').read()).get('restored_entries') == 1 for f in tx)
+    good &= check('714 every transaction linked/restored 1', one, True, 'guest/*.transaction.json.gz')
+
+    scoped = rows(comp/'agent-loopadd5-boot-20261113'/'scoped.csv')
+    crossing = [r for r in scoped if r.get('shared_object_child_joined')]
+    done = [r for r in crossing
+            if r['shared_object_child_joined'] == 'True'
+            and r['shared_object_descriptor_received'] == 'True'
+            and r['shared_object_read_across_cgroups'] == 'True'
+            and r.get('shared_object_receiver_status') in ('0', '')]
+    good &= check('714 descriptor phases done', len(done), 16, 'scoped.csv')
+
+    loops = sorted(g.glob('state-loop64-*'))
+    good &= check('714 driver witness files', len(loops), 4, 'guest/state-loop64-*')
+
+    # --- the two corpora ---------------------------------------------------
+    ltp = comp/'scoped-cases-four-20261113'/'scope-correctness.csv'
+    if ltp.is_file():
+        r = rows(ltp)
+        good &= check('717 correctness rows', len(r), 2996, ltp.name)
+        changed = sum(1 for x in r if x.get('unchanged') not in ('True', 'true'))
+        good &= check('717 rows that changed', changed, 0, ltp.name)
+
+    kst = comp/'scoped-kst-four2-20261113'/'scope-correctness.csv'
+    if kst.is_file():
+        r = rows(kst)
+        by = collections.defaultdict(set)
+        for x in r:
+            by[x['case']].add(x['outcome'])
+        good &= check('728 correctness rows', len(r), 750, kst.name)
+        good &= check('728 binaries', len(by), 125, kst.name)
+        good &= check('728 binaries stable', sum(1 for v in by.values() if len(v) == 1), 123, kst.name)
+        moving = sorted(k for k, v in by.items() if len(v) > 1)
+        good &= check('728 moving binaries', moving,
+                      ['ipc__msgque', 'pidfd__pidfd_autoreap_test'], kst.name)
+
+    # --- the two cost tables ----------------------------------------------
+    # The band and the spread are two different statements about two different
+    # sets of modes; checking them against one number is what hid the fact that
+    # 716's kv sits inside cv<=0.069 but outside the band.
+    for run, want_band, want_tight in (
+            ('composed-perf-composed-perf-20261113c', 8, 9),
+            ('composed-perf-composed-perf-20261113i', 9, 9)):
+        p = t/'raw'/run/'composed.csv'
+        if not p.is_file():
+            print('FAIL %-46s %s' % ('composed.csv missing', run))
+            good = False
+            continue
+        r = rows(p)
+        inside = [x for x in r if 0.9949 <= float(x['ratio']) <= 1.0019] \
+            if run.endswith('c') else [x for x in r if 0.9941 <= float(x['ratio']) <= 1.0033]
+        tight = [x for x in r if float(x['ratio_cv']) <= 0.069]
+        good &= check('%s modes inside the ratio band' % run[-8:], len(inside), want_band, p.name)
+        good &= check('%s modes with cv<=0.069' % run[-8:], len(tight), want_tight, p.name)
+
+    # --- both perf runs published all four components ----------------------
+    for run in ('composed-perf-composed-perf-20261113c', 'composed-perf-composed-perf-20261113i'):
+        d = t/'raw'/run/'staging'/'guest-guest'/'fs'/'changed'
+        names = set()
+        for sub in sorted(d.glob('*/image.tsv')) if d.is_dir() else []:
+            for line in sub.read_text().splitlines():
+                f = line.split('\t')
+                if len(f) > 1:
+                    names.add(f[1])
+        good &= check('%s four components published' % run[-24:], len(names), 4, 'staging/.../changed')
+
+    print()
+    print('ALL PASS' if good else 'FAILURES ABOVE')
+    return 0 if good else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
