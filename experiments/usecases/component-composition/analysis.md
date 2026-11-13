@@ -4859,8 +4859,11 @@ pairs instead of twelve) failed the same way with the same record:
 | exit code | `0x0000000b` | `0x0000000b` |
 | call trace | `free_init_pages` → `mark_rodata_ro` → `kernel_init` | same |
 
-Two independent boots, identical fault, identical address — so it is not host
-noise or a bad window, it is the image.
+Two boots, identical fault, identical address. The **image** is the constant;
+whether a boot hits the trap is not: on the same unchanged binary
+(`aot.bzImage`, 15:13), `scoped-kst-four2` exported a whole corpus at **15:59**,
+and three `composed.py` boots at **16:29, 16:34 and 16:49** all panicked with
+zero windows run. So the trap fires on some boots of this image and not others.
 
 **It is not every boot, though.** `scoped-kst-four2-20261113` (job 728) booted
 the same post-15:13 image, exported its whole corpus at 15:59 and wrote no
@@ -4877,7 +4880,13 @@ The panic is **early boot**, not workload: 741's own serial has zero `COMPOSE`
 markers and one `linked`, and its trace is `mark_rodata_ro` → `kernel_init`
 exactly as 728's retry. So the trigger is inside `mark_rodata_ro`'s
 page-attribute change, before any window runs, and whether a given boot hits it
-is not under the harness's control. Native does not have the construct at all:
+is not under the harness's control — the same binary survived at 15:59 and
+panicked three times between 16:29 and 16:49.
+
+Four attempts have now been spent on it (740, 741, 744 and the pre-15:13
+716). The measurement is worth retrying only while an idle moment coincides
+with a boot that survives; three consecutive failures at load ~25 suggest the
+two conditions have not coincided since. Native does not have the construct at all:
 `native.vmlinux`'s `change_page_attr_set_clr` is plain code with no
 `_batch_000_entry_1005_*` specializations.
 
