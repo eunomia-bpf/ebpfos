@@ -160,7 +160,8 @@ def main():
                 import gzip
                 row = gzip.decompress(path.read_bytes()).decode().splitlines()[0].split(',')
                 # low-level rows are case,checks,value,elapsed_ns; the bench
-                # prints mode,iterations,nanoseconds.
+                # prints mode,iterations,nanoseconds. Reading row[3] for both
+                # raised IndexError on every bench mode (2026-11-13).
                 elapsed, count = (float(row[3]), int(row[1])) if mode in LOW_LEVEL \
                     else (float(row[2]), int(row[1]))
                 measured[(index, arm, mode)] = elapsed/max(1, count)

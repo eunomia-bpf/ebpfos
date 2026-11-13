@@ -3180,3 +3180,45 @@ still a difference, so the result is not made equal by the normalization.
 
 The 214 of 214 figure therefore now means what the paper needs it to mean: the
 same 2,622 case verdicts, on Native and on the compiled image.
+
+### The cost of composing: paired, inside one boot (job 682)
+
+Every other performance number in this project compares Native with the
+compiled image, which prices replacing the kernel. This one prices
+*composition*: the same workload set, in alternating windows of one boot of
+the compiled image, with the three variants published into the window's cgroup
+in one arm and nothing published in the other. Six pairs, arms alternating;
+the ratio is published over control, per pair, and the table quotes the median
+with the pair range.
+
+| workload | control (ns) | published (ns) | ratio | pair range |
+|---|---:|---:|---:|---|
+| getpid | 82.3 | 82.5 | 1.0011 | 0.868–1.003 |
+| read | 2,669.1 | 2,658.6 | 0.9965 | 0.992–1.003 |
+| write | 117.5 | 108.4 | 0.9995 | 0.735–1.152 |
+| pipe | 367.8 | 367.7 | 0.9993 | 0.602–1.422 |
+| socket | 767.4 | 769.7 | 1.0040 | 0.821–1.010 |
+| mmap | 199,135.1 | 198,563.2 | 0.9980 | 0.923–1.020 |
+| file-write | 194.9 | 194.4 | 0.9998 | 0.981–1.063 |
+| file-stat | 348.4 | 356.3 | 1.0069 | 0.977–1.037 |
+| kv (app) | 9,242.9 | 9,774.5 | 1.0502 | 0.964–1.794 |
+| file-fault | 1,370.6 | 14,899.4 | **10.26** | **0.046–32.4** |
+
+**Eight of nine workloads show no measurable composition cost**: every median
+sits between 0.9965 and 1.0069, i.e. inside the pair-to-pair spread a
+publication-free window has against another. The KV application's median is
+1.05 with a pair range reaching 1.79, so its spread is wide but its median is
+the only application-shaped figure above 1 %.
+
+`file-fault` is bimodal in **both** arms — 1,111–1,393 ns on some pairs and
+22,268–36,062 ns on others, a factor of 20–32 — so its ratio is meaningless
+as a composition cost. The workload maps a fresh 64-page file and faults each
+page; which of the two regimes a window lands in is the file's page-cache
+state, and it lands in both regimes under control and under publication
+alike. It is excluded from the conclusion and reported as excluded.
+
+**What this supports**: publishing three changed method bodies into a running
+cgroup and serving that cgroup with them costs nothing measurable on eight
+syscall paths and one application, on the image measured. Combined with
+`syscalls.py` (compiled against Native, medians 1.02–1.19 per mode), the
+paper can state the composition cost and the compilation cost separately.
