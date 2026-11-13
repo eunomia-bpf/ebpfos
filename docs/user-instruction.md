@@ -1881,3 +1881,7 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-13 (on the automatic assistant account switcher in the ModelOS Workspace, for the shared cluster login all three experiments use): "明确记录, 以后都是手工换, 不要这样. 我允许你手工换再换."
 
 - 2026-11-13 06:40Z (in the ModelOS session, stated for all three research projects): "能不能派一些比较大的任务" / "确保至少一天的任务, 你去看看, 让它自由开发并且和 assistant 讨论" / "3个 research 都是这样的"
+
+- 2026-11-13 07:20Z (on the KOPS lane): "KOPS 你也要看看是不是有啥能找 kprog 借鉴的, 记住."
+
+- 2026-11-13 07:25Z (on the coordinator's line that the entry of each replaced definition pays four pt_regs window checks): "入口处四个窗口检查??? 我们写的? 谁的?" / "我们禁止任何额外的运行时检查对吧?"
