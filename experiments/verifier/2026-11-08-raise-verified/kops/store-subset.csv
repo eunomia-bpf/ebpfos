@@ -1,0 +1,232 @@
+function,before,after,first_diagnostic
+initialize_tlbstate_and_flush,rejected,rejected,R4 invalid mem access 'scalar'
+boot_cpu_hotplug_init,rejected,rejected,"R1 is ptr_cpumask_t invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+tracing_record_taskinfo,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+bpf_rb_root_free,rejected,rejected,R1 invalid mem access 'scalar'
+htab_lru_map_update_elem,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+exc_nmi,rejected,rejected,math between trusted_ptr_ pointer and register with unbounded min value is not allowed
+bpf_lru_push_free,rejected,rejected,"invalid access to memory, mem_size=64 off=524280 size=8"
+__stack_map_get,rejected,rejected,"R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+sysvec_error_interrupt,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+x86_perf_event_set_period,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+default_do_nmi,rejected,rejected,invalid func unknown#2272
+fpu__clear_user_states,rejected,rejected,invalid func unknown#1368
+rcu_qs,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+tracing_record_cmdline,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+htab_lru_map_delete_elem,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+perf_sample_event_took,rejected,verified,no terminating verifier diagnostic
+copy_to_kernel_nofault,rejected,rejected,R1 invalid mem access 'mem_or_null'
+fault_in_writeable,rejected,rejected,R1 invalid mem access 'scalar'
+probe_page_size_mask,rejected,rejected,R2 cannot write into rdonly_mem
+__queue_work,rejected,rejected,R1 invalid mem access 'scalar'
+trace_buffer_unlock_commit_regs,rejected,rejected,R0 invalid mem access 'scalar'
+event_filter_pid_sched_wakeup_probe_pre,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__htab_map_lookup_and_delete_batch,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+arena_alloc_pages,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+iowrite32be,rejected,rejected,"invalid access to memory, mem_size=0 off=0 size=4"
+acpi_os_write_memory,rejected,rejected,R0 invalid mem access 'scalar'
+restore_fpregs_from_fpstate,rejected,rejected,invalid func unknown#1600
+cr4_update_irqsoff,rejected,verified,no terminating verifier diagnostic
+run_ktimerd,rejected,rejected,invalid func unknown#1344
+__ftrace_trace_stack,rejected,rejected,invalid func unknown#6264
+write_marker_to_buffer,rejected,incomplete,The sequence of 65537 jumps is too complex.
+event_filter_pid_sched_wakeup_probe_post,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__inc_zone_state,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+filldir,rejected,rejected,R1 invalid mem access 'scalar'
+iowrite32_rep,rejected,rejected,R2 invalid mem access 'rdonly_mem_or_null'
+sbitmap_get,rejected,rejected,invalid func unknown#1072
+identify_cpu,rejected,rejected,"invalid access to memory, mem_size=336 off=336 size=1"
+init_counter_refs,rejected,verified,no terminating verifier diagnostic
+__schedule,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+__trace_array_vprintk,rejected,rejected,R1 invalid mem access 'scalar'
+copy_map_value_locked,rejected,rejected,R2 invalid mem access 'untrusted_ptr_or_null_'
+arena_vm_fault,rejected,rejected,R2 invalid mem access 'scalar'
+iowrite32,rejected,rejected,"invalid access to memory, mem_size=0 off=0 size=4"
+set_cpuid_faulting,rejected,verified,no terminating verifier diagnostic
+cr4_init,rejected,verified,no terminating verifier diagnostic
+cpu_disable_common,rejected,rejected,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+switch_mm_irqs_off,rejected,rejected,invalid func unknown#456
+tracing_record_taskinfo_sched_switch,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+bpf_timer_cb,rejected,verified,no terminating verifier diagnostic
+htab_map_update_elem,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+__htab_map_lookup_and_delete_elem,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+__inc_node_state,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+filldir64,rejected,rejected,R1 invalid mem access 'scalar'
+iowrite16be,rejected,rejected,"invalid access to memory, mem_size=0 off=0 size=2"
+copy_fpstate_to_sigframe,rejected,rejected,R9 invalid mem access 'ptr_or_null_'
+sysvec_reboot,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+sysvec_apic_timer_interrupt,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+set_vsmp_ctl,rejected,rejected,R6 invalid mem access 'scalar'
+choose_new_asid,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+rcu_all_qs,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+trace_vbprintk,rejected,rejected,R1 invalid mem access 'scalar'
+bpf_spin_lock,rejected,rejected,invalid func unknown#1344
+htab_map_delete_elem,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+__pcpu_freelist_push,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+iowrite16_rep,rejected,rejected,R2 invalid mem access 'rdonly_mem_or_null'
+common_interrupt,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+ich_force_enable_hpet,rejected,rejected,R3 cannot write into rdonly_untrusted_mem
+tsc_restore_sched_clock_state,rejected,rejected,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+cpu_init_exception_handling,rejected,rejected,"R2 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+__sysvec_apic_timer_interrupt,rejected,rejected,"R3 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+sched_init,rejected,rejected,R2 cannot write into rdonly_mem
+bpf_async_irq_worker,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+arena_free_worker,rejected,rejected,"R8 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+__dec_zone_state,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+iowrite16,rejected,rejected,"invalid access to memory, mem_size=0 off=0 size=2"
+__common_interrupt,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+fpu__restore_sig,rejected,rejected,"R9 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+init_intel,rejected,rejected,invalid func unknown#4400
+fred_sysvec_reboot,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+spurious_interrupt,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+reevaluate_vector,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+__switch_to_xtra,rejected,verified,no terminating verifier diagnostic
+cpu_init,rejected,rejected,invalid func unknown#3288
+__early_set_fixmap,rejected,rejected,R4 cannot write into rdonly_mem
+rcu_exp_handler,rejected,rejected,invalid func unknown#456
+ignore_task_cpu,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+__pcpu_freelist_pop,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+queue_stack_map_push_elem,rejected,rejected,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+__dec_node_state,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+sysvec_x86_platform_ipi,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+fpu_clone,rejected,rejected,R4 invalid mem access 'scalar'
+stage_microcode,rejected,rejected,R1 invalid mem access 'scalar'
+fred_sysvec_apic_timer_interrupt,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+htab_lru_map_delete_node,rejected,rejected,"R6 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+ebpfos_ptview_nmi_enter,rejected,rejected,"R5 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+__sbitmap_queue_get_batch,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+opt_pre_handler,rejected,incomplete,The sequence of 65537 jumps is too complex.
+msix_capability_init,rejected,rejected,The sequence of 65537 jumps is too complex.
+x86_pmu_start_txn,rejected,rejected,R2 invalid mem access 'scalar'
+x64_setup_rt_frame,rejected,rejected,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+__sysvec_x86_platform_ipi,rejected,rejected,"R3 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+arch_cpu_idle_enter,rejected,verified,no terminating verifier diagnostic
+ap_starting,rejected,verified,no terminating verifier diagnostic
+__htab_lru_percpu_map_update_elem,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+bpf_lru_pop_free,rejected,rejected,math between rdonly_mem pointer and register with unbounded min value is not allowed
+ebpfos_ptview_nmi_exit,rejected,verified,no terminating verifier diagnostic
+perf_event_task_tick,rejected,verified,no terminating verifier diagnostic
+amd_pmu_handle_irq,rejected,verified,no terminating verifier diagnostic
+fred_sysvec_irq_work,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+ret_from_fork,rejected,rejected,infinite loop detected at insn 94
+fpregs_mark_activate,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+setup_singlestep,rejected,rejected,R8 invalid mem access 'trusted_ptr_or_null_'
+flush_tlb_func,rejected,rejected,invalid func unknown#456
+do_exit,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+__x64_sys_waitid,rejected,rejected,invalid func unknown#792
+invoke_rcu_core,rejected,rejected,"R3 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+rcu_momentary_eqs,rejected,verified,no terminating verifier diagnostic
+aggr_post_handler,rejected,incomplete,The sequence of 65537 jumps is too complex.
+__bpf_ringbuf_reserve,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+__bpf_local_storage_insert_cache,rejected,rejected,"R8 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+pcpu_get_vm_areas,rejected,rejected,The sequence of 65537 jumps is too complex.
+__iowrite64be_lo_hi,rejected,rejected,"invalid access to memory, mem_size=0 off=0 size=8"
+mp_register_ioapic,rejected,rejected,R4 cannot write into rdonly_mem
+kretprobe_rethook_handler,rejected,verified,no terminating verifier diagnostic
+__trace_array_puts,rejected,rejected,R1 invalid mem access 'scalar'
+htab_map_update_elem_in_place,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+bpf_selem_link_map,rejected,rejected,math between untrusted_ptr_ pointer and 7046029254386353131 is not allowed
+__pci_restore_msix_state,rejected,rejected,R8 invalid mem access 'scalar'
+update_spec_ctrl_cond,rejected,verified,no terminating verifier diagnostic
+sysvec_spurious_apic_interrupt,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+hpet_enable,rejected,rejected,R7 invalid mem access 'scalar'
+cr4_update_pce,rejected,verified,no terminating verifier diagnostic
+__queue_map_get,rejected,rejected,"R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+bpf_selem_unlink,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+va_alloc,rejected,rejected,R1 invalid mem access 'scalar'
+pci_msix_shutdown,rejected,rejected,R0 invalid mem access 'scalar'
+serial8250_early_out,rejected,rejected,R1 cannot write into rdonly_untrusted_mem
+fred_sysvec_x86_platform_ipi,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+sysvec_irq_work,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+fpu__drop,rejected,rejected,invalid func unknown#1048
+fpu__init_cpu_xstate,rejected,rejected,invalid func unknown#2240
+aggr_pre_handler,rejected,incomplete,The sequence of 65537 jumps is too complex.
+__trace_bputs,rejected,rejected,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first"
+load_trampoline_pgtable,rejected,verified,no terminating verifier diagnostic
+fixup_irqs,rejected,rejected,"R6 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+sysvec_call_function,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+fred_sysvec_spurious_apic_interrupt,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+kthread_unuse_mm,rejected,verified,no terminating verifier diagnostic
+rcu_note_context_switch,rejected,rejected,invalid func unknown#448
+bpf_list_head_free,rejected,rejected,trusted_ptr_ pointer offset -4294967295 is not allowed
+arch_install_hw_breakpoint,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+__xfd_enable_feature,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+early_init_amd,rejected,rejected,invalid func unknown#456
+fred_sysvec_call_function,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+kprobe_post_process,rejected,verified,no terminating verifier diagnostic
+setup_detour_execution,rejected,verified,no terminating verifier diagnostic
+unwind_deferred_request,rejected,rejected,The sequence of 65537 jumps is too complex.
+bpf_local_storage_alloc,rejected,rejected,R3 invalid mem access 'scalar'
+bpf_res_spin_lock,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+do_sys_poll,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+__iowrite64be_hi_lo,rejected,rejected,"invalid access to memory, mem_size=0 off=0 size=8"
+local_touch_nmi,rejected,verified,no terminating verifier diagnostic
+arch_uninstall_hw_breakpoint,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+switch_fpu_return,rejected,rejected,"arg#0 pointer type STRUCT fpstate must point to scalar, or struct with scalar"
+sysvec_call_function_single,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+fred_sysvec_error_interrupt,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+lapic_online,rejected,verified,no terminating verifier diagnostic
+optimized_callback,rejected,incomplete,The sequence of 65537 jumps is too complex.
+do_softirq,rejected,rejected,invalid func unknown#1344
+rcu_sched_clock_irq,rejected,rejected,R7 invalid mem access 'ptr_or_null_'
+bpf_local_storage_update,rejected,rejected,R0 invalid mem access 'rdonly_untrusted_mem_or_null'
+bpf_res_spin_lock_irqsave,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+__iowrite64_lo_hi,rejected,rejected,"invalid access to memory, mem_size=0 off=0 size=8"
+force_hpet_resume,rejected,rejected,R2 cannot write into rdonly_untrusted_mem
+fpregs_lock_and_load,rejected,rejected,"arg#0 pointer type STRUCT fpstate must point to scalar, or struct with scalar"
+fpu__init_disable_system_xstate,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+do_idle,rejected,rejected,"R9 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+trace_buffer_unlock_commit_nostack,rejected,verified,no terminating verifier diagnostic
+perf_pmu_start_txn,rejected,rejected,R2 invalid mem access 'scalar'
+__iowrite64_hi_lo,rejected,rejected,"invalid access to memory, mem_size=0 off=0 size=8"
+cpumask_any_distribute,rejected,rejected,"invalid access to memory, mem_size=8 off=8 size=8"
+__switch_to,rejected,rejected,kernel function save_fpregs_to_fpstate args#0 expected pointer to STRUCT fpu but R1 has a pointer to STRUCT task_struct
+disable_TSC,rejected,rejected,R2 invalid mem access 'ptr_or_null_'
+kprobe_int3_handler,rejected,rejected,R8 invalid mem access 'scalar'
+handle_softirqs,rejected,rejected,invalid func unknown#1048
+kprobe_busy_begin,rejected,rejected,invalid func unknown#456
+trace_function,rejected,rejected,R0 invalid mem access 'scalar'
+bpf_arena_reserve_pages,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+perf_pmu_commit_txn,rejected,rejected,R3 invalid mem access 'scalar'
+__mod_zone_page_state,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+cpumask_any_and_distribute,rejected,verified,no terminating verifier diagnostic
+x86_64_start_kernel,rejected,rejected,R2 invalid mem access 'scalar'
+kernel_fpu_end,rejected,verified,no terminating verifier diagnostic
+kprobe_fault_handler,rejected,verified,no terminating verifier diagnostic
+get_futex_key,rejected,rejected,unreachable insn 226
+kprobe_busy_end,rejected,verified,no terminating verifier diagnostic
+arena_free_pages,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+perf_pmu_cancel_txn,rejected,rejected,R3 invalid mem access 'scalar'
+__mod_node_page_state,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+sbitmap_queue_get_shallow,rejected,rejected,invalid func unknown#2144
+set_tsc_mode,rejected,rejected,R2 invalid mem access 'ptr_or_null_'
+fpu__init_cpu,rejected,rejected,invalid func unknown#2688
+kernel_fpu_begin_mask,rejected,rejected,kernel function save_fpregs_to_fpstate args#0 expected pointer to STRUCT fpu but R1 has a pointer to STRUCT task_struct
+update_spec_ctrl,rejected,verified,no terminating verifier diagnostic
+fred_sysvec_call_function_single,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+msi_set_affinity,rejected,rejected,"R2 is ptr___percpu_layout invalid variable offset: off=0, var_off=(0x0; 0xffffffff8)"
+trace_last_func_repeats,rejected,rejected,R0 invalid mem access 'scalar'
+event_filter_pid_sched_switch_probe_pre,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+trie_update_elem,rejected,rejected,R9 invalid mem access 'scalar'
+bpf_selem_unlink_nofail,rejected,rejected,"R7 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+iowrite8_rep,rejected,rejected,R2 invalid mem access 'rdonly_mem_or_null'
+amd_pmu_v2_handle_irq,rejected,rejected,"R2 is ptr___percpu_layout invalid variable offset: off=0, var_off=(0x144f0; 0x8)"
+enable_lass,rejected,verified,no terminating verifier diagnostic
+init_mem_mapping,rejected,rejected,R2 invalid mem access 'scalar'
+takeover_tasklets,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+write_raw_marker_to_buffer,rejected,rejected,R0 invalid mem access 'scalar'
+event_filter_pid_sched_switch_probe_post,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+trie_delete_elem,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+fillonedir,rejected,rejected,R1 invalid mem access 'scalar'
+iowrite8,rejected,rejected,"invalid access to memory, mem_size=0 off=0 size=1"
+put_cmsg,rejected,rejected,R1 cannot write into rdonly_untrusted_mem
+generic_xdp_tx,rejected,rejected,R7 invalid mem access 'scalar'
+netdev_xmit_skip_txqueue,rejected,verified,no terminating verifier diagnostic
+dev_hard_start_xmit,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+move_addr_to_user,rejected,rejected,invalid func unknown#1864
+__dev_direct_xmit,rejected,rejected,invalid func unknown#456
+dev_kfree_skb_irq_reason,rejected,rejected,invalid func unknown#1800
+__dev_queue_xmit,rejected,rejected,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed
+recalc_bh_state,rejected,rejected,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+find_get_block_common,rejected,rejected,R0 !read_ok
+ep_try_send_events,rejected,rejected,invalid func unknown#592

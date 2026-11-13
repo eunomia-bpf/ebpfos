@@ -623,3 +623,45 @@ actual process context with interrupts enabled; it does not establish progress
 with interrupts disabled or prove arbitrary interrupt handlers. Raw evidence
 is `raw/kops-fidelity-20261113-stack-barrier/`. The complete-corpus published
 count remains 10,308 / 29,422; no full confirmation was run for this batch.
+
+
+Job 709 completed native MOV stores on Native `66aa05e4a1`. The existing
+memory-operation decoder now covers register and immediate stores at widths
+8, 16, 32 and 64. It supplies the actual input state or sign-extended C7
+immediate to the ordinary typed store path and skips the old-value read.
+Stack initialization and pointer spills use that same path. Absolute GS's
+proof-only root view preserves an overlapping R0 input and restores all GPRs.
+MOV defines no condition flags and accepts neither LOCK nor a SETcc suffix.
+No ordinary-code check or runtime instruction is added. Current ordinary
+pointer-store and source-contract relaxations still apply; this is not an
+additional ownership proof.
+
+The fixed 26-case sample passed in thirty seconds. Twenty focused controls
+passed in four seconds (fourteen verified, six rejected), including all eight
+width/source forms, pointer-valued stores, GS stores, a live R0 input and
+stack scalar/pointer initialization. Negative cases retain scalar addresses,
+readonly storage, out-of-range accesses, FS, a wrong per-CPU symbol and an
+extra instruction. These controls load programs; their CPU bookkeeping writes
+are not executed.
+
+The MOV-store incident cohort selects and prepares 231 entries. In sixty-nine
+seconds it completes with **30 verified, 195 rejected, six incomplete, zero
+infrastructure failures**, giving **30 gains and zero losses** against its
+retained full-census baseline, where all 231 were rejected. This comparison
+includes the intervening compiler/verifier changes and mixed templates; it
+does not isolate thirty gains to this opcode change alone.
+[store-subset.csv](store-subset.csv) retains all paired verdicts.
+
+The hardware comparison passes **69 forms, 141,312 comparisons, zero
+mismatches**, in thirty-three seconds. All eight new store forms execute the
+normally verified program. Twenty-six verified forms give 53,248 comparisons;
+forty-three trusted forms give 88,064. Partial stores compare the surrounding
+input bytes as well as the full returned word. Borrowed from kprog's
+[x86_sim_local_bpf.h](https://raw.githubusercontent.com/eunomia-bpf/bpf-benchmark/master/kprog/x86/x86_sim_local_bpf.h)
+and [simulator-spec.md](https://raw.githubusercontent.com/eunomia-bpf/bpf-benchmark/master/kprog/x86/simulator-spec.md)
+are exact memory lanes and provenance from actual stored values. Its simulator
+and generated Lean contracts stay outside this implementation; these bounded
+processor observations do not prove refinement. Raw evidence is
+`raw/kops-{store-controls,store-subset,fidelity}-20261113-store/`.
+The published full count remains 10,308 / 29,422, pending the single joint
+confirmation after the family batch.
