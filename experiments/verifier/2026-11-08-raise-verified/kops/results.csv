@@ -1,0 +1,7 @@
+kernel,run,family,entries,expected_verified,actual_verified,rejected,incomplete,load_infrastructure,seconds,result
+16ad7509b3,650,ud2_controls,10,6,6,4,0,0,4,pass
+16ad7509b3,650,percpu_controls,10,6,6,4,0,0,4,pass
+16ad7509b3,650,preserving_controls,10,8,8,2,0,0,4,pass
+16ad7509b3,650,lea_controls,10,6,6,4,0,0,4,pass
+16ad7509b3,650,rmw_controls_before_bounded_memory_fix,10,6,0,10,0,0,5,fail
+16ad7509b3,652,trap_source_subset,1320,,0,688,476,156,196,zero_verified_gain

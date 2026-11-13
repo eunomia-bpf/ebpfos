@@ -1,0 +1,12 @@
+{
+  "configuration": "04-isolation",
+  "tree": "/workspaces/store/trees/edit-loop-native",
+  "baseline": "raw/verified-census-20261112T224011Z",
+  "inventory": "raw/verified-assembly-20261112T131659Z/inline-mc.json",
+  "loaded_kernel": "16ad7509b3",
+  "controls": "raw/steps-kops-proof-20261113",
+  "source_subset": "raw/kops-subset-20261113-subset",
+  "guest_memory_mib": 2048,
+  "batch_size": 512,
+  "load_only": true
+}

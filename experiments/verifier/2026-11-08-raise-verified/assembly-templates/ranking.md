@@ -75,5 +75,8 @@ Conclusion: implement TRAP first, preserving UD2 bytes and Linux bug records
 while proving its register-preserving returning continuation in the existing
 KOperation expansion/restoration path. Fatal traps receive conservative
 fallthrough rather than a new termination witness. Then reverify the entire
-TRAP source family and have VERIFIED confirm the complete corpus. The
-per-CPU MOV64rm family follows, using its real storage/BTF binding.
+TRAP source family, then the other families, using focused checks throughout.
+VERIFIED confirms the complete corpus once the family batch is finished. The
+per-CPU MOV64rm family uses its real storage/BTF binding. The completed first
+TRAP subset has zero final verified gain; the [opcode proof report](../kops/analysis.md)
+records its actual verdicts and the private-string JIT binding failure it exposed.

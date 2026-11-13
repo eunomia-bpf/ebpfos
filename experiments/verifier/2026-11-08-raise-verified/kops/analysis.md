@@ -1,0 +1,85 @@
+# Native-sequence opcode proofs, 2026-11-13
+
+Question: can ordinary component loads use opcode semantics for native inline
+assembly, and does the largest source family then become verified?
+
+Setup: the sole isolation tree is `/workspaces/store/trees/edit-loop-native`.
+Job 646 built Native kernel `16ad7509b3` and passed the existing 26-case
+sample. This image includes KOPS trap, register-preserving, GS-load,
+RIP-relative-address and scalar-update semantics, plus VERIFIED's AOT ownership
+repair. Jobs 650 and 652 used that image. The source checkout had subsequently
+advanced to `90628abb31`; that later commit was not the image these jobs loaded.
+The Native KOperation binding tool's output compared byte-identical with the
+retained preparation's binding table. No second image, base or source tree was
+created. Each source guest had 2,048 MiB; original source-number batches held
+ranges of 512 IDs, with four parallel guests.
+
+The existing MC partitions determine complete opcode families automatically.
+The completed TRAP cohort contains 1,320 prepared entries, compared with the
+earlier published 1,323 source candidates. The current inventory/preparation
+join determines the executed cohort; the three earlier candidates are not
+silently counted as executed. The comparison uses the complete November 12
+22:40:11 census, kernel `c7ed17bc56`.
+
+| Real KVM normal-load control | Expected verified / rejected | Observed | Result |
+|---|---:|---:|---|
+| UD2, bug metadata, multiple traps, preserved scalar/pointer state | 6 / 4 | 6 / 4 | Pass |
+| GS reads, four widths, native symbol roots and unsupported addresses | 6 / 4 | 6 / 4 | Pass |
+| CLI, STI, PAUSE, fences, STAC/CLAC and composed UD2/NOP | 8 / 2 | 8 / 2 | Pass |
+| RIP-relative scalar addresses and complete local bug records | 6 / 4 | 6 / 4 | Pass |
+| Scalar memory updates before the bounded-memory correction | 6 / 4 | 0 / 10 | Fail |
+
+The first four groups each took four seconds. They retain the actual native
+markers and exercise both accepted and refused ordinary loads. Neither traps
+nor privileged instructions were executed. These are verifier/JIT load results,
+not a differential execution proof or a proof of Linux exception handlers.
+Raw controls are `raw/kops-{controls,percpu-controls,preserving-controls,lea-controls,rmw-controls}-20261113-proof/`.
+
+| Complete TRAP source subset | Entries |
+|---|---:|
+| Baseline verified | 0 |
+| Final verified | 0 |
+| Final rejected | 688 |
+| Final incomplete | 476 |
+| Final load infrastructure failure | 156 |
+| Verified gains / losses | 0 / 0 |
+
+The subset completed in 196 seconds. Opcode admission exposed subsequent
+failures; it did not create a verified-source gain in this cohort. In particular,
+451 entries have no terminating verifier diagnostic. One concrete retained
+example returns `-524` after a verifier summary, and its guest kernel log reports
+`bpf_jit: native sequence unresolved symbol .str.33045`. This identifies a
+generic private-constant relocation problem on the native JIT path, not an
+opcode-proof refusal. It does not establish the cause of all 451 entries.
+The remaining explicit refusals include scalar accesses, nullable-pointer
+arithmetic and the jump-complexity budget. Infrastructure failures remain
+separate from both admission and rejection.
+
+The private-constant binding problem and raw evidence were sent to VERIFIED,
+the compiler/packaging owner, for a generic repair using the existing native
+storage or constant-pool binding. Retaining the actual string and bug-table
+relocation is required; substituting a guessed symbol or dropping metadata
+would not establish the original sequence's behavior.
+
+The scalar-update fixture revealed that an entry's bounded scalar memory
+argument is `PTR_TO_MEM`, while the initial rule covered `PTR_TO_BTF_ID`.
+Kernel `90628abb31` extends the existing ordinary typed read/write rules to
+that bounded memory, retains the stack/allocation exclusions, and supplies an
+unknown value of the written width rather than treating the marker immediate
+as a stored value. Its build, fixed sample and focused proof are job 653; this
+report does not claim their pending result.
+
+Limits: source/context options B and D remain assumptions. The returning UD2
+continuation preserves the interrupted register/stack state; fatal traps are
+conservatively given fallthrough. IF/AC and ordering effects remain in the
+original native instructions. GS pointer capabilities come from resident BTF
+storage, and only complete local bug records gain the corresponding address
+type. Other LEA results are scalar. Shared compiler changes and retained-input
+rebinding also separate this source run from the older full census, so these
+results are not a pure compiler-delta measurement.
+
+Conclusion: forty opcode controls now meet their expected normal-load verdicts.
+The largest source cohort has zero final verified gain and exposes a native
+private-string binding repair. Finish the other family subsets and that generic
+repair before the single full confirmation. The official whole-tree result
+remains 10,308 / 29,422.
