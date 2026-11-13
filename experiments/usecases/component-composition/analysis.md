@@ -3069,3 +3069,20 @@ deferred_inconsistency   pass    15 of 18 phases witnessed execution under their
 
 `global_change 0 of 18` is the load-bearing one: in no phase did a version
 execute in the cgroup it was not published into.
+
+### C1's remaining criteria, checked against this boot's own outputs
+
+The workload runs four state operations in every phase
+(`/compose-state pass|split|defer|block` plus a `pause`). Measured on
+`agent-net6-20261113`:
+
+| criterion | evidence |
+|---|---|
+| **descriptors passed between processes** | `state-split-*` in **21 of 21** phase files shows `step parent-open` then `split parent read 1 byte 97` — a descriptor sent from one process to the other and a byte read back through it |
+| deferred work outstanding across switches | `deferred-*` written per phase; `judge.py` reports `deferred_inconsistency pass 15 of 18` |
+| blocked operations outstanding | `state-block-*` and `state-pause-*` written per phase |
+| applications do not restart | `application_restart pass 18 of 18` |
+| a change does not become global | `global_change pass 0 of 18` |
+
+So every pass criterion in C1's row has a measurement from one boot, and the
+descriptor one now has a count (21 of 21) rather than a claim.
