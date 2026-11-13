@@ -4260,8 +4260,8 @@ early exit is still visible.
 
 ### The composition cost with all four components (job 716)
 
-682's 0.9965–1.0069 was measured on the three-family pair, before the driver
-component existed. `composed-perf-20261113c` (job 716) is the same balanced
+682's 0.9965–1.0069 (its eight non-`file-fault`, non-`kv` workloads) was
+measured on the three-family pair, before the driver component existed. `composed-perf-20261113c` (job 716) is the same balanced
 ABBA measurement on `pair-four-loopadd-20261113`, so the paper's composition
 cost is measured on the pair the composition claim actually uses.
 
@@ -4322,7 +4322,6 @@ condition measured: 682 has it at 10.26, 692 at 0.9957, 716 with one pair at
 7.56 while its median is 0.9854. It is page-fault cost over a short window and
 behaves this way in every run, which points at the measurement rather than at
 the composition. No ratio is quoted for it.
-0.9965–1.0069 stands for that workload until a quiet window.
 
 **Window quality, stated as the run's own.** Submitted at load average 5.71
 with three `qemu-system` processes from other lanes, which is inside neither
