@@ -197,3 +197,38 @@ focused proof: `raw/steps-verified-arity-controls-20261112` in the isolation tre
 So runs 4 and 5 were not mechanical failures of the measurement: they were the
 whole image exercising a compiler change of mine that the specialization arm
 alone had not. Installing the fixed binary and re-running gives run 6.
+
+## Run 7: the chain measured stage by stage, and two kernel oopses in the export
+
+Run 7 (`steps-edit-to-boot7b`, job 613, heavy 40 GiB, `EXPORT_JOBS=4`, on
+kernel `948ca580a7`) is the first run to walk the whole chain on a real edit:
+
+| stage | what happened |
+|---|---|
+| native | kernel relink; `bzImage is ready` |
+| units | ~35 min. Nothing was re-lowered: all 31,614 `units/*/result.json` predate the run, so it rebuilt the index and reused every unit |
+| preparation | finished 00:51 (`inputs/prepared/preparation.csv`) |
+| export | 15 of 16 batches wrote `objects/manifest.json`; **batch-007 never did** |
+
+The export's remaining blocker is **two distinct kernel oopses**, both
+deterministic, neither in the exporter:
+
+1. `strlen+0x4` with `CR2 0`, called from `bpf_jit_aot+0x71f` ←
+   `bpf_obj_get_info_by_fd` ← `__sys_bpf`, loading
+   `btf_int_check_member` (batch-004, three retries). A NULL name reaches
+   `strlen` on the JIT-metadata readback.
+2. `module_section_image_free_work+0x70/0x120` with `RCX:
+   dead000000000122` — **list poison, so a use-after-free** in the
+   module-image teardown (batch-007, five retries).
+
+Both are recorded for VERIFIED with the traces. The exporter itself was fixed
+this run: a function the verifier refused no longer aborts the export
+(`0f499cdac0`), which took the failure count from 1,989 (of which 1,985 were
+starved guests at width 8) to 5 at width 4 — four verdicts and one killed
+worker.
+
+**So the edit-to-boot figure is still not one number**, and the reason is now
+specific: the chain reaches export in about 40 minutes and export stops on a
+kernel crash in the module image path. The kernel build itself with the real
+edit took one object (`CC kernel/pid.o`) plus the link chain and completed
+inside 235 s in run 1.
