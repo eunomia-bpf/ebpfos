@@ -107,6 +107,10 @@ def main():
             and r['shared_object_read_across_cgroups'] == 'True'
             and r.get('shared_object_receiver_status') in ('0', '')]
     good &= check('714 descriptor phases done', len(done), 16, 'scoped.csv')
+    # The "rest of the kernel stays shared" clause is this column being zero in
+    # every phase: nothing ran in the other cgroup.
+    other = [r for r in scoped if r.get('other_task_executions') not in (None, '', '0')]
+    good &= check('714 phases with other-cgroup execution', len(other), 0, 'scoped.csv')
 
     loops = sorted(g.glob('state-loop64-*'))
     good &= check('714 driver witness files', len(loops), 4, 'guest/state-loop64-*')
