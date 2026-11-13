@@ -135,11 +135,34 @@ def replay_batches(current, folders):
     return result
 
 
+def isolate_levels(pool, attempt, pending):
+    """Hand each level of isolation pieces to the pool at once.
+
+    `pending` holds the pieces a failed batch produced. Every piece in it is
+    submitted together, so a level's halves run concurrently instead of one
+    guest at a time, and pieces the level produces are drained next round.
+    Serial recursion made the minimal configuration take seven hours (operator,
+    2026-11-13: isolate failures in parallel, as many guests as memory allows).
+    Returns the number of guests run.
+    """
+    total = 0
+    while pending:
+        level = list(pending)
+        pending.clear()
+        for future in [pool.submit(attempt, job) for job in level]:
+            future.result()
+        total += len(level)
+    return total
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--raw', type=Path, required=True)
-    parser.add_argument('--workers', type=int, default=6)
+    parser.add_argument('--workers', type=int, default=0,
+                        help='concurrent guests; 0 takes the memory bound (4 GiB guest + 1 GiB overhead, '
+                             '12 GiB reserved). The isolation hands a failing batch\'s halves to this '
+                             'many guests at once (operator, 2026-11-13).')
     parser.add_argument('--only', action='append', default=[], help='ARM:BATCH to run alone (repeat), with kernel messages at level 7')
     parser.add_argument('--timeout', type=int, default=3600)
     parser.add_argument('--split', type=int, default=1, help='cut every batch into this many transactions')
@@ -270,15 +293,20 @@ def main():
                 raise
             print('guest failed', arm, label, error, flush=True)
         if mode and not healthy(raw/arm/label, lines):
-            # One failing transaction isolates its failing function: halve it until a single entry
-            # fails alone. The halves are new folders; this folder stays as raw evidence.
+            # A failing transaction is isolated by halving, and the halves of
+            # every failing batch are handed to as many guests at once as the
+            # memory bound allows (operator, 2026-11-13): recursing one guest at
+            # a time made the minimal configuration take seven hours. The level's
+            # pieces are collected in `pending` and handed to the pool a level
+            # at a time below; this folder stays as raw evidence.
             if len(lines) == 1 or args.no_isolate:
                 failed.append('%s %s: %s: transaction failed' % (arm, label, lines[0].split('\t')[2]))
                 return
             middle = len(lines) // 2
             for suffix, part in (('a', lines[:middle]), ('b', lines[middle:])):
                 names = {name for line in part for name in (line.split('\t')[0], line.split('\t')[4])}
-                run((arm, label+'-'+suffix, part, {n: p for n, p in files.items() if n in names}), min(args.timeout, 900))
+                pending.add((arm, label+'-'+suffix, tuple(part),
+                             tuple(sorted((n, p) for n, p in files.items() if n in names))))
 
     # The oracle needs one guest; each linked arm one per batch.
     jobs = [('native', cut[0][0], cut[0][1][:1], {})]
@@ -287,18 +315,31 @@ def main():
         wanted = {tuple(item.split(':')) for item in args.only}
         jobs = [job for job in jobs if any(job[0] == arm and job[1].startswith(batch) for arm, batch in wanted)]
     failed = []
+    # Pieces produced by isolating a failed batch. `run` fills it and the drain
+    # below submits a whole level at once.
+    pending = set()
 
     def attempt(job):
         # A guest that hangs or aborts proves nothing for its batch; the others still count.
         try:
-            run(job)
+            # The isolation path carries its files as a sorted tuple so the
+            # piece can sit in a set; `run` takes a dict.
+            arm, label, lines, files = job
+            run((arm, label, list(lines) if isinstance(lines, tuple) else lines,
+                 dict(files) if isinstance(files, tuple) else files))
         except Exception as error:
             failed.append('%s %s: %s' % (job[0], job[1], error))
             print('FAILED', job[0], job[1], error, flush=True)
 
-    with ThreadPoolExecutor(max_workers=args.workers) as pool:
+    # One pool for the whole isolation: a level's pieces are submitted together
+    # and run at the width free memory allows, so a failing batch's halves (and
+    # their halves) are in flight at once instead of one guest at a time.
+    from tools.common import memory_jobs
+    width = args.workers or memory_jobs(None, per_job_mib=5 * 1024)
+    with ThreadPoolExecutor(max_workers=width) as pool:
         for future in [pool.submit(attempt, job) for job in jobs]:
             future.result()
+        isolate_levels(pool, attempt, pending)
     (raw/'failed-batches.txt').write_text('\n'.join(failed)+'\n')
     if args.only:
         return
