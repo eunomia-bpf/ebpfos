@@ -263,8 +263,8 @@ def main():
         writer.writeheader()
         writer.writerows(rows)
     with (out/'cases-differences.csv').open('w', newline='') as stream:
-        writer = csv.DictWriter(stream, fieldnames=['phase', 'case', 'left_rc', 'right_rc',
-                                                    'only_left', 'only_right'])
+        writer = csv.DictWriter(stream, fieldnames=list(differences[0]) if differences else
+                                ['phase', 'case', 'left_rc', 'right_rc', 'only_left', 'only_right'])
         writer.writeheader()
         writer.writerows(differences)
     cases = len(names) * len(passes(args.rounds))

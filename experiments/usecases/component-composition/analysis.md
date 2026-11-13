@@ -3398,3 +3398,34 @@ This matters because the composition pairs now exist for all three families,
 so `only_tunables`, `removed_reachable_code` (on the pair level),
 `handwritten_wrappers` and `duplicated_objects` all pass, and this is the one
 criterion left without an input.
+
+### Scope correctness as KOPS asked it, measured (job 689)
+
+`scoped-cases-20261113b`: 214 LTP cases, each run in both cgroups in three
+passes — nothing published, a publication of all three variants into `left`,
+and after its detach — so every pass is compared with the case's own
+baseline in the same boot rather than with the other scope.
+
+| | value |
+|---|---|
+| comparison rows | **1,284** (214 cases × 3 passes × 2 scopes) |
+| outcome changed against baseline | **0** |
+| outcomes | 1,188 passed, 90 silent, 6 failed |
+| publication in the published pass | linked 3, restored 3, attempted |
+
+The six `failed` rows are **one case**: `fcntl18`, failing on both sides in
+all three passes — before the publication, during it and after the rollback.
+A case that fails identically in every pass and in both scopes is a property
+of the case on this image, not an effect of composing; and it is reported
+rather than masked, which is what the classification is for. The 90 `silent`
+rows are cases whose only verdict is their exit status, as in the 15 of 214 in
+the flat LTP comparison.
+
+So the correctness clause holds in the form the claim needs: **composing three
+changed method bodies into one running cgroup leaves every case's own outcome
+unchanged, in both scopes, before, during and after the publication and its
+rollback.**
+
+The run also wrote its three CSVs before its summary line, which is why this
+result survives a `ValueError` in the summary's own writer (the differences
+CSV had a fixed field list and the rows carry three more fields). Fixed.
