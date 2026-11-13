@@ -5054,6 +5054,23 @@ That boot reaches the trap in `kernel_init`, PID 1, before any userspace and lon
 before any publication — so the defect is in the 15:13 image, workspace-wide,
 exactly as the boot census said; M10's composition is not implicated.
 
+**And the split is perfect, which settles what my earlier "some boots survive"
+sentence got wrong.** Taking the kernel each boot actually used out of its
+`receipt.json` (`argv[-kernel …]`) rather than guessing from the log, and
+splitting aot boots by the 15:13:31 rebuild:
+
+|image|before 15:13:31|after 15:13:31|
+|---|---|---|
+|`aot.bzImage`|**33,796 ok, 0 panic**|**17,562 panic, 0 ok**|
+|`native.bzImage`|—|16,766 ok, 0 panic|
+
+Not one exception on either side of the line. So the failure is deterministic in
+the strict sense: this `aot.bzImage` fails **every** boot, and the previous one
+failed none. My earlier estimate that "about 1 % of boots survive" was wrong
+because it counted boots of `native.bzImage` — which the same harness runs from
+the same directory — as surviving aot boots. The correct statement is that the
+15:13 image never boots and the `native.bzImage` boots beside it all succeed.
+
 **Every one of the panicking boots is the same instruction in the same state.**
 Across the 68,123 boot directories in the shared export set, 17,562 end in
 `Kernel panic`; classifying each by its `RIP`, `EFLAGS` and `RDI` line gives
