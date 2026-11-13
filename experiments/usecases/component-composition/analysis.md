@@ -5227,6 +5227,28 @@ Corroboration that no branch leads there: scanning the whole image for any
 into `0x81b80000`–`0x81b805ff`, none to the trap address), so the only way to
 that byte is the fall-through, or a return.
 
+### The two lowerings trap on the same condition, so the fault is the state
+
+Comparing the guard byte for byte between the images settles whether the aot
+lowering is faithful, and it is:
+
+| | native (`change_page_attr_set_clr`, inlined `cpa_flush`) | aot (`..._3_1`) |
+|---|---|---|
+| read IF | `pushf; pop %rax; bt $0x9,%eax` | `pushf; pop %rdi; and $0x200,%rdi; test` |
+| if IF set | `jb …dad4` (skip) | `jne …803c1` (skip) |
+| else read flag | `cmpb …(%rip),early_boot_irqs_disabled` | `movabs …,early_boot_irqs_disabled; movzbq` |
+| trap when flag is 0 | `je …dd91` → `ud2` at `…dd91` | `test; jne …803c1` → `ud2` at `…8039f` |
+
+Both skip when interrupt-enable is set, and both trap when it is clear and
+`early_boot_irqs_disabled` reads 0. The branch polarity differs only because
+the aot form tests the flag register afterwards (`test/jne`) where native
+compares memory directly (`cmpb/je`); the condition is the same.
+
+So **the lowering is not the defect**: given the same interrupt state, native
+would execute the same `ud2` at the same point. What differs is the state the
+boot arrives in, which is why the remaining question is stated as a question of
+state rather than of code.
+
 ### The still-open question: what clears IF, and the candidates for it
 
 **Where I had pointed the reader was wrong, and the correction narrows the
