@@ -391,9 +391,17 @@ int main(int argc, char **argv)
 	reserve_file_descriptors(&original);
 	/* Export does not attach programs. Native component entry contexts still
 	 * use their source BTF arguments; changing them to syscall contexts would
-	 * replace typed native pointers with unrelated syscall-buffer arguments. */
+	 * replace typed native pointers with unrelated syscall-buffer arguments.
+	 *
+	 * Concurrent loads also multiply the kernel's verifier state, charged to
+	 * the guest's own memory: four workers in a 4096 MiB guest reached its
+	 * OOM killer twice in the 02-network export (signal 9 in the load record,
+	 * batch-001 and batch-009). One worker per GiB of guest RAM keeps that
+	 * state inside the box. */
 	unsigned jobs = argc == 4 ? strtoul(argv[3], NULL, 10) : 1;
+	unsigned gib = (unsigned)(sysconf(_SC_PHYS_PAGES)*sysconf(_SC_PAGE_SIZE) >> 30);
 	if (!jobs) jobs = sysconf(_SC_NPROCESSORS_ONLN);
+	if (gib && jobs > gib) jobs = gib;
 	if (jobs > 1) result = export_parallel(jobs, argv[2], loads, records, diagnostic_arm, export_object);
 	else for (struct object *object = objects; object; object = object->next)
 		result |= export_object(object, argv[2], loads, records, diagnostic_arm, NULL);
