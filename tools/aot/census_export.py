@@ -47,7 +47,24 @@ def run(args):
         # the earlier manifest moves aside, so the make caller finds none.
         set_aside(args.output/'manifest.json')
         raise
-    if failures:
+    # A function the verifier refused is a verdict, not a failure of the
+    # export: it carries a load error and its own reason, and the design says
+    # such a function runs from the trusted tier (docs/design/staged-plan.md).
+    # A failure with no per-function verdict is infrastructure and still
+    # aborts, because the manifest then lacks rows it should have.
+    # A worker that died mid-load is infrastructure even though it is recorded
+    # as a load error, so it is separated from the verifier's own verdicts.
+    def infrastructure(row):
+        reason = row.get('reason') or ''
+        return row.get('load_error') is None or 'load worker ended' in reason
+
+    verdicts = [row for row in failures if not infrastructure(row)]
+    broken = [row for row in failures if infrastructure(row)]
+    if verdicts:
+        print('export verdicts: %d function(s) refused by the verifier: %s'
+              % (len(verdicts), ', '.join(sorted({row.get('function') or row.get('object') or '?'
+                                                  for row in verdicts}))[:200]), flush=True)
+    if broken:
         raise RuntimeError('export batches failed; see '+str(args.output/'receipt.json'))
 
 
