@@ -4353,8 +4353,17 @@ three rounds — against the three-component runs' `linked 3`.
 The 14 `failed` rows are **one case**: `fcntl18`, 2 rows per pass × 7 passes,
 7 in `left` and 7 in `right` — failing in every pass, before the publication,
 during each of the three, and after each rollback, identically in both scopes.
-The same case fails on Native (`ltp-20261113c`), so it is a property of the
-case on this image. No other case changes outcome anywhere.
+The same case fails on Native (`ltp-20261113c`: `native_rc 5`, `aot_rc 5`,
+six lines each, `same True`), and the four-component run's own output says the
+same two lines in both scopes, differing only by pid:
+
+```
+TBROK : tst_sig.c:232: unexpected signal SIGSEGV(11) received (pid = 20584)
+TFAIL : fcntl18.c:139: child returned bad exit status
+```
+
+so it is a property of the case on this image. No other case changes outcome
+anywhere.
 
 The seven passes are `plain`, then `published-0`/`rolledback-0`,
 `published-1`/`rolledback-1`, `published-2`/`rolledback-2`, so each
