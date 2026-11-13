@@ -3250,3 +3250,36 @@ Two open items, both named rather than approximated:
    have (`scoped-cases-20261113`); the selftests need the same
    `scoped_cases.py` treatment with their own binaries, which
    `experiments/correctness/kselftest/run.py` builds.
+
+### The two refusals, traced to their exact returns (2026-11-13)
+
+The tier table's two trusted cases are not vague. Both were read from the
+verifier's own messages and then from the code that produces them, in
+`kernel/bpf/verifier.c`:
+
+**`filemap_get_entry` — `bpf_unspec#0`, `-EINVAL`, 10 insns.** The message is
+the `err` branch of the non-static-call path:
+
+```c
+err = bpf_get_helper_proto(env, insn->imm, &fn);
+if (err == -ERANGE) { verbose(env, "invalid func %s#%d\n", ...); return -EINVAL; }
+if (err) { verbose(env, "program of this type cannot use helper %s#%d\n", ...); return err; }
+```
+
+`bpf_get_helper_proto` (`verifier.c:13178`) returns `-EINVAL` when
+`env->ops->get_func_proto(func_id, prog)` yields no proto. `func_id` is 0, i.e.
+the call reaches the verifier unresolved, which is the variadic static-call
+shape (`__SCT__…`) already recorded in this file for the same family. So this
+is a **lowering** gap: the call must reach the verifier with its real id, and
+relaxing a check cannot supply one.
+
+**`alloc_pid` — `R6 invalid mem access 'trusted_ptr_or_null_'`, `-EACCES`, 4
+insns.** A typed-pointer refusal on the function's first memory access, at an
+instruction count that shows the verifier stopped almost immediately. Also a
+type fact about an argument, not a budget.
+
+Neither is a check that "可以放宽" can be relaxed to admit the body: the first
+needs the static call resolved before the verifier sees it, the second needs
+the argument's type to be established. Both are compiler-side, in the lowering
+path, which is why they are recorded here as work with a named owner rather
+than as something to retry.
