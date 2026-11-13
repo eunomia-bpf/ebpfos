@@ -68,11 +68,14 @@ def assembly_group(tree, output, report, baseline, opcode, requires=None):
     output.mkdir(parents=True, exist_ok=True)
     selected = set()
     opcodes=set(opcode.split(','))
+    opcode_pattern=re.compile(opcode[3:]) if opcode.startswith('re:') else None
     required=set(requires.split(',')) if requires else set()
     for page in sorted(report.glob('definitions*.csv')):
         for row in csv.DictReader(page.open()):
             present=set(row['mc_opcodes'].split('; ')) if row['mc_opcodes'] else set()
-            if (present and (opcodes=={'*'} or row['status']=='decoded' and present<=opcodes) and
+            complete=(all(opcode_pattern.fullmatch(item) for item in present)
+                      if opcode_pattern else present<=opcodes)
+            if (present and (opcodes=={'*'} or row['status']=='decoded' and complete) and
                 (not required or present & required)):
                 selected.add(row['function'])
     if not selected:

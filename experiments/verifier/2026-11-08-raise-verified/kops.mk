@@ -96,7 +96,7 @@ kops-arithmetic-controls:
 kops-arithmetic-subset:
 	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
 	  --tree $(T) --assembly-group $(RAW)/kops-ranking-$(KOPS_RUN) --baseline $(KOPS_BASELINE) \
-	  --assembly-opcode INC64m,INC32m,DEC64m,DEC32m,OR8mi,AND8mi,BTS64mi8,BTR64mi8,BTC64mi8,BTS64mr,BTR64mr,BTC64mr,ADD64mr,ADD32mr,SUB64mr,SUB32mr,ADD64mi8,ADD32mi8,SUB64mi8,SUB32mi8 \
+	  --assembly-opcode 're:(?:(?:INC|DEC)(?:8|32|64)m|(?:ADD|SUB|AND|OR|XOR)(?:8|32|64)m(?:r|i(?:8|32)?)|(?:BTS|BTR|BTC)(?:32|64)m(?:r|i8))' \
 	  --output $(RAW)/kops-arithmetic-subset-$(KOPS_RUN)
 .PHONY: kops-port-controls kops-port-subset
 kops-port-controls:
@@ -114,7 +114,7 @@ kops-exchange-controls:
 kops-exchange-subset:
 	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
 	  --tree $(T) --assembly-group $(RAW)/kops-ranking-$(KOPS_RUN) --baseline $(KOPS_BASELINE) \
-	  --assembly-opcode XCHG64rm,XCHG32rm,XADD64rm,XADD32rm,CMPXCHG64rm,CMPXCHG32rm \
+	  --assembly-opcode 're:(?:XCHG|XADD|CMPXCHG)(?:8|32|64)rm' \
 	  --output $(RAW)/kops-exchange-subset-$(KOPS_RUN)
 .PHONY: kops-condition-controls
 kops-condition-controls:
