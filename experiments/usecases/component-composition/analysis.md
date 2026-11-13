@@ -5135,3 +5135,26 @@ no measurement is attributed to an image it did not boot.
 size and mtime in `observations.json` beside the path. Both are free at boot
 time and neither is a digest of our own — they are the file's own timestamps,
 the same thing make uses.
+
+### Which numbers have been checked against their files
+
+Every headline figure in this document has now been read back from the run that
+produced it, not only from a summary written about it. The ones checked last,
+because a wrong one would have been citable:
+
+| claim | file | result |
+|---|---|---|
+| 689: 1,284 rows, 1,188 passed / 90 silent / 6 failed, 0 changes | `scoped-cases-20261113b/scope-correctness.csv` | exact; all six failures `fcntl18` |
+| 717: 2,996 rows, 0 changes | `scoped-cases-four-20261113/scope-correctness.csv` | exact |
+| per-pass identity 396.0 / 30.0 / 2.0 in both LTP runs | same two files | exact |
+| 728: 750 rows, 123 of 125 stable, 5 movements | `scoped-kst-four2-20261113/scope-correctness.csv` | exact |
+| 714: 16 witnesses, 4 of 4 per component | `agent-loopadd5-boot-20261113/witness.json` + loader logs | exact |
+| 728: four components published | `…/guest/published-0.loader.log.gz` | `linked 4`, `restored 4`, `verified 1 trusted 3` |
+| 151,944 rounds / 62,529 stream items | `agent-net6-20261113/guest/both-after.snap.gz` | exact (and **not** `scoped.csv`'s `left_rounds`) |
+| 716: ten modes, eight in 0.9949–1.0019 | `composed-perf-composed-perf-20261113c/composed.csv` | exact |
+| 682: ten modes, eight in range, `file-fault` 10.2638 | `composed-perf-20261113/composed.csv` | exact |
+| image identity per run | boot times against `aot.bzImage` mtime 15:13 | table above |
+
+Three of these checks changed a statement (`682`'s range, the selftest
+*movements* versus zero changes, and the `ud2`-per-suffix reading), which is
+the reason for doing them.
