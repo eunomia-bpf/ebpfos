@@ -1,0 +1,4 @@
+function,before,after,first_diagnostic
+bpf_check,load_infrastructure,incomplete,no terminating verifier diagnostic
+dev_ethtool,load_infrastructure,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+ext4_ioctl,load_infrastructure,rejected,program must be sleepable to call sleepable kfunc _copy_from_user

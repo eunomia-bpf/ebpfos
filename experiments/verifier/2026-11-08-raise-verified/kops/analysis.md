@@ -1149,3 +1149,22 @@ and processor comparison remains the previously cited simulator specification
 and fidelity driver. Resident Linux instructions and exception metadata
 supply this implementation; its separate simulator and Lean proof pipeline
 are not imported into admission.
+
+Job 770 completed the entire three-entry missing-literal class in 305
+seconds, including root/provider refresh. All three normal loads now bind
+their previous missing objects: zero verified, two ordinary sleepable-kfunc
+refusals, one incomplete (`-95`, no terminating verifier diagnostic), zero
+load-infrastructure failures. [literal-string-binding-subset.csv](literal-string-binding-subset.csv)
+retains the comparison. This is zero verified gain; resolving a binding
+failure is not counted as verification. The unfinished row is not assigned
+to an opcode or pointer class without a terminating diagnostic.
+
+Job 773 retained the normal-load errno in the same processor harness.
+The two large CALL forms return `-28` (ENOSPC): their 32-KiB verifier-log
+buffer is exhausted. This does not establish that the semantics or the
+program was refused. All 219,136 hardware comparisons still agree, with
+58 verified and 49 trusted forms under that old log allocation. The existing
+harness now grows its log to the kernel-reported `log_true_size` and retries
+the normal load before considering a trusted fallback. The follow-up's
+actual verdict will replace this diagnostic limitation when it completes;
+these earlier results and raw logs remain retained.
