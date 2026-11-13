@@ -5210,6 +5210,26 @@ six compiled fragments in this image (`__bpf_native_start_kernel_*`) — and to
 any `irqsave`/`irqrestore` user reached before `mark_rodata_ro`, not to
 `kernel_init_freeable`.
 
+**And `start_kernel` splits the disable/restore pair across two fragments.**
+This is the concrete shape of the problem, read from the image:
+
+- `.__bpf_native_start_kernel_2_1` (`0xffffffff82fa81a5`) does
+  `call __SCT__WARN_trap`, then **`cli` at `+0xc`**, then calls
+  `radix_tree_init`, `workqueue_init_early`, `rcu_init`, `trace_init`,
+  `early_irq_init`, `init_IRQ`, `timers_init` — the whole early-init block that
+  source runs inside `local_irq_disable()` (`init/main.c:984`) …
+  `local_irq_enable()` (`:1103`).
+- `.__bpf_native_start_kernel_5_1` (`0xffffffff82fa8271`) is a **separate**
+  fragment that does `sti` at `+0x1a` and `ret` at `+0x54`.
+
+In `native.vmlinux` both instructions are in **one** body: `start_kernel`
+contains `cli` at `…284e`, `sti` at `…2a4a`, `cli` at `…2b59`. So the exported
+sequence boundary falls between the disable and the restore, and whether
+interrupts come back on before `mark_rodata_ro` depends on control flow passing
+through the *other* fragment. That is a structural candidate for how a boot
+arrives at `cpa_flush` with IF clear, and unlike the earlier `__SCT__` guesses
+it is read off these two addresses rather than inferred.
+
 The `BUG` transport itself works here, which closes the other half of KOPS's
 question: the machine printed `kernel BUG at <symbol>+<offset>` with
 `[verbose debug info unavailable]`, i.e. it found the `__bug_table` entry and
