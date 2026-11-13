@@ -107,7 +107,7 @@ class Measurement(unittest.TestCase):
             self.assertEqual({row['class']: row['definitions'] for row in classes},
                              {'other': 1, 'pointer_provenance': 1})
 
-        from tools.eval.refusals import assembly_template_rows
+        from tools.eval.refusals import assembly_template_rows, assembly_family_ranking
         document = dict(templates=[
             dict(asm='cli', constraints='', opcodes=['CLI'], status='decoded',
                  function_names=['first','second','admitted'],
@@ -119,6 +119,12 @@ class Measurement(unittest.TestCase):
         self.assertEqual(sum(row['definitions'] for row in signatures), 3)
         self.assertEqual({row['function']: row['status'] for row in definitions},
                          dict(first='decoded', second='partial_decode', missing='no_source_form'))
+        template_ranks, opcode_ranks = assembly_family_ranking(forms, definitions, [
+            dict(function='first', first_diagnostic='cannot use helper bpf_unspec#0')])
+        self.assertEqual(opcode_ranks, [dict(opcode='CLI', incident_definitions=2,
+                                          sole_family_candidates=1, final_unspec_candidates=1)])
+        self.assertEqual(template_ranks[0]['sole_family_candidates'], 1)
+        self.assertEqual(template_ranks[0]['final_unspec_candidates'], 1)
 
     def test_current_aot_compiler_receipts_distinguish_backend_and_pipeline_failures(self):
         with tempfile.TemporaryDirectory() as directory:

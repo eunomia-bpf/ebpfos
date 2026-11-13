@@ -2,6 +2,7 @@
 import argparse
 import csv
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 from pathlib import Path
@@ -10,6 +11,84 @@ import sys
 from types import SimpleNamespace
 
 from tools.aot.export import export_units, collect_verification
+
+
+def assembly_group(tree, output, report, baseline, opcode):
+    """Reverify a complete source-opcode family using retained prepared objects."""
+    from tools.aot.prepare import pool_labels
+    output.mkdir(parents=True, exist_ok=True)
+    selected = set()
+    for page in sorted(report.glob('definitions*.csv')):
+        for row in csv.DictReader(page.open()):
+            if row['status'] == 'decoded' and row['mc_opcodes'] == opcode:
+                selected.add(row['function'])
+    if not selected:
+        raise ValueError('source inventory has no complete '+opcode+' family')
+    source = tree/'inputs/prepared/export'
+    files = json.loads((source/'files.json').read_text())
+    lines = [line for line in Path(files['image.tsv']).read_text().splitlines()
+             if line.split('\t')[2] in selected]
+    (output/'image.tsv').write_text(''.join(line+'\n' for line in lines))
+    subset = dict(files, **{'image.tsv':str(output/'image.tsv')})
+    (output/'files.json').write_text(json.dumps(subset, indent=2)+'\n')
+    pools = pool_labels(subset, json.loads((tree/'inputs/prepared/pools.json').read_text()), source_files=files)
+    (output/'pools.json').write_text(json.dumps(pools)+'\n')
+    (output/'cohort.json').write_text(json.dumps(dict(opcode=opcode, source=str(report),
+        selected_definitions=len(selected), prepared_entries=len(lines)), indent=2)+'\n')
+    subprocess.run([sys.executable,'-m','tools.aot.census_export','--verify-only',
+        '--files',str(output/'files.json'),'--constant-pools',str(output/'pools.json'),
+        '--driver',str(tree/'inputs/exporter/image_export'),
+        '--kernel-image',str(tree/'inputs/native.bzImage'),
+        '--run',str(output/'verification/guests'),'--output',str(output/'verification'),
+        '--native',str(tree/'inputs/native.o'),'--objtool',str(tree/'build/tools/objtool/objtool'),
+        '--config',str(tree/'kernel.config'),'--source-config',str(tree/'kernel.config'),
+        '--jobs',str(os.cpu_count() or 1),'--memory-mib','2048','--batch-size','512'],check=True)
+    before={row['function']:row for row in csv.DictReader((baseline/'entries.csv').open())}
+    after=list(csv.DictReader((output/'verification/entries.csv').open()))
+    with (output/'comparison.csv').open('w') as stream:
+        writer=csv.DictWriter(stream,['function','before','after','first_diagnostic'],lineterminator='\n');writer.writeheader()
+        writer.writerows(dict(function=row['function'],before=before.get(row['function'],{}).get('status','absent'),
+                              after=row['status'],first_diagnostic=row['first_diagnostic']) for row in after)
+    print('Focused '+opcode+' admissions:',sum(row['status']=='verified' for row in after),'/',len(after),flush=True)
+
+
+def kops_controls(tree, output):
+    """Real normal loads distinguish UD2 continuation semantics from byte transport."""
+    output.mkdir(parents=True, exist_ok=True)
+    commands=[]
+    def build(case):
+        entry='kops_control_'+str(case)
+        ir,obj=output/f'case-{case}.ll',output/f'case-{case}.o'
+        frontend=['clang-18','-target','bpf','-O2','-g','-DCASE='+str(case),
+            '-Dkops_control='+entry,'-emit-llvm','-S','-c',
+            str(Path(__file__).with_name('kops_controls.c')),'-o',str(ir)]
+        backend=[str(tree/'compiler/bpf-codegen'),'--source-invariants',str(ir),'-o',str(obj)]
+        for command in (frontend,backend):
+            subprocess.run(command,check=True)
+        return obj,entry,[frontend,backend]
+    files,plan={},[]
+    with ThreadPoolExecutor(max_workers=min(9,os.cpu_count() or 1)) as workers:
+        for obj,entry,steps in workers.map(build,range(9)):
+            commands+=steps
+            files[obj.name]=obj
+            plan.append('\t'.join((obj.name,entry,entry,'auto','-')))
+    (output/'build.json').write_text(json.dumps(commands,indent=2)+'\n')
+    (output/'image.tsv').write_text('\n'.join(plan)+'\n')
+    files['image.tsv']=output/'image.tsv'
+    options=SimpleNamespace(run=output/'raw',reload_plan=None,
+        driver=tree/'inputs/exporter/image_export',kernel_image=tree/'inputs/native.bzImage',
+        verify_only=True,private_prototypes=False,load_jobs=4,memory_mib=2048,cpus=4,timeout_seconds=600)
+    options.run.mkdir()
+    export_units(files,options)
+    rows=collect_verification(options.run,output,files)
+    expected=['verified','verified','verified','verified','rejected','rejected','rejected','rejected','verified']
+    actual=[row['status'] for row in rows]
+    (output/'receipt.json').write_text(json.dumps(dict(expected=expected,actual=actual),indent=2)+'\n')
+    if actual!=expected:
+        raise AssertionError([(i,row['status'],row['first_diagnostic']) for i,row in enumerate(rows)])
+    if 'scalar' not in rows[7]['first_diagnostic']:
+        raise AssertionError('UD2 granted a scalar address a pointer capability')
+    print('UD2 continuation controls: 9 expected normal-verifier verdicts',flush=True)
 
 
 def field_group(tree, output, report, baseline, rank=0):
@@ -218,7 +297,17 @@ def main():
     parser.add_argument('--field-group', type=Path)
     parser.add_argument('--baseline', type=Path)
     parser.add_argument('--field-rank', type=int, default=0)
+    parser.add_argument('--assembly-group', type=Path)
+    parser.add_argument('--assembly-opcode', default='TRAP')
+    parser.add_argument('--kops-controls', action='store_true')
     args = parser.parse_args()
+    if args.assembly_group:
+        assembly_group(args.tree.resolve(),args.output.resolve(),args.assembly_group.resolve(),
+                       args.baseline.resolve(),args.assembly_opcode)
+        return
+    if args.kops_controls:
+        kops_controls(args.tree.resolve(),args.output.resolve())
+        return
     if args.field_group:
         field_group(args.tree.resolve(),args.output.resolve(),args.field_group.resolve(),args.baseline.resolve(),args.field_rank)
         return

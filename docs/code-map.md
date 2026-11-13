@@ -1947,7 +1947,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Measure one AOT image or republish its retained report without rerunning stages; configuration comes from the tree. | [measure.py](../tools/eval/measure.py) |
 | Run and extract the focused L8 KVM comparison; raw output stays in results/. | [ptview.py](../tools/eval/ptview.py) |
 | L8b capability-labelled microbenchmarks and concurrent read(2) controls. | [ptview_pcid.py](../tools/eval/ptview_pcid.py) |
-| Inventory final refusal diagnostics and native-sequence source forms; template rows overlap while combined signatures partition trusted definitions. | [refusals.py](../tools/eval/refusals.py) |
+| Inventory final refusal diagnostics and native-sequence source forms; signatures partition definitions, and template/opcode rankings distinguish overlapping incidence from sole-family candidates and final marker diagnostics. | [refusals.py](../tools/eval/refusals.py) |
 | Counts use original definitions and failed evidence stays unknown. | [test_measure.py](../tools/eval/test_measure.py) |
 
 ### tools/eval/baselines

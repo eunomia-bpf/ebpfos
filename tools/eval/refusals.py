@@ -511,12 +511,15 @@ def assembly_template_report(tree, inventory, census, output):
     definitions = {row['function'] for row in entries}
     document = json.loads(inventory.read_text())
     templates, rows, signatures = assembly_template_rows(document, definitions)
+    template_ranks, opcode_ranks = assembly_family_ranking(templates, rows, entries)
     output.mkdir(parents=True, exist_ok=True)
     from tools.aot.link import write_tiers
     for name, values, fields in [
             ('templates', templates, ['template','assembly','constraints','mc_opcodes','status','definitions','sites','examples']),
             ('definitions', rows, ['function','templates','mc_opcodes','status']),
-            ('signatures', signatures, ['templates','mc_opcodes','status','definitions','examples'])]:
+            ('signatures', signatures, ['templates','mc_opcodes','status','definitions','examples']),
+            ('template-ranking', template_ranks, ['template','mc_opcodes','incident_definitions','sole_family_candidates','final_unspec_candidates']),
+            ('opcode-ranking', opcode_ranks, ['opcode','incident_definitions','sole_family_candidates','final_unspec_candidates'])]:
         write_tiers(output/(name+'.csv'), values, fieldnames=fields)
     receipt = dict(tree=str(tree), inventory=str(inventory), census=str(census),
         trusted_native_sequence_definitions=len(definitions), template_groups=len(templates),
@@ -530,7 +533,10 @@ def assembly_template_report(tree, inventory, census, output):
         'Trusted definitions with retained native-sequence markers: '+str(len(definitions))+'. '
         'Source forms describe their own inline assembly; a form is not a proof that it causes the marker or the final rejection. '
         'One definition can appear in several template rows. The combined signatures count every definition exactly once, '
-        'including missing source forms and incomplete MC decoding. KOperation proofs remain pending.', '',
+        'including missing source forms and incomplete MC decoding. The ranking tables order single-family candidates: '
+        'all decoded nonempty source forms belong to that template or opcode. Empty compiler barriers do not add a machine opcode. '
+        'Candidates are upper bounds from source incidence, not admissions or proof that an emitted native marker uses that opcode. '
+        'The final-unspec column restricts those candidates to the recorded final marker diagnostic.', '',
         'Full templates, constraints, opcodes, memberships and signatures are in the paginated CSV tables beside this report.', '',
         '| Template | Definitions | Source sites | MC opcodes | Status |', '|---|---:|---:|---|---|']
     for row in sorted(templates, key=lambda row: (-row['definitions'],row['template']))[:30]:
@@ -539,6 +545,40 @@ def assembly_template_report(tree, inventory, census, output):
     (output/'analysis.md').write_text('\n'.join(lines)+'\n')
     print(json.dumps(receipt), flush=True)
     return receipt
+
+
+def assembly_family_ranking(templates, definitions, entries):
+    """Rank exclusive source families separately from overlapping incidence."""
+    by_template = {row['template']: row for row in templates}
+    unspec = {row['function'] for row in entries if 'bpf_unspec#0' in row['first_diagnostic']}
+    template_incidence, opcode_incidence = Counter(), Counter()
+    template_candidates, opcode_candidates = Counter(), Counter()
+    template_unspec, opcode_unspec = Counter(), Counter()
+    for row in definitions:
+        labels = row['templates'].split('; ') if row['templates'] else []
+        opcodes = row['mc_opcodes'].split('; ') if row['mc_opcodes'] else []
+        template_incidence.update(labels)
+        opcode_incidence.update(opcodes)
+        if row['status'] != 'decoded':
+            continue
+        nonempty = [label for label in labels if json.loads(by_template[label]['mc_opcodes'])]
+        if len(nonempty) == 1:
+            template_candidates.update(nonempty)
+            if row['function'] in unspec:
+                template_unspec.update(nonempty)
+        if len(opcodes) == 1:
+            opcode_candidates.update(opcodes)
+            if row['function'] in unspec:
+                opcode_unspec.update(opcodes)
+    def rank(incidence, candidates, final, key):
+        return sorted([dict(**{key: name}, incident_definitions=count,
+                            sole_family_candidates=candidates[name], final_unspec_candidates=final[name])
+                       for name, count in incidence.items()],
+                      key=lambda row: (-row['sole_family_candidates'], -row['incident_definitions'], row[key]))
+    forms = rank(template_incidence, template_candidates, template_unspec, 'template')
+    for row in forms:
+        row['mc_opcodes'] = by_template[row['template']]['mc_opcodes']
+    return forms, rank(opcode_incidence, opcode_candidates, opcode_unspec, 'opcode')
 
 
 def main():
