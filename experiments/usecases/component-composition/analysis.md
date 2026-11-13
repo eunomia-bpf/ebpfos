@@ -3735,3 +3735,45 @@ for the other three families:
 So a failed driver publication would be a reachability finding, not a holder
 mistake — the same distinction that separated the `tcp_ioctl` attempt from
 `inet_hash_connect`.
+
+## The four-family boot: three families execute, the driver publishes and is not reached (job 697)
+
+`agent-four-20261113`, 2 rounds, four components in one boot.
+
+| component | family | image | fired |
+|---|---|---:|---|
+| `alloc_pid` | scheduler | 4096 B | **4 of 4** |
+| `filemap_get_entry` | file system | 4096 B | **4 of 4** |
+| `inet_hash_connect` | network | 526 / 522 B | **4 of 4** |
+| `lo_ioctl` | **driver** | 8192 B | **0 of 4** |
+
+The other three families are unaffected by adding a fourth: all twelve of
+their phases fire, in both cgroups, both rounds. The driver's body publishes
+in both scopes (`linked 1`, `restored 1`, `tier trusted`) and its breakpoint
+never fires, at either of the two addresses it was published to.
+
+So the four-family composition works as a publication, and the driver's
+*execution* is not witnessed in this workload. The holder rules were all
+satisfied (direct call at `loop_control_ioctl`, component row, no undefined
+`.str`, changed body), so this is a workload-reachability result, not a
+mechanism failure — the same distinction as `tcp_ioctl` (data-table pointer,
+never executed) against `inet_hash_connect` (direct call, executed).
+
+Two candidate causes, both checkable and neither yet decided:
+
+1. **The guest's loop path may not run `loop_control_ioctl`.** The workload
+   does `losetup /dev/loop0 /disk.img` once at boot, before any publication.
+   `lo_ioctl` is reached from `loop_control_ioctl`, which serves
+   `LOOP_SET_FD` and friends — so the only call in the boot happens before
+   there is a published body to serve it.
+2. **The 8192-byte body may be refused-at-runtime rather than unreached.** It
+   is the trusted tier, so the verifier did not admit it; a trusted body is
+   the image's own code with the JIT image attached, and a breakpoint in code
+   that is not the path taken would not fire even if the function ran.
+
+Cause 1 is much the more likely and is a workload fix rather than a kernel
+one: an `ioctl` on the loop device *inside* each held window, which is one
+line in `state.c` and one call in the workload. Until then the honest
+statement is **three families execute in both scopes and the driver's is
+published but not observed to execute**, with the four-family publication
+itself working.
