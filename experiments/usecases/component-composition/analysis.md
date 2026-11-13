@@ -4879,10 +4879,30 @@ natives from the same image, **102 start with `ud2` (51 %)** —
 `ud2`, register restores, `leave`, `ret`. The image holds 17,132 compiled
 natives, so the population is about 8,700 trapping stubs.
 
+A second sample of 120 of the same population gives 65 trapping (54 %), with
+the same mix, so it is ~half the image and not a property of one naming family.
+
+**The four components are not in the trapping set.** Their exported bodies
+start with real code, not `ud2`:
+
+```
+.__bpf_native_alloc_pid_0_1              rex.W ...
+.__bpf_native_alloc_pid_1_1              rex.W ...
+```
+
+and the sampling above shows the same split among entries of the same shape:
+`.__bpf_native_cp_old_stat_3_1`, `copy_semundo_3_1`,
+`__x64_sys_setitimer_1_2` and `get_proc_task_net_1_1` are code, while
+`skb_shift_0_1`, `skb_pull_data_0_1`, `vm_area_add_early_1_1` and
+`tcp_rcv_established_6_1` trap. So the composition's own components are on the
+good side of the split, and the panic came from a body outside them
+(`change_page_attr_set_clr`, reached from `mark_rodata_ro`).
+
 So roughly half of the compiled natives in the 15:13 image are stubs that trap
-when entered, and the panic happened because `mark_rodata_ro` called one. That
-is a property of the image, and it means a guest booted on it survives only
-until something calls one of those bodies.
+when entered, the four components are not among them, and the panic happened
+because `mark_rodata_ro` called one. That is a property of the image, and it
+means a guest booted on it survives only until something calls one of those
+bodies.
 
 **The same path, booted before and after.** Job 714 booted
 `inputs/aot.bzImage` at 12:41 and its serial log is 1.4 MB with no
