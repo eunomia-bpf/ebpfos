@@ -1207,7 +1207,13 @@ define i64 @literal_helper() {
                     import difflib
                     left=subprocess.check_output(['llvm-dis-18',actual,'-o','-'],text=True)
                     right=subprocess.check_output(['llvm-dis-18',expected,'-o','-'],text=True)
-                    detail=chr(10).join(difflib.unified_diff(left.splitlines(),right.splitlines()))
+                    # Context-local bitcode numbering is not source/code
+                    # identity. Compare every IR record; llvm-dis's first
+                    # comment merely repeats the two different input paths.
+                    left=left.splitlines()[1:];right=right.splitlines()[1:]
+                    if left==right:
+                        continue
+                    detail=chr(10).join(difflib.unified_diff(left,right))
                 else:
                     detail=subprocess.check_output(['llvm-readelf-18','-a',actual],text=True)
                     detail+=subprocess.check_output(['llvm-readelf-18','-a',expected],text=True)
