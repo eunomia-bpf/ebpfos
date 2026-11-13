@@ -2984,3 +2984,39 @@ and on the packaged pair: `only_tunables` pass (1 method body),
 `handwritten_wrappers` pass (0), `duplicated_objects` pass both arms,
 `removed_reachable_code` pass. The claim's every condition now holds on one
 boot of three agent-written bodies, each executing under its own composition.
+
+### The final three-round boot
+
+The same pair, three rounds (`agent-net3-20261113`), which is the run to quote:
+
+| phase | component | rc | linked | restored | continuing | executed |
+|---|---|---|---:|---:|---|---:|
+| left-c0-N / right-c0-N | alloc_pid | 0 | 1 | 1 | true | 1 / 1 |
+| left-c1-N / right-c1-N | filemap_get_entry | 0 | 1 | 1 | true | 1 / 1 |
+| **left-c2-N / right-c2-N** | **inet_hash_connect** | 0 | 1 | 1 | true | **1 / 0** |
+
+for N = 0, 1, 2 — **18 phases, every one loaded, published, restored and
+continuing.**
+
+- The scheduler and file-path bodies execute in **both** cgroups: every process
+  forks (`alloc_pid`) and both applications read files
+  (`filemap_get_entry`), so each runs the published version in its own scope.
+- The network body executes **only in the selected cgroup, 3 of 3 rounds, and
+  in the peer in none** — and it is on the TCP connect path, witnessed by a
+  hardware breakpoint at its own address.
+
+Continuity: pid **83** from uptime 2.46 s to **757.60 s**, stream 3 →
+**62,671 lines** — over twelve and a half minutes across 18 publishes and
+restores.
+
+```
+application_restart      pass    18 of 18 phases kept the same processes
+global_change            pass    0 of 18 phases executed in the other cgroup
+deferred_inconsistency   pass    15 of 18 phases witnessed execution under their own composition
+```
+
+So the composition claim holds on its strongest available form in this
+workspace: three real kernel functions, each with an agent-written body that
+changes emitted code, published into one process's cgroup while an unmodified
+process in another keeps the image's bodies, with the strict judge passing at
+both pair and run level on every phase.
