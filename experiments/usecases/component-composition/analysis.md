@@ -5283,7 +5283,8 @@ withdrawn reading. `R11` holds `0x393a` (14,650) with bit 9 clear, and it is
 tempting to call that a saved-flags snapshot taken with interrupts off. It is
 not evidence of that: the value is an ordinary small integer, and `%r11` is
 used in this image as a callee-saved register restored in epilogues
-(`pop %r11` appears eight times, each beside `pop %rbp`/`pop %rbx`), so a
+(`pop %r11` appears eight times, five of them immediately beside
+`pop %rbp`/`pop %rbx`), so a
 `pushfq; pop %r11` idiom is not needed to explain it. The kernel's own
 `SAVE_FLAGS` uses `%rax` (`arch/x86/include/asm/irqflags.h:135`). So the
 register dump gives **one** witness — `EFLAGS` itself — and `R11` says nothing
