@@ -4527,3 +4527,69 @@ guest's four vCPUs get the remainder. Pinning each guest to its own CPU set
 instead of a function of what else is running. This is recorded rather than
 changed mid-run, because a change to the runner makes the runs either side of
 it incomparable.
+
+## Selftests on the four-component pair (job 728), and a defect in the comparison
+
+`scoped-kst-four2-20261113`: the same 125 selftest binaries, three passes
+(`plain`, `published-0`, `rolledback-0`), both cgroups, on
+`pair-four-loopadd-20261113`.
+
+### A defect in `scope-correctness.csv`'s baseline, found by reading its rows
+
+The file as written by the runner reported 4 changed rows, and one of them was
+`ipc__msgque plain left: silent, baseline failed` — a **plain** row differing
+from "its own" baseline, which is impossible. The cause is in the runner:
+
+```python
+baseline = {name: outcome(collected[('plain', name, side)])
+            for name in names for side in ('left', 'right')}
+```
+
+The dict is keyed by case **name** while iterating both sides, so each name
+keeps only the **right** scope's baseline, and every **left** row was compared
+against the right scope. That is the scopes-agree comparison KOPS's rule exists
+to avoid. Fixed to `(name, side)`, and the affected files re-derived:
+
+| run | rows | changed, as written | changed, per-side baseline |
+|---|---|---|---|
+| `scoped-cases-20261113b` (689) | 1,284 | 0 | **0** |
+| `scoped-cases-four-20261113` (717) | 2,996 | 0 | **0** |
+| `scoped-kst-four2-20261113` (728) | 750 | 4 | **5** |
+
+The two LTP verdicts are unaffected — 0 either way — because those corpora are
+deterministic. The selftest corpus is not, and its rows move.
+
+### The 5 real changes are two flaky cases
+
+With each scope compared against its own baseline:
+
+```
+ipc__msgque               published-0 left   failed  vs silent
+ipc__msgque               rolledback-0 left  failed  vs silent
+pidfd__pidfd_autoreap_test published-0 left  passed  vs failed
+pidfd__pidfd_autoreap_test rolledback-0 left passed  vs failed
+pidfd__pidfd_autoreap_test rolledback-0 right passed  vs failed
+```
+
+Both are cases whose own plain run is unstable: `ipc__msgque`'s baseline in
+`left` is `silent` and its later runs fail, while `pidfd__pidfd_autoreap_test`
+fails in the baseline and passes afterwards. Neither is a publication effect —
+the changes go in both directions and hit both scopes — and both were already
+named as unstable in the three-component run (`ipc__msgque` appeared there
+too). They are reported as the corpus's own flakiness, not as composition.
+
+### Why 37 of 250 runs "fail": the classifier is per-binary
+
+The outcome counts are 37/37/36 failed, 28/28/28 skipped, 64/65/66 passed,
+121/120/120 silent — **stable across the three passes**, which is the point:
+the publication moves nothing at the aggregate level. The `failed` count is
+high because these are multi-test binaries and `outcome()` marks the whole
+binary `failed` if any subtest says `not ok`. `exec__check-exec`, for example,
+is **24 ok and 8 not ok, identically in both scopes**; its 8 failures are the
+image's own behaviour (its subtests exercise mount-based exec, which this guest
+does not provide), and `clone3__clone3_cap_checkpoint_restore` fails on
+`cap_set_proc: Operation not permitted` for the same reason.
+
+So the per-binary classifier says "37 binaries have at least one failing
+subtest", not "37 programs are broken", and the composition moves none of them.
+A per-subtest comparison would be the finer statement; it is not claimed here.

@@ -242,7 +242,12 @@ def main():
                     only_right=' | '.join(sorted(set(right[1]) - set(left[1])))[:300]))
     # The claim KOPS asks for: not "the two scopes agree" but "each scope gives
     # the result the case expects, before, during and after a publication".
-    baseline = {name: outcome(collected[('plain', name, side)])
+    # Keyed by case AND side: a scope's baseline is its own plain run. Keyed
+    # by name alone, the left row was compared against the right scope's
+    # baseline - which is exactly the scopes-agree comparison KOPS's rule
+    # exists to avoid (found 2026-11-13, in the rows the file showed as
+    # changed while their own baseline could not have moved).
+    baseline = {(name, side): outcome(collected[('plain', name, side)])
                 for name in names for side in ('left', 'right')}
     comparison = []
     for name in names:
@@ -251,7 +256,8 @@ def main():
                 now = outcome(collected[(phase, name, side)])
                 comparison.append(dict(
                     case=name, phase=phase, side=side, outcome=now,
-                    baseline=baseline[name], unchanged=now == baseline[name]))
+                    baseline=baseline[(name, side)],
+                    unchanged=now == baseline[(name, side)]))
     with (out/'scope-correctness.csv').open('w', newline='') as stream:
         import csv as _csv
         writer = _csv.DictWriter(stream, fieldnames=list(comparison[0]))
