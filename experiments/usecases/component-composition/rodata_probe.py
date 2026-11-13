@@ -49,9 +49,11 @@ echo RT_COMPONENT_COMPLETE
                  'sh /probe.sh', 'probe',
                  memory_mib=args.memory, kernel_args=args.kernel_args,
                  timeout_seconds=600)
-    serial = bytes(body) if body else b''
-    (out/'serial.log').write_bytes(serial)
-    text = serial.decode(errors='replace')
+    # guest() writes the transcript as <label>-serial.log.gz; the returned body
+    # is the archive, not the console text, so read the file it records.
+    recorded = out/'probe-serial.log.gz'
+    text = gzip.decompress(recorded.read_bytes()).decode(errors='replace') if recorded.is_file() else ''
+    (out/'serial.log').write_text(text)
     result = {
         'kernel_args': args.kernel_args,
         'memory_mib': args.memory,
