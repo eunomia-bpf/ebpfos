@@ -12,6 +12,14 @@ quote. Its driver row is settled by `agent-loopadd5-boot-20261113` (job 714):
 claim now covers the file path, the network path, the scheduler and the
 driver.
 
+**Two things to know before quoting a number from here.** First, which image it
+came from: 713/714 (boots), 716 (cost) and 717 (LTP) ran on the build that was
+in `inputs/aot.bzImage` before 15:13, while 728 (selftests) booted at 15:59 on
+the later one — the table "Which image each measurement used" gives the boot
+time for every run. Second, that the numbers have been read back from their
+own files; "Which numbers have been checked against their files" lists what was
+checked and what each check returned.
+
 | condition | result | where |
 |---|---|---|
 | versions change behaviour, not tunables | **27** components with two bodies that both compile and differ in emitted code; each changes exactly one definition, verified per component. **On the widened pool this must be re-done at closure width**: no reached holder's closure differs whole against one release, so a version takes each file's text from the furthest release the image's headers accept (v6.16 for 31 of 36 files of the ext4_file_write_iter closure) | "The corrected pool in one boot", "Three selection defects", "The widened pool, and what a version must differ across" |
