@@ -124,6 +124,11 @@ def main():
             except Exception:
                 pass
     good &= check('714 phases with both apps advancing', advanced, 32, 'scoped.csv')
+    # Deferred work across the switch: three columns, each true in every phase.
+    good &= check('714 phases with deferred crossed switch',
+                  sum(1 for r in scoped if r.get('deferred_crossed_switch') == 'True'), 16, 'scoped.csv')
+    good &= check('714 phases with the timer fired',
+                  sum(1 for r in scoped if r.get('deferred_timer_fired') == '1'), 16, 'scoped.csv')
 
     loops = sorted(g.glob('state-loop64-*'))
     good &= check('714 driver witness files', len(loops), 4, 'guest/state-loop64-*')
