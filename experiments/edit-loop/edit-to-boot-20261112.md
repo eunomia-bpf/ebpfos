@@ -418,3 +418,34 @@ Two operational notes from this: `inputs/prepared/entries.json` had
 disappeared (the export runs that were killed had set the joined result
 aside), and it is back with all **29,422** entries; and the tree's loader is
 now current with the checkout's source.
+
+### batch-007: the guest completes and the host calls it incomplete
+
+With fresh units (`units rc=0 seconds=3029`, compilation.json 07:05) the export
+reached **15 of 16 batches** and then sat on batch-007, the 946-function batch
+that failed yesterday. The guests are not stuck: they are one minute old each
+time, i.e. the export **retries the batch in a loop**, six `failed-load-*`
+directories so far.
+
+The reason is not the kernel and not the verifier. The batch's own serial log
+ends with
+
+```
+RT_COMPONENT_RESULTS_END
+RT_COMPONENT_COMPLETE
+```
+
+while the host side raises
+
+```
+if b'RT_COMPONENT_COMPLETE' not in body: raise RuntimeError(label+' guest incomplete')
+RuntimeError: run guest incomplete
+```
+
+So the guest completed and its console text did not reach the host through the
+export framing for this batch. The batch produces 17,797 objects and its newest
+object is from 00:01 — nothing since — so the loop writes nothing new either.
+
+That is a framing/transport defect on the host side of the export, distinct from
+both the `-524` object error and the teardown oops that were fixed, and it is
+what keeps a live-transaction number out of reach on this configuration.
