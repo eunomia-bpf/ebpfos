@@ -5132,7 +5132,38 @@ configuration, even though it is the shipped artifact.
 
 ### The cost re-measurement, tried again on this image
 
-**The cost re-measurement was tried again and hit the same trap** (job 749,
+**It succeeded on the current image once it booted with `rodata=off`** (job 758,
+`composed.py --pairs 12` on the four-component pair, 2026-11-13 19:31, 370
+guest files, no panic). Every number below is from the **current** artifact:
+
+| mode | control ns | published ns | ratio | ratio_min | ratio_max | ratio_cv |
+|---|---|---|---|---|---|---|
+| getpid | 82.2 | 82.2 | 1.0008 | 0.9978 | 1.0040 | 0.002 |
+| read | 2641.6 | 2640.4 | 0.9992 | 0.9973 | 1.0032 | 0.002 |
+| write | 106.6 | 106.6 | 0.9994 | 0.9967 | 1.0020 | 0.002 |
+| pipe | 366.8 | 367.2 | 1.0013 | 0.8531 | 1.0136 | 0.044 |
+| socket | 774.6 | 775.1 | 0.9996 | 0.9040 | 1.0112 | 0.043 |
+| mmap | 197284.1 | 198362.3 | 1.0033 | 0.9830 | 1.0168 | 0.010 |
+| file-write | 190.9 | 191.0 | 1.0005 | 0.9617 | 1.0253 | 0.015 |
+| file-stat | 338.1 | 338.1 | 1.0001 | 0.9964 | 1.0091 | 0.004 |
+| file-fault | 1164.4 | 1308.9 | 1.0428 | 0.7904 | 1.4356 | **0.178** |
+| kv | 8801.5 | 8726.4 | 0.9941 | 0.9179 | 1.0139 | 0.026 |
+
+**Nine of ten modes lie between 0.9941 and 1.0033 with `ratio_cv` ≤ 0.069**;
+`file-fault` is the only one above that bar and is reported as unresolved as
+before, though its spread is far smaller here than at 716 (cv 0.178 against
+1.235) and its `ratio_max` 1.4356 against 7.5645. The three paths the variants
+actually change are in the tight set: `getpid` 1.0008, `file-stat` 1.0001,
+`file-write` 1.0005, `socket` 0.9996. Twelve pairs per arm, where 716 had 8.
+
+**The caveat that belongs with it**: this run booted with `rodata=off` (see
+above), because the 15:13 artifact traps in `mark_rodata_ro`. So it is the same
+artifact with kernel-data write protection skipped, not the shipped
+configuration. 716's numbers remain the ones from an unparameterised boot of the
+pre-15:13 image; this run is the same-image cross-check the row previously
+lacked.
+
+**For comparison, the earlier attempt** — job 749, which hit the trap:
 `composed.py --pairs 12` on the four-component pair, 2026-11-13 18:38). Its
 serial is the familiar 2,738-byte panic: same `RIP: …_3_1+0x0`, same
 `note: swapper/0[1] exited with irqs disabled`, zero `COMPOSE` markers. So
