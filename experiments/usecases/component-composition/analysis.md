@@ -5282,10 +5282,14 @@ panic's `RIP` names a copy and why a `+0x0` is meaningful: the boot entered
 that copy's first instruction. And that address is not chosen here: `tools/aot/
 native_sequence.py` builds each copy's label from the JIT symbol's own value
 (`unique = f'.__bpf_native_{function}_{sequence}_{index}'`, `value = sym[4]`),
-so the copy's entry **is** whatever address the JIT exported for that symbol.
-A copy whose exported address happens to be a `WARN`/`BUG` fragment therefore
-has a trap as its entry by construction, and a call bound to it starts at the
-trap.
+so the copy's label sits on whatever address the JIT exported for that symbol.
+When that address falls inside a `WARN`/`BUG` fragment — which happens, because
+the exported address is a mid-sequence point, not a chosen function start — the
+label lands on a `ud2`. That is exactly the case here: see "What the `RIP` at
+`_3_1+0x0` actually means" above, where the label's first byte is a `ud2`
+reached by the preceding guard's fall-through. So the label placement explains
+the *symbol in the panic line*; the **fault** is the guard evaluating false,
+which is a separate fact.
 
 **The panic's own caller is such a copy, and the chain is readable.** The trace
 frame `? __bpf_native_free_init_pages_0_1+0x5e` resolves to
