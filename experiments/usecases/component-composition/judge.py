@@ -21,6 +21,7 @@ FAILS = (
     ('application_restart', 'the run recorded unchanged process identities'),
     ('global_change', 'a change confined to one cgroup reaches no other'),
     ('deferred_inconsistency', 'deferred work completes under one composition'),
+    ('shared_object_crosses', 'an object opened in one scope is read in another'),
 )
 
 
@@ -283,6 +284,18 @@ def main():
             record('deferred_inconsistency', 'pass' if executed else 'unknown',
                    '%d of %d phases witnessed execution under their own composition '
                    '(no deferred columns in this run)' % (executed, len(run)))
+
+    if args.run and (args.run / 'scoped.csv').is_file():
+        crossing = [row for row in run if row.get('shared_object_child_joined')]
+        if crossing:
+            done = sum(1 for row in crossing
+                       if row['shared_object_child_joined'] == 'True' and
+                       row['shared_object_descriptor_received'] == 'True' and
+                       row['shared_object_read_across_cgroups'] == 'True' and
+                       (row.get('shared_object_receiver_status') in ('0', '')))
+            record('shared_object_crosses', 'pass' if done == len(crossing) else 'fail',
+                   '%d of %d phases read one descriptor across the two cgroups '
+                   '(SCM_RIGHTS, reader in the other scope)' % (done, len(crossing)))
 
     if args.pair and args.pair.is_file():
         pair = json.loads(args.pair.read_text())

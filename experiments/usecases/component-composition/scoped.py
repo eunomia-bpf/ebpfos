@@ -560,14 +560,25 @@ def analyze(out, rounds, pair, components, combined=False):
     # of agent-net6-20261113 completed their AIO write and fired their timer
     # while the judge recorded 15 of 18 (2026-11-13).
     for row in rows:
-        deferred = state.get(row['phase'], {}).get('deferred') or {}
-        row['deferred_events'] = deferred.get('events')
-        row['deferred_result'] = deferred.get('result')
-        row['deferred_timer_armed'] = deferred.get('timer_armed')
-        row['deferred_timer_fired'] = deferred.get('timer_fired')
-        row['deferred_completed'] = (deferred.get('events') == '1' and
-                                     deferred.get('result') == '1' and
-                                     deferred.get('timer_fired') == '1')
+        each = state.get(row['phase'], {})
+        # The cross-application step: the parent opens and reads the file in
+        # one cgroup, sends the descriptor over SCM_RIGHTS, and the child joins
+        # the OTHER cgroup before reading it, so the reading task's own
+        # composition selects the body that serves the read.
+        shared = each.get('split') or {}
+        row['shared_object_child_joined'] = shared.get('joined')
+        row['shared_object_descriptor_received'] = shared.get('received')
+        row['shared_object_read_across_cgroups'] = shared.get('child_read')
+        row['shared_object_parent_reads'] = shared.get('parent_reads')
+        row['shared_object_receiver_status'] = shared.get('status')
+        deferral = each.get('deferred') or {}
+        row['deferred_events'] = deferral.get('events')
+        row['deferred_result'] = deferral.get('result')
+        row['deferred_timer_armed'] = deferral.get('timer_armed')
+        row['deferred_timer_fired'] = deferral.get('timer_fired')
+        row['deferred_completed'] = (deferral.get('events') == '1' and
+                                     deferral.get('result') == '1' and
+                                     deferral.get('timer_fired') == '1')
     (out/'observations.json').write_text(json.dumps(result, indent=2)+chr(10))
     with (out/'scoped.csv').open('w', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
