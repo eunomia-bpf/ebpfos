@@ -3840,3 +3840,27 @@ eight packages resolve to an `image.tsv` with no missing file — the same
 mechanical check the first four-family pair needed. It is a `pair.json` swap,
 not a rebuild, so the driver family can be settled with whichever holder the
 workload actually reaches.
+
+### Two invocation bugs, both caught by reading the helper's own output
+
+Job 700's driver result (0 of 4) was vacuous twice over, and both faults are
+in the harness rather than in the driver:
+
+1. **The ioctl number was wrong.** `0x4C0B` is not `LOOP_GET_STATUS64`
+   (`0x4C05`) nor any loop command, so the driver answered `-ENOIOCTLCMD` and
+   `lo_ioctl`'s switch was never entered.
+2. **The helper was run through the shell.** The line was
+   `$bb sh -c '/loop-ioctl32'`, and busybox `sh` read the ELF header as a
+   script — the guest's own output says
+   `/loop-ioctl32: line 1: syntax error: unexpected "("`, so the binary never
+   executed at all.
+
+Both are fixed: `LOOP_GET_STATUS`, invoked directly, and the helper exits with
+the ioctl's own result so a wrong number cannot read as success. Jobs 700 and
+701 both predate the fixes; `agent-four4-20261113` is the first run whose
+driver figure means anything.
+
+The lesson is the same one the project keeps re-learning: **a 0-of-N witness
+result is evidence only once the thing that was supposed to execute is shown to
+have run.** The three families' 12 of 16 in job 700 is unaffected, and it also
+re-confirms that adding a fourth component does not disturb them.
