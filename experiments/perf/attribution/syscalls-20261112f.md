@@ -61,3 +61,33 @@ pairs). The `kv` run executes once per boot, so its page-cache state on entry
 is whatever the earlier modes left; on the host the same server ran 98.7 ms and
 177.2 ms for identical work depending on cache warmth, so `kv` is reported
 from five repetitions with its range, not from one run.
+## A second run, and why it is not quoted
+
+A later run (`syscalls-apps2-20261113`) added the three low-level application
+shapes and returned:
+
+| mode | native | compiled | ratio |
+|---|---:|---:|---:|
+| getpid | 144.2 ns | 148.5 ns | 1.030x |
+| write | 102.2 ns | 138.7 ns | 1.357x |
+| pipe | 358.5 ns | 492.3 ns | 1.373x |
+| socket | 539.3 ns | 697.0 ns | 1.292x |
+| read | 2.62 µs | 2.78 µs | 1.064x |
+| file-write | 182.1 ns | 207.8 ns | 1.141x |
+| file-stat | 298.1 ns | 372.5 ns | 1.250x |
+| file-fault | 947.9 ns | 1.06 µs | 1.121x |
+| kv | 69.97 µs | 156.8 µs | 2.241x |
+| mmap | 176.8 µs | 216.3 µs | 1.224x |
+| **exec** | **164.8 µs** | **3,644.4 µs** | **22.12x** |
+
+`exec` at 22x and `kv` at 2.24x contradict this file's own table (1.278x and
+1.086x) **on the same images**, and the compiled arm's `exec` figure is
+3,644 µs per iteration against 165 µs on Native while its `kv` runs are
+1,399 ms against Native's 1,400 — one mode catastrophic, its neighbours
+normal. No oops appears in that boot's kernel log. The run therefore carries
+host contention (a killed job's four QEMU processes and another lane's work)
+and is **recorded, not quoted**.
+
+The three low-level shapes it did add are consistent with the syscall loops
+above (write 1.14x, stat 1.25x, fault 1.12x) and worth re-running on a quiet
+host; the exec figure is the one to watch.
