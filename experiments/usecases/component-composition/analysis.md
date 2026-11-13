@@ -5832,7 +5832,23 @@ independently: the boot enters the check with the flag clear 28 times, and
 `do_one_initcall`'s repair is what turns it on for the other 287. And the trap
 itself is observed with IF clear, in the same boot that ran the initcalls.
 
-Two things this does not say. It does not show that IF is clear at **entry** as a
+**Paired by callee, the trace shows the transition itself.** The two sites are
+hit once each per call, and pairing them by `RBX` (the callee the call site
+loaded) gives 315 pairs:
+
+| IF at `call *%rbx` | IF at the check | pairs |
+|---|---|---|
+| on | **on** | 287 |
+| on | **off** | **26** |
+| off | off | 2 |
+
+So **26 of 315 callbacks turned the flag off** — that is a per-call transition,
+not a population claim, and it is the thing the earlier summaries could not
+show. The two calls entered with IF already clear are a separate, smaller
+observation. Nothing here says *which* 26 or what they do; it says the
+transition exists, is measurable, and is not universal.
+
+Two things the table does not say. It does not show that IF is clear at **entry** as a
 rule — `call *%rbx` is IF **set** in 313 of 315 stops, so the normal entry state
 is interrupts on, and the two clear ones are the interesting exceptions. And it
 does not connect those 28 to `mark_rodata_ro`: the trap stop is a single
