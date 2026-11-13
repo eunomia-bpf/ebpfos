@@ -3303,7 +3303,11 @@ The re-run with all three fixed is what the paper should cite.
 ### System-call selftests in the two scopes (job 683, 125 binaries)
 
 Run before the three-pass structure, so it compares `plain` with `published`
-per case; 250 case runs, 245 identical, 5 differing. The five are informative
+per case; 250 case runs, 245 identical, 5 differing. It also ran on the
+**three**-component pair (`changed/{0,1,2}`), so its numbers predate the driver
+component; `scoped-kst-four-20261113` (job 718) re-runs the same 125 binaries
+on `pair-four-loopadd-20261113` with two publication rounds, which is five
+passes. The five are informative
 exactly because of where they fall:
 
 | case | plain | published | reading |
