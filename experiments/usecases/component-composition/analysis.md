@@ -5902,8 +5902,15 @@ Every panicking log carries `Tainted: G W` — the `W` bit is set by a
 console is registered is not printed, so the boot can be tainted by a warning
 whose text was never emitted. Two facts follow and neither is more than that: a
 warning occurred in these boots before `mark_rodata_ro`, and the console record
-cannot say which. Job 761 boots the same artifact with `loglevel=8` to try to
-capture it; it was queued and had not run when this was written.
+cannot say which. `loglevel=8` alone cannot recover it, and the reason is
+in the source: `console_init()` is called at `init/main.c:1112`, *after* the
+`early_boot_irqs_disabled` window closes at `:1103`, so a `pr_warn` emitted
+before that point has no console to print to regardless of log level. The image
+has `CONFIG_SERIAL_8250=y` and no `CONFIG_EARLY_PRINTK`, so the parameter that
+can reach back that far is `earlycon`; job 763 boots the same artifact with
+`earlycon=uart8250,io,0x3f8 loglevel=8` for that reason. (A `loglevel=8` boot
+without `earlycon`, job 762, is queued too and would only show warnings emitted
+after `:1112`.)
 
 The trap is not pinned to one CPU either: across 297 sampled panics the panic
 line reads CPU 0 at 105, 1 at 63, 2 at 76, 3 at 53 — so it hits whichever CPU is
