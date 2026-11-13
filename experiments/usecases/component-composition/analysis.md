@@ -4677,3 +4677,28 @@ column moves, which is exactly the shape of a baseline-key defect.
 keyed by case and side) and `scope-correctness-name-keyed.csv` (as the buggy
 code wrote it). The four rows quoted above are the second file's; the five are
 the first's. Nothing is deleted and the raw `guest/` output stays beside them.
+
+### The same two cases differ between scopes before any publication
+
+728 also wrote the left-vs-right comparison (`cases.csv`, 375 rows = 125
+binaries × 3 passes): 372 identical, **3 differing**, and all three are the
+same two binaries. The details settle why their per-side movement is not a
+publication effect — they differ from each other in the **plain** pass:
+
+```
+plain        ipc__msgque   L silent  R failed   right: not ok Can't create queue: -ENOSPC
+plain        pidfd__pidfd_autoreap_test  L failed R failed
+              only_left : not ok global.autoreap_no_new_privs_unset | not ok global.autoreap_signaled | ...
+              only_right: not ok global.autoreap_basic | not ok global.nnp_sets_no_new_privs | ...
+published-0  pidfd__pidfd_autoreap_test  L passed R failed
+```
+
+So before anything is published, one scope cannot create a message queue
+(`-ENOSPC`) and the other can, and `pidfd_autoreap` fails *different subtests*
+in the two scopes. That is the corpus being unstable at subtest granularity,
+not the composition: the two scopes are supposed to run the same image in the
+plain pass, and these two binaries already disagree with themselves.
+
+This also explains why the per-side baseline produced 5 movements while the
+left-vs-right view produces 3 differences: each view is measuring a different
+instability of the same two binaries.
