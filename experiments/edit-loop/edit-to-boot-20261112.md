@@ -427,25 +427,30 @@ that failed yesterday. The guests are not stuck: they are one minute old each
 time, i.e. the export **retries the batch in a loop**, six `failed-load-*`
 directories so far.
 
-The reason is not the kernel and not the verifier. The batch's own serial log
-ends with
+The reason is the teardown oops below, not a transport fault. Every
+`failed-load-*` directory for this batch holds a serial log that ends early,
+and each one carries the same crash:
 
 ```
-RT_COMPONENT_RESULTS_END
-RT_COMPONENT_COMPLETE
+Workqueue: events bpf_prog_free_deferred
+RIP: 0010:module_section_image_free+0xe/0xe0
+BUG: kernel NULL pointer dereference, address: 0000000000000002
+RDI: 0000000000000002   R12: 0000000000000020
+Call Trace: bpf_jit_free+0x165/0x190 <- bpf_prog_free_deferred+0x10e/0x170
 ```
 
-while the host side raises
+so no attempt reaches `RT_COMPONENT_COMPLETE` and the host's `guest
+incomplete` is the correct reading: the guest died in the free workqueue before
+its summary. The six attempts are the export retrying a deterministic crash,
+and the newest object in the batch is from 00:01 because none of them got far
+enough to write.
 
-```
-if b'RT_COMPONENT_COMPLETE' not in body: raise RuntimeError(label+' guest incomplete')
-RuntimeError: run guest incomplete
-```
+So the export loop is the already-recorded shape — the exporter retries a load
+that killed its guest instead of recording the verdict — sitting on top of the
+already-reported `module_section_image_free` use-after-free. This run adds no
+fourth crash: it reproduces the first one, on the freshest units, in six
+consecutive attempts, and confirms that the units refresh did not remove it.
 
-So the guest completed and its console text did not reach the host through the
-export framing for this batch. The batch produces 17,797 objects and its newest
-object is from 00:01 — nothing since — so the loop writes nothing new either.
-
-That is a framing/transport defect on the host side of the export, distinct from
-both the `-524` object error and the teardown oops that were fixed, and it is
-what keeps a live-transaction number out of reach on this configuration.
+The batch's earlier `functions.csv` (17,797 objects, rows `verified` with
+`export_errno 0`) is from the attempt that predates the crash, stored beside
+`manifest.json.previous`; it is not evidence of a current success.
