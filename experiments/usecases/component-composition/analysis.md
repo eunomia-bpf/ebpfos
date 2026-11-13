@@ -3908,7 +3908,10 @@ clause table's margins:
 1. **Three of the four components publish at the trusted tier, and their cause
    is now recorded per component** (see "The tier column" below): `alloc_pid`
    `R6 invalid mem access 'trusted_ptr_or_null_'` (−13), `filemap_get_entry`
-   `program of this type cannot use helper bpf_unspec#0` (−22), `loop_add`
+   `program of this type cannot use helper bpf_unspec#0` (−22, and the `#0` is
+   the helper **id** — `verifier.c:14686` prints `cannot use helper %s#%d`, so
+   the call arrives with `imm == 0`, which is the `__SCT__`→`__SCK__` gap),
+   `loop_add`
    `The function sprintf with variable args is unsupported.` (−13); the fourth
    component, `inet_hash_connect`, is **verified** with error 0. So the three
    trusted verdicts have **three different causes**, and one of them is exactly
