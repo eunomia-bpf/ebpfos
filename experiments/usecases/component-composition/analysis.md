@@ -5301,8 +5301,22 @@ candidates:
   consistent with the `mfence` loss recorded above; it is not established for
   this guard, whose bytes match native's.
 
-Separating those needs a trace of which exported sequence ran and what it did
-to the flag, which `loglevel=3` cannot give.
+**A sample of the compiled bodies, since KOPS is right that earlier ones matter.**
+The image holds 1,214 `__ebpfos_scalar_computation` bodies. Sampling 120 of them
+and disassembling 0x120 bytes each finds **2 that contain `cli`/`sti`**:
+`toggle_bp_slot.2__batch_010_entry_696` (`0xffffffff81dbf380`) and
+`toggle_bp_slot.2__batch_004_entry_624` (`0xffffffff81c53910`) — the breakpoint
+slot manager, not on the `mark_rodata_ro` path. So compiled bodies *can* carry
+interrupt instructions, which is the general form of KOPS's second limit, and
+the two found are off this boot's path. The two bodies inside
+`_vm_unmap_aliases`, which *is* on the path
+(`__ebpfos_scalar_computation._vm_unmap_aliases__batch_000_entry_1534` and
+`.1__…_1534`, called at `…855c57b`/`…855c586`), contain no `cli`/`sti`.
+That is a statement about 120 of 1,214 and about two named path bodies, not
+about all of them.
+
+Separating the remaining candidates needs a trace of which exported sequence ran
+and what it did to the flag, which `loglevel=3` cannot give.
 
 A second register does **not** corroborate it, and is worth recording as a
 withdrawn reading. `R11` holds `0x393a` (14,650) with bit 9 clear, and it is
