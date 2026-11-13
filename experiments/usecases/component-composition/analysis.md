@@ -4089,3 +4089,23 @@ call kind: **a witness firing needs the executed path to include the published
 function, not merely a syscall that names the same driver.** The probe's own
 output is what distinguishes "the path was taken" from "a nearby path was
 taken" — an exit status of 0 alone would have read as success here.
+
+### How a configuration change is recorded, if one is ever made
+
+KOPS (2026-11-13) settled the form for `CONFIG_IA32_EMULATION`, and it applies
+to every future configuration change in this experiment:
+
+- The change is a **SERIAL evolution**, not a patch-level one: it invalidates
+  comparisons inside the same cohort, so it is made once and absorbed by
+  everything after it.
+- The image is **rebuilt in place** — one image, one base, no second one kept
+  beside the old.
+- The new **configuration identity is reported separately**: the run's
+  configuration symbol set and the counts measured under it stand on their own,
+  and are never averaged with the old ones.
+- The **old raw measurements are kept**, unchanged, as the previous
+  configuration's numbers.
+
+The current measured claim needs none of this — `loop_add` is reached on the
+64-bit path — so everything in this document at present is one configuration,
+and the three-family table is a single cohort.
