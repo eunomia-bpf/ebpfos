@@ -4995,11 +4995,13 @@ So the population figure of 51 % says something about how many functions embed
 a `WARN`/`BUG` fragment, not how many are defective.
 
 The per-sequence split is still a real observation, now with the right name:
-in all 11 batches of `change_page_attr_set_clr`, the fragments named sequence
-`0`, `1` and `3` start with `ud2` (41 each) while sequences `0_-3`, `1_-3`,
-`3_-3`, `4_1` and `4_2` — i.e. later local symbols of those sequences, and
-sequence `4` — start with code (41 each). That is consistent with two `WARN`
-fragments plus `clflush` code inside one function, not with 123 broken copies.
+in all 11 batches of `change_page_attr_set_clr` the eight labels are
+`0_1 0_3 1_1 1_3 3_1 3_3 4_1 4_2` — sequence and local symbol — and the split
+is exact: the `_1` label of sequences `0`, `1` and `3` starts with `ud2`
+(41 of each across the 11 batches) while the `_3` label of those same
+sequences, and both labels of sequence `4`, start with code. So a sequence can
+carry a trap fragment *and* further code, which is what a `WARN` inside a
+function looks like; it is not 123 broken copies of anything.
 
 The native lowering shows what a `WARN` fragment looks like when it works: in
 `native.vmlinux`, `change_page_attr_set_clr` (`0xffffffff8124d970`, size
