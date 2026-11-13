@@ -41,6 +41,8 @@ SITES = [
     ('free_init_pages', 0xffffffff8127c270),
     ('free_reserved_area', 0xffffffff81616af0),
     ('__free_frozen_pages', 0xffffffff81611680),
+    ('freeze_trylock', 0xffffffff816119f3),
+    ('freeze_unlock', 0xffffffff81611a6c),
     ('mark_rodata_ro', 0xffffffff8127d210),
     ('bug', 0xffffffff81b8039f),
 ]
