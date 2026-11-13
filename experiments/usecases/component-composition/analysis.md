@@ -4785,6 +4785,21 @@ returns early on the skip without removing it. So the first run in a scope
 decides what the rest report, and none of the six says anything about the
 composition.
 
+### The cost measurement is blocked by the image, not by the host
+
+The quiet-window condition was the blocker until 15:13. It no longer is: with
+`inputs/aot.bzImage` rebuilt at 15:13, every boot panics (jobs 740 and 741,
+reproduced deterministically), and both arms of `composed.py` boot that one
+image — the control arm runs the image with nothing published, the published
+arm runs it with the four variants published. So the measurement waits for the
+image, and the host condition is secondary.
+
+The **Native** image is unaffected: `inputs/native.vmlinux` contains no
+`__bpf_native_*` symbol at all, so it is the plain kernel and does not trap.
+What that means for the claim is that the earlier numbers stand — job 716 on
+the previous image gave 8 of 10 modes at 0.9949–1.0019 — and a fresh
+measurement needs a non-panicking `aot` image, whichever lane produces it.
+
 ### Queueing the measurement instead of waiting to catch a quiet moment
 
 A composition-cost run takes about 90 seconds of guest time, so the recorded
