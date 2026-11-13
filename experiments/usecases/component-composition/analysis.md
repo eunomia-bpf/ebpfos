@@ -3372,3 +3372,29 @@ because the publication moved the entry. The neutral-listener workload added
 for KOPS's third point exists to separate exactly these: both applications now
 open fresh connections to a server outside both scopes, from inside their own
 cgroup.
+
+### `removes_reachable_code` still reports `unknown`, and why
+
+The criterion wants regression cells: `measure3.py`'s `perfile.csv`, whose
+rows are `arm, stage, handle, short_reads` from the `file-read-pair` workload.
+It reads a file on `tmpfs` (the fs the version assumes) and one on a disk
+filesystem, and a cell that reads short on the disk file is what a wrongly
+dropped branch looks like.
+
+What exists in this checkout:
+
+| source | state |
+|---|---|
+| `raw/specialization/perfile/pf-20261110/perfile.csv` | 108 rows, but its `specialized/selected/disk` rows report `short_reads 1048576` — one short call per loop iteration with `value 1048576` delivered, so the column is counting calls, not short reads there |
+| `raw/specialization/perfile/perfile-regression2..9-20261112/` | each has `00-generic/` and `00-stock/` guest output and **no `perfile.csv`**: the `file-read-pair` row is absent from every `selected-*.csv.gz`, so `collect_pair` could not derive rows |
+| `/tmp/cells.csv` | a one-off from 11-12 16:58, not reproducible |
+
+So the criterion stays `unknown` for the composition pair, and the paper must
+quote it as unknown or supply a run that produces the rows. Marking it
+`unknown` is the honest state: the check exists, its input does not, and the
+one file that would have satisfied it was a temporary file nobody can rebuild.
+
+This matters because the composition pairs now exist for all three families,
+so `only_tunables`, `removed_reachable_code` (on the pair level),
+`handwritten_wrappers` and `duplicated_objects` all pass, and this is the one
+criterion left without an input.
