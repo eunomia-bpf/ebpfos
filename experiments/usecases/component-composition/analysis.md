@@ -4487,6 +4487,24 @@ and `… right-c2-0 41 ffffffffa0000190 **522** btf_function 20654` — the 526-
 left variant and 522-byte right image body, at the two addresses the witness
 file names.
 
+### The claims-row pin, and why it was advanced
+
+`docs/paper/claims.csv` records each candidate claim's exact committed evidence
+by pinning a commit beside the path, and the paper's figure generator emits that
+pin as a source comment (`docs/paper/generate.py:66`), so the pin is what a
+reader follows to check a number. M10's pin was
+`6f441fd49b`, **122 commits behind** HEAD with 81 of those touching this
+analysis, so it named a version written before every correction recorded above.
+It now points at the commit whose content the row describes, and the check that
+matters is mechanical: `git cat-file -e <pin>:<path>` resolves, and the pinned
+blob contains the tier record, the barrier withdrawal and the perf clause.
+
+Worth stating because it is a property of the ledger rather than of this claim:
+of the 61 rows, **36 pin a blob that still equals the current file and 25 pin
+one that has since been edited**. That is expected for a living document, and it
+means a reader who checks a row against the tip sees different text from the
+pinned evidence — the pin, not the tip, is what the row asserts.
+
 ### The driver witnesses, read from their files
 
 Job 714's driver evidence is four files, `guest/state-loop64-{left,right}-c3-{0,1}.gz`,
