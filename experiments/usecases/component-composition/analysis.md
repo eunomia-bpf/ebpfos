@@ -7,7 +7,7 @@ each one is measured; the sections after them give the raw observations.
 The table below is the design-time condition list. **The current answer, one
 row per clause of the deliverable with the run that settles it, is "M10 status
 against the claim's clauses" at the end of this file** — that is the table to
-quote. Its driver row is settled by `agent-loopadd4-boot-20261113` (job 713):
+quote. Its driver row is settled by `agent-loopadd5-boot-20261113` (job 714):
 **all four families witnessed 4 of 4 in both scopes**, so the composition
 claim now covers the file path, the network path, the scheduler and the
 driver.
@@ -3849,7 +3849,7 @@ re-confirms that adding a fourth component does not disturb them.
 | method bodies change | strict judge: 1 method body differs per variant, `only_tunables`/`removed_reachable_code`/`handwritten_wrappers`/`duplicated_objects` pass | done |
 | **each variant admitted by the verifier** | 6 of 18 phases verified (`inet_hash_connect`), 12 of 18 trusted (`alloc_pid` R6, `filemap_get_entry` bpf_unspec#0) | **one of three families**; both refusals traced to the one `__SCT__` lowering gap |
 | published for its own scope, rest of kernel shared | `global_change` 0 of 18 executed in the other cgroup | done |
-| C1's **driver** component | `agent-loopadd4-boot-20261113` (job 713): `loop_add` is published in both scopes and **witnessed 4 of 4** — `stop T05`, `rip` inside the published program, in both cgroups and both rounds. It is reached on the image's own 64-bit path (`LOOP_CTL_ADD` → `loop_control_ioctl` → `loop_add`, a direct call) by an agent-written body the generic producer compiled with **no** release relative (`code_changed ['loop_add']`). `lo_ioctl` remains unreachable and its exclusion table still stands; the four components' `lo_*` family is served by `loop_add` | **done** |
+| C1's **driver** component | `agent-loopadd5-boot-20261113` (job 714, the run after both harness faults; 713 has the same witnesses): `loop_add` is published in both scopes and **witnessed 4 of 4** — `stop T05`, `rip` inside the published program, in both cgroups and both rounds. It is reached on the image's own 64-bit path (`LOOP_CTL_ADD` → `loop_control_ioctl` → `loop_add`, a direct call) by an agent-written body the generic producer compiled with **no** release relative (`code_changed ['loop_add']`). `lo_ioctl` remains unreachable and its exclusion table still stands; the four components' `lo_*` family is served by `loop_add` | **done** |
 | publish and roll back repeatedly under load | 18 phases published + restored, workloads running throughout | done |
 | shared objects and descriptors pass between the applications | `shared_object_crosses` 18 of 18 (SCM_RIGHTS, reader joins the other cgroup) | done |
 | the network path runs in both scopes, witnessed | `agent-net7-20261113b`: the witness fired in **all 18 phases**, the 526-byte variant 3 of 3 on the left and the 522-byte image body 3 of 3 on the right | done |
