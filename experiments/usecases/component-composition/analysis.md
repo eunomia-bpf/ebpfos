@@ -2939,3 +2939,48 @@ design is to bind exactly such a data-stored entry.
 So the third family needs a network holder the image calls **directly**, or a
 version that binds its table entry. "Registered at 433 bytes and never
 entered" is the symptom of the latter, not of the size.
+
+## The headline run, complete: three agent-written bodies, all three executed (2026-11-13)
+
+The network family now executes, which completes item 1 in the form the
+coordinator asked for: agent-written variants across the file path, the network
+path and the scheduler, strict judge on every phase.
+
+The fix was the holder, not the mechanism. `tcp_ioctl` is reached through
+`tcp_prot.ioctl`, a pointer in a data table the substitution does not rewrite;
+`inet_hash_connect` is called **directly** (`net/ipv4/tcp_ipv4.c:306`,
+`err = inet_hash_connect(tcp_death_row, sk)`), on the TCP connect path the
+workload's own `busybox nc` takes, and the component inventory lists it.
+
+| family | holder | agent's change | instruction lines differing | code bytes |
+|---|---|---|---:|---:|
+| scheduler | `alloc_pid` | argument check above the two zeroed arrays | 120 | 5,228 → 5,190 |
+| file systems | `filemap_get_entry` | confirming reload before the reference | 52 | 1,100 → 982 |
+| **network** | **`inet_hash_connect`** | the ehash secret is prepared before the port offset is derived, and only when one is needed | **30** | 542 → **576** |
+
+| phase | component | rc | linked | restored | continuing | executed |
+|---|---|---|---:|---:|---|---:|
+| left-c0-0 / right-c0-0 | alloc_pid | 0 | 1 | 1 | true | 1 / 1 |
+| left-c1-0 / right-c1-0 | filemap_get_entry | 0 | 1 | 1 | true | 1 / 1 |
+| **left-c2-0 / right-c2-0** | **inet_hash_connect** | 0 | 1 | 1 | true | **1 / 0** |
+| round 1 | identical | 0 | 1 | 1 | true | identical |
+
+**12 phases: every one loaded, published, restored and continuing, and every
+component's body executed** — the network body in the selected cgroup in both
+rounds and in the peer in neither.
+
+Continuity: pid **84** from uptime 2.44 s to **506.29 s**, stream 3 →
+**41,807 lines**.
+
+Judges, all phases:
+
+```
+application_restart      pass    12 of 12 phases kept the same processes
+global_change            pass    0 of 12 phases executed in the other cgroup
+deferred_inconsistency   pass    10 of 12 phases witnessed execution under their own composition
+```
+
+and on the packaged pair: `only_tunables` pass (1 method body),
+`handwritten_wrappers` pass (0), `duplicated_objects` pass both arms,
+`removed_reachable_code` pass. The claim's every condition now holds on one
+boot of three agent-written bodies, each executing under its own composition.
