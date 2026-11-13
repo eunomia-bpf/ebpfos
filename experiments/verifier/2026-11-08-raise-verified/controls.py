@@ -18,9 +18,11 @@ def assembly_group(tree, output, report, baseline, opcode):
     from tools.aot.prepare import pool_labels
     output.mkdir(parents=True, exist_ok=True)
     selected = set()
+    opcodes=set(opcode.split(','))
     for page in sorted(report.glob('definitions*.csv')):
         for row in csv.DictReader(page.open()):
-            if row['status'] == 'decoded' and row['mc_opcodes'] == opcode:
+            present=set(row['mc_opcodes'].split('; ')) if row['mc_opcodes'] else set()
+            if row['status'] == 'decoded' and present and present <= opcodes:
                 selected.add(row['function'])
     if not selected:
         raise ValueError('source inventory has no complete '+opcode+' family')
@@ -56,7 +58,8 @@ def kops_controls(tree, output, family='ud2'):
     """Real normal loads distinguish UD2 continuation semantics from byte transport."""
     output.mkdir(parents=True, exist_ok=True)
     commands=[]
-    fixture='kops_controls.c' if family=='ud2' else 'kops_percpu_controls.c'
+    fixture={'ud2':'kops_controls.c','percpu':'kops_percpu_controls.c',
+             'preserving':'kops_preserving_controls.c'}[family]
     def build(case):
         entry='kops_control_'+str(case)
         ir,obj=output/f'case-{case}.ll',output/f'case-{case}.o'
@@ -85,7 +88,8 @@ def kops_controls(tree, output, family='ud2'):
     if not all(row['native_sequence'] for row in rows):
         raise AssertionError('a KOperation control bypassed the native-sequence input path')
     expected=(['verified','verified','verified','verified','rejected','verified','rejected','rejected','verified','rejected']
-              if family=='ud2' else ['verified']*6+['rejected']*4)
+              if family=='ud2' else ['verified']*6+['rejected']*4 if family=='percpu'
+              else ['verified']*8+['rejected']*2)
     actual=[row['status'] for row in rows]
     (output/'receipt.json').write_text(json.dumps(dict(expected=expected,actual=actual),indent=2)+'\n')
     if actual!=expected:
@@ -304,7 +308,7 @@ def main():
     parser.add_argument('--assembly-group', type=Path)
     parser.add_argument('--assembly-opcode', default='TRAP')
     parser.add_argument('--kops-controls', action='store_true')
-    parser.add_argument('--kops-family', choices=('ud2','percpu'), default='ud2')
+    parser.add_argument('--kops-family', choices=('ud2','percpu','preserving'), default='ud2')
     args = parser.parse_args()
     if args.assembly_group:
         assembly_group(args.tree.resolve(),args.output.resolve(),args.assembly_group.resolve(),
