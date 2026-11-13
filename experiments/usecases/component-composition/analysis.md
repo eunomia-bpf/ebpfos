@@ -3322,6 +3322,22 @@ publication-free pass. That is the strongest form this run can support, and it
 is exactly the reason KOPS asked for the baseline pass — without it, the same
 two rows would read as faults of the composition.
 
+**What this corpus covers, and what it does not.** Its 125 binaries are 24
+`x86`, 20 `timers`, 14 `pidfd`, 14 `landlock`, 14 `futex`, 11 `exec`, 5
+`ptrace`, 4 `clone3` and a few singletons. Against the four components:
+
+| component | exercised by |
+|---|---|
+| `alloc_pid` | `pidfd__*` (14) and `timers__*` (20) — both create and signal processes |
+| `filemap_get_entry` | `exec__*` (11) and `x86__*` (24), which map and exec files |
+| `inet_hash_connect` | **`ipc__msgque` alone**, and only as a by-product; nothing here opens sockets deliberately |
+| `loop_add` | **nothing** — no binary in the corpus touches the loop driver |
+
+So the corpus says the four-component publication does not disturb these
+system-call paths, which is worth stating; it does **not** say the network and
+driver components are covered by it. Their coverage is the witness runs
+(jobs 695 and 714) and, for general behaviour, the LTP corpus's own cases.
+
 What the two persistent asymmetries mean is *not* a composition defect either:
 the two cgroups are not supposed to be identical, one holds a published
 variant. `timers__nanosleep`'s left side reports `not ok CLOCK_REALTIME` while
