@@ -1332,6 +1332,21 @@ def test_in_place_source_import_refresh_keeps_complete_provider_modules(tmp_path
     assert re.search(r'mul[^\n]*17',text) or re.search(r'shl[^\n]*4',text)
     assert json.loads((output/'7/provider-units-0.json').read_text())==['8']
     assert (output/'7/package-providers-1.json').is_file()
+    # The same dependency protocol lets make produce a provider which has
+    # never had a lowered artifact, rather than reporting a packaging bug.
+    fresh_source=(helper/'source.bc').read_bytes()
+    helper=tmp_path/'census/9'
+    helper.mkdir()
+    (helper/'source.bc').write_bytes(fresh_source)
+    providers.write_text(json.dumps({'source_root':str(tmp_path/'census'),
+                                    'units':{'helper':['9','.text.helper']}}))
+    make_calls.clear()
+    prepare(tmp_path/'census',native,output,build('../aot/census_unit.cpp'),
+            toolchain.path('bpf-codegen'),reuse_prepared=output,providers=providers,
+            native_symbols=tmp_path/'native-functions.txt',jobs=1)
+    assert len(make_calls)==1
+    assert json.loads((output/'7/provider-units-0.json').read_text())==['9']
+    assert (output/'7/program.o').is_file()
 
 
 @pytest.mark.parametrize('input_state', ['missing', 'source-empty', 'backend-refused'])

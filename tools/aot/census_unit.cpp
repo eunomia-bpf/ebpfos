@@ -168,19 +168,19 @@ static std::unique_ptr<Module> packageModule(std::unique_ptr<Module> module,
   // context lives as long as the module the caller receives, so a clone is
   // taken into the target's context here, before returning.
   auto loadProvider = [&](StringRef path, StringRef name) -> std::unique_ptr<Module> {
+    auto *units = providers ? providers->getObject("units") : nullptr;
+    auto *unit = units ? units->getArray(name) : nullptr;
+    if (unit) providerUnitsRead.insert((*unit)[0].getAsString()->str());
     SMDiagnostic diagnostic;
     LLVMContext providerContext;
     auto source = parseIRFile(path, diagnostic, providerContext);
     if (!source) { diagnostic.print("AOT source provider", errs()); return nullptr; }
-    auto *units = providers ? providers->getObject("units") : nullptr;
-    auto *unit = units ? units->getArray(name) : nullptr;
     if (!unit) {
       if (types) {
         ebpfos::component_link::bindCpuCoordinates(*source,types->nativeImage());
         ebpfos::typeNames(*source,*types,true);
       }
     } else {
-      providerUnitsRead.insert((*unit)[0].getAsString()->str());
       SmallString<256> original(*providers->getString("source_root"));
       sys::path::append(original, *(*unit)[0].getAsString(), "source.bc");
       auto section = (*unit)[1].getAsString();
