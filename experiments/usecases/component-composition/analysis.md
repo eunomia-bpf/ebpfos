@@ -3001,10 +3001,14 @@ continuing.**
 - The scheduler and file-path bodies execute in **both** cgroups: every process
   forks (`alloc_pid`) and both applications read files
   (`filemap_get_entry`), so each runs the published version in its own scope.
-- **All three bodies execute in both cgroups, in every round.** Reading the
-  witness rows by the `participant` they name gives **exactly one hit for each
-  of the 18 phases**; the three right-hand network phases that the observation
-  table records as `executed 0` do have their hit, filed one phase earlier.
+- *(Superseded by the corrected run below — kept because it is how the defect
+  was found.)* Re-attributing this run's rows by `participant` appeared to give
+  exactly one hit for each of the 18 phases, which would have meant all three
+  bodies executing in both cgroups. **That reading was wrong**: this run's own
+  `hardware_hit` flags were themselves shifted by the reporter defect, so
+  re-attributing them moved the error rather than removing it. The corrected
+  run's own flags are the authority, and they say the network body hits one
+  side per run.
 
   That last point is a reporter defect, now fixed: the witness line carries its
   own phase in field 2, but the attribution used the stream's last
