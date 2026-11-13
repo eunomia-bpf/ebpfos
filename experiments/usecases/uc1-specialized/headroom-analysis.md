@@ -35,11 +35,78 @@ Native (189.8 ms against 169.5 ms per 300 loops; JIT code is 24% of its busy sam
 401 samples per image: a share is known to about ±2.5 points. One workload on one file system.
 The 14% is an upper bound from symbol shares, not a measured gain.
 
-## Conclusion
+## Isolation configuration conclusion
 In this configuration the removable work (at most about 14%, realistically under 10%) is
-smaller than the compiled-code overhead (12%) that any compiled replacement pays, so a
-specialized pread path cannot beat the Native base here; the earlier 1.048 and 0.95 are
-consistent with that. A configuration where specialization could win has the
+smaller than that whole image's compiled-code overhead (12%). The earlier
+syscall-chain results, 1.048 against Native and about 0.95 against their own
+generic arm, did not cross Native. This whole-image cost does not determine
+the cost of replacing only a file method in a Native kernel. A configuration
+with additional work to investigate has the
 features it removes switched on: CONFIG_SECURITY with an LSM, CONFIG_AUDIT/AUDITSYSCALL,
 CONFIG_MEMCG, CONFIG_SECCOMP, FSNOTIFY, CPU mitigations and HARDENED_USERCOPY. That
-needs the one base to change; it is not built here.
+needs the one base to change.
+
+## File systems configuration, 2026-11-13
+
+Job 570 completed the requested comparison after CONFIGS build 569. Both
+guests ran concurrently in the same queued job against that configuration's
+one Native base and its compiled image, kernel `c7ed17bc5`, parent
+`7c4dcb5b45`. The configuration enables audit, fsnotify, AppArmor, memory
+cgroups, seccomp and hardened usercopy. Compiled-in features do not imply
+active audit rules, notification watches or a loaded confinement policy.
+Each guest has four vCPUs and 2 GiB, with `pti=off`; the sampler reads all
+vCPUs every 0.1 seconds. Each guest runs 10,000 complete `file-read`
+workloads, each containing 1,048,576 byte-checked 64-byte preads.
+
+| Image | Workloads | Elapsed seconds | RIP observations | Busy observations |
+|---|---:|---:|---:|---:|
+| Native | 10,000 | 1814.19 | 71,504 | 18,428 |
+| Compiled | 10,000 | 2225.27 | 87,844 | 22,601 |
+
+The elapsed ratio is **1.226591**. If an optimization starts from this
+whole compiled path, it must save more than **22.659% of Native time**, or
+**18.473% of compiled time**, to beat Native:
+
+`G / N = 1.226591; required fractional saving = 1 - N / G = 0.184733`.
+
+Dividing by the fixed read count gives 173.015 and 212.218 ns per read,
+a difference of 39.204 ns. These are amortized workload figures including
+userspace checks, process setup and cleanup, not isolated kernel-call
+latencies. One profiling comparison establishes neither a paired confidence
+interval nor a specialization speedup.
+
+The Native observations put 13.794% in VFS/descriptor/syscall wrappers,
+6.919% in access-time and clock/truncation symbols, and 2.437% in
+AppArmor/security permission symbols. The group members are recorded in
+[headroom-config.json](headroom-config.json). They are symbol shares, not
+call stacks or measured removable fractions; clock helpers have other users.
+In particular, the VFS and security work outside `file_operations.read_iter`
+cannot be removed by replacing only that file method. A known operations
+table alone also does not authorize suppressing access-time updates.
+
+This threshold is larger than the earlier specialization's approximately
+4.7% gain over its own generic version. Read-path emission overhead therefore
+needs work before reusing that optimization. For a sparse live file-method
+replacement, first measure its own generic version against this Native base
+and apply the same `1 - N/G` formula; transferring the full-image 18.473%
+threshold to that different deployment would be unjustified. Select a
+specialization only when its valid removable work clearly exceeds the
+appropriate measured threshold, then establish a paired Native comparison.
+
+The four entry-window tests named in the older cost reports are the stock
+x86 JIT's probe-load range tests, not a required selection mechanism.
+VERIFIED owns removing those probe loads image-wide. Its resulting measured
+entry cost must replace the historical 2.7 ns estimate; it cannot be
+subtracted from this configuration's result without a matching observation.
+USECASE owns the remaining body-growth work. Register-allocation variants
+will be compared on retained read-method IR first, keeping the default
+emission until a candidate demonstrates a useful improvement.
+
+The raw comparison is
+`TREE/raw/usecase-headroom/03-filesystems-after-569-20261113/{native,aot}/`;
+the step log is
+`TREE/raw/steps-usecase-filesystems-headroom-after-569-20261113/usecase-headroom.log`.
+[headroom-results.csv](headroom-results.csv) retains the extract. The earlier
+Native-only job 568 is supporting evidence, not the denominator of this
+comparison. Both results precede VERIFIED's probe-load removal. No new
+specialization or normal-verifier acceptance is established here.

@@ -1,0 +1,41 @@
+{
+  "question": "What gain must a read-path specialization exceed on the file systems configuration?",
+  "job": 570,
+  "configuration": "03-filesystems",
+  "kernel_revision": "c7ed17bc560e311a05f8df898242438333fd03ba",
+  "revision": "7c4dcb5b45",
+  "tree": "/workspaces/store/trees/edit-loop-native",
+  "workload": "file-read",
+  "iterations": 10000,
+  "calls_per_iteration": 1048576,
+  "read_bytes": 64,
+  "cpus": 4,
+  "memory_mib": 2048,
+  "kernel_args": "pti=off",
+  "sample_interval_seconds": 0.1,
+  "sampling_round_limit": 36000,
+  "groups": {
+    "vfs": [
+      "vfs_read",
+      "fdget",
+      "ksys_pread64",
+      "__x64_sys_pread64",
+      "rw_verify_area"
+    ],
+    "atime": [
+      "atime_needs_update",
+      "touch_atime",
+      "current_time",
+      "timestamp_truncate",
+      "ktime_get_coarse_real_ts64_mg",
+      "ktime_get_real_ts64"
+    ],
+    "security": [
+      "aa_file_perm",
+      "common_file_perm",
+      "begin_current_label_crit_section.22280",
+      "security_file_permission"
+    ]
+  },
+  "raw": "raw/usecase-headroom/03-filesystems-after-569-20261113"
+}
