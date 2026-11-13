@@ -5200,6 +5200,33 @@ two distinct symbols for one source function — `set_memory_nx` and
 `change_page_attr_set_clr__batch_003_entry_1156` — and both start with ordinary
 code.
 
+### What the `RIP` at `_3_1+0x0` actually means
+
+The addend is not "the copy was entered at a trap". The bytes immediately
+before `0xffffffff81b8039f` are a **complete guard**:
+
+```
+…8038c: movabs $0xffffffff82d1c7c0,%rdi   # early_boot_irqs_disabled
+…80396: movzbq (%rdi),%rdi
+…8039b: test   %edi,%edi
+…8039d: jne    …803c1
+…8039f: 0f 0b                             # <- the label _3_1 begins here
+…803a1: xor    %eax,%eax ; … ; leave ; ret
+```
+
+So the flag byte was read, found zero, the `jne` was not taken, and execution
+fell into the `ud2` **in line**. The label `_3_1` starts exactly at that `ud2`
+because that is where the JIT's exported address for this sequence happens to
+fall, and `+0x0` says only "the trap is the first byte at that label". The
+body after it (`xor %eax,%eax; …; leave; ret`) is the `BUG_ON` continuation
+returning — which is why the machine printed `kernel BUG at <that label>+0x0`
+and then panicked: `BUG()` does not return.
+
+Corroboration that no branch leads there: scanning the whole image for any
+`j*`/`call` with target `0xffffffff81b8039f` finds **none** (67 references exist
+into `0x81b80000`–`0x81b805ff`, none to the trap address), so the only way to
+that byte is the fall-through, or a return.
+
 ### The still-open question: what clears IF, and the candidates for it
 
 **Where I had pointed the reader was wrong, and the correction narrows the
