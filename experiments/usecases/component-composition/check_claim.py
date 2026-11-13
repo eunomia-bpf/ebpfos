@@ -157,6 +157,22 @@ def main():
                     names.add(f[1])
         good &= check('%s four components published' % run[-24:], len(names), 4, 'staging/.../changed')
 
+    # --- the numbers the paper paragraph will paste --------------------------
+    # cont.md carries the coordinator's replacement paragraph; each figure in
+    # it must be one of the values checked above, not a bound inherited from
+    # another run.
+    paper = Path('/workspaces/.agent-state/ebpfos-lanes/CORE/cont.md')
+    if paper.is_file():
+        text = paper.read_text()
+        for phrase, why in (
+                ('between 0.9949 and 1.0019', '716 band, 8 of 10'),
+                ('spread at most 0.069', '716 in-band spread'),
+                ('between 0.9941 and 1.0033', '758 band, 9 of 10'),
+                ('spread of at most 0.044', '758 in-band spread'),
+                ('request throughput at 1.042', 'kv 1.0419 rounded'),
+                ('1 verified and 3 trusted of four', 'tier column')):
+            good &= check('paper: ' + why, phrase in text, True, str(paper))
+
     print()
     print('ALL PASS' if good else 'FAILURES ABOVE')
     return 0 if good else 1
