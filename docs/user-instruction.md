@@ -1875,3 +1875,9 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-13 02:39Z (on the five slow-step fixes the coordinator listed: queue slots, parallel failure isolation, early paper drafting, one live run per configuration, dry runs): "这些记住."
 
 - 2026-11-13 04:40Z (on the coordinator's lane count: three assistant, two contributor): "两个 assistant 3个 contributor. 2 条:VERIFIED(提高已验证份额,并负责共享编译器) 这个换成 contributor???"
+
+- 2026-11-13 (to the experiment managers, relayed through spark-manage workspace-rules.md dad61aae): "可以两个 assistant lane. 尽可能不需要向你申请和协调, 你要给他们准备好 todo. 通知所有的实验管理者和写在 server manager, 不应该是申请协调, 而是你作为 advisor, 去 steer 和管理他们, 给他们设置目标和 todo? 这是不是更好? 多个的话让他们自己想办法协商"
+
+- 2026-11-13 (on the automatic assistant account switcher in the ModelOS Workspace, for the shared cluster login all three experiments use): "明确记录, 以后都是手工换, 不要这样. 我允许你手工换再换."
+
+- 2026-11-13 06:40Z (in the ModelOS session, stated for all three research projects): "能不能派一些比较大的任务" / "确保至少一天的任务, 你去看看, 让它自由开发并且和 assistant 讨论" / "3个 research 都是这样的"
