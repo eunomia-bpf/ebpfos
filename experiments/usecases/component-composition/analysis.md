@@ -5073,6 +5073,35 @@ is ordinary source reached with IF set in native. `CONFIG_DEBUG_PAGEALLOC` is
 not set, so `free_init_pages` takes the `set_memory_nx`/`set_memory_rw` branch
 that the trace shows, in both images.
 
+**What the panicking fragment contains, and what it does not.** The fragment
+reached (`0xffffffff81b80250`–`0xffffffff81b8039f`) makes three calls before the
+`ud2`, and they are the whole `change_page_attr_set_clr` flow inlined:
+`_vm_unmap_aliases` (`set_memory.c:2098`, `kmap_flush_unused`),
+`__change_page_attr_set_clr`, `cpa_flush_all`. It contains **no `sti`, `cli`,
+`pushf` other than the guard's, and no `popf`** — so the fragment neither
+disables nor restores interrupts; whatever IF state it runs in, it inherits.
+The compiled `_vm_unmap_aliases` pairs `_raw_spin_lock` with
+`_raw_spin_unlock` exactly once each, and uses no `irqsave` variant, so the
+inlined flush path itself is balanced too.
+
+That fixes the search space: **IF was already clear when
+`change_page_attr_set_clr` was entered**, and nothing on the path in between
+touches it. Nothing in `set_memory.c` manipulates IRQs (only the two `BUG_ON`s),
+`free_init_pages`' compiled body (`__bpf_native_free_init_pages_0_1`) contains
+no IF instruction either, and `CONFIG_DEBUG_PAGEALLOC` is off so the
+`set_memory_nx`/`set_memory_rw` branch is the one taken. So the clear happens
+before `mark_rodata_ro` is reached from `kernel_init`, which is where the owner
+of the image should look.
+
+One further fact worth having: `kernel_init_freeable` has six compiled
+fragments in this image, and two of them (`…_2_1`, `…_3_1` at
+`0xffffffff82fa8fd1`/`0xffffffff82fa8ff2`) are `WARN` sites that go through
+`call __SCT__WARN_trap` — the static-call form of `WARN()`. That function is
+where `local_irq_disable()` (`init/main.c:984`) and the restore
+(`local_irq_enable()`, `:1103`) live, so it is the natural place to look for a
+lost restore; the `WARN(!irqs_disabled(), ...)` at `:1100` is one of the two
+fragments itself.
+
 The `BUG` transport itself works here, which closes the other half of KOPS's
 question: the machine printed `kernel BUG at <symbol>+<offset>` with
 `[verbose debug info unavailable]`, i.e. it found the `__bug_table` entry and
