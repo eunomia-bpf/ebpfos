@@ -936,3 +936,33 @@ address is stored in an extack object. The current constant-copy policy
 correctly leaves those address-significant objects live. The compiler owner
 has the original initializers and debug identities for an identity-preserving
 binding repair. No suffix guess or equal-byte alias is substituted.
+
+
+Job 738 completes the refined fixture on the same Native `26f2f17489`
+image in 34 seconds: **96 forms, 196,608 comparisons, zero mismatches**.
+Fifty-three normally verified forms give **108,544 comparisons**; forty-three
+trusted forms give 88,064. Successful read data now varies with the generated
+state rather than using only the low byte of an aligned address. The shared
+original C read establishes the fixture object's existing source contract;
+all four successful read widths now execute normally verified, alongside
+all four successful write widths. Checked/faulting read returns and the
+checked write also execute normally verified. The unchecked null write
+remains trusted. The earlier 93-form raw result remains; the fixture-only
+refinement does not change or rerun a source cohort and supplies no new
+whole-tree admission count. Raw is
+`raw/kops-fidelity-20261113-fault-source-contract/`.
+
+Job 739 runs the committed actual-record diagnostic in one second.
+[remaining-call-records.csv](remaining-call-records.csv) contains **73
+matching record candidates in 24 classes** within this 1,048-entry CALL
+intersection. None of the referenced objects has a timestamp newer than
+this census. Offset matching still does not independently establish the
+native instruction flag or immutable input identity, so these are diagnostic
+candidates, not admissions. Nineteen candidates have complex stack/register
+and multi-call streams across four shapes; fourteen carry MOVSB and three
+STOSB with alternatives and exception tables. Several other candidates use
+already-supported update opcodes, so their operand/context proof must be
+examined before adding any opcode. These counts do not generalize to the
+whole tree or add to source gains. The next body-semantics work starts with
+those complex-call and string-operation families, retaining actual patch and
+fault continuations.

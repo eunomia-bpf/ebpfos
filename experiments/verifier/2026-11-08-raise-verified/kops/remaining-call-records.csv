@@ -1,0 +1,25 @@
+candidate_definitions,mc_opcodes,read_mask,write_mask,clobber_mask,scratch_mask,allocated_metadata
+14,MOVSB; NOOP; NOOP; NOOP,2070,2071,211,0,.altinstructions; .altinstr_replacement; __ex_table
+8,MOV64rr; MOV64mr; MOV64rr; CALL64pcrel32; MOV64rr; CALL64pcrel32; CALL64pcrel32; POP64r; MOV64rr,2624,6719,36823,3072,
+8,INC32m,2,0,0,0,
+8,MOV64rr; MOV64mr; MOV64rr; CALL64pcrel32; MOV64rr; CALL64pcrel32; CALL64pcrel32; POP64r; MOV64rr,2368,6271,4063,3072,
+7,INC64m,2,0,0,0,
+3,CALL64pcrel32,2065,2128,26,0,
+3,DEC32m,2,0,0,0,
+3,STOSB; NOOP; NOOP; NOOP,2067,2066,146,0,.altinstructions; .altinstr_replacement; __ex_table
+2,DEC64m,2,0,0,0,
+2,LOCK_PREFIX; CMPXCHG64rm; SETCCr; MOVZX32rr8,259,3,129,0,
+2,MOV64rr; MOV64mr; MOV64rr; CALL64pcrel32; MOV64rr; MOV64rr; CALL64pcrel32; CALL64pcrel32; POP64r; MOV64rr,2496,6463,20439,3072,
+1,LOCK_PREFIX; CMPXCHG32rm,57,9,5,0,__ex_table
+1,LOCK_PREFIX; ADD64mi8; SETCCr; MOVZX32rr8,2,16,2,0,
+1,MOV32sr,2,0,0,0,__ex_table
+1,MOV16rm,2,128,8192,0,
+1,INC64m,4,0,0,0,
+1,RDTSC; NOOP; NOOP; NOOP,0,25,7,0,.altinstructions; .altinstr_replacement
+1,WAIT,0,0,0,0,__ex_table
+1,MOV64rr; MOV64mr; MOV64rr; CALL64pcrel32; POP64r; MOV64rr,2304,6463,20439,3072,
+1,BTR64mr,258,0,0,0,
+1,MOV64rm,0,2,128,0,
+1,MOV32rm,2,16,2,0,__ex_table
+1,INC64m,8,0,0,0,
+1,LOCK_PREFIX; XADD32rm,66,2,128,0,
