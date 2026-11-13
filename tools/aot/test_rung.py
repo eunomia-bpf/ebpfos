@@ -382,6 +382,8 @@ def test_make_tree_sync_extraction_and_retained_native_inputs(tmp_path, monkeypa
         'if sys.argv[1:3]==["-m","tools.aot.lower_unit"] and "--make-rules" in sys.argv:\n'
         ' tree=Path(sys.argv[sys.argv.index("--make-rules")+1]);(tree/"units").mkdir(exist_ok=True)\n'
         ' (tree/"units/stages.mk").write_text('+repr(stage_rules)+')\n'
+        'elif sys.argv[1:3]==["-m","tools.aot.lower_unit"] and "--tools" in sys.argv:\n'
+        ' Path(sys.argv[sys.argv.index("--compiler")+1],"tools-installed").touch()\n'
         'else: os.execv(sys.executable,[sys.executable,*sys.argv[1:]])\n')
     wrapper.chmod(0o755)
     command=['make','--no-print-directory','-f',rung.ROOT/'tools/aot/units.mk',
@@ -390,6 +392,16 @@ def test_make_tree_sync_extraction_and_retained_native_inputs(tmp_path, monkeypa
     subprocess.run(command,check=True,stdout=subprocess.DEVNULL)
     source.write_text(SOURCE+'\nint first(void) { return 1; }\nint second(void) { return 3; }\nint added(void) { return 4; }\n')
     subprocess.run(['clang-18','-O1','-g','-S','-emit-llvm',source,'-o',ir],check=True)
+    # Installing tools after a Source edit must not trigger extraction. The
+    # following all-goal invocation must still discover the added definition.
+    index=persistent/'src/index.json'
+    before_tools=(index.read_bytes(),index.stat().st_mtime_ns)
+    # Keep the fixture's tool-install receipt under its generated data tree.
+    tools_command=[arg if not str(arg).startswith('C=') else 'C='+str(persistent)
+                   for arg in command[:-1]]+['tools']
+    subprocess.run(tools_command,check=True,stdout=subprocess.DEVNULL)
+    assert (persistent/'tools-installed').exists()
+    assert before_tools==(index.read_bytes(),index.stat().st_mtime_ns)
     subprocess.run(command,check=True,stdout=subprocess.DEVNULL)
     rows=json.loads((persistent/'units/compilation.json').read_text())
     assert any(row['function']=='added' and row['stage']=='compiled' for row in rows),rows
