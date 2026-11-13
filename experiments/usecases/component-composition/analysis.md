@@ -3759,21 +3759,25 @@ satisfied (direct call at `loop_control_ioctl`, component row, no undefined
 mechanism failure — the same distinction as `tcp_ioctl` (data-table pointer,
 never executed) against `inet_hash_connect` (direct call, executed).
 
-Two candidate causes, both checkable and neither yet decided:
+**The cause is now exact, and it is the `tcp_ioctl` shape rather than a
+workload gap.** `lo_ioctl`'s only direct caller in this tree is
+`lo_compat_ioctl` (`drivers/block/loop.c:1679`, called at `:1705`), which the
+kernel reaches only from a **32-bit compat** ioctl. Everything the guest
+actually does to the loop device — `losetup /dev/loop0 /disk.img` and the
+`mount` — is 64-bit, so it arrives through `lo_ioctl_common` and the
+`block_device_operations.ioctl` pointer (`:1770`), a data table the
+publication does not rewrite. The one non-compat call site is a table entry,
+so the published body is bound and never entered.
 
-1. **The guest's loop path may not run `loop_control_ioctl`.** The workload
-   does `losetup /dev/loop0 /disk.img` once at boot, before any publication.
-   `lo_ioctl` is reached from `loop_control_ioctl`, which serves
-   `LOOP_SET_FD` and friends — so the only call in the boot happens before
-   there is a published body to serve it.
-2. **The 8192-byte body may be refused-at-runtime rather than unreached.** It
-   is the trusted tier, so the verifier did not admit it; a trusted body is
-   the image's own code with the JIT image attached, and a breakpoint in code
-   that is not the path taken would not fire even if the function ran.
+That is the same distinction the network family taught: a holder needs a
+**directly called** site on the path the workload takes. `inet_hash_connect`
+has one (`tcp_ipv4.c:306`) and executes; `tcp_ioctl` and `lo_ioctl` are
+reached through function-pointer tables and do not.
 
-Cause 1 is much the more likely and is a workload fix rather than a kernel
-one: an `ioctl` on the loop device *inside* each held window, which is one
-line in `state.c` and one call in the workload. Until then the honest
-statement is **three families execute in both scopes and the driver's is
-published but not observed to execute**, with the four-family publication
-itself working.
+So the driver family's holder choice is wrong for this workload and the fix is
+to pick a driver function with a direct call on a path the boot exercises —
+`lo_ioctl`'s own internals are the place to look (a helper it calls directly,
+such as the status or configure path), or a driver outside the loop device.
+Until then the honest statement is **three families execute in both scopes; the
+driver's publishes and is not entered, and the reason is its call site rather
+than the workload**, with the four-family publication itself working.
