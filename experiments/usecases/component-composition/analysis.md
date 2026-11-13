@@ -3432,7 +3432,11 @@ The six `failed` rows are **one case**: `fcntl18`, failing on both sides in
 all three passes — before the publication, during it and after the rollback.
 A case that fails identically in every pass and in both scopes is a property
 of the case on this image, not an effect of composing; and it is reported
-rather than masked, which is what the classification is for. The 90 `silent`
+rather than masked, which is what the classification is for. **It also fails
+on Native**: in the flat comparison (`ltp-20261113c`) `fcntl18` returns 5 on
+both arms with the same 6 lines, and Native's own output says
+`unexpected signal SIGSEGV(11) received` and `child returned bad exit status`.
+So the case is broken on this kernel with no composition involved. The 90 `silent`
 rows are cases whose only verdict is their exit status, as in the 15 of 214 in
 the flat LTP comparison.
 
