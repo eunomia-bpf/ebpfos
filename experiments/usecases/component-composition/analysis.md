@@ -5792,10 +5792,23 @@ last repair and the trap the flag is cleared again, inside the
 
 That is a real narrowing: the search is no longer "the flag may have been left
 off much earlier", it is "something within `mark_rodata_ro`'s own page-attribute
-path clears it". `free_init_pages`' compiled body has no `cli`/`sti` (checked),
-`set_memory_nx` reaches `change_page_attr_set_clr` through a batch entry
-(checked), and `_vm_unmap_aliases` pairs its locks (checked) — so the remaining
-place is a callee of one of those, or the `spin_lock(&cpa_lock)` region itself.
+path clears it". **And the trace frame points at a different callee than the one I had assumed.**
+`free_init_pages+0x5e` is `0xffffffff8127c31c`, which is the return address of
+`call free_reserved_area` (`…c317`) — so if the frame is reliable, the trap is
+inside the **`free_reserved_area`** call, not inside `set_memory_nx` (`…c2db`).
+Following that chain in the compiled image: `free_reserved_area`
+(`0xffffffff81616af0`) → `__free_reserved_area` (`…816370`) →
+`free_reserved_page` (`…6111a0`) → `__free_frozen_pages` (`…611680`), and
+`__free_frozen_pages` contains **`_raw_spin_trylock` and `_raw_spin_unlock`**.
+That is the page allocator's own locking, a plausible place for interrupts to be
+held, and a different candidate from `cpa_lock`.
+
+The frame is marked `?` in the dump, though, so this is a reading of the trace
+rather than a certainty; and the `cpa_lock` candidate above stands beside it.
+
+Earlier exclusions still hold: `free_init_pages`' compiled body has no
+`cli`/`sti`, `set_memory_nx` reaches `change_page_attr_set_clr` through a batch
+entry, and `_vm_unmap_aliases` pairs its locks.
 
 The lock is worth naming precisely because it is the right shape: `cpa_lock` is
 `DEFINE_SPINLOCK(cpa_lock)` (`set_memory.c:70`), and `spin_lock` on a plain
