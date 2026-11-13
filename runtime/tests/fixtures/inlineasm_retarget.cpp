@@ -16,7 +16,10 @@ int main(int argc, char **argv) {
   for (auto &function : *module) {
     for (StringRef name : {"target-cpu", "target-features", "tune-cpu"})
       function.removeFnAttr(name);
-    if (!function.isDeclaration()) function.setSection("raw_tp/" + function.getName().str());
+    if (!function.isDeclaration()) {
+      function.setSection("raw_tp/" + function.getName().str());
+      function.addFnAttr("ebpfos.asm.native-entry");
+    }
   }
   std::error_code ec; raw_fd_ostream out(argv[2], ec, sys::fs::OF_None);
   if (ec) return 1;

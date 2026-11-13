@@ -62,7 +62,7 @@ static long check(struct file *file, unsigned int command, unsigned long argumen
 		if (!strcmp(request.name, cases[index].name)) break;
 	if (index == ARRAY_SIZE(cases)) return -ENOENT;
 #ifndef INLINEASM_AOT
-	program = bpf_prog_get_type(request.fd, BPF_PROG_TYPE_RAW_TRACEPOINT);
+	program = bpf_prog_get(request.fd);
 	if (IS_ERR(program)) return PTR_ERR(program);
 #endif
 	if (request.enabled) static_branch_enable(&inlineasm_codegen_key);
@@ -81,7 +81,8 @@ static long check(struct file *file, unsigned int command, unsigned long argumen
 	/* The raw-tracepoint runner's public result is 32 bits. AOT uses the
 	 * source unsigned-long return directly and compares its complete value.
 	 */
-	request.native = (u32)request.native;
+	if (program->type == BPF_PROG_TYPE_RAW_TRACEPOINT)
+		request.native = (u32)request.native;
 #endif
 	asm volatile("fnstsw %0" : "=a"(native_stack) : : "memory");
 	/* Give each oracle the same initialized x87/MXCSR context. An asm-goto
@@ -94,7 +95,10 @@ static long check(struct file *file, unsigned int command, unsigned long argumen
 #ifdef INLINEASM_AOT
 	request.actual = cases[index].function(&compiled);
 #else
-	request.actual = bpf_prog_run(program, &compiled);
+	if (program->type == BPF_PROG_TYPE_TRACING)
+		request.actual = ((unsigned long (*)(struct inlineasm_input *))program->bpf_func)(&compiled);
+	else
+		request.actual = bpf_prog_run(program, &compiled);
 #endif
 	asm volatile("fnstsw %0" : "=a"(compiled_stack) : : "memory");
 	asm volatile("" : "+r"(rb), "+r"(r12), "+r"(r13), "+r"(r14), "+r"(r15));

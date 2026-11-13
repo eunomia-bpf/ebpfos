@@ -105,6 +105,7 @@ int main(int argc, char **argv)
 		int fd=-1;
 		bool verified=false;
 		LIBBPF_OPTS(bpf_prog_load_opts,opts,.prog_flags=BPF_F_EBPFOS_COMPONENT|BPF_F_TRUSTED_KERNEL,
+			.expected_attach_type=fidelity?BPF_TRACE_REPLACE:0,
 			.log_level=1,.log_buf=log,.log_size=sizeof(log),
 			.trusted_stack_sizes=&frame,.trusted_stack_size_cnt=1,
 			.native_seqs=records,.native_seqs_size=record_size);
@@ -117,14 +118,14 @@ int main(int argc, char **argv)
 			if (!code) return 2;
 			opts.prog_flags=BPF_F_EBPFOS_COMPONENT;
 			opts.trusted_stack_sizes=NULL; opts.trusted_stack_size_cnt=0;
-			fd=bpf_prog_load(BPF_PROG_TYPE_RAW_TRACEPOINT,"inlineasm","GPL",code,size/8,&opts);
+			fd=bpf_prog_load(fidelity?BPF_PROG_TYPE_TRACING:BPF_PROG_TYPE_RAW_TRACEPOINT,"inlineasm","GPL",code,size/8,&opts);
 			verified=fd>=0;
 			if (!verified) {
 				printf("normal-load name=%s accepted=0 log=%s\n",name,log);
 				memset(log,0,sizeof(log));
 				opts.prog_flags|=BPF_F_TRUSTED_KERNEL;
 				opts.trusted_stack_sizes=&frame; opts.trusted_stack_size_cnt=1;
-				fd=bpf_prog_load(BPF_PROG_TYPE_RAW_TRACEPOINT,"inlineasm","GPL",code,size/8,&opts);
+				fd=bpf_prog_load(fidelity?BPF_PROG_TYPE_TRACING:BPF_PROG_TYPE_RAW_TRACEPOINT,"inlineasm","GPL",code,size/8,&opts);
 			}
 			printf("load name=%s fd=%d frame=%u tier=%s log=%s\n",name,fd,frame,verified?"verified":"trusted",log);
 			if (fd<0) {failed=1; goto next;}
