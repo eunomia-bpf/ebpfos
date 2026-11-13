@@ -4299,9 +4299,11 @@ system's `filemap_get_entry`), and `socket` (the network's
 shape 682 measured on three families at 1.0502, so adding the fourth component
 did not move it.
 
-`file-fault` is reported as **not resolvable**: `ratio_cv` 1.235 with one
-pair at 7.56. Its median is not a number this run can defend, and 682's
-quiet-host 0.9965–1.0069 stands for that workload until a quiet window.
+`file-fault` is reported as **not resolvable**: `ratio_cv` 1.235 with
+`ratio_min 0.881` and `ratio_max 7.5645` — one pair measured 7.56× against the
+other seven, which is a single outlier rather than a broad distribution. Its
+median (0.9854) is not a number this run can defend, and 682's quiet-host
+0.9965–1.0069 stands for that workload until a quiet window.
 
 **Window quality, stated as the run's own.** Submitted at load average 5.71
 with three `qemu-system` processes from other lanes, which is inside neither
