@@ -3542,3 +3542,21 @@ The neutral-listener run (job 693) separates these two: with the same
 502-byte-class variant published and both applications connecting to a server
 outside both scopes, the witness has one address per publication and the
 traffic is fresh in each.
+
+### The judge's criteria are shown to discriminate, not only to pass
+
+A criterion that always passes is not evidence. Each of the run-level
+criteria was driven with synthetic `scoped.csv` rows of a known shape, and
+each verdict moved with the column:
+
+| rows given | verdict |
+|---|---|
+| 2 phases, one with `deferred_crossed_switch False` | `fail`, "1 of 2 phases queued deferred work before the switch and completed it after" |
+| 2 phases, both `True` | `pass`, "2 of 2 phases …" |
+| `other_task_executions 0` on both | `global_change pass`, "0 of 2 phases executed in the other cgroup" |
+| descriptor received and read on both | `shared_object_crosses pass`, "2 of 2 phases read one descriptor across the two cgroups" |
+
+So the four run-level criteria read the columns they name and fail when the
+column says so. The same exercise caught the `deferred_inconsistency` defect
+earlier: it was reading `execution_observed`, a witness flag, and reporting
+15 of 18 for a criterion about deferred work.
