@@ -2,6 +2,9 @@
 #include "kops_fixture.h"
 typedef unsigned long long u64;
 struct kops_descriptor { unsigned short limit; u64 base; } __attribute__((packed));
+#if CASE == 12
+static const struct kops_descriptor kops_readonly_descriptor = { 7, 123 };
+#endif
 #if CASE == 0 || CASE == 1 || CASE == 12
 KOPS_ENTRY u64 kops_control(const struct kops_descriptor *input)
 #elif CASE >= 4 && CASE <= 8
@@ -48,7 +51,7 @@ KOPS_ENTRY u64 kops_control(struct kops_descriptor *input)
 #elif CASE == 11
     __asm__ volatile("sgdt %0; nop" : "=m"(*input));
 #elif CASE == 12
-    __asm__ volatile("sgdt %0" : "=m"(*(struct kops_descriptor *)input));
+    __asm__ volatile("sgdt (%0)" : : "r"(&kops_readonly_descriptor) : "memory");
 #else
     __asm__ volatile("lidt %%gs:%0" : : "m"(*input));
 #endif
