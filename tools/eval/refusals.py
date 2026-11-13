@@ -597,6 +597,8 @@ def native_record_report(census, prepared, output):
     files = json.loads((prepared/'files.json').read_text())
     unmatched = Counter()
     records = []
+    newer_objects = 0
+    census_time = (census/'entries.csv').stat().st_mtime
     for row in entries:
         diagnostic = row['first_diagnostic']
         match = re.search(r'(?:unknown|bpf_unspec)#(\d+)', diagnostic)
@@ -604,7 +606,9 @@ def native_record_report(census, prepared, output):
             continue
         offset = int(match[1])
         try:
-            program = ELF(files[row['object']], machine=247, load_symbols=False)
+            path = Path(files[row['object']])
+            newer_objects += path.stat().st_mtime > census_time
+            program = ELF(path, machine=247, load_symbols=False)
             blob = next(section.data for section in program.sections if section.name == '.bpf.native')
             size = struct.unpack_from('<I', blob, offset+4)[0]
             first, length = struct.unpack_from('<II', blob, offset+16)
@@ -631,13 +635,16 @@ def native_record_report(census, prepared, output):
     groups = Counter((decoded[text], masks, metadata) for text, masks, metadata in records)
     with (output/'native-records.csv').open('w', newline='') as stream:
         writer = csv.writer(stream, lineterminator='\n')
-        writer.writerow(['definitions', 'mc_opcodes', 'read_mask', 'write_mask',
+        writer.writerow(['candidate_definitions', 'mc_opcodes', 'read_mask', 'write_mask',
                          'clobber_mask', 'scratch_mask', 'allocated_metadata'])
         for (operations, masks, metadata), count in groups.most_common():
             writer.writerow([count, operations, *masks, '; '.join(metadata)])
-    receipt = dict(census=str(census), prepared=str(prepared), matched_definitions=len(records),
+    receipt = dict(census=str(census), prepared=str(prepared), matching_record_candidates=len(records),
+                   referenced_objects_newer_than_census=newer_objects,
                    unmatched_diagnostics=dict(unmatched), operation_classes=len(groups),
-                   scope='first diagnostic and actual retained native ELF; no admission or whole-tree extrapolation')
+                   scope='printed offsets and current referenced native ELF; offset matching alone does not '
+                         'establish the native instruction flag or unchanged loaded bytes; no admission '
+                         'or whole-tree extrapolation')
     (output/'receipt.json').write_text(json.dumps(receipt, indent=2)+'\n')
     print(json.dumps(receipt), flush=True)
 
