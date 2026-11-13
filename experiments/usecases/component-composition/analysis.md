@@ -5299,6 +5299,45 @@ record of the flag at that call, or of which exported sequence ran with a
 `pushf` result, separates the two remaining possibilities without needing to
 change the image.
 
+### A separate defect in the same function: `mb()` is missing from the compiled body
+
+Running the repository's own body comparator over the two images
+(`tools/aot/compare_bodies.py native.vmlinux aot.vmlinux feature-bits.tsv`,
+read-only, 22 s) turns up a defect that is independent of the interrupt
+question and worth reporting on its own:
+
+```
+change_page_attr_set_clr, ...__batch_000_entry_1005,  missing mfence:2, extra int3:57, native_alternatives 3, aot_alternatives 1
+```
+
+Every one of the 40 `change_page_attr_set_clr` entries in the aot image is
+recorded as **missing `mfence:2`**. That is `mb()` at `set_memory.c:465`, the
+barrier `cpa_flush` executes before walking the PTEs:
+
+```c
+	if (!cache)
+		goto collapse_large_pages;
+
+	mb();
+	for (i = 0; i < cpa->numpages; i++) {
+```
+
+and `mb()` is `ALTERNATIVE("lock addl $0,-4(%%esp)", "mfence", X86_FEATURE_X86_64)`
+(`arch/x86/include/asm/barrier.h:15`), so it is an alternative with a default
+worth 2 bytes of `lock addl` and a replacement `mfence`.
+
+Measured in the images rather than inferred: the whole aot kernel contains
+**one** `mfence` (`0xffffffff8312cc02`), native contains **21**; and in
+`0xffffffff81b80250`–`0xffffffff81b80530` there is neither `mfence` nor
+`lock add` — while the loop that needs the barrier *is* there
+(`lookup_address_in_pgd_attr` is called at `…04e8`). So the barrier is absent,
+not merely unpatched: both the default and the alternative are gone.
+
+This is a memory-ordering gap in a page-table-walking function, and it is
+recorded here because it is the comparator's own finding on this image, not
+because it explains the panic — it does not account for interrupts being
+disabled, and no measurement ties the two together.
+
 ### The still-open question: what clears IF, and the candidates for it
 
 **Where I had pointed the reader was wrong, and the correction narrows the
