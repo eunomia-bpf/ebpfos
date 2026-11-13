@@ -15,6 +15,12 @@ directory raises `IsADirectoryError` before the guest starts. Receipt:
 start `18:36:27.398`, end `18:36:27.721` — 0.3 s, `Failed: 1`. The identical
 submission with `.../pair-four-loopadd-20261113/pair.json` ran.
 
+**CORE, `kvm_guest.guest`, job 755.** The payload mapping was given script
+*bytes* (`{'probe.sh': script.encode()}`) where the callee copies each entry
+with `shutil.copyfile(source, target)` (`tools/kvm_guest/__init__.py:238`), so
+the bytes were used as a path and the launch raised `FileNotFoundError: b'#!/bin/sh…'`.
+The mapping is `name → host path`.
+
 **KOPS, the opcode diagnostic, job 747.** The submission omitted the
 `KOPS_RECORD_CENSUS` and `PREPARED` variables the tool reads, so it exited
 before reading its inputs. No kernel or image was touched by that exit.
