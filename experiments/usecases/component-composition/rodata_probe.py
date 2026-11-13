@@ -41,7 +41,10 @@ cat /proc/cmdline
 echo RODATA_PROBE complete
 echo RT_COMPONENT_COMPLETE
 '''
-    files = {'probe.sh': script.encode()}
+    # files maps a name in the guest's / to a HOST PATH: kvm_guest copies it
+    # with shutil.copyfile(source, target), so bytes raise FileNotFoundError.
+    (out/'probe.sh').write_text(script)
+    files = {'probe.sh': out/'probe.sh'}
     body = guest(out/'staging', out, tree/'inputs/aot.bzImage', files,
                  'sh /probe.sh', 'probe',
                  memory_mib=args.memory, kernel_args=args.kernel_args,
