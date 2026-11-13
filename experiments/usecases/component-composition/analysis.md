@@ -3394,6 +3394,21 @@ quote it as unknown or supply a run that produces the rows. Marking it
 `unknown` is the honest state: the check exists, its input does not, and the
 one file that would have satisfied it was a temporary file nobody can rebuild.
 
+Its own loader message names it, read from the retained run's
+`selected-0.time`:
+
+```
+libbpf: failed to find BTF for extern '__SCT__WARN_trap.arity11': -2
+pipeline bug: load object-0.o: No such file or directory (-2)
+```
+
+That is the **same variadic static-call class** that refuses
+`filemap_get_entry` with `bpf_unspec#0` in the composition run: `__SCT__*` is
+a specialised variant whose BTF entry is not present, so the loader cannot
+resolve the call. One root cause, two symptoms, and it is a lowering problem
+rather than a check to relax — which is why both `removes_reachable_code`'s
+cells and the tier column wait on the same piece of work.
+
 This matters because the composition pairs now exist for all three families,
 so `only_tunables`, `removed_reachable_code` (on the pair level),
 `handwritten_wrappers` and `duplicated_objects` all pass, and this is the one
