@@ -177,6 +177,16 @@ def kops_controls(tree, output, family='ud2'):
             str(Path(__file__).with_name(fixture)),'-o',str(ir)]
         backend=[str(tree/'compiler/bpf-codegen'),'--source-invariants',str(ir),'-o',str(obj)]
         subprocess.run(frontend,check=True)
+        if target=='x86_64':
+            # Only the fixed-SP fixtures need the native frontend. Their
+            # scalar/pointer layout already agrees with BPF; retain the
+            # register intrinsics while using the backend's required target.
+            contents=re.sub(r'^target datalayout = .*$',
+                'target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"',
+                ir.read_text(),flags=re.M)
+            contents=re.sub(r'^target triple = .*$', 'target triple = "bpf"',contents,flags=re.M)
+            contents=re.sub(r' "(?:target-cpu|target-features|tune-cpu)"="[^"]*"','',contents)
+            ir.write_text(contents)
         if family=='literal_binding':
             contents,changes=re.subn(r'^(\@\w+ = )internal (?:unnamed_addr )?constant',
                 r'\1weak_odr unnamed_addr constant',ir.read_text(),flags=re.M)
