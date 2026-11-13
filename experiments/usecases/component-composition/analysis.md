@@ -3974,3 +3974,35 @@ lanes, so a submission then would reproduce 692's spread rather than 682's.
 The run is therefore queued for a quiet window, not for the next free slot —
 the tool now reports `ratio_cv` per mode, so the run itself will say whether
 its window was quiet enough to quote.
+
+## Job 702: the helper was invoked, and the kernel refused to exec it
+
+`agent-four4-20261113` is the first four-family run with **both** harness
+faults fixed (the ioctl number and the invocation), so its driver figure is
+the first that measures the configuration rather than the harness.
+
+| evidence | value |
+|---|---|
+| `loop32_ran` (probe's own record) | **16 of 16** — the helper was invoked |
+| its output | `/loop-ioctl32: line 1: syntax error: unexpected "("` |
+| `driver_path_reached` | **fail**, 0 of 16 |
+| `witnessed_c3` (`lo_ioctl`) | 0 of 4 |
+| `witnessed_c0/c1/c2` | **4 of 4 each** |
+| `application_restart` / `global_change` | 16 of 16 / 0 of 16 |
+| `deferred_inconsistency` / `deferred_crossed_switch` / `shared_object_crosses` | 16 of 16 each |
+
+So the helper **ran**, and a 32-bit ELF still reached the shell's script
+parser rather than the loader — which is `CONFIG_IA32_EMULATION` unset,
+observed from inside the guest instead of inferred from the configuration
+file. Three independent facts now agree: the config line, the shell's error,
+and `driver_path_reached`.
+
+**This is the driver clause's answer for this configuration**: `lo_ioctl` is
+published in both scopes and cannot be entered, because its only direct caller
+is on a 32-bit path the kernel cannot execute. Every other driver candidate is
+excluded for a reason recorded above (a function-pointer table, `CONFIG_PM`
+unset, or no release variant).
+
+The four-family boot itself is sound: the three families that can execute do
+so 4 of 4 each with a fourth component present, and every run-level criterion
+passes on the same 16 phases.
