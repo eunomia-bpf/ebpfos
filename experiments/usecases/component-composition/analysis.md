@@ -4437,6 +4437,41 @@ neither is a composition failure:
    26,157 of them exist in the batches, and the four components' entries are
    quoted in the table above.
 
+### Two more clause rows, recomputed from their files
+
+**"publish and roll back repeatedly" — 16 transaction records, all one entry.**
+`guest/*.transaction.json.gz` is 16 files, one per phase, and every one has
+`linked_entries 1` and `restored_entries 1`:
+
+```
+transactions: 16
+ linked 1 restored 1 : 16
+```
+
+**"shared objects and descriptors pass between the applications" — recomputed the
+way `judge.py` does it.** The criterion reads five `scoped.csv` columns
+(`shared_object_child_joined`, `_descriptor_received`, `_read_across_cgroups`,
+`_receiver_status`); applying the same test as `judge.py:316-323` to job 714's
+own `scoped.csv` gives 16 rows of 16 with `child_joined`/`descriptor_received`/
+`read_across_cgroups` all `True` and `receiver_status '0'`, so **16 of 16**. The
+phrase "SCM_RIGHTS" in the criterion's own message does not appear as a string
+in the files — the evidence is the four boolean/status columns, not a literal.
+
+**The witness records are 16 entries over 16 phases**, each `at_armed_address
+True`, and they carry **five distinct addresses**:
+
+```
+0xffffffffa0400000   12 phases
+0xffffffffa0000190    1
+0xffffffffa00001bc    1
+0xffffffffa000018c    1
+0xffffffffa0000188    1
+```
+
+So the per-component part of the claim rests on the four distinct single-phase
+addresses, with the twelve remaining phases sharing the batch address — worth
+saying because a reader could otherwise assume sixteen distinct bodies.
+
 ### The driver witnesses, read from their files
 
 Job 714's driver evidence is four files, `guest/state-loop64-{left,right}-c3-{0,1}.gz`,
