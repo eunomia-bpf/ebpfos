@@ -4291,3 +4291,26 @@ failure:
    rather than verified; the clause's substance — every variant admitted, none
    refused, none left native — holds as measured (`pipeline_bugs 0`,
    `native 0`).
+
+### The correctness clause had been measured on three components, not four
+
+The gap, found by reading the runs' own staging rather than their summaries:
+`scoped-cases-20261113b` and `scoped-kst-20261113` staged three component
+directories (`changed/{0,1,2}` and `image/{0,1,2}`, with the LTP record's own
+`linked 3, restored 3`), so their "flat" correctness result covers the three
+families and predates the driver component. The composition claim now uses four
+components, so the clause must be measured on the same pair.
+
+Both corpora are re-run on `pair-four-loopadd-20261113`, with the same
+binaries rather than rebuilt ones — `scoped_cases.py --cases` takes the
+`ltp/<name>` layout and reads exactly the binaries that produced the earlier
+result:
+
+- `scoped-cases-four-20261113` (job 717): 214 LTP cases, three passes
+  (nothing published, published, rolled back), both cgroups.
+- `scoped-kst-four-20261113` (job 718): 125 syscall selftest binaries, two
+  passes, both cgroups.
+
+The staging directories of the earlier runs still hold the binaries (292 MB of
+LTP, 125 selftests), which is why nothing is rebuilt and the comparison is
+against the same cases.
