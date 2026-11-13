@@ -243,6 +243,129 @@ def codegen_probe(tree):
                           'root_metrics':[row for row in result['rows'] if row['function'] == root]}), flush=True)
     if any(result['status'] != 'emitted' for result in results):
         raise RuntimeError('backend comparison failed; retained '+str(raw/'results.json'))
+    if CONFIG.get('adapter'):
+        adapter_probe(tree, raw/'adapter')
+
+
+def adapter_probe(tree, raw):
+    """Compose existing Linux source and shared Source units, then lower both arms."""
+    from concurrent.futures import ThreadPoolExecutor
+    from runtime.link.source_proposal import prepare as compile_proposal
+    from tools.componentizer.native_set.compile_original_unit import frontend_command
+    from runtime.native.native_entries import source_type_command
+    from tools.aot.tasks import struct_members
+    from tools.aot.elf import ELF
+    from tools.aot.frames import frames
+    spec = CONFIG['adapter']
+    root = spec['root']
+    work = tree/'inputs/usecases'/SCOPE/'adapter'
+    work.mkdir(parents=True, exist_ok=True)
+    frontend = frontend_command(tree/'build', Path(spec['recipe']), work/'frontend.bc')
+    frontend = source_type_command(frontend, [root],
+                                   tree/'inputs/source-declarations.so', work)
+    command(raw, 'frontend', frontend, cwd=tree/'build')
+    # LLVM extraction makes a selected static definition externally visible;
+    # ordinary DCE can then retain this proposed operations-table entry.
+    command(raw, 'extract', ['llvm-extract-18', '--func='+root, '--recursive',
+        '--keep-const-init', work/'frontend.bc', '-o', work/'adapter.bc'])
+    providers = json.loads((tree/'inputs/prepared/source-providers.json').read_text())
+    members = [tree/'units'/providers['units'][name][0]/'source.bc'
+               for name in spec['members']]
+    command(raw, 'compose', ['llvm-link-18', work/'adapter.bc', *members,
+                            '-o', work/'composed.bc'])
+    wanted = {}
+    for structure, field in spec['field_path']:
+        wanted.setdefault(structure, []).append(field)
+    offsets = struct_members(tree/'inputs/native.vmlinux', wanted)
+    path = ','.join(str(offsets[structure+'.'+field]) for structure, field in spec['field_path'])
+
+    def build_arm(arm):
+        out, logs = work/arm, raw/arm
+        out.mkdir(parents=True, exist_ok=True)
+        options = ['--share-data', '--inline-internal', '--inline-chain='+root, '--extract-chain']
+        if arm == 'specialized':
+            options.append('--constant-field='+':'.join([root, str(spec['argument']), path, spec['value']]))
+        try:
+            command(logs, 'assume', [tree/'compiler/version-object', work/'composed.bc',
+                                    out/'assumed.bc', '', *options])
+            command(logs, 'optimize', ['opt-18', '-passes=default<O2>', out/'assumed.bc',
+                                     '-o', out/'source.bc'])
+            command(logs, 'disassemble', ['llvm-dis-18', out/'source.bc', '-o', out/'source.ll'])
+            entries = compile_proposal(tree, None, [root], out/'proposal',
+                                       bitcode=out/'source.bc', direct_call_closure=True)
+            metrics = []
+            objects = {Path(entry['object']) for entry in entries}
+            for obj in sorted(objects):
+                sizes = frames(obj)
+                metrics.extend(dict(function=name, instruction_slots=length//8,
+                                    stack_bytes=sizes.get(name, 0))
+                               for _, name, _, _, length in ELF(obj, machine=247).functions())
+            return dict(arm=arm, status='compiled', entries=entries, metrics=metrics)
+        except (subprocess.CalledProcessError, RuntimeError) as error:
+            return dict(arm=arm, status='failed', error=str(error))
+
+    with ThreadPoolExecutor(max_workers=len(ARMS)) as pool:
+        results = list(pool.map(build_arm, ARMS))
+    record = dict(root=root, field_offsets=offsets, inputs=list(map(str, members)),
+                  results=results, limits='Compiler construction only; normal admission, per-file publication and paired speed are pending.')
+    (raw/'results.json').write_text(json.dumps(record, indent=2)+'\n')
+    print(json.dumps({**{key:value for key,value in record.items() if key != 'results'},
+                      'results':[{key:value for key,value in result.items() if key != 'entries'}
+                                 for result in results]}), flush=True)
+    if any(result['status'] != 'compiled' for result in results):
+        raise RuntimeError('adapter compilation failed; retained '+str(raw/'results.json'))
+    adapter_admission(tree, work, raw, results)
+
+
+def adapter_admission(tree, work, raw, results):
+    """Package table-only entries with the shared packager and try normal KVM loads."""
+    from concurrent.futures import ThreadPoolExecutor
+    from runtime.link.pipeline import emit
+    from tools.kvm_guest import guest
+    from tools import toolchain
+    import tempfile
+    spec = CONFIG['adapter']
+    packager = tree/'compiler/native-component'
+    command(raw, 'packager-tool', [sys.executable, '-m', 'tools.toolchain',
+                                  'native-component', '--output', packager])
+    library = toolchain.path('bpf-codegen').parents[1]/'libbpf-native/libbpf.a'
+    command(raw, 'controller-build', ['clang-18', '-O2', '-static', '-pthread',
+        '-I'+str(ROOT/'kernel/tools/lib'), '-I'+str(ROOT/'kernel/tools/include/uapi'),
+        '-I'+str(ROOT/'kernel/include/uapi'), HERE/'adapter_control.c',
+        *[ROOT/'runtime/link'/name for name in
+          ('component_version.c', 'kernel_rule.c', 'cgroup_rule.c', 'entry_bpf.c')],
+        library, '-lelf', '-lz', '-lzstd',
+        '-o', work/'controller'])
+
+    def attempt(result):
+        arm = result['arm']
+        out, logs = work/arm, raw/arm
+        entry = result['entries'][0]
+        source = Path(entry['object']).with_name('load.bc')
+        component = dict(id='function:'+spec['root'],
+            members=[row['function'] for row in result['metrics']],
+            entry_points=[spec['root']], entry_bindings=[],
+            operations_tables=[dict(symbol=spec['table'], path='')])
+        (out/'component.json').write_text(json.dumps(component)+'\n')
+        command(logs, 'table-package', [packager, '--ir', out/'component.json', source,
+                                       out/'table.bc'])
+        emit(logs/'table-codegen', out/'table.bc', out/'table.o',
+             codegen=tree/'compiler/bpf-codegen', strip_debug=True)
+        files = {'controller':work/'controller', 'candidate.o':out/'table.o'}
+        with tempfile.TemporaryDirectory(prefix='uc1-adapter-', dir='/var/tmp') as scratch:
+            guest(Path(scratch), logs/'admission', tree/'inputs/native.bzImage', files,
+                  '/controller /candidate.o '+spec['root']+' '+spec['table']+' '+spec['slot']+' > /output/load.csv 2> /output/load.stderr\n',
+                  'run', memory_mib=2048, cpus=4, timeout_seconds=180,
+                  retire_staging=True)
+        run = logs/'admission/run'
+        code = int(gzip.decompress((run/'launch.rc.gz').read_bytes()))
+        output = gzip.decompress((run/'load.csv.gz').read_bytes()).decode()
+        return dict(arm=arm, returncode=code, output=output, raw=str(run))
+
+    with ThreadPoolExecutor(max_workers=len(results)) as pool:
+        admissions = list(pool.map(attempt, results))
+    (raw/'admission.json').write_text(json.dumps(admissions, indent=2)+'\n')
+    print(json.dumps(dict(normal_admission=admissions)), flush=True)
 
 
 def main():
