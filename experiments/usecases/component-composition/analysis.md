@@ -5923,6 +5923,24 @@ walked: `free_init_pages` → `free_reserved_area` → `__free_reserved_area` �
 `free_reserved_page` → `__free_frozen_pages`, where the allocator's
 `_raw_spin_trylock`/`_raw_spin_unlock` live.
 
+**Job 784 bounds the window to `free_initmem` itself.** Arming its entry, its
+call to `free_init_pages`, its return, `mark_rodata_ro` and the BUG:
+
+| site | IF |
+|---|---|
+| `free_initmem` entry (`…ad90`) | **set** |
+| its `call free_init_pages` (`…adbf`) | **set** |
+| its `ret` (`…adc5`) | **clear** |
+| `mark_rodata_ro` entry | clear |
+
+So the flag is on when `free_initmem` is entered, still on when it calls
+`free_init_pages`, and **clear by the time it returns**. The clear is inside
+`free_initmem`'s own span, after that call returns — which is a tighter window
+than "before `mark_rodata_ro`" and a different statement from "inside
+`__free_frozen_pages`": that function runs *within* the call, so its 269 clear
+stops are inside this span but are not yet proven to be the ones that persist to
+the `ret`.
+
 **A withdrawn candidate: `free_one_page`'s restore is correct on both paths.**
 I read the trap-side sequence and concluded the restore was "an unconditional
 `sti` guarded only by the saved word being non-zero", and that since EFLAGS bit 1
