@@ -58,3 +58,8 @@ bf15e597d7,706,stack_barrier_incident_source_subset,271,,29,240,2,0,119,29_verif
 bf15e597d7,706,halt_incident_source_subset,8,,0,8,0,0,9,zero_verified_gain_zero_losses
 66aa05e4a1,709,store_controls,20,14,14,6,0,0,4,pass
 66aa05e4a1,709,store_incident_subset,231,,30,195,6,0,69,complete
+bf8519fa8d,711,load_controls_stack_policy_expectation,24,15,16,8,0,0,3,fixture_expectation_fail
+827c88c978,712,load_controls,25,16,16,9,0,0,4,pass
+827c88c978,712,percpu_load_regression_controls,10,6,6,4,0,0,3,pass
+827c88c978,712,store_regression_controls,20,14,14,6,0,0,3,pass
+827c88c978,712,load_incident_subset,4665,,665,3865,135,0,661,complete

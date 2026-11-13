@@ -665,3 +665,48 @@ processor observations do not prove refinement. Raw evidence is
 `raw/kops-{store-controls,store-subset,fidelity}-20261113-store/`.
 The published full count remains 10,308 / 29,422, pending the single joint
 confirmation after the family batch.
+
+
+Jobs 711/712 extend the existing memory-load decoder to ordinary typed
+addresses and GS byte/halfword MOV, including zero-extending forms. A narrow
+MOV preserves upper register lanes: the proof forgets the ordinary load's
+false zero-extension and requires either an initialized old scalar or an
+immediate actual AND/shift which discards those lanes. Width metadata alone
+supplies no initialization fact. Plain native loads do not borrow the JIT's
+probe-load fault fixup or context-layout conversion. Absolute GS reads now
+reuse the existing native CALL/store symbol-identity resolver so a different
+record's global symbol cannot impersonate resident per-CPU storage. Original
+bytes remain; no ordinary-code rule or runtime guard is added.
+
+Job 711 passed the fixed sample but exposed a fixture expectation error:
+the ordinary privileged stack policy permits an uninitialized scalar read.
+The observed unknown scalar is legitimate under that policy. The expectation
+was corrected rather than adding a new stack check. Job 712, Native
+`827c88c978`, passes the fixed 26-case sample in twenty-nine seconds, the
+expanded 25 controls in four seconds (sixteen verified, nine rejected), the
+old ten GS controls in three seconds and twenty MOV-store controls in three
+seconds. Positive cases include stack scalar/pointer reads, partial results,
+initialized upper lanes, same-register address/result and readonly memory;
+negatives include uninitialized upper lanes, bounds, scalar addresses, FS,
+wrong roots, additional instructions and global-symbol shadowing.
+
+The load incident cohort selects 4,672 definitions; seven are absent from
+preparation. Its **4,665 executed entries finish with 665 verified, 3,865
+rejected, 135 incomplete and zero infrastructure failures**, in 661 seconds
+including preparation. Against the retained full-census baseline (4,646
+rejected and nineteen incomplete), this is **665 gains and zero losses**.
+It includes intervening generic compiler/verifier changes and mixed templates;
+these gains are not attributed solely to the new memory-load rule.
+[load-subset.csv](load-subset.csv) preserves every verdict. This cohort overlaps
+the GS and update cohorts and is never summed with them.
+
+The existing CPU comparison passes **75 forms, 153,600 comparisons, zero
+mismatches**, in forty-six seconds. Twenty-eight forms execute normally verified
+programs (57,344 comparisons), and forty-seven retain the trusted route
+(96,256 comparisons). Both new byte/halfword merge forms are normally verified.
+The four new pure-load forms remain trusted under the harness entry contract;
+their observations establish native transport, not verified execution of those
+forms. The focused normal-load controls above establish admission under their
+bounded typed contracts. No full architectural-state or Lean refinement proof
+is claimed. Raw evidence is `raw/kops-{load-controls,load-subset,fidelity}-20261113-load-identity/`.
+The complete-corpus published count remains 10,308 / 29,422.
