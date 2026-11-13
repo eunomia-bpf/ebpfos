@@ -1061,11 +1061,10 @@ def test_retained_package_closes_new_source_providers(tmp_path, refresh_symbols)
     # different native callback addresses. Compose their original tags before
     # LLVM can merge the externs merely because their names happen to match.
     compiler = build('../aot/census_unit.cpp')
-    # A provider's private literal must reuse the caller's already bound
-    # Native allocation before LLVM gives it a local suffix. Native assembly
-    # resolves that operand by symbol; the suffixed copy has no kernel symbol.
-    # Exercise the inverse witness/declaration direction in the same link,
-    # and keep an unrelated source-permitted literal private.
+    # A provider's private byte literal keeps its actual initializer when
+    # an earlier caller offered only an opaque Native declaration. Exercise
+    # an unresolved witness in the same link and keep a changed literal and
+    # an unrelated source-permitted literal private as well.
     folder = tmp_path/'native-literal'; folder.mkdir()
     caller = folder/'caller.ll'
     caller.write_text('''target triple = "bpf"
