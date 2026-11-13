@@ -1,0 +1,5 @@
+phase,failure_class,evidence,definitions,examples,raw
+loading,missing_recorded_diagnostic,unrecorded,18962,BUG_func; IO_APIC_get_PCI_irq_vector; SEQ_printf,/workspaces/store/trees/edit-loop-native/raw/measure-20261113T062008Z
+loading,pipeline_bug_-12,observed,2,check_kfunc_call; x64_sys_call,/workspaces/store/trees/edit-loop-native/raw/measure-20261113T062008Z
+loading,export_errno_14,observed,1,futex_unlock_pi,/workspaces/store/trees/edit-loop-native/raw/measure-20261113T062008Z
+loading,pipeline_bug_-524,observed,1,futex_wake_op,/workspaces/store/trees/edit-loop-native/raw/measure-20261113T062008Z

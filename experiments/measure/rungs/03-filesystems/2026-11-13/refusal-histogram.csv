@@ -1,0 +1,18 @@
+class,definitions,top_cause,causes,examples
+other,8543,program of this type cannot use helper bpf_unspec#0,81,blk_mq_dispatch_queue_requests; blk_mq_stop_hw_queues; blk_mq_exit_hctx
+pointer_provenance,5878,R1 invalid mem access 'scalar',173,bio_split_to_limits; bio_will_gap; set_blocksize
+verifier_limit,1063,BPF program is too large. Processed 32000001 insn,2,__traceiter_block_bio_remap; __traceiter_block_rq_issue; __traceiter_cap_capable
+memory_bounds,925,"invalid access to memory, mem_size=1 off=1 size=1",480,bio_cpu_dead; bdev_free_inode; map_files_d_revalidate
+memory_write_authority,610,R1 cannot write into rdonly_untrusted_mem,18,blk_mq_free_tag_set; vmscape_update_mitigation; rfds_select_mitigation
+loop_bound,522,infinite loop detected at insn 10,96,blk_mq_alloc_set_map_and_rqs; find_filesystem; get_bdev_super
+offset_bounds,449,value -2147483648 makes mem pointer be out of bounds,212,d_absolute_path; sget_fc; btf_prepare_func_args
+program_context,243,program must be sleepable to call sleepable kfunc _copy_from_user,40,comm_write; __x64_sys_llistxattr; path_setxattrat
+call_structure,212,recursive call from __nla_validate_parse() to __nla_validate_parse(),111,bpf_native_classes; do_check_common; operations_alloc
+register_initialization,144,R3 !read_ok,6,sparse_index_alloc; btf_verifier_log_vsi; trace_output_call
+no_diagnostic,83,no terminating verifier diagnostic,1,native_call_named_args; bpf_check_btf_info; kill_pid_usb_asyncio
+stack,49,invalid size of register spill,25,bio_copy_data; mapping_try_invalidate; print_worker_info
+btf_prototype,44,arg#0 expected pointer to stack or const struct bpf_dynptr,19,bpf_list_push_front_impl; adjust_scalar_min_max_vals; try_enable_preferred_console
+ownership,37,R1 must be referenced or trusted,2,kmsg_dump_get_buffer; exit_cred_namespaces; poll_select_set_timeout
+pointer_member_access,2,cannot access ptr member i_pipe with moff 0 in struct (anon) with off 0 size 4,1,d_add; __d_add
+return_abi,2,Global function next_tgid() return value not void or scalar. Only those are supported.,2,next_tgid; format_decode
+btf_metadata,1,struct ext4_renament doesn't have field at offset 25,1,ext4_resetent
