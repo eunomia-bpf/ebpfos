@@ -41,6 +41,16 @@ KOPS_ENTRY u64 kops_control(u64 input)
     __asm__ volatile(".globl __preempt_count\n__preempt_count:\nnop" : : : "memory");
 #elif CASE == 14
     __asm__ volatile("incl %%gs:__preempt_count+2147483647" : : : "memory", "cc");
+#elif CASE == 16
+    unsigned int value;
+    __asm__ volatile("movl %%gs:__preempt_count, %0" : "=r"(value));
+    __asm__ volatile("incl %%gs:__preempt_count" : : : "memory", "cc");
+    return value;
+#elif CASE == 17
+    unsigned int value = 1;
+    __asm__ volatile("lock; xaddl %0, %%gs:__preempt_count" : "+r"(value) : : "memory", "cc");
+    __asm__ volatile("subl $1, %%gs:__preempt_count" : : : "memory", "cc");
+    return value;
 #else
     __asm__ volatile("btsq %0, %%gs:this_cpu_off" : : "r"(input) : "memory", "cc");
 #endif

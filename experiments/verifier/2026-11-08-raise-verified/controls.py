@@ -137,7 +137,7 @@ def kops_controls(tree, output, family='ud2'):
              'absolute_gs':'kops_absolute_gs_controls.c'}[family]
     cases=range({'alternatives':12,'literals':6,'msr_fault':8,'arithmetic':18,'conditions':8,
                  'literal_binding':5,'bits':16,'thunks':8,'port_partial':8,'descriptor':14,
-                 'absolute_gs':16}.get(family,10))
+                 'absolute_gs':18}.get(family,10))
     definitions=[]
     if family in ('percpu_indirect','percpu_rmw'):
         command=[str(tree/'build/tools/bpf/bpftool/bpftool'),'-j','btf','dump',
@@ -235,6 +235,12 @@ def kops_controls(tree, output, family='ud2'):
             if changes!=1:
                 raise AssertionError('absolute GS condition fixture constraint changed')
             ir.write_text(contents)
+        if family=='absolute_gs' and case in (16,17):
+            pattern=r'(asm sideeffect "[^"]*", ")=r(?=,|")'
+            contents,changes=re.subn(pattern,lambda match:match[1]+'={rax}',ir.read_text())
+            if changes!=1:
+                raise AssertionError('absolute GS live result fixture constraint changed')
+            ir.write_text(contents)
         if family=='bits' and case in (7,8,9,10,12,14):
             original,fixed=('=r,r','={rax},{rdi}') if case==12 else ('=r,','={@ccc},')
             pattern=r'(asm sideeffect "[^"]*", ")'+re.escape(original)
@@ -297,7 +303,7 @@ def kops_controls(tree, output, family='ud2'):
               else ['verified']*7+['rejected']*3 if family=='cpu'
               else ['verified']*4+['rejected']*4 if family=='port_partial'
               else ['verified']*8+['rejected']*6 if family=='descriptor'
-              else ['verified']*10+['rejected']*6 if family=='absolute_gs'
+              else ['verified']*10+['rejected']*6+['verified']*2 if family=='absolute_gs'
               else ['verified']*6+['rejected']*4)
     actual=[row['status'] for row in rows]
     (output/'receipt.json').write_text(json.dumps(dict(expected=expected,actual=actual),indent=2)+'\n')
