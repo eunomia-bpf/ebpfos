@@ -2799,3 +2799,32 @@ in any phase, and every phase that had execution observed it under its own
 composition. With the pair-level conditions passing for all three components,
 every condition the claim names is now discharged on one boot of three
 agent-written bodies.
+
+### The ioctl client runs; the breakpoint does not fire on the published entry
+
+A second run of the same three agent-written variants, with `tcp-inq` added to
+the workload (`agent-three2-20261113`), gives the same composition result —
+**18 phases, all `rc 0`, all linked and restored** — and continuity pid **84**
+from uptime 4.22 s to **810.91 s**, stream 13 → 20,099 lines, with the
+workload reporting **14,234 file rounds**.
+
+`tcp_ioctl` is still `executed 0`, and the witness says why precisely: its one
+row for `left-c2-0` is a **registration** row
+
+```
+{"participant": "right-c2-0", "program_id": 39,
+ "address": 18446744072098939232, "length": 489, "identity": "btf_function"}
+```
+
+with no `hardware_hit` field, at address `0xffffffffa0201160` — the agent's
+own body (the image's is at `0xffffffffa0000000`). So the version **is**
+published at its own address and registered with the witness, and no
+breakpoint fired at its entry during the phase.
+
+Two readings, and the run does not distinguish them: either the client's
+`FIONREAD` reaches `sock_ioctl` by a path that does not enter the published
+`tcp_ioctl` entry, or the breakpoint was set on the registration address but
+the call enters through a different one after relocation. The composition
+result is unaffected — the body is loaded, published, restored and the
+applications continue — but "the network body executes" needs one more
+instrumentation step, which is where this stands.
