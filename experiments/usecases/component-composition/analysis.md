@@ -5289,6 +5289,19 @@ mistake — which is consistent with everything measured about the registers
 (`EFLAGS` IF clear, `RDI` 0) and rules out "a dispatcher jumped into a trap
 fragment" as the explanation.
 
+**And the fragment identifies itself twice, which is a useful check on the
+`__bug_table` reading.** Its first guard is the `irqs_disabled` one already
+resolved (`EFLAGS` bit 9, then `early_boot_irqs_disabled` at
+`0xffffffff82d1c7c0`); the branch taken when that guard *passes* lands at
+`…803c1`, which reads bit `0x4` of `-0x2c(%rbp)` and then loads
+`0xffffffff82d1c7c8` — `nm` names it `tlb_single_page_flush_ceiling`. That is
+`set_memory.c:456` verbatim,
+`if (cpa->force_flush_all || cpa->numpages > tlb_single_page_flush_ceiling)`,
+so the sequence is `cpa_flush`'s own body: the trap is its first `BUG_ON`
+(`:449`) and the code after it is the ceiling comparison. Two independent
+identifications — the `__bug_table` entry's `bug_addr_disp`, and the two globals
+the code reads — agree on which source function this sequence is.
+
 **And the split does not survive a check of the linked body.** The
 `.__bpf_native_*` symbols are the per-function exported copies; the code a
 caller actually runs is the linked `start_kernel` at `0xffffffff82fa7f00`, and
