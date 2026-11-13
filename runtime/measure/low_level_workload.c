@@ -18,6 +18,7 @@
 #include <sys/wait.h>
 #include <time.h>
 #include <unistd.h>
+#include "read_bytes.h"
 
 static unsigned checks;
 static void require(int okay, const char *operation)
@@ -140,8 +141,7 @@ static uint64_t file_cost(const char *operation, uint64_t *elapsed)
  uint64_t start = now();
  for (unsigned i = 0; i < calls; ++i) {
   if (reading) {
-   require(pread(fd, actual, sizeof(actual), 0) == sizeof(actual) &&
-           !memcmp(actual, data, sizeof(data)), "hot file read bytes");
+   require(measure_pread_matches(fd, actual, data, sizeof(actual), 0), "hot file read bytes");
   } else if (writing) {
    data[0] = (unsigned char)('v' + (i & 1));
    require(pwrite(fd, data, sizeof(data), 0) == sizeof(data), "hot file write bytes");
@@ -196,8 +196,7 @@ static uint64_t file_read_pair(const char *disk_path, uint64_t *elapsed,
  memset(data, 'u', sizeof(data));
  uint64_t start = now();
  for (unsigned i = 0; i < calls; ++i)
-  require(pread(tmpfd, actual, sizeof(actual), 0) == sizeof(actual) &&
-          0 == memcmp(actual, data, sizeof(data)), "pair tmpfs read bytes");
+  require(measure_pread_matches(tmpfd, actual, data, sizeof(actual), 0), "pair tmpfs read bytes");
  *elapsed = now() - start;
  start = now();
  for (unsigned i = 0; i < calls; ++i) {
