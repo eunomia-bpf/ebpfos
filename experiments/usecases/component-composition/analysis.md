@@ -5540,6 +5540,22 @@ at `…1b78` is its last instruction — there is no `sti` beyond it to find. So
 body **returns with the interrupt flag still clear**, where native re-enables it:
 the `irqrestore` half of the idiom was not lowered.
 
+**And the other copy of the same function is correct**, which makes this a
+copy mismatch rather than a lowering failure. There are two callers and they
+reach two *different* entries:
+
+```
+…8132939b: call 0xffffffff81ba1b20   # __down_trylock_console_sem__batch_001_entry_1765
+…8132f1c4: call 0xffffffff81c20450   # the other batch entry
+```
+
+and the second entry **does** carry the restore: `pushf …c2046b`, `cli …c2046d`,
+`call down_trylock …c2048e`, `sti …c204a4`, `ret …c204ae`. So the same source
+function is compiled twice, one copy with the `irqrestore` and one without —
+which is the "copies of one function can differ" hazard that
+`tools/compare_bodies.py`'s own docstring describes. A boot reaching the first
+entry keeps interrupts disabled; one reaching the second does not.
+
 This is a candidate for how a boot can arrive at `cpa_flush` with IF clear, and
 it is a different kind of statement from the `mfence` withdrawal above: that
 one compared mnemonics and found nothing missing, while this one compares the
