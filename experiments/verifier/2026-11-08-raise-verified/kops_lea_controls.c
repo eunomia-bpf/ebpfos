@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-only
+#include "kops_fixture.h"
 typedef unsigned long long u64;
 struct bug_entry { int bug_addr_disp, format_disp; unsigned short flags; };
-u64 kops_control(u64 input)
+KOPS_ENTRY u64 kops_control(u64 input)
 {
     u64 value;
 #if CASE == 1 || CASE == 2 || CASE == 3 || CASE == 5 || CASE == 9

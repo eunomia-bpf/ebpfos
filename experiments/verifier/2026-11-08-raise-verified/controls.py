@@ -107,7 +107,7 @@ def kops_controls(tree, output, family='ud2'):
         entry='kops_control_'+str(case)
         ir,obj=output/f'case-{case}.ll',output/f'case-{case}.o'
         frontend=['clang-18','-target','bpf','-O2','-g','-DCASE='+str(case),
-            '-Dkops_control='+entry,'-emit-llvm','-S','-c',
+            '-Dkops_control='+entry,'-DKOPS_NAME="'+entry+'"','-emit-llvm','-S','-c',
             str(Path(__file__).with_name(fixture)),'-o',str(ir)]
         backend=[str(tree/'compiler/bpf-codegen'),'--source-invariants',str(ir),'-o',str(obj)]
         for command in (frontend,backend):

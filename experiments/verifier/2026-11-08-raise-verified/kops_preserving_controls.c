@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-only
 /* Load-only: all original registers and initialized stack bytes survive. */
+#include "kops_fixture.h"
 typedef unsigned long long u64;
-u64 kops_control(u64 input)
+KOPS_ENTRY u64 kops_control(u64 input)
 {
     volatile u64 words[2] = {input, ~input};
 #if CASE == 0

@@ -1,21 +1,22 @@
 // SPDX-License-Identifier: GPL-2.0-only
+#include "kops_fixture.h"
 typedef unsigned long long u64;
 struct kops_value { u64 value; };
 #if CASE == 9
-u64 kops_control(u64 input)
+KOPS_ENTRY u64 kops_control(u64 input)
 {
     volatile u64 local = input;
     __asm__ volatile("lock; incq %0" : "+m"(local) : : "memory", "cc");
     return local;
 }
 #elif CASE == 8
-u64 kops_control(u64 input)
+KOPS_ENTRY u64 kops_control(u64 input)
 {
     __asm__ volatile("lock; incq (%0)" : : "r"(input) : "memory", "cc");
     return input + 7;
 }
 #else
-u64 kops_control(struct kops_value *input)
+KOPS_ENTRY u64 kops_control(struct kops_value *input)
 {
     u64 before = input->value;
 #if CASE == 0

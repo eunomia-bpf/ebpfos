@@ -1,12 +1,13 @@
 // SPDX-License-Identifier: GPL-2.0-only
 /* Load-only controls. No trap or unsupported machine instruction is executed. */
+#include "kops_fixture.h"
 typedef unsigned long long u64;
 struct kops_value { u64 value; };
 
 #if CASE == 8
-u64 kops_control(struct kops_value *input)
+KOPS_ENTRY u64 kops_control(struct kops_value *input)
 #else
-u64 kops_control(u64 input)
+KOPS_ENTRY u64 kops_control(u64 input)
 #endif
 {
 #if CASE == 1

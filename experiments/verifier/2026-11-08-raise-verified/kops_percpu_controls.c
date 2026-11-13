@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-only
 /* Load-only: instruction widths, relocation roots and destination registers. */
+#include "kops_fixture.h"
 typedef unsigned long long u64;
-u64 kops_control(u64 input)
+KOPS_ENTRY u64 kops_control(u64 input)
 {
     u64 value;
 #if CASE == 0
