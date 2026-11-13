@@ -4702,3 +4702,20 @@ plain pass, and these two binaries already disagree with themselves.
 This also explains why the per-side baseline produced 5 movements while the
 left-vs-right view produces 3 differences: each view is measuring a different
 instability of the same two binaries.
+
+**`ipc__msgque` is a configuration fact, not flakiness.** Its plain-`left` run
+did not fail — it **skipped**:
+
+```
+plain left       1..0 # SKIP MSG_COPY not supported
+plain right      # Totals: pass:0 fail:1 ...   (not ok Can't create queue: -ENOSPC)
+published-0..    # Totals: pass:0 fail:1 ...
+```
+
+and `CONFIG_CHECKPOINT_RESTORE` **is not set** in this image
+(`kernel.config:204`), which is the symbol that provides `MSG_COPY`
+(`ipc/msgutil.c:125`, `ipc/msg.c:1004`). So the binary's own precondition is
+absent, one run detected that and skipped, and the others reported a failure
+instead. It is not a case whose instability says anything about composition —
+it is a case this image cannot satisfy, and its `-ENOSPC` comes from a path it
+reaches only because `MSG_COPY` is missing.
