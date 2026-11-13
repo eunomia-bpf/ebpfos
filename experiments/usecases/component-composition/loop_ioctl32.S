@@ -12,11 +12,13 @@ _start:
     jl  fail
     mov ebx, eax
     mov eax, 54             /* ioctl */
-    mov ecx, 0x4C0B         /* LOOP_GET_STATUS64 */
+    mov ecx, 0x4C03         /* LOOP_GET_STATUS */
     mov edx, offset buf
     int 0x80
+    /* Exit with the ioctl's own result: -ENOTTY/-EINVAL is a visible
+     * failure, so a wrong ioctl number cannot read as success. */
+    mov ebx, eax
     mov eax, 1              /* exit */
-    xor ebx, ebx
     int 0x80
 fail:
     mov eax, 1
