@@ -146,10 +146,16 @@ def main():
                 # takes eight bytes there, which is what reproduces a kernel
                 # address. register_number() is an index into that table, not
                 # a byte offset.
-                observer.register_number('rbx')
+                # g-packet order for x86-64: rax rbx rcx rdx rsi rdi rbp rsp
+                # r8..r15 rip eflags, eight bytes each. Using the annex's
+                # declared offsets instead puts eflags in the wrong slot (an
+                # 18-digit value) and inverts the IF reading.
+                packet = ['rax', 'rbx', 'rcx', 'rdx', 'rsi', 'rdi', 'rbp', 'rsp'] + \
+                         ['r%d' % i for i in range(8, 16)] + ['rip', 'eflags']
+                slot = {name: index for index, name in enumerate(packet)}
                 def reg(name):
-                    offset, _declared = observer.offsets[name]
-                    return int.from_bytes(blob[offset:offset+8], 'little')
+                    index = slot[name]
+                    return int.from_bytes(blob[index*8:index*8+8], 'little')
                 row['rbx'] = reg('rbx')
                 row['rsp'] = reg('rsp')
                 row['eflags'] = reg('eflags')
