@@ -4834,5 +4834,17 @@ panic is fixed, and the panic is worth reporting to the lane that rebuilt it:
 `change_page_attr_set_clr`'s compiled body traps in its batch-000 entry-1005
 specialization, reached from `mark_rodata_ro`.
 
-`composed-perf-20261113e` (job 741) re-runs a short boot to see whether the
-panic reproduces; one boot is not enough to call it deterministic.
+**It reproduces deterministically.** `composed-perf-20261113e` (job 741, four
+pairs instead of twelve) failed the same way with the same record:
+
+| | job 740 | job 741 |
+|---|---|---|
+| RIP | `.__bpf_native_change_page_attr_set_clr__batch_000_entry_1005_3_1+0x0/0x190` | same |
+| faulting bytes | `<0f> 0b` | `<0f> 0b` |
+| exit code | `0x0000000b` | `0x0000000b` |
+| call trace | `free_init_pages` → `mark_rodata_ro` → `kernel_init` | same |
+
+Two independent boots, identical fault, identical address — so it is not host
+noise or a bad window, it is the image. Every guest booting
+`inputs/aot.bzImage` from 15:13 onward hits it, which means no measurement in
+this experiment can be taken again until it is fixed.
