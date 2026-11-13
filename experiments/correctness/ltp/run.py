@@ -106,6 +106,12 @@ def verdicts(text):
             # chroot02 differed by its tmpdir name, getdents02 by a pointer).
             tail = re.sub(r'/tmp/LTP_[A-Za-z0-9]+', '/tmp/LTP_X', match[2])
             tail = re.sub(r'0x[0-9a-fA-F]+', '0xX', tail)
+            # Digits attached to an identifier are the case's own per-run
+            # names: fcntl02 names its descriptor fcntl02_249 on one kernel
+            # and fcntl02_250 on the other, and file_273 against file_274
+            # (measured 2026-11-13, five cases). The meaning is the call and
+            # its arguments, not the counter.
+            tail = re.sub(r'(?<=[A-Za-z_.])\d+', 'N', tail)
             tail = re.sub(r'\b\d+\b', 'N', tail).strip()
             result.append(match[1] + ' ' + tail[:200])
     return result
