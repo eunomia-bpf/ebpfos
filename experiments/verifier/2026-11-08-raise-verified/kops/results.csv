@@ -96,3 +96,7 @@ d8a1b60a96,751,fixed_source_controls,33,16,16,17,0,0,29,pass
 d8a1b60a96,751,rep_primary_controls,20,9,9,11,0,0,3,pass; inactive alternative arms only
 d8a1b60a96,751,rep_hardware_initial_forms,101,,54,0,0,0,34,206848 comparisons; zero mismatch;110592 verified-path;4 REP pointer-progress forms trusted
 d8a1b60a96,751,rep_prepared_intersection_initial,81,,0,73,5,3,10,zero gains; no prior verified rows;3 stale literal bindings pending repair
+372152f415,770,fixed_source_controls,38,18,18,20,0,0,30,pass; Source protocol controls use generated complete libbpf headers
+372152f415,770,rep_active_call_controls,26,11,11,15,0,0,3,pass; active copy/fill positive; zero-count R0 remains unreadable
+372152f415,770,rep_active_hardware_forms,107,,58,0,0,0,32,219136 comparisons;zero mismatch;118784 verified-path;copy/fill large forms trusted
+372152f415,770,rep_prepared_intersection_active,81,,0,74,5,2,12,zero gains; no prior verified rows; mutable canonical input caveat

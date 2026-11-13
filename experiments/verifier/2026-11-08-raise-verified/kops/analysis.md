@@ -1082,3 +1082,70 @@ call effects still need semantics. Raw evidence is
 `raw/kops-string-controls-20261113-rep/`,
 `raw/kops-fidelity-20261113-rep/`, and
 `raw/kops-string-subset-20261113-rep/` in the persistent tree.
+
+## Active transfer alternatives and their resident leaf effects
+
+Kernel `372152f415` adds the active CALL alternative for bounded byte-copy
+and fill sequences. The existing external relocation identity resolves the
+actual resident target; no helper-name list identifies its behavior. Its
+instruction and branch bytes establish byte, word, and 64-byte transfer
+paths, and every reachable memory operation must carry its own existing
+EX_TYPE_UACCESS continuation. Copy's large path currently models the
+resident ERMS REP arm; the alternative MOVSQ implementation on another
+feature selection retains its trusted route. The fill body consumes full
+RAX for its word stores. A copy can change only AL on a short path or leave
+RAX unchanged at zero length or a fault, so its declared clobber never
+fabricates initialization of previously unread bits. Address outputs remain
+conservative scalars. This changes native-sequence admission only.
+
+Job 770 passed all 38 current fixed Source controls in 30 seconds, then
+26 REP controls in three seconds (11 verified, 15 rejected). The six added
+cases cover active copy/fill, symbol shadowing, a non-entry call addend,
+a mismatched fill/copy replacement, and zero-count copy with uninitialized
+RAX. The latter reaches the opcode semantics and then rejects `R0 !read_ok`
+at its actual read; an unavailable prerequisite kfunc did not cause the
+negative result. Kernel commit was pushed before parent pin `94fa9c13d0`.
+
+The sole Native image was replaced at 22:01. A cancelled job-766 wrapper
+left its independently sessioned profiling child running; that child built
+the current source while satisfying the Source-control prerequisites. Its
+exact remaining descendants were listed and stopped at 22:06 with raw
+retained. Job 770 then ran the normal Native target (14 seconds, incremental
+no-op), the fixed sample and the focused tests against that same image.
+The failed cancellation receipt alone does not describe the orphan's work.
+
+The 107-form processor comparison completed 219,136 comparisons in
+32 seconds, with zero differences. The 58 normally verified forms account
+for 118,784 comparisons; 49 forms used the trusted tier. New forced-CALL
+copy/fill forms include counts zero through 128 and compare their full
+source/destination buffers and returned checksum. These two forms still
+use the trusted tier; their normal logs end at a verifier summary without
+a terminating diagnostic. Thus their processor agreement establishes the
+lowering's bounded execution behavior, while the separate small normal-load
+controls establish admission of the matched CALL effects. It does not
+establish normal admission of these larger fixture programs, faulting
+execution, all CPU feature selections, or a formal refinement theorem.
+The existing four memory/count-only primary REP forms now verify and
+include length eight. Pointer-progress forms still encounter the ordinary
+scalar/pointer-subtraction rule after the conservative opcode effect.
+
+The same 210-definition inventory again intersects the retained preparation
+in 81 entries: zero verified, 74 rejected, five incomplete, two load
+infrastructure failures in 12 seconds. There are zero verified gains and no
+previously verified entries in this cohort. [strings-subset-active.csv](strings-subset-active.csv)
+retains every row. It overlaps the earlier CALL and REP cohorts; Native,
+ordinary rules, and mutable canonical objects changed together, so this is
+not an isolated causal opcode delta. The complete three-entry missing-literal
+class from the first REP run is being refreshed separately through the
+existing root/provider make path. No new whole-tree confirmation was run.
+
+Raw evidence is `raw/steps-kops-rep-active-20261113/`,
+`raw/verified-source-controls-20261113T220650Z/`,
+`raw/kops-string-controls-20261113-rep-active/`,
+`raw/kops-fidelity-20261113-rep-active/`, and
+`raw/kops-string-subset-20261113-rep-active/`.
+The borrowed kprog distinction between instruction effects, fault progress,
+and processor comparison remains the previously cited simulator specification
+and fidelity driver. Resident Linux instructions and exception metadata
+supply this implementation; its separate simulator and Lean proof pipeline
+are not imported into admission.

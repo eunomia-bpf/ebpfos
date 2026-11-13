@@ -1,0 +1,82 @@
+function,before,after,first_diagnostic
+poll_select_finish,rejected,rejected,invalid func unknown#2456
+blkdev_ioctl,rejected,rejected,R5 is ptr_inode invalid negative access: off=-648
+__x64_sys_getrlimit,rejected,rejected,invalid func unknown#1384
+__x64_sys_statmount,rejected,rejected,sleepable global function copy_mnt_id_req() called in non-sleepable prog
+create_elf_tables,rejected,rejected,invalid func unknown#1384
+copy_folio_from_iter_atomic,rejected,rejected,R5 is ptr_list_head invalid negative access: off=-1
+ptrace_request,rejected,rejected,invalid func unknown#5560
+__x64_sys_times,rejected,rejected,invalid func unknown#1384
+__htab_map_lookup_and_delete_batch,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+fscontext_read,rejected,rejected,R7 cannot write into rdonly_untrusted_mem
+perf_event_query_prog_array,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+__x64_sys_mincore,rejected,rejected,R6 invalid mem access 'scalar'
+tty_ioctl,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+__x64_sys_sched_getparam,rejected,rejected,invalid func unknown#2312
+__x64_sys_shmctl,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+__x64_sys_getitimer,rejected,rejected,invalid func unknown#1384
+__x64_sys_sched_getattr,rejected,rejected,invalid func unknown#5088
+generic_map_delete_batch,rejected,rejected,invalid func unknown#5144
+copy_fpstate_to_sigframe,rejected,rejected,R9 invalid mem access 'ptr_or_null_'
+__x64_sys_setitimer,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+bpf_prog_test_run_syscall,rejected,rejected,R1 invalid mem access 'ptr_or_null_'
+__x64_sys_sigaltstack,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+__x64_sys_prctl,rejected,rejected,program must be sleepable to call sleepable kfunc strncpy_from_user
+handle_mm_fault,rejected,rejected,"R9 is ptr_ invalid variable offset: off=0, var_off=(0x0; 0xff8)"
+fpu__restore_sig,rejected,rejected,R1 invalid mem access 'scalar'
+__x64_sys_newuname,rejected,rejected,invalid func unknown#1384
+bpf_check,incomplete,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.4.30674'.
+__x64_sys_getcwd,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+pidfd_ioctl,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+__x64_sys_capget,rejected,rejected,invalid func unknown#6296
+__x64_sys_rt_sigprocmask,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+override_release,rejected,rejected,invalid func unknown#1384
+cp_old_stat,rejected,rejected,invalid func unknown#1976
+mem_rw,rejected,rejected,R3 cannot write into rdonly_untrusted_mem
+__x64_sys_msgctl,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+syslog_print,rejected,rejected,R1 must be referenced or trusted
+__x64_sys_ioctl,rejected,rejected,R5 invalid mem access 'scalar'
+__x64_sys_sigprocmask,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+__x64_sys_uname,rejected,rejected,invalid func unknown#1384
+prctl_get_auxv,rejected,rejected,invalid func unknown#1384
+core_sys_select,rejected,rejected,R2 invalid mem access 'ptr_or_null_'
+__x64_sys_olduname,rejected,rejected,invalid func unknown#1384
+bpf_obj_get_info_by_fd,rejected,rejected,R3 invalid mem access 'scalar'
+copy_to_user_nofault,rejected,rejected,invalid func unknown#1384
+tracing_buffers_read,rejected,rejected,R7 cannot write into rdonly_untrusted_mem
+copy_from_user_nofault,rejected,rejected,"invalid access to memory, mem_size=0 off=0 size=536870911"
+copy_from_user_nmi,rejected,rejected,"invalid access to memory, mem_size=0 off=0 size=536870911"
+__x64_sys_gethostname,rejected,rejected,R0 invalid mem access 'untrusted_ptr_or_null_'
+bpf_prog_stream_read,rejected,rejected,"R6 is ptr_bpf_prog_aux invalid variable offset: off=1264, var_off=(0x0; 0x38)"
+cp_new_stat,rejected,rejected,invalid func unknown#1384
+elf_load,rejected,rejected,invalid func unknown#1976
+__x64_sys_old_getrlimit,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+syslog_print_all,rejected,rejected,R1 must be referenced or trusted
+ns_ioctl,rejected,rejected,invalid func unknown#3072
+__x64_sys_prlimit64,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+perf_read,rejected,rejected,misaligned access off (0x0; 0xffffffffffffffff)+120 size 4
+devkmsg_read,rejected,rejected,R9 cannot write into rdonly_untrusted_mem
+__x64_sys_listmount,rejected,rejected,sleepable global function copy_mnt_id_req() called in non-sleepable prog
+read_zero,rejected,rejected,invalid func unknown#792
+__x64_sys_getrusage,rejected,rejected,invalid func unknown#1384
+__x64_sys_semctl,rejected,rejected,invalid func unknown#7880
+perf_ioctl,rejected,rejected,misaligned access off (0x0; 0xffffffffffffffff)+120 size 4
+cp_statx,rejected,rejected,invalid func unknown#1384
+trace_user_fault_read,rejected,rejected,math between rdonly_mem pointer and register with unbounded min value is not allowed
+bpf_seq_read,rejected,rejected,R8 cannot write into rdonly_untrusted_mem
+sk_get_filter,incomplete,incomplete,no terminating verifier diagnostic
+get_phy_tunable,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+move_addr_to_user,rejected,rejected,invalid func unknown#1864
+bpf_prog_test_run_raw_tp,rejected,rejected,R3 invalid mem access 'untrusted_ptr_or_null_'
+arp_ioctl,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+dev_set_hwtstamp,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+netns_bpf_prog_query,rejected,rejected,invalid func unknown#1384
+dev_get_hwtstamp,incomplete,incomplete,no terminating verifier diagnostic (last instruction: memory store)
+dev_ethtool,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+do_ip_getsockopt,incomplete,incomplete,no terminating verifier diagnostic
+do_tcp_getsockopt,incomplete,incomplete,no terminating verifier diagnostic
+sock_ioctl,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+ext4_ioctl,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.412.18995'.
+groups_to_user,incomplete,incomplete,no terminating verifier diagnostic
+lo_ioctl,rejected,rejected,R1 cannot write into rdonly_untrusted_mem
+aio_read_events,rejected,rejected,R2 invalid mem access 'scalar'
