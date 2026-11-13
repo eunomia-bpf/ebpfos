@@ -5353,12 +5353,17 @@ artefacts do carry:
 | 713/714 (four-component boot) | 12:41 | the pre-15:13 build |
 | 716 (cost, four components) | 12:54 | the pre-15:13 build |
 | 717 (LTP, four components) | 13:03 | the pre-15:13 build |
-| 728 (selftests, four components) | 15:59 | the **post**-15:13 build, which completed a full corpus |
+| 728 (selftests, four components) | 15:59 | the **post**-15:13 build; that boot completed the whole workload |
+| 728 retry (same dir, `-failed-`) | 16:17 | the post-15:13 build; **this** boot panicked |
 | 740/741/744 (cost retries) | 16:29–16:49 | the post-15:13 build, all panic at boot |
+| 749 (cost retry, `-m 8192`) | 18:38 | the post-15:13 build, panicked at boot |
 
-That table is the honest identity, and it shows two things the path alone
-hides: 728's corpus result is on the **new** image (and completed before the
-trap fired in some later boot), while 713/714, 716 and 717 are on the old one.
+That table is the honest identity, and it shows what the path alone hides:
+728's corpus result is on the **new** image and that boot ran plain, published
+and rolled-back phases to completion (`RT_COMPONENT_COMPLETE`), while a second
+boot of the same file forty minutes later panicked; 713/714, 716 and 717 are on
+the old one. So the same image produced both a complete run and a panic, which
+is why the trap is described here as depending on which bodies a boot reaches.
 
 **What this does not change.** Every number quoted in this document keeps the
 run name and the boot time beside it, so which build produced it is recoverable;
