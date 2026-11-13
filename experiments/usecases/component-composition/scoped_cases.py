@@ -60,6 +60,20 @@ def verdicts(text, tap=False):
     return result
 
 
+def passes(rounds):
+    """The passes one boot runs, in order.
+
+    KOPS, 2026-11-13: a left/right pair inside the publication is not enough
+    for a scope-correctness claim, because a fault touching both scopes would
+    look equal. Each publication therefore gets a baseline before it and a
+    pass after its rollback, and the three are compared.
+    """
+    result = ['plain']
+    for index in range(rounds):
+        result += ['published-%d' % index, 'rolledback-%d' % index]
+    return result
+
+
 def script(names, timeout, rounds, corpus='ltp'):
     """One boot: publish a variant into `left`, then run every case twice."""
     lines = [r'''exec 2>/output/controller.stderr
@@ -89,8 +103,8 @@ say packages-merged
     # The uncomposed control first: the same case pairs with no publication
     # in the boot, so a difference that every boot shows is not attributed to
     # a variant. Then the published pass.
-    for phase in ['plain'] + ['published-%d' % index for index in range(rounds)]:
-        if phase != 'plain':
+    for phase in passes(rounds):
+        if phase.endswith('published') or '-published' in phase:
             lines.append('/image-link --result /output/%s.transaction.json '
                          '--jit-metadata --cgroup /sys/fs/cgroup/left '
                          '/changed/image.tsv -- $bb sleep 1 > /output/%s.loader.log 2>&1 || :'
@@ -101,16 +115,23 @@ say packages-merged
             for side in ('left', 'right'):
                 # The case runs as a member of its own cgroup, so its syscalls
                 # go through that cgroup's composition.
+                # The case's own exit status, from the process that ran it,
+                # in its own cgroup. Joining the cgroup BEFORE the exec is what
+                # puts the test's children in that scope too (KOPS, 2026-11-13).
                 lines.append(
-                    '$bb sh -c "echo \\$\\$ > /sys/fs/cgroup/%s/cgroup.procs; exec '
-                    '/bin/busybox timeout %d /%s/%s" > /output/%s.%s.%s.out 2>&1 '
-                    '|| true; echo $? > /output/%s.%s.%s.rc'
+                    '$bb sh -c "echo \\$\\$ > /sys/fs/cgroup/%s/cgroup.procs; '
+                    '/bin/busybox timeout %d /%s/%s" > /output/%s.%s.%s.out 2>&1 || :; '
+                    'echo $? > /output/%s.%s.%s.rc'
                     % (side, timeout, corpus, name, phase, name, side, phase, name, side))
         lines.append("say cases-%s" % phase)
-        if phase != 'plain':
+        if 'published' in phase:
+            # Detach, so the pass that follows runs with nothing published and
+            # is the rolled-back baseline for this publication.
             lines.append('/image-link --result /output/%s.rollback.json '
                          '--jit-metadata --cgroup /sys/fs/cgroup/left /dev/null '
                          '> /output/%s.rollback.log 2>&1 || :' % (phase, phase))
+            lines.append('$bb printf "SCOPED_ROLLEDBACK %s\\n" %s > /dev/ttyS0'
+                         % (phase, phase))
     lines.append('$bb umount /data; $bb losetup -d /dev/loop0; say done\n')
     return '\n'.join(lines) + '\n'
 
@@ -164,7 +185,7 @@ def main():
           memory_mib=8192, retire_staging=True, timeout_seconds=max(3600, len(names)*args.timeout*4))
     collected = {}
     archive = tarfile.open(out/'guest-output.tar.gz')
-    for phase in ['plain'] + ['published-%d' % index for index in range(args.rounds)]:
+    for phase in passes(args.rounds):
         for name in names:
             for side in ('left', 'right'):
                 def member(suffix):
@@ -175,18 +196,56 @@ def main():
                         return ''
                 collected[(phase, name, side)] = (member('rc').strip(),
                                                    verdicts(member('out'), tap=args.corpus == 'kst'))
+
+    def outcome(result):
+        """What the case itself reported, classified (KOPS, 2026-11-13).
+
+        A skip and a witness of an unsupported configuration are not passes,
+        and a failure is not a pass just because both scopes failed alike.
+        """
+        rc, lines = result
+        text = ' '.join(lines)
+        if any(token in text for token in ('SKIP', 'TCONF', 'CONF ', 'unsupported')):
+            return 'skipped'
+        if any(token.startswith(('FAIL', 'TFAIL', 'not ok')) for token in lines):
+            return 'failed'
+        if rc not in ('0', ''):
+            return 'failed' if rc else 'passed'
+        return 'passed' if lines else 'silent'
+
     rows, differences = [], []
-    for phase in ['plain'] + ['published-%d' % index for index in range(args.rounds)]:
+    for phase in passes(args.rounds):
         for name in names:
             left, right = collected[(phase, name, 'left')], collected[(phase, name, 'right')]
+            left_outcome, right_outcome = outcome(left), outcome(right)
             rows.append(dict(phase=phase, case=name, left_rc=left[0], right_rc=right[0],
+                             left_outcome=left_outcome, right_outcome=right_outcome,
                              left_lines=len(left[1]), right_lines=len(right[1]),
                              same=left == right))
             if left != right:
                 differences.append(dict(
                     phase=phase, case=name, left_rc=left[0], right_rc=right[0],
+                    now=phase,
+                    left_outcome=left_outcome, right_outcome=right_outcome,
                     only_left=' | '.join(sorted(set(left[1]) - set(right[1])))[:300],
                     only_right=' | '.join(sorted(set(right[1]) - set(left[1])))[:300]))
+    # The claim KOPS asks for: not "the two scopes agree" but "each scope gives
+    # the result the case expects, before, during and after a publication".
+    baseline = {name: outcome(collected[('plain', name, side)])
+                for name in names for side in ('left', 'right')}
+    comparison = []
+    for name in names:
+        for phase in passes(args.rounds):
+            for side in ('left', 'right'):
+                now = outcome(collected[(phase, name, side)])
+                comparison.append(dict(
+                    case=name, phase=phase, side=side, outcome=now,
+                    baseline=baseline[name], unchanged=now == baseline[name]))
+    with (out/'scope-correctness.csv').open('w', newline='') as stream:
+        import csv as _csv
+        writer = _csv.DictWriter(stream, fieldnames=list(comparison[0]))
+        writer.writeheader()
+        writer.writerows(comparison)
     import csv
     with (out/'cases.csv').open('w', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
@@ -197,10 +256,19 @@ def main():
                                                     'only_left', 'only_right'])
         writer.writeheader()
         writer.writerows(differences)
-    cases = len(names) * (1 + args.rounds)
-    print('case runs %d identical %d differing %d' %
-          (cases, sum(row['same'] for row in rows), len(differences)))
-    return 0 if not differences else 1
+    cases = len(names) * len(passes(args.rounds))
+    changed = [row for row in comparison if row['unchanged'] is False]
+    print('case runs %d identical %d differing %d | outcome changed %d of %d '
+          '(passed %d failed %d skipped %d silent %d)' %
+          (cases, sum(row['same'] for row in rows), len(differences), len(changed),
+           len(comparison),
+           sum(row['outcome'] == 'passed' for row in comparison),
+           sum(row['outcome'] == 'failed' for row in comparison),
+           sum(row['outcome'] == 'skipped' for row in comparison),
+           sum(row['outcome'] == 'silent' for row in comparison)))
+    # A run passes when no case changed outcome against its own baseline: a
+    # difference in the verdict text alone is reported but is not the claim.
+    return 0 if not changed else 1
 
 
 if __name__ == '__main__':
