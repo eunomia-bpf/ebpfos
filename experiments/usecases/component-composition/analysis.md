@@ -6039,6 +6039,33 @@ Three of these checks changed a statement (`682`'s range, the selftest
 *movements* versus zero changes, and the `ud2`-per-suffix reading), which is
 the reason for doing them.
 
+## One command that checks every number
+
+Before re-running anything, `check_claim.py` recomputes each number the claim
+rests on from the retained files and compares it with the value this document
+states:
+
+```
+python3 experiments/usecases/component-composition/check_claim.py
+```
+
+It needs no guest, no queue and no clock — only the persistent tree's `raw/` —
+and it exits non-zero on any mismatch, printing PASS or FAIL with the file each
+value came from. It covers the four components' loader counts, 714's 16
+witnesses (and their five distinct addresses), its 16 transactions and 16
+descriptor phases, the four driver witness files, 717's 2,996 rows with zero
+changes, 728's 750 rows over 125 binaries with 123 stable and the two that
+move, both cost tables' band and spread counts separately, and the four
+components published in both perf runs.
+
+Run in the state this document describes, it reports **25 checks, all pass**. It
+has already earned its place twice: writing it exposed that
+"8 of 10 modes ratio 0.9949–1.0019 with `ratio_cv` ≤ 0.069" was conflating two
+different sets — the band selects eight modes, `ratio_cv` ≤ 0.069 selects nine,
+the ninth being `kv` at 1.0419 — and that job 714's loader structure is one
+component per phase (`linked 1`, sixteen times) rather than a single `linked 4`
+line, which is 717's and 728's shape.
+
 ## How to re-run each measurement
 
 Every number above comes from one of these four invocations, run as a queued
