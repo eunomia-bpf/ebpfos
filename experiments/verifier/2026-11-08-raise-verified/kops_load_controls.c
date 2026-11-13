@@ -77,9 +77,12 @@ KOPS_ENTRY u64 kops_control(struct kops_value *input)
     __asm__ volatile("movzbw %1,%w0" : "=r"(value) : "m"(*(unsigned char *)input));
 #elif CASE == 22
     __asm__ volatile("movq (%1),%0" : "=r"(value) : "r"(&kops_readonly));
-#else
+#elif CASE == 23
     volatile u64 local;
     __asm__ volatile("movq %1,%0" : "=r"(value) : "m"(local));
+#else
+    __asm__ volatile("movq %%gs:this_cpu_off,%0" : "=r"(value));
+    __asm__ volatile(".globl this_cpu_off\nthis_cpu_off:\nnop" : : : "memory");
 #endif
 #if CASE == 19
     return *(volatile u64 *)(u64)value;
