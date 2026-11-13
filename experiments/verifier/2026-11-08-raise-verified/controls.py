@@ -5,6 +5,7 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -111,8 +112,9 @@ def kops_controls(tree, output, family='ud2'):
     fixture={'ud2':'kops_controls.c','percpu':'kops_percpu_controls.c',
              'preserving':'kops_preserving_controls.c','lea':'kops_lea_controls.c',
              'rmw':'kops_rmw_controls.c','percpu_indirect':'kops_percpu_indirect_controls.c',
-             'percpu_rmw':'kops_percpu_rmw_controls.c','alternatives':'kops_alternatives_controls.c'}[family]
-    cases=range(12 if family=='alternatives' else 10)
+             'percpu_rmw':'kops_percpu_rmw_controls.c','alternatives':'kops_alternatives_controls.c',
+             'literals':'kops_literal_controls.c','architectural':'kops_arch_controls.c'}[family]
+    cases=range({'alternatives':12,'literals':6}.get(family,10))
     definitions=[]
     if family in ('percpu_indirect','percpu_rmw'):
         command=[str(tree/'build/tools/bpf/bpftool/bpftool'),'-j','btf','dump',
@@ -131,8 +133,27 @@ def kops_controls(tree, output, family='ud2'):
             '-Dkops_control='+entry,'-DKOPS_NAME="'+entry+'"',*definitions,'-emit-llvm','-S','-c',
             str(Path(__file__).with_name(fixture)),'-o',str(ir)]
         backend=[str(tree/'compiler/bpf-codegen'),'--source-invariants',str(ir),'-o',str(obj)]
-        for command in (frontend,backend):
-            subprocess.run(command,check=True)
+        subprocess.run(frontend,check=True)
+        if family=='architectural' and case!=6:
+            # The C BPF frontend accepts generic GPR constraints. Bind this
+            # architecture fixture's implicit registers in its retained IR,
+            # before the real native-asm backend assembles the instruction.
+            bindings={0:('rdmsr','=r,=r,r','={rax},={rdx},{rcx}'),
+                      1:('wrmsr','r,r,r','{rax},{rdx},{rcx}'),
+                      2:('cpuid','=r,=r,=r,=r,r,r','={rax},={rbx},={rcx},={rdx},{rax},{rcx}'),
+                      3:('rdtsc','=r,=r','={rax},={rdx}'),
+                      4:('rdtscp','=r,=r,=r','={rax},={rdx},={rcx}'),
+                      7:('rdmsr; nop','=r,=r,r','={rax},={rdx},{rcx}'),
+                      8:('rdmsr','=r,=r,r','={rax},={rdx},{rcx}'),
+                      9:('wrmsr; rdmsr','=r,=r,r,r,r','={rax},={rdx},{rax},{rdx},{rcx}')}
+            if case in bindings:
+                operation,original,fixed=bindings[case]
+                pattern=r'(asm sideeffect "'+re.escape(operation)+r'", ")'+re.escape(original)+r'(?=,|")'
+                contents,changes=re.subn(pattern,lambda match:match[1]+fixed,ir.read_text())
+                if changes!=1:
+                    raise AssertionError('architectural fixture constraint shape changed')
+                ir.write_text(contents)
+        subprocess.run(backend,check=True)
         return obj,entry,[frontend,backend]
     files,plan={},[]
     with ThreadPoolExecutor(max_workers=min(len(cases),os.cpu_count() or 1)) as workers:
@@ -155,6 +176,8 @@ def kops_controls(tree, output, family='ud2'):
               if family=='ud2' else ['verified']*6+['rejected']*4 if family=='percpu'
               else ['verified']*8+['rejected']*2 if family=='preserving'
               else ['verified']*6+['rejected']*6 if family=='alternatives'
+              else ['verified']*2+['rejected']*4 if family=='literals'
+              else ['verified']*5+['rejected']*5 if family=='architectural'
               else ['verified']*6+['rejected']*4)
     actual=[row['status'] for row in rows]
     (output/'receipt.json').write_text(json.dumps(dict(expected=expected,actual=actual),indent=2)+'\n')
@@ -376,7 +399,7 @@ def main():
     parser.add_argument('--assembly-opcode', default='TRAP')
     parser.add_argument('--assembly-requires')
     parser.add_argument('--kops-controls', action='store_true')
-    parser.add_argument('--kops-family', choices=('ud2','percpu','preserving','lea','rmw','percpu_indirect','percpu_rmw','alternatives'), default='ud2')
+    parser.add_argument('--kops-family', choices=('ud2','percpu','preserving','lea','rmw','percpu_indirect','percpu_rmw','alternatives','literals','architectural'), default='ud2')
     args = parser.parse_args()
     if args.aot_lifetime:
         aot_lifetime(args.tree.resolve(), args.output.resolve())

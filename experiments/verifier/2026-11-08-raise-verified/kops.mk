@@ -65,3 +65,15 @@ kops-alternatives-subset:
 	  --tree $(T) --assembly-group $(RAW)/kops-ranking-$(KOPS_RUN) --baseline $(KOPS_BASELINE) \
 	  --assembly-opcode '*' \
 	  --assembly-requires CLAC,STAC,LFENCE --output $(RAW)/kops-alternatives-subset-$(KOPS_RUN)
+.PHONY: kops-literal-controls kops-arch-controls kops-arch-subset
+kops-literal-controls:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --kops-controls --kops-family literals --output $(RAW)/kops-literal-controls-$(KOPS_RUN)
+kops-arch-controls:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --kops-controls --kops-family architectural --output $(RAW)/kops-arch-controls-$(KOPS_RUN)
+kops-arch-subset:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --assembly-group $(RAW)/kops-ranking-$(KOPS_RUN) --baseline $(KOPS_BASELINE) \
+	  --assembly-opcode '*' --assembly-requires RDMSR,WRMSR,CPUID,RDTSC,RDTSCP \
+	  --output $(RAW)/kops-arch-subset-$(KOPS_RUN)
