@@ -8,8 +8,8 @@
 # succeeded ("free index 1", rc 0) and loop_add was never entered.
 # LOOP_CTL_ADD calls loop_add(parm) unconditionally.
 #
-# The requested index is above the boot pool, so a new device is allocated
-# rather than looked up. Prints its own outcome and exits with the failure's
+# The index is argv[1] and is above the boot pool, so a new device is
+# allocated rather than looked up; the caller gives each phase its own. Prints its own outcome and exits with the failure's
 # errno, so a reader can tell which stage failed.
 .intel_syntax noprefix
 .global _start
@@ -24,7 +24,24 @@ _start:
     mov rdi, rax
     mov rax, 16                 /* ioctl */
     mov rsi, 0x4C80             /* LOOP_CTL_ADD */
-    mov rdx, 32                 /* an index past the boot pool of 8 */
+    /* The index comes from argv[1], so each phase asks for a fresh one and a
+     * phase is never served by an earlier phase's device (an index that
+     * already exists answers -EEXIST from loop_add's own idr_alloc). */
+    mov rdx, 32
+    mov r8, [rsp]               /* argc */
+    cmp r8, 2
+    jl 1f
+    mov r9, [rsp+16]            /* argv[1] */
+    xor rdx, rdx
+2:  movzx rax, byte ptr [r9]
+    test rax, rax
+    jz 1f
+    sub rax, '0'
+    imul rdx, rdx, 10
+    add rdx, rax
+    inc r9
+    jmp 2b
+1:  mov rax, 16
     syscall
     test rax, rax
     js ioctl_failed

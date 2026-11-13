@@ -230,7 +230,7 @@ set +e
         # published window's maximum gap cannot be attributed to the switch.
         script += (f'$bb sh -c "echo \\$\\$ > /sys/fs/cgroup/{sides[0]}/cgroup.procs; '
                    f'/compose-state pause 4" > /output/state-pause-plain-{index} 2>&1 &\n'
-                   f'$bb sh /w.sh plain-{index} {hold} 0\n'
+                   f'$bb sh /w.sh plain-{index} {hold} 0 {64 + index}\n'
                    f'echo $? > /output/plain-{index}.rc\n'
                    f'$bb printf "COMPOSE_PHASE plain-%s\\n" {index} > /dev/ttyS0\n')
         # Left runs the changed bodies, right the image's own bodies, each
@@ -243,9 +243,15 @@ set +e
                   if combined else
                   [(component, f'left-c{component}-{index}', f'right-c{component}-{index}')
                    for component in range(components)])
-        for component, left_phase, right_phase in groups:
-            for side, folder, phase in (('left', 'changed', left_phase),
-                                        ('right', 'image', right_phase)):
+        for group_index, (component, left_phase, right_phase) in enumerate(groups):
+            for side_slot, (side, folder, phase) in enumerate(
+                    (('left', 'changed', left_phase),
+                     ('right', 'image', right_phase))):
+                # A distinct loop index per phase: an index that already
+                # exists answers -EEXIST from loop_add's own idr_alloc, so
+                # each phase gets its own and a phase is never served by an
+                # earlier phase's device.
+                slot = 2 * (index * len(groups) + group_index) + side_slot
                 plan = (f'/{folder}/image.tsv' if combined
                         else f'/{folder}/{component}/image.tsv')
                 keep = '--keep-native ' if combined else ''
@@ -268,7 +274,7 @@ set +e
                            f'/image-link --result /output/{phase}.transaction.json '
                            f'--jit-metadata {keep}--cgroup /sys/fs/cgroup/{side} '
                            f'{plan} -- $bb sh /w.sh {phase} '
-                           f'{hold} {int(witness)} > /output/{phase}.loader.log '
+                           f'{hold} {int(witness)} {slot} > /output/{phase}.loader.log '
                            f'2> /output/{phase}.loader.stderr\n'
                            f'/compose-state switch after > /output/switch-after-{phase} 2>&1 || :\n'
                            f'echo $? > /output/{phase}.rc\n'
@@ -298,7 +304,7 @@ say done
 
 
 WITNESS = r'''set -eu
-phase=$1 hold=$2 witness=$3
+phase=$1 hold=$2 witness=$3 slot=${4:-0}
 bb=/bin/busybox
 # The application runs inside the published window; a snapshot taken here is
 # the only one that observes work done while the version is live.
@@ -318,7 +324,11 @@ if [ "$witness" = 1 ] && [ -s "/output/$phase.loader.log" ]; then
   # application does calls it, so the probe's call must happen while the
   # breakpoint is armed. Issuing it before DONE is what puts it inside the
   # window; after DONE the observer has disarmed (2026-11-13).
-  /loop-ctl64 > /output/state-loop64-$phase 2>&1; echo "rc=$?" >> /output/state-loop64-$phase
+  # Each phase asks for its own index: an index already created answers
+  # -EEXIST from loop_add's idr_alloc, which would show the body ran without
+  # allocating anything.
+  /loop-ctl64 "$((64 + slot))" > /output/state-loop64-$phase 2>&1
+  echo "rc=$?" >> /output/state-loop64-$phase
   $bb printf 'COMPOSE_WITNESS_DONE\n' > /dev/ttyS0
   read -r reply < /dev/ttyS0
   [ "$reply" = COMPOSE_WITNESS_RELEASE ]
