@@ -135,10 +135,11 @@ def kops_controls(tree, output, family='ud2'):
              'port_partial':'kops_port_partial_controls.c',
              'descriptor':'kops_descriptor_controls.c',
              'absolute_gs':'kops_absolute_gs_controls.c',
-             'stack_barrier':'kops_stack_barrier_controls.c'}[family]
+             'stack_barrier':'kops_stack_barrier_controls.c',
+             'store':'kops_store_controls.c'}[family]
     cases=range({'alternatives':12,'literals':6,'msr_fault':8,'arithmetic':18,'conditions':8,
                  'literal_binding':5,'bits':16,'thunks':8,'port_partial':8,'descriptor':14,
-                 'absolute_gs':18,'stack_barrier':8}.get(family,10))
+                 'absolute_gs':18,'stack_barrier':8,'store':20}.get(family,10))
     definitions=[]
     if family in ('percpu_indirect','percpu_rmw'):
         command=[str(tree/'build/tools/bpf/bpftool/bpftool'),'-j','btf','dump',
@@ -242,6 +243,14 @@ def kops_controls(tree, output, family='ud2'):
             if changes!=1:
                 raise AssertionError('absolute GS live result fixture constraint changed')
             ir.write_text(contents)
+        if family=='store' and case==9:
+            # R0 is also the absolute-GS abstract address temporary. Keep
+            # this value live afterwards to exercise its exact restoration.
+            pattern=r'(asm sideeffect "[^"]*", ")r(?=,|")'
+            contents,changes=re.subn(pattern,lambda match:match[1]+'{rax}',ir.read_text())
+            if changes!=1:
+                raise AssertionError('absolute GS store source constraint changed')
+            ir.write_text(contents)
         if family=='bits' and case in (7,8,9,10,12,14):
             original,fixed=('=r,r','={rax},{rdi}') if case==12 else ('=r,','={@ccc},')
             pattern=r'(asm sideeffect "[^"]*", ")'+re.escape(original)
@@ -306,6 +315,7 @@ def kops_controls(tree, output, family='ud2'):
               else ['verified']*8+['rejected']*6 if family=='descriptor'
               else ['verified']*10+['rejected']*6+['verified']*2 if family=='absolute_gs'
               else ['verified']*4+['rejected']*4 if family=='stack_barrier'
+              else ['verified']*14+['rejected']*6 if family=='store'
               else ['verified']*6+['rejected']*4)
     actual=[row['status'] for row in rows]
     (output/'receipt.json').write_text(json.dumps(dict(expected=expected,actual=actual),indent=2)+'\n')
@@ -529,7 +539,7 @@ def main():
     parser.add_argument('--assembly-reprepare', action='store_true')
     parser.add_argument('--assembly-prepared', type=Path)
     parser.add_argument('--kops-controls', action='store_true')
-    parser.add_argument('--kops-family', choices=('ud2','percpu','preserving','lea','rmw','percpu_indirect','percpu_rmw','alternatives','literals','architectural','msr_fault','flags','arithmetic','ports','exchange','conditions','literal_binding','bits','thunks','cpu','port_partial','descriptor','absolute_gs','stack_barrier'), default='ud2')
+    parser.add_argument('--kops-family', choices=('ud2','percpu','preserving','lea','rmw','percpu_indirect','percpu_rmw','alternatives','literals','architectural','msr_fault','flags','arithmetic','ports','exchange','conditions','literal_binding','bits','thunks','cpu','port_partial','descriptor','absolute_gs','stack_barrier','store'), default='ud2')
     args = parser.parse_args()
     if args.aot_lifetime:
         aot_lifetime(args.tree.resolve(), args.output.resolve())

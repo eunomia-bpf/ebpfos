@@ -195,6 +195,15 @@ kops-halt-subset:
 	  --tree $(T) --assembly-group $(RAW)/kops-ranking-$(KOPS_RUN) --baseline $(KOPS_BASELINE) \
 	  --assembly-opcode '*' --assembly-requires HLT --assembly-reprepare \
 	  --output $(RAW)/kops-halt-subset-$(KOPS_RUN)
+.PHONY: kops-store-controls kops-store-subset
+kops-store-controls:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --kops-controls --kops-family store --output $(RAW)/kops-store-controls-$(KOPS_RUN)
+kops-store-subset:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --assembly-group $(RAW)/kops-ranking-$(KOPS_RUN) --baseline $(KOPS_BASELINE) \
+	  --assembly-opcode '*' --assembly-requires MOV8mr,MOV16mr,MOV32mr,MOV64mr,MOV8mi,MOV16mi,MOV32mi,MOV64mi32 \
+	  --assembly-reprepare --output $(RAW)/kops-store-subset-$(KOPS_RUN)
 .PHONY: kops-fidelity
 kops-fidelity:
 	PYTHONPATH=$(CURDIR) $(PYTHON) tools/componentizer/whole_kernel/native_sequence_kvm.py \

@@ -20,7 +20,9 @@ extern struct static_key_false inlineasm_codegen_key;
 	X(bit_scan) X(bit_reverse) X(bit_leading) X(bit_test) \
 	X(preserving_thunk) X(preserving_notrace_thunk) \
 	X(store_gdt) X(store_idt) X(reload_gdt) X(reload_idt) \
-	X(absolute_gs_counter) X(absolute_gs_exchange) X(stack_barrier) X(halt)
+	X(absolute_gs_counter) X(absolute_gs_exchange) X(stack_barrier) X(halt) \
+	X(store_byte) X(store_half) X(store_word) X(store_double) \
+	X(store_imm_byte) X(store_imm_half) X(store_imm_word) X(store_imm_double)
 #define INLINEASM_DECLARE(name) unsigned long inlineasm_case_##name(struct inlineasm_input *context);
 INLINEASM_CASE_LIST(INLINEASM_DECLARE)
 #undef INLINEASM_DECLARE
@@ -46,6 +48,29 @@ struct inlineasm_descriptor {
 	unsigned short limit;
 	unsigned long base;
 } __attribute__((packed));
+
+#define INLINEASM_STORE(name, type, operation) \
+INLINEASM_FN inlineasm_case_##name(struct inlineasm_input *input) \
+{ \
+	asm volatile(operation : "=m"(*(type *)&input->words[0]) : "r"(input->value)); \
+	return input->words[0]; \
+}
+INLINEASM_STORE(store_byte, unsigned char, "movb %b1,%0")
+INLINEASM_STORE(store_half, unsigned short, "movw %w1,%0")
+INLINEASM_STORE(store_word, unsigned int, "movl %k1,%0")
+INLINEASM_STORE(store_double, unsigned long, "movq %1,%0")
+#undef INLINEASM_STORE
+#define INLINEASM_STORE_IMM(name, type, operation) \
+INLINEASM_FN inlineasm_case_##name(struct inlineasm_input *input) \
+{ \
+	asm volatile(operation : "=m"(*(type *)&input->words[0])); \
+	return input->words[0]; \
+}
+INLINEASM_STORE_IMM(store_imm_byte, unsigned char, "movb $-2,%0")
+INLINEASM_STORE_IMM(store_imm_half, unsigned short, "movw $-2,%0")
+INLINEASM_STORE_IMM(store_imm_word, unsigned int, "movl $-2,%0")
+INLINEASM_STORE_IMM(store_imm_double, unsigned long, "movq $-2147483648,%0")
+#undef INLINEASM_STORE_IMM
 
 INLINEASM_FN inlineasm_case_stack_barrier(struct inlineasm_input *input)
 {
