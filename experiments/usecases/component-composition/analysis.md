@@ -4999,16 +4999,17 @@ not. Taking 30 sampled `.__bpf_native_*` sequences and keeping those that start
 with `ud2`, then looking the same function up in `native.vmlinux` (the plain
 kernel built from the same tree):
 
-| | count |
-|---|---|
-| trapping sequences whose function exists in native | 20 |
-| **native body is ordinary code** | **12** |
-| native body is also `ud2` | 1 |
+| | first sample | larger sample |
+|---|---|---|
+| trapping sequences whose function exists in native | 20 | 38 |
+| **native body is ordinary code** | **12** | **38 (100 %)** |
+| native body is also `ud2` | 1 (a `BUG()` body) | **0** |
 
-So for 12 of 20, the function is perfectly ordinary code in the native build and
-a trap in the aot image — the trap is introduced on the aot side, not inherited
-from the source. (The one that legitimately traps is `BUG_func`, whose whole
-body is `ud2; leave; ret` in both, which is what a `BUG()` body should be.)
+In the larger sample every single one — 38 of 38 — is ordinary code in the
+native build and a trap in the aot image. So the trap is introduced on the aot
+side, not inherited from the source. The only case that legitimately traps is
+`BUG_func`, whose whole body is `ud2; leave; ret` in both images, which is what
+a `BUG()` body should be.
 
 **What is established, and what is not.** Established: the bodies are fine;
 the trapping entries are `ud2` as their first and only instruction before the
