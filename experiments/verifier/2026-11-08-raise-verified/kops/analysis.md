@@ -1012,3 +1012,73 @@ identity and initializer, never byte search or generated name aliases. The
 borrowed object identity/extent principle remains
 [NativeLinkLiteral.lean](https://raw.githubusercontent.com/eunomia-bpf/bpf-benchmark/master/kprog/tv/NativeLinkLiteral.lean);
 its separate simulator/proof pipeline is outside this implementation.
+
+## REP byte transfers, primary instruction semantics
+
+Kernel `d8a1b60a96` models REP MOVSB and STOSB with their actual implicit
+registers. Normal completion leaves count zero. An EX_TYPE_UACCESS record
+whose fault PC is the REP and whose continuation is its end permits remaining
+count from zero through the original count. Conditional partial completion
+establishes no initialization of unwritten stack bytes. The destination must
+retain an existing bounded writable heap/BTF view, and a copy source must
+pass the existing readable-range rule. No scalar address gains a pointer
+capability. Advanced address outputs are conservatively scalars; AX and the
+abstract SP token stay unchanged for REP itself.
+
+The matcher retains the original ELF, exception records, and alternative
+records. A single alternative spanning the primary is admitted here only
+when its replacement is inactive under the verifier's boot CPU features.
+An active CALL replacement still needs its own semantics and follows the
+existing trusted route. Current captured FSRM and FSRS features both select
+REP. This result is conditional on that CPU-feature environment, together
+with the source's DF-clear execution discipline (option D); it is not a
+proof of the replacement routine on another CPU. Runtime code is unchanged.
+
+Job 751 rebuilt the sole Native image in 232 seconds and passed the fixed
+33-case sample (16 verified, 17 rejected) in 29 seconds. Twenty new normal
+load controls passed in three seconds: 9 verified, 11 rejected. They cover
+plain and faulting copies/fills, inactive and active alternatives, wrong
+exception metadata, readonly and short destinations, unknown length, scalar
+addresses, stack writes, and zero length.
+
+The first CPU comparison completed 101 forms, 206,848 comparisons and zero
+mismatches in 34 seconds. Of these, 54 normally verified forms account for
+110,592 comparisons. Four new REP forms reached the new opcode semantics,
+then required the trusted tier for a subsequent scalar/address subtraction:
+their pointer-progress observations exceed this deliberately conservative
+address model. The zero-length REP form verified. The raw initial run keeps
+that distinction. Additional fixtures compare memory/count observations
+separately and include length eight; their rerun is pending at this entry.
+The same original C runs natively and through the production lowering.
+The borrowed state/width/fault distinction remains
+[simulator-spec.md](https://raw.githubusercontent.com/eunomia-bpf/bpf-benchmark/master/kprog/x86/simulator-spec.md);
+the bounded processor comparison follows
+[kprog/fidelity/driver.c](https://raw.githubusercontent.com/eunomia-bpf/bpf-benchmark/master/kprog/fidelity/driver.c).
+The separate simulator and Lean pipeline remain outside this implementation.
+
+The source inventory selects 210 MOVSB/STOSB-incident definitions. Its
+intersection with the retained job-734 preparation has 81 entries, all
+previously rejected or incomplete. In ten seconds, this subset yields zero
+verified, 73 rejected, 5 incomplete, and 3 load-infrastructure failures:
+zero verified gains, with no previously verified row in this intersection.
+[strings-subset-initial.csv](strings-subset-initial.csv) preserves each row.
+The three binding failures name compiler-local literals after the Native
+rebuild; the existing freshness mechanism will be checked on that complete
+missing-symbol class. Other first diagnostics include fourteen unknown
+native records and fourteen sleepable-call refusals. This is not all 210
+incident definitions, an isolated opcode delta, or a completed alternative
+CALL family. Its canonical objects are mutable and overlap earlier cohorts.
+
+Job 750's extended operand reader found 66 complete current records with
+matching current native markers, across 22 classes. Thirty-one referenced
+objects are newer than the old census, and seven old diagnostic offsets no
+longer identify a complete current record. These are current diagnostic
+candidates, not seven recovered admissions.
+[remaining-call-operands.csv](remaining-call-operands.csv) preserves the
+operand forms. The complex stack streams match the generic `call_on_stack`
+shape in `arch/x86/include/asm/irq_stack.h`; their stack/context and typed
+call effects still need semantics. Raw evidence is
+`raw/kops-native-records-20261113-call-operands-retry/`,
+`raw/kops-string-controls-20261113-rep/`,
+`raw/kops-fidelity-20261113-rep/`, and
+`raw/kops-string-subset-20261113-rep/` in the persistent tree.

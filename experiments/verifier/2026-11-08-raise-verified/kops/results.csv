@@ -92,3 +92,7 @@ bf8519fa8d,711,load_controls_stack_policy_expectation,24,15,16,8,0,0,3,fixture_e
 0eb9cecd02,742,fixed_source_controls_with_native_rebuild,33,16,16,17,0,0,350,pass; stage includes Native rebuild
 0eb9cecd02,742,field_missing_literal_subset,27,0,0,27,0,0,403,all27 binding failures resolved; zero verified gain; stage includes provider refresh
 0eb9cecd02,742,call_missing_literal_subset,2,,1,1,0,0,403,one recovered verified; both binding failures resolved; overlaps old CALL cohort
+d8a1b60a96,751,fixed_source_controls,33,16,16,17,0,0,29,pass
+d8a1b60a96,751,rep_primary_controls,20,9,9,11,0,0,3,pass; inactive alternative arms only
+d8a1b60a96,751,rep_hardware_initial_forms,101,,54,0,0,0,34,206848 comparisons; zero mismatch;110592 verified-path;4 REP pointer-progress forms trusted
+d8a1b60a96,751,rep_prepared_intersection_initial,81,,0,73,5,3,10,zero gains; no prior verified rows;3 stale literal bindings pending repair
