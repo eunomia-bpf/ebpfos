@@ -3283,3 +3283,31 @@ needs the static call resolved before the verifier sees it, the second needs
 the argument's type to be established. Both are compiler-side, in the lowering
 path, which is why they are recorded here as work with a named owner rather
 than as something to retry.
+
+### Two defects found in the scoped case runner before its result is quoted
+
+The first scoped-cases run (`scoped-cases-20261113`, 428 case runs, "0
+differences") is **not** yet evidence for the claim, for two reasons found by
+reading its own artefacts.
+
+1. **The exit status was never the case's.** The launch line ended
+   `... || true; echo $? > rc`, so every one of the 428 `rc` files records 0
+   — the status of `true`. Confirmed: `awk -F, '$3'` over `cases.csv` gives
+   428 rows of `0`, and the run's own `.rc` members are all `0`. The verdict
+   text comparison was real; the exit status was not.
+2. **The three-pass structure arrived afterwards.** Run 678 compares one
+   `plain` pass with one `published` pass, which is the left/right comparison
+   KOPS's review rejects as insufficient on its own: a fault touching both
+   scopes looks equal. Its publication did work — `published-0.transaction`
+   records `linked_entries 3, restored_entries 3, publication_attempted true`
+   — so the phase was a real publication; what it lacked is the baseline
+   structure.
+
+A third defect was introduced while adding that structure and caught before
+any run: the guard for the publication was `'-published' in phase`, which is
+false for `published-0` (it ends `-0`), so the link line was skipped and the
+pass labelled published ran with nothing published. Both guards now test
+`phase.startswith('published-')`, verified on the generated script: one link
+before the published pass, one detach after it, then the rolled-back pass.
+
+The re-run with all three fixed is what the paper should cite.
