@@ -3903,14 +3903,22 @@ re-confirms that adding a fourth component does not disturb them.
 
 Two open items, both named rather than approximated:
 
-1. **Three of the four components publish at the trusted tier** and one verified
-   one lowering gap with an exact line rather than two unexplained refusals:
-   `__SCT__*` names are rewritten to an undefined `__SCK__*` key
-   (`tools/aot/jit.py:132-134`) and nothing defines the trampoline, so the
-   loader fails with `failed to find BTF for extern '__SCT__WARN_trap.arity11':
-   -2` and the call reaches the verifier with `insn->imm == 0`
-   (`bpf_unspec#0`). Reported to VERIFIED with the line and both symptoms.
-   Until it lands, the paper states the tier column as measured.
+1. **Three of the four components publish at the trusted tier, and their cause
+   is now recorded per component** (see "The tier column" below): three are
+   `R6 invalid mem access 'scalar'` / `pointer_provenance` and one is
+   `invalid access to memory, mem_size=8 off=8 size=8` / `memory_bounds`, all
+   with `verified_error -EACCES` at log level 4. Those classes are the two
+   largest among the image's 26,157 trusted refusals, so the tier column
+   measures the verifier's reach over this image rather than these variants.
+   **Separately**, a distinct lowering gap with an exact line was reported to
+   VERIFIED: `__SCT__*` names are rewritten to an undefined `__SCK__*` key
+   (`tools/aot/jit.py:132-134`) and nothing defines the trampoline, so a load
+   that reaches such a call fails with `failed to find BTF for extern
+   '__SCT__WARN_trap.arity11': -2` and the call reaches the verifier with
+   `insn->imm == 0` (`bpf_unspec#0`). That gap is real and separately reported;
+   it is **not** the cause recorded for these four components, whose refusals
+   carry the two classes above. Until either changes, the paper states the tier
+   column as measured.
 2. **Both corpora run inside the scope, on the four-component pair.** The
    three-component measurements stand as recorded — 1,284 rows and 0 outcome
    changes for LTP (job 689), 245 identical and 5 differing for the selftests
