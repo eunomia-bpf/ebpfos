@@ -4314,3 +4314,50 @@ result:
 The staging directories of the earlier runs still hold the binaries (292 MB of
 LTP, 125 selftests), which is why nothing is rebuilt and the comparison is
 against the same cases.
+
+## Scope correctness on the four-component pair (job 717)
+
+`scoped-cases-four-20261113`: the same 214 LTP binaries, three publication
+rounds, both cgroups, on `pair-four-loopadd-20261113`. The boot's own records
+say four components were published — `linked 4`, `restored 4` in each of the
+three rounds — against the three-component runs' `linked 3`.
+
+| | value |
+|---|---|
+| comparison rows | **2,996** (214 cases × 7 passes × 2 scopes) |
+| outcome changed against the case's own baseline | **0** |
+| outcomes | 2,772 passed, 210 silent, 14 failed |
+| publication | `linked 4`, `restored 4` in all three rounds |
+
+The 14 `failed` rows are **one case**: `fcntl18`, 2 rows per pass × 7 passes,
+7 in `left` and 7 in `right` — failing in every pass, before the publication,
+during each of the three, and after each rollback, identically in both scopes.
+The same case fails on Native (`ltp-20261113c`), so it is a property of the
+case on this image. No other case changes outcome anywhere.
+
+The seven passes are `plain`, then `published-0`/`rolledback-0`,
+`published-1`/`rolledback-1`, `published-2`/`rolledback-2`, so each
+publication has a baseline before it and a pass after its rollback, and every
+pass is compared with the case's own baseline in the same boot rather than
+with the other scope.
+
+### The `cases-differences.csv` rows are a random tmpdir name
+
+`cases-differences.csv` holds seven rows, all `mkdir09`, all with
+`left_rc 0`, `right_rc 0`, `left_outcome passed`, `right_outcome passed` and
+empty `only_left`/`only_right` — which reads as a mysterious difference. It is
+not a behavioural one: the case creates a random temporary directory, and the
+two scopes print different names.
+
+```
+- TINFO: Using /tmp/LTP_mkdabaF2Z as tmpdir (tmpfs filesystem)
++ TINFO: Using /tmp/LTP_mkdSvcF7a as tmpdir (tmpfs filesystem)
+```
+
+That is why the row appears with both outcomes `passed` and why
+`only_left`/`only_right` print empty: those two columns are the sorted
+set-difference of the verdict lines, truncated to 300 characters, and the
+single differing line begins with a `TINFO` prefix that both sides share —
+so the truncation cuts before the part that differs. The authoritative
+comparison is `scope-correctness.csv`, which classifies each case's own
+outcome and reads 2,996 of 2,996 unchanged.
