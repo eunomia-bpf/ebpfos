@@ -3847,7 +3847,7 @@ re-confirms that adding a fourth component does not disturb them.
 | one running kernel, two unmodified applications, own cgroup | `agent-net7-20261113b` (the run every clause below is judged on): 18 phases, both applications exit 0, 18 of 18 same processes; the application is `busybox` by `/proc/<pid>/comm` with its pid and start time unchanged, 151,944 progress rounds and 62,529 stream items in the earlier equivalent boot | done |
 | agent-written variants, file path, network path, scheduler — **and the driver** | `agent-variants/{alloc_pid,filemap_get_entry,inet_hash_connect,loop_add}.c`, one per component; all four are the components job 714 publishes and witnesses, and each is the whole function with a real branch | **done** |
 | method bodies change | strict judge: 1 method body differs per variant, `only_tunables`/`removed_reachable_code`/`handwritten_wrappers`/`duplicated_objects` pass | done |
-| **each variant admitted by the verifier** | 6 of 18 phases verified (`inet_hash_connect`), 12 of 18 trusted (`alloc_pid` R6, `filemap_get_entry` bpf_unspec#0) | **one of three families**; both refusals traced to the one `__SCT__` lowering gap |
+| **each variant admitted by the verifier** | job 714, from the loaders' own log: `inet_hash_connect` **verified** (`verified 1`, 526 B), `alloc_pid`, `filemap_get_entry` and `loop_add` **trusted** (`verified 0 trusted 1`); `pipeline_bugs 0` and `native 0` throughout, so no variant was refused and none stayed native. The same split job 695 showed for the network component | **done, tier as measured** |
 | published for its own scope, rest of kernel shared | `global_change` 0 of 18 executed in the other cgroup | done |
 | C1's **driver** component | `agent-loopadd5-boot-20261113` (job 714, the run after both harness faults; 713 has the same witnesses): `loop_add` is published in both scopes and **witnessed 4 of 4** — `stop T05`, `rip` inside the published program, in both cgroups and both rounds. It is reached on the image's own 64-bit path (`LOOP_CTL_ADD` → `loop_control_ioctl` → `loop_add`, a direct call) by an agent-written body the generic producer compiled with **no** release relative (`code_changed ['loop_add']`). `lo_ioctl` remains unreachable and its exclusion table still stands; the four components' `lo_*` family is served by `loop_add` | **done** |
 | publish and roll back repeatedly under load | 18 phases published + restored, workloads running throughout | done |
@@ -3859,7 +3859,7 @@ re-confirms that adding a fourth component does not disturb them.
 
 Two open items, both named rather than approximated:
 
-1. **Two of three families publish at the trusted tier**, and the cause is now
+1. **Three of the four components publish at the trusted tier** and one verified
    one lowering gap with an exact line rather than two unexplained refusals:
    `__SCT__*` names are rewritten to an undefined `__SCK__*` key
    (`tools/aot/jit.py:132-134`) and nothing defines the trampoline, so the
