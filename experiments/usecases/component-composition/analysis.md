@@ -4659,3 +4659,21 @@ all 125 binaries and three passes give
 So the correction is verified against the data rather than against the file the
 buggy code wrote, and the retained staging (336 MB for this run) is what makes
 that possible.
+
+The re-derivation is the shipped code, not a private script:
+
+```
+python3 experiments/usecases/component-composition/scoped_cases.py \
+  --tree T --pair pair-four-loopadd-20261113/pair.json \
+  --run scoped-kst-four2-20261113 --cases C --corpus kst --rounds 1 --rederive
+```
+
+`outcome()` and the comparison are module-level functions now, and
+`--rederive` rebuilds the comparison from a run's `guest/` output. Its diff
+against the name-keyed file is the **baseline column alone** — no `outcome`
+column moves, which is exactly the shape of a baseline-key defect.
+
+**Both files are kept** for all three runs: `scope-correctness.csv` (corrected,
+keyed by case and side) and `scope-correctness-name-keyed.csv` (as the buggy
+code wrote it). The four rows quoted above are the second file's; the five are
+the first's. Nothing is deleted and the raw `guest/` output stays beside them.
