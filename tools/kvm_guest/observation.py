@@ -68,7 +68,10 @@ class JitObservation:
     if tag=='include':visit(annex(element.attrib['href']))
     elif tag=='reg':
      number=int(element.attrib.get('regnum',number))
-     bits=int(element.attrib.get('bits','32'))
+     # GDB target descriptions declare widths as 'bitsize'; QEMU's own annex
+     # also emits 'bits'. Reading only 'bits' defaulted every register to 32
+     # and mis-stated every offset after the first.
+     bits=int(element.attrib.get('bitsize', element.attrib.get('bits','32')))
      # 'g' packs registers in order at their own widths, so a fixed stride
      # is wrong: keep the byte offset and width of each name.
      offsets[element.attrib['name']]=(byte_offset[0],bits//8)

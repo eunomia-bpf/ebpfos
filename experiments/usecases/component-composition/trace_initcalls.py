@@ -167,11 +167,26 @@ def main():
                 row['register_error'] = str(error)
             observer.rows.append(row)
             observer.save()
-            # RBX is the called function pointer at the call sites.
-            try:
-                observer.request('Hg' + thread) if thread else None
-            except Exception:
-                pass
+            # A Z1 on the instruction we are sitting on re-traps forever, so
+            # disable it, single-step past the instruction, consume the step
+            # stop, reinsert and continue. That is what JitObservation.capture
+            # gets from removing its Z1 in a finally; this loop has to do it
+            # for every site to make forward progress.
+            hit = None
+            for site_name, site_address in sites:
+                if rip == site_address:
+                    hit = site_address
+                    break
+            if hit is None:
+                observer.send('c')
+                continue
+            observer.request('z1,%x,1' % hit)
+            observer.send('s')
+            step = observer.receive()
+            step_thread = __import__('re').search(r'thread:([^;]+)', step)
+            if step_thread:
+                observer.request('Hg' + step_thread.group(1))
+            observer.request('Z1,%x,1' % hit)
             observer.send('c')
 
     def serial(process, data):

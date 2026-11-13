@@ -5797,10 +5797,33 @@ one at `0xffffffff81206a2e` — the `call *%rbx` — with `EFLAGS` bit 9
 function,
 `0xffffffff82faca90` = `__initstub__kmod_core__518_2280_init_hw_perf_eventsearly`.
 
-Job 769 then armed only the check and the BUG, and its **64 stops are all at
-`0xffffffff81206b1e` with IF clear**. That closes the loop with job 768 and with
-the WARN's own `EFLAGS` of `0x10283` (IF set), because the code order at that
-site is:
+**And the "64 stops" in both runs are one repeatedly-trapped instruction, not 64
+callbacks** — KOPS read `arm_all` and is right: it installs the Z1, sends `c`
+and never removes the hit breakpoint or single-steps past it, so the same
+instruction re-traps each time. (The existing `JitObservation.capture` removes
+its Z1 in a `finally`; my multi-site loop did not.) So the observations are
+**one paused entry state recorded 64 times**, and "adjacent breakpoint
+shadowing" is **withdrawn as a mechanism** — nothing about the addresses
+prevented a second site from firing; forward progress did.
+
+That also means job 769's stops are the same single state, at the check rather
+than at the call. What the recorded blob supports, with the widths validated
+from the bytes rather than assumed (KOPS's correction): the `g` packet puts
+`rip` at byte 128 (`0xffffffff81206a2e`, matching the `p10` read), **`eflags`
+as 4 bytes at 136 = `0x46`**, and `cs` at 140 = `0x10`. My `0x1000000046`
+concatenated EFLAGS with CS. `0x46` has bit 9 clear, so IF is clear in that
+paused state — but it is **one** state, not a population.
+
+**Two readings of that state are withdrawn.** First, `eflags 0x46` at one paused
+stop does **not** show that initcalls are entered with interrupts off as a
+normal condition: `start_kernel` calls `local_irq_enable()` at
+`init/main.c:1103`, before these late initcalls run, so the expectation is IF
+**on** at entry — and one paused state cannot establish a population either way.
+Second, the earlier "the WARN's own `0x10283` proves the repair ran **in this
+boot**" is only true if the trace actually reaches that stop, which it did not:
+the `if_check` Z1 re-trapped on one instruction and never reached the WARN body.
+
+The code order at that site is:
 
 ```
 …b45: call strlcat            # build "disabled interrupts "
