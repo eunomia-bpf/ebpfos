@@ -3921,9 +3921,15 @@ Two open items, both named rather than approximated:
    changes for LTP (job 689), 245 identical and 5 differing for the selftests
    (job 683) — and job 717 re-measures LTP on the pair the claim uses, with
    `linked 4` per round and 2,996 rows of 0 outcome changes. The selftest
-   re-run on the same pair (`scoped-kst-four2-20261113`, job 728) follows.
-   Item closed for LTP; the selftest number quoted as the claim's is the
-   four-component one once 718 lands.
+   re-run on the same pair is `scoped-kst-four2-20261113` (job 728), which
+   **has landed**: `linked 4` / `restored 4` in its loader record and 750 rows
+   in `scope-correctness.csv` (125 binaries × 3 passes × 2 scopes), with 123 of
+   125 binaries holding the same outcome in every pass and both scopes. So
+   **the item is closed for both corpora**: LTP 2,996 rows of 0 outcome changes
+   (717) and the selftests 750 rows with the stability statement above (728),
+   each on the four-component pair. The one caveat is the image: 717 booted the
+   pre-15:13 build and 728 the rebuilt one, which is why the correctness row is
+   marked "done, two images" rather than plain done.
 
 ### The 32-bit route is closed by the kernel's own configuration
 
@@ -4486,6 +4492,24 @@ cites are in that run's serial as
 and `… right-c2-0 41 ffffffffa0000190 **522** btf_function 20654` — the 526-byte
 left variant and 522-byte right image body, at the two addresses the witness
 file names.
+
+### The claims-row pin, and why it was advanced
+
+`docs/paper/claims.csv` records each candidate claim's exact committed evidence
+by pinning a commit beside the path, and the paper's figure generator emits that
+pin as a source comment (`docs/paper/generate.py:66`), so the pin is what a
+reader follows to check a number. M10's pin was
+`6f441fd49b`, **122 commits behind** HEAD with 81 of those touching this
+analysis, so it named a version written before every correction recorded above.
+It now points at the commit whose content the row describes, and the check that
+matters is mechanical: `git cat-file -e <pin>:<path>` resolves, and the pinned
+blob contains the tier record, the barrier withdrawal and the perf clause.
+
+Worth stating because it is a property of the ledger rather than of this claim:
+of the 61 rows, **36 pin a blob that still equals the current file and 25 pin
+one that has since been edited**. That is expected for a living document, and it
+means a reader who checks a row against the tip sees different text from the
+pinned evidence — the pin, not the tip, is what the row asserts.
 
 ### The driver witnesses, read from their files
 
