@@ -396,3 +396,25 @@ configuration waits on that class, which lives in the loader/verifier path
 VERIFIED now owns — and it is also why "isolate in parallel" has to be paired
 with a small piece size, since the cost is the number of halvings, not the
 guests.
+
+### The loader was rebuilt; the failures are the same
+
+The tree's `image-link` was from Nov 10 19:21, before several loader
+commits, so it was rebuilt from the current source (`tools.toolchain
+image-link`, 04:07) on the theory that a stale loader explained the
+failures. Rerunning the same batch's two pieces against it:
+
+```
+batch-002-c00   loading object-0_5125.o   verified 0 trusted 0 native 0 pipeline_bugs 946   rc -524
+batch-002-c01                                                                              rc -2
+```
+
+Byte for byte the same outcome. So the failures are the object loads
+themselves, not the loader's age, and the earlier conclusion is unchanged:
+one object per batch fails to load and the atomic publication carries all of
+its functions down with it.
+
+Two operational notes from this: `inputs/prepared/entries.json` had
+disappeared (the export runs that were killed had set the joined result
+aside), and it is back with all **29,422** entries; and the tree's loader is
+now current with the checkout's source.
