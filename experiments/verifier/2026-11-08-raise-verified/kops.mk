@@ -277,3 +277,13 @@ kops-literal-source-subset:
 	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
 	  --tree $(T) --literal-group $(KOPS_LITERAL_CENSUSES) \
 	  --output $(RAW)/kops-literal-source-subset-$(KOPS_RUN)
+
+.PHONY: kops-string-controls kops-string-subset
+kops-string-controls:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --kops-controls --kops-family strings --output $(RAW)/kops-string-controls-$(KOPS_RUN)
+kops-string-subset:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --assembly-group $(RAW)/kops-ranking-$(KOPS_RUN) --baseline $(KOPS_COMPARE_BASELINE) \
+	  --assembly-opcode '*' --assembly-requires MOVSB,STOSB \
+	  --assembly-prepared $(KOPS_PREPARED) --output $(RAW)/kops-string-subset-$(KOPS_RUN)

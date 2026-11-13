@@ -204,12 +204,12 @@ def kops_controls(tree, output, family='ud2'):
              'half_rmw':'kops_half_rmw_controls.c',
              'readonly':'kops_readonly_controls.c',
              'fault_read':'kops_fault_read_controls.c',
-             'fault_write':'kops_fault_write_controls.c'}[family]
+             'fault_write':'kops_fault_write_controls.c','strings':'kops_string_controls.c'}[family]
     cases=range({'alternatives':12,'literals':6,'msr_fault':8,'arithmetic':18,'conditions':8,
                  'literal_binding':5,'bits':16,'thunks':10,'port_partial':8,'descriptor':14,
                  'absolute_gs':18,'stack_barrier':8,'store':20,'load':25,
                  'typed_exchange':12,'half_rmw':16,'readonly':16,'fault_read':12,'fault_write':16,
-                 'cpu':11,'flags':11}.get(family,10))
+                 'cpu':11,'flags':11,'strings':20}.get(family,10))
     definitions=[]
     if family in ('percpu_indirect','percpu_rmw'):
         command=[str(tree/'build/tools/bpf/bpftool/bpftool'),'-j','btf','dump',
@@ -361,6 +361,15 @@ def kops_controls(tree, output, family='ud2'):
             if changes!=1:
                 raise AssertionError('fault-write register constraints changed')
             ir.write_text(contents)
+        if family=='strings':
+            store=case in (1,3,5,7,17)
+            original,fixed=('=r,=r,r,0,1','={rdi},={rcx},{rax},0,1') if store else (
+                '=r,=r,=r,0,1,2','={rdi},={rsi},={rcx},0,1,2')
+            pattern=r'(asm sideeffect "[^\"]*", ")'+re.escape(original)
+            contents,changes=re.subn(pattern,lambda match:match[1]+fixed,ir.read_text())
+            if changes!=1:
+                raise AssertionError('REP string register constraints changed')
+            ir.write_text(contents)
         if family=='bits' and case in (7,8,9,10,12,14):
             original,fixed=('=r,r','={rax},{rdi}') if case==12 else ('=r,','={@ccc},')
             pattern=r'(asm sideeffect "[^"]*", ")'+re.escape(original)
@@ -449,6 +458,7 @@ def kops_controls(tree, output, family='ud2'):
               else ['verified']*6+['rejected']*10 if family=='readonly'
               else ['verified']*8+['rejected']*4 if family=='fault_read'
               else ['verified']*8+['rejected']*7+['verified'] if family=='fault_write'
+              else ['verified']*8+['rejected']*7+['verified']+['rejected']*4 if family=='strings'
               else ['verified']*7+['rejected']*2+['verified'] if family=='exchange'
               else ['verified']*6+['rejected']*4)
     actual=[row['status'] for row in rows]
@@ -738,7 +748,7 @@ def main():
     parser.add_argument('--assembly-memory-mib', type=int, default=2048)
     parser.add_argument('--assembly-load-jobs', type=int, default=0)
     parser.add_argument('--kops-controls', action='store_true')
-    parser.add_argument('--kops-family', choices=('ud2','percpu','preserving','lea','rmw','percpu_indirect','percpu_rmw','alternatives','literals','architectural','msr_fault','flags','arithmetic','ports','exchange','conditions','literal_binding','bits','thunks','cpu','port_partial','descriptor','absolute_gs','stack_barrier','store','load','typed_exchange','half_rmw','readonly','fault_read','fault_write'), default='ud2')
+    parser.add_argument('--kops-family', choices=('ud2','percpu','preserving','lea','rmw','percpu_indirect','percpu_rmw','alternatives','literals','architectural','msr_fault','flags','arithmetic','ports','exchange','conditions','literal_binding','bits','thunks','cpu','port_partial','descriptor','absolute_gs','stack_barrier','store','load','typed_exchange','half_rmw','readonly','fault_read','fault_write','strings'), default='ud2')
     args = parser.parse_args()
     if args.literal_group:
         literal_group(args.tree.resolve(),args.output.resolve(),args.literal_group)

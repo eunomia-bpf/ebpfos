@@ -30,11 +30,52 @@ extern struct static_key_false inlineasm_codegen_key;
 	X(fault_read_byte) X(fault_read_half) X(fault_read_word) X(fault_read_double) \
 	X(fault_read_error) X(fault_read_checked) \
 	X(fault_write_byte) X(fault_write_half) X(fault_write_word) X(fault_write_double) \
-	X(fault_write_checked) X(fault_write_error)
+	X(fault_write_checked) X(fault_write_error) \
+	X(string_copy) X(string_store) X(string_copy_fault) X(string_store_fault) X(string_zero)
 #define INLINEASM_DECLARE(name) unsigned long inlineasm_case_##name(struct inlineasm_input *context);
 INLINEASM_CASE_LIST(INLINEASM_DECLARE)
 #undef INLINEASM_DECLARE
 #define INLINEASM_FN __attribute__((__noinline__, __used__, __no_instrument_function__)) unsigned long
+
+/* Linux enters these fragments with DF clear. The same original C and
+ * exception metadata run natively and through the production native record.
+ */
+#define INLINEASM_STRING_FAULT \
+	".pushsection __ex_table,\"a\"\n.balign 4\n.long 1b-.,2b-.\n.long 3\n.popsection\n"
+#define INLINEASM_STRING_COPY(name, metadata) \
+INLINEASM_FN inlineasm_case_##name(struct inlineasm_input *input) \
+{ \
+	unsigned long previous = input->words[0]; \
+	void *to = &input->counter; \
+	const void *from = &input->words[1]; \
+	unsigned long count = input->value & 7; \
+	asm volatile("1: rep movsb\n2:\n" metadata : "+D"(to), "+S"(from), "+c"(count) : : "memory"); \
+	return input->counter ^ previous ^ count ^ ((unsigned long)to-(unsigned long)&input->counter); \
+}
+INLINEASM_STRING_COPY(string_copy, "")
+INLINEASM_STRING_COPY(string_copy_fault, INLINEASM_STRING_FAULT)
+#undef INLINEASM_STRING_COPY
+#define INLINEASM_STRING_STORE(name, metadata) \
+INLINEASM_FN inlineasm_case_##name(struct inlineasm_input *input) \
+{ \
+	unsigned long previous = input->words[0]; \
+	void *to = &input->counter; \
+	unsigned long count = input->value & 7; \
+	asm volatile("1: rep stosb\n2:\n" metadata : "+D"(to), "+c"(count) : "a"(input->value) : "memory"); \
+	return input->counter ^ previous ^ count ^ ((unsigned long)to-(unsigned long)&input->counter); \
+}
+INLINEASM_STRING_STORE(string_store, "")
+INLINEASM_STRING_STORE(string_store_fault, INLINEASM_STRING_FAULT)
+#undef INLINEASM_STRING_STORE
+#undef INLINEASM_STRING_FAULT
+INLINEASM_FN inlineasm_case_string_zero(struct inlineasm_input *input)
+{
+	void *to = (void *)input->value;
+	const void *from = to;
+	unsigned long count = 0;
+	asm volatile("rep movsb" : "+D"(to), "+S"(from), "+c"(count) : : "memory");
+	return count ^ (unsigned long)to ^ (unsigned long)from;
+}
 
 register unsigned long inlineasm_native_sp asm("rsp");
 register unsigned long inlineasm_native_fp asm("rbp");
