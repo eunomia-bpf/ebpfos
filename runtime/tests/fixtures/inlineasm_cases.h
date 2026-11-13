@@ -48,7 +48,7 @@ INLINEASM_FN inlineasm_case_##name(struct inlineasm_input *input) \
 	unsigned long previous = input->words[0]; \
 	void *to = &input->counter; \
 	const void *from = &input->words[1]; \
-	unsigned long count = input->value & 7; \
+	unsigned long count = input->value % 9; \
 	asm volatile("1: rep movsb\n2:\n" metadata : "+D"(to), "+S"(from), "+c"(count) : : "memory"); \
 	return input->counter ^ previous ^ count ^ ((unsigned long)to-(unsigned long)&input->counter); \
 }
@@ -60,7 +60,7 @@ INLINEASM_FN inlineasm_case_##name(struct inlineasm_input *input) \
 { \
 	unsigned long previous = input->words[0]; \
 	void *to = &input->counter; \
-	unsigned long count = input->value & 7; \
+	unsigned long count = input->value % 9; \
 	asm volatile("1: rep stosb\n2:\n" metadata : "+D"(to), "+c"(count) : "a"(input->value) : "memory"); \
 	return input->counter ^ previous ^ count ^ ((unsigned long)to-(unsigned long)&input->counter); \
 }
