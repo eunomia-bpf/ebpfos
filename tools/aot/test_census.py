@@ -371,6 +371,10 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
         options.update(files=supplied, output=tmp_path/'legacy-batches', run=tmp_path/'legacy-logs', verifier_inputs=None)
         census_export.run(SimpleNamespace(**options))
         verifier.write_bytes(b'new verifier after legacy exports')
+        # A fast fixture can write both files in one filesystem timestamp
+        # tick. Model an actual newer verifier, independently of disk speed.
+        stamp = (options['run']/'batch-000/run/export.rc.gz').stat().st_mtime_ns + 1
+        os.utime(verifier, ns=(stamp, stamp))
         options['verifier_inputs'] = [verifier]
         collected.clear(); submitted.clear()
         census_export.run(SimpleNamespace(**options))
@@ -1097,13 +1101,16 @@ define i64 @literal_helper() {
     subprocess.run([compiler, '--imports', providers, boundary,
                     '--source-objects', original, boundary, caller, 'literal_root', linked], check=True)
     text = subprocess.check_output(['llvm-dis-18', linked, '-o', '-'], text=True)
-    for name in ('literal', 'witness'):
-        declaration = next(line for line in text.splitlines() if line.startswith('@'+name+' ='))
-        assert 'external constant' in declaration and 'section ".ksyms"' in declaration
-        assert '@'+name+'.' not in text
+    # Original private byte literals retain their initializer under the
+    # shared constant-pool import policy; an opaque declaration supplies no
+    # allocation to bind. The provider's unresolved witness stays Native.
+    assert re.search(r'@literal\.\d+ = internal unnamed_addr constant \[1 x i8\] zeroinitializer', text)
+    declaration = next(line for line in text.splitlines() if line.startswith('@witness ='))
+    assert 'external constant' in declaration and 'section ".ksyms"' in declaration
+    assert '@witness.' not in text
     assert '@private_literal = internal unnamed_addr constant' in text
     assert re.search(r'@changed\.\d+ = internal unnamed_addr constant \[1 x i8\] c"A"', text)
-    assert 'ptr @literal, ptr @witness, ptr @private_literal' in text
+    assert re.search(r'ptr @literal\.\d+, ptr @witness, ptr @private_literal', text)
     subprocess.run(['opt-18', '-passes=verify', linked, '-disable-output'], check=True)
     # Native LTO can remove objects used only as ignored C-call arguments.
     # The original source body, not readnone or object size, decides whether
