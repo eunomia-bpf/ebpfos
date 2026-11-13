@@ -1,0 +1,22 @@
+function,before,after,first_diagnostic
+load_current_idt,rejected,verified,no terminating verifier diagnostic
+page_fault_oops,rejected,rejected,R0 !read_ok
+idt_setup_early_traps,rejected,rejected,math between rdonly_mem pointer and register with unbounded min value is not allowed
+setup_arch,rejected,rejected,R4 invalid mem access 'scalar'
+insn_get_seg_base,rejected,rejected,R2 invalid mem access 'scalar'
+load_direct_gdt,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+cpu_init_exception_handling,rejected,rejected,"R2 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+insn_get_code_seg_params,rejected,rejected,R0 !read_ok
+switch_gdt_and_percpu_base,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+native_load_tr_desc,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+cpu_init,rejected,rejected,invalid func unknown#2392
+native_load_idt,rejected,verified,no terminating verifier diagnostic
+native_load_gdt,rejected,verified,no terminating verifier diagnostic
+store_idt,rejected,verified,no terminating verifier diagnostic
+get_seg_base_limit,rejected,rejected,R2 invalid mem access 'scalar'
+native_machine_emergency_restart,rejected,rejected,R2 invalid mem access 'scalar'
+idt_setup_apic_and_irq_gates,rejected,rejected,R1 invalid mem access 'scalar'
+idt_setup_early_handler,rejected,verified,no terminating verifier diagnostic
+native_store_gdt,rejected,verified,no terminating verifier diagnostic
+idt_invalidate,rejected,verified,no terminating verifier diagnostic
+load_fixmap_gdt,rejected,rejected,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"

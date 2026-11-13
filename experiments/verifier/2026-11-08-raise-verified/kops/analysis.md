@@ -497,3 +497,73 @@ That is sixteen gains and zero losses against the complete baseline.
 This cohort overlaps the wider port cohort and is reported independently.
 The tested kernel was pushed before parent pointer `974b59685c`; the official
 complete-corpus count remains 10,308 / 29,422.
+
+Job 699 completes the descriptor and absolute-GS update batch on Native
+`c5a9eba44c`, including VERIFIED's committed plain-kernel-load repair
+`4248f7fced`. The first descriptor build failed before KVM because the new code
+used a fixed-offset field absent from the current verifier; its existing
+`var_off` representation supplies the offset. The first negative const-pointer
+fixture was also valid: a C const-qualified parameter alone did not establish
+a read-only allocation. The corrected fixture uses an actual read-only data
+map and the existing map write-permission rule.
+
+Long-mode LGDT/LIDT read ten bytes; SGDT/SIDT write ten bytes, retaining every
+GPR. The proof reuses typed byte accesses and the existing stack-range/raw-helper
+write machinery for packed stack objects. It retains original machine bytes,
+pointer provenance, exact extents and option D for table/context discipline.
+It does not claim to prove arbitrary descriptor contents or CPU-context setup.
+The four opcode forms come directly from Linux's
+`arch/x86/include/asm/desc.h`; the packed `desc_ptr` supplies the memory layout.
+
+Absolute GS updates now use the same resident per-CPU displacement resolver as
+GS loads. The resolver was factored rather than copied. A temporary abstract
+GPR view of the per-CPU BTF aggregate is restored before continuation; it adds
+no runtime GPR operation or address capability to a scalar input. Relocation
+identity follows the existing JIT precedence, including record-owned global
+definitions hidden by preserving proof regions. Existing arithmetic, exchange,
+bit-test and condition transfers then apply to the resident field. LOCK bytes
+and their SMP metadata remain intact. Ordinary code checks are unchanged.
+
+| Job 699 normal-load controls | Expected verified / rejected | Observed | Seconds |
+|---|---:|---:|---:|
+| Descriptor reads/stores, packed stack, bounds and permissions | 8 / 6 | 8 / 6 | 5 |
+| Absolute GS updates, exchanges, conditions and unsupported roots | 10 / 6 | 10 / 6 | 4 |
+| Existing GS-load regression | 6 / 4 | 6 / 4 | 4 |
+
+The fixed 26-case sample passed in thirty-two seconds. All control outcomes
+above include normal verifier/JIT loading.
+
+| Job 699 source cohort | Prepared | Verified | Rejected | Incomplete | Infrastructure | Gains / losses | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Descriptor incident family | 21 | 7 | 14 | 0 | 0 | 7 / 0 | 14 |
+| INC/DEC incident family | 3,704 | 226 | 3,452 | 26 | 0 | 226 / 0 | 289 |
+
+The INC/DEC inventory selects 3,715 definitions; eleven are absent from current
+preparation and are not counted as executed. This incident cohort includes
+mixed templates, unlike the earlier complete arithmetic cohort. Its gains are
+cumulative on the tested image, overlap other families, and are never added to
+them or the official full count. [descriptor-subset.csv](descriptor-subset.csv)
+and [absolute-gs-subset.csv](absolute-gs-subset.csv) retain the comparisons.
+
+The CPU comparison passed **59 forms, 120,832 comparisons, zero mismatches**.
+All four new descriptor forms use normally verified programs, including
+save/reload of the exact current descriptor while the existing harness pins
+migration. Fourteen forms use the verified tier (28,672 comparisons); forty-five
+use the trusted tier (92,160 comparisons). The two new balanced per-CPU
+bookkeeping forms are among the trusted results. Their normal-load logs expose
+a register-liveness bug: an operation preserving R0 was still treated as an
+ordinary helper defining every caller-saved register. The native-only liveness
+repair and explicit live-RAX regressions are checked separately before claiming
+verified-path CPU execution for those two forms. Full raw observations remain
+under `raw/kops-fidelity-20261113-descriptor-readonly/`.
+
+The [kprog simulator specification](https://raw.githubusercontent.com/eunomia-bpf/bpf-benchmark/master/kprog/x86/simulator-spec.md)
+motivates retaining exact memory extents and requiring provenance facts to
+follow actual values and the ABI. Here those obligations use Linux's existing
+typed memory rules and resident per-CPU identity. Its workload instruction
+subset is not used as a privileged-descriptor proof, and no simulator or new
+runtime guard is introduced. Investigation of the original runtime-pointer
+MOV partition found 222 prepared CALL-cohort objects with zero corresponding
+native runtime records: the existing runtime-constant/capture lowering already
+handles them. A proposed missing-runtime-patch diagnosis was therefore a false
+positive for this pipeline, and no parallel patching implementation was added.
