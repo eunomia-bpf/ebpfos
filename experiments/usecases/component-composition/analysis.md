@@ -3311,3 +3311,34 @@ pass labelled published ran with nothing published. Both guards now test
 before the published pass, one detach after it, then the rolled-back pass.
 
 The re-run with all three fixed is what the paper should cite.
+
+### System-call selftests in the two scopes (job 683, 125 binaries)
+
+Run before the three-pass structure, so it compares `plain` with `published`
+per case; 250 case runs, 245 identical, 5 differing. The five are informative
+exactly because of where they fall:
+
+| case | plain | published | reading |
+|---|---|---|---|
+| `ptrace__vmaccess` | differs | differs, **same way** | a left/right asymmetry in the boot, present before and after the publication |
+| `timers__nanosleep` | differs | differs, **same way** | same |
+| `ipc__msgque` | differs | same | one scope could not create a queue; not reproducible after the publication |
+
+So **the publication caused no difference in any of the 125 binaries**: every
+case that differs in the published pass differs identically in the
+publication-free pass. That is the strongest form this run can support, and it
+is exactly the reason KOPS asked for the baseline pass — without it, the same
+two rows would read as faults of the composition.
+
+What the two persistent asymmetries mean is *not* a composition defect either:
+the two cgroups are not supposed to be identical, one holds a published
+variant. `timers__nanosleep`'s left side reports `not ok CLOCK_REALTIME` while
+the right skips the other clocks and passes; `ptrace__vmaccess` fails on the
+left and passes on the right. Both are the kind of thing a second run settles,
+which is what the three-pass re-run is for: the claim is that each side keeps
+its own baseline across a publication, not that the sides agree with each
+other.
+
+`ipc__msgque` (`Can't create queue: -N` on the right, absent on the left, and
+absent in the published pass) is reported as unreproduced rather than as a
+pass.
