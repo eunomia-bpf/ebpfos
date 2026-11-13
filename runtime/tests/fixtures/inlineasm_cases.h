@@ -5,6 +5,7 @@
 struct inlineasm_input {
 	unsigned long value, words[2], counter;
 	unsigned long (*operation)(unsigned long);
+	unsigned char copy_source[128], copy_target[128];
 };
 struct static_key_false;
 extern struct static_key_false inlineasm_codegen_key;
@@ -32,7 +33,8 @@ extern struct static_key_false inlineasm_codegen_key;
 	X(fault_write_byte) X(fault_write_half) X(fault_write_word) X(fault_write_double) \
 	X(fault_write_checked) X(fault_write_error) \
 	X(string_copy) X(string_store) X(string_copy_fault) X(string_store_fault) X(string_zero) \
-	X(string_copy_count) X(string_store_count) X(string_copy_fault_count) X(string_store_fault_count)
+	X(string_copy_count) X(string_store_count) X(string_copy_fault_count) X(string_store_fault_count) \
+	X(string_call_copy) X(string_call_fill)
 #define INLINEASM_DECLARE(name) unsigned long inlineasm_case_##name(struct inlineasm_input *context);
 INLINEASM_CASE_LIST(INLINEASM_DECLARE)
 #undef INLINEASM_DECLARE
@@ -81,6 +83,37 @@ INLINEASM_FN inlineasm_case_string_zero(struct inlineasm_input *input)
 	asm volatile("rep movsb" : "+D"(to), "+S"(from), "+c"(count) : : "memory");
 	return count ^ (unsigned long)to ^ (unsigned long)from;
 }
+
+#define INLINEASM_STRING_ACTIVE(operation, callee) \
+	"1: " operation "\nnop; nop; nop\n2:\n" \
+	".pushsection .altinstr_replacement,\"ax\"\n3: call " callee "\n4:\n.popsection\n" \
+	".pushsection .altinstructions,\"a\"\n.long 1b-.,3b-.\n.long 117\n.byte 5,4b-3b\n.popsection\n" \
+	".pushsection __ex_table,\"a\"\n.balign 4\n.long 1b-.,2b-.\n.long 3\n.popsection\n"
+#define INLINEASM_STRING_CALL(name, fill) \
+INLINEASM_FN inlineasm_case_##name(struct inlineasm_input *input) \
+{ \
+	unsigned long value = input->value, count = value % 129, checksum = 0; \
+	volatile unsigned char *source = input->copy_source, *target = input->copy_target; \
+	for (unsigned i = 0; i < 128; ++i) { \
+		source[i] = value + i; \
+		target[i] = value ^ (i * 7); \
+	} \
+	void *to = input->copy_target; \
+	const void *from = input->copy_source; \
+	if (fill) \
+		asm volatile(INLINEASM_STRING_ACTIVE("rep stosb", "rep_stos_alternative") \
+			: "+D"(to), "+c"(count) : "a"(value) : "memory", "cc"); \
+	else \
+		asm volatile(INLINEASM_STRING_ACTIVE("rep movsb", "rep_movs_alternative") \
+			: "+D"(to), "+S"(from), "+c"(count) : : "rax", "memory", "cc"); \
+	for (unsigned i = 0; i < 128; ++i) \
+		checksum = (checksum << 1) ^ target[i]; \
+	return checksum ^ count; \
+}
+INLINEASM_STRING_CALL(string_call_copy, 0)
+INLINEASM_STRING_CALL(string_call_fill, 1)
+#undef INLINEASM_STRING_CALL
+#undef INLINEASM_STRING_ACTIVE
 
 register unsigned long inlineasm_native_sp asm("rsp");
 register unsigned long inlineasm_native_fp asm("rbp");

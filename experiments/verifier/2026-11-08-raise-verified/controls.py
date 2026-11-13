@@ -209,7 +209,7 @@ def kops_controls(tree, output, family='ud2'):
                  'literal_binding':5,'bits':16,'thunks':10,'port_partial':8,'descriptor':14,
                  'absolute_gs':18,'stack_barrier':8,'store':20,'load':25,
                  'typed_exchange':12,'half_rmw':16,'readonly':16,'fault_read':12,'fault_write':16,
-                 'cpu':11,'flags':11,'strings':20}.get(family,10))
+                 'cpu':11,'flags':11,'strings':26}.get(family,10))
     definitions=[]
     if family in ('percpu_indirect','percpu_rmw'):
         command=[str(tree/'build/tools/bpf/bpftool/bpftool'),'-j','btf','dump',
@@ -362,9 +362,10 @@ def kops_controls(tree, output, family='ud2'):
                 raise AssertionError('fault-write register constraints changed')
             ir.write_text(contents)
         if family=='strings':
-            store=case in (1,3,5,7,17)
-            original,fixed=('=r,=r,r,0,1','={rdi},={rcx},{rax},0,1') if store else (
-                '=r,=r,=r,0,1,2','={rdi},={rsi},={rcx},0,1,2')
+            store=case in (1,3,5,7,17,21,25)
+            original,fixed=(('=r,=r,=r,=r,1,2,3','={rax},={rdi},={rsi},={rcx},1,2,3')
+                if case==24 else ('=r,=r,r,0,1','={rdi},={rcx},{rax},0,1') if store else (
+                '=r,=r,=r,0,1,2','={rdi},={rsi},={rcx},0,1,2'))
             pattern=r'(asm sideeffect "[^\"]*", ")'+re.escape(original)
             contents,changes=re.subn(pattern,lambda match:match[1]+fixed,ir.read_text())
             if changes!=1:
@@ -458,7 +459,7 @@ def kops_controls(tree, output, family='ud2'):
               else ['verified']*6+['rejected']*10 if family=='readonly'
               else ['verified']*8+['rejected']*4 if family=='fault_read'
               else ['verified']*8+['rejected']*7+['verified'] if family=='fault_write'
-              else ['verified']*8+['rejected']*7+['verified']+['rejected']*4 if family=='strings'
+              else ['verified']*8+['rejected']*7+['verified']+['rejected']*4+['verified']*2+['rejected']*4 if family=='strings'
               else ['verified']*7+['rejected']*2+['verified'] if family=='exchange'
               else ['verified']*6+['rejected']*4)
     actual=[row['status'] for row in rows]

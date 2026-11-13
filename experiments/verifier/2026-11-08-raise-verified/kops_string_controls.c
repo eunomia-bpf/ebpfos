@@ -6,6 +6,10 @@ struct kops_words { u64 words[8]; };
 #if CASE == 11
 static const struct kops_words readonly_words = {};
 #endif
+#if CASE == 24
+extern void bpf_rcu_read_lock(void) __attribute__((section(".ksyms")));
+extern void bpf_rcu_read_unlock(void) __attribute__((section(".ksyms")));
+#endif
 KOPS_ENTRY u64 kops_control(struct kops_words *input)
 {
     if (!input)
@@ -29,21 +33,29 @@ KOPS_ENTRY u64 kops_control(struct kops_words *input)
     from = &input->words[7];
     count = 16;
 #endif
-#if CASE == 15
+#if CASE == 15 || CASE == 24
     count = 0;
 #endif
-#if CASE == 1 || CASE == 3 || CASE == 5 || CASE == 7 || CASE == 17
+#if CASE == 24
+    u64 value;
+    bpf_rcu_read_lock();
+#endif
+#if CASE == 1 || CASE == 3 || CASE == 5 || CASE == 7 || CASE == 17 || CASE == 21 || CASE == 25
     __asm__ volatile("1: rep stosb\n"
 #else
     __asm__ volatile("1: rep movsb\n"
 #endif
-#if CASE >= 4 && CASE <= 8
+#if (CASE >= 4 && CASE <= 8) || CASE >= 20
         "nop; nop; nop\n"
         ".pushsection .altinstr_replacement,\"ax\"\n"
         "3: "
-#if CASE == 6
-        "call rep_movs_alternative\n"
-#elif CASE == 7
+#if CASE == 6 || (CASE >= 20 && CASE != 21)
+        "call rep_movs_alternative"
+#if CASE == 23
+        "+1"
+#endif
+        "\n"
+#elif CASE == 7 || CASE == 21
         "call rep_stos_alternative\n"
 #else
         "ud2\n"
@@ -55,7 +67,7 @@ KOPS_ENTRY u64 kops_control(struct kops_words *input)
         ".long 65536+580\n"
 #elif CASE == 7
         ".long 65536+395\n"
-#elif CASE == 8
+#elif CASE == 8 || CASE >= 20
         ".long 117\n"
 #else
         ".long 65536+117\n"
@@ -63,7 +75,7 @@ KOPS_ENTRY u64 kops_control(struct kops_words *input)
         ".byte 5,4b-3b\n.popsection\n"
 #endif
         "2:\n"
-#if (CASE >= 2 && CASE <= 10) || CASE == 17
+#if (CASE >= 2 && CASE <= 10) || CASE == 17 || CASE >= 20
         ".pushsection __ex_table,\"a\"\n"
         ".balign 4\n.long 1b-.,"
 #if CASE == 10
@@ -78,10 +90,21 @@ KOPS_ENTRY u64 kops_control(struct kops_words *input)
 #endif
         ".popsection\n"
 #endif
-#if CASE == 1 || CASE == 3 || CASE == 5 || CASE == 7 || CASE == 17
+#if CASE == 24
+        : "=r"(value), "+r"(to), "+r"(from), "+r"(count) : : "memory");
+    bpf_rcu_read_unlock();
+    return value;
+#elif CASE == 1 || CASE == 3 || CASE == 5 || CASE == 7 || CASE == 17 || CASE == 21 || CASE == 25
         : "+r"(to), "+r"(count) : "r"((u64)0) : "memory");
 #else
-        : "+r"(to), "+r"(from), "+r"(count) : : "memory");
+        : "+r"(to), "+r"(from), "+r"(count) : : "memory"
+#if CASE >= 20
+        , "rax"
+#endif
+        );
+#endif
+#if CASE == 22
+    __asm__ volatile(".globl rep_movs_alternative\nrep_movs_alternative:\nnop" : : : "memory");
 #endif
 #if CASE == 16 || CASE == 17
     return *(volatile u64 *)to;
