@@ -3235,14 +3235,15 @@ paper can state the composition cost and the compilation cost separately.
 
 | clause | evidence | state |
 |---|---|---|
-| one running kernel, two unmodified applications, own cgroup | `agent-net6-20261113`: 18 phases, both applications continue (18 of 18 same processes, uptime 2.46 → 757.60 s; the application is `busybox` by `/proc/<pid>/comm`, pid 85 throughout, 151,944 progress rounds and 62,529 stream items) | done |
-| agent-written variants, file path, network path, scheduler | `agent-variants/{alloc_pid,filemap_get_entry,inet_hash_connect}` through `versions.py --agent-source` | done |
+| one running kernel, two unmodified applications, own cgroup | `agent-net7-20261113b` (the run every clause below is judged on): 18 phases, both applications exit 0, 18 of 18 same processes; the application is `busybox` by `/proc/<pid>/comm` with its pid and start time unchanged, 151,944 progress rounds and 62,529 stream items in the earlier equivalent boot | done |
+| agent-written variants, file path, network path, scheduler | `agent-variants/{alloc_pid,filemap_get_entry,inet_hash_connect}` through `versions.py --agent-source`; C1 also names a **driver** component, and `pair-four-20261113` adds `lo_ioctl` (release v6.12 body) for a four-family boot in flight | done for three families, four-family run submitted |
 | method bodies change | strict judge: 1 method body differs per variant, `only_tunables`/`removed_reachable_code`/`handwritten_wrappers`/`duplicated_objects` pass | done |
-| **each variant admitted by the verifier** | 6 of 18 phases verified (`inet_hash_connect`), 12 of 18 trusted (`alloc_pid` R6, `filemap_get_entry` bpf_unspec#0) | **one of three families** |
+| **each variant admitted by the verifier** | 6 of 18 phases verified (`inet_hash_connect`), 12 of 18 trusted (`alloc_pid` R6, `filemap_get_entry` bpf_unspec#0) | **one of three families**; both refusals traced to the one `__SCT__` lowering gap |
 | published for its own scope, rest of kernel shared | `global_change` 0 of 18 executed in the other cgroup | done |
 | publish and roll back repeatedly under load | 18 phases published + restored, workloads running throughout | done |
 | shared objects and descriptors pass between the applications | `shared_object_crosses` 18 of 18 (SCM_RIGHTS, reader joins the other cgroup) | done |
-| deferred work carried across switches | `deferred_inconsistency` 18 of 18 by the probe's own record (AIO result, timer fired) | done |
+| the network path runs in both scopes, witnessed | `agent-net7-20261113b`: the witness fired in **all 18 phases**, the 526-byte variant 3 of 3 on the left and the 522-byte image body 3 of 3 on the right | done |
+| deferred work carried across switches | `deferred_inconsistency` 18 of 18 by the probe's own record, **and** `deferred_crossed_switch` 18 of 18: queued before the switch, completed after, in the probe's clock | done |
 | each scope's correctness (LTP, syscalls) | flat: LTP 214 of 214 with 2,622 verdict lines compared (`ltp-20261113c`). In scope, three passes each (nothing published / published / rolled back) against the case's own baseline: LTP `scoped-cases-20261113b`, **1,284 rows, 0 outcome changes** (the only failing case, `fcntl18`, fails on Native too); selftests `scoped-kst-20261113`, 250 runs, 5 differing, **none caused by the publication** | done |
 | composed performance against Native, paired | composition cost: 8 of 9 workloads ratio 0.9965–1.0069 (job 682, quiet host); job 692 (8 ABBA pairs) confirms nothing exceeds its own noise floor, cv 0.03–0.74 under host load 9–12; compilation cost 1.02–1.19 per mode (`syscalls.py`) | done; a balanced run at the freeze is the number to quote |
 
