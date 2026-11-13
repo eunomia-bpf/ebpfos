@@ -63,6 +63,8 @@ def main():
     parser.add_argument('--run', required=True)
     parser.add_argument('--kernel-args', default='loglevel=8')
     parser.add_argument('--memory', type=int, default=8192)
+    parser.add_argument('--stops', type=int, default=1024,
+                        help='how many stops to read before giving up')
     parser.add_argument('--sites', default='all',
                         help="comma list of site names, or 'all'; a hardware "
                              "breakpoint on an address two bytes after another "
@@ -120,7 +122,7 @@ def main():
         observer.send('c')
         # The stub stops on every hit and waits for a reader; without this loop
         # the first breakpoint halts the boot and nothing resumes it.
-        for _ in range(64):
+        for _ in range(1024):
             try:
                 stop = observer.receive()
             except Exception as error:
