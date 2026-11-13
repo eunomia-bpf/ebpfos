@@ -4,7 +4,7 @@ ROOT := $(abspath $(dir $(realpath $(lastword $(MAKEFILE_LIST))))/../..)
 OUT := $(T)/inputs/workloads
 .PHONY: all
 all: $(OUT)/low-level $(OUT)/native-subsystems
-$(OUT)/low-level: $(ROOT)/runtime/measure/low_level_workload.c
+$(OUT)/low-level: $(ROOT)/runtime/measure/low_level_workload.c $(ROOT)/runtime/measure/read_bytes.h
 	mkdir -p $(OUT)
 	$(CC) -O2 -static $< -o $@
 

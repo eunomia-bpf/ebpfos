@@ -383,8 +383,13 @@ def adapter_admission(tree, work, raw, results):
         '-I'+str(ROOT/'kernel/include/uapi'), HERE/'adapter_control.c',
         *[ROOT/'runtime/link'/name for name in
           ('component_version.c', 'kernel_rule.c', 'cgroup_rule.c', 'entry_bpf.c')],
+        ROOT/'runtime/tests/component_trace.c',
         library, '-lelf', '-lz', '-lzstd',
         '-o', work/'controller'])
+    if spec.get('exercise'):
+        command(raw, 'observer-build', ['clang-18', '-target', 'bpf', '-O2', '-g',
+            '-I'+str(ROOT/'kernel/tools/lib'), '-I'+str(ROOT/'kernel/tools/include/uapi'),
+            ROOT/'runtime/tests/component_trace.bpf.c', '-o', work/'observer.o'])
 
     def attempt(result):
         arm = result['arm']
@@ -394,9 +399,14 @@ def adapter_admission(tree, work, raw, results):
              options=(['--source-invariants'] if arm == 'generic' else
                       ['--source-invariants-from='+str(permissions)]))
         files = {'controller':work/'controller', 'candidate.o':out/'table.o'}
+        launch = '/controller /candidate.o '+spec['root']+' '+spec['table']+' '+spec['slot']
+        if spec.get('exercise'):
+            files['observer.o'] = work/'observer.o'
+            launch += ' exercise'+(' measure' if spec.get('measure') else '')
+        script = 'set -e\n/bin/busybox mount -t tmpfs none /tmp\n'+launch+' > /output/load.csv 2> /output/load.stderr\n'
         with tempfile.TemporaryDirectory(prefix='uc1-adapter-', dir='/var/tmp') as scratch:
             guest(Path(scratch), logs/'admission', tree/'inputs/native.bzImage', files,
-                  '/controller /candidate.o '+spec['root']+' '+spec['table']+' '+spec['slot']+' > /output/load.csv 2> /output/load.stderr\n',
+                  script,
                   'run', memory_mib=spec.get('guest_memory_mib', 2048), cpus=4, timeout_seconds=180,
                   retire_staging=True)
         run = logs/'admission/run'
