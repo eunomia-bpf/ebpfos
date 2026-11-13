@@ -1592,3 +1592,44 @@ and invoke edges. KOperation proofs remain pending. The next precision change
 returns to the largest field-load group and uses its subset before another
 complete confirmation; the remaining losses and 625 unknown outcomes limit the
 claim to the accepted count above.
+
+### Repeated reads after source trust inference, 2026-11-13
+
+Question: can the largest field-load group retain scalar reads through a larger
+source record after option B has already promoted the enclosing pointer's trust?
+
+Setup: kernel `c7ed17bc56`, one persistent isolation tree and Native base, the
+same automatically derived 394-entry group, and job 609's complete normal-load
+census as the comparison. The new fallback returns only scalar bits and marks
+that instruction with the existing untrusted-pointer load mode, so the JIT uses
+its existing fault-handled read. It changes neither the register's pointer facts
+nor helpers, stores, atomic operations, managed allocations, NULL or variable
+offsets. No pointer capability or runtime branch is added.
+
+| Largest field-load group | Before | After |
+|---|---:|---:|
+| Verified | 33 | 377 |
+| Other outcomes | 361 | 17 |
+| Total | 394 | 394 |
+
+Job 619 passed all 26 existing KVM controls in 31 s and verified the subset in
+20 s. The subset gains 344 accepted definitions and loses none. Its canonical
+unit products were reused; no full Source compilation was run. Raw evidence:
+`raw/verified-field-subset-20261113T015247Z` and
+`raw/steps-verified-repeated-probe-controls-20261113`. `field-subset.csv` carries
+this comparison rather than combining selected gains with an older full count.
+
+Job 611 established the original defect: the first oversized read passed, then
+the second read of the same pointer rejected after trust promotion. Job 614
+confirmed the second read now passes, and also exposed an obsolete negative
+expectation: reading scalar bits across a nominal field boundary is deliberately
+covered by this relaxation. Case 13 now follows that scalar read with an address
+use and must reject the scalar; it was not relabeled as a successful negative
+control. Nullable-pointer, scalar-address, variable-offset and stack controls
+retain their expected outcomes. The final 26-case suite passes.
+
+Conclusion: preserving the existing probe mode across source trust inference
+recovers most of this group while keeping scalar values separate from pointer
+capabilities. This is a subset result, not a new whole-image count. The complete
+published result remains 10,308 of 29,422 until one full confirmation and the
+shared measurement command finish. KOperation proofs remain pending.

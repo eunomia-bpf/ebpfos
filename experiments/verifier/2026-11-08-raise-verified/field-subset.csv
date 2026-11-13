@@ -1,395 +1,395 @@
 function,before,after,first_diagnostic
-trace_raw_output_initcall_start,rejected,verified,no terminating verifier diagnostic
-trace_raw_output_task_rename,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_cpuhp_multi_enter,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_ipi_send_cpu,rejected,rejected,access beyond struct trace_entry at off 16 size 8
-trace_raw_output_irq_matrix_global,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_dma_map_sg_err,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_cgroup_rstat,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_wakeup_source,rejected,rejected,access beyond struct trace_entry at off 16 size 8
-trace_raw_output_mm_page,rejected,rejected,access beyond struct trace_entry at off 8 size 8
-trace_raw_output_sched_wakeup_template,rejected,rejected,access beyond struct trace_entry at off 28 size 4
-trace_raw_output_initcall_finish,rejected,rejected,access beyond struct trace_entry at off 16 size 4
-trace_raw_output_sched_wake_idle_without_ipi,rejected,verified,no terminating verifier diagnostic
-trace_raw_output_csd_function,rejected,rejected,access beyond struct trace_entry at off 16 size 8
-trace_raw_output_dev_pm_qos_request,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_xdp_cpumap_kthread,rejected,rejected,access beyond struct trace_entry at off 16 size 4
-trace_raw_output_mm_vmscan_write_folio,rejected,rejected,access beyond struct trace_entry at off 16 size 4
-trace_raw_output_kfree,rejected,rejected,access beyond struct trace_entry at off 16 size 8
-trace_raw_output_dma_alloc_sgt,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_swiotlb_bounced,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_pci_hp_event,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_task_prctl_unknown,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_cpuhp_exit,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_csd_queue_cpu,rejected,rejected,access beyond struct trace_entry at off 16 size 8
-trace_raw_output_irq_matrix_global_update,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_dma_map_sg,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.33044'.
-trace_raw_output_cgroup_event,rejected,rejected,access beyond struct trace_entry at off 28 size 4
-trace_raw_output_suspend_resume,rejected,rejected,access beyond struct trace_entry at off 8 size 8
-trace_raw_output_mm_page_alloc_extfrag,rejected,rejected,access beyond struct trace_entry at off 8 size 8
-trace_raw_output_migration_pte,rejected,rejected,access beyond struct trace_entry at off 16 size 8
-trace_raw_output_bpf_trace_printk,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.36.29327'.
-trace_raw_output_guest_halt_poll_ns,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_xdp_devmap_xmit,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_bpf_xdp_link_attach_failed,rejected,verified,no terminating verifier diagnostic
-trace_raw_output_task_newtask,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_cpuhp_enter,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_dma_map,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_pstate_sample,rejected,rejected,access beyond struct trace_entry at off 52 size 4
-trace_raw_output_mm_filemap_op_page_cache_range,rejected,rejected,access beyond struct trace_entry at off 16 size 4
-trace_raw_output_page_cache_ra_op,rejected,rejected,access beyond struct trace_entry at off 44 size 4
-trace_raw_output_signal_deliver,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_mm_page_alloc,rejected,rejected,access beyond struct trace_entry at off 32 size 4
-trace_raw_output_mm_migrate_pages_start,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_dma_free_sgt,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_file_check_and_advance_wb_err,rejected,rejected,access beyond struct trace_entry at off 32 size 4
-trace_raw_output_pm_qos_update,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_mm_filemap_fault,rejected,rejected,access beyond struct trace_entry at off 8 size 8
-trace_raw_output_page_cache_ra_unbounded,rejected,rejected,access beyond struct trace_entry at off 40 size 8
-trace_raw_output_mm_calculate_totalreserve_pages,rejected,verified,no terminating verifier diagnostic
-trace_raw_output_mm_migrate_pages,rejected,rejected,access beyond struct trace_entry at off 40 size 8
-trace_raw_output_kmalloc,rejected,rejected,access beyond struct trace_entry at off 24 size 8
-trace_raw_output_signal_generate,rejected,rejected,access beyond struct trace_entry at off 40 size 4
-trace_raw_output_dma_free_class,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_sys_exit,rejected,rejected,access beyond struct trace_entry at off 16 size 8
-trace_ctxwake_hex,rejected,rejected,access beyond struct trace_entry at off 23 size 1
-trace_raw_output_cpu_latency_qos_request,rejected,verified,no terminating verifier diagnostic
-trace_raw_output_xdp_redirect_template,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_mm_filemap_op_page_cache,rejected,rejected,access beyond struct trace_entry at off 36 size 1
-trace_raw_output_page_cache_ra_order,rejected,rejected,access beyond struct trace_entry at off 36 size 4
-trace_raw_output_kmem_cache_free,rejected,rejected,access beyond struct trace_entry at off 8 size 8
-trace_raw_output_balance_dirty_pages,rejected,rejected,access beyond struct trace_entry at off 80 size 8
-trace_raw_output_sched_process_template,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_cpu_idle_miss,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_xdp_cpumap_enqueue,rejected,rejected,access beyond struct trace_entry at off 16 size 4
-trace_raw_output_wake_reaper,rejected,verified,no terminating verifier diagnostic
-trace_raw_output_mm_vmscan_wakeup_kswapd,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_iomap_range_class,rejected,rejected,access beyond struct trace_entry at off 40 size 8
-trace_raw_output_sched_switch,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.310.19324'.
-trace_raw_output_pcie_link_event,rejected,rejected,access beyond struct trace_entry at off 24 size 4
+trace_raw_output_initcall_start,verified,verified,no terminating verifier diagnostic
+trace_raw_output_task_rename,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_cpuhp_multi_enter,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ipi_send_cpu,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_irq_matrix_global,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_dma_map_sg_err,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_cgroup_rstat,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_wakeup_source,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_mm_page,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_sched_wakeup_template,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_initcall_finish,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_sched_wake_idle_without_ipi,verified,verified,no terminating verifier diagnostic
+trace_raw_output_csd_function,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_dev_pm_qos_request,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_xdp_cpumap_kthread,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_mm_vmscan_write_folio,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_kfree,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_dma_alloc_sgt,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_swiotlb_bounced,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_pci_hp_event,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_task_prctl_unknown,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_cpuhp_exit,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_csd_queue_cpu,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_irq_matrix_global_update,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_dma_map_sg,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_cgroup_event,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_suspend_resume,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_mm_page_alloc_extfrag,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_migration_pte,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_bpf_trace_printk,verified,verified,no terminating verifier diagnostic
+trace_raw_output_guest_halt_poll_ns,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_xdp_devmap_xmit,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_bpf_xdp_link_attach_failed,verified,verified,no terminating verifier diagnostic
+trace_raw_output_task_newtask,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_cpuhp_enter,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_dma_map,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_pstate_sample,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_mm_filemap_op_page_cache_range,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_page_cache_ra_op,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_signal_deliver,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_mm_page_alloc,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_mm_migrate_pages_start,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_dma_free_sgt,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_file_check_and_advance_wb_err,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_pm_qos_update,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_mm_filemap_fault,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_page_cache_ra_unbounded,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_mm_calculate_totalreserve_pages,verified,verified,no terminating verifier diagnostic
+trace_raw_output_mm_migrate_pages,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_kmalloc,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_signal_generate,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_dma_free_class,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_sys_exit,rejected,verified,no terminating verifier diagnostic
+trace_ctxwake_hex,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_cpu_latency_qos_request,verified,verified,no terminating verifier diagnostic
+trace_raw_output_xdp_redirect_template,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_mm_filemap_op_page_cache,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_page_cache_ra_order,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_kmem_cache_free,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_balance_dirty_pages,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_sched_process_template,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_cpu_idle_miss,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_xdp_cpumap_enqueue,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_wake_reaper,verified,verified,no terminating verifier diagnostic
+trace_raw_output_mm_vmscan_wakeup_kswapd,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_iomap_range_class,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_sched_switch,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_pcie_link_event,rejected,verified,no terminating verifier diagnostic
 trace_raw_data,rejected,rejected,R8 invalid mem access 'untrusted_ptr_or_null_'
-trace_raw_output_cpu,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_xdp_bulk_tx,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_start_task_reaping,rejected,verified,no terminating verifier diagnostic
-trace_raw_output_mm_vmscan_throttled,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_iomap_readpage_class,rejected,rejected,access beyond struct trace_entry at off 16 size 8
-trace_raw_output_cap_capable,rejected,rejected,access beyond struct trace_entry at off 8 size 8
-trace_raw_output_sched_stat_runtime,rejected,rejected,access beyond struct trace_entry at off 12 size 4
+trace_raw_output_cpu,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_xdp_bulk_tx,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_start_task_reaping,verified,verified,no terminating verifier diagnostic
+trace_raw_output_mm_vmscan_throttled,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_iomap_readpage_class,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_cap_capable,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_sched_stat_runtime,rejected,verified,no terminating verifier diagnostic
 trace_fn_trace,rejected,rejected,program of this type cannot use helper bpf_unspec#0
-trace_raw_output_cpu_frequency_limits,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_mem_disconnect,rejected,rejected,access beyond struct trace_entry at off 16 size 4
-trace_raw_output_skip_task_reaping,rejected,verified,no terminating verifier diagnostic
-trace_raw_output_mm_vmscan_reclaim_pages,rejected,rejected,access beyond struct trace_entry at off 48 size 8
-trace_raw_output_ctime,rejected,rejected,access beyond struct trace_entry at off 28 size 4
-trace_raw_output_writeback_work_class,rejected,rejected,access beyond struct trace_entry at off 64 size 4
-trace_raw_output_iomap_class,rejected,rejected,access beyond struct trace_entry at off 24 size 8
-trace_raw_output_block_zwplug,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_sched_process_wait,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_timer_start,rejected,rejected,access beyond struct trace_entry at off 8 size 8
-trace_raw_output_vector_mod,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_mem_connect,rejected,rejected,access beyond struct trace_entry at off 16 size 4
-trace_raw_output_reclaim_retry_zone,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_mm_vmscan_direct_reclaim_end_template,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.33044'.
-trace_raw_output_fill_mg_cmtime,rejected,rejected,access beyond struct trace_entry at off 36 size 4
-trace_raw_output_writeback_write_inode_template,rejected,rejected,access beyond struct trace_entry at off 56 size 4
+trace_raw_output_cpu_frequency_limits,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_mem_disconnect,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_skip_task_reaping,verified,verified,no terminating verifier diagnostic
+trace_raw_output_mm_vmscan_reclaim_pages,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ctime,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_writeback_work_class,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_iomap_class,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_block_zwplug,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_sched_process_wait,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_timer_start,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_vector_mod,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_mem_connect,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_reclaim_retry_zone,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_mm_vmscan_direct_reclaim_end_template,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_fill_mg_cmtime,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_writeback_write_inode_template,rejected,verified,no terminating verifier diagnostic
 trace_raw_output_iomap_iter,rejected,rejected,R7 invalid mem access 'untrusted_ptr_or_null_'
-trace_raw_output_block_unplug,rejected,verified,no terminating verifier diagnostic
-trace_raw_output_msr_trace_class,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.33044'.
-trace_raw_output_sched_process_fork,rejected,rejected,access beyond struct trace_entry at off 16 size 4
-trace_raw_output_rcu_utilization,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.36.29327'.
-trace_raw_output_timer_class,rejected,verified,no terminating verifier diagnostic
-trace_raw_output_tasklet,rejected,rejected,access beyond struct trace_entry at off 16 size 8
-trace_raw_output_oom_score_adj_update,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_mm_vmscan_node_reclaim_begin,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_ctime_ns_xchg,rejected,rejected,access beyond struct trace_entry at off 8 size 8
-trace_raw_output_writeback_class,rejected,verified,no terminating verifier diagnostic
-trace_raw_output_iomap_dio_rw_begin,rejected,rejected,access beyond struct trace_entry at off 40 size 8
-trace_raw_output_block_split,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_sched_prepare_exec,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_nmi_handler,rejected,rejected,access beyond struct trace_entry at off 16 size 8
-trace_raw_output_sched_process_exit,rejected,rejected,access beyond struct trace_entry at off 24 size 4
-trace_raw_output_rcu_stall_warning,rejected,rejected,access beyond struct trace_entry at off 16 size 8
-trace_raw_output_timer_expire_entry,rejected,rejected,access beyond struct trace_entry at off 24 size 8
-trace_raw_output_mark_victim,rejected,rejected,access beyond struct trace_entry at off 64 size 2
-trace_raw_output_mm_lru_insertion,rejected,rejected,access beyond struct trace_entry at off 8 size 8
-trace_raw_output_mm_vmscan_lru_shrink_inactive,rejected,rejected,access beyond struct trace_entry at off 80 size 8
-trace_raw_output_writeback_single_inode_template,rejected,rejected,access beyond struct trace_entry at off 56 size 8
-trace_raw_output_iomap_dio_complete,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_block_rq_requeue,rejected,rejected,access beyond struct trace_entry at off 24 size 4
-trace_raw_output_itimer_state,rejected,rejected,access beyond struct trace_entry at off 48 size 8
-trace_raw_output_x86_irq_vector,rejected,verified,no terminating verifier diagnostic
-trace_raw_output_sched_process_exec,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_module_request,rejected,rejected,access beyond struct trace_entry at off 16 size 1
-trace_raw_output_timer_base_idle,rejected,rejected,access beyond struct trace_entry at off 12 size 4
+trace_raw_output_block_unplug,verified,verified,no terminating verifier diagnostic
+trace_raw_output_msr_trace_class,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_sched_process_fork,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_rcu_utilization,verified,verified,no terminating verifier diagnostic
+trace_raw_output_timer_class,verified,verified,no terminating verifier diagnostic
+trace_raw_output_tasklet,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_oom_score_adj_update,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_mm_vmscan_node_reclaim_begin,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ctime_ns_xchg,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_writeback_class,verified,verified,no terminating verifier diagnostic
+trace_raw_output_iomap_dio_rw_begin,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_block_split,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_sched_prepare_exec,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_nmi_handler,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_sched_process_exit,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_rcu_stall_warning,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_timer_expire_entry,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_mark_victim,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_mm_lru_insertion,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_mm_vmscan_lru_shrink_inactive,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_writeback_single_inode_template,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_iomap_dio_complete,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_block_rq_requeue,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_itimer_state,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_x86_irq_vector,verified,verified,no terminating verifier diagnostic
+trace_raw_output_sched_process_exec,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_module_request,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_timer_base_idle,rejected,verified,no terminating verifier diagnostic
 trace_print_bputs_msg_only,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
-trace_raw_output_finish_task_reaping,rejected,verified,no terminating verifier diagnostic
-trace_raw_output_mm_lru_activate,rejected,rejected,access beyond struct trace_entry at off 16 size 8
-trace_raw_output_mm_vmscan_lru_shrink_active,rejected,rejected,access beyond struct trace_entry at off 40 size 8
-trace_raw_output_mmap_lock,rejected,rejected,access beyond struct trace_entry at off 8 size 8
+trace_raw_output_finish_task_reaping,verified,verified,no terminating verifier diagnostic
+trace_raw_output_mm_lru_activate,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_mm_vmscan_lru_shrink_active,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_mmap_lock,rejected,verified,no terminating verifier diagnostic
 trace_print_bprintk_msg_only,rejected,rejected,R3 invalid mem access 'untrusted_ptr_or_null_'
-trace_raw_output_writeback_sb_inodes_requeue,rejected,rejected,access beyond struct trace_entry at off 56 size 8
+trace_raw_output_writeback_sb_inodes_requeue,rejected,verified,no terminating verifier diagnostic
 trace_raw_output_iomap_add_to_ioend,rejected,rejected,R7 invalid mem access 'untrusted_ptr_or_null_'
-trace_raw_output_block_rq_remap,rejected,rejected,access beyond struct trace_entry at off 28 size 4
-trace_raw_output_ext4_sync_file_exit,rejected,rejected,access beyond struct trace_entry at off 8 size 8
-trace_raw_output_ext4_invalidate_folio_op,rejected,rejected,access beyond struct trace_entry at off 32 size 8
-trace_raw_output_ext4_ext_rm_leaf,rejected,rejected,access beyond struct trace_entry at off 16 size 8
-trace_raw_output_ext4_da_write_folios_start,rejected,rejected,access beyond struct trace_entry at off 32 size 8
-trace_raw_output_tcp_retransmit_skb,rejected,rejected,access beyond struct trace_entry at off 8 size 8
-trace_raw_output_net_dev_rx_verbose_template,rejected,rejected,access beyond struct trace_entry at off 32 size 1
-trace_raw_output_ext4_sync_file_enter,rejected,rejected,access beyond struct trace_entry at off 24 size 4
-trace_raw_output_ext4_journal_start_sb,rejected,rejected,access beyond struct trace_entry at off 36 size 4
-trace_raw_output_ext4_ext_rm_idx,rejected,rejected,access beyond struct trace_entry at off 8 size 8
-trace_raw_output_ext4_da_write_folios_end,rejected,rejected,access beyond struct trace_entry at off 32 size 8
-trace_raw_output_tcp_event_sk,rejected,rejected,access beyond struct trace_entry at off 64 size 8
-trace_raw_output_net_dev_template,rejected,rejected,access beyond struct trace_entry at off 8 size 8
-trace_raw_output_ext4_nfs_commit_metadata,rejected,rejected,access beyond struct trace_entry at off 8 size 8
-trace_raw_output_ext4_free_inode,rejected,rejected,access beyond struct trace_entry at off 32 size 4
-trace_raw_output_ext4__es_shrink_enter,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_jbd2_shrink_scan_exit,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_sock_exceed_buf_limit,rejected,rejected,access beyond struct trace_entry at off 72 size 4
-trace_raw_output_inet_sock_set_state,rejected,rejected,access beyond struct trace_entry at off 30 size 2
-trace_raw_output_mm_vmscan_lru_isolate,rejected,rejected,access beyond struct trace_entry at off 40 size 8
-trace_raw_output_ext4_move_extent_exit,rejected,rejected,access beyond struct trace_entry at off 40 size 4
-trace_raw_output_ext4_free_blocks,rejected,rejected,access beyond struct trace_entry at off 24 size 8
-trace_raw_output_ext4_es_shrink,rejected,rejected,access beyond struct trace_entry at off 28 size 4
-trace_raw_output_jbd2_journal_shrink,rejected,rejected,access beyond struct trace_entry at off 16 size 8
-trace_raw_output_skb_copy_datagram_iovec,rejected,rejected,access beyond struct trace_entry at off 16 size 4
-trace_raw_output_inet_sk_error_report,rejected,rejected,access beyond struct trace_entry at off 18 size 2
-trace_raw_output_mmap_lock_acquire_returned,rejected,rejected,access beyond struct trace_entry at off 25 size 1
-trace_raw_output_ext4_move_extent_enter,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.33044'.
-trace_raw_output_ext4_forget,rejected,rejected,access beyond struct trace_entry at off 16 size 8
-trace_raw_output_ext4_es_remove_extent,rejected,rejected,access beyond struct trace_entry at off 32 size 8
-trace_raw_output_jbd2_shrink_checkpoint_list,rejected,rejected,access beyond struct trace_entry at off 24 size 8
-trace_raw_output_sk_data_ready,rejected,rejected,access beyond struct trace_entry at off 18 size 2
-trace_raw_output_fib_table_lookup,rejected,rejected,access beyond struct trace_entry at off 58 size 2
-trace_raw_output_ext4__fallocate_mode,rejected,rejected,access beyond struct trace_entry at off 32 size 4
-trace_raw_output_ext4_mballoc_prealloc,rejected,rejected,access beyond struct trace_entry at off 32 size 4
-trace_raw_output_ext4_fc_track_dentry,rejected,rejected,access beyond struct trace_entry at off 28 size 4
-trace_raw_output_ext4_es_lookup_extent_exit,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.33044'.
-trace_raw_output_jbd2_run_stats,rejected,rejected,access beyond struct trace_entry at off 32 size 8
-trace_raw_output_qdisc_reset,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_dql_stall_detected,rejected,rejected,access beyond struct trace_entry at off 40 size 8
-trace_raw_output_icmp_send,rejected,rejected,access beyond struct trace_entry at off 36 size 2
-trace_raw_output_ext4_writepages_result,rejected,rejected,access beyond struct trace_entry at off 16 size 8
-trace_raw_output_ext4__mballoc,rejected,rejected,access beyond struct trace_entry at off 28 size 4
-trace_raw_output_ext4_fc_track_range,rejected,rejected,access beyond struct trace_entry at off 44 size 4
-trace_raw_output_ext4_es_lookup_extent_enter,rejected,rejected,access beyond struct trace_entry at off 8 size 8
-trace_raw_output_jbd2_lock_buffer_stall,rejected,rejected,access beyond struct trace_entry at off 16 size 8
-trace_raw_output_qdisc_enqueue,rejected,rejected,access beyond struct trace_entry at off 36 size 4
-trace_raw_output_consume_skb,rejected,rejected,access beyond struct trace_entry at off 16 size 8
-trace_raw_output_writeback_queue_io,rejected,rejected,access beyond struct trace_entry at off 56 size 8
-trace_raw_output_ext4_writepages,rejected,rejected,access beyond struct trace_entry at off 16 size 8
-trace_raw_output_ext4_mballoc_alloc,rejected,rejected,access beyond struct trace_entry at off 24 size 4
-trace_raw_output_ext4_fc_track_inode,rejected,rejected,access beyond struct trace_entry at off 28 size 4
-trace_raw_output_ext4__es_extent,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.33044'.
-trace_raw_output_jbd2_handle_stats,rejected,rejected,access beyond struct trace_entry at off 24 size 4
+trace_raw_output_block_rq_remap,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_sync_file_exit,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_invalidate_folio_op,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_ext_rm_leaf,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_da_write_folios_start,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_tcp_retransmit_skb,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_net_dev_rx_verbose_template,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_sync_file_enter,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_journal_start_sb,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_ext_rm_idx,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_da_write_folios_end,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_tcp_event_sk,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_net_dev_template,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_nfs_commit_metadata,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_free_inode,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4__es_shrink_enter,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_jbd2_shrink_scan_exit,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_sock_exceed_buf_limit,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_inet_sock_set_state,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_mm_vmscan_lru_isolate,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_move_extent_exit,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_free_blocks,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_es_shrink,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_jbd2_journal_shrink,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_skb_copy_datagram_iovec,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_inet_sk_error_report,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_mmap_lock_acquire_returned,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_move_extent_enter,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_forget,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_es_remove_extent,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_jbd2_shrink_checkpoint_list,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_sk_data_ready,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_fib_table_lookup,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4__fallocate_mode,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_mballoc_prealloc,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_fc_track_dentry,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_es_lookup_extent_exit,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_jbd2_run_stats,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_qdisc_reset,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_dql_stall_detected,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_icmp_send,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_writepages_result,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4__mballoc,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_fc_track_range,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_es_lookup_extent_enter,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_jbd2_lock_buffer_stall,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_qdisc_enqueue,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_consume_skb,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_writeback_queue_io,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_writepages,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_mballoc_alloc,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_fc_track_inode,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4__es_extent,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_jbd2_handle_stats,rejected,verified,no terminating verifier diagnostic
 trace_raw_output_qdisc_drop,rejected,rejected,R7 invalid mem access 'untrusted_ptr_or_null_'
-trace_raw_output_ext4__write_end,rejected,rejected,access beyond struct trace_entry at off 32 size 4
-trace_raw_output_ext4_mb_release_inode_pa,rejected,rejected,access beyond struct trace_entry at off 24 size 4
-trace_raw_output_ext4_fc_stats,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_ext4_es_insert_delayed_extent,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.33044'.
-trace_raw_output_jbd2_handle_start_class,rejected,rejected,access beyond struct trace_entry at off 24 size 4
-trace_raw_output_qdisc_destroy,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_block_rq,rejected,rejected,access beyond struct trace_entry at off 16 size 8
-trace_raw_output_dma_alloc_class,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_ext4__write_begin,rejected,rejected,access beyond struct trace_entry at off 24 size 4
-trace_raw_output_ext4_mb_release_group_pa,rejected,rejected,access beyond struct trace_entry at off 16 size 8
-trace_raw_output_ext4_fc_replay_scan,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_ext4_es_find_extent_range_exit,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.33044'.
-trace_raw_output_jbd2_handle_extend,rejected,rejected,access beyond struct trace_entry at off 24 size 4
-trace_raw_output_qdisc_dequeue,rejected,rejected,access beyond struct trace_entry at off 32 size 8
-trace_raw_output_netlink_extack,rejected,verified,no terminating verifier diagnostic
-trace_raw_output_ext4_update_sb,rejected,rejected,access beyond struct trace_entry at off 16 size 8
-trace_raw_output_ext4__mb_new_pa,rejected,rejected,access beyond struct trace_entry at off 24 size 8
-trace_raw_output_ext4_fc_replay,rejected,rejected,access beyond struct trace_entry at off 24 size 4
-trace_raw_output_ext4_es_find_extent_range_enter,rejected,rejected,access beyond struct trace_entry at off 8 size 8
-trace_raw_output_jbd2_end_commit,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_block_buffer,rejected,rejected,access beyond struct trace_entry at off 16 size 8
-trace_raw_output_qdisc_create,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_ext4_unlink_exit,rejected,rejected,access beyond struct trace_entry at off 8 size 8
-trace_raw_output_ext4_mb_discard_preallocations,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_ext4_fc_commit_stop,rejected,rejected,access beyond struct trace_entry at off 24 size 4
-trace_raw_output_ext4_error,rejected,rejected,access beyond struct trace_entry at off 16 size 8
-trace_raw_output_jbd2_checkpoint_stats,rejected,rejected,access beyond struct trace_entry at off 28 size 4
-trace_raw_output_page_pool_update_nid,rejected,rejected,access beyond struct trace_entry at off 16 size 4
-trace_raw_output_sys_enter,rejected,rejected,access beyond struct trace_entry at off 48 size 8
-trace_raw_output_ext4_shutdown,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_ext4_journal_start_reserved,rejected,rejected,access beyond struct trace_entry at off 24 size 4
-trace_raw_output_ext4_ext_remove_space_done,rejected,rejected,access beyond struct trace_entry at off 36 size 4
-trace_raw_output_ext4_da_update_reserve_space,rejected,rejected,access beyond struct trace_entry at off 28 size 4
-trace_raw_output_tcp_rcvbuf_grow,rejected,rejected,access beyond struct trace_entry at off 24 size 4
-trace_raw_output_net_dev_xmit_timeout,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_bpf_trigger_tp,rejected,verified,no terminating verifier diagnostic
-trace_raw_output_ext4_unlink_enter,rejected,rejected,access beyond struct trace_entry at off 32 size 4
-trace_raw_output_ext4__bitmap_load,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_ext4_fc_commit_start,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_ext4_drop_inode,rejected,rejected,access beyond struct trace_entry at off 8 size 8
-trace_raw_output_jbd2_checkpoint,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_udp_fail_queue_rcv_skb,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_page_pool_state_release,rejected,rejected,access beyond struct trace_entry at off 8 size 8
-trace_raw_output_ext4__truncate,rejected,rejected,access beyond struct trace_entry at off 8 size 8
-trace_raw_output_ext4_mark_inode_dirty,rejected,rejected,access beyond struct trace_entry at off 8 size 8
-trace_raw_output_ext4_fc_cleanup,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_ext4_discard_preallocations,rejected,rejected,access beyond struct trace_entry at off 8 size 8
-trace_raw_output_tcp_sendmsg_locked,rejected,rejected,access beyond struct trace_entry at off 16 size 4
-trace_raw_output_page_pool_state_hold,rejected,rejected,access beyond struct trace_entry at off 8 size 8
-trace_raw_output_ext4__trim,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_ext4_load_inode,rejected,rejected,access beyond struct trace_entry at off 8 size 8
-trace_raw_output_ext4_fallocate_exit,rejected,rejected,access beyond struct trace_entry at off 32 size 4
-trace_raw_output_ext4_discard_blocks,rejected,rejected,access beyond struct trace_entry at off 16 size 8
+trace_raw_output_ext4__write_end,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_mb_release_inode_pa,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_fc_stats,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_es_insert_delayed_extent,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_jbd2_handle_start_class,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_qdisc_destroy,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_block_rq,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_dma_alloc_class,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4__write_begin,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_mb_release_group_pa,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_fc_replay_scan,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_es_find_extent_range_exit,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_jbd2_handle_extend,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_qdisc_dequeue,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_netlink_extack,verified,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_update_sb,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4__mb_new_pa,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_fc_replay,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_es_find_extent_range_enter,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_jbd2_end_commit,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_block_buffer,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_qdisc_create,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_unlink_exit,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_mb_discard_preallocations,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_fc_commit_stop,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_error,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_jbd2_checkpoint_stats,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_page_pool_update_nid,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_sys_enter,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_shutdown,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_journal_start_reserved,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_ext_remove_space_done,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_da_update_reserve_space,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_tcp_rcvbuf_grow,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_net_dev_xmit_timeout,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_bpf_trigger_tp,verified,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_unlink_enter,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4__bitmap_load,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_fc_commit_start,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_drop_inode,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_jbd2_checkpoint,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_udp_fail_queue_rcv_skb,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_page_pool_state_release,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4__truncate,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_mark_inode_dirty,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_fc_cleanup,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_discard_preallocations,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_tcp_sendmsg_locked,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_page_pool_state_hold,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4__trim,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_load_inode,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_fallocate_exit,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_discard_blocks,rejected,verified,no terminating verifier diagnostic
 trace_raw_output_tcp_send_reset,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
-trace_raw_output_page_pool_release,rejected,rejected,access beyond struct trace_entry at off 8 size 8
-trace_raw_output_ext4_sync_fs,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_ext4_lazy_itable_init,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_ext4_ext_show_extent,rejected,rejected,access beyond struct trace_entry at off 32 size 2
-trace_raw_output_ext4_da_write_pages_extent,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.33044'.
-trace_raw_output_tcp_retransmit_synack,rejected,rejected,access beyond struct trace_entry at off 24 size 2
-trace_raw_output_net_dev_rx_exit_template,rejected,verified,no terminating verifier diagnostic
-trace_raw_output_ext4_request_inode,rejected,rejected,access beyond struct trace_entry at off 8 size 8
-trace_raw_output_ext4_journal_start_inode,rejected,rejected,access beyond struct trace_entry at off 44 size 4
-trace_raw_output_ext4_ext_remove_space,rejected,rejected,access beyond struct trace_entry at off 28 size 4
-trace_raw_output_ext4_da_reserve_space,rejected,rejected,access beyond struct trace_entry at off 28 size 4
-trace_raw_output_tcp_probe,rejected,rejected,access beyond struct trace_entry at off 76 size 2
-trace_raw_output_net_dev_xmit,rejected,rejected,access beyond struct trace_entry at off 32 size 8
-trace_raw_output_bpf_test_finish,rejected,verified,no terminating verifier diagnostic
-trace_raw_output_vector_teardown,rejected,rejected,access beyond struct trace_entry at off 12 size 1
+trace_raw_output_page_pool_release,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_sync_fs,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_lazy_itable_init,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_ext_show_extent,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_da_write_pages_extent,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_tcp_retransmit_synack,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_net_dev_rx_exit_template,verified,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_request_inode,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_journal_start_inode,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_ext_remove_space,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_da_reserve_space,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_tcp_probe,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_net_dev_xmit,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_bpf_test_finish,verified,verified,no terminating verifier diagnostic
+trace_raw_output_vector_teardown,rejected,verified,no terminating verifier diagnostic
 trace_raw_output_ext4_request_blocks,rejected,rejected,R7 invalid mem access 'untrusted_ptr_or_null_'
-trace_raw_output_ext4_insert_range,rejected,rejected,access beyond struct trace_entry at off 32 size 4
-trace_raw_output_ext4_ext_load_extent,rejected,rejected,access beyond struct trace_entry at off 24 size 4
-trace_raw_output_ext4_da_release_space,rejected,rejected,access beyond struct trace_entry at off 28 size 4
-trace_raw_output_tcp_hash_event,rejected,rejected,access beyond struct trace_entry at off 32 size 4
-trace_raw_output_net_dev_start_xmit,rejected,rejected,access beyond struct trace_entry at off 26 size 2
-trace_raw_output_ext4_remove_blocks,rejected,rejected,access beyond struct trace_entry at off 48 size 2
-trace_raw_output_ext4__map_blocks_exit,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.33044'.
-trace_raw_output_ext4_ext_handle_unwritten_extents,rejected,rejected,access beyond struct trace_entry at off 44 size 4
-trace_raw_output_ext4_collapse_range,rejected,rejected,access beyond struct trace_entry at off 32 size 4
-trace_raw_output_tcp_cong_state_set,rejected,rejected,access beyond struct trace_entry at off 62 size 1
-trace_raw_output_neigh__update,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_ext4__folio_op,rejected,rejected,access beyond struct trace_entry at off 8 size 8
-trace_raw_output_ext4__map_blocks_enter,rejected,rejected,access beyond struct trace_entry at off 16 size 4
-trace_raw_output_ext4_ext_convert_to_initialized_fastpath,rejected,rejected,access beyond struct trace_entry at off 44 size 4
-trace_raw_output_ext4_begin_ordered_truncate,rejected,rejected,access beyond struct trace_entry at off 8 size 8
-trace_raw_output_jbd2_write_superblock,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_tcp_event_skb,rejected,verified,no terminating verifier diagnostic
-trace_raw_output_neigh_update,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_softirq,rejected,verified,no terminating verifier diagnostic
-trace_raw_output_ext4_read_block_bitmap_load,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_ext4_getfsmap_class,rejected,rejected,access beyond struct trace_entry at off 24 size 8
-trace_raw_output_ext4_ext_convert_to_initialized_enter,rejected,rejected,access beyond struct trace_entry at off 36 size 4
-trace_raw_output_ext4_allocate_inode,rejected,rejected,access beyond struct trace_entry at off 24 size 4
-trace_raw_output_jbd2_update_log_tail,rejected,rejected,access beyond struct trace_entry at off 32 size 8
-trace_raw_output_workqueue_queue_work,rejected,rejected,access beyond struct trace_entry at off 32 size 4
-trace_raw_output_tcp_ao_event,rejected,rejected,access beyond struct trace_entry at off 32 size 4
-trace_raw_output_neigh_create,rejected,rejected,access beyond struct trace_entry at off 20 size 1
-trace_raw_output_ext4_prefetch_bitmaps,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_ext4_get_implied_cluster_alloc_exit,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.33044'.
-trace_raw_output_ext4_evict_inode,rejected,rejected,access beyond struct trace_entry at off 8 size 8
+trace_raw_output_ext4_insert_range,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_ext_load_extent,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_da_release_space,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_tcp_hash_event,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_net_dev_start_xmit,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_remove_blocks,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4__map_blocks_exit,rejected,rejected,R9 invalid mem access 'untrusted_ptr_or_null_'
+trace_raw_output_ext4_ext_handle_unwritten_extents,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_collapse_range,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_tcp_cong_state_set,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_neigh__update,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4__folio_op,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4__map_blocks_enter,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_ext_convert_to_initialized_fastpath,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_begin_ordered_truncate,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_jbd2_write_superblock,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_tcp_event_skb,verified,verified,no terminating verifier diagnostic
+trace_raw_output_neigh_update,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_softirq,verified,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_read_block_bitmap_load,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_getfsmap_class,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_ext_convert_to_initialized_enter,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_allocate_inode,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_jbd2_update_log_tail,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_workqueue_queue_work,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_tcp_ao_event,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_neigh_create,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_prefetch_bitmaps,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_get_implied_cluster_alloc_exit,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_evict_inode,rejected,verified,no terminating verifier diagnostic
 trace_raw_output_ext4_allocate_blocks,rejected,rejected,R7 invalid mem access 'untrusted_ptr_or_null_'
-trace_raw_output_jbd2_submit_inode_data,rejected,rejected,access beyond struct trace_entry at off 16 size 8
-trace_raw_output_sched_pi_setprio,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_sock_msg_length,rejected,rejected,access beyond struct trace_entry at off 8 size 8
-trace_raw_output_napi_poll,rejected,rejected,access beyond struct trace_entry at off 8 size 8
-trace_raw_output_ext4_other_inode_update_time,rejected,rejected,access beyond struct trace_entry at off 28 size 4
-trace_raw_output_ext4_fsmap_class,rejected,rejected,access beyond struct trace_entry at off 24 size 8
-trace_raw_output_ext4_es_shrink_scan_exit,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_ext4_alloc_da_blocks,rejected,rejected,access beyond struct trace_entry at off 8 size 8
-trace_raw_output_jbd2_commit,rejected,rejected,access beyond struct trace_entry at off 16 size 4
-trace_raw_output_sock_rcvqueue_full,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_kfree_skb,rejected,rejected,access beyond struct trace_entry at off 24 size 8
+trace_raw_output_jbd2_submit_inode_data,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_sched_pi_setprio,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_sock_msg_length,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_napi_poll,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_other_inode_update_time,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_fsmap_class,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_es_shrink_scan_exit,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ext4_alloc_da_blocks,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_jbd2_commit,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_sock_rcvqueue_full,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_kfree_skb,rejected,verified,no terminating verifier diagnostic
 trace_raw_output_filelock_lease,rejected,rejected,R9 invalid mem access 'untrusted_ptr_or_null_'
-trace_raw_output_filelock_lock,rejected,rejected,access beyond struct trace_entry at off 40 size 8
-trace_raw_output_module_load,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.33044'.
-trace_raw_output_itimer_expire,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_locks_get_lock_context,rejected,rejected,access beyond struct trace_entry at off 24 size 4
-trace_raw_output_leases_conflict,rejected,rejected,access beyond struct trace_entry at off 34 size 1
+trace_raw_output_filelock_lock,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_module_load,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_itimer_expire,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_locks_get_lock_context,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_leases_conflict,rejected,verified,no terminating verifier diagnostic
 trace_raw_output_generic_add_lease,rejected,rejected,R7 invalid mem access 'untrusted_ptr_or_null_'
-trace_raw_output_mm_vmscan_kswapd_wake,rejected,rejected,access beyond struct trace_entry at off 16 size 4
-trace_raw_output_percpu_free_percpu,rejected,rejected,access beyond struct trace_entry at off 16 size 4
-trace_raw_output_writeback_pages_written,rejected,verified,no terminating verifier diagnostic
-trace_raw_output_block_rq_completion,rejected,rejected,access beyond struct trace_entry at off 24 size 4
-trace_raw_output_xdp_exception,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_vector_setup,rejected,rejected,access beyond struct trace_entry at off 12 size 1
-trace_raw_output_irq_handler_exit,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_workqueue_execute_start,rejected,rejected,access beyond struct trace_entry at off 16 size 8
-trace_raw_output_sched_migrate_task,rejected,rejected,access beyond struct trace_entry at off 24 size 4
-trace_raw_output_module_free,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.36.29327'.
-trace_raw_output_hrtimer_start,rejected,rejected,access beyond struct trace_entry at off 8 size 8
-trace_raw_output_mm_vmscan_kswapd_sleep,rejected,verified,no terminating verifier diagnostic
-trace_raw_output_percpu_destroy_chunk,rejected,verified,no terminating verifier diagnostic
-trace_raw_output_vm_unmapped_area,rejected,rejected,access beyond struct trace_entry at off 32 size 8
-trace_raw_output_writeback_dirty_inode_template,rejected,rejected,access beyond struct trace_entry at off 48 size 8
-trace_raw_output_devres,rejected,rejected,access beyond struct trace_entry at off 40 size 4
-trace_raw_output_vector_reserve,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_x86_fpu,rejected,rejected,access beyond struct trace_entry at off 16 size 1
-trace_raw_output_irq_handler_entry,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_workqueue_execute_end,rejected,rejected,access beyond struct trace_entry at off 16 size 8
-trace_raw_output_sched_kthread_work_queue_work,rejected,rejected,access beyond struct trace_entry at off 16 size 8
-trace_raw_output_contention_end,rejected,rejected,access beyond struct trace_entry at off 16 size 4
-trace_raw_output_filemap_set_wb_err,rejected,rejected,access beyond struct trace_entry at off 8 size 8
-trace_raw_output_hrtimer_setup,rejected,rejected,access beyond struct trace_entry at off 16 size 4
+trace_raw_output_mm_vmscan_kswapd_wake,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_percpu_free_percpu,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_writeback_pages_written,verified,verified,no terminating verifier diagnostic
+trace_raw_output_block_rq_completion,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_xdp_exception,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_vector_setup,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_irq_handler_exit,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_workqueue_execute_start,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_sched_migrate_task,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_module_free,verified,verified,no terminating verifier diagnostic
+trace_raw_output_hrtimer_start,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_mm_vmscan_kswapd_sleep,verified,verified,no terminating verifier diagnostic
+trace_raw_output_percpu_destroy_chunk,verified,verified,no terminating verifier diagnostic
+trace_raw_output_vm_unmapped_area,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_writeback_dirty_inode_template,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_devres,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_vector_reserve,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_x86_fpu,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_irq_handler_entry,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_workqueue_execute_end,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_sched_kthread_work_queue_work,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_contention_end,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_filemap_set_wb_err,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_hrtimer_setup,rejected,verified,no terminating verifier diagnostic
 trace_bprint_print,rejected,rejected,R7 invalid mem access 'untrusted_ptr_or_null_'
-trace_raw_output_error_report_template,rejected,rejected,access beyond struct trace_entry at off 16 size 8
-trace_raw_output_mm_vmscan_kswapd_reclaim_fail,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_percpu_create_chunk,rejected,verified,no terminating verifier diagnostic
-trace_raw_output_rss_stat,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_exit_mmap,rejected,verified,no terminating verifier diagnostic
-trace_raw_output_writeback_inode_template,rejected,rejected,access beyond struct trace_entry at off 8 size 8
-trace_raw_output_kmem_cache_alloc,rejected,rejected,access beyond struct trace_entry at off 32 size 8
-trace_raw_output_block_bio,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_alloc_vmap_area,rejected,rejected,access beyond struct trace_entry at off 48 size 4
-trace_raw_output_vector_free_moved,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_workqueue_activate_work,rejected,rejected,access beyond struct trace_entry at off 16 size 8
-trace_raw_output_sched_kthread_work_execute_start,rejected,rejected,access beyond struct trace_entry at off 16 size 8
-trace_raw_output_contention_begin,rejected,rejected,access beyond struct trace_entry at off 16 size 4
-trace_raw_output_hrtimer_rearm,rejected,rejected,access beyond struct trace_entry at off 16 size 1
-trace_raw_output_mm_vmscan_kswapd_clear_hopeless,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_percpu_alloc_percpu_fail,rejected,rejected,access beyond struct trace_entry at off 9 size 1
-trace_raw_output_mm_setup_per_zone_wmarks,rejected,rejected,access beyond struct trace_entry at off 32 size 8
-trace_raw_output_writeback_folio_template,rejected,rejected,access beyond struct trace_entry at off 48 size 8
-trace_raw_output_block_bio_remap,rejected,rejected,access beyond struct trace_entry at off 28 size 4
-trace_raw_output_bdi_dirty_ratelimit,rejected,rejected,access beyond struct trace_entry at off 80 size 8
-trace_raw_output_vector_activate,rejected,rejected,access beyond struct trace_entry at off 12 size 1
-trace_raw_output_tlb_flush,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_sched_kthread_work_execute_end,rejected,rejected,access beyond struct trace_entry at off 16 size 8
-trace_raw_output_dma_unmap_sg,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_hrtimer_class,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_error_report_template,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_mm_vmscan_kswapd_reclaim_fail,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_percpu_create_chunk,verified,verified,no terminating verifier diagnostic
+trace_raw_output_rss_stat,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_exit_mmap,verified,verified,no terminating verifier diagnostic
+trace_raw_output_writeback_inode_template,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_kmem_cache_alloc,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_block_bio,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_alloc_vmap_area,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_vector_free_moved,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_workqueue_activate_work,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_sched_kthread_work_execute_start,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_contention_begin,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_hrtimer_rearm,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_mm_vmscan_kswapd_clear_hopeless,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_percpu_alloc_percpu_fail,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_mm_setup_per_zone_wmarks,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_writeback_folio_template,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_block_bio_remap,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_bdi_dirty_ratelimit,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_vector_activate,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_tlb_flush,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_sched_kthread_work_execute_end,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_dma_unmap_sg,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_hrtimer_class,verified,verified,no terminating verifier diagnostic
 trace_bputs_print,rejected,rejected,program of this type cannot use helper bpf_unspec#0
-trace_raw_output_mm_vmscan_direct_reclaim_begin_template,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.33044'.
-trace_raw_output_percpu_alloc_percpu,rejected,rejected,access beyond struct trace_entry at off 56 size 8
-trace_raw_output_mm_setup_per_zone_lowmem_reserve,rejected,rejected,access beyond struct trace_entry at off 16 size 4
-trace_raw_output_block_bio_complete,rejected,rejected,access beyond struct trace_entry at off 28 size 4
-trace_raw_output_ma_write,rejected,rejected,access beyond struct trace_entry at off 40 size 8
-trace_raw_output_vector_config,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_notifier_info,rejected,verified,no terminating verifier diagnostic
-trace_raw_output_sched_kthread_stop_ret,rejected,verified,no terminating verifier diagnostic
-trace_raw_output_pcie_ltssm_state_transition,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_dma_unmap,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_hrtimer_expire_entry,rejected,rejected,access beyond struct trace_entry at off 24 size 8
-trace_raw_output_alarm_class,rejected,rejected,access beyond struct trace_entry at off 8 size 8
-trace_raw_output_cgroup,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_mm_shrink_slab_start,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.33044'.
-trace_raw_output_mm_page_pcpu_drain,rejected,rejected,access beyond struct trace_entry at off 16 size 4
-trace_raw_output_purge_vmap_area_lazy,rejected,rejected,access beyond struct trace_entry at off 16 size 8
-trace_raw_output_wbc_class,rejected,rejected,access beyond struct trace_entry at off 88 size 4
-trace_raw_output_blkdev_zone_mgmt,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_ma_read,rejected,rejected,access beyond struct trace_entry at off 40 size 8
-trace_raw_output_vector_alloc_managed,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_sched_kthread_stop,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_console,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.36.29327'.
-trace_raw_output_dma_sync_single,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_cgroup_migrate,rejected,rejected,access beyond struct trace_entry at off 28 size 4
+trace_raw_output_mm_vmscan_direct_reclaim_begin_template,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_percpu_alloc_percpu,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_mm_setup_per_zone_lowmem_reserve,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_block_bio_complete,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ma_write,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_vector_config,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_notifier_info,verified,verified,no terminating verifier diagnostic
+trace_raw_output_sched_kthread_stop_ret,verified,verified,no terminating verifier diagnostic
+trace_raw_output_pcie_ltssm_state_transition,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_dma_unmap,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_hrtimer_expire_entry,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_alarm_class,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_cgroup,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_mm_shrink_slab_start,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_mm_page_pcpu_drain,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_purge_vmap_area_lazy,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_wbc_class,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_blkdev_zone_mgmt,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ma_read,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_vector_alloc_managed,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_sched_kthread_stop,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_console,verified,verified,no terminating verifier diagnostic
+trace_raw_output_dma_sync_single,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_cgroup_migrate,rejected,verified,no terminating verifier diagnostic
 trace_user_stack_print,rejected,rejected,R2 invalid mem access 'untrusted_ptr_or_null_'
-trace_raw_output_mm_shrink_slab_end,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.33044'.
-trace_raw_output_mm_page_free_batched,rejected,verified,no terminating verifier diagnostic
-trace_raw_output_free_vmap_area_noflush,rejected,rejected,access beyond struct trace_entry at off 16 size 8
-trace_raw_output_global_dirty_state,rejected,rejected,access beyond struct trace_entry at off 48 size 8
-trace_raw_output_ma_op,rejected,rejected,access beyond struct trace_entry at off 40 size 8
-trace_raw_output_initcall_level,rejected,verified,no terminating verifier diagnostic
-trace_raw_output_vector_alloc,rejected,rejected,access beyond struct trace_entry at off 12 size 4
-trace_raw_output_exceptions,rejected,rejected,access beyond struct trace_entry at off 16 size 8
-trace_raw_output_ipi_send_cpumask,rejected,rejected,access beyond struct trace_entry at off 16 size 8
-trace_raw_output_irq_matrix_cpu,rejected,rejected,access beyond struct trace_entry at off 28 size 4
-trace_raw_output_dma_sync_sg,rejected,rejected,access beyond struct trace_entry at off 8 size 4
-trace_raw_output_cgroup_root,rejected,rejected,access beyond struct trace_entry at off 8 size 4
+trace_raw_output_mm_shrink_slab_end,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_mm_page_free_batched,verified,verified,no terminating verifier diagnostic
+trace_raw_output_free_vmap_area_noflush,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_global_dirty_state,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ma_op,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_initcall_level,verified,verified,no terminating verifier diagnostic
+trace_raw_output_vector_alloc,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_exceptions,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_ipi_send_cpumask,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_irq_matrix_cpu,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_dma_sync_sg,rejected,verified,no terminating verifier diagnostic
+trace_raw_output_cgroup_root,rejected,verified,no terminating verifier diagnostic
 trace_stack_print,rejected,rejected,R8 invalid mem access 'untrusted_ptr_or_null_'
-trace_raw_output_mm_page_free,rejected,rejected,access beyond struct trace_entry at off 16 size 4
+trace_raw_output_mm_page_free,rejected,verified,no terminating verifier diagnostic
