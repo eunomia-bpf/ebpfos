@@ -1122,7 +1122,7 @@ define i64 @literal_helper() {
     subprocess.run([compiler,'--imports',providers,boundary,folder/'candidate.bc','root',result],check=True)
     text=subprocess.check_output(['llvm-dis-18',result,'-o','-'],text=True)
     ignore=next(line for line in text.splitlines() if 'call void @ignore(' in line)
-    assert ignore.count('ptr null')==2 and 'nonnull' not in ignore
+    assert len(re.findall(r'\bptr\b[^,()]*\bnull\b', ignore))==2 and 'nonnull' not in ignore
     assert not any(line.startswith('@dead =') or line.startswith('@.str =') for line in text.splitlines())
     assert any(line.startswith('@live = external') for line in text.splitlines())
     for name in ['observe','unknown']:
