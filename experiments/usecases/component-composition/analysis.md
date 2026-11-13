@@ -4848,3 +4848,46 @@ Two independent boots, identical fault, identical address — so it is not host
 noise or a bad window, it is the image. Every guest booting
 `inputs/aot.bzImage` from 15:13 onward hits it, which means no measurement in
 this experiment can be taken again until it is fixed.
+
+### The trap is not one bad body: about half the compiled natives are `ud2` stubs
+
+Reading the exported symbols in `inputs/aot.vmlinux` (15:13) settles what the
+panic is:
+
+```
+ffffffff81b8039f <.__bpf_native_change_page_attr_set_clr__batch_000_entry_1005_3_1>:
+ffffffff81b8039f:  0f 0b          ud2
+ffffffff81b803a1:  31 c0          xor    %eax,%eax
+ffffffff81b803a3:  48 8b 9d 78 ff ff ff   mov  -0x88(%rbp),%rbx
+...
+ffffffff81b803bf:  c9             leave
+ffffffff81b803c0:  c3             ret
+```
+
+The `ud2` is the **first instruction** of the body, followed by a register
+restore and `ret`. So the specialization does not take an unreachable branch
+late — it traps immediately and returns. Of this function's five batch-000
+entry-1005 entries, **3 start with `ud2`** and 2 with real code
+(`clflush`/`clflushopt`).
+
+And it is not confined to this function: of **20 randomly sampled** compiled
+natives from the same image, **10 start with `ud2`** —
+`__bpf_native___mmdrop_0_1`, `try_to_wake_up_2_1`,
+`shmem_add_to_page_cache_0_1`, `exit_pi_state_list_1_1`,
+`acpi_fwnode_get_name_0_1`, `anon_inode_getfile__batch_0…` among them. Each
+has the same shape: `ud2`, register restores, `leave`, `ret`.
+
+So roughly half of the compiled natives in the 15:13 image are stubs that trap
+when entered, and the panic happened because `mark_rodata_ro` called one. That
+is a property of the image, and it means a guest booted on it survives only
+until something calls one of those bodies.
+
+**What this does not say.** It says nothing about the earlier image
+(`2026-11-12 09:02`), on which every composition measurement in this document
+ran and which was entered thousands of times without a trap — the four
+components' own published bodies, and `alloc_pid` on every `getpid` in the
+workload. Whether the 15:13 image's `ud2` population was *intended* as a
+placeholder for not-yet-compiled bodies, or is a packaging regression, is for
+the lane that built it; what is established here is the measurement: 10 of 20
+sampled bodies trap on entry, deterministically, and one of them panicked a
+boot.
