@@ -597,6 +597,7 @@ def native_record_report(census, prepared, output):
     files = json.loads((prepared/'files.json').read_text())
     unmatched = Counter()
     records = []
+    definitions = []
     newer_objects = 0
     census_time = (census/'entries.csv').stat().st_mtime
     for row in entries:
@@ -620,6 +621,15 @@ def native_record_report(census, prepared, output):
             metadata = tuple(section.name for section in native.sections
                              if section.header[2] & 2 and section.name != '.text')
             records.append((text, masks, metadata))
+            markers = sum(section.data[at] == 0x85 and section.data[at+1] >> 4 == 5 and
+                          struct.unpack_from('<i', section.data, at+4)[0] == offset
+                          for section in program.sections if section.header[2] & 4
+                          for at in range(0, len(section.data)-7, 8))
+            definitions.append(dict(function=row['function'], object=str(path), offset=offset,
+                                    current_native_markers=markers, text=text,
+                                    read_mask=masks[0], write_mask=masks[1],
+                                    clobber_mask=masks[2], scratch_mask=masks[3],
+                                    allocated_metadata='; '.join(metadata)))
         except (KeyError, StopIteration, ValueError, struct.error) as error:
             unmatched[type(error).__name__+': '+str(error)] += 1
 
@@ -627,18 +637,29 @@ def native_record_report(census, prepared, output):
         result = subprocess.run(['llvm-mc-18', '--triple=x86_64', '--disassemble', '--show-inst'],
             input=' '.join(hex(byte) for byte in text), text=True, capture_output=True)
         operations = re.findall(r'<MCInst #\d+ (\w+)', result.stdout)
-        return text, ('; '.join(operations) if result.returncode == 0 and operations
-                      else 'undecoded: '+result.stderr.strip())
+        assembly = '; '.join(line.split('# <MCInst', 1)[0].strip()
+                             for line in result.stdout.splitlines() if '# <MCInst' in line)
+        return text, (('; '.join(operations), assembly) if result.returncode == 0 and operations
+                      else ('undecoded: '+result.stderr.strip(), ''))
 
     with ThreadPoolExecutor(max_workers=os.cpu_count() or 1) as workers:
         decoded = dict(workers.map(decode, dict.fromkeys(text for text, _, _ in records)))
-    groups = Counter((decoded[text], masks, metadata) for text, masks, metadata in records)
+    groups = Counter((decoded[text][0], masks, metadata) for text, masks, metadata in records)
     with (output/'native-records.csv').open('w', newline='') as stream:
         writer = csv.writer(stream, lineterminator='\n')
         writer.writerow(['candidate_definitions', 'mc_opcodes', 'read_mask', 'write_mask',
                          'clobber_mask', 'scratch_mask', 'allocated_metadata'])
         for (operations, masks, metadata), count in groups.most_common():
             writer.writerow([count, operations, *masks, '; '.join(metadata)])
+    with (output/'native-record-definitions.csv').open('w', newline='') as stream:
+        fields = ['function', 'object', 'offset', 'current_native_markers', 'mc_opcodes',
+                  'assembly', 'read_mask', 'write_mask', 'clobber_mask', 'scratch_mask',
+                  'allocated_metadata']
+        writer = csv.DictWriter(stream, fields, lineterminator='\n')
+        writer.writeheader()
+        for row in definitions:
+            operations, assembly = decoded[row.pop('text')]
+            writer.writerow(dict(row, mc_opcodes=operations, assembly=assembly))
     receipt = dict(census=str(census), prepared=str(prepared), matching_record_candidates=len(records),
                    referenced_objects_newer_than_census=newer_objects,
                    unmatched_diagnostics=dict(unmatched), operation_classes=len(groups),
