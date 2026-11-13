@@ -5092,6 +5092,32 @@ header of the table below needs one qualification: the export-set boots of this
 image are unanimous (17,558 at `-m 4096`, 4 at `-m 8192`, every one a panic),
 and a `scoped.py` boot of the same file at `-m 8192` got through.
 
+### The 15:13 image boots and runs with `rodata=off`, so it is usable
+
+The trap lives in `mark_rodata_ro`, and `mark_readonly()` calls that only when
+`IS_ENABLED(CONFIG_STRICT_KERNEL_RWX) && rodata_enabled` (`init/main.c:1513`).
+`rodata=off` clears `rodata_enabled`, and it is an `early_param`
+(`init/main.c:1508`) parsed long before `mark_readonly`, so the **same 15:13
+artifact** boots past the trap:
+
+| boot | kernel args | panic | reached userspace |
+|---|---|---|---|
+| job 756 | `rodata=off` | **no** | yes — `RODATA_PROBE complete` and `RT_COMPONENT_COMPLETE`, 12,295-byte serial |
+| export-set census | default | 17,562 of 17,562 panic | — |
+
+The recorded result (`raw/rodata-probe-20261113b/result.json`) shows the
+parameter in the booted command line (`… rootfstype=ramfs rodata=off`), no
+`Kernel panic`, and the completion marker. So this image is usable for
+measurements that do not need `mark_rodata_ro`, without a rebuild.
+
+**What a number taken this way is worth, stated with it.** `rodata_enabled`
+gates only that one branch, so the kernel is otherwise the same build; what
+differs is that `.rodata` and `.data..ro_after_init` stay writable and
+`debug_checkwx()`/`rodata_test()` do not run. A cost measured under
+`rodata=off` is therefore the same kernel with kernel-data write protection
+skipped, and any number so obtained must say so — it is not the shipped
+configuration, even though it is the shipped artifact.
+
 ### The cost re-measurement, tried again on this image
 
 **The cost re-measurement was tried again and hit the same trap** (job 749,
