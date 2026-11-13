@@ -5223,3 +5223,36 @@ in the earlier runs' `staging/`, and the four components' packages under
 line produced its eleven criteria plus the one `unknown`. The two commands that
 need a boot were checked against their parsers' own signatures rather than
 launched, since a boot needs an idle host.
+
+### When the image broke, from the shared export results
+
+The panic is not confined to this experiment: the shared run directory
+`/workspaces/repository/results/kvm-fast-export-20261113` holds 67,072 boot
+directories with a `console.log.gz` each. Reading every one of them and
+classifying by whether the log contains `Kernel panic`:
+
+| hour (UTC) | ok | panic |
+|---|---|---|
+| 00:00 – 14:00 | **~49,300** | **0** |
+| 15:00 | 1,070 | **7,727** |
+| 16:00 | 91 | 6,910 |
+| 17:00 | 3 | 1,932 |
+
+Every boot up to 14:00 is clean — roughly fifty thousand of them — and from
+15:00 nearly all fail. Within the 15:00 hour the boundary is sharp:
+
+- last clean boot: `150845-561055` — **15:08:45**
+- first panicking boot: `155924-773589` — **15:59:24**
+- clean boots after that first panic, in that hour: **0**
+
+`inputs/aot.bzImage`'s mtime is **15:13:31**, between those two. So the image
+that broke the workspace is the 15:13 rebuild, and the failure is
+workspace-wide rather than a property of this experiment's harness — every lane
+booting `aot.bzImage` after 15:13 has been getting a 2,740-byte log ending
+`Kernel panic - not syncing: Attempted to kill init! exitcode=0x0000000b`.
+
+**What this means for the numbers here.** None of the composition measurements
+is after 15:13 except job 728's selftest corpus, which completed at 15:59 — the
+one boot that survived, which is why it produced a corpus while the boots
+around it died. Everything else (713/714 at 12:41–12:52, 716 at 12:54, 717 at
+13:03) predates the break by hours and is unaffected.
