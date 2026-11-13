@@ -152,13 +152,21 @@ def main():
     parser.add_argument('--rounds', type=int, default=1)
     parser.add_argument('--cases-subset', type=int, default=0,
                         help='run only the first N cases (0 = all), for a smoke boot')
+    parser.add_argument('--match', action='append', default=[],
+                        help='run only cases whose name contains this text (repeatable). '
+                             'KOPS: a small set touching the changed paths first, then the '
+                             'full corpus once')
     args = parser.parse_args()
     tree, pair = args.tree.resolve(), json.loads(args.pair.read_text())
     out = tree/'raw/components'/args.run
     out.mkdir(parents=True, exist_ok=True)
     names = sorted(path.name for path in (args.cases/args.corpus).iterdir() if path.is_file())
+    if args.match:
+        names = [name for name in names if any(part in name for part in args.match)]
     if args.cases_subset:
         names = names[:args.cases_subset]
+    if not names:
+        raise SystemExit('no case matched; check --corpus and --match')
     files = {'image-link': tree/'toolchain/llvm-bpf/bin/image-link',
              'disk.img': tree/'inputs/workloads/e7/lower.img'}
     for name in names:
