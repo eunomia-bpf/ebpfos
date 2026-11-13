@@ -5082,6 +5082,15 @@ header of the table below needs one qualification: the export-set boots of this
 image are unanimous (17,558 at `-m 4096`, 4 at `-m 8192`, every one a panic),
 and a `scoped.py` boot of the same file at `-m 8192` got through.
 
+**The cost re-measurement was tried again and hit the same trap** (job 749,
+`composed.py --pairs 12` on the four-component pair, 2026-11-13 18:38). Its
+serial is the familiar 2,738-byte panic: same `RIP: …_3_1+0x0`, same
+`note: swapper/0[1] exited with irqs disabled`, zero `COMPOSE` markers. So
+`-m 8192` — the memory `composed.py` uses, and the memory 728's surviving boot
+used — is not sufficient either: reaching the trap depends on which bodies the
+boot enters, and that is not controlled by the guest's RAM or by the harness.
+The cost number therefore remains 716's, taken on the pre-15:13 image.
+
 Note what is excluded as the explanation: **memory size is not it**. Splitting
 the export boots by `-m` gives `4096` → 33,755 ok before the rebuild and
 17,558 panics after, and `8192` → 30 ok before and 4 panics after, so the
