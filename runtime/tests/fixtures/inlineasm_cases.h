@@ -34,7 +34,7 @@ extern struct static_key_false inlineasm_codegen_key;
 	X(fault_write_checked) X(fault_write_error) \
 	X(string_copy) X(string_store) X(string_copy_fault) X(string_store_fault) X(string_zero) \
 	X(string_copy_count) X(string_store_count) X(string_copy_fault_count) X(string_store_fault_count) \
-	X(string_call_copy) X(string_call_fill)
+	X(string_call_copy) X(string_call_fill) X(string_call_partial_fault)
 #define INLINEASM_DECLARE(name) unsigned long inlineasm_case_##name(struct inlineasm_input *context);
 INLINEASM_CASE_LIST(INLINEASM_DECLARE)
 #undef INLINEASM_DECLARE
@@ -112,6 +112,15 @@ INLINEASM_FN inlineasm_case_##name(struct inlineasm_input *input) \
 }
 INLINEASM_STRING_CALL(string_call_copy, 0)
 INLINEASM_STRING_CALL(string_call_fill, 1)
+INLINEASM_FN inlineasm_case_string_call_partial_fault(struct inlineasm_input *input)
+{
+	void *to = input->copy_target;
+	const void *from = (const void *)(input->words[0] - 8);
+	unsigned long count = input->value % 129;
+	asm volatile(INLINEASM_STRING_ACTIVE("rep movsb", "rep_movs_alternative")
+		: "+D"(to), "+S"(from), "+c"(count) : : "rax", "memory", "cc");
+	return count;
+}
 #undef INLINEASM_STRING_CALL
 #undef INLINEASM_STRING_ACTIVE
 

@@ -71,6 +71,10 @@ static long check(struct file *file, unsigned int command, unsigned long argumen
 	native = (struct inlineasm_input){request.input,
 		{(unsigned long)fault_area + PAGE_SIZE, request.input ^ 0x55}, 7,
 		inlineasm_native_operation};
+	/* A shared, initialized eight-byte prefix ends at vmalloc's guard page.
+	 * The transfer fixture can finish that prefix and then recover a fault.
+	 */
+	*(u64 *)((char *)fault_area + PAGE_SIZE - 8) = request.input ^ 0x55;
 	compiled = native;
 	migrate_disable();
 	/* Test context for the original source's vector operations, shared by
