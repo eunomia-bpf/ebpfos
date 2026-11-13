@@ -1632,4 +1632,55 @@ Conclusion: preserving the existing probe mode across source trust inference
 recovers most of this group while keeping scalar values separate from pointer
 capabilities. This is a subset result, not a new whole-image count. The complete
 published result remains 10,308 of 29,422 until one full confirmation and the
-shared measurement command finish. KOperation proofs remain pending.
+shared measurement command finish. KOperation families are now being proved
+separately by KOPS; their subset results are outside this comparison.
+
+Job 621's attempted full confirmation stopped after six guest transports failed
+to return their output archives. The retained rows include 6,892 accepted,
+10,428 rejected, 12,101 incomplete and one infrastructure failure. These partial
+outcomes are not a replacement count. The census step ran for 5,870 s and the
+measurement step did not run. Following the operator's batching instruction,
+the next full confirmation waits for the remaining family fixes.
+
+### AOT request ownership on allocation failure, 2026-11-13
+
+Question: can a failed AOT readback release resources belonging to its still-live
+source program?
+
+The JIT clones the source's auxiliary structure before allocating its address
+table. Previously the cloned native-image pointer was cleared only after all
+three initial allocations succeeded. Failure of the program or address-table
+allocation could therefore send the borrowed source image to request cleanup.
+Kernel `16ad7509b3` moves the existing resource resets immediately after the
+auxiliary clone, before the next allocation. It adds no check or call-path work.
+
+Setup: the shared isolation tree and its sole Native image, four parallel guest
+load workers and eight independently named PAUSE native-record programs. Each
+normal load performs the existing size/data AOT readback and then closes its
+source object. The existing host export test also compiles the production
+allocation and cleanup statements from stdin, injecting each allocation failure
+with and without a poke table. No second kernel source or build is created.
+
+| Control | Outcome | Wall time |
+|---|---|---:|
+| Host allocation failures before the fix, job 643 | borrowed source image released; assertion failed | 1.64 s |
+| Host allocation failures after the fix, job 644 | pass | 11.24 s including existing transport controls |
+| Fixed 26-case KVM sample, job 646 | all expected verdicts | 252 s including the sole Native update |
+| Native-record AOT readback and close, job 651 | 8 verified loads, 8 complete ELF exports, zero errors | 29 s |
+
+Raw evidence is retained in the queue's job 643/644 logs,
+`raw/verified-source-controls-20261113T042129Z` and
+`raw/verified-aot-lifetime-20261113T042339Z`; `aot-lifetime.csv` records each owner.
+Job 646's first lifetime fixture used duplicate target identities and stopped
+before loading. Job 651 uses independently compiled identities and exercises
+the intended kernel path. The host fault injection demonstrates the erroneous
+ownership path; actual kernel allocation failure was not injected. These results
+do not establish that every previously reported module teardown crash has the
+same cause. The published whole-image count remains 10,308 of 29,422.
+
+Conclusion: failed request setup now leaves the source image owned by its source,
+and normal native-record readback/close succeeds on the tested kernel. The
+remaining field grouping was also corrected to retain const, typedef and union
+record views. Job 649 reclassified the complete prior census in 23.6 s, exposing
+428 read-only untrusted-memory field loads as its largest remaining group;
+this diagnostic regrouping changes no admission verdict.
