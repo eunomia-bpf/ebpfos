@@ -4166,8 +4166,22 @@ the phase's own early exit:
 | `deferred_crossed_switch` | pass 16 of 16 |
 
 The witness detail for the driver is the strict one: `stop T05` (the hardware
-breakpoint) with `rip 0xffffffffa0000000` **inside** the published program's
-range, in both scopes and both rounds.
+breakpoint) with `rip` **inside** the published program's range, in both scopes
+and both rounds.
+
+The address alone does not name the function — every component's JIT base is
+the same `0xffffffffa0400000` in this boot, because each publication replaces
+the previous one at the same slot. What names it is the loader log's own `jit`
+row, which the witness consumed:
+
+```
+left-c3-0  jit  loop_add     50  ffffffffa0400000  4096  btf_function  0
+left-c0-0  jit  alloc_pid     6  ffffffffa0400000  4096  btf_function  0
+```
+
+So c3 armed for program 50 (`loop_add`) and c0 for program 6 (`alloc_pid`), at
+the same base. The function identity is the log entry, and the breakpoint
+firing at that address is what shows that program executed.
 
 **What this establishes, stated exactly** (KOPS, 2026-11-13): *body selection
 and scope* — each cgroup executed its own variant of `loop_add`, entered at the
