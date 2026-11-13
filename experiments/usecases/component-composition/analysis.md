@@ -5350,6 +5350,8 @@ changed/3/image.tsv   loop_add
 
 so the cost numbers are taken with all four variants published into the target
 cgroup, which is what the claim's performance clause asserts — not with a subset.
+Job 758's staging holds the same four directories with the same four names, so
+the cross-check compares like with like.
 
 **The two runs agree mode by mode, which is the cross-check neither could give
 alone.** 716 (pre-15:13 artifact, unparameterised boot, 8 pairs) against 758
