@@ -352,10 +352,11 @@ def adapter_admission(tree, work, raw, results):
         emit(logs/'table-codegen', out/'table.bc', out/'table.o',
              codegen=tree/'compiler/bpf-codegen', strip_debug=True)
         files = {'controller':work/'controller', 'candidate.o':out/'table.o'}
-        with tempfile.TemporaryDirectory(prefix='uc1-adapter-') as scratch:
+        with tempfile.TemporaryDirectory(prefix='uc1-adapter-', dir='/var/tmp') as scratch:
             guest(Path(scratch), logs/'admission', tree/'inputs/native.bzImage', files,
                   '/controller /candidate.o '+spec['root']+' '+spec['table']+' '+spec['slot']+' > /output/load.csv 2> /output/load.stderr\n',
-                  memory_mib=2048, cpus=4, timeout=180)
+                  'run', memory_mib=2048, cpus=4, timeout_seconds=180,
+                  retire_staging=True)
         run = logs/'admission/run'
         code = int(gzip.decompress((run/'launch.rc.gz').read_bytes()))
         output = gzip.decompress((run/'load.csv.gz').read_bytes()).decode()
