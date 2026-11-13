@@ -3429,3 +3429,41 @@ rollback.**
 The run also wrote its three CSVs before its summary line, which is why this
 result survives a `ValueError` in the summary's own writer (the differences
 CSV had a fixed field list and the rows carry three more fields). Fixed.
+
+### The composition-cost measurement, two runs: the second sets the noise floor
+
+| | job 682 | job 692 |
+|---|---|---|
+| pairs | 6 | 8, **ABBA-balanced** |
+| arm order | control first in every pair | alternates |
+| host load average | quiet | 9–12 from two other lanes |
+| getpid | 1.0011 (0.868–1.003) | 1.116 (0.625–1.607), cv 0.28 |
+| read | 0.9965 (0.992–1.003) | 1.0002 (0.835–1.082), cv 0.08 |
+| write | 0.9995 (0.735–1.152) | 1.0035 (0.775–1.273), cv 0.17 |
+| pipe | 0.9993 (0.602–1.422) | 1.0606 (0.749–1.333), cv 0.24 |
+| socket | 1.0040 (0.821–1.010) | 0.9528 (0.756–1.080), cv 0.11 |
+| mmap | 0.9980 (0.923–1.020) | 1.0085 (0.867–1.135), cv 0.08 |
+| file-write | 0.9998 (0.981–1.063) | 1.0291 (0.965–1.040), cv 0.03 |
+| file-stat | 1.0069 (0.977–1.037) | 0.9953 (0.929–1.014), cv 0.03 |
+| kv | 1.0502 (0.964–1.794) | 1.0228 (0.404–3.111), cv 0.74 |
+
+Two conclusions, and the second is the one the paper must carry:
+
+1. **On a quiet host the composition cost is inside the measurement's own
+   spread everywhere**: 682's ratios are 0.9965–1.0069 for eight of nine
+   workloads, and its pair ranges show a publication-free window moving that
+   much against another.
+2. **This run's spread is a property of the host, not of the composition.**
+   Under load 9–12 the same tool reports coefficients of variation from 0.03
+   to 0.74 — for `kv`, a ratio of 0.404 in one pair and 3.111 in another. Any
+   medians from this run are unresolvable at their own spread, so they are
+   quoted as a bound (*no effect larger than this run's cv*), not as a cost.
+   The tool now prints `ratio_cv` per mode and flags every mode above 0.10.
+
+`file-fault` stays excluded: bimodal in both arms in both runs.
+
+What this means for the paper's composition claim: the performance clause is
+satisfied by run 682's quiet-host measurement plus this run's independent
+confirmation that nothing exceeds its noise floor, and a third run at the
+freeze with the balanced order and the switch time separate is what should be
+quoted as the final number.
