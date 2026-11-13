@@ -499,9 +499,12 @@ def field_group(tree, output, report, baseline, rank=0):
                     '--kernel-image',str(tree/'inputs/native.bzImage'),
                     '--run',str(output/'verification/guests'),'--output',str(output/'verification'),
                     '--native',str(tree/'inputs/native.o'),'--objtool',str(tree/'build/tools/objtool/objtool'),
+                    # A guest holds one preparation window, so the load count
+                    # follows the unit numbers rather than the cohort size: a
+                    # single window over a thousands-wide cohort OOM-killed its
+                    # guest and lost every entry (2026-11-13).
                     '--config',str(tree/'kernel.config'),'--source-config',str(tree/'kernel.config'),
-                    '--jobs',str(jobs),'--memory-mib','2048','--batch-size',
-                    str(max(int(row['id'].split('_')[-1]) for row in cohort)+1)],check=True)
+                    '--jobs',str(min(jobs,8)),'--memory-mib','4096'],check=True)
     before={row['function']:row for row in csv.DictReader((baseline/'entries.csv').open())}
     after=list(csv.DictReader((output/'verification/entries.csv').open()))
     with (output/'comparison.csv').open('w') as stream:
