@@ -4409,6 +4409,29 @@ each case's own outcome rather than comparing text: 2,996 of 2,996 unchanged.
 The seven `mkdir09` rows are kept as separate evidence, alongside the
 `fcntl18` baseline failure on Native.
 
+### What the 214 LTP cases cover, and what they do not
+
+By syscall family the subset is 32 `fcntl`, 15 `pipe`, 15 `open`, 14 `rename`,
+9 `mknod`, 8 `sendfile`, 8 `creat`, 7 `utime`, 7 `dup`, 7 `chmod`, 6 `writev`,
+6 `write`, 5 `unlink`, 5 `mkdir` and smaller tails — overwhelmingly the file
+and descriptor paths. Against the four components:
+
+| component | covered by the 214 cases |
+|---|---|
+| `filemap_get_entry` | **strongly** — open, creat, rename, sendfile, mknod, unlink, mkdir all reach it |
+| `alloc_pid` | weakly — every case forks, but no case is about process identity |
+| `inet_hash_connect` | **not at all** — the subset holds no `socket`, `connect`, `bind`, `sendto`, `listen` or `recvfrom` case |
+| `loop_add` | **not at all** — no case touches the loop driver |
+
+This is the honest scope of the "0 outcome changes" result: it says the
+four-component publication does not disturb the file and descriptor paths, and
+it says nothing about the network or driver paths. Those components' in-scope
+evidence is the witness runs — `inet_hash_connect` in job 695 (18 of 18) and
+job 714 (4 of 4), `loop_add` in job 714 (4 of 4) — where the claim is that the
+variant's own body executed in its own scope, not that a call-heavy workload
+was flat. A socket-heavy LTP selection is the obvious next measurement and is
+not claimed here.
+
 ### Adding the fourth component changed no LTP outcome
 
 The two runs differ in pass count (three against seven), so their totals are
