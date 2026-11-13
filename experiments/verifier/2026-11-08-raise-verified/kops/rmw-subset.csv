@@ -1,0 +1,335 @@
+function,before,after,first_diagnostic
+ring_buffer_record_disable,rejected,verified,no terminating verifier diagnostic
+__sysvec_call_function,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+bdev_add,rejected,rejected,R3 invalid mem access 'untrusted_ptr_or_null_'
+msdos_partition,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.21837'.
+__fw_devlink_pickup_dangling_consumers,rejected,rejected,recursive call from __fw_devlink_pickup_dangling_consumers() to __fw_devlink_pickup_dangling_consumers()
+cgroup_write_notify_on_release,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+__bpf_prog_get,rejected,rejected,R1 invalid mem access 'scalar'
+bpf_entry_code_get,rejected,rejected,R3 invalid mem access 'scalar'
+list_lru_add,rejected,rejected,"R7 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+bdi_split_work_to_wbs,rejected,verified,no terminating verifier diagnostic
+tty_ldisc_lock,rejected,rejected,R6 !read_ok
+apic_mem_wait_icr_idle_timeout,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+blkdev_put_whole,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+rhashtable_walk_start_check,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+sbitmap_prepare_to_wait,rejected,verified,no terminating verifier diagnostic
+perf_ibs_nmi_handler,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+kprobe_dispatcher,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+bpf_map_inc_with_uref,rejected,verified,no terminating verifier diagnostic
+bpf_prog_get_type_path,rejected,rejected,R1 invalid mem access 'scalar'
+bpf_operations_compose,rejected,rejected,R2 invalid mem access 'scalar'
+device_add,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.9.32596'.
+virtio_queue_rq,rejected,rejected,"R6 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+handle_fasteoi_irq,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+rcu_barrier_tasks_generic_cb,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+futex_q_lock,rejected,verified,no terminating verifier diagnostic
+cgroup_update_frozen_flag,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+bpf_map_get_with_uref,rejected,rejected,R1 invalid mem access 'scalar'
+bpf_preempt_disable,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+simple_pin_fs,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+map_files_get_link,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+blk_mq_start_hw_queue,rejected,verified,no terminating verifier diagnostic
+sbitmap_finish_wait,rejected,rejected,R7 !read_ok
+x86_pmu_event_unmapped,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+clear_ti_thread_flag,rejected,rejected,R1 invalid mem access 'mem_or_null'
+__ns_ref_active_put,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+futex_q_unlock,rejected,verified,no terminating verifier diagnostic
+event_enable_trigger,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+bpf_map_inc,rejected,verified,no terminating verifier diagnostic
+existing_page_cb,rejected,rejected,R1 invalid mem access 'scalar'
+gup_fast_pud_leaf,rejected,rejected,"R5 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+access_process_vm,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__build_all_zonelists,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+sbitmap_del_wait_queue,rejected,verified,no terminating verifier diagnostic
+n_tty_open,rejected,rejected,R0 invalid mem access 'scalar'
+fw_devlink_purge_absent_suppliers,rejected,rejected,recursive call from fw_devlink_purge_absent_suppliers() to fw_devlink_purge_absent_suppliers()
+mmput_async,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+oops_enter,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+tracing_reset_cpu,rejected,rejected,R6 !read_ok
+bpf_map_get,rejected,rejected,R1 invalid mem access 'scalar'
+folio_wake_bit,rejected,rejected,math between untrusted_ptr_ pointer and 7046029254386353131 is not allowed
+truncate_inode_pages_final,rejected,verified,no terminating verifier diagnostic
+tlb_gather_mmu_fullmm,rejected,verified,no terminating verifier diagnostic
+kernfs_unbreak_active_protection,rejected,verified,no terminating verifier diagnostic
+uart_port_activate,rejected,rejected,R6 !read_ok
+schedule_preempt_disabled,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+init_cgroup_root,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+tracing_reset_online_cpus,rejected,rejected,R6 !read_ok
+rb_free,rejected,rejected,R1 invalid mem access 'scalar'
+file_init_path,rejected,rejected,R1 invalid mem access 'trusted_ptr_or_null_'
+freader_get_folio,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__mmput,rejected,rejected,R2 invalid mem access 'untrusted_ptr_or_null_'
+__printk_safe_enter,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__preempt_count_dec_and_test,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+folio_end_writeback,rejected,rejected,invalid func unknown#456
+folio_putback_lru,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+tlb_finish_mmu,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+dentry_unlink_inode,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+blk_mq_dispatch_wake,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+blk_mq_hctx_notify_online,rejected,rejected,R6 !read_ok
+sbitmap_add_wait_queue,rejected,verified,no terminating verifier diagnostic
+tty_port_hangup,rejected,verified,no terminating verifier diagnostic
+freader_cleanup,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+recalc_sigpending_tsk,rejected,rejected,R3 invalid mem access 'scalar'
+__printk_safe_exit,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+irq_domain_free,rejected,verified,no terminating verifier diagnostic
+ebpfos_operations_get,rejected,verified,no terminating verifier diagnostic
+devtmpfs_get_tree,rejected,rejected,R7 invalid mem access 'untrusted_ptr_or_null_'
+mmput,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+tasklet_unlock,rejected,rejected,math between untrusted_ptr_ pointer and 8224014511697361600 is not allowed
+signal_wake_up_state,rejected,verified,no terminating verifier diagnostic
+__printk_deferred_enter,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+kstat_incr_irq_this_cpu,rejected,rejected,R0 invalid mem access 'scalar'
+wake_threads_waitq,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+cgroup_freeze,rejected,rejected,infinite loop detected at insn 13
+bpf_obj_get_user,rejected,rejected,R1 invalid mem access 'scalar'
+lru_note_cost_refault,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+mem_release,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+get_task_mm,rejected,verified,no terminating verifier diagnostic
+destroy_sched_domain,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__printk_deferred_exit,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__build_id_parse,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.2.32384'.
+folio_end_private_2,rejected,rejected,invalid func unknown#456
+shmem_lock,rejected,rejected,R8 invalid mem access 'trusted_ptr_or_null_'
+try_to_claim_block,rejected,rejected,"R3 is ptr_zone invalid variable offset: off=256, var_off=(0x0; 0x3ffffffff8)"
+inode_init_always_gfp,rejected,rejected,R2 invalid mem access 'scalar'
+blk_set_pm_only,rejected,verified,no terminating verifier diagnostic
+early_identify_cpu,rejected,rejected,Func#1 ('cpu_set_bug_bits') is safe for any args that match its prototype
+sched_get_rd,rejected,verified,no terminating verifier diagnostic
+nbcon_cpu_emergency_enter,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+handle_percpu_irq,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+srcu_barrier_one_cpu,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+disable_trace_buffered_event,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+bpf_token_inc,rejected,verified,no terminating verifier diagnostic
+perf_event_addr_filters_apply,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__oom_reap_task_mm,rejected,rejected,R0 invalid mem access 'scalar'
+page_frag_free,rejected,rejected,R1 invalid mem access 'scalar'
+follow_up,rejected,rejected,R8 is ptr_vfsmount invalid negative access: off=-16
+ramfs_get_inode,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+__intel_shared_reg_get_constraints,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+flush_signals,rejected,verified,no terminating verifier diagnostic
+bpf_perf_link_attach,rejected,rejected,R6 invalid mem access 'scalar'
+entry_prepare,rejected,rejected,R1 invalid mem access 'scalar'
+intel_put_event_constraints,rejected,rejected,"R3 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+ttwu_do_activate,rejected,rejected,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+cgroup_clone_children_write,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+bpf_rcu_read_lock,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__blk_mq_alloc_disk,rejected,rejected,R0 !read_ok
+tty_port_close_end,rejected,rejected,R6 !read_ok
+irq_thread_fn,rejected,verified,no terminating verifier diagnostic
+ring_buffer_record_enable,rejected,verified,no terminating verifier diagnostic
+bpf_link_inc,rejected,verified,no terminating verifier diagnostic
+alloc_vfsmnt,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.28499'.
+n_tty_write_wakeup,rejected,verified,no terminating verifier diagnostic
+tty_port_close,rejected,verified,no terminating verifier diagnostic
+build_id_parse_buf,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+show_one_workqueue,rejected,rejected,R1 is ptr_list_head invalid negative access: off=-40
+handle_bad_irq,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+shmem_get_inode,rejected,rejected,R7 invalid mem access 'scalar'
+setup_mnt,rejected,rejected,R8 invalid mem access 'untrusted_ptr_or_null_'
+do_lock_mount,rejected,rejected,"R3 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+sched_put_rd,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+srcu_barrier_cb,rejected,rejected,R1 invalid mem access 'scalar'
+enable_trace_buffered_event,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+mount_subtree,rejected,rejected,"R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+__x64_sys_file_setattr,rejected,rejected,program must be sleepable to call sleepable kfunc check_zeroed_user
+exit_io_context,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+uart_shutdown,rejected,verified,no terminating verifier diagnostic
+raw_spin_rq_lock_nested,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+free_to_partial_list,rejected,rejected,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first"
+mntget,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+proc_map_release,rejected,rejected,R1 invalid mem access 'scalar'
+__sysvec_call_function_single,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+disable_smp,rejected,rejected,R1 cannot write into rdonly_mem
+handle_edge_irq,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+anon_vma_fork,rejected,rejected,R6 invalid mem access 'scalar'
+__blk_alloc_disk,rejected,rejected,R0 !read_ok
+pci_bus_add_device,rejected,rejected,R6 !read_ok
+hvc_open,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.7.26731'.
+double_rq_lock,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+handle_simple_irq,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+update_cond_flag,rejected,rejected,R3 is ptr_list_head invalid negative access: off=-32
+iomap_dio_complete,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+blk_mq_stop_hw_queue,rejected,rejected,R6 !read_ok
+enable_step,rejected,rejected,R8 cannot write into rdonly_untrusted_mem
+early_init_centaur,rejected,verified,no terminating verifier diagnostic
+handle_nested_irq,rejected,rejected,R6 invalid mem access 'scalar'
+ring_buffer_read_finish,rejected,rejected,R7 !read_ok
+bpf_link_get_from_fd,rejected,rejected,R1 invalid mem access 'scalar'
+bpf_token_get_from_fd,rejected,rejected,R1 invalid mem access 'scalar'
+arch_atomic_inc,rejected,rejected,R1 invalid mem access 'mem_or_null'
+shmem_put_link,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+bdi_register_va,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+__inode_lru_list_add,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+clear_nlink,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+put_files_struct,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+handle_level_irq,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+syscall_regfunc,rejected,rejected,"R3 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+kretprobe_dispatcher,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+bpf_prog_inc,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+prepare_kswapd_sleep,rejected,rejected,R6 !read_ok
+path_get,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__simple_recursive_removal,rejected,rejected,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+early_init_zhaoxin,rejected,verified,no terminating verifier diagnostic
+free_signal_struct,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+handle_fasteoi_nmi,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+syscall_unregfunc,rejected,rejected,"R3 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+arch_atomic_dec,rejected,rejected,R1 invalid mem access 'mem_or_null'
+page_put_link,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+release_dentry_name_snapshot,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+kernel_read_file_from_path_initns,rejected,rejected,"R7 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+proc_pid_statm,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.33045'.
+read_lba,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+end_bio_bh_io_sync,rejected,rejected,R1 cannot write into rdonly_untrusted_mem
+__ext4_mark_inode_dirty,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.33.19779'.
+sock_hash_seq_start,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+tcp_push,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__tcp_ack_snd_check,rejected,rejected,invalid func unknown#456
+tcp_rcv_fastopen_synack,rejected,rejected,R7 invalid mem access 'btf_func'
+skb_still_in_host_queue,rejected,rejected,"invalid access to memory, mem_size=208 off=416 size=4"
+udp_err,rejected,rejected,R8 invalid mem access 'scalar'
+arp_req_delete,rejected,verified,no terminating verifier diagnostic
+ext4_get_branch,rejected,rejected,"invalid access to memory, mem_size=504 off=-224 size=4"
+ovl_set_opaque_xerr,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.6.20794'.
+__sk_free,rejected,rejected,R1 invalid mem access 'scalar'
+tcp_v4_connect,rejected,rejected,R3 invalid mem access 'scalar'
+nh_netdev_event,rejected,rejected,"R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+ext4_ext_correct_indexes,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.33.19779'.
+ovl_get_dentry,rejected,rejected,R0 invalid mem access 'scalar'
+virtnet_tx_timeout,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.33.27990'.
+linkwatch_do_dev,rejected,rejected,R1 invalid mem access 'scalar'
+sock_map_seq_start,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+tcp_out_of_resources,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+tcp_fastopen_active_detect_blackhole,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+icmp_unreach,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.19.31232'.
+ext4_iget_extra_inode,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.9.19907'.
+ext4_mb_mark_pa_deleted,rejected,rejected,R1 cannot write into rdonly_untrusted_mem
+ext4_mb_scan_groups_linear,rejected,rejected,R1 cannot write into rdonly_untrusted_mem
+net_failover_slave_link_change,rejected,rejected,R8 invalid mem access 'scalar'
+bpf_iter_init_sk_storage_map,rejected,rejected,R3 invalid mem access 'untrusted_ptr_or_null_'
+tcp_prune_ofo_queue,rejected,rejected,R9 invalid mem access 'scalar'
+tcp_write_timer_handler,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+tcp_plb_check_rehash,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+udp_init_sock,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+arp_filter,rejected,rejected,R6 invalid mem access 'untrusted_ptr_or_null_'
+icmp_redirect,rejected,rejected,R1 invalid mem access 'scalar'
+ext4_ioctl_group_add,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.3.32566'.
+ovl_dentry_set_upper_alias,rejected,verified,no terminating verifier diagnostic
+virtnet_tx_wake_queue,rejected,rejected,R3 invalid mem access 'scalar'
+ip_fragment,rejected,rejected,R3 invalid mem access 'scalar'
+tcp_try_undo_loss,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+tcp_syn_ack_timeout,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+ext4_read_block_bitmap,rejected,rejected,R6 invalid mem access 'untrusted_ptr_or_null_'
+__dispose_buffer,rejected,rejected,R8 !read_ok
+ovl_set_upperdata,rejected,rejected,R1 is ptr_inode invalid negative access: off=-8
+inet_unhash,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+tcp_collapse_one,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+tcp_send_dupack,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+tcp_time_wait,rejected,rejected,"R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+unix_create,rejected,verified,no terminating verifier diagnostic
+end_buffer_read_sync,rejected,rejected,R3 invalid mem access 'trusted_ptr_or_null_'
+mb_cache_entry_touch,rejected,verified,no terminating verifier diagnostic
+check_sq_full_and_disable,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+neigh_invalidate,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+inet_csk_route_child_sock,rejected,rejected,"invalid access to memory, mem_size=200 off=208 size=8"
+tcp_send_challenge_ack,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+icmp_socket_deliver,rejected,rejected,R2 invalid mem access 'scalar'
+igmp_mc_seq_start,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+netif_unfreeze_queues,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+ip_rt_multicast_event,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+ip_sock_set_recverr,rejected,verified,no terminating verifier diagnostic
+ext4_inline_data_truncate,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.42.24124'.
+ext4_mb_unload_buddy,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+jbd2_fc_release_bufs,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+ip_sock_set_pktinfo,rejected,verified,no terminating verifier diagnostic
+tcp_send_active_reset,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+unix_dgram_bpf_update_proto,rejected,verified,no terminating verifier diagnostic
+ext4_ext_search_right,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.33.19779'.
+ext4_fc_init_inode,rejected,rejected,R1 is ptr_inode invalid negative access: off=-56
+ext4_orphan_cleanup,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.5.20048'.
+__skb_clone,rejected,rejected,R2 cannot write into rdonly_untrusted_mem
+tcp_enter_recovery,rejected,rejected,"R3 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+fib_inetaddr_event,rejected,rejected,R8 !read_ok
+tx_may_stop,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+ip_sock_set_freebind,rejected,verified,no terminating verifier diagnostic
+tcp_small_queue_check,rejected,rejected,R4 invalid mem access 'scalar'
+fib_disable_ip,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+ext4_fast_commit_init,rejected,rejected,R2 cannot write into rdonly_untrusted_mem
+virtnet_config_changed_work,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.62.27965'.
+neigh_mark_dead,rejected,rejected,R2 invalid mem access 'untrusted_ptr_or_null_'
+fib_netdev_event,rejected,rejected,R6 invalid mem access 'scalar'
+nh_rt_cache_flush,rejected,verified,no terminating verifier diagnostic
+dev_seq_start,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+ip_mkroute_input,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.11.30694'.
+tcp_rtx_synack,rejected,rejected,R8 invalid mem access 'scalar'
+__bforget,rejected,verified,no terminating verifier diagnostic
+ext4_ext_rm_idx,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.33.19779'.
+ext4_destroy_inline_data_nolock,rejected,rejected,R5 invalid mem access 'scalar'
+jbd2_clear_buffer_revoked_flags,rejected,rejected,"R9 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+tcp_v4_do_rcv,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+icmpv4_global_allow,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+ext4_ext_precache,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.33.19779'.
+ext4_update_inline_data,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.42.24124'.
+ip_protocol_deliver_rcu,rejected,rejected,math between rdonly_trusted_ptr_ pointer and register with unbounded min value is not allowed
+tcp_oow_rate_limited,rejected,rejected,R5 invalid mem access 'scalar'
+end_buffer_write_sync,rejected,rejected,math between trusted_ptr_ pointer and 8224014511697361600 is not allowed
+__read_extent_tree_block,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.33.19779'.
+ext4_create_inline_data,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.42.24124'.
+ext4_end_buffer_io_sync,rejected,rejected,math between trusted_ptr_ pointer and 8224014511697361600 is not allowed
+sock_hash_init_seq_private,rejected,rejected,R3 invalid mem access 'untrusted_ptr_or_null_'
+tcp_reqsk_send_challenge_ack,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+tcp_check_reno_reordering,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+tcp_bpf_update_proto,rejected,rejected,R1 invalid mem access 'scalar'
+ext4_fill_raw_inode,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+ext4_xattr_inode_iget,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.48.19919'.
+netdev_core_stats_inc,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+neigh_seq_start,rejected,rejected,R1 cannot write into rdonly_untrusted_mem
+tcp_check_sack_reordering,rejected,rejected,R4 invalid mem access 'untrusted_ptr_or_null_'
+tcp_xmit_probe_skb,rejected,rejected,R2 invalid mem access 'untrusted_ptr_or_null_'
+fib_route_seq_start,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+unlock_buffer,rejected,rejected,math between untrusted_ptr_ pointer and 8224014511697361600 is not allowed
+ext4_end_bitmap_read,rejected,rejected,math between trusted_ptr_ pointer and 8224014511697361600 is not allowed
+__ext4_warning,rejected,rejected,R5 !read_ok
+netif_tx_stop_all_queues,rejected,rejected,"R5 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+neigh_periodic_work,rejected,rejected,R7 invalid mem access 'trusted_ptr_or_null_'
+rt_cache_flush,rejected,verified,no terminating verifier diagnostic
+ip_send_skb,rejected,rejected,R1 invalid mem access 'scalar'
+tcp_try_undo_recovery,rejected,rejected,"R2 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+tcp_delack_timer_handler,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+icmp_out_count,rejected,rejected,"R3 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+ip_mc_del1_src,rejected,rejected,"R5 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+fib_trie_seq_start,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+ext4_ext_get_access,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+__ext4_msg,rejected,rejected,R4 !read_ok
+ext4_journal_destroy,rejected,rejected,R1 invalid mem access 'scalar'
+journal_end_buffer_io_sync,rejected,rejected,R1 pointer += pointer prohibited
+sysvipc_find_ipc,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+tcp_dsack_set,rejected,rejected,"R4 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+tcp_syn_flood_action,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.17.30908'.
+ext4_resize_end,rejected,rejected,R3 cannot write into rdonly_untrusted_mem
+ovl_dentry_set_opaque,rejected,verified,no terminating verifier diagnostic
+free_ipcs,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+msg_zerocopy_put_abort,rejected,rejected,R3 is ptr_ubuf_info invalid negative access: off=-16
+sk_psock_stop,rejected,verified,no terminating verifier diagnostic
+tcp_try_rmem_schedule,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+tcp_fastopen_defer_connect,rejected,rejected,access beyond struct sock at off 714 size 1
+arp_netdev_event,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+ext4_clear_inode_es,rejected,rejected,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+sock_map_init_seq_private,rejected,rejected,R3 invalid mem access 'untrusted_ptr_or_null_'
+tcp_write_err,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+tcp_fastopen_active_disable,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+fib_table_delete,rejected,rejected,recursive call from replace() to resize()
+ext4_check_feature_compatibility,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.614.19168'.
+ovl_dentry_set_xwhiteouts,rejected,verified,no terminating verifier diagnostic
+ovl_set_impure,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.6.20794'.
+init_dummy_netdev,rejected,verified,no terminating verifier diagnostic
+ptype_seq_start,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+tcp_try_undo_dsack,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+igmp_mcf_seq_start,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+udp_bpf_update_proto,rejected,rejected,R1 cannot write into rdonly_mem
+ipv4_doint_and_flush,rejected,rejected,R5 invalid mem access 'mem_or_null'
+free_ioctx_reqs,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+proc_sys_poll_notify,rejected,verified,no terminating verifier diagnostic
+aio_free_ring,rejected,rejected,R2 cannot write into rdonly_untrusted_mem
+ipv4_sysctl_rtcache_flush,rejected,rejected,R1 cannot write into rdonly_untrusted_mem

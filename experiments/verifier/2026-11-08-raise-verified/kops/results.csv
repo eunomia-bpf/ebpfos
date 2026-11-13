@@ -7,3 +7,6 @@ kernel,run,family,entries,expected_verified,actual_verified,rejected,incomplete,
 16ad7509b3,652,trap_source_subset,1320,,0,688,476,156,196,zero_verified_gain
 16ad7509b3,652,percpu_source_subset,822,,262,487,18,55,291,262_verified_gains_zero_losses
 16ad7509b3,652,preserving_source_subset,1353,,17,703,476,157,198,17_verified_gains_zero_losses_overlaps_trap
+16ad7509b3,652,lea_source_subset,206,,29,62,26,89,57,29_verified_gains_zero_losses
+90628abb31,653,rmw_controls,10,6,6,4,0,0,4,pass
+90628abb31,653,rmw_source_subset,334,,46,261,0,27,18,46_verified_gains_zero_losses

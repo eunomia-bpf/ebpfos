@@ -92,7 +92,20 @@ Kernel `90628abb31` extends the existing ordinary typed read/write rules to
 that bounded memory, retains the stack/allocation exclusions, and supplies an
 unknown value of the written width rather than treating the marker immediate
 as a stored value. Its build, fixed sample and focused proof are job 653; this
-report does not claim their pending result.
+job completed successfully on `90628abb31`: Native build 239 seconds, all 26
+fixed controls 29 seconds, all ten RMW controls four seconds, then the source
+RMW union 18 seconds. The corrected controls give six accepted and four refused
+loads, as expected.
+
+| Additional complete source cohort | Entries | Verified gains | Rejected | Incomplete | Infrastructure | Losses |
+|---|---:|---:|---:|---:|---:|---:|
+| LEA, Native 16ad7509b3 | 206 | 29 | 62 | 26 | 89 | 0 |
+| Scalar updates, Native 90628abb31 | 334 | 46 | 261 | 0 | 27 | 0 |
+
+The LEA cohort took 57 seconds. Both cohorts had zero baseline verified
+entries. [lea-subset.csv](lea-subset.csv) and [rmw-subset.csv](rmw-subset.csv)
+retain each final verdict. None of these source-subset gains is added to the
+official complete-corpus result.
 
 Limits: source/context options B and D remain assumptions. The returning UD2
 continuation preserves the interrupted register/stack state; fatal traps are
@@ -103,7 +116,7 @@ type. Other LEA results are scalar. Shared compiler changes and retained-input
 rebinding also separate this source run from the older full census, so these
 results are not a pure compiler-delta measurement.
 
-Conclusion: forty opcode controls now meet their expected normal-load verdicts.
+Conclusion: all fifty opcode controls now meet their expected normal-load verdicts.
 The GS cohort gains 262 verified entries with zero losses. The largest source
 cohort has zero final verified gain and exposes a native private-string binding
 repair. Finish the other family subsets and that generic

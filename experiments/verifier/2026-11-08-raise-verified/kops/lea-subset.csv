@@ -1,0 +1,207 @@
+function,before,after,first_diagnostic
+tracing_snapshot_alloc,rejected,verified,no terminating verifier diagnostic
+init_events,rejected,verified,no terminating verifier diagnostic
+check_helper_call,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.35.29331'.
+setup_func_entry,rejected,rejected,"R2 is ptr_bpf_verifier_state invalid variable offset: off=0, var_off=(0x0; 0x7fffffff8)"
+bpf_is_state_visited,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.9.32596'.
+perf_event_ksymbol,rejected,rejected,invalid read from stack R2 off=0 size=1
+__copy_overflow,rejected,verified,no terminating verifier diagnostic
+get_reg_offset,rejected,incomplete,no terminating verifier diagnostic
+tracing_snapshot,rejected,verified,no terminating verifier diagnostic
+check_ptr_to_btf_access,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.311.10018'.
+bpf_jit_subprogs,rejected,rejected,R9 invalid mem access 'trusted_ptr_or_null_'
+states_equal,rejected,rejected,"R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+insert_vmap_area_augment,rejected,rejected,R5 is ptr_rb_node invalid negative access: off=-16
+kvasprintf,rejected,incomplete,no terminating verifier diagnostic
+ignore_event,rejected,rejected,R9 invalid mem access 'scalar'
+check_special_kfunc,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.559.10056'.
+__bpf_dynptr_write,rejected,rejected,"R3 pointer arithmetic on mem_or_null prohibited, null-check it first"
+bpf_check_cfg,rejected,rejected,value -2302102470656 makes trusted_ptr_ pointer be out of bounds
+bpf_push_jmp_history,rejected,rejected,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first"
+sysfs_emit,rejected,rejected,R3 !read_ok
+refcount_warn_saturate,rejected,incomplete,no terminating verifier diagnostic
+check_xstate_against_struct,rejected,rejected,invalid func unknown#10920
+ref_set_non_owning,rejected,rejected,R1 invalid mem access 'scalar'
+scrub_special_slot,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+timestamp_truncate,rejected,rejected,R3 invalid mem access 'mem_or_null'
+remove_proc_subtree,rejected,rejected,R1 invalid mem access 'scalar'
+__platform_get_irq_byname,rejected,incomplete,no terminating verifier diagnostic
+notifier_chain_register,rejected,rejected,R4 invalid mem access 'scalar'
+dma_common_free_remap,rejected,rejected,R1 invalid mem access 'scalar'
+__bpf_dynptr_read,rejected,rejected,"R6 pointer arithmetic on mem_or_null prohibited, null-check it first"
+insert_vmap_area,rejected,rejected,R8 is ptr_rb_node invalid negative access: off=-16
+reconfigure_super,rejected,rejected,R2 invalid mem access 'untrusted_ptr_or_null_'
+__xlate_proc_name,rejected,rejected,R9 invalid mem access 'scalar'
+device_release,rejected,incomplete,no terminating verifier diagnostic
+reg_bounds_sanity_check,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.226.10108'.
+process_iter_next_call,rejected,rejected,"R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+adjust_ptr_min_max_vals,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.183.10115'.
+bpf_dynptr_slice,rejected,rejected,R7 invalid mem access 'scalar'
+push_insn,incomplete,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.9.32596'.
+sysfs_add_file_mode_ns,rejected,rejected,R2 invalid mem access 'scalar'
+bpf_link_show_fdinfo,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.11.20988'.
+driver_unregister,rejected,incomplete,no terminating verifier diagnostic
+format_decode,rejected,rejected,Global function format_decode() return value not void or scalar. Only those are supported.
+irq_nested_primary_handler,rejected,verified,no terminating verifier diagnostic
+dma_direct_map_sg,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.33045'.
+prepare_func_exit,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.634'.
+pci_remap_iospace,rejected,incomplete,no terminating verifier diagnostic
+irq_forced_secondary_handler,rejected,verified,no terminating verifier diagnostic
+bpf_fixup_kfunc_call,rejected,rejected,"R7 is ptr_bpf_kfunc_desc_tab invalid variable offset: off=332, var_off=(0x0; 0xfffffffff8)"
+subprog_returns_void,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.148.10140'.
+process_dynptr_func,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.240.10073'.
+bpf_opt_subreg_zext_lo32_rnd_hi32,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+remove_proc_entry,rejected,rejected,R1 invalid mem access 'scalar'
+device_create_file,rejected,incomplete,no terminating verifier diagnostic
+class_for_each_device,rejected,rejected,infinite loop detected at insn 25
+initcall_debug_enable,rejected,verified,no terminating verifier diagnostic
+bpf_update_branch_counts,rejected,rejected,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+rcuref_get_slowpath,rejected,incomplete,no terminating verifier diagnostic
+devlink_remove_symlinks,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.38.27215'.
+class_find_device,rejected,rejected,infinite loop detected at insn 25
+pointer,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.26.32940'.
+dynptr_type_str,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.51.22820'.
+__proc_create,rejected,rejected,R1 invalid mem access 'scalar'
+kernel_map_pages_in_pgd,rejected,verified,no terminating verifier diagnostic
+__enable_irq,rejected,verified,no terminating verifier diagnostic
+tty_init_dev,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.33045'.
+exc_device_not_available,rejected,rejected,invalid func unknown#1432
+record_func_map,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+btf_prepare_func_arg_info,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.382.11796'.
+proc_register,rejected,rejected,"R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+irq_domain_associate_locked,rejected,rejected,R9 invalid mem access 'scalar'
+swiotlb_map,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.33045'.
+push_callback_call,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.35.29331'.
+mark_btf_ld_reg,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.269.10036'.
+kernel_unmap_pages_in_pgd,rejected,verified,no terminating verifier diagnostic
+synchronize_rcu_tasks,rejected,verified,no terminating verifier diagnostic
+iter_state_str,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.51.22820'.
+bpf_dynptr_data,rejected,rejected,R1 invalid mem access 'scalar'
+filp_flush,rejected,verified,no terminating verifier diagnostic
+umount_check,rejected,verified,no terminating verifier diagnostic
+swiotlb_bounce,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.33045'.
+check_func_call,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.342.10062'.
+remove_vm_area,rejected,verified,no terminating verifier diagnostic
+__bio_advance,rejected,rejected,"R5 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+fw_devlink_refresh_fwnode,rejected,rejected,infinite loop detected at insn 11
+arch_set_cpu_capacity,rejected,rejected,math between rdonly_mem pointer and register with unbounded min value is not allowed
+check_kfunc_call,rejected,load_infrastructure,
+btf_check_subprog_call,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.238.10138'.
+enable_irq,rejected,verified,no terminating verifier diagnostic
+bad_chained_irq,rejected,verified,no terminating verifier diagnostic
+add_scc_backedge,rejected,rejected,R9 invalid mem access 'scalar'
+freq_qos_update_request,rejected,verified,no terminating verifier diagnostic
+vrealloc_node_align_noprof,rejected,rejected,R5 invalid mem access 'scalar'
+__file_ref_put_badval,rejected,verified,no terminating verifier diagnostic
+memtype_reserve,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+platform_get_irq_affinity,rejected,rejected,The sequence of 65537 jumps is too complex.
+add_uevent_var,rejected,rejected,R3 !read_ok
+__clocksource_update_freq_scale,rejected,verified,no terminating verifier diagnostic
+check_reg_type_with_state,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.36.29328'.
+__warn_thunk,rejected,verified,no terminating verifier diagnostic
+freq_qos_remove_request,rejected,verified,no terminating verifier diagnostic
+ref_convert_owning_non_owning,rejected,rejected,R8 invalid mem access 'untrusted_ptr_or_null_'
+ioremap_page_range,rejected,rejected,R2 invalid mem access 'scalar'
+kfree_nolock,rejected,rejected,R1 invalid mem access 'scalar'
+__hrtimer_cb_get_time,rejected,verified,no terminating verifier diagnostic
+init_arch_pebs_on_cpu,rejected,rejected,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+freq_qos_add_request,rejected,verified,no terminating verifier diagnostic
+irq_set_irq_wake,rejected,verified,no terminating verifier diagnostic
+dma_common_find_pages,rejected,rejected,R7 invalid mem access 'scalar'
+__futex_wake_mark,rejected,verified,no terminating verifier diagnostic
+disable_trace_on_warning,rejected,verified,no terminating verifier diagnostic
+check_max_stack_depth,rejected,rejected,"R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+proc_show_options,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.5.20984'.
+sysfs_emit_at,rejected,rejected,R4 !read_ok
+n_tty_kick_worker,rejected,rejected,R1 cannot write into rdonly_untrusted_mem
+__netdev_printk,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.33045'.
+__netdev_has_upper_dev,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.28563'.
+netif_set_allmulti,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.7.29432'.
+neigh_add,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.6.28910'.
+page_pool_inflight,rejected,incomplete,no terminating verifier diagnostic
+ovl_d_real,rejected,rejected,R1 invalid mem access 'scalar'
+__dev_change_flags,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.7.29432'.
+unregister_netdevice_queued,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.28563'.
+neigh_delete,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.6.28910'.
+xdp_rxq_info_unreg_mem_model,rejected,incomplete,no terminating verifier diagnostic
+bpf_prog_warn_on_exec,rejected,verified,no terminating verifier diagnostic
+drop_reasons_unregister_subsys,rejected,incomplete,no terminating verifier diagnostic
+drop_reasons_register_subsys,rejected,incomplete,no terminating verifier diagnostic
+rfc2863_policy,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.29003'.
+call_fib4_notifiers,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.31523'.
+failover_event,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.30342'.
+ethtool_set_link_ksettings,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.30619'.
+netdev_rx_handler_unregister,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.28563'.
+netif_state_change,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.7.29432'.
+dev_addr_check,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.28885'.
+failover_slave_register,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.30342'.
+inet_ifa_byprefix,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.31241'.
+call_netdevice_notifiers_info,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.28563'.
+dev_addr_del,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.3.28858'.
+sk_lookup,rejected,incomplete,no terminating verifier diagnostic
+failover_slave_unregister,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.30342'.
+netdev_is_rx_handler_busy,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.28563'.
+dev_addr_add,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.3.28858'.
+__inet_del_ifa,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.31241'.
+ip_mc_unmap,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.31339'.
+__netdev_upper_dev_unlink,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.28563'.
+bpf_sk_lookup,rejected,rejected,R3 invalid mem access 'scalar'
+ip_mc_remap,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.31339'.
+tcx_uninstall,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.157.28578'.
+netif_set_real_num_rx_queues,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.7.29432'.
+xdp_warn,rejected,incomplete,no terminating verifier diagnostic
+ip_mc_down,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.31339'.
+dev_get_min_mp_channel_count,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.7.29432'.
+dev_getbyhwaddr,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.28563'.
+ip_mc_init_dev,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.31339'.
+netdev_has_upper_dev,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.28563'.
+ip_mc_up,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.31339'.
+ip_valid_fib_dump_req,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.4.31386'.
+skb_warn_bad_offload,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.33045'.
+__netdev_notify_peers,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.28563'.
+netdev_rx_queue_reconfig,rejected,rejected,"R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__jbd2_log_start_commit,rejected,incomplete,no terminating verifier diagnostic
+netif_set_mtu_ext,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.7.29432'.
+netdev_has_any_upper_dev,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.28563'.
+__bpf_sk_lookup,rejected,rejected,R0 invalid mem access 'scalar'
+tcp_rearm_rto,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.7.30948'.
+__inet_insert_ifa,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.31241'.
+ip_mc_destroy_dev,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.31339'.
+__dev_set_promiscuity,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.7.29432'.
+rtnl_offload_xstats_notify,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.28950'.
+fib_create_info,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.2.31417'.
+bpf_dev_bound_netdev_unregister,rejected,incomplete,no terminating verifier diagnostic
+dev_change_xdp_fd,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.28563'.
+__netdev_upper_dev_link,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.28563'.
+ip_fib_net_exit,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.9.31622'.
+xdp_rxq_info_reg_mem_model,rejected,incomplete,no terminating verifier diagnostic
+__ethtool_get_link_ksettings,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.30619'.
+call_nexthop_notifiers,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.4.31608'.
+unregister_netdevice_queue,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.28563'.
+ethtool_set_ethtool_phy_ops,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.7.30641'.
+nexthop_net_exit_rtnl,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.9.31622'.
+tcp_cleanup_rbuf,rejected,incomplete,no terminating verifier diagnostic
+__xdp_rxq_info_reg,rejected,incomplete,no terminating verifier diagnostic
+__ip_mc_join_group,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.31339'.
+unlist_netdevice,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.28563'.
+netdev_master_upper_dev_get,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.28563'.
+ethtool_set_settings,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.30619'.
+netdev_lower_state_changed,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.28563'.
+netif_change_name,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.9.31622'.
+register_net_sysctl_sz,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.32101'.
+set_io_from_upio,rejected,incomplete,no terminating verifier diagnostic
+decode_vn_id,rejected,verified,no terminating verifier diagnostic
+bad_io_access,rejected,incomplete,no terminating verifier diagnostic
+netdev_reg_state,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.15.28860'.
+inet_hash_remove,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.31241'.
+vmalloc_fix_flags,rejected,verified,no terminating verifier diagnostic
+bt_subprog_exit,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+bpf_map_offload_ndo,rejected,rejected,R1 invalid mem access 'scalar'
+bt_subprog_enter,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+tcp_warn_once,rejected,incomplete,no terminating verifier diagnostic
+check_early_ioremap_leak,rejected,rejected,R1 invalid mem access 'scalar'
+pm_qos_get_value,rejected,rejected,R2 is ptr_list_head invalid negative access: off=-24
+s_show.8495,rejected,rejected,R1 cannot write into rdonly_untrusted_mem
+rb_check_timestamp,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.33045'.
+set_field_width,rejected,incomplete,no terminating verifier diagnostic
+set_precision,rejected,incomplete,no terminating verifier diagnostic
