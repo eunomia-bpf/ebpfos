@@ -5230,6 +5230,18 @@ through the *other* fragment. That is a structural candidate for how a boot
 arrives at `cpa_flush` with IF clear, and unlike the earlier `__SCT__` guesses
 it is read off these two addresses rather than inferred.
 
+What this candidate does **not** yet explain is the survivor: 728's 15:59 boot
+passed through the same `start_kernel` and the same fragment layout, and its
+interrupts were evidently on by `mark_rodata_ro`. So either the split is
+faithful and something else restores IF in that boot too, or the reached
+fragment set differs. Distinguishing them needs a trace of which exported
+sequence runs, which the `loglevel=3` console cannot give; until then the
+fragment split is a **candidate** — the first one read off the image rather
+than inferred from a name — and not the established cause. KOPS's separate
+candidate stands beside it: the 15:13 aot image predates the `coerce_reg_to_size(8)`
+false-zero fix that current Native carries (`7bd`, `26f`/`0eb`), so pruning
+driven by incorrect FLAGS facts remains possible and is likewise unproven.
+
 The `BUG` transport itself works here, which closes the other half of KOPS's
 question: the machine printed `kernel BUG at <symbol>+<offset>` with
 `[verbose debug info unavailable]`, i.e. it found the `__bug_table` entry and
