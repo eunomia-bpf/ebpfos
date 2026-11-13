@@ -304,3 +304,37 @@ the free runs again, or `native->module` is not cleared when the image is
 released. That also explains the second frame from the same unit —
 `module_section_image_free_work+0x70` with list poison `dead000000000122`,
 which is `list_del_rcu` on an already-removed entry. Two symptoms, one cause.
+
+## The live transaction on 04-isolation: most pieces do not publish (2026-11-13)
+
+Running the full live transaction once on the current configuration
+(`live_transaction.py --split 2`, 16 batches → 32 pieces per arm):
+
+| arm | pieces with a receipt | published (rc 0 with links) |
+|---|---:|---:|
+| runtime | 12 | **1** |
+| aot | 2 | **0** (both `rc -524`) |
+
+and the aot pieces fail with `EOPNOTSUPP` over ~925 functions each. So on this
+configuration the live transaction's arms broadly **fail to publish**, and the
+isolation then halves every failed piece — which is the shape that cost seven
+hours, not a slow guest.
+
+Three separate causes were found and fixed on the way to knowing this:
+
+1. **Serial isolation** (operator, 2026-11-13): `run()` recursed into one half
+   at a time. A failing batch's halves now go into one `pending` set that a
+   single pool drains a level at a time (`isolate_levels`), bounded by memory
+   (width 3 here). Proved with a stubbed guest: 12 pieces over two levels in
+   1.50 s where the serial path is 3.6 s, ten concurrent starts.
+2. **Empty batch** → `range() arg 3 must not be zero`: a batch whose entries
+   are all excluded leaves no lines. Guarded.
+3. **A busy guest was unbounded**: `timeout_seconds` reaches `GuestProcess` as
+   `--idle-timeout`, so a guest whose workload keeps the console talking never
+   trips it — measured thirty minutes with zero receipts and every guest at
+   100 % CPU. Each guest now runs in a thread and the piece waits its bound
+   plus a minute of export; a piece still running has no receipt and is halved.
+
+What remains is the publish failure itself, which is the arms' behaviour on
+this configuration and not the isolation's: one runtime piece out of twelve
+published, and no aot piece did.
