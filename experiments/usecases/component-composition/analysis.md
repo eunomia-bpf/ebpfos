@@ -5278,6 +5278,24 @@ replaced) that returns with the flag still clear from its own callee. That is
 the point at which a trace of which exported sequence runs is needed, and
 `loglevel=3` cannot give it.
 
+One more witness sits in the register dump, and it points at an ancestor rather
+than at the trapped fragment. `R11` holds `0x393a`, which has bit 9 clear — a
+saved-flags value captured while interrupts were off. The trapped fragment
+never touches `R11` (no `r11` operand in `0xffffffff81b80250`–`…803a2`), and
+the kernel's own `SAVE_FLAGS` macro uses `%rax`
+(`arch/x86/include/asm/irqflags.h:135`), so `%r11` is the compiler's choice for
+some earlier `pushfq`/`pop` pair in the call chain. That means an **ancestor**
+of `cpa_flush` in this boot saved flags with interrupt-enable already clear,
+which is a second independent witness to the same state and puts it earlier than
+the trapped fragment itself.
+
+**What a trace would settle, stated as a prediction.** If the fault is created
+after `start_kernel`, then in a panicking boot interrupt-enable must already be
+clear on entry to `free_init_pages` (`init/main.c:1553`'s call chain) — so a
+record of the flag at that call, or of which exported sequence ran with a
+`pushf` result, separates the two remaining possibilities without needing to
+change the image.
+
 ### The still-open question: what clears IF, and the candidates for it
 
 **Where I had pointed the reader was wrong, and the correction narrows the
