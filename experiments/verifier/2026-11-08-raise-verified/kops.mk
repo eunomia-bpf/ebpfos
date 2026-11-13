@@ -22,7 +22,7 @@ kops-percpu-controls:
 kops-percpu-subset:
 	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
 	  --tree $(T) --assembly-group $(RAW)/kops-ranking-$(KOPS_RUN) --baseline $(KOPS_BASELINE) \
-	  --assembly-opcode MOV64rm --output $(RAW)/kops-percpu-subset-$(KOPS_RUN)
+	  --assembly-opcode MOV64rm,MOV32rm --output $(RAW)/kops-percpu-subset-$(KOPS_RUN)
 .PHONY: kops-preserving-controls kops-preserving-subset
 kops-preserving-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
