@@ -4642,3 +4642,20 @@ does not provide), and `clone3__clone3_cap_checkpoint_restore` fails on
 So the per-binary classifier says "37 binaries have at least one failing
 subtest", not "37 programs are broken", and the composition moves none of them.
 A per-subtest comparison would be the finer statement; it is not claimed here.
+
+### The corrected comparison, reproduced from the raw output
+
+The per-side baseline was not only fixed in the runner but re-run over job 728's
+retained guest files, independently of the CSV it had produced:
+`verdicts()` and `outcome()` applied to the raw `plain.<case>.<side>.out` for
+all 125 binaries and three passes give
+
+- 125 binaries, **5 moved rows**, the same two cases
+  (`ipc__msgque`, `pidfd__pidfd_autoreap_test`), the same phases and sides as
+  the corrected table above;
+- and the outcome of every one of the 750 (case, pass, side) combinations
+  matches `scope-correctness.csv` exactly.
+
+So the correction is verified against the data rather than against the file the
+buggy code wrote, and the retained staging (336 MB for this run) is what makes
+that possible.
