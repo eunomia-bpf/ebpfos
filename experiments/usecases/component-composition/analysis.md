@@ -5199,11 +5199,15 @@ it looks: this run booted with `rodata=off` (see above), because the 15:13
 artifact traps in `mark_rodata_ro`. Both arms boot the **same** parametrised
 kernel — the control arm is that image running with nothing published
 (`composed.py:6`), the published arm the same image with the four components
-published — so the parameter is common to the two arms and cancels in the ratio.
-What it does not give is an **absolute** baseline comparable to a
-shipped-configuration boot; what it does give is a valid composed-vs-uncomposed
-ratio on the artifact that exists. So the number may be used for the claim's
-comparison and not as a stand-in for 716's absolute timing. 716's numbers remain the ones from an unparameterised boot of the
+published. So the parameter is common to the two arms, which means an additive
+effect of the parameter alone is subtracted out. It does **not** mathematically
+cancel a possible **interaction** between publication and the changed
+write-protection/boot path: if publishing were cheaper or dearer *because*
+`.rodata` is writable, that difference would survive in the ratio and this run
+could not see it. So the number is valid as a composed-vs-control contrast
+**for this condition**, and it does not extrapolate to a normal protected boot
+without a run of that kind. What it also does not give is an absolute baseline
+comparable to a shipped-configuration boot. 716's numbers remain the ones from an unparameterised boot of the
 pre-15:13 image; this run is the same-image cross-check the row previously
 lacked.
 
@@ -5225,17 +5229,22 @@ alone.** 716 (pre-15:13 artifact, unparameterised boot, 8 pairs) against 758
 | kv | 1.0419 | 0.9941 | −0.0478 | **no** |
 
 **Eight of ten modes agree within 0.009** across two different images, two
-different boot configurations and 8 against 12 pairs — that is the composition
-cost being reproduced rather than a single run's luck. The two that disagree are
+different boot configurations and 8 against 12 pairs. That is an **observed
+cross-run agreement**, not an equivalence proof: the two runs differ in
+artifact, boot parameter and pair count simultaneously, so the agreement is
+consistent with a stable composition cost without showing that any one of those
+factors is irrelevant. The two that disagree are
 precisely the two with the widest spread, and each disagreement is inside the
 other run's own `[ratio_min, ratio_max]` for `file-fault` — 0.8810–7.5645 (716)
 and 0.7904–1.4356 (758), so each run's ratio sits inside the other's range. For
 `kv` that containment holds one way only: 758's 0.9941 is inside 716's
 0.9372–1.1193, while 716's 1.0419 is **just outside** 758's 0.9179–1.0139. What
 explains `kv` is visible in the table itself rather than in the ratio: its
-**absolute** control time moved 6.5 % between runs (9,414.5 → 8,801.5 ns), which
-is a host condition, not the composition, and a 12-pair run with cv 0.026 has a
-narrower band than an 8-pair run at cv 0.060.
+**absolute** control time moved 6.5 % between runs (9,414.5 → 8,801.5 ns).
+Host noise is **one** candidate for that and is not isolated here, because the
+artifact, the boot parameter and the pair count changed in the same step as the
+baseline did; a 12-pair run at cv 0.026 simply has a narrower band than an
+8-pair run at cv 0.060, which is a fact about the runs and not a diagnosis.
 
 **For comparison, the earlier attempt** — job 749, which hit the trap:
 `composed.py --pairs 12` on the four-component pair, 2026-11-13 18:38). Its
