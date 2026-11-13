@@ -121,9 +121,9 @@ def main():
     # The band and the spread are two different statements about two different
     # sets of modes; checking them against one number is what hid the fact that
     # 716's kv sits inside cv<=0.069 but outside the band.
-    for run, want_band, want_tight in (
-            ('composed-perf-composed-perf-20261113c', 8, 9),
-            ('composed-perf-composed-perf-20261113i', 9, 9)):
+    for run, want_band, want_tight, want_spread in (
+            ('composed-perf-composed-perf-20261113c', 8, 9, 0.069),
+            ('composed-perf-composed-perf-20261113i', 9, 9, 0.044)):
         p = t/'raw'/run/'composed.csv'
         if not p.is_file():
             print('FAIL %-46s %s' % ('composed.csv missing', run))
@@ -135,6 +135,16 @@ def main():
         tight = [x for x in r if float(x['ratio_cv']) <= 0.069]
         good &= check('%s modes inside the ratio band' % run[-8:], len(inside), want_band, p.name)
         good &= check('%s modes with cv<=0.069' % run[-8:], len(tight), want_tight, p.name)
+        # The paper states the spread of the modes that are IN the band, which
+        # is a third statement: it must not be read as the spread of all modes.
+        band_cv = max(float(x['ratio_cv']) for x in inside) if inside else None
+        good &= check('%s spread within the band' % run[-8:], round(band_cv, 3),
+                      want_spread, p.name)
+        kv = next((x for x in r if x['mode'] == 'kv'), None)
+        if kv:
+            good &= check('%s kv ratio (the ninth tight mode)' % run[-8:],
+                          round(float(kv['ratio']), 4),
+                          1.0419 if run.endswith('c') else 0.9941, p.name)
 
     # --- both perf runs published all four components ----------------------
     for run in ('composed-perf-composed-perf-20261113c', 'composed-perf-composed-perf-20261113i'):
