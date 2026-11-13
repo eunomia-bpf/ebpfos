@@ -140,7 +140,14 @@ def main():
     if not binaries:
         raise SystemExit('LTP build produced no binaries under ' + str(SCRATCH))
     names = [path.name for path in binaries]
-    files = {'ltp/' + name: path for name, path in zip(names, binaries)}
+    # 42 cases call getpwnam("nobody") and fail on a guest with no user
+    # database at all. kvm_guest copies each entry here into the guest root, so
+    # the file goes in beside the binaries rather than into a separate image.
+    passwd = out/'passwd'
+    passwd.write_text('root:x:0:0:root:/:/bin/sh\n'
+                      'nobody:x:65534:65534:nobody:/:/bin/sh\n')
+    files = {'etc/passwd': passwd}
+    files.update({'ltp/' + name: path for name, path in zip(names, binaries)})
     script = launch(names, args.timeout)
     subprocess.run(['bash', '-n'], input=script, text=True, check=True)
     collected = {}
