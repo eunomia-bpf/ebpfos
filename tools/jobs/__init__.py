@@ -102,7 +102,7 @@ def start(home=HOME):
             groups = json.loads(client(home, 'group', '--json'))
             if 'kvm' not in groups:
                 client(home, 'group', 'add', 'kvm')
-                client(home, 'parallel', '--group', 'kvm', 1)
+                client(home, 'parallel', '--group', 'kvm', 2)
                 client(home, 'start', '--group', 'kvm')
             return
         except subprocess.CalledProcessError:
@@ -132,7 +132,10 @@ def start(home=HOME):
         else:
             raise RuntimeError('pueued did not open its socket')
         groups = json.loads(client(home, 'group', '--json'))
-        for group, limit in [('heavy', 1), ('light', 2), ('kvm', 1)]:
+        # Two kvm jobs at once: a live configuration and a build each hold one
+        # guest at a time, and the queue already waits for memory (operator,
+        # 2026-11-13: the kvm group runs two jobs at once).
+        for group, limit in [('heavy', 1), ('light', 2), ('kvm', 2)]:
             if group not in groups:
                 client(home, 'group', 'add', group)
             client(home, 'parallel', '--group', group, limit)
