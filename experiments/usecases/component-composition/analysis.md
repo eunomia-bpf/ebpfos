@@ -3235,7 +3235,7 @@ paper can state the composition cost and the compilation cost separately.
 
 | clause | evidence | state |
 |---|---|---|
-| one running kernel, two unmodified applications, own cgroup | `agent-net6-20261113`: 18 phases, both applications continue (18 of 18 same processes, uptime 2.46 → 757.60 s) | done |
+| one running kernel, two unmodified applications, own cgroup | `agent-net6-20261113`: 18 phases, both applications continue (18 of 18 same processes, uptime 2.46 → 757.60 s; the application is `busybox` by `/proc/<pid>/comm`, pid 85 throughout, 151,944 progress rounds and 62,529 stream items) | done |
 | agent-written variants, file path, network path, scheduler | `agent-variants/{alloc_pid,filemap_get_entry,inet_hash_connect}` through `versions.py --agent-source` | done |
 | method bodies change | strict judge: 1 method body differs per variant, `only_tunables`/`removed_reachable_code`/`handwritten_wrappers`/`duplicated_objects` pass | done |
 | **each variant admitted by the verifier** | 6 of 18 phases verified (`inet_hash_connect`), 12 of 18 trusted (`alloc_pid` R6, `filemap_get_entry` bpf_unspec#0) | **one of three families** |
@@ -3243,17 +3243,19 @@ paper can state the composition cost and the compilation cost separately.
 | publish and roll back repeatedly under load | 18 phases published + restored, workloads running throughout | done |
 | shared objects and descriptors pass between the applications | `shared_object_crosses` 18 of 18 (SCM_RIGHTS, reader joins the other cgroup) | done |
 | deferred work carried across switches | `deferred_inconsistency` 18 of 18 by the probe's own record (AIO result, timer fired) | done |
-| each scope's correctness (LTP, syscalls) | LTP 214 of 214 with 2,622 verdict lines compared (`ltp-20261113c`); LTP in scope: `scoped-cases-20261113`, 428 case runs, 0 differences; selftests in scope: `scoped-kst-20261113`, 250 runs, 5 differing and **none caused by the publication** (each differs identically in the publication-free pass, or only there) | done for both corpora; a three-pass re-run is queued to state it as a baseline comparison |
-| composed performance against Native, paired | composition cost: 8 of 9 workloads ratio 0.9965–1.0069 (job 682, 6 ABBA-balanced pairs, switch time recorded separately); compilation cost: 1.02–1.19 per mode (`syscalls.py`) | done |
+| each scope's correctness (LTP, syscalls) | flat: LTP 214 of 214 with 2,622 verdict lines compared (`ltp-20261113c`). In scope, three passes each (nothing published / published / rolled back) against the case's own baseline: LTP `scoped-cases-20261113b`, **1,284 rows, 0 outcome changes** (the only failing case, `fcntl18`, fails on Native too); selftests `scoped-kst-20261113`, 250 runs, 5 differing, **none caused by the publication** | done |
+| composed performance against Native, paired | composition cost: 8 of 9 workloads ratio 0.9965–1.0069 (job 682, quiet host); job 692 (8 ABBA pairs) confirms nothing exceeds its own noise floor, cv 0.03–0.74 under host load 9–12; compilation cost 1.02–1.19 per mode (`syscalls.py`) | done; a balanced run at the freeze is the number to quote |
 
 Two open items, both named rather than approximated:
 
-1. **Two of three families publish at the trusted tier.** The verifier's own
-   refusals are `R6 invalid mem access 'trusted_ptr_or_null_'` (alloc_pid, 4
-   insns) and `bpf_unspec#0` (filemap_get_entry, 10 insns). Either those two
-   classes are relaxed generically — the sanctioned direction — or the paper
-   states the tier column as measured. This is the largest remaining risk to
-   the claim's wording.
+1. **Two of three families publish at the trusted tier**, and the cause is now
+   one lowering gap with an exact line rather than two unexplained refusals:
+   `__SCT__*` names are rewritten to an undefined `__SCK__*` key
+   (`tools/aot/jit.py:132-134`) and nothing defines the trampoline, so the
+   loader fails with `failed to find BTF for extern '__SCT__WARN_trap.arity11':
+   -2` and the call reaches the verifier with `insn->imm == 0`
+   (`bpf_unspec#0`). Reported to VERIFIED with the line and both symptoms.
+   Until it lands, the paper states the tier column as measured.
 2. **Both corpora have now run inside the scope**, and the selftest run is the
    one that needs re-stating: its 5 differences are each attributable to the
    boot rather than to the publication, but the per-pass baseline that says so
