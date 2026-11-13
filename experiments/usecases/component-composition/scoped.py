@@ -587,6 +587,12 @@ def analyze(out, rounds, pair, components, combined=False):
                 over_1ms=grabbed(r'over_1ms (\d+)', text),
                 looped='pause-loop-end' in text))(
                     read('state-pause-plain-' + row['phase'].split('-')[-1]) or '')),
+            # The 32-bit loop ioctl, which is the only path into lo_ioctl: its
+            # exit status is the driver's own answer, so a reader can tell
+            # "reached the driver" from "the helper failed".
+            loop32=dict(
+                ran=(read('state-loop32-' + row['phase']) is not None),
+                text=(read('state-loop32-' + row['phase']) or '').strip()[:80]),
             split=dict(
                 joined='child-joined' in (read('state-split-' + row['phase']) or ''),
                 received='child-received' in (read('state-split-' + row['phase']) or ''),
@@ -618,6 +624,9 @@ def analyze(out, rounds, pair, components, combined=False):
         # the OTHER cgroup before reading it, so the reading task's own
         # composition selects the body that serves the read.
         shared = each.get('split') or {}
+        loop32 = each.get('loop32') or {}
+        row['loop32_ran'] = loop32.get('ran')
+        row['loop32_result'] = loop32.get('text')
         row['shared_object_child_joined'] = shared.get('joined')
         row['shared_object_descriptor_received'] = shared.get('received')
         row['shared_object_read_across_cgroups'] = shared.get('child_read')

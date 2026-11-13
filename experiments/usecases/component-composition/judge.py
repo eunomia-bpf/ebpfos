@@ -23,6 +23,7 @@ FAILS = (
     ('deferred_inconsistency', 'deferred work completes under one composition'),
     ('shared_object_crosses', 'an object opened in one scope is read in another'),
     ('cells_read_full_file', 'a cell in the specialised arm reads the file the version does not assume'),
+    ('driver_path_reached', 'the driver component is given a call to serve'),
     ('deferred_crossed_switch', 'deferred work is queued before a switch and completes after it'),
 )
 
@@ -331,6 +332,18 @@ def main():
         else:
             record('deferred_crossed_switch', 'unknown',
                    'this run recorded no switch boundary; the ordering needs one')
+
+    if args.run and (args.run / 'scoped.csv').is_file():
+        # Whether the driver family's path was reached at all, from the probe's
+        # own output: a 0-of-N witness is evidence only once the call that
+        # should reach the body is shown to have run (2026-11-13).
+        loop = [row for row in run if row.get('loop32_ran') in ('True', 'False')]
+        if loop:
+            ran = [row for row in loop if row['loop32_ran'] == 'True'
+                   and 'syntax error' not in (row.get('loop32_result') or '')]
+            record('driver_path_reached', 'pass' if len(ran) == len(loop) else 'fail',
+                   '%d of %d phases had a working 32-bit loop ioctl; sample result %r'
+                   % (len(ran), len(loop), (loop[0].get('loop32_result') or '')[:60]))
 
     if args.pair and args.pair.is_file():
         pair = json.loads(args.pair.read_text())
