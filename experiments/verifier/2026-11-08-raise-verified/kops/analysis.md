@@ -395,3 +395,53 @@ uses the verifier's existing all-scalars-precise fallback instead of inventing
 independence between an opcode result and its inputs. Two read-only memory
 fixtures additionally needed an explicit non-null branch. Job 684's raw failed
 controls remain preserved; the corrected suite is tested before publication.
+
+The corrected bit and thunk proofs completed in job 688. The initial Native
+step built `bbefef00e3`; the fixed-sample target itself depends on Native and
+rebuilt the sole image after the committed control-register extension. Thus
+the fixed sample, subsequent controls, both cohorts and CPU comparison actually
+use **`5e357c9eee`**, not the wrapper's initial kernel line. The extra build is
+retained in `steps-kops-thunk-identity-20261113/verified-source-controls.log`.
+Future batches keep kernel edits stable across all Native-dependent targets.
+
+| New native semantics | Transfer and limit |
+|---|---|
+| BSF / BSR, TZCNT / LZCNT, 32 and 64 bits | Scalar inputs; bounded result for nonzero inputs or feature-defined zero behavior. Undefined zero results require an initialized scalar destination and remain unbounded. |
+| Register BT and read-only memory BT | Register indices wrap within the operand; memory indices must fit the proven scalar word. Memory is read without a write transfer. SETcc plus MOVZX yields a Boolean scalar. |
+| Register-preserving CALL thunk | Match the resident balanced save/call/restore/RET body and a no-argument void C callee. Preserve GPRs, retain Native option C/D obligations and original machine bytes. |
+
+All sixteen corrected bit controls passed in five seconds: twelve verified,
+four rejected. All eight thunk controls passed in four seconds: two verified,
+six rejected. They cover an ordinary C call, target offset, extra instruction,
+global definition shadowing, a false output declaration and scalar-as-pointer
+use. The shadowing control caught a real proof/native mismatch in job 686:
+temporary preserving proof regions hid a record-owned definition from the
+first identity matcher. The corrected matcher examines the retained native
+records, including hidden proof regions, and agrees with the existing JIT's
+record-definition precedence over kallsyms. It uses no target-name allowlist.
+
+| Job 688 source cohort | Prepared entries | Verified | Rejected | Incomplete | Infrastructure | Gains / losses | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Complete bit-operation family | 26 | 3 | 23 | 0 | 0 | 3 / 0 | 14 |
+| CALL incident family | 2,494 | 107 | 2,346 | 41 | 0 | 107 / 0 | 240 |
+
+The CALL ranking selects 2,501 original definitions; seven are absent from
+current preparation and are not counted as executed or gained. Both cohorts
+were reprepared through the existing shared Source/import pipeline, including
+the private literal repair. The CALL cohort includes mixed opcode templates;
+its gain is cumulative on the tested image rather than an isolated causal
+estimate for the thunk matcher. The bit cohort's remaining failures are ordinary
+pointer/scalar or offset refusals; the largest CALL diagnostics are likewise
+ordinary scalar accesses and nullable per-CPU pointer arithmetic. These are
+separate from final native-marker refusals.
+[bits-subset.csv](bits-subset.csv) and [thunk-subset.csv](thunk-subset.csv) retain
+every comparison. Cohort counts overlap and are never added to the complete
+corpus count.
+
+The same job passed **53 source forms**, two feature states and 1,024 inputs per
+state: **108,544 CPU comparisons, zero mismatches**. Both new thunk forms execute
+normally verified programs, including preserved values across the actual call.
+Ten forms now use the verified tier, giving 20,480 comparisons; the other 43
+forms give 88,064 trusted-tier comparisons. Raw evidence is
+`raw/kops-fidelity-20261113-thunk-identity/`. Observation and source-context
+limits remain those of the earlier CPU experiment.

@@ -37,3 +37,7 @@ b45c634aaf,667,exchange_controls,10,6,6,4,0,0,5,pass
 b45c634aaf,667,condition_controls,8,6,6,2,0,0,6,pass
 b45c634aaf,667,exchange_source_subset,75,,11,64,0,0,27,11_verified_gains_zero_losses
 81b1d94c58,685,port_source_subset,131,,36,92,3,0,33,36_verified_gains_zero_losses_mixed_cohort
+5e357c9eee,688,bits_controls,16,12,12,4,0,0,5,pass
+5e357c9eee,688,thunk_controls,8,2,2,6,0,0,4,pass
+5e357c9eee,688,bits_source_subset,26,,3,23,0,0,14,3_verified_gains_zero_losses
+5e357c9eee,688,thunk_incident_source_subset,2494,,107,2346,41,0,240,107_verified_gains_zero_losses_mixed_cohort

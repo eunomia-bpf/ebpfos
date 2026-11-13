@@ -1,0 +1,27 @@
+function,before,after,first_diagnostic
+sched_balance_find_dst_cpu,rejected,rejected,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+irq_matrix_alloc,rejected,rejected,"R5 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+reserve_irq_vector_locked,rejected,rejected,R7 cannot write into rdonly_untrusted_mem
+__kmalloc_noprof,rejected,rejected,R8 is ptr_list_head invalid negative access: off=-16
+intel_pmu_pebs_event_update_no_drain,rejected,rejected,R1 invalid mem access 'scalar'
+irq_matrix_reserve_managed,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+__kmalloc_node_noprof,rejected,rejected,R8 is ptr_list_head invalid negative access: off=-16
+cpu_show_common,rejected,rejected,"R4 is ptr_cpuinfo_x86 invalid variable offset: off=48, var_off=(0x0; 0x1ffffff8)"
+tracer_alloc_buffers,rejected,rejected,R2 cannot write into rdonly_mem
+__kmalloc_node_track_caller_noprof,rejected,rejected,R8 is ptr_list_head invalid negative access: off=-16
+subcaches_show,rejected,verified,no terminating verifier diagnostic
+allocate_trace_buffer,rejected,rejected,R0 invalid mem access 'scalar'
+consistent_dma_mask_bits_show,rejected,verified,no terminating verifier diagnostic
+dma_mask_bits_show,rejected,verified,no terminating verifier diagnostic
+ring_buffer_poll_remote,rejected,rejected,"R9 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+x86_vector_deactivate,rejected,rejected,infinite loop detected at insn 4
+vmemmap_alloc_block,rejected,rejected,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed
+idr_get_free,rejected,rejected,R0 invalid mem access 'scalar'
+per_cpu_count_show,rejected,rejected,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed
+alloc_pebs_buffer,rejected,rejected,"R2 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+kmalloc_nolock_noprof,rejected,rejected,R2 invalid mem access 'scalar'
+dma_free_pages,rejected,rejected,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed
+ext4_block_group_meta_init,rejected,rejected,R1 invalid mem access 'scalar'
+ext4_attr_show,rejected,rejected,value -2147483648 makes trusted_ptr_ pointer be out of bounds
+ext4_orphan_get,rejected,rejected,R2 invalid mem access 'scalar'
+fib_insert_alias,rejected,rejected,recursive call from replace() to resize()
