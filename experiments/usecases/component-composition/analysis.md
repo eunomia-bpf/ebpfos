@@ -3344,3 +3344,31 @@ other.
 `ipc__msgque` (`Can't create queue: -N` on the right, absent on the left, and
 absent in the published pass) is reported as unreproduced rather than as a
 pass.
+
+### Which network body each cgroup published, by JIT image length (2026-11-13)
+
+The witness table says the network body hits 0 of 3 on the left and 3 of 3 on
+the right. The transactions and loader logs say *which body* each side had,
+without guessing:
+
+| scope | package loaded | JIT image | witnessed |
+|---|---|---:|---|
+| left (holds the variant) | `changed/…/object-0.o` | 526 B at `ffffffffa00001a4` | **0 of 3** |
+| right (keeps the image's) | `image/…/object-0.o` | 522 B at `ffffffffa00001b4` | **3 of 3** |
+
+Both are published through `kernel_rule` and both are restored; both are
+`verified` tier with `verified_error 0`. So this is not a failed publication.
+The two bodies differ by four bytes — the agent's 576-byte source compiled to
+a 526-byte image, the image's own to 522 — and the breakpoint at the *left*
+address never fires while the one at the right address always does.
+
+That makes the missing hit a statement about **which body ran**, and the answer
+is the image's own body, three times, in the cgroup where the variant was
+published. Two candidate causes remain and are named rather than decided: the
+connect path taken by the left application's traffic does not reach
+`inet_hash_connect` (a direct call site, so this is about *its* traffic), or
+the 526-byte body's entry is not the address the breakpoint was placed at
+because the publication moved the entry. The neutral-listener workload added
+for KOPS's third point exists to separate exactly these: both applications now
+open fresh connections to a server outside both scopes, from inside their own
+cgroup.
