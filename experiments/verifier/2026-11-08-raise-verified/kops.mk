@@ -116,3 +116,7 @@ kops-exchange-subset:
 	  --tree $(T) --assembly-group $(RAW)/kops-ranking-$(KOPS_RUN) --baseline $(KOPS_BASELINE) \
 	  --assembly-opcode XCHG64rm,XCHG32rm,XADD64rm,XADD32rm,CMPXCHG64rm,CMPXCHG32rm \
 	  --output $(RAW)/kops-exchange-subset-$(KOPS_RUN)
+.PHONY: kops-condition-controls
+kops-condition-controls:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --kops-controls --kops-family conditions --output $(RAW)/kops-condition-controls-$(KOPS_RUN)
