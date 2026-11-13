@@ -1202,11 +1202,19 @@ its exact aligned-word path and each memory instruction's byte-tail or
 remaining-word recovery. Job 777 attempted its sole Native rebuild but
 failed after 186 seconds at objtool processing `.vmlinux.export.o`:
 `elf_open_read: gelf_getehdr failed: invalid 'Elf' handle`. Kbuild removed
-that failed build output itself. The retained producer command includes
-both `-fno-lto` and later `-flto`, followed by a relocatable LD wrapper
-invocation and objtool. The actual failed output was unavailable for
-inspection, so a bitcode/ELF mode mismatch is a candidate, not an established
-root cause. This shared-link failure was handed to VERIFIED with the exact
+that failed build output itself. The retained `.cmd` records a previous successful command, not the
+failed invocation: its LD conversion step cannot be assumed to have run in
+the failure. The actual failed output was unavailable for inspection.
+Subsequent inspection found that `build/.config`, `include/config/auto.conf`
+and `include/generated/autoconf.h` were all rewritten at 22:31:08 during
+this Native build, changing to GCC 13.3 and `CONFIG_LTO_NONE`. The tracked
+configuration still requires Clang 18 and full Clang LTO. Kbuild defines
+`cmd_ld_single`, the IR-to-ELF conversion before objtool, only under
+`CONFIG_LTO_CLANG` (`scripts/Makefile.lib:245`). This configuration drift
+can therefore suppress conversion in an inner make while its outer Clang
+invocation still emits bitcode. The concurrent configuration writer remains
+unidentified; neither a defective LD-wrapper output nor a corrupt opcode
+proof is established by this failure. This shared-link failure was handed to VERIFIED with the exact
 command and log. No retry deletes an output or bypasses objtool.
 
 No fixed sample or processor run with `clearcpuid=erms` executed in job
