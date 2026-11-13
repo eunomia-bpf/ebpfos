@@ -5923,6 +5923,24 @@ walked: `free_init_pages` → `free_reserved_area` → `__free_reserved_area` �
 `free_reserved_page` → `__free_frozen_pages`, where the allocator's
 `_raw_spin_trylock`/`_raw_spin_unlock` live.
 
+**The chain is now localised one level further.** Job 782 armed
+`free_init_pages`, `free_reserved_area`, `__free_frozen_pages`, `mark_rodata_ro`
+and the BUG together (1,024 stops):
+
+| site | IF set | IF clear |
+|---|---|---|
+| `free_init_pages` | 1 | 1 |
+| `free_reserved_area` | 1 | 1 |
+| **`__free_frozen_pages`** | 750 | **269** |
+| `mark_rodata_ro` | — | (entered clear, job 778) |
+
+So `free_init_pages` and `free_reserved_area` are **entered with the flag on**,
+and the clear appears inside `__free_frozen_pages`, which is called **once per
+page** (1,019 stops) and is where the page allocator's `_raw_spin_trylock` and
+`_raw_spin_unlock` live. It is not yet established *which* of those calls leaves
+the flag off — only that this per-page call is the first place in the chain where
+a clear is observed.
+
 One caution about that run: `set_memory_nx` and `mark_rodata_ro` are reached by
 **direct** calls, so `RBX` at those stops is not a callee pointer (it reads like
 a return address), and the four `set_memory_nx` stops cannot be paired the way
