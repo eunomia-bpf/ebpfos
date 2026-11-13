@@ -58,6 +58,28 @@ root (`run.py`), so the next LTP run measures those cases instead of its own
 setup. Whether they then pass, and whether they pass identically on both arms,
 is the next run's answer and is not claimed here.
 
+**Measured on the Native arm** (`ltp-passwd-20261113`, the same 214 cases with
+the file present): `rc 0` rose from 155 to **200**, and `rc 2` fell from 48 to
+**7**. So **41 of the 48 were the missing user** and now pass; 7 fail for other
+reasons, each named in its own output:
+
+| case | its own message |
+|---|---|
+| `chmod07` | `TBROK: getgrnam(daemon) failed` — a **group** entry, not a user |
+| `ftruncate04` | `TBROK: Cannot parse kernel .config` |
+| `creat07`, `creat07_child` | `TBROK: LTP_IPC_PATH is not defined` |
+| `open12`, `fcntl07` | `TBROK: execlp() failed` |
+| `unlink09` | `TBROK: Inode attributes not supported` |
+
+So the guest needs a `/etc/group` beside `/etc/passwd` for `chmod07`, and the
+other six are separate environment gaps (a parseable config, `LTP_IPC_PATH`, and
+whatever `execlp` needs) rather than one cause.
+
+The **aot arm of that run could not complete**: it boots the 15:13 artifact,
+which panics before userspace, so `run.py` raised `guest incomplete` for `aot`
+after native finished. That is the known image defect, not the passwd change —
+and it also means this run says nothing about arm-versus-arm agreement.
+
 Together with the kselftests (`../kselftest/analysis.md`, 125 of 125
 identical) this is 339 independent cases of the syscall interface with no
 observable difference between the two kernels.
