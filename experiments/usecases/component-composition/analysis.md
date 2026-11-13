@@ -4944,9 +4944,13 @@ natives, so the population is about 8,700 trapping stubs.
 A second sample of 120 of the same population gives 65 trapping (54 %), with
 the same mix, so it is ~half the image and not a property of one naming family.
 
-**Within one function the split is exact, not random.** Every
-`.__bpf_native_change_page_attr_set_clr*` symbol in the image, grouped by its
-copy suffix (11 batches, 41 copies per suffix):
+**Within one function the split is exact, not random.** The symbol name is
+`.__bpf_native_{function}_{sequence}_{index}` (`tools/aot/native_sequence.py:91`),
+where `sequence` counts the JIT's exported native sequences — one per program —
+and `index` is the ELF symbol index. So the two numbers below are the
+**program sequence** and the symbol, and the trap tracks the *sequence*, not
+the symbol. Every `.__bpf_native_change_page_attr_set_clr*` symbol in the
+image, grouped by that suffix (11 batches, 41 copies per suffix):
 
 | copy suffix | first instruction | count |
 |---|---|---|
@@ -4959,8 +4963,8 @@ copy suffix (11 batches, 41 copies per suffix):
 | `_4_1` | code | 41 |
 | `_4_2` | code | 41 |
 
-123 copies trap and 205 are code, and *which* copies trap is fixed by the
-suffix, not by chance. Meanwhile the compiled bodies themselves —
+123 symbols trap and 205 are code, and *which* sequences trap is fixed — 0, 1
+and 3 in every batch, while 4 does not — rather than varying by chance. Meanwhile the compiled bodies themselves —
 `__ebpfos_scalar_computation.__change_page_attr_set_clr.{1,2,3}__batch_…` and
 the unsuffixed one — all start with real code (`nopl`).
 
