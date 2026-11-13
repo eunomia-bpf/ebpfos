@@ -5105,10 +5105,22 @@ artifact** boots past the trap:
 | job 756 | `rodata=off` | **no** | yes — `RODATA_PROBE complete` and `RT_COMPONENT_COMPLETE`, 12,295-byte serial |
 | export-set census | default | 17,562 of 17,562 panic | — |
 
-The recorded result (`raw/rodata-probe-20261113b/result.json`) shows the
-parameter in the booted command line (`… rootfstype=ramfs rodata=off`), no
-`Kernel panic`, and the completion marker. So this image is usable for
+The recorded boot command (`raw/rodata-probe-20261113b/probe-command.json.gz`)
+carries `-kernel …/inputs/aot.bzImage` with
+`-append … rootfstype=ramfs rodata=off`, and the guest's own transcript
+(`probe-serial.log.gz`, 9,267 bytes compressed, 12,295 expanded) contains
+`RODATA_PROBE begin`, the booted command line, `RODATA_PROBE complete` and
+`RT_COMPONENT_COMPLETE`, with **no** `Kernel panic`. So this image is usable for
 measurements that do not need `mark_rodata_ro`, without a rebuild.
+
+One bookkeeping note, because the receipt says otherwise: job 756's receipt
+reads `Failed` in three seconds, and that verdict is the probe script's exit
+code, not the guest's. The first version of the script parsed `guest()`'s return
+value as console text when it is the archive, so it printed an empty result and
+exited 1 — while the guest it had launched booted fine and wrote the transcript
+quoted above. The evidence for the claim is therefore the command file and the
+serial, not the receipt; the script now reads the recorded
+`<label>-serial.log.gz` and would report this run correctly.
 
 **What a number taken this way is worth, stated with it.** `rodata_enabled`
 gates only that one branch, so the kernel is otherwise the same build; what
