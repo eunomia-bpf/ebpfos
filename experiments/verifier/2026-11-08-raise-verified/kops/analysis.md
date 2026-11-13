@@ -1168,3 +1168,31 @@ harness now grows its log to the kernel-reported `log_true_size` and retries
 the normal load before considering a trusted fallback. The follow-up's
 actual verdict will replace this diagnostic limitation when it completes;
 these earlier results and raw logs remain retained.
+
+Job 776 resolves the log-allocation limitation on the unchanged 22:01
+Native image (`372152f415`): both large CALL copy/fill programs verify
+normally. Their kernel-reported log sizes are 169,478 and 169,093 bytes;
+the earlier 32-KiB allocation alone prevented a successful normal load.
+The existing harness now uses that reported length, preserving the normal
+load's actual result before trying the trusted tier. No verifier rule was
+changed to recover these two fixture admissions.
+
+This run includes the new 108th form: a copy starts eight initialized bytes
+before a real vmalloc guard page, then recovers a read fault when its count
+crosses that boundary. Count ranges from zero through 128, and the harness
+compares the entire original/compiled input objects, returned remainder,
+callee-save registers and interrupt state. Both oracles share the same
+initialized prefix; the guard is real rather than a fabricated pointer
+extent. This form uses the trusted tier after the normal load refuses its
+scalar source address; it is bounded fault-recovery execution evidence,
+not normal verification of that source contract.
+
+All 221,184 processor comparisons agree in 33 seconds: 60 normally verified
+forms contribute 122,880 comparisons, and 48 trusted forms contribute
+98,304. The earlier 107-form results remain recorded. These are form counts
+inside the hardware fixture, not additional verified-source definitions.
+The runtime capture is `raw/kops-fidelity-20261113-rep-log-size/`.
+The wrapper printed the then-current source checkout `9a9f07f9c8`, which
+had not yet rebuilt Native; that printed source revision does not change
+the image used by job 776. The subsequent sole Native rebuild and
+`clearcpuid=erms` comparison test the MOVSQ arm separately.
