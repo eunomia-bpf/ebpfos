@@ -5797,7 +5797,26 @@ one at `0xffffffff81206a2e` — the `call *%rbx` — with `EFLAGS` bit 9
 function,
 `0xffffffff82faca90` = `__initstub__kmod_core__518_2280_init_hw_perf_eventsearly`.
 
-Three things this establishes, and one it does not:
+Job 769 then armed only the check and the BUG, and its **64 stops are all at
+`0xffffffff81206b1e` with IF clear**. That closes the loop with job 768 and with
+the WARN's own `EFLAGS` of `0x10283` (IF set), because the code order at that
+site is:
+
+```
+…b45: call strlcat            # build "disabled interrupts "
+…b4a: sti                      # the repair
+…b4b: movzbq -0x2e0(%r12),%rsi
+…b54: test %esi,%esi
+…b56: je   …b71
+…b58: <the WARN body>
+```
+
+So the flag is clear **until `sti` at `…b4a`**, the repair runs, and the WARN
+that prints `0x10283` is emitted **after** it. The three measurements now agree:
+clear at initcall entry (768), clear at the check on arrival (769), set in the
+WARN's own dump (762) because the repair sits between them.
+
+Three things the 768 trace establishes, and one it does not:
 
 - The three-site comparison is **mechanically possible** in this image: hardware
   breakpoints are available at all four addresses, including the BUG.
