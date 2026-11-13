@@ -61,16 +61,18 @@ def aot_lifetime(tree, output):
     print('Native-record AOT readback and close: 8 independent owners passed', flush=True)
 
 
-def assembly_group(tree, output, report, baseline, opcode):
+def assembly_group(tree, output, report, baseline, opcode, requires=None):
     """Reverify a complete source-opcode family using retained prepared objects."""
     from tools.aot.prepare import pool_labels
     output.mkdir(parents=True, exist_ok=True)
     selected = set()
     opcodes=set(opcode.split(','))
+    required=set(requires.split(',')) if requires else set()
     for page in sorted(report.glob('definitions*.csv')):
         for row in csv.DictReader(page.open()):
             present=set(row['mc_opcodes'].split('; ')) if row['mc_opcodes'] else set()
-            if row['status'] == 'decoded' and present and present <= opcodes:
+            if (row['status'] == 'decoded' and present and present <= opcodes and
+                (not required or present & required)):
                 selected.add(row['function'])
     if not selected:
         raise ValueError('source inventory has no complete '+opcode+' family')
@@ -108,9 +110,11 @@ def kops_controls(tree, output, family='ud2'):
     commands=[]
     fixture={'ud2':'kops_controls.c','percpu':'kops_percpu_controls.c',
              'preserving':'kops_preserving_controls.c','lea':'kops_lea_controls.c',
-             'rmw':'kops_rmw_controls.c','percpu_indirect':'kops_percpu_indirect_controls.c'}[family]
+             'rmw':'kops_rmw_controls.c','percpu_indirect':'kops_percpu_indirect_controls.c',
+             'percpu_rmw':'kops_percpu_rmw_controls.c','alternatives':'kops_alternatives_controls.c'}[family]
+    cases=range(12 if family=='alternatives' else 10)
     definitions=[]
-    if family=='percpu_indirect':
+    if family in ('percpu_indirect','percpu_rmw'):
         command=[str(tree/'build/tools/bpf/bpftool/bpftool'),'-j','btf','dump',
                  'file',str(tree/'inputs/native.btf'),'format','raw']
         types=json.loads(subprocess.check_output(command))['types']
@@ -131,8 +135,8 @@ def kops_controls(tree, output, family='ud2'):
             subprocess.run(command,check=True)
         return obj,entry,[frontend,backend]
     files,plan={},[]
-    with ThreadPoolExecutor(max_workers=min(10,os.cpu_count() or 1)) as workers:
-        for obj,entry,steps in workers.map(build,range(10)):
+    with ThreadPoolExecutor(max_workers=min(len(cases),os.cpu_count() or 1)) as workers:
+        for obj,entry,steps in workers.map(build,cases):
             commands+=steps
             files[obj.name]=obj
             plan.append('\t'.join((obj.name,entry,entry,'auto','-')))
@@ -150,6 +154,7 @@ def kops_controls(tree, output, family='ud2'):
     expected=(['verified','verified','verified','verified','rejected','verified','rejected','rejected','verified','rejected']
               if family=='ud2' else ['verified']*6+['rejected']*4 if family=='percpu'
               else ['verified']*8+['rejected']*2 if family=='preserving'
+              else ['verified']*6+['rejected']*6 if family=='alternatives'
               else ['verified']*6+['rejected']*4)
     actual=[row['status'] for row in rows]
     (output/'receipt.json').write_text(json.dumps(dict(expected=expected,actual=actual),indent=2)+'\n')
@@ -157,7 +162,7 @@ def kops_controls(tree, output, family='ud2'):
         raise AssertionError([(i,row['status'],row['first_diagnostic']) for i,row in enumerate(rows)])
     if family=='ud2' and 'scalar' not in rows[7]['first_diagnostic']:
         raise AssertionError('UD2 granted a scalar address a pointer capability')
-    print(family+' KOperation controls: 10 expected normal-verifier verdicts',flush=True)
+    print(family+' KOperation controls: '+str(len(cases))+' expected normal-verifier verdicts',flush=True)
 
 
 def field_group(tree, output, report, baseline, rank=0):
@@ -369,15 +374,16 @@ def main():
     parser.add_argument('--field-rank', type=int, default=0)
     parser.add_argument('--assembly-group', type=Path)
     parser.add_argument('--assembly-opcode', default='TRAP')
+    parser.add_argument('--assembly-requires')
     parser.add_argument('--kops-controls', action='store_true')
-    parser.add_argument('--kops-family', choices=('ud2','percpu','preserving','lea','rmw','percpu_indirect'), default='ud2')
+    parser.add_argument('--kops-family', choices=('ud2','percpu','preserving','lea','rmw','percpu_indirect','percpu_rmw','alternatives'), default='ud2')
     args = parser.parse_args()
     if args.aot_lifetime:
         aot_lifetime(args.tree.resolve(), args.output.resolve())
         return
     if args.assembly_group:
         assembly_group(args.tree.resolve(),args.output.resolve(),args.assembly_group.resolve(),
-                       args.baseline.resolve(),args.assembly_opcode)
+                       args.baseline.resolve(),args.assembly_opcode,args.assembly_requires)
         return
     if args.kops_controls:
         kops_controls(args.tree.resolve(),args.output.resolve(),args.kops_family)
