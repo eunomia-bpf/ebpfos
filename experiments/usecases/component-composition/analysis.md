@@ -3086,3 +3086,36 @@ The workload runs four state operations in every phase
 
 So every pass criterion in C1's row has a measurement from one boot, and the
 descriptor one now has a count (21 of 21) rather than a claim.
+
+### Per-phase admission tier of the three agent variants (measured 2026-11-13)
+
+The tier is in each phase's own transaction record
+(`guest/<phase>.transaction.json.gz`, field `loaded_programs`), so this is
+read rather than inferred. Across the corrected 18 phases of
+`agent-net6-20261113`:
+
+| component | family | phases | tier | verifier's own words |
+|---|---|---|---|---|
+| `inet_hash_connect` | network | 6 of 18 (3 rounds, both cgroups) | **verified** | `verified=1 trusted=0`, error 0 |
+| `alloc_pid` | scheduler | 6 of 18 | trusted | `-EACCES`, `R6 invalid mem access 'trusted_ptr_or_null_'`, `processed 4 insns` |
+| `filemap_get_entry` | file path | 6 of 18 | trusted | `-EINVAL`, `program of this type cannot use helper bpf_unspec#0`, `processed 10 insns` |
+
+So the composition claim's three families split two ways: the **network**
+variant is admitted by the verifier and published as verified BPF, while the
+**scheduler** and **file-path** variants compile, pass the strict judge (one
+method body differs in each) and publish for their own cgroup through the
+trusted tier. The per-cgroup scoping, the continuation, the descriptor
+crossing and the deferred work hold identically on both tiers — what differs is
+which tier the verifier admitted.
+
+Both refusals are the classes already recorded in this file: `bpf_unspec#0` is
+the variadic static-call trap that stops at `processed 10 insns`, and
+`trusted_ptr_or_null_` is an R6 type refusal at the function's first memory
+access after `processed 4 insns`. Neither is a size or a packaging fault this
+time: both objects loaded and published.
+
+**What this changes in the paper's wording**: "each variant is admitted by the
+verifier" holds for one of the three families today, and the other two are
+honest trusted-tier publications at the same scope granularity. The experiment
+still shows per-scope composition of changed method bodies across all three
+families; the tier column is the part that must be stated.
