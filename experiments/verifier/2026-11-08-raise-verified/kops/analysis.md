@@ -212,3 +212,24 @@ the original complete baseline. This replaces the cohort's previous total;
 it is not an additional full-corpus count. Dedicated recovery metadata boundary
 controls are added alongside the mechanism and run separately in KVM.
 
+The dedicated MSR metadata controls (job 662, actual Native `63eedfb304`)
+passed all eight expected verdicts in five seconds: the unchecked read/write
+forms load; wrong handler type, midpoint recovery/source, non-MSR instruction,
+extra handler flags and external recovery stay refused. The checkout shown by
+the wrapper had already advanced; that is not the image loaded by this job.
+
+Native `87c7b6884f` passed the fixed sample and ten flags controls: six accepted
+and four refused loads in four seconds. Balanced PUSHF/POP returns an unknown
+64-bit scalar, and balanced PUSH/POPF consumes flags while preserving BPF
+registers. The private native stack slot disappears before control returns;
+no BPF stack cell or address capability is produced. IRQ-save's following CLI
+retains its original CPU-context effect. Unbalanced streams, operand-size
+changes and dereferencing the scalar result remain outside the proof.
+
+Job 663's incident flags cohort completed in 105 seconds: **24 verified**,
+189 rejected, 90 incomplete and 53 infrastructure failures out of 356 entries.
+The complete baseline rejected all 356, giving **24 gains and zero losses**.
+[flags-subset.csv](flags-subset.csv) retains each verdict. This incident cohort
+can overlap other source families; totals are not additive. The same built
+kernel contains the pending scalar arithmetic/bit-update and port rules;
+their own focused verdicts are reported only after their separate jobs finish.

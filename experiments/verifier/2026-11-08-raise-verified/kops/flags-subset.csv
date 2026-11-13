@@ -1,0 +1,357 @@
+function,before,after,first_diagnostic
+__tasklet_schedule_common,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+queue_work_node,rejected,rejected,invalid func unknown#1592
+rq_attach_root,rejected,rejected,R7 !read_ok
+call_rcu,rejected,rejected,R1 cannot write into rdonly_untrusted_mem
+x86_gsbase_write_cpu_inactive,rejected,rejected,invalid func unknown#2016
+multi_cpu_stop,rejected,rejected,infinite loop detected at insn 66
+perf_trace_buf_update,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+rethook_recycle,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+bpf_map_alloc_pages,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+bpf_rb_root_free,rejected,rejected,invalid func unknown#1344
+htab_lru_map_update_elem,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+bpf_lru_push_free,rejected,rejected,"invalid access to memory, mem_size=64 off=524280 size=8"
+__stack_map_get,rejected,rejected,invalid func unknown#1344
+iret_to_self,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+perf_event_aux_pause,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+rht_deferred_worker,rejected,rejected,invalid func unknown#592
+acpi_ds_create_field,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '_acpi_module_name.24190'.
+acpi_ev_data_table_region_setup,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+acpi_ut_copy_eobject_to_iobject,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '_acpi_module_name.25394'.
+tsc_refine_calibration_work,rejected,verified,no terminating verifier diagnostic
+__handle_irq_event_percpu,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+call_rcu_tasks,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+ring_buffer_free_read_page,rejected,rejected,R3 invalid mem access 'scalar'
+htab_lru_map_delete_elem,rejected,rejected,invalid func unknown#1344
+get_page_from_freelist,rejected,rejected,math between trusted_ptr_ pointer and register with unbounded min value is not allowed
+refill_sheaf,rejected,rejected,R9 is ptr_list_head invalid negative access: off=-16
+simple_xattr_set,rejected,rejected,R5 invalid mem access 'scalar'
+acpi_ut_copy_iobject_to_iobject,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '_acpi_module_name.25394'.
+acpi_ut_evaluate_object,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '_acpi_module_name.25661'.
+start_kernel,rejected,rejected,R1 cannot write into rdonly_untrusted_mem
+do_arch_prctl_64,rejected,rejected,invalid func unknown#1048
+probe_page_size_mask,rejected,rejected,R2 cannot write into rdonly_mem
+preempt_schedule,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+_raw_write_lock_irqsave,rejected,rejected,invalid func unknown#1344
+synchronize_rcu,rejected,rejected,infinite loop detected at insn 41
+__htab_map_lookup_and_delete_batch,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+arena_alloc_pages,rejected,rejected,invalid func unknown#1344
+perf_event_exec,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+simple_xattrs_free,rejected,rejected,"R9 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+pidfs_add_pid,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+acpi_ex_store_buffer_to_buffer,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+acpi_ut_execute_CID,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.2.25913'.
+nmi_cpu_backtrace,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.33045'.
+intel_pmu_handle_irq,rejected,rejected,R0 !read_ok
+speculation_ctrl_update,rejected,verified,no terminating verifier diagnostic
+native_stop_other_cpus,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+do_kern_addr_fault,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+vprintk_store,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+write_marker_to_buffer,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+perf_swevent_event,rejected,rejected,invalid func unknown#1352
+lru_add_drain_cpu,rejected,rejected,"R7 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+acpi_ds_call_control_method,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.26134'.
+acpi_ev_create_gpe_block,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.26134'.
+acpi_ex_store_string_to_string,rejected,rejected,R0 invalid mem access 'scalar'
+acpi_ut_initialize_buffer,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+acpi_ut_execute_CLS,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.3.25916'.
+get_random_u64,rejected,rejected,"R2 is ptr___percpu_layout invalid variable offset: off=0, var_off=(0x23c00; 0x1f8)"
+intel_pmu_snapshot_arch_branch_stack,rejected,verified,no terminating verifier diagnostic
+identify_cpu,rejected,rejected,"invalid access to memory, mem_size=336 off=336 size=1"
+leave_mm,rejected,rejected,invalid func unknown#456
+preempt_schedule_notrace,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+resched_cpu,rejected,rejected,"R8 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+cpu_curr_snapshot,rejected,rejected,"R7 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+sched_cpu_dying,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.3.29357'.
+sched_clock_idle_wakeup_event,rejected,verified,no terminating verifier diagnostic
+trace_clock_global,rejected,verified,no terminating verifier diagnostic
+ring_buffer_consume,rejected,rejected,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+trace_dump_stack,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+__trace_array_vprintk,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+copy_map_value_locked,rejected,rejected,R2 invalid mem access 'untrusted_ptr_or_null_'
+arena_vm_fault,rejected,rejected,R2 invalid mem access 'scalar'
+wb_writeout_inc,rejected,verified,no terminating verifier diagnostic
+gup_fast_fallback,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+___slab_alloc,rejected,rejected,R8 is ptr_list_head invalid negative access: off=-16
+pidfs_remove_pid,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+acpi_ns_initialize_devices,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.24907'.
+acpi_ns_internalize_name,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+acpi_buffer_to_resource,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+get_random_u32,rejected,rejected,"R2 is ptr___percpu_layout invalid variable offset: off=0, var_off=(0x23c00; 0xfc)"
+pci_check_type1,rejected,verified,no terminating verifier diagnostic
+intel_pmu_snapshot_branch_stack,rejected,verified,no terminating verifier diagnostic
+native_calibrate_cpu_early,rejected,rejected,invalid func unknown#1376
+default_send_IPI_single_phys,rejected,rejected,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+switch_mm_irqs_off,rejected,rejected,invalid func unknown#456
+flush_tlb_local,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+work_grab_pending,rejected,rejected,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+parse_args,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.33045'.
+generic_handle_irq_safe,rejected,verified,no terminating verifier diagnostic
+htab_map_update_elem,rejected,rejected,invalid func unknown#1344
+__htab_map_lookup_and_delete_elem,rejected,rejected,invalid func unknown#1344
+ct_irq_enter_irqson,rejected,rejected,R8 !read_ok
+__kmem_cache_shutdown,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+bio_alloc_irq_cache_splice,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+acpi_install_sci_handler,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+acpi_ex_system_memory_space_handler,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.26134'.
+acpi_hw_derive_pci_id,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.25027'.
+acpi_ns_externalize_name,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.26134'.
+acpi_tb_resize_root_table_list,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.26134'.
+get_random_u16,rejected,rejected,"R2 is ptr___percpu_layout invalid variable offset: off=0, var_off=(0x23c00; 0x7e)"
+pci_check_type2,rejected,rejected,R0 !read_ok
+amd_pmu_v2_snapshot_branch_stack,rejected,incomplete,BPF program is too large. Processed 32000001 insn
+default_send_IPI_mask_sequence_phys,rejected,rejected,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+__schedule_bug,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.33045'.
+rcu_all_qs,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+trace_vbprintk,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+irq_work_run_list,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+bpf_spin_lock,rejected,rejected,invalid func unknown#1344
+bpf_iter_task_vma_new,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+htab_map_delete_elem,rejected,rejected,invalid func unknown#1344
+bpf_stackmap_extract,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+native_local_irq_save,rejected,verified,no terminating verifier diagnostic
+ct_irq_exit_irqson,rejected,rejected,invalid func unknown#4560
+free_one_page,rejected,rejected,"R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+acpi_ds_create_walk_state,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+acpi_ev_execute_reg_method,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '_acpi_module_name.25958'.
+acpi_ut_allocate_object_desc_dbg,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.26134'.
+oops_begin,rejected,verified,no terminating verifier diagnostic
+do_sync_core,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+tsc_restore_sched_clock_state,rejected,rejected,invalid func unknown#888
+cpu_init_exception_handling,rejected,rejected,"R2 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+default_send_IPI_mask_allbutself_phys,rejected,rejected,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+make_task_dead,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+generic_handle_domain_irq_safe,rejected,verified,no terminating verifier diagnostic
+bpf_timer_start,rejected,rejected,R1 invalid mem access 'scalar'
+pcpu_freelist_push,rejected,verified,no terminating verifier diagnostic
+unit_alloc,rejected,rejected,invalid func unknown#888
+arena_free_worker,rejected,rejected,invalid func unknown#1344
+serial8250_console_write,rejected,incomplete,load worker ended during this load (signal 9)
+dump_stack_lvl,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+objpool_fini,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+start_thread,rejected,rejected,invalid func unknown#1296
+text_poke_early,rejected,rejected,"R2 pointer arithmetic on mem_or_null prohibited, null-check it first"
+preempt_schedule_irq,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+console_flush_all,rejected,rejected,R2 invalid mem access 'ptr_or_null_'
+rcu_core,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+ring_buffer_alloc_read_page,rejected,rejected,"R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+bpf_async_cancel_and_free,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+bpf_timer_cancel,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+perf_output_sample,rejected,rejected,R6 cannot write into rdonly_untrusted_mem
+blk_execute_rq_nowait,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+rhashtable_insert_slow,rejected,rejected,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+acpi_os_create_semaphore,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+acpi_ev_install_gpe_handler,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.3.26126'.
+acpi_ns_create_node,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+acpi_ut_create_package_object,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '_acpi_module_name.25958'.
+cpu_init,rejected,rejected,invalid func unknown#2392
+__console_unlock,rejected,rejected,R7 !read_ok
+rcutree_report_cpu_starting,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+alloc_extra_elems,rejected,rejected,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+queue_stack_map_push_elem,rejected,rejected,invalid func unknown#1344
+unit_free,rejected,rejected,"invalid access to memory, mem_size=0 off=-8 size=8"
+__rmqueue_pcplist,rejected,rejected,"R8 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+acpi_ns_get_normalized_pathname,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.26134'.
+read_hpet,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+mm_release,rejected,rejected,invalid func unknown#1328
+stacktrace_trigger,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+htab_lru_map_delete_node,rejected,rejected,invalid func unknown#1344
+pcpu_freelist_pop,rejected,verified,no terminating verifier diagnostic
+native_load_gs_index,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+clockevents_update_freq,rejected,verified,no terminating verifier diagnostic
+flush_smp_call_function_queue,rejected,rejected,invalid func unknown#888
+acpi_ev_get_gpe_xrupt_block,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.2.26135'.
+acpi_ev_system_memory_region_setup,rejected,rejected,R7 invalid mem access 'scalar'
+acpi_ut_create_buffer_object,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '_acpi_module_name.25958'.
+native_apic_icr_write,rejected,verified,no terminating verifier diagnostic
+__htab_lru_percpu_map_update_elem,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+bpf_lru_pop_free,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+unit_free_rcu,rejected,rejected,"invalid access to memory, mem_size=0 off=-8 size=8"
+acpi_ut_create_string_object,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '_acpi_module_name.25958'.
+intel_pt_handle_vmx,rejected,verified,no terminating verifier diagnostic
+do_exit,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+sysrq_sched_debug_show,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.3.32436'.
+__down_trylock_console_sem,rejected,rejected,R7 !read_ok
+prepare_percpu_nmi,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+invoke_rcu_core,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+bpf_prog_put,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__bpf_ringbuf_reserve,rejected,rejected,invalid func unknown#1344
+__bpf_local_storage_insert_cache,rejected,rejected,invalid func unknown#1344
+__folio_batch_add_and_move,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+acpi_ut_install_interface,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+current_save_fsgs,rejected,rejected,invalid func unknown#888
+__static_call_update_early,rejected,rejected,invalid func unknown#1408
+cache_cpu_init,rejected,verified,no terminating verifier diagnostic
+switch_mm,rejected,verified,no terminating verifier diagnostic
+_raw_spin_lock_irqsave,rejected,rejected,invalid func unknown#1344
+rcu_read_unlock_strict,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+__trace_array_puts,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+trace_event_buffer_reserve,rejected,rejected,R1 invalid mem access 'scalar'
+bpf_get_kallsym,rejected,rejected,"R7 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+bpf_task_work_ctx_put,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+htab_map_update_elem_in_place,rejected,rejected,invalid func unknown#1344
+bpf_selem_link_map,rejected,rejected,invalid func unknown#1344
+ebpfos_ptview_read_native,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+perf_output_read,rejected,rejected,R4 invalid mem access 'scalar'
+acpi_ev_pci_config_region_setup,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.25027'.
+acpi_ps_alloc_op,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+gp_try_fixup_and_notify,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+pit_hpet_ptimer_calibrate_cpu,rejected,rejected,infinite loop detected at insn 38
+raise_softirq,rejected,rejected,invalid func unknown#888
+start_poll_synchronize_rcu_common,rejected,verified,no terminating verifier diagnostic
+__queue_map_get,rejected,rejected,invalid func unknown#1344
+bpf_selem_unlink,rejected,rejected,invalid func unknown#1800
+stack_map_delete_elem,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+acpi_ev_init_global_lock_handler,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.26134'.
+acpi_ex_allocate_name_string,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.26134'.
+acpi_ut_create_generic_state,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+acpi_decode_pld_buffer,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+acpi_extract_apple_properties,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.26175'.
+fpu__init_cpu_xstate,rejected,rejected,invalid func unknown#1344
+lapic_shutdown,rejected,verified,no terminating verifier diagnostic
+use_temporary_mm,rejected,rejected,invalid func unknown#888
+setup_log_buf,rejected,rejected,R1 invalid mem access 'scalar'
+nbcon_legacy_emit_next_record,rejected,rejected,R0 invalid mem access 'rdonly_untrusted_mem_or_null'
+dma_free_attrs,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+generic_exec_single,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+stop_machine_cpuslocked,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+__trace_bputs,rejected,rejected,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first"
+bpf_send_signal_common,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+rethook_try_get,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+bpf_find_vma,rejected,rejected,R9 invalid mem access 'scalar'
+perf_event_read_local,rejected,rejected,R0 !read_ok
+acpi_ns_build_prefixed_pathname,rejected,rejected,R1 invalid mem access 'scalar'
+load_trampoline_pgtable,rejected,rejected,invalid func unknown#1344
+x86_gsbase_read_cpu_inactive,rejected,rejected,invalid func unknown#2016
+__text_poke,rejected,rejected,R0 !read_ok
+text_poke_quiescent_update,rejected,rejected,invalid func unknown#456
+mp_irqdomain_alloc,rejected,rejected,R4 invalid mem access 'scalar'
+do_user_addr_fault,rejected,rejected,R6 invalid mem access 'ptr_or_null_'
+unuse_temporary_mm,rejected,rejected,invalid func unknown#1800
+print_cfs_rq,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.4.30662'.
+prb_reserve,rejected,rejected,The sequence of 65537 jumps is too complex.
+rcu_scheduler_starting,rejected,rejected,value -1374389534720 makes ptr_ pointer be out of bounds
+ftrace_dump_one,rejected,incomplete,BPF program is too large. Processed 32000001 insn
+bpf_list_head_free,rejected,rejected,invalid func unknown#1344
+acpi_ds_build_internal_buffer_obj,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '_acpi_module_name.24217'.
+acpi_ns_normalize_pathname,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+queue_delayed_work_on,rejected,rejected,invalid func unknown#888
+_raw_spin_rq_lock_irqsave,rejected,rejected,R7 !read_ok
+teardown_percpu_nmi,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+note_gp_changes,rejected,verified,no terminating verifier diagnostic
+unwind_deferred_request,rejected,rejected,The sequence of 65537 jumps is too complex.
+bpf_local_irq_save,rejected,verified,no terminating verifier diagnostic
+bpf_timer_cancel_async,rejected,rejected,R6 invalid mem access 'scalar'
+bpf_local_storage_alloc,rejected,rejected,R3 invalid mem access 'scalar'
+perf_lock_task_context,rejected,rejected,invalid func unknown#1344
+ct_idle_exit,rejected,rejected,R8 !read_ok
+acpi_ut_copy_simple_object,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+perf_event_print_debug,rejected,rejected,"R2 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+do_softirq,rejected,rejected,invalid func unknown#1344
+sched_balance_rq,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+raw_spin_lock_irqsave_sdp_contention,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+bpf_local_storage_update,rejected,rejected,R0 invalid mem access 'rdonly_untrusted_mem_or_null'
+bpf_res_spin_lock_irqsave,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.2.11935'.
+__bpf_get_stackid,rejected,rejected,"invalid access to memory, mem_size=8 off=16 size=4"
+perf_get_page_size,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+modify_user_hw_breakpoint,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+rht_lock,rejected,rejected,invalid func unknown#1344
+acpi_extract_package,rejected,rejected,R2 invalid mem access 'scalar'
+acpi_setup_gpe_for_wake,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+acpi_evaluate_object,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.2.25018'.
+acpi_tb_copy_dsdt,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.26134'.
+acpi_ut_add_address_range,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+fprop_new_period,rejected,verified,no terminating verifier diagnostic
+fpu__init_disable_system_xstate,rejected,rejected,invalid func unknown#1344
+sched_ttwu_pending,rejected,rejected,R9 !read_ok
+do_idle,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+_raw_read_lock_irqsave,rejected,rejected,invalid func unknown#1344
+smp_call_function_single,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+rb_get_reader_page,rejected,rejected,"R4 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+stack_map_get_build_id_offset,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+__percpu_counter_limited_add,rejected,rejected,invalid func unknown#888
+__switch_to,rejected,rejected,kernel function save_fpregs_to_fpstate args#0 expected pointer to STRUCT fpu but R1 has a pointer to STRUCT task_struct
+disable_TSC,rejected,rejected,invalid func unknown#1048
+bpf_wq_start,rejected,rejected,R6 invalid mem access 'scalar'
+bpf_arena_reserve_pages,rejected,rejected,invalid func unknown#1344
+acpi_get_sleep_type_data,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.26134'.
+acpi_ut_mutex_initialize,rejected,rejected,R7 cannot write into rdonly_mem
+do_one_initcall,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+kernel_fpu_end,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+change_page_attr_set_clr,rejected,rejected,"invalid access to memory, mem_size=8 off=8 size=8"
+migration_cpu_stop,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+wake_up_if_idle,rejected,rejected,math between rdonly_mem pointer and register with unbounded min value is not allowed
+sched_cpu_activate,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '__func__.static_key_fast_inc_not_disabled.31594'.
+raw_spin_lock_irqsave_ssp_contention,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+synchronize_rcu_expedited,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+smp_call_function_many_cond,rejected,rejected,"R4 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+bpf_async_refcount_put,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+free_htab_elem,rejected,rejected,"R2 is ptr_htab_elem invalid variable offset: off=48, var_off=(0x0; 0xfffffff8)"
+arena_free_pages,rejected,rejected,invalid func unknown#1344
+acpi_ns_execute_table,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '_acpi_module_name.24928'.
+acpi_install_method,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '_acpi_module_name.25024'.
+get_random_u8,rejected,rejected,"R2 is ptr___percpu_layout invalid variable offset: off=0, var_off=(0x23b80; 0x7f)"
+___ratelimit,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.2.32776'.
+load_gs_index,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+set_tsc_mode,rejected,rejected,invalid func unknown#1048
+fpu__init_cpu,rejected,rejected,invalid func unknown#1344
+kernel_fpu_begin_mask,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+__flush_tlb_all,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+balance_push_set,rejected,rejected,"R7 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+sched_balance_softirq,rejected,rejected,math between rdonly_mem pointer and register with unbounded min value is not allowed
+__nbcon_atomic_flush_pending_con,rejected,rejected,R0 invalid mem access 'rdonly_untrusted_mem_or_null'
+ring_buffer_empty_cpu,rejected,rejected,"R4 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+trie_update_elem,rejected,rejected,R9 invalid mem access 'scalar'
+bpf_selem_unlink_nofail,rejected,rejected,invalid func unknown#1344
+toggle_bp_slot,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+blk_execute_rq,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+acpi_ds_build_internal_package_obj,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.2.26135'.
+acpi_ev_asynch_execute_gpe_method,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.2.26135'.
+acpi_ex_insert_into_field,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+acpi_ex_opcode_3A_1T_1R,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '_acpi_module_name.24608'.
+acpi_get_object_info,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.25027'.
+acpi_rs_set_srs_method_data,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.3.26378'.
+acpi_ut_execute_HID,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.25907'.
+crng_make_state,rejected,rejected,"R3 pointer arithmetic on mem_or_null prohibited, null-check it first"
+enable_lass,rejected,rejected,invalid func unknown#1344
+init_mem_mapping,rejected,rejected,R2 invalid mem access 'scalar'
+cpa_flush_all,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+queue_work_on,rejected,rejected,invalid func unknown#888
+sched_cpu_deactivate,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '__func__.static_key_slow_dec.31593'.
+vprintk_emit,rejected,rejected,BPF program is too large. Processed 32000001 insn
+prb_reserve_in_last,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+init_srcu_struct_fields,rejected,rejected,"R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+ring_buffer_peek,rejected,rejected,R4 invalid mem access 'scalar'
+ring_buffer_empty,rejected,rejected,R8 invalid mem access 'scalar'
+write_raw_marker_to_buffer,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+trie_delete_elem,rejected,rejected,invalid func unknown#1344
+perf_tp_event,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+simple_xattr_add,rejected,rejected,"R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+acpi_pci_link_set,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.15.23973'.
+acpi_ex_load_op,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.26134'.
+acpi_ut_execute_UID,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.25910'.
+__netdev_alloc_skb,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+inet_frag_kill,rejected,rejected,invalid func unknown#2256
+ipc_kht_remove,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+netlink_insert,rejected,rejected,"R3 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__bpf_offload_dev_netdev_unregister,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.1.12031'.
+netlink_release,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+__bpf_offload_dev_netdev_register,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.7.12033'.
+__alloc_skb,rejected,rejected,R9 invalid mem access 'scalar'
+kick_defer_list_purge,rejected,rejected,"R6 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+tcp_wfree,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__netdev_alloc_frag_align,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+netif_rx_internal,rejected,rejected,"R7 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+inet_frag_find,rejected,rejected,R7 invalid mem access 'scalar'
+dev_kfree_skb_any_reason,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+dev_kfree_skb_irq_reason,rejected,rejected,invalid func unknown#1344
+__netif_schedule,rejected,rejected,R1 cannot write into rdonly_untrusted_mem
+mem_allocator_disconnect,rejected,rejected,"R6 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+ipc_addid,rejected,rejected,invalid func unknown#2416
+napi_complete_done,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+find_get_block_common,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.11.16844'.
+tcp_tsq_workfn,rejected,rejected,"R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+__napi_schedule,rejected,rejected,R0 !read_ok
+__get_reqs_available,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+put_reqs_available,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+aio_poll_wake,rejected,rejected,R6 is ptr_wait_queue_entry invalid negative access: off=-8
