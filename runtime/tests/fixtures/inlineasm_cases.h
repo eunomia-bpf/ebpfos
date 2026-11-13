@@ -31,7 +31,8 @@ extern struct static_key_false inlineasm_codegen_key;
 	X(fault_read_error) X(fault_read_checked) \
 	X(fault_write_byte) X(fault_write_half) X(fault_write_word) X(fault_write_double) \
 	X(fault_write_checked) X(fault_write_error) \
-	X(string_copy) X(string_store) X(string_copy_fault) X(string_store_fault) X(string_zero)
+	X(string_copy) X(string_store) X(string_copy_fault) X(string_store_fault) X(string_zero) \
+	X(string_copy_count) X(string_store_count) X(string_copy_fault_count) X(string_store_fault_count)
 #define INLINEASM_DECLARE(name) unsigned long inlineasm_case_##name(struct inlineasm_input *context);
 INLINEASM_CASE_LIST(INLINEASM_DECLARE)
 #undef INLINEASM_DECLARE
@@ -42,7 +43,7 @@ INLINEASM_CASE_LIST(INLINEASM_DECLARE)
  */
 #define INLINEASM_STRING_FAULT \
 	".pushsection __ex_table,\"a\"\n.balign 4\n.long 1b-.,2b-.\n.long 3\n.popsection\n"
-#define INLINEASM_STRING_COPY(name, metadata) \
+#define INLINEASM_STRING_COPY(name, metadata, progress) \
 INLINEASM_FN inlineasm_case_##name(struct inlineasm_input *input) \
 { \
 	unsigned long previous = input->words[0]; \
@@ -50,22 +51,26 @@ INLINEASM_FN inlineasm_case_##name(struct inlineasm_input *input) \
 	const void *from = &input->words[1]; \
 	unsigned long count = input->value % 9; \
 	asm volatile("1: rep movsb\n2:\n" metadata : "+D"(to), "+S"(from), "+c"(count) : : "memory"); \
-	return input->counter ^ previous ^ count ^ ((unsigned long)to-(unsigned long)&input->counter); \
+	return input->counter ^ previous ^ count ^ (progress ? ((unsigned long)to-(unsigned long)&input->counter) : 0); \
 }
-INLINEASM_STRING_COPY(string_copy, "")
-INLINEASM_STRING_COPY(string_copy_fault, INLINEASM_STRING_FAULT)
+INLINEASM_STRING_COPY(string_copy, "", 1)
+INLINEASM_STRING_COPY(string_copy_fault, INLINEASM_STRING_FAULT, 1)
+INLINEASM_STRING_COPY(string_copy_count, "", 0)
+INLINEASM_STRING_COPY(string_copy_fault_count, INLINEASM_STRING_FAULT, 0)
 #undef INLINEASM_STRING_COPY
-#define INLINEASM_STRING_STORE(name, metadata) \
+#define INLINEASM_STRING_STORE(name, metadata, progress) \
 INLINEASM_FN inlineasm_case_##name(struct inlineasm_input *input) \
 { \
 	unsigned long previous = input->words[0]; \
 	void *to = &input->counter; \
 	unsigned long count = input->value % 9; \
 	asm volatile("1: rep stosb\n2:\n" metadata : "+D"(to), "+c"(count) : "a"(input->value) : "memory"); \
-	return input->counter ^ previous ^ count ^ ((unsigned long)to-(unsigned long)&input->counter); \
+	return input->counter ^ previous ^ count ^ (progress ? ((unsigned long)to-(unsigned long)&input->counter) : 0); \
 }
-INLINEASM_STRING_STORE(string_store, "")
-INLINEASM_STRING_STORE(string_store_fault, INLINEASM_STRING_FAULT)
+INLINEASM_STRING_STORE(string_store, "", 1)
+INLINEASM_STRING_STORE(string_store_fault, INLINEASM_STRING_FAULT, 1)
+INLINEASM_STRING_STORE(string_store_count, "", 0)
+INLINEASM_STRING_STORE(string_store_fault_count, INLINEASM_STRING_FAULT, 0)
 #undef INLINEASM_STRING_STORE
 #undef INLINEASM_STRING_FAULT
 INLINEASM_FN inlineasm_case_string_zero(struct inlineasm_input *input)
