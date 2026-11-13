@@ -335,6 +335,22 @@ Three separate causes were found and fixed on the way to knowing this:
    100 % CPU. Each guest now runs in a thread and the piece waits its bound
    plus a minute of export; a piece still running has no receipt and is halved.
 
-What remains is the publish failure itself, which is the arms' behaviour on
-this configuration and not the isolation's: one runtime piece out of twelve
-published, and no aot piece did.
+What remains is the publish failure itself, and its cause is now exact.
+Recounted after the run settled: **runtime 1 published of 32, aot 0 of 37** —
+68 pieces attempted, one published. One runtime piece's own logs show why:
+
+```
+loading  object-0_5125.o
+functions  verified 0  trusted 0  native 0  pipeline_bugs 946
+libbpf: prog 'pidfs_fh_to_dentry': BPF program load failed: -EINVAL
+verified rejection  pidfs_fh_to_dentry  -22
+```
+
+**One object fails to load and the batch's atomic publication takes all 946
+functions down with it.** That is the shape the isolation exists to localise —
+but a 946-function batch needs ten halvings to reach one function, which is why
+the transaction looked like hours of halving rather than a slow guest.
+
+So the live-transaction number on this configuration waits on
+`pidfs_fh_to_dentry`'s -EINVAL, which is a loader/verifier matter on a path
+VERIFIED now owns.
