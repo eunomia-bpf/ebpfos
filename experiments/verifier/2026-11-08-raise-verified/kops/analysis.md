@@ -1262,3 +1262,24 @@ subset follows this successful gate. The coordinator's newly assigned AOT
 boot repair uses this current Native and the shared pipeline; the old AOT
 artifact's trace evidence remains scoped to its unchanged 15:13 build until
 that pipeline replaces it.
+
+The subsequent complete retained Source intersection, job 786, finished in
+28 seconds on `d33dba43bd`: 81 entries, zero verified, 75 rejected, six
+incomplete, and zero load-infrastructure failures. It has zero verified
+gains and zero losses against job 770's same intersection, whose baseline
+already had zero verified entries. [strings-subset-movsq.csv](strings-subset-movsq.csv)
+retains every row. This Source run used the normal boot feature selection;
+the separate 785 processor run forced the MOVSQ path. Neither count is a
+claim about all 210 incident definitions or an isolated opcode delta.
+Current ordinary diagnostics include sleepable user-copy calls and nullable
+or scalar addresses; canonical prepared objects and ordinary verifier rules
+changed since the earlier baseline. Infrastructure recovery is not added
+to verified admissions.
+
+The coordinator's 23:00 AOT boot-repair assignment now has separate queued
+writer stages for units, export, and link followed by one protected boot.
+The boot reuses the existing component-composition probe with explicit
+`loglevel=8`, leaving kernel-data write protection enabled. The export is
+required to regenerate actual JIT objects after the fixes; it is not the
+final all-family measurement confirmation, and no new official whole-tree
+count is published here.

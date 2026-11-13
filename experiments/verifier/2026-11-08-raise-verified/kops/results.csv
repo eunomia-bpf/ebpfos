@@ -107,3 +107,4 @@ d8a1b60a96,751,rep_prepared_intersection_initial,81,,0,73,5,3,10,zero gains; no 
 d33dba43bd,785,fixed_source_controls,38,18,18,20,0,0,29,pass on rebuilt Native; full Clang LTO config restored
 d33dba43bd,785,rep_active_call_controls,26,11,11,15,0,0,4,pass; ordinary and native negative premises unchanged
 d33dba43bd,785,rep_movsq_hardware_forms,108,,60,0,0,0,33,221184 comparisons;zero mismatch;122880 verified-path;clearcpuid=erms confirmed on all4 CPUs;guard-fault trusted
+d33dba43bd,786,rep_prepared_intersection_movsq,81,,0,75,6,0,28,zero gains; no prior verified rows; default feature boot; all previous infrastructure failures gone; compound pipeline delta
