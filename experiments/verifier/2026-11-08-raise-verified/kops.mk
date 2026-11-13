@@ -107,3 +107,12 @@ kops-port-subset:
 	  --tree $(T) --assembly-group $(RAW)/kops-ranking-$(KOPS_RUN) --baseline $(KOPS_BASELINE) \
 	  --assembly-opcode '*' --assembly-requires OUT8rr,OUT8ir,OUT16rr,OUT32rr,IN32rr,IN32ri \
 	  --output $(RAW)/kops-port-subset-$(KOPS_RUN)
+.PHONY: kops-exchange-controls kops-exchange-subset
+kops-exchange-controls:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --kops-controls --kops-family exchange --output $(RAW)/kops-exchange-controls-$(KOPS_RUN)
+kops-exchange-subset:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --assembly-group $(RAW)/kops-ranking-$(KOPS_RUN) --baseline $(KOPS_BASELINE) \
+	  --assembly-opcode XCHG64rm,XCHG32rm,XADD64rm,XADD32rm,CMPXCHG64rm,CMPXCHG32rm \
+	  --output $(RAW)/kops-exchange-subset-$(KOPS_RUN)
