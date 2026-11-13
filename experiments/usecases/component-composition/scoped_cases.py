@@ -104,7 +104,10 @@ say packages-merged
     # in the boot, so a difference that every boot shows is not attributed to
     # a variant. Then the published pass.
     for phase in passes(rounds):
-        if phase.endswith('published') or '-published' in phase:
+        # 'published-0' neither ends with 'published' nor contains '-published',
+        # so the publication was silently skipped and the 'published' pass ran
+        # with nothing published (found 2026-11-13).
+        if phase.startswith('published-'):
             lines.append('/image-link --result /output/%s.transaction.json '
                          '--jit-metadata --cgroup /sys/fs/cgroup/left '
                          '/changed/image.tsv -- $bb sleep 1 > /output/%s.loader.log 2>&1 || :'
@@ -124,7 +127,7 @@ say packages-merged
                     'echo $? > /output/%s.%s.%s.rc'
                     % (side, timeout, corpus, name, phase, name, side, phase, name, side))
         lines.append("say cases-%s" % phase)
-        if 'published' in phase:
+        if phase.startswith('published-'):
             # Detach, so the pass that follows runs with nothing published and
             # is the rolled-back baseline for this publication.
             lines.append('/image-link --result /output/%s.rollback.json '
