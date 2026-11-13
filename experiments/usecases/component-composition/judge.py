@@ -334,16 +334,23 @@ def main():
                    'this run recorded no switch boundary; the ordering needs one')
 
     if args.run and (args.run / 'scoped.csv').is_file():
-        # Whether the driver family's path was reached at all, from the probe's
-        # own output: a 0-of-N witness is evidence only once the call that
-        # should reach the body is shown to have run (2026-11-13).
+        # Whether the call that should reach the driver's body was taken, from
+        # the probe's own output. An exit status is not enough: 708 returned
+        # 0 from LOOP_CTL_GET_FREE while never entering loop_add at all, so the
+        # driver's own success line is what counts (2026-11-13).
         loop = [row for row in run if row.get('loop32_ran') in ('True', 'False')]
         if loop:
-            ran = [row for row in loop if row['loop32_ran'] == 'True'
-                   and 'syntax error' not in (row.get('loop32_result') or '')]
-            record('driver_path_reached', 'pass' if len(ran) == len(loop) else 'fail',
-                   '%d of %d phases had a working 32-bit loop ioctl; sample result %r'
-                   % (len(ran), len(loop), (loop[0].get('loop32_result') or '')[:60]))
+            def served(row):
+                text = row.get('loop32_result') or ''
+                # 'added index N', 'free index N': the driver's own answer.
+                return 'index' in text and 'errno' not in text
+            served_rows = [row for row in loop if served(row)]
+            record('driver_path_reached',
+                   'pass' if len(served_rows) == len(loop) else 'fail',
+                   '%d of %d phases carried a loop-control ioctl the driver '
+                   'served; sample result %r'
+                   % (len(served_rows), len(loop),
+                      (loop[0].get('loop32_result') or '')[:60]))
 
     if args.pair and args.pair.is_file():
         pair = json.loads(args.pair.read_text())
