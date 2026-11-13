@@ -5836,15 +5836,18 @@ itself is observed with IF clear, in the same boot that ran the initcalls.
 hit once each per call, and pairing them by `RBX` (the callee the call site
 loaded) gives 315 pairs:
 
-| IF at `call *%rbx` | IF at the check | pairs |
+| IF at `call *%rbx` | IF at the check | intervals |
 |---|---|---|
 | on | **on** | 287 |
 | on | **off** | **26** |
 | off | off | 2 |
 
-So **26 of 315 callbacks turned the flag off** — that is a per-call transition,
-not a population claim, and it is the thing the earlier summaries could not
-show. The two calls entered with IF already clear are a separate, smaller
+So **26 of 315 callback-and-bookkeeping intervals end with the flag off** —
+deliberately not "26 callbacks turned the flag off". The interval spans the
+callback **plus** `do_trace_initcall_finish` **plus** the preemption
+diagnostics (`init/main.c:1348-1360`), so `RBX` identifies *which* interval
+changed, not which instruction changed it. The interval wording is KOPS's
+correction and it is the accurate one. The two calls entered with IF already clear are a separate, smaller
 observation.
 
 **The join KOPS asked for, and what carries it.** Pairing each `call *%rbx` stop
