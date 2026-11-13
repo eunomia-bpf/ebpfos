@@ -1327,6 +1327,77 @@ def test_empty_result_retires_previous_table_chunks(tmp_path, fieldnames):
         assert path.read_text() == 'id,status\n'
 
 
+def test_verify_only_census_reruns_only_the_batches_that_lost_their_guest(tmp_path, monkeypatch):
+    """A transport failure costs its own batch, not the whole census."""
+    from types import SimpleNamespace
+    from tools.aot import census_export
+    objects = []
+    rows = []
+    for unit in range(4):
+        path = tmp_path/f'object-{unit}.o'; path.write_bytes(b'object %d' % unit)
+        objects.append(path)
+        rows.append(f'{path.name}\tentry_{unit}\tfunction_{unit}\tauto\t-')
+    plan = tmp_path/'image.tsv'; plan.write_text('\n'.join(rows)+'\n')
+    files = tmp_path/'files.json'
+    files.write_text(json.dumps({path.name: str(path) for path in objects} | {'image.tsv': str(plan)}))
+    guest = tmp_path/'native.bzImage'; guest.write_bytes(b'engine')
+    for name in ('driver', 'native', 'objtool', 'config', 'source_config'):
+        (tmp_path/name).write_bytes(b'input')
+    submitted, attempts = [], {}
+    def export_batch(command, **kwargs):
+        batch = Path(command[command.index('--files')+1]).parent
+        submitted.append(batch.name)
+        attempts[batch.name] = attempts.get(batch.name, 0)+1
+        destination = Path(command[command.index('--output')+1])
+        destination.mkdir(parents=True, exist_ok=True)
+        rows = [line.split('\t') for line in (batch/'image.tsv').read_text().splitlines()]
+        # A lost transport still leaves the rows it finished; only its
+        # return code says the guest died (2026-11-13, batches 008-013).
+        (destination/'verifications.json').write_text(json.dumps([
+            dict(object=row[0], program=row[1], function=row[2], status='verified',
+                 first_error_class='verified', bodies=1, native_sequence=False,
+                 first_diagnostic='', diagnostic='')
+            for row in rows]))
+        died = batch.name == 'batch-001' and attempts[batch.name] == 1
+        return subprocess.CompletedProcess(command, 1 if died else 0)
+    class ExportProcess:
+        def __init__(self, command, **kwargs):
+            self.returncode = export_batch(command, **kwargs).returncode
+        def wait(self, **kwargs):
+            return self.returncode
+        def terminate(self):
+            pass
+    with monkeypatch.context() as patch:
+        patch.setattr(census_export, 'ELF', lambda _, **options: SimpleNamespace(functions=lambda: []))
+        patch.setattr(census_export.subprocess, 'Popen', ExportProcess)
+        patch.setattr(census_export, 'guest_capacity', lambda _: 2)
+        options = dict(files=files, output=tmp_path/'batches', run=tmp_path/'logs',
+                       constant_pools=None, batch_size=1, collect_only=False, resume=False,
+                       memory_mib=2048, timeout_seconds=1200, jobs=2, verify_only=True,
+                       native=tmp_path/'native', driver=tmp_path/'driver', objtool=tmp_path/'objtool',
+                       config=tmp_path/'config', source_config=tmp_path/'source_config',
+                       kernel_image=guest)
+        with pytest.raises(RuntimeError, match='receipt.json'):
+            census_export.run(SimpleNamespace(**options))
+        assert sorted(submitted) == ['batch-000', 'batch-001', 'batch-002', 'batch-003']
+        lost = json.loads((options['output']/'transport-failures.json').read_text())
+        assert [row['batch'] for row in lost] == ['batch-001']
+        submitted.clear()
+        # Only the batch whose guest died runs again; the other three are
+        # read from their retained verdicts, uncompiled and unreloaded.
+        retained = {path: path.stat().st_mtime_ns for path in
+                    (options['output']/'batch-000').rglob('*') if path.is_file()}
+        census_export.run(SimpleNamespace(**options))
+        assert submitted == ['batch-001']
+        assert retained == {path: path.stat().st_mtime_ns for path in
+                            (options['output']/'batch-000').rglob('*') if path.is_file()}
+        assert len(json.loads((options['output']/'accepted.json').read_text())) == 4
+        submitted.clear()
+        # A verifier edit changes the batch identity, so every batch reruns.
+        guest.write_bytes(b'edited engine')
+        census_export.run(SimpleNamespace(**options))
+        assert sorted(submitted) == ['batch-000', 'batch-001', 'batch-002', 'batch-003']
+
 def qualify_type_names(work):
     """Shift only BTF numbering; names and the packaged object stay equal."""
     work.mkdir()

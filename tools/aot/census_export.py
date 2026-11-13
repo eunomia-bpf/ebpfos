@@ -142,7 +142,18 @@ def _run(args):
             # In a persistent tree, refused or stopped loads are the batch's
             # verdicts (objects/failures.json), kept like any made target.
             getattr(args, 'verifier_inputs', None) is not None and (folder/'objects/failures.json').is_file()))
-        completed = not verify_only and not persistent and {key: value for key, value in previous.items() if key != 'returncode'} == identity and recorded
+        if verify_only:
+            # A verify-only batch's verdicts are the guest's own rows. Rerun
+            # it only when its guest did not return: a transport failure that
+            # lost six batches then costs six batches, not the whole census
+            # (2026-11-13). A verifier edit still invalidates every batch,
+            # because its inputs are in `sources` below.
+            completed = (not persistent and previous.get('returncode') == 0 and
+                         {key: value for key, value in previous.items()
+                          if key != 'returncode'} == identity and
+                         (folder/'objects/verifications.json').is_file())
+        else:
+            completed = not persistent and {key: value for key, value in previous.items() if key != 'returncode'} == identity and recorded
         if completed:
             stamp = receipt_path.stat().st_mtime
             # The plan and pools are inputs too: they change when the batch's
@@ -150,7 +161,7 @@ def _run(args):
             sources = [Path(path) for path in inputs.values()] + [folder/'pools.json', folder/'files.json']
             sources += [args.kernel_image, args.driver, *(getattr(args, 'verifier_inputs', None) or [])]
             completed = all(path.stat().st_mtime <= stamp for path in sources if path.exists())
-        if completed and not args.collect_only and (args.resume or getattr(args, 'verifier_inputs', None) is not None):
+        if completed and not args.collect_only and (verify_only or args.resume or getattr(args, 'verifier_inputs', None) is not None):
             # Collection runs objtool/objcopy and rewrites every JIT object.
             # A made batch already has those outputs: do not recollect it.
             from tools.aot.export import collection_modules
@@ -214,6 +225,10 @@ def _run(args):
                 with (args.run/log_name).open('a') as stream:
                     stream.write(str(error)+'\n')
                 results.append((label, args.output/label, 1, log_name))
+            # Report each batch as it lands: collection above prints only
+            # after every batch has finished, so a long export read like a
+            # hang for twenty minutes (2026-11-13).
+            print(f'{label} finished {len(results)} of {len(futures)}', flush=True)
         results.sort(key=lambda result: result[0])
         # Ordered collection retains deterministic native-alias selection.
         for label, folder, rc, log_name in results:
