@@ -1,0 +1,71 @@
+function,before,after,first_diagnostic
+snb_gfx_workaround_needed,rejected,rejected,invalid func unknown#1368
+gen8_stolen_size,rejected,verified,no terminating verifier diagnostic
+acpi_cmos_rtc_space_handler,rejected,rejected,invalid func unknown#448
+serial8250_do_startup,rejected,rejected,"R2 unbounded memory access, make sure to bounds check any such access"
+gen6_stolen_size,rejected,rejected,invalid func unknown#456
+print_PIC,rejected,rejected,invalid func unknown#448
+__inw,rejected,verified,no terminating verifier diagnostic
+unlock_ExtINT_logic,rejected,rejected,invalid func unknown#2592
+hub6_serial_in,rejected,verified,no terminating verifier diagnostic
+mc146818_avoid_UIP,rejected,rejected,invalid func unknown#448
+elcr_set_level_irq,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+mask_and_ack_8259A,rejected,rejected,invalid func unknown#2688
+serial8250_config_port,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+native_calibrate_cpu_early,rejected,rejected,invalid func unknown#1376
+ati_bugs,rejected,rejected,R4 invalid mem access 'scalar'
+pci_check_type2,rejected,rejected,R0 !read_ok
+pirq_serverworks_get,rejected,verified,no terminating verifier diagnostic
+pirq_esc_get,rejected,rejected,invalid func unknown#1344
+i8259A_suspend,rejected,rejected,R1 invalid mem access 'scalar'
+intel_remapping_check,rejected,rejected,invalid func unknown#456
+acpi_pic_sci_set_trigger,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+intel_graphics_quirks,rejected,rejected,invalid func unknown#456
+acpi_hw_gpe_read,rejected,rejected,R3 invalid mem access 'scalar'
+ioread8,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+read_pci_config_byte,rejected,verified,no terminating verifier diagnostic
+apple_airport_reset,rejected,rejected,invalid func unknown#456
+read_pci_config_16,rejected,verified,no terminating verifier diagnostic
+acpi_hw_low_set_gpe,rejected,rejected,R3 invalid mem access 'scalar'
+gen3_stolen_size,rejected,rejected,invalid func unknown#456
+gen9_stolen_size,rejected,rejected,invalid func unknown#456
+serial8250_early_in,rejected,verified,no terminating verifier diagnostic
+pit_hpet_ptimer_calibrate_cpu,rejected,rejected,infinite loop detected at insn 38
+ioread16be,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+acpi_hw_get_gpe_status,rejected,rejected,R5 invalid mem access 'untrusted_ptr_or_null_'
+acpi_hw_read_port,rejected,incomplete,The sequence of 65537 jumps is too complex.
+native_machine_emergency_restart,rejected,rejected,R2 invalid mem access 'scalar'
+chv_stolen_size,rejected,rejected,invalid func unknown#456
+ioread16,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+serial8250_do_shutdown,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+probe_8259A,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+i865_stolen_base,rejected,rejected,invalid func unknown#456
+__inb,rejected,verified,no terminating verifier diagnostic
+pci_resource_io,rejected,rejected,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first"
+i8259A_irq_pending,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+i85x_stolen_base,rejected,rejected,invalid func unknown#456
+default_get_nmi_reason,rejected,verified,no terminating verifier diagnostic
+sbf_read,rejected,rejected,R7 invalid mem access 'scalar'
+i830_stolen_size,rejected,rejected,invalid func unknown#456
+acpi_ev_detect_gpe,rejected,rejected,R3 invalid mem access 'scalar'
+i845_stolen_base,rejected,rejected,invalid func unknown#456
+acpi_hw_get_gpe_block_status,rejected,rejected,"R7 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+i830_stolen_base,rejected,rejected,invalid func unknown#456
+mc146818_set_time,rejected,rejected,invalid func unknown#448
+pci_conf2_read,rejected,verified,no terminating verifier diagnostic
+pirq_finali_get,rejected,rejected,invalid func unknown#1344
+ati_ixp4x0_rev,rejected,rejected,invalid func unknown#456
+acpi_os_read_port,rejected,verified,no terminating verifier diagnostic
+pirq_pico_get,rejected,rejected,invalid func unknown#448
+pirq_finali_set,rejected,rejected,invalid func unknown#1344
+rtc_cmos_read,rejected,verified,no terminating verifier diagnostic
+check_dev_quirk,rejected,rejected,invalid func unknown#456
+io_serial_in,rejected,verified,no terminating verifier diagnostic
+mc146818_get_time_callback,rejected,rejected,invalid func unknown#4032
+pci_conf1_read,rejected,verified,no terminating verifier diagnostic
+pirq_pico_set,rejected,verified,no terminating verifier diagnostic
+pirq_finali_lvl,rejected,rejected,invalid func unknown#1344
+__UNIQUE_ID_ati_force_enable_hpet_389,rejected,rejected,invalid func unknown#1528
+__UNIQUE_ID_sb600_disable_hpet_bar_518,rejected,rejected,invalid func unknown#456
+i845_tseg_size,rejected,rejected,invalid func unknown#456
+__initstub__kmod_i8237__167_80_i8237A_init_ops6,rejected,verified,no terminating verifier diagnostic

@@ -469,3 +469,31 @@ The official complete-corpus result remains **10,308 / 29,422**. This batch
 performed only focused family verification. Narrow IN8/IN16 partial-register
 semantics, descriptor-table operations, user-access calls and remaining mixed
 templates continue before the single complete confirmation with VERIFIED.
+
+Job 694 completed narrow IN8/IN16 immediate/DX input semantics on Native
+`160298cb99`. Its first Native step built `0eaa12fce1`; the fixed-sample target's
+Native prerequisite then incorporated the committed initialization repair.
+Only that final image supplies the following execution evidence. The fixed
+26-case sample passed, the ten earlier port controls retained six verified and
+four rejected outcomes, and eight new controls passed in five seconds: four
+verified, four rejected. These are normal load/JIT controls; no device I/O was
+executed.
+
+Narrow IN physically preserves untouched RAX bits. The result remains an
+unknown full-width scalar, with only its low byte/word described as newly
+initialized. The existing width metadata is descriptive under the current
+verifier relaxations. Consequently, this native-only transfer additionally
+requires either a previously fully initialized scalar RAX or an immediately
+following actual AND-immediate on R0 that discards every untouched bit. It
+does not invent zero extension or restore an ordinary-code check. Port inputs
+consume the actual AL/AX/EAX and DX widths. Wider reads before normalization,
+an incorrect port-register binding and scalar-as-pointer use are refused by
+the focused controls.
+
+The affected incident cohort completed in eighteen seconds: **70 entries,
+16 verified, 53 rejected, one incomplete, zero infrastructure failures**.
+That is sixteen gains and zero losses against the complete baseline.
+[port-partial-subset.csv](port-partial-subset.csv) retains every comparison.
+This cohort overlaps the wider port cohort and is reported independently.
+The tested kernel was pushed before parent pointer `974b59685c`; the official
+complete-corpus count remains 10,308 / 29,422.
