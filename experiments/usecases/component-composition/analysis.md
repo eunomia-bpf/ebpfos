@@ -5252,7 +5252,13 @@ The `ud2` I first counted as "three inside the linked function" (`…507`,
 body of `change_page_attr_set_clr` holds no trap at all, and the only traps in
 this neighbourhood are the exported copies' entry bytes — which is why the
 panic's `RIP` names a copy and why a `+0x0` is meaningful: the boot entered
-that copy's first instruction.
+that copy's first instruction. And that address is not chosen here: `tools/aot/
+native_sequence.py` builds each copy's label from the JIT symbol's own value
+(`unique = f'.__bpf_native_{function}_{sequence}_{index}'`, `value = sym[4]`),
+so the copy's entry **is** whatever address the JIT exported for that symbol.
+A copy whose exported address happens to be a `WARN`/`BUG` fragment therefore
+has a trap as its entry by construction, and a call bound to it starts at the
+trap.
 
 **And the split does not survive a check of the linked body.** The
 `.__bpf_native_*` symbols are the per-function exported copies; the code a
