@@ -2840,3 +2840,28 @@ published body is placed in a region the caller does not enter, and the
 That is a concrete, localised finding about the network substitution — the
 kind of thing the witness exists to show — and it is the next thing to fix for
 the third family.
+
+### The complete judge on this boot
+
+`judge.py --run` on `agent-three2-20261113`:
+
+```
+application_restart     pass   18 of 18 phases kept the same processes
+global_change          pass    0 of 18 phases executed in the other cgroup
+deferred_inconsistency pass   9 of 18 phases witnessed execution under their own composition
+```
+
+`judge.py --prepared` on the network pair (`tcp_ioctl`):
+
+```
+only_tunables            pass  1 of 1 packaged objects differ; 1 method body differs
+handwritten_wrappers     pass  0 candidate symbols not in the image
+duplicated_objects      pass  both arms, 2 definitions over 1 object, none repeated
+removed_reachable_code  pass  nothing dropped
+```
+
+with the same verdicts already recorded for the scheduler and file-system
+pairs. So every condition the claim names holds, per phase, on one boot of
+three agent-written bodies — with the single qualification recorded above:
+the network body is published and registered but its entry is not entered, so
+"executed" is witnessed for two of the three families.
