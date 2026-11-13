@@ -3869,3 +3869,37 @@ Two open items, both named rather than approximated:
    directly arrived afterwards. A three-pass run of the LTP corpus is queued;
    the selftest corpus follows it with `--match` on the paths the three
    variants change, then whole.
+
+### The 32-bit route is closed by the kernel's own configuration
+
+After fixing the ioctl number and the invocation, the helper still could not
+run, and the reason is not the helper:
+
+```
+$ grep CONFIG_IA32_EMULATION /workspaces/store/trees/edit-loop-native/kernel.config
+# CONFIG_IA32_EMULATION is not set
+```
+
+The guest kernel has **no 32-bit ELF support**, so a 32-bit binary cannot be
+`exec`'d at all — which is exactly why `busybox sh` fell back to reading it as a
+script and reported `syntax error: unexpected "("`. Three facts stack up:
+
+| fact | consequence |
+|---|---|
+| `lo_ioctl`'s only direct caller is `lo_compat_ioctl` | the 64-bit path arrives through the `.ioctl` table entry |
+| the compat path needs a 32-bit caller | impossible: `CONFIG_IA32_EMULATION` is unset |
+| `loop_add`, which *is* directly called on the boot's path | has no release variant (absent from `relatives.csv`) |
+
+So **`lo_ioctl` cannot be witnessed in this configuration**, and no amount of
+helper fixing changes that. The driver family needs one of:
+
+1. a holder with a direct call on a 64-bit path the boot takes (the search that
+   produced `pci_restore_rebar_state`, whose reachability depends on a PCI
+   restore);
+2. a kernel with `CONFIG_IA32_EMULATION=y`, which is a configuration change and
+   therefore the coordinator's decision, not a lane's;
+3. a driver family member outside the loop device and outside PCI.
+
+This is worth recording precisely because the naive reading of jobs 700 and 701
+— "the driver's body never executes" — would have been a statement about the
+harness three times over before it became a statement about the configuration.
