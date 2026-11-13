@@ -62,7 +62,8 @@ def aot_lifetime(tree, output):
     print('Native-record AOT readback and close: 8 independent owners passed', flush=True)
 
 
-def assembly_group(tree, output, report, baseline, opcode, requires=None, reprepare=False, prepared=None):
+def assembly_group(tree, output, report, baseline, opcode, requires=None, reprepare=False, prepared=None,
+                   memory_mib=2048, load_jobs=0):
     """Reverify a complete source-opcode family using retained prepared objects."""
     from tools.aot.prepare import pool_labels
     output.mkdir(parents=True, exist_ok=True)
@@ -108,7 +109,8 @@ def assembly_group(tree, output, report, baseline, opcode, requires=None, reprep
         '--run',str(output/'verification/guests'),'--output',str(output/'verification'),
         '--native',str(tree/'inputs/native.o'),'--objtool',str(tree/'build/tools/objtool/objtool'),
         '--config',str(tree/'kernel.config'),'--source-config',str(tree/'kernel.config'),
-        '--jobs',str(os.cpu_count() or 1),'--memory-mib','2048','--batch-size','512'],check=True)
+        '--jobs',str(os.cpu_count() or 1),'--memory-mib',str(memory_mib),
+        '--load-jobs',str(load_jobs),'--batch-size','512'],check=True)
     before={row['function']:row for row in csv.DictReader((baseline/'entries.csv').open())}
     after=list(csv.DictReader((output/'verification/entries.csv').open()))
     with (output/'comparison.csv').open('w') as stream:
@@ -579,6 +581,8 @@ def main():
     parser.add_argument('--assembly-requires')
     parser.add_argument('--assembly-reprepare', action='store_true')
     parser.add_argument('--assembly-prepared', type=Path)
+    parser.add_argument('--assembly-memory-mib', type=int, default=2048)
+    parser.add_argument('--assembly-load-jobs', type=int, default=0)
     parser.add_argument('--kops-controls', action='store_true')
     parser.add_argument('--kops-family', choices=('ud2','percpu','preserving','lea','rmw','percpu_indirect','percpu_rmw','alternatives','literals','architectural','msr_fault','flags','arithmetic','ports','exchange','conditions','literal_binding','bits','thunks','cpu','port_partial','descriptor','absolute_gs','stack_barrier','store','load','typed_exchange','half_rmw','readonly'), default='ud2')
     args = parser.parse_args()
@@ -588,7 +592,8 @@ def main():
     if args.assembly_group:
         assembly_group(args.tree.resolve(),args.output.resolve(),args.assembly_group.resolve(),
                        args.baseline.resolve(),args.assembly_opcode,args.assembly_requires,args.assembly_reprepare,
-                       args.assembly_prepared.resolve() if args.assembly_prepared else None)
+                       args.assembly_prepared.resolve() if args.assembly_prepared else None,
+                       args.assembly_memory_mib,args.assembly_load_jobs)
         return
     if args.kops_controls:
         kops_controls(args.tree.resolve(),args.output.resolve(),args.kops_family)

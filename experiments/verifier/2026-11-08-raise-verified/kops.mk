@@ -240,6 +240,7 @@ kops-readonly-subset:
 	  --baseline $(RAW)/kops-lea-subset-20261113-literal-cohorts/verification \
 	  --assembly-opcode LEA64r \
 	  --assembly-prepared $(RAW)/kops-lea-subset-20261113-literal-cohorts/plan/export \
+	  --assembly-memory-mib $(or $(KOPS_MEMORY_MIB),2048) --assembly-load-jobs $(or $(KOPS_LOAD_JOBS),0) \
 	  --output $(RAW)/kops-readonly-subset-$(KOPS_RUN)
 .PHONY: kops-fidelity
 kops-fidelity:
