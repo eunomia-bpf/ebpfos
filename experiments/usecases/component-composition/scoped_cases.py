@@ -95,7 +95,7 @@ say packages-merged
                     '/bin/busybox timeout %d /ltp/%s" > /output/%s.%s.%s.out 2>&1 '
                     '|| true; echo $? > /output/%s.%s.%s.rc'
                     % (side, timeout, name, phase, name, side, phase, name, side))
-        lines.append("say 'cases-%s' % phase")
+        lines.append("say cases-%s" % phase)
         if phase != 'plain':
             lines.append('/image-link --result /output/%s.rollback.json '
                          '--jit-metadata --cgroup /sys/fs/cgroup/left /dev/null '
