@@ -171,6 +171,15 @@ kops-descriptor-subset:
 	  --tree $(T) --assembly-group $(RAW)/kops-ranking-$(KOPS_RUN) --baseline $(KOPS_BASELINE) \
 	  --assembly-opcode '*' --assembly-requires LGDT64m,LIDT64m,SGDT64m,SIDT64m \
 	  --assembly-reprepare --output $(RAW)/kops-descriptor-subset-$(KOPS_RUN)
+.PHONY: kops-absolute-gs-controls kops-absolute-gs-subset
+kops-absolute-gs-controls:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --kops-controls --kops-family absolute_gs --output $(RAW)/kops-absolute-gs-controls-$(KOPS_RUN)
+kops-absolute-gs-subset:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --assembly-group $(RAW)/kops-ranking-$(KOPS_RUN) --baseline $(KOPS_BASELINE) \
+	  --assembly-opcode '*' --assembly-requires INC32m,DEC32m,INC64m,DEC64m \
+	  --assembly-reprepare --output $(RAW)/kops-absolute-gs-subset-$(KOPS_RUN)
 .PHONY: kops-fidelity
 kops-fidelity:
 	PYTHONPATH=$(CURDIR) $(PYTHON) tools/componentizer/whole_kernel/native_sequence_kvm.py \

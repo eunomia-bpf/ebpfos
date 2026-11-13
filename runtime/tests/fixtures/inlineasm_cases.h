@@ -19,7 +19,8 @@ extern struct static_key_false inlineasm_codegen_key;
 	X(full_register_name) X(x87_input_goto) X(aligned_frame) X(alignstack) X(frame_addresses) \
 	X(bit_scan) X(bit_reverse) X(bit_leading) X(bit_test) \
 	X(preserving_thunk) X(preserving_notrace_thunk) \
-	X(store_gdt) X(store_idt) X(reload_gdt) X(reload_idt)
+	X(store_gdt) X(store_idt) X(reload_gdt) X(reload_idt) \
+	X(absolute_gs_counter) X(absolute_gs_exchange)
 #define INLINEASM_DECLARE(name) unsigned long inlineasm_case_##name(struct inlineasm_input *context);
 INLINEASM_CASE_LIST(INLINEASM_DECLARE)
 #undef INLINEASM_DECLARE
@@ -45,6 +46,24 @@ struct inlineasm_descriptor {
 	unsigned short limit;
 	unsigned long base;
 } __attribute__((packed));
+
+INLINEASM_FN inlineasm_case_absolute_gs_counter(struct inlineasm_input *input)
+{
+	unsigned int value;
+	asm volatile("incl %%gs:__preempt_count" : : : "memory", "cc");
+	asm volatile("movl %%gs:__preempt_count,%0" : "=r"(value));
+	asm volatile("decl %%gs:__preempt_count" : : : "memory", "cc");
+	input->words[0] = value;
+	return value;
+}
+INLINEASM_FN inlineasm_case_absolute_gs_exchange(struct inlineasm_input *input)
+{
+	unsigned int value = 1;
+	asm volatile("lock; xaddl %0,%%gs:__preempt_count" : "+r"(value) : : "memory", "cc");
+	asm volatile("subl $1,%%gs:__preempt_count" : : : "memory", "cc");
+	input->words[0] = value;
+	return value;
+}
 
 INLINEASM_FN inlineasm_case_store_gdt(struct inlineasm_input *input)
 {
