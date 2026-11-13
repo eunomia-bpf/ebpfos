@@ -87,18 +87,23 @@ def main():
 
     # The unmodified-application-under-load clause is the snapshot pair's own
     # fields, not scoped.csv's rounds counter (which measures something else).
-    for name, want_rounds, want_stream in (('both-before', 7, 4), ('both-after', 161611, 54113)):
+    # Both applications, both ends: the clause is "two unmodified applications",
+    # so each side is checked rather than the left one standing for both.
+    for name, want in (('both-before', {'left': (7, 4), 'right': (7, 4)}),
+                       ('both-after', {'left': (161611, 54113), 'right': (161383, 54112)})):
         snap = run714/'guest'/(name + '.snap.gz')
         if snap.is_file():
             d = gzip.decompress(snap.read_bytes()).decode('utf-8', 'replace')
-            got_r = next((int(l.split()[2]) for l in d.splitlines()
-                          if l.startswith('left rounds')), None)
-            got_s = next((int(l.split()[2]) for l in d.splitlines()
-                          if l.startswith('left stream')), None)
-            busy = 'stat 89 (busybox)' in d
-            good &= check('714 %s left rounds' % name, got_r, want_rounds, snap.name)
-            good &= check('714 %s left stream' % name, got_s, want_stream, snap.name)
-            good &= check('714 %s busybox still running' % name, busy, True, snap.name)
+            lines = d.splitlines()
+            for side in ('left', 'right'):
+                got_r = next((int(l.split()[2]) for l in lines
+                              if l.startswith(side + ' rounds')), None)
+                got_s = next((int(l.split()[2]) for l in lines
+                              if l.startswith(side + ' stream')), None)
+                good &= check('714 %s %s rounds' % (name, side), got_r, want[side][0], snap.name)
+                good &= check('714 %s %s stream' % (name, side), got_s, want[side][1], snap.name)
+            good &= check('714 %s both busybox' % name,
+                          'stat 89 (busybox)' in d and 'stat 90 (busybox)' in d, True, snap.name)
 
     scoped = rows(comp/'agent-loopadd5-boot-20261113'/'scoped.csv')
     crossing = [r for r in scoped if r.get('shared_object_child_joined')]
