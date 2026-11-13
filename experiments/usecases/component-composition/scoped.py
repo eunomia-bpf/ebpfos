@@ -321,6 +321,11 @@ if [ "$witness" = 1 ] && [ -s "/output/$phase.loader.log" ]; then
 fi
 $bb sleep 2
 $bb sh -c '/compose-state block' > /output/state-block-$phase 2>&1 || :
+# A 32-bit ioctl on the loop device, inside the held window: this is the only
+# path that reaches lo_ioctl directly (through lo_compat_ioctl), because the
+# 64-bit path arrives through the block_device_operations.ioctl table and the
+# publication does not rewrite a table entry (2026-11-13).
+$bb sh -c '/loop-ioctl32' > /output/state-loop32-$phase 2>&1 || :
 $bb sh -c '/compose-state pass /shared.dat' > /output/state-pass-$phase 2>&1 || :
 $bb sh -c '/compose-state split /shared.dat /sys/fs/cgroup/right/cgroup.procs' \
  > /output/state-split-$phase 2>&1 || :
@@ -669,6 +674,11 @@ def main():
         changed[component['holder']] = next(
             version for version in component['versions']
             if version['release'] != component['versions'][0]['release'])
+    # The 32-bit helper for the loop driver's compat path, built from its own
+    # assembly so it needs no 32-bit libc.
+    loop32 = out/'loop-ioctl32'
+    subprocess.run(['clang-18', '-m32', '-nostdlib', '-static', '-o', str(loop32),
+                    str(Path(__file__).resolve().parent/'loop_ioctl32.S')], check=True)
     tcp_inq = out/'tcp-inq'
     subprocess.run(['clang-18', '-static', '-O2',
                     str(Path(__file__).resolve().parent/'tcp-inq.c'), '-o', str(tcp_inq)],
@@ -678,7 +688,8 @@ def main():
              'workload.sh': out/'workload.sh', 'start.sh': out/'start.sh',
              'compose-state': tree/'inputs/workloads/compose-state',
              'shared.dat': tree/'inputs/workloads/shared.dat',
-             'snap.sh': out/'snap.sh', 'w.sh': out/'w.sh', 'tcp-inq': tcp_inq}
+             'snap.sh': out/'snap.sh', 'w.sh': out/'w.sh', 'tcp-inq': tcp_inq,
+             'loop-ioctl32': loop32}
     subprocess.run(['make', '-f', str(ROOT/'runtime/measure/Makefile'), 'T='+str(tree),
                     str(tree/'inputs/workloads/compose-state')], check=True)
     (out/'workload.sh').write_text(WORKLOAD)
