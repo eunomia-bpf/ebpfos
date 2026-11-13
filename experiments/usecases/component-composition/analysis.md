@@ -5071,10 +5071,13 @@ Nearly perfect on both sides of the line, with **one** informative exception.
 (`raw/components/scoped-kst-four2-20261113`) holds **two** boots of this
 image: `staging/guest-guest-failed-…` at **15:59** and the accepted
 `staging/guest-guest` at **16:17**. The 15:59 one does **not** panic — its
-serial is 241 KB and prints `SCOPED_CASES cgroup-mounted`,
-`SCOPED_CASES packages-merged`, `SCOPED_CASES cases-plain`,
-`SCOPED_PHASE published-0` — so it booted past `mark_rodata_ro` and ran the
-scoped-case workload to the end; it failed later for a different reason. So the
+serial is 241 KB and prints `SCOPED_CASES cgroup-mounted`, `packages-merged`, `cases-plain`, then
+`SCOPED_PHASE published-0`, `cases-published-0`, `cases-rolledback-0`,
+`cases/done` and `RT_COMPONENT_COMPLETE`. So it booted past `mark_rodata_ro`
+and ran the **whole** scoped-case workload — plain, published and rolled-back
+phases — to completion. The `-failed-` in its directory name is the harness's
+verdict, not the guest's: the guest finished. (The run was redone at 16:17, and
+that second attempt is the one whose serial is the 2,740-byte panic.) So the
 header of the table below needs one qualification: the export-set boots of this
 image are unanimous (17,558 at `-m 4096`, 4 at `-m 8192`, every one a panic),
 and a `scoped.py` boot of the same file at `-m 8192` got through.
