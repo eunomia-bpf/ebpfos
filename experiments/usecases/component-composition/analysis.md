@@ -5036,6 +5036,28 @@ global byte it then tests is `early_boot_irqs_disabled`
 `EFLAGS: 0x10046` has **IF clear** (interrupts disabled) and `RDI: 0` is the
 flag byte read as false.
 
+The native image contains the very same guard, and it is the same arithmetic:
+`cpa_flush_all` at `0xffffffff8124ec90` does `bt $0x9,%eax; jb ok;
+cmpb $0,early_boot_irqs_disabled; je ud2`, trapping exactly when IF is clear and
+the flag is false. So the fragment is a faithful lowering of the source and the
+condition is unchanged; nothing about the lowering is wrong.
+
+**And it is not the composition that trips it.** A plain export boot that
+composes nothing (`results/kvm-fast-export-20261113/155924-773589` — one of the
+67,072) prints the same
+`kernel BUG at .__bpf_native_change_page_attr_set_clr__batch_000_entry_1005_1_1+0x14f/0x14f`
+and the same `RIP: …_3_1+0x0`. The two labels name one instruction
+(`0x250 + 0x14f = 0x39f`), so the two lines are consistent, not contradictory.
+That boot reaches the trap in `kernel_init`, PID 1, before any userspace and long
+before any publication — so the defect is in the 15:13 image, workspace-wide,
+exactly as the boot census said; M10's composition is not implicated.
+
+The `BUG` transport itself works here, which closes the other half of KOPS's
+question: the machine printed `kernel BUG at <symbol>+<offset>` with
+`[verbose debug info unavailable]`, i.e. it found the `__bug_table` entry and
+reported it. What fails is not the metadata but the **condition**: interrupts
+are off where the native path has them on.
+
 Why that is a real failure and not a bad image: `early_boot_irqs_disabled` is
 set only for `init/main.c:985`–`:1102`, and the panic is in `mark_rodata_ro`
 (`init/main.c:1522`), long after it is cleared — so the flag being false is
