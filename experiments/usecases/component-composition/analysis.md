@@ -2821,10 +2821,22 @@ own body (the image's is at `0xffffffffa0000000`). So the version **is**
 published at its own address and registered with the witness, and no
 breakpoint fired at its entry during the phase.
 
-Two readings, and the run does not distinguish them: either the client's
-`FIONREAD` reaches `sock_ioctl` by a path that does not enter the published
-`tcp_ioctl` entry, or the breakpoint was set on the registration address but
-the call enters through a different one after relocation. The composition
-result is unaffected — the body is loaded, published, restored and the
-applications continue — but "the network body executes" needs one more
-instrumentation step, which is where this stands.
+Comparing all three holders' witness rows settles what it is:
+
+| holder | witness address per phase | length | hit |
+|---|---|---:|---|
+| `alloc_pid` | `0xffffffffa0000000` / `a0400000` | **4096** | **yes**, all 6 |
+| `filemap_get_entry` | `0xffffffffa0000000` / `a0400000` | **4096** | **yes**, 3 of 6 |
+| `tcp_ioctl` | `0xffffffffa020117c`, `a0201164`, `a0000154`… | **433 / 489** | **never** |
+
+The two that execute are registered as a **whole 4096-byte page** at
+`0xa0000000`-style addresses; `tcp_ioctl` is registered as a **433- or
+489-byte** region at a small offset inside a page and never enters. So the
+difference is in the *substitution*, not in the workload: for this holder the
+published body is placed in a region the caller does not enter, and the
+`FIONREAD` path therefore keeps running the image's body at
+`0xffffffff81a8dbf0` (its kallsyms address).
+
+That is a concrete, localised finding about the network substitution — the
+kind of thing the witness exists to show — and it is the next thing to fix for
+the third family.
