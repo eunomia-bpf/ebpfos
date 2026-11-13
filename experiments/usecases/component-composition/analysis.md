@@ -2701,3 +2701,36 @@ or a fix to the constant handling.
 The scheduler and file-system components again published and restored in all
 **12** of their phases with the same execution pattern — `alloc_pid` in both
 cgroups, `filemap_get_entry` only in the selected one.
+
+### What a network version actually needs (searched, narrowed)
+
+Finding a network component for the three-family boot took a systematic
+search, and the intersection is narrow. Measured on the current image:
+
+| filter | count |
+|---|---:|
+| functions the export verifies | 10,546 |
+| … with a component row (candidates at all) | 371 |
+| … whose body contains a loop (non-trivial block graph) | 168 |
+| … network-family and loop-bearing | 158 |
+| … additionally whose unit object references **no string** | 158 |
+
+The binding constraint is not any one filter: it is that the **unroll
+transformation must change their code**, and for `tcp_write_wakeup`,
+`dev_forward_skb`, `inet_bind_conflict`, `sock_map_sk_state_allowed`,
+`tcp_sock_set_syncnt`, `dev_mc_sync` and `dev_mc_add` it changes **nothing**
+(0 methods changed) — their loops are folded or unrolled already. The two
+holders where unroll does change code fail elsewhere:
+
+- `tcp_ack` — the image itself refuses it (`R4 invalid mem access 'scalar'`),
+  so it is trusted, and the unrolled body adds an over-read past `struct sock`.
+- `inet_addr_is_any` — verified and 744 → 720 bytes, but its package carries
+  an undefined `.str` symbol because the closure contains
+  `_printk.ebpfos.va.0`, so the loader cannot resolve `.str.1.28998`.
+
+So a network version needs a holder that is *all three*: verified, loop-bearing
+in a way unroll changes, and string-free in its closure. That is a real search
+over 158 candidates rather than a guess, and it is the next step for the third
+family. The scheduler and file-system families are already demonstrated, and
+the composition mechanism itself is unchanged by this — twelve of eighteen
+phases published and restored in both runs.
