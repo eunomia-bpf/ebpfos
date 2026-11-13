@@ -5923,6 +5923,20 @@ walked: `free_init_pages` → `free_reserved_area` → `__free_reserved_area` �
 `free_reserved_page` → `__free_frozen_pages`, where the allocator's
 `_raw_spin_trylock`/`_raw_spin_unlock` live.
 
+**The image's IRQ save/restore idiom, counted so the next trace can aim at it.**
+A scan of the whole compiled image finds **474 functions containing `pushf`**, and
+**237** where `pushf` is immediately followed by `cli` — the save-and-disable
+prologue. That is the class KOPS means by "the common IRQ save/restore
+instruction pattern", and it is large enough that a body having no `cli`/`sti` of
+its own excludes only itself.
+
+One caution before anyone uses a count as evidence, and it is the `mfence`
+lesson repeating: **473 of those 474 functions have `pushf` and `popf` counts
+that differ**, because the idiom saves to a *register* (`pushf; pop %rax`) and
+restores with `sti` or with a `popf` from a different register. Counting
+mnemonics does not test the pairing; the saved value has to be followed to where
+it is restored.
+
 **The chain is now localised one level further.** Job 782 armed
 `free_init_pages`, `free_reserved_area`, `__free_frozen_pages`, `mark_rodata_ro`
 and the BUG together (1,024 stops):
