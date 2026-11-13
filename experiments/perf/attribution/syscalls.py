@@ -172,7 +172,8 @@ def main():
             _, count, elapsed = gzip.decompress(packed.read_bytes()).decode().strip().split(',')
             measured[mode] = int(elapsed)/int(count)
         rows.append(dict(image=image, **{mode: round(measured[mode], 1)
-                                          for mode in list(MODES) + list(APPS) + (['fio'] if USE_FIO else [])}))
+                                          for mode in list(MODES) + list(APPS) + list(LOW_LEVEL)
+                                          + (['fio'] if USE_FIO else [])}))
         print(json.dumps(rows[-1]), flush=True)
     table = []
     for mode in list(MODES) + list(APPS) + list(LOW_LEVEL) + (['fio'] if USE_FIO else []):
