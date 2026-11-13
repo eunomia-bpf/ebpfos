@@ -348,3 +348,20 @@ corresponding `steps-usecase-*` directories. TREE is the sole persistent
 all 12 passing checks and successful publish/detach; specialized load.csv
 records -22. The source-controls receipt is an admission result, while the
 overall 596 job remains failed because its later observer build failed.
+
+Job 598 adds a controller-only detailed-log option and repeats the two
+ordinary loads in parallel. Generic again passes all live checks. The
+specialized trace reaches the same bit operation: filemap_get_entry returns
+void *, native_prototype_pointer_result marks a void pointee as an unknown
+scalar, and the unchanged result moves from R0 to R9. On the non-value,
+non-NULL branch, R9 is still a scalar when the atomic sequence is visited.
+The RMW model permits typed kernel memory, but excludes this scalar before
+its ordinary access path. This identifies an opaque Native pointer-result
+boundary; it does not justify treating arbitrary scalar values as writable
+objects. Source-derived pointee information or another existing generic
+pointer contract is needed, including write authority and negative controls.
+The 64 KiB detailed log fills, so this diagnostic load returns -28 while
+retaining the underlying unknown#2608 and final verifier statistics; job
+597's compact log remains the admission errno -22. The detailed option is
+disabled again for subsequent work and for timing. Raw trace:
+`TREE/raw/specialization/read-method-backends/20261113T201315Z/adapter/`.
