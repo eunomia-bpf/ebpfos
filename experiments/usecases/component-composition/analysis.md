@@ -4375,13 +4375,30 @@ two scopes print different names.
 + TINFO: Using /tmp/LTP_mkdSvcF7a as tmpdir (tmpfs filesystem)
 ```
 
-That is why the row appears with both outcomes `passed` and why
-`only_left`/`only_right` print empty: those two columns are the sorted
-set-difference of the verdict lines, truncated to 300 characters, and the
-single differing line begins with a `TINFO` prefix that both sides share —
-so the truncation cuts before the part that differs. The authoritative
-comparison is `scope-correctness.csv`, which classifies each case's own
-outcome and reads 2,996 of 2,996 unchanged.
+Two things differ, and the full text says which (KOPS, 2026-11-13: do not
+infer matching outcomes from truncated text, compare the full output):
+
+1. the tmpdir name, as above;
+2. the **order of the three `TPASS` lines**. `mkdir09` is threaded, so the
+   sub-test numbers complete in a different sequence:
+
+```
+left :  [0] create dirs that already exist, [3] …, [5] create/remove dirs
+right:  [0] create dirs that already exist, [5] …, [3] …
+```
+
+`verdicts()` masks the tmpdir, pointers and per-run counters, then returns the
+verdict lines **in file order**, and the comparison is `left != right` on that
+list. The *sets* are equal, which is why `only_left` and `only_right` — the
+sorted set difference — print empty; the *order* differs, which is why the row
+exists at all. So nothing was truncated: the empty columns are a set
+difference, and the row is an ordering artifact of a threaded test, not a
+behavioural difference.
+
+The authoritative comparison remains `scope-correctness.csv`, which classifies
+each case's own outcome rather than comparing text: 2,996 of 2,996 unchanged.
+The seven `mkdir09` rows are kept as separate evidence, alongside the
+`fcntl18` baseline failure on Native.
 
 ### Adding the fourth component changed no LTP outcome
 
