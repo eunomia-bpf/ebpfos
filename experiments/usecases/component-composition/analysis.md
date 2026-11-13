@@ -5758,6 +5758,20 @@ own, nor do `check_hw_exists`, `intel_pmu_init` or `amd_pmu_init`. So the flag
 is cleared in some deeper callee; naming it needs a trace of that initcall, not
 another static read.
 
+**The ordering in that same boot runs right up to the trap.** All 28 warnings
+print **before** `mark_rodata_ro`, and the last of them is
+`__initstub__kmod_native_set__555_89_ebpfos_native_init7` — which logs
+`native kfunc set: count=129 registration=0 replacement=0` immediately before
+reporting that it returned with interrupts disabled (line 1225 of the serial,
+against `mark_rodata_ro+0x78` at 1283 and the panic at 1305). So the final
+initcall before `mark_rodata_ro` leaves the flag clear too, and it is the
+mechanism that installs the image's own kfuncs.
+
+That is closer to the trap than anything measured so far, and still not proof of
+it: `do_one_initcall` calls `local_irq_enable()` on the way out of every one of
+those 28, so the flag is restored after each, and whether the state at
+`cpa_flush` comes from this pattern or from elsewhere is undecided.
+
 **What this changes.** It is the first measured instance of a compiled body
 leaving interrupts disabled — the state the `cpa_flush` trap needs — and unlike
 the earlier candidates it is the kernel itself reporting it, twice, in a boot
