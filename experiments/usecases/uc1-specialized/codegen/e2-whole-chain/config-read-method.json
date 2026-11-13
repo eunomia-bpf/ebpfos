@@ -1,29 +1,27 @@
 {
-  "question": "Can an upstream register allocator reduce read-method frame traffic without changing source semantics?",
+  "question": "Can a per-file scalar-read adapter remove temporary state and beat this configuration's Native read path?",
   "root": "shmem_file_read_iter",
   "assumption": null,
-  "arms": ["generic", "specialized", "specialized-size"],
+  "arms": ["generic", "specialized"],
   "backend_variants": [
-    {"name": "greedy", "options": ["--regalloc=greedy"]},
-    {"name": "pbqp", "options": ["--regalloc=pbqp"]}
+    {"name": "greedy", "options": ["--regalloc=greedy"]}
   ],
   "adapter": {
     "root": "new_sync_read",
     "recipe": "fs/.read_write.o.cmd",
-    "sources": ["lib/.iov_iter.o.cmd"],
     "members": ["shmem_file_read_iter"],
     "argument": 0,
     "field_path": [["file", "f_op"], ["file_operations", "read_iter"]],
     "value": "shmem_file_read_iter",
     "table": "shmem_file_operations",
     "slot": "read",
-    "admission": false,
+    "admission": true,
+    "guest_memory_mib": 3072,
     "variants": {
       "generic": {"specialized": false, "optimization": "O2"},
-      "specialized": {"specialized": true, "optimization": "O2"},
-      "specialized-size": {"specialized": true, "optimization": "Os"}
+      "specialized": {"specialized": true, "optimization": "O2"}
     }
   },
   "scope": "Current configuration's prepared read-method IR; final use case returns to the file systems configuration.",
-  "limits": "Static BPF instruction slots and frame accesses only. No specialization, admission or speedup is inferred. The production default stays unchanged."
+  "limits": "Static BPF metrics and ordinary-load diagnostics are separate from live per-file correctness and paired performance. Final performance uses the file systems configuration's own Native."
 }
