@@ -3781,3 +3781,34 @@ such as the status or configure path), or a driver outside the loop device.
 Until then the honest statement is **three families execute in both scopes; the
 driver's publishes and is not entered, and the reason is its call site rather
 than the workload**, with the four-family publication itself working.
+
+### The driver holder search, with what each candidate fails on
+
+Following `lo_ioctl`'s failure to the rule it broke, the candidates on the
+guest's own loop path, each checked against the four rules:
+
+| candidate | direct call on the boot's path | component row | release variety | verdict |
+|---|---|---|---|---|
+| `lo_ioctl` | **no** — only `lo_compat_ioctl` (32-bit compat); the 64-bit path is the `.ioctl` table entry | yes | yes (v6.12 built) | publishes, **never entered** |
+| `loop_add` | **yes** — `loop_control_ioctl:2208` and `:2219`, reached by `losetup`'s `LOOP_CTL_GET_FREE` | yes | **no** — absent from `relatives.csv`, so no release ever changed it | no variant exists |
+| `pci_restore_rebar_state` | yes — `drivers/pci/pci.c:1832` | yes | yes (7 releases) | reachable only on a PCI state restore; untested in this guest |
+
+So the driver family in *this* workload needs a fifth kind of check on top of
+the four: the direct call site must be one the boot's own syscalls take. On
+the loop path the function that satisfies that (`loop_add`) has no release
+variant, and the one with a variant (`lo_ioctl`) is reached only through a
+compat ioctl or a table entry.
+
+Two ways forward, both cheap, and stated rather than chosen:
+
+1. **Issue a 32-bit compat ioctl on the loop device inside each held window.**
+   `lo_ioctl`'s `lo_compat_ioctl` caller exists precisely for that, so one
+   `ioctl` from a 32-bit binary in the workload makes the published body
+   reachable. This needs a 32-bit helper binary in the guest.
+2. **Pick a driver holder outside the loop path** whose direct call the boot
+   already makes — `pci_restore_rebar_state` is the one already verified
+   against all four rules, so it is publish-and-witness, and its reachability
+   is what an experiment decides.
+
+Until either lands, the driver row of the four-family table reads: published
+in both scopes, not entered, cause its call site.
