@@ -5260,6 +5260,19 @@ A copy whose exported address happens to be a `WARN`/`BUG` fragment therefore
 has a trap as its entry by construction, and a call bound to it starts at the
 trap.
 
+**The panic's own caller is such a copy, and the chain is readable.** The trace
+frame `? __bpf_native_free_init_pages_0_1+0x5e` resolves to
+`0xffffffff8127c31c`, the return address of the `call free_reserved_area` at
+`…317` inside that copy — so the copy itself ran, called out, and came back.
+The call that leads toward the trap is the one at `…304`,
+`call change_page_attr_set_clr__batch_003_entry_1156`, and that target starts
+with an ordinary prologue (`push %rbp; mov %rsp,%rbp; sub …`). Note that the
+*same* source function is reached through a **different** batch entry from
+another call site: `set_memory_nx` (`0xffffffff81288b70`) calls
+`change_page_attr_set_clr__batch_005_entry_670` at `…bbf`. So the call-site to
+batch-entry mapping is per site, and the entry a boot takes decides which
+exported copies it can reach.
+
 **And the split does not survive a check of the linked body.** The
 `.__bpf_native_*` symbols are the per-function exported copies; the code a
 caller actually runs is the linked `start_kernel` at `0xffffffff82fa7f00`, and
