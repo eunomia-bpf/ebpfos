@@ -90,7 +90,7 @@ def admit(tree):
 
 def control(tree):
     work = tree/'inputs/usecases/specialization/control'
-    raw = tree/'raw/specialization/control'
+    raw = tree/'raw/specialization/control'/time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())
     work.mkdir(parents=True, exist_ok=True)
     command(raw, 'original-build', ['clang-18', '-static', HERE/'chain.ll', '-o', work/'original'])
     command(raw, 'generate', [tree/'compiler/version-object', HERE/'chain.ll',
@@ -108,7 +108,7 @@ def control(tree):
         '-o', work/'optimized.ll'])
     from tools.kvm_guest import guest
     import tempfile
-    run = raw/time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())
+    run = raw/'guest'
     with tempfile.TemporaryDirectory(prefix='source-field-control-', dir='/var/tmp') as staging:
         guest(Path(staging), run, tree/'inputs/native.bzImage',
               {'original':work/'original', 'changed':work/'changed'},
