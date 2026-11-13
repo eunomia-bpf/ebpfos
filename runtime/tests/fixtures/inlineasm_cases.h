@@ -18,7 +18,8 @@ extern struct static_key_false inlineasm_codegen_key;
 	X(x87_aliases) X(x87_extended) X(x87_extended_goto) X(indirect_call) X(modifier_fallback) \
 	X(full_register_name) X(x87_input_goto) X(aligned_frame) X(alignstack) X(frame_addresses) \
 	X(bit_scan) X(bit_reverse) X(bit_leading) X(bit_test) \
-	X(preserving_thunk) X(preserving_notrace_thunk)
+	X(preserving_thunk) X(preserving_notrace_thunk) \
+	X(store_gdt) X(store_idt) X(reload_gdt) X(reload_idt)
 #define INLINEASM_DECLARE(name) unsigned long inlineasm_case_##name(struct inlineasm_input *context);
 INLINEASM_CASE_LIST(INLINEASM_DECLARE)
 #undef INLINEASM_DECLARE
@@ -39,6 +40,38 @@ typedef union {
 	long double value;
 	struct { unsigned long fraction; unsigned short exponent; } raw;
 } inlineasm_extended;
+
+struct inlineasm_descriptor {
+	unsigned short limit;
+	unsigned long base;
+} __attribute__((packed));
+
+INLINEASM_FN inlineasm_case_store_gdt(struct inlineasm_input *input)
+{
+	struct inlineasm_descriptor *descriptor = (void *)input->words;
+	asm volatile("sgdt %0" : "=m"(*descriptor));
+	return descriptor->base ^ descriptor->limit;
+}
+INLINEASM_FN inlineasm_case_store_idt(struct inlineasm_input *input)
+{
+	struct inlineasm_descriptor *descriptor = (void *)input->words;
+	asm volatile("sidt %0" : "=m"(*descriptor));
+	return descriptor->base ^ descriptor->limit;
+}
+INLINEASM_FN inlineasm_case_reload_gdt(struct inlineasm_input *input)
+{
+	struct inlineasm_descriptor *descriptor = (void *)input->words;
+	asm volatile("sgdt %0" : "=m"(*descriptor));
+	asm volatile("lgdt %0" : : "m"(*descriptor));
+	return descriptor->base ^ descriptor->limit;
+}
+INLINEASM_FN inlineasm_case_reload_idt(struct inlineasm_input *input)
+{
+	struct inlineasm_descriptor *descriptor = (void *)input->words;
+	asm volatile("sidt %0" : "=m"(*descriptor));
+	asm volatile("lidt %0" : : "m"(*descriptor));
+	return descriptor->base ^ descriptor->limit;
+}
 
 INLINEASM_FN inlineasm_case_bit_scan(struct inlineasm_input *input)
 {

@@ -162,6 +162,15 @@ kops-port-partial-subset:
 	  --tree $(T) --assembly-group $(RAW)/kops-ranking-$(KOPS_RUN) --baseline $(KOPS_BASELINE) \
 	  --assembly-opcode '*' --assembly-requires IN8rr,IN8ri,IN16rr,IN16ri \
 	  --assembly-reprepare --output $(RAW)/kops-port-partial-subset-$(KOPS_RUN)
+.PHONY: kops-descriptor-controls kops-descriptor-subset
+kops-descriptor-controls:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --kops-controls --kops-family descriptor --output $(RAW)/kops-descriptor-controls-$(KOPS_RUN)
+kops-descriptor-subset:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --assembly-group $(RAW)/kops-ranking-$(KOPS_RUN) --baseline $(KOPS_BASELINE) \
+	  --assembly-opcode '*' --assembly-requires LGDT64m,LIDT64m,SGDT64m,SIDT64m \
+	  --assembly-reprepare --output $(RAW)/kops-descriptor-subset-$(KOPS_RUN)
 .PHONY: kops-fidelity
 kops-fidelity:
 	PYTHONPATH=$(CURDIR) $(PYTHON) tools/componentizer/whole_kernel/native_sequence_kvm.py \
