@@ -4968,9 +4968,22 @@ and 3 in every batch, while 4 does not — rather than varying by chance. Meanwh
 `__ebpfos_scalar_computation.__change_page_attr_set_clr.{1,2,3}__batch_…` and
 the unsuffixed one — all start with real code (`nopl`).
 
-That is the shape of a **binding** problem rather than a compilation one: the
-body exists and has code, and a particular set of exported copies points at a
-trap instead. (KOPS, 2026-11-13, reads it the same way: a whole-entry `ud2`
+That is the shape of a **binding** problem rather than a compilation one, and
+the BPF side says so directly: the compiled bodies for this function are
+**four** — `__ebpfos_scalar_computation.__change_page_attr_set_clr{.1,.2,.3,}`
+at `81d91df0`, `…d80`, `…d10`, `…e60` — and all four start with the same
+`0f 1f 44` (`nopl`). So the bodies compile to real identical code, and what
+differs is which native-sequence entry a call reaches: sequences 0, 1 and 3
+are a bare `ud2`, sequence 4 is `clflush`.
+
+**What is established, and what is not.** Established: the bodies are fine;
+the trapping entries are `ud2` as their first and only instruction before the
+epilogue; which sequences trap is fixed; and the panic is `mark_rodata_ro`
+reaching one of them. **Not** established: whether the coercion KOPS found
+(`coerce_reg_to_size(8)` full-width on the older Native rev) prunes the code
+that would have made those sequences visited, or whether the visit/export
+mapping fails to mark them — both need the BPF-before/after comparison KOPS
+asked for. (KOPS, 2026-11-13, reads it the same way: a whole-entry `ud2`
 before any native operation points at an unvisited subprogram, an exported copy
 or an entry binding, since `restore_kop_proof_regions` marks trusted
 preparations as fully seen.) The cause is left open here — the coercion
