@@ -58,10 +58,11 @@ Template identifiers refer to the exact assembly and constraint columns in
 | template-00097 | INC64m | 93 | 24 | 11 |
 | template-00133 | RDMSR | 105 | 20 | 16 |
 
-Validation: queued host job 624 passed the extended existing measurement
-test in 3.52 seconds. Its ranking control distinguishes a complete opcode
-family from partial decoding and missing source forms. Raw evidence is
-`/workspaces/store/queue/job-624/trials/1794536738718889273/worker.log`.
+Validation: queued host job 625 passed the extended existing measurement
+test in 3.45 seconds. Its ranking control distinguishes a complete opcode
+family from partial decoding and missing source forms, and ignores an empty
+compiler barrier when identifying the sole opcode. Raw evidence is
+`/workspaces/store/queue/job-625/trials/1794537268487276964/worker.log`.
 
 Limits: source incidence is an upper bound for prioritization. Some source
 assembly is already lowered, an emitted marker may come from an inlined
