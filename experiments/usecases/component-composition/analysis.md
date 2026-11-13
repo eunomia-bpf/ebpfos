@@ -3651,3 +3651,34 @@ pair:
 Both are fixed in the pair this run uses, and the check that catches them is
 mechanical: for every version, load its `files.json`, confirm every named
 path exists and that `image.tsv` is among the keys.
+
+## The network variant now executes in both cgroups: 18 of 18 phases (job 695)
+
+`agent-net7-20261113b`, 3 rounds, four facilities added since the last run
+(neutral listener outside both scopes, switch boundaries, per-iteration fresh
+connects, the corrected witness parse). The witness fired in **every phase**:
+
+| phase | image | fired |
+|---|---:|---|
+| `left-c0-*`, `right-c0-*` (scheduler, 3 rounds each) | 4096 B | **yes, 6 of 6** |
+| `left-c1-*`, `right-c1-*` (file path, 3 rounds each) | 4096 B | **yes, 6 of 6** |
+| `left-c2-*` (**network variant**, 3 rounds) | **526 B** | **yes, 3 of 3** |
+| `right-c2-*` (network, image body, 3 rounds) | 522 B | yes, 3 of 3 |
+
+All 18 phases: `rc 0`, `linked 1`, `restored 1`; cgroup mount 0; both
+applications exited 0; 18 witness events on the serial line.
+
+**So the one asymmetry the previous run recorded is gone, and the cause was
+the one KOPS named**: the application's client talked only to a peer inside
+its own scope, so its fresh connections did not reach the connect path being
+specialised. With a server outside both scopes and one new socket per
+iteration, the 526-byte variant executes in the cgroup it was published to,
+three times out of three, and the image's own 522-byte body executes in the
+other.
+
+That closes the network clause in the strong form: both applications run their
+own network path under their own composition, witnessed, in one boot. The
+earlier run's `0 of 3` on the left is now explained rather than merely
+observed — and the four-byte difference between the two publications, recorded
+above, is still a fact about the JIT rather than about execution: both bodies
+now fire.
