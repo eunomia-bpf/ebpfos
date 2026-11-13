@@ -1,8 +1,16 @@
-# LOOP_CTL_GET_FREE on /dev/loop-control: loop_control_ioctl ->
-# loop_control_get_free -> loop_add, all direct calls on the 64-bit path.
+# LOOP_CTL_ADD on /dev/loop-control: loop_control_ioctl -> loop_add(parm),
+# a direct call, on the 64-bit path this kernel can exec.
 #
-# Prints its own outcome so a reader can tell which stage failed, and exits
-# with the failure's errno so the harness records a number rather than silence.
+# LOOP_CTL_GET_FREE was the first choice and is wrong for this purpose: the
+# image creates CONFIG_BLK_DEV_LOOP_MIN_COUNT=8 devices at boot, and
+# loop_control_get_free() returns the first unbound one without calling
+# loop_add at all. Measured in agent-loopadd2-boot-20261113: the helper
+# succeeded ("free index 1", rc 0) and loop_add was never entered.
+# LOOP_CTL_ADD calls loop_add(parm) unconditionally.
+#
+# The requested index is above the boot pool, so a new device is allocated
+# rather than looked up. Prints its own outcome and exits with the failure's
+# errno, so a reader can tell which stage failed.
 .intel_syntax noprefix
 .global _start
 .text
@@ -15,8 +23,8 @@ _start:
     js open_failed
     mov rdi, rax
     mov rax, 16                 /* ioctl */
-    mov rsi, 0x4C82             /* LOOP_CTL_GET_FREE */
-    xor rdx, rdx
+    mov rsi, 0x4C80             /* LOOP_CTL_ADD */
+    mov rdx, 32                 /* an index past the boot pool of 8 */
     syscall
     test rax, rax
     js ioctl_failed
@@ -82,7 +90,7 @@ exit_with:
     syscall
 .data
 path:   .asciz "/dev/loop-control"
-okmsg:  .asciz "loop-ctl free index "
+okmsg:  .asciz "loop-ctl added index "
 errmsg: .asciz "loop-ctl ioctl errno "
 openmsg:.asciz "loop-ctl open errno "
 nl:     .byte 10
