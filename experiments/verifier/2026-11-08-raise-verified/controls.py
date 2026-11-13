@@ -17,20 +17,25 @@ def aot_lifetime(tree, output):
     """Read back native-record programs twice, then close every loaded owner."""
     import gzip
     output.mkdir(parents=True, exist_ok=True)
-    ir, obj = output/'pause.ll', output/'pause.o'
-    commands = [
-        ['clang-18', '-target', 'bpf', '-O2', '-g', '-DCASE=2',
-         '-Dkops_control=aot_lifetime_control', '-DKOPS_NAME="aot_lifetime_control"',
-         '-emit-llvm', '-S', '-c',
-         str(Path(__file__).with_name('kops_preserving_controls.c')), '-o', str(ir)],
-        [str(tree/'compiler/bpf-codegen'), '--source-invariants', str(ir), '-o', str(obj)]]
-    for command in commands:
-        subprocess.run(command, check=True)
+    def build(index):
+        entry = 'aot_lifetime_control_'+str(index)
+        ir, obj = output/f'owner-{index}.ll', output/f'owner-{index}.o'
+        commands = [
+            ['clang-18', '-target', 'bpf', '-O2', '-g', '-DCASE=2',
+             '-Dkops_control='+entry, '-DKOPS_NAME="'+entry+'"', '-emit-llvm', '-S', '-c',
+             str(Path(__file__).with_name('kops_preserving_controls.c')), '-o', str(ir)],
+            [str(tree/'compiler/bpf-codegen'), '--source-invariants', str(ir), '-o', str(obj)]]
+        for command in commands:
+            subprocess.run(command, check=True)
+        return obj, entry, commands
+    with ThreadPoolExecutor(max_workers=min(8, os.cpu_count() or 1)) as workers:
+        owners = list(workers.map(build, range(8)))
+    commands = [command for _, _, steps in owners for command in steps]
     (output/'build.json').write_text(json.dumps(commands, indent=2)+'\n')
     plan = output/'image.tsv'
-    plan.write_text(''.join(f'owner-{i}.o\taot_lifetime_control\taot_lifetime_control\tauto\t-\n'
-                            for i in range(8)))
-    files = {f'owner-{i}.o': obj for i in range(8)} | {'image.tsv': plan}
+    plan.write_text(''.join(f'{obj.name}\t{entry}\t{entry}\tauto\t-\n'
+                            for obj, entry, _ in owners))
+    files = {obj.name: obj for obj, _, _ in owners} | {'image.tsv': plan}
     options = SimpleNamespace(run=output/'raw', reload_plan=None,
         driver=tree/'inputs/exporter/image_export', kernel_image=tree/'inputs/native.bzImage',
         verify_only=False, private_prototypes=False, load_jobs=4, memory_mib=2048,
