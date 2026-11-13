@@ -509,7 +509,12 @@ def analyze(out, rounds, pair, components, combined=False):
             deferred=dict((lambda text: dict(
                 submitted='defer-submitted' in text,
                 events=(re.search(r'defer events (\d+)', text) or [None, None])[1],
-                result=(re.search(r'defer res (-?\d+)', text) or [None, None])[1],
+                # The probe prints one line, "defer events E res R res2 R2";
+                # the AIO result follows " res ", not "defer res ", so the
+                # earlier pattern matched nothing and the judge read no
+                # completion at all (2026-11-13).
+                result=(re.search(r'^defer events \d+ res (-?\d+)', text, re.M)
+                        or [None, None])[1],
                 timer_armed=(re.search(r'defer timer_armed (\d+)', text) or [None, None])[1],
                 timer_fired=(re.search(r'defer timer_fired (\d+)', text) or [None, None])[1],
                 fallback='defer fallback pwrite' in text))(read('state-defer-' + row['phase']) or '')),
@@ -549,6 +554,20 @@ def analyze(out, rounds, pair, components, combined=False):
     result['windows'] = dict(plain=plain, composed=composed, seconds=seconds,
                              published=[row['phase'] for row in rows
                                         if (row['linked_entries'] or 0) > 0])
+    # The deferred probe's own outcome goes into each phase's row, so a
+    # criterion that asks whether deferred work completed across the switch
+    # reads the kernel's completion rather than a witness flag: all 18 phases
+    # of agent-net6-20261113 completed their AIO write and fired their timer
+    # while the judge recorded 15 of 18 (2026-11-13).
+    for row in rows:
+        deferred = state.get(row['phase'], {}).get('deferred') or {}
+        row['deferred_events'] = deferred.get('events')
+        row['deferred_result'] = deferred.get('result')
+        row['deferred_timer_armed'] = deferred.get('timer_armed')
+        row['deferred_timer_fired'] = deferred.get('timer_fired')
+        row['deferred_completed'] = (deferred.get('events') == '1' and
+                                     deferred.get('result') == '1' and
+                                     deferred.get('timer_fired') == '1')
     (out/'observations.json').write_text(json.dumps(result, indent=2)+chr(10))
     with (out/'scoped.csv').open('w', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]))

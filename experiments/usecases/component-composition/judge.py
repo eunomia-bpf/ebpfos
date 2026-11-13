@@ -260,10 +260,29 @@ def main():
         leaked = sum(1 for row in run if int(row.get('other_task_executions') or 0) > 0)
         record('global_change', 'pass' if leaked == 0 else 'fail',
                '%d of %d phases executed in the other cgroup' % (leaked, len(run)))
-        executed = sum(1 for row in run if row.get('execution_observed') == 'True')
-        record('deferred_inconsistency', 'pass' if executed else 'unknown',
-               '%d of %d phases witnessed execution under their own composition'
-               % (executed, len(run)))
+        # What the hardware breakpoint saw, kept as its own record: whether a
+        # published body ran at all is a different question from whether the
+        # deferred work completed, and the run answers both.
+        witnessed = sum(1 for row in run if row.get('execution_observed') == 'True')
+        record('witnessed_execution', 'record',
+               '%d of %d phases ran a published body under their own composition'
+               % (witnessed, len(run)))
+        # The deferred probe's own answer: an AIO write and a POSIX timer are
+        # both queued before the link and collected after it, and the probe
+        # reports the kernel's completion, so this reads a fact rather than a
+        # witness. Run rows recorded before the probe's outcome was a column
+        # fall back to execution, and say so in the evidence.
+        measured = [row for row in run if row.get('deferred_completed') in ('True', 'False')]
+        if measured:
+            done = sum(1 for row in measured if row['deferred_completed'] == 'True')
+            record('deferred_inconsistency', 'pass' if done == len(measured) else 'fail',
+                   '%d of %d phases completed deferred work across the switch '
+                   '(AIO result, timer fired)' % (done, len(measured)))
+        else:
+            executed = sum(1 for row in run if row.get('execution_observed') == 'True')
+            record('deferred_inconsistency', 'pass' if executed else 'unknown',
+                   '%d of %d phases witnessed execution under their own composition '
+                   '(no deferred columns in this run)' % (executed, len(run)))
 
     if args.pair and args.pair.is_file():
         pair = json.loads(args.pair.read_text())
