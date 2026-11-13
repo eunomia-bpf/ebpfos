@@ -3119,3 +3119,36 @@ verifier" holds for one of the three families today, and the other two are
 honest trusted-tier publications at the same scope granularity. The experiment
 still shows per-scope composition of changed method bodies across all three
 families; the tier column is the part that must be stated.
+
+### The image every run boots is a day older than the units (measured 2026-11-13)
+
+`inputs/aot.bzImage` is dated **2026-11-12 09:02**, while
+`units/compilation.json` is 11-13 07:05 and the kernel submodule is at
+`b45c634aaf`. The aot image is what every composition, case and performance
+guest boots, so all of them run yesterday's image against today's units.
+
+The dependency is `$(IN)/aot.vmlinux ← $(IN)/export/bound-manifest.json`, and
+the bound manifest needs the whole export to finish. The export has been
+stopping on batch-007's teardown oops (`module_section_image_free+0xe`,
+address `0x2`, from `bpf_jit_free` under `bpf_prog_free_deferred`), so the
+image has not been rebuilt since 11-12 09:02.
+
+Two consequences that must be stated with any number from this period:
+
+1. **The tier column follows the stale image.** `inet_hash_connect` publishes
+   verified and the other two publish trusted against the 11-12 image. A
+   refresh can move that column in either direction, so the tier table above
+   belongs to that image and is re-read from the transactions after the
+   refresh.
+2. **The composition, continuation, descriptor and deferred results stand**
+   because they compare each phase against the same image's own bodies in the
+   same boot — an arm-to-arm comparison, not an absolute one. They are
+   unaffected by the image's age; the tier and the absolute performance
+   figures are not.
+
+The scoped-cases run (`scoped-cases-20261113`, 428 case runs, 0 differences)
+boots the same image and compares each case between the cgroup holding a
+published variant and the cgroup holding the image's own bodies, so it shares
+that property. Its published phase published `alloc_pid` and
+`filemap_get_entry` at the trusted tier and `inet_hash_connect` at the
+verified tier on that image.
