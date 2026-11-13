@@ -584,6 +584,10 @@ def main():
         changed[component['holder']] = next(
             version for version in component['versions']
             if version['release'] != component['versions'][0]['release'])
+    tcp_inq = out/'tcp-inq'
+    subprocess.run(['clang-18', '-static', '-O2',
+                    str(Path(__file__).resolve().parent/'tcp-inq.c'), '-o', str(tcp_inq)],
+                   check=True)
     files = {'image-link': tree/'toolchain/llvm-bpf/bin/image-link',
              'disk.img': tree/'inputs/workloads/e7/lower.img',
              'workload.sh': out/'workload.sh', 'start.sh': out/'start.sh',
@@ -592,9 +596,6 @@ def main():
              'snap.sh': out/'snap.sh', 'w.sh': out/'w.sh', 'tcp-inq': tcp_inq}
     subprocess.run(['make', '-f', str(ROOT/'runtime/measure/Makefile'), 'T='+str(tree),
                     str(tree/'inputs/workloads/compose-state')], check=True)
-    tcp_inq = out/'tcp-inq'
-    subprocess.run(['clang-18', '-static', '-O2', str(Path(__file__).resolve().parent/'tcp-inq.c'), '-o', str(tcp_inq)],
-                   check=True)
     (out/'workload.sh').write_text(WORKLOAD)
     (out/'start.sh').write_text(START)
     (out/'snap.sh').write_text(SNAP)
