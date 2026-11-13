@@ -4579,6 +4579,17 @@ than verified, and a flat corpus can coexist with an unwitnessed path.
 (`plain`, `published-0`, `rolledback-0`), both cgroups, on
 `pair-four-loopadd-20261113`.
 
+**This run is on the post-15:13 image** (it booted at 15:59), not on the build
+that 713/714/716/717 used. That matters for how it should be read: the image
+carries ~51 % trap-on-entry bodies, so the corpus's own failure counts (37 per
+pass) are a property of *that* build, and a later boot of the same build
+panicked before any window ran. The comparison it makes is still valid — all
+125 binaries ran three passes in one boot, so plain/published/rolled-back are
+compared within the same kernel — but the absolute failure set belongs to the
+15:13 build and would change with it. Two of the failures are explained
+individually above (`CONFIG_CHECKPOINT_RESTORE` unset; a `PIDFD_INFO_EXIT`
+race), and both explanations are image-level, not composition-level.
+
 ### A defect in `scope-correctness.csv`'s baseline, found by reading its rows
 
 The file as written by the runner reported 4 changed rows, and one of them was
