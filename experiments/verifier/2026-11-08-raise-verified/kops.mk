@@ -153,6 +153,15 @@ kops-cpu-subset:
 	  --tree $(T) --assembly-group $(RAW)/kops-ranking-$(KOPS_RUN) --baseline $(KOPS_BASELINE) \
 	  --assembly-opcode '*' --assembly-requires MOV64rc,MOV64cr,WBINVD \
 	  --assembly-reprepare --output $(RAW)/kops-cpu-subset-$(KOPS_RUN)
+.PHONY: kops-port-partial-controls kops-port-partial-subset
+kops-port-partial-controls:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --kops-controls --kops-family port_partial --output $(RAW)/kops-port-partial-controls-$(KOPS_RUN)
+kops-port-partial-subset:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --assembly-group $(RAW)/kops-ranking-$(KOPS_RUN) --baseline $(KOPS_BASELINE) \
+	  --assembly-opcode '*' --assembly-requires IN8rr,IN8ri,IN16rr,IN16ri \
+	  --assembly-reprepare --output $(RAW)/kops-port-partial-subset-$(KOPS_RUN)
 .PHONY: kops-fidelity
 kops-fidelity:
 	PYTHONPATH=$(CURDIR) $(PYTHON) tools/componentizer/whole_kernel/native_sequence_kvm.py \
