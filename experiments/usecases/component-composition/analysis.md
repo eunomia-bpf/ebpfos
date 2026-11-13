@@ -5156,10 +5156,16 @@ before, though its spread is far smaller here than at 716 (cv 0.178 against
 actually change are in the tight set: `getpid` 1.0008, `file-stat` 1.0001,
 `file-write` 1.0005, `socket` 0.9996. Twelve pairs per arm, where 716 had 8.
 
-**The caveat that belongs with it**: this run booted with `rodata=off` (see
-above), because the 15:13 artifact traps in `mark_rodata_ro`. So it is the same
-artifact with kernel-data write protection skipped, not the shipped
-configuration. 716's numbers remain the ones from an unparameterised boot of the
+**The caveat that belongs with it**, and the reason it is a smaller caveat than
+it looks: this run booted with `rodata=off` (see above), because the 15:13
+artifact traps in `mark_rodata_ro`. Both arms boot the **same** parametrised
+kernel — the control arm is that image running with nothing published
+(`composed.py:6`), the published arm the same image with the four components
+published — so the parameter is common to the two arms and cancels in the ratio.
+What it does not give is an **absolute** baseline comparable to a
+shipped-configuration boot; what it does give is a valid composed-vs-uncomposed
+ratio on the artifact that exists. So the number may be used for the claim's
+comparison and not as a stand-in for 716's absolute timing. 716's numbers remain the ones from an unparameterised boot of the
 pre-15:13 image; this run is the same-image cross-check the row previously
 lacked.
 
