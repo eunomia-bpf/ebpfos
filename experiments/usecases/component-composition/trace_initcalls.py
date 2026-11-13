@@ -63,6 +63,11 @@ def main():
     parser.add_argument('--run', required=True)
     parser.add_argument('--kernel-args', default='loglevel=8')
     parser.add_argument('--memory', type=int, default=8192)
+    parser.add_argument('--sites', default='all',
+                        help="comma list of site names, or 'all'; a hardware "
+                             "breakpoint on an address two bytes after another "
+                             "is shadowed, so after_call needs a run without "
+                             "before_call")
     args = parser.parse_args()
 
     tree = args.tree.resolve()
@@ -73,7 +78,10 @@ def main():
     shutil.copyfile('/bin/busybox', work/'busybox') if Path('/bin/busybox').is_file() else None
 
     import time
-    script = launch(SITES)
+    chosen = SITES if args.sites == 'all' else [s for s in SITES if s[0] in args.sites.split(',')]
+    if not chosen:
+        raise SystemExit('no known site in --sites')
+    script = launch(chosen)
     (out/'launch.sh').write_text(script)
     files = {'trace.sh': out/'launch.sh'}
 
@@ -133,13 +141,15 @@ def main():
             # blob carries them, and the thread id names the vCPU.
             try:
                 blob = bytes.fromhex(registers)
+                # The annex declares width 4 for every register but packs
+                # 8-byte values; observation.py reads self.offsets[name] and
+                # takes eight bytes there, which is what reproduces a kernel
+                # address. register_number() is an index into that table, not
+                # a byte offset.
+                observer.register_number('rbx')
                 def reg(name):
-                    number = observer.register_number(name)
-                    width = observer.registers.get(name)
-                    if isinstance(width, tuple):
-                        width = width[0]
-                    width = int(width or 8)
-                    return int.from_bytes(blob[number:number+width], 'little')
+                    offset, _declared = observer.offsets[name]
+                    return int.from_bytes(blob[offset:offset+8], 'little')
                 row['rbx'] = reg('rbx')
                 row['rsp'] = reg('rsp')
                 row['eflags'] = reg('eflags')
@@ -173,7 +183,7 @@ def main():
 
     # Arming must happen while the boot is at its earliest stop, so the sites
     # are set from a thread that waits for the stub socket to appear.
-    armer = threading.Thread(target=arm_all, args=(observer, SITES), daemon=True)
+    armer = threading.Thread(target=arm_all, args=(observer, chosen), daemon=True)
     armer.start()
     guest(out/'staging', out, tree/'inputs/aot.bzImage', files,
           'sh /trace.sh', 'trace', memory_mib=args.memory,
