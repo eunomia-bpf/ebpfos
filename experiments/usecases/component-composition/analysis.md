@@ -3701,7 +3701,7 @@ now fire.
 | `deferred_inconsistency` | **pass** | 18 of 18 completed deferred work across the switch (AIO result, timer fired) |
 | `deferred_crossed_switch` | **pass** | 18 of 18 queued deferred work before the switch and completed it after, in the probe's clock |
 | `shared_object_crosses` | **pass** | 18 of 18 read one descriptor across the two cgroups (SCM_RIGHTS, reader in the other scope) |
-| `cells_read_full_file` | unknown | needs `measure3.py` regression cells, whose input is the `__SCT__` failure recorded above |
+| `cells_read_full_file` | unknown | needs `measure3.py`'s per-file cells (`arm` ∈ stock/generic/specialized, one scope named `selected`), i.e. a **per-file-selection** publication. This experiment publishes per-process component variants, not per-file selections, so it never produces that CSV; the `__SCT__` gap is a separate matter and is **not** its cause (corrected 2026-11-13) |
 
 `witnessed_execution` moving from 15 of 18 to 18 of 18 is the network fix,
 and `deferred_crossed_switch` is new: the earlier runs could only report that
@@ -4348,11 +4348,20 @@ four-component pair: scope correctness has its LTP half from job 717 and its
 selftest half from job 728. Two things beyond the clauses are still open, and
 neither is a composition failure:
 
-1. **`cells_read_full_file` cannot be evaluated** — `unknown`, not `fail`. It
-   reads `measure3.py`'s `perfile.csv`, which needs the `__SCT__*` lowering
-   gap closed (`tools/aot/jit.py:132-134`, reported to VERIFIED 2026-11-12,
-   still open). It is the dropped-branch check across the whole image, not a
-   statement about the four components, all of which are witnessed.
+1. **`cells_read_full_file` cannot be evaluated here** — `unknown`, not `fail`.
+   It reads `measure3.py`'s per-file cells CSV (`arm` ∈
+   `stock`/`generic`/`specialized`, one scope named `selected`), which is a
+   **per-file-selection** measurement: that harness publishes a different
+   publication from the one this experiment composes. The `__SCT__*` lowering
+   gap (`tools/aot/jit.py:132-134`) was previously named as its cause and is
+   **not** — the two are unrelated (corrected 2026-11-13 after reading
+   `measure3.py`'s arms and scope). The criterion is the dropped-branch check
+   for a per-file arm, so it is not a statement about the four components, all
+   of which are witnessed.
+   It does evaluate on the per-file experiment's existing run: given
+   `uc1-specialized/codegen/e2-whole-chain/perfile.csv` it returns `fail`, 6 of
+   36 selected-arm cells short, and that file's own analysis explains the
+   zero-byte read at source level (`shmem_file_read_iter` on a foreign inode).
 2. **The tier column** is 1 verified and 3 trusted of four, measured from the
    loaders' own logs. The same `__SCT__` gap is why the three are trusted
    rather than verified; the clause's substance — every variant admitted, none
