@@ -4884,6 +4884,14 @@ when entered, and the panic happened because `mark_rodata_ro` called one. That
 is a property of the image, and it means a guest booted on it survives only
 until something calls one of those bodies.
 
+**The same path, booted before and after.** Job 714 booted
+`inputs/aot.bzImage` at 12:41 and its serial log is 1.4 MB with no
+`RIP: 0010`, no panic and the completion marker present; jobs 740 and 741 boot
+the same path at 16:4x and 17:0x and both panic. The file was rebuilt in place
+at 15:13, so the binary 714 booted no longer exists on disk — its recorded
+output is the evidence for that image, which is why the raw serial logs are
+kept.
+
 **What this does not say.** It says nothing about the earlier image
 (`2026-11-12 09:02`), on which every composition measurement in this document
 ran and which was entered thousands of times without a trap — the four
