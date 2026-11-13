@@ -351,6 +351,19 @@ functions down with it.** That is the shape the isolation exists to localise —
 but a 946-function batch needs ten halvings to reach one function, which is why
 the transaction looked like hours of halving rather than a slow guest.
 
-So the live-transaction number on this configuration waits on
-`pidfs_fh_to_dentry`'s -EINVAL, which is a loader/verifier matter on a path
-VERIFIED now owns.
+Confirmed on a second, isolated run of that batch's two pieces: they fail on
+**different** objects with **different** errors, and each reports the same
+`pipeline_bugs 946`:
+
+| piece | object | function | error |
+|---|---|---|---|
+| batch-002-c00 | `object-0_5125.o` | `pidfs_fh_to_dentry` | -22 (`EINVAL`) |
+| batch-002-c01 | `object-0_6143.o` | `acpi_pci_root_get_mcfg_addr` | -2 (`ENOENT`) |
+
+So it is a **class**, not one function: one object that fails to load takes an
+atomic 946-function publication down with it, and a 946-function batch needs
+about ten halvings to reach the culprit. The live-transaction figure on this
+configuration waits on that class, which lives in the loader/verifier path
+VERIFIED now owns — and it is also why "isolate in parallel" has to be paired
+with a small piece size, since the cost is the number of halvings, not the
+guests.
