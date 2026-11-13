@@ -4363,10 +4363,19 @@ neither is a composition failure:
    36 selected-arm cells short, and that file's own analysis explains the
    zero-byte read at source level (`shmem_file_read_iter` on a foreign inode).
 2. **The tier column** is 1 verified and 3 trusted of four, measured from the
-   loaders' own logs. The same `__SCT__` gap is why the three are trusted
-   rather than verified; the clause's substance — every variant admitted, none
+   loaders' own logs. The clause's substance — every variant admitted, none
    refused, none left native — holds as measured (`pipeline_bugs 0`,
    `native 0`).
+   The **cause** of the three trusted verdicts is not yet established here.
+   This file previously said it was the same `__SCT__` gap; that is unverified:
+   none of job 714's four loader logs contains a `__SCT__` line or any BTF
+   complaint, and every one of them reports `pipeline_bugs 0` with a clean
+   `loaded … trusted|verified` then `linked 1` / `restored 1`. The tier itself
+   comes from the export's own record (`row['tier']`, 0 → verified, 1 →
+   trusted) and the export keeps a per-function `rejection` for trusted rows
+   (`tools/aot/export.py:93-100`); that record is what would name the cause,
+   and it is not in the package this run staged. So the column is stated as
+   measured, and its cause is left open rather than attributed.
 
 ### The correctness clause had been measured on three components, not four
 
