@@ -4580,10 +4580,16 @@ than verified, and a flat corpus can coexist with an unwitnessed path.
 `pair-four-loopadd-20261113`.
 
 **This run is on the post-15:13 image** (it booted at 15:59), not on the build
-that 713/714/716/717 used. That matters for how it should be read: the image
-carries ~51 % trap-on-entry bodies, so the corpus's own failure counts (37 per
-pass) are a property of *that* build, and a later boot of the same build
-panicked before any window ran. The comparison it makes is still valid — all
+that 713/714/716/717 used. What that does and does not affect:
+
+- **The publication worked normally**: its loader log records all four
+  components loaded (`loop_add` trusted 4096, `inet_hash_connect` verified 526,
+  `filemap_get_entry` trusted, `alloc_pid` trusted), `linked 4`,
+  `restored 4`, and `functions verified 1 trusted 3 native 0 pipeline_bugs 0`.
+  So the four-component composition was really published in that boot.
+- **The trap population is in the corpus's own failure counts**: 37 failures
+  per pass is `that` build's number, and a later boot of the same build
+  panicked before any window ran. The comparison it makes is still valid — all
 125 binaries ran three passes in one boot, so plain/published/rolled-back are
 compared within the same kernel — but the absolute failure set belongs to the
 15:13 build and would change with it. Two of the failures are explained
