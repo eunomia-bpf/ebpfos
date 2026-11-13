@@ -38,6 +38,7 @@ from tools.kvm_guest import guest  # noqa: E402
 
 VERDICT = re.compile(r'(?:^|\s)(PASS|FAIL|CONF|TBROK|TFAIL|TWARN|TPASS)\b\s*:?\s*(.*)$')
 TAP = re.compile(r'^\s*(ok|not ok)\s+\d+\s*(.*)$')
+TAP_PLAN_SKIP = re.compile(r'^\s*1\.\.0\s*#\s*SKIP\b\s*(.*)$')
 
 
 def verdicts(text, tap=False):
@@ -50,6 +51,13 @@ def verdicts(text, tap=False):
     """
     result = []
     for line in text.splitlines():
+        if tap and (match := TAP_PLAN_SKIP.match(line)):
+            # '1..0 # SKIP <reason>' is a whole-file skip: the binary ran
+            # nothing and said why. It has no ok/not ok line, so without this
+            # it would be classified `silent`, which is a different fact
+            # (one ipc__msgque run in job 728 is exactly this, 2026-11-13).
+            result.append('SKIP ' + match[1].strip()[:200])
+            continue
         match = TAP.match(line) if tap else VERDICT.search(line)
         if match:
             tail = re.sub(r'/tmp/LTP_[A-Za-z0-9]+', '/tmp/LTP_X', match[2])
