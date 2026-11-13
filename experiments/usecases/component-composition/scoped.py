@@ -352,6 +352,18 @@ def snapshot(text):
     return result
 
 
+def grabbed(pattern, text, flags=0):
+    """The first group of `pattern` in `text`, or None.
+
+    The older entries here wrote `(re.search(p, t) or [None, None])[1]`, which
+    indexes the Match object rather than its group when the search succeeds, so
+    they returned a character of the match (a digit, by luck) instead of the
+    group, and raised IndexError on anything else.
+    """
+    found = re.search(pattern, text or '', flags)
+    return found.group(1) if found else None
+
+
 def analyze(out, rounds, pair, components, combined=False):
     """Read the guest's own records: continuity, publication, execution."""
     def read(name):
@@ -521,7 +533,7 @@ def analyze(out, rounds, pair, components, combined=False):
         block = read('state-block-' + row['phase']) or ''
         passed = read('state-pass-' + row['phase']) or ''
         state[row['phase']] = dict(
-            blocked=dict(waited_ns=(re.search(r'waited_ns (\d+)', block) or [None, None])[1],
+            blocked=dict(waited_ns=grabbed(r'waited_ns (\d+)', block),
                          returned='block read 1 byte' in block,
                          steps=re.findall(r'step (\S+)', block)),
             # Deferred work of two kinds, both queued before the link: the
@@ -529,42 +541,42 @@ def analyze(out, rounds, pair, components, combined=False):
             # the POSIX timer. Neither reads a timestamp.
             # The switch boundary in the probe's own clock, so a deferred item
             # can be ordered against it rather than only reported complete.
+            # grabbed(), not `(re.search(...) or [None, None])[1]`: a Match
+            # object indexed with [1] yields its second character, which for a
+            # digit group is a digit and for anything else raised IndexError
+            # (found 2026-11-13 when a switch record finally existed).
             switch=dict(
-                before=(re.search(r'step before (\d+)', read('switch-before-' + row['phase']) or '')
-                        or [None, None])[1],
-                after=(re.search(r'step after (\d+)', read('switch-after-' + row['phase']) or '')
-                       or [None, None])[1],
-                queued=(re.search(r'step defer-submitted (\d+)',
-                                  read('state-defer-' + row['phase']) or '')
-                        or [None, None])[1],
-                completed=(re.search(r'defer events .*waited_ns', read('state-defer-' + row['phase']) or '')
-                           or [None, None])[1]),
+                before=grabbed(r'step before (\d+)', read('switch-before-' + row['phase'])),
+                after=grabbed(r'step after (\d+)', read('switch-after-' + row['phase'])),
+                queued=grabbed(r'step defer-submitted (\d+)',
+                               read('state-defer-' + row['phase'])),
+                completion=grabbed(r'defer events \d+ res -?\d+ res2 -?\d+ waited_ns (\d+)',
+                                   read('state-defer-' + row['phase']))),
             deferred=dict((lambda text: dict(
                 submitted='defer-submitted' in text,
-                events=(re.search(r'defer events (\d+)', text) or [None, None])[1],
+                events=grabbed(r'defer events (\d+)', text),
                 # The probe prints one line, "defer events E res R res2 R2";
                 # the AIO result follows " res ", not "defer res ", so the
                 # earlier pattern matched nothing and the judge read no
                 # completion at all (2026-11-13).
-                result=(re.search(r'^defer events \d+ res (-?\d+)', text, re.M)
-                        or [None, None])[1],
-                timer_armed=(re.search(r'defer timer_armed (\d+)', text) or [None, None])[1],
-                timer_fired=(re.search(r'defer timer_fired (\d+)', text) or [None, None])[1],
+                result=grabbed(r'^defer events \d+ res (-?\d+)', text, re.M),
+                timer_armed=grabbed(r'defer timer_armed (\d+)', text),
+                timer_fired=grabbed(r'defer timer_fired (\d+)', text),
                 fallback='defer fallback pwrite' in text))(read('state-defer-' + row['phase']) or '')),
             # The application-side pause: the getpid(2) loop's own longest
             # gap across the switch, with the distribution beside it.
             pause=dict((lambda text: dict(
-                samples=(re.search(r'pause samples (\d+)', text) or [None, None])[1],
-                max_ns=(re.search(r'max_ns (\d+)', text) or [None, None])[1],
-                mean_ns=(re.search(r'mean_ns (\d+)', text) or [None, None])[1],
-                over_1ms=(re.search(r'over_1ms (\d+)', text) or [None, None])[1],
+                samples=grabbed(r'pause samples (\d+)', text),
+                max_ns=grabbed(r'max_ns (\d+)', text),
+                mean_ns=grabbed(r'mean_ns (\d+)', text),
+                over_1ms=grabbed(r'over_1ms (\d+)', text),
                 looped='pause-loop-end' in text))(read('state-pause-' + row['phase']) or '')),
             # The same probe with no publication in that window: the switch's
             # own contribution is the published figure against this one.
             pause_baseline=dict((lambda text: dict(
-                samples=(re.search(r'pause samples (\d+)', text) or [None, None])[1],
-                max_ns=(re.search(r'max_ns (\d+)', text) or [None, None])[1],
-                over_1ms=(re.search(r'over_1ms (\d+)', text) or [None, None])[1],
+                samples=grabbed(r'pause samples (\d+)', text),
+                max_ns=grabbed(r'max_ns (\d+)', text),
+                over_1ms=grabbed(r'over_1ms (\d+)', text),
                 looped='pause-loop-end' in text))(
                     read('state-pause-plain-' + row['phase'].split('-')[-1]) or '')),
             split=dict(
@@ -573,8 +585,7 @@ def analyze(out, rounds, pair, components, combined=False):
                 child_read='split child read 1 byte' in (read('state-split-' + row['phase']) or ''),
                 parent_reads=len(re.findall(r'split parent (?:read|re-read) 1 byte',
                                             read('state-split-' + row['phase']) or '')),
-                status=(re.search(r'split receiver status (\d+)',
-                                  read('state-split-' + row['phase']) or '') or [None, None])[1]),
+                status=grabbed(r'split receiver status (\d+)', read('state-split-' + row['phase']) or '')),
             descriptor=dict(
                 sent='descriptor-sent' in passed,
                 received='received-descriptor' in passed,
