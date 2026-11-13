@@ -329,7 +329,7 @@ $bb sh -c '/compose-state block' > /output/state-block-$phase 2>&1 || :
 # loop_control_ioctl -> loop_control_get_free -> loop_add, all direct calls.
 # This replaces the 32-bit helper, which this kernel cannot exec at all
 # (CONFIG_IA32_EMULATION unset, measured in job 702).
-/loop-ctl64 > /output/state-loop64-$phase 2>&1 || :
+/loop-ctl64 > /output/state-loop64-$phase 2>&1; echo "rc=$?" >> /output/state-loop64-$phase
 $bb sh -c '/compose-state pass /shared.dat' > /output/state-pass-$phase 2>&1 || :
 $bb sh -c '/compose-state split /shared.dat /sys/fs/cgroup/right/cgroup.procs' \
  > /output/state-split-$phase 2>&1 || :
@@ -593,7 +593,7 @@ def analyze(out, rounds, pair, components, combined=False):
             # "reached the driver" from "the helper failed".
             loop32=dict(
                 ran=(read('state-loop64-' + row['phase']) is not None),
-                text=(read('state-loop64-' + row['phase']) or '').strip()[:80]),
+                text=(read('state-loop64-' + row['phase']) or '').strip().replace(chr(10), ' ')[:80]),
             split=dict(
                 joined='child-joined' in (read('state-split-' + row['phase']) or ''),
                 received='child-received' in (read('state-split-' + row['phase']) or ''),
