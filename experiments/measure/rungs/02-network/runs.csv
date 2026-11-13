@@ -2,3 +2,4 @@ run,status,definitions,compiled,running_ebpf_from_boot,verified,live_replaceable
 2026-10-30,passed,28297,,,,,,5.187854193150997,results/measure-native-stages-20261030/02-network
 build-stages,passed,28299,28299,,,,,7.858065505512059,/workspaces/repository/results/measure-staged-ladder-20261030/02-network-measurement
 2026-11-03,passed,25877,25877,25877,2179,,0,173.69130349438637,/workspaces/repository/results/measure-nums-rung2-native42
+2026-11-13-02,failed,25987,25987,,11800,,,12.837082840502262,/workspaces/store/trees/edit-loop-native/raw/measure-20261113T191450Z

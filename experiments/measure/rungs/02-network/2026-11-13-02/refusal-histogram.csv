@@ -1,0 +1,18 @@
+class,definitions,top_cause,causes,examples
+pointer_provenance,7661,R1 invalid mem access 'scalar',185,blk_mq_dispatch_queue_requests; bio_split_to_limits; bio_will_gap
+verifier_limit,1071,BPF program is too large. Processed 32000001 insn,2,__traceiter_block_bio_remap; __traceiter_block_rq_issue; __traceiter_cap_capable
+memory_bounds,1038,"invalid access to memory, mem_size=1 off=1 size=1",494,bio_cpu_dead; bdev_free_inode; map_files_d_revalidate
+offset_bounds,981,"R4 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",264,__do_trace_iomap_invalidate_folio; __do_trace_iomap_iter_dstmap; d_absolute_path
+loop_bound,849,infinite loop detected at insn 9,137,blk_mq_alloc_set_map_and_rqs; __blkdev_issue_write_zeroes; simple_xattr_obj_cmpfn
+memory_write_authority,760,R1 cannot write into rdonly_untrusted_mem,19,blk_mq_free_tag_set; vmscape_update_mitigation; rfds_select_mitigation
+other,707,program of this type cannot use helper bpf_unspec#0,109,blk_mq_stop_hw_queues; blk_mq_exit_hctx; blk_queue_enter
+no_diagnostic,319,no terminating verifier diagnostic,1,native_call_named_args; bpf_check_btf_info; kill_pid_usb_asyncio
+program_context,272,program must be sleepable to call sleepable kfunc _copy_from_user,37,comm_write; __x64_sys_llistxattr; path_setxattrat
+call_structure,196,recursive call from __nla_validate_parse() to __nla_validate_parse(),96,bpf_native_classes; do_check_common; operations_alloc
+register_initialization,171,R3 !read_ok,8,sparse_index_alloc; out_of_memory; extend_brk
+stack,52,invalid size of register spill,27,bio_copy_data; mapping_try_invalidate; print_worker_info
+ownership,44,R1 must be referenced or trusted,2,copy_creds; kmsg_dump_get_buffer; exit_cred_namespaces
+btf_prototype,39,arg#0 expected pointer to stack or const struct bpf_dynptr,20,bpf_list_push_front_impl; adjust_scalar_min_max_vals; try_enable_preferred_console
+memory_alignment,21,misaligned access off (0x0; 0xffffffffffffffff)+4 size 4,10,kernfs_vma_access; perf_ioctl; folio_get_anon_vma
+pointer_member_access,4,cannot access ptr member i_pipe with moff 0 in struct (anon) with off 0 size 4,2,d_add; trace_event_dyn_try_get_ref; trace_event_dyn_put_ref
+return_abi,2,Global function next_tgid() return value not void or scalar. Only those are supported.,2,next_tgid; format_decode
