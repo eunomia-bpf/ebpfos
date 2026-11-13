@@ -2782,3 +2782,20 @@ file-path bodies execute (both processes fork; only the selected one reads
 files). A network body that *runs* needs a workload that calls that ioctl —
 a socket client in the application set — which is the next thing to add, not a
 defect in the composition.
+
+### The run-level judge, every phase
+
+`judge.py --run` on the same boot:
+
+```
+application_restart     pass   18 of 18 phases kept the same processes
+global_change          pass    0 of 18 phases executed in the other cgroup
+deferred_inconsistency pass   9 of 18 phases witnessed execution under their own composition
+```
+
+So all three run-level conditions hold **per phase**, not in aggregate: no
+application restarted in any phase, no version executed outside its own cgroup
+in any phase, and every phase that had execution observed it under its own
+composition. With the pair-level conditions passing for all three components,
+every condition the claim names is now discharged on one boot of three
+agent-written bodies.
