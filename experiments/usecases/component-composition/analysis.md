@@ -5556,6 +5556,15 @@ which is the "copies of one function can differ" hazard that
 `tools/compare_bodies.py`'s own docstring describes. A boot reaching the first
 entry keeps interrupts disabled; one reaching the second does not.
 
+Two notes on the evidence, so the claim is not read as more than it is. The
+comparator's row for this function is exactly one:
+`__down_trylock_console_sem__batch_001_entry_1765, missing sti:1` — it flagged
+the copy that lost the restore, and the correct copy is absent from its output
+because that file holds only the 2,465 *differing* entries out of the 10,925 it
+compared. The second copy's body is therefore read from the disassembly above,
+not from the comparator. And the finding is not a population statement: this is
+one function, named, with both its copies shown.
+
 This is a candidate for how a boot can arrive at `cpa_flush` with IF clear, and
 it is a different kind of statement from the `mfence` withdrawal above: that
 one compared mnemonics and found nothing missing, while this one compares the
