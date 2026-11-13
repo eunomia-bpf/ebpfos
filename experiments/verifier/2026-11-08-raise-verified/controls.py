@@ -146,7 +146,8 @@ def kops_controls(tree, output, family='ud2'):
     cases=range({'alternatives':12,'literals':6,'msr_fault':8,'arithmetic':18,'conditions':8,
                  'literal_binding':5,'bits':16,'thunks':10,'port_partial':8,'descriptor':14,
                  'absolute_gs':18,'stack_barrier':8,'store':20,'load':25,
-                 'typed_exchange':12,'half_rmw':16,'readonly':16,'fault_read':12}.get(family,10))
+                 'typed_exchange':12,'half_rmw':16,'readonly':16,'fault_read':12,
+                 'cpu':11,'flags':11}.get(family,10))
     definitions=[]
     if family in ('percpu_indirect','percpu_rmw'):
         command=[str(tree/'build/tools/bpf/bpftool/bpftool'),'-j','btf','dump',
@@ -352,7 +353,8 @@ def kops_controls(tree, output, family='ud2'):
               else ['verified']*5 if family=='literal_binding'
               else ['verified']*12+['rejected']*4 if family=='bits'
               else ['verified']*2+['rejected']*6+['verified','rejected'] if family=='thunks'
-              else ['verified']*7+['rejected']*3 if family=='cpu'
+              else ['verified']*7+['rejected']*4 if family=='cpu'
+              else ['verified']*6+['rejected']*5 if family=='flags'
               else ['verified']*4+['rejected']*4 if family=='port_partial'
               else ['verified']*8+['rejected']*6 if family=='descriptor'
               else ['verified']*10+['rejected']*6+['verified']*2 if family=='absolute_gs'

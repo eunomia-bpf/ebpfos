@@ -23,6 +23,10 @@ KOPS_ENTRY u64 kops_control(u64 input)
 #endif
 #if CASE == 7
     return *(volatile u64 *)flags;
+#elif CASE == 10
+    if (flags)
+        return *(volatile u64 *)input;
+    return 0;
 #else
     return flags + input;
 #endif

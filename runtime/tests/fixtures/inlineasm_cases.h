@@ -26,7 +26,8 @@ extern struct static_key_false inlineasm_codegen_key;
 	X(load_byte) X(load_half) X(load_word) X(load_double) X(merge_byte) X(merge_half) \
 	X(exchange_pointer) X(compare_pointer_success) X(compare_pointer_failure) \
 	X(compare_word_success) X(compare_word_failure) X(exchange_add_half) X(and_half) \
-	X(readonly_address) X(readonly_half)
+	X(readonly_address) X(readonly_half) \
+	X(fault_read_byte) X(fault_read_double) X(fault_read_error) X(fault_read_checked)
 #define INLINEASM_DECLARE(name) unsigned long inlineasm_case_##name(struct inlineasm_input *context);
 INLINEASM_CASE_LIST(INLINEASM_DECLARE)
 #undef INLINEASM_DECLARE
@@ -157,6 +158,23 @@ INLINEASM_FN inlineasm_case_readonly_half(struct inlineasm_input *input)
 		: "i"("native literal!!"), "r"(input->value & 15) : "memory");
 	return value;
 }
+#define INLINEASM_FAULT_READ(name, operation, address) \
+INLINEASM_FN inlineasm_case_##name(struct inlineasm_input *input) \
+{ \
+	int error; \
+	unsigned long value; \
+	asm volatile("call " operation : "=a"(error), "=d"(value), "+r"(inlineasm_native_sp) \
+		: "0"((unsigned long)(address)) : "memory", "cc"); \
+	return (unsigned long)(unsigned int)error ^ value; \
+}
+/* The unchecked bodies read a mapped fixture word to test successful data
+ * transfer. The checked forms cover fault recovery and unsigned errno use.
+ */
+INLINEASM_FAULT_READ(fault_read_byte, "__get_user_nocheck_1", &input->words[0])
+INLINEASM_FAULT_READ(fault_read_double, "__get_user_nocheck_8", &input->words[0])
+INLINEASM_FAULT_READ(fault_read_error, "__get_user_8", 0)
+INLINEASM_FAULT_READ(fault_read_checked, "__get_user_1", input->value)
+#undef INLINEASM_FAULT_READ
 
 INLINEASM_FN inlineasm_case_stack_barrier(struct inlineasm_input *input)
 {
@@ -225,14 +243,14 @@ INLINEASM_FN inlineasm_case_bit_scan(struct inlineasm_input *input)
 INLINEASM_FN inlineasm_case_preserving_thunk(struct inlineasm_input *input)
 {
 	unsigned long before = input->value;
-	asm volatile("call preempt_schedule_thunk" : : : "memory", "cc");
+	asm volatile("call preempt_schedule_thunk" : "+r"(inlineasm_native_sp) : : "memory", "cc");
 	input->words[0] = before;
 	return before ^ input->counter;
 }
 INLINEASM_FN inlineasm_case_preserving_notrace_thunk(struct inlineasm_input *input)
 {
 	unsigned long before = input->value;
-	asm volatile("call preempt_schedule_notrace_thunk" : : : "memory", "cc");
+	asm volatile("call preempt_schedule_notrace_thunk" : "+r"(inlineasm_native_sp) : : "memory", "cc");
 	input->words[0] = before;
 	return before ^ input->counter;
 }

@@ -9,7 +9,7 @@ KOPS_ENTRY u64 kops_control(u64 input)
     __asm__ volatile("movq %%cr0, %0" : "=r"(value));
 #elif CASE == 1
     __asm__ volatile("movq %%cr2, %0" : "=r"(value));
-#elif CASE == 2 || CASE == 7
+#elif CASE == 2 || CASE == 7 || CASE == 10
     __asm__ volatile("movq %%cr3, %0" : "=r"(value));
 #elif CASE == 3
     __asm__ volatile("movq %%cr4, %0" : "=r"(value));
@@ -28,6 +28,10 @@ KOPS_ENTRY u64 kops_control(u64 input)
 #endif
 #if CASE == 7
     return *(volatile u64 *)value;
+#elif CASE == 10
+    if (value)
+        return *(volatile u64 *)input;
+    return 0;
 #else
     return value;
 #endif

@@ -242,6 +242,15 @@ kops-readonly-subset:
 	  --assembly-prepared $(RAW)/kops-lea-subset-20261113-literal-cohorts/plan/export \
 	  --assembly-memory-mib $(or $(KOPS_MEMORY_MIB),2048) --assembly-load-jobs $(or $(KOPS_LOAD_JOBS),0) \
 	  --output $(RAW)/kops-readonly-subset-$(KOPS_RUN)
+.PHONY: kops-fault-read-controls kops-call-prepared-subset
+kops-fault-read-controls:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --kops-controls --kops-family fault_read --output $(RAW)/kops-fault-read-controls-$(KOPS_RUN)
+kops-call-prepared-subset:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --assembly-group $(RAW)/kops-ranking-$(KOPS_RUN) --baseline $(KOPS_COMPARE_BASELINE) \
+	  --assembly-opcode '*' --assembly-requires CALL64pcrel32 \
+	  --assembly-prepared $(KOPS_PREPARED) --output $(RAW)/kops-call-prepared-subset-$(KOPS_RUN)
 .PHONY: kops-fidelity
 kops-fidelity:
 	PYTHONPATH=$(CURDIR) $(PYTHON) tools/componentizer/whole_kernel/native_sequence_kvm.py \

@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "kops_fixture.h"
 typedef unsigned long long u64;
+#if CASE == 8 || CASE == 9
+register u64 kops_stack_pointer __asm__("rsp");
+#endif
 KOPS_ENTRY u64 kops_control(u64 input)
 {
 #if CASE == 0
@@ -20,9 +23,13 @@ KOPS_ENTRY u64 kops_control(u64 input)
     u64 result;
     __asm__ volatile("call preempt_schedule_thunk" : "=r"(result) : : "memory", "cc");
     return result;
-#else
+#elif CASE == 7
     __asm__ volatile("call preempt_schedule_thunk" : : : "memory", "cc");
     return *(volatile u64 *)input;
+#elif CASE == 8
+    __asm__ volatile("call preempt_schedule_thunk" : "+r"(kops_stack_pointer) : : "memory", "cc");
+#else
+    __asm__ volatile("call preempt_schedule" : "+r"(kops_stack_pointer) : : "memory", "cc");
 #endif
     return input + 7;
 }
