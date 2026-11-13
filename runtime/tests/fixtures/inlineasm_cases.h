@@ -25,7 +25,8 @@ extern struct static_key_false inlineasm_codegen_key;
 	X(store_imm_byte) X(store_imm_half) X(store_imm_word) X(store_imm_double) \
 	X(load_byte) X(load_half) X(load_word) X(load_double) X(merge_byte) X(merge_half) \
 	X(exchange_pointer) X(compare_pointer_success) X(compare_pointer_failure) \
-	X(compare_word_success) X(compare_word_failure) X(exchange_add_half) X(and_half)
+	X(compare_word_success) X(compare_word_failure) X(exchange_add_half) X(and_half) \
+	X(readonly_address) X(readonly_half)
 #define INLINEASM_DECLARE(name) unsigned long inlineasm_case_##name(struct inlineasm_input *context);
 INLINEASM_CASE_LIST(INLINEASM_DECLARE)
 #undef INLINEASM_DECLARE
@@ -142,6 +143,19 @@ INLINEASM_FN inlineasm_case_and_half(struct inlineasm_input *input)
 	_Bool zero;
 	asm volatile("andw $-2,%1" : "=@ccz"(zero), "+m"(*(unsigned short *)&input->counter) : : "memory");
 	return input->counter ^ zero;
+}
+INLINEASM_FN inlineasm_case_readonly_address(struct inlineasm_input *input)
+{
+	const unsigned char *address;
+	asm volatile("leaq %c1(%%rip),%0" : "=r"(address) : "i"("native literal!!" + 2));
+	return address[input->value & 7];
+}
+INLINEASM_FN inlineasm_case_readonly_half(struct inlineasm_input *input)
+{
+	unsigned long value;
+	asm volatile("leaq %c1(%%rip),%0; movzwq (%0,%2),%0" : "=&r"(value)
+		: "i"("native literal!!"), "r"(input->value & 15) : "memory");
+	return value;
 }
 
 INLINEASM_FN inlineasm_case_stack_barrier(struct inlineasm_input *input)

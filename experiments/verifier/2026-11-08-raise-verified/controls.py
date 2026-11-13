@@ -138,11 +138,12 @@ def kops_controls(tree, output, family='ud2'):
              'stack_barrier':'kops_stack_barrier_controls.c',
              'store':'kops_store_controls.c','load':'kops_load_controls.c',
              'typed_exchange':'kops_typed_exchange_controls.c',
-             'half_rmw':'kops_half_rmw_controls.c'}[family]
+             'half_rmw':'kops_half_rmw_controls.c',
+             'readonly':'kops_readonly_controls.c'}[family]
     cases=range({'alternatives':12,'literals':6,'msr_fault':8,'arithmetic':18,'conditions':8,
                  'literal_binding':5,'bits':16,'thunks':8,'port_partial':8,'descriptor':14,
                  'absolute_gs':18,'stack_barrier':8,'store':20,'load':25,
-                 'typed_exchange':12,'half_rmw':16}.get(family,10))
+                 'typed_exchange':12,'half_rmw':16,'readonly':16}.get(family,10))
     definitions=[]
     if family in ('percpu_indirect','percpu_rmw'):
         command=[str(tree/'build/tools/bpf/bpftool/bpftool'),'-j','btf','dump',
@@ -350,6 +351,7 @@ def kops_controls(tree, output, family='ud2'):
               else ['verified']*12+['rejected']*8+['verified']*4+['rejected'] if family=='load'
               else ['verified']*4+['rejected']*2+['verified']*2+['rejected','verified','rejected','rejected'] if family=='typed_exchange'
               else ['verified']*12+['rejected']*4 if family=='half_rmw'
+              else ['verified']*6+['rejected']*10 if family=='readonly'
               else ['verified']*7+['rejected']*2+['verified'] if family=='exchange'
               else ['verified']*6+['rejected']*4)
     actual=[row['status'] for row in rows]
@@ -574,7 +576,7 @@ def main():
     parser.add_argument('--assembly-reprepare', action='store_true')
     parser.add_argument('--assembly-prepared', type=Path)
     parser.add_argument('--kops-controls', action='store_true')
-    parser.add_argument('--kops-family', choices=('ud2','percpu','preserving','lea','rmw','percpu_indirect','percpu_rmw','alternatives','literals','architectural','msr_fault','flags','arithmetic','ports','exchange','conditions','literal_binding','bits','thunks','cpu','port_partial','descriptor','absolute_gs','stack_barrier','store','load','typed_exchange','half_rmw'), default='ud2')
+    parser.add_argument('--kops-family', choices=('ud2','percpu','preserving','lea','rmw','percpu_indirect','percpu_rmw','alternatives','literals','architectural','msr_fault','flags','arithmetic','ports','exchange','conditions','literal_binding','bits','thunks','cpu','port_partial','descriptor','absolute_gs','stack_barrier','store','load','typed_exchange','half_rmw','readonly'), default='ud2')
     args = parser.parse_args()
     if args.aot_lifetime:
         aot_lifetime(args.tree.resolve(), args.output.resolve())
