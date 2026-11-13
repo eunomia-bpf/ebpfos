@@ -3903,3 +3903,33 @@ helper fixing changes that. The driver family needs one of:
 This is worth recording precisely because the naive reading of jobs 700 and 701
 — "the driver's body never executes" — would have been a statement about the
 harness three times over before it became a statement about the configuration.
+
+### The driver family's candidates, and why each is closed in this configuration
+
+Chasing option 1 turned up a second configuration fact: **`CONFIG_PM is not
+set`** (`kernel.config`), so `pci_restore_state` — the only direct caller of
+`pci_restore_rebar_state` — is compiled out entirely (`#endif /* CONFIG_PM_SLEEP */`
+around `pci-driver.c:583`). The rebar candidate therefore has no call site in
+this kernel, whatever the workload does.
+
+The whole driver set, checked one by one against how the boot could reach it:
+
+| candidate | how the boot would reach it | blocked by |
+|---|---|---|
+| `lo_ioctl` | direct call, but only from `lo_compat_ioctl` | **`CONFIG_IA32_EMULATION` unset** — no 32-bit caller possible |
+| `pci_restore_rebar_state` | direct call in `pci_restore_state` | **`CONFIG_PM` unset** — the function is compiled out |
+| `loop_add` | direct call on the boot's path (`LOOP_CTL_GET_FREE` via `losetup`) | **no release variant** — absent from `relatives.csv` |
+| `dev_attr_store` | sysfs attribute writes | a `.store` table entry, i.e. the indirect shape |
+| `acpi_*`, `fwnode_*`, `device_set_of_node_from_dev` | firmware enumeration | runs at boot, before any publication exists |
+
+So the driver family is not merely unwitnessed in this workload: **each
+candidate is excluded by a kernel configuration choice or by its call kind**,
+and the closest one to working (`loop_add`) has no body variant at all.
+
+That is a concrete finding for the paper and a concrete request for the
+coordinator, in that order: either the configuration gains
+`CONFIG_IA32_EMULATION` (one symbol, and the 32-bit helper is already built and
+proven to reach the loop driver), or the driver clause is stated with three
+families and this table as its reason. Nothing here needs a new mechanism —
+the 32-bit helper and the rebar pair are both ready and both blocked on a
+configuration symbol.
