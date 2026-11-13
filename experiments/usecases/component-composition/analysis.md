@@ -5047,6 +5047,13 @@ because `mark_rodata_ro` called one. That is a property of the image, and it
 means a guest booted on it survives only until something calls one of those
 bodies.
 
+**No trap was reached in the earlier runs.** Job 714's serial log (1.4 MB) has
+**zero** `ud2` instruction lines and zero `RIP: 0010`. (A plain `count('ud2')`
+returns 8, but all eight are inside base64 payload text — the word-boundary and
+disassembly checks both give 0, which is the kind of reading that has to be
+checked rather than trusted.) So the earlier image ran these workloads without
+entering a trap at all.
+
 **The same path, booted before and after.** Job 714 booted
 `inputs/aot.bzImage` at 12:41 and its serial log is 1.4 MB with no
 `RIP: 0010`, no panic and the completion marker present; jobs 740 and 741 boot
