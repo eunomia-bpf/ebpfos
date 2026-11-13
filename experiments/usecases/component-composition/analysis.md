@@ -5242,7 +5242,18 @@ through the *other* fragment. That is a structural candidate for how a boot
 arrives at `cpa_flush` with IF clear, and unlike the earlier `__SCT__` guesses
 it is read off these two addresses rather than inferred.
 
-What this candidate does **not** yet explain is the survivor: 728's 15:59 boot
+**And the split does not survive a check of the linked body.** The
+`.__bpf_native_*` symbols are the per-function exported copies; the code a
+caller actually runs is the linked `start_kernel` at `0xffffffff82fa7f00`, and
+that one **does** contain the whole pair in a single 418-line function: `cli` at
+`…f7d`, `cli` at `…81b1`, `sti` at `…828b`. So the disable and the restore are
+not separated in the executed code, and the fragment split is a fact about the
+exported copies rather than a mechanism for a lost restore. That weakens it to
+an observation: the exported copies each carry part of the pair, which matters
+if a published body is entered at a copy, and does not by itself leave
+interrupts off.
+
+What the candidate also does **not** explain is the survivor: 728's 15:59 boot
 passed through the same `start_kernel` and the same fragment layout, and its
 interrupts were evidently on by `mark_rodata_ro`. So either the split is
 faithful and something else restores IF in that boot too, or the reached
