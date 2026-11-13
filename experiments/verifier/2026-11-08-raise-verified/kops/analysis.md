@@ -1196,3 +1196,25 @@ The wrapper printed the then-current source checkout `9a9f07f9c8`, which
 had not yet rebuilt Native; that printed source revision does not change
 the image used by job 776. The subsequent sole Native rebuild and
 `clearcpuid=erms` comparison test the MOVSQ arm separately.
+
+The MOVSQ fallback extension is committed as kernel `9a9f07f9c8`, with
+its exact aligned-word path and each memory instruction's byte-tail or
+remaining-word recovery. Job 777 attempted its sole Native rebuild but
+failed after 186 seconds at objtool processing `.vmlinux.export.o`:
+`elf_open_read: gelf_getehdr failed: invalid 'Elf' handle`. Kbuild removed
+that failed build output itself. The retained producer command includes
+both `-fno-lto` and later `-flto`, followed by a relocatable LD wrapper
+invocation and objtool. The actual failed output was unavailable for
+inspection, so a bitcode/ELF mode mismatch is a candidate, not an established
+root cause. This shared-link failure was handed to VERIFIED with the exact
+command and log. No retry deletes an output or bypasses objtool.
+
+No fixed sample or processor run with `clearcpuid=erms` executed in job
+777. Its currently published semantics remain untested on that feature
+selection. VERIFIED pushed its later `ec4ce832cf` together with the KOPS
+ancestor while this build was in progress, before the pending gate; this
+publication is not reported as a passed KOPS test. The sole bootable Native
+image remains the 22:01 `372152f415` image. Local follow-up `d33dba43bd`
+reduces the resident-body scratch array from 158 to its required 113 bytes
+after the compiler warned about the inlined verifier's frame size. That
+follow-up is committed, untested and unpushed at this entry.

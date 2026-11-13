@@ -103,3 +103,4 @@ d8a1b60a96,751,rep_prepared_intersection_initial,81,,0,73,5,3,10,zero gains; no 
 372152f415,770,rep_missing_literal_subset,3,,0,2,1,0,305,all3 missing literal bindings resolved; zero verified gains; refreshed roots/providers
 372152f415,773,rep_hardware_load_errno,107,,58,0,0,0,33,219136 comparisons; zero difference; largeCALL normal error -28 ENOSPC; log growth retry queued
 372152f415,776,rep_hardware_complete_logs,108,,60,0,0,0,33,221184 comparisons;zero mismatch;122880 verified-path;copy/fill both normal after log sizing; guard-fault form trusted
+9a9f07f9c8,777,rep_movsq_native_build,0,,,,,,186,failed before fixed controls/KVM; .vmlinux.export.o objtool invalid ELF; current Native image remains372
