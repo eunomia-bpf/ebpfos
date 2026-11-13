@@ -127,3 +127,34 @@ These are real per-call costs (a write loop, a stat loop, a fault loop over a
 file) and they sit where the syscall table puts their equivalents: write 1.085x
 against 1.067x, stat 1.187x alongside the 1.19x measured for a million hot
 `fstat`s in the workload table.
+
+## Independent reproduction of the three-cycle table
+
+A second run of the same command on an otherwise idle host
+(`syscalls-cycles2-20261113`), aggregated by the driver itself:
+
+| mode | first run | second run | agreement |
+|---|---:|---:|---|
+| getpid | 1.052x | **1.051x** | 0.1% |
+| write | 1.067x | **1.067x** | 0.0% |
+| pipe | 1.054x | **1.056x** | 0.2% |
+| socket | 1.071x | **1.070x** | 0.1% |
+| read | 1.025x | **1.028x** | 0.3% |
+| mmap | 1.143x | **1.130x** | 1.1% |
+| exec | 1.160x | **1.144x** | 1.4% |
+| kv | 1.046x | **1.021x** | 2.4% |
+| file-write | 1.085x | **1.086x** | 0.1% |
+| file-stat | 1.187x | **1.189x** | 0.2% |
+| file-fault | 1.028x | **1.184x** | **disagrees** |
+
+Ten of eleven modes agree within 2.4 %, and the cheap ones within 0.3 % —
+which is what three alternating cycles buy, and it is the table to quote.
+`file-fault` is the exception: the first run's cycles were 1,262, 1,423 and
+**902** µs on the compiled arm, so one cycle was an outlier against ~1,270 in
+the second run. Fault handling deserves its own repeated measurement; the mode
+is not quoted from either run until then.
+
+**So the performance item's workload evidence is now:** fork 1.159x (ten
+pairs), syscall table 1.03–1.16x by path, a key-value server at 1.02–1.05x,
+three application file shapes at 1.09–1.19x, all reproduced across two
+independent three-cycle runs except `file-fault`.
