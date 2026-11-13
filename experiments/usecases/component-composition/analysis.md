@@ -5054,6 +5054,25 @@ That boot reaches the trap in `kernel_init`, PID 1, before any userspace and lon
 before any publication — so the defect is in the 15:13 image, workspace-wide,
 exactly as the boot census said; M10's composition is not implicated.
 
+**Every one of the panicking boots is the same instruction in the same state.**
+Across the 68,123 boot directories in the shared export set, 17,562 end in
+`Kernel panic`; classifying each by its `RIP`, `EFLAGS` and `RDI` line gives
+exactly **two** signatures, and the second is not a different failure but the
+436-byte truncated logs (`151911-604350`, `153929-696644`) whose console was cut
+before the register dump. So **17,560 boots raised the identical
+`RIP: ..._3_1+0x0`, `EFLAGS: 00010046`, `RDI: 0`** — same instruction, same
+flags, same tested value. That is a deterministic failure, not a race and not a
+path-dependent one, and it rules out "some boots take a different route". The
+two attributes in `EFLAGS 0x10046` that matter are IF clear and PF set; nothing
+in the register set varies.
+
+The same guard exists in the native image at the same function
+(`native.vmlinux` `change_page_attr_set_clr` does `pushf` at `…dabf`, then
+`cmpb $0,early_boot_irqs_disabled`), and native boots through it, so the guard
+is ordinary source reached with IF set in native. `CONFIG_DEBUG_PAGEALLOC` is
+not set, so `free_init_pages` takes the `set_memory_nx`/`set_memory_rw` branch
+that the trace shows, in both images.
+
 The `BUG` transport itself works here, which closes the other half of KOPS's
 question: the machine printed `kernel BUG at <symbol>+<offset>` with
 `[verbose debug info unavailable]`, i.e. it found the `__bug_table` entry and
