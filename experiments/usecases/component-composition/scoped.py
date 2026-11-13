@@ -325,10 +325,11 @@ $bb sh -c '/compose-state block' > /output/state-block-$phase 2>&1 || :
 # path that reaches lo_ioctl directly (through lo_compat_ioctl), because the
 # 64-bit path arrives through the block_device_operations.ioctl table and the
 # publication does not rewrite a table entry (2026-11-13).
-# Invoked directly, not through `sh -c`: busybox sh read the ELF as a shell
-# script and said 'syntax error: unexpected "("', so the helper never ran
-# (found 2026-11-13 in job 700).
-/loop-ioctl32 > /output/state-loop32-$phase 2>&1 || :
+# LOOP_CTL_GET_FREE on /dev/loop-control: a 64-bit ioctl that takes
+# loop_control_ioctl -> loop_control_get_free -> loop_add, all direct calls.
+# This replaces the 32-bit helper, which this kernel cannot exec at all
+# (CONFIG_IA32_EMULATION unset, measured in job 702).
+/loop-ctl64 > /output/state-loop64-$phase 2>&1 || :
 $bb sh -c '/compose-state pass /shared.dat' > /output/state-pass-$phase 2>&1 || :
 $bb sh -c '/compose-state split /shared.dat /sys/fs/cgroup/right/cgroup.procs' \
  > /output/state-split-$phase 2>&1 || :
@@ -587,12 +588,12 @@ def analyze(out, rounds, pair, components, combined=False):
                 over_1ms=grabbed(r'over_1ms (\d+)', text),
                 looped='pause-loop-end' in text))(
                     read('state-pause-plain-' + row['phase'].split('-')[-1]) or '')),
-            # The 32-bit loop ioctl, which is the only path into lo_ioctl: its
-            # exit status is the driver's own answer, so a reader can tell
+            # The loop-control ioctl, the 64-bit path into loop_add: its exit
+            # status is the driver's own answer, so a reader can tell
             # "reached the driver" from "the helper failed".
             loop32=dict(
-                ran=(read('state-loop32-' + row['phase']) is not None),
-                text=(read('state-loop32-' + row['phase']) or '').strip()[:80]),
+                ran=(read('state-loop64-' + row['phase']) is not None),
+                text=(read('state-loop64-' + row['phase']) or '').strip()[:80]),
             split=dict(
                 joined='child-joined' in (read('state-split-' + row['phase']) or ''),
                 received='child-received' in (read('state-split-' + row['phase']) or ''),
@@ -686,11 +687,11 @@ def main():
         changed[component['holder']] = next(
             version for version in component['versions']
             if version['release'] != component['versions'][0]['release'])
-    # The 32-bit helper for the loop driver's compat path, built from its own
-    # assembly so it needs no 32-bit libc.
-    loop32 = out/'loop-ioctl32'
-    subprocess.run(['clang-18', '-m32', '-nostdlib', '-static', '-o', str(loop32),
-                    str(Path(__file__).resolve().parent/'loop_ioctl32.S')], check=True)
+    # The 64-bit helper for the loop driver's control path, built from its own
+    # assembly so it needs no libc.
+    loop64 = out/'loop-ctl64'
+    subprocess.run(['clang-18', '-nostdlib', '-static', '-o', str(loop64),
+                    str(Path(__file__).resolve().parent/'loop_ctl64.S')], check=True)
     tcp_inq = out/'tcp-inq'
     subprocess.run(['clang-18', '-static', '-O2',
                     str(Path(__file__).resolve().parent/'tcp-inq.c'), '-o', str(tcp_inq)],
@@ -701,7 +702,7 @@ def main():
              'compose-state': tree/'inputs/workloads/compose-state',
              'shared.dat': tree/'inputs/workloads/shared.dat',
              'snap.sh': out/'snap.sh', 'w.sh': out/'w.sh', 'tcp-inq': tcp_inq,
-             'loop-ioctl32': loop32}
+             'loop-ctl64': loop64}
     subprocess.run(['make', '-f', str(ROOT/'runtime/measure/Makefile'), 'T='+str(tree),
                     str(tree/'inputs/workloads/compose-state')], check=True)
     (out/'workload.sh').write_text(WORKLOAD)
