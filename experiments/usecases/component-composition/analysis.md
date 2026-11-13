@@ -3476,9 +3476,9 @@ CSV had a fixed field list and the rows carry three more fields). Fixed.
 Two conclusions, and the second is the one the paper must carry:
 
 1. **On a quiet host the composition cost is inside the measurement's own
-   spread everywhere**: 682's ratios are 0.9965–1.0069 for eight of nine
-   workloads, and its pair ranges show a publication-free window moving that
-   much against another.
+   spread everywhere**: 682's ratios are 0.9965–1.0069 for eight of its ten
+   modes (all but `file-fault` and `kv`), and its pair ranges show a
+   publication-free window moving that much against another.
 2. **This run's spread is a property of the host, not of the composition.**
    Under load 9–12 the same tool reports coefficients of variation from 0.03
    to 0.74 — for `kv`, a ratio of 0.404 in one pair and 3.111 in another. Any
@@ -3987,7 +3987,7 @@ a coincidence of the release set and the call kinds, not a mechanism limit.
 ### When the final performance run can be taken
 
 Two composition-cost runs exist: 682 (quiet host, 6 pairs, ratios 0.9965–1.0069
-on eight of nine workloads) and 692 (8 ABBA pairs under load 9–12, cv 0.03–0.74).
+on eight of its ten modes) and 692 (8 ABBA pairs under load 9–12, cv 0.03–0.74).
 The paper's final number needs the second at a quiet moment, and the condition
 is measurable rather than a hope:
 
