@@ -3956,3 +3956,21 @@ comparison set changes it.
 
 That is the finding to state: the driver family's gap in this configuration is
 a coincidence of the release set and the call kinds, not a mechanism limit.
+
+### When the final performance run can be taken
+
+Two composition-cost runs exist: 682 (quiet host, 6 pairs, ratios 0.9965–1.0069
+on eight of nine workloads) and 692 (8 ABBA pairs under load 9–12, cv 0.03–0.74).
+The paper's final number needs the second at a quiet moment, and the condition
+is measurable rather than a hope:
+
+| check | quiet enough |
+|---|---|
+| `uptime` 1-minute load | **below about 2** |
+| `pgrep -c qemu-system` | **0** before the run starts |
+
+At 10:41 the host was at load 10.78 with **21 QEMU processes** from other
+lanes, so a submission then would reproduce 692's spread rather than 682's.
+The run is therefore queued for a quiet window, not for the next free slot —
+the tool now reports `ratio_cv` per mode, so the run itself will say whether
+its window was quiet enough to quote.
