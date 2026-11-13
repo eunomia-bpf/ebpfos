@@ -2912,3 +2912,30 @@ page rather than the thirty-second — but its length is still **433** and its
 address still **not page-aligned**, and its breakpoint still never fires. So
 the allocation-ownership fix is a different defect from this one: the network
 family needs a substitution that reaches a small, page-relative JIT image.
+
+### The real reason the network body never executes: it is called through a data table
+
+The address/length mismatch above is real, but it is not the whole story, and
+the call path says why. `tcp_ioctl` has two callers
+(`net/ipv4/tcp_ipv4.c:3352`):
+
+```c
+const struct proto tcp_prot = { ... .ioctl = tcp_ioctl, ... };
+```
+
+so the socket path is `sock_ioctl → ops->ioctl → inet_ioctl → tcp_prot.ioctl
+→ tcp_ioctl`: **an indirect call through a function pointer stored in a data
+table**. `alloc_pid` and `filemap_get_entry` are called *directly* — their call
+sites are among the definitions a version replaces, so a published body is
+entered by the patched call. `tcp_ioctl`'s entry is a pointer inside
+`tcp_prot`, which the substitution does not rewrite.
+
+Two corroborating facts: `tcp_ioctl` has **no row in the component inventory**
+(`inputs/components/components.csv`), i.e. the inventory does not treat it as a
+publishable component with an operation-table binding, and its package's
+`operations.tsv` is empty, while the whole point of an operation table in this
+design is to bind exactly such a data-stored entry.
+
+So the third family needs a network holder the image calls **directly**, or a
+version that binds its table entry. "Registered at 433 bytes and never
+entered" is the symptom of the latter, not of the size.
