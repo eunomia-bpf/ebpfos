@@ -18,12 +18,15 @@ def main():
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--workers', type=int, default=16)
+    parser.add_argument('--controls-only', action='store_true',
+                        help='run the same host/KVM branch controls before a full image export is available')
     args = parser.parse_args()
     tree, out = args.tree.resolve(), args.out.resolve()
     config = json.loads(Path(__file__).with_name('config.json').read_text())
     out.mkdir(parents=True, exist_ok=True)
     config['revision'] = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     config['kernel_revision'] = subprocess.check_output(['git', '-C', ROOT/'kernel', 'rev-parse', 'HEAD'], text=True).strip()
+    config['controls_only'] = args.controls_only
     (out/'config.json').write_text(json.dumps(config, indent=2)+'\n')
     with (out/'unit-controls.txt').open('w') as stream:
         subprocess.run([sys.executable, '-m', 'pytest', '-q', '-n', str(args.workers),
@@ -43,6 +46,10 @@ def main():
     guest_code = gzip.decompress((out/'branches/run/launch.rc.gz').read_bytes()).decode().strip()
     if guest_code != '0':
         raise RuntimeError('KVM branch controls returned '+guest_code)
+    if args.controls_only:
+        print(json.dumps(dict(branch_controls='host and KVM passed',
+                              live_replays='not run', raw=str(out))))
+        return
     command = [sys.executable, ROOT/'experiments/measure/live_transaction.py', '--tree', tree,
                '--raw', out/'replay', '--workers', str(args.workers), '--no-isolate', '--progress',
                '--timeout', str(config['timeout_seconds']), '--samples', '3600',

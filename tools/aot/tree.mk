@@ -569,11 +569,11 @@ percpu-bodies:
 
 # Regress the observed live caller corruption before the specialization run.
 # Neither target selects or changes the shared tree's configuration.
-.PHONY: usecase-live-proof usecase-headroom usecase-headroom-native usecase-headroom-aot
+.PHONY: usecase-live-proof usecase-live-controls usecase-headroom usecase-headroom-native usecase-headroom-aot
 USECASE_RUN ?= $(RUNG)-$$(date -u +%Y%m%dT%H%M%SZ)
-usecase-live-proof: native
+usecase-live-proof usecase-live-controls: native
 	$(MAKE) -f runtime/measure/Makefile T=$(T) $(IN)/workloads/entry-branches
-	$(PYTHON) experiments/usecases/uc1-specialized/live-crash/run.py --tree $(T) --workers $(JOBS) --out $(RAW)/usecase-live-proof-$(USECASE_RUN)
+	$(PYTHON) experiments/usecases/uc1-specialized/live-crash/run.py --tree $(T) --workers $(JOBS) --out $(RAW)/$@-$(USECASE_RUN) $(if $(filter usecase-live-controls,$@),--controls-only,)
 
 usecase-headroom: aot
 	$(MAKE) -f runtime/measure/Makefile T=$(T) all
