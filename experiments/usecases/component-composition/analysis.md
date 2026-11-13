@@ -3152,3 +3152,31 @@ published variant and the cgroup holding the image's own bodies, so it shares
 that property. Its published phase published `alloc_pid` and
 `filemap_get_entry` at the trusted tier and `inet_hash_connect` at the
 verified tier on that image.
+
+### LTP 214 of 214, this time with verdicts actually compared
+
+The published LTP number was `214 of 214 identical`, but every row had
+`native_lines 0` and `aot_lines 0`: the pattern was anchored at the start of
+a line while LTP prefixes each verdict with a source location, so the
+comparison was two empty lists and only exit codes were really compared.
+
+After the fix, the same 214 binaries on the same two images
+(`raw/ltp-20261113c`):
+
+| | value |
+|---|---|
+| cases | 214 |
+| identical | **214** |
+| differing | 0 |
+| verdict lines compared | **2,622** |
+| cases with no verdict lines | 15 (they print none; exit code only) |
+
+Three normalization steps were needed to reach a fair comparison, and each was
+a measured false difference before it: a random `/tmp/LTP_xxxx` directory
+(chroot02), a heap pointer (getdents02), and the case's own counter appended
+to a name it creates (`fcntl02_249` against `fcntl02_250`, `file_273` against
+`file_274`). A verdict line present on one image and absent on the other is
+still a difference, so the result is not made equal by the normalization.
+
+The 214 of 214 figure therefore now means what the paper needs it to mean: the
+same 2,622 case verdicts, on Native and on the compiled image.
