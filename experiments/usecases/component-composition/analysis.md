@@ -4185,3 +4185,39 @@ The lesson, in its sixth form: **a criterion can read a harness exit and look
 like a composition failure.** Both `fail` rows in 713 were the early exit, and
 the run's own witness rows — written before any of it — say the composition
 worked.
+
+### The corrected four-family run (job 714), and the separate device claim
+
+`agent-loopadd5-boot-20261113` (job 714) is the run after both harness faults,
+and it passes every criterion:
+
+| criterion | result |
+|---|---|
+| `application_restart` | pass 16 of 16 |
+| `global_change` | pass, 0 of 16 executed in the other cgroup |
+| `witnessed_execution` | 16 of 16 phases ran a published body under their own composition |
+| `witnessed_c0` `alloc_pid` | **4 of 4** |
+| `witnessed_c1` `filemap_get_entry` | **4 of 4** |
+| `witnessed_c2` `inet_hash_connect` | **4 of 4** |
+| `witnessed_c3` `loop_add` | **4 of 4** |
+| `deferred_inconsistency` | pass 16 of 16 |
+| `shared_object_crosses` | pass 16 of 16 |
+| `deferred_crossed_switch` | pass 16 of 16 |
+| `driver_path_reached` | pass 4 of 4 |
+
+Its sixteen witnesses all fired on `stop T05` with `rip` inside the published
+program.
+
+**The device-creation claim, separately** (KOPS, 2026-11-13): each phase now
+asks for its own index, so the allocating answer is the one recorded —
+`added index 70`, `71`, `78`, `79`, all `rc=0`. That is a second, distinct
+fact from the witness: the first says the variant's body was selected and ran
+in its own scope, the second says a device was really created by it. 713
+established the first and, by answering `-EEXIST`, did not establish the
+second; 714 establishes both.
+
+`driver_path_reached`'s denominator was the whole run, so the twelve phases
+that carry no call (the probe runs only for the driver's row) read as failures:
+4 of 16 with every one of the four served. It now counts the phases that
+produced an answer. 713 still reads 1 of 16 under the same code, so its own
+early exit is still visible.
