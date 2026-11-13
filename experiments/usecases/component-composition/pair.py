@@ -107,6 +107,14 @@ def build_holder(tree, out, relatives, holder, family, args, rows, folder):
                          outcome=('built' if changed else
                                   'compiled-without-change' if packaged else 'refused'),
                          functions=';'.join(changed), cause='; '.join(errors[:2])))
+        # One line per candidate: each is a compile of a whole release's
+        # definition through the image's own path, so a family build takes
+        # minutes and used to print nothing at all until the end (2026-11-13).
+        print('%s %s: %s%s' % (holder, release,
+                                'built' if changed else
+                                'compiled-without-change' if packaged else 'refused',
+                                (' ' + ','.join(changed)) if changed else ''),
+              flush=True)
         if changed:
             built.append(dict(release=release, functions=changed,
                               candidate=str(work/'candidate')))
