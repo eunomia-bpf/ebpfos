@@ -46,6 +46,17 @@ def window(tag, arm, loops, group):
             loops.replace('/output/', '/output/%s-' % tag))
 
 
+def order(index):
+    """The arm order of one pair: balanced, not always A then B.
+
+    KOPS (2026-11-13): with every pair running control first, a monotonic
+    drift of the host lands entirely on the published arm. ABBA over two pairs
+    balances it: pair 0 runs A B, pair 1 runs B A, and the pair-0 and pair-1
+    windows are adjacent in time.
+    """
+    return ('control', 'published') if index % 2 == 0 else ('published', 'control')
+
+
 def build(tree, out, pair, pairs, windows):
     """The guest script: alternating windows with and without a publication."""
     loops = 'BENCH_FILE=/tmp/payload /syscall-bench getpid 200000 > /output/getpid.csv\n'
@@ -78,13 +89,18 @@ done
 say packages-merged
 ''']
     for index in range(pairs):
-        for arm in ('control', 'published'):
+        for arm in order(index):
             lines.append('$bb printf "COMPOSED_WINDOW %d %s\\n" %d %s > /dev/ttyS0'
                          % (index, arm, index, arm))
             if arm == 'published':
+                # The publication's own wall time, kept apart from the window:
+                # the steady-state measurement must not contain the switch
+                # (KOPS, 2026-11-13).
+                lines.append('$bb date +%%s%%N > /output/pub-start-%d' % index)
                 lines.append('/image-link --result /output/pub-%d.json --jit-metadata '
-                             '--cgroup /sys/fs/cgroup/target /changed/image.tsv -- '
-                             '$bb sleep 1 > /output/pub-%d.log 2>&1 || :' % (index, index))
+                             '--cgroup /sys/fs/cgroup/target /changed/image.tsv '
+                             '> /output/pub-%d.log 2>&1 || :' % (index, index))
+                lines.append('$bb date +%%s%%N > /output/pub-end-%d' % index)
                 lines.append('$bb printf "COMPOSED_PUBLISHED %d\\n" %d > /dev/ttyS0' % (index, index))
             # The workload runs as a member of the target cgroup in both arms,
             # so the only difference between them is whether a variant is
@@ -100,9 +116,11 @@ say packages-merged
                          'exec $bb sh /%s"' % window_name)
             lines.append('$bb printf "COMPOSED_DONE %d\\n" %d > /dev/ttyS0' % (index, index))
             if arm == 'published':
+                lines.append('$bb date +%%s%%N > /output/unpub-start-%d' % index)
                 lines.append('/image-link --result /output/unpub-%d.json --jit-metadata '
                              '--cgroup /sys/fs/cgroup/target /dev/null > /output/unpub-%d.log 2>&1 || :'
                              % (index, index))
+                lines.append('$bb date +%%s%%N > /output/unpub-end-%d' % index)
     lines.append('say done\n')
     return '\n'.join(lines)
 
@@ -171,6 +189,30 @@ def main():
                 _, count, elapsed = gzip.decompress(path.read_bytes()).decode().strip().split(',')
                 samples.append(int(elapsed)/int(count))
             measured[(index, arm, 'kv')] = statistics.median(samples)
+    # The switch's own cost, reported beside the windows rather than inside
+    # them: publication and rollback wall time, per pair.
+    switches = []
+    for index in range(args.pairs):
+        for label, start, end in (('publish', 'pub-start', 'pub-end'),
+                                   ('rollback', 'unpub-start', 'unpub-end')):
+            a = out/'guest'/(start+'-%d' % index)
+            b = out/'guest'/(end+'-%d' % index)
+            if a.is_file() and b.is_file():
+                import gzip
+                switches.append(dict(pair=index, switch=label,
+                                     seconds=(int(gzip.decompress(b.read_bytes()).decode().strip())
+                                              - int(gzip.decompress(a.read_bytes()).decode().strip()))/1e9))
+    if switches:
+        with (out/'switches.csv').open('w', newline='') as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(switches[0]))
+            writer.writeheader()
+            writer.writerows(switches)
+        for label in ('publish', 'rollback'):
+            times = [row['seconds'] for row in switches if row['switch'] == label]
+            if times:
+                print('%s: median %.3f s, range %.3f-%.3f s over %d pairs'
+                      % (label, statistics.median(times), min(times), max(times), len(times)),
+                      flush=True)
     rows = []
     for mode in list(MODES) + list(LOW_LEVEL) + ['kv']:
         ratios = [measured[(i, 'published', mode)]/measured[(i, 'control', mode)]
