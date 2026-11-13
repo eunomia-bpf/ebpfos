@@ -5617,6 +5617,16 @@ artefacts do carry:
 | 740/741/744 (cost retries) | 16:29–16:49 | the post-15:13 build, all panic at boot |
 | 749 (cost retry, `-m 8192`) | 18:38 | the post-15:13 build, panicked at boot |
 
+The identity chain for the rebuild, from KOPS's record and checked in the tree:
+the kernel submodule is at **`d8a1b60a96`** ("model bounded REP byte transfers
+and partial fault continuations"), which is the commit carrying the
+`coerce_reg_to_size(8)`/`FLAGS` fix; `inputs/native.bzImage` was rebuilt at
+18:59 from it (their job 751, Native stage 232 s, fixed33 PASS 29 s) and the
+parent repository pinned `bf04a01903`. **`inputs/aot.bzImage` is unchanged by
+all of that**, so the artifact 749 booted is the same 15:13 one — which is why
+749's panic is the same instruction in the same state, and why the aot image
+remains the only broken artifact here.
+
 That table is the honest identity, and it shows what the path alone hides:
 728's corpus result is on the **new** image and that boot ran plain, published
 and rolled-back phases to completion (`RT_COMPONENT_COMPLETE`), while a second
