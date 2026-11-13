@@ -441,7 +441,7 @@ def run(tree, output, private_prototypes=False, source_invariants=False):
     output.mkdir(parents=True, exist_ok=True)
     source = Path(__file__).with_suffix('.c')
     files, plan, commands = {}, [], []
-    for case in range(26 if source_invariants else 20 if private_prototypes else 17):
+    for case in range(33 if source_invariants else 20 if private_prototypes else 17):
         obj = output/f'case-{case}.o'
         entry = 'context_control_'+str(case)
         command = ['clang-18', '-target', 'bpf', '-O2', '-g', '-DCASE='+str(case),
@@ -530,6 +530,10 @@ def run(tree, output, private_prototypes=False, source_invariants=False):
     if source_invariants:
         expected += ['rejected', 'verified', 'rejected', 'verified', 'rejected', 'verified', 'rejected', 'verified',
                      'rejected']
+        # Address-word origin: a plain 64-bit copy and 64-bit address
+        # arithmetic keep it; MOV32, sign extension, negate and byte swap
+        # make the word a value.
+        expected += ['verified', 'rejected', 'rejected', 'rejected', 'rejected', 'verified']
     actual = [row['status'] for row in rows]
     (output/'receipt.json').write_text(json.dumps(dict(expected=expected, actual=actual), indent=2)+'\n')
     if actual != expected:

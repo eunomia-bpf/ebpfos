@@ -67,6 +67,30 @@ static NOINLINE long private_word(volatile long *raw)
 	return raw[n & (CASE == 17 ? 1 : 0)];
 }
 #endif
+#if CASE >= 27
+/* The origin of an address word must travel only through a full 64-bit copy
+ * and 64-bit address arithmetic; every other transformation makes it a
+ * value. Each case reads a kernel word and applies exactly one of them. */
+static NOINLINE long address_word(struct fs_struct *fs)
+{
+	volatile long *word = (volatile long *)__builtin_preserve_access_index(&fs->users);
+	unsigned long address = (unsigned long)*word;
+
+#if CASE == 27
+	return *(volatile long *)address;          /* plain 64-bit copy */
+#elif CASE == 28
+	return *(volatile long *)(unsigned int)address;  /* MOV32 */
+#elif CASE == 29
+	return *(volatile long *)(long)(int)address;    /* sign extension */
+#elif CASE == 30
+	return *(volatile long *)(-address);            /* negate */
+#elif CASE == 31
+	return *(__builtin_bswap64(address));           /* byte swap */
+#else
+	return *(volatile long *)(address + 8);         /* 64-bit add */
+#endif
+}
+#endif
 #if CASE >= 25
 /* Case 26 is the original that tests the field; case 25 is a changed
  * version that reads it without the test. */
@@ -82,7 +106,10 @@ NOINLINE long fs_users(struct task_struct *task __attribute__((btf_decl_tag("arg
 SEC("syscall") int context_control(void *context)
 {
 	volatile long value = 7;
-#if CASE >= 25
+#if CASE >= 27
+	struct task_struct *origins = ((struct task_struct *(*)(void))158)();
+	return address_word(__builtin_preserve_access_index(origins->fs));
+#elif CASE >= 25
 	return fs_users(((struct task_struct *(*)(void))158)());
 #elif CASE >= 20
 #if CASE == 23
