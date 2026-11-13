@@ -1,0 +1,1230 @@
+function,before,after,first_diagnostic
+cpu_hotplug_disable_offlining,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+kthread_do_exit,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+bts_update,rejected,rejected,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+__irq_domain_alloc_irqs,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+load_module,rejected,rejected,"R3 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+available_clocksource_show,rejected,rejected,R8 is ptr_list_head invalid negative access: off=-8
+cgroup_init,rejected,rejected,R0 invalid mem access 'scalar'
+__free_insn_slot,rejected,rejected,R6 invalid mem access 'trusted_ptr_or_null_'
+register_tracepoint_module_notifier,incomplete,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+ring_buffer_subbuf_order_set,rejected,rejected,R1 invalid mem access 'scalar'
+tracing_buffers_ioctl,rejected,rejected,R8 cannot write into rdonly_untrusted_mem
+trace_user_fault_init,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__ftrace_set_clr_event,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+trace_add_event_call,incomplete,incomplete,BPF program is too large. Processed 32000001 insn
+trace_events_enabled,rejected,rejected,R3 invalid mem access 'scalar'
+register_event_command,rejected,rejected,R4 invalid mem access 'scalar'
+bpf_map_mmap,rejected,rejected,R6 cannot write into rdonly_untrusted_mem
+bpf_lru_push_free,rejected,rejected,"invalid access to memory, mem_size=64 off=524280 size=8"
+bpf_trampoline_unlink_prog,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+bpf_prog_assoc_struct_ops,rejected,rejected,R6 invalid mem access 'untrusted_ptr_or_null_'
+entry_link_fdinfo,rejected,rejected,R1 invalid mem access 'scalar'
+perf_event_for_each_child,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+bpf_tail_call_direct_fixup,rejected,rejected,"R9 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+_vm_unmap_aliases,rejected,rejected,"R9 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+execmem_cache_clean,rejected,rejected,infinite loop detected at insn 53
+__unregister_chrdev_region,rejected,rejected,infinite loop detected at insn 31
+pipe_release,rejected,rejected,R6 cannot write into rdonly_untrusted_mem
+eventfs_remount_lock,rejected,rejected,R2 invalid mem access 'ptr_or_null_'
+bdev_freeze,rejected,rejected,R8 invalid mem access 'trusted_ptr_or_null_'
+queue_attr_store,rejected,rejected,"R9 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+blk_mq_update_nr_hw_queues,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+disk_set_independent_access_ranges,rejected,rejected,R8 invalid mem access 'untrusted_ptr_or_null_'
+rht_deferred_worker,rejected,rejected,R5 invalid mem access 'trusted_ptr_or_null_'
+pci_unlock_rescan_remove,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+pci_create_slot,rejected,rejected,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+acpi_unregister_wakeup_handler,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+tty_port_alloc_xmit_buf,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+hvc_alloc,rejected,rejected,infinite loop detected at insn 16
+uart_resume_port,rejected,rejected,"R9 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+uart_ioctl,rejected,rejected,R2 cannot write into rdonly_untrusted_mem
+misc_seq_stop,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+waiting_for_supplier_show,rejected,rejected,R2 is ptr_list_head invalid negative access: off=-32
+fw_devlink_create_devlink,rejected,rejected,infinite loop detected at insn 148
+unlock_device_hotplug,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+bus_remove_device,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+attribute_container_remove_device,rejected,rejected,infinite loop detected at insn 48
+intel_pt_interrupt,rejected,rejected,R8 cannot write into rdonly_untrusted_mem
+alternatives_smp_module_del,rejected,rejected,R1 is ptr_list_head invalid negative access: off=-48
+__resched_curr,rejected,rejected,"R7 is ptr_task_struct invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+ww_mutex_unlock,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+mutex_lock,rejected,verified,no terminating verifier diagnostic
+do_syslog,rejected,rejected,R1 must be referenced or trusted
+free_irq,rejected,rejected,R7 invalid mem access 'scalar'
+irq_domain_associate,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+srcu_barrier,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+unbind_clocksource_store,rejected,rejected,R1 is ptr_list_head invalid negative access: off=-8
+clockevents_unbind_device,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+futex_pivot_hash,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+futex_exit_release,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__smp_call_single_queue,rejected,rejected,"R3 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+ring_buffer_reset_online_cpus,rejected,rejected,invalid func unknown#1088
+tracing_wait_pipe,rejected,rejected,R8 cannot write into rdonly_untrusted_mem
+trace_user_fault_get,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+module_trace_bprintk_format_notify,rejected,rejected,R4 invalid mem access 'scalar'
+unregister_event_command,rejected,rejected,R4 invalid mem access 'scalar'
+bpf_map_offload_map_alloc,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+bpf_insn_array_init,rejected,rejected,"R7 is ptr_bpf_prog invalid variable offset: off=0, var_off=(0x0; 0xffffffff8)"
+__bpf_trampoline_unlink_prog,rejected,rejected,R6 invalid mem access 'untrusted_ptr_or_null_'
+bpf_dispatcher_change_prog,rejected,rejected,R6 invalid mem access 'trusted_ptr_or_null_'
+bpf_prog_disassoc_struct_ops,rejected,rejected,R6 invalid mem access 'untrusted_ptr_or_null_'
+entry_link_info,rejected,rejected,invalid func unknown#592
+static_call_init,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+_free_event,rejected,rejected,"R7 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+find_get_context,rejected,rejected,infinite loop detected at insn 28
+perf_event_exit_task,rejected,incomplete,BPF program is too large. Processed 32000001 insn
+__lru_add_drain_all,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+mm_take_all_locks,rejected,rejected,R0 invalid mem access 'scalar'
+execmem_cache_free_slow,rejected,rejected,infinite loop detected at insn 49
+ksys_read,rejected,rejected,R9 invalid mem access 'scalar'
+pipe_unlock,rejected,rejected,R1 invalid mem access 'scalar'
+pipe_fasync,rejected,rejected,R6 cannot write into rdonly_untrusted_mem
+eventfs_remount_unlock,rejected,rejected,"R2 pointer arithmetic on percpu_ptr_or_null_ prohibited, null-check it first"
+bdev_fput,rejected,rejected,R1 is ptr_inode invalid negative access: off=-648
+elevator_change,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+acpi_register_wakeup_handler,rejected,rejected,R6 invalid mem access 'scalar'
+acpi_scan_drop_device,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+acpi_scan_is_offline,rejected,rejected,R1 invalid mem access 'scalar'
+acpi_table_events_fn,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+tty_unregister_driver,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+khvcd,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+uart_set_termios,rejected,rejected,R6 cannot write into rdonly_untrusted_mem
+__device_driver_lock,rejected,verified,no terminating verifier diagnostic
+deferred_probe_timeout_work_func,rejected,rejected,infinite loop detected at insn 73
+auxiliary_device_sysfs_irq_add,rejected,rejected,R2 invalid mem access 'scalar'
+cpu_bugs_smt_update,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+acpi_unregister_gsi_ioapic,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+unbound_wq_update_pwq,rejected,rejected,R0 invalid mem access 'scalar'
+wq_cpumask_show,rejected,rejected,R1 is ptr_device invalid negative access: off=-8
+srcu_notifier_chain_unregister,rejected,rejected,R1 invalid mem access 'scalar'
+down_read_killable,rejected,rejected,invalid func unknown#3064
+osq_unlock,rejected,rejected,infinite loop detected at insn 40
+console_suspend_all,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+irq_free_descs,incomplete,incomplete,BPF program is too large. Processed 32000001 insn
+irq_unlock_sparse,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+msi_device_domain_alloc_wired,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+process_srcu,rejected,rejected,R9 invalid mem access 'scalar'
+wait_for_owner_exiting,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+css_free_rwork_fn,rejected,rejected,R9 is ptr_work_struct invalid negative access: off=-128
+cgroup1_reconfigure,rejected,rejected,"R1 is ptr_fc_log invalid variable offset: off=16, var_off=(0x0; 0x38)"
+tracing_time_stamp_mode_show,rejected,rejected,R3 cannot write into rdonly_untrusted_mem
+update_tracer_options,rejected,rejected,"R7 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+unregister_stat_tracer,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+tracing_start_sched_switch,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+trace_put_event_file,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+f_start,rejected,rejected,infinite loop detected at insn 32
+apply_subsystem_event_filter,rejected,rejected,R0 invalid mem access 'rdonly_untrusted_mem_or_null'
+trigger_show,rejected,rejected,R2 cannot write into rdonly_untrusted_mem
+perf_event_detach_bpf_prog,rejected,rejected,The sequence of 65537 jumps is too complex.
+bpf_prog_bind_map,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+cgroup_iter_seq_start,rejected,rejected,R7 cannot write into rdonly_untrusted_mem
+perf_try_init_event,rejected,rejected,R1 invalid mem access 'scalar'
+perf_event_exec,rejected,rejected,R1 invalid mem access 'scalar'
+inherit_event,rejected,rejected,R2 invalid mem access 'ptr_or_null_'
+bp_constraints_unlock,rejected,rejected,invalid func unknown#456
+pcpu_balance_workfn,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+vmap_node_shrink_scan,rejected,rejected,"R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+do_readv,rejected,rejected,R8 invalid mem access 'scalar'
+pipe_double_lock,rejected,verified,no terminating verifier diagnostic
+__x64_sys_getdents,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+fscontext_read,rejected,rejected,R7 cannot write into rdonly_untrusted_mem
+kernfs_fop_write_iter,rejected,rejected,misaligned access off (0x0; 0xffffffffffffffff)+56 size 8
+elv_attr_store,rejected,rejected,R6 invalid mem access 'trusted_ptr_or_null_'
+blk_mq_sched_reg_debugfs,rejected,rejected,R1 invalid mem access 'scalar'
+acpi_power_get_inferred_state,rejected,rejected,invalid func unknown#592
+tty_kclose,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+component_master_is_bound,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+cleanup_glue_dir,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+device_links_driver_bound,rejected,rejected,R1 is ptr_list_head invalid negative access: off=-32
+logic_pio_unregister_range,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+pt_event_stop,rejected,rejected,R7 cannot write into rdonly_untrusted_mem
+smp_shutdown_nonboot_cpus,rejected,rejected,"R3 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+drain_workqueue,rejected,rejected,R8 is ptr_list_head invalid negative access: off=-136
+wq_cpumask_store,rejected,rejected,R1 is ptr_device invalid negative access: off=-8
+__wq_cpumask_show,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+workqueue_online_cpu,rejected,rejected,"invalid access to memory, mem_size=8 off=536870904 size=8"
+srcu_notifier_chain_register,rejected,rejected,R1 invalid mem access 'scalar'
+__ww_mutex_lock,rejected,rejected,"R2 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+register_console,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+rcu_barrier_tasks,rejected,rejected,"R9 pointer arithmetic on percpu_ptr_or_null_ prohibited, null-check it first"
+rcu_exp_sel_wait_wake,rejected,rejected,value -1374389534720 makes ptr_ pointer be out of bounds
+do_init_module,rejected,rejected,R8 invalid mem access 'scalar'
+unbind_device_store,rejected,rejected,R8 is ptr_list_head invalid negative access: off=-32
+kprobes_module_callback,rejected,rejected,infinite loop detected at insn 52
+ring_buffer_resize,rejected,rejected,"R2 is ptr_trace_buffer invalid variable offset: off=16, var_off=(0x0; 0x1ffffff8)"
+ring_buffer_discard_commit,rejected,rejected,math between trusted_ptr_ pointer and register with unbounded min value is not allowed
+tracing_set_tracer,rejected,rejected,R6 invalid mem access 'scalar'
+instance_mkdir,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+trace_get_event_file,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+f_stop,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_event_query_prog_array,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+cgroup_iter_seq_stop,rejected,rejected,R8 cannot write into rdonly_untrusted_mem
+perf_event_init_cpu,rejected,rejected,"R8 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+pipe_wait_readable,rejected,rejected,infinite loop detected at insn 38
+blk_mq_hw_sysfs_show,rejected,rejected,R6 invalid mem access 'untrusted_ptr_or_null_'
+blk_mq_sched_unreg_debugfs,rejected,rejected,R1 invalid mem access 'scalar'
+disk_block_events,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+acpi_scan_clear_dep_fn,rejected,rejected,"R7 pointer arithmetic on mem_or_null prohibited, null-check it first"
+tty_ioctl,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+component_master_del,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+device_links_supplier_sync_state_resume,incomplete,incomplete,BPF program is too large. Processed 32000001 insn
+unregister_syscore,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+class_interface_unregister,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+set_attr_rdpmc,rejected,rejected,infinite loop detected at insn 103
+exc_debug_user,rejected,rejected,infinite loop detected at insn 83
+text_poke_copy,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__cpuhp_state_add_instance_cpuslocked,rejected,rejected,value -85899345920 makes rdonly_mem pointer be out of bounds
+__flush_workqueue,rejected,rejected,R6 invalid mem access 'trusted_ptr_or_null_'
+wq_affn_scope_show,rejected,rejected,R1 is ptr_device invalid negative access: off=-8
+workqueue_offline_cpu,rejected,rejected,"R6 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+kthread_affine_preferred,rejected,rejected,R7 cannot write into rdonly_untrusted_mem
+down_read_interruptible,rejected,rejected,invalid func unknown#3064
+console_resume_all,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+msi_domain_free_irqs_range,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+instance_rmdir,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+ftrace_profile_set_filter,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+bpf_get_raw_tracepoint,rejected,rejected,R8 invalid mem access 'scalar'
+perf_event_read_value,rejected,rejected,infinite loop detected at insn 60
+perf_event_exit_cpu,rejected,rejected,"invalid access to memory, mem_size=8 off=536870904 size=8"
+__kmem_cache_create_args,rejected,rejected,R3 is ptr_list_head invalid negative access: off=-88
+__drain_all_pages,rejected,rejected,"R4 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+setup_new_exec,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+pipe_wait_writable,rejected,rejected,infinite loop detected at insn 42
+__x64_sys_getdents64,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+kernfs_fop_mmap,rejected,rejected,misaligned access off (0x0; 0xffffffffffffffff)+32 size 8
+bd_abort_claiming,rejected,rejected,math between trusted_ptr_ pointer and 7046029254386353131 is not allowed
+pci_vpd_write,rejected,rejected,R1 invalid mem access 'scalar'
+acpi_os_map_iomem,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+acpi_get_pci_dev,rejected,rejected,invalid func unknown#592
+tty_open,rejected,rejected,infinite loop detected at insn 17
+tty_buffer_flush,rejected,rejected,R7 invalid mem access 'untrusted_ptr_or_null_'
+uart_tiocmget,rejected,rejected,R8 cannot write into rdonly_untrusted_mem
+serial8250_register_8250_port,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+device_links_no_driver,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+driver_deferred_probe_del,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+register_syscore,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+text_poke_set,rejected,rejected,"R2 pointer arithmetic on mem_or_null prohibited, null-check it first"
+apply_relocate_add,rejected,rejected,"R3 is ptr_elf64_shdr invalid variable offset: off=16, var_off=(0x0; 0x3fffffffc0)"
+__amd_smn_rw,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+wq_affn_scope_store,rejected,rejected,R1 is ptr_device invalid negative access: off=-8
+workqueue_unbound_housekeeping_update,rejected,rejected,R2 cannot write into rdonly_mem
+parse_args,rejected,rejected,"R6 pointer arithmetic on mem_or_null prohibited, null-check it first"
+sched_clock_tick,rejected,rejected,infinite loop detected at insn 25
+down_read,rejected,rejected,invalid func unknown#3064
+msi_domain_get_virq,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+msi_remove_device_irq_domain,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+msi_device_domain_free_wired,rejected,rejected,R0 invalid mem access 'scalar'
+cgroup_can_fork,rejected,rejected,invalid func unknown#1640
+cgroup1_get_tree,rejected,rejected,"R9 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+unregister_kprobes,rejected,rejected,R1 invalid mem access 'scalar'
+kprobe_free_init_mem,rejected,rejected,R7 invalid mem access 'scalar'
+clear_tracing_err_log,incomplete,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+tracing_release,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+t_start,rejected,rejected,infinite loop detected at insn 25
+trace_module_notify,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+p_stop,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+print_subsystem_event_filter,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+dyn_event_register,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+prog_fd_array_get_ptr,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+ebpfos_task_rule_claim,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_sched_delayed,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__perf_event_read_value,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_event_set_bpf_prog,rejected,rejected,infinite loop detected at insn 60
+__x64_sys_fsconfig,rejected,rejected,R3 invalid mem access 'scalar'
+kernfs_fop_open,rejected,rejected,R6 cannot write into rdonly_untrusted_mem
+bio_poll,rejected,rejected,invalid func unknown#1048
+blk_queue_enter,rejected,rejected,invalid func unknown#456
+queue_limits_set,rejected,verified,no terminating verifier diagnostic
+refcount_dec_and_mutex_lock,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__resource_resize_store,rejected,rejected,R9 is ptr_device invalid negative access: off=-152
+acpi_bind_one,rejected,rejected,access beyond struct fwnode_handle at off 1096 size 8
+acpi_pci_link_free_irq,rejected,rejected,R1 invalid mem access 'scalar'
+acpi_turn_off_unused_power_resources,rejected,rejected,R9 invalid mem access 'ptr_or_null_'
+commit_echoes,rejected,rejected,R7 cannot write into rdonly_untrusted_mem
+ldsem_down_write,rejected,rejected,R6 invalid mem access 'trusted_ptr_or_null_'
+uart_tiocmset,rejected,rejected,R6 cannot write into rdonly_untrusted_mem
+serial_core_register_port,rejected,rejected,"R3 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+device_links_flush_sync_list,rejected,rejected,R6 is ptr_list_head invalid negative access: off=-56
+state_synced_show,rejected,rejected,R1 invalid mem access 'scalar'
+syscore_shutdown,rejected,rejected,R1 invalid mem access 'scalar'
+max_time_store,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__cpuhp_setup_state_cpuslocked,rejected,rejected,R2 cannot write into rdonly_mem
+cpumask_store,rejected,rejected,R1 cannot write into rdonly_mem
+smpboot_create_threads,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+rt_mutex_unlock,rejected,verified,no terminating verifier diagnostic
+get_init_console_seq,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+printk_late_init,rejected,rejected,"R7 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+__setup_irq,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+msi_domain_free_irqs_all,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+unregister_tracepoint_module_notifier,incomplete,incomplete,BPF program is too large. Processed 32000001 insn
+ring_buffer_change_overwrite,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+trace_array_put,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+tracing_err_log_seq_start,rejected,rejected,The sequence of 65537 jumps is too complex.
+tracing_resize_ring_buffer,rejected,rejected,"invalid access to memory, mem_size=8 off=536870904 size=8"
+tracing_set_clock,rejected,rejected,R1 cannot write into rdonly_untrusted_mem
+t_stop,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+event_enable_read,rejected,rejected,invalid read from stack R1 off=0 size=1
+dyn_event_create,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+prog_fd_array_put_ptr,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+bpf_trampoline_link_prog,rejected,rejected,R6 invalid mem access 'untrusted_ptr_or_null_'
+ebpfos_task_rule_unclaim,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+ebpfos_ptview_compose,rejected,rejected,R1 invalid mem access 'scalar'
+map_range,rejected,rejected,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed
+__vmalloc_node_range_noprof,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+drain_vmap_area_work,rejected,rejected,"R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+flush_all_cpus_locked,rejected,rejected,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+do_writev,rejected,rejected,R8 invalid mem access 'scalar'
+kernfs_fop_release,rejected,rejected,R9 pointer += pointer prohibited
+eventfs_create_dir,rejected,rejected,R6 invalid mem access 'scalar'
+bioset_init,rejected,rejected,R8 invalid mem access 'scalar'
+queue_limits_commit_update,rejected,rejected,R6 invalid mem access 'trusted_ptr_or_null_'
+__pnp_add_device,incomplete,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+component_master_add_with_match,incomplete,rejected,R6 invalid mem access 'scalar'
+fwnode_links_purge_consumers,incomplete,rejected,R3 invalid mem access 'scalar'
+device_links_driver_cleanup,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+state_synced_store,incomplete,rejected,R7 invalid mem access 'trusted_ptr_or_null_'
+attribute_container_unregister,incomplete,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__x64_sys_ptrace,rejected,rejected,R9 invalid mem access 'untrusted_ptr_or_null_'
+wq_affinity_strict_store,rejected,rejected,R1 is ptr_device invalid negative access: off=-8
+workqueue_apply_unbound_cpumask,rejected,rejected,R2 cannot write into rdonly_mem
+smpboot_unpark_threads,rejected,rejected,R9 is ptr_list_head invalid negative access: off=-8
+sched_clock_cpu,rejected,rejected,"R6 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+irq_dispose_mapping,rejected,rejected,R0 invalid mem access 'scalar'
+cgroup_kn_lock_live,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+cgroup_rm_cftypes,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+kprobe_optimizer_thread,rejected,rejected,infinite loop detected at insn 94
+tracepoint_probe_unregister,rejected,rejected,R0 invalid mem access 'scalar'
+ring_buffer_reset_cpu,rejected,rejected,"R3 is ptr_trace_buffer invalid variable offset: off=16, var_off=(0x0; 0x1ffffff8)"
+tracing_err_log_seq_stop,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__tracing_open,rejected,rejected,R6 invalid mem access 'scalar'
+event_enable_write,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__start,verified,verified,no terminating verifier diagnostic
+early_event_add_tracer,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+bpf_stats_release,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+bpf_get_btf_vmlinux,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+arena_free_worker,rejected,rejected,"R8 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+bpf_entry_code_put,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+execmem_alloc,rejected,rejected,"R7 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+mntput_no_expire_slowpath,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+kernfs_unlink_open_file,rejected,rejected,"R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+acpi_os_get_iomem,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+acpi_release_power_resource,rejected,rejected,R1 invalid mem access 'scalar'
+isig,rejected,rejected,R8 cannot write into rdonly_untrusted_mem
+console_show,rejected,rejected,R7 cannot write into rdonly_untrusted_mem
+get_device_parent,rejected,rejected,"R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+device_links_busy,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+driver_set_override,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+class_interface_register,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+attribute_container_register,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__cpuhp_remove_state_cpuslocked,rejected,rejected,R1 cannot write into rdonly_mem
+workqueue_set_max_active,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+init_cpu_worker_pool,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+task_work_add,rejected,rejected,same insn cannot be used with different pointers
+smpboot_park_threads,rejected,rejected,R9 is ptr_list_head invalid negative access: off=-8
+ww_mutex_lock,rejected,rejected,R8 invalid mem access 'trusted_ptr_or_null_'
+irq_domain_remove,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+irqentry_exit,rejected,rejected,infinite loop detected at insn 46
+cgroup_path_ns,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+cgroup_css_set_put_fork,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+cgroup_pidlist_start,rejected,rejected,invalid func unknown#592
+register_kretprobe,rejected,rejected,"invalid access to memory, mem_size=32 off=32 size=8"
+trace_array_get_by_name,rejected,rejected,R4 invalid mem access 'mem_or_null'
+tracing_total_entries_read,rejected,rejected,R8 invalid mem access 'scalar'
+tracing_thresh_write,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+register_tracer,rejected,rejected,infinite loop detected at insn 46
+tracing_open_file_tr,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+tracing_stop_sched_switch,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+event_filter_read,rejected,rejected,R6 invalid mem access 'scalar'
+event_pid_write,rejected,rejected,"R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+bpf_async_cancel_and_free,verified,verified,no terminating verifier diagnostic
+bpf_core_apply,rejected,rejected,R0 invalid mem access 'scalar'
+perf_mmap_close,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+swevent_hlist_get,rejected,rejected,"R6 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+reserve_mem_release_by_name,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__start_renaming,rejected,rejected,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+fdget_pos,rejected,rejected,R1 invalid mem access 'scalar'
+seq_lseek,rejected,rejected,R6 cannot write into rdonly_untrusted_mem
+kernfs_seq_start,rejected,rejected,R8 cannot write into rdonly_untrusted_mem
+eventfs_iterate,rejected,rejected,R1 invalid mem access 'scalar'
+bioset_exit,rejected,rejected,"R1 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+blk_mq_sysfs_register,rejected,rejected,"R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__del_gendisk,rejected,rejected,R0 invalid mem access 'scalar'
+pci_vpd_read,rejected,rejected,R1 invalid mem access 'scalar'
+acpi_get_first_physical_node,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+acpi_scan_lock_release,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+acpi_scan_add_dep,rejected,rejected,R9 invalid mem access 'scalar'
+acpi_scan_hotplug_enabled,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+pnp_unregister_card_driver,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+tty_dev_name_to_number,rejected,rejected,"invalid access to memory, mem_size=1 off=1 size=1"
+n_tty_read,rejected,rejected,R3 cannot write into rdonly_untrusted_mem
+flush_to_ldisc,rejected,rejected,R8 invalid mem access 'trusted_ptr_or_null_'
+uart_set_info_user,rejected,rejected,R8 cannot write into rdonly_untrusted_mem
+console_store,rejected,rejected,R7 cannot write into rdonly_untrusted_mem
+misc_register,rejected,rejected,R2 is ptr_list_head invalid negative access: off=-24
+component_del,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+device_links_unbind_consumers,rejected,rejected,infinite loop detected at insn 11
+arch_static_call_transform,rejected,rejected,"invalid access to memory, mem_size=2 off=2 size=1"
+enable_c02_store,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+kernel_param_unlock,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+kthreads_update_affinity,rejected,rejected,R7 is ptr_list_head invalid negative access: off=-8
+rt_mutex_trylock,rejected,verified,no terminating verifier diagnostic
+printk_set_kthreads_ready,rejected,rejected,R1 cannot write into rdonly_mem
+irq_create_fwspec_mapping,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+rcu_gp_init,rejected,rejected,value -1374389534720 makes ptr_ pointer be out of bounds
+module_section_image_register,rejected,rejected,R6 is ptr_mod_tree_node invalid negative access: off=-16
+cgroup_finish_destroy_work_fn,rejected,rejected,invalid func unknown#1048
+stop_machine_from_inactive_cpu,rejected,rejected,"R4 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+tracing_entries_read,rejected,rejected,R0 invalid mem access 'scalar'
+trace_array_destroy,rejected,rejected,The sequence of 65537 jumps is too complex.
+backup_instance_area,rejected,rejected,R4 invalid mem access 'scalar'
+event_filter_write,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+trigger_data_free_init,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+prog_array_map_poke_track,rejected,rejected,invalid func unknown#592
+perf_pmu_unregister,rejected,rejected,R7 is ptr_list_head invalid negative access: off=-488
+perf_event_period,rejected,rejected,infinite loop detected at insn 25
+flush_rcu_sheaves_on_cache,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+bprm_execve,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+__f_unlock_pos,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+kernfs_seq_stop,rejected,rejected,R6 cannot write into rdonly_untrusted_mem
+disk_add_events,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+pci_lock_rescan_remove,verified,verified,no terminating verifier diagnostic
+enable_store,rejected,rejected,R8 invalid mem access 'trusted_ptr_or_null_'
+acpi_dev_found,rejected,rejected,R8 is ptr_list_head invalid negative access: off=-24
+acpi_scan_lock_acquire,verified,verified,no terminating verifier diagnostic
+acpi_scan_init,rejected,rejected,R1 invalid mem access 'scalar'
+handle_ioapic_add,rejected,rejected,R1 invalid mem access 'scalar'
+n_tty_write,rejected,rejected,R7 cannot write into rdonly_untrusted_mem
+tty_port_shutdown,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+uart_proc_show,rejected,rejected,invalid func unknown#592
+online_show,rejected,rejected,R1 invalid mem access 'scalar'
+acpi_ioapic_registered,rejected,rejected,"invalid access to memory, mem_size=9216 off=9240 size=4"
+kernel_param_lock,rejected,verified,no terminating verifier diagnostic
+mutex_lock_killable,rejected,verified,no terminating verifier diagnostic
+printk_kthreads_shutdown,rejected,rejected,"R7 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+__irq_alloc_descs,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+irq_domain_push_irq,rejected,rejected,R0 invalid mem access 'scalar'
+module_kallsyms_on_each_symbol,rejected,rejected,R1 is ptr_list_head invalid negative access: off=-8
+futex_exit_recursive,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+cgroup_get_from_path,rejected,rejected,invalid func unknown#1504
+cgroup_pidlist_stop,rejected,rejected,invalid func unknown#592
+register_kprobe,rejected,rejected,R9 invalid mem access 'scalar'
+ring_buffer_reset,rejected,rejected,invalid func unknown#1088
+update_last_data,rejected,rejected,R1 cannot write into rdonly_untrusted_mem
+__irq_work_queue_local,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+bpf_tracing_prog_attach,rejected,rejected,R0 invalid mem access 'scalar'
+bpf_check,incomplete,incomplete,no terminating verifier diagnostic
+prog_array_map_poke_untrack,rejected,rejected,invalid func unknown#592
+swevent_hlist_put_cpu,rejected,rejected,"R6 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+get_callchain_buffers,rejected,rejected,R8 invalid mem access 'scalar'
+pcpu_alloc_noprof,rejected,rejected,"R3 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+free_bprm,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+pipe_fcntl,rejected,rejected,R6 cannot write into rdonly_untrusted_mem
+eventfs_root_lookup,rejected,rejected,R1 invalid mem access 'scalar'
+disk_del_events,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__sbitmap_queue_get_batch,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+put_unbound_pool,rejected,rejected,R1 cannot write into rdonly_untrusted_mem
+alloc_workqueue_va,rejected,rejected,R6 invalid mem access 'scalar'
+workqueue_init,rejected,rejected,"R6 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+__rt_mutex_slowtrylock,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+clocksource_watchdog_kthread,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+futex_exec_release,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+cgroup_kn_unlock,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+kprobe_text_reserve,rejected,rejected,R6 invalid mem access 'scalar'
+rb_simple_write,rejected,rejected,R9 cannot write into rdonly_untrusted_mem
+tracing_read_pipe,rejected,rejected,R6 cannot write into rdonly_untrusted_mem
+tracing_reset_all_online_cpus,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+trace_min_max_write,rejected,rejected,invalid func unknown#592
+ftrace_event_set_pid_open,rejected,rejected,R2 cannot write into rdonly_untrusted_mem
+acpi_pci_link_add,rejected,rejected,R9 invalid mem access 'scalar'
+tty_release_struct,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+tty_port_free_xmit_buf,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+online_store,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+fwnode_link_add,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+fw_devlink_drivers_done,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+deferred_probe_work_func,rejected,rejected,R7 invalid mem access 'scalar'
+bpf_fill_super,rejected,rejected,invalid func unknown#2256
+bpf_iter_reg_target,rejected,rejected,R6 invalid mem access 'scalar'
+bpf_lru_pop_free,rejected,rejected,math between rdonly_mem pointer and register with unbounded min value is not allowed
+bpf_struct_ops_map_link_detach,rejected,rejected,R8 invalid mem access 'scalar'
+perf_event_ctx_lock_nested,rejected,rejected,infinite loop detected at insn 38
+perf_event_mux_interval_ms_store,rejected,rejected,R7 cannot write into rdonly_untrusted_mem
+perf_event_pause,rejected,rejected,invalid func unknown#1664
+put_callchain_buffers,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+page_alloc_cpu_online,rejected,rejected,"R2 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+chrdev_show,rejected,rejected,infinite loop detected at insn 45
+anon_pipe_read,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+kernfs_xattr_set,rejected,rejected,math between trusted_ptr_ pointer and 7046029254386353131 is not allowed
+eventfs_set_attr,rejected,rejected,R8 cannot write into rdonly_untrusted_mem
+elv_update_nr_hw_queues,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+blk_mq_sysfs_unregister,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+bdev_add_partition,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+pci_host_probe,rejected,rejected,R7 invalid mem access 'scalar'
+pci_pme_active,rejected,rejected,R7 invalid mem access 'scalar'
+acpi_pci_link_remove,rejected,rejected,R1 invalid mem access 'scalar'
+acpi_power_add_resource_to_list,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+pci_ioapic_remove,rejected,rejected,R9 is ptr_list_head invalid negative access: off=-96
+pnp_device_detach,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+hvc_get_by_index,rejected,rejected,"R8 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+uart_get_info,rejected,rejected,R1 invalid mem access 'scalar'
+rx_trig_bytes_show,rejected,rejected,R6 cannot write into rdonly_untrusted_mem
+misc_deregister,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+fw_devlink_link_device,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+bus_rescan_devices_helper,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+alternatives_enable_smp,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+ret_from_fork,rejected,rejected,infinite loop detected at insn 94
+param_attr_show,rejected,rejected,R1 invalid mem access 'scalar'
+mutex_unlock,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+down_write_trylock,rejected,rejected,R1 invalid mem access 'trusted_ptr_or_null_'
+console_suspend,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+syslog_print,rejected,rejected,R1 must be referenced or trusted
+rcu_barrier,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+current_clocksource_show,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+cgroup_transfer_tasks,rejected,rejected,R8 is ptr_list_head invalid negative access: off=-8
+tracing_buffers_open,rejected,rejected,R9 invalid mem access 'scalar'
+trace_user_fault_put,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+tracing_stat_open,rejected,rejected,R8 cannot write into rdonly_untrusted_mem
+perf_trace_init,rejected,rejected,R1 invalid mem access 'scalar'
+register_trace_kprobe,rejected,rejected,R8 is ptr_list_head invalid negative access: off=-8
+bpf_prog_pack_free,rejected,rejected,"R8 pointer arithmetic on mem_or_null prohibited, null-check it first"
+bpf_iter_link_replace,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+bpf_trampoline_detach_link,rejected,rejected,R6 invalid mem access 'trusted_ptr_or_null_'
+bpf_mem_refill,rejected,rejected,"R7 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+kmem_cache_iter_seq_start,rejected,rejected,R2 is ptr_list_head invalid negative access: off=-36
+entry_call_scan,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+bpf_kernel_rule_link_create,rejected,rejected,R9 invalid mem access 'scalar'
+perf_pmu_register,rejected,rejected,R1 invalid mem access 'scalar'
+perf_event_exit_task_context,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+mm_drop_all_locks,rejected,rejected,R6 invalid mem access 'scalar'
+__alloc_pages_slowpath,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__register_chrdev_region,rejected,rejected,infinite loop detected at insn 63
+pipe_lock,rejected,verified,no terminating verifier diagnostic
+wait_for_partner,rejected,rejected,infinite loop detected at insn 51
+blk_mq_complete_request_remote,rejected,rejected,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+pci_try_reset_function,rejected,rejected,"invalid access to memory, mem_size=128 off=4080 size=8"
+__pci_bus_trylock,rejected,rejected,recursive call from __pci_bus_trylock() to __pci_bus_trylock()
+acpi_device_del_work_fn,rejected,rejected,"R6 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+acpi_device_hotplug,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+acpi_power_wakeup_list_init,rejected,rejected,invalid func unknown#592
+pnp_add_card,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+send_break,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+process_echoes,rejected,rejected,R9 cannot write into rdonly_untrusted_mem
+tty_unlock,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+attribute_container_device_trigger_safe,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+bts_event_stop,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+__bpf_arch_text_poke,rejected,rejected,"R2 pointer arithmetic on mem_or_null prohibited, null-check it first"
+target_store,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+cpu_maps_update_begin,verified,verified,no terminating verifier diagnostic
+__mutex_lock,rejected,rejected,"R2 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+probe_irq_on,rejected,rejected,R7 invalid mem access 'scalar'
+irq_domain_pop_irq,rejected,rejected,R0 invalid mem access 'scalar'
+module_section_image_free_work,rejected,rejected,R6 is ptr_work_struct invalid negative access: off=-956
+futex_cleanup_begin,rejected,verified,no terminating verifier diagnostic
+kprobe_text_release,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+tracepoint_probe_register_prio_may_exist,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__trace_early_add_events,rejected,rejected,infinite loop detected at insn 120
+trigger_kthread_fn,rejected,rejected,R6 invalid mem access 'ptr_or_null_'
+bpf_insn_prepare_dump,rejected,rejected,"invalid access to memory, mem_size=96 off=96 size=1"
+bpf_iter_unreg_target,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+__fd_array_map_delete_elem,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+btf_get_ptr_to_btf_id,rejected,rejected,R2 invalid mem access 'scalar'
+__perf_event_overflow,rejected,rejected,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed
+perf_event_exit_event,rejected,rejected,invalid func unknown#592
+copy_page_range,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+preload_this_cpu_lock,rejected,verified,no terminating verifier diagnostic
+page_alloc_cpu_dead,rejected,rejected,"R2 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+slub_cpu_setup,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+anon_pipe_write,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+pci_pme_list_scan,rejected,rejected,R2 invalid mem access 'scalar'
+pci_reset_function,rejected,rejected,"invalid access to memory, mem_size=128 off=4080 size=8"
+pci_reset_bridge,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+acpi_bus_scan,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+acpi_reserve_motherboard_resources,rejected,rejected,R8 invalid mem access 'scalar'
+acpi_ioapic_remove,rejected,rejected,R6 is ptr_list_head invalid negative access: off=-96
+pnp_device_attach,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+tty_throttle_safe,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+rx_trig_bytes_store,rejected,rejected,R9 cannot write into rdonly_untrusted_mem
+device_online,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+fw_devlink_unblock_consumers,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+fw_devlink_probing_done,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+attribute_container_add_device,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+virtblk_remove,rejected,rejected,R6 cannot write into rdonly_untrusted_mem
+alternatives_smp_module_add,rejected,rejected,R0 invalid mem access 'scalar'
+cpu_up,rejected,rejected,"R4 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+cpu_maps_update_done,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+pwq_release_workfn,rejected,rejected,R6 is ptr_kthread_work invalid negative access: off=-264
+worker_thread,rejected,rejected,R3 invalid mem access 'ptr_or_null_'
+destroy_workqueue,rejected,rejected,R9 is ptr_list_head invalid negative access: off=-136
+rescuer_thread,rejected,rejected,R8 invalid mem access 'ptr_or_null_'
+workqueue_init_topology,rejected,rejected,"R7 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+mutex_lock_io,rejected,verified,no terminating verifier diagnostic
+rt_mutex_lock_killable,rejected,rejected,R6 invalid mem access 'ptr_or_null_'
+rt_mutex_wait_proxy_lock,rejected,rejected,R1 invalid mem access 'ptr_or_null_'
+irq_thread,rejected,rejected,R7 invalid mem access 'scalar'
+probe_irq_off,rejected,rejected,R7 invalid mem access 'scalar'
+msi_domain_alloc_irqs_range,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+m_start,rejected,rejected,The sequence of 65537 jumps is too complex.
+__get_insn_slot,rejected,rejected,R7 invalid mem access 'trusted_ptr_or_null_'
+tracing_open_pipe,rejected,rejected,R1 cannot write into rdonly_untrusted_mem
+register_ftrace_export,rejected,rejected,infinite loop detected at insn 102
+bpf_event_notify,rejected,rejected,R0 invalid mem access 'scalar'
+bpf_iter_prog_supported,rejected,rejected,R2 invalid mem access 'scalar'
+bpf_iter_kmem_cache_destroy,rejected,rejected,R6 invalid mem access 'scalar'
+entry_link_release,rejected,rejected,R1 invalid mem access 'scalar'
+perf_event_enable,rejected,rejected,infinite loop detected at insn 54
+perf_event_set_output,rejected,rejected,R9 invalid mem access 'trusted_ptr_or_null_'
+shrinker_register,rejected,rejected,R2 invalid mem access 'ptr_or_null_'
+vfree_atomic,rejected,rejected,"invalid access to memory, mem_size=0 off=0 size=8"
+flush_all_rcu_sheaves,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+slub_cpu_dead,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__d_unalias,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+kernfs_vfs_user_xattr_set,rejected,rejected,"R7 pointer arithmetic on mem_or_null prohibited, null-check it first"
+eventfs_remove_dir,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+elevator_change_done,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+blk_register_queue,rejected,rejected,"R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+queue_ra_show,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+bdev_del_partition,rejected,rejected,R8 invalid mem access 'scalar'
+acpi_lock_hp_context,verified,verified,no terminating verifier diagnostic
+acpi_device_power_add_dependent,rejected,rejected,invalid func unknown#592
+pnp_register_card_driver,incomplete,incomplete,BPF program is too large. Processed 32000001 insn
+resources_store,rejected,rejected,"R8 pointer arithmetic on mem_or_null prohibited, null-check it first"
+tty_unthrottle_safe,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+uart_suspend_port,rejected,rejected,"R7 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+serial8250_unregister_port,rejected,rejected,value -1683627180032 makes rdonly_mem pointer be out of bounds
+device_offline,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+fwnode_links_purge_suppliers,rejected,rejected,R1 is ptr_list_head invalid negative access: off=-24
+__driver_attach,rejected,rejected,"invalid access to memory, mem_size=0 off=8 size=8"
+__device_attach,rejected,rejected,R7 invalid mem access 'trusted_ptr_or_null_'
+do_syscall_64,rejected,rejected,infinite loop detected at insn 118
+smp_text_poke_quiescent_transaction,rejected,rejected,invalid read from stack R1 off=-53 size=255
+cpu_hotplug_enable,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+cpu_down,rejected,rejected,"R2 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+worker_attach_to_pool,rejected,rejected,"R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+sched_domains_mutex_lock,verified,verified,no terminating verifier diagnostic
+partition_sched_domains,rejected,rejected,R0 invalid mem access 'scalar'
+rt_mutex_slowlock,rejected,rejected,R6 invalid mem access 'ptr_or_null_'
+probe_irq_mask,rejected,rejected,R9 invalid mem access 'scalar'
+rcu_tasks_one_gp,rejected,rejected,R7 invalid mem access 'ptr_or_null_'
+m_stop,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+cgroup_lock_and_drain_offline,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+arm_kprobe,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+tracepoint_probe_register_prio,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+tracing_buffers_read,rejected,rejected,R7 cannot write into rdonly_untrusted_mem
+l_start,verified,verified,no terminating verifier diagnostic
+tracing_release_pipe,rejected,rejected,R6 cannot write into rdonly_untrusted_mem
+tracing_update_buffers,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+subsystem_open,rejected,rejected,"R5 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+bpf_iter_get_func_proto,rejected,rejected,R1 invalid mem access 'scalar'
+bpf_struct_ops_map_link_update,rejected,rejected,R1 invalid mem access 'scalar'
+bpf_operations_update,rejected,rejected,recursive call from cell_layout.12354() to cell_layout.12354()
+ebpfos_ptview_prepare,rejected,rejected,R2 invalid mem access 'scalar'
+perf_pmu_migrate_context,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+perf_event_disable,rejected,rejected,infinite loop detected at insn 54
+perf_event_sysfs_init,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+perf_event_modify_attr,rejected,rejected,R7 is ptr_list_head invalid negative access: off=-304
+shrinker_free,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+zone_pcp_disable,verified,verified,no terminating verifier diagnostic
+execmem_free,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__x64_sys_lseek,rejected,rejected,R1 invalid mem access 'scalar'
+pipe_ioctl,rejected,rejected,R7 cannot write into rdonly_untrusted_mem
+bdev_thaw,rejected,rejected,infinite loop detected at insn 21
+elevator_exit,rejected,rejected,R7 invalid mem access 'untrusted_ptr_or_null_'
+blk_unregister_queue,rejected,rejected,R8 invalid mem access 'untrusted_ptr_or_null_'
+queue_ra_store,rejected,rejected,R7 invalid mem access 'untrusted_ptr_or_null_'
+__register_blkdev,rejected,rejected,R8 invalid mem access 'scalar'
+bdev_resize_partition,rejected,rejected,R7 invalid mem access 'scalar'
+acpi_initialize_hp_context,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+acpi_unlock_hp_context,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__acpi_probe_device_table,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+acpi_power_resource_remove_dependent,rejected,rejected,R9 invalid mem access 'trusted_ptr_or_null_'
+file_tty_write,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+misc_open,rejected,rejected,R1 is ptr_list_head invalid negative access: off=-24
+__component_add,rejected,rejected,R7 invalid mem access 'scalar'
+driver_deferred_probe_add,rejected,rejected,"R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+module_add_driver,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+exc_int3,rejected,rejected,infinite loop detected at insn 57
+cpu_hotplug_disable,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+apply_wqattrs_commit,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+task_work_run,rejected,rejected,"R6 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+sched_domains_mutex_unlock,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+mutex_lock_interruptible,rejected,verified,no terminating verifier diagnostic
+__irq_domain_instantiate,rejected,rejected,R7 invalid mem access 'scalar'
+irq_create_mapping_affinity,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+cgroup_attach_task_all,rejected,rejected,"R9 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+stop_cpus,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+unregister_ftrace_export,rejected,rejected,same insn cannot be used with different pointers
+l_stop,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+tracing_splice_read_pipe,rejected,rejected,R7 cannot write into rdonly_untrusted_mem
+register_stat_tracer,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+subsystem_release,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+trigger_process_regex,rejected,rejected,R1 invalid mem access 'scalar'
+enable_boot_kprobe_events,rejected,rejected,R7 invalid mem access 'scalar'
+bpf_prog_pack_alloc,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+bpf_prog_stream_read,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+bpf_iter_kmem_cache_next,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+entry_link_detach,rejected,rejected,R1 invalid mem access 'scalar'
+__static_call_update,rejected,rejected,R7 invalid mem access 'scalar'
+perf_event_create_kernel_counter,rejected,rejected,R4 invalid mem access 'ptr_or_null_'
+perf_event_task_enable,rejected,rejected,R6 invalid mem access 'ptr_or_null_'
+reclaim_and_purge_vmap_areas,rejected,rejected,"R8 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+zone_pcp_enable,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+fifo_open,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+bdev_mark_dead,rejected,rejected,R6 invalid mem access 'trusted_ptr_or_null_'
+queue_attr_show,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+blk_mq_init_allocated_queue,rejected,rejected,R8 invalid mem access 'scalar'
+blk_mq_exit_queue,rejected,rejected,R6 invalid mem access 'untrusted_ptr_or_null_'
+pci_destroy_slot,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+tty_write_lock,rejected,verified,no terminating verifier diagnostic
+misc_seq_start,rejected,rejected,The sequence of 65537 jumps is too complex.
+fw_devlink_pickup_dangling_consumers,rejected,rejected,infinite loop detected at insn 20
+lock_device_hotplug,verified,verified,no terminating verifier diagnostic
+bus_probe_device,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__device_attach_async_helper,rejected,rejected,R6 invalid mem access 'trusted_ptr_or_null_'
+states_show,rejected,rejected,BPF program is too large. Processed 32000001 insn
+coredump_task_exit,rejected,rejected,R6 invalid mem access 'ptr_or_null_'
+apply_workqueue_attrs,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+param_attr_store,rejected,rejected,R1 invalid mem access 'scalar'
+down_write_killable,verified,verified,no terminating verifier diagnostic
+syslog_print_all,rejected,rejected,R1 must be referenced or trusted
+unwind_deferred_request,rejected,rejected,The sequence of 65537 jumps is too complex.
+module_patient_check_exists,rejected,rejected,BPF program is too large. Processed 32000001 insn
+current_clocksource_store,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+unregister_kretprobes,rejected,rejected,R1 invalid mem access 'scalar'
+enable_kprobe,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+ring_buffer_map,rejected,rejected,"R4 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+tracing_mark_open,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+trace_options_core_write,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+tracing_stat_release,rejected,rejected,R8 cannot write into rdonly_untrusted_mem
+dyn_events_release_all,rejected,rejected,R9 invalid mem access 'ptr_or_null_'
+bpf_fd_array_map_update_elem,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+bpf_local_storage_alloc,rejected,rejected,R3 invalid mem access 'scalar'
+bpf_trampoline_update_link,rejected,rejected,R3 invalid mem access 'scalar'
+static_call_module_notify,rejected,rejected,"R3 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+dma_pool_destroy,incomplete,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+ksys_write,rejected,rejected,R9 invalid mem access 'scalar'
+seq_read_iter,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+__blk_freeze_queue_start,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__blk_mq_unfreeze_queue,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+rq_qos_exit,rejected,rejected,infinite loop detected at insn 17
+pci_dev_trylock,rejected,rejected,R1 invalid mem access 'scalar'
+acpi_add_single_object,rejected,rejected,R7 invalid mem access 'scalar'
+tty_do_resize,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+tty_lock,rejected,rejected,invalid func unknown#3552
+hvc_port_destruct,rejected,rejected,"R8 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+__device_driver_unlock,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+workqueue_set_min_active,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+kthreadd,rejected,rejected,"R4 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+ww_mutex_trylock,rejected,rejected,"R3 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+atomic_dec_and_mutex_lock,rejected,rejected,infinite loop detected at insn 13
+rwsem_down_write_slowpath,rejected,rejected,R1 invalid mem access 'scalar'
+irq_find_matching_fwspec,rejected,rejected,R1 invalid mem access 'scalar'
+msi_create_device_irq_domain,rejected,rejected,R1 invalid mem access 'trusted_ptr_or_null_'
+rcu_sched_clock_irq,rejected,rejected,R7 invalid mem access 'ptr_or_null_'
+unwind_deferred_cancel,rejected,rejected,invalid func unknown#1664
+__flush_smp_call_function_queue,rejected,rejected,"R3 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+cgroup1_pidlist_destroy_all,rejected,incomplete,BPF program is too large. Processed 32000001 insn
+disable_kprobe,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+wait_for_kprobe_optimizer,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+tracepoint_module_notify,rejected,rejected,R8 invalid mem access 'scalar'
+trace_options_write,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+tracing_buffers_release,rejected,rejected,R1 invalid mem access 'scalar'
+tracing_trace_options_show,rejected,incomplete,The sequence of 65537 jumps is too complex.
+tracepoint_printk_sysctl,rejected,rejected,R5 invalid mem access 'mem_or_null'
+trace_remove_event_call,rejected,rejected,"R4 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+event_trigger_write,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+dyn_event_seq_start,rejected,rejected,The sequence of 65537 jumps is too complex.
+bpf_trampoline_get,rejected,rejected,R7 invalid mem access 'scalar'
+entry_release_work,rejected,rejected,"R8 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+perf_event_task_disable,rejected,rejected,R6 invalid mem access 'ptr_or_null_'
+__zap_vma_range,rejected,rejected,R1 invalid mem access 'scalar'
+setup_per_zone_wmarks,rejected,rejected,"R4 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+pools_show,rejected,rejected,R6 is ptr_list_head invalid negative access: off=-48
+__fput_deferred,rejected,rejected,The sequence of 65537 jumps is too complex.
+sync_inodes_sb,rejected,rejected,"R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+elv_iosched_show,rejected,rejected,R6 invalid mem access 'untrusted_ptr_or_null_'
+unregister_blkdev,incomplete,incomplete,BPF program is too large. Processed 32000001 insn
+pci_dev_unlock,rejected,rejected,R1 invalid mem access 'scalar'
+acpi_os_unmap_iomem,rejected,rejected,"R3 pointer arithmetic on mem_or_null prohibited, null-check it first"
+acpi_wakeup_device_init,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+acpi_bus_offline,rejected,rejected,R8 invalid mem access 'scalar'
+acpi_enable_wakeup_device_power,rejected,rejected,invalid func unknown#1184
+tty_register_driver,rejected,rejected,R3 invalid mem access 'scalar'
+tty_lock_interruptible,rejected,rejected,invalid func unknown#3552
+univ8250_setup_irq,rejected,rejected,R7 invalid mem access 'scalar'
+device_link_add,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+attribute_container_device_trigger,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+fail_store,rejected,rejected,"R7 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+kthread_affine_node,rejected,rejected,R7 cannot write into rdonly_untrusted_mem
+local_clock_noinstr,rejected,rejected,infinite loop detected at insn 28
+mutex_trylock,rejected,rejected,"R3 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+console_resume,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__msi_unlock_descs,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+msi_match_device_irq_domain,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+unwind_deferred_init,rejected,rejected,invalid func unknown#592
+clocksource_done_booting,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+futex_hash_allocate,rejected,rejected,invalid func unknown#1520
+__rb_inc_dec_mapped,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+user_buffer_put,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+tracing_buffers_splice_read,rejected,rejected,R6 invalid mem access 'scalar'
+trace_set_options,rejected,rejected,"R2 pointer arithmetic on rdonly_untrusted_mem_or_null prohibited, null-check it first"
+tracing_log_err,rejected,rejected,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first"
+ftrace_event_set_npid_open,rejected,rejected,R2 cannot write into rdonly_untrusted_mem
+perf_trace_destroy,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+event_trigger_open,rejected,rejected,R1 cannot write into rdonly_untrusted_mem
+dyn_event_seq_stop,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+bpf_iter_link_attach,incomplete,incomplete,no terminating verifier diagnostic
+bpf_trampoline_put,rejected,rejected,R1 cannot write into rdonly_untrusted_mem
+arena_map_mmap,rejected,rejected,R9 invalid mem access 'trusted_ptr_or_null_'
+entry_retire_work,rejected,rejected,R7 invalid mem access 'scalar'
+perf_read,rejected,rejected,misaligned access off (0x0; 0xffffffffffffffff)+120 size 4
+kernfs_drain_open_files,rejected,rejected,"R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+__submit_bio,rejected,rejected,invalid func unknown#1048
+queue_async_depth_show,rejected,rejected,R6 invalid mem access 'untrusted_ptr_or_null_'
+__pci_bus_unlock,rejected,rejected,recursive call from __pci_bus_unlock() to __pci_bus_unlock()
+acpi_bus_online,rejected,rejected,invalid func unknown#592
+pnp_disable_dev,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+n_tty_receive_buf_common,rejected,rejected,R7 cannot write into rdonly_untrusted_mem
+tty_buffer_unlock_exclusive,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+univ8250_release_irq,rejected,rejected,R8 invalid mem access 'scalar'
+serial8250_update_uartclk,rejected,rejected,R6 invalid mem access 'untrusted_ptr_or_null_'
+driver_deferred_probe_trigger,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+device_set_deferred_probe_reason,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+intel_bts_interrupt,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+acpi_unregister_ioapic,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+mp_map_pin_to_irq,rejected,rejected,value -154618822656 makes rdonly_mem pointer be out of bounds
+unwind_module_init,rejected,rejected,"invalid access to memory, mem_size=0 off=8 size=8"
+idle_cull_fn,rejected,rejected,infinite loop detected at insn 49
+kthread,rejected,rejected,R0 !read_ok
+smpboot_unregister_percpu_thread,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+unregister_console,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+console_list_unlock,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+devkmsg_read,rejected,rejected,R9 cannot write into rdonly_untrusted_mem
+__msi_lock_descs,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+resolve_symbol,rejected,rejected,R9 invalid mem access 'scalar'
+boot_override_clocksource,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__disable_kprobe,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+ring_buffer_map_dup,rejected,rejected,"R4 is ptr_trace_buffer invalid variable offset: off=16, var_off=(0x0; 0x1ffffff8)"
+stat_seq_start,rejected,rejected,R7 cannot write into rdonly_untrusted_mem
+perf_kprobe_init,rejected,rejected,R6 invalid mem access 'rdonly_untrusted_mem_or_null'
+rule_detach,rejected,rejected,R1 invalid mem access 'scalar'
+perf_poll,rejected,rejected,R9 cannot write into rdonly_untrusted_mem
+dma_pool_create_node,rejected,rejected,R6 invalid mem access 'scalar'
+simple_attr_write_xsigned,rejected,rejected,R6 invalid mem access 'mem_or_null'
+bdev_open,rejected,rejected,R6 invalid mem access 'untrusted_ptr_or_null_'
+bdev_release,rejected,rejected,R6 invalid mem access 'untrusted_ptr_or_null_'
+queue_async_depth_store,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+blk_mq_submit_bio,rejected,rejected,R8 invalid mem access 'untrusted_ptr_or_null_'
+disk_events_set_dfl_poll_msecs,incomplete,incomplete,BPF program is too large. Processed 32000001 insn
+__do_once_sleepable_start,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__pci_bus_lock,rejected,rejected,recursive call from __pci_bus_lock() to __pci_bus_lock()
+pci_dev_lock,rejected,verified,no terminating verifier diagnostic
+pnp_add_card_device,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+tty_write_unlock,rejected,rejected,R1 invalid mem access 'scalar'
+tty_port_open,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+tty_unlock_slave,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+uart_hangup,rejected,rejected,R8 cannot write into rdonly_untrusted_mem
+serial_core_unregister_port,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+device_del,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+device_link_remove,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+device_links_check_suppliers,rejected,rejected,R3 is ptr_list_head invalid negative access: off=-32
+kobj_map,rejected,rejected,R8 invalid mem access 'scalar'
+mp_unmap_irq,rejected,rejected,R0 invalid mem access 'scalar'
+mp_alloc_timer_irq,rejected,rejected,value -154618822656 makes rdonly_mem pointer be out of bounds
+cpuhp_smt_enable,rejected,rejected,R2 invalid mem access 'scalar'
+rt_mutex_lock_interruptible,rejected,rejected,R6 invalid mem access 'ptr_or_null_'
+console_list_lock,verified,verified,no terminating verifier diagnostic
+irq_sysfs_init,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+irq_domain_free_irqs,rejected,rejected,R0 invalid mem access 'scalar'
+register_irq_proc,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+synchronize_rcu_expedited,rejected,rejected,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+finished_loading,rejected,rejected,BPF program is too large. Processed 32000001 insn
+__clocksource_register_scale,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+get_futex_key,rejected,rejected,unreachable insn 226
+smp_call_function_many_cond,rejected,rejected,"R4 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+cgroup_pidlist_destroy_work_fn,rejected,rejected,R7 is ptr_work_struct invalid negative access: off=-8
+for_each_module_tracepoint,rejected,rejected,R2 invalid mem access 'scalar'
+ring_buffer_unmap,rejected,rejected,"R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+trace_array_get,rejected,rejected,The sequence of 65537 jumps is too complex.
+trace_array_find_get,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+stat_seq_stop,rejected,rejected,R1 cannot write into rdonly_untrusted_mem
+ftrace_event_set_open,rejected,rejected,R2 cannot write into rdonly_untrusted_mem
+perf_kprobe_destroy,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+trigger_start,rejected,rejected,infinite loop detected at insn 31
+trace_kprobe_module_callback,rejected,rejected,R2 invalid mem access 'scalar'
+bpf_enable_stats,rejected,rejected,infinite loop detected at insn 71
+arena_free_pages,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+rule_update,rejected,rejected,R4 invalid mem access 'scalar'
+perf_event_release_kernel,rejected,rejected,infinite loop detected at insn 150
+perf_ioctl,rejected,rejected,misaligned access off (0x0; 0xffffffffffffffff)+120 size 4
+bp_constraints_lock,rejected,rejected,invalid func unknown#1544
+kmem_cache_destroy,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__set_oom_adj,rejected,rejected,"R7 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+bd_prepare_to_claim,rejected,rejected,"R9 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+sync_bdevs,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__bio_queue_enter,rejected,rejected,invalid func unknown#456
+queue_requests_show,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+__do_once_sleepable_done,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+acpi_os_unmap_generic_address,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+acpi_unbind_one,rejected,rejected,access beyond struct fwnode_handle at off 1096 size 8
+tty_send_xchar,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+uart_break_ctl,rejected,rejected,R6 cannot write into rdonly_untrusted_mem
+device_links_supplier_sync_state_pause,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+subsys_interface_unregister,rejected,rejected,R1 invalid mem access 'scalar'
+kobj_unmap,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+cache_type_store,rejected,rejected,R1 is ptr_device invalid negative access: off=-168
+x86_release_hardware,rejected,rejected,"R2 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+freeze_on_smi_store,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+acpi_register_ioapic,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+copy_oom_score_adj,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+cpuhp_smt_disable,rejected,rejected,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+wq_affn_dfl_set,rejected,rejected,"R7 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+wq_nice_show,rejected,rejected,R1 is ptr_device invalid negative access: off=-8
+smpboot_register_percpu_thread,rejected,rejected,R1 invalid mem access 'scalar'
+down_write,verified,verified,no terminating verifier diagnostic
+rt_mutex_lock,rejected,rejected,R6 invalid mem access 'ptr_or_null_'
+msi_domain_alloc_irq_at,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+complete_formation,rejected,rejected,"R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+clocksource_unregister,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+css_release_work_fn,rejected,rejected,R6 is ptr_work_struct invalid negative access: off=-96
+ring_buffer_map_get_reader,rejected,rejected,"R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+trigger_stop,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+create_dyn_event,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+__bpf_prog_select_runtime,rejected,rejected,R8 invalid mem access 'untrusted_ptr_or_null_'
+bpf_async_schedule_op,rejected,rejected,R1 invalid mem access 'scalar'
+prepare_seq_file,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+rule_fdinfo,rejected,rejected,R1 invalid mem access 'scalar'
+perf_remove_from_owner,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_mmap,rejected,rejected,R7 cannot write into rdonly_untrusted_mem
+oom_killer_disable,rejected,rejected,infinite loop detected at insn 71
+defer_free,rejected,rejected,"invalid access to memory, mem_size=0 off=0 size=8"
+lock_rename_child,rejected,rejected,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+__x64_sys_old_readdir,rejected,rejected,invalid func unknown#592
+kernfs_fop_llseek,rejected,rejected,invalid func unknown#592
+blk_mq_remove_hw_queues_cpuhp,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+acpi_pci_link_allocate_irq,rejected,rejected,R1 invalid mem access 'scalar'
+acpi_power_on,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+tty_kopen,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+device_link_del,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+device_links_force_bind,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+device_shutdown,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+subsys_interface_register,rejected,rejected,R1 invalid mem access 'scalar'
+kobj_lookup,rejected,rejected,invalid func unknown#592
+amd_pmu_v2_handle_irq,rejected,rejected,"R2 is ptr___percpu_layout invalid variable offset: off=0, var_off=(0x144f0; 0x8)"
+acpi_register_gsi_ioapic,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__cpuhp_state_remove_instance,rejected,rejected,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+wq_nice_store,rejected,rejected,R1 is ptr_device invalid negative access: off=-8
+wq_worker_comm,rejected,rejected,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first"
+__x64_sys_io_setup,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__x64_sys_reboot,rejected,rejected,"R1 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)"
+sched_init_debug,rejected,rejected,infinite loop detected at insn 62
+ww_mutex_lock_interruptible,rejected,rejected,R8 invalid mem access 'trusted_ptr_or_null_'
+down_read_trylock,rejected,rejected,infinite loop detected at insn 11
+osq_lock,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+irq_lock_sparse,verified,verified,no terminating verifier diagnostic
+irq_domain_update_bus_token,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+rcu_spawn_rnp_kthreads,rejected,rejected,R8 invalid mem access 'trusted_ptr_or_null_'
+cgroup_do_get_tree,rejected,rejected,R7 cannot write into rdonly_untrusted_mem
+cgroup1_rename,rejected,rejected,"R4 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+tracing_set_trace_read,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+create_trace_instances,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+perf_event_attach_bpf_prog,rejected,rejected,R3 invalid mem access 'untrusted_ptr_or_null_'
+dyn_event_release,rejected,rejected,R0 cannot write into rdonly_untrusted_mem
+bpf_seq_read,rejected,rejected,R8 cannot write into rdonly_untrusted_mem
+zap_pages,rejected,rejected,R2 is ptr_list_head invalid negative access: off=-8
+arena_vm_close,rejected,rejected,R9 cannot write into rdonly_untrusted_mem
+rule_info,rejected,rejected,R1 invalid mem access 'scalar'
+perf_event_refresh,rejected,rejected,infinite loop detected at insn 25
+reserve_mem_find_by_name,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+bdev_super_lock,rejected,rejected,R6 cannot write into rdonly_untrusted_mem
+unlock_rename,rejected,rejected,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+simple_attr_read,rejected,rejected,R6 cannot write into rdonly_untrusted_mem
+kernfs_fop_read_iter,rejected,rejected,misaligned access off (0x0; 0xffffffffffffffff)+56 size 8
+elv_attr_show,rejected,rejected,R6 invalid mem access 'trusted_ptr_or_null_'
+blk_mq_add_hw_queues_cpuhp,rejected,incomplete,The sequence of 65537 jumps is too complex.
+pci_dev_assign_slot,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+acpi_walk_dep_device_list,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+acpi_device_add,rejected,rejected,R2 is ptr_list_head invalid negative access: off=-24
+acpi_disable_wakeup_device_power,rejected,rejected,invalid func unknown#1184
+pnp_register_protocol,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+pnp_assign_resources,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+tty_buffer_lock_exclusive,rejected,verified,no terminating verifier diagnostic
+ldsem_down_read,rejected,rejected,R6 invalid mem access 'trusted_ptr_or_null_'
+uart_set_ldisc,rejected,rejected,R9 cannot write into rdonly_untrusted_mem
+virtblk_getgeo,rejected,rejected,R6 cannot write into rdonly_untrusted_mem
+logic_pio_register_range,rejected,rejected,R2 invalid mem access 'ptr_or_null_'
+napi_enable,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+__sock_gen_cookie,rejected,rejected,"R2 pointer arithmetic on percpu_ptr_or_null_ prohibited, null-check it first"
+netlink_dump,rejected,rejected,R6 invalid mem access 'trusted_ptr_or_null_'
+ethtool_check_max_channel,rejected,rejected,"arg#1 has pointer tag, but is not a pointer type"
+map_write,rejected,rejected,R0 cannot write into rdonly_untrusted_mem
+jbd2_journal_commit_transaction,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+skb_attempt_defer_free,rejected,rejected,"R3 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ff8)"
+__dev_close_many,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+dev_ifsioc,rejected,rejected,"R7 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+netdev_nl_queue_fill_mp,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+sk_psock_backlog,rejected,rejected,R1 is ptr_work_struct invalid negative access: off=-120
+userns_may_setgroups,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+dev_set_mac_address,rejected,rejected,R1 invalid mem access 'scalar'
+netdev_genl_netdevice_event,rejected,rejected,misaligned access off (0x0; 0xffffffffffffffff)+2048 size 8
+netdev_nl_bind_rx_doit,rejected,rejected,recursive call from __nla_validate_parse() to __nla_validate_parse()
+ethtool_rxfh_ctxs_resize,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+proto_register,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+netif_set_alias,rejected,rejected,R3 invalid mem access 'scalar'
+dev_set_allmulti,rejected,rejected,R1 invalid mem access 'scalar'
+pneigh_delete,rejected,rejected,R1 cannot write into rdonly_untrusted_mem
+netif_mp_open_rxq,rejected,rejected,R4 invalid mem access 'scalar'
+genl_unregister_family,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+ethtool_rxfh_ctxs_can_resize,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+bpf_netns_link_update_prog,rejected,rejected,R1 invalid mem access 'scalar'
+ext4_unregister_sysfs,rejected,rejected,R8 cannot write into rdonly_untrusted_mem
+skb_defer_free_flush,rejected,rejected,"R2 pointer arithmetic on percpu_ptr_or_null_ prohibited, null-check it first"
+dev_set_alias,rejected,rejected,R1 invalid mem access 'scalar'
+netdev_nl_bind_tx_doit,rejected,rejected,invalid func unknown#592
+netdev_unregister_kobject,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+tcp_sk_exit_batch,rejected,rejected,access beyond struct list_head at off 984 size 4
+unix_autobind,rejected,rejected,access beyond struct sock at off 760 size 8
+unix_read_skb,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+ext4_fc_commit,rejected,rejected,R1 invalid mem access 'scalar'
+call_netdevice_register_net_notifiers,rejected,rejected,access beyond struct list_head at off 1720 size 8
+__netif_set_xps_queue,rejected,rejected,"R5 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+bpf_xdp_link_attach,rejected,rejected,R9 invalid mem access 'scalar'
+dev_open,rejected,rejected,R1 invalid mem access 'scalar'
+pneigh_create,rejected,rejected,R9 invalid mem access 'scalar'
+xdp_btf_struct_access,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+netdev_nl_dev_get_doit,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+netif_mp_close_rxq,rejected,rejected,R3 invalid mem access 'scalar'
+get_phy_tunable,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+bpf_netns_link_fill_info,rejected,rejected,"invalid access to memory, mem_size=80 off=80 size=8"
+ext4_mb_init,rejected,rejected,R8 cannot write into rdonly_untrusted_mem
+ext4_xattr_set_handle,rejected,rejected,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+jbd2_update_log_tail,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+virtnet_set_coalesce,rejected,rejected,R6 invalid mem access 'trusted_ptr_or_null_'
+dev_eth_ioctl,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+netdev_nl_dev_get_dumpit,rejected,rejected,infinite loop detected at insn 14
+netdev_nl_page_pool_get_do,rejected,rejected,R8 invalid mem access 'scalar'
+__netlink_dump_start,rejected,rejected,R1 invalid mem access 'scalar'
+set_phy_tunable,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+ext4_mb_new_blocks,rejected,rejected,R0 invalid mem access 'untrusted_ptr_or_null_'
+ext4_unregister_li_request,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+jbd2_journal_wipe,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+netif_reset_xps_queues,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+dev_disable_lro,rejected,rejected,R1 invalid mem access 'scalar'
+rtnl_unregister_all,rejected,rejected,R1 cannot write into rdonly_untrusted_mem
+linkwatch_sync_dev,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+flow_indr_dev_unregister,rejected,rejected,access beyond struct list_head at off 32 size 4
+netdev_nl_napi_get_doit,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+netdev_lock_store,rejected,rejected,R6 is ptr_device invalid negative access: off=-968
+netdev_queue_get_dma_dev,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+sock_map_link_create,rejected,rejected,R9 invalid mem access 'scalar'
+netlink_remove_tap,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__inet_bind,rejected,rejected,"invalid access to memory, mem_size=2 off=4 size=4"
+ext4_orphan_del,rejected,rejected,R9 is ptr_inode invalid negative access: off=-144
+__jbd2_log_wait_for_space,rejected,rejected,infinite loop detected at insn 82
+ovl_nlink_start,rejected,rejected,invalid func unknown#1664
+virtnet_set_ringparam,rejected,rejected,R1 invalid mem access 'scalar'
+br_ioctl_call,rejected,rejected,R9 invalid mem access 'scalar'
+cleanup_net,rejected,rejected,"R8 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+bpf_xdp_link_release,rejected,rejected,R7 invalid mem access 'scalar'
+dev_close,rejected,rejected,R1 invalid mem access 'scalar'
+flow_indr_dev_setup_offload,rejected,rejected,R2 is ptr_list_head invalid negative access: off=-40
+netdev_nl_page_pool_get_dump,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+sock_map_link_release,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+ctrl_getfamily,rejected,rejected,R9 invalid mem access 'scalar'
+genl_rcv_msg,rejected,rejected,recursive call from __nla_validate_parse() to __nla_validate_parse()
+rt_cache_route,rejected,rejected,"R8 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+tcp_disconnect,rejected,rejected,R2 invalid mem access 'scalar'
+ext4_mb_initialize_context,rejected,rejected,invalid func unknown#2120
+ext4_register_li_request,rejected,rejected,R1 invalid mem access 'scalar'
+jbd2_log_do_checkpoint,rejected,rejected,infinite loop detected at insn 244
+ovl_nlink_end,rejected,rejected,R6 is ptr_inode invalid negative access: off=-8
+virtnet_free_queues,rejected,rejected,"R7 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__neigh_ifdown,rejected,rejected,R3 cannot write into rdonly_untrusted_mem
+rtnl_newlink,rejected,rejected,recursive call from __nla_validate_parse() to __nla_validate_parse()
+rtnl_dumpit,verified,verified,no terminating verifier diagnostic
+generic_hwtstamp_set_lower,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+flow_indr_dev_register,rejected,rejected,access beyond struct list_head at off 32 size 4
+netdev_nl_sock_priv_destroy,rejected,rejected,R9 is ptr_list_head invalid negative access: off=-40
+failover_register,rejected,rejected,R6 invalid mem access 'trusted_ptr_or_null_'
+genl_family_rcv_msg_dumpit,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+unix_bpf_recvmsg,rejected,rejected,R8 cannot write into rdonly_untrusted_mem
+ext4_fc_del,rejected,rejected,R1 cannot write into rdonly_untrusted_mem
+dev_change_flags,rejected,rejected,R1 invalid mem access 'scalar'
+rtnl_dellink,rejected,rejected,recursive call from __nla_validate_parse() to __nla_validate_parse()
+netdev_nl_napi_get_dumpit,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+tcp_wfree,rejected,rejected,R6 invalid mem access 'untrusted_ptr_or_null_'
+ext4_fc_mark_ineligible,rejected,rejected,R1 cannot write into rdonly_untrusted_mem
+jbd2_journal_lock_updates,rejected,rejected,infinite loop detected at insn 34
+jbd2_journal_abort,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+netif_disable_lro,rejected,rejected,recursive call from netif_disable_lro() to netif_disable_lro()
+bpf_xdp_link_update,rejected,rejected,R1 invalid mem access 'scalar'
+dev_change_name,rejected,rejected,R1 invalid mem access 'scalar'
+generic_hwtstamp_get_lower,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+xdp_features_set_redirect_target,rejected,rejected,R1 invalid mem access 'scalar'
+page_pool_list,rejected,rejected,"R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+sock_map_get_from_fd,rejected,rejected,R1 invalid mem access 'scalar'
+sock_map_link_update_prog,rejected,rejected,R2 invalid mem access 'scalar'
+start_this_handle,rejected,rejected,infinite loop detected at insn 119
+virtnet_rx_dim_work,rejected,rejected,R9 is ptr_work_struct invalid negative access: off=-696
+vlan_ioctl_set,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+napi_disable,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+__dev_change_net_namespace,rejected,rejected,"R6 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+dev_siocwandev,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+netdev_nl_queue_get_dumpit,rejected,rejected,infinite loop detected at insn 50
+jbd2_journal_unlock_updates,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+ovl_verify_lowerdata,rejected,rejected,R7 is ptr_inode invalid negative access: off=-8
+dev_set_group,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+rtnl_af_unregister,verified,verified,no terminating verifier diagnostic
+netdev_nl_napi_set_doit,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+page_pool_detached,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+genl_start,rejected,rejected,recursive call from __nla_validate_parse() to __nla_validate_parse()
+unix_bind,rejected,rejected,"R1 is ptr_sockaddr_unsized invalid variable offset: off=2, var_off=(0x0; 0x7f)"
+unix_stream_read_skb,rejected,rejected,access beyond struct sock at off 736 size 8
+__track_dentry_update,rejected,rejected,R9 invalid mem access 'scalar'
+proto_seq_start,rejected,rejected,The sequence of 65537 jumps is too complex.
+__netdev_update_features,rejected,rejected,recursive call from __netdev_update_features() to __netdev_update_features()
+netdev_napi_by_id_lock,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+dev_change_carrier,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+rtnl_af_register,rejected,rejected,R2 invalid mem access 'ptr_or_null_'
+rtnl_setlink,rejected,rejected,recursive call from __nla_validate_parse() to __nla_validate_parse()
+xdp_features_clear_redirect_target,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+netdev_nl_queue_get_doit,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+page_pool_unlist,rejected,rejected,R1 cannot write into rdonly_untrusted_mem
+genl_dumpit,rejected,rejected,R8 cannot write into rdonly_untrusted_mem
+ip_ra_control,rejected,rejected,R8 invalid mem access 'untrusted_ptr_or_null_'
+ext4_lazyinit_thread,rejected,rejected,infinite loop detected at insn 16
+ext4_fc_track_template,rejected,rejected,R7 is ptr_inode invalid negative access: off=-56
+proto_seq_stop,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+dev_change_tx_queue_len,rejected,rejected,R1 invalid mem access 'scalar'
+page_pool_check_memory_provider,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+sock_map_link_get_map_id,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+genl_done,rejected,rejected,R6 cannot write into rdonly_untrusted_mem
+unix_stream_read_generic,rejected,rejected,access beyond struct sock at off 736 size 8
+ext4_clear_request_list,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+netdev_put_lock,rejected,rejected,R6 invalid mem access 'trusted_ptr_or_null_'
+netdev_run_todo,rejected,rejected,R9 is ptr_list_head invalid negative access: off=-880
+dev_change_proto_down,rejected,rejected,R1 invalid mem access 'scalar'
+xdp_set_features_flag,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+tx_maxrate_store,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+netns_bpf_pernet_pre_exit,rejected,rejected,R6 is ptr_list_head invalid negative access: off=-8
+ovl_copy_up_start,rejected,rejected,invalid func unknown#592
+__netdev_put_lock_ops_compat,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+netdev_rx_mode_work,rejected,rejected,access beyond struct list_head at off 1120 size 8
+rtnl_lock,verified,verified,no terminating verifier diagnostic
+dev_set_hwtstamp,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+ethtool_phys_id,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+kobject_uevent_net_broadcast,rejected,rejected,same insn cannot be used with different pointers
+netns_bpf_prog_query,rejected,rejected,"R9 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+ext4_fc_cleanup,rejected,rejected,R3 invalid mem access 'scalar'
+ovl_copy_up_end,rejected,rejected,R1 invalid mem access 'trusted_ptr_or_null_'
+brioctl_set,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__napi_busy_loop,rejected,rejected,R7 invalid mem access 'scalar'
+netdev_xa_find_lock,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+netdev_state_change,rejected,rejected,R1 invalid mem access 'scalar'
+rtnl_link_unregister,rejected,rejected,infinite loop detected at insn 71
+do_setlink,rejected,rejected,recursive call from __nla_validate_parse() to __nla_validate_parse()
+dev_get_hwtstamp,incomplete,incomplete,no terminating verifier diagnostic (last instruction: memory store)
+__xdp_reg_mem_model,rejected,rejected,R3 invalid mem access 'scalar'
+netdev_nl_qstats_get_dumpit,rejected,incomplete,The sequence of 65537 jumps is too complex.
+page_pool_enable_direct_recycling,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+netlink_add_tap,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+genl_unlock,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+netns_bpf_prog_attach,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+ovl_llseek,rejected,rejected,R9 invalid mem access 'trusted_ptr_or_null_'
+ovl_cleanup_and_whiteout,rejected,rejected,R1 invalid mem access 'scalar'
+virtnet_send_command_reply,rejected,rejected,"R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+virtnet_get_per_queue_coalesce,rejected,rejected,R1 invalid mem access 'scalar'
+sk_setsockopt,incomplete,incomplete,no terminating verifier diagnostic
+__dev_queue_xmit,rejected,rejected,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed
+netdev_xa_find_lock_ops_compat,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+dev_xdp_propagate,rejected,rejected,R1 invalid mem access 'scalar'
+__rtnl_unlock,rejected,rejected,infinite loop detected at insn 24
+page_pool_disable_direct_recycling,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+genl_register_family,rejected,rejected,infinite loop detected at insn 89
+dev_map_update_elem,rejected,rejected,invalid func unknown#592
+netns_bpf_prog_detach,rejected,rejected,"R3 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+ext4_fileattr_set,rejected,rejected,R0 is ptr_inode invalid negative access: off=-144
+jbd2_journal_load,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+jbd2_journal_flush,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+virtnet_set_per_queue_coalesce,rejected,rejected,R4 invalid mem access 'scalar'
+sock_bindtoindex_locked,verified,verified,no terminating verifier diagnostic
+mm_account_pinned_pages,rejected,rejected,infinite loop detected at insn 36
+unregister_netdevice_many_notify,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+dev_set_threaded,rejected,rejected,R1 invalid mem access 'scalar'
+rtnl_link_register,rejected,rejected,R3 invalid mem access 'scalar'
+__rtnl_unregister_many,rejected,rejected,value -85899345920 makes untrusted_ptr_ pointer be out of bounds
+do_set_master,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+tc_cls_act_btf_struct_access,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+mem_allocator_disconnect,rejected,rejected,"R6 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+dev_ethtool,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+netns_bpf_link_create,rejected,rejected,R9 invalid mem access 'scalar'
+ext4_notify_error_sysfs,rejected,rejected,R1 invalid mem access 'scalar'
+sock_ioctl,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+free_netdev,rejected,rejected,"R7 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+dev_set_promiscuity,rejected,rejected,R1 invalid mem access 'scalar'
+__rtnl_register_many,rejected,rejected,R0 invalid mem access 'scalar'
+genl_lock,verified,verified,no terminating verifier diagnostic
+uevent_net_init,rejected,rejected,R6 invalid mem access 'scalar'
+ext4_ioctl,rejected,rejected,invalid func unknown#1640
+ext4_register_sysfs,rejected,rejected,R9 cannot write into rdonly_untrusted_mem
+proto_unregister,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+dev_set_mtu,rejected,rejected,R1 invalid mem access 'scalar'
+rtnl_lock_interruptible,verified,verified,no terminating verifier diagnostic
+page_pool_netdevice_event,rejected,rejected,R6 invalid mem access 'scalar'
+ethtool_get_rxfh_fields,rejected,rejected,sleepable global function ethtool_rxnfc_copy_struct() called in non-sleepable prog
+uevent_net_exit,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+proc_setgroups_write,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+bpf_netns_link_release,rejected,rejected,R9 invalid mem access 'scalar'
+jbd2_journal_destroy,rejected,rejected,infinite loop detected at insn 70
+dev_set_mac_address_user,rejected,rejected,R1 invalid mem access 'scalar'
+rtnl_lock_killable,verified,verified,no terminating verifier diagnostic
+rtnl_newlink_create,rejected,rejected,R6 invalid mem access 'mem_or_null'
+__linkwatch_run_queue,rejected,rejected,R7 is ptr_list_head invalid negative access: off=-1016
+ethtool_set_rxfh_fields,rejected,rejected,sleepable global function ethtool_rxnfc_copy_struct() called in non-sleepable prog
+__unix_dgram_recvmsg,rejected,rejected,access beyond struct sock at off 736 size 8
+lo_ioctl,rejected,rejected,R1 cannot write into rdonly_untrusted_mem
+loop_set_status,rejected,rejected,R7 invalid mem access 'trusted_ptr_or_null_'
+loop_get_status,rejected,rejected,R9 invalid mem access 'trusted_ptr_or_null_'
+loop_set_block_size,rejected,rejected,R8 invalid mem access 'trusted_ptr_or_null_'
+loop_remove,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+loop_control_ioctl,rejected,rejected,R7 invalid mem access 'scalar'
+loop_add,rejected,rejected,R6 invalid mem access 'scalar'
+lo_open,rejected,rejected,R9 cannot write into rdonly_untrusted_mem
+lo_release,rejected,rejected,R6 cannot write into rdonly_untrusted_mem
+lo_fallocate,rejected,rejected,R8 invalid mem access 'untrusted_ptr_or_null_'
+loop_configure,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+loop_global_lock_killable,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+loop_reread_partitions,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+percpu_pagelist_high_fraction_sysctl_handler,rejected,rejected,R5 invalid mem access 'mem_or_null'
+ep_insert,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+proc_kprobes_optimization_handler,rejected,rejected,R5 invalid mem access 'mem_or_null'
+posix_cpu_timer_wait_running,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+wait_for_kprobe_optimizer_locked,rejected,rejected,infinite loop detected at insn 12
+ep_try_send_events,rejected,rejected,R7 invalid mem access 'trusted_ptr_or_null_'
+ep_show_fdinfo,rejected,rejected,R6 cannot write into rdonly_untrusted_mem
+ep_clear_and_put,rejected,rejected,R7 invalid mem access 'scalar'
+__ep_eventpoll_poll,rejected,rejected,R6 cannot write into rdonly_untrusted_mem
+bpf_stats_handler,rejected,rejected,R4 invalid mem access 'mem_or_null'
+posix_cpu_timers_work,rejected,rejected,"R8 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+sched_rt_handler,rejected,rejected,R5 invalid mem access 'mem_or_null'
+aio_read_events,rejected,rejected,R2 invalid mem access 'scalar'
+sched_rr_handler,rejected,rejected,R5 invalid mem access 'mem_or_null'
+perf_event_max_stack_handler,rejected,rejected,R5 invalid mem access 'mem_or_null'
+do_epoll_ctl,rejected,rejected,R0 invalid mem access 'scalar'
+lookup_ioctx,rejected,rejected,invalid func unknown#592
+proc_do_static_key,rejected,rejected,R4 invalid mem access 'mem_or_null'
+proc_do_dev_weight,rejected,rejected,R5 invalid mem access 'mem_or_null'
+optimize_all_kprobes,rejected,rejected,R7 invalid mem access 'scalar'
+eventpoll_release_file,rejected,rejected,R8 is ptr_hlist_node invalid negative access: off=-8
+ep_loop_check_proc,rejected,rejected,recursive call from ep_loop_check_proc() to ep_loop_check_proc()
+proc_do_skb_defer_max,rejected,rejected,R5 invalid mem access 'mem_or_null'
+t_stop.8953,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+t_start.8784,rejected,rejected,"R4 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+t_stop.8785,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+s_start.8957,rejected,rejected,R8 invalid mem access 'scalar'
+s_stop.8958,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+bd_yield_claim,rejected,rejected,R2 !read_ok
+trace_module_notify.8973,rejected,rejected,"R0 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+s_start.8492,rejected,rejected,R6 cannot write into rdonly_untrusted_mem
+__attach_to_pi_owner,rejected,rejected,R4 invalid mem access 'scalar'
+s_stop.8493,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+t_start.8952,rejected,rejected,infinite loop detected at insn 27

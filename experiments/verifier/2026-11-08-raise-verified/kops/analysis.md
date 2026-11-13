@@ -756,3 +756,82 @@ the condition flag. This is a proposed transfer, not a completed proof or a
 claim that all 272 entries share the same remaining operand failure. The
 readonly-LEA identity/extent design is recorded in the lane coordination file
 for the following batch. The complete-corpus count remains 10,308 / 29,422.
+
+
+The next batch uses Native `1daf7a4ba8`: KOPS `42b186273d` supplies typed
+exchange and halfword operations, while VERIFIED's following shared-file
+commit also captured the readonly-LEA implementation and its own address-word
+relaxation. This actual combined kernel is the tested identity. History is
+preserved, and the results below include both lanes' intervening changes.
+
+The existing RMW path now passes the actual replacement into the ordinary
+store path. A full-word XCHG/CMPXCHG result retains the pre-memory type and
+value state. CMPXCHG's accumulator equals pre-memory on both outcomes: success
+already equals it, failure loads it. A condition result overwriting that
+register takes precedence and receives only a scalar boolean. Byte/halfword
+results retain conservative unknown initialized upper lanes; 32-bit results
+zero-extend. Arithmetic XADD remains scalar. The same decoder now covers
+16-bit RMW and GS/LOCK/operand-size prefix combinations. An overlapping GS
+value operand retains its original incoming capability before the proof-only
+current-CPU address selection, including indirect GS.
+
+Readonly LEA uses a local relocation and one local STT_OBJECT covering its
+readonly allocated section. The existing ELF builder supplies that object's
+original initializer and extent. A standalone address gets a readonly memory
+view with its actual addend and a fresh verifier identity. One following
+MOVZX may read that same allocation at a bounded scalar index. Equal bytes
+elsewhere supply no alias; no byte search or digest is used. Unsupported
+shapes keep the old native-marker refusal. Original machine bytes remain.
+Borrowed are the object-image/identity/extent premises from
+[NativeLinkLiteral.lean](https://raw.githubusercontent.com/eunomia-bpf/bpf-benchmark/master/kprog/tv/NativeLinkLiteral.lean)
+and the width/provenance separation in
+[x86_sim_local_bpf.h](https://raw.githubusercontent.com/eunomia-bpf/bpf-benchmark/master/kprog/x86/x86_sim_local_bpf.h).
+The simulator and generated Lean contracts are not imported; the processor
+comparison is bounded evidence rather than a refinement theorem.
+
+Job 720 passed the fixed 26-case sample, then exposed an expectation error:
+three deliberately wrong stored-value cases are accepted because the current
+ordinary `check_btf_pointer_store` returns zero, as required by the pending
+check policy. The controls were corrected rather than restoring a check.
+Acceptance therefore establishes neither valid stored-value types nor field
+ownership/lifetime. Job 722 passes typed exchange 10/2, halfword RMW 12/4,
+readonly 6/10, old exchange 8/2, conditions 6/2, stores 14/6, LEA 6/4 and
+literal binding 5/0 (verified/rejected). Each group takes three or four seconds.
+The task-parent writes in typed controls are loaded, never executed.
+
+| Job 722 source cohort | Entries | Before verified | After verified | Rejected | Incomplete | Gains / losses | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| CMPXCHG64/XCHG64 intersection with job 712 preparation | 1,229 | 21 | 37 | 1,135 | 57 | 16 / 0 | 295 |
+| Halfword RMW incident definitions | 30 | 0 | 14 | 16 | 0 | 14 / 0 | 28 |
+| LEA cohort, initial resource-limited run | 206 | 79 | 83 | 117 | 6 | 5 / 1 incomplete | 48 |
+
+The exchange inventory selects 1,388 definitions; its retained preparation
+intersection contains 1,229, so this is not the entire incident family.
+[typed-exchange-subset.csv](typed-exchange-subset.csv) and
+[half-rmw-subset.csv](half-rmw-subset.csv) retain their complete verdicts.
+Cohorts overlap and are never added. The readonly comparison reuses the old
+206-entry preparation. One previously verified entry became incomplete; its
+entire five-entry guest batch reports zero load rows and `Killed` in stderr,
+without a verifier rejection. The initial result, including that apparent
+loss, is retained in [readonly-subset-initial.csv](readonly-subset-initial.csv).
+Job 727 retries the whole 206-entry cohort with 8,192 MiB guests and one loader
+per guest, running independent guests in parallel inside a 40 GiB job budget.
+Its result is pending; this resource failure is not reported as a proof gain
+or a recovered verification. All raw output is preserved.
+
+The CPU comparison completes **84 forms, 172,032 comparisons, zero mismatches**
+in thirty-four seconds. All nine added forms and the previously trusted
+indexed readonly literal form now execute normally verified programs.
+Forty-two verified forms give **86,016 comparisons**; forty-two trusted forms
+give 86,016. Observations include pointer exchange, successful and failed
+pointer/scalar comparison-exchange, retained high halfword lanes, condition
+results and readonly address/indexed reads. These are return/memory/callee-save/
+interrupt observations under the harness context, not all architectural state
+or a full safety proof. Raw evidence is `raw/kops-fidelity-20261113-exchange-policy/`.
+
+A read-only follow-up of actual direct CALL records finds 57 entries naming
+eleven distinct callees: forty entries lack a resident BTF function prototype;
+seventeen have a void/no-argument prototype. This informs the next generic
+callee-body/fault/ABI work; no callee-name admission list is introduced.
+The complete-corpus published count remains 10,308 / 29,422. No full
+confirmation was run for this batch.

@@ -64,3 +64,16 @@ bf8519fa8d,711,load_controls_stack_policy_expectation,24,15,16,8,0,0,3,fixture_e
 827c88c978,712,store_regression_controls,20,14,14,6,0,0,3,pass
 827c88c978,712,load_incident_subset,4665,,665,3865,135,0,661,complete
 827c88c978,715,load_context_hardware_forms,75,,32,0,0,0,33,153600 comparisons; zero mismatches; 65536 verified-path
+1daf7a4ba8,722,typed_exchange_controls,12,10,10,2,0,0,3,pass
+1daf7a4ba8,722,half_rmw_controls,16,12,12,4,0,0,4,pass
+1daf7a4ba8,722,readonly_controls,16,6,6,10,0,0,3,pass
+1daf7a4ba8,722,exchange_regression_controls,10,8,8,2,0,0,3,pass
+1daf7a4ba8,722,condition_regression_controls,8,6,6,2,0,0,3,pass
+1daf7a4ba8,722,store_regression_controls,20,14,14,6,0,0,3,pass
+1daf7a4ba8,722,lea_regression_controls,10,6,6,4,0,0,4,pass
+1daf7a4ba8,722,literal_binding_regression_controls,5,5,5,0,0,0,3,pass
+1daf7a4ba8,720,typed_exchange_stored_policy_expectation,12,7,10,2,0,0,3,fixture_expectation_fail
+1daf7a4ba8,722,typed_exchange_prepared_intersection,1229,,37,1135,57,0,295,16 gains; zero losses
+1daf7a4ba8,722,half_rmw_incident_subset,30,,14,16,0,0,28,14 gains; zero losses
+1daf7a4ba8,722,readonly_subset_initial_guest_killed,206,,83,117,6,0,48,5 gains; 1 prior verified incomplete; retry727 pending
+1daf7a4ba8,722,hardware_forms,84,,42,0,0,0,34,172032 comparisons; zero mismatch;86016 verified path

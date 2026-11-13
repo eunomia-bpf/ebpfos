@@ -1,0 +1,31 @@
+function,before,after,first_diagnostic
+__tasklet_schedule_common,rejected,rejected,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed
+kick_pool,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+run_ktimerd,rejected,verified,no terminating verifier diagnostic
+queued_spin_lock_slowpath,rejected,rejected,infinite loop detected at insn 48
+update_process_times,rejected,verified,no terminating verifier diagnostic
+__blk_mq_complete_request_remote,rejected,verified,no terminating verifier diagnostic
+virtqueue_enable_cb_delayed_split,rejected,rejected,"R4 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+choose_new_asid,rejected,verified,no terminating verifier diagnostic
+bh_pool_kick_normal,rejected,verified,no terminating verifier diagnostic
+bh_pool_kick_highpri,rejected,verified,no terminating verifier diagnostic
+raise_softirq_irqoff,rejected,verified,no terminating verifier diagnostic
+tasklet_action_common,rejected,rejected,math between trusted_ptr_ pointer and 8224014511697361600 is not allowed
+__raise_softirq_irqoff,rejected,verified,no terminating verifier diagnostic
+raise_softirq,rejected,verified,no terminating verifier diagnostic
+virtqueue_get_buf_ctx,rejected,rejected,R0 !read_ok
+resilient_queued_spin_lock_slowpath,rejected,rejected,math between ptr_ pointer and register with unbounded min value is not allowed
+update_last_used_idx_packed,rejected,rejected,"R5 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+takeover_tasklets,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+trigger_rx_softirq,rejected,verified,no terminating verifier diagnostic
+__bpf_redirect,rejected,verified,no terminating verifier diagnostic
+skb_do_redirect,rejected,rejected,"R5 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+net_rx_action,rejected,rejected,same insn cannot be used with different pointers
+dev_cpu_dead,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+__dev_direct_xmit,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+iptunnel_xmit,rejected,rejected,R2 cannot write into rdonly_untrusted_mem
+dev_kfree_skb_irq_reason,rejected,verified,no terminating verifier diagnostic
+__netif_schedule,rejected,rejected,R1 cannot write into rdonly_untrusted_mem
+__napi_schedule_irqoff,rejected,verified,no terminating verifier diagnostic
+__dev_queue_xmit,rejected,rejected,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed
+__napi_schedule,rejected,verified,no terminating verifier diagnostic
