@@ -3513,3 +3513,30 @@ unchanged from 2.46 s to 757.64 s, and it completed 151,944 file-and-syscall
 rounds while 18 publications came and went. "Under load" is that counter, not
 a description: the load continued across every phase, and the identical pid
 and start time is what `application_restart` asserts (18 of 18).
+
+### The two network publications differ by four bytes for the same input
+
+The 526/522 split is not a different object, and this narrows the witness
+finding to one question:
+
+| | left | right |
+|---|---|---|
+| plan (`image.tsv`) | `object-0.o  inet_hash_connect  inet_hash_connect  auto` | identical |
+| package | `agent-inet-hash3-20261113/candidate` | `agent-inet-hash3-20261113/baseline` |
+| loader line | `jit inet_hash_connect 34 ffffffffa00001a4 **526** btf_function 0` | `jit inet_hash_connect 41 ffffffffa00001b4 **522** btf_function 0` |
+| result | `functions verified 1 trusted 0 pipeline_bugs 0` | identical |
+
+Each side publishes exactly one program, both verified, both with no pipeline
+bug — and the two JIT images of the *same* function differ by four bytes and
+sit at different addresses. So the publication is not reproducing one image in
+two places; it produces a different image per publication. That is consistent
+with the frame side table or the entry stub being sized per publication, and it
+is the reason the breakpoint placed at the left's `0xffffffffa00001a4` never
+fires while the right's at `0xffffffffa00001b4` fires three times out of three:
+the left application's traffic is served by code at a different address than
+the one the witness was given, or by the image's own body.
+
+The neutral-listener run (job 693) separates these two: with the same
+502-byte-class variant published and both applications connecting to a server
+outside both scopes, the witness has one address per publication and the
+traffic is fresh in each.
