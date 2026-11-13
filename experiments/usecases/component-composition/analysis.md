@@ -2940,11 +2940,19 @@ So the third family needs a network holder the image calls **directly**, or a
 version that binds its table entry. "Registered at 433 bytes and never
 entered" is the symptom of the latter, not of the size.
 
-## The headline run, complete: three agent-written bodies, all three executed (2026-11-13)
+## The headline run, complete: three agent-written bodies across the three paths (2026-11-13)
 
 The network family now executes, which completes item 1 in the form the
 coordinator asked for: agent-written variants across the file path, the network
 path and the scheduler, strict judge on every phase.
+
+**Read "executes" with the network caveat recorded further down** ("Which
+network body each cgroup published, by JIT image length"). In this run the
+scheduler and file-path bodies execute in both cgroups, 3 of 3 rounds each,
+while for the network path the body that fires is the cgroup's *image* body:
+the variant publishes for its cgroup (526 B, verified) and the witness at
+522 B fires 3 of 3 in the other. So "all three executed" is true of the
+variants for two families and of the network *path* for the third.
 
 The fix was the holder, not the mechanism. `tcp_ioctl` is reached through
 `tcp_prot.ioctl`, a pointer in a data table the substitution does not rewrite;
