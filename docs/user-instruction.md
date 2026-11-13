@@ -1873,3 +1873,5 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-13 02:38Z (after the switch to one full re-verification at the end): "还有没类似的问题"
 
 - 2026-11-13 02:39Z (on the five slow-step fixes the coordinator listed: queue slots, parallel failure isolation, early paper drafting, one live run per configuration, dry runs): "这些记住."
+
+- 2026-11-13 04:40Z (on the coordinator's lane count: three assistant, two contributor): "两个 assistant 3个 contributor. 2 条:VERIFIED(提高已验证份额,并负责共享编译器) 这个换成 contributor???"
