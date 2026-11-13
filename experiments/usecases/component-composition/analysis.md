@@ -3305,9 +3305,10 @@ The re-run with all three fixed is what the paper should cite.
 Run before the three-pass structure, so it compares `plain` with `published`
 per case; 250 case runs, 245 identical, 5 differing. It also ran on the
 **three**-component pair (`changed/{0,1,2}`), so its numbers predate the driver
-component; `scoped-kst-four-20261113` (job 718) re-runs the same 125 binaries
-on `pair-four-loopadd-20261113` with two publication rounds, which is five
-passes. The five are informative
+component; `scoped-kst-four2-20261113` (job 728) re-runs the same 125 binaries
+on `pair-four-loopadd-20261113` with one publication round, which is three
+passes: `plain`, `published-0`, `rolledback-0`. (Its predecessor 718 ran two
+rounds and was cancelled under host load, recorded below.) The five are informative
 exactly because of where they fall:
 
 | case | plain | published | reading |
@@ -3892,7 +3893,7 @@ Two open items, both named rather than approximated:
    changes for LTP (job 689), 245 identical and 5 differing for the selftests
    (job 683) — and job 717 re-measures LTP on the pair the claim uses, with
    `linked 4` per round and 2,996 rows of 0 outcome changes. The selftest
-   re-run on the same pair (`scoped-kst-four-20261113`, job 718) follows.
+   re-run on the same pair (`scoped-kst-four2-20261113`, job 728) follows.
    Item closed for LTP; the selftest number quoted as the claim's is the
    four-component one once 718 lands.
 
@@ -4346,7 +4347,7 @@ result:
 
 - `scoped-cases-four-20261113` (job 717): 214 LTP cases, three passes
   (nothing published, published, rolled back), both cgroups.
-- `scoped-kst-four-20261113` (job 718): 125 syscall selftest binaries, two
+- `scoped-kst-four2-20261113` (job 728): 125 syscall selftest binaries, three
   passes, both cgroups.
 
 The staging directories of the earlier runs still hold the binaries (292 MB of
