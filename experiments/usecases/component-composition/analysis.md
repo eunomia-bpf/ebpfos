@@ -5916,10 +5916,11 @@ Three things the 768 trace establishes, and one it does not:
 - The breakpoint at `…a2e` caught the initcall entry correctly (`call *%rbx` is
   the indirect initcall).
 - It does **not** show what `after_call` or `if_check` saw: those two sites never
-  fired. They are 2 and 240 bytes after the first, and a hardware breakpoint on
-  an immediately-following address is shadowed by the one at the call — so a
-  sequential arm cannot observe all three in one run. Reaching them needs either
-  separate boots per site, or one boot with only the check armed.
+  fired **in that run**, because the hit breakpoint was never stepped past (see
+  the reader defect below). My earlier explanation — that an address two bytes
+  after another is "shadowed" — is **withdrawn** (KOPS, 22:22): two length-1
+  execute breakpoints two bytes apart do not overlap, and the withheld
+  observations were the broken resume loop, not an x86 property.
 
 Three defects in my own probe, all fixed after the run, and one of them changed
 the conclusion. (i) The stop reader was missing in the first attempt (job 767

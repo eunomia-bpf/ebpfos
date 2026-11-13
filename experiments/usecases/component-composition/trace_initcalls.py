@@ -68,10 +68,10 @@ def main():
     parser.add_argument('--stops', type=int, default=1024,
                         help='how many stops to read before giving up')
     parser.add_argument('--sites', default='all',
-                        help="comma list of site names, or 'all'; a hardware "
-                             "breakpoint on an address two bytes after another "
-                             "is shadowed, so after_call needs a run without "
-                             "before_call")
+                        help="comma list of site names, or 'all'. Two length-1 "
+                             "execute breakpoints two bytes apart do not "
+                             "overlap, so all four sites can be armed in one "
+                             "boot once the hit breakpoint is stepped past")
     args = parser.parse_args()
 
     tree = args.tree.resolve()
