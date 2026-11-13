@@ -143,7 +143,6 @@ static int exercise(struct rt_component_version **version, const char *entry, in
  int native[WORKERS], selected[WORKERS], foreign = -1, late = -1, link = -1, error = 0;
  struct observer *observer = NULL;unsigned char bytes[64];uint64_t calls = 0;
  for (int i = 0; i < WORKERS; ++i) native[i] = selected[i] = -1;
- for (size_t i = 0; i < sizeof(payload); ++i) payload[i] = (unsigned char)(i*17 + 13);
  for (int i = 0; i < WORKERS; ++i) {
   char path[64];snprintf(path, sizeof(path), "/tmp/native-%d", i);
   native[i] = data_file(path);if (native[i] < 0) {error = native[i];goto done;}
@@ -210,8 +209,25 @@ done:
  return error;
 }
 
+static int native_control(void)
+{
+ int fds[WORKERS], error = 0;
+ for (int i = 0; i < WORKERS; ++i) fds[i] = -1;
+ for (int i = 0; i < WORKERS; ++i) {
+  char path[64];snprintf(path, sizeof(path), "/tmp/reference-%d", i);
+  fds[i] = data_file(path);if (fds[i] < 0) {error = fds[i];goto done;}
+ }
+ error = read_cases(fds[0], fds[1]);
+ if (!error) error = time_reads(fds, "native-control", 0);
+done:
+ for (int i = 0; i < WORKERS; ++i) if (fds[i] >= 0) close(fds[i]);
+ return error;
+}
+
 int main(int argc, char **argv)
 {
+ for (size_t i = 0; i < sizeof(payload); ++i) payload[i] = (unsigned char)(i*17 + 13);
+ if (argc == 2 && !strcmp(argv[1], "native")) return native_control() ? 1 : 0;
  if (argc < 5 || argc > 7) return 2;
  const char *entry = argv[2], *field = argv[4];
  struct rt_component_version *version = NULL;

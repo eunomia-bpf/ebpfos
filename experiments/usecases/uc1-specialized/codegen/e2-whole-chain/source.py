@@ -403,7 +403,9 @@ def adapter_admission(tree, work, raw, results):
         if spec.get('exercise'):
             files['observer.o'] = work/'observer.o'
             launch += ' exercise'+(' measure' if spec.get('measure') else '')
-        script = 'set -e\n/bin/busybox mount -t tmpfs none /tmp\n'+launch+' > /output/load.csv 2> /output/load.stderr\n'
+        script = ('set -e\n/bin/busybox mount -t tmpfs none /tmp\n'
+                  '/controller native > /output/native-cases.csv 2> /output/native-cases.stderr\n'
+                  +launch+' > /output/load.csv 2> /output/load.stderr\n')
         with tempfile.TemporaryDirectory(prefix='uc1-adapter-', dir='/var/tmp') as scratch:
             guest(Path(scratch), logs/'admission', tree/'inputs/native.bzImage', files,
                   script,
