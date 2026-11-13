@@ -108,12 +108,23 @@ def kops_controls(tree, output, family='ud2'):
     commands=[]
     fixture={'ud2':'kops_controls.c','percpu':'kops_percpu_controls.c',
              'preserving':'kops_preserving_controls.c','lea':'kops_lea_controls.c',
-             'rmw':'kops_rmw_controls.c'}[family]
+             'rmw':'kops_rmw_controls.c','percpu_indirect':'kops_percpu_indirect_controls.c'}[family]
+    definitions=[]
+    if family=='percpu_indirect':
+        command=[str(tree/'build/tools/bpf/bpftool/bpftool'),'-j','btf','dump',
+                 'file',str(tree/'inputs/native.btf'),'format','raw']
+        types=json.loads(subprocess.check_output(command))['types']
+        layout=next(row for row in types if row['kind']=='STRUCT' and row.get('name')=='__percpu_layout')
+        offsets={row['name']:row['bits_offset']//8 for row in layout['members']}
+        for macro,field in [('CPU','cpu_number'),('OFFSET','this_cpu_off'),
+                            ('BYTE','hardirq_stack_inuse'),('WORD','__softirq_pending')]:
+            definitions.append('-DKOPS_'+macro+'='+str(offsets[field]))
+        commands.append(command)
     def build(case):
         entry='kops_control_'+str(case)
         ir,obj=output/f'case-{case}.ll',output/f'case-{case}.o'
         frontend=['clang-18','-target','bpf','-O2','-g','-DCASE='+str(case),
-            '-Dkops_control='+entry,'-DKOPS_NAME="'+entry+'"','-emit-llvm','-S','-c',
+            '-Dkops_control='+entry,'-DKOPS_NAME="'+entry+'"',*definitions,'-emit-llvm','-S','-c',
             str(Path(__file__).with_name(fixture)),'-o',str(ir)]
         backend=[str(tree/'compiler/bpf-codegen'),'--source-invariants',str(ir),'-o',str(obj)]
         for command in (frontend,backend):
@@ -359,7 +370,7 @@ def main():
     parser.add_argument('--assembly-group', type=Path)
     parser.add_argument('--assembly-opcode', default='TRAP')
     parser.add_argument('--kops-controls', action='store_true')
-    parser.add_argument('--kops-family', choices=('ud2','percpu','preserving','lea','rmw'), default='ud2')
+    parser.add_argument('--kops-family', choices=('ud2','percpu','preserving','lea','rmw','percpu_indirect'), default='ud2')
     args = parser.parse_args()
     if args.aot_lifetime:
         aot_lifetime(args.tree.resolve(), args.output.resolve())
