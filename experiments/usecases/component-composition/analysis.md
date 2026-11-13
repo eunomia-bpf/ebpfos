@@ -5521,11 +5521,15 @@ A second error in the same passage: I quoted `mb()` as
 `X86_FEATURE_XMM2`; on x86_64 the definition is plain
 `#define __mb() asm volatile("mfence":::"memory")` at `barrier.h:26`.
 
-So there is **no ordering defect** here and no code change to make: both
-barrier positions are present in the full lowering, and the shared
-implementation is `idioms/hardware_fences.cpp`. What remains true from that
-section is only the comparator's raw count — `missing mfence:2` for these
-entries — which measures mnemonic loss, not barrier loss.
+**So the claim to withdraw is "the barrier is missing", not merely the
+attribution of which `mb()` macro this build uses.** The compiled body carries
+two real barriers, at `…80422` and `…80551`, bracketing the cache walk, which is
+exactly where source puts its two `mb()` calls; a memory `XCHG` is a full
+barrier on x86; and the shared implementation is
+`idioms/hardware_fences.cpp`. There is no ordering defect and no code change to
+make. What remains true from that section is only the comparator's raw count —
+`missing mfence:2` for these entries — which measures mnemonic loss, not
+barrier loss.
 
 ### A compiled body that returns with interrupts still disabled
 
