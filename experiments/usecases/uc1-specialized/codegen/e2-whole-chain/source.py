@@ -189,11 +189,12 @@ def codegen_probe(tree):
     from runtime.link.pipeline import emit, BackendFailure, PipelineBug
     from tools.aot.elf import ELF
     from tools.aot.frames import frames
+    from tools.aot.link import read_tiers
     from tools.aot.tree import configuration_rung
     root = CONFIG['root']
     prepared = tree/'inputs/prepared'
-    with (prepared/'preparation.csv').open() as stream:
-        unit = next(row['id'] for row in csv.DictReader(stream) if row['function'] == root)
+    unit = next(row['id'] for row in read_tiers(prepared/'preparation.csv')
+                if row['function'] == root)
     source = prepared/unit/'load.bc'
     work = tree/'inputs/usecases'/SCOPE
     raw = tree/'raw/specialization'/SCOPE/time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())
