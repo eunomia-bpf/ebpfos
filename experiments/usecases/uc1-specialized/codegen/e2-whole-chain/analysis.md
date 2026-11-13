@@ -284,3 +284,67 @@ when the existing probe_scalar flag is true, as well as when the saved source
 is untrusted. All width/copy negative controls remain. Kernel/probe changes
 remain with VERIFIED under the coordinator's 07:40 instruction; these runs
 establish a reproduced refusal and its traced condition, not a validated fix.
+
+
+### Read-method execution and protocol-loop relaxation, 2026-11-13
+
+The question is whether the smaller scalar-read adapter can pass the ordinary
+verifier and execute only for its selected files, before measuring its cost.
+These are focused network-configuration diagnostics on the one Native base;
+the final performance comparison remains on the file systems configuration.
+Guests have four vCPUs and 3 GiB. The controller creates patterned 16 KiB
+files and compares byte contents, return lengths, errors and file positions.
+
+| Queued job | Sole kernel | Focused result |
+|---|---|---|
+| 592 | 9cd6d3bb6 | Iterator-fused O2 and Os both 377 BPF slots / 112-byte frame; abandon this size route |
+| 593 | 6d231fed4 | Existing fixed source sample 33/33 matches; generic ordinary load accepts; specialized retry loop refuses |
+| 596 | 9bb7e9627 | Expanded fixed source sample 38/38 matches in real KVM; subsequent exercise stops at observer compilation |
+| 597 | 9bb7e9627 | Generic ordinary verified load, live per-file publication and every exercised correctness case pass; specialized refuses unknown#2608 |
+
+Kernel commit 9bb7e962787db5fd1517c3a69bafa976b036689a extends the existing
+option E protocol-state coverage route to compiled definitions. It retains
+the same SCC, state-equality, memory and resource obligations and assumes
+Native protocol progress; it adds no runtime counter or guard. The existing
+untagged protocol-loop fixture supplies five new cases in the existing fixed
+sample: producer-driven and balanced ring-buffer loops accept; out-of-bounds
+access both inside and after the loop, and a leaked ring-buffer reference,
+reject. All prior 33 expected verdicts remain. The 38-case passing sample
+preceded the kernel/shared-compiler publication. Jobs 594 and 595 stopped
+before KVM on missing fixture include paths; 596 passed that sample but its
+optional exercise then stopped on the observer's missing compile-only flag.
+Those host fixture defects were fixed without changing expected verdicts.
+
+Job 597 uses the smaller adapter: generic new_sync_read has 87 BPF slots and
+an 88-byte frame; specialized has 179 slots and a 104-byte frame. Generic
+loads at verified tier 0 through the ordinary component-version API. A real
+BPF observer witnesses entry to the new JIT for a selected file; existing
+and foreign files remain on Native, and readv retains its original method.
+The 81 length/offset combinations include negative offsets and EOF. Sequential
+read position, full/partial buffer faults and a pipe peer also agree. Detach
+leaves a late-opened file Native while selected files retain their version;
+an inherited selected descriptor still reads correctly after closing the
+owner's version handle. The observer closes before any optional timed work.
+This run disables paired timing and establishes execution and scope behavior,
+not a speedup or a proof covering every possible Linux input.
+
+The specialized arm now passes the earlier retry-loop point and stops at
+`invalid func unknown#2608`. Offset 2608 is a retained native-sequence record,
+not a Linux helper ID. Its actual x86 bytes decode as
+`lock btsq $0,(%r15); setb %dil; movzbl %dil,%edi`, with read/write/clobber/
+scratch masks 512/2/128/0 and no allocated metadata besides text. The existing
+scalar RMW model already covers bit-test operations; a fuller state trace
+must distinguish a matcher refusal from an input memory-capability refusal.
+No specialized method has executed or published yet. Neither these network
+results nor the earlier whole-image 18.473% headroom threshold establish the
+file systems configuration's sparse generic cost. That cost and the paired
+Native comparison remain required.
+
+Raw evidence is retained under TREE/raw:
+`verified-source-controls-20261113T195715Z/{receipt,verifications}.json`,
+`specialization/read-method-backends/20261113T200128Z/adapter/`, and the
+corresponding `steps-usecase-*` directories. TREE is the sole persistent
+`/workspaces/store/trees/edit-loop-native`. The generic load.csv contains
+all 12 passing checks and successful publish/detach; specialized load.csv
+records -22. The source-controls receipt is an admission result, while the
+overall 596 job remains failed because its later observer build failed.
