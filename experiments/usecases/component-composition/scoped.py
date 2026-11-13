@@ -185,7 +185,10 @@ $bb mkdir -p /sys/fs/cgroup/left /sys/fs/cgroup/right
 # inside its own cgroup, so the connect runs under that scope's composition
 # while the peer belongs to neither (KOPS, 2026-11-13: a client talking only
 # to its own peer may never reach the connect path being specialised).
-$bb sh -c 'while [ ! -f /stop-neither ]; do $bb nc -l -p 5002 > /dev/null; done' &
+# -ll, not -l: plain -l exits after one connection, so the port would be
+# unbound between iterations and connects from the applications would fail
+# (busybox nc documents -ll as the persistent server form).
+$bb sh -c 'while [ ! -f /stop-neither ]; do $bb nc -ll -p 5002 > /dev/null; done' &
 say neutral-listener
 $bb uname -a > /output/uname
 $bb cat /proc/kallsyms > /output/kallsyms
