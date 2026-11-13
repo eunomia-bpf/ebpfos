@@ -169,3 +169,34 @@ cohort); the two failures are retained with their logs.
 
 Run status: measured against matched stock. Hypothesis tested: the private
 chain beats stock on this workload. Result: not on this image, by 5%.
+
+
+## Per-object constructor controls, 2026-11-13
+
+The next candidate fuses Linux's scalar-read adapter with its selected file's
+iterator method. Its assumption must describe the final callback, since a
+rebound file-operations table has a different address while keeping that
+callback. The existing version constructor now substitutes pointer fields
+through an offset path and accepts a named function value. It replaces uses
+of the final load while retaining the original loads, including volatile
+loads. It adds no generated call-path guard.
+
+On the network configuration, job 575 ran the selected, foreign peer,
+rebound-table and volatile fixture on the host and in KVM against the sole
+Native kernel ea190d02c. Both original and transformed executions passed.
+The same job's fixed source-invariants sample returned all 26 expected
+verdicts, including its negative controls. Job 576 passed 14 focused host
+cases in 97.18 seconds, including actual BPF emission with upstream greedy
+and PBQP allocators. PBQP initially lacked its linked registration; the fix
+uses LLVM's own LinkAllCodegenComponents header. The final constructor and
+allocator commits are 1d50f77f98, c1e9cf6f63 and 1754ba012a.
+
+The read-method code-quality probe stopped before emission because it read
+only the first preparation-table shard. The shared read_tiers reader fixes
+that lookup; job 578 is its pending execution. These results establish
+fixture behavior and focused compiler compatibility. They establish neither
+a normally verified Linux replacement nor live per-file publication nor a
+paired performance gain. Final use case 1 remains on the file systems
+configuration against that configuration's own Native. The later mainline
+pin bf15e597d was integrated during publication; these KVM controls used the
+earlier kernel explicitly recorded above.
