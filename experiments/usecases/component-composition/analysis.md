@@ -4976,6 +4976,22 @@ at `81d91df0`, `…d80`, `…d10`, `…e60` — and all four start with the same
 differs is which native-sequence entry a call reaches: sequences 0, 1 and 3
 are a bare `ud2`, sequence 4 is `clflush`.
 
+**Most affected functions have no working sequence at all.** Sampling 40 of
+the image's 7,319 functions that export native sequences, and reading the first
+instruction of up to four sequences each:
+
+| per function | count |
+|---|---|
+| **every** sequence traps (`ud2`) | **28** |
+| every sequence is code | 9 |
+| mixed (some trap, some code) | 3 |
+
+So the picture is not "one bad copy beside good ones": for 28 of 40 sampled
+functions **all** exported sequences are `ud2`, i.e. any call into that
+function through a native sequence traps. `change_page_attr_set_clr` is one of
+the mixed three, which is why exactly one of its sequences (`_4_1`) has real
+`clflush` code and the panic happened to reach a trapping one.
+
 **What is established, and what is not.** Established: the bodies are fine;
 the trapping entries are `ud2` as their first and only instruction before the
 epilogue; which sequences trap is fixed; and the panic is `mark_rodata_ro`
