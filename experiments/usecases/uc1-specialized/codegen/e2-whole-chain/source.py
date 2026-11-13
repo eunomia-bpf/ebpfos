@@ -309,9 +309,62 @@ def adapter_probe(tree, raw):
     record = dict(root=root, field_offsets=offsets, inputs=list(map(str, members)),
                   results=results, limits='Compiler construction only; normal admission, per-file publication and paired speed are pending.')
     (raw/'results.json').write_text(json.dumps(record, indent=2)+'\n')
-    print(json.dumps(record), flush=True)
+    print(json.dumps({**{key:value for key,value in record.items() if key != 'results'},
+                      'results':[{key:value for key,value in result.items() if key != 'entries'}
+                                 for result in results]}), flush=True)
     if any(result['status'] != 'compiled' for result in results):
         raise RuntimeError('adapter compilation failed; retained '+str(raw/'results.json'))
+    adapter_admission(tree, work, raw, results)
+
+
+def adapter_admission(tree, work, raw, results):
+    """Package table-only entries with the shared packager and try normal KVM loads."""
+    from concurrent.futures import ThreadPoolExecutor
+    from runtime.link.pipeline import emit
+    from tools.kvm_guest import guest
+    from tools import toolchain
+    import tempfile
+    spec = CONFIG['adapter']
+    packager = tree/'compiler/native-component'
+    command(raw, 'packager-tool', [sys.executable, '-m', 'tools.toolchain',
+                                  'native-component', '--output', packager])
+    library = toolchain.path('bpf-codegen').parents[1]/'libbpf-native/libbpf.a'
+    command(raw, 'controller-build', ['clang-18', '-O2', '-static', '-pthread',
+        '-I'+str(ROOT/'kernel/tools/lib'), '-I'+str(ROOT/'kernel/tools/include/uapi'),
+        '-I'+str(ROOT/'kernel/include/uapi'), HERE/'adapter_control.c',
+        *[ROOT/'runtime/link'/name for name in
+          ('component_version.c', 'kernel_rule.c', 'cgroup_rule.c', 'entry_bpf.c')],
+        library, '-lelf', '-lz', '-lzstd',
+        '-o', work/'controller'])
+
+    def attempt(result):
+        arm = result['arm']
+        out, logs = work/arm, raw/arm
+        entry = result['entries'][0]
+        source = Path(entry['object']).with_name('load.bc')
+        component = dict(id='function:'+spec['root'],
+            members=[row['function'] for row in result['metrics']],
+            entry_points=[spec['root']], entry_bindings=[],
+            operations_tables=[dict(symbol=spec['table'], path='')])
+        (out/'component.json').write_text(json.dumps(component)+'\n')
+        command(logs, 'table-package', [packager, '--ir', out/'component.json', source,
+                                       out/'table.bc'])
+        emit(logs/'table-codegen', out/'table.bc', out/'table.o',
+             codegen=tree/'compiler/bpf-codegen', strip_debug=True)
+        files = {'controller':work/'controller', 'candidate.o':out/'table.o'}
+        with tempfile.TemporaryDirectory(prefix='uc1-adapter-') as scratch:
+            guest(Path(scratch), logs/'admission', tree/'inputs/native.bzImage', files,
+                  '/controller /candidate.o '+spec['root']+' '+spec['table']+' '+spec['slot']+' > /output/load.csv 2> /output/load.stderr\n',
+                  memory_mib=2048, cpus=4, timeout=180)
+        run = logs/'admission/run'
+        code = int(gzip.decompress((run/'launch.rc.gz').read_bytes()))
+        output = gzip.decompress((run/'load.csv.gz').read_bytes()).decode()
+        return dict(arm=arm, returncode=code, output=output, raw=str(run))
+
+    with ThreadPoolExecutor(max_workers=len(results)) as pool:
+        admissions = list(pool.map(attempt, results))
+    (raw/'admission.json').write_text(json.dumps(admissions, indent=2)+'\n')
+    print(json.dumps(dict(normal_admission=admissions)), flush=True)
 
 
 def main():
