@@ -114,7 +114,7 @@ def kops_controls(tree, output, family='ud2'):
              'rmw':'kops_rmw_controls.c','percpu_indirect':'kops_percpu_indirect_controls.c',
              'percpu_rmw':'kops_percpu_rmw_controls.c','alternatives':'kops_alternatives_controls.c',
              'literals':'kops_literal_controls.c','architectural':'kops_arch_controls.c',
-             'msr_fault':'kops_msr_fault_controls.c'}[family]
+             'msr_fault':'kops_msr_fault_controls.c','flags':'kops_flags_controls.c'}[family]
     cases=range({'alternatives':12,'literals':6,'msr_fault':8}.get(family,10))
     definitions=[]
     if family in ('percpu_indirect','percpu_rmw'):
@@ -161,6 +161,13 @@ def kops_controls(tree, output, family='ud2'):
             contents,changes=re.subn(pattern,lambda match:match[1]+fixed,ir.read_text())
             if changes!=1:
                 raise AssertionError('MSR recovery fixture constraint shape changed')
+            ir.write_text(contents)
+        if family=='flags' and case in (4,5):
+            original,fixed=('=r','={r13}') if case==4 else ('r','{r13}')
+            pattern=r'(asm sideeffect "[^"]*", ")'+re.escape(original)+r'(?=,|")'
+            contents,changes=re.subn(pattern,lambda match:match[1]+fixed,ir.read_text())
+            if changes!=1:
+                raise AssertionError('flags fixture constraint shape changed')
             ir.write_text(contents)
         subprocess.run(backend,check=True)
         return obj,entry,[frontend,backend]
@@ -409,7 +416,7 @@ def main():
     parser.add_argument('--assembly-opcode', default='TRAP')
     parser.add_argument('--assembly-requires')
     parser.add_argument('--kops-controls', action='store_true')
-    parser.add_argument('--kops-family', choices=('ud2','percpu','preserving','lea','rmw','percpu_indirect','percpu_rmw','alternatives','literals','architectural','msr_fault'), default='ud2')
+    parser.add_argument('--kops-family', choices=('ud2','percpu','preserving','lea','rmw','percpu_indirect','percpu_rmw','alternatives','literals','architectural','msr_fault','flags'), default='ud2')
     args = parser.parse_args()
     if args.aot_lifetime:
         aot_lifetime(args.tree.resolve(), args.output.resolve())

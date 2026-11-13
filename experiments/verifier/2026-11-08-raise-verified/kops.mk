@@ -81,3 +81,11 @@ kops-arch-subset:
 kops-msr-fault-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
 	  --tree $(T) --kops-controls --kops-family msr_fault --output $(RAW)/kops-msr-fault-controls-$(KOPS_RUN)
+.PHONY: kops-flags-controls kops-flags-subset
+kops-flags-controls:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --kops-controls --kops-family flags --output $(RAW)/kops-flags-controls-$(KOPS_RUN)
+kops-flags-subset:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --assembly-group $(RAW)/kops-ranking-$(KOPS_RUN) --baseline $(KOPS_BASELINE) \
+	  --assembly-opcode '*' --assembly-requires PUSHF64,POPF64 --output $(RAW)/kops-flags-subset-$(KOPS_RUN)
