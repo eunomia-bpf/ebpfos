@@ -394,14 +394,19 @@ int main(int argc, char **argv)
 	 * replace typed native pointers with unrelated syscall-buffer arguments.
 	 *
 	 * Concurrent loads also multiply the kernel's verifier state, charged to
-	 * the guest's own memory: four workers in a 4096 MiB guest reached its
-	 * OOM killer twice in the 02-network export (signal 9 in the load record,
-	 * batch-001 and batch-009). One worker per GiB of guest RAM keeps that
-	 * state inside the box. */
+	 * the guest's own memory. Each load in flight held about 1.2 GiB of
+	 * unreclaimable slab at the OOM killer in the 02-network export: with
+	 * four workers (4,095 MiB guest) it fired 26 times and lost 2 objects;
+	 * with three it fired 17 times and still lost one, that guest's
+	 * `slab_unreclaimable` standing at 3.6 GiB of 4,095 MiB with 16 MiB
+	 * free. A lost load is a pipeline failure, not a verdict, so the cap
+	 * must leave one load its measured share: one worker per 1536 MiB of
+	 * guest RAM, two in a 4096 MiB guest. */
 	unsigned jobs = argc == 4 ? strtoul(argv[3], NULL, 10) : 1;
-	unsigned gib = (unsigned)(sysconf(_SC_PHYS_PAGES)*sysconf(_SC_PAGE_SIZE) >> 30);
+	unsigned long pages = (unsigned long)sysconf(_SC_PHYS_PAGES)*sysconf(_SC_PAGE_SIZE);
+	unsigned fits = (unsigned)(pages >> 20) / 1536;
 	if (!jobs) jobs = sysconf(_SC_NPROCESSORS_ONLN);
-	if (gib && jobs > gib) jobs = gib;
+	if (fits && jobs > fits) jobs = fits;
 	if (jobs > 1) result = export_parallel(jobs, argv[2], loads, records, diagnostic_arm, export_object);
 	else for (struct object *object = objects; object; object = object->next)
 		result |= export_object(object, argv[2], loads, records, diagnostic_arm, NULL);
