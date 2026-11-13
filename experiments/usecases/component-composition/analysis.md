@@ -3812,3 +3812,24 @@ Two ways forward, both cheap, and stated rather than chosen:
 
 Until either lands, the driver row of the four-family table reads: published
 in both scopes, not entered, cause its call site.
+
+### The fallback driver holder has a changing body after all
+
+`pci_restore_rebar_state` was recorded as meeting all four rules; the release
+that actually changes its emitted code is **v7.0.8** (and v7.1.3), while
+v7.2-rc7 and v6.12 compile to the same code as the image:
+
+| release | `code_changed` |
+|---|---|
+| v7.0.8 | `['pci_restore_rebar_state']` |
+| v7.1.3 | `['pci_restore_rebar_state']` |
+| v7.2-rc7 | `[]` |
+| v6.12 | refused/none |
+
+So a `pci_restore_rebar_state` pair exists and is one `versions.py` call away —
+`--release v7.0.8` — with a direct call at `drivers/pci/pci.c:1832`, a
+component row, and 0 undefined `.str`. Its only open question is whether the
+guest reaches a PCI state restore, which is what a boot with it published would
+answer. That makes the driver family's coverage a workload question with two
+candidate holders rather than a blocker: `lo_ioctl` behind a 32-bit ioctl
+(job 700), or this one behind a PCI restore.
