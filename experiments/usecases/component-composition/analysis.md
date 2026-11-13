@@ -5905,6 +5905,12 @@ warning occurred in these boots before `mark_rodata_ro`, and the console record
 cannot say which. Job 761 boots the same artifact with `loglevel=8` to try to
 capture it; it was queued and had not run when this was written.
 
+The trap is not pinned to one CPU either: across 297 sampled panics the panic
+line reads CPU 0 at 105, 1 at 63, 2 at 76, 3 at 53 — so it hits whichever CPU is
+completing that phase of boot, which is what a boot that dies while several CPUs
+run looks like. (I first reported "CPU: 1 in every log" from a single log; the
+distribution corrects it.)
+
 If that warning is the `WARN(!irqs_disabled(), …)` of `init/main.c:1100`, its
 presence would mean interrupts were **enabled** early — the opposite of what the
 trap shows — so it is not a restatement of the trap's cause. If it is something

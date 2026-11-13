@@ -13,6 +13,7 @@ import collections
 import csv
 import gzip
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -234,6 +235,21 @@ def main():
             good &= check('panics carrying the W taint bit', tainted, seen, 'console.log.gz')
             good &= check('panics printing a WARNING line', warned, 0, 'console.log.gz')
             good &= check('panics at the same RIP', same_rip, seen, 'console.log.gz')
+        cpus = collections.Counter()
+        for d in pool[:300]:
+            try:
+                t = gzip.open(Path(d)/'console.log.gz', 'rt', errors='replace').read()
+            except Exception:
+                continue
+            if 'Kernel panic' not in t:
+                continue
+            m = re.search(r'^CPU: (\d+)', t, re.M)
+            if m:
+                cpus[m.group(1)] += 1
+        if cpus:
+            # The trap is not pinned to one CPU; four values appear.
+            good &= check('distinct CPUs at the trap', len(cpus), 4, 'console.log.gz')
+            good &= check('sample CPUs seen', sum(cpus.values()), 297, 'console.log.gz')
 
     print()
     print('ALL PASS' if good else 'FAILURES ABOVE')
