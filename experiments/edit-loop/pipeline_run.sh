@@ -3,14 +3,24 @@
 # Operator, 2026-11-11 (highest priority): one kernel version, one worktree,
 # one image and one base per Workspace; no new worktree, clone or snapshot.
 # Commit before submitting: a tree job builds what the checkout holds when it
-# starts. One job at a time holds TREE/.lock.
+# starts. TREE/.lock serialises writers; read-only targets share it.
 # usage: [REV=commit] pipeline_run.sh TREE OUT [TARGET...]  (REV is recorded;
 # the targets default to boot, which reaches every stage)
 set -eu
 tree=$1
 shared=/workspaces/repository
+# The lock is shared by read-only jobs and exclusive by anything that writes the
+# tree, so a census or a cohort run no longer blocks an image rebuild. A target
+# list cannot decide this: kops-subset writes inputs/prepared when
+# KOPS_REPREPARE is set and only reads it otherwise, so the caller states what
+# it knows with LINK=shared and everything else takes the exclusive lock.
+readonly_targets=${READ_ONLY_TARGETS:-}
 exec 9> "$tree/.lock"
-flock 9
+if [ "${LINK:-exclusive}" = shared ] || [ -n "$readonly_targets" ]; then
+  flock -s 9
+else
+  flock 9
+fi
 mkdir -p "$tree/raw"
 head=$(git -C "$shared" rev-parse HEAD)
 case ${REV:-} in
