@@ -5019,9 +5019,10 @@ on x86 and `CONFIG_DEBUG_BUGVERBOSE` is not), and exactly one entry's
 `bug_addr_disp` resolves to the fault IP under `entry_base + disp`: **index 738,
 flags 0**. `BUGFLAG_WARNING` is `1` (`include/asm-generic/bug.h:12`), so
 `flags = 0` means this is a **`BUG`, not a `WARN`** — the fragment is a
-declared, faithfully lowered trap with its metadata present. (KOPS reported the
-same conclusion at a different index; with 12-byte stride and
-`entry_base + disp` the unique hit is 738.)
+declared, faithfully lowered trap with its metadata present. KOPS reached the
+same entry; what looked like a disagreement between our numbers was a units
+mismatch on my side, since their 8856 is the **byte offset** and
+`8856 / 12 = 738` is that entry's index.
 
 The fragment's bytes say which `BUG` it is:
 
