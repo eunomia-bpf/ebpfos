@@ -5923,6 +5923,31 @@ walked: `free_init_pages` → `free_reserved_area` → `__free_reserved_area` �
 `free_reserved_page` → `__free_frozen_pages`, where the allocator's
 `_raw_spin_trylock`/`_raw_spin_unlock` live.
 
+**And where the idiom actually appears in the trapping chain.** Of the
+`__free_frozen_pages` callees, `__free_pages_ok`, `free_frozen_page_commit` and
+`__free_frozen_pages` itself contain **no** `pushf`/`cli`/`sti`; only
+`free_one_page` does, and there the sequence is
+
+```
+…2688: pushf
+…2689: pop %r13        # the saved flags land in r13
+…268b: cli
+…268f: call _raw_spin_trylock
+…2696: je   …2745      # trylock failed -> other path
+…
+…274c: test %r13,%r13
+…274f: je   …2752
+…2751: sti             # the restore
+```
+
+so the restore is an **unconditional `sti` guarded only by the saved word being
+non-zero**, not a `popf %r13`. Since piece of EFLAGS bit 1 is always 1, the guard
+always passes and the effect is save-then-enable, whatever the entry state was.
+Native's own `free_one_page` also contains exactly one `sti` (`…db1a`) after its
+`pushf` (`…dac0`), so the aot body **matches native's shape** here — which means
+this is not by itself a lowering defect, and I am not calling it one until the
+failed-trylock path is compared as well.
+
 **The image's IRQ save/restore idiom, counted so the next trace can aim at it.**
 A scan of the whole compiled image finds **474 functions containing `pushf`**, and
 **237** where `pushf` is immediately followed by `cli` — the save-and-disable
