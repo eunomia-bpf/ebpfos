@@ -1,0 +1,28 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include "kops_fixture.h"
+typedef unsigned long long u64;
+KOPS_ENTRY u64 kops_control(u64 input)
+{
+#if CASE == 0
+    __asm__ volatile("call preempt_schedule_thunk" : : : "memory", "cc");
+#elif CASE == 1
+    __asm__ volatile("call preempt_schedule_notrace_thunk" : : : "memory", "cc");
+#elif CASE == 2
+    __asm__ volatile("call preempt_schedule" : : : "memory", "cc");
+#elif CASE == 3
+    __asm__ volatile("call preempt_schedule_thunk+1" : : : "memory", "cc");
+#elif CASE == 4
+    __asm__ volatile("call preempt_schedule_thunk; nop" : : : "memory", "cc");
+#elif CASE == 5
+    __asm__ volatile("call preempt_schedule_thunk" : : : "memory", "cc");
+    __asm__ volatile(".globl preempt_schedule_thunk\npreempt_schedule_thunk:\nnop" : : : "memory");
+#elif CASE == 6
+    u64 result;
+    __asm__ volatile("call preempt_schedule_thunk" : "=r"(result) : : "memory", "cc");
+    return result;
+#else
+    __asm__ volatile("call preempt_schedule_thunk" : : : "memory", "cc");
+    return *(volatile u64 *)input;
+#endif
+    return input + 7;
+}

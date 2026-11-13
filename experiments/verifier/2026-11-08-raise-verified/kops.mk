@@ -135,6 +135,15 @@ kops-bits-subset:
 	  --tree $(T) --assembly-group $(RAW)/kops-ranking-$(KOPS_RUN) --baseline $(KOPS_BASELINE) \
 	  --assembly-opcode 're:(?:(?:BSF|BSR|TZCNT|LZCNT)(?:32|64)rr|BT(?:32|64)(?:rr|ri8|mr|mi8))' \
 	  --assembly-reprepare --output $(RAW)/kops-bits-subset-$(KOPS_RUN)
+.PHONY: kops-thunk-controls kops-thunk-subset
+kops-thunk-controls:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --kops-controls --kops-family thunks --output $(RAW)/kops-thunk-controls-$(KOPS_RUN)
+kops-thunk-subset:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --assembly-group $(RAW)/kops-ranking-$(KOPS_RUN) --baseline $(KOPS_BASELINE) \
+	  --assembly-opcode '*' --assembly-requires CALL64pcrel32 \
+	  --assembly-reprepare --output $(RAW)/kops-thunk-subset-$(KOPS_RUN)
 .PHONY: kops-fidelity
 kops-fidelity:
 	PYTHONPATH=$(CURDIR) $(PYTHON) tools/componentizer/whole_kernel/native_sequence_kvm.py \
