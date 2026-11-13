@@ -3912,8 +3912,14 @@ clause table's margins:
    the helper **id** — `verifier.c:14686` prints `cannot use helper %s#%d`, so
    the call arrives with `imm == 0`, which is the `__SCT__`→`__SCK__` gap),
    `loop_add`
-   `The function sprintf with variable args is unsupported.` (−13); the fourth
-   component, `inet_hash_connect`, is **verified** with error 0. So the three
+   `The function sprintf with variable args is unsupported.` (−13, from the BTF
+   function-model check at `btf.c:8028-8033`: `sprintf`'s last argument has type
+   0, i.e. a variadic signature, and the model rejects that shape); the fourth
+   component, `inet_hash_connect`, is **verified** with error 0.
+
+   So the three named causes are three located mechanisms rather than three
+   labels: an unresolved helper id (`__SCT__` trampoline missing), a variadic
+   signature the BTF model refuses, and a nullable-pointer dereference. So the three
    trusted verdicts have **three different causes**, and one of them is exactly
    the `__SCT__`/`__SCK__` gap: `__SCT__*` names are rewritten to an undefined
    `__SCK__*` key (`tools/aot/jit.py:132-134`), nothing defines the trampoline,
