@@ -5775,10 +5775,27 @@ against `mark_rodata_ro+0x78` at 1283 and the panic at 1305). So the final
 initcall before `mark_rodata_ro` leaves the flag clear too, and it is the
 mechanism that installs the image's own kfuncs.
 
-That is closer to the trap than anything measured so far, and still not proof of
-it: `do_one_initcall` calls `local_irq_enable()` on the way out of every one of
-those 28, so the flag is restored after each, and whether the state at
-`cpa_flush` comes from this pattern or from elsewhere is undecided.
+**And the register dumps settle that they are repaired, which narrows the trap to
+a later window.** The two flag words differ, and in the right direction:
+
+| dump | `EFLAGS` | IF (bit 9) |
+|---|---|---|
+| the initcall warning, `__bpf_native_do_one_initcall_7_1+0x14` | `0x10283` | **set** |
+| the trap, `…_3_1+0x0` | `0x10046` | **clear** |
+
+At the warning the flag is already back on — the `Code:` line around it contains
+`fb` (`sti`), and the source order is `irqs_disabled()` → `local_irq_enable()` →
+`WARN`, so the repair precedes the dump. So all 28 initcalls *do* leave the flag
+clear on return, but **none of them is the state `cpa_flush` sees**; between the
+last repair and the trap the flag is cleared again, inside the
+`mark_rodata_ro` window itself.
+
+That is a real narrowing: the search is no longer "the flag may have been left
+off much earlier", it is "something within `mark_rodata_ro`'s own page-attribute
+path clears it". `free_init_pages`' compiled body has no `cli`/`sti` (checked),
+`set_memory_nx` reaches `change_page_attr_set_clr` through a batch entry
+(checked), and `_vm_unmap_aliases` pairs its locks (checked) — so the remaining
+place is a callee of one of those, or the `spin_lock(&cpa_lock)` region itself.
 
 **What this changes.** It is the first measured instance of a compiled body
 leaving interrupts disabled — the state the `cpa_flush` trap needs — and unlike
