@@ -4235,3 +4235,42 @@ number (below ~2 and zero). It is therefore read by its own `ratio_cv`: a mode
 whose spread exceeds 0.10 prints that its median is not resolvable at that
 spread, and 682 stays the quiet-host measurement for the three families until a
 quiet window gives the four-component number the same way.
+
+### The four-component composition cost, measured (job 716)
+
+`composed-perf-20261113c`, eight balanced ABBA pairs on
+`pair-four-loopadd-20261113` — the pair the composition claim uses, with all
+four agent-written components published. `ratio` is published/control, so 1.0
+means the composition costs nothing measurable:
+
+| workload | control ns | published ns | ratio | min | max | `ratio_cv` |
+|---|---|---|---|---|---|---|
+| getpid | 82.6 | 82.4 | **0.9969** | 0.8087 | 1.0025 | 0.069 |
+| read | 2650.6 | 2647.4 | **0.9981** | 0.9638 | 1.0008 | 0.013 |
+| write | 108.3 | 108.1 | **0.9988** | 0.9945 | 1.0075 | 0.005 |
+| pipe | 369.0 | 368.3 | **0.9996** | 0.9939 | 1.0067 | 0.005 |
+| socket | 768.2 | 769.5 | **0.9999** | 0.8462 | 1.0096 | 0.056 |
+| mmap | 200251.3 | 199723.8 | **0.9949** | 0.9861 | 1.0085 | 0.008 |
+| file-write | 193.4 | 193.3 | **0.9959** | 0.9906 | 1.0145 | 0.008 |
+| file-stat | 348.2 | 349.2 | **1.0019** | 0.9892 | 1.0050 | 0.005 |
+| file-fault | 1264.1 | 1331.6 | 0.9854 | 0.8810 | 7.5645 | **1.235** |
+| kv | 9414.5 | 9542.1 | 1.0419 | 0.9372 | 1.1193 | 0.060 |
+
+Eight of the ten modes sit inside 0.9949–1.0019 with a spread of 0.069 or
+less, and they include the three paths the variants actually change:
+`getpid` (the scheduler's `alloc_pid`), `file-stat`/`file-write` (the file
+system's `filemap_get_entry`), and `socket` (the network's
+`inet_hash_connect`). `kv`, the request-rate workload, is 1.0419 — the same
+shape 682 measured on three families at 1.0502, so adding the fourth component
+did not move it.
+
+`file-fault` is reported as **not resolvable**: `ratio_cv` 1.235 with one
+pair at 7.56. Its median is not a number this run can defend, and 682's
+quiet-host 0.9965–1.0069 stands for that workload until a quiet window.
+
+**Window quality, stated as the run's own.** Submitted at load average 5.71
+with three `qemu-system` processes from other lanes, which is inside neither
+recorded condition (below ~2, zero). The `ratio_cv` column is what makes the
+numbers usable anyway: a mode whose spread exceeds 0.10 prints that its median
+is not resolvable, and nine of ten modes came in far below it. The one mode
+that did not is named instead of being quoted.
