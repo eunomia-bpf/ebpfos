@@ -100,14 +100,15 @@ int main(int argc, char **argv)
 		if (libbpf_get_error(btf) || btf__load_into_kernel(btf)) return 2;
 	}
 	while (fscanf(manifest,"%63s %u",name,&frame)==2) {
-		char log[32768]={}; size_t size; void *code=NULL;
+		char *log=calloc(1,32768); size_t size; void *code=NULL;
 		struct bpf_func_info function={};
 		struct bpf_prog_info info={}; uint32_t length=sizeof(info);
 		int fd=-1;
 		bool verified=false;
+		if (!log) return 2;
 		LIBBPF_OPTS(bpf_prog_load_opts,opts,.prog_flags=BPF_F_EBPFOS_COMPONENT|BPF_F_TRUSTED_KERNEL,
 			.expected_attach_type=fidelity?BPF_TRACE_REPLACE:0,
-			.log_level=1,.log_buf=log,.log_size=sizeof(log),
+			.log_level=1,.log_buf=log,.log_size=32768,
 			.trusted_stack_sizes=&frame,.trusted_stack_size_cnt=1,
 			.native_seqs=records,.native_seqs_size=record_size);
 		if (!aot) {
@@ -120,10 +121,18 @@ int main(int argc, char **argv)
 			opts.prog_flags=BPF_F_EBPFOS_COMPONENT;
 			opts.trusted_stack_sizes=NULL; opts.trusted_stack_size_cnt=0;
 			fd=bpf_prog_load(fidelity?BPF_PROG_TYPE_TRACING:BPF_PROG_TYPE_RAW_TRACEPOINT,"inlineasm","GPL",code,size/8,&opts);
+			while (fd<0 && errno==ENOSPC && opts.log_true_size>opts.log_size) {
+				char *expanded=realloc(log,opts.log_true_size);
+				if (!expanded) {failed=1; goto next;}
+				log=expanded; opts.log_buf=log; opts.log_size=opts.log_true_size;
+				memset(log,0,opts.log_size);
+				printf("normal-log-grow name=%s bytes=%u\n",name,opts.log_size);
+				fd=bpf_prog_load(fidelity?BPF_PROG_TYPE_TRACING:BPF_PROG_TYPE_RAW_TRACEPOINT,"inlineasm","GPL",code,size/8,&opts);
+			}
 			verified=fd>=0;
 			if (!verified) {
 				printf("normal-load name=%s accepted=0 error=%d log=%s\n",name,-errno,log);
-				memset(log,0,sizeof(log));
+				memset(log,0,opts.log_size);
 				opts.prog_flags|=BPF_F_TRUSTED_KERNEL;
 				opts.trusted_stack_sizes=&frame; opts.trusted_stack_size_cnt=1;
 				fd=bpf_prog_load(fidelity?BPF_PROG_TYPE_TRACING:BPF_PROG_TYPE_RAW_TRACEPOINT,"inlineasm","GPL",code,size/8,&opts);
@@ -158,6 +167,7 @@ int main(int argc, char **argv)
 		if (fd>=0) close(fd);
 next:
 		free(code);
+		free(log);
 	}
 	close(device); fclose(manifest); if (exports) fclose(exports); free(records); btf__free(btf);
 	return failed;
