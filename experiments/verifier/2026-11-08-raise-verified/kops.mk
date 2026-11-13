@@ -63,5 +63,5 @@ kops-alternatives-controls:
 kops-alternatives-subset:
 	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
 	  --tree $(T) --assembly-group $(RAW)/kops-ranking-$(KOPS_RUN) --baseline $(KOPS_BASELINE) \
-	  --assembly-opcode TRAP,MOV64rm,MOV32rm,LEA64r,INC64m,INC32m,DEC32m,OR8mi,AND8mi,CLI,STI,PAUSE,CLAC,STAC,LFENCE,MFENCE,SFENCE \
+	  --assembly-opcode '*' \
 	  --assembly-requires CLAC,STAC,LFENCE --output $(RAW)/kops-alternatives-subset-$(KOPS_RUN)

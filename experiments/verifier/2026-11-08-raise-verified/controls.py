@@ -71,7 +71,7 @@ def assembly_group(tree, output, report, baseline, opcode, requires=None):
     for page in sorted(report.glob('definitions*.csv')):
         for row in csv.DictReader(page.open()):
             present=set(row['mc_opcodes'].split('; ')) if row['mc_opcodes'] else set()
-            if (row['status'] == 'decoded' and present and present <= opcodes and
+            if (present and (opcodes=={'*'} or row['status']=='decoded' and present<=opcodes) and
                 (not required or present & required)):
                 selected.add(row['function'])
     if not selected:
@@ -85,7 +85,7 @@ def assembly_group(tree, output, report, baseline, opcode, requires=None):
     (output/'files.json').write_text(json.dumps(subset, indent=2)+'\n')
     pools = pool_labels(subset, json.loads((tree/'inputs/prepared/pools.json').read_text()), source_files=files)
     (output/'pools.json').write_text(json.dumps(pools)+'\n')
-    (output/'cohort.json').write_text(json.dumps(dict(opcode=opcode, source=str(report),
+    (output/'cohort.json').write_text(json.dumps(dict(opcode=opcode, requires=requires, source=str(report),
         selected_definitions=len(selected), prepared_entries=len(lines)), indent=2)+'\n')
     subprocess.run([sys.executable,'-m','tools.aot.census_export','--verify-only',
         '--files',str(output/'files.json'),'--constant-pools',str(output/'pools.json'),
