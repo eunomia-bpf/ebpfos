@@ -36,8 +36,9 @@ def entries(image):
 def table(tagged):
     rows = []
     for tag, path in tagged:
-        counts = entries(ELF(path, machine=62, relocatable=False,
-                             load_symbols=False, load_data=True))
+        image = ELF(path, machine=62, relocatable=False,
+                    load_symbols=False, load_data=True)
+        counts = entries(image)
         rows.append(dict(image=tag, path=str(path), probe_loads=counts[TYPE_BPF],
                          kernel_entries=sum(counts.values()) - counts[TYPE_BPF],
                          total=sum(counts.values()),
