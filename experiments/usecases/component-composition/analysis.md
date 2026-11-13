@@ -5065,7 +5065,21 @@ splitting aot boots by the 15:13:31 rebuild:
 |`aot.bzImage`|**33,796 ok, 0 panic**|**17,562 panic, 0 ok**|
 |`native.bzImage`|—|16,766 ok, 0 panic|
 
-Not one exception on either side of the line. So the failure is deterministic in
+Not one exception on either side of the line.
+
+**What that means for the "were the fragments always there?" question.** The
+earlier image is not retained: `inputs/aot.bzImage` was replaced in place at
+15:13, and the runs that used it record only that path (716's
+`guest-command.json.gz` names `inputs/aot.bzImage` and nothing else), so the
+earlier file's symbols cannot be read back. The behavioural answer is still
+available and it is decisive: 33,796 boots of the earlier image completed,
+`mark_rodata_ro` executes on every successful boot, and the `cpa_flush` guard
+sits on that path — so the earlier image either did not contain this fragment
+shape at the entry the boot reaches, or reached it with interrupts enabled.
+Either way the change at 15:13 is what made the path fatal, whether by altering
+the compiled body or by altering the state the boot arrives in. Distinguishing
+those two needs the previous artifact, which is the identity gap this document
+records above. So the failure is deterministic in
 the strict sense: this `aot.bzImage` fails **every** boot, and the previous one
 failed none. My earlier estimate that "about 1 % of boots survive" was wrong
 because it counted boots of `native.bzImage` — which the same harness runs from
