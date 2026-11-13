@@ -326,10 +326,26 @@ def adapter_admission(tree, work, raw, results):
     from tools.aot.link import read_tiers
     import tempfile
     spec = CONFIG['adapter']
+    packager = tree/'compiler/native-component'
+    command(raw, 'packager-tool', [sys.executable, '-m', 'tools.toolchain',
+                                  'native-component', '--output', packager])
+
+    def package_table(result):
+        out, logs = work/result['arm'], raw/result['arm']
+        source = Path(result['entries'][0]['object']).with_name('load.bc')
+        component = dict(id='function:'+spec['root'],
+            members=[row['function'] for row in result['metrics']],
+            entry_points=[spec['root']], entry_bindings=[],
+            operations_tables=[dict(symbol=spec['table'], path='')])
+        (out/'component.json').write_text(json.dumps(component)+'\n')
+        command(logs, 'table-package', [packager, '--ir', out/'component.json', source,
+                                       out/'table.bc'])
+
+    with ThreadPoolExecutor(max_workers=len(results)) as pool:
+        list(pool.map(package_table, results))
     # Capture permissions from the unchanged adapter and the shared original
     # method, rather than treating the transformed version as its own source.
-    original = next(result for result in results if result['arm'] == 'generic')
-    sources = [Path(original['entries'][0]['object']).with_name('load.bc')]
+    sources = [work/'generic/table.bc']
     units = {row['function']:row['id'] for row in
              read_tiers(tree/'inputs/prepared/preparation.csv')}
     sources += [tree/'inputs/prepared'/units[name]/'load.bc' for name in spec['members']]
@@ -348,9 +364,6 @@ def adapter_admission(tree, work, raw, results):
                 facts[name] = sorted(set(paths) & set(facts[name]) if name in facts else paths)
     permissions = raw/'original-facts.json'
     permissions.write_text(json.dumps(dict(functions=facts), indent=2)+'\n')
-    packager = tree/'compiler/native-component'
-    command(raw, 'packager-tool', [sys.executable, '-m', 'tools.toolchain',
-                                  'native-component', '--output', packager])
     library = toolchain.path('bpf-codegen').parents[1]/'libbpf-native/libbpf.a'
     command(raw, 'controller-build', ['clang-18', '-O2', '-static', '-pthread',
         '-I'+str(ROOT/'kernel/tools/lib'), '-I'+str(ROOT/'kernel/tools/include/uapi'),
@@ -363,18 +376,10 @@ def adapter_admission(tree, work, raw, results):
     def attempt(result):
         arm = result['arm']
         out, logs = work/arm, raw/arm
-        entry = result['entries'][0]
-        source = Path(entry['object']).with_name('load.bc')
-        component = dict(id='function:'+spec['root'],
-            members=[row['function'] for row in result['metrics']],
-            entry_points=[spec['root']], entry_bindings=[],
-            operations_tables=[dict(symbol=spec['table'], path='')])
-        (out/'component.json').write_text(json.dumps(component)+'\n')
-        command(logs, 'table-package', [packager, '--ir', out/'component.json', source,
-                                       out/'table.bc'])
         emit(logs/'table-codegen', out/'table.bc', out/'table.o',
              codegen=tree/'compiler/bpf-codegen', strip_debug=True,
-             options=['--source-invariants-from='+str(permissions)])
+             options=(['--source-invariants'] if arm == 'generic' else
+                      ['--source-invariants-from='+str(permissions)]))
         files = {'controller':work/'controller', 'candidate.o':out/'table.o'}
         with tempfile.TemporaryDirectory(prefix='uc1-adapter-', dir='/var/tmp') as scratch:
             guest(Path(scratch), logs/'admission', tree/'inputs/native.bzImage', files,
