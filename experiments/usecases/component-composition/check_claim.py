@@ -84,6 +84,21 @@ def main():
               json.loads(gzip.open(f, 'rt').read()).get('restored_entries') == 1 for f in tx)
     good &= check('714 every transaction linked/restored 1', one, True, 'guest/*.transaction.json.gz')
 
+    # The unmodified-application-under-load clause is the snapshot pair's own
+    # fields, not scoped.csv's rounds counter (which measures something else).
+    for name, want_rounds, want_stream in (('both-before', 7, 4), ('both-after', 161611, 54113)):
+        snap = run714/'guest'/(name + '.snap.gz')
+        if snap.is_file():
+            d = gzip.decompress(snap.read_bytes()).decode('utf-8', 'replace')
+            got_r = next((int(l.split()[2]) for l in d.splitlines()
+                          if l.startswith('left rounds')), None)
+            got_s = next((int(l.split()[2]) for l in d.splitlines()
+                          if l.startswith('left stream')), None)
+            busy = 'stat 89 (busybox)' in d
+            good &= check('714 %s left rounds' % name, got_r, want_rounds, snap.name)
+            good &= check('714 %s left stream' % name, got_s, want_stream, snap.name)
+            good &= check('714 %s busybox still running' % name, busy, True, snap.name)
+
     scoped = rows(comp/'agent-loopadd5-boot-20261113'/'scoped.csv')
     crossing = [r for r in scoped if r.get('shared_object_child_joined')]
     done = [r for r in crossing
