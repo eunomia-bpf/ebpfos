@@ -3876,7 +3876,7 @@ re-confirms that adding a fourth component does not disturb them.
 | the network path runs in both scopes, witnessed | `agent-net7-20261113b`: the witness fired in **all 18 phases**, the 526-byte variant 3 of 3 on the left and the 522-byte image body 3 of 3 on the right | done |
 | deferred work carried across switches | job 714 on the **four-component** pair: `deferred_inconsistency` **16 of 16** and `deferred_crossed_switch` **16 of 16** — queued before the switch, completed after, in the probe's own clock. Job 695's 18 of 18 over three rounds remains the under-load statement on the three-component pair | **done** |
 | each scope's correctness (LTP, syscalls) | **on the four-component pair** (job 717, `linked 4` / `restored 4` per round): 2,996 comparison rows, **0 outcome changes**; the 14 `failed` rows are one case, `fcntl18`, in all seven passes and both scopes, and it fails on Native too. Flat, uncomposed: 214 of 214 with 0 differences (`ltp-20261113c`, independent of the component count). **Scope of the corpus, stated**: the 214 cases are file and descriptor families (32 fcntl, 15 pipe, 15 open, 14 rename, …) with no socket case, so this measures `filemap_get_entry` strongly, `alloc_pid` weakly and `inet_hash_connect`/`loop_add` not at all — those rest on the witness runs. Selftests in scope: `scoped-kst-four-20261113` (job 718) re-runs the 125 binaries on the same pair | **LTP done; selftests in flight** |
-| composed performance against Native, paired | **on the four-component pair** (job 716, 8 ABBA pairs): 8 of 10 modes ratio 0.9949–1.0019 with `ratio_cv` ≤ 0.069 — including the three paths the variants change (`getpid`, `file-stat`/`file-write`, `socket`); `kv` 1.0419, the same shape 682 measured at 1.0502 on three families. `file-fault` has **no defensible number at any host condition**: 682 10.2638, 692 0.9957, 716 one pair at 7.5645 with a 0.9854 median — named as unresolved, no ratio quoted | **done** |
+| composed performance against Native, paired | **on the four-component pair** (job 716, 8 ABBA pairs): 8 of 10 modes ratio 0.9949–1.0019 with `ratio_cv` ≤ 0.069 — including the three paths the variants change (`getpid`, `file-stat`/`file-write`, `socket`); `kv` 1.0419, the same shape 682 measured at 1.0502 on three families. `file-fault` has **no defensible number at any host condition**: 682 10.2638, 692 a 0.9957 median with `ratio_max` 22.2756, 716 a 0.9854 median with `ratio_max` 7.5645 — the same pathology in all three, named as unresolved with no ratio quoted | **done** |
 
 Two open items, both named rather than approximated:
 
@@ -4318,8 +4318,10 @@ eight workloads, not this one:
 | kv | 1.0502 |
 
 So `file-fault` is the one workload here with no defensible number at any host
-condition measured: 682 has it at 10.26, 692 at 0.9957, 716 with one pair at
-7.56 while its median is 0.9854. It is page-fault cost over a short window and
+condition measured: 682 has it at 10.2638, 692 at a 0.9957 median whose
+`ratio_max` is **22.2756**, and 716 at a 0.9854 median whose `ratio_max` is
+7.5645. Every one of the three is the same pathology — a median near 1 with one
+pair far above it. It is page-fault cost over a short window and
 behaves this way in every run, which points at the measurement rather than at
 the composition. No ratio is quoted for it.
 
