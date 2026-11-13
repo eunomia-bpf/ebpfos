@@ -607,6 +607,7 @@ def package_crash(tree, output):
 
 
 def run(tree, output, private_prototypes=False, source_invariants=False):
+    import sysconfig
     output.mkdir(parents=True, exist_ok=True)
     source = Path(__file__).with_suffix('.c')
     files, plan, commands = {}, [], []
@@ -623,6 +624,7 @@ def run(tree, output, private_prototypes=False, source_invariants=False):
             kind = (0, 1, 2, 3, 5)[case - 33]
             fixture = Path(__file__).resolve().parents[3]/'tools/componentizer/tests/protocol_loops/program.c'
             command = ['clang-18', '-target', 'bpf', '-O2', '-g', '-DKIND='+str(kind),
+                       '-I/usr/include/'+sysconfig.get_config_var('MULTIARCH'),
                        '-DTAG=0', '-DPROGRAM_SECTION="syscall"', '-Dentry='+entry,
                        '-c', str(fixture), '-o', str(obj)]
         if source_invariants and case == 25:
