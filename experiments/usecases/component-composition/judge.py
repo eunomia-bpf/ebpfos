@@ -22,6 +22,7 @@ FAILS = (
     ('global_change', 'a change confined to one cgroup reaches no other'),
     ('deferred_inconsistency', 'deferred work completes under one composition'),
     ('shared_object_crosses', 'an object opened in one scope is read in another'),
+    ('cells_read_full_file', 'a cell in the specialised arm reads the file the version does not assume'),
     ('deferred_crossed_switch', 'deferred work is queued before a switch and completes after it'),
 )
 
@@ -245,13 +246,13 @@ def main():
         selected = [row for row in rows_of_cells
                     if row.get('arm') in ('selected', 'specialized') or not row.get('arm')]
         short = [row for row in selected if shorts(row) > 0]
-        record('removes_reachable_code', 'pass' if not short else 'fail',
+        record('cells_read_full_file', 'pass' if not short else 'fail',
                '%d of %d selected-arm cells read zero or short (%s)'
                % (len(short), len(selected),
                   ', '.join('%s/%s/%s' % (row.get('stage', '?'), row.get('handle', '?'),
                                           row.get('cycle', '?')) for row in short[:3]) or 'none'))
     else:
-        record('removes_reachable_code', 'unknown',
+        record('cells_read_full_file', 'unknown',
                'no regression cells supplied; the dropped-branch check needs them')
 
     if args.run and not (args.run / 'scoped.csv').is_file():
