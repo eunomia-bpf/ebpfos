@@ -110,6 +110,51 @@ def main():
                 observer.rows[-1]['observation'] = 'hardware breakpoint unavailable'
         observer.save()
         observer.send('c')
+        # The stub stops on every hit and waits for a reader; without this loop
+        # the first breakpoint halts the boot and nothing resumes it.
+        for _ in range(64):
+            try:
+                stop = observer.receive()
+            except Exception as error:
+                observer.rows.append(dict(observation='reader stopped: %s' % error))
+                break
+            if not stop.startswith(('T05', 'S05')):
+                continue
+            match = __import__('re').search(r'thread:([^;]+)', stop)
+            thread = match.group(1) if match else None
+            if thread:
+                observer.request('Hg' + thread)
+            registers = observer.request('g')
+            raw = observer.request('p10')
+            rip = int.from_bytes(bytes.fromhex(raw), 'little')
+            row = dict(stop_packet=stop, gdb_thread=thread, rip=rip,
+                       registers_reply=registers)
+            # KOPS asked for fn=RBX, RSP, CPU and EFLAGS at each stop; the 'g'
+            # blob carries them, and the thread id names the vCPU.
+            try:
+                blob = bytes.fromhex(registers)
+                def reg(name):
+                    number = observer.register_number(name)
+                    width = observer.registers.get(name)
+                    if isinstance(width, tuple):
+                        width = width[0]
+                    width = int(width or 8)
+                    return int.from_bytes(blob[number:number+width], 'little')
+                row['rbx'] = reg('rbx')
+                row['rsp'] = reg('rsp')
+                row['eflags'] = reg('eflags')
+                row['if_set'] = bool((row['eflags'] >> 9) & 1)
+                row['cpu'] = thread
+            except Exception as error:
+                row['register_error'] = str(error)
+            observer.rows.append(row)
+            observer.save()
+            # RBX is the called function pointer at the call sites.
+            try:
+                observer.request('Hg' + thread) if thread else None
+            except Exception:
+                pass
+            observer.send('c')
 
     def serial(process, data):
         nonlocal buffer
