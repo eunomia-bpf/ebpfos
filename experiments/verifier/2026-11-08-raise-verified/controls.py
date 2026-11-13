@@ -130,9 +130,9 @@ def kops_controls(tree, output, family='ud2'):
              'msr_fault':'kops_msr_fault_controls.c','flags':'kops_flags_controls.c',
              'arithmetic':'kops_arithmetic_controls.c','ports':'kops_port_controls.c',
              'exchange':'kops_exchange_controls.c','conditions':'kops_condition_controls.c',
-             'literal_binding':'kops_literal_binding_controls.c'}[family]
+             'literal_binding':'kops_literal_binding_controls.c','bits':'kops_bits_controls.c'}[family]
     cases=range({'alternatives':12,'literals':6,'msr_fault':8,'arithmetic':18,'conditions':8,
-                 'literal_binding':5}.get(family,10))
+                 'literal_binding':5,'bits':16}.get(family,10))
     definitions=[]
     if family in ('percpu_indirect','percpu_rmw'):
         command=[str(tree/'build/tools/bpf/bpftool/bpftool'),'-j','btf','dump',
@@ -216,6 +216,13 @@ def kops_controls(tree, output, family='ud2'):
             if changes!=1:
                 raise AssertionError('native condition fixture constraint shape changed')
             ir.write_text(contents)
+        if family=='bits' and case in (7,8,9,10,12,14):
+            original,fixed=('=r,r','={rax},{rdi}') if case==12 else ('=r,','={@ccc},')
+            pattern=r'(asm sideeffect "[^"]*", ")'+re.escape(original)
+            contents,changes=re.subn(pattern,lambda match:match[1]+fixed,ir.read_text())
+            if changes!=1:
+                raise AssertionError('bit-operation fixture constraint shape changed')
+            ir.write_text(contents)
         subprocess.run(backend,check=True)
         if family=='literal_binding':
             from tools.aot.elf import ELF
@@ -266,6 +273,7 @@ def kops_controls(tree, output, family='ud2'):
               else ['verified']*12+['rejected']*6 if family=='arithmetic'
               else ['verified']*6+['rejected']*2 if family=='conditions'
               else ['verified']*5 if family=='literal_binding'
+              else ['verified']*12+['rejected']*4 if family=='bits'
               else ['verified']*6+['rejected']*4)
     actual=[row['status'] for row in rows]
     (output/'receipt.json').write_text(json.dumps(dict(expected=expected,actual=actual),indent=2)+'\n')
@@ -488,7 +496,7 @@ def main():
     parser.add_argument('--assembly-requires')
     parser.add_argument('--assembly-reprepare', action='store_true')
     parser.add_argument('--kops-controls', action='store_true')
-    parser.add_argument('--kops-family', choices=('ud2','percpu','preserving','lea','rmw','percpu_indirect','percpu_rmw','alternatives','literals','architectural','msr_fault','flags','arithmetic','ports','exchange','conditions','literal_binding'), default='ud2')
+    parser.add_argument('--kops-family', choices=('ud2','percpu','preserving','lea','rmw','percpu_indirect','percpu_rmw','alternatives','literals','architectural','msr_fault','flags','arithmetic','ports','exchange','conditions','literal_binding','bits'), default='ud2')
     args = parser.parse_args()
     if args.aot_lifetime:
         aot_lifetime(args.tree.resolve(), args.output.resolve())

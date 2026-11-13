@@ -16,7 +16,8 @@ extern struct static_key_false inlineasm_codegen_key;
 	X(vector_operands) X(vector_early) X(vector_goto) X(float_operands) X(double_operands) X(vector_bytes) \
 	X(x87_abs) X(x87_add) X(x87_generic) X(x87_push) X(x87_sincos) X(x87_status) \
 	X(x87_aliases) X(x87_extended) X(x87_extended_goto) X(indirect_call) X(modifier_fallback) \
-	X(full_register_name) X(x87_input_goto) X(aligned_frame) X(alignstack) X(frame_addresses)
+	X(full_register_name) X(x87_input_goto) X(aligned_frame) X(alignstack) X(frame_addresses) \
+	X(bit_scan) X(bit_reverse) X(bit_leading) X(bit_test)
 #define INLINEASM_DECLARE(name) unsigned long inlineasm_case_##name(struct inlineasm_input *context);
 INLINEASM_CASE_LIST(INLINEASM_DECLARE)
 #undef INLINEASM_DECLARE
@@ -37,6 +38,35 @@ typedef union {
 	long double value;
 	struct { unsigned long fraction; unsigned short exponent; } raw;
 } inlineasm_extended;
+
+INLINEASM_FN inlineasm_case_bit_scan(struct inlineasm_input *input)
+{
+	unsigned long result;
+	asm volatile("tzcntq %1,%0" : "=r"(result) : "r"(input->value | 1) : "cc");
+	input->words[0] = result;
+	return result;
+}
+INLINEASM_FN inlineasm_case_bit_reverse(struct inlineasm_input *input)
+{
+	unsigned long result;
+	asm volatile("bsrq %1,%0" : "=r"(result) : "r"(input->value | 1) : "cc");
+	input->words[0] = result;
+	return result;
+}
+INLINEASM_FN inlineasm_case_bit_leading(struct inlineasm_input *input)
+{
+	unsigned long result;
+	asm volatile("lzcntq %1,%0" : "=r"(result) : "r"(input->value | 1) : "cc");
+	input->words[0] = result;
+	return result;
+}
+INLINEASM_FN inlineasm_case_bit_test(struct inlineasm_input *input)
+{
+	unsigned char result;
+	asm volatile("btq %2,%1" : "=@ccc"(result) : "m"(input->value), "r"((input->value >> 7) & 63) : "cc");
+	input->words[0] = result;
+	return result;
+}
 
 INLINEASM_FN inlineasm_case_indirect_call(struct inlineasm_input *context)
 {

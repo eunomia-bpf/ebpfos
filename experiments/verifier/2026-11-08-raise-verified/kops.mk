@@ -126,6 +126,15 @@ kops-literal-binding-controls:
 	  --tree $(T) --kops-controls --kops-family literal_binding --output $(RAW)/kops-literal-binding-controls-$(KOPS_RUN)
 kops-literal-import-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) tools/aot/test_constant_copy.py::test_kernel_data_keeps_its_binding_through_the_import
+.PHONY: kops-bits-controls kops-bits-subset
+kops-bits-controls:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --kops-controls --kops-family bits --output $(RAW)/kops-bits-controls-$(KOPS_RUN)
+kops-bits-subset:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --assembly-group $(RAW)/kops-ranking-$(KOPS_RUN) --baseline $(KOPS_BASELINE) \
+	  --assembly-opcode 're:(?:(?:BSF|BSR|TZCNT|LZCNT)(?:32|64)rr|BT(?:32|64)(?:rr|ri8|mr|mi8))' \
+	  --assembly-reprepare --output $(RAW)/kops-bits-subset-$(KOPS_RUN)
 .PHONY: kops-fidelity
 kops-fidelity:
 	PYTHONPATH=$(CURDIR) $(PYTHON) tools/componentizer/whole_kernel/native_sequence_kvm.py \
