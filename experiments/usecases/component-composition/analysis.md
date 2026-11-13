@@ -5278,16 +5278,16 @@ replaced) that returns with the flag still clear from its own callee. That is
 the point at which a trace of which exported sequence runs is needed, and
 `loglevel=3` cannot give it.
 
-One more witness sits in the register dump, and it points at an ancestor rather
-than at the trapped fragment. `R11` holds `0x393a`, which has bit 9 clear — a
-saved-flags value captured while interrupts were off. The trapped fragment
-never touches `R11` (no `r11` operand in `0xffffffff81b80250`–`…803a2`), and
-the kernel's own `SAVE_FLAGS` macro uses `%rax`
-(`arch/x86/include/asm/irqflags.h:135`), so `%r11` is the compiler's choice for
-some earlier `pushfq`/`pop` pair in the call chain. That means an **ancestor**
-of `cpa_flush` in this boot saved flags with interrupt-enable already clear,
-which is a second independent witness to the same state and puts it earlier than
-the trapped fragment itself.
+A second register does **not** corroborate it, and is worth recording as a
+withdrawn reading. `R11` holds `0x393a` (14,650) with bit 9 clear, and it is
+tempting to call that a saved-flags snapshot taken with interrupts off. It is
+not evidence of that: the value is an ordinary small integer, and `%r11` is
+used in this image as a callee-saved register restored in epilogues
+(`pop %r11` appears eight times, each beside `pop %rbp`/`pop %rbx`), so a
+`pushfq; pop %r11` idiom is not needed to explain it. The kernel's own
+`SAVE_FLAGS` uses `%rax` (`arch/x86/include/asm/irqflags.h:135`). So the
+register dump gives **one** witness — `EFLAGS` itself — and `R11` says nothing
+either way.
 
 **What a trace would settle, stated as a prediction.** If the fault is created
 after `start_kernel`, then in a panicking boot interrupt-enable must already be
