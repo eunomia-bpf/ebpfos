@@ -271,3 +271,36 @@ objects. The job was killed rather than left thrashing the heavy slot.
 
 **Edit-to-boot therefore has a stage profile and no boot figure yet**, and the
 one thing in the way is a kernel teardown defect, not the measurement.
+
+### The teardown crash traced to one store
+
+Reporting the crash precisely, since it is what blocks the last measurement
+(VERIFIED owns the file; nothing here is edited):
+
+```
+RIP: 0010:module_section_image_free+0xe/0xe0
+BUG: kernel NULL pointer dereference, address: 0000000000000002
+```
+
+`kernel/module/main.c:3200`:
+
+```c
+void module_section_image_free(struct module_section_image *image, ...)
+{
+	image->mod.state = MODULE_STATE_GOING;   /* no NULL check */
+```
+
+so `+0xe` is that store into a bad pointer (`0x2`, a corrupt base rather than
+a plain NULL). Its only caller on this path guards NULL
+(`arch/x86/net/bpf_jit_native.h:93`):
+
+```c
+if (native->module) module_section_image_free(native->module, ...);
+else native_image_release(native);
+```
+
+so `native->module` is **non-NULL but stale**: the image was already freed and
+the free runs again, or `native->module` is not cleared when the image is
+released. That also explains the second frame from the same unit —
+`module_section_image_free_work+0x70` with list poison `dead000000000122`,
+which is `list_del_rcu` on an already-removed entry. Two symptoms, one cause.
