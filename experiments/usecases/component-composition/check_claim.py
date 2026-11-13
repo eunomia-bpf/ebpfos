@@ -210,6 +210,31 @@ def main():
                 ('1 verified and 3 trusted of four', 'tier column')):
             good &= check('paper: ' + why, phrase in text, True, str(paper))
 
+    # --- the panic's own record (bounded scan: 400 logs is ~1% of the set) ---
+    export = Path('/workspaces/repository/results/kvm-fast-export-20261113')
+    if export.is_dir():
+        import glob
+        seen = tainted = warned = same_rip = 0
+        # The 16:00 hour is the densest panic window; slice there so the sample
+        # is not all pre-break clean boots (the 15:00 hour starts clean).
+        pool = sorted(glob.glob(str(export/'16*/'))) or sorted(glob.glob(str(export/'1[5-7]*/')))
+        for d in pool[:400]:
+            try:
+                t = gzip.open(Path(d)/'console.log.gz', 'rt', errors='replace').read()
+            except Exception:
+                continue
+            if 'Kernel panic' not in t:
+                continue
+            seen += 1
+            tainted += 'Tainted: G' in t and 'W' in t.split('Tainted:')[1][:30]
+            warned += 'WARNING' in t
+            same_rip += '__bpf_native_change_page_attr_set_clr__batch_000_entry_1005_3_1+0x0' in t
+        if seen:
+            good &= check('panics in the scanned sample', seen > 0, True, 'console.log.gz')
+            good &= check('panics carrying the W taint bit', tainted, seen, 'console.log.gz')
+            good &= check('panics printing a WARNING line', warned, 0, 'console.log.gz')
+            good &= check('panics at the same RIP', same_rip, seen, 'console.log.gz')
+
     print()
     print('ALL PASS' if good else 'FAILURES ABOVE')
     return 0 if good else 1
