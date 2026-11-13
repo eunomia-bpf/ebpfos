@@ -216,6 +216,11 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object *pr
   ebpfos::native_set::normalizeNativeFunctionAddressNames(target);
   SMDiagnostic diagnostic;
   std::unique_ptr<Module> objects;
+  auto literal = [](const GlobalVariable &value) {
+    auto *array = dyn_cast<ArrayType>(value.getValueType());
+    return array && array->getElementType()->isIntegerTy(8) &&
+           ebpfos::permitsConstantPoolCopy(value);
+  };
   auto link = [&](std::unique_ptr<Module> source) {
     // A provider's private initializer and a caller's native declaration can
     // denote the same original allocation. Reuse the existing native binding
@@ -236,11 +241,6 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object *pr
     for (GlobalVariable &global : source->globals()) {
       auto *here = module->getGlobalVariable(global.getName(), true);
       if (!here) continue;
-      auto literal = [](const GlobalVariable &value) {
-        auto *array = dyn_cast<ArrayType>(value.getValueType());
-        return array && array->getElementType()->isIntegerTy(8) &&
-               ebpfos::permitsConstantPoolCopy(value);
-      };
       auto *original = objects ? objects->getGlobalVariable(global.getName(), true) : nullptr;
       // An imported private literal owns its initializer. Its earlier opaque
       // .ksyms declaration is not a resident kernel allocation to bind to.
@@ -307,10 +307,17 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object *pr
     SmallVector<PendingImport, 16> pending;
     for (GlobalVariable &global : module->globals()) {
       auto name = global.getName().str();
+      if (global.getSection() == ".ksyms") {
+        auto *original = objects ? objects->getGlobalVariable(name, true) : nullptr;
+        if (!original || !literal(*original)) continue;
+        // The original object, not the address-only declaration, supplies
+        // copy permission and the full byte-array allocation.
+        global.setSection("");
+      }
       // A bound kernel object already has its allocation and optional typed
       // view. Offering its x86 initializer as a constant provider can replace
       // that view with an address-only declaration during the merge.
-      if (global.getSection() == ".ksyms" || !global.isDeclaration() ||
+      if (!global.isDeclaration() ||
           global.use_empty() || attempted.count(name)) continue;
       if (auto path = provider(name)) pending.push_back({true, name, name, path});
     }
