@@ -625,7 +625,7 @@ def run(tree, output, private_prototypes=False, source_invariants=False):
             fixture = Path(__file__).resolve().parents[3]/'tools/componentizer/tests/protocol_loops/program.c'
             command = ['clang-18', '-target', 'bpf', '-O2', '-g', '-DKIND='+str(kind),
                        '-I/usr/include/'+sysconfig.get_config_var('MULTIARCH'),
-                       '-I'+str(tree/'kernel/tools/lib'),
+                       '-I'+str(tree/'build/tools/bpf/bpftool/libbpf/include'),
                        '-DTAG=0', '-DPROGRAM_SECTION="syscall"', '-Dentry='+entry,
                        '-c', str(fixture), '-o', str(obj)]
         if source_invariants and case == 25:
