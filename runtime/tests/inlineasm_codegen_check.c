@@ -61,13 +61,30 @@ static int check_frame_budget(void)
 	}
 	return failed;
 }
+/* Boundary/random state mix follows kprog/fidelity/driver.c's paired CPU
+ * observation method. No simulator or generated source is imported here.
+ */
+static unsigned long fidelity_input(unsigned int index, uint64_t *seed)
+{
+	if (index < 128) {
+		uint64_t edge = (UINT64_C(1) << (index / 2)) - 1;
+		return index & 1 ? ~edge : edge;
+	}
+	*seed ^= *seed << 13; *seed ^= *seed >> 7; *seed ^= *seed << 17;
+	return *seed;
+}
 int main(int argc, char **argv)
 {
 	char path[512], name[64]; unsigned int frame; size_t record_size=0;
 	FILE *manifest, *exports=NULL; void *records=NULL; int device, failed=0;
 	struct btf *btf=NULL;
-	bool aot=argc==3 && !strcmp(argv[2],"--aot");
-	if (argc!=2 && !aot) return 2;
+	bool aot=false, fidelity=false;
+	if (argc<2 || argc>4) return 2;
+	for (int arg=2;arg<argc;arg++) {
+		if (!strcmp(argv[arg],"--aot")) aot=true;
+		else if (!strcmp(argv[arg],"--fidelity")) fidelity=true;
+		else return 2;
+	}
 	setvbuf(stdout,NULL,_IONBF,0);
 	snprintf(path,sizeof(path),"%s/entries",argv[1]); manifest=fopen(path,"r");
 	device=open(aot ? "/dev/inlineasm_codegen_aot" : "/dev/inlineasm_codegen",O_RDWR);
@@ -86,6 +103,7 @@ int main(int argc, char **argv)
 		struct bpf_func_info function={};
 		struct bpf_prog_info info={}; uint32_t length=sizeof(info);
 		int fd=-1;
+		bool verified=false;
 		LIBBPF_OPTS(bpf_prog_load_opts,opts,.prog_flags=BPF_F_EBPFOS_COMPONENT|BPF_F_TRUSTED_KERNEL,
 			.log_level=1,.log_buf=log,.log_size=sizeof(log),
 			.trusted_stack_sizes=&frame,.trusted_stack_size_cnt=1,
@@ -100,29 +118,39 @@ int main(int argc, char **argv)
 			opts.prog_flags=BPF_F_EBPFOS_COMPONENT;
 			opts.trusted_stack_sizes=NULL; opts.trusted_stack_size_cnt=0;
 			fd=bpf_prog_load(BPF_PROG_TYPE_RAW_TRACEPOINT,"inlineasm","GPL",code,size/8,&opts);
-			if (fd>=0) close(fd);
-			memset(log,0,sizeof(log));
-			opts.prog_flags|=BPF_F_TRUSTED_KERNEL;
-			opts.trusted_stack_sizes=&frame; opts.trusted_stack_size_cnt=1;
-			fd=bpf_prog_load(BPF_PROG_TYPE_RAW_TRACEPOINT,"inlineasm","GPL",code,size/8,&opts);
-			printf("load name=%s fd=%d frame=%u log=%s\n",name,fd,frame,log);
+			verified=fd>=0;
+			if (!verified) {
+				memset(log,0,sizeof(log));
+				opts.prog_flags|=BPF_F_TRUSTED_KERNEL;
+				opts.trusted_stack_sizes=&frame; opts.trusted_stack_size_cnt=1;
+				fd=bpf_prog_load(BPF_PROG_TYPE_RAW_TRACEPOINT,"inlineasm","GPL",code,size/8,&opts);
+			}
+			printf("load name=%s fd=%d frame=%u tier=%s log=%s\n",name,fd,frame,verified?"verified":"trusted",log);
 			if (fd<0) {failed=1; goto next;}
-			if (bpf_prog_get_info_by_fd(fd,&info,&length) || info.tier!=BPF_PROG_TIER_TRUSTED || !info.jited_prog_len)
+			if (bpf_prog_get_info_by_fd(fd,&info,&length) ||
+			    info.tier!=(verified?BPF_PROG_TIER_VERIFIED:BPF_PROG_TIER_TRUSTED) || !info.jited_prog_len)
 				{failed=1; close(fd); goto next;}
 			failed|=aot_export_fd(fd,name,"/output",exports)!=0;
 		}
 		for (unsigned int enabled=0;enabled<2;enabled++) {
 			const unsigned long inputs[]={0,1,19,1024};
-			for (unsigned int i=0;i<sizeof(inputs)/sizeof(inputs[0]);i++) {
-				struct inlineasm_request request={.fd=fd,.enabled=enabled,.input=inputs[i]};
+			const unsigned int count=fidelity?1024:sizeof(inputs)/sizeof(inputs[0]);
+			uint64_t seed=UINT64_C(0x6b70726f67460001);
+			unsigned int mismatches=0;
+			for (unsigned int i=0;i<count;i++) {
+				struct inlineasm_request request={.fd=fd,.enabled=enabled,
+					.input=fidelity?fidelity_input(i,&seed):inputs[i]};
 				strcpy(request.name,name);
 				int status=ioctl(device,0,&request);
 				int match=!status && request.native==request.actual && request.memory_match && request.registers_match && request.irq_match;
-				printf("compare name=%s input=%llu enabled=%u native=%llu actual=%llu memory=%llu registers=%llu irq=%llu match=%d\n",name,
+				if (!fidelity || !match) printf("compare name=%s input=%llu enabled=%u native=%llu actual=%llu memory=%llu registers=%llu irq=%llu match=%d\n",name,
 					(unsigned long long)request.input,enabled,(unsigned long long)request.native,(unsigned long long)request.actual,
 					(unsigned long long)request.memory_match,(unsigned long long)request.registers_match,(unsigned long long)request.irq_match,match);
 				failed|=!match;
+				mismatches+=!match;
 			}
+			if (fidelity) printf("fidelity-summary name=%s enabled=%u tier=%s cases=%u boundary=128 random=896 mismatches=%u\n",
+				name,enabled,aot?"aot":verified?"verified":"trusted",count,mismatches);
 		}
 		if (fd>=0) close(fd);
 next:

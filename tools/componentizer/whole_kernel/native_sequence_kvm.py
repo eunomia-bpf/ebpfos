@@ -117,7 +117,7 @@ def build_aot(inputs, kernel_build, exported, work):
     return work / 'inlineasm_codegen_aot.ko'
 
 
-def run(inputs, image, output, table, *, aot=None):
+def run(inputs, image, output, table, *, aot=None, fidelity=False):
     memory = subprocess.check_output(['free', '-g'], text=True)
     if int(memory.splitlines()[1].split()[-1]) < 6:
         raise RuntimeError('less than 6 GiB available before KVM')
@@ -135,7 +135,7 @@ def run(inputs, image, output, table, *, aot=None):
               'echo $? > /output/module.rc\n' +
               ('insmod /aot.ko > /output/aot-module.stdout 2> /output/aot-module.stderr\n'
                'echo $? > /output/aot-module.rc\n' if aot else '') +
-              '/check /inputs' + (' --aot' if aot else '') + ' > /output/check.stdout 2> /output/check.stderr\n'
+              '/check /inputs' + (' --aot' if aot else '') + (' --fidelity' if fidelity else '') + ' > /output/check.stdout 2> /output/check.stderr\n'
               'echo $? > /output/check.rc\n'
               ('rmmod inlineasm_codegen_aot > /output/aot-unload.stdout 2> /output/aot-unload.stderr\n'
                'echo $? > /output/aot-unload.rc\n' if aot else '') +
@@ -160,6 +160,8 @@ def run(inputs, image, output, table, *, aot=None):
 ]:
                     raw = output / 'run' / filename
                     lines = gzip.decompress(raw.read_bytes()).decode().splitlines() if raw.exists() else []
+                    if fidelity:
+                        lines=[line for line in lines if line.startswith('fidelity-summary ')]
                     for line in lines or ['no comparison output']:
                         writer.writerow([datetime.now(timezone.utc).isoformat(), label, line, str(output)])
     statuses = ['module.rc', 'check.rc']
@@ -191,10 +193,11 @@ if __name__ == '__main__':
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--csv', type=Path, required=True)
     parser.add_argument('--exported', type=Path, help='run AOT bodies from this prior JIT export')
+    parser.add_argument('--fidelity', action='store_true', help='128 boundary and 896 random states per source form')
     args = parser.parse_args()
     if args.exported:
         aot = build_aot(args.inputs, args.kernel_build, args.exported, args.work)
-        run(args.inputs, args.image, args.output, args.csv, aot=aot)
+        run(args.inputs, args.image, args.output, args.csv, aot=aot, fidelity=args.fidelity)
     else:
         build(args.compiler, args.kernel_build, args.inputs, args.work)
-        run(args.inputs, args.image, args.output, args.csv)
+        run(args.inputs, args.image, args.output, args.csv, fidelity=args.fidelity)

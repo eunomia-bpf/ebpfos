@@ -126,3 +126,9 @@ kops-literal-binding-controls:
 	  --tree $(T) --kops-controls --kops-family literal_binding --output $(RAW)/kops-literal-binding-controls-$(KOPS_RUN)
 kops-literal-import-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) tools/aot/test_constant_copy.py::test_kernel_data_keeps_its_binding_through_the_import
+.PHONY: kops-fidelity
+kops-fidelity:
+	PYTHONPATH=$(CURDIR) $(PYTHON) tools/componentizer/whole_kernel/native_sequence_kvm.py \
+	  --compiler $(C)/bpf-codegen --kernel-build $(T)/build --image $(IN)/native.bzImage \
+	  --inputs $(IN)/native-sequence-control --work $(T)/build/native-sequence-control \
+	  --output $(RAW)/kops-fidelity-$(KOPS_RUN) --csv experiments/verifier/2026-11-08-raise-verified/kops/fidelity.csv --fidelity

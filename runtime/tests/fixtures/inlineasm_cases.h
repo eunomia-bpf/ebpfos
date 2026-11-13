@@ -10,7 +10,7 @@ struct static_key_false;
 extern struct static_key_false inlineasm_codegen_key;
 #define INLINEASM_CASE_LIST(X) \
 	X(binding) X(register_map) X(scratch_goto) X(flag_goto) X(memory_high) X(atomic) \
-	X(barrier) X(irq) X(cpuid) X(msr) X(static_key) X(alternative) X(sections) X(exception) \
+	X(barrier) X(irq) X(cpuid) X(msr) X(static_key) X(alternative) X(sections) X(exception) X(readonly_literal) \
 	X(constraint_columns) X(high_byte) X(legacy_registers) X(accumulator_choice) X(fixed_high_aliases) \
 	X(wide_accumulator_pair) X(wide_pair_goto) X(wide_register_group) X(named_registers) X(vector_clobber) \
 	X(vector_operands) X(vector_early) X(vector_goto) X(float_operands) X(double_operands) X(vector_bytes) \
@@ -462,6 +462,17 @@ INLINEASM_FN inlineasm_case_barrier(void *context)
 {
 	asm volatile("mfence" : : : "memory");
 	return ((struct inlineasm_input *)context)->value;
+}
+INLINEASM_FN inlineasm_case_readonly_literal(void *context)
+{
+	struct inlineasm_input *input = context;
+	unsigned long result;
+	/* RIP-relative identity and an ordinary bounded source index. The BPF
+	 * backend's native record owns this unnamed-address string allocation.
+	 */
+	asm volatile("leaq %c1(%%rip),%0; movzbl (%0,%2),%k0" : "=&r"(result)
+		: "i"("native literal!!"), "r"(input->value & 15) : "memory");
+	return result;
 }
 INLINEASM_FN inlineasm_case_irq(void *context)
 {
