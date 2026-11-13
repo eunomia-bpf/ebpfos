@@ -99,8 +99,10 @@ def _collect(raw, output, native, tool, config, sites=None, constant_pools=None,
             log_level=int(row['verifier_log_level']) if row.get('verifier_log_level') else None,
             instruction=instruction, cause=cause,
             **{'class': classify(cause) if log else 'unrecorded'})
-    if partial:
-        (output/'failures.json').write_text(json.dumps(failures, indent=2)+'\n')
+    # Written beside the manifest, after the row loop appends each function's
+    # export error: writing it here reported only the failed loads, so a
+    # function whose object export failed vanished from both the manifest and
+    # the failures file (03-filesystems batch-003: futex_unlock_pi, errno 14).
     # Only entries are linked by name. A subprogram is its program's own body:
     # LLVM may have specialized it there (constants, dropped arguments,
     # calling convention), so a same-named body of another program or of the
@@ -250,6 +252,8 @@ def _collect(raw, output, native, tool, config, sites=None, constant_pools=None,
         for destination in programs[program]:
             subprocess.run(['llvm-objcopy-18', *flags, str(destination)], check=True)
     (output/'manifest.json').write_text(json.dumps(manifest, indent=2)+'\n')
+    if partial:
+        (output/'failures.json').write_text(json.dumps(failures, indent=2)+'\n')
     with (output/'functions.csv').open('w') as stream:
         fields = list(records[0]) if records else ['function', 'program', 'index', 'load_tier',
                                                    'export_errno', 'object', 'reason']
