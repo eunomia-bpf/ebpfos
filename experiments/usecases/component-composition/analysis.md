@@ -4788,9 +4788,9 @@ composition.
 ### The cost measurement is blocked by the image, not by the host
 
 The quiet-window condition was the blocker until 15:13. It no longer is: with
-`inputs/aot.bzImage` rebuilt at 15:13, every boot panics (jobs 740 and 741,
-reproduced deterministically), and both arms of `composed.py` boot that one
-image — the control arm runs the image with nothing published, the published
+`inputs/aot.bzImage` rebuilt at 15:13, jobs 740 and 741 boot it and both panic
+in the same `change_page_attr_set_clr` specialization, and both arms of
+`composed.py` boot that one image — the control arm runs the image with nothing published, the published
 arm runs it with the four variants published. So the measurement waits for the
 image, and the host condition is secondary.
 
@@ -4860,9 +4860,18 @@ pairs instead of twelve) failed the same way with the same record:
 | call trace | `free_init_pages` → `mark_rodata_ro` → `kernel_init` | same |
 
 Two independent boots, identical fault, identical address — so it is not host
-noise or a bad window, it is the image. Every guest booting
-`inputs/aot.bzImage` from 15:13 onward hits it, which means no measurement in
-this experiment can be taken again until it is fixed.
+noise or a bad window, it is the image.
+
+**It is not every boot, though.** `scoped-kst-four2-20261113` (job 728) booted
+the same post-15:13 image, exported its whole corpus at 15:59 and wrote no
+panic into that export; a later attempt in the same run directory did panic
+(its `guest-serial.log.gz` is a 2,740-byte panic from 16:17, while
+`guest-output.tar.gz` — 1,515 members — and every result file are from 15:59).
+So the trap fires when the boot *reaches* one of the trapping bodies, and
+`mark_rodata_ro` reaching `change_page_attr_set_clr` depends on the paths the
+boot takes. A guest can therefore survive, which is worth knowing: the
+composition cost may be measurable on this image, and it was not host noise
+that made 740 and 741 fail but a deterministic path in those two boots.
 
 ### The trap is not one bad body: about half the compiled natives are `ud2` stubs
 
