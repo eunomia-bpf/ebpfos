@@ -136,10 +136,13 @@ def kops_controls(tree, output, family='ud2'):
              'descriptor':'kops_descriptor_controls.c',
              'absolute_gs':'kops_absolute_gs_controls.c',
              'stack_barrier':'kops_stack_barrier_controls.c',
-             'store':'kops_store_controls.c','load':'kops_load_controls.c'}[family]
+             'store':'kops_store_controls.c','load':'kops_load_controls.c',
+             'typed_exchange':'kops_typed_exchange_controls.c',
+             'half_rmw':'kops_half_rmw_controls.c'}[family]
     cases=range({'alternatives':12,'literals':6,'msr_fault':8,'arithmetic':18,'conditions':8,
                  'literal_binding':5,'bits':16,'thunks':8,'port_partial':8,'descriptor':14,
-                 'absolute_gs':18,'stack_barrier':8,'store':20,'load':25}.get(family,10))
+                 'absolute_gs':18,'stack_barrier':8,'store':20,'load':25,
+                 'typed_exchange':12,'half_rmw':16}.get(family,10))
     definitions=[]
     if family in ('percpu_indirect','percpu_rmw'):
         command=[str(tree/'build/tools/bpf/bpftool/bpftool'),'-j','btf','dump',
@@ -150,6 +153,14 @@ def kops_controls(tree, output, family='ud2'):
         for macro,field in [('CPU','cpu_number'),('OFFSET','this_cpu_off'),
                             ('BYTE','hardirq_stack_inuse'),('WORD','__softirq_pending')]:
             definitions.append('-DKOPS_'+macro+'='+str(offsets[field]))
+        commands.append(command)
+    if family=='typed_exchange':
+        command=[str(tree/'build/tools/bpf/bpftool/bpftool'),'-j','btf','dump',
+                 'file',str(tree/'inputs/native.btf'),'format','raw']
+        types=json.loads(subprocess.check_output(command))['types']
+        task=next(row for row in types if row['kind']=='STRUCT' and row.get('name')=='task_struct')
+        offsets={row['name']:row['bits_offset']//8 for row in task['members']}
+        definitions.extend(['-DKOPS_PARENT='+str(offsets['real_parent']),'-DKOPS_PID='+str(offsets['pid'])])
         commands.append(command)
     def build(case):
         entry='kops_control_'+str(case)
@@ -257,6 +268,20 @@ def kops_controls(tree, output, family='ud2'):
             if changes!=1:
                 raise AssertionError('partial load output constraint changed')
             ir.write_text(contents)
+        if family=='typed_exchange' and case in (1,2,3,4,6,8,9):
+            original,fixed=('=r,=r,','={@ccz},={rax},') if case==2 else ('=r,','={rax},')
+            pattern=r'(asm sideeffect "[^"]*", ")'+re.escape(original)
+            contents,changes=re.subn(pattern,lambda match:match[1]+fixed,ir.read_text())
+            if changes!=1:
+                raise AssertionError('typed exchange register constraints changed')
+            ir.write_text(contents)
+        if family=='half_rmw' and case in (9,10,12):
+            fixed='={rax},' if case==9 else '={@ccc},'
+            pattern=r'(asm sideeffect "[^"]*", ")=r,'
+            contents,changes=re.subn(pattern,lambda match:match[1]+fixed,ir.read_text())
+            if changes!=1:
+                raise AssertionError('halfword register constraints changed')
+            ir.write_text(contents)
         if family=='bits' and case in (7,8,9,10,12,14):
             original,fixed=('=r,r','={rax},{rdi}') if case==12 else ('=r,','={@ccc},')
             pattern=r'(asm sideeffect "[^"]*", ")'+re.escape(original)
@@ -323,6 +348,9 @@ def kops_controls(tree, output, family='ud2'):
               else ['verified']*4+['rejected']*4 if family=='stack_barrier'
               else ['verified']*14+['rejected']*6 if family=='store'
               else ['verified']*12+['rejected']*8+['verified']*4+['rejected'] if family=='load'
+              else ['verified']*4+['rejected']*2+['verified']*2+['rejected','verified','rejected','rejected'] if family=='typed_exchange'
+              else ['verified']*12+['rejected']*4 if family=='half_rmw'
+              else ['verified']*7+['rejected']*2+['verified'] if family=='exchange'
               else ['verified']*6+['rejected']*4)
     actual=[row['status'] for row in rows]
     (output/'receipt.json').write_text(json.dumps(dict(expected=expected,actual=actual),indent=2)+'\n')
@@ -546,7 +574,7 @@ def main():
     parser.add_argument('--assembly-reprepare', action='store_true')
     parser.add_argument('--assembly-prepared', type=Path)
     parser.add_argument('--kops-controls', action='store_true')
-    parser.add_argument('--kops-family', choices=('ud2','percpu','preserving','lea','rmw','percpu_indirect','percpu_rmw','alternatives','literals','architectural','msr_fault','flags','arithmetic','ports','exchange','conditions','literal_binding','bits','thunks','cpu','port_partial','descriptor','absolute_gs','stack_barrier','store','load'), default='ud2')
+    parser.add_argument('--kops-family', choices=('ud2','percpu','preserving','lea','rmw','percpu_indirect','percpu_rmw','alternatives','literals','architectural','msr_fault','flags','arithmetic','ports','exchange','conditions','literal_binding','bits','thunks','cpu','port_partial','descriptor','absolute_gs','stack_barrier','store','load','typed_exchange','half_rmw'), default='ud2')
     args = parser.parse_args()
     if args.aot_lifetime:
         aot_lifetime(args.tree.resolve(), args.output.resolve())

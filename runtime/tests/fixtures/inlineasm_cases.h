@@ -23,7 +23,9 @@ extern struct static_key_false inlineasm_codegen_key;
 	X(absolute_gs_counter) X(absolute_gs_exchange) X(stack_barrier) X(halt) \
 	X(store_byte) X(store_half) X(store_word) X(store_double) \
 	X(store_imm_byte) X(store_imm_half) X(store_imm_word) X(store_imm_double) \
-	X(load_byte) X(load_half) X(load_word) X(load_double) X(merge_byte) X(merge_half)
+	X(load_byte) X(load_half) X(load_word) X(load_double) X(merge_byte) X(merge_half) \
+	X(exchange_pointer) X(compare_pointer_success) X(compare_pointer_failure) \
+	X(compare_word_success) X(compare_word_failure) X(exchange_add_half) X(and_half)
 #define INLINEASM_DECLARE(name) unsigned long inlineasm_case_##name(struct inlineasm_input *context);
 INLINEASM_CASE_LIST(INLINEASM_DECLARE)
 #undef INLINEASM_DECLARE
@@ -96,6 +98,51 @@ INLINEASM_FN inlineasm_case_##name(struct inlineasm_input *input) \
 INLINEASM_MERGE(merge_byte, unsigned char, "movb %1,%b0")
 INLINEASM_MERGE(merge_half, unsigned short, "movw %1,%w0")
 #undef INLINEASM_MERGE
+
+INLINEASM_FN inlineasm_case_exchange_pointer(struct inlineasm_input *input)
+{
+	unsigned long (*previous)(unsigned long) = input->operation;
+	asm volatile("xchgq %0,%1" : "+a"(previous), "+m"(input->operation) : : "memory");
+	return previous(input->value);
+}
+#define INLINEASM_COMPARE_POINTER(name, matching) \
+INLINEASM_FN inlineasm_case_##name(struct inlineasm_input *input) \
+{ \
+	unsigned long (*replacement)(unsigned long) = input->operation; \
+	unsigned long (*previous)(unsigned long) = matching ? replacement : 0; \
+	_Bool success; \
+	asm volatile("lock; cmpxchgq %3,%2" : "=@ccz"(success), "+a"(previous), "+m"(input->operation) \
+		: "r"(replacement) : "memory"); \
+	return previous(input->value) ^ success; \
+}
+INLINEASM_COMPARE_POINTER(compare_pointer_success, 1)
+INLINEASM_COMPARE_POINTER(compare_pointer_failure, 0)
+#undef INLINEASM_COMPARE_POINTER
+#define INLINEASM_COMPARE_WORD(name, matching) \
+INLINEASM_FN inlineasm_case_##name(struct inlineasm_input *input) \
+{ \
+	unsigned long previous = input->value ^ !(matching); \
+	_Bool success; \
+	input->counter = input->value; \
+	asm volatile("lock; cmpxchgq %3,%2" : "=@ccz"(success), "+a"(previous), "+m"(input->counter) \
+		: "r"(input->words[0]) : "memory"); \
+	return previous ^ input->counter ^ success; \
+}
+INLINEASM_COMPARE_WORD(compare_word_success, 1)
+INLINEASM_COMPARE_WORD(compare_word_failure, 0)
+#undef INLINEASM_COMPARE_WORD
+INLINEASM_FN inlineasm_case_exchange_add_half(struct inlineasm_input *input)
+{
+	unsigned long value = input->value;
+	asm volatile("lock; xaddw %w0,%1" : "+r"(value), "+m"(*(unsigned short *)&input->counter) : : "memory", "cc");
+	return value ^ input->counter;
+}
+INLINEASM_FN inlineasm_case_and_half(struct inlineasm_input *input)
+{
+	_Bool zero;
+	asm volatile("andw $-2,%1" : "=@ccz"(zero), "+m"(*(unsigned short *)&input->counter) : : "memory");
+	return input->counter ^ zero;
+}
 
 INLINEASM_FN inlineasm_case_stack_barrier(struct inlineasm_input *input)
 {

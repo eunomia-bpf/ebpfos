@@ -213,6 +213,23 @@ kops-load-subset:
 	  --tree $(T) --assembly-group $(RAW)/kops-ranking-$(KOPS_RUN) --baseline $(KOPS_BASELINE) \
 	  --assembly-opcode '*' --assembly-requires MOV8rm,MOV16rm,MOV32rm,MOV64rm,MOVZX16rm8,MOVZX32rm8,MOVZX64rm8,MOVZX32rm16,MOVZX64rm16 \
 	  --assembly-reprepare --output $(RAW)/kops-load-subset-$(KOPS_RUN)
+.PHONY: kops-typed-exchange-controls kops-typed-exchange-subset kops-half-rmw-controls kops-half-rmw-subset
+kops-typed-exchange-controls:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --kops-controls --kops-family typed_exchange --output $(RAW)/kops-typed-exchange-controls-$(KOPS_RUN)
+kops-typed-exchange-subset:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --assembly-group $(RAW)/kops-ranking-$(KOPS_RUN) --baseline $(KOPS_COMPARE_BASELINE) \
+	  --assembly-opcode '*' --assembly-requires CMPXCHG64rm,XCHG64rm \
+	  --assembly-prepared $(KOPS_PREPARED) --output $(RAW)/kops-typed-exchange-subset-$(KOPS_RUN)
+kops-half-rmw-controls:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --kops-controls --kops-family half_rmw --output $(RAW)/kops-half-rmw-controls-$(KOPS_RUN)
+kops-half-rmw-subset:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --assembly-group $(RAW)/kops-ranking-$(KOPS_RUN) --baseline $(KOPS_BASELINE) \
+	  --assembly-opcode '*' --assembly-requires OR16mi8,OR16mr,AND16mi8,AND16mi,ADD16mi8,ADD16mr,SUB16mi8,XOR16mi8,XOR16mr,XADD16rm,XCHG16rm,CMPXCHG16rm,BTS16mr,BTR16mr,BTC16mr,INC16m,DEC16m,BT16mr \
+	  --assembly-reprepare --output $(RAW)/kops-half-rmw-subset-$(KOPS_RUN)
 .PHONY: kops-fidelity
 kops-fidelity:
 	PYTHONPATH=$(CURDIR) $(PYTHON) tools/componentizer/whole_kernel/native_sequence_kvm.py \
