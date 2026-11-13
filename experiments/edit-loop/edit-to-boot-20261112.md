@@ -362,7 +362,28 @@ Confirmed on a second, isolated run of that batch's two pieces: they fail on
 
 So it is a **class**, not one function: one object that fails to load takes an
 atomic 946-function publication down with it, and a 946-function batch needs
-about ten halvings to reach the culprit. The live-transaction figure on this
+about ten halvings to reach the culprit.
+
+A finer split shows what the pieces are made of, and it does **not** fix the
+publish. Cutting the same batch 16 ways (about 59 functions each) gives pieces
+whose own loader reports:
+
+```
+loading  object-0_4213.o
+functions  verified 7  trusted 9  native 0  pipeline_bugs 103
+verified rejection  __traceiter_iomap_iter_dstmap  -28
+verified rejection  trace_event_raw_event_iomap_range_class  -22
+verified rejection  pidfs_remove_pid  -22
+```
+
+**103 pipeline bugs to 16 usable functions in a 59-function piece**, and all 16
+of the fine pieces failed. So the dominant term is not one bad object and not
+the piece size: the loader reports a pipeline bug for most functions on this
+configuration, and any one of them fails the atomic publication.
+
+That is the live-transaction figure's real blocker, quantified: 103 pipeline
+bugs per 59 functions. It sits in the loader path VERIFIED owns, and no amount
+of isolation makes it publish. The live-transaction figure on this
 configuration waits on that class, which lives in the loader/verifier path
 VERIFIED now owns — and it is also why "isolate in parallel" has to be paired
 with a small piece size, since the cost is the number of halvings, not the
