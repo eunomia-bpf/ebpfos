@@ -5372,8 +5372,13 @@ run's retained `guest/` output without a boot, which is how the corrected
 
 ```
 python3 experiments/perf/attribution/composed.py \
-  --tree $T --pair $P --run composed-perf-20261113c --pairs 8
+  --tree $T --pair $P/pair.json --run composed-perf-20261113c --pairs 8
 ```
+
+`--pair` takes the `pair.json` **file**, not the directory holding it
+(`composed.py:140` does `json.loads(args.pair.read_text())`, so a directory
+raises `IsADirectoryError` before the guest starts — a 0.3 s death that looks
+like a harness fault and is not).
 
 It prints each mode's `ratio_cv`, so a run states whether its own window was
 quiet enough to quote.
