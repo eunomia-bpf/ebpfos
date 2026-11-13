@@ -35,7 +35,7 @@ KOPS_ENTRY u64 kops_control(struct kops_value *input)
     __asm__ volatile("nop; lock; incq %0" : "+m"(input->value) : : "cc");
 #else
     u64 value=1;
-    __asm__ volatile("lock; xaddq %1, %0" : "+m"(input->value), "+r"(value) : : "cc");
+    __asm__ volatile("lock; xaddq %1, %0; nop" : "+m"(input->value), "+r"(value) : : "cc");
 #endif
     return before + input->value;
 }
