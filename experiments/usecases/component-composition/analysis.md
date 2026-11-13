@@ -3516,6 +3516,12 @@ of `agent-net6-20261113`:
 | left progress rounds | 3 | **151,944** |
 | left stream items | 3 | **62,529** |
 
+These four are the snapshot's own fields, verified against
+`agent-net6-20261113/guest/both-after.snap.gz` (`left stream 62529`,
+`left rounds 151944`, `uptime 757.64 1538.47`, pid 85 `busybox`) — they are not
+`scoped.csv`'s `left_rounds`, which counts something else (13,664 → 142,004 in
+the 18-phase runs) and would give a different number for the same boot.
+
 So the application is BusyBox by its own `/proc/<pid>/comm`, its pid is
 unchanged from 2.46 s to 757.64 s, and it completed 151,944 file-and-syscall
 rounds while 18 publications came and went. "Under load" is that counter, not
