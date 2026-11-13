@@ -3833,3 +3833,10 @@ guest reaches a PCI state restore, which is what a boot with it published would
 answer. That makes the driver family's coverage a workload question with two
 candidate holders rather than a blocker: `lo_ioctl` behind a 32-bit ioctl
 (job 700), or this one behind a PCI restore.
+
+The alternative driver pair is built and verified: `pair-four-rebar-20261113`
+carries `pci_restore_rebar_state` at v7.0.8 in place of `lo_ioctl`, and all
+eight packages resolve to an `image.tsv` with no missing file — the same
+mechanical check the first four-family pair needed. It is a `pair.json` swap,
+not a rebuild, so the driver family can be settled with whichever holder the
+workload actually reaches.
