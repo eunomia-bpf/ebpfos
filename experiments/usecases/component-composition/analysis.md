@@ -4846,7 +4846,7 @@ unresolvable mode has been `file-fault` in every run, with one pair far above
 the rest; more pairs both narrow the median's interval and make the outlier
 visible as one pair among twelve rather than one among eight.
 
-## The image was rebuilt at 15:13, and it panics in a compiled BPF body
+## The image was rebuilt at 15:13, and boots panic in `mark_rodata_ro`
 
 Job 740 (`composed-perf-20261113d`) failed with `guest incomplete`, and the
 guest's serial log says why:
@@ -4861,10 +4861,14 @@ Call Trace:
 Kernel panic - not syncing: Attempted to kill init! exitcode=0x0000000b
 ```
 
-The faulting instruction is `<0f 0b>` — `ud2`, which a compiled body emits for
-a path its verifier reasoning called unreachable. So a published body took a
-branch it should not have, during `mark_rodata_ro` inside `kernel_init`, and
-init died with SIGSEGV (exitcode `0xb`).
+The faulting instruction is `<0f 0b>` — `ud2` — and the RIP is on the **first**
+instruction of that sequence. It is not an unreachable-path trap invented by the
+compiler: it is the inline-asm `ud2` of a `WARN` fragment, which
+`change_page_attr_set_clr` has two of in source (`set_memory.c:2081`, `:2094`,
+both `WARN_ON_ONCE(1)`), and which the native kernel lowers the same way. What
+goes wrong is that executing it here **panics** with `invalid opcode: 0000 [#1]`
+instead of reporting through `__bug_table`, during `mark_rodata_ro` in
+`kernel_init`; init dies with SIGSEGV (exitcode `0xb`).
 
 **It is a new image.** `inputs/aot.bzImage` is `2026-11-13 15:13` and
 `inputs/native.bzImage` is `15:33`, both rebuilt today by another lane. Every
@@ -4877,8 +4881,8 @@ first of these runs to boot the newer one.
 invalidated — each states the image it used, and none of them booted this one.
 But the perf number the paper wants cannot be taken on the new image until the
 panic is fixed, and the panic is worth reporting to the lane that rebuilt it:
-`change_page_attr_set_clr`'s compiled body traps in its batch-000 entry-1005
-specialization, reached from `mark_rodata_ro`.
+`change_page_attr_set_clr`'s batch-000 entry-1005 sequence is entered from
+`mark_rodata_ro` and the `ud2` there is fatal instead of a reported WARN.
 
 **It reproduces deterministically.** `composed-perf-20261113e` (job 741, four
 pairs instead of twelve) failed the same way with the same record:
@@ -4942,7 +4946,7 @@ A retry therefore has a real chance of completing, and job 744 is one: the same
 cost measurement, submitted again, with its own `ratio_cv` to say whether the
 window it landed in was usable.
 
-### The trap is not one bad body: about half the compiled natives are `ud2` stubs
+### What the `ud2` sequences are: inline-asm `WARN` fragments, not stubs
 
 Reading the exported symbols in `inputs/aot.vmlinux` (15:13) settles what the
 panic is:
@@ -4957,132 +4961,65 @@ ffffffff81b803bf:  c9             leave
 ffffffff81b803c0:  c3             ret
 ```
 
-The `ud2` is the **first instruction** of the body, followed by a register
-restore and `ret`. So the specialization does not take an unreachable branch
-late — it traps immediately and returns. Of this function's five batch-000
-entry-1005 entries, **3 start with `ud2`** and 2 with real code
-(`clflush`/`clflushopt`).
+The `ud2` is the **first instruction** of that sequence, followed by a
+register restore and `ret`.
 
-And it is not confined to this function: of **200 randomly sampled** compiled
-natives from the same image, **102 start with `ud2` (51 %)** —
-`__bpf_native___mmdrop_0_1`, `try_to_wake_up_2_1`,
-`shmem_add_to_page_cache_0_1`, `exit_pi_state_list_1_1`,
-`acpi_fwnode_get_name_0_1`, `anon_inode_getfile__batch_0…` among them (the
-20-sample names; the 200-sample count is the 51 %). Each has the same shape:
-`ud2`, register restores, `leave`, `ret`. The image holds 17,132 compiled
-natives, so the population is about 8,700 trapping stubs.
+**These are inline-assembly fragments, not function entries** (KOPS,
+2026-11-13, and checked in the code): `tools/aot/native_sequence.py:27`
+iterates individual native inline-assembly sequences out of the JIT's export,
+and `:91` names each one's local ELF label
+`.__bpf_native_{owner}_{sequence}_{symbol-index}`. So `_0_1` is "sequence 0 of
+the containing function, local symbol 1" — a fragment of the function, not the
+function's entry and not a private copy of it.
 
-A second sample of 120 of the same population gives 65 trapping (54 %), with
-the same mix, so it is ~half the image and not a property of one naming family.
+That matters because a `WARN`/`BUG` inline-asm fragment **correctly** starts
+with `ud2` while its parent C function starts with ordinary code.
+`change_page_attr_set_clr` has two of them in source —
+`WARN_ON_ONCE(1)` at `arch/x86/mm/pat/set_memory.c:2081` and `:2094` — and
+the native kernel's own body for that function contains **2 `ud2`** as well.
+So the fragments are faithful source lowering, and were in the earlier image
+too.
 
-**Within one function the split is exact, not random.** The symbol name is
-`.__bpf_native_{function}_{sequence}_{index}` (`tools/aot/native_sequence.py:91`),
-where `sequence` counts the JIT's exported native sequences — one per program —
-and `index` is the ELF symbol index. So the two numbers below are the
-**program sequence** and the symbol, and the trap tracks the *sequence*, not
-the symbol. Every `.__bpf_native_change_page_attr_set_clr*` symbol in the
-image, grouped by that suffix (11 batches, 41 copies per suffix):
+**What this replaces.** An earlier reading of this document counted `ud2`
+fragment starts across the image (102 of 200 sampled, 51 %), read the split
+within one function as "sequences 0/1/3 trap, 4 is code", and concluded that
+~51 % of compiled natives were broken stubs and that 28 of 40 functions had no
+working entry. Those counts are real but the conclusion was a category error:
+they are **fragment starts**, and the corrected control says so directly —
+taking trapping fragments and looking at their **parent** function in
+`native.vmlinux`, **15 of 15 contain `ud2` of their own**. The earlier control
+compared a fragment's first byte against its parent function's first byte,
+which cannot distinguish anything.
 
-| copy suffix | first instruction | count |
-|---|---|---|
-| `_0_1` | `ud2` | 41 |
-| `_1_1` | `ud2` | 41 |
-| `_3_1` | `ud2` | 41 |
-| `_0_3` | code | 41 |
-| `_1_3` | code | 41 |
-| `_3_3` | code | 41 |
-| `_4_1` | code | 41 |
-| `_4_2` | code | 41 |
+So the population figure of 51 % says something about how many functions embed
+a `WARN`/`BUG` fragment, not how many are defective.
 
-123 symbols trap and 205 are code, and *which* sequences trap is fixed — 0, 1
-and 3 in every batch, while 4 does not — rather than varying by chance. Meanwhile the compiled bodies themselves —
-`__ebpfos_scalar_computation.__change_page_attr_set_clr.{1,2,3}__batch_…` and
-the unsuffixed one — all start with real code (`nopl`).
+**What is established, and what is not.** Established: the boot panic is
+real and reproduced (jobs 740, 741, 744, and the shared export results from
+15:13 on); it happens in `mark_rodata_ro` → `kernel_init`; the RIP is on a
+`ud2` at the first instruction of a `change_page_attr_set_clr` inline-assembly
+sequence; and those sequences get their `ud2` from real `WARN_ON_ONCE` sites at
+`set_memory.c:2081` and `:2094`, which the native image lowers the same way.
 
-That is the shape of a **binding** problem rather than a compilation one, and
-the BPF side says so directly: the compiled bodies for this function are
-**four** — `__ebpfos_scalar_computation.__change_page_attr_set_clr{.1,.2,.3,}`
-at `81d91df0`, `…d80`, `…d10`, `…e60` — and all four start with the same
-`0f 1f 44` (`nopl`). So the bodies compile to real identical code, and what
-differs is which native-sequence entry a call reaches: sequences 0, 1 and 3
-are a bare `ud2`, sequence 4 is `clflush`.
+**Not established**, and this is the point KOPS pressed: *which sequence a call
+actually reaches*, and why reaching a `WARN` fragment should panic at all.
+A `WARN` fragment executing is not itself a fault — it takes the
+`__bug_table` path and reports. What the serial log shows is
+`invalid opcode: 0000 [#1]` with `RIP` at the `ud2` and the trace ending in
+`mark_rodata_ro`, which is consistent with several different things: the
+fragment reached without its surrounding sequence context, the `__bug_table`
+entry for that instruction missing so the WARN cannot be decoded, or the
+sequence entered at a label it was not laid out for. Distinguishing them needs
+the reached BPF/callsite and the `__bug_table` mapping, which is KOPS's
+concrete audit route. Neither the coercion candidate nor the visit/export
+mapping is asserted here.
 
-**Most affected functions have no working sequence at all.** Sampling 40 of
-the image's 7,319 functions that export native sequences, and reading the first
-instruction of up to four sequences each:
-
-| per function | count |
-|---|---|
-| **every** sequence traps (`ud2`) | **28** |
-| every sequence is code | 9 |
-| mixed (some trap, some code) | 3 |
-
-So the picture is not "one bad copy beside good ones": for 28 of 40 sampled
-functions **all** exported sequences are `ud2`, i.e. any call into that
-function through a native sequence traps. `change_page_attr_set_clr` is one of
-the mixed three, which is why exactly one of its sequences (`_4_1`) has real
-`clflush` code and the panic happened to reach a trapping one.
-
-### The control that rules out "the source really traps"
-
-A trapping sequence could simply mirror a function that traps in source. It does
-not. Taking 30 sampled `.__bpf_native_*` sequences and keeping those that start
-with `ud2`, then looking the same function up in `native.vmlinux` (the plain
-kernel built from the same tree):
-
-| | first sample | larger sample |
-|---|---|---|
-| trapping sequences whose function exists in native | 20 | 38 |
-| **native body is ordinary code** | **12** | **38 (100 %)** |
-| native body is also `ud2` | 1 (a `BUG()` body) | **0** |
-
-In the larger sample every single one — 38 of 38 — is ordinary code in the
-native build and a trap in the aot image.
-
-**And the earlier image did not reach a trap**: job 714's 1.4 MB serial has no
-`ud2` instruction line and no `RIP: 0010`, so its workloads ran without ever
-entering one. The traps exist in the newer image and a boot reaches one; that
-the measurements on the earlier image are unaffected is a fact about which
-bodies the boot entered, not a claim that its image contained no traps. So the trap is introduced on the aot
-side, not inherited from the source. The only case that legitimately traps is
-`BUG_func`, whose whole body is `ud2; leave; ret` in both images, which is what
-a `BUG()` body should be.
-
-**What is established, and what is not.** Established: the bodies are fine;
-the trapping entries are `ud2` as their first and only instruction before the
-epilogue; which sequences trap is fixed; and the panic is `mark_rodata_ro`
-reaching one of them. **Not** established: whether the coercion KOPS found
-(`coerce_reg_to_size(8)` full-width on the older Native rev) prunes the code
-that would have made those sequences visited, or whether the visit/export
-mapping fails to mark them — both need the BPF-before/after comparison KOPS
-asked for. (KOPS, 2026-11-13, reads it the same way: a whole-entry `ud2`
-before any native operation points at an unvisited subprogram, an exported copy
-or an entry binding, since `restore_kop_proof_regions` marks trusted
-preparations as fully seen.) The cause is left open here — the coercion
-candidate KOPS raised, and the visit/export mapping, both still need the
-BPF-before/after comparison KOPS asked for before either is asserted.
-
-**The four components are not in the trapping set.** Their exported bodies
-start with real code, not `ud2`:
-
-```
-.__bpf_native_alloc_pid_0_1              rex.W ...
-.__bpf_native_alloc_pid_1_1              rex.W ...
-```
-
-and the sampling above shows the same split among entries of the same shape:
-`.__bpf_native_cp_old_stat_3_1`, `copy_semundo_3_1`,
-`__x64_sys_setitimer_1_2` and `get_proc_task_net_1_1` are code, while
-`skb_shift_0_1`, `skb_pull_data_0_1`, `vm_area_add_early_1_1` and
-`tcp_rcv_established_6_1` trap. So the composition's own components are on the
-good side of the split, and the panic came from a body outside them
-(`change_page_attr_set_clr`, reached from `mark_rodata_ro`).
-
-So roughly half of the compiled natives in the 15:13 image are stubs that trap
-when entered, the four components are not among them, and the panic happened
-because `mark_rodata_ro` called one. That is a property of the image, and it
-means a guest booted on it survives only until something calls one of those
-bodies.
+**The four components' sequences are not `WARN` fragments.** Their
+`.__bpf_native_` sequences start with real code (`rex.W …` for `alloc_pid`),
+so nothing in the composition's own four functions embeds an inline-asm trap.
+The functions that do are ordinary kernel bodies — `change_page_attr_set_clr`
+among them — not components. So the panic is a kernel function outside the
+composition, reached from `mark_rodata_ro`.
 
 **No trap was reached in the earlier runs.** Job 714's serial log (1.4 MB) has
 **zero** `ud2` instruction lines and zero `RIP: 0010`. (A plain `count('ud2')`
