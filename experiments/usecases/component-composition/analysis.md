@@ -4437,6 +4437,21 @@ neither is a composition failure:
    26,157 of them exist in the batches, and the four components' entries are
    quoted in the table above.
 
+### The driver witnesses, read from their files
+
+Job 714's driver evidence is four files, `guest/state-loop64-{left,right}-c3-{0,1}.gz`,
+each holding the loop-control result for its phase:
+
+```
+state-loop64-left-c3-0.gz         loop-ctl added index 70
+state-loop64-left-c3-1.gz         loop-ctl added index 78
+state-loop64-right-c3-0.gz        loop-ctl added index 71
+state-loop64-right-c3-1.gz        loop-ctl added index 79
+```
+
+which is the `added index 70/71/78/79` the clause table cites — four phases,
+both scopes, each having carried a loop-control ioctl the driver served.
+
 ### Where the four-component counts actually live
 
 The loader's own record is `guest/published-0.loader.log.gz` inside the run
