@@ -567,3 +567,22 @@ MOV partition found 222 prepared CALL-cohort objects with zero corresponding
 native runtime records: the existing runtime-constant/capture lowering already
 handles them. A proposed missing-runtime-patch diagnosis was therefore a false
 positive for this pipeline, and no parallel patching implementation was added.
+
+Job 703 validates Native `ea190d02c4`'s register-liveness repair. Native markers
+now use their recorded GPR read/write masks rather than ordinary helpers'
+caller-saved definitions. The ordinary-call branch is unchanged. Two fixed-RAX
+controls reproduce a GS load/XADD result followed by a preserving GS update;
+all eighteen absolute-GS controls pass (twelve verified, six rejected), as does
+the fixed 26-case sample. The same 59-form CPU comparison again has 120,832
+comparisons and zero mismatches. Both balanced absolute-GS forms now execute
+normally verified programs. Sixteen forms use the verified tier (32,768
+comparisons), and forty-three use the trusted tier (88,064 comparisons).
+Raw evidence is `raw/kops-fidelity-20261113-native-live/`.
+
+The verifier-only source comparison reuses job 699's exact prepared objects,
+frame plans and constant pools, without re-extraction or recompilation. Its
+baseline is that same 3,704-entry cohort's 226 verified entries. This comparison
+is still running at publication; no further source gain is claimed until its
+final per-entry results arrive. The earlier completed 226 and descriptor 7
+figures remain separate cohort observations, and the complete-corpus number
+remains 10,308 / 29,422.
