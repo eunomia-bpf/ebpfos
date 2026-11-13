@@ -14,7 +14,7 @@ kops-controls:
 kops-subset:
 	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
 	  --tree $(T) --assembly-group $(RAW)/kops-ranking-$(KOPS_RUN) --baseline $(KOPS_BASELINE) \
-	  --output $(RAW)/kops-subset-$(KOPS_RUN)
+	  $(if $(KOPS_REPREPARE),--assembly-reprepare,) --output $(RAW)/kops-subset-$(KOPS_RUN)
 .PHONY: kops-percpu-controls kops-percpu-subset
 kops-percpu-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
@@ -26,7 +26,7 @@ kops-percpu-indirect-controls:
 kops-percpu-subset:
 	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
 	  --tree $(T) --assembly-group $(RAW)/kops-ranking-$(KOPS_RUN) --baseline $(KOPS_BASELINE) \
-	  --assembly-opcode MOV64rm,MOV32rm --output $(RAW)/kops-percpu-subset-$(KOPS_RUN)
+	  --assembly-opcode MOV64rm,MOV32rm $(if $(KOPS_REPREPARE),--assembly-reprepare,) --output $(RAW)/kops-percpu-subset-$(KOPS_RUN)
 .PHONY: kops-preserving-controls kops-preserving-subset
 kops-preserving-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
@@ -35,7 +35,7 @@ kops-preserving-subset:
 	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
 	  --tree $(T) --assembly-group $(RAW)/kops-ranking-$(KOPS_RUN) --baseline $(KOPS_BASELINE) \
 	  --assembly-opcode CLI,STI,PAUSE,LFENCE,MFENCE,SFENCE,CLAC,STAC,TRAP \
-	  --output $(RAW)/kops-preserving-subset-$(KOPS_RUN)
+	  $(if $(KOPS_REPREPARE),--assembly-reprepare,) --output $(RAW)/kops-preserving-subset-$(KOPS_RUN)
 .PHONY: kops-lea-controls kops-lea-subset
 kops-lea-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
@@ -43,7 +43,7 @@ kops-lea-controls:
 kops-lea-subset:
 	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
 	  --tree $(T) --assembly-group $(RAW)/kops-ranking-$(KOPS_RUN) --baseline $(KOPS_BASELINE) \
-	  --assembly-opcode LEA64r --output $(RAW)/kops-lea-subset-$(KOPS_RUN)
+	  --assembly-opcode LEA64r $(if $(KOPS_REPREPARE),--assembly-reprepare,) --output $(RAW)/kops-lea-subset-$(KOPS_RUN)
 .PHONY: kops-rmw-controls kops-rmw-subset
 kops-rmw-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
@@ -120,3 +120,9 @@ kops-exchange-subset:
 kops-condition-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
 	  --tree $(T) --kops-controls --kops-family conditions --output $(RAW)/kops-condition-controls-$(KOPS_RUN)
+.PHONY: kops-literal-binding-controls kops-literal-import-controls
+kops-literal-binding-controls:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --kops-controls --kops-family literal_binding --output $(RAW)/kops-literal-binding-controls-$(KOPS_RUN)
+kops-literal-import-controls:
+	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) tools/aot/test_constant_copy.py::test_kernel_data_keeps_its_binding_through_the_import

@@ -236,12 +236,24 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object *pr
     for (GlobalVariable &global : source->globals()) {
       auto *here = module->getGlobalVariable(global.getName(), true);
       if (!here) continue;
+      auto literal = [](const GlobalVariable &value) {
+        auto *array = dyn_cast<ArrayType>(value.getValueType());
+        return array && array->getElementType()->isIntegerTy(8) &&
+               ebpfos::permitsConstantPoolCopy(value);
+      };
       auto *original = objects ? objects->getGlobalVariable(global.getName(), true) : nullptr;
+      // An imported private literal owns its initializer. Its earlier opaque
+      // .ksyms declaration is not a resident kernel allocation to bind to.
+      if (here->isDeclaration() && here->getSection() == ".ksyms" && literal(global)) {
+        here->setSection("");
+        continue;
+      }
       if (here->isDeclaration() && here->getSection() == ".ksyms" &&
           ebpfos::permitsConstantPoolCopy(global) && original && original->hasInitializer() &&
           original->getInitializer() == global.getInitializer())
         bind(global, *here);
-      else if (global.isDeclaration() && global.getSection() == ".ksyms" && here->hasInitializer())
+      else if (global.isDeclaration() && global.getSection() == ".ksyms" &&
+               here->hasInitializer() && !literal(*here))
         bind(*here, global);
     }
     return !Linker::linkModules(*module, std::move(source), Linker::Flags::LinkOnlyNeeded);

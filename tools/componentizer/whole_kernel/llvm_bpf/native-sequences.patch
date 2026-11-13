@@ -136,7 +136,7 @@
    OutOps.push_back(Op1);
 --- /dev/null
 +++ b/llvm/lib/Target/BPF/BPFNativeSequence.cpp
-@@ -0,0 +1,1210 @@
+@@ -0,0 +1,1262 @@
 +//===-- BPFNativeSequence.cpp - x86 inline assembly transport --------------===//
 +// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
 +// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
@@ -178,6 +178,7 @@
 +#include "llvm/Transforms/Utils/BasicBlockUtils.h"
 +#include "llvm/Transforms/Utils/SSAUpdater.h"
 +#include "native_import_names.h"
++#include "idioms/constant_copy_bytes.h"
 +#include <array>
 +#include <map>
 +#include <set>
@@ -1036,10 +1037,55 @@
 +  auto gotoName=[&](unsigned N) {
 +    return std::string(CaptureGotos?".Lbpf_native_exit_":"__bpf_native_goto_")+std::to_string(N);
 +  };
++  // Each referenced LLVM object supplies its own initializer and identity.
++  // Never recover an object by matching bytes or by guessing a kernel name.
++  std::map<const GlobalVariable *,std::string> LiteralSymbols;
++  std::string LiteralData;
++  json::Array LiteralBindings;
++  auto bytes=[](StringRef Data) {
++    std::string Result;raw_string_ostream OS(Result);
++    for (unsigned I=0;I<Data.size();++I) {
++      if (I%16==0) OS<<".byte "; else OS<<",";
++      OS<<unsigned(static_cast<unsigned char>(Data[I]));
++      if (I%16==15 || I+1==Data.size()) OS<<"\n";
++    }
++    return OS.str();
++  };
++  auto literal=[&](const GlobalVariable &GV) -> std::optional<std::string> {
++    auto *Array=dyn_cast<ArrayType>(GV.getValueType());
++    if (!Array || !Array->getElementType()->isIntegerTy(8) ||
++        !ebpfos::permitsConstantPoolCopy(GV)) return std::nullopt;
++    if (auto Found=LiteralSymbols.find(&GV);Found!=LiteralSymbols.end()) return Found->second;
++    std::string Contents;
++    for (uint64_t I=0;I<Array->getNumElements();++I) {
++      uint8_t Byte;
++      if (!ebpfos::constantIntegerByte(const_cast<Constant *>(GV.getInitializer()),I,
++                                      GV.getParent()->getDataLayout(),Byte)) return std::nullopt;
++      Contents.push_back(char(Byte));
++    }
++    unsigned Index=LiteralSymbols.size();
++    std::string Name="__bpf_native_literal_"+std::to_string(Index);
++    std::string Section=".rodata.native."+std::to_string(Index);
++    LiteralSymbols.emplace(&GV,Name);
++    LiteralData+=".pushsection "+Section+",\"a\",@progbits\n.balign "+
++      std::to_string(GV.getAlign().valueOrOne().value())+"\n.local "+Name+
++      "\n.type "+Name+",@object\n"+Name+":\n"+bytes(Contents)+
++      ".size "+Name+","+std::to_string(Contents.size())+"\n.popsection\n";
++    LiteralBindings.push_back(json::Object{{"source_symbol",GV.getName().str()},
++      {"source_section",GV.getSection().str()},{"native_symbol",Name},
++      {"native_section",Section},{"size",int64_t(Contents.size())}});
++    return Name;
++  };
 +  auto expression=[&](const MachineOperand &MO) {
 +    std::string Result;raw_string_ostream OS(Result);
 +    if (MO.isImm()) OS<<MO.getImm();
-+    else if (MO.isGlobal()) {AP.OutContext.getOrCreateSymbol(ebpfos::nativeImportTarget(*MO.getGlobal()))->print(OS,AP.MAI); if (MO.getOffset()) OS<<(MO.getOffset()<0?"":"+")<<MO.getOffset();}
++    else if (MO.isGlobal()) {
++      std::optional<std::string> Local;
++      if (auto *GV=dyn_cast<GlobalVariable>(MO.getGlobal())) Local=literal(*GV);
++      if (Local) OS<<*Local;
++      else AP.OutContext.getOrCreateSymbol(ebpfos::nativeImportTarget(*MO.getGlobal()))->print(OS,AP.MAI);
++      if (MO.getOffset()) OS<<(MO.getOffset()<0?"":"+")<<MO.getOffset();
++    }
 +    else if (MO.isSymbol()) {OS<<MO.getSymbolName(); if (MO.getOffset()) OS<<(MO.getOffset()<0?"":"+")<<MO.getOffset();}
 +    else fail("unsupported symbolic assembly operand");
 +    return OS.str();
@@ -1317,7 +1363,13 @@
 +    }
 +    Body+=".Lbpf_native_end:\n";
 +  }
-+  auto Native=assemble(Body,*Meta.getArray("native_clobbers"));
++  if (!LiteralBindings.empty()) {
++    std::string Metadata;raw_string_ostream OS(Metadata);
++    OS<<json::Value(json::Object{{"version",1},{"objects",std::move(LiteralBindings)}});
++    LiteralData+=".pushsection .bpf.native.literals,\"\",@progbits\n"+
++      bytes(OS.str())+"\n.popsection\n";
++  }
++  auto Native=assemble(Body+LiteralData,*Meta.getArray("native_clobbers"));
 +  unsigned BindingOff=64,TargetOff=BindingOff+Bindings.size()*8;
 +  unsigned ElfOff=TargetOff+Gotos.size()*8,Size=alignTo(ElfOff+Native.size(),8);
 +  auto &S=*AP.OutStreamer;auto &C=AP.OutContext;

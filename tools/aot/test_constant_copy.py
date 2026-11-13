@@ -24,8 +24,11 @@ target triple = "bpf"
 @ranged = external constant ptr, section "__stop_ranged", align 8
 @shared = external constant ptr, align 8
 @text = external constant [12 x i8], section "__ranged_strings", align 1
+@weak_text = external constant [1 x i8], section ".ksyms", align 1
+@weak_twin = external constant [1 x i8], section ".ksyms", align 1
 
 define i64 @entry(i64 %x) {
+  call void asm sideeffect "nop # ${0:c}, ${1:c}", "i,i"(ptr @weak_text, ptr @weak_twin)
   %a = load ptr, ptr @live, align 8
   %t = load i8, ptr @text, align 1
   %b = load ptr, ptr @ranged, align 8
@@ -53,6 +56,8 @@ target triple = "x86_64-unknown-linux-gnu"
 @ranged = weak_odr dso_local local_unnamed_addr constant ptr null, section "__stop_ranged", align 8
 @shared = weak_odr dso_local local_unnamed_addr constant ptr null, align 8
 @plain = weak_odr dso_local local_unnamed_addr constant ptr null, align 8
+@weak_text = weak_odr dso_local unnamed_addr constant [12 x i8] c"literal text", align 1
+@weak_twin = weak_odr dso_local unnamed_addr constant [12 x i8] c"literal text", align 1
 '''
 
 
@@ -68,7 +73,8 @@ def test_kernel_data_keeps_its_binding_through_the_import(tmp_path):
     names.write_text('entry\n')
     providers = tmp_path/'providers.json'
     providers.write_text(json.dumps({'live': str(provider), 'ranged': str(provider),
-                                     'shared': str(provider), 'plain': str(provider)}))
+                                     'shared': str(provider), 'plain': str(provider),
+                                     'weak_text': str(provider), 'weak_twin': str(provider)}))
     subprocess.run([build('aot/census_unit.cpp'), '--imports', str(providers), str(names),
                     '--source-objects', str(provider), str(names),
                     str(compiled), 'entry', str(out)], check=True)
@@ -93,6 +99,10 @@ def test_kernel_data_keeps_its_binding_through_the_import(tmp_path):
     # the version carries, with its own bytes.
     literal = declaration('text')
     assert 'c"literal text"' in literal, literal
+    for name in ('weak_text','weak_twin'):
+        row = declaration(name)
+        assert 'constant [12 x i8] c"literal text"' in row, row
+        assert '.ksyms' not in row, row
     assert all('= internal' not in declaration(name) or 'constant' in declaration(name)
                for name in ('live', 'ranged', 'shared')), text
     # Two independently packaged providers release their private contexts.

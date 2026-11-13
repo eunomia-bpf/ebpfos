@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "../plan/asm_barrier.h"
+#include "../idioms/constant_copy_bytes.h"
 #include "llvm/IR/InlineAsm.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/ADT/StringExtras.h"
@@ -21,6 +22,12 @@ inline void canonicalizeNativeSequenceConstants(llvm::Module &module) {
     for (Use &use : call->args()) {
       auto *global = dyn_cast<GlobalVariable>(use.get()->stripPointerCasts());
       if (!global || !global->hasLocalLinkage() || !global->isConstant() || !global->hasInitializer())
+        continue;
+      // A copied literal retains this object's identity and initializer. Its
+      // native record owns the local allocation, so suffix/byte matching to
+      // a different global cannot supply its native address.
+      if (auto *array = dyn_cast<ArrayType>(global->getValueType());
+          array && array->getElementType()->isIntegerTy(8) && permitsConstantPoolCopy(*global))
         continue;
       StringRef name = global->getName();
       size_t dot = name.rfind('.');

@@ -45,8 +45,11 @@ inline bool permitsConstantPoolCopy(const llvm::GlobalVariable &global) {
   // `weak_odr` says the same definition exists in other translation units and
   // the linker may pick any one: a kernel object such as shmem_aops or
   // bad_inode_ops carries it, and copying that object gives the version its
-  // own snapshot of live kernel data instead of the kernel's.
-  if (global.hasWeakODRLinkage()) return false;
+  // own snapshot of live kernel data instead of the kernel's. An immutable
+  // unnamed-address byte array instead carries only its literal contents;
+  // the initializer and address-significance conditions below still apply.
+  if (global.hasWeakODRLinkage() &&
+      !(literal && literal->getElementType()->isIntegerTy(8))) return false;
   return global.hasInitializer() && global.isConstant() && global.hasGlobalUnnamedAddr();
 }
 inline bool permitsAnonymousConstantPools(const llvm::Module &module) {

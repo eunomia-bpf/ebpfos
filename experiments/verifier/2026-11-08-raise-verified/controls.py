@@ -62,7 +62,7 @@ def aot_lifetime(tree, output):
     print('Native-record AOT readback and close: 8 independent owners passed', flush=True)
 
 
-def assembly_group(tree, output, report, baseline, opcode, requires=None):
+def assembly_group(tree, output, report, baseline, opcode, requires=None, reprepare=False):
     """Reverify a complete source-opcode family using retained prepared objects."""
     from tools.aot.prepare import pool_labels
     output.mkdir(parents=True, exist_ok=True)
@@ -81,13 +81,23 @@ def assembly_group(tree, output, report, baseline, opcode, requires=None):
     if not selected:
         raise ValueError('source inventory has no complete '+opcode+' family')
     source = tree/'inputs/prepared/export'
+    if reprepare:
+        from tools.aot.census import prepare
+        prepare(tree/'units',tree/'inputs/native.o',tree/'inputs/prepared',
+                tree/'compiler/census-unit',tree/'compiler/bpf-codegen',
+                jobs=os.cpu_count() or 1,selection=selected,
+                providers=tree/'inputs/prepared/source-providers.json',
+                native_symbols=tree/'inputs/native-callable-symbols.txt',
+                report_output=output/'plan')
+        source=output/'plan/export'
     files = json.loads((source/'files.json').read_text())
     lines = [line for line in Path(files['image.tsv']).read_text().splitlines()
              if line.split('\t')[2] in selected]
     (output/'image.tsv').write_text(''.join(line+'\n' for line in lines))
     subset = dict(files, **{'image.tsv':str(output/'image.tsv')})
     (output/'files.json').write_text(json.dumps(subset, indent=2)+'\n')
-    pools = pool_labels(subset, json.loads((tree/'inputs/prepared/pools.json').read_text()), source_files=files)
+    pool_source=source/'pools.json' if reprepare else tree/'inputs/prepared/pools.json'
+    pools = pool_labels(subset, json.loads(pool_source.read_text()), source_files=files)
     (output/'pools.json').write_text(json.dumps(pools)+'\n')
     (output/'cohort.json').write_text(json.dumps(dict(opcode=opcode, requires=requires, source=str(report),
         selected_definitions=len(selected), prepared_entries=len(lines)), indent=2)+'\n')
@@ -119,8 +129,10 @@ def kops_controls(tree, output, family='ud2'):
              'literals':'kops_literal_controls.c','architectural':'kops_arch_controls.c',
              'msr_fault':'kops_msr_fault_controls.c','flags':'kops_flags_controls.c',
              'arithmetic':'kops_arithmetic_controls.c','ports':'kops_port_controls.c',
-             'exchange':'kops_exchange_controls.c','conditions':'kops_condition_controls.c'}[family]
-    cases=range({'alternatives':12,'literals':6,'msr_fault':8,'arithmetic':18,'conditions':8}.get(family,10))
+             'exchange':'kops_exchange_controls.c','conditions':'kops_condition_controls.c',
+             'literal_binding':'kops_literal_binding_controls.c'}[family]
+    cases=range({'alternatives':12,'literals':6,'msr_fault':8,'arithmetic':18,'conditions':8,
+                 'literal_binding':5}.get(family,10))
     definitions=[]
     if family in ('percpu_indirect','percpu_rmw'):
         command=[str(tree/'build/tools/bpf/bpftool/bpftool'),'-j','btf','dump',
@@ -140,6 +152,12 @@ def kops_controls(tree, output, family='ud2'):
             str(Path(__file__).with_name(fixture)),'-o',str(ir)]
         backend=[str(tree/'compiler/bpf-codegen'),'--source-invariants',str(ir),'-o',str(obj)]
         subprocess.run(frontend,check=True)
+        if family=='literal_binding':
+            contents,changes=re.subn(r'^(\@\w+ = )internal (?:unnamed_addr )?constant',
+                r'\1weak_odr unnamed_addr constant',ir.read_text(),flags=re.M)
+            if changes!=(2 if case==2 else 1):
+                raise AssertionError('source literal fixture definitions changed')
+            ir.write_text(contents)
         if family=='architectural' and case!=6:
             # The C BPF frontend accepts generic GPR constraints. Bind this
             # architecture fixture's implicit registers in its retained IR,
@@ -174,8 +192,9 @@ def kops_controls(tree, output, family='ud2'):
             if changes!=1:
                 raise AssertionError('flags fixture constraint shape changed')
             ir.write_text(contents)
-        if family=='ports' and case!=8:
+        if family=='ports':
             original,fixed=(('r','{rax}') if case in (0,7) else
+                ('r','{rcx}') if case==8 else
                 ('r,r','{rax},{rdx}') if case in (1,2,3) else
                 ('=r','={rax}') if case==5 else ('=r,r','={rax},{rdx}'))
             pattern=r'(asm sideeffect "[^"]*", ")'+re.escape(original)+r'(?=,|")'
@@ -198,6 +217,27 @@ def kops_controls(tree, output, family='ud2'):
                 raise AssertionError('native condition fixture constraint shape changed')
             ir.write_text(contents)
         subprocess.run(backend,check=True)
+        if family=='literal_binding':
+            from tools.aot.elf import ELF
+            import io,struct
+            from elftools.elf.elffile import ELFFile
+            records=next(section.data for section in ELF(obj,machine=247).sections
+                         if section.name=='.bpf.native')
+            at=0;objects=[]
+            while at<len(records):
+                size=struct.unpack_from('<I',records,at+4)[0]
+                offset,length=struct.unpack_from('<II',records,at+16)
+                native=ELFFile(io.BytesIO(records[at+offset:at+offset+length]))
+                metadata=native.get_section_by_name('.bpf.native.literals')
+                if metadata:
+                    for row in json.loads(metadata.data())['objects']:
+                        allocation=native.get_section_by_name(row['native_section'])
+                        if allocation['sh_flags']!=2 or allocation.data()!=(bytes(16) if case==4 else b'native literal\0'):
+                            raise AssertionError('native literal lost its immutable initializer')
+                        objects.append(row)
+                at+=size
+            if len(objects)!=(2 if case==2 else 1) or len({r['source_symbol'] for r in objects})!=len(objects):
+                raise AssertionError('literal object identity was merged or duplicated')
         return obj,entry,[frontend,backend]
     files,plan={},[]
     with ThreadPoolExecutor(max_workers=min(len(cases),os.cpu_count() or 1)) as workers:
@@ -225,6 +265,7 @@ def kops_controls(tree, output, family='ud2'):
               else ['verified']*2+['rejected']*6 if family=='msr_fault'
               else ['verified']*12+['rejected']*6 if family=='arithmetic'
               else ['verified']*6+['rejected']*2 if family=='conditions'
+              else ['verified']*5 if family=='literal_binding'
               else ['verified']*6+['rejected']*4)
     actual=[row['status'] for row in rows]
     (output/'receipt.json').write_text(json.dumps(dict(expected=expected,actual=actual),indent=2)+'\n')
@@ -445,15 +486,16 @@ def main():
     parser.add_argument('--assembly-group', type=Path)
     parser.add_argument('--assembly-opcode', default='TRAP')
     parser.add_argument('--assembly-requires')
+    parser.add_argument('--assembly-reprepare', action='store_true')
     parser.add_argument('--kops-controls', action='store_true')
-    parser.add_argument('--kops-family', choices=('ud2','percpu','preserving','lea','rmw','percpu_indirect','percpu_rmw','alternatives','literals','architectural','msr_fault','flags','arithmetic','ports','exchange','conditions'), default='ud2')
+    parser.add_argument('--kops-family', choices=('ud2','percpu','preserving','lea','rmw','percpu_indirect','percpu_rmw','alternatives','literals','architectural','msr_fault','flags','arithmetic','ports','exchange','conditions','literal_binding'), default='ud2')
     args = parser.parse_args()
     if args.aot_lifetime:
         aot_lifetime(args.tree.resolve(), args.output.resolve())
         return
     if args.assembly_group:
         assembly_group(args.tree.resolve(),args.output.resolve(),args.assembly_group.resolve(),
-                       args.baseline.resolve(),args.assembly_opcode,args.assembly_requires)
+                       args.baseline.resolve(),args.assembly_opcode,args.assembly_requires,args.assembly_reprepare)
         return
     if args.kops_controls:
         kops_controls(args.tree.resolve(),args.output.resolve(),args.kops_family)
