@@ -141,11 +141,12 @@ def kops_controls(tree, output, family='ud2'):
              'store':'kops_store_controls.c','load':'kops_load_controls.c',
              'typed_exchange':'kops_typed_exchange_controls.c',
              'half_rmw':'kops_half_rmw_controls.c',
-             'readonly':'kops_readonly_controls.c'}[family]
+             'readonly':'kops_readonly_controls.c',
+             'fault_read':'kops_fault_read_controls.c'}[family]
     cases=range({'alternatives':12,'literals':6,'msr_fault':8,'arithmetic':18,'conditions':8,
-                 'literal_binding':5,'bits':16,'thunks':8,'port_partial':8,'descriptor':14,
+                 'literal_binding':5,'bits':16,'thunks':10,'port_partial':8,'descriptor':14,
                  'absolute_gs':18,'stack_barrier':8,'store':20,'load':25,
-                 'typed_exchange':12,'half_rmw':16,'readonly':16}.get(family,10))
+                 'typed_exchange':12,'half_rmw':16,'readonly':16,'fault_read':12}.get(family,10))
     definitions=[]
     if family in ('percpu_indirect','percpu_rmw'):
         command=[str(tree/'build/tools/bpf/bpftool/bpftool'),'-j','btf','dump',
@@ -168,7 +169,8 @@ def kops_controls(tree, output, family='ud2'):
     def build(case):
         entry='kops_control_'+str(case)
         ir,obj=output/f'case-{case}.ll',output/f'case-{case}.o'
-        frontend=['clang-18','-target','bpf','-O2','-g','-DCASE='+str(case),
+        target='x86_64' if family=='thunks' and case in (8,9) else 'bpf'
+        frontend=['clang-18','-target',target,'-O2','-g','-DCASE='+str(case),
             '-Dkops_control='+entry,'-DKOPS_NAME="'+entry+'"',*definitions,'-emit-llvm','-S','-c',
             str(Path(__file__).with_name(fixture)),'-o',str(ir)]
         backend=[str(tree/'compiler/bpf-codegen'),'--source-invariants',str(ir),'-o',str(obj)]
@@ -285,6 +287,12 @@ def kops_controls(tree, output, family='ud2'):
             if changes!=1:
                 raise AssertionError('halfword register constraints changed')
             ir.write_text(contents)
+        if family=='fault_read':
+            pattern=r'(asm sideeffect "[^"]*", ")=r,=r,'
+            contents,changes=re.subn(pattern,lambda match:match[1]+'={rax},={rdx},',ir.read_text())
+            if changes!=1:
+                raise AssertionError('fault-read register constraints changed')
+            ir.write_text(contents)
         if family=='bits' and case in (7,8,9,10,12,14):
             original,fixed=('=r,r','={rax},{rdi}') if case==12 else ('=r,','={@ccc},')
             pattern=r'(asm sideeffect "[^"]*", ")'+re.escape(original)
@@ -343,7 +351,7 @@ def kops_controls(tree, output, family='ud2'):
               else ['verified']*6+['rejected']*2 if family=='conditions'
               else ['verified']*5 if family=='literal_binding'
               else ['verified']*12+['rejected']*4 if family=='bits'
-              else ['verified']*2+['rejected']*6 if family=='thunks'
+              else ['verified']*2+['rejected']*6+['verified','rejected'] if family=='thunks'
               else ['verified']*7+['rejected']*3 if family=='cpu'
               else ['verified']*4+['rejected']*4 if family=='port_partial'
               else ['verified']*8+['rejected']*6 if family=='descriptor'
@@ -354,6 +362,7 @@ def kops_controls(tree, output, family='ud2'):
               else ['verified']*10+['rejected']*2 if family=='typed_exchange'
               else ['verified']*12+['rejected']*4 if family=='half_rmw'
               else ['verified']*6+['rejected']*10 if family=='readonly'
+              else ['verified']*8+['rejected']*4 if family=='fault_read'
               else ['verified']*7+['rejected']*2+['verified'] if family=='exchange'
               else ['verified']*6+['rejected']*4)
     actual=[row['status'] for row in rows]
@@ -404,6 +413,61 @@ def field_group(tree, output, report, baseline, rank=0):
         writer.writerows(dict(function=row['function'],before=before.get(row['function'],{}).get('status','absent'),
                               after=row['status'],first_diagnostic=row['first_diagnostic']) for row in after)
     print('Focused field admissions:',sum(row['status']=='verified' for row in after),'/',len(after),flush=True)
+
+
+def cohort(tree, output, cohort_files, baseline):
+    """Reverify the union of KOPS's published cohorts in one guest pass.
+
+    A pointer-provenance fix reaches many of their refusals at once, so their
+    own comparison rows are re-measured together and the compound gain is
+    reported next to each fix's own field group.
+    """
+    from tools.aot.prepare import pool_labels
+    output.mkdir(parents=True, exist_ok=True)
+    selected = set()
+    for path in cohort_files:
+        for row in csv.DictReader(Path(path).open()):
+            selected.add(row['function'])
+    if not selected:
+        raise ValueError('cohort files name no functions')
+    files = json.loads((tree/'inputs/prepared/export/files.json').read_text())
+    lines = [line for line in Path(files['image.tsv']).read_text().splitlines()
+             if line.split('\t')[2] in selected]
+    (output/'image.tsv').write_text(''.join(line+'\n' for line in lines))
+    subset = dict(files, **{'image.tsv': str(output/'image.tsv')})
+    (output/'files.json').write_text(json.dumps(subset, indent=2)+'\n')
+    pools = pool_labels(subset, json.loads((tree/'inputs/prepared/pools.json').read_text()),
+                        source_files=files)
+    (output/'pools.json').write_text(json.dumps(pools)+'\n')
+    (output/'cohort.json').write_text(json.dumps(dict(
+        cohorts=[str(path) for path in cohort_files], selected_definitions=len(selected),
+        prepared_entries=len(lines)), indent=2)+'\n')
+    subprocess.run([sys.executable, '-m', 'tools.aot.census_export', '--verify-only',
+        '--files', str(output/'files.json'), '--constant-pools', str(output/'pools.json'),
+        '--driver', str(tree/'inputs/exporter/image_export'),
+        '--kernel-image', str(tree/'inputs/native.bzImage'),
+        '--run', str(output/'verification/guests'), '--output', str(output/'verification'),
+        '--native', str(tree/'inputs/native.o'), '--objtool', str(tree/'build/tools/objtool/objtool'),
+        '--config', str(tree/'kernel.config'), '--source-config', str(tree/'kernel.config'),
+        '--jobs', str(os.cpu_count() or 1), '--memory-mib', '2048', '--batch-size', '512'], check=True)
+    before = {row['function']: row for row in csv.DictReader((baseline/'entries.csv').open())}
+    after = list(csv.DictReader((output/'verification/entries.csv').open()))
+    with (output/'comparison.csv').open('w') as stream:
+        writer = csv.DictWriter(stream, ['function', 'before', 'after', 'first_diagnostic'],
+                                lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(dict(function=row['function'],
+                              before=before.get(row['function'], {}).get('status', 'absent'),
+                              after=row['status'], first_diagnostic=row['first_diagnostic'])
+                         for row in after)
+    gained = sum(1 for row in after
+                 if row['status'] == 'verified' and
+                 before.get(row['function'], {}).get('status') != 'verified')
+    lost = sum(1 for row in after
+               if row['status'] != 'verified' and
+               before.get(row['function'], {}).get('status') == 'verified')
+    print('KOPS cohort compound admissions:', sum(row['status'] == 'verified' for row in after),
+          '/', len(after), 'gained', gained, 'lost', lost, flush=True)
 
 
 def package_crash(tree, output):
@@ -574,6 +638,7 @@ def main():
     parser.add_argument('--package-crash', action='store_true')
     parser.add_argument('--aot-lifetime', action='store_true')
     parser.add_argument('--field-group', type=Path)
+    parser.add_argument('--cohort', type=Path, nargs='+')
     parser.add_argument('--baseline', type=Path)
     parser.add_argument('--field-rank', type=int, default=0)
     parser.add_argument('--assembly-group', type=Path)
@@ -584,7 +649,7 @@ def main():
     parser.add_argument('--assembly-memory-mib', type=int, default=2048)
     parser.add_argument('--assembly-load-jobs', type=int, default=0)
     parser.add_argument('--kops-controls', action='store_true')
-    parser.add_argument('--kops-family', choices=('ud2','percpu','preserving','lea','rmw','percpu_indirect','percpu_rmw','alternatives','literals','architectural','msr_fault','flags','arithmetic','ports','exchange','conditions','literal_binding','bits','thunks','cpu','port_partial','descriptor','absolute_gs','stack_barrier','store','load','typed_exchange','half_rmw','readonly'), default='ud2')
+    parser.add_argument('--kops-family', choices=('ud2','percpu','preserving','lea','rmw','percpu_indirect','percpu_rmw','alternatives','literals','architectural','msr_fault','flags','arithmetic','ports','exchange','conditions','literal_binding','bits','thunks','cpu','port_partial','descriptor','absolute_gs','stack_barrier','store','load','typed_exchange','half_rmw','readonly','fault_read'), default='ud2')
     args = parser.parse_args()
     if args.aot_lifetime:
         aot_lifetime(args.tree.resolve(), args.output.resolve())
@@ -600,6 +665,9 @@ def main():
         return
     if args.field_group:
         field_group(args.tree.resolve(),args.output.resolve(),args.field_group.resolve(),args.baseline.resolve(),args.field_rank)
+        return
+    if args.cohort:
+        cohort(args.tree.resolve(),args.output.resolve(),[path.resolve() for path in args.cohort],args.baseline.resolve())
         return
     if args.package_crash:
         package_crash(args.tree.resolve(), args.output.resolve())
