@@ -5578,14 +5578,24 @@ compared. The second copy's body is therefore read from the disassembly above,
 not from the comparator. And the finding is not a population statement: this is
 one function, named, with both its copies shown.
 
-This is a candidate for how a boot can arrive at `cpa_flush` with IF clear, and
-it is a different kind of statement from the `mfence` withdrawal above: that
-one compared mnemonics and found nothing missing, while this one compares the
-**whole body** and finds the restore absent. What it does not yet show is
-reachability — whether this function is called on the path from `start_kernel`
-to `mark_rodata_ro` in a boot that panics. It is called from
-`down_trylock_console_sem()`, i.e. wherever printk competes for the console
-lock, and the panic's own `kernel BUG at …` line proves printk ran.
+**Filed as a body difference, and explicitly not (yet) as this panic's cause,
+because the obvious path from it to the trap does not survive checking.**
+
+The tempting chain is: `mark_rodata_ro` prints first (`init_64.c:1418`) and only
+then calls `set_memory_ro` (`:1421`); the print goes through `vprintk_emit`,
+which calls `console_trylock` at `…81328820`, which calls the copy without the
+restore; so `set_memory_ro` should arrive with IF clear. Walking the bytes kills
+it: `vprintk_emit` (`0xffffffff81328690`–`…3289b0`) does `pushf`, `pop %rbx`,
+`cli` at `…8843`–`…8845` and then an **unconditional `sti` at `…88fb`** before
+returning. So whatever the bad copy leaves behind, `vprintk_emit` re-enables
+interrupts on its way out, and the `set_memory_ro` call after the print does not
+inherit a cleared flag from this path.
+
+What remains true and checkable: one named function, `__down_trylock_console_sem`,
+is compiled into two bodies that differ in exactly the `irqrestore` half
+(`…81ba1b20` against `…81c20450`), and its two call sites reach the two
+different entries. What is *not* established is that this boot's trap comes from
+it — the print-before-`set_memory_ro` path is repaired inside `vprintk_emit`.
 
 ### The still-open question: what clears IF, and the candidates for it
 
