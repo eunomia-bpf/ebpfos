@@ -96,11 +96,11 @@ say packages-merged
                 # The publication's own wall time, kept apart from the window:
                 # the steady-state measurement must not contain the switch
                 # (KOPS, 2026-11-13).
-                lines.append('$bb date +%%s%%N > /output/pub-start-%d' % index)
+                lines.append('$bb cut -d" " -f1 /proc/uptime > /output/pub-start-%d' % index)
                 lines.append('/image-link --result /output/pub-%d.json --jit-metadata '
                              '--cgroup /sys/fs/cgroup/target /changed/image.tsv '
                              '> /output/pub-%d.log 2>&1 || :' % (index, index))
-                lines.append('$bb date +%%s%%N > /output/pub-end-%d' % index)
+                lines.append('$bb cut -d" " -f1 /proc/uptime > /output/pub-end-%d' % index)
                 lines.append('$bb printf "COMPOSED_PUBLISHED %d\\n" %d > /dev/ttyS0' % (index, index))
             # The workload runs as a member of the target cgroup in both arms,
             # so the only difference between them is whether a variant is
@@ -116,11 +116,11 @@ say packages-merged
                          'exec $bb sh /%s"' % window_name)
             lines.append('$bb printf "COMPOSED_DONE %d\\n" %d > /dev/ttyS0' % (index, index))
             if arm == 'published':
-                lines.append('$bb date +%%s%%N > /output/unpub-start-%d' % index)
+                lines.append('$bb cut -d" " -f1 /proc/uptime > /output/unpub-start-%d' % index)
                 lines.append('/image-link --result /output/unpub-%d.json --jit-metadata '
                              '--cgroup /sys/fs/cgroup/target /dev/null > /output/unpub-%d.log 2>&1 || :'
                              % (index, index))
-                lines.append('$bb date +%%s%%N > /output/unpub-end-%d' % index)
+                lines.append('$bb cut -d" " -f1 /proc/uptime > /output/unpub-end-%d' % index)
     lines.append('say done\n')
     return '\n'.join(lines)
 
@@ -195,13 +195,17 @@ def main():
     for index in range(args.pairs):
         for label, start, end in (('publish', 'pub-start', 'pub-end'),
                                    ('rollback', 'unpub-start', 'unpub-end')):
-            a = out/'guest'/(start+'-%d' % index)
-            b = out/'guest'/(end+'-%d' % index)
+            # guest() writes every captured file gzipped under guest/, so the
+            # names carry .gz; without it the guard never matched and
+            # switches.csv was silently absent (found 2026-11-13).
+            a = out/'guest'/(start+'-%d.gz' % index)
+            b = out/'guest'/(end+'-%d.gz' % index)
             if a.is_file() and b.is_file():
                 import gzip
+                # /proc/uptime's first field: seconds with centiseconds.
                 switches.append(dict(pair=index, switch=label,
-                                     seconds=(int(gzip.decompress(b.read_bytes()).decode().strip())
-                                              - int(gzip.decompress(a.read_bytes()).decode().strip()))/1e9))
+                                     seconds=round(float(gzip.decompress(b.read_bytes()).decode().strip())
+                                                   - float(gzip.decompress(a.read_bytes()).decode().strip()), 3)))
     if switches:
         with (out/'switches.csv').open('w', newline='') as stream:
             writer = csv.DictWriter(stream, fieldnames=list(switches[0]))
@@ -224,12 +228,24 @@ def main():
                                                               for i in range(args.pairs)), 1),
                          ratio=round(statistics.median(ratios), 4),
                          ratio_min=round(min(ratios), 4), ratio_max=round(max(ratios), 4),
+                         # A median without its spread cannot be compared with
+                         # another run: the same tool gave 0.9965-1.0069 under
+                         # a quiet host and 0.95-1.12 medians with cv up to
+                         # 0.74 under load 9-12 from other lanes (2026-11-13).
+                         ratio_cv=round(statistics.stdev(ratios)/statistics.mean(ratios), 3)
+                         if len(ratios) > 1 and statistics.mean(ratios) else None,
                          pairs=args.pairs))
     with (out/'composed.csv').open('w', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
     print(json.dumps(rows, indent=1))
+    # The run's own noise floor, so a reader can tell a resolvable difference
+    # from this run's spread.
+    for row in rows:
+        if row['ratio_cv'] is not None and row['ratio_cv'] > 0.10:
+            print('%s: cv %.2f over %d pairs, so its median is not resolvable at this spread'
+                  % (row['mode'], row['ratio_cv'], row['pairs']), flush=True)
     return 0
 
 
