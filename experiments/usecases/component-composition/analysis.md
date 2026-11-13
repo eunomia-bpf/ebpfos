@@ -3682,3 +3682,28 @@ earlier run's `0 of 3` on the left is now explained rather than merely
 observed — and the four-byte difference between the two publications, recorded
 above, is still a fact about the JIT rather than about execution: both bodies
 now fire.
+
+### The complete judgement of the 18-of-18 run
+
+`judge.py --run agent-net7-20261113b`, on that run's own `scoped.csv`:
+
+| condition | verdict | evidence |
+|---|---|---|
+| `application_restart` | **pass** | 18 of 18 phases kept the same processes |
+| `global_change` | **pass** | 0 of 18 phases executed in the other cgroup |
+| `witnessed_execution` | **record 18/18** | every phase ran a published body under its own composition (was 15 of 18) |
+| `deferred_inconsistency` | **pass** | 18 of 18 completed deferred work across the switch (AIO result, timer fired) |
+| `deferred_crossed_switch` | **pass** | 18 of 18 queued deferred work before the switch and completed it after, in the probe's clock |
+| `shared_object_crosses` | **pass** | 18 of 18 read one descriptor across the two cgroups (SCM_RIGHTS, reader in the other scope) |
+| `cells_read_full_file` | unknown | needs `measure3.py` regression cells, whose input is the `__SCT__` failure recorded above |
+
+`witnessed_execution` moving from 15 of 18 to 18 of 18 is the network fix,
+and `deferred_crossed_switch` is new: the earlier runs could only report that
+deferred work completed, while this one shows it was queued before the switch
+and completed after it, for every phase.
+
+This is the run the paper's composition section should cite for the
+composition behaviour; the four-family run (`agent-four-20261113`) extends the
+family count, and the correctness results come from the dedicated runs above
+because a boot that runs 214 LTP cases in three passes is not a composition
+boot.
