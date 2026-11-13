@@ -3875,7 +3875,7 @@ re-confirms that adding a fourth component does not disturb them.
 | shared objects and descriptors pass between the applications | job 714 on the **four-component** pair: `shared_object_crosses` **16 of 16**, each phase one descriptor across `SCM_RIGHTS` with the reader in the other cgroup. The 1-of-16 reading belongs to 713, whose phases stopped early in the harness, and is recorded with it | **done** |
 | the network path runs in both scopes, witnessed | `agent-net7-20261113b`: the witness fired in **all 18 phases**, the 526-byte variant 3 of 3 on the left and the 522-byte image body 3 of 3 on the right | done |
 | deferred work carried across switches | job 714 on the **four-component** pair: `deferred_inconsistency` **16 of 16** and `deferred_crossed_switch` **16 of 16** — queued before the switch, completed after, in the probe's own clock. Job 695's 18 of 18 over three rounds remains the under-load statement on the three-component pair | **done** |
-| each scope's correctness (LTP, syscalls) | **on the four-component pair**: LTP (job 717, `linked 4` / `restored 4` per round) 2,996 rows with **0 outcome changes**, the 14 `failed` rows being one case (`fcntl18`) that fails on Native too; selftests (job 728, same pair) 750 rows over three passes with the aggregate stable (37/37/36 failed, 28/28/28 skipped) and the only per-case movement being two already-flaky cases in both directions. **Corpus scope**: the 214 LTP cases are file/descriptor families with no socket case, so `filemap_get_entry` is measured strongly, `alloc_pid` weakly, and `inet_hash_connect`/`loop_add` rest on the witness runs. Flat, uncomposed: 214 of 214, 0 differences (`ltp-20261113c`) | **done** |
+| each scope's correctness (LTP, syscalls) | **on the four-component pair**: LTP (job 717, `linked 4` / `restored 4` per round) 2,996 rows with **0 outcome changes**, the 14 `failed` rows being one case (`fcntl18`) that fails on Native too. Selftests (job 728, same pair) 750 rows over three passes: **123 of 125 binaries hold the same outcome in every pass and both scopes**; the two that move (`ipc__msgque` silent→failed in left, `pidfd__pidfd_autoreap_test` failed→passed in left and in right) move in both directions and not with the publication, and both were already unstable in the three-component run. Stated as stability for the remaining 123, **not** as zero selftest change. **Corpus scope**: the 214 LTP cases are file/descriptor families with no socket case, so `filemap_get_entry` is measured strongly, `alloc_pid` weakly, and `inet_hash_connect`/`loop_add` rest on the witness runs. Flat, uncomposed: 214 of 214, 0 differences (`ltp-20261113c`) | **done** |
 | composed performance against Native, paired | **on the four-component pair** (job 716, 8 ABBA pairs): 8 of 10 modes ratio 0.9949–1.0019 with `ratio_cv` ≤ 0.069 — including the three paths the variants change (`getpid`, `file-stat`/`file-write`, `socket`); `kv` 1.0419, the same shape 682 measured at 1.0502 on three families. `file-fault` has **no defensible number at any host condition**: 682 10.2638, 692 a 0.9957 median with `ratio_max` 22.2756, 716 a 0.9854 median with `ratio_max` 7.5645 — the same pathology in all three, named as unresolved with no ratio quoted | **done** |
 
 Two open items, both named rather than approximated:
@@ -4530,6 +4530,24 @@ it incomparable.
 
 ## Selftests on the four-component pair (job 728), and a defect in the comparison
 
+Three different kinds of statement live in this document, and they are kept
+apart on purpose (KOPS, 2026-11-13):
+
+- **Scope and witness evidence** — a variant's own body executed in its own
+  cgroup, from the breakpoint and the loader log (jobs 713/714, 695). This is
+  what proves the composition happened.
+- **Corpus verdict stability** — the LTP and selftest corpora give the same
+  outcomes on the same pair (jobs 717, 728). This is what proves the
+  composition did not disturb the system-call paths the corpora cover, and it
+  says nothing about the paths they do not cover.
+- **The tier split** — 1 verified and 3 trusted of four, from the loaders'
+  own logs. This is about how each variant was admitted, not about either of
+  the above.
+
+None of the three implies another: a witnessed body can be trusted rather
+than verified, and a flat corpus can coexist with an unwitnessed path.
+
+
 `scoped-kst-four2-20261113`: the same 125 selftest binaries, three passes
 (`plain`, `published-0`, `rolledback-0`), both cgroups, on
 `pair-four-loopadd-20261113`.
@@ -4559,23 +4577,45 @@ to avoid. Fixed to `(name, side)`, and the affected files re-derived:
 The two LTP verdicts are unaffected — 0 either way — because those corpora are
 deterministic. The selftest corpus is not, and its rows move.
 
-### The 5 real changes are two flaky cases
+### The changed rows, both as written and per side (KOPS, 2026-11-13)
 
-With each scope compared against its own baseline:
+Both sets are kept. **As the runner wrote them** — the name-keyed baseline, i.e.
+each `left` row compared against the right scope:
 
 ```
-ipc__msgque               published-0 left   failed  vs silent
-ipc__msgque               rolledback-0 left  failed  vs silent
-pidfd__pidfd_autoreap_test published-0 left  passed  vs failed
-pidfd__pidfd_autoreap_test rolledback-0 left passed  vs failed
+ipc__msgque               plain        left  silent   baseline failed
+pidfd__pidfd_autoreap_test published-0 left  passed   baseline failed
+pidfd__pidfd_autoreap_test rolledback-0 left passed   baseline failed
+pidfd__pidfd_autoreap_test rolledback-0 right passed  baseline failed
+```
+
+**Per side**, each scope against its own plain result:
+
+```
+ipc__msgque               published-0  left  failed   vs silent
+ipc__msgque               rolledback-0 left  failed   vs silent
+pidfd__pidfd_autoreap_test published-0 left  passed   vs failed
+pidfd__pidfd_autoreap_test rolledback-0 left passed   vs failed
 pidfd__pidfd_autoreap_test rolledback-0 right passed  vs failed
 ```
 
-Both are cases whose own plain run is unstable: `ipc__msgque`'s baseline in
-`left` is `silent` and its later runs fail, while `pidfd__pidfd_autoreap_test`
-fails in the baseline and passes afterwards. Neither is a publication effect —
-the changes go in both directions and hit both scopes — and both were already
-named as unstable in the three-component run (`ipc__msgque` appeared there
+The two sets differ because the first compares across scopes. The plain-left
+`ipc__msgque` row is the direct runner-bug evidence: a plain row cannot differ
+from its own plain baseline, so the baseline it was being read against was not
+its own.
+
+**The two bins, in both directions.** `ipc__msgque` moves `silent` → `failed`
+in `left`; `pidfd__pidfd_autoreap_test` moves `failed` → `passed` in `left` and
+in `right` after the rollback. So one case got worse and one got better, in the
+same run, and neither movement follows the publication: `ipc__msgque` fails in
+the published pass *and* after the rollback, while `pidfd_autoreap` passes in
+both. Both were already named unstable in the three-component run.
+
+**The statement for the remaining 123 binaries is stability, not zero change.**
+Of the 125 binaries, 123 keep the same outcome in every pass and in both
+scopes; the two above do not, and they do not because their own plain run is
+not reproducible. The claim is therefore "the publication moves nothing beyond
+two cases that are already unstable", not "no selftest changed".
 too). They are reported as the corpus's own flakiness, not as composition.
 
 ### Why 37 of 250 runs "fail": the classifier is per-binary
