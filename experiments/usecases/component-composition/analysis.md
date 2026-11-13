@@ -4401,9 +4401,12 @@ neither is a composition failure:
 
    **What the three refusals actually refused: a small program, not the component's
 body.** The rejection text carries the verifier's own instruction count, and it
-is 4 for `alloc_pid`, 10 for `filemap_get_entry`, 41 for `loop_add` — against
-`change_page_attr_set_clr`'s 128 frames and the multi-hundred-instruction bodies
-these components are. Their verifier logs say so in words:
+is 4 for `alloc_pid`, 10 for `filemap_get_entry`, 41 for `loop_add`. The
+component's own prepared object for `alloc_pid`
+(`agent-allocpid-20261112/candidate/…/prepared/object-0.o`) disassembles to
+**307** instructions, so the four the verifier counted are not that body — they
+are a smaller submission, consistent with the "no entry binding" line below.
+Their verifier logs say so in words:
 
 ```
 trusted kernel tier: no resident native target; no entry binding
