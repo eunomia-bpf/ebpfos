@@ -5518,6 +5518,37 @@ implementation is `idioms/hardware_fences.cpp`. What remains true from that
 section is only the comparator's raw count — `missing mfence:2` for these
 entries — which measures mnemonic loss, not barrier loss.
 
+### A compiled body that returns with interrupts still disabled
+
+While checking whether the comparator's other "missing" counts are the same
+mnemonic false positive as `mfence`, one of them turns out to be real.
+`__down_trylock_console_sem` (`kernel/printk/printk.c:318`) must do
+`printk_safe_enter_irqsave(flags) … printk_safe_exit_irqrestore(flags)`. The two
+bodies:
+
+| | native (`0xffffffff812ad3f0`) | compiled (`0xffffffff81ba1b20`) |
+|---|---|---|
+| before | `pushf` `…d3f1` | — |
+| disable | `cli` `…d3f3` | `cli` `…1b3d` |
+| call | `down_trylock` `…d402` | `down_trylock` `…1b5e` |
+| restore | **`sti` `…d414`** | **absent** |
+| return | `ret` `…d416` | `ret` `…1b78` |
+
+`nm -n` gives the compiled entry's extent as `0xffffffff81ba1b20`–`…1b80` (the
+next symbol starts at `…1b80`), so the whole body is 0x60 bytes and the `ret`
+at `…1b78` is its last instruction — there is no `sti` beyond it to find. So this
+body **returns with the interrupt flag still clear**, where native re-enables it:
+the `irqrestore` half of the idiom was not lowered.
+
+This is a candidate for how a boot can arrive at `cpa_flush` with IF clear, and
+it is a different kind of statement from the `mfence` withdrawal above: that
+one compared mnemonics and found nothing missing, while this one compares the
+**whole body** and finds the restore absent. What it does not yet show is
+reachability — whether this function is called on the path from `start_kernel`
+to `mark_rodata_ro` in a boot that panics. It is called from
+`down_trylock_console_sem()`, i.e. wherever printk competes for the console
+lock, and the panic's own `kernel BUG at …` line proves printk ran.
+
 ### The still-open question: what clears IF, and the candidates for it
 
 **Where I had pointed the reader was wrong, and the correction narrows the
