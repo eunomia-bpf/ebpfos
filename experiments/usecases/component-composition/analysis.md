@@ -5912,6 +5912,15 @@ can reach back that far is `earlycon`; job 763 boots the same artifact with
 without `earlycon`, job 762, is queued too and would only show warnings emitted
 after `:1112`.)
 
+**But the warning need not be that early, and an inference of mine was wrong.**
+The panic log prints `kernel BUG at …` immediately after `Booting from ROM..`
+with nothing before it, which first suggested the trap precedes `console_init()`.
+It does not: the trace puts it in `kernel_init` → `mark_rodata_ro`, long after
+`:1112`, and the reason there is no earlier text is simply `loglevel=3`
+suppressing `pr_info`. So `earlycon` is not needed for *this* warning unless the
+warning itself is earlier than `console_init` — which is unknown. `loglevel=8`
+alone (job 762) may well be enough, and job 763 covers the case where it is not.
+
 The trap is not pinned to one CPU either: across 297 sampled panics the panic
 line reads CPU 0 at 105, 1 at 63, 2 at 76, 3 at 53 — so it hits whichever CPU is
 completing that phase of boot, which is what a boot that dies while several CPUs
