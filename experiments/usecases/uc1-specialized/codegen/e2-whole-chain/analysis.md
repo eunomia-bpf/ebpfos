@@ -255,3 +255,32 @@ the remaining iterator state and dispatch disappear. Final ordinary admission,
 every-file correctness and paired measurements remain on the file systems
 configuration against its own Native; the whole-image headroom threshold
 does not substitute for the sparse method's measured generic cost.
+
+Exposing the complete configured lib/iov_iter.c translation unit removes the
+remaining local iterator object, but grows the specialized root from 179 to
+377 BPF slots and from 104 to 112 frame bytes (job 587). It provides neither a
+static size improvement nor a measured performance gain. A focused upstream
+Os versus O2 comparison of that same source is queued separately; the default
+production compiler is unchanged. Job 590 repeats normal loading with the
+updated sole Native kernel 9cd6d3bb6. Generic still refuses a scalar read after
+49 instructions, and the iterator-fused specialized arm after 9. Neither
+executes or publishes the new method body.
+
+The new-pin fixed sample first failed before KVM because an expanded fixture
+set applied an entry-only metadata assertion to a read now located in its
+callee. Its expected vector also omitted the added guarded original, and
+the byte-swap negative lacked a C pointer cast. Commit badc75c470 repairs
+those fixture defects without weakening negative expectations. The repaired
+sample (job 588) reaches KVM: 31 of 33 actual verdicts match. The full-width
+address-copy and address-add positives, cases 27 and 32, still reject; every
+negative matches. Their complete traces show option B followed by option A's
+probe-safe scalar read outside the nominal BTF field view, then refusal of
+the loaded word's dereference. In check_ptr_to_btf_access, that read sets the
+existing probe_scalar flag, while option B has already promoted the source
+pointer's trust. The later address-word marker requires PTR_UNTRUSTED on the
+saved source type and therefore loses this origin. The proposed generic
+relaxation is to retain the same full-width component read's address origin
+when the existing probe_scalar flag is true, as well as when the saved source
+is untrusted. All width/copy negative controls remain. Kernel/probe changes
+remain with VERIFIED under the coordinator's 07:40 instruction; these runs
+establish a reproduced refusal and its traced condition, not a validated fix.
