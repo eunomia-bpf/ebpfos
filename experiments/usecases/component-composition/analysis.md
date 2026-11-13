@@ -4484,3 +4484,23 @@ more guest time and no additional claim: the question is whether a publication
 changes any binary's behaviour relative to its own baseline, and one round
 answers it. The cancellation is recorded here rather than hidden; 718 produced
 no result.
+
+### A note for whoever runs these next: the guests are not CPU-pinned
+
+`scoped_cases.py` and `scoped.py` both call `guest(...)` without a CPU
+affinity, so each 4-vCPU guest competes with every other lane's guest at the
+scheduler's discretion. Three runs of this experiment paid for that:
+
+| run | wall | CPU time | what happened |
+|---|---|---|---|
+| `scoped-kst-20261113` | 33 min | — | ran while the host was quiet; its 2 passes completed |
+| `scoped-kst-four-20261113` (718) | 65 min | 18:56 | cancelled at ~0.2 core; 5 passes, no result |
+| `scoped-kst-four2-20261113` (728) | > 60 min | 10:36 at 44 min | 3 passes, oscillating between 0.03 and 0.5 core |
+
+The pattern is not a property of the guest: other lanes' `qemu-system` at
+~198 % each, or `bpf-codegen` at ~87 % per process, take the cores and the
+guest's four vCPUs get the remainder. Pinning each guest to its own CPU set
+(`taskset` or `-smp` plus affinity) would make a run's duration predictable
+instead of a function of what else is running. This is recorded rather than
+changed mid-run, because a change to the runner makes the runs either side of
+it incomparable.
