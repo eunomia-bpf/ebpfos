@@ -4451,3 +4451,19 @@ both runs. Adding `loop_add` to the published set moved no case's outcome, in
 either scope, before a publication, during any of them, or after a rollback.
 That is the composition claim's strongest available statement in this corpus:
 the fourth component is not merely tolerated, it is invisible to the 214 cases.
+
+### The selftest re-run: five passes cut to the three KOPS requires
+
+`scoped-kst-four-20261113` (job 718) ran `--rounds 2`, which is five passes
+(`plain`, then two publications each with a rollback). Under load average 36–42
+its guest advanced at roughly 0.05–0.23 of a core and reached only 18:56 of CPU
+in 65 minutes, so it was cancelled and re-run as
+`scoped-kst-four2-20261113` (job 728) with `--rounds 1` — `plain`,
+`published-0`, `rolledback-0`, which is exactly the structure KOPS asked for: a
+baseline before the publication and a pass after its rollback.
+
+The extra two passes would have added a second independent publication at 40 %
+more guest time and no additional claim: the question is whether a publication
+changes any binary's behaviour relative to its own baseline, and one round
+answers it. The cancellation is recorded here rather than hidden; 718 produced
+no result.
