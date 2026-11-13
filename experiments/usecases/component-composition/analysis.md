@@ -4766,3 +4766,18 @@ the queue key still held by the previous run's queue, because the binary
 returns early on the skip without removing it. So the first run in a scope
 decides what the rest report, and none of the six says anything about the
 composition.
+
+### Queueing the measurement instead of waiting to catch a quiet moment
+
+A composition-cost run takes about 90 seconds of guest time, so the recorded
+quiet-window condition (load below ~2, zero `qemu-system`) is a moment to
+catch, not a cost to plan for. `composed-perf-20261113d` (job 740) is
+therefore queued in the `heavy` group with **12 pairs** instead of 8: it starts
+whenever admission finds the host able, and it reports each mode's `ratio_cv`,
+so a window that turns out busy labels itself rather than being mistaken for a
+result.
+
+Twelve pairs rather than eight is the other half of the same point. The
+unresolvable mode has been `file-fault` in every run, with one pair far above
+the rest; more pairs both narrow the median's interval and make the outlier
+visible as one pair among twelve rather than one among eight.
