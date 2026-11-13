@@ -5190,14 +5190,25 @@ two distinct symbols for one source function — `set_memory_nx` and
 `change_page_attr_set_clr__batch_003_entry_1156` — and both start with ordinary
 code.
 
-One further fact worth having: `kernel_init_freeable` has six compiled
-fragments in this image, and two of them (`…_2_1`, `…_3_1` at
-`0xffffffff82fa8fd1`/`0xffffffff82fa8ff2`) are `WARN` sites that go through
-`call __SCT__WARN_trap` — the static-call form of `WARN()`. That function is
-where `local_irq_disable()` (`init/main.c:984`) and the restore
-(`local_irq_enable()`, `:1103`) live, so it is the natural place to look for a
-lost restore; the `WARN(!irqs_disabled(), ...)` at `:1100` is one of the two
-fragments itself.
+**Where I had pointed the reader was wrong, and the correction narrows the
+search rather than widening it.** I wrote that `local_irq_disable()`
+(`init/main.c:984`) and the restore (`:1103`) sit in `kernel_init_freeable`
+and that the `WARN(!irqs_disabled(), …)` at `:1100` was one of its compiled
+`WARN` fragments. KOPS checked the source and both halves are off:
+
+- `:984`/`:1103` are in **`start_kernel`** (defined `init/main.c:972`);
+  `kernel_init_freeable` is defined at `:1629`, a different function.
+- `kernel_init_freeable` contains **no `WARN` at all** in source, so its two
+  `call __SCT__WARN_trap` fragments (`0xffffffff82fa8fd1`, `0xffffffff82fa8ff2`)
+  cannot be the early-interrupt warning. Their `__bug_table` entries carry
+  `flags 0x913` = `WARN | ONCE | taint` and resolve into the prologue region,
+  which matches the inlined `REFCOUNT_WARN` of `lib/refcount.c:11`
+  (`WARN_ONCE(1, "refcount_t: …")`), not `:1100`.
+
+So the lost-restore question belongs to **`start_kernel`** — which does have
+six compiled fragments in this image (`__bpf_native_start_kernel_*`) — and to
+any `irqsave`/`irqrestore` user reached before `mark_rodata_ro`, not to
+`kernel_init_freeable`.
 
 The `BUG` transport itself works here, which closes the other half of KOPS's
 question: the machine printed `kernel BUG at <symbol>+<offset>` with
