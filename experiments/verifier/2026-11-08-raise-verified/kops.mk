@@ -242,10 +242,14 @@ kops-readonly-subset:
 	  --assembly-prepared $(RAW)/kops-lea-subset-20261113-literal-cohorts/plan/export \
 	  --assembly-memory-mib $(or $(KOPS_MEMORY_MIB),2048) --assembly-load-jobs $(or $(KOPS_LOAD_JOBS),0) \
 	  --output $(RAW)/kops-readonly-subset-$(KOPS_RUN)
-.PHONY: kops-fault-read-controls kops-call-prepared-subset
+.PHONY: kops-fault-read-controls kops-fault-write-controls kops-call-prepared-subset
 kops-fault-read-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
 	  --tree $(T) --kops-controls --kops-family fault_read --output $(RAW)/kops-fault-read-controls-$(KOPS_RUN)
+
+kops-fault-write-controls:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --kops-controls --kops-family fault_write --output $(RAW)/kops-fault-write-controls-$(KOPS_RUN)
 kops-call-prepared-subset:
 	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
 	  --tree $(T) --assembly-group $(RAW)/kops-ranking-$(KOPS_RUN) --baseline $(KOPS_COMPARE_BASELINE) \
