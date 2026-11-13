@@ -4881,7 +4881,7 @@ is not under the harness's control. Native does not have the construct at all:
 `native.vmlinux`'s `change_page_attr_set_clr` is plain code with no
 `_batch_000_entry_1005_*` specializations.
 
-A retry therefore has a real chance of completing, and job 742 is one: the same
+A retry therefore has a real chance of completing, and job 744 is one: the same
 cost measurement, submitted again, with its own `ratio_cv` to say whether the
 window it landed in was usable.
 
