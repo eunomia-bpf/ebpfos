@@ -5859,11 +5859,20 @@ is carried almost entirely by `RBX`, which is unique per call (315 distinct).
 That makes the pairing correct here, but it means `RSP` and thread do not
 independently corroborate it.
 
-And, as KOPS notes, the interval between the call and the check is **not fully
-resolved**: `after_call` was not observed in this boot, so between `call *%rbx`
-returning and the flag being tested sit `do_trace_initcall_finish` and the
-preemption bookkeeping. The 26 transitions show the flag changes somewhere in
-that interval; they do not show which instruction changes it.
+And, as KOPS notes, the interval between the call and the check was **not
+resolved in that boot**, because `after_call` was not observed there. It has since
+been resolved, in **one boot**, by job 779:
+
+| site | IF set | IF clear |
+|---|---|---|
+| `after_call` (`0xffffffff81206a30`) | 287 | **28** |
+| the check (`0xffffffff81206b1e`) | 287 | **28** |
+
+and pairing the two by callee over all 315 gives **zero differences**. So the
+flag on **return from the callback** is already the flag the check sees:
+`do_trace_initcall_finish` and the preemption bookkeeping change nothing, and the
+28 clear states were produced **by the callback itself**. That is the split KOPS
+asked for, obtained without crossing boots.
 
 **And the 26 are the functions the warnings named.** Resolving each `RBX` gives
 `__initstub__kmod_signal__453_228_init_sigframe_sizeearly`,
