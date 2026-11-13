@@ -3386,7 +3386,7 @@ What exists in this checkout:
 | source | state |
 |---|---|
 | `raw/specialization/perfile/pf-20261110/perfile.csv` | 108 rows, but its `specialized/selected/disk` rows report `short_reads 1048576` — one short call per loop iteration with `value 1048576` delivered, so the column is counting calls, not short reads there |
-| `raw/specialization/perfile/perfile-regression2..9-20261112/` | each has `00-generic/` and `00-stock/` guest output and **no `perfile.csv`**: the `file-read-pair` row is absent from every `selected-*.csv.gz`, so `collect_pair` could not derive rows |
+| `raw/specialization/perfile/perfile-regression2..9-20261112/` | each has `00-generic/` and `00-stock/` guest output and **no `perfile.csv`**, and the cause is in the run itself: `before`, `after` and both `peer-*` stages each print one `file-read-pair` row, while `selected-0` and `selected-1` print none and their `selected-*.rc` is **1** with `pipeline_bugs 1` in the loader header. The specialised arm's loader failed, so its workload never ran and `collect_pair` could not derive rows. |
 | `/tmp/cells.csv` | a one-off from 11-12 16:58, not reproducible |
 
 So the criterion stays `unknown` for the composition pair, and the paper must
