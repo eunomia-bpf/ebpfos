@@ -582,7 +582,9 @@ Raw evidence is `raw/kops-fidelity-20261113-native-live/`.
 The verifier-only source comparison reuses job 699's exact prepared objects,
 frame plans and constant pools, without re-extraction or recompilation. Its
 baseline is that same 3,704-entry cohort's 226 verified entries. This comparison
-is still running at publication; no further source gain is claimed until its
-final per-entry results arrive. The earlier completed 226 and descriptor 7
-figures remain separate cohort observations, and the complete-corpus number
-remains 10,308 / 29,422.
+completed in 214 seconds: **377 verified, 3,290 rejected, 37 incomplete and zero
+infrastructure failures**. It adds **151 verified entries with zero losses**.
+The 377 is the new cumulative result for this cohort, not an additional gain.
+[native-liveness-subset.csv](native-liveness-subset.csv) retains every paired
+verdict. The separate descriptor cohort remains 7 / 21, and neither result is
+added to the complete-corpus number, which remains 10,308 / 29,422.

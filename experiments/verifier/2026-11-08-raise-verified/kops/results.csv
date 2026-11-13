@@ -52,3 +52,4 @@ c5a9eba44c,699,percpu_regression_controls,10,6,6,4,0,0,4,pass
 c5a9eba44c,699,descriptor_incident_source_subset,21,,7,14,0,0,14,7_verified_gains_zero_losses_mixed_cohort
 c5a9eba44c,699,inc_dec_incident_source_subset,3704,,226,3452,26,0,289,226_verified_gains_zero_losses_mixed_cohort
 ea190d02c4,703,absolute_gs_live_result_controls,18,12,12,6,0,0,5,pass
+ea190d02c4,703,native_liveness_inc_dec_source_subset,3704,,377,3290,37,0,214,151_additional_verified_zero_losses_same_prepared_cohort
