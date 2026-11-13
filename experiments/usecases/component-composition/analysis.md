@@ -4688,10 +4688,24 @@ publication effect — they differ from each other in the **plain** pass:
 ```
 plain        ipc__msgque   L silent  R failed   right: not ok Can't create queue: -ENOSPC
 plain        pidfd__pidfd_autoreap_test  L failed R failed
-              only_left : not ok global.autoreap_no_new_privs_unset | not ok global.autoreap_signaled | ...
-              only_right: not ok global.autoreap_basic | not ok global.nnp_sets_no_new_privs | ...
+              left : not ok 6 global.autoreap_signaled | not ok 12 global.autoreap_no_new_privs_unset
+              right: not ok 5 global.autoreap_basic    | not ok 10 global.nnp_sets_no_new_privs
 published-0  pidfd__pidfd_autoreap_test  L passed R failed
 ```
+
+The two binaries fail for **different reasons**, and neither is the composition:
+
+- `ipc__msgque` is a **configuration fact** (below): `CONFIG_CHECKPOINT_RESTORE`
+  is unset, so `MSG_COPY` does not exist.
+- `pidfd__pidfd_autoreap_test` is a **race of its own**: the failing assertion
+  is `pidfd_autoreap_test.c:236: autoreap_signaled: Expected 0 (0) !=
+  info.mask & PIDFD_INFO_EXIT (0)` — the child's exit information is not yet
+  visible in `PIDFD_INFO`. Different subtests lose that race in each scope, which
+  is why the failing set differs while both report two failures.
+
+So one of the two moved bins has an absent precondition and the other has a
+timing race, and the per-side movements follow from those, not from the
+publication.
 
 So before anything is published, one scope cannot create a message queue
 (`-ENOSPC`) and the other can, and `pidfd_autoreap` fails *different subtests*
