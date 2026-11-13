@@ -10,3 +10,8 @@ kernel,run,family,entries,expected_verified,actual_verified,rejected,incomplete,
 16ad7509b3,652,lea_source_subset,206,,29,62,26,89,57,29_verified_gains_zero_losses
 90628abb31,653,rmw_controls,10,6,6,4,0,0,4,pass
 90628abb31,653,rmw_source_subset,334,,46,261,0,27,18,46_verified_gains_zero_losses
+5ddc1f434e,655,percpu_indirect_controls,10,6,6,4,0,0,5,pass
+5ddc1f434e,655,percpu_indirect_source_subset,822,,316,409,42,55,287,54_additional_verified_zero_losses
+6722da5d98,656,percpu_rmw_controls,10,6,6,4,0,0,4,pass
+6722da5d98,656,alternatives_controls,12,6,6,6,0,0,4,pass
+6722da5d98,656,percpu_rmw_source_subset,334,,59,246,3,26,21,13_additional_verified_zero_losses

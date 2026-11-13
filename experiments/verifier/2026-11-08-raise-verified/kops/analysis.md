@@ -107,6 +107,43 @@ entries. [lea-subset.csv](lea-subset.csv) and [rmw-subset.csv](rmw-subset.csv)
 retain each final verdict. None of these source-subset gains is added to the
 official complete-corpus result.
 
+The typed GS address-operand extension passed the fixed sample and the original
+absolute-GS controls on Native `5ddc1f434e`. The first indirect fixture attempt
+used a forward-declared extern variable, which libbpf rejected before loading.
+Using the compiler's existing opaque empty-record template interface repaired
+that fixture; all ten expected indirect-address verdicts then passed in five
+seconds, including a shared address/output register, a preserved address reused
+by a second read, and refusal of scalar, ordinary-memory, FS and indexed inputs.
+The address capability still comes from resident per-CPU BTF storage.
+
+Native `6722da5d98` then passed the fixed sample, the earlier read/update
+controls, ten per-CPU update controls and twelve alternative controls. The
+alternative proof admits every feature arm only when the original and
+replacement bytes preserve register/stack state. It resolves local rel32
+records, respects instruction boundaries, and admits identical or disjoint
+patch intervals. Invalid bounds, a middle-of-instruction site, partial overlap,
+an external patch site, a direct-call transformation flag and HLT are refused.
+All twenty-two new update/alternative verdicts matched expectations in four
+seconds per group. Native bytes and Linux's feature patching remain unchanged.
+
+| Reused source cohort | Earlier verified | New verified | Additional gains | Losses | Seconds |
+|---|---:|---:|---:|---:|---:|
+| GS reads, 822 entries, Native 5ddc1f434e | 262 | 316 | 54 | 0 | 287 |
+| Scalar updates, 334 entries, Native 6722da5d98 | 46 | 59 | 13 | 0 | 21 |
+
+The GS result retains 409 rejected, 42 incomplete and 55 infrastructure entries;
+the update result retains 246 rejected, three incomplete and 26 infrastructure
+entries. [percpu-indirect-subset.csv](percpu-indirect-subset.csv) and
+[rmw-percpu-subset.csv](rmw-percpu-subset.csv) retain every final comparison.
+The original full-census baseline had zero verified entries in both cohorts.
+These new cumulative cohort results replace their earlier 262 and 46 figures
+when discussing that cohort; they must not be added to those earlier figures.
+
+The initial alternatives source intersection restricted every other source
+opcode to the already-implemented set and selected only one entry. The affected
+incident cohort is now selected automatically from every definition carrying
+CLAC, STAC or LFENCE, including mixed source forms; its final result is pending.
+
 Limits: source/context options B and D remain assumptions. The returning UD2
 continuation preserves the interrupted register/stack state; fatal traps are
 conservatively given fallthrough. IF/AC and ordering effects remain in the
