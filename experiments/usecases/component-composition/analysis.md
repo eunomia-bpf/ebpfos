@@ -5868,7 +5868,21 @@ been resolved, in **one boot**, by job 779:
 | `after_call` (`0xffffffff81206a30`) | 287 | **28** |
 | the check (`0xffffffff81206b1e`) | 287 | **28** |
 
-and pairing the two by callee over all 315 gives **zero differences**. So the
+and pairing the two by callee over all 315 gives **zero differences**. Job 780 then
+armed all four sites in **one boot** (946 stops, counts identical to the separate
+runs) and yielded **315 complete per-callee triples**:
+
+| `before_call` | `after_call` | check | callees |
+|---|---|---|---|
+| clear | clear | clear | 2 |
+| **set** | **clear** | **clear** | **26** |
+| set | set | set | 287 |
+
+So the change is **between `before_call` and `after_call`** — inside the
+callback — and `after_call` → check never changes the flag (only `0→0` and
+`1→1` appear). This is a single-boot measurement of the transition, not a
+difference between runs, and it names the interval exactly: the callback's own
+body, not `do_trace_initcall_finish` and not the bookkeeping. So the
 flag on **return from the callback** is already the flag the check sees:
 `do_trace_initcall_finish` and the preemption bookkeeping change nothing, and the
 28 clear states were produced **by the callback itself**. That is the split KOPS
