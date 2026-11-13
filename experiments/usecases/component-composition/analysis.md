@@ -5787,6 +5787,36 @@ them as "nothing was registered"; that was inverted.) So the final initcall
 before `mark_rodata_ro` leaves the flag clear too, and it is the mechanism that
 installs the image's own kfuncs, which succeeded.
 
+### The initcall trace, as it actually ran
+
+KOPS asked for a trace of the generic sites with the shared observer. Job 768
+ran it: all four breakpoints armed (`arm_reply OK` at `0xffffffff81206a2e`,
+`…a30`, `…b1e`, `0xffffffff81b8039f`) and the boot then hit **64 stops**, every
+one at `0xffffffff81206a2e` — the `call *%rbx` — with `EFLAGS` bit 9 **set**,
+all on one vCPU, and every one calling the **same** function,
+`0xffffffff82faca90` = `__initstub__kmod_core__518_2280_init_hw_perf_eventsearly`.
+
+Three things this establishes, and one it does not:
+
+- The three-site comparison is **mechanically possible** in this image: hardware
+  breakpoints are available at all four addresses, including the BUG.
+- At the call site, the flag is **set** — so the clear happens *inside or after*
+  the call, not before it.
+- The breakpoint at `…a2e` caught the initcall entry correctly (`call *%rbx` is
+  the indirect initcall).
+- It does **not** show what `after_call` or `if_check` saw: those two sites never
+  fired. They are 2 and 240 bytes after the first, and a hardware breakpoint on
+  an immediately-following address is shadowed by the one at the call — so a
+  sequential arm cannot observe all three in one run. Reaching them needs either
+  separate boots per site, or one boot with only the check armed.
+
+Two defects in my own probe, both fixed after the run: the stop reader was
+missing in the first attempt (job 767 halted at the first breakpoint with nobody
+to continue it), and the register decode used `register_number()` as a byte
+offset when the annex packs 8-byte values at 4-byte declared widths. Decoding the
+recorded blobs properly gives `rbx = 0xffffffff82faca90`, which is the initcall
+we expect — so the capture was sound and only the reader was wrong.
+
 **What the warning does and does not localise.** KOPS read the checker at
 `0xffffffff81206b1e`: `pushf`/`pop %rdi`, then `and $0x200`/`test`/`jne
 0xffffffff81206b54`, with the repair `sti` at `0xffffffff81206b4a` — so it does
