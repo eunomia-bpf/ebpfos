@@ -4927,6 +4927,35 @@ natives, so the population is about 8,700 trapping stubs.
 A second sample of 120 of the same population gives 65 trapping (54 %), with
 the same mix, so it is ~half the image and not a property of one naming family.
 
+**Within one function the split is exact, not random.** Every
+`.__bpf_native_change_page_attr_set_clr*` symbol in the image, grouped by its
+copy suffix (11 batches, 41 copies per suffix):
+
+| copy suffix | first instruction | count |
+|---|---|---|
+| `_0_1` | `ud2` | 41 |
+| `_1_1` | `ud2` | 41 |
+| `_3_1` | `ud2` | 41 |
+| `_0_3` | code | 41 |
+| `_1_3` | code | 41 |
+| `_3_3` | code | 41 |
+| `_4_1` | code | 41 |
+| `_4_2` | code | 41 |
+
+123 copies trap and 205 are code, and *which* copies trap is fixed by the
+suffix, not by chance. Meanwhile the compiled bodies themselves —
+`__ebpfos_scalar_computation.__change_page_attr_set_clr.{1,2,3}__batch_…` and
+the unsuffixed one — all start with real code (`nopl`).
+
+That is the shape of a **binding** problem rather than a compilation one: the
+body exists and has code, and a particular set of exported copies points at a
+trap instead. (KOPS, 2026-11-13, reads it the same way: a whole-entry `ud2`
+before any native operation points at an unvisited subprogram, an exported copy
+or an entry binding, since `restore_kop_proof_regions` marks trusted
+preparations as fully seen.) The cause is left open here — the coercion
+candidate KOPS raised, and the visit/export mapping, both still need the
+BPF-before/after comparison KOPS asked for before either is asserted.
+
 **The four components are not in the trapping set.** Their exported bodies
 start with real code, not `ud2`:
 
