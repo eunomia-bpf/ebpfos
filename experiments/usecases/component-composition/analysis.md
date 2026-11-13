@@ -4399,7 +4399,26 @@ neither is a composition failure:
    rows — 26,157 such rows exist in the batches, so the field is present and
    populated, and it was my earlier key that was wrong):
 
-   **A verifier change that targets exactly these refusals is in the tree and not
+   **What the three refusals actually refused: a small program, not the component's
+body.** The rejection text carries the verifier's own instruction count, and it
+is 4 for `alloc_pid`, 10 for `filemap_get_entry`, 41 for `loop_add` — against
+`change_page_attr_set_clr`'s 128 frames and the multi-hundred-instruction bodies
+these components are. Their verifier logs say so in words:
+
+```
+trusted kernel tier: no resident native target; no entry binding
+trusted kernel tier: safety proof skipped
+```
+
+So the tier column records the verdict on a **submission with no entry binding**,
+where the safety proof never ran, rather than a refusal of the component's own
+lowered code. That is consistent with the tier being the loader's fallback path,
+and it is a different statement from "the verifier examined this body and
+rejected it". Both readings agree that none of the three was proved; they differ
+on what was examined, and the counts say it was a 4-, 10- or 41-instruction
+program.
+
+**A verifier change that targets exactly these refusals is in the tree and not
 yet measured.** Kernel `6d231fed42` ("a component's full-word load and
 kernel-address immediate are addresses") supplies two generic relaxations:
 a full-word read out of a component's own object memory now marks the result an
