@@ -144,6 +144,15 @@ kops-thunk-subset:
 	  --tree $(T) --assembly-group $(RAW)/kops-ranking-$(KOPS_RUN) --baseline $(KOPS_BASELINE) \
 	  --assembly-opcode '*' --assembly-requires CALL64pcrel32 \
 	  --assembly-reprepare --output $(RAW)/kops-thunk-subset-$(KOPS_RUN)
+.PHONY: kops-cpu-controls kops-cpu-subset
+kops-cpu-controls:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --kops-controls --kops-family cpu --output $(RAW)/kops-cpu-controls-$(KOPS_RUN)
+kops-cpu-subset:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --assembly-group $(RAW)/kops-ranking-$(KOPS_RUN) --baseline $(KOPS_BASELINE) \
+	  --assembly-opcode '*' --assembly-requires MOV64rc,MOV64cr,WBINVD \
+	  --assembly-reprepare --output $(RAW)/kops-cpu-subset-$(KOPS_RUN)
 .PHONY: kops-fidelity
 kops-fidelity:
 	PYTHONPATH=$(CURDIR) $(PYTHON) tools/componentizer/whole_kernel/native_sequence_kvm.py \

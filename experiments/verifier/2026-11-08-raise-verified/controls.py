@@ -131,7 +131,7 @@ def kops_controls(tree, output, family='ud2'):
              'arithmetic':'kops_arithmetic_controls.c','ports':'kops_port_controls.c',
              'exchange':'kops_exchange_controls.c','conditions':'kops_condition_controls.c',
              'literal_binding':'kops_literal_binding_controls.c','bits':'kops_bits_controls.c',
-             'thunks':'kops_thunk_controls.c'}[family]
+             'thunks':'kops_thunk_controls.c','cpu':'kops_cpu_controls.c'}[family]
     cases=range({'alternatives':12,'literals':6,'msr_fault':8,'arithmetic':18,'conditions':8,
                  'literal_binding':5,'bits':16,'thunks':8}.get(family,10))
     definitions=[]
@@ -276,6 +276,7 @@ def kops_controls(tree, output, family='ud2'):
               else ['verified']*5 if family=='literal_binding'
               else ['verified']*12+['rejected']*4 if family=='bits'
               else ['verified']*2+['rejected']*6 if family=='thunks'
+              else ['verified']*7+['rejected']*3 if family=='cpu'
               else ['verified']*6+['rejected']*4)
     actual=[row['status'] for row in rows]
     (output/'receipt.json').write_text(json.dumps(dict(expected=expected,actual=actual),indent=2)+'\n')
@@ -498,7 +499,7 @@ def main():
     parser.add_argument('--assembly-requires')
     parser.add_argument('--assembly-reprepare', action='store_true')
     parser.add_argument('--kops-controls', action='store_true')
-    parser.add_argument('--kops-family', choices=('ud2','percpu','preserving','lea','rmw','percpu_indirect','percpu_rmw','alternatives','literals','architectural','msr_fault','flags','arithmetic','ports','exchange','conditions','literal_binding','bits','thunks'), default='ud2')
+    parser.add_argument('--kops-family', choices=('ud2','percpu','preserving','lea','rmw','percpu_indirect','percpu_rmw','alternatives','literals','architectural','msr_fault','flags','arithmetic','ports','exchange','conditions','literal_binding','bits','thunks','cpu'), default='ud2')
     args = parser.parse_args()
     if args.aot_lifetime:
         aot_lifetime(args.tree.resolve(), args.output.resolve())
