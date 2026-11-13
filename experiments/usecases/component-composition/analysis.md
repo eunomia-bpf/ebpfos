@@ -2896,3 +2896,19 @@ address the metadata reports and the address the substitution patches, which
 appears when a program's JIT image is small and not page-aligned. That is the
 statement to fix for the third family, and it explains why `alloc_pid` and
 `filemap_get_entry` were unaffected.
+
+**Re-measured on the kernel with VERIFIED's `bpf_jit_aot` allocation fix**
+(`16ad7509b3`, image rebuilt 04:21, `agent-three3-20261113`, two rounds):
+12 of 12 phases published and restored, and the loader's own lines are now
+
+```
+jit  alloc_pid          6   ffffffffa0400000  4096  btf_function
+jit  filemap_get_entry  20  ffffffffa0400000  4096  btf_function
+jit  tcp_ioctl          33  ffffffffa0000174   433  btf_function
+```
+
+The fix moved the small program from `0xa020117c` to `0xa0000174` — the first
+page rather than the thirty-second — but its length is still **433** and its
+address still **not page-aligned**, and its breakpoint still never fires. So
+the allocation-ownership fix is a different defect from this one: the network
+family needs a substitution that reaches a small, page-relative JIT image.
