@@ -3622,3 +3622,32 @@ One file at the pair level is worth noting: `pair-driver-20261113/…/candidate`
 also holds a `drivers/` directory and an `overlay-loop.c.json`, which is the
 build's own overlay record rather than a package; the package is the
 `prepared/` directory that `files.json` names.
+
+### The four-family pair, and the two path traps in building it
+
+`raw/components/pair-four-20261113/pair.json` has C1's four families:
+`scheduler` (`alloc_pid`), `file_systems` (`filemap_get_entry`), `network`
+(`inet_hash_connect`) and `drivers` (`lo_ioctl`), each with the image's body
+and one changed body, eight packages in all, every one resolving to an
+`image.tsv` and its objects.
+
+Two traps cost time and are worth recording, because both look like a working
+pair:
+
+1. **`pair.py` leaves a pair-level `files.json` in the candidate directory
+   that is not the package.** For the driver it names a single
+   `program.o-loop.c` key and, worse, both versions' `files.json` point into
+   the *same* `v6.12` prepared directory, so a reader that trusts it sees one
+   version twice. The real packages are the `prepared/` directories, and they
+   do differ: `object-0.o` is `62db24525925…` in `baseline` and
+   `acc49e80a7a2…` in `candidate`.
+2. **The driver's `candidate` path is two levels above its package.** The
+   other three families' `candidate` is the `prepared/` directory itself,
+   while the driver's points at the release build directory, so the plan sits
+   at `…/candidate/drivers/block/loop.c/prepared/`. A collector that globs
+   `image.tsv` at the recorded path finds nothing and the version looks
+   unbuilt.
+
+Both are fixed in the pair this run uses, and the check that catches them is
+mechanical: for every version, load its `files.json`, confirm every named
+path exists and that `image.tsv` is among the keys.
