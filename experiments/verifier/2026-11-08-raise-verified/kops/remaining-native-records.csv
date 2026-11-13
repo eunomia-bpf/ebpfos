@@ -1,0 +1,21 @@
+entries,mc_opcodes,metadata,segment
+272,LOCK_PREFIX; CMPXCHG64rm; SETCCr; MOVZX32rr8,,
+57,CALL64pcrel32,,
+16,MOV64rr; MOV64mr; MOV64rr; CALL64pcrel32; MOV64rr; CALL64pcrel32; CALL64pcrel32; POP64r; MOV64rr,,
+11,MOVSB; NOOP; NOOP; NOOP,.altinstructions; __ex_table,
+8,INC64m,,GS
+7,MOV16rm,,GS
+7,MOV32rm,,GS
+7,INC32m,,GS
+6,MOV8rm,,GS
+6,OR16mi8,,GS
+6,BTS64mi8,,
+4,XCHG64rm,,
+4,DEC32m,,GS
+4,XADD8rm,,GS
+3,VERWm,,
+3,MOV64rm,__ex_table,
+3,BTR64mr,,
+3,MOV32sr,__ex_table,
+3,OR16mr,,GS
+3,STOSB; NOOP; NOOP; NOOP,.altinstructions; __ex_table,

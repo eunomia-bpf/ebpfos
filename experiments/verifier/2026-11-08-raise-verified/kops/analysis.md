@@ -710,3 +710,49 @@ forms. The focused normal-load controls above establish admission under their
 bounded typed contracts. No full architectural-state or Lean refinement proof
 is claimed. Raw evidence is `raw/kops-{load-controls,load-subset,fidelity}-20261113-load-identity/`.
 The complete-corpus published count remains 10,308 / 29,422.
+
+
+Job 715 supplies an explicit ordinary C object-use site in the four pure-load
+CPU fixtures and includes that value in the returned checksum. This is fixture
+setup, shared by Native and BPF, not a new product-path load or verifier rule.
+The existing Source option B metadata can now establish the harness argument's
+object contract before the native load. All six new load/merge forms execute
+the normally verified program. The same **75 forms, 153,600 comparisons and
+zero mismatches** finish in thirty-three seconds; thirty-two verified forms
+account for **65,536 comparisons**, and forty-three trusted forms for 88,064.
+This supersedes job 712's trusted pure-load observation for these changed
+fixtures; job 712's original evidence and limits remain above. Raw evidence is
+`raw/kops-fidelity-20261113-load-context/`. No source cohort or full-corpus
+confirmation was repeated for this fixture-only change.
+
+To order the next batch, a parallel read-only inspection resolves the fresh
+cohort's native-helper diagnostics to their retained ELF record offsets, then
+uses LLVM MC on those actual record bytes. Of 491 such entry diagnostics,
+489 resolve to retained records (277 distinct byte/metadata forms); two are
+unresolved by this diagnostic join and are excluded from the opcode table.
+This is a cohort diagnostic, not another full-tree census or an admission
+filter. It avoids treating a source template already lowered by the compiler
+as an outstanding native operation.
+
+| Leading actual native record in the refused load cohort | Entries |
+|---|---:|
+| LOCK CMPXCHG64 + SETcc + MOVZX32 | 272 |
+| Direct CALL | 57 |
+| Multi-instruction register/stack/CALL sequence | 16 |
+| MOVSB with alternatives and exception metadata | 11 |
+| GS INC64 | 8 |
+| GS MOV16 | 7 |
+| GS MOV32 | 7 |
+| GS INC32 | 7 |
+
+[remaining-native-records.csv](remaining-native-records.csv) retains the twenty
+leading decoded forms. The next batch prioritizes the comparison/exchange
+family, investigating its scalar-only operand/value rule and typed pointer
+results, with actual old/new values through the ordinary store contract.
+For CMPXCHG, RAX always contains the pre-operation memory value: on success
+it already equals that word, and on failure hardware loads it. That observation
+permits one generic typed transfer, without joining an invented pointer from
+the condition flag. This is a proposed transfer, not a completed proof or a
+claim that all 272 entries share the same remaining operand failure. The
+readonly-LEA identity/extent design is recorded in the lane coordination file
+for the following batch. The complete-corpus count remains 10,308 / 29,422.
