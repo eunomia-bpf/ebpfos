@@ -5006,7 +5006,13 @@ kernel built from the same tree):
 | native body is also `ud2` | 1 (a `BUG()` body) | **0** |
 
 In the larger sample every single one — 38 of 38 — is ordinary code in the
-native build and a trap in the aot image. So the trap is introduced on the aot
+native build and a trap in the aot image.
+
+**And the earlier image did not reach a trap**: job 714's 1.4 MB serial has no
+`ud2` instruction line and no `RIP: 0010`, so its workloads ran without ever
+entering one. The traps exist in the newer image and a boot reaches one; that
+the measurements on the earlier image are unaffected is a fact about which
+bodies the boot entered, not a claim that its image contained no traps. So the trap is introduced on the aot
 side, not inherited from the source. The only case that legitimately traps is
 `BUG_func`, whose whole body is `ud2; leave; ret` in both images, which is what
 a `BUG()` body should be.
