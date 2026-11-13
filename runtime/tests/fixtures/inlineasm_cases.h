@@ -27,8 +27,9 @@ extern struct static_key_false inlineasm_codegen_key;
 	X(exchange_pointer) X(compare_pointer_success) X(compare_pointer_failure) \
 	X(compare_word_success) X(compare_word_failure) X(exchange_add_half) X(and_half) \
 	X(readonly_address) X(readonly_half) \
-	X(fault_read_byte) X(fault_read_double) X(fault_read_error) X(fault_read_checked) \
-	X(fault_write_byte) X(fault_write_half) X(fault_write_double) \
+	X(fault_read_byte) X(fault_read_half) X(fault_read_word) X(fault_read_double) \
+	X(fault_read_error) X(fault_read_checked) \
+	X(fault_write_byte) X(fault_write_half) X(fault_write_word) X(fault_write_double) \
 	X(fault_write_checked) X(fault_write_error)
 #define INLINEASM_DECLARE(name) unsigned long inlineasm_case_##name(struct inlineasm_input *context);
 INLINEASM_CASE_LIST(INLINEASM_DECLARE)
@@ -174,6 +175,8 @@ INLINEASM_FN inlineasm_case_##name(struct inlineasm_input *input) \
  * transfer. The checked forms cover fault recovery and unsigned errno use.
  */
 INLINEASM_FAULT_READ(fault_read_byte, "__get_user_nocheck_1", &input->words[1])
+INLINEASM_FAULT_READ(fault_read_half, "__get_user_nocheck_2", &input->words[1])
+INLINEASM_FAULT_READ(fault_read_word, "__get_user_nocheck_4", &input->words[1])
 INLINEASM_FAULT_READ(fault_read_double, "__get_user_nocheck_8", &input->words[1])
 INLINEASM_FAULT_READ(fault_read_error, "__get_user_8", 0)
 INLINEASM_FAULT_READ(fault_read_checked, "__get_user_1", input->value)
@@ -190,6 +193,7 @@ INLINEASM_FN inlineasm_case_##name(struct inlineasm_input *input) \
 }
 INLINEASM_FAULT_WRITE(fault_write_byte, "__put_user_nocheck_1", &input->words[0])
 INLINEASM_FAULT_WRITE(fault_write_half, "__put_user_nocheck_2", &input->words[0])
+INLINEASM_FAULT_WRITE(fault_write_word, "__put_user_nocheck_4", &input->words[0])
 INLINEASM_FAULT_WRITE(fault_write_double, "__put_user_nocheck_8", &input->words[0])
 /* Checked kernel addresses clamp to -1: both the errno and unchanged word
  * are observations. The unchecked null address exercises its fault arm.
