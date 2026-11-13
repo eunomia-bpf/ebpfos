@@ -3486,3 +3486,22 @@ satisfied by run 682's quiet-host measurement plus this run's independent
 confirmation that nothing exceeds its noise floor, and a third run at the
 freeze with the balanced order and the switch time separate is what should be
 quoted as the final number.
+
+### The applications, from the run's own process record
+
+The claim says two **unmodified** applications under load. The run's snapshots
+say it directly rather than by description, taken at the start and at the end
+of `agent-net6-20261113`:
+
+| | start (`both-before`) | end (`both-after`) |
+|---|---|---|
+| guest uptime | 2.46 s | 757.64 s |
+| left application | pid 85 | pid 85, `busybox` |
+| left progress rounds | 3 | **151,944** |
+| left stream items | 3 | **62,529** |
+
+So the application is BusyBox by its own `/proc/<pid>/comm`, its pid is
+unchanged from 2.46 s to 757.64 s, and it completed 151,944 file-and-syscall
+rounds while 18 publications came and went. "Under load" is that counter, not
+a description: the load continued across every phase, and the identical pid
+and start time is what `application_restart` asserts (18 of 18).
