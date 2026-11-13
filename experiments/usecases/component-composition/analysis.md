@@ -4427,9 +4427,16 @@ kernel-address immediate are addresses") supplies two generic relaxations:
 a full-word read out of a component's own object memory now marks the result an
 address (511 census entries dereference such a word), and a lowered function
 naming a kernel global by link-time address arrives as an address (315 entries).
-The first is the shape of `alloc_pid`'s `trusted_ptr_or_null_` refusal and of
-the `pointer_provenance` class generally, which is the largest in this image at
-13,951 of 26,157. VERIFIED's job 757 measures the affected field group on that
+The first is the shape of the `pointer_provenance` class generally, which is
+the largest in this image at 13,951 of 26,157. It does **not** obviously cover
+`alloc_pid`, though: `trusted_ptr_or_null_` is a **register type**
+(`PTR_TO_BTF_ID_OR_NULL`), and the canonical case is upstream's own
+`raw_tp_null_fail.c`, whose two programs are annotated `R1 invalid mem access
+'trusted_ptr_or_null_'` — a null-able BTF pointer dereferenced without a null
+test. The relaxation sets `address_word` on a **scalar** register
+(`verifier.c:9486`), so it applies to a different shape than a nullable
+pointer's type. Whether it reaches this refusal is therefore open; only a re-run
+on `6d231fed42` answers it. VERIFIED's job 757 measures the affected field group on that
 kernel and is **queued, not finished**. So the tier column below is measured on
 the kernel before those relaxations, and a re-run on `6d231fed42` could move
 some of the three trusted verdicts to verified. The column is stated as
