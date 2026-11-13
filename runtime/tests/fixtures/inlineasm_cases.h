@@ -17,7 +17,8 @@ extern struct static_key_false inlineasm_codegen_key;
 	X(x87_abs) X(x87_add) X(x87_generic) X(x87_push) X(x87_sincos) X(x87_status) \
 	X(x87_aliases) X(x87_extended) X(x87_extended_goto) X(indirect_call) X(modifier_fallback) \
 	X(full_register_name) X(x87_input_goto) X(aligned_frame) X(alignstack) X(frame_addresses) \
-	X(bit_scan) X(bit_reverse) X(bit_leading) X(bit_test)
+	X(bit_scan) X(bit_reverse) X(bit_leading) X(bit_test) \
+	X(preserving_thunk) X(preserving_notrace_thunk)
 #define INLINEASM_DECLARE(name) unsigned long inlineasm_case_##name(struct inlineasm_input *context);
 INLINEASM_CASE_LIST(INLINEASM_DECLARE)
 #undef INLINEASM_DECLARE
@@ -45,6 +46,20 @@ INLINEASM_FN inlineasm_case_bit_scan(struct inlineasm_input *input)
 	asm volatile("tzcntq %1,%0" : "=r"(result) : "r"(input->value | 1) : "cc");
 	input->words[0] = result;
 	return result;
+}
+INLINEASM_FN inlineasm_case_preserving_thunk(struct inlineasm_input *input)
+{
+	unsigned long before = input->value;
+	asm volatile("call preempt_schedule_thunk" : : : "memory", "cc");
+	input->words[0] = before;
+	return before ^ input->counter;
+}
+INLINEASM_FN inlineasm_case_preserving_notrace_thunk(struct inlineasm_input *input)
+{
+	unsigned long before = input->value;
+	asm volatile("call preempt_schedule_notrace_thunk" : : : "memory", "cc");
+	input->words[0] = before;
+	return before ^ input->counter;
 }
 INLINEASM_FN inlineasm_case_bit_reverse(struct inlineasm_input *input)
 {
