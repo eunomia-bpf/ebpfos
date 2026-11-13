@@ -99,7 +99,14 @@ def verdicts(text):
     for line in text.splitlines():
         match = VERDICT.search(line)
         if match:
-            tail = re.sub(r'\b\d+\b', 'N', match[2]).strip()
+            # A verdict's meaning is its text, not the identifiers in it: LTP
+            # names a random /tmp/LTP_xxxx directory per run and prints
+            # addresses, so masking only decimal digits made four cases differ
+            # for reasons that are the same in both arms (measured 2026-11-13:
+            # chroot02 differed by its tmpdir name, getdents02 by a pointer).
+            tail = re.sub(r'/tmp/LTP_[A-Za-z0-9]+', '/tmp/LTP_X', match[2])
+            tail = re.sub(r'0x[0-9a-fA-F]+', '0xX', tail)
+            tail = re.sub(r'\b\d+\b', 'N', tail).strip()
             result.append(match[1] + ' ' + tail[:200])
     return result
 
@@ -150,10 +157,15 @@ def main():
     rows, differences = [], []
     for name in names:
         native, aot = collected['native'][name], collected['aot'][name]
+        # A case's verdicts are a set, not a sequence: mkdir09 runs its steps
+        # from several threads, so the same six TPASS lines arrive in a
+        # different order on each kernel (measured 2026-11-13). The exit code
+        # is compared exactly and the verdict lines as a multiset.
         row = dict(case=name, native_rc=native[0], aot_rc=aot[0],
-                   native_lines=len(native[1]), aot_lines=len(aot[1]), same=native == aot)
+                   native_lines=len(native[1]), aot_lines=len(aot[1]),
+                   same=(native[0], sorted(native[1])) == (aot[0], sorted(aot[1])))
         rows.append(row)
-        if native != aot:
+        if (native[0], sorted(native[1])) != (aot[0], sorted(aot[1])):
             differences.append(dict(row,
                                     only_native=' | '.join(sorted(set(native[1]) - set(aot[1])))[:400],
                                     only_aot=' | '.join(sorted(set(aot[1]) - set(native[1])))[:400]))
