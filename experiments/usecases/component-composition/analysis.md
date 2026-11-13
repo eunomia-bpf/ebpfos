@@ -5059,7 +5059,9 @@ That boot reaches the trap in `kernel_init`, PID 1, before any userspace and lon
 before any publication — so the defect is in the 15:13 image, workspace-wide,
 exactly as the boot census said; M10's composition is not implicated.
 
-**And the split is perfect, which settles what my earlier "some boots survive"
+### The boot census: which image each boot used
+
+**And the split is nearly perfect, which settles what my earlier "some boots survive"
 sentence got wrong.** Taking the kernel each boot actually used out of its
 `receipt.json` (`argv[-kernel …]`) rather than guessing from the log, and
 splitting aot boots by the 15:13:31 rebuild:
@@ -5070,6 +5072,8 @@ splitting aot boots by the 15:13:31 rebuild:
 |`native.bzImage`|—|16,766 ok, 0 panic|
 
 Nearly perfect on both sides of the line, with **one** informative exception.
+
+### The one exception to the census, and the successful 728 boot it belongs to
 
 **The exception, and what it means.** Job 728's run directory
 (`raw/components/scoped-kst-four2-20261113`) holds **two** boots of this
@@ -5085,6 +5089,8 @@ that second attempt is the one whose serial is the 2,740-byte panic.) So the
 header of the table below needs one qualification: the export-set boots of this
 image are unanimous (17,558 at `-m 4096`, 4 at `-m 8192`, every one a panic),
 and a `scoped.py` boot of the same file at `-m 8192` got through.
+
+### The cost re-measurement, tried again on this image
 
 **The cost re-measurement was tried again and hit the same trap** (job 749,
 `composed.py --pairs 12` on the four-component pair, 2026-11-13 18:38). Its
@@ -5193,6 +5199,8 @@ the usual "unreliable frame" marker and the frame is real. The same body calls
 two distinct symbols for one source function — `set_memory_nx` and
 `change_page_attr_set_clr__batch_003_entry_1156` — and both start with ordinary
 code.
+
+### The still-open question: what clears IF, and the candidates for it
 
 **Where I had pointed the reader was wrong, and the correction narrows the
 search rather than widening it.** I wrote that `local_irq_disable()`
