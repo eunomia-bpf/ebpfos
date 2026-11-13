@@ -165,9 +165,10 @@ INLINEASM_FN inlineasm_case_##name(struct inlineasm_input *input) \
 { \
 	int error; \
 	unsigned long value; \
+	unsigned long previous = input->words[0]; \
 	asm volatile("call " operation : "=a"(error), "=d"(value), "+r"(inlineasm_native_sp) \
 		: "0"((unsigned long)(address)) : "memory", "cc"); \
-	return (unsigned long)(unsigned int)error ^ value; \
+	return (unsigned long)(unsigned int)error ^ value ^ previous; \
 }
 /* The unchecked bodies read a mapped fixture word to test successful data
  * transfer. The checked forms cover fault recovery and unsigned errno use.
