@@ -15,12 +15,21 @@
 #include <sys/uio.h>
 #include <sys/wait.h>
 #include <bpf/bpf.h>
+#include <bpf/libbpf.h>
 #include <linux/bpf.h>
 #include "../../../../../runtime/link/component_version.h"
 #include "../../../../../runtime/measure/read_bytes.h"
 
 /* Reuse the stock diagnostic observer; close it before any timed work. */
 struct observer;
+#ifdef ADAPTER_VERIFIER_TRACE
+/* Diagnostic controller only; the production loader keeps compact logs. */
+int __real_bpf_program__set_log_level(struct bpf_program *, __u32);
+int __wrap_bpf_program__set_log_level(struct bpf_program *program, __u32 level)
+{
+ return __real_bpf_program__set_log_level(program, level | 2);
+}
+#endif
 int component_observer_open(int, const char *, const char *, const char *, struct observer **);
 int component_observer_count(struct observer *, uint64_t *);
 void component_observer_close(struct observer *);

@@ -9,3 +9,5 @@ configuration,job,arm,function,bpf_instruction_slots,frame_loads,frame_stores,st
 02-network,587,iterator-fused,new_sync_read,377,,,112,,,/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261113T150101Z/adapter/specialized
 02-network,590,iterator-fused-generic,new_sync_read,87,,,88,-13,R1 invalid mem access 'scalar',/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261113T151040Z/adapter/generic
 02-network,590,iterator-fused-specialized,new_sync_read,377,,,112,-13,R1 invalid mem access 'scalar',/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261113T151040Z/adapter/specialized
+02-network,597,generic,new_sync_read,87,,,88,0,ordinary verified; live per-file checks pass,/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261113T200128Z/adapter/generic
+02-network,597,specialized,new_sync_read,179,,,104,-22,invalid func unknown#2608,/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261113T200128Z/adapter/specialized
