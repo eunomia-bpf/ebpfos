@@ -92,19 +92,31 @@ def control(tree):
     work = tree/'inputs/usecases/specialization/control'
     raw = tree/'raw/specialization/control'
     work.mkdir(parents=True, exist_ok=True)
-    command(raw, 'original-build', ['clang-18', HERE/'chain.ll', '-o', work/'original'])
+    command(raw, 'original-build', ['clang-18', '-static', HERE/'chain.ll', '-o', work/'original'])
     command(raw, 'generate', [tree/'compiler/version-object', HERE/'chain.ll',
         work/'chain.bc', '', '--share-data', '--extract-chain', '--inline-chain=main',
         '--constant-field=root:0:8:selected_ops',
-        '--constant-field=volatile_root:0:8:selected_ops'])
+        '--constant-field=volatile_root:0:8:selected_ops',
+        '--constant-field=nested_root:0:8,0:selected_read',
+        '--constant-field=nested_volatile_root:0:8,0:selected_read'])
     command(raw, 'optimize', ['opt-18', '-passes=default<O2>', work/'chain.bc',
         '-o', work/'optimized.bc'])
-    command(raw, 'changed-build', ['clang-18', work/'optimized.bc', '-o', work/'changed'])
+    command(raw, 'changed-build', ['clang-18', '-static', work/'optimized.bc', '-o', work/'changed'])
     command(raw, 'original-run', [work/'original'])
     command(raw, 'changed-run', [work/'changed'])
     command(raw, 'disassemble', ['llvm-dis-18', work/'optimized.bc',
         '-o', work/'optimized.ll'])
-    print('Existing selected/peer/volatile fixture completed', flush=True)
+    from tools.kvm_guest import guest
+    import tempfile
+    run = raw/time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())
+    with tempfile.TemporaryDirectory(prefix='source-field-control-', dir='/var/tmp') as staging:
+        guest(Path(staging), run, tree/'inputs/native.bzImage',
+              {'original':work/'original', 'changed':work/'changed'},
+              'set -e\n/original\n/changed\n', 'run', memory_mib=1024,
+              timeout_seconds=180, retire_staging=True)
+    rc = int(gzip.decompress((run/'run/launch.rc.gz').read_bytes()))
+    subprocess.CompletedProcess(['source-field-control'], rc).check_returncode()
+    print('Selected/peer/volatile/nested-field fixtures passed on host and KVM', flush=True)
 
 
 

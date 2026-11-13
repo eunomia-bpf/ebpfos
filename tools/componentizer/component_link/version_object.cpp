@@ -86,8 +86,11 @@ int main(int argc, char **argv) {
  // a version that assumes its own table, or read through the original).
  for(auto option:fields) {
   auto named=option.split(':');auto argument=named.second.split(':');
-  auto field=argument.second.split(':');unsigned index=0;int64_t offset=0;
-  argument.first.getAsInteger(10,index);field.first.getAsInteger(0,offset);
+  auto field=argument.second.split(':');unsigned index=0;
+  argument.first.getAsInteger(10,index);
+  llvm::SmallVector<llvm::StringRef,4> parts;field.first.split(parts,',');
+  llvm::SmallVector<int64_t,4> offsets;
+  for(auto part:parts) {int64_t offset=0;part.getAsInteger(0,offset);offsets.push_back(offset);}
   for(auto &function:*module) {
    if(function.getName()!=named.first)continue;
    for(auto &input:function.args()) {
@@ -95,14 +98,23 @@ int main(int argc, char **argv) {
     for(auto &instruction:llvm::instructions(function)) {
      auto *load=llvm::dyn_cast<llvm::LoadInst>(&instruction);
      if(!load || !load->getType()->isPointerTy())continue;
-     int64_t actual=0;
-     auto *base=llvm::GetPointerBaseWithConstantOffset(load->getPointerOperand(),actual,
-                                                     module->getDataLayout());
-     if(base!=&input || actual!=offset)continue;
-     for(auto &global:module->globals())if(global.getName()==field.second) {
+     llvm::Value *address=load->getPointerOperand();bool matches=true;
+     for(unsigned depth=offsets.size();depth;--depth) {
+      int64_t actual=0;
+      auto *base=llvm::GetPointerBaseWithConstantOffset(address,actual,module->getDataLayout());
+      if(actual!=offsets[depth-1]) {matches=false;break;}
+      if(depth==1)matches=base==&input;
+      else {
+       auto *parent=llvm::dyn_cast<llvm::LoadInst>(base);
+       if(!parent || !parent->getType()->isPointerTy()) {matches=false;break;}
+       address=parent->getPointerOperand();
+      }
+     }
+     if(!matches)continue;
+     if(auto *global=module->getNamedValue(field.second)) {
       // Unconditional: the scope is what makes the assumption true.
-      load->replaceAllUsesWith(llvm::ConstantExpr::getPointerCast(&global,load->getType()));
-      llvm::errs()<<"ASSUMED_FIELD "<<named.first<<' '<<index<<' '<<offset<<' '<<field.second<<'\n';
+      load->replaceAllUsesWith(llvm::ConstantExpr::getPointerCast(global,load->getType()));
+      llvm::errs()<<"ASSUMED_FIELD "<<named.first<<' '<<index<<' '<<field.first<<' '<<field.second<<'\n';
      }
     }
    }

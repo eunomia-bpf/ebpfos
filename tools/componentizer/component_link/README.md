@@ -265,7 +265,10 @@ verifier and link admission still apply. See the UC1 experiment for the controll
 workload and its verified/trusted distinction.
 
 `--constant-field=FUNCTION:ARGUMENT:BYTE_OFFSET:GLOBAL` substitutes uses of a
-scoped pointer-field load with the original global address. This is a recorded
+scoped pointer-field load with the original global address. A comma-separated
+offset path follows pointer loads, and the value may name a function. This
+can freeze an unchanged method inside a rebound operations table without
+assuming that the table pointer itself equals the original table. This is a recorded
 producer assumption, not an inferred invariant or admission rule. Original
 loads remain for LLVM to optimize, preserving volatile/atomic source effects.
 `--inline-chain=ROOT` (repeatable) keeps those entry ABIs while internalizing
