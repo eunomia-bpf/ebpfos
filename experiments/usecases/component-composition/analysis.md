@@ -4799,3 +4799,40 @@ Twelve pairs rather than eight is the other half of the same point. The
 unresolvable mode has been `file-fault` in every run, with one pair far above
 the rest; more pairs both narrow the median's interval and make the outlier
 visible as one pair among twelve rather than one among eight.
+
+## The image was rebuilt at 15:13, and it panics in a compiled BPF body
+
+Job 740 (`composed-perf-20261113d`) failed with `guest incomplete`, and the
+guest's serial log says why:
+
+```
+RIP: 0010:.__bpf_native_change_page_attr_set_clr__batch_000_entry_1005_3_1+0x0/0x190
+Code: ... 48 0f b6 7f 00 85 ff 75 22 <0f> 0b 31 c0 ...
+Call Trace:
+ .__bpf_native_free_init_pages_0_1+0x5e/0x82
+ mark_rodata_ro+0x78/0x140
+ kernel_init+0x85/0x1b0
+Kernel panic - not syncing: Attempted to kill init! exitcode=0x0000000b
+```
+
+The faulting instruction is `<0f 0b>` — `ud2`, which a compiled body emits for
+a path its verifier reasoning called unreachable. So a published body took a
+branch it should not have, during `mark_rodata_ro` inside `kernel_init`, and
+init died with SIGSEGV (exitcode `0xb`).
+
+**It is a new image.** `inputs/aot.bzImage` is `2026-11-13 15:13` and
+`inputs/native.bzImage` is `15:33`, both rebuilt today by another lane. Every
+measurement in this document — 716, 717, 728, and the boots 713/714 — ran
+against the previous image (`2026-11-12 09:02`). So the four-component
+composition measurements stand for the image they name, and job 740 is the
+first of these runs to boot the newer one.
+
+**What this means for the claim.** None of the composition results is
+invalidated — each states the image it used, and none of them booted this one.
+But the perf number the paper wants cannot be taken on the new image until the
+panic is fixed, and the panic is worth reporting to the lane that rebuilt it:
+`change_page_attr_set_clr`'s compiled body traps in its batch-000 entry-1005
+specialization, reached from `mark_rodata_ro`.
+
+`composed-perf-20261113e` (job 741) re-runs a short boot to see whether the
+panic reproduces; one boot is not enough to call it deterministic.
