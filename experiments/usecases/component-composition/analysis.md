@@ -4863,12 +4863,14 @@ Kernel panic - not syncing: Attempted to kill init! exitcode=0x0000000b
 
 The faulting instruction is `<0f 0b>` — `ud2` — and the RIP is on the **first**
 instruction of that sequence. It is not an unreachable-path trap invented by the
-compiler: it is the inline-asm `ud2` of a `WARN` fragment, which
-`change_page_attr_set_clr` has two of in source (`set_memory.c:2081`, `:2094`,
-both `WARN_ON_ONCE(1)`), and which the native kernel lowers the same way. What
-goes wrong is that executing it here **panics** with `invalid opcode: 0000 [#1]`
-instead of reporting through `__bug_table`, during `mark_rodata_ro` in
-`kernel_init`; init dies with SIGSEGV (exitcode `0xb`).
+compiler: it is a declared `BUG` fragment whose `__bug_table` entry is present
+— resolved below to `set_memory.c:397`/`:449`,
+`BUG_ON(irqs_disabled() && !early_boot_irqs_disabled)` — recorded with
+`flags = 0`. So the image did not invent a trap; the composed boot **reached a
+real `BUG_ON` whose condition was true**. Because it is a `BUG`, not a `WARN`,
+`invalid opcode: 0000 [#1]` followed by a panic is the correct reporting; the
+fault is entering `cpa_flush` with interrupts disabled, during
+`mark_rodata_ro` in `kernel_init`. init dies with SIGSEGV (exitcode `0xb`).
 
 **It is a new image.** `inputs/aot.bzImage` is `2026-11-13 15:13` and
 `inputs/native.bzImage` is `15:33`, both rebuilt today by another lane. Every
@@ -4973,12 +4975,12 @@ the containing function, local symbol 1" — a fragment of the function, not the
 function's entry and not a private copy of it.
 
 That matters because a `WARN`/`BUG` inline-asm fragment **correctly** starts
-with `ud2` while its parent C function starts with ordinary code.
-`change_page_attr_set_clr` has two of them in source —
-`WARN_ON_ONCE(1)` at `arch/x86/mm/pat/set_memory.c:2081` and `:2094` — and
-the native kernel's own body for that function contains **2 `ud2`** as well.
-So the fragments are faithful source lowering, and were in the earlier image
-too.
+with `ud2` while its parent C function starts with ordinary code. The measured
+fragment is a `BUG`, resolved below to
+`BUG_ON(irqs_disabled() && !early_boot_irqs_disabled)` at
+`arch/x86/mm/pat/set_memory.c:397`/`:449`, and the native kernel's own body for
+that function contains `ud2` as well. So the fragments are faithful source
+lowering, and were in the earlier image too.
 
 **What this replaces.** An earlier reading of this document counted `ud2`
 fragment starts across the image (102 of 200 sampled, 51 %), read the split
@@ -5042,22 +5044,32 @@ boot. Native reaches the same `cpa_flush` with IRQs enabled. The open question
 is therefore precise: what in the composed path leaves interrupts disabled going
 into `mark_rodata_ro`, or fails to run with the irq state the native path has.
 
-The native lowering shows what a `WARN` fragment looks like when it works: in
-`native.vmlinux`, `change_page_attr_set_clr` (`0xffffffff8124d970`, size
-`0x432`) contains exactly **two** `ud2`, at `…da01` and `…da26`, and each is
-followed by a `jmp` or `inc` — the code continues after the trap, which is what
-`WARN_ON_ONCE` compiles to. In the aot sequences, by contrast, the `ud2` is the
-*first* instruction of the fragment and there is no preceding `mov`/`test`
-sequence in front of it: which is exactly what a fragment laid out on its own
-looks like, and exactly why comparing its first byte with the parent function's
-first byte proved nothing.
+The native image contains the same family of traps, which is the useful
+control: `native.vmlinux`'s `change_page_attr_set_clr`
+(`0xffffffff8124d970`, size `0x432`) contains exactly **two** `ud2`, at `…da01`
+and `…da26`, each followed by a `jmp`/`inc` so execution continues — the
+`WARN_ON_ONCE` lowering. That is a **different** pair of sites from the one the
+aot boot reached (`set_memory.c:397`/`:449`), so it shows the lowering is
+ordinary, not that this panic is expected.
+
+One consequence for the reading I gave earlier in this document: the aot `ud2`
+is **not** the first instruction of its fragment. The bytes before it are
+`pushfq; pop rdi; and rdi,0x200; test rdi,rdi; jne; mov rdi,<bug entry>;
+movzbl (rdi),%edi; test; jne; ud2` — the whole condition test sits in front of
+the label, which is why the label byte happened to be `0f 0b`. Comparing that
+byte against a parent function's first byte therefore compared a fragment's
+*trap* against a function's *prologue*; it could not distinguish anything.
 
 **What is established, and what is not.** Established: the boot panic is
 real and reproduced (jobs 740, 741, 744, and the shared export results from
 15:13 on); it happens in `mark_rodata_ro` → `kernel_init`; the RIP is on a
 `ud2` at the first instruction of a `change_page_attr_set_clr` inline-assembly
-sequence; and those sequences get their `ud2` from real `WARN_ON_ONCE` sites at
-`set_memory.c:2081` and `:2094`, which the native image lowers the same way.
+sequence; the `ud2` is a declared `BUG` with a `__bug_table` entry (`flags = 0`,
+index 738) that resolves to
+`BUG_ON(irqs_disabled() && !early_boot_irqs_disabled)` at `set_memory.c:397`
+/`:449`; `EFLAGS` at the trap has IF clear; and `early_boot_irqs_disabled` is
+legitimately false there (`mark_rodata_ro` is `init/main.c:1522`, the flag is
+only set for `:985`–`:1102`). So the condition really was true.
 
 **Not established**, and this is the point KOPS pressed: *which sequence a call
 actually reaches*, and why reaching a `WARN` fragment should panic at all.
