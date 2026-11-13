@@ -23,7 +23,8 @@ def load(config_path, scope, arms):
     """Bind the config, the tree subdirectory and the arm names."""
     global CONFIG, SCOPE, ARMS
     CONFIG = json.loads(Path(config_path).read_text())
-    SCOPE, ARMS = scope, tuple(arms)
+    SCOPE = scope
+    ARMS = tuple(arms if arms is not None else CONFIG.get('arms', ('generic', 'specialized')))
 
 
 def command(raw, name, arguments, **kwargs):
@@ -292,13 +293,14 @@ def adapter_probe(tree, raw):
     def build_arm(arm):
         out, logs = work/arm, raw/arm
         out.mkdir(parents=True, exist_ok=True)
+        variant = spec.get('variants', {}).get(arm, {})
         options = ['--share-data', '--inline-internal', '--inline-chain='+root, '--extract-chain']
-        if arm == 'specialized':
+        if variant.get('specialized', arm == 'specialized'):
             options.append('--constant-field='+':'.join([root, str(spec['argument']), path, spec['value']]))
         try:
             command(logs, 'assume', [tree/'compiler/version-object', work/'composed.bc',
                                     out/'assumed.bc', '', *options])
-            command(logs, 'optimize', ['opt-18', '-passes=default<O2>', out/'assumed.bc',
+            command(logs, 'optimize', ['opt-18', '-passes=default<'+variant.get('optimization', 'O2')+'>', out/'assumed.bc',
                                      '-o', out/'source.bc'])
             command(logs, 'disassemble', ['llvm-dis-18', out/'source.bc', '-o', out/'source.ll'])
             entries = compile_proposal(tree, None, [root], out/'proposal',
@@ -414,11 +416,11 @@ def main():
     parser.add_argument('--arm')
     parser.add_argument('--config', type=Path, default=HERE/'config.json')
     parser.add_argument('--scope', default='specialization')
-    parser.add_argument('--arms', default='generic,specialized')
+    parser.add_argument('--arms')
     parser.add_argument('phase', choices=('generate', 'package', 'admit', 'control', 'report', 'preflight', 'codegen-probe'))
     args = parser.parse_args()
     tree = args.tree.resolve()
-    load(args.config, args.scope, args.arms.split(','))
+    load(args.config, args.scope, args.arms.split(',') if args.arms else None)
     if args.phase == 'generate':
         generate(tree, args.arm)
     elif args.phase == 'package':
