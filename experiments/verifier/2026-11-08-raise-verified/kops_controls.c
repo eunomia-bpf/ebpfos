@@ -25,6 +25,9 @@ u64 kops_control(u64 input)
     __asm__ volatile("ud2; nop");
 #elif CASE == 6
     __asm__ volatile("ud2\n.pushsection .altinstructions,\"a\"\n.byte 0\n.popsection");
+#elif CASE == 9
+    /* The unrelocated bytes spell UD2, but the linked opcode is different. */
+    __asm__ volatile("1: ud2\n.reloc 1b, R_X86_64_16, 0");
 #else
     __asm__ volatile("ud2");
 #endif

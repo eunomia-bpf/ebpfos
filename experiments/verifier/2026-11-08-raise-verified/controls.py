@@ -67,8 +67,8 @@ def kops_controls(tree, output):
             subprocess.run(command,check=True)
         return obj,entry,[frontend,backend]
     files,plan={},[]
-    with ThreadPoolExecutor(max_workers=min(9,os.cpu_count() or 1)) as workers:
-        for obj,entry,steps in workers.map(build,range(9)):
+    with ThreadPoolExecutor(max_workers=min(10,os.cpu_count() or 1)) as workers:
+        for obj,entry,steps in workers.map(build,range(10)):
             commands+=steps
             files[obj.name]=obj
             plan.append('\t'.join((obj.name,entry,entry,'auto','-')))
@@ -81,14 +81,14 @@ def kops_controls(tree, output):
     options.run.mkdir()
     export_units(files,options)
     rows=collect_verification(options.run,output,files)
-    expected=['verified','verified','verified','verified','rejected','rejected','rejected','rejected','verified']
+    expected=['verified','verified','verified','verified','rejected','rejected','rejected','rejected','verified','rejected']
     actual=[row['status'] for row in rows]
     (output/'receipt.json').write_text(json.dumps(dict(expected=expected,actual=actual),indent=2)+'\n')
     if actual!=expected:
         raise AssertionError([(i,row['status'],row['first_diagnostic']) for i,row in enumerate(rows)])
     if 'scalar' not in rows[7]['first_diagnostic']:
         raise AssertionError('UD2 granted a scalar address a pointer capability')
-    print('UD2 continuation controls: 9 expected normal-verifier verdicts',flush=True)
+    print('UD2 continuation controls: 10 expected normal-verifier verdicts',flush=True)
 
 
 def field_group(tree, output, report, baseline, rank=0):
