@@ -966,3 +966,49 @@ examined before adding any opcode. These counts do not generalize to the
 whole tree or add to source gains. The next body-semantics work starts with
 those complex-call and string-operation families, retaining actual patch and
 fault continuations.
+
+## Private-literal provider freshness, job 742
+
+The observed missing-kernel-symbol class was refreshed using the existing
+parallel unit make graph and the actual Source importer dependencies. A
+provider's retained lowered body could precede its original Source, leaving
+old compiler-local literal names in `.ksyms`. For example, the retained
+provider referenced `.str.45.19013` while current Source owned
+`.str.45.19021`. The unnamed-address copy policy and original initializer
+remain authoritative; address-significant objects keep their Native binding.
+The importer now records its actual provider units, packaging releases its
+memory reservation before make refreshes those units, and only affected
+packages are retried. Missing provider artifacts use the same path.
+
+Host jobs 743 and 746 passed the extended existing provider-refresh control
+in 49.92 and 53.34 seconds. These are host diagnostics. Real KVM job 742
+then rebuilt Native from kernel `0eb9cecd02` and passed all 33 fixed Source
+controls (16 verified, 17 rejected). Its 350-second control stage includes
+that Native rebuild. The literal stage took 403 seconds including root and
+provider make refresh, packaging, and normal-verifier guests.
+
+| Own observed missing-symbol cohort | Entries | Before | Verified | Rejected | Incomplete | Load infrastructure |
+|---|---:|---|---:|---:|---:|---:|
+| Job 735 field cohort | 27 | 27 load infrastructure | 0 | 27 | 0 | 0 |
+| Job 734 CALL cohort | 2 | 2 load infrastructure | 1 | 1 | 0 | 0 |
+
+[literal-field-binding-subset.csv](literal-field-binding-subset.csv) and
+[literal-call-binding-subset.csv](literal-call-binding-subset.csv) preserve
+each cohort separately. Every selected definition prepared, and neither
+cohort retains a missing-symbol first diagnostic. The field cohort gains
+zero verified definitions: nine now stop at readonly-memory writes, and
+others reach ordinary bounds or scalar-pointer refusals. The CALL cohort
+recovers the previously verified format-string entry; its other entry reaches
+a recursive-call refusal. These two rows overlap the earlier CALL cohort;
+they are not an independently additive gain or a whole-family rerun. Native
+was rebuilt between the old and new observations, so this measures the
+combined current pipeline, not an isolated verifier-opcode delta.
+
+Raw evidence is `raw/kops-literal-source-subset-20261113-provider-fresh/`
+and `raw/verified-source-controls-20261113T182114Z/` in the persistent tree;
+job 742's stage logs retain producer commands, provider dependencies, and
+normal-load diagnostics. Copying is still authorized by original LLVM object
+identity and initializer, never byte search or generated name aliases. The
+borrowed object identity/extent principle remains
+[NativeLinkLiteral.lean](https://raw.githubusercontent.com/eunomia-bpf/bpf-benchmark/master/kprog/tv/NativeLinkLiteral.lean);
+its separate simulator/proof pipeline is outside this implementation.

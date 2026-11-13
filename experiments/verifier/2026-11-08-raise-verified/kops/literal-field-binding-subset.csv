@@ -1,0 +1,28 @@
+function,before,after,first_diagnostic
+__check_block_validity,load_infrastructure,rejected,R1 cannot write into rdonly_untrusted_mem
+__ext4_check_dir_entry,load_infrastructure,rejected,R1 cannot write into rdonly_untrusted_mem
+__ext4_get_inode_loc,load_infrastructure,rejected,R8 is ptr_inode invalid negative access: off=-144
+__ext4_iget,load_infrastructure,rejected,R2 invalid mem access 'scalar'
+__xattr_check_inode,load_infrastructure,rejected,"R2 unbounded memory access, make sure to bounds check any such access"
+bpf_core_calc_relo,load_infrastructure,rejected,R3 invalid mem access 'scalar'
+check_xattrs,load_infrastructure,rejected,"R2 unbounded memory access, make sure to bounds check any such access"
+do_split,load_infrastructure,rejected,R1 invalid mem access 'scalar'
+ext4_calculate_overhead,load_infrastructure,rejected,R3 invalid mem access 'scalar'
+ext4_check_blockref,load_infrastructure,rejected,R1 cannot write into rdonly_untrusted_mem
+ext4_clear_journal_err,load_infrastructure,rejected,R1 cannot write into rdonly_untrusted_mem
+ext4_dx_csum_verify,load_infrastructure,rejected,R1 cannot write into rdonly_untrusted_mem
+ext4_group_add_blocks,load_infrastructure,rejected,R5 cannot write into rdonly_untrusted_mem
+ext4_handle_dirty_dx_node,load_infrastructure,rejected,R1 cannot write into rdonly_untrusted_mem
+ext4_ind_migrate,load_infrastructure,rejected,R6 is ptr_inode invalid negative access: off=-144
+ext4_init_orphan_info,load_infrastructure,rejected,R1 cannot write into rdonly_untrusted_mem
+ext4_mark_recovery_complete,load_infrastructure,rejected,R1 invalid mem access 'scalar'
+ext4_mb_mark_bb,load_infrastructure,rejected,infinite loop detected at insn 78
+ext4_move_extents,load_infrastructure,rejected,R7 is ptr_inode invalid negative access: off=-144
+ext4_orphan_get,load_infrastructure,rejected,invalid size of register spill
+ext4_read_block_bitmap_nowait,load_infrastructure,rejected,R1 cannot write into rdonly_untrusted_mem
+ext4_read_inode_bitmap,load_infrastructure,rejected,R1 cannot write into rdonly_untrusted_mem
+ext4_reconfigure,load_infrastructure,rejected,R9 cannot write into rdonly_untrusted_mem
+ext4_setup_system_zone,load_infrastructure,rejected,R7 invalid mem access 'untrusted_ptr_or_null_'
+ext4_xattr_delete_inode,load_infrastructure,rejected,R6 is ptr_inode invalid negative access: off=-144
+kmmpd,load_infrastructure,rejected,R6 invalid mem access 'scalar'
+ovl_nlink_end,load_infrastructure,rejected,R6 is ptr_inode invalid negative access: off=-8

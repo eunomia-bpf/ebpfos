@@ -89,3 +89,6 @@ bf8519fa8d,711,load_controls_stack_policy_expectation,24,15,16,8,0,0,3,fixture_e
 26f2f17489,734,fault_hardware_forms,93,,48,0,0,0,33,190464 comparisons; zero mismatch;98304 verified path;2 read forms nullable entry
 26f2f17489,734,call_prepared_intersection_initial,1048,,68,963,15,2,87,17 gains;1 prior verified unresolved ordinary literal; repair pending
 26f2f17489,738,fault_hardware_all_widths,96,,53,0,0,0,34,196608 comparisons; zero mismatch;108544 verified path; all read/write widths
+0eb9cecd02,742,fixed_source_controls_with_native_rebuild,33,16,16,17,0,0,350,pass; stage includes Native rebuild
+0eb9cecd02,742,field_missing_literal_subset,27,0,0,27,0,0,403,all27 binding failures resolved; zero verified gain; stage includes provider refresh
+0eb9cecd02,742,call_missing_literal_subset,2,,1,1,0,0,403,one recovered verified; both binding failures resolved; overlaps old CALL cohort
