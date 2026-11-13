@@ -186,6 +186,8 @@ def main():
         # A hung or refused transaction costs its whole batch; smaller ones isolate the entry.
         pieces = []
         for label, lines, files in cut:
+            if not lines:
+                continue  # an arm with no reachable batch has nothing to cut
             size = -(-len(lines) // args.split)
             for k in range(0, len(lines), size):
                 part = lines[k:k+size]
