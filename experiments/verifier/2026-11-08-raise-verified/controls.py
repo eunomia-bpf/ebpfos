@@ -20,7 +20,8 @@ def aot_lifetime(tree, output):
     ir, obj = output/'pause.ll', output/'pause.o'
     commands = [
         ['clang-18', '-target', 'bpf', '-O2', '-g', '-DCASE=2',
-         '-Dkops_control=aot_lifetime_control', '-emit-llvm', '-S', '-c',
+         '-Dkops_control=aot_lifetime_control', '-DKOPS_NAME="aot_lifetime_control"',
+         '-emit-llvm', '-S', '-c',
          str(Path(__file__).with_name('kops_preserving_controls.c')), '-o', str(ir)],
         [str(tree/'compiler/bpf-codegen'), '--source-invariants', str(ir), '-o', str(obj)]]
     for command in commands:
