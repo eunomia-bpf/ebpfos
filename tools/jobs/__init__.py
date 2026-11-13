@@ -60,6 +60,25 @@ def limited_call(command, *, cwd, log, environment, budget, trial, interval=.2,
         child = subprocess.Popen(command, cwd=cwd, stdout=log, stderr=log,
                                  stdin=subprocess.DEVNULL, env=environment,
                                  start_new_session=True, preexec_fn=limits)
+        # An external kill (the queue stopping the job) reaches this process
+        # only; the session Popen started keeps running, so its make and
+        # compiler children outlive the receipt and keep the tree lock. Kill
+        # the whole session before letting the signal through (measured
+        # 2026-11-13: a cancelled job's 51 descendants still held tree.lock).
+        previous = {}
+        def reap(signal_number, frame):
+            try:
+                os.killpg(child.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            handler = previous.get(signal_number)
+            if callable(handler):
+                handler(signal_number, frame)
+            else:
+                signal.signal(signal_number, signal.SIG_DFL)
+                os.kill(os.getpid(), signal_number)
+        for signal_number in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
+            previous[signal_number] = signal.signal(signal_number, reap)
         while child.poll() is None:
             sample = process_tree_memory(child.pid)
             peak = max(peak, sample['rss_kib']*1024)
