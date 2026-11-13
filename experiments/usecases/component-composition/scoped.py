@@ -59,7 +59,14 @@ $bb sleep 1
  done
 ) | $bb nc 127.0.0.1 "$port" &
 client=$!
-echo "$$ $server $client" > "$progress.pids"
+# The TCP-ioctl client: tcp_ioctl serves SIOCINQ/SIOCOUTQ/SIOCOUTQNSD, which
+# nothing else in this workload issues, so a version published for that
+# function would be bound and never executed. It asks a real TCP socket.
+(
+ while [ ! -f "$stop" ]; do /tcp-inq 127.0.0.1 "$port" 200 > /dev/null 2>&1; done
+) &
+inq=$!
+echo "$$ $server $client $inq" > "$progress.pids"
 n=0
 while [ ! -f "$stop" ]; do
  $bb mkdir -p "$dir/w/$n"
@@ -582,9 +589,12 @@ def main():
              'workload.sh': out/'workload.sh', 'start.sh': out/'start.sh',
              'compose-state': tree/'inputs/workloads/compose-state',
              'shared.dat': tree/'inputs/workloads/shared.dat',
-             'snap.sh': out/'snap.sh', 'w.sh': out/'w.sh'}
+             'snap.sh': out/'snap.sh', 'w.sh': out/'w.sh', 'tcp-inq': tcp_inq}
     subprocess.run(['make', '-f', str(ROOT/'runtime/measure/Makefile'), 'T='+str(tree),
                     str(tree/'inputs/workloads/compose-state')], check=True)
+    tcp_inq = out/'tcp-inq'
+    subprocess.run(['clang-18', '-static', '-O2', str(Path(__file__).resolve().parent/'tcp-inq.c'), '-o', str(tcp_inq)],
+                   check=True)
     (out/'workload.sh').write_text(WORKLOAD)
     (out/'start.sh').write_text(START)
     (out/'snap.sh').write_text(SNAP)
