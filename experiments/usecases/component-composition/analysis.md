@@ -5065,7 +5065,34 @@ splitting aot boots by the 15:13:31 rebuild:
 |`aot.bzImage`|**33,796 ok, 0 panic**|**17,562 panic, 0 ok**|
 |`native.bzImage`|—|16,766 ok, 0 panic|
 
-Not one exception on either side of the line.
+Nearly perfect on both sides of the line, with **one** informative exception.
+
+**The exception, and what it means.** Job 728's run directory
+(`raw/components/scoped-kst-four2-20261113`) holds **two** boots of this
+image: `staging/guest-guest-failed-…` at **15:59** and the accepted
+`staging/guest-guest` at **16:17**. The 15:59 one does **not** panic — its
+serial is 241 KB and prints `SCOPED_CASES cgroup-mounted`,
+`SCOPED_CASES packages-merged`, `SCOPED_CASES cases-plain`,
+`SCOPED_PHASE published-0` — so it booted past `mark_rodata_ro` and ran the
+scoped-case workload to the end; it failed later for a different reason. So the
+header of the table below needs one qualification: the export-set boots of this
+image are unanimous (17,558 at `-m 4096`, 4 at `-m 8192`, every one a panic),
+and a `scoped.py` boot of the same file at `-m 8192` got through.
+
+Note what is excluded as the explanation: **memory size is not it**. Splitting
+the export boots by `-m` gives `4096` → 33,755 ok before the rebuild and
+17,558 panics after, and `8192` → 30 ok before and 4 panics after, so the
+decision is the 15:13 rebuild and not the guest's RAM. What differs between
+728's boot and the export boots that panic is which bodies the boot reaches:
+`mark_rodata_ro`'s `free_init_pages` call is on every successful boot, but
+`__change_page_attr_set_clr` returning with the guard's operands as observed is
+not. That keeps a narrow version of my earlier "some boots survive" reading for
+`scoped.py` boots, while the export set stays unanimous.
+
+Since 728 is the run whose corpus numbers this experiment uses, the practical
+consequence is unchanged and good: 728's numbers come from a boot that
+completed, and its second attempt in the same directory is the one that
+panicked.
 
 **What that means for the "were the fragments always there?" question.** The
 earlier image is not retained: `inputs/aot.bzImage` was replaced in place at
