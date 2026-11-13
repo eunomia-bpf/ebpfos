@@ -5792,16 +5792,22 @@ installs the image's own kfuncs, which succeeded.
 KOPS asked for a trace of the generic sites with the shared observer. Job 768
 ran it: all four breakpoints armed (`arm_reply OK` at `0xffffffff81206a2e`,
 `…a30`, `…b1e`, `0xffffffff81b8039f`) and the boot then hit **64 stops**, every
-one at `0xffffffff81206a2e` — the `call *%rbx` — with `EFLAGS` bit 9 **set**,
-all on one vCPU, and every one calling the **same** function,
+one at `0xffffffff81206a2e` — the `call *%rbx` — with `EFLAGS` bit 9
+**clear** at all 64, all on one vCPU, and every one calling the **same**
+function,
 `0xffffffff82faca90` = `__initstub__kmod_core__518_2280_init_hw_perf_eventsearly`.
 
 Three things this establishes, and one it does not:
 
 - The three-site comparison is **mechanically possible** in this image: hardware
   breakpoints are available at all four addresses, including the BUG.
-- At the call site, the flag is **set** — so the clear happens *inside or after*
-  the call, not before it.
+- At the call site the flag is **already clear**, at every one of the 64 stops
+  (`EFLAGS` `0x1000000046`, bit 9 = 0). So the initcalls are entered with
+  interrupts off, and the `WARN` at `:1360` is reporting a state that was
+  already true **before** the callback ran — not something the callback
+  produced. That is a sharper statement than "the callback cleared it", and it
+  is the opposite of my first reading of this trace (see the decode correction
+  below).
 - The breakpoint at `…a2e` caught the initcall entry correctly (`call *%rbx` is
   the indirect initcall).
 - It does **not** show what `after_call` or `if_check` saw: those two sites never
@@ -5810,12 +5816,16 @@ Three things this establishes, and one it does not:
   sequential arm cannot observe all three in one run. Reaching them needs either
   separate boots per site, or one boot with only the check armed.
 
-Two defects in my own probe, both fixed after the run: the stop reader was
-missing in the first attempt (job 767 halted at the first breakpoint with nobody
-to continue it), and the register decode used `register_number()` as a byte
-offset when the annex packs 8-byte values at 4-byte declared widths. Decoding the
-recorded blobs properly gives `rbx = 0xffffffff82faca90`, which is the initcall
-we expect — so the capture was sound and only the reader was wrong.
+Three defects in my own probe, all fixed after the run, and one of them changed
+the conclusion. (i) The stop reader was missing in the first attempt (job 767
+halted at the first breakpoint with nobody to continue it). (ii) The register
+decode used `register_number()` as a byte offset when the annex packs 8-byte
+values at 4-byte declared widths. (iii) With that fixed the `eflags` slot still
+came out wrong until the index was taken from the g-packet order
+(`rax…r15, rip, eflags` — slot 17), which produced `0x1000000046` instead of an
+18-digit value. Only at that point did the reading become IF **clear**, reversing
+my first report of "IF set at the call site". The recorded blobs were sound
+throughout; the reads were mine.
 
 **What the warning does and does not localise.** KOPS read the checker at
 `0xffffffff81206b1e`: `pushf`/`pop %rdi`, then `and $0x200`/`test`/`jne
