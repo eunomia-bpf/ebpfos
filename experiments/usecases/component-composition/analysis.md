@@ -3899,7 +3899,7 @@ re-confirms that adding a fourth component does not disturb them.
 | the network path runs in both scopes, witnessed | `agent-net7-20261113b`: the witness fired in **all 18 phases**, the 526-byte variant 3 of 3 on the left and the 522-byte image body 3 of 3 on the right | done |
 | deferred work carried across switches | job 714 on the **four-component** pair: `deferred_inconsistency` **16 of 16** and `deferred_crossed_switch` **16 of 16** — queued before the switch, completed after, in the probe's own clock. Job 695's 18 of 18 over three rounds remains the under-load statement on the three-component pair | **done** |
 | each scope's correctness (LTP, syscalls) | **on the four-component pair**: LTP (job 717, `linked 4` / `restored 4` per round) 2,996 rows with **0 outcome changes**, the 14 `failed` rows being one case (`fcntl18`) that fails on Native too. Selftests (job 728, same pair) 750 rows over three passes: **123 of 125 binaries hold the same outcome in every pass and both scopes**; the two that move (`ipc__msgque` skipped→failed in left, `pidfd__pidfd_autoreap_test` failed→passed in left and in right) move in both directions and not with the publication, and both were already unstable in the three-component run. Stated as stability for the remaining 123, **not** as zero selftest change. **Corpus scope**: the 214 LTP cases are file/descriptor families with no socket case, so `filemap_get_entry` is measured strongly, `alloc_pid` weakly, and `inet_hash_connect`/`loop_add` rest on the witness runs. Flat, uncomposed: 214 of 214, 0 differences (`ltp-20261113c`). **The two halves are on different images**: LTP 717 at 13:03 is the pre-15:13 build and selftests 728 at 15:59 the rebuilt one, so the row is not one boot's result for both corpora. | **done, two images** |
-| composed performance against Native, paired | **on the four-component pair** (job 716, 8 ABBA pairs): 8 of 10 modes ratio 0.9949–1.0019 with `ratio_cv` ≤ 0.069 — including the three paths the variants change (`getpid`, `file-stat`/`file-write`, `socket`); `kv` 1.0419, the same shape 682 measured at 1.0502 on three families. `file-fault` has **no defensible number at any host condition**: 682 10.2638, 692 a 0.9957 median with `ratio_max` 22.2756, 716 a 0.9854 median with `ratio_max` 7.5645 — the same pathology in all three, named as unresolved with no ratio quoted | **done** |
+| composed performance against Native, paired | **on the four-component pair, twice**: job 758 on the **current** artifact with `rodata=off` (12 ABBA pairs) gives **9 of 10** modes ratio 0.9941–1.0033, `ratio_cv` ≤ 0.069, `file-fault` the only one above the bar; job 716 on the pre-15:13 artifact (8 pairs, unparameterised boot) gives 8 of 10 at 0.9949–1.0019 with `ratio_cv` ≤ 0.069 — including the three paths the variants change (`getpid`, `file-stat`/`file-write`, `socket`); `kv` 1.0419, the same shape 682 measured at 1.0502 on three families. `file-fault` has **no defensible number at any host condition**: 682 10.2638, 692 a 0.9957 median with `ratio_max` 22.2756, 716 a 0.9854 median with `ratio_max` 7.5645 — the same pathology in all three, named as unresolved with no ratio quoted | **done** |
 
 Two open items, both named rather than approximated:
 
@@ -5105,10 +5105,22 @@ artifact** boots past the trap:
 | job 756 | `rodata=off` | **no** | yes — `RODATA_PROBE complete` and `RT_COMPONENT_COMPLETE`, 12,295-byte serial |
 | export-set census | default | 17,562 of 17,562 panic | — |
 
-The recorded result (`raw/rodata-probe-20261113b/result.json`) shows the
-parameter in the booted command line (`… rootfstype=ramfs rodata=off`), no
-`Kernel panic`, and the completion marker. So this image is usable for
+The recorded boot command (`raw/rodata-probe-20261113b/probe-command.json.gz`)
+carries `-kernel …/inputs/aot.bzImage` with
+`-append … rootfstype=ramfs rodata=off`, and the guest's own transcript
+(`probe-serial.log.gz`, 9,267 bytes compressed, 12,295 expanded) contains
+`RODATA_PROBE begin`, the booted command line, `RODATA_PROBE complete` and
+`RT_COMPONENT_COMPLETE`, with **no** `Kernel panic`. So this image is usable for
 measurements that do not need `mark_rodata_ro`, without a rebuild.
+
+One bookkeeping note, because the receipt says otherwise: job 756's receipt
+reads `Failed` in three seconds, and that verdict is the probe script's exit
+code, not the guest's. The first version of the script parsed `guest()`'s return
+value as console text when it is the archive, so it printed an empty result and
+exited 1 — while the guest it had launched booted fine and wrote the transcript
+quoted above. The evidence for the claim is therefore the command file and the
+serial, not the receipt; the script now reads the recorded
+`<label>-serial.log.gz` and would report this run correctly.
 
 **What a number taken this way is worth, stated with it.** `rodata_enabled`
 gates only that one branch, so the kernel is otherwise the same build; what
@@ -5120,7 +5132,74 @@ configuration, even though it is the shipped artifact.
 
 ### The cost re-measurement, tried again on this image
 
-**The cost re-measurement was tried again and hit the same trap** (job 749,
+**It succeeded on the current image once it booted with `rodata=off`** (job 758,
+`composed.py --pairs 12` on the four-component pair, 2026-11-13 19:31, 370
+guest files, no panic). Every number below is from the **current** artifact:
+
+| mode | control ns | published ns | ratio | ratio_min | ratio_max | ratio_cv |
+|---|---|---|---|---|---|---|
+| getpid | 82.2 | 82.2 | 1.0008 | 0.9978 | 1.0040 | 0.002 |
+| read | 2641.6 | 2640.4 | 0.9992 | 0.9973 | 1.0032 | 0.002 |
+| write | 106.6 | 106.6 | 0.9994 | 0.9967 | 1.0020 | 0.002 |
+| pipe | 366.8 | 367.2 | 1.0013 | 0.8531 | 1.0136 | 0.044 |
+| socket | 774.6 | 775.1 | 0.9996 | 0.9040 | 1.0112 | 0.043 |
+| mmap | 197284.1 | 198362.3 | 1.0033 | 0.9830 | 1.0168 | 0.010 |
+| file-write | 190.9 | 191.0 | 1.0005 | 0.9617 | 1.0253 | 0.015 |
+| file-stat | 338.1 | 338.1 | 1.0001 | 0.9964 | 1.0091 | 0.004 |
+| file-fault | 1164.4 | 1308.9 | 1.0428 | 0.7904 | 1.4356 | **0.178** |
+| kv | 8801.5 | 8726.4 | 0.9941 | 0.9179 | 1.0139 | 0.026 |
+
+**Nine of ten modes lie between 0.9941 and 1.0033 with `ratio_cv` ≤ 0.069**;
+`file-fault` is the only one above that bar and is reported as unresolved as
+before, though its spread is far smaller here than at 716 (cv 0.178 against
+1.235) and its `ratio_max` 1.4356 against 7.5645. The three paths the variants
+actually change are in the tight set: `getpid` 1.0008, `file-stat` 1.0001,
+`file-write` 1.0005, `socket` 0.9996. Twelve pairs per arm, where 716 had 8.
+
+**The caveat that belongs with it**, and the reason it is a smaller caveat than
+it looks: this run booted with `rodata=off` (see above), because the 15:13
+artifact traps in `mark_rodata_ro`. Both arms boot the **same** parametrised
+kernel — the control arm is that image running with nothing published
+(`composed.py:6`), the published arm the same image with the four components
+published — so the parameter is common to the two arms and cancels in the ratio.
+What it does not give is an **absolute** baseline comparable to a
+shipped-configuration boot; what it does give is a valid composed-vs-uncomposed
+ratio on the artifact that exists. So the number may be used for the claim's
+comparison and not as a stand-in for 716's absolute timing. 716's numbers remain the ones from an unparameterised boot of the
+pre-15:13 image; this run is the same-image cross-check the row previously
+lacked.
+
+**The two runs agree mode by mode, which is the cross-check neither could give
+alone.** 716 (pre-15:13 artifact, unparameterised boot, 8 pairs) against 758
+(current artifact, `rodata=off`, 12 pairs):
+
+| mode | 716 | 758 | difference | agree |
+|---|---|---|---|---|
+| getpid | 0.9969 | 1.0008 | +0.0039 | yes |
+| read | 0.9981 | 0.9992 | +0.0011 | yes |
+| write | 0.9988 | 0.9994 | +0.0006 | yes |
+| pipe | 0.9996 | 1.0013 | +0.0017 | yes |
+| socket | 0.9999 | 0.9996 | −0.0003 | yes |
+| mmap | 0.9949 | 1.0033 | +0.0084 | yes |
+| file-write | 0.9959 | 1.0005 | +0.0046 | yes |
+| file-stat | 1.0019 | 1.0001 | −0.0018 | yes |
+| file-fault | 0.9854 | 1.0428 | +0.0574 | **no** |
+| kv | 1.0419 | 0.9941 | −0.0478 | **no** |
+
+**Eight of ten modes agree within 0.009** across two different images, two
+different boot configurations and 8 against 12 pairs — that is the composition
+cost being reproduced rather than a single run's luck. The two that disagree are
+precisely the two with the widest spread, and each disagreement is inside the
+other run's own `[ratio_min, ratio_max]` for `file-fault` — 0.8810–7.5645 (716)
+and 0.7904–1.4356 (758), so each run's ratio sits inside the other's range. For
+`kv` that containment holds one way only: 758's 0.9941 is inside 716's
+0.9372–1.1193, while 716's 1.0419 is **just outside** 758's 0.9179–1.0139. What
+explains `kv` is visible in the table itself rather than in the ratio: its
+**absolute** control time moved 6.5 % between runs (9,414.5 → 8,801.5 ns), which
+is a host condition, not the composition, and a 12-pair run with cv 0.026 has a
+narrower band than an 8-pair run at cv 0.060.
+
+**For comparison, the earlier attempt** — job 749, which hit the trap:
 `composed.py --pairs 12` on the four-component pair, 2026-11-13 18:38). Its
 serial is the familiar 2,738-byte panic: same `RIP: …_3_1+0x0`, same
 `note: swapper/0[1] exited with irqs disabled`, zero `COMPOSE` markers. So

@@ -133,6 +133,9 @@ def main():
     parser.add_argument('--pairs', type=int, default=8,
                         help='alternating control/published window pairs')
     parser.add_argument('--cpus', default='0-3')
+    parser.add_argument('--kernel-args', default='',
+                        help='extra kernel command line; rodata=off skips '
+                             'mark_rodata_ro, which the 15:13 aot image traps in')
     args = parser.parse_args()
     args_pairs = args.pairs
     subprocess.run(['taskset', '-cp', args.cpus, str(__import__('os').getpid())], check=True,
@@ -167,7 +170,8 @@ def main():
     subprocess.run(['bash', '-n'], input=script, text=True, check=True)
     (out/'launch.sh').write_text(script)
     guest(out/'staging', out, tree/'inputs/aot.bzImage', files, script, 'guest',
-          memory_mib=8192, retire_staging=True, timeout_seconds=3600)
+          memory_mib=8192, retire_staging=True, timeout_seconds=3600,
+          kernel_args=args.kernel_args)
     measured = {}
     for index in range(args.pairs):
         for arm in ('control', 'published'):
