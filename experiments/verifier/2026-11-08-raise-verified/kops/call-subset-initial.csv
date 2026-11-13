@@ -1,0 +1,1049 @@
+function,before,after,first_diagnostic
+__send_signal_locked,rejected,rejected,"R6 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__x64_sys_setgroups,rejected,rejected,"R9 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+trace_event_raw_event_sched_switch,rejected,rejected,R9 invalid mem access 'scalar'
+perf_trace_irq_matrix_global,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+rcu_tasks_wait_gp,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+perf_trace_timer_base_idle,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+futex_private_hash,rejected,rejected,R2 !read_ok
+handle_futex_death,rejected,rejected,invalid func unknown#2000
+__free_insn_slot,rejected,rejected,R6 invalid mem access 'trusted_ptr_or_null_'
+trace_buffered_event_enable,rejected,rejected,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed
+perf_trace_bpf_trace_printk,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_vector_setup,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_bpf_xdp_link_attach_failed,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+bpf_map_alloc_id,verified,verified,no terminating verifier diagnostic
+bpf_rb_root_free,rejected,rejected,R1 invalid mem access 'scalar'
+htab_lru_map_update_elem,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+bpf_lru_push_free,rejected,rejected,"invalid access to memory, mem_size=64 off=524280 size=8"
+__stack_map_get,rejected,rejected,"R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+perf_event_alloc,rejected,rejected,R7 invalid mem access 'scalar'
+sysvec_error_interrupt,rejected,rejected,invalid func unknown#1360
+perf_trace_task_prctl_unknown,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+perf_trace_cpuhp_exit,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_kmem_cache_free,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+walk_pgd_range,rejected,rejected,"R5 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_mm_migrate_pages_start,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+_vm_unmap_aliases,rejected,rejected,"R9 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+vfs_write,rejected,rejected,R1 invalid mem access 'scalar'
+begin_new_exec,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+poll_select_finish,rejected,rejected,invalid func unknown#2456
+set_task_ioprio,rejected,rejected,R9 invalid mem access 'scalar'
+blk_mq_delay_run_hw_queues,rejected,rejected,"R1 unbounded memory access, make sure to bounds check any such access"
+blkdev_ioctl,rejected,rejected,"R4 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+rht_deferred_worker,rejected,rejected,R5 invalid mem access 'trusted_ptr_or_null_'
+current_is_single_threaded,rejected,rejected,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+unwind_next_frame,rejected,rejected,R7 invalid mem access 'scalar'
+__x64_sys_getrlimit,rejected,rejected,invalid func unknown#1384
+perf_trace_sched_switch,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_sched_kthread_work_execute_end,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+downgrade_write,rejected,rejected,"R3 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+rt_mutex_slowlock_block,rejected,rejected,"R7 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+call_rcu_tasks,rejected,rejected,"R8 pointer arithmetic on percpu_ptr_or_null_ prohibited, null-check it first"
+rcu_is_watching,verified,verified,no terminating verifier diagnostic
+trace_event_raw_event_sys_exit,rejected,rejected,R0 invalid mem access 'scalar'
+cgroup_procs_write_start,rejected,rejected,infinite loop detected at insn 27
+trace_call_bpf,rejected,rejected,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed
+bpf_perf_event_output_raw_tp,rejected,rejected,value -360777252864 makes ptr_ pointer be out of bounds
+perf_trace_cpu,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+bpf_task_fd_query,rejected,rejected,"invalid access to memory, mem_size=1 off=1 size=1"
+htab_lru_map_delete_elem,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+entry_link_info,rejected,rejected,R2 invalid mem access 'scalar'
+perf_prepare_sample,rejected,rejected,R1 invalid mem access 'scalar'
+perf_trace_page_cache_ra_unbounded,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_mm_vmscan_reclaim_pages,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_mm_shrink_slab_end,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+perf_trace_percpu_alloc_percpu,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+get_page_from_freelist,rejected,rejected,math between trusted_ptr_ pointer and register with unbounded min value is not allowed
+vfs_copy_file_range,rejected,rejected,R8 invalid mem access 'untrusted_ptr_or_null_'
+__x64_sys_dup2,rejected,rejected,invalid func unknown#1520
+__x64_sys_statmount,rejected,rejected,sleepable global function copy_mnt_id_req() called in non-sleepable prog
+perf_trace_writeback_sb_inodes_requeue,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+create_elf_tables,rejected,rejected,invalid func unknown#1384
+cap_safe_nice,verified,verified,no terminating verifier diagnostic
+perf_trace_block_bio_complete,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+copy_folio_from_iter_atomic,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+do_arch_prctl_64,rejected,rejected,invalid func unknown#1048
+perf_trace_vector_alloc_managed,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_nmi_handler,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+enable_cpuid,rejected,rejected,R1 invalid mem access 'ptr_or_null_'
+ptrace_request,rejected,rejected,invalid func unknown#5560
+__x64_sys_times,rejected,rejected,"R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__queue_work,rejected,rejected,R3 invalid mem access 'trusted_ptr_or_null_'
+__x64_sys_io_destroy,rejected,rejected,invalid func unknown#1048
+smpboot_thread_fn,rejected,rejected,R7 invalid mem access 'ptr_or_null_'
+active_load_balance_cpu_stop,rejected,rejected,math between rdonly_mem pointer and register with unbounded min value is not allowed
+down_read_killable,rejected,rejected,infinite loop detected at insn 20
+perf_trace_rcu_utilization,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_hrtimer_rearm,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+__x64_sys_get_robust_list,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+smp_call_function_any,rejected,rejected,"R3 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+css_free_rwork_fn,rejected,rejected,R9 is ptr_work_struct invalid negative access: off=-128
+trace_buffer_unlock_commit_regs,rejected,rejected,R0 invalid mem access 'scalar'
+bpf_trace_run5,rejected,rejected,R7 invalid mem access 'untrusted_ptr_or_null_'
+perf_trace_xdp_exception,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+__htab_map_lookup_and_delete_batch,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+arena_alloc_pages,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+ebpfos_rule_task_prepare,rejected,rejected,R6 invalid mem access 'scalar'
+perf_event_exec,rejected,rejected,R1 invalid mem access 'scalar'
+bp_constraints_unlock,rejected,rejected,invalid func unknown#456
+lru_add_drain,verified,verified,no terminating verifier diagnostic
+shrink_node,rejected,rejected,R7 invalid mem access 'scalar'
+perf_trace_mm_page_pcpu_drain,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+should_defer_flush,verified,verified,no terminating verifier diagnostic
+freeze_super,rejected,rejected,math between trusted_ptr_ pointer and 7046029254386353131 is not allowed
+__x64_sys_getdents,rejected,rejected,invalid func unknown#1208
+fscontext_read,rejected,rejected,R7 cannot write into rdonly_untrusted_mem
+pidfs_add_pid,rejected,rejected,"R1 pointer arithmetic on percpu_ptr_or_null_ prohibited, null-check it first"
+proc_fd_permission,rejected,rejected,"invalid access to memory, mem_size=504 off=-72 size=8"
+bio_alloc_bioset,rejected,rejected,math between rdonly_mem pointer and register with unbounded min value is not allowed
+trace_event_raw_event_block_split,rejected,rejected,R8 invalid mem access 'scalar'
+blk_mq_sched_reg_debugfs,rejected,rejected,R1 invalid mem access 'scalar'
+__x64_sys_setpgid,rejected,verified,no terminating verifier diagnostic
+__flush_work,rejected,rejected,R8 invalid mem access 'scalar'
+__x64_sys_io_submit,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+perf_trace_sched_process_exit,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+__x64_sys_sched_getscheduler,verified,verified,no terminating verifier diagnostic
+__ww_mutex_lock,rejected,rejected,"R2 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+rcu_fwd_progress_check,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+perf_trace_dma_map_sg_err,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+perf_trace_cgroup_migrate,rejected,rejected,"R3 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+proc_cgroup_show,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+ring_buffer_resize,rejected,rejected,"R2 is ptr_trace_buffer invalid variable offset: off=16, var_off=(0x0; 0x1ffffff8)"
+ring_buffer_discard_commit,rejected,rejected,math between trusted_ptr_ pointer and register with unbounded min value is not allowed
+__ftrace_trace_stack,rejected,rejected,math between ptr_ pointer and register with unbounded min value is not allowed
+write_marker_to_buffer,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+bpf_trace_run4,rejected,rejected,R7 invalid mem access 'untrusted_ptr_or_null_'
+perf_event_query_prog_array,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+perf_trace_pstate_sample,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+htab_unlock_bucket,rejected,rejected,math between ptr_ pointer and register with unbounded min value is not allowed
+bpf_local_storage_map_free,rejected,rejected,"invalid access to memory, mem_size=136 off=524288 size=8"
+__bpf_prog_enter_sleepable_recur,rejected,rejected,R1 invalid mem access 'ptr_or_null_'
+___perf_sw_event,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+perf_mmap_rb,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+perf_trace_file_check_and_advance_wb_err,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_wake_reaper,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_mm_lru_insertion,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_mm_vmscan_kswapd_wake,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+__x64_sys_mincore,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+alloc_from_pcs,rejected,rejected,"R3 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ctime_ns_xchg,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_writeback_dirty_inode_template,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+d_path,rejected,rejected,value -2147483648 makes mem pointer be out of bounds
+perf_trace_iomap_readpage_class,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+cap_ptrace_access_check,verified,verified,no terminating verifier diagnostic
+perf_trace_block_split,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+bdev_end_io_acct,rejected,rejected,"R4 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+__blk_mq_alloc_requests,rejected,rejected,"R5 unbounded memory access, make sure to bounds check any such access"
+blk_mq_sched_unreg_debugfs,rejected,rejected,R1 invalid mem access 'scalar'
+tty_ioctl,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+nmi_trigger_cpumask_backtrace,verified,verified,no terminating verifier diagnostic
+arch_perf_update_userpage,rejected,rejected,"R6 is ptr___percpu_layout invalid variable offset: off=0, var_off=(0x24708; 0x10)"
+setup_pebs_adaptive_sample_data,rejected,rejected,"invalid access to memory, mem_size=64 off=72 size=8"
+perf_trace_vector_alloc,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+ptrace_signal,rejected,rejected,R2 invalid mem access 'untrusted_ptr_or_null_'
+__x64_sys_sched_getparam,rejected,rejected,invalid func unknown#2312
+down_read_interruptible,rejected,rejected,infinite loop detected at insn 20
+perf_trace_rcu_stall_warning,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+exit_tasks_rcu_start,rejected,rejected,"R6 pointer arithmetic on percpu_ptr_or_null_ prohibited, null-check it first"
+perf_trace_hrtimer_expire_entry,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+cgroup_base_stat_cputime_account_end,verified,verified,no terminating verifier diagnostic
+ring_buffer_consume,rejected,rejected,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+__trace_array_vprintk,rejected,rejected,R1 invalid mem access 'scalar'
+bpf_trace_run3,rejected,rejected,R7 invalid mem access 'untrusted_ptr_or_null_'
+perf_trace_xdp_devmap_xmit,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+copy_map_value_locked,rejected,rejected,R2 invalid mem access 'untrusted_ptr_or_null_'
+__bpf_prog_exit_sleepable_recur,rejected,rejected,invalid func unknown#592
+arena_vm_fault,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+ebpfos_operations_reserve,rejected,rejected,infinite loop detected at insn 25
+perf_event_fork,rejected,rejected,invalid func unknown#1976
+__perf_sw_event,rejected,rejected,"R2 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+perf_trace_mm_page_free_batched,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+gup_fast_fallback,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_mmap_lock_acquire_returned,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+__x64_sys_getdents64,rejected,rejected,invalid func unknown#1208
+wakeup_dirtytime_writeback,rejected,rejected,R9 invalid mem access 'scalar'
+cap_ptrace_traceme,verified,verified,no terminating verifier diagnostic
+__rwmsr_on_cpus,rejected,rejected,"invalid access to memory, mem_size=8 off=536870904 size=8"
+random_ioctl,rejected,verified,no terminating verifier diagnostic
+intel_pmu_drain_bts_buffer,rejected,rejected,R2 invalid mem access 'scalar'
+cpu_disable_common,rejected,rejected,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+switch_mm_irqs_off,rejected,rejected,invalid func unknown#456
+kernel_clone,rejected,rejected,"R9 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+do_getpgid,verified,verified,no terminating verifier diagnostic
+__x64_sys_shmctl,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+__x64_sys_getitimer,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_sched_process_exec,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+try_to_wake_up,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+migrate_enable,verified,verified,no terminating verifier diagnostic
+__x64_sys_sched_getattr,rejected,rejected,invalid func unknown#2312
+down_read,rejected,rejected,infinite loop detected at insn 20
+sync_rcu_exp_select_node_cpus,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+perf_trace_dma_map_sg,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+perf_trace_cgroup_event,rejected,rejected,"R6 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+cgroup_show_path,rejected,rejected,R1 invalid mem access 'scalar'
+cgroup_can_fork,rejected,rejected,invalid func unknown#1640
+cgroup1_get_tree,rejected,rejected,"R9 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+__migrate_enable,verified,verified,no terminating verifier diagnostic
+p_stop,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+bpf_trace_run2,rejected,rejected,R7 invalid mem access 'untrusted_ptr_or_null_'
+perf_trace_pm_qos_update,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+trace_event_raw_event_xdp_cpumap_kthread,rejected,rejected,R0 invalid mem access 'scalar'
+generic_map_delete_batch,rejected,rejected,invalid func unknown#5512
+bpf_iter_run_prog,rejected,rejected,R1 invalid mem access 'ptr_or_null_'
+htab_map_update_elem,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+__htab_map_lookup_and_delete_elem,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+btf_alloc_id,verified,verified,no terminating verifier diagnostic
+perf_trace_start_task_reaping,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+dump_header,rejected,rejected,"R6 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+perf_trace_mm_lru_activate,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_mm_vmscan_kswapd_sleep,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+free_frozen_page_commit,rejected,rejected,math between trusted_ptr_ pointer and register with unbounded min value is not allowed
+perf_trace_ctime,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_writeback_class,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+nsfs_fh_to_dentry,rejected,rejected,R3 is ptr_ns_common invalid negative access: off=-56
+perf_trace_iomap_range_class,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+kernfs_fop_open,rejected,rejected,R6 cannot write into rdonly_untrusted_mem
+perf_trace_block_rq_requeue,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+bio_poll,rejected,rejected,invalid func unknown#1048
+blk_queue_enter,rejected,rejected,invalid func unknown#456
+__x64_sys_ioprio_set,rejected,rejected,"R6 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_callchain_user,rejected,rejected,math between trusted_ptr_ pointer and register with unbounded min value is not allowed
+perf_trace_vector_activate,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+trace_event_raw_event_x86_fpu,rejected,rejected,R0 invalid mem access 'scalar'
+copy_fpstate_to_sigframe,rejected,rejected,R9 invalid mem access 'ptr_or_null_'
+arch_stack_walk_user,rejected,rejected,infinite loop detected at insn 39
+sysvec_reboot,rejected,rejected,invalid func unknown#1360
+sysvec_apic_timer_interrupt,rejected,rejected,invalid func unknown#1360
+poking_init,rejected,rejected,R1 cannot write into rdonly_mem
+arch_tlbbatch_flush,rejected,rejected,"invalid access to memory, mem_size=16 off=536870904 size=8"
+do_sigaction,rejected,rejected,"R7 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__kthread_parkme,rejected,rejected,"R9 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+__x64_sys_setitimer,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+__wake_up_klogd,verified,verified,no terminating verifier diagnostic
+rcu_all_qs,verified,verified,no terminating verifier diagnostic
+perf_trace_module_request,rejected,rejected,"R6 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_hrtimer_class,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+timers_dead_cpu,rejected,rejected,"R6 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+trace_vbprintk,rejected,rejected,R1 invalid mem access 'scalar'
+bpf_trace_run12,rejected,rejected,Global function bpf_trace_run12() with 13 > 5 args. Buggy compiler.
+perf_trace_xdp_cpumap_kthread,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+bpf_prog_test_run_syscall,rejected,rejected,R1 invalid mem access 'ptr_or_null_'
+bpf_wq_work,rejected,rejected,R1 is ptr_work_struct invalid negative access: off=-80
+htab_map_delete_elem,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+__pcpu_freelist_push,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+ebpfos_rule_context,verified,verified,no terminating verifier diagnostic
+perf_trace_mm_page_free,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_mmap_lock,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+trace_event_raw_event_vm_unmapped_area,rejected,rejected,R0 invalid mem access 'scalar'
+__wait_on_freeing_inode,rejected,rejected,math between trusted_ptr_ pointer and 7046029254386353131 is not allowed
+__x64_sys_ioprio_get,rejected,rejected,"R7 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__percpu_ref_switch_mode,rejected,rejected,invalid func unknown#3192
+perf_trace_devres,incomplete,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+intel_pmu_lbr_sched_task,incomplete,rejected,R6 cannot write into rdonly_untrusted_mem
+common_interrupt,incomplete,rejected,invalid func unknown#1360
+speculation_ctrl_update_current,incomplete,verified,no terminating verifier diagnostic
+perf_trace_x86_fpu,incomplete,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+ptrace_event_pid,incomplete,rejected,"R3 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)"
+perf_trace_tasklet,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+__x64_sys_sigaltstack,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+__x64_sys_getsid,verified,verified,no terminating verifier diagnostic
+__x64_sys_prctl,rejected,rejected,program must be sleepable to call sleepable kfunc strncpy_from_user
+perf_trace_sched_prepare_exec,rejected,rejected,"R3 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+migrate_disable,verified,verified,no terminating verifier diagnostic
+sched_clock_cpu,rejected,rejected,"R6 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+perf_trace_dma_map,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+perf_trace_alarm_class,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+futex_wait_multiple_setup,rejected,rejected,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_cgroup,rejected,rejected,"R6 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+cgroup_kn_lock_live,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+ring_buffer_write,rejected,rejected,"R3 is ptr_trace_buffer invalid variable offset: off=16, var_off=(0x0; 0x1ffffff8)"
+bpf_trace_run11,rejected,rejected,R7 invalid mem access 'untrusted_ptr_or_null_'
+perf_trace_error_report_template,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_guest_halt_poll_ns,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+trace_event_raw_event_xdp_cpumap_enqueue,rejected,rejected,R0 invalid mem access 'scalar'
+arena_free_worker,rejected,rejected,"R8 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_skip_task_reaping,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_mm_vmscan_kswapd_reclaim_fail,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+shmem_reserve_inode,rejected,rejected,R9 cannot write into rdonly_untrusted_mem
+shmem_partial_swap_usage,rejected,rejected,infinite loop detected at insn 48
+handle_mm_fault,rejected,rejected,"R9 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_vm_unmapped_area,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+mntput_no_expire_slowpath,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+perf_trace_writeback_bdi_register,rejected,rejected,"R6 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_iomap_iter,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+kernfs_remove_self,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_block_rq_remap,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+sg_miter_stop,rejected,verified,no terminating verifier diagnostic
+fpu__restore_sig,rejected,rejected,"R9 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+fred_sysvec_reboot,rejected,rejected,invalid func unknown#1360
+spurious_interrupt,rejected,rejected,invalid func unknown#1360
+perf_trace_workqueue_queue_work,rejected,rejected,"R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+kick_process,rejected,rejected,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+__sched_setscheduler,rejected,rejected,infinite loop detected at insn 217
+sched_setaffinity,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+perf_trace_contention_end,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+ww_mutex_lock,rejected,rejected,R8 invalid mem access 'trusted_ptr_or_null_'
+cgroup_css_set_put_fork,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+ring_buffer_lock_reserve,rejected,rejected,"R4 is ptr_trace_buffer invalid variable offset: off=16, var_off=(0x0; 0x1ffffff8)"
+bpf_trace_run10,rejected,rejected,R7 invalid mem access 'untrusted_ptr_or_null_'
+perf_trace_xdp_cpumap_enqueue,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+skb_copy_bits,rejected,rejected,recursive call from skb_copy_bits() to skb_copy_bits()
+bpf_disable_instrumentation,verified,verified,no terminating verifier diagnostic
+bpf_map_update_value,verified,verified,no terminating verifier diagnostic
+perf_mmap_close,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+perf_trace_mm_page_alloc_extfrag,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+pin_kill,rejected,rejected,R2 is ptr_list_head invalid negative access: off=-24
+blk_mq_end_request_batch,rejected,rejected,R6 invalid mem access 'untrusted_ptr_or_null_'
+blk_mq_sysfs_register,rejected,rejected,"R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+intel_pmu_lbr_add,rejected,rejected,R2 cannot write into rdonly_untrusted_mem
+perf_trace_tlb_flush,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_softirq,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+__task_pid_nr_ns,rejected,rejected,"R4 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)"
+__x64_sys_setns,rejected,rejected,R4 invalid mem access 'scalar'
+perf_trace_sched_pi_setprio,rejected,rejected,"R3 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+__sched_clock_work,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+rcu_gp_init,rejected,rejected,value -1374389534720 makes ptr_ pointer be out of bounds
+perf_trace_dma_free_sgt,rejected,rejected,"R3 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+syscall_user_dispatch,rejected,verified,no terminating verifier diagnostic
+futex_wait_setup,rejected,rejected,R7 invalid mem access 'untrusted_ptr_or_null_'
+cgroup_finish_destroy_work_fn,rejected,rejected,invalid func unknown#1048
+stop_machine_from_inactive_cpu,rejected,rejected,"R4 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+perf_trace_dev_pm_qos_request,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+bpf_enable_instrumentation,verified,verified,no terminating verifier diagnostic
+__pcpu_freelist_pop,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+queue_stack_map_push_elem,rejected,rejected,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+__bpf_prog_enter_sleepable,rejected,rejected,R1 invalid mem access 'ptr_or_null_'
+perf_iterate_sb,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+__perf_pmu_output_stop,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+perf_trace_reclaim_retry_zone,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+perf_trace_mm_vmscan_kswapd_clear_hopeless,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_percpu_free_percpu,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+mlock_drain_local,verified,verified,no terminating verifier diagnostic
+perf_trace_exit_mmap,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+bprm_execve,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+perf_trace_wbc_class,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_iomap_dio_rw_begin,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+__kernfs_new_node,rejected,rejected,R9 invalid mem access 'scalar'
+perf_trace_block_rq_completion,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+blk_mq_run_hw_queue,rejected,rejected,R1 invalid mem access 'scalar'
+__blk_mq_end_request_acct,rejected,rejected,"R3 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+blk_account_io_start,rejected,rejected,math between rdonly_mem pointer and register with unbounded min value is not allowed
+sysvec_x86_platform_ipi,rejected,rejected,invalid func unknown#1360
+fred_sysvec_apic_timer_interrupt,rejected,rejected,invalid func unknown#1360
+__save_altstack,rejected,rejected,invalid func unknown#592
+__x64_sys_newuname,rejected,rejected,"R5 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_workqueue_execute_start,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_notifier_info,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+check_same_owner,verified,verified,no terminating verifier diagnostic
+sched_getaffinity,verified,verified,no terminating verifier diagnostic
+perf_trace_contention_begin,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_module_load,rejected,rejected,"R3 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_timer_start,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+wake_up_all_idle_cpus,verified,verified,no terminating verifier diagnostic
+cgroup_get_from_path,rejected,rejected,invalid func unknown#1504
+register_kprobe,rejected,rejected,R9 invalid mem access 'scalar'
+perf_trace_xdp_bulk_tx,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+bpf_obj_get_next_id,rejected,verified,no terminating verifier diagnostic
+bpf_check,incomplete,incomplete,no terminating verifier diagnostic
+bpf_for_each_hash_elem,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+htab_lru_map_delete_node,rejected,rejected,"R6 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+ebpfos_operations_for_object,verified,verified,no terminating verifier diagnostic
+__perf_event_task_sched_in,rejected,rejected,R9 invalid mem access 'scalar'
+find_lively_task_by_vpid,rejected,rejected,same insn cannot be used with different pointers
+shmem_unuse,rejected,rejected,R7 is ptr_list_head invalid negative access: off=-24
+perf_trace_mm_page_alloc,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+flush_rcu_sheaf,rejected,rejected,"R4 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+do_splice,rejected,rejected,invalid func unknown#1048
+__x64_sys_getcwd,rejected,rejected,"R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+pidfd_ioctl,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+trace_event_raw_event_block_rq,rejected,rejected,R7 invalid mem access 'scalar'
+perf_trace_irq_handler_exit,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+__x64_sys_capget,rejected,rejected,invalid func unknown#6296
+__x64_sys_rt_sigprocmask,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+__x64_sys_getresuid,rejected,verified,no terminating verifier diagnostic
+override_release,rejected,rejected,invalid func unknown#1384
+workqueue_congested,rejected,rejected,math between rdonly_mem pointer and register with unbounded min value is not allowed
+perf_trace_sched_migrate_task,rejected,rejected,"R3 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+find_later_rq,rejected,rejected,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+perf_trace_console,rejected,rejected,"R6 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_dma_free_class,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+cgroup_get_from_id,rejected,rejected,math between trusted_ptr_ pointer and register with unbounded min value is not allowed
+cgroup_kn_unlock,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+perf_trace_cpu_latency_qos_request,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+bpf_map_free,rejected,verified,no terminating verifier diagnostic
+bpf_task_from_vpid,rejected,rejected,"R2 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)"
+__htab_lru_percpu_map_update_elem,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+bpf_lru_pop_free,rejected,rejected,math between rdonly_mem pointer and register with unbounded min value is not allowed
+perf_event_ctx_lock_nested,rejected,rejected,infinite loop detected at insn 38
+perf_event_task_tick,verified,verified,no terminating verifier diagnostic
+perf_trace_oom_score_adj_update,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_mm_vmscan_write_folio,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_mm_vmscan_direct_reclaim_end_template,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+shrink_folio_list,rejected,rejected,R7 is ptr_list_head invalid negative access: off=-8
+perf_trace_percpu_destroy_chunk,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_purge_vmap_area_lazy,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+vm_map_ram,rejected,rejected,R8 is ptr_list_head invalid negative access: off=-160
+cp_old_stat,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+get_next_ino,verified,verified,no terminating verifier diagnostic
+get_close_on_exec,rejected,rejected,R3 invalid mem access 'untrusted_ptr_or_null_'
+perf_trace_writeback_write_inode_template,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_global_dirty_state,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_iomap_dio_complete,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+mem_rw,rejected,rejected,R3 cannot write into rdonly_untrusted_mem
+kernfs_xattr_set,rejected,rejected,math between trusted_ptr_ pointer and 7046029254386353131 is not allowed
+perf_trace_block_rq,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+blk_mq_sysfs_unregister,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+perf_trace_ma_write,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_vector_reserve,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+fred_sysvec_irq_work,rejected,rejected,invalid func unknown#1360
+ret_from_fork,rejected,rejected,infinite loop detected at insn 94
+check_tsc_sync_target,rejected,rejected,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+perf_trace_signal_generate,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+__x64_sys_msgctl,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+down_write_trylock,rejected,rejected,R1 invalid mem access 'trusted_ptr_or_null_'
+syslog_print,rejected,rejected,R1 must be referenced or trusted
+perf_trace_irq_matrix_cpu,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_sys_exit,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_itimer_state,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+register_trace_kprobe,rejected,rejected,R8 is ptr_list_head invalid negative access: off=-8
+__bpf_ringbuf_reserve,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+__bpf_local_storage_insert_cache,rejected,rejected,"R8 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+entry_call_scan,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__folio_batch_add_and_move,rejected,rejected,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed
+lru_add_drain_per_cpu,verified,verified,no terminating verifier diagnostic
+perf_trace_kmem_cache_alloc,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+__get_user_pages,rejected,rejected,R7 invalid mem access 'scalar'
+perf_trace_mm_migrate_pages,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+kmem_cache_return_sheaf,rejected,rejected,R3 invalid mem access 'scalar'
+__x64_sys_ioctl,rejected,rejected,R5 invalid mem access 'scalar'
+timerslack_ns_write,rejected,rejected,R6 is ptr_inode invalid negative access: off=-72
+trace_event_raw_event_block_bio,rejected,rejected,R7 invalid mem access 'scalar'
+blk_mq_complete_request_remote,rejected,rejected,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+intel_pmu_lbr_del,rejected,rejected,R2 cannot write into rdonly_untrusted_mem
+__x64_sys_rt_sigreturn,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+perf_trace_x86_irq_vector,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_exceptions,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+cap_validate_magic,rejected,rejected,"R2 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+__x64_sys_sigprocmask,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+__x64_sys_uname,rejected,rejected,"R5 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+prctl_get_auxv,rejected,rejected,"R5 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_workqueue_execute_end,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+__mutex_lock,rejected,rejected,"R2 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+perf_trace_module_free,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_timer_expire_entry,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+__trace_array_puts,rejected,rejected,R1 invalid mem access 'scalar'
+bpf_perf_event_output_tp,rejected,rejected,R1 invalid mem access 'scalar'
+irq_work_queue_on,rejected,rejected,"R3 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+perf_trace_mem_disconnect,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+bpf_map_copy_value,rejected,rejected,R1 invalid mem access 'scalar'
+htab_map_update_elem_in_place,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+bpf_selem_link_map,rejected,rejected,math between untrusted_ptr_ pointer and 7046029254386353131 is not allowed
+__bpf_prog_exit,verified,verified,no terminating verifier diagnostic
+ebpfos_ptview_read_native,incomplete,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+__perf_event_overflow,rejected,rejected,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed
+perf_event_mmap,rejected,rejected,R1 invalid mem access 'scalar'
+perf_check_permission,rejected,rejected,R2 invalid mem access 'untrusted_ptr_or_null_'
+perf_trace_mm_page,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+copy_page_range,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+core_sys_select,rejected,rejected,R2 invalid mem access 'ptr_or_null_'
+trace_event_raw_event_block_plug,rejected,rejected,R1 invalid mem access 'ptr_or_null_'
+delay_tsc,rejected,rejected,invalid func unknown#912
+x64_sys_call,rejected,rejected,sleepable global function do_faccessat() called in non-sleepable prog
+sysvec_spurious_apic_interrupt,rejected,rejected,invalid func unknown#1360
+perf_trace_irq_handler_entry,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+__x64_sys_capset,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+__x64_sys_olduname,rejected,rejected,invalid func unknown#1384
+destroy_workqueue,rejected,rejected,R9 is ptr_list_head invalid negative access: off=-136
+perf_trace_sched_wakeup_template,rejected,rejected,R1 invalid mem access 'scalar'
+perf_trace_sched_kthread_work_queue_work,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_dma_alloc_sgt,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+__get_insn_slot,rejected,rejected,R7 invalid mem access 'trusted_ptr_or_null_'
+ring_buffer_unlock_commit,rejected,rejected,R6 invalid mem access 'scalar'
+ring_buffer_nest_end,rejected,rejected,R1 invalid mem access 'scalar'
+perf_trace_cpu_idle_miss,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+bpf_obj_get_info_by_fd,rejected,rejected,R3 invalid mem access 'scalar'
+bpf_link_prime,rejected,rejected,R9 invalid mem access 'untrusted_ptr_or_null_'
+__queue_map_get,rejected,rejected,"R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+bpf_selem_unlink,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__bpf_prog_exit_sleepable,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+perf_trace_mark_victim,rejected,rejected,"R3 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+copy_to_user_nofault,rejected,rejected,invalid func unknown#1384
+perf_trace_mm_vmscan_wakeup_kswapd,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_mm_vmscan_direct_reclaim_begin_template,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_percpu_create_chunk,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+mlock_folio,rejected,rejected,"R3 is ptr___percpu_layout invalid variable offset: off=8, var_off=(0x23000; 0xff8)"
+perf_trace_free_vmap_area_noflush,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+do_select,rejected,rejected,R4 invalid mem access 'scalar'
+get_sequential_mnt_ns,rejected,rejected,R9 invalid mem access 'scalar'
+wants_mount_setattr,rejected,rejected,program must be sleepable to call sleepable kfunc check_zeroed_user
+perf_trace_writeback_work_class,rejected,rejected,"R6 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_bdi_dirty_ratelimit,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_iomap_class,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+kernfs_vfs_user_xattr_set,rejected,rejected,"R7 pointer arithmetic on mem_or_null prohibited, null-check it first"
+perf_trace_block_plug,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+blk_mq_run_hw_queues,rejected,rejected,"R1 unbounded memory access, make sure to bounds check any such access"
+blk_stat_add,rejected,rejected,math between rdonly_mem pointer and register with unbounded min value is not allowed
+perf_trace_ma_read,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+intel_pmu_pebs_enable,rejected,rejected,"R3 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+perf_trace_vector_teardown,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+fred_sysvec_x86_platform_ipi,rejected,rejected,invalid func unknown#1360
+sysvec_irq_work,rejected,rejected,invalid func unknown#1360
+fpu__drop,rejected,rejected,invalid func unknown#1048
+send_signal_locked,rejected,rejected,"R2 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)"
+__x64_sys_getresgid,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__x64_sys_getcpu,rejected,verified,no terminating verifier diagnostic
+perf_trace_workqueue_activate_work,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+alloc_pid,rejected,rejected,R6 invalid mem access 'scalar'
+__x64_sys_getgroups,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+partition_sched_domains,rejected,rejected,R0 invalid mem access 'scalar'
+rt_mutex_slowlock,rejected,rejected,R6 invalid mem access 'ptr_or_null_'
+perf_trace_irq_matrix_global_update,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+srcu_expedite_current,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_timer_class,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+tracing_buffers_read,rejected,rejected,R7 cannot write into rdonly_untrusted_mem
+__trace_bputs,rejected,rejected,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first"
+bpf_perf_event_output,rejected,rejected,math between ptr_ pointer and register with unbounded min value is not allowed
+perf_trace_mem_connect,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+bpf_task_work_callback,rejected,rejected,"R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+bpf_get_current_cgroup_id,verified,verified,no terminating verifier diagnostic
+__bpf_prog_exit_lsm_cgroup,verified,verified,no terminating verifier diagnostic
+copy_from_user_nofault,rejected,rejected,invalid func unknown#1840
+perf_trace_mm_calculate_totalreserve_pages,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+mlock_new_folio,rejected,rejected,"R4 is ptr___percpu_layout invalid variable offset: off=8, var_off=(0x23000; 0xff8)"
+kmem_cache_prefill_sheaf,rejected,rejected,R8 invalid mem access 'scalar'
+count,rejected,rejected,The sequence of 65537 jumps is too complex.
+pipe_ioctl,rejected,rejected,R7 cannot write into rdonly_untrusted_mem
+trace_event_raw_event_balance_dirty_pages,rejected,rejected,R6 invalid mem access 'scalar'
+copy_from_user_nmi,rejected,rejected,invalid func unknown#1840
+intel_pmu_init,rejected,rejected,R1 invalid mem access 'scalar'
+sysvec_call_function,rejected,rejected,invalid func unknown#1360
+fred_sysvec_spurious_apic_interrupt,rejected,rejected,invalid func unknown#1360
+perf_trace_task_rename,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+copy_process,rejected,rejected,R5 invalid mem access 'ptr_or_null_'
+perf_trace_cpuhp_multi_enter,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+wait_consider_task,rejected,rejected,R2 invalid mem access 'untrusted_ptr_or_null_'
+__x64_sys_gethostname,rejected,rejected,"R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_sched_wake_idle_without_ipi,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_sched_kthread_work_execute_start,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+balance_push,rejected,rejected,"R3 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+__x64_sys_sched_rr_get_interval,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_dma_alloc_class,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+unwind_user,rejected,rejected,R7 cannot write into rdonly_untrusted_mem
+stop_cpus,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+bpf_event_output,rejected,rejected,value -360777252864 makes percpu_ptr_ pointer be out of bounds
+perf_trace_cpu_frequency_limits,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+rethook_trampoline_handler,rejected,rejected,"R7 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+bpf_get_current_ancestor_cgroup_id,rejected,rejected,R3 invalid mem access 'untrusted_ptr_or_null_'
+bpf_list_head_free,rejected,rejected,trusted_ptr_ pointer offset -4294967295 is not allowed
+bpf_prog_stream_read,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_finish_task_reaping,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+balance_dirty_pages_ratelimited_flags,rejected,rejected,R1 is ptr_inode invalid negative access: off=-648
+folio_mark_accessed,rejected,rejected,"R0 is ptr___percpu_layout invalid variable offset: off=0, var_off=(0x22000; 0x1ff8)"
+lru_add_drain_cpu_zone,verified,verified,no terminating verifier diagnostic
+perf_trace_mm_vmscan_throttled,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_mm_shrink_slab_start,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+perf_trace_percpu_alloc_percpu_fail,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+munlock_folio,rejected,rejected,"R3 is ptr___percpu_layout invalid variable offset: off=8, var_off=(0x23000; 0xff8)"
+perf_trace_alloc_vmap_area,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+reclaim_and_purge_vmap_areas,rejected,rejected,"R8 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+alloc_pages_bulk_noprof,rejected,rejected,"invalid access to memory, mem_size=8 off=8 size=8"
+cp_new_stat,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+copy_strings,rejected,rejected,program must be sleepable to call sleepable kfunc strnlen_user
+perf_trace_writeback_single_inode_template,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_balance_dirty_pages,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+elf_load,rejected,rejected,invalid func unknown#1976
+perf_trace_iomap_add_to_ioend,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_block_bio_remap,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+blk_mq_init_allocated_queue,rejected,rejected,R8 invalid mem access 'scalar'
+blk_mq_exit_queue,rejected,rejected,R6 invalid mem access 'untrusted_ptr_or_null_'
+__tty_check_change,rejected,rejected,"R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+try_to_generate_entropy,rejected,rejected,R6 bitwise operator &= on pointer prohibited
+perf_trace_ma_op,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+__set_cyc2ns_scale,rejected,rejected,"R3 is ptr___percpu_layout invalid variable offset: off=0, var_off=(0x24708; 0x10)"
+fred_sysvec_call_function,rejected,rejected,invalid func unknown#1360
+check_tsc_sync_source,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+perf_trace_task_newtask,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_cpuhp_enter,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+__local_bh_enable_ip,rejected,verified,no terminating verifier diagnostic
+__x64_sys_old_getrlimit,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_sched_stat_runtime,rejected,rejected,"R3 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_sched_kthread_stop_ret,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+play_idle_precise,rejected,rejected,infinite loop detected at insn 57
+find_lowest_rq,rejected,rejected,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+dl_add_task_root_domain,rejected,rejected,"R7 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+down_write_killable,verified,verified,no terminating verifier diagnostic
+syslog_print_all,rejected,rejected,R1 must be referenced or trusted
+perf_trace_dma_unmap_sg,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+perf_trace_swiotlb_bounced,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+trace_event_raw_event_sys_enter,rejected,rejected,R0 invalid mem access 'scalar'
+tracing_event_time_stamp,verified,verified,no terminating verifier diagnostic
+bpf_local_storage_alloc,rejected,rejected,R3 invalid mem access 'scalar'
+perf_trace_mm_filemap_op_page_cache_range,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_page_cache_ra_order,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_mm_vmscan_node_reclaim_begin,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+vmstat_shepherd,rejected,rejected,"R8 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+trace_event_raw_event_rss_stat,rejected,rejected,R8 invalid mem access 'scalar'
+free_unref_folios,rejected,rejected,R3 32-bit pointer arithmetic prohibited
+free_to_pcs,rejected,rejected,"R4 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+d_alloc_parallel,rejected,rejected,R1 pointer arithmetic with >>= operator prohibited
+grab_requested_mnt_ns,rejected,rejected,R7 invalid mem access 'scalar'
+perf_trace_writeback_queue_io,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+ns_ioctl,rejected,rejected,invalid func unknown#3072
+perf_trace_cap_capable,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+perf_trace_block_bio,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+blk_account_io_merge_request,rejected,rejected,"R3 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_initcall_start,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_vector_mod,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+sysvec_call_function_single,rejected,rejected,invalid func unknown#1360
+fred_sysvec_error_interrupt,rejected,rejected,invalid func unknown#1360
+optimized_callback,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+do_softirq,rejected,rejected,invalid func unknown#2704
+__ptrace_may_access,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_signal_deliver,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+__x64_sys_pidfd_send_signal,rejected,rejected,R8 invalid mem access 'scalar'
+__x64_sys_setpriority,rejected,rejected,R0 invalid mem access 'ptr_or_null_'
+__x64_sys_prlimit64,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+trace_event_raw_event_sched_process_wait,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+schedule_tail,rejected,rejected,R2 invalid mem access 'ptr_or_null_'
+sched_balance_rq,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+ww_mutex_trylock,rejected,rejected,"R3 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+perf_trace_sys_enter,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+unwind_deferred_cancel,rejected,rejected,invalid func unknown#1664
+perf_trace_itimer_expire,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+futex_hash_allocate_default,verified,verified,no terminating verifier diagnostic
+futex_lock_pi,rejected,rejected,R9 invalid mem access 'untrusted_ptr_or_null_'
+perf_trace_csd_queue_cpu,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+bpf_local_storage_update,rejected,rejected,R0 invalid mem access 'rdonly_untrusted_mem_or_null'
+perf_get_page_size,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_rss_stat,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_kmalloc,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+__zap_vma_range,rejected,rejected,R1 invalid mem access 'scalar'
+perf_trace_migration_pte,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+kmem_cache_alloc_bulk_noprof,rejected,rejected,"R1 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+file_ioctl,rejected,rejected,sleepable global function ioctl_preallocate() called in non-sleepable prog
+sync_inodes_sb,rejected,rejected,"R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+timerslack_ns_show,verified,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.12.27898'.
+flush_end_io,rejected,rejected,R3 invalid mem access 'untrusted_ptr_or_null_'
+perf_trace_pcie_ltssm_state_transition,rejected,rejected,"R3 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+ibs_eilvt_valid,rejected,verified,no terminating verifier diagnostic
+arch_prctl_spec_ctrl_set,rejected,rejected,R1 invalid mem access 'trusted_ptr_or_null_'
+flush_tlb_mm_range,rejected,rejected,R1 invalid mem access 'trusted_ptr_or_null_'
+__x64_sys_getppid,verified,verified,no terminating verifier diagnostic
+perf_trace_sched_process_wait,rejected,rejected,"R2 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+perf_trace_sched_kthread_stop,rejected,rejected,"R3 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+__set_cpus_allowed_ptr_locked,rejected,rejected,"R2 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+perf_trace_dma_unmap,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+futex_hash_allocate,rejected,rejected,invalid func unknown#1520
+smp_call_function_single,rejected,rejected,"R5 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+trace_buffer_unlock_commit_nostack,verified,verified,no terminating verifier diagnostic
+bpf_trace_run1,rejected,rejected,R7 invalid mem access 'untrusted_ptr_or_null_'
+map_create,rejected,rejected,"R1 pointer arithmetic on percpu_ptr_or_null_ prohibited, null-check it first"
+bpf_prog_alloc_id,verified,verified,no terminating verifier diagnostic
+bpf_res_spin_unlock,rejected,rejected,math between ptr_ pointer and register with unbounded min value is not allowed
+perf_read,rejected,rejected,misaligned access off (0x0; 0xffffffffffffffff)+120 size 4
+perf_trace_mm_filemap_op_page_cache,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_page_cache_ra_op,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_mm_vmscan_lru_shrink_inactive,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+receive_fd,rejected,verified,no terminating verifier diagnostic
+perf_trace_writeback_pages_written,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+bio_put,rejected,rejected,math between rdonly_mem pointer and register with unbounded min value is not allowed
+perf_trace_blkdev_zone_mgmt,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+__submit_bio,rejected,rejected,invalid func unknown#1048
+perf_trace_initcall_level,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+init_hybrid_pmu,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+perf_trace_vector_free_moved,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+disable_TSC,rejected,rejected,R2 invalid mem access 'ptr_or_null_'
+__x64_sys_arch_prctl,rejected,rejected,R1 invalid mem access 'ptr_or_null_'
+pfn_modify_allowed,rejected,verified,no terminating verifier diagnostic
+kernel_wait4,rejected,verified,no terminating verifier diagnostic
+__x64_sys_getpriority,rejected,rejected,R0 invalid mem access 'ptr_or_null_'
+getrusage,rejected,rejected,"R9 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+kthread,rejected,rejected,R0 !read_ok
+devkmsg_read,rejected,rejected,R9 cannot write into rdonly_untrusted_mem
+perf_trace_hrtimer_start,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+futex_requeue,rejected,rejected,R6 !read_ok
+perf_trace_csd_function,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+trace_event_buffer_lock_reserve,rejected,rejected,R0 invalid mem access 'scalar'
+trace_function,rejected,rejected,R0 invalid mem access 'scalar'
+bpf_trace_run9,rejected,rejected,R7 invalid mem access 'untrusted_ptr_or_null_'
+bpf_put_buffers,verified,verified,no terminating verifier diagnostic
+bpf_res_spin_unlock_irqrestore,rejected,rejected,math between ptr_ pointer and register with unbounded min value is not allowed
+bpf_arena_reserve_pages,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+perf_trace_mm_setup_per_zone_wmarks,rejected,rejected,"R6 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_kfree,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+vfs_open_tree,rejected,rejected,sleepable global function do_getname() called in non-sleepable prog
+__x64_sys_listmount,rejected,rejected,sleepable global function copy_mnt_id_req() called in non-sleepable prog
+blk_mq_submit_bio,rejected,rejected,R8 invalid mem access 'untrusted_ptr_or_null_'
+perf_trace_pcie_link_event,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+tty_mode_ioctl,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+read_zero,rejected,rejected,invalid func unknown#792
+__radix_tree_preload,rejected,rejected,R8 invalid mem access 'scalar'
+get_tsc_mode,rejected,verified,no terminating verifier diagnostic
+fpu_xstate_prctl,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+is_prefetch,rejected,rejected,The sequence of 65537 jumps is too complex.
+get_signal,rejected,rejected,"R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+__x64_sys_getrusage,rejected,rejected,invalid func unknown#1384
+__x64_sys_semctl,rejected,rejected,invalid func unknown#7880
+perf_trace_sched_process_template,rejected,rejected,"R3 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ipi_send_cpumask,rejected,rejected,"R2 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+migration_cpu_stop,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+find_get_task,rejected,rejected,same insn cannot be used with different pointers
+perf_trace_dma_sync_single,rejected,rejected,"R6 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+get_futex_key,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+perf_trace_cgroup_rstat,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+bpf_trace_run8,rejected,rejected,R7 invalid mem access 'untrusted_ptr_or_null_'
+perf_trace_wakeup_source,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+bpf_try_get_buffers,rejected,rejected,value -3298534883328 makes percpu_ptr_ pointer be out of bounds
+arena_free_pages,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+rule_update,rejected,rejected,R4 invalid mem access 'scalar'
+perf_ioctl,rejected,rejected,misaligned access off (0x0; 0xffffffffffffffff)+120 size 4
+bp_constraints_lock,rejected,rejected,invalid func unknown#1544
+perf_trace_mm_filemap_fault,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_mm_vmscan_lru_shrink_active,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+__kfree_rcu_sheaf,rejected,rejected,"R3 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+cp_statx,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+fd_install,rejected,rejected,R1 invalid mem access 'ptr_or_null_'
+perf_trace_writeback_inode_template,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+__set_oom_adj,rejected,rejected,"R7 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+kernfs_drain,rejected,rejected,R2 invalid mem access 'scalar'
+perf_trace_block_zwplug,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+__bio_queue_enter,rejected,rejected,invalid func unknown#456
+proc_bus_pci_read,rejected,rejected,invalid func unknown#592
+perf_trace_initcall_finish,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+p4_hw_config,verified,verified,no terminating verifier diagnostic
+perf_trace_vector_config,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+native_sched_clock_from_tsc,rejected,rejected,"R3 is ptr___percpu_layout invalid variable offset: off=0, var_off=(0x24708; 0x10)"
+set_tsc_mode,rejected,rejected,R2 invalid mem access 'ptr_or_null_'
+fred_sysvec_call_function_single,rejected,rejected,invalid func unknown#1360
+sched_balance_softirq,rejected,rejected,math between rdonly_mem pointer and register with unbounded min value is not allowed
+down_write,verified,verified,no terminating verifier diagnostic
+perf_trace_hrtimer_setup,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+futex_hash_prctl,rejected,rejected,R2 invalid mem access 'ptr_or_null_'
+__trace_event_discard_commit,verified,verified,no terminating verifier diagnostic
+trace_user_fault_read,rejected,rejected,math between rdonly_mem pointer and register with unbounded min value is not allowed
+trace_last_func_repeats,rejected,rejected,R0 invalid mem access 'scalar'
+bpf_trace_run7,rejected,rejected,R7 invalid mem access 'untrusted_ptr_or_null_'
+perf_trace_xdp_redirect_template,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+bpf_user_rnd_u32,verified,verified,no terminating verifier diagnostic
+trie_update_elem,rejected,rejected,R9 invalid mem access 'scalar'
+bpf_selem_unlink_nofail,rejected,rejected,"R7 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__bpf_prog_exit_recur,rejected,rejected,invalid func unknown#592
+__bpf_get_stack,rejected,rejected,"invalid access to memory, mem_size=0 off=0 size=8"
+ebpfos_rule_resolve,rejected,rejected,infinite loop detected at insn 27
+perf_remove_from_owner,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_mmap,rejected,rejected,R7 cannot write into rdonly_untrusted_mem
+perf_trace_mm_setup_per_zone_lowmem_reserve,rejected,rejected,"R3 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+__free_frozen_pages,rejected,rejected,R9 32-bit pointer arithmetic prohibited
+defer_free,rejected,rejected,"invalid access to memory, mem_size=0 off=0 size=8"
+simple_xattr_list,rejected,rejected,R2 invalid mem access 'untrusted_ptr_or_null_'
+trace_event_raw_event_block_unplug,rejected,rejected,R0 invalid mem access 'scalar'
+bdev_start_io_acct,rejected,rejected,math between rdonly_mem pointer and register with unbounded min value is not allowed
+perf_trace_msr_trace_class,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_pci_hp_event,rejected,rejected,"R3 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+tty_jobctrl_ioctl,rejected,rejected,"R8 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+flush_tlb_kernel_range,rejected,verified,no terminating verifier diagnostic
+__x64_sys_io_setup,rejected,rejected,R3 invalid mem access 'ptr_or_null_'
+__x64_sys_listns,rejected,rejected,program must be sleepable to call sleepable kfunc check_zeroed_user
+perf_trace_sched_process_fork,rejected,rejected,"R3 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ipi_send_cpu,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+thread_group_cputime,rejected,rejected,R7 invalid mem access 'untrusted_ptr_or_null_'
+ww_mutex_lock_interruptible,rejected,rejected,R8 invalid mem access 'trusted_ptr_or_null_'
+down_read_trylock,rejected,rejected,infinite loop detected at insn 11
+vprintk_emit,rejected,rejected,BPF program is too large. Processed 32000001 insn
+perf_trace_dma_sync_sg,rejected,rejected,"R3 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_cgroup_root,rejected,rejected,"R3 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+cgroup_do_get_tree,rejected,rejected,R7 cannot write into rdonly_untrusted_mem
+write_raw_marker_to_buffer,rejected,rejected,R0 invalid mem access 'scalar'
+bpf_trace_run6,rejected,rejected,R7 invalid mem access 'untrusted_ptr_or_null_'
+perf_trace_suspend_resume,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+bpf_spin_unlock,rejected,rejected,R1 invalid mem access 'scalar'
+bpf_seq_read,rejected,rejected,R8 cannot write into rdonly_untrusted_mem
+trie_delete_elem,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+perf_tp_event,rejected,rejected,"invalid access to memory, mem_size=2 off=3 size=1"
+__perf_event_task_sched_out,rejected,rejected,R4 pointer |= pointer prohibited
+perf_trace_filemap_set_wb_err,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+out_of_memory,rejected,rejected,R0 !read_ok
+perf_trace_mm_vmscan_lru_isolate,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+perf_trace_fill_mg_cmtime,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_writeback_folio_template,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+wakeup_flusher_threads,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+perf_trace_block_unplug,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+blk_mq_add_hw_queues_cpuhp,rejected,incomplete,The sequence of 65537 jumps is too complex.
+__bpf_prog_exit_body,verified,verified,no terminating verifier diagnostic
+perf_trace_jbd2_update_log_tail,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_jbd2_checkpoint_stats,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+__do_semtimedop,rejected,rejected,R9 invalid mem access 'scalar'
+sk_get_filter,incomplete,incomplete,no terminating verifier diagnostic
+dev_ioctl,rejected,rejected,R7 cannot write into rdonly_untrusted_mem
+perf_trace_tcp_retransmit_skb,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_sk_data_ready,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_net_dev_xmit,rejected,rejected,"R3 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_fib_table_lookup,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_sync_file_enter,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_mballoc_alloc,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_getfsmap_class,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_fc_commit_stop,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_ext_convert_to_initialized_enter,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_discard_preallocations,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_alloc_da_blocks,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4__es_extent,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+page_pool_put_unrefed_netmem,rejected,rejected,R6 invalid mem access 'scalar'
+sk_psock_backlog,rejected,rejected,R1 is ptr_work_struct invalid negative access: off=-120
+perf_trace_bpf_test_finish,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_jbd2_lock_buffer_stall,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+__sock_create,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+skb_seq_read,rejected,rejected,same insn cannot be used with different pointers
+napi_threaded_poll_loop,rejected,rejected,infinite loop detected at insn 77
+perf_trace_tcp_event_sk,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_qdisc_dequeue,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_neigh_update,rejected,rejected,R2 invalid mem access 'scalar'
+tcp_ca_find_autoload,rejected,rejected,"R3 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+udp_bpf_recvmsg,rejected,rejected,R8 cannot write into rdonly_untrusted_mem
+__ext4_new_inode,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_writepages_result,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_read_block_bitmap_load,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_load_inode,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_forget,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_ext_rm_leaf,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_es_lookup_extent_exit,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_da_update_reserve_space,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4__mballoc,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+msgctl_down,rejected,rejected,R1 invalid mem access 'scalar'
+__kunmap_atomic,verified,verified,no terminating verifier diagnostic
+genl_unregister_family,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+ip_route_output_key_hash_rcu,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+perf_trace_jbd2_journal_shrink,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_tcp_cong_state_set,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_qdisc_create,rejected,rejected,"R3 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_neigh_create,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+bpf_test_timer_continue,rejected,rejected,R7 invalid mem access 'mem_or_null'
+perf_trace_ext4_writepages,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_prefetch_bitmaps,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_lazy_itable_init,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_fc_track_range,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+perf_trace_ext4_ext_rm_idx,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_es_lookup_extent_enter,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_da_reserve_space,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4__mb_new_pa,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+netif_receive_skb_list_internal,incomplete,incomplete,The sequence of 65537 jumps is too complex.
+get_phy_tunable,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+ext4_mb_init,rejected,rejected,R8 cannot write into rdonly_untrusted_mem
+perf_trace_jbd2_handle_stats,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+__shm_open,rejected,rejected,R6 invalid mem access 'scalar'
+move_addr_to_user,rejected,rejected,invalid func unknown#1864
+perf_trace_tcp_ao_event,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+perf_trace_page_pool_update_nid,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_neigh__update,rejected,rejected,R2 invalid mem access 'scalar'
+perf_trace_ext4_update_sb,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_other_inode_update_time,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_journal_start_sb,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+perf_trace_ext4_fc_track_inode,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_ext_remove_space_done,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+perf_trace_ext4_es_insert_delayed_extent,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_da_release_space,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4__map_blocks_exit,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+ksys_msgsnd,rejected,rejected,R3 invalid mem access 'ptr_or_null_'
+__shm_close,rejected,rejected,"R6 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+process_backlog,rejected,rejected,R2 is ptr_napi_struct invalid negative access: off=-96
+netlink_remove_tap,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+bpf_test_run_xdp_live,rejected,rejected,invalid size of register spill
+perf_trace_icmp_send,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_jbd2_handle_start_class,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+skb_copy_ubufs,rejected,rejected,R6 invalid mem access 'scalar'
+net_tx_action,rejected,rejected,infinite loop detected at insn 70
+skb_do_redirect,rejected,rejected,"R5 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_udp_fail_queue_rcv_skb,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_sock_rcvqueue_full,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_page_pool_state_release,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_napi_poll,rejected,rejected,R2 invalid mem access 'scalar'
+netlink_bind,rejected,rejected,R1 invalid mem access 'trusted_ptr_or_null_'
+perf_trace_ext4_unlink_exit,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_nfs_commit_metadata,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_journal_start_reserved,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_fc_track_dentry,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_ext_remove_space,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_es_find_extent_range_exit,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_collapse_range,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4__map_blocks_enter,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+reuseport_select_sock,rejected,rejected,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed
+raw_sendmsg,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+unix_bpf_recvmsg,rejected,rejected,R8 cannot write into rdonly_untrusted_mem
+ext4_writepages,rejected,rejected,invalid func unknown#456
+perf_trace_jbd2_handle_extend,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+ksys_msgrcv,rejected,rejected,R3 invalid mem access 'ptr_or_null_'
+page_pool_dma_map,rejected,rejected,R1 invalid mem access 'scalar'
+perf_trace_tcp_sendmsg_locked,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_sock_msg_length,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_page_pool_state_hold,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_kfree_skb,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_unlink_enter,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_move_extent_exit,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+perf_trace_ext4_journal_start_inode,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+perf_trace_ext4_fc_stats,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_ext_load_extent,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_es_find_extent_range_enter,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_begin_ordered_truncate,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4__folio_op,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+skb_copy_and_csum_bits,rejected,rejected,recursive call from skb_copy_and_csum_bits() to skb_copy_and_csum_bits()
+perf_trace_netlink_extack,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+__icmp_send,rejected,rejected,R9 invalid mem access 'scalar'
+perf_trace_jbd2_submit_inode_data,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_jbd2_checkpoint,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+sk_clone,rejected,rejected,R6 invalid mem access 'scalar'
+skb_store_bits,rejected,rejected,recursive call from skb_store_bits() to skb_store_bits()
+skb_dump,rejected,rejected,recursive call from skb_dump() to skb_dump()
+perf_trace_tcp_rcvbuf_grow,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_qdisc_reset,rejected,rejected,"R3 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_net_dev_template,rejected,rejected,R2 invalid mem access 'scalar'
+perf_trace_dql_stall_detected,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+bpf_prog_test_run_raw_tp,rejected,rejected,R3 invalid mem access 'untrusted_ptr_or_null_'
+inet_frag_find,rejected,rejected,R7 invalid mem access 'scalar'
+tcp_bpf_recvmsg_parser,rejected,rejected,R8 cannot write into rdonly_untrusted_mem
+unix_ioctl,rejected,verified,no terminating verifier diagnostic
+perf_trace_jbd2_end_commit,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+skb_checksum,rejected,rejected,recursive call from skb_checksum() to skb_checksum()
+skb_abort_seq_read,verified,verified,no terminating verifier diagnostic
+bpf_flow_dissect,rejected,rejected,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed
+perf_trace_tcp_send_reset,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_sock_exceed_buf_limit,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_page_pool_release,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_inet_sock_set_state,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+bpf_prog_run_pin_on_cpu,rejected,rejected,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed
+bpf_prog_test_run_sk_lookup,rejected,rejected,R0 invalid mem access 'scalar'
+check_lifetime,rejected,rejected,R1 is ptr_work_struct invalid negative access: off=-8
+iptunnel_xmit,rejected,rejected,R2 cannot write into rdonly_untrusted_mem
+ext4_evict_inode,rejected,rejected,R6 is ptr_inode invalid negative access: off=-144
+perf_trace_ext4_sync_fs,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_move_extent_enter,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_invalidate_folio_op,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_fc_replay_scan,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_ext_handle_unwritten_extents,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+perf_trace_ext4_error,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_allocate_inode,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4__fallocate_mode,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+netdev_napi_by_id_lock,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+dev_load,rejected,rejected,R6 invalid mem access 'scalar'
+inet_rtm_getroute,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '__nlmsg_parse.__msg.30720'.
+tcp_set_ulp,rejected,rejected,"R3 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+ext4_lazyinit_thread,rejected,rejected,infinite loop detected at insn 16
+perf_trace_jbd2_write_superblock,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_jbd2_commit,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_tcp_retransmit_synack,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_skb_copy_datagram_iovec,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_net_dev_xmit_timeout,rejected,rejected,R4 invalid mem access 'scalar'
+perf_trace_inet_sk_error_report,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+inet_lookup_run_sk_lookup,rejected,rejected,R6 invalid mem access 'scalar'
+udp4_lib_lookup2,rejected,rejected,R3 invalid mem access 'scalar'
+perf_trace_ext4_sync_file_exit,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_mballoc_prealloc,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_insert_range,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_fc_replay,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+perf_trace_ext4_ext_convert_to_initialized_fastpath,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_drop_inode,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_allocate_blocks,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4__es_shrink_enter,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+newseg,rejected,rejected,R0 invalid mem access 'scalar'
+perf_trace_bpf_trigger_tp,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+arp_ioctl,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+perf_trace_ext4_shutdown,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_mb_release_inode_pa,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_get_implied_cluster_alloc_exit,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_fc_commit_start,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_evict_inode,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_discard_blocks,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4__write_end,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4__bitmap_load,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+dev_set_hwtstamp,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+page_pool_put_netmem_bulk,rejected,rejected,R3 invalid mem access 'scalar'
+netlink_autobind,rejected,rejected,"invalid access to memory, mem_size=128 off=484 size=2"
+__bpf_prog_test_run_raw_tp,rejected,rejected,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed
+netns_bpf_prog_query,rejected,rejected,"R9 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+invalidate_bh_lru,verified,verified,no terminating verifier diagnostic
+perf_trace_jbd2_shrink_scan_exit,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+do_shmat,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+__napi_busy_loop,rejected,rejected,R7 invalid mem access 'scalar'
+netdev_xa_find_lock,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+do_setlink,rejected,rejected,recursive call from __nla_validate_parse() to __nla_validate_parse()
+dev_get_hwtstamp,incomplete,incomplete,no terminating verifier diagnostic (last instruction: memory store)
+perf_trace_tcp_probe,rejected,rejected,"R6 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_qdisc_enqueue,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_net_dev_start_xmit,rejected,rejected,"R3 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_consume_skb,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+netlink_add_tap,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+backing_file_splice_write,rejected,rejected,invalid func unknown#2120
+perf_trace_ext4_request_inode,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_mb_release_group_pa,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_fsmap_class,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+perf_trace_ext4_fc_cleanup,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_es_shrink_scan_exit,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_da_write_pages_extent,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4__write_begin,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+__sys_socketpair,rejected,rejected,R7 invalid mem access 'scalar'
+sk_setsockopt,incomplete,incomplete,no terminating verifier diagnostic
+netdev_xa_find_lock_ops_compat,rejected,rejected,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+genl_register_family,rejected,rejected,infinite loop detected at insn 89
+perf_trace_jbd2_shrink_checkpoint_list,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+mem_allocator_disconnect,rejected,rejected,"R6 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_tcp_hash_event,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_qdisc_drop,rejected,rejected,R2 invalid mem access 'scalar'
+perf_trace_net_dev_rx_verbose_template,rejected,rejected,R2 invalid mem access 'scalar'
+dev_ethtool,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+do_ip_getsockopt,incomplete,incomplete,no terminating verifier diagnostic
+do_tcp_getsockopt,incomplete,incomplete,no terminating verifier diagnostic
+cpu_map_kthread_run,rejected,rejected,R2 invalid mem access 'ptr_or_null_'
+perf_trace_ext4_request_blocks,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_mb_discard_preallocations,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_free_inode,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_fallocate_exit,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_es_shrink,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+perf_trace_ext4_da_write_folios_start,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4__truncate,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+ipc_addid,rejected,rejected,"R5 is ptr_kern_ipc_perm invalid variable offset: off=12, var_off=(0x0; 0xffffffffffffffff)"
+sock_ioctl,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+proc_setgroups_open,rejected,rejected,R1 is ptr_inode invalid negative access: off=-72
+ext4_ioctl,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+perf_trace_jbd2_run_stats,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_block_buffer,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+groups_to_user,incomplete,incomplete,no terminating verifier diagnostic
+perf_trace_tcp_event_skb,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_qdisc_destroy,rejected,rejected,"R3 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_net_dev_rx_exit_template,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+bpf_test_run,rejected,rejected,invalid func unknown#1960
+zap_pid_ns_processes,rejected,rejected,R0 invalid mem access 'scalar'
+perf_trace_ext4_remove_blocks,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+perf_trace_ext4_mark_inode_dirty,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_free_blocks,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_ext_show_extent,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_es_remove_extent,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_ext4_da_write_folios_end,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+perf_trace_ext4__trim,rejected,rejected,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+exit_sem,rejected,rejected,infinite loop detected at insn 267
+sk_filter_trim_cap,rejected,rejected,R1 invalid mem access 'scalar'
+tcp_connect,rejected,rejected,R1 invalid mem access 'scalar'
+inet_create,rejected,rejected,math between rdonly_mem pointer and register with unbounded min value is not allowed
+lo_ioctl,rejected,rejected,R1 cannot write into rdonly_untrusted_mem
+loop_process_work,rejected,rejected,R6 is ptr_list_head invalid negative access: off=-240
+posix_timer_delete,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+ep_insert,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_generic_add_lease,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+posix_cpu_timer_wait_running,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+perf_trace_filelock_lock,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_filelock_lease,rejected,rejected,"R9 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+do_cpu_nanosleep,rejected,rejected,infinite loop detected at insn 133
+madvise_cold_or_pageout_pte_range,rejected,rejected,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+lock_timer,rejected,rejected,infinite loop detected at insn 17
+do_io_getevents,rejected,rejected,R2 invalid mem access 'scalar'
+aio_read_events,rejected,rejected,R2 invalid mem access 'scalar'
+do_epoll_ctl,rejected,rejected,R0 invalid mem access 'scalar'
+lookup_ioctx,rejected,rejected,"R4 is ptr_kioctx_table invalid variable offset: off=24, var_off=(0x0; 0x7fffffff8)"
+posixtimer_send_sigqueue,rejected,rejected,"R2 is ptr_pid invalid variable offset: off=48, var_off=(0x0; 0x7fffffff8)"
+posixtimer_deliver_signal,rejected,rejected,"R7 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_locks_get_lock_context,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+perf_trace_leases_conflict,rejected,rejected,"R7 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+__break_lease,rejected,rejected,invalid func unknown#1528
+report_bug_entry,rejected,rejected,value -2147483648 makes trusted_ptr_ pointer be out of bounds
+report_bug,verified,verified,no terminating verifier diagnostic
+nh_grp_entry_stats_inc,rejected,rejected,"R4 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+__warn_printk,rejected,rejected,R2 !read_ok
+bpf_enable_instrumentation.10633,verified,verified,no terminating verifier diagnostic

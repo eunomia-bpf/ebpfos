@@ -78,3 +78,13 @@ bf8519fa8d,711,load_controls_stack_policy_expectation,24,15,16,8,0,0,3,fixture_e
 1daf7a4ba8,722,readonly_subset_initial_guest_killed,206,,83,117,6,0,48,5 gains; 1 prior verified incomplete; retry727 pending
 1daf7a4ba8,722,hardware_forms,84,,42,0,0,0,34,172032 comparisons; zero mismatch;86016 verified path
 1daf7a4ba8,727,readonly_subset_memory_retry,206,,84,120,2,0,216,5 gains; zero losses; all79 prior verified retained
+26f2f17489,734,fault_read_controls,12,8,8,4,0,0,3,pass
+26f2f17489,734,fault_write_controls,16,9,9,7,0,0,3,pass
+26f2f17489,734,stack_token_thunk_controls,10,3,3,7,0,0,3,pass
+26f2f17489,734,wide_cpu_controls,11,7,7,4,0,0,3,pass
+26f2f17489,734,wide_flags_controls,11,6,6,5,0,0,4,pass
+26f2f17489,734,exchange_regression_controls,10,8,8,2,0,0,3,pass
+26f2f17489,734,store_regression_controls,20,14,14,6,0,0,4,pass
+26f2f17489,733,fixed_source_controls,33,17,17,16,0,0,30,pass
+26f2f17489,734,fault_hardware_forms,93,,48,0,0,0,33,190464 comparisons; zero mismatch;98304 verified path;2 read forms nullable entry
+26f2f17489,734,call_prepared_intersection_initial,1048,,68,963,15,2,87,17 gains;1 prior verified unresolved ordinary literal; repair pending

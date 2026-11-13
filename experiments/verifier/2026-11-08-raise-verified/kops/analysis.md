@@ -846,3 +846,84 @@ seventeen have a void/no-argument prototype. This informs the next generic
 callee-body/fault/ABI work; no callee-name admission list is introduced.
 The complete-corpus published count remains 10,308 / 29,422. No full
 confirmation was run for this batch.
+
+
+The fault-access batch uses Native `26f2f17489`. KOPS `7bd01bc8da`
+adds resident read-leaf and preserved stack-token semantics; `4ee70237cb`
+adds write-leaf semantics. VERIFIED's following commit repairs the ordinary
+address-word origin that caused fixed positive cases 27 and 32 to fail.
+Job 733 built this combined image in 348 seconds and passed all **33** fixed
+sample verdicts in thirty seconds. The earlier failed samples remain raw.
+The kernel was published before the parent pointer by VERIFIED; these
+combined commits had been published before the successful sample completed.
+
+The call proof resolves the existing ELF relocation to the actual resident
+text, with the same all-record symbol-shadow rule as the JIT. It matches
+instruction effects and exception-table identity, without callee-name lists
+or invented BTF prototypes. Read leaves consume AX, return a full-width
+scalar error in AX and scalar data in DX, and prove the exact fault
+continuation that zeros DX. An i32 C output never supplies a false
+zero-extension fact for the native negative 64-bit error. Checked write
+leaves use the actual SAR63/OR address clamp, so successful writes stay in
+the lower user half and establish no kernel stack/object facts. Unchecked
+write leaves can reach kernel memory: they use the existing typed/bounded
+stored-value path, excluding tracked stack/map cells because a conditional
+fault cannot establish initialization. Heap field values are not tracked,
+as on the existing conditional CMPXCHG path. Both write returns set ECX,
+so their error is a zero-extended scalar. The checked body overwrites BX;
+the unchecked body preserves its incoming state despite its declared
+clobber. Source C/D context and alias assumptions remain explicit. These
+rules do not establish complete user-memory safety, ownership or lifetime.
+
+The exact balanced THUNK body now preserves optional abstract SP input and
+output masks. Two normal-load controls apply the masks observed in Source
+records to unchanged CALL bytes; they test the verifier state transfer.
+Actual fixed-register frontend/lowering transport is exercised by the two
+processor THUNK cases. An initial attempt to feed x86 frontend IR directly
+to BPF codegen failed its required target/layout precondition (job 732);
+that produced no KVM verdict and remains raw. Native-only eight-byte result
+coercions are also corrected: the existing coercion routine requires less
+than eight bytes. New CR3 and FLAGS conditional dereferences ensure full
+results cannot be falsely reduced to zero and prune a bad branch.
+
+| Job 734 normal-load control | Verified | Rejected | Seconds |
+|---|---:|---:|---:|
+| Fault-recovering read widths and unsupported continuations | 8 | 4 | 3 |
+| Checked/unchecked writes, scalar results and conditional stores | 9 | 7 | 3 |
+| THUNK bodies and observed stack-token masks | 3 | 7 | 3 |
+| CPU state including full-width conditional negative | 7 | 4 | 3 |
+| FLAGS including full-width conditional negative | 6 | 5 | 4 |
+| Existing exchange / existing stores | 8 / 14 | 2 / 6 | 3 / 4 |
+
+All expected verdicts pass. The processor comparison passes **93 forms,
+190,464 comparisons, zero mismatches** in 33 seconds. Forty-eight normally
+verified forms give **98,304 comparisons**; forty-five trusted forms give
+92,160. New checked reads and four write forms execute normally verified;
+the unchecked null write stays trusted. Two successful unchecked-read
+fixtures also stay trusted because their entry is nullable and pointer
+arithmetic precedes the call; their opcode proof passes its separate load
+controls. The fixture is subsequently refined with the same original C
+object read in both native and BPF sources to establish its ordinary source
+object contract. That later fixture is not the source tested by job 734.
+Raw is `raw/kops-fidelity-20261113-fault-access/`. The boundary/random paired
+processor method follows [kprog/fidelity/driver.c](https://raw.githubusercontent.com/eunomia-bpf/bpf-benchmark/master/kprog/fidelity/driver.c);
+resident Linux exception bodies supply the fault semantics rather than a
+separate simulator. Per-operation reasoning is borrowed from
+[kprog/docs/design.md](https://raw.githubusercontent.com/eunomia-bpf/bpf-benchmark/master/kprog/docs/design.md),
+with its simulator and Lean proof machinery left outside this pipeline.
+Observed return, memory, callee-save and interrupt state do not constitute
+an all-state refinement theorem.
+
+The CALL inventory selects 2,501 incident definitions; the retained job 712
+preparation intersects 1,048 of them. In 87 seconds the intersection gives
+**68 verified, 963 rejected, 15 incomplete, two load infrastructure failures**.
+There are **17 gains and one previously verified infrastructure failure**
+against its own 52-verified baseline. The lost row cannot resolve an ordinary
+LDIMM64 private string symbol in the new Native image; another ordinary
+private object is unresolved too. This is distinct from native ELF literal
+binding and is being diagnosed with the compiler owner. It is not reported
+as zero losses. [call-subset-initial.csv](call-subset-initial.csv) preserves
+all rows. These compound changes include intervening typed-exchange and
+address-word work; they cannot be attributed solely to CALL semantics or
+added to overlapping cohorts. The complete-corpus number remains
+10,308 / 29,422; the one final whole-tree confirmation is still pending.
