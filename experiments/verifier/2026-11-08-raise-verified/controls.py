@@ -171,22 +171,11 @@ def kops_controls(tree, output, family='ud2'):
     def build(case):
         entry='kops_control_'+str(case)
         ir,obj=output/f'case-{case}.ll',output/f'case-{case}.o'
-        target='x86_64' if family=='thunks' and case in (8,9) else 'bpf'
-        frontend=['clang-18','-target',target,'-O2','-g','-DCASE='+str(case),
+        frontend=['clang-18','-target','bpf','-O2','-g','-DCASE='+str(case),
             '-Dkops_control='+entry,'-DKOPS_NAME="'+entry+'"',*definitions,'-emit-llvm','-S','-c',
             str(Path(__file__).with_name(fixture)),'-o',str(ir)]
         backend=[str(tree/'compiler/bpf-codegen'),'--source-invariants',str(ir),'-o',str(obj)]
         subprocess.run(frontend,check=True)
-        if target=='x86_64':
-            # Only the fixed-SP fixtures need the native frontend. Their
-            # scalar/pointer layout already agrees with BPF; retain the
-            # register intrinsics while using the backend's required target.
-            contents=re.sub(r'^target datalayout = .*$',
-                'target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"',
-                ir.read_text(),flags=re.M)
-            contents=re.sub(r'^target triple = .*$', 'target triple = "bpf"',contents,flags=re.M)
-            contents=re.sub(r' "(?:target-cpu|target-features|tune-cpu)"="[^"]*"','',contents)
-            ir.write_text(contents)
         if family=='literal_binding':
             contents,changes=re.subn(r'^(\@\w+ = )internal (?:unnamed_addr )?constant',
                 r'\1weak_odr unnamed_addr constant',ir.read_text(),flags=re.M)
@@ -319,6 +308,22 @@ def kops_controls(tree, output, family='ud2'):
                 raise AssertionError('bit-operation fixture constraint shape changed')
             ir.write_text(contents)
         subprocess.run(backend,check=True)
+        if family=='thunks' and case in (8,9):
+            # Exercise the exact SP masks observed on resident Source CALL
+            # records. The call bytes are unchanged. Actual fixed-register
+            # frontend/lowering transport is covered by the CPU fixtures.
+            import io,struct
+            from elftools.elf.elffile import ELFFile
+            contents=bytearray(obj.read_bytes())
+            section=ELFFile(io.BytesIO(contents)).get_section_by_name('.bpf.native')
+            at=section['sh_offset']
+            if struct.unpack_from('<I',contents,at+4)[0]!=section['sh_size']:
+                raise AssertionError('stack-mask control requires one native record')
+            masks=struct.unpack_from('<HHHH',contents,at+40)
+            if any(masks):
+                raise AssertionError('unbound call control already has register masks')
+            struct.pack_into('<HHHH',contents,at+40,1<<11,1<<11,1<<4,0)
+            obj.write_bytes(contents)
         if family=='literal_binding':
             from tools.aot.elf import ELF
             import io,struct
