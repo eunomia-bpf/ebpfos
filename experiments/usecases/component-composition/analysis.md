@@ -2738,3 +2738,47 @@ over 158 candidates rather than a guess, and it is the next step for the third
 family. The scheduler and file-system families are already demonstrated, and
 the composition mechanism itself is unchanged by this — twelve of eighteen
 phases published and restored in both runs.
+
+## The headline run: three agent-written bodies, scheduler, file path, network (2026-11-13)
+
+The brief's item 1 in its final form: **every version is an agent's own text**
+for its own scope, one per family, published into one process's cgroup at the
+same time, with a second unmodified application in another cgroup. Built
+through `versions.py --agent-source`, so compile, verifier and packaging are
+the image's own in both versions.
+
+| family | holder | agent's change | instructions | code bytes |
+|---|---|---|---:|---:|
+| scheduler | `alloc_pid` | argument check above the two zeroed arrays | 307 → 307, **120 lines differ** | 5,228 → 5,190 |
+| file systems | `filemap_get_entry` | confirming reload before the reference | 64 → 56, **52 lines differ** | 1,100 → 982 |
+| **network** | **`tcp_ioctl`** | three repeated LISTEN tests become one; the two `1 << state` masks become one precomputed mask | 90 → 80, **52 lines differ** | 1,644 → 1,474 |
+
+| phase | component | rc | linked | restored | continuing | executed |
+|---|---|---|---:|---:|---|---:|
+| left-c0-0 / right-c0-0 | alloc_pid | 0 | 1 | 1 | true | 1 / 1 |
+| left-c1-0 / right-c1-0 | filemap_get_entry | 0 | 1 | 1 | true | 1 / 0 |
+| left-c2-0 / right-c2-0 | tcp_ioctl | 0 | 1 | 1 | true | 0 / 0 |
+| rounds 1 and 2 | identical | 0 | 1 | 1 | true | identical |
+
+**18 phases: every one loaded, published, restored and continuing.** Both
+cgroups, all three families, three rounds.
+
+Continuity: pid **85** from uptime 4.21 s to **809.79 s**, output stream 11 →
+**20,021 lines** — nearly 13.5 minutes of uninterrupted work across 18
+publishes and restores.
+
+Strict judge on all three pairs (the packaged versions, `judge.py`):
+`only_tunables` pass with one method body each, `removed_reachable_code` pass
+with nothing dropped, `handwritten_wrappers` pass with 0 candidate symbols
+absent from the image, `duplicated_objects` pass for both arms of every pair.
+
+### The one honest limit in this run
+
+`tcp_ioctl` is **bound but never executed** (`methods_observed` 1,
+`methods_executed` 0 in all six of its phases). The two applications are an
+unmodified shell loop; they never issue an `ioctl` on a TCP socket, so the
+agent's body is loaded and published yet no call reaches it. The scheduler and
+file-path bodies execute (both processes fork; only the selected one reads
+files). A network body that *runs* needs a workload that calls that ioctl —
+a socket client in the application set — which is the next thing to add, not a
+defect in the composition.
