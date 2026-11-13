@@ -4990,8 +4990,10 @@ working entry. Those counts are real but the conclusion was a category error:
 they are **fragment starts**, and the corrected control says so directly —
 taking trapping fragments and looking at their **parent** function in
 `native.vmlinux`, **15 of 15 contain `ud2` of their own**. The earlier control
-compared a fragment's first byte against its parent function's first byte,
-which cannot distinguish anything.
+compared each label's first byte against its parent function's first byte —
+which, since the label sits on the `ud2` itself with the condition test in
+front of it, compared a trap against a prologue and could not distinguish
+anything.
 
 So the population figure of 51 % says something about how many functions embed
 a `WARN`/`BUG` fragment, not how many are defective.
