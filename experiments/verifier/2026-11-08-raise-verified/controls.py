@@ -59,7 +59,8 @@ def kops_controls(tree, output, family='ud2'):
     output.mkdir(parents=True, exist_ok=True)
     commands=[]
     fixture={'ud2':'kops_controls.c','percpu':'kops_percpu_controls.c',
-             'preserving':'kops_preserving_controls.c','lea':'kops_lea_controls.c'}[family]
+             'preserving':'kops_preserving_controls.c','lea':'kops_lea_controls.c',
+             'rmw':'kops_rmw_controls.c'}[family]
     def build(case):
         entry='kops_control_'+str(case)
         ir,obj=output/f'case-{case}.ll',output/f'case-{case}.o'
@@ -309,7 +310,7 @@ def main():
     parser.add_argument('--assembly-group', type=Path)
     parser.add_argument('--assembly-opcode', default='TRAP')
     parser.add_argument('--kops-controls', action='store_true')
-    parser.add_argument('--kops-family', choices=('ud2','percpu','preserving','lea'), default='ud2')
+    parser.add_argument('--kops-family', choices=('ud2','percpu','preserving','lea','rmw'), default='ud2')
     args = parser.parse_args()
     if args.assembly_group:
         assembly_group(args.tree.resolve(),args.output.resolve(),args.assembly_group.resolve(),

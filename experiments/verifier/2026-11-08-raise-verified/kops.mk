@@ -40,3 +40,12 @@ kops-lea-subset:
 	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
 	  --tree $(T) --assembly-group $(RAW)/kops-ranking-$(KOPS_RUN) --baseline $(KOPS_BASELINE) \
 	  --assembly-opcode LEA64r --output $(RAW)/kops-lea-subset-$(KOPS_RUN)
+.PHONY: kops-rmw-controls kops-rmw-subset
+kops-rmw-controls:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --kops-controls --kops-family rmw --output $(RAW)/kops-rmw-controls-$(KOPS_RUN)
+kops-rmw-subset:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --assembly-group $(RAW)/kops-ranking-$(KOPS_RUN) --baseline $(KOPS_BASELINE) \
+	  --assembly-opcode INC64m,INC32m,DEC32m,OR8mi,AND8mi \
+	  --output $(RAW)/kops-rmw-subset-$(KOPS_RUN)
