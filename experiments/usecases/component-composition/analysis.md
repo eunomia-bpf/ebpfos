@@ -5847,6 +5847,21 @@ not a population claim, and it is the thing the earlier summaries could not
 show. The two calls entered with IF already clear are a separate, smaller
 observation.
 
+**The join KOPS asked for, and what carries it.** Pairing each `call *%rbx` stop
+with a check stop on the same `(RSP, thread, RBX)` gives **315 pairs, zero
+unpaired, and the same 26 on→off transitions**. The caveat is in the
+discriminants: of the 315 call stops there are **2 distinct `RSP` values and one
+thread**, because every initcall runs on the same boot-time stack — so the join
+is carried almost entirely by `RBX`, which is unique per call (315 distinct).
+That makes the pairing correct here, but it means `RSP` and thread do not
+independently corroborate it.
+
+And, as KOPS notes, the interval between the call and the check is **not fully
+resolved**: `after_call` was not observed in this boot, so between `call *%rbx`
+returning and the flag being tested sit `do_trace_initcall_finish` and the
+preemption bookkeeping. The 26 transitions show the flag changes somewhere in
+that interval; they do not show which instruction changes it.
+
 **And the 26 are the functions the warnings named.** Resolving each `RBX` gives
 `__initstub__kmod_signal__453_228_init_sigframe_sizeearly`,
 `…srcutree…srcu_bootup_announceearly`, `…posix_timers…posixtimer_init1`,
