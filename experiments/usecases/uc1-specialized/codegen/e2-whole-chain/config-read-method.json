@@ -2,7 +2,7 @@
   "question": "Can a per-file scalar-read adapter remove temporary state and beat this configuration's Native read path?",
   "root": "shmem_file_read_iter",
   "assumption": null,
-  "arms": ["generic", "specialized"],
+  "arms": ["generic", "specialized", "specialized-boundary"],
   "backend_variants": [
     {"name": "greedy", "options": ["--regalloc=greedy"]}
   ],
@@ -22,7 +22,13 @@
     "guest_memory_mib": 3072,
     "variants": {
       "generic": {"specialized": false, "optimization": "O2"},
-      "specialized": {"specialized": true, "optimization": "O2"}
+      "specialized": {"specialized": true, "optimization": "O2"},
+      "specialized-boundary": {
+        "specialized": true,
+        "optimization": "O2",
+        "inline_chain": false,
+        "direct_call_closure": false
+      }
     }
   },
   "scope": "Current configuration's prepared read-method IR; final use case returns to the file systems configuration.",
