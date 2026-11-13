@@ -38,6 +38,9 @@ SITES = [
     ('after_call', 0xffffffff81206a30),
     ('if_check', 0xffffffff81206b1e),
     ('set_memory_nx', 0xffffffff81288b70),
+    ('free_init_pages', 0xffffffff8127c270),
+    ('free_reserved_area', 0xffffffff81616af0),
+    ('__free_frozen_pages', 0xffffffff81611680),
     ('mark_rodata_ro', 0xffffffff8127d210),
     ('bug', 0xffffffff81b8039f),
 ]
