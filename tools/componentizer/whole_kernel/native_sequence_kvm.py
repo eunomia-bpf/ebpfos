@@ -136,7 +136,7 @@ def run(inputs, image, output, table, *, aot=None, fidelity=False):
               ('insmod /aot.ko > /output/aot-module.stdout 2> /output/aot-module.stderr\n'
                'echo $? > /output/aot-module.rc\n' if aot else '') +
               '/check /inputs' + (' --aot' if aot else '') + (' --fidelity' if fidelity else '') + ' > /output/check.stdout 2> /output/check.stderr\n'
-              'echo $? > /output/check.rc\n'
+              'echo $? > /output/check.rc\n' +
               ('rmmod inlineasm_codegen_aot > /output/aot-unload.stdout 2> /output/aot-unload.stderr\n'
                'echo $? > /output/aot-unload.rc\n' if aot else '') +
               'unload_status=1\nattempts=0\n'

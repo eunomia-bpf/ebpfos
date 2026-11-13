@@ -24,3 +24,7 @@ kernel,run,family,entries,expected_verified,actual_verified,rejected,incomplete,
 63eedfb304,662,msr_fault_metadata_controls,8,2,2,6,0,0,5,pass
 87c7b6884f,663,balanced_flags_controls,10,6,6,4,0,0,4,pass
 87c7b6884f,663,balanced_flags_incident_source_subset,356,,24,189,90,53,105,24_verified_gains_zero_losses_mixed_cohort
+b45c634aaf,670,trap_literal_source_subset,1317,,489,788,40,0,148,489_additional_verified_0_losses_overlapping_cohort
+b45c634aaf,670,preserving_literal_source_subset,1350,,506,804,40,0,146,489_additional_verified_0_losses_overlapping_cohort
+b45c634aaf,670,lea_literal_source_subset,206,,79,123,4,0,107,50_additional_verified_0_losses_overlapping_cohort
+b45c634aaf,670,percpu_literal_source_subset,822,,340,439,43,0,282,24_additional_verified_0_losses_overlapping_cohort

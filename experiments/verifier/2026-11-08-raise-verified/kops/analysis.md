@@ -233,3 +233,101 @@ The complete baseline rejected all 356, giving **24 gains and zero losses**.
 can overlap other source families; totals are not additive. The same built
 kernel contains the pending scalar arithmetic/bit-update and port rules;
 their own focused verdicts are reported only after their separate jobs finish.
+
+The coordinator's November 13 audit replaces the earlier marker-ceiling forecast
+with an observed conversion: 539 verified functions among 3,580 distinct cohort
+functions, about 15%, before this literal repair. Its 380 first diagnostics naming
+`.str.` identify private binding failures; its 640 unfinished diagnostics are not
+all assigned that cause. Ordinary pointer/nullability failures remain independent
+work. Neither this diagnostic population nor the tables below replaces the
+complete configuration's 10,308 / 29,422 result.
+
+The private literal repair is `2d361e5370` (including `5d88611f7e`). An immutable
+unnamed-address i8 array keeps its original initializer through the existing
+constant-copy importer, including weak-ODR definitions. An earlier opaque
+`.ksyms` declaration no longer prevents that literal import. Structured live
+objects retain their existing kernel binding. Native assembly expressions bind
+the actual LLVM global to a record-local symbol, one readonly section per object,
+retaining the original relocation addend. Repeated references within a record
+reuse that symbol; distinct objects with equal bytes remain distinct. The ELF's
+nonallocated `.bpf.native.literals` table records source symbol/section, native
+symbol/section and size. There is no byte search, guessed kallsyms name, new map,
+runtime helper or inserted call-path check.
+
+Job 668 passed the fixed sample but its extended host control exposed an earlier
+import-round skip of every `.ksyms` declaration. Commit `2d361e5370` repairs that
+skip using the original object's literal permission. Job 669 then built that
+actual commit, passed all 26 fixed controls in 30 seconds, the existing extended
+host import control in 14 seconds, five native literal bindings in five seconds,
+six previous literal controls in four seconds and ten port controls in five
+seconds. The request's REV was mistyped; the retained wrapper log explicitly
+identifies the actual built commit `2d361e5370`. The source initializer, repeated
+reference, two equal-but-distinct objects, nonzero addend and zero-initialized
+array are all covered. These are real normal-load/JIT controls, not trap execution.
+The kernel `b45c634aaf` was pushed before its parent gitlink; compiler publication
+followed the successful fixed sample.
+
+Job 670 reparsed only the four measured families from retained current Source
+units, refreshed their canonical prepared objects and used separate derived load
+plans. It ran no whole-Source lowering or full normal census. All comparisons
+below retain the final load verdict, with incomplete runs separate from refusal.
+
+| Cohort | Current entries | Previous verified | Verified now | Additional gains | Losses | Rejected | Incomplete | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| TRAP | 1,317 | 0 | 489 | 489 | 0 | 788 | 40 | 148 |
+| State-preserving union | 1,350 | 17 | 506 | 489 | 0 | 804 | 40 | 146 |
+| LEA | 206 | 29 | 79 | 50 | 0 | 123 | 4 | 107 |
+| Per-CPU MOV64rm/MOV32rm | 822 | 316 | 340 | 24 | 0 | 439 | 43 | 282 |
+
+These overlapping cohorts are never summed. Their prior images differ, so these
+are cumulative cohort improvements rather than an isolated compiler-only causal
+estimate. Each new cohort has zero `.str.` first diagnostics; missing terminating
+diagnostics remain 11, 11, two and 34 respectively. No load infrastructure failures
+were recorded in this run. [trap-literal-subset.csv](trap-literal-subset.csv),
+[preserving-literal-subset.csv](preserving-literal-subset.csv),
+[lea-literal-subset.csv](lea-literal-subset.csv) and
+[percpu-literal-subset.csv](percpu-literal-subset.csv) preserve every comparison.
+Three previously rejected TRAP/state-preserving identities are absent from the
+current Source census. They were not loaded or counted as new admissions;
+[literal-cohort-membership.csv](literal-cohort-membership.csv) records the omitted
+identities. No previously verified member disappeared.
+
+Borrowed from kprog, read-only through its raw public files:
+
+- [README.md](https://raw.githubusercontent.com/eunomia-bpf/bpf-benchmark/master/kprog/README.md)
+  supplies the object-identity approach: connect readonly objects through explicit
+  symbols, extents and relocations, including distinct equal-byte objects. Here
+  the proof-side identity is the retained LLVM global and the native allocation
+  belongs to the existing ELF record. Its separate proof-map/DATASEC layout is
+  left out because this pipeline already owns native record storage.
+- [NativeLinkLiteral.lean](https://raw.githubusercontent.com/eunomia-bpf/bpf-benchmark/master/kprog/tv/NativeLinkLiteral.lean)
+  separates the immutable initialized image premise, alias arithmetic and the
+  resulting read. That separation guides the initializer/addend/readonly controls.
+  Its theorem does not itself prove our C++ importer or physical ELF transport;
+  those need the actual compiler and kernel observations above.
+- [x86_sim_local_bpf.h](https://raw.githubusercontent.com/eunomia-bpf/bpf-benchmark/master/kprog/x86/x86_sim_local_bpf.h)
+  and [simulator-spec.md](https://raw.githubusercontent.com/eunomia-bpf/bpf-benchmark/master/kprog/x86/simulator-spec.md)
+  distinguish register widths, memory provenance, flags and observation boundaries.
+  Those are useful per-opcode obligations. The simulator implementation stays
+  outside this workspace: our approved route extends the existing kernel
+  verifier's KOperation semantics and keeps the original native bytes.
+- [fidelity/generate.py](https://raw.githubusercontent.com/eunomia-bpf/bpf-benchmark/master/kprog/fidelity/generate.py),
+  [driver.c](https://raw.githubusercontent.com/eunomia-bpf/bpf-benchmark/master/kprog/fidelity/driver.c)
+  and [reference_check.py](https://raw.githubusercontent.com/eunomia-bpf/bpf-benchmark/master/kprog/fidelity/reference_check.py)
+  motivate paired CPU observations over boundary and deterministic random states.
+  Our existing native-sequence harness now has 128 boundary and 896 random
+  inputs per source form, retains mismatches, and reports executed verified and
+  trusted programs separately. It adds a real indexed private-literal read and
+  uses the normally verified program when available. Its observations cover the
+  result, input memory, callee-saved registers and interrupt state; they are not
+  kprog's complete architectural-state or canonical-reference comparison.
+- [docs/design.md](https://raw.githubusercontent.com/eunomia-bpf/bpf-benchmark/master/kprog/docs/design.md)
+  makes fault behavior part of faithful operation semantics. Our unchecked MSR
+  continuation explicitly accounts for the handler's zero/preserve behavior;
+  source CPU-context assumptions remain declared. Its full memory-fault model
+  is not claimed by these load-only MSR controls.
+- [kinsn/README.md](https://raw.githubusercontent.com/eunomia-bpf/bpf-benchmark/master/kinsn/README.md)
+  and [lean/README.md](https://raw.githubusercontent.com/eunomia-bpf/bpf-benchmark/master/kinsn/lean/README.md)
+  support proving a fixed verifier body and native emit against the same operation
+  once. That matches the existing KOperation direction; their kernel tree,
+  simulator, proofs and reported form counts were not copied, built or rerun here.
