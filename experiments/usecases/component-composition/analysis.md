@@ -3235,8 +3235,8 @@ paper can state the composition cost and the compilation cost separately.
 | publish and roll back repeatedly under load | 18 phases published + restored, workloads running throughout | done |
 | shared objects and descriptors pass between the applications | `shared_object_crosses` 18 of 18 (SCM_RIGHTS, reader joins the other cgroup) | done |
 | deferred work carried across switches | `deferred_inconsistency` 18 of 18 by the probe's own record (AIO result, timer fired) | done |
-| each scope's correctness (LTP, syscalls) | LTP 214 of 214 with 2,622 verdict lines compared (`ltp-20261113c`); inside the scope: `scoped-cases-20261113`, 428 case runs, 0 differences | LTP done; selftests in scope outstanding |
-| composed performance against Native, paired | composition cost: 8 of 9 workloads ratio 0.9965–1.0069 (job 682); compilation cost: 1.02–1.19 per mode (`syscalls.py`) | done |
+| each scope's correctness (LTP, syscalls) | LTP 214 of 214 with 2,622 verdict lines compared (`ltp-20261113c`); LTP in scope: `scoped-cases-20261113`, 428 case runs, 0 differences; selftests in scope: `scoped-kst-20261113`, 250 runs, 5 differing and **none caused by the publication** (each differs identically in the publication-free pass, or only there) | done for both corpora; a three-pass re-run is queued to state it as a baseline comparison |
+| composed performance against Native, paired | composition cost: 8 of 9 workloads ratio 0.9965–1.0069 (job 682, 6 ABBA-balanced pairs, switch time recorded separately); compilation cost: 1.02–1.19 per mode (`syscalls.py`) | done |
 
 Two open items, both named rather than approximated:
 
@@ -3246,10 +3246,12 @@ Two open items, both named rather than approximated:
    classes are relaxed generically — the sanctioned direction — or the paper
    states the tier column as measured. This is the largest remaining risk to
    the claim's wording.
-2. **The system-call selftests have not run inside the scope.** The LTP cases
-   have (`scoped-cases-20261113`); the selftests need the same
-   `scoped_cases.py` treatment with their own binaries, which
-   `experiments/correctness/kselftest/run.py` builds.
+2. **Both corpora have now run inside the scope**, and the selftest run is the
+   one that needs re-stating: its 5 differences are each attributable to the
+   boot rather than to the publication, but the per-pass baseline that says so
+   directly arrived afterwards. A three-pass run of the LTP corpus is queued;
+   the selftest corpus follows it with `--match` on the paths the three
+   variants change, then whole.
 
 ### The two refusals, traced to their exact returns (2026-11-13)
 
