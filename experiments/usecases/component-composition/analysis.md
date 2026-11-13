@@ -5093,6 +5093,16 @@ no IF instruction either, and `CONFIG_DEBUG_PAGEALLOC` is off so the
 before `mark_rodata_ro` is reached from `kernel_init`, which is where the owner
 of the image should look.
 
+One consequence of that, which is worth stating because it looks alarming and is
+not: the compiled `free_init_pages` body begins with a bare `ud2`, and the trace
+frame `? __bpf_native_free_init_pages_0_1+0x5e/0x82` lands at
+`0xffffffff8127c31c`, inside ordinary code (`… mov -0x28(%rbp),%r15; leave;
+ret`). So the entry trap is not executed on this path; the `?` in the trace is
+the usual "unreliable frame" marker and the frame is real. The same body calls
+two distinct symbols for one source function — `set_memory_nx` and
+`change_page_attr_set_clr__batch_003_entry_1156` — and both start with ordinary
+code.
+
 One further fact worth having: `kernel_init_freeable` has six compiled
 fragments in this image, and two of them (`…_2_1`, `…_3_1` at
 `0xffffffff82fa8fd1`/`0xffffffff82fa8ff2`) are `WARN` sites that go through
