@@ -266,7 +266,8 @@ kops-fidelity:
 	  --compiler $(C)/bpf-codegen --kernel-build $(T)/build --image $(IN)/native.bzImage \
 	  --inputs $(IN)/native-sequence-control --work $(T)/build/native-sequence-control \
 	  --libbpf $(T)/build/tools/bpf/bpftool/libbpf/libbpf.a \
-	  --output $(RAW)/kops-fidelity-$(KOPS_RUN) --csv experiments/verifier/2026-11-08-raise-verified/kops/fidelity.csv --fidelity
+	  --output $(RAW)/kops-fidelity-$(KOPS_RUN) --csv experiments/verifier/2026-11-08-raise-verified/kops/fidelity.csv --fidelity \
+	  --kernel-args '$(KOPS_FIDELITY_KERNEL_ARGS)'
 
 .PHONY: kops-native-records
 kops-native-records:

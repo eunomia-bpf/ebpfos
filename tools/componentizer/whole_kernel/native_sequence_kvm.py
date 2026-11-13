@@ -117,7 +117,7 @@ def build_aot(inputs, kernel_build, exported, work):
     return work / 'inlineasm_codegen_aot.ko'
 
 
-def run(inputs, image, output, table, *, aot=None, fidelity=False):
+def run(inputs, image, output, table, *, aot=None, fidelity=False, kernel_args=''):
     memory = subprocess.check_output(['free', '-g'], text=True)
     if int(memory.splitlines()[1].split()[-1]) < 6:
         raise RuntimeError('less than 6 GiB available before KVM')
@@ -148,7 +148,8 @@ def run(inputs, image, output, table, *, aot=None, fidelity=False):
     with tempfile.TemporaryDirectory(prefix='inlineasm-kvm-', dir='/var/tmp') as scratch:
         try:
             guest(Path(scratch), output, image, files, launch, 'run', memory_mib=2048,
-                  timeout_seconds=180, retire_staging=True, kernel_args='noapic')
+                  timeout_seconds=180, retire_staging=True,
+                  kernel_args='noapic' + (' ' + kernel_args if kernel_args else ''))
         finally:
             table.parent.mkdir(parents=True, exist_ok=True)
             new = not table.exists()
@@ -194,11 +195,14 @@ if __name__ == '__main__':
     parser.add_argument('--csv', type=Path, required=True)
     parser.add_argument('--exported', type=Path, help='run AOT bodies from this prior JIT export')
     parser.add_argument('--fidelity', action='store_true', help='128 boundary and 896 random states per source form')
+    parser.add_argument('--kernel-args', default='', help='additional boot parameters for CPU alternatives')
     parser.add_argument('--libbpf', type=Path, help='reuse the shared kernel build library')
     args = parser.parse_args()
     if args.exported:
         aot = build_aot(args.inputs, args.kernel_build, args.exported, args.work)
-        run(args.inputs, args.image, args.output, args.csv, aot=aot, fidelity=args.fidelity)
+        run(args.inputs, args.image, args.output, args.csv, aot=aot, fidelity=args.fidelity,
+            kernel_args=args.kernel_args)
     else:
         build(args.compiler, args.kernel_build, args.inputs, args.work, args.libbpf)
-        run(args.inputs, args.image, args.output, args.csv, fidelity=args.fidelity)
+        run(args.inputs, args.image, args.output, args.csv, fidelity=args.fidelity,
+            kernel_args=args.kernel_args)
