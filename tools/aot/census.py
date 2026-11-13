@@ -8,6 +8,7 @@ import gzip
 import json
 import os
 import subprocess
+import threading
 from pathlib import Path
 
 from tools.common import thread_map, memory_workers, unit_memory_slot
@@ -138,11 +139,32 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
     def native_entry(name):
         return (functions[name][0] if len(set(functions[name])) == 1 else '') if name in functions else None
 
-    def package(row, standalone=False):
-        with unit_memory_slot(output/str(row['id']), 'package'):
-            return package_body(row, standalone)
+    provider_lock = threading.Lock()
+    ready_providers = set()
+    make_providers = (census/'stages.mk').is_file()
 
-    def package_body(row, standalone=False):
+    def package(row, standalone=False):
+        attempt = 0
+        while True:
+            with unit_memory_slot(output/str(row['id']), 'package'):
+                record, entry = package_body(row, standalone, attempt)
+            requested = record.pop('_provider_units', None)
+            if requested is None:
+                return record, entry
+            # No package memory reservation is held while make admits
+            # parallel provider lowering. One make writes the shared units;
+            # the existing importer supplies their actual dependency graph.
+            with provider_lock:
+                pending = set(requested)-ready_providers
+                if pending:
+                    subprocess.run(['make', '-f', 'tools/aot/units.mk',
+                                    'T='+str(census.parent), '-j'+str(jobs), 'JOBS='+str(jobs),
+                                    *(str(census/unit/'lowered.bc') for unit in sorted(pending))],
+                                   check=True)
+                    ready_providers.update(pending)
+            attempt += 1
+
+    def package_body(row, standalone=False, attempt=0):
         index, name = row['id'], row['function']
         folder = output/str(index)
         folder.mkdir(exist_ok=True)
@@ -192,7 +214,9 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
                 # Providers read each other's canonical load.bc. Publish a
                 # completed module atomically, including an in-place refresh.
                 next_load = folder/'load.tmp.bc'
-                command = [compiler, '--type-btf', type_btf,
+                dependencies = folder/('provider-units-'+str(attempt)+'.json')
+                command = [compiler, *(['--provider-units', dependencies] if make_providers else []),
+                           '--type-btf', type_btf,
                            *(['--imports', source_providers, source_symbols] if source_providers else []),
                            *(['--source-objects', original, source_symbols] if original.is_file() else []),
                            *(['--native-entry', functions[name][0]
@@ -200,8 +224,14 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
                            *(['--refresh-imports'] if reusable and source_imports else []),
                            *(['--refresh-symbols'] if reusable and refresh_symbols and not source_imports else []),
                            source, name, next_load]
-                rc = run(folder, 'package', command, environment={'TMPDIR': '/var/tmp'},
+                stage = 'package' if not attempt else 'package-providers-'+str(attempt)
+                rc = run(folder, stage, command, environment={'TMPDIR': '/var/tmp'},
                          success_codes=(0, 3) if reusable and (refresh_symbols or source_imports) else (0,))
+                if make_providers:
+                    requested = json.loads(dependencies.read_text())
+                    if set(requested)-ready_providers:
+                        record['_provider_units'] = requested
+                        return record, None
                 if rc == 3:
                     previous_load = (Path(reuse_prepared)/str(index)/load.name).resolve()
                     if load != previous_load:
@@ -217,6 +247,11 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
                     # Unchanged bytes keep the file and its time for make.
                     replace_if_changed(next_load, load)
         except PipelineBug as error:
+            if make_providers and 'dependencies' in locals() and dependencies.is_file():
+                requested = json.loads(dependencies.read_text())
+                if set(requested)-ready_providers:
+                    record['_provider_units'] = requested
+                    return record, None
             record.update(status='package_failed', error=str(error))
             return record, None
         if standalone:

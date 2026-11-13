@@ -31,6 +31,10 @@
 
 using namespace llvm;
 
+// Actual imported Source units are make dependencies of this package. Keep
+// this in the importer, which already decides private/native call boundaries.
+static std::set<std::string> providerUnitsRead;
+
 // The native source's PIC setting still applies when its BPF body is linked
 // into an image. In particular, startup C runs before virtual addresses work.
 // Carry this code-generation property through BTF, independently of its tier.
@@ -176,6 +180,7 @@ static std::unique_ptr<Module> packageModule(std::unique_ptr<Module> module,
         ebpfos::typeNames(*source,*types,true);
       }
     } else {
+      providerUnitsRead.insert((*unit)[0].getAsString()->str());
       SmallString<256> original(*providers->getString("source_root"));
       sys::path::append(original, *(*unit)[0].getAsString(), "source.bc");
       auto section = (*unit)[1].getAsString();
@@ -331,6 +336,11 @@ static std::unique_ptr<Module> packageModule(std::unique_ptr<Module> module,
 }
 
 int main(int argc, char **argv) {
+  std::string providerUnitsOutput;
+  if (argc >= 6 && StringRef(argv[1]) == "--provider-units") {
+    providerUnitsOutput = argv[2];
+    argc -= 2; argv += 2;
+  }
   std::unique_ptr<ebpfos::BTF> typeImage;
   std::unique_ptr<ebpfos::TypeNames> types;
   if (argc >= 6 && StringRef(argv[1]) == "--type-btf") {
@@ -439,6 +449,14 @@ int main(int argc, char **argv) {
   module = packageModule(std::move(module), argv[2], nativeEntry, nativeSection,
                          native, objectSource, providers ? providers->getAsObject() : nullptr,
                          refreshImports, &unchanged, types.get());
+  if (!providerUnitsOutput.empty()) {
+    std::error_code error;
+    raw_fd_ostream dependencies(providerUnitsOutput, error);
+    if (error) return 2;
+    json::Array units;
+    for (const auto &unit : providerUnitsRead) units.push_back(unit);
+    dependencies << json::Value(std::move(units)) << '\n';
+  }
   if (!module) return 1;
   if (unchanged) return 3;
   std::error_code error;

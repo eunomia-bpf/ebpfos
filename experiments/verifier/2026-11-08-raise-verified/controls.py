@@ -120,6 +120,46 @@ def assembly_group(tree, output, report, baseline, opcode, requires=None, reprep
     print('Focused '+opcode+' admissions:',sum(row['status']=='verified' for row in after),'/',len(after),flush=True)
 
 
+def literal_group(tree, output, censuses):
+    """Reprepare the complete observed missing-kernel-object binding class."""
+    from tools.aot.census import prepare
+    output.mkdir(parents=True, exist_ok=True)
+    baseline = {}
+    selected = set()
+    for census in censuses:
+        for row in csv.DictReader((census/'entries.csv').open()):
+            if row['first_diagnostic'].startswith('ldimm64 failed to find the address for kernel symbol '):
+                selected.add(row['function'])
+                baseline.setdefault(row['function'], row)
+    rows = [row for row in json.loads((tree/'units/compilation.json').read_text())
+            if row['function'] in selected]
+    subprocess.run(['make','-f','tools/aot/units.mk','T='+str(tree),'-j'+str(os.cpu_count() or 1),
+                    *[str(tree/'units'/row['id']/'result.json') for row in rows]],check=True)
+    plan = output/'plan'
+    prepare(tree/'units',tree/'inputs/native.o',tree/'inputs/prepared',
+            tree/'compiler/census-unit',tree/'compiler/bpf-codegen',jobs=os.cpu_count() or 1,
+            selection=selected,providers=tree/'inputs/prepared/source-providers.json',
+            native_symbols=tree/'inputs/native-callable-symbols.txt',report_output=plan)
+    subprocess.run([sys.executable,'-m','tools.aot.census_export','--verify-only',
+        '--files',str(plan/'export/files.json'),'--constant-pools',str(plan/'export/pools.json'),
+        '--driver',str(tree/'inputs/exporter/image_export'),
+        '--kernel-image',str(tree/'inputs/native.bzImage'),
+        '--run',str(output/'verification/guests'),'--output',str(output/'verification'),
+        '--native',str(tree/'inputs/native.o'),'--objtool',str(tree/'build/tools/objtool/objtool'),
+        '--config',str(tree/'kernel.config'),'--source-config',str(tree/'kernel.config'),
+        '--jobs',str(os.cpu_count() or 1),'--memory-mib','4096','--batch-size','512'],check=True)
+    after=list(csv.DictReader((output/'verification/entries.csv').open()))
+    with (output/'comparison.csv').open('w') as stream:
+        writer=csv.DictWriter(stream,['function','before','after','first_diagnostic'],lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(dict(function=row['function'],before=baseline[row['function']]['status'],
+                              after=row['status'],first_diagnostic=row['first_diagnostic']) for row in after)
+    (output/'cohort.json').write_text(json.dumps(dict(selected_definitions=len(selected),
+        prepared_entries=len(after),censuses=[str(p) for p in censuses]),indent=2)+'\n')
+    print('Missing-kernel-object binding class:',sum(row['status']=='verified' for row in after),
+          '/',len(after),flush=True)
+
+
 def kops_controls(tree, output, family='ud2'):
     """Real normal loads distinguish UD2 continuation semantics from byte transport."""
     output.mkdir(parents=True, exist_ok=True)
@@ -666,6 +706,7 @@ def main():
     parser.add_argument('--aot-lifetime', action='store_true')
     parser.add_argument('--field-group', type=Path)
     parser.add_argument('--cohort', type=Path, nargs='+')
+    parser.add_argument('--literal-group', type=Path, nargs='+')
     parser.add_argument('--baseline', type=Path)
     parser.add_argument('--field-rank', type=int, default=0)
     parser.add_argument('--assembly-group', type=Path)
@@ -678,6 +719,9 @@ def main():
     parser.add_argument('--kops-controls', action='store_true')
     parser.add_argument('--kops-family', choices=('ud2','percpu','preserving','lea','rmw','percpu_indirect','percpu_rmw','alternatives','literals','architectural','msr_fault','flags','arithmetic','ports','exchange','conditions','literal_binding','bits','thunks','cpu','port_partial','descriptor','absolute_gs','stack_barrier','store','load','typed_exchange','half_rmw','readonly','fault_read','fault_write'), default='ud2')
     args = parser.parse_args()
+    if args.literal_group:
+        literal_group(args.tree.resolve(),args.output.resolve(),args.literal_group)
+        return
     if args.aot_lifetime:
         aot_lifetime(args.tree.resolve(), args.output.resolve())
         return

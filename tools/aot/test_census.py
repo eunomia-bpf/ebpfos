@@ -1291,6 +1291,47 @@ def test_in_place_source_import_refresh_keeps_complete_provider_modules(tmp_path
     prepare(tmp_path/'census', native, output, build('../aot/census_unit.cpp'),
             toolchain.path('bpf-codegen'), reuse_prepared=output)
     assert packaged
+    # A private provider's current Source is newer than its lowered body.
+    # Packaging discovers the real import, releases its memory reservation,
+    # lets the existing make producer refresh it, then emits the new body.
+    from contextlib import contextmanager
+    helper = tmp_path/'census/8'
+    helper.mkdir()
+    (helper/'lowered.bc').write_bytes((tmp_path/'helper.bc').read_bytes())
+    (tmp_path/'fresh-helper.c').write_text('long helper(long x) { return x*17; }\n')
+    subprocess.run(['clang-18','-target','bpf','-O2','-g','-emit-llvm','-c',
+                    tmp_path/'fresh-helper.c','-o',helper/'source.bc'],check=True)
+    (tmp_path/'census/stages.mk').write_text('# fixture producer\n')
+    providers.write_text(json.dumps({'source_root':str(tmp_path/'census'),
+                                    'units':{'helper':['8','.text.helper']}}))
+    make_calls=[]
+    active=[]
+    real_run=subprocess.run
+    @contextmanager
+    def memory_slot(*args):
+        active.append(True)
+        try:
+            yield
+        finally:
+            active.pop()
+    def producer(command,*args,**kwargs):
+        if command[0]=='make':
+            assert not active
+            assert str(helper/'lowered.bc') in command
+            make_calls.append(command)
+            (helper/'lowered.bc').write_bytes((helper/'source.bc').read_bytes())
+            return subprocess.CompletedProcess(command,0)
+        return real_run(command,*args,**kwargs)
+    monkeypatch.setattr(census_module,'unit_memory_slot',memory_slot)
+    monkeypatch.setattr(subprocess,'run',producer)
+    prepare(tmp_path/'census',native,output,build('../aot/census_unit.cpp'),
+            toolchain.path('bpf-codegen'),reuse_prepared=output,providers=providers,
+            native_symbols=tmp_path/'native-functions.txt',jobs=1)
+    assert len(make_calls)==1
+    text=subprocess.check_output(['llvm-dis-18',output/'7/load.bc','-o','-'],text=True)
+    assert re.search(r'mul[^\n]*17',text) or re.search(r'shl[^\n]*4',text)
+    assert json.loads((output/'7/provider-units-0.json').read_text())==['8']
+    assert (output/'7/package-providers-1.json').is_file()
 
 
 @pytest.mark.parametrize('input_state', ['missing', 'source-empty', 'backend-refused'])

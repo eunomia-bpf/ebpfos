@@ -268,3 +268,12 @@ kops-native-records:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m tools.eval.refusals \
 	  --census $(KOPS_RECORD_CENSUS) --native-records $(KOPS_RECORD_PREPARED) \
 	  --out $(RAW)/kops-native-records-$(KOPS_RUN)
+
+.PHONY: kops-provider-host kops-literal-source-subset
+kops-provider-host:
+	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q tools/aot/test_census.py::test_in_place_source_import_refresh_keeps_complete_provider_modules
+
+kops-literal-source-subset:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --literal-group $(KOPS_LITERAL_CENSUSES) \
+	  --output $(RAW)/kops-literal-source-subset-$(KOPS_RUN)
