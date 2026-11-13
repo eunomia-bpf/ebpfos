@@ -173,8 +173,8 @@ INLINEASM_FN inlineasm_case_##name(struct inlineasm_input *input) \
 /* The unchecked bodies read a mapped fixture word to test successful data
  * transfer. The checked forms cover fault recovery and unsigned errno use.
  */
-INLINEASM_FAULT_READ(fault_read_byte, "__get_user_nocheck_1", &input->words[0])
-INLINEASM_FAULT_READ(fault_read_double, "__get_user_nocheck_8", &input->words[0])
+INLINEASM_FAULT_READ(fault_read_byte, "__get_user_nocheck_1", &input->words[1])
+INLINEASM_FAULT_READ(fault_read_double, "__get_user_nocheck_8", &input->words[1])
 INLINEASM_FAULT_READ(fault_read_error, "__get_user_8", 0)
 INLINEASM_FAULT_READ(fault_read_checked, "__get_user_1", input->value)
 #undef INLINEASM_FAULT_READ
