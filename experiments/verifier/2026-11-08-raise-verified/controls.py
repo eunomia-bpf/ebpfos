@@ -554,7 +554,7 @@ def run(tree, output, private_prototypes=False, source_invariants=False):
                 raise AssertionError('the version compiled as its own original lost its unchecked read')
             if unchecked(obj):
                 raise AssertionError('a version promoted a read that its original tested')
-        elif source_invariants and case >= 20 and case != 21:
+        elif source_invariants and 20 <= case <= 24 and case != 21:
             from tools.aot.elf import btf_types
             types = btf_types(obj)
             roots = {index for index, item in types.items() if item['kind'] == 12 and item['name'] == entry}
@@ -598,6 +598,8 @@ def run(tree, output, private_prototypes=False, source_invariants=False):
     if source_invariants:
         expected += ['rejected', 'verified', 'rejected', 'verified', 'rejected', 'verified', 'rejected', 'verified',
                      'rejected']
+        # Case 26 is the unchanged, guarded original used by case 25.
+        expected += ['verified']
         # Address-word origin: a plain 64-bit copy and 64-bit address
         # arithmetic keep it; MOV32, sign extension, negate and byte swap
         # make the word a value.

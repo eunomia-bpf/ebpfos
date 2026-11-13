@@ -85,7 +85,7 @@ static NOINLINE long address_word(struct fs_struct *fs)
 #elif CASE == 30
 	return *(volatile long *)(-address);            /* negate */
 #elif CASE == 31
-	return *(__builtin_bswap64(address));           /* byte swap */
+	return *(volatile long *)__builtin_bswap64(address); /* byte swap */
 #else
 	return *(volatile long *)(address + 8);         /* 64-bit add */
 #endif

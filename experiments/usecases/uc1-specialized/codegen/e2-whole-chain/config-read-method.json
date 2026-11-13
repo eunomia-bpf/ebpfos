@@ -16,7 +16,7 @@
     "value": "shmem_file_read_iter",
     "table": "shmem_file_operations",
     "slot": "read",
-    "admission": false
+    "admission": true
   },
   "scope": "Current configuration's prepared read-method IR; final use case returns to the file systems configuration.",
   "limits": "Static BPF instruction slots and frame accesses only. No specialization, admission or speedup is inferred. The production default stays unchanged."
