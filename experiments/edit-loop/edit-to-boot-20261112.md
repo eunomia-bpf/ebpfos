@@ -232,3 +232,17 @@ specific: the chain reaches export in about 40 minutes and export stops on a
 kernel crash in the module image path. The kernel build itself with the real
 edit took one object (`CC kernel/pid.o`) plus the link chain and completed
 inside 235 s in run 1.
+
+### Why run 7 does not finish: a retry loop over a deterministic crash
+
+The export reached 15 of 16 batch manifests, then the miss count went **back to
+14**: a batch's `objects/manifest.json` was removed and redone. batch-007 has
+five `failed-load-*` directories and its serial shows the
+`module_section_image_free_work` use-after-free each time. So the export's
+retry path re-runs a batch whose guest dies deterministically, and the stage
+never settles.
+
+That is the shape to fix, on both sides: the kernel crash (VERIFIED's) and the
+export's decision to retry a load that killed the guest instead of recording it
+(an exporter matter, the same class as the verdict rule fixed in
+`0f499cdac0`). Until then, run 7 is the stage profile and not a boot.
