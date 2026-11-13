@@ -3585,7 +3585,27 @@ Rejected on the way, for the record: `pcix_set_mmrbc` is exported but called
 nowhere in the tree, so a version of it would published and never execute —
 the `tcp_ioctl` failure mode.
 
-A driver version's runtime reachability in this guest is the open question:
-`pci_restore_rebar_state` runs on a PCI device's state restore, and the guest
-boots `virtio` devices, so the plan is to publish it and let the witness
-decide, exactly as the network family was settled.
+**The pair `pair.py` actually found is better than that candidate, and it is
+built**: `pair.py --families drivers` produced a driver pair at
+`raw/components/pair-driver-20261113` — holder `function:lo_ioctl`, versions
+`image` and `v6.12`, the release's own definition of `lo_ioctl` changing its
+body (`functions: ["lo_ioctl"]`).
+
+`lo_ioctl` passes the holder rules and is reachable in this guest:
+
+| rule | evidence |
+|---|---|
+| direct call site | `drivers/block/loop.c:1705: err = lo_ioctl(bdev, mode, cmd, arg);` inside `loop_control_ioctl` |
+| reachable in the boot | the guest itself runs `losetup /dev/loop0 /disk.img` and mounts it, which is this driver's control path |
+| body changes | the pair records `functions: ["lo_ioctl"]` for v6.12 |
+
+It is also **not** the `tcp_ioctl` failure mode: that one is only reachable
+through `tcp_prot.ioctl`, a data-table pointer, while `lo_ioctl` has a direct
+caller in `loop_control_ioctl` on the same file's path. Whether its execution
+actually shows up under the witness is for the next composition run to say —
+the same way the network family was settled — but the holder choice is now
+evidence rather than a guess.
+
+`pci_restore_rebar_state` stays recorded as a candidate that meets the four
+rules but whose runtime reachability depends on a PCI restore; it is the
+fallback if `lo_ioctl` proves too lightly executed.
