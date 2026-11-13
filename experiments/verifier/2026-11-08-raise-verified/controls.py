@@ -62,7 +62,7 @@ def aot_lifetime(tree, output):
     print('Native-record AOT readback and close: 8 independent owners passed', flush=True)
 
 
-def assembly_group(tree, output, report, baseline, opcode, requires=None, reprepare=False):
+def assembly_group(tree, output, report, baseline, opcode, requires=None, reprepare=False, prepared=None):
     """Reverify a complete source-opcode family using retained prepared objects."""
     from tools.aot.prepare import pool_labels
     output.mkdir(parents=True, exist_ok=True)
@@ -80,7 +80,7 @@ def assembly_group(tree, output, report, baseline, opcode, requires=None, reprep
                 selected.add(row['function'])
     if not selected:
         raise ValueError('source inventory has no complete '+opcode+' family')
-    source = tree/'inputs/prepared/export'
+    source = prepared or tree/'inputs/prepared/export'
     if reprepare:
         from tools.aot.census import prepare
         prepare(tree/'units',tree/'inputs/native.o',tree/'inputs/prepared',
@@ -96,7 +96,7 @@ def assembly_group(tree, output, report, baseline, opcode, requires=None, reprep
     (output/'image.tsv').write_text(''.join(line+'\n' for line in lines))
     subset = dict(files, **{'image.tsv':str(output/'image.tsv')})
     (output/'files.json').write_text(json.dumps(subset, indent=2)+'\n')
-    pool_source=source/'pools.json' if reprepare else tree/'inputs/prepared/pools.json'
+    pool_source=source/'pools.json' if reprepare or prepared else tree/'inputs/prepared/pools.json'
     pools = pool_labels(subset, json.loads(pool_source.read_text()), source_files=files)
     (output/'pools.json').write_text(json.dumps(pools)+'\n')
     (output/'cohort.json').write_text(json.dumps(dict(opcode=opcode, requires=requires, source=str(report),
@@ -525,6 +525,7 @@ def main():
     parser.add_argument('--assembly-opcode', default='TRAP')
     parser.add_argument('--assembly-requires')
     parser.add_argument('--assembly-reprepare', action='store_true')
+    parser.add_argument('--assembly-prepared', type=Path)
     parser.add_argument('--kops-controls', action='store_true')
     parser.add_argument('--kops-family', choices=('ud2','percpu','preserving','lea','rmw','percpu_indirect','percpu_rmw','alternatives','literals','architectural','msr_fault','flags','arithmetic','ports','exchange','conditions','literal_binding','bits','thunks','cpu','port_partial','descriptor','absolute_gs'), default='ud2')
     args = parser.parse_args()
@@ -533,7 +534,8 @@ def main():
         return
     if args.assembly_group:
         assembly_group(args.tree.resolve(),args.output.resolve(),args.assembly_group.resolve(),
-                       args.baseline.resolve(),args.assembly_opcode,args.assembly_requires,args.assembly_reprepare)
+                       args.baseline.resolve(),args.assembly_opcode,args.assembly_requires,args.assembly_reprepare,
+                       args.assembly_prepared.resolve() if args.assembly_prepared else None)
         return
     if args.kops_controls:
         kops_controls(args.tree.resolve(),args.output.resolve(),args.kops_family)
