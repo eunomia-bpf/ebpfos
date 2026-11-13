@@ -419,38 +419,33 @@ disappeared (the export runs that were killed had set the joined result
 aside), and it is back with all **29,422** entries; and the tree's loader is
 now current with the checkout's source.
 
-### batch-007: the guest completes and the host calls it incomplete
+### 664: units refreshed, export killed before its first batch reported
 
-With fresh units (`units rc=0 seconds=3029`, compilation.json 07:05) the export
-reached **15 of 16 batches** and then sat on batch-007, the 946-function batch
-that failed yesterday. The guests are not stuck: they are one minute old each
-time, i.e. the export **retries the batch in a loop**, six `failed-load-*`
-directories so far.
+Run 664 was `make units export` on the rebuilt Native. `units` finished with
+`rc=0` in **3,029 s** and wrote `compilation.json` at 07:05, so the units were
+extracted and re-lowered against the 06:19 Native rather than reused. The
+export then re-ran its own prerequisites (sync, pahole, preparation,
+`prepare_image_inputs`, `census_export`) and reached `export batch workers: 4`
+— and no batch reported from then until the job was killed at 07:35, twenty
+minutes later.
 
-The reason is the teardown oops below, not a transport fault. Every
-`failed-load-*` directory for this batch holds a serial log that ends early,
-and each one carries the same crash:
+What the state actually is, checked rather than assumed:
 
-```
-Workqueue: events bpf_prog_free_deferred
-RIP: 0010:module_section_image_free+0xe/0xe0
-BUG: kernel NULL pointer dereference, address: 0000000000000002
-RDI: 0000000000000002   R12: 0000000000000020
-Call Trace: bpf_jit_free+0x165/0x190 <- bpf_prog_free_deferred+0x10e/0x170
-```
+- **15 of 16 batch manifests are on disk**, all written at 07:30 on 11-12,
+  i.e. by an earlier run. They are not 664's output.
+- batch-007 has six `failed-load-*` directories, dated **11-08 08:38, 08:52,
+  09:09, 09:34 and 11-13 01:07, 01:50** — every one of them before 664 began
+  at 06:15. So they are evidence of the earlier attempts, not of this one.
+- each of them ends in the recorded teardown oops (`module_section_image_free
+  +0xe`, address `0x2`, from `bpf_jit_free` under `bpf_prog_free_deferred`),
+  so none reaches `RT_COMPONENT_COMPLETE` and the host's `guest incomplete`
+  is the correct reading of those attempts.
+- batch-007's newest object is from 00:01, and its `functions.csv` (17,797
+  objects, rows `verified` with `export_errno 0`) sits beside
+  `manifest.json.previous` — the pre-crash attempt, not a current success.
 
-so no attempt reaches `RT_COMPONENT_COMPLETE` and the host's `guest
-incomplete` is the correct reading: the guest died in the free workqueue before
-its summary. The six attempts are the export retrying a deterministic crash,
-and the newest object in the batch is from 00:01 because none of them got far
-enough to write.
-
-So the export loop is the already-recorded shape — the exporter retries a load
-that killed its guest instead of recording the verdict — sitting on top of the
-already-reported `module_section_image_free` use-after-free. This run adds no
-fourth crash: it reproduces the first one, on the freshest units, in six
-consecutive attempts, and confirms that the units refresh did not remove it.
-
-The batch's earlier `functions.csv` (17,797 objects, rows `verified` with
-`export_errno 0`) is from the attempt that predates the crash, stored beside
-`manifest.json.previous`; it is not evidence of a current success.
+**So this run adds no new evidence about batch-007 either way**: the units are
+fresh and the export's batches had produced nothing in twenty minutes when it
+was killed. What the six directories still show is the shape worth fixing —
+the exporter re-runs a batch whose guest died in a crash it can already see in
+the serial, instead of recording the crash as that batch's verdict.
