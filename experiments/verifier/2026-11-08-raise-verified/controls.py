@@ -47,7 +47,7 @@ def field_group(tree, output, report, baseline, rank=0):
     before={row['function']:row for row in csv.DictReader((baseline/'entries.csv').open())}
     after=list(csv.DictReader((output/'verification/entries.csv').open()))
     with (output/'comparison.csv').open('w') as stream:
-        writer=csv.DictWriter(stream,['function','before','after','first_diagnostic']);writer.writeheader()
+        writer=csv.DictWriter(stream,['function','before','after','first_diagnostic'],lineterminator='\n');writer.writeheader()
         writer.writerows(dict(function=row['function'],before=before.get(row['function'],{}).get('status','absent'),
                               after=row['status'],first_diagnostic=row['first_diagnostic']) for row in after)
     print('Focused field admissions:',sum(row['status']=='verified' for row in after),'/',len(after),flush=True)
