@@ -5,3 +5,4 @@ kernel,run,family,entries,expected_verified,actual_verified,rejected,incomplete,
 16ad7509b3,650,lea_controls,10,6,6,4,0,0,4,pass
 16ad7509b3,650,rmw_controls_before_bounded_memory_fix,10,6,0,10,0,0,5,fail
 16ad7509b3,652,trap_source_subset,1320,,0,688,476,156,196,zero_verified_gain
+16ad7509b3,652,percpu_source_subset,822,,262,487,18,55,291,262_verified_gains_zero_losses

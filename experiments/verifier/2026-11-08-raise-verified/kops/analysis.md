@@ -1,7 +1,7 @@
 # Native-sequence opcode proofs, 2026-11-13
 
 Question: can ordinary component loads use opcode semantics for native inline
-assembly, and does the largest source family then become verified?
+assembly, and do the leading source families then become verified?
 
 Setup: the sole isolation tree is `/workspaces/store/trees/edit-loop-native`.
 Job 646 built Native kernel `16ad7509b3` and passed the existing 26-case
@@ -55,6 +55,25 @@ The remaining explicit refusals include scalar accesses, nullable-pointer
 arithmetic and the jump-complexity budget. Infrastructure failures remain
 separate from both admission and rejection.
 
+The MOV64rm/MOV32rm source family also completed, in 291 seconds. Its union
+includes definitions that use both widths, not just the earlier sole-opcode
+candidates. All 262 successful entries still carry actual native markers.
+
+| GS source subset | Entries |
+|---|---:|
+| Prepared entries | 822 |
+| Baseline verified | 0 |
+| Final verified | 262 |
+| Final rejected | 487 |
+| Final incomplete | 18 |
+| Final load infrastructure failure | 55 |
+| Verified gains / losses | 262 / 0 |
+
+The remaining explicit refusals include 133 native markers outside the
+implemented absolute-GS form, scalar/nullable-pointer use, and unresolved
+private constants. These are final load statuses; partial verifier success is
+not added to the 262. Per-definition results are in [percpu-subset.csv](percpu-subset.csv).
+
 The private-constant binding problem and raw evidence were sent to VERIFIED,
 the compiler/packaging owner, for a generic repair using the existing native
 storage or constant-pool binding. Retaining the actual string and bug-table
@@ -79,7 +98,8 @@ rebinding also separate this source run from the older full census, so these
 results are not a pure compiler-delta measurement.
 
 Conclusion: forty opcode controls now meet their expected normal-load verdicts.
-The largest source cohort has zero final verified gain and exposes a native
-private-string binding repair. Finish the other family subsets and that generic
+The GS cohort gains 262 verified entries with zero losses. The largest source
+cohort has zero final verified gain and exposes a native private-string binding
+repair. Finish the other family subsets and that generic
 repair before the single full confirmation. The official whole-tree result
 remains 10,308 / 29,422.
