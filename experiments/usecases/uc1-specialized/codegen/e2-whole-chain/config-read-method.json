@@ -18,6 +18,7 @@
     "admission": true,
     "exercise": true,
     "measure": false,
+    "verifier_trace": true,
     "guest_memory_mib": 3072,
     "variants": {
       "generic": {"specialized": false, "optimization": "O2"},

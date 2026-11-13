@@ -385,6 +385,8 @@ def adapter_admission(tree, work, raw, results):
         *[ROOT/'runtime/link'/name for name in
           ('component_version.c', 'kernel_rule.c', 'cgroup_rule.c', 'entry_bpf.c')],
         ROOT/'runtime/tests/component_trace.c',
+        *(['-DADAPTER_VERIFIER_TRACE', '-Wl,--wrap=bpf_program__set_log_level']
+          if spec.get('verifier_trace') else []),
         library, '-lelf', '-lz', '-lzstd',
         '-o', work/'controller'])
     if spec.get('exercise'):
