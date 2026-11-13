@@ -19,3 +19,5 @@ kernel,run,family,entries,expected_verified,actual_verified,rejected,incomplete,
 8ea8aef8fd,659,literal_controls,6,2,2,4,0,0,5,pass
 8ea8aef8fd,659,architectural_controls,10,5,5,5,0,0,4,pass
 8ea8aef8fd,659,architectural_incident_source_subset,290,,21,251,12,6,58,21_verified_gains_zero_losses_mixed_cohort
+63eedfb304,660,architectural_recovery_controls,10,5,5,5,0,0,4,pass
+63eedfb304,660,architectural_recovery_incident_source_subset,290,,91,172,21,6,60,70_additional_verified_zero_losses_mixed_cohort

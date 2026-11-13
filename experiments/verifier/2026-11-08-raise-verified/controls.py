@@ -113,8 +113,9 @@ def kops_controls(tree, output, family='ud2'):
              'preserving':'kops_preserving_controls.c','lea':'kops_lea_controls.c',
              'rmw':'kops_rmw_controls.c','percpu_indirect':'kops_percpu_indirect_controls.c',
              'percpu_rmw':'kops_percpu_rmw_controls.c','alternatives':'kops_alternatives_controls.c',
-             'literals':'kops_literal_controls.c','architectural':'kops_arch_controls.c'}[family]
-    cases=range({'alternatives':12,'literals':6}.get(family,10))
+             'literals':'kops_literal_controls.c','architectural':'kops_arch_controls.c',
+             'msr_fault':'kops_msr_fault_controls.c'}[family]
+    cases=range({'alternatives':12,'literals':6,'msr_fault':8}.get(family,10))
     definitions=[]
     if family in ('percpu_indirect','percpu_rmw'):
         command=[str(tree/'build/tools/bpf/bpftool/bpftool'),'-j','btf','dump',
@@ -153,6 +154,14 @@ def kops_controls(tree, output, family='ud2'):
                 if changes!=1:
                     raise AssertionError('architectural fixture constraint shape changed')
                 ir.write_text(contents)
+        if family=='msr_fault':
+            original,fixed=('r,r,r','{rax},{rdx},{rcx}') if case in (1,4) else (
+                '=r,=r,r','={rax},={rdx},{rcx}')
+            pattern=r'(asm sideeffect "[^"]*", ")'+re.escape(original)+r'(?=,|")'
+            contents,changes=re.subn(pattern,lambda match:match[1]+fixed,ir.read_text())
+            if changes!=1:
+                raise AssertionError('MSR recovery fixture constraint shape changed')
+            ir.write_text(contents)
         subprocess.run(backend,check=True)
         return obj,entry,[frontend,backend]
     files,plan={},[]
@@ -178,6 +187,7 @@ def kops_controls(tree, output, family='ud2'):
               else ['verified']*6+['rejected']*6 if family=='alternatives'
               else ['verified']*2+['rejected']*4 if family=='literals'
               else ['verified']*5+['rejected']*5 if family=='architectural'
+              else ['verified']*2+['rejected']*6 if family=='msr_fault'
               else ['verified']*6+['rejected']*4)
     actual=[row['status'] for row in rows]
     (output/'receipt.json').write_text(json.dumps(dict(expected=expected,actual=actual),indent=2)+'\n')
@@ -399,7 +409,7 @@ def main():
     parser.add_argument('--assembly-opcode', default='TRAP')
     parser.add_argument('--assembly-requires')
     parser.add_argument('--kops-controls', action='store_true')
-    parser.add_argument('--kops-family', choices=('ud2','percpu','preserving','lea','rmw','percpu_indirect','percpu_rmw','alternatives','literals','architectural'), default='ud2')
+    parser.add_argument('--kops-family', choices=('ud2','percpu','preserving','lea','rmw','percpu_indirect','percpu_rmw','alternatives','literals','architectural','msr_fault'), default='ud2')
     args = parser.parse_args()
     if args.aot_lifetime:
         aot_lifetime(args.tree.resolve(), args.output.resolve())

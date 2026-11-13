@@ -193,3 +193,22 @@ cohort has zero final verified gain and exposes a native private-string binding
 repair. Finish the other family subsets and that generic
 repair before the single full confirmation. The official whole-tree result
 remains 10,308 / 29,422.
+Kernel `63eedfb304` models the local unchecked MSR fault continuation as the
+same register transfer: Linux's unchecked read handler zeros AX/DX on fault,
+which is included in the unknown 32-bit scalar outputs; its unchecked write
+handler preserves saved general registers. The original exception metadata and
+native instruction remain. Exact type 9/8 records must resolve the instruction
+at local offset zero and continuation at offset two; safe handlers that assign
+an error register and other recovery streams remain outside this proof.
+This is generic per opcode and recovery type, with no ordinary-code change.
+
+Job 660 passed the Native build in 240 seconds, the fixed 26-case sample in 30
+seconds and all ten existing architectural controls in four seconds. The same
+290-entry incident cohort completed in 60 seconds: **91 verified**, 172 rejected,
+21 incomplete and six infrastructure failures. Relative to its previous 21
+verified entries this gives **70 additional admissions and zero losses**.
+[arch-msr-subset.csv](arch-msr-subset.csv) retains every current verdict against
+the original complete baseline. This replaces the cohort's previous total;
+it is not an additional full-corpus count. Dedicated recovery metadata boundary
+controls are added alongside the mechanism and run separately in KVM.
+
