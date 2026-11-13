@@ -181,6 +181,20 @@ kops-absolute-gs-subset:
 	  --assembly-opcode '*' --assembly-requires INC32m,DEC32m,INC64m,DEC64m \
 	  $(if $(KOPS_PREPARED),--assembly-prepared $(KOPS_PREPARED),--assembly-reprepare) \
 	  --output $(RAW)/kops-absolute-gs-subset-$(KOPS_RUN)
+.PHONY: kops-stack-barrier-controls kops-stack-barrier-subset kops-halt-subset
+kops-stack-barrier-controls:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --kops-controls --kops-family stack_barrier --output $(RAW)/kops-stack-barrier-controls-$(KOPS_RUN)
+kops-stack-barrier-subset:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --assembly-group $(RAW)/kops-ranking-$(KOPS_RUN) --baseline $(KOPS_BASELINE) \
+	  --assembly-opcode '*' --assembly-requires ADD32mi8 --assembly-reprepare \
+	  --output $(RAW)/kops-stack-barrier-subset-$(KOPS_RUN)
+kops-halt-subset:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --assembly-group $(RAW)/kops-ranking-$(KOPS_RUN) --baseline $(KOPS_BASELINE) \
+	  --assembly-opcode '*' --assembly-requires HLT --assembly-reprepare \
+	  --output $(RAW)/kops-halt-subset-$(KOPS_RUN)
 .PHONY: kops-fidelity
 kops-fidelity:
 	PYTHONPATH=$(CURDIR) $(PYTHON) tools/componentizer/whole_kernel/native_sequence_kvm.py \

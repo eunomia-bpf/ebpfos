@@ -20,7 +20,7 @@ extern struct static_key_false inlineasm_codegen_key;
 	X(bit_scan) X(bit_reverse) X(bit_leading) X(bit_test) \
 	X(preserving_thunk) X(preserving_notrace_thunk) \
 	X(store_gdt) X(store_idt) X(reload_gdt) X(reload_idt) \
-	X(absolute_gs_counter) X(absolute_gs_exchange)
+	X(absolute_gs_counter) X(absolute_gs_exchange) X(stack_barrier) X(halt)
 #define INLINEASM_DECLARE(name) unsigned long inlineasm_case_##name(struct inlineasm_input *context);
 INLINEASM_CASE_LIST(INLINEASM_DECLARE)
 #undef INLINEASM_DECLARE
@@ -46,6 +46,18 @@ struct inlineasm_descriptor {
 	unsigned short limit;
 	unsigned long base;
 } __attribute__((packed));
+
+INLINEASM_FN inlineasm_case_stack_barrier(struct inlineasm_input *input)
+{
+	asm volatile("lock; addl $0,-4(%%rsp)" : : : "memory", "cc");
+	return input->value;
+}
+INLINEASM_FN inlineasm_case_halt(struct inlineasm_input *input)
+{
+	/* The existing process-context harness enters with IRQs enabled. */
+	asm volatile("hlt" : : : "memory");
+	return input->value;
+}
 
 INLINEASM_FN inlineasm_case_absolute_gs_counter(struct inlineasm_input *input)
 {
