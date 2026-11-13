@@ -4465,8 +4465,11 @@ not comparable as written — but per pass they are identical:
 | failed per pass | 2.0 | 2.0 |
 
 396 passed, 30 silent and 2 failed — the two `fcntl18` rows — in every pass of
-both runs. Adding `loop_add` to the published set moved no case's outcome, in
-either scope, before a publication, during any of them, or after a rollback.
+both runs. The silent set is also **the same 15 cases** in both runs, compared
+by name: no case became silent, and none stopped being silent, when the fourth
+component was added. Adding `loop_add` to the published set moved no case's
+outcome, in either scope, before a publication, during any of them, or after a
+rollback.
 That is the composition claim's strongest available statement in this corpus:
 the fourth component is not merely tolerated, it is invisible to the 214 cases.
 
