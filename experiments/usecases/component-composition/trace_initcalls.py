@@ -1,0 +1,163 @@
+#!/usr/bin/env python3
+"""Trace the initcall interrupt-flag class with the shared QEMU observer.
+
+KOPS's request (2026-11-13 21:42): record (fn=RBX, RSP, CPU, EFLAGS) at the
+three generic sites around every indirect initcall, plus one at the BUG, and
+compare each call — no function-name list, no image change.
+
+Sites, from the unchanged 15:13 AOT (KOPS read these addresses):
+  0xffffffff81206a2e  call *%RBX     (before every indirect initcall)
+  0xffffffff81206a30  right after it
+  0xffffffff81206b1e  the interrupt-flag check inside do_one_initcall
+  0xffffffff81b8039f  the BUG in change_page_attr_set_clr
+
+The observer arms one hardware breakpoint per COMPOSE_WITNESS_BEGIN line and
+records the stop's registers, so the guest prints one such line per site in the
+order it wants them observed.
+
+usage: python3 experiments/usecases/component-composition/trace_initcalls.py \
+    --tree T --run NAME [--kernel-args 'loglevel=8'] [--memory 8192]
+"""
+import argparse
+import gzip
+import json
+import shutil
+import sys
+import threading
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[2]))
+
+from tools.kvm_guest import guest  # noqa: E402
+from tools.kvm_guest.observation import JitObservation  # noqa: E402
+
+# KOPS's sites, in the order the trace wants them observed.
+SITES = [
+    ('before_call', 0xffffffff81206a2e),
+    ('after_call', 0xffffffff81206a30),
+    ('if_check', 0xffffffff81206b1e),
+    ('bug', 0xffffffff81b8039f),
+]
+
+
+def launch(sites):
+    """Guest script: arm each site in turn, then let the boot continue.
+
+    Each COMPOSE_WITNESS_BEGIN carries the seven fields the observer expects
+    (phase, participant, program, address, length, identity, controller).
+    """
+    out = ['#!/bin/sh', 'set -eu', 'bb=/bin/busybox']
+    for index, (name, address) in enumerate(sites):
+        out.append('$bb printf "COMPOSE_WITNESS_BEGIN %d %s 0 %016x 1 %s 0\\n" '
+                   '> /dev/ttyS0' % (index, name, address, name))
+        out.append('read -r reply < /dev/ttyS0 || reply=none')
+    out.append('echo TRACE_ARMED')
+    out.append('echo RT_COMPONENT_COMPLETE')
+    return '\n'.join(out) + '\n'
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument('--tree', type=Path, required=True)
+    parser.add_argument('--run', required=True)
+    parser.add_argument('--kernel-args', default='loglevel=8')
+    parser.add_argument('--memory', type=int, default=8192)
+    args = parser.parse_args()
+
+    tree = args.tree.resolve()
+    out = tree/'raw'/('trace-initcalls-'+args.run)
+    out.mkdir(parents=True, exist_ok=True)
+    work = out/'work'
+    work.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile('/bin/busybox', work/'busybox') if Path('/bin/busybox').is_file() else None
+
+    import time
+    script = launch(SITES)
+    (out/'launch.sh').write_text(script)
+    files = {'trace.sh': out/'launch.sh'}
+
+    observer = JitObservation(work/'gdb', out)
+    # The initcalls happen during boot, before any guest marker can print, so
+    # the host arms the sites itself: open the stub, halt, set all four
+    # breakpoints, then let the boot run. This is why the guest script only
+    # prints the completion marker.
+    extra = ('-gdb', 'unix:'+str(observer.path)+',server=on,wait=off')
+    buffer = []
+
+    def arm_all(observer, sites):
+        """Open the stub, halt, arm every site, and resume once.
+
+        One Z1 packet per site; the observer's capture runs on the single
+        stream, so the sites are armed together and each stop records the
+        registers it finds.
+        """
+        import socket as _socket
+        for _ in range(200):
+            if observer.path.exists():
+                break
+            time.sleep(0.05)
+        observer.sock = _socket.socket(_socket.AF_UNIX, _socket.SOCK_STREAM)
+        observer.sock.connect(str(observer.path))
+        observer.request('?')
+        observer.request('Hc-1')
+        for index, (name, address) in enumerate(sites):
+            reply = observer.request('Z1,%x,1' % address)
+            observer.rows.append(dict(phase=index, participant=name,
+                                      address=address, length=1,
+                                      arm_reply=reply))
+            if reply != 'OK':
+                observer.rows[-1]['observation'] = 'hardware breakpoint unavailable'
+        observer.save()
+        observer.send('c')
+
+    def serial(process, data):
+        nonlocal buffer
+        buffer.append(data)
+        joined = b''.join(buffer)
+        while b'\n' in joined:
+            line, joined = joined.split(b'\n', 1)
+            text = line.strip().decode(errors='replace')
+            if 'COMPOSE_WITNESS_BEGIN' in text:
+                text = text[text.find('COMPOSE_WITNESS_BEGIN'):]
+                try:
+                    observer.begin(text.split()[1:])
+                except Exception as error:
+                    (out/'observer-error.txt').write_text(str(error))
+        buffer[:] = [joined]
+
+    # Arming must happen while the boot is at its earliest stop, so the sites
+    # are set from a thread that waits for the stub socket to appear.
+    armer = threading.Thread(target=arm_all, args=(observer, SITES), daemon=True)
+    armer.start()
+    guest(out/'staging', out, tree/'inputs/aot.bzImage', files,
+          'sh /trace.sh', 'trace', memory_mib=args.memory,
+          kernel_args=args.kernel_args, timeout_seconds=900,
+          on_serial=serial, extra_qemu_args=extra)
+
+    observer.save()
+    try:
+        observer.close()
+    except Exception:
+        pass
+
+    recorded = out/'witness.json'
+    stops = json.loads(recorded.read_text()) if recorded.is_file() else []
+    summary = []
+    for row in stops:
+        summary.append({
+            'site': row.get('participant'),
+            'address': hex(row.get('address') or 0),
+            'rip': hex(row.get('rip') or 0),
+            'at_armed_address': row.get('at_armed_address'),
+            'hardware_hit': row.get('hardware_hit'),
+            'gdb_thread': row.get('gdb_thread'),
+            'task_comm': row.get('task_comm'),
+        })
+    (out/'stops.json').write_text(json.dumps(summary, indent=2)+'\n')
+    print(json.dumps(summary, indent=2))
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
