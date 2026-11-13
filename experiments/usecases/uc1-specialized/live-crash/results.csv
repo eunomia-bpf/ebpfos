@@ -11,3 +11,6 @@ job,configuration,check,result,tier,raw
 544,01-minimal,isolated-folio-release,published and restored; Native output matched,trusted,/workspaces/store/trees/edit-loop-native/raw/usecase-live-proof-01-minimal-20261112-0914-3386b1155c/replay/runtime/batch-004-c00-a-a-a-a-b-a-b-b-b-a/run/transaction.json.gz
 544,01-minimal,original-full-transaction,completed; publication error -34 (ERANGE); zero entries published,,/workspaces/store/trees/edit-loop-native/raw/usecase-live-proof-01-minimal-20261112-0914-3386b1155c/replay/runtime/batch-004-c00/run/transaction.json.gz
 544,01-minimal,overall-proof-target,failed; publication returned ERANGE,,/workspaces/store/trees/edit-loop-native/raw/steps-usecase-01-minimal-20261112-0914-3386b1155c/usecase-live-proof.log
+568,03-filesystems,focused-host-units,5 passed,,/workspaces/store/trees/edit-loop-native/raw/usecase-live-controls-03-filesystems-native-first-after-567-20261113/unit-controls.txt
+568,03-filesystems,native-entry-host-controls,43 passed,,/workspaces/store/trees/edit-loop-native/raw/usecase-live-controls-03-filesystems-native-first-after-567-20261113/host-controls.txt
+568,03-filesystems,native-entry-kvm-controls,43 passed; exit 0,,/workspaces/store/trees/edit-loop-native/raw/usecase-live-controls-03-filesystems-native-first-after-567-20261113/branches/run/controls.txt.gz

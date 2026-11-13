@@ -10,7 +10,7 @@ Its isolated `__folio_put` transaction reproduced the same failure in the
 **Native** allocator. That makes the compiled allocator body alone an
 insufficient explanation.
 
-The post-fix runs are queued jobs 542 and 544, parent revisions `76866b5315`
+The first post-fix runs are queued jobs 542 and 544, parent revisions `76866b5315`
 and `2cca3cea1f` respectively, kernel `74dc902d1`, on will. They use the
 minimal configuration and its one current Native base in
 `/workspaces/store/trees/edit-loop-native` (TREE below).
@@ -109,15 +109,22 @@ aliases inside a resident range. The existing executable control now
 publishes and restores an external entry while its unpadded body's rel8
 backedge stays byte-identical and continues executing its original loop.
 This changes no invocation path or verifier/compiler admission rule. The
-new focused KVM replay is pending; the earlier passing conditional-release
-regression does not establish this second repair.
+focused controls now pass in job 568 on the file systems configuration,
+parent `2853d8fb50`, kernel `c7ed17bc5`. All five existing host units pass,
+and the same executable reports 43 controls passed on both the host and a
+real KVM guest (guest exit 0). This includes the internal rel8 backedge
+control. This invocation uses `--controls-only`: it loads neither retained
+transaction. Full kernel publication and restoration of the original batch
+remain pending; executable scanner/encoder controls do not establish that
+larger transaction's success.
 
 ## Limits and conclusion
 
 The specific conditional-release corruption has a concrete encoding cause
 and two passing isolated KVM replays after the generic repair. Successful
 replacement of the entire batch remains unestablished; the diagnostic retry
-now identifies an internal-loop range failure before publication. The
+identified an internal-loop range failure before publication, and its generic
+repair passes the host/KVM controls. The
 isolated receipt does not provide an instruction-pointer hit inside that short-lived compiled
 body, and this workload does not exhaust all possible allocator interleavings.
 
@@ -149,3 +156,7 @@ transaction. Raw output is retained at:
   `/workspaces/store/queue/job-542/trials/1794474007484486976/receipt.json`.
 - Retry receipt:
   `/workspaces/store/queue/job-544/trials/1794474873529637694/receipt.json`.
+- Internal-loop controls: `TREE/raw/usecase-live-controls-03-filesystems-native-first-after-567-20261113/`,
+  with `config.json`, `unit-controls.txt`, `host-controls.txt` and
+  `branches/run/{controls.txt,launch.rc}.gz`. Queue receipt:
+  `/workspaces/store/queue/job-568/trials/1794530985473143631/receipt.json`.
