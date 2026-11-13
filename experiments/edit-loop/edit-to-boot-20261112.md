@@ -246,3 +246,28 @@ That is the shape to fix, on both sides: the kernel crash (VERIFIED's) and the
 export's decision to retry a load that killed the guest instead of recording it
 (an exporter matter, the same class as the verdict rule fixed in
 `0f499cdac0`). Until then, run 7 is the stage profile and not a boot.
+
+### Run 8: the same teardown crash on the newest kernel
+
+Run 8 (`steps-edit-to-boot8`, job 618) built VERIFIED's newer kernel
+`c7ed17bc56` and walked the chain to export again: preparation finished 01:44,
+export started with width 4, and batch-007 died once more.
+
+```
+RIP: 0010:module_section_image_free+0xe/0xe0
+BUG: kernel NULL pointer dereference, address: 0000000000000002
+```
+
+with a fresh crash directory created after the run's preparation
+(`raw/verification-kvm/batch-007/failed-load-1794534653802365633`). So the
+defect is not fixed by that commit, and the frame is now the first one in the
+path: `module_section_image_free` itself, dereferencing `0x2`.
+
+Across runs this single unit has produced three distinct oopses — this one at
+`+0xe`, `module_section_image_free_work+0x70` with list poison
+(`RCX dead000000000122`), and `bpf_jit_aot+0x71f` with `strlen(NULL)` on the
+JIT-info readback. All deterministic, all in the load/teardown of batch-007's
+objects. The job was killed rather than left thrashing the heavy slot.
+
+**Edit-to-boot therefore has a stage profile and no boot figure yet**, and the
+one thing in the way is a kernel teardown defect, not the measurement.
