@@ -3028,3 +3028,40 @@ workspace: three real kernel functions, each with an agent-written body that
 changes emitted code, published into one process's cgroup while an unmodified
 process in another keeps the image's bodies, with the strict judge passing at
 both pair and run level on every phase.
+
+### The corrected three-round boot, with the attribution fixed
+
+Run with the witness attribution fixed (`agent-net6-20261113`, 3 rounds, 18
+phases). Every phase: `rc 0`, linked 1, restored 1, continuing.
+
+What the witness says, now attributed by the phase the witness line itself
+carries:
+
+| component | hit in left cgroup | hit in right cgroup |
+|---|---|---|
+| `alloc_pid` | 3 of 3 rounds | 3 of 3 rounds |
+| `filemap_get_entry` | 3 of 3 | 3 of 3 |
+| `inet_hash_connect` | 0 of 3 | **3 of 3** |
+
+Two facts to state exactly:
+
+- **The scheduler and file-path bodies execute in both cgroups**, every round:
+  both applications fork and both read files, so each runs the published body
+  in its own scope.
+- **The network body executes in one cgroup per run, and which one is not
+  stable.** In the earlier run (`agent-net3-20261113`, whose rows were
+  mis-attributed) the hits fell on the left side; here they fall on the right.
+  What is stable is that it executes in **exactly one** side and in the other
+  side's rows `hardware_hit` is **False**, not absent — the breakpoint was set
+  and the call did not reach it. That is which application issued the TCP
+  connect inside the held window, i.e. workload timing, not a scoping property
+  of the composition.
+
+```
+application_restart      pass    18 of 18 phases kept the same processes
+global_change            pass    0 of 18 phases executed in the other cgroup
+deferred_inconsistency   pass    15 of 18 phases witnessed execution under their own composition
+```
+
+`global_change 0 of 18` is the load-bearing one: in no phase did a version
+execute in the cgroup it was not published into.
