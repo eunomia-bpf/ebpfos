@@ -352,7 +352,18 @@ def field_type_groups(rows, model):
     functions = model['functions']
     selected = [row for row in rows if row['origin'] == 'field_load']
     def record_name(shape):
-        match = re.search(r'ptr\((?:const \(\s*)?struct ([\w.]+)', shape)
+        if not shape.startswith('ptr(') or not shape.endswith(')'):
+            return None
+        shape = shape[4:-1]
+        # The BTF model keeps named typedefs and anonymous qualifiers around
+        # the record. Strip only those layers, never another pointer/array.
+        while True:
+            wrapper = re.fullmatch(r'(?:const|volatile|restrict)(?: \(anon\))?\((.*)\)|'
+                                   r'typedef [\w.]+\((.*)\)', shape)
+            if not wrapper:
+                break
+            shape = next(value for value in wrapper.groups() if value is not None)
+        match = re.fullmatch(r'(?:struct|union) ([\w.]+)', shape)
         return match[1] if match else None
     def at_offset(fields, offset):
         found = set()

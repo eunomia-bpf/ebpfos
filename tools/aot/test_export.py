@@ -494,6 +494,17 @@ int main(void) {
     model = dict(type_versions={'t': [dict(fields=[['next', 'ptr(struct item)', 64, 0]])]}, functions={})
     fields, groups = field_type_groups([observed], model)
     assert fields[0]['field_btf_type'] == 'ptr(struct item)' and groups[0]['definitions'] == 1
+    for shape, expected in [('ptr(const (anon)(struct t))', 't'),
+                            ('ptr(typedef handle_t(struct t))', 't'),
+                            ('ptr(volatile(const(union t)))', 't'),
+                            ('ptr(ptr(struct t))', 'unresolved'),
+                            ('ptr(void)', 'unresolved')]:
+        qualified = dict(observed, base_register_type='mem(sz=16)',
+                         base_source_argument=1, base_source_argument_owner='qualified')
+        model['functions']['qualified'] = [dict(canonical_prototype=json.dumps(['fn','void',[shape]]))]
+        fields, _ = field_type_groups([qualified], model)
+        assert fields[0]['base_btf_type'] == expected
+        assert fields[0]['field_btf_type'] == ('ptr(struct item)' if expected == 't' else 'unresolved')
     reused = head + '0: (b7) r1 = 0\n1: (79) r7 = *(u64 *)(r1 +8)\n2: (79) r0 = *(u64 *)(r7 +0)\n'
     assert pointer_origin(reused, 7, 2)['base_register_type'] == 'scalar'
     call = head + "0: (85) call native_result#1\n1: (bf) r8 = r0\n2: (79) r0 = *(u64 *)(r8 +0)\n"
