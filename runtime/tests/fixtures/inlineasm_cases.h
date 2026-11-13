@@ -22,7 +22,8 @@ extern struct static_key_false inlineasm_codegen_key;
 	X(store_gdt) X(store_idt) X(reload_gdt) X(reload_idt) \
 	X(absolute_gs_counter) X(absolute_gs_exchange) X(stack_barrier) X(halt) \
 	X(store_byte) X(store_half) X(store_word) X(store_double) \
-	X(store_imm_byte) X(store_imm_half) X(store_imm_word) X(store_imm_double)
+	X(store_imm_byte) X(store_imm_half) X(store_imm_word) X(store_imm_double) \
+	X(load_byte) X(load_half) X(load_word) X(load_double) X(merge_byte) X(merge_half)
 #define INLINEASM_DECLARE(name) unsigned long inlineasm_case_##name(struct inlineasm_input *context);
 INLINEASM_CASE_LIST(INLINEASM_DECLARE)
 #undef INLINEASM_DECLARE
@@ -71,6 +72,29 @@ INLINEASM_STORE_IMM(store_imm_half, unsigned short, "movw $-2,%0")
 INLINEASM_STORE_IMM(store_imm_word, unsigned int, "movl $-2,%0")
 INLINEASM_STORE_IMM(store_imm_double, unsigned long, "movq $-2147483648,%0")
 #undef INLINEASM_STORE_IMM
+
+#define INLINEASM_LOAD(name, type, operation) \
+INLINEASM_FN inlineasm_case_##name(struct inlineasm_input *input) \
+{ \
+	type result; \
+	asm volatile(operation : "=r"(result) : "m"(*(type *)&input->words[0])); \
+	return result; \
+}
+INLINEASM_LOAD(load_byte, unsigned char, "movb %1,%b0")
+INLINEASM_LOAD(load_half, unsigned short, "movw %1,%w0")
+INLINEASM_LOAD(load_word, unsigned int, "movl %1,%k0")
+INLINEASM_LOAD(load_double, unsigned long, "movq %1,%0")
+#undef INLINEASM_LOAD
+#define INLINEASM_MERGE(name, type, operation) \
+INLINEASM_FN inlineasm_case_##name(struct inlineasm_input *input) \
+{ \
+	unsigned long result = input->value; \
+	asm volatile(operation : "+r"(result) : "m"(*(type *)&input->words[0])); \
+	return result; \
+}
+INLINEASM_MERGE(merge_byte, unsigned char, "movb %1,%b0")
+INLINEASM_MERGE(merge_half, unsigned short, "movw %1,%w0")
+#undef INLINEASM_MERGE
 
 INLINEASM_FN inlineasm_case_stack_barrier(struct inlineasm_input *input)
 {
