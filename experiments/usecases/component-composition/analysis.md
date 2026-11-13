@@ -7,7 +7,10 @@ each one is measured; the sections after them give the raw observations.
 The table below is the design-time condition list. **The current answer, one
 row per clause of the deliverable with the run that settles it, is "M10 status
 against the claim's clauses" at the end of this file** — that is the table to
-quote.
+quote. Its driver row is settled by `agent-loopadd4-boot-20261113` (job 713):
+**all four families witnessed 4 of 4 in both scopes**, so the composition
+claim now covers the file path, the network path, the scheduler and the
+driver.
 
 | condition | result | where |
 |---|---|---|
