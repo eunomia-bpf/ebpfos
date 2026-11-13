@@ -5814,6 +5814,30 @@ as 4 bytes at 136 = `0x46`**, and `cs` at 140 = `0x10`. My `0x1000000046`
 concatenated EFLAGS with CS. `0x46` has bit 9 clear, so IF is clear in that
 paused state — but it is **one** state, not a population.
 
+### The traced boot, with forward progress: all three sites, and 28 clear checks
+
+Job 774 fixed the reader (disable the hit Z1, single-step, reinsert, continue)
+and armed all three sites at once. It produced **631 stops over 3 distinct
+addresses in one boot**, which settles that nothing about the addresses prevents
+multi-site observation:
+
+| site | address | IF set | IF clear |
+|---|---|---|---|
+| `call *%rbx` | `0xffffffff81206a2e` | 313 | 2 |
+| the interrupt-flag check | `0xffffffff81206b1e` | 287 | **28** |
+| the trap | `0xffffffff81b8039f` | 0 | **1** |
+
+**The 28 `if_check` stops with IF clear are the 28 warnings**, counted
+independently: the boot enters the check with the flag clear 28 times, and
+`do_one_initcall`'s repair is what turns it on for the other 287. And the trap
+itself is observed with IF clear, in the same boot that ran the initcalls.
+
+Two things this does not say. It does not show that IF is clear at **entry** as a
+rule — `call *%rbx` is IF **set** in 313 of 315 stops, so the normal entry state
+is interrupts on, and the two clear ones are the interesting exceptions. And it
+does not connect those 28 to `mark_rodata_ro`: the trap stop is a single
+observation much later in the boot.
+
 **Two readings of that state are withdrawn.** First, `eflags 0x46` at one paused
 stop does **not** show that initcalls are entered with interrupts off as a
 normal condition: `start_kernel` calls `local_irq_enable()` at
