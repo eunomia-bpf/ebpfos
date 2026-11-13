@@ -60,6 +60,76 @@ def verdicts(text, tap=False):
     return result
 
 
+def outcome(result):
+    """What the case itself reported, classified (KOPS, 2026-11-13).
+
+    A skip and a witness of an unsupported configuration are not passes, and a
+    failure is not a pass just because both scopes failed alike.
+    """
+    rc, lines = result
+    text = ' '.join(lines)
+    if any(token in text for token in ('SKIP', 'TCONF', 'CONF ', 'unsupported')):
+        return 'skipped'
+    if any(token.startswith(('FAIL', 'TFAIL', 'not ok')) for token in lines):
+        return 'failed'
+    if rc not in ('0', ''):
+        return 'failed' if rc else 'passed'
+    return 'passed' if lines else 'silent'
+
+
+def compare(out, names, rounds, collected):
+    """Write this run's comparison, from the collected (phase, case, side) results."""
+    rows, differences = [], []
+    for phase in passes(rounds):
+        for name in names:
+            left, right = collected[(phase, name, 'left')], collected[(phase, name, 'right')]
+            left_outcome, right_outcome = outcome(left), outcome(right)
+            rows.append(dict(phase=phase, case=name, left_rc=left[0], right_rc=right[0],
+                             left_outcome=left_outcome, right_outcome=right_outcome,
+                             left_lines=len(left[1]), right_lines=len(right[1]),
+                             same=left == right))
+            if left != right:
+                differences.append(dict(
+                    phase=phase, case=name, left_rc=left[0], right_rc=right[0],
+                    now=phase,
+                    left_outcome=left_outcome, right_outcome=right_outcome,
+                    only_left=' | '.join(sorted(set(left[1]) - set(right[1])))[:300],
+                    only_right=' | '.join(sorted(set(right[1]) - set(left[1])))[:300]))
+    # The claim KOPS asks for: not "the two scopes agree" but "each scope gives
+    # the result the case expects, before, during and after a publication".
+    # Keyed by case AND side: a scope's baseline is its own plain run. Keyed
+    # by name alone, the left row was compared against the right scope's
+    # baseline - which is exactly the scopes-agree comparison KOPS's rule
+    # exists to avoid (found 2026-11-13, in the rows the file showed as
+    # changed while their own baseline could not have moved).
+    baseline = {(name, side): outcome(collected[('plain', name, side)])
+                for name in names for side in ('left', 'right')}
+    comparison = []
+    for name in names:
+        for phase in passes(rounds):
+            for side in ('left', 'right'):
+                now = outcome(collected[(phase, name, side)])
+                comparison.append(dict(
+                    case=name, phase=phase, side=side, outcome=now,
+                    baseline=baseline[(name, side)],
+                    unchanged=now == baseline[(name, side)]))
+    with (out/'scope-correctness.csv').open('w', newline='') as stream:
+        import csv as _csv
+        writer = _csv.DictWriter(stream, fieldnames=list(comparison[0]))
+        writer.writeheader()
+        writer.writerows(comparison)
+    import csv
+    with (out/'cases.csv').open('w', newline='') as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+    with (out/'cases-differences.csv').open('w', newline='') as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(differences[0]) if differences else
+                                ['phase', 'case', 'left_rc', 'right_rc', 'only_left', 'only_right'])
+        writer.writeheader()
+        writer.writerows(differences)
+
+
 def passes(rounds):
     """The passes one boot runs, in order.
 
@@ -156,6 +226,9 @@ def main():
                         help='run only cases whose name contains this text (repeatable). '
                              'KOPS: a small set touching the changed paths first, then the '
                              'full corpus once')
+    parser.add_argument('--rederive', action='store_true',
+                        help='do not boot: recompute this run\'s comparison from the '
+                             'retained guest/ output, with the current comparison code')
     args = parser.parse_args()
     tree, pair = args.tree.resolve(), json.loads(args.pair.read_text())
     out = tree/'raw/components'/args.run
@@ -191,10 +264,31 @@ def main():
                 files['%s/%d/%s' % (folder, index, target)] = source
     subprocess.run(['bash', '-n'], input=script(names, args.timeout, args.rounds, args.corpus),
                    text=True, check=True)
+    collected = {}
+    if args.rederive:
+        # The comparison without the boot: the same code path over the run's
+        # retained output. A comparison bug found after a run can then be
+        # corrected and re-derived from the data that run actually produced,
+        # rather than needing a second guest (2026-11-13).
+        import gzip
+        for phase in passes(args.rounds):
+            for name in names:
+                for side in ('left', 'right'):
+                    def member(suffix, page=phase, case=name, scope=side):
+                        path = out/'guest'/('%s.%s.%s.%s.gz' % (page, case, scope, suffix))
+                        if not path.is_file():
+                            return ''
+                        return gzip.open(path, 'rt', errors='replace').read()
+                    collected[(phase, name, side)] = (
+                        member('rc').strip(),
+                        verdicts(member('out'), tap=args.corpus == 'kst'))
+        compare(out, names, args.rounds, collected)
+        print('%s: re-derived from retained output' % args.run)
+        return
+
     guest(out/'staging', out, tree/'inputs/aot.bzImage', files,
           script(names, args.timeout, args.rounds, args.corpus), 'guest',
           memory_mib=8192, retire_staging=True, timeout_seconds=max(3600, len(names)*args.timeout*4))
-    collected = {}
     archive = tarfile.open(out/'guest-output.tar.gz')
     for phase in passes(args.rounds):
         for name in names:
@@ -208,71 +302,7 @@ def main():
                 collected[(phase, name, side)] = (member('rc').strip(),
                                                    verdicts(member('out'), tap=args.corpus == 'kst'))
 
-    def outcome(result):
-        """What the case itself reported, classified (KOPS, 2026-11-13).
-
-        A skip and a witness of an unsupported configuration are not passes,
-        and a failure is not a pass just because both scopes failed alike.
-        """
-        rc, lines = result
-        text = ' '.join(lines)
-        if any(token in text for token in ('SKIP', 'TCONF', 'CONF ', 'unsupported')):
-            return 'skipped'
-        if any(token.startswith(('FAIL', 'TFAIL', 'not ok')) for token in lines):
-            return 'failed'
-        if rc not in ('0', ''):
-            return 'failed' if rc else 'passed'
-        return 'passed' if lines else 'silent'
-
-    rows, differences = [], []
-    for phase in passes(args.rounds):
-        for name in names:
-            left, right = collected[(phase, name, 'left')], collected[(phase, name, 'right')]
-            left_outcome, right_outcome = outcome(left), outcome(right)
-            rows.append(dict(phase=phase, case=name, left_rc=left[0], right_rc=right[0],
-                             left_outcome=left_outcome, right_outcome=right_outcome,
-                             left_lines=len(left[1]), right_lines=len(right[1]),
-                             same=left == right))
-            if left != right:
-                differences.append(dict(
-                    phase=phase, case=name, left_rc=left[0], right_rc=right[0],
-                    now=phase,
-                    left_outcome=left_outcome, right_outcome=right_outcome,
-                    only_left=' | '.join(sorted(set(left[1]) - set(right[1])))[:300],
-                    only_right=' | '.join(sorted(set(right[1]) - set(left[1])))[:300]))
-    # The claim KOPS asks for: not "the two scopes agree" but "each scope gives
-    # the result the case expects, before, during and after a publication".
-    # Keyed by case AND side: a scope's baseline is its own plain run. Keyed
-    # by name alone, the left row was compared against the right scope's
-    # baseline - which is exactly the scopes-agree comparison KOPS's rule
-    # exists to avoid (found 2026-11-13, in the rows the file showed as
-    # changed while their own baseline could not have moved).
-    baseline = {(name, side): outcome(collected[('plain', name, side)])
-                for name in names for side in ('left', 'right')}
-    comparison = []
-    for name in names:
-        for phase in passes(args.rounds):
-            for side in ('left', 'right'):
-                now = outcome(collected[(phase, name, side)])
-                comparison.append(dict(
-                    case=name, phase=phase, side=side, outcome=now,
-                    baseline=baseline[(name, side)],
-                    unchanged=now == baseline[(name, side)]))
-    with (out/'scope-correctness.csv').open('w', newline='') as stream:
-        import csv as _csv
-        writer = _csv.DictWriter(stream, fieldnames=list(comparison[0]))
-        writer.writeheader()
-        writer.writerows(comparison)
-    import csv
-    with (out/'cases.csv').open('w', newline='') as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
-        writer.writeheader()
-        writer.writerows(rows)
-    with (out/'cases-differences.csv').open('w', newline='') as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(differences[0]) if differences else
-                                ['phase', 'case', 'left_rc', 'right_rc', 'only_left', 'only_right'])
-        writer.writeheader()
-        writer.writerows(differences)
+    compare(out, names, args.rounds, collected)
     cases = len(names) * len(passes(args.rounds))
     changed = [row for row in comparison if row['unchanged'] is False]
     print('case runs %d identical %d differing %d | outcome changed %d of %d '
