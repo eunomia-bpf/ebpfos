@@ -5941,6 +5941,16 @@ than "before `mark_rodata_ro`" and a different statement from "inside
 stops are inside this span but are not yet proven to be the ones that persist to
 the `ret`.
 
+**And the span contains no instruction that could clear it.** Between that call
+and the `ret` there is only `leave` (`…adc4`), so `free_initmem` itself does
+nothing to the flag after the call returns: the clear arrives **through**
+`free_init_pages`, which ends with `call free_reserved_area` (`…c317`) and then
+`ret` (`…c32d`). Job 782 saw `free_reserved_area` **entered with IF set**, and
+job 783's allocator sites inside `__free_frozen_pages` show clears (248 of 512
+trylock stops, 246 of 510 unlock stops). So the chain narrows to: `free_init_pages`
+calls `free_reserved_area`, which calls `__free_frozen_pages` per page, and some
+path in there returns with the flag off and persists to `free_init_pages`' `ret`.
+
 **A withdrawn candidate: `free_one_page`'s restore is correct on both paths.**
 I read the trap-side sequence and concluded the restore was "an unconditional
 `sti` guarded only by the saved word being non-zero", and that since EFLAGS bit 1
