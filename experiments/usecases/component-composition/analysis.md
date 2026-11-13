@@ -2660,12 +2660,16 @@ verified rejection	tcp_ack	-13
 access beyond struct sock at off 1400 size 4
 ```
 
-So the unrolled `tcp_ack` reads four bytes past the end of `struct sock`, the
-verifier refuses it, and the component stays with the image's body. That is the
-designed behaviour — a version the verifier refuses runs trustworthily rather
-than natively — and it is a **defect in that one transformation**, not in the
-composition: the same mechanism published `alloc_pid` and `filemap_get_entry`
-in every phase.
+So the unrolled `tcp_ack` reads four bytes past the end of `struct sock`. The
+image's own `tcp_ack` is refused too, for a different reason — its export row
+carries `R4 invalid mem access 'scalar'`, class `pointer_provenance` — so
+`tcp_ack` is trusted in the image already and **was never a viable verified
+version**. The unroll added a second, independent refusal on top.
+
+The consequence for C1's family coverage is precise: a network component needs
+a holder that the image itself *verifies*, and `tcp_ack` is not one. That is
+the next thing to look for, not a defect in the composition — the same
+mechanism published `alloc_pid` and `filemap_get_entry` in every phase.
 
 The pattern across the two working components is unchanged from the earlier
 runs: `alloc_pid` executes in **both** cgroups (both processes fork), and
