@@ -139,3 +139,7 @@ Operator: "有没有不必要的自己造轮子", then "按你说的去做. 大�
 ## 2026-11-05: stale statements after the check deletion
 
 LAYOUT listed design text that still described deleted checks as current. [verifier-scope.md](verifier-scope.md) and [linking.md](linking.md) now mark them pending, [formal/design.md](../../formal/design.md) says the link-time checks are pending in the code, and AGENTS.md no longer forbids the standalone `verifier/` folder. No rule changes. The broken memory-model link now points at the archive.
+
+## 2026-11-13: KOperation proofs approved
+
+Operator: "内联汇编,审核第四次提出: 去做, 另一个 assistant 去干活". KOperation proofs for inline-assembly native sequences leave the pending list of design.md (Current state) and return to work in the assistant lane KOPS on phobos-vt. Inline assembly was 8,036 of 18,489 final refusals (43%) on the isolation configuration, and 11,275 trusted definitions carry the native-sequence marker.
