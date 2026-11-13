@@ -5261,7 +5261,7 @@ reported it. What fails is not the metadata but the **condition**: interrupts
 are off where the native path has them on.
 
 Why that is a real failure and not a bad image: `early_boot_irqs_disabled` is
-set only for `init/main.c:985`–`:1102`, and the panic is in `mark_rodata_ro`
+set only for `init/main.c:984`–`:1103` (`local_irq_disable()` to `local_irq_enable()`), and the panic is in `mark_rodata_ro`
 (`init/main.c:1522`), long after it is cleared — so the flag being false is
 correct, and the trap fires because **IRQs were disabled at that call** in this
 boot. Native reaches the same `cpa_flush` with IRQs enabled. The open question
@@ -5293,7 +5293,7 @@ index 738) that resolves to
 `BUG_ON(irqs_disabled() && !early_boot_irqs_disabled)` at `set_memory.c:397`
 /`:449`; `EFLAGS` at the trap has IF clear; and `early_boot_irqs_disabled` is
 legitimately false there (`mark_rodata_ro` is `init/main.c:1522`, the flag is
-only set for `:985`–`:1102`). So the condition really was true.
+only set for `:984`–`:1103`). So the condition really was true.
 
 **Not established**, and this is the point KOPS pressed: *which sequence a call
 actually reaches*, and why reaching a `WARN` fragment should panic at all.
