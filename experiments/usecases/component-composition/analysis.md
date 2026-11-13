@@ -3560,3 +3560,32 @@ So the four run-level criteria read the columns they name and fail when the
 column says so. The same exercise caught the `deferred_inconsistency` defect
 earlier: it was reading `execution_observed`, a witness flag, and reporting
 15 of 18 for a criterion about deferred work.
+
+### The driver family C1 names, and a holder that meets the four rules
+
+C1 asks for "file-system, network, **driver** and scheduling components". The
+correct run here has three families: `file_systems` (`filemap_get_entry`),
+`network` (`inet_hash_connect`), `scheduler` (`alloc_pid`). A driver family
+exists in the ranked relatives (46 holders in
+`raw/components/pair-classes/relatives.csv`) and none is in the run, so this
+is a real gap in coverage rather than a wording detail.
+
+The holder rules established earlier — a direct call site, a component row, no
+undefined `.str` in the unit, and a definition that changes across releases —
+are met by **`pci_restore_rebar_state`**:
+
+| rule | evidence |
+|---|---|
+| direct call site | `drivers/pci/pci.c:1832: pci_restore_rebar_state(dev);` |
+| component row | `inputs/components/components.csv` has `"function:pci_restore_rebar_state","function",7,6,1,...` |
+| no undefined `.str` | `llvm-nm-18 units/0_20681/program.o` → 0 matches for ` U .str`; the unit compiled clean (`stage: compiled`) |
+| release variety | 7 releases: v7.0.8, v7.0.9, v7.1, v7.1.1, v7.1.2, v7.1.3, v7.2-rc7 |
+
+Rejected on the way, for the record: `pcix_set_mmrbc` is exported but called
+nowhere in the tree, so a version of it would published and never execute —
+the `tcp_ioctl` failure mode.
+
+A driver version's runtime reachability in this guest is the open question:
+`pci_restore_rebar_state` runs on a PCI device's state restore, and the guest
+boots `virtio` devices, so the plan is to publish it and let the witness
+decide, exactly as the network family was settled.
