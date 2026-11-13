@@ -111,6 +111,19 @@ def main():
     # every phase: nothing ran in the other cgroup.
     other = [r for r in scoped if r.get('other_task_executions') not in (None, '', '0')]
     good &= check('714 phases with other-cgroup execution', len(other), 0, 'scoped.csv')
+    # "Under load" is the applications' own round counters advancing inside each
+    # phase, which is a different fact from the transaction succeeding.
+    advanced = 0
+    for r in scoped:
+        for side in ('left_rounds', 'right_rounds'):
+            v = r.get(side) or ''
+            try:
+                d = eval(v) if isinstance(v, str) else v
+                if d and int(d.get('after', 0)) > int(d.get('before', 0)):
+                    advanced += 1
+            except Exception:
+                pass
+    good &= check('714 phases with both apps advancing', advanced, 32, 'scoped.csv')
 
     loops = sorted(g.glob('state-loop64-*'))
     good &= check('714 driver witness files', len(loops), 4, 'guest/state-loop64-*')
