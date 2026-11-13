@@ -5725,6 +5725,40 @@ make. What remains true from that section is only the comparator's raw count —
 `missing mfence:2` for these entries — which measures mnemonic loss, not
 barrier loss.
 
+### The warning the taint was hiding: an initcall returned with interrupts disabled
+
+Job 762 (the same artifact, `loglevel=8`) captured what the `W` taint implied,
+and it names a compiled body:
+
+```
+------------[ cut here ]------------
+initcall __initstub__kmod_core__518_2280_init_hw_perf_eventsearly+0x0/0x20 returned with disabled interrupts
+WARNING: at .__bpf_native_do_one_initcall_7_1+0x7/0x68, CPU#0: swapper/0/1
+```
+
+The message is `init/main.c:1360`'s
+`WARN(msgbuf[0], "initcall %pS returned with %s\n", fn, msgbuf)`, where
+`msgbuf` is filled from `irqs_disabled()` (`init/main.c:1352-1356`) — and the
+same block calls `local_irq_enable()` to repair the state. So this is the kernel
+reporting, in its own words, that a compiled initcall **returned with the
+interrupt flag clear**. It occurs **twice** in the boot, for
+`init_hw_perf_events` and for `init_sigframe_size`.
+
+The stub itself is innocent: `__initstub__kmod_core__518_2280_init_hw_perf_eventsearly`
+(`0xffffffff82faca90`) is `call init_hw_perf_events; ret`, and
+`init_hw_perf_events` (`…cab0`–`…daf0`, 4 KB) contains no `cli`/`sti` of its
+own, nor do `check_hw_exists`, `intel_pmu_init` or `amd_pmu_init`. So the flag
+is cleared in some deeper callee; naming it needs a trace of that initcall, not
+another static read.
+
+**What this changes.** It is the first measured instance of a compiled body
+leaving interrupts disabled — the state the `cpa_flush` trap needs — and unlike
+the earlier candidates it is the kernel itself reporting it, twice, in a boot
+that completed. It does **not** yet connect to `mark_rodata_ro`: the repair at
+`:1356` re-enables interrupts immediately, and `mark_rodata_ro` runs much later.
+So the chain from this warning to the trap is still unproven; what is proven is
+that compiled initcalls can return with IF clear in this image.
+
 ### A compiled body that returns with interrupts still disabled
 
 While checking whether the comparator's other "missing" counts are the same
