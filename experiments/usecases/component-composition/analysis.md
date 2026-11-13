@@ -5952,6 +5952,17 @@ candidate is withdrawn. A separate point that also falls out: because `sti`
 *enables*, replacing a `popf` with an `sti` on an IF-clear entry would leave IF
 **set**, so that shape could not produce the trap's clear in the first place.
 
+**And a build-infrastructure fact that bears on any Native/AOT comparison** (KOPS,
+22:53): job 777's Native link ran while `build/.config`, `auto.conf` and
+`autoconf.h` changed **at 22:31:08** from the tracked Clang/full-LTO
+requirements to GCC/no-LTO, after which an inner make conditionally omits the
+bitcode-to-ELF step before objtool, producing the `.vmlinux.export.o` "invalid
+ELF" that failed the job before any guest. The writer is unidentified, VERIFIED
+holds the timestamps and the rule, and a normal-tree retry restoring the tracked
+config is queued. So that failure is a concurrent-configuration artefact, not the
+IRQ behaviour under investigation — and the AOT trace evidence in this document
+is from the unchanged 15:13 artifact, so it is untouched by it.
+
 These comparisons are scoped to those bytes in these two builds — the current
 Native and the old AOT are different builds, so agreement here is not evidence
 that every IRQ restore in the image is correct.
