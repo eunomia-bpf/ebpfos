@@ -3323,6 +3323,15 @@ publication-free pass. That is the strongest form this run can support, and it
 is exactly the reason KOPS asked for the baseline pass — without it, the same
 two rows would read as faults of the composition.
 
+**Read that sentence in its own terms.** Job 683's comparison is
+`left` against `right` in each pass, per binary, from its `cases.csv`; it has
+no per-scope baseline, so "no difference" here means "the publication did not
+make the two scopes differ", which is the weaker of the two statements. The
+four-component run's job 728 does have a per-scope baseline and is stated as
+stability of 123 of 125 binaries with the two flaky ones named — see the
+selftest section below. The numbers in this section are job 683's own and
+stand as recorded.
+
 **What this corpus covers, and what it does not.** Its 125 binaries are 24
 `x86`, 20 `timers`, 14 `pidfd`, 14 `landlock`, 14 `futex`, 11 `exec`, 5
 `ptrace`, 4 `clone3` and a few singletons. Against the four components:
