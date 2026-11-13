@@ -1,0 +1,40 @@
+function,before,after,first_diagnostic
+initialize_tlbstate_and_flush,rejected,rejected,R4 invalid mem access 'scalar'
+exc_nmi,rejected,rejected,math between trusted_ptr_ pointer and register with unbounded min value is not allowed
+page_fault_oops,rejected,rejected,R0 !read_ok
+__wbinvd,rejected,verified,no terminating verifier diagnostic
+native_write_cr4,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+setup_arch,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+native_read_cr4,rejected,verified,no terminating verifier diagnostic
+native_read_cr2,rejected,verified,no terminating verifier diagnostic
+cr4_init,rejected,rejected,invalid func unknown#448
+switch_mm_irqs_off,rejected,rejected,invalid func unknown#456
+flush_tlb_local,rejected,rejected,invalid func unknown#1976
+__cpa_flush_all,rejected,verified,no terminating verifier diagnostic
+native_read_cr0,rejected,verified,no terminating verifier diagnostic
+mwait_play_dead,rejected,rejected,invalid func unknown#440
+early_ioremap_pmd,rejected,rejected,R3 invalid mem access 'scalar'
+wbnoinvd,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__show_regs,rejected,rejected,invalid func unknown#1376
+hlt_play_dead,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+exc_page_fault,rejected,rejected,R8 !read_ok
+wbinvd,rejected,verified,no terminating verifier diagnostic
+ebpfos_ptview_nmi_enter,rejected,rejected,"R5 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+ebpfos_ptview_nmi_exit,rejected,rejected,invalid func unknown#448
+read_cr0,rejected,verified,no terminating verifier diagnostic
+stop_this_cpu,rejected,rejected,"R3 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+cache_disable,rejected,verified,no terminating verifier diagnostic
+early_fixup_exception,rejected,rejected,R1 invalid mem access 'scalar'
+__native_read_cr3,rejected,verified,no terminating verifier diagnostic
+cache_enable,rejected,verified,no terminating verifier diagnostic
+load_trampoline_pgtable,rejected,rejected,invalid func unknown#1344
+__early_make_pgtable,rejected,rejected,R5 invalid mem access 'scalar'
+native_write_cr3,rejected,verified,no terminating verifier diagnostic
+__wbnoinvd,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+do_early_exception,rejected,verified,no terminating verifier diagnostic
+native_write_cr2,rejected,verified,no terminating verifier diagnostic
+native_write_cr0,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+x86_64_start_kernel,rejected,rejected,invalid func unknown#1520
+fpu__init_cpu,rejected,rejected,invalid func unknown#1344
+init_mem_mapping,rejected,rejected,R2 invalid mem access 'scalar'
+dump_pagetable,rejected,rejected,R7 invalid mem access 'scalar'

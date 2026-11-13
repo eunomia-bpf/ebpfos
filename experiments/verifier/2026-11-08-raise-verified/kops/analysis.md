@@ -445,3 +445,27 @@ Ten forms now use the verified tier, giving 20,480 comparisons; the other 43
 forms give 88,064 trusted-tier comparisons. Raw evidence is
 `raw/kops-fidelity-20261113-thunk-identity/`. Observation and source-context
 limits remain those of the earlier CPU experiment.
+
+Job 690 confirms the control-register/cache family on the same Native
+`5e357c9eee`. Reads of CR0/CR2/CR3/CR4/CR8 produce unknown 64-bit scalars, with
+no pointer capability. Writes consume the actual 64-bit GPR operand and retain
+the source's CPU/translation-context premise under option D. WBINVD preserves
+GPR/stack state and logical memory contents by writing back before cache
+invalidation; INVD is not included. Original native bytes execute unchanged.
+No ordinary-code check was added.
+
+The fixed 26-case sample passed in thirty seconds. Ten load/JIT controls passed
+in four seconds (seven verified, three rejected), covering the five readable
+control registers, a write, WBINVD, scalar-as-pointer refusal, extra bytes and
+an unsupported control register. Privileged CPU-state changes were not executed
+by these controls. The incident source cohort contains **39 entries: 13 verified,
+26 rejected, zero incomplete and zero infrastructure failures**, in thirteen
+seconds. That is thirteen gains and zero losses against the complete baseline,
+reported independently of the overlapping cohorts above.
+[cpu-subset.csv](cpu-subset.csv) retains each row. Remaining native refusals
+include mixed instruction sequences outside this completed family.
+
+The official complete-corpus result remains **10,308 / 29,422**. This batch
+performed only focused family verification. Narrow IN8/IN16 partial-register
+semantics, descriptor-table operations, user-access calls and remaining mixed
+templates continue before the single complete confirmation with VERIFIED.
