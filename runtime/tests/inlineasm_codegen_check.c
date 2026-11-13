@@ -120,6 +120,7 @@ int main(int argc, char **argv)
 			fd=bpf_prog_load(BPF_PROG_TYPE_RAW_TRACEPOINT,"inlineasm","GPL",code,size/8,&opts);
 			verified=fd>=0;
 			if (!verified) {
+				printf("normal-load name=%s accepted=0 log=%s\n",name,log);
 				memset(log,0,sizeof(log));
 				opts.prog_flags|=BPF_F_TRUSTED_KERNEL;
 				opts.trusted_stack_sizes=&frame; opts.trusted_stack_size_cnt=1;

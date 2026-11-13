@@ -41,7 +41,7 @@ def build(compiler, kernel_build, output, work, libbpf=None):
                     '-o', source], check=True)
     retarget(source, lowered, work)
     obj = output / 'compiled.bpf.o'
-    subprocess.run([compiler, '-stack-size-section', lowered, '-o', obj], check=True)
+    subprocess.run([compiler, '--source-invariants', '-stack-size-section', lowered, '-o', obj], check=True)
     image, sizes = ELF(obj, machine=247), frames(obj)
     (output / 'records').write_bytes(next(s.data for s in image.sections if s.name == '.bpf.native'))
     entries = []
