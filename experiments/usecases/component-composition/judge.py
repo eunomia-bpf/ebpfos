@@ -254,6 +254,13 @@ def main():
         record('removes_reachable_code', 'unknown',
                'no regression cells supplied; the dropped-branch check needs them')
 
+    if args.run and not (args.run / 'scoped.csv').is_file():
+        # Say it: a missing scoped.csv dropped four criteria silently, so a
+        # judgement looked complete while its run-level conditions had never
+        # been evaluated (found 2026-11-13 on a cases-only run folder).
+        record('scoped_csv', 'unknown',
+               'no scoped.csv under %s, so the run-level criteria were not '
+               'evaluated' % args.run)
     if args.run and (args.run / 'scoped.csv').is_file():
         run = list(csv.DictReader((args.run / 'scoped.csv').open()))
         continuing = sum(1 for row in run if row.get('same_processes') == 'True')
