@@ -5249,6 +5249,35 @@ would execute the same `ud2` at the same point. What differs is the state the
 boot arrives in, which is why the remaining question is stated as a question of
 state rather than of code.
 
+**And the state is inherited, not produced, anywhere along the measured path.**
+Three checks, each excluding a candidate:
+
+1. No boot printed `WARN(!irqs_disabled(), "Interrupts were enabled early")`
+   (`init/main.c:1100`) — checked in 728's surviving serial and in a clean
+   export boot, zero occurrences. So interrupts were correctly *off* inside
+   `start_kernel`'s `:985`–`:1102` window and correctly *on* at the moment that
+   `WARN` ran, which means `local_irq_enable()` at `:1103` did execute. The
+   fault is therefore created **after** `start_kernel`, not inside it.
+2. Nothing in the source between there and `mark_rodata_ro` asks to hold
+   interrupts off: `kernel/kprobes.c:2762` (`kprobe_free_init_mem`, reached
+   from `init/main.c:1553`) uses `guard(mutex)`, an ordinary scoped mutex, and
+   there is no `irqsave`/`local_irq` in `arch/x86/mm/init_64.c`,
+   `arch/x86/mm/init.c` or `mm/mm_init.c` at all.
+3. Of that segment only `free_init_pages` is a compiled body (the trace's
+   `? …free_init_pages_0_1+0x5e`), and its copy contains **no**
+   `cli`/`sti`/`pushf`/`popf` — the same as native's body, which contains none
+   either. So it neither clears nor restores.
+
+So no compiled body on the measured path touches the interrupt flag, and none
+of them is suspected of losing a restore: whatever holds IF clear arrives with
+`kernel_init`, before `free_init_pages` is called. Two things could still
+produce that, and the image alone does not separate them: an interrupt-disabled
+region in the linked code leading to `kernel_init`, or a compiled body earlier
+in that boot (one of `start_kernel`'s, or a body a published component
+replaced) that returns with the flag still clear from its own callee. That is
+the point at which a trace of which exported sequence runs is needed, and
+`loglevel=3` cannot give it.
+
 ### The still-open question: what clears IF, and the candidates for it
 
 **Where I had pointed the reader was wrong, and the correction narrows the
