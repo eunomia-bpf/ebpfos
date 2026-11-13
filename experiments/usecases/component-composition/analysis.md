@@ -4146,10 +4146,19 @@ the phase's own early exit:
 
 The witness detail for the driver is the strict one: `stop T05` (the hardware
 breakpoint) with `rip 0xffffffffa0000000` **inside** the published program's
-range, in both scopes. The probe's own answer at that moment was `ioctl errno
-17` — `-EEXIST` from `loop_add`'s `idr_alloc` on an index an earlier phase had
-already created — which is itself proof the body executed: that answer comes
-from inside `loop_add`, after its allocation attempt.
+range, in both scopes and both rounds.
+
+**What this establishes, stated exactly** (KOPS, 2026-11-13): *body selection
+and scope* — each cgroup executed its own variant of `loop_add`, entered at the
+address the loader published for it, while the rest of the kernel stayed
+shared. It does **not** by itself establish that a device was created or that
+the device's state changed, and the run should not be read that way. The probe's
+own answer in that interval was `ioctl errno 17` (`-EEXIST`), which says the
+allocation was refused for an index an earlier phase had already created — a
+state answer, not an execution one. Execution evidence is the breakpoint and
+`rip`; successful creation is a separate, weaker claim that this run does not
+make, and the run that gives each phase its own index
+(`agent-loopadd5-boot-20261113`) is the one that answers it.
 
 ### What the ordering defect was, and why the three families had hidden it
 
