@@ -36,20 +36,31 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from tools.kvm_guest import guest  # noqa: E402
 
-VERDICT = re.compile(r'^\s*(PASS|FAIL|CONF|TBROK|TFAIL|TWARN|TPASS)\b\s*:?\s*(.*)$')
+VERDICT = re.compile(r'(?:^|\s)(PASS|FAIL|CONF|TBROK|TFAIL|TWARN|TPASS)\b\s*:?\s*(.*)$')
+TAP = re.compile(r'^\s*(ok|not ok)\s+\d+\s*(.*)$')
 
 
-def verdicts(text):
-    """A case's own verdict lines, counters and ids removed."""
+def verdicts(text, tap=False):
+    """A case's own verdict lines, with identifiers and counters masked.
+
+    Two corpora share this runner: LTP, whose verdict follows a source
+    location, and the kernel selftests, whose verdict is TAP. Both mask the
+    same things, because a difference must be a behaviour difference: a
+    random tmpdir, a pointer, and the case's own per-run counter.
+    """
     result = []
     for line in text.splitlines():
-        match = VERDICT.match(line)
+        match = TAP.match(line) if tap else VERDICT.search(line)
         if match:
-            result.append(match[1] + ' ' + re.sub(r'\b\d+\b', 'N', match[2]).strip()[:200])
+            tail = re.sub(r'/tmp/LTP_[A-Za-z0-9]+', '/tmp/LTP_X', match[2])
+            tail = re.sub(r'0x[0-9a-fA-F]+', '0xX', tail)
+            tail = re.sub(r'(?<=[A-Za-z_.])\d+', 'N', tail)
+            tail = re.sub(r'\b\d+\b', 'N', tail).strip()
+            result.append(match[1] + ' ' + tail[:200])
     return result
 
 
-def script(names, timeout, rounds):
+def script(names, timeout, rounds, corpus='ltp'):
     """One boot: publish a variant into `left`, then run every case twice."""
     lines = [r'''exec 2>/output/controller.stderr
 set -eu
@@ -92,9 +103,9 @@ say packages-merged
                 # go through that cgroup's composition.
                 lines.append(
                     '$bb sh -c "echo \\$\\$ > /sys/fs/cgroup/%s/cgroup.procs; exec '
-                    '/bin/busybox timeout %d /ltp/%s" > /output/%s.%s.%s.out 2>&1 '
+                    '/bin/busybox timeout %d /%s/%s" > /output/%s.%s.%s.out 2>&1 '
                     '|| true; echo $? > /output/%s.%s.%s.rc'
-                    % (side, timeout, name, phase, name, side, phase, name, side))
+                    % (side, timeout, corpus, name, phase, name, side, phase, name, side))
         lines.append("say cases-%s" % phase)
         if phase != 'plain':
             lines.append('/image-link --result /output/%s.rollback.json '
@@ -110,7 +121,9 @@ def main():
     parser.add_argument('--pair', type=Path, required=True)
     parser.add_argument('--run', required=True)
     parser.add_argument('--cases', type=Path, required=True,
-                        help='a directory holding ltp/<case> binaries as staged before')
+                        help='a directory holding <corpus>/<case> binaries as staged before')
+    parser.add_argument('--corpus', default='ltp',
+                        help='the subdirectory of --cases holding the binaries (ltp or kst)')
     parser.add_argument('--timeout', type=int, default=60)
     parser.add_argument('--rounds', type=int, default=1)
     parser.add_argument('--cases-subset', type=int, default=0,
@@ -119,13 +132,13 @@ def main():
     tree, pair = args.tree.resolve(), json.loads(args.pair.read_text())
     out = tree/'raw/components'/args.run
     out.mkdir(parents=True, exist_ok=True)
-    names = sorted(path.name for path in (args.cases/'ltp').iterdir() if path.is_file())
+    names = sorted(path.name for path in (args.cases/args.corpus).iterdir() if path.is_file())
     if args.cases_subset:
         names = names[:args.cases_subset]
     files = {'image-link': tree/'toolchain/llvm-bpf/bin/image-link',
              'disk.img': tree/'inputs/workloads/e7/lower.img'}
     for name in names:
-        files['ltp/' + name] = args.cases/'ltp'/name
+        files[args.corpus + '/' + name] = args.cases/args.corpus/name
     # A pair.json holds one class or several; each side publishes the union
     # of its components' packages, exactly as scoped.py stages them.
     components = pair.get('components') or [pair]
@@ -144,10 +157,10 @@ def main():
                 # staging scoped.py uses.
                 target = 'image.tsv' if name.startswith('image.tsv') else source.name
                 files['%s/%d/%s' % (folder, index, target)] = source
-    subprocess.run(['bash', '-n'], input=script(names, args.timeout, args.rounds), text=True,
-                   check=True)
+    subprocess.run(['bash', '-n'], input=script(names, args.timeout, args.rounds, args.corpus),
+                   text=True, check=True)
     guest(out/'staging', out, tree/'inputs/aot.bzImage', files,
-          script(names, args.timeout, args.rounds), 'guest',
+          script(names, args.timeout, args.rounds, args.corpus), 'guest',
           memory_mib=8192, retire_staging=True, timeout_seconds=max(3600, len(names)*args.timeout*4))
     collected = {}
     archive = tarfile.open(out/'guest-output.tar.gz')
@@ -160,7 +173,8 @@ def main():
                             .read().decode(errors='replace')
                     except KeyError:
                         return ''
-                collected[(phase, name, side)] = (member('rc').strip(), verdicts(member('out')))
+                collected[(phase, name, side)] = (member('rc').strip(),
+                                                   verdicts(member('out'), tap=args.corpus == 'kst'))
     rows, differences = [], []
     for phase in ['plain'] + ['published-%d' % index for index in range(args.rounds)]:
         for name in names:
