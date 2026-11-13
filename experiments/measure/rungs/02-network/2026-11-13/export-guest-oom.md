@@ -23,7 +23,7 @@ the guest, and each concurrent load multiplies it. An RSS-based worker count on
 the host cannot see this; only the guest's own RAM bounds it.
 
 The two lost loads were `acpi_ps_update_parameter_list` (`entry-1778`, batch-001)
-and `unregister_tracepoint_module_notifier` (batch-009), both recorded
+and `unregister_tracepoint_module_notifier` (`entry-665`, batch-009), both recorded
 `load worker ended during this load (signal 9)`, tier `pipeline_bug`, errno -62.
 They are infrastructure failures, not verdicts, so the incremental export path
 reruns them (the rebuilt `image_export` changes every object's `driver` input).
@@ -37,7 +37,7 @@ reaches the killer leaves the same recorded evidence.
 | batch | function | program | tier recorded | errno | recorded reason |
 |---|---|---|---|---|---|
 | batch-001 | `acpi_ps_update_parameter_list` | `entry-1778` | `pipeline_bug` | -62 | load worker ended during this load (signal 9) |
-| batch-009 | `unregister_tracepoint_module_notifier` | `entry-16310` | `pipeline_bug` | -62 | load worker ended during this load (signal 9) |
+| batch-009 | `unregister_tracepoint_module_notifier` | `entry-665` | `pipeline_bug` | -62 | load worker ended during this load (signal 9) |
 
 Both loaded inside a worker that the guest's OOM killer took; the loader
 retries an original load once and marks the second loss `trusted` with
