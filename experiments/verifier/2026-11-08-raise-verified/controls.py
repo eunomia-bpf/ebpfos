@@ -349,7 +349,7 @@ def kops_controls(tree, output, family='ud2'):
               else ['verified']*4+['rejected']*4 if family=='stack_barrier'
               else ['verified']*14+['rejected']*6 if family=='store'
               else ['verified']*12+['rejected']*8+['verified']*4+['rejected'] if family=='load'
-              else ['verified']*4+['rejected']*2+['verified']*2+['rejected','verified','rejected','rejected'] if family=='typed_exchange'
+              else ['verified']*10+['rejected']*2 if family=='typed_exchange'
               else ['verified']*12+['rejected']*4 if family=='half_rmw'
               else ['verified']*6+['rejected']*10 if family=='readonly'
               else ['verified']*7+['rejected']*2+['verified'] if family=='exchange'

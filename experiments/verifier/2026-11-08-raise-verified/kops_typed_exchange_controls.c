@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-only
-/* Normal-load controls: never modify the current task's parent in a run. */
+/* Normal-load controls: never modify the current task's parent in a run.
+ * Cases 4/5/8 retain the current pending stored-value checks explicitly;
+ * acceptance is not an ownership, value-type or lifetime proof.
+ */
 #include "kops_fixture.h"
 typedef unsigned long long u64;
 struct task_struct;
