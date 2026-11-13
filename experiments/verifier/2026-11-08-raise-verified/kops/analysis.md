@@ -927,3 +927,12 @@ all rows. These compound changes include intervening typed-exchange and
 address-word work; they cannot be attributed solely to CALL semantics or
 added to overlapping cohorts. The complete-corpus number remains
 10,308 / 29,422; the one final whole-tree confirmation is still pending.
+
+The retained plan's object paths point to mutable canonical preparation
+products; job 723 regenerated those products. Thus the intersection preserves
+its entry selection and frame/pool plan, not byte-identical compiled inputs.
+Both unresolved ordinary literals lack `globalUnnamedAddr`; the second one's
+address is stored in an extack object. The current constant-copy policy
+correctly leaves those address-significant objects live. The compiler owner
+has the original initializers and debug identities for an identity-preserving
+binding repair. No suffix guess or equal-byte alias is substituted.

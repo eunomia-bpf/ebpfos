@@ -262,3 +262,9 @@ kops-fidelity:
 	  --inputs $(IN)/native-sequence-control --work $(T)/build/native-sequence-control \
 	  --libbpf $(T)/build/tools/bpf/bpftool/libbpf/libbpf.a \
 	  --output $(RAW)/kops-fidelity-$(KOPS_RUN) --csv experiments/verifier/2026-11-08-raise-verified/kops/fidelity.csv --fidelity
+
+.PHONY: kops-native-records
+kops-native-records:
+	PYTHONPATH=$(CURDIR) $(PYTHON) -m tools.eval.refusals \
+	  --census $(KOPS_RECORD_CENSUS) --native-records $(KOPS_RECORD_PREPARED) \
+	  --out $(RAW)/kops-native-records-$(KOPS_RUN)

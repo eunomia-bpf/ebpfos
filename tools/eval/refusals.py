@@ -581,6 +581,67 @@ def assembly_family_ranking(templates, definitions, entries):
     return forms, rank(opcode_incidence, opcode_candidates, opcode_unspec, 'opcode')
 
 
+def native_record_report(census, prepared, output):
+    """Rank actual retained native records named by first load diagnostics.
+
+    This is diagnostic attribution, not an admission rule. A printed helper
+    number is attributed only when it addresses a complete retained record.
+    """
+    from concurrent.futures import ThreadPoolExecutor
+    import struct
+    import subprocess
+    from tools.aot.elf import ELF
+
+    output.mkdir(parents=True, exist_ok=True)
+    entries = list(csv.DictReader((census/'entries.csv').open()))
+    files = json.loads((prepared/'files.json').read_text())
+    unmatched = Counter()
+    records = []
+    for row in entries:
+        diagnostic = row['first_diagnostic']
+        match = re.search(r'(?:unknown|bpf_unspec)#(\d+)', diagnostic)
+        if row['status'] != 'rejected' or not match:
+            continue
+        offset = int(match[1])
+        try:
+            program = ELF(files[row['object']], machine=247, load_symbols=False)
+            blob = next(section.data for section in program.sections if section.name == '.bpf.native')
+            size = struct.unpack_from('<I', blob, offset+4)[0]
+            first, length = struct.unpack_from('<II', blob, offset+16)
+            if size < 64 or offset+size > len(blob) or first+length > size:
+                raise ValueError('diagnostic offset is not a complete native record')
+            native = ELF(blob[offset+first:offset+first+length], load_symbols=False)
+            text = next(section.data for section in native.sections if section.name == '.text')
+            masks = struct.unpack_from('<HHHH', blob, offset+40)
+            metadata = tuple(section.name for section in native.sections
+                             if section.header[2] & 2 and section.name != '.text')
+            records.append((text, masks, metadata))
+        except (KeyError, StopIteration, ValueError, struct.error) as error:
+            unmatched[type(error).__name__+': '+str(error)] += 1
+
+    def decode(text):
+        result = subprocess.run(['llvm-mc-18', '--triple=x86_64', '--disassemble', '--show-inst'],
+            input=' '.join(hex(byte) for byte in text), text=True, capture_output=True)
+        operations = re.findall(r'<MCInst #\d+ (\w+)', result.stdout)
+        return text, ('; '.join(operations) if result.returncode == 0 and operations
+                      else 'undecoded: '+result.stderr.strip())
+
+    with ThreadPoolExecutor(max_workers=os.cpu_count() or 1) as workers:
+        decoded = dict(workers.map(decode, dict.fromkeys(text for text, _, _ in records)))
+    groups = Counter((decoded[text], masks, metadata) for text, masks, metadata in records)
+    with (output/'native-records.csv').open('w', newline='') as stream:
+        writer = csv.writer(stream, lineterminator='\n')
+        writer.writerow(['definitions', 'mc_opcodes', 'read_mask', 'write_mask',
+                         'clobber_mask', 'scratch_mask', 'allocated_metadata'])
+        for (operations, masks, metadata), count in groups.most_common():
+            writer.writerow([count, operations, *masks, '; '.join(metadata)])
+    receipt = dict(census=str(census), prepared=str(prepared), matched_definitions=len(records),
+                   unmatched_diagnostics=dict(unmatched), operation_classes=len(groups),
+                   scope='first diagnostic and actual retained native ELF; no admission or whole-tree extrapolation')
+    (output/'receipt.json').write_text(json.dumps(receipt, indent=2)+'\n')
+    print(json.dumps(receipt), flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', type=Path, help='site-review config for the inventory')
@@ -589,7 +650,11 @@ def main():
                         help='persistent tree: writes its trusted bodies\' classes and compares them with the export')
     parser.add_argument('--inline-mc-report', type=Path, help='existing LLVM MC inventory, grouped by source template')
     parser.add_argument('--census', type=Path, help='retained normal census providing the native-sequence cohort')
+    parser.add_argument('--native-records', type=Path, help='prepared files.json directory for actual refused native records')
     args = parser.parse_args()
+    if args.native_records:
+        native_record_report(args.census, args.native_records, args.out)
+        return
     if args.inline_mc_report:
         assembly_template_report(args.tree, args.inline_mc_report, args.census, args.out)
         return
