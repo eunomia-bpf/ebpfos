@@ -5591,11 +5591,21 @@ returning. So whatever the bad copy leaves behind, `vprintk_emit` re-enables
 interrupts on its way out, and the `set_memory_ro` call after the print does not
 inherit a cleared flag from this path.
 
-What remains true and checkable: one named function, `__down_trylock_console_sem`,
-is compiled into two bodies that differ in exactly the `irqrestore` half
-(`…81ba1b20` against `…81c20450`), and its two call sites reach the two
-different entries. What is *not* established is that this boot's trap comes from
-it — the print-before-`set_memory_ro` path is repaired inside `vprintk_emit`.
+**The other call site is also ruled out, on source grounds.** The bad copy is
+reached from `console_trylock` (`printk.c:2915`), and `console_trylock` has no
+`pushf`/`sti` of its own — it calls and returns — so from *that* entry the
+cleared flag does propagate. But the two callers of `console_trylock` are
+`vprintk_emit`, which repairs it (above), and `console_unblank`
+(`printk.c:3463`), and that one is guarded by `if (oops_in_progress)`
+(`printk.c:3452`) — a flag set **during** a panic. So on a boot that panics this
+path runs *after* the trap, not before it.
+
+What remains true and checkable: one named function,
+`__down_trylock_console_sem`, is compiled into two bodies that differ in exactly
+the `irqrestore` half (`…81ba1b20` against `…81c20450`), and its call sites
+reach the two different entries. What is *not* established is that this boot's
+trap comes from it: both of its reachable callers are ruled out for the
+pre-trap window, one because it restores and one because it runs after.
 
 ### The still-open question: what clears IF, and the candidates for it
 
