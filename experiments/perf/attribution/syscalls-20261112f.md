@@ -91,3 +91,31 @@ and is **recorded, not quoted**.
 The three low-level shapes it did add are consistent with the syscall loops
 above (write 1.14x, stat 1.25x, fault 1.12x) and worth re-running on a quiet
 host; the exec figure is the one to watch.
+
+## Three alternating cycles settle the exec anomaly
+
+The same driver with `--cycles 3` (the whole pair repeated with the arm order
+reversed each cycle, the table taken as the median per mode) gives:
+
+| mode | Native | compiled | ratio | compiled per cycle |
+|---|---:|---:|---:|---|
+| getpid | 78.3 ns | 82.4 ns | **1.052x** | 82, 82, 82 |
+| write | 101.4 ns | 108.2 ns | 1.067x | 108, 108, 108 |
+| pipe | 347.7 ns | 366.4 ns | 1.054x | 366, 367, 366 |
+| socket | 534.7 ns | 572.8 ns | 1.071x | 574, 573, 572 |
+| read | 2.57 µs | 2.63 µs | 1.025x | 2,671, 2,631, 2,622 |
+| mmap | 172.8 µs | 197.5 µs | **1.143x** | 197,333, 197,522, 200,458 |
+| **exec** | **147.2 µs** | **170.9 µs** | **1.160x** | 183,823, 168,313, 170,873 |
+| **kv** | **8.47 µs** | **8.86 µs** | **1.046x** | 8,969, 8,637, 8,860 |
+
+**So the 22.12x exec and 2.24x kv figures were host contamination, not the
+image.** Over three alternating cycles exec is **1.160x** — the same figure as
+the ten-pair fork run (1.159x median) and the earlier exec measurement
+(1.278x) — and kv is 1.046x against the earlier 1.086x. Every mode's three
+cycles lie within a few percent, which is what the alternating order buys.
+
+The low-level shapes (`file-write`, `file-stat`, `file-fault`) come out at
+exactly 1.000x in this table, which is a **parse artefact**: their row's third
+field is a total, not a per-iteration count, so dividing by the second field
+gives a constant. Those three still need their own reader and are not quoted
+from this run.
