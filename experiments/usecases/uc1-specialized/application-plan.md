@@ -223,11 +223,24 @@ The first cold publication witness can bind only already-open database
 mappings, retain both versions through process exit, and report later mappings
 that keep the original. General future-constructor coverage is a stated limit.
 For an untimed mid-run witness, stock process_madvise(MADV_PAGEOUT) can request
-eviction of the executable mapping so it faults again after publication;
+eviction of the executable mapping so it faults again after publication; target a file-backed read-only data
+segment without VM_EXEC for the normal read-around policy, because the
+candidate retains Linux's separate VM_EXEC branch. Entry/binding identities
+are still needed to establish code-version scope;
 success and subsequent file-specific trace events must be observed. This
 observer stays out of performance runs. The kernel owner supplies actual cold
 publication/rollback and the existing per-VMA write-lock protocol; no in-body
 file-identity test or mutable page shadow is introduced.
+
+Execution tiers come from the loader's accepted bpf_prog_info output, kept
+separate from the receipt's verdict labels. The current image loader requests
+BPF_F_TRUSTED_KERNEL for every ordinary load; only its verify-only path asks
+for a fresh proof. Earlier lifecycle extracts incorrectly reported the
+receipt's verified label as a verified execution load. Retained logs show
+trusted execution, flags 3072 and zero processed instructions for both Native
+and compiled-image proposals. Corrected extracts report verified=0/trusted=1.
+A fresh ordinary safety proof for these proposals remains unestablished;
+publication, workload success and integrity checks are separate evidence.
 
 ## Reused sources and the deciding evidence
 

@@ -487,6 +487,17 @@ def measure_application(a, loader=None):
     return summarize_application(a)
 
 
+def execution_loads(raw):
+    """Use accepted bpf_prog_info stdout tiers, independent of verdict labels."""
+    accepted = {int(pid): tier for tier, pid in re.findall(
+        r'^loaded\t[^\t]+\t(verified|trusted)\t(\d+)\t\d+$',
+        read(raw, 'database.txt'), re.MULTILINE)}
+    if not accepted:
+        return None
+    return {tier: sum(value == tier for value in accepted.values())
+            for tier in ('verified', 'trusted')}
+
+
 def summarize_application(a):
     out = a.tree/'raw/usecase-applications'/a.run
     raw = out/'guest'
@@ -501,6 +512,10 @@ def summarize_application(a):
         metrics += [('redis',*row) for row in redis_metrics(raw)]
     metrics += overlap_metrics(raw, 'redis' if a.case == 'q2' else 'peer')
     metrics += [('kernel',*row) for row in storage_metrics(raw)]
+    actual_loads = execution_loads(raw) if a.policy else None
+    if actual_loads:
+        metrics += [('kernel','execution_'+tier+'_loaded',count,'programs')
+                    for tier,count in actual_loads.items()]
     application_series(raw, out, a.case)
     profiled = (out/'kernel-profile.json').is_file()
     report = out/('diagnostic.csv' if a.observe_files or profiled else 'baseline.csv')
@@ -510,6 +525,7 @@ def summarize_application(a):
     receipt = None
     if a.policy:
         receipt = json.loads(read(raw, 'publication.json'))
+        receipt['execution_loaded_programs'] = actual_loads
         if receipt['linked_entries'] != 1 or receipt['restored_entries'] != 1:
             raise ValueError('Database policy publication or detach failed; raw retained')
     print('Application run completed; policy='+(a.policy or 'unpublished')+
@@ -527,8 +543,9 @@ def witness_policy(a):
         settings = vars(a).copy()
         settings.update(policy=arm, run=a.run+'-'+arm)
         receipt = measure_application(argparse.Namespace(**settings), loader)
-        return (arm,a.image,receipt['loaded_programs']['verified'],
-                receipt['loaded_programs']['trusted'],receipt['linked_entries'],
+        actual = receipt['execution_loaded_programs'] or {}
+        return (arm,a.image,actual.get('verified'),
+                actual.get('trusted'),receipt['linked_entries'],
                 receipt['restored_entries'],str(raw.parent/(a.run+'-'+arm)))
     with ThreadPoolExecutor(max_workers=2) as pool:
         rows = list(pool.map(attempt,('original','candidate')))
