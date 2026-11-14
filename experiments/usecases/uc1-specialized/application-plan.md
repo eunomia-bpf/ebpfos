@@ -61,6 +61,17 @@ a phase comparison. A percentile of a later interval cannot be obtained by
 subtracting cumulative percentiles, and bucket p99s cannot be averaged to
 obtain a phase p99. Raw histograms/logs remain authoritative.
 
+The first real overlap profile collects 2,368 RIPs over 60.1125 s:
+917 default_idle, 387 user/unresolved, and 1,064 resolved non-idle kernel
+samples. Leading resolved non-idle symbols are ___slab_alloc (57),
+_raw_spin_lock_irqsave (54), __default_send_IPI_dest_field (43), and
+tcp_recvmsg_locked (29). These are aggregate vCPU observations; they cannot
+attribute either allocator/locking work to both applications or establish a
+scoped scheduling policy. Reuse the existing off-path RSP task witness if a
+selected component needs caller attribution. The host sampler consumes
+0.16564 CPU seconds, excluding QEMU-side work and total workload perturbation.
+All profiled throughput/latency remains diagnostic.
+
 ## Q3: database files with a different read policy
 
 Use LevelDB with upstream YCSB C, four client threads, on an ext4 data disk.
