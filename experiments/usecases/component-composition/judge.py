@@ -4,7 +4,7 @@ Every condition is measured from the built objects and the run's own records;
 nothing is inferred from names. A condition that no input can decide is
 reported as `unknown`, never as a pass.
 
-usage: judge.py --versions DIR [--baseline DIR --candidate DIR ...] --out DIR
+usage: judge.py --pair PAIR --prepared DIR --run DIR --out DIR
 """
 import argparse
 import csv
@@ -369,6 +369,25 @@ def main():
         writer.writerows(rows)
     for row in rows:
         print('%-24s %-7s %s' % (row['condition'], row['verdict'], row['evidence']))
+    # A judgement is a gate, so its status must say what it found. Exiting 0 for
+    # every outcome made a failing judgement and a wholly undecidable one
+    # indistinguishable from a pass - the same shape as an empty run reporting
+    # success. A condition that could not be decided is not a pass here either:
+    # it is reported as unknown and the status is nonzero, so a caller that
+    # only checks the exit status cannot read unknown as satisfied.
+    # Exit 1 for a failed condition, 2 for one nothing could decide, 0 only
+    # when every condition that was evaluated passed and none is unknown. The
+    # two failures are kept apart because they are fixed differently: a fail is
+    # a defect in the versions, an unknown is a missing input.
+    failed = [row for row in rows if row['verdict'] == 'fail']
+    unknown = [row for row in rows if row['verdict'] == 'unknown']
+    print('judgement: %d failed, %d unknown, %d passed'
+          % (len(failed), len(unknown),
+             sum(1 for row in rows if row['verdict'] == 'pass')))
+    if failed:
+        return 1
+    if unknown:
+        return 2
     return 0
 
 

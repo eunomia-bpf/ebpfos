@@ -388,3 +388,45 @@ def test_case_run_with_incomplete_boot_reports_unobserved(tmp_path, monkeypatch)
     assert code == 1, 'an incomplete boot must not report success'
     assert 'unobserved 6 of 6' in buffer.getvalue(), buffer.getvalue()
     assert json.loads((out / 'images.json').read_text())['aot']['size'] == 100
+
+
+# judge.py is a gate: its exit status must distinguish a pass from a failure and
+# from a judgement no input could decide.
+
+def _judge(tmp_path, scoped_csv=None, cells=None):
+    import subprocess, sys, os
+    run = tmp_path / 'run'; run.mkdir()
+    if scoped_csv is not None:
+        (run / 'scoped.csv').write_text(scoped_csv)
+    argv = [sys.executable, str(ROOT / 'experiments' / 'usecases' / 'component-composition' / 'judge.py'),
+            '--out', str(tmp_path / 'out'), '--run', str(run)]
+    if cells is not None:
+        (tmp_path / 'cells.csv').write_text(cells)
+        argv += ['--cells', str(tmp_path / 'cells.csv')]
+    return subprocess.run(argv, capture_output=True, text=True,
+                          env=dict(os.environ, PYTHONPATH=str(ROOT)))
+
+
+HEAD = ('phase,same_processes,loader_rc,linked_entries,restored_entries,'
+        'deferred_completed,deferred_crossed_switch,shared_object_child_joined,'
+        'shared_object_descriptor_received,shared_object_read_across_cgroups,'
+        'shared_object_receiver_status\n')
+
+
+def test_judge_exits_zero_when_every_condition_is_decided_and_passes(tmp_path):
+    result = _judge(tmp_path, HEAD + 'p1,True,0,4,4,True,True,True,True,True,0\n',
+                    'arm,stage,handle,cycle,short_reads\nselected,s1,h1,1,0\n')
+    assert result.returncode == 0, result.stdout
+
+
+def test_judge_exits_one_on_a_failed_condition(tmp_path):
+    result = _judge(tmp_path, HEAD + 'p1,False,0,4,4,True,True,True,True,True,0\n',
+                    'arm,stage,handle,cycle,short_reads\nselected,s1,h1,1,0\n')
+    assert result.returncode == 1, result.stdout
+    assert 'fail' in result.stdout
+
+
+def test_judge_exits_two_when_nothing_could_decide(tmp_path):
+    result = _judge(tmp_path)   # no scoped.csv at all
+    assert result.returncode == 2, result.stdout
+    assert 'unknown' in result.stdout
