@@ -69,10 +69,11 @@ fi
 # ancestor already owns the lease. A child cannot simply reuse fd 9: step_profile
 # closes inherited descriptors in the child it starts. A probe that opens the
 # same file again would wait on its own ancestor forever, because flock on a
-# distinct open description conflicts even within one process tree
-# (KOPS, 2026-11-14).
-TREE_LOCKED=$tree
-export TREE_LOCKED
+# distinct open description conflicts even within one process tree. The name is
+# KOPS's, so the recipe's conditional and this export cannot drift apart
+# (KOPS, 2026-11-14, repo commit 9b3382c93d).
+PIPELINE_LOCKED_TREE=$tree
+export PIPELINE_LOCKED_TREE
 mkdir -p "$tree/raw"
 head=$(git -C "$shared" rev-parse HEAD)
 case ${REV:-} in
