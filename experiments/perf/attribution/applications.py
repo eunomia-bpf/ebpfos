@@ -111,12 +111,12 @@ done
 read start _ < /proc/uptime
 pids=''
 for client in 0 1 2 3; do
-  sqlite3 /tmp/sqlite-$client.db < /sqlite-work.sql > /output/database-client-$client.txt 2>&1 &
+  ( for batch in $(seq 1 100); do echo '.read /sqlite-work.sql'; done ) | sqlite3 /tmp/sqlite-$client.db > /output/database-client-$client.txt 2>&1 &
   pids="$pids $!"
 done
 for pid in $pids; do wait "$pid"; done
 read end _ < /proc/uptime
-echo "400000 $start $end" > /output/database-elapsed.txt
+echo "40000000 $start $end" > /output/database-elapsed.txt
 for client in 0 1 2 3; do sqlite3 /tmp/sqlite-$client.db 'PRAGMA integrity_check;' > /output/database-integrity-$client.txt; done
 '''
 
@@ -262,7 +262,7 @@ def parse(raw, apps, database):
             add('postgres.p99',latencies[(99*len(latencies)+99)//100-1],'ms')
         else:
             for client in range(4):
-                if read(raw, 'database-integrity-'+str(client)).strip() != 'ok':
+                if read(raw, 'database-integrity-'+str(client)+'.txt').strip() != 'ok':
                     raise ValueError('SQLite integrity failure')
             count,start,end = read(raw, 'database-elapsed.txt').split()
             add('sqlite.updates', int(count)/(float(end)-float(start)), 'updates/s', True)
@@ -354,13 +354,13 @@ def main():
                 metrics=parse(out/image,args.apps,args.database)
                 (out/'metrics.json').write_text(json.dumps(metrics,indent=2)+'\n')
             arms[image]=json.loads((out/'metrics.json').read_text())
-            identity=sorted(read(out/image,'application-files').splitlines())
+            identity=sorted(read(out/image,'application-files.txt').splitlines())
             if expected_base is None:
                 expected_base=identity
             elif identity!=expected_base:
                 raise ValueError('guest application file attributes changed within the paired cohort')
-        native_base=read(raw/('cycle'+str(cycle))/'native/native','application-files')
-        aot_base=read(raw/('cycle'+str(cycle))/'aot/aot','application-files')
+        native_base=read(raw/('cycle'+str(cycle))/'native/native','application-files.txt')
+        aot_base=read(raw/('cycle'+str(cycle))/'aot/aot','application-files.txt')
         if sorted(native_base.splitlines())!=sorted(aot_base.splitlines()):
             raise ValueError('paired guest application file attributes changed')
         if arms['native'].keys()!=arms['aot'].keys():
