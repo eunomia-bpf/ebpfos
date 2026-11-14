@@ -684,6 +684,7 @@ def manifest_class(tree, output, pattern, limit=0):
 
 def reverify(tree, output, lines, baseline, before=None):
     """Load one prepared selection and compare it with the census baseline."""
+    from tools.aot.prepare import pool_labels
     files = json.loads((tree/'inputs/prepared/export/files.json').read_text())
     (output/'image.tsv').write_text(''.join(line+'\n' for line in lines))
     subset = dict(files, **{'image.tsv': str(output/'image.tsv')})
