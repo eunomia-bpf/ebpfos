@@ -161,3 +161,10 @@ Operator: "含内联汇编的定义 只要能被 kprog 验证, 是不是我们�
 - KOperation work stops. Its additions leave the kernel and the compiler in one change, which keeps the carriage of native bytes and their records for the trusted tier.
 - Every trusted definition that carries inline assembly is tried on its own with kprog as it is (eunomia-bpf/bpf-benchmark, one pinned commit, its generator, simulator and the stock verifier rules) on the definition's native code. A definition kprog verifies counts as verified, labelled "verified by kprog" in the measurement; the kernel and the compiler stay unchanged.
 - Verifier facts still never rewrite a compiled kernel definition.
+
+## 2026-11-14: KOperation returns, with protections
+
+Operator, after the kprog outlook (kprog as it is supports no calls to other kernel functions, no gs: accesses, no ud2 or cmpxchg; the 05:58 audit found a blocker in each of 40 sampled definitions): "这么说还是 kops 好? kops 会导致函数改变吗?". KOperation leaves the inline-assembly bytes unchanged; on 11-13 a wrong fact from one of its rules reached the verifier's dead-branch passes, which deleted real instructions. Those passes are off for compiled kernel definitions since 0f1b259f2c, so a wrong fact can no longer change a function. This supersedes the earlier 2026-11-14 entries:
+- KOperation semantics come back after the rebuilt isolation image boots, restored from history as new commits, with coerce_reg_to_size's identity for size >= 8 and no fact-driven rewriting of compiled kernel definitions.
+- Each restored family's rules are checked for soundness on the processor: every concrete result must lie inside the range the verifier claims for it.
+- kprog as it is gets one 40-definition sample for the record.
