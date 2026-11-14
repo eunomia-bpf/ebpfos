@@ -1,0 +1,29 @@
+# A variant sliced by line numbers must be diffed against its source span before it is spliced
+
+2026-11-14, CORE, Q1's upstream fix.
+
+`experiments/usecases/component-composition/versions.py --agent-source` replaces one
+definition's text and compiles the whole file through the image's own path. The variant file
+therefore has to be the definition exactly: one missing brace moves the file's brace balance,
+and the compiler reports the damage far away from the cause.
+
+What happened: `__filemap_add_folio` was extracted from `kernel/mm/filemap.c` with a slice that
+ended one line early, dropping the function's closing `}`. The splice put the file's following
+definitions inside the function body, and clang reported
+`function definition is not allowed here` first at line 977 — 33 lines past the real fault, at
+the next function — and then at every later definition, until it hit `-ferror-limit`. Nothing in
+the message names the missing brace or the function that lost it.
+
+Cheap checks that catch it, in order of how early they fire:
+
+1. Diff the variant against the source span it came from, with one line of context, and read
+   that the only difference is the intended change. For a variant that is "the image's body plus
+   one upstream hunk", that diff should be exactly that hunk.
+2. Count braces after stripping comments and strings; the count must match. A sliced function is
+   balanced on its own, so an imbalance means the slice lost or gained a line.
+3. Only then splice. A splice that fails this way costs a full prepare/compile/package job
+   (measured: job 890, then job 893 for the same definition).
+
+The same rule covers a variant produced by any tool that copies ranges: `sed -n 'A,Bp'`, an
+`awk` block matcher, an edit that moves a body between files. The diff costs a second; the
+compile costs minutes and its error points at the wrong line.

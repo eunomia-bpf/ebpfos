@@ -51,3 +51,4 @@ The full entries are preserved in these topic catalogs and their linked lessons.
 - [Infrastructure](../archive/lessons/catalog-infrastructure.md)
 - [Process](../archive/lessons/catalog-process.md)
 - [A component package keeps its compile-time types](lessons/component-package-keeps-its-compile-time-types.md) — Build: an empty-prerequisite rule ends the compile chain, so a recompiled frontend never reaches the packaged object and the loader rejects an extern whose array count changed.
+- [A variant sliced by line numbers must be diffed before it is spliced](lessons/variant-slice-must-be-diffed-before-splice.md) — A definition copied by line range that drops one brace splices the file's later definitions into the function; clang reports "function definition is not allowed here" 33 lines later. Diff the variant against its source span and check brace balance first.
