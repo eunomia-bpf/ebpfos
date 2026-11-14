@@ -542,3 +542,35 @@ failed attempts and the dependency-skipped826 remain in raw storage.
 This closes focused JIT destination recovery coverage, not whole-image workload
 measurement. A matched rebuilt AOT image and protected boot are still required
 before own-body comparison and ten alternating pinned Native/compiled pairs.
+
+## File systems per-file read method, 2026-11-14
+
+Job 604 completes the fixed source sample: all 38 actual verdicts match the
+unchanged expected verdicts, with the five origin comparisons inside the
+existing source control. Generic and direct-boundary versions load normally
+at verified tier, publish per object and pass all 12 recorded checks,
+including the direct JIT witness, excluded old/foreign/late files, byte/error
+comparisons and retained-file lifetime. The fused version still refuses -22
+and has no execution or timing result. Direct-boundary retains the Native
+callback; it does not compile that callback's whole private chain.
+
+Five alternating cycles give selected/Native median 1.004531
+[0.921733,1.022620] for generic (faster in1/5), and 1.000622
+[0.974027,1.005973] for direct-boundary (faster in2/5). Both measured arms
+report zero workload errors and equal byte checksums. Each has its own
+same-boot Native descriptors; their separate guests' absolute times cannot
+be divided to isolate a specialization effect. These ranges are five cycles
+in ONE boot per arm, not independent-boot confidence intervals. The candidate
+does not establish a gain over Native.
+
+The sparse generic threshold is nominally 1-1/1.004531=0.4511% of compiled
+time. Its spread crosses Native, so this is a pilot estimate, not a stable
+positive overhead. The 18.4733% whole-image threshold does not apply. Real
+application Q2/Q3 now take priority; this is constructor/measurement evidence,
+not a database result or a conclusion that all specialization is unprofitable.
+
+Raw remains on will: TREE/raw/specialization/read-method-backends/20261114T115014Z/.
+Result metadata records configuration03-filesystems, kernel23fc2d8d2d,
+parent03a1e071bb and originals from the current original-methods package.
+The fixed sample is TREE/raw/verified-source-controls-20261114T114949Z/.
+This extract moves through Git; all original raw data remains in will.

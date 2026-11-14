@@ -1,16 +1,19 @@
-configuration,job,arm,function,bpf_instruction_slots,frame_loads,frame_stores,stack_bytes,normal_load_error,first_diagnostic,raw
-02-network,579,greedy,shmem_file_read_iter,150,14,9,64,,,/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261113T142924Z
-02-network,579,pbqp,shmem_file_read_iter,166,33,14,72,,,/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261113T142924Z
-02-network,585,generic,new_sync_read,87,,,88,-13,R1 invalid mem access 'scalar',/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261113T145151Z/adapter/generic
-02-network,585,specialized,new_sync_read,179,,,104,-13,R1 invalid mem access 'scalar',/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261113T145151Z/adapter/specialized
-02-network,585,specialized,shmem_get_folio_gfp,345,,,56,,,/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261113T145151Z/adapter/specialized
-02-network,585,specialized,shmem_confirm_swap,37,,,56,,,/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261113T145151Z/adapter/specialized
-02-network,585,specialized,__folio_batch_add_and_move,65,,,0,,,/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261113T145151Z/adapter/specialized
-02-network,587,iterator-fused,new_sync_read,377,,,112,,,/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261113T150101Z/adapter/specialized
-02-network,590,iterator-fused-generic,new_sync_read,87,,,88,-13,R1 invalid mem access 'scalar',/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261113T151040Z/adapter/generic
-02-network,590,iterator-fused-specialized,new_sync_read,377,,,112,-13,R1 invalid mem access 'scalar',/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261113T151040Z/adapter/specialized
-02-network,597,generic,new_sync_read,87,,,88,0,ordinary verified; live per-file checks pass,/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261113T200128Z/adapter/generic
-02-network,597,specialized,new_sync_read,179,,,104,-22,invalid func unknown#2608,/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261113T200128Z/adapter/specialized
-02-network,600,generic,new_sync_read,87,,,88,0,ordinary verified; all 12 live per-file checks pass,/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261114T064529Z/adapter/generic
-02-network,600,specialized,new_sync_read,179,,,104,-22,invalid func unknown#2608,/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261114T064529Z/adapter/specialized
-02-network,600,specialized-boundary,new_sync_read,85,,,88,-13,R5 invalid mem access 'ptr_or_null_'; processed 4 insns,/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261114T064529Z/adapter/specialized-boundary
+configuration,job,arm,function,bpf_instruction_slots,frame_loads,frame_stores,stack_bytes,normal_load_error,first_diagnostic,raw,paired_ratio_median,paired_ratio_min,paired_ratio_max,paired_faster,paired_cycles,minimum_compiled_saving
+02-network,579,greedy,shmem_file_read_iter,150,14,9,64,,,/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261113T142924Z,,,,,,
+02-network,579,pbqp,shmem_file_read_iter,166,33,14,72,,,/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261113T142924Z,,,,,,
+02-network,585,generic,new_sync_read,87,,,88,-13,R1 invalid mem access 'scalar',/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261113T145151Z/adapter/generic,,,,,,
+02-network,585,specialized,new_sync_read,179,,,104,-13,R1 invalid mem access 'scalar',/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261113T145151Z/adapter/specialized,,,,,,
+02-network,585,specialized,shmem_get_folio_gfp,345,,,56,,,/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261113T145151Z/adapter/specialized,,,,,,
+02-network,585,specialized,shmem_confirm_swap,37,,,56,,,/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261113T145151Z/adapter/specialized,,,,,,
+02-network,585,specialized,__folio_batch_add_and_move,65,,,0,,,/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261113T145151Z/adapter/specialized,,,,,,
+02-network,587,iterator-fused,new_sync_read,377,,,112,,,/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261113T150101Z/adapter/specialized,,,,,,
+02-network,590,iterator-fused-generic,new_sync_read,87,,,88,-13,R1 invalid mem access 'scalar',/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261113T151040Z/adapter/generic,,,,,,
+02-network,590,iterator-fused-specialized,new_sync_read,377,,,112,-13,R1 invalid mem access 'scalar',/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261113T151040Z/adapter/specialized,,,,,,
+02-network,597,generic,new_sync_read,87,,,88,0,ordinary verified; live per-file checks pass,/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261113T200128Z/adapter/generic,,,,,,
+02-network,597,specialized,new_sync_read,179,,,104,-22,invalid func unknown#2608,/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261113T200128Z/adapter/specialized,,,,,,
+02-network,600,generic,new_sync_read,87,,,88,0,ordinary verified; all 12 live per-file checks pass,/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261114T064529Z/adapter/generic,,,,,,
+02-network,600,specialized,new_sync_read,179,,,104,-22,invalid func unknown#2608,/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261114T064529Z/adapter/specialized,,,,,,
+02-network,600,specialized-boundary,new_sync_read,85,,,88,-13,R5 invalid mem access 'ptr_or_null_'; processed 4 insns,/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261114T064529Z/adapter/specialized-boundary,,,,,,
+03-filesystems,604,generic,new_sync_read,87,,,88,0,ordinary verified; all 12 per-file checks pass; one boot,/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261114T115014Z/adapter/generic,1.0045314769045826,0.9217331544138607,1.0226197019562817,1,5,0.004511035252520057
+03-filesystems,604,specialized,new_sync_read,180,,,104,-22,normal load -22; no execution or timing,/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261114T115014Z/adapter/specialized,,,,,,
+03-filesystems,604,specialized-boundary,new_sync_read,85,,,88,0,ordinary verified; all 12 per-file checks pass; one boot,/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261114T115014Z/adapter/specialized-boundary,1.0006216556606404,0.9740270173134258,1.0059729247909404,2,5,0.0006212694449732048
