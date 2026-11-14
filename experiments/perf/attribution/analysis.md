@@ -70,8 +70,13 @@ Native and compiled `queued_spin_lock_slowpath`. Their body sizes are 453 and
 769 bytes. Across the standard body comparison, missing PAUSE deficits fell from
 342 instructions in 282 entries (244 functions) to two instructions in two
 entries. The remaining entries are `arch_freq_get_on_cpu` and
-`flush_tlb_mm_range`, one each; static count differences require structural
-analysis before they can be called instruction loss. This is a generic repair,
+`flush_tlb_mm_range`, one each. Their source and assembly IR each retain one hint;
+optimization removes it with a CPU-feature-disabled branch. Captured APERFMPERF
+(feature 124) and INVLPGB (419) are both zero: the frequency query takes its
+fallback, while global-ASID broadcast/transition paths are disabled. The Native
+body still contains those unreachable loops. These two static deficits do not
+identify further source-hint loss. The stage and disassembly evidence is retained
+in `bodies/remaining-pauses.json` under this cohort. This is a generic repair,
 not a replacement of the profiled function. Body counts alone do not prove
 whole-kernel semantic equivalence or per-instruction timing.
 
