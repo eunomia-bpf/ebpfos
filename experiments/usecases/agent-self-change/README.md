@@ -99,18 +99,42 @@ mechanism the next step switches on.
 
 ## Results
 
-`results.csv` holds every run. The last two rows are the probe:
+`results.csv` holds every run. The reliable rows are the last three, which are
+the only ones whose two sides provably sat in different cgroups:
 
-| run | read shape | switched | sibling |
-| --- | --- | --- | --- |
-| 06 | one open, 1 MiB twice | 0/0 of 20 | 0/0 of 20 |
-| 07 | one open, 8 KiB twice + 20 ms | 4/4 of 20 | 4/4 of 20 |
+| run | scopes | entries in buffer | switched | sibling |
+| --- | --- | --- | --- | --- |
+| 09 | `0::/` and `0::/` | empty | 0/0 of 20 | 0/0 of 20 |
+| 11 | `/switched`, `/sibling` | empty | 0/0 of 20 | 0/0 of 20 |
+| 12 | `/switched`, `/sibling` | 2300/15944 | 0/0 of 20 | 0/0 of 20 |
 
-Job 07 is the important row. Both sides report the indication, and they report
-it **in the same repetitions with the same counts** (`switched 0 0 2` beside
-`sibling 0 0 2`, and so on for all 20). Two sides of a published version
-difference cannot agree on every repetition, so neither ran the replacement.
-That is the measurement behind the chain above.
+Run 12 is the result: buffer live and wrapped (2,300 entries held of 15,944
+written), the two readers in genuinely different cgroups, three functions
+published and restored (`linked 3 / restored 3`, `publication_attempted true`,
+`returncode 0`), and **no `[LOST EVENTS]` on either side**. A full read of the
+buffer in the same run contains none either (`precheck.txt`, 2,324 lines, zero
+occurrences), so the zeros describe the kernel, not a missed read.
+
+Every earlier nonzero count came from a run whose scopes were not yet proven.
+Runs 03-05 and 07 report 1-4 hits, and 07 reports them in identical
+repetitions with identical counts on both sides -- which is what a comparison
+between a cgroup and itself looks like. They are kept in the table because the
+read shape and buffer size are what changed across them, but they are not
+evidence about the two bodies.
+
+Two harness defects had to be fixed to get here, both of which had produced
+plausible-looking numbers:
+
+- `$$` inside `( )` is the parent shell's pid in sh, bash and busybox ash, so
+  both readers wrote one pid and neither joined its own cgroup. Fixed by making
+  each side a child `sh -c` with `exec`, and by having the probe print
+  `/proc/self/cgroup` so a failed join is visible rather than inferred from the
+  absence of an error message.
+- An edit that rewrote the reader deleted the buffer precheck, and run 11
+  reported twenty clean zeros with an empty buffer. The precheck is back and
+  prints the entries line.
+
+## Why `struct_ops` does not cover this
 
 ## Why `struct_ops` does not cover this
 

@@ -1,8 +1,11 @@
-run,probe,read_shape,buffer_kb,reps_switched,reps_sibling,lost_first_switched,lost_second_switched,lost_first_sibling,lost_second_sibling,linked,restored,publication_attempted,execution_tier,note
-agent-ring-01,none,head -c 200000 prefix,128,0,0,0,0,0,0,,,false,,hung at bare wait (writers never exit)
-agent-ring-02,none,head -c 200000 prefix,128,8,8,0,0,0,0,3,3,true,trusted,prefix of a 16705-entry buffer; 1298 lines per read
-agent-ring-03,none,full cat,128,10,10,1,0,2,0,3,3,true,trusted,first [LOST EVENTS] seen; 8715/16506 entries
-agent-ring-04,none,full cat,32,30,30,2,0,1,0,3,3,true,trusted,2270/16484 entries
-agent-ring-05,none,full cat + 10ms,8,30,30,0,0,0,0,3,3,true,trusted,buffer drained: 722/16034 entries
-agent-ring-06,tworead,one open 1MiB x2,32,20,20,0,0,0,0,3,3,true,trusted,one read drained the buffer; no indication
-agent-ring-07,tworead,one open 8KiB x2 + 20ms,32,20,20,4,4,4,4,3,3,true,trusted,identical per-repetition pairs on both sides
+run,probe,read_shape,buffer_kb,reps_switched,reps_sibling,lost_first_switched,lost_second_switched,lost_first_sibling,lost_second_sibling,linked,restored,publication_attempted,execution_tier,note,scope_switched,scope_sibling,scopes_distinct,entries_in_buffer
+agent-ring-01,none,head -c 200000 prefix,128,0,0,0,0,0,0,,,false,,hung at bare wait (writers never exit),,,no,
+agent-ring-02,none,head -c 200000 prefix,128,8,8,0,0,0,0,3,3,true,trusted,prefix of a 16705-entry buffer; 1298 lines per read,,,no,
+agent-ring-03,none,full cat,128,10,10,1,0,2,0,3,3,true,trusted,first [LOST EVENTS] seen; 8715/16506 entries,,,no,
+agent-ring-04,none,full cat,32,30,30,2,0,1,0,3,3,true,trusted,2270/16484 entries,,,no,
+agent-ring-05,none,full cat + 10ms,8,30,30,0,0,0,0,3,3,true,trusted,buffer drained: 722/16034 entries,,,no,
+agent-ring-06,tworead,one open 1MiB x2,32,20,20,0,0,0,0,3,3,true,trusted,one read drained the buffer; no indication,,,no,
+agent-ring-07,tworead,one open 8KiB x2 + 20ms,32,20,20,4,4,4,4,3,3,true,trusted,identical per-repetition pairs on both sides,,,no,
+agent-ring-09,tworead,one open 8KiB x2 + 20ms,32,20,20,0,0,0,0,3,3,true,trusted,cgroup compared with itself (dirs existed, $$ wrote the parent pid),0::/,0::/,false,empty buffer
+agent-ring-11,tworead,one open 8KiB x2 + 20ms,32,20,20,0,0,0,0,3,3,true,trusted,first split scopes; empty buffer so the zeros describe the buffer,0::/switched,0::/sibling,true,empty
+agent-ring-12,tworead,one open 8KiB x2 + 20ms,32,20,20,0,0,0,0,3,3,true,trusted,buffer live and wrapped; no indication on either side,0::/switched,0::/sibling,true,2300/15944
