@@ -29,9 +29,14 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 #include <unistd.h>
 
-#define CHUNK (1u << 20)
+/* A read smaller than the buffer, so consuming it takes several calls and the
+ * writer can pass the iterator's head between them. One 1 MiB read drained a
+ * 32 KB buffer in a single pass and never produced the indication (job 934:
+ * every repetition reported 0 and 0). */
+#define CHUNK 8192u
 
 static long count_lost(const char *text, size_t length)
 {
@@ -75,13 +80,24 @@ int main(int argc, char **argv)
 		ssize_t first, second;
 		long lost_first = 0, lost_second = 0;
 
-		lseek(fd, 0, SEEK_SET);
+		/* No lseek: continuing the same description advances the same
+		 * seq_file, so the second read asks the per-CPU iterators the
+		 * first read already ran through. Rewinding would re-traverse
+		 * from index 0 (traverse() returns immediately for offset 0) and
+		 * hide the cleared flag behind a fresh walk. */
 		first = read(fd, buffer, CHUNK);
 		if (first > 0)
 			lost_first = count_lost(buffer, (size_t)first);
 
 		/* The second read, same description: this is the state the two
 		 * bodies disagree about. */
+		/* Give the writer the window to fill and pass the iterator's
+		 * head between the two reads; without a pause both reads land
+		 * inside one writer burst and the buffer never wraps. */
+		{
+			struct timespec pause = {0, 20 * 1000 * 1000};
+			nanosleep(&pause, NULL);
+		}
 		second = read(fd, buffer, CHUNK);
 		if (second > 0)
 			lost_second = count_lost(buffer, (size_t)second);
