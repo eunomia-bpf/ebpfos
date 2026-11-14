@@ -150,3 +150,7 @@ Operator: "kops 只是 verify, 不会修改任何指令本身的表达方式吧.
 - The verifier carries no x86 model. Each native sequence of a verified definition gets an eBPF body built per instruction from kprog's tested x86 semantics (eunomia-bpf/bpf-benchmark, kprog/x86, differential-tested against the processor). An instruction kprog lacks gets the smallest body that states its effect on what the verifier sees: an unknown result, no visible effect, or a trap. The ordinary verifier checks that body in place of the native bytes, and the JIT emits the original bytes. Safety rests on two facts, as in kprog: the verifier accepts the body, and the body is faithful to the bytes.
 - Verifier facts never rewrite a compiled kernel definition: the dead-branch, dead-code and nop passes stay off for them.
 - The x86 semantics added to verifier.c since 11-12 leave it as bodies cover their families. The assistant lane KOPS keeps the work with this method.
+
+## 2026-11-14: the hand-written x86 model leaves the verifier at once
+
+Operator: "旧的不需要继续做了吧". The KOperation model of 11-12 and 11-13 stops now instead of family by family. One change takes it out of verifier.c; a definition carrying a native sequence returns to the trusted tier until its eBPF body (entry above) lands. Verified counts that relied on the old model are withdrawn; the published 10,308 of 29,422 stands until the final full confirmation.
