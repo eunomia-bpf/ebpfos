@@ -1891,3 +1891,5 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-14 02:45Z (on KOPS versus kprog, after the coordinator found that the verifier's x86 model had deleted instructions): "我们要不要用 kprog" / "不是用 kops" / "这是不是简单了"
 
 - 2026-11-14 03:00Z (on the KOperation model inside the verifier, after the switch to the kprog method): "旧的不需要继续做了吧"
+
+- 2026-11-14 03:25Z: "含内联汇编的定义 只要能被 kprog 验证, 是不是我们就可以直接把那个受信标记成已验证? 不需要改动任何内核, 不需要改动任何编译部分. kops 相关的清理掉. 也不要做了. 改成一个个试试能不能被 kprogs 验证, 记住"
