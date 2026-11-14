@@ -6,7 +6,7 @@ Operator, 2026-11-11: "一个 workspace 里面只能一个 ... 内核版本只�
 
 - Each Workspace holds exactly one kernel version, the repository's `kernel` submodule, and exactly one worktree, the shared checkout at `/workspaces/repository`.
 - At any time there is one image and one base: the persistent tree's compiled image and the Native kernel it is built from. Comparisons run against that one base. No second stock build, stock image, job snapshot holding kernel source, kernel worktree or other kernel version exists beside them.
-- Never create a worktree, clone, snapshot or other source copy, for any reason.
+- Create no new worktree (operator: "不允许建立任何新的 worktree"). A clone or a copied kernel source tree counts as one, since it is a second worktree or a second kernel version.
 - Raw data is never deleted. When disk runs short, move raw data or ask for space.
 - This rule overrides any older rule, brief or document that says otherwise.
 
@@ -24,6 +24,8 @@ credentials. Report a genuine blocker with its evidence and keep working on
 unaffected tasks.
 
 ## Rule hygiene
+
+The operator, 2026-11-14 (relayed by the kprog coordinator): "我没说的不能收紧, 可以放宽"; "还有没有过于严格的自我限制? 去看看, 所有实验也得看看". A rule here is as strict as the operator's own words and no stricter.
 
 Keep rules few and non-contradictory. Before adding one, delete or merge an
 existing rule covering the same ground; each rule lives in exactly one place,
@@ -85,7 +87,7 @@ The design is the frozen baseline. Change it only through a dated entry in `docs
 - An unlowerable construct must not block other functions. A function the LLVM BPF backend or the JIT cannot emit stays native as a whole, in place, called across the native boundary and counted in the declared native set. Never add a call per site (`docs/design/compilation.md`; P6).
 - Fixing function by function is forbidden (operator, 2026-10-15, 2026-10-25). Work in three steps:
   1. Take the failure classes from the MEASURE report, largest first.
-  2. Fix each class by relaxing a check or with one generic compiler lowering. Add no verifier, runtime or compiler check at all for now, including checks the design describes; those are pending and wait for the operator. Relaxing is allowed, adding is not (operator, 2026-11-04: "你应该先把我们的新增的都删掉, 先不允许增加. 设计文档里面说的留下了变成等待增加但是先不增加. 继续都删掉, 不要留着"). Any check lives only in the top-level `verifier/` folder, which may hold proofs of concept, tests and the checks the design needs. Nothing outside `verifier/` may import, call, build or run it (operator, 2026-11-04: "验证器可以单独做一个, 但是先不接入. 额外的 check 是不是有一个单独的顶层 verifier 文件夹? 有多少顶层文件夹? verifier 文件夹里面可以用 POC, 测试, 可以加上我们 design 需要的 check, 但是不能接入我们现在的链路. 以及任何 check 都必须放在这个新的文件夹里面").
+  2. Fix each class by relaxing a check or with one generic compiler lowering. Add no verifier, runtime or compiler check at all for now, including checks the design describes; those are pending and wait for the operator. Approved since then: the KOperation semantics for inline assembly (operator, 2026-11-13: "内联汇编,审核第四次提出: 去做"; restored 2026-11-14 with the protections). Relaxing is allowed, adding is not (operator, 2026-11-04: "你应该先把我们的新增的都删掉, 先不允许增加. 设计文档里面说的留下了变成等待增加但是先不增加. 继续都删掉, 不要留着"). Any check lives only in the top-level `verifier/` folder, which may hold proofs of concept, tests and the checks the design needs. Nothing outside `verifier/` may import, call, build or run it (operator, 2026-11-04: "验证器可以单独做一个, 但是先不接入. 额外的 check 是不是有一个单独的顶层 verifier 文件夹? 有多少顶层文件夹? verifier 文件夹里面可以用 POC, 测试, 可以加上我们 design 需要的 check, 但是不能接入我们现在的链路. 以及任何 check 都必须放在这个新的文件夹里面").
   3. Commit the fix, then prove it with focused unit and KVM tests; do not wait for a measurement. A mechanism that many failures share (for example the call boundary) is fixed once, directly (operator, 2026-10-31).
 - The six numbers in `docs/measurement.md` are fixed. Do not redefine them.
 - Host unit tests (pytest plus lit, not counting KVM function tests) stay at most 300, one focused test per behavior the design needs; a new unit test replaces an old one. Each needed function has one KVM function check, listed in docs/testing.md (operator, 2026-10-31: "unit test 最多 300 个").
@@ -99,15 +101,15 @@ The design is the frozen baseline. Change it only through a dated entry in `docs
 - Never print a process environment or a credential: no `env`, `printenv` or `/proc/*/environ` in a diagnostic. Name the one variable you need and test it without showing its value. On 2026-11-05 one such command sent seven credentials to the model provider.
 - No lane compiles a private whole-image Source (operator, 2026-11-05: "第 1 级、LIVE、UC1 各自跑全量 Source ... 禁止这样"). Heavy jobs go through `python3 -m tools.jobs submit --heavy`, and every lane uses the one shared Source in the store, one build per key (docs/design/engineering.md).
 - Jobs and checks take inputs only from what the pipeline generates (the store) and from the repository. `/workspaces/*-inputs` and `/workspaces/ebpfos-archive` are archived on um760 (`/srv/archive/backups/ebpfos-inputs/`) and removed; nothing reads or writes them (operator, 2026-11-06: "应该清理掉, 然后统一用生成的?").
-- Deleting outputs is forbidden in the toolchain and the build pipeline: no rm, unlink, rmtree or remove of a build output or build folder to force or clear a rebuild; make decides what reruns (operator, 2026-11-07: "工具链里面也没任何 rm, 确保"). The full list of build requirements is in docs/design/engineering.md, "Operator requirements for the build".
+- Deleting outputs is forbidden in the toolchain and the build pipeline: no rm, unlink, rmtree or remove of a build output or build folder to force or clear a rebuild; make decides what reruns (operator, 2026-11-07: "工具链里面也没任何 rm, 确保"). The full list of build requirements is in docs/design/engineering.md, "Operator requirements for the build". Removing superseded code or scripts from the repository with git rm is ordinary cleanup.
 - Hashes of our own are forbidden: no sha256 or other digest in our code for identity, caching, naming, receipts or provenance. Paths, names, make's timestamps and git identify things. Hashes that tools compute themselves (git, LLVM, make, Kbuild) and kernel hash code compiled as a subject stay (operator, 2026-11-07: "是不是要严格禁止出现任何 sha256 / hash, 除非是工具本身自带的? 不要做任何无意义的").
 - No lane creates a private Workspace or a private build or compile directory. Every build runs in the one persistent build tree of its configuration, which make updates in place; nothing is built from scratch and no script deletes outputs to rebuild them (operator, 2026-11-07: "严禁任何场景从头构建", "任何脚本也都不应该删掉东西重新构建", "要写进去禁止 lane 创建每个 lane 私有的 workspace 或者编译目录").
 - One version only (operator, 2026-11-05: "最后只留下一个版本, 并且明确记录禁止很多版本"): one repository main, one kernel commit that main pins, one toolchain key. No private kernel trees, compiler copies, toolchains or long-lived branches. An experiment varies a tracked input through the pipeline instead of keeping its own copy. A change starts from the version that last ran through, and anything other versions hold that the design needs is merged into it, not kept beside it.
 - Regenerable caches and scratch go in `/var/tmp` on the node disk, at most 15 GB per lane. The node disk has room for only about 125 GB of container-local storage across all lanes. The Workspace was evicted on 2026-11-03 at about 109 GB, and on 2026-11-01 at about 140 GB. Eviction kills every job and empties `/var/tmp`. The disk guard may remove them after 12 hours idle. Inputs you will reuse (loaders, frozen inputs, prepared images) stay under `/workspaces`.
-- Commit evidence only when a function row or a paper number changes. Do not commit for waiting, progress, or disk cleanup, and do not report reclaimed bytes.
+- Commit results as soon as they exist; progress and waiting notes go in the lane's cont.md.
 - Before a job likely to use more than 8 GB (kernel link, full compile, census, KVM guest), read `free -g`. If under 12 GB is available, wait or do other work and retry; the Workspace was out-of-memory killed on 2026-11-03. Run at most one kernel link per lane at a time.
 - Start every commit subject with the lane name and a colon.
-- After 3–6 hours without clear progress, stop and review the route.
+- After 3–6 hours without clear progress, review the route and change it.
 
 ## Execution evidence
 

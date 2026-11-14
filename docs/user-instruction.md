@@ -1959,3 +1959,5 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - Coordinator note, 2026-11-14 12:35 UTC (from the 11:58 audit): the 2026-11-14 entries above stamped 11:10Z to 14:05Z carry times about 2.5 hours too late; the commit time of each entry is authoritative.
 
 - 2026-11-14 12:40Z (on story report version 2): "case study 再细化一下, 每个都要有真实应用? 你觉得哪些比较弱? 对照我之前说的话, 有啥没有落实?"
+
+- 2026-11-14 (relayed by the kprog coordinator): "我没说的不能收紧, 可以放宽"; "还有没有过于严格的自我限制? 去看看, 所有实验也得看看"
