@@ -1276,6 +1276,7 @@ struct Lower : PassInfoMixin<Lower> {
           "read_cr" + std::to_string(number));
     }
     unsigned reloadCr3BtfId = koperation_data::descriptorId(M, "reload_cr3");
+    unsigned pauseBtfId = koperation_data::descriptorId(M, "compiler_barrier");
     SmallVector<Instruction *> deadRegisterOps;
     std::set<Instruction *> pendingReloadWrites;
     // String stores and source-selected GS reads/RMW split blocks. Snapshot
@@ -1384,10 +1385,10 @@ struct Lower : PassInfoMixin<Lower> {
               asm_lifter::liftLockedMemoryBitUpdate(call, assembly) ||
               asm_lifter::liftMemoryBitUpdate(call, assembly, &privateBitAccesses) ||
               asm_lifter::liftLocalMemoryBitUpdate(call, assembly) ||
-              (x86Source && asm_lifter::liftPause(call, assembly,
+              (x86Source && pauseBtfId && asm_lifter::liftPause(call, assembly,
                   [&](IRBuilder<> &builder) {
-                    unsigned id = koperation_data::descriptorId(M, "compiler_barrier");
-                    emitKoperation(builder, id, (uint64_t(id) << 8) | 2, {}, 64);
+                    emitKoperation(builder, pauseBtfId,
+                        (uint64_t(pauseBtfId) << 8) | 2, {}, 64);
                   })) ||
               asm_lifter::lift(call, assembly) ||
               asm_lifter::liftInlineComputation(call, assembly, &mcFailure,
