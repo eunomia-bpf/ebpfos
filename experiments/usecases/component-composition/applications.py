@@ -114,10 +114,45 @@ cp src/bin/pg_ctl/pg_ctl "$OUT/pg_ctl" &&
 # SQL and control files (measured on job 846's base, where initdb stopped at
 # "could not open file .../snowball_create.sql").
 make -C src/backend DESTDIR="$PWD/stage" install > make-install.log 2>&1 &&
-make -C src/backend/snowball DESTDIR="$PWD/stage" install >> make-install.log 2>&1 &&
-make -C src/pl DESTDIR="$PWD/stage" install >> make-install.log 2>&1 &&
+make -C src/backend/snowball DESTDIR="$PWD/stage" install-script >> make-install.log 2>&1 &&
+# src/pl and the snowball libraries link shared objects, which a static build
+# has none of; their SQL and control files are plain data, so they are the
+# install's own copy. Measured: plain `install` in either subtree fails at
+# ld with undefined references / "file not recognized".
+mkdir -p stage/usr/local/pgsql/share/extension &&
+cp src/pl/plpgsql/src/plpgsql.control src/pl/plpgsql/src/plpgsql--1.0.sql \
+   stage/usr/local/pgsql/share/extension/ &&
 cp -R stage/usr/local/pgsql/share "$OUT/pg-share"
 '''),
+    'ycsb': ('ycsb-cpp-6c94fdb5.tar.gz', 'YCSB-cpp-', r"""
+assets=$(dirname "$OUT")
+leveldb="$OUT/_build/leveldb-1.23"
+if [ ! -f "$leveldb/CMakeLists.txt" ]; then tar -xzf "$assets/leveldb-1.23.tar.gz" -C "$OUT/_build"; fi
+if [ ! -f HdrHistogram_c/CMakeLists.txt ]; then
+ mkdir -p HdrHistogram_c
+ tar -xzf "$assets/hdrhistogram-c-733b470e.tar.gz" --strip-components=1 -C HdrHistogram_c
+fi
+cmake -S "$leveldb" -B "$leveldb/build" -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DLEVELDB_BUILD_TESTS=OFF -DLEVELDB_BUILD_BENCHMARKS=OFF > leveldb-configure.log 2>&1 &&
+cmake --build "$leveldb/build" -j"$JOBS" > leveldb-build.log 2>&1 &&
+cmake -S HdrHistogram_c -B HdrHistogram_c -DCMAKE_BUILD_TYPE=Release -DHDR_HISTOGRAM_BUILD_PROGRAMS=OFF -DHDR_HISTOGRAM_BUILD_SHARED=OFF > hdr-configure.log 2>&1 &&
+cmake --build HdrHistogram_c -j"$JOBS" > hdr-build.log 2>&1 &&
+make -j"$JOBS" BIND_LEVELDB=1 EXTRA_CXXFLAGS="-I$leveldb/include -IHdrHistogram_c/src" EXTRA_LDFLAGS="-L$leveldb/build -L$(find HdrHistogram_c -name 'libhdr_histogram_static.a' -printf '%h'|head -1) -lleveldb -lhdr_histogram_static -lsnappy -lpthread" > make.log 2>&1 &&
+cp ycsb "$OUT/ycsb" &&
+g++ -O2 -std=c++17 -static -no-pie -pthread -I"$leveldb/include" /workspaces/repository/experiments/usecases/uc1-specialized/leveldb_integrity.cc "$leveldb/build/libleveldb.a" $(find "$leveldb" -name 'libsnappy*.a'|head -1) -o "$OUT/leveldb-integrity"
+"""),
+    'memtier_benchmark': ('memtier-2.6.1.tar.gz', 'memtier_benchmark-', r"""
+assets=$(dirname "$OUT")
+event_source="$OUT/_build/libevent-2.1.12-stable"
+event_prefix="$event_source/install"
+if [ ! -f "$event_source/CMakeLists.txt" ]; then tar -xzf "$assets/libevent-2.1.12-stable.tar.gz" -C "$OUT/_build"; fi
+cmake -S "$event_source" -B "$event_source/build" -DCMAKE_BUILD_TYPE=Release -DEVENT__LIBRARY_TYPE=STATIC -DEVENT__DISABLE_OPENSSL=ON -DEVENT__DISABLE_TESTS=ON -DCMAKE_INSTALL_PREFIX="$event_prefix" > event-configure.log 2>&1 &&
+cmake --build "$event_source/build" -j"$JOBS" > event-build.log 2>&1 &&
+cmake --install "$event_source/build" > event-install.log 2>&1 &&
+autoreconf -ivf > autoreconf.log 2>&1 &&
+PKG_CONFIG_PATH="$event_prefix/lib/pkgconfig" ./configure --disable-tls CPPFLAGS="-I$event_prefix/include" LDFLAGS="-static -no-pie -L$event_prefix/lib" > configure.log 2>&1 &&
+make -j"$JOBS" > make.log 2>&1 &&
+cp memtier_benchmark "$OUT/memtier_benchmark"
+"""),
 }
 
 CRYPT_STUB = '''#ifndef _CRYPT_H
@@ -230,7 +265,10 @@ def main():
     # Built once, before any build thread: a program that configures while the farm
     # is still filling sees "C compiler cannot create executables" (2026-11-14).
     musl_includes(args.output/'_build'/'uapi')
-    reports = {}
+    # A base is extended, never rewritten: building one program must not drop
+    # the report of the ones already in it (PERF and USECASE read this file).
+    previous = args.output/'applications.json'
+    reports = json.loads(previous.read_text()).get('applications', {}) if previous.is_file() else {}
     with ThreadPool(len(names)) as pool:
         futures = [pool.apply_async(build_one, (n, args.sources, args.output, args.jobs))
                    for n in names]
