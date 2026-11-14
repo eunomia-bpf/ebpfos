@@ -113,3 +113,11 @@ Mechanism first (CORE, approved 18:40): per-object version selection is publishe
 - CS4 (USECASE): use case 1. First find, on the Native kernel, a per-file or per-process policy with at least 10% better p99 or throughput for the target database and no harm to its peer (the sparse readaround candidate makes LevelDB p99 about 20x worse on Native, and the 0.27x fio number came from another setup); no AOT run for this case before that. Then per-object publication through CORE's mechanism.
 - CS3 (agent rewriting its own kernel): USECASE after CS4.
 - CS5 (same-machine canary), CS6 (preemption behaviour) and CS7 (real time) wait: CS6 needs the PostgreSQL regression reproduced first, CS7 a bare-metal latency measurement.
+
+## Case studies the operator approved come first (2026-11-14 21:05 UTC, supersedes the 18:40 assignment)
+
+Operator: "case study 先做我审批通过的, 为啥现在 7 个? 上一版 5个不是更好吗?" / "不要随便改". The report is back at version 2 (five case studies); version 3 and its two added case studies (ext4 per mount, live driver upgrade) are withdrawn, and nothing in the case-study list changes without the operator's word. Approved by the operator's own words, in this order:
+- Real-time and general-purpose processes on one machine ("这个我很喜欢!! 记住"): PERF, starting with a feasibility measurement of a real control loop under real load (the 11:58 audit's facts on the preemption model hold and are reported to the operator).
+- An agent changing its own kernel ("允许 agent 进程自己安全的修改自己的内核代码", "这个本来就是我说的"): CORE, after the per-object publication mechanism.
+- Large applications switched mid-run per file, request or process ("大型应用也跑一下, nginx redis 数据库, 要安排进去 ... 比如说跑一半的时候换啥, 按照文件/请求/进程等等"), with use case 1 ("对每个 request / 每个文件和进程的组合定义特定的内核 function, 性能改进"): USECASE, with CORE's per-object publication mechanism (approved 18:40, needed for per-file and per-request switching).
+The other case studies of version 2 wait for the operator's word.
