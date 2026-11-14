@@ -7,9 +7,13 @@ from the frame, and instructions whose operand is an rbp- or rsp-relative
 slot.
 
 usage: stackuse.py NATIVE AOT [FUNCTION...] [--out DIR]
+       stackuse.py --units TREE/units --entries ENTRIES --codegen CODEGEN --out DIR
 """
 import argparse
 import collections
+import csv
+import os
+from concurrent.futures import ThreadPoolExecutor
 import json
 import re
 import subprocess
@@ -102,16 +106,87 @@ def scan(path, functions):
     return out
 
 
+def pressure_cohort(units, entries, codegen, out):
+    """Inspect actual allocation on the compiler-derived chain, using one backend.
+
+    The control uses LLVM's debug stripping to retain the ordinary register
+    reservation. It is an ABI/allocation control, not Native timing or a
+    controlled old-compiler speedup. Object bytes stay in anonymous memory;
+    compiler MIR, outcomes and per-definition metrics are retained as raw data.
+    """
+    names = set(reachable(entries))
+    selected = [row for row in json.loads((units/'compilation.json').read_text())
+                if row.get('stage') == 'compiled' and row.get('function') in names]
+    out.mkdir(parents=True, exist_ok=True)
+
+    def one(item):
+        row, variant = item
+        source = units/row['id']/'type-names.bc'
+        data = None
+        if variant == 'reserved-control':
+            data = subprocess.check_output(['opt-18', '--strip-debug', str(source), '-o', '-'])
+        descriptor = os.memfd_create('bpf-pressure')
+        command = [str(codegen), '--source-invariants',
+                   '--type-btf='+str(units.parent/'inputs/native.vmlinux'),
+                   '--llvm-option=--print-after=virtregrewriter',
+                   '/dev/stdin' if data is not None else str(source),
+                   '-o', '/proc/self/fd/'+str(descriptor)]
+        try:
+            result = subprocess.run(command, input=data, stdout=subprocess.PIPE,
+                                    stderr=subprocess.PIPE, pass_fds=(descriptor,))
+        finally:
+            os.close(descriptor)
+        stem = out/(row['id']+'-'+variant)
+        stem.with_suffix('.mir').write_bytes(result.stderr)
+        stem.with_suffix('.stdout').write_bytes(result.stdout)
+        text = result.stderr.decode(errors='replace')
+        start = '# Machine code for function '+row['function']+':'
+        end = '# End machine code for function '+row['function']+'.'
+        body = text.partition(start)[2].partition(end)[0]
+        complete = result.returncode == 0 and start in text and end in text
+        return dict(unit=row['id'], function=row['function'], variant=variant,
+                    returncode=result.returncode, complete=complete,
+                    frame_stores=len(re.findall(r'\bST\w* [^\n]*, %stack\.', body)) if complete else None,
+                    frame_loads=len(re.findall(r'= LD\w* %stack\.', body)) if complete else None,
+                    r12_explicit=sum(bool(re.search(r'\$(?:r12|w12)\b', line.split(', implicit')[0]))
+                                     for line in body.splitlines()) if complete else None)
+
+    tasks = [(row, variant) for row in selected for variant in ('source-abi', 'reserved-control')]
+    with ThreadPoolExecutor(max_workers=os.cpu_count()) as pool:
+        rows = list(pool.map(one, tasks))
+    with (out/'pressure.csv').open('w', newline='') as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(rows)
+    summary = dict(entries=str(entries), origin_names=len(names), matched_units=len(selected),
+                   completed=sum(row['complete'] for row in rows), attempts=len(rows),
+                   explicit_r12={variant: sum(bool(row['r12_explicit']) for row in rows
+                                 if row['variant']==variant and row['complete'])
+                                 for variant in ('source-abi', 'reserved-control')},
+                   limits='MIR frame accesses include locals; debug-stripped control can change debug-derived contracts. These are static per-definition metrics, not semantic execution or workload ratios.')
+    (out/'pressure-summary.json').write_text(json.dumps(summary, indent=2)+'\n')
+    print(json.dumps(summary))
+    return 0 if all(row['complete'] for row in rows) else 1
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('native', type=Path)
-    parser.add_argument('aot', type=Path)
+    parser.add_argument('native', type=Path, nargs='?')
+    parser.add_argument('aot', type=Path, nargs='?')
     parser.add_argument('functions', nargs='*')
     parser.add_argument('--entries', type=Path,
                         help='package entries.json naming the chain')
     parser.add_argument('--out', type=Path)
+    parser.add_argument('--units', type=Path, help='inspect register pressure in retained chain units')
+    parser.add_argument('--codegen', type=Path, help='the shared candidate compiler')
     args = parser.parse_args()
+    if args.units:
+        if not args.entries or not args.codegen or not args.out:
+            parser.error('--units requires --entries, --codegen and --out')
+        raise SystemExit(pressure_cohort(args.units, args.entries, args.codegen, args.out))
+    if not args.native or not args.aot:
+        parser.error('native and aot images are required without --units')
     read_chain(args.entries)
     groups = [('read', READ), ('fork', FORK)]
     if args.functions:
