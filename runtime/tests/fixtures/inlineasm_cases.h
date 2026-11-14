@@ -171,10 +171,9 @@ INLINEASM_STORE_IMM(store_imm_double, unsigned long, "movq $-2147483648,%0")
 #define INLINEASM_LOAD(name, type, operation) \
 INLINEASM_FN inlineasm_case_##name(struct inlineasm_input *input) \
 { \
-	unsigned long before = input->value; \
 	type result; \
 	asm volatile(operation : "=r"(result) : "m"(*(type *)&input->words[0])); \
-	return (unsigned long)result ^ before; \
+	return (unsigned long)result; \
 }
 INLINEASM_LOAD(load_byte, unsigned char, "movb %1,%b0")
 INLINEASM_LOAD(load_half, unsigned short, "movw %1,%w0")
