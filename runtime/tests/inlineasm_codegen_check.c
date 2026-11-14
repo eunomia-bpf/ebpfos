@@ -110,7 +110,12 @@ static int check_probe_register(int device)
 		int fd=bpf_prog_load(BPF_PROG_TYPE_TRACING,"probe_register","GPL",code,4,&opts);
 		struct bpf_prog_info info={.xlated_prog_len=sizeof(translated),
 			.xlated_prog_insns=(uintptr_t)translated}; uint32_t length=sizeof(info);
-		if (fd<0 || bpf_prog_get_info_by_fd(fd,&info,&length) ||
+		int load_errno=fd<0?errno:0;
+		int info_rc=fd<0?-1:bpf_prog_get_info_by_fd(fd,&info,&length);
+		printf("probe-register-load mode=%u fd=%d load_errno=%d info_rc=%d tier=%u jit=%u xlated=%u opcode=%u dst=%u\n",
+			mode,fd,load_errno,info_rc,info.tier,info.jited_prog_len,info.xlated_prog_len,
+			translated[1].code,translated[1].dst_reg);
+		if (fd<0 || info_rc ||
 		    !info.jited_prog_len || info.tier!=BPF_PROG_TIER_VERIFIED ||
 		    translated[1].code!=(BPF_LDX|sizes[mode]|(mode<4?probe_mem:probe_memsx)) ||
 		    translated[1].dst_reg!=12) {
