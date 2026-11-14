@@ -143,3 +143,10 @@ LAYOUT listed design text that still described deleted checks as current. [verif
 ## 2026-11-13: KOperation proofs approved
 
 Operator: "内联汇编,审核第四次提出: 去做, 另一个 assistant 去干活". KOperation proofs for inline-assembly native sequences leave the pending list of design.md (Current state) and return to work in the assistant lane KOPS on phobos-vt. Inline assembly was 8,036 of 18,489 final refusals (43%) on the isolation configuration, and 11,275 trusted definitions carry the native-sequence marker.
+
+## 2026-11-14: native sequences are checked through eBPF bodies (the kprog method)
+
+Operator: "kops 只是 verify, 不会修改任何指令本身的表达方式吧. 或者换成 kprog?" (11-13), then "我们要不要用 kprog 不是用 kops 这是不是简单了" (11-14). On the 15:13 isolation image of 11-13, a wrong fact from the hand-written x86 model inside the verifier (an 8-byte coerce read as zero) let the dead-branch passes delete the `sti` of IRQ-restore paths, and 98% of boots panicked.
+- The verifier carries no x86 model. Each native sequence of a verified definition gets an eBPF body built per instruction from kprog's tested x86 semantics (eunomia-bpf/bpf-benchmark, kprog/x86, differential-tested against the processor). An instruction kprog lacks gets the smallest body that states its effect on what the verifier sees: an unknown result, no visible effect, or a trap. The ordinary verifier checks that body in place of the native bytes, and the JIT emits the original bytes. Safety rests on two facts, as in kprog: the verifier accepts the body, and the body is faithful to the bytes.
+- Verifier facts never rewrite a compiled kernel definition: the dead-branch, dead-code and nop passes stay off for them.
+- The x86 semantics added to verifier.c since 11-12 leave it as bodies cover their families. The assistant lane KOPS keeps the work with this method.
