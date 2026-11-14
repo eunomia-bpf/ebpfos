@@ -181,7 +181,7 @@ def overlap_metrics(raw, peer_name):
     return rows
 
 
-def prepare_policy(tree, run):
+def prepare_policy(tree, run, image):
     """Compile a policy candidate and its original using the shared proposal path."""
     from tools.aot.outputs import write_if_changed
     from runtime.link.source_proposal import prepare as compile_proposal
@@ -207,8 +207,41 @@ def prepare_policy(tree, run):
     package(entries, work/'package')
     control = json.loads((work/'original/prepared/entries.json').read_text())
     package(control, work/'original/package')
+    bind_policy_target(tree, image, raw)
     print('Prepared mmap readaround candidate and original control; publication pending.')
     print('candidate entries:', len(entries), 'control entries:', len(control))
+
+
+
+def bind_policy_target(tree, image, raw):
+    if image == 'native':
+        return
+    from tools.toolchain import path as tool_path
+    from tools.aot.bind_koperations import relocate
+    from tools.aot.frames import frames
+    from runtime.link.image import prepare as package
+    work = tree/'inputs/usecases/application-readaround'
+    table = subprocess.check_output([tool_path('koperation-ids'),
+            tree/'inputs/native.btf', tree/'inputs/aot.vmlinux'])
+    (raw/'koperation-bindings.csv').write_bytes(table)
+    bindings = {int(r['old_id']): {k:int(v) for k,v in r.items()}
+                for r in csv.DictReader(io.StringIO(table.decode()))}
+    def arm(name):
+        source = work/'original' if name == 'original' else work
+        target = work/('aot-'+name)
+        target.mkdir(parents=True, exist_ok=True)
+        entries = json.loads((source/'prepared/entries.json').read_text())
+        result = []
+        for index, entry in enumerate(entries):
+            obj = target/('program-'+str(index)+'.o')
+            relocate(entry['object'], obj, bindings, codegen=tree/'compiler/bpf-codegen',
+                     source_invariants=name == 'original',
+                     codegen_options=(() if name == 'original' else (
+                         '--source-invariants-from='+str(work/'original/option-b-facts.json'),)))
+            result.append(dict(entry, object=str(obj)))
+        package(result, target/'package', frame_reader=frames)
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        list(pool.map(arm, ('original','candidate')))
 
 
 def current_loader(raw):
@@ -257,8 +290,9 @@ def measure_application(a, loader=None):
         loader = loader or current_loader(out)
         require_static_binary(loader)
         files['usr/local/bin/image-link'] = loader
-        package = a.tree/'inputs/usecases/application-readaround'/(
-            'original/package' if a.policy == 'original' else 'package')
+        work = a.tree/'inputs/usecases/application-readaround'
+        package = (work/('aot-'+a.policy)/'package' if a.image == 'aot' else
+                   work/('original/package' if a.policy == 'original' else 'package'))
         files.update({'candidate/'+p.name: p.resolve() for p in package.iterdir() if p.is_file()})
     script = launch(a.case, a.duration, a.observe_files, a.read_ahead_kb, a.policy)
     (out/'launch.sh').write_text(script)
@@ -345,7 +379,7 @@ def main():
     p.add_argument('action', nargs='?', choices=('prepare', 'measure', 'witness', 'summarize'), default='measure')
     a = p.parse_args()
     if a.action == 'prepare':
-        prepare_policy(a.tree, a.run)
+        prepare_policy(a.tree, a.run, a.image)
         return
     if a.action == 'witness':
         witness_policy(a)

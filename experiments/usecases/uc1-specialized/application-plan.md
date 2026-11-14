@@ -72,6 +72,10 @@ The current ptview header's four-level/no-PCID/one-mm-user prototype statement
 is a runtime-owner question, not proof of multi-threaded per-file support.
 The loader comes from tools.toolchain.path, the shared current-source builder;
 old tree/toolchain folders may retain deleted pipeline/kernel paths.
+The proposal compiler binds KOperations to Native BTF. For a compiled-image
+load, prepare re-emits retained LLVM with tools.aot.bind_koperations and the
+shared koperation-ids table for that target, preserving each arm's original
+source-invariant options. Numeric Native IDs cannot be reused as AOT IDs.
 
 Change a per-file readahead version while the database remains open and busy;
 keep a second database's files on that SAME filesystem on the original
