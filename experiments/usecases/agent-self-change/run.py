@@ -138,8 +138,14 @@ read_trace() {
   (
     echo $$ > /sys/fs/cgroup/$side/cgroup.procs || say join-failed-$side
     i=0
+    # Read the WHOLE buffer, not a prefix. `head -c 200000` opened the file,
+    # took ~1,300 lines of a 16,705-entry buffer and closed it, so the iterator
+    # never fell behind the writer and never reached the reset path that sets
+    # missed_events (measured, job 930: 8 reads per side, zero [LOST EVENTS]).
+    # A full read walks every entry the writer has committed, which is what lets
+    # the writer pass the iterator's head.
     while [ $i -lt @REPS@ ]; do
-      $bb head -c 200000 $tr/trace > /output/$side-$i.txt 2>/dev/null || :
+      $bb cat $tr/trace > /output/$side-$i.txt 2>/dev/null || :
       i=$((i+1))
     done
   )
@@ -213,7 +219,7 @@ def main():
     guest(tree / 'raw/usecases' / (args.run + '-work'), out, image, files, launch,
           args.run, memory_mib=args.memory, timeout_seconds=args.seconds,
           extra_qemu_args=('-cpu', args.cpu))
-    verdict = summarise(out)
+    verdict = summarise(out, args.run)
     (out / 'summary.json').write_text(json.dumps(dict(
         package=str(package), seconds=round(time.monotonic() - started, 1),
         repetitions=args.repetitions, **verdict), indent=2) + '\n')
@@ -234,24 +240,43 @@ def pd_paths(package):
     return [n for n in dict.fromkeys(names) if (package / n).is_file()]
 
 
-def summarise(out):
-    """Count which side showed the lost-events indication, and read the receipt."""
+def summarise(out, run):
+    """Count which side showed the lost-events indication, and read the receipt.
+
+    The guest's /output comes back as <run>-output.tar.gz, not as files beside the
+    run folder, so the counts are taken from the archive. Job 930 reported
+    reads 0 beside a real 8-per-side run for exactly that reason.
+    """
+    import tarfile
     lost = {'switched': 0, 'sibling': 0}
     seen = {'switched': 0, 'sibling': 0}
-    for side in ('switched', 'sibling'):
-        for path in sorted(out.glob(side + '-*.txt')):
-            seen[side] += 1
-            if 'LOST EVENTS' in path.read_text(errors='replace'):
-                lost[side] += 1
+    entries = {'switched': 0, 'sibling': 0}
     receipt = None
-    path = out / 'one.transaction.json'
-    if path.is_file():
-        try:
-            receipt = json.loads(path.read_text())
-        except ValueError:
-            receipt = {'parse': 'failed'}
+    archive = out / (run + '-output.tar.gz')
+    if archive.is_file():
+        with tarfile.open(archive) as tar:
+            for member in tar.getmembers():
+                name = Path(member.name).name
+                if member.isfile() and name == 'one.transaction.json':
+                    handle = tar.extractfile(member)
+                    if handle:
+                        try:
+                            receipt = json.loads(handle.read().decode())
+                        except ValueError:
+                            receipt = {'parse': 'failed'}
+                for side in ('switched', 'sibling'):
+                    if member.isfile() and name.startswith(side + '-') and name.endswith('.txt'):
+                        seen[side] += 1
+                        handle = tar.extractfile(member)
+                        text = handle.read().decode(errors='replace') if handle else ''
+                        if 'LOST EVENTS' in text:
+                            lost[side] += 1
+                        for line in text.splitlines():
+                            if line.startswith('# entries-in-buffer/entries-written:'):
+                                entries[side] = line.split(':', 1)[1].strip()
+                                break
     return {'lost_switched': lost['switched'], 'lost_sibling': lost['sibling'],
-            'reads': seen, 'receipt': receipt}
+            'reads': seen, 'entries': entries, 'receipt': receipt}
 
 
 if __name__ == '__main__':
