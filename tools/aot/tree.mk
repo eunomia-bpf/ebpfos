@@ -471,6 +471,16 @@ verified-field-subset:
 	  --tree $(T) --field-group $(FIELD_REPORT) --baseline $(CENSUS) \
 	  --output $(RAW)/verified-field-subset-$$(date -u +%Y%m%dT%H%M%SZ)
 
+# One refusal class, measured on its own definitions in seconds: the names
+# come from the current census text, not from an older field table.
+.PHONY: verified-refusal-class
+verified-refusal-class:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --refusal-class $(CENSUS) --refusal-pattern $(REFUSAL_PATTERN) \
+	  $(if $(REFUSAL_LIMIT),--refusal-limit $(REFUSAL_LIMIT),) \
+	  --baseline $(or $(BASELINE_CENSUS),$(CENSUS)) \
+	  --output $(RAW)/verified-refusal-class-$(REFUSAL_NAME)-$$(date -u +%Y%m%dT%H%M%SZ)
+
 verified-field-origins:
 	@out=$(RAW)/verified-fields-$$(date -u +%Y%m%dT%H%M%SZ); mkdir -p $$out; \
 	model=$$($(PYTHON) -m tools.toolchain btf-versions) && \

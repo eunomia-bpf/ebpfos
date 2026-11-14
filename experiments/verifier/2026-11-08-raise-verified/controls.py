@@ -600,7 +600,6 @@ def cohort(tree, output, cohort_files, baseline):
     own comparison rows are re-measured together and the compound gain is
     reported next to each fix's own field group.
     """
-    from tools.aot.prepare import pool_labels
     output.mkdir(parents=True, exist_ok=True)
     measured_image(tree, output)
     selected = set()
@@ -612,15 +611,51 @@ def cohort(tree, output, cohort_files, baseline):
     files = json.loads((tree/'inputs/prepared/export/files.json').read_text())
     lines = [line for line in Path(files['image.tsv']).read_text().splitlines()
              if line.split('\t')[2] in selected]
+    (output/'cohort.json').write_text(json.dumps(dict(
+        cohorts=[str(path) for path in cohort_files], selected_definitions=len(selected),
+        prepared_entries=len(lines)), indent=2)+'\n')
+    reverify(tree, output, lines, baseline)
+
+def refusal_class(tree, output, census, pattern, baseline=None, limit=0):
+    """Reverify every definition a census refused with a matching diagnostic.
+
+    One measured class, prepared inputs held fixed, so a verifier rule is
+    measured on its own entries before any whole-image confirmation. The
+    ordinary field group is chosen by a field table from an older census; this
+    one starts from the current refusal text and takes the names from it.
+    """
+    baseline = Path(baseline or census)
+    rows = list(csv.DictReader((Path(census)/'entries.csv').open()))
+    matched = [row for row in rows
+               if row['status'] != 'verified' and re.search(pattern, row['first_diagnostic'])]
+    selected = sorted({row['function'] for row in matched})
+    if limit:
+        selected = selected[:limit]
+    if not selected:
+        raise ValueError('no census row matches '+pattern)
+    files = json.loads((tree/'inputs/prepared/export/files.json').read_text())
+    lines = [line for line in Path(files['image.tsv']).read_text().splitlines()
+             if line.split('\t')[2] in set(selected)]
+    output.mkdir(parents=True, exist_ok=True)
+    measured_image(tree, output)
+    (output/'cohort.json').write_text(json.dumps(dict(
+        census=str(census), pattern=pattern, matched_rows=len(matched),
+        selected_definitions=len(selected), prepared_entries=len(lines)), indent=2)+'\n')
+    print('Refusal class:', pattern, 'rows:', len(matched),
+          'prepared entries:', len(lines), flush=True)
+    reverify(tree, output, lines, baseline)
+
+
+def reverify(tree, output, lines, baseline):
+    """Load one prepared selection and compare it with the census baseline."""
+    from tools.aot.prepare import pool_labels
+    files = json.loads((tree/'inputs/prepared/export/files.json').read_text())
     (output/'image.tsv').write_text(''.join(line+'\n' for line in lines))
     subset = dict(files, **{'image.tsv': str(output/'image.tsv')})
     (output/'files.json').write_text(json.dumps(subset, indent=2)+'\n')
     pools = pool_labels(subset, json.loads((tree/'inputs/prepared/pools.json').read_text()),
                         source_files=files)
     (output/'pools.json').write_text(json.dumps(pools)+'\n')
-    (output/'cohort.json').write_text(json.dumps(dict(
-        cohorts=[str(path) for path in cohort_files], selected_definitions=len(selected),
-        prepared_entries=len(lines)), indent=2)+'\n')
     subprocess.run([sys.executable, '-m', 'tools.aot.census_export', '--verify-only',
         '--files', str(output/'files.json'), '--constant-pools', str(output/'pools.json'),
         '--driver', str(tree/'inputs/exporter/image_export'),
@@ -629,7 +664,7 @@ def cohort(tree, output, cohort_files, baseline):
         '--native', str(tree/'inputs/native.o'), '--objtool', str(tree/'build/tools/objtool/objtool'),
         '--config', str(tree/'kernel.config'), '--source-config', str(tree/'kernel.config'),
         '--jobs', str(os.cpu_count() or 1), '--memory-mib', '2048', '--batch-size', '512'], check=True)
-    before = {row['function']: row for row in csv.DictReader((baseline/'entries.csv').open())}
+    before = {row['function']: row for row in csv.DictReader((Path(baseline)/'entries.csv').open())}
     after = list(csv.DictReader((output/'verification/entries.csv').open()))
     with (output/'comparison.csv').open('w') as stream:
         writer = csv.DictWriter(stream, ['function', 'before', 'after', 'first_diagnostic'],
@@ -645,8 +680,9 @@ def cohort(tree, output, cohort_files, baseline):
     lost = sum(1 for row in after
                if row['status'] != 'verified' and
                before.get(row['function'], {}).get('status') == 'verified')
-    print('KOPS cohort compound admissions:', sum(row['status'] == 'verified' for row in after),
+    print('Refusal class admissions:', sum(row['status'] == 'verified' for row in after),
           '/', len(after), 'gained', gained, 'lost', lost, flush=True)
+
 
 
 def package_crash(tree, output):
@@ -835,6 +871,10 @@ def main():
     parser.add_argument('--instruction-preservation', action='store_true')
     parser.add_argument('--field-group', type=Path)
     parser.add_argument('--cohort', type=Path, nargs='+')
+    parser.add_argument('--refusal-class', type=Path,
+                        help='census directory; reverify the definitions a matching refusal names')
+    parser.add_argument('--refusal-pattern')
+    parser.add_argument('--refusal-limit', type=int, default=0)
     parser.add_argument('--literal-group', type=Path, nargs='+')
     parser.add_argument('--baseline', type=Path)
     parser.add_argument('--field-rank', type=int, default=0)
@@ -874,6 +914,11 @@ def main():
         return
     if args.cohort:
         cohort(args.tree.resolve(),args.output.resolve(),[path.resolve() for path in args.cohort],args.baseline.resolve())
+        return
+    if args.refusal_class:
+        refusal_class(args.tree.resolve(), args.output.resolve(), args.refusal_class.resolve(),
+                      args.refusal_pattern, args.baseline.resolve() if args.baseline else None,
+                      args.refusal_limit)
         return
     if args.package_crash:
         package_crash(args.tree.resolve(), args.output.resolve())
