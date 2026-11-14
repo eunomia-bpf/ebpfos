@@ -2863,6 +2863,12 @@ the third family.
 
 ### The complete judge on this boot
 
+Every `judge.py` run quoted in this file exits **2**, not 0: the
+`cells_read_full_file` condition needs a per-file arm this experiment does not
+compose, so it is `unknown` on all of them, and the status keeps an undecidable
+condition apart from a pass (2 unknown, 1 a failed condition, 0 every condition
+decided and passing). The conditions quoted below are the decided ones.
+
 `judge.py --run` on `agent-three2-20261113`:
 
 ```
