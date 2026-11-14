@@ -3287,6 +3287,13 @@ paper can state the composition cost and the compilation cost separately.
 
 ### The two refusals, traced to their exact returns (2026-11-13)
 
+**Provisional status.** These verdicts are read from boots after 2026-11-13
+05:58, whose verifier totals the coordinator marks **provisional** until the
+post-fix final confirmation, so the verified/trusted split below is provisional
+in that sense. What is not provisional is the record of what loaded: four
+components, per-process publication, the switch and its restoration are read
+from the runs' own transaction and witness files.
+
 The tier table's two trusted cases are not vague. Both were read from the
 verifier's own messages and then from the code that produces them, in
 `kernel/bpf/verifier.c`:
