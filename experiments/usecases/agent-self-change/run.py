@@ -309,6 +309,8 @@ def summarise(out, run):
     import tarfile
     first = {'switched': 0, 'sibling': 0}
     second = {'switched': 0, 'sibling': 0}
+    reports = {'switched': [], 'sibling': []}
+    repeated = {'switched': 0, 'sibling': 0}
     repetitions = {'switched': 0, 'sibling': 0}
     scope = {'switched': [], 'sibling': []}
     receipt = None
@@ -342,14 +344,22 @@ def summarise(out, run):
                     if len(fields) != 4 or fields[0] != side:
                         continue
                     try:
-                        a, b = int(fields[2]), int(fields[3])
+                        lost = int(fields[2])
                     except ValueError:
                         continue
                     repetitions[side] += 1
-                    if a:
+                    if lost:
                         first[side] += 1
-                    if b:
-                        second[side] += 1
+                        # Field 3 names the CPUs that reported, comma
+                        # separated. A repeat from one CPU is the
+                        # difference the fix makes (trace.c:2376 keeps one
+                        # lost_events across the per-CPU loop, and the
+                        # buggy body clears as it reports); a single report
+                        # from a CPU can happen under either body.
+                        cpus = [c for c in fields[3].split(',') if c != '-']
+                        reports[side].append(cpus)
+                        if any(cpus.count(c) > 1 for c in set(cpus)):
+                            repeated[side] += 1
     # The comparison only means something if the two readers really sat in
     # different cgroups. Each side now reports its own /proc/self/cgroup, so a
     # silent failure to join shows up as identical scopes instead of as two
@@ -358,6 +368,7 @@ def summarise(out, run):
                     and set(scope['switched']) != set(scope['sibling']))
     return {'repetitions': repetitions,
             'lost_first': first, 'lost_second': second,
+            'reports': reports, 'repeated': repeated,
             'scope': scope, 'scopes_distinct': distinct,
             'receipt': receipt}
 

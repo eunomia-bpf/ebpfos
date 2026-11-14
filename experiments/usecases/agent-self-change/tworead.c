@@ -43,33 +43,53 @@
  * writer can pass the iterator's head between them. One 1 MiB read drained a
  * 32 KB buffer in a single pass and never produced the indication (job 934:
  * every repetition reported 0 and 0). */
-#define CHUNK 8192u
+/* One s_next chain per step: small enough that a step reports the first
+ * indication it meets rather than consuming a whole buffer. */
+#define STEP 4096u
 
-static long count_lost(const char *text, size_t length)
+/* Count "[LOST EVENTS]" occurrences and append the CPU number of each to `cpus`
+ * as a comma-joined list, so a repeated report from one CPU is visible. */
+static long count_lost(const char *text, size_t length, char *cpus, size_t room)
 {
+	char *const base = cpus;
 	long n = 0;
 	const char *p = text;
 
 	while ((p = memmem(p, length - (p - text), "[LOST EVENTS]", 13))) {
+		const char *cpu = p;
+		int value = -1;
+
+		/* The line is "CPU:%d [LOST EVENTS]". Step back over the space
+		 * and the digits, then require the literal "CPU:" before them. */
+		if (cpu > text && cpu[-1] == ' ')
+			--cpu;
+		{
+			const char *end = cpu;
+			while (cpu > text && cpu[-1] >= '0' && cpu[-1] <= '9')
+				--cpu;
+			if (cpu > text && cpu[-1] == ':' && cpu - text >= 4 &&
+			    !memcmp(cpu - 4, "CPU:", 4) && end > cpu) {
+				char digits[16];
+				size_t len = (size_t)(end - cpu);
+				if (len < sizeof(digits)) {
+					memcpy(digits, cpu, len);
+					digits[len] = 0;
+					value = atoi(digits);
+				}
+			}
+		}
+		if (value >= 0 && room > 8) {
+			int wrote = snprintf(cpus, room, "%s%d",
+			                    cpus == base ? "" : ",", value);
+			if (wrote > 0 && (size_t)wrote < room) {
+				cpus += wrote;
+				room -= (size_t)wrote;
+			}
+		}
 		++n;
 		p += 13;
 	}
 	return n;
-}
-
-/* Read to EOF, counting the indication across every chunk. Returns the count.
- * Errno other than EAGAIN means the pass is over as far as this probe cares. */
-static long drain(int fd, char *buffer)
-{
-	long total = 0;
-
-	for (;;) {
-		ssize_t n = read(fd, buffer, CHUNK);
-		if (n <= 0)
-			break;
-		total += count_lost(buffer, (size_t)n);
-	}
-	return total;
 }
 
 int main(int argc, char **argv)
@@ -87,7 +107,7 @@ int main(int argc, char **argv)
 	dir = argv[2];
 	tag = argv[3];
 	reps = atoi(argv[4]);
-	buffer = malloc(CHUNK);
+	buffer = malloc(STEP);
 	if (!buffer)
 		return 1;
 
@@ -98,47 +118,40 @@ int main(int argc, char **argv)
 		perror(path);
 		return 1;
 	}
-	/* The writer laps a STATIONARY iterator. A full lap at this run's rate is
-	 * ~2,346 entries / ~6,700 per second, i.e. ~0.35 s, so holding still for
-	 * 0.5 s inside one open guarantees the lap that rb_iter_reset reacts to.
-	 * Reading continuously, which every earlier shape did, moves the iterator
-	 * along with the writer and never gets lapped.
+	/* What the fix changes, from the code:
 	 *
-	 * Per repetition: read one chunk to place the iterator, sit still, read
-	 * one more chunk. The pair is the state the two bodies differ about --
-	 * buggy clears missed_events on the first peek, so the second chunk
-	 * reports nothing that the lap set in between. */
+	 *   __find_next_entry (trace.c:2376) holds ONE `lost_events` for its
+	 *   whole per-CPU loop and lets peek_next_entry overwrite it for each
+	 *   CPU (trace.c:2360); only the CPU with the smallest timestamp keeps
+	 *   its value (`next_lost`).
+	 *
+	 * So buggy-vs-fixed is not "a line appears" -- both print one. Buggy
+	 * also CLEARS iter->missed_events as it reports, so a CPU that reports
+	 * and then loses the timestamp race has nothing left to report next
+	 * step. Fixed leaves the flag set, so that CPU reports again once it
+	 * wins. The observable is therefore a REPEAT report from one CPU.
+	 *
+	 * Each step is one small read, which is one s_next chain over the CPUs;
+	 * the CPU named in each report is recorded so repeats are visible.
+	 */
 	for (i = 0; i < reps; ++i) {
 		ssize_t n;
-		long lost_first = 0, lost_second = 0;
-		struct timespec rest = {0, 500 * 1000 * 1000};
+		char cpus[64] = "";
+		long lost = 0;
 
-		n = read(fd, buffer, CHUNK);
+		n = read(fd, buffer, STEP);
 		if (n > 0)
-			lost_first = count_lost(buffer, (size_t)n);
+			lost = count_lost(buffer, (size_t)n, cpus, sizeof(cpus));
 
-		nanosleep(&rest, NULL);
-
-		n = read(fd, buffer, CHUNK);
-		if (n > 0)
-			lost_second = count_lost(buffer, (size_t)n);
-
-		printf("%s %d %ld %ld\n", tag, i, lost_first, lost_second);
+		printf("%s %d %ld %s\n", tag, i, lost, cpus[0] ? cpus : "-");
 		fflush(stdout);
 
-
-		snprintf(out, sizeof(out), "%s/%s-%d.txt", dir, tag, i);
-		if (!lost_first && !lost_second) {
-			/* Nothing was read; leave a marker so the host can tell an
-			 * empty buffer from a probe that never ran. */
-			int marker = open(out, O_WRONLY | O_CREAT | O_TRUNC, 0644);
-			if (marker >= 0) {
-				static const char empty[] = "# EMPTY\n";
-				if (write(marker, empty, sizeof(empty) - 1) < 0)
-					perror(out);
-				close(marker);
-			}
+		{
+			struct timespec rest = {0, 5 * 1000 * 1000};
+			nanosleep(&rest, NULL);
 		}
+		
+
 	}
 	close(fd);
 	free(buffer);
