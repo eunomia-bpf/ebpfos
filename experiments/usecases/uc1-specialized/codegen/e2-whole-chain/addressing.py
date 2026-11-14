@@ -7,13 +7,21 @@ sites and the instructions they add, for the read chain, the fork chain, and
 the image as a whole, in the two images the boots ran.
 
 usage: addressing.py NATIVE AOT [--out DIR]
+       addressing.py --objects TREE/units [--out DIR]
 """
 import argparse
 import collections
 import json
 import re
 import subprocess
+import struct
+import sys
+import os
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[5]))
+from tools.aot.elf import ELF
 
 READ = ('__x64_sys_pread64', 'ksys_pread64', 'vfs_read', 'rw_verify_area',
         'shmem_file_read_iter')
@@ -60,13 +68,88 @@ def counts(path, functions):
     return total
 
 
+def address_folds(path):
+    """Static candidates, not emitted folds: preserve other entries and relocations."""
+    image = ELF(path, machine=247)
+    relocations = {}
+    for index, section in enumerate(image.sections):
+        if section.header[1] not in (4, 9):
+            continue
+        for offset, info, *_ in image.relocation_entries(index):
+            relocations.setdefault(section.header[7], set()).add(offset)
+    rows = []
+    for _, name, section, start, size in image.functions():
+        code = image.sections[section].data[start:start+size]
+        insns = list(struct.iter_unpack('<BBhi', code))
+        entries = set()
+        index = 0
+        while index < len(insns):
+            op, regs, off, imm = insns[index]
+            if op & 7 in (5, 6) and op & 0xf0 not in (0x80, 0x90, 0xe0):
+                entries.add(index + 1 + (imm if op == 0x06 else off))
+            index += 2 if op == 0x18 else 1
+        counts = collections.Counter()
+        index = 0
+        while index + 2 < len(insns):
+            op, regs, off, imm = insns[index]
+            if op != 0x18:
+                index += 1
+                continue
+            load, operands, displacement, _ = insns[index+2]
+            register = regs & 15
+            if (load & 7 == 1 and load & 0xe0 in (0x60, 0x80)
+                    and operands & 15 == register and operands >> 4 == register):
+                counts['overwrite_load_pairs'] += 1
+                if index+2 in entries:
+                    counts['load_is_branch_target'] += 1
+                else:
+                    # Symbolic values need a link relocation; a zero placeholder
+                    # is not evidence that their address fits a displacement.
+                    symbolic = bool(regs >> 4) or start+8*index in relocations.get(section, ())
+                    if symbolic:
+                        counts['symbolic_candidates'] += 1
+                    else:
+                        value = ((insns[index+1][3] & 0xffffffff) << 32) | (imm & 0xffffffff)
+                        value = (value + displacement) & ((1 << 64)-1)
+                        signed = value if value < 1 << 63 else value - (1 << 64)
+                        counts['literal_disp32_candidates' if -(1 << 31) <= signed < 1 << 31
+                               else 'literal_out_of_range'] += 1
+            index += 2
+        if counts:
+            rows.append(dict(function=name, **counts))
+    return dict(object=str(path), functions=rows)
+
+
+def folding_report(root):
+    paths = sorted(root.glob('*/program.o'))
+    with ThreadPoolExecutor(max_workers=os.cpu_count()) as pool:
+        objects = list(pool.map(address_folds, paths))
+    total = collections.Counter()
+    for obj in objects:
+        for row in obj['functions']:
+            total.update({key: value for key, value in row.items() if key != 'function'})
+    return dict(objects_scanned=len(paths), totals=dict(total),
+                objects=[obj for obj in objects if obj['functions']],
+                limits='Adjacent same-register loads only; branch targets excluded. Symbolic candidates need relocation and range handling. No code is changed, and no speedup or equivalence is measured.')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('native', type=Path)
-    parser.add_argument('aot', type=Path)
+    parser.add_argument('native', type=Path, nargs='?')
+    parser.add_argument('aot', type=Path, nargs='?')
     parser.add_argument('--out', type=Path)
+    parser.add_argument('--objects', type=Path, help='scan retained unit program.o files for address-load folds')
     args = parser.parse_args()
+    if args.objects:
+        result = folding_report(args.objects)
+        if args.out:
+            args.out.mkdir(parents=True, exist_ok=True)
+            (args.out/'address-folding.json').write_text(json.dumps(result, indent=2)+'\n')
+        print(json.dumps({key:value for key,value in result.items() if key != 'objects'}))
+        return
+    if not args.native or not args.aot:
+        parser.error('native and aot images are required without --objects')
     result = {}
     for label, functions in (('read', READ), ('fork', FORK)):
         native = counts(args.native, functions)

@@ -1,0 +1,11 @@
+# PERF uses the shared tree runner; these targets do not rebuild Source.
+# MAKEFILES=$PWD/experiments/perf/attribution/perf.mk is read before tree.mk.
+PERF_RUN ?= $(shell date -u +%Y%m%dT%H%M%SZ)
+.PHONY: perf-address-candidates perf-pairs perf-bodies
+perf-address-candidates:
+	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/addressing.py --objects $(T)/units --out $(T)/raw/attribution/$(PERF_RUN)/address-candidates
+perf-bodies:
+	$(PYTHON) tools/aot/compare_bodies.py $(T)/inputs/native.vmlinux $(T)/inputs/aot.vmlinux $(T)/inputs/feature-bits.tsv --manifest $(T)/inputs/export/bound-manifest.json --out $(T)/raw/attribution/$(PERF_RUN)/bodies
+perf-pairs:
+	$(PYTHON) experiments/perf/attribution/pairs.py --tree $(T) --run $(PERF_RUN)-fork --pairs 10 --cpus 0-3
+	$(PYTHON) experiments/perf/attribution/syscalls.py --tree $(T) --run $(PERF_RUN)-syscalls --cycles 10 --cpus 0-3
