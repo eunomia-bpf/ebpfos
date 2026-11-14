@@ -159,7 +159,7 @@ def database_metrics(text, expected):
     if completed != expected:
         raise ValueError(f'YCSB completed {completed} of {expected} operations')
     rate = float(re.search(r'Run throughput\(ops/sec\):\s+([\d.eE+-]+)', text)[1])
-    groups = re.findall(r'\[READ:[^\]]*\b99=([\d.eE+-]+)', text)
+    groups = re.findall(r'\[READ:[^\]]*?\s99=([\d.eE+-]+)', text)
     return [('throughput', rate, 'ops/s'), ('read_p99', float(groups[-1]), 'us'),
             ('read_errors', 0, 'operations')]
 

@@ -29,6 +29,25 @@ application. Existing nice/affinity/cgroup controls must be compared where
 available, so replacing a knob does not become a novelty claim. Application
 availability alone does not admit a scientifically empty policy swap.
 
+The 2-million-record Native calibration uses 2 GiB guest RAM, 4 vCPUs,
+64 MiB LevelDB cache and uncompressed 1,000-byte values. It completes
+2 million successful reads in 280.73 s at 7,124.22 operations/s; actual YCSB
+p99 is 5,517.31 us. Redis completes 12,041,482 requests at 200,690.86
+operations/s and p99 0.391 ms, with zero terminal/connection errors.
+The 60.23 s overlap covers 99.98% of Redis but 21.45% of the database run.
+The database aggregate therefore mixes co-located and solo periods; this is
+duration/cache-pressure calibration, excluded from the policy comparison.
+Database integrity scans report zero failed tables before and after.
+An opt-in kernel profile will identify exercised shared paths during the
+initial concurrent interval; QMP snapshots have no task attribution.
+
+The result extract uses the whitespace-delimited YCSB histogram token
+`99=` for p99. The previous word-boundary expression could match the suffix
+of `99.99=`; all thirteen previously published database/peer p99 values are
+re-extracted from retained logs. Derived historical baseline/diagnostic CSVs
+predating this parser correction carry the old percentile; use the corrected
+tracked extract or re-summarize the raw logs with the current driver.
+
 ## Q3: database files with a different read policy
 
 Use LevelDB with upstream YCSB C, four client threads, on an ext4 data disk.
