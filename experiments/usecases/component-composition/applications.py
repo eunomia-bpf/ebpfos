@@ -25,41 +25,63 @@ trees are extracted under --output/_build so nothing is fetched twice.
 import argparse
 import json
 import multiprocessing
+from multiprocessing.pool import ThreadPool
 import os
 from pathlib import Path
 import shutil
 import subprocess
+import threading
 import sys
 
-# name -> (tarball, extracted dir prefix, build command as a shell script body)
-# Each body runs with cwd = the extracted tree and must leave the binary at $OUT/name.
+# Every body runs with cwd = the extracted tree, must leave its binary at $OUT/name,
+# and may use $JOBS and $UAPI (see musl_includes below).
+#
+# musl-gcc compiles with -nostdinc, so it sees only its own headers: it has no
+# linux/ or asm/ UAPI headers at all, and glibc's crypt.h pulls glibc's
+# sys/cdefs.h. Adding glibc's arch include dir wholesale breaks musl (its
+# sys/types.h then wants __time64_t), so the farm holds exactly the UAPI trees
+# plus a crypt.h stub. nginx includes crypt.h unconditionally and only uses it
+# for basic auth, which the stub satisfies.
+#
+# nginx validates --with-ld-opt and rejects a bare -static; -Wl,-static passes
+# and, with -no-pie, produces a static executable. Its cc-opt -static alone
+# does not reach the link line.
 PROGRAMS = {
     'nginx': ('nginx.tar.gz', 'nginx-', r'''
-./configure --with-cc=/usr/bin/musl-gcc --with-ld-opt='-static' \
+./configure --with-cc=/usr/bin/musl-gcc --with-cc-opt="-isystem $UAPI" \
+  --with-ld-opt='-Wl,-static -no-pie' \
   --without-http_rewrite_module --without-http_gzip_module \
   --prefix=/usr/local/nginx --with-http_stub_status_module > configure.log 2>&1 &&
 make -j"$JOBS" > make.log 2>&1 && cp objs/nginx "$OUT/nginx"
 '''),
     'redis-server': ('redis.tar.gz', 'redis-', r'''
 make -j"$JOBS" MALLOC=libc CC=/usr/bin/musl-gcc \
-  LDFLAGS='-static' redis-server > make.log 2>&1 && cp src/redis-server "$OUT/redis-server"
+  CFLAGS="-isystem $UAPI" LDFLAGS='-static -no-pie' \
+  redis-server > make.log 2>&1 && cp src/redis-server "$OUT/redis-server"
 '''),
     'redis-benchmark': ('redis.tar.gz', 'redis-', r'''
 make -j"$JOBS" MALLOC=libc CC=/usr/bin/musl-gcc \
-  LDFLAGS='-static' redis-benchmark > make-bench.log 2>&1 && cp src/redis-benchmark "$OUT/redis-benchmark"
+  CFLAGS="-isystem $UAPI" LDFLAGS='-static -no-pie' \
+  redis-benchmark > make-bench.log 2>&1 && cp src/redis-benchmark "$OUT/redis-benchmark"
 '''),
     'sqlite3': ('sqlite.tar.gz', 'sqlite-autoconf-', r'''
-./configure CC=/usr/bin/musl-gcc CFLAGS='-O2 -static' \
-  --disable-shared --enable-static > configure.log 2>&1 &&
+./configure CC=/usr/bin/musl-gcc CFLAGS="-O2 -isystem $UAPI" \
+  LDFLAGS='-all-static -no-pie' --disable-shared --enable-static > configure.log 2>&1 &&
 make -j"$JOBS" > make.log 2>&1 && cp sqlite3 "$OUT/sqlite3"
 '''),
+    # wrk bundles its own OpenSSL and LuaJIT and must build both; with musl-gcc
+    # its OpenSSL pulls gcc's libgcc_eh.a, whose _Unwind_Find_FDE wants
+    # _dl_find_object from the glibc loader, so wrk is built with gcc -static.
+    # obj/lib must be named explicitly: overriding LDFLAGS drops wrk's own -L.
     'wrk': ('wrk.tar.gz', 'wrk-', r'''
-make -j"$JOBS" CC=/usr/bin/musl-gcc LDFLAGS='-static' > make.log 2>&1 &&
+make -j"$JOBS" CC=gcc LDFLAGS='-static -no-pie -Lobj/lib' > make.log 2>&1 &&
 cp wrk "$OUT/wrk"
 '''),
+    # PostgreSQL wants glibc for its NSS and locale paths, so it is built with
+    # gcc -static rather than musl; that needs no farm and no crypt.h stub.
     'postgres': ('pg.tar.bz2', 'postgresql-', r'''
 ./configure --without-readline --without-zlib --disable-shared \
-  CFLAGS='-O2 -static' LDFLAGS='-static' > configure.log 2>&1 &&
+  CFLAGS='-O2' LDFLAGS='-static -no-pie' > configure.log 2>&1 &&
 make -j"$JOBS" -C src/backend > make-backend.log 2>&1 &&
 make -j"$JOBS" -C src/bin/pgbench > make-pgbench.log 2>&1 &&
 make -j"$JOBS" -C src/bin/initdb > make-initdb.log 2>&1 &&
@@ -71,18 +93,69 @@ cp src/bin/pg_ctl/pg_ctl "$OUT/pg_ctl"
 '''),
 }
 
+CRYPT_STUB = '''#ifndef _CRYPT_H
+#define _CRYPT_H
+#ifdef __cplusplus
+extern "C" {
+#endif
+struct crypt_data { int initialized; char __buf[256]; };
+char *crypt(const char *key, const char *salt);
+char *crypt_r(const char *key, const char *salt, struct crypt_data *data);
+void encrypt(char block[64], int edflag);
+void setkey(const char *key);
+#ifdef __cplusplus
+}
+#endif
+#endif
+'''
+
+
+def musl_includes(root):
+    """The UAPI trees musl lacks, plus a crypt.h stub, as one include root.
+
+    Symlinks, not copies: /usr/include/linux is large and no build writes here."""
+    for name, source in (('linux', '/usr/include/linux'),
+                         ('asm', '/usr/include/x86_64-linux-gnu/asm'),
+                         ('asm-generic', '/usr/include/asm-generic')):
+        directory = root/name
+        directory.mkdir(parents=True, exist_ok=True)
+        for header in Path(source).iterdir():
+            target = directory/header.name
+            try:
+                target.symlink_to(header)
+            except FileExistsError:
+                pass  # another thread made it; the same header either way
+    (root/'crypt.h').write_text(CRYPT_STUB)
+    return root
+
+
+_extract_locks = {}
+_extract_guard = threading.Lock()
+
+
+def _lock_for(tarball):
+    with _extract_guard:
+        return _extract_locks.setdefault(str(tarball), threading.Lock())
+
 
 def extract(tarball, prefix, build):
-    matches = sorted(p for p in build.iterdir() if p.is_dir() and p.name.startswith(prefix))
-    if matches:
+    """Extract once per tarball, whatever the number of threads.
+
+    Two programs can share a tarball (redis-server and redis-benchmark), and two
+    different tarballs unpack into the same directory, so an unsynchronised
+    extract lets one thread return a directory another thread is still filling
+    (2026-11-14: the redis tree disappeared under its own build)."""
+    with _lock_for(tarball):
+        matches = sorted(p for p in build.iterdir() if p.is_dir() and p.name.startswith(prefix))
+        if matches:
+            return matches[0]
+        flags = ['-xjf', str(tarball)] if str(tarball).endswith('.bz2') else ['-xzf', str(tarball)]
+        subprocess.run(['tar', *flags, '-C', str(build)], check=True,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
+        matches = sorted(p for p in build.iterdir() if p.is_dir() and p.name.startswith(prefix))
+        if not matches:
+            raise RuntimeError('%s: no %s* directory after extract' % (tarball, prefix))
         return matches[0]
-    flags = ['-xjf', str(tarball)] if str(tarball).endswith('.bz2') else ['-xzf', str(tarball)]
-    subprocess.run(['tar', *flags, '-C', str(build)], check=True,
-                   stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
-    matches = sorted(p for p in build.iterdir() if p.is_dir() and p.name.startswith(prefix))
-    if not matches:
-        raise RuntimeError('%s: no %s* directory after extract' % (tarball, prefix))
-    return matches[0]
 
 
 def build_one(name, sources, output, jobs):
@@ -97,9 +170,16 @@ def build_one(name, sources, output, jobs):
         tree = extract(tarball, prefix, build)
     except (RuntimeError, subprocess.CalledProcessError) as error:
         return name, dict(ok=False, reason='extract: %s' % error)
-    env = dict(os.environ, OUT=str(output), JOBS=str(jobs), PATH='/usr/bin:/bin')
-    done = subprocess.run(['sh', '-c', 'set -e\n' + body], cwd=tree, env=env,
-                          capture_output=True, text=True)
+    # The build may share its tree with another program (redis-server and
+    # redis-benchmark build from one source directory), so it runs under the same
+    # per-tarball lock as the extract. The farm is shared and each symlink is
+    # created only when absent.
+    uapi = musl_includes(build/'uapi')
+    env = dict(os.environ, OUT=str(output), JOBS=str(jobs), UAPI=str(uapi),
+               PATH='/usr/bin:/bin')
+    with _lock_for(tarball):
+        done = subprocess.run(['sh', '-c', 'set -e\n' + body], cwd=tree, env=env,
+                              capture_output=True, text=True)
     binary = output/name
     log = (done.stdout or '') + (done.stderr or '')
     if done.returncode or not binary.is_file():
@@ -121,7 +201,7 @@ def main():
         raise SystemExit('unknown program(s): ' + ', '.join(unknown))
     args.output.mkdir(parents=True, exist_ok=True)
     reports = {}
-    with multiprocessing.pool.ThreadPool(len(names)) as pool:
+    with ThreadPool(len(names)) as pool:
         futures = [pool.apply_async(build_one, (n, args.sources, args.output, args.jobs))
                    for n in names]
         for future in futures:
