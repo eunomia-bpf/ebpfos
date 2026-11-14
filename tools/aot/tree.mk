@@ -68,8 +68,15 @@ features: $(T)/features.stamp
 $(T)/features.stamp: $(IN)/native.bzImage $(IN)/native.vmlinux
 	mkdir -p $(T)/features.capture
 	$(PYTHON) tools/compiler.py sections capture-features $(IN)/native.bzImage $(IN)/native.vmlinux $(T)/features.capture
-	cmp -s $(T)/features.capture/feature-bits.tsv $(IN)/feature-bits.tsv || cp $(T)/features.capture/feature-bits.tsv $(IN)/feature-bits.tsv
-	touch $@
+	@# A rebuilt native image whose feature bits are identical changes no fact a
+	# lowerer reads, so the stamp keeps its time and nothing downstream reruns.
+	# Touching it unconditionally made every native relink re-extract and
+	# re-verify all 29,422 definitions (operator: 为啥任何改动都要把三步全部重跑一遍?).
+	@if cmp -s $(T)/features.capture/feature-bits.tsv $(IN)/feature-bits.tsv; then \
+	  :; \
+	else \
+	  cp $(T)/features.capture/feature-bits.tsv $(IN)/feature-bits.tsv; touch $@; \
+	fi
 
 # units.mk decides which units to lower; compilation.json changes only when a
 # unit's result does. Each stage recipe depends on the tree's kernel.config,
