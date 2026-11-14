@@ -1973,3 +1973,5 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-14 about 21:25Z: "以及我们是不是得做一些, 传统 ebpf 做不到的? 比如说调度这种做得到的就是不重要的? 3/4 是不是变成重复的了?"
 
 - 2026-11-14 about 21:40Z (quoting the coordinator's "传统 eBPF 做不到" standard and the five OSDI-level points): "我们批准过的符合 [quoted standard] 这些要求吗? 这些要求必须记录下来."
+
+- 2026-11-14 about 21:45Z: "现有的别的工作能做到啥? 不能做到啥? 包括 exokernel, theseus"
