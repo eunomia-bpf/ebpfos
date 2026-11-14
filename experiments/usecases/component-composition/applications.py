@@ -77,15 +77,22 @@ make -j"$JOBS" > make.log 2>&1 && cp sqlite3 "$OUT/sqlite3"
 make -j"$JOBS" CC=gcc LDFLAGS='-static -no-pie -Lobj/lib' > make.log 2>&1 &&
 cp wrk "$OUT/wrk"
 '''),
-    # PostgreSQL wants glibc for its NSS and locale paths, so it is built with
-    # gcc -static rather than musl; that needs no farm and no crypt.h stub.
+    # PostgreSQL wants glibc for NSS and locale, so gcc -static, no farm. Its
+    # subdirectory makefiles need src/common, src/port and src/timezone built
+    # first (and generated-headers for the backend), and with -static in LDFLAGS
+    # the shared-library links fail; none of them is needed, so the client tools
+    # are built with -o submake-libpq against the libpq.a that does build.
     'postgres': ('pg.tar.bz2', 'postgresql-', r'''
-./configure --without-readline --without-zlib --disable-shared \
-  CFLAGS='-O2' LDFLAGS='-static -no-pie' > configure.log 2>&1 &&
+./configure --without-readline --without-zlib --without-icu --without-perl \
+  --without-python CFLAGS='-O2' LDFLAGS='-static -no-pie' > configure.log 2>&1 &&
+make -j"$JOBS" -C src/common > make-common.log 2>&1 &&
+make -j"$JOBS" -C src/port > make-port.log 2>&1 &&
+make -j"$JOBS" -C src/timezone > make-timezone.log 2>&1 &&
 make -j"$JOBS" -C src/backend > make-backend.log 2>&1 &&
-make -j"$JOBS" -C src/bin/pgbench > make-pgbench.log 2>&1 &&
-make -j"$JOBS" -C src/bin/initdb > make-initdb.log 2>&1 &&
-make -j"$JOBS" -C src/bin/pg_ctl > make-pgctl.log 2>&1 &&
+make -j"$JOBS" -C src/interfaces/libpq libpq.a > make-libpq.log 2>&1 &&
+make -o submake-libpq -j"$JOBS" -C src/bin/pgbench > make-pgbench.log 2>&1 &&
+make -o submake-libpq -j"$JOBS" -C src/bin/initdb > make-initdb.log 2>&1 &&
+make -o submake-libpq -j"$JOBS" -C src/bin/pg_ctl > make-pgctl.log 2>&1 &&
 cp src/backend/postgres "$OUT/postgres" &&
 cp src/bin/pgbench/pgbench "$OUT/pgbench" &&
 cp src/bin/initdb/initdb "$OUT/initdb" &&
@@ -200,6 +207,9 @@ def main():
     if unknown:
         raise SystemExit('unknown program(s): ' + ', '.join(unknown))
     args.output.mkdir(parents=True, exist_ok=True)
+    # Built once, before any build thread: a program that configures while the farm
+    # is still filling sees "C compiler cannot create executables" (2026-11-14).
+    musl_includes(args.output/'_build'/'uapi')
     reports = {}
     with ThreadPool(len(names)) as pool:
         futures = [pool.apply_async(build_one, (n, args.sources, args.output, args.jobs))
