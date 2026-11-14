@@ -48,7 +48,11 @@ struct entry {
  struct object *object;
  char *program, *target;
  unsigned tier;      /* the manifest's verdict: the measurement's label */
- unsigned kernel_tier;   /* what the load answered; equal to tier on an old image */
+ /* What the kernel actually ran, read from bpf_prog_info after the load.
+  * Since every definition loads trusted (docs/design/changes.md, 2026-11-14),
+  * this differs from `tier` for a definition the exporter marked verified.
+  * The receipt keeps both: the label is the ledger, this is what executed. */
+ unsigned execution_tier;
  enum bpf_prog_type program_type;
  enum bpf_attach_type attach_type;
  uint32_t program_flags, attach_id;
@@ -303,7 +307,7 @@ static int read_plan(const char *path)
   entries[count] = (struct entry){.object = object, .program = strdup(field[1]),
                  .target = strdup(field[2]), .tier = tier, .automatic = automatic,
                  .target_id = target_id, .table_only = table_only, .fd = -1,
-                 .kernel_tier = tier, .load_index = load_index};
+                 .execution_tier = tier, .load_index = load_index};
   ++count;
   if (!entries[count-1].program || !entries[count-1].target) {rc = -ENOMEM;break;}
  }
@@ -596,12 +600,12 @@ static int load_object_attempt(struct object *object)
   struct entry *entry = &entries[i];
   if (entry->object != object) continue;
   struct entry *loaded = &entries[entry->load_index];
-  /* Every definition loads trusted now, so the kernel's own tier carries no
-   * distinction: keep the manifest's verdict, which is the measurement's
-   * verified/trusted split (docs/measurement.md). This line used to copy the
-   * kernel's answer over it, which after the trusted-load change would report
-   * every definition as trusted and lose the split. */
-  entry->kernel_tier = loaded->tier;
+  /* entry->tier is the manifest's verdict, which the measurement reports by
+  * name (docs/measurement.md) and which therefore stays the label. What the
+  * kernel actually ran is read below from bpf_prog_info, since those two now
+  * differ for every definition the exporter marked verified. Before this, the
+  * receipt called the label the loaded tier, so a trusted execution of a
+  * verified-labelled body was counted as "verified loaded" (USECASE, 18:40). */
   entry->program_type = loaded->program_type;entry->attach_type = loaded->attach_type;
   entry->program_flags = loaded->program_flags;entry->attach_id = loaded->attach_id;
   entry->prototype_entry_changed = loaded->prototype_entry_changed;
@@ -617,6 +621,13 @@ static int load_object_attempt(struct object *object)
   struct bpf_prog_info info = {};uint32_t size = sizeof(info);
   if (bpf_prog_get_info_by_fd(entry->fd, &info, &size)) return -errno;
 
+  /* The kernel's answer, not the manifest's label: BPF_PROG_INFO carries the
+   * tier the program actually runs at, which is what a receipt about execution
+   * must report. The `loaded` line below already prints this same value. */
+  entry->execution_tier = info.tier == BPF_PROG_TIER_TRUSTED
+                          ? BPF_PROG_TIER_TRUSTED : BPF_PROG_TIER_VERIFIED;
+  /* Every entry of this object shares the object's programs, so a non-first
+   * row must record its tier too; the printf below stays first-row only. */
   entry->program_id = info.id;
   if (!info.jited_prog_len) {
    object->native_error = -EOPNOTSUPP;

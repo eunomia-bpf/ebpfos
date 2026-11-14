@@ -170,6 +170,9 @@ def main():
                         help='seconds into the window for the first container')
     parser.add_argument('--switch-all', type=int, default=60,
                         help='seconds into the window for the second container')
+    parser.add_argument('--image-link', type=Path, default=None,
+                        help='loader to publish with (default: the tree\'s built '
+                             'toolchain/llvm-bpf/bin/image-link)')
     parser.add_argument('--memory', type=int, default=2048)
     parser.add_argument('--disk', default=None,
                         help='the ext4 disk the document roots live on '
@@ -228,7 +231,7 @@ def main():
         if not source.is_file():
             raise SystemExit('%s lacks %s; build the base first' % (args.applications, name))
         files[name] = source
-    image_link = tree/'toolchain/llvm-bpf/bin/image-link'
+    image_link = args.image_link or tree/'toolchain/llvm-bpf/bin/image-link'
     if not image_link.is_file():
         raise SystemExit('%s is missing; the tree is not built' % image_link)
     files['image-link'] = image_link
