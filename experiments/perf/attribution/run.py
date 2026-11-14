@@ -87,6 +87,7 @@ def main():
     parser.add_argument('--count', type=int, help='loop count; nginx uses timed seconds (default120)')
     parser.add_argument('--applications',type=Path,help='shared static bundle for nginx')
     parser.add_argument('--cpus',default='0-3')
+    parser.add_argument('--resume',action='store_true',help='reanalyze retained RIP samples; run missing arms')
     parser.add_argument('--samples', type=int, default=400)
     parser.add_argument('--interval', type=float, default=0.1)
     parser.add_argument('--delay', type=float, default=3)
@@ -106,37 +107,42 @@ def main():
         launch=nginx_launch(count)
     else:
         launch = LAUNCH.format(loop=LOOPS[args.workload].format(count=count), count=count)
-    record_inputs(tree,args.out,args.cpus,extra=(Path(__file__),*files.values()))
-    subprocess.run(['bash', '-n'], input=launch, text=True, check=True)
-    rips, stop, started = [], threading.Event(), threading.Event()
-    serial_seen=bytearray()
-    def serial_callback(process, data):
-        serial_seen.extend(data)
-        if b'PERF_ATTRIBUTION_START' in serial_seen:
-            started.set()
-        del serial_seen[:-256]
-    def collect(socket):
-        if args.workload=='nginx':
-            while not stop.is_set() and not started.wait(.5):
-                pass
-        if not stop.is_set():
-            sample_rips(socket,args.samples,args.delay,rips,stop,args.interval)
-    with tempfile.TemporaryDirectory(prefix='attribution-', dir='/var/tmp') as control:
-        socket = Path(control)/'control'
-        sampler = threading.Thread(target=collect, daemon=True,args=(socket,))
-        sampler.start()
-        work = Path(control)/'work'
-        work.mkdir()
-        try:
-            guest(work, args.out, image, files, launch, 'run',
-                  memory_mib=2048, timeout_seconds=args.timeout, retire_staging=False,staging_root=args.out/'staging',
-                  on_serial=serial_callback if args.workload=='nginx' else None,
-                  extra_qemu_args=['-qmp', f'unix:{socket},server=on,wait=off'])
-        finally:
-            stop.set()
-            sampler.join(timeout=30)
-    kallsyms = args.out/'kallsyms'
-    kallsyms.write_bytes(gzip.decompress((args.out/'run/kallsyms.gz').read_bytes()))
+    replay=args.resume and (args.out/'rips-raw.txt').is_file()
+    if replay:
+        rips=[int(line,16) for line in (args.out/'rips-raw.txt').read_text().splitlines()]
+        kallsyms=args.out/'kallsyms'
+    else:
+        record_inputs(tree,args.out,args.cpus,extra=(Path(__file__),*files.values()))
+        subprocess.run(['bash', '-n'], input=launch, text=True, check=True)
+        rips, stop, started = [], threading.Event(), threading.Event()
+        serial_seen=bytearray()
+        def serial_callback(process, data):
+            serial_seen.extend(data)
+            if b'PERF_ATTRIBUTION_START' in serial_seen:
+                started.set()
+            del serial_seen[:-256]
+        def collect(socket):
+            if args.workload=='nginx':
+                while not stop.is_set() and not started.wait(.5):
+                    pass
+            if not stop.is_set():
+                sample_rips(socket,args.samples,args.delay,rips,stop,args.interval)
+        with tempfile.TemporaryDirectory(prefix='attribution-', dir='/var/tmp') as control:
+            socket = Path(control)/'control'
+            sampler = threading.Thread(target=collect, daemon=True,args=(socket,))
+            sampler.start()
+            work = Path(control)/'work'
+            work.mkdir()
+            try:
+                guest(work, args.out, image, files, launch, 'run',
+                      memory_mib=2048, timeout_seconds=args.timeout, retire_staging=False,staging_root=args.out/'staging',
+                      on_serial=serial_callback if args.workload=='nginx' else None,
+                      extra_qemu_args=['-qmp', f'unix:{socket},server=on,wait=off'])
+            finally:
+                stop.set()
+                sampler.join(timeout=30)
+        kallsyms = args.out/'kallsyms'
+        kallsyms.write_bytes(gzip.decompress((args.out/'run/kallsyms.gz').read_bytes()))
     starts, names = symbols_of(kallsyms=kallsyms)
     import bisect
     from collections import Counter
@@ -144,7 +150,8 @@ def main():
     for rip in rips:
         index = bisect.bisect_right(starts, rip) - 1
         counts[names[index] if index >= 0 else hex(rip)] += 1
-    (args.out/'rips-raw.txt').write_text(''.join('%x\n' % rip for rip in rips))
+    if not replay:
+        (args.out/'rips-raw.txt').write_text(''.join('%x\n' % rip for rip in rips))
     with (args.out/'rips.csv').open('w', newline='') as stream:
         writer = csv.writer(stream)
         writer.writerow(['symbol', 'samples'])
@@ -153,9 +160,10 @@ def main():
     busy = Counter({name: n for name, n in counts.items() if name not in idle})
     if args.workload=='nginx':
         text=gzip.decompress((args.out/'run/nginx.txt.gz').read_bytes()).decode()
-        result=re.search(r'(\d+) requests in ([\d.]+)s',text)
-        elapsed=(result[1],'0',result[2])
-        if not started.is_set() or not rips:
+        responses=int(re.search(r'(\d+) requests in ',text)[1])
+        rate=float(re.search(r'Requests/sec:\s+([\d.]+)',text)[1])
+        elapsed=(str(responses),'0',str(responses/rate))
+        if not rips or (not replay and not started.is_set()):
             raise ValueError('nginx timed phase produced no RIP samples')
     else:
         elapsed = gzip.decompress((args.out/'run/elapsed.gz').read_bytes()).decode().split()
@@ -163,7 +171,7 @@ def main():
     (args.out/'elapsed.txt').write_text('%s work units in %.2f s: %.2f us per unit (instrumented)\n' % (elapsed[0], seconds, seconds*1e6/int(elapsed[0])))
     print(json.dumps(dict(image=str(image), workload=args.workload, rips=len(rips), busy=sum(busy.values()),
                           user_or_unknown_samples=sum(n for name,n in counts.items() if name.startswith('0x')),
-                          instrumented=True,
+                          instrumented=True,replayed=replay,
                           iterations=int(elapsed[0]), seconds=seconds,
                           top=busy.most_common(15))))
 

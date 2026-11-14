@@ -24,5 +24,5 @@ perf-applications:
 # QMP samples start at the real timed wrk phase; these are attribution, not Q5 timing.
 .PHONY: perf-nginx-attribution
 perf-nginx-attribution:
-	$(PYTHON) experiments/perf/attribution/run.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/native --image native --workload nginx --applications $(PERF_APPLICATIONS) --count 120 --samples 600 --interval 0.1 --delay 0 --cpus 0-3
-	$(PYTHON) experiments/perf/attribution/run.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/aot --image aot --workload nginx --applications $(PERF_APPLICATIONS) --count 120 --samples 600 --interval 0.1 --delay 0 --cpus 0-3
+	$(PYTHON) experiments/perf/attribution/run.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/native --image native --workload nginx --applications $(PERF_APPLICATIONS) --count 120 --samples 600 --interval 0.1 --delay 0 --cpus 0-3 $(if $(PERF_RESUME),--resume,)
+	$(PYTHON) experiments/perf/attribution/run.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/aot --image aot --workload nginx --applications $(PERF_APPLICATIONS) --count 120 --samples 600 --interval 0.1 --delay 0 --cpus 0-3 $(if $(PERF_RESUME),--resume,)
