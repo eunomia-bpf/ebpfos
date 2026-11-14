@@ -98,30 +98,26 @@ int main(int argc, char **argv)
 		perror(path);
 		return 1;
 	}
+	/* The writer laps a STATIONARY iterator. A full lap at this run's rate is
+	 * ~2,346 entries / ~6,700 per second, i.e. ~0.35 s, so holding still for
+	 * 0.5 s inside one open guarantees the lap that rb_iter_reset reacts to.
+	 * Reading continuously, which every earlier shape did, moves the iterator
+	 * along with the writer and never gets lapped.
+	 *
+	 * Per repetition: read one chunk to place the iterator, sit still, read
+	 * one more chunk. The pair is the state the two bodies differ about --
+	 * buggy clears missed_events on the first peek, so the second chunk
+	 * reports nothing that the lap set in between. */
 	for (i = 0; i < reps; ++i) {
 		ssize_t n;
 		long lost_first = 0, lost_second = 0;
+		struct timespec rest = {0, 500 * 1000 * 1000};
 
-		/* One chunk per pass, NO rewind: the reader stays behind the
-		 * writer by construction, which is the only state in which the
-		 * writer can lap the iterator and rb_iter_reset can set
-		 * missed_events. Measured both ways (jobs 940, 941): draining to
-		 * EOF keeps the iterator at the head, so a 20 ms pause adds ~160
-		 * entries to a 2,318-entry buffer and never laps it; that shape
-		 * reported 0 on both sides while a single full read taken just
-		 * before reported 1 at the buffer's tail.
-		 *
-		 * Two chunks per repetition keeps the per-pass pair the two
-		 * bodies differ about: under the buggy body the first chunk
-		 * reports and clears, the second reports nothing. */
 		n = read(fd, buffer, CHUNK);
 		if (n > 0)
 			lost_first = count_lost(buffer, (size_t)n);
 
-		{
-			struct timespec pause = {0, 20 * 1000 * 1000};
-			nanosleep(&pause, NULL);
-		}
+		nanosleep(&rest, NULL);
 
 		n = read(fd, buffer, CHUNK);
 		if (n > 0)
@@ -129,6 +125,7 @@ int main(int argc, char **argv)
 
 		printf("%s %d %ld %ld\n", tag, i, lost_first, lost_second);
 		fflush(stdout);
+
 
 		snprintf(out, sizeof(out), "%s/%s-%d.txt", dir, tag, i);
 		if (!lost_first && !lost_second) {
