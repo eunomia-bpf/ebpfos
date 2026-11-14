@@ -9,6 +9,7 @@ so cost ratios above one always mean a slowdown. Raw rates remain available.
 import argparse
 import csv
 import gzip
+import hashlib
 import json
 import re
 import statistics
@@ -23,6 +24,7 @@ from tools.kvm_guest import guest
 
 SETUP = '''exec 2>/output/controller.stderr
 set -e
+uname -a > /output/uname
 /bin/busybox mkdir -p /tmp /dev/shm
 /bin/busybox mount -t tmpfs none /tmp
 /bin/busybox mount -t tmpfs none /dev/shm
@@ -220,6 +222,8 @@ def main():
     parser.add_argument('--base-receipt',type=Path,help='CORE guest-userspace build receipt to retain with inputs')
     parser.add_argument('--summarize-only',action='store_true')
     args=parser.parse_args()
+    if len(args.apps)!=len(set(args.apps)):
+        parser.error('each application may be selected only once')
     if min(args.pairs,args.duration,args.warmup,args.redis_requests)<=0:
         parser.error('pair and workload counts must be positive')
     tree=args.tree.resolve();raw=tree/'raw/attribution'/args.run
@@ -238,6 +242,11 @@ def main():
         if args.base_receipt:
             extra.append(args.base_receipt)
         record_inputs(tree,raw,args.cpus,extra=extra)
+        metadata=json.loads((raw/'inputs.json').read_text())
+        expected_images={image:next(r['sha256'] for r in metadata['artifacts']
+                                   if r['path']==str((tree/'inputs'/(image+'.bzImage')).resolve()))
+                         for image in ('native','aot')}
+    expected_base=None
     cycles=sorted(int(p.name[5:]) for p in raw.glob('cycle*') if p.is_dir() and p.name[5:].isdigit()) if args.summarize_only else range(args.pairs)
     rows=[]
     for cycle in cycles:
@@ -246,11 +255,23 @@ def main():
             out=raw/('cycle'+str(cycle))/image
             out.mkdir(parents=True,exist_ok=True)
             if not args.summarize_only:
-                guest(out,out,tree/'inputs'/(image+'.bzImage'),files,launch,image,
+                kernel=tree/'inputs'/(image+'.bzImage')
+                digest=hashlib.sha256(kernel.read_bytes()).hexdigest()
+                if digest!=expected_images[image]:
+                    raise ValueError('kernel image changed before application boot')
+                (out/'image.json').write_text(json.dumps(dict(image=image,path=str(kernel),sha256=digest))+'\n')
+                guest(out,out,kernel,files,launch,image,
                       memory_mib=2048,timeout_seconds=max(900,args.duration*len(args.apps)+600),staging_root=raw/'staging')
+                if hashlib.sha256(kernel.read_bytes()).hexdigest()!=digest:
+                    raise ValueError('kernel image changed during application boot')
                 metrics=parse(out/image,args.apps,args.database)
                 (out/'metrics.json').write_text(json.dumps(metrics,indent=2)+'\n')
             arms[image]=json.loads((out/'metrics.json').read_text())
+            identity=sorted(read(out/image,'application-sha256').splitlines())
+            if expected_base is None:
+                expected_base=identity
+            elif identity!=expected_base:
+                raise ValueError('guest application binaries changed within the paired cohort')
         native_base=read(raw/('cycle'+str(cycle))/'native/native','application-sha256')
         aot_base=read(raw/('cycle'+str(cycle))/'aot/aot','application-sha256')
         if sorted(native_base.splitlines())!=sorted(aot_base.splitlines()):
@@ -265,7 +286,7 @@ def main():
             rows.append(dict(pair=cycle,order='-'.join(order),mode=mode,unit=native['unit'],
                              native=native['value'],aot=aot['value'],rate=native['rate'],cost_ratio=cost))
         summary=checkpoint(raw,rows)
-        print(json.dumps(dict(completed_pairs=cycle+1,summary=summary)),flush=True)
+        print(json.dumps(dict(completed_pairs=len({row["pair"] for row in rows}),summary=summary)),flush=True)
 
 
 if __name__=='__main__':
