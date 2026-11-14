@@ -2812,7 +2812,11 @@ deferred_inconsistency pass   9 of 18 phases witnessed execution under their own
 So all three run-level conditions hold **per phase**, not in aggregate: no
 application restarted in any phase, no version executed outside its own cgroup
 in any phase, and every phase that had execution observed it under its own
-composition. With the pair-level conditions passing for all three components,
+composition. `judge.py` exits **2** on this run, not 0: `cells_read_full_file`
+needs a per-file arm this experiment does not compose and is reported `unknown`,
+and an undecidable condition is not a pass in the exit status either (2 unknown,
+1 a failed condition, 0 every condition decided and passing). The three
+conditions above are decided; the fourth is not, and the status says so. With the pair-level conditions passing for all three components,
 every condition the claim names is now discharged on one boot of three
 agent-written bodies.
 
