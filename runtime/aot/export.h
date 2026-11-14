@@ -63,6 +63,34 @@ static void aot_dump_export_failure(int fd, const char *program, const char *dir
 		if (out) { fwrite(btf, bytes, 1, out); fclose(out); }
 	}
 }
+/* Dump the rewritten BPF instruction stream the JIT consumed. Its branch and
+ * call offsets are instruction-relative, so two loads of one definition
+ * produce the same bytes unless a verifier pass rewrote something. */
+static inline int aot_dump_xlated(int fd, const char *program, const char *directory)
+{
+	struct bpf_prog_info info = {};
+	void *insns;
+	FILE *out;
+	char path[2048];
+	uint32_t bytes;
+
+	if (aot_prog_info(fd, &info) || !info.xlated_prog_len) return 0;
+	bytes = info.xlated_prog_len;
+	insns = malloc(bytes);
+	if (!insns) return -ENOMEM;
+	memset(&info, 0, sizeof(info));
+	info.xlated_prog_len = bytes;
+	info.xlated_prog_insns = (uintptr_t)insns;
+	if (aot_prog_info(fd, &info)) { free(insns); return -errno; }
+	snprintf(path, sizeof(path), "%s/%s.xlated", directory, program);
+	out = fopen(path, "wb");
+	if (!out) { free(insns); return -errno; }
+	if (fwrite(insns, info.xlated_prog_len, 1, out) != 1) { int error = -EIO; fclose(out); free(insns); return error; }
+	fclose(out);
+	free(insns);
+	return 0;
+}
+
 
 /* Dump this program's JIT image, byte for byte, as one file per program name.
  * Two loads of the same compiled definition can then be compared with cmp, so

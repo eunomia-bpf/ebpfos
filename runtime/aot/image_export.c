@@ -65,14 +65,16 @@ static int export_object(struct object *object, const char *directory,
 		if (entries[i].object != object) continue;
 		char label[64];
 		snprintf(label, sizeof(label), "entry-%zu", i);
-		if (!rc && dump_jited && aot_dump_jited(entries[i].fd, label, directory)) result = 1;
+		if (!rc && dump_jited && (aot_dump_jited(entries[i].fd, label, directory) || aot_dump_xlated(entries[i].fd, label, directory))) result = 1;
 		if (!rc && !diagnostic_arm && !verification_only && aot_export_fd(entries[i].fd, label, directory, records)) result = 1;
 	}
 	/* The second half of a byte comparison: the same compiled definition and
 	 * the same plan, loaded again with the one flag the image sets on every
 	 * definition and the census does not. Every other load option stays as the
 	 * first pass had it, so a byte difference between the two JIT images is
-	 * that flag's own. */
+	 * that flag's own. A JIT image also carries absolute call and data
+	 * addresses, which move with the load; the xlated instruction stream does
+	 * not, so the second pair names what the verifier emitted. */
 	if (!rc && dump_jited_pair) {
 		verify_trusted = true;
 		bpf_object__close(object->bpf);object->bpf = NULL;
@@ -81,10 +83,25 @@ static int export_object(struct object *object, const char *directory,
 		if (!rc) for (size_t i = 0; i < count; i++) if (entries[i].object == object) {
 			char label[64];
 			snprintf(label, sizeof(label), "entry-%zu-trusted", i);
-			if (aot_dump_jited(entries[i].fd, label, directory)) result = 1;
+			if (aot_dump_jited(entries[i].fd, label, directory) || aot_dump_xlated(entries[i].fd, label, directory)) result = 1;
 		}
 		verify_trusted = false;
 		fprintf(stderr, "paired trusted load\t%s\t%d\n", object->path, rc);
+		if (rc) result = 1;
+	}
+	/* A third load, this time with the flag left as the first pass had it, so
+	 * the caller can subtract load-to-load address movement from the flag's
+	 * own difference. Without it a JIT image difference cannot be attributed. */
+	if (!rc && dump_jited_pair) {
+		bpf_object__close(object->bpf);object->bpf = NULL;
+		object->data_size = 0;
+		rc = load_object(object);
+		if (!rc) for (size_t i = 0; i < count; i++) if (entries[i].object == object) {
+			char label[64];
+			snprintf(label, sizeof(label), "entry-%zu-repeat", i);
+			if (aot_dump_jited(entries[i].fd, label, directory) || aot_dump_xlated(entries[i].fd, label, directory)) result = 1;
+		}
+		fprintf(stderr, "repeated verified load\t%s\t%d\n", object->path, rc);
 		if (rc) result = 1;
 	}
 	for (size_t i = 0; i < count; i++) {

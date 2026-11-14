@@ -731,28 +731,47 @@ def jit_tier_bytes(tree, output, limit=20):
     rc = gzip.decompress((output/'run/export.rc.gz').read_bytes()).strip()
     loads = {row['function']: row for row in csv_rows(output/'run/objects/loads.csv.gz')}
     (output/'jit').mkdir(exist_ok=True)
+    kinds = ('', '-trusted', '-repeat')
     rows = []
     for index, line in enumerate(selected):
         function = line.split('\t')[2]
-        pair = {}
-        for suffix in ('', '-trusted'):
-            path = output/'run/objects'/('entry-%d%s.jited.gz' % (index, suffix))
-            pair[suffix] = path
-            target = output/'jit'/(function+('.trusted' if suffix else '.verified'))
-            target.write_bytes(gzip.decompress(path.read_bytes()))
-        same = subprocess.run(['cmp', '-s', str(pair['']), str(pair['-trusted'])]).returncode == 0
-        rows.append(dict(function=function, tier=loads.get(function, {}).get('tier', 'absent'),
-                          verified_bytes=pair[''].stat().st_size,
-                          trusted_bytes=pair['-trusted'].stat().st_size,
-                          identical=int(same)))
+        names = {}
+        for kind in kinds:
+            stem = 'entry-%d%s' % (index, kind)
+            jited = output/'run/objects'/(stem+'.jited.gz')
+            xlated = output/'run/objects'/(stem+'.xlated.gz')
+            names[kind] = stem
+            for source, suffix in ((jited, '.jited'), (xlated, '.xlated')):
+                if source.is_file():
+                    (output/'jit'/(function+('' if not kind else kind)+suffix)).write_bytes(
+                        gzip.decompress(source.read_bytes()))
+
+        def compare(left, right, suffix):
+            a, b = output/'jit'/(function+left+suffix), output/'jit'/(function+right+suffix)
+            if not (a.is_file() and b.is_file()):
+                return None
+            return int(subprocess.run(['cmp', '-s', str(a), str(b)]).returncode == 0)
+
+        rows.append(dict(
+            function=function, tier=loads.get(function, {}).get('tier', 'absent'),
+            xlated_verified=(output/'jit'/(function+'.xlated')).stat().st_size,
+            xlated_identical=compare('', '-trusted', '.xlated'),
+            repeat_xlated_identical=compare('', '-repeat', '.xlated'),
+            jited_verified=(output/'jit'/(function+'.jited')).stat().st_size,
+            jited_identical=compare('', '-trusted', '.jited'),
+            repeat_jited_identical=compare('', '-repeat', '.jited')))
     with (output/'jit-bytes.csv').open('w') as stream:
         writer = csv.DictWriter(stream, list(rows[0]), lineterminator='\n')
         writer.writeheader()
         writer.writerows(rows)
-    equal = sum(row['identical'] for row in rows)
-    print('JIT tier bytes: %d/%d definitions identical, %d differ; manifest %s'
-          % (equal, len(rows), len(rows)-equal, 'verified' if all(r['tier'] == 'verified' for r in rows) else 'mixed'),
-          flush=True)
+    done = [row for row in rows if row['xlated_identical'] is not None]
+    print('Tier bytes over %d definitions (manifest %s): xlated identical %d, '
+          'jited identical %d, repeated verified load identical %d (jited), %d (xlated)'
+          % (len(done), 'verified' if all(r['tier'] == 'verified' for r in rows) else 'mixed',
+             sum(row['xlated_identical'] for row in done),
+             sum(row['jited_identical'] for row in done),
+             sum(row['repeat_jited_identical'] or 0 for row in done),
+             sum(row['repeat_xlated_identical'] or 0 for row in done)), flush=True)
     if rc != b'0':
         raise RuntimeError('paired load exited '+rc.decode()+'; see '+str(output))
 
