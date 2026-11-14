@@ -112,6 +112,37 @@ it **in the same repetitions with the same counts** (`switched 0 0 2` beside
 difference cannot agree on every repetition, so neither ran the replacement.
 That is the measurement behind the chain above.
 
+## Why `struct_ops` does not cover this
+
+`struct_ops` binds a value to a **type**, at registration time, for every object
+of that type: `static struct bpf_struct_ops` is declared per type (e.g.
+`net/ipv4/bpf_tcp_ca.c:15`), `bpf_struct_ops_desc_init` builds the descriptor
+(`kernel/bpf/bpf_struct_ops.c:331`) and `btf.c:10925` calls it once for the
+type. A `struct_ops` map then owns one table for that type.
+
+Three consequences for this experiment:
+
+1. **Scope.** A `struct_ops` registration has no notion of a task or a cgroup.
+   "One agent runs the fixed body and another runs the old one" cannot be
+   expressed: both would share the registered table.
+2. **Type coverage.** `ring_buffer_iter_dropped` is a plain function, not a
+   callback field of any registered type, so no `struct_ops` type contains it.
+   Replacing its body is exactly what a table cannot do.
+3. **Unregistered types.** `struct_ops` needs a descriptor per type at build
+   time. A new type therefore means a kernel build, which is the thing an agent
+   changing its own kernel is supposed to avoid.
+
+The mechanism this experiment uses instead is a link whose scope is a cgroup:
+`bpf_kernel_rule_link_create` takes `target_fd` = a cgroup
+(`kernel/ebpfos/kernel_rule.c:497-505`) and stores it in `generation->scope`,
+so the change applies to the tasks in that scope and is restored when the link
+goes away. That is a scope `struct_ops` has no place for.
+
+What the runs measured is that this link publishes and restores correctly and,
+on today's image, does not reach a plain function's entry (the trusted-tier
+`attach_btf_id = 0` chain above). The scope argument stands on its own; the
+entry-binding gap is a separate, measured fact about this image.
+
 ## Running it
 
     python3 -m tools.jobs submit --kvm --lane CORE --memory-gib 6 -- \
