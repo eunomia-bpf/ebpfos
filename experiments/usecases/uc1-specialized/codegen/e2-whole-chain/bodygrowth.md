@@ -142,3 +142,49 @@ is coordinated with VERIFIED; own-definition body comparison, fixed controls,
 a rebuilt booting image and ten pinned alternating workload pairs remain the
 acceptance path. The paired workload figures in the PERF replay report remain
 historical until that path runs.
+
+### Relocation and load shapes, 2026-11-14 09:38 UTC
+
+Queue834 ran the extended generic scanner on34,644 retained unit objects,
+with7,058 function records containing adjacent address/load pairs. It finds
+13,432 pairs,108 direct-branch-target exclusions and13,324 remaining symbolic
+candidates. This input cohort differs from job806's31,886 objects; the change
+in candidate count is not an optimization delta.
+
+| Eligible symbolic input shape | Sites |
+| --- | ---: |
+| Unsigned8-bit load | 1163 |
+| Unsigned16-bit load | 62 |
+| Unsigned32-bit load | 6022 |
+| Unsigned64-bit load | 5994 |
+| Signed32-bit load | 83 |
+| Nonzero load displacement | 4748 |
+| Explicit R_BPF_64_64 relocation | 13324 |
+| Undefined target in the individual BPF object | 13324 |
+| Weak symbol binding | 1 |
+| Nondefault ELF symbol visibility | 0 |
+| Pseudo symbolic address without relocation | 0 |
+
+The five width/sign classes partition all13,324 candidates exactly. The
+32/64-bit unsigned forms account for12,016 sites. Every address has an explicit
+relocation, so the shared AOT symbol/addend resolver is the relevant integration
+point, not a literal-address encoding shortcut. Undefined in one BPF object
+means that the unit does not define its kernel target; it does not establish
+that the Native image cannot resolve it. The one weak binding still needs
+its existing GOT/PIC behavior. The4748 nonzero displacements must be combined
+with the symbol's existing addend before the final PC-relative relocation.
+
+These are input opportunities only. Indirect/recovery entries, the actual
+post-load instruction modes, source PIC handling and final relocation range
+remain obligations. This scan emits no code and measures no speed ratio.
+Raw: `TREE/raw/attribution/20261114-address-shapes/address-candidates/address-folding.json`;
+receipt `/workspaces/store/queue/job-834/trials/1794648226723642294/receipt.json`.
+The receipt's elapsed interval includes waiting for the previous tree writer.
+
+The operator's subsequent image/label separation also changes what should be
+optimized next: CORE's image will export each definition through the trusted
+load, independently of verification labels. The old397 verifier-created probe
+loads may therefore disappear without another JIT change. That is a prediction
+to check on the next actual image, not a measured count. PERF keeps the native
+probe-range-prelude proposal at analysis stage and will first inspect CORE's
+booting image and measure the existing register-allocation change.
