@@ -14,7 +14,8 @@ base and the resulting compiled units for label-only subsets and censuses.
 
 Code ownership follows docs/implementation.md. KOPS owns KOperation semantics,
 inlineasm fixtures and experiments/verifier/*/kops/. The shared CPU runner's
-claim capture was supplied to PERF and landed in 01e16e24c6. The one remaining
-recipe change has been sent to VERIFIED: in kops.mk kops-fidelity, append
-$(if $(KOPS_CLAIMS),--claims,) after --fidelity. Adoption or a clear transfer of
-that recipe part is pending; no competing implementation is introduced.
+claim capture was supplied to PERF and landed in 01e16e24c6. The KOPS-specific
+kops-fidelity caller now forwards KOPS_CLAIMS to that existing recorder's
+--claims mode. Its exact one-line patch was supplied to VERIFIED at the move;
+this scoped fixture entry belongs with KOPS's opcode checks. General verification
+and census drivers remain VERIFIED's part. No competing runner is introduced.
