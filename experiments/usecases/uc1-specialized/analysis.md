@@ -257,8 +257,8 @@ before files open: 28500.4 ops/s and p99 1168.38 us. The first candidate is
 9.96 percent faster but has a 45.5 percent worse p99 against that control;
 the second also has a worse tail. Thus the new policy has yet to establish
 a consistent advantage over existing offline tuning. The sync-only variant
-targets the retained large asynchronous windows. No AOT run is admitted by
-these preliminary numbers alone.
+targets the retained large asynchronous windows. The Native-first instruction has been followed by Native-only
+case jobs; the compiled-image controls predate that instruction.
 
 Execution loads are trusted. Independent ordinary-only proof attempts on
 both Native (909) and compiled isolation (902) reject the original at a
