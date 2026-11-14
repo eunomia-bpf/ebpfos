@@ -300,4 +300,4 @@ kops-aot-boot:
 	  --tree $(T) --irq-restore-diagnosis __down_trylock_console_sem queue_work_on \
 	  --output $(RAW)/kops-irq-restore-$(KOPS_RUN)
 	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/usecases/component-composition/rodata_probe.py \
-	  --tree $(T) --run $(KOPS_RUN) --kernel-args 'loglevel=8' --memory 8192
+	  --tree $(T) --run $(KOPS_RUN) --kernel-args 'loglevel=8' --memory 8192 $(if $(filter $(T),$(PIPELINE_LOCKED_TREE)),--tree-lock-held,)
