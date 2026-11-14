@@ -24,6 +24,10 @@ from tools.kvm_guest import guest
 
 SETUP = '''exec 2>/output/controller.stderr
 set -e
+export PATH=/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin
+for app in mkdir chown cat cp grep seq sleep dmesg su uname; do
+  if ! command -v "$app" >/dev/null 2>&1; then /bin/busybox ln -s busybox "/bin/$app"; fi
+done
 if [ ! -e /bin/sh ]; then /bin/busybox ln -s busybox /bin/sh; fi
 uname -a > /output/uname
 /bin/busybox mkdir -p /tmp /dev/shm
@@ -130,6 +134,26 @@ def launch_for(apps, database, warm, duration, requests):
     return text.replace('@WARM@', str(warm)).replace('@DURATION@', str(duration)).replace('@REQUESTS@', str(requests))
 
 
+def application_files(directory, apps, database):
+    """Map CORE's once-built bundle; reject a partial bundle before booting."""
+    groups={'nginx':('nginx','wrk'), 'redis':('redis-server','redis-cli','redis-benchmark'),
+            'database':('postgres','initdb','pg_ctl','pgbench') if database=='postgres' else ('sqlite3',)}
+    files={}
+    for app in apps:
+        for name in groups[app]:
+            path=directory/name
+            if not path.is_file():
+                raise ValueError('CORE application bundle is incomplete: '+str(path))
+            files['usr/local/bin/'+name]=path
+    if 'database' in apps and database=='postgres':
+        share=directory/'pg-share'
+        if not (share/'postgres.bki').is_file():
+            raise ValueError('CORE PostgreSQL share/bootstrap files missing: '+str(share))
+        files.update({'usr/local/share/postgresql/'+str(p.relative_to(share)):p
+                      for p in share.rglob('*') if p.is_file()})
+    return files
+
+
 def read(raw, name):
     return gzip.decompress((raw/(name+'.gz')).read_bytes()).decode()
 
@@ -221,6 +245,7 @@ def main():
     parser.add_argument('--duration',type=int,default=30)
     parser.add_argument('--warmup',type=int,default=5)
     parser.add_argument('--redis-requests',type=int,default=1000000)
+    parser.add_argument('--applications',type=Path,help='CORE once-built static binary bundle (including pg-share for PostgreSQL)')
     parser.add_argument('--base-receipt',type=Path,help='CORE guest-userspace build receipt to retain with inputs')
     parser.add_argument('--summarize-only',action='store_true')
     args=parser.parse_args()
@@ -236,6 +261,11 @@ def main():
     files={}
     if not args.summarize_only:
         launch=launch_for(args.apps,args.database,args.warmup,args.duration,args.redis_requests)
+        if args.applications:
+            files.update(application_files(args.applications.resolve(),args.apps,args.database))
+            if 'database' in args.apps and args.database=='postgres':
+                launch=launch.replace('initdb -D /tmp/pg/data','initdb -L /usr/local/share/postgresql -D /tmp/pg/data')
+                launch=launch.replace('chown -R postgres /tmp/pg', "mkdir -p /etc\n[ -f /etc/passwd ] || echo 'root:x:0:0:root:/root:/bin/sh' > /etc/passwd\ngrep -q '^postgres:' /etc/passwd || echo 'postgres:x:1000:1000:postgres:/tmp/pg:/bin/sh' >> /etc/passwd\n[ -f /etc/group ] || echo 'root:x:0:' > /etc/group\ngrep -q '^postgres:' /etc/group || echo 'postgres:x:1000:' >> /etc/group\nchown -R postgres /tmp/pg")
         subprocess.run(['bash','-n'],input=launch,text=True,check=True)
         (raw/'launch.sh').write_text(launch)
         if 'database' in args.apps and args.database=='sqlite':
@@ -243,6 +273,8 @@ def main():
         extra=[Path(__file__),raw/'launch.sh',*files.values()]
         if args.base_receipt:
             extra.append(args.base_receipt)
+        if args.applications and (args.applications/'applications.json').is_file():
+            extra.append(args.applications/'applications.json')
         record_inputs(tree,raw,args.cpus,extra=extra)
         metadata=json.loads((raw/'inputs.json').read_text())
         expected_images={image:next(r['sha256'] for r in metadata['artifacts']
