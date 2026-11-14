@@ -40,7 +40,7 @@ NGINX = '''
 command -v nginx > /output/nginx.path
 command -v wrk > /output/wrk.path
 nginx -V > /output/nginx.version 2>&1
-/bin/busybox stat -c '%n %s %Y' "$(command -v nginx)" "$(command -v wrk)" >> /output/application-files.txt
+/bin/busybox stat -c '%n %s' "$(command -v nginx)" "$(command -v wrk)" >> /output/application-files.txt
 mkdir -p /tmp/nginx/html /tmp/nginx/logs
 /bin/busybox dd if=/dev/zero of=/tmp/nginx/html/index.html bs=4096 count=1 2>/dev/null
 cat > /tmp/nginx/nginx.conf <<'CONF'
@@ -61,7 +61,7 @@ nginx -p /tmp/nginx/ -c /tmp/nginx/nginx.conf -s quit
 REDIS = '''
 for app in redis-server redis-cli redis-benchmark; do command -v "$app"; done > /output/redis.paths
 redis-server --version > /output/redis.version
-/bin/busybox stat -c '%n %s %Y' "$(command -v redis-server)" "$(command -v redis-cli)" "$(command -v redis-benchmark)" >> /output/application-files.txt
+/bin/busybox stat -c '%n %s' "$(command -v redis-server)" "$(command -v redis-cli)" "$(command -v redis-benchmark)" >> /output/application-files.txt
 mkdir -p /tmp/redis
 redis-server --bind 127.0.0.1 --port 6379 --save '' --appendonly no --daemonize yes --pidfile /tmp/redis/server.pid --dir /tmp/redis --io-threads 4 --io-threads-do-reads yes
 for attempt in $(seq 1 100); do
@@ -76,7 +76,7 @@ redis-cli -h 127.0.0.1 -p 6379 shutdown nosave
 POSTGRES = '''
 for app in initdb pg_ctl pgbench; do command -v "$app"; done > /output/database.paths
 pgbench --version > /output/database.version
-/bin/busybox stat -c '%n %s %Y' "$(command -v initdb)" "$(command -v pg_ctl)" "$(command -v pgbench)" "$(command -v postgres)" >> /output/application-files.txt
+/bin/busybox stat -c '%n %s' "$(command -v initdb)" "$(command -v pg_ctl)" "$(command -v pgbench)" "$(command -v postgres)" >> /output/application-files.txt
 mkdir -p /tmp/pg/data /tmp/pg/socket
 chown -R postgres /tmp/pg
 su -s /bin/sh -c 'initdb -D /tmp/pg/data --no-locale -A trust' postgres > /output/database-init.txt 2>&1
@@ -92,7 +92,7 @@ for log in /tmp/pgbench.*; do cp "$log" /output/; done
 SQLITE = '''
 command -v sqlite3 > /output/database.paths
 sqlite3 --version > /output/database.version
-/bin/busybox stat -c '%n %s %Y' "$(command -v sqlite3)" >> /output/application-files.txt
+/bin/busybox stat -c '%n %s' "$(command -v sqlite3)" >> /output/application-files.txt
 for client in 0 1 2 3; do
   sqlite3 /tmp/sqlite-$client.db > /output/database-prepare-$client.txt <<'SQL'
 .bail on
@@ -186,7 +186,7 @@ def application_files(directory, apps, database):
         share=directory/'pg-share'
         if not (share/'postgres.bki').is_file():
             raise ValueError('CORE PostgreSQL share/bootstrap files missing: '+str(share))
-        files.update({'usr/local/share/postgresql/'+str(p.relative_to(share)):p
+        files.update({'usr/local/share/'+str(p.relative_to(share)):p
                       for p in share.rglob('*') if p.is_file()})
     return files
 
@@ -301,7 +301,7 @@ def main():
         if args.applications:
             files.update(application_files(args.applications.resolve(),args.apps,args.database))
             if 'database' in args.apps and args.database=='postgres':
-                launch=launch.replace('initdb -D /tmp/pg/data','initdb -L /usr/local/share/postgresql -D /tmp/pg/data')
+                launch=launch.replace('initdb -D /tmp/pg/data','initdb -L /usr/local/share -D /tmp/pg/data')
                 launch=launch.replace('chown -R postgres /tmp/pg', "mkdir -p /etc\n[ -f /etc/passwd ] || echo 'root:x:0:0:root:/root:/bin/sh' > /etc/passwd\ngrep -q '^postgres:' /etc/passwd || echo 'postgres:x:1000:1000:postgres:/tmp/pg:/bin/sh' >> /etc/passwd\n[ -f /etc/group ] || echo 'root:x:0:' > /etc/group\ngrep -q '^postgres:' /etc/group || echo 'postgres:x:1000:' >> /etc/group\nchown -R postgres /tmp/pg")
         subprocess.run(['bash','-n'],input=launch,text=True,check=True)
         (raw/'launch.sh').write_text(launch)
