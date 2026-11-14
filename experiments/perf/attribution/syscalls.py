@@ -25,6 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from tools.kvm_guest import guest  # noqa: E402
+from experiments.perf.attribution.run import record_inputs  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 # Iterations per mode: enough that one call is a small part of the whole, few
@@ -163,6 +164,9 @@ def main():
                                        % repeat for repeat in range(FIO_REPEATS))
         launch = LAUNCH.format(loops=loops)
         subprocess.run(['bash', '-n'], input=launch, text=True, check=True)
+    if not args.summarize_only:
+        record_inputs(tree, raw, args.cpus, extra=(Path(__file__), HERE/'syscall-bench.c',
+                      HERE/'kv-server.c', bench, kv, body, tree/'inputs/workloads/low-level'))
     rows = []
     import gzip
     # A pair repeats with the order reversed, so a drift of the host lands on

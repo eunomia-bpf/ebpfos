@@ -17,6 +17,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
+from experiments.perf.attribution.run import record_inputs  # noqa: E402
 RUN = ROOT/'experiments/perf/attribution/run.py'
 
 
@@ -40,6 +42,7 @@ def main():
     args = parser.parse_args()
     tree = args.tree.resolve()
     raw = tree/'raw/attribution'/args.run
+    record_inputs(tree, raw, args.cpus, extra=(Path(__file__),))
     rows = []
     for pair in range(args.pairs):
         order = ('native', 'aot') if pair % 2 == 0 else ('aot', 'native')
