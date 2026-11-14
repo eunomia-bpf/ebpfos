@@ -20,10 +20,12 @@ version's JIT code executed and which task was running.
 usage: scoped.py --tree T --pair DIR/pair.json --run NAME [--rounds 2]
 """
 import argparse
+import fcntl
 import csv
 import gzip
 import json
 import re
+from datetime import datetime, timezone
 from pathlib import Path
 import subprocess
 import sys
@@ -31,6 +33,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from tools.kvm_guest import guest  # noqa: E402
+from tools.common import file_lock  # noqa: E402
 from tools.kvm_guest.observation import JitObservation  # noqa: E402
 
 WORKLOAD = r'''#!/bin/busybox sh
@@ -802,18 +805,31 @@ def main():
     # analyze report what the guest did reach - it reads each phase file as
     # optional, so a partial boot still produces observations.json.
     incomplete = None
-    try:
-        guest(out/'staging', out, tree/'inputs/aot.bzImage', files, script, 'guest',
-              # 8 GiB, not 4: the per-CPU areas sit just above the 4 GiB mark
-              # (0xffff888105b8... maps to 4187 MiB), and the witness reads
-              # current_task through the direct map with a physical read, which
-              # QEMU refuses past the end of RAM.
-              memory_mib=8192, retire_staging=True, on_serial=serial, extra_qemu_args=extra,
-              timeout_seconds=1800)
-    except RuntimeError as error:
-        if 'guest incomplete' not in str(error):
-            raise
-        incomplete = str(error)
+    # One image, named before it boots, and both under the tree's SHARED lock:
+    # a rebuild resuming after the baseline would otherwise replace the image
+    # between the identity read and the guest (KOPS, 2026-11-14).
+    with file_lock(tree/'.lock', fcntl.LOCK_SH):
+        # One image, named before it boots, both under the tree's SHARED lock:
+        # a rebuild resuming after the baseline would otherwise replace the
+        # image between the identity read and the guest (KOPS, 2026-11-14).
+        image = tree/'inputs'/'aot.bzImage'
+        stat = image.stat() if image.is_file() else None
+        (out/'images.json').write_text(json.dumps(dict(aot=dict(
+            size=stat.st_size if stat else None,
+            mtime=datetime.fromtimestamp(stat.st_mtime, timezone.utc)
+            .isoformat(timespec='seconds') if stat else None)), indent=1) + '\n')
+        try:
+            guest(out/'staging', out, tree/'inputs/aot.bzImage', files, script, 'guest',
+                  # 8 GiB, not 4: the per-CPU areas sit just above the 4 GiB mark
+                  # (0xffff888105b8... maps to 4187 MiB), and the witness reads
+                  # current_task through the direct map with a physical read, which
+                  # QEMU refuses past the end of RAM.
+                  memory_mib=8192, retire_staging=True, on_serial=serial,
+                  extra_qemu_args=extra, timeout_seconds=1800)
+        except RuntimeError as error:
+            if 'guest incomplete' not in str(error):
+                raise
+            incomplete = str(error)
     if observer is not None:
         observer.save()
     if incomplete:

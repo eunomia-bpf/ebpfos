@@ -25,8 +25,10 @@ The case binaries are the ones experiments/correctness/ltp/run.py built
 usage: scoped_cases.py --tree T --pair DIR/pair.json --run NAME --cases DIR
 """
 import argparse
+import fcntl
 import json
 import re
+from datetime import datetime, timezone
 import subprocess
 import sys
 import tarfile
@@ -35,6 +37,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from tools.kvm_guest import guest  # noqa: E402
+from tools.common import file_lock  # noqa: E402
 
 VERDICT = re.compile(r'(?:^|\s)(PASS|FAIL|CONF|TBROK|TFAIL|TWARN|TPASS)\b\s*:?\s*(.*)$')
 TAP = re.compile(r'^\s*(ok|not ok)\s+\d+\s*(.*)$')
@@ -324,16 +327,25 @@ def main():
     # A boot that panics raises before the archive is written; without this the
     # run recorded nothing at all instead of reporting what it reached.
     incomplete = None
-    try:
-        guest(out/'staging', out, tree/'inputs/aot.bzImage', files,
-              script(names, args.timeout, args.rounds, args.corpus), 'guest',
-              memory_mib=8192, retire_staging=True,
-              timeout_seconds=max(3600, len(names)*args.timeout*4))
-    except RuntimeError as error:
-        if 'guest incomplete' not in str(error):
-            raise
-        incomplete = str(error)
-        (out/'incomplete.json').write_text(json.dumps({'reason': incomplete}) + '\n')
+    with file_lock(tree/'.lock', fcntl.LOCK_SH):
+        # The image is named before it boots, under the same SHARED lock the
+        # boot itself holds, so the identity is the artifact measured.
+        image = tree/'inputs'/'aot.bzImage'
+        stat = image.stat() if image.is_file() else None
+        (out/'images.json').write_text(json.dumps(dict(aot=dict(
+            size=stat.st_size if stat else None,
+            mtime=datetime.fromtimestamp(stat.st_mtime, timezone.utc)
+            .isoformat(timespec='seconds') if stat else None)), indent=1) + '\n')
+        try:
+            guest(out/'staging', out, tree/'inputs/aot.bzImage', files,
+                  script(names, args.timeout, args.rounds, args.corpus), 'guest',
+                  memory_mib=8192, retire_staging=True,
+                  timeout_seconds=max(3600, len(names)*args.timeout*4))
+        except RuntimeError as error:
+            if 'guest incomplete' not in str(error):
+                raise
+            incomplete = str(error)
+            (out/'incomplete.json').write_text(json.dumps({'reason': incomplete}) + '\n')
     archive = tarfile.open(out/'guest-output.tar.gz')
     for phase in passes(args.rounds):
         for name in names:

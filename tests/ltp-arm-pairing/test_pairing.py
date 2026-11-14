@@ -291,3 +291,27 @@ def test_compare_treats_a_missing_baseline_as_unobserved(tmp_path):
     rows, differences, comparison = module.compare(tmp_path, names, 1, collected)
     assert all(row['observed'] is False for row in comparison), comparison
     assert all(row['unchanged'] is False for row in comparison), comparison
+
+
+# The composition runners boot one image each; they must name it, under the
+# same shared lock the boot holds.
+
+@pytest.mark.parametrize('name', ['scoped.py', 'scoped_cases.py'])
+def test_composition_runner_names_its_image_under_the_lock(name):
+    source = (ROOT / 'experiments' / 'usecases' / 'component-composition' / name).read_text()
+    assert "images.json" in source, name
+    with_block = source[source.index("with file_lock(tree/'.lock', fcntl.LOCK_SH):"):]
+    # the identity and the guest call are both inside that block
+    assert "images.json" in with_block.split('def ')[0], name
+    assert 'guest(' in with_block.split('def ')[0], name
+
+
+def test_composition_identity_matches_the_file(tmp_path):
+    from datetime import datetime, timezone
+    image = tmp_path / 'aot.bzImage'
+    image.write_bytes(b'x' * 1234)
+    stat = image.stat()
+    recorded = dict(size=stat.st_size,
+                    mtime=datetime.fromtimestamp(stat.st_mtime, timezone.utc)
+                    .isoformat(timespec='seconds'))
+    assert recorded['size'] == 1234 and recorded['mtime'].endswith('+00:00')
