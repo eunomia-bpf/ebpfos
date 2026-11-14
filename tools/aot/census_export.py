@@ -159,7 +159,14 @@ def _run(args):
             # The plan and pools are inputs too: they change when the batch's
             # members change.
             sources = [Path(path) for path in inputs.values()] + [folder/'pools.json', folder/'files.json']
-            sources += [args.kernel_image, args.driver, *(getattr(args, 'verifier_inputs', None) or [])]
+            # The image path (every definition loaded through the one trusted load)
+            # does not depend on the verifier: its verdict is a label in the
+            # measurement, so a verifier edit must not invalidate the batches
+            # (coordinator, 2026-11-14). A verify-only run keeps them, because
+            # its verdicts ARE the verifier's answer.
+            sources += [args.kernel_image, args.driver]
+            if verify_only:
+                sources += list(getattr(args, 'verifier_inputs', None) or [])
             completed = all(path.stat().st_mtime <= stamp for path in sources if path.exists())
         if completed and not args.collect_only and (verify_only or args.resume or getattr(args, 'verifier_inputs', None) is not None):
             # Collection runs objtool/objcopy and rewrites every JIT object.

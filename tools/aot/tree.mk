@@ -168,18 +168,19 @@ $(IN)/prepared/pools.json: $(IN)/prepared/preparation.csv $(RAW)/bindings.log $(
 	touch $@
 
 # A. Failed loads are listed in export/receipt.json; a function A could not
-# load stays native, and B runs on what A exported. A verdict depends on the
-# object, the loader and the kernel's verifier and JIT, not on the rest of the
-# kernel. Each object's input times and last tier select its reload: a
-# verifier edit retries every tier, including old trusted verdicts.
-# The Native link produces the verifier and JIT archives in the same run,
-# after make read this file, so they are named rather than wildcarded: an
-# empty wildcard would leave them out of the loader's identity, and a
-# verifier edit would stop retrying every retained verdict.
+# load stays native, and B runs on what A exported.
+#
+# The image depends on the compiler, the JIT and the driver, never on the verifier:
+# every definition loads through the one trusted load, so a verifier verdict is a
+# label in the measurement and a verifier edit rebuilds nothing here (coordinator,
+# 2026-11-14). The JIT stays, because its object IS the code the image embeds.
+#
+# The Native link produces the verifier and JIT archives in the same run, after make
+# read this file, so they are named rather than wildcarded.
 VERIFIER := $(T)/build/kernel/bpf/built-in.a
 JIT := $(T)/build/kernel/bpf/core.o $(T)/build/arch/x86/net/built-in.a
 export: units $(IN)/export/manifest.json
-$(IN)/export/manifest.json: $(IN)/prepared/pools.json $(IN)/exporter/image_export $(VERIFIER) $(JIT) $(IN)/native.o \
+$(IN)/export/manifest.json: $(IN)/prepared/pools.json $(IN)/exporter/image_export $(JIT) $(IN)/native.o \
     tools/aot/export.py tools/aot/census_export.py tools/aot/jit.py tools/aot/native_sequence.py \
     tools/aot/elf.py tools/aot/place_sections.py
 	$(PYTHON) -m tools.aot.census_export --files $(IN)/prepared/export/files.json \
