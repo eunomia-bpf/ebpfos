@@ -649,10 +649,41 @@ def refusal_class(tree, output, census, pattern, baseline=None, limit=0):
           'prepared entries:', len(lines), flush=True)
     reverify(tree, output, lines, baseline)
 
+def manifest_class(tree, output, pattern, limit=0):
+    """Reverify the definitions one refusal class holds in the current manifest.
 
-def reverify(tree, output, lines, baseline):
+    A class subset needs a "before" column, and will has no census of its own
+    yet: the export manifest carries each definition's tier and first refusal
+    text, so it supplies both the selection and the baseline.
+    """
+    manifest = json.loads((tree/'inputs/export/manifest.json').read_text())
+    matched = [row for row in manifest
+               if row['tier'] != 'verified' and
+               re.search(pattern, (row.get('verifier_rejection') or {}).get('cause') or '')]
+    selected = sorted({row['function'] for row in matched})
+    if limit:
+        selected = selected[:limit]
+    if not selected:
+        raise ValueError('no manifest row matches '+pattern)
+    files = json.loads((tree/'inputs/prepared/export/files.json').read_text())
+    lines = [line for line in Path(files['image.tsv']).read_text().splitlines()
+             if line.split('\t')[2] in set(selected)]
+    output.mkdir(parents=True, exist_ok=True)
+    measured_image(tree, output)
+    (output/'cohort.json').write_text(json.dumps(dict(
+        manifest=str(tree/'inputs/export/manifest.json'), pattern=pattern,
+        matched_rows=len(matched), selected_definitions=len(selected),
+        prepared_entries=len(lines)), indent=2)+'\n')
+    print('Manifest class:', pattern, 'rows:', len(matched),
+          'definitions:', len(selected), 'prepared entries:', len(lines), flush=True)
+    reverify(tree, output, lines, None,
+             before={row['function']: 'trusted' if row['tier'] != 'verified' else 'verified'
+                     for row in manifest})
+
+
+
+def reverify(tree, output, lines, baseline, before=None):
     """Load one prepared selection and compare it with the census baseline."""
-    from tools.aot.prepare import pool_labels
     files = json.loads((tree/'inputs/prepared/export/files.json').read_text())
     (output/'image.tsv').write_text(''.join(line+'\n' for line in lines))
     subset = dict(files, **{'image.tsv': str(output/'image.tsv')})
@@ -668,22 +699,23 @@ def reverify(tree, output, lines, baseline):
         '--native', str(tree/'inputs/native.o'), '--objtool', str(tree/'build/tools/objtool/objtool'),
         '--config', str(tree/'kernel.config'), '--source-config', str(tree/'kernel.config'),
         '--jobs', str(os.cpu_count() or 1), '--memory-mib', '2048', '--batch-size', '512'], check=True)
-    before = {row['function']: row for row in csv.DictReader((Path(baseline)/'entries.csv').open())}
+    if before is None:
+        before = {row['function']: row for row in csv.DictReader((Path(baseline)/'entries.csv').open())}
+    prior = {name: (row.get('status', 'absent') if isinstance(row, dict) else row)
+             for name, row in before.items()}
     after = list(csv.DictReader((output/'verification/entries.csv').open()))
     with (output/'comparison.csv').open('w') as stream:
         writer = csv.DictWriter(stream, ['function', 'before', 'after', 'first_diagnostic'],
                                 lineterminator='\n')
         writer.writeheader()
         writer.writerows(dict(function=row['function'],
-                              before=before.get(row['function'], {}).get('status', 'absent'),
+                              before=prior.get(row['function'], 'absent'),
                               after=row['status'], first_diagnostic=row['first_diagnostic'])
                          for row in after)
     gained = sum(1 for row in after
-                 if row['status'] == 'verified' and
-                 before.get(row['function'], {}).get('status') != 'verified')
+                 if row['status'] == 'verified' and prior.get(row['function']) != 'verified')
     lost = sum(1 for row in after
-               if row['status'] != 'verified' and
-               before.get(row['function'], {}).get('status') == 'verified')
+               if row['status'] != 'verified' and prior.get(row['function']) == 'verified')
     print('Refusal class admissions:', sum(row['status'] == 'verified' for row in after),
           '/', len(after), 'gained', gained, 'lost', lost, flush=True)
 
@@ -752,12 +784,15 @@ def jit_tier_bytes(tree, output, limit=20):
                 return None
             return int(subprocess.run(['cmp', '-s', str(a), str(b)]).returncode == 0)
 
+        sizes = {suffix: (output/'jit'/(function+suffix)).stat().st_size
+                 if (output/'jit'/(function+suffix)).is_file() else 0
+                 for suffix in ('.xlated', '.jited')}
         rows.append(dict(
             function=function, tier=loads.get(function, {}).get('tier', 'absent'),
-            xlated_verified=(output/'jit'/(function+'.xlated')).stat().st_size,
+            xlated_verified=sizes['.xlated'],
             xlated_identical=compare('', '-trusted', '.xlated'),
             repeat_xlated_identical=compare('', '-repeat', '.xlated'),
-            jited_verified=(output/'jit'/(function+'.jited')).stat().st_size,
+            jited_verified=sizes['.jited'],
             jited_identical=compare('', '-trusted', '.jited'),
             repeat_jited_identical=compare('', '-repeat', '.jited')))
     with (output/'jit-bytes.csv').open('w') as stream:
@@ -996,6 +1031,9 @@ def main():
                         help='census directory; reverify the definitions a matching refusal names')
     parser.add_argument('--refusal-pattern')
     parser.add_argument('--refusal-limit', type=int, default=0)
+    parser.add_argument('--manifest-class',
+                        help='refusal pattern; select its definitions from the current export manifest')
+    parser.add_argument('--manifest-limit', type=int, default=0)
     parser.add_argument('--literal-group', type=Path, nargs='+')
     parser.add_argument('--baseline', type=Path)
     parser.add_argument('--field-rank', type=int, default=0)
@@ -1040,6 +1078,10 @@ def main():
         refusal_class(args.tree.resolve(), args.output.resolve(), args.refusal_class.resolve(),
                       args.refusal_pattern, args.baseline.resolve() if args.baseline else None,
                       args.refusal_limit)
+        return
+    if args.manifest_class:
+        manifest_class(args.tree.resolve(), args.output.resolve(), args.manifest_class,
+                       args.manifest_limit)
         return
     if args.jit_tier_bytes:
         jit_tier_bytes(args.tree.resolve(), args.output.resolve(), args.jit_tier_bytes)

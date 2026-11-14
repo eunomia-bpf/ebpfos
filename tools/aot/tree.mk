@@ -493,6 +493,15 @@ verified-refusal-class:
 	  $(if $(REFUSAL_LIMIT),--refusal-limit $(REFUSAL_LIMIT),) \
 	  --baseline $(or $(BASELINE_CENSUS),$(CENSUS)) \
 	  --output $(RAW)/verified-refusal-class-$(REFUSAL_NAME)-$$(date -u +%Y%m%dT%H%M%SZ)
+# One refusal class from the current export manifest, for a tree that has no
+# census of its own: the manifest supplies both the selection and the baseline.
+.PHONY: verified-manifest-class
+verified-manifest-class:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --manifest-class "$(REFUSAL_PATTERN)" \
+	  $(if $(REFUSAL_LIMIT),--manifest-limit $(REFUSAL_LIMIT),) \
+	  --output $(RAW)/verified-manifest-class-$(REFUSAL_NAME)-$$(date -u +%Y%m%dT%H%M%SZ)
+
 
 # Whether a verifier verdict reaches a byte of the image: one guest loads each
 # verified definition both ways and cmp compares the two JIT images.
