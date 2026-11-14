@@ -6,7 +6,7 @@ Operator, 2026-11-11: "一个 workspace 里面只能一个 ... 内核版本只�
 
 - Each Workspace holds exactly one kernel version, the repository's `kernel` submodule, and exactly one worktree, the shared checkout at `/workspaces/repository`.
 - At any time there is one image and one base: the persistent tree's compiled image and the Native kernel it is built from. Comparisons run against that one base. No second stock build, stock image, job snapshot holding kernel source, kernel worktree or other kernel version exists beside them.
-- Never create a worktree, clone, snapshot or other source copy, for any reason. (Operator, 2026-11-11, quoted above: "不允许建立任何新的 worktree", "删掉所有别的内核版本"; earlier: "不要切换 branch 和工作区".)
+- No new worktree (operator, 2026-11-14: "不新建 worktree"; 2026-11-11: "不允许建立任何新的 worktree"). A clone or a copied kernel source tree counts as one, since it is a second worktree or a second kernel version.
 - Raw data is never deleted. When disk runs short, move raw data or ask for space.
 - This rule overrides any older rule, brief or document that says otherwise.
 
@@ -25,7 +25,7 @@ unaffected tasks (operator, 2026-10: "去做, 自己调整, 以后不要问我")
 
 ## Rule hygiene
 
-The operator, 2026-11-14 (relayed by the kprog coordinator): "我没说的不能收紧, 可以放宽"; "还有没有过于严格的自我限制? 去看看, 所有实验也得看看"; then, on the relaxations of b907d6efa3: "这些是我的原话. 这些不能还款[放宽]", "kops 确实没有退役.", "确保没有做错, 并且每一个原话都记录下来". A rule that cites the operator's words stays exactly as written, neither tightened nor relaxed; only what was added beyond those words may be relaxed. Every rule names the operator words it comes from, or says that it is a coordinator rule (operator, 2026-09-25: "明确反对过多的规则相互干扰").
+The operator, 2026-11-14 (relayed by the kprog coordinator): "我没说的不能收紧, 可以放宽"; "还有没有过于严格的自我限制? 去看看, 所有实验也得看看"; then, on the relaxations of b907d6efa3: "这些是我的原话. 这些不能还款[放宽]", "kops 确实没有退役.", "确保没有做错, 并且每一个原话都记录下来". Then: "不新建 worktree 结果一出来就提交, 有更改就提交 git, 但不能改论文 不许 revert 提交 都是我的原话. 我没说的不能收紧, 可以放宽 这个你自己斟酌一下, 可以按照我的意思来, 但是有可能你检查不完全导致出错, 自己判断, 要不还是不要放宽, 除非 blovk 了. 这些是要记录在 workspace 里面, 全部适用的". A rule that cites the operator's words stays as written. No rule is tightened; a rule is relaxed only when it blocks work. Every rule names the operator words it comes from, or says that it is a coordinator rule (operator, 2026-09-25: "明确反对过多的规则相互干扰").
 
 Keep rules few and non-contradictory. Before adding one, delete or merge an
 existing rule covering the same ground; each rule lives in exactly one place,
@@ -106,7 +106,7 @@ The design is the frozen baseline. Change it only through a dated entry in `docs
 - No lane creates a private Workspace or a private build or compile directory. Every build runs in the one persistent build tree of its configuration, which make updates in place; nothing is built from scratch and no script deletes outputs to rebuild them (operator, 2026-11-07: "严禁任何场景从头构建", "任何脚本也都不应该删掉东西重新构建", "要写进去禁止 lane 创建每个 lane 私有的 workspace 或者编译目录").
 - One version only (operator, 2026-11-05: "最后只留下一个版本, 并且明确记录禁止很多版本"): one repository main, one kernel commit that main pins, one toolchain key. No private kernel trees, compiler copies, toolchains or long-lived branches. An experiment varies a tracked input through the pipeline instead of keeping its own copy. A change starts from the version that last ran through, and anything other versions hold that the design needs is merged into it, not kept beside it.
 - Regenerable caches and scratch go in `/var/tmp` on the node disk, at most 15 GB per lane. The node disk has room for only about 125 GB of container-local storage across all lanes. The Workspace was evicted on 2026-11-03 at about 109 GB, and on 2026-11-01 at about 140 GB. Eviction kills every job and empties `/var/tmp`. The disk guard may remove them after 12 hours idle. Inputs you will reuse (loaders, frozen inputs, prepared images) stay under `/workspaces`. (Coordinator rule from the 2026-10-24 scratch rule and the evictions; no operator words.)
-- Commit evidence only when a function row or a paper number changes. Do not commit for waiting, progress, or disk cleanup, and do not report reclaimed bytes. (Operator, 2026-10-28: numbers are reported only when a task is finished, see "Execution evidence"; recorded with the 2026-10-26 relay against progress-only commits.)
+- Commit results as soon as they exist, and commit every change to git; the paper is changed only with the operator's yes (operator, 2026-11-14: "结果一出来就提交, 有更改就提交 git, 但不能改论文"). No revert commits (operator, 2026-11-14: "不许 revert 提交").
 - Before a job likely to use more than 8 GB (kernel link, full compile, census, KVM guest), read `free -g`. If under 12 GB is available, wait or do other work and retry; the Workspace was out-of-memory killed on 2026-11-03. Run at most one kernel link per lane at a time. (Coordinator rule after the 2026-11-03 out-of-memory kill; no operator words.)
 - Start every commit subject with the lane name and a colon. (Coordinator rule; no operator words.)
 - After 3–6 hours without clear progress, stop and review the route (operator: "如果一段时间(3-6h)没有明确进展, 就得看看是不是路线不对, 是不是卡住了").
