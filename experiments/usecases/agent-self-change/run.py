@@ -88,7 +88,11 @@ echo 0 > $TR/tracing_on || :
 # 32 KB wraps constantly: job 931 showed 16,506 written into an 8,715-entry
 # buffer at 128 KB, i.e. two wraps, and only 1 of 10 reads saw the indication.
 # A smaller buffer puts every read behind the writer instead of one in ten.
-echo 32 > $TR/buffer_size_kb || say buffer-size-refused
+# 8 KB: a few hundred entries. Job 932 at 32 KB wrapped (2,270 in buffer of
+# 16,484 written) but only 2 of 30 switched reads reported the indication,
+# because a reader that keeps up never leaves the iterator behind. Small enough
+# that a single read cannot consume the whole buffer before the writer refills it.
+echo 8 > $TR/buffer_size_kb || say buffer-size-refused
 echo 0 > $TR/options/record-tgid 2>/dev/null || :
 : > $TR/trace
 # Events, in the order this image is most likely to carry them. CONFIG_
@@ -149,6 +153,9 @@ read_trace() {
     # the writer pass the iterator's head.
     while [ $i -lt @REPS@ ]; do
       $bb cat $tr/trace > /output/$side-$i.txt 2>/dev/null || :
+      # A short pause between reads lets the writer refill the 8 KB buffer, so
+      # the next read starts behind rather than already caught up.
+      $bb sleep 0.01 2>/dev/null || :
       i=$((i+1))
     done
   )
