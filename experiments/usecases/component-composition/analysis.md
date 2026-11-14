@@ -6704,31 +6704,52 @@ in the earlier runs' `staging/`, and the four components' packages under
 `--rederive` line re-derived 717 from its retained output, and the `judge.py`
 line produced its eleven criteria plus the one `unknown`.
 
-**Sizing a boot after the rebuild, from observed pressure.** The persistent
+**Sizing a boot after the rebuild, from the run's own receipts.** The persistent
 tree's image is rebuilt by the export step before these commands can run again,
-and that step has a recorded memory limit that is easy to inherit unnoticed.
-The retained diagnostic `raw/kops-export-oom-20261114T041942Z.json` holds 15
-`Out of memory: Killed process N (image_export)` records over **15 distinct
-PIDs**, each victim at **2,016–9,720 kB anon-rss** and at most **20,716 kB
-total-vm**, with a `signal 9` retry line for each. The mechanism is visible in
-the producer: `controls.py` passes `--jobs $(os.cpu_count())` with
-`--memory-mib 2048`, so a 24-core host asks a 2 GiB guest to run 24 export
-jobs — job count follows the host, memory follows the guest, and nothing
-reconciles them. Two consequences for a rerun:
+so what that step actually asked the guest for is worth reading from the receipts
+rather than assumed. For job 799's `batch-006`:
 
-- Size from bytes per guest, not from CPU-active counters. A worker killed by
-  the OOM killer is replaced, and the new worker's counters start again, so a
-  climbing counter over a live job is not evidence that the current attempt is
-  progressing.
-- The victims were small. Fifteen of them still exhausted the guest, so the
-  limit is the guest's total, not any one process.
+- `inputs/export/batch-006/receipt.json` records the invocation
+  `--memory-mib 4096 --load-jobs 0`, return code 0.
+- The batch's runtime capture
+  (`/var/tmp/ebpfos/job-799/aot-a1-guest-ws5lrpqy/capture/run-command.json.gz`)
+  is `qemu-system-x86_64 -smp 4 -m 4096` booting the **Native** image. So the
+  guest is 4 GiB on 4 vCPUs, not 2 GiB, and `--load-jobs 0` means the driver
+  chooses its own width.
+- `--jobs` in `tools.aot.census_export` is the **outer batch width**, clamped to
+  `guest_capacity` (census_export.py:198-201); it is not the number of
+  `image_export` processes inside one guest.
+- Inside the guest, `image_export` clamps its own workers to one per 1,536 MiB
+  of guest RAM (`runtime/aot/image_export.c:403-409`), so **two** in this 4 GiB
+  guest and one in a 2 GiB one — even when `-smp` and the online-CPU count are
+  larger. `controls.py`'s `assembly_group` path is a different cohort command,
+  not this export.
+
+The retained diagnostic `raw/kops-export-oom-20261114T041942Z.json` holds **15**
+`Out of memory: Killed process N (image_export)` records over **15 distinct
+PIDs** with **15** `signal 9` retry lines. Those PIDs are cumulative: killed
+workers that were replaced, not fifteen processes alive at one instant, so their
+per-process RSS does **not** size the verifier's kernel allocations. The saved raw
+ring (`raw/kops-export-printk-20261114T041942Z.bin`) does: it reports
+`slab_unreclaimable` at **979,537 pages ≈ 3.74 GiB**, peaking at 987,086 pages,
+inside a 4 GiB guest. The pressure is the kernel's own unreclaimable slab, not
+the userspace workers' a few megabytes each.
+
+Two consequences for a rerun:
+
+- Size the guest from the kernel's slab figure, not from userspace worker RSS and
+  not from CPU-active counters. A worker killed by the OOM killer is replaced and
+  its counters restart, so a climbing counter over a live batch is not evidence
+  that the current attempt is progressing.
+- The worker width is already bounded twice — once per batch by
+  `guest_capacity`, once per guest by RAM/1,536 MiB — so raising concurrency is
+  not what the 15 kills call for.
 
 What this does **not** establish: that every historical `signal 9` was an OOM
 (there is no per-PID trace), nor that the precision-walk memo addresses it —
-that memo is about CPU traversal cost, not the state population that exhausts
-2 GiB. The two commands that
-need a boot were checked against their parsers' own signatures rather than
-launched, since a boot needs an idle host.
+that memo is about CPU traversal cost, not the kernel state that fills the slab.
+The two commands that need a boot were checked against their parsers' own
+signatures rather than launched, since a boot needs an idle host.
 
 ### When the image broke, from the shared export results
 
