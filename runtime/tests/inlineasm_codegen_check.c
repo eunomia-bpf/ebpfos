@@ -74,6 +74,66 @@ static unsigned long fidelity_input(unsigned int index, uint64_t *seed)
 	*seed ^= *seed << 13; *seed ^= *seed >> 7; *seed ^= *seed << 17;
 	return *seed;
 }
+/* These internal JIT modes match kernel/include/linux/filter.h. A raw
+ * trusted fixture tests the exception destination without relying on allocator
+ * choices or verifier rewrites to happen to choose the sixth register.
+ */
+static int check_probe_register(int device)
+{
+	const unsigned char sizes[] = {BPF_B,BPF_H,BPF_W,BPF_DW,BPF_B,BPF_H,BPF_W};
+	const unsigned char probe_mem = 0x20, probe_memsx = 0x40;
+	struct btf *types = btf__new_empty();
+	struct bpf_func_info fn = {};
+	int failed = 0;
+	int integer = btf__add_int(types,"unsigned long",8,0);
+	int pointer = btf__add_ptr(types,0);
+	int proto = btf__add_func_proto(types,integer);
+	btf__add_func_param(types,"input",pointer);
+	fn.type_id = btf__add_func(types,"probe_register",BTF_FUNC_GLOBAL,proto);
+	btf__add_decl_tag(types,"bpf:stack-args:0:0:0:8",fn.type_id,-1);
+	if (btf__load_into_kernel(types)) {btf__free(types); return 1;}
+	for (unsigned int mode=0; mode<sizeof(sizes); mode++) {
+		char log[32768] = {};
+		unsigned int frame = 0;
+		struct bpf_insn code[] = {
+			{.code=BPF_ALU64|BPF_MOV|BPF_K,.dst_reg=12,.imm=-1},
+			{.code=BPF_LDX|sizes[mode]|(mode<4?probe_mem:probe_memsx),.dst_reg=12,.src_reg=1},
+			{.code=BPF_ALU64|BPF_MOV|BPF_X,.dst_reg=0,.src_reg=12},
+			{.code=BPF_JMP|BPF_EXIT},
+		};
+		LIBBPF_OPTS(bpf_prog_load_opts,opts,
+			.prog_flags=BPF_F_EBPFOS_COMPONENT|BPF_F_TRUSTED_KERNEL,
+			.prog_btf_fd=btf__fd(types),.func_info=&fn,.func_info_cnt=1,
+			.func_info_rec_size=sizeof(fn),.trusted_stack_sizes=&frame,
+			.trusted_stack_size_cnt=1,.log_level=1,.log_buf=log,.log_size=sizeof(log));
+		int fd=bpf_prog_load(BPF_PROG_TYPE_RAW_TRACEPOINT,"probe_register","GPL",code,4,&opts);
+		struct bpf_prog_info info={}; uint32_t length=sizeof(info);
+		if (fd<0 || bpf_prog_get_info_by_fd(fd,&info,&length) ||
+		    !info.jited_prog_len || info.tier!=BPF_PROG_TIER_TRUSTED) {
+			printf("probe-register mode=%u load-failed error=%d log=%s\n",mode,errno,log);
+			failed=1; if(fd>=0)close(fd); continue;
+		}
+		for (unsigned int fault=0; fault<2; fault++) {
+			uint64_t seed=UINT64_C(0x6b70726f67460001);
+			unsigned int mismatches=0;
+			for (unsigned int i=0; i<1024; i++) {
+				struct inlineasm_request request={.fd=fd,.enabled=fault,.native_abi=mode,
+					.input=fidelity_input(i,&seed)};
+				int status=ioctl(device,1,&request);
+				int match=!status && request.native==request.actual && request.memory_match &&
+					request.registers_match && request.irq_match;
+				if(!match && !mismatches) printf("probe-register-first mode=%u fault=%u input=%llu native=%llu actual=%llu status=%d\n",
+					mode,fault,(unsigned long long)request.input,(unsigned long long)request.native,
+					(unsigned long long)request.actual,status);
+				mismatches+=!match;
+			}
+			printf("probe-register mode=%u fault=%u cases=1024 mismatches=%u\n",mode,fault,mismatches);
+			failed|=mismatches!=0;
+		}
+		close(fd);
+	}
+	btf__free(types);return failed;
+}
 int main(int argc, char **argv)
 {
 	char path[512], name[64]; unsigned int frame; size_t record_size=0;
@@ -92,6 +152,7 @@ int main(int argc, char **argv)
 	if (!manifest || device<0) return 2;
 	if (!aot) {
 		failed|=check_frame_budget();
+		if (fidelity) failed|=check_probe_register(device);
 		snprintf(path,sizeof(path),"%s/records",argv[1]); records=read_file(path,&record_size);
 		exports=fopen("/output/exports.csv","w");
 		if (!records || !exports) return 2;

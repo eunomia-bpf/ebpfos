@@ -57,13 +57,21 @@ static long check(struct file *file, unsigned int command, unsigned long argumen
 	register unsigned long r14 asm("r14") = 0x3333444455556666UL;
 	register unsigned long r15 asm("r15") = 0x4444555566667777UL;
 	unsigned int index;
+	void *probe_address;
 	if (copy_from_user(&request, (void __user *)argument, sizeof(request))) return -EFAULT;
 	request.name[sizeof(request.name)-1] = 0;
+	/* Command1 tests the existing JIT probe-destination exception mapping.
+	 * The normal source-definition path continues to use command0.
+	 */
+	if (command > 1 || (command && request.native_abi > 6)) return -EINVAL;
+#ifdef INLINEASM_AOT
+	if (command) return -EINVAL;
+#endif
 	for (index = 0; index < ARRAY_SIZE(cases); index++)
 		if (!strcmp(request.name, cases[index].name)) break;
-	if (index == ARRAY_SIZE(cases)) return -ENOENT;
+	if (!command && index == ARRAY_SIZE(cases)) return -ENOENT;
 #ifndef INLINEASM_AOT
-	program = bpf_prog_get_type(request.fd, request.native_abi ?
+	program = bpf_prog_get_type(request.fd, !command && request.native_abi ?
 		BPF_PROG_TYPE_TRACING : BPF_PROG_TYPE_RAW_TRACEPOINT);
 	if (IS_ERR(program)) return PTR_ERR(program);
 #endif
@@ -79,17 +87,28 @@ static long check(struct file *file, unsigned int command, unsigned long argumen
 	for (unsigned int byte = 0; byte < sizeof(native.copy_source); byte++)
 		native.copy_source[byte] = (request.input >> (8 * (byte % 8))) + 37 * byte + 11;
 	compiled = native;
+	probe_address = (char *)fault_area + PAGE_SIZE - (request.enabled ? 0 : 8);
 	migrate_disable();
 	/* Test context for the original source's vector operations, shared by
 	 * the native oracle and JIT invocation. This is not a program adapter.
 	 */
 	kernel_fpu_begin_mask(KFPU_387 | KFPU_MXCSR);
-	request.native = inlineasm_codegen_native_cases[index].function(&native);
+	if (command) {
+		static const unsigned char widths[] = {1,2,4,8,1,2,4};
+		unsigned long value = 0;
+		if (copy_from_kernel_nofault(&value, probe_address, widths[request.native_abi]))
+			value = 0;
+		if (request.native_abi == 4) value = (long)(signed char)value;
+		if (request.native_abi == 5) value = (long)(short)value;
+		if (request.native_abi == 6) value = (long)(int)value;
+		request.native = value;
+	} else
+		request.native = inlineasm_codegen_native_cases[index].function(&native);
 #ifndef INLINEASM_AOT
 	/* The raw-tracepoint runner's public result is 32 bits. AOT uses the
 	 * source unsigned-long return directly and compares its complete value.
 	 */
-	if (program->type == BPF_PROG_TYPE_RAW_TRACEPOINT)
+	if (!command && program->type == BPF_PROG_TYPE_RAW_TRACEPOINT)
 		request.native = (u32)request.native;
 #endif
 	asm volatile("fnstsw %0" : "=a"(native_stack) : : "memory");
@@ -103,7 +122,9 @@ static long check(struct file *file, unsigned int command, unsigned long argumen
 #ifdef INLINEASM_AOT
 	request.actual = cases[index].function(&compiled);
 #else
-	if (program->type == BPF_PROG_TYPE_TRACING)
+	if (command)
+		request.actual = ((unsigned long (*)(const void *))program->bpf_func)(probe_address);
+	else if (program->type == BPF_PROG_TYPE_TRACING)
 		request.actual = ((unsigned long (*)(struct inlineasm_input *))program->bpf_func)(&compiled);
 	else
 		request.actual = bpf_prog_run(program, &compiled);
