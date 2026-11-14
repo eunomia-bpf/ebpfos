@@ -1,0 +1,109 @@
+# An agent changing its own kernel
+
+The case study is one real kernel bug fix, published into a running kernel by an
+agent and observed from userspace, on the image the tree already has.
+
+## The change
+
+`ring_buffer_iter_dropped` in `kernel/trace/ring_buffer.c`, from the upstream fix
+"ring-buffer: Fix reporting of missed events in iterator" (kernel commit
+`fbbc72db89a5da91ab7872082e05f96be0ecc5d4`, upstream `a254b6d13b0e`).
+
+The defect is a read-then-clear:
+
+    buggy:  bool ret = iter->missed_events != 0; iter->missed_events = 0; return ret;
+    fixed:  return iter->missed_events != 0;   (cleared in rb_iter_reset instead)
+
+The fix touches three functions, and the package carries all three:
+`rb_iter_reset`, `ring_buffer_iter_advance`, `ring_buffer_iter_dropped`.
+
+## Why this pair
+
+Of the 105 pairs in `../uc2-agent-self-change/real-bugs/pairs.csv` (97
+functions), only one is runnable end to end: 84 are refused by both verifiers, 16
+by both bindings, and every file-metadata or path target fails for one uniform
+reason, `native_extern_requires_trusted_tier`. This is pair 87,
+`ring_buffer_iter_dropped`, both versions verified.
+
+## The observable
+
+`read(2)` on a trace file in tracefs walks
+
+    s_next -> trace_find_next_entry_inc (trace.c:2677)
+           -> __find_next_entry -> peek_next_entry (trace.c:2360)
+           -> ring_buffer_iter_dropped -> *lost_events = -1
+           -> print_trace_line prints "CPU:%d [LOST EVENTS]" (trace.c:3199-3204)
+
+Not gated by any trace option. `iter->lost_events` is an output parameter of
+`__find_next_entry`, overwritten on each call.
+
+The writer puts an iterator into the reset path -- the only place that sets
+`iter->missed_events = 1` -- when it passes the iterator's head
+(`ring_buffer.c:3328`). So the defect needs a reader that falls behind a writer.
+
+## The probe
+
+`tworead.c`: one `open()`, then per repetition two reads through that same file
+description, counting `[LOST EVENTS]` in each. The claim is about the **second**
+read: under the buggy body the first read consumes the indication and the second
+finds none; under the fixed body it survives.
+
+Independent opens do not show this, because each open starts a fresh iterator.
+Jobs 931-933 measured exactly that: 10-30 separate `cat` reads per side gave 0-2
+hits, in no stable direction.
+
+Buffer size matters and is not monotonic, measured: 128 KB gave 1-vs-2 of 10
+reads, 32 KB gave 2-vs-1 of 30, 8 KB gave 0-vs-0 of 30 (a few-hundred-entry
+buffer drained before the writer refilled it; entries-in-buffer fell to 722).
+The harness runs 32 KB.
+
+## What the runs found: publication succeeds, execution does not
+
+Every run from 929 on publishes the same way:
+
+    linked_entries 3, restored_entries 3, returncode 0, publication_attempted true
+    functions: rb_iter_reset, ring_buffer_iter_advance, ring_buffer_iter_dropped
+    each: publication {mechanism "kernel_rule", published true, restored true}
+          tier "verified", execution_tier "trusted"
+    verifier log: "trusted kernel tier: no resident native target; no entry binding"
+
+Job 935 read the trace through two independent file descriptions, one in each
+cgroup, and every repetition matched the other side exactly -- same index, same
+counts (`switched 0 0 2`, `sibling 0 0 2`, ...). The two sides cannot be
+distinguished because **neither runs the replacement body**. The chain:
+
+1. The image path loads every entry with `BPF_F_TRUSTED_KERNEL`
+   (`runtime/link/image_link.c:534`), unless the run is verify-only.
+2. The kernel therefore reports the entry's tier as trusted (`syscall.c:5300`).
+3. For trusted + `BPF_PROG_TYPE_TRACING` + `BPF_TRACE_REPLACE`, the loader
+   forces `attach_btf_id = 0` and `attach_btf_obj_fd = 0`
+   (`runtime/link/image_link.c:157-164`, "Trusted function entries need no
+   tracing trampoline").
+4. With `btf_id == 0` and no target program the verifier logs "no entry
+   binding" and returns success (`kernel/bpf/verifier.c`, the
+   `prog->aux->trusted_kernel && !btf_id && !tgt_prog` arm).
+5. No target means no `task_view_prepare` text patch: `view->text_count` stays
+   0, `ftrace_text_reserve` is never called, and nothing is written into any
+   entry.
+
+`CONFIG_FUNCTION_TRACER` is off and the image has no `__mcount_loc`, so a
+ftrace-based entry patch has nothing to land on either (checked: `nm` finds no
+`ftrace_text_reserve`, so `include/linux/ftrace.h`'s `#else` inline is what
+compiled).
+
+So on this image the `kernel_rule` mechanism loads and restores correctly and
+still cannot change what a caller of a plain function executes. Per-object
+selection of a struct_ops table is a different path
+(`ebpfos_operations_for_object`), needs `CONFIG_EBPFOS_AUTOBIND`, and is the
+mechanism the next step switches on.
+
+## Running it
+
+    python3 -m tools.jobs submit --kvm --lane CORE --memory-gib 6 -- \
+      python3 experiments/usecases/agent-self-change/run.py \
+      --tree /workspaces/store/trees/edit-loop-native \
+      --run agent-ring-NN --repetitions 20
+
+The guest needs `-cpu host` from `tools.kvm_guest`. Results go to
+`<tree>/raw/usecases/<run>/`; the guest's `/output` returns only as
+`<run>-output.tar.gz`, which is what `summarise()` reads.
