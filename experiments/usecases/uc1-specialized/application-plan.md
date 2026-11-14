@@ -114,6 +114,16 @@ versus Native 16 KiB's 6,526,092 KiB: the retained large asynchronous
 read-ahead windows remain a concrete policy/tail-latency target. Any followup
 must preserve Linux's existing writeback/locking handling and rollback state.
 
+The first Native per-process pair clears the requested preliminary target:
+original 5,811.8 operations/s and p99 6,025.22 us; candidate 31,338.7 and
+1,699.84 us, with zero errors and failed integrity tables. Redis improves
+from 203,457.72 to 211,727.99 operations/s and p99 0.359 to 0.335 ms.
+The Native base and workload attributes match. Both programs execute in
+the trusted tier. These are single observations, pending repeated pairs.
+Against the stronger pre-open Native 16 KiB tuning, the candidate rate is
+about 10% higher but its p99 remains higher (1,699.84 versus 1,168.38 us);
+the existing tuning alternative and this tradeoff remain part of the result.
+
 ## Per-file database publication
 
 Use LevelDB with upstream YCSB C, four client threads, on an ext4 data disk.
