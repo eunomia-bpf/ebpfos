@@ -121,18 +121,21 @@ def run(raw, output):
     def inspect(path):
         name = path.name.removeprefix("claims-").removesuffix(".log.gz")
         states, issues = exits(read(path))
-        actual = samples.get(name, [])
+        observations = samples.get(name, [])
+        actual = [row for row in observations if row.get("status") == "0"]
+        cpu_failures = len(observations)-len(actual)
         failures = [row for row in actual if states and not issues and
                     not any(contains(state, int(row["actual"])) for state in states)]
         constrained = all(state != dict(DEFAULTS, value=0, mask=MASK64) for state in states)
         status = ("verification-rejected" if name in skipped else
+                  "cpu-invocation-failed" if cpu_failures else
                   "missing-cpu-samples" if not actual else
                   "unsupported-trace" if issues else
                   "missing-exit-state" if not states else
                   "excluded-real-value" if failures else
                   "contained" if constrained else "unconstrained")
         return dict(name=name, status=status, exit_states=len(states),
-                    cpu_samples=len(actual), excluded=len(failures),
+                    cpu_samples=len(actual), cpu_failures=cpu_failures, excluded=len(failures),
                     native_mismatches=sum(row["match"] != "1" for row in actual)), dict(
                         name=name, states=states, issues=issues, excluded=failures)
 
@@ -149,11 +152,12 @@ def run(raw, output):
                    definitions=len(rows), cpu_samples=sum(row["cpu_samples"] for row in rows),
                    statuses={status: sum(row["status"] == status for row in rows)
                              for status in sorted({row["status"] for row in rows})},
+                   cpu_failures=sum(row["cpu_failures"] for row in rows),
                    excluded=sum(row["excluded"] for row in rows),
                    native_mismatches=sum(row["native_mismatches"] for row in rows))
     (output/"summary.json").write_text(json.dumps(summary, indent=2)+"\n")
     print(json.dumps(summary, indent=2))
-    return 1 if summary["excluded"] or summary["native_mismatches"] else 2 if not rows or not samples else 0
+    return 1 if summary["excluded"] or summary["native_mismatches"] or summary["cpu_failures"] else 2 if not rows or not samples else 0
 
 
 if __name__ == "__main__":
