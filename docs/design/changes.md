@@ -182,3 +182,10 @@ Operator: "不应该新建 workspace? 不是 vt 一个 will 一个吗". This rep
 - The image takes every definition through the trusted load, so no verifier change alters a component's code.
 - Verifier work runs verify-only jobs: it never builds or boots an image and takes no lock.
 - A verifier change rebuilds only the verifier objects of the base kernel (incremental, minutes) for the verify-only guests; the image is relinked only when an image lane needs a new one.
+
+## 2026-11-14: one Workspace verifies, the other does the configurations
+
+Operator: "不是, 一个 workspace 负责 verify 一个负责配置?". This replaces the Workspace part of the two earlier 2026-11-14 entries on separation.
+- yunwei356/ebpfos-dev (will) verifies. VERIFIED and KOPS run verify-only loads of the compiled units in will's tree, starting with the isolation configuration, and publish verdict tables through the measurement command.
+- yunwei356/ebpfos-phobos (phobos-vt) does the configurations. CORE, PERF, CONFIGS and USECASE build, boot and measure images. phobos-vt has the NVMe disks, and its timings run on bare-metal KVM; will is a QEMU VM with a slow disk, and verification is CPU-bound.
+- The image takes every definition through the trusted load, so verdicts are labels only. Results move between the Workspaces only through the repository.

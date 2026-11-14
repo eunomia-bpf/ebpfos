@@ -1907,3 +1907,7 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-14 09:45Z: "修改构建规则, 以及, 改 verifier 的部分不应该和别的, 包括启动镜像/替换等等的相交或者在一个 workspace 里面吧? verifier 怎么改都要确保 image 不变?"
 
 - 2026-11-14 10:00Z (on the plan for a separate verifier Workspace on g485): "不应该新建 workspace?" / "不是 vt 一个 will 一个吗"
+
+- 2026-11-14 10:15Z (after the coordinator kept both Workspaces mixed): "不是, 一个 workspace 负责 verify 一个负责配置?"
+
+- 2026-11-14 10:55Z (relayed by the kprog coordinator, for all research projects): "明确记录, 以后建议每个 lane 负责一部分代码. 所有 research 都生效"
