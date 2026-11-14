@@ -24,6 +24,7 @@ from tools.kvm_guest import guest
 
 SETUP = '''exec 2>/output/controller.stderr
 set -e
+if [ ! -e /bin/sh ]; then /bin/busybox ln -s busybox /bin/sh; fi
 uname -a > /output/uname
 /bin/busybox mkdir -p /tmp /dev/shm
 /bin/busybox mount -t tmpfs none /tmp
@@ -38,6 +39,7 @@ nginx -V > /output/nginx.version 2>&1
 mkdir -p /tmp/nginx/html /tmp/nginx/logs
 /bin/busybox dd if=/dev/zero of=/tmp/nginx/html/index.html bs=4096 count=1 2>/dev/null
 cat > /tmp/nginx/nginx.conf <<'CONF'
+user root;
 worker_processes 4;
 pid /tmp/nginx/nginx.pid;
 error_log /tmp/nginx/logs/error.log warn;
@@ -62,8 +64,8 @@ for attempt in $(seq 1 100); do
   sleep 0.05
 done
 grep -qx PONG /output/redis.ready
-redis-benchmark -h 127.0.0.1 -p 6379 --threads 4 -t set,get -n 100000 -c 32 -r 100000 -d 256 --csv > /output/redis-warm.csv 2>/output/redis-warm.stderr
-redis-benchmark -h 127.0.0.1 -p 6379 --threads 4 -t set,get -n @REQUESTS@ -c 32 -r 100000 -d 256 --csv > /output/redis.csv 2>/output/redis.stderr
+redis-benchmark -h 127.0.0.1 -p 6379 --threads 4 --seed 42 -t set,get -n 100000 -c 32 -r 100000 -d 256 --csv > /output/redis-warm.csv 2>/output/redis-warm.stderr
+redis-benchmark -h 127.0.0.1 -p 6379 --threads 4 --seed 42 -t set,get -n @REQUESTS@ -c 32 -r 100000 -d 256 --csv > /output/redis.csv 2>/output/redis.stderr
 redis-cli -h 127.0.0.1 -p 6379 shutdown nosave
 '''
 POSTGRES = '''
@@ -75,8 +77,8 @@ chown -R postgres /tmp/pg
 su -s /bin/sh -c 'initdb -D /tmp/pg/data --no-locale -A trust' postgres > /output/database-init.txt 2>&1
 su -s /bin/sh -c 'pg_ctl -D /tmp/pg/data -l /tmp/pg/server.log -o "-k /tmp/pg/socket -h 127.0.0.1 -c shared_buffers=128MB" -w start' postgres > /output/database-start.txt 2>&1
 pgbench -i -s1 -h /tmp/pg/socket -U postgres postgres > /output/database-prepare.txt 2>&1
-pgbench -n -M prepared -c16 -j4 -T@WARM@ -h /tmp/pg/socket -U postgres postgres > /output/database-warm.txt 2>&1
-pgbench -n -M prepared -c16 -j4 -T@DURATION@ -r -l --log-prefix=/tmp/pgbench -h /tmp/pg/socket -U postgres postgres > /output/database.txt 2>/output/database.stderr
+pgbench --random-seed=42 -n -M prepared -c16 -j4 -T@WARM@ -h /tmp/pg/socket -U postgres postgres > /output/database-warm.txt 2>&1
+pgbench --random-seed=42 -n -M prepared -c16 -j4 -T@DURATION@ -r -l --log-prefix=/tmp/pgbench -h /tmp/pg/socket -U postgres postgres > /output/database.txt 2>/output/database.stderr
 cat /tmp/pg/data/postmaster.pid > /output/postgres.pid
 su -s /bin/sh -c 'pg_ctl -D /tmp/pg/data -m fast -w stop' postgres > /output/database-stop.txt 2>&1
 cp /tmp/pg/server.log /output/database-server.log
