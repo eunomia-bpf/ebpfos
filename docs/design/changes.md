@@ -175,3 +175,10 @@ Operator: "修改构建规则, 以及, 改 verifier 的部分不应该和别的,
 - The image is built from the compiler's output through one path for every definition, the trusted load; the verifier's result for a definition is a label (verified or trusted) in the measurement, never a byte of the image. A verifier change recomputes labels and rebuilds nothing.
 - Verifier work (VERIFIED, KOPS) moves to a Workspace of its own, with its own kernel version, tree and verify-only loads; it publishes verdict tables. The image Workspace (phobos-vt: CORE, PERF) builds, boots and measures, and moves its kernel pin when it chooses.
 - Compiler changes still change the image and are checked by a boot there.
+
+## 2026-11-14: verifier work stays in the two Workspaces, separated by path
+
+Operator: "不应该新建 workspace? 不是 vt 一个 will 一个吗". This replaces the second point of the previous entry: no new Workspace. phobos-vt keeps the isolation configuration and will the other configurations, each with its one kernel, tree, image and base. The separation is by path inside each Workspace:
+- The image takes every definition through the trusted load, so no verifier change alters a component's code.
+- Verifier work runs verify-only jobs: it never builds or boots an image and takes no lock.
+- A verifier change rebuilds only the verifier objects of the base kernel (incremental, minutes) for the verify-only guests; the image is relinked only when an image lane needs a new one.
