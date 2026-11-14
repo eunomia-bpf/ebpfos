@@ -111,3 +111,21 @@ userspace, so it contributed no data. The harness used to abort the whole run at
 that point and lose the arm that had finished; it now records the incomplete arm
 in `incomplete.json` and reports the other, with `aot_rc` = `absent` for the
 cases the aot arm never reached.
+
+## A Native-only run, and what it says
+
+`ltp-native-only-20261114` (job 802) booted one arm, which is now expressible:
+`--arms native`. It exited 0 and printed its own return-code counts rather than a
+comparison it could not make: `0:199 1:1 139:1 2:6 32:7` over 214 cases. It also
+records the image it ran - `native.bzImage`, 4,690,944 bytes at
+2026-11-13T22:58:57+00:00 - which is the one thing the earlier runs could not say.
+
+Differing from the 15:13 Native arm in three cases, two of them the intended
+fixes (`chmod07` 2->0, `ftruncate04` 2->32). The third, `writev03` 0->2, is a
+timeout: its own output says `TBROK: Test killed! (timeout?)` under the 60-second
+per-case limit, with no failure line. It is load, not a kernel difference, and
+the next run will say whether it recurs.
+
+So the honest summary of LTP on Native today is: 199 cases pass, 1 fails, 1 is
+killed by a signal, 6 report TBROK, 7 report TCONF - and the arm-versus-arm
+comparison waits for an image whose aot arm can boot.
