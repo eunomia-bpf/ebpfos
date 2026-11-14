@@ -193,13 +193,25 @@ def codegen_probe(tree):
     from tools.aot.link import read_tiers
     from tools.aot.tree import configuration_rung
     root = CONFIG['root']
-    prepared = tree/'inputs/prepared'
-    unit = next(row['id'] for row in read_tiers(prepared/'preparation.csv')
-                if row['function'] == root)
-    source = prepared/unit/'load.bc'
     work = tree/'inputs/usecases'/SCOPE
     raw = tree/'raw/specialization'/SCOPE/time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())
     raw.mkdir(parents=True, exist_ok=True)
+    # A configuration switch updates Source units before the whole-image
+    # census. Package the required original methods from those current units;
+    # retained whole-image load.bc can still belong to the previous rung.
+    from tools.aot.census import prepare as prepare_census
+    import os
+    prepared = work/'original-methods'
+    methods = {root, *CONFIG.get('adapter', {}).get('members', [])}
+    prepare_census(tree/'units', tree/'inputs/native.o', prepared,
+        tree/'compiler/census-unit', tree/'compiler/bpf-codegen',
+        providers=tree/'inputs/prepared/source-providers.json',
+        native_symbols=tree/'inputs/native-callable-symbols.txt',
+        selection=methods, jobs=os.cpu_count() or 1)
+    originals = {row['function']: prepared/row['id']/'load.bc'
+                 for row in read_tiers(prepared/'preparation.csv')}
+    source = originals[root]
+    unit = source.parent.name
     variants = CONFIG['backend_variants']
 
     def build_variant(variant):
@@ -245,10 +257,10 @@ def codegen_probe(tree):
     if any(result['status'] != 'emitted' for result in results):
         raise RuntimeError('backend comparison failed; retained '+str(raw/'results.json'))
     if CONFIG.get('adapter'):
-        adapter_probe(tree, raw/'adapter')
+        adapter_probe(tree, raw/'adapter', originals)
 
 
-def adapter_probe(tree, raw):
+def adapter_probe(tree, raw, originals):
     """Compose existing Linux source and shared Source units, then lower both arms."""
     from concurrent.futures import ThreadPoolExecutor
     from runtime.link.source_proposal import prepare as compile_proposal
@@ -330,16 +342,15 @@ def adapter_probe(tree, raw):
     if any(result['status'] != 'compiled' for result in results):
         raise RuntimeError('adapter compilation failed; retained '+str(raw/'results.json'))
     if spec.get('admission', True):
-        adapter_admission(tree, work, raw, results)
+        adapter_admission(tree, work, raw, results, originals)
 
 
-def adapter_admission(tree, work, raw, results):
+def adapter_admission(tree, work, raw, results, originals):
     """Package table-only entries with the shared packager and try normal KVM loads."""
     from concurrent.futures import ThreadPoolExecutor
     from runtime.link.pipeline import emit
     from tools.kvm_guest import guest
     from tools import toolchain
-    from tools.aot.link import read_tiers
     import tempfile
     import sysconfig
     spec = CONFIG['adapter']
@@ -363,9 +374,7 @@ def adapter_admission(tree, work, raw, results):
     # Capture permissions from the unchanged adapter and the shared original
     # method, rather than treating the transformed version as its own source.
     sources = [work/'generic/table.bc']
-    units = {row['function']:row['id'] for row in
-             read_tiers(tree/'inputs/prepared/preparation.csv')}
-    sources += [tree/'inputs/prepared'/units[name]/'load.bc' for name in spec['members']]
+    sources += [originals[name] for name in spec['members']]
 
     def original_facts(item):
         index, source = item
