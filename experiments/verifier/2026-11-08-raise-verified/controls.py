@@ -722,6 +722,35 @@ def package_crash(tree, output):
     raise RuntimeError('retained lowering/preparation contains no compiler SIGSEGV receipt')
 
 
+def source_origin_facts(tree, output, source):
+    """Exercise unchanged and changed assembly origins inside the source control."""
+    variants = [('original', 'movq $1, $0', 0, 0),
+                ('unchanged', 'movq $1, $0', 0, 0),
+                ('instruction', 'leaq 8($1), $0', 0, 0),
+                ('operand', 'movq $1, $0', 8, 0),
+                ('narrow', 'movq $1, $0', 0, 1)]
+
+    def inspect(variant):
+        name, assembly, offset, narrow = variant
+        ir, facts = output/('origin-'+name+'.ll'), output/('origin-'+name+'.json')
+        steps = [['clang-18', '-target', 'bpf', '-O2', '-g', '-DSOURCE_ORIGIN_FACTS',
+                  '-DORIGIN_ASM="'+assembly+'"', '-DORIGIN_OFFSET='+str(offset),
+                  '-DORIGIN_NARROW='+str(narrow), '-emit-llvm', '-S', '-c', str(source), '-o', str(ir)],
+                 [str(tree/'compiler/bpf-codegen'), '--source-invariant-facts='+str(facts), str(ir)]]
+        for step in steps:
+            subprocess.run(step, check=True)
+        return name, json.loads(facts.read_text())['functions']['source_origin'], steps
+
+    with ThreadPoolExecutor(max_workers=len(variants)) as pool:
+        records = list(pool.map(inspect, variants))
+    facts = {name: paths for name, paths, _ in records}
+    if not facts['original'] or facts['unchanged'] != facts['original']:
+        raise AssertionError('unchanged assembly lost its original source precondition')
+    if any(set(facts[name]) & set(facts['original']) for name in ('instruction', 'operand', 'narrow')):
+        raise AssertionError('changed assembly borrowed an original source precondition')
+    return [step for _, _, steps in records for step in steps]
+
+
 def run(tree, output, private_prototypes=False, source_invariants=False):
     import sysconfig
     output.mkdir(parents=True, exist_ok=True)
@@ -771,6 +800,7 @@ def run(tree, output, private_prototypes=False, source_invariants=False):
         commands.append(command)
         subprocess.run(command, check=True)
         if source_invariants and case == 25:
+            commands.extend(source_origin_facts(tree, output, source))
             from tools.aot.elf import btf_types
 
             def unchecked(path):

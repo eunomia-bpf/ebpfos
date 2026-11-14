@@ -4,6 +4,7 @@
 #include "../idioms/image_nonnull_contracts.h"
 #include "../debug_linkage.h"
 #include "llvm/IR/IntrinsicsBPF.h"
+#include "llvm/IR/InlineAsm.h"
 #include <map>
 #include <set>
 #include "native_sequence_inputs.h"
@@ -76,7 +77,8 @@ inline std::string sourceArgumentKey(llvm::Argument &argument) {
 
 // A dereferenced pointer's field path: how the function obtains it,
 // independent of source coordinates. "argN:name" is a parameter, "@name" a
-// global, "call:name" a direct call's result, "PATH+OFFSET" a pointer loaded
+// global, "call:name" a direct call's result, an unchanged inline-assembly
+// result with its signature and operand paths, "PATH+OFFSET" a pointer loaded
 // at a constant byte offset from PATH (with the CO-RE relocations of the
 // access in brackets), "{PATH|PATH}" a merge. A pointer reached any other
 // way, through a cycle, or through a name LLVM made unique ('.') has none.
@@ -89,9 +91,16 @@ inline std::optional<std::string> sourceFieldPath(llvm::Value *value, unsigned d
     if(global->getName().contains('.'))return std::nullopt;
     return "@"+global->getName().str();
   }
+  if(auto *integer=dyn_cast<ConstantInt>(value)) {
+    std::string text;raw_string_ostream stream(text);integer->printAsOperand(stream,true);
+    return stream.str();
+  }
   if(depth>8 || !active.insert(value).second)return std::nullopt;
   std::optional<std::string> path;
-  if(auto *load=dyn_cast<LoadInst>(value)) {
+  if(auto *cast=dyn_cast<IntToPtrInst>(value)) {
+    if(auto origin=sourceFieldPath(cast->getOperand(0),depth+1,active))
+      path="inttoptr:"+std::to_string(cast->getOperand(0)->getType()->getIntegerBitWidth())+":"+*origin;
+  } else if(auto *load=dyn_cast<LoadInst>(value)) {
     const DataLayout &layout=load->getModule()->getDataLayout();
     Value *address=load->getPointerOperand();
     APInt total(layout.getIndexTypeSizeInBits(address->getType()),0);
@@ -122,6 +131,20 @@ inline std::optional<std::string> sourceFieldPath(llvm::Value *value, unsigned d
   } else if(auto *call=dyn_cast<CallBase>(value)) {
     if(auto *callee=call->getCalledFunction();callee && !callee->getName().contains('.'))
       path="call:"+callee->getName().str();
+    else if(auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand())) {
+      // Reuse only the original expression, including its signature and
+      // operands. Changed assembly or an unknown operand matches no fact.
+      std::string text;raw_string_ostream stream(text);
+      assembly->printAsOperand(stream,true);
+      call->getFunctionType()->print(stream);
+      bool known=true;
+      for(Value *operand:call->args()) {
+        auto origin=sourceFieldPath(operand,depth+1,active);
+        if(!origin) {known=false;break;}
+        stream<<"["<<origin->size()<<":"<<*origin<<"]";
+      }
+      if(known)path="asm:"+stream.str();
+    }
   } else if(isa<PHINode>(value) || isa<SelectInst>(value)) {
     std::set<std::string> merged;bool known=true;
     auto add=[&](Value *incoming) {
