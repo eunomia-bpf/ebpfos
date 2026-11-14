@@ -70,7 +70,7 @@ $(T)/src/index.json: $(T)/inputs/linked-ir.bc $(MODULES) $(C)/units
 # install tools after a Native change. Actual unit goals still refresh it.
 ifneq ($(strip $(filter-out tools extract,$(or $(MAKECMDGOALS),all))),)
 $(T)/units/stages.mk: tools/aot/lower_unit.py tools/aot/lower_stage.py tools/eval/whole_image/run.py runtime/link/pipeline.py \
-    $(FEATURES) $(READERS) $(wildcard $(T)/inputs/link.json) $(T)/src/index.json
+     $(FEATURES) $(READERS) $(NATIVE) $(wildcard $(T)/inputs/link.json) $(T)/src/index.json
 	$(PYTHON) -m tools.aot.lower_unit --make-rules $(T) --compiler $(C) --native $(NATIVE)
 	# Extraction can add units after SOURCES was expanded. Restart make even
 	# when the generic pattern rules themselves have byte-identical contents.

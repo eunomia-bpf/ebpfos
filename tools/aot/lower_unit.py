@@ -29,13 +29,13 @@ def make_rules(tree, compiler, native, planned=None):
         inputs = ('$(T)/src/%.bc' if previous is None else
                   prefix+previous+'.json $$(wildcard $(T)/units/$$*/'+previous+'.bc)')
         tools = '$(C)/bpf-codegen' if name == 'codegen' else ' '.join('$(C)/'+p+'.so' for p in plugins)
-        # Other Native facts still require the configuration. Per-CPU layout
-        # is a census input; assembly retains source coordinates and features.
-        features = ' $(CONFIG)'+(' $(FEATURES)' if name == 'assembly' else '')
-        # Newly described Native storage must revisit prior scalar address
-        # lowerings even when the source instruction stream is unchanged.
-        if name == 'kernel-globals':
-            features += ' $(NATIVE)'
+        # Every stage reads the base: runner() points native-image/vmlinux at it and
+        # each stage's compiler invocation takes --type-btf from it. Naming it on
+        # only the kernel-globals edge let a base change leave every other stage's
+        # output stale, which showed up as a BTF array-size mismatch at load
+        # (kmalloc_caches expected [465], kernel has [9024], 2026-11-14). Per-CPU
+        # layout is a census input; assembly retains source coordinates and features.
+        features = ' $(CONFIG) $(NATIVE)'+(' $(FEATURES)' if name == 'assembly' else '')
         # A stage that imports Native readers reruns when their bodies change.
         if name != 'codegen' and 'EBPFOS_NATIVE_BODY_IR' in run.lowering_environment(compiler, passes):
             features += ' $(READERS)'
