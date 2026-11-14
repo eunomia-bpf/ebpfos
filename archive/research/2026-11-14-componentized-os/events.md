@@ -17,3 +17,16 @@ Operator: "有什么新的活动可以参加吗? 你觉得是不是可以讨论�
 - Hao Sun (BCF, already reviewing kinsn): verifier soundness.
 - openEuler kernel (sched_ext in OLK-6.6) and OpenAnolis/Alibaba (Plugsched).
 - eBPF Foundation academic grants ($250K in 2024, $100K in 2025 and 2026).
+
+## FOSDEM 2027 Microkernel and Component-Based OS devroom (checked 2026-11-14)
+Call for papers: https://lists.fosdem.org/hyperkitty/list/fosdem@lists.fosdem.org/thread/VNGJSJW63M3AR4EKJZOBZSO3KSFOORDL/
+- Devroom: Sunday 31 January 2027, first half of the day, ULB Campus Solbosch, Brussels, in person.
+- Submission deadline: 23 November 2026, 23:55 CET. Schedule and speaker emails by 7 December 2026.
+- Submit at https://fosdem.org/submit, track "Microkernel and Component-Based OS": title, one- or two-paragraph abstract, duration, name, short bio. Sessions are 20-30 minutes including demo and questions.
+- Topics include OS and subsystem architecture, toolchains, safety and robustness, research and open questions, live demos. English; content must concern free and open-source software; recordings and slides published under CC-BY.
+- Organisers: Eduard Drusa and Martin Decky; contact microkernel-devroom-manager at fosdem.org; list https://lists.fosdem.org/postorius/lists/microkernel-devroom.lists.fosdem.org/
+
+## Tsinghua, Yu Chen's group, more detail (checked 2026-11-14)
+- Homepage https://chyyuu.github.io/ : interests include flexible kernel components across hardware privilege interfaces and automatic OS updating. Projects: componentized kernel-level virtualization (Quan Cheng Laboratory, 2025.9-2027.9), a domestic power IoT OS (national major project, 2024.12-2028.11), an industrial-robot technology base (national major project, 2025.11-2028.10).
+- Papers: Flux, turning Linux into a high-performance library OS while keeping its subsystems largely intact (SOSP'26, https://pchaigno.github.io/academic/2026/08/03/sosp-2026-papers.html); SKernel, split-kernel secure containers (EuroSys'26); Skyloft, user-space scheduling (SOSP'24); verified Rust page tables in an enclave hypervisor (ASPLOS'24).
+- Teaching and community: the open-source OS training camp run with Quan Cheng Laboratory and the "101" OS course group, with ArceOS macrokernel, hypervisor and async-kernel tracks (https://rustcc.cn/article?id=e360b9e0-063e-4abf-8a50-71327cb092c0); the ChenLong OS training camp of spring 2026 builds on ArceOS (https://opencamp.cn/ChenLongOS/camp/2026S); a 2023 slide deck by Jia Yuekai and Yu Chen, "ArceOS: 组件化操作系统的初步探索", states "kernel components + a componentized OS framework = OS kernels of different shapes".
