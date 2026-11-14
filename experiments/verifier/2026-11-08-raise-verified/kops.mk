@@ -326,3 +326,9 @@ kops-aot-boot:
 	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/usecases/component-composition/rodata_probe.py \
 	  --tree $(T) --run $(KOPS_RUN) --kernel-args 'loglevel=8' --memory 8192 \
 	  $(if $(filter $(T),$(PIPELINE_LOCKED_TREE)),--tree-lock-held,)
+
+.PHONY: kops-export-recovery
+kops-export-recovery:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --cohort $(T)/inputs/export/receipt.json --baseline $(KOPS_BASELINE) \
+	  --output $(RAW)/kops-export-recovery-$(KOPS_RUN)

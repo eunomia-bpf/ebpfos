@@ -604,8 +604,12 @@ def cohort(tree, output, cohort_files, baseline):
     measured_image(tree, output)
     selected = set()
     for path in cohort_files:
-        for row in csv.DictReader(Path(path).open()):
-            selected.add(row['function'])
+        if path.suffix == '.json':
+            for row in json.loads(path.read_text())['failures']:
+                selected.update(row['functions'])
+        else:
+            for row in csv.DictReader(path.open()):
+                selected.add(row['function'])
     if not selected:
         raise ValueError('cohort files name no functions')
     files = json.loads((tree/'inputs/prepared/export/files.json').read_text())
