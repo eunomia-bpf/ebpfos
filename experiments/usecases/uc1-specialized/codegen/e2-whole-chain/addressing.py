@@ -76,7 +76,7 @@ def address_folds(path):
         if section.header[1] not in (4, 9):
             continue
         for offset, info, *_ in image.relocation_entries(index):
-            relocations.setdefault(section.header[7], set()).add(offset)
+            relocations.setdefault(section.header[7], {}).setdefault(offset, []).append(info)
     rows = []
     for _, name, section, start, size in image.functions():
         code = image.sections[section].data[start:start+size]
@@ -108,6 +108,20 @@ def address_folds(path):
                     symbolic = bool(regs >> 4) or start+8*index in relocations.get(section, ())
                     if symbolic:
                         counts['symbolic_candidates'] += 1
+                        width = {0: 32, 8: 16, 16: 8, 24: 64}[load & 0x18]
+                        kind = 'signed' if load & 0xe0 == 0x80 else 'unsigned'
+                        counts[f'symbolic_{kind}_{width}'] += 1
+                        counts['symbolic_nonzero_load_offset'] += displacement != 0
+                        records = relocations.get(section, {}).get(start+8*index, ())
+                        counts['symbolic_with_relocation'] += bool(records)
+                        counts['symbolic_pseudo_without_relocation'] += not bool(records)
+                        if records:
+                            targets = [image.symbols[info >> 32] for info in records]
+                            counts['symbolic_weak_binding'] += any(t[1] >> 4 == 2 for t in targets)
+                            counts['symbolic_undefined_target'] += any(t[3] == 0 for t in targets)
+                            counts['symbolic_nonzero_visibility'] += any(t[2] & 3 for t in targets)
+                            for form in {info & 0xffffffff for info in records}:
+                                counts[f'symbolic_relocation_type_{form}'] += 1
                     else:
                         value = ((insns[index+1][3] & 0xffffffff) << 32) | (imm & 0xffffffff)
                         value = (value + displacement) & ((1 << 64)-1)
