@@ -55,7 +55,22 @@ else
   $bb cat /output/cgroup.stderr > /dev/ttyS0 || :
   exit 1
 fi
-$bb mkdir -p /sys/fs/cgroup/switched /sys/fs/cgroup/sibling
+# The mkdir must be checked. Job 936 wrote each reader's pid to
+# /sys/fs/cgroup/<side>/cgroup.procs with no error, and both readers then
+# reported "0::/" from /proc/self/cgroup -- the ROOT cgroup. A missing directory
+# makes that write land in the root's own cgroup.procs, which succeeds as a
+# no-op, so the run compared a cgroup against itself and its two sides could
+# only ever agree. Refuse to continue without both directories.
+$bb mkdir -p /sys/fs/cgroup/switched /sys/fs/cgroup/sibling || :
+for side in switched sibling; do
+  if [ ! -d /sys/fs/cgroup/$side ]; then
+    say cgroup-missing-$side
+    $bb ls /sys/fs/cgroup > /output/cgroup.list 2>/dev/null || :
+    echo failed > /output/done
+    exit 1
+  fi
+done
+say cgroups-ready
 [ -f /etc/passwd ] || { $bb mkdir -p /etc; echo 'root:x:0:0:root:/root:/bin/sh' > /etc/passwd; echo 'root:x:0:' > /etc/group; }
 TR=
 # tracefs, probed rather than assumed. Job 929 printed `tracefs-at-` with an
@@ -229,10 +244,11 @@ def main():
         package=str(package), seconds=round(time.monotonic() - started, 1),
         repetitions=args.repetitions, **verdict), indent=2) + '\n')
     print(json.dumps(verdict, indent=2))
-    # Success is the probe having run and reported; a zero count is a finding,
-    # not a crash. Whether the two bodies differ is what the counts say.
-    ok = bool(verdict['repetitions']['switched'] or verdict['repetitions']['sibling'])
-    return 0 if ok else 1
+    # Success is: the probe ran on both sides, AND the two sides demonstrably
+    # sat in different cgroups. A zero count is a finding; two sides in the same
+    # cgroup is not, because then there is nothing to compare.
+    ran = bool(verdict['repetitions']['switched'] and verdict['repetitions']['sibling'])
+    return 0 if ran and verdict['scopes_distinct'] else 1
 
 
 def pd_paths(package):
