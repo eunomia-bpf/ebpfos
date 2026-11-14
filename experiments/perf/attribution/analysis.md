@@ -91,8 +91,15 @@ already present before the rebuild began.
 
 These new and retained measurements are separate cohorts. Native's kernel and
 artifact changed between them, so their difference does not isolate a PAUSE-only
-causal speedup. A same-workload post-repair QMP profile will check the lock-wait
-share against the earlier instrumented diagnostic.
+causal speedup. Matching post-repair QMP profile 899 now records 908/2,400 Native samples
+(37.83%) and 747/2,400 compiled samples (31.13%) in the lock-wait body. Every
+counted address is within its actual ELF function extent. The earlier profile
+868 recorded 39.21% and 96.42%. Both use four vCPUs, host affinity 0-3,
+five-second warmup, 120-second wrk workload and 600 snapshots at 100 ms.
+These observations support removal of the excessive spin-wait concentration;
+they remain instrumented diagnostics, separate from the ten paired timings.
+Raw profile: `raw/attribution/20261114-nginx-pause-attribution/`, including
+`qspin-comparison.json`.
 
 ## Retained pre-repair cohort
 
@@ -213,4 +220,13 @@ backend: `units/0_2910/result.json` records `stage: compiled` with an empty erro
 and the object retains six hint-prefixed calls to the existing descriptor 71174.
 Production job 882 and paired job 883 now establish final instruction preservation
 and current Native-relative performance as reported above. A matching post-repair
-RIP profile is pending; the earlier instrumented share is not a current result.
+RIP profile is complete in job 899; its bounded-address counts are reported above.
+
+The read-only address census in job 901 scans 34,644 retained unit objects. It
+finds 13,431 adjacent address/self-load pairs, including 108 whose load is a
+direct branch target. The remaining 13,323 have symbolic relocations; one is weak.
+This is an upper bound for a possible ordinary-symbol RIP-relative load fold,
+not a count of admissible rewrites or measured speedups. Indirect/recovery targets,
+weak/GOT semantics and exported instruction coordinates still require analysis.
+Raw: `raw/attribution/20261114-post-pause-address/address-candidates/address-folding.json`.
+No such JIT change was made for the reported performance cohort.
