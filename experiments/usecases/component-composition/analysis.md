@@ -6710,12 +6710,16 @@ so what that step actually asked the guest for is worth reading from the receipt
 rather than assumed. For job 799's `batch-006`:
 
 - `inputs/export/batch-006/receipt.json` records the invocation
-  `--memory-mib 4096 --load-jobs 0`, return code 0.
-- The batch's runtime capture
-  (`/var/tmp/ebpfos/job-799/aot-a1-guest-ws5lrpqy/capture/run-command.json.gz`)
-  is `qemu-system-x86_64 -smp 4 -m 4096` booting the **Native** image. So the
-  guest is 4 GiB on 4 vCPUs, not 2 GiB, and `--load-jobs 0` means the driver
-  chooses its own width.
+  `--memory-mib 4096 --load-jobs 0`. Its `returncode 0` is **not** a result for
+  the running batch: the file's mtime is **2026-11-13 14:54:36**, before job 799
+  started, so it is the previous attempt's receipt. The parameters agree with
+  the live capture; the success does not carry over.
+- The live capture is `qemu-system-x86_64 -smp 4 -m 4096` booting the
+  **Native** image. So the guest is 4 GiB on 4 vCPUs, not 2 GiB, and
+  `--load-jobs 0` means the driver chooses its own width. The capture lives
+  under `/var/tmp` and will disappear, so the citable identity is the retained
+  copy `raw/kops-export-batch006-command-20261114T044632Z.json`, which records
+  the argv, the image, the capture's mtime and the prior receipt's mtime limit.
 - `--jobs` in `tools.aot.census_export` is the **outer batch width**, clamped to
   `guest_capacity` (census_export.py:198-201); it is not the number of
   `image_export` processes inside one guest.
