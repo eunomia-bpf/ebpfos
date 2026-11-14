@@ -1384,6 +1384,11 @@ struct Lower : PassInfoMixin<Lower> {
               asm_lifter::liftLockedMemoryBitUpdate(call, assembly) ||
               asm_lifter::liftMemoryBitUpdate(call, assembly, &privateBitAccesses) ||
               asm_lifter::liftLocalMemoryBitUpdate(call, assembly) ||
+              (x86Source && asm_lifter::liftPause(call, assembly,
+                  [&](IRBuilder<> &builder) {
+                    unsigned id = koperation_data::descriptorId(M, "compiler_barrier");
+                    emitKoperation(builder, id, (uint64_t(id) << 8) | 2, {}, 64);
+                  })) ||
               asm_lifter::lift(call, assembly) ||
               asm_lifter::liftInlineComputation(call, assembly, &mcFailure,
                   machineFeatures?&*machineFeatures:nullptr,

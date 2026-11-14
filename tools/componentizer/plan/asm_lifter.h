@@ -2182,9 +2182,10 @@ static bool liftMemoryBitTest(CallBase *call, InlineAsm *assembly,
   return true;
 }
 
-// PAUSE is a spin-wait hint, not a memory-ordering instruction. Retain its
-// compiler side effect, without an opaque native call in a resumable loop.
-static bool liftPause(CallBase *call, InlineAsm *assembly) {
+// PAUSE is a hardware spin-wait hint. Keep every decoded instruction and
+// its compiler side effect through the existing target hint lowering.
+static bool liftPause(CallBase *call, InlineAsm *assembly,
+                      const std::function<void(IRBuilder<> &)> &emitPause) {
   if (!isa<CallInst>(call) || !call->getType()->isVoidTy() ||
       !call->arg_empty()) return false;
   for (const auto &constraint : assembly->ParseConstraints()) {
@@ -2205,8 +2206,10 @@ static bool liftPause(CallBase *call, InlineAsm *assembly) {
         instruction.getFlags() || instruction.getNumOperands()) return false;
   IRBuilder<> builder(call);
   builder.SetCurrentDebugLocation(call->getDebugLoc());
-  builder.CreateCall(InlineAsm::get(FunctionType::get(builder.getVoidTy(), false),
-                                   "", "~{memory}", true));
+  for (const MCInst &instruction : instructions) {
+    (void)instruction;
+    emitPause(builder);
+  }
   call->eraseFromParent();
   return true;
 }
@@ -2233,7 +2236,6 @@ static bool liftEmptyBarrier(CallBase *call, InlineAsm *assembly) {
 
 static bool lift(CallBase *call, InlineAsm *assembly) {
   if (liftEmptyBarrier(call, assembly)) return true;
-  if (liftPause(call, assembly)) return true;
 
   if (liftDeadLea(call, assembly)) return true;
   if (liftWideMultiply(call, assembly)) return true;
