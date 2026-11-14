@@ -3214,6 +3214,21 @@ The same read of the selftest run (`kselftest-20261111b`, 125 tests) gives 125
 rows with **no empty return code** on either arm. Both published agreement
 figures therefore survive a rule that rejects unmeasured agreement.
 
+**And 717/728 read against their own corpora, which is a different check.** Those
+two are within-boot per-scope runs, so the 214- and 125-row arm comparisons say
+nothing about them. Their retained `cases.csv` does:
+
+| run | rows | phases | empty `left_rc`/`right_rc` |
+|---|---|---|---|
+| 717 `scoped-cases-four-20261113` | 1,498 | 7 | **0** |
+| 728 `scoped-kst-four2-20261113` | 375 | 3 | **0** |
+
+Every row in both carries a return code on both sides (in fact `0` on both), so
+no verdict of "silent" there can be a missing record wearing that label, and the
+published `scope-correctness.csv` figures stand unchanged: 2,996 rows with 0
+changed outcomes for the four-component pair, and 750 rows with 5 changed for
+the selftest pair.
+
 ### The cost of composing: paired, inside one boot (job 682)
 
 Every other performance number in this project compares Native with the
