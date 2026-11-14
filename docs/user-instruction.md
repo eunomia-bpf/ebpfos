@@ -1887,3 +1887,5 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-13 07:25Z (on the coordinator's line that the entry of each replaced definition pays four pt_regs window checks): "入口处四个窗口检查??? 我们写的? 谁的?" / "我们禁止任何额外的运行时检查对吧?"
 
 - 2026-11-13 23:10Z (on the KOPS lane and the 15:13 image that panics on boot): "kops 只是 verify, 不会修改任何指令本身的表达方式吧. 或者换成 kprog? 我觉得不应该 kops?" / "换 kprog 是不是更简单"
+
+- 2026-11-14 02:45Z (on KOPS versus kprog, after the coordinator found that the verifier's x86 model had deleted instructions): "我们要不要用 kprog" / "不是用 kops" / "这是不是简单了"
