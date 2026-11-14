@@ -223,3 +223,51 @@ file](codegen/e2-whole-chain/perfile-analysis.md)).
 The bodies load and publish at the **trusted** tier; the ordinary verifier
 still refuses them. Performance and verification are separate results, and
 only the first is measured here.
+
+
+## Real database feasibility, 2026-11-14
+
+CS4 now starts with a Native-kernel policy, then uses the shared per-object
+publication mechanism. The retained application extract is
+[application-results.csv](application-results.csv), with the workload and
+controls in [application-plan.md](application-plan.md). These are feasibility
+measurements, ahead of the live per-file case and final paired cohort.
+
+Each guest has four vCPUs and 2 GiB, an uncompressed LevelDB with two million
+records and two million Zipf-distributed successful reads through upstream
+YCSB-cpp, plus a 60-second Redis memtier burst. Both processes overlap for
+about 60 seconds; the database's full-run aggregate also includes solo time.
+It is a fixed-work completion metric, not a steady co-location rate.
+
+| Native process policy pair | Original ops/s | Candidate ops/s | Original p99 us | Candidate p99 us | Redis original/candidate ops/s | Redis original/candidate p99 ms |
+|---|---:|---:|---:|---:|---:|---:|
+| Original then candidate, jobs 904/905 | 5811.8 | 31338.7 | 6025.22 | 1699.84 | 203457.72 / 211727.99 | .359 / .335 |
+| Candidate then original, jobs 910/911 | 6225.69 | 28778.7 | 5988.35 | 1840.13 | 198789.93 / 212717.85 | .399 / .327 |
+
+Both pairs exceed the requested ten-percent improvement against the original
+Native policy; recorded peer metrics improve. Both finish two million reads,
+with zero reported read/reply/connection errors and zero failing before/after
+SST checksum checks. The second pair uses actual checkout 0ac5481e27 in both
+worker headers and the same recorded kernel/base attributes as the first.
+Independent database loads have different SST layouts. Two pairs do not
+establish a final uncertainty estimate.
+
+A stronger existing alternative is Native with 16 KiB device readahead set
+before files open: 28500.4 ops/s and p99 1168.38 us. The first candidate is
+9.96 percent faster but has a 45.5 percent worse p99 against that control;
+the second also has a worse tail. Thus the new policy has yet to establish
+a consistent advantage over existing offline tuning. The sync-only variant
+targets the retained large asynchronous windows. No AOT run is admitted by
+these preliminary numbers alone.
+
+Execution loads are trusted. Independent ordinary-only proof attempts on
+both Native (909) and compiled isolation (902) reject the original at a
+ptr_cpumask variable offset and the candidate at an untrusted nullable
+pointer. Exporter success records completed diagnostics, not admission.
+Pre-client cgroup publication and post-exit detach do not demonstrate
+mid-run replacement, rollback under load, or per-file scope. CORE owns that
+publication mechanism. The same-process file trace is a scope witness only.
+
+The older hot-read analysis above attributes four entry-window tests to
+individual entries; these are stock JIT probe-load range tests removed
+image-wide by VERIFIED. Body growth remains a separate read-path cost.
