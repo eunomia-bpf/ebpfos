@@ -2,7 +2,6 @@
 #pragma once
 #include "../plan/asm_barrier.h"
 #include "../btf_image.h"
-#include "../plan/koperation_binding.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/InlineAsm.h"
@@ -30,10 +29,6 @@ inline bool protectNativeReadQuery(llvm::Function &function,const ebpfos::BTF &i
  if(function.isDeclaration() ||
     !(function.getReturnType()->isIntegerTy() || function.getReturnType()->isVoidTy()) ||
     function.hasFnAttribute("ebpfos.native.query.rcu"))return false;
- unsigned current=koperation_data::descriptorId(module,"current_task");
- unsigned terminal=koperation_data::descriptorId(module,"ud2_terminal");
- unsigned atomic32=koperation_data::descriptorId(module,"atomic32");
- unsigned atomic64=koperation_data::descriptorId(module,"atomic64");
  bool reads=false,needsScope=false;SmallVector<Instruction *,8> exits;
  SmallPtrSet<Function *,8> visiting,checked;
  // Outlined scalar readers are ordinary compiled bodies. Inspect the whole
@@ -65,15 +60,6 @@ inline bool protectNativeReadQuery(llvm::Function &function,const ebpfos::BTF &i
    if(!isa<CallInst>(call) || call->hasOperandBundles())return false;
    if(auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand())) {
     if(ebpfos::emptyAssemblyTemplate(assembly->getAsmString()))continue; // register/ordering barrier
-    auto *marker=call->getMetadata("ebpfos.koperation.func");
-    auto *id=marker && marker->getNumOperands()==1 ? mdconst::dyn_extract<ConstantInt>(marker->getOperand(0)):nullptr;
-    if(!id || !id->getZExtValue())return false;
-    if(current && id->equalsInt(current) && call->arg_empty() && !call->doesNotReturn()) {needsScope=true;continue;}
-    if(((atomic32 && id->equalsInt(atomic32)) ||
-        (atomic64 && id->equalsInt(atomic64))) && !call->doesNotReturn() && &body==&function)continue;
-    if(terminal && id->equalsInt(terminal) && call->doesNotReturn() && call->arg_empty()) {
-     bodyExits.push_back(call);continue;
-    }
     return false;
    }
    if(auto *fill=dyn_cast<MemSetInst>(call)) {

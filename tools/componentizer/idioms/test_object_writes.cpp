@@ -20,34 +20,6 @@ int main(int argc,char **argv) {
   ebpfos::BTF image(argv[1]);assert(image.data);
   llvm::LLVMContext context;llvm::Module module("writer-roles",context);
   llvm::IRBuilder<> builder(context);unsigned cases=0;
-  auto check=[&](unsigned id,bool writes,bool describe,bool sideEffects,
-                 bool bundle,bool loaded,bool wrongSlot,bool malformed,bool expected) {
-    auto *ft=llvm::FunctionType::get(builder.getInt64Ty(),{builder.getPtrTy()},false);
-    auto *function=llvm::Function::Create(ft,llvm::GlobalValue::ExternalLinkage,
-        "case"+std::to_string(cases++),module);
-    builder.SetInsertPoint(llvm::BasicBlock::Create(context,"entry",function));
-    llvm::Value *address=function->getArg(0);
-    address=builder.CreateGEP(builder.getInt8Ty(),address,builder.getInt64(8));
-    if(loaded)address=builder.CreateLoad(builder.getPtrTy(),address);
-    auto *assembly=llvm::InlineAsm::get(ft,"call 1","=r,r",sideEffects);
-    llvm::SmallVector<llvm::OperandBundleDef,1> bundles;
-    if(bundle)bundles.emplace_back("unknown",llvm::ArrayRef<llvm::Value *>{});
-    auto *call=builder.CreateCall(ft,assembly,{address},bundles);
-    ebpfos::describeKoperation(*call,id);
-    if(describe)ebpfos::describeKoperationMemory(*call,wrongSlot?1:0,malformed?3:8,writes);
-    builder.CreateRet(call);
-    assert(ebpfos::writesThroughObject(*function->getArg(0),image)==expected);
-  };
-  check(native,true,true,true,false,false,false,false,true);
-  check(native,true,true,true,false,true,false,false,true);
-  check(native,false,true,true,false,false,false,false,false);
-  check(native,true,false,true,false,false,false,false,false);
-  check(native,true,true,false,false,false,false,false,false);
-  check(native,true,true,true,true,false,false,false,false);
-  check(native,true,true,true,false,false,true,false,false);
-  check(native,true,true,true,false,false,false,true,false);
-  check(scalarNative,true,true,true,false,false,false,false,false);
-  check(999999,true,true,true,false,false,false,false,false);
   auto *ft=llvm::FunctionType::get(builder.getVoidTy(),{builder.getPtrTy()},false);
   auto *function=llvm::Function::Create(ft,llvm::GlobalValue::ExternalLinkage,"store",module);
   builder.SetInsertPoint(llvm::BasicBlock::Create(context,"entry",function));
@@ -63,7 +35,7 @@ int main(int argc,char **argv) {
     auto *assembly=llvm::InlineAsm::get(ft,"","r,!i,~{memory}",true);
     auto *call=builder.CreateCallBr(ft,assembly,normal,{fault},{owner->getArg(0)});
     if(mode!=3)call->setMetadata("ebpfos.asm.protected-store",llvm::MDNode::get(context,{}));
-    ebpfos::describeKoperationMemory(*call,0,mode==2?3:8,mode!=1);
+    ebpfos::describeProtectedStoreMemory(*call,0,mode==2?3:8,mode!=1);
     builder.SetInsertPoint(normal);builder.CreateRetVoid();
     builder.SetInsertPoint(fault);builder.CreateRetVoid();
     assert(ebpfos::writesThroughObject(*owner->getArg(0),image)==(mode==0));

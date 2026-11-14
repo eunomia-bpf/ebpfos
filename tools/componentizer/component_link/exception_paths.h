@@ -2,7 +2,6 @@
 #pragma once
 #include "../btf_image.h"
 #include "../btf/btf_debug_types.h"
-#include "../plan/koperation_binding.h"
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/ADT/SmallVector.h"
 #include "llvm/IR/InstIterator.h"
@@ -71,14 +70,6 @@ inline llvm::SmallPtrSet<llvm::Function *,16> exceptionCallbackClosure(llvm::Mod
             callee && !callee->isDeclaration() && reachable.insert(callee).second)
           pending.push_back(callee);
   return reachable;
-}
-inline unsigned terminalTrapDescriptor(const llvm::Module &module,const ebpfos::BTF &image) {
-  if(!module.getNamedMetadata("ebpfos.koperation.bindings"))return 0;
-  unsigned id=koperation_data::descriptorId(module,"ud2_terminal");
-  auto ids=image.find(BTF_KIND_FUNC,"bpf_ebpfos_kop_ud2_terminal");
-  if(!id || ids.size()!=1 || ids.front()!=id)return 0;
-  auto *prototype=image.type(image.type(id)->type);
-  return prototype && btf_is_func_proto(prototype) && !prototype->type && !btf_vlen(prototype) ? id : 0;
 }
 // A new failure effect invalidates optimization promises through direct
 // callers, never parameter bounds, ownership, lifetime or verifier contracts.

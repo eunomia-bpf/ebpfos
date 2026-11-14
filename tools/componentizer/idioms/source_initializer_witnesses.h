@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
-#include "../plan/koperation_result.h"
+#include "../plan/asm_call_metadata.h"
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/ADT/SmallVector.h"
 #include "llvm/IR/Constants.h"
@@ -81,7 +81,7 @@ inline unsigned preserveInitializerWitnesses(llvm::Module &module) {
   for(auto &function:module)for(auto &block:function)for(auto &instruction:block)
     if(auto *call=dyn_cast<CallBase>(&instruction))
       if(auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand()))
-        if(!assembly->getAsmString().empty() && !koperationFunction(instruction))opaqueAssembly=true;
+        if(!assembly->getAsmString().empty())opaqueAssembly=true;
   SmallPtrSet<GlobalVariable *,32> candidates,live;
   SmallVector<GlobalVariable *,16> pending;
   for (auto &global:module.globals())

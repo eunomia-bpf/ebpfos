@@ -210,10 +210,10 @@ int main(int argc,char **argv) {
         }
         if(!btf_vlen(type))shim+="void";
         shim+=") {\n  struct "+record+" *frame = "+allocation+"();\n";
-        shim+="  if (!frame) { bpf_ebpfos_kop_ud2_terminal(); __builtin_unreachable(); }\n";
+        shim+="  if (!frame) { __builtin_trap(); }\n";
         for(unsigned i=0;i<btf_vlen(type);++i)
           shim+="  frame->arg"+std::to_string(i)+" = arg"+std::to_string(i)+";\n";
-        shim+="  int status = "+symbol+"(frame);\n  if (status) { "+release+"(frame); bpf_ebpfos_kop_ud2_terminal(); __builtin_unreachable(); }\n";
+        shim+="  int status = "+symbol+"(frame);\n  if (status) { "+release+"(frame); __builtin_trap(); }\n";
         if(type->type)shim+="  "+valueName(type->type)+" result = frame->result;\n";
         shim+="  "+release+"(frame);\n  return"+(type->type?std::string(" result"):std::string())+";\n}\n";
         auto before=body.rfind("#else\n");body.insert(before,shim);
@@ -257,7 +257,6 @@ int main(int argc,char **argv) {
   std::ofstream source(argv[3]);if(!source)return 1;
   source<<"/* Generated from matching image BTF; no registration is implied. */\n";
   if(owned)source<<"#ifndef EBPFOS_RECORD_KSYMS\nextern void *__ebpfos_native_frame_alloc(unsigned long size);\nextern void __ebpfos_native_frame_free(void *frame);\n#endif\n";
-  if(callers)source<<"#ifdef EBPFOS_RECORD_KSYMS\nextern __attribute__((__noreturn__)) void bpf_ebpfos_kop_ud2_terminal(void) __attribute__((section(\".ksyms\")));\n#endif\n";
   source<<integerDeclarations(image);
   source<<generator.declarations;
   std::set<unsigned> values;

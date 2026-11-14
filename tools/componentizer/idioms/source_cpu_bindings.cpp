@@ -4,7 +4,6 @@
 #include "percpu_sources.h"
 #include "percpu_symbol_types.h"
 #include "percpu_current_offset.h"
-#include "../native_set/cpu_pointer_reads.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include <cstdlib>
@@ -150,7 +149,6 @@ struct Bind : PassInfoMixin<Bind> {
           ConstantInt::get(Type::getInt32Ty(module.getContext()), configuredCpus))));
     }
     x86_effects::bindCpuSymbols(module,path,/*pointerSlots=*/true);
-    ebpfos::native_set::bindSourceCpuPointerReads(module,path);
     selectCpuObjects(module);
     return PreservedAnalyses::none();
   }

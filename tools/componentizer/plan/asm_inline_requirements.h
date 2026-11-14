@@ -4,7 +4,7 @@
 #include "mc_bit_update.h"
 #include "asm_object_assembler.h"
 #include "asm_sections.h"
-#include "koperation_result.h"
+#include "asm_call_metadata.h"
 #include "llvm/IR/InstIterator.h"
 
 namespace asm_lifter {
@@ -12,7 +12,7 @@ namespace asm_lifter {
 // which the recording parser does not report as MCInsts. Keep the failed
 // lifting attempt's diagnosis when that second parser has no instructions.
 inline std::optional<std::string> decodedInlineRefusal(const CallBase &call) {
-  auto *record=ebpfos::existingKoperationMetadata(call,"ebpfos.asm.mc-refusal");
+  auto *record=ebpfos::existingCallMetadata(call,"ebpfos.asm.mc-refusal");
   if (!record || record->getNumOperands()!=3) return std::nullopt;
   auto *opcode=dyn_cast<MDString>(record->getOperand(0));
   auto *reason=dyn_cast<MDString>(record->getOperand(1));
@@ -102,14 +102,11 @@ inline std::string inlineAssemblyRequirement(CallBase &call, InlineAsm &assembly
   else if (opcode.starts_with("INC") || opcode.starts_with("DEC") ||
            opcode.starts_with("ADD") || opcode.starts_with("SUB"))
     liftMemoryRmw(&call, &assembly, nullptr, &requirement);
-  else if (opcode.starts_with("BTS") || opcode.starts_with("BTR") ||
-           opcode.starts_with("BTC"))
-    liftLocalMemoryBitUpdate(&call, &assembly, &requirement);
   // Reuse the actual failed lifting attempt. The first instruction in a
   // multi-instruction site can be supported while a later one refuses.
   // Keep the precise exception, segmented and atomic contracts above; a
   // whole-function SSA/ABI proof failure has no single refused opcode.
-  if (auto *refusal=ebpfos::existingKoperationMetadata(call,"ebpfos.asm.mc-refusal"))
+  if (auto *refusal=ebpfos::existingCallMetadata(call,"ebpfos.asm.mc-refusal"))
     if (refusal->getNumOperands()==3)
       if (auto *failed=dyn_cast<MDString>(refusal->getOperand(0)))
         if (auto *why=dyn_cast<MDString>(refusal->getOperand(1))) {
@@ -133,7 +130,7 @@ struct RequireLoweredInlineAssembly : PassInfoMixin<RequireLoweredInlineAssembly
     for (Function &function:module) for (Instruction &instruction:instructions(function)) {
       auto *call=dyn_cast<CallBase>(&instruction); if (!call) continue;
       auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand());
-      if (!assembly || assembly->getAsmString().empty() || ebpfos::koperationFunction(*call) ||
+      if (!assembly || assembly->getAsmString().empty() ||
           ebpfos::protectedCallTarget(*call)) continue;
       // This is a compiler diagnostic, not a replacement for the instruction
       // or its fault path. Existing KOperation proof bytes remain untouched.

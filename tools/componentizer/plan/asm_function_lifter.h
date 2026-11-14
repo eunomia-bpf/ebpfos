@@ -13,7 +13,7 @@
 #include <optional>
 #include "asm_vector_state.h"
 #include "asm_terminal_trap.h"
-#include "koperation_result.h"
+#include "asm_call_metadata.h"
 
 namespace asm_lifter {
 inline unsigned registerPortWidth(StringRef opcode) {
@@ -1028,7 +1028,7 @@ public:
               blocks[instructions[i+1].offset],{blocks[*item.recovery]},arguments);
           branch->addFnAttr(Attribute::get(function.getContext(),"bpf.asm"));
           branch->setMetadata("ebpfos.asm.protected-store",MDNode::get(function.getContext(),{}));
-          ebpfos::describeKoperationMemory(*branch,0,width/8,true);
+          ebpfos::describeProtectedStoreMemory(*branch,0,width/8,true);
           break;
         }
         if (opcode=="CLD" || opcode=="STD") {flag(5,builder.getInt1(opcode=="STD"));continue;}
@@ -1594,7 +1594,7 @@ public:
           }
           if (done) break;
         }
-        if (!done) return fail(Twine("unsupported opcode (semantics or KOperation required): ")+opcode);
+        if (!done) return fail(Twine("unsupported opcode: ")+opcode);
       }
       if (!builder.GetInsertBlock()->getTerminator()) return fail("function falls past its symbol extent");
     }
@@ -1688,11 +1688,7 @@ public:
     for (auto &word:memoryWords) if (word) loadedWords.insert(word);
     for (auto &block:function) for (auto &inst:block)
       if (isa<FreezeInst>(inst) && !inst.use_empty() && !loadedWords.count(&inst))
-        return fail(inst.getName().starts_with("unbound.koperation.memoryword")?
-            "memory AND/OR flag result requires its instruction descriptor contract":
-            inst.getName().starts_with("undefined.flag")?
-            "function uses architecturally undefined flags":
-            Twine("function reads incoming state not bound by its caller ABI: ")+inst.getName());
+        return fail("unbound machine state reaches the result");
     for (auto &direction:returnDirections) {
       auto *constant=dyn_cast_or_null<ConstantInt>(direction);
       if (!constant || !constant->isZero()) return fail("C ABI call or return requires a clear direction flag");

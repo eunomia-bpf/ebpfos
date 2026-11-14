@@ -124,41 +124,6 @@ int main() {
     expect(!verifyModule(module, &errs()));
   }
   LLVMContext context;
-  for (unsigned bits : {8U,16U,32U,64U})for (unsigned mode=0;mode<7;++mode) {
-    LLVMContext c;Module m("source CPU read choices",c);
-    m.setDataLayout("e-p:64:64-i64:64-n8:16:32:64-S128");
-    IRBuilder<> b(c);auto *element=b.getIntNTy(bits);
-    auto *array=ArrayType::get(element,4);
-    auto *g=new GlobalVariable(m,array,false,GlobalValue::ExternalLinkage,
-        ConstantAggregateZero::get(array),"choices");
-    g->setSection(".data..percpu");
-    g->setMetadata("ebpfos.percpu.symbol",MDNode::get(c,{
-        ConstantAsMetadata::get(b.getInt32(1)),ConstantAsMetadata::get(b.getInt32(2))}));
-    m.getOrInsertNamedMetadata("ebpfos.koperation.bindings")->addOperand(MDNode::get(c,{
-        MDString::get(c,"percpu_read"+std::to_string(bits)),ConstantAsMetadata::get(b.getInt32(3))}));
-    auto *f=Function::Create(FunctionType::get(element,{b.getInt64Ty()},false),
-        GlobalValue::ExternalLinkage,"choose",m);
-    b.SetInsertPoint(BasicBlock::Create(c,"entry",f));
-    Value *index=f->getArg(0);
-    if (mode==0)index=b.CreateAnd(index,b.getInt64(1));
-    if (mode==1)index=b.CreateSelect(b.CreateICmpNE(index,b.getInt64(0)),b.getInt64(3),b.getInt64(1));
-    if (mode==2)index=b.CreateTrunc(index,b.getInt1Ty());
-    if (mode==4)index=b.CreateAnd(index,b.getInt64(7));
-    if (mode==5)index=b.CreateAnd(index,b.getInt64(2));
-    if (mode==6)index=b.CreateAnd(index,b.getInt64(3));
-    Value *address=mode==2 ? b.CreateGEP(element,
-        b.CreateGEP(array,g,{b.getInt64(0),b.getInt64(1)}),index) :
-        b.CreateGEP(array,g,{b.getInt64(0),index});
-    auto *ret=b.CreateRet(ConstantInt::get(element,0));b.SetInsertPoint(ret);
-    auto *result=x86_effects::cpuNativeRead(b,address,bits);
-    std::fprintf(stderr,"CPU_READ_CHOICE bits=%u mode=%u lowered=%u\n",bits,mode,bool(result));
-    expect(bool(result)==(mode<3 || mode==5));
-    if(result)ret->setOperand(0,result);
-    expect(!verifyModule(m,&errs()));
-    unsigned calls=0;
-    for(auto &block:*f)for(auto &instruction:block)calls+=isa<CallInst>(instruction);
-    expect(calls==((mode<3 || mode==5)?2U:0U));
-  }
   // Select a CPU before applying a member offset in its original layout.
   // The argument to stock this_cpu_ptr must remain the whole template.
   std::fprintf(stderr,"CPU_TEMPLATE_SELECTIONS\n");

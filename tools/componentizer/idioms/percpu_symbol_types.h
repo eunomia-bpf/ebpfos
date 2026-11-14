@@ -11,44 +11,6 @@ using ebpfos::ImageTypes;
 using ebpfos::Address;
 #include "../btf/btf_storage_types.h"
 
-// The existing producer supplies its own checked pointer capability. Its
-// return is independent of a source template initializer. This metadata is
-// consumed only by cpuPointerRead: it grants no storage binding or writes.
-inline void bindCpuPointerProducer(Module &module,GlobalVariable &global,
-                                  ImageTypes &types,unsigned type) {
- // The current-task producer is already a stock typed helper expanded by
- // L1 as one GS MOV. A slot load cannot recreate that pointer capability.
- // Bind only the actual symbol and the identical native return type.
- if (global.getName()=="current_task" && global.getValueType()->isPointerTy()) {
-   auto functions=types.image.find(BTF_KIND_FUNC,"bpf_ebpfos_kop_current_task");
-   bool contracts=false;
-   if(functions.size()==1)
-     for(auto [flag,index,name]:types.image.storageDeclTags[functions[0]])
-       contracts |= flag || index!=-1 ||
-           (name!="bpf_kfunc" && name!="bpf_kop_payload_id:0");
-   // The payload codec describes this instruction's ID encoding, not a
-   // parameter or result contract. This producer emits the ID at bit zero;
-   // other codecs and actual callable contracts remain unmatched.
-   if (functions.size()==1 && !contracts) {
-     auto *signature=types.image.type(types.image.type(functions[0])->type);
-     if (signature && btf_is_func_proto(signature) && !btf_vlen(signature) &&
-         types.image.strip(signature->type,false)==types.image.strip(type,false)) {
-       global.setMetadata("ebpfos.percpu.pointer-producer",MDNode::get(module.getContext(),
-           ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(module.getContext()),functions[0]))));
-       // The typed-symbol proof above selects this producer separately
-       // from scalar recipes. Retain its image-local identity too, so
-       // emitted calls survive extraction and cross-image linking.
-       auto *bindings=module.getOrInsertNamedMetadata("ebpfos.koperation.bindings");
-       auto *row=MDNode::get(module.getContext(),{
-           MDString::get(module.getContext(),"current_task"),
-           ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(module.getContext()),functions[0]))});
-       if (llvm::none_of(bindings->operands(),[&](MDNode *existing){return existing==row;}))
-         bindings->addOperand(row);
-     }
-   }
- }
-}
-
 // Bind source template objects to actual BTF VARs in Linux's per-CPU section.
 // This metadata supplies symbol/type identity, never field or lifetime rights.
 inline void bindCpuSymbols(Module &module, const char *path,bool pointerSlots=false) {
@@ -68,10 +30,8 @@ inline void bindCpuSymbols(Module &module, const char *path,bool pointerSlots=fa
       continue;
     }
     bool source=global.getSection().starts_with(".data..percpu") ||
-        (global.getSection()==".ksyms" && (global.getMetadata("ebpfos.percpu.symbol") ||
-         global.getMetadata("ebpfos.percpu.pointer-producer")));
+        (global.getSection()==".ksyms" && (global.getMetadata("ebpfos.percpu.symbol")));
     global.setMetadata("ebpfos.percpu.symbol",nullptr);
-    global.setMetadata("ebpfos.percpu.pointer-producer",nullptr);
     global.setMetadata("ebpfos.percpu.area",nullptr);
     if (!source ||
         global.isConstant() || global.isThreadLocal() || global.getAddressSpace())continue;
@@ -96,7 +56,6 @@ inline void bindCpuSymbols(Module &module, const char *path,bool pointerSlots=fa
           ebpfos::objectParameterLayout(types,type,description->getVariable()->getType(),
               false,!pointerSlots || !global.getValueType()->isPointerTy());
     if (!valid)continue;
-    bindCpuPointerProducer(module,global,types,type);
     if (area) {
       auto *record=types.image.type(area->type);
       for (unsigned n=0;n<btf_vlen(record);++n) {

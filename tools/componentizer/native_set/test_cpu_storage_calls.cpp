@@ -10,7 +10,7 @@ int main(int argc,char **argv) {
  assert(argc==2);unsigned controls=0;
  for(StringRef mode:{"valid","repeat","loaded","null","scalar","map","variable-offset",
      "negative-offset","formal","select","overflow-offset","other-helper","missing-root","missing-native","wrong-native",
-     "noreturn","musttail","koperation-metadata","koperation-attribute","collision","same-attributes","different-attributes"}) {
+     "noreturn","musttail","collision","same-attributes","different-attributes"}) {
   LLVMContext context;SMDiagnostic error;auto module=parseIRFile(argv[1],error,context);assert(module);
   CallInst *site=nullptr;
   for(Function &f:*module)for(Instruction &i:instructions(f))if(auto *c=dyn_cast<CallInst>(&i))
@@ -33,8 +33,6 @@ int main(int argc,char **argv) {
   if(mode=="wrong-native")site->setMetadata("ebpfos.native.entry",MDNode::get(context,{}));
   if(mode=="noreturn")site->addFnAttr(Attribute::NoReturn);
   if(mode=="musttail")site->setTailCallKind(CallInst::TCK_MustTail);
-  if(mode=="koperation-metadata")site->setMetadata("ebpfos.koperation.func",MDNode::get(context,ConstantAsMetadata::get(b.getInt32(1))));
-  if(mode=="koperation-attribute")site->addFnAttr(Attribute::get(context,"ebpfos.koperation.func","1"));
   if(mode=="collision")Function::Create(site->getFunctionType(),GlobalValue::ExternalLinkage,"__ebpfos_cpu_native_mlock_folio_batch",*module);
   CallInst *other=nullptr;
   bool paired=mode=="same-attributes" || mode=="different-attributes";

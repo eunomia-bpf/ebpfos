@@ -139,17 +139,9 @@ define i32 @protected_store_source(ptr %destination, i64 %value) {
     stores=(out/'store-lifted.ll').read_text()
     assert 'ebpfos.asm.protected-store' in stores,stores
     assert '"bpf.asm"' in stores,stores
-    assert 'ebpfos.koperation.memory' in stores,stores
+    assert 'ebpfos.asm.protected-store.memory' in stores,stores
     assert 'fault_store' not in stores,stores
     assert '.8byte 5 | (1 << 16)' not in stores,stores
     body_rows.append(dict(control='ordinary-store-without-descriptor',body_retained=True,expected=True))
-    (out/'rep-source.ll').write_text('target triple = "x86_64-pc-linux-gnu"\ndefine {i64,ptr,ptr} @protected_rep_source(ptr %destination,ptr %source,i64 %bytes) {\n %count=lshr i64 %bytes,3\n %result=call {i64,ptr,ptr} asm sideeffect "1:rep movsq\\0A2:\\0A.pushsection __ex_table,\\22a\\22\\0A.balign 4\\0A.long 1b-.\\0A.long 2b-.\\0A.long 3\\0A.popsection", "={cx},={di},={si},0,1,2,~{memory},~{dirflag}"(i64 %count,ptr %destination,ptr %source)\n ret {i64,ptr,ptr} %result\n}\n!ebpfos.koperation.bindings = !{!0}\n!0 = !{!"fault_rep_movsq",i32 123456}\n')
-    run(['opt-18', '-load-pass-plugin=' + str(args.assembly_plugin.resolve()), '-passes=p-x86-lower,verify', '-S', out / 'rep-source.ll', '-o', out / 'rep-lifted.ll'], out / ('rep-producer' + '.log.gz'), record=out / 'commands.json', label='rep-producer', env=env).stdout.decode()
-    rep=(out/'rep-lifted.ll').read_text()
-    assert 'callbr i64 asm sideeffect' in rep,rep
-    assert '={r4},{r1},{r2},0,!i' in rep,rep
-    assert '.8byte 485' in rep and '"bpf.asm"' in rep,rep
-    assert 'icmp ne i64' not in rep,rep
-    body_rows.append(dict(control='fixed-register-rep-post-effect-edge',body_retained=True,expected=True))
     (out/'protected-body-rows.json').write_text(json.dumps(body_rows,indent=2)+'\n')
     print('PASS decoded DF summary and protected CALL extraction controls; host only')

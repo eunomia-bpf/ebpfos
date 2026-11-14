@@ -155,7 +155,6 @@ foreach(source IN ITEMS
   tools/componentizer/idioms/test_closed_image_nonnull.cpp
   tools/componentizer/idioms/test_finite_symbol_results.cpp
   tools/componentizer/idioms/test_forwarded_cursor_reads.cpp
-  tools/componentizer/idioms/test_frame_addresses.cpp
   tools/componentizer/idioms/test_generated_field_hints.cpp
   tools/componentizer/idioms/test_header_loop_exits.cpp
   tools/componentizer/idioms/test_image_field_construction.cpp
@@ -169,14 +168,10 @@ foreach(source IN ITEMS
   tools/componentizer/idioms/test_loaded_address_offsets.cpp
   tools/componentizer/idioms/test_loaded_induction_fields.cpp
   tools/componentizer/idioms/test_local_pointer_storage.cpp
-  tools/componentizer/idioms/test_local_write_footprints.cpp
-  tools/componentizer/idioms/test_narrow_atomic_bits.cpp
   tools/componentizer/idioms/test_object_writes.cpp
   tools/componentizer/idioms/test_percpu_arguments.cpp
   tools/componentizer/idioms/test_percpu_current_offset.cpp
   tools/componentizer/idioms/test_percpu_effects.cpp
-  tools/componentizer/idioms/test_percpu_local_bits.cpp
-  tools/componentizer/idioms/test_percpu_local_effects.cpp
   tools/componentizer/idioms/test_percpu_selection.cpp
   tools/componentizer/idioms/test_private_encoded_slots.cpp
   tools/componentizer/idioms/test_private_pointer_spills.cpp
@@ -291,7 +286,6 @@ foreach(source IN ITEMS
   tools/componentizer/plan/asm_file_census.cpp
   tools/componentizer/plan/asm_module_object.cpp
   tools/componentizer/plan/call_abi_audit.cpp
-  tools/componentizer/plan/koperation_bindings.cpp
   tools/componentizer/plan/mincut.cpp
   tools/componentizer/plan/ops_bindings.cpp
   tools/componentizer/plan/ops_constructor.cpp
@@ -701,9 +695,7 @@ tool(legacy-scope-arguments OPT 2 SHARED_BPF SOURCES tools/componentizer/scope/a
 
 tool(typed-kernel-globals OPT 1 EXCEPTIONS LIBRARIES dw SOURCES tools/componentizer/native_set/typed_kernel_globals.cpp )
 
-tool(koperation-bindings OPT 2 NO_BPF OPTIONS -Wl,-z,defs SOURCES tools/componentizer/plan/koperation_bindings.cpp )
 
-tool(koperation-btf-id OPT 2 NO_LLVM SHARED_BPF OPTIONS -Wall -Wextra -Werror SOURCES tools/componentizer/plan/koperation_btf_id.c )
 
 tool(entry-points OPT 2 EXCEPTIONS SHARED_BPF INCLUDES "${KERNEL_SOURCE}/tools/include" SOURCES tools/componentizer/component_link/entry_points.cpp )
 

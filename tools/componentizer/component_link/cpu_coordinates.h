@@ -2,7 +2,6 @@
 #pragma once
 #include "../idioms/percpu_area_types.h"
 #include "../idioms/percpu_address.h"
-#include "../plan/koperation_emitter.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/Analysis/ConstantFolding.h"
@@ -44,7 +43,7 @@ inline bool bindCpuCoordinates(llvm::Module &module, const BTF &image) {
  bool changed=false;
  SmallVector<GlobalVariable *,16> coordinates;
  for (GlobalVariable &global:module.globals()) {
-  if (auto *source=global.getMetadata("ebpfos.koperation.percpu-source")) {
+  if (auto *source=global.getMetadata("ebpfos.percpu.source-coordinate")) {
    auto name=cast<MDString>(source->getOperand(0))->getString();
    auto *value=ConstantExpr::getIntToPtr(integer(64,offset(name)),global.getType());
    global.replaceAllUsesWith(value);
@@ -81,38 +80,6 @@ inline bool bindCpuCoordinates(llvm::Module &module, const BTF &image) {
   }
  }
  for (auto *coordinate:coordinates)coordinate->eraseFromParent();
- for (Function &function:module)for (Instruction &instruction:instructions(function)) {
-  auto *call=dyn_cast<CallInst>(&instruction);
-  auto *source=call ? call->getMetadata("ebpfos.koperation.percpu-source"):nullptr;
-  if (!source || !isa<MDString>(source->getOperand(0)))continue;
-  auto symbol=cast<MDString>(source->getOperand(0))->getString();
-  unsigned base=offset(symbol);
-  uint64_t addend=mdconst::extract<ConstantInt>(source->getOperand(1))->getZExtValue();
-  unsigned id=ebpfos::koperationFunction(*call);
-  auto payload=*ebpfos::koperationPayload(*call);
-  unsigned offsetBits=call->getMetadata("ebpfos.koperation.percpu-store") ? 20:24;
-  uint64_t boundPayload=bindCpuPayload(payload,offsetBits,uint64_t(base)+addend,
-      [](const char *message){report_fatal_error(message);});
-  auto *assembly=cast<InlineAsm>(call->getCalledOperand());
-  call->setCalledOperand(InlineAsm::get(assembly->getFunctionType(),
-      koperation_data::koperationAssembly(id,boundPayload,call->arg_size()),
-      assembly->getConstraintString(),assembly->hasSideEffects(),assembly->isAlignStack(),
-      assembly->getDialect(),assembly->canThrow()));
-  call->setMetadata("ebpfos.koperation.payload",MDNode::get(context,metadata(64,boundPayload)));
-  call->addFnAttr(Attribute::get(context,"ebpfos.koperation.payload",std::to_string(boundPayload)));
-  for (StringRef key:{"ebpfos.koperation.percpu-store","ebpfos.koperation.percpu-regstore",
-                      "ebpfos.koperation.percpu-rmw","ebpfos.koperation.percpu-cmpxchg"})
-   if (auto *effect=call->getMetadata(key)) {
-    SmallVector<Metadata *,3> fields(effect->op_begin(),effect->op_end());
-    fields[1]=metadata(32,base+addend);
-    call->setMetadata(key,MDNode::get(context,fields));
-   }
-  // The bound form keeps its source footprint for existing effect consumers,
-  // and can be passed through census/codegen again without rebinding.
-  call->setMetadata("ebpfos.koperation.percpu-source",MDNode::get(context,{
-      metadata(32,base),metadata(64,addend),MDString::get(context,symbol)}));
-  changed=true;
- }
  if (!changed)return false;
  // Replacing link constants can leave an instruction whose two operands have
  // become constants. Fold those instructions exactly as the original builder

@@ -111,4 +111,4 @@ struct EncodingStreamer : MCStreamer {
   }
 };
 
-} // namespace koperation_data
+} // namespace native_mc

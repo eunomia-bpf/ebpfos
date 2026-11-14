@@ -2,7 +2,7 @@
 #pragma once
 #include "asm_file_binding.h"
 #include "asm_register_results.h"
-#include "koperation_result.h"
+#include "asm_call_metadata.h"
 
 namespace asm_lifter {
 // Keep the CALL target in the bytecode relocation and its fault continuation

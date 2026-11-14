@@ -7,7 +7,7 @@
 #include "call_witness.h"
 #include "bound_object_consumers.h"
 #include "../btf/btf_object_layout.h"
-#include "../plan/koperation_result.h"
+#include "../plan/asm_call_metadata.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Operator.h"
@@ -165,7 +165,7 @@ inline unsigned outlineStorageCalls(llvm::Module &module) {
         });
         pointer |= object;
       }
-      if(pointer && call->getCalledFunction() && existingKoperationMetadata(*call,"ebpfos.native.entry"))
+      if(pointer && call->getCalledFunction() && existingCallMetadata(*call,"ebpfos.native.entry"))
         calls.push_back(call);
     }
   }
@@ -189,8 +189,6 @@ inline unsigned outlineStorageCalls(llvm::Module &module) {
     if(!native->isDeclaration() || native->getSection()!=".ksyms" || native->isVarArg() ||
         !record || record->getNumOperands()!=4 || actual!=record || call->isMustTailCall() ||
         call->hasOperandBundles() || call->doesNotReturn() || call->arg_size()>5 ||
-        existingKoperationMetadata(*call,"ebpfos.koperation.func") ||
-        call->getFnAttr("ebpfos.koperation.func").isValid() ||
         call->getFunctionType()!=native->getFunctionType() ||
         call->getCallingConv()!=native->getCallingConv() ||
         (!call->getType()->isVoidTy() && (!call->getType()->isIntegerTy() ||

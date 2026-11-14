@@ -142,7 +142,7 @@ static json::Object scopeRecord(Function &function, ebpfos::scope::BodyScope &bo
     members.push_back(member.getName());
     for(Instruction &instruction:instructions(member))if(auto *call=dyn_cast<CallBase>(&instruction))
       if(auto *callee=dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases()))
-        if(callee->isDeclaration() && !callee->isIntrinsic() && !ebpfos::koperationFunction(instruction))
+        if(callee->isDeclaration() && !callee->isIntrinsic())
           complete=false;
 
     auto *record=member.getMetadata("ebpfos.verifier.scope");

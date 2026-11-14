@@ -212,7 +212,7 @@ struct Link {
          (compare->getOperand(1)==&root && isa<ConstantPointerNull>(compare->getOperand(0)))) continue;
     }
     if (auto *call=dyn_cast<CallBase>(user)) {
-     if (wholeRoot(call) || call->getMetadata("ebpfos.koperation.func")) continue;
+     if (wholeRoot(call)) continue;
     }
     throw std::runtime_error("CPU root use needs symbolic source emission");
    }
@@ -269,14 +269,7 @@ struct Link {
     global.setMetadata("ebpfos.percpu.area",MDNode::get(context,{constant(context,32,after.variable),
         constant(context,32,after.type),constant(context,32,*offset),constant(context,32,after.size)}));
    }
-   if (auto *producer=global.getMetadata("ebpfos.percpu.pointer-producer")) {
-    if (producer->getNumOperands()!=1) throw std::runtime_error("invalid CPU pointer producer");
-    unsigned function=number(producer->getOperand(0));
-    auto targets=next.find(BTF_KIND_FUNC,old.name(function));
-    if (targets.empty())
-     throw std::runtime_error("CPU pointer producer is unavailable");
-    global.setMetadata("ebpfos.percpu.pointer-producer",MDNode::get(context,constant(context,32,targets[0])));
-   }
+
   }
  }
  MDNode *nativeRecord(MDNode *record) {
@@ -319,119 +312,6 @@ struct Link {
     if (auto *record=ebpfos::native_set::checkedNativeCall(*call))
      ebpfos::native_set::markNativeCall(*call,const_cast<MDNode *>(record));
  }
- void descriptors() {
-  std::map<unsigned,std::string> names;
-  auto *table = module.getNamedMetadata("ebpfos.koperation.bindings");
-  if (table) for (auto *row : table->operands()) {
-   auto *name = row->getNumOperands()==2 ? dyn_cast<MDString>(row->getOperand(0)) : nullptr;
-   if (!name) throw std::runtime_error("invalid source instruction binding");
-   unsigned id = number(row->getOperand(1));
-
-   names[id] = name->getString().str();
-  }
-  for (Function &function : module) for (Instruction &instruction : llvm::instructions(function)) {
-   auto *call = dyn_cast<CallInst>(&instruction); if (!call) continue;
-   auto *assembly = dyn_cast<InlineAsm>(call->getCalledOperand()); if (!assembly) continue;
-   auto attribute = call->getFnAttr("ebpfos.koperation.func"), payload = call->getFnAttr("ebpfos.koperation.payload");
-   if (!attribute.isStringAttribute() && !payload.isStringAttribute()) continue;
-   unsigned id; uint64_t data;
-   if (!attribute.isStringAttribute() || !payload.isStringAttribute() ||
-       attribute.getValueAsString().getAsInteger(10,id) || payload.getValueAsString().getAsInteger(10,data))
-    throw std::runtime_error("invalid source instruction attributes");
-   // Some retained typed-pointer producers emitted a descriptor without
-   // adding its row to the module table. Resolve that already emitted use
-   // from the supplied source image, never from the target ID or environment.
-   // This records identity only: target prototype, payload, instruction bytes
-   // and the ordinary verifier still check the complete operation below.
-   if (!names.count(id)) {
-    const auto *record=old.type(id);
-    std::string spelling=old.name(id); StringRef name=spelling;
-    if (!record || !btf_is_func(record) || !name.consume_front("bpf_ebpfos_kop_") || name.empty())
-     throw std::runtime_error("missing source instruction descriptor");
-    names[id]=name.str();
-   }
-   if (!names.count(id) || old.name(id) != "bpf_ebpfos_kop_"+names[id])
-    throw std::runtime_error("instruction disagrees with source binding");
-   auto candidates = next.find(BTF_KIND_FUNC,"bpf_ebpfos_kop_"+names[id]);
-   if (candidates.size()!=1)
-    throw std::runtime_error("incompatible target instruction prototype");
-   unsigned target = candidates[0]; uint64_t updated = data;
-   bool area = StringRef(names[id]).starts_with("percpu_area_");
-   if (area) {
-    // The defined descriptor formats carry either an ID, an immediate word,
-    // flags, or just a displacement above the existing offset field.
-    unsigned offsetBits = 24, width = 0;
-    bool identity = StringRef(names[id]).starts_with("percpu_area_read");
-    MDNode *effect = nullptr; StringRef effectName;
-    for (StringRef key : {"ebpfos.koperation.percpu-store","ebpfos.koperation.percpu-regstore",
-                         "ebpfos.koperation.percpu-rmw","ebpfos.koperation.percpu-cmpxchg"})
-     if (auto *node = call->getMetadata(key)) {
-
-      effect=node; effectName=key;
-     }
-    if (effect) {
-     if (effect->getNumOperands()<2) throw std::runtime_error("incomplete CPU effect");
-     width=number(effect->getOperand(0))/8;
-     if (effectName=="ebpfos.koperation.percpu-store") offsetBits=20;
-    } else if (identity) {
-     unsigned bits;
-     if (StringRef(names[id]).drop_front(StringRef("percpu_area_read").size()).getAsInteger(10,bits))
-      throw std::runtime_error("unknown CPU read width");
-     width=bits/8;
-    } else throw std::runtime_error("CPU descriptor lacks source footprint");
-    uint64_t mask=(uint64_t(1)<<offsetBits)-1, offset=data&mask;
-    if (!width || (width!=1 && width!=2 && width!=4 && width!=8) ||
-        (effect && number(effect->getOperand(1))!=offset) || (identity && (data>>24)!=id))
-     throw std::runtime_error("CPU payload disagrees with its footprint");
-    auto *operand = call->arg_size() ? call->getArgOperand(0)->stripPointerCasts() : nullptr;
-    auto *global = dyn_cast_or_null<GlobalVariable>(operand);
-    // With an exactly unchanged CPU storage graph, retain the original
-    // derived operand and let normal verification check its arithmetic.
-    // Changed layouts still require the existing direct symbolic template.
-    if (!global && identicalCpuLayout && operand)
-     global=dyn_cast<GlobalVariable>(getUnderlyingObject(operand));
-    bool relative=(!global || !global->getMetadata("ebpfos.percpu.area.root")) &&
-        relativeCpuDescriptor(types,operand,offset,width,module.getDataLayout());
-    if ((!global || !global->getMetadata("ebpfos.percpu.area.root")) && !relative)
-     throw std::runtime_error("CPU descriptor operand needs symbolic source emission");
-    unsigned shifted=relative ? offset:coordinate(offset,width,function.getName());
-    updated=bindCpuPayload(data,offsetBits,shifted,
-        [](const char *message){throw std::runtime_error(message);});
-    if (identity) updated=(uint64_t(target)<<24)|shifted;
-    if (effect) {
-     SmallVector<Metadata *,3> operands(effect->op_begin(),effect->op_end());
-     operands[1]=constant(module.getContext(),32,shifted);
-     call->setMetadata(effectName,MDNode::get(module.getContext(),operands));
-    }
-   } else if (data==id) updated=target;
-   else if ((data>>8)==id) updated=(uint64_t(target)<<8)|(data&255);
-   else if ((data>>24)==id) updated=(uint64_t(target)<<24)|(data&0xffffff);
-   else if (!(call->getMetadata("ebpfos.koperation.percpu-rmw") || call->getMetadata("ebpfos.koperation.percpu-cmpxchg")))
-    throw std::runtime_error("unsupported instruction payload format");
-   auto oldPrefix=prefix(id,data); StringRef text=assembly->getAsmString();
-   if (!text.starts_with(oldPrefix)) throw std::runtime_error("instruction bytes disagree with their descriptor");
-   if (id!=target || data!=updated) {
-    auto afterText=prefix(target,updated)+text.drop_front(oldPrefix.size()).str();
-    call->setCalledOperand(InlineAsm::get(assembly->getFunctionType(),afterText,assembly->getConstraintString(),
-        assembly->hasSideEffects(),assembly->isAlignStack(),assembly->getDialect(),assembly->canThrow()));
-    ++descriptorChanges;
-   }
-   auto &context=module.getContext();
-   call->addFnAttr(Attribute::get(context,"ebpfos.koperation.func",std::to_string(target)));
-   call->addFnAttr(Attribute::get(context,"ebpfos.koperation.payload",std::to_string(updated)));
-   call->setMetadata("ebpfos.koperation.func",MDNode::get(context,constant(context,32,target)));
-   call->setMetadata("ebpfos.koperation.payload",MDNode::get(context,constant(context,64,updated)));
-  }
-  if (!table && !names.empty()) table=module.getOrInsertNamedMetadata("ebpfos.koperation.bindings");
-  if (table) {
-   table->clearOperands();
-   for (auto &[id,name] : names) {
-    auto target=next.find(BTF_KIND_FUNC,"bpf_ebpfos_kop_"+name);
-    if (target.size()==1) table->addOperand(MDNode::get(module.getContext(),
-        {MDString::get(module.getContext(),name),constant(module.getContext(),32,target[0])}));
-   }
-  }
- }
  void annotations() {
   auto &context=module.getContext();
   for (Function &function : module) {
@@ -473,7 +353,7 @@ int main(int argc,char **argv) {
   unsigned delta=first-1;
   for (auto &[id,tags]:next.storageDeclTags) old.storageDeclTags[id+delta]=tags;
   Relocations types(old,next,delta); Link link(*module,old,next,types);
-  link.addresses(); link.descriptors(); link.annotations(); link.symbols(); link.nativeEntries(); link.root();
+  link.addresses(); link.annotations(); link.symbols(); link.nativeEntries(); link.root();
 
   std::error_code ec; raw_fd_ostream output(argv[4],ec); if (ec) return 6;
   WriteBitcodeToFile(*module,output);

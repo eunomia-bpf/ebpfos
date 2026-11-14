@@ -36,7 +36,6 @@
 #include "llvm/Support/raw_ostream.h"
 #include "asm_lifter.h"
 #include "asm_inline_lifter.h"
-#include "asm_fault_lifter.h"
 #include "asm_inline_inventory.h"
 #include "asm_direction_flag.h"
 #include "../sections/native_sections.h"
@@ -46,9 +45,7 @@
 #include "mc_narrow_locked_bits.h"
 #include "asm_string_store.h"
 #include "asm_stack_call.h"
-#include "koperation_result.h"
-#include "../idioms/buffer_suffix_sets.h"
-#include "../idioms/buffer_mov_windows.h"
+#include "asm_call_metadata.h"
 #include "../indirect/runtime_constants.h"
 #include <cstdlib>
 #include <cstdio>
@@ -79,7 +76,6 @@ struct LowerMemory : PassInfoMixin<LowerMemory> {
       if (asm_lifter::liftNarrowLockedBits(call, assembly) ||
           asm_lifter::liftLockedMemoryBitUpdate(call, assembly) ||
           asm_lifter::liftMemoryBitUpdate(call, assembly, &privateBitAccesses) ||
-          asm_lifter::liftLocalMemoryBitUpdate(call, assembly) ||
           asm_lifter::liftCmpxchg(call, assembly) ||
           asm_lifter::liftXadd(call, assembly) ||
           asm_lifter::liftXchg(call, assembly) ||
@@ -278,7 +274,7 @@ struct Lower : PassInfoMixin<Lower> {
                              "patchable-function-prefix"})
         F.removeFnAttr(name);
     }
-    unsigned changed = variadicCalls + unusedNativeTails + nativeVaLists + ebpfos::lowerBufferSuffixSets(M), unmapped = 0;
+    unsigned changed = variadicCalls + unusedNativeTails + nativeVaLists, unmapped = 0;
     if (x86Source) changed += runtime_constants::lower(M);
     SmallVector<Instruction *> deadRegisterOps;
     // String stores and source-selected GS reads/RMW split blocks. Snapshot
@@ -293,8 +289,6 @@ struct Lower : PassInfoMixin<Lower> {
       if (asm_lifter::liftStackCall(call) ||
           asm_lifter::liftStringStore(call,
               cast<InlineAsm>(call->getCalledOperand())) ||
-          (x86Source && asm_lifter::liftMemoryLoad(call,
-              cast<InlineAsm>(call->getCalledOperand()))) ||
           (x86Source && asm_lifter::liftXadd(call,
               cast<InlineAsm>(call->getCalledOperand())))) ++changed;
     SmallPtrSet<const Instruction *, 16> privateBitAccesses;
@@ -348,12 +342,11 @@ struct Lower : PassInfoMixin<Lower> {
           std::string mcFailure;
           asm_lifter::InstructionRefusal mcRefusal;
           call->setMetadata("ebpfos.asm.mc-refusal",nullptr);
-          if (asm_lifter::liftFaultLoad(call, assembly) ||
+          if (
               asm_lifter::liftNarrowLockedBits(call, assembly) ||
               asm_lifter::liftLockedMemoryBitUpdate(call, assembly) ||
               asm_lifter::liftMemoryBitUpdate(call, assembly, &privateBitAccesses) ||
-              asm_lifter::liftLocalMemoryBitUpdate(call, assembly) ||
-              asm_lifter::lift(call, assembly) ||
+                  asm_lifter::lift(call, assembly) ||
               asm_lifter::liftInlineComputation(call, assembly, &mcFailure,
                   machineFeatures?&*machineFeatures:nullptr,
                   &deadRegisterOps,clearDirectionSites.count(call),&mcRefusal)) { ++changed; continue; }
@@ -462,8 +455,6 @@ struct Lower : PassInfoMixin<Lower> {
         ++changed;
       }
     }
-    changed += ebpfos::lowerBufferMovWindows(M);
-    changed += ebpfos::lowerBufferSuffixSets(M);
     // A short dynamic memcpy can be expanded into guarded byte accesses.
     // The bound comes from the ordinary LLVM range analysis, so this keeps
     // the intrinsic's length and pointer semantics on every defined path.

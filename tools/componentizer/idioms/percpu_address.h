@@ -44,7 +44,7 @@ inline llvm::Constant *cpuAreaDisplacement(llvm::GlobalVariable &source) {
     coordinate=new GlobalVariable(module,Type::getInt8Ty(context),false,
         GlobalValue::ExternalWeakLinkage,nullptr,name);
     coordinate->setSection(".ksyms");
-    coordinate->setMetadata("ebpfos.koperation.percpu-source",MDNode::get(context,{
+    coordinate->setMetadata("ebpfos.percpu.source-coordinate",MDNode::get(context,{
         MDString::get(context,source.getName()),
         ConstantAsMetadata::get(ConstantInt::get(Type::getInt64Ty(context),0))}));
   }

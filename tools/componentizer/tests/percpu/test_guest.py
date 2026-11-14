@@ -28,7 +28,7 @@ def test_guest(guest_arguments):
     out.mkdir(parents=True, exist_ok=True)
     here = Path(__file__).resolve().parent
     assembly = toolchain.path('test-plan-x86_ir_pass-plugin')
-    bindings = toolchain.path('test-idioms-koperation_bindings-plugin')
+    bindings = toolchain.path('test-idioms-source_cpu_bindings-plugin')
     codegen = toolchain.path('test-whole_kernel-bpf_codegen')
 
     files = {}

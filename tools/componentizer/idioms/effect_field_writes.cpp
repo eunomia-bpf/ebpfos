@@ -4,10 +4,7 @@
 #include "percpu_symbol_types.h"
 #include "percpu_selection.h"
 #include "percpu_instance_expression.h"
-#include "percpu_store_footprint.h"
 #include "percpu_pointer_type.h"
-#include "locked_bits_footprint.h"
-#include "atomic_memory_footprint.h"
 #include "scalar_write_region.h"
 #include "scalar_store_authority_widths.h"
 #include "checked_address_identity.h"
@@ -456,44 +453,6 @@ static std::optional<std::pair<unsigned,unsigned>> originalCpuArea(GlobalVariabl
   if (!offset)return std::nullopt;
   return std::pair{area->type,*offset};
 }
-// KOperations describe r0 with the native FUNC return type. A lossless LLVM
-// integer spelling of that register does not erase its source object layout.
-// This identifies a write destination only: the proof and verifier still
-// establish the actual pointer, address space, bounds and modeled lifetime.
-static unsigned instructionPointerType(Value *value,const ebpfos::BTF &image,
-                                       const DataLayout &layout) {
-  auto *instruction=dyn_cast<Instruction>(value);
-  if (!instruction || !value->getType()->isIntegerTy(layout.getPointerSizeInBits(0)))return 0;
-  unsigned id=ebpfos::koperationFunction(*instruction);
-  auto *sourceCall=dyn_cast<CallInst>(instruction);
-  bool sourceRead=false;
-  if (!id && sourceCall) {
-    auto *assembly=dyn_cast<InlineAsm>(sourceCall->getCalledOperand());
-    auto read=assembly ? asm_lifter::cpuMemoryRead(sourceCall,assembly):std::nullopt;
-    auto field=read && read->bits==64 ?
-        x86_effects::cpuFieldAddress(read->memory,8,layout):std::nullopt;
-    if (field && field->indices.empty() && field->constant.isZero()) {
-      auto *record=field->global->getMetadata("ebpfos.percpu.pointer-producer");
-      auto *number=record && record->getNumOperands()==1 ?
-          mdconst::dyn_extract<ConstantInt>(record->getOperand(0)):nullptr;
-      if (number && number->getType()->isIntegerTy(32)) {
-        id=number->getZExtValue();sourceRead=true;
-      }
-    }
-  }
-  auto *native=image.type(id);
-  auto *signature=native && btf_is_func(native) ? image.type(native->type):nullptr;
-  auto *call=dyn_cast<CallInst>(instruction);
-  if (auto *extract=dyn_cast<ExtractValueInst>(instruction))
-    call=dyn_cast<CallInst>(extract->getAggregateOperand());
-  if (!signature || !btf_is_func_proto(signature) || !call ||
-      (sourceRead ? btf_vlen(signature)!=0 : call->arg_size()!=btf_vlen(signature)))return 0;
-  for (unsigned i=0;!sourceRead && i<call->arg_size();++i)
-    if (!scalarIR(call->getArgOperand(i)->getType(),image,btf_params(signature)[i].type))return 0;
-  auto *result=signature && btf_is_func_proto(signature) ?
-      image.type(image.strip(signature->type,false)):nullptr;
-  return result && btf_is_ptr(result) ? image.strip(result->type):0;
-}
 static Binding pointerBinding(Value *pointer,Function &function,const btf_type *signature,
     const ebpfos::BTF &image,SmallPtrSetImpl<Value *> &active) {
   Binding result;
@@ -602,12 +561,6 @@ static Binding pointerBinding(Value *pointer,Function &function,const btf_type *
       result.root=root;result.origin="returned_object_layout";result.reason="";
       result.unresolvedStorage=true;
     }
-  } else if (auto *cast=dyn_cast<Operator>(base);
-             cast && cast->getOpcode()==Instruction::IntToPtr &&
-             !layout.isNonIntegralAddressSpace(0)) {
-    result.root=instructionPointerType(cast->getOperand(0),image,layout);
-    result.origin="instruction_result";
-    result.reason=result.root?"":"unproved_instruction_pointer";
   } else if (auto *load=dyn_cast<LoadInst>(base)) {
     if (!load->getType()->isPointerTy()) result.reason="erased_pointer";
     else {
@@ -1377,14 +1330,7 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
       StringRef decodedAtomic;
       bool conditionalWrite=false;
       std::optional<ebpfos::StoredIntegerOperation> storedOperation;
-      // A lowered GS store still writes its original field. Its scalar
-      // call result says nothing about the stored value; use the exact
-      // footprint and preserved operand, including literal NULL.
-      auto cpuWrite=ebpfos::percpuStoreFootprint(instruction,image);
-      if (cpuWrite) {
-        destination=cpuWrite->first;value=cpuWrite->second;bytes=cpuWrite->bytes;
-        if(value)storedOperation=ebpfos::StoredIntegerOperation::Assign;
-      } else if (auto source=sourceMemoryStore(instruction,image)) {
+      if (auto source=sourceMemoryStore(instruction,image)) {
         destination=source->memory;value=source->value;bytes=source->bytes;
         storedOperation=ebpfos::StoredIntegerOperation::Assign;
       } else if (auto *store=dyn_cast<StoreInst>(&instruction)) {
@@ -1964,10 +1910,7 @@ int main(int argc,char **argv) {
       } else if (auto *exchange=dyn_cast<AtomicCmpXchgInst>(&instruction)) {
         destination=exchange->getPointerOperand();value=exchange->getNewValOperand();atomic=true;isVolatile=exchange->isVolatile();
       } else if (auto *transfer=dyn_cast<MemIntrinsic>(&instruction)) destination=transfer->getRawDest();
-      else if (auto store=ebpfos::percpuStoreFootprint(instruction,image)) {
-        destination=store->first;value=store->second;sourceBytes=store->bytes;isVolatile=true;
-        cpuAddress=store->address;
-      } else if (auto source=sourceMemoryStore(instruction,image)) {
+      else if (auto source=sourceMemoryStore(instruction,image)) {
         destination=source->memory;value=source->value;sourceBytes=source->bytes;isVolatile=true;
       } else if(auto source=sourceLockedBitStore(instruction)) {
         destination=source->memory;sourceBytes=source->bytes;atomic=true;isVolatile=true;
@@ -1976,12 +1919,6 @@ int main(int argc,char **argv) {
         atomic=source->locked;
         auto *assembly=cast<InlineAsm>(cast<CallInst>(&instruction)->getCalledOperand());
         isVolatile=assembly->hasSideEffects();
-      } else if (auto bits=ebpfos::lockedBitsFootprint(instruction,image)) {
-        destination=bits->address;value=bits->mask;sourceBytes=bits->bytes;
-        atomic=true;isVolatile=true;
-      } else if (auto operation=ebpfos::atomicMemoryFootprint(instruction,image)) {
-        destination=operation->address;value=operation->value;sourceBytes=operation->bytes;
-        atomic=true;isVolatile=true;
       }
       if (!destination) {
         if(writeTypes && instruction.mayWriteToMemory())

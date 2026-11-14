@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "required_writer_declarations.h"
-#include "../plan/koperation_result.h"
+#include "../plan/asm_call_metadata.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/IR/DebugInfoMetadata.h"
@@ -129,7 +129,7 @@ inline bool writableScalarView(llvm::Value &root, llvm::Function &function,
         pending.push_back({cast,offset});continue;
       }
       if(auto *call=dyn_cast<CallBase>(user)) {
-        if(auto memory=koperationMemoryAccess(*call,use)) {
+        if(auto memory=protectedStoreMemoryAccess(*call,use)) {
           if(offset<0 || uint64_t(offset)>=bytes || memory->bytes>bytes-uint64_t(offset))return false;
           written|=memory->writes;continue;
         }

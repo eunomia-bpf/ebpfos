@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "asm_inline_constraints.h"
-#include "koperation_emitter.h"
 #include "../idioms/x86_locked_effects.h"
 
 namespace asm_lifter {
@@ -73,30 +72,12 @@ inline bool liftLockedMemoryBitUpdate(CallBase *call,InlineAsm *assembly,
     *footprint={memory,bits/8};return true;
   }
   bool native=sourceMemoryAlignment(memory,call,bits/8).value()<bits/8;
-  unsigned descriptor=0;
-  if (native) {
-    // The existing bit64 recipes return CF from one LOCK BTS/BTR. They
-    // contain no BTC or narrow-word recipe. Do not reinterpret pointer slots
-    // as scalar storage or supply an IR alignment fact for the source.
-    if (bits!=64 || operation==AtomicRMWInst::Xor) return false;
-    descriptor=koperation_data::descriptorId(*call->getModule(),"bit64");
-    if (!descriptor) return false;
-    bool scalarMemory=false;
-    for (unsigned i=0;i<call->arg_size();++i) {
-      Value *argument=call->getArgOperand(i);
-      if (!argument->getType()->isPointerTy() ||
-          argument->stripPointerCasts()!=memory->stripPointerCasts()) continue;
-      Type *element=call->getParamElementType(i);
-      if (element && !element->isIntegerTy(64)) return false;
-      scalarMemory|=element && element->isIntegerTy(64);
-    }
-    if (!scalarMemory) return false;
-  }
+  if (native) return false;
   IRBuilder<> builder(call);builder.SetCurrentDebugLocation(call->getDebugLoc());
   Type *word=builder.getIntNTy(bits);
   Value *bit=nullptr;
   if (encoded.isImm()) bit=builder.getIntN(bits,encoded.getImm()&(bits-1));
-  else if (!native) {
+  else {
     // Register indices are signed bit-string offsets; immediate indices
     // wrap within the selected word. A GEP retains the input pointer.
     Value *offset=builder.CreateAShr(index,bits==64?6:5);
@@ -106,16 +87,10 @@ inline bool liftLockedMemoryBitUpdate(CallBase *call,InlineAsm *assembly,
   auto *barrier=InlineAsm::get(FunctionType::get(builder.getVoidTy(),false),"","~{memory}",true);
   if (binding.memoryClobber) builder.CreateCall(barrier);
   Value *carry;
-  if (native) {
-    Value *oldBit=koperation_data::emitLockedBit64(builder,descriptor,memory,
-        encoded.isImm()?bit:index,operation==AtomicRMWInst::And);
-    carry=builder.CreateTrunc(oldBit,builder.getInt1Ty());
-  } else {
     Value *mask=builder.CreateShl(builder.getIntN(bits,1),bit);
     Value *operand=operation==AtomicRMWInst::And?builder.CreateNot(mask):mask;
     Value *old=x86_effects::emitLockedArithmetic(builder,operation,memory,operand,Align(bits/8)).oldValue;
     carry=builder.CreateICmpNE(builder.CreateAnd(old,mask),builder.getIntN(bits,0));
-  }
   Value *result=call->getType()->isStructTy()?PoisonValue::get(call->getType()):nullptr;
   for (unsigned i=0;i<binding.abi.outputs.size();++i) {
     Value *flag=binding.abi.conditionOutputs.at(i)==2?carry:builder.CreateNot(carry);
