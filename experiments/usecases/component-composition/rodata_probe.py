@@ -36,6 +36,11 @@ def main():
     # here would wait on its own ancestor forever. The caller declares that
     # outer lease, and only that declaration skips the probe's own lock
     # (KOPS, 2026-11-14).
+    #
+    # This probe is the only lock-taking entry point invoked from a pipeline
+    # recipe: the three correctness runners and the two composition runners are
+    # not called from any .mk or .sh file, so they cannot inherit a lease and
+    # need no declaration. Checked by search over .mk/.sh/.py for each path.
     parser.add_argument('--tree-lock-held', action='store_true')
     args = parser.parse_args()
 
