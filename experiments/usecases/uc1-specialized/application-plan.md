@@ -35,8 +35,11 @@ The 2-million-record Native calibration uses 2 GiB guest RAM, 4 vCPUs,
 p99 is 5,517.31 us. Redis completes 12,041,482 requests at 200,690.86
 operations/s and p99 0.391 ms, with zero terminal/connection errors.
 The 60.23 s overlap covers 99.98% of Redis but 21.45% of the database run.
-The database aggregate therefore mixes co-located and solo periods; this is
-duration/cache-pressure calibration, excluded from the policy comparison.
+The database aggregate therefore mixes co-located and solo periods. At its
+reported 60-second status, YCSB has 161,400 successful reads and cumulative
+p99 13,959.17 us (2,690 reads per reported second). These are initial-window
+diagnostics, not a paired policy comparison. This run calibrates duration
+and cache pressure.
 Database integrity scans report zero failed tables before and after.
 An opt-in kernel profile will identify exercised shared paths during the
 initial concurrent interval; QMP snapshots have no task attribution.
