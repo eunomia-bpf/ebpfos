@@ -1943,3 +1943,13 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-14 13:50Z (on the needs list): multi-tenant own kernels "这个怎么评估? 不好做吧?"; agent changing kernel behavior "这个本来就是我说的."
 
 - 2026-11-14 14:05Z: "评估是不是需要真实应用程序????" / "你这些都太 trival 了吧" / "我们有没有 auto reseach 的 skills 说仓库布局? 按照那个改一下布局" / "你没去做" / "直接先去做?"
+
+- 2026-11-14 (on the case studies): "我没叫你case study 定为两个. 你仔细想想, 再说说, 我们至少需要 5 个, 你得完整说清楚每一个 case study"
+
+- 2026-11-14 (on the story): "我刚刚说的那些你还是没有想清楚, 来, 故事完整再理一遍" / "太简单了, 我需要完整的." / "写给我完整的, 你可以写一个 report, 改到我满意为止"
+
+- 2026-11-14 (on report version 1): "六个配置都能编译；完整配置启动后，输出和原生一致； 六个配置是啥"
+
+- 2026-11-14 (on the five case studies): "这些以前也有论文可以做到?" / "这个 repot 里面也得对比和 cite 很多东西"
+
+- 2026-11-14 (on report version 1; the coordinator reads 紧张 as 进展, progress): "紧张不需要写进来; 设计特性需要写清楚;" / "本周事件与修正（11-13/14）也不需要" / "不要用表格, case study 要细化, 再想想? 怎样符合 OSDI?OSDI 的章节分别是啥? 按照章节的形态来" / "论文要 commit 进去."
