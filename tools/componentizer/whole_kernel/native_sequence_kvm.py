@@ -117,7 +117,10 @@ def build_aot(inputs, kernel_build, exported, work):
     return work / 'inlineasm_codegen_aot.ko'
 
 
-def run(inputs, image, output, table, *, aot=None, fidelity=False, kernel_args=''):
+def run(inputs, image, output, table, *, aot=None, fidelity=False, claims=False, kernel_args=''):
+    if claims and aot:
+        raise ValueError('claims require normal verifier loads, not exported AOT bodies')
+    fidelity = fidelity or claims
     memory = subprocess.check_output(['free', '-g'], text=True)
     if int(memory.splitlines()[1].split()[-1]) < 6:
         raise RuntimeError('less than 6 GiB available before KVM')
@@ -135,7 +138,7 @@ def run(inputs, image, output, table, *, aot=None, fidelity=False, kernel_args='
               'echo $? > /output/module.rc\n' +
               ('insmod /aot.ko > /output/aot-module.stdout 2> /output/aot-module.stderr\n'
                'echo $? > /output/aot-module.rc\n' if aot else '') +
-              '/check /inputs' + (' --aot' if aot else '') + (' --fidelity' if fidelity else '') + ' > /output/check.stdout 2> /output/check.stderr\n'
+              '/check /inputs' + (' --aot' if aot else '') + (' --fidelity' if fidelity else '') + (' --claims' if claims else '') + ' > /output/check.stdout 2> /output/check.stderr\n'
               'echo $? > /output/check.rc\n' +
               ('rmmod inlineasm_codegen_aot > /output/aot-unload.stdout 2> /output/aot-unload.stderr\n'
                'echo $? > /output/aot-unload.rc\n' if aot else '') +
@@ -157,11 +160,11 @@ def run(inputs, image, output, table, *, aot=None, fidelity=False, kernel_args='
                 writer = csv.writer(stream, lineterminator='\n')
                 if new:
                     writer.writerow(['utc', 'test', 'observation', 'raw'])
-                for label, filename in [('native AOT comparison' if aot else 'native comparison', 'check.stdout.gz'),
+                for label, filename in [('verified CPU claims' if claims else 'native AOT comparison' if aot else 'native comparison', 'check.stdout.gz'),
 ]:
                     raw = output / 'run' / filename
                     lines = gzip.decompress(raw.read_bytes()).decode().splitlines() if raw.exists() else []
-                    if fidelity:
+                    if fidelity and not claims:
                         lines=[line for line in lines if line.startswith('fidelity-summary ')]
                     for line in lines or ['no comparison output']:
                         writer.writerow([datetime.now(timezone.utc).isoformat(), label, line, str(output)])
@@ -195,14 +198,17 @@ if __name__ == '__main__':
     parser.add_argument('--csv', type=Path, required=True)
     parser.add_argument('--exported', type=Path, help='run AOT bodies from this prior JIT export')
     parser.add_argument('--fidelity', action='store_true', help='128 boundary and 896 random states per source form')
+    parser.add_argument('--claims', action='store_true', help='record normal verifier states and each CPU result without exporting code')
     parser.add_argument('--kernel-args', default='', help='additional boot parameters for CPU alternatives')
     parser.add_argument('--libbpf', type=Path, help='reuse the shared kernel build library')
     args = parser.parse_args()
+    if args.claims and args.exported:
+        parser.error('--claims cannot be combined with --exported')
     if args.exported:
         aot = build_aot(args.inputs, args.kernel_build, args.exported, args.work)
-        run(args.inputs, args.image, args.output, args.csv, aot=aot, fidelity=args.fidelity,
+        run(args.inputs, args.image, args.output, args.csv, aot=aot, fidelity=args.fidelity, claims=args.claims,
             kernel_args=args.kernel_args)
     else:
         build(args.compiler, args.kernel_build, args.inputs, args.work, args.libbpf)
-        run(args.inputs, args.image, args.output, args.csv, fidelity=args.fidelity,
+        run(args.inputs, args.image, args.output, args.csv, fidelity=args.fidelity, claims=args.claims,
             kernel_args=args.kernel_args)

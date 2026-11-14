@@ -148,23 +148,26 @@ int main(int argc, char **argv)
 	char path[512], name[64]; unsigned int frame; size_t record_size=0;
 	FILE *manifest, *exports=NULL; void *records=NULL; int device, failed=0;
 	struct btf *btf=NULL;
-	bool aot=false, fidelity=false;
-	if (argc<2 || argc>4) return 2;
+	bool aot=false, fidelity=false, claims=false;
+	if (argc<2 || argc>5) return 2;
 	for (int arg=2;arg<argc;arg++) {
 		if (!strcmp(argv[arg],"--aot")) aot=true;
 		else if (!strcmp(argv[arg],"--fidelity")) fidelity=true;
+		else if (!strcmp(argv[arg],"--claims")) claims=true;
 		else return 2;
 	}
+	if (claims && aot) return 2;
+	if (claims) fidelity=true;
 	setvbuf(stdout,NULL,_IONBF,0);
 	snprintf(path,sizeof(path),"%s/entries",argv[1]); manifest=fopen(path,"r");
 	device=open(aot ? "/dev/inlineasm_codegen_aot" : "/dev/inlineasm_codegen",O_RDWR);
 	if (!manifest || device<0) return 2;
 	if (!aot) {
-		failed|=check_frame_budget();
-		if (fidelity) failed|=check_probe_register(device);
+		if (!claims) failed|=check_frame_budget();
+		if (fidelity && !claims) failed|=check_probe_register(device);
 		snprintf(path,sizeof(path),"%s/records",argv[1]); records=read_file(path,&record_size);
-		exports=fopen("/output/exports.csv","w");
-		if (!records || !exports) return 2;
+		if (!claims) exports=fopen("/output/exports.csv","w");
+		if (!records || (!claims && !exports)) return 2;
 		snprintf(path,sizeof(path),"%s/compiled.bpf.o",argv[1]);
 		btf=btf__parse_elf(path,NULL);
 		if (libbpf_get_error(btf) || btf__load_into_kernel(btf)) return 2;
@@ -178,7 +181,7 @@ int main(int argc, char **argv)
 		if (!log) return 2;
 		LIBBPF_OPTS(bpf_prog_load_opts,opts,.prog_flags=BPF_F_EBPFOS_COMPONENT|BPF_F_TRUSTED_KERNEL,
 			.expected_attach_type=fidelity?BPF_TRACE_REPLACE:0,
-			.log_level=1,.log_buf=log,.log_size=32768,
+			.log_level=claims?2:1,.log_buf=log,.log_size=32768,
 			.trusted_stack_sizes=&frame,.trusted_stack_size_cnt=1,
 			.native_seqs=records,.native_seqs_size=record_size);
 		if (!aot) {
@@ -200,6 +203,19 @@ int main(int argc, char **argv)
 				fd=bpf_prog_load(fidelity?BPF_PROG_TYPE_TRACING:BPF_PROG_TYPE_RAW_TRACEPOINT,"inlineasm","GPL",code,size/8,&opts);
 			}
 			verified=fd>=0;
+			int load_error=verified?0:errno;
+			if (claims) {
+				snprintf(path,sizeof(path),"/output/claims-%s.log",name);
+				FILE *claim=fopen(path,"w");
+				if (!claim) return 2;
+				int write_failed=fputs(log,claim)==EOF;
+				write_failed|=fclose(claim)!=0;
+				if (write_failed) return 2;
+				if (!verified) {
+					printf("claim-skip name=%s reason=verification-rejected error=%d\n",name,-load_error);
+					goto next;
+				}
+			}
 			if (!verified) {
 				printf("normal-load name=%s accepted=0 error=%d log=%s\n",name,-errno,log);
 				memset(log,0,opts.log_size);
@@ -207,12 +223,12 @@ int main(int argc, char **argv)
 				opts.trusted_stack_sizes=&frame; opts.trusted_stack_size_cnt=1;
 				fd=bpf_prog_load(fidelity?BPF_PROG_TYPE_TRACING:BPF_PROG_TYPE_RAW_TRACEPOINT,"inlineasm","GPL",code,size/8,&opts);
 			}
-			printf("load name=%s fd=%d frame=%u tier=%s log=%s\n",name,fd,frame,verified?"verified":"trusted",log);
+			printf("load name=%s fd=%d frame=%u tier=%s log=%s\n",name,fd,frame,verified?"verified":"trusted",claims?"saved":log);
 			if (fd<0) {failed=1; goto next;}
 			if (bpf_prog_get_info_by_fd(fd,&info,&length) ||
 			    info.tier!=(verified?BPF_PROG_TIER_VERIFIED:BPF_PROG_TIER_TRUSTED) || !info.jited_prog_len)
 				{failed=1; close(fd); goto next;}
-			failed|=aot_export_fd(fd,name,"/output",exports)!=0;
+			if (!claims) failed|=aot_export_fd(fd,name,"/output",exports)!=0;
 		}
 		for (unsigned int enabled=0;enabled<2;enabled++) {
 			const unsigned long inputs[]={0,1,19,1024};
@@ -225,9 +241,13 @@ int main(int argc, char **argv)
 				strcpy(request.name,name);
 				int status=ioctl(device,0,&request);
 				int match=!status && request.native==request.actual && request.memory_match && request.registers_match && request.irq_match;
-				if (!fidelity || !match) printf("compare name=%s input=%llu enabled=%u native=%llu actual=%llu memory=%llu registers=%llu irq=%llu match=%d\n",name,
-					(unsigned long long)request.input,enabled,(unsigned long long)request.native,(unsigned long long)request.actual,
-					(unsigned long long)request.memory_match,(unsigned long long)request.registers_match,(unsigned long long)request.irq_match,match);
+				if (claims || !fidelity || !match) {
+					printf("compare name=%s input=%llu enabled=%u native=%llu actual=%llu memory=%llu registers=%llu irq=%llu match=%d",name,
+						(unsigned long long)request.input,enabled,(unsigned long long)request.native,(unsigned long long)request.actual,
+						(unsigned long long)request.memory_match,(unsigned long long)request.registers_match,(unsigned long long)request.irq_match,match);
+					if (claims) printf(" status=%d",status);
+					putchar('\n');
+				}
 				failed|=!match;
 				mismatches+=!match;
 			}
