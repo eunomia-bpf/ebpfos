@@ -35,6 +35,12 @@ def check(name, got, want, source):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--tree', type=Path, default=DEFAULT_TREE)
+    # The composition run whose files this checks. Named, not discovered: a
+    # rerun on a new image must be checkable without editing this file, and
+    # checking the old image's runs while a new one exists must not pass
+    # silently (KOPS, 2026-11-14).
+    parser.add_argument('--run-cases', default='scoped-cases-four-20261113')
+    parser.add_argument('--run-kst', default='scoped-kst-four2-20261113')
     args = parser.parse_args()
     t = args.tree
     comp = t/'raw'/'components'
@@ -45,8 +51,7 @@ def main():
     # linked 4. Job 714's structure is different: one component per phase, so
     # it has 16 single-entry logs and no aggregate log; its four-component
     # statement is the 16 phases below, not a linked-4 line.
-    for run, want_linked in (('scoped-cases-four-20261113', 4),
-                             ('scoped-kst-four2-20261113', 4)):
+    for run, want_linked in ((args.run_cases, 4), (args.run_kst, 4)):
         d = comp/run/'guest'
         logs = sorted(d.glob('*.loader.log.gz')) or sorted(d.parent.glob('*.loader.log.gz'))
         if not logs:
@@ -140,14 +145,14 @@ def main():
     good &= check('714 driver witness files', len(loops), 4, 'guest/state-loop64-*')
 
     # --- the two corpora ---------------------------------------------------
-    ltp = comp/'scoped-cases-four-20261113'/'scope-correctness.csv'
+    ltp = comp/args.run_cases/'scope-correctness.csv'
     if ltp.is_file():
         r = rows(ltp)
         good &= check('717 correctness rows', len(r), 2996, ltp.name)
         changed = sum(1 for x in r if x.get('unchanged') not in ('True', 'true'))
         good &= check('717 rows that changed', changed, 0, ltp.name)
 
-    kst = comp/'scoped-kst-four2-20261113'/'scope-correctness.csv'
+    kst = comp/args.run_kst/'scope-correctness.csv'
     if kst.is_file():
         r = rows(kst)
         by = collections.defaultdict(set)
