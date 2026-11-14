@@ -295,6 +295,10 @@ kops-string-subset:
 	  --assembly-prepared $(KOPS_PREPARED) --output $(RAW)/kops-string-subset-$(KOPS_RUN)
 
 .PHONY: kops-frame-preservation-controls
+.PHONY: kprog-linker
+kprog-linker:
+	$(PYTHON) -m tools.eval.whole_image.kprog --build-linker --tree $(T)
+
 .PHONY: kops-pool-preparation-controls
 kops-pool-preparation-controls: native tools $(T)/inputs/exporter/image_export
 	PYTHONPATH=$(CURDIR) SECTION_CENSUS_COMPILER=$(C)/census-unit \
