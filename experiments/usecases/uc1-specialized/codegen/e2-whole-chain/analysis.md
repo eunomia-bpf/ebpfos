@@ -410,10 +410,10 @@ confirmed that the new predicate actually succeeds there. The active compiler
 is the shared global toolchain installed into `TREE/compiler`; an older
 `TREE/toolchain/native-BPF` directory is not its source input.
 
-The static allocation and fixed sample are established. NativeSequence pressure,
-partial-write and fault recovery execution remain separate obligations, followed
-by the matched AOT rebuild, `compare_bodies.py`, and ten pinned alternating
-Native/compiled workload pairs. Historical workload ratios remain unchanged.
+The static allocation and fixed sample were established at this stage. The
+following sections report subsequent execution controls. The matched AOT
+rebuild, `compare_bodies.py`, and ten pinned alternating Native/compiled
+workload pairs remain pending; historical workload ratios remain unchanged.
 
 ### Native register execution, 2026-11-14 07:07 UTC
 
@@ -437,8 +437,9 @@ result is `experiments/perf/attribution/native-register-results.csv`.
 The new register_pressure definition has encoded BPF R12 operands at instruction
 slots14,15and18 in the actual compiled fixture; both runner modes each complete
 1024 inputs with zero mismatches, through the trusted tier. This establishes
-execution with an allocated extra volatile register across the declared native
-R9 clobber. The register_call_pressure definition likewise completes both modes
+execution of a definition that allocates the extra volatile register and
+contains a declared native R9 clobber. It does not assert a live value surviving
+a declared clobber. The register_call_pressure definition likewise completes both modes
 through the verified tier, with a C callback that deliberately clobbers R9.
 Its actual allocated BPF body contains no R12 operand, so this case checks
 indirect-call preservation but is not evidence of an R12 value live across a
@@ -458,3 +459,55 @@ unset. KOPS discovered that the allnoconfig rung excluded its default and is
 rebuilding the sole pair with the option explicitly enabled (queue825).
 The results above establish the actual disabled-option Native run; they do
 not establish the forthcoming enabled-option image or its paired performance.
+
+### Sixth-register probe recovery, 2026-11-14 09:17 UTC
+
+Queue832 passes on the KOperation-enabled Native configuration built by825.
+The latter's fixed38 receipt has actual==expected for all38 outcomes, at
+`TREE/raw/verified-source-controls-20261114T071813Z/receipt.json`. Its AOT
+stage failed during export, so that successful source control is distinct from
+a completed matched image or a performance result. The tested Native kernel
+is735ea92c6c, with bzImage modification time07:17:49UTC and SHA256
+`ef4faf58ae4fb030c2467adc5bca482e36396d50fb40c0875c89bb68d7547dfd`.
+The shared checkout subsequently advances independently; it is not the identity
+of the image used for this execution control.
+
+The final fixture b4c77ac474 reads one kernel-supplied address word, preloads
+R12 with minus one, then loads through that address into R12 and returns it.
+Input uses ordinary MEM/MEMSX operations and the existing nonnull/untrusted
+argument contract. The test module inspects the actual internal instruction,
+native-frame status and exactly one exception entry before executing; a plain
+load cannot pass that check. This adds no compiler, verifier or JIT policy.
+The public translated-instruction API sanitizes PROBE_MEM back to MEM, so
+that API alone cannot establish exception coverage.
+
+| Load form | Valid-address cases | Guard-page cases | Mismatches |
+| --- | ---: | ---: | ---: |
+| Unsigned8 | 1024 | 1024 | 0 |
+| Unsigned16 | 1024 | 1024 | 0 |
+| Unsigned32 | 1024 | 1024 | 0 |
+| Unsigned64 | 1024 | 1024 | 0 |
+| Signed8 | 1024 | 1024 | 0 |
+| Signed16 | 1024 | 1024 | 0 |
+| Signed32 | 1024 | 1024 | 0 |
+
+All14336 comparisons pass against Native copy_from_kernel_nofault, including
+zero initialization after a real vmalloc guard-page fault, continuation, full
+return width, preserved registers, x87 stack position and interrupt-enable
+state. Each load is admitted through the verified tier and has a JIT body.
+The same job repeats the110 source definitions in both runner modes:225280
+comparisons, zero mismatches. Module load and comparison return0; unload
+still returns1 with Function not implemented and is retained as a limitation.
+
+Raw: `TREE/raw/kops-fidelity-perf-r12-probes-address-20261114/`; queue receipt
+`/workspaces/store/queue/job-832/trials/1794647811957569660/receipt.json`.
+`experiments/perf/attribution/native-register-probe-results.csv` keeps all four
+attempts' source comparisons, the final probe-load/paired observations and
+attempt outcomes. Earlier829 submitted internal-only probe opcodes and was
+rejected before execution;830/831 admitted plain direct parameter loads but
+failed the fixture's probe assertion. Their fault cases never executed. Those
+failed attempts and the dependency-skipped826 remain in raw storage.
+
+This closes focused JIT destination recovery coverage, not whole-image workload
+measurement. A matched rebuilt AOT image and protected boot are still required
+before own-body comparison and ten alternating pinned Native/compiled pairs.
