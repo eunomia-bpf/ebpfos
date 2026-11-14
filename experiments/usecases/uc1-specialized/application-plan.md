@@ -296,3 +296,26 @@ means the diagnostic attempt completed, not a proof admission. Both execution
 experiments remain trusted. The Native same-process file witness captures
 four executable-file faults and 45 database-file faults for one TGID, with
 zero trace losses; publication to one file is still pending.
+
+The next Native-only variant keeps four-page normal synchronous readaround,
+sets its asynchronous mark size to zero, and skips the optional mmap async
+continuation. It retains mmap_miss accounting and Linux's demand-fault,
+locking, error, random/sequential advice and huge-page paths. It does not
+clear readahead/writeback flags or change persistent ra_pages, so reverting
+the function does not leave a changed base window behind. This addresses the
+measured large async I/O and tail penalty without introducing a runtime test.
+It uses the same proposal compiler in the same tree; separate policy inputs
+keep queued readaround runs on their original version.
+
+The live requirement is adjustment of already-open mappings. file_ra_state_init
+(mm/readahead.c) copies the backing device's ra_pages into each file; the sysfs
+read_ahead_kb store (mm/backing-dev.c) changes the backing device value. Thus a
+late global setting reaches future opens, and does not itself replace the
+stored state of an existing mapping. LevelDB's mmap environment closes its
+original SST descriptor. Remote process_madvise accepts COLD, PAGEOUT,
+WILLNEED and COLLAPSE here, excluding RANDOM. A before-open Native tuning is
+therefore an offline alternative, while a real live comparison must observe
+which existing and newly opened mappings change. Application-assisted advice
+or ptrace is a separate alternative, not evidence that no alternative exists.
+CORE's per-object publication is the route for applying ordinary function
+versions to the active files without a new per-fault identity test.

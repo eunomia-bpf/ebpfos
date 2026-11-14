@@ -343,21 +343,38 @@ def application_series(raw, out, case):
         writer.writerows(rows)
 
 
-def prepare_policy(tree, run, image):
-    """Compile a policy candidate and its original using the shared proposal path."""
-    from tools.aot.outputs import write_if_changed
-    from runtime.link.source_proposal import prepare as compile_proposal
-    from runtime.link.image import prepare as package
-    work = tree/'inputs/usecases/application-readaround'
-    raw = tree/'raw/usecase-applications'/run
-    work.mkdir(parents=True, exist_ok=True)
-    raw.mkdir(parents=True, exist_ok=True)
-    original = (ROOT/'kernel/mm/filemap.c').read_text()
+def proposal_work(tree, sync_only=False):
+    root = tree/'inputs/usecases/application-readaround'
+    return root/'sync-only' if sync_only else root
+
+
+def policy_source(original, sync_only=False):
     changed = original.replace(
         'ra->start = max_t(long, 0, vmf->pgoff - ra->ra_pages / 2);',
         'ra->start = max_t(long, 0, vmf->pgoff - 2);').replace(
         'ra->size = ra->ra_pages;', 'ra->size = 4;').replace(
-        'ra->async_size = ra->ra_pages / 4;', 'ra->async_size = 1;')
+        'ra->async_size = ra->ra_pages / 4;',
+        'ra->async_size = '+('0;' if sync_only else '1;'))
+    if sync_only:
+        changed = changed.replace(
+            '\tif (folio_test_readahead(folio)) {\n'
+            '\t\tfpin = maybe_unlock_mmap_for_io(vmf, fpin);\n'
+            '\t\tpage_cache_async_ra(&ractl, folio, ra->ra_pages);\n'
+            '\t}\n', '')
+    return changed
+
+
+def prepare_policy(tree, run, image, sync_only=False):
+    """Compile a policy candidate and its original using the shared proposal path."""
+    from tools.aot.outputs import write_if_changed
+    from runtime.link.source_proposal import prepare as compile_proposal
+    from runtime.link.image import prepare as package
+    work = proposal_work(tree, sync_only)
+    raw = tree/'raw/usecase-applications'/run
+    work.mkdir(parents=True, exist_ok=True)
+    raw.mkdir(parents=True, exist_ok=True)
+    original = (ROOT/'kernel/mm/filemap.c').read_text()
+    changed = policy_source(original, sync_only)
     source = work/'filemap-policy.c'
     write_if_changed(source, changed)
     write_if_changed(raw/'policy.diff', ''.join(difflib.unified_diff(
@@ -369,20 +386,20 @@ def prepare_policy(tree, run, image):
     package(entries, work/'package')
     control = json.loads((work/'original/prepared/entries.json').read_text())
     package(control, work/'original/package')
-    bind_policy_target(tree, image, raw)
+    bind_policy_target(tree, image, raw, sync_only)
     print('Prepared mmap readaround candidate and original control; publication pending.')
     print('candidate entries:', len(entries), 'control entries:', len(control))
 
 
 
-def bind_policy_target(tree, image, raw):
+def bind_policy_target(tree, image, raw, sync_only=False):
     if image == 'native':
         return
     from tools.toolchain import path as tool_path
     from tools.aot.bind_koperations import relocate
     from tools.aot.frames import frames
     from runtime.link.image import prepare as package
-    work = tree/'inputs/usecases/application-readaround'
+    work = proposal_work(tree, sync_only)
     table = subprocess.check_output([tool_path('koperation-ids'),
             tree/'inputs/native.btf', tree/'inputs/aot.vmlinux'])
     (raw/'koperation-bindings.csv').write_bytes(table)
@@ -463,7 +480,7 @@ def measure_application(a, loader=None):
         loader = loader or current_loader(out)
         require_static_binary(loader)
         files['usr/local/bin/image-link'] = loader
-        work = a.tree/'inputs/usecases/application-readaround'
+        work = proposal_work(a.tree, getattr(a, 'sync_only', False))
         package = (work/('aot-'+a.policy)/'package' if a.image == 'aot' else
                    work/('original/package' if a.policy == 'original' else 'package'))
         files.update({'candidate/'+p.name: p.resolve() for p in package.iterdir() if p.is_file()})
@@ -516,6 +533,8 @@ def summarize_application(a):
     if actual_loads:
         metrics += [('kernel','execution_'+tier+'_loaded',count,'programs')
                     for tier,count in actual_loads.items()]
+    if a.policy:
+        metrics += [('kernel','policy_variant','sync-only' if getattr(a,'sync_only',False) else 'readaround','configuration')]
     application_series(raw, out, a.case)
     profiled = (out/'kernel-profile.json').is_file()
     report = out/('diagnostic.csv' if a.observe_files or profiled else 'baseline.csv')
@@ -540,7 +559,7 @@ def verify_policy(a):
     """Reuse the normal-only exporter; never publish or export JIT bodies."""
     raw = a.tree/'raw/usecase-applications'/a.run
     driver = current_loader(raw, 'image_export')
-    work = a.tree/'inputs/usecases/application-readaround'
+    work = proposal_work(a.tree, getattr(a, 'sync_only', False))
     def attempt(arm):
         package = (work/('aot-'+arm)/'package' if a.image == 'aot' else
                    work/('original/package' if arm == 'original' else 'package'))
@@ -603,6 +622,8 @@ def main():
     p.add_argument('--case', choices=('q2', 'q3'), default='q3')
     p.add_argument('--cpu', default='host')
     p.add_argument('--policy', choices=('original','candidate'))
+    p.add_argument('--sync-only', action='store_true',
+                   help='four-page normal readaround without asynchronous continuation')
     p.add_argument('--image', choices=('native', 'aot'), default='native')
     p.add_argument('--run', required=True)
     p.add_argument('--observe-files', action='store_true',
@@ -619,7 +640,7 @@ def main():
     p.add_argument('action', nargs='?', choices=('prepare', 'measure', 'witness', 'summarize'), default='measure')
     a = p.parse_args()
     if a.action == 'prepare':
-        prepare_policy(a.tree, a.run, a.image)
+        prepare_policy(a.tree, a.run, a.image, a.sync_only)
         return
     if a.action == 'witness':
         (verify_policy if a.verify_only else witness_policy)(a)
