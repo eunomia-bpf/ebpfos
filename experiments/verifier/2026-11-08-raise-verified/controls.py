@@ -519,6 +519,7 @@ def field_group(tree, output, report, baseline, rank=0):
     """Iterate one measured class in the shared unit/preparation directories."""
     from tools.aot.census import prepare
     output.mkdir(parents=True, exist_ok=True)
+    measured_image(tree, output)
     groups=defaultdict(dict)
     for page in sorted(report.glob('field-loads*.csv')):
         for row in csv.DictReader(page.open()):
@@ -563,6 +564,35 @@ def field_group(tree, output, report, baseline, rank=0):
     print('Focused field admissions:',sum(row['status']=='verified' for row in after),'/',len(after),flush=True)
 
 
+def measured_image(tree, output):
+    """Record which image a subset actually loaded.
+
+    These targets have no `native` prerequisite: a subset reuses whatever
+    Native image the tree holds. Job 781 named kernel ec4ce832cf in its step
+    log and still loaded the 22:01 image built before that commit, so its
+    store rule was never measured. The identity is recorded beside every
+    subset, and a verifier object newer than the image is called out.
+    """
+    image = tree/'inputs/native.bzImage'
+    vmlinux = tree/'inputs/native.vmlinux'
+    object_file = tree/'build/kernel/bpf/verifier.o'
+    commit = subprocess.run(['git', '-C', str(tree/'kernel'), 'rev-parse', 'HEAD'],
+                            capture_output=True, text=True, check=True).stdout.strip()
+    stat = image.stat()
+    record = dict(kernel_commit=commit, image=str(image), image_mtime_ns=stat.st_mtime_ns,
+                  image_bytes=stat.st_size,
+                  vmlinux_mtime_ns=(vmlinux.stat().st_mtime_ns if vmlinux.is_file() else None),
+                  verifier_object_mtime_ns=(object_file.stat().st_mtime_ns
+                                             if object_file.is_file() else None))
+    record['image_predates_verifier_object'] = bool(
+        record['verifier_object_mtime_ns'] and
+        record['verifier_object_mtime_ns'] > record['image_mtime_ns'])
+    (output/'image.json').write_text(json.dumps(record, indent=2)+'\n')
+    if record['image_predates_verifier_object']:
+        print('Subset image predates the built verifier object: '+str(image), flush=True)
+    return record
+
+
 def cohort(tree, output, cohort_files, baseline):
     """Reverify the union of KOPS's published cohorts in one guest pass.
 
@@ -572,6 +602,7 @@ def cohort(tree, output, cohort_files, baseline):
     """
     from tools.aot.prepare import pool_labels
     output.mkdir(parents=True, exist_ok=True)
+    measured_image(tree, output)
     selected = set()
     for path in cohort_files:
         for row in csv.DictReader(Path(path).open()):
