@@ -19,4 +19,4 @@ PERF_DATABASE ?= postgres
 PERF_APPLICATIONS ?=
 .PHONY: perf-applications
 perf-applications:
-	$(PYTHON) experiments/perf/attribution/applications.py --tree $(T) --run $(PERF_RUN)-applications --pairs 10 --cpus 0-3 --database $(PERF_DATABASE) $(if $(PERF_APPLICATIONS),--applications $(PERF_APPLICATIONS),)
+	$(PYTHON) experiments/perf/attribution/applications.py --tree $(T) --run $(PERF_RUN)-applications --pairs 10 --cpus 0-3 --database $(PERF_DATABASE) $(if $(PERF_APPLICATIONS),--applications $(PERF_APPLICATIONS),) $(if $(PERF_RESUME),--resume,)

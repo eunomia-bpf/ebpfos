@@ -213,19 +213,22 @@ def parse(raw, apps, database):
     if read(raw, 'done').strip() != 'done':
         raise ValueError('application guest did not complete')
     rows = {}
-    def add(name, value, unit, rate=False):
+    def add(name, value, unit, rate=False, errors=None):
         if not value > 0:
             raise ValueError('nonpositive application result: '+name)
-        rows[name] = dict(value=value, unit=unit, rate=rate)
+        rows[name] = dict(value=value, unit=unit, rate=rate, errors=errors or {})
     if 'nginx' in apps:
         text = read(raw, 'nginx.txt')
         errors = re.search(r'Socket errors: connect (\d+), read (\d+), write (\d+), timeout (\d+)', text)
         http = re.search(r'Non-2xx or 3xx responses: (\d+)', text)
-        if (errors and any(int(v) for v in errors.groups())) or (http and int(http[1])):
-            raise ValueError('nginx benchmark reports request errors')
-        add('nginx.requests', float(re.search(r'Requests/sec:\s+([\d.]+)', text)[1]), 'requests/s', True)
+        if ('Socket errors:' in text and not errors) or ('Non-2xx or 3xx responses:' in text and not http):
+            raise ValueError('malformed nginx error counts')
+        counts=dict(zip(('connect_errors','read_errors','write_errors','timeouts'),
+                        map(int,errors.groups()) if errors else (0,0,0,0)))
+        counts['http_errors']=int(http[1]) if http else 0
+        add('nginx.requests', float(re.search(r'Requests/sec:\s+([\d.]+)', text)[1]), 'requests/s', True, counts)
         p99 = re.search(r'^\s*99%\s+([\d.]+)(us|ms|s)\b', text, re.M)
-        add('nginx.p99', float(p99[1])*{'us':0.001,'ms':1,'s':1000}[p99[2]], 'ms')
+        add('nginx.p99', float(p99[1])*{'us':0.001,'ms':1,'s':1000}[p99[2]], 'ms', errors=counts)
     if 'redis' in apps:
         if read(raw, 'redis.ready').strip() != 'PONG':
             raise ValueError('redis readiness failed')
@@ -280,6 +283,7 @@ def checkpoint(raw, rows):
     for mode,samples in sorted(groups.items()):
         ratios=[r['cost_ratio'] for r in samples]
         summary.append(dict(mode=mode,pairs=len(samples),unit=samples[0]['unit'],
+                            request_error_pairs=sum(any(r.get(side+'_'+kind,0) for side in ('native','aot') for kind in ('connect_errors','read_errors','write_errors','timeouts','http_errors')) for r in samples),
                             cost_ratio_median=statistics.median(ratios),cost_ratio_min=min(ratios),cost_ratio_max=max(ratios)))
     (raw/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     return summary
@@ -299,6 +303,7 @@ def main():
     parser.add_argument('--applications',type=Path,help='CORE once-built static binary bundle (including pg-share for PostgreSQL)')
     parser.add_argument('--base-receipt',type=Path,help='CORE guest-userspace build receipt to retain with inputs')
     parser.add_argument('--summarize-only',action='store_true')
+    parser.add_argument('--resume',action='store_true',help='reuse complete exports and collect only missing arms')
     args=parser.parse_args()
     if len(args.apps)!=len(set(args.apps)):
         parser.error('each application may be selected only once')
@@ -306,7 +311,7 @@ def main():
         parser.error('pair and workload counts must be positive')
     tree=args.tree.resolve();raw=tree/'raw/attribution'/args.run
     raw.mkdir(parents=True,exist_ok=True)
-    if not args.summarize_only and any(raw.iterdir()):
+    if not (args.summarize_only or args.resume) and any(raw.iterdir()):
         parser.error('run directory contains prior data; choose a new run name')
     subprocess.run(['taskset','-cp',args.cpus,str(__import__('os').getpid())],check=True,stdout=subprocess.DEVNULL)
     files={}
@@ -318,19 +323,54 @@ def main():
                 launch=launch.replace('initdb -D /tmp/pg/data','initdb -L /usr/local/share -D /tmp/pg/data')
                 launch=launch.replace('chown -R postgres /tmp/pg', "mkdir -p /etc\n[ -f /etc/passwd ] || echo 'root:x:0:0:root:/root:/bin/sh' > /etc/passwd\ngrep -q '^postgres:' /etc/passwd || echo 'postgres:x:1000:1000:postgres:/tmp/pg:/bin/sh' >> /etc/passwd\n[ -f /etc/group ] || echo 'root:x:0:' > /etc/group\ngrep -q '^postgres:' /etc/group || echo 'postgres:x:1000:' >> /etc/group\nchown -R postgres /tmp/pg")
         subprocess.run(['bash','-n'],input=launch,text=True,check=True)
-        (raw/'launch.sh').write_text(launch)
+        if args.resume:
+            if (raw/'launch.sh').read_text()!=launch:
+                raise ValueError('resume workload parameters differ from frozen launch')
+        else:
+            (raw/'launch.sh').write_text(launch)
         if 'database' in args.apps and args.database=='sqlite':
-            sql=raw/'sqlite-work.sql';sql.write_text(sqlite_work());files['sqlite-work.sql']=sql
+            sql=raw/'sqlite-work.sql'
+            if not args.resume:
+                sql.write_text(sqlite_work())
+            files['sqlite-work.sql']=sql
         extra=[Path(__file__),raw/'launch.sh',*files.values()]
         if args.base_receipt:
             extra.append(args.base_receipt)
         if args.applications and (args.applications/'applications.json').is_file():
             extra.append(args.applications/'applications.json')
-        record_inputs(tree,raw,args.cpus,extra=extra)
+        if not args.resume:
+            record_inputs(tree,raw,args.cpus,extra=extra)
         metadata=json.loads((raw/'inputs.json').read_text())
+        if args.resume:
+            if metadata['cpus']!=args.cpus:
+                raise ValueError('resume CPU set differs from original run')
+            recorded={Path(r['path']):r for r in metadata['artifacts'] if not r.get('missing')}
+            for target,path in list(files.items()):
+                original=path.resolve()
+                if original not in recorded:
+                    matches=[p for p in recorded if p.name==path.name]
+                    if len(matches)!=1:
+                        raise ValueError('resume input path changed: '+str(path))
+                    original=matches[0]
+                stat=original.stat();record=recorded[original]
+                if (stat.st_size,stat.st_mtime_ns)!=(record['bytes'],record['mtime_ns']):
+                    raise ValueError('resume input changed: '+str(original))
+                files[target]=original
+            original=(raw/'launch.sh').resolve();stat=original.stat();record=recorded[original]
+            if (stat.st_size,stat.st_mtime_ns)!=(record['bytes'],record['mtime_ns']):
+                raise ValueError('frozen launch attributes changed')
         expected_images={image:next((r['bytes'],r['mtime_ns']) for r in metadata['artifacts']
                                    if r['path']==str((tree/'inputs'/(image+'.bzImage')).resolve()))
                          for image in ('native','aot')}
+    source_states={}
+    if not args.summarize_only:
+        for path in files.values():
+            stat=path.stat();source_states[path]=(stat.st_size,stat.st_mtime_ns)
+    def unchanged_sources():
+        for path,expected in source_states.items():
+            stat=path.stat()
+            if (stat.st_size,stat.st_mtime_ns)!=expected:
+                raise ValueError('application input changed during cohort: '+str(path))
     expected_base=None
     cycles=sorted(int(p.name[5:]) for p in raw.glob('cycle*') if p.is_dir() and p.name[5:].isdigit()) if args.summarize_only else range(args.pairs)
     rows=[]
@@ -339,7 +379,10 @@ def main():
         for image in order:
             out=raw/('cycle'+str(cycle))/image
             out.mkdir(parents=True,exist_ok=True)
-            if not args.summarize_only:
+            if not args.summarize_only and not (args.resume and (out/image/'done.gz').is_file()):
+                if args.resume and any(out.iterdir()):
+                    raise ValueError('partial guest retained; refusing to overwrite '+str(out))
+                unchanged_sources()
                 kernel=tree/'inputs'/(image+'.bzImage')
                 stat=kernel.stat()
                 state=(stat.st_size,stat.st_mtime_ns)
@@ -348,12 +391,14 @@ def main():
                 (out/'image.json').write_text(json.dumps(dict(image=image,path=str(kernel),bytes=state[0],mtime_ns=state[1]))+'\n')
                 guest(out,out,kernel,files,launch,image,
                       memory_mib=2048,timeout_seconds=max(900,args.duration*len(args.apps)+600),staging_root=raw/'staging')
+                unchanged_sources()
                 stat=kernel.stat()
                 if (stat.st_size,stat.st_mtime_ns)!=state:
                     raise ValueError('kernel image changed during application boot')
-                metrics=parse(out/image,args.apps,args.database)
+            metrics=parse(out/image,args.apps,args.database)
+            if not args.summarize_only and not (out/'metrics.json').exists():
                 (out/'metrics.json').write_text(json.dumps(metrics,indent=2)+'\n')
-            arms[image]=json.loads((out/'metrics.json').read_text())
+            arms[image]=metrics
             identity=sorted(read(out/image,'application-files.txt').splitlines())
             if expected_base is None:
                 expected_base=identity
@@ -370,10 +415,18 @@ def main():
             if (native['unit'],native['rate'])!=(aot['unit'],aot['rate']):
                 raise ValueError('paired application units differ')
             cost=native['value']/aot['value'] if native['rate'] else aot['value']/native['value']
-            rows.append(dict(pair=cycle,order='-'.join(order),mode=mode,unit=native['unit'],
-                             native=native['value'],aot=aot['value'],rate=native['rate'],cost_ratio=cost))
+            row=dict(pair=cycle,order='-'.join(order),mode=mode,unit=native['unit'],
+                     native=native['value'],aot=aot['value'],rate=native['rate'],cost_ratio=cost)
+            for side,metric in (('native',native),('aot',aot)):
+                row.update({side+'_'+kind:metric.get('errors',{}).get(kind,0)
+                            for kind in ('connect_errors','read_errors','write_errors','timeouts','http_errors')})
+            rows.append(row)
         summary=checkpoint(raw,rows)
         print(json.dumps(dict(completed_pairs=len({row["pair"] for row in rows}),summary=summary)),flush=True)
+
+    if any(r.get(side+'_'+kind,0) for r in rows for side in ('native','aot')
+           for kind in ('connect_errors','read_errors','write_errors','timeouts','http_errors')):
+        raise ValueError('application request errors recorded; full results retained')
 
 
 if __name__=='__main__':
