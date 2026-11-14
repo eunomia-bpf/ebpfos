@@ -32,13 +32,6 @@ IN := $(T)/inputs
 RAW := $(T)/raw
 C := $(T)/compiler
 UNITS := $(MAKE) -f tools/aot/units.mk T=$(T)
-# Verify-only targets read units/, inputs/ and prepared/ while they run, and one that
-# repairs inputs/prepared writes it. The lock is the tree's, so a read takes it shared
-# (several subsets still run together) and a repair takes it exclusive. They take it
-# themselves rather than depending on a rebuild, so a subset can run beside one.
-TREE_LOCK = $(T)/.lock
-LOCK_SHARED = flock -s $(TREE_LOCK)
-LOCK_EXCLUSIVE = flock -x $(TREE_LOCK)
 
 ifeq ($(T),)
 $(error set T to the build tree)
@@ -446,8 +439,7 @@ verified-btf-reader:
 	$(MAKE) -C $(T)/kernel/tools/bpf/bpftool OUTPUT=$(T)/build/tools/bpf/bpftool/ -j$(JOBS)
 
 verified-source-controls: native tools $(IN)/exporter/image_export verified-btf-reader
-	$(LOCK_SHARED) env PATH=$(T)/build/tools/bpf/bpftool:$$PATH PYTHONPATH=$(CURDIR) \
-	  $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	PATH=$(T)/build/tools/bpf/bpftool:$$PATH PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
 	  --tree $(T) --source-invariants \
 	  --output $(RAW)/verified-source-controls-$$(date -u +%Y%m%dT%H%M%SZ)
 
@@ -475,8 +467,7 @@ verified-field-input-controls:
 	$(PYTHON) -m tools.toolchain types.so --output $(C)/types.so
 
 verified-field-subset:
-	$(LOCK_SHARED) env PYTHONPATH=$(CURDIR) $(PYTHON) \
-	  experiments/verifier/2026-11-08-raise-verified/controls.py \
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
 	  --tree $(T) --field-group $(FIELD_REPORT) --baseline $(CENSUS) \
 	  --output $(RAW)/verified-field-subset-$$(date -u +%Y%m%dT%H%M%SZ)
 
@@ -484,8 +475,7 @@ verified-field-subset:
 # come from the current census text, not from an older field table.
 .PHONY: verified-refusal-class
 verified-refusal-class:
-	$(LOCK_SHARED) env PYTHONPATH=$(CURDIR) $(PYTHON) \
-	  experiments/verifier/2026-11-08-raise-verified/controls.py \
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
 	  --tree $(T) --refusal-class $(CENSUS) --refusal-pattern $(REFUSAL_PATTERN) \
 	  $(if $(REFUSAL_LIMIT),--refusal-limit $(REFUSAL_LIMIT),) \
 	  --baseline $(or $(BASELINE_CENSUS),$(CENSUS)) \
