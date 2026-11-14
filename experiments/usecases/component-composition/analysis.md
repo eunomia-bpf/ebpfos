@@ -6692,7 +6692,31 @@ in the earlier runs' `staging/`, and the four components' packages under
 
 **These commands were run as written before being quoted here**: the
 `--rederive` line re-derived 717 from its retained output, and the `judge.py`
-line produced its eleven criteria plus the one `unknown`. The two commands that
+line produced its eleven criteria plus the one `unknown`.
+
+**Sizing a boot after the rebuild, from observed pressure.** The persistent
+tree's image is rebuilt by the export step before these commands can run again,
+and that step has a recorded memory limit that is easy to inherit unnoticed.
+The retained diagnostic `raw/kops-export-oom-20261114T041942Z.json` holds 15
+`Out of memory: Killed process N (image_export)` records over **15 distinct
+PIDs**, each victim at **2,016–9,720 kB anon-rss** and at most **20,716 kB
+total-vm**, with a `signal 9` retry line for each. The mechanism is visible in
+the producer: `controls.py` passes `--jobs $(os.cpu_count())` with
+`--memory-mib 2048`, so a 24-core host asks a 2 GiB guest to run 24 export
+jobs — job count follows the host, memory follows the guest, and nothing
+reconciles them. Two consequences for a rerun:
+
+- Size from bytes per guest, not from CPU-active counters. A worker killed by
+  the OOM killer is replaced, and the new worker's counters start again, so a
+  climbing counter over a live job is not evidence that the current attempt is
+  progressing.
+- The victims were small. Fifteen of them still exhausted the guest, so the
+  limit is the guest's total, not any one process.
+
+What this does **not** establish: that every historical `signal 9` was an OOM
+(there is no per-PID trace), nor that the precision-walk memo addresses it —
+that memo is about CPU traversal cost, not the state population that exhausts
+2 GiB. The two commands that
 need a boot were checked against their parsers' own signatures rather than
 launched, since a boot needs an idle host.
 
