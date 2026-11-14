@@ -488,20 +488,26 @@ def measure_application(a, loader=None):
     (out/'launch.sh').write_text(script)
     subprocess.run(['sh','-n',out/'launch.sh'], check=True)
     record_inputs(a.tree, out, 4, extra=[Path(__file__),out/'launch.sh',*files.values()])
-    disk = out/'database.ext4'
-    with disk.open('xb') as stream: stream.truncate(8*1024**3)
-    subprocess.run(['mkfs.ext4','-q','-F',disk], check=True)
-    def boot(extra=(), callback=None):
-        guest(out/'staging', out, a.tree/'inputs'/(a.image+'.bzImage'), files,
-              script, 'guest', memory_mib=2048, cpus=4, timeout_seconds=3600,
-              extra_qemu_args=('-cpu',a.cpu,
-                               '-drive','if=virtio,format=raw,cache=none,file='+str(disk))+extra,
-              on_serial=callback, retire_staging=True)
-    if getattr(a, 'profile_kernel', False):
-        profile_application(out, a.duration, boot, a.tree/'inputs'/(a.image+'.vmlinux'))
-    else:
-        boot()
-    return summarize_application(a)
+    from tools.common import file_lock
+    scratch = a.tree/'scratch/usecase-database'
+    scratch.mkdir(parents=True, exist_ok=True)
+    # One disposable working disk for this tree's active configuration.
+    # Serialize users of the disk; the shared tree's job lock is not used here.
+    with file_lock(scratch/'disk.lock'):
+        disk = scratch/'database.ext4'
+        with disk.open('wb') as stream: stream.truncate(8*1024**3)
+        subprocess.run(['mkfs.ext4','-q','-F',disk], check=True)
+        def boot(extra=(), callback=None):
+            guest(out/'staging', out, a.tree/'inputs'/(a.image+'.bzImage'), files,
+                  script, 'guest', memory_mib=2048, cpus=4, timeout_seconds=3600,
+                  extra_qemu_args=('-cpu',a.cpu,
+                                   '-drive','if=virtio,format=raw,cache=none,file='+str(disk))+extra,
+                  on_serial=callback, retire_staging=True)
+        if getattr(a, 'profile_kernel', False):
+            profile_application(out, a.duration, boot, a.tree/'inputs'/(a.image+'.vmlinux'))
+        else:
+            boot()
+        return summarize_application(a)
 
 
 def execution_loads(raw):

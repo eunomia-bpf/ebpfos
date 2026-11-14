@@ -187,7 +187,10 @@ pre-run integrity scan, before starting the timed applications. This is one
 cold start followed by normal warming, not an assertion that every operation
 is cold; all arms use the same sequence and memory pressure. The dataset must
 exceed the available page cache while LevelDB's own cache is fixed. Use the
-same dataset, operation mix and budgets in every arm. Preserve all raw disks.
+same dataset, operation mix and budgets in every arm. Retain every run's logs, samples, results and integrity verdicts. The database
+working disk is disposable scratch, recreated in place under the tree's
+scratch/usecase-database directory and serialized across concurrent users.
+Existing per-run raw disks remain preserved for the coordinator's um760 archive.
 
 The required mechanism is a file-specific version and a live update of
 already-open objects, with rollback; a cgroup-only helper replacement or
@@ -319,3 +322,8 @@ which existing and newly opened mappings change. Application-assisted advice
 or ptrace is a separate alternative, not evidence that no alternative exists.
 CORE's per-object publication is the route for applying ordinary function
 versions to the active files without a new per-fault identity test.
+
+Working-disk policy (coordinator, 2026-11-14 19:30 UTC): future runs use one
+recreated working disk outside raw; it is scratch, not a retained result.
+The prior per-run database.ext4 files remain untouched until the coordinator
+moves published runs to the um760 archive. No kernel image or base is copied.
