@@ -12,6 +12,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import subprocess
 import tarfile
 import urllib.request
 
@@ -43,6 +44,9 @@ def sources():
                if archive else RAW + '/' + relative)
         result.append(dict(path=relative, archive=archive, url=url))
     result.append(dict(path='LICENSE', archive=False, url=RAW + '/LICENSE'))
+    # The simulator includes this public interface from its sibling directory.
+    interface = 'kinsn/module/include/native_lab_input.h'
+    result.append(dict(path=interface, archive=False, url=RAW + '/' + interface))
     return result
 
 
@@ -79,10 +83,27 @@ def install_one(entry, archives):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--archives', type=Path, required=True,
+    parser.add_argument('--archives', type=Path,
                         help='retained download archives in the tree raw directory')
+    parser.add_argument('--build-linker', action='store_true')
+    parser.add_argument('--tree', type=Path)
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
+    if args.build_linker:
+        if args.tree is None:
+            parser.error('--build-linker requires --tree')
+        manifest = PREFIX/'kprog/x86/native_lab/native_link/Cargo.toml'
+        command = ['/usr/bin/cargo-1.85', 'build', '--manifest-path', str(manifest),
+                   '--locked', '--release', '--jobs', str(os.cpu_count() or 1),
+                   '--target-dir', str(args.tree/'build/tools/kprog')]
+        print(json.dumps(dict(commit=COMMIT, command=command)), flush=True)
+        if not args.dry_run:
+            environment = dict(os.environ)
+            environment.update(CARGO_HOME='/var/tmp/kops-cargo', RUSTC='/usr/bin/rustc-1.85')
+            subprocess.run(command, env=environment, check=True)
+        return
+    if args.archives is None:
+        parser.error('installation requires --archives')
     entries = sources()
     if args.dry_run:
         print(json.dumps(dict(commit=COMMIT, prefix=str(PREFIX), sources=entries), indent=2))
