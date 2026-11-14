@@ -92,6 +92,21 @@ optimization. A final co-run comparison needs a common fully active measurement
 window and repeated alternating pairs; if a fast arm ends before 60 seconds,
 calibrate its fixed work budget before that cohort.
 
+The matched Native feasibility observations use identical image/base artifact
+attributes, database properties and worker script; launch differs only by the
+device readahead write. Default 8192 KiB completes the database at 5,603.99
+operations/s, p99 6,176.77 us and runtime 356.888 s; 16 KiB reaches 28,500.4
+operations/s, p99 1,168.38 us and runtime 70.1744 s. Both remain active for the
+whole initial 60-second Redis burst. At the reported 60-second status they have
+164,578 versus 1,576,153 successful reads, with cumulative p99 12,787.71 versus
+1,276.93 us. Redis also improves from 197,473.17 to 212,392.1 operations/s
+and p99 0.415 to 0.319 ms. Errors/unanswered requests and failed integrity
+tables are zero in both. This single pair demonstrates a strong existing
+tuning alternative; it neither establishes uncertainty nor conflicting tenant
+requirements. Independent loads produce slightly different SST layouts, retained
+in raw disks and integrity logs. Candidate results must exceed this control,
+not claim its approximately 5.09-fold completion-rate improvement as new code.
+
 ## Q3: database files with a different read policy
 
 Use LevelDB with upstream YCSB C, four client threads, on an ext4 data disk.
