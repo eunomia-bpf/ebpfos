@@ -12,7 +12,7 @@ from tools.componentizer.native_set.compile_original_unit import recipe_commands
 
 from tools.aot.btf import required_ids, resolve
 from tools.aot.x86 import build_decoder
-from tools.aot.outputs import write_if_changed
+from tools.aot.outputs import replace_if_changed, write_if_changed
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -299,8 +299,13 @@ def build(source, work, inputs, config, **options):
 
 
 def _build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=False,
-          function_pass=None, pahole=None, native_ir=None, native_only=False):
+          function_pass=None, pahole=None, native_ir=None, native_only=False, stage=None):
+    # `stage` is a candidate destination: the three products are written there and
+    # `inputs/` is left as it was, so a candidate that fails its boot never replaces
+    # the installed image. Installing is a separate step after that boot.
     source, work, inputs = (Path(p).resolve() for p in (source, work, inputs))
+    products = Path(stage).resolve() if stage else inputs
+    products.mkdir(parents=True, exist_ok=True)
     work.mkdir(parents=True, exist_ok=True)
     inputs.mkdir(parents=True, exist_ok=True)
     plugin = Path(function_pass).resolve() if function_pass else inputs/'init-sections.so'
@@ -470,9 +475,11 @@ def _build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fal
         subprocess.run([*link_make, 'LD='+str(ROOT/'tools/aot/ld.py'),
                         'bzImage', 'vmlinux'], env=env, check=True)
         counts = json.loads((inputs/'counts.json').read_text())
-    shutil.copyfile(work/'vmlinux', inputs/'aot.vmlinux')
-    shutil.copyfile(work/'arch/x86/boot/bzImage', inputs/'aot.bzImage')
-    shutil.copyfile(work/'.config', inputs/'kernel.config')
+    # The products land in `products`, which is `inputs/` unless a candidate stage was
+    # named. An install step copies them into `inputs/` only after the candidate boots.
+    replace_if_changed(work/'vmlinux', products/'aot.vmlinux')
+    replace_if_changed(work/'arch/x86/boot/bzImage', products/'aot.bzImage')
+    replace_if_changed(work/'.config', products/'kernel.config')
     return counts
 
 
@@ -492,11 +499,16 @@ def main():
                         help='retain the full-LTO optimized source used for the native machine code')
     parser.add_argument('--native-only', action='store_true',
                         help='capture the native baseline without an identity AOT relink')
+    parser.add_argument('--stage', type=Path,
+                        help='write the image products to this candidate directory instead of '
+                             'inputs/, so a candidate that fails its boot never replaces the '
+                             'installed image; an install step copies it in after the boot')
     args = parser.parse_args()
     print(json.dumps(build(args.kernel_source, args.work, args.inputs, args.config,
                            jobs=args.jobs, manifest=args.manifest, link_only=args.link_only,
                            function_pass=args.function_pass, pahole=args.pahole,
-                           native_ir=args.native_ir, native_only=args.native_only)))
+                           native_ir=args.native_ir, native_only=args.native_only,
+                           stage=args.stage)))
 
 
 if __name__ == '__main__':
