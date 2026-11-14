@@ -107,6 +107,21 @@ requirements. Independent loads produce slightly different SST layouts, retained
 in raw disks and integrity logs. Candidate results must exceed this control,
 not claim its approximately 5.09-fold completion-rate improvement as new code.
 
+The compiled feasibility arms complete: original 5,550.94 operations/s
+(p99 6,107.14 us), candidate 29,185.9 (p99 1,753.09 us), and image without a
+proposal 5,995.57 (p99 5,894.14 us). Original/candidate each load one trusted
+program, publish/restore one entry, and complete all 2 million reads with
+zero errors and zero failed integrity tables. The candidate's completion
+rate is 2.4% above Native 16 KiB, but its p99 is about 50% higher. In the
+reported initial 60 seconds, candidate reads 1,608,898 keys (p99 2,004.99 us)
+versus Native 16 KiB's 1,576,153 (p99 1,276.93 us). No stable all-metric gain
+is established by this single observation. The original replacement costs
+about 8.0% completion time against the unpublished compiled image; that
+estimate also needs repetition. Candidate timed pgpgin is 13,760,056 KiB
+versus Native 16 KiB's 6,526,092 KiB: the retained large asynchronous
+read-ahead windows remain a concrete policy/tail-latency target. Any followup
+must preserve Linux's existing writeback/locking handling and rollback state.
+
 ## Q3: database files with a different read policy
 
 Use LevelDB with upstream YCSB C, four client threads, on an ext4 data disk.
