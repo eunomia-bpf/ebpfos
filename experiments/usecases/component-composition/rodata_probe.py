@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Boot the aot image with rodata=off and report whether it reaches userspace.
+"""Boot the shared AOT image with selected kernel arguments and record completion.
 
-The 15:13 aot image traps in mark_rodata_ro (set_memory.c:449), which
-mark_readonly() skips entirely when rodata=off, so this boots the same artifact
-without reaching the panic. A pass means the panic is confined to that call and
-the image is usable for measurements that do not need mark_rodata_ro.
+The default rodata=off probe skips mark_rodata_ro; completion establishes
+bootability for that parameter condition, without localizing the underlying
+defect. A caller can omit that parameter for a protected-boot check.
 
 usage: python3 experiments/usecases/component-composition/rodata_probe.py \
     --tree T --run NAME [--kernel-args 'rodata=off'] [--memory 8192]
@@ -67,10 +66,19 @@ echo RT_COMPONENT_COMPLETE
         'memory_mib': args.memory,
         'panic': 'Kernel panic' in text,
         'rip': next((line for line in text.splitlines() if 'RIP: 0010' in line), None),
-        'cmdline_line': next((line for line in text.splitlines() if 'rodata' in line and 'BOOT_IMAGE' in line), None),
+        'cmdline_line': next((line for line in text.splitlines() if 'BOOT_IMAGE' in line), None),
         'complete': 'RODATA_PROBE complete' in text,
         'rt_complete': 'RT_COMPONENT_COMPLETE' in text,
         'serial_bytes': len(text),
+        # A boot that completes can still carry warnings, so the flag-warning
+        # count and the callbacks they name are recorded separately from
+        # completion: 'returned with disabled interrupts' is printed once per
+        # offending initcall, with its callee in the same line.
+        'irq_warnings': text.count('returned with disabled interrupts'),
+        'irq_warning_callbacks': sorted({
+            line.split('returned with disabled interrupts')[0].split()[-1]
+            for line in text.splitlines()
+            if 'returned with disabled interrupts' in line}),
     }
     (out/'result.json').write_text(json.dumps(result, indent=2)+'\n')
     print(json.dumps(result, indent=2))
