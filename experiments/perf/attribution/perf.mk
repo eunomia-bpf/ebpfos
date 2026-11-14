@@ -39,4 +39,4 @@ perf-unit-control: tools
 # USECASE-authorized observation of the real Q2 co-run; timing is diagnostic.
 .PHONY: perf-case-profile
 perf-case-profile:
-	$(PYTHON) experiments/usecases/uc1-specialized/application_cases.py --tree $(T) --applications $(PERF_APPLICATIONS) --case q2 --image native --cpu host --run $(PERF_RUN)-q2-native --profile-kernel measure
+	$(PYTHON) experiments/usecases/uc1-specialized/application_cases.py --tree $(T) --applications $(PERF_APPLICATIONS) --case q2 --image native --cpu host --run $(PERF_RUN)-q2-native --records 2000000 --operations 2000000 --duration 60 --profile-kernel measure
