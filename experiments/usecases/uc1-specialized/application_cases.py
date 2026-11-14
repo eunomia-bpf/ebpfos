@@ -406,12 +406,12 @@ def bind_policy_target(tree, image, raw):
         list(pool.map(arm, ('original','candidate')))
 
 
-def current_loader(raw):
+def current_loader(raw, name='image-link'):
     from contextlib import redirect_stderr
     from tools.toolchain import path as tool_path
     raw.mkdir(parents=True, exist_ok=True)
     with (raw/'loader-build.log').open('w') as log, redirect_stderr(log):
-        return tool_path('image-link')
+        return tool_path(name)
 
 
 def redis_metrics(raw):
@@ -536,6 +536,43 @@ def summarize_application(a):
     return receipt
 
 
+def verify_policy(a):
+    """Reuse the normal-only exporter; never publish or export JIT bodies."""
+    raw = a.tree/'raw/usecase-applications'/a.run
+    driver = current_loader(raw, 'image_export')
+    work = a.tree/'inputs/usecases/application-readaround'
+    def attempt(arm):
+        package = (work/('aot-'+arm)/'package' if a.image == 'aot' else
+                   work/('original/package' if arm == 'original' else 'package'))
+        out = raw/arm
+        out.mkdir(parents=True, exist_ok=True)
+        record_inputs(a.tree, out, 4, extra=[Path(__file__),package/'files.json'])
+        command = [sys.executable, '-m', 'tools.aot.export',
+                   '--files',str(package/'files.json'),'--driver',str(driver),
+                   '--kernel-image',str(a.tree/'inputs'/(a.image+'.bzImage')),
+                   '--run',str(out/'run'),'--output',str(out/'verdicts'),
+                   '--native',str(a.tree/'inputs/native.vmlinux'),
+                   '--objtool',str(a.tree/'build/tools/objtool/objtool'),
+                   '--config',str(a.tree/'build/.config'),
+                   '--source-config',str(a.tree/'build/.config'),
+                   '--verify-only','--memory-mib','2048','--cpus','4','--load-jobs','0']
+        with (out/'exporter.log').open('w') as log:
+            result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT)
+        path = out/'verdicts/verifications.json'
+        verdicts = json.loads(path.read_text()) if path.is_file() else []
+        return [(arm,result.returncode,row['function'],row['status'],
+                 row['load_error'],row['first_diagnostic'],str(out)) for row in verdicts] or [
+                 (arm,result.returncode,'','incomplete','','',str(out))]
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        groups = list(pool.map(attempt,('original','candidate')))
+    with (raw/'normal-verification.csv').open('w',newline='') as stream:
+        writer=csv.writer(stream,lineterminator='\n')
+        writer.writerow(('policy','exporter_returncode','function','status',
+                         'load_error','first_diagnostic','raw'))
+        writer.writerows(row for group in groups for row in group)
+    print((raw/'normal-verification.csv').read_text())
+
+
 def witness_policy(a):
     raw = a.tree/'raw/usecase-applications'/a.run
     loader = current_loader(raw)
@@ -570,6 +607,8 @@ def main():
     p.add_argument('--run', required=True)
     p.add_argument('--observe-files', action='store_true',
                    help='untimed diagnostic: capture existing filemap/readahead tracepoints')
+    p.add_argument('--verify-only', action='store_true',
+                   help='witness: normal proof through the existing exporter, no publication')
     p.add_argument('--profile-kernel', action='store_true',
                    help='diagnostic: sample an overlap prefix via the existing QMP sampler')
     p.add_argument('--records', type=int, default=2000000)
@@ -583,7 +622,7 @@ def main():
         prepare_policy(a.tree, a.run, a.image)
         return
     if a.action == 'witness':
-        witness_policy(a)
+        (verify_policy if a.verify_only else witness_policy)(a)
         return
     if a.action == 'summarize':
         summarize_application(a)
