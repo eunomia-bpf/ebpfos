@@ -110,7 +110,7 @@ cp src/bin/pg_ctl/pg_ctl "$OUT/pg_ctl" &&
 # initdb -L reads postgres.bki, system_views.sql and friends; PostgreSQL's own
 # install target is the only thing that assembles that share directory.
 make -C src/backend DESTDIR="$PWD/stage" install > make-install.log 2>&1 &&
-cp -R stage/*/share/postgresql "$OUT/pg-share"
+cp -R stage/usr/local/pgsql/share "$OUT/pg-share"
 '''),
 }
 
