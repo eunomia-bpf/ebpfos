@@ -269,7 +269,7 @@ def measure_application(a, loader=None):
     subprocess.run(['mkfs.ext4','-q','-F',disk], check=True)
     guest(out/'staging', out, a.tree/'inputs'/(a.image+'.bzImage'), files,
           script, 'guest', memory_mib=2048, cpus=4, timeout_seconds=3600,
-          extra_qemu_args=('-cpu','host,pcid=off,la57=off',
+          extra_qemu_args=('-cpu',a.cpu,
                            '-drive','if=virtio,format=raw,cache=none,file='+str(disk)),
           retire_staging=True)
     return summarize_application(a)
@@ -331,6 +331,7 @@ def main():
     p.add_argument('--tree', type=Path, required=True)
     p.add_argument('--applications', type=Path, default=Path('/workspaces/store/apps/static'))
     p.add_argument('--case', choices=('q2', 'q3'), default='q3')
+    p.add_argument('--cpu', default='host')
     p.add_argument('--policy', choices=('original','candidate'))
     p.add_argument('--image', choices=('native', 'aot'), default='native')
     p.add_argument('--run', required=True)

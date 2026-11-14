@@ -64,8 +64,12 @@ runner for original/candidate load, cgroup publication and detach, with the
 same-file-system peer and LevelDB integrity checks. Publication precedes client
 startup in this dependency run. Per-file selection and updates while the
 database stays open remain the case-study work.
-Both Native and compiled application guests use four-level paging and no
-PCID (QEMU host,pcid=off,la57=off), matching the current ptview contract.
+The --cpu input records the runtime CPU mode; matched Native/compiled
+comparisons use the same setting. The shared image's captured host mode is the
+default. Disabled-PCID original/candidate trials both failed during kernel
+initialization, before the loader; retain them as CPU-mode boot failures.
+The current ptview header's four-level/no-PCID/one-mm-user prototype statement
+is a runtime-owner question, not proof of multi-threaded per-file support.
 The loader comes from tools.toolchain.path, the shared current-source builder;
 old tree/toolchain folders may retain deleted pipeline/kernel paths.
 
