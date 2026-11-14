@@ -106,12 +106,16 @@ echo 0 > $TR/tracing_on || :
 # 32 KB wraps constantly: job 931 showed 16,506 written into an 8,715-entry
 # buffer at 128 KB, i.e. two wraps, and only 1 of 10 reads saw the indication.
 # A smaller buffer puts every read behind the writer instead of one in ten.
-# 32 KB. Measured across three sizes: 128 KB gave 1-vs-2 of 10 reads, 32 KB gave
-# 2-vs-1 of 30, and 8 KB gave 0-vs-0 of 30 because `cat` drained a few-hundred
-# entry buffer before the writer could refill it (entries-in-buffer fell to 722).
-# 32 KB is the size where the writer keeps the buffer wrapped (2,270 of 16,484)
-# without the reader finishing ahead of it.
-echo 32 > $TR/buffer_size_kb || say buffer-size-refused
+# 8 KB, not 32. The reset the two bodies disagree about is reached when the
+# writer passes the reader INSIDE a page (rb_iter_head_event, ring_buffer.c:3296,
+# `if (iter->head > commit - 8) goto reset`), and a page is 4 KB, so the writer
+# only has to advance one sub-buffer while the reader sits still. At 32 KB the
+# buffer held ~2,300 events across 8 pages and a step pause of 50 ms advanced
+# the writer by well under a page, so no reset occurred in 40 steps (jobs 945).
+# 8 KB = 2 pages: the writer wraps a page continuously (~6,700 events/s over
+# 2,300 events/lap = about three laps a second), so a reader that pauses is
+# passed inside a page almost every step.
+echo 8 > $TR/buffer_size_kb || say buffer-size-refused
 echo 0 > $TR/options/record-tgid 2>/dev/null || :
 : > $TR/trace
 # Events, in the order this image is most likely to carry them. CONFIG_
