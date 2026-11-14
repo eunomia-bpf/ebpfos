@@ -476,7 +476,7 @@ verified-field-subset:
 .PHONY: verified-refusal-class
 verified-refusal-class:
 	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
-	  --tree $(T) --refusal-class $(CENSUS) --refusal-pattern $(REFUSAL_PATTERN) \
+	  --tree $(T) --refusal-class $(CENSUS) --refusal-pattern "$(REFUSAL_PATTERN)" \
 	  $(if $(REFUSAL_LIMIT),--refusal-limit $(REFUSAL_LIMIT),) \
 	  --baseline $(or $(BASELINE_CENSUS),$(CENSUS)) \
 	  --output $(RAW)/verified-refusal-class-$(REFUSAL_NAME)-$$(date -u +%Y%m%dT%H%M%SZ)
