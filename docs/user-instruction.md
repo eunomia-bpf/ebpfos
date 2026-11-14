@@ -1989,3 +1989,5 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-14 about 22:20Z (on the per-container LSM idea): "能不能不要和内核 LSM 重复? 换一个安全的是不是有趣?"
 
 - 2026-11-14 about 22:35Z: "完整说一下现在 5 个 case study 的最新版本, 你先写进去."
+
+- 2026-11-14 about 22:45Z: "这个 stoiory.md 也必须放在 workspace 里面" / (on docs/tmp/story/case-studies.md and project-story-report.md) "不需要在 tmp 里面."
