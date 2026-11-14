@@ -151,7 +151,7 @@ read_trace() {
   tr=$2
   (
     echo $$ > /sys/fs/cgroup/$side/cgroup.procs || say join-failed-$side
-    /tworead $tr/trace /output $side @REPS@ > /output/$side.probe 2> /output/$side.probe.stderr \
+    /tworead $tr/trace /output $side @REPS@ /$side > /output/$side.probe 2> /output/$side.probe.stderr \
       || say probe-failed-$side
   )
 }
@@ -275,6 +275,7 @@ def summarise(out, run):
     first = {'switched': 0, 'sibling': 0}
     second = {'switched': 0, 'sibling': 0}
     repetitions = {'switched': 0, 'sibling': 0}
+    scope = {'switched': [], 'sibling': []}
     receipt = None
     archive = out / (run + '-output.tar.gz')
     if archive.is_file():
@@ -300,6 +301,9 @@ def summarise(out, run):
                 text = handle.read().decode(errors='replace') if handle else ''
                 for line in text.splitlines():
                     fields = line.split()
+                    if len(fields) >= 3 and fields[0] == side and fields[1] == 'scope':
+                        scope[side].append(' '.join(fields[2:]))
+                        continue
                     if len(fields) != 4 or fields[0] != side:
                         continue
                     try:
@@ -311,8 +315,15 @@ def summarise(out, run):
                         first[side] += 1
                     if b:
                         second[side] += 1
+    # The comparison only means something if the two readers really sat in
+    # different cgroups. Each side now reports its own /proc/self/cgroup, so a
+    # silent failure to join shows up as identical scopes instead of as two
+    # identical counts with no explanation.
+    distinct = bool(scope['switched'] and scope['sibling']
+                    and set(scope['switched']) != set(scope['sibling']))
     return {'repetitions': repetitions,
             'lost_first': first, 'lost_second': second,
+            'scope': scope, 'scopes_distinct': distinct,
             'receipt': receipt}
 
 

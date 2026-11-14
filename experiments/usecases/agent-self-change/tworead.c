@@ -19,9 +19,16 @@
  * start a fresh iterator and hide the difference (that is what job 931/932/933
  * measured: 0-2 hits in 10-30 independent opens, no stable direction).
  *
- * usage: tworead <trace file> <out dir> <tag> <repetitions>
+ * usage: tworead <trace file> <out dir> <tag> <repetitions> [cgroup]
  * Prints one line per repetition: "<tag> <i> <first> <second>" where each is the
- * count of "[LOST EVENTS]" occurrences in that read.
+ * count of "[LOST EVENTS]" occurrences in that read, and a final
+ * "<tag> scope <path>" line naming the cgroup the process is actually in.
+ *
+ * The scope line is not decoration. The whole claim is that one cgroup's tasks
+ * run the published body and another's do not; if the reader silently stayed in
+ * the root cgroup the two sides would be identical for a reason that has nothing
+ * to do with the bodies. Reading /proc/self/cgroup makes each side prove its own
+ * scope instead of relying on the absence of an error message.
  */
 #define _GNU_SOURCE
 #include <errno.h>
@@ -57,8 +64,8 @@ int main(int argc, char **argv)
 	char *buffer;
 	char out[512];
 
-	if (argc != 5) {
-		fprintf(stderr, "usage: %s <trace file> <out dir> <tag> <reps>\n", argv[0]);
+	if (argc < 5 || argc > 6) {
+		fprintf(stderr, "usage: %s <trace file> <out dir> <tag> <reps> [cgroup]\n", argv[0]);
 		return 2;
 	}
 	path = argv[1];
@@ -120,5 +127,21 @@ int main(int argc, char **argv)
 	}
 	close(fd);
 	free(buffer);
+
+	if (argc > 5) {
+		/* Report what the kernel says this process's cgroup is, now, at the
+		 * end of the reads. */
+		char line[512];
+		FILE *self = fopen("/proc/self/cgroup", "r");
+		while (self && fgets(line, sizeof(line), self)) {
+			char *nl = strchr(line, '\n');
+			if (nl)
+				*nl = 0;
+			printf("%s scope %s\n", tag, line);
+			fflush(stdout);
+		}
+		if (self)
+			fclose(self);
+	}
 	return 0;
 }
