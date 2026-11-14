@@ -158,3 +158,36 @@ is not quoted from either run until then.
 pairs), syscall table 1.03–1.16x by path, a key-value server at 1.02–1.05x,
 three application file shapes at 1.09–1.19x, all reproduced across two
 independent three-cycle runs except `file-fault`.
+
+
+## Paired-ratio replay, 2026-11-14
+
+The tables above use the ratio of per-arm medians. PERF replayed both retained
+three-cycle raw runs with `syscalls.py --summarize-only`, pairing Native and
+compiled measurements within each cycle before taking the median. The result
+is the required paired statistic; it can differ from the earlier aggregate:
+
+| Retained run | Mode | Pairs | Median paired ratio | Full paired range | Ratio of arm medians |
+| --- | --- | ---: | ---: | ---: | ---: |
+| syscalls-cycles-20261113 | exec | 3 | 1.167485 | 1.160453 - 1.247541 | 1.160453 |
+| syscalls-cycles-20261113 | file-stat | 3 | 1.190605 | 1.186610 - 1.190845 | 1.187110 |
+| syscalls-cycles-20261113 | kv | 3 | 1.046088 | 1.027358 - 1.046697 | 1.046088 |
+| syscalls-cycles2-20261113 | exec | 3 | 1.138225 | 1.135978 - 1.152312 | 1.143638 |
+| syscalls-cycles2-20261113 | file-stat | 3 | 1.190050 | 1.189018 - 1.208289 | 1.189383 |
+| syscalls-cycles2-20261113 | kv | 3 | 1.025576 | 1.008473 - 1.027507 | 1.020885 |
+
+[All modes](paired-ratios.csv) retain both statistics. The replay preserves the
+original compressed guest outputs and historical `syscalls.csv` summaries;
+`paired.csv` and `paired-summary.csv` beside those outputs retain cycle identity,
+arm order, unrounded per-call measurements and every observed ratio. The
+arithmetic diagnostic deliberately used a case where the paired median is 2.0
+while the ratio of medians is 1.01; the driver reports both correctly.
+
+These are historical runs of the last booting image, three pairs each. They
+establish the corrected reporting method, not a new compiler speedup or the
+required ten-pair measurement of the rebuilt image. The dedicated fork result
+remains 1.159x over ten alternating pairs, with its full observed range
+0.852-1.234 retained, including the reverse outlier. Future PERF measurements
+use `perf.mk` through the shared tree runner: `perf-bodies` for the compared
+definitions, then `perf-pairs` for ten pinned alternating fork pairs and ten
+pinned alternating syscall/application cycles after a matched image boots.
