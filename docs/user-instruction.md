@@ -1929,3 +1929,5 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-14 12:10Z: "大型应用也跑一下, nginx redis 数据库, 要安排进去, 是不是 case study 需要? 比如说跑一半的时候换啥, 按照文件/请求/进程等等..."
 
 - 2026-11-14 12:40Z: "不需要历程. 是不是可以优先做 case study? 真是应用的"
+
+- 2026-11-14 12:55Z (on the CS1-CS4 list): "这些符合 osdi / sosp 的吗? 下载几个论文看看别人的写法, 你也自己想想? 不要做无意义的实验了"
