@@ -9,8 +9,10 @@ usage: python3 experiments/usecases/component-composition/rodata_probe.py \
     --tree T --run NAME [--kernel-args 'rodata=off'] [--memory 8192]
 """
 import argparse
+import fcntl
 import gzip
 import json
+from datetime import datetime, timezone
 import sys
 from pathlib import Path
 
@@ -18,6 +20,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[2]))
 
 from tools.kvm_guest import guest  # noqa: E402
+from tools.common import file_lock  # noqa: E402
 
 
 def main():
@@ -44,20 +47,29 @@ echo RT_COMPONENT_COMPLETE
     # with shutil.copyfile(source, target), so bytes raise FileNotFoundError.
     (out/'probe.sh').write_text(script)
     files = {'probe.sh': out/'probe.sh'}
-    # A boot of the broken artifact panics, so guest() raises 'guest
-    # incomplete' before returning. That IS the result the caller wants
-    # (panic, RIP, no completion marker), so record it rather than propagate.
-    try:
-        guest(out/'staging', out, tree/'inputs/aot.bzImage', files,
-              'sh /probe.sh', 'probe',
-              memory_mib=args.memory, kernel_args=args.kernel_args,
-              timeout_seconds=600)
-    except RuntimeError as error:
-        if 'guest incomplete' not in str(error):
-            raise
-        (out/'incomplete.json').write_text(json.dumps(dict(reason=str(error))) + '\n')
-    # guest() writes the transcript as <label>-serial.log.gz; the returned body
-    # is the archive, not the console text, so read the file it records.
+    # The probe names the image it boots, and reads that identity inside the
+    # tree's SHARED lock alongside the boot itself: after 800 replaces the
+    # artifact, a boot in flight would otherwise be labelled with whichever
+    # image happened to be there when the record was written (KOPS, 2026-11-14).
+    with file_lock(tree/'.lock', fcntl.LOCK_SH):
+        image = tree/'inputs'/'aot.bzImage'
+        stat = image.stat() if image.is_file() else None
+        (out/'images.json').write_text(json.dumps(dict(aot=dict(
+            size=stat.st_size if stat else None,
+            mtime=datetime.fromtimestamp(stat.st_mtime, timezone.utc)
+            .isoformat(timespec='seconds') if stat else None)), indent=1) + '\n')
+        # A boot of the broken artifact panics, so guest() raises 'guest
+        # incomplete' before returning. That IS the result the caller wants
+        # (panic, RIP, no completion marker), so record it rather than propagate.
+        try:
+            guest(out/'staging', out, tree/'inputs/aot.bzImage', files,
+                  'sh /probe.sh', 'probe',
+                  memory_mib=args.memory, kernel_args=args.kernel_args,
+                  timeout_seconds=600)
+        except RuntimeError as error:
+            if 'guest incomplete' not in str(error):
+                raise
+            (out/'incomplete.json').write_text(json.dumps(dict(reason=str(error))) + '\n')
     recorded = out/'probe-serial.log.gz'
     text = gzip.decompress(recorded.read_bytes()).decode(errors='replace') if recorded.is_file() else ''
     (out/'serial.log').write_text(text)
