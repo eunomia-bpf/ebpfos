@@ -16,6 +16,7 @@ perf-register-pressure:
 
 # CORE supplies application binaries in the shared guest base; no build here.
 PERF_DATABASE ?= postgres
+PERF_APPLICATIONS ?=
 .PHONY: perf-applications
 perf-applications:
-	$(PYTHON) experiments/perf/attribution/applications.py --tree $(T) --run $(PERF_RUN)-applications --pairs 10 --cpus 0-3 --database $(PERF_DATABASE)
+	$(PYTHON) experiments/perf/attribution/applications.py --tree $(T) --run $(PERF_RUN)-applications --pairs 10 --cpus 0-3 --database $(PERF_DATABASE) $(if $(PERF_APPLICATIONS),--applications $(PERF_APPLICATIONS),)
