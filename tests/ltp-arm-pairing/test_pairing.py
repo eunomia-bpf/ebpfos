@@ -315,3 +315,32 @@ def test_composition_identity_matches_the_file(tmp_path):
                     mtime=datetime.fromtimestamp(stat.st_mtime, timezone.utc)
                     .isoformat(timespec='seconds'))
     assert recorded['size'] == 1234 and recorded['mtime'].endswith('+00:00')
+
+
+# The probe must not wait on a lease its own ancestor holds: declare it, skip
+# the second open; otherwise take the SH lock.
+
+def test_probe_declares_an_outer_lease(tmp_path):
+    source = (ROOT / 'experiments' / 'usecases' / 'component-composition' / 'rodata_probe.py').read_text()
+    assert "'--tree-lock-held'" in source
+    assert 'nullcontext() if args.tree_lock_held' in source
+    # default is False, so a direct caller still takes its own lock
+    assert "default=8192)" in source
+
+
+def test_probe_skips_only_the_declared_lock(tmp_path):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        'probe', ROOT / 'experiments' / 'usecases' / 'component-composition' / 'rodata_probe.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    module.guest = lambda *a, **k: (_ for _ in ()).throw(RuntimeError('guest incomplete'))
+    tree = tmp_path
+    (tree / 'inputs').mkdir()
+    (tree / 'inputs' / 'aot.bzImage').write_bytes(b'q' * 77)
+    import sys, io, contextlib, json
+    sys.argv = ['p', '--tree', str(tree), '--run', 't', '--memory', '512', '--tree-lock-held']
+    with contextlib.redirect_stdout(io.StringIO()):
+        module.main()
+    record = json.loads((tree / 'raw' / 'rodata-probe-t' / 'images.json').read_text())
+    assert record['aot']['size'] == 77

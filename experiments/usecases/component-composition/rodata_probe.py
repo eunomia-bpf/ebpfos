@@ -10,6 +10,7 @@ usage: python3 experiments/usecases/component-composition/rodata_probe.py \
 """
 import argparse
 import fcntl
+from contextlib import nullcontext
 import gzip
 import json
 from datetime import datetime, timezone
@@ -29,6 +30,13 @@ def main():
     parser.add_argument('--run', required=True)
     parser.add_argument('--kernel-args', default='rodata=off')
     parser.add_argument('--memory', type=int, default=8192)
+    # pipeline_run.sh holds T/.lock EXCLUSIVE for the whole of a writer run,
+    # through make and therefore through this probe. flock on a distinct open
+    # description conflicts even inside one process tree, so a second SH open
+    # here would wait on its own ancestor forever. The caller declares that
+    # outer lease, and only that declaration skips the probe's own lock
+    # (KOPS, 2026-11-14).
+    parser.add_argument('--tree-lock-held', action='store_true')
     args = parser.parse_args()
 
     tree = args.tree.resolve()
@@ -51,7 +59,8 @@ echo RT_COMPONENT_COMPLETE
     # tree's SHARED lock alongside the boot itself: after 800 replaces the
     # artifact, a boot in flight would otherwise be labelled with whichever
     # image happened to be there when the record was written (KOPS, 2026-11-14).
-    with file_lock(tree/'.lock', fcntl.LOCK_SH):
+    held = nullcontext() if args.tree_lock_held else file_lock(tree/'.lock', fcntl.LOCK_SH)
+    with held:
         image = tree/'inputs'/'aot.bzImage'
         stat = image.stat() if image.is_file() else None
         (out/'images.json').write_text(json.dumps(dict(aot=dict(
