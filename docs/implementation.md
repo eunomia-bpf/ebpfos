@@ -74,3 +74,13 @@ The operator, 2026-11-14 (through the kprog coordinator, for all research projec
 | CONFIGS | phobos-vt (configurations) | configs/ and the per-configuration build fixes; the measurement command and experiments/measure/ (runs.csv and per-definition tables of every configuration) |
 | USECASE | phobos-vt (configurations) | experiments/usecases/uc1-specialized/ and the specialization tooling it uses |
 | Coordinator | both | docs/design.md, docs/design/, formal/design.md, docs/user-instruction.md, docs/implementation.md, docs/paper/ |
+
+## Case studies with large applications (2026-11-14)
+
+Operator: "大型应用也跑一下, nginx redis 数据库, 要安排进去, 是不是 case study 需要? 比如说跑一半的时候换啥, 按照文件/请求/进程等等...". All on the isolation configuration in phobos-vt, on the first booting image; each compares against the same configuration's Native and keeps its raw data.
+- Prerequisite (CORE): nginx, redis and SQLite plus PostgreSQL (or the largest database that builds statically) and their load generators (wrk, redis-benchmark or memtier, pgbench or a SQLite benchmark) in the guest's user space, built once and kept with the base.
+- CS1 nginx, per process (CORE): static files under wrk; mid-run, a new version of a network-path component (the TCP send path or sendfile) is published for nginx's cgroup only and later rolled back, while redis on the same machine keeps the old version. Measured: failed requests (must be zero), throughput and p99 before, during and after, switch and rollback time, and that redis never executes the new version.
+- CS2 redis, per process and per request (USECASE with CORE): a specialized kernel function on redis's hot path (epoll wait or the socket receive path) published mid-run under load; the per-process gain against the same configuration's Native, zero errors, rollback.
+- CS3 database, per file (USECASE): a version of the write and fsync path that applies only to the database's own files, swapped mid-run during the benchmark; integrity check after the switch (SQLite integrity_check, PostgreSQL checksums or pg_amcheck), other files on the same file system unaffected.
+- CS4 agent (CORE): an agent process rewrites a kernel function for its own scope while nginx and redis keep running.
+- PERF: the steady-state overhead of nginx, redis and the database on the compiled image against Native, ten alternating pairs each.
