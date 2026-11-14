@@ -1,5 +1,7 @@
 # Recent lesson entries
 
+- [Two cgroup sides need two processes](two-cgroup-sides-need-two-processes.md) — `$$` is the parent shell's pid, so two sides written the obvious way land in one cgroup and the change looks inert.
+
 - [Signed counts reached a host allocation warning](../../archive/lessons/signed-allocation-counts.md) — The existing checked-array allocator repairs the GCC exporter build while preserving native-symbol index semantics.
 
 - [Kernel LLVM passes in the vDSO](../../archive/lessons/kernel-plugins-in-vdso.md) — Filter kernel pass plugins from userspace vDSO compilation; inherited entry instrumentation caused dynamic relocations.

@@ -57,27 +57,67 @@ else
 fi
 $bb mkdir -p /sys/fs/cgroup/switched /sys/fs/cgroup/sibling
 [ -f /etc/passwd ] || { $bb mkdir -p /etc; echo 'root:x:0:0:root:/root:/bin/sh' > /etc/passwd; echo 'root:x:0:' > /etc/group; }
-$bb mount -t tracefs tracefs /trace 2> /output/tracefs.stderr || {
-  $bb mount -t debugfs none /sys/kernel/debug 2>/dev/null || :
-  $bb mount -t tracefs tracefs /sys/kernel/debug/tracing || :
-}
-TR=/trace
-[ -f $TR/tracing_on ] || TR=/sys/kernel/debug/tracing
+TR=
+# tracefs, probed rather than assumed. Job 929 printed `tracefs-at-` with an
+# empty path: the mount failed and the fallback directory did not exist, so every
+# later write and read silently addressed /tracing_on and /trace. Try the
+# tracefs type in both places it can be, then accept a root only when
+# tracing_on is really there.
+for candidate in /sys/kernel/tracing /trace /sys/kernel/debug/tracing; do
+  $bb mkdir -p $candidate || :
+  $bb mount -t tracefs tracefs $candidate 2>> /output/tracefs.stderr || :
+  if [ -f $candidate/tracing_on ]; then TR=$candidate; break; fi
+done
+if [ -z "$TR" ]; then
+  $bb mount -t debugfs none /sys/kernel/debug 2>> /output/tracefs.stderr || :
+  for candidate in /sys/kernel/debug/tracing /sys/kernel/tracing; do
+    if [ -f $candidate/tracing_on ]; then TR=$candidate; break; fi
+  done
+fi
+if [ -z "$TR" ]; then
+  say tracefs-missing
+  $bb cat /proc/filesystems > /output/filesystems.txt 2>/dev/null || :
+  $bb cat /output/tracefs.stderr > /dev/ttyS0 2>/dev/null || :
+  echo failed > /output/done
+  exit 1
+fi
 say tracefs-at-$TR
 # A small buffer overflows quickly, which is what puts an iterator into the
 # reset path that sets missed_events.
-echo 0 > $TR/tracing_on
-echo 128 > $TR/buffer_size_kb
-echo 0 > $TR/options/record-tgid
+echo 0 > $TR/tracing_on || :
+echo 128 > $TR/buffer_size_kb || say buffer-size-refused
+echo 0 > $TR/options/record-tgid 2>/dev/null || :
 : > $TR/trace
-echo 1 > $TR/events/syscalls/sys_enter_getpid/enable 2>/dev/null || \
-  echo 1 > $TR/events/sched/sched_switch/enable 2>/dev/null || :
+# Events, in the order this image is most likely to carry them. CONFIG_
+# FTRACE_SYSCALLS and CONFIG_SCHED_TRACER are both off in the tree's config, so
+# the syscalls/ directory may be absent and sched_switch may be present only as a
+# tracepoint event; irq_handler_* always exists because the image has those
+# tracepoints. The count is checked, because an enabled event is the only thing
+# that makes the ring buffer turn over and put an iterator into the reset path.
+enabled=0
+for ev in sched/sched_switch sched/sched_wakeup irq/irq_handler_entry timer/timer_start; do
+  if echo 1 > $TR/events/$ev/enable 2>/dev/null; then
+    say event-$ev
+    enabled=$((enabled+1))
+  fi
+done
+if [ $enabled -eq 0 ]; then
+  say no-event-enabled
+  $bb ls $TR/events > /output/events.txt 2>/dev/null || :
+  echo failed > /output/done
+  exit 1
+fi
 echo 1 > $TR/tracing_on
-say tracing-on
-# One writer per CPU: cheap syscalls so the ring buffer turns over while the
-# readers are mid-iteration.
+# One writer per CPU. Each iteration crosses into the kernel on a syscall and
+# yields, so whichever event was enabled above fires on every CPU: sched_switch
+# on the yields, irq_handler_* on the timers, timer_start on the clock reads.
+# Running, not a measurement. Their pids are kept because `wait` with no
+# argument waits for every background job, and these never exit -- that hung a
+# run at this line (job 929).
+writers=
 for c in 1 2 3; do
-  $bb sh -c 'while :; do /bin/busybox true; cat /proc/uptime > /dev/null; done' &
+  $bb sh -c 'while :; do /bin/busybox true; cat /proc/uptime > /dev/null; /bin/busybox sleep 0.001 2>/dev/null || :; done' &
+  writers="$writers $!"
 done
 say writers-started
 $bb cat /proc/uptime > /output/switch-before.uptime
@@ -86,19 +126,36 @@ $bb cat /proc/uptime > /output/switch-before.uptime
 say publish-done
 $bb cat /output/one.transaction.json > /dev/ttyS0 2>/dev/null || :
 $bb cat /proc/uptime > /output/switch-after.uptime
-# Both readers do the same thing, from their own cgroup, at the same time.
+# Both readers do the same work, from their own cgroup, at the same time. Each
+# runs in a subshell so `echo $$` names the process that will do the reads:
+# $! of the background job is the subshell, and $$ inside it is that subshell's
+# pid, which is what cgroup.procs must receive. A single top-level function
+# called twice would put the same pid in both cgroups, and the second write
+# would move the first reader out of its scope.
 read_trace() {
   side=$1
-  echo $$ > /sys/fs/cgroup/$side/cgroup.procs
-  i=0
-  while [ $i -lt @REPS@ ]; do
-    $bb head -c 200000 $TR/trace > /output/$side-$i.txt 2>/dev/null || :
-    i=$((i+1))
-  done
+  tr=$2
+  (
+    echo $$ > /sys/fs/cgroup/$side/cgroup.procs || say join-failed-$side
+    i=0
+    while [ $i -lt @REPS@ ]; do
+      $bb head -c 200000 $tr/trace > /output/$side-$i.txt 2>/dev/null || :
+      i=$((i+1))
+    done
+  )
 }
-read_trace switched &
-read_trace sibling &
-wait
+# The reader must start behind the writer, and the buffer must already hold
+# events, or no iteration reaches the reset path that sets missed_events.
+$bb head -c 200000 $TR/trace > /output/precheck.txt 2>/dev/null || :
+if $bb grep -q '^' /output/precheck.txt 2>/dev/null; then say trace-nonempty; else say trace-empty; fi
+read_trace switched $TR &
+readers="$!"
+read_trace sibling $TR &
+readers="$readers $!"
+# Wait for the two readers only. A bare `wait` also waits for the writers, which
+# never exit; job 929 stopped here and never reached the comparison.
+for r in $readers; do wait $r || :; done
+for w in $writers; do kill $w 2>/dev/null || :; done
 say readers-done
 echo 0 > $TR/tracing_on
 $bb dmesg > /output/dmesg
