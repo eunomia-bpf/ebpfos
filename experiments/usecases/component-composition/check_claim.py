@@ -194,6 +194,32 @@ def main():
                           round(float(kv['ratio']), 4),
                           1.0419 if run.endswith('c') else 0.9941, p.name)
 
+    # --- the switch is bracketed outside the timed window ------------------
+    # The analysis states that the publication's own switch is kept out of the
+    # steady-state window. That is a claim about the launched script, so it is
+    # checked as one: every pair has a non-negative pub/unpub bracket, and the
+    # bracket is short (the retained files read to 10ms, so a switch of one
+    # uptime tick or less is the shape a separate bracket produces).
+    for run in ('composed-perf-composed-perf-20261113c',
+                'composed-perf-composed-perf-20261113i'):
+        d = t/'raw'/run/'guest'
+        spans = []
+        for kind in ('pub', 'unpub'):
+            for f in sorted(d.glob(kind + '-start-*.gz')):
+                index = f.name.split('-')[-1].split('.')[0]
+                end = d/(kind + '-end-' + index + '.gz')
+                if not end.is_file():
+                    spans.append(None)
+                    continue
+                spans.append(float(gzip.decompress(end.read_bytes()))
+                             - float(gzip.decompress(f.read_bytes())))
+        good &= check(run[-8:] + ' switch brackets present',
+                      len(spans), 2 * len(list(d.glob('pub-start-*.gz'))), d.name)
+        good &= check(run[-8:] + ' no negative bracket',
+                      all(x is not None and x >= 0 for x in spans), True, d.name)
+        good &= check(run[-8:] + ' every switch under 0.1s',
+                      all(x is not None and x < 0.1 for x in spans), True, d.name)
+
     # --- both perf runs published all four components ----------------------
     for run in ('composed-perf-composed-perf-20261113c', 'composed-perf-composed-perf-20261113i'):
         d = t/'raw'/run/'staging'/'guest-guest'/'fs'/'changed'
