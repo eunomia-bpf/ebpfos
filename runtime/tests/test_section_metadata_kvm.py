@@ -102,19 +102,19 @@ def prepare_source_constant_pool(folder, *, control=False):
     (census/'compilation.json').write_text(json.dumps(rows))
     reference = folder/'constant-reference'
     compiler = os.environ.get('SECTION_CENSUS_COMPILER') or toolchain.path('test-aot-census_unit')
-    package(census, native, reference, compiler, '/usr/bin/llc-18', jobs=1,
+    codegen = pool_codegen()
+    package(census, native, reference, compiler, codegen, jobs=1,
             providers=providers)
     prepared = folder/'constant-inputs'
-    package(census, native, prepared, compiler, '/usr/bin/llc-18', jobs=1)
+    package(census, native, prepared, compiler, codegen, jobs=1)
     # Resume the completed preparation before loading its actual objects.
-    package(census, native, prepared, compiler, '/usr/bin/llc-18', jobs=1,
+    package(census, native, prepared, compiler, codegen, jobs=1,
             reuse_prepared=prepared)
     for row in rows:
         for name in ['load.bc', 'program.o']:
             assert (prepared/row['id']/name).read_bytes() == (reference/row['id']/name).read_bytes()
     assert providers.read_bytes() == provider_bytes
     assert not list(prepared.glob('*/providers.json'))
-    codegen = pool_codegen()
     names = Path(codegen).resolve().parent/'constant-names'
     bind(prepared, names, jobs=1, codegen=codegen)
     entries = json.loads((prepared/'entries.json').read_text())
