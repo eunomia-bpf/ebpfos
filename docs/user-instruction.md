@@ -1961,3 +1961,5 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-14 12:40Z (on story report version 2): "case study 再细化一下, 每个都要有真实应用? 你觉得哪些比较弱? 对照我之前说的话, 有啥没有落实?"
 
 - 2026-11-14 (relayed by the kprog coordinator): "我没说的不能收紧, 可以放宽"; "还有没有过于严格的自我限制? 去看看, 所有实验也得看看"
+
+- 2026-11-14 about 20:45Z (relayed by the kprog coordinator, on the eBPFOS AGENTS.md relaxations of b907d6efa3): "这些是我的原话. 这些不能还款" (meaning 放宽: they cannot be relaxed) / "kops 确实没有退役." / "确保没有做错, 并且每一个原话都记录下来"
