@@ -171,8 +171,8 @@ def main():
     parser.add_argument('--switch-all', type=int, default=60,
                         help='seconds into the window for the second container')
     parser.add_argument('--image-link', type=Path, default=None,
-                        help='loader to publish with (default: the tree\'s built '
-                             'toolchain/llvm-bpf/bin/image-link)')
+                        help='loader to publish with (default: the one shared '
+                             'build from tools.toolchain.image-link())')
     parser.add_argument('--memory', type=int, default=2048)
     parser.add_argument('--disk', default=None,
                         help='the ext4 disk the document roots live on '
@@ -231,9 +231,18 @@ def main():
         if not source.is_file():
             raise SystemExit('%s lacks %s; build the base first' % (args.applications, name))
         files[name] = source
-    image_link = args.image_link or tree/'toolchain/llvm-bpf/bin/image-link'
+    if args.image_link:
+        image_link = args.image_link
+    else:
+        # One shared build of the loader, not a per-tree copy: tools.toolchain
+        # installs it under the toolchain home and rebuilds only when its inputs
+        # change (tools/toolchain/__init__.py:17 HOME, :73 path). The tree's own
+        # toolchain/llvm-bpf/bin path is not built by the current tree.
+        from tools.toolchain import path as tool_path
+        image_link = tool_path('image-link')
     if not image_link.is_file():
-        raise SystemExit('%s is missing; the tree is not built' % image_link)
+        raise SystemExit('%s is missing; build it with '
+                         'python3 -m tools.toolchain --target image-link' % image_link)
     files['image-link'] = image_link
     start = out/'start.sh'
     start.write_text(START)
