@@ -137,7 +137,8 @@ compiler_barrier hint payload 2, preserving the compiler memory clobber. It chan
 no descriptor, native-sequence lowering, runtime check or verifier rule. Fixed controls 873/874 match all 38 expected outcomes (18 verified, 20 rejected).
 Control 876 preserves zero, one and two hints in generic fixtures and all six hints
 in the retained slowpath source definition, using the exact existing binding in
-each call. Independent review found no implementation blocker. These checks cover
-lowered IR; a full definition compilation, rebuilt-image body comparison and ten
-alternating application pairs remain necessary to establish final preservation
-and its performance effect.
+each call. Independent review found no implementation blocker. Queued control 880 also compiles the retained definition through the full BPF
+backend: `units/0_2910/result.json` records `stage: compiled` with an empty error,
+and the object retains six hint-prefixed calls to the existing descriptor 71174.
+A rebuilt-image body comparison and ten alternating application pairs remain
+necessary to establish final native-code preservation and its performance effect.
