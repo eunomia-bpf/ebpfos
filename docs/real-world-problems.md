@@ -20,3 +20,16 @@
 ## 按"传统 eBPF 能做到"排除
 
 拥塞控制（struct_ops）、调度策略（sched_ext）、页缓存与预读（cache_ext、PageFlex）、透明大页策略（prctl 与 BPF 方案）。
+
+## 第二批核实（2026-11-15 00:10 UTC）
+
+9. BPF LSM 能否按进程放宽 overcommit：vm_enough_memory 钩子在 2024 年改为"0 允许、负数拒绝"，此前正值只表示"按 CAP_SYS_ADMIN 处理"（kernsec 邮件列表 2024-07、2022-11）。所以 BPF LSM 能让某个进程更严或给管理员预留，切换不了一个进程的 overcommit 模式。第 2 条（Redis 与 PostgreSQL）因此成立为"传统 eBPF 做不到"。
+10. vsyscall=emulate：glibc 2.13 及更早（CentOS 5、6 镜像）和直接发系统调用的静态程序，在宿主机 vsyscall=none 时段错误，唯一办法是整机启动参数改成 emulate；内核已把 emulate 标为过时（CentOS-virt 邮件列表 2017、Docker、阿里云文档、Debian LXC bug）。eBPFOS：只给老容器挂旧的 vsyscall 处理。
+11. 录制回放：rr 不支持 io_uring，因为内核与用户态通过共享内存交互，ptrace 截不到（rr 作者博客与讨论）；共享内存的写入也是 rr 的主要限制。eBPFOS 可为被调试进程提供可记录的内核版本，待进一步论证。
+12. Android GKI：每个分支的内核接口固定、长期不变（source.android.com 发布说明），应用拿不到更新内核的特性；证据只说明了机制，缺"某个真实应用因此受限"的实例，仍待核实。
+13. 共享内核锁互扰：mmap_lock 竞争是长期问题（LPC 2022 mmap lock scalability、per-VMA 锁、2026 年仍有减少 mmap_lock 竞争的补丁），但多租户互相拖慢的生产实例还没找到，仍待核实。
+14. 长期运行服务的内核演进：LUO 文档写明其目标是在 kexec 换内核时保留虚拟机等资源，减少宿主机升级停机（docs.kernel.org core-api/liveupdate）。还缺一个"带数据结构变化、livepatch 做不了"的具体上游改动实例。
+
+## 小结（截至 00:10）
+
+已核实可用作"传统 eBPF 做不到"的现实问题：1（io_uring 与容器逃逸）、2 与 9（overcommit 冲突）、3（init_on_alloc 开销）、4（mmap_min_addr 与 Wine）、10（vsyscall 与老容器）、5（7.0 回归）、6（生产调试）、8（GPU UVM 全局参数）。证据还不够的：7（a.out 是否仍有用户）、11、12、13、14。
