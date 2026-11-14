@@ -102,7 +102,10 @@ existing file-mapping/fault operations can carry the per-file policy. Record
 vmstat and diskstats around the baseline to characterize page faults and I/O.
 The optional --observe-files run captures the existing filemap-fault and
 readahead tracepoints filtered to the data device, plus file inode names and
-per-CPU trace loss statistics. Its rates go into diagnostic.csv and include
+per-CPU trace loss statistics. It also saves Linux trace PID-to-TGID identities
+and file inode/path snapshots before and after the run, so same-process file
+activity can be distinguished from the separate peer process. Its rates go into
+diagnostic.csv and include
 observer overhead; they are excluded from the throughput/p99 comparison.
 Check trace loss before interpreting an absent event.
 The first candidate narrows ordinary mmap read-around to four pages (two

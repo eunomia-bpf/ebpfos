@@ -91,6 +91,7 @@ $bb mkdir -p /trace
 $bb mount -t tracefs tracefs /trace
 echo 0 > /trace/tracing_on
 echo 4096 > /trace/buffer_size_kb
+echo 1 > /trace/options/record-tgid
 device=$($bb cat /sys/class/block/vda/dev)
 major=${device%:*}
 minor=${device#*:}
@@ -134,6 +135,8 @@ $bb cat /proc/vmstat > /output/vmstat-after
         text += '''
 echo 0 > /trace/tracing_on
 $bb cat /trace/trace > /output/filemap-trace.txt
+$bb cat /trace/saved_tgids > /output/filemap-tgids.txt
+$bb find /data -type f -exec /bin/busybox stat -c '%d %i %s %n' '{}' ';' > /output/data-files-after.txt
 for stats in /trace/per_cpu/cpu*/stats; do
  echo "$stats" >> /output/filemap-trace-stats.txt
  $bb cat "$stats" >> /output/filemap-trace-stats.txt
