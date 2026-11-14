@@ -296,7 +296,7 @@ kops-string-subset:
 
 .PHONY: kops-frame-preservation-controls
 .PHONY: kops-pool-preparation-controls
-kops-pool-preparation-controls: native tools $(IN)/exporter/image_export
+kops-pool-preparation-controls: native tools $(T)/inputs/exporter/image_export
 	PYTHONPATH=$(CURDIR) SECTION_CENSUS_COMPILER=$(C)/census-unit \
 	  WK_NATIVE_SEQUENCE_CODEGEN=$(C)/bpf-codegen SECTION_SYMBOL_EXPORT_DRIVER=$(IN)/exporter/image_export \
 	  $(PYTHON) -m pytest -q --guest --kernel-image $(IN)/native.bzImage \
