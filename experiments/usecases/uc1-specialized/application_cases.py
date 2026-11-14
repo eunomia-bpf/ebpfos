@@ -195,6 +195,107 @@ def prepare_policy(tree, run):
     print('candidate entries:', len(entries), 'control entries:', len(control))
 
 
+def witness_policy(tree, applications, run, image):
+    """Exercise the candidate's load lifecycle with the existing SQLite binary."""
+    import os
+    raw = tree/'raw/usecase-applications'/run
+    raw.mkdir(parents=True, exist_ok=True)
+    loader = tree/'toolchain/llvm-bpf/bin/image-link'
+    with (raw/'loader-build.log').open('w') as log:
+        subprocess.run(['cmake', '--build', str(loader.parents[1]), '--target',
+                        'image-link', '-j'+os.environ.get('JOBS', '24')],
+                       stdout=log, stderr=subprocess.STDOUT, check=True)
+    sqlite = applications/'sqlite3'
+    for binary in (loader, sqlite):
+        require_static_binary(binary)
+    init = raw/'init.sql'
+    init.write_text('''PRAGMA journal_mode=OFF;
+PRAGMA synchronous=OFF;
+CREATE TABLE records(id INTEGER PRIMARY KEY, value BLOB);
+WITH RECURSIVE seq(x) AS (VALUES(1) UNION ALL SELECT x+1 FROM seq WHERE x<32768)
+INSERT INTO records SELECT x,zeroblob(1024) FROM seq;
+PRAGMA integrity_check;
+''')
+    query = raw/'read.sql'
+    query.write_text('''PRAGMA mmap_size=67108864;
+SELECT count(*),sum(id),sum(length(value)),sum(value != zeroblob(1024)) FROM records;
+.shell /bin/busybox cat /proc/$PPID/maps > /output/sqlite-maps-$PPID.txt
+PRAGMA integrity_check;
+''')
+    clients = raw/'read-all.sh'
+    clients.write_text('''pids=""
+for n in 1 2 3 4; do
+ /sqlite3 /data/application.db < /read.sql > "/output/sqlite-$n.txt" 2>&1 &
+ pids="$pids $!"
+done
+status=0
+for pid in $pids; do wait "$pid" || status=$?; done
+exit "$status"
+''')
+    work = tree/'inputs/usecases/application-readaround'
+
+    def attempt(arm):
+        out = raw/arm
+        out.mkdir(parents=True, exist_ok=True)
+        package = work/('original/package' if arm == 'original' else 'package')
+        files = {'image-link': loader, 'sqlite3': sqlite,
+                 'init.sql': init, 'read.sql': query, 'read-all.sh': clients}
+        files.update({'candidate/'+p.name: p.resolve() for p in package.iterdir() if p.is_file()})
+        script = SETUP + '''
+/bin/busybox mkdir -p /data /sys/fs/cgroup
+/bin/busybox mount -t ext4 /dev/vda /data
+/bin/busybox mount -t cgroup2 none /sys/fs/cgroup
+/bin/busybox mkdir /sys/fs/cgroup/selected
+/sqlite3 /data/application.db < /init.sql > /output/sqlite-init.txt 2>&1
+/bin/busybox sync
+echo 3 > /proc/sys/vm/drop_caches
+set +e
+/image-link --result /output/publication.json --jit-metadata --cgroup /sys/fs/cgroup/selected /candidate/image.tsv -- /bin/busybox sh /read-all.sh > /output/loader.stdout 2> /output/loader.stderr
+status=$?
+echo "$status" > /output/publication.rc
+set -e
+/sqlite3 /data/application.db 'PRAGMA integrity_check;' > /output/sqlite-after.txt 2>&1
+/bin/busybox dmesg > /output/dmesg
+exit "$status"
+'''
+        (out/'launch.sh').write_text(script)
+        subprocess.run(['sh', '-n', out/'launch.sh'], check=True)
+        record_inputs(tree, out, 4, extra=[Path(__file__), out/'launch.sh', *files.values()])
+        disk = out/'application.ext4'
+        with disk.open('xb') as stream:
+            stream.truncate(1024**3)
+        subprocess.run(['mkfs.ext4', '-q', '-F', disk], check=True)
+        guest(out/'staging', out, tree/'inputs'/(image+'.bzImage'), files, script,
+              'guest', memory_mib=2048, cpus=4, timeout_seconds=300,
+              extra_qemu_args=('-drive', 'if=virtio,format=raw,cache=none,file='+str(disk)),
+              retire_staging=True)
+        output = out/'guest'
+        receipt = json.loads(read(output, 'publication.json'))
+        checks = 0
+        for n in range(1, 5):
+            path = output/('sqlite-'+str(n)+'.txt.gz')
+            if path.exists() and read(output, 'sqlite-'+str(n)+'.txt').splitlines() == [
+                    '67108864', '32768|536887296|33554432|0', 'ok']:
+                checks += 1
+        mappings = sum('/data/application.db' in read(output, p.name[:-3])
+                       for p in output.glob('sqlite-maps-*.txt.gz'))
+        restored_integrity = read(output, 'sqlite-after.txt').strip() == 'ok'
+        return (arm, image, int(read(output, 'launch.rc')), receipt['linked_entries'],
+                receipt['restored_entries'], receipt['loaded_programs']['verified'],
+                receipt['loaded_programs']['trusted'], checks, int(restored_integrity), mappings, str(output))
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        rows = list(pool.map(attempt, ('original', 'candidate')))
+    with (raw/'load-lifecycle.csv').open('w') as stream:
+        writer = csv.writer(stream)
+        writer.writerow(('version', 'image', 'returncode', 'linked_entries', 'restored_entries',
+                         'verified_loaded', 'trusted_loaded', 'sqlite_checks', 'after_integrity', 'mapped_clients', 'raw'))
+        writer.writerows(rows)
+    print((raw/'load-lifecycle.csv').read_text())
+    print('Cgroup load lifecycle and SQLite mmap smoke only; per-file live update remains pending.')
+    if any(r[2] or r[3] != 1 or r[4] != 1 or r[7] != 4 or r[8] != 1 or r[9] != 4 for r in rows):
+        raise RuntimeError('Policy load lifecycle or SQLite data checks failed; raw output retained.')
+
 def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument('--tree', type=Path, required=True)
@@ -209,10 +310,13 @@ def main():
     p.add_argument('--duration', type=int, default=60)
     p.add_argument('--read-ahead-kb', type=int,
                    help='existing device readahead control, applied before files open')
-    p.add_argument('action', nargs='?', choices=('prepare', 'measure'), default='measure')
+    p.add_argument('action', nargs='?', choices=('prepare', 'measure', 'witness'), default='measure')
     a = p.parse_args()
     if a.action == 'prepare':
         prepare_policy(a.tree, a.run)
+        return
+    if a.action == 'witness':
+        witness_policy(a.tree, a.applications, a.run, a.image)
         return
     names = ['ycsb', 'leveldb-integrity']
     if a.case == 'q2': names += ['redis-server', 'redis-cli', 'memtier_benchmark']

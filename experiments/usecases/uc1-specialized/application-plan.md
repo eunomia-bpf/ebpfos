@@ -58,7 +58,13 @@ process_madvise_remote_valid accepts COLD, PAGEOUT, WILLNEED and COLLAPSE, so
 remote MADV_RANDOM on an already-running unmodified database is not a supported
 numerical baseline here. Any later application-assisted madvise comparison
 must be labelled as an application change. Candidate compilation is dependency
-work inside this case, with zero independent paper value.
+work inside this case, with zero independent paper value. The witness action
+rebuilds the canonical image-link target, then loads, publishes and detaches the
+original and candidate in separate guests. Four existing SQLite processes mmap
+a fixed database and check its expected aggregates and SQLite integrity. This
+tests the cgroup load lifecycle before LevelDB assets arrive; it establishes
+neither per-file selection nor an update while a database mapping stays open.
+Its CSV records actual loaded tiers and outcomes, with no timing claim.
 
 Change a per-file readahead version while the database remains open and busy;
 keep a second database's files on that SAME filesystem on the original
