@@ -1446,3 +1446,35 @@ the actual fixture wrapper passes an address of a live input structure. A
 fixture annotation for this existing nonnull entry condition can expose those
 memory rules without changing ordinary code or weakening their pointer checks.
 These focused labels remain separate from a whole-image count and AOT boot.
+
+
+### Memory-return observations under the real fixture entry contract
+
+Job 617 completed in 57 seconds with the shared C parameter's existing
+`arg:nonnull` BTF contract. Its actual wrapper passes addresses of live input
+structures to both versions. The annotation changes no ordinary kernel entry
+or runtime instruction. The same Native verifier base is kernel `23fc2d8d2d`.
+Both module and check returned zero with empty check stderr. Of 110 forms,
+62 verified normally and 48 were rejected. There are 126,976 successful
+processor comparisons and zero Native differences. This is a separate run;
+its samples are not added to job 616's samples.
+
+All 34,816 concrete returns from 17 constrained forms lie inside every logged
+signed/unsigned 64/32-bit bound and tnum. Relative to the prior fixture entry,
+the byte, half and word loads now add constrained return observations; their
+bounds end at 255, 65,535 and 4,294,967,295 respectively. The double load and
+high-memory form also load normally, with unconstrained return states. In all,
+45 verified forms remain unconstrained and 48 rejected forms are uncredited.
+The LLVM-only alignstack source still has its original nullable, zero-extent
+parameter and remains rejected. No excluded actual value was observed, so
+these observations require no KOperation rule change. They do not close
+intermediate-register, memory-state or full-family obligations.
+
+Capture data is `raw/kops-fidelity-will-nonnull-claims-20261114/`; derived
+return records are `raw/kops-will-nonnull-soundness-20261114/`. The previous
+capture and analysis remain intact. The restored phobos cohort's 2,403 labels
+cannot yet be joined to this evidence as an image count: the available Git
+report contains the 4,998-entry aggregate, while the per-definition cohort
+and the isolation image's actual build commit/metadata still need a Git
+handoff. The existing measurement command owns the final image-wide count;
+fixture labels do not replace its inputs or its boot evidence.

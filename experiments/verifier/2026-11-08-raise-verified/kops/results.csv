@@ -112,3 +112,4 @@ d33dba43bd,786,rep_prepared_intersection_movsq,81,,0,75,6,0,28,zero gains; no pr
 23fc2d8d2d,will-613,fixed_source_controls,38,18,18,20,0,0,68,pass on rebuilt isolation Native; actual labels equal all expected labels
 23fc2d8d2d,will-615,frame_instruction_preservation,2,,,,,,6,pass; compiled definition40 submitted bytes=40 translated bytes; ordinary40 becomes16; CPU claims stopped before KVM at missing module.lds
 23fc2d8d2d,will-616,cpu_return_claims,110,,57,53,0,0,84,116736 status0 comparisons;14 constrained definitions and28672 returns contained;43 unconstrained;zero Native differences;no all-family credit
+23fc2d8d2d,will-617,cpu_return_claims_nonnull,110,,62,48,0,0,57,126976 status0 comparisons;17 constrained definitions and34816 returns contained;45 unconstrained;zero Native differences;fixture nonnull entry condition;no all-family credit

@@ -32,3 +32,26 @@ for the existing cohort reader), with the run's existing image metadata. The
 raw data remains on phobos; compiled inputs are regenerated in will's one tree.
 KOPS must not invent the missing selection from the aggregate count, silently
 substitute current Source IDs, or copy raw inputs between the Workspaces.
+
+
+## Processor evidence for the restored label handoff
+
+KOPS's will captures are published in the existing kops analysis/results:
+job 617 has 62 normal verified fixture forms, 126,976 processor comparisons,
+zero Native differences, and 17 constrained return forms whose 34,816 values
+all fit the logged bounds and tnum. These are bounded fixture observations;
+45 unconstrained and 48 rejected forms add no range-precision credit.
+
+The coordinator's 12:35 request is to settle the restored 2,403 of 4,998 labels
+on the units used by phobos's isolation image, then feed the one measurement
+command. The remaining cross-Workspace input is the generated 4,998-row
+function/status table and that image's existing build receipt/commit metadata,
+published through Git by its phobos owner. The existing aggregate report
+references job 833's entries.csv and image.json, but neither generated table
+nor the isolation image's build commit is present in this Git handoff yet.
+Will's Source job 614 is still updating units; its earlier compilation.json
+predates the isolation-base change and is not this new result. Once the
+published cohort and image revision are available, the existing cohort reader
+can select the same definitions from the completed shared units for label-only
+verification. The measurement owner consumes the matched result; KOPS does
+not add 2,403 to any count or modify the image bytes to attach the labels.
