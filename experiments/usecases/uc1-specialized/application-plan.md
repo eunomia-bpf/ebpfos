@@ -58,13 +58,12 @@ process_madvise_remote_valid accepts COLD, PAGEOUT, WILLNEED and COLLAPSE, so
 remote MADV_RANDOM on an already-running unmodified database is not a supported
 numerical baseline here. Any later application-assisted madvise comparison
 must be labelled as an application change. Candidate compilation is dependency
-work inside this case, with zero independent paper value. The witness action
-rebuilds the canonical image-link target, then loads, publishes and detaches the
-original and candidate in separate guests. Four existing SQLite processes mmap
-a fixed database and check its expected aggregates and SQLite integrity. This
-tests the cgroup load lifecycle before LevelDB assets arrive; it establishes
-neither per-file selection nor an update while a database mapping stays open.
-Its CSV records actual loaded tiers and outcomes, with no timing claim.
+work inside this case, with zero independent paper value. Once the shared
+YCSB/memtier bundle is available, the witness action reuses the same LevelDB
+runner for original/candidate load, cgroup publication and detach, with the
+same-file-system peer and LevelDB integrity checks. Publication precedes client
+startup in this dependency run. Per-file selection and updates while the
+database stays open remain the case-study work.
 Both Native and compiled application guests use four-level paging and no
 PCID (QEMU host,pcid=off,la57=off), matching the current ptview contract.
 The loader comes from tools.toolchain.path, the shared current-source builder;
@@ -134,3 +133,11 @@ shared static application build; no benchmark is reimplemented. The existing
 fio result in `e4-policy/analysis.md` is process-scoped and uses separate
 peer devices; its 0.269461 ratio does not answer Q3 or show an unaffected
 same-filesystem peer.
+
+The pinned memtier default SET/GET JSON omits the Errors field unless retry
+statistics are enabled. Keep retries disabled and use its official
+--failed-keys-file CSV for terminal reply failures, plus Connection Errors from
+JSON; capture the warmup log too. A missing log is incomplete evidence, not zero
+failures. Historical short-run metrics in application-results.csv have role
+dependency_smoke; they establish workload execution and are excluded from the
+paired performance claim.
