@@ -1941,3 +1941,5 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-14 13:40Z (on the mixed-criticality need): "这个我很喜欢!! 记住"
 
 - 2026-11-14 13:50Z (on the needs list): multi-tenant own kernels "这个怎么评估? 不好做吧?"; agent changing kernel behavior "这个本来就是我说的."
+
+- 2026-11-14 14:05Z: "评估是不是需要真实应用程序????" / "你这些都太 trival 了吧" / "我们有没有 auto reseach 的 skills 说仓库布局? 按照那个改一下布局" / "你没去做" / "直接先去做?"
