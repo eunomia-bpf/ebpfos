@@ -13,6 +13,7 @@ usage (queue): python3 experiments/correctness/ltp/run.py --tree T --out DIR --l
 import argparse
 import csv
 import gzip
+import json
 import re
 import subprocess
 import sys
@@ -174,13 +175,23 @@ def main():
     files.update({'ltp/' + name: path for name, path in zip(names, binaries)})
     script = launch(names, args.timeout)
     subprocess.run(['bash', '-n'], input=script, text=True, check=True)
-    collected = {}
+    collected, incomplete = {}, {}
     for arm in ('native', 'aot'):
         work = out / ('work-' + arm)
         work.mkdir(exist_ok=True)
-        guest(work, out / arm, tree / 'inputs' / (arm + '.bzImage'), files, script, 'run',
-              memory_mib=2048, timeout_seconds=max(1800, len(names) * args.timeout),
-              retire_staging=True)
+        # An arm that panics before userspace raises 'guest incomplete' from
+        # guest(), and it used to abort the whole run so the arm that HAD
+        # finished wrote no results at all (job 798: Native completed, the aot
+        # arm panicked on the 15:13 artifact, and no results.csv appeared).
+        # Record the incomplete arm and let the other one be reported.
+        try:
+            guest(work, out / arm, tree / 'inputs' / (arm + '.bzImage'), files, script, 'run',
+                  memory_mib=2048, timeout_seconds=max(1800, len(names) * args.timeout),
+                  retire_staging=True)
+        except RuntimeError as error:
+            if 'guest incomplete' not in str(error):
+                raise
+            incomplete[arm] = str(error)
         archive = tarfile.open(out / arm / 'run-output.tar.gz')
         arm_results = {}
         for name in names:
@@ -193,7 +204,8 @@ def main():
         collected[arm] = arm_results
     rows, differences = [], []
     for name in names:
-        native, aot = collected['native'][name], collected['aot'][name]
+        native = collected['native'][name]
+        aot = collected.get('aot', {}).get(name, ('absent', []))
         # A case's verdicts are a set, not a sequence: mkdir09 runs its steps
         # from several threads, so the same six TPASS lines arrive in a
         # different order on each kernel (measured 2026-11-13). The exit code
@@ -206,6 +218,8 @@ def main():
             differences.append(dict(row,
                                     only_native=' | '.join(sorted(set(native[1]) - set(aot[1])))[:400],
                                     only_aot=' | '.join(sorted(set(aot[1]) - set(native[1])))[:400]))
+    if incomplete:
+        (out / 'incomplete.json').write_text(json.dumps(incomplete, indent=1) + '\n')
     with (out / 'results.csv').open('w', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
         writer.writeheader()

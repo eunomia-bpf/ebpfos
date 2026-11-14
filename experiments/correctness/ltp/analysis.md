@@ -83,3 +83,31 @@ and it also means this run says nothing about arm-versus-arm agreement.
 Together with the kselftests (`../kselftest/analysis.md`, 125 of 125
 identical) this is 339 independent cases of the syscall interface with no
 observable difference between the two kernels.
+
+## The two environment fixes, measured
+
+`ltp-env-20261113` (job 798) supplied `/etc/group` and the kernel config to the
+same 214 cases. Compared case by case against `ltp-passwd-20261113` on the
+Native arm, **exactly two return codes changed and neither regressed**:
+
+| case | before | after | why |
+|---|---|---|---|
+| `chmod07` | `2` (TBROK) | `0` | `/etc/group` gave `getgrnam(daemon)` its entry |
+| `ftruncate04` | `2` (TBROK) | `32` (TCONF) | config now parses; the option it wants, `CONFIG_MANDATORY_FILE_LOCKING`, is genuinely undefined |
+
+The other 212 cases are identical, so the additions cost nothing elsewhere. The
+`ftruncate04` movement is the honest kind: it changed from "cannot read the
+config" to "the config says this option is off", which is LTP's own verdict on
+the kernel rather than on the guest.
+
+`creat07` also moved, from `LTP_IPC_PATH is not defined` to `Failed to copy
+resource 'creat07_child'` — and `creat07_child` run directly says
+`TBROK: File /tmp/ltp_ipc does not exist!`, so the variable took but the shared
+segment it names was not created. That is a different, narrower gap and is not
+claimed fixed.
+
+**The aot arm of job 798 could not run**: the 15:13 artifact panics before
+userspace, so it contributed no data. The harness used to abort the whole run at
+that point and lose the arm that had finished; it now records the incomplete arm
+in `incomplete.json` and reports the other, with `aot_rc` = `absent` for the
+cases the aot arm never reached.
