@@ -197,14 +197,12 @@ def prepare_policy(tree, run):
 
 def witness_policy(tree, applications, run, image):
     """Exercise the candidate's load lifecycle with the existing SQLite binary."""
-    import os
+    from contextlib import redirect_stderr
+    from tools.toolchain import path as tool_path
     raw = tree/'raw/usecase-applications'/run
     raw.mkdir(parents=True, exist_ok=True)
-    loader = tree/'toolchain/llvm-bpf/bin/image-link'
-    with (raw/'loader-build.log').open('w') as log:
-        subprocess.run(['cmake', '--build', str(loader.parents[1]), '--target',
-                        'image-link', '-j'+os.environ.get('JOBS', '24')],
-                       stdout=log, stderr=subprocess.STDOUT, check=True)
+    with (raw/'loader-build.log').open('w') as log, redirect_stderr(log):
+        loader = tool_path('image-link')
     sqlite = applications/'sqlite3'
     for binary in (loader, sqlite):
         require_static_binary(binary)
@@ -267,7 +265,8 @@ exit "$status"
         subprocess.run(['mkfs.ext4', '-q', '-F', disk], check=True)
         guest(out/'staging', out, tree/'inputs'/(image+'.bzImage'), files, script,
               'guest', memory_mib=2048, cpus=4, timeout_seconds=300,
-              extra_qemu_args=('-drive', 'if=virtio,format=raw,cache=none,file='+str(disk)),
+              extra_qemu_args=('-cpu', 'host,pcid=off,la57=off',
+                               '-drive', 'if=virtio,format=raw,cache=none,file='+str(disk)),
               retire_staging=True)
         output = out/'guest'
         receipt = json.loads(read(output, 'publication.json'))
@@ -339,7 +338,8 @@ def main():
     subprocess.run(['mkfs.ext4','-q','-F',disk], check=True)
     guest(out/'staging', out, a.tree/'inputs'/(a.image+'.bzImage'), files,
           script, 'guest', memory_mib=2048, cpus=4, timeout_seconds=3600,
-          extra_qemu_args=('-drive','if=virtio,format=raw,cache=none,file='+str(disk)),
+          extra_qemu_args=('-cpu','host,pcid=off,la57=off',
+                           '-drive','if=virtio,format=raw,cache=none,file='+str(disk)),
           retire_staging=True)
     raw = out/'guest'
     if read(raw,'complete').strip() != 'complete': raise ValueError('incomplete guest')

@@ -65,6 +65,10 @@ a fixed database and check its expected aggregates and SQLite integrity. This
 tests the cgroup load lifecycle before LevelDB assets arrive; it establishes
 neither per-file selection nor an update while a database mapping stays open.
 Its CSV records actual loaded tiers and outcomes, with no timing claim.
+Both Native and compiled application guests use four-level paging and no
+PCID (QEMU host,pcid=off,la57=off), matching the current ptview contract.
+The loader comes from tools.toolchain.path, the shared current-source builder;
+old tree/toolchain folders may retain deleted pipeline/kernel paths.
 
 Change a per-file readahead version while the database remains open and busy;
 keep a second database's files on that SAME filesystem on the original
