@@ -416,10 +416,15 @@ def analyze(out, rounds, pair, components, combined=False):
             published, after = snaps[f'published-{phase}'], snaps[f'rollback-{phase}']
             held = (snaps[f'held-start-{phase}'], snaps[f'held-end-{phase}'])
             # A continuing application keeps its PIDs and start times, and its
-            # progress counters advance across a publication.
-            staying = all(
+            # progress counters advance across a publication. Two empty
+            # dictionaries compare equal, so a phase whose snapshot never
+            # arrived - a boot that panicked, for one - would otherwise report
+            # continuity that was never observed; the baseline must hold at
+            # least one process, and so must each phase compared against it.
+            baseline = {pid: stat['start_ticks'] for pid, stat in first['stats'].items()}
+            staying = bool(baseline) and all(
                 {pid: stat['start_ticks'] for pid, stat in snap['stats'].items()}
-                == {pid: stat['start_ticks'] for pid, stat in first['stats'].items()}
+                == baseline and snap['stats']
                 for snap in (published, after))
             rows.append(dict(
                 phase=phase, cgroup=side, component=item.get('holder', ''),
@@ -791,17 +796,30 @@ def main():
                 process.stdin.write(reply)
                 process.stdin.flush()
     extra = ('-gdb', 'unix:'+str(observer.path)+',server=on,wait=off') if observer else ()
-    guest(out/'staging', out, tree/'inputs/aot.bzImage', files, script, 'guest',
-          # 8 GiB, not 4: the per-CPU areas sit just above the 4 GiB mark
-          # (0xffff888105b8... maps to 4187 MiB), and the witness reads
-          # current_task through the direct map with a physical read, which
-          # QEMU refuses past the end of RAM.
-          memory_mib=8192, retire_staging=True, on_serial=serial, extra_qemu_args=extra,
-          timeout_seconds=1800)
+    # A boot that panics raises 'guest incomplete' from guest() before the
+    # result is written, which used to abort before observer.save() and
+    # analyze(): the run recorded nothing at all. Record the failure and let
+    # analyze report what the guest did reach - it reads each phase file as
+    # optional, so a partial boot still produces observations.json.
+    incomplete = None
+    try:
+        guest(out/'staging', out, tree/'inputs/aot.bzImage', files, script, 'guest',
+              # 8 GiB, not 4: the per-CPU areas sit just above the 4 GiB mark
+              # (0xffff888105b8... maps to 4187 MiB), and the witness reads
+              # current_task through the direct map with a physical read, which
+              # QEMU refuses past the end of RAM.
+              memory_mib=8192, retire_staging=True, on_serial=serial, extra_qemu_args=extra,
+              timeout_seconds=1800)
+    except RuntimeError as error:
+        if 'guest incomplete' not in str(error):
+            raise
+        incomplete = str(error)
     if observer is not None:
         observer.save()
+    if incomplete:
+        (out/'incomplete.json').write_text(json.dumps({'reason': incomplete}) + '\n')
     result = analyze(out, args.rounds, pair, components, args.combined)
-    print(json.dumps(dict(observations=str(out/'observations.json'),
+    print(json.dumps(dict(incomplete=incomplete, observations=str(out/'observations.json'),
                           cgroup=result['cgroup_mount_rc'], left=result['left_rc'],
                           right=result['right_rc'],
                           phases=[dict(phase=row['phase'], rc=row['loader_rc'],
@@ -810,9 +828,10 @@ def main():
                                        continuing=row['same_processes'],
                                        executed=row['methods_executed'])
                                   for row in result['phases']])))
-    return 0 if all(row['loader_rc'] == '0' and row['linked_entries'] and
-                    row['restored_entries'] and row['same_processes']
-                    for row in result['phases']) else 1
+    return 0 if (incomplete is None and
+                  all(row['loader_rc'] == '0' and row['linked_entries'] and
+                      row['restored_entries'] and row['same_processes']
+                      for row in result['phases'])) else 1
 
 
 if __name__ == '__main__':
