@@ -1903,3 +1903,5 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-14 08:50Z (on every lane waiting for jobs): "干嘛都在等待? 是不是我们安排的设计方式不对?"
 
 - 2026-11-14 09:35Z: "为啥任何改动都要把三步全部重跑一遍? 我们不应该有莫名其妙的锁吧?"
+
+- 2026-11-14 09:45Z: "修改构建规则, 以及, 改 verifier 的部分不应该和别的, 包括启动镜像/替换等等的相交或者在一个 workspace 里面吧? verifier 怎么改都要确保 image 不变?"
