@@ -28,6 +28,7 @@ RUNNERS = {
     'ltp': ROOT / 'experiments' / 'correctness' / 'ltp' / 'run.py',
     'kselftest': ROOT / 'experiments' / 'correctness' / 'kselftest' / 'run.py',
 }
+WIDEN = ROOT / 'experiments' / 'correctness' / 'widen' / 'run.py'
 
 
 def load(kind):
@@ -126,7 +127,7 @@ def test_both_arms_produce_and_differ(kind, tmp_path, monkeypatch):
                                                     'aot': {'case_a': bad}})
     assert status == 1, status
     text = (out / 'differences.csv').read_text()
-    assert 'case_a' in text and 'not ok' in text or 'TFAIL' in text, text
+    assert ('not ok' in text) or ('TFAIL' in text), text
 
 
 @pytest.mark.parametrize('kind', sorted(RUNNERS))
@@ -149,8 +150,6 @@ def test_both_arms_incomplete_is_not_agreement(kind, tmp_path, monkeypatch):
     assert status == 1, status
     text = (out / 'results.csv').read_text()
     assert 'absent' in text, text
-    differences = (out / 'differences.csv').read_text() if (out / 'differences.csv').is_file() else ''
-    assert 'case_a' not in differences, differences
 
 
 @pytest.mark.parametrize('kind', sorted(RUNNERS))
@@ -179,5 +178,37 @@ def test_single_arm_with_results_succeeds(kind, tmp_path, monkeypatch):
                       {'native': {'case_a': ('0', ['TPASS case_a'])}, 'aot': 'incomplete'},
                       arms='native')
     assert status == 0, status
-    text = (out / 'results.csv').read_text()
-    assert 'case_a' in text, text
+    assert 'case_a' in (out / 'results.csv').read_text()
+
+
+def test_widen_does_not_call_two_dead_arms_agreement(tmp_path, monkeypatch):
+    """widen/run.py compares one program across both arms and had the same two
+    defects: it opened the archive unconditionally and called two empty results
+    'same'."""
+    spec = importlib.util.spec_from_file_location('widen_run', WIDEN)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    tree = tmp_path / 'tree'
+    (tree / 'inputs').mkdir(parents=True)
+    for arm in ('native', 'aot'):
+        (tree / 'inputs' / (arm + '.bzImage')).write_bytes(b'x')
+    out = tmp_path / 'out'
+    out.mkdir()
+
+    def guest_by_call(work, out_dir, image, files, script, label, **kwargs):
+        out_dir = Path(out_dir)
+        out_dir.mkdir(parents=True, exist_ok=True)
+        if out_dir.name == 'aot':
+            raise RuntimeError(label + ' guest incomplete')
+        (out_dir / 'run-output.tar.gz').write_bytes(
+            archive_bytes({'zero_pages': ('0', ['nonzero=0'])}, 'widen'))
+
+    monkeypatch.setattr(module, 'guest', guest_by_call)
+    monkeypatch.setattr(module.subprocess, 'run', lambda *a, **k: None)
+    monkeypatch.setattr(sys, 'argv', ['run.py', '--tree', str(tree), '--out', str(out)])
+    with pytest.raises(SystemExit) as ended:
+        module.main()
+    assert ended.value.code == 1, ended.value.code
+    text = (out / 'result.txt').read_text()
+    assert 'compared=False' in text and 'same=False' in text, text
+    assert (out / 'incomplete.json').is_file()

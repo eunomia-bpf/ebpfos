@@ -14,6 +14,7 @@ import argparse
 import gzip
 import subprocess
 import sys
+import json
 import tarfile
 from pathlib import Path
 
@@ -40,22 +41,37 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     binary = out/'zero_pages'
     subprocess.run(['gcc', '-O1', '-static', str(Path(__file__).with_name('zero_pages.c')), '-o', str(binary)], check=True)
-    results = {}
+    results, incomplete = {}, {}
     for arm in ('native', 'aot'):
         work = out/('work-'+arm)
         work.mkdir(exist_ok=True)
-        guest(work, out/arm, tree/'inputs'/(arm+'.bzImage'), {'zero_pages': binary}, LAUNCH, 'run',
-              memory_mib=2048, timeout_seconds=900, retire_staging=True)
+        try:
+            guest(work, out/arm, tree/'inputs'/(arm+'.bzImage'), {'zero_pages': binary}, LAUNCH,
+                  'run', memory_mib=2048, timeout_seconds=900, retire_staging=True)
+        except RuntimeError as error:
+            if 'guest incomplete' not in str(error):
+                raise
+            # guest() raises before writing run-output.tar.gz, and a reused
+            # output directory can hold a stale one; read neither.
+            incomplete[arm] = str(error)
+            results[arm] = ('', '')
+            continue
         archive = tarfile.open(out/arm/'run-output.tar.gz')
         results[arm] = (archive.extractfile('./zero_pages.rc').read().decode().strip(),
                         archive.extractfile('./zero_pages.out').read().decode())
-    same = results['native'] == results['aot']
+    # Two arms that both died have equal empty results; that is not agreement.
+    compared = bool(results['native'][0] and results['aot'][0])
+    same = compared and results['native'] == results['aot']
     clean = all('nonzero=0' in line or 'bad=0' in line or not ('nonzero' in line or 'bad=' in line)
                 for line in results['aot'][1].splitlines())
-    (out/'result.txt').write_text('native rc=%s\n%s\naot rc=%s\n%s\nsame=%s clean=%s\n' % (
-        results['native'][0], results['native'][1], results['aot'][0], results['aot'][1], same, clean))
-    print('same=%s clean=%s rc=%s/%s' % (same, clean, results['native'][0], results['aot'][0]))
-    sys.exit(0 if same and clean and results['aot'][0] == '0' else 1)
+    (out/'result.txt').write_text('native rc=%s\n%s\naot rc=%s\n%s\nsame=%s compared=%s clean=%s\n' % (
+        results['native'][0] or 'absent', results['native'][1],
+        results['aot'][0] or 'absent', results['aot'][1], same, compared, clean))
+    if incomplete:
+        (out/'incomplete.json').write_text(json.dumps(incomplete, indent=1) + '\n')
+    print('same=%s compared=%s clean=%s rc=%s/%s' % (
+        same, compared, clean, results['native'][0] or 'absent', results['aot'][0] or 'absent'))
+    sys.exit(0 if (same and clean and results['aot'][0] == '0') else 1)
 
 
 if __name__ == '__main__':
