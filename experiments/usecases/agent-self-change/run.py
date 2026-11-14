@@ -164,22 +164,26 @@ $bb cat /proc/uptime > /output/switch-after.uptime
 # starts a fresh iterator and never observes the read-then-clear. tworead keeps
 # one file description for the whole repetition, so its second read asks the
 # same per-CPU iterator that the first read already cleared.
-read_trace() {
+# One process per side, as a real child shell. Neither shell here can name a
+# subshell's own pid: measured on the host, `( echo $$ )` prints the PARENT
+# pid in sh, in bash and in busybox ash, and busybox ash has no BASHPID
+# either. So `( echo $$ > cgroup.procs )` writes one pid twice and no reader
+# ever joins its own cgroup -- which is what jobs 936 and 937 did, both
+# reporting "0::/" from /proc/self/cgroup while the directories existed.
+#
+# A child `sh -c` is a distinct process, and its $$ really is its own pid. Each
+# side is therefore its own shell: it joins, it reads, and the probe's scope
+# line confirms which cgroup the kernel says it ended up in.
+join_and_read() {
   side=$1
   tr=$2
-  (
-    echo $$ > /sys/fs/cgroup/$side/cgroup.procs || say join-failed-$side
-    /tworead $tr/trace /output $side @REPS@ /$side > /output/$side.probe 2> /output/$side.probe.stderr \
-      || say probe-failed-$side
-  )
+  $bb sh -c 'echo $$ > /sys/fs/cgroup/$1/cgroup.procs || echo join-failed-$1 >&2; \
+              exec /tworead $2 /output $1 @REPS@ /$1' sh "$side" "$tr" \
+      > /output/$side.probe 2> /output/$side.probe.stderr &
 }
-# The reader must start behind the writer, and the buffer must already hold
-# events, or no iteration reaches the reset path that sets missed_events.
-$bb head -c 200000 $TR/trace > /output/precheck.txt 2>/dev/null || :
-if $bb grep -q '^' /output/precheck.txt 2>/dev/null; then say trace-nonempty; else say trace-empty; fi
-read_trace switched $TR &
+join_and_read switched $TR
 readers="$!"
-read_trace sibling $TR &
+join_and_read sibling $TR
 readers="$readers $!"
 # Wait for the two readers only. A bare `wait` also waits for the writers, which
 # never exit; job 929 stopped here and never reached the comparison.
