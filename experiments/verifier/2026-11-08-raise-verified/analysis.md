@@ -1684,3 +1684,43 @@ remaining field grouping was also corrected to retain const, typedef and union
 record views. Job 649 reclassified the complete prior census in 23.6 s, exposing
 428 read-only untrusted-memory field loads as its largest remaining group;
 this diagnostic regrouping changes no admission verdict.
+
+## Tier byte comparison on will, 2026-11-14
+
+Question (coordinator 2026-11-14 12:35): commit `67b7a2020d` says every
+definition takes the one trusted load. Does a verifier verdict reach a byte of
+the image? Load 20 verified definitions both ways in one verify-only guest,
+and compare the JIT images directly with `cmp`.
+
+Setup: will's one tree `/workspaces/store/trees/edit-loop-native`, kernel
+`23fc2d8d2da46f55abba534cdf850fdfbeaaf4c4` (contains `ec4ce832c`), image
+`inputs/native.bzImage` built 17:45 on 2026-11-14, repository `e90b44f2ec`.
+The 20 definitions are the first plan entries whose manifest tier is verified.
+One KVM guest, 2,048 MiB, `/image_export --dump-jited-pair`, which loads the
+same object three times: verify-only (as the census does), verify-only plus
+`BPF_F_TRUSTED_KERNEL`, and verify-only again. Raw:
+`raw/verified-jit-tier-bytes-20261114T233216Z/`; table:
+`tier-bytes.csv`.
+
+| Comparison | Identical | Differ |
+|---|---|---|
+| xlated BPF stream, verified vs trusted | 18 / 19 | 1 |
+| xlated BPF stream, verified vs repeated verified | 18 / 19 | 1 |
+| JIT image, verified vs trusted | 5 / 19 | 14 |
+| JIT image, verified vs repeated verified | 5 / 19 | 14 |
+
+`perf_event_task_tick` was refused (-22) in the subset; 19 of 20 answers.
+
+The one xlated difference is a pseudo-ldimm64 immediate half of a map-key
+constant (10 in the first load, 11 in the trusted, 12 in the repeat), so it is
+load-to-load map-key relocation, present without the flag too. The 14 JIT
+differences are all inside call displacements and `movabs` data addresses; the
+repeated verified load differs in exactly the same places. No
+verifier-emitted instruction differs between the two tiers.
+
+Conclusion: within 20 verified definitions loaded in one guest, the trusted
+flag changes no instruction the verifier writes and no JIT instruction except
+relocated call and data addresses, which move between two loads of the same
+tier as well. A verdict therefore does not reach a byte of the image beyond
+addresses that the loader rewrites at every load. This is a bounded sample on
+one image, not a proof over the whole image.
