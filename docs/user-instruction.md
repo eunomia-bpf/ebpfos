@@ -1897,3 +1897,5 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-14 05:40Z (the cluster assistant login at 96%): "workspace 里面的 assistant 换成本地的 assistant" / "可用加一个 assistant lane"
 
 - 2026-11-14 07:00Z (on the coordinator's report that kprog as it is would verify almost no kernel definition): "这么说还是 kops 好? kops 会导致函数改变吗?"
+
+- 2026-11-14 07:15Z: "停止 kops, 重启新的, 让它直接全部 git 里面恢复?"
