@@ -73,8 +73,13 @@ same dataset, operation mix and budgets in every arm. Preserve all raw disks.
 The required mechanism is a file-specific version and a live update of
 already-open objects, with rollback; a cgroup-only helper replacement or
 future-open-only factory rule does not establish this. Reuse CORE's existing
-object/table version and transaction APIs. CORE has the exact API question;
-no new runtime selection check is proposed. Native default/advice, generic
+object/table version and transaction APIs. The shared tree currently configures
+AUTOBIND and disables the legacy file_view_open implementation. Its table
+changes feed page views (bpf_operations_visit_changes), and rule_tasks resolves
+the outer task context with object=0 before binding a view. Thus the legacy
+owner->bound cache and direct operations-map mutation are not evidence of a
+supported file-specific mmap update in this configuration. CORE has this
+active-path API question; no new runtime selection check is proposed. Native default/advice, generic
 compiled replacement and specialized replacement distinguish policy benefit
 from compilation overhead. A failed load/publication remains incomplete,
 not a measured zero cost or a speedup. An untimed witness must show the new
