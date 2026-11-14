@@ -6739,6 +6739,18 @@ ring (`raw/kops-export-printk-20261114T041942Z.bin`) does: it reports
 inside a 4 GiB guest. The pressure is the kernel's own unreclaimable slab, not
 the userspace workers' a few megabytes each.
 
+**The retry loop is not a hang.** `image_export` kills a worker only after
+`EXPORT_HUNG_SECONDS = 300` with **no CPU used**
+(`runtime/aot/image_export.c:92,297-305`), records the stop, and forks a
+replacement. So a worker that is burning CPU is not on this kill path, and the
+`signal 9` retries are its idle case, not a timeout on slow work. Observed at
+2026-11-14 04:5x on the running batch: the two live objects
+(`object-0_14178.o`, `object-0_14184.o` — both named in the retry lines, so both
+are replacements) advanced their CPU counters by **120 s and 120 s over 45 s of
+wall time**, i.e. more than one core-second per wall second. The batch is
+advancing, not deadlocked, and the 15 kills were idle workers, which is what
+makes the slab reading rather than a slow-load diagnosis the operative one.
+
 Two consequences for a rerun:
 
 - Size the guest from the kernel's slab figure, not from userspace worker RSS and
