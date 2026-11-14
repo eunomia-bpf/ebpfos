@@ -262,6 +262,7 @@ def main():
     parser.add_argument('--image',choices=('native','aot'),required=True)
     parser.add_argument('--seconds',type=int,default=30)
     parser.add_argument('--cpus',default='0-3')
+    parser.add_argument('--cpu',help='QEMU CPU model for fidelity controls; shared guest default when omitted')
     a=parser.parse_args()
     if a.seconds <= 0: parser.error('duration must be positive')
     subprocess.run(['taskset','-cp',a.cpus,str(os.getpid())],check=True,stdout=subprocess.DEVNULL)
@@ -279,7 +280,7 @@ def main():
         port=free_port()
         while port in ports.values(): port=free_port()
         ports[name]=port
-    options=[]
+    options=['-cpu',a.cpu] if a.cpu else []
     for side,network,mac in [('selected',71,'52:54:00:71:00:01'),('peer',72,'52:54:00:72:00:01')]:
         forward=f'hostfwd=tcp:127.0.0.1:{ports[side]}-10.{network}.0.15:8080'
         if side=='selected': forward+=f',hostfwd=tcp:127.0.0.1:{ports["redis"]}-10.71.0.15:6379'

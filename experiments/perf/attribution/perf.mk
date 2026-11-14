@@ -43,7 +43,7 @@ perf-case-profile:
 
 .PHONY: perf-driver-net-baseline
 perf-driver-net-baseline:
-	$(PYTHON) experiments/perf/driver-upgrade/network.py --tree $(T) --applications $(PERF_APPLICATIONS) --run $(PERF_RUN) --image $(or $(CS2_IMAGE),aot) --seconds $(or $(CS2_SECONDS),30)
+	$(PYTHON) experiments/perf/driver-upgrade/network.py --tree $(T) --applications $(PERF_APPLICATIONS) --run $(PERF_RUN) --image $(or $(CS2_IMAGE),aot) --seconds $(or $(CS2_SECONDS),30) $(if $(CS2_CPU),--cpu $(CS2_CPU),)
 
 .PHONY: perf-feature-controls
 perf-feature-controls: tools
