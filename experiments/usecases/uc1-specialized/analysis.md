@@ -283,3 +283,24 @@ change is an additional confound; retain this pair separately from a final
 cohort. The actual worker revisions are in the extract. The application
 series also supplies the reported cumulative 60-second counts and p99,
 preserved separately from full-run aggregates and Redis bucket percentiles.
+
+
+### Synchronous-only refinement on Native
+
+Job 919 (actual checkout 095bb76a28, unchanged Native image/base attributes)
+completed the two million successful reads at 34268.3 ops/s and p99 949.76 us.
+Redis completed 13229170 operations at 220485.85 ops/s, p99 .319 ms. Read,
+reply, connection and unanswered counters are zero. SST checksum checks
+report 1184/1198 tables before/after, failing zero; ordinary database recovery
+may produce more tables. The entire 58.36-second database interval overlaps
+Redis's 60.24-second interval. No 60-second database sample exists because
+the fixed work finishes earlier. Page-in is 5031740 KiB, compared with
+14619368 KiB in the previous candidate's second pair.
+
+Against the earlier Native 16 KiB before-open control, this is 20.24 percent
+higher throughput and 18.71 percent lower p99; Redis throughput is 3.81
+percent higher and p99 equal. This is one nonadjacent feasibility observation,
+with different storage placement and independent SST layouts. A fresh
+alternating paired comparison on the shared scratch disk is next. The
+per-process policy remains pre-client and trusted; per-file publication,
+live rollback and ordinary proof admission remain separate pending evidence.
