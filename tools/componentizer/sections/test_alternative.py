@@ -171,7 +171,7 @@ def run_aux_case(folder, plugin, present):
                       for char in assembly)
     source = ('source_filename = "alt_aux.c"\n'
               'target triple = "x86_64-unknown-linux-gnu"\n'
-              '@feature_byte = global i8 0\n'
+              '@feature_byte = dso_local global i8 0\n'
               'define void @set_feature(i8 %v) {\n store i8 %v, ptr @feature_byte\n ret void\n}\n'
               'define i32 @variant() {\nentry:\n'
               f'  callbr void asm sideeffect "{escaped}", '
@@ -194,7 +194,7 @@ def run_aux_case(folder, plugin, present):
                'int main(void) { set_feature(0); if (variant()!=0) return 1; '
                'set_feature(128); return variant()!=1; }\n')
     (folder / "aux-harness.c").write_text(harness)
-    subprocess.run(["clang", "-w", "-no-pie", str(folder / "aux-selected.ll"),
+    subprocess.run(["clang", "-w", "-fno-pic", "-fno-pie", "-no-pie", str(folder / "aux-selected.ll"),
                     str(folder / "aux-harness.c"),
                     "-o", str(folder / "aux-run")], check=True)
     subprocess.run([str(folder / "aux-run")], check=True)
