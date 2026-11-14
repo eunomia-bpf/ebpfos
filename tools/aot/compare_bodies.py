@@ -50,7 +50,7 @@ SPECIAL = {'stac', 'clac', 'cli', 'sti', 'pushf', 'popf', 'rdmsr', 'wrmsr', 'mov
            'lfence', 'mfence', 'sfence', 'xsave', 'xsaves', 'xsavec', 'xsaveopt', 'xrstor', 'xrstors',
            'fxsave', 'fxrstor', 'invlpg', 'invpcid', 'rdtsc', 'rdtscp', 'serialize', 'clflush',
            'clflushopt', 'clwb', 'wbinvd', 'verw', 'hlt', 'in', 'out', 'ins', 'outs', 'rdpkru', 'wrpkru',
-           'lgdt', 'lidt', 'ltr', 'lldt', 'sgdt', 'sidt', 'cpuid', 'ud2', 'int3', 'sysretq', 'iretq',
+           'lgdt', 'lidt', 'ltr', 'lldt', 'sgdt', 'sidt', 'cpuid', 'pause', 'ud2', 'int3', 'sysretq', 'iretq',
            'rdpid', 'wrfsbase', 'wrgsbase', 'rdfsbase', 'rdgsbase', 'monitor', 'mwait', 'xgetbv', 'xsetbv'}
 
 
