@@ -45,6 +45,7 @@ INLINEASM_CASE_LIST(INLINEASM_DECLARE)
  */
 #define INLINEASM_STRING_FAULT \
 	".pushsection __ex_table,\"a\"\n.balign 4\n.long 1b-.,2b-.\n.long 3\n.popsection\n"
+/* Count variants expose remaining RCX directly to the range/tnum check. */
 #define INLINEASM_STRING_COPY(name, metadata, progress) \
 INLINEASM_FN inlineasm_case_##name(struct inlineasm_input *input) \
 { \
@@ -53,7 +54,7 @@ INLINEASM_FN inlineasm_case_##name(struct inlineasm_input *input) \
 	const void *from = &input->words[1]; \
 	unsigned long count = input->value % 9; \
 	asm volatile("1: rep movsb\n2:\n" metadata : "+D"(to), "+S"(from), "+c"(count) : : "memory"); \
-	return input->counter ^ previous ^ count ^ (progress ? ((unsigned long)to-(unsigned long)&input->counter) : 0); \
+	return progress ? input->counter ^ previous ^ count ^ ((unsigned long)to-(unsigned long)&input->counter) : count; \
 }
 INLINEASM_STRING_COPY(string_copy, "", 1)
 INLINEASM_STRING_COPY(string_copy_fault, INLINEASM_STRING_FAULT, 1)
@@ -67,7 +68,7 @@ INLINEASM_FN inlineasm_case_##name(struct inlineasm_input *input) \
 	void *to = &input->counter; \
 	unsigned long count = input->value % 9; \
 	asm volatile("1: rep stosb\n2:\n" metadata : "+D"(to), "+c"(count) : "a"(input->value) : "memory"); \
-	return input->counter ^ previous ^ count ^ (progress ? ((unsigned long)to-(unsigned long)&input->counter) : 0); \
+	return progress ? input->counter ^ previous ^ count ^ ((unsigned long)to-(unsigned long)&input->counter) : count; \
 }
 INLINEASM_STRING_STORE(string_store, "", 1)
 INLINEASM_STRING_STORE(string_store_fault, INLINEASM_STRING_FAULT, 1)
