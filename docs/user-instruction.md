@@ -1889,3 +1889,5 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-13 23:10Z (on the KOPS lane and the 15:13 image that panics on boot): "kops 只是 verify, 不会修改任何指令本身的表达方式吧. 或者换成 kprog? 我觉得不应该 kops?" / "换 kprog 是不是更简单"
 
 - 2026-11-14 02:45Z (on KOPS versus kprog, after the coordinator found that the verifier's x86 model had deleted instructions): "我们要不要用 kprog" / "不是用 kops" / "这是不是简单了"
+
+- 2026-11-14 03:00Z (on the KOperation model inside the verifier, after the switch to the kprog method): "旧的不需要继续做了吧"
