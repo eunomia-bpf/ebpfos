@@ -1993,3 +1993,5 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-14 about 22:45Z: "这个 stoiory.md 也必须放在 workspace 里面" / (on docs/tmp/story/case-studies.md and project-story-report.md) "不需要在 tmp 里面."
 
 - 2026-11-14 about 22:50Z: "这几个你再仔细考虑一下, 能不能也看看别的一些现在的问题?"
+
+- 2026-11-14 about 23:35Z (after asking whether the real-world problem survey was done, which had not started): "现实问题整理好了吗? 说说" / "以后禁止这样不说"
