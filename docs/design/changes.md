@@ -154,3 +154,10 @@ Operator: "kops 只是 verify, 不会修改任何指令本身的表达方式吧.
 ## 2026-11-14: the hand-written x86 model leaves the verifier at once
 
 Operator: "旧的不需要继续做了吧". The KOperation model of 11-12 and 11-13 stops now instead of family by family. One change takes it out of verifier.c; a definition carrying a native sequence returns to the trusted tier until its eBPF body (entry above) lands. Verified counts that relied on the old model are withdrawn; the published 10,308 of 29,422 stands until the final full confirmation.
+
+## 2026-11-14: inline-assembly definitions are verified by kprog, with no kernel or compiler change
+
+Operator: "含内联汇编的定义 只要能被 kprog 验证, 是不是我们就可以直接把那个受信标记成已验证? 不需要改动任何内核, 不需要改动任何编译部分. kops 相关的清理掉. 也不要做了. 改成一个个试试能不能被 kprogs 验证, 记住". This supersedes the two earlier 2026-11-14 entries.
+- KOperation work stops. Its additions leave the kernel and the compiler in one change, which keeps the carriage of native bytes and their records for the trusted tier.
+- Every trusted definition that carries inline assembly is tried on its own with kprog as it is (eunomia-bpf/bpf-benchmark, one pinned commit, its generator, simulator and the stock verifier rules) on the definition's native code. A definition kprog verifies counts as verified, labelled "verified by kprog" in the measurement; the kernel and the compiler stay unchanged.
+- Verifier facts still never rewrite a compiled kernel definition.
