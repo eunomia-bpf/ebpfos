@@ -123,3 +123,4 @@ error:
 	/* Leave folio->index set: truncation relies upon it */
 	folio_put_refs(folio, nr);
 	return xas_error(&xas);
+}
