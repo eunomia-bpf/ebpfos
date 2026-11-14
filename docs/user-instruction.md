@@ -1957,3 +1957,5 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-14 (on yunwei37/academic-writing-skills): "你也可以看看这个 skills 是不是有价值, 可以不需要严格遵守, 你看看先修掉不符合我们说的规则的, 也让其他两个 审核一下, 改改, 然后也通知大家把它丢进 workspace 里. 我说的一写本地或者 workspace 里面反复强调的规则也需要合并到 skills 里面去"
 
 - Coordinator note, 2026-11-14 12:35 UTC (from the 11:58 audit): the 2026-11-14 entries above stamped 11:10Z to 14:05Z carry times about 2.5 hours too late; the commit time of each entry is authoritative.
+
+- 2026-11-14 12:40Z (on story report version 2): "case study 再细化一下, 每个都要有真实应用? 你觉得哪些比较弱? 对照我之前说的话, 有啥没有落实?"
