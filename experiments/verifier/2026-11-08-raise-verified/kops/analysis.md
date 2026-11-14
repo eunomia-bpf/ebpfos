@@ -1,35 +1,58 @@
 # Native-sequence opcode proofs, 2026-11-13
 
-Status, 2026-11-14: the operator stopped the hand-written x86 model and ordered
-its removal in one change ([approved change](../../../../docs/design/changes.md#2026-11-14-the-hand-written-x86-model-leaves-the-verifier-at-once)).
-The admission gains recorded below are withdrawn as current coverage claims.
-Their CSVs, logs and processor comparisons remain historical evidence about the
-named kernels and inputs; they do not establish admission through the replacement
-method. The published isolation baseline remains **10,308 of 29,422** until the
-joint full confirmation. No replacement-body cohort result is available here.
+Status, 2026-11-14: the operator replaced the KOperation approach with the
+unmodified external kprog tool. All old-model admission gains below are withdrawn
+as current coverage claims; every historical table and raw result remains.
+The published isolation baseline remains **10,308 of 29,422** pending joint
+confirmation. **Verified by kprog: unmeasured.** Compiler-generated replacement
+proof bodies are outside the current task.
 
-The replacement keeps the original native bytes and has the ordinary verifier
-check a compiler-generated eBPF body through the existing proof-region path.
-The combined retirement also makes full-width register coercion an identity
-and disables fact-driven rewriting of compiled kernel definitions. The running
-baseline rebuild and protected boot precede that change; this document does not
-claim that either the retirement or the replacement bodies has landed.
+The one cleanup removes KOperation semantics, descriptors and proof regions,
+retaining NativeSequence bytes, ELF/literal records and trusted execution.
+Kernel `0f1b259f2c` implements that removal, makes `coerce_reg_to_size` return
+before any mutation for size >= 8, and skips optional fact-driven instruction
+rewrites for compiled kernel definitions. Ordinary C-call exception annotations,
+native argument/result ABIs and native symbol-address bindings remain.
 
-For that migration, the parts borrowed from
-[kprog's instruction bodies](https://raw.githubusercontent.com/eunomia-bpf/bpf-benchmark/master/kprog/x86/x86_sim_local_bpf.h)
-and [semantics contract](https://raw.githubusercontent.com/eunomia-bpf/bpf-benchmark/master/kprog/x86/simulator-spec.md)
-are per-instruction register lanes, flags and memory effects, with pointer facts
-following actual values and the entry ABI. The
-[processor comparison](https://raw.githubusercontent.com/eunomia-bpf/bpf-benchmark/master/kprog/fidelity/driver.c)
-provides paired initial states and memory, boundary and random inputs, and
-comparison of preserved state as well as outputs, excluding undefined flag bits.
-Its runtime dispatcher, packet ABI and private bounded simulator stack are left
-out because they do not describe this kernel's entry state or object extents.
-Privileged instructions use the approved unknown-result, no-visible-effect or
-trap abstraction rather than a claim of user-mode processor testing. Linux WARN
-can return after UD2, so a terminal-only body would lose a real continuation.
-These are implementation choices to carry into the compiler, not completed
-refinement proofs or measured gains.
+| Focused evidence on the sole isolation Native build | Result | Raw evidence under the tree |
+| --- | --- | --- |
+| Job 803, request 1794634810891786123, rebuilt kernel 0f1b259f2c | Native build and real KVM instruction-preservation control passed; ordinary input 40 bytes became 16, native-frame input retained all 40 bytes | `raw/steps-kops-retirement-native-controls-20261114/` |
+| Job 804, existing fixed control sample | All 38 outcomes matched their existing expectations | `raw/verified-source-controls-20261114T054556Z/receipt.json` |
+| Job 813, AOT preparation cleanup | Existing private-byte constant-pool fixture passed real export/JIT/link and Native comparison; fixed 38 controls passed again | `raw/steps-kops-retire-bindings-controls-v5-20261114/` |
+| Jobs 805/814, pinned source installation; 812, external linker build | Unmodified tool source installed read-only; its native linker built successfully outside the source prefix | `raw/kprog-tool-sources-20261114/`, `raw/steps-kprog-linker-20261114/` |
+
+The AOT Python cleanup removes target KOperation ID binding and its old test
+producer. The existing constant-pool module owns pool-namespace re-emission;
+preparation retains interrupted outputs. Export memory and load width now expose
+the existing exporter options through the shared make tree. C++ descriptor
+emission/lifters remain part of the unfinished cleanup. The old AOT artifact has
+not yet been replaced, so these Native controls do not claim a protected AOT boot.
+
+kprog is pinned at
+[`1c76020b9c6a12b4fd6a5e4fa75ef23ebf34d722`](https://github.com/eunomia-bpf/bpf-benchmark/tree/1c76020b9c6a12b4fd6a5e4fa75ef23ebf34d722/kprog),
+installed under `/workspaces/store/tools/kprog-1c76020b9c6a12b4fd6a5e4fa75ef23ebf34d722`.
+HTTPS archives select that commit's immediate source trees; root files and the
+simulator's included public `kinsn/module/include/native_lab_input.h` come from
+the same pinned revision. Upstream historical result archives are not tool
+dependencies and were not fetched. No kernel source, kernel build, image or base
+was imported. Its linker builds in the isolation tree's existing build directory.
+
+What is borrowed is the complete tool, unchanged, rather than ported instruction
+handlers. The old x86 model and the intermediate compiler-proof-body proposal
+are left behind by the operator's replacement task. Integration must retain
+kprog's actual diagnostics: its
+[trusted generation adapter](https://raw.githubusercontent.com/eunomia-bpf/bpf-benchmark/1c76020b9c6a12b4fd6a5e4fa75ef23ebf34d722/kprog/x86/trusted_specializer.py)
+takes native ELF and entry/context metadata; its
+[raw entry](https://raw.githubusercontent.com/eunomia-bpf/bpf-benchmark/1c76020b9c6a12b4fd6a5e4fa75ef23ebf34d722/kprog/x86/x86_sim_local_bpf.h)
+initializes RDI from the BPF context and obtains entry stack/unspecified values
+through an included private input encoding. Its
+[service](https://raw.githubusercontent.com/eunomia-bpf/bpf-benchmark/1c76020b9c6a12b4fd6a5e4fa75ef23ebf34d722/kprog/selftests/submit.py)
+also uses a native-submit endpoint. Those are interface observations, not a
+measured refusal class or an established mapping for arbitrary Linux C entries.
+No kernel endpoint or input-ISA support has been added for kprog, and tool
+installation/linker compilation does not establish verifier acceptance.
+
+The remaining tables answer the historical question on their named artifacts.
 
 Question: can ordinary component loads use opcode semantics for native inline
 assembly, and do the leading source families then become verified?
