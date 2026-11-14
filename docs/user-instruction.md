@@ -1985,3 +1985,5 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-14 about 22:05Z: "你去全部看看? 别的能不能再想想什么现实中的问题? 1 的话也不一定要绑定升级, 可以绑定大的 config 之类的?"
 
 - 2026-11-14 about 22:15Z: "3的话一定要裸机?" / (on the per-process debug kernel case) "这个是不是相对不太有趣? 还能更有趣吗? 再想想? 搜索更多现有问题"
+
+- 2026-11-14 about 22:20Z (on the per-container LSM idea): "能不能不要和内核 LSM 重复? 换一个安全的是不是有趣?"
