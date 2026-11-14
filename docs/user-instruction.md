@@ -1901,3 +1901,5 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-14 07:15Z: "停止 kops, 重启新的, 让它直接全部 git 里面恢复?"
 
 - 2026-11-14 08:50Z (on every lane waiting for jobs): "干嘛都在等待? 是不是我们安排的设计方式不对?"
+
+- 2026-11-14 09:35Z: "为啥任何改动都要把三步全部重跑一遍? 我们不应该有莫名其妙的锁吧?"
