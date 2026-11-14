@@ -12,20 +12,22 @@ import importlib.util
 from pathlib import Path
 
 RUNNER = Path(__file__).resolve().parents[2] / 'experiments' / 'correctness' / 'ltp' / 'run.py'
+KSELFTEST = RUNNER.parents[1] / 'kselftest' / 'run.py'
 
 
-def runner():
-    spec = importlib.util.spec_from_file_location('ltp_run', RUNNER)
+def runner(path=None):
+    path = path or RUNNER
+    spec = importlib.util.spec_from_file_location('ltp_run', path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
 
 
-def rows_for(collected, incomplete=None, names=('a',), arms=('native', 'aot')):
+def rows_for(collected, incomplete=None, names=('a',), arms=('native', 'aot'), path=None):
     """The comparison block of main(), lifted into a function by replaying its
     own statements against given arm results."""
-    module = runner()
-    text = RUNNER.read_text()
+    module = runner(path)
+    text = (path or RUNNER).read_text()
     start = text.index('    both = {\'native\', \'aot\'} <= set(collected)')
     end = text.index('    if incomplete:\n        (out / \'incomplete.json\')')
     body = '\n'.join(line[4:] for line in text[start:end].splitlines())
@@ -69,3 +71,30 @@ def test_both_produced_and_differing_is_a_difference():
     rows, differences, unpaired, _ = rows_for(collected)
     assert rows[0]['same'] is False and not unpaired
     assert differences and differences[0]['only_aot'] == 'TFAIL a', differences
+
+
+# The kselftest runner compares the same way and carried the same defect.
+
+def kst_rows_for(collected, names=('t',)):
+    text = KSELFTEST.read_text()
+    start = text.index('    rows, differences, unpaired = [], [], []')
+    end = text.index("    for name, table in (('results.csv', rows)")
+    body = '\n'.join(line[4:] for line in text[start:end].splitlines())
+    scope = dict(collected=collected, names=names)
+    exec(compile(body, str(KSELFTEST), 'exec'), scope)
+    return scope['rows'], scope['differences'], scope['unpaired']
+
+
+def test_kselftest_both_incomplete_is_not_agreement():
+    collected = {'native': {'t': ('', [])}, 'aot': {'t': ('', [])}}
+    rows, differences, unpaired = kst_rows_for(collected)
+    assert rows[0]['compared'] is False and rows[0]['same'] is False, rows[0]
+    assert not differences and unpaired[0]['missing'] == 'native+aot', unpaired
+
+
+def test_kselftest_one_incomplete_is_unpaired():
+    collected = {'native': {'t': ('0', ['ok'])}, 'aot': {'t': ('', [])}}
+    rows, differences, unpaired = kst_rows_for(collected)
+    assert rows[0]['native_rc'] == '0' and rows[0]['aot_rc'] == 'absent', rows[0]
+    assert rows[0]['compared'] is False, rows[0]
+    assert not differences and unpaired[0]['missing'] == 'aot', unpaired

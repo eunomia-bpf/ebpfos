@@ -12,6 +12,7 @@ usage (queue: python3 -m tools.jobs submit --kvm --lane CORE -- ...):
 """
 import argparse
 import csv
+import json
 import re
 import subprocess
 import sys
@@ -75,6 +76,9 @@ def main():
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--timeout', type=int, default=40)
+    parser.add_argument('--arms', default='native,aot',
+                        help='arms to boot; a run of one arm reports its return codes and '
+                             'writes no differences, because agreement needs both')
     args = parser.parse_args()
     tree, out = args.tree.resolve(), args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -83,12 +87,23 @@ def main():
     files = {'kst/'+name: path for name, path in zip(names, binaries)}
     script = launch(names, args.timeout)
     subprocess.run(['bash', '-n'], input=script, text=True, check=True)
-    collected = {}
-    for arm in ('native', 'aot'):
+    arms = [a.strip() for a in args.arms.split(',') if a.strip()]
+    unknown = set(arms) - {'native', 'aot'}
+    if unknown:
+        raise SystemExit('unknown arm(s): %s' % ', '.join(sorted(unknown)))
+    collected, incomplete = {}, {}
+    for arm in arms:
         work = out/('work-'+arm)
         work.mkdir(exist_ok=True)
-        guest(work, out/arm, tree/'inputs'/(arm+'.bzImage'), files, script, 'run', memory_mib=2048,
-              timeout_seconds=max(1200, len(names)*args.timeout), retire_staging=True)
+        # An arm that panics before userspace raises 'guest incomplete'; without
+        # this the whole run aborts and the arm that DID finish writes nothing.
+        try:
+            guest(work, out/arm, tree/'inputs'/(arm+'.bzImage'), files, script, 'run', memory_mib=2048,
+                  timeout_seconds=max(1200, len(names)*args.timeout), retire_staging=True)
+        except RuntimeError as error:
+            if 'guest incomplete' not in str(error):
+                raise
+            incomplete[arm] = str(error)
         archive = tarfile.open(out/arm/'run-output.tar.gz')
         arm_results = {}
         for name in names:
@@ -99,21 +114,50 @@ def main():
                     return ''
             arm_results[name] = (member('rc').strip(), verdicts(member('out')))
         collected[arm] = arm_results
-    rows, differences = [], []
+    rows, differences, unpaired = [], [], []
     for name in names:
-        native, aot = collected['native'][name], collected['aot'][name]
-        row = dict(test=name, native_rc=native[0], aot_rc=aot[0], native_lines=len(native[1]),
-                   aot_lines=len(aot[1]), same=native == aot)
+        # A test an arm never reached has no return code, and a guest that died
+        # leaves an empty one; comparing two missing results makes an
+        # incomplete pair agree (the same defect KOPS found in the LTP runner,
+        # 2026-11-14).
+        native = collected.get('native', {}).get(name, ('absent', []))
+        aot = collected.get('aot', {}).get(name, ('absent', []))
+        compared = bool(native[0] and aot[0])
+        agrees = compared and native == aot
+        row = dict(test=name, native_rc=native[0] or 'absent', aot_rc=aot[0] or 'absent',
+                   native_lines=len(native[1]), aot_lines=len(aot[1]),
+                   compared=compared, same=agrees)
         rows.append(row)
-        if native != aot:
+        if not compared:
+            missing = [arm for arm, got in (('native', native), ('aot', aot)) if not got[0]]
+            unpaired.append(dict(row, missing='+'.join(missing)))
+        elif not agrees:
             differences.append(dict(row, only_native=' | '.join(sorted(set(native[1])-set(aot[1])))[:400],
                                     only_aot=' | '.join(sorted(set(aot[1])-set(native[1])))[:400]))
-    for name, table in (('results.csv', rows), ('differences.csv', differences)):
+    for name, table in (('results.csv', rows), ('differences.csv', differences),
+                        ('unpaired.csv', unpaired)):
+        if not table and name != 'results.csv':
+            continue
         with (out/name).open('w', newline='') as stream:
-            writer = csv.DictWriter(stream, fieldnames=list(rows[0]) + (['only_native', 'only_aot'] if name == 'differences.csv' else []))
+            fields = list(rows[0]) + (['only_native', 'only_aot'] if name == 'differences.csv' else [])
+            writer = csv.DictWriter(stream, fieldnames=fields)
             writer.writeheader()
             writer.writerows(table)
-    print(len(rows), 'tests,', len(differences), 'differ')
+    if incomplete:
+        (out/'incomplete.json').write_text(json.dumps(incomplete, indent=1) + '\n')
+    both = {'native', 'aot'} <= set(collected)
+    if not both:
+        for arm in arms:
+            got = collected.get(arm, {})
+            counts = {}
+            for name in names:
+                rc = got.get(name, ('absent', []))[0] or 'absent'
+                counts[rc] = counts.get(rc, 0) + 1
+            print('%s rc counts %s' % (arm, ' '.join('%s:%d' % kv for kv in sorted(counts.items()))))
+        return 0 if all(collected.get(a) for a in arms) else 1
+    print(len(rows), 'tests,', sum(r['compared'] for r in rows), 'compared,',
+          len(differences), 'differ,', len(unpaired), 'unpaired')
+    return 0 if not (incomplete or unpaired or differences) else 1
 
 
 if __name__ == '__main__':
