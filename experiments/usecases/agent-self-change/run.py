@@ -70,6 +70,9 @@ for side in switched sibling; do
     exit 1
   fi
 done
+$bb cat /proc/self/mountinfo > /output/mountinfo 2>/dev/null || :
+$bb cat /proc/self/cgroup > /output/cgroup.self 2>/dev/null || :
+$bb ls -a /sys/fs/cgroup > /output/cgroup.list 2>/dev/null || :
 say cgroups-ready
 [ -f /etc/passwd ] || { $bb mkdir -p /etc; echo 'root:x:0:0:root:/root:/bin/sh' > /etc/passwd; echo 'root:x:0:' > /etc/group; }
 TR=
