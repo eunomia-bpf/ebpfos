@@ -72,9 +72,12 @@ ifneq ($(strip $(filter-out tools extract,$(or $(MAKECMDGOALS),all))),)
 $(T)/units/stages.mk: tools/aot/lower_unit.py tools/aot/lower_stage.py tools/eval/whole_image/run.py runtime/link/pipeline.py \
      $(FEATURES) $(READERS) $(NATIVE) $(wildcard $(T)/inputs/link.json) $(T)/src/index.json
 	$(PYTHON) -m tools.aot.lower_unit --make-rules $(T) --compiler $(C) --native $(NATIVE)
-	# Extraction can add units after SOURCES was expanded. Restart make even
-	# when the generic pattern rules themselves have byte-identical contents.
-	touch $@
+	# No touch: write_if_changed moves the mtime exactly when the content
+	# changed. This rule depends on src/index.json, which extract touches on
+	# every pass, and make restarts when an included makefile's mtime moves, so
+	# an unconditional touch looped for ever (regenerate, touch, restart,
+	# extract, touch index, regenerate). A restart still happens exactly when
+	# the rules really changed, which is now the only time the mtime moves.
 
 include $(T)/units/stages.mk
 
