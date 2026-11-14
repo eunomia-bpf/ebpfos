@@ -72,6 +72,26 @@ selected component needs caller attribution. The host sampler consumes
 0.16564 CPU seconds, excluding QEMU-side work and total workload perturbation.
 All profiled throughput/latency remains diagnostic.
 
+The current feasibility matrix runs Native default, Native 16 KiB device
+readahead, the compiled image without a loaded proposal, and original/candidate
+compiled proposals for the database cgroup. Each uses 2 million records and
+2 million reads under the same 60-second Redis burst, host CPU mode, four
+vCPUs and 2 GiB RAM. A database completion rate spanning the burst and later
+solo work is a finite-workload metric, not a steady co-run rate. The per-application
+series preserves the initial active interval separately.
+
+For that fixed-read workload, let T_N, T_16, T_I, T_O, and T_C be database
+completion times for those five arms. The candidate must speed up the loaded
+original by more than T_O/T_N to beat default Native, and by more than T_O/T_16
+to beat the existing tuning control. T_O/T_I measures the extra cost of the
+original read-component replacement on the same compiled image; T_I/T_N
+includes the rest of the compiled configuration. The policy effect is T_O/T_C.
+These are distinct comparisons. One feasibility observation per arm cannot
+establish their uncertainty or attribute a before/after change to one compiler
+optimization. A final co-run comparison needs a common fully active measurement
+window and repeated alternating pairs; if a fast arm ends before 60 seconds,
+calibrate its fixed work budget before that cohort.
+
 ## Q3: database files with a different read policy
 
 Use LevelDB with upstream YCSB C, four client threads, on an ext4 data disk.
