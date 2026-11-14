@@ -1,4 +1,4 @@
-"""Where does a workload spend its instructions? Sample the guest's vCPUs.
+"""Where does a workload spend execution time? Sample the guest's vCPUs.
 
 Boots the tree's Native or compiled (aot) image, runs one workload in a loop and
 reads every vCPU's instruction pointer through QMP while it runs
@@ -17,6 +17,7 @@ import csv
 import gzip
 from concurrent.futures import ThreadPoolExecutor
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -45,6 +46,13 @@ echo "{count} $start $end" > /output/elapsed
 /bin/busybox dmesg > /output/dmesg
 '''
 
+
+def nginx_launch(seconds):
+    from experiments.perf.attribution.applications import launch_for
+    launch=launch_for(('nginx',),'sqlite',5,seconds,1000000)
+    command=f'wrk --latency -t4 -c32 -d{seconds}s http://127.0.0.1:8080/ > /output/nginx.txt 2>&1'
+    before='/bin/busybox cat /proc/kallsyms > /output/kallsyms\n/bin/busybox echo PERF_ATTRIBUTION_START > /dev/console\n'
+    return launch.replace(command,before+command)
 
 
 def record_inputs(tree, output, cpus, extra=()):
@@ -75,8 +83,10 @@ def main():
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--image', choices=('native', 'aot'), required=True)
-    parser.add_argument('--workload', choices=sorted(LOOPS), required=True)
-    parser.add_argument('--count', type=int, help='loop count (fork 300000, pread 300)')
+    parser.add_argument('--workload', choices=sorted([*LOOPS,'nginx']), required=True)
+    parser.add_argument('--count', type=int, help='loop count; nginx uses timed seconds (default120)')
+    parser.add_argument('--applications',type=Path,help='shared static bundle for nginx')
+    parser.add_argument('--cpus',default='0-3')
     parser.add_argument('--samples', type=int, default=400)
     parser.add_argument('--interval', type=float, default=0.1)
     parser.add_argument('--delay', type=float, default=3)
@@ -85,20 +95,42 @@ def main():
     tree = args.tree.resolve()
     args.out.mkdir(parents=True, exist_ok=True)
     image = tree/'inputs'/(args.image+'.bzImage')
-    count = args.count or {'fork': 300000, 'pread': 300}[args.workload]
-    launch = LAUNCH.format(loop=LOOPS[args.workload].format(count=count), count=count)
+    subprocess.run(['taskset','-cp',args.cpus,str(__import__('os').getpid())],check=True,stdout=subprocess.DEVNULL)
+    count = args.count or {'fork': 300000, 'pread': 300, 'nginx':120}[args.workload]
+    files={'low-level':tree/'inputs/workloads/low-level'}
+    if args.workload=='nginx':
+        if args.applications is None:
+            parser.error('nginx attribution needs --applications')
+        from experiments.perf.attribution.applications import application_files
+        files=application_files(args.applications.resolve(),('nginx',),'sqlite')
+        launch=nginx_launch(count)
+    else:
+        launch = LAUNCH.format(loop=LOOPS[args.workload].format(count=count), count=count)
+    record_inputs(tree,args.out,args.cpus,extra=(Path(__file__),*files.values()))
     subprocess.run(['bash', '-n'], input=launch, text=True, check=True)
-    rips, stop = [], threading.Event()
+    rips, stop, started = [], threading.Event(), threading.Event()
+    serial_seen=bytearray()
+    def serial_callback(process, data):
+        serial_seen.extend(data)
+        if b'PERF_ATTRIBUTION_START' in serial_seen:
+            started.set()
+        del serial_seen[:-256]
+    def collect(socket):
+        if args.workload=='nginx':
+            while not stop.is_set() and not started.wait(.5):
+                pass
+        if not stop.is_set():
+            sample_rips(socket,args.samples,args.delay,rips,stop,args.interval)
     with tempfile.TemporaryDirectory(prefix='attribution-', dir='/var/tmp') as control:
         socket = Path(control)/'control'
-        sampler = threading.Thread(target=sample_rips, daemon=True,
-                                   args=(socket, args.samples, args.delay, rips, stop, args.interval))
+        sampler = threading.Thread(target=collect, daemon=True,args=(socket,))
         sampler.start()
         work = Path(control)/'work'
         work.mkdir()
         try:
-            guest(work, args.out, image, {'low-level': tree/'inputs/workloads/low-level'}, launch, 'run',
-                  memory_mib=2048, timeout_seconds=args.timeout, retire_staging=True,
+            guest(work, args.out, image, files, launch, 'run',
+                  memory_mib=2048, timeout_seconds=args.timeout, retire_staging=False,staging_root=args.out/'staging',
+                  on_serial=serial_callback if args.workload=='nginx' else None,
                   extra_qemu_args=['-qmp', f'unix:{socket},server=on,wait=off'])
         finally:
             stop.set()
@@ -119,10 +151,19 @@ def main():
         writer.writerows(counts.most_common())
     idle = ('native_safe_halt', 'default_idle', 'arch_cpu_idle', 'do_idle', 'default_idle_call', 'acpi_safe_halt')
     busy = Counter({name: n for name, n in counts.items() if name not in idle})
-    elapsed = gzip.decompress((args.out/'run/elapsed.gz').read_bytes()).decode().split()
+    if args.workload=='nginx':
+        text=gzip.decompress((args.out/'run/nginx.txt.gz').read_bytes()).decode()
+        result=re.search(r'(\d+) requests in ([\d.]+)s',text)
+        elapsed=(result[1],'0',result[2])
+        if not started.is_set() or not rips:
+            raise ValueError('nginx timed phase produced no RIP samples')
+    else:
+        elapsed = gzip.decompress((args.out/'run/elapsed.gz').read_bytes()).decode().split()
     seconds = float(elapsed[2]) - float(elapsed[1])
-    (args.out/'elapsed.txt').write_text('%s iterations in %.2f s: %.2f us each\n' % (elapsed[0], seconds, seconds*1e6/int(elapsed[0])))
+    (args.out/'elapsed.txt').write_text('%s work units in %.2f s: %.2f us per unit (instrumented)\n' % (elapsed[0], seconds, seconds*1e6/int(elapsed[0])))
     print(json.dumps(dict(image=str(image), workload=args.workload, rips=len(rips), busy=sum(busy.values()),
+                          user_or_unknown_samples=sum(n for name,n in counts.items() if name.startswith('0x')),
+                          instrumented=True,
                           iterations=int(elapsed[0]), seconds=seconds,
                           top=busy.most_common(15))))
 
