@@ -350,7 +350,7 @@ INLINEASM_FN inlineasm_case_reload_idt(struct inlineasm_input *input)
 INLINEASM_FN inlineasm_case_bit_scan(struct inlineasm_input *input)
 {
 	unsigned long result;
-	asm volatile("tzcntq %1,%0" : "=r"(result) : "r"(input->value | 1) : "cc");
+	asm volatile("tzcntq %1,%0" : "=r"(result) : "r"(input->value) : "cc");
 	input->words[0] = result;
 	return result;
 }
@@ -370,15 +370,16 @@ INLINEASM_FN inlineasm_case_preserving_notrace_thunk(struct inlineasm_input *inp
 }
 INLINEASM_FN inlineasm_case_bit_reverse(struct inlineasm_input *input)
 {
-	unsigned long result;
-	asm volatile("bsrq %1,%0" : "=r"(result) : "r"(input->value | 1) : "cc");
+	/* A zero source may retain the old destination; its range is not 0..63. */
+	unsigned long result = input->words[1];
+	asm volatile("bsrq %1,%0" : "+r"(result) : "r"(input->value) : "cc");
 	input->words[0] = result;
 	return result;
 }
 INLINEASM_FN inlineasm_case_bit_leading(struct inlineasm_input *input)
 {
 	unsigned long result;
-	asm volatile("lzcntq %1,%0" : "=r"(result) : "r"(input->value | 1) : "cc");
+	asm volatile("lzcntq %1,%0" : "=r"(result) : "r"(input->value) : "cc");
 	input->words[0] = result;
 	return result;
 }
