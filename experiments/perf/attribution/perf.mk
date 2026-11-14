@@ -35,3 +35,8 @@ perf-pause-controls: tools
 perf-unit-control: tools
 	test -n "$(PERF_UNIT)"
 	$(PYTHON) -m tools.aot.lower_unit --compiler $(T)/compiler --native $(T)/inputs/native.vmlinux --source $(T)/src/$(PERF_UNIT).bc --unit $(T)/units/$(PERF_UNIT)
+
+# USECASE-authorized observation of the real Q2 co-run; timing is diagnostic.
+.PHONY: perf-case-profile
+perf-case-profile:
+	$(PYTHON) experiments/usecases/uc1-specialized/application_cases.py --tree $(T) --applications $(PERF_APPLICATIONS) --case q2 --image native --cpu host --run $(PERF_RUN)-q2-native --profile-kernel measure

@@ -5,15 +5,21 @@ names the boot image, not a claimed scope or policy. Live versions are integrate
 only after their component and existing publication API are established.
 """
 import argparse
+import bisect
+from collections import Counter
 import csv
 import difflib
 import gzip
 import io
 import json
+import math
 from pathlib import Path
 import re
 import subprocess
 import sys
+import tempfile
+import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -21,6 +27,8 @@ sys.path.insert(0, str(ROOT))
 from experiments.perf.attribution.applications import SETUP, require_static_binary
 from experiments.perf.attribution.run import record_inputs
 from tools.kvm_guest import guest
+from tools.kvm_guest.rip_sampler import sample_rips, symbols_of
+from tools.aot.compare_bodies import functions as image_functions
 
 
 def properties(records, operations, database):
@@ -45,7 +53,7 @@ exit "$status"
 '''
 
 
-def launch(case, duration, observe_files=False, read_ahead_kb=None, policy=None):
+def launch(case, duration, observe_files=False, read_ahead_kb=None, policy=None, profile_kernel=False):
     text = SETUP
     if read_ahead_kb is not None:
         text += f'echo {read_ahead_kb} > /sys/block/vda/queue/read_ahead_kb\n'
@@ -139,7 +147,118 @@ done
                if policy is None else
                "/usr/local/bin/image-link --result /output/publication.json --jit-metadata "
                "--cgroup /sys/fs/cgroup/database /candidate/image.tsv -- /bin/busybox sh /database-worker.sh")
+    if profile_kernel:
+        for event in ('start', 'end'):
+            point = '/bin/busybox cat /proc/uptime > /output/peer-'+event+'.uptime; '
+            text = text.replace(point, point+'/bin/busybox echo USECASE_PROFILE_PEER_'+event.upper()+' > /dev/console; ')
     return text.replace('@DATABASE_COMMAND@', command) + '$bb dmesg > /output/dmesg\necho complete > /output/complete\n'
+
+
+def profile_application(out, duration, boot, image_elf):
+    """Sample a bounded prefix of host-observed real application overlap."""
+    interval = 0.1
+    budget = max(1, math.ceil(duration / interval))
+    rips, started, stop = [], threading.Event(), threading.Event()
+    serial_seen = bytearray()
+    events, observer = {}, {}
+
+    def serial_callback(process, data):
+        serial_seen.extend(data)
+        for role in ('DATABASE', 'PEER'):
+            for event in ('START', 'END'):
+                name = role+'_'+event
+                if name not in events and ('USECASE_PROFILE_'+name).encode() in serial_seen:
+                    events[name] = time.monotonic()
+        if all(role+'_START' in events for role in ('DATABASE', 'PEER')):
+            started.set()
+        if any(role+'_END' in events for role in ('DATABASE', 'PEER')):
+            stop.set()
+        del serial_seen[:-128]
+
+    def collect(socket):
+        while not stop.is_set() and not started.wait(0.1):
+            pass
+        if stop.is_set():
+            return
+        wall, cpu = time.monotonic(), time.thread_time()
+        try:
+            sample_rips(socket, budget, 0, rips, stop, interval)
+            observer['sampler_exit_reason'] = ('overlap_end_or_shutdown' if stop.is_set() else
+                'budget' if len(rips) >= budget*4 else 'incomplete_qmp_stream')
+        except Exception as error:
+            observer['sampler_error'] = repr(error)
+        finally:
+            observer['sampler_thread_cpu_seconds'] = time.thread_time()-cpu
+            observer['sampler_wall_seconds'] = time.monotonic()-wall
+
+    returned = False
+    with tempfile.TemporaryDirectory(prefix='usecase-profile-', dir='/var/tmp') as control:
+        socket = Path(control)/'qmp'
+        sampler = threading.Thread(target=collect, args=(socket,), daemon=True)
+        sampler.start()
+        try:
+            boot(('-qmp', f'unix:{socket},server=on,wait=off'), serial_callback)
+            returned = True
+        finally:
+            stop.set()
+            sampler.join(timeout=30)
+            ended = any(role+'_END' in events for role in ('DATABASE', 'PEER'))
+            valid = (returned and started.is_set() and ended and bool(rips) and
+                     not sampler.is_alive() and 'sampler_error' not in observer and
+                     observer.get('sampler_exit_reason') != 'incomplete_qmp_stream')
+            observer.update(instrumented=True, aggregate_cpus=4,
+                            requested_snapshots=budget, interval_seconds=interval,
+                            rip_count=len(rips), phase_events=events,
+                            overlap_end_observed=ended, sampling_valid=valid,
+                            collection_valid=False, symbolization_status='pending',
+                            window='bounded prefix of host-observed application overlap',
+                            event_timing='host serial polling; not exact guest task timestamps',
+                            observer_cost_scope='sampler thread CPU only; excludes QEMU-side work and workload perturbation',
+                            hit_requested_budget=len(rips) >= budget*4,
+                            sampler_still_running=sampler.is_alive(),
+                            symbolization='guest text symbol within image ELF function extent; other addresses unresolved')
+            (out/'kernel-profile-rips.txt').write_text(''.join(f'{rip:x}\n' for rip in rips))
+            (out/'kernel-profile.json').write_text(json.dumps(observer, indent=2)+'\n')
+    try:
+        symbols = out/'guest/profile-kallsyms.gz'
+        if rips and symbols.is_file():
+            kallsyms = out/'kernel-profile-kallsyms.txt'
+            kallsyms.write_bytes(gzip.decompress(symbols.read_bytes()))
+            starts, names = symbols_of(kallsyms=kallsyms)
+            definitions = image_functions(image_elf)
+            offsets = Counter(address-definitions[name][0] for address,name in zip(starts,names)
+                              if name in definitions)
+            slide = offsets.most_common(1)[0][0] if offsets else None
+            observer['image_slide_bytes'] = slide
+            if slide is None:
+                observer['collection_valid'] = False
+                observer['symbol_error'] = 'image and guest text symbols could not be aligned'
+            counts = Counter()
+            for rip in rips:
+                index = bisect.bisect_right(starts, rip)-1
+                name = names[index] if index >= 0 else ''
+                bounds = definitions.get(name)
+                valid = (slide is not None and bounds and starts[index] == bounds[0]+slide
+                         and rip < starts[index]+bounds[1])
+                counts[name if valid else hex(rip)] += 1
+            with (out/'kernel-profile.csv').open('w') as stream:
+                writer = csv.writer(stream)
+                writer.writerow(('symbol', 'samples'))
+                writer.writerows(counts.most_common())
+            observer['user_or_unknown_samples'] = sum(n for name,n in counts.items() if name.startswith('0x'))
+            observer['collection_valid'] = observer['sampling_valid'] and slide is not None
+            observer['symbolization_status'] = 'complete'
+        else:
+            observer['symbolization_status'] = 'unavailable'
+    except Exception as error:
+        observer['collection_valid'] = False
+        observer['symbolization_status'] = 'failed'
+        observer['symbol_error'] = repr(error)
+        raise
+    finally:
+        (out/'kernel-profile.json').write_text(json.dumps(observer, indent=2)+'\n')
+    if not observer['collection_valid']:
+        raise ValueError('kernel profile incomplete; raw artifacts retained')
 
 
 def read(raw, name):
@@ -284,7 +403,16 @@ def measure_application(a, loader=None):
         path.write_text(properties(records, a.operations, name))
         files[path.name] = path
     worker = out/'database-worker.sh'
-    worker.write_text(DATABASE_WORKER)
+    worker_script = DATABASE_WORKER
+    if getattr(a, 'profile_kernel', False):
+        point = '/bin/busybox cat /proc/uptime > /output/database-start.uptime\n'
+        worker_script = worker_script.replace(point,
+            '/bin/busybox cat /proc/kallsyms > /output/profile-kallsyms\n'+point+
+            '/bin/busybox echo USECASE_PROFILE_DATABASE_START > /dev/console\n')
+        point = '/bin/busybox cat /proc/uptime > /output/database-end.uptime\n'
+        worker_script = worker_script.replace(point, point+
+            '/bin/busybox echo USECASE_PROFILE_DATABASE_END > /dev/console\n')
+    worker.write_text(worker_script)
     files[worker.name] = worker
     if a.policy:
         loader = loader or current_loader(out)
@@ -294,18 +422,23 @@ def measure_application(a, loader=None):
         package = (work/('aot-'+a.policy)/'package' if a.image == 'aot' else
                    work/('original/package' if a.policy == 'original' else 'package'))
         files.update({'candidate/'+p.name: p.resolve() for p in package.iterdir() if p.is_file()})
-    script = launch(a.case, a.duration, a.observe_files, a.read_ahead_kb, a.policy)
+    script = launch(a.case, a.duration, a.observe_files, a.read_ahead_kb, a.policy, getattr(a, "profile_kernel", False))
     (out/'launch.sh').write_text(script)
     subprocess.run(['sh','-n',out/'launch.sh'], check=True)
     record_inputs(a.tree, out, 4, extra=[Path(__file__),out/'launch.sh',*files.values()])
     disk = out/'database.ext4'
     with disk.open('xb') as stream: stream.truncate(8*1024**3)
     subprocess.run(['mkfs.ext4','-q','-F',disk], check=True)
-    guest(out/'staging', out, a.tree/'inputs'/(a.image+'.bzImage'), files,
-          script, 'guest', memory_mib=2048, cpus=4, timeout_seconds=3600,
-          extra_qemu_args=('-cpu',a.cpu,
-                           '-drive','if=virtio,format=raw,cache=none,file='+str(disk)),
-          retire_staging=True)
+    def boot(extra=(), callback=None):
+        guest(out/'staging', out, a.tree/'inputs'/(a.image+'.bzImage'), files,
+              script, 'guest', memory_mib=2048, cpus=4, timeout_seconds=3600,
+              extra_qemu_args=('-cpu',a.cpu,
+                               '-drive','if=virtio,format=raw,cache=none,file='+str(disk))+extra,
+              on_serial=callback, retire_staging=True)
+    if getattr(a, 'profile_kernel', False):
+        profile_application(out, a.duration, boot, a.tree/'inputs'/(a.image+'.vmlinux'))
+    else:
+        boot()
     return summarize_application(a)
 
 
@@ -322,7 +455,8 @@ def summarize_application(a):
     else:
         metrics += [('redis',*row) for row in redis_metrics(raw)]
     metrics += overlap_metrics(raw, 'redis' if a.case == 'q2' else 'peer')
-    report = out/('diagnostic.csv' if a.observe_files else 'baseline.csv')
+    profiled = (out/'kernel-profile.json').is_file()
+    report = out/('diagnostic.csv' if a.observe_files or profiled else 'baseline.csv')
     with report.open('w') as stream:
         w=csv.writer(stream);w.writerow(('case','image','policy','application','metric','value','unit'))
         w.writerows((a.case,a.image,a.policy or 'unpublished',*row) for row in metrics)
@@ -334,6 +468,7 @@ def summarize_application(a):
     print('Application run completed; policy='+(a.policy or 'unpublished')+
           ', publication scope=database cgroup when a policy is selected.')
     if a.observe_files: print('File tracing enabled: diagnostic rates include observer overhead.')
+    if profiled: print('Kernel RIP sampling enabled: diagnostic rates include observer overhead.')
     print(report.read_text())
     return receipt
 
@@ -371,6 +506,8 @@ def main():
     p.add_argument('--run', required=True)
     p.add_argument('--observe-files', action='store_true',
                    help='untimed diagnostic: capture existing filemap/readahead tracepoints')
+    p.add_argument('--profile-kernel', action='store_true',
+                   help='diagnostic: sample an overlap prefix via the existing QMP sampler')
     p.add_argument('--records', type=int, default=2000000)
     p.add_argument('--operations', type=int, default=2000000)
     p.add_argument('--duration', type=int, default=60)
