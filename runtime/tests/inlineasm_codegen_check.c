@@ -74,9 +74,9 @@ static unsigned long fidelity_input(unsigned int index, uint64_t *seed)
 	*seed ^= *seed << 13; *seed ^= *seed >> 7; *seed ^= *seed << 17;
 	return *seed;
 }
-/* These internal JIT modes match kernel/include/linux/filter.h. A raw
- * trusted fixture tests the exception destination without relying on allocator
- * choices or verifier rewrites to happen to choose the sixth register.
+/* Supply ordinary load instructions under the existing untrusted pointer
+ * contract, then inspect the kernel-produced probe instruction before running.
+ * The fixed destination tests the JIT independently of allocator choices.
  */
 static int check_probe_register(int device)
 {
@@ -91,25 +91,29 @@ static int check_probe_register(int device)
 	btf__add_func_param(types,"input",pointer);
 	fn.type_id = btf__add_func(types,"probe_register",BTF_FUNC_GLOBAL,proto);
 	btf__add_decl_tag(types,"bpf:stack-args:0:0:0:8",fn.type_id,-1);
+	btf__add_decl_tag(types,"arg:untrusted",fn.type_id,0);
+	btf__add_decl_tag(types,"arg:nonnull",fn.type_id,0);
 	if (btf__load_into_kernel(types)) {btf__free(types); return 1;}
 	for (unsigned int mode=0; mode<sizeof(sizes); mode++) {
 		char log[32768] = {};
-		unsigned int frame = 0;
+		struct bpf_insn translated[8] = {};
 		struct bpf_insn code[] = {
 			{.code=BPF_ALU64|BPF_MOV|BPF_K,.dst_reg=12,.imm=-1},
-			{.code=BPF_LDX|sizes[mode]|(mode<4?probe_mem:probe_memsx),.dst_reg=12,.src_reg=1},
+			{.code=BPF_LDX|sizes[mode]|(mode<4?BPF_MEM:BPF_MEMSX),.dst_reg=12,.src_reg=1},
 			{.code=BPF_ALU64|BPF_MOV|BPF_X,.dst_reg=0,.src_reg=12},
 			{.code=BPF_JMP|BPF_EXIT},
 		};
 		LIBBPF_OPTS(bpf_prog_load_opts,opts,
-			.prog_flags=BPF_F_EBPFOS_COMPONENT|BPF_F_TRUSTED_KERNEL,
+			.prog_flags=BPF_F_EBPFOS_COMPONENT,.expected_attach_type=BPF_TRACE_REPLACE,
 			.prog_btf_fd=btf__fd(types),.func_info=&fn,.func_info_cnt=1,
-			.func_info_rec_size=sizeof(fn),.trusted_stack_sizes=&frame,
-			.trusted_stack_size_cnt=1,.log_level=1,.log_buf=log,.log_size=sizeof(log));
-		int fd=bpf_prog_load(BPF_PROG_TYPE_RAW_TRACEPOINT,"probe_register","GPL",code,4,&opts);
-		struct bpf_prog_info info={}; uint32_t length=sizeof(info);
+			.func_info_rec_size=sizeof(fn),.log_level=1,.log_buf=log,.log_size=sizeof(log));
+		int fd=bpf_prog_load(BPF_PROG_TYPE_TRACING,"probe_register","GPL",code,4,&opts);
+		struct bpf_prog_info info={.xlated_prog_len=sizeof(translated),
+			.xlated_prog_insns=(uintptr_t)translated}; uint32_t length=sizeof(info);
 		if (fd<0 || bpf_prog_get_info_by_fd(fd,&info,&length) ||
-		    !info.jited_prog_len || info.tier!=BPF_PROG_TIER_TRUSTED) {
+		    !info.jited_prog_len || info.tier!=BPF_PROG_TIER_VERIFIED ||
+		    translated[1].code!=(BPF_LDX|sizes[mode]|(mode<4?probe_mem:probe_memsx)) ||
+		    translated[1].dst_reg!=12) {
 			printf("probe-register mode=%u load-failed error=%d log=%s\n",mode,errno,log);
 			failed=1; if(fd>=0)close(fd); continue;
 		}

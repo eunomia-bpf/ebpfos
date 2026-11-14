@@ -71,7 +71,7 @@ static long check(struct file *file, unsigned int command, unsigned long argumen
 		if (!strcmp(request.name, cases[index].name)) break;
 	if (!command && index == ARRAY_SIZE(cases)) return -ENOENT;
 #ifndef INLINEASM_AOT
-	program = bpf_prog_get_type(request.fd, !command && request.native_abi ?
+	program = bpf_prog_get_type(request.fd, command || request.native_abi ?
 		BPF_PROG_TYPE_TRACING : BPF_PROG_TYPE_RAW_TRACEPOINT);
 	if (IS_ERR(program)) return PTR_ERR(program);
 #endif
