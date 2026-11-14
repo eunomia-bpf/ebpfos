@@ -134,6 +134,9 @@ def main():
                              'no checkout is available in the container, so the same binaries '
                              'that produced an earlier result are the ones re-run')
     parser.add_argument('--timeout', type=int, default=60)
+    parser.add_argument('--arms', default='native,aot',
+                        help='arms to boot; a run of one arm reports its return codes and '
+                             'writes no differences, because agreement needs both')
     args = parser.parse_args()
     tree, out = args.tree.resolve(), args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -175,8 +178,12 @@ def main():
     files.update({'ltp/' + name: path for name, path in zip(names, binaries)})
     script = launch(names, args.timeout)
     subprocess.run(['bash', '-n'], input=script, text=True, check=True)
+    arms = [a.strip() for a in args.arms.split(',') if a.strip()]
+    unknown = set(arms) - {'native', 'aot'}
+    if unknown:
+        raise SystemExit('unknown arm(s): %s' % ', '.join(sorted(unknown)))
     collected, incomplete = {}, {}
-    for arm in ('native', 'aot'):
+    for arm in arms:
         work = out / ('work-' + arm)
         work.mkdir(exist_ok=True)
         # An arm that panics before userspace raises 'guest incomplete' from
@@ -202,19 +209,24 @@ def main():
                     return ''
             arm_results[name] = (member('rc').strip(), verdicts(member('out')))
         collected[arm] = arm_results
+    # Agreement needs both arms. With one arm there is nothing to compare, so
+    # 'same' is left empty rather than being computed against a missing arm -
+    # which would call every case different and exit 1 on a healthy run.
+    both = {'native', 'aot'} <= set(collected)
     rows, differences = [], []
     for name in names:
-        native = collected['native'][name]
+        native = collected.get('native', {}).get(name, ('absent', []))
         aot = collected.get('aot', {}).get(name, ('absent', []))
         # A case's verdicts are a set, not a sequence: mkdir09 runs its steps
         # from several threads, so the same six TPASS lines arrive in a
         # different order on each kernel (measured 2026-11-13). The exit code
         # is compared exactly and the verdict lines as a multiset.
+        agrees = (native[0], sorted(native[1])) == (aot[0], sorted(aot[1])) if both else ''
         row = dict(case=name, native_rc=native[0], aot_rc=aot[0],
                    native_lines=len(native[1]), aot_lines=len(aot[1]),
-                   same=(native[0], sorted(native[1])) == (aot[0], sorted(aot[1])))
+                   same=agrees)
         rows.append(row)
-        if (native[0], sorted(native[1])) != (aot[0], sorted(aot[1])):
+        if both and not agrees:
             differences.append(dict(row,
                                     only_native=' | '.join(sorted(set(native[1]) - set(aot[1])))[:400],
                                     only_aot=' | '.join(sorted(set(aot[1]) - set(native[1])))[:400]))
@@ -229,8 +241,18 @@ def main():
                                                     'aot_lines', 'same', 'only_native', 'only_aot'])
         writer.writeheader()
         writer.writerows(differences)
-    print('cases %d identical %d differing %d' % (len(rows), sum(r['same'] for r in rows), len(differences)))
-    return 0 if not differences else 1
+    if both:
+        print('cases %d identical %d differing %d'
+              % (len(rows), sum(r['same'] for r in rows), len(differences)))
+        return 0 if not differences else 1
+    # One arm: report what it produced, and count the cases it reached at all.
+    for arm in arms:
+        got = collected.get(arm, {})
+        counts = {}
+        for name in names:
+            counts[got.get(name, ('absent', []))[0]] = counts.get(got.get(name, ('absent', []))[0], 0) + 1
+        print('%s rc counts %s' % (arm, ' '.join('%s:%d' % kv for kv in sorted(counts.items()))))
+    return 0 if arms and all(collected.get(a) for a in arms) else 1
 
 
 if __name__ == '__main__':
