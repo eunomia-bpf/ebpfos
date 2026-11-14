@@ -97,6 +97,21 @@ selection of a struct_ops table is a different path
 (`ebpfos_operations_for_object`), needs `CONFIG_EBPFOS_AUTOBIND`, and is the
 mechanism the next step switches on.
 
+## Results
+
+`results.csv` holds every run. The last two rows are the probe:
+
+| run | read shape | switched | sibling |
+| --- | --- | --- | --- |
+| 06 | one open, 1 MiB twice | 0/0 of 20 | 0/0 of 20 |
+| 07 | one open, 8 KiB twice + 20 ms | 4/4 of 20 | 4/4 of 20 |
+
+Job 07 is the important row. Both sides report the indication, and they report
+it **in the same repetitions with the same counts** (`switched 0 0 2` beside
+`sibling 0 0 2`, and so on for all 20). Two sides of a published version
+difference cannot agree on every repetition, so neither ran the replacement.
+That is the measurement behind the chain above.
+
 ## Running it
 
     python3 -m tools.jobs submit --kvm --lane CORE --memory-gib 6 -- \

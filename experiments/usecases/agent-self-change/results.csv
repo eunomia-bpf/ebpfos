@@ -1,0 +1,8 @@
+run,probe,read_shape,buffer_kb,reps_switched,reps_sibling,lost_first_switched,lost_second_switched,lost_first_sibling,lost_second_sibling,linked,restored,publication_attempted,execution_tier,note
+agent-ring-01,none,head -c 200000 prefix,128,0,0,0,0,0,0,,,false,,hung at bare wait (writers never exit)
+agent-ring-02,none,head -c 200000 prefix,128,8,8,0,0,0,0,3,3,true,trusted,prefix of a 16705-entry buffer; 1298 lines per read
+agent-ring-03,none,full cat,128,10,10,1,0,2,0,3,3,true,trusted,first [LOST EVENTS] seen; 8715/16506 entries
+agent-ring-04,none,full cat,32,30,30,2,0,1,0,3,3,true,trusted,2270/16484 entries
+agent-ring-05,none,full cat + 10ms,8,30,30,0,0,0,0,3,3,true,trusted,buffer drained: 722/16034 entries
+agent-ring-06,tworead,one open 1MiB x2,32,20,20,0,0,0,0,3,3,true,trusted,one read drained the buffer; no indication
+agent-ring-07,tworead,one open 8KiB x2 + 20ms,32,20,20,4,4,4,4,3,3,true,trusted,identical per-repetition pairs on both sides
