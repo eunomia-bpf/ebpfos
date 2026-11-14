@@ -1,0 +1,64 @@
+# A base change must invalidate every stage that reads it
+
+Found 2026-11-14, jobs 839 and 841.
+
+## The trap
+
+`tools/aot/lower_unit.py` generated one make edge per lowering stage, and named
+`$(NATIVE)` (`inputs/native.vmlinux`) as a prerequisite of exactly one of them,
+`kernel-globals`. But `lower_stage.runner()` points the lowering run's
+`native-image/vmlinux` at `$(NATIVE)` for **every** stage, and every compiler
+stage's environment carries `EBPFOS_TYPE_BTF` or `EBPFOS_NATIVE_BUILD_TREE`
+from it (codegen takes it as `--type-btf`).
+
+So when another lane relinked the base at 09:21, only `kernel-globals` and its
+successors re-ran. Every other stage's `lowered.bc` kept the previous base's
+type information, and the link produced an image that booted and then could not
+load a single component:
+
+```
+libbpf: extern (var ksym) 'kmalloc_caches': incompatible types,
+        expected [465] array , but kernel has [9024] array
+pipeline bug: load 3/object-0.o: Invalid argument (-22)
+```
+
+All four definitions of the composition run classified as pipeline bugs, every
+phase returned rc=0, and nothing published. The image's own boot check passed,
+so the fault only appeared in the first run that used a component.
+
+## The rule
+
+A stage depends on the base exactly when its recipe names it. Derive that from
+the recipe the pipeline already produced, do not assert it over the pipeline:
+
+```python
+named = definition.get('environment', {})
+if name == 'codegen' or any(key.startswith('EBPFOS_NATIVE') or key == 'EBPFOS_TYPE_BTF'
+                             for key in named):
+    features += ' $(NATIVE)'
+```
+
+`codegen` must be named explicitly because it takes the base as a flag rather
+than through the environment.
+
+## The second half: do not `touch` a generated include
+
+`$(T)/units/stages.mk` depends on `$(T)/src/index.json`, which `extract`
+touches on every pass, and the rule ended with `touch $@`. make restarts when
+an included makefile's mtime moves, so a pipeline run looped for ever:
+
+```
+regenerate rules -> touch -> restart -> extract -> touch index -> regenerate
+```
+
+Job 841 sat in that loop for 20 minutes with no unit producing anything. The
+`touch` is redundant: `write_if_changed` already moves the mtime exactly when
+the content differs, which is the only time a restart is wanted.
+
+## How to recognise it
+
+- The image boots and the boot receipt says `passed: true`, but a component
+  run publishes nothing and its loader log has only two lines.
+- `inputs/native.vmlinux` is newer than the units' `lowered.bc`.
+- A pipeline step repeats "make... Entering/Leaving" with no unit stamps
+  advancing.
