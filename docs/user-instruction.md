@@ -1937,3 +1937,5 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-14 13:25Z: "再看看全文的故事和系统怎么做, 还差啥? 我们之前定的故事是啥? 我们不是有一个 story 文本吗? 投稿之前还要做啥"
 
 - 2026-11-14 13:30Z (on the coordinator's case-study ideas): "问题是你说的还是把某样东西换了一下." / "不应该从原有的功能出发想改进版本吧?" / "应该从真实的需求出发思考啥做不到的, 我不要你这几个例子"
+
+- 2026-11-14 13:40Z (on the mixed-criticality need): "这个我很喜欢!! 记住"
