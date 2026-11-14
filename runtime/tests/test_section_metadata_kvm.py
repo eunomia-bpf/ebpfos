@@ -59,7 +59,7 @@ def prepare_source_constant_pool(folder, *, control=False):
     from tools.aot.census import prepare as package
     from tools.aot.prepare_image_inputs import prepare as bind
     source = folder/'constant.c'
-    source.write_text('static const unsigned long values[]={5,17,31,63};\n'
+    source.write_text('static const unsigned char values[]={5,17,31,63};\n'
         '__attribute__((noinline)) unsigned long root(unsigned long n) {'
         'return values[n&3]^(n*13); }\n'+
         ('unsigned long control(unsigned long n){return n+1;}\n' if control else ''))
@@ -76,7 +76,7 @@ def prepare_source_constant_pool(folder, *, control=False):
     # the existing root-local source authority must still win.
     (unit/'source.bc').hardlink_to(unit/'lowered.bc')
     ir = subprocess.check_output(['llvm-dis-18', unit/'lowered.bc', '-o', '-'], text=True)
-    declaration = '@values = external constant [4 x i64], section ".ksyms"'
+    declaration = '@values = external constant [4 x i8], section ".ksyms"'
     import re
     ir, replaced = re.subn(r'^@values =[^\n]*', declaration, ir, count=1, flags=re.M)
     assert replaced == 1
@@ -84,7 +84,7 @@ def prepare_source_constant_pool(folder, *, control=False):
     subprocess.run(['llvm-as-18', lowered, '-o', unit/'imported.bc'], check=True)
     (unit/'imported.bc').replace(unit/'lowered.bc')
     other_source = folder/'other-values.c'
-    other_source.write_text('static const unsigned long values[]={99,101,103,107};\n'
+    other_source.write_text('static const unsigned char values[]={99,101,103,107};\n'
         'unsigned long other_values(unsigned long n){return values[n&3];}\n')
     other_ir = folder/'other-values.bc'
     subprocess.run(['clang-18', '-target', 'bpf', '-O1', '-g', '-emit-llvm', '-c',
