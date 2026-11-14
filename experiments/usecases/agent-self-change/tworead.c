@@ -146,8 +146,15 @@ int main(int argc, char **argv)
 		printf("%s %d %ld %s\n", tag, i, lost, cpus[0] ? cpus : "-");
 		fflush(stdout);
 
+		/* The reader must consume SLOWER than the writer produces, or it
+		 * can never be lapped. This run's writer emits ~6,700 entries/s
+		 * (15,845 written over ~2.4 s) and a 4 KB step holds ~100
+		 * entries, so a 5 ms pause would make the reader ~20,000/s and it
+		 * would hold the head forever -- which is what job 944 reported
+		 * with 0 of 200 steps. 50 ms puts it near 2,000/s, so the
+		 * 2,319-entry buffer laps it within about half a second. */
 		{
-			struct timespec rest = {0, 5 * 1000 * 1000};
+			struct timespec rest = {0, 50 * 1000 * 1000};
 			nanosleep(&rest, NULL);
 		}
 		
