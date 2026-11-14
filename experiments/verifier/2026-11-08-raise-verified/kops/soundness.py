@@ -68,7 +68,21 @@ def register_zero(line):
 def exits(log):
     states, r0 = [], None
     frame, unsupported = 0, set()
+    validating = False
+    saw_validation = False
     for line in log.splitlines():
+        validation = re.match(r"Validating .* func#([0-9]+)\.\.\.", line)
+        if validation:
+            saw_validation = True
+            validating = validation[1] == "0"
+            r0, frame = None, 0
+            if not validating:
+                unsupported.add("subprogram trace requires a separate frame model")
+            continue
+        # The earlier topology, stack-use and liveness dumps contain EXITs too,
+        # but no register facts. Only do_check's validation trace is evidence.
+        if not validating:
+            continue
         tag = re.search(r"\bframe([0-9]+):", line)
         if line.startswith("from "):
             frame = int(tag[1]) if tag else 0
@@ -88,6 +102,8 @@ def exits(log):
                 unsupported.add("exit without a scalar R0 state")
             elif r0 not in states:
                 states.append(r0.copy())
+    if not saw_validation:
+        unsupported.add("missing state-validation trace")
     return states, sorted(unsupported)
 
 
