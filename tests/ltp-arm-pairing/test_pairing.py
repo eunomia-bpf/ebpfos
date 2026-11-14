@@ -430,3 +430,27 @@ def test_judge_exits_two_when_nothing_could_decide(tmp_path):
     result = _judge(tmp_path)   # no scoped.csv at all
     assert result.returncode == 2, result.stdout
     assert 'unknown' in result.stdout
+
+
+# The witness's metadata reads must happen inside the same lease as the guest,
+# or a rebuild completing while the runner waits leaves a task context from the
+# previous Native beside a guest booted from a newly named image.
+
+def test_witness_metadata_is_read_under_the_same_lease_as_the_guest(tmp_path, monkeypatch):
+    import importlib.util, sys, io, contextlib, json, ast
+    source = (ROOT / 'experiments' / 'usecases' / 'component-composition' / 'scoped.py').read_text()
+    tree = ast.parse(source)
+    # Locate the with-block that holds guest(), then require the metadata
+    # assignment and the images.json write inside that same block.
+    found = None
+    for node in ast.walk(tree):
+        if isinstance(node, ast.With) and any(
+                isinstance(i.context_expr, ast.Call) and
+                getattr(i.context_expr.func, 'id', '') == 'file_lock' for i in node.items):
+            body = ast.dump(node)
+            if 'guest' in body and 'images.json' in body:
+                found = node
+    assert found is not None, 'no lock block holds both the guest and the identity'
+    inside = ast.dump(found)
+    assert 'task_context' in inside, 'the witness metadata is read outside the lease'
+    assert 'struct_members' in inside, 'struct_members is read outside the lease'

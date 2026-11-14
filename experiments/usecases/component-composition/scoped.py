@@ -755,17 +755,6 @@ def main():
     (out/'launch.sh').write_text(script)
     (out/'pair.json').write_text(args.pair.read_text())
     observer = JitObservation(out/'gdb', out) if args.witness else None
-    if observer is not None:
-        # The image's own `current_task` percpu offset and its BTF's
-        # task_struct.comm offset: with both, the witness says which task
-        # executed the version, so a deferred context (a worker or RCU
-        # thread) is distinguishable from the application itself.
-        from tools.aot.tasks import struct_members
-        observer.task_context = dict(
-            percpu_offset=current_task_offset(tree),
-            comm_offset=struct_members(
-                tree/'inputs/native.vmlinux',
-                dict(task_struct=['comm']))['task_struct.comm'])
     buffer, active = b'', ''
     def serial(process, data):
         nonlocal buffer, active
@@ -809,6 +798,21 @@ def main():
     # rebuild resuming after the baseline would otherwise replace the image
     # between the identity read and the guest (KOPS, 2026-11-14).
     with file_lock(tree/'.lock', fcntl.LOCK_SH):
+        if observer is not None:
+            # The image's own `current_task` percpu offset and its BTF's
+            # task_struct.comm offset: with both, the witness says which task
+            # executed the version, so a deferred context (a worker or RCU
+            # thread) is distinguishable from the application itself.
+            # Read HERE, inside the lease and before the image is named: a
+            # rebuild that completes while this runner waits for the lock would
+            # otherwise leave the task context from the previous Native beside a
+            # guest booted from the newly identified image (KOPS, 2026-11-14).
+            from tools.aot.tasks import struct_members
+            observer.task_context = dict(
+                percpu_offset=current_task_offset(tree),
+                comm_offset=struct_members(
+                    tree/'inputs/native.vmlinux',
+                    dict(task_struct=['comm']))['task_struct.comm'])
         image = tree/'inputs'/'aot.bzImage'
         stat = image.stat() if image.is_file() else None
         (out/'images.json').write_text(json.dumps(dict(aot=dict(
