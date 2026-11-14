@@ -95,7 +95,11 @@ that scope cannot help.
 
 Compare with Native's existing device readahead setting of 16 KiB, applied
 before files open, as the runnable tuning alternative; record the actual
-setting in every guest. A benefit over default that the device control matches
+setting in every guest. The tracked metrics also extract actual device readahead
+and timed pgpgin, major-fault and file-refault deltas before integrity scans.
+The device control also changes pread readahead, whereas this candidate changes
+only the mapped-file normal read-around branch and retains asynchronous policy.
+A benefit over default that the device control matches
 is a policy benefit with file scope, not a new readahead algorithm. This kernel's
 process_madvise_remote_valid accepts COLD, PAGEOUT, WILLNEED and COLLAPSE, so
 remote MADV_RANDOM on an already-running unmodified database is not a supported

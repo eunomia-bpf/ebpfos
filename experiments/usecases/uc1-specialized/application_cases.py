@@ -300,6 +300,17 @@ def overlap_metrics(raw, peer_name):
     return rows
 
 
+def storage_metrics(raw):
+    """Guest counters bracket only the timed reads, before integrity scans."""
+    before, after = (dict(line.split() for line in read(raw, 'vmstat-'+edge).splitlines())
+                     for edge in ('before', 'after'))
+    rows = [('device_read_ahead', int(read(raw,'read-ahead-kb').strip()), 'KiB')]
+    for key, unit in (('pgpgin','KiB'), ('pgmajfault','faults'),
+                      ('workingset_refault_file','pages')):
+        rows.append((key, int(after[key])-int(before[key]), unit))
+    return rows
+
+
 def application_series(raw, out, case):
     """Retain upstream interval/cumulative semantics without merging percentiles."""
     rows = []
@@ -483,6 +494,7 @@ def summarize_application(a):
     else:
         metrics += [('redis',*row) for row in redis_metrics(raw)]
     metrics += overlap_metrics(raw, 'redis' if a.case == 'q2' else 'peer')
+    metrics += [('kernel',*row) for row in storage_metrics(raw)]
     application_series(raw, out, a.case)
     profiled = (out/'kernel-profile.json').is_file()
     report = out/('diagnostic.csv' if a.observe_files or profiled else 'baseline.csv')
