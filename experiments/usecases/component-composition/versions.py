@@ -109,12 +109,31 @@ def build(tree, out, path, names, candidate_text, label):
     # them is what turns program.o into a loadable body. Without it the
     # packaged object is a 124-byte stub with LBB labels and no function
     # (measured 2026-11-12), which the loader refuses with -EINVAL.
+    # Pools are not the only thing to bind. A unit's KOperation calls carry the
+    # source image's BTF ids, and the guest resolves them through the BTF the
+    # compiled image carries, which numbers them differently: one operation in
+    # this package is 71220 in the source and 53435 in the image, and 71220 is
+    # `kref_put` there. `find_kfunc_desc` then returns a descriptor that is not
+    # a KOperation and `bpf_prog_kop_requirements` refuses it with a bare
+    # -EFAULT (kernel/bpf/verifier.c:3224-3233), which reaches the loader as
+    # -14 with no verifier message. Re-emitting through relocate() with the
+    # image's own numbering is what version.py does.
+    from tools.aot.bind_koperations import relocate
     from tools.aot.constant_pools import pool
+    from tools.toolchain import path as tool_path
+    numbering = subprocess.run([str(tool_path('koperation-ids')),
+                                str(tree/'inputs/native.btf'), str(tree/'inputs/aot.vmlinux')],
+                               capture_output=True, text=True, check=True).stdout
+    bindings = {int(row['old_id']): {key: int(value) for key, value in row.items()}
+                for row in csv.DictReader(numbering.splitlines())}
     bound = []
     for entry in entries:
         emitted = Path(entry['object'])
+        relocated = emitted.parent/'relocated.tmp.o'
+        relocate(emitted, relocated, bindings, codegen=tree/'compiler/bpf-codegen',
+                 pool_namespace=emitted.parent.name)
         out_o = emitted.parent/'bound.o'
-        present = pool(emitted, out_o, emitted.parent/'constants.o')
+        present = pool(relocated, out_o, emitted.parent/'constants.o')
         bound.append({**{key: value for key, value in entry.items() if key != 'constant_pool'},
                       'tier': 'verified', 'object': str(out_o),
                       **({'constant_pool': str(emitted.parent/'constants.o')} if present else {})})
