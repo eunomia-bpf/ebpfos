@@ -45,7 +45,11 @@
  * every repetition reported 0 and 0). */
 /* One s_next chain per step: small enough that a step reports the first
  * indication it meets rather than consuming a whole buffer. */
-#define STEP 4096u
+/* Small on purpose: a read CONSUMES the entries it returns, so a large step both
+ * advances the iterator and empties the buffer the writer needs to fill in order
+ * to lap it. 512 bytes is a few dozen entries -- negligible against a writer
+ * producing ~6,600 entries/s. */
+#define STEP 512u
 
 /* Count "[LOST EVENTS]" occurrences and append the CPU number of each to `cpus`
  * as a comma-joined list, so a repeated report from one CPU is visible. */
@@ -146,15 +150,21 @@ int main(int argc, char **argv)
 		printf("%s %d %ld %s\n", tag, i, lost, cpus[0] ? cpus : "-");
 		fflush(stdout);
 
-		/* The reader must consume SLOWER than the writer produces, or it
-		 * can never be lapped. This run's writer emits ~6,700 entries/s
-		 * (15,845 written over ~2.4 s) and a 4 KB step holds ~100
-		 * entries, so a 5 ms pause would make the reader ~20,000/s and it
-		 * would hold the head forever -- which is what job 944 reported
-		 * with 0 of 200 steps. 50 ms puts it near 2,000/s, so the
-		 * 2,319-entry buffer laps it within about half a second. */
+		/* The pause must exceed the buffer's TURNOVER time, or the writer
+		 * never writes more than the buffer holds and the reader is never
+		 * passed. Arithmetic from the run's own counters, which is why
+		 * every earlier pause failed:
+		 *
+		 *   8 KB buffer holds 690 entries; 15,816 written in ~2.4 s
+		 *   -> ~6,600 entries/s -> a full turnover takes ~105 ms.
+		 *
+		 * A 50 ms pause let the writer add ~330 entries to a 690-entry
+		 * buffer, half a lap (job 946), and at 32 KB it added ~330 to
+		 * 2,300, a seventh (job 945). 200 ms guarantees ~1,300 entries
+		 * against 690, i.e. a lap and a half, so rb_iter_head_event
+		 * reaches `iter->head > commit - 8` and sets missed_events. */
 		{
-			struct timespec rest = {0, 50 * 1000 * 1000};
+			struct timespec rest = {0, 200 * 1000 * 1000};
 			nanosleep(&rest, NULL);
 		}
 		
