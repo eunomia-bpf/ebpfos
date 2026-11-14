@@ -96,6 +96,11 @@ Native arm, **exactly two return codes changed and neither regressed**:
 | `ftruncate04` | `2` (TBROK) | `32` (TCONF) | config now parses; the option it wants, `CONFIG_MANDATORY_FILE_LOCKING`, is genuinely undefined |
 
 The other 212 cases are identical, so the additions cost nothing elsewhere. The
+One standing caveat from the coordinator, 2026-11-14: the verifier totals for
+boots from 2026-11-13 05:58 onward are **provisional** until the post-fix final
+confirmation, so any figure in this file that rests on them is quoted as
+provisional rather than final.
+
 `ftruncate04` movement is the honest kind: it changed from "cannot read the
 config" to "the config says this option is off", which is LTP's own verdict on
 the kernel rather than on the guest.
@@ -119,12 +124,17 @@ cases the aot arm never reached.
 comparison it could not make: `0:199 1:1 139:1 2:6 32:7` over 214 cases. It also
 records the image it ran - `native.bzImage`, 4,690,944 bytes at
 2026-11-13T22:58:57+00:00 - which is the one thing the earlier runs could not say.
+That timestamp is a real rebuild by KOPS's job 785 (339 s) on `d33dba43bd`,
+followed by the fixed38 and REP/fidelity gates; the 18:59 image was job 751 on
+`d8a1b60a96`. Both are 4,690,944 bytes, and the same size establishes nothing
+about content, so the producers are named rather than the size being read as one.
 
 Differing from the 15:13 Native arm in three cases, two of them the intended
 fixes (`chmod07` 2->0, `ftruncate04` 2->32). The third, `writev03` 0->2, is a
 timeout: its own output says `TBROK: Test killed! (timeout?)` under the 60-second
-per-case limit, with no failure line. It is load, not a kernel difference, and
-the next run will say whether it recurs.
+per-case limit, with no failure line. It is a timeout under this run's
+conditions; host load is a plausible explanation, not an isolated diagnosis, so
+neither a kernel difference nor load is asserted, and no rerun is spent on it.
 
 So the honest summary of LTP on Native today is: 199 cases pass, 1 fails, 1 is
 killed by a signal, 6 report TBROK, 7 report TCONF - and the arm-versus-arm
