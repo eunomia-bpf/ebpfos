@@ -33,7 +33,10 @@ Use LevelDB with upstream YCSB C, four client threads, on an ext4 data disk.
 Change a per-file readahead version while the database remains open and busy;
 keep a second database's files on that SAME filesystem on the original
 version. Compare throughput, YCSB READ p99, actual block I/O, errors and the
-peer against Native and working fadvise/device controls. The dataset must
+peer against Native and working fadvise/device controls. The runner calls sync and drops the guest page cache AFTER load and the
+pre-run integrity scan, before starting the timed applications. This is one
+cold start followed by normal warming, not an assertion that every operation
+is cold; all arms use the same sequence and memory pressure. The dataset must
 exceed the available page cache while LevelDB's own cache is fixed. Use the
 same dataset, operation mix and budgets in every arm. Preserve all raw disks.
 
