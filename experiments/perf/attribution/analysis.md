@@ -1,13 +1,15 @@
 # Q5: steady-state application cost
 
 The question is the compiled isolation image's cost against its own Native base.
-This is a supporting measurement for M5. The ten-pair collection is complete;
-nginx's request-error criterion failed, and M5 remains unestablished.
+This is a supporting measurement for M5. The latest ten-pair cohort completes
+without request errors. Its nginx throughput cost remains 16.37%; a broad
+near-native claim remains unestablished. The earlier failed cohort is retained below.
 
 ## Method
 
-Kernel pin `23fc2d8d2d`, image built and booted by CORE job 847. Native and compiled
-images used four vCPUs pinned to host CPUs 0-3 and 2 GiB guest RAM, with the same static
+The latest cohort uses kernel pin `0c66f6c822`, built and booted by PERF job 882.
+Both cohorts use four vCPUs with a shared host affinity set of CPUs 0-3 and 2 GiB
+guest RAM, with the same static
 application bundle from successful CORE 846. Clients and servers share those vCPUs.
 Data is on tmpfs. Rates use Native/compiled; latencies use compiled/Native, so a
 cost ratio above 1 means a slowdown. The table reports medians of individual paired
@@ -21,11 +23,75 @@ ratios and full observed ranges, without dropping reversals or outliers.
   each has 25 updates, repeated 100 times: 40M UPDATE statements total. Four
   `PRAGMA integrity_check` calls follow timing. SQL parsing and user code are included.
 
-SQLite was selected explicitly because the PostgreSQL guest bundle could not
-complete initdb (missing snowball_create.sql). These data do not measure PostgreSQL,
+SQLite was selected explicitly after PostgreSQL guest bootstrap failures. Shared
+resources were repaired, but static extension loading remains a guest limitation. These data do not measure PostgreSQL,
 YCSB, shared-database contention or durable-storage throughput.
 
-## Results
+## Latest repaired-image cohort, 2026-11-14
+
+[All 70 paired metric rows](applications-pause-results.csv) retain raw rates,
+latencies and per-arm request error counters. Job 883 collected ten alternating
+pairs without interruption, 17:17:21-17:45:41 UTC. These are uninstrumented
+workload measurements; the QMP diagnostic runs are separate.
+
+| Metric | Pairs | Median cost | Full range | Pairs with request errors |
+|---|---:|---:|---:|---:|
+| nginx.requests | 10 | 1.163699x | 1.102912-1.227221x | 0 |
+| nginx.p99 | 10 | 1.016453x | 0.989770-1.050532x | 0 |
+| redis.set | 10 | 1.045395x | 0.999648-1.093395x | 0 |
+| redis.set.p99 | 10 | 1.069869x | 0.988996-1.176730x | 0 |
+| redis.get | 10 | 1.046613x | 0.969367-1.162113x | 0 |
+| redis.get.p99 | 10 | 1.100784x | 0.907720-2.100616x | 0 |
+| sqlite.updates | 10 | 1.033560x | 1.012026-1.040956x | 0 |
+
+All twenty guests and exports completed; all eighty SQLite integrity checks
+returned `ok`. Measured and warmup request checks passed, including connect,
+read, write, timeout and HTTP-status counters. Every clock readback was TSC.
+A fresh independent reviewer reproduced every raw metric, ratio, median and
+range, checked normalized QEMU commands and all recorded artifact attributes.
+nginx throughput is lower in all ten pairs. The result supports modest cost on
+Redis and SQLite and close nginx tail latency on this protocol; its nginx rate
+cost and the absence of a prespecified equivalence margin leave broad M5
+unestablished.
+
+Production rebuild 882 ran 16:06:27-17:17:21 UTC, on kernel `0c66f6c822`.
+Its candidate boot passed with the completion marker and no failure marks;
+installation followed that boot. The installed compiled image is 6,255,616 bytes
+(mtime_ns 1794676637119337428); Native is 5,006,336 bytes
+(mtime_ns 1794671206446750563). Both images, all application inputs and the
+workload launch stayed fixed throughout collection. The launch is byte-identical
+to the retained cohort. All four vCPUs share host affinity set 0-3; no exclusive
+physical cores or one-host-core-per-vCPU allocation is claimed. Concurrent queue
+job 887 was a sleeping UTC gate, not an application or build; other host activity
+and exclusivity remain unverified.
+
+The final x86 disassembly contains six exact `f3 90` PAUSE instructions in both
+Native and compiled `queued_spin_lock_slowpath`. Their body sizes are 453 and
+769 bytes. Across the standard body comparison, missing PAUSE deficits fell from
+342 instructions in 282 entries (244 functions) to two instructions in two
+entries. The remaining entries are `arch_freq_get_on_cpu` and
+`flush_tlb_mm_range`, one each; static count differences require structural
+analysis before they can be called instruction loss. This is a generic repair,
+not a replacement of the profiled function. Body counts alone do not prove
+whole-kernel semantic equivalence or per-instruction timing.
+
+Raw roots under `/workspaces/store/trees/edit-loop-native/raw/attribution/`:
+`20261114-q5-pause-v1/bodies/` retains the body report and exact qspinlock
+disassemblies; `20261114-q5-pause-v1-applications/` retains the twenty exports,
+input records, CSV, summary and independent `result-review.md`. The boot receipt
+is `raw/aot-candidate-boot/candidate-boot.json`, mtime 17:17:20.628563 UTC.
+The request revision was `ab4e391acf`; the pipeline builds the recorded checkout
+HEAD rather than checking out that revision. The PAUSE compiler changes were
+already present before the rebuild began.
+
+These new and retained measurements are separate cohorts. Native's kernel and
+artifact changed between them, so their difference does not isolate a PAUSE-only
+causal speedup. A same-workload post-repair QMP profile will check the lock-wait
+share against the earlier instrumented diagnostic.
+
+## Retained pre-repair cohort
+
+This cohort used kernel `23fc2d8d2d` and CORE image job 847.
 
 [All 70 metric rows](applications-results.csv) include per-arm connect/read/write,
 timeout and HTTP-status error counts. Counts on both nginx metric rows describe
@@ -55,7 +121,7 @@ scheduling and the colocated closed-loop clients remain competing explanations;
 the data do not isolate a register-allocation contribution. No numerical
 near-native equivalence margin was prespecified. M5 is unestablished on this cohort.
 
-## Collection and verification
+### Retained collection and verification
 
 The process family was restricted to host CPUs 0-3; this is a shared affinity set,
 not exclusive physical cores. The original collector stopped after eight accepted
@@ -132,7 +198,7 @@ ten-pair Q5 results. The sampled images are the post-860 kernel 0c66f6c822 candi
 with Native 5,006,336 bytes and compiled 6,259,712 bytes; this differs from Q5's
 original Native artifact.
 
-The proposed repair retains each MC-validated PAUSE through the existing
+The implemented repair retains each MC-validated PAUSE through the existing
 compiler_barrier hint payload 2, preserving the compiler memory clobber. It changes
 no descriptor, native-sequence lowering, runtime check or verifier rule. Fixed controls 873/874 match all 38 expected outcomes (18 verified, 20 rejected).
 Control 876 preserves zero, one and two hints in generic fixtures and all six hints
@@ -140,5 +206,6 @@ in the retained slowpath source definition, using the exact existing binding in
 each call. Independent review found no implementation blocker. Queued control 880 also compiles the retained definition through the full BPF
 backend: `units/0_2910/result.json` records `stage: compiled` with an empty error,
 and the object retains six hint-prefixed calls to the existing descriptor 71174.
-A rebuilt-image body comparison and ten alternating application pairs remain
-necessary to establish final native-code preservation and its performance effect.
+Production job 882 and paired job 883 now establish final instruction preservation
+and current Native-relative performance as reported above. A matching post-repair
+RIP profile is pending; the earlier instrumented share is not a current result.
