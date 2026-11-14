@@ -1,10 +1,50 @@
 # Native-sequence opcode proofs, 2026-11-13
 
-Status, 2026-11-14: the operator replaced the KOperation approach with the
-unmodified external kprog tool. All old-model admission gains below are withdrawn
+Current result, 2026-11-14: KOperation semantics and descriptors are restored
+from Git as new commits. Kernel `735ea92c6c` retains full-width coercion's identity,
+the disabled fact-driven rewrites for compiled definitions, and the pre-`e499668eb2`
+work budgets (32,000,000 processed instructions; 65,536 jump sequence). Parent
+`074cd40d37` restores the compiler and binding paths; `d28bdd698c` explicitly
+enables the operation objects in the existing AOT configuration. The exporter
+moves a killed verification worker's object directly to its trusted load rather
+than retrying verification.
+
+The completed recovery question is whether the restored descriptor lookup can
+handle the whole failed-export cohort without the observed guest oops. The setup
+is the sole isolation Native base in `/workspaces/store/trees/edit-loop-native`;
+job 833 records kernel `23fc2d8d2d` and the actual Native image in its `image.json`.
+The fix extends the existing cross-hook descriptor lookup to compiled kernel
+components: a SYSCALL-registered operation such as prefetch must remain available
+when the original definition is submitted through a tracing attachment type.
+Ordinary BPF hook lookup rules remain intact.
+
+| Recovery observation | Actual result | Raw evidence under the tree |
+| --- | --- | --- |
+| Enabled-state fixed controls, job 825 | 38 outcomes matched; the later full export failed | `raw/verified-source-controls-20261114T071813Z/receipt.json` |
+| Full export before descriptor repair, job 825 | 16 current guest oopses, all `bpf_prog_kop_requirements+0xf3`; no new AOT image | `raw/steps-kops-restoration-enabled-aot-20261114/`, `raw/verification-kvm/batch-*/failed-load-*` filtered from 07:11 UTC |
+| Fixed controls after repair, job 833 | Passed, 277 seconds including the incremental Native update | `raw/steps-kops-descriptor-recovery-20261114/verified-source-controls.log` |
+| Automatic union of failed export entries, job 833 | 4,998 processed: 2,403 verified; 1,727 rejected; 868 incomplete; no failed-load guest-oops directory in this replay | `raw/kops-export-recovery-descriptor-recovery-20261114/verification/entries.csv`, `cohort.json`, `image.json` |
+
+The replay completed in 946 seconds. Its verified count describes this selected
+cohort only. Incomplete labels remain incomplete, including 720 rows with no
+terminating diagnostic and zero load errno; this does not establish an image's
+verified count. Historical failed-load directories predate job 825 and are not
+additional oops shapes of that run. The restored-family soundness obligation is
+still open: matching Native and JIT outputs alone does not compare verifier
+ranges or tnum with the processor's values.
+
+The current operator contract separates labels from image bytes. CORE and PERF
+own image linking and boot; KOPS now runs verify-only and processor-fixture checks
+without an image build or tree lock. No restored AOT boot is claimed here.
+`kops/soundness.py` reads successful normal-verifier traces and concrete fixture
+returns; its initial scope is return-state range and tnum membership, while
+intermediate register, memory and full-family coverage remain pending.
+
+Historical retirement checkpoint, superseded by the restoration above: the
+operator had replaced the KOperation approach with the unmodified external kprog tool. All old-model admission gains below are withdrawn
 as current coverage claims; every historical table and raw result remains.
-The published isolation baseline remains **10,308 of 29,422** pending joint
-confirmation. **Verified by kprog: unmeasured.** Compiler-generated replacement
+At that checkpoint the published isolation baseline was **10,308 of 29,422**,
+pending joint confirmation. **Verified by kprog at that checkpoint: unmeasured.** Compiler-generated replacement
 proof bodies are outside the current task.
 
 The one cleanup removes KOperation semantics, descriptors and proof regions,
