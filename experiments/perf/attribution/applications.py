@@ -26,6 +26,7 @@ from tools.kvm_guest import guest
 SETUP = '''exec 2>/output/controller.stderr
 set -e
 export PATH=/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin
+export LUA_PATH="/usr/local/share/lua/5.1/?.lua"
 for app in mkdir chown cat cp grep seq sleep dmesg su uname; do
   if ! command -v "$app" >/dev/null 2>&1; then /bin/busybox ln -s busybox "/bin/$app"; fi
 done
@@ -186,6 +187,15 @@ def application_files(directory, apps, database):
             files['usr/local/bin/'+name]=path
     with ThreadPoolExecutor() as pool:
         list(pool.map(require_static_binary,files.values()))
+    if 'nginx' in apps:
+        module=directory/'wrk.lua'
+        if not module.is_file():
+            # CORE's existing canonical build already contains wrk's Lua module.
+            modules=list(directory.glob('_build/wrk-*/src/wrk.lua'))
+            if len(modules)!=1:
+                raise ValueError('CORE wrk Lua module missing: '+str(directory))
+            module=modules[0]
+        files['usr/local/share/lua/5.1/wrk.lua']=module
     if 'database' in apps and database=='postgres':
         share=directory/'pg-share'
         if not (share/'postgres.bki').is_file():
