@@ -99,26 +99,33 @@ int main(int argc, char **argv)
 		return 1;
 	}
 	for (i = 0; i < reps; ++i) {
+		ssize_t n;
 		long lost_first = 0, lost_second = 0;
 
-		/* Each pass must walk the WHOLE buffer. A couple of 8 KB reads
-		 * left 2,300-odd entries unread (job 940: buffer held 2,300 of
-		 * 15,944 written) so the iterator never fell behind the writer,
-		 * and the writer never had the chance to pass its head. Rewind
-		 * first: seq_lseek(0) resets index and count, so the pass starts
-		 * a fresh traversal of the same file description. */
-		lseek(fd, 0, SEEK_SET);
-		lost_first = drain(fd, buffer);
+		/* One chunk per pass, NO rewind: the reader stays behind the
+		 * writer by construction, which is the only state in which the
+		 * writer can lap the iterator and rb_iter_reset can set
+		 * missed_events. Measured both ways (jobs 940, 941): draining to
+		 * EOF keeps the iterator at the head, so a 20 ms pause adds ~160
+		 * entries to a 2,318-entry buffer and never laps it; that shape
+		 * reported 0 on both sides while a single full read taken just
+		 * before reported 1 at the buffer's tail.
+		 *
+		 * Two chunks per repetition keeps the per-pass pair the two
+		 * bodies differ about: under the buggy body the first chunk
+		 * reports and clears, the second reports nothing. */
+		n = read(fd, buffer, CHUNK);
+		if (n > 0)
+			lost_first = count_lost(buffer, (size_t)n);
 
-		/* The second pass, same description, after a pause long enough
-		 * for the writer to wrap the small buffer. Under the buggy body
-		 * the first pass already cleared missed_events, so this pass
-		 * reports nothing that the reset path set in between. */
 		{
 			struct timespec pause = {0, 20 * 1000 * 1000};
 			nanosleep(&pause, NULL);
 		}
-		lost_second = drain(fd, buffer);
+
+		n = read(fd, buffer, CHUNK);
+		if (n > 0)
+			lost_second = count_lost(buffer, (size_t)n);
 
 		printf("%s %d %ld %ld\n", tag, i, lost_first, lost_second);
 		fflush(stdout);

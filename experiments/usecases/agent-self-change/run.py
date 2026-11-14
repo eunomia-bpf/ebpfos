@@ -189,6 +189,10 @@ join_and_read() {
 $bb cat $TR/trace > /output/precheck.txt 2>/dev/null || :
 entries=$($bb grep -m1 'entries-in-buffer/entries-written:' /output/precheck.txt 2>/dev/null) || :
 if [ -n "$entries" ]; then say trace-$entries; else say trace-empty; fi
+# The reader must already be behind. The buffer holds 2,318 entries of the
+# 15,771 written in a run this shape, i.e. it came round several times; the
+# reader's first chunk should land inside that, not at an empty head.
+$bb sleep 1 2>/dev/null || :
 join_and_read switched $TR
 readers="$!"
 join_and_read sibling $TR
