@@ -3229,6 +3229,12 @@ published `scope-correctness.csv` figures stand unchanged: 2,996 rows with 0
 changed outcomes for the four-component pair, and 750 rows with 5 changed for
 the selftest pair.
 
+**Joined, not merely present.** Each `scope-correctness.csv` row was traced back
+to the `cases.csv` record it came from, on `(phase, case)`: all **2,996** and all
+**750** rows join, and every joined record has a non-empty `left_rc` and
+`right_rc`. So the comparison rests on case records that exist and carry
+results, which is what an unmeasured agreement would fail.
+
 ### The cost of composing: paired, inside one boot (job 682)
 
 Every other performance number in this project compares Native with the
