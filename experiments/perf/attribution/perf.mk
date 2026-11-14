@@ -34,4 +34,4 @@ perf-pause-controls: tools
 .PHONY: perf-unit-control
 perf-unit-control: tools
 	test -n "$(PERF_UNIT)"
-	MAKEFILES= make -f tools/aot/units.mk T=$(T) JOBS=$(JOBS) $(T)/units/$(PERF_UNIT)/result.json
+	$(PYTHON) -m tools.aot.lower_unit --compiler $(T)/compiler --native $(T)/inputs/native.vmlinux --source $(T)/src/$(PERF_UNIT).bc --unit $(T)/units/$(PERF_UNIT)
