@@ -367,6 +367,37 @@ disabled again for subsequent work and for timing. Raw trace:
 `TREE/raw/specialization/read-method-backends/20261113T201315Z/adapter/`.
 
 
+## Per-file direct-call boundary, 2026-11-14
+
+Job 600 retained ordinary method boundaries instead of inlining the tmpfs
+callback into the scalar adapter. This emits 85 BPF instruction slots with
+an 88-byte frame, against generic's 87 slots and 88-byte frame. The changed
+IR calls the external Native `shmem_file_read_iter` directly; its package
+imports no private callback body. These are network-configuration code-size
+diagnostics, not file systems performance figures.
+
+The generic arm again loads at verified tier, publishes per object, and
+passes all 12 scope, byte/error and lifetime checks. The fused specialized
+arm still returns -22 at the recorded atomic operation. The smaller direct
+boundary arm returns -13 after four instructions: its unchanged GS-based
+current-task result in R5 is nullable at the first task-field load. The
+original source-fact transport represented neither the inline assembly
+result nor its integer-to-pointer conversion, so this use lost its original
+unchecked-source precondition. This is distinct from the sixth-register
+JIT destination repair below. No specialized body executed in job 600.
+
+The existing source-path matcher now represents the unchanged assembly
+expression, signature, operands and integer-to-pointer conversion. Parallel
+host diagnostics retain equal original/unchanged facts while changed
+instructions, changed operands and narrowed addresses do not borrow the
+original fact. Readback of the actual generic and direct-boundary modules
+also records the same current-task origin. This establishes source-fact
+transport only; queued fixed verifier controls and live execution remain
+required. Raw job-600 evidence is under
+`TREE/raw/specialization/read-method-backends/20261114T064529Z/adapter/`;
+source-origin diagnostics are under
+`results/usecase-source-asm-origin-20261114/host-origin-facts/`.
+
 ## Existing sixth-register allocation, 2026-11-14
 
 Question: can the register allocator reduce frame traffic by using the existing

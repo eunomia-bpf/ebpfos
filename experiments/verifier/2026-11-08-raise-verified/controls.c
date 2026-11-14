@@ -5,6 +5,16 @@
 #define SEC(name) __attribute__((section(name), used))
 #define NOINLINE __attribute__((noinline))
 
+#ifdef SOURCE_ORIGIN_FACTS
+/* Facts only: transport unchanged assembly; altered inputs and truncation
+ * must not borrow the original's unchecked-pointer precondition. */
+NOINLINE long source_origin(unsigned long raw)
+{
+ unsigned long address;
+ __asm__(ORIGIN_ASM : "=r"(address) : "r"(raw + ORIGIN_OFFSET));
+ return *(volatile long *)(ORIGIN_NARROW ? (unsigned int)address : address);
+}
+#else
 #if CASE >= 6
 NOINLINE long read_word(volatile long *raw)
 {
@@ -205,3 +215,5 @@ SEC("syscall") int context_control(void *context)
 #endif
 }
 char LICENSE[] SEC("license") = "GPL";
+
+#endif /* SOURCE_ORIGIN_FACTS */
