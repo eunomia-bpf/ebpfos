@@ -86,10 +86,25 @@ distinguished because **neither runs the replacement body**. The chain:
    0, `ftrace_text_reserve` is never called, and nothing is written into any
    entry.
 
-`CONFIG_FUNCTION_TRACER` is off and the image has no `__mcount_loc`, so a
-ftrace-based entry patch has nothing to land on either (checked: `nm` finds no
-`ftrace_text_reserve`, so `include/linux/ftrace.h`'s `#else` inline is what
-compiled).
+`CONFIG_FUNCTION_TRACER` is off and the image has no `__mcount_loc`; `nm` finds
+no `ftrace_text_reserve`, so `include/linux/ftrace.h`'s `#else` inline compiled.
+That closes the ftrace *reservation* route only. It does NOT by itself prove
+there is no patch: `ebpfos_view_entry` (function_native.h:21) falls back to
+`address + (is_endbr ? ENDBR_INSN_SIZE : 0)`, so a private page view still gets
+an instruction address.
+
+The load-time message is also narrower than it looks. `target_btf_id` in the
+receipt is populated -- 81216, 82853, 82854 for the three functions -- so the
+LINK carries real targets even though each entry LOADED with
+`attach_btf_id = 0`. `task_view_prepare` therefore has targets, and
+`rule_prepare_view` builds a ptview whenever `changes.count` is non-zero
+(kernel_rule.c:206-215). What the load-time line establishes is that the load
+needed no trampoline, not that no entry is patched at publish time.
+
+So the honest statement before the drain measurement was: the two sides showed
+no difference, and there were two candidate causes -- no patch at all, or a
+patch bound to a scope the reader was not in. Draining the buffer separates
+them.
 
 So on this image the `kernel_rule` mechanism loads and restores correctly and
 still cannot change what a caller of a plain function executes. Per-object
