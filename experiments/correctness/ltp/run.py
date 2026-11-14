@@ -213,20 +213,34 @@ def main():
     # 'same' is left empty rather than being computed against a missing arm -
     # which would call every case different and exit 1 on a healthy run.
     both = {'native', 'aot'} <= set(collected)
-    rows, differences = [], []
+    rows, differences, unpaired = [], [], []
     for name in names:
+        # A case an arm never reached has no return code at all; a guest that
+        # died leaves an EMPTY one. Both are missing, and neither may be
+        # compared: with empty rc on both sides an incomplete pair would agree
+        # trivially and pass the whole run (KOPS, 2026-11-14).
         native = collected.get('native', {}).get(name, ('absent', []))
         aot = collected.get('aot', {}).get(name, ('absent', []))
+        native_rc = native[0] or 'absent'
+        aot_rc = aot[0] or 'absent'
         # A case's verdicts are a set, not a sequence: mkdir09 runs its steps
         # from several threads, so the same six TPASS lines arrive in a
         # different order on each kernel (measured 2026-11-13). The exit code
         # is compared exactly and the verdict lines as a multiset.
-        agrees = (native[0], sorted(native[1])) == (aot[0], sorted(aot[1])) if both else ''
-        row = dict(case=name, native_rc=native[0], aot_rc=aot[0],
+        compared = bool(native[0] and aot[0])
+        agrees = compared and (native[0], sorted(native[1])) == (aot[0], sorted(aot[1]))
+        row = dict(case=name, native_rc=native_rc, aot_rc=aot_rc,
                    native_lines=len(native[1]), aot_lines=len(aot[1]),
-                   same=agrees)
+                   compared=compared, same=agrees)
         rows.append(row)
-        if both and not agrees:
+        if not compared:
+            missing = []
+            if not native[0]:
+                missing.append('native')
+            if not aot[0]:
+                missing.append('aot')
+            unpaired.append(dict(row, missing='+'.join(missing)))
+        elif not agrees:
             differences.append(dict(row,
                                     only_native=' | '.join(sorted(set(native[1]) - set(aot[1])))[:400],
                                     only_aot=' | '.join(sorted(set(aot[1]) - set(native[1])))[:400]))
@@ -238,13 +252,22 @@ def main():
         writer.writerows(rows)
     with (out / 'differences.csv').open('w', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=['case', 'native_rc', 'aot_rc', 'native_lines',
-                                                    'aot_lines', 'same', 'only_native', 'only_aot'])
+                                                    'aot_lines', 'compared', 'same',
+                                                    'only_native', 'only_aot'])
         writer.writeheader()
         writer.writerows(differences)
+    if unpaired:
+        with (out / 'unpaired.csv').open('w', newline='') as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(unpaired[0]))
+            writer.writeheader()
+            writer.writerows(unpaired)
     if both:
-        print('cases %d identical %d differing %d'
-              % (len(rows), sum(r['same'] for r in rows), len(differences)))
-        return 0 if not differences else 1
+        print('cases %d compared %d identical %d differing %d unpaired %d'
+              % (len(rows), sum(r['compared'] for r in rows), sum(r['same'] for r in rows),
+                 len(differences), len(unpaired)))
+        # An incomplete arm is a failed run even when every compared row
+        # agrees, and so is a case one arm reached and the other did not.
+        return 0 if not (incomplete or unpaired or differences) else 1
     # One arm: report what it produced, and count the cases it reached at all.
     for arm in arms:
         got = collected.get(arm, {})
