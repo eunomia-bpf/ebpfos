@@ -50,3 +50,4 @@ The full entries are preserved in these topic catalogs and their linked lessons.
 - [Measurement](../archive/lessons/catalog-measurement.md)
 - [Infrastructure](../archive/lessons/catalog-infrastructure.md)
 - [Process](../archive/lessons/catalog-process.md)
+- [A component package keeps its compile-time types](lessons/component-package-keeps-its-compile-time-types.md) — Build: an empty-prerequisite rule ends the compile chain, so a recompiled frontend never reaches the packaged object and the loader rejects an extern whose array count changed.
