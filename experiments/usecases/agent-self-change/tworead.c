@@ -57,6 +57,21 @@ static long count_lost(const char *text, size_t length)
 	return n;
 }
 
+/* Read to EOF, counting the indication across every chunk. Returns the count.
+ * Errno other than EAGAIN means the pass is over as far as this probe cares. */
+static long drain(int fd, char *buffer)
+{
+	long total = 0;
+
+	for (;;) {
+		ssize_t n = read(fd, buffer, CHUNK);
+		if (n <= 0)
+			break;
+		total += count_lost(buffer, (size_t)n);
+	}
+	return total;
+}
+
 int main(int argc, char **argv)
 {
 	const char *path, *dir, *tag;
@@ -84,36 +99,32 @@ int main(int argc, char **argv)
 		return 1;
 	}
 	for (i = 0; i < reps; ++i) {
-		ssize_t first, second;
 		long lost_first = 0, lost_second = 0;
 
-		/* No lseek: continuing the same description advances the same
-		 * seq_file, so the second read asks the per-CPU iterators the
-		 * first read already ran through. Rewinding would re-traverse
-		 * from index 0 (traverse() returns immediately for offset 0) and
-		 * hide the cleared flag behind a fresh walk. */
-		first = read(fd, buffer, CHUNK);
-		if (first > 0)
-			lost_first = count_lost(buffer, (size_t)first);
+		/* Each pass must walk the WHOLE buffer. A couple of 8 KB reads
+		 * left 2,300-odd entries unread (job 940: buffer held 2,300 of
+		 * 15,944 written) so the iterator never fell behind the writer,
+		 * and the writer never had the chance to pass its head. Rewind
+		 * first: seq_lseek(0) resets index and count, so the pass starts
+		 * a fresh traversal of the same file description. */
+		lseek(fd, 0, SEEK_SET);
+		lost_first = drain(fd, buffer);
 
-		/* The second read, same description: this is the state the two
-		 * bodies disagree about. */
-		/* Give the writer the window to fill and pass the iterator's
-		 * head between the two reads; without a pause both reads land
-		 * inside one writer burst and the buffer never wraps. */
+		/* The second pass, same description, after a pause long enough
+		 * for the writer to wrap the small buffer. Under the buggy body
+		 * the first pass already cleared missed_events, so this pass
+		 * reports nothing that the reset path set in between. */
 		{
 			struct timespec pause = {0, 20 * 1000 * 1000};
 			nanosleep(&pause, NULL);
 		}
-		second = read(fd, buffer, CHUNK);
-		if (second > 0)
-			lost_second = count_lost(buffer, (size_t)second);
+		lost_second = drain(fd, buffer);
 
 		printf("%s %d %ld %ld\n", tag, i, lost_first, lost_second);
 		fflush(stdout);
 
 		snprintf(out, sizeof(out), "%s/%s-%d.txt", dir, tag, i);
-		if (first <= 0 && second <= 0) {
+		if (!lost_first && !lost_second) {
 			/* Nothing was read; leave a marker so the host can tell an
 			 * empty buffer from a probe that never ran. */
 			int marker = open(out, O_WRONLY | O_CREAT | O_TRUNC, 0644);
