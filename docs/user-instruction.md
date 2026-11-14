@@ -1911,3 +1911,11 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-14 10:15Z (after the coordinator kept both Workspaces mixed): "不是, 一个 workspace 负责 verify 一个负责配置?"
 
 - 2026-11-14 10:55Z (relayed by the kprog coordinator, for all research projects): "明确记录, 以后建议每个 lane 负责一部分代码. 所有 research 都生效"
+
+- 2026-11-14 09:20Z (on what the restored KOPS achieved): "之前不是可以做吗? 恢复到之前的 kops 版本之后, 推进了什么? 怎么回复的"
+
+- 2026-11-14 10:05Z: "能不能也搜索一下组件化操作系统相关的社区和研究进展?"
+
+- 2026-11-14 10:50Z (on the coordinator's research run, which used assistant subagents): "为啥用 assistant subagent????" / "不是说你自己来吗" / "不需要写报告, 和我说先"
+
+- 2026-11-14 11:10Z: "都记录下来了吗"
