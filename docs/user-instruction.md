@@ -1955,3 +1955,5 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-14 (on report version 1; the coordinator reads 紧张 as 进展, progress): "紧张不需要写进来; 设计特性需要写清楚;" / "本周事件与修正（11-13/14）也不需要" / "不要用表格, case study 要细化, 再想想? 怎样符合 OSDI?OSDI 的章节分别是啥? 按照章节的形态来" / "论文要 commit 进去."
 
 - 2026-11-14 (on yunwei37/academic-writing-skills): "你也可以看看这个 skills 是不是有价值, 可以不需要严格遵守, 你看看先修掉不符合我们说的规则的, 也让其他两个 审核一下, 改改, 然后也通知大家把它丢进 workspace 里. 我说的一写本地或者 workspace 里面反复强调的规则也需要合并到 skills 里面去"
+
+- Coordinator note, 2026-11-14 12:35 UTC (from the 11:58 audit): the 2026-11-14 entries above stamped 11:10Z to 14:05Z carry times about 2.5 hours too late; the commit time of each entry is authoritative.
