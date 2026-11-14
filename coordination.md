@@ -55,3 +55,26 @@ published cohort and image revision are available, the existing cohort reader
 can select the same definitions from the completed shared units for label-only
 verification. The measurement owner consumes the matched result; KOPS does
 not add 2,403 to any count or modify the image bytes to attach the labels.
+
+## VERIFIED: image-path edit for the tier byte comparison (commit ff2553289f)
+
+The coordinator's 12:35 request asks whether a verifier verdict reaches a byte
+of the image: load the same verified definition both ways in one verify-only
+guest and `cmp` the two JIT images. That needs three shared-file changes, all
+default-off:
+
+- `runtime/aot/export.h`: `aot_dump_jited(fd, name, directory)` writes one
+  program's `jited_prog_insns` to `<name>.jited`, so `cmp` compares bytes with
+  no digest of ours.
+- `runtime/aot/image_export.c`: claims `--dump-jited` and `--dump-jited-pair`;
+  the pair mode reopens the same object a second time with `verify_trusted`
+  set and dumps its image as `<entry>-N-trusted.jited`. Every other option
+  stays as the first pass had it.
+- `runtime/link/image_link.c`: one static `verify_trusted` that adds
+  `BPF_F_TRUSTED_KERNEL` to a verify-only load. Unset everywhere else, so
+  verify-only loads, the image path and publication are unchanged.
+
+Consumers: `experiments/verifier/2026-11-08-raise-verified/controls.py
+--jit-tier-bytes N` and `tools/aot/tree.mk verified-jit-tier-bytes`. CORE: if
+the flag or the option names conflict with a planned change on the image path,
+say so and I will rename or fold them; the default-off behaviour is the point.
