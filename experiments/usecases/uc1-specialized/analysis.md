@@ -275,7 +275,7 @@ image-wide by VERIFIED. Body growth remains a separate read-path cost.
 
 The third pair (912/913, original then candidate) finishes at 6562.91 versus
 28925.3 ops/s, database p99 5824.51 versus 1860.61 us. Redis is 202263.81
-versus 211898.48 ops/s, p99 .375 versus .327 ms. Read, terminal reply,
+versus 211898.48 ops/s, p99 0.399 versus 0.327 ms. Read, terminal reply,
 connection and unanswered counts are zero; both SST checks fail zero tables.
 The candidate uses the newly required scratch disk path, while the already
 running original retained its old raw disk. This host-storage placement
