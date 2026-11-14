@@ -1,8 +1,8 @@
-"""Real Q2/Q3 application baseline and storage preflight; this publishes no policy.
+"""Real Q2/Q3 workloads, diagnostics and cgroup policy lifecycle dependency.
 
 Reuse CORE's static base and the existing guest runner. Native/compiled here
-names the boot image, not a claimed scope or policy. Live versions are integrated
-only after their component and existing publication API are established.
+names the boot image, not a claimed scope or policy. The lifecycle action publishes before client startup and detaches after exit;
+per-file live selection and scoped performance results remain pending.
 """
 import argparse
 import bisect

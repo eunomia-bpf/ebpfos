@@ -3,8 +3,9 @@
 These are two separate hypotheses under the existing per-process/per-file
 kernel question. They retain the whole-OS composition story. Application
 startup and baseline integration are dependency work, with no independent
-scientific result. `application_cases.py` currently runs this dependency;
-it publishes no policy and cannot establish a scoped gain.
+scientific result. `application_cases.py` runs the real workloads and the
+cgroup publication/detach dependency; per-file live selection and a scoped
+performance gain remain pending.
 
 ## Q2: conflicting tenant requirements
 
@@ -117,8 +118,14 @@ AUTOBIND and disables the legacy file_view_open implementation. Its table
 changes feed page views (bpf_operations_visit_changes), and rule_tasks resolves
 the outer task context with object=0 before binding a view. Thus the legacy
 owner->bound cache and direct operations-map mutation are not evidence of a
-supported file-specific mmap update in this configuration. CORE has this
-active-path API question; no new runtime selection check is proposed. Native default/advice, generic
+supported file-specific mmap update in this configuration. The page-view
+preparer copies the entire 4 KiB backing page; shadowing a mutable VMA would
+snapshot its other fields and neighboring objects. The supported immutable
+callback-page mechanism therefore does not establish per-VMA selection.
+CORE owns the cold shared-data publication/lifetime route, including draining
+in-flight callbacks and retaining old code. Its mmap write lock/TLB update
+alone does not prove that a thread already in the old body has drained.
+No new hot-path inode guard is proposed. Native default/advice, generic
 compiled replacement and specialized replacement distinguish policy benefit
 from compilation overhead. A failed load/publication remains incomplete,
 not a measured zero cost or a speedup. An untimed witness must show the new
