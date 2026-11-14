@@ -1,0 +1,10 @@
+run,job,image,application,device,seconds,completed,measurement_completed,measurement_ops_per_second,max_response_gap_ms,worker_errors,keys_checked,mismatched_keys,replication_resyncs,http_continuity_failures,upgrade_executed
+20261114-cs2-net-native-v1,906,native,http,selected,30,101052,101048,3368.266666666667,8.877807,0,4000,0,0,0,False
+20261114-cs2-net-native-v1,906,native,http,peer,30,99989,99985,3332.8333333333335,7.531702,0,4000,0,0,0,False
+20261114-cs2-net-native-v1,906,native,redis,selected,30,123647,123643,4121.433333333333,7.489752,0,4000,0,0,0,False
+20261114-cs2-net-aot-v1,907,aot,http,selected,30,97211,97207,3240.233333333333,8.111948,0,4000,0,0,0,False
+20261114-cs2-net-aot-v1,907,aot,http,peer,30,96298,96294,3209.8,8.516099,0,4000,0,0,0,False
+20261114-cs2-net-aot-v1,907,aot,redis,selected,30,119747,119743,3991.4333333333334,9.152359,0,4000,0,0,0,False
+20261114-cs2-net-aot-v2,908,aot,http,selected,30,93104,93100,3103.3333333333335,16.151383,0,4000,0,0,0,False
+20261114-cs2-net-aot-v2,908,aot,http,peer,30,93666,93662,3122.0666666666666,43.495658,0,4000,0,0,0,False
+20261114-cs2-net-aot-v2,908,aot,redis,selected,30,118408,118404,3946.8,13.838429,0,4000,0,0,0,False
