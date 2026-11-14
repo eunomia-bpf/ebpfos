@@ -1933,3 +1933,5 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-14 12:55Z (on the CS1-CS4 list): "这些符合 osdi / sosp 的吗? 下载几个论文看看别人的写法, 你也自己想想? 不要做无意义的实验了"
 
 - 2026-11-14 13:15Z (on the papers read for case-study design): "这些论文都下载下来 commit 进去, 这方便参考"
+
+- 2026-11-14 13:25Z: "再看看全文的故事和系统怎么做, 还差啥? 我们之前定的故事是啥? 我们不是有一个 story 文本吗? 投稿之前还要做啥"
