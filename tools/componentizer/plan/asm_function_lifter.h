@@ -12,10 +12,8 @@
 #include "llvm/Transforms/Scalar/SROA.h"
 #include <optional>
 #include "asm_vector_state.h"
-#include "koperation_binding.h"
-#include "koperation_emitter.h"
-#include "asm_file_user_window.h"
 #include "asm_terminal_trap.h"
+#include "koperation_result.h"
 
 namespace asm_lifter {
 inline unsigned registerPortWidth(StringRef opcode) {
@@ -802,13 +800,7 @@ public:
       const auto &item=instructions[i];indices[item.offset]=i;
       current=&item;
       auto &desc=decoder.opcodes->get(item.inst.getOpcode());
-      if (decoder.opcodes->getName(item.inst.getOpcode())=="TRAP") {
-        if (!function.hasFnAttribute(Attribute::NoReturn) ||
-            !exactTerminalTrap(item) || !terminalTrapObject(object))
-          return fail(trapContextRequirement(object));
-        if (!koperation_data::descriptorId(*function.getParent(),"ud2_terminal"))
-          return fail("terminal UD2 requires its no-BUG/no-CFI image descriptor");
-      }
+
       if (item.branch) boundaries.insert(*item.branch);
       if (item.recovery) {
         boundaries.insert(*item.recovery);
@@ -851,25 +843,10 @@ public:
     current=nullptr;
     for (auto offset:boundaries) if (!indices.count(offset))
       return fail("branch target is not an instruction boundary");
-    bool usesUserWindow=false;unsigned userWindowFailure=0;
-    if (!analyzeFileUserWindows(instructions,decoder,usesUserWindow,userWindowFailure,error)) {
-      current=&instructions[userWindowFailure];return fail(error);
-    }
-    unsigned userOpenId=0,userCloseId=0;
-    if (usesUserWindow) {
-      userOpenId=koperation_data::descriptorId(*function.getParent(),"user_access_open");
-      userCloseId=koperation_data::descriptorId(*function.getParent(),"user_access_close");
-      if (!userOpenId || !userCloseId) return fail("source user-access window requires its image descriptors");
-    }
     if (!frames.analyze(instructions,abi,function,decoder,error)) return fail(error);
     BasicBlock *entry=BasicBlock::Create(function.getContext(),"machine.entry",&function);
     builder.SetInsertPoint(entry);
     frames.allocate(builder);
-    AllocaInst *userWindow=nullptr;
-    if (usesUserWindow) {
-      userWindow=builder.CreateAlloca(builder.getPtrTy(),nullptr,"asm.user.window");
-      builder.CreateStore(ConstantPointerNull::get(builder.getPtrTy()),userWindow);
-    }
     VectorState vectors(builder,function,decoder);
     for (unsigned index=0;index<registers.size();++index) {
       registers[index]=builder.CreateAlloca(builder.getInt64Ty());
@@ -1012,209 +989,46 @@ public:
           prefixes&=~decoder.operandSizePrefix;
         if (prefixes && (!(stringMove || stringStore || stringPortWidth(opcode)) || prefixes!=decoder.repeatPrefix))
           return fail(Twine("instruction prefixes require semantics: ")+opcode);
-        if (opcode=="TRAP") {
-          emitTerminalTrap(builder,koperation_data::descriptorId(*function.getParent(),"ud2_terminal"));
-          builder.CreateUnreachable();break;
-        }
-        if (opcode=="MOV64rc" || opcode=="MOV64cr") {
-          if (inst.getNumOperands()!=2 || !inst.getOperand(0).isReg() ||
-              !inst.getOperand(1).isReg() || item.recovery)
-            return fail("control-register transfer requires two registers without a source fixup");
-          bool writing=opcode=="MOV64cr";
-          unsigned general=inst.getOperand(writing?1:0).getReg();
-          auto reg=machineRegister(decoder.registers->getName(general));
-          StringRef control=decoder.registers->getName(inst.getOperand(writing?0:1).getReg());
-          if (!reg || reg->bits!=64 || reg->shift ||
-              (control!="CR0" && control!="CR4" && (writing ||
-               (control!="CR2" && control!="CR3"))))
-            return fail("control-register transfer lacks its reviewed full-width operation");
-          std::string operation=(writing?"write_":"read_")+control.lower();
-          unsigned descriptor=koperation_data::descriptorId(*function.getParent(),operation);
-          if (!descriptor) return fail("control-register transfer requires its image descriptor");
-          if (writing) {
-            Value *value=read(general);if (!value) return fail(error);
-            auto *result=cast<ExtractValueInst>(koperation_data::emitKoperation(builder,
-                descriptor,descriptor,{value},64,true));
-            retainHardwareEntries(*cast<CallInst>(result->getAggregateOperand()),
-                {"asm_exc_general_protection","exc_general_protection"});
-          } else if (!write(general,koperation_data::emitKoperation(builder,descriptor,
-              descriptor,{},64,true))) return fail(error);
-          continue;
-        }
-        if (opcode=="LIDT64m" || opcode=="SIDT64m" || opcode=="SGDT64m" || opcode=="LGDT64m") {
-          if (inst.getNumOperands()!=5 || item.recovery)
-            return fail("descriptor-register transfer requires its decoded memory operand without a source fixup");
-          bool storing=opcode=="SIDT64m" || opcode=="SGDT64m";
-          unsigned descriptor=koperation_data::descriptorId(*function.getParent(),
-              opcode=="LGDT64m"?"lgdt64":opcode=="SGDT64m"?"sgdt64":storing?"sidt64":"lidt64");
-          if (!descriptor) return fail("descriptor-register transfer requires its image descriptor");
-          Value *address=memoryAddress(inst,0,10,true);if (!address) return fail(error);
-          auto *result=cast<ExtractValueInst>(koperation_data::emitKoperation(builder,
-              descriptor,descriptor,{builder.CreateIntToPtr(address,builder.getPtrTy())},
-              64,true,10,storing));
-          retainHardwareEntries(*cast<CallInst>(result->getAggregateOperand()),
-              {"asm_exc_general_protection","exc_general_protection",
-               "asm_exc_page_fault","exc_page_fault"});
-          continue;
-        }
-        if (opcode=="STAC") {
-          Value *word=koperation_data::emitSourceMemoryFreeKoperation(builder,userOpenId,userOpenId,{},64,true);
-          builder.CreateStore(builder.CreateIntToPtr(word,builder.getPtrTy()),userWindow);
-          continue;
-        }
-        if (opcode=="CLAC") {
-          Value *token=builder.CreateLoad(builder.getPtrTy(),userWindow);
-          koperation_data::emitSourceMemoryFreeKoperation(builder,userCloseId,userCloseId,{token},64,true);
-          builder.CreateStore(ConstantPointerNull::get(builder.getPtrTy()),userWindow);
-          continue;
-        }
-        if (item.recovery && opcode=="PREFETCHT0") {
-          if (item.exceptionData!=1 || i+1>=instructions.size() ||
-              *item.recovery!=instructions[i+1].offset)
-            return fail("PREFETCHT0 recovery must be its decoded fallthrough");
-          unsigned descriptor=koperation_data::descriptorId(*function.getParent(),"prefetcht0");
-          if (!descriptor) return fail("protected PREFETCHT0 requires its image descriptor");
-          // Linux intentionally prefetches beyond mapped memory. This hint
-          // has no architectural load/store footprint; the original type-1
-          // exception entry resumes at the next instruction, preserving state.
-          Value *address=memoryAddress(inst,0,0,true);
-          if (!address) return fail(error);
-          koperation_data::emitKoperation(builder,descriptor,(uint64_t(descriptor)<<8)|1,
-              {builder.CreateIntToPtr(address,builder.getPtrTy())},64,true);
-          builder.CreateBr(blocks[*item.recovery]);break;
-        }
-        if (item.recovery && (opcode=="RDMSR" || opcode=="WRMSR")) {
-          bool writing=opcode=="WRMSR";
-          bool defaultRecovery=item.exceptionData==1;
-          bool uncheckedRecovery=item.exceptionData==(writing?8:9);
-          unsigned descriptor=koperation_data::descriptorId(*function.getParent(),
-              writing?(uncheckedRecovery?"wrmsr_unchecked":"wrmsr"):
-                  uncheckedRecovery?"rdmsr_unchecked":"rdmsr");
-          if (!descriptor) return fail(Twine(uncheckedRecovery?"unchecked ":"safe ")+opcode+" requires its image descriptor");
-          if (inst.getNumOperands() || (!defaultRecovery && !uncheckedRecovery &&
-              ((item.exceptionData&255)!=(writing?10:11) || (item.exceptionData&0xfffff000U) ||
-              ((item.exceptionData>>8)&15)==4 || ((item.exceptionData>>8)&15)==5)))
-            return fail("unsupported MSR exception register state");
-          Value *index=read(registerNumber("ECX"));if (!index) return fail(error);
-          Value *result=nullptr,*fault=nullptr;
-          if (writing) {
-            Value *low=read(registerNumber("EAX")),*high=read(registerNumber("EDX"));
-            if (!low || !high) return fail(error);
-            Value *value=builder.CreateOr(builder.CreateZExt(low,builder.getInt64Ty()),
-                builder.CreateShl(builder.CreateZExt(high,builder.getInt64Ty()),32));
-            fault=koperation_data::emitKoperation(builder,descriptor,descriptor,{index,value},32,true);
-          } else {
-            IRBuilder<> entry(&*function.getEntryBlock().getFirstInsertionPt());
-            auto *status=entry.CreateAlloca(builder.getInt32Ty(),nullptr,"asm.msr.error");
-            builder.CreateStore(builder.getInt32(0),status);
-            auto *value=cast<ExtractValueInst>(koperation_data::emitKoperation(builder,descriptor,
-                descriptor,{index,status},64,true));
-            ebpfos::describeKoperationMemory(*cast<CallInst>(value->getAggregateOperand()),1,4,true);
-            result=value;fault=builder.CreateLoad(builder.getInt32Ty(),status);
-          }
-          auto *success=BasicBlock::Create(function.getContext(),"asm.msr.success",&function);
-          auto *recovery=BasicBlock::Create(function.getContext(),"asm.msr.recovery",&function);
-          builder.CreateCondBr(builder.CreateICmpNE(fault,builder.getInt32(0)),recovery,success);
-          builder.SetInsertPoint(success);
-          if (!writing && (!write(registerNumber("EAX"),builder.CreateTrunc(result,builder.getInt32Ty())) ||
-              !write(registerNumber("EDX"),builder.CreateTrunc(builder.CreateLShr(result,32),builder.getInt32Ty()))))
-            return fail(error);
-          builder.CreateBr(blocks[instructions[i+1].offset]);
-          builder.SetInsertPoint(recovery);
-          static const char *fullRegisters[]={"RAX","RCX","RDX","RBX","RSP","RBP","RSI","RDI",
-              "R8","R9","R10","R11","R12","R13","R14","R15"};
-          if (!defaultRecovery && !writing &&
-              (!write(registerNumber("RAX"),builder.getInt64(0)) ||
-               !write(registerNumber("RDX"),builder.getInt64(0)))) return fail(error);
-          if (!defaultRecovery && !uncheckedRecovery &&
-              !write(registerNumber(fullRegisters[(item.exceptionData>>8)&15]),
-                  builder.CreateSExt(fault,builder.getInt64Ty()))) return fail(error);
-          // EX_TYPE_DEFAULT changes only IP. The faulting opcode has not
-          // written any source register; the original fixup supplies its
-          // own error assignment, including that instruction's width.
-          // Types 8/9 have no source error-register assignment. Their
-          // descriptors retain the original unchecked handler and logging;
-          // WRMSR leaves full source AX/DX unchanged on either successor.
-          // The exception handler preserves source arithmetic flags. The
-          // success path still executes the original XOR/error-clear code.
-          builder.CreateBr(blocks[*item.recovery]);break;
-        }
-        if (item.recovery && !stringMove) {
-          unsigned width=0;
-          auto loadOpcode=faultLoadOpcode(opcode);
-          bool load=loadOpcode.memoryBits!=0;
-          unsigned streamingWidth=streamingStoreWidth(opcode);
+        if (item.recovery) {
           unsigned immediateWidth=immediateStoreWidth(opcode);
+          unsigned width=immediateWidth;
           for (unsigned candidate:{8U,16U,32U,64U})
-            if (opcode=="MOV"+std::to_string(candidate)+(load?"rm":"mr")) width=candidate;
-          if (streamingWidth) width=streamingWidth;
-          if (immediateWidth) width=immediateWidth;
-          if (load) width=loadOpcode.memoryBits;
+            if (opcode=="MOV"+std::to_string(candidate)+"mr") width=candidate;
           if (!width || inst.getNumOperands()!=6 ||
-              (immediateWidth?!inst.getOperand(5).isImm():!inst.getOperand(load?0:5).isReg()))
+              (immediateWidth?!inst.getOperand(5).isImm():!inst.getOperand(5).isReg()))
             return fail("unsupported fault-MOV operands");
-          unsigned descriptor=koperation_data::descriptorId(*function.getParent(),
-              load?loadOpcode.descriptor:
-              std::string(streamingWidth?"fault_ntstore":"fault_store")+std::to_string(width));
-          if ((load || streamingWidth) && !descriptor) return fail("fault MOV requires its image descriptor");
-          Value *address=memoryAddress(inst,load?1:0,width/8,!load);
-          // MOV r/m64,imm32 sign-extends its encoded immediate. Narrow
-          // stores retain only their exact 8/16/32-bit destination word.
-          Value *value=load?builder.getIntN(width,0):immediateWidth?
+          Value *address=memoryAddress(inst,0,width/8,true);
+          Value *value=immediateWidth?
               builder.getIntN(width,width==64?
                   int64_t(int32_t(inst.getOperand(5).getImm())):inst.getOperand(5).getImm()):
               read(inst.getOperand(5).getReg());
           if (!address || !value || !value->getType()->isIntegerTy(width)) return fail(error);
-          if (!load && !streamingWidth) {
-            if (item.exceptionData!=1 && item.exceptionData!=3)
-              return fail("unsupported ordinary store exception handler");
-            Value *pointer=builder.CreateIntToPtr(address,builder.getPtrTy());
-            unsigned code=(immediateWidth?2:3)|0x60|
-                (width==8?0x10:width==16?0x08:width==32?0x00:0x18);
-            uint64_t word=code|(1ULL<<8);
-            SmallVector<Type *> types{pointer->getType()};
-            SmallVector<Value *> arguments{pointer};
-            std::string constraints="{r1}";
-            if (immediateWidth)
-              word|=uint64_t(uint32_t(cast<ConstantInt>(value)->getZExtValue()))<<32;
-            else {
-              word|=2ULL<<12;types.push_back(value->getType());arguments.push_back(value);
-              constraints+=",{r2}";
-            }
-            unsigned label=arguments.size();
-            std::string body=".8byte 229 | ((((${"+std::to_string(label)+
-                ":l} - . - 8) / 8) & 65535) << 16) | ("+
-                std::to_string(item.exceptionData)+" << 32)\n.8byte "+std::to_string(word);
-            auto *signature=FunctionType::get(builder.getVoidTy(),types,false);
-            auto *assembly=InlineAsm::get(signature,body,constraints+",!i,~{memory}",true);
-            auto *branch=builder.CreateCallBr(signature,assembly,
-                blocks[instructions[i+1].offset],{blocks[*item.recovery]},arguments);
-            branch->addFnAttr(Attribute::get(function.getContext(),"bpf.asm"));
-            branch->setMetadata("ebpfos.asm.protected-store",MDNode::get(function.getContext(),{}));
-            ebpfos::describeKoperationMemory(*branch,0,width/8,true);
-            break;
+          if (item.exceptionData!=1 && item.exceptionData!=3)
+            return fail("unsupported ordinary store exception handler");
+          Value *pointer=builder.CreateIntToPtr(address,builder.getPtrTy());
+          unsigned code=(immediateWidth?2:3)|0x60|
+              (width==8?0x10:width==16?0x08:width==32?0x00:0x18);
+          uint64_t word=code|(1ULL<<8);
+          SmallVector<Type *> types{pointer->getType()};
+          SmallVector<Value *> arguments{pointer};
+          std::string constraints="{r1}";
+          if (immediateWidth)
+            word|=uint64_t(uint32_t(cast<ConstantInt>(value)->getZExtValue()))<<32;
+          else {
+            word|=2ULL<<12;types.push_back(value->getType());arguments.push_back(value);
+            constraints+=",{r2}";
           }
-          IRBuilder<> entry(&*function.getEntryBlock().getFirstInsertionPt());
-          auto *status=entry.CreateAlloca(builder.getInt32Ty(),nullptr,"asm.mov.fault");
-          builder.CreateStore(builder.getInt32(0),status);
-          auto *result=cast<ExtractValueInst>(koperation_data::emitKoperation(builder,descriptor,
-              (uint64_t(descriptor)<<8)|item.exceptionData,
-              {builder.CreateZExtOrTrunc(value,builder.getInt64Ty()),
-               builder.CreateIntToPtr(address,builder.getPtrTy()),status},64,true));
-          auto *operation=cast<CallInst>(result->getAggregateOperand());
-          ebpfos::describeKoperationMemory(*operation,1,width/8,!load);
-          Value *fault=builder.CreateICmpNE(builder.CreateLoad(builder.getInt32Ty(),status),builder.getInt32(0));
-          auto *success=blocks[instructions[i+1].offset];
-          if (load) {
-            // The faulting MOV does not write its destination. Keep the
-            // previous register and aliases on recovery; only the success
-            // edge performs the decoded write (including EAX zero-extension).
-            success=BasicBlock::Create(function.getContext(),"asm.load.success",&function);
-            builder.CreateCondBr(fault,blocks[*item.recovery],success);
-            builder.SetInsertPoint(success);
-            if (!write(inst.getOperand(0).getReg(),result)) return fail(error);
-            builder.CreateBr(blocks[instructions[i+1].offset]);
-          } else builder.CreateCondBr(fault,blocks[*item.recovery],success);
+          unsigned label=arguments.size();
+          std::string body=".8byte 229 | ((((${"+std::to_string(label)+
+              ":l} - . - 8) / 8) & 65535) << 16) | ("+
+              std::to_string(item.exceptionData)+" << 32)\n.8byte "+std::to_string(word);
+          auto *signature=FunctionType::get(builder.getVoidTy(),types,false);
+          auto *assembly=InlineAsm::get(signature,body,constraints+",!i,~{memory}",true);
+          auto *branch=builder.CreateCallBr(signature,assembly,
+              blocks[instructions[i+1].offset],{blocks[*item.recovery]},arguments);
+          branch->addFnAttr(Attribute::get(function.getContext(),"bpf.asm"));
+          branch->setMetadata("ebpfos.asm.protected-store",MDNode::get(function.getContext(),{}));
+          ebpfos::describeKoperationMemory(*branch,0,width/8,true);
           break;
         }
         if (opcode=="CLD" || opcode=="STD") {flag(5,builder.getInt1(opcode=="STD"));continue;}
@@ -1226,40 +1040,7 @@ public:
             return fail("string instruction needs a 64-bit flat address context");
           unsigned bytes=opcode.ends_with("B")?1:opcode.ends_with("W")?2:opcode.ends_with("L")?4:8;
           bool repeat=prefixes==decoder.repeatPrefix;
-          if (item.recovery) {
-            if ((opcode!="MOVSB" && opcode!="MOVSQ") || !repeat || (item.exceptionData!=3 && item.exceptionData!=14))
-              return fail("unsupported string exception register state");
-            unsigned descriptor=koperation_data::descriptorId(*function.getParent(),
-                opcode=="MOVSB"?"fault_rep_movsb":"fault_rep_movsq");
-            if (!descriptor) return fail(Twine("REP ")+opcode+" exception recovery requires its image descriptor");
-            returnDirections.emplace_back(flag(5));
-            Value *dest=read(registerNumber("RDI")),*source=read(registerNumber("RSI")),
-                *count=read(registerNumber("RCX"));
-            if (!dest || !source || !count) return fail(error);
-            // The proof checks complete byte footprints; RCX remains an
-            // element count at the instruction boundary, with no native glue.
-            auto *normal=BasicBlock::Create(function.getContext(),"rep.normal",&function);
-            auto *fault=BasicBlock::Create(function.getContext(),"rep.fault",&function);
-            auto *remaining=koperation_data::emitFaultRep(builder,descriptor,
-                (uint64_t(descriptor)<<8)|item.exceptionData,
-                builder.CreateIntToPtr(dest,builder.getPtrTy()),
-                builder.CreateIntToPtr(source,builder.getPtrTy()),count,normal,fault);
-            for (bool failed:{false,true}) {
-              builder.SetInsertPoint(failed?fault:normal);
-              Value *left=remaining;
-              Value *copied=builder.CreateSub(count,left);
-              if (bytes!=1) copied=builder.CreateMul(copied,builder.getInt64(bytes));
-              auto advance=[&](Value *address) {
-                return builder.CreatePtrToInt(builder.CreateGEP(builder.getInt8Ty(),
-                    builder.CreateIntToPtr(address,builder.getPtrTy()),copied),builder.getInt64Ty());
-              };
-              if (!write(registerNumber("RCX"),left) ||
-                  !write(registerNumber("RDI"),advance(dest)) ||
-                  !write(registerNumber("RSI"),advance(source))) return fail(error);
-              builder.CreateBr(blocks[failed?*item.recovery:instructions[i+1].offset]);
-            }
-            break;
-          }
+
           // REP STOS with the direction flag known clear (the C entry's, and no STD in the
           // function): whole eight-byte words first, then the remaining words. The one-word loop
           // below is one byte store per iteration for STOSB, since the BPF backend splits a
@@ -1486,231 +1267,6 @@ public:
           builder.CreateAlignedStore(builder.CreateZExt(value,builder.getInt8Ty()),
               builder.CreateIntToPtr(address,builder.getPtrTy()),Align(1),volatileMemoryAccesses);
           // SETcc stores exactly one byte and preserves the source flags.
-          continue;
-        }
-        if (opcode=="CLFLUSH" || opcode=="CLFLUSHOPT" || opcode=="CLWB" ||
-            opcode=="PREFETCHT0" || opcode=="PREFETCHW") {
-          if (inst.getNumOperands()!=5 || !inst.getOperand(4).isReg())
-            return fail("invalid cache instruction address");
-          // CS/DS/ES/SS bases are ignored in 64-bit mode. FS/GS retain
-          // their architectural bases and require a typed machine context.
-          MCInst address=inst;
-          if (unsigned segment=address.getOperand(4).getReg()) {
-            StringRef name=decoder.registers->getName(segment);
-            if (name!="CS" && name!="DS" && name!="ES" && name!="SS")
-              return fail("segmented cache address requires a typed machine context");
-            address.getOperand(4).setReg(0);
-          }
-          Value *pointer=memoryAddress(address,0,1,true);if (!pointer) return fail(error);
-          StringRef operation=opcode=="CLFLUSH"?"clflush":opcode=="CLFLUSHOPT"?"clflushopt":
-              opcode=="CLWB"?"clwb":opcode=="PREFETCHT0"?"prefetcht0":"prefetchw";
-          unsigned descriptor=koperation_data::descriptorId(*function.getParent(),operation);
-          if (!descriptor) return fail(Twine("missing KOperation descriptor: ")+opcode);
-          koperation_data::emitKoperation(builder,descriptor,descriptor,
-              {builder.CreateIntToPtr(pointer,builder.getPtrTy())},64);
-          // Cache effects are in the single-opcode descriptor. Source
-          // registers, arithmetic flags and memory bytes are preserved.
-          continue;
-        }
-        if (opcode=="LFENCE" || opcode=="SFENCE" || opcode=="WBINVD" || opcode=="WBNOINVD") {
-          if (inst.getNumOperands() || inst.getFlags()) return fail("invalid cache/fence instruction");
-          unsigned descriptor=koperation_data::descriptorId(*function.getParent(),
-              opcode.lower());
-          if (!descriptor) return fail(Twine("missing KOperation descriptor: ")+opcode);
-          koperation_data::emitKoperation(builder,descriptor,descriptor,{},64,true);
-          // Native return-register bookkeeping is internal to the KOperation
-          // ABI. The source instruction changes no register or flag value.
-          continue;
-        }
-        if (unsigned bits=registerPortWidth(opcode)) {
-          bool immediate=opcode.ends_with("ri") || opcode.ends_with("ir");
-          if (inst.getNumOperands()!=(immediate?1U:0U) ||
-              (immediate && (!inst.getOperand(0).isImm() ||
-                  inst.getOperand(0).getImm()<-128 || inst.getOperand(0).getImm()>255)) || (inst.getFlags() &&
-              !(bits==16 && inst.getFlags()==decoder.operandSizePrefix)))
-            return fail("invalid port instruction operands");
-          bool input=opcode.starts_with("IN");
-          std::string operation=(input?"in":"out")+std::to_string(bits);
-          unsigned descriptor=koperation_data::descriptorId(*function.getParent(),operation);
-          if (!descriptor) return fail(Twine("missing KOperation descriptor: ")+opcode);
-          // The immediate encoding selects an unsigned byte port without
-          // reading DX. Both encodings have the same IN/OUT operation; the
-          // operation ABI transports the selected port independently of the
-          // source register state, including a live unchanged full RDX.
-          Value *port=immediate?builder.getInt16(uint8_t(inst.getOperand(0).getImm())):
-              read(registerNumber("DX"));if (!port) return fail(error);
-          SmallVector<Value *> arguments{builder.CreateZExt(port,builder.getInt64Ty())};
-          const char *accumulator=bits==8?"AL":bits==16?"AX":"EAX";
-          if (!input) {
-            Value *value=read(registerNumber(accumulator));if (!value) return fail(error);
-            arguments.push_back(builder.CreateZExt(value,builder.getInt64Ty()));
-          }
-          Value *value=koperation_data::emitKoperation(builder,descriptor,descriptor,arguments,64,true);
-          if (input && !write(registerNumber(accumulator),value)) return fail(error);
-          // IN updates only its accumulator width (EAX clears the upper half).
-          // OUT changes no source register; both preserve source flags.
-          continue;
-        }
-        if (unsigned bits=streamingStoreWidth(opcode)) {
-          if (inst.getNumOperands()!=6 || !inst.getOperand(5).isReg())
-            return fail("unsupported non-temporal store operands");
-          unsigned descriptor=koperation_data::descriptorId(*function.getParent(),
-              "ntstore"+std::to_string(bits));
-          if (!descriptor) return fail(Twine("missing KOperation descriptor: ")+opcode);
-          Value *address=memoryAddress(inst,0,bits/8,true);
-          Value *value=read(inst.getOperand(5).getReg());
-          if (!address || !value || !value->getType()->isIntegerTy(bits)) return fail(error);
-          auto *result=cast<ExtractValueInst>(koperation_data::emitKoperation(builder,descriptor,
-              descriptor,{builder.CreateZExtOrTrunc(value,builder.getInt64Ty()),
-                          builder.CreateIntToPtr(address,builder.getPtrTy())},64,true));
-          ebpfos::describeKoperationMemory(*cast<CallInst>(result->getAggregateOperand()),1,bits/8,true);
-          // MOVNTI changes neither registers nor flags. Keep ordering at the
-          // source's fence; a normal IR store loses its non-temporal effect.
-          continue;
-        }
-        if (unsigned bits=stringPortWidth(opcode)) {
-          bool input=opcode.starts_with("INS"),repeat=prefixes==decoder.repeatPrefix;
-          if (inst.getNumOperands()!=(input?1U:2U) ||
-              !inst.getOperand(0).isReg() ||
-              StringRef(decoder.registers->getName(inst.getOperand(0).getReg()))!=(input?"RDI":"RSI") ||
-              (!input && (!inst.getOperand(1).isReg() || inst.getOperand(1).getReg())))
-            return fail("string port instruction needs a 64-bit flat address context");
-          unsigned descriptor=koperation_data::descriptorId(*function.getParent(),
-              std::string(input?"ins":"outs")+std::to_string(bits));
-          if (!descriptor) return fail(Twine("missing KOperation descriptor: ")+opcode);
-          unsigned index=registerNumber(input?"RDI":"RSI");
-          Value *incomingAddress=read(index);if (!incomingAddress) return fail(error);
-          Value *address=builder.CreateIntToPtr(incomingAddress,builder.getPtrTy());
-          PHINode *addressPhi=nullptr;
-          BasicBlock *loop=nullptr,*next=nullptr;
-          if (repeat) {
-            auto *initial=builder.GetInsertBlock();
-            loop=BasicBlock::Create(function.getContext(),"port.rep.test",&function);
-            auto *body=BasicBlock::Create(function.getContext(),"port.rep.element",&function);
-            next=BasicBlock::Create(function.getContext(),"port.rep.done",&function);
-            builder.CreateBr(loop);builder.SetInsertPoint(loop);
-            // Keep the memory index a pointer throughout the instruction's
-            // iteration. Integerizing a GEP before an integer PHI lets O2
-            // turn an aligned pointer plus a small offset into integer OR.
-            addressPhi=builder.CreatePHI(builder.getPtrTy(),2,"port.address");
-            addressPhi->addIncoming(address,initial);address=addressPhi;
-            Value *count=read(registerNumber("RCX"));if (!count) return fail(error);
-            builder.CreateCondBr(builder.CreateICmpNE(count,builder.getInt64(0)),body,next);
-            builder.SetInsertPoint(body);
-          }
-          Value *port=read(registerNumber("DX"));if (!port) return fail(error);
-          auto *result=cast<ExtractValueInst>(koperation_data::emitKoperation(builder,descriptor,descriptor,
-              {builder.CreateZExt(port,builder.getInt64Ty()),address},64,true));
-          ebpfos::describeKoperationMemory(*cast<CallInst>(result->getAggregateOperand()),1,bits/8,input);
-          Value *step=builder.CreateSelect(flag(5),builder.getInt64(-int64_t(bits/8)),builder.getInt64(bits/8));
-          Value *advanced=builder.CreateGEP(builder.getInt8Ty(),address,step);
-          if (!write(index,builder.CreatePtrToInt(advanced,builder.getInt64Ty()))) return fail(error);
-          if (repeat) {
-            Value *count=read(registerNumber("RCX"));if (!count) return fail(error);
-            if (!write(registerNumber("RCX"),builder.CreateSub(count,builder.getInt64(1)))) return fail(error);
-            addressPhi->addIncoming(advanced,builder.GetInsertBlock());
-            builder.CreateBr(loop);builder.SetInsertPoint(next);
-            if (!write(index,builder.CreatePtrToInt(addressPhi,builder.getInt64Ty()))) return fail(error);
-          }
-          // The descriptor performs one element. The source's full DX,
-          // accumulator and arithmetic flags survive, including zero REP.
-          continue;
-        }
-        if (opcode=="RDSEED64r" || opcode=="RDRAND64r") {
-          if (inst.getFlags() || inst.getNumOperands()!=1 || !inst.getOperand(0).isReg())
-            return fail("invalid random instruction operands");
-          auto destination=machineRegister(decoder.registers->getName(inst.getOperand(0).getReg()));
-          if (!destination || destination->bits!=64 || destination->shift)
-            return fail("invalid random instruction register");
-          StringRef operation=opcode=="RDSEED64r"?"rdseed64":"rdrand64";
-          unsigned descriptor=koperation_data::descriptorId(*function.getParent(),operation);
-          if (!descriptor) return fail(Twine("missing KOperation descriptor: ")+opcode);
-          IRBuilder<> entry(&*function.getEntryBlock().getFirstInsertionPt());
-          auto *success=entry.CreateAlloca(builder.getInt8Ty(),nullptr,"kop.random.carry");
-          builder.CreateStore(builder.getInt8(0),success);
-          Value *value=koperation_data::emitKoperation(builder,descriptor,descriptor,{success},64,true,1,true);
-          if (!write(inst.getOperand(0).getReg(),value)) return fail(error);
-          flag(0,builder.CreateICmpNE(builder.CreateLoad(builder.getInt8Ty(),success),builder.getInt8(0)));
-          // Both instructions define CF and clear OF/SF/ZF/AF/PF. AF has no
-          // exposed condition in this state; DF and all other GPRs survive.
-          for (unsigned n:{1U,2U,3U,4U}) flag(n,builder.getFalse());
-          continue;
-        }
-        if (opcode=="MOV32rs") {
-          if (inst.getFlags() || inst.getNumOperands()!=2 ||
-              !inst.getOperand(0).isReg() || !inst.getOperand(1).isReg())
-            return fail("invalid segment-selector read operands");
-          auto destination=machineRegister(decoder.registers->getName(inst.getOperand(0).getReg()));
-          StringRef segment=decoder.registers->getName(inst.getOperand(1).getReg());
-          if (!destination || destination->bits!=32 ||
-              (segment!="CS" && segment!="SS" && segment!="DS" &&
-               segment!="ES" && segment!="FS" && segment!="GS"))
-            return fail("invalid segment-selector read register");
-          unsigned descriptor=koperation_data::descriptorId(*function.getParent(),
-              "read_selector_"+segment.lower());
-          if (!descriptor) return fail(Twine("missing KOperation descriptor: ")+opcode);
-          Value *value=koperation_data::emitKoperation(builder,descriptor,descriptor,{},64);
-          if (!write(inst.getOperand(0).getReg(),builder.CreateTrunc(value,builder.getInt32Ty())))
-            return fail(error);
-          // MOV r32,Sreg zero-extends the visible selector, clearing the
-          // destination's high half. It preserves flags and changes neither
-          // the selector nor its hidden base. The result is a scalar.
-          continue;
-        }
-        if (opcode=="RDFSBASE" || opcode=="RDFSBASE64") {
-          unsigned bits=opcode=="RDFSBASE"?32:64;
-          if (inst.getFlags() || inst.getNumOperands()!=1 || !inst.getOperand(0).isReg())
-            return fail("invalid FS-base read operands");
-          auto destination=machineRegister(decoder.registers->getName(inst.getOperand(0).getReg()));
-          if (!destination || destination->bits!=bits) return fail("invalid FS-base destination width");
-          unsigned descriptor=koperation_data::descriptorId(*function.getParent(),
-              bits==32?"rdfsbase32":"rdfsbase64");
-          if (!descriptor) return fail(Twine("missing KOperation descriptor: ")+opcode);
-          Value *value=koperation_data::emitKoperation(builder,descriptor,descriptor,{},64);
-          if (bits==32) value=builder.CreateTrunc(value,builder.getInt32Ty());
-          if (!write(inst.getOperand(0).getReg(),value)) return fail(error);
-          // RDFSBASE reads machine state without changing arithmetic flags.
-          // A 32-bit destination clears its register's upper half.
-          continue;
-        }
-        if (opcode=="RDTSC" || opcode=="RDTSCP" || opcode=="CPUID") {
-          if (inst.getNumOperands() || inst.getFlags()) return fail("invalid implicit-register instruction");
-          StringRef operation=opcode=="RDTSC"?"rdtsc":opcode=="RDTSCP"?"rdtscp":"cpuid";
-          unsigned descriptor=koperation_data::descriptorId(*function.getParent(),operation);
-          if (!descriptor) return fail(Twine("missing KOperation descriptor: ")+opcode);
-          SmallVector<Value *> arguments;
-          AllocaInst *output=nullptr;
-          if (opcode=="CPUID") {
-            Value *leaf=read(registerNumber("EAX")),*subleaf=read(registerNumber("ECX"));
-            if (!leaf || !subleaf) return fail(error);
-            // Intel SDM, CPUID leaves 00H/01H: ECX is output only.
-            // Other leaves retain their actual input, including an unbound
-            // input that must still reject after SSA simplification.
-            Value *unindexed=builder.CreateOr(builder.CreateICmpEQ(leaf,builder.getInt32(0)),
-                builder.CreateICmpEQ(leaf,builder.getInt32(1)));
-            subleaf=builder.CreateSelect(unindexed,builder.getInt32(0),subleaf);
-            arguments.append({leaf,subleaf});
-          }
-          if (opcode!="RDTSC") {
-            IRBuilder<> entry(&*function.getEntryBlock().getFirstInsertionPt());
-            output=entry.CreateAlloca(opcode=="CPUID"?builder.getInt64Ty():builder.getInt32Ty(),nullptr,"kop.registers");
-            builder.CreateStore(ConstantInt::get(cast<IntegerType>(output->getAllocatedType()),0),output);
-            arguments.push_back(output);
-          }
-          Value *result=koperation_data::emitKoperation(builder,descriptor,descriptor,arguments,64);
-          if (!write(registerNumber("EAX"),builder.CreateTrunc(result,builder.getInt32Ty()))) return fail(error);
-          Value *high=builder.CreateTrunc(builder.CreateLShr(result,32),builder.getInt32Ty());
-          if (opcode=="CPUID") {
-            Value *cd=builder.CreateLoad(builder.getInt64Ty(),output);
-            if (!write(registerNumber("EBX"),high) ||
-                !write(registerNumber("ECX"),builder.CreateTrunc(cd,builder.getInt32Ty())) ||
-                !write(registerNumber("EDX"),builder.CreateTrunc(builder.CreateLShr(cd,32),builder.getInt32Ty()))) return fail(error);
-          } else {
-            if (!write(registerNumber("EDX"),high)) return fail(error);
-            if (opcode=="RDTSCP" && !write(registerNumber("ECX"),builder.CreateLoad(builder.getInt32Ty(),output))) return fail(error);
-          }
-          // These instructions preserve RFLAGS; 32-bit writes clear the
-          // upper halves through the ordinary register-state operations.
           continue;
         }
         if (opcode=="CLC" || opcode=="STC" || opcode=="CMC") {
@@ -1958,33 +1514,6 @@ public:
             if (!write(inst.getOperand(0).getReg(),result)) return fail(error);
             done=true;break;
           }
-          for (StringRef operation:{"AND","OR"}) {
-            bool memoryUpdate=opcode==operation.str()+width+"mr" ||
-                opcode==operation.str()+width+"mi" || opcode==operation.str()+width+"mi8" ||
-                opcode==operation.str()+width+"mi32";
-            if (!memoryUpdate) continue;
-            if (inst.getNumOperands()!=6) return fail("unsupported memory logical operands");
-            unsigned descriptor=koperation_data::descriptorId(*function.getParent(),
-                "local_"+operation.lower()+width);
-            if (!descriptor) return fail("memory AND/OR requires its image instruction descriptor");
-            Value *address=memoryAddress(inst,0,bits/8,true);
-            Value *mask=operand(inst.getOperand(5),bits);
-            if (!address || !mask || !mask->getType()->isIntegerTy(bits)) return fail(error);
-            koperation_data::emitKoperation(builder,descriptor,descriptor,
-                {builder.CreateIntToPtr(address,builder.getPtrTy()),
-                 builder.CreateZExtOrTrunc(mask,bits<32?builder.getInt32Ty():builder.getIntNTy(bits))},
-                32,true,bits/8,true);
-            // The existing unlocked descriptor returns no observed word.
-            // Never reread shared memory to reconstruct this instruction's
-            // flags: a remote write may intervene. Keep the missing result
-            // explicit until dead-state pruning. Constant masks can still
-            // determine flags without depending on the missing old word.
-            Value *old=builder.CreateFreeze(PoisonValue::get(builder.getIntNTy(bits)),
-                "unbound.koperation.memoryword");
-            Value *result=operation=="AND"?builder.CreateAnd(old,mask):builder.CreateOr(old,mask);
-            resultFlags(result);flag(0,builder.getFalse());flag(3,builder.getFalse());
-            done=true;break;
-          }
           if (done) break;
           for (StringRef operation:{"ADD","SUB","AND","OR","XOR","IMUL","SHR","SAR","SHL","CMP","TEST"}) {
             bool shift=operation=="SHR" || operation=="SAR" || operation=="SHL";
@@ -2077,7 +1606,6 @@ public:
     for (auto &parts:aliases) for (auto &slot:parts) promote.push_back(slot);
     for (auto &slot:flags) promote.push_back(slot);
     for (auto &slot:stack) promote.push_back(slot);
-    if (userWindow) promote.push_back(userWindow);
     vectors.allocas(promote);
     PromoteMemToReg(promote,tree);
     bool deleted;

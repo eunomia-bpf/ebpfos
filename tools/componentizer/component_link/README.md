@@ -319,7 +319,7 @@ template keep their source expressions. This supplies no index bound. Changed
 layouts still require symbolic coordinates; inconsistent constant-coordinate
 markers still refuse. Extracted inputs that omit the named instruction bindings
 must first restore them against their source image with
-`ebpfos-koperation-bindings`, before image relocation and ordinary target-image
+`ebpfos-source-cpu-bindings`, before image relocation and ordinary target-image
 lowering. A descriptor through a pointer loaded from a native per-CPU-qualified
 field retains its object-relative displacement when both complete storage graphs
 and contracts match. It is not rebased as a whole-area coordinate. Unknown origins,

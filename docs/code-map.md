@@ -25,7 +25,7 @@ than a second source of module ownership.
 | Extract and assemble source-function units | [tools/componentizer/whole_kernel/batch_units.cpp](../tools/componentizer/whole_kernel/batch_units.cpp) |
 | Lower x86 inline assembly through ordinary IR; retain native byte records for the trusted tier | [tools/componentizer/plan/x86_ir_pass.cpp](../tools/componentizer/plan/x86_ir_pass.cpp); [native-sequence hardware comparisons](../tools/componentizer/whole_kernel/native_sequence_kvm.py) reuse the shared fixture with boundary/random input states and report verified/trusted execution separately. |
 | Bind symbolic per-CPU coordinates at census and transient codegen | [tools/componentizer/component_link/cpu_coordinates.h](../tools/componentizer/component_link/cpu_coordinates.h); source symbols plus in-object addends survive lowering, including address constants and imported providers. |
-| Bind KOperations to the selected image | [tools/componentizer/idioms/koperation_bindings.cpp](../tools/componentizer/idioms/koperation_bindings.cpp) |
+| Bind ordinary per-CPU storage to the selected image | [tools/componentizer/idioms/source_cpu_bindings.cpp](../tools/componentizer/idioms/source_cpu_bindings.cpp) |
 | Carry BTF types and source object layouts | [tools/componentizer/btf_type_pass.cpp](../tools/componentizer/btf_type_pass.cpp), [late type names](../tools/componentizer/btf/type_names.h) |
 | Preserve original C return types | [tools/componentizer/source_return_types.cpp](../tools/componentizer/source_return_types.cpp) |
 | Discover typed operation-table owners | [tools/componentizer/discovery/operations_owners.cpp](../tools/componentizer/discovery/operations_owners.cpp) |

@@ -1874,7 +1874,7 @@ def qualify_percpu_layout(work):
                       'asm volatile("cmpxchgq %2, %%gs:%1" : "+a"(old), "+m"(pointer_slot)\n'
                       '             : "r"((unsigned long)value) : "memory"); }\n')
     subprocess.run(['clang-18', '-O2', '-g', '-S', '-emit-llvm', source, '-o', original], check=True)
-    bindings = build('idioms/koperation_bindings.cpp', plugin=True)
+    bindings = build('idioms/source_cpu_bindings.cpp', plugin=True)
     assembly = build('plan/x86_ir_pass.cpp', plugin=True)
     types = build('btf_type_pass.cpp', plugin=True)
     packager = build('../aot/census_unit.cpp')
@@ -1885,7 +1885,7 @@ def qualify_percpu_layout(work):
         symbolic = work/(label+'.bc')
         subprocess.run(['opt-18', '-load-pass-plugin='+str(bindings),
                         '-load-pass-plugin='+str(assembly), '-load-pass-plugin='+str(types),
-                        '-passes=ebpfos-koperation-bindings,p-x86-lower,'
+                        '-passes=ebpfos-source-cpu-bindings,p-x86-lower,'
                         'ebpfos-btf-native-object-arguments,ebpfos-btf-type-names,verify',
                         original, '-o', symbolic], check=True,
                        env={**os.environ, 'EBPFOS_TYPE_BTF': str(image)})

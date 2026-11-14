@@ -147,7 +147,7 @@ Error bindImageOperations(Module &module,StringRef pluginPath) {
   builder.registerCGSCCAnalyses(callGraph);builder.registerModuleAnalyses(modules);
   builder.crossRegisterProxies(loops,functions,callGraph,modules);
   ModulePassManager passes;
-  if (auto error=builder.parsePassPipeline(passes,"ebpfos-koperation-bindings,verify"))
+  if (auto error=builder.parsePassPipeline(passes,"ebpfos-source-cpu-bindings,verify"))
     return error;
   passes.run(module,modules);
   return Error::success();
@@ -158,12 +158,12 @@ int main(int argc,char **argv) {
   for (int i=7;valid && i<argc;++i) {
     StringRef option=argv[i];
     if (option=="--native-inline-registers-only") inputsOnly=true;
-    else if (option=="--kop-bindings-plugin" && i+1<argc && bindingsPlugin.empty()) bindingsPlugin=argv[++i];
+    else if (option=="--source-cpu-plugin" && i+1<argc && bindingsPlugin.empty()) bindingsPlugin=argv[++i];
     else if (option=="--closure-report" && i+1<argc && closurePath.empty()) closurePath=argv[++i];
     else valid=false;
   }
   if (!valid) {
-    errs()<<"usage: asm-file-batch INPUT.bc CATALOG.json FEATURES.tsv IMAGE.elf|-|none ASSEMBLY.bc REPORT.json [--kop-bindings-plugin PLUGIN.so] [--closure-report REPORT.json] [--native-inline-registers-only]\n";
+    errs()<<"usage: asm-file-batch INPUT.bc CATALOG.json FEATURES.tsv IMAGE.elf|-|none ASSEMBLY.bc REPORT.json [--source-cpu-plugin PLUGIN.so] [--closure-report REPORT.json] [--native-inline-registers-only]\n";
     return 2;
   }
   LLVMContext context;SMDiagnostic diagnostic;auto module=parseIRFile(argv[1],diagnostic,context);

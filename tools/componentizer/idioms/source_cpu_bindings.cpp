@@ -1,14 +1,9 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Resolve instruction descriptors, never native Linux function imports.
-#include "koperation_descriptors.h"
-#include "../plan/koperation_data.h"
+// Bind ordinary source CPU storage to the selected image.
+#include "../btf_image.h"
 #include "percpu_sources.h"
 #include "percpu_symbol_types.h"
 #include "percpu_current_offset.h"
-#include "percpu_local_effects.h"
-#include "percpu_local_bits.h"
-#include "percpu_local_bits_data.h"
-#include "frame_addresses.h"
 #include "../native_set/cpu_pointer_reads.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
@@ -130,25 +125,11 @@ unsigned selectCpuObjects(Module &module) {
 }
 
 struct Bind : PassInfoMixin<Bind> {
-  bool complete;
-  explicit Bind(bool complete = false) : complete(complete) {}
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
     const char *path = std::getenv("EBPFOS_TYPE_BTF");
-    if (!path || !*path) report_fatal_error("EBPFOS_TYPE_BTF required for KOperation bindings");
+    if (!path || !*path) report_fatal_error("EBPFOS_TYPE_BTF required for source CPU storage");
     ebpfos::BTF image(path);
     if (!image.data) report_fatal_error(Twine(image.error));
-    std::map<std::string,unsigned> retained;
-    if (complete) if (auto *table=module.getNamedMetadata("ebpfos.koperation.bindings"))
-      for (auto *row:table->operands()) {
-        auto *name=row->getNumOperands()==2 ? dyn_cast<MDString>(row->getOperand(0)):nullptr;
-        auto *id=row->getNumOperands()==2 ? mdconst::dyn_extract<ConstantInt>(row->getOperand(1)):nullptr;
-        if (!name || !id || id->getValue().getActiveBits()>32)
-          report_fatal_error("invalid retained KOperation binding");
-        auto matches=image.find(BTF_KIND_FUNC,"bpf_ebpfos_kop_"+name->getString().str());
-
-        retained[name->getString().str()]=matches[0];
-      }
-    if (!complete) {
     unsigned configuredCpus = x86_effects::cpuInstances(module);
     auto *cpus = module.getOrInsertNamedMetadata("ebpfos.cpu.instances");
     cpus->clearOperands();
@@ -168,42 +149,13 @@ struct Bind : PassInfoMixin<Bind> {
       if (configuredCpus) cpus->addOperand(MDNode::get(module.getContext(), ConstantAsMetadata::get(
           ConstantInt::get(Type::getInt32Ty(module.getContext()), configuredCpus))));
     }
-    }
-    unsigned bound=koperation_data::bindDescriptors(module,image,std::move(retained));
-    errs() << "KOperation bindings: " << bound << " matching image descriptors\n";
-    if (complete) {
-      // Linking can supply a descriptor absent from the source image. Finish
-      // these existing raw-address intrinsics before ELF instruction selection;
-      // CPU storage producers below still require their original source proof.
-      x86_effects::lowerFrameAddresses(module);
-      return PreservedAnalyses::none();
-    }
     x86_effects::bindCpuSymbols(module,path,/*pointerSlots=*/true);
     ebpfos::native_set::bindSourceCpuPointerReads(module,path);
     selectCpuObjects(module);
-    x86_effects::lowerGsLocalArithmetic(module);
-    x86_effects::lowerLocalBits(module);
-    x86_effects::lowerFrameAddresses(module);
     return PreservedAnalyses::none();
   }
 };
 
-struct LocalBitsData : PassInfoMixin<LocalBitsData> {
-  PreservedAnalyses run(Module &, ModuleAnalysisManager &) {
-    const char *path = std::getenv("EBPFOS_KOP_OUTPUT");
-    if (!path || !*path) report_fatal_error("EBPFOS_KOP_OUTPUT required");
-    x86_effects::emitLocalBitsData(path);
-    return PreservedAnalyses::all();
-  }
-};
-struct FrameAddressData : PassInfoMixin<FrameAddressData> {
-  PreservedAnalyses run(Module &, ModuleAnalysisManager &) {
-    const char *path = std::getenv("EBPFOS_KOP_OUTPUT");
-    if (!path || !*path) report_fatal_error("EBPFOS_KOP_OUTPUT required");
-    x86_effects::emitFrameAddressData(path);
-    return PreservedAnalyses::all();
-  }
-};
 struct CpuStorage : PassInfoMixin<CpuStorage> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
     x86_effects::analyzeCpuStorage(module);
@@ -212,23 +164,14 @@ struct CpuStorage : PassInfoMixin<CpuStorage> {
 };
 }
 extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
-  return {LLVM_PLUGIN_API_VERSION, "ebpfos-koperation-bindings", "1",
+  return {LLVM_PLUGIN_API_VERSION, "ebpfos-source-cpu-bindings", "1",
       [](PassBuilder &builder) {
         builder.registerPipelineParsingCallback([](StringRef name,
             ModulePassManager &passes, ArrayRef<PassBuilder::PipelineElement>) {
-          if (name == "u-local-bitwise-data") {
-            passes.addPass(LocalBitsData()); return true;
-          }
-          if (name == "u-frame-address-data") {
-            passes.addPass(FrameAddressData()); return true;
-          }
           if (name == "ebpfos-percpu-storage") {
             passes.addPass(CpuStorage()); return true;
           }
-          if (name == "ebpfos-complete-koperation-bindings") {
-            passes.addPass(Bind(true)); return true;
-          }
-          if (name != "ebpfos-koperation-bindings") return false;
+          if (name != "ebpfos-source-cpu-bindings") return false;
           passes.addPass(Bind()); return true;
         });
       }};

@@ -358,7 +358,7 @@ foreach(source IN ITEMS
   tools/componentizer/btf_type_pass.cpp
   tools/componentizer/component_link/subprograms.cpp
   tools/componentizer/idioms/constant_loop_counts.cpp
-  tools/componentizer/idioms/koperation_bindings.cpp
+  tools/componentizer/idioms/source_cpu_bindings.cpp
   tools/componentizer/indirect/module_asm.cpp
   tools/componentizer/native_set/kernel_global_storage_pass.cpp
   tools/componentizer/native_set/native_memory_contracts.cpp
@@ -482,8 +482,8 @@ tool(clamp.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF LIBRARIES zstd OPTIONS -Wl,-z,d
   SOURCES tools/componentizer/idioms/user_pointer_clamp.cpp)
 tool(fences.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF LIBRARIES zstd OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
   SOURCES tools/componentizer/idioms/hardware_fences.cpp)
-tool(kop-bindings.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF LIBRARIES zstd OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
-  SOURCES tools/componentizer/idioms/koperation_bindings.cpp)
+tool(source-cpu.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF LIBRARIES zstd OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
+  SOURCES tools/componentizer/idioms/source_cpu_bindings.cpp)
 tool(assembly.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF LIBRARIES zstd OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
   SOURCES tools/componentizer/plan/x86_ir_pass.cpp)
 tool(memory.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF LIBRARIES zstd OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
