@@ -197,11 +197,6 @@ static int exercise(struct rt_component_version **version, const char *entry, in
      component_observer_count(observer, &calls) ||
      (error = check("selected-file-retains-version", calls == previous + 1))) {if (!error) error = -EIO;goto done;}
  component_observer_close(observer);observer = NULL;
- if (measure) for (unsigned cycle = 0; cycle < 5; ++cycle) {
-  if (cycle & 1) {error = time_reads(selected, "selected", cycle);if (!error) error = time_reads(native, "native", cycle);}
-  else {error = time_reads(native, "native", cycle);if (!error) error = time_reads(selected, "selected", cycle);}
-  if (error) goto done;
- }
  rt_component_version_close(*version);*version = NULL;
  pid_t child = fork();
  if (child < 0) {error = -errno;goto done;}
@@ -210,6 +205,12 @@ static int exercise(struct rt_component_version **version, const char *entry, in
  int status;
  if (waitpid(child, &status, 0) != child) {error = -errno;goto done;}
  error = check("inherited-file-keeps-code-after-owner-close", WIFEXITED(status) && !WEXITSTATUS(status));
+ if (error) goto done;
+ if (measure) for (unsigned cycle = 0; cycle < 5; ++cycle) {
+  if (cycle & 1) {error = time_reads(selected, "selected", cycle);if (!error) error = time_reads(native, "native", cycle);}
+  else {error = time_reads(native, "native", cycle);if (!error) error = time_reads(selected, "selected", cycle);}
+  if (error) goto done;
+ }
 done:
  component_observer_close(observer);
  if (link >= 0) {rt_component_link_detach(link);close(link);}

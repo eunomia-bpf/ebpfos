@@ -50,3 +50,25 @@ configuration; historical stock images and numbers do not serve as this
 baseline. Speedup is stock elapsed / specialized elapsed, with all five
 alternating-boot ratios, their median and full range. Record actual PMU event
 availability, instructions and I/Os, as well as time and peer cost.
+
+## Current per-file method comparison, 2026-11-14
+
+The active constructor replaces the scalar-read slot of an operations-table
+version selected per file. Its known callback assumption applies only to
+those files; existing, foreign and late-opened files keep their original
+methods. The other methods of each selected table also retain their Native
+implementations. Original read methods are packaged from the current Source
+units, even when the previous whole-image census is still retained.
+
+Use the file systems configuration's one Native kernel for both descriptors
+in each pair. Each arm first passes all 12 recorded scope, byte/error and
+lifetime cases. The observer closes before timed work. Four pinned pthread
+workers read separate descriptors, byte-checking 262,144 64-byte preads each;
+five cycles alternate Native-first and selected-first order. Record each
+cycle's elapsed time, checksum, read count and error, retaining all reversals.
+The generic selected/Native ratio G/N determines this sparse deployment's
+required fractional saving, 1 - N/G. It does not reuse the full-image
+18.4733% threshold. The direct-boundary and fused variants face the same
+Native comparison; failed admission is an incomplete comparison rather than
+a measured performance result. A favorable initial within-boot result needs
+independent boot pairs before it becomes the final use-case claim.
