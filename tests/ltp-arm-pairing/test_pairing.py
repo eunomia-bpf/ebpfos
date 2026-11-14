@@ -434,23 +434,77 @@ def test_judge_exits_two_when_nothing_could_decide(tmp_path):
 
 # The witness's metadata reads must happen inside the same lease as the guest,
 # or a rebuild completing while the runner waits leaves a task context from the
-# previous Native beside a guest booted from a newly named image.
+# previous Native beside a guest booted from a newly named image. This drives
+# main() with the witness enabled and records the lease state at each reader,
+# rather than checking where the names appear in the source.
 
-def test_witness_metadata_is_read_under_the_same_lease_as_the_guest(tmp_path, monkeypatch):
-    import importlib.util, sys, io, contextlib, json, ast
-    source = (ROOT / 'experiments' / 'usecases' / 'component-composition' / 'scoped.py').read_text()
-    tree = ast.parse(source)
-    # Locate the with-block that holds guest(), then require the metadata
-    # assignment and the images.json write inside that same block.
-    found = None
-    for node in ast.walk(tree):
-        if isinstance(node, ast.With) and any(
-                isinstance(i.context_expr, ast.Call) and
-                getattr(i.context_expr.func, 'id', '') == 'file_lock' for i in node.items):
-            body = ast.dump(node)
-            if 'guest' in body and 'images.json' in body:
-                found = node
-    assert found is not None, 'no lock block holds both the guest and the identity'
-    inside = ast.dump(found)
-    assert 'task_context' in inside, 'the witness metadata is read outside the lease'
-    assert 'struct_members' in inside, 'struct_members is read outside the lease'
+def _witness_tree(tmp_path, layout='current_task\t81952\t0000000000000008\n'):
+    tree = tmp_path
+    (tree / 'inputs' / 'workloads' / 'e7').mkdir(parents=True)
+    (tree / 'inputs' / 'aot.bzImage').write_bytes(b'z' * 100)
+    (tree / 'inputs' / 'native.vmlinux').write_bytes(b'')
+    (tree / 'inputs' / 'percpu-layout.tsv').write_text(layout)
+    (tree / 'inputs' / 'workloads' / 'e7' / 'lower.img').write_bytes(b'')
+    (tree / 'toolchain' / 'llvm-bpf' / 'bin').mkdir(parents=True)
+    (tree / 'toolchain' / 'llvm-bpf' / 'bin' / 'image-link').write_bytes(b'')
+    prep = tree / 'prep'; prep.mkdir()
+    (prep / 'files.json').write_text(json.dumps({'image.tsv': '/x'}))
+    pair = tree / 'pair.json'
+    pair.write_text(json.dumps(dict(components=[dict(
+        holder='function:foo',
+        versions=[dict(release='v1', functions=[], candidate=str(prep)),
+                  dict(release='agent', functions=['foo'], candidate=str(prep))])])))
+    return tree, pair
+
+
+def _run_witness_main(module, tree, pair):
+    monkeypatch_argv = ['p', '--tree', str(tree), '--pair', str(pair), '--run', 'r',
+                        '--rounds', '1', '--hold', '1', '--witness']
+    return monkeypatch_argv
+
+
+def test_witness_metadata_runs_under_the_same_lease_as_the_guest(tmp_path, monkeypatch):
+    import importlib.util, sys, io, contextlib, json, contextlib as ctx
+    spec = importlib.util.spec_from_file_location(
+        'sc', ROOT / 'experiments' / 'usecases' / 'component-composition' / 'scoped.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+
+    tree, pair = _witness_tree(tmp_path)
+    state = {'held': False}
+
+    @ctx.contextmanager
+    def tracking_lock(path, operation=None):
+        state['held'] = True
+        try:
+            yield None
+        finally:
+            state['held'] = False
+    module.file_lock = tracking_lock
+
+    seen = {}
+    def metadata(tree_arg):
+        seen['percpu_held'] = state['held']
+        return 81952
+    module.current_task_offset = metadata
+
+    def members(path, wanted):
+        seen['comm_held'] = state['held']
+        return {'task_struct.comm': 16}
+    import tools.aot.tasks as tasks
+    monkeypatch.setattr(tasks, 'struct_members', members)
+
+    def guest(work, out_dir, image, files, script, label, **kw):
+        seen['guest_held'] = state['held']
+    module.guest = guest
+    module.JitObservation = lambda *a, **k: type('O', (), {
+        'task_context': None, 'save': lambda self: None, 'sock': None,
+        'path': __import__('pathlib').Path('/tmp/gdb.sock'),
+        'close': lambda self: None, 'begin': lambda *a: None,
+        'end': lambda *a: None, 'row': {}})()
+    module.analyze = lambda *a, **k: dict(cgroup_mount_rc=0, left_rc=0, right_rc=0, phases=[])
+
+    monkeypatch.setattr(sys, 'argv', _run_witness_main(module, tree, pair))
+    with contextlib.redirect_stdout(io.StringIO()):
+        module.main()
+    assert seen == dict(percpu_held=True, comm_held=True, guest_held=True), seen
