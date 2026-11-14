@@ -193,6 +193,24 @@ ordinary recovery on open; retain its status and the disk. Separate images
 for stock Linux are not created: the currently available matched Native
 base must be labelled accurately, and CONFIGS owns any later stock-base run.
 
+The database case executes its unchanged static YCSB binary from /data/ycsb,
+on the same ext4 filesystem as /data/database. This supplies an unselected
+executable file in the SAME process, with real file-backed faults through the
+same callback family. The existing same-filesystem peer database remains a
+separate control. Copying the application binary changes no kernel image or
+application code. A cgroup-wide function replacement also reaches that
+executable and therefore cannot pass this control as per-file publication.
+
+The first cold publication witness can bind only already-open database
+mappings, retain both versions through process exit, and report later mappings
+that keep the original. General future-constructor coverage is a stated limit.
+For an untimed mid-run witness, stock process_madvise(MADV_PAGEOUT) can request
+eviction of the executable mapping so it faults again after publication;
+success and subsequent file-specific trace events must be observed. This
+observer stays out of performance runs. The kernel owner supplies actual cold
+publication/rollback and the existing per-VMA write-lock protocol; no in-body
+file-identity test or mutable page shadow is introduced.
+
 ## Reused sources and the deciding evidence
 
 [Theseus section 7.1](https://www.yecl.org/publications/boos2020osdi.pdf)

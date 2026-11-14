@@ -83,6 +83,7 @@ $bb grep -qx PONG /output/redis.ready
         text += '''
 /usr/local/bin/ycsb -load -db leveldb -P /peer.properties -s > /output/peer-load.txt 2>&1
 /usr/local/bin/leveldb-integrity /data/peer > /output/peer-before-integrity.txt 2>&1
+$bb cp /usr/local/bin/ycsb /data/ycsb
 '''
     if observe_files:
         text += '''
@@ -443,6 +444,8 @@ def measure_application(a, loader=None):
         files[path.name] = path
     worker = out/'database-worker.sh'
     worker_script = DATABASE_WORKER
+    if a.case == 'q3':
+        worker_script = worker_script.replace('/usr/local/bin/ycsb -run', '/data/ycsb -run')
     if getattr(a, 'profile_kernel', False):
         point = '/bin/busybox cat /proc/uptime > /output/database-start.uptime\n'
         worker_script = worker_script.replace(point,
