@@ -26,6 +26,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from tools.kvm_guest import guest  # noqa: E402
+from tools.common import file_lock  # noqa: E402
+import fcntl  # noqa: E402
 
 TARGETS = ('clone3 futex kcmp mincore membarrier pidfd filelock ipc rlimits signal ptrace x86 '
            'core mount mseal_system_mappings landlock syscall_user_dispatch rseq sync').split()
@@ -93,43 +95,45 @@ def main():
     unknown = set(arms) - {'native', 'aot'}
     if unknown:
         raise SystemExit('unknown arm(s): %s' % ', '.join(sorted(unknown)))
-    # Which images produced this result: size and modification time, the same
-    # identity the rest of the pipeline uses (no digest of our own).
-    identity = {}
-    for arm in arms:
-        image = tree / 'inputs' / (arm + '.bzImage')
-        stat = image.stat() if image.is_file() else None
-        identity[arm] = dict(size=stat.st_size if stat else None,
-                              mtime=datetime.fromtimestamp(stat.st_mtime, timezone.utc)
-                              .isoformat(timespec='seconds') if stat else None)
-    (out/'images.json').write_text(json.dumps(identity, indent=1) + '\n')
     collected, incomplete = {}, {}
-    for arm in arms:
-        work = out/('work-'+arm)
-        work.mkdir(exist_ok=True)
-        # An arm that panics before userspace raises 'guest incomplete'; without
-        # this the whole run aborts and the arm that DID finish writes nothing.
-        try:
-            guest(work, out/arm, tree/'inputs'/(arm+'.bzImage'), files, script, 'run', memory_mib=2048,
-                  timeout_seconds=max(1200, len(names)*args.timeout), retire_staging=True)
-        except RuntimeError as error:
-            if 'guest incomplete' not in str(error):
-                raise
-            # guest() raises before writing run-output.tar.gz, and a reused
-            # output directory can hold a stale one; read neither.
-            incomplete[arm] = str(error)
-            collected[arm] = {name: ('', []) for name in names}
-            continue
-        archive = tarfile.open(out/arm/'run-output.tar.gz')
-        arm_results = {}
-        for name in names:
-            def member(suffix):
-                try:
-                    return archive.extractfile('./%s.%s' % (name, suffix)).read().decode(errors='replace')
-                except KeyError:
-                    return ''
-            arm_results[name] = (member('rc').strip(), verdicts(member('out')))
-        collected[arm] = arm_results
+    # The identity is read and both guests launched under the tree's SHARED
+    # lock, so a rebuild cannot replace an image between the stat and the
+    # second boot (KOPS, 2026-11-14).
+    with file_lock(tree/'.lock', fcntl.LOCK_SH):
+        identity = {}
+        for arm in arms:
+            image = tree / 'inputs' / (arm + '.bzImage')
+            stat = image.stat() if image.is_file() else None
+            identity[arm] = dict(size=stat.st_size if stat else None,
+                                  mtime=datetime.fromtimestamp(stat.st_mtime, timezone.utc)
+                                  .isoformat(timespec='seconds') if stat else None)
+        (out/'images.json').write_text(json.dumps(identity, indent=1) + '\n')
+        for arm in arms:
+            work = out/('work-'+arm)
+            work.mkdir(exist_ok=True)
+            # An arm that panics before userspace raises 'guest incomplete'; without
+            # this the whole run aborts and the arm that DID finish writes nothing.
+            try:
+                guest(work, out/arm, tree/'inputs'/(arm+'.bzImage'), files, script, 'run', memory_mib=2048,
+                      timeout_seconds=max(1200, len(names)*args.timeout), retire_staging=True)
+            except RuntimeError as error:
+                if 'guest incomplete' not in str(error):
+                    raise
+                # guest() raises before writing run-output.tar.gz, and a reused
+                # output directory can hold a stale one; read neither.
+                incomplete[arm] = str(error)
+                collected[arm] = {name: ('', []) for name in names}
+                continue
+            archive = tarfile.open(out/arm/'run-output.tar.gz')
+            arm_results = {}
+            for name in names:
+                def member(suffix):
+                    try:
+                        return archive.extractfile('./%s.%s' % (name, suffix)).read().decode(errors='replace')
+                    except KeyError:
+                        return ''
+                arm_results[name] = (member('rc').strip(), verdicts(member('out')))
+            collected[arm] = arm_results
     rows, differences, unpaired = [], [], []
     for name in names:
         # A test an arm never reached has no return code, and a guest that died

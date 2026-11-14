@@ -22,6 +22,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from tools.kvm_guest import guest  # noqa: E402
+from tools.common import file_lock  # noqa: E402
+import fcntl  # noqa: E402
 
 LAUNCH = '''exec 2>/output/controller.stderr
 /bin/busybox ln -s busybox /bin/sh
@@ -42,35 +44,38 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     binary = out/'zero_pages'
     subprocess.run(['gcc', '-O1', '-static', str(Path(__file__).with_name('zero_pages.c')), '-o', str(binary)], check=True)
-    # Which images produced this result: size and modification time (no
-    # digest of our own); a result that cannot name its image cannot be
-    # compared with one from another.
-    identity = {}
-    for arm in ('native', 'aot'):
-        image = tree/'inputs'/(arm+'.bzImage')
-        stat = image.stat() if image.is_file() else None
-        identity[arm] = dict(size=stat.st_size if stat else None,
-                              mtime=datetime.fromtimestamp(stat.st_mtime, timezone.utc)
-                              .isoformat(timespec='seconds') if stat else None)
-    (out/'images.json').write_text(json.dumps(identity, indent=1) + '\n')
     results, incomplete = {}, {}
-    for arm in ('native', 'aot'):
-        work = out/('work-'+arm)
-        work.mkdir(exist_ok=True)
-        try:
-            guest(work, out/arm, tree/'inputs'/(arm+'.bzImage'), {'zero_pages': binary}, LAUNCH,
-                  'run', memory_mib=2048, timeout_seconds=900, retire_staging=True)
-        except RuntimeError as error:
-            if 'guest incomplete' not in str(error):
-                raise
-            # guest() raises before writing run-output.tar.gz, and a reused
-            # output directory can hold a stale one; read neither.
-            incomplete[arm] = str(error)
-            results[arm] = ('', '')
-            continue
-        archive = tarfile.open(out/arm/'run-output.tar.gz')
-        results[arm] = (archive.extractfile('./zero_pages.rc').read().decode().strip(),
-                        archive.extractfile('./zero_pages.out').read().decode())
+    # Identity and both launches under the tree's SHARED lock, so a rebuild
+    # cannot replace an image between the stat and the second boot
+    # (KOPS, 2026-11-14).
+    with file_lock(tree/'.lock', fcntl.LOCK_SH):
+        # Identity is read inside the lock, so it names the images the guest
+        # below actually boots.
+        identity = {}
+        for arm in ('native', 'aot'):
+            image = tree/'inputs'/(arm+'.bzImage')
+            stat = image.stat() if image.is_file() else None
+            identity[arm] = dict(size=stat.st_size if stat else None,
+                                 mtime=datetime.fromtimestamp(stat.st_mtime, timezone.utc)
+                                 .isoformat(timespec='seconds') if stat else None)
+        (out/'images.json').write_text(json.dumps(identity, indent=1) + '\n')
+        for arm in ('native', 'aot'):
+            work = out/('work-'+arm)
+            work.mkdir(exist_ok=True)
+            try:
+                guest(work, out/arm, tree/'inputs'/(arm+'.bzImage'), {'zero_pages': binary},
+                      LAUNCH, 'run', memory_mib=2048, timeout_seconds=900, retire_staging=True)
+            except RuntimeError as error:
+                if 'guest incomplete' not in str(error):
+                    raise
+                # guest() raises before writing run-output.tar.gz, and a reused
+                # output directory can hold a stale one; read neither.
+                incomplete[arm] = str(error)
+                results[arm] = ('', '')
+                continue
+            archive = tarfile.open(out/arm/'run-output.tar.gz')
+            results[arm] = (archive.extractfile('./zero_pages.rc').read().decode().strip(),
+                            archive.extractfile('./zero_pages.out').read().decode())
     # Two arms that both died have equal empty results; that is not agreement.
     compared = bool(results['native'][0] and results['aot'][0])
     same = compared and results['native'] == results['aot']

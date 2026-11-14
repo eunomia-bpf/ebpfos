@@ -25,6 +25,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from tools.kvm_guest import guest  # noqa: E402
+from tools.common import file_lock  # noqa: E402
+import fcntl  # noqa: E402
 
 SCRATCH = Path('/var/tmp/core-ltp')
 
@@ -184,50 +186,57 @@ def main():
     unknown = set(arms) - {'native', 'aot'}
     if unknown:
         raise SystemExit('unknown arm(s): %s' % ', '.join(sorted(unknown)))
-    # Which images produced this result: size and modification time, the same
-    # identity the rest of the pipeline uses (no digest of our own). A result
-    # that cannot name its image cannot be compared with one from another.
-    identity = {}
-    for arm in arms:
-        image = tree / 'inputs' / (arm + '.bzImage')
-        stat = image.stat() if image.is_file() else None
-        identity[arm] = dict(size=stat.st_size if stat else None,
-                              mtime=datetime.fromtimestamp(stat.st_mtime, timezone.utc)
-                              .isoformat(timespec='seconds') if stat else None)
-    (out/'images.json').write_text(json.dumps(identity, indent=1) + '\n')
     collected, incomplete = {}, {}
-    for arm in arms:
-        work = out / ('work-' + arm)
-        work.mkdir(exist_ok=True)
-        # An arm that panics before userspace raises 'guest incomplete' from
-        # guest(), and it used to abort the whole run so the arm that HAD
-        # finished wrote no results at all (job 798: Native completed, the aot
-        # arm panicked on the 15:13 artifact, and no results.csv appeared).
-        # Record the incomplete arm and let the other one be reported.
-        try:
-            guest(work, out / arm, tree / 'inputs' / (arm + '.bzImage'), files, script, 'run',
-                  memory_mib=2048, timeout_seconds=max(1800, len(names) * args.timeout),
-                  retire_staging=True)
-        except RuntimeError as error:
-            if 'guest incomplete' not in str(error):
-                raise
-            # guest() raises this BEFORE writing run-output.tar.gz, so an arm
-            # that died has no archive of its own - and a reused output
-            # directory may still hold an earlier run's. Read none of it: the
-            # arm is recorded as having produced nothing.
-            incomplete[arm] = str(error)
-            collected[arm] = {name: ('', []) for name in names}
-            continue
-        archive = tarfile.open(out / arm / 'run-output.tar.gz')
-        arm_results = {}
-        for name in names:
-            def member(suffix):
-                try:
-                    return archive.extractfile('./%s.%s' % (name, suffix)).read().decode(errors='replace')
-                except KeyError:
-                    return ''
-            arm_results[name] = (member('rc').strip(), verdicts(member('out')))
-        collected[arm] = arm_results
+    # The identity is read and both guests are launched under the tree's
+    # SHARED lock, so an exclusive rebuild cannot replace an image between the
+    # stat and the second boot (KOPS, 2026-11-14). A shared holder still
+    # blocks an exclusive writer; two readers run together. It is the list this
+    # run was given, so the lock is held only for the arms being compared.
+    with file_lock(tree/'.lock', fcntl.LOCK_SH):
+        # Which images produced this result: size and modification time, the
+        # same identity the rest of the pipeline uses (no digest of our own).
+        # Read INSIDE the lock, so the identity is the one the guests below
+        # actually boot.
+        identity = {}
+        for arm in arms:
+            image = tree / 'inputs' / (arm + '.bzImage')
+            stat = image.stat() if image.is_file() else None
+            identity[arm] = dict(size=stat.st_size if stat else None,
+                                  mtime=datetime.fromtimestamp(stat.st_mtime, timezone.utc)
+                                  .isoformat(timespec='seconds') if stat else None)
+        (out/'images.json').write_text(json.dumps(identity, indent=1) + '\n')
+        for arm in arms:
+            work = out / ('work-' + arm)
+            work.mkdir(exist_ok=True)
+            # An arm that panics before userspace raises 'guest incomplete' from
+            # guest(), and it used to abort the whole run so the arm that HAD
+            # finished wrote no results at all (job 798: Native completed, the aot
+            # arm panicked on the 15:13 artifact, and no results.csv appeared).
+            # Record the incomplete arm and let the other one be reported.
+            try:
+                guest(work, out / arm, tree / 'inputs' / (arm + '.bzImage'), files, script, 'run',
+                      memory_mib=2048, timeout_seconds=max(1800, len(names) * args.timeout),
+                      retire_staging=True)
+            except RuntimeError as error:
+                if 'guest incomplete' not in str(error):
+                    raise
+                # guest() raises this BEFORE writing run-output.tar.gz, so an arm
+                # that died has no archive of its own - and a reused output
+                # directory may still hold an earlier run's. Read none of it: the
+                # arm is recorded as having produced nothing.
+                incomplete[arm] = str(error)
+                collected[arm] = {name: ('', []) for name in names}
+                continue
+            archive = tarfile.open(out / arm / 'run-output.tar.gz')
+            arm_results = {}
+            for name in names:
+                def member(suffix):
+                    try:
+                        return archive.extractfile('./%s.%s' % (name, suffix)).read().decode(errors='replace')
+                    except KeyError:
+                        return ''
+                arm_results[name] = (member('rc').strip(), verdicts(member('out')))
+            collected[arm] = arm_results
     # Agreement needs both arms. With one arm there is nothing to compare, so
     # 'same' is left empty rather than being computed against a missing arm -
     # which would call every case different and exit 1 on a healthy run.
