@@ -33,12 +33,20 @@ fi
 #
 # The lock follows the targets (coordinator, 2026-11-14: "the shared tree lock
 # has no caller yet; make pipeline_run.sh choose the lock from the targets
-# itself"), so no lane has to remember a flag. A target that only reads the
-# tree and writes its own OUT takes the shared lock; a target that writes the
-# tree's inputs or the image takes the exclusive one. LINK=exclusive still
-# forces the writer lock for a target that grows a write, and LINK=shared
-# forces the reader lock for a reader whose target is not in the list below.
-readonly_targets='census cohort field kops-subset kops-census'
+# itself"), so no lane has to remember a flag.
+#
+# A name is not evidence (KOPS, 2026-11-14). Checked the recipes rather than
+# their names, and every one that looked read-only writes canonical inputs:
+#   verified-census        depends on verified-inputs, which runs $(MAKE) to
+#                          produce native.btf, image_export and pools.json;
+#   verified-field-subset  calls prepare() into tree/inputs/prepared;
+#   kops-subset            passes --assembly-reprepare when KOPS_REPREPARE is
+#                          set, which also calls prepare() there.
+# So no target is marked read-only here: the list stays empty, everything takes
+# the exclusive lock, and a lane that knows its run only reads retained inputs
+# says so with LINK=shared. That keeps the earlier explicit mode reachable while
+# removing the guess - two such writers can no longer be let in together.
+readonly_targets=''
 shared_only=yes
 for target in $requested; do
   case " $readonly_targets " in
