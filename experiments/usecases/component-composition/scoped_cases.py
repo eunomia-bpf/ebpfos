@@ -346,18 +346,29 @@ def main():
                 raise
             incomplete = str(error)
             (out/'incomplete.json').write_text(json.dumps({'reason': incomplete}) + '\n')
-    archive = tarfile.open(out/'guest-output.tar.gz')
+    # An incomplete boot raised before the archive was written, so there may be
+    # no archive at all - or a stale one from a reused directory. Read neither:
+    # record every case as uncollected, which compare() renders as unobserved,
+    # so the run reports what it reached instead of crashing here or, worse,
+    # reading another run's results.
     for phase in passes(args.rounds):
         for name in names:
             for side in ('left', 'right'):
-                def member(suffix):
-                    try:
-                        return archive.extractfile('./%s.%s.%s.%s' % (phase, name, side, suffix)) \
-                            .read().decode(errors='replace')
-                    except KeyError:
-                        return ''
-                collected[(phase, name, side)] = (member('rc').strip(),
-                                                   verdicts(member('out'), tap=args.corpus == 'kst'))
+                collected[(phase, name, side)] = ('', [])
+    if incomplete is None:
+        archive = tarfile.open(out/'guest-output.tar.gz')
+        for phase in passes(args.rounds):
+            for name in names:
+                for side in ('left', 'right'):
+                    def member(suffix):
+                        try:
+                            return archive.extractfile('./%s.%s.%s.%s' % (phase, name, side, suffix)) \
+                                .read().decode(errors='replace')
+                        except KeyError:
+                            return ''
+                    collected[(phase, name, side)] = (member('rc').strip(),
+                                                       verdicts(member('out'), tap=args.corpus == 'kst'))
+        archive.close()
 
     rows, differences, comparison = compare(out, names, args.rounds, collected)
     cases = len(names) * len(passes(args.rounds))

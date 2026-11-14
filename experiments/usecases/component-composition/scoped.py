@@ -805,13 +805,10 @@ def main():
     # analyze report what the guest did reach - it reads each phase file as
     # optional, so a partial boot still produces observations.json.
     incomplete = None
-    # One image, named before it boots, and both under the tree's SHARED lock:
-    # a rebuild resuming after the baseline would otherwise replace the image
+    # One image, named before it boots, both under the tree's SHARED lock: a
+    # rebuild resuming after the baseline would otherwise replace the image
     # between the identity read and the guest (KOPS, 2026-11-14).
     with file_lock(tree/'.lock', fcntl.LOCK_SH):
-        # One image, named before it boots, both under the tree's SHARED lock:
-        # a rebuild resuming after the baseline would otherwise replace the
-        # image between the identity read and the guest (KOPS, 2026-11-14).
         image = tree/'inputs'/'aot.bzImage'
         stat = image.stat() if image.is_file() else None
         (out/'images.json').write_text(json.dumps(dict(aot=dict(

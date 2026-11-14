@@ -344,3 +344,47 @@ def test_probe_skips_only_the_declared_lock(tmp_path):
         module.main()
     record = json.loads((tree / 'raw' / 'rodata-probe-t' / 'images.json').read_text())
     assert record['aot']['size'] == 77
+
+
+# A composition case run that panics must report, not crash, and must not read a
+# stale archive left by an earlier run in the same directory.
+
+def test_case_run_with_incomplete_boot_reports_unobserved(tmp_path, monkeypatch):
+    import importlib.util, sys, io, contextlib, json
+    spec = importlib.util.spec_from_file_location(
+        'sc', ROOT / 'experiments' / 'usecases' / 'component-composition' / 'scoped_cases.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    tree = tmp_path
+    (tree / 'inputs' / 'workloads' / 'e7').mkdir(parents=True)
+    (tree / 'inputs' / 'aot.bzImage').write_bytes(b'z' * 100)
+    (tree / 'inputs' / 'workloads' / 'e7' / 'lower.img').write_bytes(b'')
+    (tree / 'toolchain' / 'llvm-bpf' / 'bin').mkdir(parents=True)
+    (tree / 'toolchain' / 'llvm-bpf' / 'bin' / 'image-link').write_bytes(b'')
+    (tree / 'cases' / 'ltp').mkdir(parents=True)
+    (tree / 'cases' / 'ltp' / 'demo01').write_text('')
+    prep = tree / 'prep'; prep.mkdir()
+    (prep / 'files.json').write_text(json.dumps({'image.tsv': '/x'}))
+    pair = tree / 'pair.json'
+    pair.write_text(json.dumps(dict(components=[dict(
+        holder='function:foo',
+        versions=[dict(release='v1', functions=[], candidate=str(prep)),
+                  dict(release='agent', functions=['foo'], candidate=str(prep))])])))
+    out = tree / 'raw' / 'components' / 'r'
+    # a STALE archive from an earlier run, in the same directory
+    out.mkdir(parents=True)
+    import tarfile
+    with tarfile.open(out / 'guest-output.tar.gz', 'w:gz') as archive:
+        data = b'0'
+        info = tarfile.TarInfo('./plain.demo01.left.rc'); info.size = 1
+        archive.addfile(info, io.BytesIO(data))
+    module.guest = lambda *a, **k: (_ for _ in ()).throw(RuntimeError('guest incomplete'))
+    monkeypatch.setattr(sys, 'argv', [
+        'p', '--tree', str(tree), '--pair', str(pair), '--run', 'r',
+        '--cases', str(tree / 'cases'), '--corpus', 'ltp', '--rounds', '1', '--timeout', '5'])
+    buffer = io.StringIO()
+    with contextlib.redirect_stdout(buffer):
+        code = module.main()
+    assert code == 1, 'an incomplete boot must not report success'
+    assert 'unobserved 6 of 6' in buffer.getvalue(), buffer.getvalue()
+    assert json.loads((out / 'images.json').read_text())['aot']['size'] == 100
