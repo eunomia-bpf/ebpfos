@@ -65,22 +65,22 @@ echo 3 > /proc/sys/vm/drop_caches
 $bb cat /proc/diskstats > /output/diskstats-before
 $bb cat /proc/vmstat > /output/vmstat-before
 $bb cat /proc/uptime > /output/start.uptime
-$bb sh -c 'echo $$ > /sys/fs/cgroup/database/cgroup.procs; /bin/busybox cat /proc/uptime > /output/database-start.uptime; /usr/local/bin/ycsb -run -db leveldb -P /database.properties -s; status=$?; /bin/busybox cat /proc/uptime > /output/database-end.uptime; exit "$status"' > /output/database.txt 2>&1 &
+$bb sh -c 'echo $$ > /sys/fs/cgroup/database/cgroup.procs; /bin/busybox cat /proc/uptime > /output/database-start.uptime; /usr/local/bin/ycsb -run -db leveldb -P /database.properties -s & worker=$!; echo "$worker" > /output/database.pid; wait "$worker"; status=$?; /bin/busybox cat /proc/uptime > /output/database-end.uptime; exit "$status"' > /output/database.txt 2>&1 &
 database=$!
-echo "$database" > /output/database.pid
+echo "$database" > /output/database-controller.pid
 '''
     if case == 'q2':
         text += f'''
-$bb sh -c '/bin/busybox cat /proc/uptime > /output/peer-start.uptime; /usr/local/bin/memtier_benchmark --server=127.0.0.1 --threads=4 --clients=8 --test-time={duration} --ratio=1:9 --key-minimum=1 --key-maximum=10000 --key-pattern=R:R --data-size=256 --json-out-file=/output/redis.json --hide-histogram; status=$?; /bin/busybox cat /proc/uptime > /output/peer-end.uptime; exit "$status"' > /output/redis.txt 2>&1 &
+$bb sh -c '/bin/busybox cat /proc/uptime > /output/peer-start.uptime; /usr/local/bin/memtier_benchmark --server=127.0.0.1 --threads=4 --clients=8 --test-time={duration} --ratio=1:9 --key-minimum=1 --key-maximum=10000 --key-pattern=R:R --data-size=256 --json-out-file=/output/redis.json --hide-histogram & worker=$!; echo "$worker" > /output/client.pid; wait "$worker"; status=$?; /bin/busybox cat /proc/uptime > /output/peer-end.uptime; exit "$status"' > /output/redis.txt 2>&1 &
 peer=$!
 '''
     else:
         text += '''
-$bb sh -c 'echo $$ > /sys/fs/cgroup/peer/cgroup.procs; /bin/busybox cat /proc/uptime > /output/peer-start.uptime; /usr/local/bin/ycsb -run -db leveldb -P /peer.properties -s; status=$?; /bin/busybox cat /proc/uptime > /output/peer-end.uptime; exit "$status"' > /output/peer.txt 2>&1 &
+$bb sh -c 'echo $$ > /sys/fs/cgroup/peer/cgroup.procs; /bin/busybox cat /proc/uptime > /output/peer-start.uptime; /usr/local/bin/ycsb -run -db leveldb -P /peer.properties -s & worker=$!; echo "$worker" > /output/client.pid; wait "$worker"; status=$?; /bin/busybox cat /proc/uptime > /output/peer-end.uptime; exit "$status"' > /output/peer.txt 2>&1 &
 peer=$!
 '''
     text += '''
-echo "$peer" > /output/client.pid
+echo "$peer" > /output/peer-controller.pid
 wait "$database"
 wait "$peer"
 $bb cat /proc/uptime > /output/end.uptime
