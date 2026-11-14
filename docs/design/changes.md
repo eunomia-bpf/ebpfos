@@ -168,3 +168,10 @@ Operator, after the kprog outlook (kprog as it is supports no calls to other ker
 - KOperation semantics come back after the rebuilt isolation image boots, restored from history as new commits, with coerce_reg_to_size's identity for size >= 8 and no fact-driven rewriting of compiled kernel definitions.
 - Each restored family's rules are checked for soundness on the processor: every concrete result must lie inside the range the verifier claims for it.
 - kprog as it is gets one 40-definition sample for the record.
+
+## 2026-11-14: the verifier never changes the image; verifier work moves to its own Workspace
+
+Operator: "修改构建规则, 以及, 改 verifier 的部分不应该和别的, 包括启动镜像/替换等等的相交或者在一个 workspace 里面吧? verifier 怎么改都要确保 image 不变?".
+- The image is built from the compiler's output through one path for every definition, the trusted load; the verifier's result for a definition is a label (verified or trusted) in the measurement, never a byte of the image. A verifier change recomputes labels and rebuilds nothing.
+- Verifier work (VERIFIED, KOPS) moves to a Workspace of its own, with its own kernel version, tree and verify-only loads; it publishes verdict tables. The image Workspace (phobos-vt: CORE, PERF) builds, boots and measures, and moves its kernel pin when it chooses.
+- Compiler changes still change the image and are checked by a boot there.
