@@ -19,3 +19,16 @@ kops-fidelity caller now forwards KOPS_CLAIMS to that existing recorder's
 --claims mode. Its exact one-line patch was supplied to VERIFIED at the move;
 this scoped fixture entry belongs with KOPS's opcode checks. General verification
 and census drivers remain VERIFIED's part. No competing runner is introduced.
+
+## Cross-Workspace verdict data
+
+The completed descriptor-recovery replay on phobos is recorded in Git in
+experiments/verifier/2026-11-08-raise-verified/kops/analysis.md and results.csv:
+job 833 selected 4,998 definitions, with 2,403 verified, 1,727 rejected and
+868 incomplete. These are historical phobos results, not will's new labels.
+For an exact replay on will, a phobos lane should publish that run's generated
+per-definition verdict table through Git (function and status columns suffice
+for the existing cohort reader), with the run's existing image metadata. The
+raw data remains on phobos; compiled inputs are regenerated in will's one tree.
+KOPS must not invent the missing selection from the aggregate count, silently
+substitute current Source IDs, or copy raw inputs between the Workspaces.
