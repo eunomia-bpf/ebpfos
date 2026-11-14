@@ -108,8 +108,14 @@ cp src/bin/pgbench/pgbench "$OUT/pgbench" &&
 cp src/bin/initdb/initdb "$OUT/initdb" &&
 cp src/bin/pg_ctl/pg_ctl "$OUT/pg_ctl" &&
 # initdb -L reads postgres.bki, system_views.sql and friends; PostgreSQL's own
-# install target is the only thing that assembles that share directory.
+# install targets are the only thing that assemble that share directory, and
+# the backend's alone is not enough: initdb also runs snowball_create.sql and
+# CREATE EXTENSION plpgsql, so the snowball and pl subtrees install their own
+# SQL and control files (measured on job 846's base, where initdb stopped at
+# "could not open file .../snowball_create.sql").
 make -C src/backend DESTDIR="$PWD/stage" install > make-install.log 2>&1 &&
+make -C src/backend/snowball DESTDIR="$PWD/stage" install >> make-install.log 2>&1 &&
+make -C src/pl DESTDIR="$PWD/stage" install >> make-install.log 2>&1 &&
 cp -R stage/usr/local/pgsql/share "$OUT/pg-share"
 '''),
 }
