@@ -6674,7 +6674,10 @@ python3 experiments/usecases/component-composition/scoped_cases.py \
 
 and `--rederive` on the same arguments recomputes the comparison from that
 run's retained `guest/` output without a boot, which is how the corrected
-`scope-correctness.csv` was produced for all three runs.
+`scope-correctness.csv` was produced for all three runs. Re-run after the
+archive guard was added: **717 re-derives 2,996 rows with 0 changed and 0
+unobserved, and 728 re-derives 750 rows with 5 changed and 0 unobserved** — the
+same figures the tables quote, so the guard did not alter the comparison.
 
 **The composition cost** (job 716), balanced ABBA over pairs:
 
