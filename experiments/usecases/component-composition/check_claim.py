@@ -207,10 +207,12 @@ def main():
 
     # --- the switch is bracketed outside the timed window ------------------
     # The analysis states that the publication's own switch is kept out of the
-    # steady-state window. That is a claim about the launched script, so it is
-    # checked as one: every pair has a non-negative pub/unpub bracket, and the
-    # bracket is short (the retained files read to 10ms, so a switch of one
-    # uptime tick or less is the shape a separate bracket produces).
+    # steady-state window. That claim is about the launched script and is
+    # checked from the brackets: every pair has a non-negative pub/unpub
+    # bracket and each is under 0.1s - a bound, not a duration. /proc/uptime
+    # quantises its endpoints, so an observed 0.01s difference can represent an
+    # actual interval approaching 0.02s; the retained files read 0.00-0.01s and
+    # that range is what is reported (KOPS, 2026-11-14).
     for run in ('composed-perf-composed-perf-20261113c',
                 'composed-perf-composed-perf-20261113i'):
         d = t/'raw'/run/'guest'

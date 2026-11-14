@@ -3245,6 +3245,15 @@ now waits behind cannot enter them (KOPS, 2026-11-14: keep lock wait distinct
 from timed in-guest workload duration). That was already true here and is stated
 so a later reader does not have to re-derive it.
 
+**How long the separated switch is, as measured.** The retained brackets read
+**0.00–0.01 s** in both perf runs, all non-negative, every one under 0.1 s. That
+is a bound and not a duration: `/proc/uptime` quantises its two endpoints, so an
+observed 0.01 s difference can represent an actual interval approaching 0.02 s.
+The separation does not depend on the exact figure — the bracket encloses only
+the link call and the workload window is launched after the switch completes —
+but the number is reported as the observed range and the 0.1 s bound, not as a
+physical duration of one tick (KOPS, 2026-11-14).
+
 Every other performance number in this project compares Native with the
 compiled image, which prices replacing the kernel. This one prices
 *composition*: the same workload set, in alternating windows of one boot of
