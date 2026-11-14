@@ -295,6 +295,14 @@ kops-string-subset:
 	  --assembly-prepared $(KOPS_PREPARED) --output $(RAW)/kops-string-subset-$(KOPS_RUN)
 
 .PHONY: kops-frame-preservation-controls
+.PHONY: kops-pool-preparation-controls
+kops-pool-preparation-controls: native tools $(IN)/exporter/image_export
+	PYTHONPATH=$(CURDIR) SECTION_CENSUS_COMPILER=$(C)/census-unit \
+	  WK_NATIVE_SEQUENCE_CODEGEN=$(C)/bpf-codegen SECTION_SYMBOL_EXPORT_DRIVER=$(IN)/exporter/image_export \
+	  $(PYTHON) -m pytest -q --guest --kernel-image $(IN)/native.bzImage \
+	  --guest-results $(RAW)/kops-pool-preparation-$(KOPS_RUN) \
+	  runtime/tests/test_section_metadata_kvm.py::test_source_constant_pools_reach_the_image_link
+
 $(T)/inputs/workloads/trusted-load: runtime/tests/trusted_load_check.c $(T)/toolchain/llvm-bpf/libbpf/libbpf.a
 	mkdir -p $(dir $@)
 	clang-18 -O2 -static -I$(T)/toolchain/llvm-bpf/uapi \

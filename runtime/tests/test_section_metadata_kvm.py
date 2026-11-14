@@ -114,9 +114,9 @@ def prepare_source_constant_pool(folder, *, control=False):
             assert (prepared/row['id']/name).read_bytes() == (reference/row['id']/name).read_bytes()
     assert providers.read_bytes() == provider_bytes
     assert not list(prepared.glob('*/providers.json'))
-    names = toolchain.path('test-aot-constant_names')
     codegen = pool_codegen()
-    bind(prepared, names, {}, jobs=1, codegen=codegen)
+    names = Path(codegen).resolve().parent/'constant-names'
+    bind(prepared, names, jobs=1, codegen=codegen)
     entries = json.loads((prepared/'entries.json').read_text())
     objects = [Path(entry['object']) for entry in entries]
     expected = {path: path.read_bytes() for path in objects}
@@ -131,9 +131,9 @@ def prepare_source_constant_pool(folder, *, control=False):
     with pytest.MonkeyPatch.context() as patch:
         patch.setattr(prepare_image_inputs, 'pool', interrupted_pool)
         with pytest.raises(InterruptedError):
-            bind(prepared, names, {}, jobs=1, codegen=codegen)
+            bind(prepared, names, jobs=1, codegen=codegen)
     assert all(path.read_bytes() == data for path, data in expected.items())
-    bind(prepared, names, {}, jobs=1, codegen=codegen)
+    bind(prepared, names, jobs=1, codegen=codegen)
     assert all(path.read_bytes() == data for path, data in expected.items())
     assert all(not (path.parent/'compiled.o').exists() for path in objects)
     # Downstream plans use the retained compiler inputs without rebuilding.
@@ -1134,7 +1134,7 @@ pool_callback: .quad __ebpfos_native_address_726F6F74
             entry['data'] = str(combined)
     # The exported JIT body must still link after its compiler scratch retires.
     import shutil
-    shutil.rmtree(prepared)
+    prepared.rename(prepared.with_name(prepared.name+'-retained'))
     linked = tmp_path/'linked.o'
     link(native, linked, tmp_path/'tiers.csv', replacements=exports)
     execute_pair(tmp_path, output, kernel, native, linked, r'''#include <stdio.h>

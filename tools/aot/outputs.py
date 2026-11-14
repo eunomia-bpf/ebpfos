@@ -1,8 +1,8 @@
 """File outputs made as make targets in a persistent build tree.
 
 Equal bytes keep the file and its time, so later steps see no change; a
-replaced output changes in one rename or moves aside. The only file these
-remove is a command's own scratch copy (docs/design/engineering.md, "Three
+replaced output changes in one rename or moves aside. Command scratch outputs
+are retained too (docs/design/engineering.md, "Three
 minutes from edit to boot"; operator 2026-11-07: "工具链里面也没任何 rm").
 """
 import filecmp
@@ -15,7 +15,6 @@ from pathlib import Path
 def replace_if_changed(new, old):
     """Keep the old file and its time when the bytes are equal."""
     if old.is_file() and not old.is_symlink() and filecmp.cmp(new, old, shallow=False):
-        new.unlink()
         return False
     os.replace(new, old)
     return True
@@ -59,8 +58,7 @@ def write_if_changed(path, text):
 
 def publish(source, target):
     """Retain an output without copying it or truncating another reader's inode."""
-    with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as stream:
-        temporary = Path(stream.name)
-    temporary.unlink()
-    temporary.hardlink_to(source)
-    replace_if_changed(temporary, target)
+    if target.is_file() and not target.is_symlink() and filecmp.cmp(source, target, shallow=False):
+        return False
+    share(source, target)
+    return True

@@ -36,7 +36,7 @@ for variant in ('stripped', 'dwarf'):
             kwargs['strip_debug'] = False
             return real_emit(*args, **kwargs)
         pipeline.emit = emit
-        entry = prepare_entry(dict(object=str(obj)), {}, codegen=TREE/'compiler/bpf-codegen')
+        entry = prepare_entry(dict(object=str(obj)), codegen=TREE/'compiler/bpf-codegen')
         pipeline.emit = real_emit
     else:
         entry = dict(object=str(obj))

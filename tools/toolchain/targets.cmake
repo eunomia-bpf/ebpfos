@@ -115,7 +115,6 @@ foreach(source IN ITEMS
   tools/componentizer/whole_kernel/test_scalar_context.cpp
   tools/componentizer/whole_kernel/test_typed_readonly_results.cpp
   tools/componentizer/whole_kernel/trusted_component.cpp
-  tools/aot/koperation_calls.cpp
   tools/componentizer/binding_domains.cpp
   tools/componentizer/component_link/call_argument_policy.cpp
   tools/componentizer/component_link/call_cells.cpp
@@ -557,8 +556,6 @@ tool(constant-names OPT 2 NO_BPF
   SOURCES tools/aot/constant_names.cpp)
 tool(split OPT 2 NO_BPF
   SOURCES tools/componentizer/whole_kernel/split.cpp)
-tool(koperation-ids OPT 2 NO_LLVM
-  SOURCES tools/aot/koperation_ids.c)
 tool(native-functions OPT 2 NO_LLVM
   SOURCES tools/aot/native_functions.c)
 tool(native-linkage.so OPT 1 PLUGIN NO_BPF

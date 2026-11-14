@@ -132,11 +132,9 @@ the added caller is used only for build-time admission and is never linked
 into the image. `--init-only` starts with boot code. Compiler stack sections
 supply trusted-frame sizes. `prepare_imports.py` links actual census-compiled
 callees when no native BTF target exists. Then `prepare_image_inputs.py
---inputs INPUTS --names-tool CONSTANT_NAMES --bindings TARGET_BINDINGS` prepares
-constant pools and target KOperation IDs in that same directory. The backend
-re-emits retained `load.bc` with `--koperation-bindings=CSV` and
-`--aot-pool-namespace=NAME` before native pool preparation. The shared LLVM
-emitter encodes IDs and payload fields; its BTF emitter describes actual
+--inputs INPUTS --names-tool CONSTANT_NAMES` prepares constant pools in that
+same directory. The backend re-emits retained `load.bc` with
+`--aot-pool-namespace=NAME` before native pool preparation. Its BTF emitter describes actual
 constant allocations, source copy permission and binding tags. Compiler records
 in `.BPF.aot.pools` select the native data sidecar. Python links that native
 data and its relocations, leaving the complete BPF object, including BTF,

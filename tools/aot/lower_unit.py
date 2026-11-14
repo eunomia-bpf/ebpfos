@@ -83,7 +83,7 @@ def tools(compiler, native):
     Path(compiler).mkdir(parents=True, exist_ok=True)
     (Path(compiler).parent/'raw/build').mkdir(parents=True, exist_ok=True)
     run.build_all(Path(compiler), Path(compiler).parent/'raw', os.cpu_count())
-    for name in ('census-unit', 'constant-names', 'split', 'koperation-ids', 'native-functions', 'link-units'):
+    for name in ('census-unit', 'constant-names', 'split', 'native-functions', 'link-units'):
         toolchain.install(name, Path(compiler)/name)
 
 

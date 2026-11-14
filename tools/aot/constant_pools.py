@@ -10,6 +10,22 @@ from pathlib import Path
 import struct
 
 from tools.aot.elf import ELF, RELA
+from tools.aot.outputs import point
+
+
+def emit_pools(source, output, *, codegen=None, ir=None, pool_namespace=None,
+               source_invariants=False, codegen_options=()):
+    """Re-emit the retained LLVM input with this object's pool namespace."""
+    source, output = Path(source), Path(output)
+    if pool_namespace is None:
+        point(output, source.resolve())
+        return
+    from runtime.link.pipeline import emit, codegen_flags
+    emit(output.parent, Path(ir) if ir else source.parent/'load.bc', output,
+         codegen=codegen or 'bpf-codegen', name=output.stem+'-codegen',
+         flags=[*codegen_flags(), '-stack-size-section',
+                '--aot-pool-namespace='+pool_namespace, *codegen_options],
+         strip_debug=True, source_invariants=source_invariants)
 
 
 def pool(source, output, sidecar, names=None, namespace=None):
@@ -24,7 +40,7 @@ def pool(source, output, sidecar, names=None, namespace=None):
     sections = {i: bindings[section.name] for i, section in enumerate(image.sections)
                 if section.name in bindings}
     if not sections:
-        Path(output).symlink_to(Path(source).resolve())
+        point(output, Path(source).resolve())
         return False
     data = ELF.empty()
     targets, signatures, members = {}, {}, {}
@@ -68,7 +84,7 @@ def pool(source, output, sidecar, names=None, namespace=None):
                          kind=17, link=data.symtab, info=signatures[index], align=4, entsize=4)
     data.add_section('.note.GNU-stack', b'')
     data.write(sidecar)
-    Path(output).symlink_to(Path(source).resolve())
+    point(output, Path(source).resolve())
     return True
 
 
@@ -82,9 +98,8 @@ def main():
     parser.add_argument('--codegen', type=Path)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
-    from tools.aot.bind_koperations import relocate
     emitted = args.output/'compiled.o'
-    relocate(args.object, emitted, {}, ir=args.source,
+    emit_pools(args.object, emitted, ir=args.source,
              codegen=args.codegen or args.names_tool.resolve().parent/'bpf-codegen',
              pool_namespace=args.namespace)
     present = pool(emitted, args.output/'program.o', args.output/'constants.o')

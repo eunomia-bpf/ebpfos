@@ -139,7 +139,7 @@ $(IN)/native-callable-symbols.txt: $(RAW)/native-callable.stamp ;
 
 # Each step also depends on its own code (audit 2026-11-07 F05).
 CENSUS_CODE := tools/aot/census.py tools/aot/sections.py tools/aot/reemit.py runtime/link/pipeline.py
-POOLS_CODE := tools/aot/prepare_image_inputs.py tools/aot/bind_koperations.py tools/aot/constant_pools.py \
+POOLS_CODE := tools/aot/prepare_image_inputs.py tools/aot/constant_pools.py \
   tools/aot/frames.py tools/aot/prepare.py runtime/link/image.py
 $(IN)/prepared/preparation.csv: $(IN)/percpu-layout.tsv $(T)/units/compilation.json $(wildcard $(T)/units/*/lowered.bc) $(IN)/native.o $(IN)/native.btf $(IN)/native-callable-symbols.txt $(C)/census-unit $(C)/bpf-codegen $(CENSUS_CODE)
 	$(PYTHON) -m tools.aot.census --census $(T)/units --native $(IN)/native.o --output $(IN)/prepared \
@@ -148,16 +148,9 @@ $(IN)/prepared/preparation.csv: $(IN)/percpu-layout.tsv $(T)/units/compilation.j
 	  $(if $(wildcard $(IN)/prepared/preparation.csv),--reuse-prepared $(IN)/prepared)
 	touch $@
 
-$(RAW)/bindings.stamp: $(IN)/native.vmlinux $(C)/koperation-ids
-	mkdir -p $(RAW)
-	$(C)/koperation-ids $(IN)/native.vmlinux $(IN)/native.vmlinux > $(RAW)/bindings.log.new
-	cmp -s $(RAW)/bindings.log.new $(RAW)/bindings.log || mv $(RAW)/bindings.log.new $(RAW)/bindings.log
-	touch $@
-$(RAW)/bindings.log: $(RAW)/bindings.stamp ;
-
-$(IN)/prepared/pools.json: $(IN)/prepared/preparation.csv $(RAW)/bindings.log $(C)/constant-names $(C)/bpf-codegen $(POOLS_CODE)
+$(IN)/prepared/pools.json: $(IN)/prepared/preparation.csv $(C)/constant-names $(C)/bpf-codegen $(POOLS_CODE)
 	$(PYTHON) -m tools.aot.prepare_image_inputs --inputs $(IN)/prepared --names-tool $(C)/constant-names \
-	  --bindings $(RAW)/bindings.log --codegen $(C)/bpf-codegen --jobs $(JOBS)
+	  --codegen $(C)/bpf-codegen --jobs $(JOBS)
 	touch $@
 
 # A. Failed loads are listed in export/receipt.json; a function A could not
@@ -180,7 +173,9 @@ $(IN)/export/manifest.json: $(IN)/prepared/pools.json $(IN)/exporter/image_expor
 	  --kernel-image $(IN)/native.bzImage --run $(RAW)/verification-kvm --output $(IN)/export \
 	  --native $(IN)/native.o --objtool $(T)/build/tools/objtool/objtool \
 	  --config $(T)/kernel.config --source-config $(T)/kernel.config \
-	  --verifier-inputs $(VERIFIER) --jit-inputs $(JIT) $(if $(EXPORT_JOBS),--jobs $(EXPORT_JOBS),)
+	  --verifier-inputs $(VERIFIER) --jit-inputs $(JIT) $(if $(EXPORT_JOBS),--jobs $(EXPORT_JOBS),) \
+	  $(if $(EXPORT_MEMORY_MIB),--memory-mib $(EXPORT_MEMORY_MIB),) \
+	  $(if $(EXPORT_LOAD_JOBS),--load-jobs $(EXPORT_LOAD_JOBS),)
 	touch $@
 
 # Component discovery reads the same Native/source modules and retained
