@@ -296,5 +296,8 @@ kops-string-subset:
 
 .PHONY: kops-aot-boot
 kops-aot-boot:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --irq-restore-diagnosis __down_trylock_console_sem queue_work_on \
+	  --output $(RAW)/kops-irq-restore-$(KOPS_RUN)
 	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/usecases/component-composition/rodata_probe.py \
 	  --tree $(T) --run $(KOPS_RUN) --kernel-args 'loglevel=8' --memory 8192

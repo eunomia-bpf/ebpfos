@@ -14,6 +14,31 @@ from types import SimpleNamespace
 from tools.aot.export import export_units, collect_verification, csv_rows
 
 
+def irq_restore_diagnosis(tree, output, requested):
+    """Retain the requested boot-failure disassembly without gating the boot."""
+    from tools.aot.compare_bodies import functions, replacement_entries
+    output.mkdir(parents=True, exist_ok=True)
+    manifest = json.loads((tree/'inputs/export/bound-manifest.json').read_text())
+
+    def inspect(label):
+        image = tree/'inputs'/(label+'.vmlinux')
+        names = functions(image)
+        entries = replacement_entries(names, manifest if label == 'aot' else ())
+        selected = sorted({symbol for name in requested
+                           for symbol in [name, *entries.get(name, [])] if symbol in names})
+        with (output/(label+'.txt')).open('w') as stream:
+            if selected:
+                subprocess.run(['llvm-objdump-18', '-d', '--disassemble-symbols='+','.join(selected),
+                                str(image)], stdout=stream, stderr=subprocess.STDOUT, check=True)
+        stat = image.stat()
+        return label, dict(image=str(image), size=stat.st_size, mtime_ns=stat.st_mtime_ns,
+                           requested=requested, symbols=selected)
+
+    with ThreadPoolExecutor(max_workers=2) as workers:
+        records = dict(workers.map(inspect, ('native', 'aot')))
+    (output/'images.json').write_text(json.dumps(records, indent=2)+'\n')
+
+
 def aot_lifetime(tree, output):
     """Read back native-record programs twice, then close every loaded owner."""
     import gzip
@@ -756,6 +781,7 @@ def main():
     parser.add_argument('--source-invariants', action='store_true')
     parser.add_argument('--package-crash', action='store_true')
     parser.add_argument('--aot-lifetime', action='store_true')
+    parser.add_argument('--irq-restore-diagnosis', nargs='+')
     parser.add_argument('--field-group', type=Path)
     parser.add_argument('--cohort', type=Path, nargs='+')
     parser.add_argument('--literal-group', type=Path, nargs='+')
@@ -771,6 +797,9 @@ def main():
     parser.add_argument('--kops-controls', action='store_true')
     parser.add_argument('--kops-family', choices=('ud2','percpu','preserving','lea','rmw','percpu_indirect','percpu_rmw','alternatives','literals','architectural','msr_fault','flags','arithmetic','ports','exchange','conditions','literal_binding','bits','thunks','cpu','port_partial','descriptor','absolute_gs','stack_barrier','store','load','typed_exchange','half_rmw','readonly','fault_read','fault_write','strings'), default='ud2')
     args = parser.parse_args()
+    if args.irq_restore_diagnosis:
+        irq_restore_diagnosis(args.tree.resolve(), args.output.resolve(), args.irq_restore_diagnosis)
+        return
     if args.literal_group:
         literal_group(args.tree.resolve(),args.output.resolve(),args.literal_group)
         return
