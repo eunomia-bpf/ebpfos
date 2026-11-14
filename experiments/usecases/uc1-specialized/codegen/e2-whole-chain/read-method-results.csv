@@ -11,3 +11,6 @@ configuration,job,arm,function,bpf_instruction_slots,frame_loads,frame_stores,st
 02-network,590,iterator-fused-specialized,new_sync_read,377,,,112,-13,R1 invalid mem access 'scalar',/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261113T151040Z/adapter/specialized
 02-network,597,generic,new_sync_read,87,,,88,0,ordinary verified; live per-file checks pass,/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261113T200128Z/adapter/generic
 02-network,597,specialized,new_sync_read,179,,,104,-22,invalid func unknown#2608,/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261113T200128Z/adapter/specialized
+02-network,600,generic,new_sync_read,87,,,88,0,ordinary verified; all 12 live per-file checks pass,/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261114T064529Z/adapter/generic
+02-network,600,specialized,new_sync_read,179,,,104,-22,invalid func unknown#2608,/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261114T064529Z/adapter/specialized
+02-network,600,specialized-boundary,new_sync_read,85,,,88,-13,R5 invalid mem access 'ptr_or_null_'; processed 4 insns,/workspaces/store/trees/edit-loop-native/raw/specialization/read-method-backends/20261114T064529Z/adapter/specialized-boundary
