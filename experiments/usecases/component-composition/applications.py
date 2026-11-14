@@ -64,6 +64,11 @@ make -j"$JOBS" MALLOC=libc CC=/usr/bin/musl-gcc \
   CFLAGS="-isystem $UAPI" LDFLAGS='-static -no-pie' \
   redis-benchmark > make-bench.log 2>&1 && cp src/redis-benchmark "$OUT/redis-benchmark"
 '''),
+    'redis-cli': ('redis.tar.gz', 'redis-', r'''
+make -j"$JOBS" MALLOC=libc CC=/usr/bin/musl-gcc \
+  CFLAGS="-isystem $UAPI" LDFLAGS='-static -no-pie' \
+  redis-cli > make-cli.log 2>&1 && cp src/redis-cli "$OUT/redis-cli"
+'''),
     'sqlite3': ('sqlite.tar.gz', 'sqlite-autoconf-', r'''
 ./configure CC=/usr/bin/musl-gcc CFLAGS="-O2 -isystem $UAPI" \
   LDFLAGS='-static -no-pie' --disable-shared --enable-static > configure.log 2>&1 &&
@@ -89,6 +94,10 @@ cp wrk "$OUT/wrk"
 make -j"$JOBS" -C src/common > make-common.log 2>&1 &&
 make -j"$JOBS" -C src/port > make-port.log 2>&1 &&
 make -j"$JOBS" -C src/timezone > make-timezone.log 2>&1 &&
+# Generated headers once, serially: PostgreSQL's several header-generating
+# submake paths race under -j and one loses with
+# "ln ... errcodes.h: File exists" (job 844). Body compilation stays parallel.
+make -j1 -C src/backend generated-headers > make-headers.log 2>&1 &&
 make -j"$JOBS" -C src/backend > make-backend.log 2>&1 &&
 make -j"$JOBS" -C src/interfaces/libpq libpq.a > make-libpq.log 2>&1 &&
 make -o submake-libpq -j"$JOBS" -C src/bin/pgbench > make-pgbench.log 2>&1 &&
@@ -97,7 +106,11 @@ make -o submake-libpq -j"$JOBS" -C src/bin/pg_ctl > make-pgctl.log 2>&1 &&
 cp src/backend/postgres "$OUT/postgres" &&
 cp src/bin/pgbench/pgbench "$OUT/pgbench" &&
 cp src/bin/initdb/initdb "$OUT/initdb" &&
-cp src/bin/pg_ctl/pg_ctl "$OUT/pg_ctl"
+cp src/bin/pg_ctl/pg_ctl "$OUT/pg_ctl" &&
+# initdb -L reads postgres.bki, system_views.sql and friends; PostgreSQL's own
+# install target is the only thing that assembles that share directory.
+make -C src/backend DESTDIR="$PWD/stage" install > make-install.log 2>&1 &&
+cp -R stage/*/share/postgresql "$OUT/pg-share"
 '''),
 }
 
