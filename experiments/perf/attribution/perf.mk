@@ -29,4 +29,4 @@ perf-nginx-attribution:
 
 .PHONY: perf-pause-controls
 perf-pause-controls: tools
-	$(PYTHON) experiments/perf/attribution/pause.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/pause-controls
+	$(PYTHON) experiments/perf/attribution/pause.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/pause-controls $(if $(PERF_PAUSE_UNIT),--unit $(PERF_PAUSE_UNIT),)
