@@ -97,13 +97,22 @@ def read(raw, name):
     return gzip.decompress((raw/(name+'.gz')).read_bytes()).decode()
 
 
+def successful_operations(text, operation, expected):
+    counts = re.findall(r'\['+operation+r':\s*Count=(\d+)', text)
+    failures = re.findall(r'\[[A-Z]+-FAILED:\s*Count=(\d+)', text)
+    if not counts or int(counts[-1]) != expected or any(int(n) for n in failures):
+        raise ValueError('YCSB successful '+operation+' count differs from requested operations, or errors occurred')
+
+
 def database_metrics(text, expected):
+    successful_operations(text, 'READ', expected)
     completed = int(re.search(r'Run operations\(ops\):\s+(\d+)', text)[1])
     if completed != expected:
         raise ValueError(f'YCSB completed {completed} of {expected} operations')
     rate = float(re.search(r'Run throughput\(ops/sec\):\s+([\d.eE+-]+)', text)[1])
     groups = re.findall(r'\[READ:[^\]]*\b99=([\d.eE+-]+)', text)
-    return [('throughput', rate, 'ops/s'), ('read_p99', float(groups[-1]), 'us')]
+    return [('throughput', rate, 'ops/s'), ('read_p99', float(groups[-1]), 'us'),
+            ('read_errors', 0, 'operations')]
 
 
 def main():
@@ -142,6 +151,9 @@ def main():
           retire_staging=True)
     raw = out/'guest'
     if read(raw,'complete').strip() != 'complete': raise ValueError('incomplete guest')
+    successful_operations(read(raw,'database-load.txt'), 'INSERT', a.records)
+    if a.case == 'q3':
+        successful_operations(read(raw,'peer-load.txt'), 'INSERT', min(a.records,10000))
     metrics = [('database',*row) for row in database_metrics(read(raw,'database.txt'),a.operations)]
     if a.case == 'q3':
         metrics += [('peer',*row) for row in database_metrics(read(raw,'peer.txt'),a.operations)]

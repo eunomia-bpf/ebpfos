@@ -57,7 +57,9 @@ results, including all reversals, not ratios of pooled medians.
 Before and after the read-only run, `leveldb_integrity.cc` opens LevelDB with
 its own paranoid checks and verifies every SST data block with LevelDB's
 checksum-enabled iterator, across four workers. This uses LevelDB checksums,
-not a project digest. YCSB must also complete every requested operation.
+not a project digest. YCSB must also report the requested successful INSERT and READ histogram
+counts with no nonzero *-FAILED count. Its aggregate operations number
+counts attempts, so that number alone cannot establish zero errors.
 These are storage/application checks, not a proof of arbitrary kernel
 correctness or a crash-durability claim. The checker can perform LevelDB's
 ordinary recovery on open; retain its status and the disk. Separate images
