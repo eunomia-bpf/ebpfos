@@ -34,4 +34,4 @@ perf-pause-controls: tools
 .PHONY: perf-unit-control
 perf-unit-control: tools
 	test -n "$(PERF_UNIT)"
-	$(MAKE) -f tools/aot/units.mk T=$(T) JOBS=$(JOBS) $(T)/units/$(PERF_UNIT)/result.json
+	MAKEFILES= make -f tools/aot/units.mk T=$(T) JOBS=$(JOBS) $(T)/units/$(PERF_UNIT)/result.json
