@@ -30,6 +30,33 @@ When citing a file for a claim about a run:
   one per 1,536 MiB of guest RAM, so a host-core count on a command line is not
   the number of processes in one guest.
 
+
+## A file that was never rewritten can still be the current result
+
+The inverse failure, met three times on 2026-11-14 while watching job `825`'s
+AOT rebuild. `tools/aot/lower_stage.py` publishes each unit's `result.json`
+through `write_if_changed`, so a unit whose result is identical to the last
+run's keeps the **old** file: zero `result.json` files were touched after 07:23
+while 17,456 units had in fact completed the `codegen` stage. The same held for
+`units/*/result.json` in general - 31,886 existed, the newest content was
+correct, and the newest mtime was yesterday's.
+
+Two wrong conclusions came from reading that as evidence: "the rebuild is
+stalled", and its twin from an earlier turn, "progress is 50 units/s" from
+counting per-pass intermediate `.bc` files, of which a unit holds about ten.
+Both were retracted to the same lane.
+
+Signals that actually track a lowering rebuild, in order of directness:
+
+- the worker's own command line, `ps -eo args | grep lower_unit` carries
+  `--stage <name>`, which names the stage in flight;
+- per-stage `.stamp` counts under `units/*/`, one per completed unit per stage;
+- for correctness, the JSON **content** (`stage`, `error`), never its mtime.
+
+General rule: an mtime proves a write happened, not that a result is absent, and
+not that work stopped. When a tool skips identical writes, read content or a
+stamp the tool touches unconditionally.
+
 ## Related
 
 A second instance in the same exchange: the claim row's evidence pin named a
