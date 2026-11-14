@@ -26,20 +26,77 @@ static void check(const char *name, int passed)
  if (!passed) {fprintf(stderr,"%s: errno=%d (%s)\n",name,errno,strerror(errno));exit(1);}
 }
 
-static int load(const char *name, const struct bpf_insn *insns, size_t count,
-                unsigned flags, const uint32_t *frames, unsigned nframes)
+static int load_options(const char *name, const struct bpf_insn *insns, size_t count,
+                        struct bpf_prog_load_opts *options)
 {
  char log[65536] = {};
- struct bpf_prog_load_opts options = {
-  .sz=sizeof(options), .prog_flags=flags, .log_level=2,
-  .log_buf=log, .log_size=sizeof(log),
-  .trusted_stack_sizes=frames, .trusted_stack_size_cnt=nframes,
- };
- int fd=bpf_prog_load(BPF_PROG_TYPE_SYSCALL,name,"GPL",insns,count,&options);
+ options->log_level=2;options->log_buf=log;options->log_size=sizeof(log);
+ int fd=bpf_prog_load(BPF_PROG_TYPE_SYSCALL,name,"GPL",insns,count,options);
  int saved_errno=errno;
  char path[128];snprintf(path,sizeof(path),"/output/%s.log",name);
  FILE *out=fopen(path,"w");if(out){fputs(log,out);fclose(out);}
  errno=saved_errno;return fd;
+}
+
+static int load(const char *name, const struct bpf_insn *insns, size_t count,
+                unsigned flags, const uint32_t *frames, unsigned nframes)
+{
+ struct bpf_prog_load_opts options = {
+  .sz=sizeof(options), .prog_flags=flags,
+  .trusted_stack_sizes=frames, .trusted_stack_size_cnt=nframes,
+ };
+ return load_options(name,insns,count,&options);
+}
+
+/* The same known branch, unvisited arm and no-op are submitted twice. Only
+ * the compiler's existing native-frame tag differs: its source instructions
+ * must survive verification, while ordinary BPF keeps its normal optimizer.
+ * There are no native-sequence markers or privileged instructions here.
+ */
+static void check_instruction_preservation(void)
+{
+ const struct bpf_insn code[]={
+  I(BPF_ALU64|BPF_MOV|BPF_K,0,0,0,1),
+  I(BPF_JMP|BPF_JEQ|BPF_K,0,0,1,1),
+  I(BPF_ALU64|BPF_MOV|BPF_K,0,0,0,2),
+  I(BPF_JMP|BPF_JA,0,0,0,0),
+  I(BPF_JMP|BPF_EXIT,0,0,0,0)};
+
+ for(unsigned native=0;native<2;native++) {
+  const char *name=native?"frame_kept":"ordinary_opt";
+  struct btf *types=btf__new_empty();
+  check("preservation_btf",types && !libbpf_get_error(types));
+  int integer=btf__add_int(types,"int",4,BTF_INT_SIGNED);
+  check("preservation_integer",integer>0);
+  int proto=btf__add_func_proto(types,integer);
+  check("preservation_prototype",proto>0);
+  int function=btf__add_func(types,name,BTF_FUNC_GLOBAL,proto);
+  check("preservation_function",function>0);
+  if(native)check("preservation_frame_tag",
+    btf__add_decl_tag(types,"bpf:stack-args:0:0:0:8",function,-1)>0);
+  check("preservation_btf_load",!btf__load_into_kernel(types));
+  struct bpf_func_info fn={.type_id=function};
+  struct bpf_prog_load_opts options={.sz=sizeof(options),.prog_flags=COMPONENT,
+    .prog_btf_fd=btf__fd(types),.func_info=&fn,.func_info_cnt=1,
+    .func_info_rec_size=sizeof(fn)};
+  int fd=load_options(name,code,sizeof(code)/sizeof(code[0]),&options);
+  check(native?"native_frame_load":"ordinary_branch_load",fd>=0);
+  struct bpf_prog_info info={};uint32_t bytes=sizeof(info);
+  check("preservation_program_info",!bpf_prog_get_info_by_fd(fd,&info,&bytes));
+  check("preservation_verified",info.tier==BPF_PROG_TIER_VERIFIED && info.verified_insns>0);
+  uint32_t length=info.xlated_prog_len;
+  struct bpf_insn translated[sizeof(code)/sizeof(code[0])];
+  check("preservation_readback_size",length>0 && length<=sizeof(translated));
+  memset(&info,0,sizeof(info));bytes=sizeof(info);
+  info.xlated_prog_len=sizeof(translated);info.xlated_prog_insns=(uintptr_t)translated;
+  check("preservation_readback",!bpf_prog_get_info_by_fd(fd,&info,&bytes));
+  printf("instruction-preservation native_frame=%u submitted=%zu translated=%u\n",
+    native,sizeof(code),info.xlated_prog_len);
+  if(native)check("native_frame_instructions_preserved",
+    info.xlated_prog_len==sizeof(code) && !memcmp(translated,code,sizeof(code)));
+  else check("ordinary_optimizer_retained",info.xlated_prog_len<sizeof(code));
+  close(fd);btf__free(types);
+ }
 }
 
 static void inspect(int fd, unsigned tier)
@@ -64,6 +121,9 @@ int main(int argc, char **argv)
 {
  checks=fopen("/output/trusted-load.csv","w");if(!checks)return 1;
  fputs("check,passed\n",checks);
+ if(argc==2 && !strcmp(argv[1],"--instruction-preservation-only")) {
+  check_instruction_preservation();fclose(checks);return 0;
+ }
  const uint32_t zero[]={0}, two[]={0,0}, stack[]={8};
  struct bpf_insn constant[]={I(BPF_ALU64|BPF_MOV|BPF_K,0,0,0,42),I(BPF_JMP|BPF_EXIT,0,0,0,0)};
  int fd=load("w1_verified",constant,2,COMPONENT,NULL,0);

@@ -294,6 +294,17 @@ kops-string-subset:
 	  --assembly-opcode '*' --assembly-requires MOVSB,STOSB \
 	  --assembly-prepared $(KOPS_PREPARED) --output $(RAW)/kops-string-subset-$(KOPS_RUN)
 
+.PHONY: kops-frame-preservation-controls
+$(T)/inputs/workloads/trusted-load: runtime/tests/trusted_load_check.c $(T)/toolchain/llvm-bpf/libbpf/libbpf.a
+	mkdir -p $(dir $@)
+	clang-18 -O2 -static -I$(T)/toolchain/llvm-bpf/uapi \
+	  -Ikernel/tools/lib -Ikernel/tools/include/uapi -Ikernel/include/uapi \
+	  $< $(T)/toolchain/llvm-bpf/libbpf/libbpf.a -lelf -lz -lzstd -o $@
+
+kops-frame-preservation-controls: $(T)/inputs/workloads/trusted-load
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --instruction-preservation --output $(RAW)/kops-frame-preservation-$(KOPS_RUN)
+
 .PHONY: kops-aot-boot
 kops-aot-boot:
 	-PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \

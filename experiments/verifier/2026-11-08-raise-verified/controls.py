@@ -14,6 +14,25 @@ from types import SimpleNamespace
 from tools.aot.export import export_units, collect_verification, csv_rows
 
 
+def instruction_preservation(tree, output):
+    """Compare native-frame and ordinary instruction readback in the real verifier."""
+    import gzip
+    from tools.kvm_guest import guest
+
+    output.mkdir(parents=True, exist_ok=True)
+    guest(output/'staging', output, tree/'inputs/native.bzImage',
+          {'trusted-load': tree/'inputs/workloads/trusted-load'},
+          '/trusted-load --instruction-preservation-only > /output/controller.stdout '
+          '2> /output/controller.stderr\necho $? > /output/controller.rc\n',
+          'run', memory_mib=2048, timeout_seconds=90, retire_staging=True)
+    rc = gzip.decompress((output/'run/controller.rc.gz').read_bytes()).strip()
+    rows = list(csv_rows(output/'run/trusted-load.csv.gz'))
+    print(gzip.decompress((output/'run/controller.stdout.gz').read_bytes()).decode(),
+          end='', flush=True)
+    if rc != b'0' or not rows or any(row['passed'] != '1' for row in rows):
+        raise RuntimeError('instruction-preservation control failed; see '+str(output))
+
+
 def irq_restore_diagnosis(tree, output, requested):
     """Retain the requested boot-failure disassembly without gating the boot."""
     from tools.aot.compare_bodies import functions, replacement_entries
@@ -782,6 +801,7 @@ def main():
     parser.add_argument('--package-crash', action='store_true')
     parser.add_argument('--aot-lifetime', action='store_true')
     parser.add_argument('--irq-restore-diagnosis', nargs='+')
+    parser.add_argument('--instruction-preservation', action='store_true')
     parser.add_argument('--field-group', type=Path)
     parser.add_argument('--cohort', type=Path, nargs='+')
     parser.add_argument('--literal-group', type=Path, nargs='+')
@@ -797,6 +817,9 @@ def main():
     parser.add_argument('--kops-controls', action='store_true')
     parser.add_argument('--kops-family', choices=('ud2','percpu','preserving','lea','rmw','percpu_indirect','percpu_rmw','alternatives','literals','architectural','msr_fault','flags','arithmetic','ports','exchange','conditions','literal_binding','bits','thunks','cpu','port_partial','descriptor','absolute_gs','stack_barrier','store','load','typed_exchange','half_rmw','readonly','fault_read','fault_write','strings'), default='ud2')
     args = parser.parse_args()
+    if args.instruction_preservation:
+        instruction_preservation(args.tree.resolve(), args.output.resolve())
+        return
     if args.irq_restore_diagnosis:
         irq_restore_diagnosis(args.tree.resolve(), args.output.resolve(), args.irq_restore_diagnosis)
         return
