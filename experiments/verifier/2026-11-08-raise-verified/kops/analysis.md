@@ -1407,3 +1407,42 @@ Until the repeated capture completes, this run supplies no CPU range/tnum
 membership verdict and no all-family coverage credit. Neither the fixed
 sample nor the frame-control labels are a whole-image verified count or an
 AOT boot result.
+
+
+### CPU return claims from the isolation verifier guest
+
+Job 616 completed the repaired module build and the real KVM run in 84 seconds.
+Both module and check status are zero. Of 110 fixture definitions, 57 loaded
+at the normal verified tier and produced 116,736 successful comparisons with
+zero Native differences. Each definition received 1,024 boundary/random states
+with each of the two static-key settings. Claims mode used no trusted fallback.
+Raw evidence is `raw/kops-fidelity-will-return-claims-20261114/`.
+
+The first analysis incorrectly treated EXITs in the topology/stack-use/liveness
+instruction dumps as execution states. The parser now starts at the kernel's
+`Validating ... func#0...` marker, matching `do_check`'s state-validation trace.
+Missing validation markers and unsupported subprogram traces remain uncredited.
+The existing bit-leading log confirms the regression fix and the range
+boundary diagnostic includes 64 and excludes 65; this parser diagnostic is
+separate from the processor observations.
+
+After that repair, 14 definitions have constrained return claims and all
+28,672 observed returns satisfy the signed/unsigned 64/32-bit bounds and tnum.
+They exercise absolute GS reads/exchange, leading/trailing bit count, bit test,
+CPUID, MSR, readonly address/half/literal, and four REP remaining-count forms.
+The other 43 verified definitions have an unconstrained return state and add
+no range/tnum precision evidence. No observed return was excluded. Intermediate
+registers, memory claims and complete opcode-family coverage remain open.
+The analyzed records are
+`raw/kops-will-return-soundness-validation-20261114/{summary.json,returns.csv,states.json}`.
+The earlier analysis is retained separately as raw data.
+
+The 53 rejected forms divide into 42 unsupported helper/native-operation
+loads, six nullable input-memory refusals, four pointer-arithmetic refusals,
+and one partial-fault copy scalar-versus-frame refusal. They produced no
+verified CPU samples and count toward no family. The six nullable refusals
+come from assembly-only memory access that does not establish a C dereference;
+the actual fixture wrapper passes an address of a live input structure. A
+fixture annotation for this existing nonnull entry condition can expose those
+memory rules without changing ordinary code or weakening their pointer checks.
+These focused labels remain separate from a whole-image count and AOT boot.
