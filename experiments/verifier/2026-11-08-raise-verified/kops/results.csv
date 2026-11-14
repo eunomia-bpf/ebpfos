@@ -109,3 +109,5 @@ d33dba43bd,785,rep_active_call_controls,26,11,11,15,0,0,4,pass; ordinary and nat
 d33dba43bd,785,rep_movsq_hardware_forms,108,,60,0,0,0,33,221184 comparisons;zero mismatch;122880 verified-path;clearcpuid=erms confirmed on all4 CPUs;guard-fault trusted
 d33dba43bd,786,rep_prepared_intersection_movsq,81,,0,75,6,0,28,zero gains; no prior verified rows; default feature boot; all previous infrastructure failures gone; compound pipeline delta
 23fc2d8d2d,833,export_recovery,4998,,2403,1727,868,,946,completed; no guest oops; incomplete retained
+23fc2d8d2d,will-613,fixed_source_controls,38,18,18,20,0,0,68,pass on rebuilt isolation Native; actual labels equal all expected labels
+23fc2d8d2d,will-615,frame_instruction_preservation,2,,,,,,6,pass; compiled definition40 submitted bytes=40 translated bytes; ordinary40 becomes16; CPU claims stopped before KVM at missing module.lds

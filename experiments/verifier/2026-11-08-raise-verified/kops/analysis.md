@@ -1377,3 +1377,33 @@ The boot reuses the existing component-composition probe with explicit
 required to regenerate actual JIT objects after the fixes; it is not the
 final all-family measurement confirmation, and no new official whole-tree
 count is published here.
+
+
+## Isolation verifier base and instruction preservation on will
+
+After the Workspace split, will prepares the single Native verifier base;
+phobos owns AOT image building and boot. Job 613 rebuilt will's base from
+kernel `23fc2d8d2d` for `04-isolation` with `CONFIG_EBPFOS_KOPERATION=y`.
+The Native stage took 988 seconds. The following fixed-control stage took
+68 seconds including its build prerequisites: all 38 actual labels equal
+the expected labels (18 verified, 20 rejected). The receipt is
+`raw/verified-source-controls-20261114T121712Z/receipt.json`, and the stage
+logs are `raw/steps-kops-will-isolation-base-retry-20261114/`.
+
+Job 615's instruction-preservation guest then confirmed that a compiled
+kernel definition (`native_frame=1`) keeps all 40 submitted bytes; its
+ordinary control (`native_frame=0`) becomes 16 bytes. These are byte lengths,
+not instruction counts. Its controller returned zero. Raw data is
+`raw/kops-frame-preservation-will-return-claims-20261114/`.
+
+The following opcode CPU-claims stage stopped before its guest ran: this
+vmlinux-only Native build had not generated `build/scripts/module.lds`, so
+Kbuild could not link the external comparison module. The shared opcode
+runner now invokes Kbuild's existing `modules_prepare` before its external
+module build, using all available CPUs for both makes. It reuses the same
+build directory and preserves existing outputs. This repairs the observed
+fixture dependency; it changes no verifier rule or generated kernel code.
+Until the repeated capture completes, this run supplies no CPU range/tnum
+membership verdict and no all-family coverage credit. Neither the fixed
+sample nor the frame-control labels are a whole-image verified count or an
+AOT boot result.

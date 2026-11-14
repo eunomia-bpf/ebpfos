@@ -4,6 +4,7 @@ import argparse
 import csv
 from datetime import datetime, timezone
 import gzip
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -60,7 +61,10 @@ def build(compiler, kernel_build, output, work, libbpf=None):
     (work / 'Makefile').write_text('obj-m += inlineasm_codegen_control.o\n'
         'inlineasm_codegen_control-y := control_impl.o alignstack.o\n'
         f'ccflags-y += -I{ROOT / "runtime/tests"} -fno-omit-frame-pointer -m80387\n')
-    subprocess.run(['make', '-C', kernel_build, 'LLVM=-18', 'M=' + str(work),
+    make = ['make', '-C', kernel_build, 'LLVM=-18', f'-j{len(os.sched_getaffinity(0))}']
+    # A vmlinux-only Native build has not generated the external-module linker script.
+    subprocess.run([*make, 'modules_prepare'], check=True)
+    subprocess.run([*make, 'M=' + str(work),
                     'KBUILD_EXTRA_SYMBOLS=' + str(kernel_build / 'vmlinux.symvers'),
                     'modules'], check=True)
     shutil.copy2(work / 'inlineasm_codegen_control.ko', output / 'control.ko')
