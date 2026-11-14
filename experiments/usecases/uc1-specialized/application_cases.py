@@ -6,6 +6,7 @@ only after their component and existing publication API are established.
 """
 import argparse
 import csv
+import difflib
 import gzip
 import json
 from pathlib import Path
@@ -32,8 +33,12 @@ def properties(records, operations, database):
         'leveldb.cache_size=67108864', 'leveldb.compression=no', ''))
 
 
-def launch(case, duration, observe_files=False):
-    text = SETUP + '''
+def launch(case, duration, observe_files=False, read_ahead_kb=None):
+    text = SETUP
+    if read_ahead_kb is not None:
+        text += f'echo {read_ahead_kb} > /sys/block/vda/queue/read_ahead_kb\n'
+    text += '/bin/busybox cat /sys/block/vda/queue/read_ahead_kb > /output/read-ahead-kb\n'
+    text += '''
 bb=/bin/busybox
 $bb ifconfig lo 127.0.0.1 up
 $bb mkdir -p /data /sys/fs/cgroup
@@ -160,11 +165,41 @@ def overlap_metrics(raw, peer_name):
     return rows
 
 
+def prepare_policy(tree, run):
+    """Compile a policy candidate and its original using the shared proposal path."""
+    from tools.aot.outputs import write_if_changed
+    from runtime.link.source_proposal import prepare as compile_proposal
+    from runtime.link.image import prepare as package
+    work = tree/'inputs/usecases/application-readaround'
+    raw = tree/'raw/usecase-applications'/run
+    work.mkdir(parents=True, exist_ok=True)
+    raw.mkdir(parents=True, exist_ok=True)
+    original = (ROOT/'kernel/mm/filemap.c').read_text()
+    changed = original.replace(
+        'ra->start = max_t(long, 0, vmf->pgoff - ra->ra_pages / 2);',
+        'ra->start = max_t(long, 0, vmf->pgoff - 2);').replace(
+        'ra->size = ra->ra_pages;', 'ra->size = 4;').replace(
+        'ra->async_size = ra->ra_pages / 4;', 'ra->async_size = 1;')
+    source = work/'filemap-policy.c'
+    write_if_changed(source, changed)
+    write_if_changed(raw/'policy.diff', ''.join(difflib.unified_diff(
+        original.splitlines(keepends=True), changed.splitlines(keepends=True),
+        fromfile='kernel/mm/filemap.c', tofile='filemap-policy.c')))
+    record_inputs(tree, raw, 4, extra=[Path(__file__), source])
+    entries = compile_proposal(tree, Path('mm/.filemap.o.cmd'),
+        ['filemap_fault'], work, source=source, original=True, direct_call_closure=True)
+    package(entries, work/'package')
+    control = json.loads((work/'original/prepared/entries.json').read_text())
+    package(control, work/'original/package')
+    print('Prepared mmap readaround candidate and original control; publication pending.')
+    print('candidate entries:', len(entries), 'control entries:', len(control))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument('--tree', type=Path, required=True)
     p.add_argument('--applications', type=Path, default=Path('/workspaces/store/apps/static'))
-    p.add_argument('--case', choices=('q2', 'q3'), required=True)
+    p.add_argument('--case', choices=('q2', 'q3'), default='q3')
     p.add_argument('--image', choices=('native', 'aot'), default='native')
     p.add_argument('--run', required=True)
     p.add_argument('--observe-files', action='store_true',
@@ -172,7 +207,13 @@ def main():
     p.add_argument('--records', type=int, default=2000000)
     p.add_argument('--operations', type=int, default=2000000)
     p.add_argument('--duration', type=int, default=60)
+    p.add_argument('--read-ahead-kb', type=int,
+                   help='existing device readahead control, applied before files open')
+    p.add_argument('action', nargs='?', choices=('prepare', 'measure'), default='measure')
     a = p.parse_args()
+    if a.action == 'prepare':
+        prepare_policy(a.tree, a.run)
+        return
     names = ['ycsb', 'leveldb-integrity']
     if a.case == 'q2': names += ['redis-server', 'redis-cli', 'memtier_benchmark']
     binaries = {name: a.applications/name for name in names}
@@ -185,7 +226,7 @@ def main():
         path = out/(name+'.properties')
         path.write_text(properties(records, a.operations, name))
         files[path.name] = path
-    script = launch(a.case, a.duration, a.observe_files)
+    script = launch(a.case, a.duration, a.observe_files, a.read_ahead_kb)
     (out/'launch.sh').write_text(script)
     subprocess.run(['sh','-n',out/'launch.sh'], check=True)
     record_inputs(a.tree, out, 4, extra=[Path(__file__),out/'launch.sh',*files.values()])

@@ -42,6 +42,24 @@ readahead tracepoints filtered to the data device, plus file inode names and
 per-CPU trace loss statistics. Its rates go into diagnostic.csv and include
 observer overhead; they are excluded from the throughput/p99 comparison.
 Check trace loss before interpreting an absent event.
+The first candidate narrows ordinary mmap read-around to four pages (two
+behind the fault, async mark at one page). It retains Linux's random/sequential
+advice branches, huge-page handling, adaptive mmap-miss cutoff, demand-fault
+path, error handling and locking. Only three policy expressions change; the
+compiled original is the control. The retained adaptive cutoff could erase a
+steady-state benefit; that outcome bounds this candidate rather than proving
+that scope cannot help.
+
+Compare with Native's existing device readahead setting of 16 KiB, applied
+before files open, as the runnable tuning alternative; record the actual
+setting in every guest. A benefit over default that the device control matches
+is a policy benefit with file scope, not a new readahead algorithm. This kernel's
+process_madvise_remote_valid accepts COLD, PAGEOUT, WILLNEED and COLLAPSE, so
+remote MADV_RANDOM on an already-running unmodified database is not a supported
+numerical baseline here. Any later application-assisted madvise comparison
+must be labelled as an application change. Candidate compilation is dependency
+work inside this case, with zero independent paper value.
+
 Change a per-file readahead version while the database remains open and busy;
 keep a second database's files on that SAME filesystem on the original
 version. Compare throughput, YCSB READ p99, actual block I/O, errors and the
