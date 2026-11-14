@@ -13,6 +13,8 @@ import hashlib
 import json
 import re
 import statistics
+import struct
+from concurrent.futures import ThreadPoolExecutor
 import subprocess
 import sys
 from pathlib import Path
@@ -134,6 +136,40 @@ def launch_for(apps, database, warm, duration, requests):
     return text.replace('@WARM@', str(warm)).replace('@DURATION@', str(duration)).replace('@REQUESTS@', str(requests))
 
 
+def require_static_binary(path):
+    """The minimal guest has no dynamic loader: inspect ELF before a boot."""
+    header = struct.Struct('<16sHHIQQQIHHHHHH')
+    program = struct.Struct('<IIQQQQQQ')
+    with path.open('rb') as stream:
+        raw = stream.read(header.size)
+        if len(raw) != header.size:
+            raise ValueError('application has no complete ELF header: '+str(path))
+        fields = header.unpack(raw)
+        ident, kind, machine = fields[:3]
+        if ident[:6] != b'\x7fELF\x02\x01' or machine != 62 or kind not in (2,3):
+            raise ValueError('application is not an x86-64 executable: '+str(path))
+        if fields[9] != program.size or not fields[10]:
+            raise ValueError('application program-header format unsupported: '+str(path))
+        stream.seek(fields[5])
+        raw = stream.read(fields[9]*fields[10])
+        if len(raw) != fields[9]*fields[10]:
+            raise ValueError('application program headers truncated: '+str(path))
+        segments = list(program.iter_unpack(raw))
+        if any(segment[0] == 3 for segment in segments):
+            raise ValueError('application requires a dynamic loader: '+str(path))
+        for segment in segments:
+            if segment[0] != 2:
+                continue
+            stream.seek(segment[2])
+            dynamic = stream.read(segment[5])
+            for offset in range(0,len(dynamic),16):
+                tag, _ = struct.unpack_from('<qQ',dynamic,offset)
+                if tag == 0:
+                    break
+                if tag == 1:
+                    raise ValueError('application requires shared libraries: '+str(path))
+
+
 def application_files(directory, apps, database):
     """Map CORE's once-built bundle; reject a partial bundle before booting."""
     groups={'nginx':('nginx','wrk'), 'redis':('redis-server','redis-cli','redis-benchmark'),
@@ -145,6 +181,8 @@ def application_files(directory, apps, database):
             if not path.is_file():
                 raise ValueError('CORE application bundle is incomplete: '+str(path))
             files['usr/local/bin/'+name]=path
+    with ThreadPoolExecutor() as pool:
+        list(pool.map(require_static_binary,files.values()))
     if 'database' in apps and database=='postgres':
         share=directory/'pg-share'
         if not (share/'postgres.bki').is_file():
