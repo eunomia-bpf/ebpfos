@@ -103,3 +103,42 @@ move the target below 1.0, not a further reduction of the entry.
 
 `dataloads.json`, `stackuse.json` and `bodies.json` in this directory, all
 produced by the scripts beside them from `TREE/inputs/{native,aot}.vmlinux`.
+
+
+## Generic address-load folding opportunity, 2026-11-14
+
+PERF scanned the retained BPF unit objects with the existing `addressing.py`
+(`--objects TREE/units`), through the shared tree queue, job 806 at compiler
+input scanner commit 44257df308. This is a static input census, independent of
+the currently unmatched Native/AOT images:
+
+| Property | Observed sites |
+| --- | ---: |
+| Retained BPF objects scanned | 31,886 |
+| Adjacent LD_IMM64 followed by a load that overwrites the address register | 11,743 |
+| Load is also a direct branch target | 99 |
+| Remaining symbolic candidates | 11,644 |
+| Remaining literal-address candidates | 0 |
+
+The candidates occur in 6,252 function records, including the direct-branch
+exclusions. The rule examines every retained object with the same instruction
+pattern; it uses no function selection list. The queued scan took ten seconds.
+Raw: `TREE/raw/attribution/20261114-address-baseline/address-candidates/address-folding.json`.
+
+The existing account above describes the emitted code, not a restriction of
+x86 relocation: a symbol-relative load can use its own RIP-relative relocation
+at the final link. The proposed JIT fold consumes the adjacent pair and emits
+one memory instruction instead of address formation followed by that same
+load. It must retain operand width, sign extension, symbol/addend identity,
+branch entry and exception continuation semantics. Weak PIC references need
+their GOT semantics. The 11,644 symbolic sites are an opportunity bound;
+indirect entries, existing probe handling, final addressing range and relocation
+forms can reduce the implemented set. Placeholder zero in a BPF relocation
+is never treated as a resolved constant address.
+
+This scan changes no compiled body, verifier rule, runtime check or image.
+It establishes neither semantic equivalence nor a speedup. JIT implementation
+is coordinated with VERIFIED; own-definition body comparison, fixed controls,
+a rebuilt booting image and ten pinned alternating workload pairs remain the
+acceptance path. The paired workload figures in the PERF replay report remain
+historical until that path runs.

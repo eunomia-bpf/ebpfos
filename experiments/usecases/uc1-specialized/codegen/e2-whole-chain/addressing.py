@@ -130,7 +130,7 @@ def folding_report(root):
             total.update({key: value for key, value in row.items() if key != 'function'})
     return dict(objects_scanned=len(paths), totals=dict(total),
                 objects=[obj for obj in objects if obj['functions']],
-                limits='Adjacent same-register loads only; branch targets excluded. Symbolic candidates need relocation and range handling. No code is changed, and no speedup or equivalence is measured.')
+                limits='Adjacent same-register loads only; direct branch targets excluded. Indirect entries, exception continuations and symbolic relocation/range handling remain implementation obligations. No code is changed, and no speedup or equivalence is measured.')
 
 
 def main():
