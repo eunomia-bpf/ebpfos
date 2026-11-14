@@ -7,6 +7,7 @@ Operator, 2026-11-11: "一个 workspace 里面只能一个 ... 内核版本只�
 - Each Workspace holds exactly one kernel version, the repository's `kernel` submodule, and exactly one worktree, the shared checkout at `/workspaces/repository`.
 - At any time there is one image and one base: the persistent tree's compiled image and the Native kernel it is built from. Comparisons run against that one base. No second stock build, stock image, job snapshot holding kernel source, kernel worktree or other kernel version exists beside them.
 - No new worktree (operator, 2026-11-14: "不新建 worktree"; 2026-11-11: "不允许建立任何新的 worktree"). A clone or a copied kernel source tree counts as one, since it is a second worktree or a second kernel version.
+- Operator, 2026-11-14 (verbatim, all Workspaces): "不新建 worktree, 不能 clone, 不能有多个编译产物".
 - Raw data is never deleted. When disk runs short, move raw data or ask for space.
 - This rule overrides any older rule, brief or document that says otherwise.
 
