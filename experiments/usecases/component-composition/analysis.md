@@ -3205,6 +3205,15 @@ still a difference, so the result is not made equal by the normalization.
 The 214 of 214 figure therefore now means what the paper needs it to mean: the
 same 2,622 case verdicts, on Native and on the compiled image.
 
+**Re-checked against the stricter pairing rule.** The runner used to call a case
+identical even when both arms produced nothing, so a published "identical" number
+could in principle have rested on two empty results. Read back from the retained
+CSV: all **214 rows carry a return code on both sides** (none empty, none
+absent) and all 214 are `same=True`, so that comparison was a real two-arm one.
+The same read of the selftest run (`kselftest-20261111b`, 125 tests) gives 125
+rows with **no empty return code** on either arm. Both published agreement
+figures therefore survive a rule that rejects unmeasured agreement.
+
 ### The cost of composing: paired, inside one boot (job 682)
 
 Every other performance number in this project compares Native with the
