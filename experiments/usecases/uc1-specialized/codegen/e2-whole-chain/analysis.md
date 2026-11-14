@@ -365,3 +365,52 @@ retaining the underlying unknown#2608 and final verifier statistics; job
 597's compact log remains the admission errno -22. The detailed option is
 disabled again for subsequent work and for timing. Raw trace:
 `TREE/raw/specialization/read-method-backends/20261113T201315Z/adapter/`.
+
+
+## Existing sixth-register allocation, 2026-11-14
+
+Question: can the register allocator reduce frame traffic by using the existing
+sixth native argument register as a volatile temporary in source ABI functions?
+The shared modified LLVM18 BPF backend already models R12/W12, its native R9
+mapping, call clobbers and calling convention. Commit8a9b73b31e removes its
+permanent reservation only for functions with a DISubprogram and the existing
+`ebpfos.source.value-abi` record. Ordinary BPF keeps the reservation. Kernel
+d1fea2e4da allows that existing register as a native-frame probe-load result,
+using the existing exception-register mapping. These changes add no emitted
+runtime instruction or verifier-driven instruction rewrite.
+
+Setup: isolation tree, mcpu v4, shared compiler built06:23UTC on the pinned
+kernel. Queue817 rebuilt the sole Native/tools and passed the fixed38 controls
+(actual verdicts match all38 expectations), raw
+`TREE/raw/verified-source-controls-20261114T062336Z/receipt.json`. Queue821 ran
+66 compiler diagnostics on33 retained compiled units selected from the read
+entry's own `entries.json` origins. That currently retained record names159
+origins; it is a distinct static cohort from the earlier198-name report.
+All66 compilations completed. Object bytes used anonymous memory, while MIR
+and outcomes were retained under
+`TREE/raw/attribution/20261114-r12-chain/register-pressure/`.
+
+| Variant | Definitions explicitly using R12/W12 | Frame stores | Frame loads |
+| --- | ---: | ---: | ---: |
+| Existing source ABI, candidate allocation | 5 | 61 | 58 |
+| LLVM debug-stripped reservation control | 0 | 75 | 77 |
+
+The main static changes are `iov_iter_zero` (stores25to15, loads21to8),
+`vfs_read` (stores17to13, loads3to1) and `shmem_get_folio_gfp` (loads37to33).
+`xas_find` and `map_id_range_up` also use the additional volatile register.
+These names describe measured definitions; no optimization selects them by
+name. The complete per-definition results are in [register-pressure.csv](register-pressure.csv).
+
+Limits: MIR frame accesses include locals as well as spills. Debug stripping
+retains the old reservation but can also change debug-derived contracts, so
+this control is not a claim of isolated Native runtime improvement. The
+`filemap_read` diagnostic keeps54stores/31loads and uses no new temporary;
+its eight R12 mentions are call clobbers, not allocations. Debugger observation
+confirmed that the new predicate actually succeeds there. The active compiler
+is the shared global toolchain installed into `TREE/compiler`; an older
+`TREE/toolchain/native-BPF` directory is not its source input.
+
+The static allocation and fixed sample are established. NativeSequence pressure,
+partial-write and fault recovery execution remain separate obligations, followed
+by the matched AOT rebuild, `compare_bodies.py`, and ten pinned alternating
+Native/compiled workload pairs. Historical workload ratios remain unchanged.
