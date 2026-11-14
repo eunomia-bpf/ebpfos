@@ -66,8 +66,9 @@ make -j"$JOBS" MALLOC=libc CC=/usr/bin/musl-gcc \
 '''),
     'sqlite3': ('sqlite.tar.gz', 'sqlite-autoconf-', r'''
 ./configure CC=/usr/bin/musl-gcc CFLAGS="-O2 -isystem $UAPI" \
-  LDFLAGS='-all-static -no-pie' --disable-shared --enable-static > configure.log 2>&1 &&
-make -j"$JOBS" > make.log 2>&1 && cp sqlite3 "$OUT/sqlite3"
+  LDFLAGS='-static -no-pie' --disable-shared --enable-static > configure.log 2>&1 &&
+# -all-static is libtool's spelling; handing it to the compiler breaks configure.
+make -j"$JOBS" LDFLAGS='-all-static -no-pie' > make.log 2>&1 && cp sqlite3 "$OUT/sqlite3"
 '''),
     # wrk bundles its own OpenSSL and LuaJIT and must build both; with musl-gcc
     # its OpenSSL pulls gcc's libgcc_eh.a, whose _Unwind_Find_FDE wants
