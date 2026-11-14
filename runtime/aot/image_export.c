@@ -13,6 +13,9 @@
 #include "export.h"
 
 static FILE *progress;
+/* A flag comparison loads the same compiled definition twice and needs the
+ * emitted machine code from both, which no export otherwise keeps. */
+static bool dump_jited, dump_jited_pair;
 
 /* CSV quoting preserves multiline verifier text without parsing it in C. */
 static void csv_text(FILE *file, const char *text)
@@ -62,7 +65,30 @@ static int export_object(struct object *object, const char *directory,
 		if (entries[i].object != object) continue;
 		char label[64];
 		snprintf(label, sizeof(label), "entry-%zu", i);
+		if (!rc && dump_jited && aot_dump_jited(entries[i].fd, label, directory)) result = 1;
 		if (!rc && !diagnostic_arm && !verification_only && aot_export_fd(entries[i].fd, label, directory, records)) result = 1;
+	}
+	/* The second half of a byte comparison: the same compiled definition and
+	 * the same plan, loaded again with the one flag the image sets on every
+	 * definition and the census does not. Every other load option stays as the
+	 * first pass had it, so a byte difference between the two JIT images is
+	 * that flag's own. */
+	if (!rc && dump_jited_pair) {
+		verify_trusted = true;
+		bpf_object__close(object->bpf);object->bpf = NULL;
+		object->data_size = 0;
+		rc = load_object(object);
+		if (!rc) for (size_t i = 0; i < count; i++) if (entries[i].object == object) {
+			char label[64];
+			snprintf(label, sizeof(label), "entry-%zu-trusted", i);
+			if (aot_dump_jited(entries[i].fd, label, directory)) result = 1;
+		}
+		verify_trusted = false;
+		fprintf(stderr, "paired trusted load\t%s\t%d\n", object->path, rc);
+		if (rc) result = 1;
+	}
+	for (size_t i = 0; i < count; i++) {
+		if (entries[i].object != object) continue;
 		free(entries[i].rejection); entries[i].rejection = NULL;
 		free(entries[i].verification); entries[i].verification = NULL;
 		free(entries[i].sizes); entries[i].sizes = NULL;
@@ -363,8 +389,16 @@ int main(int argc, char **argv)
 	if (argc > 1 && !strcmp(argv[1], "--verify-only")) {
 		verification_only = true;rejection_log_level = 5;--argc;++argv;
 	}
+	if (argc > 1 && !strcmp(argv[1], "--dump-jited")) {
+		verification_only = true;dump_jited = true;--argc;++argv;
+	}
+	/* Both passes of one definition, kept side by side: the verified load the
+	 * census asks for, and the trusted load the image uses. */
+	if (argc > 1 && !strcmp(argv[1], "--dump-jited-pair")) {
+		verification_only = true;dump_jited = dump_jited_pair = true;--argc;++argv;
+	}
 	if (argc != 3 && argc != 4) {
-		fprintf(stderr, "usage: %s [--verify-only|--private-prototypes] plan.tsv output-directory [load-jobs]\n", argv[0]);
+		fprintf(stderr, "usage: %s [--verify-only|--private-prototypes|--dump-jited|--dump-jited-pair] plan.tsv output-directory [load-jobs]\n", argv[0]);
 		return 2;
 	}
 	mkdir(argv[2], 0755);

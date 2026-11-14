@@ -78,6 +78,10 @@ static size_t count;
 static int source_fd;
 static bool keep_native_components;
 static bool verification_only;
+/* Verify-only loads normally run the safety proof. A byte comparison also loads
+ * the same compiled definition trusted, so the two written decisions are
+ * compared on identical inputs; the only difference is this flag. */
+static bool verify_trusted;
 static bool private_prototypes; /* Load-only comparison; no execution or export. */
 static bool observe_jit;
 /* Optional cold-path observations, outside application execution. Clock and
@@ -531,7 +535,7 @@ static int load_object_attempt(struct object *object)
    * that reason. Forcing the trusted flag there would skip the proof KOPS and
    * VERIFIED are measuring. */
   bpf_program__set_flags(program, bpf_program__flags(program) | BPF_F_EBPFOS_COMPONENT |
-                       (verification_only ? 0 : BPF_F_TRUSTED_KERNEL));
+                       (verification_only && !verify_trusted ? 0 : BPF_F_TRUSTED_KERNEL));
   /* One reusable buffer bounds memory independently of image size. Preserve
    * each rejected program's raw log before reopening the object for retry. */
   if (entry->automatic || entry->tier == BPF_PROG_TIER_VERIFIED) {

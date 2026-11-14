@@ -494,6 +494,14 @@ verified-refusal-class:
 	  --baseline $(or $(BASELINE_CENSUS),$(CENSUS)) \
 	  --output $(RAW)/verified-refusal-class-$(REFUSAL_NAME)-$$(date -u +%Y%m%dT%H%M%SZ)
 
+# Whether a verifier verdict reaches a byte of the image: one guest loads each
+# verified definition both ways and cmp compares the two JIT images.
+.PHONY: verified-jit-tier-bytes
+verified-jit-tier-bytes:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --jit-tier-bytes $(or $(JIT_BYTES_LIMIT),20) \
+	  --output $(RAW)/verified-jit-tier-bytes-$$(date -u +%Y%m%dT%H%M%SZ)
+
 verified-field-origins:
 	@out=$(RAW)/verified-fields-$$(date -u +%Y%m%dT%H%M%SZ); mkdir -p $$out; \
 	model=$$($(PYTHON) -m tools.toolchain btf-versions) && \

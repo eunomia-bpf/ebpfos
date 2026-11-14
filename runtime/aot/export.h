@@ -64,6 +64,35 @@ static void aot_dump_export_failure(int fd, const char *program, const char *dir
 	}
 }
 
+/* Dump this program's JIT image, byte for byte, as one file per program name.
+ * Two loads of the same compiled definition can then be compared with cmp, so
+ * whether a load flag changes the emitted machine code needs no digest of our
+ * own. */
+static inline int aot_dump_jited(int fd, const char *program, const char *directory)
+{
+	struct bpf_prog_info info = {};
+	void *image;
+	FILE *out;
+	char path[2048];
+	uint32_t bytes;
+
+	if (aot_prog_info(fd, &info) || !info.jited_prog_len) return 0;
+	bytes = info.jited_prog_len;
+	image = malloc(bytes);
+	if (!image) return -ENOMEM;
+	memset(&info, 0, sizeof(info));
+	info.jited_prog_len = bytes;
+	info.jited_prog_insns = (uintptr_t)image;
+	if (aot_prog_info(fd, &info)) { free(image); return -errno; }
+	snprintf(path, sizeof(path), "%s/%s.jited", directory, program);
+	out = fopen(path, "wb");
+	if (!out) { free(image); return -errno; }
+	if (fwrite(image, info.jited_prog_len, 1, out) != 1) { int error = -EIO; fclose(out); free(image); return error; }
+	fclose(out);
+	free(image);
+	return 0;
+}
+
 static inline int aot_export_fd(int fd, const char *program, const char *directory, FILE *records)
 {
 	struct bpf_prog_info record = {};

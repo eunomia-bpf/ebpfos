@@ -689,6 +689,72 @@ def reverify(tree, output, lines, baseline):
 
 
 
+def jit_tier_bytes(tree, output, limit=20):
+    """Load each verified definition both ways in one guest and cmp the JIT images.
+
+    The coordinator asks whether a verifier verdict reaches a byte of the image
+    (2026-11-14). One guest loads the same compiled definition twice: the
+    verify-only load the census makes, and the trusted load the image makes.
+    Both JIT images are kept and compared with cmp, so the answer needs no
+    digest of ours and no second image.
+    """
+    import gzip
+    from tools.kvm_guest import guest
+
+    output.mkdir(parents=True, exist_ok=True)
+    measured_image(tree, output)
+    manifest = json.loads((tree/'inputs/export/manifest.json').read_text())
+    verified = {row['function'] for row in manifest if row['tier'] == 'verified'}
+    files = json.loads((tree/'inputs/prepared/export/files.json').read_text())
+    plan = Path(files['image.tsv']).read_text().splitlines()
+    selected, chosen = [], set()
+    for line in plan:
+        function = line.split('\t')[2]
+        if function in verified and function not in chosen:
+            chosen.add(function)
+            selected.append(line)
+            if len(selected) == limit:
+                break
+    if len(selected) < limit:
+        raise ValueError('fewer than %d verified definitions in the plan' % limit)
+    subset = output/'image.tsv'
+    subset.write_text('\n'.join(selected)+'\n')
+    needed = {line.split('\t')[0] for line in selected} | {line.split('\t')[4] for line in selected}
+    supplied = {name: path for name, path in files.items() if name in needed}
+    supplied['image.tsv'] = subset
+    guest(output/'staging', output, tree/'inputs/native.bzImage', supplied,
+          '/image_export --dump-jited-pair /image.tsv /output/objects '
+          '> /output/export.stdout 2> /output/export.stderr\n'
+          'echo $? > /output/export.rc\n/bin/busybox dmesg > /output/kernel.log\n',
+          'run', memory_mib=2048, timeout_seconds=900, retire_staging=True)
+    rc = gzip.decompress((output/'run/export.rc.gz').read_bytes()).strip()
+    loads = {row['function']: row for row in csv_rows(output/'run/objects/loads.csv.gz')}
+    (output/'jit').mkdir(exist_ok=True)
+    rows = []
+    for index, line in enumerate(selected):
+        function = line.split('\t')[2]
+        pair = {}
+        for suffix in ('', '-trusted'):
+            path = output/'run/objects'/('entry-%d%s.jited.gz' % (index, suffix))
+            pair[suffix] = path
+            target = output/'jit'/(function+('.trusted' if suffix else '.verified'))
+            target.write_bytes(gzip.decompress(path.read_bytes()))
+        same = subprocess.run(['cmp', '-s', str(pair['']), str(pair['-trusted'])]).returncode == 0
+        rows.append(dict(function=function, tier=loads.get(function, {}).get('tier', 'absent'),
+                          verified_bytes=pair[''].stat().st_size,
+                          trusted_bytes=pair['-trusted'].stat().st_size,
+                          identical=int(same)))
+    with (output/'jit-bytes.csv').open('w') as stream:
+        writer = csv.DictWriter(stream, list(rows[0]), lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(rows)
+    equal = sum(row['identical'] for row in rows)
+    print('JIT tier bytes: %d/%d definitions identical, %d differ; manifest %s'
+          % (equal, len(rows), len(rows)-equal, 'verified' if all(r['tier'] == 'verified' for r in rows) else 'mixed'),
+          flush=True)
+    if rc != b'0':
+        raise RuntimeError('paired load exited '+rc.decode()+'; see '+str(output))
+
 def package_crash(tree, output):
     """Trace the first recorded compiler crash without changing its products."""
     output.mkdir(parents=True, exist_ok=True)
@@ -900,6 +966,7 @@ def main():
     parser.add_argument('--private-prototypes', action='store_true')
     parser.add_argument('--source-invariants', action='store_true')
     parser.add_argument('--package-crash', action='store_true')
+    parser.add_argument('--jit-tier-bytes', nargs='?', type=int, const=20)
     parser.add_argument('--aot-lifetime', action='store_true')
     parser.add_argument('--irq-restore-diagnosis', nargs='+')
     parser.add_argument('--instruction-preservation', action='store_true')
@@ -953,6 +1020,9 @@ def main():
         refusal_class(args.tree.resolve(), args.output.resolve(), args.refusal_class.resolve(),
                       args.refusal_pattern, args.baseline.resolve() if args.baseline else None,
                       args.refusal_limit)
+        return
+    if args.jit_tier_bytes:
+        jit_tier_bytes(args.tree.resolve(), args.output.resolve(), args.jit_tier_bytes)
         return
     if args.package_crash:
         package_crash(args.tree.resolve(), args.output.resolve())
