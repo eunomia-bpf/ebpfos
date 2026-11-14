@@ -33,6 +33,51 @@ def bitcode_names(*paths):
     return names
 
 
+class ProviderLowering:
+    """One make writer, batching imports discovered by concurrent packages."""
+
+    def __init__(self, census, jobs):
+        self.census, self.jobs = Path(census), jobs
+        self.ready, self.pending = set(), set()
+        self.condition = threading.Condition()
+        self.active, self.error = False, None
+
+    def require(self, units):
+        required = set(units)
+        with self.condition:
+            self.pending.update(required - self.ready)
+            self.condition.notify_all()
+            while not required <= self.ready:
+                if self.error is not None:
+                    raise RuntimeError('provider lowering failed') from self.error
+                if self.active:
+                    self.condition.wait()
+                    continue
+                pending = self.pending - self.ready
+                self.pending.clear()
+                self.active = True
+                # Other packages can enqueue imports during this make. Its
+                # successor consumes their union rather than running a make
+                # (and scanning all unit memory records) for each package.
+                self.condition.release()
+                try:
+                    subprocess.run(['make', '-f', 'tools/aot/units.mk',
+                                    'T='+str(self.census.parent), '-j'+str(self.jobs),
+                                    'JOBS='+str(self.jobs),
+                                    *(str(self.census/unit/'lowered.bc')
+                                      for unit in sorted(pending))], check=True)
+                except BaseException as error:
+                    self.condition.acquire()
+                    self.active, self.error = False, error
+                    self.condition.notify_all()
+                    raise
+                else:
+                    self.condition.acquire()
+                    self.ready.update(pending)
+                    self.active = False
+                    self.condition.notify_all()
+
+
 class Inputs:
     """What one package was made from, compared as make compares a target.
 
@@ -139,8 +184,8 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
     def native_entry(name):
         return (functions[name][0] if len(set(functions[name])) == 1 else '') if name in functions else None
 
-    provider_lock = threading.Lock()
-    ready_providers = set()
+    provider_lowering = ProviderLowering(census, jobs)
+    ready_providers = provider_lowering.ready
     make_providers = (census/'stages.mk').is_file()
 
     def package(row, standalone=False):
@@ -154,14 +199,7 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
             # No package memory reservation is held while make admits
             # parallel provider lowering. One make writes the shared units;
             # the existing importer supplies their actual dependency graph.
-            with provider_lock:
-                pending = set(requested)-ready_providers
-                if pending:
-                    subprocess.run(['make', '-f', 'tools/aot/units.mk',
-                                    'T='+str(census.parent), '-j'+str(jobs), 'JOBS='+str(jobs),
-                                    *(str(census/unit/'lowered.bc') for unit in sorted(pending))],
-                                   check=True)
-                    ready_providers.update(pending)
+            provider_lowering.require(requested)
             attempt += 1
 
     def package_body(row, standalone=False, attempt=0):

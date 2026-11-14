@@ -1348,6 +1348,54 @@ def test_in_place_source_import_refresh_keeps_complete_provider_modules(tmp_path
     assert json.loads((output/'7/provider-units-0.json').read_text())==['9']
     assert (output/'7/program.o').is_file()
 
+    # While one make owns the writer, concurrent import discoveries form
+    # one following batch. A failed writer must also wake every waiter.
+    from concurrent.futures import ThreadPoolExecutor
+    import threading
+    for fails in (False, True):
+        lowering = census_module.ProviderLowering(tmp_path/'census', 4)
+        entered, release = threading.Event(), threading.Event()
+        batches, writing = [], []
+        def blocked_make(command, **kwargs):
+            assert not writing
+            writing.append(True)
+            try:
+                batches.append({Path(arg).parent.name for arg in command
+                                if str(arg).endswith('/lowered.bc')})
+                if len(batches) == 1:
+                    entered.set()
+                    assert release.wait(10)
+                    if fails:
+                        raise subprocess.CalledProcessError(2, command)
+                return subprocess.CompletedProcess(command, 0)
+            finally:
+                writing.pop()
+        monkeypatch.setattr(subprocess, 'run', blocked_make)
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            first = pool.submit(lowering.require, ['a'])
+            assert entered.wait(10)
+            rest = [pool.submit(lowering.require, [unit]) for unit in ('b', 'c', 'b')]
+            try:
+                with lowering.condition:
+                    assert lowering.condition.wait_for(
+                        lambda: {'b', 'c'} <= lowering.pending, timeout=10)
+            finally:
+                release.set()
+            if fails:
+                with pytest.raises(subprocess.CalledProcessError):
+                    first.result(timeout=10)
+                for future in rest:
+                    with pytest.raises(RuntimeError, match='provider lowering failed') as error:
+                        future.result(timeout=10)
+                    assert isinstance(error.value.__cause__, subprocess.CalledProcessError)
+                assert not lowering.ready
+                assert batches == [{'a'}]
+            else:
+                for future in (first, *rest):
+                    future.result(timeout=10)
+                assert lowering.ready == {'a', 'b', 'c'}
+                assert batches == [{'a'}, {'b', 'c'}]
+
 
 @pytest.mark.parametrize('input_state', ['missing', 'source-empty', 'backend-refused'])
 def test_absent_results_differ_from_completed_empty_inputs(tmp_path, input_state):
