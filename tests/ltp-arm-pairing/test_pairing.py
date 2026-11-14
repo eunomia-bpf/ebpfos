@@ -1,100 +1,183 @@
-"""The correctness runner must not pass a run whose arms did not both produce.
+"""The correctness runners must not pass, crash, or lose an arm when one arm dies.
 
-An arm that panics leaves no return code, and an arm a case never reached has
-none either. Comparing two missing return codes makes an incomplete pair agree
-trivially - the whole run then reports every case identical and exits 0 with
-nothing measured (KOPS, 2026-11-14). These cases pin that down without booting
-a guest.
+Two defects fixed here were only visible from the real failure path, not from the
+comparison logic alone (KOPS, 2026-11-14):
 
-Run: python3 -m pytest tests/ltp-arm-pairing/test_pairing.py
+  * guest() raises 'guest incomplete' BEFORE writing run-output.tar.gz, so an arm
+    that died has no archive - and a reused output directory can still hold a
+    previous run's. A runner that opens the archive anyway either raises
+    FileNotFoundError (losing the arm that DID finish) or reads stale results.
+  * a populated per-case dictionary with an empty return code is truthy, so
+    'all(collected.get(arm))' reported success for an arm that measured nothing.
+
+Each test calls main() with guest() mocked, so the archive handling, the CSV
+schemas and the exit status are all exercised as shipped.
+
+Run: PYTHONUSERBASE=/workspaces/.agent-state/python python3 -m pytest tests/ltp-arm-pairing -q
 """
 import importlib.util
+import io
+import sys
+import tarfile
 from pathlib import Path
 
-RUNNER = Path(__file__).resolve().parents[2] / 'experiments' / 'correctness' / 'ltp' / 'run.py'
-KSELFTEST = RUNNER.parents[1] / 'kselftest' / 'run.py'
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+RUNNERS = {
+    'ltp': ROOT / 'experiments' / 'correctness' / 'ltp' / 'run.py',
+    'kselftest': ROOT / 'experiments' / 'correctness' / 'kselftest' / 'run.py',
+}
 
 
-def runner(path=None):
-    path = path or RUNNER
-    spec = importlib.util.spec_from_file_location('ltp_run', path)
+def load(kind):
+    spec = importlib.util.spec_from_file_location('runner_' + kind, RUNNERS[kind])
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
 
 
-def rows_for(collected, incomplete=None, names=('a',), arms=('native', 'aot'), path=None):
-    """The comparison block of main(), lifted into a function by replaying its
-    own statements against given arm results."""
-    module = runner(path)
-    text = (path or RUNNER).read_text()
-    start = text.index('    both = {\'native\', \'aot\'} <= set(collected)')
-    end = text.index('    if incomplete:\n        (out / \'incomplete.json\')')
-    body = '\n'.join(line[4:] for line in text[start:end].splitlines())
-    scope = dict(collected=collected, names=names, arms=list(arms))
-    exec(compile(body, str(RUNNER), 'exec'), scope)
-    return scope['rows'], scope['differences'], scope['unpaired'], module
+def archive_bytes(results, kind):
+    """A run-output archive shaped the way kvm_guest writes one."""
+    buffer = io.BytesIO()
+    with tarfile.open(fileobj=buffer, mode='w:gz') as tar:
+        for name, (rc, lines) in results.items():
+            for suffix, text in (('rc', rc + '\n'), ('out', '\n'.join(lines) + '\n')):
+                blob = text.encode()
+                info = tarfile.TarInfo('./%s.%s' % (name, suffix))
+                info.size = len(blob)
+                tar.addfile(info, io.BytesIO(blob))
+    return buffer.getvalue()
 
 
-def test_both_incomplete_is_not_agreement():
-    """Both guests died: every rc is empty, and nothing may be called same."""
-    collected = {'native': {'a': ('', [])}, 'aot': {'a': ('', [])}}
-    rows, differences, unpaired, _ = rows_for(collected)
-    assert rows[0]['compared'] is False, rows[0]
-    assert rows[0]['same'] is False, rows[0]
-    assert rows[0]['native_rc'] == 'absent' and rows[0]['aot_rc'] == 'absent', rows[0]
-    assert not differences, differences
-    assert len(unpaired) == 1 and unpaired[0]['missing'] == 'native+aot', unpaired
+def stage(tmp_path, kind, names):
+    """The smallest tree the runner accepts: two images and a cases directory."""
+    tree = tmp_path / 'tree'
+    (tree / 'inputs').mkdir(parents=True)
+    for arm in ('native', 'aot'):
+        (tree / 'inputs' / (arm + '.bzImage')).write_bytes(b'x')
+    cases = tmp_path / 'cases'
+    (cases / ('kst' if kind == 'kselftest' else 'ltp')).mkdir(parents=True)
+    for name in names:
+        (cases / ('kst' if kind == 'kselftest' else 'ltp') / name).write_bytes(b'x')
+    return tree, cases
 
 
-def test_one_incomplete_is_unpaired_not_different():
-    """Native produced, aot did not: partial evidence kept, pair not compared."""
-    collected = {'native': {'a': ('0', ['TPASS a'])}, 'aot': {'a': ('', [])}}
-    rows, differences, unpaired, _ = rows_for(collected)
-    assert rows[0]['native_rc'] == '0', rows[0]
-    assert rows[0]['aot_rc'] == 'absent', rows[0]
-    assert rows[0]['compared'] is False and rows[0]['same'] is False, rows[0]
-    assert not differences, differences
-    assert unpaired[0]['missing'] == 'aot', unpaired
+def run(kind, tmp_path, monkeypatch, outcomes, names=('case_a',), arms='native,aot',
+        stale=None):
+    """Run main() with guest() faked per arm.
+
+    outcomes[arm] is either a results dict (written as an archive) or the string
+    'incomplete' (no archive written at all, which is what a panic produces).
+    stale[arm] pre-writes an archive into the output directory first, to stand
+    for a reused directory holding an earlier run.
+    """
+    module = load(kind)
+    tree, cases = stage(tmp_path, kind, names)
+    out = tmp_path / 'out'
+    out.mkdir()
+
+    for arm, results in (stale or {}).items():
+        (out / arm).mkdir(parents=True, exist_ok=True)
+        (out / arm / 'run-output.tar.gz').write_bytes(archive_bytes(results, kind))
+
+    def fake_guest(work, out_dir, image, files, script, label, **kwargs):
+        arm = Path(out_dir).name
+        got = outcomes[arm]
+        Path(out_dir).mkdir(parents=True, exist_ok=True)
+        if got == 'incomplete':
+            raise RuntimeError(label + ' guest incomplete')
+        (Path(out_dir) / 'run-output.tar.gz').write_bytes(archive_bytes(got, kind))
+
+    monkeypatch.setattr(module, 'guest', fake_guest)
+    if kind == 'ltp':
+        monkeypatch.setattr(module, 'build', lambda *a, **k: None)
+        argv = ['run.py', '--tree', str(tree), '--out', str(out), '--cases', str(cases),
+                '--arms', arms, '--timeout', '1']
+    else:
+        monkeypatch.setattr(module, 'build', lambda *a, **k: [
+            cases / 'kst' / name for name in names])
+        # label() maps a built binary to its flat name via relative_to(SCRATCH),
+        # which a fixture directory is not inside; the name is all main() needs.
+        monkeypatch.setattr(module, 'label', lambda path: Path(path).name)
+        argv = ['run.py', '--tree', str(tree), '--out', str(out), '--arms', arms,
+                '--timeout', '1']
+    monkeypatch.setattr(sys, 'argv', argv)
+    status = module.main()
+    return status, out
 
 
-def test_both_produced_and_equal_is_agreement():
-    collected = {'native': {'a': ('0', ['TPASS a', 'TPASS b'])},
-                 'aot': {'a': ('0', ['TPASS b', 'TPASS a'])}}
-    rows, differences, unpaired, _ = rows_for(collected)
-    assert rows[0]['compared'] is True and rows[0]['same'] is True, rows[0]
-    assert not differences and not unpaired
+@pytest.mark.parametrize('kind', sorted(RUNNERS))
+def test_both_arms_produce_and_agree(kind, tmp_path, monkeypatch):
+    line = 'ok 1 case_a' if kind == 'kselftest' else 'TPASS case_a'
+    ok = {'case_a': ('0', [line])}
+    status, out = run(kind, tmp_path, monkeypatch, {'native': ok, 'aot': ok})
+    assert status == 0, status
+    assert (out / 'results.csv').is_file()
 
 
-def test_both_produced_and_differing_is_a_difference():
-    collected = {'native': {'a': ('0', ['TPASS a'])}, 'aot': {'a': ('1', ['TFAIL a'])}}
-    rows, differences, unpaired, _ = rows_for(collected)
-    assert rows[0]['same'] is False and not unpaired
-    assert differences and differences[0]['only_aot'] == 'TFAIL a', differences
+@pytest.mark.parametrize('kind', sorted(RUNNERS))
+def test_both_arms_produce_and_differ(kind, tmp_path, monkeypatch):
+    # Each runner reads its own format: LTP's TPASS/TFAIL lines, the
+    # selftests' TAP 'ok N' / 'not ok N'.
+    good, bad = (('0', ['ok 1 case_a']), ('1', ['not ok 1 case_a'])) if kind == 'kselftest' \
+        else (('0', ['TPASS case_a']), ('1', ['TFAIL case_a']))
+    status, out = run(kind, tmp_path, monkeypatch, {'native': {'case_a': good},
+                                                    'aot': {'case_a': bad}})
+    assert status == 1, status
+    text = (out / 'differences.csv').read_text()
+    assert 'case_a' in text and 'not ok' in text or 'TFAIL' in text, text
 
 
-# The kselftest runner compares the same way and carried the same defect.
-
-def kst_rows_for(collected, names=('t',)):
-    text = KSELFTEST.read_text()
-    start = text.index('    rows, differences, unpaired = [], [], []')
-    end = text.index("    for name, table in (('results.csv', rows)")
-    body = '\n'.join(line[4:] for line in text[start:end].splitlines())
-    scope = dict(collected=collected, names=names)
-    exec(compile(body, str(KSELFTEST), 'exec'), scope)
-    return scope['rows'], scope['differences'], scope['unpaired']
-
-
-def test_kselftest_both_incomplete_is_not_agreement():
-    collected = {'native': {'t': ('', [])}, 'aot': {'t': ('', [])}}
-    rows, differences, unpaired = kst_rows_for(collected)
-    assert rows[0]['compared'] is False and rows[0]['same'] is False, rows[0]
-    assert not differences and unpaired[0]['missing'] == 'native+aot', unpaired
+@pytest.mark.parametrize('kind', sorted(RUNNERS))
+def test_one_arm_incomplete_keeps_the_other(kind, tmp_path, monkeypatch):
+    """The defect: the incomplete arm has no archive, and the finished arm was lost."""
+    status, out = run(kind, tmp_path, monkeypatch,
+                      {'native': {'case_a': ('0', ['TPASS case_a'])}, 'aot': 'incomplete'})
+    assert status == 1, status
+    text = (out / 'results.csv').read_text()
+    assert 'case_a' in text and ',0,' in text, text
+    unpaired = (out / 'unpaired.csv').read_text()
+    assert 'aot' in unpaired, unpaired
+    assert (out / 'incomplete.json').is_file()
 
 
-def test_kselftest_one_incomplete_is_unpaired():
-    collected = {'native': {'t': ('0', ['ok'])}, 'aot': {'t': ('', [])}}
-    rows, differences, unpaired = kst_rows_for(collected)
-    assert rows[0]['native_rc'] == '0' and rows[0]['aot_rc'] == 'absent', rows[0]
-    assert rows[0]['compared'] is False, rows[0]
-    assert not differences and unpaired[0]['missing'] == 'aot', unpaired
+@pytest.mark.parametrize('kind', sorted(RUNNERS))
+def test_both_arms_incomplete_is_not_agreement(kind, tmp_path, monkeypatch):
+    status, out = run(kind, tmp_path, monkeypatch,
+                      {'native': 'incomplete', 'aot': 'incomplete'})
+    assert status == 1, status
+    text = (out / 'results.csv').read_text()
+    assert 'absent' in text, text
+    differences = (out / 'differences.csv').read_text() if (out / 'differences.csv').is_file() else ''
+    assert 'case_a' not in differences, differences
+
+
+@pytest.mark.parametrize('kind', sorted(RUNNERS))
+def test_a_stale_archive_is_not_read_for_an_incomplete_arm(kind, tmp_path, monkeypatch):
+    """A reused output directory can hold the previous run's archive."""
+    stale = {'aot': {'case_a': ('0', ['TPASS case_a'])}}
+    status, out = run(kind, tmp_path, monkeypatch,
+                      {'native': {'case_a': ('0', ['TPASS case_a'])}, 'aot': 'incomplete'},
+                      stale=stale)
+    assert status == 1, status
+    unpaired = (out / 'unpaired.csv').read_text()
+    assert 'aot' in unpaired, unpaired
+
+
+@pytest.mark.parametrize('kind', sorted(RUNNERS))
+def test_single_arm_with_no_results_fails(kind, tmp_path, monkeypatch):
+    """--arms native succeeds on Native alone, but not when Native measured nothing."""
+    status, out = run(kind, tmp_path, monkeypatch, {'native': 'incomplete', 'aot': 'incomplete'},
+                      arms='native')
+    assert status == 1, status
+
+
+@pytest.mark.parametrize('kind', sorted(RUNNERS))
+def test_single_arm_with_results_succeeds(kind, tmp_path, monkeypatch):
+    status, out = run(kind, tmp_path, monkeypatch,
+                      {'native': {'case_a': ('0', ['TPASS case_a'])}, 'aot': 'incomplete'},
+                      arms='native')
+    assert status == 0, status
+    text = (out / 'results.csv').read_text()
+    assert 'case_a' in text, text

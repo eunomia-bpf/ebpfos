@@ -103,7 +103,11 @@ def main():
         except RuntimeError as error:
             if 'guest incomplete' not in str(error):
                 raise
+            # guest() raises before writing run-output.tar.gz, and a reused
+            # output directory can hold a stale one; read neither.
             incomplete[arm] = str(error)
+            collected[arm] = {name: ('', []) for name in names}
+            continue
         archive = tarfile.open(out/arm/'run-output.tar.gz')
         arm_results = {}
         for name in names:
@@ -120,9 +124,11 @@ def main():
         # leaves an empty one; comparing two missing results makes an
         # incomplete pair agree (the same defect KOPS found in the LTP runner,
         # 2026-11-14).
-        native = collected.get('native', {}).get(name, ('absent', []))
-        aot = collected.get('aot', {}).get(name, ('absent', []))
-        compared = bool(native[0] and aot[0])
+        native = collected.get('native', {}).get(name, ('', []))
+        aot = collected.get('aot', {}).get(name, ('', []))
+        # 'absent' is the CSV's word for a missing code, not a code: if a
+        # fallback ever supplies it, it must not count as produced.
+        compared = bool(native[0] and aot[0]) and 'absent' not in (native[0], aot[0])
         agrees = compared and native == aot
         row = dict(test=name, native_rc=native[0] or 'absent', aot_rc=aot[0] or 'absent',
                    native_lines=len(native[1]), aot_lines=len(aot[1]),
@@ -139,7 +145,10 @@ def main():
         if not table and name != 'results.csv':
             continue
         with (out/name).open('w', newline='') as stream:
-            fields = list(rows[0]) + (['only_native', 'only_aot'] if name == 'differences.csv' else [])
+            extra = {'differences.csv': ['only_native', 'only_aot'], 'unpaired.csv': []}
+            fields = list(rows[0]) + extra.get(name, [])
+            if table and 'missing' in table[0]:
+                fields = fields + ['missing']
             writer = csv.DictWriter(stream, fieldnames=fields)
             writer.writeheader()
             writer.writerows(table)
@@ -147,14 +156,17 @@ def main():
         (out/'incomplete.json').write_text(json.dumps(incomplete, indent=1) + '\n')
     both = {'native', 'aot'} <= set(collected)
     if not both:
+        status = 0
         for arm in arms:
             got = collected.get(arm, {})
             counts = {}
             for name in names:
-                rc = got.get(name, ('absent', []))[0] or 'absent'
+                rc = got.get(name, ('', []))[0] or 'absent'
                 counts[rc] = counts.get(rc, 0) + 1
             print('%s rc counts %s' % (arm, ' '.join('%s:%d' % kv for kv in sorted(counts.items()))))
-        return 0 if all(collected.get(a) for a in arms) else 1
+            if any(not got.get(name, ('', []))[0] for name in names):
+                status = 1
+        return status
     print(len(rows), 'tests,', sum(r['compared'] for r in rows), 'compared,',
           len(differences), 'differ,', len(unpaired), 'unpaired')
     return 0 if not (incomplete or unpaired or differences) else 1

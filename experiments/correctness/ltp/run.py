@@ -198,7 +198,13 @@ def main():
         except RuntimeError as error:
             if 'guest incomplete' not in str(error):
                 raise
+            # guest() raises this BEFORE writing run-output.tar.gz, so an arm
+            # that died has no archive of its own - and a reused output
+            # directory may still hold an earlier run's. Read none of it: the
+            # arm is recorded as having produced nothing.
             incomplete[arm] = str(error)
+            collected[arm] = {name: ('', []) for name in names}
+            continue
         archive = tarfile.open(out / arm / 'run-output.tar.gz')
         arm_results = {}
         for name in names:
@@ -219,15 +225,17 @@ def main():
         # died leaves an EMPTY one. Both are missing, and neither may be
         # compared: with empty rc on both sides an incomplete pair would agree
         # trivially and pass the whole run (KOPS, 2026-11-14).
-        native = collected.get('native', {}).get(name, ('absent', []))
-        aot = collected.get('aot', {}).get(name, ('absent', []))
+        native = collected.get('native', {}).get(name, ('', []))
+        aot = collected.get('aot', {}).get(name, ('', []))
         native_rc = native[0] or 'absent'
         aot_rc = aot[0] or 'absent'
         # A case's verdicts are a set, not a sequence: mkdir09 runs its steps
         # from several threads, so the same six TPASS lines arrive in a
         # different order on each kernel (measured 2026-11-13). The exit code
         # is compared exactly and the verdict lines as a multiset.
-        compared = bool(native[0] and aot[0])
+        # 'absent' is the CSV's word for a missing code, not a code: if a
+        # fallback ever supplies it, it must not count as produced.
+        compared = bool(native[0] and aot[0]) and 'absent' not in (native[0], aot[0])
         agrees = compared and (native[0], sorted(native[1])) == (aot[0], sorted(aot[1]))
         row = dict(case=name, native_rc=native_rc, aot_rc=aot_rc,
                    native_lines=len(native[1]), aot_lines=len(aot[1]),
@@ -269,13 +277,19 @@ def main():
         # agrees, and so is a case one arm reached and the other did not.
         return 0 if not (incomplete or unpaired or differences) else 1
     # One arm: report what it produced, and count the cases it reached at all.
+    status = 0
     for arm in arms:
         got = collected.get(arm, {})
         counts = {}
         for name in names:
-            counts[got.get(name, ('absent', []))[0]] = counts.get(got.get(name, ('absent', []))[0], 0) + 1
+            rc = got.get(name, ('', []))[0] or 'absent'
+            counts[rc] = counts.get(rc, 0) + 1
         print('%s rc counts %s' % (arm, ' '.join('%s:%d' % kv for kv in sorted(counts.items()))))
-    return 0 if arms and all(collected.get(a) for a in arms) else 1
+        # A requested arm succeeds only if every case produced a return code;
+        # a populated dict of empty rcs is truthy but measured nothing.
+        if any(not got.get(name, ('', []))[0] for name in names):
+            status = 1
+    return status
 
 
 if __name__ == '__main__':
