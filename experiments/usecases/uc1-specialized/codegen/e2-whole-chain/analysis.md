@@ -452,3 +452,9 @@ for a probe whose destination is R12, or whole-image workload equivalence.
 The compiled image still predates this Native rebuild. Matched AOT body
 comparison and ten alternating pinned Native/compiled pairs remain pending;
 these execution counts add no new workload speed ratio.
+
+Configuration identity: queues823and824 ran with CONFIG_EBPFOS_KOPERATION
+unset. KOPS discovered that the allnoconfig rung excluded its default and is
+rebuilding the sole pair with the option explicitly enabled (queue825).
+The results above establish the actual disabled-option Native run; they do
+not establish the forthcoming enabled-option image or its paired performance.
