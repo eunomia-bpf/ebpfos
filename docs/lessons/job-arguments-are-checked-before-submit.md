@@ -25,6 +25,15 @@ The mapping is `name → host path`.
 `KOPS_RECORD_CENSUS` and `PREPARED` variables the tool reads, so it exited
 before reading its inputs. No kernel or image was touched by that exit.
 
+**KOPS, pool preparation, job 807 (2026-11-14).** A supplemental makefile
+loaded through `MAKEFILES` used `$(IN)` in a prerequisite before tree.mk had
+defined it. Make saw `/exporter/image_export`; the prerequisite must use the
+already supplied `$(T)/inputs/exporter/image_export`. The dry-run printed this
+failure, but a following `free -g` returned zero and hid its exit status in the
+combined shell command. The job repeated Native/tools preparation before
+stopping on that same missing prerequisite. Job 813 passed after the recipe
+and its existing fixture's backend/input assumptions were repaired.
+
 ## What to do
 
 - Read the tool's own argument handling for each path and variable the
@@ -32,8 +41,10 @@ before reading its inputs. No kernel or image was touched by that exit.
   rather than a directory is visible only at the `read_text()` call.
 - A `--dry-run` flag, where the tool has one, is worth using. Where it does
   not, the cheap check is the same thing the tool will do: `read_text()` the
-  file, `iterdir()` the directory, and print the value of every variable the
-  command expands. `bash -n` on a generated script covers syntax, not arguments.
+  file, `iterdir()` the directory, and inspect the explicit non-sensitive
+  arguments the command expands. Keep the dry-run as a separate command whose
+  own result is inspected before submission; a later successful command cannot
+  establish that it passed. `bash -n` covers syntax, not arguments.
 - Treat a sub-second failure as a submission defect and read `worker.log` in the
   trial directory. A real boot failure leaves a serial log; an argument failure
   leaves a traceback and no guest.
