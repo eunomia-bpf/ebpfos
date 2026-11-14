@@ -6734,7 +6734,9 @@ rather than assumed. For job 799's `batch-006`:
 
 The retained diagnostic `raw/kops-export-oom-20261114T041942Z.json` holds **15**
 `Out of memory: Killed process N (image_export)` records over **15 distinct
-PIDs** with **15** `signal 9` retry lines. Those PIDs are cumulative: killed
+PIDs**, and the batch log holds **15** `signal 9` retry lines - the
+unexpected-death branch described below, which is where an OOM victim is
+retried. Those PIDs are cumulative: killed
 workers that were replaced, not fifteen processes alive at one instant, so their
 per-process RSS does **not** size the verifier's kernel allocations. The saved raw
 ring (`raw/kops-export-printk-20261114T041942Z.bin`) does: it reports
@@ -6742,24 +6744,43 @@ ring (`raw/kops-export-printk-20261114T041942Z.bin`) does: it reports
 inside a 4 GiB guest. The pressure is the kernel's own unreclaimable slab, not
 the userspace workers' a few megabytes each.
 
-**The retry loop is not a hang.** `image_export` kills a worker only after
-`EXPORT_HUNG_SECONDS = 300` with **no CPU used**
-(`runtime/aot/image_export.c:92,297-305`), records the stop, and forks a
-replacement. So a worker that is burning CPU is not on this kill path, and the
-`signal 9` retries are its idle case, not a timeout on slow work. Observed at
-2026-11-14 04:5x on the running batch: the two live objects
-(`object-0_14178.o`, `object-0_14184.o` — both named in the retry lines, so both
-are replacements) advanced their CPU counters by **120 s and 120 s over 45 s of
-wall time**, i.e. more than one core-second per wall second. The batch is
-advancing, not deadlocked, and the 15 kills were idle workers, which is what
-makes the slab reading rather than a slow-load diagnosis the operative one.
+**Two distinct paths, and the `signal 9` lines come from the second.**
+`image_export` has an idle watchdog at `runtime/aot/image_export.c:297-305`
+(`EXPORT_HUNG_SECONDS = 300`, `:92`): it calls `record_stopped_load`, clears
+`work->current[slot]` to `SIZE_MAX` and sets `stopped_at[slot]` **before**
+`kill`, then forks a replacement. When that child is reaped, the conditions at
+`:254-255` (`!stopped_at[slot]`, `held != SIZE_MAX`) are both false, so the
+idle-kill path never reaches the retry line. The observed
+`AOT load retried ... (signal 9)` lines come from the **other** branch,
+`:257-277`: a child that died unexpectedly **while still holding** an object —
+which includes a guest-OOM victim — and that branch retries the original once and
+then the trusted tier. So the idle watchdog and the unexpected-death retry are
+different paths, and the 15 retries are **not** the idle case.
+
+**What was observed on the running batch**: the two live objects
+(`object-0_14178.o`, `object-0_14184.o`, both named in the retry lines and so
+both replacements) **advanced their CPU counters** — `object-0_14178.o`
+5,836 s → 6,136 s and `object-0_14184.o` 3,470 s → 3,770 s. That is counter
+growth, which shows these workers are not stopped; it is **not** a rate. The
+`s` figure in that line is the parent's own elapsed-since-load clock and the CPU
+figure is the child's single-process `utime + stime` (`worker_cpu_ms`, `:119-135`
+reading `/proc/<pid>/stat`), so a 120 s increment over a 45 s window is **not**
+established as more than one core per worker without paired observations on the
+same clock and window. Recorded here as growth only.
+
+The remaining statement is weaker and supported: the batch was **not
+deadlocked**, because the counters moved. Which path produced the 15 OOM records
+is the retry branch above, and the slab figure — not a slow-load diagnosis — is
+what the memory evidence supports.
 
 Two consequences for a rerun:
 
 - Size the guest from the kernel's slab figure, not from userspace worker RSS and
-  not from CPU-active counters. A worker killed by the OOM killer is replaced and
-  its counters restart, so a climbing counter over a live batch is not evidence
-  that the current attempt is progressing.
+  not from CPU-active counters. A killed worker is replaced and its replacement
+  starts its own counter, so a climbing counter says the object currently being
+  loaded is not stopped - not that the batch is progressing, and not at what
+  rate, since the CPU figure and the elapsed figure come from different
+  clocks.
 - The worker width is already bounded twice — once per batch by
   `guest_capacity`, once per guest by RAM/1,536 MiB — so raising concurrency is
   not what the 15 kills call for.
