@@ -32,7 +32,7 @@ def properties(records, operations, database):
         'leveldb.cache_size=67108864', 'leveldb.compression=no', ''))
 
 
-def launch(case, duration):
+def launch(case, duration, observe_files=False):
     text = SETUP + '''
 bb=/bin/busybox
 $bb ifconfig lo 127.0.0.1 up
@@ -58,6 +58,23 @@ $bb grep -qx PONG /output/redis.ready
         text += '''
 /usr/local/bin/ycsb -load -db leveldb -P /peer.properties -s > /output/peer-load.txt 2>&1
 /usr/local/bin/leveldb-integrity /data/peer > /output/peer-before-integrity.txt 2>&1
+'''
+    if observe_files:
+        text += '''
+$bb mkdir -p /trace
+$bb mount -t tracefs tracefs /trace
+echo 0 > /trace/tracing_on
+echo 4096 > /trace/buffer_size_kb
+device=$($bb cat /sys/class/block/vda/dev)
+major=${device%:*}
+minor=${device#*:}
+dev=$((major * 1048576 + minor))
+echo "s_dev == $dev" > /trace/events/filemap/mm_filemap_fault/filter
+echo "s_dev == $dev" > /trace/events/readahead/page_cache_ra_unbounded/filter
+echo 1 > /trace/events/filemap/mm_filemap_fault/enable
+echo 1 > /trace/events/readahead/page_cache_ra_unbounded/enable
+$bb find /data -type f -exec /bin/busybox stat -c '%d %i %s %n' '{}' ';' > /output/data-files.txt
+echo 1 > /trace/tracing_on
 '''
     text += '''
 $bb sync
@@ -86,8 +103,17 @@ wait "$peer"
 $bb cat /proc/uptime > /output/end.uptime
 $bb cat /proc/diskstats > /output/diskstats-after
 $bb cat /proc/vmstat > /output/vmstat-after
-/usr/local/bin/leveldb-integrity /data/database > /output/database-after-integrity.txt 2>&1
 '''
+    if observe_files:
+        text += '''
+echo 0 > /trace/tracing_on
+$bb cat /trace/trace > /output/filemap-trace.txt
+for stats in /trace/per_cpu/cpu*/stats; do
+ echo "$stats" >> /output/filemap-trace-stats.txt
+ $bb cat "$stats" >> /output/filemap-trace-stats.txt
+done
+'''
+    text += '/usr/local/bin/leveldb-integrity /data/database > /output/database-after-integrity.txt 2>&1\n'
     if case == 'q2':
         text += '/usr/local/bin/redis-cli shutdown nosave\n'
     else:
@@ -141,6 +167,8 @@ def main():
     p.add_argument('--case', choices=('q2', 'q3'), required=True)
     p.add_argument('--image', choices=('native', 'aot'), default='native')
     p.add_argument('--run', required=True)
+    p.add_argument('--observe-files', action='store_true',
+                   help='untimed diagnostic: capture existing filemap/readahead tracepoints')
     p.add_argument('--records', type=int, default=2000000)
     p.add_argument('--operations', type=int, default=2000000)
     p.add_argument('--duration', type=int, default=60)
@@ -157,7 +185,7 @@ def main():
         path = out/(name+'.properties')
         path.write_text(properties(records, a.operations, name))
         files[path.name] = path
-    script = launch(a.case, a.duration)
+    script = launch(a.case, a.duration, a.observe_files)
     (out/'launch.sh').write_text(script)
     subprocess.run(['sh','-n',out/'launch.sh'], check=True)
     record_inputs(a.tree, out, 4, extra=[Path(__file__),out/'launch.sh',*files.values()])
@@ -185,11 +213,13 @@ def main():
         metrics += [('redis','throughput',float(totals['Ops/sec']),'ops/s'),
                     ('redis','p99',float(p99),'ms')]
     metrics += overlap_metrics(raw, 'redis' if a.case == 'q2' else 'peer')
-    with (out/'baseline.csv').open('w') as stream:
+    report = out/('diagnostic.csv' if a.observe_files else 'baseline.csv')
+    with report.open('w') as stream:
         w=csv.writer(stream);w.writerow(('case','image','application','metric','value','unit'))
         w.writerows((a.case,a.image,*row) for row in metrics)
     print('Application baseline completed; no policy publication or scoped gain claimed.')
-    print((out/'baseline.csv').read_text())
+    if a.observe_files: print('File tracing enabled: diagnostic rates include observer overhead.')
+    print(report.read_text())
 
 
 if __name__ == '__main__': main()

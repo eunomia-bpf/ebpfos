@@ -37,6 +37,11 @@ and reads those mappings directly; a read_iter-only version will not cover
 those reads. Preserve that application behavior and establish whether the
 existing file-mapping/fault operations can carry the per-file policy. Record
 vmstat and diskstats around the baseline to characterize page faults and I/O.
+The optional --observe-files run captures the existing filemap-fault and
+readahead tracepoints filtered to the data device, plus file inode names and
+per-CPU trace loss statistics. Its rates go into diagnostic.csv and include
+observer overhead; they are excluded from the throughput/p99 comparison.
+Check trace loss before interpreting an absent event.
 Change a per-file readahead version while the database remains open and busy;
 keep a second database's files on that SAME filesystem on the original
 version. Compare throughput, YCSB READ p99, actual block I/O, errors and the
