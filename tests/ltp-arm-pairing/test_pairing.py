@@ -220,3 +220,74 @@ def test_widen_does_not_call_two_dead_arms_agreement(tmp_path, monkeypatch):
     assert 'compared=False' in text and 'same=False' in text, text
     assert (out / 'incomplete.json').is_file()
     assert json.loads((out / 'images.json').read_text())['native']['size'], 'no image identity'
+
+
+# scoped_cases.py compares each case against its OWN earlier baseline, so the
+# failure mode is different from the arm-versus-arm runners: two records that
+# do not exist are labelled 'silent' alike and compare unchanged (KOPS,
+# 2026-11-14). A real silent case has a return code, so the code is what tells
+# them apart.
+
+SCOPED_CASES = ROOT / 'experiments' / 'usecases' / 'component-composition' / 'scoped_cases.py'
+
+
+def scoped_cases():
+    spec = importlib.util.spec_from_file_location('scoped_cases', SCOPED_CASES)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_compare_returns_what_main_uses(tmp_path):
+    """compare() wrote its files and returned None; main() used its values."""
+    module = scoped_cases()
+    names = ['case_a']
+    collected = {}
+    for phase in module.passes(1):
+        for name in names:
+            for side in ('left', 'right'):
+                collected[(phase, name, side)] = ('0', ['TPASS case_a'])
+    rows, differences, comparison = module.compare(tmp_path, names, 1, collected)
+    assert rows and comparison is not None
+    assert all(row['unchanged'] for row in comparison), comparison
+    assert (tmp_path / 'scope-correctness.csv').is_file()
+
+
+def test_compare_does_not_call_two_missing_records_unchanged(tmp_path):
+    module = scoped_cases()
+    names = ['case_a']
+    collected = {(phase, name, side): ('', [])
+                 for phase in module.passes(1) for name in names
+                 for side in ('left', 'right')}
+    rows, differences, comparison = module.compare(tmp_path, names, 1, collected)
+    assert all(row['observed'] is False for row in comparison), comparison
+    assert all(row['unchanged'] is False for row in comparison), comparison
+
+
+def test_compare_keeps_a_genuine_silent_case(tmp_path):
+    """A quiet case returns rc 0 and prints no verdict; that is observed, and
+    it is unchanged across phases."""
+    module = scoped_cases()
+    names = ['case_a']
+    collected = {(phase, name, side): ('0', [])
+                 for phase in module.passes(1) for name in names
+                 for side in ('left', 'right')}
+    rows, differences, comparison = module.compare(tmp_path, names, 1, collected)
+    assert all(row['outcome'] == 'silent' for row in comparison), comparison
+    assert all(row['observed'] and row['unchanged'] for row in comparison), comparison
+
+
+def test_compare_treats_a_missing_baseline_as_unobserved(tmp_path):
+    """The phase exists but its baseline does not: not a comparison."""
+    module = scoped_cases()
+    names = ['case_a']
+    collected = {}
+    for phase in module.passes(1):
+        for name in names:
+            for side in ('left', 'right'):
+                collected[(phase, name, side)] = ('0', ['TPASS case_a'])
+    for side in ('left', 'right'):
+        collected[('plain', 'case_a', side)] = ('', [])
+    rows, differences, comparison = module.compare(tmp_path, names, 1, collected)
+    assert all(row['observed'] is False for row in comparison), comparison
+    assert all(row['unchanged'] is False for row in comparison), comparison
