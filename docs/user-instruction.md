@@ -1967,3 +1967,5 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-14 about 21:00Z (relayed by the kprog coordinator, on which rules are the operator's own words): "不新建 worktree 结果一出来就提交, 有更改就提交 git, 但不能改论文 不许 revert 提交 都是我的原话. 我没说的不能收紧, 可以放宽 这个你自己斟酌一下, 可以按照我的意思来, 但是有可能你检查不完全导致出错, 自己判断, 要不还是不要放宽, 除非 blovk 了. 这些是要记录在 workspace 里面, 全部适用的"
 
 - 2026-11-14 about 21:05Z (on story report version 3 and the 18:40 lane assignment): "case study 先做我审批通过的, 为啥现在 7 个? 上一版 5个不是更好吗?" / "不要随便改"
+
+- 2026-11-14 about 21:20Z: "我之前和你说的 case study 是啥?" / "详细思考和讲解, 怎样能达到 osdi 水平? 上一版的 5 个是什么? 应该怎么改动? 有米有重复?"
