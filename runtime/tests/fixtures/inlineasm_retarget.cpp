@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Test input adapter: preserve every body and retarget the fixture's scalar ABI.
 #include "llvm/IR/Module.h"
+#include "llvm/IR/DebugInfoMetadata.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/Support/SourceMgr.h"
@@ -19,6 +20,10 @@ int main(int argc, char **argv) {
     if (!function.isDeclaration()) {
       function.setSection("raw_tp/" + function.getName().str());
       function.addFnAttr("ebpfos.asm.native-entry");
+      if (auto *scope = function.getSubprogram();
+          scope && !function.getMetadata("ebpfos.source.value-abi"))
+        function.setMetadata("ebpfos.source.value-abi",
+            MDNode::get(context, {scope->getType()}));
     }
   }
   std::error_code ec; raw_fd_ostream out(argv[2], ec, sys::fs::OF_None);

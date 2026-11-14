@@ -10,7 +10,7 @@ struct inlineasm_input {
 struct static_key_false;
 extern struct static_key_false inlineasm_codegen_key;
 #define INLINEASM_CASE_LIST(X) \
-	X(binding) X(register_map) X(scratch_goto) X(flag_goto) X(memory_high) X(atomic) \
+	X(binding) X(register_map) X(register_pressure) X(register_call_pressure) X(scratch_goto) X(flag_goto) X(memory_high) X(atomic) \
 	X(barrier) X(irq) X(cpuid) X(msr) X(static_key) X(alternative) X(sections) X(exception) X(readonly_literal) \
 	X(constraint_columns) X(high_byte) X(legacy_registers) X(accumulator_choice) X(fixed_high_aliases) \
 	X(wide_accumulator_pair) X(wide_pair_goto) X(wide_register_group) X(named_registers) X(vector_clobber) \
@@ -678,6 +678,43 @@ INLINEASM_FN inlineasm_case_register_map(struct inlineasm_input *context)
 		  "=b"(g), "=r"(h), "=r"(i), "=r"(j), "=r"(k));
 	return a + 3*b + 5*c + 7*d + 11*e + 13*f + 17*g + 19*h + 23*i + 29*j + 31*k;
 }
+/* Source values remain live across an opaque result, so the allocator must
+ * respect both declared native clobbers and the ordinary C call convention.
+ */
+#define INLINEASM_PRESSURE_INPUTS \
+    unsigned long a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,a10; \
+    __builtin_memcpy(&a0,input->copy_source+0,8); \
+    __builtin_memcpy(&a1,input->copy_source+8,8); \
+    __builtin_memcpy(&a2,input->copy_source+16,8); \
+    __builtin_memcpy(&a3,input->copy_source+24,8); \
+    __builtin_memcpy(&a4,input->copy_source+32,8); \
+    __builtin_memcpy(&a5,input->copy_source+40,8); \
+    __builtin_memcpy(&a6,input->copy_source+48,8); \
+    __builtin_memcpy(&a7,input->copy_source+56,8); \
+    __builtin_memcpy(&a8,input->copy_source+64,8); \
+    __builtin_memcpy(&a9,input->copy_source+72,8); \
+    __builtin_memcpy(&a10,input->copy_source+80,8)
+#define INLINEASM_PRESSURE_RESULT(t) \
+    (((a0^(t))*(a1+(t))) ^ ((a2^(t))*(a3+(t))) ^ \
+     ((a4^(t))*(a5+(t))) ^ ((a6^(t))*(a7+(t))) ^ \
+     ((a8^(t))*(a9+(t))) ^ (a10+(t)))
+INLINEASM_FN inlineasm_case_register_pressure(struct inlineasm_input *input)
+{
+    INLINEASM_PRESSURE_INPUTS;
+    unsigned long token;
+    asm volatile("xor %%r9d,%%r9d; movq %%r9,%0"
+        : "=r"(token) : : "r9", "cc", "memory");
+    return INLINEASM_PRESSURE_RESULT(token);
+}
+INLINEASM_FN inlineasm_case_register_call_pressure(struct inlineasm_input *input)
+{
+    INLINEASM_PRESSURE_INPUTS;
+    unsigned long token = input->operation(input->value);
+    return INLINEASM_PRESSURE_RESULT(token);
+}
+#undef INLINEASM_PRESSURE_RESULT
+#undef INLINEASM_PRESSURE_INPUTS
+
 INLINEASM_FN inlineasm_case_scratch_goto(struct inlineasm_input *context)
 {
 	struct inlineasm_input *input = context;

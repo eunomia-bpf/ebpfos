@@ -38,6 +38,7 @@ static void *fault_area;
 static __attribute__((__noinline__, __no_instrument_function__))
 unsigned long inlineasm_native_operation(unsigned long value)
 {
+	asm volatile("movabsq $0xd3c6a9f0275be184,%%r9" : : : "r9");
 	return (value + 7) ^ 0x55;
 }
 
@@ -75,6 +76,8 @@ static long check(struct file *file, unsigned int command, unsigned long argumen
 	 * The transfer fixture can finish that prefix and then recover a fault.
 	 */
 	*(u64 *)((char *)fault_area + PAGE_SIZE - 8) = request.input ^ 0x55;
+	for (unsigned int byte = 0; byte < sizeof(native.copy_source); byte++)
+		native.copy_source[byte] = (request.input >> (8 * (byte % 8))) + 37 * byte + 11;
 	compiled = native;
 	migrate_disable();
 	/* Test context for the original source's vector operations, shared by
