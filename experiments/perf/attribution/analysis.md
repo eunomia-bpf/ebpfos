@@ -134,6 +134,10 @@ original Native artifact.
 
 The proposed repair retains each MC-validated PAUSE through the existing
 compiler_barrier hint payload 2, preserving the compiler memory clobber. It changes
-no descriptor, native-sequence lowering, runtime check or verifier rule. Compiler
-controls, an actual source-definition check, a rebuilt-image body comparison and
-ten alternating application pairs must establish preservation and its effect.
+no descriptor, native-sequence lowering, runtime check or verifier rule. Fixed controls 873/874 match all 38 expected outcomes (18 verified, 20 rejected).
+Control 876 preserves zero, one and two hints in generic fixtures and all six hints
+in the retained slowpath source definition, using the exact existing binding in
+each call. Independent review found no implementation blocker. These checks cover
+lowered IR; a full definition compilation, rebuilt-image body comparison and ten
+alternating application pairs remain necessary to establish final preservation
+and its performance effect.

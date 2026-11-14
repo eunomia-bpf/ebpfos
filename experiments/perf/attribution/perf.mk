@@ -30,3 +30,8 @@ perf-nginx-attribution:
 .PHONY: perf-pause-controls
 perf-pause-controls: tools
 	$(PYTHON) experiments/perf/attribution/pause.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/pause-controls $(if $(PERF_PAUSE_UNIT),--unit $(PERF_PAUSE_UNIT),)
+
+.PHONY: perf-unit-control
+perf-unit-control: tools
+	test -n "$(PERF_UNIT)"
+	$(MAKE) -f tools/aot/units.mk T=$(T) JOBS=$(JOBS) $(T)/units/$(PERF_UNIT)/result.json
