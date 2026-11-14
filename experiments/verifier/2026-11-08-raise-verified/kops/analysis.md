@@ -1,5 +1,36 @@
 # Native-sequence opcode proofs, 2026-11-13
 
+Status, 2026-11-14: the operator stopped the hand-written x86 model and ordered
+its removal in one change ([approved change](../../../../docs/design/changes.md#2026-11-14-the-hand-written-x86-model-leaves-the-verifier-at-once)).
+The admission gains recorded below are withdrawn as current coverage claims.
+Their CSVs, logs and processor comparisons remain historical evidence about the
+named kernels and inputs; they do not establish admission through the replacement
+method. The published isolation baseline remains **10,308 of 29,422** until the
+joint full confirmation. No replacement-body cohort result is available here.
+
+The replacement keeps the original native bytes and has the ordinary verifier
+check a compiler-generated eBPF body through the existing proof-region path.
+The combined retirement also makes full-width register coercion an identity
+and disables fact-driven rewriting of compiled kernel definitions. The running
+baseline rebuild and protected boot precede that change; this document does not
+claim that either the retirement or the replacement bodies has landed.
+
+For that migration, the parts borrowed from
+[kprog's instruction bodies](https://raw.githubusercontent.com/eunomia-bpf/bpf-benchmark/master/kprog/x86/x86_sim_local_bpf.h)
+and [semantics contract](https://raw.githubusercontent.com/eunomia-bpf/bpf-benchmark/master/kprog/x86/simulator-spec.md)
+are per-instruction register lanes, flags and memory effects, with pointer facts
+following actual values and the entry ABI. The
+[processor comparison](https://raw.githubusercontent.com/eunomia-bpf/bpf-benchmark/master/kprog/fidelity/driver.c)
+provides paired initial states and memory, boundary and random inputs, and
+comparison of preserved state as well as outputs, excluding undefined flag bits.
+Its runtime dispatcher, packet ABI and private bounded simulator stack are left
+out because they do not describe this kernel's entry state or object extents.
+Privileged instructions use the approved unknown-result, no-visible-effect or
+trap abstraction rather than a claim of user-mode processor testing. Linux WARN
+can return after UD2, so a terminal-only body would lose a real continuation.
+These are implementation choices to carry into the compiler, not completed
+refinement proofs or measured gains.
+
 Question: can ordinary component loads use opcode semantics for native inline
 assembly, and do the leading source families then become verified?
 
