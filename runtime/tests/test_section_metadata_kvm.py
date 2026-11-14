@@ -128,6 +128,8 @@ def prepare_source_constant_pool(folder, *, control=False):
     def interrupted_pool(*args, **kwargs):
         original_pool(*args, **kwargs)
         raise InterruptedError('pool emission completed before publication')
+    for path in objects:
+        (path.parent/'load.bc').touch()
     with pytest.MonkeyPatch.context() as patch:
         patch.setattr(prepare_image_inputs, 'pool', interrupted_pool)
         with pytest.raises(InterruptedError):
