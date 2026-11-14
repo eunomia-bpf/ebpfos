@@ -88,11 +88,12 @@ echo 0 > $TR/tracing_on || :
 # 32 KB wraps constantly: job 931 showed 16,506 written into an 8,715-entry
 # buffer at 128 KB, i.e. two wraps, and only 1 of 10 reads saw the indication.
 # A smaller buffer puts every read behind the writer instead of one in ten.
-# 8 KB: a few hundred entries. Job 932 at 32 KB wrapped (2,270 in buffer of
-# 16,484 written) but only 2 of 30 switched reads reported the indication,
-# because a reader that keeps up never leaves the iterator behind. Small enough
-# that a single read cannot consume the whole buffer before the writer refills it.
-echo 8 > $TR/buffer_size_kb || say buffer-size-refused
+# 32 KB. Measured across three sizes: 128 KB gave 1-vs-2 of 10 reads, 32 KB gave
+# 2-vs-1 of 30, and 8 KB gave 0-vs-0 of 30 because `cat` drained a few-hundred
+# entry buffer before the writer could refill it (entries-in-buffer fell to 722).
+# 32 KB is the size where the writer keeps the buffer wrapped (2,270 of 16,484)
+# without the reader finishing ahead of it.
+echo 32 > $TR/buffer_size_kb || say buffer-size-refused
 echo 0 > $TR/options/record-tgid 2>/dev/null || :
 : > $TR/trace
 # Events, in the order this image is most likely to carry them. CONFIG_
@@ -139,25 +140,19 @@ $bb cat /proc/uptime > /output/switch-after.uptime
 # pid, which is what cgroup.procs must receive. A single top-level function
 # called twice would put the same pid in both cgroups, and the second write
 # would move the first reader out of its scope.
+# Two reads through ONE open, which is the state the two bodies disagree about.
+# Independent opens hide the difference: jobs 931-933 took 10-30 separate `cat`
+# reads per side and saw 0-2 hits, in no stable direction, because each open
+# starts a fresh iterator and never observes the read-then-clear. tworead keeps
+# one file description for the whole repetition, so its second read asks the
+# same per-CPU iterator that the first read already cleared.
 read_trace() {
   side=$1
   tr=$2
   (
     echo $$ > /sys/fs/cgroup/$side/cgroup.procs || say join-failed-$side
-    i=0
-    # Read the WHOLE buffer, not a prefix. `head -c 200000` opened the file,
-    # took ~1,300 lines of a 16,705-entry buffer and closed it, so the iterator
-    # never fell behind the writer and never reached the reset path that sets
-    # missed_events (measured, job 930: 8 reads per side, zero [LOST EVENTS]).
-    # A full read walks every entry the writer has committed, which is what lets
-    # the writer pass the iterator's head.
-    while [ $i -lt @REPS@ ]; do
-      $bb cat $tr/trace > /output/$side-$i.txt 2>/dev/null || :
-      # A short pause between reads lets the writer refill the 8 KB buffer, so
-      # the next read starts behind rather than already caught up.
-      $bb sleep 0.01 2>/dev/null || :
-      i=$((i+1))
-    done
+    /tworead $tr/trace /output $side @REPS@ > /output/$side.probe 2> /output/$side.probe.stderr \
+      || say probe-failed-$side
   )
 }
 # The reader must start behind the writer, and the buffer must already hold
@@ -220,7 +215,7 @@ def main():
     (out / 'launch.sh').write_text(launch)
     subprocess.run(['sh', '-n'], input=launch, text=True, check=True)
 
-    files = {'image-link': image_link}
+    files = {'image-link': image_link, 'tworead': compile_probe(out)}
     for name in pd_paths(package):
         files['changed/' + name] = package / name
     # One launcher writes what both sides read; the package is the change.
@@ -234,7 +229,10 @@ def main():
         package=str(package), seconds=round(time.monotonic() - started, 1),
         repetitions=args.repetitions, **verdict), indent=2) + '\n')
     print(json.dumps(verdict, indent=2))
-    return 0 if verdict['lost_switched'] or verdict['lost_sibling'] else 1
+    # Success is the probe having run and reported; a zero count is a finding,
+    # not a crash. Whether the two bodies differ is what the counts say.
+    ok = bool(verdict['repetitions']['switched'] or verdict['repetitions']['sibling'])
+    return 0 if ok else 1
 
 
 def pd_paths(package):
@@ -250,42 +248,72 @@ def pd_paths(package):
     return [n for n in dict.fromkeys(names) if (package / n).is_file()]
 
 
-def summarise(out, run):
-    """Count which side showed the lost-events indication, and read the receipt.
+def compile_probe(out):
+    """Build the two-read probe as one static binary.
 
-    The guest's /output comes back as <run>-output.tar.gz, not as files beside the
-    run folder, so the counts are taken from the archive. Job 930 reported
-    reads 0 beside a real 8-per-side run for exactly that reason.
+    Static because the guest root is a cpio with busybox and nothing else: no
+    libc to link against at run time. Built into the run folder so the guest gets
+    the exact binary the run used, and rebuilt only when the source is newer.
+    """
+    source = Path(__file__).with_name('tworead.c')
+    binary = out / 'tworead'
+    if not binary.is_file() or binary.stat().st_mtime < source.stat().st_mtime:
+        subprocess.run(['cc', '-O2', '-static', '-o', str(binary), str(source)], check=True)
+    return binary
+
+
+def summarise(out, run):
+    """Read the probe's own counts from the guest archive.
+
+    tworead prints one line per repetition: "<tag> <i> <first> <second>", the
+    number of "[LOST EVENTS]" occurrences in the first and the second read
+    through the SAME open. The defect is a read-then-clear, so the claim is
+    about the second read: under the buggy body the first read consumes the
+    indication and the second sees none; under the fixed body it survives.
     """
     import tarfile
-    lost = {'switched': 0, 'sibling': 0}
-    seen = {'switched': 0, 'sibling': 0}
-    entries = {'switched': 0, 'sibling': 0}
+    first = {'switched': 0, 'sibling': 0}
+    second = {'switched': 0, 'sibling': 0}
+    repetitions = {'switched': 0, 'sibling': 0}
     receipt = None
     archive = out / (run + '-output.tar.gz')
     if archive.is_file():
         with tarfile.open(archive) as tar:
             for member in tar.getmembers():
                 name = Path(member.name).name
-                if member.isfile() and name == 'one.transaction.json':
+                if not member.isfile():
+                    continue
+                if name == 'one.transaction.json':
                     handle = tar.extractfile(member)
                     if handle:
                         try:
                             receipt = json.loads(handle.read().decode())
                         except ValueError:
                             receipt = {'parse': 'failed'}
-                for side in ('switched', 'sibling'):
-                    if member.isfile() and name.startswith(side + '-') and name.endswith('.txt'):
-                        seen[side] += 1
-                        handle = tar.extractfile(member)
-                        text = handle.read().decode(errors='replace') if handle else ''
-                        lost[side] += text.count('[LOST EVENTS]')
-                        for line in text.splitlines():
-                            if line.startswith('# entries-in-buffer/entries-written:'):
-                                entries[side] = line.split(':', 1)[1].strip()
-                                break
-    return {'lost_switched': lost['switched'], 'lost_sibling': lost['sibling'],
-            'reads': seen, 'entries': entries, 'receipt': receipt}
+                    continue
+                if not name.endswith('.probe'):
+                    continue
+                side = name[:-len('.probe')]
+                if side not in first:
+                    continue
+                handle = tar.extractfile(member)
+                text = handle.read().decode(errors='replace') if handle else ''
+                for line in text.splitlines():
+                    fields = line.split()
+                    if len(fields) != 4 or fields[0] != side:
+                        continue
+                    try:
+                        a, b = int(fields[2]), int(fields[3])
+                    except ValueError:
+                        continue
+                    repetitions[side] += 1
+                    if a:
+                        first[side] += 1
+                    if b:
+                        second[side] += 1
+    return {'repetitions': repetitions,
+            'lost_first': first, 'lost_second': second,
+            'receipt': receipt}
 
 
 if __name__ == '__main__':
