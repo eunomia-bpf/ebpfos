@@ -97,9 +97,9 @@ inline std::optional<std::string> sourceFieldPath(llvm::Value *value, unsigned d
   }
   if(depth>8 || !active.insert(value).second)return std::nullopt;
   std::optional<std::string> path;
-  if(auto *cast=dyn_cast<IntToPtrInst>(value)) {
-    if(auto origin=sourceFieldPath(cast->getOperand(0),depth+1,active))
-      path="inttoptr:"+std::to_string(cast->getOperand(0)->getType()->getIntegerBitWidth())+":"+*origin;
+  if(auto *conversion=dyn_cast<IntToPtrInst>(value)) {
+    if(auto origin=sourceFieldPath(conversion->getOperand(0),depth+1,active))
+      path="inttoptr:"+std::to_string(conversion->getOperand(0)->getType()->getIntegerBitWidth())+":"+*origin;
   } else if(auto *load=dyn_cast<LoadInst>(value)) {
     const DataLayout &layout=load->getModule()->getDataLayout();
     Value *address=load->getPointerOperand();
