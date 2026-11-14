@@ -85,7 +85,10 @@ say tracefs-at-$TR
 # A small buffer overflows quickly, which is what puts an iterator into the
 # reset path that sets missed_events.
 echo 0 > $TR/tracing_on || :
-echo 128 > $TR/buffer_size_kb || say buffer-size-refused
+# 32 KB wraps constantly: job 931 showed 16,506 written into an 8,715-entry
+# buffer at 128 KB, i.e. two wraps, and only 1 of 10 reads saw the indication.
+# A smaller buffer puts every read behind the writer instead of one in ten.
+echo 32 > $TR/buffer_size_kb || say buffer-size-refused
 echo 0 > $TR/options/record-tgid 2>/dev/null || :
 : > $TR/trace
 # Events, in the order this image is most likely to carry them. CONFIG_
@@ -269,8 +272,7 @@ def summarise(out, run):
                         seen[side] += 1
                         handle = tar.extractfile(member)
                         text = handle.read().decode(errors='replace') if handle else ''
-                        if 'LOST EVENTS' in text:
-                            lost[side] += 1
+                        lost[side] += text.count('[LOST EVENTS]')
                         for line in text.splitlines():
                             if line.startswith('# entries-in-buffer/entries-written:'):
                                 entries[side] = line.split(':', 1)[1].strip()
