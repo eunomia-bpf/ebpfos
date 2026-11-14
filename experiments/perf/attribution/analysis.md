@@ -106,7 +106,34 @@ Raw diagnostic: `raw/attribution/20261114-r12-strict/register-pressure/pressure-
 on the same persistent tree. Its 12-input control is a static diagnostic, not a
 workload speedup or a proof of whole-image allocation benefit.
 
-Next attribution uses the existing QMP RIP sampler on the real timed nginx phase,
-after warmup. Sampled runs are instrumented diagnostics and do not replace these
-Q5 timings. They will locate active kernel bodies before another generic compiler
-or JIT optimization is selected.
+## Nginx lock-wait attribution and hardware hints
+
+Queued profile 868 retained Native's samples from interrupted job 862 and collected
+the missing compiled arm. Sampling starts at the timed wrk marker after warmup:
+600 QMP snapshots at 0.1-second intervals across four vCPUs, 2,400 RIPs per arm.
+`queued_spin_lock_slowpath` accounts for 941 Native samples (39.21%) and 2,314
+compiled samples (96.42%). ELF start and size, rather than nearest-symbol lookup
+alone, confirm these samples are inside the function. Of the compiled samples,
+2,097 occur at offset 0x1ee and 197 at 0x1f2, inside the polling loop.
+
+Native's corresponding loop executes `pause` between polls; the compiled loop
+contains only loads, tests and branches. `asm_lifter::liftPause` explicitly erased
+the hardware hint, replacing it with an empty compiler memory barrier. The generic
+body comparison now includes PAUSE. Baseline job 875 finds 342 missing instructions
+across 282 compiled entries (244 source functions), including six in this slowpath.
+Its raw report is `raw/attribution/20261114-pause-baseline/bodies/entries.csv`.
+This is evidence for a generic lowering defect and a candidate explanation for
+lock-wait overhead; it does not establish its contribution to Q5 latency.
+
+The instrumented diagnostic observed 148,579.78 Native requests/s versus 2,200.81
+compiled requests/s, p99 3.92 versus 126 ms, and 30 compiled timeouts. QMP interrupts
+and shared host scheduling affect those runs, so these values do not replace the
+ten-pair Q5 results. The sampled images are the post-860 kernel 0c66f6c822 candidate,
+with Native 5,006,336 bytes and compiled 6,259,712 bytes; this differs from Q5's
+original Native artifact.
+
+The proposed repair retains each MC-validated PAUSE through the existing
+compiler_barrier hint payload 2, preserving the compiler memory clobber. It changes
+no descriptor, native-sequence lowering, runtime check or verifier rule. Compiler
+controls, an actual source-definition check, a rebuilt-image body comparison and
+ten alternating application pairs must establish preservation and its effect.

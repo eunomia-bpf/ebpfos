@@ -26,8 +26,10 @@ define void @hint() {{
                    check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     text = result.read_text()
     # Payload (17 << 8) | 2 is the existing hardware PAUSE hint ABI.
-    hints = len(re.findall(r'^\s*%.*?call.*?asm sideeffect.*?!ebpfos.koperation.payload', text, re.M))
-    if hints != count or (count and 'i64 4354' not in text):
+    payloads = dict(re.findall(r'^!(\d+) = !\{i64 (\d+)\}', text, re.M))
+    hint_ids = re.findall(r'!ebpfos.koperation.payload !(\d+)', text)
+    hints = len(hint_ids)
+    if hints != count or any(int(payloads[index]) != 4354 for index in hint_ids):
         raise AssertionError(f'{count} source PAUSE instructions became {hints} hints: {result}')
     if any('~{memory}' not in line for line in text.splitlines()
            if 'asm sideeffect' in line):
@@ -47,7 +49,11 @@ def check_unit(tree, out, source):
                    stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     text = result.read_text()
     payloads = dict(re.findall(r'^!(\d+) = !\{i64 (\d+)\}', text, re.M))
-    actual = sum(int(payloads[index]) & 255 == 2
+    binding = re.search(r'!\{!"compiler_barrier", i32 (\d+)\}', text)
+    if not binding:
+        raise AssertionError('image compiler_barrier binding missing')
+    expected_payload = (int(binding[1]) << 8) | 2
+    actual = sum(int(payloads[index]) == expected_payload
                  for index in re.findall(r'!ebpfos.koperation.payload !(\d+)', text))
     if not expected or expected != actual:
         raise AssertionError(f'{source}: {expected} source hints became {actual}')
