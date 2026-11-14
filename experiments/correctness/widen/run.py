@@ -15,6 +15,7 @@ import gzip
 import subprocess
 import sys
 import json
+from datetime import datetime, timezone
 import tarfile
 from pathlib import Path
 
@@ -41,6 +42,17 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     binary = out/'zero_pages'
     subprocess.run(['gcc', '-O1', '-static', str(Path(__file__).with_name('zero_pages.c')), '-o', str(binary)], check=True)
+    # Which images produced this result: size and modification time (no
+    # digest of our own); a result that cannot name its image cannot be
+    # compared with one from another.
+    identity = {}
+    for arm in ('native', 'aot'):
+        image = tree/'inputs'/(arm+'.bzImage')
+        stat = image.stat() if image.is_file() else None
+        identity[arm] = dict(size=stat.st_size if stat else None,
+                              mtime=datetime.fromtimestamp(stat.st_mtime, timezone.utc)
+                              .isoformat(timespec='seconds') if stat else None)
+    (out/'images.json').write_text(json.dumps(identity, indent=1) + '\n')
     results, incomplete = {}, {}
     for arm in ('native', 'aot'):
         work = out/('work-'+arm)

@@ -13,6 +13,8 @@ usage (queue: python3 -m tools.jobs submit --kvm --lane CORE -- ...):
 import argparse
 import csv
 import json
+from datetime import datetime, timezone
+import time
 import re
 import subprocess
 import sys
@@ -91,6 +93,16 @@ def main():
     unknown = set(arms) - {'native', 'aot'}
     if unknown:
         raise SystemExit('unknown arm(s): %s' % ', '.join(sorted(unknown)))
+    # Which images produced this result: size and modification time, the same
+    # identity the rest of the pipeline uses (no digest of our own).
+    identity = {}
+    for arm in arms:
+        image = tree / 'inputs' / (arm + '.bzImage')
+        stat = image.stat() if image.is_file() else None
+        identity[arm] = dict(size=stat.st_size if stat else None,
+                              mtime=datetime.fromtimestamp(stat.st_mtime, timezone.utc)
+                              .isoformat(timespec='seconds') if stat else None)
+    (out/'images.json').write_text(json.dumps(identity, indent=1) + '\n')
     collected, incomplete = {}, {}
     for arm in arms:
         work = out/('work-'+arm)

@@ -17,6 +17,7 @@ Run: PYTHONUSERBASE=/workspaces/.agent-state/python python3 -m pytest tests/ltp-
 """
 import importlib.util
 import io
+import json
 import sys
 import tarfile
 from pathlib import Path
@@ -105,6 +106,12 @@ def run(kind, tmp_path, monkeypatch, outcomes, names=('case_a',), arms='native,a
                 '--timeout', '1']
     monkeypatch.setattr(sys, 'argv', argv)
     status = module.main()
+    # Every run names the images that produced it; without this a result
+    # cannot be tied to the artifact it describes.
+    recorded = json.loads((out / 'images.json').read_text())
+    assert set(recorded) <= {'native', 'aot'} and recorded, recorded
+    for arm, info in recorded.items():
+        assert info['size'] and info['mtime'], (arm, info)
     return status, out
 
 
@@ -212,3 +219,4 @@ def test_widen_does_not_call_two_dead_arms_agreement(tmp_path, monkeypatch):
     text = (out / 'result.txt').read_text()
     assert 'compared=False' in text and 'same=False' in text, text
     assert (out / 'incomplete.json').is_file()
+    assert json.loads((out / 'images.json').read_text())['native']['size'], 'no image identity'
