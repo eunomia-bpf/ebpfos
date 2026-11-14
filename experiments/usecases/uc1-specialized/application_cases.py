@@ -300,6 +300,34 @@ def overlap_metrics(raw, peer_name):
     return rows
 
 
+def application_series(raw, out, case):
+    """Retain upstream interval/cumulative semantics without merging percentiles."""
+    rows = []
+    applications = ('database', 'peer') if case == 'q3' else ('database',)
+    pattern = (r'(?m)^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d '
+               r'(\d+) sec: \d+ operations; \[READ: ([^\]]+)\]')
+    for app in applications:
+        for sample, (seconds, payload) in enumerate(re.findall(pattern, read(raw, app+'.txt'))):
+            fields = dict(item.split('=', 1) for item in payload.split())
+            for metric, key, unit in (('successful_reads','Count','operations'),
+                                      ('read_p99','99','us')):
+                rows.append((app, app+'.txt', seconds, sample, metric, fields[key],
+                             unit, 'cumulative_since_application_start'))
+    if case == 'q2':
+        data = json.loads(read(raw, 'redis.json'))
+        series = data['ALL STATS']['Totals']['Time-Serie']
+        for sample, (seconds, fields) in enumerate(sorted(series.items(), key=lambda kv:int(kv[0]))):
+            for metric, key, unit in (('completed_operations','Count','operations'),
+                                      ('p99','p99.00','ms')):
+                rows.append(('redis', 'redis.json', seconds, sample, metric, fields[key],
+                             unit, 'one_second_bucket'))
+    with (out/'application-series.csv').open('w', newline='') as stream:
+        writer = csv.writer(stream, lineterminator='\n')
+        writer.writerow(('application','source','application_elapsed_seconds','sample',
+                         'metric','value','unit','aggregation'))
+        writer.writerows(rows)
+
+
 def prepare_policy(tree, run, image):
     """Compile a policy candidate and its original using the shared proposal path."""
     from tools.aot.outputs import write_if_changed
@@ -455,6 +483,7 @@ def summarize_application(a):
     else:
         metrics += [('redis',*row) for row in redis_metrics(raw)]
     metrics += overlap_metrics(raw, 'redis' if a.case == 'q2' else 'peer')
+    application_series(raw, out, a.case)
     profiled = (out/'kernel-profile.json').is_file()
     report = out/('diagnostic.csv' if a.observe_files or profiled else 'baseline.csv')
     with report.open('w') as stream:

@@ -52,6 +52,15 @@ re-extracted from retained logs. Derived historical baseline/diagnostic CSVs
 predating this parser correction carry the old percentile; use the corrected
 tracked extract or re-summarize the raw logs with the current driver.
 
+Each completed run also extracts upstream application-series.csv. YCSB
+status rows retain cumulative successful reads and cumulative p99; duplicate
+reported seconds are retained with separate sample numbers. Redis JSON
+Time-Serie rows retain each one-second bucket's count and p99. Application
+elapsed clocks are separate, and must be aligned using process timing before
+a phase comparison. A percentile of a later interval cannot be obtained by
+subtracting cumulative percentiles, and bucket p99s cannot be averaged to
+obtain a phase p99. Raw histograms/logs remain authoritative.
+
 ## Q3: database files with a different read policy
 
 Use LevelDB with upstream YCSB C, four client threads, on an ext4 data disk.
