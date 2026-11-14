@@ -7,8 +7,6 @@
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include "../idioms/bitmap_scan_bounds.h"
-#include "../plan/koperation_binding.h"
-#include "../plan/koperation_emitter.h"
 
 using namespace llvm;
 
@@ -40,18 +38,6 @@ struct LowerCttz : PassInfoMixin<LowerCttz> {
         unsigned count = call->getIntrinsicID() == Intrinsic::cttz ?
             constant->getValue().countTrailingZeros() : constant->getValue().countLeadingZeros();
         call->replaceAllUsesWith(ConstantInt::get(type, count));
-        call->eraseFromParent();
-        continue;
-      }
-      // Use the existing generic instruction/proof binding when this image
-      // supplies it. Missing descriptors retain the ordinary integer lowering.
-      unsigned tzcnt = koperation_data::descriptorId(module, "tzcnt64");
-      if (call->getIntrinsicID() == Intrinsic::cttz && width == 64 && tzcnt) {
-        // Both the registered proof and TZCNTQ RDI,RAX leave R1 intact.
-        // Keep that input live; R0 and all scratch clobbers stay unchanged.
-        Value *count = koperation_data::emitSourceMemoryFreeKoperation(
-            builder, tzcnt, tzcnt, {builder.CreateFreeze(input)}, 64, true, true);
-        call->replaceAllUsesWith(count);
         call->eraseFromParent();
         continue;
       }

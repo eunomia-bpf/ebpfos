@@ -14,7 +14,7 @@
 #include <string>
 #include <vector>
 
-namespace koperation_data {
+namespace native_mc {
 using namespace llvm;
 
 struct EncodedInstruction {
@@ -32,7 +32,7 @@ inline Expected<EncodedInstruction> encodeInstruction(
   emitter.encodeInstruction(instruction, bytes, fixups, subtarget);
   if (!fixups.empty())
     return createStringError(inconvertibleErrorCode(),
-                             "KOperation instruction has unresolved fixups");
+                             "native instruction has unresolved fixups");
   EncodedInstruction result{info.getName(instruction.getOpcode()).str(), {}};
   for (unsigned char byte : bytes) result.bytes.push_back(byte);
   return result;

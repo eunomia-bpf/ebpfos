@@ -40,7 +40,7 @@ inline bool stackIdentity(const llvm::MCInst &instruction,
 // Effect analysis only: unresolved data operands never become executable
 // bytes or KOperation bindings. Inherit the strict stream's directive/section
 // refusals, while keeping placeholder bytes separate from emitted code.
-struct ValueStreamer final : koperation_data::EncodingStreamer {
+struct ValueStreamer final : native_mc::EncodingStreamer {
   llvm::MCAsmBackend &backend;
   llvm::MCDisassembler &decoder;
   llvm::SmallVector<uint8_t> effectBytes;
