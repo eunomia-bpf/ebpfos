@@ -170,7 +170,9 @@ static int write_tier_result(const char *path, int rc, bool published, bool rest
  size_t counts[4] = {}, loaded[2] = {}, bound = 0;
  for (size_t i = 0; i < count; ++i) {
   if (entries[i].fd >= 0 && entries[i].load_index == i)
-   ++loaded[entries[i].tier == BPF_PROG_TIER_TRUSTED ? 1 : 0];
+   /* What the load answered, not the manifest's label: this record reports the
+    * publication, and after the trusted-load change the two differ. */
+   ++loaded[entries[i].kernel_tier == BPF_PROG_TIER_TRUSTED ? 1 : 0];
   if (entry_bound(&entries[i])) ++bound;
  }
  fprintf(file, "{\"returncode\":%d,\"linked_entries\":%zu,\"restored_entries\":%zu,"

@@ -47,7 +47,8 @@ struct object {
 struct entry {
  struct object *object;
  char *program, *target;
- unsigned tier;
+ unsigned tier;      /* the manifest's verdict: the measurement's label */
+ unsigned kernel_tier;   /* what the load answered; equal to tier on an old image */
  enum bpf_prog_type program_type;
  enum bpf_attach_type attach_type;
  uint32_t program_flags, attach_id;
@@ -300,7 +301,7 @@ static int read_plan(const char *path)
   entries[count] = (struct entry){.object = object, .program = strdup(field[1]),
                  .target = strdup(field[2]), .tier = tier, .automatic = automatic,
                  .target_id = target_id, .table_only = table_only, .fd = -1,
-                 .load_index = load_index};
+                 .kernel_tier = tier, .load_index = load_index};
   ++count;
   if (!entries[count-1].program || !entries[count-1].target) {rc = -ENOMEM;break;}
  }
@@ -590,7 +591,12 @@ static int load_object_attempt(struct object *object)
   struct entry *entry = &entries[i];
   if (entry->object != object) continue;
   struct entry *loaded = &entries[entry->load_index];
-  entry->tier = loaded->tier;
+  /* Every definition loads trusted now, so the kernel's own tier carries no
+   * distinction: keep the manifest's verdict, which is the measurement's
+   * verified/trusted split (docs/measurement.md). This line used to copy the
+   * kernel's answer over it, which after the trusted-load change would report
+   * every definition as trusted and lose the split. */
+  entry->kernel_tier = loaded->tier;
   entry->program_type = loaded->program_type;entry->attach_type = loaded->attach_type;
   entry->program_flags = loaded->program_flags;entry->attach_id = loaded->attach_id;
   entry->prototype_entry_changed = loaded->prototype_entry_changed;
