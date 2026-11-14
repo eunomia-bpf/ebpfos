@@ -42,6 +42,28 @@ def defined_functions(bitcode):
                   if len(fields) >= 2 and fields[-2] in ('T', 't'))
 
 
+def image_bindings(tree):
+    """KOperation ids of the compiled image, keyed by the id the units carry.
+
+    A unit's `load.bc` is compiled against the source image's BTF
+    (`inputs/native.btf`), and the guest resolves each kop call through the BTF
+    the *running* image carries -- `inputs/aot.vmlinux`, whose numbering differs
+    (one kop lives at 53476 there and at 71261 in the source). Binding from
+    `raw/bindings.log` alone is not enough: that file is written with
+    `koperation-ids native.vmlinux native.vmlinux`, so every row is an identity
+    and a package keeps the source ids. The kernel then finds a non-kop
+    descriptor at that id -- 71261 is `kstrdup_quotable_file` in the image --
+    and `bpf_prog_kop_requirements` refuses it with a silent -EFAULT
+    (`kernel/bpf/verifier.c:3224-3233`), which is the -14 load failure.
+    """
+    from tools.toolchain import path as tool_path
+    output = subprocess.run([str(tool_path('koperation-ids')),
+                             str(tree/'inputs/native.btf'), str(tree/'inputs/aot.vmlinux')],
+                            capture_output=True, text=True, check=True).stdout
+    return {int(line['old_id']): {key: int(value) for key, value in line.items()}
+            for line in csv.DictReader(output.splitlines())}
+
+
 def code(path):
     """Executable section bytes and BPF call kinds of one object."""
     sections = {section.name: section.data for section in
@@ -126,8 +148,7 @@ def main():
     produced = {entry['target']: entry for entry in json.loads((tree/'inputs/prepared/entries.json').read_text())}
     exported = {entry['function']: entry['tier'] for entry in
                 json.loads((tree/'inputs/export/manifest.json').read_text())}
-    bindings = {int(line['old_id']): {key: int(value) for key, value in line.items()}
-                for line in csv.DictReader((tree/'raw/bindings.log').open())}
+    bindings = image_bindings(tree)
     baseline = [produced[name] for name in methods]
     changed = [candidate(tree, entry, args.transform, out/'candidate-units', bindings,
                          args.script) for entry in baseline]
