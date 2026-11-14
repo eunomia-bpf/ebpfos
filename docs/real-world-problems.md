@@ -33,3 +33,11 @@
 ## 小结（截至 00:10）
 
 已核实可用作"传统 eBPF 做不到"的现实问题：1（io_uring 与容器逃逸）、2 与 9（overcommit 冲突）、3（init_on_alloc 开销）、4（mmap_min_addr 与 Wine）、10（vsyscall 与老容器）、5（7.0 回归）、6（生产调试）、8（GPU UVM 全局参数）。证据还不够的：7（a.out 是否仍有用户）、11、12、13、14。
+
+## 第三批（2026-11-15 00:30 UTC）
+
+15. case study 5 可用的真实漏洞利用（只在我们自己的客体里跑）：
+- CVE-2024-1086，nf_tables 释放后重用，2014 年引入；作者 Notselwyn 2024-03-26 公开利用代码和写法，被称为"对近年内核一键提权"；已列入 CISA 已知被利用漏洞目录（2024-05-30），后来被勒索软件使用；利用需要普通用户命名空间才能够到 nf_tables，这正是容器场景的前提（CrowdStrike、The Register、Tenable、CISA KEV）。修复提交 f342de4e2f33。
+- CVE-2023-2598 与 CVE-2024-0582，io_uring；两者都有公开利用代码（泄露物理内存、Dirty Pagetable/Dirty Cred 提权），Exodus Intelligence 的写法发在 oss-security（2024-04-24）。
+- 待做：确认这些利用针对的内核版本与我们的 7.1.8 是否相同；在 7.1.8 上它们已修复，所以实验要把带漏洞的函数版本作为"受信版本"放回不可信视图之外，验证已验证视图挡住利用。这一设计细节需要和 VERIFIED、CORE 一起定。
+16. livepatch 做不了的带状态改动：内核文档和 kpatch 作者指南写明，livepatch 没有数据结构的版本化或迁移，改结构布局的补丁需要改写成"只改用到结构的代码"或用影子变量（shadow variables）另存新字段（kpatch patch-author-guide；docs.kernel.org livepatch/shadow-vars）。这说明了 eBPFOS 带迁移的切换填补的空白；仍缺一个具体的真实上游改动实例。
