@@ -161,9 +161,20 @@ def main():
         good &= check('728 correctness rows', len(r), 750, kst.name)
         good &= check('728 binaries', len(by), 125, kst.name)
         good &= check('728 binaries stable', sum(1 for v in by.values() if len(v) == 1), 123, kst.name)
+        # The published figure is five changed rows over two binaries: the
+        # movers alone do not state how many rows moved, and the paper cites
+        # both numbers.
+        changed = sum(1 for x in r if x.get('unchanged') not in ('True', 'true'))
+        good &= check('728 rows that changed', changed, 5, kst.name)
         moving = sorted(k for k, v in by.items() if len(v) > 1)
         good &= check('728 moving binaries', moving,
                       ['ipc__msgque', 'pidfd__pidfd_autoreap_test'], kst.name)
+        # Every changed row must belong to a binary that moves: otherwise a
+        # change in some other binary would be counted in the five and never
+        # named. The two are the same set here, which is the statement.
+        stray = sorted({x['case'] for x in r
+                        if x.get('unchanged') not in ('True', 'true')} - set(moving))
+        good &= check('728 no unexplained changed row', stray, [], kst.name)
 
     # --- the two cost tables ----------------------------------------------
     # The band and the spread are two different statements about two different
