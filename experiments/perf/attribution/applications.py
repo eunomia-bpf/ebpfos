@@ -200,7 +200,7 @@ def application_files(directory, apps, database):
         share=directory/'pg-share'
         if not (share/'postgres.bki').is_file():
             raise ValueError('CORE PostgreSQL share/bootstrap files missing: '+str(share))
-        files.update({'usr/local/share/'+str(p.relative_to(share)):p
+        files.update({'usr/local/pgsql/share/'+str(p.relative_to(share)):p
                       for p in share.rglob('*') if p.is_file()})
     return files
 
@@ -320,7 +320,7 @@ def main():
         if args.applications:
             files.update(application_files(args.applications.resolve(),args.apps,args.database))
             if 'database' in args.apps and args.database=='postgres':
-                launch=launch.replace('initdb -D /tmp/pg/data','initdb -L /usr/local/share -D /tmp/pg/data')
+                launch=launch.replace('initdb -D /tmp/pg/data','initdb -L /usr/local/pgsql/share -D /tmp/pg/data')
                 launch=launch.replace('chown -R postgres /tmp/pg', "mkdir -p /etc\n[ -f /etc/passwd ] || echo 'root:x:0:0:root:/root:/bin/sh' > /etc/passwd\ngrep -q '^postgres:' /etc/passwd || echo 'postgres:x:1000:1000:postgres:/tmp/pg:/bin/sh' >> /etc/passwd\n[ -f /etc/group ] || echo 'root:x:0:' > /etc/group\ngrep -q '^postgres:' /etc/group || echo 'postgres:x:1000:' >> /etc/group\nchown -R postgres /tmp/pg")
         subprocess.run(['bash','-n'],input=launch,text=True,check=True)
         if args.resume:
