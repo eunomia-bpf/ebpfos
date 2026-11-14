@@ -1,4 +1,4 @@
-# Real applications: Q2 and Q3
+# Real applications: use case 1 (report CS4)
 
 These are two separate hypotheses under the existing per-process/per-file
 kernel question. They retain the whole-OS composition story. Application
@@ -7,28 +7,20 @@ scientific result. `application_cases.py` runs the real workloads and the
 cgroup publication/detach dependency; per-file live selection and a scoped
 performance gain remain pending.
 
-## Q2: conflicting tenant requirements
+## Database policy with a Redis peer
 
-Run Redis under memtier and LevelDB under YCSB C concurrently, in separate
-cgroups, on the one isolation image and its Native base. The hypothesis is
-that two application-specific versions of the SAME exercised component can
-improve their respective throughput/p99 tradeoff beyond one global version.
-The matrix is Native default, Native with the applicable existing controls,
-global version A, global version B, and simultaneous scoped A/B. Keep resource
-budgets, requests, persistent data, CPU placement and client settings equal.
-Compare each application separately; no weighted combined score. Retain a
-version that loses, and all reversals. If both globally applied versions help
-both applications equally, that does not establish the proposed conflict.
+The current report task is CS4. First establish on the Native kernel a
+per-file or per-process database policy with at least 10% better throughput
+or p99 and no harm to Redis. Run no further AOT case measurement before that
+evidence. The earlier completed AOT feasibility observations remain retained,
+with their limits. CORE supplies per-object cold publication after policy
+selection. The internal q2/q3 command names select co-run and file-witness
+workloads; they are not the report's case numbers.
 
-Component selection remains OPEN until the real baseline identifies a shared
-exercised path. Whether global A and B have conflicting effects is an outcome
-to measure, not a condition that must be known before the experiment runs.
-Redis memory-only GET/SET does not establish
-readahead engagement. Scheduler candidates additionally need caller/task
-scope evidence: the waker's current cgroup cannot stand in for the scheduled
-application. Existing nice/affinity/cgroup controls must be compared where
-available, so replacing a knob does not become a novelty claim. Application
-availability alone does not admit a scientifically empty policy swap.
+Use the same Native base, dataset and resource budgets for default, applicable
+stock tuning and proposed-policy comparisons. A common hot component for
+both applications and opposing global policies are no longer required by the
+revised task. Preserve losing results and peer regressions.
 
 The 2-million-record Native calibration uses 2 GiB guest RAM, 4 vCPUs,
 64 MiB LevelDB cache and uncompressed 1,000-byte values. It completes
@@ -122,7 +114,7 @@ versus Native 16 KiB's 6,526,092 KiB: the retained large asynchronous
 read-ahead windows remain a concrete policy/tail-latency target. Any followup
 must preserve Linux's existing writeback/locking handling and rollback state.
 
-## Q3: database files with a different read policy
+## Per-file database publication
 
 Use LevelDB with upstream YCSB C, four client threads, on an ext4 data disk.
 LevelDB 1.23's default 64-bit POSIX environment maps up to 1,000 SST files
@@ -286,3 +278,11 @@ JSON; capture the warmup log too. A missing log is incomplete evidence, not zero
 failures. Historical short-run metrics in application-results.csv have role
 dependency_smoke; they establish workload execution and are excluded from the
 paired performance claim.
+
+The independent normal-verifier attempt rejects both current proposals:
+the original reports an invalid variable offset on ptr_cpumask; the
+candidate reports an untrusted_ptr_or_null memory access. Exporter exit zero
+means the diagnostic attempt completed, not a proof admission. Both execution
+experiments remain trusted. The Native same-process file witness captures
+four executable-file faults and 45 database-file faults for one TGID, with
+zero trace losses; publication to one file is still pending.
