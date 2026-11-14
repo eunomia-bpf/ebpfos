@@ -57,6 +57,15 @@ General rule: an mtime proves a write happened, not that a result is absent, and
 not that work stopped. When a tool skips identical writes, read content or a
 stamp the tool touches unconditionally.
 
+A third instance the same hour, in the opposite direction: forty failed-load
+directories from earlier cohorts sat in the same `raw/verification-kvm/` tree as
+the current run's, and counting them by name produced "54 failures, several
+distinct bugs" when the run itself had 16, all one signature. Directory names
+embed their own timestamps, which reads like evidence and is not: `find ...
+-newermt <run start>` separated them, and only then did the single RIP appear.
+Both directions therefore share one check - state the run's own time window and
+filter the artifact set by it before counting anything.
+
 ## Related
 
 A second instance in the same exchange: the claim row's evidence pin named a
