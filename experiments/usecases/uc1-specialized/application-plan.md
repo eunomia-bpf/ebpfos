@@ -19,8 +19,10 @@ Compare each application separately; no weighted combined score. Retain a
 version that loses, and all reversals. If both globally applied versions help
 both applications equally, that does not establish the proposed conflict.
 
-Component selection remains OPEN until the real baseline shows a shared hot
-path and an actual conflict. Redis memory-only GET/SET does not establish
+Component selection remains OPEN until the real baseline identifies a shared
+exercised path. Whether global A and B have conflicting effects is an outcome
+to measure, not a condition that must be known before the experiment runs.
+Redis memory-only GET/SET does not establish
 readahead engagement. Scheduler candidates additionally need caller/task
 scope evidence: the waker's current cgroup cannot stand in for the scheduled
 application. Existing nice/affinity/cgroup controls must be compared where
@@ -30,6 +32,11 @@ availability alone does not admit a scientifically empty policy swap.
 ## Q3: database files with a different read policy
 
 Use LevelDB with upstream YCSB C, four client threads, on an ext4 data disk.
+LevelDB 1.23's default 64-bit POSIX environment maps up to 1,000 SST files
+and reads those mappings directly; a read_iter-only version will not cover
+those reads. Preserve that application behavior and establish whether the
+existing file-mapping/fault operations can carry the per-file policy. Record
+vmstat and diskstats around the baseline to characterize page faults and I/O.
 Change a per-file readahead version while the database remains open and busy;
 keep a second database's files on that SAME filesystem on the original
 version. Compare throughput, YCSB READ p99, actual block I/O, errors and the
@@ -49,8 +56,10 @@ compiled replacement and specialized replacement distinguish policy benefit
 from compilation overhead. A failed load/publication remains incomplete,
 not a measured zero cost or a speedup. An untimed witness must show the new
 body on the already-open files used by timed operations and the old body on
-peer files. Include a selected/unselected pair in the same process on the
-same filesystem, so cgroup selection alone cannot impersonate file scope; timing
+peer files. Use object identity and a same-filesystem peer to distinguish
+file selection
+from cgroup selection. A selected/unselected pair in one process is one possible
+untimed witness; choose the witness supported by the existing interface. Timing
 runs close the observer. Throughput and p99 are independent-boot paired
 results, including all reversals, not ratios of pooled medians.
 

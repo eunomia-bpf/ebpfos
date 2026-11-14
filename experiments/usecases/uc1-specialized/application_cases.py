@@ -63,19 +63,20 @@ $bb grep -qx PONG /output/redis.ready
 $bb sync
 echo 3 > /proc/sys/vm/drop_caches
 $bb cat /proc/diskstats > /output/diskstats-before
+$bb cat /proc/vmstat > /output/vmstat-before
 $bb cat /proc/uptime > /output/start.uptime
-$bb sh -c 'echo $$ > /sys/fs/cgroup/database/cgroup.procs; exec /usr/local/bin/ycsb -run -db leveldb -P /database.properties -s' > /output/database.txt 2>&1 &
+$bb sh -c 'echo $$ > /sys/fs/cgroup/database/cgroup.procs; /bin/busybox cat /proc/uptime > /output/database-start.uptime; /usr/local/bin/ycsb -run -db leveldb -P /database.properties -s; status=$?; /bin/busybox cat /proc/uptime > /output/database-end.uptime; exit "$status"' > /output/database.txt 2>&1 &
 database=$!
 echo "$database" > /output/database.pid
 '''
     if case == 'q2':
         text += f'''
-/usr/local/bin/memtier_benchmark --server=127.0.0.1 --threads=4 --clients=8 --test-time={duration} --ratio=1:9 --key-minimum=1 --key-maximum=10000 --key-pattern=R:R --data-size=256 --json-out-file=/output/redis.json --hide-histogram > /output/redis.txt 2>&1 &
+$bb sh -c '/bin/busybox cat /proc/uptime > /output/peer-start.uptime; /usr/local/bin/memtier_benchmark --server=127.0.0.1 --threads=4 --clients=8 --test-time={duration} --ratio=1:9 --key-minimum=1 --key-maximum=10000 --key-pattern=R:R --data-size=256 --json-out-file=/output/redis.json --hide-histogram; status=$?; /bin/busybox cat /proc/uptime > /output/peer-end.uptime; exit "$status"' > /output/redis.txt 2>&1 &
 peer=$!
 '''
     else:
         text += '''
-$bb sh -c 'echo $$ > /sys/fs/cgroup/peer/cgroup.procs; exec /usr/local/bin/ycsb -run -db leveldb -P /peer.properties -s' > /output/peer.txt 2>&1 &
+$bb sh -c 'echo $$ > /sys/fs/cgroup/peer/cgroup.procs; /bin/busybox cat /proc/uptime > /output/peer-start.uptime; /usr/local/bin/ycsb -run -db leveldb -P /peer.properties -s; status=$?; /bin/busybox cat /proc/uptime > /output/peer-end.uptime; exit "$status"' > /output/peer.txt 2>&1 &
 peer=$!
 '''
     text += '''
@@ -84,6 +85,7 @@ wait "$database"
 wait "$peer"
 $bb cat /proc/uptime > /output/end.uptime
 $bb cat /proc/diskstats > /output/diskstats-after
+$bb cat /proc/vmstat > /output/vmstat-after
 /usr/local/bin/leveldb-integrity /data/database > /output/database-after-integrity.txt 2>&1
 '''
     if case == 'q2':
@@ -113,6 +115,23 @@ def database_metrics(text, expected):
     groups = re.findall(r'\[READ:[^\]]*\b99=([\d.eE+-]+)', text)
     return [('throughput', rate, 'ops/s'), ('read_p99', float(groups[-1]), 'us'),
             ('read_errors', 0, 'operations')]
+
+
+def overlap_metrics(raw, peer_name):
+    intervals = {}
+    for app in ('database', 'peer'):
+        start, end = (float(read(raw, app+'-'+edge+'.uptime').split()[0])
+                      for edge in ('start', 'end'))
+        intervals[app] = (start, end)
+    overlap = max(0, min(end for start, end in intervals.values())
+                  - max(start for start, end in intervals.values()))
+    rows = [('both', 'process_overlap', overlap, 's')]
+    for app, (start, end) in intervals.items():
+        label = 'database' if app == 'database' else peer_name
+        elapsed = end-start
+        rows += [(label, 'process_elapsed', elapsed, 's'),
+                 (label, 'overlap_fraction', overlap/elapsed if elapsed else 0, 'fraction')]
+    return rows
 
 
 def main():
@@ -165,6 +184,7 @@ def main():
                    if key.startswith('p') and float(key[1:]) == 99)
         metrics += [('redis','throughput',float(totals['Ops/sec']),'ops/s'),
                     ('redis','p99',float(p99),'ms')]
+    metrics += overlap_metrics(raw, 'redis' if a.case == 'q2' else 'peer')
     with (out/'baseline.csv').open('w') as stream:
         w=csv.writer(stream);w.writerow(('case','image','application','metric','value','unit'))
         w.writerows((a.case,a.image,*row) for row in metrics)
