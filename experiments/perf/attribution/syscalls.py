@@ -108,6 +108,16 @@ def paired_tables(rows):
     return paired, summary
 
 
+def write_paired(raw, rows):
+    paired, summary = paired_tables(rows)
+    for name, records in (('paired.csv', paired), ('paired-summary.csv', summary)):
+        with (raw/name).open('w', newline='') as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(records[0]), lineterminator='\n')
+            writer.writeheader()
+            writer.writerows(records)
+    return summary
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--tree', type=Path, required=True)
@@ -217,6 +227,8 @@ def main():
                                             for mode in list(MODES) + list(APPS) + list(LOW_LEVEL)
                                             + (['fio'] if USE_FIO else [])}))
           print(json.dumps(rows[-1]), flush=True)
+      # A later boot may fail: retain every completed pair immediately.
+      summary = write_paired(raw, rows)
     # Median per mode over the cycles, and the ratio of those medians.
     table = []
     for mode in list(MODES) + list(APPS) + list(LOW_LEVEL) + (['fio'] if USE_FIO else []):
@@ -232,12 +244,6 @@ def main():
           writer = csv.DictWriter(stream, fieldnames=['mode', 'native_ns', 'aot_ns', 'ratio', 'cycles'])
           writer.writeheader()
           writer.writerows(table)
-    paired, summary = paired_tables(rows)
-    for name, records in (('paired.csv', paired), ('paired-summary.csv', summary)):
-        with (raw/name).open('w', newline='') as stream:
-            writer = csv.DictWriter(stream, fieldnames=list(records[0]))
-            writer.writeheader()
-            writer.writerows(records)
     print(json.dumps(summary))
 
 
