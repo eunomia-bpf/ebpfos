@@ -2,9 +2,10 @@
 
 Runs `syscall-bench` (experiments/perf/attribution/syscall-bench.c) once per
 mode inside each image's own guest, with the same binary and the same
-iteration counts, and prints the two images side by side. Each mode is one
-number: nanoseconds for the whole loop, so the driver can report per-call
-cost, the ratio, and nothing it did not measure.
+iteration counts, and records one ratio per alternating boot pair. The paired
+median and full range summarize those ratios; arm medians and their ratio are
+also retained.
+Raw cycle outputs can be summarized again with --summarize-only.
 
 One boot per image rather than one per mode: the modes do not interact, and a
 boot costs a minute while a mode costs seconds. Both images boot the same
@@ -79,6 +80,34 @@ echo done > /output/done
 '''
 
 
+def paired_tables(rows):
+    """Pair within a cycle before taking medians; keep every observed pair."""
+    cycles = {}
+    for row in rows:
+        cycles.setdefault(row['cycle'], {})[row['image']] = row
+    paired = []
+    for cycle, arms in sorted(cycles.items()):
+        native, aot = arms['native'], arms['aot']
+        for mode in native.keys() - {'cycle', 'image'}:
+            paired.append(dict(cycle=cycle,
+                               order='native-aot' if cycle % 2 == 0 else 'aot-native',
+                               mode=mode, native=native[mode], aot=aot[mode],
+                               ratio=aot[mode]/native[mode]))
+    paired.sort(key=lambda row: (row['cycle'], row['mode']))
+    summary = []
+    for mode in sorted({row['mode'] for row in paired}):
+        samples = [row for row in paired if row['mode'] == mode]
+        native = statistics.median(row['native'] for row in samples)
+        aot = statistics.median(row['aot'] for row in samples)
+        ratios = [row['ratio'] for row in samples]
+        summary.append(dict(mode=mode, unit='iops' if mode == 'fio' else 'ns',
+                            pairs=len(samples), native_median=native, aot_median=aot,
+                            ratio_median=statistics.median(ratios),
+                            ratio_min=min(ratios), ratio_max=max(ratios),
+                            ratio_of_medians=aot/native))
+    return paired, summary
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--tree', type=Path, required=True)
@@ -87,6 +116,8 @@ def main():
     parser.add_argument('--cycles', type=int, default=1,
                         help='repeat the whole Native/compiled pair and take the median per mode; '
                              'alternates the order so host drift hits both arms')
+    parser.add_argument('--summarize-only', action='store_true',
+                        help='read retained cycle outputs without compiling or booting')
     args = parser.parse_args()
     # Pin this process, which QEMU inherits: both arms then share one CPU set.
     subprocess.run(['taskset', '-cp', args.cpus, str(__import__('os').getpid())], check=True,
@@ -94,40 +125,42 @@ def main():
     tree = args.tree.resolve()
     raw = tree/'raw/attribution'/args.run
     raw.mkdir(parents=True, exist_ok=True)
-    bench = raw/'syscall-bench'
-    body = raw/'bench-body'
-    subprocess.run(['clang-18', '-static', '-O2', str(HERE/'syscall-bench.c'), '-o', str(bench)], check=True)
-    kv = raw/'kv-server'
-    subprocess.run(['clang-18', '-static', '-O2', '-pthread', str(HERE/'kv-server.c'), '-o', str(kv)],
-                   check=True)
-    (raw/'fio.job').write_text(FIO_JOB)
-    (raw/'body.c').write_text('int main(void) { return 0; }\n')
-    subprocess.run(['clang-18', '-static', '-O2', str(raw/'body.c'), '-o', str(body)], check=True)
-    # The read mode needs a file that exists in this guest; every mode gets the
-    # same environment so a missing variable can never be the difference.
-    loops = '\n'.join('BENCH_FILE=/tmp/payload /syscall-bench %s %d > /output/%s.csv'
-                      % (mode, count, mode) for mode, count in MODES.items())
-    loops += '\n' + '\n'.join('/kv-server /tmp/kv.sock %d /tmp/payload > /output/kv-%d.csv'
-                               % (count, repeat)
-                               for count in APPS.values() for repeat in range(KV_REPEATS))
-    # fio: three runs, each writing its own report; the driver reads the
-    # reported iops so the two images are compared on the workload's own
-    # measure rather than on wall clock.
-    loops += '\n' + '\n'.join('/low-level %s > /output/%s.csv' % (mode, mode)
-                               for mode in LOW_LEVEL)
-    if USE_FIO:
-        loops += '\n/bin/busybox dd if=/dev/zero of=/tmp/fio-file bs=64k count=128 2> /dev/null'
-        loops += '\n' + '\n'.join('/fio /fio.job --output-format=json --output=/output/fio-%d.json'
-                                   % repeat for repeat in range(FIO_REPEATS))
-    launch = LAUNCH.format(loops=loops)
-    subprocess.run(['bash', '-n'], input=launch, text=True, check=True)
+    if not args.summarize_only:
+        bench = raw/'syscall-bench'
+        body = raw/'bench-body'
+        subprocess.run(['clang-18', '-static', '-O2', str(HERE/'syscall-bench.c'), '-o', str(bench)], check=True)
+        kv = raw/'kv-server'
+        subprocess.run(['clang-18', '-static', '-O2', '-pthread', str(HERE/'kv-server.c'), '-o', str(kv)],
+                       check=True)
+        (raw/'fio.job').write_text(FIO_JOB)
+        (raw/'body.c').write_text('int main(void) { return 0; }\n')
+        subprocess.run(['clang-18', '-static', '-O2', str(raw/'body.c'), '-o', str(body)], check=True)
+        # The read mode needs a file that exists in this guest; every mode gets the
+        # same environment so a missing variable can never be the difference.
+        loops = '\n'.join('BENCH_FILE=/tmp/payload /syscall-bench %s %d > /output/%s.csv'
+                          % (mode, count, mode) for mode, count in MODES.items())
+        loops += '\n' + '\n'.join('/kv-server /tmp/kv.sock %d /tmp/payload > /output/kv-%d.csv'
+                                   % (count, repeat)
+                                   for count in APPS.values() for repeat in range(KV_REPEATS))
+        # fio: three runs, each writing its own report; the driver reads the
+        # reported iops so the two images are compared on the workload's own
+        # measure rather than on wall clock.
+        loops += '\n' + '\n'.join('/low-level %s > /output/%s.csv' % (mode, mode)
+                                   for mode in LOW_LEVEL)
+        if USE_FIO:
+            loops += '\n/bin/busybox dd if=/dev/zero of=/tmp/fio-file bs=64k count=128 2> /dev/null'
+            loops += '\n' + '\n'.join('/fio /fio.job --output-format=json --output=/output/fio-%d.json'
+                                       % repeat for repeat in range(FIO_REPEATS))
+        launch = LAUNCH.format(loops=loops)
+        subprocess.run(['bash', '-n'], input=launch, text=True, check=True)
     rows = []
     import gzip
-    import statistics
     # A pair repeats with the order reversed, so a drift of the host lands on
     # both arms. Each cycle keeps its own folder; the table is the median.
-    per_cycle = []
-    for cycle in range(args.cycles):
+    cycles = (sorted(int(p.name[5:]) for p in raw.glob('cycle*')
+                     if p.is_dir() and p.name[5:].isdigit())
+              if args.summarize_only else range(args.cycles))
+    for cycle in cycles:
       order = ('native', 'aot') if cycle % 2 == 0 else ('aot', 'native')
       for image in order:
           out = raw/(f'cycle{cycle}')/image
@@ -135,11 +168,12 @@ def main():
           # guest() builds QEMU's argv itself and QEMU inherits this process's
           # affinity, so the whole driver runs pinned and both arms share one CPU
           # set without a wrapper.
-          guest(out, out, tree/'inputs'/('native.bzImage' if image == 'native' else 'aot.bzImage'),
-                {'syscall-bench': bench, 'bench-body': body, 'kv-server': kv,
-                 'low-level': tree/'inputs/workloads/low-level',
-                 'fio': tree/'inputs/workloads/e4/fio', 'fio.job': raw/'fio.job'}, launch, image,
-                memory_mib=2048, staging_root=raw/'staging')
+          if not args.summarize_only:
+              guest(out, out, tree/'inputs'/('native.bzImage' if image == 'native' else 'aot.bzImage'),
+                    {'syscall-bench': bench, 'bench-body': body, 'kv-server': kv,
+                     'low-level': tree/'inputs/workloads/low-level',
+                     'fio': tree/'inputs/workloads/e4/fio', 'fio.job': raw/'fio.job'}, launch, image,
+                    memory_mib=2048, staging_root=raw/'staging')
           measured = {}
           if USE_FIO:
               fio = []
@@ -179,7 +213,7 @@ def main():
               # "mode,iterations,nanoseconds"
               _, count, elapsed = gzip.decompress(packed.read_bytes()).decode().strip().split(',')
               measured[mode] = int(elapsed)/int(count)
-          rows.append(dict(image=image, **{mode: round(measured[mode], 1)
+          rows.append(dict(cycle=cycle, image=image, **{mode: measured[mode]
                                             for mode in list(MODES) + list(APPS) + list(LOW_LEVEL)
                                             + (['fio'] if USE_FIO else [])}))
           print(json.dumps(rows[-1]), flush=True)
@@ -192,11 +226,19 @@ def main():
         table.append(dict(mode=mode, native_ns=round(native, 1), aot_ns=round(aot, 1),
                           ratio=round(aot/native, 4) if native else None,
                           cycles=len(ratios)))
-    with (raw/'syscalls.csv').open('w', newline='') as stream:
-        writer = csv.DictWriter(stream, fieldnames=['mode', 'native_ns', 'aot_ns', 'ratio', 'cycles'])
-        writer.writeheader()
-        writer.writerows(table)
-    print(json.dumps(table))
+    # Historical arm-median summaries stay intact when retained raw data is read.
+    if not args.summarize_only:
+      with (raw/'syscalls.csv').open('w', newline='') as stream:
+          writer = csv.DictWriter(stream, fieldnames=['mode', 'native_ns', 'aot_ns', 'ratio', 'cycles'])
+          writer.writeheader()
+          writer.writerows(table)
+    paired, summary = paired_tables(rows)
+    for name, records in (('paired.csv', paired), ('paired-summary.csv', summary)):
+        with (raw/name).open('w', newline='') as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(records[0]))
+            writer.writeheader()
+            writer.writerows(records)
+    print(json.dumps(summary))
 
 
 if __name__ == '__main__':
