@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "asm_inline_constraints.h"
-#include "asm_call_metadata.h"
+#include "koperation_result.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/Support/JSON.h"
 #include <atomic>
@@ -24,10 +24,11 @@ inline json::Object inlineInstructionInventory(Module &module) {
   std::map<std::string,unsigned> failures;
   std::map<std::string,json::Object> failureForms;
   std::set<std::string> owners,nonemptyOwners;
-  unsigned sites=0,decoded=0;
+  unsigned sites=0,decoded=0,boundOperations=0;
   for (auto &function:module) for (auto &instruction:instructions(function)) {
     auto *call=dyn_cast<CallBase>(&instruction);if (!call) continue;
     auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand());if (!assembly) continue;
+    if (ebpfos::koperationFunction(*call)) {++boundOperations;continue;}
     ++sites;
     owners.insert(function.getName().str());
     if (!assembly->getAsmString().empty()) nonemptyOwners.insert(function.getName().str());
@@ -121,7 +122,7 @@ inline json::Object inlineInstructionInventory(Module &module) {
       {"sites",form.sites},{"function_names",std::move(names)},
       {"function_sites",std::move(functionSites)}});
   }
-  return json::Object{{"inline_sites",sites},{"decoded_sites",decoded},{"failures",std::move(rejected)},
+  return json::Object{{"inline_sites",sites},{"decoded_sites",decoded},{"bound_koperations",boundOperations},{"failures",std::move(rejected)},
       {"functions_with_inline_asm",owners.size()},{"functions_with_nonempty_inline_asm",nonemptyOwners.size()},
       {"function_names_with_nonempty_inline_asm",std::move(nonemptyNames)},
       {"failure_forms",std::move(forms)},

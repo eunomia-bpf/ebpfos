@@ -2,7 +2,8 @@
 #pragma once
 #include "asm_file_binding.h"
 #include "asm_register_results.h"
-#include "asm_call_metadata.h"
+#include "asm_user_window.h"
+#include "koperation_emitter.h"
 
 namespace asm_lifter {
 // Keep the CALL target in the bytecode relocation and its fault continuation
@@ -143,6 +144,10 @@ inline bool rebindProtectedCall(CallInst &source,Function &callee,
 
   // No refusal below this point: all source/projection contracts were checked
   // before moving source instructions or changing the callee's attributes.
+  // Bind an existing local AC pair before exposing CALL's two CFG successors.
+  // Only a decoded callee with a proved AC transfer may cross that window.
+  if (callee.hasFnAttribute("ebpfos.asm.preserves-ac"))
+    liftUserWindows(*source.getFunction(),features);
   auto *entry=source.getParent();auto *owner=entry->getParent();
   auto *join=entry->splitBasicBlock(source.getIterator(),"asm.call.join");
   entry->getTerminator()->eraseFromParent();

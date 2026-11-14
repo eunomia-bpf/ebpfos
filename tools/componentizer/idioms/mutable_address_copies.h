@@ -4,7 +4,7 @@
 #include "numeric_pointer_reads.h"
 #include "literal_pointer_storage.h"
 #include "pointer_representation_stores.h"
-#include "../plan/asm_call_metadata.h"
+#include "../plan/koperation_result.h"
 
 namespace ebpfos {
 inline bool scalarSourceSpan(llvm::DIType *,uint64_t,uint64_t);
@@ -120,7 +120,7 @@ inline bool mutableAddressCopy(llvm::Value &origin) {
         continue;
       }
       if(auto *call=dyn_cast<CallBase>(user)) {
-        auto memory=protectedStoreMemoryAccess(*call,use);
+        auto memory=koperationMemoryAccess(*call,use);
         // The lifted operation's existing footprint must address this exact
         // source scalar storage. Do not infer an effect from an opcode name,
         // turn address copies into references, or accept unknown callees.

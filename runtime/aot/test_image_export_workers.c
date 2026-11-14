@@ -13,13 +13,13 @@ static int losing_loader(struct object *object, const char *directory, FILE *loa
 {
  unsigned index = object == objects ? 0 : 1;
  unsigned attempt = atomic_fetch_add(&attempts[index], 1);
- assert(entries[index].tier == (index == 0 && attempt == 2 ?
+ assert(entries[index].tier == (index == 0 && attempt == 1 ?
                                BPF_PROG_TIER_TRUSTED : BPF_PROG_TIER_VERIFIED));
  if (!index && attempt < losses) {
   raise(SIGKILL);
   _exit(99);
  }
- if (!index && attempt == 2) {
+ if (!index && attempt == 1) {
   assert(!entries[index].automatic && entries[index].verified_error == -ETIME);
   assert(strstr(entries[index].rejection, "signal 9"));
  } else assert(entries[index].automatic && !entries[index].verified_error);
@@ -50,8 +50,8 @@ int main(int argc, char **argv)
  snprintf(path, sizeof(path), "%s/progress.log", argv[1]);progress = fopen(path, "w+");
  assert(loads && records && progress);
  int result = export_parallel(2, argv[1], loads, records, 0, losing_loader);
- assert(result == (verification_only && losses > 1));
- assert(atomic_load(&attempts[0]) == (verification_only && losses > 1 ? 2 : losses + 1));
+ assert(result == (losses > (verification_only ? 0 : 1)));
+ assert(atomic_load(&attempts[0]) == (verification_only && losses ? 1 : losses > 1 ? 2 : losses + 1));
  assert(atomic_load(&attempts[1]) == 1);
  fclose(loads);fclose(records);fclose(progress);
  munmap(attempts, 2 * sizeof(*attempts));

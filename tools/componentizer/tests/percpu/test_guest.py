@@ -28,7 +28,7 @@ def test_guest(guest_arguments):
     out.mkdir(parents=True, exist_ok=True)
     here = Path(__file__).resolve().parent
     assembly = toolchain.path('test-plan-x86_ir_pass-plugin')
-    bindings = toolchain.path('test-idioms-source_cpu_bindings-plugin')
+    bindings = toolchain.path('test-idioms-koperation_bindings-plugin')
     codegen = toolchain.path('test-whole_kernel-bpf_codegen')
 
     files = {}
@@ -40,7 +40,7 @@ def test_guest(guest_arguments):
             selected = re.search(rb'define[^\n]*@selected\([\s\S]*?\n}', original).group()
             assert b'@original_offset_alias' in selected
         run_logged(['opt-18', '-passes=default<O2>', work / (mode + '.bc'), '-o', work / (mode + '-normalized.bc')], out / (mode + '-normalize' + '.log.gz'), env=None)
-        run_logged(['opt-18', '-load-pass-plugin=' + str(bindings), '-load-pass-plugin=' + str(assembly), '-passes=ebpfos-source-cpu-bindings,p-x86-lower,p-x86-memory-lower,p-x86-require-lowered,verify', work / (mode + '-normalized.bc'), '-o', work / (mode + '-bpf.bc')], out / (mode + '-lower' + '.log.gz'), env=dict(os.environ, EBPFOS_TYPE_BTF=str(args.btf.resolve())))
+        run_logged(['opt-18', '-load-pass-plugin=' + str(bindings), '-load-pass-plugin=' + str(assembly), '-passes=ebpfos-koperation-bindings,p-x86-lower,p-x86-memory-lower,p-x86-require-lowered,verify', work / (mode + '-normalized.bc'), '-o', work / (mode + '-bpf.bc')], out / (mode + '-lower' + '.log.gz'), env=dict(os.environ, EBPFOS_TYPE_BTF=str(args.btf.resolve())))
         run_logged([codegen, work / (mode + '-bpf.bc'), '-o', work / (mode + '.o')], out / (mode + '-codegen' + '.log.gz'), env=None)
         files[mode + '.o'] = work / (mode + '.o')
     run_logged(['clang++-18', '-O2', '-static', toolchain.path('guest-tools-componentizer-tests-percpu-driver.o'), libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'], out / ('driver' + '.log.gz'), env=None)

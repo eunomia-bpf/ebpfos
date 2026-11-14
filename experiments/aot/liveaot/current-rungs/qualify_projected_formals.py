@@ -156,8 +156,10 @@ def main():
              '--output', prepared, '--compiler', tools/'census-unit',
              '--codegen', profile/'bpf-codegen', '--jobs', 2,
              '--native-symbols', native/'native-callable-symbols.txt', heavy=True)
+        run_step(raw, 'bindings', [str(profile/'koperation-ids'), str(native/'native.vmlinux'),
+                                  str(native/'native.vmlinux')], heavy=False)
         step('pools', 'tools.aot.prepare_image_inputs', '--inputs', prepared,
-             '--names-tool', tools/'constant-names',
+             '--names-tool', tools/'constant-names', '--bindings', raw/'bindings.log',
              '--codegen', profile/'bpf-codegen', '--jobs', 2)
         step('exporter', 'tools.aot.build_export', '--kernel-source', ROOT/'kernel',
              '--output', native/'exporter-current')

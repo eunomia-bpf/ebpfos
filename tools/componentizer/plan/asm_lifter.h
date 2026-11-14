@@ -3,6 +3,7 @@
 #include "asm_barrier.h"
 
 #include "../idioms/x86_locked_effects.h"
+#include "../idioms/x86_local_effects.h"
 #include "../idioms/percpu_effects.h"
 #include "../idioms/wide_divide.h"
 #include "asm_immediate_constraints.h"
@@ -1087,10 +1088,43 @@ static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
     if (gs || pointerValue || (bits!=32 && bits!=64)) return false;
     *footprint={memory,bits/8,!local,desired};return true;
   }
+  if (gs && local) {
+    if (requirement)return false;
+    auto *old=x86_effects::cpuNativeCompare(*cast<CallInst>(call),memory,bits,expected,desired);
+    if (!old)return false;
+    IRBuilder<> builder(call);builder.SetCurrentDebugLocation(call->getDebugLoc());
+    old=builder.CreateTruncOrBitCast(old,expected->getType());
+    Value *result=old;
+    if (flagOutput) {
+      auto *success=builder.CreateZExt(builder.CreateICmpEQ(old,expected),builder.getInt8Ty());
+      result=builder.CreateInsertValue(PoisonValue::get(call->getType()),success,flagResult);
+      result=builder.CreateInsertValue(result,old,accumulatorResult);
+    }
+    if (liftedOpcode)*liftedOpcode=instructionInfo->getName(instruction.getOpcode()).str();
+    call->replaceAllUsesWith(result);call->eraseFromParent();return true;
+  }
   if (bits<32)return false;
   bool nativeLocked = !local &&
       sourceMemoryAlignment(memory, call, bits / 8).value() < bits / 8;
-  if (local || nativeLocked) return false;
+  // Scalar descriptors return scalar words. They cannot convey a pointer
+  // slot's authority; typed pointer exchanges still require source alignment.
+  if (nativeLocked && pointerValue) {
+    if (requirement) *requirement = "pointer exchange requires source alignment and typed pointer storage";
+    return false;
+  }
+  std::string descriptor = local ? "local_cmpxchg" + std::to_string(bits) :
+      nativeLocked ? "atomic" + std::to_string(bits) : "";
+  unsigned lockedDescriptor = nativeLocked ?
+      koperation_data::descriptorId(*call->getModule(),
+          bits == 32 ? "atomic32" : "atomic64") : 0;
+  unsigned localDescriptor = local ?
+      koperation_data::descriptorId(*call->getModule(), descriptor) : 0;
+  if ((nativeLocked && !lockedDescriptor) || (local && !localDescriptor)) {
+    if (requirement) *requirement = "KOperation binding missing: " + descriptor;
+    return false;
+  }
+  // The unlocked instruction permits unaligned words. Its descriptor checks
+  // the actual read/write span without claiming alignment on this pointer.
   // Querying requirements must not construct IR, insert barriers, or erase
   // the source call. Use the same decoded operands as actual lowering.
   if (requirement) return false;
@@ -1110,6 +1144,15 @@ static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
   };
   barrier();
   Value *old, *success;
+  if (local) {
+    old = x86_effects::emitLocalCompare(builder, memory, expected, desired);
+    if (!old) return false;
+    success = builder.CreateICmpEQ(old, expected);
+  } else if (nativeLocked) {
+    old = koperation_data::emitAtomicCompare(
+        builder, lockedDescriptor, memory, expected, desired);
+    success = builder.CreateICmpEQ(old, expected);
+  } else {
     auto *pair = builder.CreateAtomicCmpXchg(
         memory, expected, desired, MaybeAlign(bits / 8),
         AtomicOrdering::SequentiallyConsistent,
@@ -1117,6 +1160,7 @@ static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
     pair->setVolatile(gs || assembly->hasSideEffects());
     old = builder.CreateExtractValue(pair, 0);
     success = builder.CreateExtractValue(pair, 1);
+  }
   barrier();
   Value *result = old;
   if (flagOutput) {
@@ -1239,7 +1283,23 @@ static bool liftXadd(CallBase *call, InlineAsm *assembly,
     if (gs || (bits!=32 && bits!=64)) return false;
     *footprint={memory,bits/8,!local};return true;
   }
-  // BPF atomics support aligned words and doublewords.
+  if (gs && local) {
+    if (requirement) return false;
+    // Selection must happen at the original GS instruction. Splitting it
+    // into this_cpu_ptr plus a later ordinary XADD permits CPU migration.
+    // The KOperation itself retains the source memory clobber.
+    auto *old = x86_effects::cpuNativeArithmetic(*cast<CallInst>(call), memory,
+                                               bits, delta, "xadd", 0);
+    if (!old) return false;
+    IRBuilder<> builder(call);
+    old = builder.CreateTruncOrBitCast(old, call->getType());
+    if (liftedOpcode)
+      *liftedOpcode = instructionInfo->getName(instruction.getOpcode()).str();
+    call->replaceAllUsesWith(old);
+    call->eraseFromParent();
+    return true;
+  }
+  // Narrow BPF atomics and ordinary local descriptors have separate rules.
   // This extension binds only the original unlocked GS instruction.
   if (bits < 32) return false;
   // Native XADD permits unaligned words. Ordinary BPF atomics require a
@@ -1248,7 +1308,17 @@ static bool liftXadd(CallBase *call, InlineAsm *assembly,
   // instructions still check the actual pointer with the stock verifier.
   bool nativeLocked = !local &&
       sourceMemoryAlignment(memory, call, bits / 8).value() < bits / 8;
-  if (local || nativeLocked) return false;
+  unsigned lockedDescriptor = nativeLocked ?
+      koperation_data::descriptorId(*call->getModule(),
+          bits == 64 ? "xadd64" : "atomic32") : 0;
+  std::string descriptor = local ? "local_add" + std::to_string(bits) :
+      nativeLocked ? (bits == 64 ? "xadd64" : "atomic32") : "";
+  unsigned localDescriptor = local ?
+      koperation_data::descriptorId(*call->getModule(), descriptor) : 0;
+  if ((nativeLocked && !lockedDescriptor) || (local && !localDescriptor)) {
+    if (requirement) *requirement = "KOperation binding missing: " + descriptor;
+    return false;
+  }
   if (requirement) return false;
   if (liftedOpcode)
     *liftedOpcode = instructionInfo->getName(instruction.getOpcode()).str();
@@ -1266,10 +1336,20 @@ static bool liftXadd(CallBase *call, InlineAsm *assembly,
   };
   barrier();
   Value *old;
+  if (local) {
+    old = x86_effects::emitLocalAdd(builder, memory, delta);
+    if (!old) return false;
+  } else if (nativeLocked) {
+    old = bits == 32 ? koperation_data::emitAtomicFetchAdd(
+        builder, lockedDescriptor, memory, delta) :
+        koperation_data::emitKoperation(builder, lockedDescriptor,
+            lockedDescriptor, {memory, delta}, bits, true, bits / 8, true);
+  } else {
     old = builder.CreateAtomicRMW(
         AtomicRMWInst::Add, memory, delta, MaybeAlign(bits / 8),
         AtomicOrdering::SequentiallyConsistent);
     cast<AtomicRMWInst>(old)->setVolatile(gs || assembly->hasSideEffects());
+  }
   barrier();
   call->replaceAllUsesWith(old);
   call->eraseFromParent();
@@ -1390,7 +1470,19 @@ static bool liftXchg(CallBase *call, InlineAsm *assembly,
   bool narrow = bits < 32;
   bool nativeLocked = narrow ||
       sourceMemoryAlignment(memory, call, bits / 8).value() < bits / 8;
-  if (nativeLocked) return false;
+  // Scalar descriptors cannot return the authority of a pointer-valued slot.
+  if (nativeLocked && type->isPointerTy()) {
+    if (requirement) *requirement = "pointer exchange requires source alignment and typed pointer storage";
+    return false;
+  }
+  std::string descriptorName = narrow ? "locked_xchg" + std::to_string(bits) :
+      "atomic" + std::to_string(bits);
+  unsigned descriptor = nativeLocked ?
+      koperation_data::descriptorId(*call->getModule(), descriptorName) : 0;
+  if (nativeLocked && !descriptor) {
+    if (requirement) *requirement = "KOperation binding missing: " + descriptorName;
+    return false;
+  }
   if (requirement) return false;
   if (liftedOpcode)
     *liftedOpcode = instructionInfo->getName(instruction.getOpcode()).str();
@@ -1400,11 +1492,23 @@ static bool liftXchg(CallBase *call, InlineAsm *assembly,
                                 "", "~{memory}", true);
   if (memoryClobber) builder.CreateCall(barrier);
   Value *old;
+  if (narrow) {
+    // The descriptor supplies u32(u8*/u16*,u32): one implicitly locked XCHG, old value
+    // zero-extended, no flag or DF change. No contract means no emission.
+    Value *word = koperation_data::emitKoperation(builder, descriptor,
+        descriptor, {memory, builder.CreateZExt(replacement, builder.getInt32Ty())},
+        32, true, bits / 8, true);
+    old = builder.CreateTrunc(word, type);
+  } else if (nativeLocked) {
+    old = koperation_data::emitAtomicExchange(builder, descriptor,
+                                             memory, replacement);
+  } else {
     auto *exchange = builder.CreateAtomicRMW(
         AtomicRMWInst::Xchg, memory, replacement, MaybeAlign(bits / 8),
         AtomicOrdering::SequentiallyConsistent);
     exchange->setVolatile(assembly->hasSideEffects());
     old = exchange;
+  }
   if (memoryClobber) builder.CreateCall(barrier);
   call->replaceAllUsesWith(old);
   call->eraseFromParent();
@@ -1565,6 +1669,9 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
   bool nativeArithmetic = nativeIncDec || nativeAddSub;
   if (locked && !logical && (call->getNumOperandBundles() || assembly->canThrow() ||
       assembly->getDialect() != InlineAsm::AD_ATT)) return false;
+  unsigned arithmeticDescriptor = nativeArithmetic ?
+      koperation_data::descriptorId(*call->getModule(),
+          bits == 32 ? "atomic32" : "atomic64") : 0;
   if (locked && (memory->getType()->getPointerAddressSpace() != 0 ||
       (logical && !memoryClobber) ||
       (!nativeArithmetic &&
@@ -1600,7 +1707,13 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
     *footprint = {memory, bits / 8, locked, nullptr, gs};
     return true;
   }
-  if (!locked || nativeArithmetic) return false;
+  std::string descriptor = nativeArithmetic ? "atomic" + std::to_string(bits) :
+      !locked ? "local_add" + std::to_string(bits) : "";
+  if ((nativeArithmetic && !arithmeticDescriptor) ||
+      (!locked && !koperation_data::descriptorId(*call->getModule(), descriptor))) {
+    if (requirement) *requirement = "KOperation binding missing: " + descriptor;
+    return false;
+  }
   if (requirement) return false;
   if (liftedOpcode) *liftedOpcode = opcode.str();
   IRBuilder<> builder(call);
@@ -1622,10 +1735,36 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
       amount = builder.CreateZExtOrTrunc(source, integer);
   }
   Value *updated;
+  if (nativeIncDec) {
+    Value *old = koperation_data::emitAtomicIncDec(builder, arithmeticDescriptor,
+                                                  memory, bits, decrement);
+    updated = decrement ? builder.CreateSub(old, amount) :
+                          builder.CreateAdd(old, amount);
+  } else if (nativeAddSub) {
+    // SF/ZF depend on the wrapped result, not on ADD versus SUB's carry
+    // or overflow behavior. Use the existing atomic fetch-add recipe once;
+    // derive the result from its old word, never from a second memory read.
+    Value *delta = sub ? builder.CreateNeg(amount) : amount;
+    Value *old = koperation_data::emitAtomicFetchAdd(builder,
+        arithmeticDescriptor, memory, delta);
+    updated = builder.CreateAdd(old, delta);
+  } else if (locked) {
     updated = x86_effects::emitLockedArithmetic(builder,
         (decrement || sub) ? AtomicRMWInst::Sub : bitOr ? AtomicRMWInst::Or :
             bitAnd ? AtomicRMWInst::And : bitXor ? AtomicRMWInst::Xor :
             AtomicRMWInst::Add, memory, amount, Align(bits / 8)).newValue;
+  } else {
+    // An unlocked x86 RMW is still one local instruction. Splitting it
+    // into a load/store pair changes interruption behavior; adding LOCK
+    // changes remote ordering. U's local XADD effect returns the same old
+    // word used to reconstruct this instruction's source flag outputs.
+    // XADD permits unaligned words; its normal proof call checks the actual
+    // memory span. It needs no invented alignment fact on the source pointer.
+    Value *delta = decrement || sub ? builder.CreateNeg(amount) : amount;
+    Value *old = x86_effects::emitLocalAdd(builder, memory, delta);
+    if (!old) return false;
+    updated = builder.CreateAdd(old, delta);
+  }
   if (memoryClobber) {
     FunctionType *barrierType = FunctionType::get(builder.getVoidTy(), false);
     builder.CreateCall(InlineAsm::get(barrierType, "", "~{memory}", true));
@@ -1795,8 +1934,19 @@ static bool liftMemoryMove(CallBase *call, InlineAsm *assembly,
     return true;
   }
   if (liftedOpcode) *liftedOpcode = opcode.str();
-  if (gs) return false;
   IRBuilder<> builder(call);
+  if (gs) {
+    builder.SetCurrentDebugLocation(call->getDebugLoc());
+    bool lowered=encoded.isImm() ?
+        x86_effects::cpuNativeImmediateStore(builder,memory,bits,
+                                             builder.getIntN(bits,encoded.getImm())) :
+        x86_effects::cpuNativeRegisterStore(builder,memory,bits,source);
+    if (!lowered)return false;
+    if (memoryClobber)
+      builder.CreateCall(InlineAsm::get(FunctionType::get(builder.getVoidTy(),false),"","~{memory}",true));
+    if (returnsRegister)call->replaceAllUsesWith(source);
+    call->eraseFromParent();return true;
+  }
   FunctionType *barrierType = FunctionType::get(builder.getVoidTy(), false);
   InlineAsm *barrier = InlineAsm::get(barrierType, "", "~{memory}", true);
   if (memoryClobber) builder.CreateCall(barrier);
@@ -1907,6 +2057,26 @@ static std::optional<CpuMemoryRead> cpuMemoryRead(CallBase *call, InlineAsm *ass
           "GS")
     return {};
   return CpuMemoryRead{memory,bits,memoryClobber};
+}
+
+static bool liftMemoryLoad(CallBase *call, InlineAsm *assembly,
+                           std::string *liftedOpcode = nullptr) {
+  auto read=cpuMemoryRead(call,assembly);
+  if (!read)return false;
+  auto [memory,bits,memoryClobber]=*read;
+  IRBuilder<> builder(call);
+  builder.SetCurrentDebugLocation(call->getDebugLoc());
+  if (auto *pointer=x86_effects::cpuNativeRead(builder,memory,bits)) {
+    if (memoryClobber) {
+      // The producer has a memory clobber itself; preserve the source's
+      // broader ordering on its outgoing edge as well.
+      auto *barrier=InlineAsm::get(FunctionType::get(builder.getVoidTy(),false),"","~{memory}",true);
+      builder.CreateCall(barrier);
+    }
+    if (liftedOpcode)*liftedOpcode="MOV"+std::to_string(bits)+"rm";
+    call->replaceAllUsesWith(pointer);call->eraseFromParent();return true;
+  }
+  return false;
 }
 
 static bool liftMemoryBitTest(CallBase *call, InlineAsm *assembly,

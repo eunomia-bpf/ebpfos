@@ -115,6 +115,7 @@ foreach(source IN ITEMS
   tools/componentizer/whole_kernel/test_scalar_context.cpp
   tools/componentizer/whole_kernel/test_typed_readonly_results.cpp
   tools/componentizer/whole_kernel/trusted_component.cpp
+  tools/aot/koperation_calls.cpp
   tools/componentizer/binding_domains.cpp
   tools/componentizer/component_link/call_argument_policy.cpp
   tools/componentizer/component_link/call_cells.cpp
@@ -155,6 +156,7 @@ foreach(source IN ITEMS
   tools/componentizer/idioms/test_closed_image_nonnull.cpp
   tools/componentizer/idioms/test_finite_symbol_results.cpp
   tools/componentizer/idioms/test_forwarded_cursor_reads.cpp
+  tools/componentizer/idioms/test_frame_addresses.cpp
   tools/componentizer/idioms/test_generated_field_hints.cpp
   tools/componentizer/idioms/test_header_loop_exits.cpp
   tools/componentizer/idioms/test_image_field_construction.cpp
@@ -168,10 +170,14 @@ foreach(source IN ITEMS
   tools/componentizer/idioms/test_loaded_address_offsets.cpp
   tools/componentizer/idioms/test_loaded_induction_fields.cpp
   tools/componentizer/idioms/test_local_pointer_storage.cpp
+  tools/componentizer/idioms/test_local_write_footprints.cpp
+  tools/componentizer/idioms/test_narrow_atomic_bits.cpp
   tools/componentizer/idioms/test_object_writes.cpp
   tools/componentizer/idioms/test_percpu_arguments.cpp
   tools/componentizer/idioms/test_percpu_current_offset.cpp
   tools/componentizer/idioms/test_percpu_effects.cpp
+  tools/componentizer/idioms/test_percpu_local_bits.cpp
+  tools/componentizer/idioms/test_percpu_local_effects.cpp
   tools/componentizer/idioms/test_percpu_selection.cpp
   tools/componentizer/idioms/test_private_encoded_slots.cpp
   tools/componentizer/idioms/test_private_pointer_spills.cpp
@@ -286,6 +292,7 @@ foreach(source IN ITEMS
   tools/componentizer/plan/asm_file_census.cpp
   tools/componentizer/plan/asm_module_object.cpp
   tools/componentizer/plan/call_abi_audit.cpp
+  tools/componentizer/plan/koperation_bindings.cpp
   tools/componentizer/plan/mincut.cpp
   tools/componentizer/plan/ops_bindings.cpp
   tools/componentizer/plan/ops_constructor.cpp
@@ -352,7 +359,7 @@ foreach(source IN ITEMS
   tools/componentizer/btf_type_pass.cpp
   tools/componentizer/component_link/subprograms.cpp
   tools/componentizer/idioms/constant_loop_counts.cpp
-  tools/componentizer/idioms/source_cpu_bindings.cpp
+  tools/componentizer/idioms/koperation_bindings.cpp
   tools/componentizer/indirect/module_asm.cpp
   tools/componentizer/native_set/kernel_global_storage_pass.cpp
   tools/componentizer/native_set/native_memory_contracts.cpp
@@ -476,8 +483,8 @@ tool(clamp.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF LIBRARIES zstd OPTIONS -Wl,-z,d
   SOURCES tools/componentizer/idioms/user_pointer_clamp.cpp)
 tool(fences.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF LIBRARIES zstd OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
   SOURCES tools/componentizer/idioms/hardware_fences.cpp)
-tool(source-cpu.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF LIBRARIES zstd OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
-  SOURCES tools/componentizer/idioms/source_cpu_bindings.cpp)
+tool(kop-bindings.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF LIBRARIES zstd OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
+  SOURCES tools/componentizer/idioms/koperation_bindings.cpp)
 tool(assembly.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF LIBRARIES zstd OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
   SOURCES tools/componentizer/plan/x86_ir_pass.cpp)
 tool(memory.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF LIBRARIES zstd OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
@@ -550,6 +557,8 @@ tool(constant-names OPT 2 NO_BPF
   SOURCES tools/aot/constant_names.cpp)
 tool(split OPT 2 NO_BPF
   SOURCES tools/componentizer/whole_kernel/split.cpp)
+tool(koperation-ids OPT 2 NO_LLVM
+  SOURCES tools/aot/koperation_ids.c)
 tool(native-functions OPT 2 NO_LLVM
   SOURCES tools/aot/native_functions.c)
 tool(native-linkage.so OPT 1 PLUGIN NO_BPF
@@ -695,7 +704,9 @@ tool(legacy-scope-arguments OPT 2 SHARED_BPF SOURCES tools/componentizer/scope/a
 
 tool(typed-kernel-globals OPT 1 EXCEPTIONS LIBRARIES dw SOURCES tools/componentizer/native_set/typed_kernel_globals.cpp )
 
+tool(koperation-bindings OPT 2 NO_BPF OPTIONS -Wl,-z,defs SOURCES tools/componentizer/plan/koperation_bindings.cpp )
 
+tool(koperation-btf-id OPT 2 NO_LLVM SHARED_BPF OPTIONS -Wall -Wextra -Werror SOURCES tools/componentizer/plan/koperation_btf_id.c )
 
 tool(entry-points OPT 2 EXCEPTIONS SHARED_BPF INCLUDES "${KERNEL_SOURCE}/tools/include" SOURCES tools/componentizer/component_link/entry_points.cpp )
 

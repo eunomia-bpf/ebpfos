@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "../btf_image_types.h"
-#include "../plan/asm_call_metadata.h"
+#include "../plan/koperation_result.h"
 #include "numeric_pointer_reads.h"
 #include "checked_pointer_reads.h"
 #include "bounded_writer_offsets.h"
@@ -292,7 +292,7 @@ static inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan 
         writes|=write;continue;
       }
       if(auto *call=dyn_cast<CallBase>(user)) {
-        if(auto memory=protectedStoreMemoryAccess(*call,use)) {
+        if(auto memory=koperationMemoryAccess(*call,use)) {
           if(!scalarInterval(range,memory->bytes,value))return false;
           writes|=memory->writes;continue;
         }

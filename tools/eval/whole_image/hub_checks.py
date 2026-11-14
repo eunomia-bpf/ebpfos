@@ -152,7 +152,7 @@ def prepare(runner, captured, build, raw, parent):
                EBPFOS_ASM_FILES_IMAGE='-', EBPFOS_ASM_FILES_REPORT=str(build/'assembly-report.json'))
     source = runner.prepare_native_set(build, raw, runner.CANONICAL/'linked-ir.bc')
     rc, text = runner.cached_command('image/assembly',
-        ['opt-18', '-load-pass-plugin='+str(build/'source-cpu.so'),
+        ['opt-18', '-load-pass-plugin='+str(build/'kop-bindings.so'),
          '-load-pass-plugin='+str(build/'asm-files.so'),
          '-passes='+assembly_passes(runner),
          source, '-o', build/'assembly.bc'],

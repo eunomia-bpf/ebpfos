@@ -178,7 +178,7 @@ inline uint64_t byteMemoryExtent(llvm::Argument &argument,llvm::DIType *source,
         continue;
       }
       if(auto *call=dyn_cast<CallBase>(user)) {
-        if(auto memory=protectedStoreMemoryAccess(*call,use)) {
+        if(auto memory=koperationMemoryAccess(*call,use)) {
           if(offset.low<0 || uint64_t(offset.high)>UINT32_MAX-memory->bytes)return 0;
           extent=std::max(extent,uint64_t(offset.high)+memory->bytes);
           written|=memory->writes;instructionRead|=!memory->writes;continue;
@@ -299,7 +299,7 @@ inline uint64_t instructionReaderByteExtentImpl(llvm::Argument &argument,llvm::D
       }
     }
     auto *call=dyn_cast<CallBase>(&instruction);if(!call)continue;
-    for(Use &use:call->args())if(auto memory=protectedStoreMemoryAccess(*call,use);memory && !memory->writes) {
+    for(Use &use:call->args())if(auto memory=koperationMemoryAccess(*call,use);memory && !memory->writes) {
       // Constant offsets are sufficient for this minimum requirement. An
       // unknown/negative offset supplies no new bound and is checked normally.
       int64_t offset=0;

@@ -186,7 +186,7 @@ struct ScalarCalculations : llvm::PassInfoMixin<ScalarCalculations<general>> {
         ++outlined;
       }
     }
-    if constexpr(general) { outlined+=shareScalarCalls(module); }
+    if constexpr(general) { outlined+=shareScalarCalls(module); outlined+=lowerNarrowBitSearches(module); }
     return outlined?PreservedAnalyses::none():PreservedAnalyses::all();
   }
 };

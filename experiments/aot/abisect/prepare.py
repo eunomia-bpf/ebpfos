@@ -49,7 +49,14 @@ def main():
         extract_options=('--select-function='+','.join(args.function),))
     prepare(out/'compiled', native/'native.o', out/'prepared',
         compiler/'census-unit', compiler/'bpf-codegen', jobs=1)
-    bind(out/'prepared', compiler/'constant-names', jobs=1,
+    bindings = raw/'bindings.csv'
+    with bindings.open('w') as stream:
+        subprocess.run([str(compiler/'koperation-ids'), str(native/'native.vmlinux'),
+                        str(native/'native.vmlinux')], stdout=stream, check=True)
+    with bindings.open() as stream:
+        binding_rows = {int(row['old_id']): {key:int(value) for key,value in row.items()}
+                        for row in csv.DictReader(stream)}
+    bind(out/'prepared', compiler/'constant-names', binding_rows, jobs=1,
          codegen=compiler/'bpf-codegen')
     files = json.loads((out/'prepared/export/files.json').read_text())
     plan = Path(files['image.tsv']).read_text().splitlines()

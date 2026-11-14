@@ -10,6 +10,7 @@
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/Analysis/ScalarEvolutionExpressions.h"
 #include "aggregate_returns.h"
+#include "locked_bits_footprint.h"
 #include "bitfield_writes.h"
 #include "debug_parameters.h"
 #include "../btf/btf_c_enums.h"
@@ -495,6 +496,32 @@ int main(int argc,char **argv) {
       }
     }
     for (Instruction &instruction:instructions(function)) {
+      // Preserve already-lowered, exact-width locked scalar instructions.
+      // Reuse their decoded footprint; unrecognized assembly still refuses.
+      if (!AuditOnly && !OracleABI && isa<CallInst>(instruction) && ebpfos::koperationFunction(instruction)) {
+        if (!operationImage)operationImage=std::make_unique<ebpfos::BTF>(Image.c_str());
+        auto effect=ebpfos::lockedBitsFootprint(instruction,*operationImage);
+        auto location=effect?borrow(effect->address,module->getDataLayout()):std::nullopt;
+        auto *parameter=location?sourceParameter(location->argument->getArgNo()):nullptr;
+        auto field=parameter && btf_is_ptr(parameter)?lockedScalarField(image,parameter->type,
+            location->offset,effect->bytes):std::nullopt;
+        if (!field || !location || location->argument->getParent()!=&function)
+          continue;
+        unsigned typeId=strip(image,parameter->type);
+        auto *record=btf__type_by_id(image,typeId);
+        if (!record || !btf_is_struct(record))
+          continue;
+        std::string type=btf__name_by_offset(image,record->name_off);
+        if (type.empty())continue;
+        auto number=[&](uint64_t value){return ConstantAsMetadata::get(ConstantInt::get(Type::getInt64Ty(context),value));};
+        authority.push_back(MDNode::get(context,{number(location->argument->getArgNo()),
+            MDString::get(context,type),MDString::get(context,field->name),number(field->offset),
+            number(field->bytes),number(0),number(uint64_t(-1))}));
+        accessedTypes[type].insert(typeId);
+        report<<function.getName().str()<<'\t'<<location->argument->getArgNo()<<'\t'<<type<<'\t'
+              <<field->name<<'\t'<<field->offset<<'\t'<<field->bytes<<"\t0\t1\t0\t1\t0\t-1";
+        rowEnd();++writes;continue;
+      }
       if (auto *call=dyn_cast<CallBase>(&instruction)) {
         if (call->isInlineAsm()) {
           // Empty templates retain operand/clobber semantics in LLVM/BPF.

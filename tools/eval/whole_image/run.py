@@ -55,7 +55,7 @@ PLUGINS = [
     ('sections', 'sections/pass.cpp', 'core analysis passes mc mcparser x86'),
     ('clamp', 'idioms/user_pointer_clamp.cpp', 'core passes mc mcparser x86'),
     ('fences', 'idioms/hardware_fences.cpp', 'core passes mc mcparser x86'),
-    ('source-cpu', 'idioms/source_cpu_bindings.cpp', 'core analysis passes mc mcparser x86 transformutils'),
+    ('kop-bindings', 'idioms/koperation_bindings.cpp', 'core analysis passes mc mcparser x86 transformutils'),
     ('assembly', 'plan/x86_ir_pass.cpp', 'core analysis passes mc mcparser x86 transformutils'),
     ('memory', 'idioms/memory_loops.cpp', 'core analysis passes transformutils'),
     ('bounds', 'idioms/coupled_bounds.cpp', 'core analysis passes'),
@@ -356,7 +356,7 @@ def inventory_table(build, source, directory, log, kind):
 
 
 def assembly_passes():
-    return 'ebpfos-image-nonnull-source,ebpfos-source-cpu-bindings,ebpfos-asm-file-batch,verify'
+    return 'ebpfos-image-nonnull-source,ebpfos-koperation-bindings,ebpfos-asm-file-batch,verify'
 
 
 def prepare_native_set(build, run, source, *, catalog=False):
@@ -436,7 +436,7 @@ def stages(build, source, work, *, granular=False):
             ('source-fences', ['fences'], 'ebpfos-hardware-fences,verify'),
         ], granular=granular),
         *stage_group('assembly', [
-            ('source-cpu', ['source-cpu'], 'ebpfos-source-cpu-bindings'),
+            ('kop-bindings', ['kop-bindings'], 'ebpfos-koperation-bindings'),
             ('assembly', ['assembly'], 'p-x86-lower,verify'),
         ], granular=granular),
         *optimizer_stages(granular=granular),
@@ -1244,7 +1244,7 @@ def run_once(args):
         assembly_env = dict(environment(), EBPFOS_ASM_FILES_CATALOG=str(build/'assembly-catalog.json'),
             EBPFOS_ASM_FILES_IMAGE='-',
             EBPFOS_ASM_FILES_REPORT=str(build/'assembly-report.json'))
-        rc, text = cached_command('image/assembly',['opt-18', '-load-pass-plugin='+str(build/'source-cpu.so'),
+        rc, text = cached_command('image/assembly',['opt-18', '-load-pass-plugin='+str(build/'kop-bindings.so'),
             '-load-pass-plugin='+str(build/'asm-files.so'),
             '-passes='+assembly_passes(), assembly_source, '-o', build/'assembly.bc'],
             run/'assembly-files.gz', {'image':assembly_source,'catalog':build/'assembly-catalog.json'},

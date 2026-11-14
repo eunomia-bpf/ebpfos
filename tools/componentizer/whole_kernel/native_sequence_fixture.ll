@@ -110,10 +110,10 @@ define i64 @prepared_narrow_callee() {
  ret i64 %r
 }
 define i64 @existing_bpf_inline() {
- %v=call i64 asm sideeffect ".byte 183,0,0,0,7,0,0,0", "={r0}"() #0
+ %v=call i64 asm sideeffect ".byte 183,0,0,0,7,0,0,0", "={r0}"(), !ebpfos.koperation.func !0
  ret i64 %v
 }
-attributes #0 = { "bpf.asm" }
+!0=!{i32 1}
 
 define i64 @duplicate_fixed_scratch(i64 %value) {
  %v=call i64 asm sideeffect "incq $0", "={r11},{r11},{r11},~{flags}"(i64 %value,i64 %value)

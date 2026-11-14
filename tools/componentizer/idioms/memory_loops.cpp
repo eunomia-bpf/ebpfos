@@ -11,6 +11,8 @@
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Transforms/Utils/LowerMemIntrinsics.h"
 #include "atomic_retry_updates.h"
+#include "buffer_suffix_sets.h"
+#include "buffer_mov_windows.h"
 using namespace llvm;
 // A memset over a large range as a loop of eight-byte stores, then a loop of the remaining
 // bytes. LLVM's scalar expansion stores one byte per iteration (4096 stores to clear a page),
@@ -67,6 +69,7 @@ struct MemoryLoops : PassInfoMixin<MemoryLoops> {
     return !constant || constant->getValue().ugt(128 * 8);
   }
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
+    unsigned suffixSets=ebpfos::lowerBufferMovWindows(module)+ebpfos::lowerBufferSuffixSets(module);
     unsigned atomicUpdates = 0;
     for (Function &function : module) {
       unsigned count = ebpfos::recoverAtomicRetryUpdates(function);
@@ -136,7 +139,7 @@ struct MemoryLoops : PassInfoMixin<MemoryLoops> {
            << " constant_memcpy=" << constantCopies
            << " constant_memset=" << constantSets
            << " constant_memmove=" << constantMoves << '\n';
-    return copies.empty() && sets.empty() && !expandedMoves && !atomicUpdates
+    return copies.empty() && sets.empty() && !expandedMoves && !atomicUpdates && !suffixSets
         ? PreservedAnalyses::all() : PreservedAnalyses::none();
   }
 };

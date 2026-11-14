@@ -378,7 +378,8 @@ int main(int argc, char **argv) {
   bool refreshSymbols = argc == 5 && StringRef(argv[1]) == "--refresh-symbols";
   bool refreshImports = argc == 5 && StringRef(argv[1]) == "--refresh-imports";
   bool capturesOnly = argc == 5 && StringRef(argv[1]) == "--captures";
-  if (capturesOnly || refreshSymbols || refreshImports) { --argc; ++argv; }
+  bool bindingsOnly = argc == 5 && StringRef(argv[1]) == "--bindings";
+  if (capturesOnly || bindingsOnly || refreshSymbols || refreshImports) { --argc; ++argv; }
   if (argc != 4) {
     errs() << "census-unit LOWERED_BC FUNCTION OUTPUT_BC\n";
     return 2;
@@ -390,6 +391,19 @@ int main(int argc, char **argv) {
   auto *root = module->getFunction(argv[2]);
   if (!root || root->isDeclaration() || !Triple(module->getTargetTriple()).isBPF())
     return 2;
+  if (bindingsOnly) {
+    std::error_code error;
+    raw_fd_ostream output(argv[3], error);
+    if (error) return 2;
+    if (auto *table = module->getNamedMetadata("ebpfos.koperation.bindings"))
+      for (MDNode *row : table->operands()) {
+        auto *name = row->getNumOperands() == 2 ? dyn_cast<MDString>(row->getOperand(0)) : nullptr;
+        auto *id = name ? mdconst::dyn_extract<ConstantInt>(row->getOperand(1)) : nullptr;
+        if (!name || !id || id->getBitWidth() != 32) return 1;
+        output << id->getZExtValue() << '\t' << name->getString() << '\n';
+      }
+    return 0;
+  }
   if (refreshSymbols && llvm::none_of(*module, [](Function &function) {
         return function.hasFnAttribute("ebpfos.symbol.results");
       })) return 3;

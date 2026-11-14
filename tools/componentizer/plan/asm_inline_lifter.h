@@ -122,6 +122,23 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
         binding.abi.unusedExitOutputs[(exit+1)->offset].insert(output);
     }
   bool writesStack=false;
+  // Only an original LLVM unreachable supplies the no-return source contract.
+  // The appended RET is bookkeeping, never a witness for that contract.
+  if (!branch && call->getType()->isVoidTy() && binding.arguments.empty() &&
+      isa_and_nonnull<UnreachableInst>(call->getNextNonDebugInstruction()) &&
+      decoded->size()==2 && decoded->front().offset==0 &&
+      decoder.opcodes->getName(decoded->front().inst.getOpcode())=="TRAP" &&
+      exactTerminalTrap(decoded->front()) &&
+      decoder.opcodes->getName(decoded->back().inst.getOpcode())=="RET64" &&
+      decoded->back().offset==2 && bodySize==3 && terminalTrapObject(object) &&
+      assembly->hasSideEffects()) {
+    unsigned descriptor=koperation_data::descriptorId(*call->getModule(),"ud2_terminal");
+    if (descriptor) {
+      IRBuilder<> builder(call);builder.SetCurrentDebugLocation(call->getDebugLoc());
+      emitTerminalTrap(builder,descriptor);
+      call->eraseFromParent();return true;
+    }
+  }
   InstructionRefusal checkedInstruction;
   auto refuseInstruction=[&](Twine why) {
     if (refusal) *refusal=checkedInstruction;

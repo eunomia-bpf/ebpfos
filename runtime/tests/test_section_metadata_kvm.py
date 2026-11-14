@@ -116,7 +116,7 @@ def prepare_source_constant_pool(folder, *, control=False):
     assert providers.read_bytes() == provider_bytes
     assert not list(prepared.glob('*/providers.json'))
     names = Path(codegen).resolve().parent/'constant-names'
-    bind(prepared, names, jobs=1, codegen=codegen)
+    bind(prepared, names, {}, jobs=1, codegen=codegen)
     entries = json.loads((prepared/'entries.json').read_text())
     objects = [Path(entry['object']) for entry in entries]
     expected = {path: path.read_bytes() for path in objects}
@@ -133,9 +133,9 @@ def prepare_source_constant_pool(folder, *, control=False):
     with pytest.MonkeyPatch.context() as patch:
         patch.setattr(prepare_image_inputs, 'pool', interrupted_pool)
         with pytest.raises(InterruptedError):
-            bind(prepared, names, jobs=1, codegen=codegen)
+            bind(prepared, names, {}, jobs=1, codegen=codegen)
     assert all(path.read_bytes() == data for path, data in expected.items())
-    bind(prepared, names, jobs=1, codegen=codegen)
+    bind(prepared, names, {}, jobs=1, codegen=codegen)
     assert all(path.read_bytes() == data for path, data in expected.items())
     assert all(not (path.parent/'compiled.o').exists() for path in objects)
     # Downstream plans use the retained compiler inputs without rebuilding.

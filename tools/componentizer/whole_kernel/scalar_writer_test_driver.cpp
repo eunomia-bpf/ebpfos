@@ -595,7 +595,7 @@ static std::optional<WriterView> writerView(Argument &argument) {
         // to the production compiler or verifier.
         bool operation = false;
         for (Use &use : call->args()) if (use.get() == value) {
-          auto memory = ebpfos::protectedStoreMemoryAccess(*call, use);
+          auto memory = ebpfos::koperationMemoryAccess(*call, use);
           if (!memory) continue;
           if (offset < 0 || uint64_t(offset) >= view.bytes ||
               memory->bytes > view.bytes - uint64_t(offset)) return std::nullopt;

@@ -27,7 +27,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
-from tools.aot.constant_pools import emit_pools  # noqa: E402
+from tools.aot.bind_koperations import relocate  # noqa: E402
 from tools.aot.constant_pools import pool  # noqa: E402
 
 csv.field_size_limit(1 << 30)
@@ -61,6 +61,8 @@ def main():
                 if row['function'] == args.function)
     folder = inputs/'prepared'/unit
     codegen = tree/'compiler/bpf-codegen'
+    bindings = {int(row['old_id']): {key: int(value) for key, value in row.items()}
+                for row in csv.DictReader((tree/'raw/bindings.log').open())}
     facts = out/'facts.json'
     subprocess.run([str(codegen), '-mtriple=bpf', '-mcpu=v4', '-filetype=obj', '--source-invariants',
                     '--source-invariant-facts='+str(facts), str(folder/'load.bc'), '-o', str(out/'own.o')],
@@ -78,7 +80,7 @@ def main():
         work = out/arm
         work.mkdir(exist_ok=True)
         bound = work/'bound.tmp.o'
-        emit_pools(folder/'bound.o', bound, codegen=codegen, ir=ir, pool_namespace=arm+'-'+unit,
+        relocate(folder/'bound.o', bound, bindings, codegen=codegen, ir=ir, pool_namespace=arm+'-'+unit,
                  codegen_options=['--source-invariants-from='+str(facts)])
         present = pool(bound, work/'bound.o', work/'constants.o')
         name, frames = 'object-0_%d.o' % number, 'frames-0_%d.tsv' % number

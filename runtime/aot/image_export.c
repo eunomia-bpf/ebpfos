@@ -99,8 +99,8 @@ struct export_work {
  _Atomic int result;
  _Atomic size_t current[EXPORT_MAX_WORKERS];
  _Atomic long since[EXPORT_MAX_WORKERS];
- /* A signaled worker retries its object at the original tier first. A second
-  * loss can use the existing trusted fallback when exporting an image. */
+ /* A killed verification worker goes directly to the trusted export tier.
+  * The replacement loads that tier once; verification is never retried. */
  _Atomic size_t retry_count, retry_next;
  size_t retry[EXPORT_MAX_WORKERS * 4];
 };
@@ -257,23 +257,21 @@ static int export_parallel(unsigned jobs, const char *directory, FILE *loads,
      snprintf(reason, sizeof(reason), "load worker ended during this load (%s %d)",
               WIFSIGNALED(status) ? "signal" : "exit",
               WIFSIGNALED(status) ? WTERMSIG(status) : WEXITSTATUS(status));
-     /* Losing a worker is not a verifier verdict. Retry the original load
-      * once, including verification-only runs, before the trusted fallback. */
+     /* The killed attempt supplies no verifier verdict. Export it at the
+      * trusted tier directly, without another verification attempt. */
      size_t queued = atomic_load(&work->retry_count);
-     if (WIFSIGNALED(status) &&
-         (!retried[held] || (!verification_only && retried[held] == 1)) &&
+     if (WIFSIGNALED(status) && !verification_only && !retried[held] &&
          queued < EXPORT_MAX_WORKERS * 4) {
-      ++retried[held];
-      if (retried[held] == 2)
-       for (size_t i = 0; i < count; ++i) if (entries[i].object == units[held]) {
-        entries[i].tier = BPF_PROG_TIER_TRUSTED;entries[i].automatic = false;
-        entries[i].verified_error = -ETIME;
-        free(entries[i].rejection);entries[i].rejection = strdup(reason);
-        entries[i].rejection_log_level = 4;
-       }
+      retried[held] = 1;
+      for (size_t i = 0; i < count; ++i) if (entries[i].object == units[held]) {
+       entries[i].tier = BPF_PROG_TIER_TRUSTED;entries[i].automatic = false;
+       entries[i].verified_error = -ETIME;
+       free(entries[i].rejection);entries[i].rejection = strdup(reason);
+       entries[i].rejection_log_level = 4;
+      }
       work->retry[queued] = held;atomic_store(&work->retry_count, queued + 1);
-      if (progress) fprintf(progress, "AOT load retried %s %s: %s\n",
-                            retried[held] == 1 ? "original" : "trusted", units[held]->path, reason);
+      if (progress) fprintf(progress, "AOT load trusted after worker loss %s: %s\n",
+                            units[held]->path, reason);
      } else
       record_stopped_load(work, units[held], held, directory, diagnostic_arm, reason);
      replace = 1;

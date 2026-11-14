@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "../btf_image_types.h"
-#include "../plan/asm_call_metadata.h"
+#include "../plan/koperation_result.h"
 #include <llvm/IR/InstIterator.h>
 #include <linux/bpf.h>
 #include <deque>
@@ -17,11 +17,29 @@ struct SourceContext {
   std::map<llvm::Function *,unsigned> directOperations;
   SourceContext(llvm::Module &module,ImageTypes &types) {
     using namespace llvm;
+    std::map<unsigned,std::string> operations;
+    if(auto *table=module.getNamedMetadata("ebpfos.koperation.bindings"))
+      for(auto *row:table->operands())if(row->getNumOperands()==2) {
+        auto *name=dyn_cast<MDString>(row->getOperand(0));
+        auto *id=mdconst::dyn_extract_or_null<ConstantInt>(row->getOperand(1));
+        if(name && id && (name->getString().starts_with("percpu_") || name->getString()=="current_task"))
+          operations[id->getZExtValue()]=name->getString().str();
+      }
     std::map<Function *,std::set<Function *>> callers;
     std::deque<Function *> pending;
     for(auto &function:module)if(!function.isDeclaration()) {
       for(auto &instruction:instructions(function)) {
         std::string operation;
+        if(unsigned id=ebpfos::koperationFunction(instruction)) {
+          auto found=operations.find(id);
+          if(found!=operations.end())operation=found->second;
+          else {
+            auto *type=types.image.type(id);auto storedName=types.image.name(id);StringRef name(storedName);
+            if(type && btf_is_func(type) &&
+                (name.starts_with("bpf_ebpfos_kop_percpu_") || name=="bpf_ebpfos_kop_current_task"))
+              operation=name.str();
+          }
+        }
         if(auto *call=dyn_cast<CallBase>(&instruction)) {
           auto *callee=dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases());
           if(callee && !callee->isDeclaration())callers[callee].insert(&function);

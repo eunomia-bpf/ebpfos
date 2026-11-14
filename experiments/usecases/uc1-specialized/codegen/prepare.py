@@ -72,8 +72,12 @@ def emit(config):
                               '-I'+str(ROOT/'kernel/tools/include'), config['libbpf'],
                               '-lelf', '-lz', '-lzstd'))
     standalone = Path(config['standalone'])
+    with Path(config['bindings']).open() as stream:
+        bindings = {int(row['old_id']): {key: int(value) for key, value in row.items()}
+                    for row in csv.DictReader(stream)}
+
     def finish(entry):
-        entry = prepare_entry(entry, codegen=Path(config['codegen']))
+        entry = prepare_entry(entry, bindings, codegen=Path(config['codegen']))
         folder = Path(entry['object']).parent
         run(folder, 'strip-debug', ['llvm-strip-18', '--strip-debug', entry['object']])
         return entry

@@ -6,7 +6,7 @@
 #include "llvm/IR/CFG.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "asm_register_progress.h"
-#include "asm_call_metadata.h"
+#include "koperation_result.h"
 
 namespace asm_lifter {
 inline bool isStackRegisterIntrinsic(Value *value,Intrinsic::ID kind) {

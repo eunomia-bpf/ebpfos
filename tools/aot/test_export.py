@@ -416,11 +416,11 @@ int main(void) {
         subprocess.run([workers, capture, str(losses), str(int(census))], check=True)
         rows = (capture/'loads.csv').read_text()
         assert 'stable,verified,0,0' in rows
-        assert ('lost,pipeline_bug,' if census and losses == 2 else
-                'lost,trusted,0,0' if losses == 2 else 'lost,verified,0,0') in rows
+        assert ('lost,pipeline_bug,' if census or losses > 1 else
+                'lost,trusted,0,0') in rows
         log = (capture/'progress.log').read_text()
-        assert 'retried original lost: load worker ended during this load (signal 9)' in log
-        assert ('retried trusted' in log) == (losses == 2 and not census)
+        assert 'retried original' not in log
+        assert ('trusted after worker loss' in log) == (not census)
         assert (capture/'.loads-0.csv').exists()  # Joined diagnostics remain raw evidence.
     source = tmp_path/'source.c'
     obj = tmp_path/'source.o'

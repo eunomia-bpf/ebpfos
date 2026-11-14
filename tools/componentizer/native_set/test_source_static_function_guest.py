@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 
 import pytest
-from tools.aot.prepare_image_inputs import prepare
+from tools.aot.bind_koperations import prepare
 from tools.kvm_guest import guest
 
 
@@ -18,7 +18,7 @@ from tools.kvm_guest import guest
 def test_source_static_function_guest(guest_arguments):
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ['source', 'native', 'image', 'source-btf', 'codegen',
-                 'census-unit', 'exporter', 'work', 'out']:
+                 'census-unit', 'koperation-ids', 'exporter', 'work', 'out']:
         parser.add_argument('--'+name, type=Path, required=True)
     parser.add_argument('--function', required=True)
     args = parser.parse_args(guest_arguments)
@@ -32,6 +32,9 @@ def test_source_static_function_guest(guest_arguments):
     bound = work/'bound.bc'
     changed = run([toolchain.path('test-native_set-test_source_static_functions'), args.source.resolve(), args.native.resolve(), bound], out / ('bind' + '.log.gz'), label='bind').stdout
     assert int(changed) > 0
+    binding = run([args.koperation_ids.resolve(), args.source_btf.resolve(), args.native.resolve()], out / ('koperation-bindings' + '.log.gz'), label='koperation-bindings').stdout
+    bindings = {int(row['old_id']): {key: int(value) for key, value in row.items()}
+                for row in csv.DictReader(io.StringIO(binding.decode()))}
     files, launch = {}, ''
     for arm, source in [('before', args.source.resolve()), ('after', bound)]:
         folder = work/arm
@@ -40,10 +43,7 @@ def test_source_static_function_guest(guest_arguments):
         run([args.codegen.resolve(), '-mcpu=v4', '-stack-size-section', folder / 'load.bc', '-o', folder / 'program.o'], out / (arm + '-codegen' + '.log.gz'), label=arm + '-codegen').stdout
         entry = dict(object=str(folder/'program.o'), program='__wk_load_test',
                      target=args.function, tier='auto')
-        (folder/'load').mkdir(exist_ok=True)
-        (folder/'load/entries.json').write_text(json.dumps([entry]))
-        prepare(folder/'load', args.codegen.resolve().parent/'constant-names',
-                codegen=args.codegen.resolve())
+        prepare([entry], bindings, folder/'load', codegen=args.codegen.resolve())
         paths = json.loads((folder/'load/export/files.json').read_text())
         files.update({arm+'/'+name: Path(path) for name, path in paths.items()})
         launch += (f'cd /{arm}\n/image_export /{arm}/image.tsv /output/{arm}'

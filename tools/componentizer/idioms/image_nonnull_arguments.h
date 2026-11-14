@@ -18,7 +18,7 @@
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/Module.h"
 #include "llvm/IR/Operator.h"
-#include "../plan/asm_call_metadata.h"
+#include "../plan/koperation_result.h"
 #include "bounded_writer_offsets.h"
 #include <functional>
 #include <memory>
@@ -184,7 +184,7 @@ static inline bool requiresIncomingMemoryObjectImpl(llvm::Argument &argument,uin
       pointers.push_back(memory->getRawDest());
       if(auto *copy=dyn_cast<MemTransferInst>(memory))pointers.push_back(copy->getRawSource());
     } else if(auto *call=dyn_cast<CallBase>(&instruction)) {
-      for(Use &use:call->args())if(auto memory=protectedStoreMemoryAccess(*call,use)) {
+      for(Use &use:call->args())if(auto memory=koperationMemoryAccess(*call,use)) {
         pointer=use.get();operationBytes=memory->bytes;break;
       }
       // Forwarding does not make a mandatory source access optional. Inspect

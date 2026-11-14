@@ -6,7 +6,7 @@
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/Module.h"
 #include "../native_set/declarations.h"
-#include "../plan/asm_call_metadata.h"
+#include "../plan/koperation_result.h"
 #include <cstdlib>
 #include <optional>
 
@@ -66,7 +66,8 @@ inline unsigned materializeUnreachableExits(llvm::Module &module) {
     if(!isa<UnreachableInst>(block.getTerminator()))continue;
     for(Instruction &instruction:block)if(auto *call=dyn_cast<CallBase>(&instruction)) {
       auto *callee=dyn_cast<Function>(call->getCalledOperand()->stripPointerCasts());
-      bool protect=false;
+      bool protect=call->hasFnAttr("ebpfos.koperation.func") ||
+          ebpfos::existingKoperationMetadata(*call,"ebpfos.koperation.func");
       if(callee && callee->isDeclaration() && !callee->isIntrinsic()) {
         auto terminal=registeredTerminal(*callee,registry ? &*registry:nullptr);
         protect |= !terminal || *terminal;

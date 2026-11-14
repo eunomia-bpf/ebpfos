@@ -23,7 +23,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from tools.aot.constant_pools import emit_pools  # noqa: E402
+from tools.aot.bind_koperations import relocate  # noqa: E402
 from tools.aot.constant_pools import pool  # noqa: E402
 from tools.common import thread_map  # noqa: E402
 
@@ -33,6 +33,8 @@ csv.field_size_limit(1 << 30)
 def untagged(tree, out, jobs):
     """Re-emit every prepared unit without --source-invariants."""
     entries = json.loads((tree/'inputs/prepared/entries.json').read_text())
+    bindings = {int(row['old_id']): {key: int(value) for key, value in row.items()}
+                for row in csv.DictReader((tree/'raw/bindings.log').open())}
     codegen = tree/'compiler/bpf-codegen'
 
     def emit(entry):
@@ -40,7 +42,7 @@ def untagged(tree, out, jobs):
         work = out/folder.name
         work.mkdir(parents=True, exist_ok=True)
         bound = work/'bound.tmp.o'
-        emit_pools(folder/'bound.o', bound, codegen=codegen, ir=folder/'load.bc',
+        relocate(folder/'bound.o', bound, bindings, codegen=codegen, ir=folder/'load.bc',
                  pool_namespace=folder.name)
         present = pool(bound, work/'bound.o', work/'constants.o')
         return folder.name, str(work/'bound.o'), str(work/'constants.o') if present else None

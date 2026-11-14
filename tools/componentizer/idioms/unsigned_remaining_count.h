@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
-#include "../plan/asm_call_metadata.h"
+#include "../plan/koperation_result.h"
 #include "llvm/Analysis/LazyValueInfo.h"
 #include "llvm/Analysis/ScalarEvolution.h"
 #include "llvm/IR/Dominators.h"
@@ -24,6 +24,7 @@ class UnsignedRemainingCountProof {
   llvm::LazyValueInfo &ranges;
   llvm::ScalarEvolution &evolution;
   llvm::DominatorTree &dominators;
+  std::map<unsigned,unsigned> repWidths;
   std::set<llvm::PHINode *> active;
   std::map<llvm::PHINode *,uint64_t> lowerActive;
   unsigned work = 0;
@@ -142,6 +143,13 @@ class UnsignedRemainingCountProof {
       if (minimum<=UINT64_MAX-r && minimum+r<=APInt::getMaxValue(bits(value)).getZExtValue())
         return atLeast(sub->getOperand(0),minimum+r,context);
     }
+    // Descriptor reconstruction cannot overflow; its positive REP residue
+    // supplies a numeric lower bound even though the call is otherwise opaque.
+    if (reconstructedBase(value)) {
+      auto *add=cast<BinaryOperator>(value);
+      for (unsigned i=0;i<2;++i) if (auto *r=scaled(add->getOperand(i),8))
+        if (repCall(r,8) && minimum<=8 && atLeast(r,1,context)) return true;
+    }
     return false;
   }
   bool noUnderflow(llvm::Value *a, llvm::Value *b, Context context) {
@@ -153,6 +161,66 @@ class UnsignedRemainingCountProof {
     if (!context.edge && evolution.isKnownPredicateAt(ICmpInst::ICMP_UGE,
         evolution.getSCEV(a),evolution.getSCEV(b),context.at)) return true;
     return false;
+  }
+  llvm::Value *lowRemainder(llvm::Value *value, unsigned width) {
+    using namespace llvm;
+    if (auto *ext=dyn_cast<ZExtInst>(value)) value=ext->getOperand(0);
+    auto *op=dyn_cast<BinaryOperator>(value);
+    if (!op || op->getOpcode()!=Instruction::And) return nullptr;
+    for (unsigned i=0;i<2;++i) {
+      auto *mask=constant(op->getOperand(i));
+      if (!mask || mask->getZExtValue()!=width-1) continue;
+      Value *base=op->getOperand(1-i);
+      if (auto *trunc=dyn_cast<TruncInst>(base)) {
+        if (trunc->getSrcTy()->isIntegerTy(64) && bits(base)>=llvm::Log2_32(width))
+          base=trunc->getOperand(0);
+      }
+      if (bits(base)==64) return base;
+    }
+    return nullptr;
+  }
+  llvm::Value *scaled(llvm::Value *value, unsigned scale) {
+    using namespace llvm;
+    auto *op=dyn_cast<BinaryOperator>(value);
+    if (!op || bits(value)!=64) return nullptr;
+    if (op->getOpcode()==Instruction::Mul)
+      for (unsigned i=0;i<2;++i)
+        if (auto *c=constant(op->getOperand(i));c && c->getZExtValue()==scale)
+          return op->getOperand(1-i);
+    if (op->getOpcode()==Instruction::Shl)
+      if (auto *c=constant(op->getOperand(1));c && c->getZExtValue()==llvm::Log2_32(scale))
+        return op->getOperand(0);
+    return nullptr;
+  }
+  llvm::CallBase *repCall(llvm::Value *value, unsigned width) {
+    using namespace llvm;
+    auto *call=dyn_cast<CallBrInst>(value);
+    if (!call || bits(value)!=64 || call->arg_size()!=3 ||
+        call->hasOperandBundles() || call->getNumIndirectDests()!=1 ||
+        !call->getArgOperand(0)->getType()->isPointerTy() ||
+        !call->getArgOperand(1)->getType()->isPointerTy() ||
+        bits(call->getArgOperand(2))!=64) return nullptr;
+    auto found=repWidths.find(koperationFunction(*call));
+    return found!=repWidths.end() && found->second==width ? call : nullptr;
+  }
+  // tail(x,W)+W*r <= x, where the real descriptor supplies r<=x/W.
+  // Require the exact non-wrapping quotient footprint, not a guessed result.
+  llvm::Value *reconstructedBase(llvm::Value *value) {
+    using namespace llvm;
+    auto *add=dyn_cast<BinaryOperator>(value);
+    if (!add || add->getOpcode()!=Instruction::Add || bits(value)!=64) return nullptr;
+    for (unsigned width : {8U}) for (unsigned i=0;i<2;++i) {
+      Value *remaining=scaled(add->getOperand(i),width);
+      Value *base=lowRemainder(add->getOperand(1-i),width);
+      auto *call=remaining ? repCall(remaining,width) : nullptr;
+      Value *quotient=call ? call->getArgOperand(2) : nullptr;
+      auto *shift=dyn_cast_or_null<BinaryOperator>(quotient);
+      auto *amount=shift ? constant(shift->getOperand(1)) : nullptr;
+      if (base && shift && shift->getOpcode()==Instruction::LShr && amount &&
+          amount->getZExtValue()==Log2_32(width) && shift->getOperand(0)==base)
+        return base;
+    }
+    return nullptr;
   }
   bool bounded(llvm::Value *value, Context context) {
     using namespace llvm;
@@ -183,6 +251,8 @@ class UnsignedRemainingCountProof {
       return bounded(cast<Instruction>(value)->getOperand(0),context);
     if (auto *select=dyn_cast<SelectInst>(value))
       return bounded(select->getTrueValue(),context) && bounded(select->getFalseValue(),context);
+    if (auto *base=reconstructedBase(value)) return bounded(base,context);
+    if (auto *call=repCall(value,1)) return bounded(call->getArgOperand(2),context);
     uint64_t decrement=0;
     if (auto *source=negativeAdd(value,decrement)) {
       if (!atLeast(source,decrement,context)) return fail("negative add may underflow");
@@ -219,7 +289,15 @@ public:
       llvm::LazyValueInfo &ranges, llvm::ScalarEvolution &evolution,
       llvm::DominatorTree &dominators):function(function),input(input),ranges(ranges),
       evolution(evolution),dominators(dominators) {
-
+    if (auto *bindings=function.getParent()->getNamedMetadata("ebpfos.koperation.bindings"))
+      for (llvm::MDNode *binding:bindings->operands()) {
+        auto *name=binding->getNumOperands()==2 ? llvm::dyn_cast<llvm::MDString>(binding->getOperand(0)) : nullptr;
+        auto *id=name ? llvm::mdconst::dyn_extract<llvm::ConstantInt>(binding->getOperand(1)) : nullptr;
+        if (name && id && id->getType()->isIntegerTy(32)) {
+          if (name->getString()=="fault_rep_movsb") repWidths[id->getZExtValue()]=1;
+          if (name->getString()=="fault_rep_movsq") repWidths[id->getZExtValue()]=8;
+        }
+      }
   }
   bool holds() {
     work=0;refusal.clear();active.clear();lowerActive.clear();

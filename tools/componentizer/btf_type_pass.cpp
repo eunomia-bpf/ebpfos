@@ -32,6 +32,7 @@
 #include "idioms/container_argument_contracts.h"
 #include "idioms/typed_scalar_store_widths.h"
 #include "idioms/typed_memory_fields.h"
+#include "idioms/percpu_store_footprint.h"
 #include "idioms/percpu_symbol_types.h"
 #include "idioms/optional_record_writers.h"
 #include "idioms/object_writes.h"
@@ -49,7 +50,7 @@
 #include "idioms/fixed_memory_equality.h"
 #include "idioms/pointer_exchange_values.h"
 #include "idioms/user_address_values.h"
-#include "plan/asm_call_metadata.h"
+#include "plan/koperation_result.h"
 #include "native_set/declarations.h"
 #include "native_set/source_abi_views.h"
 #include "native_set/call_declarations.h"
@@ -64,6 +65,7 @@
 #include "native_set/memory_effects.h"
 #include "native_set/stock_helper_reads.h"
 #include "native_set/stock_current_task_reads.h"
+#include "native_set/cpu_pointer_reads.h"
 #include "native_set/read_globals.h"
 #include "native_set/global_declarations.h"
 #include "native_set/object_arguments.h"
@@ -107,9 +109,9 @@ using ebpfos::readonly_arguments::noPointerEscape;
 using ebpfos::readonly_arguments::scalarMemoryReads;
 using ebpfos::readonly_arguments::memoryPointeeABI;
 
-// Preserve the ordinary CPU helper's declared object layout.
+// Result of the producer's native KOperation FUNC, not a debug-type guess.
 // Only r0 (including extractvalue 0 from tied-register outputs) carries it.
-static std::optional<Address> sourceCpuPointerResult(ImageTypes &types, Instruction &value) {
+static std::optional<Address> koperationResult(ImageTypes &types, Instruction &value) {
   if (auto *call=dyn_cast<CallInst>(&value);call && !call->isInlineAsm() &&
       call->getType()->isPointerTy() && call->arg_size()==1) {
     auto *callee=dyn_cast<ConstantExpr>(call->getCalledOperand());
@@ -126,7 +128,20 @@ static std::optional<Address> sourceCpuPointerResult(ImageTypes &types, Instruct
       }
     }
   }
-  return std::nullopt;
+  unsigned id=ebpfos::koperationFunction(value);
+  auto *function=types.image.type(id);
+  if (!id || !function || !btf_is_func(function) ||
+      types.functionSignatureTags.count(id))return std::nullopt;
+  auto *signature=types.image.type(function->type);
+  if (!signature || !btf_is_func_proto(signature))return std::nullopt;
+  auto *result=types.image.type(types.image.strip(signature->type,false));
+  if (!result || !btf_is_ptr(result))return std::nullopt;
+  // Preserve contracts we cannot interpret instead of erasing TYPE_TAGs.
+  unsigned target=types.image.strip(result->type,false);
+  auto *record=types.image.type(target);
+  if (!target || !record || btf__resolve_size(types.image.data,target)<=0 || btf_is_type_tag(record) || btf_is_fwd(record) ||
+      types.declarationTags.count(target) || !types.addressValue(value.getType()))return std::nullopt;
+  return Address{result->type,0};
 }
 
 using ebpfos::DebugTypes;
@@ -724,6 +739,8 @@ struct NativeSet : PassInfoMixin<NativeSet> {
     const char *imagePath=std::getenv("EBPFOS_TYPE_BTF");
     if (!imagePath)report_fatal_error("ebpfos-native-set requires EBPFOS_TYPE_BTF");
     ImageTypes types(imagePath,module.getDataLayout());
+    unsigned nativePointerReads=ebpfos::native_set::importNativeCpuPointerReads(module,list,types,imagePath);
+    if(nativePointerReads)outs()<<"{\"native_cpu_pointer_reads\":"<<nativePointerReads<<"}\n";
     unsigned nativeIdentities=ebpfos::native_set::importNativeGlobalIdentities(module,types,
         [&](Type *type,unsigned id){return matchesStorage(types,type,id);},
         imagePath);
@@ -978,7 +995,7 @@ struct NativeSet : PassInfoMixin<NativeSet> {
         return PreservedAnalyses::none();
       }
       if(inlineRefusals)outs()<<"{\"native_inline_frames\":0,\"native_inline_refusals\":"<<inlineRefusals<<"}\n";
-      return discardedAddressability || nativeDataDescriptions ? PreservedAnalyses::none() : PreservedAnalyses::all();
+      return discardedAddressability || nativeDataDescriptions || nativePointerReads ? PreservedAnalyses::none() : PreservedAnalyses::all();
     }
     ebpfos::native_set::NativeMemoryEffects nativeEffects(imagePath);
     if(!module.getNamedMetadata("llvm.dbg.cu"))
@@ -1401,6 +1418,47 @@ static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned po
         // contract. Forwarding an object does not make it a callable pointer.
       } else if (isa<BitCastInst>(instruction) || isa<FreezeInst>(instruction)) {
         if (!enter(instruction,state.object,state.source,state.offset,state.layout))return false;
+      } else if (auto *bits=dyn_cast<PtrToIntInst>(instruction)) {
+        // Linux's scalar assembly ABI can carry a pointer unchanged into a
+        // typed CPU slot. That consumer requires a BTF pointer at the compiled
+        // entry, even when the source never dereferences this argument. This
+        // is an incoming typed-object requirement, not a scalar-to-pointer
+        // conversion or a lifetime fact. Every call and store remains checked.
+        if (state.value!=&argument || state.offset || !bits->getType()->isIntegerTy(64) ||
+            types.layout.getPointerSizeInBits(0)!=64 ||
+            types.layout.isNonIntegralAddressSpace(0) || bits->use_empty())return false;
+        for (Use &use:bits->uses()) {
+          if (isa<DbgInfoIntrinsic>(use.getUser()))continue;
+          auto *call=dyn_cast<CallInst>(use.getUser());
+          unsigned id=call ? ebpfos::koperationFunction(*call):0;
+          auto *native=types.image.type(id);
+          auto memory=call ? ebpfos::percpuStoreFootprint(*call,types.image):std::nullopt;
+          auto *record=call ? ebpfos::existingKoperationMetadata(*call,"ebpfos.koperation.percpu-cmpxchg"):nullptr;
+          auto *width=record && record->getNumOperands()==2 ? mdconst::dyn_extract<ConstantInt>(record->getOperand(0)):nullptr;
+          auto *offset=width ? mdconst::dyn_extract<ConstantInt>(record->getOperand(1)):nullptr;
+          auto *root=call && call->arg_size()==3 ? dyn_cast<GlobalVariable>(call->getArgOperand(0)):nullptr;
+          auto area=ebpfos::cpuAreaView(types.image);
+          if (!native || !btf_is_func(native) ||
+              types.image.name(id)!="bpf_ebpfos_kop_percpu_area_cmpxchg64" ||
+              !memory || memory->bytes!=8 || !width || width->getZExtValue()!=64 ||
+              !offset || !root || root->getName()!="__percpu_area" || !area ||
+              !call->isArgOperand(&use) || call->getArgOperandNo(&use)!=1)return false;
+          // Before image binding, the effect names a source symbol and an
+          // in-object addend. Its pointer-slot type cannot depend on where
+          // that object happens to sit in the Native CPU area.
+          unsigned object=area->type;
+          uint64_t displacement=offset->getZExtValue();
+          if (auto *source=call->getMetadata("ebpfos.koperation.percpu-source"))
+            if (auto *name=dyn_cast<MDString>(source->getOperand(0))) {
+              auto variables=types.image.find(BTF_KIND_VAR,name->getString());
+              object=variables.empty() ? 0:types.image.type(variables.front())->type;
+              displacement=mdconst::extract<ConstantInt>(source->getOperand(1))->getZExtValue();
+            }
+          auto field=types.field(object,displacement,8);
+          if (!field || !types.equivalent(types.image.strip(*field,false),
+                                         types.image.strip(pointer,false)))return false;
+        }
+        publication=true;
       } else return false;
     }
   }
@@ -1911,7 +1969,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     auto &context=module.getContext();DIBuilder debug(module,true);
     auto *file=debug.createFile("matching-image-btf",".");
     DebugTypes imported(types,debug,file), declarations(types,debug,file,true);
-    DICompileUnit *unit=nullptr;unsigned recovered=0,imports=0,values=0,fields=0,containers=0,integerPointers=0,sourceCpuReturns=0;
+    DICompileUnit *unit=nullptr;unsigned recovered=0,imports=0,values=0,fields=0,containers=0,integerPointers=0,koperationReturns=0;
     unsigned fieldMemoryOperations=0;
     unsigned enums=completeForwardEnums(module,types,imported);
     ebpfos::markContainerArguments(module);
@@ -2008,8 +2066,8 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
       DenseMap<Value *,Address> facts;DenseMap<Value *,Address> expected;
       for (auto &global:globalFacts)facts[global.first]=global.second;
       for (Instruction &instruction:instructions(function))
-        if (auto fact=sourceCpuPointerResult(types,instruction)) {
-          facts[&instruction]=*fact;++sourceCpuReturns;
+        if (auto fact=koperationResult(types,instruction)) {
+          facts[&instruction]=*fact;++koperationReturns;
         }
       DenseMap<Value *,Address> descriptions;
       SmallPtrSet<Value *,16> ambiguous;
@@ -2241,7 +2299,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
         {"integer_pointer_values",integerPointers},{"loop_pointer_values",loopPointers},
         {"field_accesses",fields},{"container_relations",containers},
         {"field_memory_operations",fieldMemoryOperations},
-        {"call_parameters",callTypes},{"unused_pointer_operands",unused},{"source_cpu_pointer_results",sourceCpuReturns},
+        {"call_parameters",callTypes},{"unused_pointer_operands",unused},{"koperation_pointer_results",koperationReturns},
         {"instruction_reader_contracts",instructionReaders},
         {"container_argument_contracts",containerArguments},
         {"indexed_object_arguments",indexedObjects},

@@ -233,7 +233,7 @@ inline std::optional<AssemblyMemoryEffects> assemblyMemoryEffectsFromSource(llvm
   MCContext context(triple,assemblyInfo.get(),registers.get(),subtarget.get(),&source,&options);
   std::unique_ptr<MCObjectFileInfo> objectInfo(target->createMCObjectFileInfo(context,false));
   context.setObjectFileInfo(objectInfo.get());
-  native_mc::EncodingStreamer streamer(context,*instructions,*target);
+  koperation_data::EncodingStreamer streamer(context,*instructions,*target);
   std::unique_ptr<MCAsmParser> parser(createMCAsmParser(source,context,streamer,*assemblyInfo));
   std::unique_ptr<MCTargetAsmParser> targetParser(target->createMCAsmParser(*subtarget,*parser,*instructions,options));
   parser->setTargetParser(*targetParser);
