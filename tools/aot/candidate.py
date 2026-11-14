@@ -37,13 +37,14 @@ FAILURE_MARKS = ('BUG:', 'Oops:', 'Kernel panic', 'general protection fault')
 
 
 def _probe():
-    """The smallest payload that proves the image reaches userspace: one static
-    binary that records its kernel version and prints the completion mark the
-    other guests print. `guest()` builds init itself; `launch` is the script it
-    runs there, and `files` is {name in the guest fs: host path}."""
+    """What the candidate image must reach: userspace, a mounted /output, and a
+    program that ran. `guest()` writes the guest's own init, which runs this
+    launch, then exports /output and prints the completion mark itself - so the
+    launch must not power off, or the export never happens (job 835, 2026-11-14).
+    `files` maps a name in the guest filesystem to a host path."""
     script = ('/bin/busybox cat /proc/version > /output/version\n'
-              '/bin/busybox echo RT_COMPONENT_COMPLETE\n'
-              '/bin/busybox poweroff -f\n')
+              '/bin/busybox cat /proc/cpuinfo > /output/cpuinfo\n'
+              '/bin/busybox nproc > /output/nproc\n')
     return script, {}
 
 
@@ -64,7 +65,9 @@ def boot(stage, raw, *, memory_mib=2048, timeout_seconds=600, cpus=4):
     except RuntimeError as error:
         passed = False
         serial = str(error)
-    logs = sorted(out.glob('run-serial.log*')) if out.is_dir() else []
+    # guest() packs the serial transcript as <label>-serial.log.gz beside the label
+    # directory; read what it actually wrote, not a guessed name.
+    logs = sorted(out.glob('*-serial.log*')) if out.is_dir() else []
     body = ''
     for log in logs:
         if log.suffix == '.gz':
