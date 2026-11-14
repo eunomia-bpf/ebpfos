@@ -24,21 +24,36 @@ the most expensive kind of wrong answer, because it looks like a negative result
 
 ## The fix
 
-Run each side in a subshell, where `$$` is that subshell's own pid:
+Use a child **process**, not a subshell. `$$` is the parent shell's pid in a
+subshell, in every shell involved here, so the subshell form below does NOT fix
+anything (measured 2026-11-14 on the host):
 
 ```sh
-read_trace() {
-  side=$1
-  ( echo $$ > /sys/fs/cgroup/$side/cgroup.procs; ... reads ... )
+sh -c '( echo "$$" )'          # parent pid
+bash -c '( echo "$$" )'        # parent pid
+busybox sh -c '( echo "$$" )'  # parent pid
+```
+
+dash and busybox ash have no `BASHPID`; bash does, and it is the only one of the
+three that can name a subshell's pid. A child shell is a real process, so:
+
+```sh
+join_and_read() {
+  side=$1; trace=$2
+  busybox sh -c 'echo $$ > /sys/fs/cgroup/$1/cgroup.procs; \
+                 exec ./probe "$2"' sh "$side" "$trace" &
 }
 ```
 
-The background job's `$!` is the subshell, and `$$` inside it names the reader
-that will do the work. One process per side, each joined once.
+`exec` matters: it replaces the shell with the probe while keeping the pid, so
+the probe runs inside the cgroup the shell just joined. Without `exec` the pid
+that joined is the shell's and the probe is a separate child with its own.
 
 ## How to check it without trusting the script
 
-Read back both sides after joining: `/sys/fs/cgroup/<side>/cgroup.procs` must
-contain a different pid for each side, and neither may be the controller's pid.
-If the two files show the same pid, the scope is a single process and every
-comparison drawn from it is void.
+Have the work print the kernel's own answer. A written pid, an existing
+directory and a silent write all looked like success twice (jobs 936, 937: the
+directories existed, the writes returned 0, and `/proc/self/cgroup` still said
+`0::/`). Read back `/proc/self/cgroup` from inside the process doing the work,
+and fail the run when the two sides name the same scope. Anything weaker than
+that let a cgroup-against-itself comparison look like a negative result.
