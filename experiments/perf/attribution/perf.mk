@@ -13,3 +13,9 @@ perf-pairs:
 .PHONY: perf-register-pressure
 perf-register-pressure:
 	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/stackuse.py --units $(T)/units --entries $(T)/inputs/usecases/specialization/specialized/package/entries.json --codegen $(T)/compiler/bpf-codegen --out $(T)/raw/attribution/$(PERF_RUN)/register-pressure
+
+# CORE supplies application binaries in the shared guest base; no build here.
+PERF_DATABASE ?= postgres
+.PHONY: perf-applications
+perf-applications:
+	$(PYTHON) experiments/perf/attribution/applications.py --tree $(T) --run $(PERF_RUN)-applications --pairs 10 --cpus 0-3 --database $(PERF_DATABASE)

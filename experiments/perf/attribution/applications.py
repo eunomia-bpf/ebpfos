@@ -1,0 +1,272 @@
+"""Steady-state application costs on ten alternating Native/compiled pairs.
+
+Clients and servers share four guest vCPUs; all data is on tmpfs. These are
+end-to-end CPU/cache costs, not storage-device throughput.
+Application executables come from CORE's shared guest base. This driver builds
+no application or image. Rates use Native/compiled; latencies use compiled/Native,
+so cost ratios above one always mean a slowdown. Raw rates remain available.
+"""
+import argparse
+import csv
+import gzip
+import json
+import re
+import statistics
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
+from experiments.perf.attribution.run import record_inputs
+from tools.kvm_guest import guest
+
+SETUP = '''exec 2>/output/controller.stderr
+set -e
+/bin/busybox mkdir -p /tmp /dev/shm
+/bin/busybox mount -t tmpfs none /tmp
+/bin/busybox mount -t tmpfs none /dev/shm
+/bin/busybox chmod 1777 /tmp /dev/shm
+'''
+NGINX = '''
+command -v nginx > /output/nginx.path
+command -v wrk > /output/wrk.path
+nginx -V > /output/nginx.version 2>&1
+/bin/busybox sha256sum "$(command -v nginx)" "$(command -v wrk)" >> /output/application-sha256.txt
+mkdir -p /tmp/nginx/html /tmp/nginx/logs
+/bin/busybox dd if=/dev/zero of=/tmp/nginx/html/index.html bs=4096 count=1 2>/dev/null
+cat > /tmp/nginx/nginx.conf <<'CONF'
+worker_processes 4;
+pid /tmp/nginx/nginx.pid;
+error_log /tmp/nginx/logs/error.log warn;
+events { worker_connections 1024; }
+http { access_log off; sendfile on;
+server { listen 127.0.0.1:8080; location / { root /tmp/nginx/html; } } }
+CONF
+nginx -p /tmp/nginx/ -c /tmp/nginx/nginx.conf
+wrk --latency -t4 -c32 -d@WARM@s http://127.0.0.1:8080/ > /output/nginx-warm.txt 2>&1
+wrk --latency -t4 -c32 -d@DURATION@s http://127.0.0.1:8080/ > /output/nginx.txt 2>&1
+cat /tmp/nginx/nginx.pid > /output/nginx.pid
+nginx -p /tmp/nginx/ -c /tmp/nginx/nginx.conf -s quit
+'''
+REDIS = '''
+for app in redis-server redis-cli redis-benchmark; do command -v "$app"; done > /output/redis.paths
+redis-server --version > /output/redis.version
+/bin/busybox sha256sum "$(command -v redis-server)" "$(command -v redis-cli)" "$(command -v redis-benchmark)" >> /output/application-sha256.txt
+mkdir -p /tmp/redis
+redis-server --bind 127.0.0.1 --port 6379 --save '' --appendonly no --daemonize yes --pidfile /tmp/redis/server.pid --dir /tmp/redis --io-threads 4 --io-threads-do-reads yes
+for attempt in $(seq 1 100); do
+  if redis-cli -h 127.0.0.1 -p 6379 ping > /output/redis.ready 2>/output/redis-ready.stderr; then break; fi
+  sleep 0.05
+done
+grep -qx PONG /output/redis.ready
+redis-benchmark -h 127.0.0.1 -p 6379 --threads 4 -t set,get -n 100000 -c 32 -r 100000 -d 256 --csv > /output/redis-warm.csv 2>/output/redis-warm.stderr
+redis-benchmark -h 127.0.0.1 -p 6379 --threads 4 -t set,get -n @REQUESTS@ -c 32 -r 100000 -d 256 --csv > /output/redis.csv 2>/output/redis.stderr
+redis-cli -h 127.0.0.1 -p 6379 shutdown nosave
+'''
+POSTGRES = '''
+for app in initdb pg_ctl pgbench; do command -v "$app"; done > /output/database.paths
+pgbench --version > /output/database.version
+/bin/busybox sha256sum "$(command -v initdb)" "$(command -v pg_ctl)" "$(command -v pgbench)" "$(command -v postgres)" >> /output/application-sha256.txt
+mkdir -p /tmp/pg/data /tmp/pg/socket
+chown -R postgres /tmp/pg
+su -s /bin/sh -c 'initdb -D /tmp/pg/data --no-locale -A trust' postgres > /output/database-init.txt 2>&1
+su -s /bin/sh -c 'pg_ctl -D /tmp/pg/data -l /tmp/pg/server.log -o "-k /tmp/pg/socket -h 127.0.0.1 -c shared_buffers=128MB" -w start' postgres > /output/database-start.txt 2>&1
+pgbench -i -s1 -h /tmp/pg/socket -U postgres postgres > /output/database-prepare.txt 2>&1
+pgbench -n -M prepared -c16 -j4 -T@WARM@ -h /tmp/pg/socket -U postgres postgres > /output/database-warm.txt 2>&1
+pgbench -n -M prepared -c16 -j4 -T@DURATION@ -r -l --log-prefix=/tmp/pgbench -h /tmp/pg/socket -U postgres postgres > /output/database.txt 2>/output/database.stderr
+cat /tmp/pg/data/postmaster.pid > /output/postgres.pid
+su -s /bin/sh -c 'pg_ctl -D /tmp/pg/data -m fast -w stop' postgres > /output/database-stop.txt 2>&1
+cp /tmp/pg/server.log /output/database-server.log
+for log in /tmp/pgbench.*; do cp "$log" /output/; done
+'''
+SQLITE = '''
+command -v sqlite3 > /output/database.paths
+sqlite3 --version > /output/database.version
+/bin/busybox sha256sum "$(command -v sqlite3)" >> /output/application-sha256.txt
+for client in 0 1 2 3; do
+  sqlite3 /tmp/sqlite-$client.db > /output/database-prepare-$client.txt <<'SQL'
+.bail on
+PRAGMA journal_mode=WAL;
+CREATE TABLE kv(id INTEGER PRIMARY KEY, value TEXT);
+WITH RECURSIVE n(x) AS (VALUES(0) UNION ALL SELECT x+1 FROM n WHERE x<999)
+INSERT INTO kv SELECT x, printf('%064d',x) FROM n;
+BEGIN; UPDATE kv SET value=printf('%064d',id+1); COMMIT;
+SQL
+done
+read start _ < /proc/uptime
+pids=''
+for client in 0 1 2 3; do
+  sqlite3 /tmp/sqlite-$client.db < /sqlite-work.sql > /output/database-client-$client.txt 2>&1 &
+  pids="$pids $!"
+done
+for pid in $pids; do wait "$pid"; done
+read end _ < /proc/uptime
+echo "400000 $start $end" > /output/database-elapsed.txt
+for client in 0 1 2 3; do sqlite3 /tmp/sqlite-$client.db 'PRAGMA integrity_check;' > /output/database-integrity-$client.txt; done
+'''
+
+
+def sqlite_work():
+    # 4,000 full-synchronous transactions, 25 writes each, per client.
+    lines = ['.bail on', 'PRAGMA synchronous=FULL;']
+    for transaction in range(4000):
+        lines.append('BEGIN IMMEDIATE;')
+        lines.extend("UPDATE kv SET value='%064d' WHERE id=%d;" %
+                     (transaction, (transaction*25+item) % 1000) for item in range(25))
+        lines.append('COMMIT;')
+    return '\n'.join(lines)+'\n'
+
+
+def launch_for(apps, database, warm, duration, requests):
+    selected = {'nginx': NGINX, 'redis': REDIS,
+                'database': POSTGRES if database == 'postgres' else SQLITE}
+    text = SETUP+'\n'.join(selected[app] for app in apps)
+    text += '\necho done > /output/done\ndmesg > /output/dmesg\n'
+    return text.replace('@WARM@', str(warm)).replace('@DURATION@', str(duration)).replace('@REQUESTS@', str(requests))
+
+
+def read(raw, name):
+    return gzip.decompress((raw/(name+'.gz')).read_bytes()).decode()
+
+
+def parse(raw, apps, database):
+    if read(raw, 'done').strip() != 'done':
+        raise ValueError('application guest did not complete')
+    rows = {}
+    def add(name, value, unit, rate=False):
+        if not value > 0:
+            raise ValueError('nonpositive application result: '+name)
+        rows[name] = dict(value=value, unit=unit, rate=rate)
+    if 'nginx' in apps:
+        text = read(raw, 'nginx.txt')
+        errors = re.search(r'Socket errors: connect (\d+), read (\d+), write (\d+), timeout (\d+)', text)
+        http = re.search(r'Non-2xx or 3xx responses: (\d+)', text)
+        if (errors and any(int(v) for v in errors.groups())) or (http and int(http[1])):
+            raise ValueError('nginx benchmark reports request errors')
+        add('nginx.requests', float(re.search(r'Requests/sec:\s+([\d.]+)', text)[1]), 'requests/s', True)
+        p99 = re.search(r'^\s*99%\s+([\d.]+)(us|ms|s)\b', text, re.M)
+        add('nginx.p99', float(p99[1])*{'us':0.001,'ms':1,'s':1000}[p99[2]], 'ms')
+    if 'redis' in apps:
+        if read(raw, 'redis.ready').strip() != 'PONG':
+            raise ValueError('redis readiness failed')
+        redis_text=read(raw,'redis.csv')
+        if re.search(r'Error from server|error:', redis_text+'\n'+read(raw,'redis.stderr'),re.I):
+            raise ValueError('redis benchmark error')
+        for row in csv.reader(redis_text.splitlines()):
+            if row and row[0] in ('SET', 'GET'):
+                mode = 'redis.'+row[0].lower()
+                add(mode, float(row[1]), 'requests/s', True)
+                if len(row) >= 8:
+                    add(mode+'.p99', float(row[6]), 'ms')
+        if not all('redis.'+mode in rows for mode in ('set', 'get')):
+            raise ValueError('redis SET or GET result missing')
+    if 'database' in apps:
+        if database == 'postgres':
+            text = read(raw, 'database.txt')
+            failures = re.search(r'number of failed transactions:\s*(\d+)', text)
+            if (failures and int(failures[1])) or re.search(r'ERROR|FATAL', read(raw,'database.stderr')):
+                raise ValueError('pgbench transaction failure')
+            add('postgres.transactions', float(re.findall(r'^tps = ([\d.]+)', text,re.M)[-1]), 'transactions/s', True)
+            add('postgres.latency', float(re.search(r'latency average = ([\d.]+) ms',text)[1]), 'ms')
+            latencies=[]
+            for logfile in raw.glob('pgbench.*.gz'):
+                with gzip.open(logfile,'rt') as stream:
+                    for line in stream:
+                        columns=line.split()
+                        if len(columns)<3 or not columns[2].isdigit():
+                            raise ValueError('failed or malformed pgbench transaction log')
+                        latencies.append(int(columns[2])/1000)
+            if not latencies:
+                raise ValueError('pgbench transaction latency log missing')
+            latencies.sort()
+            add('postgres.p99',latencies[(99*len(latencies)+99)//100-1],'ms')
+        else:
+            for client in range(4):
+                if read(raw, 'database-integrity-'+str(client)).strip() != 'ok':
+                    raise ValueError('SQLite integrity failure')
+            count,start,end = read(raw, 'database-elapsed.txt').split()
+            add('sqlite.updates', int(count)/(float(end)-float(start)), 'updates/s', True)
+    return rows
+
+
+def checkpoint(raw, rows):
+    groups = {}
+    for row in rows:
+        groups.setdefault(row['mode'], []).append(row)
+    with (raw/'pairs.csv').open('w',newline='') as stream:
+        writer=csv.DictWriter(stream,fieldnames=list(rows[0]),lineterminator='\n')
+        writer.writeheader();writer.writerows(rows)
+    summary=[]
+    for mode,samples in sorted(groups.items()):
+        ratios=[r['cost_ratio'] for r in samples]
+        summary.append(dict(mode=mode,pairs=len(samples),unit=samples[0]['unit'],
+                            cost_ratio_median=statistics.median(ratios),cost_ratio_min=min(ratios),cost_ratio_max=max(ratios)))
+    (raw/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+    return summary
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--tree',type=Path,required=True)
+    parser.add_argument('--run',required=True)
+    parser.add_argument('--pairs',type=int,default=10)
+    parser.add_argument('--cpus',default='0-3')
+    parser.add_argument('--apps',nargs='+',choices=('nginx','redis','database'),default=['nginx','redis','database'])
+    parser.add_argument('--database',choices=('postgres','sqlite'),default='postgres')
+    parser.add_argument('--duration',type=int,default=30)
+    parser.add_argument('--warmup',type=int,default=5)
+    parser.add_argument('--redis-requests',type=int,default=1000000)
+    parser.add_argument('--base-receipt',type=Path,help='CORE guest-userspace build receipt to retain with inputs')
+    parser.add_argument('--summarize-only',action='store_true')
+    args=parser.parse_args()
+    if min(args.pairs,args.duration,args.warmup,args.redis_requests)<=0:
+        parser.error('pair and workload counts must be positive')
+    tree=args.tree.resolve();raw=tree/'raw/attribution'/args.run
+    raw.mkdir(parents=True,exist_ok=True)
+    if not args.summarize_only and any(raw.iterdir()):
+        parser.error('run directory contains prior data; choose a new run name')
+    subprocess.run(['taskset','-cp',args.cpus,str(__import__('os').getpid())],check=True,stdout=subprocess.DEVNULL)
+    files={}
+    if not args.summarize_only:
+        launch=launch_for(args.apps,args.database,args.warmup,args.duration,args.redis_requests)
+        subprocess.run(['bash','-n'],input=launch,text=True,check=True)
+        (raw/'launch.sh').write_text(launch)
+        if 'database' in args.apps and args.database=='sqlite':
+            sql=raw/'sqlite-work.sql';sql.write_text(sqlite_work());files['sqlite-work.sql']=sql
+        extra=[Path(__file__),raw/'launch.sh',*files.values()]
+        if args.base_receipt:
+            extra.append(args.base_receipt)
+        record_inputs(tree,raw,args.cpus,extra=extra)
+    cycles=sorted(int(p.name[5:]) for p in raw.glob('cycle*') if p.is_dir() and p.name[5:].isdigit()) if args.summarize_only else range(args.pairs)
+    rows=[]
+    for cycle in cycles:
+        arms={};order=('native','aot') if cycle%2==0 else ('aot','native')
+        for image in order:
+            out=raw/('cycle'+str(cycle))/image
+            out.mkdir(parents=True,exist_ok=True)
+            if not args.summarize_only:
+                guest(out,out,tree/'inputs'/(image+'.bzImage'),files,launch,image,
+                      memory_mib=2048,timeout_seconds=max(900,args.duration*len(args.apps)+600),staging_root=raw/'staging')
+                metrics=parse(out/image,args.apps,args.database)
+                (out/'metrics.json').write_text(json.dumps(metrics,indent=2)+'\n')
+            arms[image]=json.loads((out/'metrics.json').read_text())
+        native_base=read(raw/('cycle'+str(cycle))/'native/native','application-sha256')
+        aot_base=read(raw/('cycle'+str(cycle))/'aot/aot','application-sha256')
+        if sorted(native_base.splitlines())!=sorted(aot_base.splitlines()):
+            raise ValueError('paired guest application binaries changed')
+        if arms['native'].keys()!=arms['aot'].keys():
+            raise ValueError('paired applications reported different metric sets')
+        for mode,native in sorted(arms['native'].items()):
+            aot=arms['aot'][mode]
+            if (native['unit'],native['rate'])!=(aot['unit'],aot['rate']):
+                raise ValueError('paired application units differ')
+            cost=native['value']/aot['value'] if native['rate'] else aot['value']/native['value']
+            rows.append(dict(pair=cycle,order='-'.join(order),mode=mode,unit=native['unit'],
+                             native=native['value'],aot=aot['value'],rate=native['rate'],cost_ratio=cost))
+        summary=checkpoint(raw,rows)
+        print(json.dumps(dict(completed_pairs=cycle+1,summary=summary)),flush=True)
+
+
+if __name__=='__main__':
+    main()
