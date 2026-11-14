@@ -126,8 +126,15 @@ def configuration_rung(tree):
 
 
 def recipe(tree, rung, jobs, workload_path=None):
-    """The B recipe consumed by tools.eval.measure after make links the image."""
-    rung = configuration_rung(tree) or rung
+    """The B recipe consumed by tools.eval.measure after make links the image.
+
+    A caller that states its rung wins over the tree's record, matching
+    WORKLOAD's default in tools/aot/tree.mk. The tree's record is the fallback
+    for a bare `make boot`. Taking the record first made a job submitted as
+    `RUNG=02-network` publish rung2's numbers under rung4's label, because the
+    label is what names the output directory.
+    """
+    rung = rung or configuration_rung(tree)
     inputs, kernel, exported = tree/'inputs', tree/'kernel', tree/'inputs/export'
     level = LEVELS.index(rung)+1
     workload_path = workload_path or ROOT/'experiments/aot/a3d'/('rung'+str(level))/'config.json'

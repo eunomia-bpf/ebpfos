@@ -24,9 +24,14 @@ JOBS ?= 16
 # The rung and its workload; the recipe depends on both (audit 2026-11-07 F28).
 # The tree's own recipe records the configuration it holds, and the measurement
 # command publishes by that record; RUNG is set when a tree is (re)configured.
+# A job that states RUNG wins over the tree's record: `make ... RUNG=02-network
+# boot` on a tree that records 04-isolation used to boot rung4's workload while
+# the recipe line said --rung 02-network, so the numbers were published under a
+# configuration the workload never ran. A bare `make boot` still uses the
+# tree's recorded rung.
 RUNG ?=
 TREE_RUNG = $(shell $(PYTHON) -m tools.aot.tree rung --tree $(T))
-WORKLOAD ?= experiments/aot/a3d/rung$(patsubst 0%,%,$(firstword $(subst -, ,$(or $(TREE_RUNG),$(RUNG)))))/config.json
+WORKLOAD ?= experiments/aot/a3d/rung$(patsubst 0%,%,$(firstword $(subst -, ,$(or $(RUNG),$(TREE_RUNG)))))/config.json
 KERNEL ?= kernel
 IN := $(T)/inputs
 RAW := $(T)/raw
