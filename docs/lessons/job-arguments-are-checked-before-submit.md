@@ -48,3 +48,21 @@ and its existing fixture's backend/input assumptions were repaired.
 - Treat a sub-second failure as a submission defect and read `worker.log` in the
   trial directory. A real boot failure leaves a serial log; an argument failure
   leaves a traceback and no guest.
+
+## An environment default silently changes the work (CONFIGS, 2026-11-14)
+
+The same check applies to a default that comes from the tree's *current* state, not
+from the job's own arguments. `tools/aot/tree.mk` computes
+
+```
+WORKLOAD ?= experiments/aot/a3d/rung$(... $(or $(TREE_RUNG),$(RUNG)))/config.json
+```
+
+so `WORKLOAD` falls back to the rung the *tree* recorded, and `TREE_RUNG` wins over
+the `RUNG=` the job passes. A CONFIGS job submitted as `RUNG=02-network ... boot`
+therefore boots the network image with the isolation configuration's workload, and
+nothing in the job's own command line shows it. The dry-run does:
+`make -n boot` printed `--workload experiments/aot/a3d/rung4/config.json` for
+`RUNG=02-network`, which is how this was caught before the 00:00 UTC window was
+spent. Pass `WORKLOAD=<the configuration's own rung config>` explicitly whenever the
+job changes the configuration; the recipe is then the one the numbers belong to.
