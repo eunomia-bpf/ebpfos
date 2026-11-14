@@ -722,6 +722,7 @@ def jit_tier_bytes(tree, output, limit=20):
     needed = {line.split('\t')[0] for line in selected} | {line.split('\t')[4] for line in selected}
     supplied = {name: path for name, path in files.items() if name in needed}
     supplied['image.tsv'] = subset
+    supplied['image_export'] = tree/'inputs/exporter/image_export'
     guest(output/'staging', output, tree/'inputs/native.bzImage', supplied,
           '/image_export --dump-jited-pair /image.tsv /output/objects '
           '> /output/export.stdout 2> /output/export.stderr\n'
