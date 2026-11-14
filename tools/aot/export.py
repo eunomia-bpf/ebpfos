@@ -444,7 +444,12 @@ def export_units(files, args):
                 if capture.exists():
                     shutil.move(capture, args.run/('failed-load-'+str(time.time_ns())))
                 raise
-            fresh_raw = capture/'run'
+            # Keep this guest's own serial and output archives before any
+            # alias below is refreshed: the scratch tree is removed when the
+            # context exits, so the original evidence must move out of it.
+            completed = args.run/('completed-load-'+str(time.time_ns()))
+            shutil.move(capture, completed)
+            capture, fresh_raw = completed, completed/'run'
             rc = int(gzip.decompress((fresh_raw/'export.rc.gz').read_bytes()))
             if rc and not (fresh_raw/'objects/loads.csv.gz').is_file():
                 raise RuntimeError('image_export did not record its load outcomes')

@@ -5,8 +5,9 @@ import subprocess
 from tools.aot.elf import ELF
 
 
-@pytest.mark.parametrize('error,tier,load_tier', [('7', '1', 'trusted'), ('0', '1', 'diagnostic_pass'), ('0', '1', 'trusted')])
-def test_export_errors_raise_recorded_pipeline_bugs(tmp_path, error, tier, load_tier):
+@pytest.mark.parametrize('error,export_rc', [('7', '0'), ('14', '1'), ('0', '0')])
+def test_export_errors_keep_the_function_native_and_report_it(tmp_path, error, export_rc):
+    import csv
     import gzip
     import json
     from runtime.link.pipeline import PipelineBug
@@ -18,24 +19,39 @@ def test_export_errors_raise_recorded_pipeline_bugs(tmp_path, error, tier, load_
     subprocess.run(['clang-18', '-c', source, '-o', native], check=True)
     objects = tmp_path/'raw/run/objects'
     objects.mkdir(parents=True)
-    (objects.parent/'export.rc.gz').write_bytes(gzip.compress(b'0\n'))
-    (objects/'loads.csv.gz').write_bytes(gzip.compress(f'function,tier,load_error,verified_error\nbody,{load_tier},0,-13\n'.encode()))
+    (objects.parent/'export.rc.gz').write_bytes(gzip.compress(export_rc.encode()+b'\n'))
+    (objects/'loads.csv.gz').write_bytes(gzip.compress(b'function,tier,load_error,verified_error\nbody,trusted,0,-13\n'))
     (objects/'objects.csv.gz').write_bytes(gzip.compress(
-        f'program,index,function,tier,error,file,bytes\nentry,0,body,{tier},{error},body.o,3\n'.encode()))
-    (objects/'body.o.gz').write_bytes(gzip.compress(b'bad'))
+        f'program,index,function,tier,error,file,bytes\nentry,0,body,1,{error},body.o,3\n'.encode()))
+    (objects/'body.o.gz').write_bytes(gzip.compress(b'bad' if error != '14' else b'bad'))
     output = tmp_path/'output'
-    with pytest.raises(PipelineBug):
-        collect(tmp_path/'raw', output, native, None, None)
-    receipt = json.loads((output/'aot-export.pipeline-bug.json').read_text())
-    assert receipt['outcome'] == 'pipeline_bug'
-    assert not (output/'manifest.json').exists()
+    if error == '0':
+        # An object that exported without errno but cannot be read is still a
+        # pipeline bug: nothing about it is a per-function outcome.
+        with pytest.raises(PipelineBug):
+            collect(tmp_path/'raw', output, native, None, None)
+        assert not (output/'manifest.json').exists()
+        return
+    # One function's export errno keeps that function native; the batch's
+    # other objects stay, and the row names the errno (CONFIGS 8dbda77cd0).
+    # A failed load record (rc 1) then reports the batch after collecting it.
+    if export_rc == '0':
+        assert collect(tmp_path/'raw', output, native, None, None) == []
+        assert not (output/'failures.json').exists()
+    else:
+        with pytest.raises(RuntimeError):
+            collect(tmp_path/'raw', output, native, None, None)
+        assert json.loads((output/'failures.json').read_text()) == [
+            dict(function='body', program='entry', load_error=-int(error),
+                 reason='AOT export errno '+error)]
+    row, = csv.DictReader((output/'functions.csv').open())
+    assert row['load_tier'] == 'native' and row['reason'] == 'export_errno_'+error
 
 
 @pytest.mark.parametrize('jit_error', [False, True])
 def test_actual_jit_export_refusal_keeps_the_native_body(tmp_path, jit_error):
     import csv
     import gzip
-    from runtime.link.pipeline import PipelineBug
     from tools.aot.export import collect
     source = tmp_path/'native.c';source.write_text('int body(void){return 1;}')
     native = tmp_path/'native.o'
@@ -48,12 +64,13 @@ def test_actual_jit_export_refusal_keeps_the_native_body(tmp_path, jit_error):
         'program,index,function,tier,error,file,bytes,jit_error\n'
         f'entry-0,0,body,1,95,,0,{int(jit_error)}\n').encode()))
     output = tmp_path/'output'
-    if jit_error:
-        assert collect(tmp_path/'raw', output, native, None, None) == []
-        row, = csv.DictReader((output/'functions.csv').open())
-        assert row['load_tier'] == 'native' and row['reason'] == 'jit_export_errno_95'
-    else:
-        with pytest.raises(PipelineBug):collect(tmp_path/'raw', output, native, None, None)
+    # A JIT export errno keeps the function on its native body. Without that
+    # recorded errno an errored export is still a per-function outcome: the
+    # batch keeps its other objects and names this one (CONFIGS 8dbda77cd0).
+    assert collect(tmp_path/'raw', output, native, None, None) == []
+    row, = csv.DictReader((output/'functions.csv').open())
+    assert row['load_tier'] == 'native'
+    assert row['reason'] == ('jit_export_errno_95' if jit_error else 'export_errno_95')
 
 
 def test_subprograms_stay_private_to_their_program(tmp_path, monkeypatch):
@@ -131,11 +148,16 @@ def test_subprograms_stay_private_to_their_program(tmp_path, monkeypatch):
     plan.write_text('first.o\tfirst\tfirst\tauto\t-\nsecond.o\tsecond\tsecond\tauto\t-\n')
     update = tmp_path/'reload.json'
     update.write_text(json.dumps(dict(pending=[1], labels=['entry-0','entry-1'], reuse=['entry-0'])))
+    calls = []
     def changed_guest(scratch, capture, image, files, *args, **kwargs):
         assert Path(files['image.tsv']).read_text() == 'second.o\tsecond\tsecond\tauto\t-\n'
         assert 'first.o' not in files and 'second.o' in files
         destination = capture/'run/objects'
         destination.mkdir(parents=True)
+        calls.append(len(calls))
+        # The guest's own archives: a later batch must not overwrite these.
+        (capture/'run-serial.log.gz').write_bytes(gzip.compress(b'serial '+str(calls[-1]).encode()+b'\n'))
+        (destination.parent/'run-output.tar.gz').write_bytes(gzip.compress(b'output '+str(calls[-1]).encode()+b'\n'))
         (destination.parent/'export.rc.gz').write_bytes(gzip.compress(b'0\n'))
         for name in ('objects', 'loads'):
             source_rows = list(export.csv_rows(objects/(name+'.csv.gz')))
@@ -148,9 +170,20 @@ def test_subprograms_stay_private_to_their_program(tmp_path, monkeypatch):
                 for row in selected:
                     (destination/(row['file']+'.gz')).write_bytes((objects/(row['file']+'.gz')).read_bytes())
     monkeypatch.setattr(export, 'guest', changed_guest)
-    export.export_units({'image.tsv': plan, 'first.o': native, 'second.o': native},
-                        SimpleNamespace(run=tmp_path/'raw', reload_plan=update, driver=tool/'objtool',
-                                        kernel_image=native, memory_mib=2048, timeout_seconds=60))
+
+    for _ in range(2):
+        export.export_units({'image.tsv': plan, 'first.o': native, 'second.o': native},
+                            SimpleNamespace(run=tmp_path/'raw', reload_plan=update, driver=tool/'objtool',
+                                            kernel_image=native, memory_mib=2048, timeout_seconds=60))
+    # Each completed guest keeps the serial and output archive it produced;
+    # only the mutable current aliases are refreshed.
+    retained = sorted((tmp_path/'raw').glob('completed-load-*'))
+    assert len(retained) == 2
+    serials = {gzip.decompress((folder/'run-serial.log.gz').read_bytes()) for folder in retained}
+    outputs = {gzip.decompress((folder/'run/run-output.tar.gz').read_bytes()) for folder in retained}
+    assert serials == {b'serial 0\n', b'serial 1\n'} and outputs == {b'output 0\n', b'output 1\n'}
+    assert gzip.decompress((tmp_path/'raw/run-serial.log.gz').read_bytes()) == b'serial 1\n'
+    assert gzip.decompress((tmp_path/'raw/run/run-output.tar.gz').read_bytes()) == b'output 1\n'
     again = collect(tmp_path/'raw', tmp_path/'objects', native, tool/'objtool', config,
                     reuse_programs={'entry-0'}, labels=['entry-0','entry-1'])
     assert unchanged == {path: (Path(path).read_bytes(), Path(path).stat().st_mtime_ns) for path in unchanged}

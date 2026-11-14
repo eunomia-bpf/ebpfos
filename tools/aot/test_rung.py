@@ -500,4 +500,12 @@ def test_make_tree_sync_extraction_and_retained_native_inputs(tmp_path, monkeypa
     assert re.search(r'call.*@callee\(', lto_input)
     assert re.search(r'Callee:\s+callee\b', (captured/'linked-ir.opt.yaml').read_text())
     assert (captured/'linked-ir.bc').is_file() and (captured/'native.o').is_file()
-    assert not list(native_work.glob('vmlinux.o.*.bc'))
+    # The LTO stages are build outputs: they stay where the linker wrote them,
+    # and the captured copies are this link's own stage files.
+    stages = list(native_work.glob('vmlinux.o.*.bc'))
+    opt, = [path for path in stages
+            if path.name.endswith('.opt.bc') and not path.name.endswith('.preopt.bc')]
+    preopt, = [path for path in stages if path.name.endswith('.preopt.bc')]
+    assert opt.read_bytes() == (captured/'linked-ir.bc').read_bytes()
+    assert preopt.read_bytes() == (captured/'linked-ir.preopt.bc').read_bytes()
+    assert any(path.name.endswith('.precodegen.bc') for path in stages)

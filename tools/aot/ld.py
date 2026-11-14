@@ -12,6 +12,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tools.aot.link import link
@@ -24,6 +25,10 @@ def main():
     output = args[args.index('-o')+1] if '-o' in args else None
     selected = output == 'vmlinux.o' and '-r' in args
     config = json.loads(Path(os.environ['AOTLINK_CONFIG']).read_text()) if selected else {}
+    # The link writes one fixed name per LTO stage; a file older than this
+    # invocation belongs to the previous link, so the stages updated since
+    # the link started are exactly this one's.
+    since = time.time_ns()
     if not config.get('reuse_native'):
         with tempfile.TemporaryDirectory(prefix='aot-native-link-', dir='/var/tmp') as temporary:
             result = subprocess.run(['ld.lld-18',
@@ -44,19 +49,17 @@ def main():
             # Retain the actual configured, optimized native input for
             # compiler classes affected by source/layout drift. LLVM emits
             # this after the final LTO callbacks, before machine lowering.
-            candidates = list(Path('.').glob(output+'.*.opt.bc'))
-            if len(candidates) != 1:
-                raise ValueError('Native LTO did not produce its optimized IR')
-            shutil.copyfile(candidates[0], config['native_ir'])
-            preopt = list(Path('.').glob(output+'.*.preopt.bc'))
-            if len(preopt) != 1:
-                raise ValueError('Native LTO did not retain its optimizer input')
-            shutil.copyfile(preopt[0], Path(config['native_ir']).with_suffix('.preopt.bc'))
-            # Keep actual LTO remarks and their pre-optimization input as
-            # well as the emitted Source module. Other stages are scratch.
-            for stage in Path('.').glob(output+'.*.bc'):
-                stage.unlink()
-            Path(output+'.lto.o').unlink(missing_ok=True)
+            # Keep every stage where the linker wrote it: they are build
+            # outputs, and the next link overwrites them in place.
+            def stage(suffix):
+                produced = [path for path in Path('.').glob(output+'.*.'+suffix)
+                            if path.stat().st_mtime_ns >= since]
+                if len(produced) != 1:
+                    raise ValueError('Native LTO did not produce its '+suffix+' input')
+                return produced[0]
+            shutil.copyfile(stage('opt.bc'), config['native_ir'])
+            shutil.copyfile(stage('preopt.bc'),
+                             Path(config['native_ir']).with_suffix('.preopt.bc'))
     if config.get('capture_native'):
         return 0
     entries = json.loads(Path(config['manifest']).read_text()) if config.get('manifest') else None

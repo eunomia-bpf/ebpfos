@@ -14,8 +14,14 @@
 PYTHON ?= python3
 JOBS ?= $(shell getconf _NPROCESSORS_ONLN)
 # Re-enter make with an explicit bound: assigning MAKEFLAGS inside a
-# makefile does not shrink the current make's command-line job pool.
+# makefile does not shrink the current make's command-line job pool. The
+# recursive level receives that bound as JOBS, so it keeps it instead of
+# scanning every unit's recorded peak a second time.
+ifeq ($(_UNIT_MEMORY_LEVEL),$(MAKELEVEL))
+override UNIT_JOBS := $(JOBS)
+else
 override UNIT_JOBS := $(shell $(PYTHON) -m tools.common --memory-jobs $(JOBS) --memory-root $(T)/units)
+endif
 ifeq ($(strip $(UNIT_JOBS)),)
 $(error memory worker limit unavailable)
 endif

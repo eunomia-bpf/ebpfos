@@ -1618,8 +1618,11 @@ def qualify_stage_make(work):
     # memory decision. Count actual simultaneously running make children.
     import sys
     budget_python = work/'budget-python'
+    scans = work/'memory-scans'
     budget_python.write_text('#!'+sys.executable+'\nimport os, sys\n'
-        'if sys.argv[1:3] == ["-m", "tools.common"]: print(2)\n'
+        'if sys.argv[1:3] == ["-m", "tools.common"]:\n'
+        ' with open('+repr(str(scans))+', "a") as stream: stream.write("scan\\n")\n'
+        ' print(2)\n'
         'else: os.execv(sys.executable, [sys.executable, *sys.argv[1:]])\n')
     budget_python.chmod(0o755)
     ledger = work/'parallel-ledger'
@@ -1643,6 +1646,9 @@ def qualify_stage_make(work):
     for value in events:
         active += int(value);peak = max(peak, active)
     assert len(events) == 16 and active == 0 and peak == 2
+    # The dispatch level samples memory once; the recursive level reuses the
+    # bound it was handed rather than rescanning every recorded unit peak.
+    assert scans.read_text().splitlines() == ['scan']
     # A 32 GiB VM with 27 GiB available uses all 16 CPUs for ordinary
     # units, even with a whole-chain outlier among the recorded histories.
     from tools.common import memory_workers, unit_memory_slot, profiled_run
