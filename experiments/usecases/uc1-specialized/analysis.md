@@ -271,3 +271,15 @@ publication mechanism. The same-process file trace is a scope witness only.
 The older hot-read analysis above attributes four entry-window tests to
 individual entries; these are stock JIT probe-load range tests removed
 image-wide by VERIFIED. Body growth remains a separate read-path cost.
+
+
+The third pair (912/913, original then candidate) finishes at 6562.91 versus
+28925.3 ops/s, database p99 5824.51 versus 1860.61 us. Redis is 202263.81
+versus 211898.48 ops/s, p99 .375 versus .327 ms. Read, terminal reply,
+connection and unanswered counts are zero; both SST checks fail zero tables.
+The candidate uses the newly required scratch disk path, while the already
+running original retained its old raw disk. This host-storage placement
+change is an additional confound; retain this pair separately from a final
+cohort. The actual worker revisions are in the extract. The application
+series also supplies the reported cumulative 60-second counts and p99,
+preserved separately from full-run aggregates and Redis bucket percentiles.
