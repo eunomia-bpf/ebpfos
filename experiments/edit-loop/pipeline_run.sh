@@ -9,16 +9,50 @@
 set -eu
 tree=$1
 shared=/workspaces/repository
+# The targets are everything after TREE and OUT. Read them here, without
+# consuming the positional parameters, because the lock decision below depends
+# on them and the rest of the script still expects TREE OUT [TARGET...].
+if [ $# -le 2 ]; then
+  requested=boot
+else
+  requested=''
+  index=0
+  for target in "$@"; do
+    index=$((index + 1))
+    if [ "$index" -gt 2 ]; then
+      requested="$requested $target"
+    fi
+  done
+  requested=${requested# }
+fi
+
 # Read-only jobs take the lock shared and writers take it exclusive. That lets
 # several readers run at once; it does NOT let a reader proceed during a rebuild
 # - an flock -s holder still blocks an flock -x writer, which is the exclusion
-# that keeps a rebuild from racing a census. A target list cannot decide which
-# a job needs: kops-subset writes inputs/prepared when KOPS_REPREPARE is set and
-# only reads it otherwise, so the caller states what it knows with LINK=shared
-# and everything else takes the exclusive lock.
-readonly_targets=${READ_ONLY_TARGETS:-}
+# that keeps a rebuild from racing a census.
+#
+# The lock follows the targets (coordinator, 2026-11-14: "the shared tree lock
+# has no caller yet; make pipeline_run.sh choose the lock from the targets
+# itself"), so no lane has to remember a flag. A target that only reads the
+# tree and writes its own OUT takes the shared lock; a target that writes the
+# tree's inputs or the image takes the exclusive one. LINK=exclusive still
+# forces the writer lock for a target that grows a write, and LINK=shared
+# forces the reader lock for a reader whose target is not in the list below.
+readonly_targets='census cohort field kops-subset kops-census'
+shared_only=yes
+for target in $requested; do
+  case " $readonly_targets " in
+    *" $target "*) ;;
+    *) shared_only=no ;;
+  esac
+done
 exec 9> "$tree/.lock"
-if [ "${LINK:-exclusive}" = shared ] || [ -n "$readonly_targets" ]; then
+if [ "${LINK:-}" = exclusive ]; then
+  shared_only=no
+elif [ "${LINK:-}" = shared ]; then
+  shared_only=yes
+fi
+if [ "$shared_only" = yes ]; then
   flock -s 9
 else
   flock 9

@@ -85,6 +85,18 @@ def outcome(result):
     return 'passed' if lines else 'silent'
 
 
+def observed(result):
+    """Whether the case produced a record at all.
+
+    A missing record and a quiet one used to be the same thing here: both come
+    back as rc '' with no verdict lines, so two absent records were labelled
+    'silent' and compared equal (KOPS, 2026-11-14). A genuinely quiet case has
+    a return code - LTP prints rc 0 and no verdict line for several cases - so
+    the return code is what tells them apart, not the verdict text.
+    """
+    return bool(result[0])
+
+
 def compare(out, names, rounds, collected):
     """Write this run's comparison, from the collected (phase, case, side) results."""
     rows, differences = [], []
@@ -110,17 +122,23 @@ def compare(out, names, rounds, collected):
     # baseline - which is exactly the scopes-agree comparison KOPS's rule
     # exists to avoid (found 2026-11-13, in the rows the file showed as
     # changed while their own baseline could not have moved).
-    baseline = {(name, side): outcome(collected[('plain', name, side)])
+    baseline = {(name, side): (outcome(collected[('plain', name, side)]),
+                               observed(collected[('plain', name, side)]))
                 for name in names for side in ('left', 'right')}
     comparison = []
     for name in names:
         for phase in passes(rounds):
             for side in ('left', 'right'):
-                now = outcome(collected[(phase, name, side)])
+                record = collected[(phase, name, side)]
+                now = outcome(record)
+                base, base_seen = baseline[(name, side)]
+                seen = observed(record) and base_seen
                 comparison.append(dict(
                     case=name, phase=phase, side=side, outcome=now,
-                    baseline=baseline[(name, side)],
-                    unchanged=now == baseline[(name, side)]))
+                    baseline=base, observed=seen,
+                    # Two absent records are not agreement: the comparison has
+                    # to rest on two records that exist.
+                    unchanged=seen and now == base))
     with (out/'scope-correctness.csv').open('w', newline='') as stream:
         import csv as _csv
         writer = _csv.DictWriter(stream, fieldnames=list(comparison[0]))
@@ -136,6 +154,10 @@ def compare(out, names, rounds, collected):
                                 ['phase', 'case', 'left_rc', 'right_rc', 'only_left', 'only_right'])
         writer.writeheader()
         writer.writerows(differences)
+    # main() needs these, and compare() used to write the files and return
+    # nothing - a fresh two-arm run reached a NameError at the first use
+    # (KOPS, 2026-11-14); --rederive returned early and never hit it.
+    return rows, differences, comparison
 
 
 def passes(rounds):
@@ -290,13 +312,28 @@ def main():
                     collected[(phase, name, side)] = (
                         member('rc').strip(),
                         verdicts(member('out'), tap=args.corpus == 'kst'))
-        compare(out, names, args.rounds, collected)
-        print('%s: re-derived from retained output' % args.run)
-        return
+        rows, differences, comparison = compare(out, names, args.rounds, collected)
+        # The same guard as a fresh run: re-deriving from records that are
+        # not there must not report success.
+        changed = [row for row in comparison if row['unchanged'] is False]
+        missing = [row for row in comparison if row['observed'] is False]
+        print('%s: re-derived from retained output | outcome changed %d of %d | '
+              'unobserved %d' % (args.run, len(changed), len(comparison), len(missing)))
+        return 0 if not changed and not missing else 1
 
-    guest(out/'staging', out, tree/'inputs/aot.bzImage', files,
-          script(names, args.timeout, args.rounds, args.corpus), 'guest',
-          memory_mib=8192, retire_staging=True, timeout_seconds=max(3600, len(names)*args.timeout*4))
+    # A boot that panics raises before the archive is written; without this the
+    # run recorded nothing at all instead of reporting what it reached.
+    incomplete = None
+    try:
+        guest(out/'staging', out, tree/'inputs/aot.bzImage', files,
+              script(names, args.timeout, args.rounds, args.corpus), 'guest',
+              memory_mib=8192, retire_staging=True,
+              timeout_seconds=max(3600, len(names)*args.timeout*4))
+    except RuntimeError as error:
+        if 'guest incomplete' not in str(error):
+            raise
+        incomplete = str(error)
+        (out/'incomplete.json').write_text(json.dumps({'reason': incomplete}) + '\n')
     archive = tarfile.open(out/'guest-output.tar.gz')
     for phase in passes(args.rounds):
         for name in names:
@@ -310,9 +347,11 @@ def main():
                 collected[(phase, name, side)] = (member('rc').strip(),
                                                    verdicts(member('out'), tap=args.corpus == 'kst'))
 
-    compare(out, names, args.rounds, collected)
+    rows, differences, comparison = compare(out, names, args.rounds, collected)
     cases = len(names) * len(passes(args.rounds))
     changed = [row for row in comparison if row['unchanged'] is False]
+    missing = [row for row in comparison if row['observed'] is False]
+    print('unobserved %d of %d' % (len(missing), len(comparison)))
     print('case runs %d identical %d differing %d | outcome changed %d of %d '
           '(passed %d failed %d skipped %d silent %d)' %
           (cases, sum(row['same'] for row in rows), len(differences), len(changed),
@@ -323,7 +362,7 @@ def main():
            sum(row['outcome'] == 'silent' for row in comparison)))
     # A run passes when no case changed outcome against its own baseline: a
     # difference in the verdict text alone is reported but is not the claim.
-    return 0 if not changed else 1
+    return 0 if (incomplete is None and not changed and not missing) else 1
 
 
 if __name__ == '__main__':
