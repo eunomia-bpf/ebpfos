@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exercise x86 alt_instr feature and inverted-feature selection natively."""
+"""Preserve x86 boot alternatives and execute the original auxiliary test."""
 from tools import toolchain
 from pathlib import Path
 import os
@@ -151,14 +151,15 @@ def run_case(folder, plugin, feature, present, expected,
                        env={**os.environ, "U_SECTION_FEATURES": str(folder / "features.tsv")},
                        stdout=output, check=True)
     selected = (folder / "selected.ll").read_text()
-    assert f'movl $${expected},$0' in selected
-    assert 'u.original.asm' in selected
+    assert 'movl $$11,$0' in selected and 'movl $$22,$0' in selected
+    assert selected.count('.pushsection .altinstructions') == assembly.count('.pushsection .altinstructions')
+    assert 'u.original.asm' not in selected
     if template is EXCEPTION_TEMPLATE:
         active = next(line for line in selected.splitlines()
                       if '%x = call i32 asm sideeffect' in line)
         assert '__ex_table' in active
         assert '.long (1b) - .' in active and '.long (2b) - .' in active
-    (folder / "harness.c").write_text(HARNESS.replace("EXPECT", str(expected)))
+    (folder / "harness.c").write_text(HARNESS.replace("EXPECT", "11"))
     subprocess.run(["clang", "-w", str(folder / "selected.ll"),
                     str(folder / "harness.c"), "-o", str(folder / "run")], check=True)
     subprocess.run([str(folder / "run")], check=True)
@@ -170,10 +171,12 @@ def run_aux_case(folder, plugin, present):
                       for char in assembly)
     source = ('source_filename = "alt_aux.c"\n'
               'target triple = "x86_64-unknown-linux-gnu"\n'
+              '@feature_byte = global i8 0\n'
+              'define void @set_feature(i8 %v) {\n store i8 %v, ptr @feature_byte\n ret void\n}\n'
               'define i32 @variant() {\nentry:\n'
               f'  callbr void asm sideeffect "{escaped}", '
-              '"i,i,i,!i,!i,~{dirflag},~{fpsr},~{flags}"'
-              '(i16 151, i32 128, i32 0) '
+              '"i,i,*m,!i,!i,~{dirflag},~{fpsr},~{flags}"'
+              '(i16 151, i32 128, ptr elementtype(i8) @feature_byte) '
               'to label %yes [label %yes, label %no]\n'
               'yes:\n  ret i32 1\nno:\n  ret i32 0\n}\n')
     (folder / "aux.ll").write_text(source)
@@ -185,12 +188,11 @@ def run_aux_case(folder, plugin, present):
                    env={**os.environ, "U_SECTION_FEATURES": str(folder / "features.tsv")},
                    check=True)
     selected = (folder / "aux-selected.ll").read_text()
-    if present is None:
-        assert 'callbr void asm' in selected
-        return
-    assert 'callbr void asm' not in selected
-    harness = ('extern int variant(void); '
-               f'int main(void) {{ return variant() != {present}; }}\n')
+    assert 'callbr void asm' in selected
+    assert '.altinstr_aux' in selected
+    harness = ('extern int variant(void); extern void set_feature(unsigned char); '
+               'int main(void) { set_feature(0); if (variant()!=0) return 1; '
+               'set_feature(128); return variant()!=1; }\n')
     (folder / "aux-harness.c").write_text(harness)
     subprocess.run(["clang", "-w", "-no-pie", str(folder / "aux-selected.ll"),
                     str(folder / "aux-harness.c"),
@@ -220,4 +222,4 @@ def main():
         run_aux_case(folder, plugin, 0)
         run_aux_case(folder, plugin, 1)
         run_aux_case(folder, plugin, None)
-    print("alt_instr single, nested, exception-spanning, and auxiliary selection native execution: match")
+    print("boot alternatives retained; pre-patch auxiliary execution follows actual byte for all captured vectors")

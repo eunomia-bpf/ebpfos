@@ -273,7 +273,9 @@ inline Expected<std::vector<FunctionInstruction>> decodeObjectExtent(
     ObjectDecodePurpose purpose=ObjectDecodePurpose::Execution) {
   if (refusal) *refusal={};
   auto records=readLinuxSections(object);if (!records) return records.takeError();
-  auto configured=decodeConfiguredExtent(object,start,length,decoder,*records,features);
+  // A captured CPU vector cannot choose instructions for another boot.
+  // Existing refusal retains inline NativeSequence or the original asm body.
+  auto configured=decodeConfiguredExtent(object,start,length,decoder,*records,nullptr);
   if (!configured) return configured.takeError();
   auto instructions=std::move(*configured);
   struct RecoveryRange {SectionLocation start;uint64_t size,logical;};
@@ -334,7 +336,7 @@ inline Expected<std::vector<FunctionInstruction>> decodeObjectExtent(
     // Keep all configured bytes until the enclosing CFG has attached every
     // edge. Several fault sites may enter different offsets of this symbol.
     // Pruning from its first entry would lose code for a later recovery edge.
-    auto decoded=decodeConfiguredExtent(object,selected->start,selected->size,decoder,*records,features);
+    auto decoded=decodeConfiguredExtent(object,selected->start,selected->size,decoder,*records,nullptr);
     if (!decoded) return decoded.takeError();
     selected->logical=instructions.back().offset+instructions.back().size+1;
     for (auto &item:*decoded) {
@@ -441,7 +443,7 @@ inline Expected<std::vector<FunctionInstruction>> decodeObjectExtent(
     std::vector<AlternativePatch> activeAlternatives;
     if (!patches->empty()) {
       auto collect=[&](SectionLocation start,uint64_t size)->Error {
-        auto selected=selectAlternatives(*records,start.section,start.offset,size,features);
+        auto selected=selectAlternatives(*records,start.section,start.offset,size,nullptr);
         if (!selected) return selected.takeError();
         activeAlternatives.insert(activeAlternatives.end(),selected->begin(),selected->end());
         return Error::success();

@@ -153,7 +153,7 @@ struct AssemblyCallIndex {
             // introduced by replacement of an original non-CALL instruction.
             discover(decodeFunctionRange(object,{section,0},section.getSize(),0,
                 {section,0},section.getSize(),decoder),false);
-            discover(decodeConfiguredExtent(object,{section,0},section.getSize(),decoder,*records,&features),true);
+            discover(decodeConfiguredExtent(object,{section,0},section.getSize(),decoder,*records,nullptr),true);
           }
           // A configured lone CALL plus NOP padding can bind directly when
           // the only metadata is fixed machine-feature alternatives. Keep

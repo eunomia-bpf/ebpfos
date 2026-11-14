@@ -5,12 +5,11 @@ Three rewrites of the pass are exercised:
 
 * metadata stripping (`.smp_locks`, `.discard.*`) while keeping the executable
   text;
-* alternative selection (`.altinstructions` feature vector -> old or new
-  variant, including `ALT_FLAG_NOT` inversion);
+* boot alternative records retained independently of a captured feature vector;
 * exception-table fault accesses retained for a verifier-native idiom, without the two
   stock nofault readers and a fault edge.
 
-The first two compare the original and selected templates on the host.
+The first two compare original and retained templates on the host.
 Fault accesses remain explicit source operations until their idiom is proved.
 Host comparisons are diagnostics; they establish no KVM admission or execution.
 """
@@ -106,7 +105,7 @@ ALT_NATIVE = '\n'.join([
     'target triple = "x86_64-unknown-linux-gnu"',
     'define void @native_alt_present(ptr %p) {',
     'entry:',
-    '  call void asm sideeffect "subl $$1, $0", "=*m,*m,~{memory}"(ptr elementtype(i32) %p, ptr elementtype(i32) %p)',
+    '  call void asm sideeffect "addl $$1, $0", "=*m,*m,~{memory}"(ptr elementtype(i32) %p, ptr elementtype(i32) %p)',
     '  ret void',
     '}',
     'define void @native_alt_absent(ptr %p) {',
@@ -116,7 +115,7 @@ ALT_NATIVE = '\n'.join([
     '}',
     'define void @native_alt_not(ptr %p) {',
     'entry:',
-    '  call void asm sideeffect "subl $$1, $0", "=*m,*m,~{memory}"(ptr elementtype(i32) %p, ptr elementtype(i32) %p)',
+    '  call void asm sideeffect "addl $$1, $0", "=*m,*m,~{memory}"(ptr elementtype(i32) %p, ptr elementtype(i32) %p)',
     '  ret void',
     '}',
     'define void @native_alt_unknown(ptr %p) {',
@@ -184,7 +183,7 @@ int main(void) {
     if (check("alt_not", lift_alt_not, native_alt_not)) return 1;
     if (check("alt_unknown", lift_alt_unknown, native_alt_unknown)) return 1;
   }
-   puts("3 section-convention templates + 4 alternative selections "
+   puts("3 section-convention templates + 4 retained boot alternatives "
         "x 100000 inputs: match");
   puts("Exception access templates retained without native helper fallback");
 }
@@ -222,16 +221,10 @@ def main():
             "-passes=u-section-conventions,verify", "-S", str(folder / "alt.ll"),
             "-o", "-"], text=True, env=env)
         (folder / "alt-lifted.ll").write_text(alt_lifted)
-        # Selection must pick the variant the feature vector names.
-        chunks = {}
-        for part in alt_lifted.split("define void @"):
-            name = part.split("(")[0].strip()
-            if name:
-                chunks[name] = part
-        assert 'asm sideeffect "subl $$1, $0"' in chunks["lift_alt_present"]
-        assert 'asm sideeffect "addl $$1, $0"' in chunks["lift_alt_absent"]
-        assert 'asm sideeffect "subl $$1, $0"' in chunks["lift_alt_not"]
-        assert 'asm sideeffect "# ALT: oldinstr' in chunks["lift_alt_unknown"]
+        # Boot-time choices remain in the original ELF records.
+        assert alt_lifted.count('.pushsection .altinstructions') == len(ALT_CASES)
+        assert alt_lifted.count('.pushsection .altinstr_replacement') == len(ALT_CASES)
+        assert 'u.original.asm' not in alt_lifted
         (folder / "fault.ll").write_text(fault_module())
         fault = subprocess.run([
             "opt", "-load-pass-plugin=" + str(plugin),

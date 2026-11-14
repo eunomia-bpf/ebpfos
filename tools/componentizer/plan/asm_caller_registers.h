@@ -339,16 +339,13 @@ public:
                 bool tailCalls=false) {
     if (!sectionsValid) return false;
     auto prove=[&](uint16_t initial) {
-      // Also cover source CALLs removed by configured alternatives. The
-      // unconfigured analysis conservatively intersects all alternative paths.
-      for (bool configured:{true,false}) {
-        auto key=std::make_tuple(owner.str(),callee,configured,tailCalls,initial);
-        auto [it,added]=cache.try_emplace(key);
-        if (added) it->second=analyze(owner,callee,configured,tailCalls,initial);
-        if (it->second.valid && it->second.count>=sourceCalls &&
-            (it->second.zeroHigh&bit(bank))) return true;
-      }
-      return false;
+      // Boot alternatives can differ from the captured machine. Intersect
+      // all original/replacement paths instead of accepting one variant.
+      auto key=std::make_tuple(owner.str(),callee,false,tailCalls,initial);
+      auto [it,added]=cache.try_emplace(key);
+      if (added) it->second=analyze(owner,callee,false,tailCalls,initial);
+      return it->second.valid && it->second.count>=sourceCalls &&
+          (it->second.zeroHigh&bit(bank));
     };
     if (prove(0)) return true;
     uint16_t initial=incoming?incoming(owner):0;

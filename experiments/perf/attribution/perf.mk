@@ -44,3 +44,8 @@ perf-case-profile:
 .PHONY: perf-driver-net-baseline
 perf-driver-net-baseline:
 	$(PYTHON) experiments/perf/driver-upgrade/network.py --tree $(T) --applications $(PERF_APPLICATIONS) --run $(PERF_RUN) --image $(or $(CS2_IMAGE),aot) --seconds $(or $(CS2_SECONDS),30)
+
+.PHONY: perf-feature-controls
+perf-feature-controls: tools
+	PYTHONPATH=$(CURDIR) $(PYTHON) -c "from tests.compiler.run_case import configured; configured('tools/componentizer/sections/test.py')"
+	PYTHONPATH=$(CURDIR) $(PYTHON) -c "from tests.compiler.run_case import configured; configured('tools/componentizer/sections/test_alternative.py')"
