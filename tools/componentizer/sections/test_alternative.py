@@ -175,8 +175,8 @@ def run_aux_case(folder, plugin, present):
               'define void @set_feature(i8 %v) {\n store i8 %v, ptr @feature_byte\n ret void\n}\n'
               'define i32 @variant() {\nentry:\n'
               f'  callbr void asm sideeffect "{escaped}", '
-              '"i,i,*m,!i,!i,~{dirflag},~{fpsr},~{flags}"'
-              '(i16 151, i32 128, ptr elementtype(i8) @feature_byte) '
+              '"i,i,i,!i,!i,~{dirflag},~{fpsr},~{flags}"'
+              '(i16 151, i32 128, ptr @feature_byte) '
               'to label %yes [label %yes, label %no]\n'
               'yes:\n  ret i32 1\nno:\n  ret i32 0\n}\n')
     (folder / "aux.ll").write_text(source)
