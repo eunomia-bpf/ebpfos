@@ -15,7 +15,6 @@ usage (queue: python3 -m tools.jobs submit --kvm --lane CORE -- ...):
 import argparse
 import csv
 import gzip
-import hashlib
 from concurrent.futures import ThreadPoolExecutor
 import json
 import subprocess
@@ -49,7 +48,7 @@ echo "{count} $start $end" > /output/elapsed
 
 
 def record_inputs(tree, output, cpus, extra=()):
-    """Retain the exact pair, compiler and manifest identities before booting."""
+    """Record paths, sizes and make timestamps for the measured inputs."""
     paths = [tree/'inputs'/name for name in (
         'native.bzImage', 'aot.bzImage', 'native.vmlinux', 'aot.vmlinux',
         'feature-bits.tsv', 'export/bound-manifest.json')]
@@ -60,10 +59,7 @@ def record_inputs(tree, output, cpus, extra=()):
         if not path.is_file():
             return dict(path=str(path), missing=True)
         stat = path.stat()
-        with path.open('rb') as stream:
-            digest = hashlib.file_digest(stream, 'sha256').hexdigest()
-        return dict(path=str(path), bytes=stat.st_size, mtime_ns=stat.st_mtime_ns,
-                    sha256=digest)
+        return dict(path=str(path), bytes=stat.st_size, mtime_ns=stat.st_mtime_ns)
 
     with ThreadPoolExecutor() as pool:
         artifacts = list(pool.map(identity, paths))

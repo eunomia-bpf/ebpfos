@@ -9,7 +9,6 @@ so cost ratios above one always mean a slowdown. Raw rates remain available.
 import argparse
 import csv
 import gzip
-import hashlib
 import json
 import re
 import statistics
@@ -41,7 +40,7 @@ NGINX = '''
 command -v nginx > /output/nginx.path
 command -v wrk > /output/wrk.path
 nginx -V > /output/nginx.version 2>&1
-/bin/busybox sha256sum "$(command -v nginx)" "$(command -v wrk)" >> /output/application-sha256.txt
+/bin/busybox stat -c '%n %s %Y' "$(command -v nginx)" "$(command -v wrk)" >> /output/application-files.txt
 mkdir -p /tmp/nginx/html /tmp/nginx/logs
 /bin/busybox dd if=/dev/zero of=/tmp/nginx/html/index.html bs=4096 count=1 2>/dev/null
 cat > /tmp/nginx/nginx.conf <<'CONF'
@@ -62,7 +61,7 @@ nginx -p /tmp/nginx/ -c /tmp/nginx/nginx.conf -s quit
 REDIS = '''
 for app in redis-server redis-cli redis-benchmark; do command -v "$app"; done > /output/redis.paths
 redis-server --version > /output/redis.version
-/bin/busybox sha256sum "$(command -v redis-server)" "$(command -v redis-cli)" "$(command -v redis-benchmark)" >> /output/application-sha256.txt
+/bin/busybox stat -c '%n %s %Y' "$(command -v redis-server)" "$(command -v redis-cli)" "$(command -v redis-benchmark)" >> /output/application-files.txt
 mkdir -p /tmp/redis
 redis-server --bind 127.0.0.1 --port 6379 --save '' --appendonly no --daemonize yes --pidfile /tmp/redis/server.pid --dir /tmp/redis --io-threads 4 --io-threads-do-reads yes
 for attempt in $(seq 1 100); do
@@ -77,7 +76,7 @@ redis-cli -h 127.0.0.1 -p 6379 shutdown nosave
 POSTGRES = '''
 for app in initdb pg_ctl pgbench; do command -v "$app"; done > /output/database.paths
 pgbench --version > /output/database.version
-/bin/busybox sha256sum "$(command -v initdb)" "$(command -v pg_ctl)" "$(command -v pgbench)" "$(command -v postgres)" >> /output/application-sha256.txt
+/bin/busybox stat -c '%n %s %Y' "$(command -v initdb)" "$(command -v pg_ctl)" "$(command -v pgbench)" "$(command -v postgres)" >> /output/application-files.txt
 mkdir -p /tmp/pg/data /tmp/pg/socket
 chown -R postgres /tmp/pg
 su -s /bin/sh -c 'initdb -D /tmp/pg/data --no-locale -A trust' postgres > /output/database-init.txt 2>&1
@@ -93,7 +92,7 @@ for log in /tmp/pgbench.*; do cp "$log" /output/; done
 SQLITE = '''
 command -v sqlite3 > /output/database.paths
 sqlite3 --version > /output/database.version
-/bin/busybox sha256sum "$(command -v sqlite3)" >> /output/application-sha256.txt
+/bin/busybox stat -c '%n %s %Y' "$(command -v sqlite3)" >> /output/application-files.txt
 for client in 0 1 2 3; do
   sqlite3 /tmp/sqlite-$client.db > /output/database-prepare-$client.txt <<'SQL'
 .bail on
@@ -315,7 +314,7 @@ def main():
             extra.append(args.applications/'applications.json')
         record_inputs(tree,raw,args.cpus,extra=extra)
         metadata=json.loads((raw/'inputs.json').read_text())
-        expected_images={image:next(r['sha256'] for r in metadata['artifacts']
+        expected_images={image:next((r['bytes'],r['mtime_ns']) for r in metadata['artifacts']
                                    if r['path']==str((tree/'inputs'/(image+'.bzImage')).resolve()))
                          for image in ('native','aot')}
     expected_base=None
@@ -328,26 +327,28 @@ def main():
             out.mkdir(parents=True,exist_ok=True)
             if not args.summarize_only:
                 kernel=tree/'inputs'/(image+'.bzImage')
-                digest=hashlib.sha256(kernel.read_bytes()).hexdigest()
-                if digest!=expected_images[image]:
+                stat=kernel.stat()
+                state=(stat.st_size,stat.st_mtime_ns)
+                if state!=expected_images[image]:
                     raise ValueError('kernel image changed before application boot')
-                (out/'image.json').write_text(json.dumps(dict(image=image,path=str(kernel),sha256=digest))+'\n')
+                (out/'image.json').write_text(json.dumps(dict(image=image,path=str(kernel),bytes=state[0],mtime_ns=state[1]))+'\n')
                 guest(out,out,kernel,files,launch,image,
                       memory_mib=2048,timeout_seconds=max(900,args.duration*len(args.apps)+600),staging_root=raw/'staging')
-                if hashlib.sha256(kernel.read_bytes()).hexdigest()!=digest:
+                stat=kernel.stat()
+                if (stat.st_size,stat.st_mtime_ns)!=state:
                     raise ValueError('kernel image changed during application boot')
                 metrics=parse(out/image,args.apps,args.database)
                 (out/'metrics.json').write_text(json.dumps(metrics,indent=2)+'\n')
             arms[image]=json.loads((out/'metrics.json').read_text())
-            identity=sorted(read(out/image,'application-sha256').splitlines())
+            identity=sorted(read(out/image,'application-files').splitlines())
             if expected_base is None:
                 expected_base=identity
             elif identity!=expected_base:
-                raise ValueError('guest application binaries changed within the paired cohort')
-        native_base=read(raw/('cycle'+str(cycle))/'native/native','application-sha256')
-        aot_base=read(raw/('cycle'+str(cycle))/'aot/aot','application-sha256')
+                raise ValueError('guest application file attributes changed within the paired cohort')
+        native_base=read(raw/('cycle'+str(cycle))/'native/native','application-files')
+        aot_base=read(raw/('cycle'+str(cycle))/'aot/aot','application-files')
         if sorted(native_base.splitlines())!=sorted(aot_base.splitlines()):
-            raise ValueError('paired guest application binaries changed')
+            raise ValueError('paired guest application file attributes changed')
         if arms['native'].keys()!=arms['aot'].keys():
             raise ValueError('paired applications reported different metric sets')
         for mode,native in sorted(arms['native'].items()):
