@@ -12,6 +12,7 @@ usage (queue): python3 experiments/correctness/ltp/run.py --tree T --out DIR --l
 """
 import argparse
 import csv
+import gzip
 import re
 import subprocess
 import sys
@@ -83,9 +84,14 @@ def build(ltp, library):
 
 
 def launch(names, timeout):
+    # creat07 and creat07_child TBROK with "LTP_IPC_PATH is not defined"; the
+    # variable is how the library tells a child process where the parent's
+    # shared segment is, so it is exported for the whole run.
     lines = ['exec 2>/output/controller.stderr', '/bin/busybox ln -s busybox /bin/sh',
              '/bin/busybox mkdir -p /tmp /dev/shm', '/bin/busybox mount -t tmpfs none /tmp',
-             '/bin/busybox mount -t tmpfs none /dev/shm', 'cd /tmp']
+             '/bin/busybox mount -t tmpfs none /dev/shm',
+             '/bin/busybox rm -f /tmp/ltp_ipc',
+             'export LTP_IPC_PATH=/tmp/ltp_ipc', 'cd /tmp']
     for name in names:
         lines.append('/bin/busybox timeout %d /ltp/%s > /output/%s.out 2>&1; echo $? > /output/%s.rc'
                      % (timeout, name, name, name))
@@ -152,7 +158,19 @@ def main():
     group.write_text('root:x:0:\n'
                      'daemon:x:1:\n'
                      'nobody:x:65534:\n')
+    # ftruncate04 TBROKs with "Cannot parse kernel .config": tst_kconfig reads
+    # /proc/config.gz and then /boot/config-<release>, and the guest has
+    # neither. The tree's own config is the running kernel's config, so it is
+    # supplied under the release the tree records, plus /proc/config.gz.
     files = {'etc/passwd': passwd, 'etc/group': group}
+    config = tree/'build'/'.config'
+    release = tree/'build'/'include'/'config'/'kernel.release'
+    if config.is_file() and release.is_file():
+        name = 'boot/config-' + release.read_text().strip()
+        files[name] = config
+        gzipped = out/'config.gz'
+        gzipped.write_bytes(gzip.compress(config.read_bytes()))
+        files['proc/config.gz'] = gzipped
     files.update({'ltp/' + name: path for name, path in zip(names, binaries)})
     script = launch(names, args.timeout)
     subprocess.run(['bash', '-n'], input=script, text=True, check=True)
