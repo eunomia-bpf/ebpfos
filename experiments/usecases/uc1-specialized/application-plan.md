@@ -48,7 +48,9 @@ no new runtime selection check is proposed. Native default/advice, generic
 compiled replacement and specialized replacement distinguish policy benefit
 from compilation overhead. A failed load/publication remains incomplete,
 not a measured zero cost or a speedup. An untimed witness must show the new
-body on selected file operations and the old body on peer files; timing
+body on the already-open files used by timed operations and the old body on
+peer files. Include a selected/unselected pair in the same process on the
+same filesystem, so cgroup selection alone cannot impersonate file scope; timing
 runs close the observer. Throughput and p99 are independent-boot paired
 results, including all reversals, not ratios of pooled medians.
 
