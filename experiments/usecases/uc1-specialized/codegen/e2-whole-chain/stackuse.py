@@ -106,6 +106,32 @@ def scan(path, functions):
     return out
 
 
+def mir_body(text, function, phase):
+    start = '# Machine code for function '+function+':'
+    end = '# End machine code for function '+function+'.'
+    for dump in text.split('# *** IR Dump '):
+        header, _, rest = dump.partition('\n')
+        if phase in header and start in rest and end in rest:
+            return rest.partition(start)[2].partition(end)[0]
+    return None
+
+
+def allocation_input(body):
+    """Strict machine-input control: keep operands, virtual IDs, CFG and memory."""
+    if body is None:
+        return None
+    lines = body.splitlines()
+    properties = [x.strip() for x in lines[0].split(',') if x.strip()!='TracksDebugUserValues']
+    result = ['properties: '+', '.join(properties)]
+    for line in lines[1:]:
+        line = re.sub(r'^\s*\d+B\s*', '', line).strip()
+        if not line or line.startswith('DBG_'):
+            continue
+        line = re.split(r',?\s+debug-location !', line, maxsplit=1)[0].strip()
+        result.append(line)
+    return result
+
+
 def pressure_cohort(units, entries, codegen, out):
     """Inspect actual allocation on the compiler-derived chain, using one backend.
 
@@ -128,6 +154,7 @@ def pressure_cohort(units, entries, codegen, out):
         descriptor = os.memfd_create('bpf-pressure')
         command = [str(codegen), '--source-invariants',
                    '--type-btf='+str(units.parent/'inputs/native.vmlinux'),
+                   '--llvm-option=--print-before=greedy',
                    '--llvm-option=--print-after=virtregrewriter',
                    '/dev/stdin' if data is not None else str(source),
                    '-o', '/proc/self/fd/'+str(descriptor)]
@@ -140,12 +167,12 @@ def pressure_cohort(units, entries, codegen, out):
         stem.with_suffix('.mir').write_bytes(result.stderr)
         stem.with_suffix('.stdout').write_bytes(result.stdout)
         text = result.stderr.decode(errors='replace')
-        start = '# Machine code for function '+row['function']+':'
-        end = '# End machine code for function '+row['function']+'.'
-        body = text.partition(start)[2].partition(end)[0]
-        complete = result.returncode == 0 and start in text and end in text
+        body = mir_body(text, row['function'], 'After Virtual Register Rewriter')
+        before = allocation_input(mir_body(text, row['function'], 'Before Greedy Register Allocator'))
+        stem.with_suffix('.pre-ra.json').write_text(json.dumps(before, indent=2)+'\n')
+        complete = result.returncode == 0 and body is not None and before is not None
         return dict(unit=row['id'], function=row['function'], variant=variant,
-                    returncode=result.returncode, complete=complete,
+                    returncode=result.returncode, complete=complete, _before=before,
                     frame_stores=len(re.findall(r'\bST\w* [^\n]*, %stack\.', body)) if complete else None,
                     frame_loads=len(re.findall(r'= LD\w* %stack\.', body)) if complete else None,
                     r12_explicit=sum(bool(re.search(r'\$(?:r12|w12)\b', line.split(', implicit')[0]))
@@ -154,12 +181,22 @@ def pressure_cohort(units, entries, codegen, out):
     tasks = [(row, variant) for row in selected for variant in ('source-abi', 'reserved-control')]
     with ThreadPoolExecutor(max_workers=os.cpu_count()) as pool:
         rows = list(pool.map(one, tasks))
+    paired = {(row['unit'], row['variant']): row for row in rows}
+    for row in rows:
+        peer = paired[(row['unit'], 'reserved-control' if row['variant']=='source-abi' else 'source-abi')]
+        row['pre_ra_equal'] = bool(row['complete'] and peer['complete'] and row['_before']==peer['_before'])
+    for row in rows:
+        row.pop('_before')
     with (out/'pressure.csv').open('w', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator='\n')
         writer.writeheader()
         writer.writerows(rows)
     summary = dict(entries=str(entries), origin_names=len(names), matched_units=len(selected),
                    completed=sum(row['complete'] for row in rows), attempts=len(rows),
+                   identical_pre_ra_units=sum(row['pre_ra_equal'] for row in rows if row['variant']=='source-abi'),
+                   equal_input_frame_traffic={v: dict(stores=sum(r['frame_stores'] for r in rows if r['variant']==v and r['pre_ra_equal']),
+                                                      loads=sum(r['frame_loads'] for r in rows if r['variant']==v and r['pre_ra_equal']))
+                                              for v in ('source-abi','reserved-control')},
                    explicit_r12={variant: sum(bool(row['r12_explicit']) for row in rows
                                  if row['variant']==variant and row['complete'])
                                  for variant in ('source-abi', 'reserved-control')},

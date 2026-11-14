@@ -35,6 +35,10 @@ uname -a > /output/uname
 /bin/busybox mount -t tmpfs none /tmp
 /bin/busybox mount -t tmpfs none /dev/shm
 /bin/busybox chmod 1777 /tmp /dev/shm
+mkdir -p /etc
+[ -f /etc/passwd ] || echo 'root:x:0:0:root:/root:/bin/sh' > /etc/passwd
+[ -f /etc/group ] || echo 'root:x:0:' > /etc/group
+/bin/busybox ip link set lo up
 '''
 NGINX = '''
 command -v nginx > /output/nginx.path

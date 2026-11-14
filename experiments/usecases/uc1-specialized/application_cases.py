@@ -1,0 +1,163 @@
+"""Real Q2/Q3 application baseline and storage preflight; this publishes no policy.
+
+Reuse CORE's static base and the existing guest runner. Native/compiled here
+names the boot image, not a claimed scope or policy. Live versions are integrated
+only after their component and existing publication API are established.
+"""
+import argparse
+import csv
+import gzip
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
+from experiments.perf.attribution.applications import SETUP, require_static_binary
+from experiments.perf.attribution.run import record_inputs
+from tools.kvm_guest import guest
+
+
+def properties(records, operations, database):
+    return '\n'.join((
+        'recordcount='+str(records), 'operationcount='+str(operations),
+        'threadcount=4', 'fieldcount=10', 'fieldlength=100',
+        'readproportion=1', 'updateproportion=0', 'insertproportion=0',
+        'scanproportion=0', 'requestdistribution=zipfian',
+        'insertorder=hashed', 'zeropadding=20', 'measurementtype=hdrhistogram',
+        'status.interval=1', 'leveldb.dbname=/data/'+database,
+        'leveldb.cache_size=67108864', 'leveldb.compression=no', ''))
+
+
+def launch(case, duration):
+    text = SETUP + '''
+bb=/bin/busybox
+$bb ifconfig lo 127.0.0.1 up
+$bb mkdir -p /data /sys/fs/cgroup
+$bb mount -t ext4 /dev/vda /data
+$bb mount -t cgroup2 none /sys/fs/cgroup
+$bb mkdir -p /sys/fs/cgroup/database /sys/fs/cgroup/peer /sys/fs/cgroup/redis
+/usr/local/bin/ycsb -load -db leveldb -P /database.properties -s > /output/database-load.txt 2>&1
+/usr/local/bin/leveldb-integrity /data/database > /output/database-before-integrity.txt 2>&1
+'''
+    if case == 'q2':
+        text += '''
+$bb mkdir -p /tmp/redis
+$bb sh -c 'echo $$ > /sys/fs/cgroup/redis/cgroup.procs; exec /usr/local/bin/redis-server --bind 127.0.0.1 --port 6379 --save "" --appendonly no --daemonize yes --pidfile /tmp/redis/pid --dir /tmp/redis'
+for attempt in $($bb seq 1 100); do
+ if /usr/local/bin/redis-cli ping > /output/redis.ready 2>/output/redis-ready.stderr; then break; fi
+ $bb sleep 0.05
+done
+$bb grep -qx PONG /output/redis.ready
+/usr/local/bin/memtier_benchmark --server=127.0.0.1 --threads=4 --clients=1 --requests=10000 --ratio=1:0 --key-minimum=1 --key-maximum=10000 --key-pattern=S:S --data-size=256 --hide-histogram > /output/redis-warm.txt 2>&1
+'''
+    else:
+        text += '''
+/usr/local/bin/ycsb -load -db leveldb -P /peer.properties -s > /output/peer-load.txt 2>&1
+/usr/local/bin/leveldb-integrity /data/peer > /output/peer-before-integrity.txt 2>&1
+'''
+    text += '''
+$bb sync
+echo 3 > /proc/sys/vm/drop_caches
+$bb cat /proc/diskstats > /output/diskstats-before
+$bb cat /proc/uptime > /output/start.uptime
+$bb sh -c 'echo $$ > /sys/fs/cgroup/database/cgroup.procs; exec /usr/local/bin/ycsb -run -db leveldb -P /database.properties -s' > /output/database.txt 2>&1 &
+database=$!
+echo "$database" > /output/database.pid
+'''
+    if case == 'q2':
+        text += f'''
+/usr/local/bin/memtier_benchmark --server=127.0.0.1 --threads=4 --clients=8 --test-time={duration} --ratio=1:9 --key-minimum=1 --key-maximum=10000 --key-pattern=R:R --data-size=256 --json-out-file=/output/redis.json --hide-histogram > /output/redis.txt 2>&1 &
+peer=$!
+'''
+    else:
+        text += '''
+$bb sh -c 'echo $$ > /sys/fs/cgroup/peer/cgroup.procs; exec /usr/local/bin/ycsb -run -db leveldb -P /peer.properties -s' > /output/peer.txt 2>&1 &
+peer=$!
+'''
+    text += '''
+echo "$peer" > /output/client.pid
+wait "$database"
+wait "$peer"
+$bb cat /proc/uptime > /output/end.uptime
+$bb cat /proc/diskstats > /output/diskstats-after
+/usr/local/bin/leveldb-integrity /data/database > /output/database-after-integrity.txt 2>&1
+'''
+    if case == 'q2':
+        text += '/usr/local/bin/redis-cli shutdown nosave\n'
+    else:
+        text += '/usr/local/bin/leveldb-integrity /data/peer > /output/peer-after-integrity.txt 2>&1\n'
+    return text + '$bb dmesg > /output/dmesg\necho complete > /output/complete\n'
+
+
+def read(raw, name):
+    return gzip.decompress((raw/(name+'.gz')).read_bytes()).decode()
+
+
+def database_metrics(text, expected):
+    completed = int(re.search(r'Run operations\(ops\):\s+(\d+)', text)[1])
+    if completed != expected:
+        raise ValueError(f'YCSB completed {completed} of {expected} operations')
+    rate = float(re.search(r'Run throughput\(ops/sec\):\s+([\d.eE+-]+)', text)[1])
+    groups = re.findall(r'\[READ:[^\]]*\b99=([\d.eE+-]+)', text)
+    return [('throughput', rate, 'ops/s'), ('read_p99', float(groups[-1]), 'us')]
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    p.add_argument('--tree', type=Path, required=True)
+    p.add_argument('--applications', type=Path, default=Path('/workspaces/store/apps/static'))
+    p.add_argument('--case', choices=('q2', 'q3'), required=True)
+    p.add_argument('--image', choices=('native', 'aot'), default='native')
+    p.add_argument('--run', required=True)
+    p.add_argument('--records', type=int, default=2000000)
+    p.add_argument('--operations', type=int, default=2000000)
+    p.add_argument('--duration', type=int, default=60)
+    a = p.parse_args()
+    names = ['ycsb', 'leveldb-integrity']
+    if a.case == 'q2': names += ['redis-server', 'redis-cli', 'memtier_benchmark']
+    binaries = {name: a.applications/name for name in names}
+    with ThreadPoolExecutor() as pool:
+        list(pool.map(require_static_binary, binaries.values()))
+    out = a.tree/'raw/usecase-applications'/a.run
+    out.mkdir(parents=True, exist_ok=True)
+    files = {'usr/local/bin/'+name: path for name, path in binaries.items()}
+    for name, records in (('database', a.records), ('peer', min(a.records,10000))):
+        path = out/(name+'.properties')
+        path.write_text(properties(records, a.operations, name))
+        files[path.name] = path
+    script = launch(a.case, a.duration)
+    (out/'launch.sh').write_text(script)
+    subprocess.run(['sh','-n',out/'launch.sh'], check=True)
+    record_inputs(a.tree, out, 4, extra=[Path(__file__),out/'launch.sh',*files.values()])
+    disk = out/'database.ext4'
+    with disk.open('xb') as stream: stream.truncate(8*1024**3)
+    subprocess.run(['mkfs.ext4','-q','-F',disk], check=True)
+    guest(out/'staging', out, a.tree/'inputs'/(a.image+'.bzImage'), files,
+          script, 'guest', memory_mib=2048, cpus=4, timeout_seconds=3600,
+          extra_qemu_args=('-drive','if=virtio,format=raw,cache=none,file='+str(disk)),
+          retire_staging=True)
+    raw = out/'guest'
+    if read(raw,'complete').strip() != 'complete': raise ValueError('incomplete guest')
+    metrics = [('database',*row) for row in database_metrics(read(raw,'database.txt'),a.operations)]
+    if a.case == 'q3':
+        metrics += [('peer',*row) for row in database_metrics(read(raw,'peer.txt'),a.operations)]
+    else:
+        totals = json.loads(read(raw,'redis.json'))['ALL STATS']['Totals']
+        errors = int(totals['Errors']) + int(totals['Connection Errors'])
+        if errors: raise ValueError('memtier reported errors: '+str(errors))
+        p99 = next(value for key,value in totals['Percentile Latencies'].items()
+                   if key.startswith('p') and float(key[1:]) == 99)
+        metrics += [('redis','throughput',float(totals['Ops/sec']),'ops/s'),
+                    ('redis','p99',float(p99),'ms')]
+    with (out/'baseline.csv').open('w') as stream:
+        w=csv.writer(stream);w.writerow(('case','image','application','metric','value','unit'))
+        w.writerows((a.case,a.image,*row) for row in metrics)
+    print('Application baseline completed; no policy publication or scoped gain claimed.')
+    print((out/'baseline.csv').read_text())
+
+
+if __name__ == '__main__': main()

@@ -70,7 +70,12 @@ $(T)/src/index.json: $(T)/inputs/linked-ir.bc $(MODULES) $(C)/units
 # install tools after a Native change. Actual unit goals still refresh it.
 ifneq ($(strip $(filter-out tools extract,$(or $(MAKECMDGOALS),all))),)
 $(T)/units/stages.mk: tools/aot/lower_unit.py tools/aot/lower_stage.py tools/eval/whole_image/run.py runtime/link/pipeline.py \
-     $(FEATURES) $(READERS) $(NATIVE) $(wildcard $(T)/inputs/link.json) $(T)/src/index.json
+     $(FEATURES) $(READERS) $(NATIVE) $(T)/src/index.json
+	# link.json is NOT a prerequisite: make-rules never reads it - each recipe
+	# carries the environment the stage runs with, which lower_stage derives from
+	# the base - and the link regenerates link.json, so naming it made the chain
+	# circular: package link -> link.json newer -> stages.mk stale -> make
+	# restarts -> all -> link -> link.json. Job 845 cycled 139 times that way.
 	$(PYTHON) -m tools.aot.lower_unit --make-rules $(T) --compiler $(C) --native $(NATIVE)
 	# No touch: write_if_changed moves the mtime exactly when the content
 	# changed. This rule depends on src/index.json, which extract touches on
