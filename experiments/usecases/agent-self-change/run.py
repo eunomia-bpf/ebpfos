@@ -181,6 +181,14 @@ join_and_read() {
               exec /tworead $2 /output $1 @REPS@ /$1' sh "$side" "$tr" \
       > /output/$side.probe 2> /output/$side.probe.stderr &
 }
+# The reader must start behind the writer, and the buffer must already hold
+# events, or no iteration reaches the reset path that sets missed_events. Job 939
+# reported twenty clean "0 0" reads per side with distinct scopes and an EMPTY
+# precheck: the buffer had nothing in it, so the zeros were about the buffer,
+# not about the two bodies. Record the count and say so.
+$bb cat $TR/trace > /output/precheck.txt 2>/dev/null || :
+entries=$($bb grep -m1 'entries-in-buffer/entries-written:' /output/precheck.txt 2>/dev/null) || :
+if [ -n "$entries" ]; then say trace-$entries; else say trace-empty; fi
 join_and_read switched $TR
 readers="$!"
 join_and_read sibling $TR
