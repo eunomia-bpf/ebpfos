@@ -74,6 +74,15 @@ static long check(struct file *file, unsigned int command, unsigned long argumen
 	program = bpf_prog_get_type(request.fd, command || request.native_abi ?
 		BPF_PROG_TYPE_TRACING : BPF_PROG_TYPE_RAW_TRACEPOINT);
 	if (IS_ERR(program)) return PTR_ERR(program);
+	if (command && (!program->jited || !program->aux->native_frame ||
+		program->aux->num_exentries != 1 || program->len < 5 ||
+		BPF_CLASS(program->insnsi[2].code) != BPF_LDX ||
+		BPF_MODE(program->insnsi[2].code) !=
+			(request.native_abi < 4 ? BPF_PROBE_MEM : BPF_PROBE_MEMSX) ||
+		program->insnsi[2].dst_reg != BPF_REG_ARG6)) {
+		bpf_prog_put(program);
+		return -EPROTO;
+	}
 #endif
 	if (request.enabled) static_branch_enable(&inlineasm_codegen_key);
 	else static_branch_disable(&inlineasm_codegen_key);
@@ -123,7 +132,7 @@ static long check(struct file *file, unsigned int command, unsigned long argumen
 	request.actual = cases[index].function(&compiled);
 #else
 	if (command)
-		request.actual = ((unsigned long (*)(const void *))program->bpf_func)(probe_address);
+		request.actual = ((unsigned long (*)(const void *))program->bpf_func)(&probe_address);
 	else if (program->type == BPF_PROG_TYPE_TRACING)
 		request.actual = ((unsigned long (*)(struct inlineasm_input *))program->bpf_func)(&compiled);
 	else

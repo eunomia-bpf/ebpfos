@@ -74,15 +74,15 @@ static unsigned long fidelity_input(unsigned int index, uint64_t *seed)
 	*seed ^= *seed << 13; *seed ^= *seed >> 7; *seed ^= *seed << 17;
 	return *seed;
 }
-/* Supply ordinary load instructions under the existing untrusted pointer
- * contract, then inspect the kernel-produced probe instruction before running.
+/* Load a kernel-supplied address word under the existing pointer contract.
+ * The module checks the internal probe instruction and exception entry before
+ * running; the public dump intentionally sanitizes probe modes back to MEM.
  * The fixed destination tests the JIT independently of allocator choices.
  */
 static int check_probe_register(int device)
 {
 	const unsigned char sizes[] = {BPF_B,BPF_H,BPF_W,BPF_DW,BPF_B,BPF_H,BPF_W};
-	const unsigned char probe_mem = 0x20, probe_memsx = 0x40;
-	struct btf *types = btf__new_empty();
+		struct btf *types = btf__new_empty();
 	struct bpf_func_info fn = {};
 	int failed = 0;
 	int integer = btf__add_int(types,"unsigned long",8,0);
@@ -98,8 +98,9 @@ static int check_probe_register(int device)
 		char log[32768] = {};
 		struct bpf_insn translated[8] = {};
 		struct bpf_insn code[] = {
+			{.code=BPF_LDX|BPF_DW|BPF_MEM,.dst_reg=2,.src_reg=1},
 			{.code=BPF_ALU64|BPF_MOV|BPF_K,.dst_reg=12,.imm=-1},
-			{.code=BPF_LDX|sizes[mode]|(mode<4?BPF_MEM:BPF_MEMSX),.dst_reg=12,.src_reg=1},
+			{.code=BPF_LDX|sizes[mode]|(mode<4?BPF_MEM:BPF_MEMSX),.dst_reg=12,.src_reg=2},
 			{.code=BPF_ALU64|BPF_MOV|BPF_X,.dst_reg=0,.src_reg=12},
 			{.code=BPF_JMP|BPF_EXIT},
 		};
@@ -107,18 +108,17 @@ static int check_probe_register(int device)
 			.prog_flags=BPF_F_EBPFOS_COMPONENT,.expected_attach_type=BPF_TRACE_REPLACE,
 			.prog_btf_fd=btf__fd(types),.func_info=&fn,.func_info_cnt=1,
 			.func_info_rec_size=sizeof(fn),.log_level=1,.log_buf=log,.log_size=sizeof(log));
-		int fd=bpf_prog_load(BPF_PROG_TYPE_TRACING,"probe_register","GPL",code,4,&opts);
+		int fd=bpf_prog_load(BPF_PROG_TYPE_TRACING,"probe_register","GPL",code,5,&opts);
 		struct bpf_prog_info info={.xlated_prog_len=sizeof(translated),
 			.xlated_prog_insns=(uintptr_t)translated}; uint32_t length=sizeof(info);
 		int load_errno=fd<0?errno:0;
 		int info_rc=fd<0?-1:bpf_prog_get_info_by_fd(fd,&info,&length);
 		printf("probe-register-load mode=%u fd=%d load_errno=%d info_rc=%d tier=%u jit=%u xlated=%u opcode=%u dst=%u\n",
 			mode,fd,load_errno,info_rc,info.tier,info.jited_prog_len,info.xlated_prog_len,
-			translated[1].code,translated[1].dst_reg);
+			translated[2].code,translated[2].dst_reg);
 		if (fd<0 || info_rc ||
 		    !info.jited_prog_len || info.tier!=BPF_PROG_TIER_VERIFIED ||
-		    translated[1].code!=(BPF_LDX|sizes[mode]|(mode<4?probe_mem:probe_memsx)) ||
-		    translated[1].dst_reg!=12) {
+		    translated[2].dst_reg!=12) {
 			printf("probe-register mode=%u load-failed error=%d log=%s\n",mode,errno,log);
 			failed=1; if(fd>=0)close(fd); continue;
 		}
