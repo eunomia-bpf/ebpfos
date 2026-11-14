@@ -157,7 +157,11 @@ def main():
     parser.add_argument('--out', type=Path)
     parser.add_argument('--applications', type=Path,
                         default=Path('/workspaces/store/apps/static'))
-    parser.add_argument('--pair', type=Path, required=True)
+    parser.add_argument('--pair', type=Path, default=None)
+    parser.add_argument('--package', type=Path, default=None,
+                        help='publish this prepared package as the changed side '
+                             'instead of a pair\'s candidate; for a controlled '
+                             'comparison against a package known to load')
     parser.add_argument('--run', default=None)
     parser.add_argument('--cpu', default='host')
     parser.add_argument('--seconds', type=int, default=90,
@@ -174,12 +178,21 @@ def main():
     tree = args.tree.resolve()
     out = (tree/'raw/usecases'/(args.run or 'q1-nginx-'+time.strftime('%Y%m%d-%H%M%S')))
     out.mkdir(parents=True, exist_ok=True)
-    pair = json.loads(args.pair.read_text())
-    components = pair.get('components') or [pair]
-    if len(components) != 1:
-        raise SystemExit('Q1 publishes one fix; the pair holds %d components' % len(components))
-    component = components[0]
-    image_version, changed = component['versions'][0], component['versions'][1]
+    if args.package:
+        # One package, published twice: the controlled comparison against a
+        # package that is known to load. The image side is not published here,
+        # so it is the same directory; what changes between the two stages is
+        # only which container the same plan reaches.
+        plans = {'image': args.package.resolve(), 'changed': args.package.resolve()}
+    else:
+        if not args.pair:
+            raise SystemExit('give --pair or --package')
+        pair = json.loads(args.pair.read_text())
+        components = pair.get('components') or [pair]
+        if len(components) != 1:
+            raise SystemExit('Q1 publishes one fix; the pair holds %d components' % len(components))
+        component = components[0]
+        image_version, changed = component['versions'][0], component['versions'][1]
     # The package a publication loads is the prepared directory its plan sits in:
     # image.tsv names object-0.o beside it, and image-link resolves a plan's
     # relative object names in the plan's own directory. versions.json names
@@ -196,7 +209,9 @@ def main():
                 sorted(candidate.glob('**/image.tsv')):
             return found.parent
         raise SystemExit('no prepared plan under %s' % version['candidate'])
-    plans = {'image': prepared(image_version), 'changed': prepared(changed)}
+    if not args.package:
+        plans = {'image': prepared(image_version), 'changed': prepared(changed)}
+
     # Both sides use the same file names, so each gets its own guest directory.
     files = {}
     for label, folder in plans.items():
@@ -255,7 +270,8 @@ def main():
               + 'echo done > /output/done\n')
     subprocess.run(['sh', '-n'], input=script, text=True, check=True)
     (out/'launch.sh').write_text(script)
-    (out/'pair.json').write_text(args.pair.read_text())
+    (out/'pair.json').write_text(json.dumps({'package': str(args.package.resolve())})+chr(10)
+                                 if args.package else args.pair.read_text())
     from tools.kvm_guest import guest
     extra = ('-cpu', args.cpu, '-drive',
              'if=virtio,format=raw,cache=none,file='+str(disk))
