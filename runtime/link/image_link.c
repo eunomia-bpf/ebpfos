@@ -176,9 +176,11 @@ static int prepare_program(struct bpf_program *program,
  entry->attach_type = opts->expected_attach_type;
  entry->program_flags = opts->prog_flags;
  entry->attach_id = opts->attach_btf_id;
- /* Every entry loads trusted now (see the flags below), so every entry supplies the
-  * legacy compiler stack sizes the kernel would otherwise take from BTF alone. */
+ /* The image path loads every entry trusted (see the flags below), so every entry
+  * supplies the legacy compiler stack sizes the kernel would otherwise take from BTF
+  * alone. A verify-only run loads untrusted, so it keeps the old split. */
  opts->trusted_stack_sizes = NULL;opts->trusted_stack_size_cnt = 0;
+ if (verification_only && entry->tier != BPF_PROG_TIER_TRUSTED) return 0;
  if (!opts->func_info_cnt || opts->func_info_rec_size < sizeof(struct bpf_func_info))
   return 0; /* The kernel validates BTF and may supply native frame records. */
  free(entry->sizes);
@@ -514,15 +516,18 @@ static int load_object_attempt(struct object *object)
   bpf_program__set_autoload(program, true);
   rc = bpf_program__set_prepare_load_fn(program, prepare_program, (long)entry);
   if (rc) return rc;
-  /* Every definition takes the one trusted load, so the verifier's verdict is a label
-   * in the measurement and never a byte of the image (coordinator, 2026-11-14:
-   * 改 verifier 的部分不应该和启动镜像相交). Before this, the flag followed the
-   * entry's tier, so a verdict moving between verified and trusted changed this
-   * program's flags, hence the image and its JIT output. The tier is still read
-   * below (log buffer, attach) from the manifest label, because the kernel's own
-   * tier is only copied back after the load. */
+  /* The image path takes every definition through the one trusted load, so the
+   * verifier's verdict is a label in the measurement and never a byte of the image
+   * (coordinator, 2026-11-14: 改 verifier 的部分不应该和启动镜像相交). Before this,
+   * the flag followed the entry's tier, so a verdict moving between verified and
+   * trusted changed this program's flags, hence the image and its JIT output.
+   *
+   * A verify-only run is the exception, and it must stay one: it asks for the
+   * verifier's answer, and load_object forces those entries to VERIFIED for exactly
+   * that reason. Forcing the trusted flag there would skip the proof KOPS and
+   * VERIFIED are measuring. */
   bpf_program__set_flags(program, bpf_program__flags(program) | BPF_F_EBPFOS_COMPONENT |
-                       BPF_F_TRUSTED_KERNEL);
+                       (verification_only ? 0 : BPF_F_TRUSTED_KERNEL));
   /* One reusable buffer bounds memory independently of image size. Preserve
    * each rejected program's raw log before reopening the object for retry. */
   if (entry->automatic || entry->tier == BPF_PROG_TIER_VERIFIED) {
@@ -533,10 +538,10 @@ static int load_object_attempt(struct object *object)
   }
   if (bpf_program__type(program) == BPF_PROG_TYPE_TRACING &&
       bpf_program__expected_attach_type(program) == BPF_TRACE_REPLACE) {
-   /* Every entry loads trusted now, so an attach target is only for a load that still
-    * runs the verifier: keep the manifest tier's meaning for the attach alone. The
-    * block below still resolves this entry's source identity (`field_proto`,
-    * `target_id`), which publication reads. */
+   /* An attach target is for a load that still runs the verifier. On the image path
+    * every entry is trusted, so none needs it; a verify-only run keeps the manifest
+    * split. The block below still resolves this entry's source identity
+    * (`field_proto`, `target_id`), which publication reads. */
    const char *target = entry->target;
    if (entry->table_only) {
     const char *section = bpf_program__section_name(program);
@@ -569,7 +574,7 @@ static int load_object_attempt(struct object *object)
      entry->target_id = id;target = btf__name_by_offset(source_types, function->name_off);
     }
    }
-   if (entry->tier != BPF_PROG_TIER_TRUSTED) {
+   if (verification_only && entry->tier != BPF_PROG_TIER_TRUSTED) {
     rc = bpf_program__set_attach_target(program, 0, target);
     if (rc) return rc;
    }
