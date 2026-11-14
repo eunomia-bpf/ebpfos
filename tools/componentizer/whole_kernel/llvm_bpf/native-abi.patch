@@ -63,10 +63,12 @@
      for (auto &In : Ins)
 --- a/llvm/lib/Target/BPF/BPFRegisterInfo.cpp
 +++ b/llvm/lib/Target/BPF/BPFRegisterInfo.cpp
-@@ -45,4 +45,5 @@
+@@ -45,4 +45,7 @@
    markSuperRegs(Reserved, BPF::W10); // [W|R]10 is read only frame pointer
    markSuperRegs(Reserved, BPF::W11); // [W|R]11 is pseudo stack pointer
-+  markSuperRegs(Reserved, BPF::W12); // fixed native sixth argument
++  if (!MF.getFunction().getSubprogram() ||
++      !MF.getFunction().getMetadata("ebpfos.source.value-abi"))
++    markSuperRegs(Reserved, BPF::W12); // Ordinary BPF keeps its register set.
    return Reserved;
  }
 --- a/llvm/lib/Target/BPF/BPFRegisterInfo.td

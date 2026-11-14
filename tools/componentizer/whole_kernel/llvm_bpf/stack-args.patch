@@ -176,13 +176,15 @@ new file mode 100644
 diff --git a/llvm/lib/Target/BPF/BPFRegisterInfo.cpp b/llvm/lib/Target/BPF/BPFRegisterInfo.cpp
 --- a/llvm/lib/Target/BPF/BPFRegisterInfo.cpp
 +++ b/llvm/lib/Target/BPF/BPFRegisterInfo.cpp
-@@ -46,4 +46,5 @@
+@@ -46,6 +46,7 @@
    markSuperRegs(Reserved, BPF::W11); // [W|R]11 is pseudo stack pointer
-   markSuperRegs(Reserved, BPF::W12); // fixed native sixth argument
+   if (!MF.getFunction().getSubprogram() ||
+       !MF.getFunction().getMetadata("ebpfos.source.value-abi"))
+     markSuperRegs(Reserved, BPF::W12); // Ordinary BPF keeps its register set.
 +  markSuperRegs(Reserved, BPF::W14); // read-only incoming argument frame
    return Reserved;
  }
-@@ -90,4 +91,6 @@
+@@ -92,4 +93,6 @@
    Register FrameReg = getFrameRegister(MF);
    int FrameIndex = MI.getOperand(i).getIndex();
 +  if (MF.getFrameInfo().isFixedObjectIndex(FrameIndex))
