@@ -3237,6 +3237,14 @@ results, which is what an unmeasured agreement would fail.
 
 ### The cost of composing: paired, inside one boot (job 682)
 
+**What the timing does and does not contain.** Every window in that measurement
+is timed **inside the guest** from `/proc/uptime`, and the publication's own
+switch is bracketed separately so the steady-state window does not contain it.
+None of these numbers is command wall time, so the host lock or queue that a run
+now waits behind cannot enter them (KOPS, 2026-11-14: keep lock wait distinct
+from timed in-guest workload duration). That was already true here and is stated
+so a later reader does not have to re-derive it.
+
 Every other performance number in this project compares Native with the
 compiled image, which prices replacing the kernel. This one prices
 *composition*: the same workload set, in alternating windows of one boot of
