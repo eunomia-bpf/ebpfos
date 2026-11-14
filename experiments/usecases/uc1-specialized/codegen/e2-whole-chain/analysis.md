@@ -414,3 +414,41 @@ The static allocation and fixed sample are established. NativeSequence pressure,
 partial-write and fault recovery execution remain separate obligations, followed
 by the matched AOT rebuild, `compare_bodies.py`, and ten pinned alternating
 Native/compiled workload pairs. Historical workload ratios remain unchanged.
+
+### Native register execution, 2026-11-14 07:07 UTC
+
+After the KOperation restoration, kernel735ea92c6c retains the conditional
+sixth-register allocation. Queue823 passed the owner worker/source/frame
+controls (38 source expectations; native-frame size40to40). Queue824 then
+passed the source sample and the existing NativeSequence fidelity runner on
+the sole rebuilt Native image. Its retained receipt is
+`/workspaces/store/queue/job-824/trials/1794639653824948521/receipt.json`;
+the execution data is `TREE/raw/kops-fidelity-perf-r12-restored-20261114/`.
+The source fixture commit is40e4dfa633 (rebased from a477c0dd76).
+
+All110 source definitions completed1024 inputs in each of two existing runner
+modes, enabled0and1: 225280 comparisons, zero mismatches. Each input compares
+return value, the complete input/output memory, preserved CPU registers, x87
+stack position and the interrupt-enable flag. Of220 summaries,122 used the
+ordinary verified tier and98 the trusted tier; passing these execution checks
+does not promote a trusted program to verified admission. The complete220-row
+result is `experiments/perf/attribution/native-register-results.csv`.
+
+The new register_pressure definition has encoded BPF R12 operands at instruction
+slots14,15and18 in the actual compiled fixture; both runner modes each complete
+1024 inputs with zero mismatches, through the trusted tier. This establishes
+execution with an allocated extra volatile register across the declared native
+R9 clobber. The register_call_pressure definition likewise completes both modes
+through the verified tier, with a C callback that deliberately clobbers R9.
+Its actual allocated BPF body contains no R12 operand, so this case checks
+indirect-call preservation but is not evidence of an R12 value live across a
+call. The allocator is expected to treat that register as caller-saved.
+
+Module load and comparison exit codes are0. Module unload returns1 and logs
+Function not implemented: this Native configuration does not support unloading.
+The guest lifecycle ends with the runner; the unload result is retained rather
+than treated as successful cleanup. These tests do not establish fault recovery
+for a probe whose destination is R12, or whole-image workload equivalence.
+The compiled image still predates this Native rebuild. Matched AOT body
+comparison and ten alternating pinned Native/compiled pairs remain pending;
+these execution counts add no new workload speed ratio.
