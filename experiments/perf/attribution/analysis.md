@@ -23,9 +23,12 @@ ratios and full observed ranges, without dropping reversals or outliers.
   each has 25 updates, repeated 100 times: 40M UPDATE statements total. Four
   `PRAGMA integrity_check` calls follow timing. SQL parsing and user code are included.
 
-SQLite was selected explicitly after PostgreSQL guest bootstrap failures. Shared
-resources were repaired, but static extension loading remains a guest limitation. These data do not measure PostgreSQL,
-YCSB, shared-database contention or durable-storage throughput.
+SQLite was selected explicitly after PostgreSQL guest bootstrap failures. The
+last PostgreSQL guest attempt (851) stopped at a missing `snowball_create.sql`,
+before extension loading. The current bundle still lacks that resource and the
+PL/pgSQL module; source packaging changes alone do not establish a working guest.
+Static extension loading remains untested on this path. These data do not measure
+PostgreSQL, YCSB, shared-database contention or durable-storage throughput.
 
 ## Latest repaired-image cohort, 2026-11-14
 
