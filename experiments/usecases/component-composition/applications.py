@@ -132,25 +132,25 @@ if [ ! -f HdrHistogram_c/CMakeLists.txt ]; then
  mkdir -p HdrHistogram_c
  tar -xzf "$assets/hdrhistogram-c-733b470e.tar.gz" --strip-components=1 -C HdrHistogram_c
 fi
-cmake -S "$leveldb" -B "$leveldb/build" -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DLEVELDB_BUILD_TESTS=OFF -DLEVELDB_BUILD_BENCHMARKS=OFF > leveldb-configure.log 2>&1 &&
-cmake --build "$leveldb/build" -j"$JOBS" > leveldb-build.log 2>&1 &&
-cmake -S HdrHistogram_c -B HdrHistogram_c -DCMAKE_BUILD_TYPE=Release -DHDR_HISTOGRAM_BUILD_PROGRAMS=OFF -DHDR_HISTOGRAM_BUILD_SHARED=OFF > hdr-configure.log 2>&1 &&
-cmake --build HdrHistogram_c -j"$JOBS" > hdr-build.log 2>&1 &&
-make -j"$JOBS" BIND_LEVELDB=1 EXTRA_CXXFLAGS="-I$leveldb/include -IHdrHistogram_c/src" EXTRA_LDFLAGS="-L$leveldb/build -L$(find HdrHistogram_c -name 'libhdr_histogram_static.a' -printf '%h'|head -1) -lleveldb -lhdr_histogram_static -lsnappy -lpthread" > make.log 2>&1 &&
-cp ycsb "$OUT/ycsb" &&
-g++ -O2 -std=c++17 -static -no-pie -pthread -I"$leveldb/include" /workspaces/repository/experiments/usecases/uc1-specialized/leveldb_integrity.cc "$leveldb/build/libleveldb.a" $(find "$leveldb" -name 'libsnappy*.a'|head -1) -o "$OUT/leveldb-integrity"
+cmake -S "$leveldb" -B "$leveldb/build" -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DLEVELDB_BUILD_TESTS=OFF -DLEVELDB_BUILD_BENCHMARKS=OFF -DHAVE_SNAPPY=OFF -DHAVE_TCMALLOC=OFF > leveldb-configure.log 2>&1
+cmake --build "$leveldb/build" -j"$JOBS" > leveldb-build.log 2>&1
+cmake -S HdrHistogram_c -B HdrHistogram_c -DCMAKE_BUILD_TYPE=Release -DHDR_HISTOGRAM_BUILD_PROGRAMS=OFF -DHDR_HISTOGRAM_BUILD_SHARED=OFF > hdr-configure.log 2>&1
+cmake --build HdrHistogram_c -j"$JOBS" --target hdr_histogram_static > hdr-build.log 2>&1
+make -j"$JOBS" BIND_LEVELDB=1 EXTRA_CXXFLAGS="-I$leveldb/include" EXTRA_LDFLAGS="-static -no-pie -L$leveldb/build -lz -ldl -lm" > make.log 2>&1
+cp ycsb "$OUT/ycsb"
+g++ -O2 -std=c++17 -static -no-pie -pthread -I"$leveldb/include" /workspaces/repository/experiments/usecases/uc1-specialized/leveldb_integrity.cc "$leveldb/build/libleveldb.a" -o "$OUT/leveldb-integrity"
 """),
     'memtier_benchmark': ('memtier-2.6.1.tar.gz', 'memtier_benchmark-', r"""
 assets=$(dirname "$OUT")
 event_source="$OUT/_build/libevent-2.1.12-stable"
 event_prefix="$event_source/install"
 if [ ! -f "$event_source/CMakeLists.txt" ]; then tar -xzf "$assets/libevent-2.1.12-stable.tar.gz" -C "$OUT/_build"; fi
-cmake -S "$event_source" -B "$event_source/build" -DCMAKE_BUILD_TYPE=Release -DEVENT__LIBRARY_TYPE=STATIC -DEVENT__DISABLE_OPENSSL=ON -DEVENT__DISABLE_TESTS=ON -DCMAKE_INSTALL_PREFIX="$event_prefix" > event-configure.log 2>&1 &&
-cmake --build "$event_source/build" -j"$JOBS" > event-build.log 2>&1 &&
-cmake --install "$event_source/build" > event-install.log 2>&1 &&
-autoreconf -ivf > autoreconf.log 2>&1 &&
-PKG_CONFIG_PATH="$event_prefix/lib/pkgconfig" ./configure --disable-tls CPPFLAGS="-I$event_prefix/include" LDFLAGS="-static -no-pie -L$event_prefix/lib" > configure.log 2>&1 &&
-make -j"$JOBS" > make.log 2>&1 &&
+cmake -S "$event_source" -B "$event_source/build" -DCMAKE_BUILD_TYPE=Release -DEVENT__LIBRARY_TYPE=STATIC -DEVENT__DISABLE_OPENSSL=ON -DEVENT__DISABLE_BENCHMARK=ON -DEVENT__DISABLE_TESTS=ON -DEVENT__DISABLE_REGRESS=ON -DEVENT__DISABLE_SAMPLES=ON -DCMAKE_INSTALL_PREFIX="$event_prefix" > event-configure.log 2>&1
+cmake --build "$event_source/build" -j"$JOBS" > event-build.log 2>&1
+cmake --install "$event_source/build" > event-install.log 2>&1
+autoreconf -ivf > autoreconf.log 2>&1
+PKG_CONFIG_PATH="$event_prefix/lib/pkgconfig" ./configure --disable-tls CPPFLAGS="-I$event_prefix/include" LDFLAGS="-static -no-pie -L$event_prefix/lib" > configure.log 2>&1
+make -j"$JOBS" > make.log 2>&1
 cp memtier_benchmark "$OUT/memtier_benchmark"
 """),
 }
