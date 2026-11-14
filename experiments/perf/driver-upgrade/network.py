@@ -67,7 +67,7 @@ def free_port():
         return probe.getsockname()[1]
 
 
-def worker(kind, side, port, index, barrier, window, stop):
+def worker(kind, side, port, index, barrier, window, stop, out):
     result = dict(kind=kind, side=side, worker=index, buckets={}, errors=[], expected={}, requests=0,
                   max_response_gap_ns=0)
     client = None
@@ -115,6 +115,7 @@ def worker(kind, side, port, index, barrier, window, stop):
         if client:
             try: client.close()
             except OSError: pass
+        (out/f'worker-{kind}-{side}-{index}.json.gz').write_bytes(gzip.compress(json.dumps(result,default=lambda value:value.decode()).encode()))
     return result
 
 
@@ -149,9 +150,9 @@ def host_workload(out, ports, applications, seconds, processes, stop):
             start = time.monotonic(); window.update(start=start, end=start+seconds)
         barrier = threading.Barrier(13, action=start_window)
         with ThreadPoolExecutor(max_workers=12) as pool:
-            futures = [pool.submit(worker,'http',side,ports[side],i,barrier,window,stop)
+            futures = [pool.submit(worker,'http',side,ports[side],i,barrier,window,stop,out)
                        for side in ('selected','peer') for i in range(4)]
-            futures += [pool.submit(worker,'redis','selected',ports['redis'],i,barrier,window,stop) for i in range(4)]
+            futures += [pool.submit(worker,'redis','selected',ports['redis'],i,barrier,window,stop,out) for i in range(4)]
             startup_error = None
             try: barrier.wait(timeout=30)
             except threading.BrokenBarrierError as error:
@@ -166,6 +167,8 @@ def host_workload(out, ports, applications, seconds, processes, stop):
         for offset in range(0,len(keys),100):
             batch = keys[offset:offset+100]
             left = master.command('MGET',*batch); right = slave.command('MGET',*batch)
+            if not all(isinstance(values,list) and len(values)==len(batch) for values in (left,right)):
+                raise ValueError('MGET cardinality differs from requested keys')
             mismatches += [k for k,a,b in zip(batch,left,right) if a != expected[k] or b != expected[k]]
         sync_delta = {k:int(after.get(k,0))-int(before.get(k,0))
                       for k in ('sync_full','sync_partial_ok','sync_partial_err')}
