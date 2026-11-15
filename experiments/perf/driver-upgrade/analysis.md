@@ -67,6 +67,27 @@ The 43.50 ms peer gap in job 908 is retained; no switch occurred in that run.
 
 ## Runtime integration boundary
 
+Jobs 964/965 repeated the existing readiness workload with `pcid=off` on the
+restored isolation configuration, as a CPU-feature-disabled diagnostic. Both
+passed: twelve continuing clients, eight stable HTTP connection identities,
+4,000 checked keys with zero mismatches, zero replication resynchronizations,
+and zero NIC drops or errors. Each run retains twelve drain completions;
+the rates below sum only timeline rows marked `measurement`.
+
+| Job / image | Selected HTTP ops/s | Peer HTTP ops/s | Redis SET ops/s | Largest response gap, ms |
+|---|---:|---:|---:|---:|
+| 964 / Native, PCID disabled | 3355.13 | 3337.37 | 4115.53 | 53.45 |
+| 965 / AOT, PCID disabled | 3132.37 | 3159.20 | 3927.97 | 35.37 |
+
+Raw records stay at `raw/driver-upgrade/20261115-restored-feature-disabled-{native,aot}/`
+in the shared tree. Worker source was 8ec3d28032, kernel checkout 139a27ea08;
+the installed images came from restore job 959, whose build started at
+f939532f36 with kernel 3c5d10e7f4. Native is 5,002,240 bytes and AOT 6,329,344
+bytes; per-run inputs retain paths, sizes and timestamps. This single pair
+establishes feature-disabled readiness, with no transaction or driver upgrade.
+It does not isolate the compiler repair's performance effect or replace the
+ten alternating application pairs.
+
 CORE owns the transaction interface; its agreement was requested in
 `/workspaces/.agent-state/ebpfos-lanes/coordination.md` before implementation.
 The current driver has several stored entry families: net_device.netdev_ops,

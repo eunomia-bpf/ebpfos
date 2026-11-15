@@ -9,3 +9,6 @@ job,revision,kernel,configuration,target,seconds,outcome,raw
 962,e562fb09ae,3c5d10e7f4,04-isolation,perf-feature-controls,35,PIC and non-PIC NativeSequence addresses match Native,/workspaces/store/trees/edit-loop-native/raw/steps-perf-pic-controls3-20261115/perf-feature-controls.log
 962,e562fb09ae,3c5d10e7f4,04-isolation,verified-source-controls,46,38 expected verdicts matched,/workspaces/store/trees/edit-loop-native/raw/verified-source-controls-20261115T012807Z/receipt.json
 963,e562fb09ae,3c5d10e7f4,04-isolation,perf-unit-control,13,actual startup source compiled; auxiliary data PC32 addend 109,/workspaces/store/trees/edit-loop-native/raw/steps-perf-pic-startup-unit-20261115/perf-unit-control.log
+959,f939532f36,3c5d10e7f4,04-isolation,boot,5622,complete boot passed; restored AOT image 6329344 bytes,/workspaces/store/trees/edit-loop-native/raw/steps-configs-isolation-restore-20261115/boot.log
+964,8ec3d28032,139a27ea08,04-isolation,perf-driver-upgrade,39,Native pcid=off readiness passed; no upgrade,/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261115-restored-feature-disabled-native
+965,8ec3d28032,139a27ea08,04-isolation,perf-driver-upgrade,40,AOT pcid=off readiness passed; no upgrade,/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261115-restored-feature-disabled-aot

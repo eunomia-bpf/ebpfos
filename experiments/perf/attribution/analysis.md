@@ -187,6 +187,24 @@ Raw diagnostic: `raw/attribution/20261114-r12-strict/register-pressure/pressure-
 on the same persistent tree. Its 12-input control is a static diagnostic, not a
 workload speedup or a proof of whole-image allocation benefit.
 
+Job 966 repeated the existing diagnostic with three upstream LLVM greedy
+allocator settings on the restored source: split mode `size`, split mode
+`speed`, and eviction interference cutoff 64. All 165 compilations completed.
+For each variant, all 33 definitions have machine inputs identical to their
+source-ABI reference before allocation. The reference has 63 frame stores and
+76 loads; both split modes retain 63/76, while the wider eviction search gives
+62/76. Its sole store difference is `shmem_get_folio_gfp`, 14 to 13 stores,
+with 49 loads in both outputs. This is a generic allocator diagnostic;
+no function-specific production setting or compiler default was changed.
+
+[Per-definition rows](register-heuristics.csv) retain options, input equality,
+completion status and frame traffic. Compile times include parallel contention
+and support no compile-speed claim. Frame accesses include ordinary locals;
+one fewer static store establishes neither equivalent execution nor an
+application gain. The separate debug-stripped control still has only twelve
+input-equal definitions and equal 2/2 traffic. Raw MIR and summaries stay at
+`raw/attribution/20261115-restored-greedy-allocation/register-pressure/`.
+
 ## Nginx lock-wait attribution and hardware hints
 
 Queued profile 868 retained Native's samples from interrupted job 862 and collected
@@ -325,6 +343,11 @@ Raw CPU/serial records and small before/Native disassemblies stay at
 `raw/attribution/20261115-network-stopped-boot/boot/`; source controls stay at
 `raw/verified-source-controls-20261115T012807Z/`. This finishes diagnosis and
 focused source/object validation. CORE's one isolation restore, job 959, owns
-the full image build and subsequent boot. Successful repaired boot, runtime
-CPU-feature-disabled application controls and fresh paired performance remain
-pending; the older performance ratios above are unchanged.
+the full image build and subsequent boot. Repaired boot and runtime
+CPU-feature-disabled application controls completed in jobs 959, 964 and 965.
+Restore 959 passed its complete boot marker
+with zero failure markers and installed the single 6,329,344-byte AOT image.
+The feature-disabled network controls both passed, as detailed in the
+[readiness results](../driver-upgrade/analysis.md). This confirms a working
+repaired image, rather than isolating the PIC repair from every other shared
+change. Fresh paired performance is pending; older ratios above are unchanged.

@@ -8,3 +8,9 @@ run,job,image,application,device,seconds,completed,measurement_completed,measure
 20261114-cs2-net-aot-v2,908,aot,http,selected,30,93104,93100,3103.3333333333335,16.151383,0,4000,0,0,0,False
 20261114-cs2-net-aot-v2,908,aot,http,peer,30,93666,93662,3122.0666666666666,43.495658,0,4000,0,0,0,False
 20261114-cs2-net-aot-v2,908,aot,redis,selected,30,118408,118404,3946.8,13.838429,0,4000,0,0,0,False
+20261115-restored-feature-disabled-native,964,native,http,selected,30,100658,100654,3355.133333333333,8.24475,0,4000,0,0,0,False
+20261115-restored-feature-disabled-native,964,native,http,peer,30,100125,100121,3337.366666666667,8.351075,0,4000,0,0,0,False
+20261115-restored-feature-disabled-native,964,native,redis,selected,30,123470,123466,4115.533333333334,53.453645,0,4000,0,0,0,False
+20261115-restored-feature-disabled-aot,965,aot,http,selected,30,93975,93971,3132.366666666667,35.194966,0,4000,0,0,0,False
+20261115-restored-feature-disabled-aot,965,aot,http,peer,30,94780,94776,3159.2,33.743217,0,4000,0,0,0,False
+20261115-restored-feature-disabled-aot,965,aot,redis,selected,30,117843,117839,3927.9666666666667,35.372857,0,4000,0,0,0,False
