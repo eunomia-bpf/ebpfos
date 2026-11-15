@@ -553,7 +553,7 @@ def measure_application(a, loader=None):
                 from tools.aot.tasks import struct_members
                 scoped = import_module('experiments.usecases.component-composition.scoped')
                 observer.task_context = dict(
-                    percpu_offset=scoped.current_task_offset(a.tree),
+                    percpu_offset=scoped.current_task_offset(a.tree, a.image),
                     comm_offset=struct_members(a.tree/'inputs/native.vmlinux',
                                                dict(task_struct=['comm']))['task_struct.comm'])
                 pending = bytearray()

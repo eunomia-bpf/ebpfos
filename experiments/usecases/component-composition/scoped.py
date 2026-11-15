@@ -134,19 +134,18 @@ right=${pids##* }
 
 
 
-def current_task_offset(tree):
-    """The image's per-CPU `current_task` offset, from the tree's own layout.
+def current_task_offset(tree, image='aot'):
+    """The selected image's GS displacement for `current_task`.
 
-    The witness reads `current_task` from the stopped CPU's GS base, so it
-    needs this one number. The tree's `inputs/percpu-layout.tsv`, generated
-    from this image, carries the per-CPU offset of each per-CPU symbol.
+    GS holds a relocation delta from the linked per-CPU symbols. A relative
+    layout offset omits __per_cpu_start when that section has a nonzero VMA.
+    Native and AOT link placements can differ, so use the actual boot image.
     """
-    layout = tree/'inputs/percpu-layout.tsv'
-    for line in layout.read_text().splitlines():
-        fields = line.split('\t')
-        if fields and fields[0] == 'current_task':
-            return int(fields[1])
-    raise SystemExit(f'{layout} records no current_task offset')
+    from tools.aot.elf import ELF
+    symbols = ELF(tree/'inputs'/(image+'.vmlinux'), relocatable=False,
+                  machine=None, load_data=False)
+    return next(symbol[4] for symbol in symbols.symbols
+                if symbols.symbol_name(symbol) == 'current_task')
 
 
 def round_phases(index, components, combined):
