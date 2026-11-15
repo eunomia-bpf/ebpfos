@@ -1999,3 +1999,23 @@ uninitialized and pointer stack cells outside the scalar native effect, while
 preserving the initialized bitmap route. The same 23 expectations remain in
 place for the follow-up proof. No processor safety result is inferred from
 the incomplete first attempt.
+
+Job 655's existing host diagnostic test passed (one test, eight seconds for
+the queued step). The Native build then failed after 18 seconds because the
+new stack matcher used `bpf_reg_state.off`, which this tree no longer has.
+Its pointer displacement is already carried by `var_off` and its bounds; the
+matcher must add only the native instruction's decoded displacement. The
+follow-up replaces that stale member expression with the decoded offset.
+This is a build repair of the same byte-state matcher, with no offset-policy
+or verifier-rule change. The fixed sample and family controls did not run;
+jobs 656/657 never started after the failed dependency. No processor result or
+new admission is claimed from those attempts.
+
+The loop requested immediate publication of the outstanding commits. Kernel
+`9fef5c859` was pushed with the above build failure still open. Parent rebase
+again encountered an unavailable PERF kernel integration (`297ba11e35`); its
+exact handoff and available-pin resolution are in coordination.md. Parent
+`7a143e3de1` was pushed after resolving the gitlink and preserving incoming
+parent changes. This publication is recorded separately from a passed focused
+proof. The pointer-member build repair is committed for the next sole Native
+update and unchanged control expectations.

@@ -399,3 +399,33 @@ This publication is not a passed Native/processor proof. KOPS next fixes the
 matcher against this tree's actual pointer-offset representation and reruns
 its focused proof. PERF must publish the integrated kernel before another
 parent pin; no unavailable source change is inferred or reconstructed here.
+
+KOPS655 host diagnostic test passed; Native compilation failed on the stale
+`bpf_reg_state.off` expression before any new kernel load. This tree carries
+the full pointer displacement in var_off/bounds. KOPS fixes the matcher to add
+only its decoded native displacement, then reruns Native/fixed38/bit23 and
+related exchange/half/typed controls. 656/657 never ran. Loop's immediate
+publication completed as kernel9fef5c859 then parent7a143e3de1, preserving all
+incoming parent files and recording unavailable PERF297ba11e35. No family/CPU
+pass is claimed for that publication. The same 23 expectations remain intact.
+
+### KOPS canonical kernel integration, 2026-11-15 03:54 UTC
+
+The missing PERF kernel changes are now reachable: canonical eb9a14fb7 merges
+297ba11e35 and9fef5c859, including the earlier AOT-addressing changes. KOPS
+rebased its one pointer-offset fix onto that published lineage as
+3f631dde32245854e662c09d672b7e2ff1e181e4 and pushed it before this parent.
+Thus the earlier missing-source handoff for d594/297 is resolved in source.
+The incoming CORE parentfab998ee0d pins4c169ba3c3, which canonical origin still
+rejects as unavailable. Its message describes replacing reg->off with
+reg->var_off.value. The current matcher already includes var_off in first/last;
+adding it again as a fixed offset would double count stack displacement.
+KOPS retains its decoded-offset-only fix on the canonical merged lineage,
+which passed the initialized-stack controls on the pre-PERF-merge base.
+All incoming parent code remains. Once CORE's exact source is published,
+compare that overlapping fix rather than applying a second displacement.
+Job658 passed fixed38 and bit23/exchange10/half16/typed12 on3fc7fd111; this
+rebased3f631dde3 also includes newly available JIT changes and needs a fresh
+single-base confirmation. No pre-merge CPU or subset result is relabeled as
+execution on the merged kernel. The operator's immediate publication request
+is fulfilled separately from that pending merged-base proof.

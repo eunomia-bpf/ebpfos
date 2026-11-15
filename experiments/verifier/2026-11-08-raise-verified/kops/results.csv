@@ -144,3 +144,5 @@ d33dba43bd,786,rep_prepared_intersection_movsq,81,,0,75,6,0,28,zero gains; no pr
 6b900161b,will-651,retained_bit_exchange_before,41,,0,41,0,0,111,allnormalnative-markerrefusals;11opcode/maskgroups;registerbitindicescrossmachinewordsandseveralstackorunknownaddressoperands;retaincapabilitylimits
 472adf7c1,will-652,fixed_source_controls,38,18,18,20,0,0,49,pass;sole Native update470seconds;kernelpublishedafterLooprequestbeforefamilyproofcompletion
 472adf7c1,will-652,bitstring_initial_controls,23,15,17,4,2,0,11,failed;twoactual-EACCESboundsrejectionsmissedbyreportparser;uninitializedandpointerstackcontrolsunexpectedlyadmitted;processor/sourcejobs653654neverran
+9fef5c859,will-655,report_diagnostic_host_control,1,1,1,0,0,0,8,existingpytestnodepassed;actualmessageclassificationcovered;hostonlynotCPUproof
+9fef5c859,will-655,native_stack_matcher_build,0,,,,,,18,failedcompile;stalebpf_reg_state.offmember;fixedsample/family/CPU/sourcechecksnotrun;656657DependencyFailed
