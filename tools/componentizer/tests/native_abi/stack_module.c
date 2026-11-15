@@ -651,6 +651,11 @@ BTF_ID_FLAGS(func,compiled_ptr_fields_stack)
 BTF_ID_FLAGS(func,compiled_packed_input)
 BTF_ID_FLAGS(func,compiled_packed_input_stack)
 BTF_ID_FLAGS(func,native_word32_echo)
+/* Address-taken through a __ksym extern, so libbpf resolves them by name
+   from this set; a symbol present in module BTF but absent here fails the
+   whole program with "failed to find BTF for extern". */
+BTF_ID_FLAGS(func,native_symbol_echo)
+BTF_ID_FLAGS(func,native_symbol_other)
 BTF_ID_FLAGS(func,compiled_symbol_call)
 BTF_ID_FLAGS(func,compiled_symbol_choice)
 BTF_ID_FLAGS(func,compiled_field_call)
