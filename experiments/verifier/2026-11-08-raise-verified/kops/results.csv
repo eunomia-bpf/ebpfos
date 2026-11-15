@@ -206,3 +206,4 @@ c8d24aad1,will-738,source_width_focused_memory_control,,,,,,,25,FAILEDstalehoste
 c8d24aad1,will-739,source_width_memory_stage_control,,,,,,,35,make_rung_controlPASS1;FAILEDstalememoryfixtureexpectsNativewakesonlyglobals;currentgraphnamesNativeonallreaders;Sourceextractnotstarted
 c8d24aad1,will-740,source_width_memory_controls,,,,,,,33,PASSexistingpytest1in25.19secondsandrealmake_memorycontroller;Source8retryactive;hostcontrolonly;fixedKVMsample733unchanged
 c8d24aad1,will-740,current_source_width_retry,,,,,,,14506,PASSSourceandcanonicalcollection;8workers;15GiBactual20GiBdeclared;peakPSS9050470400;noaggregateexceed;741packagefollows;noverifiercount
+c8d24aad1,will-741,current_source_package,,,,,,,2674,FAILED2concurrentpackagewriters;load.tmp.bcabsentandinvalidtemporaryobject;peakPSS4996017152under6GiB;noaggregateexceed;rawretained;VERIFIED743solewriterretry;noverifierverdict

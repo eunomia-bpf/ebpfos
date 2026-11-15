@@ -3017,3 +3017,21 @@ Native image remain `c8d24aad1`. The in-progress package must retain that
 actual compilation scope; it does not label definitions from the newer pin.
 Any subsequent Native update needs its matching Source/package before a
 current-configuration verified count can be published.
+
+Job 741 failed at 22:55 UTC after 2,674 seconds. The first propagated error
+was a missing `inputs/prepared/0_22642/load.tmp.bc` during publication;
+`llvm-objcopy` also reported an invalid temporary object in unit `0_22647`.
+This was a packaging failure, not a compiler emission refusal or verifier
+verdict. The queue admitted 6 GiB, and its retained supervisor reports peak
+aggregate PSS of 4,996,017,152 bytes with
+`aggregate_budget_exceeded: false`.
+
+VERIFIED identified its concurrent 22:47 recipe test as the other package
+writer: `verified-census` also reached `verified-package`, so the two runs
+used the same temporary names. Commit `1501110ee0` records the cause.
+VERIFIED has started job 743 as the sole package writer, reusing the completed
+740 Source and the same canonical preparation directory. KOPS adds no
+compiler or loader change for this orchestration failure and queues no
+duplicate retry. Raw evidence remains under
+`raw/steps-kops-source-width-package-retry-20261115/` and queue job 741.
+The full matched census and its verified count remain pending that package.

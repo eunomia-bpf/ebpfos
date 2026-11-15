@@ -991,3 +991,11 @@ pin. Native/pin alignment and the next census need this explicit compilation
 scope; dropping static-name suffixes cannot reconcile the two. VERIFIED's
 measured full-census guest size is 6,144 MiB, with load concurrency still
 being measured. KOPS queues no additional Source writer.
+
+At 22:55 UTC, 741 failed after a concurrent VERIFIED recipe test also entered
+`verified-package` and collided on the same temporary outputs. VERIFIED
+recorded this in `1501110ee0` and started 743 as the sole package retry.
+KOPS retains the failed raw output and adds no second retry. Source 740 and
+the matching `c8d24aad1` Native compilation are reused. The measured census
+defaults are now 6,144 MiB and four load workers; full census publication
+follows successful preparation, with the compilation scope above retained.
