@@ -4,8 +4,9 @@
 
 Can the one installed eBPFOS image sustain a requested 1 kHz control loop
 under stress-ng and PostgreSQL, and what is its observed latency gap against
-its own Native base? This checkpoint completes workload preparation and
-short diagnostic runs. The required ten alternating matched pairs remain open.
+its own Native base? This checkpoint reports ten alternating matched pairs
+and supporting workload diagnostics. Requested 1 kHz operation remains
+unachieved on this fixed configuration and shared KVM host.
 
 ## Setup
 
@@ -71,6 +72,48 @@ dependency handling, job 1026's missing Native signalfd and jobs 1027/1028's
 timer-tool timeouts. Their raw output is retained. Successful shared tool
 builds are jobs 1021/1030; the complete PostgreSQL build is job 1024.
 
+## Ten matched pairs on the repaired isolation image
+
+Job 1060 completed at 13:05:28 UTC. Every arm retains its own inputs and
+per-vCPU affinity receipt. All ten Native arms use the same 5,014,528-byte
+image and timestamp; all ten compiled arms use the same 6,558,720-byte image
+and timestamp. Each arm requests 60 seconds. Native-first and compiled-first
+orders alternate; the full paired rows are in [pairs-20261115.csv](pairs-20261115.csv).
+
+| Pair | Native maximum, ms | Compiled maximum, ms | Compiled minus Native, ms | Compiled/Native maximum ratio |
+| --- | ---: | ---: | ---: | ---: |
+| 0 | 139.996 | 6.057 | -133.939 | 0.043266 |
+| 1 | 78.054 | 589.187 | 511.133 | 7.548454 |
+| 2 | 4.351 | 16.851 | 12.500 | 3.872903 |
+| 3 | 6.354 | 21.755 | 15.401 | 3.423828 |
+| 4 | 317.358 | 5.803 | -311.555 | 0.018285 |
+| 5 | 49.900 | 4.128 | -45.772 | 0.082725 |
+| 6 | 7.409 | 4.080 | -3.329 | 0.550682 |
+| 7 | 582.502 | 4.392 | -578.110 | 0.007540 |
+| 8 | 4.791 | 4.068 | -0.723 | 0.849092 |
+| 9 | 4.311 | 4.028 | -0.283 | 0.934354 |
+
+The median of the ten paired maximum ratios is **0.699887**, and the median
+paired gap is **-2.026 ms**. The observed worst values across all windows are
+**582.502 ms Native and 589.187 ms compiled**, a difference of +6.685 ms.
+The individual paired gaps range from -578.110 to +511.133 ms; ratios range
+from 0.007540 to 7.548454. That spread does not establish a repeatable kernel
+improvement or a worst-case bound. No new real-time specialization was
+published in this cohort. Host scheduling and guest activity remain to be
+separated by the independent diagnostic trace.
+
+PostgreSQL's median paired throughput cost, Native TPS divided by compiled
+TPS, is **1.063465** (range 0.984854–1.157930). The separate median rates are
+5043.046647 Native and 4751.556562 compiled TPS; their ratio is not the paired
+statistic. Minimum completed thread cycles per 60-second window range from
+14843 to 15001 Native and 14854 to 15001 compiled, approximately 247–250
+cycles/s. Neither arm achieves the requested 1000 cycles/s.
+
+Raw: `raw/realtime/20261115-isolation-pool-pairs/`; each arm keeps cyclictest
+JSON, per-thread histograms, PostgreSQL logs, process return codes, pinned
+vCPU receipts and the selected-image size/time. Sampled and event-traced
+diagnostics remain separate from these uninstrumented timing observations.
+
 ## Kernel paths and limits
 
 Job 1032 reuses the existing all-vCPU QMP RIP sampler, separately from the
@@ -106,8 +149,8 @@ does not explain the larger observed tails or identify their kernel cause.
 The fixed configuration and requested period stay in place; the requested
 1 kHz objective remains unachieved on the observed timer path.
 
-The primary result still needs a complete alternating ten-pair run with
-the owner-restored matching isolation base and image, and separate attribution.
+The complete ten-pair result above uses the owner-restored matching isolation
+base and image; separate attribution remains necessary to explain its tails.
 Job 1045 did not start: its dependency, CORE's isolation build/boot job 1035,
 failed during final AOT linking at 11:07:02 UTC. The undefined symbol is
 `__aot_pool_0_32859_7`, referenced by the exported `__aa_lookupn_ns` body.
@@ -139,8 +182,9 @@ Job 1060 started ten alternating matched pairs at 12:39:35 UTC. ROS load
 and separate sampled attribution follow in jobs 1061/1062, with CORE's next
 writer queued after the final reader. These preparation failures establish
 no new paired ratio.
-There is no Native/AOT cost ratio for this checkpoint and no new use-case
-specialization gain. The prior complete application ratios stay unchanged.
+The new PostgreSQL cost ratio belongs to this concurrent real-time workload.
+The prior complete standalone application ratios stay unchanged; no new
+use-case specialization gain is established.
 
 ## ROS 2 runtime and dataflow
 
@@ -230,5 +274,6 @@ The standard control/stress tools, complete PostgreSQL runtime, per-vCPU
 pinning, raw export, paired runner and separate attribution are prepared.
 The historical isolation per-object image runs the full short workload;
 restored isolation Native runs both that workload and the standard ROS 2
-dataflow under interference. Matching paired timing and the 1 kHz objective
-remain unresolved; observed configuration and host constraints stay explicit.
+dataflow under interference. Ten matched timing pairs are complete. The
+requested 1 kHz objective remains unachieved, and the large observed tails
+still need causal attribution; configuration and host constraints stay explicit.
