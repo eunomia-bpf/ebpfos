@@ -1,17 +1,14 @@
 # Coordinator todo (eBPFOS)
 
-Operator, 2026-11-15: "你要不要自己设置 goal / todo 之类的?"; earlier: "以后禁止这样不说", "必须立刻去做, 以后记住"; "为啥非停下来?", "是不是要看看怎么解决一下, 不是要你说". Read at the start of every turn; every reply and report opens with the open items and their true state; work an item to the end in the same turn; strike it when done. A report never ends a turn. An item that waits on something outside the coordinator session carries "(waiting: what, until when)". The Stop hook of the coordinator session (~/.assistant/hooks/coordinator_stop_guard.py on the coordinator machine) reads this file and blocks the end of a turn while any other open item remains.
+Only open items live here; finished work is in the commits and the daily reports (operator, 2026-11-15: "旧的 todo 完全清理掉"). Read at the start of every turn, report the open items first, and work each to its end in the same turn. An item that waits on something outside the coordinator session says "(waiting: what, until when)". The coordinator session's Stop hook (~/.assistant/hooks/coordinator_stop_guard.py) blocks the end of a turn while any other open item remains.
 
 ## Open
-- [ ] Audits of 05:00 and 11:00 (waiting: lane turns; check at the 15:40 UTC hourly check). Done: label fix d0daa5ee17 and the isolation rows adb50cbd57; the network row's label-only verified blanked (f2b479e9cd); case study 3 started (but its pairs are limited by HZ=250 without high-resolution timers and host load); first one-class verify-only histogram 8e266ae61e. Open: CORE starts a fresh session after its 14:xx turn (watcher CORE/fresh-session.sh, log CORE/fresh.log) and works the 14:20 brief: AUTOBIND both ways plus CONFIG_HIGH_RES_TIMERS and CONFIG_HZ_1000 in one night rebuild, ring_buffer_iter_dropped stopped, no 05-bpf or 06-full; VERIFIED runs the full verify-only census with incomplete settled; KOPS opens no new family until then; USECASE re-measures case study 3 after the rebuild.
-- [ ] Hourly checks and the 2026-11-15 daily report (waiting: the hourly cron at :17 local and the daily cron, and the end of the 11-15 UTC day for its report; a check or report the crons miss while this machine sleeps is made up at the next turn start).
-
-## Done
-- [x] Daily report 2026-11-14, pushed late on 11-15 at about 14:00 UTC (574295022b): the coordinator's session-only crons stop while its machine sleeps, and no hourly check ran 09:36-13:36 UTC 11-15.
-- [x] Cleanup of what contradicts the design or misleads lanes (operator, relayed 2026-11-15: "旧的会误导的不要关闭, 要拆掉丢掉. 你看看有啥不符合设计的都要删掉. 免得误导.", "你来拆.", "不需要编译通过, 先清理不干净的东西"), done 2026-11-15 06:00-08:10 UTC from the inventory /workspaces/.agent-state/coordinator/research/cleanup-list.md: commits 4abfd8fbd9 a84fb835cf 1be66c32dd a608e8d41c 5e0584b893 b44e7e83a6 39e34d761a 32d85fdc13 41f6535da4 cb496dc13e 3c7ef65f30 506191be94 21516de92b; stale lane prompts deleted on both Workspaces and locally; superseded coordination.md parts moved to stopped/ on both Workspaces. Handed on: item 5 (tier table out of the image bytes) and function-check recipes from the persistent tree, both to CORE.
-- [x] Archive: raw run live-20261113c moved to um760 (540,042 files, 19,824,646,802 bytes, 2026-11-15 06:29 UTC); the pahole source clone on will moved (00:35 UTC); three extra images on phobos-vt (/tmp/net.bzImage, /tmp/iso.bzImage, /var/tmp/configs-net-failed) moved (06:08 UTC).
-- [x] Real-world problem survey, five batches, 33 items (docs/real-world-problems.md, last 168c7c5673); case study 5 evidence (items 27-30).
-- [x] One contributor and one assistant lane per Workspace on the cluster assistant (2026-11-15 00:28 UTC); the hourly skill reads each lane's newest run log for refusals.
-- [x] Stop guard; misread rules corrected; operator words "禁止问我", "所有都不能问我", "你原话里要你同意的东西…保持原样" recorded and in AGENTS.md line 11.
-- [x] Withdrawn: "propose the revised case-study list" (operator 2026-11-15 "所有都不能问我").
-- [x] Case-study standard recorded (docs/evaluation.md, 792d790c); five case studies written (docs/case-studies.md, 196ebd20); operator rule "不新建 worktree, 不能 clone, 不能有多个编译产物" in AGENTS.md (f24cf9c7).
+- [ ] CORE in a fresh session works its 2026-11-15 brief (operator: "立刻换掉"). The brief:
+  - AUTOBIND both ways, plus CONFIG_HIGH_RES_TIMERS and CONFIG_HZ_1000, in one night rebuild;
+  - ring_buffer_iter_dropped stopped;
+  - no 05-bpf or 06-full;
+  - the agent case study on E7, then a real agent build workload.
+  (waiting: CORE's first turns of the new session; check at the next hourly check)
+- [ ] VERIFIED runs the full verify-only census with "incomplete" settled, and publishes the isolation verified count with its refusal-class histogram. KOPS opens no new family until then. (waiting: their turns on will; check at the next hourly check)
+- [ ] USECASE re-measures case study 3 after CORE's rebuild with high-resolution timers: a Native single-arm check first, then pairs while the heavy group is idle. (waiting: that rebuild, in the next 00:00-08:00 UTC window)
+- [ ] Hourly checks and the 2026-11-15 daily report. (waiting: the hourly cron at :17 local, the daily cron, and the end of the 11-15 UTC day; a check or report missed while this machine sleeps is made up at the next turn start)
