@@ -949,3 +949,15 @@ KOPS correction at 17:24 UTC: the observed 128,000,000-instruction and
 comparison with ordinary BPF's limits was an interpretation error, corrected
 in the report and lesson. The retired Source roots and worker losses remain
 independent findings.
+
+### KOPS current Source producer, 2026-11-15 17:28 UTC
+
+After VERIFIED committed the compiled-instruction preservation and census
+loader fixes, KOPS queued existing targets against committed main: job 733
+updates the sole Native base and exporter and runs verified-source-controls;
+job 734 follows 733 and runs verified-lower, completing the canonical current
+Source unit graph and compilation collection. Both declare 20 GiB and use
+16 jobs; dry-runs passed with 27 GiB available at first admission. There is no
+AOT image target. Reuse these producers before packaging and the full census,
+with no concurrent Native or canonical Source writer. KOPS opens no new
+instruction family before the completed census and refusal histogram.
