@@ -9,19 +9,14 @@ change is measured on the entries it touches in minutes rather than on the
 whole census. Nothing is written into the census: the run goes to `--output`.
 """
 import argparse
-import csv
-import gzip
 import json
-import shutil
 import subprocess
 import sys
 from pathlib import Path
 
-
-def rows(path):
-    opener = gzip.open if path.suffix == '.gz' else open
-    with opener(path, 'rt', encoding='utf-8', newline='') as stream:
-        return list(csv.DictReader(stream))
+# A verifier rejection carries its whole diagnostic, which exceeds
+# csv's 128 KiB default field. The export module raises that limit.
+from tools.aot.export import csv_rows
 
 
 def run(args):
@@ -37,7 +32,7 @@ def run(args):
         command[command.index('--run')+1] = str(run_dir)
         command[command.index('--output')+1] = str(output/'objects')
         subprocess.run(command, check=False, cwd=Path(__file__).resolve().parents[2])
-    loads = rows(run_dir/'run/objects/loads.csv.gz')
+    loads = list(csv_rows(run_dir/'run/objects/loads.csv.gz'))
     planned = len(plan)
     summary = dict(batch=batch.name, planned=planned, load_rows=len(loads),
                    missing=max(0, planned-len(loads)))
