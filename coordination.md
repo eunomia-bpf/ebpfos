@@ -632,3 +632,14 @@ bit-scan0..64bounds. CPU entropyvaluesneedpropertycomparisonsratherthan
 comparingindependentdraws. Currentreturn-readerfixpreservesoldcounterexample;
 688expectedanalysisfailureisnota currentkernelregression. No kernel edits
 from KOPS while VERIFIED686continuesreadingtheexistingNativebase.
+
+### KOPS entropy opcode transfer scope, 2026-11-15
+
+691 completed3retainedentropydefinitionsallnative-markerrejected(10s),noinfra.
+KOPS extends native_seq_scalar_bits with an arbitrary-width-result flag for
+RDRAND/RDSEED32/64; CFnormalizedboolean, no bit-scan range restriction.16bit
+partial-outputroute staysunchanged. Existingbitsfixture/controls.py extends
+23to29cases(3positive,3negative) beforeproof;scope recordedbeforeeditingthe
+sharedfamilyrunner. CPUforms compare architecturalproperties of independent
+entropy draws, not their random values; featureabsence skips stayseparate.
+No ordinarycheck, compiled-byte rewrite or CPU/benchmarksettingchange.
