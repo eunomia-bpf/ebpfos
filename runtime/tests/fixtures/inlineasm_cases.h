@@ -404,7 +404,7 @@ INLINEASM_COMPARE_DWORD(compare_dword_failure, 0)
 INLINEASM_FN inlineasm_case_##name(INLINEASM_CONTEXT(input)) \
 { \
 	unsigned long previous = input->value | (1UL << 63); \
-	unsigned long error = input->words[2] | (1UL << 63); \
+	unsigned long error = input->words[0] | (1UL << 63); \
 	input->counter = previous + (matching ? 0 : 1); \
 	asm volatile("1: lock; cmpxchgl %k3,(%2)\n2:\n" \
 		".pushsection __ex_table,\"a\"\n.balign 4\n" \

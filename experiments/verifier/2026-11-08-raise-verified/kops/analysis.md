@@ -2492,3 +2492,23 @@ Raw outputs remain under `raw/steps-kops-will-entropy-focused-*`,
 sample acceptance remains open at the independent case-13 address-word
 expectation handed to VERIFIED. These focused results do not silently change
 that sample or imply an AOT workload boot.
+
+While inspecting the next source class's fixture context, the shared local
+CMPXCHG-recovery macro was found to initialize its error operand from
+`input->words[2]`, outside the declared two-element array. The adjacent
+counter field is physically present, but that does not make this array read
+a valid C expression. The macro now uses the valid first element and still
+sets the high bit deliberately. All three recovery variants receive the same
+repair; the kernel model and CPU setup are unchanged. Earlier raw instruction
+observations remain retained, with this source-fixture limitation explicitly
+qualified. A fresh run of the existing full processor-form matrix will replace
+the three variants' current validation evidence with well-defined inputs.
+
+The next unmodeled register-state class is selected automatically by
+RDFSBASE/RDGSBASE/WRFSBASE/WRGSBASE opcodes from the retained native-record
+table. The existing subset runner will establish its before outcomes while
+reusing the current Native base; no model change is implemented here.
+Native Linux's fsgsbase.h defines these register-width accesses under an
+FSGSBASE feature premise. Future semantics must preserve that CPU-context
+obligation and must never turn a read base value into a verifier pointer
+capability. This setup remains separate from the open fixed-sample case 13.

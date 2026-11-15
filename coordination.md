@@ -673,3 +673,12 @@ claim.700 retainedentropy3:1verified2normalpointer/boundsrejections,0infra;
 exacttables in KOPS experiment for measurementhandoff,notimagecounts.
 Fixedsourcecase13expectation remains VERIFIED-owned/open; no claim that the
 full38samplepassed. No AOTimage/workloadboot.
+
+KOPS fixture correction: shared compare_recovery macro used words[2] outside
+the declared words[2] array. It now uses words[0], preserving the deliberate
+high-bit error value. All three variants change together; prior raw data
+stays with this source-fixture limitation noted. No kernel model or CPU setup
+change. Existing processor matrix and retained return reader will recheck it.
+Next diagnostic is the whole retained FSGSBASE register opcode partition;
+no FSGSBASE semantics change is made yet. Fixed source case13 remains open
+with VERIFIED and is not relabeled as passed by these independent tests.
