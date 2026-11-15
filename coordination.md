@@ -643,3 +643,10 @@ partial-outputroute staysunchanged. Existingbitsfixture/controls.py extends
 sharedfamilyrunner. CPUforms compare architecturalproperties of independent
 entropy draws, not their random values; featureabsence skips stayseparate.
 No ordinarycheck, compiled-byte rewrite or CPU/benchmarksettingchange.
+
+KOPS per06:05Loop publication: kernel0c04c3de0 canonicalpushed first, ownparent
+8964c12d57 rebasedontooriginasa504e30011bthenpushed.686failedat06:35:15;
+692/693/694allDependencyFailed,zero workerlogs/no live matchingstep, so none
+provides a proof result. This publication is explicitlyunvalidated. Replacing
+proofchainafterSUCCESS691nowthat686readersended, sameexpected38+bits29 and
+CPUsettings;allfailedreceiptskept. No operatorquestion or hidden pass claim.

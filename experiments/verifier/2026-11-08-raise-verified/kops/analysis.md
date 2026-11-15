@@ -2416,3 +2416,14 @@ The six new bit-family controls and three CPU property forms are committed
 for focused proof. CPU results must distinguish feature skips (three) from
 executed properties (zero) and violations (one); pruning continues to make
 return-log coverage unsupported rather than inventing a full postcondition.
+
+The first entropy proof chain did not run. Shared reader job 686 ended with
+a failed guest batch; jobs 692–694 then received DependencyFailed with zero
+worker-log bytes and no live matching step process. They yield no Native,
+control, processor or source verdict. Raw receipts are retained. The loop's
+explicit publication request took precedence over waiting for that proof:
+kernel `0c04c3de0` was fetched, rebased unchanged and pushed first, then the
+parent was rebased onto current origin and pushed as `504e30011b`. This is
+publication of an unvalidated candidate, not a passed fixed-sample claim.
+The replacement chain depends on successful job 691, after the old shared
+readers have ended; control expectations and CPU settings stay unchanged.
