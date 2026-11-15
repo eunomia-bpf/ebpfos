@@ -2994,3 +2994,26 @@ Its extractor log confirms `workers 8`, so the requested width now reaches
 the actual producer. Source completion and its memory outcome remain pending;
 the passed host controls are not a new verifier admission or recovery count.
 Raw output is `raw/steps-kops-source-width-memory-final-20261115/`.
+
+Job 740 completed the current canonical Source graph and compilation
+collection at 22:10 UTC. The Source step took 14,506 seconds with eight
+requested and observed extraction workers. The queue admitted 15 GiB against
+the declared 20 GiB request. Its retained supervisor record reports a peak
+aggregate PSS of 9,050,470,400 bytes, summed RSS of 15,692,845,056 bytes and
+`aggregate_budget_exceeded: false`. The earlier focused control stage remains
+33 seconds. This completes the bounded Source recovery; it is not a normal
+verifier-admission count.
+
+The Native ELF stayed at its 17:37:14 compilation, and the completed Source
+manifest was written at 22:10:38. Job 741 started next and packages that same
+cohort in the one prepared tree. Full verification uses the measured 6,144 MiB
+guest size, with concurrency selected from VERIFIED's current measurement.
+Old census 730 is not substituted, and duplicate static names are not joined
+by dropping their compilation suffixes.
+
+There is a current-head scope qualification: CORE's later main pins kernel
+`84983b176`, while this completed producer, the sole kernel checkout and
+Native image remain `c8d24aad1`. The in-progress package must retain that
+actual compilation scope; it does not label definitions from the newer pin.
+Any subsequent Native update needs its matching Source/package before a
+current-configuration verified count can be published.
