@@ -1,0 +1,2 @@
+function,object,offset,current_native_markers,mc_opcodes,assembly,read_mask,write_mask,clobber_mask,scratch_mask,allocated_metadata
+futex_lock_pi_atomic,/workspaces/store/trees/edit-loop-native/inputs/prepared/0_16419/bound.o,10512,1,LOCK_PREFIX; CMPXCHG32rm,"lock; cmpxchgl	%edi, (%r8)",43,9,5,0,__ex_table

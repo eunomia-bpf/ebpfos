@@ -267,3 +267,13 @@ will objects only. Job641's Native oracle faulted atNULL withACclear: Linux's
 SMAP user-address path bypasses exception-table lookup in that context. The
 fixture now uses the existing harness kernel guard page for each width's fault
 form. No kernel/verifier/CPU/benchmark change; fresh processor evidence pending.
+
+KOPS job642 completed: all8new live/guard-page scalar-load forms normally
+verified,2048actual successful Native-equal comparisons each. All4faultforms
+returned full64 -EFAULT. Total75verified/48rejected fixture forms,153600CPUstatus0
+comparisons,24constrained49152returns contained,51unconstrained,0exclusions or
+Native/register/memory/IRQ discrepancies. Prior67admissions unchanged. Exact
+claims table/report committed; intermediate-state/full-family scope remains
+open. Job643 identifies remaining marker as exception-aware LOCK CMPXCHG32rm;
+KOPS next inspects its generic recovery semantics. Ordinary budget/pointer
+failures remain with VERIFIED, using the committed640per-definition table.

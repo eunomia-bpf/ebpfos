@@ -1775,3 +1775,26 @@ This changes only the fixture address source; the Native and compiled MOV,
 exception metadata and output initialization remain the same. It requires a
 fresh processor run, without a kernel, verifier, CPU or benchmark setup change.
 The failed run remains at `raw/kops-fidelity-will-scalar-fault-addresses-20261115/`.
+
+Job 642 completed in 53 seconds on the unchanged `529cdf589` base. All eight
+live/guard-page forms normally verified and each produced 2,048 successful
+Native-equal processor comparisons. All four guard-page forms actually returned
+full-width `-EFAULT` (18446744073709551602). Byte/halfword success forms also
+matched Native while preserving their initialized upper lanes. Across all 123
+forms, 75 verified and 48 rejected; the prior 67 admissions were unchanged.
+All 153,600 processor observations had status zero, with no Native, memory,
+register or interrupt-state discrepancy and no excluded value. Twenty-four
+constrained forms contained all 49,152 observed returns; 51 unconstrained forms
+receive no precision credit. Exact return labels are in
+`scalar-fault-guard-claims-20261115.csv`; raw is under
+`raw/kops-fidelity-will-scalar-fault-guard-20261115/` and the adjacent
+`raw/kops-will-scalar-fault-guard-soundness-20261115/` analysis. Intermediate
+register/memory obligations and whole-family coverage remain open. This closes
+the interrupted fixture attempt without changing SMAP or ordinary rules.
+
+Job 643's existing decoder resolves the one remaining printed native-record
+offset to LOCK CMPXCHG32rm with exception metadata, with zero unmatched
+locations or referenced objects newer than job 640. The generated row is in
+`definitions-post-scalar-fault-20261115.csv`. Its source and instruction effects
+must be examined as a class before a further KOperation transfer; this host
+attribution provides no new admission or processor claim.
