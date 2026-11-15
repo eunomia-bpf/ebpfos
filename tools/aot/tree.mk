@@ -361,7 +361,7 @@ verified-census: verified-inputs
 	  --baseline-manifest $(IN)/export/manifest.json \
 	  $(if $(CENSUS_TIMEOUT),--timeout-seconds $(CENSUS_TIMEOUT),) \
 	  $(if $(CENSUS_VERIFIER_INPUTS),--verifier-inputs $(CENSUS_VERIFIER_INPUTS),) \
-	  $(if $(PREVIOUS_CENSUS),--previous-census $(PREVIOUS_CENSUS)); \
+	  $(if $(PREVIOUS_CENSUS),--previous-census $(PREVIOUS_CENSUS)) && \
 	echo "census $$census"
 
 .PHONY: verified-loop-controls verified-worker-controls verified-refusals
