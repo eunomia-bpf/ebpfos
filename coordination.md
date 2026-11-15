@@ -873,3 +873,15 @@ available. Steps raw/steps-kops-will-merged-bindings-{control,package}-20261115.
 This uses the same fixture and preparation implementation, without another
 unit test or Source/image build. Full normal census and default execution
 fixture follow the completed preparation and the owner's committed collector.
+
+KOPS 2026-11-15 10:32 UTC:728 full mixed-namespace guest proof succeeded in
+45s (1test42.41s), using committed collector/driver including VERIFIEDd0daa.
+Both old32000s normalize to distinct actual targets71362/71358. Export rc0
+records trusted_load_ok and2bodies; Native and JIT execution rc0 agree.
+Generated table/report published0a29b5a7ed. This is trusted fixture execution,
+not a new normal-admission total. Earlier724/726 fixture failures are retained.
+729 (20 GiB, after successful728) now retries the sole verified-package,
+requested0a29b5a/kernel ec59,JOBS16;26GiB available, dry-run passed, no other
+queued prepared reader/writer. Steps raw/steps-kops-will-merged-bindings-final-package-20261115.
+The complete normal-load census follows729 and supplies VERIFIED's current
+histogram; subsequent ISA family priorities still wait for that classification.
