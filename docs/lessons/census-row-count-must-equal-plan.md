@@ -160,3 +160,11 @@ definitions the 6,144 MiB probe gave real rejections are among them
 (`__traceiter_consume_skb`, `__traceiter_napi_gro_receive_entry`). So the
 remaining loss is exactly the guest size: the same entries take `pipeline_bug`
 at 4,096 MiB and a verdict at 6,144 MiB.
+
+Job 742 itself exited 2 on `_csv.Error: field larger than field limit
+(131072)`: it started 18:21:47, before `c7a9768ba6` (18:48) replaced
+`batch_control`'s own row reader with the export module's. The guest's work is
+unaffected and complete — the readback above is the evidence a rerun would
+produce, so the job failed only on reading its own result. A reader for
+per-entry diagnostics must raise `csv.field_size_limit` before opening the
+file; a rejection's diagnostic is far larger than 128 KiB.
