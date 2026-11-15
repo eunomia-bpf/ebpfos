@@ -2107,3 +2107,25 @@ mistyped. The wrapper recorded the invalid-commit diagnostic and the actual
 HEAD `fdb849da85f9fd95e98d5c4b0c163454577629eb`, then completed. Its raw record
 is retained. Job 665 reran with that exact valid revision; the published table
 and receipt use 665, rather than treating 664's requested revision as valid.
+
+Job 666 completed in five seconds on the existing canonical Native base:
+the automatic CMPXCHG32 opcode partition names four source candidates, of
+which one retained object is available. Its normal load rejects at native
+record 10512, whose single locked CMPXCHG carries local IMM_REG17 recovery.
+The exact generated before table is `recovery-exchange-before-20261115.csv`.
+
+The existing scalar-RMW matcher now recognizes a single native instruction
+whose exception entry resumes at its end and writes a signed immediate to
+an initialized scalar register. It retains typed read/write authority. Its
+abstract write becomes unknown scalar bits, including unchanged pre-fault
+memory, and all native outputs become full-width unknowns, including the
+unchanged accumulator or error register on either path. Pointer-valued memory
+and pointer replacement remain outside this fault model. Multiple instructions,
+external continuation and other handler types retain their prior route.
+No compiled instruction changes. The existing exchange controls gain eight
+cases: typed dword/qword and initialized-stack positives, with scalar address,
+read-only memory, uninitialized stack, wrong continuation and wrong handler
+negatives. Three shared Native/BPF processor forms cover normal comparison
+success, mismatch and a preserved high-half error value. Actual fault execution
+and intermediate-state/family completeness remain outside those CPU forms;
+no CPU result is claimed before the queued run completes.

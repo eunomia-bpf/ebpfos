@@ -30,6 +30,7 @@ extern struct static_key_false inlineasm_codegen_key;
 	X(exchange_pointer) X(compare_pointer_success) X(compare_pointer_failure) \
 	X(compare_word_success) X(compare_word_failure) X(exchange_add_half) X(and_half) \
 	X(compare_dword_success) X(compare_dword_failure) \
+	X(compare_recovery_success) X(compare_recovery_failure) X(compare_recovery_error) \
 	X(bit_string_set) X(bit_string_clear) X(bit_string_flip) X(bit_string_test) \
 	X(bit_string_half) X(bit_string_word) X(bit_string_stack) X(exchange_add_stack) \
 	X(readonly_address) X(readonly_half) \
@@ -328,6 +329,28 @@ INLINEASM_FN inlineasm_case_##name(INLINEASM_CONTEXT(input)) \
 INLINEASM_COMPARE_DWORD(compare_dword_success, 1)
 INLINEASM_COMPARE_DWORD(compare_dword_failure, 0)
 #undef INLINEASM_COMPARE_DWORD
+
+/* The local IMM_REG handler writes full-width -EFAULT to RDX. On the
+ * normal path the error register keeps its high lane. The destination is
+ * the fixture's typed live storage; no arbitrary address gains authority.
+ */
+#define INLINEASM_COMPARE_RECOVERY(name, matching, return_error) \
+INLINEASM_FN inlineasm_case_##name(INLINEASM_CONTEXT(input)) \
+{ \
+	unsigned long previous = input->value | (1UL << 63); \
+	unsigned long error = input->words[2] | (1UL << 63); \
+	input->counter = previous + (matching ? 0 : 1); \
+	asm volatile("1: lock; cmpxchgl %k3,(%2)\n2:\n" \
+		".pushsection __ex_table,\"a\"\n.balign 4\n" \
+		".long 1b-.,2b-.\n.long 17 | (2 << 8) | (0xfff2 << 16)\n.popsection\n" \
+		: "+a"(previous), "+d"(error) : "r"(&input->counter), "r"(input->words[1]) \
+		: "memory", "cc"); \
+	return return_error ? error : previous; \
+}
+INLINEASM_COMPARE_RECOVERY(compare_recovery_success, 1, 0)
+INLINEASM_COMPARE_RECOVERY(compare_recovery_failure, 0, 0)
+INLINEASM_COMPARE_RECOVERY(compare_recovery_error, 1, 1)
+#undef INLINEASM_COMPARE_RECOVERY
 
 /* The signed bit index spans neighboring words on both sides of the base.
  * The initialized source buffer supplies different old bits and the shared
