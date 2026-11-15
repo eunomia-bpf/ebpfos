@@ -621,3 +621,48 @@ Result metadata records configuration03-filesystems, kernel23fc2d8d2d,
 parent03a1e071bb and originals from the current original-methods package.
 The fixed sample is TREE/raw/verified-source-controls-20261114T114949Z/.
 This extract moves through Git; all original raw data remains in will.
+
+## Native metadata and execution route diagnosis, November 15
+
+Jobs 1010 and 1013 use the isolation Native base, kernel 6768d7f827, the
+unchanged three constructor variants and parallel four-vCPU guests. The
+canonical probe also omitted its consumed native.btf and callable-symbol
+prerequisites. Commit b99a48fdcb names their existing make edges. BTF was
+older than native.vmlinux (04:56 versus 06:22); it refreshes at 06:41. Both
+fixed source samples match all 38 expected verdicts. Refreshing metadata
+does not resolve the constructor failure.
+
+| Arm | Slots / stack bytes | Normal load | Observed selected entries | Timing |
+| --- | --- | --- | --- | --- |
+| generic | 87 / 88 | verified | 0 | unavailable |
+| fused | 183 / 104, plus three helpers | rejected, -13 | unavailable | unavailable |
+| direct boundary | 85 / 88 | verified | 0 | unavailable |
+
+The controller now retains actual counts rather than only the assertion
+result. Both existing/foreign and selected reads observe zero entries in
+the two normally loaded variants. The actual kernel.config and build/.config
+have AUTOBIND=y. The object-file routing hooks are compiled only with that
+option disabled. The configuration log for the preceding Native rebuild,
+steps-btf-modules-20261115/config.log, invokes config without the extra
+per-object fragment; its requested configuration was written at 06:10:58.
+This identifies a route/configuration difference from successful constructor
+control 1001, rather than evidence that these reads execute the new body.
+CORE, which owns configuration order, received the exact evidence; USECASE
+changes no configuration.
+
+The existing optional instruction trace is exposed through a diagnostic CLI
+option, leaving the tracked benchmark configuration unchanged. In 1013 the
+fused rejection is instruction 278, atomic64_fetch_or at a scalar address
+in the private shmem_get_folio_gfp flag path. The terminal reason is unknown
+alignment for an eight-byte access. The verbose 64 KiB buffer also returns
+ENOSPC (-28); the normal stats-only run 1010 returns -13. Both raw logs
+remain. This is a verifier limitation, not execution or speed evidence.
+The constructor now records all parallel guest verdicts before propagating
+a failing guest status to make; 1013 correctly reports failure in the queue.
+
+Raw: TREE/raw/specialization/read-method-backends/20261115T064200Z and
+20261115T064549Z. Results retain all three arms. The favorable old 1001
+generic-equivalent timings retain their original limited interpretation.
+The large-application Native-first gain remains open, as does switching an
+already-open file during its run. No performance result replaces the prior
+complete ten-pair isolation measurements.
