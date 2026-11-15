@@ -118,8 +118,9 @@ tier. Export failures stay in the original CSV. Pass the resulting JSON as
 `--manifest` to `link.py` or `build.py`, or as `manifest` in `AOTLINK_CONFIG`.
 Functions without a supplied object retain their whole native bodies.
 `prepare.py --source PREPARED_IMAGE --output INPUTS` prepares every retained
-source entry for export, using the production loader's verifier-first tier
-selection. `--limit` supports the initial pilot. Export uses the source
+source entry for export. The image takes every definition through the one
+trusted load; a verdict is a label in the measurement, never a byte of the
+image (docs/design/changes.md, 2026-11-14). Export uses the source
 configuration and the matching native guest; changing record layouts can
 otherwise leave compiled field offsets pointing inside the wrong object.
 For the complete census rather than the after-boot live-entry plan, build
@@ -152,21 +153,17 @@ without rebinding an already changed ID. Frozen compiler snapshots used for
 binding need this backend option.
 Only source constants whose addresses may be copied enter private pools;
 LLVM's anonymous pools also require the source constants to permit copying.
-Retire the earlier preparation once its active files and CSV extracts are
-retained. Reuse one native/AOT build directory per variant and delete it when
-replaced. The exporter records each load refusal and frees
+All builds use the one persistent tree. The exporter records each load refusal and frees
 each load instance after export. Supply enough guest memory for the complete
 input object set with `export.py --memory-mib`; all source/image layout and
 native section rules still apply. The final Kbuild objtool invocation sees the
 whole image; individual exports supply instructions and link metadata, without
 using a live replacement entry or an incomplete caller graph as a gate.
-Use `manifest.py --native VMLINUX_OR_OBJECT --limit 300` for the first staged
-image. This excludes the census program's build-only entry wrappers and
-retains additional source definitions absent from optimized native text. Repeated exports of
-one original function supply one body; an actually verified export is
-preferred. The selection CSV keeps the omitted and replaced records. Omit
-`--limit` to use all available matching objects. Build the native baseline
-from the export guest's kernel source and configuration, including its JIT.
+`manifest.py --native VMLINUX_OR_OBJECT` selects from all matching objects. It
+excludes the census program's build-only entry wrappers and retains additional
+source definitions absent from optimized native text. Repeated exports of one
+original function supply one body. The selection CSV keeps the omitted and
+replaced records.
 
 `replace.py` joins the JIT sections and relocations to the native link
 context. Aliases keep their common body, and reserved native entry padding
@@ -183,13 +180,6 @@ retained records. Record widths come from the image BTF where needed.
 end for PC-relative fields, including displacements followed by immediates.
 Stale native instruction annotations are removed with the old instructions.
 No decoder or extra check runs in the booted image.
-
-`boot.py` boots the two images separately through the shared KVM launcher,
-runs the existing evaluation commands, compares their stable outputs, and
-records their own per-operation timing windows. It checks the image's tier
-table against its final ELF function definitions before reporting counts.
-The per-function CSV is split into files below 1 MB when needed; `tiers.csv`
-and `tiers-001.csv`, etc., form one table. The image contains the full table.
 
 Materialized BTF IDs use A1's `__ebpfos_btf_id_<kind>__<name>` symbols.
 `btf_ids.c` resolves them with libbpf against the image BTF; the linker binds
