@@ -1,0 +1,4 @@
+function,before,after,first_diagnostic
+x86_init_rdrand,rejected,verified,no terminating verifier diagnostic
+extract_entropy,rejected,rejected,"R5 is ptr_ invalid variable offset: off=0, var_off=(0x0; 0x1ffffffff)"
+random_init_early,rejected,rejected,R1 invalid mem access 'mem_or_null'

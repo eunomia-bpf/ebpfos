@@ -1,0 +1,4 @@
+form,cpu_samples,executed_property_pass,property_violation,feature_skip,return_trace_scope
+random_word,2048,2048,0,0,unsupported: pruned exit paths
+random_double,2048,2048,0,0,unsupported: pruned exit paths
+seed_double,2048,2048,0,0,unsupported: pruned exit paths

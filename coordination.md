@@ -660,3 +660,16 @@ withsourceandactualoutcome;KOPSdoesnoteditordinarypolicy/fixedexpectations.
 Bits29/696CPU/697sourceNEVERran. IndependentKOperationproofsreusecompleted
 0c04Nativeupdate;fullfixedsamplepassremainsexplicitlyopen. This diagnostic
 is separatefroma newKOperationsemanticsfailure.
+
+### KOPS entropy focused results, 2026-11-15
+
+698 on0c04: bits29 allmatch,18verified11rejected,old23unchanged.699:142forms,
+94normaladmissions48rejections,192512Native-equalstatus0CPUcomparisons with
+zero memory/register/IRQ differences. Eachnew RDRAND32/RDRAND64/RDSEED64form
+has2048actualpropertypasses,0violations,0featureskips. Allold139statuses
+unchanged. Prunedreturntraces(6)remainunsupported;30unprunedconstrainedforms
+contain61440observedreturns,58unconstrained. No carry-frequency/full-family
+claim.700 retainedentropy3:1verified2normalpointer/boundsrejections,0infra;
+exacttables in KOPS experiment for measurementhandoff,notimagecounts.
+Fixedsourcecase13expectation remains VERIFIED-owned/open; no claim that the
+full38samplepassed. No AOTimage/workloadboot.

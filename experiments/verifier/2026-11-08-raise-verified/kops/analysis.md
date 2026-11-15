@@ -2449,3 +2449,46 @@ the completed Native update. They do not establish a full fixed-sample pass;
 that remains open for the owner to resolve. Kernel0c04 was already published
 under the explicit earlier loop instruction, with validation pending recorded.
 No ordinary verification policy or fixed expectation is changed by KOPS.
+
+The entropy-family focused runs completed on the built `0c04c3de0` base.
+Job 698 matched all 29 bit-operation expectations in 16 seconds: 18 verified,
+11 rejected. All original 23 outcomes remain unchanged; the entropy-result
+negative confirms that its value is not narrowed to a bit position of at
+most 64. Job 699 completed in 63 seconds: 142 forms, 94 normal admissions
+and 48 rejections. All prior 139 statuses remain unchanged. Every one of the
+192,512 status-zero CPU comparisons matches Native, complete input memory,
+callee-saved registers and interrupt state.
+
+| New processor form | Actual executions | Property passes | Violations | Feature skips |
+| --- | ---: | ---: | ---: | ---: |
+| RDRAND32 failure-zero and upper lane | 2,048 | 2,048 | 0 | 0 |
+| RDRAND64 failure-zero | 2,048 | 2,048 | 0 | 0 |
+| RDSEED64 failure-zero | 2,048 | 2,048 | 0 | 0 |
+
+These compare properties of independent entropy draws, not their random
+values. They do not record carry success/failure frequencies and do not prove
+that both carry branches occurred. The pruning-aware return reader reports
+30 contained unpruned traces (61,440 observed returns), 58 unconstrained,
+six unsupported pruned traces and 48 verification rejections. It finds no
+excluded values among supported traces. The three new entropy traces are
+pruned and receive no complete return-union claim despite their actual
+property comparisons. `entropy-cpu-properties-20261115.csv` separates these
+facts from `entropy-claims-20261115.csv`.
+
+Job 700 loaded the three retained source definitions in ten seconds: one
+verified, two normal rejections, zero incomplete/infrastructure rows. The
+verified gain is x86_init_rdrand. Remaining first failures are variable pointer
+offset bounds and nullable memory, rather than an unrecognized entropy marker.
+Exact rows are `entropy-after-20261115.csv`; the matched family receipt is
+`entropy-controls-20261115.json`. This is one retained source-class gain,
+not an image total or a complete opcode-family proof. The base also contains
+VERIFIED's ordinary address-word changes, so the class result is reported
+on that combined lineage without assigning unrelated pointer effects to KOPS.
+
+Raw outputs remain under `raw/steps-kops-will-entropy-focused-*`,
+`raw/kops-fidelity-will-entropy-focused-20261115/`,
+`raw/kops-will-entropy-focused-soundness-20261115/`, and
+`raw/kops-entropy-subset-will-entropy-focused-20261115/`. Full fixed-source
+sample acceptance remains open at the independent case-13 address-word
+expectation handed to VERIFIED. These focused results do not silently change
+that sample or imply an AOT workload boot.
