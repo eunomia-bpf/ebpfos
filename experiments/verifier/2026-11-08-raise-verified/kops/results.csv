@@ -134,3 +134,6 @@ d33dba43bd,786,rep_prepared_intersection_movsq,81,,0,75,6,0,28,zero gains; no pr
 529cdf589,will-642,scalar_fault_guard_cpu_claims,123,,75,48,0,0,53,153600 Native-equal successful comparisons;all8new forms verified2048samples each;faultforms actualfullwidth-EFAULT;24constrained49152returns contained51unconstrained;zero exclusions or invocation failures
 529cdf589,will-643,post_scalar_fault_native_records,1,,,,,,1.2,host attribution only;LOCK CMPXCHG32rm with exception metadata;zero unmatched or newer objects;no admission claim
 529cdf589,will-644,cmpxchg_dword_cpu_counterexample,125,,77,48,0,0,65,157696successfulNative-equalCPUcomparisons;2048actualsuccessaccumulators excluded by32bitfact;failure2048contained;25constrained51200returnscontained51unconstrained1excluded-form;generictransferrepairrequired
+6b900161b,will-645,fixed_source_controls,38,18,18,20,0,0,44,pass;all expectations match;sole Native update445seconds
+6b900161b,will-645,exchange_controls,10,8,8,2,0,0,16,pass;existingDWORDCMPXCHG/XADD/XCHG and qword controls unchanged
+6b900161b,will-646,cmpxchg_dword_repaired_cpu_claims,125,,77,48,0,0,47,157696 successfulNative-equalCPUcomparisons;zeroexcludedvaluesincludingall4096dwordobservations;24constrained49152returnscontained53unconstrained;allprioradmissionsretained

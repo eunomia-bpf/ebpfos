@@ -1843,3 +1843,25 @@ only, with no compiled instruction rewriting, runtime check, new ordinary
 rule or function-name policy. The fixed source controls, existing ten exchange
 controls and the same 125-form processor run are queued against the committed
 repair before kernel publication. Local IMM_REG recovery remains pending.
+
+Job 645 passed the repaired `6b900161b` Native base: incremental build 445
+seconds, all fixed 38 expectations matched in 44 seconds, and all ten existing
+exchange expectations matched in 16 seconds (eight verified, two rejected).
+The loop then requested immediate synchronization. The exact tested kernel
+was pushed first, then parent rebased onto `115e6ee138` and pushed as
+`63165fd9b2`; the shared checkout was clean.
+
+Job 646 completed in 47 seconds. The same 125 forms retain 77 normal admissions
+and 48 rejections; all 157,696 successful CPU comparisons match Native, with
+zero invocation failures, excluded values or memory/register/interrupt-state
+mismatches. Both dword comparison forms produced 2,048 actual observations;
+the success path still preserves its real high half and the failure path clears
+it. The widened facts contain both, eliminating all 2,048 exclusions from job
+644 without changing execution. The two dword forms are now unconstrained and
+receive no precision credit. Overall, 24 constrained forms contain 49,152
+returns and 53 forms are unconstrained. Exact generated after labels are in
+`cmpxchg-dword-after-claims-20261115.csv`, beside the retained before table.
+Raw is under `raw/kops-fidelity-will-cmpxchg-dword-repair-20261115/` and
+`raw/kops-will-cmpxchg-dword-repair-soundness-20261115/`. This repairs the
+observed returned-value counterexample; intermediate-state and full-family
+obligations remain open. It adds no image-wide verification count or AOT boot.

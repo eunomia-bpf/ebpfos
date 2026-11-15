@@ -301,3 +301,14 @@ qword typed exchange, byte/halfword semantics, memory obligations and compiled
 bytes remain unchanged. One sole Native update, fixed38, exchange10 and the
 same125-form CPU proof will precede exact kernel publication. No new recovery
 admissions are mixed into this soundness repair.
+
+KOPS645 passed soleNative445s, fixed38 expectations44s and exchange10
+expectations16s. Loop synchronization completed first: exacttestedkernel
+6b900161b pushed before rebasedparent63165fd9b2. Job646 same125CPUforms retains
+77normaladmissions/48rejections and157696Native-equal successful comparisons.
+All2048previouslyexcludedDWORDsuccessvalues nowcontained; failure2048also
+contained. Zeroexclusions/CPUfailures/memory/register/IRQmismatch. BothDWORD
+forms nowfullwidthunconstrained (no precisioncredit), overall24constrained
+49152returnscontained53unconstrained. Before/aftergeneratedtables andactual
+limits committed. OrdinarybytecodeandCPUbehaviorunchanged. KOPS repairproof
+complete; remainingIMM_REGrecoveryandbroaderfamiliesstillopen, noimagecountgain.
