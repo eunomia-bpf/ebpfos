@@ -144,6 +144,43 @@ and summary stay under `raw/attribution/20261115-isolation-pool-current/bodies/`
 These static instruction/table differences require interpretation and are
 neither an executed-path profile nor a compiler speedup measurement.
 
+Job 1074 then ran a separate Native/compiled event-trace diagnostic on the
+same images, using the kernel's existing scheduler, hrtimer and IRQ events.
+Cyclictest's standard 10 ms breaktrace/tracemark trigger would freeze the
+trace on the first crossing. Neither arm crossed it: observed cyclictest
+maxima were 4143 us Native and 3923 us compiled. This diagnostic did not
+reproduce the half-second tails in the ten-pair cohort.
+
+Trace events identify FIFO-80 control threads by scheduler priority 19;
+cyclictest's ordinary-priority controller thread shares their name and is
+excluded from this derived analysis. Read-only `trace-report` reprocesses
+the original trace without replaying a guest. At the largest retained
+ready-to-run gap for a control thread, the same-thread timer and scheduler
+records show:
+
+| Image | Retained ready-to-run gap, us | Associated timer deadline delay, us | Matched retained control wakeups |
+| --- | ---: | ---: | ---: |
+| Native | 10 | 3214.595 | 2059 |
+| Compiled | 17 | 3172.865 | 2259 |
+
+The callback's own recorded `now` and that timer's `softexpires` give the
+deadline delay; their clock domain is kept separate from the trace's monotonic
+timestamps. The captured wakeup stacks contain the periodic APIC timer path:
+`sysvec_apic_timer_interrupt`, `tick_handle_periodic`, `update_process_times`,
+`hrtimer_run_queues`, `__hrtimer_run_queues`, `hrtimer_wakeup`,
+`try_to_wake_up` and `ttwu_do_activate`. Compiled stacks include emitted
+`.__bpf_native_` bodies and the trace event machinery itself.
+
+The finite per-CPU buffers retained 162387 of 5849383 written Native events
+and 136160 of 5380812 compiled events. Per-CPU statistics record overwrites;
+the retained window does not cover every wakeup in the 60-second run.
+Stack/event recording perturbs execution. These samples locate ordinary
+millisecond-scale timer delay and microsecond-scale ready-to-run delay in
+the retained windows, while the exceptional job 1060 tails remain unexplained.
+[latency-trace-20261115.csv](latency-trace-20261115.csv) retains the selected
+source lines and context; original traces, buffer statistics and read-only
+FIFO reports are under `raw/realtime/20261115-isolation-latency-events/`.
+
 The earlier network config disables SIGNALFD and POSIX_TIMERS, and disables
 HIGH_RES_TIMERS with HZ=250. PostgreSQL's Native bootstrap explicitly fails
 at signalfd. A duration-based timer diagnostic also failed to terminate;
@@ -217,20 +254,19 @@ provides one continuous joint. Both joint-state and forward-command
 controllers activate; publishing a position command produces position 1.0
 in `/joint_states`. This is simulated hardware, with no physical robot claim.
 
-| Job | Isolation Native diagnostic | Position | Reported state rates, Hz | Maximum reported delivery gap, ms | Maximum logged overrun period, ms |
+| Job | Configuration and diagnostic | Position | Reported state rates, Hz | Maximum reported delivery gap, ms | Maximum logged overrun period, ms |
 | --- | --- | --- | --- | ---: | ---: |
 | 1044 | Controller startup and dataflow | 1.0 | 250.029, 248.054, 248.312 | 26 | 3.975525 |
 | 1046 | Ten-second PostgreSQL and stress-ng interference | 1.0 | 220.392, 220.616 | 42 | 5.107765 |
 | 1061 | Repaired isolation compiled image, ten-second interference | 1.0 | 238.018, 241.049 | 11 | 3.069463 |
 
-All collected process and command statuses are zero in both successful
+All collected process and command statuses are zero in the successful
 diagnostics. Job 1046 reports PostgreSQL 2600.233256 TPS and p99 58.843 ms.
 Job 1061 completes the same standard simulated-hardware dataflow on the
 compiled image, with both controllers active and all eight statuses zero;
 PostgreSQL reports 4365.011277 TPS and p99 26.066 ms. Its reported loss
 count is one. This is a later diagnostic window, not a paired comparison
-against job 1046. The earlier table's diagnostic column describes Native
-for jobs 1044/1046; job 1061 explicitly identifies the compiled arm.
+against job 1046. Jobs 1044/1046 are Native; job 1061 is the compiled arm.
 The manager requests 1000 Hz and confirms FIFO priority 50; the observed
 state delivery rate remains below that request. Each run reports one lost
 state message. Delivery gaps include middleware and observer effects;

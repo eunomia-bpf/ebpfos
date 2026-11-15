@@ -1,0 +1,3 @@
+image,requested_fifo_priority,trace_scheduler_priority,observed_max_latency_us,retained_wakeups,matched_reschedules,largest_retained_wakeup_to_run_us,associated_timer_deadline_delay_us,wakeup_line,switch_line,retained_trace_events,written_trace_events,threshold_markers,raw
+native,80,19,4143,2059,2059,10.0,3214.595,786736,786820,162387,5849383,0,/workspaces/store/trees/edit-loop-native/raw/realtime/20261115-isolation-latency-events/00-native
+aot,80,19,3923,2259,2259,17.0,3172.865,31882,31919,136160,5380812,0,/workspaces/store/trees/edit-loop-native/raw/realtime/20261115-isolation-latency-events/00-aot
