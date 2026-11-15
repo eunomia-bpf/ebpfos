@@ -5,9 +5,9 @@ from pathlib import Path
 import os
 import struct
 import subprocess
-import tempfile
 
 from tools.aot.elf import ELF
+from tests.compiler.run_case import case_directory
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -217,11 +217,20 @@ def run_aux_case(folder, plugin, present, pic=False):
                     lowered, '-o', compiled], check=True)
 
     def data_relocations(image):
-        return [(info & 0xffffffff, addend)
-                for index, section in enumerate(image.sections)
-                if section.name == '.rela.altinstr_aux'
-                for _, info, addend in image.relocation_entries(index)
-                if image.symbol_name(image.symbols[info >> 32]) == 'feature_byte']
+        reference = next((symbol for symbol in image.symbols
+                          if image.symbol_name(symbol) == 'feature_byte'), None)
+        result = []
+        for index, section in enumerate(image.sections):
+            if section.name != '.rela.altinstr_aux':
+                continue
+            for _, info, addend in image.relocation_entries(index):
+                symbol = image.symbols[info >> 32]
+                if image.symbol_name(symbol) == 'feature_byte':
+                    result.append((info & 0xffffffff, addend))
+                elif reference is not None and reference[3] and symbol[3] == reference[3]:
+                    # Native PIC may bind a local data alias/section symbol.
+                    result.append((info & 0xffffffff, addend+symbol[4]-reference[4]))
+        return result
 
     expected = data_relocations(ELF(native))
     image = ELF(compiled, machine=247)
@@ -236,8 +245,7 @@ def run_aux_case(folder, plugin, present, pic=False):
 
 
 def main():
-    with tempfile.TemporaryDirectory(prefix="alt-instr-") as temporary:
-        folder = Path(temporary)
+    with case_directory() as folder:
         plugin = toolchain.path('legacy-sections.so')
         run_case(folder, plugin, "(4*32+23)", 1, 22)
         run_case(folder, plugin, "(4*32+23)", 0, 11)
