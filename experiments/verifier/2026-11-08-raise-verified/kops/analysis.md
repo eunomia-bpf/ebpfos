@@ -2378,3 +2378,14 @@ captures are qualified by this same pruning limitation. Original tables stay
 as historical records. These results establish the reader's limit while
 retaining its ability to expose the real dword accumulator bug; complete
 intermediate-state and opcode-family obligations remain open.
+
+The next source-selected class is RDRAND64/RDSEED64: three retained first
+failures in the batch's actual native-record table. Before changing their
+semantics, the existing subset runner will re-load that complete opcode
+partition. The proposed transfer gives the destination an arbitrary scalar
+of the actual operand width and a normalized condition output only zero/one;
+it must not reuse the bit-scan result bound of 64. Feature selection and
+failure-zero properties need separate CPU fixtures because raw entropy
+values from separate Native/BPF calls cannot be compared for equality.
+No such transfer is implemented in this step. The existing Native image is
+reused while VERIFIED's larger scalar cohort finishes; no base is replaced.
