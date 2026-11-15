@@ -60,6 +60,61 @@ def events(path):
                        event=fields['event'], detail=fields['detail'])
 
 
+def wakeup_context(path, comm):
+    """Correlate a task's retained wakeups, timer callbacks and run events.
+
+    Missing start/wakeup events stay absent. Timer callbacks are associated
+    only while enclosing a wakeup on that CPU; a deadline delay is reported
+    only when this target thread also started that timer. This is diagnostic
+    evidence from an instrumented run, not a bound or admission decision.
+    """
+    timers, active, pending, resumed = {}, {}, {}, {}
+    markers, worst, wakeups, runs = [], None, 0, 0
+    for row in events(path):
+        fields = dict(re.findall(r'(\w+)=([^\s]+)', row['detail']))
+        kind, cpu = row['event'], row['cpu']
+        if kind == 'hrtimer_start':
+            timers[fields['hrtimer']] = dict(row, fields=fields)
+        elif kind == 'hrtimer_expire_entry':
+            active.setdefault(cpu, []).append(dict(row, fields=fields))
+        elif kind == 'hrtimer_expire_exit':
+            stack = active.get(cpu, [])
+            if stack:
+                stack.pop()
+        elif kind == 'sched_wakeup' and fields.get('comm') == comm:
+            pid = int(fields['pid'])
+            wake = dict(wakeup=row, timer_start=None, timer_expiry=None,
+                        timer_deadline_delay_us=None)
+            stack = active.get(cpu, [])
+            if stack:
+                expiry = stack[-1]
+                start = timers.get(expiry['fields']['hrtimer'])
+                wake.update(timer_start=start, timer_expiry=expiry)
+                if start is not None and start['pid'] == pid:
+                    wake['timer_deadline_delay_us'] = (
+                        int(expiry['fields']['now'])-int(start['fields']['softexpires']))/1000
+            pending[pid] = wake
+            wakeups += 1
+        elif kind == 'sched_switch' and fields.get('next_comm') == comm:
+            pid = int(fields['next_pid'])
+            wake = pending.pop(pid, None)
+            if wake is not None:
+                record = dict(wake, switch=row, wakeup_to_run_us=(
+                    row['monotonic_ns']-wake['wakeup']['monotonic_ns'])/1000)
+                resumed[pid] = record
+                runs += 1
+                if worst is None or record['wakeup_to_run_us'] > worst['wakeup_to_run_us']:
+                    worst = record
+        elif 'hit latency threshold (' in row['detail']:
+            match = re.search(r'hit latency threshold \((\d+) > (\d+)\)', row['detail'])
+            markers.append(dict(marker=row, latency_us=int(match[1]),
+                                trigger_us=int(match[2]), cycle=resumed.get(row['pid'])))
+    return dict(comm=comm, retained_wakeups=wakeups, matched_reschedules=runs,
+                worst_wakeup_to_run=worst, overrun_markers=markers,
+                buffer_entries=list(buffer_counts(path)),
+                scope='instrumented retained event correlation; missing events are not zero delay')
+
+
 def body_entries(path, aliases):
     """Yield the recorded provider for each exact, known body alias."""
     with gzip.open(path, 'rt', encoding='utf-8') as stream:
