@@ -194,7 +194,11 @@ def postgres_runtime_files(directory, binaries):
     environment = dict(os.environ, LD_LIBRARY_PATH=':'.join(search))
 
     def dependencies(path):
-        text = subprocess.check_output(['ldd', str(path)], text=True, env=environment)
+        done = subprocess.run(['ldd', str(path)], text=True, env=environment, capture_output=True)
+        if done.returncode:
+            require_static_binary(path)
+            return {}
+        text = done.stdout
         result = {}
         for line in text.splitlines():
             fields = line.split('=>')[-1].strip().split()
