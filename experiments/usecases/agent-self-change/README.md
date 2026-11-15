@@ -228,17 +228,26 @@ The guest needs `-cpu host` from `tools.kvm_guest`. Results go to
 
 ### The next run to make, and what it should show
 
-The tier change makes this experiment's original question answerable for the
-first time. Before it, a verified version could not keep `attach_btf_id`, so
-"published but no entry binding" was forced by the loader. Now:
+Checked against the code and the plan, not assumed -- and the first answer I
+wrote was wrong, so here is the correction.
 
-- **prediction**: a `verified` plan row loads without `BPF_F_TRUSTED_KERNEL`, keeps
-  `attach_btf_id = 82854` (or the row's own id), and the kernel binds the entry;
-- **test**: the same run as before (`--repetitions 30 --witness`), and the two
-  sides should now DIVERGE at the read; `witness.json` should contain a hit with
-  `inside_jit` true and a `rip` inside the published body;
-- **if they still match**, the binding is there and the observable is not, which
-  is a different finding and the one to report next.
+This experiment's plan uses the **`auto`** tier (all three rows of
+`.../old-0/prepared/image.tsv`), and `auto` maps to `BPF_PROG_TIER_VERIFIED`
+(`image_link.c:292-293`). The trampoline-forcing branch is keyed on
+`entry->tier == BPF_PROG_TIER_TRUSTED` (`image_link.c:172`), so it never applied
+to an `auto` row: `attach_btf_id` was already preserved through the `else if` at
+`:177`. The tier change therefore does **not** by itself change what this
+experiment loads -- it changes what a plan row that says `trusted` loads, and it
+makes the *runtime publication* flag agree with the tier.
+
+So the prediction is not "the sides will now diverge". What the tier change
+removes is one candidate cause: before, the receipt could show a verified plan row
+whose load still carried the trusted kernel flag, and a reader could not tell
+whether the flag or the binding explained the absence of an effect. That
+ambiguity is gone. If the sides still match on a run now, the remaining causes
+are the ones the drain measurement was already built to separate -- no patch, or a
+patch bound to a scope the reader is not in -- and the witness says which, because
+it records whether RIP ever entered the published body.
 
 Run it only on a booting image; 959 is the restore.
 
