@@ -25,9 +25,10 @@ def rows(path):
 
 
 def run(args):
-    census, batch, output = Path(args.census), args.batch, Path(args.output)
-    command = json.loads((census/batch/'command.json').read_text())
-    plan = (census/batch/'image.tsv').read_text().splitlines()
+    census, label, output = Path(args.census), args.batch, Path(args.output)
+    batch = census/('batch-'+label if not label.startswith('batch-') else label)
+    command = json.loads((batch/'command.json').read_text())
+    plan = (batch/'image.tsv').read_text().splitlines()
     output.mkdir(parents=True, exist_ok=True)
     # The guest writes its own `run` tree under --run; keep this control's
     # evidence apart from the census's.
