@@ -6,3 +6,5 @@ job,run,revision,working_kernel,image,function,program_id,jit_address,jit_length
 997,20261115-read-root-gs-original-body,c16d2092e6,953c1bcebf,native,__x64_sys_read,5,0xffffffffa0000148,31,verified,verified,True,,,0,1,1,untimed_entry_witness
 998,20261115-read-root-task-original-body,58ae91a480,953c1bcebf,native,__x64_sys_read,5,0xffffffffa000015c,31,verified,verified,True,busybox,False,0,1,1,untimed_entry_witness
 1000,20261115-read-root-ycsb-original-body,366fbce695,953c1bcebf,native,__x64_sys_read,5,0xffffffffa000015c,31,verified,verified,True,ycsb,True,15,1,1,untimed_entry_witness
+1015,20261115-autobind-read-original-body,df2db4c688,0c04c3de0d,native,vfs_read,,,,kernel_fault_during_load,,False,,,,,,untimed_entry_witness
+1017,20261115-autobind-rebound-original-body,76f9ed53e1,0c04c3de0d,native,vfs_read,6,0xffffffffa0400000,4096,verified,verified,True,ycsb,True,15,1,1,untimed_entry_witness

@@ -100,3 +100,45 @@ Native-first specialization still needs a valid per-object invariant, selected
 and foreign-file correctness, mid-run switching and paired Native improvement.
 The last complete whole-image nginx cost remains 1.163699; its whole-path
 elapsed saving threshold remains 14.067%, with no new performance gain claimed.
+
+## Original VFS body engagement and target rebinding, November 15
+
+With AUTOBIND enabled in the current isolation Native base, job 1015 tries
+the original vfs_read observation using the unchanged 4096-record/read,
+two-second application diagnostic. The kernel faults before the application
+window, in ebpfos_kop_atomic32_instantiate+0x34 during program load. The
+original witness had packaged a 05:17 prepared object against a Native base
+relinked at 06:22. The fault payload is 0x11603, while the current atomic32
+ID is 0x11603 and its payload ID field is declared at shift 8. The old
+prepared bindings name atomic32 ID 71148; the current target ID is 71171.
+This failed run and its complete kernel trace remain in raw.
+
+Commit 76f9ed53e1 extends the existing target-binding module to extract
+retained IR's operation names with census-unit --bindings, resolve those
+names with koperation-ids against the actual target ELF, and use the
+existing relocate backend. The original witness now re-emits the unchanged
+IR with source invariants and its original constant-pool namespace. No
+verifier/runtime/compiler admission check or policy specialization is added.
+This handles the target-ID difference generically rather than patching the
+faulting opcode or adding a kernel null guard.
+
+Job 1017 succeeds with the rebound original. Normal load and execution are
+verified; the publication receipt has one entry linked and one restored,
+with both errors zero. Hardware observation stops exactly at the armed
+vfs_read JIT entry in task ycsb. Fifteen other BusyBox stops remain in the
+trace; they are stops, not invocation counts. The observer's 4096-byte
+interval is an address-observation range, not a measured function length.
+Database and peer read-error counts are zero and integrity checks pass.
+The short database/peer overlap and diagnostic breakpoints support no timing
+claim. Current task-view engagement also supplies no per-file scope or
+already-open-file switch evidence.
+
+Raw directories are TREE/raw/usecase-applications/
+20261115-autobind-read-original-body and
+20261115-autobind-rebound-original-body. They retain the failed input
+context, corrected operation binding table, publication, registers,
+application output and witness. The queue workers name kernel checkout
+0c04c3de0d; the boot-image identities are separately retained in inputs.json.
+Fixed source-controls job 1016 is queued behind the existing shared Source
+writer 1012 before this lane pushes the tools/aot change. The whole-image
+nginx cost reference and the 14.067% saving threshold remain unchanged.
