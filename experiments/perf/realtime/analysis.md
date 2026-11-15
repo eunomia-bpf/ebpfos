@@ -127,6 +127,23 @@ mixed workload. They do not identify which task held a resource or prove
 the cause of the maximum control-loop delay. QMP observation perturbs timing;
 neither the sampled latency nor its TPS is substituted for job 1031.
 
+The repaired ordinary isolation cohort has its own separate sampled run,
+job 1062. Its Native/compiled observed maxima are 4275/4686 us and its
+PostgreSQL cost ratio is 1.046226, for this single instrumented pair only.
+The leading named kernel paths include `__default_send_IPI_dest_field`
+(473 Native observations, 413 compiled) and `queued_spin_lock_slowpath`
+(284 Native, 279 compiled). The compiled names carry the emitted
+`.__bpf_native_` prefix. Many other addresses are userspace and remain
+unsymbolized. These mixed all-vCPU samples locate activity in IPI sending
+and locking; they do not identify the cause of the large maxima in job 1060.
+The event-traced diagnostic follows separately for that reason.
+
+Job 1073 also completed the existing `compare_bodies.py` inspection of this
+same Native/compiled image pair. Its `entries.csv`, `uneven-records.csv`
+and summary stay under `raw/attribution/20261115-isolation-pool-current/bodies/`.
+These static instruction/table differences require interpretation and are
+neither an executed-path profile nor a compiler speedup measurement.
+
 The earlier network config disables SIGNALFD and POSIX_TIMERS, and disables
 HIGH_RES_TIMERS with HZ=250. PostgreSQL's Native bootstrap explicitly fails
 at signalfd. A duration-based timer diagnostic also failed to terminate;
@@ -204,9 +221,16 @@ in `/joint_states`. This is simulated hardware, with no physical robot claim.
 | --- | --- | --- | --- | ---: | ---: |
 | 1044 | Controller startup and dataflow | 1.0 | 250.029, 248.054, 248.312 | 26 | 3.975525 |
 | 1046 | Ten-second PostgreSQL and stress-ng interference | 1.0 | 220.392, 220.616 | 42 | 5.107765 |
+| 1061 | Repaired isolation compiled image, ten-second interference | 1.0 | 238.018, 241.049 | 11 | 3.069463 |
 
 All collected process and command statuses are zero in both successful
 diagnostics. Job 1046 reports PostgreSQL 2600.233256 TPS and p99 58.843 ms.
+Job 1061 completes the same standard simulated-hardware dataflow on the
+compiled image, with both controllers active and all eight statuses zero;
+PostgreSQL reports 4365.011277 TPS and p99 26.066 ms. Its reported loss
+count is one. This is a later diagnostic window, not a paired comparison
+against job 1046. The earlier table's diagnostic column describes Native
+for jobs 1044/1046; job 1061 explicitly identifies the compiled arm.
 The manager requests 1000 Hz and confirms FIFO priority 50; the observed
 state delivery rate remains below that request. Each run reports one lost
 state message. Delivery gaps include middleware and observer effects;
