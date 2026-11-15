@@ -62,7 +62,7 @@ than a second source of module ownership.
 | Run native/AOT workload comparisons | [tools/eval/whole_image/image_workloads.py](../tools/eval/whole_image/image_workloads.py) |
 | Admit keyed builds through Pueue, enforce each declared memory budget with cgroup v2 or inherited address-space limits plus proportional resident-memory supervision (conservative RSS when PSS is unreadable), and retain completion receipts and both memory observations | [tools/jobs](../tools/jobs/) |
 | Run the declared measurement pipeline, publish retained normal-load census results as build-time verification, and republish attempts under the tree's recorded configuration | [tools/eval/measure.py](../tools/eval/measure.py); consumes the measurement recipe produced by the make tree. |
-| Install the pinned, unmodified external kprog tool from HTTPS source archives | [kprog.py](../tools/eval/whole_image/kprog.py); source lives under the shared store, downloads stay in the configuration tree's raw directory, and upstream historical results are not fetched. |
+| Install the pinned, unmodified external kprog tool and its pinned libbpf dependency from HTTPS source archives; prepare whole compiled-Source instruction families through its encoder without claiming a refinement or load verdict | [kprog.py](../tools/eval/whole_image/kprog.py); source lives under the shared store, downloads and actual native-record evidence stay in the configuration tree's raw directory, and upstream historical results are not fetched. |
 | Recover and project historical real-fix inputs, then replay normal admission without execution | [recover.py](../experiments/usecases/uc2-agent-self-change/real-bugs/recover.py); uses the retained 103-pair manifest and the current persistent tree. |
 | Generate function results from TEST/MEASURE receipts and use-case summaries from committed experiment records | [tools/eval/function_table.py](../tools/eval/function_table.py), [tools/eval/function_receipts.py](../tools/eval/function_receipts.py) |
 | Build QEMU commands, transport guest inputs and collect KVM output | [tools/kvm_guest/](../tools/kvm_guest/), with shared commands in `command.py` |
@@ -1952,7 +1952,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Measure one AOT image or republish its retained report without rerunning stages; configuration comes from the tree. | [measure.py](../tools/eval/measure.py) |
 | Run and extract the focused L8 KVM comparison; raw output stays in results/. | [ptview.py](../tools/eval/ptview.py) |
 | L8b capability-labelled microbenchmarks and concurrent read(2) controls. | [ptview_pcid.py](../tools/eval/ptview_pcid.py) |
-| Inventory final refusal diagnostics and native-sequence source forms; signatures partition definitions, and template/opcode rankings distinguish overlapping incidence from sole-family candidates and final marker diagnostics. | [refusals.py](../tools/eval/refusals.py) |
+| Inventory final refusal diagnostics and native-sequence source forms; rank retained compiled Source without load verdicts; signatures partition definitions, and family/template/opcode rankings distinguish overlapping incidence from sole-family candidates and final marker diagnostics. | [refusals.py](../tools/eval/refusals.py) |
 | Counts use original definitions and failed evidence stays unknown. | [test_measure.py](../tools/eval/test_measure.py) |
 
 ### tools/eval/baselines

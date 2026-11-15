@@ -8,6 +8,19 @@ import struct
 from tools.aot.elf import ELF, RELA
 
 
+def native_records(image):
+    """Read the native ELF for every record referenced by this compiled unit."""
+    note = next((section.data for section in image.sections if section.name == '.bpf.native'), b'')
+    offsets = sorted({struct.unpack_from('<I', section.data, at+4)[0]
+                      for section in image.sections if section.header[2] & 4
+                      for at in range(0, len(section.data)-7, 8)
+                      if section.data[at] == 0x85 and section.data[at+1] >> 4 == 5})
+    for offset in offsets:
+        header = struct.unpack_from('<IIHH7I4H4I', note, offset)
+        start, size = header[5:7]
+        yield offset, header, note[offset+start:offset+start+size]
+
+
 def merge_native(image, owner=None):
     """owner names the exported body. A source function exported as a
     subprogram copy in several programs has one JIT name; its labels are
