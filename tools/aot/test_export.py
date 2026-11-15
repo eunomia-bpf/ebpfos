@@ -200,6 +200,7 @@ def test_census_root_absent_from_native_still_enters_the_image(tmp_path):
     # This is a collector/linker ELF fixture, not a verifier or JIT receipt.
     import csv
     import gzip
+    import os
     from pathlib import Path
     from tools.aot.export import collect
     from tools.aot.link import link
@@ -248,11 +249,28 @@ ret
     pool.parent.mkdir()
     data = ELF.empty()
     section = data.add_section('.rodata.aot.fixture', (41).to_bytes(4, 'little'), flags=2, align=4)
-    data.add_global('fixture_pool', section, size=4)
+    data.add_global('fixture_peel', section, size=4)
     data.write(pool)
+    os.utime(pool, (2000, 2000))
     for _ in range(2):
         entries = collect(raw, tmp_path/'objects', native, tool/'objtool', config,
                           constant_pools={'entry-0': str(pool)})
+    previous_pool = pool
+    previous_bytes = previous_pool.read_bytes()
+    # The program's stable label now points at another producer. Its pool is
+    # the same size and older, while the retained manifest still names the
+    # previous allocation (the isolation image's November 15 link failure).
+    pool = tmp_path/'current/constants.o'
+    pool.parent.mkdir()
+    data = ELF.empty()
+    section = data.add_section('.rodata.aot.fixture', (41).to_bytes(4, 'little'), flags=2, align=4)
+    data.add_global('fixture_pool', section, size=4)
+    data.write(pool)
+    os.utime(pool, (1000, 1000))
+    assert pool.stat().st_size == previous_pool.stat().st_size
+    entries = collect(raw, tmp_path/'objects', native, tool/'objtool', config,
+                      constant_pools={'entry-0': str(pool)}, reuse_programs={'entry-0'})
+    assert previous_pool.read_bytes() == previous_bytes
     rejection = entries[0]['verifier_rejection']
     from tools.eval.whole_image.verifier_diagnostics import verifier_failure, classify
     prior = 'native function helper requires a complete memory contract\n'

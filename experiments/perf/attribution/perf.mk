@@ -1,6 +1,9 @@
 # PERF uses the shared tree runner; these targets do not rebuild Source.
 # MAKEFILES=$PWD/experiments/perf/attribution/perf.mk is read before tree.mk.
 PERF_RUN ?= $(shell date -u +%Y%m%dT%H%M%SZ)
+.PHONY: perf-constant-pool-control
+perf-constant-pool-control:
+	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) tools/aot/test_export.py::test_census_root_absent_from_native_still_enters_the_image
 .PHONY: perf-realtime-tools
 perf-realtime-tools:
 	$(PYTHON) experiments/usecases/component-composition/applications.py --sources /workspaces/store/apps --output /workspaces/store/apps/static --jobs $(JOBS) --only cyclictest,stress-ng

@@ -16,7 +16,7 @@ import tempfile
 import time
 
 from tools.aot.elf import ELF
-from tools.aot.outputs import set_aside
+from tools.aot.outputs import publish, set_aside
 from tools.aot.jit import config_values, finish
 from tools.aot.sections import load_sections
 from tools.kvm_guest import guest
@@ -247,21 +247,16 @@ def _collect(raw, output, native, tool, config, sites=None, constant_pools=None,
                     if name in (derived_sections or {}).get(row['program'], {}):
                         entry['derived_section'] = True
                 if row['program'] in constant_pools:
-                    from tools.aot.reemit import pin
                     pool = Path(constant_pools[row['program']]).resolve()
                     if pool not in retained_pools:
                         retained_pools[pool] = str((output/('constants-'+row['program']+'.o')).resolve())
                     retained_pool = Path(retained_pools[pool])
-                    current_pool = retained_pool.is_file() and (
-                        retained_pool.stat().st_mtime_ns >= pool.stat().st_mtime_ns and
-                        retained_pool.stat().st_size == pool.stat().st_size)
-                    if pool not in refreshed_pools and not current_pool:
-                        # Replace a hard-linked sidecar atomically. Never truncate
-                        # the producer, nor rewrite an unrelated object's pool.
-                        with tempfile.TemporaryDirectory(prefix='aot-pool-', dir=output) as scratch:
-                            staged = Path(scratch)/'pool.o'
-                            pin(pool, staged)
-                            staged.replace(retained_pool)
+                    if pool not in refreshed_pools:
+                        # A stable program label can now name another pool.
+                        # Equal size and newer mtime do not preserve its data
+                        # bindings. Reuse the shared atomic output publisher:
+                        # equal bytes keep their time and producers stay intact.
+                        publish(pool, retained_pool)
                         refreshed_pools.add(pool)
                     entry['data'] = retained_pools[pool]
                 if choices:
