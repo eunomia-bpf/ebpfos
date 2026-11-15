@@ -248,7 +248,7 @@ def postgres_runtime_files(directory, binaries):
 def ros2_runtime_files(directory):
     """The standard ROS 2 payload and Python runtime in the one app base."""
     prefix = directory/'opt/ros/kilted'
-    sources = [prefix/'lib', prefix/'share', prefix/'bin',
+    sources = [prefix/'lib', prefix/'share', prefix/'bin', prefix/'opt',
                directory/'usr/lib/python3/dist-packages',
                directory/'usr/lib/x86_64-linux-gnu',
                Path('/usr/lib/python3.12'), Path('/usr/lib/python3/dist-packages')]
