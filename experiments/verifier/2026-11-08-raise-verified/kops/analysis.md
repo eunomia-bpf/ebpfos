@@ -2903,3 +2903,35 @@ pointee. The ordinary native pointer-argument path already handles opaque
 pointers with zero accessible extent. This is a static diagnosis handed to
 VERIFIED, without a guest trace proving that return branch; the seven rows
 remain incomplete. It supplies no instruction-family refusal or admission.
+
+## Fixed controls after compiled-instruction preservation, job 733
+
+Question: does VERIFIED's generic compiled-instruction-preservation change
+retain the fixed source-control verdicts before the complete current census?
+Job 733 updated the sole Native verifier base from kernel `c8d24aad1` and
+rebuilt the committed census exporter. The existing verified-source-controls
+then submitted its unchanged 38 cases to normal verification in a real KVM
+guest, using four CPUs, 2,048 MiB and one load worker. The queue budget was
+20 GiB, and the full step took 726 seconds including incremental Native and
+tool preparation. No AOT image was built or booted.
+
+| Fixed controls | Expected | Observed |
+|---|---:|---:|
+| Verified | 18 | 18 |
+| Rejected | 20 | 20 |
+| Incomplete or infrastructure | 0 | 0 |
+
+[source-controls-preservation-20261115.json](source-controls-preservation-20261115.json)
+is the generated expected/actual receipt. The controller also passed its
+existing negative-diagnostic assertions. This establishes the fixed sample's
+behavior on the updated base; it does not establish complete source admission,
+whole-image counts or byte preservation for every compiled definition. Those
+remain the complete census and the instruction-preservation control's scope.
+
+The Native image was installed at 17:37:23 UTC and the verifier object at
+17:30:15. Raw case objects, load diagnostics and the guest capture remain at
+`/workspaces/store/trees/edit-loop-native/raw/verified-source-controls-20261115T173807Z/`;
+the step output is `raw/steps-kops-preservation-base-controls-20261115/`.
+Job 734 follows this completed producer and updates the canonical current
+Source graph and compilation collection. Packaging and the official census
+must consume that completed manifest, preserving retired raw data.
