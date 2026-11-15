@@ -2281,3 +2281,15 @@ stay unchanged. A return three is a skipped instruction, not hardware evidence.
 No actual execution result is claimed before the queued run. The shared
 checkout advanced to VERIFIED's void-pointer-result commit `953c1bceb` during
 this work; its independent change is preserved in the candidate lineage.
+
+Job 682 passed on `6768d7f82`: the sole incremental Native update took
+20 seconds after job 681, followed by fixed 38 expectations matching in
+47 seconds and all 16 architectural expectations matching in 18 seconds.
+The original ten outcomes are retained; all three new positive contracts
+verify and the wrong-input, wrong-output and extra-instruction negatives
+reject. `counter-xcr-controls-20261115.json` is the generated receipt.
+The shared parent rebase changed the requested commit's identity; the
+wrapper explicitly records actual HEAD `31e775e5e0` and the unchanged kernel
+commit. The canonical kernel push completed after this fixed-sample pass.
+CPU feature-arm observations and source-definition outcomes remain pending
+jobs 683/684; no executed-arm count follows from these load-only controls.
