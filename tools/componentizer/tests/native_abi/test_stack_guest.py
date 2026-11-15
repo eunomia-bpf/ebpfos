@@ -26,7 +26,7 @@ def test_stack(guest_arguments):
     here = Path(__file__).resolve().parent
 
     lowering = toolchain.path('test-plan-x86_ir_pass-plugin')
-    run_logged(['clang-18', '-O2', '-g', '-funsigned-char', '-mstack-alignment=8', '-I' + str(ROOT / 'kernel/tools/lib'), '-emit-llvm', '-c', here / 'stack.c', '-o', work / 'source.bc'], out / ('source' + '.log.gz'))
+    run_logged(['clang-18', '-O2', '-g', '-funsigned-char', '-mstack-alignment=8', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-x87', '-I' + str(ROOT / 'kernel/tools/lib'), '-emit-llvm', '-c', here / 'stack.c', '-o', work / 'source.bc'], out / ('source' + '.log.gz'))
     run_logged(['llvm-objcopy-18', '--dump-section=.BTF=' + str(work / 'native.btf'), args.kernel_build.resolve() / 'vmlinux', work / 'native.o'], out / ('native-btf' + '.log.gz'))
     binder = toolchain.path('test-native_set-typed_kernel_globals')
     run_logged([binder, work / 'source.bc', work / 'native.btf', work / 'bound.bc'], out / ('native-globals' + '.log.gz'))
