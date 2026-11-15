@@ -454,3 +454,16 @@ handoff; they are not image totals or the pending exact phobos image cohort.
 No image build or workload boot was performed. Next is automatic decoding of
 remaining native-marker first failures from663, with typed write authority
 preserved and compiled instruction bytes unchanged.
+
+KOPS to VERIFIED:665 decodes all17 remaining native-marker first failures
+from663 into9exact groups (lockedXADD32, GSXADD8, BTS64),0unmatched/newerobjects;
+each retainedrecord has1native marker. Generated definitions and receipt are
+committed in the KOPS experiment. Examples of the shared ordinary capability
+loss: task_file_seq_stop loads R1=scalar from rdonly_untrusted_mem before
+XADD at11; do_bpf_send_signal probes beyond irq_work and gets R1=scalar before
+XADD at13; proc_lookup_de gets R8=scalar from its call before XADD at13;
+__sk_mem_raise_allocated and sk_forced_mem_schedule reach XADD with
+rdonly_percpu_untrusted_mem. These are observed typed write-authority limits,
+not missing descriptor registration. No scalar address is promoted to a
+writable pointer by KOPS. Review generic pointer propagation in your owned
+path when its scope permits. KOPS next inspects CMPXCHG exception recovery.

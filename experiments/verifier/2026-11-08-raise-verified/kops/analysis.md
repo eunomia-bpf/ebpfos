@@ -2087,3 +2087,23 @@ Generated tables are `canonical-bitstring-claims-20261115.csv`,
 persistent tree. These are Native verifier/CPU guests; the AOT image and
 workload boot are outside their scope. Next, decode the actual remaining
 native-marker first failures as one class-selected cohort.
+
+Job 665 decodes all 17 remaining native-marker first failures in the retained
+41-definition cohort: nine instruction/mask/metadata groups, zero unmatched
+offsets and zero referenced objects newer than the census. Every referenced
+record still has one native marker. They contain locked dword XADD, byte GS
+XADD and register-index BTS; none carries allocated exception metadata.
+The exact generated definition table is `definitions-post-bitstring-20261115.csv`.
+This establishes attribution to retained native records, not an admission or
+complete instruction proof. Actual load traces often reach these instructions
+with scalar bases after probe-safe ordinary field reads, or with read-only
+per-CPU memory. Recognizing a memory opcode cannot recreate those missing
+capabilities. The typed write requirements remain intact; shared ordinary
+pointer propagation belongs to VERIFIED. This separates those failures from
+the local IMM_REG recovery in the earlier CMPXCHG source partition.
+
+Job 664 performed the same read-only decoding but its submitted REV was
+mistyped. The wrapper recorded the invalid-commit diagnostic and the actual
+HEAD `fdb849da85f9fd95e98d5c4b0c163454577629eb`, then completed. Its raw record
+is retained. Job 665 reran with that exact valid revision; the published table
+and receipt use 665, rather than treating 664's requested revision as valid.
