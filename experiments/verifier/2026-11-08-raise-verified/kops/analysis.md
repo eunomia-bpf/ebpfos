@@ -2772,3 +2772,10 @@ execution. The producer now gives its generated body the retained function's
 source location, including that ordinary helper call. Module verification and
 all expectations remain. Job725 depended on724 and supplies no preparation
 proof. A fresh focused fixture run precedes the complete package retry.
+
+Job726 stopped at fixture-producer compilation in14 seconds: LLVM's debug
+location classes need the explicit DebugInfoMetadata header. That include is
+now present. The shared binding-tools step also builds the existing fixture
+producer with the census/backend targets, so C++ fixture compilation completes
+before the guest BTF capture. This preserves the current toolchain and tests;
+no compiler/verifier rule was relaxed, and726 supplies no operation execution.

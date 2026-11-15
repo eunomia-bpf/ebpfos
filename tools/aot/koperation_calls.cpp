@@ -1,6 +1,7 @@
 #include "../componentizer/plan/koperation_emitter.h"
 
 #include "llvm/IRReader/IRReader.h"
+#include "llvm/IR/DebugInfoMetadata.h"
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Support/raw_ostream.h"
 int main(int argc,char **argv){

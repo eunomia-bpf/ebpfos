@@ -194,3 +194,4 @@ ec59ec433,will-721,symbolic_operation_binding_guest,1,,,,,,35,existingguesttestP
 ec59ec433,will-722,symbolic_binding_preparation,31683,,,,,,29,FAILEDbeforeguests;rootandproviderretaincollidingoldIDs;payloadcodeccorrectlyrefuseswronglatebinding;sourceScopesRetained
 ec59ec433,will-723,shared_binding_tools,2,,,,,,30,census-unitandbpf-codegenbuiltandinstalled;hostcompilationonly
 ec59ec433,will-724,mixed_namespace_preparation_control,1,,,,,,21,FAILEDfixtureIRmissingdbgonnormalprovidercall;guestBTFcaptured;nooperationload/execution
+ec59ec433,will-726,mixed_namespace_fixture_compile,1,,,,,,14,FAILEDfixtureproducerneededexplicitDebugInfoMetadataheader;nooperationload/execution
