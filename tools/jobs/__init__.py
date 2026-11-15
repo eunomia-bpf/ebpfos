@@ -191,7 +191,6 @@ def submit(spec, *, home=HOME, after=()):
 
 
 def run(request, home=HOME):
-    from tools.eval.whole_image.rebuild_snapshot import snapshot
     home, request = Path(home), Path(request)
     spec = json.loads(request.read_text())
     key, trial = spec['key'], request.parent
@@ -213,20 +212,8 @@ def run(request, home=HOME):
         with tempfile.NamedTemporaryFile(mode='w', dir=_atomic_path.parent, delete=False) as _atomic_stream:
             _atomic_stream.write(_atomic_text)
         os.replace(_atomic_stream.name, _atomic_path)
-        if 'snapshot' in spec:
-            snapshot(ROOT, spec['commit'], Path(spec['snapshot']).parent,
-                     patches=[base64.b64decode(p) for p in spec.get('patches', [])],
-                     kernel_patches=[base64.b64decode(p) for p in spec.get('kernel_patches', [])])
-        if 'command' in spec:
-            command, cwd = spec['command'], spec['cwd']
-        else:
-            argv = list(spec['argv'])
-            for name, path in [('work', home/key/'work'), ('raw', trial/'raw')]:
-                if '--'+name not in argv:
-                    argv += ['--'+name, str(path)]
-            argv += ['--queue-job', str(trial)]
-            command = [spec['python'], '-m', 'tools.eval', 'measure', *argv]
-            cwd = spec['snapshot']
+        # One checkout, one kernel: a job runs its command in the shared tree (operator: "不新建 worktree, 不能 clone").
+        command, cwd = spec['command'], spec['cwd']
         scratch = Path(spec.get('scratch',Path('/var/tmp/ebpfos')/key/trial.name))
         scratch.mkdir(parents=True,exist_ok=True)
         with (trial/'worker.log').open('ab') as log:
