@@ -250,7 +250,7 @@ def kops_controls(tree, output, family='ud2'):
              'fault_read':'kops_fault_read_controls.c',
              'fault_write':'kops_fault_write_controls.c','strings':'kops_string_controls.c'}[family]
     cases=range({'alternatives':12,'literals':6,'msr_fault':8,'arithmetic':18,'conditions':8,
-                 'literal_binding':5,'bits':16,'thunks':10,'port_partial':8,'descriptor':14,
+                 'literal_binding':5,'bits':23,'thunks':10,'port_partial':8,'descriptor':14,
                  'absolute_gs':18,'stack_barrier':8,'store':20,'load':33,
                  'typed_exchange':12,'half_rmw':16,'readonly':16,'fault_read':12,'fault_write':16,
                  'cpu':11,'flags':11,'strings':26}.get(family,10))
@@ -415,7 +415,7 @@ def kops_controls(tree, output, family='ud2'):
             if changes!=1:
                 raise AssertionError('REP string register constraints changed')
             ir.write_text(contents)
-        if family=='bits' and case in (7,8,9,10,12,14):
+        if family=='bits' and case in (7,8,9,10,12,14,16,17,18,19,20,21,22):
             original,fixed=('=r,r','={rax},{rdi}') if case==12 else ('=r,','={@ccc},')
             pattern=r'(asm sideeffect "[^"]*", ")'+re.escape(original)
             contents,changes=re.subn(pattern,lambda match:match[1]+fixed,ir.read_text())
@@ -488,7 +488,8 @@ def kops_controls(tree, output, family='ud2'):
               else ['verified']*12+['rejected']*6 if family=='arithmetic'
               else ['verified']*6+['rejected']*2 if family=='conditions'
               else ['verified']*5 if family=='literal_binding'
-              else ['verified']*12+['rejected']*4 if family=='bits'
+              else ['verified']*12+['rejected']*4+
+                   ['verified','rejected','verified','rejected','verified','rejected','rejected'] if family=='bits'
               else ['verified']*2+['rejected']*6+['verified','rejected'] if family=='thunks'
               else ['verified']*7+['rejected']*4 if family=='cpu'
               else ['verified']*6+['rejected']*5 if family=='flags'

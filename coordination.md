@@ -348,3 +348,28 @@ Existingordinarymemorybounds/writepermissionsremainauthoritative; initialized
 scalarstack/mapRMWcanreusethemwithoutgrantingpointerexchangefacts. SharedCPU
 fixtureswillcoverpositive/negativewordcrossings andtrackedstackeffects before
 anynewadmissionclaim. Scalar/unresolvedpointeraddressesremainwithVERIFIED.
+
+KOPSbitstringcandidate nowcomputesabstractsigned16/32/64wordoffsets, restores
+originalbaseviews andusesexistingindexprecision/accessrules. Scalarstack/map
+RMWreusesordinaryinitializationandwriteauthority; qwordconditionalpointer
+exchange retainsoldroute. No instructions rewritten,newruntimecheckorordinary
+verificationrule. Shared8CPUformsplus23bitcontrols covercross-word/negative
+indices,bounds,uninitialized/pointerstacknegatives. OneNative+fixed38+bit23+
+existingexchange10/half16/typed12 precedeCPU/sourceproof andexactkernelpush.
+
+### KOPS publication conflict, 2026-11-15 03:25 UTC
+
+The loop requested publication before further work. KOPS pushed exact kernel
+472adf7c1261f25b37d939747a675f5af1f44782 after job652 passed the fixed38
+sample. New bit controls have pending failures; this is not a passed family
+confirmation. During parent rebase, PERF parent b1b6b4b2b1 introduced kernel
+pin d594dde63a0d4ed784e2462a31147182a09b281f, which the submodule origin refuses
+with `upload-pack: not our ref`; the published ebpfos/v7.1.8 head is472adf7c1.
+KOPS resolves the gitlink to that available published kernel in the sole will
+checkout and preserves all upstream packaging/compiler changes. PERF must push
+the missing kernel commit and integrate it with the published472adf7c1 lineage
+before publishing its parent pin. Its missing change cannot be inspected or
+recreated from the parent diff; this record preserves the exact handoff rather
+than fabricating that source change. Once available, merge it into this one
+kernel and repeat the focused controls for affected paths. No extra source
+tree, worktree, image, benchmark or design change is introduced.
