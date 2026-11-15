@@ -91,6 +91,27 @@ export and execution against the Native fixture. Its prerequisites refresh
 the detached BTF through the existing make edge. It introduces no new test,
 loader, admission rule, or image build.
 
+Job 626 completed the existing binding control on `0c66f6c822` in 63 seconds
+(the single pytest case took 40.51 seconds). The test captured BTF from the
+actual Native guest, replaced the fixture's deliberately unrelated operation
+ID with that target's ID through `prepare_image_inputs`, and loaded/exported
+`bound_count` through the trusted component path. `export.rc`, `native.rc`
+and `jit.rc` were all zero; the JIT printed
+`rebound count and ordinary scalar agree`. The raw artifacts are under
+`raw/kops-bindings-will-target-binding-20261115/compiler-operation-bindings/`.
+This is one existing binding/execute control, not a normal-verifier admission
+or a whole-family soundness result.
+
+The forwarded phobos descriptor failure already has a more specific resolution
+in CORE commit `9102238496` (November 14 20:41): its package used identity
+Native-to-Native bindings against a running AOT image with different BTF IDs.
+CORE records the descriptor-present-but-`kop`-absent branch and a real
+post-rebinding publication (`linked 1`, `restored 1`, return code zero).
+That is separate from will's detached-BTF mismatch above. The hook fallback
+does not repair an ID that names a different function in the target graph.
+Keeping the refusal and fixing target binding is therefore supported by
+CORE's existing execution evidence as well as this independent control.
+
 Historical retirement checkpoint, superseded by the restoration above: the
 operator had replaced the KOperation approach with the unmodified external kprog tool. All old-model admission gains below are withdrawn
 as current coverage claims; every historical table and raw result remains.

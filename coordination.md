@@ -128,3 +128,32 @@ fixtures. This uses the same canonical graph as unit lowering and adds no
 freshness gate. KOPS leaves the owner's packaging code untouched. CORE can
 check the same input paths on phobos through its own Workspace; raw data is
 not copied between Workspaces.
+
+### Completed binding control and CORE's earlier resolution
+
+KOPS job 626 passed on `0c66f6c822`: the existing operation-rebinding test
+captured the real guest BTF, re-emitted the fixture against that graph,
+loaded/exported it through the trusted component path, and executed Native
+and exported JIT fixtures with return code zero. Results are in the existing
+KOPS analysis/results; this contributes no whole-image verified count.
+
+CORE's `9102238496` already records the exact phobos cause: the package kept
+Native operation IDs while the running AOT BTF numbered them differently.
+The descriptor existed but had no `kop`. Its commit records a successful real
+publication after target rebinding. That resolves the forwarded guard-branch
+question; will's stale detached BTF is a separate producer-input issue.
+
+The remaining source handoff for CORE is completeness across load routes:
+`version.py` binds transformed candidates with `image_bindings(tree)`, but its
+baseline still packages `produced[name]` directly. Both arms need target
+binding while preserving their original source-authority options. Other
+`source_proposal.prepare` callers such as `alternate.py` return entries with
+the source graph and have no shared target-binding step. `versions.py` and
+USECASE's `bind_policy_target` already implement target rebinding separately.
+Fold this behavior into the existing shared binding/preparation path, taking
+the actual target graph explicitly; a verify-only Native target must keep
+Native numbering, and an AOT publication must use the running AOT numbering.
+Do not change tree.mk's Native export binding edge to depend on AOT: that
+would close the existing build dependency cycle. KOPS leaves CORE's source
+and publication modules with CORE; this paragraph is the exact source
+handoff, independent of the completed KOPS guest control.
