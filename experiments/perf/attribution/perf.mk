@@ -54,6 +54,10 @@ perf-feature-controls: tools
 perf-address-model-controls: tools
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q tools/aot/test_census.py -k test_source_pic_setting_survives_aot_packaging
 
+.PHONY: perf-address-model-export
+perf-address-model-export: native tools $(IN)/exporter/image_export
+	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/addressing.py --model-controls $(T) --out $(T)/raw/attribution/$(PERF_RUN)/address-models
+
 # Observe the failed candidate with early console and stopped CPU registers.
 # The shared guest runner prepares its initramfs; the image is read in place.
 PERF_BOOT_IMAGE ?= $(T)/raw/aot-candidate/aot.bzImage

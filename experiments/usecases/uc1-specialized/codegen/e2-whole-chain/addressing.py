@@ -17,11 +17,14 @@ import subprocess
 import struct
 import sys
 import os
+import gzip
+from types import SimpleNamespace
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[5]))
 from tools.aot.elf import ELF
+from tools import toolchain
 
 READ = ('__x64_sys_pread64', 'ksys_pread64', 'vfs_read', 'rw_verify_area',
         'shmem_file_read_iter')
@@ -147,6 +150,80 @@ def folding_report(root):
                 limits='Adjacent same-register loads only; direct branch targets excluded. Indirect entries, exception continuations and symbolic relocation/range handling remain implementation obligations. No code is changed, and no speedup or equivalence is measured.')
 
 
+def model_controls(tree, out):
+    """Export source address models through the shared real-kernel AOT path."""
+    from tools.aot.export import export_units, csv_rows
+    from tools.aot.frames import frames
+    out.mkdir(parents=True, exist_ok=True)
+    variants = [('small', False), ('kernel', False), ('pic', True), ('literal', False)]
+    def build(spec):
+        model, pic = spec
+        name = 'address_model_'+model
+        source, native, lowered, packaged, obj = [out/(model+suffix)
+            for suffix in ('.c', '.native.bc', '.bpf.bc', '.packaged.bc', '.o')]
+        source.write_text('extern unsigned long long jiffies_64;\n'
+            'unsigned long '+name+'(void) { return '+
+            ('0x123456789abcdef0UL' if model == 'literal' else '(unsigned long)&jiffies_64')+'; }\n')
+        commands = [
+            ['clang-18', '-target', 'x86_64-linux-gnu', '-O2', '-g',
+             '-fPIC' if pic else '-fno-pic',
+             '-mcmodel='+('kernel' if model == 'kernel' else 'small'),
+             '-emit-llvm', '-c', str(source), '-o', str(native)],
+            [str(toolchain.path('inlineasm-retarget')), str(native), str(lowered)],
+            [str(toolchain.path('census-unit')), str(lowered), name, str(packaged)],
+            [str(tree/'compiler/bpf-codegen'), '--source-invariants',
+             '-stack-size-section', str(packaged), '-o', str(obj)]]
+        for command in commands:
+            subprocess.run(command, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        frame = out/(model+'.frames.tsv')
+        frame.write_text(''.join(f'{fn}\t{size}\n' for fn,size in frames(obj).items()))
+        return model, name, obj, frame, commands
+    with ThreadPoolExecutor(max_workers=len(variants)) as workers:
+        prepared = list(workers.map(build, variants))
+    (out/'build.json').write_text(json.dumps([cmd for *_,cmds in prepared for cmd in cmds], indent=2)+'\n')
+    plan = out/'image.tsv'
+    plan.write_text(''.join(f'{obj.name}\t{name}\t{name}\tauto\t{frame.name}\n'
+                           for _,name,obj,frame,_ in prepared))
+    files = {'image.tsv':plan}
+    for _,_,obj,frame,_ in prepared:
+        files.update({obj.name:obj, frame.name:frame})
+    options = SimpleNamespace(run=out/'raw', reload_plan=None,
+        driver=tree/'inputs/exporter/image_export', kernel_image=tree/'inputs/native.bzImage',
+        verify_only=False, private_prototypes=False, load_jobs=4, memory_mib=2048,
+        cpus=4, timeout_seconds=180)
+    options.run.mkdir()
+    export_units(files, options)
+    raw = options.run/'run'
+    loads = list(csv_rows(raw/'objects/loads.csv.gz'))
+    bodies = list(csv_rows(raw/'objects/objects.csv.gz'))
+    report = dict(export_rc=int(gzip.decompress((raw/'export.rc.gz').read_bytes())),
+                  loads=loads, bodies=bodies, relocations=[], literal_retained=False)
+    names = {f'entry-{i}':name for i,(_,name,*_) in enumerate(prepared)}
+    for row in bodies:
+        if int(row['error']) or not row['file']:
+            continue
+        image = ELF(gzip.decompress((raw/'objects'/(row['file']+'.gz')).read_bytes()))
+        if names[row['program']] == 'address_model_literal':
+            report['literal_retained'] = any(struct.pack('<Q', 0x123456789abcdef0) in section.data
+                for section in image.sections if section.header[2] & 4)
+        for index,section in enumerate(image.sections):
+            if section.header[1] != 4:
+                continue
+            for offset,info,addend in image.relocation_entries(index):
+                symbol = image.symbol_name(image.symbols[info >> 32])
+                if symbol == 'jiffies_64':
+                    report['relocations'].append(dict(program=names[row['program']], label=row['program'],
+                        offset=offset, type=info & 0xffffffff, addend=addend))
+    (out/'receipt.json').write_text(json.dumps(report, indent=2)+'\n')
+    expected = dict(address_model_small=1, address_model_kernel=2, address_model_pic=2)
+    observed = {r['program']:r['type'] for r in report['relocations']}
+    if report['export_rc'] or len(bodies) != len(variants) or observed != expected or not report['literal_retained'] or any(
+            int(row['error']) for row in bodies):
+        raise AssertionError('address model export differs; see '+str(out/'receipt.json'))
+    print(json.dumps(dict(address_models=observed, literal_exported=True,
+        limits='Real KVM AOT export and relocations only; no execution or performance claim.')))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -154,7 +231,13 @@ def main():
     parser.add_argument('aot', type=Path, nargs='?')
     parser.add_argument('--out', type=Path)
     parser.add_argument('--objects', type=Path, help='scan retained unit program.o files for address-load folds')
+    parser.add_argument('--model-controls', type=Path, metavar='TREE', help='real-kernel export of source address models')
     args = parser.parse_args()
+    if args.model_controls:
+        if not args.out:
+            parser.error('--model-controls requires --out')
+        model_controls(args.model_controls, args.out)
+        return
     if args.objects:
         result = folding_report(args.objects)
         if args.out:
