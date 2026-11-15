@@ -150,11 +150,14 @@ fi
 # losing CPU's peek in the merged walk, so this must read $TR/trace.
 TRFILE=$TR/trace
 say read-merged
-# Writer pinned to cpu0 so the buffer the readers iterate actually turns over.
-# Unpinned writers spread their events across every cpu, and a cpu with no
-# writer never laps anything (jobs 945-947).
-WRITE_CPU=
-if $bb taskset -c 0 $bb true 2>/dev/null; then WRITE_CPU="$bb taskset -c 0"; say writer-pinned; fi
+# PIN prefixes every writer command. It must never be empty: run 950 set an
+# empty prefix and the loop then tried to execute `taskset -c 0 ...` directly,
+# which that guest does not have, so it died before writers-started. $bb always
+# exists in the cpio.
+PIN="$bb"
+PINS_CPU=no
+if $bb taskset -c 0 $bb true 2>/dev/null; then PIN="$bb taskset"; PINS_CPU=yes; fi
+say pin-$PINS_CPU
 echo 1 > $TR/tracing_on
 # One writer per CPU. Each iteration crosses into the kernel on a syscall and
 # yields, so whichever event was enabled above fires on every CPU: sched_switch
@@ -166,7 +169,11 @@ writers=
 for c in 0 1 2; do
   # taskset is optional: when the cpio lacks it the writers simply run
   # unpinned, which still produces events on several CPUs.
-  $PIN taskset -c $c $bb sh -c 'while :; do /bin/busybox true; cat /proc/uptime > /dev/null; /bin/busybox sleep 0.001 2>/dev/null || :; done' &
+  if [ "$PINS_CPU" = yes ]; then
+    $PIN -c $c $bb sh -c 'while :; do /bin/busybox true; cat /proc/uptime > /dev/null; /bin/busybox sleep 0.001 2>/dev/null || :; done' &
+  else
+    $bb sh -c 'while :; do /bin/busybox true; cat /proc/uptime > /dev/null; /bin/busybox sleep 0.001 2>/dev/null || :; done' &
+  fi
   writers="$writers $!"
 done
 if [ -z "$writers" ]; then say no-writer; fi
