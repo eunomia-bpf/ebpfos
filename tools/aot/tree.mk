@@ -168,9 +168,10 @@ $(RAW)/bindings.stamp: $(IN)/native.vmlinux $(C)/koperation-ids
 	touch $@
 $(RAW)/bindings.log: $(RAW)/bindings.stamp ;
 
-$(IN)/prepared/pools.json: $(IN)/prepared/preparation.csv $(RAW)/bindings.log $(C)/constant-names $(C)/bpf-codegen $(POOLS_CODE)
+$(IN)/prepared/pools.json: $(IN)/prepared/preparation.csv $(RAW)/bindings.log $(C)/constant-names $(C)/bpf-codegen $(C)/census-unit $(C)/koperation-ids $(IN)/native.vmlinux $(POOLS_CODE)
 	$(PYTHON) -m tools.aot.prepare_image_inputs --inputs $(IN)/prepared --names-tool $(C)/constant-names \
-	  --bindings $(RAW)/bindings.log --codegen $(C)/bpf-codegen --jobs $(JOBS)
+	  --bindings $(RAW)/bindings.log --codegen $(C)/bpf-codegen --jobs $(JOBS) \
+	  --target-image $(IN)/native.vmlinux --census-unit $(C)/census-unit --koperation-ids $(C)/koperation-ids
 	touch $@
 
 # A. Failed loads are listed in export/receipt.json; a function A could not

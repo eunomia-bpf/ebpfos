@@ -2661,3 +2661,38 @@ normal census supplies the CLI refusal table, including its unavailable
 outcomes. Raw proof remains at
 `/workspaces/store/trees/edit-loop-native/raw/steps-kops-will-census-report-controls-20261115`.
 This is host report validation, not guest execution or a new measured total.
+
+The current complete verification attempt720 stopped in preparation after
+4,458 seconds, before census_export or any new load guest. The existing
+preparer refreshed31,683 entries from the completed compiled units, then
+pool/binding emission failed with backend status3. Retained `0_10/load.bc`
+names `bit64` as71155 in `ebpfos.koperation.bindings`, but the generated
+current-Native-to-current-Native identity map starts at71159. Other parallel
+failures name71153/71154. A refreshed target's numeric table cannot interpret
+an older module's numeric IDs. The concrete exception is retained in
+`binding-input-failure-20261115.json`; the full raw step log stays at
+`/workspaces/store/trees/edit-loop-native/raw/steps-kops-will-current-isolation-census-20261115`.
+This is a finished preparation failure diagnostic, with no new normal-verifier
+verdict, guest result or current refusal histogram.
+
+The generic repair extends the existing target binding implementation.
+`census-unit --bindings` reads each retained module's symbolic metadata;
+`koperation-ids` resolves those names against the actual target Native ELF.
+The backend re-emits IDs and declared payload ID fields, preserving the
+existing source-invariant options and ordinary generated instructions.
+One resolver is shared by parallel preparation workers and caches target
+resolutions by operation name. Old numeric IDs remain module-local and do
+not key the shared lookup. The target ELF and both resolver tools participate
+in preparation dependencies. Explicit-table callers keep their existing API.
+The tree's shared preparation now supplies its actual Native target, covering
+all prepared entries without a function list or a new admission screen.
+
+The existing guest control now supplies retained symbolic metadata and an
+empty explicit numeric table, then exercises production preparation, load,
+JIT export, link and Native comparison. Its metadata is emitted by the current
+C++ fixture producer. No additional unit test is introduced. Focused proof is
+queued before retrying the complete census. VERIFIED's uncommitted exporter
+label work is preserved; the focused binding test will reuse the existing
+exporter binary, with its make target marked old explicitly, so that test does
+not build another lane's draft. This tests binding and execution against the
+one existing Native base and does not assert the newer export labels.

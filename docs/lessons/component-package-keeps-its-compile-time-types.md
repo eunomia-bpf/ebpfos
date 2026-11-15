@@ -34,3 +34,16 @@ What to check: after any change to the build's configuration or generated
 headers, a component package must show the same `nr_elems` for every
 extern it declares as the image's own BTF does. The fastest check is the
 object's own BTF against `inputs/aot.vmlinux`, on the type the loader names.
+
+November15's will verification attempt720 shows the numeric-operation variant
+of this mismatch. Preparation refreshed the current compiled entries, but
+retained load.bc metadata named bit64=71155 while the current Native identity
+map began at71159. Pool binding failed before a verifier guest with status3,
+not a verifier rejection. An identity map from the target to itself cannot
+translate a retained module. Shared preparation now asks the existing LLVM
+metadata reader for that module's symbolic operation names and resolves them
+against the actual target ELF, then re-emits through the backend. Parallel
+modules share target resolutions by operation name; each module keeps its own
+old IDs. The target ELF and resolver tools are ordinary make dependencies.
+The original failure and focused proof are recorded in the
+[KOperation analysis](../../experiments/verifier/2026-11-08-raise-verified/kops/analysis.md).

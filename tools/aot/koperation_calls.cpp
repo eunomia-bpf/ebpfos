@@ -14,6 +14,9 @@ int main(int argc,char **argv){
   llvm::IRBuilder<> b(llvm::BasicBlock::Create(context,"entry",&f));
   unsigned id=32000+index;uint64_t payload=index==1?(uint64_t(id)<<8)|3:
     index==2?(uint64_t(id)<<24)|0xfedabc:id;
+  if(guest)module->getOrInsertNamedMetadata("ebpfos.koperation.bindings")->addOperand(
+    llvm::MDNode::get(context,{llvm::MDString::get(context,"tzcnt64"),
+      llvm::ConstantAsMetadata::get(b.getInt32(id))}));
   llvm::SmallVector<llvm::Value *> args;if(guest)args.push_back(b.getInt64(256));
   auto *value=koperation_data::emitKoperation(b,id,payload,args,64);
   b.CreateRet(b.CreateAdd(value,b.getInt64(32000)));++index;

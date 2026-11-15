@@ -1,0 +1,20 @@
+{
+  "stage": "bound.tmp-codegen",
+  "outcome": "pipeline_bug",
+  "error": "CalledProcessError",
+  "diagnostic": "Command '['/workspaces/store/trees/edit-loop-native/compiler/bpf-codegen', '-mtriple=bpf', '-mcpu=v4', '-filetype=obj', '-stack-size-section', '--koperation-bindings=/workspaces/store/trees/edit-loop-native/inputs/prepared/0_10/bound.tmp.bindings.csv', '--aot-pool-namespace=0_10', '--source-invariants', '/workspaces/store/trees/edit-loop-native/inputs/prepared/0_10/load.bc', '-o', '/workspaces/store/trees/edit-loop-native/inputs/prepared/0_10/bound.tmp.o.new']' returned non-zero exit status 3.",
+  "command": [
+    "/workspaces/store/trees/edit-loop-native/compiler/bpf-codegen",
+    "-mtriple=bpf",
+    "-mcpu=v4",
+    "-filetype=obj",
+    "-stack-size-section",
+    "--koperation-bindings=/workspaces/store/trees/edit-loop-native/inputs/prepared/0_10/bound.tmp.bindings.csv",
+    "--aot-pool-namespace=0_10",
+    "--source-invariants",
+    "/workspaces/store/trees/edit-loop-native/inputs/prepared/0_10/load.bc",
+    "-o",
+    "/workspaces/store/trees/edit-loop-native/inputs/prepared/0_10/bound.tmp.o.new"
+  ],
+  "returncode": 3
+}

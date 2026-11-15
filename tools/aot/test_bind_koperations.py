@@ -79,7 +79,13 @@ def test_rebound_operation_exports_and_executes(request, tmp_path, *, target_btf
     inputs.mkdir()
     (inputs/'entries.json').write_text(json.dumps([
         dict(object=str(bound),program=program,target='bound_count',tier='auto')]))
-    prepare_image_inputs(inputs,toolchain.path('test-aot-constant_names'),bindings,jobs=1,codegen=compiler)
+    # The explicit identity table uses another numbering; only the retained
+    # symbolic metadata can bind this old module to the running guest.
+    prepare_image_inputs(inputs,toolchain.path('test-aot-constant_names'),{},jobs=1,codegen=compiler,
+                         target_image=target_btf,census=census,ids=ids)
+    resolved=list(csv.DictReader((tmp_path/'target-bindings/koperation-bindings.csv').open()))
+    assert int(resolved[0]['old_id']) == 32000
+    assert int(resolved[0]['new_id']) == bindings[32000]['new_id']
     bound = Path(json.loads((inputs/'entries.json').read_text())[0]['object'])
     entries = export_fixture(tmp_path,output,kernel,exporter,native,
         [dict(object=str(bound),program=program,target='bound_count',tier='auto')])
