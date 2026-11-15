@@ -30,7 +30,11 @@ PYTHON ?= python3
 # 6,144 MiB is the smallest size measured to hold them; a guest costs its own
 # RAM plus 512 MiB of host, which is what census_export sizes a run from.
 CENSUS_MEMORY_MIB ?= 6144
-CENSUS_LOAD_JOBS ?= 1
+# Concurrent loads per guest, measured at that size: 64 entries of batch-011
+# took 110 s with four workers and no lost row (1.7 s/entry), against 9.4 s
+# with one (job 742, same batch). Four is what the guest held: three
+# concurrent loads left a heavy definition at full CPU until its own verdict.
+CENSUS_LOAD_JOBS ?= 4
 JOBS ?= 16
 # The rung and its workload; the recipe depends on both (audit 2026-11-07 F28).
 # The tree's own recipe records the configuration it holds, and the measurement
