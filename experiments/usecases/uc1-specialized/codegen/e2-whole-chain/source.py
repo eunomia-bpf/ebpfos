@@ -436,6 +436,10 @@ def adapter_admission(tree, work, raw, results, originals):
         admissions = list(pool.map(attempt, results))
     (raw/'admission.json').write_text(json.dumps(admissions, indent=2)+'\n')
     print(json.dumps(dict(normal_admission=admissions)), flush=True)
+    # Retain every parallel guest's evidence before propagating its failure.
+    # Otherwise the queue reports success after a load or execution failure.
+    if any(attempt['returncode'] for attempt in admissions):
+        raise SystemExit(1)
 
 
 def main():
