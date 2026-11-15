@@ -210,23 +210,7 @@ The initial native build captures that input before the ordinary objtool pass.
 Pass the source recipe's encoder with `--pahole`; older encoders can omit the
 ordinary global-variable BTF needed by native data imports.
 
-`boot_bisect.py` splits a prepared body set and compares each boot with native
-BusyBox and the configured workloads. It links selections serially in one
-build directory, then boots the saved images. A failed link remains a link
-failure; passing halves leave a failing combined selection recorded as an
-open interaction. A failing combined remainder is split again after known
-bad bodies are removed. Passing a
-workload does not establish that every selected function ran.
-
-```
-python3 -m tools.aot.boot_bisect --config experiments/aot/a3b/config.json \
-  --raw results/aotbisect-a3b/repaired --records experiments/aot/a3b/runs.csv
-```
-
-Use `--functions names.txt` for a smaller named subset and `--resume` only
-with unchanged prepared inputs. `bisect_inputs.py` copies exported objects so
-the exporting lane can retire or regenerate its directories. Preparing again
-replaces previously copied objects and constant pools. `capture_sites.py`
+`capture_sites.py`
 binds runtime constants to the function containing their target instruction;
 neighbours in a shared text section do not inherit those captures.
 `place_sections.py` restores
