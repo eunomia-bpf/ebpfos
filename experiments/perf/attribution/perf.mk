@@ -83,6 +83,10 @@ perf-address-model-controls: tools
 perf-address-model-export: native tools $(T)/inputs/exporter/image_export
 	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/addressing.py --model-controls $(T) --out $(T)/raw/attribution/$(PERF_RUN)/address-models
 
+.PHONY: perf-address-load-controls
+perf-address-load-controls:
+	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/addressing.py --model-controls $(T) --load-controls --out $(T)/raw/attribution/$(PERF_RUN)/address-loads
+
 # Observe the failed candidate with early console and stopped CPU registers.
 # The shared guest runner prepares its initramfs; the image is read in place.
 PERF_BOOT_IMAGE ?= $(T)/raw/aot-candidate/aot.bzImage

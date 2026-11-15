@@ -222,3 +222,29 @@ load width, sign, weak/GOT behavior and original recovery remain separate
 obligations of the existing shared encoders and ELF linker. This is an
 implementation route for the previously recorded optimization, not an emitted
 fold or a new measured gain.
+
+### AOT emitter implementation, 2026-11-15
+
+The x86 JIT now records ordinary and JMP32 branch destinations and exception
+continuations during its first sizing pass, and reuses the already parsed
+NativeSequence goto records. Later passes can combine a symbolic LD_IMM64
+and an immediately following ordinary scalar load that overwrites the same
+register. A destination at the load keeps both instructions. Computed jumps
+keep the existing emission throughout that function. This is optimizer state,
+independent of verifier results, with no new admission rule or invocation work.
+
+The shared symbol resolver and ELF linker still own symbol identity and final
+displacements. PIC and kernel-model ordinary symbols can use one RIP-relative
+load with the original symbol addend plus load offset; unsigned 8/16/32/64-bit
+and signed 8/16/32-bit loads retain their extension. Weak/GOT references,
+explicit assembly operands, literal addresses and probe loads keep their
+existing encoders. The original BPF instruction coordinates remain in the
+map, including the invalid LD_IMM64 continuation marker. Allocation failure
+for the optimization's entry bitmap retains ordinary encoding.
+
+The existing address-model control now has an optional load mode. It exports
+all seven scalar load widths for PIC and kernel models through the actual
+guest JIT, retains the resulting disassembly, links those bytes to a symbol
+provider, and executes them in KVM across varying byte patterns. Its results
+are pending the queued rebuilt Native base. Neither static opportunity totals
+nor the implementation establish execution correctness or a workload gain.

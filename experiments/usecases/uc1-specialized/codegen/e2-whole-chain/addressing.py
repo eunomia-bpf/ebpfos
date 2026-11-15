@@ -174,24 +174,32 @@ def folding_report(root):
                 limits='Adjacent same-register loads only; direct/JMP32 and JCOND recovery targets excluded. Computed jumps and NativeSequence calls are reported as overlapping uncertainty classes; NativeSequence payload targets, final relocation/range and emitted instruction handling still need the existing JIT metadata. No code is changed, and no speedup or equivalence is measured.')
 
 
-def model_controls(tree, out):
+def model_controls(tree, out, *, load_controls=False):
     """Export source address models through the shared real-kernel AOT path."""
     from tools.aot.export import export_units, csv_rows
     from tools.aot.frames import frames
     out.mkdir(parents=True, exist_ok=True)
     variants = [('small', False), ('kernel', False), ('pic', True), ('literal', False)]
+    load_types = {'u8': 'unsigned char', 'u16': 'unsigned short',
+                  'u32': 'unsigned int', 'u64': 'unsigned long',
+                  's8': 'signed char', 's16': 'short', 's32': 'int'}
+    if load_controls:
+        variants += [(model+'_'+kind, model == 'pic')
+                     for model in ('kernel', 'pic') for kind in load_types]
     def build(spec):
         model, pic = spec
+        address_model, _, kind = model.partition('_')
         name = 'address_model_'+model
         source, native, lowered, packaged, obj = [out/(model+suffix)
             for suffix in ('.c', '.native.bc', '.bpf.bc', '.packaged.bc', '.o')]
         source.write_text('extern void schedule(void);\n'
             'unsigned long '+name+'(void) { return '+
-            ('0x123456789abcdef0UL' if model == 'literal' else '(unsigned long)&schedule')+'; }\n')
+            (f'*(volatile {load_types[kind]} *)((char *)&schedule + 8)' if kind else
+             '0x123456789abcdef0UL' if model == 'literal' else '(unsigned long)&schedule')+'; }\n')
         commands = [
             ['clang-18', '-target', 'x86_64-linux-gnu', '-O2', '-g',
              '-fPIC' if pic else '-fno-pic',
-             '-mcmodel='+('kernel' if model == 'kernel' else 'small'),
+             '-mcmodel='+('kernel' if address_model == 'kernel' else 'small'),
              '-emit-llvm', '-c', str(source), '-o', str(native)],
             [str(toolchain.path('inlineasm-retarget')), str(native), str(lowered)],
             [str(toolchain.path('census-unit')), str(lowered), name, str(packaged)],
@@ -228,10 +236,22 @@ def model_controls(tree, out):
     report = dict(export_rc=int(gzip.decompress((raw/'export.rc.gz').read_bytes())),
                   loads=loads, bodies=bodies, relocations=[], text_bytes={}, literal_retained=False)
     names = {f'entry-{i}':name for i,(_,name,*_) in enumerate(prepared)}
+    exported = []
+    load_instructions = {}
     for row in bodies:
         if int(row['error']) or not row['file']:
             continue
-        image = ELF(gzip.decompress((raw/'objects'/(row['file']+'.gz')).read_bytes()))
+        blob = gzip.decompress((raw/'objects'/(row['file']+'.gz')).read_bytes())
+        image = ELF(blob)
+        if load_controls:
+            path = out/(row['program']+'-exported.o')
+            path.write_bytes(blob)
+            exported.append(path)
+            if names[row['program']].rsplit('_', 1)[-1] in load_types:
+                listing = subprocess.check_output(['llvm-objdump-18', '-dr', str(path)], text=True)
+                (out/(row['program']+'-exported.txt')).write_text(listing)
+                load_instructions[names[row['program']]] = [line.strip() for line in listing.splitlines()
+                                                          if '(%rip)' in line]
         report['text_bytes'][names[row['program']]] = sum(len(section.data)
             for section in image.sections if section.header[2] & 4)
         if names[row['program']] == 'address_model_literal':
@@ -247,12 +267,60 @@ def model_controls(tree, out):
                         offset=offset, type=info & 0xffffffff, addend=addend))
     (out/'receipt.json').write_text(json.dumps(report, indent=2)+'\n')
     expected = dict(address_model_small=1, address_model_kernel=2, address_model_pic=2)
+    if load_controls:
+        expected.update({name: 2 for _, name, *_ in prepared
+                         if name.rsplit('_', 1)[-1] in load_types})
     observed = {r['program']:r['type'] for r in report['relocations']}
     if report['export_rc'] or len(bodies) != len(variants) or observed != expected or not report['literal_retained'] or any(
             int(row['error']) for row in bodies):
         raise AssertionError('address model export differs; see '+str(out/'receipt.json'))
+    if load_controls:
+        report['load_instructions'] = load_instructions
+        (out/'receipt.json').write_text(json.dumps(report, indent=2)+'\n')
+        if len(load_instructions) != 14 or any(len(lines) != 1 or 'mov' not in lines[0]
+                                             for lines in load_instructions.values()):
+            raise AssertionError('symbol load did not fold; see '+str(out/'receipt.json'))
+        # Link the real guest-exported bytes to a controlled symbol provider,
+        # then execute them in KVM. This exercises widths, sign extension and
+        # relocation addends, rather than substituting a host-side encoder.
+        source = out/'execution.c'
+        declarations = '\n'.join(f'extern unsigned long {name}(void);' for _, name, *_ in prepared)
+        comparisons = []
+        for model, name, *_ in prepared:
+            kind = model.partition('_')[2]
+            expected_value = (f'(unsigned long)*(volatile {load_types[kind]} *)(schedule+8)' if kind else
+                              '0x123456789abcdef0UL' if model == 'literal' else '(unsigned long)schedule')
+            comparisons.append(f'if ({name}() != ({expected_value})) return {len(comparisons)+1};')
+        source.write_text('#include <stdio.h>\nunsigned char schedule[128];\n'+declarations+'''
+asm(".text\\n.globl __x86_return_thunk\\n__x86_return_thunk: ret\\n");
+int main(void) {
+  for (unsigned n=0; n<256; n++) {
+    for (unsigned i=0; i<sizeof(schedule); i++) schedule[i]=(n+i*37)&255;
+'''+ '\n'.join(comparisons)+'''
+  }
+  puts("exported address and load execution matched");
+  return 0;
+}
+''')
+        binary = out/'execution'
+        with (out/'execution-build.log').open('w') as log:
+            subprocess.run(['clang-18', '-O2', '-static', '-no-pie', str(source),
+                            *map(str, exported), '-o', str(binary)], check=True,
+                           stdout=log, stderr=subprocess.STDOUT)
+        from tools.kvm_guest import guest
+        with tempfile.TemporaryDirectory(prefix='address-load-', dir='/var/tmp') as staging:
+            guest(Path(staging), out/'execution-guest', tree/'inputs/native.bzImage',
+                  {'execution': binary},
+                  '/execution > /output/execution.txt 2>&1\necho $? > /output/execution.rc\n',
+                  'run', cpus=4, memory_mib=2048, timeout_seconds=90, retire_staging=True)
+        execution = out/'execution-guest/run'
+        report['execution_rc'] = int(gzip.decompress((execution/'execution.rc.gz').read_bytes()))
+        (out/'receipt.json').write_text(json.dumps(report, indent=2)+'\n')
+        if report['execution_rc']:
+            raise AssertionError('exported load execution differs; see '+str(execution))
     print(json.dumps(dict(address_models=observed, literal_exported=True,
-        limits='Real KVM AOT export and relocations only; no execution or performance claim.')))
+        limits='Real KVM AOT export'+(' and execution; no workload speedup claim.' if load_controls else
+               ' and relocations only; no execution or performance claim.'))))
 
 
 def main():
@@ -263,11 +331,12 @@ def main():
     parser.add_argument('--out', type=Path)
     parser.add_argument('--objects', type=Path, help='scan retained unit program.o files for address-load folds')
     parser.add_argument('--model-controls', type=Path, metavar='TREE', help='real-kernel export of source address models')
+    parser.add_argument('--load-controls', action='store_true', help='also export and execute all scalar symbol-load widths')
     args = parser.parse_args()
     if args.model_controls:
         if not args.out:
             parser.error('--model-controls requires --out')
-        model_controls(args.model_controls, args.out)
+        model_controls(args.model_controls, args.out, load_controls=args.load_controls)
         return
     if args.objects:
         result = folding_report(args.objects)
