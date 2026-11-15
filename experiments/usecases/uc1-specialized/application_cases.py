@@ -721,6 +721,66 @@ def witness_policy(a):
 
 
 
+def prepare_switches(a):
+    """Prepare existing application inputs and actual selection boundaries.
+
+    No guest or publication runs here. Keep the established workload commands
+    and their parameters; CORE's transaction will supply the switch itself.
+    """
+    from experiments.perf.attribution.applications import application_files, application_launch
+    out = a.tree/'raw/usecase-applications'/a.run
+    out.mkdir(parents=True, exist_ok=True)
+    scopes = {
+        'nginx': dict(file='/tmp/nginx/html/index.html',
+                      expected_path='tmpfs sendfile: shmem_file_operations.splice_read; engagement still needs a run',
+                      process='/tmp/nginx/nginx.pid names the master; select actual worker tasks',
+                      request='HTTP request boundaries on persistent connections; a worker or socket can carry multiple requests',
+                      peer='another file in the same worker and filesystem',
+                      integrity='exact response bytes and completed/failed HTTP requests across publication and withdrawal'),
+        'redis': dict(file=None, expected_path='TCP receive and epoll on the server socket; engagement still needs a run',
+                      process='/tmp/redis/server.pid; client PID does not select the server syscall path',
+                      request='Redis command boundaries on a persistent connection; a connection can carry multiple commands',
+                      peer='another connection in the same Redis process',
+                      integrity='successful SET/GET replies plus stored values; benchmark request totals alone are insufficient'),
+        'database': dict(file='/tmp/pg/data/pg_wal/',
+                         expected_path='PostgreSQL WAL writes; identify the live WAL file and writer before binding',
+                         process='actual PostgreSQL backend or WAL writer; pgbench PID is a client',
+                         request='transaction boundaries and owning backend; shared WAL writes can serve several backends',
+                         peer='unselected backend on the same database',
+                         integrity='standard pg_amcheck after clients finish and before database shutdown')}
+    def prepare(app):
+        tools = ('pg_amcheck',) if app == 'database' else ()
+        files = application_files(a.applications, (app,), 'postgres', postgres_tools=tools)
+        # These are the existing attribution workload parameters. Export each
+        # script unchanged; no new co-run or switching benchmark is implied.
+        script = application_launch((app,), 'postgres', 5, 30, 1000000,
+                                    postgres_integrity=app == 'database')
+        subprocess.run(['bash', '-n'], input=script, text=True, check=True)
+        launch = out/(app+'-launch.sh')
+        launch.write_text(script)
+        commands = [line for line in script.splitlines() if (
+            line.startswith('wrk ') and '/output/nginx.txt' in line or
+            line.startswith('redis-benchmark ') and '/output/redis.csv' in line or
+            line.startswith('pgbench ') and '/output/database.txt' in line)]
+        return app, dict(launch=str(launch), timed_commands=commands,
+                         selection=scopes[app], files={name:str(path) for name,path in files.items()}), files
+    with ThreadPoolExecutor(max_workers=3) as workers:
+        prepared = list(workers.map(prepare, scopes))
+    manifest = dict(scope='preparation only; existing standalone workload commands',
+                    publication='CORE per-object/per-task transaction pending integration',
+                    switch_points=['after warmup with clients active', 'publish selected scope',
+                                   'withdraw while the same clients remain active',
+                                   'finish clients, then check integrity'],
+                    applications={app: spec for app,spec,_ in prepared})
+    path = out/'switch-points.json'
+    path.write_text(json.dumps(manifest, indent=2)+'\n')
+    inputs = {source for _,_,files in prepared for source in files.values()}
+    record_inputs(a.tree, out, 'preparation only', extra=(Path(__file__), path,
+                  *(Path(spec['launch']) for _,spec,_ in prepared), *inputs))
+    print(json.dumps(dict(manifest=str(path), applications=list(scopes),
+                          launch_syntax='passed', execution='pending', publication='pending')))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument('--tree', type=Path, required=True)
@@ -748,8 +808,11 @@ def main():
     p.add_argument('--duration', type=int, default=60)
     p.add_argument('--read-ahead-kb', type=int,
                    help='existing device readahead control, applied before files open')
-    p.add_argument('action', nargs='?', choices=('prepare', 'measure', 'witness', 'summarize'), default='measure')
+    p.add_argument('action', nargs='?', choices=('prepare', 'prepare-switches', 'measure', 'witness', 'summarize'), default='measure')
     a = p.parse_args()
+    if a.action == 'prepare-switches':
+        prepare_switches(a)
+        return
     if a.jit_witness:
         a.policy = 'original'
     if a.action == 'prepare':

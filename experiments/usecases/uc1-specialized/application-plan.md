@@ -1,21 +1,30 @@
 # Real applications: use case 1 (report CS4)
 
-These are two separate hypotheses under the existing per-process/per-file
-kernel question. They retain the whole-OS composition story. Application
-startup and baseline integration are dependency work, with no independent
-scientific result. `application_cases.py` runs the real workloads and the
-cgroup publication/detach dependency; per-file live selection and a scoped
-performance gain remain pending.
+The current approved task is nginx, Redis and PostgreSQL switching mid-run
+per file, request and process. `application_cases.py prepare-switches` maps
+the existing application bundle, exports the established workload launches
+and records their actual selection boundaries. It runs no guest or transaction.
+CORE supplies the per-object/per-task publication mechanism. Capability and
+application integrity come first; performance is reported as measured.
+
+The nginx baseline enables sendfile and serves tmpfs, so its expected file
+operation is `shmem_file_operations.splice_read`, rather than the read_iter
+used by the earlier pread experiment. Its master PID differs from the worker
+tasks. Redis command scope needs command boundaries inside a connection;
+PostgreSQL process scope needs the actual backend or WAL writer. Client PIDs
+do not select server syscall paths. The preparation manifest records these
+limits and the required same-process or same-filesystem peers explicitly.
+
+The policy experiments below are historical diagnostics. Their raw data,
+commands and measured results stay; their candidate policies and an arbitrary
+10% gain threshold do not define or block the approved function-body case.
 
 ## Database policy with a Redis peer
 
-The current report task is CS4. First establish on the Native kernel a
-per-file or per-process database policy with at least 10% better throughput
-or p99 and no harm to Redis. Run no further AOT case measurement before that
-evidence. The earlier completed AOT feasibility observations remain retained,
-with their limits. CORE supplies per-object cold publication after policy
-selection. The internal q2/q3 command names select co-run and file-witness
-workloads; they are not the report's case numbers.
+This earlier investigation sought a Native database policy gain with a Redis
+peer. It supplies feasibility observations with their original limits, rather
+than a prerequisite for the current case. The internal q2/q3 command names
+select co-run and file-witness workloads; they are not the report's case numbers.
 
 Use the same Native base, dataset and resource budgets for default, applicable
 stock tuning and proposed-policy comparisons. A common hot component for
