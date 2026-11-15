@@ -2640,3 +2640,16 @@ families follow the current isolation verify-only histogram from VERIFIED,
 ordered by affected definitions. The image's unrecorded-cause table and
 historical November12 normal census remain unsuitable substitutes for that
 current ranking. No AOT image or workload boot was performed by this lane.
+
+The next step repairs a concrete input-selection bug in the existing refusal
+report command, without running a new census. `--tree T --census C` previously
+ignored C and always selected image-load records through `trusted_classes`.
+The entry point now calls the existing `refusal_histogram(census=C)` for that
+explicit input and names C's entries.csv in its Markdown. Only completed
+normal-load rejections enter the table; incomplete and infrastructure rows
+remain unknown. The no-census route is unchanged. The existing measurement
+fixture now invokes the real CLI with a normal census and conflicting image
+records, testing that the explicit census wins and unavailable outcomes stay
+outside the rejection table. The number of host unit tests is unchanged.
+The focused queued host proof is pending; no new KVM or image-count result
+is claimed by this reporting repair.

@@ -202,6 +202,22 @@ class Measurement(unittest.TestCase):
             from tools.eval.refusals import refusal_histogram
             histogram,_=refusal_histogram(p,p/'histogram.csv',{'trusted'},census=p)
             self.assertEqual(sum(r['definitions'] for r in histogram),1)
+            # An explicit normal census must win over unrelated image loads.
+            image=p/'raw/verification-kvm/batch-000/run/objects'
+            image.mkdir(parents=True)
+            (image/'loads.csv.gz').write_bytes(gzip.compress(
+                b'function,tier,rejection\nimage_only,trusted,wrong image cause\n'))
+            report=p/'cli-histogram.csv'
+            result=subprocess.run([sys.executable,'-m','tools.eval.refusals',
+                '--tree',str(p),'--census',str(p),'--out',str(report)],
+                text=True,capture_output=True,check=True)
+            recorded=list(csv.DictReader(report.open()))
+            self.assertEqual([(r['class'],r['definitions'],r['top_cause']) for r in recorded],
+                             [('rejected','1','last rejection')])
+            self.assertIn('unknown 2',result.stdout)
+            description=report.with_suffix('.md').read_text()
+            self.assertIn(str(p/'entries.csv'),description)
+            self.assertNotIn('image_only',description)
             missing=list(measure.definition_rows([dict(id='absent',function='absent')],
                          {'absent':dict(compiled=True)},evidence,{},admitted=True))
             self.assertEqual(missing[0]['verified'],'')

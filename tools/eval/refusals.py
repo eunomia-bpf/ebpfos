@@ -675,9 +675,9 @@ def main():
     parser.add_argument('--config', type=Path, help='site-review config for the inventory')
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--tree', type=Path,
-                        help='persistent tree: writes its trusted bodies\' classes and compares them with the export')
+                        help='persistent tree: report image loads, or the explicit --census normal loads')
     parser.add_argument('--inline-mc-report', type=Path, help='existing LLVM MC inventory, grouped by source template')
-    parser.add_argument('--census', type=Path, help='retained normal census providing the native-sequence cohort')
+    parser.add_argument('--census', type=Path, help='retained normal census: refusal outcomes or native-sequence cohort')
     parser.add_argument('--native-records', type=Path, help='prepared files.json directory for actual refused native records')
     args = parser.parse_args()
     if args.native_records:
@@ -687,15 +687,23 @@ def main():
         assembly_template_report(args.tree, args.inline_mc_report, args.census, args.out)
         return
     if args.tree:
-        rows, entries, matches = trusted_classes(args.tree, args.out)
+        if args.census:
+            rows, entries = refusal_histogram(args.tree, args.out, census=args.census)
+            source = ('Normal-load census: `'+str(args.census/'entries.csv')+'`. '
+                      'Only completed verifier rejections enter the refusal table; '
+                      'incomplete and infrastructure outcomes retain unknown tier.\n\n')
+        else:
+            rows, entries, matches = trusted_classes(args.tree, args.out)
+            source = ('Raw multiline load diagnostics take precedence over retained '
+                      'export summaries.\n\n')
         table = '\n'.join(histogram_table(rows, entries))+'\n'
         args.out.with_suffix('.md').write_text(
             '# Refused definitions by final verifier diagnostic\n\n'
             'Trusted definitions: '+str(sum(row['definitions'] for row in rows))+'. '
-            'Each definition is counted once. Raw multiline load diagnostics '
-            'take precedence over retained export summaries.\n\n'+table)
+            'Each definition is counted once. '+source+table)
         print(table, end='')
-        print('recorded cause: '+' '.join('%s %d' % item for item in sorted(matches.items())))
+        if not args.census:
+            print('recorded cause: '+' '.join('%s %d' % item for item in sorted(matches.items())))
         return
     inventory(json.loads(args.config.read_text()), args.out)
 
