@@ -358,7 +358,9 @@ def collection_modules():
 
 
 def reload_plan(files, args):
-    """Object verdict dependencies; a verifier edit retries every admission."""
+    """Object reload dependencies of the image path. A verifier edit reloads nothing:
+    the image takes every definition through the trusted load and a verdict is a
+    label in the measurement (docs/design/changes.md, 2026-11-14)."""
     from tools.aot.prepare import pool_labels
     rows = [line.split('\t') for line in Path(files['image.tsv']).read_text().splitlines()]
     state_path = args.run/'verdicts.json'
@@ -404,19 +406,16 @@ def reload_plan(files, args):
         same = (previous['inputs'] == times and previous['plan'] == row if previous else
                 not old and bool(tier) and legacy_rows.get(name) == row and
                 all(value <= stamp for value in times.values()))
-        changed_verifier = (previous.get('verifier') != verifier if previous else
-                            any(value > stamp for value in verifier.values()))
         # Old object receipts recorded the containing engine archives. Use
         # that object's epoch: another object's later export is no evidence
         # that this object's JIT body was refreshed.
         jit_stamp = max(previous.get('verifier', {}).values(), default=0) if previous else stamp
         changed_jit = (previous['jit'] != jit if previous and 'jit' in previous else
                        any(value > jit_stamp for value in jit.values()))
-        # A stopped load stays recorded until its object, the verifier or the
-        # JIT changes: the stalls seen so far repeat on the same objects, and
+        # A stopped load stays recorded until its object or the JIT changes: the stalls seen so far repeat on the same objects, and
         # retrying them would add their full time limit to every run (audit
         # 2026-11-07 F26, decided).
-        if not same or changed_jit or changed_verifier:
+        if not same or changed_jit:
             pending.append(index)
         objects[name] = dict(previous, jit=jit) if previous and index not in pending else dict(
             program=label, plan=row, inputs=times, verifier=verifier, jit=jit)

@@ -589,7 +589,7 @@ int main(void) {
     assert json.loads((diagnostic_out/'accepted.json').read_text()) == []
     assert json.loads((diagnostic_out/'receipt.json').read_text())['accepted_set_published'] is False
 
-    # A verifier epoch invalidates all tiers, including an old failed load.
+    # A verifier edit reloads no object of the image path (changes.md 2026-11-14).
     options = SimpleNamespace(run=tmp_path/'reload', previous_plan=plan.read_text().splitlines(),
                               constant_pools=None, verifier_inputs=[obj], jit_inputs=[],
                               driver=obj, config=config, source_config=config, objtool=obj)
@@ -602,7 +602,7 @@ int main(void) {
     for entry in selected['state']['objects'].values():
         entry['verifier'] = {}
     (options.run/'verdicts.json').write_text(json.dumps(selected['state']))
-    assert export.reload_plan(files, options)['pending'] == list(range(5))
+    assert export.reload_plan(files, options)['pending'] == []
 
 
 @pytest.mark.guest
