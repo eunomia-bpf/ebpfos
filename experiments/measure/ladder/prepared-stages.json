@@ -16,14 +16,6 @@
     {
       "name": "04-isolation",
       "measurement": "experiments/measure/rungs/04-isolation/native-input.json"
-    },
-    {
-      "name": "05-bpf",
-      "measurement": "experiments/measure/rungs/05-bpf/native-input.json"
-    },
-    {
-      "name": "06-full",
-      "measurement": "experiments/measure/rungs/06-full/native-input.json"
     }
   ]
 }

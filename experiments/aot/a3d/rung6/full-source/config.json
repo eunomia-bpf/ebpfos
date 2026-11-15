@@ -1,6 +1,6 @@
 {
   "owner": "IMAGE",
-  "configuration": "experiments/measure/ladder/06-full.config",
+  "configuration": "archive/experiments/measure/ladder/06-full.config",
   "configuration_scope": "Saved full project configuration; networking, ext4/overlay and namespaces are not requested. Feature choices are preserved.",
   "native_inputs": "/workspaces/IMAGE-inputs/06-full/current",
   "native_image": "/workspaces/IMAGE-inputs/06-full/native-symbols/native.bzImage",

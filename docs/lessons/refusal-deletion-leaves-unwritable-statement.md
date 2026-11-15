@@ -19,7 +19,7 @@ The first two reached a native build; the third stayed hidden because the rung1
 configuration leaves `CONFIG_EBPFOS_KOPERATION` off, and it fails at the first
 KOperations object under every configuration in `configs/ebpfos.config`,
 `experiments/aot/section/kernel.config` and
-`experiments/measure/ladder/06-full.config`.
+`archive/experiments/measure/ladder/06-full.config`.
 
 The rule: after deleting any check, the owning lane compiles every object it
 touched with that object's own configuration gate active before calling the
