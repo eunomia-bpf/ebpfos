@@ -187,10 +187,10 @@ def ros2_metrics(output, image):
         text = read(run, 'frequency.txt')
         metrics['reported_joint_state_rates_hz'] = list(map(float, re.findall(r'average rate:\s*([\d.]+)', text)))
         gaps = re.findall(r'max:\s*([\d.]+)s', text)
-        metrics['max_reported_state_delivery_gap_ms'] = 1000*max(map(float, gaps), default=0)
+        metrics['max_reported_state_delivery_gap_ms'] = 1000*max(map(float, gaps)) if gaps else None
     text = read(run, 'controller-manager.txt')
     periods = re.findall(r'loop took ([\d.]+) ms', text)
-    metrics['max_logged_overrun_loop_ms'] = max(map(float, periods), default=0)
+    metrics['max_logged_overrun_loop_ms'] = max(map(float, periods), default=None)
     metrics['interfering_load'] = (run/'database-client.rc.gz').is_file()
     if metrics['interfering_load']:
         for name in ('database-client', 'stress'):
