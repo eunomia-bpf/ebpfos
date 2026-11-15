@@ -127,6 +127,17 @@ place of a per-object bind. The next step therefore switches the option
 Scope, publication and the live window are proven; the bodies are
 indistinguishable. `results.csv` holds every run.
 
+The null body result has a configuration cause, not a patch defect. These runs
+used the `04-isolation` image (built 02:49), whose fragment sets
+`CONFIG_EBPFOS_AUTOBIND=y` (configs/aot-isolation.config:15). Under AUTOBIND the
+per-object bind is not compiled: `net/socket.c` guards it with
+`!defined(CONFIG_EBPFOS_AUTOBIND)` and otherwise reduces
+`socket_bind_operations()` to `return 0;` (line 357). So on that image a
+`struct_ops`-style table entry could not have been selected per object at all,
+which is consistent with every reader seeing the same body. The per-object image
+-- `04-isolation` plus `configs/aot-per-object.config`, `AUTOBIND=n` -- is the
+first on which that route exists, and job 985 builds it.
+
 Run 25 is the one that matters, because it is the first where all three
 preconditions hold at once:
 
