@@ -799,3 +799,22 @@ references into the mutable prepared folder do not establish unchanged older
 objects. VERIFIED consumes the completed raw census for official publication.
 Further Native writers follow720 to keep one base during its parallel loads.
 No new timeout, benchmark, image or verification-policy setting is introduced.
+
+KOPS 2026-11-15 09:48 UTC:720 failed after4458s before census_export/guest
+loads, in prepare_image_inputs. Packaging refreshed31683 current entries,
+but its global Native-to-Native table starts at71159 whereas retained
+load.bc metadata says bit64=71155 (also failures71153/71154). Backend rc3:
+`KOperation has no target image binding or payload: 71155`. This is a binding
+input mismatch, not a verifier rejection or fresh verified count. All raw stays.
+KOPS takes the generic KOperation binding integration in
+ tools/aot/bind_koperations.py, prepare_image_inputs.py and its tree.mk call,
+plus the existing test_bind_koperations guest fixture and koperation_calls.cpp
+producer. Reuse census-unit --bindings and the existing target-image resolver;
+resolve each retained module's symbolic table against the actual Native ELF.
+Share resolutions by operation name within the parallel preparation so the
+full BTF is not reparsed for every entry. Cache dependencies name the target
+ELF and resolver tools. The compatibility path for explicit tables remains.
+Extend the existing guest fixture, no new test count, admission check, raw
+instruction edit, image build or benchmark setting. Preserve VERIFIED's live
+image_export.c/export.py/test_export.py label edits. Official full measurement
+and histogram stay with VERIFIED once the raw census actually runs.
