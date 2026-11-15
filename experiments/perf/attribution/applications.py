@@ -10,6 +10,7 @@ import argparse
 import csv
 import gzip
 import json
+import os
 import re
 import statistics
 import struct
@@ -183,6 +184,36 @@ def require_static_binary(path):
                     raise ValueError('application requires shared libraries: '+str(path))
 
 
+def postgres_runtime_files(directory, binaries):
+    """Stage standard PostgreSQL extensions and their host-built ELF closure."""
+    library = directory/'pg-lib'
+    files = {'usr/local/pgsql/lib/'+str(path.relative_to(library)): path
+             for path in library.rglob('*') if path.is_file()}
+    paths = list(binaries) + [path for path in files.values() if '.so' in path.name]
+    search = sorted({str(path.parent) for path in files.values()})
+    environment = dict(os.environ, LD_LIBRARY_PATH=':'.join(search))
+
+    def dependencies(path):
+        text = subprocess.check_output(['ldd', str(path)], text=True, env=environment)
+        result = {}
+        for line in text.splitlines():
+            fields = line.split('=>')[-1].strip().split()
+            if not fields or not fields[0].startswith('/'):
+                continue
+            source = Path(fields[0])
+            try:
+                destination = 'usr/local/pgsql/lib/'+str(source.relative_to(library))
+            except ValueError:
+                destination = str(source).lstrip('/')
+            result[destination] = source
+        return result
+
+    with ThreadPoolExecutor() as pool:
+        for dependencies in pool.map(dependencies, paths):
+            files.update(dependencies)
+    return files
+
+
 def application_files(directory, apps, database):
     """Map CORE's once-built bundle; reject a partial bundle before booting."""
     groups={'nginx':('nginx','wrk'), 'redis':('redis-server','redis-cli','redis-benchmark'),
@@ -194,8 +225,12 @@ def application_files(directory, apps, database):
             if not path.is_file():
                 raise ValueError('CORE application bundle is incomplete: '+str(path))
             files['usr/local/bin/'+name]=path
+    dynamic_postgres = 'database' in apps and database == 'postgres' and (directory/'pg-lib').is_dir()
+    postgres_binaries = {directory/name for name in ('postgres', 'initdb', 'pg_ctl', 'pgbench')} if dynamic_postgres else set()
     with ThreadPoolExecutor() as pool:
-        list(pool.map(require_static_binary,files.values()))
+        list(pool.map(require_static_binary, (path for path in files.values() if path not in postgres_binaries)))
+    if dynamic_postgres:
+        files.update(postgres_runtime_files(directory, postgres_binaries))
     if 'nginx' in apps:
         module=directory/'wrk.lua'
         if not module.is_file():
