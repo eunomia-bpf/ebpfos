@@ -381,4 +381,68 @@ with zero failure markers and installed the single 6,329,344-byte AOT image.
 The feature-disabled network controls both passed, as detailed in the
 [readiness results](../driver-upgrade/analysis.md). This confirms a working
 repaired image, rather than isolating the PIC repair from every other shared
-change. Fresh paired performance is pending; older ratios above are unchanged.
+change. The next paired attempt is the incomplete cohort recorded above;
+the last complete ratios stay the reference.
+
+## Source Kernel address model: focused emission result
+
+The first address-formation change carries LLVM's source `CodeModel::Kernel`
+through the existing census packager as a function BTF declaration tag. The
+existing x86 AOT emitter then uses fixed-width RIP-relative LEA for ordinary
+symbolic addresses in that source model. The model places code and ordinary
+symbols within the negative 2 GiB; the emitted PC32 relocation binds at final
+link placement. Numeric literals, explicit operand relocations and non-PIC
+weak references retain their existing encoders. No verifier fact rewrites code,
+no load is combined, and all BPF instruction/branch coordinates remain intact.
+
+The compiler change is b1b6b4b2b1; the JIT change is kernel d594dde63a.
+Kernel 297ba11e35 merged that change with KOPS' already published verifier
+source. Job 978 passed the existing packaging test's three Small/Kernel/PIC
+cases, including a second packaging pass and emitted BTF tags. Job 977 had
+failed before running tests because the system Python lacked the installed
+pytest package; the existing Workspace Python user base resolved that runner
+error without installing anything.
+
+Job 979 ran the unchanged fixed source sample: all 38 actual verdicts matched
+expectations. Although requested with `MAKEFLAGS=--assume-old=native`, its
+actual dependency chain rebuilt Native. The dry-run had printed that recipe;
+treating it as suppressed was an invocation interpretation error. The control
+therefore used the actual updated 5,010,432-byte Native image installed at
+03:36:31, on source 297ba11e35. It is not an old-base comparison. CORE was
+notified about that update while its full build continued.
+
+Job 981 then used the shared exporter in a real KVM guest, with four source
+fixtures prepared in parallel and the current installed Native kernel:
+
+| Source property | Symbol | ELF relocation / addend | Executable text bytes |
+|---|---|---|---:|
+| Small, non-PIC | schedule | R_X86_64_64 / 0 | 49 |
+| Kernel, non-PIC | schedule | R_X86_64_PC32 / -4 | 46 |
+| Small, PIC | schedule | R_X86_64_PC32 / -4 | 46 |
+| Literal integer | 0x123456789abcdef0 | none | 49 |
+
+[Machine-readable results](address-models.csv) retain each arm. All four
+normal loads were verified; the image exporter subsequently exports its
+trusted execution copies, whose recorded tier is retained separately.
+No exported body was called by this diagnostic. The three-byte difference
+demonstrates address materialization, not fewer loads, instruction-count
+reduction, whole-image shrinkage or application speedup. Weak/GOT behavior
+was not exercised by this cohort.
+
+The first fixture attempt, job 980, used `jiffies_64`; its three symbolic
+objects failed the loader's BTF lookup with -2, before program load or AOT
+emission. Only its literal arm exported successfully. That failed data-symbol
+binding remains unresolved and recorded; switching the fixture to a resident
+function symbol supplies an address-encoding control, not a fix or proof of
+that data-symbol path. Raw compiler commands, logs, inputs, load tiers and ELF
+objects remain under `raw/attribution/20261115-kernel-address-{current,function}/address-models/`.
+
+The kernel push first encountered KOPS' new published 9fef5c8596. Its disjoint
+verifier changes were merged in place as eb9a14fb73, preserving both histories;
+the JIT and packaging paths are unchanged from the focused controls. The kernel
+was then pushed before this lane's parent update. The sample above establishes
+297ba11e35, not a rerun of KOPS' later verifier change. Normal post-build
+controls and another export remain queued as 975 after CORE 974. Peer pushes
+had already published the earlier parent compiler chain before sample 979;
+that earlier publication must not be described as control-before-push. The
+next application measurements require a stable completed Native/AOT pair.
