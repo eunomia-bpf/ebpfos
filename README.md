@@ -27,26 +27,11 @@ Use the matching Linux Workspace with the pinned `kernel/` submodule, LLVM/Clang
 and static BusyBox. The shared Workspace's prepared Python environment is
 `/workspaces/.agent-state/full-test/venv/bin/python`.
 
-The default [source-to-A/B command](tools/aot/README.md) builds the encoder,
-matching native/source inputs, compiler and exporter, then prepares the full
-corpus, runs A in KVM and links B from the exact manifest A produced:
-
-```sh
-export PYTHON=/workspaces/.agent-state/full-test/venv/bin/python
-"$PYTHON" -m tools.eval measure --rung 01-minimal \
-  --work /workspaces/repro-inputs --out experiments/measure/repro --raw results/repro-rung1
-make test
-```
-
-This command uses the default source rebuild without `--config`. The [ladder recipe](experiments/measure/ladder/config.json) records retained-cohort inputs. Reproduction attempts and their limits are recorded in the [reproduction analysis](archive/experiments/aot/a3d/repro/analysis.md); current receipt-backed results are in the [generated table](docs/function-status.md).
-
-In the shared Workspace, MEASURE owns the rebuild/measurement command and TEST
-owns the serialized `make test` run. Use the current owner and work directory recorded in [implementation work](docs/implementation.md) and the existing run configuration. Follow
-[AGENTS.md](AGENTS.md) for the shared-node memory check before a large build.
-The [function-check documentation](docs/testing.md#function-checks) and
-[test configuration](experiments/testclean/config.json) select retained A/B
-checks through the same Make/pytest test path. Finish A and B for a rung before
-advancing to the next.
+The one build, boot and measurement path is the persistent tree: `tools/aot/tree.mk` targets run as queued jobs
+through `experiments/edit-loop/pipeline_run.sh` (see [tools/README.md](tools/README.md) and
+[experiments/edit-loop/](experiments/edit-loop/)). Each configuration publishes its six numbers into
+`experiments/measure/rungs/<configuration>/`. Host and guest tests run through `make test` and `make kvm-test`;
+see [testing.md](docs/testing.md).
 Raw guest outputs and status receipts go under untracked `results/`.
 
 ## Repository layout

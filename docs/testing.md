@@ -17,12 +17,6 @@ Set `PYTHON=/path/to/venv/bin/python` to use a virtual environment. Python tests
 are discovered by `pytest.ini`. LLVM pass tests use lit and FileCheck under
 `tests/compiler/`. To select a host case, use `python -m pytest PATH -k NAME`.
 
-The retained component-epoch compatibility checks use prepared current and
-pre-epoch libraries plus native descriptor objects. Set
-`RT_COMPONENT_EPOCH_INPUTS=/workspaces/TEST-inputs/testcut-epoch-host` for the
-rebuilt inputs documented in the [cleanup follow-up](../experiments/testclean/applied/analysis.md#epoch-input-recovery-november-3).
-This host-only bundle does not contain the module, image or guest rootfs needed
-by the separate epoch KVM checks.
 
 
 Compiler helper cases are registered in `tests/compiler/cases.json` and run only
@@ -84,17 +78,6 @@ AOT builder and then compares that rung's native/AOT workloads. Its result no
 longer determines check A's result. The source recipes use the UNITS compiler
 and `/var/tmp/ebpfos-source-cache`; completed source products are retained.
 
-For rung 1, select each check through the existing marker and Make target:
-
-```sh
-PYTEST_ADDOPTS='-m function_check -k "rung_source_compiles_and_loads and 1"' \
-make kvm-test GUEST_CONFIG=/workspaces/TEST-inputs/guest-cases.json
-PYTEST_ADDOPTS='-m function_check -k "rung_aot_boot_matches_native and 1"' \
-make kvm-test GUEST_CONFIG=/workspaces/TEST-inputs/guest-cases.json
-```
-
-Use the prepared Python environment with `PYTHON` when needed. Advance to the
-next rung only after both results pass, replacing `1` with that rung number.
 The per-rung status and actual errors are in the
 [generated function table](function-status.md). Run
 `python3 -m tools.eval function-table` to regenerate it from receipts.
