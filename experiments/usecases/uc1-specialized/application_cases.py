@@ -396,11 +396,29 @@ def prepare_policy(tree, run, image, sync_only=False, jit_witness=False,
     from runtime.link.source_proposal import prepare as compile_proposal
     from runtime.link.image import prepare as package
     if jit_witness:
-        # Reuse this image's existing original object. No policy variant,
-        # recompilation or alternative image is needed for a call witness.
+        # Retain the original IR, but bind operations to the image being booted.
+        # A prepared object can predate a relink that changes its BTF IDs.
+        from tools.aot.bind_koperations import target_bindings, relocate
+        from tools.aot.frames import frames
         entries = json.loads((tree/'inputs/prepared/entries.json').read_text())
         original = [entry for entry in entries if entry['target'] == witness_function]
-        package(original, tree/'inputs/usecases/application-execution-witness/package')
+        work = tree/'inputs/usecases/application-execution-witness'
+        raw = tree/'raw/usecase-applications'/run
+        work.mkdir(parents=True, exist_ok=True)
+        def rebind(item):
+            index, entry = item
+            source = Path(entry['object'])
+            ir = Path(entry.get('ir') or source.parent/'load.bc')
+            bindings = target_bindings(ir, entry['program'],
+                tree/'inputs'/(image+'.vmlinux'), raw/('binding-'+str(index)),
+                census=tree/'compiler/census-unit', ids=tree/'compiler/koperation-ids')
+            obj = work/('program-'+str(index)+'.o')
+            relocate(source, obj, bindings, codegen=tree/'compiler/bpf-codegen',
+                     ir=ir, pool_namespace=source.parent.name, source_invariants=True)
+            return dict(entry, object=str(obj))
+        with ThreadPoolExecutor(max_workers=max(1, len(original))) as pool:
+            rebound = list(pool.map(rebind, enumerate(original)))
+        package(rebound, work/'package', frame_reader=frames)
         print(f'Prepared the current original {witness_function} for an untimed execution witness.')
         return
     work = proposal_work(tree, sync_only)

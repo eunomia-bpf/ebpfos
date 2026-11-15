@@ -2,6 +2,8 @@
 import argparse
 import csv
 import json
+import io
+import subprocess
 from pathlib import Path
 
 from runtime.link.image import prepare as prepare_image
@@ -9,6 +11,21 @@ from tools.aot.frames import frames
 from tools.aot.outputs import point
 from tools.aot.prepare import prepare as prepare_export
 
+
+
+def target_bindings(ir, function, image, output, *, census=None, ids=None):
+    """Resolve retained IR's symbolic operations against the image it will run on."""
+    from tools.toolchain import path as tool_path
+    output = Path(output)
+    output.mkdir(parents=True, exist_ok=True)
+    symbols = output/'koperation-symbols.tsv'
+    subprocess.run([census or tool_path('census-unit'), '--bindings', ir,
+                    function, symbols], check=True)
+    table = subprocess.check_output([ids or tool_path('koperation-ids'), image],
+                                    input=symbols.read_bytes())
+    (output/'koperation-bindings.csv').write_bytes(table)
+    return {int(row['old_id']): {key: int(value) for key, value in row.items()}
+            for row in csv.DictReader(io.StringIO(table.decode()))}
 
 def relocate(source, output, bindings, *, codegen=None, ir=None, pool_namespace=None,
              source_invariants=False, codegen_options=()):
