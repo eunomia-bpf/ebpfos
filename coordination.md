@@ -844,3 +844,20 @@ steps: `/workspaces/store/trees/edit-loop-native/raw/steps-kops-will-symbolic-bi
 updates the sole shared preparation, so further consumers use722 as producer.
 All previous raw archives remain. Official verification count/histogram still
 requires the completed normal-load census and VERIFIED's publication.
+
+KOPS 2026-11-15 10:11 UTC:722 failed in29s before guests, after symbolic
+resolution exposed merged-module ID collisions. Root source maps71190 to
+frame_address0; its imported provider maps71190 to fault_movzx64rm16. Both
+210-row tables append into load.bc, and numeric-only late binding chooses
+one operation for both. Backend correctly refuses a mismatched payload codec.
+KOPS extends the recorded integration scope to tools/aot/census_unit.cpp
+and tools/componentizer/whole_kernel/bpf_codegen.cpp: normalize each root
+and provider against the target BTF BEFORE import linking, then merge their
+now-consistent tables. Move the existing backend per-call rebinding body to
+one shared plan header, used by both consumers; preserve all existing codec
+checks/ABI/CallBr handling. No second binding implementation, new ordinary
+check, pointer authority, runtime byte editor or function list. Extend the
+existing binding guest fixture to exercise a root/provider numeric collision.
+This is the same generic load-binding task, not a new ISA-family comparison.
+VERIFIED's three draft label files remain untouched. Full census still has
+no new guest verdict; partial successful bindings and all failed raw remain.
