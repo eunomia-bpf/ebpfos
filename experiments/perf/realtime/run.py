@@ -52,6 +52,12 @@ echo CASE_REALTIME_END > /dev/console
         # by work counts so an unavailable alarm cannot leave stress running.
         before = before.replace(f'-D{seconds}s', f'-l{seconds*1000}')
         before = before.replace(f'--timeout {seconds+5}s', '--cpu-ops 100 --vm-ops 10')
+        before += '''( /bin/busybox sleep 8
+  /bin/busybox cat /output/cyclic.stderr /output/stress.stderr > /dev/console
+  echo "diagnostic process stop: $cyclic_pid $stress_pid" > /dev/console
+  kill -TERM "$cyclic_pid" "$stress_pid" 2>/output/diagnostic-stop.stderr
+) &
+'''
         return SETUP + before + after + '\necho done > /output/done\n'
     return text.replace(timed, before + timed + '\n' + after)
 
