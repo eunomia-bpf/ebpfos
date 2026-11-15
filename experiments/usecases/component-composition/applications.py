@@ -104,6 +104,8 @@ cp wrk "$OUT/wrk"
 make -j1 -C src/backend generated-headers > make-headers.log 2>&1
 make -j"$JOBS" > make.log 2>&1
 make -j"$JOBS" DESTDIR="$PWD/stage" install > make-install.log 2>&1
+make -j"$JOBS" -C contrib/amcheck > make-amcheck.log 2>&1
+make -j"$JOBS" -C contrib/amcheck DESTDIR="$PWD/stage" install > make-amcheck-install.log 2>&1
 for binary in postgres pgbench initdb pg_ctl pg_amcheck; do cp "stage/usr/local/bin/$binary" "$OUT/$binary"; done
 mkdir -p "$OUT/pg-share" "$OUT/pg-lib"
 cp -R stage/usr/local/pgsql/share/. "$OUT/pg-share/"
