@@ -200,6 +200,43 @@ is `raw/verified-source-controls-20261115T011424Z/receipt.json`.
 No AOT image or workload boot was run. The eleven gains apply only to this
 retained subset and are not added to any image-wide measurement.
 
+### Cross-fragment symbol identity and safe MSR recovery
+
+The next questions come from job 628's actual records: why resident GS reads
+are refused when their relocation and BTF field are already supported, and
+how Linux's safe MSR instruction/error streams affect register facts.
+
+The GS example's first record relocates `movq %gs:0,%rdi` through
+`__percpu_area`; a separate record in the same program carries one goto and
+exception metadata. The shared external-symbol identity query called the
+effect matcher's ELF reader, which refused that other record before looking
+for shadowing definitions. It consequently refused an otherwise resolvable
+GS field. Identity-only inspection now reads every record's ELF definitions
+regardless of its unsupported effects or goto labels. Actual symbol-shadow
+refusals remain: no instruction semantics are granted to those other records.
+The new shared fixture uses MOV32's zero upper half to make an unrelated asm
+goto unreachable to the ordinary verifier, while leaving its record present
+for identity lookup. Existing GS and thunk shadow controls remain applicable.
+
+The MSR records carry RDMSR/WRMSR followed by a 32-bit self-XOR and a safe
+exception-table entry. `ex_handler_msr` in the pinned kernel clears AX/DX for
+a faulting read, writes full-width `-EIO` to the encoded error register, and
+resumes after the XOR; the successful stream clears that register to zero.
+One generic transfer covers both opcodes and every modeled error register.
+It retains full-width unknown data outputs, and gives the error register the
+union of zero and full-width `-EIO`, with matching signed/unsigned bounds and
+tnum. It makes no 32-bit zero-extension assertion about the exceptional error.
+The shared Native/BPF read/write fixtures alternate EFER and a reserved MSR;
+a successful write uses exactly the EFER value just read on that CPU.
+
+These changes affect only KOperation transfers and fixture coverage. Original
+bytes, exception dispatch and the ordinary verifier remain in their existing
+paths. The one observed-record subset target now takes an opcode family and
+output name, preserving its timestamp alias and reusing the same loader.
+The fixed sample, existing negative shadow/recovery controls, processor claims
+and complete observed MOV64rm/MSR subsets are pending on the committed fix.
+No new admission gain is claimed yet.
+
 Historical retirement checkpoint, superseded by the restoration above: the
 operator had replaced the KOperation approach with the unmodified external kprog tool. All old-model admission gains below are withdrawn
 as current coverage claims; every historical table and raw result remains.

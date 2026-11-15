@@ -276,12 +276,15 @@ kops-native-records:
 	  --census $(KOPS_RECORD_CENSUS) --native-records $(KOPS_RECORD_PREPARED) \
 	  --out $(RAW)/kops-native-records-$(KOPS_RUN)
 
-.PHONY: kops-timestamp-subset
-kops-timestamp-subset:
+KOPS_RECORD_OPCODES ?= RDTSC,RDTSCP
+KOPS_RECORD_NAME ?= timestamp
+.PHONY: kops-timestamp-subset kops-record-subset
+kops-timestamp-subset: kops-record-subset
+kops-record-subset:
 	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
 	  --tree $(T) --assembly-group $(CURDIR)/experiments/verifier/2026-11-08-raise-verified/kops \
-	  --baseline $(KOPS_COMPARE_BASELINE) --assembly-opcode '*' --assembly-requires RDTSC,RDTSCP \
-	  --assembly-prepared $(KOPS_PREPARED) --output $(RAW)/kops-timestamp-subset-$(KOPS_RUN)
+	  --baseline $(KOPS_COMPARE_BASELINE) --assembly-opcode '*' --assembly-requires $(KOPS_RECORD_OPCODES) \
+	  --assembly-prepared $(KOPS_PREPARED) --output $(RAW)/kops-$(KOPS_RECORD_NAME)-subset-$(KOPS_RUN)
 
 .PHONY: kops-provider-host kops-literal-source-subset
 kops-provider-host:

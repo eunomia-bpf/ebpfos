@@ -204,3 +204,19 @@ memory proof obligations remain open. The generated per-definition subset
 and fixture outcomes are committed beside the existing KOPS analysis.
 These focused gains must not be added to an image-wide count. This work built
 only the sole Native verifier base, with no AOT image build or publication.
+
+### KOPS next batch: symbol identity and safe MSR semantics
+
+The next KOPS batch follows job 628's GS and safe-MSR failure classes.
+Cross-fragment external-symbol lookup must inspect definitions even when
+another record's goto/effects are unsupported; it must still refuse an actual
+shadowing definition. The identity-only ELF mode relaxes the former effect
+restriction without adding instruction semantics for that record. Linux's
+safe MSR stream has zero on success and full-width `-EIO` in its encoded
+error register on fault; the new transfer retains both with full-width data
+outputs. Shared Native/BPF fixtures cover both success and fault paths, and
+the existing shadow/recovery controls remain part of the focused proof.
+KOPS will use one Native update for this batch, then parallel processor and
+observed-record subset jobs. The parent checkout keeps one kernel pin and
+one build. Publication follows the fixed sample, kernel first, then parent;
+the new gains are pending those jobs. No AOT build or boot is scheduled.

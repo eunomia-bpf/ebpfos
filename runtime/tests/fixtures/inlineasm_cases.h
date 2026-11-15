@@ -11,7 +11,7 @@ struct static_key_false;
 extern struct static_key_false inlineasm_codegen_key;
 #define INLINEASM_CASE_LIST(X) \
 	X(binding) X(register_map) X(register_pressure) X(register_call_pressure) X(scratch_goto) X(flag_goto) X(memory_high) X(atomic) \
-	X(barrier) X(irq) X(cpuid) X(msr) X(static_key) X(alternative) X(sections) X(exception) X(readonly_literal) \
+	X(barrier) X(irq) X(cpuid) X(msr) X(msr_safe_read) X(msr_safe_write) X(static_key) X(alternative) X(sections) X(exception) X(readonly_literal) \
 	X(constraint_columns) X(high_byte) X(legacy_registers) X(accumulator_choice) X(fixed_high_aliases) \
 	X(wide_accumulator_pair) X(wide_pair_goto) X(wide_register_group) X(named_registers) X(vector_clobber) \
 	X(vector_operands) X(vector_early) X(vector_goto) X(float_operands) X(double_operands) X(vector_bytes) \
@@ -21,7 +21,7 @@ extern struct static_key_false inlineasm_codegen_key;
 	X(bit_scan) X(bit_reverse) X(bit_leading) X(bit_test) X(timestamp_fenced) X(timestamp_optional_aux) \
 	X(preserving_thunk) X(preserving_notrace_thunk) \
 	X(store_gdt) X(store_idt) X(reload_gdt) X(reload_idt) \
-	X(absolute_gs_counter) X(absolute_gs_exchange) X(stack_barrier) X(halt) \
+	X(absolute_gs_counter) X(absolute_gs_exchange) X(identity_goto) X(stack_barrier) X(halt) \
 	X(store_byte) X(store_half) X(store_word) X(store_double) \
 	X(store_imm_byte) X(store_imm_half) X(store_imm_word) X(store_imm_double) \
 	X(load_byte) X(load_half) X(load_word) X(load_double) X(merge_byte) X(merge_half) \
@@ -59,6 +59,37 @@ INLINEASM_FN inlineasm_case_##name(INLINEASM_CONTEXT(input)) \
 INLINEASM_TIMESTAMP(timestamp_fenced, "117", "lfence; rdtsc")
 INLINEASM_TIMESTAMP(timestamp_optional_aux, "117 | (1 << 16)", "rdtscp")
 #undef INLINEASM_TIMESTAMP
+
+/* The native exception handler writes -EIO into the whole named register.
+ * Alternate valid EFER access and a reserved MSR to observe both paths. A
+ * successful write restores exactly the EFER value just read on this CPU.
+ */
+#define INLINEASM_MSR_SAFE_METADATA(type) \
+	".pushsection __ex_table,\"a\"\n.balign 4\n.long 1b-.,2b-.\n.long " type " + (8 << 8)\n.popsection\n"
+INLINEASM_FN inlineasm_case_msr_safe_read(INLINEASM_CONTEXT(input))
+{
+	unsigned long low, high;
+	register unsigned long error asm("r8");
+	unsigned int index = input->value & 1 ? 0xc0000080U : 0xffffffffU;
+
+	asm volatile("1: rdmsr; xorl %k[error],%k[error]\n2:\n"
+		INLINEASM_MSR_SAFE_METADATA("11")
+		: [error] "=r"(error), "=a"(low), "=d"(high) : "c"(index) : "cc");
+	return error;
+}
+INLINEASM_FN inlineasm_case_msr_safe_write(INLINEASM_CONTEXT(input))
+{
+	unsigned long low, high;
+	register unsigned long error asm("r8");
+	unsigned int index = input->value & 1 ? 0xc0000080U : 0xffffffffU;
+
+	asm volatile("rdmsr" : "=a"(low), "=d"(high) : "c"(0xc0000080U));
+	asm volatile("1: wrmsr; xorl %k[error],%k[error]\n2:\n"
+		INLINEASM_MSR_SAFE_METADATA("10")
+		: [error] "=r"(error) : "a"(low), "d"(high), "c"(index) : "memory", "cc");
+	return error;
+}
+#undef INLINEASM_MSR_SAFE_METADATA
 
 /* Linux enters these fragments with DF clear. The same original C and
  * exception metadata run natively and through the production native record.
@@ -338,6 +369,22 @@ INLINEASM_FN inlineasm_case_absolute_gs_exchange(INLINEASM_CONTEXT(input))
 	asm volatile("subl $1,%%gs:__preempt_count" : : : "memory", "cc");
 	input->words[0] = value;
 	return value;
+}
+
+INLINEASM_FN inlineasm_case_identity_goto(INLINEASM_CONTEXT(input))
+{
+	unsigned long value;
+
+	/* MOV32 clears the high half. LLVM retains the opaque asm result's
+	 * branch; the ordinary verifier can prove that the goto is unvisited.
+	 * Its retained ELF must still participate in symbol-shadow lookup.
+	 */
+	asm volatile("movl %%gs:__preempt_count,%k0" : "=r"(value));
+	if (value >> 32)
+		asm goto("jmp %l[unexpected]" : : : : unexpected);
+	return value >> 32;
+unexpected:
+	return 1;
 }
 
 INLINEASM_FN inlineasm_case_store_gdt(INLINEASM_CONTEXT(input))
