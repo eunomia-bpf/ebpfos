@@ -109,10 +109,14 @@ KVM pilots. The source's table/prose discrepancy is retained.
 `ros2-control.yaml` prepares the approved 1000 Hz controller-manager rate
 with the upstream priority-50 default. The [official controller-manager
 documentation](https://control.ros.org/kilted/doc/ros2_control/controller_manager/doc/userdoc.html#determinism)
-describes its FIFO priority and memory-lock requirements. The ROS 2 runtime,
-hardware description and controller plugins are not yet staged or executed;
-cyclictest measurements and that application remain separate steps. The new
-shared ELF-closure staging is reusable for its dynamically loaded libraries.
+describes its FIFO priority and memory-lock requirements. Jobs 1033/1034 use APT's signed repository handling in download-only mode,
+then extract the payloads into the existing application base. Controller
+manager and the mock-component library are present; no ROS 2 guest execution
+is claimed. The candidate package versions and raw catalog are recorded in
+`ros2-packages.json`. The RRBot example package is absent from that catalog,
+and the documented kilted source branch lookup returns no match. Hardware
+description, guest runtime closure and controller startup remain open;
+cyclictest measurements and that application remain separate steps.
 
 ## Conclusion
 

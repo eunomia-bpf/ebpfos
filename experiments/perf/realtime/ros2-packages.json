@@ -1,5 +1,5 @@
 {
-  "status": "preparation only; packages not installed or executed",
+  "status": "APT downloads completed; packages extracted into the existing application base; guest launch not executed",
   "distribution": "kilted",
   "suite": "noble",
   "architecture": "amd64",
@@ -44,5 +44,10 @@
   ],
   "missing_packages": [
     "ros-kilted-ros2-control-demo-example-1"
-  ]
+  ],
+  "download_job": 1033,
+  "staging_job": 1034,
+  "archives": "/workspaces/store/apps/ros2-apt/archives",
+  "runtime_prefix": "/workspaces/store/apps/static/opt/ros/kilted",
+  "demo_branch_observation": "git ls-remote refs/heads/kilted returned no matching branch; no clone created"
 }
