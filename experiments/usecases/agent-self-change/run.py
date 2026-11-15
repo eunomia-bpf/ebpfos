@@ -286,13 +286,15 @@ def main():
     parser.add_argument('--witness', action='store_true',
                         help='arm a hardware breakpoint at the published body '
                              'and record RIP (perturbs timing)')
-    parser.add_argument('--witness-program', default='ring_buffer_iter_dropped',
+    parser.add_argument('--witness-program', default=None,
                         help='which published program to put the breakpoint on '
                              '(default: the one this change alters; the guest '
                              'prints one jit line per program and only one '
                              'breakpoint can be armed on a vCPU)')
     parser.add_argument('--seconds', type=int, default=600)
     args = parser.parse_args()
+    if args.witness and not args.witness_program:
+        parser.error('--witness needs --witness-program: ring_buffer_iter_dropped is stopped (coordinator 2026-11-15); the agent case study uses E7')
 
     tree = args.tree.resolve()
     package = (args.package or (tree / DEFAULT_PACKAGE)).resolve()
