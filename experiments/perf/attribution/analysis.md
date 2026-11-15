@@ -450,3 +450,49 @@ build and its post-build controls. Peer pushes
 had already published the earlier parent compiler chain before sample 979;
 that earlier publication must not be described as control-before-push. The
 next application measurements require a stable completed Native/AOT pair.
+
+## Native-frame probe-load baseline, November 15
+
+The question is whether the live x86 JIT retains address-window work that
+the compiled kernel's own Native body lacks. Job 1014 runs the existing
+native_sequence_kvm fidelity controller against the installed isolation
+Native image (kernel checkout 6768d7f827). It uses the single persistent
+module build and base, with no new image or Source compilation. The prior
+complete application timing ratios remain the reference; this is execution
+and code-size evidence only.
+
+| Probe mode | Width | JIT bytes | Valid inputs | Guard-page inputs | Mismatches |
+| --- | --- | --- | --- | --- | --- |
+| zero extension | 1 | 66 | 1024 | 1024 | 0 |
+| zero extension | 2 | 66 | 1024 | 1024 | 0 |
+| zero extension | 4 | 65 | 1024 | 1024 | 0 |
+| zero extension | 8 | 65 | 1024 | 1024 | 0 |
+| sign extension | 1 | 66 | 1024 | 1024 | 0 |
+| sign extension | 2 | 66 | 1024 | 1024 | 0 |
+| sign extension | 4 | 65 | 1024 | 1024 | 0 |
+
+All seven loads are normally verified, retain one probe-load exception
+entry and use extended argument register 12 as the destination. The
+existing controller compares the result, callee-saved registers, memory
+and IRQ state with the Native no-fault oracle. All 14,336 calls match.
+The unchanged source-form fidelity comparisons and frame-budget controls
+also pass. Raw is TREE/raw/kops-fidelity-perf-probe-before-20261115/run;
+the probe and frame lines are retained alongside the existing source-form
+extract in probe-guards.csv.
+
+Source inspection locates the inherited VSYSCALL/TASK_SIZE range tests in
+arch/x86/net/bpf_jit_comp.c's PROBE_MEM and PROBE_MEMSX lowering, including
+for native_frame. The proposed generic change omits that address guard for
+Native-frame compiled kernel functions, preserves the actual load and
+EX_TYPE_BPF recovery entry, and keeps stock BPF guards unchanged. This
+uses no verifier facts to rewrite code. The existing guard's skip-load
+jump must only be patched when it was emitted; start_of_ldx must identify
+the load in both paths. No JIT code change is made in this baseline.
+
+This fixture observes high kernel addresses and an unmapped guard page; it
+does not establish arbitrary user/vsyscall-address equivalence or a timing
+gain. Before implementation, the shared Source/image writer 1012 must
+finish and the sole kernel checkout must align with its current parent pin.
+The fixed source sample, this execution fixture and focused body comparison
+follow a committed change; paired workloads follow a stable image. CORE
+received the file ownership and rebuild-order note in coordination.md.
