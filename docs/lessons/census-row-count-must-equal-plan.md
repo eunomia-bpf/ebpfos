@@ -118,3 +118,27 @@ to ten same-base definitions, and the 7 absent ones would stay absent.
   summary as the number and the table as examples.
 - `summary_rows` writes `''` (printed "unknown") when any row lacks a value,
   so a blank `verified` means an incomplete join, never a zero.
+
+## The size that holds the state also holds four loads (2026-11-15, measured)
+
+`batch_control --objects object-0_2453{1,2,3,4}.o --memory-mib 6144
+--load-jobs 4` (evidence `raw/probe-6g-w4-20261115T2135`):
+
+```
+{"batch":"batch-011","planned":4,"load_rows":4,"missing":0,
+ "tiers":{"verified":2,"rejected":2}}
+```
+
+The two heavy definitions (`__traceiter_consume_skb`,
+`__traceiter_napi_gro_receive_entry`; objects 24531, 24532) reached real
+rejections under three-way contention, and the light peers verified. Console
+timing: the first heavy one used 537 s under contention, then 24531 ran alone
+to its verdict. So 6,144 MiB is a guest size, not a one-load size; the census
+keeps `--load-jobs 1` because a heavy definition's own state is what fills the
+guest, and the extra loads only make a heavy one wait.
+
+## Lesson
+
+- A guest that holds N concurrent loads of the ordinary kind still holds one
+  of the heaviest kind alone. State the size for the heaviest measured
+  definition, then set concurrency from throughput, not from headroom.
