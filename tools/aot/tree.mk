@@ -49,7 +49,8 @@ all: boot
 # the configuration changed.
 .PHONY: config
 config:
-	$(PYTHON) -m tools.aot.tree config --tree $(T) --kernel $(KERNEL) $(if $(RUNG),--rung $(RUNG),)
+	$(PYTHON) -m tools.aot.tree config --tree $(T) --kernel $(KERNEL) $(if $(RUNG),--rung $(RUNG),) \
+	  $(foreach f,$(EXTRA_CONFIG),--extra-fragment $(f))
 
 sync:
 	$(PYTHON) -m tools.aot.tree sync --tree $(T) --kernel $(KERNEL)

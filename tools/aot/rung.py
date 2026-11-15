@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[2]
 LEVELS = ['01-minimal', '02-network', '03-filesystems', '04-isolation', '05-bpf', '06-full']
 
 
-def level_fragments(name):
+def level_fragments(name, extra=()):
     level = LEVELS.index(name) + 1
     fragments = [ROOT/'configs/busybox-minimal.config', ROOT/'configs/aot-minimal.config']
     for feature in ['network', 'filesystems', 'isolation'][:max(0, level-1)]:
@@ -16,7 +16,10 @@ def level_fragments(name):
         fragments.append(ROOT/'experiments/measure/ladder/05-bpf.config')
     if level == 6:
         fragments.append(ROOT/'experiments/measure/ladder/06-full.config')
-    return fragments
+    # Later fragments win in merge_config.sh, so one extra file can vary a
+    # single symbol without redefining the rung (the per-object publication
+    # build sets CONFIG_EBPFOS_AUTOBIND=n this way).
+    return fragments + [Path(path) for path in extra]
 
 
 def configure(source, work, fragments):

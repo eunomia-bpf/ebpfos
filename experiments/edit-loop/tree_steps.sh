@@ -19,7 +19,11 @@ for target in "$@"; do
   echo "target=$target start=$start" >> "$out/$target.log"
   # EXPORT_JOBS narrows the export width on a busy host; empty keeps the
   # exporter's own memory-derived choice.
-  make -f tools/aot/tree.mk T="$tree" ${EXPORT_JOBS:+EXPORT_JOBS=$EXPORT_JOBS} "$target" >> "$out/$target.log" 2>&1
+  # EXTRA_CONFIG carries a Kconfig fragment merged after the rung's own, so a
+  # variant build (the per-object publication: CONFIG_EBPFOS_AUTOBIND=n) keeps
+  # the rung's identity instead of needing a seventh level.
+  make -f tools/aot/tree.mk T="$tree" ${EXPORT_JOBS:+EXPORT_JOBS=$EXPORT_JOBS} \
+    ${EXTRA_CONFIG:+EXTRA_CONFIG=$EXTRA_CONFIG} "$target" >> "$out/$target.log" 2>&1
   rc=$?
   echo "$target rc=$rc seconds=$(( $(date +%s) - start )) start=$start" | tee -a "$out/times.txt"
   [ $rc -eq 0 ] || exit $rc

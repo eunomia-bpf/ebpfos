@@ -197,7 +197,7 @@ def live_config(tree):
     write_if_changed(tree/'inputs/measurement-live.json', json.dumps(result, indent=2)+'\n')
 
 
-def config(tree, kernel, rung):
+def config(tree, kernel, rung, extra=()):
     """The rung's configuration as this tree's kernel.config.
 
     A switch changes kernel.config's bytes, and every lowering stage edge
@@ -205,7 +205,7 @@ def config(tree, kernel, rung):
     """
     from tools.aot.outputs import write_if_changed
     from tools.aot.rung import configure, level_fragments
-    made = configure(kernel, tree/'raw'/('config-'+rung), level_fragments(rung))
+    made = configure(kernel, tree/'raw'/('config-'+rung), level_fragments(rung, extra))
     write_if_changed(tree/'kernel.config', made.read_text())
     record = tree/'inputs/measurement.json'
     record.parent.mkdir(parents=True, exist_ok=True)
@@ -221,6 +221,10 @@ def main():
     parser.add_argument('--rung')
     parser.add_argument('--workload', type=Path, help="the rung's workload; default experiments/aot/a3d/rungN/config.json")
     parser.add_argument('--jobs', type=int, default=16)
+    parser.add_argument('--extra-fragment', action='append', default=[],
+                        help='a Kconfig fragment merged after the rung\'s own; '
+                             'one extra file varies a symbol without '
+                             'redefining the rung')
     args = parser.parse_args()
     tree = args.tree.resolve()
     if args.step == 'sync':
@@ -229,7 +233,7 @@ def main():
         selected = args.rung or configuration_rung(tree)
         if not selected:
             parser.error('set --rung when configuring a new tree')
-        config(tree, args.kernel, selected)
+        config(tree, args.kernel, selected, args.extra_fragment)
     elif args.step == 'recipe':
         recipe(tree, args.rung, args.jobs, args.workload)
     elif args.step == 'live-config':
