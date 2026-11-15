@@ -1,10 +1,6 @@
 {
  "target": "fileattr_fill_flags",
  "recipe": "fs/.file_attr.o.cmd",
- "image_inputs": "/workspaces/AOTDEMO-inputs",
- "compiler": "/workspaces/VERIFIER-inputs/rung1-current/compiler",
- "packager_origin": "/workspaces/vpointer-inputs/flexible-entry-20261104T192014Z/compiler-before/census-unit",
- "libbpf": "/workspaces/IMAGE-inputs/compiler-20261031-lazy/libbpf.a",
  "raw": "results/uc2/e7-workload",
  "agent": "OMP18.16.0 fleet/local-small",
  "fleet_base_url_observed": "http://llm-gateway.llm-gateway.svc.cluster.local/v1",
@@ -23,5 +19,6 @@
  "threat_model": "admission catches modeled bugs, not malice or functional errors",
  "completed_run": "results/uc2/e7-workload/gdb-witness-02",
  "observer": "QEMU 8.2.2 native RSP Z1; g synchronizes KVM state before p10 RIP; untimed four-audit observation",
- "trace_receipt": "experiments/measure/rungs/01-minimal/2026-11-02-02.csv"
+ "trace_receipt": "experiments/measure/rungs/01-minimal/2026-11-02-02.csv",
+ "note": "Read by run.py: target, recipe, application, paired_repetitions and the audit counts. The compiler, packager and libbpf come from the persistent tree through runtime.link.source_proposal and tools.aot, so the retired /workspaces/AOTDEMO-inputs, VERIFIER-inputs, vpointer-inputs and IMAGE-inputs paths that used to sit here were removed (2026-11-15); none was read and all four folders are gone."
 }
