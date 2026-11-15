@@ -336,21 +336,25 @@ verified-package:
 # and a production export refresh; neither traverses the Source units target.
 verified-reload: verified-inputs
 	$(MAKE) -f tools/aot/tree.mk T=$(T) -o $(IN)/prepared/pools.json $(IN)/export/manifest.json
-
+# A census that stopped can be finished in its own directory: CENSUS_DIR=<dir>
+# with CENSUS_RESUME=1 reruns only the batches whose guest did not return. A
+# fresh stamp otherwise, so two censuses never share one evidence tree.
+CENSUS_DIR ?=
 verified-census: verified-inputs
-	@stamp=$$(date -u +%Y%m%dT%H%M%SZ); \
+	@census=$(or $(CENSUS_DIR),$(RAW)/$(if $(CENSUS_PRIVATE_PROTOTYPES),verified-private-prototypes,verified-census)-$$(date -u +%Y%m%dT%H%M%SZ)); \
 	$(PYTHON) -m tools.aot.census_export --verify-only $(if $(CENSUS_PRIVATE_PROTOTYPES),--private-prototypes) \
+	  $(if $(CENSUS_RESUME),--resume) \
 	  --files $(IN)/prepared/export/files.json --constant-pools $(IN)/prepared/pools.json \
 	  --driver $(IN)/exporter/image_export --kernel-image $(IN)/native.bzImage \
-	  --run $(RAW)/$(if $(CENSUS_PRIVATE_PROTOTYPES),verified-private-prototypes,verified-census)-$$stamp/guests \
-	  --output $(RAW)/$(if $(CENSUS_PRIVATE_PROTOTYPES),verified-private-prototypes,verified-census)-$$stamp \
+	  --run $$census/guests --output $$census \
 	  --jobs $(JOBS) --memory-mib $(CENSUS_MEMORY_MIB) --load-jobs $(CENSUS_LOAD_JOBS) \
 	  --native $(IN)/native.o --objtool $(T)/build/tools/objtool/objtool \
 	  --config $(T)/kernel.config --source-config $(T)/kernel.config \
 	  --baseline-manifest $(IN)/export/manifest.json \
 	  $(if $(CENSUS_TIMEOUT),--timeout-seconds $(CENSUS_TIMEOUT),) \
 	  $(if $(CENSUS_VERIFIER_INPUTS),--verifier-inputs $(CENSUS_VERIFIER_INPUTS),) \
-	  $(if $(PREVIOUS_CENSUS),--previous-census $(PREVIOUS_CENSUS))
+	  $(if $(PREVIOUS_CENSUS),--previous-census $(PREVIOUS_CENSUS)); \
+	echo "census $$census"
 
 .PHONY: verified-loop-controls verified-worker-controls verified-refusals
 verified-memory-controls:
