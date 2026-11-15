@@ -16,6 +16,7 @@ import json
 import math
 from pathlib import Path
 import re
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -56,14 +57,15 @@ exit "$status"
 
 
 JIT_BEGIN = '''bb=/bin/busybox
+target=@WITNESS_FUNCTION@
 $bb stty -F /dev/ttyS0 raw -echo
 $bb cat /proc/self/cgroup > /output/witness-controller.cgroup
-set -- $($bb awk -F '\t' '$1 == "jit" && $2 == "filemap_fault" { print $3, $4, $5; exit }' /output/database.txt)
+set -- $($bb awk -F '\t' -v target="$target" '$1 == "jit" && $2 == target { print $3, $4, $5; exit }' /output/database.txt)
 if [ "$#" -ne 3 ]; then
  echo 'JIT metadata unavailable' > /output/witness-error
  exit 125
 fi
-$bb printf 'USECASE_JIT_BEGIN 0 database %s %s %s filemap_fault %s\\n' "$1" "$2" "$3" "$$" > /dev/ttyS0
+$bb printf 'USECASE_JIT_BEGIN 0 database %s %s %s %s %s\\n' "$1" "$2" "$3" "$target" "$$" > /dev/ttyS0
 read -r reply < /dev/ttyS0
 [ "$reply" = USECASE_JIT_GO ] || exit 125
 '''
@@ -387,7 +389,8 @@ def policy_source(original, sync_only=False):
     return changed
 
 
-def prepare_policy(tree, run, image, sync_only=False, jit_witness=False):
+def prepare_policy(tree, run, image, sync_only=False, jit_witness=False,
+                   witness_function='filemap_fault'):
     """Compile a policy candidate and its original using the shared proposal path."""
     from tools.aot.outputs import write_if_changed
     from runtime.link.source_proposal import prepare as compile_proposal
@@ -396,9 +399,9 @@ def prepare_policy(tree, run, image, sync_only=False, jit_witness=False):
         # Reuse this image's existing original object. No policy variant,
         # recompilation or alternative image is needed for a call witness.
         entries = json.loads((tree/'inputs/prepared/entries.json').read_text())
-        original = [entry for entry in entries if entry['target'] == 'filemap_fault']
+        original = [entry for entry in entries if entry['target'] == witness_function]
         package(original, tree/'inputs/usecases/application-execution-witness/package')
-        print('Prepared the current original filemap_fault for an untimed execution witness.')
+        print(f'Prepared the current original {witness_function} for an untimed execution witness.')
         return
     work = proposal_work(tree, sync_only)
     raw = tree/'raw/usecase-applications'/run
@@ -496,8 +499,9 @@ def measure_application(a, loader=None):
     worker = out/'database-worker.sh'
     worker_script = DATABASE_WORKER
     if getattr(a, 'jit_witness', False):
+        begin = JIT_BEGIN.replace('@WITNESS_FUNCTION@', shlex.quote(a.witness_function))
         worker_script = worker_script.replace('/usr/local/bin/ycsb -run',
-                                              JIT_BEGIN+'/usr/local/bin/ycsb -run', 1)
+                                              begin+'/usr/local/bin/ycsb -run', 1)
         point = '/bin/busybox cat /proc/uptime > /output/database-end.uptime\n'
         worker_script = worker_script.replace(point, JIT_END+point, 1)
     if a.case == 'q3':
@@ -711,6 +715,8 @@ def main():
                    help='untimed diagnostic: capture existing filemap/readahead tracepoints')
     p.add_argument('--verify-only', action='store_true',
                    help='witness: normal proof through the existing exporter, no publication')
+    p.add_argument('--witness-function', default='filemap_fault',
+                   help='original prepared function to observe in the untimed JIT witness')
     observation = p.add_mutually_exclusive_group()
     observation.add_argument('--profile-kernel', action='store_true',
                              help='diagnostic: sample an overlap prefix via the existing QMP sampler')
@@ -726,7 +732,7 @@ def main():
     if a.jit_witness:
         a.policy = 'original'
     if a.action == 'prepare':
-        prepare_policy(a.tree, a.run, a.image, a.sync_only, a.jit_witness)
+        prepare_policy(a.tree, a.run, a.image, a.sync_only, a.jit_witness, a.witness_function)
         return
     if a.action == 'witness':
         if a.jit_witness:

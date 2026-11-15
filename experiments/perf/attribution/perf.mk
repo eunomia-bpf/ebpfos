@@ -43,7 +43,8 @@ perf-case-profile:
 
 # Untimed observation on installed inputs; rebuilding the base would invalidate
 # the application window this diagnostic is intended to observe.
-PERF_CASE_WITNESS = $(PYTHON) experiments/usecases/uc1-specialized/application_cases.py --tree $(T) --case q3 --image native --cpu host --run $(PERF_RUN)-original-body --records 4096 --operations 4096 --duration 2 --jit-witness
+PERF_WITNESS_FUNCTION ?= filemap_fault
+PERF_CASE_WITNESS = $(PYTHON) experiments/usecases/uc1-specialized/application_cases.py --tree $(T) --case q3 --image native --cpu host --run $(PERF_RUN)-original-body --records 4096 --operations 4096 --duration 2 --jit-witness --witness-function $(PERF_WITNESS_FUNCTION)
 .PHONY: perf-case-witness
 perf-case-witness:
 	$(PERF_CASE_WITNESS) prepare
