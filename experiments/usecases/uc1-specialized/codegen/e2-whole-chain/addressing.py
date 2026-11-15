@@ -72,6 +72,32 @@ def counts(path, functions):
     return total
 
 
+def branch_targets(insns):
+    """Read structural targets without treating computed jumps as fallthrough.
+
+    JCOND's offset also carries ordinary-call, store and KOperation recovery
+    labels. NativeSequence goto payloads remain outside this object-level
+    decoder; report that uncertainty instead of inventing a second parser.
+    """
+    targets, pseudo_targets = set(), set()
+    indirect, native_sequences, index = 0, 0, 0
+    while index < len(insns):
+        op, regs, off, imm = insns[index]
+        if op & 7 in (5, 6):
+            operation = op & 0xf0
+            if operation == 0 and op & 8:
+                indirect += 1
+            elif operation not in (0x80, 0x90):
+                target = index+1+(imm if op == 0x06 else off)
+                targets.add(target)
+                if operation == 0xe0:
+                    pseudo_targets.add(target)
+            elif operation == 0x80 and regs >> 4 == 5:
+                native_sequences += 1  # BPF_PSEUDO_NATIVE_SEQ in uapi/linux/bpf.h
+        index += 2 if op == 0x18 else 1
+    return targets, pseudo_targets, indirect, native_sequences
+
+
 def address_folds(path):
     """Static candidates, not emitted folds: preserve other entries and relocations."""
     image = ELF(path, machine=247)
@@ -85,13 +111,7 @@ def address_folds(path):
     for _, name, section, start, size in image.functions():
         code = image.sections[section].data[start:start+size]
         insns = list(struct.iter_unpack('<BBhi', code))
-        entries = set()
-        index = 0
-        while index < len(insns):
-            op, regs, off, imm = insns[index]
-            if op & 7 in (5, 6) and op & 0xf0 not in (0x80, 0x90, 0xe0):
-                entries.add(index + 1 + (imm if op == 0x06 else off))
-            index += 2 if op == 0x18 else 1
+        entries, pseudo_entries, indirect, native_sequences = branch_targets(insns)
         counts = collections.Counter()
         index = 0
         while index + 2 < len(insns):
@@ -106,12 +126,15 @@ def address_folds(path):
                 counts['overwrite_load_pairs'] += 1
                 if index+2 in entries:
                     counts['load_is_branch_target'] += 1
+                    counts['load_is_pseudo_jump_or_recovery_target'] += index+2 in pseudo_entries
                 else:
                     # Symbolic values need a link relocation; a zero placeholder
                     # is not evidence that their address fits a displacement.
                     symbolic = bool(regs >> 4) or start+8*index in relocations.get(section, ())
                     if symbolic:
                         counts['symbolic_candidates'] += 1
+                        counts['symbolic_with_indirect_entry_uncertainty'] += bool(indirect)
+                        counts['symbolic_with_native_sequence_calls'] += bool(native_sequences)
                         width = {0: 32, 8: 16, 16: 8, 24: 64}[load & 0x18]
                         kind = 'signed' if load & 0xe0 == 0x80 else 'unsigned'
                         counts[f'symbolic_{kind}_{width}'] += 1
@@ -148,7 +171,7 @@ def folding_report(root):
             total.update({key: value for key, value in row.items() if key != 'function'})
     return dict(objects_scanned=len(paths), totals=dict(total),
                 objects=[obj for obj in objects if obj['functions']],
-                limits='Adjacent same-register loads only; direct branch targets excluded. Indirect entries, exception continuations and symbolic relocation/range handling remain implementation obligations. No code is changed, and no speedup or equivalence is measured.')
+                limits='Adjacent same-register loads only; direct/JMP32 and JCOND recovery targets excluded. Computed jumps and NativeSequence calls are reported as overlapping uncertainty classes; NativeSequence payload targets, final relocation/range and emitted instruction handling still need the existing JIT metadata. No code is changed, and no speedup or equivalence is measured.')
 
 
 def model_controls(tree, out):
