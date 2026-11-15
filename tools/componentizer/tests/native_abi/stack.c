@@ -121,6 +121,14 @@ __attribute__((noinline)) word compiled_packed_input_stack(word a,word b,word c,
 extern word native_word32_echo(int) __ksym;
 extern word native_symbol_echo(int) __ksym;
 extern word native_symbol_other(int) __ksym;
+/* libbpf resolves a __ksym extern from the program's own BTF, and clang emits
+   a FUNC extern only for a direct call. The four compiled_symbol_* entries use
+   these two through a taken address, so without these two direct calls the
+   externs are absent and the whole program fails to load with
+   "failed to find BTF for extern 'native_symbol_echo'". */
+__attribute__((noinline, used)) word compiled_symbol_direct(word x) {
+ return native_symbol_echo((int)x)+native_symbol_other((int)x)*3;
+}
 __attribute__((noinline)) word compiled_symbol_call(word x) {
  __typeof__(&native_symbol_echo) volatile target=&native_symbol_echo;
  return target((int)x)+17;
