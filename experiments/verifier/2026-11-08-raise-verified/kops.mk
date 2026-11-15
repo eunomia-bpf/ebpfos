@@ -337,7 +337,7 @@ kprog-install:
 .PHONY: kops-operation-inputs
 kops-operation-inputs:
 	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
-	  --operation-inputs $(RAW)/kops-source-ranking-$(KOPS_RUN) \
+	  --operation-inputs $(or $(KOPS_SOURCE_RANKING),$(RAW)/kops-source-ranking-$(KOPS_RUN)) \
 	  --output $(RAW)/kops-operation-inputs-$(KOPS_RUN) $(if $(KOPS_FAMILY),--family $(KOPS_FAMILY))
 
 .PHONY: kops-segment-observations
