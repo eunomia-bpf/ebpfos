@@ -365,6 +365,8 @@ def summarise(out, run):
                         continue
                     if len(fields) != 4 or fields[0] != side:
                         continue
+                    if fields[2] == 'setup':
+                        continue
                     try:
                         lost = int(fields[2])
                     except ValueError:

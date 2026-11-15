@@ -138,17 +138,46 @@ int main(int argc, char **argv)
 	 * Each step is one small read, which is one s_next chain over the CPUs;
 	 * the CPU named in each report is recorded so repeats are visible.
 	 */
+	/* The pair must straddle a RESET, in this order:
+	 *
+	 *   1. pause long enough for the writer to lap the iterator;
+	 *   2. read -> rb_iter_head_event takes the reset path (head > commit-8),
+	 *      sets missed_events, and returns NULL. __find_next_entry then
+	 *      reports 0 for BOTH bodies, because `if (ent && ...)` never
+	 *      updates next_lost for a NULL event -- which is why every
+	 *      pause-first read in jobs 948/947 read 0 on both sides;
+	 *   3. read again immediately, with no pause. The iterator is no longer
+	 *      passed, so this peek returns a real event and its dropped()
+	 *      answer is carried out. Fixed body: missed_events is still set,
+	 *      so this step reports 1. Buggy body: step 2's dropped() already
+	 *      cleared it, so this step reports 0.
+	 *
+	 * So `<second>` is the discriminator and `<first>` is the setup.
+	 */
 	for (i = 0; i < reps; ++i) {
 		ssize_t n;
 		char cpus[64] = "";
-		long lost = 0;
+		char cpus2[64] = "";
+		long first = 0, second = 0;
+		struct timespec rest = {0, 200 * 1000 * 1000};
+
+		nanosleep(&rest, NULL);
 
 		n = read(fd, buffer, STEP);
 		if (n > 0)
-			lost = count_lost(buffer, (size_t)n, cpus, sizeof(cpus));
+			first = count_lost(buffer, (size_t)n, cpus, sizeof(cpus));
 
-		printf("%s %d %ld %s\n", tag, i, lost, cpus[0] ? cpus : "-");
+		n = read(fd, buffer, STEP);
+		if (n > 0)
+			second = count_lost(buffer, (size_t)n, cpus2, sizeof(cpus2));
+
+		printf("%s %d %ld %s\n", tag, i, second, cpus2[0] ? cpus2 : "-");
 		fflush(stdout);
+
+		if (first != second)
+			printf("%s %d setup %ld\n", tag, i, first);
+		if (first || second)
+			;
 
 		/* The pause must exceed the buffer's TURNOVER time, or the writer
 		 * never writes more than the buffer holds and the reader is never
