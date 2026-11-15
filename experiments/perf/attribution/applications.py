@@ -141,12 +141,18 @@ def launch_for(apps, database, warm, duration, requests):
     return text.replace('@WARM@', str(warm)).replace('@DURATION@', str(duration)).replace('@REQUESTS@', str(requests))
 
 
-def application_launch(apps, database, warm, duration, requests):
+def application_launch(apps, database, warm, duration, requests, *, postgres_integrity=False):
     """Stage the shared bundle's PostgreSQL bootstrap paths and account."""
     launch = launch_for(apps, database, warm, duration, requests)
     if 'database' in apps and database == 'postgres':
         launch=launch.replace('initdb -D /tmp/pg/data','initdb -L /usr/local/pgsql/share -D /tmp/pg/data')
         launch=launch.replace('chown -R postgres /tmp/pg', "mkdir -p /etc\n[ -f /etc/passwd ] || echo 'root:x:0:0:root:/root:/bin/sh' > /etc/passwd\ngrep -q '^postgres:' /etc/passwd || echo 'postgres:x:1000:1000:postgres:/tmp/pg:/bin/sh' >> /etc/passwd\n[ -f /etc/group ] || echo 'root:x:0:' > /etc/group\ngrep -q '^postgres:' /etc/group || echo 'postgres:x:1000:' >> /etc/group\nchown -R postgres /tmp/pg")
+        if postgres_integrity:
+            stop = "su -s /bin/sh -c 'pg_ctl -D /tmp/pg/data -m fast -w stop'"
+            integrity = '''pg_amcheck --install-missing --heapallindexed --parent-check --jobs=4 --progress --verbose -h /tmp/pg/socket -U postgres postgres > /output/database-integrity.txt 2>/output/database-integrity.stderr
+echo $? > /output/database-integrity.rc
+'''
+            launch = launch.replace(stop, 'set +e\n'+integrity+'set -e\n'+stop)
     return launch
 
 
@@ -274,10 +280,10 @@ def ros2_runtime_files(directory):
     return files
 
 
-def application_files(directory, apps, database):
+def application_files(directory, apps, database, *, postgres_tools=()):
     """Map CORE's once-built bundle; reject a partial bundle before booting."""
     groups={'nginx':('nginx','wrk'), 'redis':('redis-server','redis-cli','redis-benchmark'),
-            'database':('postgres','initdb','pg_ctl','pgbench') if database=='postgres' else ('sqlite3',)}
+            'database':('postgres','initdb','pg_ctl','pgbench',*postgres_tools) if database=='postgres' else ('sqlite3',)}
     files={}
     for app in apps:
         for name in groups[app]:
@@ -286,7 +292,7 @@ def application_files(directory, apps, database):
                 raise ValueError('CORE application bundle is incomplete: '+str(path))
             files['usr/local/bin/'+name]=path
     dynamic_postgres = 'database' in apps and database == 'postgres' and (directory/'pg-lib').is_dir()
-    postgres_binaries = {directory/name for name in ('postgres', 'initdb', 'pg_ctl', 'pgbench')} if dynamic_postgres else set()
+    postgres_binaries = {directory/name for name in groups['database']} if dynamic_postgres else set()
     with ThreadPoolExecutor() as pool:
         list(pool.map(require_static_binary, (path for path in files.values() if path not in postgres_binaries)))
     if dynamic_postgres:

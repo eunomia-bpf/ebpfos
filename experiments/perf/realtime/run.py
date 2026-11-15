@@ -28,8 +28,9 @@ from tools.kvm_guest.rip_sampler import sample_rips, symbolize
 HERE = Path(__file__).resolve().parent
 
 
-def launch(config, seconds, tools_only=False):
-    text = application_launch(('database',), 'postgres', config['warmup_seconds'], seconds, 1000000)
+def launch(config, seconds, tools_only=False, postgres_integrity=False):
+    text = application_launch(('database',), 'postgres', config['warmup_seconds'], seconds, 1000000,
+                              postgres_integrity=postgres_integrity)
     timed = next(line for line in text.splitlines()
                  if line.startswith('pgbench ') and '/output/database.txt' in line)
     before = f'''/bin/busybox cat /proc/kallsyms > /output/kallsyms
@@ -120,14 +121,15 @@ def execute(tree, output, image, config, seconds, files, script, sampled=False, 
     return rips
 
 
-def collect(tree, applications, output, image, config, seconds, sampled=False, tools_only=False):
+def collect(tree, applications, output, image, config, seconds, sampled=False, tools_only=False, postgres_integrity=False):
     output.mkdir(parents=True, exist_ok=True)
-    files = {} if tools_only else application_files(applications, ('database',), 'postgres')
+    files = {} if tools_only else application_files(applications, ('database',), 'postgres',
+                                postgres_tools=('pg_amcheck',) if postgres_integrity else ())
     for name in ('cyclictest', 'stress-ng'):
         binary = applications/name
         require_static_binary(binary)
         files['usr/local/bin/'+name] = binary
-    script = launch(config, seconds, tools_only)
+    script = launch(config, seconds, tools_only, postgres_integrity)
     rips = execute(tree, output, image, config, seconds, files, script, sampled,
                    timeout_seconds=30 if tools_only else None)
     run = output/'run'
@@ -150,7 +152,11 @@ def collect(tree, applications, output, image, config, seconds, sampled=False, t
         database = parse(run, ('database',), 'postgres')
         metrics['postgres_tps'] = database['postgres.transactions']['value']
         metrics['postgres_p99_ms'] = database['postgres.p99']['value']
+        if postgres_integrity:
+            metrics['postgres_integrity_rc'] = int(read(run, 'database-integrity.rc'))
     (output/'metrics.json').write_text(json.dumps(metrics, indent=2)+'\n')
+    if postgres_integrity and metrics['postgres_integrity_rc']:
+        raise RuntimeError('PostgreSQL integrity diagnostic failed; retained output: '+str(run))
     if sampled:
         kallsyms = output/'kallsyms'
         kallsyms.write_text(read(run, 'kallsyms'))
@@ -288,7 +294,7 @@ def main():
     parser.add_argument('--run', required=True)
     parser.add_argument('--pilot-image', choices=('native', 'aot'), default='native')
     parser.add_argument('--pilot-sample', action='store_true')
-    parser.add_argument('phase', choices=('pilot', 'tools-pilot', 'ros2-pilot', 'ros2-load-pilot', 'ros2-report', 'pairs', 'attribute'))
+    parser.add_argument('phase', choices=('pilot', 'tools-pilot', 'integrity-pilot', 'ros2-pilot', 'ros2-load-pilot', 'ros2-report', 'pairs', 'attribute'))
     args = parser.parse_args()
     config = json.loads((HERE/'config.json').read_text())
     raw = args.tree/'raw/realtime'/args.run
@@ -302,9 +308,10 @@ def main():
         print(json.dumps(collect_ros2(args.tree, args.applications, raw/('pilot-'+args.pilot_image), args.pilot_image, config,
                                      interference=args.phase == 'ros2-load-pilot')))
         return
-    if args.phase in ('pilot', 'tools-pilot'):
+    if args.phase in ('pilot', 'tools-pilot', 'integrity-pilot'):
         print(json.dumps(collect(args.tree, args.applications, raw/('pilot-'+args.pilot_image), args.pilot_image, config, 2,
-                                 sampled=args.pilot_sample, tools_only=args.phase == 'tools-pilot')))
+                                 sampled=args.pilot_sample, tools_only=args.phase == 'tools-pilot',
+                                 postgres_integrity=args.phase == 'integrity-pilot')))
         return
     rows = []
     for cycle in range(config['pairs'] if args.phase == 'pairs' else 1):
