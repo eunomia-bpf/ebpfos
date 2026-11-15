@@ -163,3 +163,8 @@ dbbe4b477,will-673,recovery_exchange_cpu_claims,136,,88,48,0,0,52,180224successf
 dbbe4b477,will-674,retained_recovery_exchange_after,1,,0,1,0,0,4,unchangedfirstnative10512;incomingtargetaddressscalar;notimagecount
 dbbe4b477,will-676,retained_operation_batch,252,,52,195,3,2,829,42gains0lostagainst627;135native-markerfirstfailures;notimagecount
 dbbe4b477,will-677,retained_operation_native_records,135,,,,,,1,91groups0unmatched0newerobjects;attributiononly
+9cda4f0bf,will-678,fixed_source_controls,38,18,18,20,0,0,55,pass;soleNativeupdate446seconds
+9cda4f0bf,will-678,msr_fault_controls,8,2,2,6,0,0,4,pass
+9cda4f0bf,will-678,instruction_preservation,2,,,,,,4,pass;nativeframe40submitted40translatedidentical;ordinary40submitted16translated
+9cda4f0bf,will-679,native_constants_cpu_claims,136,,88,48,0,0,47,180224successfulNative-equalCPUcomparisons;30constrained61440contained58unconstrained;allpriorstatusesunchanged;0exclusions/invocationfailures
+9cda4f0bf,will-680,retained_msr_constants_after,25,,24,1,0,0,60,2incomplete-to-verifiedgains;old22admissionsretained;remainingnormalpointerrefusal;notimagecount

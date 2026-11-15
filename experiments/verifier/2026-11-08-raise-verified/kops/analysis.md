@@ -2230,3 +2230,36 @@ callee-saved regression directly, instead of duplicating it in an artificial
 fixture. Existing MSR controls and the instruction-preservation guest cover
 the neighboring behavior. Their execution evidence follows on the committed
 candidate, after the fixed 38 source controls.
+
+The native constant-transfer repair passed job 678: sole Native update
+446 seconds, fixed 38 expectations all matched in 55 seconds, eight MSR
+expectations matched in four seconds (two verified, six rejected), and the
+instruction-preservation guest passed in four seconds. The compiled native
+frame retains all 40 submitted bytes exactly; the ordinary optimization
+control translates 40 submitted bytes to 16 bytes as expected.
+
+Job 679 completed in 47 seconds with all 136 form statuses unchanged:
+88 normal admissions and 48 rejections, 180,224 status-zero Native-equal
+CPU comparisons, zero excluded return values, invocation failures or Native
+mismatches. Thirty constrained forms contain 61,440 observed returns;
+58 unconstrained forms receive no precision credit. The generated table is
+`native-constants-claims-20261115.csv`. Return-state membership remains a
+bounded observation; intermediate-state and full-family obligations stay open.
+
+Job 680 completed the automatic 25-definition RDMSR/WRMSR partition in
+60 seconds: 24 verified, one normal rejection, zero incomplete/infrastructure
+rows. Both observed constant-prepass bug reproductions now verify, and all
+22 previously verified entries stay verified. The remaining diagnostic is
+`R7 invalid mem access 'scalar'`. The exact generated table is
+`msr-constants-after-20261115.csv`. This subset result does not replace the
+252-definition table's actual previous-base labels or imply an image total.
+
+All three runs use kernel `9cda4f0bf` and retain raw data under
+`raw/steps-kops-will-native-constants-*`,
+`raw/kops-fidelity-will-native-constants-20261115/`,
+`raw/kops-will-native-constants-soundness-20261115/`, and
+`raw/kops-msr-constants-subset-will-native-constants-20261115/`.
+The shared checkout's other lane published the parent pointer while the kernel
+commit was still pending these controls; canonical publication of `9cda4f0bf`
+is now complete after the fixed sample passed. No AOT workload boot follows
+from these Native verifier/CPU controls.

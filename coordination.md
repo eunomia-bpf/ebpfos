@@ -535,3 +535,18 @@ The actualretained RDMSR/WRMSR source partition is the regression test for the
 observedcallee-savedbug, avoiding a duplicatefixture; existingMSR controls
 and instruction-preservationguest run alongside fixed38. No kernel/image
 build exists beside the one persistent Native base.
+
+### KOPS native constant-transfer proof, 2026-11-15
+
+678 kernel9cda4f0bf: Native446s/fixed38allmatch55s/MSR8match4s/instruction
+preservationpass4s(nativeframe40bytesidentical;ordinary40to16control).
+679 CPU136formstatusesunchanged88v48r,180224Native-equalstatus0comparisons,
+0exclusions/invocationfailures;30constrained61440contained58unconstrained.
+680 automaticMSR25partition24verified1normalpointerrefusal,0incomplete/infra;
+bothcallee-savedconstantbugreprosnowverify,old22admissionsretained. Exact
+perdeflabels/CPUtable are committed in KOPS experiment for measurementhandoff.
+Kernel9cda4f0bf canonical pushcompleted afterfixed38pass. The otherlane had
+already published parent e1a918145d under28dff730c9 before kernelpush; source
+availability is restored. Preserve kernel-before-parent order for future steps.
+These are focusedlabels; the prior252table is not silently relabeled on this
+newbase. No AOTimage/workloadboot or image-widecount is claimed.

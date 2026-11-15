@@ -1,0 +1,26 @@
+function,before,after,first_diagnostic
+p6_pmu_enable_event,verified,verified,no terminating verifier diagnostic
+p6_pmu_disable_event,verified,verified,no terminating verifier diagnostic
+turbo_disabled,verified,verified,no terminating verifier diagnostic
+check_hw_exists,verified,verified,no terminating verifier diagnostic
+knc_pmu_enable_event,verified,verified,no terminating verifier diagnostic
+knc_pmu_disable_event,verified,verified,no terminating verifier diagnostic
+msr_set_bit,incomplete,verified,no terminating verifier diagnostic
+check_x2apic,verified,verified,no terminating verifier diagnostic
+native_read_msr_safe,verified,verified,no terminating verifier diagnostic
+__rdmsr_safe_on_cpu,verified,verified,no terminating verifier diagnostic
+msr_clear_bit,incomplete,verified,no terminating verifier diagnostic
+init_ia32_feat_ctl,verified,verified,no terminating verifier diagnostic
+apic_is_x2apic_enabled,verified,verified,no terminating verifier diagnostic
+p4_pmu_disable_event,verified,verified,no terminating verifier diagnostic
+__wrmsr_safe_on_cpu,verified,verified,no terminating verifier diagnostic
+check_msr,verified,verified,no terminating verifier diagnostic
+intel_set_max_freq_ratio,verified,verified,no terminating verifier diagnostic
+perf_msr_probe,rejected,rejected,R7 invalid mem access 'scalar'
+slv_set_max_freq_ratio,verified,verified,no terminating verifier diagnostic
+skx_set_max_freq_ratio,verified,verified,no terminating verifier diagnostic
+amd_get_mmconfig_range,verified,verified,no terminating verifier diagnostic
+lpit_read_residency_counter_us,verified,verified,no terminating verifier diagnostic
+knl_set_max_freq_ratio,verified,verified,no terminating verifier diagnostic
+native_write_msr_safe,verified,verified,no terminating verifier diagnostic
+core_set_max_freq_ratio,verified,verified,no terminating verifier diagnostic
