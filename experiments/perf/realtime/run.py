@@ -4,10 +4,12 @@ The short Native pilot tests the workload plumbing. Pairs alternate boot order
 and retain every per-thread maximum; sampled attribution is a separate phase.
 """
 import argparse
+import ast
 import csv
 import gzip
 import json
 import os
+import re
 from pathlib import Path
 import statistics
 import subprocess
@@ -71,9 +73,13 @@ def execute(tree, output, image, config, seconds, files, script, sampled=False, 
     output.mkdir(parents=True, exist_ok=True)
     subprocess.run(['bash', '-n'], input=script, text=True, check=True)
     (output/'launch.sh').write_text(script)
+    boot_image = tree/'inputs'/(image+'.bzImage')
+    boot_stat = boot_image.stat()
     (output/'configuration.json').write_text(json.dumps(dict(
         requested_rung=json.loads((tree/'inputs/measurement.json').read_text()).get('measurement_rung'),
-        requested_kernel_config=(tree/'kernel.config').read_text()), indent=2)+'\n')
+        requested_kernel_config=(tree/'kernel.config').read_text(),
+        selected_boot_image=dict(path=str(boot_image), bytes=boot_stat.st_size,
+                                 mtime_ns=boot_stat.st_mtime_ns)), indent=2)+'\n')
     record_inputs(tree, output, config['host_cpus'], extra=(HERE/'config.json', Path(__file__), *files.values()))
     stop, started = threading.Event(), threading.Event()
     rips, pinned = [], []
@@ -157,22 +163,65 @@ def collect(tree, applications, output, image, config, seconds, sampled=False, t
     return metrics
 
 
-def collect_ros2(tree, applications, output, image, config):
+def ros2_metrics(output, image):
+    """Read standard ROS tool outputs without replaying the guest workload."""
+    run = output/'run'
+    statuses = {}
+    for name in ('spawner', 'controller-manager', 'robot-description', 'controllers', 'command', 'position'):
+        path = run/(name+'.rc.gz')
+        statuses[name] = int(read(run, name+'.rc')) if path.is_file() else None
+    metrics = dict(image=image, workload='ros2_control', simulated_hardware=True,
+                   requested_update_rate_hz=1000, statuses=statuses, raw=str(output))
+    if (run/'controllers.txt.gz').is_file():
+        metrics['controllers'] = {fields[0]: fields[-1] for line in read(run, 'controllers.txt').splitlines()
+                                  if len(fields := line.split()) >= 3}
+    if (run/'position.txt.gz').is_file():
+        text = read(run, 'position.txt')
+        for line in text.splitlines():
+            if line.startswith('array('):
+                call = ast.parse(line, mode='eval').body
+                metrics['observed_joint_positions'] = ast.literal_eval(call.args[1])
+        lost = re.findall(r'total count:\s*(\d+)', text)
+        metrics['reported_lost_state_messages'] = max(map(int, lost), default=0)
+    if (run/'frequency.txt.gz').is_file():
+        text = read(run, 'frequency.txt')
+        metrics['reported_joint_state_rates_hz'] = list(map(float, re.findall(r'average rate:\s*([\d.]+)', text)))
+        gaps = re.findall(r'max:\s*([\d.]+)s', text)
+        metrics['max_reported_state_delivery_gap_ms'] = 1000*max(map(float, gaps), default=0)
+    text = read(run, 'controller-manager.txt')
+    periods = re.findall(r'loop took ([\d.]+) ms', text)
+    metrics['max_logged_overrun_loop_ms'] = max(map(float, periods), default=0)
+    metrics['interfering_load'] = (run/'database-client.rc.gz').is_file()
+    if metrics['interfering_load']:
+        for name in ('database-client', 'stress'):
+            statuses[name] = int(read(run, name+'.rc'))
+        database = parse(run, ('database',), 'postgres')
+        metrics['postgres_tps'] = database['postgres.transactions']['value']
+        metrics['postgres_p99_ms'] = database['postgres.p99']['value']
+        metrics['requested_duration_seconds'] = int(read(run, 'ros2-load-duration'))
+    return metrics
+
+
+def collect_ros2(tree, applications, output, image, config, interference=False):
     output.mkdir(parents=True, exist_ok=True)
     files = ros2_runtime_files(applications)
+    if interference:
+        files.update(application_files(applications, ('database',), 'postgres'))
+        files['usr/local/bin/stress-ng'] = applications/'stress-ng'
     libraries = output/'library-path'
     libraries.write_text(runtime_library_path(files)+'\n')
     files['ros2-library-path'] = libraries
     files['control-system.urdf'] = HERE/'control-system.urdf'
     files['ros2-control.yaml'] = HERE/'ros2-control.yaml'
     script = SETUP + '''
-export PATH=/opt/ros/kilted/bin:/usr/bin:/bin
+export PATH=/opt/ros/kilted/bin:/usr/local/bin:/usr/bin:/bin
 export PYTHONHOME=/usr
 export PYTHONPATH=/opt/ros/kilted/lib/python3.12/site-packages:/usr/lib/python3/dist-packages
 export LD_LIBRARY_PATH="$(/bin/busybox cat /ros2-library-path)"
 export AMENT_PREFIX_PATH=/opt/ros/kilted
 export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
 export ROS_DOMAIN_ID=56
+export ROS_LOG_DIR=/output/ros-logs
 /bin/busybox ln -s python3.12 /usr/bin/python3
 echo '127.0.0.1 localhost' > /etc/hosts
 ulimit -l unlimited
@@ -203,18 +252,32 @@ wait "$publisher_pid"
 echo $? > /output/robot-description.rc
 echo done > /output/done
 '''
+    if interference:
+        seconds = 10
+        database = application_launch(('database',), 'postgres', config['warmup_seconds'], seconds, 1000000)[len(SETUP):]
+        timed = next(line for line in database.splitlines()
+                     if line.startswith('pgbench ') and '/output/database.txt' in line)
+        prepare, finish = database.split(timed, 1)
+        finish = finish.replace('\necho done > /output/done\ndmesg > /output/dmesg\n', '')
+        load = prepare + f'''
+echo {seconds} > /output/ros2-load-duration
+stress-ng --cpu {config['stress_cpu_workers']} --vm {config['stress_vm_workers']} --vm-bytes {config['stress_vm_bytes']} --vm-keep --timeout {seconds+5}s --metrics-brief --verify > /output/stress.txt 2>/output/stress.stderr &
+stress_pid=$!
+{timed} &
+database_pid=$!
+'''
+        end = '''wait "$database_pid"
+echo $? > /output/database-client.rc
+wait "$stress_pid"
+echo $? > /output/stress.rc
+'''+finish
+        script = script.replace(' echo CASE_REALTIME_START', load+'\n echo CASE_REALTIME_START')
+        script = script.replace(' echo CASE_REALTIME_END', end+'\n echo CASE_REALTIME_END')
     execute(tree, output, image, config, 2, files, script, timeout_seconds=90)
-    run = output/'run'
-    statuses = {name: int(read(run, name+'.rc')) for name in
-                ('spawner', 'controller-manager', 'robot-description')}
-    for name in ('controllers', 'command', 'position'):
-        path = run/(name+'.rc.gz')
-        statuses[name] = int(read(run, name+'.rc')) if path.is_file() else None
-    metrics = dict(image=image, workload='ros2_control', simulated_hardware=True,
-                   requested_update_rate_hz=1000, statuses=statuses, raw=str(output))
+    metrics = ros2_metrics(output, image)
     (output/'metrics.json').write_text(json.dumps(metrics, indent=2)+'\n')
-    if any(status != 0 for status in statuses.values()):
-        raise RuntimeError('ROS 2 startup/dataflow failed: '+str(statuses))
+    if any(status != 0 for status in metrics['statuses'].values()):
+        raise RuntimeError('ROS 2 startup/dataflow failed: '+str(metrics['statuses']))
     return metrics
 
 
@@ -225,15 +288,19 @@ def main():
     parser.add_argument('--run', required=True)
     parser.add_argument('--pilot-image', choices=('native', 'aot'), default='native')
     parser.add_argument('--pilot-sample', action='store_true')
-    parser.add_argument('phase', choices=('pilot', 'tools-pilot', 'ros2-pilot', 'pairs', 'attribute'))
+    parser.add_argument('phase', choices=('pilot', 'tools-pilot', 'ros2-pilot', 'ros2-load-pilot', 'ros2-report', 'pairs', 'attribute'))
     args = parser.parse_args()
     config = json.loads((HERE/'config.json').read_text())
-    os.sched_setaffinity(0, set(config['host_cpus']))
     raw = args.tree/'raw/realtime'/args.run
+    if args.phase == 'ros2-report':
+        print(json.dumps(ros2_metrics(raw/('pilot-'+args.pilot_image), args.pilot_image)))
+        return
+    os.sched_setaffinity(0, set(config['host_cpus']))
     raw.mkdir(parents=True, exist_ok=True)
     (raw/'config.json').write_text(json.dumps(config, indent=2)+'\n')
-    if args.phase == 'ros2-pilot':
-        print(json.dumps(collect_ros2(args.tree, args.applications, raw/('pilot-'+args.pilot_image), args.pilot_image, config)))
+    if args.phase in ('ros2-pilot', 'ros2-load-pilot'):
+        print(json.dumps(collect_ros2(args.tree, args.applications, raw/('pilot-'+args.pilot_image), args.pilot_image, config,
+                                     interference=args.phase == 'ros2-load-pilot')))
         return
     if args.phase in ('pilot', 'tools-pilot'):
         print(json.dumps(collect(args.tree, args.applications, raw/('pilot-'+args.pilot_image), args.pilot_image, config, 2,
