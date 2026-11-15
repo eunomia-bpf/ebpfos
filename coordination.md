@@ -764,3 +764,14 @@ These are focused labels, not an additive image total. Further CPU families
 await the current isolation verify-only histogram/membership from VERIFIED;
 next work uses its largest recoverable classes. No Native rebuild is needed
 for readers of this completed ec59 base. All raw remains.
+
+KOPS 2026-11-15 08:23 UTC takes the existing refusal-report CLI integration:
+only tools/eval/refusals.py main/help and the current normal-census fixture
+inside tools/eval/test_measure.py. The observed CLI ignores --census when
+--tree is supplied; it reads image loads instead of the requested normal
+verification outcomes. Reuse refusal_histogram(census=...), keep the default
+image-only route unchanged, and name the normal-census source in its report.
+Extend the existing fixture rather than adding another unit test. No guest,
+measurement count definition, admission policy or new report pipeline changes.
+This lets VERIFIED publish the requested histogram from its census through
+an existing command; KOPS does not initiate the full measurement.
