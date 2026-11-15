@@ -17,86 +17,6 @@ from tools.aot.outputs import replace_if_changed, write_if_changed
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def stock(source_repository, tree, native_config, revision, raw, *, seed, jobs=None, pahole=None):
-    """Build an upstream stock baseline in its shared configuration tree.
-
-    Source is an immutable git archive from the existing object database.
-    Seed with existing Native build products on independent inodes, then let
-    ordinary Kbuild own source/config/command changes. No producer pass is injected.
-    """
-    from tools.aot.outputs import write_if_changed
-    tree, raw = Path(tree).resolve(), Path(raw).resolve()
-    source, work = tree/'kernel', tree/'build'
-    for folder in (tree, raw, source, work):
-        folder.mkdir(parents=True, exist_ok=True)
-    def command(label, arguments, **kwargs):
-        with (raw/(label+'.log')).open('w') as log:
-            subprocess.run(list(map(str, arguments)), stdout=log,
-                           stderr=subprocess.STDOUT, check=True, **kwargs)
-    marker = tree/'source.commit'
-    if not marker.is_file():
-        present = subprocess.run(['git', '-C', str(source_repository), 'cat-file',
-                                  '-e', revision+'^{commit}'], capture_output=True)
-        if present.returncode:
-            command('stock-source-fetch', ['git', '-C', source_repository,
-                    'fetch', '--no-tags', '--depth=1', 'origin', revision])
-        with (raw/'stock-source-archive.log').open('w') as log:
-            archive = subprocess.Popen(['git', '-C', str(source_repository),
-                'archive', '--format=tar', revision], stdout=subprocess.PIPE, stderr=log)
-            subprocess.run(['tar', '-x', '-C', source], stdin=archive.stdout,
-                           stdout=log, stderr=log, check=True)
-            archive.stdout.close()
-            if archive.wait():
-                raise subprocess.CalledProcessError(archive.returncode, archive.args)
-        write_if_changed(marker, revision+chr(10))
-    seeded = tree/'build.seed'
-    if not seeded.is_file():
-        command('stock-seed', ['cp', '-a', '--reflink=auto', str(Path(seed).resolve())+'/.', work])
-        write_if_changed(seeded, str(Path(seed).resolve())+chr(10))
-    # git archive preserves upstream times. When adopting Native build
-    # products, changed stock sources must instead be newer than the copied
-    # targets, just as files changed by a Git checkout are. Equal files keep
-    # their time; Kbuild owns the resulting dependency traversal.
-    transition = tree/'source.seed'
-    if not transition.is_file():
-        import filecmp
-        original = Path(seed).resolve().parent/'kernel'
-        for path in source.rglob('*'):
-            peer = original/path.relative_to(source)
-            if path.is_file() and not path.is_symlink() and (
-                    not peer.is_file() or not filecmp.cmp(path, peer, shallow=False)):
-                path.touch()
-        write_if_changed(transition, str(original)+chr(10))
-    requested = tree/'kernel.config'
-    write_if_changed(requested, Path(native_config).read_text())
-    write_if_changed(work/'.config', requested.read_text())
-    jobs = len(os.sched_getaffinity(0)) if jobs is None else jobs
-    make = ['make', '-C', str(source), 'O='+str(work), 'LLVM=-18', '-j'+str(jobs)]
-    if pahole is not None:
-        make.append('PAHOLE='+str(pahole))
-    environment = dict(os.environ, SOURCE_DATE_EPOCH='0',
-        KBUILD_BUILD_TIMESTAMP='1970-01-01 00:00:00 +0000', KBUILD_BUILD_USER='ebpfos',
-        KBUILD_BUILD_HOST='ebpfos', KBUILD_BUILD_VERSION='1')
-    command('stock-olddefconfig', [*make, 'olddefconfig'], env=environment)
-    command('stock-build', [*make, 'bzImage', 'vmlinux'], env=environment)
-    inputs = tree/'inputs'
-    inputs.mkdir(exist_ok=True)
-    _refresh(work/'arch/x86/boot/bzImage', inputs/'stock.bzImage')
-    _refresh(work/'vmlinux', inputs/'stock.vmlinux')
-    _refresh(work/'.config', inputs/'kernel.config')
-    import difflib
-    (raw/'stock-config.diff').write_text(''.join(difflib.unified_diff(
-        Path(native_config).read_text().splitlines(True),
-        (work/'.config').read_text().splitlines(True), fromfile='current Native',
-        tofile='upstream stock')))
-    (raw/'stock-build.json').write_text(json.dumps(dict(source_revision=revision,
-        source=str(source), build=str(work), command=make,
-        readahead_recipe=(work/'mm/.readahead.o.cmd').read_text(),
-        compiler=subprocess.check_output(['clang-18','--version'], text=True),
-        linker=subprocess.check_output(['ld.lld-18','--version'], text=True)), indent=2)+chr(10))
-    return inputs/'stock.bzImage'
-
-
 def compile_pass(source, output, *, plugin=True, libraries=('core', 'passes'), extra_flags=()):
     """Compatibility for retained jobs; the shared toolchain owns compilation."""
     name = Path(source).stem.replace('_', '-')
@@ -299,13 +219,8 @@ def build(source, work, inputs, config, **options):
 
 
 def _build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=False,
-          function_pass=None, pahole=None, native_ir=None, native_only=False, stage=None):
-    # `stage` is a candidate destination: the three products are written there and
-    # `inputs/` is left as it was, so a candidate that fails its boot never replaces
-    # the installed image. Installing is a separate step after that boot.
+          function_pass=None, pahole=None, native_ir=None, native_only=False):
     source, work, inputs = (Path(p).resolve() for p in (source, work, inputs))
-    products = Path(stage).resolve() if stage else inputs
-    products.mkdir(parents=True, exist_ok=True)
     work.mkdir(parents=True, exist_ok=True)
     inputs.mkdir(parents=True, exist_ok=True)
     plugin = Path(function_pass).resolve() if function_pass else inputs/'init-sections.so'
@@ -475,11 +390,9 @@ def _build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fal
         subprocess.run([*link_make, 'LD='+str(ROOT/'tools/aot/ld.py'),
                         'bzImage', 'vmlinux'], env=env, check=True)
         counts = json.loads((inputs/'counts.json').read_text())
-    # The products land in `products`, which is `inputs/` unless a candidate stage was
-    # named. An install step copies them into `inputs/` only after the candidate boots.
-    replace_if_changed(work/'vmlinux', products/'aot.vmlinux')
-    replace_if_changed(work/'arch/x86/boot/bzImage', products/'aot.bzImage')
-    replace_if_changed(work/'.config', products/'kernel.config')
+    replace_if_changed(work/'vmlinux', inputs/'aot.vmlinux')
+    replace_if_changed(work/'arch/x86/boot/bzImage', inputs/'aot.bzImage')
+    replace_if_changed(work/'.config', inputs/'kernel.config')
     return counts
 
 
@@ -499,16 +412,11 @@ def main():
                         help='retain the full-LTO optimized source used for the native machine code')
     parser.add_argument('--native-only', action='store_true',
                         help='capture the native baseline without an identity AOT relink')
-    parser.add_argument('--stage', type=Path,
-                        help='write the image products to this candidate directory instead of '
-                             'inputs/, so a candidate that fails its boot never replaces the '
-                             'installed image; an install step copies it in after the boot')
     args = parser.parse_args()
     print(json.dumps(build(args.kernel_source, args.work, args.inputs, args.config,
                            jobs=args.jobs, manifest=args.manifest, link_only=args.link_only,
                            function_pass=args.function_pass, pahole=args.pahole,
-                           native_ir=args.native_ir, native_only=args.native_only,
-                           stage=args.stage)))
+                           native_ir=args.native_ir, native_only=args.native_only)))
 
 
 if __name__ == '__main__':

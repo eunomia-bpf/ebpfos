@@ -307,21 +307,6 @@ special-imagecost:
 special-imagecost-summary:
 	$(PYTHON) $(SPECIAL_SOURCE)/measure4.py --tree $(T) --run $(SPECIAL_IMAGECOST_RUN) summarize
 
-# Scoped policy evaluation uses the existing compiled image and upstream stock.
-POLICY_RUN ?= current
-POLICY_SOURCE := experiments/usecases/uc1-specialized/e4-policy/run.py
-.PHONY: special-policy-prepare special-policy-stock special-policy-witness special-policy-measure special-policy-summary
-special-policy-prepare: $(IN)/native.btf $(IN)/native-callable-symbols.txt
-	$(PYTHON) $(POLICY_SOURCE) --tree $(T) --run $(POLICY_RUN) prepare
-special-policy-stock:
-	$(PYTHON) $(POLICY_SOURCE) --tree $(T) --run $(POLICY_RUN) stock
-special-policy-witness:
-	$(PYTHON) $(POLICY_SOURCE) --tree $(T) --run $(POLICY_RUN) witness
-special-policy-measure:
-	$(PYTHON) $(POLICY_SOURCE) --tree $(T) --run $(POLICY_RUN) measure
-special-policy-summary:
-	$(PYTHON) $(POLICY_SOURCE) --tree $(T) --run $(POLICY_RUN) summarize
-
 # A fresh verifier census reuses the existing lowered corpus. Only Native and
 # changed native BTF bindings can precede it; the units target is never run.
 .PHONY: verified-inputs verified-census verified-reload verified-lower
@@ -556,38 +541,16 @@ $(IN)/measurement.json: $(IN)/export/bound-manifest.json $(IN)/inventory.stamp $
 # link does.
 LINK_CODE := tools/aot/build.py tools/aot/ld.py tools/aot/link.py tools/aot/replace.py tools/aot/elf.py \
   tools/aot/btf.py tools/aot/btf_ids.c tools/aot/x86.py tools/aot/alternatives.py tools/aot/native_sections.py
-# A candidate never replaces a booting image without booting first. The link writes
-# its three products into the job's own raw folder, a boot there must pass, and only
-# then do they land in inputs/. A failed candidate leaves inputs/ as it was and stays
-# in raw (raw is never deleted), so a broken link cannot take away the image that
-# boots - which is what happened on 2026-11-13 and stopped every boot measurement for
-# seventeen hours (coordination.md, 2026-11-14). `touch` keeps make's view of the
-# target in step with the installed file.
-#
-# CANDIDATE_STAGE= (empty) links straight into inputs/ and boots nothing, the old
-# behaviour, for a caller that wants the image without a boot (a link-only rebuild on
-# a busy host).
-CANDIDATE_STAGE = $(RAW)/aot-candidate
-CANDIDATE_BOOT = $(RAW)/aot-candidate-boot
-ifeq ($(CANDIDATE_STAGE),)
+# The link writes its three products straight into inputs/: one image at any time
+# (operator: "任何时候只允许一个镜像和一个底座", "不能有多个编译产物"). The boot is the
+# separate B target below; a link that fails to boot is rebuilt in place, and its
+# boot log and receipt stay in raw/.
 aot: export $(IN)/aot.vmlinux
 $(IN)/aot.vmlinux: $(IN)/export/bound-manifest.json $(IN)/native.o $(IN)/native.vmlinux $(T)/kernel.config \
     $(T)/pahole $(LINK_CODE)
 	PAHOLE_BINARY=$(T)/pahole $(PYTHON) -m tools.aot.build --kernel-source $(T)/kernel --work $(T)/build \
 	  --inputs $(IN) --config $(T)/kernel.config --manifest $(IN)/export/bound-manifest.json \
 	  --pahole scripts/pahole-globals.sh --link-only --jobs $(JOBS)
-else
-aot: export $(IN)/aot.vmlinux
-$(IN)/aot.vmlinux: $(IN)/export/bound-manifest.json $(IN)/native.o $(IN)/native.vmlinux $(T)/kernel.config \
-    $(T)/pahole $(LINK_CODE) tools/aot/candidate.py
-	PAHOLE_BINARY=$(T)/pahole $(PYTHON) -m tools.aot.build --kernel-source $(T)/kernel --work $(T)/build \
-	  --inputs $(IN) --config $(T)/kernel.config --manifest $(IN)/export/bound-manifest.json \
-	  --pahole scripts/pahole-globals.sh --link-only --jobs $(JOBS) --stage $(CANDIDATE_STAGE)
-	$(PYTHON) -m tools.aot.candidate boot --stage $(CANDIDATE_STAGE) --raw $(CANDIDATE_BOOT)
-	$(PYTHON) -m tools.aot.candidate install --stage $(CANDIDATE_STAGE) --inputs $(IN) \
-	  --raw $(CANDIDATE_BOOT)
-	touch $@
-endif
 
 # B: compare the AOT image's boot with native. A boot is an observation, so
 # every request runs it again. The report goes to the configuration's own
