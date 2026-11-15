@@ -23,7 +23,6 @@ REPORTING_ONLY=frozenset({'tools/eval/whole_image/linked_coverage.py',
     'tools/eval/whole_image/scope_rank.py',
     'tools/eval/whole_image/scope_interval.py',
     'tools/eval/whole_image/scope_failures.py',
-    'tools/eval/whole_image/retire_eval_raw.py',
     'tools/eval/whole_image/scheduler_current_gap.py',
     'tools/eval/whole_image/headline_changes.py',
     'tools/eval/whole_image/headline_attribution.py',
@@ -42,8 +41,7 @@ REPORTING_ONLY=frozenset({'tools/eval/whole_image/linked_coverage.py',
     'tools/eval/whole_image/context_admit.py',
     'tools/eval/whole_image/context_report.py',
     'tools/eval/whole_image/context_finish.py',
-    'tools/eval/whole_image/context_retire.py',
-    'tools/eval/whole_image/retire_open_intermediates.py'})
+    'tools/eval/whole_image/context_retire.py'})
 
 def compiler_entries(data):
     relevant=[]
