@@ -334,6 +334,12 @@ kops-source-ranking:
 kprog-install:
 	$(PYTHON) -m tools.eval.whole_image.kprog --archives $(RAW)/kprog-archives
 
+.PHONY: kops-operation-inputs
+kops-operation-inputs:
+	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
+	  --operation-inputs $(RAW)/kops-source-ranking-$(KOPS_RUN) \
+	  --output $(RAW)/kops-operation-inputs-$(KOPS_RUN) $(if $(KOPS_FAMILY),--family $(KOPS_FAMILY))
+
 .PHONY: kops-pool-preparation-controls
 kops-pool-preparation-controls: native tools $(T)/inputs/exporter/image_export
 	PYTHONPATH=$(CURDIR) SECTION_CENSUS_COMPILER=$(C)/census-unit \
