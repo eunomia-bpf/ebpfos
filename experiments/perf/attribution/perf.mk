@@ -50,6 +50,10 @@ perf-feature-controls: tools
 	PYTHONPATH=$(CURDIR) $(PYTHON) -c "from tests.compiler.run_case import configured; configured('tools/componentizer/sections/test.py')"
 	PYTHONPATH=$(CURDIR) $(PYTHON) -c "from tests.compiler.run_case import configured; configured('tools/componentizer/sections/test_alternative.py')"
 
+.PHONY: perf-address-model-controls
+perf-address-model-controls: tools
+	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q tools/aot/test_census.py -k test_source_pic_setting_survives_aot_packaging
+
 # Observe the failed candidate with early console and stopped CPU registers.
 # The shared guest runner prepares its initramfs; the image is read in place.
 PERF_BOOT_IMAGE ?= $(T)/raw/aot-candidate/aot.bzImage

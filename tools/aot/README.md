@@ -61,6 +61,11 @@ function BTF tag. The upstream AOT JIT emits RIP-relative address loads for
 those functions, so early C can access source globals before virtual mappings
 are installed. Literal integers and explicit assembly relocations keep their
 original meaning. This changes exported code only.
+The source Kernel code model is likewise carried as `aot:kernel-code-model`:
+ordinary symbolic addresses use PC32 RIP-relative LEA within its negative
+2 GiB range. Non-PIC weak references retain absolute materialization. This
+shortens address formation without combining memory operations or changing
+instruction landing points.
 
 Prepare AOT source with `batch_units --native-pointer-results` before
 optimization. Its module flag keeps pointer results in the native ABI through

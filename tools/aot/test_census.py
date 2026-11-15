@@ -759,14 +759,15 @@ long boot(long a, long b, long c, long d, long e, long f) {
     subprocess.run(['llvm-diff-18', bound, repeated], check=True)
 
 
-@pytest.mark.parametrize('pic', [False, True])
-def test_source_pic_setting_survives_aot_packaging(tmp_path, pic):
+@pytest.mark.parametrize('pic,model', [(False, 'small'), (False, 'kernel'), (True, 'small')])
+def test_source_pic_setting_survives_aot_packaging(tmp_path, pic, model):
     source = tmp_path/'pic.c'
     source.write_text('extern long value; long address(void) { return (long)&value; }\n')
-    before, after = tmp_path/'before.bc', tmp_path/'after.bc'
-    subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g',
-                    '-fPIC' if pic else '-fno-pic', '-emit-llvm', '-c',
-                    source, '-o', before], check=True)
+    native, before, after = tmp_path/'native.bc', tmp_path/'before.bc', tmp_path/'after.bc'
+    subprocess.run(['clang-18', '-target', 'x86_64-linux-gnu', '-O2', '-g',
+                    '-fPIC' if pic else '-fno-pic', '-mcmodel='+model,
+                    '-emit-llvm', '-c', source, '-o', native], check=True)
+    subprocess.run([toolchain.path('inlineasm-retarget'), native, before], check=True)
     subprocess.run([build('../aot/census_unit.cpp'), before, 'address', after], check=True)
     # Reusing an ABI-restored module also reuses its BTF annotation tuples.
     # Repackaging must retain the source code model and its existing tag.
@@ -775,11 +776,13 @@ def test_source_pic_setting_survives_aot_packaging(tmp_path, pic):
     text = subprocess.check_output(['llvm-dis-18', repeated, '-o', '-'], text=True)
     assert ('aot:pic' in text) == pic
     assert text.count('!"aot:pic"') == int(pic)
+    assert text.count('!"aot:kernel-code-model"') == int(model == 'kernel')
     obj = tmp_path/'program.o'
     subprocess.run(['llc-18', '-filetype=obj', repeated, '-o', obj], check=True)
     btf = tmp_path/'program.btf'
     subprocess.run(['llvm-objcopy-18', '--dump-section=.BTF='+str(btf), obj], check=True)
     assert (b'aot:pic\0' in btf.read_bytes()) == pic
+    assert (b'aot:kernel-code-model\0' in btf.read_bytes()) == (model == 'kernel')
 
 
 def test_register_entry_and_callable_view_keep_distinct_contracts(tmp_path):

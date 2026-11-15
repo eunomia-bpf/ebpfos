@@ -23,6 +23,7 @@
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Support/JSON.h"
 #include "llvm/Support/MemoryBuffer.h"
+#include "llvm/Support/CodeGen.h"
 #include "llvm/Transforms/IPO/GlobalDCE.h"
 #include "llvm/Transforms/IPO/StripSymbols.h"
 #include "llvm/Transforms/Utils/Cloning.h"
@@ -82,8 +83,12 @@ static void setFunctionTag(Function &function, StringRef value, bool present,
 }
 
 static void retainPositionIndependence(Module &module) {
-  if (module.getPICLevel() == PICLevel::NotPIC) return;
-  for (Function &function : module) setFunctionTag(function, "aot:pic", true);
+  const bool pic = module.getPICLevel() != PICLevel::NotPIC;
+  const bool kernel = module.getCodeModel() == CodeModel::Kernel;
+  for (Function &function : module) {
+    if (pic) setFunctionTag(function, "aot:pic", true);
+    if (kernel) setFunctionTag(function, "aot:kernel-code-model", true);
+  }
 }
 
 // A lifted register function is a C-callable view of assembly. Its C callers
