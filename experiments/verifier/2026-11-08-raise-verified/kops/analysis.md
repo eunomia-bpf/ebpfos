@@ -2144,3 +2144,34 @@ model and all expected outcomes stay unchanged. This branch is fixture input
 setup, not generated product code. The loop requested publication: kernel
 `dbbe4b477` was pushed after the fixed sample passed, then parent `41ca47d3c7`.
 That publication carries this explicitly incomplete operation-family proof.
+
+Job 672 passed all 18 exchange expectations (11 verified, seven rejected)
+in four seconds, then all 12 typed-exchange expectations (ten verified,
+two rejected) in 18 seconds. The same expected labels are retained after
+the two positive fixtures establish their nonnull input. Job 673 completed
+in 52 seconds: 136 forms, 88 normal admissions and 48 rejections, with all
+180,224 status-zero CPU comparisons matching Native. Each new recovery form
+has 2,048 actual comparisons; all previous 133 form statuses are unchanged.
+Thirty constrained forms contain all 61,440 observed returns. The other
+58 admitted forms, including these three, are unconstrained and receive no
+precision credit. There are zero excluded returns, invocation failures or
+Native mismatches. These new CPU cases cover normal comparison success,
+mismatch and preservation of the error register's high lane, not an actual
+fault or all intermediate states. The generated bounded-return table is
+`recovery-exchange-claims-20261115.csv`.
+
+Job 674 completed the retained opcode partition in four seconds: the one
+available definition still rejects at record 10512. Its actual subprogram
+trace reaches that point with the target address in R5 as scalar after a
+user-address clamp; no writable pointer capability follows from that clamp.
+The ordinary typed write boundary remains intact. This is zero new source
+admissions, not a missing CPU comparison. The generated before/after tables
+retain that outcome. The other three source candidates lack retained objects
+in this partition and receive no load verdict. Raw data is preserved under
+`raw/steps-kops-will-rmw-recovery-nonnull-*`,
+`raw/kops-fidelity-will-rmw-recovery-nonnull-20261115/`,
+`raw/kops-will-rmw-recovery-nonnull-soundness-20261115/`, and
+`raw/kops-recovery-exchange-subset-will-rmw-recovery-nonnull-20261115/`.
+All use kernel `dbbe4b477`; the earlier fixed-38 confirmation is job 668.
+These are focused verifier and CPU guests; no AOT workload boot or image-wide
+number is implied. Actual-fault CPU and complete family obligations stay open.

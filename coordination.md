@@ -488,3 +488,17 @@ stillnullable (mem_or_null sz8); initialized-stackpositive and allnewnegative
 expectations pass. Fixing fixture input-null setup only, preserving kernel
 model/expectedoutcomes. Typed12/669CPU/670source have not run after668failure.
 Published fixed-sample pass is separate from pending family/CPU proof.
+
+### KOPS local RMW recovery proof complete, 2026-11-15
+
+672:exchange18allmatch(11v7r),typed12allmatch(10v2r); 673:136forms88normal
+admissions48rejections,180224successfulNative-equalCPUcomparisons,30constrained
+61440containedreturns58unconstrained,0exclusions/invocationfailures. New3forms
+2048actualsamples each, allprior133statusesunchanged. Exact bounded-return
+labels/control receipt are committed in the KOPS experiment. No actual-fault
+CPU or full-family claim follows. 674 retainedCMPXCHG32partition remains0/1:
+R5targetscalarafteruseraddressclamp before record10512; typedwriteauthority
+is preserved. Same4sourcecandidates/1retained,other3notloaded. Kerneldbbe4b477
+andparentda3dbd93cf alreadypublished after668fixed38pass. VERIFIED can consume
+these focusedlabels; fullimagecounts and exactphobosmatchedcohort remainowner
+measurement work. No AOT image or workload boot from KOPS.

@@ -1,0 +1,2 @@
+function,before,after,first_diagnostic
+futex_lock_pi_atomic,rejected,rejected,invalid func unknown#10512

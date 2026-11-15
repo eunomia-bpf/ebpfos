@@ -157,3 +157,7 @@ d33dba43bd,786,rep_prepared_intersection_movsq,81,,0,75,6,0,28,zero gains; no pr
 3f631dde3,will-666,retained_recovery_exchange_before,1,,0,1,0,0,5,4sourcecandidates1retained;IMM_REG17localrecoveryunknown10512
 dbbe4b477,will-668,fixed_source_controls,38,18,18,20,0,0,51,pass;soleNativeupdate691secondsincludingwaitfor667
 dbbe4b477,will-668,recovery_exchange_controls_initial,18,11,9,9,0,0,38,2typedpositivesrejectednullableinput;other16expectationsmatch;typed12notrun
+dbbe4b477,will-672,recovery_exchange_controls_after,18,11,11,7,0,0,4,pass;nonnullfixturepositivesfixed;sameexpectations
+dbbe4b477,will-672,typed_exchange_controls,12,10,10,2,0,0,18,pass
+dbbe4b477,will-673,recovery_exchange_cpu_claims,136,,88,48,0,0,52,180224successfulNative-equalCPUcomparisons;30constrained61440returnscontained58unconstrained;0exclusions/invocationfailures;new3forms2048samples each
+dbbe4b477,will-674,retained_recovery_exchange_after,1,,0,1,0,0,4,unchangedfirstnative10512;incomingtargetaddressscalar;notimagecount

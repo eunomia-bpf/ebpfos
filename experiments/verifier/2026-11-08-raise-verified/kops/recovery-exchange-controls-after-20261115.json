@@ -1,0 +1,42 @@
+{
+  "expected": [
+    "verified",
+    "verified",
+    "verified",
+    "verified",
+    "verified",
+    "verified",
+    "verified",
+    "rejected",
+    "rejected",
+    "verified",
+    "verified",
+    "verified",
+    "rejected",
+    "rejected",
+    "rejected",
+    "verified",
+    "rejected",
+    "rejected"
+  ],
+  "actual": [
+    "verified",
+    "verified",
+    "verified",
+    "verified",
+    "verified",
+    "verified",
+    "verified",
+    "rejected",
+    "rejected",
+    "verified",
+    "verified",
+    "verified",
+    "rejected",
+    "rejected",
+    "rejected",
+    "verified",
+    "rejected",
+    "rejected"
+  ]
+}
