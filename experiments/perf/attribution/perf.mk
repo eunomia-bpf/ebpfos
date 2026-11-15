@@ -52,7 +52,7 @@ perf-feature-controls: tools
 
 .PHONY: perf-address-model-controls
 perf-address-model-controls: tools
-	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q tools/aot/test_census.py -k test_source_pic_setting_survives_aot_packaging
+	PYTHONUSERBASE=/workspaces/.agent-state/python PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q tools/aot/test_census.py -k test_source_pic_setting_survives_aot_packaging
 
 .PHONY: perf-address-model-export
 perf-address-model-export: native tools $(T)/inputs/exporter/image_export
