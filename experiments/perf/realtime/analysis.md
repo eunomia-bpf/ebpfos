@@ -95,9 +95,20 @@ hide these limitations.
 
 The primary result still needs a complete alternating ten-pair run with
 the owner-restored matching isolation base and image, and separate attribution.
-Job 1045 is queued after CORE's isolation build/boot job 1035 and successful
-Native pilots. Future configuration writers are held in their existing queue
-order until the timing window finishes; no running job was paused.
+Job 1045 did not start: its dependency, CORE's isolation build/boot job 1035,
+failed during final AOT linking at 11:07:02 UTC. The undefined symbol is
+`__aot_pool_0_32859_7`, referenced by the exported `__aa_lookupn_ns` body.
+The current prepared sidecar defines that symbol, while the retained export
+sidecar defines `__aot_pool_0_32855_7`. Both sidecars are 704 bytes, and the
+stale export's timestamp is newer than the current producer's. Thus the
+collector's size/time reuse shortcut selected different allocation bindings.
+The repair uses the existing complete-byte comparison and atomic output
+publisher once per source pool. The existing collector/linker regression now
+exercises an older, equally sized current pool with a retained program label;
+the fixed source controls run before the shared-tool change is pushed.
+Job 1054 stopped before tests because the host lacked pytest; the declared
+test dependencies were installed, and job 1055 retries the controls. These
+failures establish neither a new guest timing result nor a paired ratio.
 There is no Native/AOT cost ratio for this checkpoint and no new use-case
 specialization gain. The prior complete application ratios stay unchanged.
 
