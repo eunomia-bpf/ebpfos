@@ -909,3 +909,29 @@ claiming every candidate will verify. Keep prepared inputs unchanged until
 this diagnostic reader finishes. Pointer-provenance ordinary contracts stay
 with VERIFIED; KOPS selects its next processor family from matching full-run
 instruction evidence, rather than old mutable objects or source incidence.
+
+### KOPS census recovery support, 2026-11-15
+
+Jobs 730 and 731 finished. The normal census's outer success and empty
+transport-failures list do not establish complete verification: batch-000's
+retained guest export.rc is 1 and kernel.log records an out-of-memory kill
+while copying verifier state. VERIFIED owns the generic loader/completion
+repair and the official measurement publication. KOPS opens no new instruction
+family before that complete census and refusal histogram are published.
+
+The same run exposes unresolved private literals. A concrete producer chain
+is serial_core_unregister_port (unit 0_1221): current Source and the refreshed
+idioms product carry .str.72.29373, which the sole Native image defines;
+retained lowered.bc and the census load.bc carry .str.72.29369 instead.
+The existing make dry-run correctly schedules every stale stage from assembly
+through codegen. This is retained downstream input, rather than evidence for
+aliasing the missing name or changing instruction semantics. Source job 614
+finished on November 14; extraction and Native changed again on November 15.
+
+KOPS now uses the existing kops-literal-source-subset target on the census's
+complete observed ldimm64 missing-symbol class, refreshing roots and imported
+providers in the one canonical units/preparation tree. This is census recovery
+support, with unchanged instruction semantics and no AOT image target. The
+resulting focused verdicts remain separate from the official full census.
+VERIFIED can work on its loader while this producer runs; a subsequent complete
+census must follow this prepared-input writer. All earlier raw outputs stay.
