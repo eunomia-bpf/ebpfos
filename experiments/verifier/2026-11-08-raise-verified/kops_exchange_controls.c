@@ -13,6 +13,10 @@ KOPS_ENTRY u64 kops_control(struct kops_value *input, u64 index)
 #endif
 {
     u64 previous = index, error = 0;
+#if CASE == 10 || CASE == 11
+    if (!input)
+        return 0;
+#endif
 #if CASE == 13
     const void *address = &readonly_value;
 #elif CASE == 14

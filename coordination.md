@@ -481,3 +481,10 @@ runner, recorded here before editing. Current foreign VERIFIED kernel78ba825f9
 (address-word handling in check_ld_imm) is preserved. No overlap with that
 hunk. Full-width unknown outputs and unknown scalar writes include both the
 normal effect and unchanged pre-fault scalar memory; no compiled-byte rewrite.
+
+KOPS publication per Loop: kernel dbbe4b477 then parent41ca47d3c7 are pushed.
+668 Native691s/fixed38allmatch51s; exchange18has9v9r with two typed positives
+stillnullable (mem_or_null sz8); initialized-stackpositive and allnewnegative
+expectations pass. Fixing fixture input-null setup only, preserving kernel
+model/expectedoutcomes. Typed12/669CPU/670source have not run after668failure.
+Published fixed-sample pass is separate from pending family/CPU proof.

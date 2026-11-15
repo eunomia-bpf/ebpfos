@@ -2129,3 +2129,18 @@ negatives. Three shared Native/BPF processor forms cover normal comparison
 success, mismatch and a preserved high-half error value. Actual fault execution
 and intermediate-state/family completeness remain outside those CPU forms;
 no CPU result is claimed before the queued run completes.
+
+Job 668 updated the sole Native base in 691 seconds, including its wait
+behind job 667, then passed all fixed 38 expectations in 51 seconds. The
+exchange controls completed in 38 seconds but failed two positive expectations:
+new dword/qword cases enter as `mem_or_null(sz=8)` because their assembly uses
+only the incoming address; both reject with the expected ordinary nullable
+memory diagnostic. The initialized-stack recovery case passes and all five
+new negative cases reject. Actual outcomes are nine verified and nine rejected;
+`recovery-exchange-controls-initial-20261115.json` retains the mismatch.
+Typed-exchange controls and dependent jobs 669/670 did not run. The correction
+adds the missing input-null branch to the two fixture positives; the kernel
+model and all expected outcomes stay unchanged. This branch is fixture input
+setup, not generated product code. The loop requested publication: kernel
+`dbbe4b477` was pushed after the fixed sample passed, then parent `41ca47d3c7`.
+That publication carries this explicitly incomplete operation-family proof.
