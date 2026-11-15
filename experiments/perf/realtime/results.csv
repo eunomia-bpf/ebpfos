@@ -1,0 +1,13 @@
+job,configuration,phase,image,status,requested_period_us,requested_seconds,minimum_thread_cycles,observed_max_latency_us,postgres_tps,postgres_p99_ms,limit,raw
+1021,userspace-base,application-build,,passed,,,,,,,static cyclictest and stress-ng built; no guest,/workspaces/store/trees/edit-loop-native/raw/steps-realtime-tools-20261115
+1022,02-network,full-pilot,native,failed,,,,,,,Native guest reached initdb; missing snowball_create.sql,/workspaces/store/trees/edit-loop-native/raw/realtime/20261115-realtime-pilot/pilot-native
+1023,userspace-base,postgres-build,,failed,,,,,,,no-pie link flag conflicted with standard shared extensions,/workspaces/store/trees/edit-loop-native/raw/steps-realtime-postgres-20261115
+1024,userspace-base,postgres-build,,passed,,,,,,,standard PostgreSQL server and extension install; no guest,/workspaces/store/trees/edit-loop-native/raw/steps-realtime-postgres2-20261115
+1025,02-network,host-preparation,,failed,,,,,,,dependency resolver treated static client as dynamic; no guest,/workspaces/store/trees/edit-loop-native/raw/steps-realtime-pilot2-20261115
+1026,02-network,full-pilot,native,failed,,,,,,,Native network config lacks signalfd; PostgreSQL bootstrap stopped,/workspaces/store/trees/edit-loop-native/raw/realtime/20261115-realtime-pilot3/pilot-native
+1027,02-network,timer-tools-pilot,native,failed,,,,,,,guest timed out; POSIX timers disabled,/workspaces/store/trees/edit-loop-native/raw/realtime/20261115-realtime-tools-pilot/pilot-native
+1028,02-network,timer-tools-pilot,native,failed,,,,,,,count-bounded guest timed out; raw serial retained,/workspaces/store/trees/edit-loop-native/raw/realtime/20261115-realtime-tools-counted/pilot-native
+1029,02-network,timer-tools-pilot,native,partial,1000,2,1796,156784,,,interrupted after diagnostic stop; no PostgreSQL; 1796 of 2000 requested cycles minimum; no timing pair,/workspaces/store/trees/edit-loop-native/raw/realtime/20261115-realtime-tools-stop/pilot-native
+1030,userspace-base,application-build,,passed,,,,,,,incremental builds retain previous and new raw logs; no guest,/workspaces/store/trees/edit-loop-native/raw/steps-realtime-tools-logs-20261115
+1031,04-isolation-per-object,full-pilot,aot,passed,1000,2,379,125069,2143.564714,90.359,one two-second pilot; same-config Native unavailable; no timing pair,/workspaces/store/trees/edit-loop-native/raw/realtime/20261115-realtime-aot-pilot/pilot-aot
+1032,04-isolation-per-object,sampled-pilot,aot,passed,1000,2,373,80605,1855.485289,91.795,instrumented attribution; no timing comparison or worst-spike causality,/workspaces/store/trees/edit-loop-native/raw/realtime/20261115-realtime-aot-paths/pilot-aot

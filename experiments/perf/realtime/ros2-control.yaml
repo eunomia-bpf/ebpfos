@@ -1,0 +1,7 @@
+# Controller-manager parameters for the approved 1 kHz ROS 2 control stage.
+# Hardware description and the standard controller plugins come from its app bundle.
+controller_manager:
+  ros__parameters:
+    update_rate: 1000
+    thread_priority: 50
+    use_sim_time: false
