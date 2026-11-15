@@ -151,7 +151,7 @@ def pressure_cohort(units, entries, codegen, out, allocator_variants=False):
         variants.update({
             'split-size': ('--split-spill-mode=size',),
             'split-speed': ('--split-spill-mode=speed',),
-            'recolor-exhaustive': ('--exhaustive-register-search',),
+            'eviction-wide': ('--regalloc-eviction-max-interference-cutoff=64',),
         })
 
     def one(item):
@@ -241,7 +241,7 @@ def main():
     parser.add_argument('--units', type=Path, help='inspect register pressure in retained chain units')
     parser.add_argument('--codegen', type=Path, help='the shared candidate compiler')
     parser.add_argument('--allocator-variants', action='store_true',
-                        help='also compare upstream greedy spill splitting and exhaustive recoloring')
+                        help='also compare upstream greedy spill splitting and wider bounded eviction')
     args = parser.parse_args()
     if args.units:
         if not args.entries or not args.codegen or not args.out:
