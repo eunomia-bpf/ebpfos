@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!-- Standard simulated hardware for the ROS 2 guest startup diagnostic. -->
+<robot name="workspace_control">
+  <link name="base_link"/>
+  <link name="tool_link"/>
+  <joint name="joint1" type="continuous">
+    <parent link="base_link"/>
+    <child link="tool_link"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+  <ros2_control name="ControlSystem" type="system">
+    <hardware>
+      <plugin>mock_components/GenericSystem</plugin>
+    </hardware>
+    <joint name="joint1">
+      <command_interface name="position"/>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+</robot>

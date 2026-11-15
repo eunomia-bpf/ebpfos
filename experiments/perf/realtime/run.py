@@ -17,7 +17,7 @@ import threading
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
-from experiments.perf.attribution.applications import SETUP, application_files, application_launch, parse, require_static_binary
+from experiments.perf.attribution.applications import SETUP, application_files, application_launch, parse, require_static_binary, ros2_runtime_files
 from experiments.perf.attribution.run import record_inputs
 from tools.kvm_guest import guest
 from tools.kvm_guest.memory import pin_vcpus
@@ -66,14 +66,9 @@ def read(run, name):
     return gzip.decompress((run/(name+'.gz')).read_bytes()).decode()
 
 
-def collect(tree, applications, output, image, config, seconds, sampled=False, tools_only=False):
+def execute(tree, output, image, config, seconds, files, script, sampled=False, timeout_seconds=None):
+    """One guest, input recorder and CPU-pinning path for both control programs."""
     output.mkdir(parents=True, exist_ok=True)
-    files = {} if tools_only else application_files(applications, ('database',), 'postgres')
-    for name in ('cyclictest', 'stress-ng'):
-        binary = applications/name
-        require_static_binary(binary)
-        files['usr/local/bin/'+name] = binary
-    script = launch(config, seconds, tools_only)
     subprocess.run(['bash', '-n'], input=script, text=True, check=True)
     (output/'launch.sh').write_text(script)
     (output/'configuration.json').write_text(json.dumps(dict(
@@ -110,12 +105,25 @@ def collect(tree, applications, output, image, config, seconds, sampled=False, t
             guest(Path(scratch), output, tree/'inputs'/(image+'.bzImage'), files,
                   script, 'run', cpus=config['threads'], memory_mib=config['guest_memory_mib'],
                   extra_qemu_args=('-qmp', f'unix:{qmp},server=on,wait=off'),
-                  timeout_seconds=30 if tools_only else seconds+180,
+                  timeout_seconds=timeout_seconds or seconds+180,
                   retire_staging=True, on_serial=serial_callback)
         finally:
             stop.set()
             if worker:
                 worker.join()
+    return rips
+
+
+def collect(tree, applications, output, image, config, seconds, sampled=False, tools_only=False):
+    output.mkdir(parents=True, exist_ok=True)
+    files = {} if tools_only else application_files(applications, ('database',), 'postgres')
+    for name in ('cyclictest', 'stress-ng'):
+        binary = applications/name
+        require_static_binary(binary)
+        files['usr/local/bin/'+name] = binary
+    script = launch(config, seconds, tools_only)
+    rips = execute(tree, output, image, config, seconds, files, script, sampled,
+                   timeout_seconds=30 if tools_only else None)
     run = output/'run'
     for name in ('cyclic', 'stress'):
         if read(run, name+'.rc').strip() != '0':
@@ -149,6 +157,63 @@ def collect(tree, applications, output, image, config, seconds, sampled=False, t
     return metrics
 
 
+def collect_ros2(tree, applications, output, image, config):
+    files = ros2_runtime_files(applications)
+    files['control-system.urdf'] = HERE/'control-system.urdf'
+    files['ros2-control.yaml'] = HERE/'ros2-control.yaml'
+    script = SETUP + '''
+export PATH=/opt/ros/kilted/bin:/usr/bin:/bin
+export PYTHONHOME=/usr
+export PYTHONPATH=/opt/ros/kilted/lib/python3.12/site-packages:/usr/lib/python3/dist-packages
+export LD_LIBRARY_PATH=/opt/ros/kilted/lib:/usr/lib/x86_64-linux-gnu
+export AMENT_PREFIX_PATH=/opt/ros/kilted
+export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
+export ROS_DOMAIN_ID=56
+/bin/busybox ln -s python3.12 /usr/bin/python3
+echo '127.0.0.1 localhost' > /etc/hosts
+ulimit -l unlimited
+set +e
+/opt/ros/kilted/lib/robot_state_publisher/robot_state_publisher --ros-args -p robot_description:="$(/bin/busybox cat /control-system.urdf)" > /output/robot-description.txt 2>&1 &
+publisher_pid=$!
+/opt/ros/kilted/lib/controller_manager/ros2_control_node --ros-args --params-file /ros2-control.yaml > /output/controller-manager.txt 2>&1 &
+manager_pid=$!
+/usr/bin/python3.12 /opt/ros/kilted/lib/controller_manager/spawner joint_state_broadcaster forward_position_controller -c /controller_manager --controller-manager-timeout 10 --switch-timeout 5 > /output/spawner.txt 2>&1
+spawner_status=$?
+echo "$spawner_status" > /output/spawner.rc
+if [ "$spawner_status" -eq 0 ]; then
+ echo CASE_REALTIME_START > /dev/console
+ /bin/busybox timeout 12 ros2 control list_controllers -c /controller_manager > /output/controllers.txt 2>/output/controllers.stderr
+ echo $? > /output/controllers.rc
+ /bin/busybox timeout 12 ros2 topic pub --once /forward_position_controller/commands std_msgs/msg/Float64MultiArray '{data: [1.0]}' > /output/command.txt 2>/output/command.stderr
+ echo $? > /output/command.rc
+ /bin/busybox timeout 12 ros2 topic echo --once /joint_states --field position > /output/position.txt 2>/output/position.stderr
+ echo $? > /output/position.rc
+ /bin/busybox timeout -s INT 4 ros2 topic hz /joint_states > /output/frequency.txt 2>/output/frequency.stderr
+ echo CASE_REALTIME_END > /dev/console
+fi
+echo "ROS shutdown PIDs: $manager_pid $publisher_pid" > /dev/console
+kill -INT "$manager_pid" "$publisher_pid" 2>/output/shutdown.stderr
+wait "$manager_pid"
+echo $? > /output/controller-manager.rc
+wait "$publisher_pid"
+echo $? > /output/robot-description.rc
+echo done > /output/done
+'''
+    execute(tree, output, image, config, 2, files, script, timeout_seconds=90)
+    run = output/'run'
+    statuses = {name: int(read(run, name+'.rc')) for name in
+                ('spawner', 'controller-manager', 'robot-description')}
+    for name in ('controllers', 'command', 'position'):
+        path = run/(name+'.rc.gz')
+        statuses[name] = int(read(run, name+'.rc')) if path.is_file() else None
+    metrics = dict(image=image, workload='ros2_control', simulated_hardware=True,
+                   requested_update_rate_hz=1000, statuses=statuses, raw=str(output))
+    (output/'metrics.json').write_text(json.dumps(metrics, indent=2)+'\n')
+    if any(status != 0 for status in statuses.values()):
+        raise RuntimeError('ROS 2 startup/dataflow failed: '+str(statuses))
+    return metrics
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tree', type=Path, required=True)
@@ -156,13 +221,16 @@ def main():
     parser.add_argument('--run', required=True)
     parser.add_argument('--pilot-image', choices=('native', 'aot'), default='native')
     parser.add_argument('--pilot-sample', action='store_true')
-    parser.add_argument('phase', choices=('pilot', 'tools-pilot', 'pairs', 'attribute'))
+    parser.add_argument('phase', choices=('pilot', 'tools-pilot', 'ros2-pilot', 'pairs', 'attribute'))
     args = parser.parse_args()
     config = json.loads((HERE/'config.json').read_text())
     os.sched_setaffinity(0, set(config['host_cpus']))
     raw = args.tree/'raw/realtime'/args.run
     raw.mkdir(parents=True, exist_ok=True)
     (raw/'config.json').write_text(json.dumps(config, indent=2)+'\n')
+    if args.phase == 'ros2-pilot':
+        print(json.dumps(collect_ros2(args.tree, args.applications, raw/('pilot-'+args.pilot_image), args.pilot_image, config)))
+        return
     if args.phase in ('pilot', 'tools-pilot'):
         print(json.dumps(collect(args.tree, args.applications, raw/('pilot-'+args.pilot_image), args.pilot_image, config, 2,
                                  sampled=args.pilot_sample, tools_only=args.phase == 'tools-pilot')))

@@ -184,37 +184,83 @@ def require_static_binary(path):
                     raise ValueError('application requires shared libraries: '+str(path))
 
 
-def postgres_runtime_files(directory, binaries):
-    """Stage standard PostgreSQL extensions and their host-built ELF closure."""
-    library = directory/'pg-lib'
-    files = {'usr/local/pgsql/lib/'+str(path.relative_to(library)): path
-             for path in library.rglob('*') if path.is_file()}
-    paths = list(binaries) + [path for path in files.values() if '.so' in path.name]
-    search = sorted({str(path.parent) for path in files.values()})
+def runtime_dependencies(files, roots):
+    """Resolve an application's ELF closure and rebase staged library roots."""
+    def is_elf(path):
+        with path.open('rb') as stream:
+            return stream.read(4) == b'\x7fELF'
+
+    paths = list(set(files.values()))
+    with ThreadPoolExecutor() as pool:
+        elf = [path for path, valid in zip(paths, pool.map(is_elf, paths)) if valid]
+    search = sorted({str(path.parent) for path in elf})
     environment = dict(os.environ, LD_LIBRARY_PATH=':'.join(search))
+    roots = sorted(roots, key=lambda row: len(str(row[0])), reverse=True)
 
     def dependencies(path):
         done = subprocess.run(['ldd', str(path)], text=True, env=environment, capture_output=True)
         if done.returncode:
             require_static_binary(path)
             return {}
-        text = done.stdout
         result = {}
-        for line in text.splitlines():
+        for line in done.stdout.splitlines():
             fields = line.split('=>')[-1].strip().split()
             if not fields or not fields[0].startswith('/'):
                 continue
             source = Path(fields[0])
-            try:
-                destination = 'usr/local/pgsql/lib/'+str(source.relative_to(library))
-            except ValueError:
-                destination = str(source).lstrip('/')
+            destination = str(source).lstrip('/')
+            for root, prefix in roots:
+                try:
+                    destination = str(Path(prefix)/source.relative_to(root))
+                    break
+                except ValueError:
+                    continue
             result[destination] = source
         return result
 
+    result = {}
     with ThreadPoolExecutor() as pool:
-        for mapped in pool.map(dependencies, paths):
-            files.update(mapped)
+        for mapped in pool.map(dependencies, elf):
+            result.update(mapped)
+    return result
+
+
+def postgres_runtime_files(directory, binaries):
+    """Stage standard PostgreSQL extensions and their host-built ELF closure."""
+    library = directory/'pg-lib'
+    files = {'usr/local/pgsql/lib/'+str(path.relative_to(library)): path
+             for path in library.rglob('*') if path.is_file()}
+    inputs = dict(files, **{str(path):path for path in binaries})
+    files.update(runtime_dependencies(inputs, ((library, 'usr/local/pgsql/lib'),)))
+    return files
+
+
+def ros2_runtime_files(directory):
+    """The standard ROS 2 payload and Python runtime in the one app base."""
+    prefix = directory/'opt/ros/kilted'
+    sources = [prefix/'lib', prefix/'share', prefix/'bin',
+               directory/'usr/lib/python3/dist-packages',
+               directory/'usr/lib/x86_64-linux-gnu',
+               Path('/usr/lib/python3.12'), Path('/usr/lib/python3/dist-packages')]
+
+    def stage(root):
+        files = {}
+        for path in root.rglob('*'):
+            if not path.is_file() or '__pycache__' in path.parts:
+                continue
+            try:
+                destination = str(path.relative_to(directory))
+            except ValueError:
+                destination = str(path).lstrip('/')
+            files[destination] = path
+        return files
+
+    files = {'usr/bin/python3.12': Path('/usr/bin/python3.12')}
+    with ThreadPoolExecutor() as pool:
+        for mapped in pool.map(stage, sources):
+            for destination, source in mapped.items():
+                files.setdefault(destination, source)
+    files.update(runtime_dependencies(files, ((directory, ''),)))
     return files
 
 
