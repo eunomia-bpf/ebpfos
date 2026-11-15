@@ -249,7 +249,7 @@ $(SPECIAL)/generic.bc $(SPECIAL)/specialized.bc: $(IN)/linked-ir.preopt.bc $(C)/
 special-control: $(C)/version-object
 	$(PYTHON) $(SPECIAL_SOURCE)/source.py --tree $(T) control
 .PHONY: special-codegen-probe
-special-codegen-probe: tools
+special-codegen-probe: tools $(C)/version-object
 	$(PYTHON) $(SPECIAL_SOURCE)/source.py --tree $(T) --config $(SPECIAL_SOURCE)/config-read-method.json --scope read-method-backends codegen-probe
 special-source: $(SPECIAL)/generic.bc $(SPECIAL)/specialized.bc
 $(SPECIAL)/%/package/image.tsv: $(SPECIAL)/%.bc $(IN)/native.vmlinux $(IN)/native.btf $(IN)/native-callable-symbols.txt $(SPECIAL_SOURCE)/source.py runtime/link/source_proposal.py runtime/link/pipeline.py $(wildcard $(C)/*) $(wildcard $(T)/units/*.recipe.json)
