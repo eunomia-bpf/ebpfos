@@ -86,10 +86,11 @@ def operation_inputs(tree, ranking, output, *, jobs, family=None):
     inventory = json.loads((ranking/'inline-mc.json').read_text())
     ranks = list(csv.DictReader((ranking/'family-ranking.csv').open()))
     family = family or ranks[0]['family']
-    selected = next(set(row['function_names']) for row in inventory['families']
-                    if row['opcode'] == family)
+    selected = (None if family == '*' else
+                next(set(row['function_names']) for row in inventory['families']
+                     if row['opcode'] == family))
     rows = [row for row in json.loads((tree/'units/compilation.json').read_text())
-            if row['stage'] == 'compiled' and row['function'] in selected]
+            if row['stage'] == 'compiled' and (selected is None or row['function'] in selected)]
     output.mkdir(parents=True, exist_ok=True)
 
     def inspect(row):
@@ -118,6 +119,7 @@ def operation_inputs(tree, ranking, output, *, jobs, family=None):
                 command=command, instructions=emitted, errors=errors), indent=2)+'\n')
             record_rows.append(dict(id=row['id'], function=row['function'], offset=offset,
                                     object=row['object'], read_mask=header[11], write_mask=header[12],
+                                    machine_mnemonics='; '.join(sorted({i.mnemonic for i in instructions})),
                                     status='translation_unavailable' if errors else 'translated',
                                     reason='; '.join(errors), label='trusted'))
         return dict(id=row['id'], function=row['function'], family=family,
@@ -132,7 +134,16 @@ def operation_inputs(tree, ranking, output, *, jobs, family=None):
     write_tiers(output/'definitions.csv', definitions,
                 fieldnames=['id','function','family','records','translated','label','reason'])
     write_tiers(output/'records.csv', records,
-                fieldnames=['id','function','offset','object','read_mask','write_mask','status','reason','label'])
+                fieldnames=['id','function','offset','object','read_mask','write_mask','machine_mnemonics','status','reason','label'])
+    owners = {}
+    for row in records:
+        for mnemonic in row['machine_mnemonics'].split('; '):
+            if mnemonic:
+                owners.setdefault(mnemonic, set()).add(row['function'])
+    write_tiers(output/'family-ranking.csv',
+                [dict(mnemonic=mnemonic, definitions=len(names)) for mnemonic, names in
+                 sorted(owners.items(), key=lambda item: (-len(item[1]), item[0]))],
+                fieldnames=['mnemonic','definitions'])
     receipt = dict(family=family, definitions=len(definitions), records=len(records),
                    translations=dict(Counter(row['status'] for row in records)),
                    compiler_results=str(tree/'units/compilation.json'), kprog_commit=COMMIT,
