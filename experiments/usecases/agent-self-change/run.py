@@ -244,10 +244,14 @@ readers="$readers $!"
 # Wait for the two readers, then for the link: the readers must finish inside
 # the live window, and image-link's exit is what restores the change.
 for r in $readers; do wait $r || :; done
+# The readers are done HERE, before the link is waited on, so this marker is the
+# one that proves the reads happened inside the live window. readers-done was
+# printed after publish-done and said the opposite of what it looked like.
+say reads-complete
 wait $linkpid || say link-failed
 say publish-done
 for w in $writers; do kill $w 2>/dev/null || :; done
-say readers-done
+say run-complete
 echo 0 > $TR/tracing_on
 $bb dmesg > /output/dmesg
 for f in /output/switched-*.txt /output/sibling-*.txt; do
@@ -314,11 +318,15 @@ def main():
         package=str(package), seconds=round(time.monotonic() - started, 1),
         repetitions=args.repetitions, **verdict), indent=2) + '\n')
     print(json.dumps(verdict, indent=2))
-    # Success is: the probe ran on both sides, AND the two sides demonstrably
-    # sat in different cgroups. A zero count is a finding; two sides in the same
-    # cgroup is not, because then there is nothing to compare.
+    # Success is: the probe ran on both sides, the two sides demonstrably sat in
+    # different cgroups, AND both finished while the link was live. A zero count
+    # is a finding; two sides in one cgroup is not, because there is nothing to
+    # compare; and reads taken after image-link exited measured a kernel with the
+    # change already restored, which is how nine runs reported "no difference"
+    # with the patch gone. The serial order publish-started -> readers -> done is
+    # the evidence for the window, so it is a precondition, not a note.
     ran = bool(verdict['repetitions']['switched'] and verdict['repetitions']['sibling'])
-    return 0 if ran and verdict['scopes_distinct'] else 1
+    return 0 if ran and verdict['scopes_distinct'] and verdict['read_under_link'] else 1
 
 
 def pd_paths(package):
@@ -419,10 +427,29 @@ def summarise(out, run):
     # identical counts with no explanation.
     distinct = bool(scope['switched'] and scope['sibling']
                     and set(scope['switched']) != set(scope['sibling']))
+    # Did both readers finish before the link was restored? The launcher prints
+    # publish-started before the workload and publish-done after it, and waits
+    # for the readers in between, so the serial order answers it directly.
+    under_link = False
+    try:
+        import gzip
+        log = out.parent.joinpath(run + '-guest', 'serial.log')
+        text = (gzip.decompress(log.read_bytes()) if log.suffix == '.gz'
+                else log.read_bytes()).decode(errors='replace')
+        start = text.rfind('publish-started')
+        done = text.rfind('publish-done')
+        # reads-complete is printed after the readers are waited for and BEFORE
+        # the link is waited on, so start < reads-complete < done is exactly the
+        # statement "the reads happened while the link was live".
+        reads = text.rfind('reads-complete')
+        under_link = 0 <= start < reads < done
+    except (OSError, EOFError):
+        under_link = False
     return {'repetitions': repetitions,
             'lost_first': first, 'lost_second': second,
             'reports': reports, 'repeated': repeated,
             'scope': scope, 'scopes_distinct': distinct,
+            'read_under_link': under_link,
             'receipt': receipt}
 
 
