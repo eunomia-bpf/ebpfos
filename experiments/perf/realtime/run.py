@@ -48,6 +48,10 @@ echo CASE_REALTIME_END > /dev/console
 '''
     # Preserve the existing database setup, warmup, timed client and shutdown.
     if tools_only:
+        # The network rung omits POSIX interval timers. Bound this diagnostic
+        # by work counts so an unavailable alarm cannot leave stress running.
+        before = before.replace(f'-D{seconds}s', f'-l{seconds*1000}')
+        before = before.replace(f'--timeout {seconds+5}s', '--cpu-ops 100 --vm-ops 10')
         return SETUP + before + after + '\necho done > /output/done\n'
     return text.replace(timed, before + timed + '\n' + after)
 
@@ -97,7 +101,8 @@ def collect(tree, applications, output, image, config, seconds, sampled=False, t
             guest(Path(scratch), output, tree/'inputs'/(image+'.bzImage'), files,
                   script, 'run', cpus=config['threads'], memory_mib=config['guest_memory_mib'],
                   extra_qemu_args=('-qmp', f'unix:{qmp},server=on,wait=off'),
-                  timeout_seconds=seconds+180, retire_staging=True, on_serial=serial_callback)
+                  timeout_seconds=30 if tools_only else seconds+180,
+                  retire_staging=True, on_serial=serial_callback)
         finally:
             stop.set()
             if worker:
