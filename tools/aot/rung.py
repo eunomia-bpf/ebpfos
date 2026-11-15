@@ -12,10 +12,6 @@ def level_fragments(name, extra=()):
     fragments = [ROOT/'configs/busybox-minimal.config', ROOT/'configs/aot-minimal.config']
     for feature in ['network', 'filesystems', 'isolation'][:max(0, level-1)]:
         fragments.append(ROOT/'configs'/('aot-'+feature+'.config'))
-    if level >= 5:
-        fragments.append(ROOT/'experiments/measure/ladder/05-bpf.config')
-    if level == 6:
-        fragments.append(ROOT/'experiments/measure/ladder/06-full.config')
     # Later fragments win in merge_config.sh, so one extra file can vary a
     # single symbol without redefining the rung (the per-object publication
     # build sets CONFIG_EBPFOS_AUTOBIND=n this way).

@@ -32,7 +32,7 @@ def run_tree(name, output, target):
 
 @pytest.mark.function_check
 @pytest.mark.guest
-@pytest.mark.parametrize('level', range(1, 7))
+@pytest.mark.parametrize('level', range(1, 5))
 def test_rung_source_compiles_and_loads(tmp_path, guest_arguments, level):
     config, output = function_inputs(guest_arguments)
     # A failed object stays native; its record stays in the export receipt.
@@ -41,17 +41,10 @@ def test_rung_source_compiles_and_loads(tmp_path, guest_arguments, level):
 
 @pytest.mark.function_check
 @pytest.mark.guest
-@pytest.mark.parametrize('level', range(1, 7))
+@pytest.mark.parametrize('level', range(1, 5))
 def test_rung_aot_boot_matches_native(tmp_path, guest_arguments, level):
     config, output = function_inputs(guest_arguments)
     run_tree(config['rungs'][str(level)]['name'], output/('boot-rung'+str(level)), 'boot')
-
-
-@pytest.mark.function_check
-@pytest.mark.guest
-def test_full_configuration_aot_boot(tmp_path, guest_arguments):
-    _, output = function_inputs(guest_arguments)
-    run_tree('06-full', output/'full-configuration', 'boot')
 
 
 @pytest.mark.function_check
