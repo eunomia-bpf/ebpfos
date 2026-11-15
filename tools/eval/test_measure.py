@@ -709,20 +709,20 @@ class Measurement(unittest.TestCase):
             self.assertEqual(run.call_args.args[0], ['git', 'show', 'fixed:record.csv'])
             # Partial evidence qualifies its raw outcome; it cannot silently
             # become acceptance of a rung whose independent A is absent.
-            boot5 = 'tools/aot/test_rung.py::test_rung_aot_boot_matches_native[5]'
+            boot3 = 'tools/aot/test_rung.py::test_rung_aot_boot_matches_native[3]'
             extent = dict(check='functional recheck', limit='full rung acceptance pending')
-            selected['receipts'].append(dict(nodeid=boot5, result_scope=extent,
+            selected['receipts'].append(dict(nodeid=boot3, result_scope=extent,
                                             status=str((raw/'A-status.json').relative_to(root))))
             selected['row_result_scopes'] = {verification: dict(check='finite protocol control', limit='design checks pending')}
-            source5 = 'tools/aot/test_rung.py::test_rung_source_compiles_and_loads[5]'
-            selected['missing_receipt_scopes'] = {source5: 'Adopted rung4 A; no independent rung5 receipt'}
+            source3 = 'tools/aot/test_rung.py::test_rung_source_compiles_and_loads[3]'
+            selected['missing_receipt_scopes'] = {source3: 'Adopted rung2 A; no independent rung3 receipt'}
             selected.pop('use_cases')
             selection.write_text(json.dumps(selected))
             functions.refresh(root, output)
             text = output.read_text()
-            self.assertIn('Rung 5 B | functional recheck passed; full rung acceptance pending', text)
-            self.assertIn('Rung 5 A | no receipt | Adopted rung4 A; no independent rung5 receipt', text)
-            receipt = next(row for row in functions.read_receipts(root) if row['nodeid'] == boot5)
+            self.assertIn('Rung 3 B | functional recheck passed; full rung acceptance pending', text)
+            self.assertIn('Rung 3 A | no receipt | Adopted rung2 A; no independent rung3 receipt', text)
+            receipt = next(row for row in functions.read_receipts(root) if row['nodeid'] == boot3)
             self.assertEqual(receipt['outcome'], 'passed')
             self.assertEqual(receipt['returncode'], 0)
             text = functions.render(root, output, [dict(receipt, outcome='failed', first_failure='real failure'),
@@ -730,9 +730,9 @@ class Measurement(unittest.TestCase):
             self.assertIn('functional recheck failed; full rung acceptance pending', text)
             self.assertIn('real failure', text)
             self.assertIn('Verification | finite protocol control passed; design checks pending', text)
-            text = functions.render(root, output, [dict(nodeid=source5, outcome='passed', receipt='new-A.json')])
-            self.assertIn('Rung 5 A | passed', text)
-            self.assertNotIn('Adopted rung4 A; no independent rung5 receipt', text)
+            text = functions.render(root, output, [dict(nodeid=source3, outcome='passed', receipt='new-A.json')])
+            self.assertIn('Rung 3 A | passed', text)
+            self.assertNotIn('Adopted rung2 A; no independent rung3 receipt', text)
             with patch.object(function_receipts, 'ROOT', root), patch.object(
                     function_receipts, 'git_state', return_value={}), patch.object(
                     function_receipts, 'finish'), patch.object(

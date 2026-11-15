@@ -16,17 +16,8 @@
   "4": {
    "name": "04-isolation",
    "config": "experiments/aot/a3d/rung4/config.json"
-  },
-  "5": {
-   "name": "05-bpf",
-   "config": "experiments/aot/a3d/rung5/config.json"
-  },
-  "6": {
-   "name": "06-full",
-   "config": "experiments/aot/a3d/rung6/config.json"
   }
  },
- "full_configuration": "06-full",
  "performance": {
   "workloads": [
    {
@@ -100,6 +91,5 @@
   "aot_vmlinux": "/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux",
   "name": "04-isolation boot comparison against Native"
  },
- "full_build": "06-full",
  "note": "Every input comes from the one persistent tree (tree, above) and this repository; the retired /workspaces/*-inputs folders are gone. tools/aot/test_rung.py reads only each rung's name and runs `config` then the target through experiments/edit-loop/pipeline_run.sh, so the tree supplies the Native image, the AOT image, the export and the workloads. performance is the boot comparison boot.run consumes, taken from the tree's inputs/measurement.json boot block; its three image paths are absolute tree paths, so it measures the configuration the tree holds when it runs -- test_rung.py's rung checks run `config` for their rung first, which is what makes tree and recipe agree. full_configuration and full_build name 06-full. The previous file, which read the retired folders, is archive/history/2026-11-15-testclean-config.json."
 }

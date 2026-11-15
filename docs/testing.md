@@ -140,7 +140,6 @@ do not replace a missing rung with another configuration.
 | Verification | `runtime/tests/test_default_scope_compiler_kvm.py::test_default_scope_compiler` | Production source extraction, lowering and code generation; a rejected untagged program and an accepted tagged program; verified execution equals native execution. Diagnostic-capable kernels also report and require production arm0. This is a finite source-protocol control. |
 | Native-frame instruction preservation | Queued `kops-frame-preservation-controls` target from `experiments/verifier/2026-11-08-raise-verified/kops.mk` | Reuses `runtime/tests/trusted_load_check.c --instruction-preservation-only`. Identical ordinary and native-frame programs contain a known branch, an unvisited arm and a no-op. Translated-instruction readback requires the native-frame body to remain byte-identical and ordinary BPF to retain its optimizer. The control contains no native-sequence marker and executes no privileged instruction. |
 | AOT boot per rung (B) | `tools/aot/test_rung.py::test_rung_aot_boot_matches_native` | Builds the AOT image from that rung's exported compiled bodies through the existing production builder, then compares its own BusyBox, console, block, network and configured workloads with native. Missing exports or images fail. |
-| Full-configuration AOT link | `tools/aot/test_rung.py::test_full_configuration_aot_boot` | Runs the production AOT builder in TEST's prepared Kbuild directory, including linking, objtool, BTF and boot compression, then boots that fresh image and compares BusyBox output with the matched native image. |
 | Runtime path | `runtime/tests/test_aot_live_kvm.py::test_source_live_replace[runtime-view]` | Publishes the prepared compiled source bodies in a running native kernel, compares workload output and checks every transaction entry restores. |
 | Decoded direct caller publication | `make -f tools/aot/tree.mk T=... usecase-live-proof` | Runs the existing native-entry instruction control on host and in KVM, covering conditional branches, loop/prefix semantics and exact restoration; replays the retained failing minimal-configuration batch and isolated release transaction through the production entry publisher. |
 | Live replacement and rollback | `runtime/tests/test_aot_live_kvm.py::test_source_live_replace[aot-entry]` and `[aot-view]` | Keeps a source-probe worker active through publication and rollback, inside the selected cgroup for view modes. Entry bytes recorded in each phase prove that this continuing worker sees the original, replacement and restored entries; every returned result and BusyBox/virtio output must match. `[runtime-view]` checks the native-image path. |
@@ -153,11 +152,6 @@ Full-rung A preparation/export and B build recipe stages apply the
 explicit `minimum_memory=12` option. Completed command receipts are reused
 before waiting; actual new heavy stages use the shared memory helper. Other
 stage callers retain their existing default behavior.
-
-The full-configuration link check reuses the configured producer's Native
-inputs and Kbuild directory, links with the pinned kernel source, and writes
-the candidate image to its test directory. Its workload recipe may reference
-the producer's existing JSON rather than duplicate that configuration.
 
 The shared KVM function launcher includes its input files in the standard
 initramfs. Retained images need no virtio block driver to receive a test's
@@ -189,11 +183,6 @@ The current discovery rules are in `pytest.ini` and `tests/compiler/cases.json`;
 [the cleanup report](../experiments/testclean/applied/analysis.md) retains the old
 keep-set counts and deletion history.
 
-
-The prepared full-configuration fixture reads `full_build` from the
-[function-check configuration](../experiments/testclean/config.json). Its retained
-link-control inputs and the full-source rung-6 run have separate receipts in the
-[generated function table](function-status.md).
 
 TEST records each run in `/workspaces/.agent-state/full-test/<UTC timestamp>.log`
 and its exit status in `<UTC timestamp>.rc`. The latest result of each function

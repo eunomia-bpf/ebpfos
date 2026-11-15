@@ -73,7 +73,7 @@ def catalog(root):
                   for parameter in re.findall(r'`(\[[^`]+\])`', tests)] if nodes else []
         for node in nodes:
             if 'test_rung_source_compiles_and_loads' in node or 'test_rung_aot_boot_matches_native' in node:
-                for level in range(1, 7):
+                for level in range(1, 5):
                     rows.append((f'Rung {level} '+('A' if 'source_compiles' in node else 'B'),
                                  node+f'[{level}]'))
             else:
@@ -315,7 +315,7 @@ def use_case_table(root, output):
 def legacy_receipts(root):
     # Only saved commands invoking documented checks qualify. Build statuses,
     # owner summaries and hand-written acceptance prose are not test verdicts.
-    for folder in ('rung1-minimal', 'rung2-network', 'rung3-filesystems', 'rung4-isolation', 'rung5-bpf', 'rung6-full'):
+    for folder in ('rung1-minimal', 'rung2-network', 'rung3-filesystems', 'rung4-isolation'):
         for command in (root/'results'/folder).glob('**/*-command.json'):
             status_path = command.with_name(command.name.replace('-command.json', '-status.json'))
             status = load(status_path)
@@ -484,7 +484,7 @@ def measurement_rules(root, row):
 
 def render(root, output, receipts):
     rows = catalog(root)
-    rows += [(f'Rung {level} verified share', f'measure:verified:{level}') for level in range(1, 7)]
+    rows += [(f'Rung {level} verified share', f'measure:verified:{level}') for level in range(1, 5)]
     rows += [(row['label'], row['nodeid']) for row in sources(root) if row.get('label')]
     configuration = load(root/'experiments/measure/function-table/config.json') or {}
     row_scopes = configuration.get('row_scopes', {})

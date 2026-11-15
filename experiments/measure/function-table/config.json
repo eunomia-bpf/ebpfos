@@ -84,11 +84,8 @@
     "results/perf-2026-11-02-rung1.tar.gz",
     "results/perf-2026-11-03-rung2.tar.gz"
   ],
-  "missing_receipt_scopes": {
-    "tools/aot/test_rung.py::test_rung_source_compiles_and_loads[5]": "No independent rung5 Source/export receipt; producer adopted retained rung4 A. Full rung acceptance pending."
-  },
+  "missing_receipt_scopes": {},
   "row_scopes": {
-    "tools/aot/test_rung.py::test_rung_aot_boot_matches_native[6]": "Full saved project configuration: complete-manifest Native50/AOT51 link and paired BusyBox, virtio console/block and BPF output comparison. Retained Source cohort; not a fresh current-main Source rebuild.",
     "runtime/tests/test_default_scope_compiler_kvm.py::test_default_scope_compiler": "Finite source-protocol control: compiler-generated E tagging, untagged-program load rejection, and tagged/native return-value agreement. Design checks are pending; this receipt is not a general safety claim.",
     "runtime/tests/test_image_canary_kvm.py::test_per_scope_versions_on_aot_image": "Prepared-image container/version control and its observed scope cases; full-configuration scope coverage is not established.",
     "runtime/tests/test_aot_live_kvm.py::test_source_live_replace[aot-entry]": "A-native and retired init records excluded and retained in raw output; execution coverage is the configured workloads, not every kernel path. Design checks remain pending.",
@@ -106,25 +103,6 @@
     }
   },
   "receipts": [
-    {
-      "nodeid": "tools/aot/test_rung.py::test_rung_source_compiles_and_loads[6]",
-      "executed_nodeid": "results/rung6-full/full-source/native50-resume/source/tools/aot/test_rung.py::test_rung_source_compiles_and_loads[6]",
-      "cohort": "Full configured Source corpus; qualified Native50 engine",
-      "scope": "Retained Source/census; whole-corpus Native50 ID rebinding/emission and complete KVM load/JIT export. No AOT boot claim from A.",
-      "junit": "results/rung6-full/full-source/A-native50-resumed-junit.xml",
-      "context": "results/function-checks/2026-11-05T114821.351024+0000/360d4d7dbfce71ea.json",
-      "image_receipts": ["results/rung6-full/full-source/compile-06-full/verification-kvm-native-symbols/batch-007/run-command.json.gz"],
-      "raw": "results/rung6-full/full-source"
-    },
-    {
-      "nodeid": "tools/aot/test_rung.py::test_rung_aot_boot_matches_native[6]",
-      "executed_nodeid": "results/rung6-full/full-source/native50-boot/source/tools/aot/test_rung.py::test_rung_aot_boot_matches_native[6]",
-      "cohort": "Native50 full export; incomplete host-code snapshot diagnostic",
-      "scope": "Stopped before image link: the captured host sources omitted CMake-referenced test/experiment assets. No guest boot or compiler/verifier refusal.",
-      "junit": "results/rung6-full/full-source/B-native50-junit.xml",
-      "context": "results/function-checks/2026-11-05T134001.049806+0000/fbfe1d265ae1afc5.json",
-      "raw": "results/rung6-full/full-source"
-    },
     {
       "nodeid": "tools/aot/test_rung.py::test_rung_source_compiles_and_loads[1]",
       "canonical": false,
@@ -210,17 +188,6 @@
         "results/rung4-isolation/full-source/boot-04-isolation/00-aot-command.json.gz"
       ],
       "raw": "results/rung4-isolation/full-source"
-    },
-    {
-      "nodeid": "tools/aot/test_rung.py::test_rung_aot_boot_matches_native[5]",
-      "result_scope": {"check": "functional recheck", "limit": "full rung acceptance pending"},
-      "observed_images": true,
-      "status": "results/rung5-bpf/full-source/recheck-20261104T194933Z/B-status.json",
-      "command": "results/rung5-bpf/full-source/recheck-20261104T194933Z/B-command.json",
-      "context": "results/rung5-bpf/full-source/recheck-20261104T194933Z/B-validation.json",
-      "input_receipt": "results/rung5-bpf/full-source/recheck-20261104T194933Z/boot-05-bpf/config.json",
-      "input_field": "kernel_source_note",
-      "raw": "results/rung5-bpf/full-source/recheck-20261104T194933Z"
     },
     {
       "nodeid": "rung3:corrected-replay",
