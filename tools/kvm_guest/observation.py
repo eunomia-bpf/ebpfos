@@ -136,13 +136,10 @@ class JitObservation:
    row['gs_base_reply']=hex(base)
    return
   row['gs_base_valid']=True
-  # Read VIRTUAL memory, not physical. QEMU's stub reads physical memory by
-  # default and answers E14 for a physical read on a guest that has started;
-  # with qemu.PhyMemMode off it translates virtual addresses, which is what
-  # the kernel's own percpu slot is. Verified: m ffffffff81000000 returns
-  # kernel text and no subtraction from a direct-map base is needed.
+  # The slot is a virtual address. QEMU defaults to virtual translation;
+  # request that mode explicitly and retain the reply for this observation.
   if not getattr(self,'virtual_memory',False):
-   self.request('Qqemu.PhyMemMode:0');self.virtual_memory=True
+   row['memory_mode_reply']=self.request('Qqemu.PhyMemMode:0');self.virtual_memory=True
   reply=self.request(f'm{slot:x},8');row['current_task_reply']=reply
   task=int.from_bytes(bytes.fromhex(reply),'little');row['observed_task']=task
   if 'expected_task' in context:
