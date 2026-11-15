@@ -1,0 +1,4 @@
+function,before,after,first_diagnostic
+x86_init_rdrand,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+extract_entropy,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+random_init_early,rejected,rejected,program of this type cannot use helper bpf_unspec#0

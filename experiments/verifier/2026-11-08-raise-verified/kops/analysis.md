@@ -2389,3 +2389,18 @@ failure-zero properties need separate CPU fixtures because raw entropy
 values from separate Native/BPF calls cannot be compared for equality.
 No such transfer is implemented in this step. The existing Native image is
 reused while VERIFIED's larger scalar cohort finishes; no base is replaced.
+
+Job 691 completed in ten seconds: all three retained RDRAND64/RDSEED64
+first-failure definitions reject on their native marker, with zero incomplete
+or infrastructure rows. `entropy-before-20261115.csv` is the generated table.
+The job's source checkout had advanced to VERIFIED's `9ce907d07`, but it
+reused the existing Native base confirmed in 682, 5,010,432 bytes with mtime
+1794720990432377601. It is not execution evidence for those later source-only
+changes. The class gets one generic transfer: arbitrary scalar operand-width
+output, plus a normalized condition result in zero/one. Six additions to the
+existing bit-operation controls cover 64/32-bit random and 64-bit seed
+positives, prefix/suffix negatives, and a negative that would falsely verify
+if entropy were bounded like a bit-scan result. Three shared CPU forms compare
+failure-zero and dword upper-lane properties across independent draws, with
+unavailable-feature returns kept distinct. Actual random values are not
+compared for equality, and success/failure frequencies are not inferred.
