@@ -1,0 +1,6 @@
+Types: deb
+URIs: http://packages.ros.org/ros2/ubuntu
+Suites: noble
+Components: main
+Architectures: amd64
+Signed-By: /workspaces/store/apps/ros2-apt/ros-archive-keyring.gpg

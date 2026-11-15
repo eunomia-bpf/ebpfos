@@ -83,3 +83,17 @@ perf-boot-diagnostic:
 .PHONY: perf-postgres-base
 perf-postgres-base:
 	$(PYTHON) experiments/usecases/component-composition/applications.py --sources /workspaces/store/apps --output /workspaces/store/apps/static --jobs $(JOBS) --only postgres
+
+# Resolve/download through APT's own signed repository handling. No host install,
+# kernel build or second guest base; package extraction is a later shared-base step.
+ROS_APT := /workspaces/store/apps/ros2-apt
+ROS_APT_OPTIONS = -o Dir::Etc::sourcelist=$(CURDIR)/experiments/perf/realtime/ros2.sources -o Dir::State::lists=$(ROS_APT)/lists -o Dir::Cache::archives=$(ROS_APT)/archives
+$(ROS_APT)/ros-archive-keyring.gpg:
+	mkdir -p $(ROS_APT)
+	curl -fsSL -o $(ROS_APT)/ros.key https://raw.githubusercontent.com/ros/rosdistro/master/ros.key
+	gpg --batch --dearmor --output $@ $(ROS_APT)/ros.key
+.PHONY: perf-ros2-downloads
+perf-ros2-downloads: $(ROS_APT)/ros-archive-keyring.gpg
+	mkdir -p $(ROS_APT)/lists/partial $(ROS_APT)/archives/partial
+	apt-get $(ROS_APT_OPTIONS) update
+	apt-get $(ROS_APT_OPTIONS) --download-only --no-install-recommends -y install ros-kilted-controller-manager ros-kilted-ros2-control ros-kilted-ros2-controllers ros-kilted-robot-state-publisher
