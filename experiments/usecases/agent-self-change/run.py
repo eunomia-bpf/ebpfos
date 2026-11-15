@@ -179,9 +179,21 @@ done
 if [ -z "$writers" ]; then say no-writer; fi
 say writers-started
 $bb cat /proc/uptime > /output/switch-before.uptime
+# The readers must run WHILE the publication is live. image-link detaches its
+# link on exit (runtime/link/image_link.c:899-903 calls bpf_link_detach and
+# prints "restored"), so a reader started after it exits is reading a kernel
+# with the change already removed -- which is what every run before this one
+# did: publish-done, then the readers. The patch was gone before the first
+# read, and the two sides could only ever agree.
+#
+# The workload keeps the terminal occupied while the link is live; the reads
+# happen from background shells started below, during this window.
 /image-link --result /output/one.transaction.json --cgroup /sys/fs/cgroup/switched \
-  /changed/image.tsv -- $bb sleep 1
-say publish-done
+  /changed/image.tsv -- $bb sleep @LIVE@ &
+linkpid=$!
+say publish-started
+# Give the link time to install before the readers open the trace file.
+$bb sleep 1 2>/dev/null || :
 $bb cat /output/one.transaction.json > /dev/ttyS0 2>/dev/null || :
 $bb cat /proc/uptime > /output/switch-after.uptime
 # Both readers do the same work, from their own cgroup, at the same time. Each
@@ -229,9 +241,11 @@ join_and_read switched $TRFILE
 readers="$!"
 join_and_read sibling $TRFILE
 readers="$readers $!"
-# Wait for the two readers only. A bare `wait` also waits for the writers, which
-# never exit; job 929 stopped here and never reached the comparison.
+# Wait for the two readers, then for the link: the readers must finish inside
+# the live window, and image-link's exit is what restores the change.
 for r in $readers; do wait $r || :; done
+wait $linkpid || say link-failed
+say publish-done
 for w in $writers; do kill $w 2>/dev/null || :; done
 say readers-done
 echo 0 > $TR/tracing_on
@@ -277,7 +291,12 @@ def main():
 
     out = tree / 'raw/usecases' / args.run
     out.mkdir(parents=True, exist_ok=True)
-    launch = LAUNCH.replace('@REPS@', str(args.repetitions))
+    # The link must stay live for the whole read window: 30 steps at 150 ms plus
+    # one second of lead-in, with slack. Too short a window restores the change
+    # mid-measurement, which is the failure the ordering fix was for.
+    live = max(4, int(args.repetitions * 0.25) + 3)
+    launch = (LAUNCH.replace('@REPS@', str(args.repetitions))
+                    .replace('@LIVE@', str(live)))
     (out / 'launch.sh').write_text(launch)
     subprocess.run(['sh', '-n'], input=launch, text=True, check=True)
 
