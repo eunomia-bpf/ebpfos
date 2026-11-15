@@ -2824,3 +2824,114 @@ to VERIFIED for the report's scope, preserving every outcome. The full730
 census after the now-completed preparation supplies the next matching-input
 classification. Historical mutable prepared paths are not reused to decode
 older native-record offsets after729 refreshed their objects.
+
+## Current missing-symbol class refresh, job 732
+
+Question: can the existing root/provider refresh resolve the missing private
+objects observed by the full census, without another instruction semantics
+rule? Job 730 supplied the complete observed first-error class: 3,163 entries
+whose diagnostic says `ldimm64 failed to find the address for kernel symbol`.
+The existing `kops-literal-source-subset` target refreshed those roots and their
+requested providers in the single persistent tree, then loaded all 3,163
+prepared definitions normally. Job 732 took 8,205 seconds, including lowering,
+preparation and KVM loads. The queue budget was 20 GiB; the normal-load guests
+used four CPUs and 4,096 MiB each, with the existing memory-derived parallelism.
+No AOT image was built or booted, and no new instruction family was opened.
+
+| Observed class | Verified | Rejected | Incomplete | Load infrastructure |
+|---|---:|---:|---:|---:|
+| Job 730, before refresh | 0 | 0 | 0 | 3,163 |
+| Job 732, after refresh | 1,623 | 1,361 | 161 | 18 |
+
+[current-symbol-refresh-verdicts-20261115.csv](current-symbol-refresh-verdicts-20261115.csv)
+retains the generated per-definition results;
+[current-symbol-refresh-comparison-20261115.csv](current-symbol-refresh-comparison-20261115.csv)
+retains their before/after membership. The adjacent JSON is the producer's
+class report. Of the incomplete rows, 135 explicitly report a load worker
+killed by signal 9. The remaining 18 infrastructure outcomes still name
+missing private objects and stay unresolved. These outcomes are not normal
+verifier refusals. The full configuration count and refusal histogram remain
+VERIFIED's measurement publication; this focused result is not added to them.
+
+The concrete stale-input diagnostic was unit 0_1221: current Source and its
+refreshed idioms product name `.str.72.29373`, which Native defines, while the
+retained later stages and load module named `.str.72.29369`. A real make dry-run
+scheduled the stale tail correctly. The refresh uses that existing dependency
+path, with no suffix alias or byte-matching substitution.
+
+The checkout pin throughout this run was `ec59ec433`. Its component-specific
+budgets are 128,000,000 instructions (`BPF_COMPONENT_LIMIT_INSNS`) and 1,048,576
+jumps (`BPF_COMPONENT_LIMIT_JMP_SEQ`), matching the observed failures. The
+ordinary budgets are 32,000,000 and 65,536; the statistics printer still prints
+the ordinary instruction constant even for a component. An earlier version of
+this report incorrectly compared the component's failures with those ordinary
+limits and inferred a different loaded base. That inference is withdrawn.
+The sole Native image was last written at 08:37:36 UTC and its verifier object
+at 07:16:47; neither Native nor the exporter changed during this run. The raw
+guest version is Linux 7.1.8+, Clang/LLD 18.1.3. The CSV's kernel field identifies
+the checkout. The actual remaining scope limit is that these admissions precede
+VERIFIED's compiled-instruction-preservation fix; its committed fix and the
+completed current Source graph must precede the full confirmation.
+
+Raw output remains under
+`/workspaces/store/trees/edit-loop-native/raw/kops-literal-source-subset-will-current-symbol-refresh-20261115/`
+and the matching `raw/steps-kops-will-current-symbol-refresh-20261115/`.
+The conclusion is a scoped recovery of 1,623 admissions from the observed
+missing-object class, with 179 outcomes still unresolved. It supplies no new
+instruction-semantics proof, workload execution claim or complete census.
+
+The remaining infrastructure class has a more specific producer limitation:
+each of its 18 roots has moved from `src/<id>.bc` to `src/removed/<id>.bc`.
+They remain in the retained compilation manifest, while the current extraction
+index names their current definitions under new stable IDs. For example,
+retired `0_30867` / `t_show.9341` still refers to `.str.36.31902`; the current
+index has `0_33040` / `t_show.9342`, and Native defines `.str.36.31906`.
+The existing make invocation cannot regenerate a retired Source root. This
+identifies a retained-cohort membership limit, rather than an instruction
+semantics failure or a reason to invent symbol aliases. The complete current
+Source graph and its existing compilation collection must finish before
+packaging the next current-configuration census. This producer handoff goes
+to VERIFIED; all retired inputs and raw verdicts remain preserved.
+
+Seven incomplete entries return `-EOPNOTSUPP` after printing only the root's
+validation header and a zero-instruction summary. Their retained IR includes
+by-value `bpfptr_t` or `sockptr_t` arguments, whose record words contain a
+`void *`. A likely common source is entry initialization:
+`init_native_record_arg()` calls `btf_native_pointer_arg()`, which returns
+`-EOPNOTSUPP` without a diagnostic for an unresolved or zero-size non-struct
+pointee. The ordinary native pointer-argument path already handles opaque
+pointers with zero accessible extent. This is a static diagnosis handed to
+VERIFIED, without a guest trace proving that return branch; the seven rows
+remain incomplete. It supplies no instruction-family refusal or admission.
+
+## Fixed controls after compiled-instruction preservation, job 733
+
+Question: does VERIFIED's generic compiled-instruction-preservation change
+retain the fixed source-control verdicts before the complete current census?
+Job 733 updated the sole Native verifier base from kernel `c8d24aad1` and
+rebuilt the committed census exporter. The existing verified-source-controls
+then submitted its unchanged 38 cases to normal verification in a real KVM
+guest, using four CPUs, 2,048 MiB and one load worker. The queue budget was
+20 GiB, and the full step took 726 seconds including incremental Native and
+tool preparation. No AOT image was built or booted.
+
+| Fixed controls | Expected | Observed |
+|---|---:|---:|
+| Verified | 18 | 18 |
+| Rejected | 20 | 20 |
+| Incomplete or infrastructure | 0 | 0 |
+
+[source-controls-preservation-20261115.json](source-controls-preservation-20261115.json)
+is the generated expected/actual receipt. The controller also passed its
+existing negative-diagnostic assertions. This establishes the fixed sample's
+behavior on the updated base; it does not establish complete source admission,
+whole-image counts or byte preservation for every compiled definition. Those
+remain the complete census and the instruction-preservation control's scope.
+
+The Native image was installed at 17:37:23 UTC and the verifier object at
+17:30:15. Raw case objects, load diagnostics and the guest capture remain at
+`/workspaces/store/trees/edit-loop-native/raw/verified-source-controls-20261115T173807Z/`;
+the step output is `raw/steps-kops-preservation-base-controls-20261115/`.
+Job 734 follows this completed producer and updates the canonical current
+Source graph and compilation collection. Packaging and the official census
+must consume that completed manifest, preserving retired raw data.

@@ -49,3 +49,17 @@ numbering while avoiding another whole-corpus binding emission after a
 verifier-only relink with identical BTF. The existing preparation recipe is
 also exposed as verified-package so queue jobs can complete it independently
 of the Native/export-driver stage; verified-inputs calls the same recipe.
+
+The November 15 missing-symbol refresh exposes a retained-manifest case rather
+than a broken make edge. Job 732 refreshed the entire observed class through
+the existing root/provider target. All 18 remaining infrastructure roots had
+moved to `src/removed/`, while `units/compilation.json` still named their old
+lowered definitions. For example, retired `0_30867` / `t_show.9341` kept
+`.str.36.31902`; the current extraction index named `0_33040` / `t_show.9342`,
+and Native defined `.str.36.31906`. An existing result target cannot regenerate
+a source the extraction already retired. The normal make dry-run correctly
+scheduled the tail for roots whose current source still existed. Finish the
+current canonical unit graph and its existing collection before packaging a
+current-configuration census; preserve the retired data rather than aliasing
+suffixes or screening individual function names. The generated verdicts and
+scope are in the [KOPS report](../../experiments/verifier/2026-11-08-raise-verified/kops/analysis.md#current-missing-symbol-class-refresh-job-732).

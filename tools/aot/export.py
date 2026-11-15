@@ -482,6 +482,9 @@ def export_units(files, args):
             rc = int(gzip.decompress((fresh_raw/'export.rc.gz').read_bytes()))
             if rc and not (fresh_raw/'objects/loads.csv.gz').is_file():
                 raise RuntimeError('image_export did not record its load outcomes')
+            # The guest's rc is a fact about this batch, not only about the
+            # objects it managed to load: a lost load leaves its object without
+            # a verdict, so the batch is unfinished and its caller must know.
             loader_rc = rc
             fresh_rows = {name: list(csv_rows(fresh_raw/'objects'/(name+'.csv.gz')))
                           for name in ('objects', 'loads')}
@@ -579,7 +582,12 @@ def main():
     if args.verify_only:
         collect_verification(args.run, args.output, json.loads(args.files.read_text()))
         (args.run/'timing.json').write_text(json.dumps(timing, indent=2)+'\n')
-        return
+        # The guest's own rc decides whether this batch has verdicts for every
+        # planned entry. A batch that lost loads must not read as complete:
+        # census_export keys the batch's reuse on this receipt, so a silent
+        # success left 7,688 planned entries with no row at all (2026-11-15).
+        if loader_rc:
+            raise SystemExit(loader_rc)
     before = time.monotonic()
     from tools.aot.prepare import pool_labels
     pools = pool_labels(json.loads(args.files.read_text()),

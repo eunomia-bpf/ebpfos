@@ -935,3 +935,36 @@ support, with unchanged instruction semantics and no AOT image target. The
 resulting focused verdicts remain separate from the official full census.
 VERIFIED can work on its loader while this producer runs; a subsequent complete
 census must follow this prepared-input writer. All earlier raw outputs stay.
+
+KOPS job 732 finished at 17:07 UTC; the canonical root/provider writer is free.
+Its generated focused results and retained-base qualifications are published in
+397306c395 and 821bd7cffd. The remaining private-symbol roots are all retired
+Source units still named by the old compilation manifest. VERIFIED owns the
+current Source graph/collection, compiled-definition preservation and loader
+completion fixes before the next complete census. The focused raw stays;
+no new instruction family or candidate ranking has been opened.
+
+KOPS correction at 17:24 UTC: the observed 128,000,000-instruction and
+1,048,576-jump limits match ec59's component-specific budgets. The earlier
+comparison with ordinary BPF's limits was an interpretation error, corrected
+in the report and lesson. The retired Source roots and worker losses remain
+independent findings.
+
+### KOPS current Source producer, 2026-11-15 17:28 UTC
+
+After VERIFIED committed the compiled-instruction preservation and census
+loader fixes, KOPS queued existing targets against committed main: job 733
+updates the sole Native base and exporter and runs verified-source-controls;
+job 734 follows 733 and runs verified-lower, completing the canonical current
+Source unit graph and compilation collection. Both declare 20 GiB and use
+16 jobs; dry-runs passed with 27 GiB available at first admission. There is no
+AOT image target. Reuse these producers before packaging and the full census,
+with no concurrent Native or canonical Source writer. KOPS opens no new
+instruction family before the completed census and refusal histogram.
+
+Job 733 passed the fixed 38-case sample and finished at 17:38 UTC. Job 734 is
+running with 16 extraction workers. KOPS queued job 737 after 734 to run the
+existing verified-package target, refreshing the current manifest's load
+bodies, Native BTF bindings and pools in the one prepared tree. Its dry-run
+passed; it also declares 20 GiB and 16 jobs. The full census follows this
+producer. No AOT image target is part of the chain.
