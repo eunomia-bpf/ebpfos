@@ -834,3 +834,13 @@ cache input, so a verifier-only relink with identical BTF does not force all
 binding emissions. The existing BTF rule refreshes from the actual ELF and
 preserves equal bytes/times; census.py still prefers the ELF for source types.
 No new source, image, check, benchmark setting or whole-measurement command.
+
+KOPS preparation job is722,20GiB after successful721, requested
+a4bcb61d2c/kernel ec59, JOBS16. Target verified-package uses the existing
+preparation recipe; dry-run confirms no Native/Source/AOT image or exporter
+build. Its reader imports do not include VERIFIED's dirty export.py. Output
+steps: `/workspaces/store/trees/edit-loop-native/raw/steps-kops-will-symbolic-bindings-package-20261115`.
+27GiB available at admission; old census/guest processes ended. This phase
+updates the sole shared preparation, so further consumers use722 as producer.
+All previous raw archives remain. Official verification count/histogram still
+requires the completed normal-load census and VERIFIED's publication.
