@@ -258,3 +258,12 @@ AND before reaching assembly, with no new CPU evidence. The fixture macro is
 being corrected to separate live/fault address forms for all four widths;
 ordinary verifier rules and benchmark setup remain unchanged. Retained subset
 job 640 is still running; per-definition results will follow its completion.
+
+Job 640 finished: retained scalar fault-load subset one verified of17
+(`handle_exit_race`),16rejected. All16decoded load markers now reach later
+obligations; remaining classes are6pointer,8budget,1memory bound,1later marker.
+Exact generated labels are committed beside the KOPS analysis, scope retained
+will objects only. Job641's Native oracle faulted atNULL withACclear: Linux's
+SMAP user-address path bypasses exception-table lookup in that context. The
+fixture now uses the existing harness kernel guard page for each width's fault
+form. No kernel/verifier/CPU/benchmark change; fresh processor evidence pending.

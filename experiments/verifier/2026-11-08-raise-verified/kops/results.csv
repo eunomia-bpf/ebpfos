@@ -129,3 +129,5 @@ d33dba43bd,786,rep_prepared_intersection_movsq,81,,0,75,6,0,28,zero gains; no pr
 529cdf589,will-638,fixed_source_controls,38,18,18,20,0,0,68,pass;all expected outcomes match;sole Native update462seconds
 529cdf589,will-638,scalar_fault_load_controls,33,18,18,15,0,0,7,pass;prior25 unchanged and8exception metadata/address controls match;no ordinary rule added
 529cdf589,will-639,scalar_fault_initial_cpu_claims,119,,67,52,0,0,48,137216 Native-equal successful comparisons;prior67 admissions retained;fournew forms rejected before assembly by pointerAND;22constrained45056returns contained;zero exclusions;new fault instruction CPU evidence pending
+529cdf589,will-640,retained_scalar_fault_subset,17,,1,16,0,0,274,one gained against634;6pointer refusals8budgets1memory bound1later native marker;retained objects only not image-wide count
+529cdf589,will-641,scalar_fault_address_cpu_attempt,123,,,,1,,33,guest incomplete;Native nofault_byte_error faults atNULL withACclear;SMAP bypasses exception lookup;no completed CPU verdict table or new claims

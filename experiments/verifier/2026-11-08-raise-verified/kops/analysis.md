@@ -1747,3 +1747,31 @@ forms for each of the four widths. This removes the unwanted pointer-selection
 operation from the test source, preserving the actual nofault instruction,
 metadata, output initialization and existing verifier rules. The next processor
 run is required for these eight forms; no new execution gain is claimed here.
+
+Job 640 completed the full observed 17-entry retained subset in 274 seconds:
+one verified, 16 rejected, zero incomplete or load-infrastructure labels.
+`handle_exit_race` gained normal admission against job 634. The other rows
+reach six pointer-provenance refusals, eight verifier-budget limits, one memory
+bound, and one later native marker. All 16 decoded load-marker failures have
+moved past that instruction; the earlier unrelated pointer refusal remains.
+The exact generated labels are in `scalar-fault-subset-20261115.csv`, with raw
+under `raw/kops-scalar-fault-subset-will-scalar-fault-20261115/`. This is the
+retained object cohort and must not be added to the image-wide count.
+
+Job 641 failed after 33 seconds with an incomplete guest. The serial log
+records a page fault in the Native oracle's `nofault_byte_error` at the null
+address, before compiled execution. Its flags have AC clear. Linux's
+`do_user_addr_fault` explicitly calls `page_fault_oops` for a supervisor access
+to a user address with SMAP enabled and AC clear, bypassing exception-table
+lookup. The raw Native module does contain the correctly relocated 12-byte
+UACCESS entry for the faulting MOV; its presence alone cannot override that
+source-context requirement. No completed processor verdict table or new CPU
+claim is derived from this attempt.
+
+The shared macro's four fault forms now consume the existing harness-provided
+kernel guard-page address in `input->words[0]`. The harness already initializes
+this to the first unmapped vmalloc guard page for its fault-transfer tests.
+This changes only the fixture address source; the Native and compiled MOV,
+exception metadata and output initialization remain the same. It requires a
+fresh processor run, without a kernel, verifier, CPU or benchmark setup change.
+The failed run remains at `raw/kops-fidelity-will-scalar-fault-addresses-20261115/`.

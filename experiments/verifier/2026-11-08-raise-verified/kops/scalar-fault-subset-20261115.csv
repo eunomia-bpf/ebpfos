@@ -1,0 +1,18 @@
+object,program,function,status,first_error_class,bodies,body_count_source,diagnostic_scope,prototype_functions,prototype_entry_changed,source_invariant_metadata,native_sequence,load_error,caller_context_calls,verified_error,log_level,instruction,first_diagnostic,log_truncated,batch
+object-0_2041.o,strncpy_from_kernel_nofault,strncpy_from_kernel_nofault,rejected,pointer_provenance,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,24,R4 invalid mem access 'mem_or_null',False,batch-003
+object-0_3224.o,__bpf_strncasecmp,__bpf_strncasecmp,rejected,verifier_limit,1,load_func_info,normal,0,False,True,True,-7,0,-7,5,58,The sequence of 65537 jumps is too complex.,True,batch-006
+object-0_4426.o,fixup_pi_owner,fixup_pi_owner,rejected,pointer_provenance,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,4,R1 invalid mem access 'untrusted_ptr_or_null_',False,batch-008
+object-0_5887.o,bpf_strchrnul,bpf_strchrnul,rejected,verifier_limit,1,load_func_info,normal,0,False,True,True,-7,0,-7,5,18,The sequence of 65537 jumps is too complex.,True,batch-011
+object-0_7088.o,get_futex_key,get_futex_key,rejected,pointer_provenance,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,44,R1 invalid mem access 'scalar',False,batch-013
+object-0_7504.o,full_name_hash,full_name_hash,rejected,pointer_provenance,1,load_func_info,normal,0,False,False,True,-13,0,-13,5,5,R2 invalid mem access 'mem_or_null',False,batch-014
+object-0_8551.o,bpf_strcspn,bpf_strcspn,rejected,verifier_limit,1,load_func_info,normal,0,False,True,True,-7,0,-7,5,27,The sequence of 65537 jumps is too complex.,True,batch-016
+object-0_8703.o,copy_from_kernel_nofault,copy_from_kernel_nofault,rejected,pointer_provenance,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,17,R6 invalid mem access 'mem_or_null',False,batch-016
+object-0_11216.o,bpf_strnchr,bpf_strnchr,rejected,verifier_limit,1,load_func_info,normal,0,False,True,True,-7,0,-7,5,27,The sequence of 65537 jumps is too complex.,True,batch-021
+object-0_11980.o,sized_strscpy,sized_strscpy,rejected,memory_bounds,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,11,"invalid access to memory, mem_size=1 off=0 size=8",False,batch-023
+object-0_12549.o,bpf_strnlen,bpf_strnlen,rejected,verifier_limit,1,load_func_info,normal,0,False,True,True,-7,0,-7,5,25,The sequence of 65537 jumps is too complex.,True,batch-024
+object-0_15215.o,bpf_strrchr,bpf_strrchr,rejected,verifier_limit,1,load_func_info,normal,0,False,True,True,-7,0,-7,5,17,The sequence of 65537 jumps is too complex.,True,batch-029
+object-0_16419.o,futex_lock_pi_atomic,futex_lock_pi_atomic,rejected,other,4,load_func_info,normal,0,False,True,True,-22,0,-22,5,216,invalid func unknown#10512,False,batch-032
+object-0_16548.o,bpf_strspn,bpf_strspn,rejected,verifier_limit,1,load_func_info,normal,0,False,True,True,-7,0,-7,5,27,The sequence of 65537 jumps is too complex.,True,batch-032
+object-0_18168.o,hashlen_string,hashlen_string,rejected,pointer_provenance,2,load_func_info,normal,0,False,False,True,-13,0,-13,5,0,R2 invalid mem access 'mem_or_null',False,batch-035
+object-0_20418.o,handle_exit_race,handle_exit_race,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-039
+object-0_20549.o,__bpf_strnstr,__bpf_strnstr,rejected,verifier_limit,1,load_func_info,normal,0,False,True,True,-7,0,-7,5,94,BPF program is too large. Processed 32000001 insn,True,batch-040

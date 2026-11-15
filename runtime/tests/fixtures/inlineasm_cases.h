@@ -238,7 +238,9 @@ INLINEASM_LOAD(load_double, unsigned long, "movq %1,%0")
 /* The exception edge leaves the output untouched and returns a separate
  * error. Each width has live-data and real-fault forms; keeping the two
  * addresses separate avoids a compiler-selected pointer bitmask before
- * the actual instruction under test. Narrow MOVs preserve upper lanes.
+ * the actual instruction under test. The error forms use the harness's
+ * existing kernel guard page: SMAP makes a null user address fatal before
+ * Linux consults the exception table. Narrow MOVs preserve upper lanes.
  */
 #define INLINEASM_NOFAULT(name, operation, source) \
 INLINEASM_FN inlineasm_case_##name(INLINEASM_CONTEXT(input)) \
@@ -257,10 +259,10 @@ INLINEASM_NOFAULT(nofault_byte, "movb (%1),%b0", &input->words[0])
 INLINEASM_NOFAULT(nofault_half, "movw (%1),%w0", &input->words[0])
 INLINEASM_NOFAULT(nofault_word, "movl (%1),%k0", &input->words[0])
 INLINEASM_NOFAULT(nofault_double, "movq (%1),%0", &input->words[0])
-INLINEASM_NOFAULT(nofault_byte_error, "movb (%1),%b0", (void *)0)
-INLINEASM_NOFAULT(nofault_half_error, "movw (%1),%w0", (void *)0)
-INLINEASM_NOFAULT(nofault_word_error, "movl (%1),%k0", (void *)0)
-INLINEASM_NOFAULT(nofault_double_error, "movq (%1),%0", (void *)0)
+INLINEASM_NOFAULT(nofault_byte_error, "movb (%1),%b0", (void *)input->words[0])
+INLINEASM_NOFAULT(nofault_half_error, "movw (%1),%w0", (void *)input->words[0])
+INLINEASM_NOFAULT(nofault_word_error, "movl (%1),%k0", (void *)input->words[0])
+INLINEASM_NOFAULT(nofault_double_error, "movq (%1),%0", (void *)input->words[0])
 #undef INLINEASM_NOFAULT
 #define INLINEASM_MERGE(name, type, operation) \
 INLINEASM_FN inlineasm_case_##name(INLINEASM_CONTEXT(input)) \
