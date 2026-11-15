@@ -2796,3 +2796,31 @@ it supplies no normal verifier admission or complete instruction-family claim.
 The next complete shared package pass reuses the compiled corpus and the
 new census tool. The full normal-load census and its official classification
 remain subsequent stages owned jointly with VERIFIED's publication command.
+
+Job729 completed the shared preparation in3,036 seconds on the unchanged
+Native base. The finished export plan has31,683 prepared entries; all passed
+the shared packaging and binding phase. No normal-verifier admission follows
+from preparation alone. Raw step output remains at
+`/workspaces/store/trees/edit-loop-native/raw/steps-kops-will-merged-bindings-final-package-20261115`.
+VERIFIED's job730 already follows729 and runs the complete ordinary-load
+census; its log confirms the prepared pools are current and selects three
+parallel batch workers. KOPS does not start another complete census.
+
+VERIFIED's8e266ae61e table supplies the next ordering input within its retained
+scalar-address subset: pointer_provenance468 precedes other38, memory_bounds29,
+offset_bounds18 and memory_alignment9. Its575 completed rejections are separate
+from2,530 incomplete and25 infrastructure outcomes, with318 completed normal
+admissions. These are published subset outcomes, not an additive image total.
+The largest class needs KOperation-boundary attribution before choosing a new
+processor family: an operation's presence in a function does not establish
+that changing it would remove an ordinary pointer-authority rejection.
+
+The retained subset also keeps the earlier base-transition limitation:
+its image.json says image_predates_verifier_object=true (image07:16:17,
+verifier object07:16:47), and orphan705 replaced the base at07:23:51 while
+reader706 was active. Its ec59 checkout field therefore does not establish
+one guest base for every recorded batch. This exact evidence is handed back
+to VERIFIED for the report's scope, preserving every outcome. The full730
+census after the now-completed preparation supplies the next matching-input
+classification. Historical mutable prepared paths are not reused to decode
+older native-record offsets after729 refreshed their objects.

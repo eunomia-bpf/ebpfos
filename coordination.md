@@ -885,3 +885,15 @@ requested0a29b5a/kernel ec59,JOBS16;26GiB available, dry-run passed, no other
 queued prepared reader/writer. Steps raw/steps-kops-will-merged-bindings-final-package-20261115.
 The complete normal-load census follows729 and supplies VERIFIED's current
 histogram; subsequent ISA family priorities still wait for that classification.
+
+KOPS 2026-11-15 11:30 UTC:729 preparation succeeded3036s;31683entry plan ready.
+VERIFIED730 already consumes it for the full normal census (three parallel
+workers); KOPS will not duplicate that run. The8e266 scalar-subset ordering
+is adopted within its stated scope: pointer_provenance468 first, with
+incomplete/infra outside completed rejections. KOperation incidence alone
+is not a recovery claim; attribute the boundary that actually loses facts.
+One retained-base qualification was returned to VERIFIED: scalar-full3's own
+image.json flags image_predates_verifier_object,07:16:17image vs07:16:47object;
+705 replaced the base07:23:51 during706. Its checkout ec59 field cannot name
+a uniform loaded base for all60batches. Preserve recorded counts with this
+scope and use730's stable base/current objects for the next whole ranking.

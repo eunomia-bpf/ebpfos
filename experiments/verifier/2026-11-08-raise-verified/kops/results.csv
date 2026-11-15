@@ -197,3 +197,4 @@ ec59ec433,will-724,mixed_namespace_preparation_control,1,,,,,,21,FAILEDfixtureIR
 ec59ec433,will-726,mixed_namespace_fixture_compile,1,,,,,,14,FAILEDfixtureproducerneededexplicitDebugInfoMetadataheader;nooperationload/execution
 ec59ec433,will-727,shared_binding_tools_with_fixture,3,,,,,,5,sharedcensus/backend/fixturebuildPASS;hostcompilationonly
 ec59ec433,will-728,mixed_namespace_binding_guest,1,,,,,,45,existingguesttestPASS42.41seconds;root/providerbothold32000;targetsbeforenamespacemerge;exportNativeJITrc0;allcodecommitted
+ec59ec433,will-729,complete_symbolic_binding_preparation,31683,,,,,,3036,PASSallsharedpreparedentries;rootandproviderIDsnormalizedbeforemerge;noNormalVerifierVerdictFromPreparation;730ownerfullcensusfollows
