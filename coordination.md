@@ -527,3 +527,11 @@ unchanged. This KOperation integration in VERIFIED's module is recorded before
 editing. No added check, compiler byte rewrite, or removed sanity diagnostic.
 Existing safe-MSR controls will gain the callee-saved initial-constant/branch
 reproduction. Fixed38 and focusedMSR tests precede kernel publication.
+
+KOPS constant-transfer correction is native-only:const_reg_xfer forgets all
+prepassregisterfacts for BPF_PSEUDO_NATIVE_SEQ, then regularnative transfer
+supplies its actualfacts. OrdinaryhelperABI and const consistency check stay.
+The actualretained RDMSR/WRMSR source partition is the regression test for the
+observedcallee-savedbug, avoiding a duplicatefixture; existingMSR controls
+and instruction-preservationguest run alongside fixed38. No kernel/image
+build exists beside the one persistent Native base.

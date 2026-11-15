@@ -2220,3 +2220,13 @@ These include ordinary capability limits as well as unmodeled instructions;
 no admission claim follows from decoding. Raw outputs remain under
 `raw/kops-export-recovery-will-operation-batch-20261115/` and
 `raw/kops-native-records-will-operation-batch-20261115/`.
+
+The native-call constant transfer now conservatively forgets all registers in
+this lightweight prepass, rather than applying the helper-only R0–R5 kill.
+The full native opcode verifier still derives its actual input/output facts;
+ordinary call transfer, the consistency diagnostic and compiled bytes are
+unchanged. The actual retained RDMSR/WRMSR partition supplies the observed
+callee-saved regression directly, instead of duplicating it in an artificial
+fixture. Existing MSR controls and the instruction-preservation guest cover
+the neighboring behavior. Their execution evidence follows on the committed
+candidate, after the fixed 38 source controls.
