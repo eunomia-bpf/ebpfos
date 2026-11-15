@@ -750,3 +750,17 @@ sole Native base should use715 as their producer dependency; no duplicate
 base build is needed. This closes already-committed work; the next family
 is selected from VERIFIED's current isolation verify-only histogram rather
 than the retained252 sample. No image/workload boot or benchmark change.
+
+KOPS 2026-11-15 08:24 UTC:715–718 all succeeded on ec59. Native update19s;
+fixed38 unchanged18verified/20rejected (case13 correction confirmed), arch25
+14verified/11rejected with all old16 unchanged. CPU147 now99verified/48rejected,
+202752status0Native/memory/register/IRQ matches; each new FS/GS property2048
+actual passes,0violations/feature skips. Return reader has30contained,
+58unconstrained,11prunedunsupported,48rejected,0exclusions among unpruned
+traces; the new5 are pruned, so no full postcondition claim. Automatic source
+partition4 now4verified (baseline0),0infra/incomplete. Exact tables and
+receipts are in experiments/verifier/2026-11-08-raise-verified/kops/fsgsbase-*.
+These are focused labels, not an additive image total. Further CPU families
+await the current isolation verify-only histogram/membership from VERIFIED;
+next work uses its largest recoverable classes. No Native rebuild is needed
+for readers of this completed ec59 base. All raw remains.

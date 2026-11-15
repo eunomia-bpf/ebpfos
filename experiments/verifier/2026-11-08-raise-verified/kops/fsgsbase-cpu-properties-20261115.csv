@@ -1,0 +1,6 @@
+form,cpu_samples,executed_property_pass,property_violation,feature_skip,return_trace_scope
+fs_base_width,2048,2048,0,0,unsupported: pruned exit paths
+fs_base_read,2048,2048,0,0,unsupported: pruned exit paths
+gs_base_read,2048,2048,0,0,unsupported: pruned exit paths
+fs_base_restore,2048,2048,0,0,unsupported: pruned exit paths
+gs_base_restore,2048,2048,0,0,unsupported: pruned exit paths

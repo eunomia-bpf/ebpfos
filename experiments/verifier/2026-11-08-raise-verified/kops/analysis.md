@@ -2592,3 +2592,51 @@ rebased parent commits completed before the delayed proof. Reader706 failed;
 jobs711–714 never started (zero worker logs), so no fixed-sample, architecture,
 CPU or source result is inferred. All interrupted receipts stay. The next
 proof chain starts from successful703 after the old readers/writers have ended.
+
+The replacement FSGSBASE proof completed on November15 at08:17 UTC.
+Job715's worker records parent30f0e5e063 and kernel ec59ec433; the sole
+Native base updated incrementally in19 seconds. The unchanged fixed38
+sample passed in41 seconds (18 verified,20 rejected), including rejection
+of case13 after VERIFIED's554 correction. The architecture25 sample passed
+in4 seconds (14 verified,11 rejected); the previous16 outcomes remain,
+and the six new positives and three new negatives match. Exact receipts
+are `fsgsbase-fixed-controls-20261115.json` and
+`fsgsbase-controls-20261115.json`. No expectation was fitted to the result.
+
+Job716 completed147 shared processor forms in49 seconds:99 normally
+verified and48 normally rejected, with every prior142 admission unchanged.
+All202,752 actual comparisons have CPU status0 and matching Native return,
+memory, preserved-register and interrupt-state observations. Each of the
+five new FS/GS properties executed2,048 times with return1, zero return2
+violations and zero return3 feature skips. Full-width reads agree with their
+corresponding MSRs, dword reads clear the upper lane, and each same-value
+base write reads back the original value in the existing pinned test context.
+The exact property counts are `fsgsbase-cpu-properties-20261115.csv`.
+This is executed property evidence under the declared CPU-context premise;
+it does not prove every intermediate architectural effect or fault path.
+
+Job718 read that retained capture in2 seconds:30 constrained unpruned
+traces contain61,440 observations,58 are unconstrained,11 pruned traces
+unsupported and48 rejected. The five new forms all have pruned exits, so
+none receives a complete scalar-return postcondition claim. Among supported
+unpruned traces there are zero excluded actual values. The exact rows and
+scope are `fsgsbase-claims-20261115.csv` and
+`fsgsbase-returns-20261115.json`. All raw logs remain under
+`/workspaces/store/trees/edit-loop-native/raw/kops-fidelity-will-fsgsbase-retry-20261115`
+and its corresponding return-observation directory.
+
+Job717 completed the automatic four-opcode source partition in8 seconds.
+All four retained definitions now verify, against zero in the baseline:
+`x86_fsbase_write_cpu`, `x86_fsbase_read_cpu`, `wrfsbase`, `rdfsbase`.
+`fsgsbase-after-20261115.csv` records each normal-load verdict. There are
+zero incomplete or infrastructure outcomes in this partition. Jobs716–718
+record parent3744ce16fc, a coordination-only successor of the requested
+parent, with the same ec59 kernel. These four gains and fixture admissions
+are focused diagnostics; no whole-image total is obtained by adding subsets.
+The image continues to load all definitions through its trusted route.
+
+This closes the already-committed FSGSBASE regression step. Further CPU
+families follow the current isolation verify-only histogram from VERIFIED,
+ordered by affected definitions. The image's unrecorded-cause table and
+historical November12 normal census remain unsuitable substitutes for that
+current ranking. No AOT image or workload boot was performed by this lane.

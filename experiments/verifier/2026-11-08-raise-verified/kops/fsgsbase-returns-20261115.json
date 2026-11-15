@@ -1,0 +1,14 @@
+{
+  "scope": "unpruned main-function return traces; pruned paths and intermediate register/memory/family coverage pending",
+  "definitions": 147,
+  "cpu_samples": 202752,
+  "statuses": {
+    "contained": 30,
+    "unconstrained": 58,
+    "unsupported-trace": 11,
+    "verification-rejected": 48
+  },
+  "cpu_failures": 0,
+  "excluded": 0,
+  "native_mismatches": 0
+}

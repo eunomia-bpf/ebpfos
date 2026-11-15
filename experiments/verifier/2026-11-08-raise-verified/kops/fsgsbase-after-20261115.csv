@@ -1,0 +1,5 @@
+function,before,after,first_diagnostic
+x86_fsbase_write_cpu,rejected,verified,no terminating verifier diagnostic
+x86_fsbase_read_cpu,rejected,verified,no terminating verifier diagnostic
+wrfsbase,rejected,verified,no terminating verifier diagnostic
+rdfsbase,rejected,verified,no terminating verifier diagnostic
