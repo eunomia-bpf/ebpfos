@@ -31,6 +31,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import threading
+import time
 import sys
 
 # Every body runs with cwd = the extracted tree, must leave its binary at $OUT/name,
@@ -224,14 +225,22 @@ def build_one(name, sources, output, jobs):
     env = dict(os.environ, OUT=str(output), JOBS=str(jobs), UAPI=str(uapi),
                PATH='/usr/bin:/bin')
     with _lock_for(tarball):
+        raw = output/'raw'/(name+'-'+str(time.time_ns()))
+        raw.mkdir(parents=True)
+        for log in tree.glob('*.log'):
+            shutil.copy2(log, raw/('previous-'+log.name))
         done = subprocess.run(['sh', '-c', 'set -e\n' + body], cwd=tree, env=env,
                               capture_output=True, text=True)
+        (raw/'stdout').write_text(done.stdout or '')
+        (raw/'stderr').write_text(done.stderr or '')
+        for log in tree.glob('*.log'):
+            shutil.copy2(log, raw/log.name)
     binary = output/name
     log = (done.stdout or '') + (done.stderr or '')
     if done.returncode or not binary.is_file():
-        return name, dict(ok=False, reason='build rc=%d' % done.returncode, log=log[-4000:])
+        return name, dict(ok=False, reason='build rc=%d; raw=%s' % (done.returncode, raw), log=log[-4000:])
     size = binary.stat().st_size
-    return name, dict(ok=True, bytes=size, log=log[-2000:])
+    return name, dict(ok=True, bytes=size, raw=str(raw), log=log[-2000:])
 
 
 def main():
