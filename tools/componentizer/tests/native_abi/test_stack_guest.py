@@ -9,8 +9,8 @@ from pathlib import Path
 import pytest
 from tests.toolchain import ROOT, WORK, libbpf
 from tools.kvm_guest import guest
-from tools import toolchain
 from tools.common import run_logged
+from tools.componentizer.tests.native_abi import module_build
 
 
 @pytest.mark.guest
@@ -41,18 +41,7 @@ def test_stack(guest_arguments):
     for name in ['stack_module.c', 'types.h', 'stack_types.h']:
         (module / name).write_bytes((here / name).read_bytes())
     (module / 'Makefile').write_bytes((here / 'StackMakefile').read_bytes())
-    run_logged(['make', '-C', ROOT / 'kernel', 'O=' + str(args.kernel_build.resolve()), 'LLVM=-18', 'M=' + str(module), '-j2', 'modules',
-                # The build tree links vmlinux itself, so it holds
-                # vmlinux.symvers and never a Module.symvers; modpost reads
-                # the latter and would see every kernel symbol as undefined.
-                'KBUILD_EXTRA_SYMBOLS=' + str(args.kernel_build.resolve() / 'vmlinux.symvers'),
-                # A module carries the kfunc BTF its program resolves an
-                # extern through only when this is set at make parse time
-                # (Makefile.modfinal:60 tests it with ifdef), and only when
-                # .../scripts/Makefile.modfinal runs pahole v1.31 -- the
-                # version that built vmlinux, not the PATH one.
-                'CONFIG_DEBUG_INFO_BTF_MODULES=y',
-                'PAHOLE=' + str(Path(args.pahole or toolchain.path('pahole')).resolve())], out / ('module' + '.log.gz'))
+    module_build.build('p_native_stack.ko', module, args.kernel_build, out, args.pahole)
     guest(work / 'guest', out, args.image.resolve(),
           {'driver': work / 'driver', 'program.o': work / 'program.o', 'fixture.ko': module / 'p_native_stack.ko'},
           '/bin/busybox insmod /fixture.ko > /output/module.log 2>&1\n'

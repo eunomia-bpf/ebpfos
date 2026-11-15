@@ -13,6 +13,7 @@ import pytest
 from tests.toolchain import ROOT, libbpf
 from tools.kvm_guest import guest
 from tools.common import run_logged
+from tools.componentizer.tests.native_abi import module_build
 
 
 @pytest.mark.guest
@@ -35,7 +36,7 @@ def test_guest(guest_arguments):
     module.mkdir(exist_ok=True)
     for name in ['module.c', 'types.h', 'Makefile']:
         (module / name).write_bytes((here / name).read_bytes())
-    run_logged(['make', '-C', ROOT / 'kernel', 'O=' + str(args.kernel_build.resolve()), 'LLVM=-18', 'M=' + str(module), '-j2', 'modules'], out / ('module' + '.log.gz'))
+    module_build.build('p_native_abi.ko', module, args.kernel_build, out)
     guest(work / 'guest', out, args.image.resolve(),
           {'driver': work / 'driver', 'program.o': work / 'program.o', 'fixture.ko': module / 'p_native_abi.ko'},
           '/bin/busybox insmod /fixture.ko > /output/module.log 2>&1\n'

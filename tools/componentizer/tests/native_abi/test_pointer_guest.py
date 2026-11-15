@@ -10,6 +10,7 @@ import pytest
 from tests.toolchain import ROOT, libbpf
 from tools.kvm_guest import guest
 from tools.common import run_logged
+from tools.componentizer.tests.native_abi import module_build
 
 
 @pytest.mark.guest
@@ -33,7 +34,7 @@ def test_pointer_calls(guest_arguments):
     for name in ['pointer_module.c', 'types.h', 'stack_types.h', 'pointer_calls.h']:
         (module / name).write_bytes((here / name).read_bytes())
     (module / 'Makefile').write_bytes((here / 'PointerMakefile').read_bytes())
-    run_logged(['make', '-C', ROOT / 'kernel', 'O=' + str(args.kernel_build.resolve()), 'LLVM=-18', 'M=' + str(module), 'PAHOLE=' + str(args.pahole.resolve()), '-j2', 'modules'], out / ('module' + '.log.gz'))
+    module_build.build('p_pointer_calls.ko', module, args.kernel_build, out, args.pahole)
     guest(work / 'guest', out, args.image.resolve(),
           {'driver': work / 'driver', 'program.o': work / 'program.o', 'fixture.ko': module / 'p_pointer_calls.ko'},
           '/bin/busybox insmod /fixture.ko > /output/module.log 2>&1\n'
