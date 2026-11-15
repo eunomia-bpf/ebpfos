@@ -1732,13 +1732,13 @@ Question: the largest remaining refusal class, `invalid mem access 'scalar'`
 636's 24-definition subset. Which origin of a scalar address does the verifier
 miss?
 
-Setup: will's one tree `/workspaces/store/trees/edit-loop-native`, kernel
-`78ba825f9` (the change under test) for the base and both jobs, repository
-`161dd9d128`; image `inputs/native.vmlinux` linked 04:23:46 with
-`kernel/bpf/verifier.o` compiled 04:17:00 from that kernel commit, i.e. before
-any later kernel commit, so the base holds this change alone. The 24-definition
-subset (`REFUSAL_LIMIT=24`) and then all 5,289 class definitions, of which
-3,448 plan entries are prepared on this base. Raw:
+Setup: will's one tree `/workspaces/store/trees/edit-loop-native`, repository
+`161dd9d128`. The base is kernel `dbbe4b477` — this change plus the one KOPS
+commit on top of it (`native_kop_rmw_recovery`; `nm` shows it in the image).
+`kernel/bpf/verifier.o` compiled 04:24:20, `inputs/native.vmlinux` linked
+04:30:59, image 04:31:12: one consistent build of one kernel commit, but not
+of this change alone. The 24-definition subset (`REFUSAL_LIMIT=24`) and then
+all 5,289 class definitions, of which 3,448 plan entries are prepared. Raw:
 `raw/verified-manifest-class-scalar24b-20261115T043108Z/`,
 `raw/verified-manifest-class-scalar-full-20261115T043543Z/`; per-definition
 table: `address-word.csv`.
@@ -1777,11 +1777,16 @@ pointer arithmetic (27); `same insn cannot be used with different pointers`
 Limits: this is one image and one class on will, not the whole image, and the
 3,448 prepared entries are those the 11-14 00:47 preparation covers, not all
 5,289 class bodies. The 144 load failures and 68 incomplete entries are
-reported as they stand, not as gains. The remaining 2,159 same-text refusals
-are a second and third origin, not this rule failing: they read a scalar word
-out of kernel memory and then dereference a *narrower* load of it, or use a
-native call's result, which the next section treats.
+reported as they stand, not as gains. Because the base carries one KOPS commit
+beside this change, the 672 are a gain of the base, not a gain attributable to
+`78ba825f9` alone by this run; separating them needs a base built from this
+change only. The remaining 2,159 same-text refusals are a second and third
+origin, not this rule failing: the failing register is a scalar from a call
+whose prototype returns `void *` (419 + the entries whose defining write is a
+predicate, below), a narrowed load of a scalar read out of kernel memory, or an
+arithmetic result of one.
 
 Conclusion: the address-word rule now covers both encodings of a kernel
-address, and that raises 672 prepared definitions to verified — 4.8% of the
-14,048-body trusted population the isolation rung reports, on the one rule.
+address, and the base holding it verifies 672 prepared definitions in this
+class that were trusted before — 4.8% of the 14,048-body trusted population
+the isolation rung reports.
