@@ -32,6 +32,37 @@ PostgreSQL, YCSB, shared-database contention or durable-storage throughput.
 
 ## Latest repaired-image cohort, 2026-11-14
 
+The next attempt, job 967 on November 15, stopped during its tenth pair when
+the installed Native image changed. Its nine complete pairs and all outliers
+are retained in [applications-feature-results.csv](applications-feature-results.csv).
+This incomplete cohort does not replace the last complete ten-pair reference
+below. The unchanged protocol ran 02:52:30–03:24:18 UTC on the images installed
+by restore 959; worker source was 626c18969a, kernel checkout 6b900161b7.
+
+| Metric | Complete pairs | Median cost | Full range | Request-error pairs |
+|---|---:|---:|---:|---:|
+| nginx throughput | 9 | 1.127765 | 0.298135–1.697971 | 0 |
+| nginx p99 | 9 | 1.018325 | 0.297237–3.078680 | 0 |
+| Redis SET throughput | 9 | 1.064088 | 0.059134–1.130419 | 0 |
+| Redis GET throughput | 9 | 1.031017 | 0.620539–1.098869 | 0 |
+| Redis SET p99 | 9 | 1.093159 | 0.052038–1.195420 | 0 |
+| Redis GET p99 | 9 | 1.015166 | 0.119112–1.344900 | 0 |
+| SQLite updates | 9 | 1.022548 | 0.961813–1.040489 | 0 |
+
+Both clocks report TSC before and after the completed arms. Raw command,
+serial, output and image receipts remain under
+`raw/attribution/20261115-restored-feature-preservation-applications/`.
+CORE guest 971 overlapped at 03:09:16–03:09:37. CORE configuration build 974
+started at 03:17:12 and replaced Native at 03:23:11, from 5,002,240 to
+5,010,432 bytes; installed AOT stayed 6,329,344 bytes at 02:49:32.
+The tenth Native arm reached the existing image-change error before its
+metrics entered paired results. Its already collected AOT arm is retained,
+without inventing a tenth pair. A queue pause of 974's wrapper did not stop
+its separate-session build; the wrapper was resumed after detecting this.
+These scheduling and image transitions preclude a quiet, complete comparison
+and any isolated compiler-speedup attribution. Dependent execution witness
+968 never ran; its replacement follows completion of the shared build.
+
 [All 70 paired metric rows](applications-pause-results.csv) retain raw rates,
 latencies and per-arm request error counters. Job 883 collected ten alternating
 pairs without interruption, 17:17:21-17:45:41 UTC. These are uninstrumented

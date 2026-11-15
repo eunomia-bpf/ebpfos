@@ -171,3 +171,36 @@ Workload case `file-read-pair` in `runtime/measure/low_level_workload.c`;
 harness `measure3.py`; tree targets `special-perfile` and
 `special-perfile-summary`. Queue jobs 285 (blocked by an unrelated broken
 literal, fixed in 7b1b866fdd) and 287 (this cohort).
+
+## Large-application scope boundary, November 15
+
+The next body must remain correct for every other file the process touches.
+Source inspection of the current Redis 7.2.5 bundle and kernel d594dde63a
+rules out an unconditional process-wide `tcp_recvmsg_locked` flags constant:
+`connSocketRead` uses `read`, but the same application exposes `connBlock`,
+`connNonBlock` and a blocking-connect path. TCP connection state also changes
+under peer traffic and cannot be frozen merely because it was established
+at publication time. None of these observations is an executed speedup.
+
+The existing file-operation entry `sock_read_iter` provides a narrower source
+boundary. For a file that stays nonblocking, it passes `MSG_DONTWAIT` to
+`sock_recvmsg` regardless of the request's `IOCB_NOWAIT`; the latter reaches
+`inet_recvmsg`, `tcp_recvmsg` and the locked receive body. A usable version
+therefore needs a binding to that particular socket's file-operation table,
+with the nonblocking property retained for its whole active interval. A
+different file, blocking connection, receive API or mutable socket state must
+keep its corresponding ordinary behavior. Payload lengths, EOF, errors,
+locking and TCP state remain dynamic. No fast-path guard is added.
+
+The current publisher exposes function plans and cgroup task views; distinct
+target BTF IDs name different functions, not different file instances.
+Kernel `ebpfos_file_view_open` has an object-keyed file-operation path under
+`CONFIG_EBPFOS_AUTOBIND=n`; CORE's build 974 is exercising that existing path.
+Its live binding to an already open selected file is the implementation
+boundary before any such assumption may be published. The present scalar
+argument and pointer-field substitutions alone do not establish that binding
+or the lifetime of scalar file flags. Keep Native-first: execution of an
+ordinary body and a correct selected/unselected-file control come before a
+specialized Native measurement; only a positive Native result can justify
+testing the compiled image. This source review introduces no policy version,
+benchmark change or performance claim.

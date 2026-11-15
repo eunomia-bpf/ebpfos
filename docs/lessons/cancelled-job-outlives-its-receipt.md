@@ -23,3 +23,15 @@ stages as separate queued jobs so the lock is released between them — CORE's
 `units` then `export`, not one `export` target that re-runs the whole chain.
 And when a job's receipt says `Killed`, check for its descendants before
 assuming the lock is free: `fuser -v TREE/.lock` names the holder.
+
+On November 15, `pueue pause 974` reported `Paused` while its separate-session
+kernel build continued. The runner handles terminating signals; SIGSTOP is
+uncatchable and cannot forward a pause to that child session. Native changed
+from 5,002,240 bytes at 01:22:58 to 5,010,432 bytes at 03:23:11, while the AOT
+candidate had yet to replace the installed image. Application job 967 detected
+that transition during its tenth pair and failed at 03:24:18, retaining nine
+complete pairs. The wrapper was then resumed; no process was killed or raw
+output removed. Queue pause status therefore establishes neither stopped
+descendants nor a stable installed base. Candidate staging protects the AOT
+installation; the Native dependency can install earlier. Completed producer
+dependencies and the captured artifact identities remain the relevant evidence.
