@@ -49,3 +49,12 @@ perf-driver-net-baseline:
 perf-feature-controls: tools
 	PYTHONPATH=$(CURDIR) $(PYTHON) -c "from tests.compiler.run_case import configured; configured('tools/componentizer/sections/test.py')"
 	PYTHONPATH=$(CURDIR) $(PYTHON) -c "from tests.compiler.run_case import configured; configured('tools/componentizer/sections/test_alternative.py')"
+
+# Reuse the failed candidate and its prepared initramfs, with early console
+# output and QEMU's exception trace. No image build, install or source copy.
+PERF_BOOT_IMAGE ?= $(T)/raw/aot-candidate/aot.bzImage
+PERF_BOOT_INITRD ?= $(T)/raw/aot-candidate-boot/candidate-boot-guest/initramfs.gz
+.PHONY: perf-boot-diagnostic
+perf-boot-diagnostic:
+	mkdir -p $(T)/raw/attribution/$(PERF_RUN)/boot
+	$(PYTHON) -m tools.kvm_guest --timeout 90 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 2048 -kernel $(PERF_BOOT_IMAGE) -initrd $(PERF_BOOT_INITRD) -append 'console=ttyS0 earlyprintk=serial,ttyS0,115200 earlycon=uart,io,0x3f8,115200 loglevel=8 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init rootfstype=ramfs' -nographic -no-reboot -d int,cpu_reset,guest_errors -D $(T)/raw/attribution/$(PERF_RUN)/boot/qemu.log > $(T)/raw/attribution/$(PERF_RUN)/boot/serial.log 2>&1
