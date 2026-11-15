@@ -253,7 +253,7 @@ def kops_controls(tree, output, family='ud2'):
                  'literal_binding':5,'bits':23,'thunks':10,'port_partial':8,'descriptor':14,
                  'absolute_gs':18,'stack_barrier':8,'store':20,'load':33,
                  'typed_exchange':12,'half_rmw':16,'readonly':16,'fault_read':12,'fault_write':16,
-                 'cpu':11,'flags':11,'strings':26,'exchange':18}.get(family,10))
+                 'cpu':11,'flags':11,'strings':26,'exchange':18,'architectural':16}.get(family,10))
     definitions=[]
     if family in ('percpu_indirect','percpu_rmw'):
         command=[str(tree/'build/tools/bpf/bpftool/bpftool'),'-j','btf','dump',
@@ -298,7 +298,13 @@ def kops_controls(tree, output, family='ud2'):
                       4:('rdtscp','=r,=r,=r','={rax},={rdx},={rcx}'),
                       7:('rdmsr; nop','=r,=r,r','={rax},={rdx},{rcx}'),
                       8:('rdmsr','=r,=r,r','={rax},={rdx},{rcx}'),
-                      9:('wrmsr; rdmsr','=r,=r,r,r,r','={rax},={rdx},{rax},{rdx},{rcx}')}
+                      9:('wrmsr; rdmsr','=r,=r,r,r,r','={rax},={rdx},{rax},{rdx},{rcx}'),
+                      10:('rdpmc','=r,=r,r','={rax},={rdx},{rcx}'),
+                      11:('xgetbv','=r,=r,r','={rax},={rdx},{rcx}'),
+                      12:('xsetbv','r,r,r','{rax},{rdx},{rcx}'),
+                      13:('rdpmc','=r,=r,r','={rax},={rdx},{rdx}'),
+                      14:('xgetbv','=r,=r,r','={rbx},={rdx},{rcx}'),
+                      15:('xsetbv; nop','r,r,r','{rax},{rdx},{rcx}')}
             if case in bindings:
                 operation,original,fixed=bindings[case]
                 pattern=r'(asm sideeffect "'+re.escape(operation)+r'", ")'+re.escape(original)+r'(?=,|")'
@@ -489,7 +495,7 @@ def kops_controls(tree, output, family='ud2'):
               else ['verified']*8+['rejected']*2 if family=='preserving'
               else ['verified']*6+['rejected']*6 if family=='alternatives'
               else ['verified']*2+['rejected']*4 if family=='literals'
-              else ['verified']*5+['rejected']*5 if family=='architectural'
+              else ['verified']*5+['rejected']*5+['verified']*3+['rejected']*3 if family=='architectural'
               else ['verified']*2+['rejected']*6 if family=='msr_fault'
               else ['verified']*12+['rejected']*6 if family=='arithmetic'
               else ['verified']*6+['rejected']*2 if family=='conditions'

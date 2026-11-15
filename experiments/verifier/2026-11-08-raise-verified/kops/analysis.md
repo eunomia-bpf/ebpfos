@@ -2263,3 +2263,21 @@ The shared checkout's other lane published the parent pointer while the kernel
 commit was still pending these controls; canonical publication of `9cda4f0bf`
 is now complete after the fixed sample passed. No AOT workload boot follows
 from these Native verifier/CPU controls.
+
+The next actual native-record partition contains RDPMC (three definitions),
+XGETBV (one), and XSETBV (two). The existing architectural matcher now models
+RDPMC and XGETBV as consuming ECX and supplying zero-extended 32-bit EDX:EAX;
+XSETBV consumes those three 32-bit lanes and preserves GPRs. Existing source
+CPU-context obligations remain conditional under option D. Original bytes
+execute unchanged. Six additions to the existing architectural control family
+exercise the three positive contracts, two incorrect register declarations,
+and an extra-instruction suffix. No ordinary verifier check is added.
+
+Three shared processor forms distinguish executed arms (return one after
+lane-width or restored-XCR0 checks) from unavailable hardware (return three).
+The RDPMC form checks the existing virtual PMU declaration; XCR forms check
+OSXSAVE and restore exactly the XCR0 value read from this CPU. CPU settings
+stay unchanged. A return three is a skipped instruction, not hardware evidence.
+No actual execution result is claimed before the queued run. The shared
+checkout advanced to VERIFIED's void-pointer-result commit `953c1bceb` during
+this work; its independent change is preserved in the candidate lineage.

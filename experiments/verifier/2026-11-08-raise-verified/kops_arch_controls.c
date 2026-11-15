@@ -5,7 +5,18 @@ typedef unsigned long long u64;
 KOPS_ENTRY u64 kops_control(u64 input)
 {
     u64 low, high;
-#if CASE == 0 || CASE == 6 || CASE == 8
+#if CASE == 10 || CASE == 13
+    __asm__ volatile("rdpmc" : "=r"(low), "=r"(high) : "r"(input));
+#elif CASE == 11 || CASE == 14
+    __asm__ volatile("xgetbv" : "=r"(low), "=r"(high) : "r"(input));
+#elif CASE == 12 || CASE == 15
+    __asm__ volatile("xsetbv"
+#if CASE == 15
+                     "; nop"
+#endif
+                     : : "r"(input), "r"(input), "r"(input));
+    return input + 7;
+#elif CASE == 0 || CASE == 6 || CASE == 8
     __asm__ volatile("rdmsr" : "=r"(low), "=r"(high) : "r"(input));
 #if CASE == 8
     return *(volatile u64 *)low;
