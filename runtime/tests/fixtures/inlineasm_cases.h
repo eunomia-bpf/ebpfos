@@ -19,6 +19,7 @@ extern struct static_key_false inlineasm_codegen_key;
 	X(x87_aliases) X(x87_extended) X(x87_extended_goto) X(indirect_call) X(modifier_fallback) \
 	X(full_register_name) X(x87_input_goto) X(aligned_frame) X(alignstack) X(frame_addresses) \
 	X(bit_scan) X(bit_reverse) X(bit_leading) X(bit_test) X(timestamp_fenced) X(timestamp_optional_aux) \
+	X(counter_width) X(xcr_width) X(xcr_restore) \
 	X(preserving_thunk) X(preserving_notrace_thunk) \
 	X(store_gdt) X(store_idt) X(reload_gdt) X(reload_idt) \
 	X(absolute_gs_counter) X(absolute_gs_exchange) X(identity_goto) X(stack_barrier) X(halt) \
@@ -65,6 +66,50 @@ INLINEASM_FN inlineasm_case_##name(INLINEASM_CONTEXT(input)) \
 INLINEASM_TIMESTAMP(timestamp_fenced, "117", "lfence; rdtsc")
 INLINEASM_TIMESTAMP(timestamp_optional_aux, "117 | (1 << 16)", "rdtscp")
 #undef INLINEASM_TIMESTAMP
+
+/* Return 3 when the selected hardware facility is absent. Return 1 after
+ * actual execution with the expected lane or restored-state property. This
+ * lets the raw CPU observations distinguish execution from a skipped arm.
+ */
+static __attribute__((always_inline)) inline unsigned long inlineasm_cpu_leaf(unsigned leaf)
+{
+	unsigned long a, b, c, d;
+	asm volatile("cpuid" : "=a"(a), "=b"(b), "=c"(c), "=d"(d)
+		: "0"(leaf), "2"(0) : "cc");
+	return leaf == 1 ? c : a;
+}
+
+INLINEASM_FN inlineasm_case_counter_width(INLINEASM_CONTEXT(input))
+{
+	unsigned long low, high;
+	if (inlineasm_cpu_leaf(0) < 10)
+		return 3;
+	unsigned long counters = inlineasm_cpu_leaf(10);
+	if (!(counters & 255) || !(counters & 0xff00))
+		return 3;
+	asm volatile("rdpmc" : "=a"(low), "=d"(high) : "c"(0));
+	return 1 + (low >> 32) + (high >> 32);
+}
+
+INLINEASM_FN inlineasm_case_xcr_width(INLINEASM_CONTEXT(input))
+{
+	unsigned long low, high;
+	if (!(inlineasm_cpu_leaf(1) & (1UL << 27)))
+		return 3;
+	asm volatile("xgetbv" : "=a"(low), "=d"(high) : "c"(0));
+	return 1 + (low >> 32) + (high >> 32);
+}
+
+INLINEASM_FN inlineasm_case_xcr_restore(INLINEASM_CONTEXT(input))
+{
+	unsigned long low, high, after_low, after_high;
+	if (!(inlineasm_cpu_leaf(1) & (1UL << 27)))
+		return 3;
+	asm volatile("xgetbv" : "=a"(low), "=d"(high) : "c"(0));
+	asm volatile("xsetbv" : : "a"(low), "d"(high), "c"(0) : "memory");
+	asm volatile("xgetbv" : "=a"(after_low), "=d"(after_high) : "c"(0));
+	return low == after_low && high == after_high ? 1 : 2;
+}
 
 /* The native exception handler writes -EIO into the whole named register.
  * Alternate valid EFER access and a reserved MSR to observe both paths. A
