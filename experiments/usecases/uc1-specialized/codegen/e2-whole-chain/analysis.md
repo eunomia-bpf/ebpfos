@@ -569,6 +569,45 @@ positive overhead. The 18.4733% whole-image threshold does not apply. Real
 application Q2/Q3 now take priority; this is constructor/measurement evidence,
 not a database result or a conclusion that all specialization is unprofitable.
 
+## Isolation configuration method control and stale tool, November 15
+
+Job 1001 exercises the existing constructor on the current isolation Native
+base, with AUTOBIND disabled. It reuses the same configuration and controller;
+three arms run in parallel, each with its own same-guest Native descriptors.
+All three load normally as verified and pass all twelve recorded functional
+checks, including entry engagement, foreign/old files, readv, offsets/EOF,
+buffer faults and retained-handle lifetime. This supplies bounded file-table
+route evidence; it does not establish a live update of an already-open old
+Native file or a large-application gain.
+
+| Arm label in raw | Root BPF slots | Stack bytes | Selected/Native median | Full range |
+|---|---:|---:|---:|---:|
+| generic | 87 | 88 | 1.028691 | 0.867661–1.131172 |
+| specialized | 87 | 88 | 0.821241 | 0.811324–1.114360 |
+| specialized-boundary | 87 | 88 | 1.010884 | 0.997793–1.020952 |
+
+These are five alternating windows in one boot per arm, not ten independent
+boot pairs. Every recorded workload error is zero. Crucially, the selected
+field assumption did not run: no ASSUMED_FIELD appears, LLVM's root comparison
+is equal and all three emitted root instruction byte sequences are equal.
+The favorable second row therefore establishes no specialization effect.
+Keep all of these observations as a generic-equivalent constructor control.
+
+The installed `compiler/version-object` was dated November 12, predating the
+November 13 nested-field implementation 1d50f77f98. The canonical
+`special-codegen-probe` target depended on `tools` but omitted its separate
+`version-object` prerequisite. Commit 0d70b57c2b adds that existing dependency
+for every invocation, with no compiler policy or runtime check. Follow-up
+1003 passes the existing selected/peer/volatile/nested host and KVM controls
+in 9 seconds and the unchanged 38-verdict source sample in 286 seconds.
+Its refreshed method probe remains pending. The source-control receipt is
+`TREE/raw/verified-source-controls-20261115T062318Z/receipt.json`.
+
+Raw for 1001 is
+`TREE/raw/specialization/read-method-backends/20261115T060409Z/`: per-arm
+compiler inputs/logs, results.json, admission.json and guest records remain.
+No historical result or performance benchmark is changed.
+
 Raw remains on will: TREE/raw/specialization/read-method-backends/20261114T115014Z/.
 Result metadata records configuration03-filesystems, kernel23fc2d8d2d,
 parent03a1e071bb and originals from the current original-methods package.
