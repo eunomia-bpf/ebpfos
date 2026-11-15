@@ -48,10 +48,13 @@ static int load(const char *name, const struct bpf_insn *insns, size_t count,
  return load_options(name,insns,count,&options);
 }
 
-/* The same known branch, unvisited arm and no-op are submitted twice. Only
- * the compiler's existing native-frame tag differs: its source instructions
- * must survive verification, while ordinary BPF keeps its normal optimizer.
- * There are no native-sequence markers or privileged instructions here.
+/* The same known branch, unvisited arm and no-op are submitted three times.
+ * Ordinary BPF keeps its normal optimizer, which drops the no-op. A compiled
+ * definition - the component flag, which the image sets on every definition it
+ * carries - keeps its own instructions whether or not the compiler's
+ * native-frame tag is present: verifier facts never rewrite a compiled kernel
+ * definition (docs/design/changes.md, 2026-11-14). There are no
+ * native-sequence markers or privileged instructions here.
  */
 static void check_instruction_preservation(void)
 {
@@ -61,9 +64,16 @@ static void check_instruction_preservation(void)
   I(BPF_ALU64|BPF_MOV|BPF_K,0,0,0,2),
   I(BPF_JMP|BPF_JA,0,0,0,0),
   I(BPF_JMP|BPF_EXIT,0,0,0,0)};
+ /* The three arms differ only in the component flag and the frame tag, so a
+  * difference between their readbacks is those two facts' own. */
+ static const struct {const char *name, *load, *kept;unsigned flags, frame, preserved;} arms[]={
+  {"ordinary_opt","ordinary_branch_load","ordinary_optimizer_retained",BPF_F_SLEEPABLE,0,0},
+  {"compiled_component","compiled_component_load","compiled_component_instructions_preserved",COMPONENT,0,1},
+  {"frame_kept","native_frame_load","native_frame_instructions_preserved",COMPONENT,1,1},
+ };
 
- for(unsigned native=0;native<2;native++) {
-  const char *name=native?"frame_kept":"ordinary_opt";
+ for(unsigned arm=0;arm<sizeof(arms)/sizeof(arms[0]);arm++) {
+  const char *name=arms[arm].name;
   struct btf *types=btf__new_empty();
   check("preservation_btf",types && !libbpf_get_error(types));
   int integer=btf__add_int(types,"int",4,BTF_INT_SIGNED);
@@ -72,15 +82,15 @@ static void check_instruction_preservation(void)
   check("preservation_prototype",proto>0);
   int function=btf__add_func(types,name,BTF_FUNC_GLOBAL,proto);
   check("preservation_function",function>0);
-  if(native)check("preservation_frame_tag",
+  if(arms[arm].frame)check("preservation_frame_tag",
     btf__add_decl_tag(types,"bpf:stack-args:0:0:0:8",function,-1)>0);
   check("preservation_btf_load",!btf__load_into_kernel(types));
   struct bpf_func_info fn={.type_id=function};
-  struct bpf_prog_load_opts options={.sz=sizeof(options),.prog_flags=COMPONENT,
+  struct bpf_prog_load_opts options={.sz=sizeof(options),.prog_flags=arms[arm].flags,
     .prog_btf_fd=btf__fd(types),.func_info=&fn,.func_info_cnt=1,
     .func_info_rec_size=sizeof(fn)};
   int fd=load_options(name,code,sizeof(code)/sizeof(code[0]),&options);
-  check(native?"native_frame_load":"ordinary_branch_load",fd>=0);
+  check(arms[arm].load,fd>=0);
   struct bpf_prog_info info={};uint32_t bytes=sizeof(info);
   check("preservation_program_info",!bpf_prog_get_info_by_fd(fd,&info,&bytes));
   check("preservation_verified",info.tier==BPF_PROG_TIER_VERIFIED && info.verified_insns>0);
@@ -90,11 +100,11 @@ static void check_instruction_preservation(void)
   memset(&info,0,sizeof(info));bytes=sizeof(info);
   info.xlated_prog_len=sizeof(translated);info.xlated_prog_insns=(uintptr_t)translated;
   check("preservation_readback",!bpf_prog_get_info_by_fd(fd,&info,&bytes));
-  printf("instruction-preservation native_frame=%u submitted=%zu translated=%u\n",
-    native,sizeof(code),info.xlated_prog_len);
-  if(native)check("native_frame_instructions_preserved",
+  printf("instruction-preservation %s submitted=%zu translated=%u\n",
+    name,sizeof(code),info.xlated_prog_len);
+  if(arms[arm].preserved)check(arms[arm].kept,
     info.xlated_prog_len==sizeof(code) && !memcmp(translated,code,sizeof(code)));
-  else check("ordinary_optimizer_retained",info.xlated_prog_len<sizeof(code));
+  else check(arms[arm].kept,info.xlated_prog_len<sizeof(code));
   close(fd);btf__free(types);
  }
 }

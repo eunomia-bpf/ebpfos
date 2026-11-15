@@ -1781,12 +1781,11 @@ def qualify_stage_make(work):
     (work/'inputs/native.btf').write_bytes(b'new numbering')
     build()
     assert stamps() == before
-    # Actual Native metadata wakes address binding; equal IR leaves every
-    # other stage and the emitted program asleep.
+    # Every stage whose recipe reads Native must refresh after its metadata
+    # changes. Equal outputs still preserve the emitted program and its time.
     build('-W', native)
     rebound = stamps()
-    assert rebound['kernel-globals'] != before['kernel-globals']
-    assert all(rebound[name] == value for name, value in before.items() if name != 'kernel-globals')
+    assert all(rebound[name] != value for name, value in before.items())
     before = rebound
     # The exact assembly edge stays asleep when only the CPU layout changes.
     layout.write_text('counter\t384\n')

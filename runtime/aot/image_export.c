@@ -241,6 +241,7 @@ static void record_stopped_load(struct export_work *work, struct object *object,
  }
  if (part_records) fclose(part_records);
  if (timing) fclose(timing);
+ atomic_fetch_add(&work->done, 1);
  atomic_store(&work->result, 1);
  if (progress) fprintf(progress, "AOT load stopped %s: %s\n", object->path, reason);
 }
@@ -378,7 +379,9 @@ static int export_parallel(unsigned jobs, const char *directory, FILE *loads,
   }
   if (report) fflush(progress);
   if (!active) break;
-  if (!child) sleep(1);
+  /* A replacement is forked as soon as its slot frees, so the wait only has
+   * to be short enough to notice: a lost load costs one poll, not a second. */
+  if (!child) usleep(20000);
  }
  char path[2048];
  snprintf(path, sizeof(path), "%s/workers.csv", directory);
@@ -500,10 +503,14 @@ int main(int argc, char **argv)
 	unsigned fits = (unsigned)(pages >> 20) / 3072;
 	if (!jobs) jobs = sysconf(_SC_NPROCESSORS_ONLN);
 	if (fits && jobs > fits) jobs = fits;
-	if (jobs > 1) result = export_parallel(jobs, argv[2], loads, records, diagnostic_arm, export_object);
+	/* Verify-only takes the parallel path even for one worker: it is the path
+	 * that retries a killed load and states a plan entry that never loaded.
+	 * The serial path loads in the parent, so one OOM kill there loses every
+	 * object after it without a row (census 2026-11-15: 7,688 entries). */
+	if (jobs > 1 || verification_only)
+		result = export_parallel(jobs, argv[2], loads, records, diagnostic_arm, export_object);
 	else for (struct object *object = objects; object; object = object->next)
 		result |= export_object(object, argv[2], loads, records, diagnostic_arm, NULL);
-	fclose(loads);
 	btf__free(types);
 	fclose(records);
 	return result;

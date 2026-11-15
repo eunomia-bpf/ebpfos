@@ -524,11 +524,15 @@ def export_units(files, args):
         for name in fields:
             rows = old_rows.get(name, []) + (fresh_rows[name] if pending else [])
             writers[name].writerows(rows)
-    if any(row['tier'] == 'pipeline_bug' for row in old_rows.get('loads', [])):
-        loader_rc = loader_rc or 1
+    # An object the batch never reached is not a refusal either: it has no
+    # row of its own, and the guest's rc already says the batch is unfinished.
+    for row in old_rows.get('loads', []) + (fresh_rows['loads'] if pending else []):
+        if row['tier'] == 'pipeline_bug':
+            loader_rc = loader_rc or 1
     for name in fields:
         (folder/(name+'.csv.gz.new')).replace(folder/(name+'.csv.gz'))
     (raw/'export.rc.gz').write_bytes(gzip.compress(f'{loader_rc}\n'.encode()))
+    return loader_rc
 
 
 def main():
@@ -568,13 +572,14 @@ def main():
     args.run.mkdir(parents=True, exist_ok=True)
     timing_file = args.run/'timing.json'
     timing = json.loads(timing_file.read_text()) if args.collect_only and timing_file.exists() else {}
+    loader_rc = 0
     if not args.collect_only:
         before = time.monotonic()
         files = {name: Path(path) for name, path in json.loads(args.files.read_text()).items()}
         memory = subprocess.check_output(['free', '-g'], text=True)
         (args.run/'memory.txt').write_text(memory)
         try:
-            export_units(files, args)
+            loader_rc = export_units(files, args)
         except BaseException:
             set_aside(args.output/'manifest.json')
             raise
@@ -588,6 +593,7 @@ def main():
         # success left 7,688 planned entries with no row at all (2026-11-15).
         if loader_rc:
             raise SystemExit(loader_rc)
+        return
     before = time.monotonic()
     from tools.aot.prepare import pool_labels
     pools = pool_labels(json.loads(args.files.read_text()),
