@@ -3,7 +3,7 @@
 Operator, 2026-11-15: "你要不要自己设置 goal / todo 之类的?"; earlier: "以后禁止这样不说", "必须立刻去做, 以后记住"; "为啥非停下来?", "是不是要看看怎么解决一下, 不是要你说". Read at the start of every turn; every reply and report opens with the open items and their true state; work an item to the end in the same turn; strike it when done. A report never ends a turn. An item that waits on something outside the coordinator session carries "(waiting: what, until when)". The Stop hook of the coordinator session (~/.assistant/hooks/coordinator_stop_guard.py on the coordinator machine) reads this file and blocks the end of a turn while any other open item remains.
 
 ## Open
-- [ ] Audit 2026-11-15 05:00 follow-through: VERIFIED fixes the label-only "verified" and publishes the real verify-only number with its refusal-class histogram; the two uncommitted isolation rows stay out of main as verified; CORE makes per-object and per-task replacement compile together and stops ring_buffer_iter_dropped; USECASE starts case study 3 first. Check each at the next hourly check.
+- [ ] Audit 2026-11-15 05:00 follow-through: VERIFIED fixes the label-only "verified" and publishes the real verify-only number with its refusal-class histogram; the two uncommitted isolation rows stay out of main as verified; CORE makes per-object and per-task replacement compile together and stops ring_buffer_iter_dropped; USECASE starts case study 3 first (waiting: the lanes' next turns read the 07:40 UTC messages and briefs; check each at the next hourly check, about 08:40 UTC).
 - [ ] Hourly checks and daily report (waiting: the hourly and daily crons of the coordinator session fire them).
 
 ## Done
