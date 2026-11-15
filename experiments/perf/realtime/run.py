@@ -155,6 +155,7 @@ def main():
     parser.add_argument('--applications', type=Path, default=Path('/workspaces/store/apps/static'))
     parser.add_argument('--run', required=True)
     parser.add_argument('--pilot-image', choices=('native', 'aot'), default='native')
+    parser.add_argument('--pilot-sample', action='store_true')
     parser.add_argument('phase', choices=('pilot', 'tools-pilot', 'pairs', 'attribute'))
     args = parser.parse_args()
     config = json.loads((HERE/'config.json').read_text())
@@ -164,7 +165,7 @@ def main():
     (raw/'config.json').write_text(json.dumps(config, indent=2)+'\n')
     if args.phase in ('pilot', 'tools-pilot'):
         print(json.dumps(collect(args.tree, args.applications, raw/('pilot-'+args.pilot_image), args.pilot_image, config, 2,
-                                 tools_only=args.phase == 'tools-pilot')))
+                                 sampled=args.pilot_sample, tools_only=args.phase == 'tools-pilot')))
         return
     rows = []
     for cycle in range(config['pairs'] if args.phase == 'pairs' else 1):
