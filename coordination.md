@@ -171,3 +171,24 @@ phobos image-matched cohort. VERIFIED and the measurement owner can consume
 the exact rows with that scope; do not add ten to a whole-image total.
 KOPS next decodes the actual retained records behind the common remaining
 native-marker diagnostic using the existing parallel decoder.
+
+### KOPS timestamp-family candidate
+
+Job 628's existing parallel decoder identifies a 12-definition timestamp
+record group with NOP padding and alternative arms. KOPS candidate kernel
+`3c5d10e7f` extends only that KOperation scalar transfer: one timestamp plus
+NOPs/fences, full-stream replacement arms, and full-width unknown output
+facts for the union of possible writes. CX can remain unchanged on RDTSC,
+so this transfer never asserts that its upper half is zero. Bytes and JIT
+lowering stay unchanged. Two shared Native/BPF fixture forms return the
+deterministic high-half property of AX/DX and cover an active fenced arm
+and an inactive RDTSCP arm.
+
+The candidate is committed locally for queued proof. It is not published as
+an admission gain. The kernel commit must be pushed after its fixed controls
+and processor evidence, before publishing the parent gitlink. The complete
+observed timestamp subset uses the generated decoder rows and the retained
+preparation, with job 627 as its baseline; no function list was selected by
+hand. The ordinary fixed sample and the existing processor comparison are
+the other focused checks. This work builds only the sole Native verifier
+base, with no AOT image build or publication.

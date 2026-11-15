@@ -147,6 +147,35 @@ rejection remains a trusted-label candidate; infrastructure and incomplete
 results remain separate. No semantic rule follows from the helper number
 alone, and no per-function patch is justified.
 
+Job 628 decoded the actual retained records in parallel in 1.2 seconds.
+All 219 matching printed offsets addressed complete native records, and no
+referenced object was newer than the census. These offset observations do not
+prove an unchanged loaded stream; the generated per-definition file retains
+the native-marker occurrence count separately. The full diagnostic input is
+[definitions-native-marker-20261115.csv](definitions-native-marker-20261115.csv).
+Raw decoder outputs remain in `raw/kops-native-records-will-native-marker-20261115/`.
+
+The largest exact record group has 12 `RDTSC; NOOP; NOOP; NOOP` streams with
+alternative-instruction metadata. The existing architectural transfer accepts
+single RDTSC/RDTSCP instructions but does not compose their padded/fenced
+alternative forms. The generic timestamp transfer now describes one timestamp
+instruction with NOPs or fences and full-stream replacement arms; it merges
+the register-write sets of all arms. A possibly preserved CX, including one
+declared clobbered by the source, remains a full-width unknown scalar. All
+outputs use unknown 64-bit facts here: this deliberately makes no 32-bit claim
+about the inactive RDTSC arm's preserved CX. Original bytes, alternatives and
+ordering still belong to the existing JIT and CPU; no instruction is rewritten
+from verifier facts and no ordinary-code or runtime check is added.
+
+Two shared Native/BPF fixture forms exercise an always-active fenced RDTSC
+replacement and an inactive RDTSCP replacement. They return the high-half
+property of the AX/DX outputs, rather than comparing timestamp values from
+different calls. This deterministic property permits the existing processor
+comparison without pretending two clock reads should be equal. Fixed controls,
+the processor claims and the complete observed timestamp-record subset are
+pending on the committed candidate; no admission gain is claimed for this
+transfer before those queued checks finish.
+
 Historical retirement checkpoint, superseded by the restoration above: the
 operator had replaced the KOperation approach with the unmodified external kprog tool. All old-model admission gains below are withdrawn
 as current coverage claims; every historical table and raw result remains.

@@ -18,7 +18,7 @@ extern struct static_key_false inlineasm_codegen_key;
 	X(x87_abs) X(x87_add) X(x87_generic) X(x87_push) X(x87_sincos) X(x87_status) \
 	X(x87_aliases) X(x87_extended) X(x87_extended_goto) X(indirect_call) X(modifier_fallback) \
 	X(full_register_name) X(x87_input_goto) X(aligned_frame) X(alignstack) X(frame_addresses) \
-	X(bit_scan) X(bit_reverse) X(bit_leading) X(bit_test) \
+	X(bit_scan) X(bit_reverse) X(bit_leading) X(bit_test) X(timestamp_fenced) X(timestamp_optional_aux) \
 	X(preserving_thunk) X(preserving_notrace_thunk) \
 	X(store_gdt) X(store_idt) X(reload_gdt) X(reload_idt) \
 	X(absolute_gs_counter) X(absolute_gs_exchange) X(stack_barrier) X(halt) \
@@ -41,6 +41,24 @@ extern struct static_key_false inlineasm_codegen_key;
 INLINEASM_CASE_LIST(INLINEASM_DECLARE)
 #undef INLINEASM_DECLARE
 #define INLINEASM_FN __attribute__((__noinline__, __used__, __no_instrument_function__)) unsigned long
+
+/* Compare the deterministic high-half property, rather than timestamps from
+ * separate calls. One alternative is always active; the other is inactive.
+ * CX is a clobber, not a claimed zero-extended output on the RDTSC arm.
+ */
+#define INLINEASM_TIMESTAMP(name, feature, replacement) \
+INLINEASM_FN inlineasm_case_##name(INLINEASM_CONTEXT(input)) \
+{ \
+	unsigned long low, high; \
+	asm volatile("1: rdtsc; nop; nop; nop\n2:\n" \
+		".pushsection .altinstructions,\"a\"\n.long 1b-.,3f-.\n.long " feature "\n.byte 2b-1b,4f-3f\n.popsection\n" \
+		".pushsection .altinstr_replacement,\"ax\"\n3: " replacement "\n4:\n.popsection\n" \
+		: "=a"(low), "=d"(high) : : "rcx", "memory"); \
+	return (low | high) >> 32; \
+}
+INLINEASM_TIMESTAMP(timestamp_fenced, "117", "lfence; rdtsc")
+INLINEASM_TIMESTAMP(timestamp_optional_aux, "117 | (1 << 16)", "rdtscp")
+#undef INLINEASM_TIMESTAMP
 
 /* Linux enters these fragments with DF clear. The same original C and
  * exception metadata run natively and through the production native record.

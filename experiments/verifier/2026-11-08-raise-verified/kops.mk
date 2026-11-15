@@ -276,6 +276,13 @@ kops-native-records:
 	  --census $(KOPS_RECORD_CENSUS) --native-records $(KOPS_RECORD_PREPARED) \
 	  --out $(RAW)/kops-native-records-$(KOPS_RUN)
 
+.PHONY: kops-timestamp-subset
+kops-timestamp-subset:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --assembly-group $(CURDIR)/experiments/verifier/2026-11-08-raise-verified/kops \
+	  --baseline $(KOPS_COMPARE_BASELINE) --assembly-opcode '*' --assembly-requires RDTSC,RDTSCP \
+	  --assembly-prepared $(KOPS_PREPARED) --output $(RAW)/kops-timestamp-subset-$(KOPS_RUN)
+
 .PHONY: kops-provider-host kops-literal-source-subset
 kops-provider-host:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q tools/aot/test_census.py::test_in_place_source_import_refresh_keeps_complete_provider_modules
