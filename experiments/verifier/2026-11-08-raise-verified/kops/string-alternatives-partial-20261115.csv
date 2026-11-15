@@ -1,0 +1,8 @@
+object,program,function,status,first_error_class,bodies,body_count_source,diagnostic_scope,prototype_functions,prototype_entry_changed,source_invariant_metadata,native_sequence,load_error,caller_context_calls,verified_error,log_level,instruction,first_diagnostic,log_truncated,batch
+object-0_1864.o,generic_map_delete_batch,generic_map_delete_batch,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,111,invalid func unknown#5512,False,batch-003
+object-0_7062.o,__x64_sys_gettimeofday,__x64_sys_gettimeofday,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,42,invalid func unknown#2024,False,batch-013
+object-0_11191.o,generic_map_update_batch,generic_map_update_batch,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,156,invalid func unknown#3552,False,batch-021
+object-0_12189.o,__x64_sys_capget,__x64_sys_capget,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,89,invalid func unknown#6296,False,batch-023
+object-0_24567.o,ethtool_get_features,ethtool_get_features,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,39,invalid func unknown#1408,False,batch-047
+object-0_26306.o,udp_lib_getsockopt,udp_lib_getsockopt,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,57,invalid func unknown#2024,False,batch-051
+object-0_29081.o,raw_getsockopt,raw_getsockopt,incomplete,incomplete,1,prepared_elf,normal,0,False,True,True,0,0,0,0,,,False,batch-056

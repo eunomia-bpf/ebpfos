@@ -1896,3 +1896,30 @@ same; a second decoder, verifier relaxation or kernel rebuild is unnecessary.
 The corrected control batch must pass before its automatic retained MOVSB
 subset replay. The earlier failed attempt is preserved and adds no admission
 or full-image count.
+
+Job 649 passed all 26 string expectations in nine seconds (11 verified,
+15 rejected), confirming the positive fixture declaration repair. Its subset
+then completed six normal rejections and one incomplete row in 81 seconds,
+with zero verified entries. Exact generated rows are in
+`string-alternatives-partial-20261115.csv`; the passing control receipt is
+`string-controls-after-20261115.json`. The subset job failed and is not reported
+as a complete class confirmation.
+
+All six first refusals remain at the original REP record. Their logs show
+small bounded counts (four or eight in five logs), but scalar user destination
+addresses; several sources are stack buffers. The current instruction transfer
+requires an ordinary writable memory capability for the destination, so the
+record's supported opcode shape alone cannot grant admission. The seventh
+customer guest never submitted the load: its retained clock sources were
+`tsc-early` before and after, and the shared guest runner rejected that attempt.
+Its row remains incomplete, separate from static rejection. No CPU, clock or
+memory policy is changed. The full seven-entry class will be replayed once on
+the same base to complete that infrastructure failure; the already-passing
+26 controls need no repetition.
+
+In parallel, the next automatic source intersection covers BTS64mr, BTR64mr,
+XADD32rm and XADD8rm. The committed decoder table supplies 41 definitions;
+parallel inspection finds zero explicit KOperation-ID calls in these objects.
+The existing bit/RMW and exchange rules cover these opcode forms, so current
+per-definition first failures are needed before any further semantic extension.
+This retained preparation is not the full Source-614 or phobos image cohort.

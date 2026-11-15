@@ -138,3 +138,5 @@ d33dba43bd,786,rep_prepared_intersection_movsq,81,,0,75,6,0,28,zero gains; no pr
 6b900161b,will-645,exchange_controls,10,8,8,2,0,0,16,pass;existingDWORDCMPXCHG/XADD/XCHG and qword controls unchanged
 6b900161b,will-646,cmpxchg_dword_repaired_cpu_claims,125,,77,48,0,0,47,157696 successfulNative-equalCPUcomparisons;zeroexcludedvaluesincludingall4096dwordobservations;24constrained49152returnscontained53unconstrained;allprioradmissionsretained
 6b900161b,will-647,string_controls_before_fixture_repair,26,11,10,16,0,0,5,one expectation mismatch;case6activecopyCALL omitsAXclobber;existingmatcher correctlyrejects;sevenentrysubsetnotrun
+6b900161b,will-649,string_controls_after_fixture_repair,26,11,11,15,0,0,9,pass;all26expectationsmatch;AXclobberdeclarationcorrectedwithoutkernelrulechange
+6b900161b,will-649,retained_string_alternative_partial,7,,0,6,1,0,81,sixsameREPmarkersrefusedwithscalarwriteaddresses;oneguesttsc-earlyclockfailurebeforeload;retainincompleteandraw;subsetjobfailednotwholeclasssuccess

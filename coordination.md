@@ -329,3 +329,13 @@ write; correctlyclobbered activeCALLcase20passes. KOPS fixesonlypositivefixture
 clobberdeclaration, preservingexpectedlabels andkernelrule, thenreplays26+7.
 NoNative/AOTrebuild, ordinarycheck or benchmarksettingchange. Fullfailedreceipt
 committedwithscope; no Sourcegainclaimedfrom647.
+
+KOPS649: corrected26stringcontrolsallmatch11verified15rejected. Retained7entry
+subset has0verified6rejected1incomplete; jobfailed. SixoriginalREPmarkershave
+scalaruserwriteaddresses, notmissingopcodecoverage. Raw_getsockopt guestfailed
+existingTSCcondition(tsc-earlybefore/after) beforeload; keeprow incomplete.
+Exactpartialrows/passingcontrolreceiptcommitted. Replaywholeautomatic7class
+oncewithunchangedCPU/clock/base tocompleteinfrastructure,skipalreadypassed26.
+Nextparallel41definition BTS/BTR64 and XADD32/8 automaticclassfromgenerated628
+rows has0explicitKOP-IDcalls. Existinggenericruleswillbereused beforeanyfix.
+Ordinaryuserpointer/writecapabilitysemanticsremainVERIFIED'spart.
