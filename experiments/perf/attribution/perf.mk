@@ -50,10 +50,9 @@ perf-feature-controls: tools
 	PYTHONPATH=$(CURDIR) $(PYTHON) -c "from tests.compiler.run_case import configured; configured('tools/componentizer/sections/test.py')"
 	PYTHONPATH=$(CURDIR) $(PYTHON) -c "from tests.compiler.run_case import configured; configured('tools/componentizer/sections/test_alternative.py')"
 
-# Reuse the failed candidate and its prepared initramfs, with early console
-# output and QEMU's exception trace. No image build, install or source copy.
+# Observe the failed candidate with early console and stopped CPU registers.
+# The shared guest runner prepares its initramfs; the image is read in place.
 PERF_BOOT_IMAGE ?= $(T)/raw/aot-candidate/aot.bzImage
-PERF_BOOT_INITRD ?= $(T)/raw/aot-candidate-boot/candidate-boot-guest/initramfs.gz
 .PHONY: perf-boot-diagnostic
 perf-boot-diagnostic:
 	$(PYTHON) experiments/perf/attribution/run.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/boot --image aot --kernel-image $(PERF_BOOT_IMAGE) --boot-diagnostic --timeout 60
