@@ -277,3 +277,10 @@ claims table/report committed; intermediate-state/full-family scope remains
 open. Job643 identifies remaining marker as exception-aware LOCK CMPXCHG32rm;
 KOPS next inspects its generic recovery semantics. Ordinary budget/pointer
 failures remain with VERIFIED, using the committed640per-definition table.
+
+The remaining CMPXCHG record carries local IMM_REG17 recovery with DX=-EFAULT,
+not an external fault goto. KOPS first adds two shared dword comparison forms
+with a high-bit accumulator and forced equality/mismatch, to check the existing
+32-bit transfer's full-width facts before extending recovery semantics. Typed
+memory obligations and ordinary rules remain unchanged; processor evidence
+will decide the required generic transfer.

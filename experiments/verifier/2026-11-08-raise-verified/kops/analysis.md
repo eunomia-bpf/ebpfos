@@ -1798,3 +1798,18 @@ locations or referenced objects newer than job 640. The generated row is in
 `definitions-post-scalar-fault-20261115.csv`. Its source and instruction effects
 must be examined as a class before a further KOperation transfer; this host
 attribution provides no new admission or processor claim.
+
+The remaining record's exception data is IMM_REG type 17, physical DX, immediate
+`-EFAULT`, with a local continuation immediately after the five-byte locked
+CMPXCHG. It preserves the error register on normal completion and writes the
+full signed immediate on fault; it is not the external UACCESS-goto shape.
+The existing generic RMW transfer currently handles metadata-free CMPXCHG and
+typed memory, so a recovery extension must preserve those memory obligations
+and include the original accumulator on the fault path.
+
+Before extending that transfer, two shared dword comparison fixtures now seed
+RAX's high bit and separately force equality and mismatch. They expose the
+actual full accumulator to the existing processor/range comparison, which
+previous qword and halfword fixtures do not determine for the 32-bit form.
+Their focused processor result remains pending. No further kernel admission
+rule is added by these fixture definitions.

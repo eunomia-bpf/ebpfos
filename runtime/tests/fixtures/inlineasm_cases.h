@@ -29,6 +29,7 @@ extern struct static_key_false inlineasm_codegen_key;
 	X(nofault_byte_error) X(nofault_half_error) X(nofault_word_error) X(nofault_double_error) \
 	X(exchange_pointer) X(compare_pointer_success) X(compare_pointer_failure) \
 	X(compare_word_success) X(compare_word_failure) X(exchange_add_half) X(and_half) \
+	X(compare_dword_success) X(compare_dword_failure) \
 	X(readonly_address) X(readonly_half) \
 	X(fault_read_byte) X(fault_read_half) X(fault_read_word) X(fault_read_double) \
 	X(fault_read_error) X(fault_read_checked) \
@@ -307,6 +308,24 @@ INLINEASM_FN inlineasm_case_##name(INLINEASM_CONTEXT(input)) \
 INLINEASM_COMPARE_WORD(compare_word_success, 1)
 INLINEASM_COMPARE_WORD(compare_word_failure, 0)
 #undef INLINEASM_COMPARE_WORD
+
+/* A dword CMPXCHG compares only EAX. Seed its upper lane explicitly so
+ * the processor comparison and return-state membership check observe the
+ * full accumulator on both equality and mismatch paths.
+ */
+#define INLINEASM_COMPARE_DWORD(name, matching) \
+INLINEASM_FN inlineasm_case_##name(INLINEASM_CONTEXT(input)) \
+{ \
+	unsigned long previous = input->value | (1UL << 63); \
+	input->counter = previous + (matching ? 0 : 1); \
+	asm volatile("lock; cmpxchgl %k2,%1" \
+		: "+a"(previous), "+m"(*(unsigned int *)&input->counter) \
+		: "r"(input->words[1]) : "memory", "cc"); \
+	return previous; \
+}
+INLINEASM_COMPARE_DWORD(compare_dword_success, 1)
+INLINEASM_COMPARE_DWORD(compare_dword_failure, 0)
+#undef INLINEASM_COMPARE_DWORD
 INLINEASM_FN inlineasm_case_exchange_add_half(INLINEASM_CONTEXT(input))
 {
 	unsigned long value = input->value;
