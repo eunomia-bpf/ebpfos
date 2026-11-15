@@ -203,3 +203,4 @@ c8d24aad1,will-733,fixed_source_controls_after_instruction_preservation,38,18,18
 c8d24aad1,will-734,current_source_extraction,,,,,,,470,FAILED137;queue11GiBactual20GiBdeclared;aggregatePSS11816752128exceeded11811160064;16extractworkers;noWorkspaceOOMorverdict
 c8d24aad1,will-737,current_source_package_dependency,,,,,,,0,DependencyFailedafter734;workerabsent;noexecution;rawretained
 c8d24aad1,will-738,source_width_focused_memory_control,,,,,,,25,FAILEDstalehostexpectationverified-inputscallsverified-package;Sourceextractnotstarted;originalstrongpoolboundarycheckretainedinfollowup
+c8d24aad1,will-739,source_width_memory_stage_control,,,,,,,35,make_rung_controlPASS1;FAILEDstalememoryfixtureexpectsNativewakesonlyglobals;currentgraphnamesNativeonallreaders;Sourceextractnotstarted

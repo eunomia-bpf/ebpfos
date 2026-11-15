@@ -2971,3 +2971,13 @@ The existing control now follows that stage and still requires its pools
 request to bypass units/compilation.json. No test node or resource policy is
 added. The original failure output remains in
 `raw/steps-kops-source-width-retry-20261115/verified-memory-controls.log`.
+
+Job 739 passed the existing make/extraction host test, then stopped in the
+separate stage-memory control after 35 seconds. That control still expected
+only kernel-globals to refresh after a Native metadata change, while the
+current graph explicitly names Native on every stage that reads it and on
+code generation. Its existing assertion now requires those stage stamps to
+advance; unchanged-object and unrelated-plugin assertions remain. This is a
+second stale fixture expectation, not an extraction or memory-limit result.
+Source extraction had not started in this attempt, and its raw output stays
+in `raw/steps-kops-source-width-controls-retry-20261115/`.
