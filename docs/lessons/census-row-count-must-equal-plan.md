@@ -168,3 +168,20 @@ unaffected and complete — the readback above is the evidence a rerun would
 produce, so the job failed only on reading its own result. A reader for
 per-entry diagnostics must raise `csv.field_size_limit` before opening the
 file; a rejection's diagnostic is far larger than 128 KiB.
+
+## Throughput at the census size (2026-11-15, measured)
+
+Four concurrent loads in a 6,144 MiB guest, 64 consecutive entries of
+batch-011 (`raw/probe-rate-6g-w4-20261115T2240`):
+
+```
+{"batch": "batch-011", "planned": 64, "load_rows": 64, "missing": 0,
+ "tiers": {"rejected": 32, "verified": 32}}
+```
+
+110 s wall for 64 entries = 1.72 s/entry, against 9.4 s/entry for job 742's
+one-worker replay of the same batch (1,956 entries in 5.1 h). The census is
+31,690 entries, so the size that gives every entry a verdict costs about 15 h
+in one guest instead of about 83 h. `CENSUS_LOAD_JOBS` defaults to 4 for that
+reason, and a probe of the four heaviest neighbours showed no lost row under
+that concurrency.
