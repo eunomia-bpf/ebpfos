@@ -943,3 +943,9 @@ Source units still named by the old compilation manifest. VERIFIED owns the
 current Source graph/collection, compiled-definition preservation and loader
 completion fixes before the next complete census. The focused raw stays;
 no new instruction family or candidate ranking has been opened.
+
+KOPS correction at 17:24 UTC: the observed 128,000,000-instruction and
+1,048,576-jump limits match ec59's component-specific budgets. The earlier
+comparison with ordinary BPF's limits was an interpretation error, corrected
+in the report and lesson. The retired Source roots and worker losses remain
+independent findings.

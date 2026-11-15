@@ -72,14 +72,15 @@ A second instance in the same exchange: the claim row's evidence pin named a
 commit that predated the caveat the row stated. Both were the same failure -
 citing an artifact for something it did not say - which is why the timestamp is
 now checked alongside the content.
-The November 15 KOPS symbol-refresh job 732 also distinguishes the checked-out
-pin from the loaded base. The checkout was `ec59ec433`, whose source gives
-32,000,000 processed instructions and 65,536 jumps, while the real retained
-KVM diagnostics report limits of 128,000,000 and 1,048,576. The sole Native
-image and exporter stayed unchanged during the run, so a stable image still
-does not establish that it was built from the current committed verifier.
-The [published focused result](../../experiments/verifier/2026-11-08-raise-verified/kops/analysis.md#current-missing-symbol-class-refresh-job-732)
-therefore names its checkout separately and retains the observed limits.
-A current-pin confirmation needs the existing make build of the one base
-from committed source; extra identity gates, hashes and copied images would
-not repair this producer mismatch.
+
+The November 15 KOPS symbol-refresh job 732 produced an interpretation error:
+KOPS compared component failures at 128,000,001 instructions and 1,048,577 jumps
+with the ordinary 32,000,000/65,536 constants and claimed a base mismatch.
+The pinned `ec59ec433` source already selects separate component budgets of
+128,000,000 and 1,048,576. Its statistics printer still prints the ordinary
+instruction constant, explaining a log that says `processed 128000001 insns
+(limit 32000000)`. The branch selecting the budget, rather than one constant
+or the summary label alone, determines its meaning. The
+[focused report](../../experiments/verifier/2026-11-08-raise-verified/kops/analysis.md#current-missing-symbol-class-refresh-job-732)
+and result note are corrected; the original base-mismatch inference is
+withdrawn, with raw data and actual verdicts unchanged.

@@ -2859,18 +2859,19 @@ retained later stages and load module named `.str.72.29369`. A real make dry-run
 scheduled the stale tail correctly. The refresh uses that existing dependency
 path, with no suffix alias or byte-matching substitution.
 
-The kernel identity requires a qualification. The checkout pin throughout
-this run was `ec59ec433`, but the retained guest logs report a 128,000,000
-instruction limit and a 1,048,576 jump-sequence limit. That pin's source says
-32,000,000 and 65,536. The sole Native image was last written at 08:37:36 UTC,
-and its verifier object at 07:16:47; neither the Native image nor the exporter
-changed during this run. The raw guest version is Linux 7.1.8+, Clang/LLD 18.1.3.
-Consequently the checkout pin does not establish the loaded verifier's exact
-source identity. These are real retained-base admissions, with that limitation;
-they do not prove the pinned source's budgets or compiled-code preservation.
-The `kernel` field in this result's CSV explicitly identifies the checkout.
-VERIFIED has the evidence for rebuilding the one base from its committed fix
-before the full confirmation.
+The checkout pin throughout this run was `ec59ec433`. Its component-specific
+budgets are 128,000,000 instructions (`BPF_COMPONENT_LIMIT_INSNS`) and 1,048,576
+jumps (`BPF_COMPONENT_LIMIT_JMP_SEQ`), matching the observed failures. The
+ordinary budgets are 32,000,000 and 65,536; the statistics printer still prints
+the ordinary instruction constant even for a component. An earlier version of
+this report incorrectly compared the component's failures with those ordinary
+limits and inferred a different loaded base. That inference is withdrawn.
+The sole Native image was last written at 08:37:36 UTC and its verifier object
+at 07:16:47; neither Native nor the exporter changed during this run. The raw
+guest version is Linux 7.1.8+, Clang/LLD 18.1.3. The CSV's kernel field identifies
+the checkout. The actual remaining scope limit is that these admissions precede
+VERIFIED's compiled-instruction-preservation fix; its committed fix and the
+completed current Source graph must precede the full confirmation.
 
 Raw output remains under
 `/workspaces/store/trees/edit-loop-native/raw/kops-literal-source-subset-will-current-symbol-refresh-20261115/`
