@@ -163,19 +163,19 @@ noinline __used word native_record_consume12(struct abi_record12 value) {
 EXPORT_SYMBOL_GPL(native_record_consume12);
 noinline __used word compiled_record_arg12(word a,word b,word c,word d,word e,word f,word g,struct abi_record12 value) {return 0;}
 EXPORT_SYMBOL_GPL(compiled_record_arg12);
-noinline __used __attribute__((naked)) struct abi_record3 native_record3(word x) {asm volatile("movabsq $0x123456789a000000, %rax\n\tmovl %edi, %ecx\n\tandl $0xffffff, %ecx\n\torq %rcx, %rax\n\tret");}
+noinline __used struct abi_record3 native_record3(word x) {(void)x;asm volatile("movabsq $0x123456789a000000, %rax\n\tmovl %edi, %ecx\n\tandl $0xffffff, %ecx\n\torq %rcx, %rax\n\tret");__builtin_unreachable();}
 EXPORT_SYMBOL_GPL(native_record3);
 noinline __used struct abi_record3 compiled_record3(word x) {return (struct abi_record3){};}
 EXPORT_SYMBOL_GPL(compiled_record3);
-noinline __used __attribute__((naked)) struct abi_record4 native_record4(word x) {asm volatile("movabsq $0x1234567800000000, %rax\n\tmovl %edi, %ecx\n\torq %rcx, %rax\n\tret");}
+noinline __used struct abi_record4 native_record4(word x) {(void)x;asm volatile("movabsq $0x1234567800000000, %rax\n\tmovl %edi, %ecx\n\torq %rcx, %rax\n\tret");__builtin_unreachable();}
 EXPORT_SYMBOL_GPL(native_record4);
 noinline __used struct abi_record4 compiled_record4(word x) {return (struct abi_record4){};}
 EXPORT_SYMBOL_GPL(compiled_record4);
-noinline __used __attribute__((naked)) struct abi_record11 native_record11(word x) {asm volatile("movq %rdi, %rax\n\tmovabsq $0x123456789a000000, %rdx\n\tleal 1(%rdi), %ecx\n\tandl $0xffffff, %ecx\n\torq %rcx, %rdx\n\tret");}
+noinline __used struct abi_record11 native_record11(word x) {(void)x;asm volatile("movq %rdi, %rax\n\tmovabsq $0x123456789a000000, %rdx\n\tleal 1(%rdi), %ecx\n\tandl $0xffffff, %ecx\n\torq %rcx, %rdx\n\tret");__builtin_unreachable();}
 EXPORT_SYMBOL_GPL(native_record11);
 noinline __used struct abi_record11 compiled_record11(word x) {return (struct abi_record11){};}
 EXPORT_SYMBOL_GPL(compiled_record11);
-noinline __used __attribute__((naked)) struct abi_record12 native_record12(word x) {asm volatile("movq %rdi, %rax\n\tmovabsq $0x1234567800000000, %rdx\n\tleal 1(%rdi), %ecx\n\torq %rcx, %rdx\n\tret");}
+noinline __used struct abi_record12 native_record12(word x) {(void)x;asm volatile("movq %rdi, %rax\n\tmovabsq $0x1234567800000000, %rdx\n\tleal 1(%rdi), %ecx\n\torq %rcx, %rdx\n\tret");__builtin_unreachable();}
 EXPORT_SYMBOL_GPL(native_record12);
 noinline __used struct abi_record12 compiled_record12(word x) {return (struct abi_record12){};}
 EXPORT_SYMBOL_GPL(compiled_record12);
