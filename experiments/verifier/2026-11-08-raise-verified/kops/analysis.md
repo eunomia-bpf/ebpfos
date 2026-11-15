@@ -2293,3 +2293,43 @@ wrapper explicitly records actual HEAD `31e775e5e0` and the unchanged kernel
 commit. The canonical kernel push completed after this fixed-sample pass.
 CPU feature-arm observations and source-definition outcomes remain pending
 jobs 683/684; no executed-arm count follows from these load-only controls.
+
+Job 683 completed in 52 seconds: 139 forms, 91 normal admissions and
+48 rejections, with 186,368 status-zero CPU comparisons matching Native.
+All prior 136 admission statuses are retained. `xcr_width` and `xcr_restore`
+each returned one on 2,048 comparisons, exercising actual XGETBV and the
+same-value XSETBV/restore path. `counter_width` returned three on all 2,048
+comparisons because this guest declares no usable PMU counters: RDPMC was
+skipped and receives no CPU execution credit. XCR0 restoration always returned
+one, with no observed state-change return two.
+
+The first return-fact analysis reports 4,096 apparent exclusions: all
+`counter_width` returns three and all `xcr_restore` returns one. These logs
+contain branches pruned as safe before their paths reach a printed EXIT.
+The analyzer incorrectly treats only expanded EXIT states as a complete
+return union. For example, counter_width prints the execution EXIT with R0=1
+but prunes all three early-return paths at their final move; xcr_restore
+prints two/three but prunes its restored-value path. Such logs cannot support
+that exclusion conclusion. The initial table is preserved as
+`counter-xcr-claims-initial-20261115.csv`; no kernel semantics fix is inferred
+from it. A third trace, the earlier msr_safe_write form, also contains pruning,
+so its previous containment claim needs the same explicit qualification.
+
+The return-log reader will label any such unexpanded main-function control
+flow unsupported, rather than reconstructing ordinary instruction semantics
+or changing the verifier. The genuine earlier CMPXCHG32 counterexample and
+its repair will be reanalyzed from retained raw data to confirm that the
+reader still distinguishes their actual results. Original tables stay intact.
+This changes evidence interpretation, not load admission, generated code,
+CPU settings or the measurement framework.
+
+Job 684 completed six retained definitions in 19 seconds: four verified,
+two rejected, zero incomplete/infrastructure rows. The remaining failures
+are a scalar address and pointer offset bounds; generated exact rows are
+`counter-xcr-subset-20261115.csv`. These source labels are conditional on
+existing source CPU-context obligations and do not imply RDPMC executed in
+this guest. Actual parent identities are 31e775e5e0 for 683 and 4cfa4cca63
+for 684 after shared rebase, both with kernel6768d7f82. Raw data remains under
+`raw/kops-fidelity-will-counter-xcr-20261115/`,
+`raw/kops-will-counter-xcr-soundness-20261115/`, and
+`raw/kops-counter-xcr-subset-will-counter-xcr-20261115/`.

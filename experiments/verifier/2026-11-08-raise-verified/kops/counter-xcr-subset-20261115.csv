@@ -1,0 +1,7 @@
+function,before,after,first_diagnostic
+x86_perf_event_update,rejected,verified,no terminating verifier diagnostic
+fpu__resume_cpu,rejected,rejected,R1 invalid mem access 'scalar'
+native_read_pmc,rejected,verified,no terminating verifier diagnostic
+icl_update_topdown_event,rejected,rejected,value -17179869184 makes ptr_ pointer be out of bounds
+xsetbv,rejected,verified,no terminating verifier diagnostic
+xgetbv,rejected,verified,no terminating verifier diagnostic
