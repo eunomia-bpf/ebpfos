@@ -1362,9 +1362,6 @@ def finish_run(args, run, build, prepared, original, inventory, rows, key):
         from kernel_comparison import publish as publish_comparison
         publish_comparison(args.compare_stock.resolve(), run, sys.modules[__name__])
     if not args.limit and (args.watch or args.publish): publish_status(run)
-    if not args.limit and not getattr(args, 'retain_build', False):
-        from retention import prune
-        for path in prune(ROOT/'results'): print(f'removed completed batch artifact {path}', flush=True)
     pass
     print(f'complete {run}', flush=True)
 
@@ -1589,9 +1586,6 @@ def resume_verification(args):
     from report import publish
     publish(run,final,inventory,args.limit,auxiliary)
     if not args.limit and (args.watch or args.publish): publish_status(run)
-    if not args.limit:
-        from retention import prune
-        for path in prune(ROOT/'results'): print(f'removed completed batch artifact {path}',flush=True)
     print(f'complete {run}',flush=True)
     return identity['source_key']
 

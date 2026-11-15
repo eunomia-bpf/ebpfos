@@ -18,7 +18,7 @@ from run import verifier_failure, classify, global_root_verified, apply_verdict,
 import run
 import report
 from subprograms import verdicts, collect_evidence, configure_names, source_name
-from retention import RawDirectory, bundle_raw, prune
+from retention import RawDirectory, bundle_raw
 from report import compiler_cause, dependency_rank, compiled_binding_rank, previous_reports, comparison_inputs, enrich_compiler_failures, gradient_delta, previous_gradients
 
 
