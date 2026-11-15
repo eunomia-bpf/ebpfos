@@ -2693,6 +2693,6 @@ JIT export, link and Native comparison. Its metadata is emitted by the current
 C++ fixture producer. No additional unit test is introduced. Focused proof is
 queued before retrying the complete census. VERIFIED's uncommitted exporter
 label work is preserved; the focused binding test will reuse the existing
-exporter binary, with its make target marked old explicitly, so that test does
+exporter binary through `KOPS_BINDING_REUSE_DRIVER=1`, so that test does
 not build another lane's draft. This tests binding and execution against the
 one existing Native base and does not assert the newer export labels.

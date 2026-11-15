@@ -331,7 +331,7 @@ kops-pool-preparation-controls: native tools $(T)/inputs/exporter/image_export
 	  runtime/tests/test_section_metadata_kvm.py::test_source_constant_pools_reach_the_image_link
 
 .PHONY: kops-binding-controls
-kops-binding-controls: $(T)/inputs/native.btf $(T)/inputs/exporter/image_export
+kops-binding-controls: $(T)/inputs/native.btf $(if $(KOPS_BINDING_REUSE_DRIVER),,$(T)/inputs/exporter/image_export)
 	PYTHONPATH=$(CURDIR) TMPDIR=/var/tmp \
 	  WK_NATIVE_SEQUENCE_CODEGEN=$(C)/bpf-codegen \
 	  KOP_BINDING_EXPORT_DRIVER=$(IN)/exporter/image_export \
