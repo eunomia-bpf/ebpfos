@@ -30,21 +30,22 @@ def run(args):
     command = json.loads((batch/'command.json').read_text())
     plan = (batch/'image.tsv').read_text().splitlines()
     output.mkdir(parents=True, exist_ok=True)
-    # The guest writes its own `run` tree under --run; keep this control's
-    # evidence apart from the census's.
-    option = command.index('--run')
-    command[option+1] = str(output/'guest')
-    command[command.index('--output')+1] = str(output/'objects')
-    subprocess.run(command, check=False, cwd=Path(__file__).resolve().parents[2])
-    loads = rows(output/'guest/run/objects/loads.csv.gz')
+    run_dir = Path(args.reuse_run) if args.reuse_run else output/'guest'
+    if not args.reuse_run:
+        # The guest writes its own `run` tree under --run; keep this control's
+        # evidence apart from the census's.
+        command[command.index('--run')+1] = str(run_dir)
+        command[command.index('--output')+1] = str(output/'objects')
+        subprocess.run(command, check=False, cwd=Path(__file__).resolve().parents[2])
+    loads = rows(run_dir/'run/objects/loads.csv.gz')
     planned = len(plan)
-    summary = dict(batch=batch, planned=planned, load_rows=len(loads),
+    summary = dict(batch=batch.name, planned=planned, load_rows=len(loads),
                    missing=max(0, planned-len(loads)))
     tiers = {}
     for row in loads:
         tiers[row['tier']] = tiers.get(row['tier'], 0)+1
     summary['tiers'] = tiers
-    (output/'completeness.json').write_text(json.dumps(summary, indent=2)+'\n')
+    (output/'completeness.json').write_text(json.dumps(summary, indent=2)+chr(10))
     print(json.dumps(summary), flush=True)
     return 0 if not summary['missing'] else 1
 
@@ -53,6 +54,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--census', type=Path, required=True)
     parser.add_argument('--batch', required=True)
+    parser.add_argument('--reuse-run', type=Path,
+                        help='read an existing guest run instead of replaying the batch')
     parser.add_argument('--output', type=Path, required=True)
     sys.exit(run(parser.parse_args()))
 

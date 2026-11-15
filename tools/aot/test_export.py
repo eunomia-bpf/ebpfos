@@ -461,14 +461,22 @@ int main(void) {
     for losses, census in [(1, False), (2, False), (1, True), (2, True)]:
         capture = tmp_path/f'worker-loss-{losses}-{int(census)}'
         capture.mkdir()
+        # The binary also replays 100 planned entries with 70 lost loads over
+        # two workers, so a batch needing more replacements than it may run at
+        # once still states every entry (census 2026-11-15 lost 7,688).
         subprocess.run([workers, capture, str(losses), str(int(census))], check=True)
-        rows = (capture/'loads.csv').read_text()
+        rows = (capture/'loads.csv').read_text().splitlines()
         assert 'stable,verified,0,0' in rows
-        assert ('lost,pipeline_bug,' if census or losses > 1 else
-                'lost,trusted,0,0') in rows
+        lost = [row for row in rows if row.startswith('lost,')]
+        assert len(lost) == 1, rows
+        # One loss is retried and reaches a verdict: an image-path object takes
+        # the trusted tier, a verify-only object keeps the verdict it exists for.
+        assert lost[0].startswith(
+            'lost,pipeline_bug,' if losses > 1 else
+            'lost,verified,' if census else 'lost,trusted,')
         log = (capture/'progress.log').read_text()
-        assert 'retried original' not in log
-        assert ('trusted after worker loss' in log) == (not census)
+        assert 'AOT load retried after worker loss' in log
+        assert ('AOT load stopped lost' in log) == (losses > 1)
         assert (capture/'.loads-0.csv').exists()  # Joined diagnostics remain raw evidence.
     source = tmp_path/'source.c'
     obj = tmp_path/'source.o'
@@ -505,10 +513,11 @@ int main(void) {
     plan.write_text(''.join(f'source{i}.o\troot\troot{i}\tauto\t-\n' for i in range(5)))
     files = {'source'+str(i)+'.o': str(obj) for i in range(5)} | {'image.tsv': str(plan)}
     (tmp_path/'files.json').write_text(json.dumps(files))
+    census_rc = [0]
     def census_guest(scratch, capture, image, supplied, launch, *args, **kwargs):
         assert '/image_export --verify-only /image.tsv' in launch
         raw = capture/'run/objects';raw.mkdir(parents=True)
-        (raw.parent/'export.rc.gz').write_bytes(gzip.compress(b'1\n'))
+        (raw.parent/'export.rc.gz').write_bytes(gzip.compress(b'%d\n' % census_rc[0]))
         table = io.StringIO()
         fields = ['function','tier','load_error','verified_error','program','verifier_log_level','rejection','bodies']
         writer = csv.DictWriter(table, fields, lineterminator='\n');writer.writeheader()
@@ -533,6 +542,12 @@ int main(void) {
     assert rows[0]['source_invariant_metadata'] is False
     assert rows[2]['log_truncated'] and rows[4]['body_count_source'] == 'prepared_elf'
     assert not (tmp_path/'out/manifest.json').exists()
+    # A batch whose guest lost a load must not read as complete: its rc reaches
+    # the caller, so census_export reruns it instead of reusing a short plan.
+    census_rc[0] = 1
+    with pytest.raises(SystemExit) as stopped:
+        export.main()
+    assert stopped.value.code == 1
     baseline = tmp_path/'baseline.json'
     baseline.write_text(json.dumps([dict(function='vfs_read', tier='trusted'),
                                     dict(function='ext4_file_read_iter', tier='native')]))

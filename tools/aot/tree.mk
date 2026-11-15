@@ -20,6 +20,13 @@
 # costs its check only.
 
 PYTHON ?= python3
+# A census states the guest it needs. One load in flight held 1.2 GiB of
+# unreclaimable slab in the 02-network export and 3.7 GiB of the guest with two
+# workers in the isolation census, where the OOM killer then took 26 loads in a
+# batch (2026-11-15). One load per 3 GiB of guest; a guest costs its own RAM
+# plus 512 MiB of host, which is what census_export sizes a run from.
+CENSUS_MEMORY_MIB ?= 4096
+CENSUS_LOAD_JOBS ?= 1
 JOBS ?= 16
 # The rung and its workload; the recipe depends on both (audit 2026-11-07 F28).
 # The tree's own recipe records the configuration it holds, and the measurement
@@ -342,7 +349,7 @@ verified-census: verified-inputs
 	  --config $(T)/kernel.config --source-config $(T)/kernel.config \
 	  --baseline-manifest $(IN)/export/manifest.json \
 	  $(if $(CENSUS_TIMEOUT),--timeout-seconds $(CENSUS_TIMEOUT),) \
-	  $(if $(CENSUS_VERIFIER_INPUTS),$(foreach f,$(CENSUS_VERIFIER_INPUTS),--verifier-input $(f)),) \
+	  $(if $(CENSUS_VERIFIER_INPUTS),--verifier-inputs $(CENSUS_VERIFIER_INPUTS),) \
 	  $(if $(PREVIOUS_CENSUS),--previous-census $(PREVIOUS_CENSUS))
 
 .PHONY: verified-loop-controls verified-worker-controls verified-refusals
