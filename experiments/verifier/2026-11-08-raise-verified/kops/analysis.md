@@ -2824,3 +2824,57 @@ to VERIFIED for the report's scope, preserving every outcome. The full730
 census after the now-completed preparation supplies the next matching-input
 classification. Historical mutable prepared paths are not reused to decode
 older native-record offsets after729 refreshed their objects.
+
+## Current missing-symbol class refresh, job 732
+
+Question: can the existing root/provider refresh resolve the missing private
+objects observed by the full census, without another instruction semantics
+rule? Job 730 supplied the complete observed first-error class: 3,163 entries
+whose diagnostic says `ldimm64 failed to find the address for kernel symbol`.
+The existing `kops-literal-source-subset` target refreshed those roots and their
+requested providers in the single persistent tree, then loaded all 3,163
+prepared definitions normally. Job 732 took 8,205 seconds, including lowering,
+preparation and KVM loads. The queue budget was 20 GiB; the normal-load guests
+used four CPUs and 4,096 MiB each, with the existing memory-derived parallelism.
+No AOT image was built or booted, and no new instruction family was opened.
+
+| Observed class | Verified | Rejected | Incomplete | Load infrastructure |
+|---|---:|---:|---:|---:|
+| Job 730, before refresh | 0 | 0 | 0 | 3,163 |
+| Job 732, after refresh | 1,623 | 1,361 | 161 | 18 |
+
+[current-symbol-refresh-verdicts-20261115.csv](current-symbol-refresh-verdicts-20261115.csv)
+retains the generated per-definition results;
+[current-symbol-refresh-comparison-20261115.csv](current-symbol-refresh-comparison-20261115.csv)
+retains their before/after membership. The adjacent JSON is the producer's
+class report. Of the incomplete rows, 135 explicitly report a load worker
+killed by signal 9. The remaining 18 infrastructure outcomes still name
+missing private objects and stay unresolved. These outcomes are not normal
+verifier refusals. The full configuration count and refusal histogram remain
+VERIFIED's measurement publication; this focused result is not added to them.
+
+The concrete stale-input diagnostic was unit 0_1221: current Source and its
+refreshed idioms product name `.str.72.29373`, which Native defines, while the
+retained later stages and load module named `.str.72.29369`. A real make dry-run
+scheduled the stale tail correctly. The refresh uses that existing dependency
+path, with no suffix alias or byte-matching substitution.
+
+The kernel identity requires a qualification. The checkout pin throughout
+this run was `ec59ec433`, but the retained guest logs report a 128,000,000
+instruction limit and a 1,048,576 jump-sequence limit. That pin's source says
+32,000,000 and 65,536. The sole Native image was last written at 08:37:36 UTC,
+and its verifier object at 07:16:47; neither the Native image nor the exporter
+changed during this run. The raw guest version is Linux 7.1.8+, Clang/LLD 18.1.3.
+Consequently the checkout pin does not establish the loaded verifier's exact
+source identity. These are real retained-base admissions, with that limitation;
+they do not prove the pinned source's budgets or compiled-code preservation.
+The `kernel` field in this result's CSV explicitly identifies the checkout.
+VERIFIED has the evidence for rebuilding the one base from its committed fix
+before the full confirmation.
+
+Raw output remains under
+`/workspaces/store/trees/edit-loop-native/raw/kops-literal-source-subset-will-current-symbol-refresh-20261115/`
+and the matching `raw/steps-kops-will-current-symbol-refresh-20261115/`.
+The conclusion is a scoped recovery of 1,623 admissions from the observed
+missing-object class, with 179 outcomes still unresolved. It supplies no new
+instruction-semantics proof, workload execution claim or complete census.

@@ -1,0 +1,17 @@
+{
+  "selected_definitions": 3163,
+  "prepared_entries": 3163,
+  "cohorts": [
+    {
+      "census": "/workspaces/store/trees/edit-loop-native/raw/verified-census-20261115T112238Z",
+      "comparison": "/workspaces/store/trees/edit-loop-native/raw/kops-literal-source-subset-will-current-symbol-refresh-20261115/comparison-cohort-0.csv",
+      "selected_definitions": 3163,
+      "statuses": {
+        "rejected": 1361,
+        "verified": 1623,
+        "incomplete": 161,
+        "load_infrastructure": 18
+      }
+    }
+  ]
+}
