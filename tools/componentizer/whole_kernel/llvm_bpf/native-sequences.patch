@@ -136,7 +136,7 @@
    OutOps.push_back(Op1);
 --- /dev/null
 +++ b/llvm/lib/Target/BPF/BPFNativeSequence.cpp
-@@ -0,0 +1,1262 @@
+@@ -0,0 +1,1268 @@
 +//===-- BPFNativeSequence.cpp - x86 inline assembly transport --------------===//
 +// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
 +// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
@@ -1154,6 +1154,12 @@
 +      if (!MO.isImm()) fail("negated symbolic operand");
 +      return std::to_string(-MO.getImm());
 +    }
++    // Match x86 PrintAsmOperand: a symbolic address in PIC code is
++    // RIP-relative. Startup code executes before the virtual image is
++    // mapped, so an absolute address here changes the source instruction.
++    if (Modifier=="a" && !Intel && MO.isGlobal() &&
++        MI.getMF()->getFunction().getParent()->getPICLevel()!=PICLevel::NotPIC)
++      return Value+"(%rip)";
 +    bool Plain=Modifier.empty() ||
 +      (Modifier.size()==1 && StringRef("bhwkqVxtg").contains(Modifier));
 +    if (Plain && !Intel) return "$"+Value;

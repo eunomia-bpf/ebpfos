@@ -3,8 +3,11 @@
 from tools import toolchain
 from pathlib import Path
 import os
+import struct
 import subprocess
 import tempfile
+
+from tools.aot.elf import ELF
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -165,7 +168,7 @@ def run_case(folder, plugin, feature, present, expected,
     subprocess.run([str(folder / "run")], check=True)
 
 
-def run_aux_case(folder, plugin, present):
+def run_aux_case(folder, plugin, present, pic=False):
     assembly = AUX_TEMPLATE.format()
     escaped = "".join(f"\\{ord(char):02X}" if char in '\n"\\' else char
                       for char in assembly)
@@ -179,6 +182,8 @@ def run_aux_case(folder, plugin, present):
               '(i16 151, i32 128, ptr @feature_byte) '
               'to label %yes [label %yes, label %no]\n'
               'yes:\n  ret i32 1\nno:\n  ret i32 0\n}\n')
+    if pic:
+        source += '!llvm.module.flags = !{!0}\n!0 = !{i32 8, !"PIC Level", i32 2}\n'
     (folder / "aux.ll").write_text(source)
     (folder / "features.tsv").write_text(
         "" if present is None else f"151\t{present}\tfeature\n")
@@ -194,10 +199,37 @@ def run_aux_case(folder, plugin, present):
                'int main(void) { set_feature(0); if (variant()!=0) return 1; '
                'set_feature(128); return variant()!=1; }\n')
     (folder / "aux-harness.c").write_text(harness)
-    subprocess.run(["clang", "-w", "-fno-pic", "-fno-pie", "-no-pie", str(folder / "aux-selected.ll"),
+    flags = ['-fPIC', '-pie'] if pic else ['-fno-pic', '-fno-pie', '-no-pie']
+    subprocess.run(["clang", "-w", *flags, str(folder / "aux-selected.ll"),
                     str(folder / "aux-harness.c"),
                     "-o", str(folder / "aux-run")], check=True)
     subprocess.run([str(folder / "aux-run")], check=True)
+    # Compare the real x86 object with the BPF backend's embedded native
+    # object. A host-only test misses an address-printing error in transport.
+    native = folder/'aux-native.o'
+    subprocess.run(['clang', '-w', *flags, '-c', folder/'aux-selected.ll', '-o', native],
+                   check=True)
+    compiled = folder/'aux-bpf.o'
+    subprocess.run([toolchain.path('bpf-codegen'), '--source-invariants',
+                    folder/'aux-selected.ll', '-o', compiled], check=True)
+
+    def data_relocations(image):
+        return [(info & 0xffffffff, addend)
+                for index, section in enumerate(image.sections)
+                if section.name == '.rela.altinstr_aux'
+                for _, info, addend in image.relocation_entries(index)
+                if image.symbol_name(image.symbols[info >> 32]) == 'feature_byte']
+
+    expected = data_relocations(ELF(native))
+    image = ELF(compiled, machine=247)
+    records = next(section.data for section in image.sections if section.name == '.bpf.native')
+    cursor, actual = 0, []
+    while cursor < len(records):
+        header = struct.unpack_from('<IIHH7I4H4I', records, cursor)
+        size, offset, length = header[1], header[5], header[6]
+        actual.extend(data_relocations(ELF(records[cursor+offset:cursor+offset+length])))
+        cursor += size
+    assert expected and actual == expected, (pic, expected, actual)
 
 
 def main():
@@ -219,7 +251,7 @@ def main():
                  EXCEPTION_TEMPLATE)
         run_case(folder, plugin, "(4*32+23)", 1, 22,
                  EXCEPTION_TEMPLATE)
-        run_aux_case(folder, plugin, 0)
-        run_aux_case(folder, plugin, 1)
-        run_aux_case(folder, plugin, None)
-    print("boot alternatives retained; pre-patch auxiliary execution follows actual byte for all captured vectors")
+        for pic in (False, True):
+            for present in (0, 1, None):
+                run_aux_case(folder, plugin, present, pic)
+    print("boot alternatives retained; original auxiliary execution and PIC addressing match native")
