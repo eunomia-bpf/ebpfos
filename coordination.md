@@ -897,3 +897,15 @@ image.json flags image_predates_verifier_object,07:16:17image vs07:16:47object;
 705 replaced the base07:23:51 during706. Its checkout ec59 field cannot name
 a uniform loaded base for all60batches. Preserve recorded counts with this
 scope and use730's stable base/current objects for the next whole ranking.
+
+KOPS next read-only attribution is731 (4 GiB, after730), requested09f0f7024c,
+using the actual full census raw/verified-census-20261115T112238Z and the
+completed inputs/prepared/export file map from729. Existing kops-native-records
+is reused; no guest, Source build or image change. Dry-run passed. Output
+raw/kops-native-records-will-current-isolation-20261115; step log
+raw/steps-kops-will-current-isolation-records-20261115. It ranks actual first
+native-record candidates with unmatched/newer-object scope retained, without
+claiming every candidate will verify. Keep prepared inputs unchanged until
+this diagnostic reader finishes. Pointer-provenance ordinary contracts stay
+with VERIFIED; KOPS selects its next processor family from matching full-run
+instruction evidence, rather than old mutable objects or source incidence.
