@@ -168,3 +168,5 @@ dbbe4b477,will-677,retained_operation_native_records,135,,,,,,1,91groups0unmatch
 9cda4f0bf,will-678,instruction_preservation,2,,,,,,4,pass;nativeframe40submitted40translatedidentical;ordinary40submitted16translated
 9cda4f0bf,will-679,native_constants_cpu_claims,136,,88,48,0,0,47,180224successfulNative-equalCPUcomparisons;30constrained61440contained58unconstrained;allpriorstatusesunchanged;0exclusions/invocationfailures
 9cda4f0bf,will-680,retained_msr_constants_after,25,,24,1,0,0,60,2incomplete-to-verifiedgains;old22admissionsretained;remainingnormalpointerrefusal;notimagecount
+6768d7f82,will-682,fixed_source_controls,38,18,18,20,0,0,47,pass;incrementalNativeupdate20secondsafter681
+6768d7f82,will-682,counter_xcr_arch_controls,16,8,8,8,0,0,18,pass;old10outcomespreserved;3newpositive3newnegative

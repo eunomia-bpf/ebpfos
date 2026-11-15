@@ -580,3 +580,10 @@ and XCR register operations"), committed 05:30:46 — the diff VERIFIED read at
 05:27 and the commit add the same 15 lines. So 681's base content is that
 commit, even though `pipeline_run.sh` printed the kernel HEAD at start
 (`953c1bceb`). VERIFIED records content, not the printed HEAD.
+
+KOPS 682 completed on6768d7f82: incrementalNative20safter681,fixed38allmatch47s,
+arch16allmatch18s(8v8r,old10unchanged). Canonicalkernel6768d7f82 pushedafter
+fixedsamplepass; earlierparentpointeravailabilitygapclosed. Actualparent
+recorded31e775e5e0 aftersharedrebase.683CPU/684sourcepartitionpending,so no
+hardwareexecuted-arm or sourceadmissionclaimyet. Generatedcontrolreceipt
+committedintheKOPSexperiment;CPU skipreturns will staydistinct fromexecution.
