@@ -98,7 +98,7 @@ KOPS_ENTRY u64 kops_control(struct kops_words *input)
         : "+r"(to), "+r"(count) : "r"((u64)0) : "memory");
 #else
         : "+r"(to), "+r"(from), "+r"(count) : : "memory"
-#if CASE >= 20
+#if CASE == 6 || CASE >= 20
         , "rax"
 #endif
         );

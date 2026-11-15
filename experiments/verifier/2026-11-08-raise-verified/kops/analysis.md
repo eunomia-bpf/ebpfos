@@ -1878,3 +1878,21 @@ Native-BTF ID drift is not an additional input defect for this subset. The
 existing string controls and an automatic MOVSB subset replay will locate its
 current first failures before any code change. These remain retained-object
 labels, separate from the complete Source-614 or phobos image cohorts.
+
+Job 647 stopped at the 26 string controls after five seconds: ten verified,
+16 rejected, with one expectation mismatch. The seven-entry subset did not
+run. The failing positive control (case 6) selects the copy CALL when FSRM is
+absent, but its old C constraint omits RAX clobber. The current resident copy
+body uses AL/RAX, including its aligned MOVSQ fallback. The existing matcher
+requires a declared AX write for a selected copy CALL, so rejection is correct;
+case 20's explicitly clobbered active CALL already passes on this same base.
+The full generated expected/actual arrays are retained in
+`string-controls-before-20261115.json`, with raw under
+`raw/kops-string-controls-will-string-alternatives-20261115/`.
+
+The control source now declares RAX clobber for that positive CALL case as the
+real kernel source does. Expected labels and verifier semantics remain the
+same; a second decoder, verifier relaxation or kernel rebuild is unnecessary.
+The corrected control batch must pass before its automatic retained MOVSB
+subset replay. The earlier failed attempt is preserved and adds no admission
+or full-image count.

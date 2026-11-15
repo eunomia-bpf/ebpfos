@@ -321,3 +321,11 @@ MOVSBretainedsubset willrun on6b900base,withoutNative/AOTrebuild. None ofthese
 objects hasexplicitKOperation-IDcalls. LocalIMM_REG17CMPXCHGrecovery remains
 pending a transfer preserving its ordinarytypedwriteobligation; no scalar-write
 capability willbe inferred from exceptionmetadata.
+
+KOPS647 stopped before the7-entrysubset: one of26stringcontrols mismatched.
+Positivecase6 omittedAXclobber evenwheninvertedFSRMselects rep_movs_alternative,
+whosebodywritesAL/RAX. ExistingKOperationmatcher correctlyrejects undeclared
+write; correctlyclobbered activeCALLcase20passes. KOPS fixesonlypositivefixture
+clobberdeclaration, preservingexpectedlabels andkernelrule, thenreplays26+7.
+NoNative/AOTrebuild, ordinarycheck or benchmarksettingchange. Fullfailedreceipt
+committedwithscope; no Sourcegainclaimedfrom647.
