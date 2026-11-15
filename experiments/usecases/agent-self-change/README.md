@@ -220,3 +220,28 @@ wrong, and is corrected above.
 The guest needs `-cpu host` from `tools.kvm_guest`. Results go to
 `<tree>/raw/usecases/<run>/`; the guest's `/output` returns only as
 `<run>-output.tar.gz`, which is what `summarise()` reads.
+
+### The entry witness
+
+Add `--witness` to arm a hardware breakpoint at the loaded body and read RIP when
+a read enters it:
+
+    python3 experiments/usecases/agent-self-change/run.py ... --witness
+
+The guest prints the loader's own location for each loaded program
+(`image-link --jit-metadata`: `jit <program> <id> <hex-address> <length>
+<identity> <rc>`) to the serial port before any read; the host arms
+`JitObservation` at that address, so the breakpoint is in place before the probe
+opens the trace file. `witness.json` in the run folder then carries `rip`, the
+16 bytes at RIP, `inside_jit` and `hardware_hit` per hit. Off by default: it
+stops the vCPU, so a comparison run must not pay for it.
+
+### Which version reaches the kernel
+
+Since the 2026-11-15 loader change, the publication path keys
+`BPF_F_TRUSTED_KERNEL` on the entry's declared tier (the plan's fourth column,
+`image_link.c:292`), while the image export path keeps the one trusted load. So
+an `auto` version that the verifier accepts is published with the verified flags,
+and one that had to fall back to the trusted tier (the retry at
+`image_link.c:739`) keeps the trusted flag. `execution_tier` in the receipt is
+the kernel's own answer about which one actually loaded.
