@@ -2892,3 +2892,14 @@ semantics failure or a reason to invent symbol aliases. The complete current
 Source graph and its existing compilation collection must finish before
 packaging the next current-configuration census. This producer handoff goes
 to VERIFIED; all retired inputs and raw verdicts remain preserved.
+
+Seven incomplete entries return `-EOPNOTSUPP` after printing only the root's
+validation header and a zero-instruction summary. Their retained IR includes
+by-value `bpfptr_t` or `sockptr_t` arguments, whose record words contain a
+`void *`. A likely common source is entry initialization:
+`init_native_record_arg()` calls `btf_native_pointer_arg()`, which returns
+`-EOPNOTSUPP` without a diagnostic for an unresolved or zero-size non-struct
+pointee. The ordinary native pointer-argument path already handles opaque
+pointers with zero accessible extent. This is a static diagnosis handed to
+VERIFIED, without a guest trace proving that return branch; the seven rows
+remain incomplete. It supplies no instruction-family refusal or admission.
