@@ -4,13 +4,13 @@ PERF_RUN ?= $(shell date -u +%Y%m%dT%H%M%SZ)
 .PHONY: perf-constant-pool-control
 perf-constant-pool-control:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) tools/aot/test_export.py::test_census_root_absent_from_native_still_enters_the_image
-.PHONY: perf-retained-base-controls perf-retained-base-boot
+.PHONY: perf-retained-base-controls perf-retained-base-image
 # The installed Native base remains valid after a failed AOT link. Reuse it
 # explicitly while repairing that link in the one shared build directory.
 perf-retained-base-controls:
-	$(MAKE) -f tools/aot/tree.mk T=$(T) RUNG=$(RUNG) JOBS=$(JOBS) -o native verified-source-controls
-perf-retained-base-boot:
-	$(MAKE) -f tools/aot/tree.mk T=$(T) RUNG=$(RUNG) JOBS=$(JOBS) -o native boot
+	$(MAKE) MAKEFILES= -f tools/aot/tree.mk T=$(T) RUNG=$(RUNG) JOBS=$(JOBS) -o native verified-source-controls
+perf-retained-base-image:
+	$(MAKE) MAKEFILES= -f tools/aot/tree.mk T=$(T) RUNG=$(RUNG) JOBS=$(JOBS) -o native aot
 .PHONY: perf-realtime-tools
 perf-realtime-tools:
 	$(PYTHON) experiments/usecases/component-composition/applications.py --sources /workspaces/store/apps --output /workspaces/store/apps/static --jobs $(JOBS) --only cyclictest,stress-ng
