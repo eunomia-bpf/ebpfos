@@ -125,3 +125,4 @@ d33dba43bd,786,rep_prepared_intersection_movsq,81,,0,75,6,0,28,zero gains; no pr
 139a27ea0,will-633,identity_msr_cpu_claims,115,,67,48,0,0,48,137216 successful Native-equal CPU comparisons;22constrained45056returns contained;45unconstrained;zero exclusions;safe MSR both0 and fullwidth-EIO observed
 139a27ea0,will-634,retained_mov64rm_subset,17,,0,17,0,0,32,zero admissions;13reach later records and1nullable pointer;3retain marker refusal;retained input scope
 139a27ea0,will-635,retained_msr_safe_subset,25,,22,1,2,0,62,22gained against627;one scalar memory refusal and2incomplete;not image-wide count
+139a27ea0,will-637,post_identity_native_records,16,,,,,,1.2,host attribution only;13single-target UACCESS loads and3local ZEROPAD loads;zero unmatched or newer objects;no admission claim

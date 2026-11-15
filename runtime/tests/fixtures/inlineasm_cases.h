@@ -25,6 +25,7 @@ extern struct static_key_false inlineasm_codegen_key;
 	X(store_byte) X(store_half) X(store_word) X(store_double) \
 	X(store_imm_byte) X(store_imm_half) X(store_imm_word) X(store_imm_double) \
 	X(load_byte) X(load_half) X(load_word) X(load_double) X(merge_byte) X(merge_half) \
+	X(nofault_byte) X(nofault_half) X(nofault_word) X(nofault_double) \
 	X(exchange_pointer) X(compare_pointer_success) X(compare_pointer_failure) \
 	X(compare_word_success) X(compare_word_failure) X(exchange_add_half) X(and_half) \
 	X(readonly_address) X(readonly_half) \
@@ -232,6 +233,29 @@ INLINEASM_LOAD(load_half, unsigned short, "movw %1,%w0")
 INLINEASM_LOAD(load_word, unsigned int, "movl %1,%k0")
 INLINEASM_LOAD(load_double, unsigned long, "movq %1,%0")
 #undef INLINEASM_LOAD
+
+/* The exception edge leaves the output untouched and returns a separate
+ * error. Odd inputs read live data; even inputs cause a real kernel fault.
+ * Narrow successful MOVs preserve their old upper register lanes.
+ */
+#define INLINEASM_NOFAULT(name, operation) \
+INLINEASM_FN inlineasm_case_##name(INLINEASM_CONTEXT(input)) \
+{ \
+	unsigned long value = input->value; \
+	const void *address = input->value & 1 ? &input->words[0] : (void *)0; \
+	asm goto volatile("1: " operation "\n" \
+		".pushsection __ex_table,\"a\"\n.balign 4\n" \
+		".long 1b-.,%l[fault]-.\n.long 3\n.popsection\n" \
+		: "+r"(value) : "r"(address) : "memory" : fault); \
+	return value; \
+fault: \
+	return (unsigned long)-14; \
+}
+INLINEASM_NOFAULT(nofault_byte, "movb (%1),%b0")
+INLINEASM_NOFAULT(nofault_half, "movw (%1),%w0")
+INLINEASM_NOFAULT(nofault_word, "movl (%1),%k0")
+INLINEASM_NOFAULT(nofault_double, "movq (%1),%0")
+#undef INLINEASM_NOFAULT
 #define INLINEASM_MERGE(name, type, operation) \
 INLINEASM_FN inlineasm_case_##name(INLINEASM_CONTEXT(input)) \
 { \

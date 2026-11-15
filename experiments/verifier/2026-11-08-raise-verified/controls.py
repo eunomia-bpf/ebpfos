@@ -251,7 +251,7 @@ def kops_controls(tree, output, family='ud2'):
              'fault_write':'kops_fault_write_controls.c','strings':'kops_string_controls.c'}[family]
     cases=range({'alternatives':12,'literals':6,'msr_fault':8,'arithmetic':18,'conditions':8,
                  'literal_binding':5,'bits':16,'thunks':10,'port_partial':8,'descriptor':14,
-                 'absolute_gs':18,'stack_barrier':8,'store':20,'load':25,
+                 'absolute_gs':18,'stack_barrier':8,'store':20,'load':33,
                  'typed_exchange':12,'half_rmw':16,'readonly':16,'fault_read':12,'fault_write':16,
                  'cpu':11,'flags':11,'strings':26}.get(family,10))
     definitions=[]
@@ -497,7 +497,8 @@ def kops_controls(tree, output, family='ud2'):
               else ['verified']*10+['rejected']*6+['verified']*2 if family=='absolute_gs'
               else ['verified']*4+['rejected']*4 if family=='stack_barrier'
               else ['verified']*14+['rejected']*6 if family=='store'
-              else ['verified']*12+['rejected']*8+['verified']*4+['rejected'] if family=='load'
+              else ['verified']*12+['rejected']*8+['verified']*4+['rejected']+
+                   ['verified']+['rejected']*4+['verified']+['rejected']*2 if family=='load'
               else ['verified']*10+['rejected']*2 if family=='typed_exchange'
               else ['verified']*12+['rejected']*4 if family=='half_rmw'
               else ['verified']*6+['rejected']*10 if family=='readonly'

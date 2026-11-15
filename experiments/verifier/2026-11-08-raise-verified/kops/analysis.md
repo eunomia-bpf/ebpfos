@@ -1703,3 +1703,25 @@ report contains the 4,998-entry aggregate, while the per-definition cohort
 and the isolation image's actual build commit/metadata still need a Git
 handoff. The existing measurement command owns the final image-wide count;
 fixture labels do not replace its inputs or its boot evidence.
+
+### Scalar fault-load continuation batch, 2026-11-15
+
+The existing decoder in job 637 resolved all 16 printed offsets from job 634,
+with zero unmatched diagnostics or referenced objects newer than that census.
+Thirteen records are single scalar MOV loads with UACCESS exception metadata
+and one native goto; three are full-width ZEROPAD loads with a local successor.
+The generated rows are retained in `definitions-post-identity-20261115.csv`.
+This is host attribution, with no new admission or processor claim.
+
+The implementation extends native single-target CFG/liveness edges and the
+existing load matcher. UACCESS branches preserve the pre-load register state;
+normal completion writes scalar bits at the real operand width. The exception
+table's source, target, type and relocations must describe that instruction.
+ZEROPAD uses the existing typed memory access obligation and forgets pointer
+capabilities in its result. Ordinary loads, calls and compiled bytes retain
+their existing behavior. More than one native goto remains outside this load
+rule. The expanded load controls include wrong handler, wrong source and
+continuation, and scalar-address zero-pad counterexamples. Four shared
+Native/compiled fixtures alternate a live address and a real null-address
+fault, covering byte, halfword, word and doubleword loads. Their queued
+processor and subset results remain pending.

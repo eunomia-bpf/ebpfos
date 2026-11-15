@@ -236,3 +236,16 @@ of 25, versus zero verified in 627. Exact generated per-definition and
 fixture tables are committed beside the existing KOPS analysis. The 22 gains
 are retained-object subset results and must not be added to an image-wide
 total. There was no AOT build or workload boot.
+
+### KOPS scalar fault-load continuation batch, 2026-11-15
+
+Job 637 decoded all 16 remaining native-record failures in the observed GS
+subset: 13 single-target exception loads and three zero-padding loads. Their
+records already carry native goto deltas, but CFG/liveness currently expose
+only CALL fallthrough. KOPS is extending the existing single-target native
+record CFG and liveness edges together with its instruction transfer; ordinary
+CALL behavior and compiled bytes stay unchanged. The exceptional branch keeps
+the pre-load register state, whereas successful loads produce scalar bits at
+the actual operand width. Local zero-pad continuations retain the ordinary
+memory-access obligations. The existing shared Native/compiled fixture run
+will exercise successful and faulting addresses before publishing the kernel.

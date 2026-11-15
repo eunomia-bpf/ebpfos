@@ -5,7 +5,32 @@ struct kops_value { u64 value; struct kops_value *next; };
 #if CASE == 22
 static const struct kops_value kops_readonly = { 7, 0 };
 #endif
-#if CASE >= 12 && CASE <= 14
+#if CASE >= 25 && CASE <= 29
+KOPS_ENTRY u64 kops_control(u64 input)
+{
+    u64 value = 0;
+    __asm__ goto volatile("1: movl (%1),%k0\n2:\n"
+        ".pushsection __ex_table,\"a\"\n.balign 4\n"
+#if CASE == 27
+        ".long 1b+1-.,%l[fault]-.\n"
+#elif CASE == 29
+        ".long 1b-.,2b-.\n"
+#else
+        ".long 1b-.,%l[fault]-.\n"
+#endif
+#if CASE == 26
+        ".long 4\n"
+#elif CASE == 28
+        ".long 20\n"
+#else
+        ".long 3\n"
+#endif
+        ".popsection\n" : "+r"(value) : "r"(input) : "memory" : fault);
+    return value;
+fault:
+    return -14;
+}
+#elif (CASE >= 12 && CASE <= 14) || CASE == 32
 KOPS_ENTRY u64 kops_control(u64 input)
 {
     u64 value;
@@ -13,6 +38,10 @@ KOPS_ENTRY u64 kops_control(u64 input)
     __asm__ volatile("movb %%gs:hardirq_stack_inuse,%b0" : "=r"(value));
 #elif CASE == 13
     __asm__ volatile("movw %%gs:__softirq_pending,%w0" : "=r"(value));
+#elif CASE == 32
+    __asm__ volatile("1: movq (%1),%0\n2:\n"
+        ".pushsection __ex_table,\"a\"\n.balign 4\n"
+        ".long 1b-.,2b-.\n.long 20\n.popsection\n" : "=r"(value) : "r"(input));
 #else
     __asm__ volatile("movq (%1),%0" : "=r"(value) : "r"(input));
 #endif
@@ -80,6 +109,15 @@ KOPS_ENTRY u64 kops_control(struct kops_value *input)
 #elif CASE == 23
     volatile u64 local;
     __asm__ volatile("movq %1,%0" : "=r"(value) : "m"(local));
+#elif CASE == 30 || CASE == 31
+    __asm__ volatile("1: movq (%1),%0\n2:\n"
+        ".pushsection __ex_table,\"a\"\n.balign 4\n"
+#if CASE == 30
+        ".long 1b-.,2b-.\n.long 20\n.popsection\n"
+#else
+        ".long 1b-.,1b-.\n.long 20\n.popsection\n"
+#endif
+        : "=r"(value) : "r"(input));
 #else
     __asm__ volatile("movq %%gs:this_cpu_off,%0" : "=r"(value));
     __asm__ volatile(".globl this_cpu_off\nthis_cpu_off:\nnop" : : : "memory");

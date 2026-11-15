@@ -1,0 +1,17 @@
+function,object,offset,current_native_markers,mc_opcodes,assembly,read_mask,write_mask,clobber_mask,scratch_mask,allocated_metadata
+strncpy_from_kernel_nofault,/workspaces/store/trees/edit-loop-native/inputs/prepared/0_2041/bound.o,592,1,MOV8rm,"movb	(%rcx), %dl",16,8,4,0,__ex_table
+__bpf_strncasecmp,/workspaces/store/trees/edit-loop-native/inputs/prepared/0_3224/bound.o,592,1,MOV8rm,"movb	(%r13), %r8b",128,32,256,0,__ex_table
+bpf_strchrnul,/workspaces/store/trees/edit-loop-native/inputs/prepared/0_5887/bound.o,592,1,MOV8rm,"movb	(%rdx), %sil",8,4,64,0,__ex_table
+get_futex_key,/workspaces/store/trees/edit-loop-native/inputs/prepared/0_7088/bound.o,1384,1,MOV32rm,"movl	(%rdi), %r8d",2,32,256,0,__ex_table
+full_name_hash,/workspaces/store/trees/edit-loop-native/inputs/prepared/0_7504/bound.o,0,1,MOV64rm,"movq	(%rsi), %rdi",4,2,128,0,__ex_table
+bpf_strcspn,/workspaces/store/trees/edit-loop-native/inputs/prepared/0_8551/bound.o,592,1,MOV8rm,"movb	(%r13), %dl",128,8,4,0,__ex_table
+copy_from_kernel_nofault,/workspaces/store/trees/edit-loop-native/inputs/prepared/0_8703/bound.o,592,1,MOV64rm,"movq	(%r13), %rsi",128,4,64,0,__ex_table
+bpf_strnchr,/workspaces/store/trees/edit-loop-native/inputs/prepared/0_11216/bound.o,592,1,MOV8rm,"movb	(%r8), %cl",32,16,2,0,__ex_table
+sized_strscpy,/workspaces/store/trees/edit-loop-native/inputs/prepared/0_11980/bound.o,0,1,MOV64rm,"movq	(%rcx), %r13",16,128,8192,0,__ex_table
+bpf_strnlen,/workspaces/store/trees/edit-loop-native/inputs/prepared/0_12549/bound.o,592,1,MOV8rm,"movb	(%rcx), %dl",16,8,4,0,__ex_table
+bpf_strrchr,/workspaces/store/trees/edit-loop-native/inputs/prepared/0_15215/bound.o,592,1,MOV8rm,"movb	(%rcx), %dl",16,8,4,0,__ex_table
+futex_lock_pi_atomic,/workspaces/store/trees/edit-loop-native/inputs/prepared/0_16419/bound.o,1384,1,MOV32rm,"movl	(%r14), %r15d",256,512,32768,0,__ex_table
+bpf_strspn,/workspaces/store/trees/edit-loop-native/inputs/prepared/0_16548/bound.o,592,1,MOV8rm,"movb	(%r13), %dl",128,8,4,0,__ex_table
+hashlen_string,/workspaces/store/trees/edit-loop-native/inputs/prepared/0_18168/bound.o,0,1,MOV64rm,"movq	(%rsi), %rcx",4,16,2,0,__ex_table
+handle_exit_race,/workspaces/store/trees/edit-loop-native/inputs/prepared/0_20418/bound.o,1384,1,MOV32rm,"movl	(%rcx), %edi",16,2,128,0,__ex_table
+__bpf_strnstr,/workspaces/store/trees/edit-loop-native/inputs/prepared/0_20549/bound.o,592,1,MOV8rm,"movb	(%rax), %r8b",1,32,256,0,__ex_table
