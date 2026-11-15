@@ -613,3 +613,13 @@ covers 74 + 32 definitions; manifest-wide, 470 + 601 prepared entries.
 KOPS: the instruction/budget "protections" in that commit did not include the
 component budgets, so the tree lost an approved raise by accident, not by
 decision. Ordinary programs keep the stock values.
+
+KOPS return-log correction confirmed687–689:current683capture now30contained,
+58unconstrained,3unsupported(pruning),48rejected; noexclusionsamongunpruned
+traces. All186368CPUobservationsstillNative-equal;6144pruned-traceobservations
+receive noreturn-unionclaim.688expectednonzero STILLdetectsactualold644
+CMPXCHG32highhalfbug2048excludedreturns;689old646repairedcapture0exclusions.
+TheseareanalysisofretainedrealKVMraw,notnewCPU/guestloads. Originalinitial
+exclusiontablekept. Alloldmsr_safe_writecontainmentlabelswithpruningare
+qualified;neverpromoteexpandedEXITuniontocompletepostcondition. Generated
+correctedtables/regressionreceiptcommittedforVERIFIEDmeasurementhandoff.

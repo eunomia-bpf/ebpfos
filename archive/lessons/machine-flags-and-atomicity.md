@@ -397,3 +397,14 @@ The 1,620-case kernel guard diagnostic includes 1,080 faults with zero
 native/JIT differences. It bypasses verification for invalid operands;
 112 load controls establish the separate admission/refusal evidence.
 Neither test injects machine checks.
+
+On 2026-11-15, the KOperation return-log comparison exposed a second evidence
+boundary: verifier state pruning proves safety without printing every path's
+EXIT. The union of expanded scalar return states can omit an actual result
+from a safely pruned suffix. The existing reader now marks those logs
+unsupported for return containment or exclusion; it does not reconstruct a
+second ordinary-code verifier. Reanalysis still detects the retained real
+CMPXCHG32 high-half bug and accepts its repair. The original observations,
+corrected rows and limits are in the
+[KOperation analysis](../../experiments/verifier/2026-11-08-raise-verified/kops/analysis.md).
+Native/JIT agreement and return-state enumeration remain distinct evidence.

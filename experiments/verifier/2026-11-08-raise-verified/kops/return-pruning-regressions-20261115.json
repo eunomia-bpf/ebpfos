@@ -1,0 +1,57 @@
+[
+  {
+    "job": 687,
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/kops-return-observations-will-counter-xcr-pruning-20261115",
+    "summary": {
+      "scope": "unpruned main-function return traces; pruned paths and intermediate register/memory/family coverage pending",
+      "definitions": 139,
+      "cpu_samples": 186368,
+      "statuses": {
+        "contained": 30,
+        "unconstrained": 58,
+        "unsupported-trace": 3,
+        "verification-rejected": 48
+      },
+      "cpu_failures": 0,
+      "excluded": 0,
+      "native_mismatches": 0
+    }
+  },
+  {
+    "job": 688,
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/kops-return-observations-will-cmpxchg-counterexample-pruning-20261115",
+    "summary": {
+      "scope": "unpruned main-function return traces; pruned paths and intermediate register/memory/family coverage pending",
+      "definitions": 125,
+      "cpu_samples": 157696,
+      "statuses": {
+        "contained": 24,
+        "excluded-real-value": 1,
+        "unconstrained": 51,
+        "unsupported-trace": 1,
+        "verification-rejected": 48
+      },
+      "cpu_failures": 0,
+      "excluded": 2048,
+      "native_mismatches": 0
+    }
+  },
+  {
+    "job": 689,
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/kops-return-observations-will-cmpxchg-repaired-pruning-20261115",
+    "summary": {
+      "scope": "unpruned main-function return traces; pruned paths and intermediate register/memory/family coverage pending",
+      "definitions": 125,
+      "cpu_samples": 157696,
+      "statuses": {
+        "contained": 23,
+        "unconstrained": 53,
+        "unsupported-trace": 1,
+        "verification-rejected": 48
+      },
+      "cpu_failures": 0,
+      "excluded": 0,
+      "native_mismatches": 0
+    }
+  }
+]

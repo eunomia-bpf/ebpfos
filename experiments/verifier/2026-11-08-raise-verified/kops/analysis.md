@@ -2347,3 +2347,34 @@ new current capture and both sides of the observed CMPXCHG32 bug; the original
 negative capture is expected to return a nonzero analysis result if its real
 counterexample is still detected. No new kernel or CPU run is needed for
 this evidence-reader correction.
+
+The evidence-reader correction is confirmed by three queued analyses of
+retained real KVM captures (jobs 687–689, about three seconds each). Their
+question is whether refusing to interpret pruned EXIT unions conceals the
+previously observed instruction-model bug. These jobs run no guest and load
+no definition; kernel identity below belongs to the original CPU capture.
+
+| Retained CPU capture | Kernel | Corrected return-log result |
+| --- | --- | --- |
+| 683, current counter/XCR forms | 6768d7f82 | 30 contained, 58 unconstrained, three unsupported pruned traces, 48 rejected; zero exclusions among unpruned traces |
+| 644, original CMPXCHG32 bug | 529cdf589 | The real high-half counterexample still excludes all 2,048 successful-path returns; one unrelated pruned trace is unsupported |
+| 646, repaired CMPXCHG32 | 6b900161b | Zero exclusions; the same unrelated pruned trace remains unsupported |
+
+Job 688's nonzero result is the expected detection of the retained pre-repair
+counterexample, not a new failure of the current kernel. Jobs 687 and 689
+return zero. Exact generated tables and summaries are
+`counter-xcr-claims-20261115.csv`,
+`cmpxchg-counterexample-pruning-20261115.csv`,
+`cmpxchg-repaired-pruning-20261115.csv`, and
+`return-pruning-regressions-20261115.json`.
+
+For the current capture, all 186,368 actual CPU comparisons remain Native-equal
+with zero invocation failures. Of the 91 admitted forms, 30 unpruned constrained
+traces contain all 61,440 observed returns; 58 are unconstrained. The three
+pruned traces (6,144 observations) receive no return-union precision or exclusion
+claim. XGETBV and XSETBV actually execute; RDPMC remains skipped on unavailable
+virtual hardware. Previous msr_safe_write containment labels in older raw
+captures are qualified by this same pruning limitation. Original tables stay
+as historical records. These results establish the reader's limit while
+retaining its ability to expose the real dword accumulator bug; complete
+intermediate-state and opcode-family obligations remain open.
