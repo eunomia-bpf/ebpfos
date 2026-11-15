@@ -142,3 +142,21 @@ guest, and the extra loads only make a heavy one wait.
 - A guest that holds N concurrent loads of the ordinary kind still holds one
   of the heaviest kind alone. State the size for the heaviest measured
   definition, then set concurrency from throughput, not from headroom.
+
+## The same batch, 742, at 4,096 MiB one load: rows whole, verdicts not
+
+742 replayed batch-011's 1,956 entries through the fixed loader at the
+census's size (`raw/verified-batch-control-011-20261115T182149Z/guest`, read
+back with `batch_control --reuse-run`):
+
+```
+{"batch": "batch-011", "planned": 1956, "load_rows": 1956, "missing": 0,
+ "tiers": {"rejected": 1116, "verified": 767, "pipeline_bug": 73}}
+```
+
+Zero missing rows: the loader fix holds, and every planned entry now has a
+row. The 73 `pipeline_bug` rows are all `load_error -62` (ETIME), and the two
+definitions the 6,144 MiB probe gave real rejections are among them
+(`__traceiter_consume_skb`, `__traceiter_napi_gro_receive_entry`). So the
+remaining loss is exactly the guest size: the same entries take `pipeline_bug`
+at 4,096 MiB and a verdict at 6,144 MiB.
