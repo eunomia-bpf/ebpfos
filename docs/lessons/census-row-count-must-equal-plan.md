@@ -83,3 +83,38 @@ batch and reports planned entries, rows and the missing count.
 `batch_control --objects ... --memory-mib N` replays named plan entries in a
 guest of stated size, which is how a definition's own verifier-state
 requirement is distinguished from the batch's.
+
+## A verified total needs the census and the image from one compilation
+
+2026-11-15, publishing the 730 census into the rung: `tools/eval measure`
+printed `verified` as unknown although `status: passed, stage: verification`.
+The census held 10,819 verified verdicts; the report could place 6,164 of
+31,690 image definitions and read `verified` from only 6,120 of them.
+
+Two compilations, not two bugs:
+
+- The census's `entries.csv` (prepared package, 11:22) and `native.vmlinux`
+  (17:37, kernel `c8d24aad1`) number duplicated statics differently. A static
+  emitted ten times is `__do_trace_contention_begin.5600` in the image's
+  DWARF and `.5590` in the census; the numbers are per-compilation DWARF
+  disambiguators, not identity. 252 image definitions missed their census row
+  this way (241 duplicated-static names, 11 single ones).
+- Seven `native_kop_*` definitions (verifier.c, kernel `c8d24aad1`) exist in
+  the image and have no census entry at all: the package predates their
+  compilation.
+
+`definition_rows` joins by exact name on purpose ("explicit producer mapping,
+never a guessed alias"), so a suffix-tolerant join would be a guess among up
+to ten same-base definitions, and the 7 absent ones would stay absent.
+
+## Lesson
+
+- A verified count states one compilation. Either the census and the image
+  come from the same Source, or the count is a join of two versions and its
+  gap is not a measurement. Publish the count from a census whose package
+  postdates the image it is joined to.
+- 1 MB per CSV truncates the per-definition stage table (6,164 of 31,690
+  rows here) while the summary above it is computed from all rows. Read the
+  summary as the number and the table as examples.
+- `summary_rows` writes `''` (printed "unknown") when any row lacks a value,
+  so a blank `verified` means an incomplete join, never a zero.
