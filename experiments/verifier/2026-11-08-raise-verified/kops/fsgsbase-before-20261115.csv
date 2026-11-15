@@ -1,0 +1,5 @@
+function,before,after,first_diagnostic
+x86_fsbase_write_cpu,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+x86_fsbase_read_cpu,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+wrfsbase,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+rdfsbase,rejected,rejected,program of this type cannot use helper bpf_unspec#0

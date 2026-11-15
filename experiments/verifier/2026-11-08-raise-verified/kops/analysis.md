@@ -2512,3 +2512,34 @@ Native Linux's fsgsbase.h defines these register-width accesses under an
 FSGSBASE feature premise. Future semantics must preserve that CPU-context
 obligation and must never turn a read base value into a verifier pointer
 capability. This setup remains separate from the open fixed-sample case 13.
+
+The corrected recovery input passed a fresh real KVM comparison (job 701,
+41 seconds): 142 forms, 94 normal admissions and 48 rejections, with all
+192,512 status-zero comparisons matching Native, memory, saved registers
+and interrupt state. Each recovery variant has 2,048 actual comparisons:
+success preserves the seeded accumulator high bit, mismatch clears it,
+and the normal error register preserves its high bit. The initializer now
+reads within its declared array. This is the current validation evidence
+for those three variants; the older out-of-array initialization remains
+qualified in history. Job 702 analyzed that capture in three seconds:
+30 constrained unpruned traces contain 61,440 observations, 58 are
+unconstrained, six pruned traces unsupported, 48 rejected, and there are
+zero excluded values among supported traces. The generated exact table is
+`recovery-input-claims-20261115.csv`.
+
+Job 703 completed the automatic FSGSBASE partition in 12 seconds: four
+retained definitions, all normal rejections at their native marker, zero
+incomplete/infrastructure rows. The generated table is
+`fsgsbase-before-20261115.csv`. These runs still use the 0c04 Native image;
+worker HEAD554 names the source-only ordinary-verifier correction, not a
+newly executed base. That correction is preserved in the next candidate.
+
+The next generic architecture transfer covers all four FSGSBASE register
+operations at 32/64-bit width. Reads return arbitrary scalar hardware bits,
+with a dword clearing upper bits; writes consume the selected scalar-width
+operand and preserve GPRs. No pointer capability comes from a base read.
+Existing source CPU-context premises stay conditional under option D.
+The architectural fixture and its existing runner will add six positives
+and three negatives, with processor properties checked only under the
+existing feature/CR4 execution premise and pinned FPU-test context. No
+additional runtime check enters generated kernel code.

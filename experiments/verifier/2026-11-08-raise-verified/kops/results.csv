@@ -180,3 +180,6 @@ dbbe4b477,will-677,retained_operation_native_records,135,,,,,,1,91groups0unmatch
 0c04c3de0,will-698,entropy_bits_controls,29,18,18,11,0,0,16,allmatch;old23unchanged;entropyunbounded-negativecorrectlyrejected
 0c04c3de0,will-699,entropy_cpu_properties,142,,94,48,0,0,63,192512Native-equalCPUstatus0comparisons;3newforms2048actualpropertypasses each;0skipsorviolations;6prunedtracesungraded;old139statusesunchanged
 0c04c3de0,will-700,retained_entropy_after,3,,1,2,0,0,10,1gain;remainingoffsetboundsandnullablememory;notimagecount
+0c04c3de0,will-701,recovery_valid_input_cpu,142,,94,48,0,0,41,192512Native-equalstatus0comparisons;3recoveryvariants2048samples eachwithvalidarrayinput;0memory/register/IRQdifferences
+0c04c3de0,will-702,recovery_valid_input_returns,142,,,,,,3,30contained58unconstrained6prunedunsupported48rejected;0exclusionsamongunprunedtraces;retained701analysis
+0c04c3de0,will-703,retained_fsgsbase_before,4,,0,4,0,0,12,allnative-markerrefusals;existing0c04Native;workerHEAD554sourceonly

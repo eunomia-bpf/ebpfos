@@ -682,3 +682,17 @@ change. Existing processor matrix and retained return reader will recheck it.
 Next diagnostic is the whole retained FSGSBASE register opcode partition;
 no FSGSBASE semantics change is made yet. Fixed source case13 remains open
 with VERIFIED and is not relabeled as passed by these independent tests.
+
+### KOPS recovery input confirmation and FSGSBASE scope, 2026-11-15
+
+701 valid recovery-input CPU142forms94v48r,192512Native-equalcomparisons,
+0memory/register/IRQ differences;3variants2048samples each with intended
+accumulator/error high lanes.702 pruning-aware return limits unchanged.
+703 FSGSBASE4retained allnormalnative-markerrejected. Bothuseexisting0c04
+Native despiteworkerHEAD554; owner554correction is preserved in nextsource.
+KOPS extends existingarchmatcher for FSGSBASE32/64 read/write; reads scalar
+only,no pointergrant;writes preserveGPRs/contextD. Existingarchfixture/runner
+16->25 cases(6positive3negative) are the sharedKOPS-family edits recorded
+beforeediting. CPU5properties cover widths, MSR agreement and same-base
+restoration in existingpinnedcontext; featureabsence staysdistinct.
+Fullfixed38 will run on newbaseincluding554, with unchangedexpectations.
