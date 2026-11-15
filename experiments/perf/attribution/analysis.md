@@ -233,3 +233,36 @@ not a count of admissible rewrites or measured speedups. Indirect/recovery targe
 weak/GOT semantics and exported instruction coordinates still require analysis.
 Raw: `raw/attribution/20261114-post-pause-address/address-candidates/address-folding.json`.
 No such JIT change was made for the reported performance cohort.
+
+## Boot-feature fidelity controls completed, 2026-11-15
+
+Job 928 completed at actual revision 805a46bd00, kernel 0c66f6c822, following
+the failed auxiliary fixtures in jobs 920 and 923. Production change
+593c46b0e6 preserves boot alternatives and original auxiliary feature tests
+instead of choosing one captured feature vector at compile time. Fixture
+follow-ups 0dea10f31c and 805a46bd00 use the production symbol-immediate
+operand and a non-preemptible global with non-PIC/non-PIE host compilation.
+
+The existing section and alternative host controls pass in 13 seconds,
+including original auxiliary execution for actual feature-byte values across
+all captured vectors. The actual `switch_mm_irqs_off` source unit 0_4606
+compiles in 10 seconds. Its program.o contains four auxiliary NativeSequence
+records retaining `boot_cpu_data` relocations and two 14-byte alternative
+records each, plus two further sequences retaining the `write_ibpb`
+alternative. These are real generated object records, not a host fixture
+standing in for production input.
+
+The fixed source controls finish in 280 seconds with all 38 verdicts equal
+to their expectations. [feature-controls.csv](feature-controls.csv) records
+the steps. Raw logs are in
+`raw/steps-perf-boot-features-controls3-20261114/`, and the fixed sample's raw
+receipt is `raw/verified-source-controls-20261114T200907Z/receipt.json`.
+
+This establishes host pre-patch execution and source-to-object preservation.
+It does not establish repaired AOT boot fidelity or a performance improvement.
+The sole image is currently in CORE's network-configuration window (891),
+followed by isolation restoration (892). A matching image boot with runtime
+CPU features disabled remains necessary; no second image is produced here.
+The published ten-pair ratios stay nginx throughput cost 1.163699, Redis
+SET 1.045395 and GET 1.046613, and SQLite 1.033560 until a new matched cohort
+runs. They cannot be attributed to this feature-preservation change.
