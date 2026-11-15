@@ -2543,3 +2543,17 @@ The architectural fixture and its existing runner will add six positives
 and three negatives, with processor properties checked only under the
 existing feature/CR4 execution premise and pinned FPU-test context. No
 additional runtime check enters generated kernel code.
+
+The FSGSBASE candidate decodes the register forms of all four operations
+through the existing x86 instruction decoder, using the actual operand width
+and allocated GPR. It rejects neither ordinary code nor a source function by
+name; unrecognized native forms retain their previous trusted route. The
+existing architecture controls now have 25 cases: the previous 16 outcomes,
+six register-width positives and three suffix/prefix/pointer-use negatives.
+Five shared processor properties cover 32-bit upper-lane clearing, agreement
+of full FS/GS reads with the corresponding MSRs, and same-value restoration
+of both bases. Feature absence returns three, a property match one, and a
+violation two. Existing migration pinning/FPU test context is reused without
+an adapter change. No processor result is claimed before execution.
+The candidate also includes VERIFIED's committed554 ordinary correction;
+fixed-sample expectations remain unchanged for the new-base confirmation.

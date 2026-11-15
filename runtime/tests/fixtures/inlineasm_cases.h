@@ -21,6 +21,7 @@ extern struct static_key_false inlineasm_codegen_key;
 	X(bit_scan) X(bit_reverse) X(bit_leading) X(bit_test) X(timestamp_fenced) X(timestamp_optional_aux) \
 	X(counter_width) X(xcr_width) X(xcr_restore) \
 	X(random_word) X(random_double) X(seed_double) \
+	X(fs_base_width) X(fs_base_read) X(gs_base_read) X(fs_base_restore) X(gs_base_restore) \
 	X(preserving_thunk) X(preserving_notrace_thunk) \
 	X(store_gdt) X(store_idt) X(reload_gdt) X(reload_idt) \
 	X(absolute_gs_counter) X(absolute_gs_exchange) X(identity_goto) X(stack_barrier) X(halt) \
@@ -99,6 +100,56 @@ INLINEASM_ENTROPY(random_word, "rdrand %k0", 1, 30, 1)
 INLINEASM_ENTROPY(random_double, "rdrand %0", 1, 30, 0)
 INLINEASM_ENTROPY(seed_double, "rdseed %0", 7, 18, 0)
 #undef INLINEASM_ENTROPY
+
+static __attribute__((always_inline)) inline int inlineasm_fsgs_enabled(void)
+{
+	unsigned long control;
+	if (inlineasm_cpu_leaf(0) < 7 || !(inlineasm_cpu_leaf(7) & 1))
+		return 0;
+	asm volatile("movq %%cr4,%0" : "=r"(control));
+	return !!(control & (1UL << 16));
+}
+
+/* The existing harness pins migration and enters its FPU test context.
+ * A base write restores exactly the value read from that same CPU.
+ */
+INLINEASM_FN inlineasm_case_fs_base_width(INLINEASM_CONTEXT(input))
+{
+	unsigned long base;
+	if (!inlineasm_fsgs_enabled())
+		return 3;
+	asm volatile("rdfsbase %k0" : "=r"(base));
+	return 1 + (base >> 32);
+}
+
+#define INLINEASM_BASE_READ(name, instruction, msr) \
+INLINEASM_FN inlineasm_case_##name(INLINEASM_CONTEXT(input)) \
+{ \
+	unsigned long base, low, high; \
+	if (!inlineasm_fsgs_enabled()) \
+		return 3; \
+	asm volatile(instruction " %0" : "=r"(base)); \
+	asm volatile("rdmsr" : "=a"(low), "=d"(high) : "c"(msr)); \
+	return base == (low | (high << 32)) ? 1 : 2; \
+}
+INLINEASM_BASE_READ(fs_base_read, "rdfsbase", 0xc0000100U)
+INLINEASM_BASE_READ(gs_base_read, "rdgsbase", 0xc0000101U)
+#undef INLINEASM_BASE_READ
+
+#define INLINEASM_BASE_RESTORE(name, read, write) \
+INLINEASM_FN inlineasm_case_##name(INLINEASM_CONTEXT(input)) \
+{ \
+	unsigned long base, after; \
+	if (!inlineasm_fsgs_enabled()) \
+		return 3; \
+	asm volatile(read " %0" : "=r"(base)); \
+	asm volatile(write " %0" : : "r"(base) : "memory"); \
+	asm volatile(read " %0" : "=r"(after)); \
+	return base == after ? 1 : 2; \
+}
+INLINEASM_BASE_RESTORE(fs_base_restore, "rdfsbase", "wrfsbase")
+INLINEASM_BASE_RESTORE(gs_base_restore, "rdgsbase", "wrgsbase")
+#undef INLINEASM_BASE_RESTORE
 
 INLINEASM_FN inlineasm_case_counter_width(INLINEASM_CONTEXT(input))
 {
