@@ -975,3 +975,10 @@ existing `--jobs` argument, then runs the focused memory controls and retries
 the same canonical Source graph with eight requested workers. The hard memory
 limit and all compiler/verifier rules stay. VERIFIED's active exporter and
 batch-control edits remain with VERIFIED; no second Source writer is started.
+
+The first recovery controls exposed two stale fixture expectations (738 and
+739), repaired in the existing cases. Job 740 passes the complete focused
+memory-control stage and now extracts with eight actual workers under a
+15 GiB admitted limit (20 GiB declared). KOPS queued job 741 after 740 for
+the existing verified-package target, replacing never-started 737. Consume
+that completed current manifest and package before the full census.
