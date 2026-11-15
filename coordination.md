@@ -373,3 +373,29 @@ recreated from the parent diff; this record preserves the exact handoff rather
 than fabricating that source change. Once available, merge it into this one
 kernel and repeat the focused controls for affected paths. No extra source
 tree, worktree, image, benchmark or design change is introduced.
+
+KOPS652 follow-up: fixed38 passed49s after Native470s; newbit23 failed17v4r2i.
+Actualbounds negatives17/19 returned-EACCES but reportingDIAGNOSTIC omitted
+existing`min value is negative` form (classifieralreadyoffset_bounds). KOPS
+repairs that observed extractor omission and extends its existing export test;
+no reporting framework definition or load policy change. Controls21/22 show
+ordinary privileged reads allowuninit/pointer stack cells; the newKOperation
+scalar RMW supported-domain matcher now requires actual initializedscalarbyte
+facts for the whole possible stack range. Ordinary stack rules remain intact.
+Same23 expectations and allprocessor/sourceproofs must rerun;653/654neverran.
+Kernel472adf was published atLoop'sexplicitrequestafterfixedsample; this entry
+records its pendingfamilyfailures honestly. MissingPERFkernelpin handoff above
+stillrequires theowner'ssource publication andintegration.
+
+KOPS Loop publication follow-up: PERF parent89755ead6e again pins an origin-
+unavailable kernel297ba11e352b221d7693bc607f595d0ed2b2ce1a (`not our ref`).
+The owner describes a shared-change integration, but its source is not fetchable.
+For this rebase KOPS retains the sole available published9fef5c859 kernel and
+all upstream parent files, keeping this exact missing integration handoff open.
+The loop explicitly requested immediate publication. Job655's existing host
+reporting test passed, but its Native build stopped at a stale `bpf_reg_state.off`
+member in the new stack matcher, before its fixed sample or family controls.
+This publication is not a passed Native/processor proof. KOPS next fixes the
+matcher against this tree's actual pointer-offset representation and reruns
+its focused proof. PERF must publish the integrated kernel before another
+parent pin; no unavailable source change is inferred or reconstructed here.

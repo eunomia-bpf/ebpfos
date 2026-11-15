@@ -13,6 +13,10 @@ kops-ranking:
 kops-host-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) \
 	  tools/eval/test_measure.py::Measurement::test_original_definitions_exclude_aliases_and_generated_helpers
+.PHONY: kops-diagnostic-controls
+kops-diagnostic-controls:
+	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) \
+	  tools/aot/test_export.py::test_census_root_absent_from_native_still_enters_the_image
 kops-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
 	  --tree $(T) --kops-controls --output $(RAW)/kops-controls-$(KOPS_RUN)

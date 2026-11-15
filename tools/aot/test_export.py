@@ -278,6 +278,7 @@ ret
             ('R1 is not a scalar', 'scalar_argument'),
             ('misaligned context access off 0+149 size 2', 'memory_alignment'),
             ('recursive call from lock() to lock()', 'call_structure'),
+            ('R1 min value is negative, either use unsigned index or do a if (index >=0) check.', 'offset_bounds'),
             ('The function writer arg1 type STRUCT is unsupported.', 'btf_prototype'),
             ('native sequence requires the privileged trusted kernel tier; x86 bytes are not verified', 'native_sequence'),
             ('eBPFOS component context range crosses a forbidden or differently-permissioned region', 'context_memory_contract')]:

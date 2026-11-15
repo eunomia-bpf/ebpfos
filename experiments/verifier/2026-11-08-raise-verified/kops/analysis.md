@@ -1968,3 +1968,34 @@ Native/compiled processor forms cover BTS/BTR/BTC/BT with signed indices,
 16/32/64-bit word selection, stack bitmaps and stack XADD. Their verification,
 processor effects and retained source labels are pending the committed queue
 jobs; no gain or soundness success is claimed for this candidate yet.
+
+Job 652 rebuilt the sole Native base in 470 seconds and passed all fixed 38
+expectations in 49 seconds. The bit controls then failed in 11 seconds: 17
+verified, four rejected, two reported incomplete, against 15 expected verified.
+The generated arrays are retained in `bitstring-controls-initial-20261115.json`.
+Jobs 653/654 never started because their dependency failed; they provide no
+processor or source verdict evidence. The loop requested immediate publication:
+kernel `472adf7c1` was pushed after the fixed sample, while these family failures
+remained open. The parent rebase encountered the unavailable PERF kernel pin
+`d594dde63a`; the exact resolution and missing-source handoff are recorded in
+coordination.md. Parent `70a1e96237` preserves the available published pin and
+all upstream packaging changes.
+
+The two incomplete rows are actual normal `-EACCES` rejections. Their terminal
+line is `R1 min value is negative, either use unsigned index or do a if
+(index >=0) check.` The reporting extractor missed this existing bounds form,
+even though its classifier already maps it to `offset_bounds`. The extractor
+and the existing export-diagnostic test now cover that observed message; no
+load or verifier policy changes follow from the reporting repair.
+
+The two unexpected admissions are initialized-domain mistakes in the new
+scalar RMW model. Privileged ordinary stack reads deliberately permit
+uninitialized bytes and pointer spills under the existing settings. The
+instruction model therefore cannot derive initialized scalar storage merely
+from success of that read. Its stack operand matcher now requires the entire
+possible byte range to carry initialized scalar, miscellaneous or zero state;
+it retains existing access checks and ordinary privileged behavior. This keeps
+uninitialized and pointer stack cells outside the scalar native effect, while
+preserving the initialized bitmap route. The same 23 expectations remain in
+place for the follow-up proof. No processor safety result is inferred from
+the incomplete first attempt.
