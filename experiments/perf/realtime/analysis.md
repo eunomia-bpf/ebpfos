@@ -83,7 +83,7 @@ mixed workload. They do not identify which task held a resource or prove
 the cause of the maximum control-loop delay. QMP observation perturbs timing;
 neither the sampled latency nor its TPS is substituted for job 1031.
 
-The current network config disables SIGNALFD and POSIX_TIMERS, and disables
+The earlier network config disables SIGNALFD and POSIX_TIMERS, and disables
 HIGH_RES_TIMERS with HZ=250. PostgreSQL's Native bootstrap explicitly fails
 at signalfd. A duration-based timer diagnostic also failed to terminate;
 work-count and explicit diagnostic termination were used to recover evidence.
@@ -166,6 +166,33 @@ Earlier ROS failures remain raw: job 1036 lacked loader dependencies;
 started the Native manager but lacked a vendor DSO for the description
 process. The generic runtime closure fixes the loader failures. Job 1042
 had a Makefile path typo and started no guest; job 1043 corrected it.
+
+## PostgreSQL integrity preparation for the application case
+
+The existing PostgreSQL builder now stages its standard `pg_amcheck` client
+and builds/installs `contrib/amcheck` in the same existing source/build.
+The shared ELF mapper accepts those optional PostgreSQL tools, and the
+shared database launch can run the integrity tool after pgbench and before
+shutdown. The normal timing launches retain their original commands.
+The separate `integrity-pilot` uses four connections with `--install-missing`,
+`--heapallindexed` and `--parent-check`; these stronger index checks run
+after the transaction clients finish.
+
+Job 1063 staged the client, and job 1064 reached the guest but reported the
+missing extension control file. Job 1065 installed the standard extension;
+the retry, job 1066, completed **279/279 relations and 2701/2701 pages** with
+exit status zero, then shut down PostgreSQL successfully on isolation Native.
+Raw output is `raw/realtime/20261115-native-postgres-amcheck/pilot-native/`.
+Its two-second workload ran while the host rebuilt Source: maximum observed
+cyclic latency was 122962 us, PostgreSQL 873.035029 TPS and p99 364.449 ms.
+These diagnostic timings supply no paired comparison.
+
+The [PostgreSQL 16 tool documentation](https://www.postgresql.org/docs/16/app-pgamcheck.html)
+defines its supported relation types and parallel connection option. A
+successful run establishes the tool's structural checks for this database;
+application-level correctness across live replacement still requires the
+case study's actual switch run. That run can reuse this prepared client,
+extension and launch path.
 
 ## Published PREEMPT_RT context and ROS 2 preparation
 
