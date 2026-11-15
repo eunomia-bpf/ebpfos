@@ -17,7 +17,7 @@ import threading
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
-from experiments.perf.attribution.applications import application_files, application_launch, require_static_binary
+from experiments.perf.attribution.applications import SETUP, application_files, application_launch, require_static_binary
 from experiments.perf.attribution.run import record_inputs
 from tools.kvm_guest import guest
 from tools.kvm_guest.memory import pin_vcpus
@@ -26,7 +26,7 @@ from tools.kvm_guest.rip_sampler import sample_rips, symbolize
 HERE = Path(__file__).resolve().parent
 
 
-def launch(config, seconds):
+def launch(config, seconds, tools_only=False):
     text = application_launch(('database',), 'postgres', config['warmup_seconds'], seconds, 1000000)
     timed = next(line for line in text.splitlines()
                  if line.startswith('pgbench ') and '/output/database.txt' in line)
@@ -47,6 +47,8 @@ set -e
 echo CASE_REALTIME_END > /dev/console
 '''
     # Preserve the existing database setup, warmup, timed client and shutdown.
+    if tools_only:
+        return SETUP + before + after + '\necho done > /output/done\n'
     return text.replace(timed, before + timed + '\n' + after)
 
 
@@ -54,14 +56,14 @@ def read(run, name):
     return gzip.decompress((run/(name+'.gz')).read_bytes()).decode()
 
 
-def collect(tree, applications, output, image, config, seconds, sampled=False):
+def collect(tree, applications, output, image, config, seconds, sampled=False, tools_only=False):
     output.mkdir(parents=True, exist_ok=True)
-    files = application_files(applications, ('database',), 'postgres')
+    files = {} if tools_only else application_files(applications, ('database',), 'postgres')
     for name in ('cyclictest', 'stress-ng'):
         binary = applications/name
         require_static_binary(binary)
         files['usr/local/bin/'+name] = binary
-    script = launch(config, seconds)
+    script = launch(config, seconds, tools_only)
     subprocess.run(['bash', '-n'], input=script, text=True, check=True)
     (output/'launch.sh').write_text(script)
     record_inputs(tree, output, config['host_cpus'], extra=(HERE/'config.json', Path(__file__), *files.values()))
@@ -107,7 +109,7 @@ def collect(tree, applications, output, image, config, seconds, sampled=False):
     result = json.loads(read(run, 'cyclic.json'))
     scale = .001 if result['resolution_in_ns'] else 1
     threads = list(result['thread'].values())
-    metrics = dict(image=image, sampled=sampled, duration_seconds=seconds,
+    metrics = dict(image=image, sampled=sampled, tools_only=tools_only, duration_seconds=seconds,
                    max_latency_us=max(row['max'] for row in threads)*scale,
                    min_cycles=min(row['cycles'] for row in threads),
                    avg_latency_us=statistics.mean(row['avg'] for row in threads)*scale,
@@ -130,15 +132,16 @@ def main():
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--applications', type=Path, default=Path('/workspaces/store/apps/static'))
     parser.add_argument('--run', required=True)
-    parser.add_argument('phase', choices=('pilot', 'pairs', 'attribute'))
+    parser.add_argument('phase', choices=('pilot', 'tools-pilot', 'pairs', 'attribute'))
     args = parser.parse_args()
     config = json.loads((HERE/'config.json').read_text())
     os.sched_setaffinity(0, set(config['host_cpus']))
     raw = args.tree/'raw/realtime'/args.run
     raw.mkdir(parents=True, exist_ok=True)
     (raw/'config.json').write_text(json.dumps(config, indent=2)+'\n')
-    if args.phase == 'pilot':
-        print(json.dumps(collect(args.tree, args.applications, raw/'pilot-native', 'native', config, 2)))
+    if args.phase in ('pilot', 'tools-pilot'):
+        print(json.dumps(collect(args.tree, args.applications, raw/'pilot-native', 'native', config, 2,
+                                 tools_only=args.phase == 'tools-pilot')))
         return
     rows = []
     for cycle in range(config['pairs'] if args.phase == 'pairs' else 1):
