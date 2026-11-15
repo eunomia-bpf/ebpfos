@@ -51,6 +51,7 @@ All latencies below are observed maxima in short diagnostics, in microseconds.
 | 1031 | Isolation per-object AOT, full two-second workload pilot | 379 | 125069 | 2143.564714 | 90.359 |
 | 1032 | Isolation per-object AOT, separately sampled pilot | 373 | 80605 | 1855.485289 | 91.795 |
 | 1043 | Isolation Native, full two-second workload pilot | 459 | 88708 | 1914.448487 | 57.793 |
+| 1059 | Repaired isolation AOT, full two-second workload pilot | 499 | 10389 | 4778.558693 | 21.286 |
 
 Job 1029 requested 2000 cycles per thread, then received the diagnostic
 termination signal after eight seconds. Its four cycle counts are 1972,
@@ -128,9 +129,16 @@ all 38 expected outcomes matched in the actual Native guest. Its receipt is
 `raw/verified-source-controls-20261115T111652Z/receipt.json`. This control
 reuses the installed Native base; it does not rebuild it or establish a
 successful AOT boot. The shared repair was pushed after those controls.
-Job 1058 now repairs the sole AOT image using that base; jobs 1059–1062
-follow with a short AOT pilot, ten pairs, ROS interference and separate
-attribution. These preparation failures establish no new paired ratio.
+Job 1058 completed the sole AOT image link at 12:39:14 UTC, reusing the
+5,014,528-byte isolation Native base. The replacement AOT image is
+6,558,720 bytes. Job 1059 then booted it and completed the short workload;
+its maximum observed latency was 10389 us. The 499 minimum cycles in two
+seconds remain below the requested 1 kHz behavior. These separate pilots
+run in different host-load windows and supply no paired improvement estimate.
+Job 1060 started ten alternating matched pairs at 12:39:35 UTC. ROS load
+and separate sampled attribution follow in jobs 1061/1062, with CORE's next
+writer queued after the final reader. These preparation failures establish
+no new paired ratio.
 There is no Native/AOT cost ratio for this checkpoint and no new use-case
 specialization gain. The prior complete application ratios stay unchanged.
 
