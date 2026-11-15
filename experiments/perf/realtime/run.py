@@ -313,12 +313,16 @@ def main():
     parser.add_argument('--run', required=True)
     parser.add_argument('--pilot-image', choices=('native', 'aot'), default='native')
     parser.add_argument('--pilot-sample', action='store_true')
-    parser.add_argument('phase', choices=('pilot', 'tools-pilot', 'integrity-pilot', 'ros2-pilot', 'ros2-load-pilot', 'ros2-report', 'pairs', 'attribute', 'trace'))
+    parser.add_argument('phase', choices=('pilot', 'tools-pilot', 'integrity-pilot', 'ros2-pilot', 'ros2-load-pilot', 'ros2-report', 'pairs', 'attribute', 'trace', 'trace-report'))
     args = parser.parse_args()
     config = json.loads((HERE/'config.json').read_text())
     raw = args.tree/'raw/realtime'/args.run
     if args.phase == 'ros2-report':
         print(json.dumps(ros2_metrics(raw/('pilot-'+args.pilot_image), args.pilot_image)))
+        return
+    if args.phase == 'trace-report':
+        print(json.dumps(wakeup_context(raw/('00-'+args.pilot_image)/'run/latency.trace.gz',
+                                       'cyclictest', priority=99-config['priority'])))
         return
     os.sched_setaffinity(0, set(config['host_cpus']))
     raw.mkdir(parents=True, exist_ok=True)
