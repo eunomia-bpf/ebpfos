@@ -185,3 +185,23 @@ one-worker replay of the same batch (1,956 entries in 5.1 h). The census is
 in one guest instead of about 83 h. `CENSUS_LOAD_JOBS` defaults to 4 for that
 reason, and a probe of the four heaviest neighbours showed no lost row under
 that concurrency.
+
+## One writer per prepared tree
+
+`verified-census` depends on `verified-package`, and a package run writes
+`inputs/prepared/<n>/load.tmp.bc`, `program.new.o.new` and friends under fixed
+names. Two package runs at once therefore collide: at 22:47 I started a
+`verified-census` to test the recipe's exit code while KOPS's 741 was
+packaging the same tree, and 741 died on
+`FileNotFoundError: inputs/prepared/0_22642/load.tmp.bc` and
+`llvm-objcopy-18: error: .../0_22640/program.new.o.new: not a valid object
+file` — one run's temp file replaced under the other.
+
+## Lesson
+
+- Testing a recipe by running it tests the tree too. Use `make -n` (which is
+  what caught the `--jobs`/`--memory-mib` defaults) unless the tree is free,
+  and check `pueue status` for the job that owns `inputs/prepared` first.
+- A temp name in a shared output tree belongs to one writer at a time; the
+  package's fixed `*.tmp.*` names are safe only because the tree has a single
+  package job.
