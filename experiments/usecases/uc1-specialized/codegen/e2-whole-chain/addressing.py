@@ -162,9 +162,9 @@ def model_controls(tree, out):
         name = 'address_model_'+model
         source, native, lowered, packaged, obj = [out/(model+suffix)
             for suffix in ('.c', '.native.bc', '.bpf.bc', '.packaged.bc', '.o')]
-        source.write_text('extern unsigned long long jiffies_64;\n'
+        source.write_text('extern void schedule(void);\n'
             'unsigned long '+name+'(void) { return '+
-            ('0x123456789abcdef0UL' if model == 'literal' else '(unsigned long)&jiffies_64')+'; }\n')
+            ('0x123456789abcdef0UL' if model == 'literal' else '(unsigned long)&schedule')+'; }\n')
         commands = [
             ['clang-18', '-target', 'x86_64-linux-gnu', '-O2', '-g',
              '-fPIC' if pic else '-fno-pic',
@@ -219,7 +219,7 @@ def model_controls(tree, out):
                 continue
             for offset,info,addend in image.relocation_entries(index):
                 symbol = image.symbol_name(image.symbols[info >> 32])
-                if symbol == 'jiffies_64':
+                if symbol == 'schedule':
                     report['relocations'].append(dict(program=names[row['program']], label=row['program'],
                         offset=offset, type=info & 0xffffffff, addend=addend))
     (out/'receipt.json').write_text(json.dumps(report, indent=2)+'\n')
