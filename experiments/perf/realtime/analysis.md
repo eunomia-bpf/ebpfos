@@ -143,6 +143,11 @@ same Native/compiled image pair. Its `entries.csv`, `uneven-records.csv`
 and summary stay under `raw/attribution/20261115-isolation-pool-current/bodies/`.
 These static instruction/table differences require interpretation and are
 neither an executed-path profile nor a compiler speedup measurement.
+In particular, `functions_differing` counts functions with a difference in
+the selected special-instruction counters, not every function with different
+body bytes or ordinary instructions. The complement does not establish
+identical bodies, and these ELF-name populations are not the framework's
+C-definition coverage denominator.
 
 Job 1074 then ran a separate Native/compiled event-trace diagnostic on the
 same images, using the kernel's existing scheduler, hrtimer and IRQ events.
