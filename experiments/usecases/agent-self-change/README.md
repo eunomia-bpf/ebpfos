@@ -114,25 +114,33 @@ mechanism the next step switches on.
 
 ## Results
 
-Scope and publication are proven; the observable is not. `results.csv` holds
-every run. The three scope-proven runs:
+Scope, publication and the live window are proven; the bodies are
+indistinguishable. `results.csv` holds every run.
 
-| run | read shape | switched | sibling | scopes |
-| --- | --- | --- | --- | --- |
-| 12 | two 8 KiB reads, 32 KB buffer | 0/20 | 0/20 | `0::/switched`, `0::/sibling` |
-| 20 | per-CPU `cpu0`, 30 lagging steps | 29/30 report | 29/30 report | distinct |
-| 24 | merged, 3 pinned writers, 30 steps | 54 reports | 54 reports | distinct |
+Run 25 is the one that matters, because it is the first where all three
+preconditions hold at once:
 
-Every run reports `linked 3 / restored 3`, `publication_attempted true`,
-`returncode 0`, `tier verified`, `execution_tier trusted`, and
-`publication {mechanism kernel_rule, published true, restored true}`. The scopes
-are read from each reader's own `/proc/self/cgroup`.
+| condition | evidence |
+| --- | --- |
+| scopes differ | `0::/switched`, `0::/sibling` from each reader's own `/proc/self/cgroup` |
+| the link is live during the reads | serial console order: `publish-started`, `trace-...`, `publish-done` |
+| the change is really different | the published object carries the clearing store (`*(u32 *)(r1 + 0x58) = 0`), while the tree's body is a plain read |
+| publication succeeded | `linked 3`, `restored 3`, `publication_attempted true`, `rc 0`, `publication {mechanism kernel_rule, published, restored}` |
 
-**The switched and sibling sides are identical in all of them.** Runs 20 and 24
-show the instrument works -- 29 of 30 steps and 54 reports respectively -- and
-the two bodies still produce the same totals; the only differences are which CPU
-won a timestamp comparison. So on this image the published body changes nothing
-the reader sees.
+Result: **80 reports on each side, and identical per-step sequences.**
+
+    0 0 2 4 2 3 3 3 3 2 3 3 3 2 3 2 3 4 3 3 3 3 3 2 3 3 3 3 3 3   switched
+    0 0 2 4 2 3 3 3 3 2 3 3 3 2 3 2 3 4 3 3 3 3 3 2 3 3 3 3 3 3   sibling
+
+### The ordering bug that made every earlier run say the same thing
+
+Until run 25 the harness started the readers **after** `/image-link` exited, and
+image-link detaches its link on exit (`runtime/link/image_link.c:899-903`:
+`bpf_link_detach`, then prints `restored`). So the patch was gone before the first
+read, and the two sides could only agree. I had read `restored 3` as success; it
+is the mark of the window closing. Every earlier "no difference" row in
+`results.csv` was measured that way and is superseded by run 25, which keeps
+image-link in the background while the readers run inside its `sleep`.
 
 ### What the code says about that
 

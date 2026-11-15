@@ -15,3 +15,4 @@ agent-ring-19,tworead,512B step 200ms pause,8,30,30,0,0,0,0,3,3,true,trusted,lap
 agent-ring-20,tworead,per-CPU cpu0 30 steps,8,30,30,29,29,0,0,3,3,true,trusted,instrument works; identical on both sides,0::/switched,0::/sibling,true,374/10511
 agent-ring-21,tworead,per-CPU setup+second,8,30,30,0,0,0,0,3,3,true,trusted,advance clears the flag under both bodies,0::/switched,0::/sibling,true,450/5961
 agent-ring-24,tworead,merged 150ms 3 pinned writers,8,30,30,54,54,0,0,3,3,true,trusted,reports on 21 of 30 steps both sides; identical totals,0::/switched,0::/sibling,true,unknown
+agent-ring-25,tworead,merged 150ms 3 writers LIVE window,8,30,30,80,80,0,0,3,3,true,trusted,readers inside the live link; byte-identical per-step sequences,0::/switched,0::/sibling,true,unknown
