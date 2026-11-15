@@ -45,6 +45,9 @@ allocator. The retry requests eight workers without changing its hard memory
 limit. Its resource result remains separate from compiler/verifier refusals;
 the [KOPS report](../../experiments/verifier/2026-11-08-raise-verified/kops/analysis.md#current-source-extraction-resource-failure-job-734)
 retains the failed run and its dependent job that never started.
+Job 740 passes the existing focused make/memory controls, and its producer
+log confirms eight actual extraction workers. Full Source completion remains
+separate from those controls.
 
 The [November4 retained-runtime batch](../../experiments/aot/runtime-rungs/retained-components/analysis.md#recheck-available-memory-for-each-actual-component-compile-2026-11-04)
 shows that an initial memory check does not cover heavy compiler jobs started

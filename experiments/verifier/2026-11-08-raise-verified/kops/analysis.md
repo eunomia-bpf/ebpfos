@@ -2981,3 +2981,16 @@ advance; unchanged-object and unrelated-plugin assertions remain. This is a
 second stale fixture expectation, not an extraction or memory-limit result.
 Source extraction had not started in this attempt, and its raw output stays
 in `raw/steps-kops-source-width-controls-retry-20261115/`.
+
+Job 740 passed the complete existing focused memory-control stage in 33
+seconds: the make/extraction test passed in 25.19 seconds, followed by all
+real stage-memory controller assertions. The controls retain shard-width
+changes, unchanged outputs, interrupted reservations, allocation containment,
+Native metadata dependencies and the packaging boundary. No new test node
+was introduced. The fixed KVM sample from job 733 remains unchanged.
+
+The same queued job then started the canonical Source retry with `JOBS=8`.
+Its extractor log confirms `workers 8`, so the requested width now reaches
+the actual producer. Source completion and its memory outcome remain pending;
+the passed host controls are not a new verifier admission or recovery count.
+Raw output is `raw/steps-kops-source-width-memory-final-20261115/`.
