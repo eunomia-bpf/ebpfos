@@ -1,0 +1,167 @@
+"""Standard cyclictest under stress-ng and PostgreSQL, using the shared guest.
+
+The short Native pilot tests the workload plumbing. Pairs alternate boot order
+and retain every per-thread maximum; sampled attribution is a separate phase.
+"""
+import argparse
+import csv
+import gzip
+import json
+import os
+from pathlib import Path
+import statistics
+import subprocess
+import sys
+import tempfile
+import threading
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
+from experiments.perf.attribution.applications import application_files, application_launch, require_static_binary
+from experiments.perf.attribution.run import record_inputs
+from tools.kvm_guest import guest
+from tools.kvm_guest.memory import pin_vcpus
+from tools.kvm_guest.rip_sampler import sample_rips, symbolize
+
+HERE = Path(__file__).resolve().parent
+
+
+def launch(config, seconds):
+    text = application_launch(('database',), 'postgres', config['warmup_seconds'], seconds, 1000000)
+    timed = next(line for line in text.splitlines()
+                 if line.startswith('pgbench ') and '/output/database.txt' in line)
+    before = f'''/bin/busybox cat /proc/kallsyms > /output/kallsyms
+ulimit -l unlimited
+echo CASE_REALTIME_START > /dev/console
+cyclictest -a0-{config['threads']-1} -t{config['threads']} -p{config['priority']} -i{config['period_us']} -d0 -m -q -D{seconds}s --histogram=10000 --json=/output/cyclic.json > /output/cyclic.txt 2>/output/cyclic.stderr &
+cyclic_pid=$!
+stress-ng --cpu {config['stress_cpu_workers']} --vm {config['stress_vm_workers']} --vm-bytes {config['stress_vm_bytes']} --vm-keep --timeout {seconds+5}s --metrics-brief --verify > /output/stress.txt 2>/output/stress.stderr &
+stress_pid=$!
+'''
+    after = '''set +e
+wait "$cyclic_pid"
+echo $? > /output/cyclic.rc
+wait "$stress_pid"
+echo $? > /output/stress.rc
+set -e
+echo CASE_REALTIME_END > /dev/console
+'''
+    # Preserve the existing database setup, warmup, timed client and shutdown.
+    return text.replace(timed, before + timed + '\n' + after)
+
+
+def read(run, name):
+    return gzip.decompress((run/(name+'.gz')).read_bytes()).decode()
+
+
+def collect(tree, applications, output, image, config, seconds, sampled=False):
+    output.mkdir(parents=True, exist_ok=True)
+    files = application_files(applications, ('database',), 'postgres')
+    for name in ('cyclictest', 'stress-ng'):
+        binary = applications/name
+        require_static_binary(binary)
+        files['usr/local/bin/'+name] = binary
+    script = launch(config, seconds)
+    subprocess.run(['bash', '-n'], input=script, text=True, check=True)
+    (output/'launch.sh').write_text(script)
+    record_inputs(tree, output, config['host_cpus'], extra=(HERE/'config.json', Path(__file__), *files.values()))
+    stop, started = threading.Event(), threading.Event()
+    rips, pinned = [], []
+    serial = bytearray()
+    with tempfile.TemporaryDirectory(prefix='realtime-', dir='/var/tmp') as scratch:
+        qmp = Path(scratch)/'qmp.sock'
+
+        def serial_callback(process, data):
+            if not pinned:
+                pinned.extend(pin_vcpus(qmp, config['host_cpus']))
+                (output/'pinning.json').write_text(json.dumps(pinned, indent=2)+'\n')
+            serial.extend(data)
+            if b'CASE_REALTIME_START' in serial:
+                started.set()
+            if b'CASE_REALTIME_END' in serial:
+                stop.set()
+            del serial[:-256]
+
+        def sample():
+            while not stop.is_set() and not started.wait(.1):
+                pass
+            if not stop.is_set():
+                sample_rips(qmp, seconds*100, 0, rips, stop, interval=.01)
+
+        worker = threading.Thread(target=sample) if sampled else None
+        if worker:
+            worker.start()
+        try:
+            guest(Path(scratch), output, tree/'inputs'/(image+'.bzImage'), files,
+                  script, 'run', cpus=config['threads'], memory_mib=config['guest_memory_mib'],
+                  extra_qemu_args=('-qmp', f'unix:{qmp},server=on,wait=off'),
+                  timeout_seconds=seconds+180, retire_staging=True, on_serial=serial_callback)
+        finally:
+            stop.set()
+            if worker:
+                worker.join()
+    run = output/'run'
+    for name in ('cyclic', 'stress'):
+        if read(run, name+'.rc').strip() != '0':
+            raise RuntimeError(name+' failed; retained output: '+str(run))
+    result = json.loads(read(run, 'cyclic.json'))
+    scale = .001 if result['resolution_in_ns'] else 1
+    threads = list(result['thread'].values())
+    metrics = dict(image=image, sampled=sampled, duration_seconds=seconds,
+                   max_latency_us=max(row['max'] for row in threads)*scale,
+                   min_cycles=min(row['cycles'] for row in threads),
+                   avg_latency_us=statistics.mean(row['avg'] for row in threads)*scale,
+                   raw=str(output))
+    (output/'metrics.json').write_text(json.dumps(metrics, indent=2)+'\n')
+    if sampled:
+        kallsyms = output/'kallsyms'
+        kallsyms.write_text(read(run, 'kallsyms'))
+        (output/'rips.txt').write_text(''.join(f'{rip:x}\n' for rip in rips))
+        counts = symbolize(kallsyms=kallsyms, vmlinux=None, rips=rips)
+        with (output/'paths.csv').open('w', newline='') as stream:
+            writer = csv.writer(stream)
+            writer.writerow(('symbol', 'samples'))
+            writer.writerows(counts.most_common())
+    return metrics
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--tree', type=Path, required=True)
+    parser.add_argument('--applications', type=Path, default=Path('/workspaces/store/apps/static'))
+    parser.add_argument('--run', required=True)
+    parser.add_argument('phase', choices=('pilot', 'pairs', 'attribute'))
+    args = parser.parse_args()
+    config = json.loads((HERE/'config.json').read_text())
+    os.sched_setaffinity(0, set(config['host_cpus']))
+    raw = args.tree/'raw/realtime'/args.run
+    raw.mkdir(parents=True, exist_ok=True)
+    (raw/'config.json').write_text(json.dumps(config, indent=2)+'\n')
+    if args.phase == 'pilot':
+        print(json.dumps(collect(args.tree, args.applications, raw/'pilot-native', 'native', config, 2)))
+        return
+    rows = []
+    for cycle in range(config['pairs'] if args.phase == 'pairs' else 1):
+        arms = ('native', 'aot') if cycle % 2 == 0 else ('aot', 'native')
+        pair = {}
+        for image in arms:
+            pair[image] = collect(args.tree, args.applications, raw/f'{cycle:02d}-{image}',
+                                  image, config, config['duration_seconds'], args.phase == 'attribute')
+        rows.append(dict(cycle=cycle, native_max_us=pair['native']['max_latency_us'],
+                         aot_max_us=pair['aot']['max_latency_us'],
+                         gap_us=pair['aot']['max_latency_us']-pair['native']['max_latency_us'],
+                         ratio=pair['aot']['max_latency_us']/pair['native']['max_latency_us']))
+        with (raw/'pairs.csv').open('w', newline='') as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+            writer.writeheader(); writer.writerows(rows)
+    summary = dict(pairs=len(rows), instrumented=args.phase == 'attribute',
+                   median_paired_max_ratio=statistics.median(row['ratio'] for row in rows),
+                   median_paired_gap_us=statistics.median(row['gap_us'] for row in rows),
+                   native_worst_us=max(row['native_max_us'] for row in rows),
+                   aot_worst_us=max(row['aot_max_us'] for row in rows))
+    (raw/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
+    print(json.dumps(summary))
+
+
+if __name__ == '__main__':
+    main()

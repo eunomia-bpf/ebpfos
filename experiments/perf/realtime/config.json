@@ -1,0 +1,18 @@
+{
+  "period_us": 1000,
+  "priority": 80,
+  "threads": 4,
+  "guest_memory_mib": 4096,
+  "duration_seconds": 60,
+  "warmup_seconds": 5,
+  "pairs": 10,
+  "host_cpus": [0, 1, 2, 3],
+  "stress_cpu_workers": 4,
+  "stress_vm_workers": 2,
+  "stress_vm_bytes": "128M",
+  "rt_tests_version": "2.11",
+  "rt_tests_source": "https://www.kernel.org/pub/linux/utils/rt-tests/rt-tests-2.11.tar.gz",
+  "stress_ng_version": "0.17.06",
+  "stress_ng_source": "https://github.com/ColinIanKing/stress-ng/tree/V0.17.06",
+  "scope": "Feasibility on the one installed Native base and eBPFOS image; ordinary KVM host scheduling remains part of observed latency. PREEMPT_RT is a published comparison only."
+}

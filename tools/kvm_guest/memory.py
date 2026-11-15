@@ -114,6 +114,23 @@ def prepare(argv, *, transport='ram'):
     return command, initrd, framing
 
 
+def pin_vcpus(path, host_cpus):
+    """Pin this QEMU's vCPU threads to the supplied host CPUs, in CPU order."""
+    import os
+    qmp = QMP(path)
+    try:
+        rows = sorted(qmp.command('query-cpus-fast'), key=lambda row: row['cpu-index'])
+        result = []
+        for row, host in zip(rows, host_cpus):
+            tid = row['thread-id']
+            os.sched_setaffinity(tid, {host})
+            result.append(dict(vcpu=row['cpu-index'], tid=tid,
+                               host_cpus=sorted(os.sched_getaffinity(tid))))
+        return result
+    finally:
+        qmp.close()
+
+
 class QMP:
     def __init__(self,path):
         self.socket = socket.socket(socket.AF_UNIX,socket.SOCK_STREAM)

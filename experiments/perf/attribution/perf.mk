@@ -4,6 +4,9 @@ PERF_RUN ?= $(shell date -u +%Y%m%dT%H%M%SZ)
 .PHONY: perf-realtime-tools
 perf-realtime-tools:
 	$(PYTHON) experiments/usecases/component-composition/applications.py --sources /workspaces/store/apps --output /workspaces/store/apps/static --jobs $(JOBS) --only cyclictest,stress-ng
+.PHONY: perf-realtime-pilot perf-realtime-pairs perf-realtime-attribute
+perf-realtime-pilot perf-realtime-pairs perf-realtime-attribute:
+	$(PYTHON) experiments/perf/realtime/run.py --tree $(T) --run $(PERF_RUN) $(patsubst perf-realtime-%,%,$@)
 .PHONY: perf-address-candidates perf-pairs perf-bodies
 perf-address-candidates:
 	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/addressing.py --objects $(T)/units --out $(T)/raw/attribution/$(PERF_RUN)/address-candidates
