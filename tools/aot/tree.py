@@ -9,6 +9,7 @@ from pathlib import Path
 from tools.aot.outputs import write_if_changed
 
 ROOT = Path(__file__).resolve().parents[2]
+LEVELS = ['01-minimal', '02-network', '03-filesystems', '04-isolation']
 
 
 def sync(tree, kernel):

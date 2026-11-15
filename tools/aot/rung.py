@@ -4,7 +4,7 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[2]
 
-LEVELS = ['01-minimal', '02-network', '03-filesystems', '04-isolation', '05-bpf', '06-full']
+LEVELS = ['01-minimal', '02-network', '03-filesystems', '04-isolation']
 
 
 def level_fragments(name, extra=()):
