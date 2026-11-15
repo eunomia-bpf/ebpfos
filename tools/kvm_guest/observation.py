@@ -187,33 +187,55 @@ class JitObservation:
   else:
    row['observation']='hardware breakpoint unavailable';self.worker=None;self.done.set()
   self.save()
- def capture(self,row):
-  try:
-   stop=self.receive();row['stop_packet']=stop
+ def read_stop(self,row,stop):
+   observed=dict(address=row['address'],length=row['length'],stop_packet=stop,
+                 task_comm=None,host_ns=time.monotonic_ns())
    # W<code> is the guest finishing, not the breakpoint: QEMU reports the
    # process exit on the same socket. Job 970 armed correctly and the guest ran
    # to completion, so the first packet was W00 and every register read after
    # it failed on the closed socket. Record that as "armed, never entered"
    # rather than leaving the fields unset and the packet unread.
    if stop.startswith('W'):
-    row['stop_kind']='process_exit'
-    row['hardware_hit']=False
-    row['inside_jit']=False
-    row['at_armed_address']=False
-    return
+    observed['stop_kind']='process_exit'
+    observed['hardware_hit']=False
+    observed['inside_jit']=False
+    observed['at_armed_address']=False
+    return observed
    match=re.search(r'thread:([^;]+)',stop)
-   if match:row['gdb_thread']=match[1];row['thread_reply']=self.request('Hg'+match[1])
+   if match:observed['gdb_thread']=match[1];observed['thread_reply']=self.request('Hg'+match[1])
    # QEMU 8.2 KVM synchronizes CPU state in g, but not in p.
-   row['registers_reply']=self.request('g')
-   register=self.request('p10');row['rip_reply']=register
-   rip=int.from_bytes(bytes.fromhex(register),'little');row['rip']=rip
-   row['instruction_reply']=self.request(f'm{rip:x},10')
-   row['inside_jit']=row['address']<=rip<row['address']+row['length']
-   row['at_armed_address']=rip==row['address']
-   row['hardware_hit']=stop.startswith(('T05','S05')) and row['at_armed_address']
+   observed['registers_reply']=self.request('g')
+   register=self.request('p10');observed['rip_reply']=register
+   rip=int.from_bytes(bytes.fromhex(register),'little');observed['rip']=rip
+   observed['instruction_reply']=self.request(f'm{rip:x},10')
+   observed['inside_jit']=row['address']<=rip<row['address']+row['length']
+   observed['at_armed_address']=rip==row['address']
+   observed['hardware_hit']=stop.startswith(('T05','S05')) and observed['at_armed_address']
    if self.task_context is not None:
-    try:self.observe_task(row)
-    except Exception as error:row['task_observer_error']=str(error)
+    try:self.observe_task(observed)
+    except Exception as error:observed['task_observer_error']=str(error)
+   return observed
+ def capture(self,row):
+  try:
+   wanted=(self.task_context or {}).get('expected_comm')
+   if wanted:row['expected_comm']=wanted
+   while True:
+    observed=self.read_stop(row,self.receive())
+    if wanted:observed['task_matches_expected_comm']=observed.get('task_comm')==wanted
+    row.update(observed)
+    if not observed['hardware_hit'] or not wanted or observed['task_matches_expected_comm']:break
+    row.setdefault('other_task_hits',[]).append(observed)
+    # Step past this task's instruction before rearming; leaving an execution
+    # breakpoint at the stopped RIP would trap on the same instruction again.
+    observed['remove_reply']=self.request(f'z1,{row["address"]:x},1')
+    thread=observed.get('gdb_thread','-1')
+    observed['step_thread_reply']=self.request('Hc'+thread)
+    self.send('s');observed['step_stop']=self.receive()
+    self.request('Hc-1')
+    if not observed['step_stop'].startswith(('T05','S05')):break
+    observed['rearm_reply']=self.request(f'Z1,{row["address"]:x},1')
+    if observed['rearm_reply']!='OK':break
+    self.send('c')
   except Exception as error:
    row['observer_error']=str(error)
   finally:
