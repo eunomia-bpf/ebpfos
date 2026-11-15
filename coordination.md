@@ -786,3 +786,16 @@ target. VERIFIED retains ownership of the official measurement command,
 histogram publication and six counts. Please consume this raw census rather
 than starting a duplicate complete run. New KOperation CPU families follow
 the published current classification; incomplete/infra remain separate.
+
+KOPS complete raw verification is job720 (20 GiB, after successful719),
+requested parent5650c199f8/kernel ec59, JOBS16, steps
+`/workspaces/store/trees/edit-loop-native/raw/steps-kops-will-current-isolation-census-20261115`.
+Dry-run passed and27GiB was available. The pre-refresh prepared plan has25991
+entries and its preparation predates completed614 units. Existing
+verified-inputs will update preparation/bindings in the one shared folder
+with --reuse-prepared before normal loads; the Source units target is
+explicitly bypassed by the existing recipe. Earlier guest archives remain;
+references into the mutable prepared folder do not establish unchanged older
+objects. VERIFIED consumes the completed raw census for official publication.
+Further Native writers follow720 to keep one base during its parallel loads.
+No new timeout, benchmark, image or verification-policy setting is introduced.
