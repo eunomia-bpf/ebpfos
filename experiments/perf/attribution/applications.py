@@ -225,6 +225,16 @@ def runtime_dependencies(files, roots):
     return result
 
 
+def runtime_library_path(files):
+    """Guest search directories of the collected ELF files, including vendors."""
+    def directory(item):
+        name, path = item
+        with path.open('rb') as stream:
+            return '/'+str(Path(name).parent) if stream.read(4) == b'\x7fELF' else None
+    with ThreadPoolExecutor() as pool:
+        return ':'.join(sorted({name for name in pool.map(directory, files.items()) if name}))
+
+
 def postgres_runtime_files(directory, binaries):
     """Stage standard PostgreSQL extensions and their host-built ELF closure."""
     library = directory/'pg-lib'

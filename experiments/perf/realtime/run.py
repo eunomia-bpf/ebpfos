@@ -17,7 +17,7 @@ import threading
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
-from experiments.perf.attribution.applications import SETUP, application_files, application_launch, parse, require_static_binary, ros2_runtime_files
+from experiments.perf.attribution.applications import SETUP, application_files, application_launch, parse, require_static_binary, ros2_runtime_files, runtime_library_path
 from experiments.perf.attribution.run import record_inputs
 from tools.kvm_guest import guest
 from tools.kvm_guest.memory import pin_vcpus
@@ -158,14 +158,18 @@ def collect(tree, applications, output, image, config, seconds, sampled=False, t
 
 
 def collect_ros2(tree, applications, output, image, config):
+    output.mkdir(parents=True, exist_ok=True)
     files = ros2_runtime_files(applications)
+    libraries = output/'library-path'
+    libraries.write_text(runtime_library_path(files)+'\n')
+    files['ros2-library-path'] = libraries
     files['control-system.urdf'] = HERE/'control-system.urdf'
     files['ros2-control.yaml'] = HERE/'ros2-control.yaml'
     script = SETUP + '''
 export PATH=/opt/ros/kilted/bin:/usr/bin:/bin
 export PYTHONHOME=/usr
 export PYTHONPATH=/opt/ros/kilted/lib/python3.12/site-packages:/usr/lib/python3/dist-packages
-export LD_LIBRARY_PATH=/opt/ros/kilted/lib:/usr/lib/x86_64-linux-gnu
+export LD_LIBRARY_PATH="$(/bin/busybox cat /ros2-library-path)"
 export AMENT_PREFIX_PATH=/opt/ros/kilted
 export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
 export ROS_DOMAIN_ID=56
