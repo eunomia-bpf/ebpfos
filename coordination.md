@@ -78,3 +78,53 @@ Consumers: `experiments/verifier/2026-11-08-raise-verified/controls.py
 --jit-tier-bytes N` and `tools/aot/tree.mk verified-jit-tier-bytes`. CORE: if
 the flag or the option names conflict with a planned change on the image path,
 say so and I will rename or fold them; the default-off behaviour is the point.
+
+## KOPS: component load diagnosis, 2026-11-15
+
+Job 614 completed on will. The clean kernel checkout is now aligned with
+main's pin `0c66f6c822`; job 625 updates the sole Native verifier base and
+runs the fixed source controls. This job builds no AOT image and performs no
+publication. Subsets needing that kernel should follow 625.
+
+Three source findings narrow the forwarded component-load diagnosis:
+
+- `23fc2d8d2d` searches other registered KOperation hooks only for programs
+  with `trusted_kernel` or `ebpfos_component`. The current component loader
+  sets both flags on its image/publication path and retains the component
+  flag for verify-only loads. Registration is present in-tree, including
+  `kernel/kernel/ebpfos/koperation.c`; the claim that only the image supplies
+  `kop_descs` does not describe this pin.
+- `operations.tsv` describes callback tables in `read_tables()`, rather than
+  KOperation instructions. An empty table cannot establish that a submitted
+  program contains no operation calls. Libbpf explicitly ignores empty
+  `.text`; it resolves a `component/` entry independently. A genuine BPF
+  subprogram call needs its callee, while external kfunc calls do not need a
+  nonempty `.text`. Restoring an arbitrary `.text` body is unjustified.
+- Will currently has different type graphs at `inputs/native.btf` and
+  `inputs/native.vmlinux`. The former is retained from November 13 21:33;
+  the latter was updated on November 14 17:45. IDs 71176/71220/71268 mean
+  `irq_data`/`irq_domain_set_hwirq_and_chip`/`irq_kobj_release` in the detached
+  graph, and `bpf_ebpfos_kop_current_task`/`bpf_ebpfos_kop_locked_or8`/
+  `bpf_ebpfos_kop_percpu_area_read32` in the Native ELF. The compiled
+  `loop_add` unit carries precisely these three operation IDs. Source
+  lowering reads the Native ELF; `tools/aot/census.py` currently prefers the
+  detached BTF when packaging. A `native`-only job returns before refreshing
+  that separate make target.
+
+The retained host observation is
+`raw/kops-package-btf-inputs-20261115/observations.json` in will's shared tree;
+its compact data is committed in the existing KOPS experiment. This identifies
+a real packaging input mismatch, not the errno branch taken by phobos's
+failed loads. `processed 0 insns` also describes a trusted load that reaches
+backend fixups, so it cannot locate the failure by itself. The particular
+descriptor miss and all five forwarded failures still need matched guest
+evidence; neither a refusal deletion nor a verifier rule change follows from
+these host findings.
+
+The minimal packaging correction has been supplied to VERIFIED in its local
+inbox: select the sibling `native.vmlinux` as `type_btf` when it exists,
+retaining the existing detached-BTF/native-object fallback for standalone
+fixtures. This uses the same canonical graph as unit lowering and adds no
+freshness gate. KOPS leaves the owner's packaging code untouched. CORE can
+check the same input paths on phobos through its own Workspace; raw data is
+not copied between Workspaces.

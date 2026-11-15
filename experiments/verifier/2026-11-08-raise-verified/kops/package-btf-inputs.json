@@ -1,0 +1,49 @@
+{
+  "/workspaces/store/trees/edit-loop-native/inputs/native.btf": {
+    "mtime_ns": 1794605581725512754,
+    "size": 3822710,
+    "rows": [
+      {
+        "id": 71176,
+        "kind": "STRUCT",
+        "name": "irq_data"
+      },
+      {
+        "id": 71220,
+        "kind": "FUNC",
+        "name": "irq_domain_set_hwirq_and_chip",
+        "type_id": 21841
+      },
+      {
+        "id": 71268,
+        "kind": "FUNC",
+        "name": "irq_kobj_release",
+        "type_id": 15473
+      }
+    ]
+  },
+  "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux": {
+    "mtime_ns": 1794678300202560994,
+    "size": 153072792,
+    "rows": [
+      {
+        "id": 71176,
+        "kind": "FUNC",
+        "name": "bpf_ebpfos_kop_current_task",
+        "type_id": 8312
+      },
+      {
+        "id": 71220,
+        "kind": "FUNC",
+        "name": "bpf_ebpfos_kop_locked_or8",
+        "type_id": 21248
+      },
+      {
+        "id": 71268,
+        "kind": "FUNC",
+        "name": "bpf_ebpfos_kop_percpu_area_read32",
+        "type_id": 21262
+      }
+    ]
+  }
+}

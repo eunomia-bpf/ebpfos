@@ -40,6 +40,42 @@ without an image build or tree lock. No restored AOT boot is claimed here.
 returns; its initial scope is return-state range and tnum membership, while
 intermediate register, memory and full-family coverage remain pending.
 
+### Component-load input investigation, 2026-11-15
+
+The question was whether the forwarded descriptor failure also explains
+component packages with empty `.text` or empty `operations.tsv`. Source
+inspection answers two parts: libbpf deliberately ignores empty `.text`, and
+`operations.tsv` records callback tables rather than instruction descriptors.
+Neither observation identifies a kernel load refusal. Trusted preparation
+skips the abstract interpreter, so zero processed instructions does not locate
+an error before backend fixups.
+
+The setup is will's one isolation tree after Source job 614 completed and
+before job 625 updates its Native base to main's `0c66f6c822` pin. The existing
+bpftool read both retained type graphs in parallel. The compiled `loop_add`
+unit contains operation calls with the three IDs below; no code was changed
+or executed by this inspection.
+
+| Type ID | Detached `inputs/native.btf` | `inputs/native.vmlinux` |
+| --- | --- | --- |
+| 71176 | STRUCT `irq_data` | FUNC `bpf_ebpfos_kop_current_task` |
+| 71220 | FUNC `irq_domain_set_hwirq_and_chip` | FUNC `bpf_ebpfos_kop_locked_or8` |
+| 71268 | FUNC `irq_kobj_release` | FUNC `bpf_ebpfos_kop_percpu_area_read32` |
+
+The detached graph dates from November 13 21:33 and the Native ELF from
+November 14 17:45. Unit lowering selects the ELF, while census packaging
+prefers the detached graph. The Native-only build returns before refreshing
+that separate BTF make target. The compact host observations are retained in
+[package-btf-inputs.json](package-btf-inputs.json), with full raw output at
+`raw/kops-package-btf-inputs-20261115/observations.json` in the shared tree.
+
+The conclusion is an observed packaging-input mismatch. The proposed minimal
+correction, sent as an exact owner handoff to VERIFIED, selects the canonical
+Native ELF first and retains standalone fixture fallbacks. This is not a
+KOperation semantics change, a guest reproduction of phobos's load error, or
+a new verified count. The actual missing-descriptor branch remains unresolved;
+fixed controls are queued as job 625 before any subsequent kernel publication.
+
 Historical retirement checkpoint, superseded by the restoration above: the
 operator had replaced the KOperation approach with the unmodified external kprog tool. All old-model admission gains below are withdrawn
 as current coverage claims; every historical table and raw result remains.
