@@ -468,7 +468,8 @@ def main():
     parser.add_argument('--jobs', type=int, default=0,
                         help='parallel batch guests; 0 sizes from available memory')
     parser.add_argument('--batch-size', type=int, default=2048)
-    parser.add_argument('--memory-mib', type=int, default=4096)
+    parser.add_argument('--memory-mib', type=int, default=6144,
+                        help='guest RAM; 6,144 MiB held the largest verifier state measured')
     parser.add_argument('--cpus', type=int, default=4)
     parser.add_argument('--load-jobs', type=int, default=0,
                         help='concurrent object loads per guest; 0 uses its online CPUs')
