@@ -32,13 +32,14 @@ No second kernel, image, worktree or source copy was created. Incremental
 application builds retain their old and new logs under the shared base's
 `raw/` directory.
 
-The current Native image is the network configuration. The installed AOT
-image remains the isolation per-object configuration from job 985, dated
-05:23:02, 6,554,624 bytes. Its Native base has since been replaced by the
-network build. `inputs.json` records both artifacts separately. These two
-images cannot form a same-configuration paired result. The run's
-`configuration.json` labels the tree's requested configuration as requested,
-not as a measurement of the booted image's configuration.
+Jobs 1031/1032 used the isolation per-object AOT image from job 985,
+dated 05:23:02, 6,554,624 bytes, while Native was network. CORE subsequently
+installed the network AOT image (09:27:43, 5,444,608 bytes), used by ROS jobs
+1036/1039, then restored ordinary isolation Native (09:34:37, 5,014,528
+bytes), used by jobs 1041/1043/1044/1046. These historical artifacts cannot
+form a same-configuration pair. `inputs.json` and `configuration.json`
+retain the selected boot path, size and timestamp separately from the
+requested configuration. New builds replace the one installed artifact.
 
 ## Results
 
@@ -49,6 +50,7 @@ All latencies below are observed maxima in short diagnostics, in microseconds.
 | 1029 | Network Native, timer/stress-only diagnostic, stopped early | 1796 | 156784 | — | — |
 | 1031 | Isolation per-object AOT, full two-second workload pilot | 379 | 125069 | 2143.564714 | 90.359 |
 | 1032 | Isolation per-object AOT, separately sampled pilot | 373 | 80605 | 1855.485289 | 91.795 |
+| 1043 | Isolation Native, full two-second workload pilot | 459 | 88708 | 1914.448487 | 57.793 |
 
 Job 1029 requested 2000 cycles per thread, then received the diagnostic
 termination signal after eight seconds. Its four cycle counts are 1972,
@@ -91,10 +93,46 @@ base fragments provide no high-resolution-timer setting. The requested
 No kernel configuration, source policy or benchmark setting was changed to
 hide these limitations.
 
-The primary result still needs the owner-restored matching isolation base
-and image, a complete alternating ten-pair run, and separate attribution.
+The primary result still needs a complete alternating ten-pair run with
+the owner-restored matching isolation base and image, and separate attribution.
+Job 1045 is queued after CORE's isolation build/boot job 1035 and successful
+Native pilots. Future configuration writers are held in their existing queue
+order until the timing window finishes; no running job was paused.
 There is no Native/AOT cost ratio for this checkpoint and no new use-case
 specialization gain. The prior complete application ratios stay unchanged.
+
+## ROS 2 runtime and dataflow
+
+The shared ELF dependency mapper now handles both PostgreSQL and ROS 2:
+installed library, share and vendor assets retain their guest prefixes;
+collected multiarch library directories feed the runtime search path.
+Standard Python 3.12 and the packaged ROS command tools use the same closure.
+This fixes observed loader failures without a second runtime implementation.
+
+The actual standard `ros2_control_node`, `robot_state_publisher`, spawner and
+CLI run in the guest. The packaged [GenericSystem mock component](https://control.ros.org/kilted/doc/ros2_control/hardware_interface/doc/mock_components_userdoc.html)
+provides one continuous joint. Both joint-state and forward-command
+controllers activate; publishing a position command produces position 1.0
+in `/joint_states`. This is simulated hardware, with no physical robot claim.
+
+| Job | Isolation Native diagnostic | Position | Reported state rates, Hz | Maximum reported delivery gap, ms | Maximum logged overrun period, ms |
+| --- | --- | --- | --- | ---: | ---: |
+| 1044 | Controller startup and dataflow | 1.0 | 250.029, 248.054, 248.312 | 26 | 3.975525 |
+| 1046 | Ten-second PostgreSQL and stress-ng interference | 1.0 | 220.392, 220.616 | 42 | 5.107765 |
+
+All collected process and command statuses are zero in both successful
+diagnostics. Job 1046 reports PostgreSQL 2600.233256 TPS and p99 58.843 ms.
+The manager requests 1000 Hz and confirms FIFO priority 50; the observed
+state delivery rate remains below that request. Each run reports one lost
+state message. Delivery gaps include middleware and observer effects;
+overrun warnings are throttled and include startup. Neither metric establishes
+the worst control-loop latency or sustained 1 kHz operation.
+
+Earlier ROS failures remain raw: job 1036 lacked loader dependencies;
+1039 reached epoll/flock ENOSYS on the network AOT configuration; 1041
+started the Native manager but lacked a vendor DSO for the description
+process. The generic runtime closure fixes the loader failures. Job 1042
+had a Makefile path typo and started no guest; job 1043 corrected it.
 
 ## Published PREEMPT_RT context and ROS 2 preparation
 
@@ -111,17 +149,18 @@ with the upstream priority-50 default. The [official controller-manager
 documentation](https://control.ros.org/kilted/doc/ros2_control/controller_manager/doc/userdoc.html#determinism)
 describes its FIFO priority and memory-lock requirements. Jobs 1033/1034 use APT's signed repository handling in download-only mode,
 then extract the payloads into the existing application base. Controller
-manager and the mock-component library are present; no ROS 2 guest execution
-is claimed. The candidate package versions and raw catalog are recorded in
+manager and the mock-component library supply the guest execution above.
+The candidate package versions and raw catalog are recorded in
 `ros2-packages.json`. The RRBot example package is absent from that catalog,
 and the documented kilted source branch lookup returns no match. Hardware
-description, guest runtime closure and controller startup remain open;
-cyclictest measurements and that application remain separate steps.
+description uses the packaged GenericSystem interface in a tracked URDF.
+Cyclictest measurements and ROS application diagnostics remain separate steps.
 
 ## Conclusion
 
 The standard control/stress tools, complete PostgreSQL runtime, per-vCPU
 pinning, raw export, paired runner and separate attribution are prepared.
-The installed isolation per-object image runs the full short workload. The
-matching Native baseline and the 1 kHz timing objective remain unresolved;
-the observed configuration and host constraints are reported as measured.
+The historical isolation per-object image runs the full short workload;
+restored isolation Native runs both that workload and the standard ROS 2
+dataflow under interference. Matching paired timing and the 1 kHz objective
+remain unresolved; observed configuration and host constraints stay explicit.
