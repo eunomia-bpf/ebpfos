@@ -38,6 +38,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from tools.kvm_guest import guest  # noqa: E402
 from tools.common import file_lock  # noqa: E402
+from tools.toolchain import path as tool_path  # noqa: E402
 
 VERDICT = re.compile(r'(?:^|\s)(PASS|FAIL|CONF|TBROK|TFAIL|TWARN|TPASS)\b\s*:?\s*(.*)$')
 TAP = re.compile(r'^\s*(ok|not ok)\s+\d+\s*(.*)$')
@@ -273,7 +274,7 @@ def main():
         names = names[:args.cases_subset]
     if not names:
         raise SystemExit('no case matched; check --corpus and --match')
-    files = {'image-link': tree/'toolchain/llvm-bpf/bin/image-link',
+    files = {'image-link': tool_path('image-link'),
              'disk.img': tree/'inputs/workloads/e7/lower.img'}
     for name in names:
         files[args.corpus + '/' + name] = args.cases/args.corpus/name

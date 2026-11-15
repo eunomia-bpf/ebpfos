@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from tools.kvm_guest import guest
 from tools.kvm_guest.observation import JitObservation
+from tools.toolchain import path as tool_path  # noqa: E402
 
 
 # These are guest experiment controllers, never replacement component wrappers.
@@ -207,7 +208,7 @@ def main():
     disk = tree/'inputs/workloads/e7/lower.img'
     subprocess.run(['make', '-f', str(ROOT/'runtime/measure/Makefile'),
                     'T='+str(tree), str(disk)], check=True)
-    files = {'image-link': tree/'toolchain/llvm-bpf/bin/image-link',
+    files = {'image-link': tool_path('image-link'),
              'observer.ko': tree/'runtime-observer/entry_link_fixture.ko', 'disk.img': disk}
     for version in ('baseline', 'candidate'):
         for name, path in json.loads((prepared/version/'files.json').read_text()).items():

@@ -70,7 +70,13 @@ if a.prepare_only:
  (out/'preparation.json').write_text(json.dumps(row,indent=2))
  print('E7_PREPARED',json.dumps(row),flush=True)
  sys.exit(0 if row['compiler']=='compiled' else 1)
-files={'scanner':assets/'scanner','image-link':tree/'toolchain/llvm-bpf/bin/image-link',
+# The loader must come from THIS checkout. The tree keeps a real (not symlinked)
+# copy under toolchain/, and on 2026-11-15 that copy was four days old and could
+# not even be rebuilt: its CMake cache points at a `pipeline/kernel` path that no
+# longer exists. `tools.toolchain.path` is the supported way to get the built
+# binary, and it rebuilds from the current source when the sources moved.
+from tools.toolchain import path as tool_path
+files={'scanner':assets/'scanner','image-link':tool_path('image-link'),
        'image-export':context/'exporter/image_export','lower.img':assets/'lower.img',
        'model-proposal.c':a.proposal,'lsattr':Path('/usr/bin/lsattr')}
 if a.trace:

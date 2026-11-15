@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from tools.kvm_guest import guest  # noqa: E402
 from tools.kvm_guest.observation import JitObservation  # noqa: E402
+from tools.toolchain import path as tool_path  # noqa: E402
 
 SNAP = r'''bb=/bin/busybox
 {
@@ -199,16 +200,19 @@ def main():
     parser.add_argument('--witness', action='store_true')
     args = parser.parse_args()
     tree = args.tree.resolve()
-    # The loader comes from this checkout, as in the aot-entry live test.
-    subprocess.run(['cmake', '--build', str(tree/'toolchain/llvm-bpf'), '--target', 'image-link'],
-                   check=True)
+    # The loader comes from this checkout. The tree's own toolchain/ copy went
+    # stale and then unbuildable (its CMake cache names a pipeline/kernel path
+    # that no longer exists), so ask tools.toolchain for the built binary: it
+    # rebuilds from these sources when they moved, which a cached tree copy does
+    # not.
+    loader = tool_path('image-link')
     out = tree/'raw/components'/args.run
     out.mkdir(parents=True, exist_ok=True)
     work = tree/'raw/components/staging-live'
     work.mkdir(parents=True, exist_ok=True)
     (out/'snap.sh').write_text(SNAP)
     (out/'phase.sh').write_text(PHASE)
-    files = {'image-link': tree/'toolchain/llvm-bpf/bin/image-link',
+    files = {'image-link': loader,
              'disk.img': tree/'inputs/workloads/e7/lower.img',
              'workload.sh': Path(__file__).with_name('workload.sh'),
              'snap.sh': out/'snap.sh', 'phase.sh': out/'phase.sh'}

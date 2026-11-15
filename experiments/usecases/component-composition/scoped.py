@@ -35,6 +35,7 @@ sys.path.insert(0, str(ROOT))
 from tools.kvm_guest import guest  # noqa: E402
 from tools.common import file_lock  # noqa: E402
 from tools.kvm_guest.observation import JitObservation  # noqa: E402
+from tools.toolchain import path as tool_path  # noqa: E402
 
 WORKLOAD = r'''#!/bin/busybox sh
 # The unmodified application: BusyBox file activity on the ext4 disk and one
@@ -722,7 +723,7 @@ def main():
     subprocess.run(['clang-18', '-static', '-O2',
                     str(Path(__file__).resolve().parent/'tcp-inq.c'), '-o', str(tcp_inq)],
                    check=True)
-    files = {'image-link': tree/'toolchain/llvm-bpf/bin/image-link',
+    files = {'image-link': tool_path('image-link'),
              'disk.img': tree/'inputs/workloads/e7/lower.img',
              'workload.sh': out/'workload.sh', 'start.sh': out/'start.sh',
              'compose-state': tree/'inputs/workloads/compose-state',
