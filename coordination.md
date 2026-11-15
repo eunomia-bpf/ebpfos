@@ -818,3 +818,19 @@ Extend the existing guest fixture, no new test count, admission check, raw
 instruction edit, image build or benchmark setting. Preserve VERIFIED's live
 image_export.c/export.py/test_export.py label edits. Official full measurement
 and histogram stay with VERIFIED once the raw census actually runs.
+
+KOPS 2026-11-15 10:02 UTC:721 symbolic-binding guest control passed1test in
+32.26s (step35s); export/Native/JIT execution all returned0. The guest reused
+the existing compiled driver; host collection imported VERIFIED's label-draft
+export.py, so this is binding execution evidence with that host-source scope,
+not a clean publication of the new labels. The full census will wait for the
+owner to commit those three files; independent preparation continues now.
+KOPS extends the already-owned tree.mk integration: expose its existing
+-o units/compilation.json preparation recipe as verified-package, called by
+verified-inputs and directly by the queue. This separates the already-existing
+long stage without another implementation. Pass current make-produced
+native.btf (derived from Native ELF) to the resolver instead of full ELF as its
+cache input, so a verifier-only relink with identical BTF does not force all
+binding emissions. The existing BTF rule refreshes from the actual ELF and
+preserves equal bytes/times; census.py still prefers the ELF for source types.
+No new source, image, check, benchmark setting or whole-measurement command.
