@@ -149,8 +149,10 @@ image; on the AUTOBIND image the first of those three reduces to `return 0`,
 which is the difference the earlier runs could not show.
 
 The tree later reconfigured itself for the 02-network rung, so `kernel.config`
-now describes that configuration; the statements above are read from the
-receipt and from the installed image, which keep their bytes.
+now describes that configuration, and the next build replaces
+`inputs/aot.bzImage` in place (one image, one base). The statements above are
+read from the receipt, which keeps its bytes; the sizes and the symbol counts
+belong to the image 985 installed.
 
 Run 25 is the one that matters, because it is the first where all three
 preconditions hold at once:
