@@ -11,6 +11,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 import csv
 from dataclasses import asdict
+import gzip
 import importlib.util
 import json
 import os
@@ -140,6 +141,85 @@ def operation_inputs(tree, ranking, output, *, jobs, family=None):
     print(json.dumps(receipt), flush=True)
 
 
+def segment_observations(tree, inputs, output):
+    """Witness the encoder's missing GS address input using observed MOV bytes."""
+    from tools.aot.elf import ELF
+    from tools.kvm_guest import guest
+    encoder = encoder_module()
+    path = PREFIX/'kprog/fidelity/generate.py'
+    sys.path.insert(0, str(path.parent))
+    spec = importlib.util.spec_from_file_location('kprog_fidelity', path)
+    fidelity = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(fidelity)
+    forms = {}
+    for page in sorted(inputs.glob('records*.csv')):
+        for row in csv.DictReader(page.open()):
+            folder = inputs/row['id']
+            record = json.loads((folder/(row['offset']+'.json')).read_text())
+            if len(record['instructions']) != 1:
+                continue
+            instruction = record['instructions'][0]
+            if (instruction['encoded']['op'] != 'X86_OP_MOV_LOAD' or
+                    not any('gs:' in operand for operand in instruction['instruction']['operands'])):
+                continue
+            image = ELF(folder/(row['offset']+'.o'), load_symbols=False)
+            text = next(section.data for section in image.sections if section.name == '.text')
+            form = forms.setdefault(text, dict(instruction=instruction, owners=[]))
+            form['owners'].append(dict(id=row['id'], offset=row['offset'], function=row['function']))
+    build = tree/'build/tools/kprog'
+    build.mkdir(parents=True, exist_ok=True)
+    output.mkdir(parents=True, exist_ok=True)
+    registers = ['rax','rcx','rdx','rbx','rsp','rbp','rsi','rdi']+[f'r{i}' for i in range(8,16)]
+    code = [f'#include "{PREFIX}/kprog/fidelity/driver.h"',
+            '#define X86_SIM_ENABLE_STACK 1', f'#include "{PREFIX}/kprog/x86/x86_sim_local_bpf.h"',
+            'extern uint64_t native_stack_base;']
+    assembly = ['.intel_syntax noprefix', '.text']
+    metadata = []
+    for index, (text, form) in enumerate(sorted(forms.items())):
+        step = form['instruction']['statement']
+        code += [f'extern void native_{index}(struct state *);',
+                 f'static void sim_{index}(struct state *s) {{',
+                 'X86_SIM_L_DECLARE_STATE(); X86_SIM_L_DECLARE_STACK();',
+                 '__u8 __x86_sim_abi_kind = KPROG_ABI_KIND_XDP;',
+                 '__x86_native_stack_base = native_stack_base;']
+        code += [f'__x86_{reg}.ptr=(void *)(uintptr_t)s->r[{number}];'
+                 for number, reg in enumerate(registers)]
+        code += [step+';']
+        code += [f's->r[{number}]='+('(uintptr_t)__x86_rsp.ptr;' if reg == 'rsp' else
+                                    f'X86_SIM_L_READ_REG({number});')
+                 for number, reg in enumerate(registers)]
+        code += ['}']
+        assembly += [fidelity.native_wrapper('x86', index,
+                                             '.byte '+','.join(str(byte) for byte in text))]
+        metadata.append(dict(form=index, native_bytes=list(text), **form))
+    if not metadata:
+        raise ValueError('retained family has no translated single MOV-GS record')
+    code += ['const struct form forms[] = {']
+    code += ['{"", "X86_OP_MOV_LOAD", native_'+str(index)+', sim_'+str(index)+', 0, 64, 0, 0, 0, 0},'
+             for index in range(len(metadata))]
+    code += ['};', 'const unsigned form_count=sizeof(forms)/sizeof(forms[0]);']
+    assembly += ['.section .note.GNU-stack,"",@progbits']
+    (build/'kprog-operations.h').write_text('\n'.join(code)+'\n')
+    (build/'segment.S').write_text('\n'.join(assembly)+'\n')
+    (output/'forms.json').write_text(json.dumps(metadata, indent=2)+'\n')
+    source = Path(__file__).resolve().parents[3]/'experiments/verifier/2026-11-08-raise-verified/kops_segment_controls.c'
+    command = ['cc', '-O1', '-static', '-I'+str(build), '-I'+str(PREFIX/'vendor/libbpf/src'),
+               '-I'+str(PREFIX/'vendor/libbpf/include/uapi'), str(source), str(build/'segment.S'),
+               '-o', str(build/'segment-control')]
+    (output/'build.json').write_text(json.dumps(command)+'\n')
+    with (output/'build.log').open('wb') as log:
+        subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, check=True)
+    guest(build, output, tree/'inputs/native.bzImage', {'check':build/'segment-control'},
+          '/check > /output/check.csv 2> /output/check.stderr\necho $? > /output/check.rc\n',
+          'run', memory_mib=2048, cpus=4, timeout_seconds=180)
+    status = gzip.decompress((output/'run/check.rc.gz').read_bytes()).decode().strip()
+    if status != '0':
+        raise RuntimeError('MOV-GS observation control failed: '+status)
+    print(json.dumps(dict(forms=len(metadata), records=sum(len(row['owners']) for row in metadata),
+                          result='GS=0 agrees; GS=32 differs from unmodified kprog',
+                          scope='concrete counterexamples, not a universal KOperation proof')), flush=True)
+
+
 def install_one(entry, archives):
     target = PREFIX / entry['path']
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -179,10 +259,14 @@ def main():
     parser.add_argument('--tree', type=Path)
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--operation-inputs', type=Path, help='ranked compiled Source report')
+    parser.add_argument('--segment-observations', type=Path, help='retained actual record translations')
     parser.add_argument('--output', type=Path)
     parser.add_argument('--family')
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
     args = parser.parse_args()
+    if args.segment_observations:
+        segment_observations(args.tree, args.segment_observations, args.output)
+        return
     if args.operation_inputs:
         operation_inputs(args.tree, args.operation_inputs, args.output,
                          jobs=args.jobs, family=args.family)
