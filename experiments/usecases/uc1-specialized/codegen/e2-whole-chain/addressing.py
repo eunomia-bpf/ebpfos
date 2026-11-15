@@ -173,8 +173,10 @@ def model_controls(tree, out):
             [str(toolchain.path('census-unit')), str(lowered), name, str(packaged)],
             [str(tree/'compiler/bpf-codegen'), '--source-invariants',
              '-stack-size-section', str(packaged), '-o', str(obj)]]
-        for command in commands:
-            subprocess.run(command, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        (out/(model+'.build.json')).write_text(json.dumps(commands, indent=2)+'\n')
+        with (out/(model+'.build.log')).open('w') as log:
+            for command in commands:
+                subprocess.run(command, check=True, stdout=log, stderr=subprocess.STDOUT)
         frame = out/(model+'.frames.tsv')
         frame.write_text(''.join(f'{fn}\t{size}\n' for fn,size in frames(obj).items()))
         return model, name, obj, frame, commands
@@ -197,12 +199,14 @@ def model_controls(tree, out):
     loads = list(csv_rows(raw/'objects/loads.csv.gz'))
     bodies = list(csv_rows(raw/'objects/objects.csv.gz'))
     report = dict(export_rc=int(gzip.decompress((raw/'export.rc.gz').read_bytes())),
-                  loads=loads, bodies=bodies, relocations=[], literal_retained=False)
+                  loads=loads, bodies=bodies, relocations=[], text_bytes={}, literal_retained=False)
     names = {f'entry-{i}':name for i,(_,name,*_) in enumerate(prepared)}
     for row in bodies:
         if int(row['error']) or not row['file']:
             continue
         image = ELF(gzip.decompress((raw/'objects'/(row['file']+'.gz')).read_bytes()))
+        report['text_bytes'][names[row['program']]] = sum(len(section.data)
+            for section in image.sections if section.header[2] & 4)
         if names[row['program']] == 'address_model_literal':
             report['literal_retained'] = any(struct.pack('<Q', 0x123456789abcdef0) in section.data
                 for section in image.sections if section.header[2] & 4)
