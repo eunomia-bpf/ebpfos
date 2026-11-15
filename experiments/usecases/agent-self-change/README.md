@@ -72,8 +72,13 @@ cgroup, and every repetition matched the other side exactly -- same index, same
 counts (`switched 0 0 2`, `sibling 0 0 2`, ...). The two sides cannot be
 distinguished because **neither runs the replacement body**. The chain:
 
-1. The image path loads every entry with `BPF_F_TRUSTED_KERNEL`
-   (`runtime/link/image_link.c:534`), unless the run is verify-only.
+1. Every entry loads with `BPF_F_TRUSTED_KERNEL` on the image path, unless the
+   run is verify-only. **Every run tabulated below used the loader before
+   2026-11-15, which forced that flag on the publication path too**, so the
+   chain below is the one those runs measured. Since then the publication path
+   keys the flag on the entry's tier (see "Which version reaches the kernel"), so
+   a verified version loads WITHOUT it and keeps its `attach_btf_id`; that is
+   what makes the entry binding reachable, and the runs below predate it.
 2. The kernel therefore reports the entry's tier as trusted (`syscall.c:5300`).
 3. For trusted + `BPF_PROG_TYPE_TRACING` + `BPF_TRACE_REPLACE`, the loader
    forces `attach_btf_id = 0` and `attach_btf_obj_fd = 0`
@@ -220,6 +225,22 @@ wrong, and is corrected above.
 The guest needs `-cpu host` from `tools.kvm_guest`. Results go to
 `<tree>/raw/usecases/<run>/`; the guest's `/output` returns only as
 `<run>-output.tar.gz`, which is what `summarise()` reads.
+
+### The next run to make, and what it should show
+
+The tier change makes this experiment's original question answerable for the
+first time. Before it, a verified version could not keep `attach_btf_id`, so
+"published but no entry binding" was forced by the loader. Now:
+
+- **prediction**: a `verified` plan row loads without `BPF_F_TRUSTED_KERNEL`, keeps
+  `attach_btf_id = 82854` (or the row's own id), and the kernel binds the entry;
+- **test**: the same run as before (`--repetitions 30 --witness`), and the two
+  sides should now DIVERGE at the read; `witness.json` should contain a hit with
+  `inside_jit` true and a `rip` inside the published body;
+- **if they still match**, the binding is there and the observable is not, which
+  is a different finding and the one to report next.
+
+Run it only on a booting image; 959 is the restore.
 
 ### The entry witness
 
