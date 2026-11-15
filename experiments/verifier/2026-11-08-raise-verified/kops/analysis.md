@@ -1832,3 +1832,14 @@ recovery. No instruction rewrite or runtime adaptation is needed. The 77
 normal admissions in this run are labels, not a soundness success: one form
 has an observed excluded value. Earlier processor claims remain scoped to
 their actual forms; they never established this full family.
+
+The repair distinguishes CMPXCHG from XADD/XCHG in the existing decoded RMW
+operation. Only CMPXCHG's dword accumulator drops the false zero-extension
+fact: its initialized full-width unknown state includes both the preserved
+success input and zero-extended mismatch load. Qword pointer exchange and
+actual dword XADD/XCHG writes retain their previous transfer. Byte/halfword
+results already use full-width unknown facts. This changes abstract state
+only, with no compiled instruction rewriting, runtime check, new ordinary
+rule or function-name policy. The fixed source controls, existing ten exchange
+controls and the same 125-form processor run are queued against the committed
+repair before kernel publication. Local IMM_REG recovery remains pending.

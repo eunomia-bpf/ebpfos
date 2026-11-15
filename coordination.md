@@ -293,3 +293,11 @@ published. KOPS prioritizesgenerictransferwidening on all dword CMPXCHG before
 newIMM_REGrecovery. No ordinary/runtimecheck or compiledbytechange; no broad
 soundnessclaim for the current77admissions. Existingkernel529cdf pin unchanged
 untilrepair'sfixedsamplepasses.
+
+The CMPXCHG repair is now a committed local candidate: the existing RMW decoder
+records whether it is a comparison, and its DWORD accumulator stays full-width
+unknown instead of receiving a false memory-read zero extension. XADD/XCHG,
+qword typed exchange, byte/halfword semantics, memory obligations and compiled
+bytes remain unchanged. One sole Native update, fixed38, exchange10 and the
+same125-form CPU proof will precede exact kernel publication. No new recovery
+admissions are mixed into this soundness repair.
