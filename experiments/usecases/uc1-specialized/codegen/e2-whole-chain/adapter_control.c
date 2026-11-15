@@ -170,10 +170,12 @@ static int exercise(struct rt_component_version **version, const char *entry, in
  if (pread(native[0], bytes, sizeof(bytes), 0) != sizeof(bytes) ||
      pread(foreign, bytes, sizeof(bytes), 0) != sizeof(bytes) ||
      component_observer_count(observer, &calls) ||
-     (error = check("existing-and-foreign-files-native", calls == 0))) {if (!error) error = -EIO;goto done;}
+     (printf("observer-count,existing-and-foreign,%llu\n", (unsigned long long)calls),
+      error = check("existing-and-foreign-files-native", calls == 0))) {if (!error) error = -EIO;goto done;}
  if (pread(selected[0], bytes, sizeof(bytes), 0) != sizeof(bytes) ||
      memcmp(bytes, payload, sizeof(bytes)) || component_observer_count(observer, &calls) ||
-     (error = check("selected-file-enters-new-jit", calls == 1))) {if (!error) error = -EIO;goto done;}
+     (printf("observer-count,selected,%llu\n", (unsigned long long)calls),
+      error = check("selected-file-enters-new-jit", calls == 1))) {if (!error) error = -EIO;goto done;}
  struct iovec vector = {bytes, sizeof(bytes)};
  if (lseek(selected[0], 0, SEEK_SET) || readv(selected[0], &vector, 1) != sizeof(bytes) ||
      component_observer_count(observer, &calls) ||
