@@ -45,12 +45,15 @@ def exported_tier(row, load_verdict):
 
     `row` is an objects.csv row, whose tier column is the KERNEL's answer
     (bpf_prog_info.tier). The image path loads every definition with
-    BPF_F_TRUSTED_KERNEL to obtain its JIT image, so that column says trusted
-    whatever the verifier said. The verifier's per-program verdict is in
-    loads.csv beside it, and it wins when present: a program whose load was
-    verified is verified. Without this, one failed load left the manifest with
-    no verified tier at all (04-isolation rebuild, 2026-11-15: 42,277 entries
-    all "trusted, unrecorded", link count verified 0).
+    BPF_F_TRUSTED_KERNEL to obtain its JIT image, which skips the verifier's
+    proof entirely (prepare_trusted_kernel), so a successful load there is a
+    label about the loan and not a verdict: loads.csv names it
+    `trusted_load_ok`. A `verified` row comes from a verify-only load, the
+    only load that asks the verifier, and it wins when present.
+
+    Without this, one failed load left the manifest with no verified tier at
+    all (04-isolation rebuild, 2026-11-15: 42,277 entries all "trusted,
+    unrecorded", link count verified 0).
 
     A subprogram (index != 0) has no loads.csv row of its own and takes the
     kernel's answer for its object.
@@ -115,7 +118,7 @@ def _collect(raw, output, native, tool, config, sites=None, constant_pools=None,
                                        load_tier='native', export_errno='', object='',
                                        reason='pipeline_bug_'+row['load_error']))
             continue
-        if row['tier'] not in ('verified', 'trusted', 'native') or (
+        if row['tier'] not in ('verified', 'trusted', 'trusted_load_ok', 'native') or (
                 (row['tier'] == 'native') != (int(row['load_error']) < 0)):
             raise RuntimeError('AOT load failed without a JIT verdict: '+str(row))
         if row['tier'] == 'native':

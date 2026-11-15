@@ -21,7 +21,8 @@ def test_export_errors_keep_the_function_native_and_report_it(tmp_path, error, e
     objects = tmp_path/'raw/run/objects'
     objects.mkdir(parents=True)
     (objects.parent/'export.rc.gz').write_bytes(gzip.compress(export_rc.encode()+b'\n'))
-    (objects/'loads.csv.gz').write_bytes(gzip.compress(b'function,tier,load_error,verified_error\nbody,trusted,0,-13\n'))
+    (objects/'loads.csv.gz').write_bytes(gzip.compress(
+        b'function,tier,load_error,verified_error,program\nbody,trusted,0,-13,entry\n'))
     (objects/'objects.csv.gz').write_bytes(gzip.compress(
         f'program,index,function,tier,error,file,bytes\nentry,0,body,1,{error},body.o,3\n'.encode()))
     (objects/'body.o.gz').write_bytes(gzip.compress(b'bad' if error != '14' else b'bad'))
@@ -60,7 +61,7 @@ def test_actual_jit_export_refusal_keeps_the_native_body(tmp_path, jit_error):
     raw = tmp_path/'raw/run';objects = raw/'objects';objects.mkdir(parents=True)
     (raw/'export.rc.gz').write_bytes(gzip.compress(b'0\n'))
     (objects/'loads.csv.gz').write_bytes(gzip.compress(
-        b'function,tier,load_error,verified_error\nbody,trusted,0,-13\n'))
+        b'function,tier,load_error,verified_error,program\nbody,trusted,0,-13,entry-0\n'))
     (objects/'objects.csv.gz').write_bytes(gzip.compress((
         'program,index,function,tier,error,file,bytes,jit_error\n'
         f'entry-0,0,body,1,95,,0,{int(jit_error)}\n').encode()))
@@ -330,7 +331,7 @@ def test_empty_export_requires_success_or_a_real_jit_verdict(tmp_path, tier, err
     (objects.parent/'export.rc.gz').write_bytes(gzip.compress(b'0\n'))
     (objects/'objects.csv.gz').write_bytes(gzip.compress(b'program,index,function,tier,error,file,bytes\n'))
     (objects/'loads.csv.gz').write_bytes(gzip.compress(
-        f'function,tier,load_error,verified_error\nbody,{tier},{error},-13\n'.encode()))
+        f'function,tier,load_error,verified_error,program\nbody,{tier},{error},-13,entry\n'.encode()))
     output = tmp_path/'output'
     if tier != 'native':
         with pytest.raises(PipelineBug):
@@ -357,6 +358,10 @@ def test_verified_verdict_survives_the_one_trusted_export_load():
     from tools.aot.export import exported_tier
     kernel_says_trusted = {'program': 'entry-3432', 'tier': '1'}
     assert exported_tier(kernel_says_trusted, {'entry-3432': {'tier': 'verified'}}) == 'verified'
+    # The image path's own success label is not a verdict: those loads carry
+    # BPF_F_TRUSTED_KERNEL, which skips the proof, so the kernel's answer for
+    # the object stands.
+    assert exported_tier(kernel_says_trusted, {'entry-3432': {'tier': 'trusted_load_ok'}}) == 'trusted'
     # A rejected program keeps the kernel's answer, and a subprogram (no row of
     # its own) takes its entry's object unchanged.
     assert exported_tier(kernel_says_trusted, {'entry-3432': {'tier': 'rejected'}}) == 'trusted'

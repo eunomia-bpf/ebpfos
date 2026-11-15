@@ -48,7 +48,7 @@ static int export_object(struct object *object, const char *directory,
 		if (entries[i].object != object) continue;
 		struct entry *attempt = &entries[entries[i].load_index];
 		fprintf(loads, "%s,%s,%d,%d,entry-%zu,%u,", entries[i].target,
-			verification_only ? (rc ? attempt->verified_error ? "rejected" : "load_infrastructure" : private_prototypes ? "prototype_pass" : diagnostic_arm ? "diagnostic_pass" : "verified") : rc ? object->native_error ? "native" : !attempt->automatic && attempt->verified_error ? "verified_load_failed" : "pipeline_bug" : entries[i].tier == BPF_PROG_TIER_VERIFIED ? diagnostic_arm ? "diagnostic_pass" : "verified" : "trusted",
+			verification_only ? (rc ? attempt->verified_error ? "rejected" : "load_infrastructure" : private_prototypes ? "prototype_pass" : diagnostic_arm ? "diagnostic_pass" : "verified") : rc ? object->native_error ? "native" : !attempt->automatic && attempt->verified_error ? "verified_load_failed" : "pipeline_bug" : "trusted_load_ok",
 			rc, attempt->verified_error, i, attempt->rejection_log_level);
    csv_text(loads, attempt->rejection ?: (verification_only ? attempt->verification : NULL));
    if (diagnostic_arm) { fputc(',', loads); csv_text(loads, entries[i].verification); }
