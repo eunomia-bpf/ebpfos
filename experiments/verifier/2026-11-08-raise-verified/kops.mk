@@ -308,6 +308,16 @@ kops-pool-preparation-controls: native tools $(T)/inputs/exporter/image_export
 	  --guest-results $(RAW)/kops-pool-preparation-$(KOPS_RUN) \
 	  runtime/tests/test_section_metadata_kvm.py::test_source_constant_pools_reach_the_image_link
 
+.PHONY: kops-binding-controls
+kops-binding-controls: $(T)/inputs/native.btf $(T)/inputs/exporter/image_export
+	PYTHONPATH=$(CURDIR) TMPDIR=/var/tmp \
+	  WK_NATIVE_SEQUENCE_CODEGEN=$(C)/bpf-codegen \
+	  KOP_BINDING_EXPORT_DRIVER=$(IN)/exporter/image_export \
+	  KOP_BINDING_CENSUS_UNIT=$(C)/census-unit RT_NATIVE_PAHOLE=$(T)/pahole \
+	  $(PYTHON) -m pytest -q --guest --kernel-image $(IN)/native.bzImage \
+	  --guest-results $(RAW)/kops-bindings-$(KOPS_RUN) \
+	  tools/aot/test_bind_koperations.py::test_rebound_operation_exports_and_executes
+
 $(T)/inputs/workloads/trusted-load: runtime/tests/trusted_load_check.c $(T)/build/tools/bpf/bpftool/libbpf/libbpf.a
 	mkdir -p $(dir $@)
 	clang-18 -O2 -static \

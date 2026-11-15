@@ -76,6 +76,21 @@ KOperation semantics change, a guest reproduction of phobos's load error, or
 a new verified count. The actual missing-descriptor branch remains unresolved;
 fixed controls are queued as job 625 before any subsequent kernel publication.
 
+Job 625 completed on `0c66f6c822`: the sole Native base updated successfully
+in 420 seconds, followed by the real KVM source controls in 154 seconds.
+All 38 outcomes matched their expectations (18 verified, 20 rejected).
+The receipt is `raw/verified-source-controls-20261115T004100Z/receipt.json`;
+step logs are `raw/steps-kops-will-pinned-base-20261115/`. This confirms the
+fixed control sample on the current verifier base, not a whole-image verdict
+or a new AOT boot.
+
+The existing `test_rebound_operation_exports_and_executes` now has the scoped
+`kops-binding-controls` tree target. It captures the guest's own BTF, rebinds
+a retained operation call with the production emitter, and checks its real
+export and execution against the Native fixture. Its prerequisites refresh
+the detached BTF through the existing make edge. It introduces no new test,
+loader, admission rule, or image build.
+
 Historical retirement checkpoint, superseded by the restoration above: the
 operator had replaced the KOperation approach with the unmodified external kprog tool. All old-model admission gains below are withdrawn
 as current coverage claims; every historical table and raw result remains.
