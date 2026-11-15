@@ -22,6 +22,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -78,12 +79,82 @@ def record_inputs(tree, output, cpus, extra=()):
         stream.write('\n')
 
 
+def boot_diagnostic(tree, output, image, timeout):
+    """Observe stopped KVM CPUs before QEMU exits after an early shutdown."""
+    from tools.kvm_guest.memory import QMP
+    record_inputs(tree, output, 4, extra=(image,))
+    stop = threading.Event()
+    report = dict(image=str(image), diagnostic_only=True, statuses=[])
+    with tempfile.TemporaryDirectory(prefix='boot-observer-', dir='/var/tmp') as control:
+        socket = Path(control)/'control'
+
+        def observe():
+            qmp = None
+            try:
+                while not stop.wait(.05):
+                    try:
+                        qmp = QMP(socket)
+                        break
+                    except OSError:
+                        pass
+                if qmp is None:
+                    return
+                started = time.monotonic()
+                previous = None
+                while not stop.wait(.05):
+                    state = qmp.command('query-status')
+                    if state != previous:
+                        report['statuses'].append(dict(seconds=time.monotonic()-started,
+                                                       **state))
+                        previous = state
+                    if state['status'] in ('shutdown', 'guest-panicked', 'internal-error', 'io-error'):
+                        report['stopped_state'] = state
+                        for name, command in (('registers', 'info registers -a'),
+                                              ('cpus', 'info cpus'),
+                                              ('instructions', 'x /16i $pc')):
+                            report[name] = qmp.command('human-monitor-command',
+                                                      {'command-line': command})
+                        (output/'stopped-cpus.json').write_text(json.dumps(report, indent=2)+'\n')
+                        try:
+                            qmp.command('quit')
+                        except (OSError, RuntimeError):
+                            pass
+                        break
+            except (OSError, RuntimeError) as error:
+                report['observer_error'] = str(error)
+            finally:
+                if qmp is not None:
+                    qmp.close()
+
+        observer = threading.Thread(target=observe, daemon=True)
+        observer.start()
+        try:
+            guest(output/'staging', output, image, {},
+                  '/bin/busybox cat /proc/version > /output/version\n', 'boot',
+                  memory_mib=2048, cpus=4, timeout_seconds=timeout,
+                  kernel_args='earlycon=uart,io,0x3f8,115200 loglevel=8',
+                  extra_qemu_args=('-no-shutdown', '-qmp', f'unix:{socket},server=on,wait=off',
+                                   '-d', 'int,cpu_reset,guest_errors', '-D', str(output/'qemu.log')))
+            report['guest_completed'] = True
+        except RuntimeError as error:
+            report.update(guest_completed=False, guest_error=str(error))
+        finally:
+            stop.set()
+            observer.join(timeout=30)
+    (output/'boot-diagnostic.json').write_text(json.dumps(report, indent=2)+'\n')
+    print(json.dumps(report))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--image', choices=('native', 'aot'), required=True)
-    parser.add_argument('--workload', choices=sorted([*LOOPS,'nginx']), required=True)
+    parser.add_argument('--workload', choices=sorted([*LOOPS,'nginx']))
+    parser.add_argument('--boot-diagnostic', action='store_true',
+                        help='capture an early shutdown through the shared QMP observer')
+    parser.add_argument('--kernel-image', type=Path,
+                        help='explicit image for the untimed boot diagnostic')
     parser.add_argument('--count', type=int, help='loop count; nginx uses timed seconds (default120)')
     parser.add_argument('--applications',type=Path,help='shared static bundle for nginx')
     parser.add_argument('--cpus',default='0-3')
@@ -96,6 +167,10 @@ def main():
     tree = args.tree.resolve()
     args.out.mkdir(parents=True, exist_ok=True)
     image = tree/'inputs'/(args.image+'.bzImage')
+    if args.boot_diagnostic:
+        return boot_diagnostic(tree, args.out, (args.kernel_image or image).resolve(), args.timeout)
+    if args.workload is None:
+        parser.error('--workload is required for workload attribution')
     subprocess.run(['taskset','-cp',args.cpus,str(__import__('os').getpid())],check=True,stdout=subprocess.DEVNULL)
     count = args.count or {'fork': 300000, 'pread': 300, 'nginx':120}[args.workload]
     files={'low-level':tree/'inputs/workloads/low-level'}

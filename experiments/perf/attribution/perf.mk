@@ -56,5 +56,4 @@ PERF_BOOT_IMAGE ?= $(T)/raw/aot-candidate/aot.bzImage
 PERF_BOOT_INITRD ?= $(T)/raw/aot-candidate-boot/candidate-boot-guest/initramfs.gz
 .PHONY: perf-boot-diagnostic
 perf-boot-diagnostic:
-	mkdir -p $(T)/raw/attribution/$(PERF_RUN)/boot
-	$(PYTHON) -m tools.kvm_guest --timeout 90 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 2048 -kernel $(PERF_BOOT_IMAGE) -initrd $(PERF_BOOT_INITRD) -append 'console=ttyS0 earlyprintk=serial,ttyS0,115200 earlycon=uart,io,0x3f8,115200 loglevel=8 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init rootfstype=ramfs' -nographic -no-reboot -d int,cpu_reset,guest_errors -D $(T)/raw/attribution/$(PERF_RUN)/boot/qemu.log > $(T)/raw/attribution/$(PERF_RUN)/boot/serial.log 2>&1
+	$(PYTHON) experiments/perf/attribution/run.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/boot --image aot --kernel-image $(PERF_BOOT_IMAGE) --boot-diagnostic --timeout 60
