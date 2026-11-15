@@ -735,3 +735,18 @@ Existing tools/eval/refusals.py already has refusal_histogram(census=...),
 but its main --tree path calls trusted_classes regardless of --census;
 connect that existing implementation rather than adding another tool if needed.
 No benchmark, paper, story, design or coverage definition changes.
+
+KOPS 2026-11-15 08:16 UTC: replacement proof jobs are now 715–718, all
+requested at published parent30f0e5e063/kernel ec59ec433. Job715 (16 GiB,
+after successful703) updates the sole Native verifier base and runs the
+unchanged fixed38 plus architecture25 controls. Its worker confirms that
+parent/kernel and Native rc0 in19s; control verdicts remain pending.
+716 (8 GiB) runs the147-form processor comparison after715;717 (8 GiB)
+loads the automatic four-opcode FSGSBASE source partition after715;
+718 (4 GiB) reads716's return traces. All four make dry-runs passed.
+Old706 failed;711–714 have empty worker logs and supply no proof. No old
+writer/reader was active at replacement submission. Further readers of the
+sole Native base should use715 as their producer dependency; no duplicate
+base build is needed. This closes already-committed work; the next family
+is selected from VERIFIED's current isolation verify-only histogram rather
+than the retained252 sample. No image/workload boot or benchmark change.
