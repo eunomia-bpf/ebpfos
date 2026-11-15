@@ -146,3 +146,7 @@ d33dba43bd,786,rep_prepared_intersection_movsq,81,,0,75,6,0,28,zero gains; no pr
 472adf7c1,will-652,bitstring_initial_controls,23,15,17,4,2,0,11,failed;twoactual-EACCESboundsrejectionsmissedbyreportparser;uninitializedandpointerstackcontrolsunexpectedlyadmitted;processor/sourcejobs653654neverran
 9fef5c859,will-655,report_diagnostic_host_control,1,1,1,0,0,0,8,existingpytestnodepassed;actualmessageclassificationcovered;hostonlynotCPUproof
 9fef5c859,will-655,native_stack_matcher_build,0,,,,,,18,failedcompile;stalebpf_reg_state.offmember;fixedsample/family/CPU/sourcechecksnotrun;656657DependencyFailed
+3fc7fd111,will-658,fixed_source_controls,38,18,18,20,0,0,77,pass;soleNativeupdate447seconds;pre-PERF-JIT-mergebase
+3fc7fd111,will-658,bitstring_related_controls,61,45,45,16,0,0,37,pass;bit23exchange10half16typed12allmatch;uninitialized/pointerstackandboundsnegativesreject
+3fc7fd111,will-659,bitstring_cpu_claims,133,,85,48,0,0,50,174080successfulNative-equalCPUcomparisons;8newforms2048samples each;30constrained61440returnscontained55unconstrained;0exclusions/invocation/memory/register/IRQfailures;pre-JIT-mergebase
+3fc7fd111,will-660,retained_bit_exchange_after,41,,3,38,0,0,94,3gainedagainst651;7pointer13offset1memory17otherremainingrefusals;retainedinputsonpre-JIT-mergebase;notimagecount

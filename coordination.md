@@ -429,3 +429,14 @@ rebased3f631dde3 also includes newly available JIT changes and needs a fresh
 single-base confirmation. No pre-merge CPU or subset result is relabeled as
 execution on the merged kernel. The operator's immediate publication request
 is fulfilled separately from that pending merged-base proof.
+
+KOPS pre-JIT-merge proofs complete on3fc7fd111:658 fixed38 and related61
+expectations all match; uninit/pointer stack negatives reject.659 has85normal
+admissions/48rejections,174080successfulNative-equal CPU comparisons,30constrained
+61440returnscontained55unconstrained,0exclusions or memory/register/IRQ errors.
+All8newforms passed2048comparisons each; prior77admissions preserved.660 same
+retained41cohort gains3verified (__put_unused_fd/init_rt_rq/__wait_on_bit_lock),
+38rejected,0incomplete/infra. Exactgeneratedtables/report committed. These are
+pre-merge observations, notimage totals. Canonical integrated3f631dde3/kernel
+andee4f4d744d/parent already published perLoop; its newPERFJITchanges require
+fresh merged-base proof before assigning these execution claims to that pin.

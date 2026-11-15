@@ -2019,3 +2019,45 @@ exact handoff and available-pin resolution are in coordination.md. Parent
 parent changes. This publication is recorded separately from a passed focused
 proof. The pointer-member build repair is committed for the next sole Native
 update and unchanged control expectations.
+
+Job 658 completed on `3fc7fd111`: the sole Native update took 447 seconds;
+fixed 38 expectations matched in 77 seconds; bit 23, exchange ten, halfword
+16 and typed-exchange 12 expectations all matched in another 37 seconds.
+These 61 operation controls give 45 verified and 16 rejected labels. The
+initialized stack positive passes; uninitialized and pointer-stack negatives
+reject. Actual `-EACCES` bounds refusals now receive their proper rejected
+labels. The generated bit receipt is `bitstring-controls-after-20261115.json`.
+
+Job 659 completed in 50 seconds: 133 processor forms, 85 normal admissions
+and 48 rejections. All eight new forms verified and each produced 2,048
+successful Native-equal comparisons. The six signed bit-string forms observed
+247 distinct indices spanning -128 through 127 and returned both carry values;
+all complete input-memory comparisons matched. The stack forms also matched
+Native. Across all 174,080 status-zero CPU comparisons, there were no invocation,
+Native, register, memory or interrupt-state failures and no excluded return
+value. The prior 77 admissions remain unchanged, including the repaired dword
+comparison. Thirty constrained forms contain all 61,440 observed returns; 55
+unconstrained forms receive no precision credit. Exact generated return labels
+are in `bitstring-claims-20261115.csv`; intermediate-state and full-family
+obligations remain open.
+
+Job 660 completed the same retained 41-definition cohort in 94 seconds:
+three verified, 38 rejected, no incomplete or infrastructure rows. The three
+gains are `__put_unused_fd`, `init_rt_rq`, and `__wait_on_bit_lock`. Remaining
+first failures comprise seven pointer-provenance, 13 offset-bound, one memory
+bound and 17 other/native-marker refusals. Exact generated verdicts are in
+`bit-exchange-after-20261115.csv`. They are retained-object labels, not a full
+Source-614 or image-matched count, and are not added to an image total.
+
+Raw captures for these three jobs are under `raw/steps-kops-will-bitstring-offset-*`,
+`raw/kops-fidelity-will-bitstring-offset-20261115/`,
+`raw/kops-will-bitstring-offset-soundness-20261115/`, and
+`raw/kops-bit-exchange-subset-will-bitstring-offset-20261115/`. They used the
+pre-PERF-JIT-merge Native base. The previously missing PERF source is now fetched
+through canonical `eb9a14fb7`; rebasing the pointer fix onto it yields
+`3f631dde3`, whose additional JIT changes are outside this run's execution
+scope. The loop requested publication before further work: that kernel was
+pushed first, then parent `ee4f4d744d`. The incoming unavailable CORE offset-fix
+pin and the decoded-offset-only resolution are documented in coordination.md.
+A fresh sole-base confirmation is required for the merged kernel; these
+pre-merge results are not relabeled as that confirmation.
