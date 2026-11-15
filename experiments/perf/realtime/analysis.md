@@ -93,6 +93,18 @@ base fragments provide no high-resolution-timer setting. The requested
 No kernel configuration, source policy or benchmark setting was changed to
 hide these limitations.
 
+The restored isolation Native pilot's own `cyclic.stderr.gz` explicitly says
+`WARN: High resolution timers not available`. In this kernel source,
+`include/linux/hrtimer.h` defines `hrtimer_resolution` as `LOW_RES_NSEC`
+when high-resolution timers are disabled; `kernel/time/posix-timers.c`
+returns that resolution, and `include/vdso/jiffies.h` derives it from the
+tick. At the recorded HZ=250 this is 4 ms. The approximately 250 Hz ROS
+state rate is consistent with that timer granularity, even though the
+manager successfully selects FIFO priority 50 and requests 1000 Hz. This
+does not explain the larger observed tails or identify their kernel cause.
+The fixed configuration and requested period stay in place; the requested
+1 kHz objective remains unachieved on the observed timer path.
+
 The primary result still needs a complete alternating ten-pair run with
 the owner-restored matching isolation base and image, and separate attribution.
 Job 1045 did not start: its dependency, CORE's isolation build/boot job 1035,
