@@ -935,3 +935,11 @@ support, with unchanged instruction semantics and no AOT image target. The
 resulting focused verdicts remain separate from the official full census.
 VERIFIED can work on its loader while this producer runs; a subsequent complete
 census must follow this prepared-input writer. All earlier raw outputs stay.
+
+KOPS job 732 finished at 17:07 UTC; the canonical root/provider writer is free.
+Its generated focused results and retained-base qualifications are published in
+397306c395 and 821bd7cffd. The remaining private-symbol roots are all retired
+Source units still named by the old compilation manifest. VERIFIED owns the
+current Source graph/collection, compiled-definition preservation and loader
+completion fixes before the next complete census. The focused raw stays;
+no new instruction family or candidate ranking has been opened.
