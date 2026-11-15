@@ -21,6 +21,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import shutil
 import sys
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -236,15 +237,25 @@ def main():
         bound_objects = {label: {Path(entry['object']).parent: Path(entry['object'])
                                   for entry in bound[label]}
                          for label in ('baseline', 'candidate')}
+        # The plan beside files.json names its object (image.tsv's first field,
+        # "object-0.o"), and the guest resolves that name beside the plan, so
+        # the published member must both carry that name and hold the bound
+        # text. A copy under the plan's own name does both without moving or
+        # deleting anything compile_proposal wrote.
         for label, work in (('baseline', baseline_work), ('candidate', candidate_work)):
+            published = work/'published'
+            published.mkdir(exist_ok=True)
             for name, path_in in packaged(work).items():
-                chosen = path_in
+                chosen = Path(path_in)
                 if name.endswith('.o'):
                     # files.json names a symlink beside the plan that points at
                     # the unit's object; the bound objects are keyed by the
                     # unit's own folder, so resolve before looking up.
-                    chosen = bound_objects[label].get(
-                        Path(path_in).resolve().parent, Path(path_in))
+                    chosen = bound_objects[label].get(chosen.resolve().parent, chosen)
+                    # copyfile rewrites the same file in place, so a rerun
+                    # needs no unlink and make still sees the new mtime.
+                    shutil.copyfile(chosen, published/Path(path_in).name)
+                    chosen = published/Path(path_in).name
                 packages[label][name + '-' + Path(path).name] = str(chosen)
         def objects(work):
             return disassembly(next(Path(path_in) for name, path_in
