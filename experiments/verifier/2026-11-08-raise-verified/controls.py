@@ -671,7 +671,7 @@ def refusal_class(tree, output, census, pattern, baseline=None, limit=0):
           'prepared entries:', len(lines), flush=True)
     reverify(tree, output, lines, baseline)
 
-def manifest_class(tree, output, pattern, limit=0):
+def manifest_class(tree, output, pattern, limit=0, timeout_seconds=600):
     """Reverify the definitions one refusal class holds in the current manifest.
 
     A class subset needs a "before" column, and will has no census of its own
@@ -698,13 +698,13 @@ def manifest_class(tree, output, pattern, limit=0):
         prepared_entries=len(lines)), indent=2)+'\n')
     print('Manifest class:', pattern, 'rows:', len(matched),
           'definitions:', len(selected), 'prepared entries:', len(lines), flush=True)
-    reverify(tree, output, lines, None,
+    reverify(tree, output, lines, None, timeout_seconds=timeout_seconds,
              before={row['function']: 'trusted' if row['tier'] != 'verified' else 'verified'
                      for row in manifest})
 
 
 
-def reverify(tree, output, lines, baseline, before=None):
+def reverify(tree, output, lines, baseline, before=None, timeout_seconds=600):
     """Load one prepared selection and compare it with the census baseline."""
     from tools.aot.prepare import pool_labels
     files = json.loads((tree/'inputs/prepared/export/files.json').read_text())
@@ -721,7 +721,8 @@ def reverify(tree, output, lines, baseline, before=None):
         '--run', str(output/'verification/guests'), '--output', str(output/'verification'),
         '--native', str(tree/'inputs/native.o'), '--objtool', str(tree/'build/tools/objtool/objtool'),
         '--config', str(tree/'kernel.config'), '--source-config', str(tree/'kernel.config'),
-        '--jobs', str(os.cpu_count() or 1), '--memory-mib', '2048', '--batch-size', '512'], check=True)
+        '--jobs', str(os.cpu_count() or 1), '--memory-mib', '2048', '--batch-size', '512',
+        '--timeout-seconds', str(timeout_seconds)], check=True)
     if before is None:
         before = {row['function']: row for row in csv.DictReader((Path(baseline)/'entries.csv').open())}
     prior = {name: (row.get('status', 'absent') if isinstance(row, dict) else row)
@@ -1057,6 +1058,8 @@ def main():
     parser.add_argument('--manifest-class',
                         help='refusal pattern; select its definitions from the current export manifest')
     parser.add_argument('--manifest-limit', type=int, default=0)
+    parser.add_argument('--guest-timeout', type=int, default=600,
+                        help='seconds one verify-only guest may run before it is torn down')
     parser.add_argument('--literal-group', type=Path, nargs='+')
     parser.add_argument('--baseline', type=Path)
     parser.add_argument('--field-rank', type=int, default=0)
@@ -1104,7 +1107,7 @@ def main():
         return
     if args.manifest_class:
         manifest_class(args.tree.resolve(), args.output.resolve(), args.manifest_class,
-                       args.manifest_limit)
+                       args.manifest_limit, args.guest_timeout)
         return
     if args.jit_tier_bytes:
         jit_tier_bytes(args.tree.resolve(), args.output.resolve(), args.jit_tier_bytes)

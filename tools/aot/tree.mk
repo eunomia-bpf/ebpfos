@@ -487,6 +487,7 @@ verified-manifest-class:
 	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
 	  --tree $(T) --manifest-class "$(REFUSAL_PATTERN)" \
 	  $(if $(REFUSAL_LIMIT),--manifest-limit $(REFUSAL_LIMIT),) \
+	  $(if $(GUEST_TIMEOUT),--guest-timeout $(GUEST_TIMEOUT),) \
 	  --output $(RAW)/verified-manifest-class-$(REFUSAL_NAME)-$$(date -u +%Y%m%dT%H%M%SZ)
 
 
