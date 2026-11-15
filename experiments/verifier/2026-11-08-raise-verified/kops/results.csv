@@ -188,3 +188,4 @@ ec59ec433,will-715,fsgsbase_arch_controls,25,14,14,11,0,0,4,allmatch;old16unchan
 ec59ec433,will-716,fsgsbase_cpu_properties,147,,99,48,0,0,49,202752Native-equalCPUstatus0comparisons;5newforms2048actualpropertypasses each;0skipsorviolations;allold142statusesunchanged
 ec59ec433,will-717,retained_fsgsbase_after,4,,4,0,0,0,8,4gains;automaticopcodepartition;notimagecount
 ec59ec433,will-718,fsgsbase_return_traces,147,,,,,,2,30contained58unconstrained11prunedunsupported48rejected;0exclusionsamongunprunedtraces;retained716analysis
+ec59ec433,will-719,normal_census_report_controls,2,,,,,,5,2existingpytestcontrolsPASS1.17seconds;explicitcensuswinsconflictingimageloads;hostonlynotKVMexecution

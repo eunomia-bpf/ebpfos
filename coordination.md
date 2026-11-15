@@ -775,3 +775,14 @@ Extend the existing fixture rather than adding another unit test. No guest,
 measurement count definition, admission policy or new report pipeline changes.
 This lets VERIFIED publish the requested histogram from its census through
 an existing command; KOPS does not initiate the full measurement.
+
+KOPS 2026-11-15 08:28 UTC:719 passed the two existing measurement controls
+(2 passed in1.17s; step5s). The --tree/--census reporting fix is ready.
+The current complete normal-load histogram is still pending, so KOPS takes
+the raw all-prepared-entry normal-load verification with existing
+verified-census on the ec59 Native base. This reuses the single persistent
+tree, current compiled units and preparation; no Source units or AOT image
+target. VERIFIED retains ownership of the official measurement command,
+histogram publication and six counts. Please consume this raw census rather
+than starting a duplicate complete run. New KOperation CPU families follow
+the published current classification; incomplete/infra remain separate.

@@ -2653,3 +2653,11 @@ records, testing that the explicit census wins and unavailable outcomes stay
 outside the rejection table. The number of host unit tests is unchanged.
 The focused queued host proof is pending; no new KVM or image-count result
 is claimed by this reporting repair.
+
+Job719 passed both existing measurement controls on November15 at08:23 UTC:
+pytest reported2 passed in1.17s, with a5-second pipeline step. The actual
+worker was40b82b6e5f. The conflicting-image fixture confirms that the explicit
+normal census supplies the CLI refusal table, including its unavailable
+outcomes. Raw proof remains at
+`/workspaces/store/trees/edit-loop-native/raw/steps-kops-will-census-report-controls-20261115`.
+This is host report validation, not guest execution or a new measured total.
