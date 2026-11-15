@@ -27,6 +27,7 @@ sys.path.insert(0, str(ROOT))
 from experiments.perf.attribution.applications import SETUP, require_static_binary
 from experiments.perf.attribution.run import record_inputs
 from tools.kvm_guest import guest
+from tools.kvm_guest.observation import JitObservation
 from tools.kvm_guest.rip_sampler import sample_rips, symbols_of
 from tools.aot.compare_bodies import functions as image_functions
 
@@ -50,6 +51,27 @@ wait "$worker"
 status=$?
 /bin/busybox cat /proc/uptime > /output/database-end.uptime
 exit "$status"
+'''
+
+
+JIT_BEGIN = '''bb=/bin/busybox
+$bb stty -F /dev/ttyS0 raw -echo
+$bb cat /proc/self/cgroup > /output/witness-controller.cgroup
+set -- $($bb awk -F '\t' '$1 == "jit" && $2 == "filemap_fault" { print $3, $4, $5; exit }' /output/database.txt)
+if [ "$#" -ne 3 ]; then
+ echo 'JIT metadata unavailable' > /output/witness-error
+ exit 125
+fi
+$bb printf 'USECASE_JIT_BEGIN 0 database %s %s %s filemap_fault %s\\n' "$1" "$2" "$3" "$$" > /dev/ttyS0
+read -r reply < /dev/ttyS0
+[ "$reply" = USECASE_JIT_GO ] || exit 125
+'''
+JIT_END = '''/bin/busybox printf 'USECASE_JIT_DONE\\n' > /dev/ttyS0
+read -r reply < /dev/ttyS0
+[ "$reply" = USECASE_JIT_RELEASE ] || exit 125
+/bin/busybox printf 'USECASE_JIT_CLOSE\\n' > /dev/ttyS0
+read -r reply < /dev/ttyS0
+[ "$reply" = USECASE_JIT_CLOSED ] || exit 125
 '''
 
 
@@ -364,11 +386,19 @@ def policy_source(original, sync_only=False):
     return changed
 
 
-def prepare_policy(tree, run, image, sync_only=False):
+def prepare_policy(tree, run, image, sync_only=False, jit_witness=False):
     """Compile a policy candidate and its original using the shared proposal path."""
     from tools.aot.outputs import write_if_changed
     from runtime.link.source_proposal import prepare as compile_proposal
     from runtime.link.image import prepare as package
+    if jit_witness:
+        # Reuse this image's existing original object. No policy variant,
+        # recompilation or alternative image is needed for a call witness.
+        entries = json.loads((tree/'inputs/prepared/entries.json').read_text())
+        original = [entry for entry in entries if entry['target'] == 'filemap_fault']
+        package(original, tree/'inputs/usecases/application-execution-witness/package')
+        print('Prepared the current original filemap_fault for an untimed execution witness.')
+        return
     work = proposal_work(tree, sync_only)
     raw = tree/'raw/usecase-applications'/run
     work.mkdir(parents=True, exist_ok=True)
@@ -464,6 +494,8 @@ def measure_application(a, loader=None):
         files[path.name] = path
     worker = out/'database-worker.sh'
     worker_script = DATABASE_WORKER
+    if getattr(a, 'jit_witness', False):
+        worker_script = JIT_BEGIN + worker_script.replace('exit "$status"\n', JIT_END+'exit "$status"\n')
     if a.case == 'q3':
         worker_script = worker_script.replace('/usr/local/bin/ycsb -run', '/data/ycsb -run')
     if getattr(a, 'profile_kernel', False):
@@ -483,6 +515,8 @@ def measure_application(a, loader=None):
         work = proposal_work(a.tree, getattr(a, 'sync_only', False))
         package = (work/('aot-'+a.policy)/'package' if a.image == 'aot' else
                    work/('original/package' if a.policy == 'original' else 'package'))
+        if getattr(a, 'jit_witness', False):
+            package = a.tree/'inputs/usecases/application-execution-witness/package'
         files.update({'candidate/'+p.name: p.resolve() for p in package.iterdir() if p.is_file()})
     script = launch(a.case, a.duration, a.observe_files, a.read_ahead_kb, a.policy, getattr(a, "profile_kernel", False))
     (out/'launch.sh').write_text(script)
@@ -505,6 +539,35 @@ def measure_application(a, loader=None):
                   on_serial=callback, retire_staging=True)
         if getattr(a, 'profile_kernel', False):
             profile_application(out, a.duration, boot, a.tree/'inputs'/(a.image+'.vmlinux'))
+        elif getattr(a, 'jit_witness', False):
+            with tempfile.TemporaryDirectory(prefix='usecase-jit-', dir='/var/tmp') as control:
+                observer = JitObservation(Path(control)/'gdb', out)
+                pending = bytearray()
+
+                def observe(process, data):
+                    pending.extend(data)
+                    while b'\n' in pending:
+                        line, _, rest = pending.partition(b'\n')
+                        pending[:] = rest
+                        line = line.decode(errors='replace').strip()
+                        line = line[line.find('USECASE_JIT_'):] if 'USECASE_JIT_' in line else line
+                        reply = None
+                        if line.startswith('USECASE_JIT_BEGIN '):
+                            observer.begin(line.split()[1:])
+                            reply = b'USECASE_JIT_GO\n'
+                        elif line == 'USECASE_JIT_DONE':
+                            observer.end()
+                            reply = b'USECASE_JIT_RELEASE\n'
+                        elif line == 'USECASE_JIT_CLOSE':
+                            observer.close()
+                            reply = b'USECASE_JIT_CLOSED\n'
+                        if reply:
+                            process.stdin.write(reply)
+                            process.stdin.flush()
+                try:
+                    boot(('-gdb', f'unix:{observer.path},server=on,wait=off'), observe)
+                finally:
+                    observer.save()
         else:
             boot()
         return summarize_application(a)
@@ -543,7 +606,8 @@ def summarize_application(a):
         metrics += [('kernel','policy_variant','sync-only' if getattr(a,'sync_only',False) else 'readaround','configuration')]
     application_series(raw, out, a.case)
     profiled = (out/'kernel-profile.json').is_file()
-    report = out/('diagnostic.csv' if a.observe_files or profiled else 'baseline.csv')
+    witnessed = getattr(a, 'jit_witness', False)
+    report = out/('diagnostic.csv' if a.observe_files or profiled or witnessed else 'baseline.csv')
     with report.open('w') as stream:
         w=csv.writer(stream);w.writerow(('case','image','policy','application','metric','value','unit'))
         w.writerows((a.case,a.image,a.policy or 'unpublished',*row) for row in metrics)
@@ -557,6 +621,7 @@ def summarize_application(a):
           ', publication scope=database cgroup when a policy is selected.')
     if a.observe_files: print('File tracing enabled: diagnostic rates include observer overhead.')
     if profiled: print('Kernel RIP sampling enabled: diagnostic rates include observer overhead.')
+    if witnessed: print('Debugger execution witness enabled: all rates are untimed diagnostics.')
     print(report.read_text())
     return receipt
 
@@ -636,8 +701,11 @@ def main():
                    help='untimed diagnostic: capture existing filemap/readahead tracepoints')
     p.add_argument('--verify-only', action='store_true',
                    help='witness: normal proof through the existing exporter, no publication')
-    p.add_argument('--profile-kernel', action='store_true',
-                   help='diagnostic: sample an overlap prefix via the existing QMP sampler')
+    observation = p.add_mutually_exclusive_group()
+    observation.add_argument('--profile-kernel', action='store_true',
+                             help='diagnostic: sample an overlap prefix via the existing QMP sampler')
+    observation.add_argument('--jit-witness', action='store_true',
+                             help='untimed original-body call witness using the current prepared object')
     p.add_argument('--records', type=int, default=2000000)
     p.add_argument('--operations', type=int, default=2000000)
     p.add_argument('--duration', type=int, default=60)
@@ -645,10 +713,15 @@ def main():
                    help='existing device readahead control, applied before files open')
     p.add_argument('action', nargs='?', choices=('prepare', 'measure', 'witness', 'summarize'), default='measure')
     a = p.parse_args()
+    if a.jit_witness:
+        a.policy = 'original'
     if a.action == 'prepare':
-        prepare_policy(a.tree, a.run, a.image, a.sync_only)
+        prepare_policy(a.tree, a.run, a.image, a.sync_only, a.jit_witness)
         return
     if a.action == 'witness':
+        if a.jit_witness:
+            measure_application(a)
+            return
         (verify_policy if a.verify_only else witness_policy)(a)
         return
     if a.action == 'summarize':
