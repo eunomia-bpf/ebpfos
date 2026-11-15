@@ -18,7 +18,10 @@ tree=$(realpath "$1")
 raw=$(realpath "$2")
 trusted=${3:-}
 mkdir -p "$raw"
-cd "$(dirname "$0")/../../../../.."
+# Four levels up: native_abi -> tests -> componentizer -> tools -> repository.
+# conftest.py lives at the repository root and supplies --guest, so pytest has
+# to run from there.
+cd "$(dirname "$0")/../../../.."
 
 python3 - "$tree" "$raw" "$trusted" <<'PY'
 import json, sys
