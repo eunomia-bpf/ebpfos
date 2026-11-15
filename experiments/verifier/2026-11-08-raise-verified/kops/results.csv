@@ -207,3 +207,9 @@ c8d24aad1,will-739,source_width_memory_stage_control,,,,,,,35,make_rung_controlP
 c8d24aad1,will-740,source_width_memory_controls,,,,,,,33,PASSexistingpytest1in25.19secondsandrealmake_memorycontroller;Source8retryactive;hostcontrolonly;fixedKVMsample733unchanged
 c8d24aad1,will-740,current_source_width_retry,,,,,,,14506,PASSSourceandcanonicalcollection;8workers;15GiBactual20GiBdeclared;peakPSS9050470400;noaggregateexceed;741packagefollows;noverifiercount
 c8d24aad1,will-741,current_source_package,,,,,,,2674,FAILED2concurrentpackagewriters;load.tmp.bcabsentandinvalidtemporaryobject;peakPSS4996017152under6GiB;noaggregateexceed;rawretained;VERIFIED743solewriterretry;noverifierverdict
+c8d24aad1,will-744,compiled_source_ranking_control,,,,,,,30,PASSexistingtest1;compiledSourcecanrankwithoutcensus;noadmissioncount
+c8d24aad1,will-744,compiled_source_MC_inventory,,,,,,,52,PASS31690compileddefinitions;MOV5443largestsourceincidence;16MCworkers;overlappingfamilies;noverifiercount
+c8d24aad1,will-745,kprog_operation_input_driver,,,,,,,0,FAILEDmissingPyYAMLinthetestvenv;nooperationread;systemPythonretry746
+c8d24aad1,will-746,kprog_MOV_operation_inputs,,,,,,,12,PASS5443MOVsourcedefinitions5478actualrecords;3020translations2458unavailable;allproofcandidatestrusted;noverifiercount
+c8d24aad1,will-747,kprog_MOV_GS_address_counterexamples,,,,,,,17,PASSrealKVM11actualforms17records;176zeroGSagreements176nonzeroGSmismatches;unmodifiedkproglosesGSinput;zeroverifiedgain
+c8d24aad1,will-749,kprog_all_operation_inputs,,,,,,,0,FAILEDunquotedfamilyasteriskexpandedbyrecipeshell;nooperationread;retainedraw;quotedfollowup

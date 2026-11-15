@@ -1,0 +1,528 @@
+[
+  {
+    "form": 0,
+    "native_bytes": [
+      101,
+      72,
+      139,
+      50
+    ],
+    "instruction": {
+      "instruction": {
+        "addr": 0,
+        "raw": "mov    rsi,QWORD PTR gs:[rdx]",
+        "mnemonic": "mov",
+        "operands": [
+          "rsi",
+          "QWORD PTR gs:[rdx]"
+        ],
+        "reloc_symbol": null,
+        "reloc_target": null,
+        "sim_imm": null,
+        "end_addr": 4,
+        "stack_width": null,
+        "reloc_type": null,
+        "symbol_offset": 0,
+        "source_pointer": null,
+        "kernel_function": null
+      },
+      "encoded": {
+        "op": "X86_OP_MOV_LOAD",
+        "dst": "X86_RSI",
+        "src": "X86_RDX",
+        "flags": "X86_WIDTH_64",
+        "aux": "X86_MEM_AUX(X86_REG_NONE, 0)",
+        "imm": "0ULL"
+      },
+      "statement": "X86_SIM_L_EXEC_MOV_LOAD(X86_OP_MOV_LOAD, X86_RSI, X86_RDX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL)"
+    },
+    "owners": [
+      {
+        "id": "0_25875",
+        "offset": "1600",
+        "function": "find_get_block_common"
+      }
+    ]
+  },
+  {
+    "form": 1,
+    "native_bytes": [
+      101,
+      72,
+      139,
+      62
+    ],
+    "instruction": {
+      "instruction": {
+        "addr": 0,
+        "raw": "mov    rdi,QWORD PTR gs:[rsi]",
+        "mnemonic": "mov",
+        "operands": [
+          "rdi",
+          "QWORD PTR gs:[rsi]"
+        ],
+        "reloc_symbol": null,
+        "reloc_target": null,
+        "sim_imm": null,
+        "end_addr": 4,
+        "stack_width": null,
+        "reloc_type": null,
+        "symbol_offset": 0,
+        "source_pointer": null,
+        "kernel_function": null
+      },
+      "encoded": {
+        "op": "X86_OP_MOV_LOAD",
+        "dst": "X86_RDI",
+        "src": "X86_RSI",
+        "flags": "X86_WIDTH_64",
+        "aux": "X86_MEM_AUX(X86_REG_NONE, 0)",
+        "imm": "0ULL"
+      },
+      "statement": "X86_SIM_L_EXEC_MOV_LOAD(X86_OP_MOV_LOAD, X86_RDI, X86_RSI, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL)"
+    },
+    "owners": [
+      {
+        "id": "0_10736",
+        "offset": "0",
+        "function": "hw_breakpoint_exceptions_notify"
+      },
+      {
+        "id": "0_10736",
+        "offset": "456",
+        "function": "hw_breakpoint_exceptions_notify"
+      },
+      {
+        "id": "0_10736",
+        "offset": "912",
+        "function": "hw_breakpoint_exceptions_notify"
+      },
+      {
+        "id": "0_10736",
+        "offset": "1368",
+        "function": "hw_breakpoint_exceptions_notify"
+      },
+      {
+        "id": "0_6821",
+        "offset": "10792",
+        "function": "switch_mm_irqs_off"
+      }
+    ]
+  },
+  {
+    "form": 2,
+    "native_bytes": [
+      101,
+      73,
+      139,
+      54
+    ],
+    "instruction": {
+      "instruction": {
+        "addr": 0,
+        "raw": "mov    rsi,QWORD PTR gs:[r14]",
+        "mnemonic": "mov",
+        "operands": [
+          "rsi",
+          "QWORD PTR gs:[r14]"
+        ],
+        "reloc_symbol": null,
+        "reloc_target": null,
+        "sim_imm": null,
+        "end_addr": 4,
+        "stack_width": null,
+        "reloc_type": null,
+        "symbol_offset": 0,
+        "source_pointer": null,
+        "kernel_function": null
+      },
+      "encoded": {
+        "op": "X86_OP_MOV_LOAD",
+        "dst": "X86_RSI",
+        "src": "X86_R14",
+        "flags": "X86_WIDTH_64",
+        "aux": "X86_MEM_AUX(X86_REG_NONE, 0)",
+        "imm": "0ULL"
+      },
+      "statement": "X86_SIM_L_EXEC_MOV_LOAD(X86_OP_MOV_LOAD, X86_RSI, X86_R14, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL)"
+    },
+    "owners": [
+      {
+        "id": "0_8153",
+        "offset": "7272",
+        "function": "choose_new_asid"
+      }
+    ]
+  },
+  {
+    "form": 3,
+    "native_bytes": [
+      101,
+      73,
+      139,
+      57
+    ],
+    "instruction": {
+      "instruction": {
+        "addr": 0,
+        "raw": "mov    rdi,QWORD PTR gs:[r9]",
+        "mnemonic": "mov",
+        "operands": [
+          "rdi",
+          "QWORD PTR gs:[r9]"
+        ],
+        "reloc_symbol": null,
+        "reloc_target": null,
+        "sim_imm": null,
+        "end_addr": 4,
+        "stack_width": null,
+        "reloc_type": null,
+        "symbol_offset": 0,
+        "source_pointer": null,
+        "kernel_function": null
+      },
+      "encoded": {
+        "op": "X86_OP_MOV_LOAD",
+        "dst": "X86_RDI",
+        "src": "X86_R9",
+        "flags": "X86_WIDTH_64",
+        "aux": "X86_MEM_AUX(X86_REG_NONE, 0)",
+        "imm": "0ULL"
+      },
+      "statement": "X86_SIM_L_EXEC_MOV_LOAD(X86_OP_MOV_LOAD, X86_RDI, X86_R9, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL)"
+    },
+    "owners": [
+      {
+        "id": "0_2824",
+        "offset": "3408",
+        "function": "flush_tlb_func"
+      }
+    ]
+  },
+  {
+    "form": 4,
+    "native_bytes": [
+      101,
+      73,
+      139,
+      62
+    ],
+    "instruction": {
+      "instruction": {
+        "addr": 0,
+        "raw": "mov    rdi,QWORD PTR gs:[r14]",
+        "mnemonic": "mov",
+        "operands": [
+          "rdi",
+          "QWORD PTR gs:[r14]"
+        ],
+        "reloc_symbol": null,
+        "reloc_target": null,
+        "sim_imm": null,
+        "end_addr": 4,
+        "stack_width": null,
+        "reloc_type": null,
+        "symbol_offset": 0,
+        "source_pointer": null,
+        "kernel_function": null
+      },
+      "encoded": {
+        "op": "X86_OP_MOV_LOAD",
+        "dst": "X86_RDI",
+        "src": "X86_R14",
+        "flags": "X86_WIDTH_64",
+        "aux": "X86_MEM_AUX(X86_REG_NONE, 0)",
+        "imm": "0ULL"
+      },
+      "statement": "X86_SIM_L_EXEC_MOV_LOAD(X86_OP_MOV_LOAD, X86_RDI, X86_R14, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL)"
+    },
+    "owners": [
+      {
+        "id": "0_17382",
+        "offset": "0",
+        "function": "fixup_irqs"
+      },
+      {
+        "id": "0_17382",
+        "offset": "912",
+        "function": "fixup_irqs"
+      },
+      {
+        "id": "0_17464",
+        "offset": "704",
+        "function": "msi_set_affinity"
+      }
+    ]
+  },
+  {
+    "form": 5,
+    "native_bytes": [
+      101,
+      73,
+      139,
+      63
+    ],
+    "instruction": {
+      "instruction": {
+        "addr": 0,
+        "raw": "mov    rdi,QWORD PTR gs:[r15]",
+        "mnemonic": "mov",
+        "operands": [
+          "rdi",
+          "QWORD PTR gs:[r15]"
+        ],
+        "reloc_symbol": null,
+        "reloc_target": null,
+        "sim_imm": null,
+        "end_addr": 4,
+        "stack_width": null,
+        "reloc_type": null,
+        "symbol_offset": 0,
+        "source_pointer": null,
+        "kernel_function": null
+      },
+      "encoded": {
+        "op": "X86_OP_MOV_LOAD",
+        "dst": "X86_RDI",
+        "src": "X86_R15",
+        "flags": "X86_WIDTH_64",
+        "aux": "X86_MEM_AUX(X86_REG_NONE, 0)",
+        "imm": "0ULL"
+      },
+      "statement": "X86_SIM_L_EXEC_MOV_LOAD(X86_OP_MOV_LOAD, X86_RDI, X86_R15, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL)"
+    },
+    "owners": [
+      {
+        "id": "0_57",
+        "offset": "0",
+        "function": "__common_interrupt"
+      }
+    ]
+  },
+  {
+    "form": 6,
+    "native_bytes": [
+      101,
+      73,
+      139,
+      118,
+      248
+    ],
+    "instruction": {
+      "instruction": {
+        "addr": 0,
+        "raw": "mov    rsi,QWORD PTR gs:[r14-0x8]",
+        "mnemonic": "mov",
+        "operands": [
+          "rsi",
+          "QWORD PTR gs:[r14-0x8]"
+        ],
+        "reloc_symbol": null,
+        "reloc_target": null,
+        "sim_imm": null,
+        "end_addr": 5,
+        "stack_width": null,
+        "reloc_type": null,
+        "symbol_offset": 0,
+        "source_pointer": null,
+        "kernel_function": null
+      },
+      "encoded": {
+        "op": "X86_OP_MOV_LOAD",
+        "dst": "X86_RSI",
+        "src": "X86_R14",
+        "flags": "X86_WIDTH_64",
+        "aux": "X86_MEM_AUX(X86_REG_NONE, 0)",
+        "imm": "18446744073709551608ULL"
+      },
+      "statement": "X86_SIM_L_EXEC_MOV_LOAD(X86_OP_MOV_LOAD, X86_RSI, X86_R14, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 18446744073709551608ULL)"
+    },
+    "owners": [
+      {
+        "id": "0_8153",
+        "offset": "6816",
+        "function": "choose_new_asid"
+      }
+    ]
+  },
+  {
+    "form": 7,
+    "native_bytes": [
+      101,
+      76,
+      139,
+      42
+    ],
+    "instruction": {
+      "instruction": {
+        "addr": 0,
+        "raw": "mov    r13,QWORD PTR gs:[rdx]",
+        "mnemonic": "mov",
+        "operands": [
+          "r13",
+          "QWORD PTR gs:[rdx]"
+        ],
+        "reloc_symbol": null,
+        "reloc_target": null,
+        "sim_imm": null,
+        "end_addr": 4,
+        "stack_width": null,
+        "reloc_type": null,
+        "symbol_offset": 0,
+        "source_pointer": null,
+        "kernel_function": null
+      },
+      "encoded": {
+        "op": "X86_OP_MOV_LOAD",
+        "dst": "X86_R13",
+        "src": "X86_RDX",
+        "flags": "X86_WIDTH_64",
+        "aux": "X86_MEM_AUX(X86_REG_NONE, 0)",
+        "imm": "0ULL"
+      },
+      "statement": "X86_SIM_L_EXEC_MOV_LOAD(X86_OP_MOV_LOAD, X86_R13, X86_RDX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL)"
+    },
+    "owners": [
+      {
+        "id": "0_1390",
+        "offset": "0",
+        "function": "reevaluate_vector"
+      }
+    ]
+  },
+  {
+    "form": 8,
+    "native_bytes": [
+      101,
+      76,
+      139,
+      46
+    ],
+    "instruction": {
+      "instruction": {
+        "addr": 0,
+        "raw": "mov    r13,QWORD PTR gs:[rsi]",
+        "mnemonic": "mov",
+        "operands": [
+          "r13",
+          "QWORD PTR gs:[rsi]"
+        ],
+        "reloc_symbol": null,
+        "reloc_target": null,
+        "sim_imm": null,
+        "end_addr": 4,
+        "stack_width": null,
+        "reloc_type": null,
+        "symbol_offset": 0,
+        "source_pointer": null,
+        "kernel_function": null
+      },
+      "encoded": {
+        "op": "X86_OP_MOV_LOAD",
+        "dst": "X86_R13",
+        "src": "X86_RSI",
+        "flags": "X86_WIDTH_64",
+        "aux": "X86_MEM_AUX(X86_REG_NONE, 0)",
+        "imm": "0ULL"
+      },
+      "statement": "X86_SIM_L_EXEC_MOV_LOAD(X86_OP_MOV_LOAD, X86_R13, X86_RSI, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL)"
+    },
+    "owners": [
+      {
+        "id": "0_25875",
+        "offset": "1144",
+        "function": "find_get_block_common"
+      }
+    ]
+  },
+  {
+    "form": 9,
+    "native_bytes": [
+      101,
+      76,
+      139,
+      54
+    ],
+    "instruction": {
+      "instruction": {
+        "addr": 0,
+        "raw": "mov    r14,QWORD PTR gs:[rsi]",
+        "mnemonic": "mov",
+        "operands": [
+          "r14",
+          "QWORD PTR gs:[rsi]"
+        ],
+        "reloc_symbol": null,
+        "reloc_target": null,
+        "sim_imm": null,
+        "end_addr": 4,
+        "stack_width": null,
+        "reloc_type": null,
+        "symbol_offset": 0,
+        "source_pointer": null,
+        "kernel_function": null
+      },
+      "encoded": {
+        "op": "X86_OP_MOV_LOAD",
+        "dst": "X86_R14",
+        "src": "X86_RSI",
+        "flags": "X86_WIDTH_64",
+        "aux": "X86_MEM_AUX(X86_REG_NONE, 0)",
+        "imm": "0ULL"
+      },
+      "statement": "X86_SIM_L_EXEC_MOV_LOAD(X86_OP_MOV_LOAD, X86_R14, X86_RSI, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL)"
+    },
+    "owners": [
+      {
+        "id": "0_13364",
+        "offset": "0",
+        "function": "p4_pmu_set_period"
+      }
+    ]
+  },
+  {
+    "form": 10,
+    "native_bytes": [
+      101,
+      77,
+      139,
+      46
+    ],
+    "instruction": {
+      "instruction": {
+        "addr": 0,
+        "raw": "mov    r13,QWORD PTR gs:[r14]",
+        "mnemonic": "mov",
+        "operands": [
+          "r13",
+          "QWORD PTR gs:[r14]"
+        ],
+        "reloc_symbol": null,
+        "reloc_target": null,
+        "sim_imm": null,
+        "end_addr": 4,
+        "stack_width": null,
+        "reloc_type": null,
+        "symbol_offset": 0,
+        "source_pointer": null,
+        "kernel_function": null
+      },
+      "encoded": {
+        "op": "X86_OP_MOV_LOAD",
+        "dst": "X86_R13",
+        "src": "X86_R14",
+        "flags": "X86_WIDTH_64",
+        "aux": "X86_MEM_AUX(X86_REG_NONE, 0)",
+        "imm": "0ULL"
+      },
+      "statement": "X86_SIM_L_EXEC_MOV_LOAD(X86_OP_MOV_LOAD, X86_R13, X86_R14, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL)"
+    },
+    "owners": [
+      {
+        "id": "0_17382",
+        "offset": "456",
+        "function": "fixup_irqs"
+      }
+    ]
+  }
+]

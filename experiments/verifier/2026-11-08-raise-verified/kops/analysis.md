@@ -3035,3 +3035,61 @@ compiler or loader change for this orchestration failure and queues no
 duplicate retry. Raw evidence remains under
 `raw/steps-kops-source-width-package-retry-20261115/` and queue job 741.
 The full matched census and its verified count remain pending that package.
+
+## Source 740 instruction families and the kprog GS address input, 2026-11-15
+
+The coordinator withdrew the full-census and fixed-control-sample waiting
+conditions at 23:23 UTC. KOPS resumed family work beside packaging, reading
+740's committed producer outputs without writing `inputs/prepared/`.
+
+Question: which compiled Source families should run first, and does the
+unmodified kprog encoder retain the address input of their actual MOV-GS
+records? The setup is the retained `c8d24aad1` Native ELF and Source 740,
+kprog commit `1c76020b9c6a12b4fd6a5e4fa75ef23ebf34d722`, its own pinned libbpf
+headers, and the existing Native image in a 2,048 MiB, four-vCPU KVM guest.
+The existing measurement fixture was extended rather than adding a test node.
+
+| Step | Result | Seconds |
+| --- | --- | ---: |
+| 744: focused report fixture | 1 passed; compiled Source can rank without a census | 30 |
+| 744: retained Source MC inventory | 31,690 compiled definitions joined; 16 decode workers | 52 |
+| 744: pinned kprog installation | upstream tool retained, no source modification | 7 |
+| 745: operation-input reader | failed before reading units: test venv lacks PyYAML | 0 |
+| 746: same reader with system Python | 5,443 MOV-source definitions; 5,478 actual native records | 12 |
+| 747: actual MOV-GS byte comparisons | 11 forms, 17 retained records; zero-GS controls agree, nonzero-GS counterexamples | 17 |
+
+Source-family incidence puts MOV first (5,443), followed by INC (3,561), TRAP
+(3,185), DEC (2,927) and CALL (2,754). Families overlap, and these counts do
+not predict verified gains. Some source MOVs already lower to ordinary BPF;
+the next inventory therefore reads actual native records across every compiled
+unit before setting the subsequent proof order. The retained source ranking
+is `source740-family-ranking-20261115.csv`.
+
+The MOV-source reader produced 3,020 encoder translations and 2,458 unavailable
+translations. Every definition remains a trusted proof candidate in this
+intermediate table: an encoder result is neither an instruction-refinement
+proof nor a kernel load verdict. The reader exposed eleven distinct single
+MOV-GS load byte sequences, referenced by seventeen records. The unmodified
+encoder emits the same load statement with and without `gs:`; its statement
+has no GS-base input.
+
+Job 747 calls kprog's own native register wrapper and unmodified simulator
+statement for each of those actual byte sequences. Each form has sixteen
+valid-memory input states at GS base zero and sixteen at GS base 32. All 176
+zero-base comparisons agree, and all 176 nonzero-base comparisons differ in
+the resulting GPR state. Exact bytes, input ownership and emitted statements
+are retained in `source740-mov-gs-forms-20261115.json`; per-form observations
+are in `source740-mov-gs-observations-20261115.csv`. This is a concrete
+counterexample to using this unmodified kprog translation for indirect GS
+loads. It does not establish a fault in the kernel's separate current-CPU
+selection rule, which this experiment leaves unchanged.
+
+Limits: the observations compare GPR results on valid reads, not all flag,
+fault, memory-authority or concurrency states. They add zero verified
+definitions. A complete family proof and the matched normal-load census
+remain separate work. No compiler output, image, package, ordinary-code
+check, verifier rewrite protection or `coerce_reg_to_size` rule was changed.
+Raw outputs remain in `raw/kops-source-ranking-source740-20261115/`,
+`raw/kops-operation-inputs-source740-20261115/` and
+`raw/kops-segment-observations-source740-20261115/`, with the corresponding
+queued step logs and receipts.

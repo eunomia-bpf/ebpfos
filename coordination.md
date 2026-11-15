@@ -1012,3 +1012,14 @@ The heavy-group slot, job memory/disk protection and actual producer/consumer
 dependencies stay. KOPS takes the narrow compiled-Source reporting extension
 in `tools/eval/refusals.py` and its existing experiment make targets; it does
 not change VERIFIED's active package or census inputs.
+
+KOPS 744 completed the focused fixture and Source inventory; MOV is the
+largest source-incidence family (5,443 definitions). Job 746 read its actual
+native records through the unmodified pinned kprog encoder. Job 747 then
+ran eleven actual MOV-GS byte forms in the existing Native KVM guest: 176
+zero-GS controls agree, and 176 nonzero-GS observations differ because that
+kprog translation omits the GS input. These are counterexamples and proof
+scope, with zero verified gain; the kernel's GS rules stay unchanged. KOPS
+now inventories actual records across all 740 compiled units so later family
+priorities reflect remaining KOperations rather than source MOVs already
+lowered to ordinary BPF. It writes only its own raw evidence.
