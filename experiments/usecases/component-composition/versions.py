@@ -206,19 +206,28 @@ def main():
         updated, replaced, missing = splice(original, other, names, whole=args.whole_closure)
         entries, baseline_work = build(tree, out, path, names, original, 'baseline')
         entries, candidate_work = build(tree, out, path, names, updated, 'candidate')
-        # compile_proposal returns the packaged entries; each names its own
-        # object, so the pair and the comparison read those directly.
+        # compile_proposal writes one package per source file under
+        # <work>/prepared: files.json names every member the loader's plan
+        # references (image.tsv, functions.tsv, operations.tsv, frames), beside
+        # the objects themselves. The loader resolves a plan's relative names
+        # beside the plan, so the pair has to hand over that whole package and
+        # not only the object: with the object alone there is no image.tsv, the
+        # plan is empty and image-link loads 0 functions (measured 2026-11-15:
+        # scoped.py drycheck, loader.log "verified 0 trusted 0 native 0").
         def packaged(work):
-            return [Path(entry['object']) for entry in
-                    json.loads((work/'prepared/entries.json').read_text())]
-        kinds = {label: call_kinds(packaged(work)[0])
+            return json.loads((work/'prepared'/'files.json').read_text())
+        kinds = {label: call_kinds(next(Path(path_in) for name, path_in
+                                         in sorted(packaged(work).items())
+                                         if name.endswith('.o')))
                  for label, work in (('baseline', baseline_work),
                                       ('candidate', candidate_work))}
         for label, work in (('baseline', baseline_work), ('candidate', candidate_work)):
-            for path_in in packaged(work):
-                packages[label][path_in.name + '-' + Path(path).name] = str(path_in)
+            for name, path_in in packaged(work).items():
+                packages[label][name + '-' + Path(path).name] = str(path_in)
         def objects(work):
-            return disassembly(packaged(work)[0], out)
+            return disassembly(next(Path(path_in) for name, path_in
+                                    in sorted(packaged(work).items())
+                                    if name.endswith('.o')), out)
         base_code, cand_code = objects(baseline_work), objects(candidate_work)
         before_spans, after_spans = scan(original), scan(updated)
         for name in names:
