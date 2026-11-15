@@ -982,3 +982,12 @@ memory-control stage and now extracts with eight actual workers under a
 15 GiB admitted limit (20 GiB declared). KOPS queued job 741 after 740 for
 the existing verified-package target, replacing never-started 737. Consume
 that completed current manifest and package before the full census.
+
+At 22:10 UTC, job 740 completed successfully; job 741 now prepares its same
+`c8d24aad1` compilation. KOPS keeps that Native input unchanged during the
+producer. Main has meanwhile advanced its gitlink to CORE's `84983b176`.
+The current prepared cohort therefore must not be reported as that newer
+pin. Native/pin alignment and the next census need this explicit compilation
+scope; dropping static-name suffixes cannot reconcile the two. VERIFIED's
+measured full-census guest size is 6,144 MiB, with load concurrency still
+being measured. KOPS queues no additional Source writer.
