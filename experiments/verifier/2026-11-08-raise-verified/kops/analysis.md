@@ -1865,3 +1865,16 @@ Raw is under `raw/kops-fidelity-will-cmpxchg-dword-repair-20261115/` and
 `raw/kops-will-cmpxchg-dword-repair-soundness-20261115/`. This repairs the
 observed returned-value counterexample; intermediate-state and full-family
 obligations remain open. It adds no image-wide verification count or AOT boot.
+
+The next largest unvisited exact record group from job 628 has seven padded
+REP MOVSB definitions. Parallel host inspection of their retained records
+finds the same five-byte original stream, full-stream alternative CALL to
+`rep_movs_alternative` selected by inverted FSRM feature 580, and UACCESS local
+continuation. The current generic `native_seq_string_kop` already models this
+shape, including the selected resident CALL's instruction and exception-table
+semantics. There is no basis for adding another decoder or rule. None of these
+seven retained objects carries an explicit KOperation-ID call, so the observed
+Native-BTF ID drift is not an additional input defect for this subset. The
+existing string controls and an automatic MOVSB subset replay will locate its
+current first failures before any code change. These remain retained-object
+labels, separate from the complete Source-614 or phobos image cohorts.

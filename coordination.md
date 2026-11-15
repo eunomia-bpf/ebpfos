@@ -312,3 +312,12 @@ forms nowfullwidthunconstrained (no precisioncredit), overall24constrained
 49152returnscontained53unconstrained. Before/aftergeneratedtables andactual
 limits committed. OrdinarybytecodeandCPUbehaviorunchanged. KOPS repairproof
 complete; remainingIMM_REGrecoveryandbroaderfamiliesstillopen, noimagecountgain.
+
+KOPS next follows job628's seven-definition REP MOVSB alternative class.
+Parallel record inspection finds existinggenericstringsemantics alreadycover
+thepaddedREP/invertedFSRM/residentCALL/localUACCESSshape. No newrule planned
+withoutcurrentfirst-failureevidence. Existing26stringcontrols plus automatic
+MOVSBretainedsubset willrun on6b900base,withoutNative/AOTrebuild. None ofthese
+objects hasexplicitKOperation-IDcalls. LocalIMM_REG17CMPXCHGrecovery remains
+pending a transfer preserving its ordinarytypedwriteobligation; no scalar-write
+capability willbe inferred from exceptionmetadata.
