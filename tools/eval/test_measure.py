@@ -127,6 +127,26 @@ class Measurement(unittest.TestCase):
                                           sole_family_candidates=1, final_unspec_candidates=1)])
         self.assertEqual(template_ranks[0]['sole_family_candidates'], 1)
         self.assertEqual(template_ranks[0]['final_unspec_candidates'], 1)
+        # Retained compiled Source supplies proof priorities independently of
+        # a load census; failed compilation rows and absent forms stay distinct.
+        from tools.eval.refusals import assembly_template_report
+        with tempfile.TemporaryDirectory() as directory:
+            p = Path(directory)
+            document.update(unique_expansions=2, decode_workers=2,
+                            families=[dict(opcode='CLI', function_names=['first','second','admitted'])])
+            (p/'inline.json').write_text(json.dumps(document))
+            (p/'compilation.json').write_text(json.dumps([
+                dict(function='first', stage='compiled'),
+                dict(function='admitted', stage='compiled'),
+                dict(function='missing', stage='compiled'),
+                dict(function='second', stage='codegen')]))
+            receipt = assembly_template_report(p, p/'inline.json', None, p/'report',
+                                               compilation=p/'compilation.json')
+            self.assertEqual(receipt['compiled_definitions'], 3)
+            self.assertEqual(receipt['no_source_form'], 1)
+            self.assertIsNone(receipt['census'])
+            self.assertEqual(list(csv.DictReader((p/'report/family-ranking.csv').open())),
+                             [dict(family='CLI', definitions='2')])
 
     def test_current_aot_compiler_receipts_distinguish_backend_and_pipeline_failures(self):
         with tempfile.TemporaryDirectory() as directory:

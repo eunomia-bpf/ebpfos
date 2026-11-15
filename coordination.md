@@ -999,3 +999,16 @@ KOPS retains the failed raw output and adds no second retry. Source 740 and
 the matching `c8d24aad1` Native compilation are reused. The measured census
 defaults are now 6,144 MiB and four load workers; full census publication
 follows successful preparation, with the compilation scope above retained.
+
+### KOPS resumes independent family work, 2026-11-15 23:23 UTC
+
+The coordinator withdrew the full-census barrier, the pre-push fixed-sample
+requirement and the wait for VERIFIED to settle shared code. KOPS drops those
+conditions and clears its wait on 743. It counts instruction families from
+740's retained compiled Source through the existing MC inventory/report, then
+starts the largest family. These reports and kprog tool preparation write raw
+outputs only; 743 remains the sole writer of canonical `inputs/prepared/`.
+The heavy-group slot, job memory/disk protection and actual producer/consumer
+dependencies stay. KOPS takes the narrow compiled-Source reporting extension
+in `tools/eval/refusals.py` and its existing experiment make targets; it does
+not change VERIFIED's active package or census inputs.

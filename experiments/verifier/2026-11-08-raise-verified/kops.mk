@@ -322,6 +322,18 @@ kops-string-subset:
 kprog-linker:
 	$(PYTHON) -m tools.eval.whole_image.kprog --build-linker --tree $(T)
 
+.PHONY: kops-source-ranking kprog-install
+kops-source-ranking:
+	mkdir -p $(RAW)/kops-source-ranking-$(KOPS_RUN)
+	P_X86_INLINE_MC_REPORT=$(RAW)/kops-source-ranking-$(KOPS_RUN)/inline-mc.json JOBS=$(JOBS) opt-18 \
+	  -load-pass-plugin=$(C)/assembly.so -passes=p-x86-inline-mc-inventory,verify \
+	  -disable-output $(IN)/linked-ir.bc
+	$(PYTHON) -m tools.eval.refusals --tree $(T) \
+	  --inline-mc-report $(RAW)/kops-source-ranking-$(KOPS_RUN)/inline-mc.json \
+	  --compilation $(T)/units/compilation.json --out $(RAW)/kops-source-ranking-$(KOPS_RUN)
+kprog-install:
+	$(PYTHON) -m tools.eval.whole_image.kprog --archives $(RAW)/kprog-archives
+
 .PHONY: kops-pool-preparation-controls
 kops-pool-preparation-controls: native tools $(T)/inputs/exporter/image_export
 	PYTHONPATH=$(CURDIR) SECTION_CENSUS_COMPILER=$(C)/census-unit \
