@@ -442,7 +442,8 @@ verifier changes were merged in place as eb9a14fb73, preserving both histories;
 the JIT and packaging paths are unchanged from the focused controls. The kernel
 was then pushed before this lane's parent update. The sample above establishes
 297ba11e35, not a rerun of KOPS' later verifier change. Normal post-build
-controls and another export remain queued as 975 after CORE 974. Peer pushes
+controls and another export are queued as 983 after CORE's retry 982;
+974 failed in source extraction and dependent 975/976 never ran. Peer pushes
 had already published the earlier parent compiler chain before sample 979;
 that earlier publication must not be described as control-before-push. The
 next application measurements require a stable completed Native/AOT pair.
