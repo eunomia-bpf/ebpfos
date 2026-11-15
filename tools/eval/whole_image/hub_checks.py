@@ -460,21 +460,6 @@ def retain_scope_manifests(raw):
     if not path.is_file():return
     data=read(path);data.update(complete=False,scoped_complete=True)
     packed(path,data)
-    completed=[]
-    for candidate in folder.glob('wk-hubs-*.json.gz'):
-        saved=read(candidate)
-        if saved.get('scoped_complete'):completed.append((saved['observed_unix'],candidate))
-    # Analyses/extracts were pushed before these manifest references retire.
-    for _,candidate in sorted(completed)[:-2]:candidate.unlink()
-
-
-def retire_scope(raw):
-    # Publication/cleanup belongs to the live controller, not the measured
-    # compiler's frozen siblings installed on sys.path by scoped().
-    spec=importlib.util.spec_from_file_location('wk_hub_retention',ROOT/'tools/eval/whole_image/retention.py')
-    policy=importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(policy)
-    policy.retire_published_payload(raw,keep={'result.json.gz','hub-comparison.json.gz'})
 
 
 def exception_output(exception):
@@ -499,7 +484,6 @@ def check(revision,parent,kernel_build=None):
     pushed = publish(raw,revision,error)
     if pushed:
         retain_scope_manifests(raw)
-        retire_scope(raw)
     if error:raise RuntimeError('scoped check incomplete (evidence queued or published): '+error)
     return raw
 
@@ -514,7 +498,6 @@ def retire_ready_scopes():
                  if (ROOT/f'docs/history/wk-runs/{raw.name}.{suffix}').is_file()}
         if len(paths)==2 and published(ROOT,paths):
             retain_scope_manifests(raw)
-            retire_scope(raw)
 
 
 def watch(parent):
