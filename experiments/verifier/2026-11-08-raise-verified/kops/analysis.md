@@ -2779,3 +2779,20 @@ now present. The shared binding-tools step also builds the existing fixture
 producer with the census/backend targets, so C++ fixture compilation completes
 before the guest BTF capture. This preserves the current toolchain and tests;
 no compiler/verifier rule was relaxed, and726 supplies no operation execution.
+
+Job727 built the shared census/backend/fixture tools successfully in5 seconds.
+VERIFIED committed the exporter labels as d0daa5ee17 before this proof, so
+job728 used the committed host collector and rebuilt the current compiled
+driver. The complete mixed-namespace guest test passed in42.41 seconds
+(45-second step), worker0f2e677d2c and unchanged ec59 Native base. Both source
+modules start at32000 for different operations; pre-import normalization makes
+their target tables consistent, and the retained preparation table is
+`binding-merged-targets-20261115.csv`. Trusted export returned0, and both
+Native and linked-JIT execution returned0 with the expected scalar result.
+The raw target capture, export and execution are under
+`/workspaces/store/trees/edit-loop-native/raw/kops-bindings-will-merged-bindings-final-20261115/compiler-operation-bindings`.
+This closes the focused import-binding proof after the two fixture failures;
+it supplies no normal verifier admission or complete instruction-family claim.
+The next complete shared package pass reuses the compiled corpus and the
+new census tool. The full normal-load census and its official classification
+remain subsequent stages owned jointly with VERIFIED's publication command.
