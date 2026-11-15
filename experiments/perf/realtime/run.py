@@ -24,11 +24,12 @@ from experiments.perf.attribution.run import record_inputs
 from tools.kvm_guest import guest
 from tools.kvm_guest.memory import pin_vcpus
 from tools.kvm_guest.rip_sampler import sample_rips, symbolize
+from runtime.measure.native_trace import capture_start, capture_end, wakeup_context
 
 HERE = Path(__file__).resolve().parent
 
 
-def launch(config, seconds, tools_only=False, postgres_integrity=False):
+def launch(config, seconds, tools_only=False, postgres_integrity=False, traced=False):
     text = application_launch(('database',), 'postgres', config['warmup_seconds'], seconds, 1000000,
                               postgres_integrity=postgres_integrity)
     timed = next(line for line in text.splitlines()
@@ -49,6 +50,18 @@ echo $? > /output/stress.rc
 set -e
 echo CASE_REALTIME_END > /dev/console
 '''
+    if traced:
+        events = ('sched/sched_wakeup', 'sched/sched_switch',
+                  'timer/hrtimer_start', 'timer/hrtimer_expire_entry', 'timer/hrtimer_expire_exit',
+                  'irq/irq_handler_entry', 'irq/irq_handler_exit', 'irq/softirq_entry', 'irq/softirq_exit')
+        prepare_trace = capture_start(events, filters={
+            'sched/sched_wakeup': 'comm == "cyclictest"',
+            'sched/sched_switch': 'prev_comm == "cyclictest" || next_comm == "cyclictest"'},
+            stack_events=('sched/sched_wakeup',))
+        before = before.replace('echo CASE_REALTIME_START', prepare_trace+'echo CASE_REALTIME_START')
+        before = before.replace('--histogram=10000', '--histogram=10000 --breaktrace=10000 --tracemark')
+        after = after.replace('echo $? > /output/cyclic.rc',
+                              'echo $? > /output/cyclic.rc\n'+capture_end('latency'))
     # Preserve the existing database setup, warmup, timed client and shutdown.
     if tools_only:
         # The network rung omits POSIX interval timers. Bound this diagnostic
@@ -121,7 +134,7 @@ def execute(tree, output, image, config, seconds, files, script, sampled=False, 
     return rips
 
 
-def collect(tree, applications, output, image, config, seconds, sampled=False, tools_only=False, postgres_integrity=False):
+def collect(tree, applications, output, image, config, seconds, sampled=False, tools_only=False, postgres_integrity=False, traced=False):
     output.mkdir(parents=True, exist_ok=True)
     files = {} if tools_only else application_files(applications, ('database',), 'postgres',
                                 postgres_tools=('pg_amcheck',) if postgres_integrity else ())
@@ -129,7 +142,7 @@ def collect(tree, applications, output, image, config, seconds, sampled=False, t
         binary = applications/name
         require_static_binary(binary)
         files['usr/local/bin/'+name] = binary
-    script = launch(config, seconds, tools_only, postgres_integrity)
+    script = launch(config, seconds, tools_only, postgres_integrity, traced)
     rips = execute(tree, output, image, config, seconds, files, script, sampled,
                    timeout_seconds=30 if tools_only else None)
     run = output/'run'
@@ -154,6 +167,12 @@ def collect(tree, applications, output, image, config, seconds, sampled=False, t
         metrics['postgres_p99_ms'] = database['postgres.p99']['value']
         if postgres_integrity:
             metrics['postgres_integrity_rc'] = int(read(run, 'database-integrity.rc'))
+    if traced:
+        context = wakeup_context(run/'latency.trace.gz', 'cyclictest')
+        (output/'latency-context.json').write_text(json.dumps(context, indent=2)+'\n')
+        metrics.update(instrumented_trace=True, trace_stop_threshold_us=10000,
+                       trace_stop_triggered=bool(context['overrun_markers']),
+                       trace_marker_latencies_us=[row['latency_us'] for row in context['overrun_markers']])
     (output/'metrics.json').write_text(json.dumps(metrics, indent=2)+'\n')
     if postgres_integrity and metrics['postgres_integrity_rc']:
         raise RuntimeError('PostgreSQL integrity diagnostic failed; retained output: '+str(run))
@@ -294,7 +313,7 @@ def main():
     parser.add_argument('--run', required=True)
     parser.add_argument('--pilot-image', choices=('native', 'aot'), default='native')
     parser.add_argument('--pilot-sample', action='store_true')
-    parser.add_argument('phase', choices=('pilot', 'tools-pilot', 'integrity-pilot', 'ros2-pilot', 'ros2-load-pilot', 'ros2-report', 'pairs', 'attribute'))
+    parser.add_argument('phase', choices=('pilot', 'tools-pilot', 'integrity-pilot', 'ros2-pilot', 'ros2-load-pilot', 'ros2-report', 'pairs', 'attribute', 'trace'))
     args = parser.parse_args()
     config = json.loads((HERE/'config.json').read_text())
     raw = args.tree/'raw/realtime'/args.run
@@ -319,7 +338,8 @@ def main():
         pair = {}
         for image in arms:
             pair[image] = collect(args.tree, args.applications, raw/f'{cycle:02d}-{image}',
-                                  image, config, config['duration_seconds'], args.phase == 'attribute')
+                                  image, config, config['duration_seconds'], args.phase == 'attribute',
+                                  traced=args.phase == 'trace')
         rows.append(dict(cycle=cycle, native_max_us=pair['native']['max_latency_us'],
                          aot_max_us=pair['aot']['max_latency_us'],
                          gap_us=pair['aot']['max_latency_us']-pair['native']['max_latency_us'],
@@ -328,12 +348,15 @@ def main():
         with (raw/'pairs.csv').open('w', newline='') as stream:
             writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
             writer.writeheader(); writer.writerows(rows)
-    summary = dict(pairs=len(rows), instrumented=args.phase == 'attribute',
+    summary = dict(pairs=len(rows), instrumented=args.phase in ('attribute', 'trace'),
                    median_paired_max_ratio=statistics.median(row['ratio'] for row in rows),
                    median_paired_gap_us=statistics.median(row['gap_us'] for row in rows),
                    median_postgres_cost_ratio=statistics.median(row['postgres_cost_ratio'] for row in rows),
                    native_worst_us=max(row['native_max_us'] for row in rows),
                    aot_worst_us=max(row['aot_max_us'] for row in rows))
+    if args.phase == 'trace':
+        summary.update(trace_stop_threshold_us=10000,
+                       scope='separate event-traced diagnostic; control may stop on the first threshold crossing')
     (raw/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
     print(json.dumps(summary))
 
