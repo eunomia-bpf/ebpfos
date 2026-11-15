@@ -337,10 +337,12 @@ verified-census: verified-inputs
 	  --driver $(IN)/exporter/image_export --kernel-image $(IN)/native.bzImage \
 	  --run $(RAW)/$(if $(CENSUS_PRIVATE_PROTOTYPES),verified-private-prototypes,verified-census)-$$stamp/guests \
 	  --output $(RAW)/$(if $(CENSUS_PRIVATE_PROTOTYPES),verified-private-prototypes,verified-census)-$$stamp \
-	  --jobs $(JOBS) \
+	  --jobs $(JOBS) --memory-mib $(CENSUS_MEMORY_MIB) --load-jobs $(CENSUS_LOAD_JOBS) \
 	  --native $(IN)/native.o --objtool $(T)/build/tools/objtool/objtool \
 	  --config $(T)/kernel.config --source-config $(T)/kernel.config \
 	  --baseline-manifest $(IN)/export/manifest.json \
+	  $(if $(CENSUS_TIMEOUT),--timeout-seconds $(CENSUS_TIMEOUT),) \
+	  $(if $(CENSUS_VERIFIER_INPUTS),$(foreach f,$(CENSUS_VERIFIER_INPUTS),--verifier-input $(f)),) \
 	  $(if $(PREVIOUS_CENSUS),--previous-census $(PREVIOUS_CENSUS))
 
 .PHONY: verified-loop-controls verified-worker-controls verified-refusals
