@@ -2008,3 +2008,4 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-15 about 13:50Z: "????" (after the coordinator ended a turn with "这一轮到此结束" and no hourly check ran 09:36-13:36 UTC).
 - 2026-11-15 about 14:03Z, on the coordinator waiting for CORE's turn to end before a fresh session: "立刻换掉". Done at 14:04:47 UTC: the CORE loop, its running contributor turn and the watcher were killed by exact pid; the old session moved to CORE/contributor-sessions.until-20261115T1405; the loop restarted in a fresh session that reads the 2026-11-15 brief.
 - 2026-11-15 about 14:06Z: "旧的 todo 完全清理掉". The coordinator todo now holds only open items.
+- 2026-11-15 about 14:12Z, in the ModelOS session, for the three experiments (relayed by the ModelOS coordinator, verbatim, voice input): "通知3个实验去查查自己的定时非法". Read as "定时任务": check that each scheduled job is online and compliant; the eBPFOS check follows in this record.
