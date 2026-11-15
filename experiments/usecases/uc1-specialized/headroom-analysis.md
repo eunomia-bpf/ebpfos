@@ -36,8 +36,12 @@ Native (189.8 ms against 169.5 ms per 300 loops; JIT code is 24% of its busy sam
 The 14% is an upper bound from symbol shares, not a measured gain.
 
 ## Isolation configuration conclusion
-In this configuration the removable work (at most about 14%, realistically under 10%) is
-smaller than that whole image's compiled-code overhead (12%). The earlier
+For the observed 189.8/169.5 elapsed ratio, crossing Native requires saving
+more than 20.3 ms: 11.976% of Native time or 10.696% of compiled time.
+The approximately 14% Native busy-symbol upper bound is not smaller than
+that overhead; it is an optimistic limit whose fully removable fraction was
+not established. An improvement removing under 10% of Native time would
+still fall short in this observation. The earlier
 syscall-chain results, 1.048 against Native and about 0.95 against their own
 generic arm, did not cross Native. This whole-image cost does not determine
 the cost of replacing only a file method in a Native kernel. A configuration
@@ -110,3 +114,22 @@ the step log is
 Native-only job 568 is supporting evidence, not the denominator of this
 comparison. Both results precede VERIFIED's probe-load removal. No new
 specialization or normal-verifier acceptance is established here.
+
+## Application threshold on the last complete isolation cohort
+
+The completed ten-pair application cohort 883 reports nginx's median throughput
+cost `C = 1.163699`. For fixed work, a version starting from that whole compiled
+path must save more than `1 - 1/C = 14.067%` of its own elapsed time, equivalently
+increase its throughput by more than 16.370%, to cross that Native denominator.
+This is a required gain, not a measured specialization gain. The old 64-byte
+pread symbol shares describe a different workload and cannot supply nginx's
+removable fraction. A sparse file-operation replacement on Native instead
+needs its own matched generic denominator, as above.
+
+The November 15 attempt 967 retains nine pairs, then stops when a shared build
+replaces Native during pair ten. Its incomplete, interfered cohort does not
+lower this completed-cohort threshold or establish a repair speedup. Restored
+feature-disabled readiness passed, while allocator variants reduced only one
+static store on identical inputs. Address-model source/object controls are
+queued; elapsed savings remain unmeasured. The approved specialization still
+has to demonstrate its Native-first gain and correct selected/unselected files.
