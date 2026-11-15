@@ -4,10 +4,12 @@ The short Native pilot tests the workload plumbing. Pairs alternate boot order
 and retain every per-thread maximum; sampled attribution is a separate phase.
 """
 import argparse
+import ast
 import csv
 import gzip
 import json
 import os
+import re
 from pathlib import Path
 import statistics
 import subprocess
@@ -161,6 +163,37 @@ def collect(tree, applications, output, image, config, seconds, sampled=False, t
     return metrics
 
 
+def ros2_metrics(output, image):
+    """Read standard ROS tool outputs without replaying the guest workload."""
+    run = output/'run'
+    statuses = {}
+    for name in ('spawner', 'controller-manager', 'robot-description', 'controllers', 'command', 'position'):
+        path = run/(name+'.rc.gz')
+        statuses[name] = int(read(run, name+'.rc')) if path.is_file() else None
+    metrics = dict(image=image, workload='ros2_control', simulated_hardware=True,
+                   requested_update_rate_hz=1000, statuses=statuses, raw=str(output))
+    if (run/'controllers.txt.gz').is_file():
+        metrics['controllers'] = {fields[0]: fields[-1] for line in read(run, 'controllers.txt').splitlines()
+                                  if len(fields := line.split()) >= 3}
+    if (run/'position.txt.gz').is_file():
+        text = read(run, 'position.txt')
+        for line in text.splitlines():
+            if line.startswith('array('):
+                call = ast.parse(line, mode='eval').body
+                metrics['observed_joint_positions'] = ast.literal_eval(call.args[1])
+        lost = re.findall(r'total count:\s*(\d+)', text)
+        metrics['reported_lost_state_messages'] = max(map(int, lost), default=0)
+    if (run/'frequency.txt.gz').is_file():
+        text = read(run, 'frequency.txt')
+        metrics['reported_joint_state_rates_hz'] = list(map(float, re.findall(r'average rate:\s*([\d.]+)', text)))
+        gaps = re.findall(r'max:\s*([\d.]+)s', text)
+        metrics['max_reported_state_delivery_gap_ms'] = 1000*max(map(float, gaps), default=0)
+    text = read(run, 'controller-manager.txt')
+    periods = re.findall(r'loop took ([\d.]+) ms', text)
+    metrics['max_logged_overrun_loop_ms'] = max(map(float, periods), default=0)
+    return metrics
+
+
 def collect_ros2(tree, applications, output, image, config):
     output.mkdir(parents=True, exist_ok=True)
     files = ros2_runtime_files(applications)
@@ -177,6 +210,7 @@ export LD_LIBRARY_PATH="$(/bin/busybox cat /ros2-library-path)"
 export AMENT_PREFIX_PATH=/opt/ros/kilted
 export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
 export ROS_DOMAIN_ID=56
+export ROS_LOG_DIR=/output/ros-logs
 /bin/busybox ln -s python3.12 /usr/bin/python3
 echo '127.0.0.1 localhost' > /etc/hosts
 ulimit -l unlimited
@@ -208,17 +242,10 @@ echo $? > /output/robot-description.rc
 echo done > /output/done
 '''
     execute(tree, output, image, config, 2, files, script, timeout_seconds=90)
-    run = output/'run'
-    statuses = {name: int(read(run, name+'.rc')) for name in
-                ('spawner', 'controller-manager', 'robot-description')}
-    for name in ('controllers', 'command', 'position'):
-        path = run/(name+'.rc.gz')
-        statuses[name] = int(read(run, name+'.rc')) if path.is_file() else None
-    metrics = dict(image=image, workload='ros2_control', simulated_hardware=True,
-                   requested_update_rate_hz=1000, statuses=statuses, raw=str(output))
+    metrics = ros2_metrics(output, image)
     (output/'metrics.json').write_text(json.dumps(metrics, indent=2)+'\n')
-    if any(status != 0 for status in statuses.values()):
-        raise RuntimeError('ROS 2 startup/dataflow failed: '+str(statuses))
+    if any(status != 0 for status in metrics['statuses'].values()):
+        raise RuntimeError('ROS 2 startup/dataflow failed: '+str(metrics['statuses']))
     return metrics
 
 
@@ -229,11 +256,14 @@ def main():
     parser.add_argument('--run', required=True)
     parser.add_argument('--pilot-image', choices=('native', 'aot'), default='native')
     parser.add_argument('--pilot-sample', action='store_true')
-    parser.add_argument('phase', choices=('pilot', 'tools-pilot', 'ros2-pilot', 'pairs', 'attribute'))
+    parser.add_argument('phase', choices=('pilot', 'tools-pilot', 'ros2-pilot', 'ros2-report', 'pairs', 'attribute'))
     args = parser.parse_args()
     config = json.loads((HERE/'config.json').read_text())
-    os.sched_setaffinity(0, set(config['host_cpus']))
     raw = args.tree/'raw/realtime'/args.run
+    if args.phase == 'ros2-report':
+        print(json.dumps(ros2_metrics(raw/('pilot-'+args.pilot_image), args.pilot_image)))
+        return
+    os.sched_setaffinity(0, set(config['host_cpus']))
     raw.mkdir(parents=True, exist_ok=True)
     (raw/'config.json').write_text(json.dumps(config, indent=2)+'\n')
     if args.phase == 'ros2-pilot':
