@@ -2,11 +2,14 @@
 
 The 04-isolation configuration plus `configs/aot-per-object.config`, which sets
 `CONFIG_EBPFOS_AUTOBIND=n`. It is its own configuration because the fragment
-changes a compiled decision: per-object pointer units and the socket binding
-exist only with AUTOBIND off (`fs/inode.c`, `fs/dcache.c`, `fs/file_table.c`,
-`net/socket.c`), while per-task function views bind only with it on
-(`kernel/ebpfos/rule_tasks.c:61`). The two routes are exclusive today, so a run
-labelled 04-isolation would hide which one its numbers describe.
+changes a compiled decision in the image it measured: per-object pointer units
+and the socket binding existed only with AUTOBIND off (`fs/inode.c`,
+`fs/dcache.c`, `fs/file_table.c`, `net/socket.c`), while per-task function
+views bind only with it on (`kernel/ebpfos/rule_tasks.c:61`). That run's numbers
+describe the owner-boundary route alone. Since kernel commit "ebpfos: per-object
+publication compiles beside automatic binding" both routes compile in one image,
+so a later 04-isolation image holds both and this fragment is a route selector,
+not a precondition.
 
 Built in place by the one build path; no candidate stage and no second image
 (operator, 2026-11-15: one image at any time). Boot log and receipt:
