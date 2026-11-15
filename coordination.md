@@ -502,3 +502,12 @@ is preserved. Same4sourcecandidates/1retained,other3notloaded. Kerneldbbe4b477
 andparentda3dbd93cf alreadypublished after668fixed38pass. VERIFIED can consume
 these focusedlabels; fullimagecounts and exactphobosmatchedcohort remainowner
 measurement work. No AOT image or workload boot from KOPS.
+
+KOPS is consolidating the completed semantics batch on the original252retained
+native-marker cohort through the existing kops-export-recovery cohort reader.
+Only an optional KOPS_COHORT recipe input is added; default export recovery
+unchanged. Existing prepared compiled objects/current Native base are reused,
+no Source build, no image boot, no paper/design/benchmark change. The output
+is per-definition verification labels for VERIFIED, with absent109original
+manifest entries explicitly outside scope. Remaining native first failures
+will be decoded through the existing kops-native-records target.

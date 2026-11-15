@@ -2175,3 +2175,14 @@ in this partition and receive no load verdict. Raw data is preserved under
 All use kernel `dbbe4b477`; the earlier fixed-38 confirmation is job 668.
 These are focused verifier and CPU guests; no AOT workload boot or image-wide
 number is implied. Actual-fault CPU and complete family obligations stay open.
+
+The timestamp, safe-MSR, scalar-load, bit-string and local-RMW-recovery batch
+now has its focused control and bounded processor results. The existing
+`kops-export-recovery` target accepts an optional `KOPS_COHORT` input, retaining
+its original export receipt default. This reuses the existing cohort reader
+for the initial 252 retained definition rows and their original census, so a
+single verify-only confirmation can consolidate their current labels without
+creating another pipeline or rebuilding Source. A subsequent native-record
+report will attribute actual remaining first failures. The initial manifest's
+109 definitions absent from retained preparation remain outside this run;
+the exact phobos image cohort and full-image measurement remain pending.

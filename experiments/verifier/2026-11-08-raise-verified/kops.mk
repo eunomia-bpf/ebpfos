@@ -354,5 +354,5 @@ kops-aot-boot:
 .PHONY: kops-export-recovery
 kops-export-recovery:
 	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
-	  --tree $(T) --cohort $(T)/inputs/export/receipt.json --baseline $(KOPS_BASELINE) \
+	  --tree $(T) --cohort $(or $(KOPS_COHORT),$(T)/inputs/export/receipt.json) --baseline $(KOPS_BASELINE) \
 	  --output $(RAW)/kops-export-recovery-$(KOPS_RUN)
