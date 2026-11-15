@@ -2878,3 +2878,16 @@ and the matching `raw/steps-kops-will-current-symbol-refresh-20261115/`.
 The conclusion is a scoped recovery of 1,623 admissions from the observed
 missing-object class, with 179 outcomes still unresolved. It supplies no new
 instruction-semantics proof, workload execution claim or complete census.
+
+The remaining infrastructure class has a more specific producer limitation:
+each of its 18 roots has moved from `src/<id>.bc` to `src/removed/<id>.bc`.
+They remain in the retained compilation manifest, while the current extraction
+index names their current definitions under new stable IDs. For example,
+retired `0_30867` / `t_show.9341` still refers to `.str.36.31902`; the current
+index has `0_33040` / `t_show.9342`, and Native defines `.str.36.31906`.
+The existing make invocation cannot regenerate a retired Source root. This
+identifies a retained-cohort membership limit, rather than an instruction
+semantics failure or a reason to invent symbol aliases. The complete current
+Source graph and its existing compilation collection must finish before
+packaging the next current-configuration census. This producer handoff goes
+to VERIFIED; all retired inputs and raw verdicts remain preserved.
