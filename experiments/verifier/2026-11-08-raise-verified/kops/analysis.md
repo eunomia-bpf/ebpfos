@@ -1943,3 +1943,28 @@ A generic bit-index address transfer must sign-extend at the actual operand
 width and use floor division by the word bit count, retaining Linux's actual
 memory effect. Existing access checks must decide the resulting bounds and
 permissions. No arbitrary scalar write capability follows from this operation.
+
+The bit-string candidate computes the abstract byte displacement as
+`floor(signed_operand_index / word_bits) * word_bytes`, then adds it to the
+existing pointer offset with signed/unsigned bounds and tnum. Narrow indices
+are sign-extended at their actual width; known narrow signed intervals crossing
+zero keep their precision. Full-width coercion remains identity. The original
+native instruction, LOCK prefix and bit index execute unchanged. The incoming
+base view is restored before continuation, and existing precision tracking
+retains the index facts used to justify the memory range.
+
+Scalar RMW may now reuse existing initialization and access rules for tracked
+stack/map cells. Typed qword conditional pointer exchange retains its old route;
+no conditional pointer replacement becomes an unconditional stored capability.
+The existing access checker still decides permissions, alignment and bounds.
+Uninitialized cells, pointer-valued RMW inputs and unsupported address views
+remain outside the scalar operation proof.
+
+The existing bit controls grow from 16 to 23, adding bounded multiword positive
+and negative indices, an out-of-bounds negative word, unbounded index,
+initialized/uninitialized stack cells and pointer-valued stack cells. The
+existing fixture-only condition-output binding is reused. Eight shared
+Native/compiled processor forms cover BTS/BTR/BTC/BT with signed indices,
+16/32/64-bit word selection, stack bitmaps and stack XADD. Their verification,
+processor effects and retained source labels are pending the committed queue
+jobs; no gain or soundness success is claimed for this candidate yet.

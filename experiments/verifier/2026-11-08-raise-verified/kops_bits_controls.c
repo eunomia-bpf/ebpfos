@@ -1,6 +1,37 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "kops_fixture.h"
 typedef unsigned long long u64;
+#if CASE >= 16
+struct kops_bitmap { u64 words[4]; };
+KOPS_ENTRY u64 kops_control(struct kops_bitmap *input, u64 index)
+{
+    _Bool carry;
+    if (!input)
+        return 0;
+#if CASE == 20
+    u64 words[4] = {};
+    void *base = words;
+    long bit = index & 255;
+#elif CASE == 21
+    u64 words[4];
+    void *base = words;
+    long bit = index & 255;
+#elif CASE == 22
+    void *words[4] = { input, input, input, input };
+    void *base = words;
+    long bit = index & 255;
+#elif CASE == 18 || CASE == 19
+    void *base = &input->words[2];
+    long bit = (long)(index & 255) - (CASE == 18 ? 128 : 129);
+#else
+    void *base = input;
+    long bit = CASE == 16 ? index & 255 : index;
+#endif
+    __asm__ volatile("lock; btsq %2,(%1)" : "=r"(carry)
+                     : "r"(base), "r"(bit) : "memory");
+    return carry;
+}
+#else
 struct kops_value { u64 value; };
 #if CASE == 9 || CASE == 10 || CASE == 14
 KOPS_ENTRY u64 kops_control(const struct kops_value *input, u64 index)
@@ -75,3 +106,4 @@ KOPS_ENTRY u64 kops_control(u64 input, u64 index)
     return *(volatile u64 *)result;
 #endif
 }
+#endif

@@ -30,6 +30,8 @@ extern struct static_key_false inlineasm_codegen_key;
 	X(exchange_pointer) X(compare_pointer_success) X(compare_pointer_failure) \
 	X(compare_word_success) X(compare_word_failure) X(exchange_add_half) X(and_half) \
 	X(compare_dword_success) X(compare_dword_failure) \
+	X(bit_string_set) X(bit_string_clear) X(bit_string_flip) X(bit_string_test) \
+	X(bit_string_half) X(bit_string_word) X(bit_string_stack) X(exchange_add_stack) \
 	X(readonly_address) X(readonly_half) \
 	X(fault_read_byte) X(fault_read_half) X(fault_read_word) X(fault_read_double) \
 	X(fault_read_error) X(fault_read_checked) \
@@ -326,6 +328,44 @@ INLINEASM_FN inlineasm_case_##name(INLINEASM_CONTEXT(input)) \
 INLINEASM_COMPARE_DWORD(compare_dword_success, 1)
 INLINEASM_COMPARE_DWORD(compare_dword_failure, 0)
 #undef INLINEASM_COMPARE_DWORD
+
+/* The signed bit index spans neighboring words on both sides of the base.
+ * The initialized source buffer supplies different old bits and the shared
+ * harness compares its complete memory effects against the Native oracle.
+ */
+#define INLINEASM_BIT_STRING(name, operation, index_operand) \
+INLINEASM_FN inlineasm_case_##name(INLINEASM_CONTEXT(input)) \
+{ \
+	long index = (long)(input->value & 255) - 128; \
+	_Bool previous; \
+	asm volatile(operation " " index_operand ",(%1)" \
+		: "=@ccc"(previous) : "r"(input->copy_source + 16), "r"(index) \
+		: "memory"); \
+	return previous; \
+}
+INLINEASM_BIT_STRING(bit_string_set, "lock; btsq", "%2")
+INLINEASM_BIT_STRING(bit_string_clear, "lock; btrq", "%2")
+INLINEASM_BIT_STRING(bit_string_flip, "lock; btcq", "%2")
+INLINEASM_BIT_STRING(bit_string_test, "btq", "%2")
+INLINEASM_BIT_STRING(bit_string_half, "lock; btsw", "%w2")
+INLINEASM_BIT_STRING(bit_string_word, "lock; btsl", "%k2")
+#undef INLINEASM_BIT_STRING
+
+INLINEASM_FN inlineasm_case_bit_string_stack(INLINEASM_CONTEXT(input))
+{
+	unsigned long words[4] = { input->value, input->words[1], 0, 0 };
+	unsigned long index = input->value & 255;
+
+	asm volatile("lock; btsq %1,(%0)" : : "r"(words), "r"(index) : "memory", "cc");
+	return words[0] ^ words[1] ^ words[2] ^ words[3];
+}
+INLINEASM_FN inlineasm_case_exchange_add_stack(INLINEASM_CONTEXT(input))
+{
+	unsigned int value = input->value, cell = value;
+
+	asm volatile("lock; xaddl %0,%1" : "+r"(value), "+m"(cell) : : "cc");
+	return ((unsigned long)value << 32) | cell;
+}
 INLINEASM_FN inlineasm_case_exchange_add_half(INLINEASM_CONTEXT(input))
 {
 	unsigned long value = input->value;
