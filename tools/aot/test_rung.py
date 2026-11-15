@@ -283,8 +283,13 @@ def test_make_tree_sync_extraction_and_retained_native_inputs(tmp_path, monkeypa
                     '-o','native','T='+str(fast),'MAKE='+str(recorder),'verified-inputs'], check=True,
                    stdout=subprocess.DEVNULL)
     steps = [json.loads(line) for line in calls.read_text().splitlines()]
-    assert len(steps)==2 and str(fast/'inputs/prepared/pools.json') in steps[1]
-    assert '-o' in steps[1] and str(fast/'units/compilation.json') in steps[1]
+    assert len(steps)==2 and steps[1][-1]=='verified-package'
+    subprocess.run(['make','--no-print-directory','-f',rung.ROOT/'tools/aot/tree.mk',
+                    'T='+str(fast),'MAKE='+str(recorder),'verified-package'], check=True,
+                   stdout=subprocess.DEVNULL)
+    steps = [json.loads(line) for line in calls.read_text().splitlines()]
+    assert len(steps)==3 and str(fast/'inputs/prepared/pools.json') in steps[2]
+    assert '-o' in steps[2] and str(fast/'units/compilation.json') in steps[2]
     # A real allocation fails inside the declared job while a neighboring
     # process survives. Two individually admissible children share one budget.
     from tools.jobs import limited_call, memory_budget

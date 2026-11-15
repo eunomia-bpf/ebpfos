@@ -2963,3 +2963,11 @@ the same hard queue budget; it adds no memory threshold or admission rule.
 The completed fixed KVM sample remains job 733. Focused make/memory controls
 and the extraction retry follow this committed recipe change; no recovery
 success is inferred from the failed attempt.
+
+The first recovery job, 738, stopped in its focused host control after 25
+seconds, before extraction ran. Its old assertion expected verified-inputs to
+call pools.json directly; the committed pipeline now calls verified-package.
+The existing control now follows that stage and still requires its pools
+request to bypass units/compilation.json. No test node or resource policy is
+added. The original failure output remains in
+`raw/steps-kops-source-width-retry-20261115/verified-memory-controls.log`.
