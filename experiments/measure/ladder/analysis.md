@@ -348,7 +348,7 @@ definition stage with no new guest execution claim. BPF capture now runs in
 its own build directory. The original isolation/BPF resolved configurations
 are identical; this does not establish distinct completed configurations.
 
-The [fresh BPF recipe definition stage](../rungs/05-bpf/build-stages/analysis.md)
+The [fresh BPF recipe definition stage](../../../archive/experiments/measure/rungs/05-bpf/build-stages/analysis.md)
 has also completed. Native build time was1097.598743095994seconds; its ELF
 reader took4.578617475926876seconds. The command retained every supplied
 source-module table, the native ELF denominator and per-definition rows.
@@ -357,7 +357,7 @@ recipe uses the same resolved configuration as isolation, so it supplies no
 claim of a distinct completed configuration. The full native capture is now
 active in the final rung's separate build directory.
 
-The [fresh full-configuration definition stage](../rungs/06-full/build-stages/analysis.md)
+The [fresh full-configuration definition stage](../../../archive/experiments/measure/rungs/06-full/build-stages/analysis.md)
 has completed the native/source preparation pass. Its native build took
 907.163383807987seconds, and its ELF reader took3.129681196063757seconds.
 The command published this configuration's denominator and per-definition
@@ -627,7 +627,7 @@ The operator's October 31 UNITS handoff changes the remaining source
 preparation recipe to `/workspaces/UNITS-inputs/compiler`, 16 CPU-affinity
 workers and the existing command's default `/var/tmp/ebpfos-source-cache`.
 UNITS records focused instruction comparisons and real KVM cache controls
-in [its analysis](../../units/analysis.md). Its network diagnostic is not a
+in [its analysis](../../../archive/experiments/units/analysis.md). Its network diagnostic is not a
 completed rung and supplies no MEASURE coverage values. This recipe retains
 each fresh rung's own native ELF and all configured modules. At handoff,
 the old network partial receipt contained about 94% of the extracted work
