@@ -618,7 +618,9 @@ def summarize_application(a):
         metrics += [('kernel','execution_'+tier+'_loaded',count,'programs')
                     for tier,count in actual_loads.items()]
     if a.policy:
-        metrics += [('kernel','policy_variant','sync-only' if getattr(a,'sync_only',False) else 'readaround','configuration')]
+        variant = ('original-function:'+a.witness_function if getattr(a,'jit_witness',False)
+                   else 'sync-only' if getattr(a,'sync_only',False) else 'readaround')
+        metrics += [('kernel','policy_variant',variant,'configuration')]
     application_series(raw, out, a.case)
     profiled = (out/'kernel-profile.json').is_file()
     witnessed = getattr(a, 'jit_witness', False)
