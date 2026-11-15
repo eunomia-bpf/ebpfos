@@ -2427,3 +2427,25 @@ parent was rebased onto current origin and pushed as `504e30011b`. This is
 publication of an unvalidated candidate, not a passed fixed-sample claim.
 The replacement chain depends on successful job 691, after the old shared
 readers have ended; control expectations and CPU settings stay unchanged.
+
+Job 695 updated the sole Native base in 461 seconds, then completed the
+fixed source sample in 43 seconds. Exactly one expectation differs: case 13
+changes from rejected to verified, so actual labels are 19 verified and
+19 rejected. The other 37 expectations match. This ordinary fixture contains
+no entropy operation: it reads an eight-byte word across task->saved_state's
+nominal u32 field boundary and dereferences the resulting word. VERIFIED's
+`6e7775fc1` change deliberately gives an option-A out-of-view full-word read
+an address-word origin. That changes this fixture's previous expectation;
+KOPS preserves the actual mismatch rather than tightening ordinary behavior
+or silently editing the fixed sample. The exact receipt is
+`entropy-fixed-controls-initial-20261115.json`, with full retained outputs at
+`raw/verified-source-controls-20261115T064607Z/`.
+
+This contract/expectation mismatch is handed to VERIFIED, the ordinary
+verifier and fixed-sample owner. The KOperation-family step did not run after
+the assertion; dependent jobs 696/697 never started and provide no CPU/source
+result. Independent bit-family, CPU and entropy-source checks will now reuse
+the completed Native update. They do not establish a full fixed-sample pass;
+that remains open for the owner to resolve. Kernel0c04 was already published
+under the explicit earlier loop instruction, with validation pending recorded.
+No ordinary verification policy or fixed expectation is changed by KOPS.

@@ -176,3 +176,4 @@ dbbe4b477,will-677,retained_operation_native_records,135,,,,,,1,91groups0unmatch
 529cdf589,will-688,return_log_counterexample_regression,125,,,,,,3,expectednonzero;retained644actualCMPXCHG32counterexample2048excludedreturnsremainsdetected;1unsupportedprunedtrace
 6b900161b,will-689,return_log_repaired_regression,125,,,,,,3,retained646analysis;0exclusions;1unsupportedprunedtrace;nonewCPUrun
 6768d7f82,will-691,retained_entropy_before,3,,0,3,0,0,10,allnormalnative-markerrefusals;existingNative5010432Bmtime1794720990432377601;workerHEAD9ce907differsfromloadedbase
+0c04c3de0,will-695,fixed_source_controls_initial,38,18,19,19,0,0,43,case13changedrejected-to-verifiedaftergenericunviewedwordaddressrelaxation;other37match;Nativeupdate461seconds;KOPSfamily/CPU/sourcejobsnotrun

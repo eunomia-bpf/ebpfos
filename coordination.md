@@ -650,3 +650,13 @@ KOPS per06:05Loop publication: kernel0c04c3de0 canonicalpushed first, ownparent
 provides a proof result. This publication is explicitlyunvalidated. Replacing
 proofchainafterSUCCESS691nowthat686readersended, sameexpected38+bits29 and
 CPUsettings;allfailedreceiptskept. No operatorquestion or hidden pass claim.
+
+KOPS695:Nativeupdate461scomplete;fixed3843sactual19v19r,exactlycase13expected
+rejectedbutverified;other37match. CASE13ordinaryfullwordreadcrossesnominal
+u32task.saved_statefieldthenreadsatthatword;6e777unviewed_wordaddressrule
+istherelevantgenericchange. ExactreceiptT/raw/verified-source-controls-
+20261115T064607Z/receipt.json, copiedtoKOPS experiment. HandedtoVERIFIED
+withsourceandactualoutcome;KOPSdoesnoteditordinarypolicy/fixedexpectations.
+Bits29/696CPU/697sourceNEVERran. IndependentKOperationproofsreusecompleted
+0c04Nativeupdate;fullfixedsamplepassremainsexplicitlyopen. This diagnostic
+is separatefroma newKOperationsemanticsfailure.
