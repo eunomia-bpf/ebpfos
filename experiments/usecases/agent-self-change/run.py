@@ -137,6 +137,24 @@ if [ $enabled -eq 0 ]; then
   echo failed > /output/done
   exit 1
 fi
+# Read ONE CPU's file, not the merged `trace`. With cpu_file >
+# RING_BUFFER_ALL_CPUS, __find_next_entry (trace.c:2396-2401) peeks that cpu
+# directly and passes `missing_events` through untouched -- no `lost_events`
+# local shared across a per-CPU loop, and no losing-CPU discard. That makes the
+# report a property of one iterator, which is exactly what the two bodies
+# disagree about. The merged file's behaviour is in the README's code trace.
+if [ -f $TR/per_cpu/cpu0/trace ]; then
+  TRFILE=$TR/per_cpu/cpu0/trace
+  say read-per-cpu-0
+else
+  TRFILE=$TR/trace
+  say read-merged
+fi
+# Writer pinned to cpu0 so the buffer the readers iterate actually turns over.
+# Unpinned writers spread their events across every cpu, and a cpu with no
+# writer never laps anything (jobs 945-947).
+WRITE_CPU=
+if $bb taskset -c 0 $bb true 2>/dev/null; then WRITE_CPU="$bb taskset -c 0"; say writer-pinned; fi
 echo 1 > $TR/tracing_on
 # One writer per CPU. Each iteration crosses into the kernel on a syscall and
 # yields, so whichever event was enabled above fires on every CPU: sched_switch
@@ -146,7 +164,7 @@ echo 1 > $TR/tracing_on
 # run at this line (job 929).
 writers=
 for c in 1 2 3; do
-  $bb sh -c 'while :; do /bin/busybox true; cat /proc/uptime > /dev/null; /bin/busybox sleep 0.001 2>/dev/null || :; done' &
+  $bb sh -c "$WRITE_CPU /bin/sh -c 'while :; do /bin/busybox true; cat /proc/uptime > /dev/null; /bin/busybox sleep 0.001 2>/dev/null || :; done'" &
   writers="$writers $!"
 done
 say writers-started
@@ -190,16 +208,16 @@ join_and_read() {
 # reported twenty clean "0 0" reads per side with distinct scopes and an EMPTY
 # precheck: the buffer had nothing in it, so the zeros were about the buffer,
 # not about the two bodies. Record the count and say so.
-$bb cat $TR/trace > /output/precheck.txt 2>/dev/null || :
+$bb cat $TRFILE > /output/precheck.txt 2>/dev/null || :
 entries=$($bb grep -m1 'entries-in-buffer/entries-written:' /output/precheck.txt 2>/dev/null) || :
 if [ -n "$entries" ]; then say trace-$entries; else say trace-empty; fi
 # The reader must already be behind. The buffer holds 2,318 entries of the
 # 15,771 written in a run this shape, i.e. it came round several times; the
 # reader's first chunk should land inside that, not at an empty head.
 $bb sleep 1 2>/dev/null || :
-join_and_read switched $TR
+join_and_read switched $TRFILE
 readers="$!"
-join_and_read sibling $TR
+join_and_read sibling $TRFILE
 readers="$readers $!"
 # Wait for the two readers only. A bare `wait` also waits for the writers, which
 # never exit; job 929 stopped here and never reached the comparison.
