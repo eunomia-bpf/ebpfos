@@ -34,7 +34,7 @@ def run(args):
         missing = sorted(set(names)-{line.split('\t')[0] for line in plan})
         if missing:
             raise SystemExit('not in this batch: '+', '.join(missing))
-        label = 'probe-'+str(args.memory_mib or 4096)
+        label = 'probe-'+str(args.memory_mib or 4096)+'-w'+str(args.load_jobs or 0)
         (batch/(label+'.tsv')).write_text('\n'.join(plan)+'\n')
         supplied = json.loads((batch/'files.json').read_text())
         supplied['image.tsv'] = str((batch/(label+'.tsv')).resolve())
@@ -42,6 +42,11 @@ def run(args):
         command[command.index('--files')+1] = str(batch/(label+'.json'))
     if args.memory_mib:
         command[command.index('--memory-mib')+1] = str(args.memory_mib)
+    if args.load_jobs is not None:
+        if '--load-jobs' in command:
+            command[command.index('--load-jobs')+1] = str(args.load_jobs)
+        else:
+            command.extend(['--load-jobs', str(args.load_jobs)])
     if not args.reuse_run:
         # The guest writes its own `run` tree under --run; keep this control's
         # evidence apart from the census's.
@@ -69,6 +74,8 @@ def main():
                         help='probe only these plan objects, in their own guest')
     parser.add_argument('--memory-mib', type=int,
                         help='guest RAM for the replay; the census used 4096')
+    parser.add_argument('--load-jobs', type=int,
+                        help='concurrent loads in the probe guest; the census ran one')
     parser.add_argument('--reuse-run', type=Path,
                         help='read an existing guest run instead of replaying the batch')
     parser.add_argument('--output', type=Path, required=True)
