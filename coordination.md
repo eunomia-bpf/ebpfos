@@ -961,3 +961,10 @@ Source unit graph and compilation collection. Both declare 20 GiB and use
 AOT image target. Reuse these producers before packaging and the full census,
 with no concurrent Native or canonical Source writer. KOPS opens no new
 instruction family before the completed census and refusal histogram.
+
+Job 733 passed the fixed 38-case sample and finished at 17:38 UTC. Job 734 is
+running with 16 extraction workers. KOPS queued job 737 after 734 to run the
+existing verified-package target, refreshing the current manifest's load
+bodies, Native BTF bindings and pools in the one prepared tree. Its dry-run
+passed; it also declares 20 GiB and 16 jobs. The full census follows this
+producer. No AOT image target is part of the chain.
