@@ -26,7 +26,9 @@ int main(void)
 				for (unsigned word = 0; word < 32; word++)
 					memory[word] = UINT64_C(0x1234000000000000) + sample * 256 + word;
 				for (unsigned reg = 0; reg < 32; reg++)
-					native.r[reg] = (uintptr_t)(memory + 8);
+					native.r[reg] = forms[form].mode == 2 ?
+						(UINT64_C(0x9e3779b97f4a7c15) * (sample + reg)) :
+						(uintptr_t)(memory + 8);
 				native.r[4] = 0; /* Observer's private, unused architectural SP. */
 				native.flags = 0x202;
 				sim = native;
@@ -40,7 +42,7 @@ int main(void)
 			}
 			printf("%u,%u,16,%u\n", form, gs, mismatches);
 			/* GS=0 is the control; nonzero GS witnesses the lost address input. */
-			failures += gs ? mismatches != 16 : mismatches != 0;
+			failures += gs && forms[form].mode == 1 ? mismatches != 16 : mismatches != 0;
 		}
 	}
 	return failures ? 1 : 0;

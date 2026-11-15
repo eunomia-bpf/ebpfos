@@ -152,8 +152,8 @@ def operation_inputs(tree, ranking, output, *, jobs, family=None):
     print(json.dumps(receipt), flush=True)
 
 
-def segment_observations(tree, inputs, output):
-    """Witness the encoder's missing GS address input using observed MOV bytes."""
+def operation_observations(tree, inputs, output, *, family='mov-gs'):
+    """Compare observed instruction bytes with the unmodified kprog statement."""
     from tools.aot.elf import ELF
     from tools.kvm_guest import guest
     encoder = encoder_module()
@@ -162,7 +162,7 @@ def segment_observations(tree, inputs, output):
     spec = importlib.util.spec_from_file_location('kprog_fidelity', path)
     fidelity = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(fidelity)
-    forms = {}
+    forms, unavailable = {}, []
     for page in sorted(inputs.glob('records*.csv')):
         for row in csv.DictReader(page.open()):
             folder = inputs/row['id']
@@ -170,12 +170,35 @@ def segment_observations(tree, inputs, output):
             if len(record['instructions']) != 1:
                 continue
             instruction = record['instructions'][0]
-            if (instruction['encoded']['op'] != 'X86_OP_MOV_LOAD' or
-                    not any('gs:' in operand for operand in instruction['instruction']['operands'])):
+            matches = (instruction['encoded']['op'] == 'X86_OP_LEA' if family == 'lea' else
+                       instruction['encoded']['op'] == 'X86_OP_MOV_LOAD' and
+                       any('gs:' in operand for operand in instruction['instruction']['operands']))
+            if not matches:
                 continue
-            image = ELF(folder/(row['offset']+'.o'), load_symbols=False)
+            image = ELF(folder/(row['offset']+'.o'))
             text = next(section.data for section in image.sections if section.name == '.text')
-            form = forms.setdefault(text, dict(instruction=instruction, owners=[]))
+            relocations = []
+            for index, section in enumerate(image.sections):
+                if section.header[1] not in (4, 9) or image.sections[section.header[7]].name != '.text':
+                    continue
+                for at, info, addend in image.relocation_entries(index):
+                    target = image.symbol_sections[info >> 32]
+                    symbol = image.symbols[info >> 32]
+                    if not target or info & 0xffffffff != 2:
+                        unavailable.append(dict(id=row['id'], offset=row['offset'], function=row['function'],
+                                                reason='native relocation needs its resident target'))
+                        relocations = None
+                        break
+                    obj = image.sections[target]
+                    relocations.append(dict(offset=at, addend=addend+symbol[4],
+                                            symbol=image.symbol_name(symbol) or obj.name,
+                                            section=obj.name, size=obj.header[5], flags=obj.header[2]))
+                if relocations is None:
+                    break
+            if relocations is None:
+                continue
+            shape = (text, tuple(tuple(sorted(relocation.items())) for relocation in relocations))
+            form = forms.setdefault(shape, dict(instruction=instruction, relocations=relocations, owners=[]))
             form['owners'].append(dict(id=row['id'], offset=row['offset'], function=row['function']))
     build = tree/'build/tools/kprog'
     build.mkdir(parents=True, exist_ok=True)
@@ -186,8 +209,19 @@ def segment_observations(tree, inputs, output):
             'extern uint64_t native_stack_base;']
     assembly = ['.intel_syntax noprefix', '.text']
     metadata = []
-    for index, (text, form) in enumerate(sorted(forms.items())):
+    for index, ((text, _), form) in enumerate(sorted(forms.items())):
         step = form['instruction']['statement']
+        body = '.byte '+','.join(str(byte) for byte in text)
+        if form['relocations']:
+            bindings = {}
+            for number, relocation in enumerate(form['relocations']):
+                name = f'kprog_object_{index}_{number}'
+                code += [f'const unsigned char {name}[{relocation["size"]}] = {{0}};']
+                bindings[relocation['symbol']] = '&'+name
+                body += (f'\n.reloc native_pc_{index}+{relocation["offset"]},R_X86_64_PC32,'+
+                         name+f'+({relocation["addend"]})')
+            native_insn = encoder.NativeInsn(**form['instruction']['instruction'])
+            step = encoder.direct_step_statement(encoder.encode(native_insn, bindings))
         code += [f'extern void native_{index}(struct state *);',
                  f'static void sim_{index}(struct state *s) {{',
                  'X86_SIM_L_DECLARE_STATE(); X86_SIM_L_DECLARE_STACK();',
@@ -200,19 +234,20 @@ def segment_observations(tree, inputs, output):
                                     f'X86_SIM_L_READ_REG({number});')
                  for number, reg in enumerate(registers)]
         code += ['}']
-        assembly += [fidelity.native_wrapper('x86', index,
-                                             '.byte '+','.join(str(byte) for byte in text))]
+        assembly += [fidelity.native_wrapper('x86', index, body)]
         metadata.append(dict(form=index, native_bytes=list(text), **form))
     if not metadata:
-        raise ValueError('retained family has no translated single MOV-GS record')
+        raise ValueError('retained family has no executable single-instruction form')
     code += ['const struct form forms[] = {']
-    code += ['{"", "X86_OP_MOV_LOAD", native_'+str(index)+', sim_'+str(index)+', 0, 64, 0, 0, 0, 0},'
+    mode = 2 if family == 'lea' else 1
+    code += ['{"", "", native_'+str(index)+', sim_'+str(index)+f', 0, 64, 0, {mode}, 0, 0'+ '},'
              for index in range(len(metadata))]
     code += ['};', 'const unsigned form_count=sizeof(forms)/sizeof(forms[0]);']
     assembly += ['.section .note.GNU-stack,"",@progbits']
     (build/'kprog-operations.h').write_text('\n'.join(code)+'\n')
     (build/'segment.S').write_text('\n'.join(assembly)+'\n')
     (output/'forms.json').write_text(json.dumps(metadata, indent=2)+'\n')
+    (output/'unavailable.json').write_text(json.dumps(unavailable, indent=2)+'\n')
     source = Path(__file__).resolve().parents[3]/'experiments/verifier/2026-11-08-raise-verified/kops_segment_controls.c'
     command = ['cc', '-O1', '-static', '-I'+str(build), '-I'+str(PREFIX/'vendor/libbpf/src'),
                '-I'+str(PREFIX/'vendor/libbpf/include/uapi'), str(source), str(build/'segment.S'),
@@ -225,10 +260,11 @@ def segment_observations(tree, inputs, output):
           'run', memory_mib=2048, cpus=4, timeout_seconds=180)
     status = gzip.decompress((output/'run/check.rc.gz').read_bytes()).decode().strip()
     if status != '0':
-        raise RuntimeError('MOV-GS observation control failed: '+status)
+        raise RuntimeError(family+' observation control failed: '+status)
     print(json.dumps(dict(forms=len(metadata), records=sum(len(row['owners']) for row in metadata),
-                          result='GS=0 agrees; GS=32 differs from unmodified kprog',
-                          scope='concrete counterexamples, not a universal KOperation proof')), flush=True)
+                          result=('LEA GPR observations agree' if family == 'lea' else
+                                  'GS=0 agrees; GS=32 differs from unmodified kprog'),
+                          scope='concrete GPR observations, not a universal KOperation proof')), flush=True)
 
 
 def install_one(entry, archives):
@@ -271,12 +307,14 @@ def main():
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--operation-inputs', type=Path, help='ranked compiled Source report')
     parser.add_argument('--segment-observations', type=Path, help='retained actual record translations')
+    parser.add_argument('--lea-observations', type=Path, help='retained actual LEA record translations')
     parser.add_argument('--output', type=Path)
     parser.add_argument('--family')
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
     args = parser.parse_args()
-    if args.segment_observations:
-        segment_observations(args.tree, args.segment_observations, args.output)
+    if args.segment_observations or args.lea_observations:
+        operation_observations(args.tree, args.segment_observations or args.lea_observations, args.output,
+                               family='lea' if args.lea_observations else 'mov-gs')
         return
     if args.operation_inputs:
         operation_inputs(args.tree, args.operation_inputs, args.output,

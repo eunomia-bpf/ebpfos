@@ -346,6 +346,12 @@ kops-segment-observations:
 	  --segment-observations $(RAW)/kops-operation-inputs-$(KOPS_RUN) \
 	  --output $(RAW)/kops-segment-observations-$(KOPS_RUN)
 
+.PHONY: kops-lea-observations
+kops-lea-observations:
+	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) \
+	  --lea-observations $(RAW)/kops-operation-inputs-$(KOPS_RUN) \
+	  --output $(RAW)/kops-lea-observations-$(KOPS_RUN)
+
 .PHONY: kops-pool-preparation-controls
 kops-pool-preparation-controls: native tools $(T)/inputs/exporter/image_export
 	PYTHONPATH=$(CURDIR) SECTION_CENSUS_COMPILER=$(C)/census-unit \
