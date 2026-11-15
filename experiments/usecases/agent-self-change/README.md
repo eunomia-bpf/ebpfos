@@ -114,8 +114,13 @@ them.
 So on this image the `kernel_rule` mechanism loads and restores correctly and
 still cannot change what a caller of a plain function executes. Per-object
 selection of a struct_ops table is a different path
-(`ebpfos_operations_for_object`), needs `CONFIG_EBPFOS_AUTOBIND`, and is the
-mechanism the next step switches on.
+(`ebpfos_operations_for_object`), and it is compiled only when
+`CONFIG_EBPFOS_AUTOBIND` is **off**: `net/socket.c` guards
+`socket_bind_operations` with
+`#if defined(CONFIG_EBPFOS) && defined(CONFIG_X86_64) && !defined(CONFIG_EBPFOS_AUTOBIND)`
+(lines 319, 329, 380, 399), so AUTOBIND's automatic cgroup selection takes the
+place of a per-object bind. The next step therefore switches the option
+*off*, and `configs/aot-per-object.config` is that one-symbol fragment.
 
 ## Results
 
