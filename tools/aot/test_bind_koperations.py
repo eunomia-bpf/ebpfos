@@ -2,6 +2,7 @@
 from tools import toolchain
 import csv
 import io
+import gzip
 import os
 from pathlib import Path
 import struct
@@ -39,7 +40,6 @@ def test_rebound_operation_exports_and_executes(request, tmp_path, *, target_btf
     exporter = os.environ.get('KOP_BINDING_EXPORT_DRIVER')
     if not compiler or not exporter:
         pytest.skip('set WK_NATIVE_SEQUENCE_CODEGEN and KOP_BINDING_EXPORT_DRIVER')
-    from runtime.tests.test_section_metadata_kvm import export_fixture, execute_pair, read
     from tools.aot.link import link
     kernel = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')/'compiler-operation-bindings'
@@ -50,7 +50,7 @@ def test_rebound_operation_exports_and_executes(request, tmp_path, *, target_btf
               'cp /sys/kernel/btf/vmlinux /output/vmlinux.btf\n','run',
               memory_mib=2048,timeout_seconds=180,retire_staging=True)
         target_btf = tmp_path/'guest.btf'
-        target_btf.write_bytes(read(output/'image','vmlinux.btf'))
+        target_btf.write_bytes(gzip.decompress((output/'image/run/vmlinux.btf.gz').read_bytes()))
     original = emit_calls(tmp_path, 'guest-root')
     provider = tmp_path/'provider'
     provider.mkdir()
@@ -99,6 +99,11 @@ def test_rebound_operation_exports_and_executes(request, tmp_path, *, target_btf
     assert {int(row['old_id']) for row in resolved} == {int(row['new_id']) for row in resolved}
     assert bindings[32000]['new_id'] in {int(row['new_id']) for row in resolved}
     assert len(resolved) == 2
+    (output/'preparation-bindings.csv').write_bytes(
+        (tmp_path/'target-bindings/koperation-bindings.csv').read_bytes())
+    if os.environ.get('KOP_BINDING_PREPARE_ONLY'):
+        return
+    from runtime.tests.test_section_metadata_kvm import export_fixture, execute_pair
     bound = Path(json.loads((inputs/'entries.json').read_text())[0]['object'])
     entries = export_fixture(tmp_path,output,kernel,exporter,native,
         [dict(object=str(bound),program=program,target='bound_count',tier='auto')])

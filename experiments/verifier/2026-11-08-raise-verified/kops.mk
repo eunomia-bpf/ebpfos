@@ -330,9 +330,11 @@ kops-pool-preparation-controls: native tools $(T)/inputs/exporter/image_export
 	  --guest-results $(RAW)/kops-pool-preparation-$(KOPS_RUN) \
 	  runtime/tests/test_section_metadata_kvm.py::test_source_constant_pools_reach_the_image_link
 
-.PHONY: kops-binding-tools kops-binding-controls
+.PHONY: kops-binding-tools kops-binding-controls kops-binding-preparation-controls
 kops-binding-tools:
 	$(PYTHON) -m tools.toolchain --target census-unit --target bpf-codegen --output $(C)
+kops-binding-preparation-controls: export KOP_BINDING_PREPARE_ONLY=1
+kops-binding-preparation-controls: kops-binding-controls
 kops-binding-controls: $(T)/inputs/native.btf $(if $(KOPS_BINDING_REUSE_DRIVER),,$(T)/inputs/exporter/image_export)
 	PYTHONPATH=$(CURDIR) TMPDIR=/var/tmp \
 	  WK_NATIVE_SEQUENCE_CODEGEN=$(C)/bpf-codegen \

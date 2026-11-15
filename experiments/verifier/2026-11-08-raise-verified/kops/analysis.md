@@ -2752,3 +2752,13 @@ executes the combined entry through the usual production path. This replaces
 the narrower fixture rather than adding a test. Its prior single-operation
 result remains721; the mixed-namespace proof and complete preparation are
 pending the rebuilt shared census/backend tools.
+
+The same fixture also exposes its preparation phase through
+`kops-binding-preparation-controls`: capture the guest BTF, normalize the
+colliding modules, import, emit and package, then retain the binding table
+without loading/exporting/executing it. It delays the export collector import
+until the complete path needs it. This allows a focused preparation proof on
+committed code while the owner's collector labels remain a draft, before
+another complete package pass. It is not KOperation execution or normal-load
+admission evidence; the default full fixture still performs those later steps.
+No separate fixture implementation or extra test node is added.
