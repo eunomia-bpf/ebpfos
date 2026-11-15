@@ -287,8 +287,10 @@ def main():
                         help='arm a hardware breakpoint at the published body '
                              'and record RIP (perturbs timing)')
     parser.add_argument('--witness-program', default=None,
-                        help='which published program to put the breakpoint on '
-                             '(default: the one this change alters; the guest '
+                        help='which published program to put the breakpoint on; '
+                             'no default, because ring_buffer_iter_dropped never '
+                             'runs in this guest and the case study now uses E7 '
+                             '(uc2-agent-self-change/e7-fileattr). The guest '
                              'prints one jit line per program and only one '
                              'breakpoint can be armed on a vCPU)')
     parser.add_argument('--seconds', type=int, default=600)

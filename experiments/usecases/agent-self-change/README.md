@@ -57,7 +57,7 @@ reads, 32 KB gave 2-vs-1 of 30, 8 KB gave 0-vs-0 of 30 (a few-hundred-entry
 buffer drained before the writer refilled it; entries-in-buffer fell to 722).
 The harness runs 32 KB.
 
-## What the runs found: publication succeeds, execution does not
+## What the runs found: publication succeeds, the replacement is never called
 
 Every run from 929 on publishes the same way:
 
@@ -108,45 +108,58 @@ needed no trampoline, not that no entry is patched at publish time.
 
 So the honest statement before the drain measurement was: the two sides showed
 no difference, and there were two candidate causes -- no patch at all, or a
-patch bound to a scope the reader was not in. Draining the buffer separates
-them.
+patch bound to a scope the reader was not in.
 
-So on this image the `kernel_rule` mechanism loads and restores correctly and
-still cannot change what a caller of a plain function executes. Per-object
-selection of a struct_ops table is a different path
-(`ebpfos_operations_for_object`), and it is compiled only when
-`CONFIG_EBPFOS_AUTOBIND` is **off**: `net/socket.c` guards
-`socket_bind_operations` with
-`#if defined(CONFIG_EBPFOS) && defined(CONFIG_X86_64) && !defined(CONFIG_EBPFOS_AUTOBIND)`
-(lines 319, 329, 380, 399), so AUTOBIND's automatic cgroup selection takes the
-place of a per-object bind. The next step therefore switches the option
-*off*, and `configs/aot-per-object.config` is that one-symbol fragment.
+What the null result actually is: this target never runs in this guest. The
+trace file is read through the buffer's own iterator on a kernel whose
+`CONFIG_FUNCTION_TRACER` is off, so `ring_buffer_iter_dropped` is never called
+by either side; a patched body that nothing calls cannot show a difference,
+whichever scope it was bound to. That is why the case study moved to
+`experiments/usecases/uc2-agent-self-change/e7-fileattr/`, whose target is a
+function the workload provably calls: E7 published a cgroup-scoped replacement
+of `fileattr_fill_flags` on an image with `CONFIG_EBPFOS_AUTOBIND=y` and
+directly observed the changed JIT body executing in the selected scope and
+nowhere else (hardware breakpoint stops at the candidate entry only in the
+selected phases; the peer and the original-scope phase never reach it).
+So a per-cgroup replaced body does change what a caller executes, on the
+AUTOBIND image, and this experiment's null result is a property of its target,
+not of the mechanism.
+
+The two publication routes used to be exclusive in the source: the per-object
+table bind (`ebpfos_operations_for_object`, `fs/inode.c`, `fs/dcache.c`,
+`fs/file_table.c`, `net/socket.c`) compiled only with
+`!defined(CONFIG_EBPFOS_AUTOBIND)`, while the per-mm view that writes a rule's
+changed bytes at their own addresses (`kernel/ebpfos/kernel_rule.c`,
+`rule_tasks.c`) compiled only with it defined. Since kernel commit
+"ebpfos: per-object publication compiles beside automatic binding" both compile
+in one image, each on its own condition, so `04-isolation` serves the
+per-task view and the per-object bind together and
+`configs/aot-per-object.config` (`CONFIG_EBPFOS_AUTOBIND=n`) is no longer
+needed to reach the second route.
 
 ## Results
 
 Scope, publication and the live window are proven; the bodies are
 indistinguishable. `results.csv` holds every run.
 
-The null body result has a configuration cause, not a patch defect. These runs
-used the `04-isolation` image (built 02:49), whose fragment sets
-`CONFIG_EBPFOS_AUTOBIND=y` (configs/aot-isolation.config:15). Under AUTOBIND the
-per-object bind is not compiled: `net/socket.c` guards it with
-`!defined(CONFIG_EBPFOS_AUTOBIND)` and otherwise reduces
-`socket_bind_operations()` to `return 0;` (line 357). So on that image a
-`struct_ops`-style table entry could not have been selected per object at all,
-which is consistent with every reader seeing the same body. The per-object image
--- `04-isolation` plus `configs/aot-per-object.config`, `AUTOBIND=n` -- is the
-first on which that route exists. Job 985 built it and it boots: the receipt
-reports `passed: true`, `failure_marks: []`, and product sizes that match the
-installed `inputs/aot.bzImage` (6,554,624) and `inputs/aot.vmlinux`
-(177,225,088) byte for byte. Its own run log
+This was first read as a configuration effect: the runs used the
+`04-isolation` image (built 02:49) whose fragment sets
+`CONFIG_EBPFOS_AUTOBIND=y` (configs/aot-isolation.config:15), and under
+AUTOBIND the per-object bind was then compiled out, so
+`socket_bind_operations()` reduced to `return 0;` and a `struct_ops`-style
+table entry could not have been selected per object. That reading was one step
+short: E7 shows the same AUTOBIND image executing a per-cgroup replaced body,
+so what these runs lack is a target that is called, not a route. Job 985's
+per-object image is still the first on which the owner-boundary bind existed:
+the receipt reports `passed: true`, `failure_marks: []`, and product sizes that
+match the installed `inputs/aot.bzImage` (6,554,624) and `inputs/aot.vmlinux`
+(177,225,088) byte for byte. Its run log
 (`raw/steps-per-object-20261115/config.log`) records the one-symbol fragment:
 line 3 passes `--extra-fragment configs/aot-per-object.config` and line 226
-reports `Merging configs/aot-per-object.config`. `nm inputs/aot.vmlinux`
+reports `Merging configs/aot-per-object.config`, and `nm inputs/aot.vmlinux`
 shows `socket_bind_operations`, `ebpfos_operations_for_object` and
-`ebpfos_ptview_bind` once each, so the per-object route is linked into that
-image; on the AUTOBIND image the first of those three reduces to `return 0`,
-which is the difference the earlier runs could not show.
+`ebpfos_ptview_bind` once each. With both routes compiled together that
+fragment is a route selector, not a precondition.
 
 The tree later reconfigured itself for the 02-network rung, so `kernel.config`
 now describes that configuration, and the next build replaces
@@ -164,7 +177,10 @@ preconditions hold at once:
 | the change is really different | the published object carries the clearing store (`*(u32 *)(r1 + 0x58) = 0`), while the tree's body is a plain read |
 | publication succeeded | `linked 3`, `restored 3`, `publication_attempted true`, `rc 0`, `publication {mechanism kernel_rule, published, restored}` |
 
-Result: **80 reports on each side, and identical per-step sequences.**
+Result: **80 reports on each side, and identical per-step sequences** -- which
+is what a correct publication of a body nothing in this guest calls must show.
+The two-sided identity is a publication record here, not execution evidence;
+E7 supplies the execution evidence for the same mechanism.
 
     0 0 2 4 2 3 3 3 3 2 3 3 3 2 3 2 3 4 3 3 3 3 3 2 3 3 3 3 3 3   switched
     0 0 2 4 2 3 3 3 3 2 3 3 3 2 3 2 3 4 3 3 3 3 3 2 3 3 3 3 3 3   sibling

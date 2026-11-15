@@ -52,7 +52,7 @@ static long l6_plt_file_info(unsigned long argument)
  info.identity=(unsigned long)file;info.table=(unsigned long)file->f_op;
  memcpy(&info.method,(char *)file->f_op+info.method_offset,sizeof(info.method));
  info.binding=0;
-#if defined(CONFIG_EBPFOS_ENTRY_LINK) && !defined(CONFIG_EBPFOS_AUTOBIND)
+#ifdef CONFIG_EBPFOS_ENTRY_LINK
  info.binding=(unsigned long)file->ebpfos_operations;
 #endif
  info.inode=file_inode(file)->i_ino;info.device=file_inode(file)->i_sb->s_dev;
