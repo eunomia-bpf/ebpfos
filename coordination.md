@@ -511,3 +511,19 @@ no Source build, no image boot, no paper/design/benchmark change. The output
 is per-definition verification labels for VERIFIED, with absent109original
 manifest entries explicitly outside scope. Remaining native first failures
 will be decoded through the existing kops-native-records target.
+
+### KOPS retained batch confirmation and native constant transfer, 2026-11-15
+
+676:all252retained entries loaded ondbbe4b477,52verified195rejected3incomplete
+2infrastructure;42gains0lostagainst627. Generatedperdefentries/comparisonare
+committed for VERIFIED/measurement handoff, notimagecounts.677:135nativefirst
+failures91groups0unmatched/newerobjects. Remaining2incomplete safeMSR rows
+(msr_set_bit/msr_clear_bit) have actual -EFAULT verifier bug: constR7 retains
+4294967274 before native safeRDMSR, despite its output+branch giving0.
+const_fold.c::const_reg_xfer currently models native sequences as ordinary
+helpers clearingR0–R5 only. KOPS will repair only that native-operation transfer,
+conservatively forgetting constants acrossnativecalls, with normal calls
+unchanged. This KOperation integration in VERIFIED's module is recorded before
+editing. No added check, compiler byte rewrite, or removed sanity diagnostic.
+Existing safe-MSR controls will gain the callee-saved initial-constant/branch
+reproduction. Fixed38 and focusedMSR tests precede kernel publication.

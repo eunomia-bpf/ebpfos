@@ -1,0 +1,9 @@
+{
+  "census": "/workspaces/store/trees/edit-loop-native/raw/kops-export-recovery-will-operation-batch-20261115/verification",
+  "prepared": "/workspaces/store/trees/edit-loop-native/raw/kops-export-recovery-will-operation-batch-20261115",
+  "matching_record_candidates": 135,
+  "referenced_objects_newer_than_census": 0,
+  "unmatched_diagnostics": {},
+  "operation_classes": 91,
+  "scope": "printed offsets and current referenced native ELF; offset matching alone does not establish the native instruction flag or unchanged loaded bytes; no admission or whole-tree extrapolation"
+}

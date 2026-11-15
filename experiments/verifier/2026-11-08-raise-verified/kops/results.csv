@@ -161,3 +161,5 @@ dbbe4b477,will-672,recovery_exchange_controls_after,18,11,11,7,0,0,4,pass;nonnul
 dbbe4b477,will-672,typed_exchange_controls,12,10,10,2,0,0,18,pass
 dbbe4b477,will-673,recovery_exchange_cpu_claims,136,,88,48,0,0,52,180224successfulNative-equalCPUcomparisons;30constrained61440returnscontained58unconstrained;0exclusions/invocationfailures;new3forms2048samples each
 dbbe4b477,will-674,retained_recovery_exchange_after,1,,0,1,0,0,4,unchangedfirstnative10512;incomingtargetaddressscalar;notimagecount
+dbbe4b477,will-676,retained_operation_batch,252,,52,195,3,2,829,42gains0lostagainst627;135native-markerfirstfailures;notimagecount
+dbbe4b477,will-677,retained_operation_native_records,135,,,,,,1,91groups0unmatched0newerobjects;attributiononly

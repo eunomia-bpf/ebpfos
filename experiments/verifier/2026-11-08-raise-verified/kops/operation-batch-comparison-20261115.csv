@@ -1,0 +1,253 @@
+function,before,after,first_diagnostic
+enqueue_pushable_task,rejected,rejected,R2 invalid mem access 'untrusted_ptr_or_null_'
+rq_online_dl,rejected,rejected,R3 invalid mem access 'untrusted_ptr_or_null_'
+p6_pmu_enable_event,rejected,verified,no terminating verifier diagnostic
+task_file_seq_stop,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+bpf_cpumask_test_and_clear_cpu,rejected,rejected,"R2 is ptr_bpf_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+shmem_file_read_iter,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+blk_queue_flag_clear,rejected,rejected,"R2 is ptr_request_queue invalid variable offset: off=32, var_off=(0x0; 0x1ffffff8)"
+x86_perf_event_update,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+p6_pmu_disable_event,rejected,verified,no terminating verifier diagnostic
+fpu__resume_cpu,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+x86_init_rdrand,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+set_rq_online,rejected,rejected,R2 invalid mem access 'untrusted_ptr_or_null_'
+update_wall_time,rejected,verified,no terminating verifier diagnostic
+event_enable_trigger,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+generic_map_delete_batch,rejected,rejected,invalid func unknown#5512
+bpf_cpumask_test_and_set_cpu,rejected,rejected,"R2 is ptr_bpf_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+strncpy_from_kernel_nofault,rejected,rejected,R4 invalid mem access 'mem_or_null'
+pnpacpi_parse_ext_irq_option,rejected,rejected,"invalid access to memory, mem_size=21 off=21 size=4"
+save_fpregs_to_fpstate,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+xsaves,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+turbo_disabled,rejected,verified,no terminating verifier diagnostic
+cpupri_set,rejected,rejected,"R6 is ptr_cpupri invalid variable offset: off=8, var_off=(0x0; 0x3ffffff8)"
+__bpf_strncasecmp,rejected,rejected,The sequence of 65537 jumps is too complex.
+x86_fsbase_write_cpu,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__sti_mwait,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+folio_batch_move_lru,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+folio_add_lru_vma,rejected,rejected,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed
+shmem_read_folio_gfp,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__mmap_complete,rejected,verified,no terminating verifier diagnostic
+__x64_sys_getdents64,rejected,rejected,invalid func unknown#1208
+__wbnoinvd,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+acpi_extract_apple_properties,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+serial8250_do_shutdown,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+perf_clear_dirty_counters,rejected,rejected,"R4 is ptr___percpu_layout invalid variable offset: off=0, var_off=(0x0; 0xfffffffffffffff8)"
+check_tsc_warp,rejected,rejected,The sequence of 65537 jumps is too complex.
+__percpu_down_read_trylock,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__x64_sys_time,verified,verified,no terminating verifier diagnostic
+timekeeping_forward_now,rejected,verified,no terminating verifier diagnostic
+fixup_pi_owner,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+do_bpf_send_signal,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+kretprobe_dispatcher,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+x86_fsbase_read_cpu,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+native_get_debugreg,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+perf_copy_attr,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+pcpu_alloc_area,rejected,rejected,math between untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+__get_file_rcu,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+copy_mnt_id_req,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+ioread16be,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+percpu_counter_add_batch,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+build_id_parse_buf,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+exc_debug,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+i8259A_irq_pending,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+xrstors,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+flush_tlb_one_user,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__x64_sys_listns,rejected,rejected,program must be sleepable to call sleepable kfunc check_zeroed_user
+__x64_sys_stime,verified,verified,no terminating verifier diagnostic
+exit_robust_list,rejected,rejected,invalid func unknown#4464
+bpf_strchrnul,rejected,rejected,The sequence of 65537 jumps is too complex.
+native_set_debugreg,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+check_hw_exists,rejected,verified,no terminating verifier diagnostic
+knc_pmu_enable_event,rejected,verified,no terminating verifier diagnostic
+native_write_cr4,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__x64_sys_gettimeofday,rejected,rejected,invalid func unknown#2024
+ktime_get_raw_ts64,rejected,verified,no terminating verifier diagnostic
+get_futex_key,rejected,rejected,R1 invalid mem access 'scalar'
+bpf_task_fd_query_copy,rejected,rejected,"invalid access to memory, mem_size=1 off=1 size=1"
+bpf_cpumask_set_cpu,rejected,rejected,"R2 is ptr_bpf_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+wrfsbase,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+native_safe_halt,load_infrastructure,load_infrastructure,ldimm64 failed to find the address for kernel symbol 'x86_clear_cpu_buffers.ds.11880'.
+iret_to_self,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__mod_zone_page_state,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+mlock_fixup,rejected,verified,no terminating verifier diagnostic
+full_name_hash,rejected,rejected,R2 invalid mem access 'mem_or_null'
+ioread16,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+x86_pmu_del,rejected,rejected,"R7 is ptr___percpu_layout invalid variable offset: off=520, var_off=(0x0; 0xfffffffffffffff8)"
+knc_pmu_disable_event,rejected,verified,no terminating verifier diagnostic
+native_io_delay,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+acpi_pic_sci_set_trigger,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+handle_futex_death,rejected,rejected,invalid func unknown#2000
+kprobe_dispatcher,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+bpf_strcspn,rejected,rejected,The sequence of 65537 jumps is too complex.
+bpf_kptr_xchg,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+wbnoinvd,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+native_read_pmc,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+copy_from_kernel_nofault,rejected,rejected,R6 invalid mem access 'mem_or_null'
+__mod_node_page_state,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+msr_set_bit,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+uart_get_lsr_info,verified,verified,no terminating verifier diagnostic
+serial8250_config_port,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+xas_store,rejected,rejected,"R1 is ptr_xa_node invalid variable offset: off=0, var_off=(0x200; 0x78)"
+do_sync_core,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+check_x2apic,rejected,verified,no terminating verifier diagnostic
+rq_online_rt,rejected,rejected,R3 invalid mem access 'untrusted_ptr_or_null_'
+__x64_sys_settimeofday,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+shmem_get_partial_folio,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+path_from_stashed,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+ktime_get_raw,rejected,verified,no terminating verifier diagnostic
+bpf_perf_link_fill_common,rejected,rejected,R1 invalid mem access 'scalar'
+bpf_cpumask_clear_cpu,rejected,rejected,"R2 is ptr_bpf_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+native_read_msr_safe,rejected,verified,no terminating verifier diagnostic
+iomap_finish_ioend,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+blk_queue_flag_set,rejected,rejected,"R2 is ptr_request_queue invalid variable offset: off=32, var_off=(0x0; 0x1ffffff8)"
+__rdmsr_safe_on_cpu,rejected,verified,no terminating verifier diagnostic
+msr_clear_bit,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+tiocsetd,verified,verified,no terminating verifier diagnostic
+extract_entropy,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__rdgsbase_inactive,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+noist_exc_debug,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+default_idle,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+init_ia32_feat_ctl,rejected,verified,no terminating verifier diagnostic
+apic_is_x2apic_enabled,rejected,verified,no terminating verifier diagnostic
+ptrace_request,rejected,rejected,R1 invalid mem access 'scalar'
+__timekeeping_advance,rejected,verified,no terminating verifier diagnostic
+generic_map_update_batch,rejected,rejected,invalid func unknown#3552
+bpf_strnchr,rejected,rejected,The sequence of 65537 jumps is too complex.
+__htab_lru_percpu_map_update_elem,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__inc_zone_state,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+remap_pfn_range_prepare,rejected,verified,no terminating verifier diagnostic
+__put_unused_fd,rejected,verified,no terminating verifier diagnostic
+sized_strscpy,rejected,rejected,"invalid access to memory, mem_size=1 off=0 size=8"
+p4_pmu_disable_event,rejected,verified,no terminating verifier diagnostic
+trace_clock_x86_tsc,rejected,verified,no terminating verifier diagnostic
+__x64_sys_capget,rejected,rejected,invalid func unknown#6296
+generic_ptrace_peekdata,verified,verified,no terminating verifier diagnostic
+trace_get_user,rejected,rejected,The sequence of 65537 jumps is too complex.
+generic_map_lookup_batch,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+bpf_strnlen,rejected,rejected,The sequence of 65537 jumps is too complex.
+serialize,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__mwaitx,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+reusable_anon_vma,rejected,verified,no terminating verifier diagnostic
+blk_mq_dispatch_wake,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__wrmsr_safe_on_cpu,rejected,verified,no terminating verifier diagnostic
+xas_set_mark,rejected,rejected,"R0 is ptr_xa_node invalid variable offset: off=552, var_off=(0x0; 0xffffffff8)"
+icl_update_topdown_event,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+check_msr,rejected,verified,no terminating verifier diagnostic
+fpu__init_system_generic,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+intel_set_max_freq_ratio,rejected,verified,no terminating verifier diagnostic
+cap_validate_magic,verified,verified,no terminating verifier diagnostic
+irq_percpu_enable,rejected,rejected,R2 invalid mem access 'untrusted_ptr_or_null_'
+rcu_barrier_tasks_generic_cb,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+ktime_get_real_ts64_mg,rejected,verified,no terminating verifier diagnostic
+rdtsc_ordered,rejected,verified,no terminating verifier diagnostic
+__mwait,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__inc_node_state,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+count,rejected,rejected,The sequence of 65537 jumps is too complex.
+__getname_maybe_null,rejected,rejected,sleepable global function do_getname() called in non-sleepable prog
+sha256_blocks_phe,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+xas_clear_mark,rejected,rejected,"R0 is ptr_xa_node invalid variable offset: off=552, var_off=(0x0; 0xffffffff8)"
+delay_halt,rejected,verified,no terminating verifier diagnostic
+perf_msr_probe,rejected,rejected,R7 invalid mem access 'scalar'
+clear_page,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+fpu__init_check_bugs,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+setup_init_fpu_buf,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__x64_sys_capset,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+dirty_sched_domain_sysctl,rejected,rejected,R2 max value is outside of the allowed memory range
+irq_percpu_disable,rejected,rejected,R2 invalid mem access 'untrusted_ptr_or_null_'
+bpf_strrchr,rejected,rejected,The sequence of 65537 jumps is too complex.
+__loadsegment_fs,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+memmap_init_reserved_range,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+copy_strings,rejected,rejected,program must be sleepable to call sleepable kfunc strnlen_user
+simple_pin_fs,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+ns_ioctl,rejected,rejected,R9 invalid mem access 'untrusted_ptr_or_null_'
+proc_bus_pci_write,incomplete,incomplete,BPF program is too large. Processed 32000001 insn
+random_init_early,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+perf_event_nmi_handler,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__wrgsbase_inactive,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+read_tsc,rejected,verified,no terminating verifier diagnostic
+slv_set_max_freq_ratio,rejected,verified,no terminating verifier diagnostic
+ktime_get_update_offsets_now,rejected,verified,no terminating verifier diagnostic
+futex_lock_pi_atomic,rejected,rejected,invalid func unknown#10512
+bpf_strspn,rejected,rejected,The sequence of 65537 jumps is too complex.
+__dec_zone_state,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+proc_map_release,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+arch_ptrace,verified,verified,no terminating verifier diagnostic
+skx_set_max_freq_ratio,rejected,verified,no terminating verifier diagnostic
+amd_get_mmconfig_range,rejected,verified,no terminating verifier diagnostic
+htab_lru_map_update_elem,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+xsetbv,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+rdfsbase,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+mod_zone_page_state,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+remap_pfn_range,rejected,rejected,R0 invalid mem access 'scalar'
+mprotect_fixup,rejected,verified,no terminating verifier diagnostic
+__x64_sys_sendfile,verified,verified,no terminating verifier diagnostic
+path_get,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+hashlen_string,rejected,rejected,R2 invalid mem access 'mem_or_null'
+proc_lookup_de,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+ioread8,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+lpit_read_residency_counter_us,rejected,verified,no terminating verifier diagnostic
+tty_driver_lookup_tty,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+elcr_set_level_irq,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__build_id_parse,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+delay_halt_mwaitx,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+knl_set_max_freq_ratio,rejected,verified,no terminating verifier diagnostic
+__x64_sys_sched_setattr,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+dec_elem_count,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+xgetbv,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+native_write_msr_safe,rejected,verified,no terminating verifier diagnostic
+truncate_inode_pages_range,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+mod_node_page_state,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__dec_node_state,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__x64_sys_getdents,rejected,rejected,invalid func unknown#1208
+__x64_sys_utime,verified,verified,no terminating verifier diagnostic
+percpu_counter_sync,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__sbitmap_queue_get_batch,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+radix_tree_extend,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+delay_halt_tpause,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+get_segment_selector,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+native_write_cr0,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+core_set_max_freq_ratio,rejected,verified,no terminating verifier diagnostic
+init_rt_rq,rejected,verified,no terminating verifier diagnostic
+__wait_on_bit_lock,rejected,verified,no terminating verifier diagnostic
+handle_exit_race,rejected,verified,no terminating verifier diagnostic
+__bpf_strnstr,rejected,rejected,BPF program is too large. Processed 32000001 insn
+__htab_map_lookup_and_delete_batch,rejected,rejected,R1 invalid mem access 'scalar'
+x86_idle_clear_cpu_buffers,load_infrastructure,load_infrastructure,ldimm64 failed to find the address for kernel symbol 'x86_clear_cpu_buffers.ds.11880'.
+__filemap_get_folio_mpol,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+n_tty_ioctl,verified,verified,no terminating verifier diagnostic
+__sys_recvmsg_sock,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__copy_skb_header,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+ip_send_check,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+____sys_recvmsg,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+proto_memory_pcpu_drain,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+unix_skb_to_scm,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+receive_buf,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+ip_copy_metadata,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__sk_mem_raise_allocated,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+ethtool_get_features,rejected,rejected,invalid func unknown#1408
+dev_map_delete_elem,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+netlink_update_socket_mc,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+udp_lib_getsockopt,rejected,rejected,invalid func unknown#2024
+loopback_xmit,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+sock_fasync,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+netdev_core_stats_inc,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+unix_ioctl,rejected,rejected,R1 invalid mem access 'scalar'
+sock_map_prog_update,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+tcp_v4_init,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+sock_queue_err_skb,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+netlink_getsockopt,rejected,rejected,R2 pointer arithmetic on untrusted_btf_func_or_null prohibited
+__reqsk_free,rejected,rejected,R1 invalid mem access 'scalar'
+tcp_child_process,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+start_xmit,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+sk_mc_loop,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+inet_csk_complete_hashdance,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+sk_forced_mem_schedule,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+inet_sk_rx_dst_set,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+raw_getsockopt,rejected,rejected,invalid func unknown#2024
+ip_mc_check_igmp,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+rx_queue_release,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+bpf_iter_fill_batch,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+bpf_iter_unix_put_batch,rejected,rejected,R2 invalid mem access 'scalar'
+unix_sock_destructor,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+m_stop.16388,rejected,rejected,program of this type cannot use helper bpf_unspec#0

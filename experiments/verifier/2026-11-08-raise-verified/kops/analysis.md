@@ -2186,3 +2186,37 @@ creating another pipeline or rebuilding Source. A subsequent native-record
 report will attribute actual remaining first failures. The initial manifest's
 109 definitions absent from retained preparation remain outside this run;
 the exact phobos image cohort and full-image measurement remain pending.
+
+The batch confirmation (job 676, 829 seconds) loaded all 252 original retained
+objects on `dbbe4b477`: 52 verified, 195 rejected, three incomplete and two
+load-infrastructure outcomes. Relative to job 627, 42 definitions gain a
+verified label and all ten earlier verified entries remain verified. These
+are retained-cohort diagnostics, not a full Source or image count. The 109
+original manifest definitions absent from retained preparation stay outside
+scope. `operation-batch-verdicts-20261115.csv` and
+`operation-batch-comparison-20261115.csv` preserve every actual outcome.
+The loaded Native image is 5,014,528 bytes with mtime 1794717072866801328;
+its receipt reports that it does not predate the built verifier object.
+
+The two infrastructure rows retain the unresolved
+`x86_clear_cpu_buffers.ds.11880` symbol. One incomplete row reaches 32,000,001
+processed instructions with a truncated log. The other two expose a distinct
+verifier bug: safe-MSR output R7 is modeled as the union of zero and -EIO,
+then narrowed to zero by a branch, while the earlier constant prepass still
+asserts its pre-operation value -EINVAL (low 32 bits 4294967274). The actual
+load returns -EFAULT with the constant consistency diagnostic. This is not
+an ordinary semantic rejection and remains incomplete in the published table.
+The constant transfer in const_fold.c treats native sequences as ordinary
+helper calls and invalidates only R0–R5, although a native operation can write
+a callee-saved allocated GPR. Repair belongs to that native transfer; removing
+the sanity diagnostic would leave the false fact behind.
+
+Job 677 attributes all 135 remaining native-marker first failures to 91
+instruction/mask/metadata groups, with zero unmatched offsets and zero objects
+newer than the census. Exact generated rows are in
+`definitions-operation-batch-20261115.csv`; the largest group is the already
+examined seven REP alternatives, followed by six locked XADD32 records.
+These include ordinary capability limits as well as unmodeled instructions;
+no admission claim follows from decoding. Raw outputs remain under
+`raw/kops-export-recovery-will-operation-batch-20261115/` and
+`raw/kops-native-records-will-operation-batch-20261115/`.
