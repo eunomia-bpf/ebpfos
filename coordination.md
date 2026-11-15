@@ -861,3 +861,15 @@ existing binding guest fixture to exercise a root/provider numeric collision.
 This is the same generic load-binding task, not a new ISA-family comparison.
 VERIFIED's three draft label files remain untouched. Full census still has
 no new guest verdict; partial successful bindings and all failed raw remain.
+
+KOPS 2026-11-15 10:21 UTC:723 shared census/backend tool update succeeded in
+30s on e73d7698dd; both C++ consumers built through the one shared toolchain.
+724 (8 GiB, after723) now runs the existing fixture's mixed-namespace
+preparation phase on committed code, capturing guest BTF but neither loading
+nor executing the operations. It delays importing the draft export collector.
+725 (20 GiB, after724) then retries verified-package for all current entries.
+Requested parentb03f96635c/kernel ec59,JOBS16; both dry-runs passed,27GiB
+available. Steps raw/steps-kops-will-merged-bindings-{control,package}-20261115.
+This uses the same fixture and preparation implementation, without another
+unit test or Source/image build. Full normal census and default execution
+fixture follow the completed preparation and the owner's committed collector.
