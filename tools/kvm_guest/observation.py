@@ -106,34 +106,25 @@ class JitObservation:
   # Parsing the annex is what fills self.registers, so ask for a name only
   # after that has happened.
   self.register_number('gs_base')
-  # The kernel GS base is its own register ('k_gs_base'); 'gs_base' is the
-  # user base and is not where per-CPU data lives.
-  name='k_gs_base' if 'k_gs_base' in self.registers else 'gs_base'
-  number=self.register_number(name)
-  # The plain annex declares the segment bases 4 bytes wide, which is the
-  # architectural selection width, not the 64-bit base the CPU uses. Read the
-  # eight bytes at the declared offset so a full base is recovered; fall back
-  # to the 'p' packet only if the blob is too short to hold one.
-  # QEMU declares the segment bases 4 bytes wide but packs the following
-  # register immediately after that width in 'g', so a base straddles two
-  # declared slots. Take the value from the next declared offset when the gap
-  # is 4 bytes, which is what the recorded blobs show; otherwise use the
-  # declared width.
+  # SWAPGS exchanges the active GS base and the saved kernel-GS MSR. At a
+  # kernel instruction the active base is normally the per-CPU area; the
+  # saved base can be the user's zero. Keep both observations, preferring
+  # the active base when it identifies the kernel area.
   blob=row.get('registers_reply') or ''
-  # The annex's cumulative offsets are right; its declared WIDTHS are 4 for
-  # every register, while a segment base is 8 bytes. Taking eight bytes at
-  # the declared offset is what reproduces a kernel base
-  # (0xffff88810f2e7d40 for left-c17-0, the one recorded hardware hit);
-  # four bytes there yields 0xf2e7d4000000000, a truncation.
-  offset,_declared=self.offsets.get(name,(None,None))
-  width=8 if offset is not None else None
-  if offset is not None and width and len(blob) >= (offset+width)*2:
-   reply=blob[offset*2:(offset+width)*2]
-  else:
-   reply=self.request(f'p{number:x}')
-  row['gs_base_width']=width
-  row['gs_base_reply']=reply
-  base=int.from_bytes(bytes.fromhex(reply),'little')
+  candidates={}
+  for name in ('gs_base','k_gs_base'):
+   if name not in self.registers:continue
+   offset,_declared=self.offsets.get(name,(None,None))
+   if offset is not None and len(blob) >= (offset+8)*2:
+    reply=blob[offset*2:(offset+8)*2]
+   else:
+    reply=self.request(f'p{self.register_number(name):x}')
+   candidates[name]=dict(reply=reply,value=int.from_bytes(bytes.fromhex(reply),'little'))
+  name=next((name for name,value in candidates.items()
+             if self.page_offset_base <= value['value'] < (1<<64)), 'gs_base')
+  row['gs_base_candidates']=candidates;row['gs_base_register']=name
+  reply=candidates[name]['reply'];base=candidates[name]['value']
+  row['gs_base_width']=8;row['gs_base_reply']=reply
   slot=(base+context['percpu_offset']) & ((1<<64)-1)
   row['current_task_slot']=slot
   # A base that is not a direct-map address belongs to a CPU stopped in user
