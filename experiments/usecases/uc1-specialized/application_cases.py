@@ -11,6 +11,7 @@ import csv
 import difflib
 import gzip
 import io
+from importlib import import_module
 import json
 import math
 from pathlib import Path
@@ -495,7 +496,10 @@ def measure_application(a, loader=None):
     worker = out/'database-worker.sh'
     worker_script = DATABASE_WORKER
     if getattr(a, 'jit_witness', False):
-        worker_script = JIT_BEGIN + worker_script.replace('exit "$status"\n', JIT_END+'exit "$status"\n')
+        worker_script = worker_script.replace('/usr/local/bin/ycsb -run',
+                                              JIT_BEGIN+'/usr/local/bin/ycsb -run', 1)
+        point = '/bin/busybox cat /proc/uptime > /output/database-end.uptime\n'
+        worker_script = worker_script.replace(point, JIT_END+point, 1)
     if a.case == 'q3':
         worker_script = worker_script.replace('/usr/local/bin/ycsb -run', '/data/ycsb -run')
     if getattr(a, 'profile_kernel', False):
@@ -542,6 +546,12 @@ def measure_application(a, loader=None):
         elif getattr(a, 'jit_witness', False):
             with tempfile.TemporaryDirectory(prefix='usecase-jit-', dir='/var/tmp') as control:
                 observer = JitObservation(Path(control)/'gdb', out)
+                from tools.aot.tasks import struct_members
+                scoped = import_module('experiments.usecases.component-composition.scoped')
+                observer.task_context = dict(
+                    percpu_offset=scoped.current_task_offset(a.tree),
+                    comm_offset=struct_members(a.tree/'inputs/native.vmlinux',
+                                               dict(task_struct=['comm']))['task_struct.comm'])
                 pending = bytearray()
 
                 def observe(process, data):
