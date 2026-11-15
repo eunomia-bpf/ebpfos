@@ -79,3 +79,7 @@ PERF_BOOT_IMAGE ?= $(T)/raw/aot-candidate/aot.bzImage
 .PHONY: perf-boot-diagnostic
 perf-boot-diagnostic:
 	$(PYTHON) experiments/perf/attribution/run.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/boot --image aot --kernel-image $(PERF_BOOT_IMAGE) --boot-diagnostic --timeout 60
+
+.PHONY: perf-postgres-base
+perf-postgres-base:
+	$(PYTHON) experiments/usecases/component-composition/applications.py --sources /workspaces/store/apps --output /workspaces/store/apps/static --jobs $(JOBS) --only postgres

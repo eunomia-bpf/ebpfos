@@ -97,40 +97,16 @@ cp wrk "$OUT/wrk"
     # the shared-library links fail; none of them is needed, so the client tools
     # are built with -o submake-libpq against the libpq.a that does build.
     'postgres': ('pg.tar.bz2', 'postgresql-', r'''
-./configure --without-readline --without-zlib --without-icu --without-perl \
-  --without-python CFLAGS='-O2' LDFLAGS='-static -no-pie' > configure.log 2>&1 &&
-make -j"$JOBS" -C src/common > make-common.log 2>&1 &&
-make -j"$JOBS" -C src/port > make-port.log 2>&1 &&
-make -j"$JOBS" -C src/timezone > make-timezone.log 2>&1 &&
-# Generated headers once, serially: PostgreSQL's several header-generating
-# submake paths race under -j and one loses with
-# "ln ... errcodes.h: File exists" (job 844). Body compilation stays parallel.
-make -j1 -C src/backend generated-headers > make-headers.log 2>&1 &&
-make -j"$JOBS" -C src/backend > make-backend.log 2>&1 &&
-make -j"$JOBS" -C src/interfaces/libpq libpq.a > make-libpq.log 2>&1 &&
-make -o submake-libpq -j"$JOBS" -C src/bin/pgbench > make-pgbench.log 2>&1 &&
-make -o submake-libpq -j"$JOBS" -C src/bin/initdb > make-initdb.log 2>&1 &&
-make -o submake-libpq -j"$JOBS" -C src/bin/pg_ctl > make-pgctl.log 2>&1 &&
-cp src/backend/postgres "$OUT/postgres" &&
-cp src/bin/pgbench/pgbench "$OUT/pgbench" &&
-cp src/bin/initdb/initdb "$OUT/initdb" &&
-cp src/bin/pg_ctl/pg_ctl "$OUT/pg_ctl" &&
-# initdb -L reads postgres.bki, system_views.sql and friends; PostgreSQL's own
-# install targets are the only thing that assemble that share directory, and
-# the backend's alone is not enough: initdb also runs snowball_create.sql and
-# CREATE EXTENSION plpgsql, so the snowball and pl subtrees install their own
-# SQL and control files (measured on job 846's base, where initdb stopped at
-# "could not open file .../snowball_create.sql").
-make -C src/backend DESTDIR="$PWD/stage" install > make-install.log 2>&1 &&
-make -C src/backend/snowball DESTDIR="$PWD/stage" install-script >> make-install.log 2>&1 &&
-# src/pl and the snowball libraries link shared objects, which a static build
-# has none of; their SQL and control files are plain data, so they are the
-# install's own copy. Measured: plain `install` in either subtree fails at
-# ld with undefined references / "file not recognized".
-mkdir -p stage/usr/local/pgsql/share/extension &&
-cp src/pl/plpgsql/src/plpgsql.control src/pl/plpgsql/src/plpgsql--1.0.sql \
-   stage/usr/local/pgsql/share/extension/ &&
-cp -R stage/usr/local/pgsql/share "$OUT/pg-share"
+./configure --prefix=/usr/local --datadir=/usr/local/pgsql/share --libdir=/usr/local/pgsql/lib \
+  --without-readline --without-zlib --without-icu --without-perl --without-python \
+  CFLAGS='-O2' LDFLAGS='-no-pie' > configure.log 2>&1
+make -j1 -C src/backend generated-headers > make-headers.log 2>&1
+make -j"$JOBS" > make.log 2>&1
+make -j"$JOBS" DESTDIR="$PWD/stage" install > make-install.log 2>&1
+for binary in postgres pgbench initdb pg_ctl; do cp "stage/usr/local/bin/$binary" "$OUT/$binary"; done
+mkdir -p "$OUT/pg-share" "$OUT/pg-lib"
+cp -R stage/usr/local/pgsql/share/. "$OUT/pg-share/"
+cp -R stage/usr/local/pgsql/lib/. "$OUT/pg-lib/"
 '''),
     'ycsb': ('ycsb-cpp-6c94fdb5.tar.gz', 'YCSB-cpp-', r"""
 assets=$(dirname "$OUT")
