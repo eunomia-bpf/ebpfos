@@ -2696,3 +2696,29 @@ label work is preserved; the focused binding test will reuse the existing
 exporter binary through `KOPS_BINDING_REUSE_DRIVER=1`, so that test does
 not build another lane's draft. This tests binding and execution against the
 one existing Native base and does not assert the newer export labels.
+
+Job721 passed the existing binding guest control in32.26 seconds (35-second
+step). The actual worker was e63083fd08 on the unchanged ec59 Native base.
+The fixture started with symbolic tzcnt64 metadata carrying old ID32000 and
+an empty explicit numeric table. Production preparation resolved the guest's
+own BTF; the trusted export loaded `bound_count`, export returned0, and both
+Native and linked-JIT execution returned0 and printed
+`rebound count and ordinary scalar agree`. Raw output remains under
+`/workspaces/store/trees/edit-loop-native/raw/kops-bindings-will-symbolic-bindings-20261115/compiler-operation-bindings`.
+This proves the fixture's binding/load/execution path, not normal verifier
+admission or all prepared entries. The guest reused the existing compiled
+exporter; host collection imported VERIFIED's uncommitted export.py label
+edits, retained as a source-scope limitation. No new-label publication is
+inferred, and a complete normal census needs the owner's committed reader.
+
+The shared tree now exposes its existing compiled-unit preparation recipe as
+`verified-package`; `verified-inputs` calls that same recipe after its usual
+Native/driver step. This lets the queue finish binding preparation while
+exporter-label code is being committed, without a duplicate pipeline or a
+Source unit target. The resolver receives make's `inputs/native.btf`, derived
+from the actual Native ELF by the existing replacement-if-different rule.
+Its cache observes that BTF fact instead of the whole ELF, so a verifier-only
+relink with an identical graph does not force all binding emissions. The ELF
+remains the preferred source type graph in census.py. The guest proof above
+already uses raw target BTF; the staged preparation now exercises the shared
+make edge. No Native or AOT image rebuild is needed for this stage.

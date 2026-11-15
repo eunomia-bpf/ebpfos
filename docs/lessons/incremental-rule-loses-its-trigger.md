@@ -40,3 +40,12 @@ prerequisite changes even if its generic rules remain byte-identical. GNU make
 then restarts parsing and expands the current source set. The existing focused
 make control exercises real extraction adding a definition, compilation and
 collection in that same invocation, and unchanged result times on the next call.
+
+The November15 retained-operation binding repair similarly needs the type
+graph's dependency, rather than every byte of the Native ELF. The existing
+native.btf stamp derives it from that ELF and keeps its time when equal.
+Using that fact for target resolution preserves the repair for old module
+numbering while avoiding another whole-corpus binding emission after a
+verifier-only relink with identical BTF. The existing preparation recipe is
+also exposed as verified-package so queue jobs can complete it independently
+of the Native/export-driver stage; verified-inputs calls the same recipe.

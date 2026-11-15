@@ -168,10 +168,10 @@ $(RAW)/bindings.stamp: $(IN)/native.vmlinux $(C)/koperation-ids
 	touch $@
 $(RAW)/bindings.log: $(RAW)/bindings.stamp ;
 
-$(IN)/prepared/pools.json: $(IN)/prepared/preparation.csv $(RAW)/bindings.log $(C)/constant-names $(C)/bpf-codegen $(C)/census-unit $(C)/koperation-ids $(IN)/native.vmlinux $(POOLS_CODE)
+$(IN)/prepared/pools.json: $(IN)/prepared/preparation.csv $(RAW)/bindings.log $(C)/constant-names $(C)/bpf-codegen $(C)/census-unit $(C)/koperation-ids $(IN)/native.btf $(POOLS_CODE)
 	$(PYTHON) -m tools.aot.prepare_image_inputs --inputs $(IN)/prepared --names-tool $(C)/constant-names \
 	  --bindings $(RAW)/bindings.log --codegen $(C)/bpf-codegen --jobs $(JOBS) \
-	  --target-image $(IN)/native.vmlinux --census-unit $(C)/census-unit --koperation-ids $(C)/koperation-ids
+	  --target-image $(IN)/native.btf --census-unit $(C)/census-unit --koperation-ids $(C)/koperation-ids
 	touch $@
 
 # A. Failed loads are listed in export/receipt.json; a function A could not
@@ -310,7 +310,7 @@ special-imagecost-summary:
 
 # A fresh verifier census reuses the existing lowered corpus. Only Native and
 # changed native BTF bindings can precede it; the units target is never run.
-.PHONY: verified-inputs verified-census verified-reload verified-lower
+.PHONY: verified-inputs verified-package verified-census verified-reload verified-lower
 verified-global-tool:
 	$(PYTHON) -m tools.toolchain kernel-globals.so --output $(C)/kernel-globals.so
 
@@ -319,6 +319,10 @@ verified-lower: native
 
 verified-inputs: native
 	$(MAKE) -f tools/aot/tree.mk T=$(T) $(IN)/native.btf $(IN)/exporter/image_export
+	$(MAKE) -f tools/aot/tree.mk T=$(T) verified-package
+
+# Package the retained compiled corpus without building an image or driver.
+verified-package:
 	$(MAKE) -f tools/aot/tree.mk T=$(T) -o $(T)/units/compilation.json $(IN)/prepared/pools.json
 
 # Reuse the same retained object preparation for a normal-verifier census
