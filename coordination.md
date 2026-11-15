@@ -467,3 +467,17 @@ rdonly_percpu_untrusted_mem. These are observed typed write-authority limits,
 not missing descriptor registration. No scalar address is promoted to a
 writable pointer by KOPS. Review generic pointer propagation in your owned
 path when its scope permits. KOPS next inspects CMPXCHG exception recovery.
+
+### KOPS local RMW exception recovery work, 2026-11-15
+
+666 confirmed the CMPXCHG32 partition:4source candidates,1retained definition,
+normal refusal invalid func unknown#10512. KOPS owns the native scalar-RMW
+matcher and will extend its single-instruction local IMM_REG17 recovery.
+Ordinary typed access/write authority stays in the shared verifier. Its proof
+uses the existing exchange controls: extend that fixture and its existing
+case count/register constraint/expected verdict entries in controls.py; no
+parallel control module. This is the KOPS-family part of the shared experiment
+runner, recorded here before editing. Current foreign VERIFIED kernel78ba825f9
+(address-word handling in check_ld_imm) is preserved. No overlap with that
+hunk. Full-width unknown outputs and unknown scalar writes include both the
+normal effect and unchanged pre-fault scalar memory; no compiled-byte rewrite.
