@@ -8,7 +8,7 @@ come from the same commit's raw HTTPS endpoint. Nothing builds in this prefix.
 import argparse
 import copy
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
 import csv
 from dataclasses import asdict
 import gzip
@@ -20,6 +20,7 @@ import shutil
 import subprocess
 import sys
 import tarfile
+import time
 import urllib.request
 
 
@@ -303,6 +304,86 @@ def install_one(entry, archives):
     return entry['path']
 
 
+def formal_check(tree, targets, output, jobs):
+    """Check upstream model theorems, retaining builds in the shared tool tree."""
+    from tools.common import memory_workers, unit_memory_slot, profiled_run
+    from tools.aot.link import write_tiers
+    source = PREFIX/'kprog/formal'
+    version = (source/'lean-toolchain').read_text().strip().split(':v')[1]
+    distribution = 'lean-'+version+'-linux'
+    prefix = PREFIX.parent/distribution
+    lean = prefix/'bin/lean'
+    output.mkdir(parents=True, exist_ok=True)
+    if not lean.is_file():
+        archives = tree/'raw/kprog-archives'
+        archives.mkdir(parents=True, exist_ok=True)
+        archive = archives/(distribution+'.zip')
+        if not archive.is_file():
+            pending = archive.with_name(archive.name+'.partial-'+str(time.time_ns()))
+            with urllib.request.urlopen('https://github.com/leanprover/lean4/releases/download/v'+
+                                        version+'/'+archive.name) as response, pending.open('wb') as stream:
+                shutil.copyfileobj(response, stream)
+            os.replace(pending, archive)
+        subprocess.run(['unzip', '-q', '-n', str(archive), '-d', str(PREFIX.parent)], check=True)
+    build = tree/'build/tools/kprog/formal'
+    build.mkdir(parents=True, exist_ok=True)
+    graph = {}
+
+    def visit(name):
+        if name in graph:
+            return
+        path = source/(name.replace('.', '/')+'.lean')
+        dependencies = set()
+        graph[name] = dependencies
+        for line in path.read_text().splitlines():
+            if line.startswith('import '):
+                for dependency in line.split()[1:]:
+                    if (source/(dependency.replace('.', '/')+'.lean')).is_file():
+                        dependencies.add(dependency)
+                        visit(dependency)
+    for target in targets:
+        visit('KProgFormal.'+target)
+    (output/'plan.json').write_text(json.dumps(dict(targets=targets, imports={
+        name: sorted(dependencies) for name, dependencies in graph.items()},
+        lean_version=version, kprog_commit=COMMIT), indent=2)+'\n')
+    memory = tree/'build/tools/kprog/formal-memory'
+    workers = memory_workers(jobs, root=memory)
+
+    def compile_module(name):
+        path = source/(name.replace('.', '/')+'.lean')
+        obj = build/(name.replace('.', '/')+'.olean')
+        obj.parent.mkdir(parents=True, exist_ok=True)
+        inputs = [path, lean, *(build/(dependency.replace('.', '/')+'.olean')
+                              for dependency in graph[name])]
+        if obj.is_file() and all(obj.stat().st_mtime >= dependency.stat().st_mtime for dependency in inputs):
+            return dict(module=name, status='retained', seconds=0)
+        begun = time.monotonic()
+        command = [str(lean), '-j', str(max(1, jobs//workers)), '-o', str(obj), str(path)]
+        (output/(name+'.json')).write_text(json.dumps(command)+'\n')
+        with unit_memory_slot(memory/name.replace('.', '_'), 'lean'):
+            with (output/(name+'.log')).open('wb') as stream:
+                profiled_run(command, cwd=source, stdout=stream, stderr=subprocess.STDOUT,
+                             env={**os.environ, 'LEAN_PATH':str(build)}, check=True)
+        return dict(module=name, status='checked', seconds=round(time.monotonic()-begun, 3))
+    pending, done, active, results = set(graph), set(), {}, []
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        while pending or active:
+            for name in sorted(pending):
+                if graph[name] <= done and len(active) < workers:
+                    active[pool.submit(compile_module, name)] = name
+            pending.difference_update(active.values())
+            if not active:
+                raise RuntimeError('upstream formal imports have a cycle')
+            finished, _ = wait(active, return_when=FIRST_COMPLETED)
+            for future in finished:
+                results.append(future.result())
+                done.add(active.pop(future))
+    write_tiers(output/'modules.csv', sorted(results, key=lambda row: row['module']),
+                fieldnames=['module','status','seconds'])
+    print(json.dumps(dict(targets=targets, modules=len(results), workers=workers,
+                          scope='upstream Lean model theorems; concrete record binding and ISA fidelity remain separate')), flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--archives', type=Path,
@@ -313,10 +394,14 @@ def main():
     parser.add_argument('--operation-inputs', type=Path, help='ranked compiled Source report')
     parser.add_argument('--segment-observations', type=Path, help='retained actual record translations')
     parser.add_argument('--lea-observations', type=Path, help='retained actual LEA record translations')
+    parser.add_argument('--formal-targets', nargs='+', help='upstream ISA model theorem modules and their imports')
     parser.add_argument('--output', type=Path)
     parser.add_argument('--family')
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
     args = parser.parse_args()
+    if args.formal_targets:
+        formal_check(args.tree, args.formal_targets, args.output, args.jobs)
+        return
     if args.segment_observations or args.lea_observations:
         operation_observations(args.tree, args.segment_observations or args.lea_observations, args.output,
                                family='lea' if args.lea_observations else 'mov-gs')

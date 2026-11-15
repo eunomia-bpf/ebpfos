@@ -352,6 +352,11 @@ kops-lea-observations:
 	  --lea-observations $(or $(KOPS_OPERATION_INPUTS),$(RAW)/kops-operation-inputs-$(KOPS_RUN)) \
 	  --output $(RAW)/kops-lea-observations-$(KOPS_RUN)
 
+.PHONY: kops-lea-model
+kops-lea-model:
+	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
+	  --formal-targets X86LeaHandler --output $(RAW)/kops-lea-model-$(KOPS_RUN)
+
 .PHONY: kops-pool-preparation-controls
 kops-pool-preparation-controls: native tools $(T)/inputs/exporter/image_export
 	PYTHONPATH=$(CURDIR) SECTION_CENSUS_COMPILER=$(C)/census-unit \
