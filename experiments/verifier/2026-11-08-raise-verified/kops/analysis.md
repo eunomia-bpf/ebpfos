@@ -2557,3 +2557,22 @@ violation two. Existing migration pinning/FPU test context is reused without
 an adapter change. No processor result is claimed before execution.
 The candidate also includes VERIFIED's committed554 ordinary correction;
 fixed-sample expectations remain unchanged for the new-base confirmation.
+
+The first FSGSBASE proof job 707 was stopped before any stage completed.
+VERIFIED started reader706 after the planned dependency704; letting 707
+replace its base could mix the cohort. KOPS first enumerated its exact
+process tree, then sent SIGTERM only to its listed supervisor3388145. The
+existing handler reaped its session; all listed descendants were confirmed
+gone. Jobs708–710 never started and carry zero-byte worker logs.
+
+A separate writer was also observed after the old705 receipt said Killed:
+step_profile3381494 was orphaned under PID1, leading through build.py3381729
+to Kbuild3385662. Its start matched705's07:09:05 invocation, which reused
+704's output directory. Before any signal to that foreign tree, a fresh
+enumeration found it had exited; KOPS sent it no signal. The installed Native
+image changed from5,014,528bytes at07:16:17 to5,010,432bytes at07:23:51 while
+reader706 was active. This timing is handed to VERIFIED/CORE;706 requires
+its actual per-batch scope to be assessed, rather than a uniform-base claim.
+All raw data and partial build outputs remain. The replacement KOPS proof
+will depend on reader706, followed by the same unchanged controls and
+processor/source checks. No proof is inferred from either interrupted chain.

@@ -35,3 +35,15 @@ output removed. Queue pause status therefore establishes neither stopped
 descendants nor a stable installed base. Candidate staging protects the AOT
 installation; the Native dependency can install earlier. Completed producer
 dependencies and the captured artifact identities remain the relevant evidence.
+
+On November15, will's job705 receipt said Killed while its step_profile3381494
+remained under PID1 and continued through build.py3381729 into Kbuild3385662.
+The Native image changed at07:23:51 during reader706, after a first producer
+receipt704 had already completed. Both producers had named the same raw steps
+folder. KOPS listed and stopped its own later producer707 by sending SIGTERM
+to supervisor3388145; the existing handler reaped every listed descendant.
+The foreign writer exited before a fresh exact listing and received no KOPS
+signal. This recurrence distinguishes a supervisor signal from a queue receipt:
+the active process tree and artifact timestamps establish whether a base writer
+has ended. Raw receipts and the two artifact times remain in the
+[KOperation analysis](../../experiments/verifier/2026-11-08-raise-verified/kops/analysis.md).

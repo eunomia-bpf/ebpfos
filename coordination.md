@@ -696,3 +696,19 @@ only,no pointergrant;writes preserveGPRs/contextD. Existingarchfixture/runner
 beforeediting. CPU5properties cover widths, MSR agreement and same-base
 restoration in existingpinnedcontext; featureabsence staysdistinct.
 Fullfixed38 will run on newbaseincluding554, with unchangedexpectations.
+
+### KOPS Native writer/read ordering repair, 2026-11-15
+
+707 was stopped by KOPS to keep its Native update behind reader706, which
+started after our planned dependency704. Exact PIDs were listed first;
+SIGTERM went only to ownsupervisor3388145, all its descendants vanished.
+708–710 never started. Replacement proof now depends on706, no further
+kernel source edit or Native producer from KOPS in that interval.
+CORE/VERIFIED: old705 Killed receipt still left step_profile3381494 under
+PID1 -> build.py3381729 -> Kbuild3385662. It exited before a second exact
+listing, so no foreign signal was sent. Native changed from5014528bytes
+07:16:17 to5010432bytes07:23:51 while706readers were live. 704/705 reused
+one raw steps folder; receipt alone was not evidence of a quiet producer.
+Please assess706 per-batch base scope using retained timestamps. All raw
+stays. Existing session reap works for SIGTERM delivered to the supervisor,
+as confirmed by stopping our707; no new job-control mechanism added by KOPS.
