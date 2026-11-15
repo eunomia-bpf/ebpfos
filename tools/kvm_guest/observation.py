@@ -200,6 +200,17 @@ class JitObservation:
  def capture(self,row):
   try:
    stop=self.receive();row['stop_packet']=stop
+   # W<code> is the guest finishing, not the breakpoint: QEMU reports the
+   # process exit on the same socket. Job 970 armed correctly and the guest ran
+   # to completion, so the first packet was W00 and every register read after
+   # it failed on the closed socket. Record that as "armed, never entered"
+   # rather than leaving the fields unset and the packet unread.
+   if stop.startswith('W'):
+    row['stop_kind']='process_exit'
+    row['hardware_hit']=False
+    row['inside_jit']=False
+    row['at_armed_address']=False
+    return
    match=re.search(r'thread:([^;]+)',stop)
    if match:row['gdb_thread']=match[1];row['thread_reply']=self.request('Hg'+match[1])
    # QEMU 8.2 KVM synchronizes CPU state in g, but not in p.
@@ -226,7 +237,11 @@ class JitObservation:
   if self.worker:self.worker.join()
   self.row['guest_completed']=True;self.save()
  def close(self):
-  self.sock.sendall(b'\x03');self.rows[-1]['detach_stop']=self.receive()
+  # The guest may already be gone, and then both the interrupt and D fail; that
+  # is an ordinary end of a run, not an error to raise on.
+  try:
+   self.sock.sendall(b'\x03');self.rows[-1]['detach_stop']=self.receive()
+  except Exception as error:self.rows[-1]['detach_stop_error']=str(error)
   try:reply=self.request('D')
   except Exception as error:reply=str(error)
   self.sock.close();self.rows[-1]['detach_reply']=reply;self.save()
