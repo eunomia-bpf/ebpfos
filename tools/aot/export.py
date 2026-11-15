@@ -40,6 +40,28 @@ def source_layout(source_config, image_config):
                      source.get(key) != image.get(key))
 
 
+def exported_tier(row, load_verdict):
+    """The tier one exported object carries into the manifest.
+
+    `row` is an objects.csv row, whose tier column is the KERNEL's answer
+    (bpf_prog_info.tier). The image path loads every definition with
+    BPF_F_TRUSTED_KERNEL to obtain its JIT image, so that column says trusted
+    whatever the verifier said. The verifier's per-program verdict is in
+    loads.csv beside it, and it wins when present: a program whose load was
+    verified is verified. Without this, one failed load left the manifest with
+    no verified tier at all (04-isolation rebuild, 2026-11-15: 42,277 entries
+    all "trusted, unrecorded", link count verified 0).
+
+    A subprogram (index != 0) has no loads.csv row of its own and takes the
+    kernel's answer for its object.
+    """
+    tier = {0: 'verified', 1: 'trusted'}.get(int(row['tier']), 'native')
+    verdict = load_verdict.get(row['program'])
+    if verdict is not None and verdict.get('tier') == 'verified':
+        tier = 'verified'
+    return tier
+
+
 def collect(raw, output, native, tool, config, sites=None, constant_pools=None, sections=None,
             derived_sections=None, *, reuse_programs=None, labels=None):
     from runtime.link.pipeline import stage
@@ -72,6 +94,16 @@ def _collect(raw, output, native, tool, config, sites=None, constant_pools=None,
     output.mkdir(parents=True, exist_ok=True)
     failures = []
     rows = list(csv_rows(raw/'run/objects/objects.csv.gz'))
+    # objects.csv's tier is the KERNEL's answer (bpf_prog_info.tier), and the
+    # image path loads every definition with BPF_F_TRUSTED_KERNEL, so that
+    # column says trusted for every program whatever the verifier said. The
+    # verifier's verdict per program is in loads.csv beside it. One failed
+    # load used to leave the manifest with no verified tier at all, which is
+    # exactly what a reader of the six numbers cannot tell apart from "nothing
+    # verified": reading the verdict from loads.csv keeps the 26,850 verdicts
+    # and marks only the failed program.
+    load_verdict = {row['program']: row for row in
+                    csv_rows(raw/'run/objects/loads.csv.gz')}
     from tools.eval.whole_image.verifier_diagnostics import classify, verifier_failure
     rejections, native_records = {}, []
     for row in csv_rows(raw/'run/objects/loads.csv.gz'):
@@ -164,7 +196,7 @@ def _collect(raw, output, native, tool, config, sites=None, constant_pools=None,
         # Export eligibility is independent of native-name counts and section
         # shape. Preserve the emitted object for the actual image link, which
         # resolves its displaced instructions and surviving references.
-        tier = {0: 'verified', 1: 'trusted'}.get(int(row['tier']), 'native')
+        tier = exported_tier(row, load_verdict)
         if not reason and tier == 'native':
             raise RuntimeError('AOT export returned an unknown tier: ' + name)
         mapped = [] if subprogram else sites.get(name, [])

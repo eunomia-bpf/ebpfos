@@ -1,4 +1,5 @@
 """Retain actual export outcomes and pipeline failures."""
+import json
 import pytest
 import subprocess
 
@@ -339,6 +340,29 @@ def test_empty_export_requires_success_or_a_real_jit_verdict(tmp_path, tier, err
         records = list(csv.DictReader((output/'functions.csv').open()))
         assert records[0]['load_tier'] == 'native'
         assert records[0]['reason'] == 'jit_errno_-95'
+
+
+def test_verified_verdict_survives_the_one_trusted_export_load():
+    """One failed load must not cost every other program its verified verdict.
+
+    Measured on the 04-isolation rebuild (2026-11-15): loads.csv had 2,047
+    verified rows in one batch while objects.csv had tier 1 (trusted) for all
+    2,486, because the image path loads through the one trusted load to obtain
+    the JIT image and objects.csv records the KERNEL's answer
+    (bpf_prog_info.tier). The manifest then carried 42,277 entries all
+    "trusted, unrecorded" and the link counted verified: 0, so a failed export
+    and "nothing was verified" became indistinguishable.
+    """
+    from tools.aot.export import exported_tier
+    kernel_says_trusted = {'program': 'entry-3432', 'tier': '1'}
+    assert exported_tier(kernel_says_trusted, {'entry-3432': {'tier': 'verified'}}) == 'verified'
+    # A rejected program keeps the kernel's answer, and a subprogram (no row of
+    # its own) takes its entry's object unchanged.
+    assert exported_tier(kernel_says_trusted, {'entry-3432': {'tier': 'rejected'}}) == 'trusted'
+    assert exported_tier(kernel_says_trusted, {}) == 'trusted'
+    # The kernel's other answers still map as before.
+    assert exported_tier({'program': 'e', 'tier': '0'}, {}) == 'verified'
+    assert exported_tier({'program': 'e', 'tier': '2'}, {}) == 'native'
 
 
 def test_export_cli_forwards_inputs_to_shared_guest_transport(tmp_path, monkeypatch):
