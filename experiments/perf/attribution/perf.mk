@@ -97,3 +97,6 @@ perf-ros2-downloads: $(ROS_APT)/ros-archive-keyring.gpg
 	mkdir -p $(ROS_APT)/lists/partial $(ROS_APT)/archives/partial
 	apt-get $(ROS_APT_OPTIONS) update
 	apt-get $(ROS_APT_OPTIONS) --download-only --no-install-recommends -y install ros-kilted-controller-manager ros-kilted-ros2-control ros-kilted-ros2-controllers ros-kilted-robot-state-publisher
+.PHONY: perf-ros2-stage
+perf-ros2-stage:
+	find $(ROS_APT)/archives -maxdepth 1 -name '*.deb' -print0 | xargs -0 -n1 -P$(JOBS) sh -c 'dpkg-deb -x "$$1" /workspaces/store/apps/static' sh
