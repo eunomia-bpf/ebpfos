@@ -550,3 +550,16 @@ already published parent e1a918145d under28dff730c9 before kernelpush; source
 availability is restored. Preserve kernel-before-parent order for future steps.
 These are focusedlabels; the prior252table is not silently relabeled on this
 newbase. No AOTimage/workloadboot or image-widecount is claimed.
+
+### KOPS next fixed-register opcode partition, 2026-11-15
+
+677's actual native-record table includes threeRDPMC, oneXGETBV and twoXSETBV
+first failures. KOPS extends the existing architectural KOperation matcher
+for these ECX/EDX:EAX forms, using scalar32results and existing CPU-context
+optionD obligations; no new ordinary check or byte rewrite. Existingarch
+fixture/controls.py gains6cases(3positive,3wrong-register/suffixnegative),
+recorded here before touching that shared KOPS-family runner. SharedNative/BPF
+CPUforms use unchanged CPU settings and hardware feature selection: count
+actualexecuted arms separately from unsupported-feature returns. A failed or
+skipped arm is not actualinstruction evidence. Current Native9cda proof and
+perdeflabels are already published; no full batch is rerun for this addition.
