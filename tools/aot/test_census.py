@@ -1280,7 +1280,7 @@ def test_in_place_source_import_refresh_keeps_complete_provider_modules(tmp_path
     prepare(tmp_path/'census', native, output, build('../aot/census_unit.cpp'),
             toolchain.path('bpf-codegen'), reuse_prepared=output)
     assert packaged
-    # With an unchanged Source, a newer Native BTF must rebind the package.
+    # With an unchanged Source, a newer Native image must rebind the package.
     stamp = (output/'7/inputs.json').stat().st_mtime
     os.utime(tmp_path/'census/7/lowered.bc', (stamp-1, stamp-1))
     packaged.clear()
@@ -1288,6 +1288,31 @@ def test_in_place_source_import_refresh_keeps_complete_provider_modules(tmp_path
             toolchain.path('bpf-codegen'), reuse_prepared=output)
     assert not packaged
     os.utime(native, (stamp+1, stamp+1))
+    prepare(tmp_path/'census', native, output, build('../aot/census_unit.cpp'),
+            toolchain.path('bpf-codegen'), reuse_prepared=output)
+    assert packaged
+    # When the base carries its own ELF, that image is the type input. A
+    # detached native.btf beside it is a separate product that can lag the
+    # image, so its timestamp alone must not rebind anything (KOPS 2026-11-15:
+    # one kernel revision's IDs 71176/71220/71268 named kop_* in the image and
+    # irq_* in the detached BTF).
+    image = tmp_path/'native.vmlinux'
+    image.write_bytes(native.read_bytes())
+    settled = (output/'7/inputs.json').stat().st_mtime
+    os.utime(image, (settled+1, settled+1))
+    packaged.clear()
+    prepare(tmp_path/'census', native, output, build('../aot/census_unit.cpp'),
+            toolchain.path('bpf-codegen'), reuse_prepared=output)
+    assert packaged
+    settled = (output/'7/inputs.json').stat().st_mtime
+    os.utime(image, (settled-2, settled-2))
+    (tmp_path/'native.btf').write_bytes(b'stale numbering')
+    os.utime(tmp_path/'native.btf', (settled-1, settled-1))
+    packaged.clear()
+    prepare(tmp_path/'census', native, output, build('../aot/census_unit.cpp'),
+            toolchain.path('bpf-codegen'), reuse_prepared=output)
+    assert not packaged
+    os.utime(image, (settled+1, settled+1))
     prepare(tmp_path/'census', native, output, build('../aot/census_unit.cpp'),
             toolchain.path('bpf-codegen'), reuse_prepared=output)
     assert packaged

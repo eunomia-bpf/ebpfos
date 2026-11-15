@@ -177,7 +177,14 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
     previous = {row['id']: row for row in read_tiers(Path(reuse_prepared)/'preparation.csv')} if reuse_prepared else {}
     inputs = None
     layout = Path(native).parent/'percpu-layout.tsv'
-    type_btf = Path(native).parent/'native.btf'
+    # Packaging reads the type graph out of the Native ELF it was lowered from.
+    # A detached native.btf beside it is a separate product that can lag the
+    # image (KOPS 2026-11-15: IDs 71176/71220/71268 named kop_* in the image
+    # and irq_* in the Nov-13 detached BTF), so it is only the fallback for a
+    # base that carries no ELF of its own.
+    type_btf = Path(native).parent/'native.vmlinux'
+    if not type_btf.is_file():
+        type_btf = Path(native).parent/'native.btf'
     if not type_btf.is_file():
         type_btf = Path(native)
 
