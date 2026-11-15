@@ -2,11 +2,12 @@
 
 ## Question
 
-The compiled image is 1.12 times Native for a hot read, 1.18 for a hot stat and
-1.83 for fork. Two mechanisms were named so far: the four `pt_regs` window
-checks each replaced entry performs, and the absolute addresses the copies must
-use because a RIP-relative operand does not survive relocation. This measures
-how much of the gap each one carries.
+This historical cohort measured the compiled image at 1.12 times Native for
+a hot read, 1.18 for a hot stat and 1.83 for fork. Its emitted code contains
+four stock-JIT probe-load range tests at the `pt_regs` loads and additional
+address formation. Those tests are not replacement requirements, and AOT ELF
+relocations can preserve RIP-relative operands. This comparison describes
+the emitted cohort; it does not isolate each cost experimentally.
 
 ## The entry's share is small
 
@@ -21,12 +22,13 @@ allocation, no body worth naming.
 | Raw fork | 28.82 ms | 56.69 ms | 1.8285 | +27.2 µs |
 
 The entry overhead is 2.7 ns per call and its range is the tightest of the
-four: [1.0366, 1.0448], all five pairs above 1.03. That is the four window
-checks, and it is 3.8% of a `getpid`. It is **not** what makes the read path
-slow: the read gap is 18.8 ns per operation, seven times the entry figure, and
-the stat gap is 48.7 ns, eighteen times. Those belong to the bodies -
-`vfs_read` grows 116 to 181 instructions and `shmem_file_read_iter` 147 to
-191 - not to the entry.
+four: [1.0366, 1.0448], all five pairs above 1.03. It includes the four visible
+probe-load range tests and other entry emission; their individual share was
+not isolated. It is 3.8% of a `getpid`. The measured read gap is 18.8 ns per
+operation, seven times the entry figure; the stat gap is 48.7 ns, eighteen
+times. Recorded body growth (`vfs_read` from 116 to 181 instructions and
+`shmem_file_read_iter` from 147 to 191) identifies compiler costs to investigate,
+without assigning the entire remaining elapsed difference to those bodies.
 
 ## Fork is the exception, and it is two effects
 
@@ -63,12 +65,15 @@ absolute-address sites removed, which is an emission change.
 ## What this means for the target number
 
 The private pread chain measured 1.0512 against matched stock. Its own read
-path costs 18.8 ns per operation more than Native, of which 2.7 ns is the
-entry it needs to be replaceable at all and about 16 ns is the body. So a
-change that removes the entry windows alone cannot recover the target: it
-would move 1.1211 to about 1.10 against Native, not to 1.00. Removing body
-growth needs the chain to be compiled closer to what Native does, which is a
-compilation question rather than a selection one.
+path costs 18.8 ns per operation more than Native in the whole-image
+comparison, while the separate `getpid` case has a 2.7 ns delta. Subtracting
+those cases is a rough scale comparison, not a measured causal decomposition
+or a prediction of a repaired image's ratio. Entry replacement does not
+require the stock probe tests. The rebuilt image needs its own matched
+measurement after emission changes; body growth and address formation remain
+generic compiler targets. The application threshold is recorded in
+[headroom-analysis.md](../../headroom-analysis.md), without subtracting an
+unmeasured check-removal gain from it.
 
 ## Limits
 

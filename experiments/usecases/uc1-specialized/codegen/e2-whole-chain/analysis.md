@@ -121,9 +121,10 @@ movabsq $0x800000a00000,%r10 ; cmpq %r10,%r11 ; ja <load> ; xorl %ecx,%ecx
 ```
 
 That is a bound test on each `(struct pt_regs *)` argument offset before the
-field load, with a zero result when the test fails. It is the entry ABI's cost:
-every syscall entry pays four windows before doing any work of its own, which
-is why the shortest function in the chain has the largest ratio and why the
+field load, with a zero result when the test fails. These are the stock JIT's
+probe-load range tests in that historical cohort, not required entry-ABI or
+replacement checks. Their repeated emission helps explain why
+the shortest function in the chain has the largest ratio and why the
 already-large `copy_process` has the smallest. The transform itself is not the
 cause: the same body without the constant-field substitution is 4% slower
 again, and inside one boot publishing the specialized body changes nothing

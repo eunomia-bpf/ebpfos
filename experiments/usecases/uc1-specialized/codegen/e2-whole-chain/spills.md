@@ -1,4 +1,4 @@
-# The spills are register pressure, and IR cannot see them
+# Frame traffic appears after IR lowering
 
 ## The bisect
 
@@ -23,15 +23,19 @@ The body moves by eight lines and back again, and keeps one `alloca`
 throughout. There is no stage where the IR gains a stack slot. Yet the machine
 code for the same function differs by 45 stores.
 
-So the stores are not an IR transformation. They are the BPF backend's
-register allocator spilling, and the IR cannot show them because the IR has no
-spilled values to show.
+The extra stores appear after these IR stages. Backend register allocation
+and the JIT's native-frame/call preservation both introduce machine-level
+traffic; an unchanged IR `alloca` count does not separate those contributions.
+The allocator's own MIR is needed to identify its individual spill decisions.
 
 ## Why the allocator spills more
 
-BPF version 4 has eleven general-purpose registers; x86-64 has sixteen. The
-compiled body therefore starts with five fewer registers for the same live
-set, and a body with `filemap_read`'s live ranges spills more.
+Standard BPF exposes R0–R9 and a read-only frame pointer. The allocatable x86-64 set
+also depends on frame, call and scratch-register contracts; subtracting the
+two architectural register counts does not predict a body's spill count.
+The observed frame growth is consistent with register pressure. Later
+source-ABI sixth-argument allocation and its execution controls are recorded
+in [analysis.md](analysis.md#existing-sixth-register-allocation-2026-11-14).
 
 The fork chain shows the same pattern independently, which is the check that
 this is a general property rather than one function's accident: of fourteen
@@ -42,10 +46,12 @@ register pressure predicts exactly that ordering.
 
 ## What this settles
 
-The image's ~5% is now fully traced without an unexplained link:
+The historical observations identify several emission-cost classes; they do
+not fully decompose the measured elapsed gap:
 
-1. Each replaced entry pays four `pt_regs` window checks, 2.7 ns of the read
-   path's 18.8 ns gap (`cost-analysis.md`).
+1. The historical entry has four stock-JIT probe-load range tests. They are
+   not required for entry replacement. The old `getpid` comparison measured
+   a total 2.7 ns entry delta, without isolating those tests (`cost-analysis.md`).
 2. The bodies themselves pay register spills the x86 build avoids, because BPF
    has fewer registers; across the chain the compiler's own reachability record
    names, that is 101 extra stores over 38 bodies, led by `iov_iter_zero` (+16)
@@ -57,11 +63,18 @@ The image's ~5% is now fully traced without an unexplained link:
 
 ## Consequence
 
-None of the three costs is a mistake in the scheme: the windows make an entry
-replaceable, and eleven-register spilling follows from targeting the kernel's
-BPF machine. Moving the target below 1.0 means either not replacing every
-entry, or making the bodies cheap enough that the spill cost falls inside the
-5% the transform already saves.
+The stock probe tests and emitted address forms are optimization targets,
+not architectural requirements of replacement. Register traffic must be
+reduced while preserving the actual ABI and live values. In the current JIT,
+R9 carries the sixth native argument, R10/R11 serve scratch operations, and
+R12 also serves aligned native frames and arena addressing; those registers
+cannot simply be reassigned as an unqualified spill cache.
+
+Crossing Native still requires a matched generic denominator and a measured
+specialization gain larger than its overhead. The historical approximately
+5% generic-to-specialized gain and the static frame counts establish no
+current Native speedup; [headroom-analysis.md](../../headroom-analysis.md)
+states the cohort-specific threshold.
 
 ## Limits
 

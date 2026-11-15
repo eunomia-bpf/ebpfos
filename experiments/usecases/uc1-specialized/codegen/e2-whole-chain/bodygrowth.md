@@ -45,14 +45,16 @@ instructions, and its frame stores go from 13 to 58 while its frame grows from
 328 to 400 bytes: 45 extra stores and 9 extra loads for one function, with no
 change in how it reaches globals. `__x64_sys_pread64` grows 6 to 47 and
 `rw_verify_area` 28 to 62 with no frame traffic at all, so those two are the
-per-entry windows; everything else in the chain pays the frame.
+historical stock-JIT probe-load range tests; the other recorded bodies also
+carry frame traffic. These tests are not object-selection or replacement checks.
 
 **The address form is fork's.** The fork figures cover the fourteen functions
 named here, which `copy_process` does call but alongside about sixty others;
 [fork-list.md](fork-list.md) checks the list and states that scope. The fork chain's 53 RIP-relative operands
-become zero, and 49 address-then-load sites appear where Native had 2. A copy
-placed at another address cannot keep a relative operand, so it materializes
-the address first; a Native body that folds a constant into an immediate
+become zero, and 49 address-then-load sites appear where Native had 2. Those
+copies materialized the address first; a final-image ELF relocation can
+instead retain a relative operand, as the later address-model controls show.
+A Native body that folds a constant into an immediate
 (6 sites) instead loads it through a materialized address (42).
 
 Two concrete instances, both from `vfs_read`:
@@ -76,19 +78,21 @@ address form's share and everything else; doing that cleanly needs a build
 with the spills or the absolute addresses removed, which is an emission change
 and a separate decision.
 
-Nor does it say the growth is avoidable. A printed body that must be
-loadable at an arbitrary address, and that the kernel may patch per copy,
-cannot in general keep a relative operand; and the frame pointer is what makes
-a copy's stack layout inspectable. Both are properties of the compilation
-scheme, not mistakes in it.
+These static counts do not measure the gain from changing an emitter.
+Symbolic AOT relocation can preserve relative addressing, while allocation
+and native-frame changes must preserve call, recovery and unwind contracts.
+The frame-pointer experiments in `frames.md` do not establish frame-pointer
+removal as the source of the gap.
 
 ## Consequence for the target
 
 The 5% the transform saves and the roughly 10% the image costs are separate
-quantities. Removing the entry windows touches 2.7 ns of the 18.8 ns read gap;
-the rest is frame traffic in `filemap_read` and its callees. So an emission
-change that keeps frame pointers out of hot read bodies is the lever that can
-move the target below 1.0, not a further reduction of the entry.
+quantities. The old 2.7 ns entry comparison does not isolate probe-test cost
+or partition the remaining 18.8 ns read gap. `filemap_read` is outside the
+seven-function chain identified above; the broader 38-body source-origin
+record has its own scope. Generic spill and symbolic-address improvements
+need own-input emission comparisons and matched execution measurements
+before their effect on the Native threshold can be stated.
 
 ## Limits
 
