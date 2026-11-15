@@ -20,6 +20,7 @@ extern struct static_key_false inlineasm_codegen_key;
 	X(full_register_name) X(x87_input_goto) X(aligned_frame) X(alignstack) X(frame_addresses) \
 	X(bit_scan) X(bit_reverse) X(bit_leading) X(bit_test) X(timestamp_fenced) X(timestamp_optional_aux) \
 	X(counter_width) X(xcr_width) X(xcr_restore) \
+	X(random_word) X(random_double) X(seed_double) \
 	X(preserving_thunk) X(preserving_notrace_thunk) \
 	X(store_gdt) X(store_idt) X(reload_gdt) X(reload_idt) \
 	X(absolute_gs_counter) X(absolute_gs_exchange) X(identity_goto) X(stack_barrier) X(halt) \
@@ -76,8 +77,28 @@ static __attribute__((always_inline)) inline unsigned long inlineasm_cpu_leaf(un
 	unsigned long a, b, c, d;
 	asm volatile("cpuid" : "=a"(a), "=b"(b), "=c"(c), "=d"(d)
 		: "0"(leaf), "2"(0) : "cc");
-	return leaf == 1 ? c : a;
+	return leaf == 1 ? c : leaf == 7 ? b : a;
 }
+
+/* Independent entropy draws need not agree. Compare their architectural
+ * failure-zero and dword upper-lane properties instead. Return 3 for an
+ * unavailable feature; 0 is actual execution with the expected properties.
+ */
+#define INLINEASM_ENTROPY(name, instruction, leaf, feature, narrow) \
+INLINEASM_FN inlineasm_case_##name(INLINEASM_CONTEXT(input)) \
+{ \
+	unsigned long value; \
+	_Bool success; \
+	if ((leaf == 7 && inlineasm_cpu_leaf(0) < 7) || \
+	    !(inlineasm_cpu_leaf(leaf) & (1UL << feature))) \
+		return 3; \
+	asm volatile(instruction : "=r"(value), "=@ccc"(success) : : "cc"); \
+	return (!success && value != 0) || (narrow && (value >> 32) != 0); \
+}
+INLINEASM_ENTROPY(random_word, "rdrand %k0", 1, 30, 1)
+INLINEASM_ENTROPY(random_double, "rdrand %0", 1, 30, 0)
+INLINEASM_ENTROPY(seed_double, "rdseed %0", 7, 18, 0)
+#undef INLINEASM_ENTROPY
 
 INLINEASM_FN inlineasm_case_counter_width(INLINEASM_CONTEXT(input))
 {

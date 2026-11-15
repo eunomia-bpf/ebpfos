@@ -2404,3 +2404,15 @@ if entropy were bounded like a bit-scan result. Three shared CPU forms compare
 failure-zero and dword upper-lane properties across independent draws, with
 unavailable-feature returns kept distinct. Actual random values are not
 compared for equality, and success/failure frequencies are not inferred.
+
+The entropy transfer extends the existing native scalar-bit decoder for the
+register forms of RDRAND and RDSEED at 32/64 bits. Its arbitrary-result flag
+prevents their outputs from receiving the scan-result bound; dword outputs
+are zero-extended and full-width coercion remains an identity. The optional
+normalized condition suffix receives only the boolean range. The 16-bit
+partial-register route is unchanged. Existing opcode, register and metadata
+matching stays local to the KOperation domain; ordinary code gains no check.
+The six new bit-family controls and three CPU property forms are committed
+for focused proof. CPU results must distinguish feature skips (three) from
+executed properties (zero) and violations (one); pruning continues to make
+return-log coverage unsupported rather than inventing a full postcondition.

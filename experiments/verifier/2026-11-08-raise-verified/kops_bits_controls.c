@@ -1,7 +1,34 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "kops_fixture.h"
 typedef unsigned long long u64;
-#if CASE >= 16
+#if CASE >= 23
+KOPS_ENTRY u64 kops_control(u64 input, u64 index)
+{
+    u64 value;
+    _Bool carry;
+    __asm__ volatile(
+#if CASE == 25 || CASE == 26
+#if CASE == 26
+                     ".byte 0xf3; "
+#endif
+                     "rdseedq %0"
+#elif CASE == 24
+                     "rdrandl %k0"
+#else
+                     "rdrandq %0"
+#endif
+#if CASE == 27
+                     "; nop"
+#endif
+                     : "=r"(value), "=r"(carry) : : "cc");
+#if CASE == 28
+    /* Entropy is not a bit position bounded by the operand width. */
+    if (value > 64)
+        return *(volatile u64 *)input;
+#endif
+    return value + carry;
+}
+#elif CASE >= 16
 struct kops_bitmap { u64 words[4]; };
 KOPS_ENTRY u64 kops_control(struct kops_bitmap *input, u64 index)
 {

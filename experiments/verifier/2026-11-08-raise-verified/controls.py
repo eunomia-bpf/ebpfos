@@ -250,7 +250,7 @@ def kops_controls(tree, output, family='ud2'):
              'fault_read':'kops_fault_read_controls.c',
              'fault_write':'kops_fault_write_controls.c','strings':'kops_string_controls.c'}[family]
     cases=range({'alternatives':12,'literals':6,'msr_fault':8,'arithmetic':18,'conditions':8,
-                 'literal_binding':5,'bits':23,'thunks':10,'port_partial':8,'descriptor':14,
+                 'literal_binding':5,'bits':29,'thunks':10,'port_partial':8,'descriptor':14,
                  'absolute_gs':18,'stack_barrier':8,'store':20,'load':33,
                  'typed_exchange':12,'half_rmw':16,'readonly':16,'fault_read':12,'fault_write':16,
                  'cpu':11,'flags':11,'strings':26,'exchange':18,'architectural':16}.get(family,10))
@@ -356,6 +356,12 @@ def kops_controls(tree, output, family='ud2'):
             contents,changes=re.subn(pattern,lambda match:match[1]+'={rax},={rdx},',ir.read_text())
             if changes!=1:
                 raise AssertionError('recovery exchange register constraints changed')
+            ir.write_text(contents)
+        if family=='bits' and case>=23:
+            pattern=r'(asm sideeffect "[^"]*", ")=r,=r,'
+            contents,changes=re.subn(pattern,lambda match:match[1]+'=r,={@ccc},',ir.read_text())
+            if changes!=1:
+                raise AssertionError('entropy condition fixture constraint shape changed')
             ir.write_text(contents)
         if family=='conditions' and case<6:
             original,fixed=('=r,=r,','={@ccz},={rax},') if case==4 else (
@@ -501,7 +507,8 @@ def kops_controls(tree, output, family='ud2'):
               else ['verified']*6+['rejected']*2 if family=='conditions'
               else ['verified']*5 if family=='literal_binding'
               else ['verified']*12+['rejected']*4+
-                   ['verified','rejected','verified','rejected','verified','rejected','rejected'] if family=='bits'
+                   ['verified','rejected','verified','rejected','verified','rejected','rejected']+
+                   ['verified']*3+['rejected']*3 if family=='bits'
               else ['verified']*2+['rejected']*6+['verified','rejected'] if family=='thunks'
               else ['verified']*7+['rejected']*4 if family=='cpu'
               else ['verified']*6+['rejected']*5 if family=='flags'
