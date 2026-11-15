@@ -1,0 +1,42 @@
+function,before,after,first_diagnostic
+enqueue_pushable_task,rejected,rejected,R2 invalid mem access 'untrusted_ptr_or_null_'
+rq_online_dl,rejected,rejected,R3 invalid mem access 'untrusted_ptr_or_null_'
+task_file_seq_stop,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+bpf_cpumask_test_and_clear_cpu,rejected,rejected,"R2 is ptr_bpf_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+blk_queue_flag_clear,rejected,rejected,"R2 is ptr_request_queue invalid variable offset: off=32, var_off=(0x0; 0x1ffffff8)"
+set_rq_online,rejected,rejected,R2 invalid mem access 'untrusted_ptr_or_null_'
+bpf_cpumask_test_and_set_cpu,rejected,rejected,"R2 is ptr_bpf_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+pnpacpi_parse_ext_irq_option,rejected,rejected,"invalid access to memory, mem_size=21 off=21 size=4"
+cpupri_set,rejected,rejected,"R6 is ptr_cpupri invalid variable offset: off=8, var_off=(0x0; 0x3ffffff8)"
+acpi_extract_apple_properties,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+perf_clear_dirty_counters,rejected,rejected,"R4 is ptr___percpu_layout invalid variable offset: off=0, var_off=(0x0; 0xfffffffffffffff8)"
+do_bpf_send_signal,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+pcpu_alloc_area,rejected,rejected,math between untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+bpf_cpumask_set_cpu,rejected,rejected,"R2 is ptr_bpf_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+x86_pmu_del,rejected,rejected,"R7 is ptr___percpu_layout invalid variable offset: off=520, var_off=(0x0; 0xfffffffffffffff8)"
+xas_store,rejected,rejected,"R1 is ptr_xa_node invalid variable offset: off=0, var_off=(0x200; 0x78)"
+rq_online_rt,rejected,rejected,R3 invalid mem access 'untrusted_ptr_or_null_'
+bpf_cpumask_clear_cpu,rejected,rejected,"R2 is ptr_bpf_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+blk_queue_flag_set,rejected,rejected,"R2 is ptr_request_queue invalid variable offset: off=32, var_off=(0x0; 0x1ffffff8)"
+__inc_zone_state,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__put_unused_fd,verified,verified,no terminating verifier diagnostic
+xas_set_mark,rejected,rejected,"R0 is ptr_xa_node invalid variable offset: off=552, var_off=(0x0; 0xffffffff8)"
+irq_percpu_enable,rejected,rejected,R2 invalid mem access 'untrusted_ptr_or_null_'
+__inc_node_state,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+xas_clear_mark,rejected,rejected,"R0 is ptr_xa_node invalid variable offset: off=552, var_off=(0x0; 0xffffffff8)"
+dirty_sched_domain_sysctl,rejected,rejected,R2 max value is outside of the allowed memory range
+irq_percpu_disable,rejected,rejected,R2 invalid mem access 'untrusted_ptr_or_null_'
+__dec_zone_state,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+proc_lookup_de,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+tty_driver_lookup_tty,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__dec_node_state,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+init_rt_rq,verified,verified,no terminating verifier diagnostic
+__wait_on_bit_lock,verified,verified,no terminating verifier diagnostic
+unix_skb_to_scm,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__sk_mem_raise_allocated,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+netlink_update_socket_mc,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+sk_forced_mem_schedule,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+rx_queue_release,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+bpf_iter_fill_batch,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+unix_sock_destructor,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+m_stop.16388,rejected,rejected,program of this type cannot use helper bpf_unspec#0

@@ -440,3 +440,17 @@ retained41cohort gains3verified (__put_unused_fd/init_rt_rq/__wait_on_bit_lock),
 pre-merge observations, notimage totals. Canonical integrated3f631dde3/kernel
 andee4f4d744d/parent already published perLoop; its newPERFJITchanges require
 fresh merged-base proof before assigning these execution claims to that pin.
+
+### KOPS canonical merged-base confirmation, 2026-11-15
+
+Jobs 661/662/663 on canonical kernel3f631dde3 and parent457a95600f passed.
+Fixed38 plus related61 expectations all match. CPU claims:85normal admissions,
+48rejections,174080successfulNative-equal comparisons,30constrained forms with
+61440contained returns,55unconstrained,0exclusions/invocation failures.
+Same retained41 definitions:3verified/38rejected,0incomplete/infra, unchanged
+from660. Generated per-definition tables and bounded-return labels are in the
+KOPS experiment. VERIFIED can consume these through the existing measurement
+handoff; they are not image totals or the pending exact phobos image cohort.
+No image build or workload boot was performed. Next is automatic decoding of
+remaining native-marker first failures from663, with typed write authority
+preserved and compiled instruction bytes unchanged.

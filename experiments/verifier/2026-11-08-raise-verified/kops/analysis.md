@@ -2061,3 +2061,29 @@ pushed first, then parent `ee4f4d744d`. The incoming unavailable CORE offset-fix
 pin and the decoded-offset-only resolution are documented in coordination.md.
 A fresh sole-base confirmation is required for the merged kernel; these
 pre-merge results are not relabeled as that confirmation.
+
+Jobs 661–663 confirm the canonical merged kernel `3f631dde3` on parent
+`457a95600f`. Job 661 updated the sole Native base in 452 seconds; all fixed
+38 expectations matched in 45 seconds and the related 61 operation expectations
+matched in 51 seconds (45 verified, 16 rejected). The initialized-stack positive
+and uninitialized/pointer-stack negatives retain their intended outcomes.
+Job 662 took 47 seconds: 133 forms, 85 normal admissions, 48 rejections,
+174,080 successful Native-equal CPU comparisons. All 61,440 observed returns
+from 30 constrained forms are contained; 55 unconstrained forms receive no
+precision credit. There are zero excluded values, CPU invocation failures or
+Native mismatches. This is bounded fixture return evidence; intermediate-state
+and full-family obligations remain open. Job 663 took 81 seconds and retained
+all three verified definitions among the same 41 objects, with 38 normal
+rejections and zero incomplete/infrastructure rows. These reproduce the
+pre-merge outcomes on the canonical merged base; no image-wide count follows.
+
+Generated tables are `canonical-bitstring-claims-20261115.csv`,
+`canonical-bit-exchange-20261115.csv`, and
+`canonical-bitstring-controls-20261115.json`. Raw data remains under
+`raw/steps-kops-will-canonical-bitstring-*`,
+`raw/kops-fidelity-will-canonical-bitstring-20261115/`,
+`raw/kops-will-canonical-bitstring-soundness-20261115/`, and
+`raw/kops-bit-exchange-subset-will-canonical-bitstring-20261115/` in the one
+persistent tree. These are Native verifier/CPU guests; the AOT image and
+workload boot are outside their scope. Next, decode the actual remaining
+native-marker first failures as one class-selected cohort.
