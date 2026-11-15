@@ -17,6 +17,7 @@ from concurrent.futures import ThreadPoolExecutor
 import json
 import re
 import subprocess
+import time
 from pathlib import Path
 
 def reachable(entries, root='__x64_sys_pread64'):
@@ -132,7 +133,7 @@ def allocation_input(body):
     return result
 
 
-def pressure_cohort(units, entries, codegen, out):
+def pressure_cohort(units, entries, codegen, out, allocator_variants=False):
     """Inspect actual allocation on the compiler-derived chain, using one backend.
 
     The control uses LLVM's debug stripping to retain the ordinary register
@@ -145,6 +146,14 @@ def pressure_cohort(units, entries, codegen, out):
                 if row.get('stage') == 'compiled' and row.get('function') in names]
     out.mkdir(parents=True, exist_ok=True)
 
+    variants = {'source-abi': (), 'reserved-control': ()}
+    if allocator_variants:
+        variants.update({
+            'split-size': ('--split-spill-mode=size',),
+            'split-speed': ('--split-spill-mode=speed',),
+            'recolor-exhaustive': ('--exhaustive-register-search',),
+        })
+
     def one(item):
         row, variant = item
         source = units/row['id']/'type-names.bc'
@@ -156,13 +165,16 @@ def pressure_cohort(units, entries, codegen, out):
                    '--type-btf='+str(units.parent/'inputs/native.vmlinux'),
                    '--llvm-option=--print-before=greedy',
                    '--llvm-option=--print-after=virtregrewriter',
+                   *('--llvm-option='+option for option in variants[variant]),
                    '/dev/stdin' if data is not None else str(source),
                    '-o', '/proc/self/fd/'+str(descriptor)]
+        started = time.monotonic()
         try:
             result = subprocess.run(command, input=data, stdout=subprocess.PIPE,
                                     stderr=subprocess.PIPE, pass_fds=(descriptor,))
         finally:
             os.close(descriptor)
+        elapsed = time.monotonic()-started
         stem = out/(row['id']+'-'+variant)
         stem.with_suffix('.mir').write_bytes(result.stderr)
         stem.with_suffix('.stdout').write_bytes(result.stdout)
@@ -172,19 +184,22 @@ def pressure_cohort(units, entries, codegen, out):
         stem.with_suffix('.pre-ra.json').write_text(json.dumps(before, indent=2)+'\n')
         complete = result.returncode == 0 and body is not None and before is not None
         return dict(unit=row['id'], function=row['function'], variant=variant,
+                    llvm_options=' '.join(variants[variant]), compile_seconds=elapsed,
                     returncode=result.returncode, complete=complete, _before=before,
                     frame_stores=len(re.findall(r'\bST\w* [^\n]*, %stack\.', body)) if complete else None,
                     frame_loads=len(re.findall(r'= LD\w* %stack\.', body)) if complete else None,
                     r12_explicit=sum(bool(re.search(r'\$(?:r12|w12)\b', line.split(', implicit')[0]))
                                      for line in body.splitlines()) if complete else None)
 
-    tasks = [(row, variant) for row in selected for variant in ('source-abi', 'reserved-control')]
+    tasks = [(row, variant) for row in selected for variant in variants]
     with ThreadPoolExecutor(max_workers=os.cpu_count()) as pool:
         rows = list(pool.map(one, tasks))
     paired = {(row['unit'], row['variant']): row for row in rows}
     for row in rows:
-        peer = paired[(row['unit'], 'reserved-control' if row['variant']=='source-abi' else 'source-abi')]
+        reference = 'reserved-control' if row['variant']=='source-abi' else 'source-abi'
+        peer = paired[(row['unit'], reference)]
         row['pre_ra_equal'] = bool(row['complete'] and peer['complete'] and row['_before']==peer['_before'])
+        row['input_reference'] = reference
     for row in rows:
         row.pop('_before')
     with (out/'pressure.csv').open('w', newline='') as stream:
@@ -196,11 +211,19 @@ def pressure_cohort(units, entries, codegen, out):
                    identical_pre_ra_units=sum(row['pre_ra_equal'] for row in rows if row['variant']=='source-abi'),
                    equal_input_frame_traffic={v: dict(stores=sum(r['frame_stores'] for r in rows if r['variant']==v and r['pre_ra_equal']),
                                                       loads=sum(r['frame_loads'] for r in rows if r['variant']==v and r['pre_ra_equal']))
-                                              for v in ('source-abi','reserved-control')},
+                                              for v in variants},
                    explicit_r12={variant: sum(bool(row['r12_explicit']) for row in rows
                                  if row['variant']==variant and row['complete'])
-                                 for variant in ('source-abi', 'reserved-control')},
-                   limits='MIR frame accesses include locals; debug-stripped control can change debug-derived contracts. These are static per-definition metrics, not semantic execution or workload ratios.')
+                                 for variant in variants},
+                   allocator_variants={variant: dict(
+                       options=list(variants[variant]),
+                       equal_input_units=sum(r['pre_ra_equal'] for r in rows if r['variant']==variant),
+                       reference_stores=sum(paired[(r['unit'],'source-abi')]['frame_stores']
+                           for r in rows if r['variant']==variant and r['pre_ra_equal']),
+                       reference_loads=sum(paired[(r['unit'],'source-abi')]['frame_loads']
+                           for r in rows if r['variant']==variant and r['pre_ra_equal']))
+                       for variant in variants if variants[variant]},
+                   limits='MIR frame accesses include locals; debug-stripped control can change debug-derived contracts. Each allocator variant is compared with source-abi only on identical pre-allocation machine inputs; source-abi pre_ra_equal retains its reserved-control comparison. Compile seconds include parallel contention. These are static per-definition metrics, not semantic execution or workload ratios.')
     (out/'pressure-summary.json').write_text(json.dumps(summary, indent=2)+'\n')
     print(json.dumps(summary))
     return 0 if all(row['complete'] for row in rows) else 1
@@ -217,11 +240,14 @@ def main():
     parser.add_argument('--out', type=Path)
     parser.add_argument('--units', type=Path, help='inspect register pressure in retained chain units')
     parser.add_argument('--codegen', type=Path, help='the shared candidate compiler')
+    parser.add_argument('--allocator-variants', action='store_true',
+                        help='also compare upstream greedy spill splitting and exhaustive recoloring')
     args = parser.parse_args()
     if args.units:
         if not args.entries or not args.codegen or not args.out:
             parser.error('--units requires --entries, --codegen and --out')
-        raise SystemExit(pressure_cohort(args.units, args.entries, args.codegen, args.out))
+        raise SystemExit(pressure_cohort(args.units, args.entries, args.codegen, args.out,
+                                        args.allocator_variants))
     if not args.native or not args.aot:
         parser.error('native and aot images are required without --units')
     read_chain(args.entries)

@@ -12,7 +12,7 @@ perf-pairs:
 
 .PHONY: perf-register-pressure
 perf-register-pressure:
-	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/stackuse.py --units $(T)/units --entries $(T)/inputs/usecases/specialization/specialized/package/entries.json --codegen $(T)/compiler/bpf-codegen --out $(T)/raw/attribution/$(PERF_RUN)/register-pressure
+	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/stackuse.py --units $(T)/units --entries $(T)/inputs/usecases/specialization/specialized/package/entries.json --codegen $(T)/compiler/bpf-codegen --out $(T)/raw/attribution/$(PERF_RUN)/register-pressure $(if $(PERF_ALLOCATION_VARIANTS),--allocator-variants,)
 
 # CORE supplies application binaries in the shared guest base; no build here.
 PERF_DATABASE ?= postgres
