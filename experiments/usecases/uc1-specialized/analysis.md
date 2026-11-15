@@ -227,6 +227,21 @@ only the first is measured here.
 
 ## Real database feasibility, 2026-11-14
 
+**Status correction, 2026-11-15:** the observations below do not establish
+execution of the proposed function body. Candidate receipts record trusted
+loads with `attach_btf_id=0` and the diagnostic "no resident native target;
+no entry binding". A successful cgroup publication and a program's allocated
+JIT address do not witness calls into that address. Conversely, that diagnostic
+alone does not prove absence of execution: the current task-view publisher
+resolves explicitly supplied target BTF IDs independently of load attachment.
+The application runs retained neither an entry-byte comparison nor sampled
+execution within the loaded replacement. Their rates remain observations;
+the earlier attribution of differences to the policy is unestablished.
+
+The current task excludes cache, fault and readahead policies as the use case.
+These completed runs are retained as tuning controls and a negative lesson
+about execution evidence. No further run of this candidate is planned.
+
 CS4 now starts with a Native-kernel policy, then uses the shared per-object
 publication mechanism. The retained application extract is
 [application-results.csv](application-results.csv), with the workload and
@@ -304,3 +319,37 @@ with different storage placement and independent SST layouts. A fresh
 alternating paired comparison on the shared scratch disk is next. The
 per-process policy remains pre-client and trusted; per-file publication,
 live rollback and ordinary proof admission remain separate pending evidence.
+
+### Completed alternating controls, retained without a causal claim
+
+Jobs 922, 924, 925 and 926 completed on the same scratch disk path and the
+same Native image (5,006,336 bytes, mtime_ns 1794671206446750563). The actual
+worker revisions are 0dea10f31c for 922 and 805a46bd00 for the other three;
+the intervening change corrects a host compiler control fixture, not this
+application driver. Each arm reloads its database, so SST layout varies.
+
+| Jobs / order | Native 16 KiB ops/s | Candidate-labelled ops/s | Native p99 us | Candidate-labelled p99 us | Redis Native/candidate ops/s | Redis Native/candidate p99 ms |
+|---|---:|---:|---:|---:|---:|---:|
+| 922 then 924 | 28928.9 | 30555.5 | 1092.61 | 905.22 | 212280.5 / 222958.28 | .303 / .303 |
+| 925 then 926 | 28780.2 | 31907.0 | 988.16 | 891.90 | 216414.67 / 222376.04 | .311 / .311 |
+
+The observed throughput differences are +5.62% and +10.86%; p99 differences
+are -17.15% and -9.74%. The first throughput difference falls below the old
+ten-percent target. Both arms complete two million successful reads; recorded
+read, terminal reply and connection errors and failing SST checks are zero.
+Database/Redis overlap is 60.24/60.19/60.18/60.24 seconds in job order, with
+database full-run intervals 69.14/65.45/62.69/69.50 seconds. The fixed-work
+aggregates still mix the shared and solo portions.
+
+PERF host controls in job 923 overlapped job 922's first thirteen seconds
+(19:48:55–19:49:07 UTC); database timing began at guest uptime 160.40 s,
+well after that job's host start at 19:48:54. Timing phase contamination is
+not observed, while setup/cache interference remains a limitation. All raw
+outputs stay under `raw/usecase-applications/20261114-native-tuned-pair*`;
+the tracked extract labels the new rows `retired_policy_observation`.
+
+Independent normal-only job 927 rejects both original and candidate with
+errno -13: respectively `ptr_cpumask` invalid variable offset and an
+`untrusted_ptr_or_null_` memory access. Exporter return code zero means the
+diagnostic completed. Trusted loading, successful publication, application
+integrity and proof admission remain distinct observations.
