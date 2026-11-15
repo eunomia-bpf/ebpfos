@@ -26,6 +26,22 @@ def run(args):
     plan = (batch/'image.tsv').read_text().splitlines()
     output.mkdir(parents=True, exist_ok=True)
     run_dir = Path(args.reuse_run) if args.reuse_run else output/'guest'
+    if args.objects:
+        # One object at a time in a stated guest: the question is whether a
+        # definition the 4,096 MiB guest could not verify fits in this one.
+        names = [name if name.endswith('.o') else name+'.o' for name in args.objects]
+        plan = [line for line in plan if line.split('\t')[0] in names]
+        missing = sorted(set(names)-{line.split('\t')[0] for line in plan})
+        if missing:
+            raise SystemExit('not in this batch: '+', '.join(missing))
+        label = 'probe-'+str(args.memory_mib or 4096)
+        (batch/(label+'.tsv')).write_text('\n'.join(plan)+'\n')
+        supplied = json.loads((batch/'files.json').read_text())
+        supplied['image.tsv'] = str((batch/(label+'.tsv')).resolve())
+        (batch/(label+'.json')).write_text(json.dumps(supplied, indent=2)+'\n')
+        command[command.index('--files')+1] = str(batch/(label+'.json'))
+    if args.memory_mib:
+        command[command.index('--memory-mib')+1] = str(args.memory_mib)
     if not args.reuse_run:
         # The guest writes its own `run` tree under --run; keep this control's
         # evidence apart from the census's.
@@ -49,6 +65,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--census', type=Path, required=True)
     parser.add_argument('--batch', required=True)
+    parser.add_argument('--objects', nargs='+',
+                        help='probe only these plan objects, in their own guest')
+    parser.add_argument('--memory-mib', type=int,
+                        help='guest RAM for the replay; the census used 4096')
     parser.add_argument('--reuse-run', type=Path,
                         help='read an existing guest run instead of replaying the batch')
     parser.add_argument('--output', type=Path, required=True)
