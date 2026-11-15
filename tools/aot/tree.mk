@@ -20,13 +20,21 @@
 # costs its check only.
 
 PYTHON ?= python3
-# A census states the guest it needs. One load in flight held 1.2 GiB of
-# unreclaimable slab in the 02-network export and 3.7 GiB of the guest with two
-# workers in the isolation census, where the OOM killer then took 26 loads in a
-# batch (2026-11-15). One load per 3 GiB of guest; a guest costs its own RAM
-# plus 512 MiB of host, which is what census_export sizes a run from.
-CENSUS_MEMORY_MIB ?= 4096
-CENSUS_LOAD_JOBS ?= 1
+# A census states the guest it needs, and the size is measured, not guessed.
+# The isolation census's per-batch losses were definitions whose own verifier
+# state exceeds 4,096 MiB: batch-011's object-0_24531.o is killed at 90 s in a
+# 4,096 MiB guest and reaches a real verdict ("BPF program is too large.
+# Processed 128000001 insn", 347 s, 1.6M states) at 6,144 MiB, where
+# object-0_24533.o verifies. 64 entries per batch, 1,088 of 31,683, were lost
+# this way (2026-11-15, docs/lessons/census-row-count-must-equal-plan.md).
+# 6,144 MiB is the smallest size measured to hold them; a guest costs its own
+# RAM plus 512 MiB of host, which is what census_export sizes a run from.
+CENSUS_MEMORY_MIB ?= 6144
+# Concurrent loads per guest, measured at that size: 64 entries of batch-011
+# took 110 s with four workers and no lost row (1.7 s/entry), against 9.4 s
+# with one (job 742, same batch). Four is what the guest held: three
+# concurrent loads left a heavy definition at full CPU until its own verdict.
+CENSUS_LOAD_JOBS ?= 4
 JOBS ?= 16
 # The rung and its workload; the recipe depends on both (audit 2026-11-07 F28).
 # The tree's own recipe records the configuration it holds, and the measurement
@@ -353,7 +361,7 @@ verified-census: verified-inputs
 	  --baseline-manifest $(IN)/export/manifest.json \
 	  $(if $(CENSUS_TIMEOUT),--timeout-seconds $(CENSUS_TIMEOUT),) \
 	  $(if $(CENSUS_VERIFIER_INPUTS),--verifier-inputs $(CENSUS_VERIFIER_INPUTS),) \
-	  $(if $(PREVIOUS_CENSUS),--previous-census $(PREVIOUS_CENSUS)); \
+	  $(if $(PREVIOUS_CENSUS),--previous-census $(PREVIOUS_CENSUS)) && \
 	echo "census $$census"
 
 .PHONY: verified-loop-controls verified-worker-controls verified-refusals

@@ -289,7 +289,23 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
         collected.clear()
         with pytest.raises(RuntimeError, match='receipt.json'):
             census_export.run(SimpleNamespace(**options))
+        # An image-path batch does not depend on the verifier: its verdict is a
+        # label, not a byte of the image (docs/design/changes.md, 2026-11-14),
+        # so a newer verifier input reloads nothing.
+        assert not collected
+        # A verify-only census keeps them, because its verdicts ARE the
+        # verifier's answer: the same edit reruns the batch.
+        from tools.aot import export as export_module
+        options['verify_only'] = True
+        collected.clear()
+        with monkeypatch.context() as reading:
+            # The batch's objects are transport fixtures here, not ELF files.
+            reading.setattr(export_module, 'ELF',
+                            lambda *a, **k: SimpleNamespace(sections=[], functions=lambda: []))
+            with pytest.raises(RuntimeError):
+                census_export.run(SimpleNamespace(**options))
         assert collected and not any(collected)
+        options.pop('verify_only')
         # A tree plan names objects by unit, and a batch holds a range of
         # unit numbers, so a unit added or removed leaves other batches alone.
         numbered = dict(json.loads((output/'files.json').read_text()))
@@ -335,7 +351,10 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
         assert submitted == []
         verifier.write_bytes(b'edited verifier')
         census_export.run(SimpleNamespace(**options))
-        assert submitted == [[0, 1]]
+        # The image path loads through the one trusted load, so a verifier edit
+        # changes no object's bytes and reloads none of them; the tiers stay as
+        # the earlier load recorded them and only the JIT or an object reloads.
+        assert submitted == []
         submitted.clear()
         jit.write_bytes(b'edited architecture JIT')
         census_export.run(SimpleNamespace(**options))
@@ -371,11 +390,12 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
         options.update(files=supplied, output=tmp_path/'legacy-batches', run=tmp_path/'legacy-logs', verifier_inputs=None)
         census_export.run(SimpleNamespace(**options))
         verifier.write_bytes(b'new verifier after legacy exports')
-        # A fast fixture can write both files in one filesystem timestamp
-        # tick. Model an actual newer verifier, independently of disk speed.
-        stamp = (options['run']/'batch-000/run/export.rc.gz').stat().st_mtime_ns + 1
-        os.utime(verifier, ns=(stamp, stamp))
         options['verifier_inputs'] = [verifier]
+        # A verifier edit reloads no image batch (docs/design/changes.md,
+        # 2026-11-14). The JIT does, so model a newer JIT.
+        jit.write_bytes(b'new architecture JIT after legacy exports')
+        stamp = (options['run']/'batch-000/run/export.rc.gz').stat().st_mtime_ns + 1
+        os.utime(jit, ns=(stamp, stamp))
         collected.clear(); submitted.clear()
         census_export.run(SimpleNamespace(**options))
         assert collected and submitted == [[0, 1]]
@@ -384,7 +404,7 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
         assert all(entry['tier'] == 'trusted' for entry in adopted.values())
 
         # JIT code changes invalidate all attempted tiers, while a verifier
-        # edit also reloads every tier and a no-op writes nothing.
+        # edit reloads no image tier and a no-op writes nothing.
         jit = tmp_path/'core.o'; jit.write_bytes(b'original JIT')
         engine = dict(mixed)
         engine_rows = []
@@ -405,7 +425,7 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
         submitted.clear()
         verifier.write_bytes(b'verifier-only edit')
         census_export.run(SimpleNamespace(**options))
-        assert submitted == [[0, 1, 2, 3]]
+        assert submitted == []
         submitted.clear()
         # Migrate old per-object receipts after a sibling has loaded later.
         # A batch-wide export timestamp cannot certify a retained JIT body.
