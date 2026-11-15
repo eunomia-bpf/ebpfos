@@ -204,8 +204,9 @@ def main():
         else:
             other = release_text(args.kernel, release, path)
         updated, replaced, missing = splice(original, other, names, whole=args.whole_closure)
-        entries, baseline_work = build(tree, out, path, names, original, 'baseline')
-        entries, candidate_work = build(tree, out, path, names, updated, 'candidate')
+        baseline_entries, baseline_work = build(tree, out, path, names, original, 'baseline')
+        candidate_entries, candidate_work = build(tree, out, path, names, updated, 'candidate')
+        bound = {'baseline': baseline_entries, 'candidate': candidate_entries}
         # compile_proposal writes one package per source file under
         # <work>/prepared: files.json names every member the loader's plan
         # references (image.tsv, functions.tsv, operations.tsv, frames), beside
@@ -221,9 +222,30 @@ def main():
                                          if name.endswith('.o')))
                  for label, work in (('baseline', baseline_work),
                                       ('candidate', candidate_work))}
+        # The package names the emitted object, which still carries the source
+        # image's koperation ids: the loader resolves BPF_PSEUDO_KFUNC_CALL
+        # against the running image's own BTF, and an id minted for
+        # native.vmlinux names a different type there (71194 is FUNC
+        # bpf_ebpfos_kop_current_task in native.btf and VAR kprobe_funcs in the
+        # isolation image's BTF; the call failed with "kernel btf_id 71194 is
+        # not a function", measured 2026-11-15). build() already relocated
+        # every emitted object into bound.o through the same name-resolving
+        # table the loader uses, so the object member has to be that bound
+        # object. Text size and instruction count are identical (0xba0, 1711
+        # instructions), so the plan's frames stay valid.
+        bound_objects = {label: {Path(entry['object']).parent: Path(entry['object'])
+                                  for entry in bound[label]}
+                         for label in ('baseline', 'candidate')}
         for label, work in (('baseline', baseline_work), ('candidate', candidate_work)):
             for name, path_in in packaged(work).items():
-                packages[label][name + '-' + Path(path).name] = str(path_in)
+                chosen = path_in
+                if name.endswith('.o'):
+                    # files.json names a symlink beside the plan that points at
+                    # the unit's object; the bound objects are keyed by the
+                    # unit's own folder, so resolve before looking up.
+                    chosen = bound_objects[label].get(
+                        Path(path_in).resolve().parent, Path(path_in))
+                packages[label][name + '-' + Path(path).name] = str(chosen)
         def objects(work):
             return disassembly(next(Path(path_in) for name, path_in
                                     in sorted(packaged(work).items())
