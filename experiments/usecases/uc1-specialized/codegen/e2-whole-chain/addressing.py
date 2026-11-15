@@ -190,6 +190,9 @@ def model_controls(tree, out):
     files = {'image.tsv':plan}
     for _,_,obj,frame,_ in prepared:
         files.update({obj.name:obj, frame.name:frame})
+    from experiments.perf.attribution.run import record_inputs
+    record_inputs(tree, out, ','.join(map(str, sorted(os.sched_getaffinity(0)))),
+                  extra=[Path(__file__), plan, *files.values()])
     options = SimpleNamespace(run=out/'raw', reload_plan=None,
         driver=tree/'inputs/exporter/image_export', kernel_image=tree/'inputs/native.bzImage',
         verify_only=False, private_prototypes=False, load_jobs=4, memory_mib=2048,
