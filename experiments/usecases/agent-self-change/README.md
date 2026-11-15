@@ -175,8 +175,6 @@ needs to fill.
 
 ## Why `struct_ops` does not cover this
 
-## Why `struct_ops` does not cover this
-
 `struct_ops` binds a value to a **type**, at registration time, for every object
 of that type: `static struct bpf_struct_ops` is declared per type (e.g.
 `net/ipv4/bpf_tcp_ca.c:15`), `bpf_struct_ops_desc_init` builds the descriptor
@@ -201,10 +199,16 @@ The mechanism this experiment uses instead is a link whose scope is a cgroup:
 so the change applies to the tasks in that scope and is restored when the link
 goes away. That is a scope `struct_ops` has no place for.
 
-What the runs measured is that this link publishes and restores correctly and,
-on today's image, does not reach a plain function's entry (the trusted-tier
-`attach_btf_id = 0` chain above). The scope argument stands on its own; the
-entry-binding gap is a separate, measured fact about this image.
+What the runs measured is that this link publishes and restores correctly, into a
+scope no `struct_ops` registration can name, and that with the link live the
+changed body of `ring_buffer_iter_dropped` does not change what the scope's reader
+observes on this image (run 25, 80 reports each side, identical sequences).
+
+Note what the trusted-tier `attach_btf_id = 0` at load does NOT prove: it is the
+build-only reachability path, and the link carries the real targets
+(`target_btf_id` 81216 / 82853 / 82854 in every receipt), so `rule_prepare_view`
+still builds a text view. Reading that load-time message as "no patch exists" was
+wrong, and is corrected above.
 
 ## Running it
 
