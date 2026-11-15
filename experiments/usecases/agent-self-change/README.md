@@ -114,40 +114,56 @@ mechanism the next step switches on.
 
 ## Results
 
-`results.csv` holds every run. The reliable rows are the last three, which are
-the only ones whose two sides provably sat in different cgroups:
+Scope and publication are proven; the observable is not. `results.csv` holds
+every run. The three scope-proven runs:
 
-| run | scopes | entries in buffer | switched | sibling |
+| run | read shape | switched | sibling | scopes |
 | --- | --- | --- | --- | --- |
-| 09 | `0::/` and `0::/` | empty | 0/0 of 20 | 0/0 of 20 |
-| 11 | `/switched`, `/sibling` | empty | 0/0 of 20 | 0/0 of 20 |
-| 12 | `/switched`, `/sibling` | 2300/15944 | 0/0 of 20 | 0/0 of 20 |
+| 12 | two 8 KiB reads, 32 KB buffer | 0/20 | 0/20 | `0::/switched`, `0::/sibling` |
+| 20 | per-CPU `cpu0`, 30 lagging steps | 29/30 report | 29/30 report | distinct |
+| 24 | merged, 3 pinned writers, 30 steps | 54 reports | 54 reports | distinct |
 
-Run 12 is the result: buffer live and wrapped (2,300 entries held of 15,944
-written), the two readers in genuinely different cgroups, three functions
-published and restored (`linked 3 / restored 3`, `publication_attempted true`,
-`returncode 0`), and **no `[LOST EVENTS]` on either side**. A full read of the
-buffer in the same run contains none either (`precheck.txt`, 2,324 lines, zero
-occurrences), so the zeros describe the kernel, not a missed read.
+Every run reports `linked 3 / restored 3`, `publication_attempted true`,
+`returncode 0`, `tier verified`, `execution_tier trusted`, and
+`publication {mechanism kernel_rule, published true, restored true}`. The scopes
+are read from each reader's own `/proc/self/cgroup`.
 
-Every earlier nonzero count came from a run whose scopes were not yet proven.
-Runs 03-05 and 07 report 1-4 hits, and 07 reports them in identical
-repetitions with identical counts on both sides -- which is what a comparison
-between a cgroup and itself looks like. They are kept in the table because the
-read shape and buffer size are what changed across them, but they are not
-evidence about the two bodies.
+**The switched and sibling sides are identical in all of them.** Runs 20 and 24
+show the instrument works -- 29 of 30 steps and 54 reports respectively -- and
+the two bodies still produce the same totals; the only differences are which CPU
+won a timestamp comparison. So on this image the published body changes nothing
+the reader sees.
 
-Two harness defects had to be fixed to get here, both of which had produced
-plausible-looking numbers:
+### What the code says about that
 
-- `$$` inside `( )` is the parent shell's pid in sh, bash and busybox ash, so
-  both readers wrote one pid and neither joined its own cgroup. Fixed by making
-  each side a child `sh -c` with `exec`, and by having the probe print
-  `/proc/self/cgroup` so a failed join is visible rather than inferred from the
-  absence of an error message.
-- An edit that rewrote the reader deleted the buffer precheck, and run 11
-  reported twenty clean zeros with an empty buffer. The precheck is back and
-  prints the entries line.
+Two facts limit where a difference can appear at all, both read from the tree:
+
+- `trace_find_next_entry_inc` (trace.c:2678) advances only when an entry is
+  found, and `ring_buffer_iter_advance` clears `missed_events` unconditionally
+  (ring_buffer.c:6274). So every step that returns an event clears the flag
+  under **both** bodies. Runs 20 and 21 demonstrate this: 948-style reporting
+  on both sides, then `setup 1 / second 0` on both.
+- The bodies can therefore differ only at a peek that reports a drop and yields
+  no entry -- a losing CPU in the merged walk. `__find_next_entry`
+  (trace.c:2402-2415) keeps only the winner's `lost_events`, but `dropped()` is
+  asked for every CPU, so a loser's answer is produced and then discarded. Run
+  24 targeted exactly that with three pinned writers and still measured equal
+  totals.
+
+### Read shapes tried, and why each failed
+
+| shape | buffer | outcome |
+| --- | --- | --- |
+| drain to EOF | 32 KB | reader keeps up with the writer, never lapped (13) |
+| 512 B step, 50 ms pause | 8 KB | pause below the ~105 ms turnover (18) |
+| 512 B step, 200 ms pause | 8 KB | laps occur, but reset steps report 0 on both sides (19) |
+| per-CPU `cpu0`, pinned writer | 8 KB | instrument works, both sides equal (20, 21) |
+| merged, 3 pinned writers | 8 KB | reports seen, totals equal (24) |
+
+The arithmetic that decided each: the writer emits ~6,600 entries/s; a 690-entry
+buffer turns over in ~105 ms, so any shorter pause cannot lap the reader. A read
+also consumes what it returns, so a large step empties the buffer the writer
+needs to fill.
 
 ## Why `struct_ops` does not cover this
 

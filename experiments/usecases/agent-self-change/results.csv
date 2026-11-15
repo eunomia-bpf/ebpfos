@@ -9,3 +9,9 @@ agent-ring-07,tworead,one open 8KiB x2 + 20ms,32,20,20,4,4,4,4,3,3,true,trusted,
 agent-ring-09,tworead,one open 8KiB x2 + 20ms,32,20,20,0,0,0,0,3,3,true,trusted,cgroup compared with itself (dirs existed, $$ wrote the parent pid),0::/,0::/,false,empty buffer
 agent-ring-11,tworead,one open 8KiB x2 + 20ms,32,20,20,0,0,0,0,3,3,true,trusted,first split scopes; empty buffer so the zeros describe the buffer,0::/switched,0::/sibling,true,empty
 agent-ring-12,tworead,one open 8KiB x2 + 20ms,32,20,20,0,0,0,0,3,3,true,trusted,buffer live and wrapped; no indication on either side,0::/switched,0::/sibling,true,2300/15944
+agent-ring-13,tworead,drain-to-EOF,32,20,20,0,0,0,0,3,3,true,trusted,reader keeps up so never lapped; its own precheck saw 1,0::/switched,0::/sibling,true,2318/15771
+agent-ring-18,tworead,512B step 50ms pause,8,40,40,0,0,0,0,3,3,true,trusted,pause below the 105ms turnover,0::/switched,0::/sibling,true,690/15816
+agent-ring-19,tworead,512B step 200ms pause,8,30,30,0,0,0,0,3,3,true,trusted,lap occurs but reset steps report 0 under both bodies,0::/switched,0::/sibling,true,664/16265
+agent-ring-20,tworead,per-CPU cpu0 30 steps,8,30,30,29,29,0,0,3,3,true,trusted,instrument works; identical on both sides,0::/switched,0::/sibling,true,374/10511
+agent-ring-21,tworead,per-CPU setup+second,8,30,30,0,0,0,0,3,3,true,trusted,advance clears the flag under both bodies,0::/switched,0::/sibling,true,450/5961
+agent-ring-24,tworead,merged 150ms 3 pinned writers,8,30,30,54,54,0,0,3,3,true,trusted,reports on 21 of 30 steps both sides; identical totals,0::/switched,0::/sibling,true,unknown
