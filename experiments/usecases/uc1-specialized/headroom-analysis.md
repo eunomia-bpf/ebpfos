@@ -37,7 +37,7 @@ The 14% is an upper bound from symbol shares, not a measured gain.
 
 ## Isolation configuration conclusion
 For the observed 189.8/169.5 elapsed ratio, crossing Native requires saving
-more than 20.3 ms: 11.976% of Native time or 10.696% of compiled time.
+more than 20.3 ms: 11.976% of Native time or 10.695% of compiled time.
 The approximately 14% Native busy-symbol upper bound is not smaller than
 that overhead; it is an optimistic limit whose fully removable fraction was
 not established. An improvement removing under 10% of Native time would
