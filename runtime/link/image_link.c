@@ -78,6 +78,15 @@ static size_t count;
 static int source_fd;
 static bool keep_native_components;
 static bool verification_only;
+/* The image path (image_export.c) admits every definition through the one
+ * trusted load, so a verifier verdict is a label there and never a byte of the
+ * image. The runtime publication path is the other way round on purpose: the
+ * scope publishes a VERSION, and a version that only the trusted tier accepted
+ * must not be published as the verified one (coordinator, 2026-11-15: case
+ * study 2 needs the path to accept only verified versions). VERIFIED measured
+ * (32aa1a0cb8) that the flag changes no emitted instruction, so keying it on the
+ * tier here costs no code bytes and restores what the flag means. */
+static bool publishing = true;
 /* Verify-only loads normally run the safety proof. A byte comparison also loads
  * the same compiled definition trusted, so the two written decisions are
  * compared on identical inputs; the only difference is this flag. */
@@ -534,8 +543,16 @@ static int load_object_attempt(struct object *object)
    * verifier's answer, and load_object forces those entries to VERIFIED for exactly
    * that reason. Forcing the trusted flag there would skip the proof KOPS and
    * VERIFIED are measuring. */
+  /* Image path: always trusted. Publication path: the entry's own tier, so a
+   * verified-only version is what reaches the kernel, and a trusted one keeps
+   * the flag. A verify-only run must still ask for the verifier's answer. */
+  unsigned trusted_flag;
+  if (publishing)
+   trusted_flag = entry->tier == BPF_PROG_TIER_TRUSTED ? BPF_F_TRUSTED_KERNEL : 0;
+  else
+   trusted_flag = verification_only && !verify_trusted ? 0 : BPF_F_TRUSTED_KERNEL;
   bpf_program__set_flags(program, bpf_program__flags(program) | BPF_F_EBPFOS_COMPONENT |
-                       (verification_only && !verify_trusted ? 0 : BPF_F_TRUSTED_KERNEL));
+                       trusted_flag);
   /* One reusable buffer bounds memory independently of image size. Preserve
    * each rejected program's raw log before reopening the object for retry. */
   if (entry->automatic || entry->tier == BPF_PROG_TIER_VERIFIED) {

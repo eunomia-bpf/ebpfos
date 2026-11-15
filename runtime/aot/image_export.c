@@ -379,6 +379,11 @@ static int export_parallel(unsigned jobs, const char *directory, FILE *loads,
 #ifndef IMAGE_EXPORT_NO_MAIN
 int main(int argc, char **argv)
 {
+	/* This program admits and exports build artifacts and creates no link, so it
+	 * is not the runtime publication path: every definition takes the one trusted
+	 * load here, as the image requires. image_link.c defaults the opposite way
+	 * because for it publication is the whole job. */
+	publishing = false;
 	progress = fopen("/dev/console", "we");
 	if (progress) setvbuf(progress, NULL, _IONBF, 0);
 	char path[2048];
