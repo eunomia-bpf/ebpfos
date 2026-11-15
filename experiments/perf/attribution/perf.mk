@@ -41,6 +41,14 @@ perf-unit-control: tools
 perf-case-profile:
 	$(PYTHON) experiments/usecases/uc1-specialized/application_cases.py --tree $(T) --applications $(PERF_APPLICATIONS) --case q2 --image native --cpu host --run $(PERF_RUN)-q2-native --records 2000000 --operations 2000000 --duration 60 --profile-kernel measure
 
+# Untimed observation on installed inputs; rebuilding the base would invalidate
+# the application window this diagnostic is intended to observe.
+PERF_CASE_WITNESS = $(PYTHON) experiments/usecases/uc1-specialized/application_cases.py --tree $(T) --case q3 --image native --cpu host --run $(PERF_RUN)-original-body --records 4096 --operations 4096 --duration 2 --jit-witness
+.PHONY: perf-case-witness
+perf-case-witness:
+	$(PERF_CASE_WITNESS) prepare
+	$(PERF_CASE_WITNESS) witness
+
 .PHONY: perf-driver-net-baseline
 perf-driver-net-baseline:
 	$(PYTHON) experiments/perf/driver-upgrade/network.py --tree $(T) --applications $(PERF_APPLICATIONS) --run $(PERF_RUN) --image $(or $(CS2_IMAGE),aot) --seconds $(or $(CS2_SECONDS),30) $(if $(CS2_CPU),--cpu $(CS2_CPU),)
