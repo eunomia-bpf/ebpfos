@@ -143,13 +143,13 @@ fi
 # local shared across a per-CPU loop, and no losing-CPU discard. That makes the
 # report a property of one iterator, which is exactly what the two bodies
 # disagree about. The merged file's behaviour is in the README's code trace.
-if [ -f $TR/per_cpu/cpu0/trace ]; then
-  TRFILE=$TR/per_cpu/cpu0/trace
-  say read-per-cpu-0
-else
-  TRFILE=$TR/trace
-  say read-merged
-fi
+# The MERGED file, deliberately. On a per-CPU file every step either yields an
+# event (which advances and clears missed_events under both bodies) or reports a
+# drop with no event; jobs 948/949 showed the per-CPU file giving identical
+# readings on both sides for exactly that reason. The bodies differ only at a
+# losing CPU's peek in the merged walk, so this must read $TR/trace.
+TRFILE=$TR/trace
+say read-merged
 # Writer pinned to cpu0 so the buffer the readers iterate actually turns over.
 # Unpinned writers spread their events across every cpu, and a cpu with no
 # writer never laps anything (jobs 945-947).
@@ -163,8 +163,12 @@ echo 1 > $TR/tracing_on
 # argument waits for every background job, and these never exit -- that hung a
 # run at this line (job 929).
 writers=
-for c in 1 2 3; do
-  $bb sh -c "$WRITE_CPU /bin/sh -c 'while :; do /bin/busybox true; cat /proc/uptime > /dev/null; /bin/busybox sleep 0.001 2>/dev/null || :; done'" &
+for c in 0 1 2; do
+  if [ -n "$PIN" ]; then
+    $PIN taskset -c $c $bb sh -c 'while :; do /bin/busybox true; cat /proc/uptime > /dev/null; /bin/busybox sleep 0.001 2>/dev/null || :; done' &
+  else
+    $bb sh -c 'while :; do /bin/busybox true; cat /proc/uptime > /dev/null; /bin/busybox sleep 0.001 2>/dev/null || :; done' &
+  fi
   writers="$writers $!"
 done
 say writers-started

@@ -138,46 +138,43 @@ int main(int argc, char **argv)
 	 * Each step is one small read, which is one s_next chain over the CPUs;
 	 * the CPU named in each report is recorded so repeats are visible.
 	 */
-	/* The pair must straddle a RESET, in this order:
+	/* Where the two bodies actually differ, from the code:
 	 *
-	 *   1. pause long enough for the writer to lap the iterator;
-	 *   2. read -> rb_iter_head_event takes the reset path (head > commit-8),
-	 *      sets missed_events, and returns NULL. __find_next_entry then
-	 *      reports 0 for BOTH bodies, because `if (ent && ...)` never
-	 *      updates next_lost for a NULL event -- which is why every
-	 *      pause-first read in jobs 948/947 read 0 on both sides;
-	 *   3. read again immediately, with no pause. The iterator is no longer
-	 *      passed, so this peek returns a real event and its dropped()
-	 *      answer is carried out. Fixed body: missed_events is still set,
-	 *      so this step reports 1. Buggy body: step 2's dropped() already
-	 *      cleared it, so this step reports 0.
+	 *   trace_find_next_entry_inc (trace.c:2678) calls __find_next_entry,
+	 *   then advances ONLY if an entry was found -- and
+	 *   ring_buffer_iter_advance clears missed_events unconditionally
+	 *   (ring_buffer.c:6274). So any step that returns an event clears the
+	 *   flag under BOTH bodies, and a per-CPU file has no other case:
+	 *   jobs 948/949 reported 1-then-0 identically on both sides for
+	 *   exactly this reason.
 	 *
-	 * So `<second>` is the discriminator and `<first>` is the setup.
+	 * The difference lives only where a peek REPORTS a drop and yields NO
+	 * entry: a losing CPU in the merged file (trace.c:2402-2415 keeps just
+	 * the winner's value, but dropped() has already been asked for every
+	 * CPU). Buggy: that peek reports and clears, so the winning CPU's
+	 * later peek in the same walk sees nothing. Fixed: it only reads, so
+	 * the flag survives for the winner.
+	 *
+	 * So the measurement must (a) read the MERGED file, (b) keep the reader
+	 * lagging so drops occur, and (c) count reports per step, since the
+	 * observable is reports appearing in a step that the buggy body
+	 * suppressed.
 	 */
 	for (i = 0; i < reps; ++i) {
 		ssize_t n;
-		char cpus[64] = "";
-		char cpus2[64] = "";
-		long first = 0, second = 0;
-		struct timespec rest = {0, 200 * 1000 * 1000};
+		long lost = 0;
+		char cpus[128] = "";
+		struct timespec rest = {0, 150 * 1000 * 1000};
 
 		nanosleep(&rest, NULL);
 
 		n = read(fd, buffer, STEP);
 		if (n > 0)
-			first = count_lost(buffer, (size_t)n, cpus, sizeof(cpus));
+			lost = count_lost(buffer, (size_t)n, cpus, sizeof(cpus));
 
-		n = read(fd, buffer, STEP);
-		if (n > 0)
-			second = count_lost(buffer, (size_t)n, cpus2, sizeof(cpus2));
-
-		printf("%s %d %ld %s\n", tag, i, second, cpus2[0] ? cpus2 : "-");
+		printf("%s %d %ld %s\n", tag, i, lost, cpus[0] ? cpus : "-");
 		fflush(stdout);
 
-		if (first != second)
-			printf("%s %d setup %ld\n", tag, i, first);
-		if (first || second)
-			;
 
 		/* The pause must exceed the buffer's TURNOVER time, or the writer
 		 * never writes more than the buffer holds and the reader is never
