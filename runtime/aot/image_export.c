@@ -142,10 +142,14 @@ struct export_work {
  _Atomic int result;
  _Atomic size_t current[EXPORT_MAX_WORKERS];
  _Atomic long since[EXPORT_MAX_WORKERS];
- /* A killed verification worker goes directly to the trusted export tier.
-  * The replacement loads that tier once; verification is never retried. */
+ /* A load a stalled or killed worker lost is retried once, and the retry
+  * reaches a verdict: an image-path object switches to the trusted tier without
+  * another verification, and a verify-only object is verified again, because a
+  * killed verify-only load supplies no verdict at all. */
  _Atomic size_t retry_count, retry_next;
  size_t retry[EXPORT_MAX_WORKERS * 4];
+ /* Part files written so far, so the join can report a batch that lost rows. */
+ _Atomic size_t done;
 };
 
 static long monotonic_seconds(void)
@@ -188,19 +192,17 @@ typedef int (*export_loader)(struct object *, const char *, FILE *, FILE *, unsi
 
 static void export_worker(struct export_work *work, unsigned slot, struct object **units,
                           size_t length, const char *directory, unsigned diagnostic_arm,
-                          unsigned first, export_loader load)
+                          export_loader load)
 {
  size_t index;
  for (;;) {
-  /* A worker started after a retry was recorded takes the retries first. */
+  /* A worker takes a lost load first: that object has no verdict yet. */
   int taken = 0;
-  if (slot >= first) {
-   size_t r = atomic_load(&work->retry_next);
-   while (r < atomic_load(&work->retry_count))
-    if (atomic_compare_exchange_weak(&work->retry_next, &r, r + 1)) {
-     index = work->retry[r];taken = 1;break;
-    }
-  }
+  size_t r = atomic_load(&work->retry_next);
+  while (r < atomic_load(&work->retry_count))
+   if (atomic_compare_exchange_weak(&work->retry_next, &r, r + 1)) {
+    index = work->retry[r];taken = 1;break;
+   }
   if (!taken && (index = atomic_fetch_add(&work->next, 1)) >= length) break;
   FILE *part_loads = part_file(directory, "loads", index);
   FILE *part_records = part_file(directory, "objects", index);
@@ -211,6 +213,7 @@ static void export_worker(struct export_work *work, unsigned slot, struct object
   if (load(units[index], directory, part_loads, part_records, diagnostic_arm, timing))
    atomic_store(&work->result, 1);
   atomic_store(&work->current[slot], SIZE_MAX);
+  atomic_fetch_add(&work->done, 1);
   if (fclose(part_loads) | fclose(part_records) | fclose(timing))
    atomic_store(&work->result, 1);
  }
@@ -261,6 +264,8 @@ static int export_parallel(unsigned jobs, const char *directory, FILE *loads,
                                  MAP_SHARED|MAP_ANONYMOUS, -1, 0);
  if (!units || !children || work == MAP_FAILED) return 1;
  atomic_init(&work->next, 0);atomic_init(&work->result, 0);
+ atomic_init(&work->retry_count, 0);atomic_init(&work->retry_next, 0);
+ atomic_init(&work->done, 0);
  for (unsigned slot = 0; slot < EXPORT_MAX_WORKERS; ++slot) {
   atomic_init(&work->current[slot], SIZE_MAX);atomic_init(&work->since[slot], 0);
  }
@@ -268,22 +273,27 @@ static int export_parallel(unsigned jobs, const char *directory, FILE *loads,
  for (struct object *object = objects; object; object = object->next) units[index++] = object;
  fprintf(stderr, "export load workers: %u\n", jobs);
  fflush(NULL);
- unsigned started = 0;
- for (; started < jobs; ++started) {
+ unsigned workers = 0;
+ for (; workers < jobs; ++workers) {
   pid_t child = fork();
   if (child < 0) {atomic_store(&work->result, 1);break;}
   if (!child) {
    fclose(loads);fclose(records);
-   export_worker(work, started, units, length, directory, diagnostic_arm, jobs, load);
+   export_worker(work, workers, units, length, directory, diagnostic_arm, load);
   }
-  children[started] = child;
+  children[workers] = child;
  }
- /* Reap workers. A worker that used no CPU on one object for
-  * EXPORT_HUNG_SECONDS, or one that died while loading, loses only that
-  * object: record it, stop the worker and start a replacement for the
-  * remaining objects. A load that keeps using CPU (a long verification) runs
-  * to its end. A stopped worker that cannot leave the kernel is not waited
-  * for. Active loads are reported every minute so the console stays live. */
+/* Reap workers. A worker that used no CPU on one object for
+ * EXPORT_HUNG_SECONDS, or one that died while loading, loses only that
+ * object: it is queued for one retry, the worker is stopped, and a
+ * replacement takes its own slot. A load that keeps using CPU (a long
+ * verification) runs to its end. A stopped worker that cannot leave the kernel
+ * is not waited for. Active loads are reported every minute so the console
+ * stays live. Slots are reused for the whole batch: a guest with many lost
+ * loads needs more replacements than the batch has concurrency, and capping
+ * the total left the plan's tail with no load and no row at all (census
+ * 2026-11-15: 7,688 planned objects, no verdict).
+ */
  for (;;) {
   int status;
   pid_t child = waitpid(-1, &status, WNOHANG);
@@ -291,8 +301,8 @@ static int export_parallel(unsigned jobs, const char *directory, FILE *loads,
   int replace = 0;
   if (child > 0) {
    unsigned slot = 0;
-   while (slot < started && children[slot] != child) ++slot;
-   if (slot == started) continue;
+   while (slot < jobs && children[slot] != child) ++slot;
+   if (slot == jobs) continue;
    size_t held = atomic_exchange(&work->current[slot], SIZE_MAX);
    if (!stopped_at[slot]) {
     if (held != SIZE_MAX) {
@@ -300,20 +310,21 @@ static int export_parallel(unsigned jobs, const char *directory, FILE *loads,
      snprintf(reason, sizeof(reason), "load worker ended during this load (%s %d)",
               WIFSIGNALED(status) ? "signal" : "exit",
               WIFSIGNALED(status) ? WTERMSIG(status) : WEXITSTATUS(status));
-     /* The killed attempt supplies no verifier verdict. Export it at the
-      * trusted tier directly, without another verification attempt. */
+     /* A killed attempt supplies no verdict. An image-path object takes the
+      * trusted tier without another verification; a verify-only object is
+      * retried, because verification is the whole reason for its load. */
      size_t queued = atomic_load(&work->retry_count);
-     if (WIFSIGNALED(status) && !verification_only && !retried[held] &&
-         queued < EXPORT_MAX_WORKERS * 4) {
+     if (WIFSIGNALED(status) && !retried[held] && queued < EXPORT_MAX_WORKERS * 4) {
       retried[held] = 1;
-      for (size_t i = 0; i < count; ++i) if (entries[i].object == units[held]) {
-       entries[i].tier = BPF_PROG_TIER_TRUSTED;entries[i].automatic = false;
-       entries[i].verified_error = -ETIME;
-       free(entries[i].rejection);entries[i].rejection = strdup(reason);
-       entries[i].rejection_log_level = 4;
-      }
+      if (!verification_only)
+       for (size_t i = 0; i < count; ++i) if (entries[i].object == units[held]) {
+        entries[i].tier = BPF_PROG_TIER_TRUSTED;entries[i].automatic = false;
+        entries[i].verified_error = -ETIME;
+        free(entries[i].rejection);entries[i].rejection = strdup(reason);
+        entries[i].rejection_log_level = 4;
+       }
       work->retry[queued] = held;atomic_store(&work->retry_count, queued + 1);
-      if (progress) fprintf(progress, "AOT load trusted after worker loss %s: %s\n",
+      if (progress) fprintf(progress, "AOT load retried after worker loss %s: %s\n",
                             units[held]->path, reason);
      } else
       record_stopped_load(work, units[held], held, directory, diagnostic_arm, reason);
@@ -326,7 +337,7 @@ static int export_parallel(unsigned jobs, const char *directory, FILE *loads,
   long now = monotonic_seconds();
   int report = progress && now - beat >= 60;
   if (report) beat = now;
-  for (unsigned slot = 0; slot < started; ++slot) {
+  for (unsigned slot = 0; slot < jobs; ++slot) {
    if (!children[slot] || stopped_at[slot]) continue;
    size_t held = atomic_load(&work->current[slot]);
    long used = worker_cpu_ms(children[slot]);
@@ -347,14 +358,23 @@ static int export_parallel(unsigned jobs, const char *directory, FILE *loads,
    }
    ++active;
   }
-  if (replace && (atomic_load(&work->next) < length || atomic_load(&work->retry_next) < atomic_load(&work->retry_count)) &&
-      started < EXPORT_MAX_WORKERS) {
-   pid_t replacement = fork();
-   if (replacement < 0) atomic_store(&work->result, 1);
-   else if (!replacement) {
-    fclose(loads);fclose(records);
-    export_worker(work, started, units, length, directory, diagnostic_arm, jobs, load);
-   } else {children[started++] = replacement;++active;}
+  int pending = atomic_load(&work->next) < length ||
+                atomic_load(&work->retry_next) < atomic_load(&work->retry_count);
+  if (replace && pending) {
+   unsigned slot = 0;
+   while (slot < jobs && children[slot]) ++slot;
+   if (slot < jobs) {
+    pid_t replacement = fork();
+    if (replacement < 0) atomic_store(&work->result, 1);
+    else if (!replacement) {
+     fclose(loads);fclose(records);
+     export_worker(work, slot, units, length, directory, diagnostic_arm, load);
+    } else {
+     children[slot] = replacement;
+     stopped_at[slot] = 0;cpu_ms[slot] = busy_at[slot] = now;
+     ++active;
+    }
+   } else if (!active) atomic_store(&work->result, 1);
   }
   if (report) fflush(progress);
   if (!active) break;
@@ -367,10 +387,26 @@ static int export_parallel(unsigned jobs, const char *directory, FILE *loads,
  else atomic_store(&work->result, 1);
  for (index = 0; index < length; ++index) {
   if (join_part(loads, directory, "loads", index) ||
-      join_part(records, directory, "objects", index)) atomic_store(&work->result, 1);
+      join_part(records, directory, "objects", index)) {
+   /* A plan entry with no load part is an object the batch never attempted:
+    * state it as such, so a reader counts it instead of finding a shorter
+    * plan than the census it belongs to (census 2026-11-15: 7,688 planned
+    * objects had no row, and the join said nothing). */
+   for (size_t i = 0; i < count; ++i) {
+    if (entries[i].object != units[index]) continue;
+    fprintf(loads, "%s,pipeline_bug,%d,0,entry-%zu,0,", entries[i].target, -ETIME, i);
+    csv_text(loads, "load never attempted");
+    if (diagnostic_arm) { fputc(',', loads); csv_text(loads, ""); }
+    fputs(",0,0\n", loads);
+   }
+   atomic_store(&work->result, 1);
+  }
   if (timing && join_part(timing, directory, "timing", index)) atomic_store(&work->result, 1);
  }
  if (timing && fclose(timing)) atomic_store(&work->result, 1);
+ if (atomic_load(&work->done) != length)
+  fprintf(stderr, "export load parts written: %zu of %zu\n",
+          atomic_load(&work->done), length);
  int result = atomic_load(&work->result);
  munmap(work, sizeof(*work));free(units);free(children);free(retried);
  return result;
@@ -453,12 +489,15 @@ int main(int argc, char **argv)
 	 * four workers (4,095 MiB guest) it fired 26 times and lost 2 objects;
 	 * with three it fired 17 times and still lost one, that guest's
 	 * `slab_unreclaimable` standing at 3.6 GiB of 4,095 MiB with 16 MiB
-	 * free. A lost load is a pipeline failure, not a verdict, so the cap
-	 * must leave one load its measured share: one worker per 1536 MiB of
-	 * guest RAM, two in a 4096 MiB guest. */
+	 * free. The 2026-11-15 isolation census put the per-load share higher
+	 * still: two workers in a 4,095 MiB guest reached 3.73 GiB of
+	 * unreclaimable slab, so the OOM killer took a load worker 26 times in
+	 * one batch and every worker of that batch died. Give one load at least
+	 * 3 GiB of guest, which is what the largest definition's verifier state
+	 * measured against, and let the batch carry more guests instead. */
 	unsigned jobs = argc == 4 ? strtoul(argv[3], NULL, 10) : 1;
 	unsigned long pages = (unsigned long)sysconf(_SC_PHYS_PAGES)*sysconf(_SC_PAGE_SIZE);
-	unsigned fits = (unsigned)(pages >> 20) / 1536;
+	unsigned fits = (unsigned)(pages >> 20) / 3072;
 	if (!jobs) jobs = sysconf(_SC_NPROCESSORS_ONLN);
 	if (fits && jobs > fits) jobs = fits;
 	if (jobs > 1) result = export_parallel(jobs, argv[2], loads, records, diagnostic_arm, export_object);
