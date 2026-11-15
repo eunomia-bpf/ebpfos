@@ -712,3 +712,26 @@ one raw steps folder; receipt alone was not evidence of a quiet producer.
 Please assess706 per-batch base scope using retained timestamps. All raw
 stays. Existing session reap works for SIGTERM delivered to the supervisor,
 as confirmed by stopping our707; no new job-control mechanism added by KOPS.
+
+### KOPS publication and histogram-driven order, 2026-11-15
+
+Per07:36Loop, kernel ec59ec433 was fetched/rebased unchanged and pushed
+before parent publication. The two own parent commits were rebased onto
+origin as d09fb08020/e9d15bcf2a and pushed. This remains an unvalidated
+candidate:706failed at08:05:51;711–714receivedDependencyFailed withzero
+workerlogs and no live Native writer, so their proof did not run. Replacement
+proof will use completed703 as dependency now that those readers ended.
+
+Coordinator07:40 steering is adopted. Finish regression confirmation for
+already-committed FSGSBASE work, then choose no further small ISA family from
+the retained252 sample. Order remaining families by the latest published
+04-isolation verify-only first-refusal histogram and definition membership,
+with candidates/remaining ordinary blockers separated from observed gains.
+The current2026-11-15 image refusal-histogram has only unrecorded causes;
+it cannot rank verify-only KOperation families. The November12 normal-census
+histogram is historical. VERIFIED is asked to publish current verify-only
+histogram/membership with incomplete and infrastructure rows kept distinct.
+Existing tools/eval/refusals.py already has refusal_histogram(census=...),
+but its main --tree path calls trusted_classes regardless of --census;
+connect that existing implementation rather than adding another tool if needed.
+No benchmark, paper, story, design or coverage definition changes.

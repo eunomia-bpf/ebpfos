@@ -2576,3 +2576,19 @@ its actual per-batch scope to be assessed, rather than a uniform-base claim.
 All raw data and partial build outputs remain. The replacement KOPS proof
 will depend on reader706, followed by the same unchanged controls and
 processor/source checks. No proof is inferred from either interrupted chain.
+
+The coordinator's07:40 priority instruction is adopted: future families are
+selected by definitions recoverable from VERIFIED's current isolation
+verify-only refusal histogram, largest first. The retained252 rows are focused
+regression evidence, not the ranking universe for future work. The published
+2026-11-15 image histogram contains only unrecorded rejection causes, while
+the complete normal-census histogram from November12 is historical; neither
+supplies a current family ranking. The existing current proof closes the
+already-committed FSGSBASE change, then subsequent CPU topics follow the
+owner's verify-only histogram and per-definition first failures.
+
+Per the explicit loop request, source publication of ec59/kernel and the
+rebased parent commits completed before the delayed proof. Reader706 failed;
+jobs711–714 never started (zero worker logs), so no fixed-sample, architecture,
+CPU or source result is inferred. All interrupted receipts stay. The next
+proof chain starts from successful703 after the old readers/writers have ended.
