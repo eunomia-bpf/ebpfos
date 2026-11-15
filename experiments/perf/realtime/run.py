@@ -315,8 +315,9 @@ def main():
     parser.add_argument('--pilot-sample', action='store_true')
     parser.add_argument('phase', choices=('pilot', 'tools-pilot', 'integrity-pilot', 'ros2-pilot', 'ros2-load-pilot', 'ros2-report', 'pairs', 'attribute', 'trace', 'trace-report'))
     args = parser.parse_args()
-    config = json.loads((HERE/'config.json').read_text())
     raw = args.tree/'raw/realtime'/args.run
+    config_path = raw/'config.json' if args.phase == 'trace-report' else HERE/'config.json'
+    config = json.loads(config_path.read_text())
     if args.phase == 'ros2-report':
         print(json.dumps(ros2_metrics(raw/('pilot-'+args.pilot_image), args.pilot_image)))
         return
