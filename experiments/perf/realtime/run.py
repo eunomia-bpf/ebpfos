@@ -77,7 +77,7 @@ def collect(tree, applications, output, image, config, seconds, sampled=False, t
     subprocess.run(['bash', '-n'], input=script, text=True, check=True)
     (output/'launch.sh').write_text(script)
     (output/'configuration.json').write_text(json.dumps(dict(
-        rung=json.loads((tree/'inputs/measurement.json').read_text()).get('measurement_rung'),
+        requested_rung=json.loads((tree/'inputs/measurement.json').read_text()).get('measurement_rung'),
         requested_kernel_config=(tree/'kernel.config').read_text()), indent=2)+'\n')
     record_inputs(tree, output, config['host_cpus'], extra=(HERE/'config.json', Path(__file__), *files.values()))
     stop, started = threading.Event(), threading.Event()
@@ -154,6 +154,7 @@ def main():
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--applications', type=Path, default=Path('/workspaces/store/apps/static'))
     parser.add_argument('--run', required=True)
+    parser.add_argument('--pilot-image', choices=('native', 'aot'), default='native')
     parser.add_argument('phase', choices=('pilot', 'tools-pilot', 'pairs', 'attribute'))
     args = parser.parse_args()
     config = json.loads((HERE/'config.json').read_text())
@@ -162,7 +163,7 @@ def main():
     raw.mkdir(parents=True, exist_ok=True)
     (raw/'config.json').write_text(json.dumps(config, indent=2)+'\n')
     if args.phase in ('pilot', 'tools-pilot'):
-        print(json.dumps(collect(args.tree, args.applications, raw/'pilot-native', 'native', config, 2,
+        print(json.dumps(collect(args.tree, args.applications, raw/('pilot-'+args.pilot_image), args.pilot_image, config, 2,
                                  tools_only=args.phase == 'tools-pilot')))
         return
     rows = []
