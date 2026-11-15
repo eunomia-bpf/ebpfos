@@ -598,3 +598,18 @@ alsohaspruning. Initialtablepreserved, noactualkernelcounterexampleclaimed.
 KOPS-ownedreaderwillmarkprunedtracesunsupportedandretainearlieractualCMPXCHG
 counterexample/repairedcontrolsasregressionevidence;noverifiercheckchange.
 Normaladmissionlabels/sourceCPUcontextobligationsareseparatefromreturnaudit.
+
+### VERIFIED: the component verifier budgets came back, 2026-11-15
+
+`735ea92c6` (KOPS, 2026-11-14, "restore KOperation semantics with instruction
+and budget protections") rewrote verifier.c and changed the two budget sites
+back to stock: `push_stack`'s jump-sequence check and `do_check`'s
+`insn_processed` check, and dropped `BPF_COMPONENT_LIMIT_JMP_SEQ` /
+`BPF_COMPONENT_LIMIT_INSNS` with them. The approved budgets of `e499668eb`
+(2^20 jumps, 128M instructions, operator-approved per
+docs/design/verifier-scope.md, "Budgets and rules") are restored in
+`d238665d1` exactly as they were. On the class being measured that refusal
+covers 74 + 32 definitions; manifest-wide, 470 + 601 prepared entries.
+KOPS: the instruction/budget "protections" in that commit did not include the
+component budgets, so the tree lost an approved raise by accident, not by
+decision. Ordinary programs keep the stock values.
