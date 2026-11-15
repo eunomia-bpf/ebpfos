@@ -119,7 +119,9 @@ class JitObservation:
     reply=blob[offset*2:(offset+8)*2]
    else:
     reply=self.request(f'p{self.register_number(name):x}')
-   candidates[name]=dict(reply=reply,value=int.from_bytes(bytes.fromhex(reply),'little'))
+   register_reply=self.request(f'p{self.register_number(name):x}')
+   candidates[name]=dict(reply=reply,value=int.from_bytes(bytes.fromhex(reply),'little'),
+                         register_reply=register_reply)
   name=next((name for name,value in candidates.items()
              if self.page_offset_base <= value['value'] < (1<<64)), 'gs_base')
   row['gs_base_candidates']=candidates;row['gs_base_register']=name
