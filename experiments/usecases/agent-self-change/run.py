@@ -164,13 +164,12 @@ echo 1 > $TR/tracing_on
 # run at this line (job 929).
 writers=
 for c in 0 1 2; do
-  if [ -n "$PIN" ]; then
-    $PIN taskset -c $c $bb sh -c 'while :; do /bin/busybox true; cat /proc/uptime > /dev/null; /bin/busybox sleep 0.001 2>/dev/null || :; done' &
-  else
-    $bb sh -c 'while :; do /bin/busybox true; cat /proc/uptime > /dev/null; /bin/busybox sleep 0.001 2>/dev/null || :; done' &
-  fi
+  # taskset is optional: when the cpio lacks it the writers simply run
+  # unpinned, which still produces events on several CPUs.
+  $PIN taskset -c $c $bb sh -c 'while :; do /bin/busybox true; cat /proc/uptime > /dev/null; /bin/busybox sleep 0.001 2>/dev/null || :; done' &
   writers="$writers $!"
 done
+if [ -z "$writers" ]; then say no-writer; fi
 say writers-started
 $bb cat /proc/uptime > /output/switch-before.uptime
 /image-link --result /output/one.transaction.json --cgroup /sys/fs/cgroup/switched \
