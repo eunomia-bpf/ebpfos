@@ -284,3 +284,12 @@ with a high-bit accumulator and forced equality/mismatch, to check the existing
 32-bit transfer's full-width facts before extending recovery semantics. Typed
 memory obligations and ordinary rules remain unchanged; processor evidence
 will decide the required generic transfer.
+
+KOPS644 found a REAL abstract-state counterexample in existing DWORDCMPXCHG:
+on equality RAX retains its old upper32, on mismatch it zero-extends. All2048
+success returns havehighbitset while verifierclaims32bit-only; all2048 are
+excluded. Native/JIT match, so fidelityalone missesit. Exactbeforeclaims/report
+published. KOPS prioritizesgenerictransferwidening on all dword CMPXCHG before
+newIMM_REGrecovery. No ordinary/runtimecheck or compiledbytechange; no broad
+soundnessclaim for the current77admissions. Existingkernel529cdf pin unchanged
+untilrepair'sfixedsamplepasses.

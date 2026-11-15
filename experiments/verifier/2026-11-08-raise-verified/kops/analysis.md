@@ -1813,3 +1813,22 @@ actual full accumulator to the existing processor/range comparison, which
 previous qword and halfword fixtures do not determine for the 32-bit form.
 Their focused processor result remains pending. No further kernel admission
 rule is added by these fixture definitions.
+
+Job 644 completed in 65 seconds, but return-state analysis found a real
+counterexample to the existing dword CMPXCHG transfer on `529cdf589`.
+The equality fixture's 2,048 successful CPU observations retain RAX's high bit;
+for input zero, both Native and compiled code return 9223372036854775808.
+The verifier records only `[0, 4294967295]` with a 32-bit tnum mask, excluding
+all 2,048 values. The mismatch fixture's 2,048 observations have the high half
+cleared and fit that fact. All 157,696 CPU comparisons had status zero and
+matched Native, so output fidelity alone would have missed this abstract-state
+error. Exact return outcomes are in `cmpxchg-dword-before-claims-20261115.csv`;
+raw and state analysis are under `raw/kops-fidelity-will-cmpxchg-dword-20261115/`
+and `raw/kops-will-cmpxchg-dword-soundness-20261115/`.
+
+The generic repair must retain both dword accumulator outcomes. The current
+work therefore prioritizes widening that transfer before adding local IMM_REG
+recovery. No instruction rewrite or runtime adaptation is needed. The 77
+normal admissions in this run are labels, not a soundness success: one form
+has an observed excluded value. Earlier processor claims remain scoped to
+their actual forms; they never established this full family.
