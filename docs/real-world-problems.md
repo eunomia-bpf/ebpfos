@@ -41,3 +41,15 @@
 - CVE-2023-2598 与 CVE-2024-0582，io_uring；两者都有公开利用代码（泄露物理内存、Dirty Pagetable/Dirty Cred 提权），Exodus Intelligence 的写法发在 oss-security（2024-04-24）。
 - 待做：确认这些利用针对的内核版本与我们的 7.1.8 是否相同；在 7.1.8 上它们已修复，所以实验要把带漏洞的函数版本作为"受信版本"放回不可信视图之外，验证已验证视图挡住利用。这一设计细节需要和 VERIFIED、CORE 一起定。
 16. livepatch 做不了的带状态改动：内核文档和 kpatch 作者指南写明，livepatch 没有数据结构的版本化或迁移，改结构布局的补丁需要改写成"只改用到结构的代码"或用影子变量（shadow variables）另存新字段（kpatch patch-author-guide；docs.kernel.org livepatch/shadow-vars）。这说明了 eBPFOS 带迁移的切换填补的空白；仍缺一个具体的真实上游改动实例。
+
+## 第四批（2026-11-15 01:00 UTC）
+
+17. a.out 的真实用户：x86 的 a.out 在 5.1 弃用；2022 年准备删除时，用户 James Jones 在 LKML 上说自己仍在用 a.out 程序，Borislav Petkov 因此暂缓，请他写下用法；之后 5.19 删掉 x86 部分，6.1 删掉其余约 500 行（LWN 888741、LKML 2022-04 "Regarding the phasing out of a.out support"、Phoronix）。另有评论指出 a.out 加载器还能跑部分 ECOFF 程序。结论：删除时确有真实用户，但人数很少；作为 case study 证据偏弱，适合作为"老格式只给需要的进程挂回"的一句佐证。
+18. Android GKI：厂商模块只能用 KMI 符号，用了非 KMI 符号的模块加载失败；KMI 在不同 GKI 代之间不兼容，换代要重编全部模块；厂商想加内核功能时，官方建议在已有位置加 vendor hook，由厂商模块挂上去，而不是加新函数（source.android.com stable-kmi、kernel-code、gki-faq）。结论：限制的机制有官方出处；"某个真实应用因此拿不到新内核特性"的实例仍缺，状态不变。
+19. 共享内核状态的互扰：mmap_lock 属于单个进程，竞争主要发生在同一进程的线程之间（LinkedIn 2026 年因一次约 3.5 GB 分配触发 mmap_lock 导致整个进程冻结，InfoQ 2026-05；SingleStore 测得每次 mmap 因 mmap_sem 竞争耗时 10–20 ms）。跨进程、跨容器的互扰来自真正共享的状态：同机 pod 共享宿主机页缓存（Conviva 案例），per-memcg LRU 锁合入之前所有 memcg 共用一把 LRU 锁（LWN 893906 一带的讨论）。结论：这类问题落在 eBPFOS 第三级差异（共享状态需要证明），按进程换代码解决不了，不作为 case study 依据。
+20. livepatch 做不了的修复：SUSE 文档写明部分修复无法做成 live patch，只能重启，且 live patch 只是重启前的临时措施；Canonical 写明少数更新因 ABI 变化或复杂重构无法 livepatch，此时客户端显示 "reboot required"，之后对不再覆盖的内核显示 "kernel-upgrade-required"（documentation.suse.com SLES-klp、ubuntu.com/blog/linux-kernel-livepatching、Ubuntu Livepatch FAQ）。结论：厂商自己承认存在 livepatch 做不了、只能重启的修复；具体是哪一个 CVE 仍缺，下一步查 Ubuntu 安全通告里标为不可 livepatch 的条目。
+21. 录制回放（补第 11 条）：rr 依赖硬件性能计数器，多数云虚拟机不给客户机计数器，rr 在那里跑不起来；rr 只模拟单核，跨进程树的共享内存录不到，io_uring 因为内核与用户态通过共享内存交互、ptrace 截不到而不支持（rr 作者博客 2017、Undo 对比页、rr 讨论）。结论：io_uring 一条与 eBPFOS 有关：可以只给被录制的进程挂一份"完成事件走系统调用返回路径"的 io_uring 版本，其余进程照常；是否值得做成 case study 仍待论证。
+
+## 小结（截至 01:00）
+
+可直接支撑现有 case study 的：1、2、3、4、9、10（case study 1）；1、15（case study 5）；5、6（运行中切换与生产调试）。偏弱或不适用：7、17（a.out 用户极少）；12、18（GKI 缺应用实例）；13、19（共享状态，属第三级差异）；14、16、20（livepatch 空白有厂商出处，缺具体 CVE）；11、21（rr 与 io_uring，待论证）。
