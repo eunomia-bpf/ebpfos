@@ -136,7 +136,21 @@ per-object bind is not compiled: `net/socket.c` guards it with
 `struct_ops`-style table entry could not have been selected per object at all,
 which is consistent with every reader seeing the same body. The per-object image
 -- `04-isolation` plus `configs/aot-per-object.config`, `AUTOBIND=n` -- is the
-first on which that route exists, and job 985 builds it.
+first on which that route exists. Job 985 built it and it boots: the receipt
+reports `passed: true`, `failure_marks: []`, and product sizes that match the
+installed `inputs/aot.bzImage` (6,554,624) and `inputs/aot.vmlinux`
+(177,225,088) byte for byte. Its own run log
+(`raw/steps-per-object-20261115/config.log`) records the one-symbol fragment:
+line 3 passes `--extra-fragment configs/aot-per-object.config` and line 226
+reports `Merging configs/aot-per-object.config`. `nm inputs/aot.vmlinux`
+shows `socket_bind_operations`, `ebpfos_operations_for_object` and
+`ebpfos_ptview_bind` once each, so the per-object route is linked into that
+image; on the AUTOBIND image the first of those three reduces to `return 0`,
+which is the difference the earlier runs could not show.
+
+The tree later reconfigured itself for the 02-network rung, so `kernel.config`
+now describes that configuration; the statements above are read from the
+receipt and from the installed image, which keep their bytes.
 
 Run 25 is the one that matters, because it is the first where all three
 preconditions hold at once:
