@@ -600,7 +600,15 @@ November 13 nested-field implementation 1d50f77f98. The canonical
 for every invocation, with no compiler policy or runtime check. Follow-up
 1003 passes the existing selected/peer/volatile/nested host and KVM controls
 in 9 seconds and the unchanged 38-verdict source sample in 286 seconds.
-Its refreshed method probe remains pending. The source-control receipt is
+Its refreshed method probe completes, but its arm results fail: generic and
+direct-boundary load normally as verified, then fail the selected-entry
+observation; the fused arm rejects normal load with -13. Thus no arm earns
+timing or improvement credit. Field substitution now changes the emitted
+root: generic has 87 slots/88 stack bytes, fused 183/104 plus three private
+helpers, and direct-boundary 85/88. Diagnostic command completion is not
+successful admission or execution. Raw remains at
+`TREE/raw/specialization/read-method-backends/20261115T062333Z/`.
+The source-control receipt is
 `TREE/raw/verified-source-controls-20261115T062318Z/receipt.json`.
 
 Raw for 1001 is
