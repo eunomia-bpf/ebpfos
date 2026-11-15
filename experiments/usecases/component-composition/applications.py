@@ -2,10 +2,10 @@
 
 The case studies (docs/implementation.md, 2026-11-14) run nginx, redis, SQLite and
 PostgreSQL inside the guest, driven by wrk, redis-benchmark and pgbench. The guest
-has no dynamic loader contract of ours - tools/kvm_guest builds its initramfs from
-/busybox plus the files a caller names - so every one of these must be a single
-static binary, and the four servers plus three tools must be built once and kept
-with the base rather than rebuilt per run.
+is assembled by tools/kvm_guest from BusyBox and explicitly named inputs. Most
+programs are static. PostgreSQL uses its standard extension libraries and their
+ELF dependency closure, staged by the shared application runner. All are built
+once into this base rather than rebuilt per run.
 
 Why static, concretely: the guest root is a cpio of the caller's own files, so
 there is no /lib and no ld.so. A dynamically linked nginx appears on PATH and then
@@ -99,7 +99,7 @@ cp wrk "$OUT/wrk"
     'postgres': ('pg.tar.bz2', 'postgresql-', r'''
 ./configure --prefix=/usr/local --datadir=/usr/local/pgsql/share --libdir=/usr/local/pgsql/lib \
   --without-readline --without-zlib --without-icu --without-perl --without-python \
-  CFLAGS='-O2' LDFLAGS='-no-pie' > configure.log 2>&1
+  CFLAGS='-O2' LDFLAGS='' > configure.log 2>&1
 make -j1 -C src/backend generated-headers > make-headers.log 2>&1
 make -j"$JOBS" > make.log 2>&1
 make -j"$JOBS" DESTDIR="$PWD/stage" install > make-install.log 2>&1

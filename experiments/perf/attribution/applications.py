@@ -209,8 +209,8 @@ def postgres_runtime_files(directory, binaries):
         return result
 
     with ThreadPoolExecutor() as pool:
-        for dependencies in pool.map(dependencies, paths):
-            files.update(dependencies)
+        for mapped in pool.map(dependencies, paths):
+            files.update(mapped)
     return files
 
 
