@@ -1,13 +1,14 @@
 """How the compiled bodies reach their data, for the functions the ratio covers.
 
-An image whose code is copied per program cannot keep the native RIP-relative
-load: a copy at another address would load the wrong place. Each such site
-therefore becomes an absolute address in a register first. This counts those
-sites and the instructions they add, for the read chain, the fork chain, and
-the image as a whole, in the two images the boots ran.
+The earlier emitter materialized symbolic addresses in a register before a
+load. AOT ELF relocations can instead retain RIP-relative addressing at the
+final image location. This measures the retained bodies, scans adjacent
+address/load opportunities and exercises source address-model export through
+the shared kernel JIT. Static differences are not workload speedups.
 
 usage: addressing.py NATIVE AOT [--out DIR]
        addressing.py --objects TREE/units [--out DIR]
+       addressing.py --model-controls TREE --out DIR
 """
 import argparse
 import collections
