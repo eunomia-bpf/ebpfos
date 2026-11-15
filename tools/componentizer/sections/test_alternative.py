@@ -209,9 +209,12 @@ def run_aux_case(folder, plugin, present, pic=False):
     native = folder/'aux-native.o'
     subprocess.run(['clang', '-w', *flags, '-c', folder/'aux-selected.ll', '-o', native],
                    check=True)
+    lowered = folder/'aux-bpf.bc'
+    subprocess.run([toolchain.path('inlineasm-retarget'), folder/'aux-selected.ll', lowered],
+                   check=True)
     compiled = folder/'aux-bpf.o'
     subprocess.run([toolchain.path('bpf-codegen'), '--source-invariants',
-                    folder/'aux-selected.ll', '-o', compiled], check=True)
+                    lowered, '-o', compiled], check=True)
 
     def data_relocations(image):
         return [(info & 0xffffffff, addend)
