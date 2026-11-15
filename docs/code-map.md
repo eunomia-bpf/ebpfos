@@ -620,9 +620,6 @@ Each row names an existing source module. Search the job, data type, pass name o
 |---|---|
 | Retire orphan native side code after its original body is replaced. | [alternatives.py](../tools/aot/alternatives.py) |
 | Bind target-image KOperations by re-emitting retained LLVM through the backend. | [bind_koperations.py](../tools/aot/bind_koperations.py) |
-| Describe unresolved imports in a JIT-exported bisection selection. | [bisect_imports.py](../tools/aot/bisect_imports.py) |
-| Pin a small bisection input set independently of its exporting lane. | [bisect_inputs.py](../tools/aot/bisect_inputs.py) |
-| Bisect prepared AOT bodies using normal Kbuild and small KVM guests. | [boot_bisect.py](../tools/aot/boot_bisect.py) |
 | Select boot milestones from Linux's sections and initcall relocations. | [boot_scope.py](../tools/aot/boot_scope.py) |
 | Bind materialized BTF IDs to the final image, never to the build guest. | [btf.py](../tools/aot/btf.py) |
 | Resolve A1's symbolic scalar IDs with the image's ordinary libbpf reader. | [btf_ids.c](../tools/aot/btf_ids.c) |
@@ -2036,8 +2033,6 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Resume a frozen census after a reporting failure, retaining compiled bytes. | [resume_open_image.py](../tools/eval/whole_image/resume_open_image.py) |
 | Keep generated compressed phase inputs ahead of legacy source pruning. | [retain_link_inputs.py](../tools/eval/whole_image/retain_link_inputs.py) |
 | Retain consumed comparison/cache inputs after published raw retirement. | [retention.py](../tools/eval/whole_image/retention.py) |
-| Retire one explicitly named inactive WK raw corpus after exact evidence push. | [retire_eval_raw.py](../tools/eval/whole_image/retire_eval_raw.py) |
-| Remove completed, superseded open-census units after their data is pushed. | [retire_open_intermediates.py](../tools/eval/whole_image/retire_open_intermediates.py) |
 | Whole-image compilation and stock-KVM admission; Python only orchestrates. | [run.py](../tools/eval/whole_image/run.py) |
 | Attribute recorded running-image tiers; never decide whether code may load. | [running_coverage.py](../tools/eval/whole_image/running_coverage.py) |
 | Attribute verifier-used options to named functions in each loaded program. | [runtime_scopes.py](../tools/eval/whole_image/runtime_scopes.py) |
