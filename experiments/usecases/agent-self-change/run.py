@@ -286,6 +286,11 @@ def main():
     parser.add_argument('--witness', action='store_true',
                         help='arm a hardware breakpoint at the published body '
                              'and record RIP (perturbs timing)')
+    parser.add_argument('--witness-program', default='ring_buffer_iter_dropped',
+                        help='which published program to put the breakpoint on '
+                             '(default: the one this change alters; the guest '
+                             'prints one jit line per program and only one '
+                             'breakpoint can be armed on a vCPU)')
     parser.add_argument('--seconds', type=int, default=600)
     args = parser.parse_args()
 
@@ -340,7 +345,11 @@ def main():
         while '\n' in buffer:
             line, buffer = buffer.split('\n', 1)
             fields = line.split()
-            if len(fields) == 7 and fields[0] == 'jit' and fields[6] == '0':
+            # The loader names every program it published; the change alters
+            # one of them, and a vCPU has one breakpoint, so arm that one.
+            # 1 = program number (field 2 holds the numeric bpf id).
+            if (len(fields) == 7 and fields[0] == 'jit' and fields[6] == '0'
+                    and fields[1] == args.witness_program):
                 observer.begin([1, 'read', fields[2], fields[3], fields[4],
                                 fields[5], 0])
         serial.buffer = buffer

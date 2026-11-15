@@ -169,7 +169,23 @@ class JitObservation:
    self.sock=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM);self.sock.connect(str(self.path))
    initial=self.request('?');self.request('Hc-1')
   else:
-   self.sock.sendall(b'\x03');initial=self.receive()
+   # One observer can be asked to arm more than once: a guest that publishes
+   # several programs prints one `jit` line each and the harness calls begin()
+   # per line. The previous row's capture thread is blocked in receive() until
+   # the vCPU stops, so an interrupt sent while it is still reading is consumed
+   # as that row's stop packet; the real stop then arrives with nobody reading
+   # it and the vCPU stays halted. Measured on job 969: three `jit` lines, one
+   # row, QEMU at 0.0% CPU, guest silent after `trace-#`.
+   # Sequence: interrupt (ends any pending receive), let capture consume that
+   # stop and continue the vCPU, then interrupt again for the state this arm
+   # starts from.
+   if self.worker is not None:
+    self.sock.sendall(b'\x03')
+    self.worker.join(timeout=30)
+    if self.worker.is_alive():raise RuntimeError('previous breakpoint capture did not finish')
+    self.worker=None
+   self.sock.sendall(b'\x03')
+   initial=self.receive()
   row=dict(phase=int(phase),participant=participant,program_id=int(program),
            address=int(address,16),length=int(length),identity=identity,
            controller_pid=int(controller),initial_stop=initial,begin_host_ns=time.monotonic_ns())
