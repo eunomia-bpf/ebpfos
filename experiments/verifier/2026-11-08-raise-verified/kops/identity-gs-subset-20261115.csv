@@ -1,0 +1,18 @@
+object,program,function,status,first_error_class,bodies,body_count_source,diagnostic_scope,prototype_functions,prototype_entry_changed,source_invariant_metadata,native_sequence,load_error,caller_context_calls,verified_error,log_level,instruction,first_diagnostic,log_truncated,batch
+object-0_2041.o,strncpy_from_kernel_nofault,strncpy_from_kernel_nofault,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,21,invalid func unknown#592,False,batch-003
+object-0_3224.o,__bpf_strncasecmp,__bpf_strncasecmp,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,33,invalid func unknown#592,False,batch-006
+object-0_4426.o,fixup_pi_owner,fixup_pi_owner,rejected,pointer_provenance,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,4,R1 invalid mem access 'untrusted_ptr_or_null_',False,batch-008
+object-0_5887.o,bpf_strchrnul,bpf_strchrnul,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,18,invalid func unknown#592,False,batch-011
+object-0_7088.o,get_futex_key,get_futex_key,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,37,invalid func unknown#1384,False,batch-013
+object-0_7504.o,full_name_hash,full_name_hash,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,5,program of this type cannot use helper bpf_unspec#0,False,batch-014
+object-0_8551.o,bpf_strcspn,bpf_strcspn,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,19,invalid func unknown#592,False,batch-016
+object-0_8703.o,copy_from_kernel_nofault,copy_from_kernel_nofault,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,16,invalid func unknown#592,False,batch-016
+object-0_11216.o,bpf_strnchr,bpf_strnchr,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,25,invalid func unknown#592,False,batch-021
+object-0_11980.o,sized_strscpy,sized_strscpy,rejected,other,2,load_func_info,normal,0,False,True,True,-22,0,-22,5,11,program of this type cannot use helper bpf_unspec#0,False,batch-023
+object-0_12549.o,bpf_strnlen,bpf_strnlen,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,23,invalid func unknown#592,False,batch-024
+object-0_15215.o,bpf_strrchr,bpf_strrchr,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,17,invalid func unknown#592,False,batch-029
+object-0_16419.o,futex_lock_pi_atomic,futex_lock_pi_atomic,rejected,other,4,load_func_info,normal,0,False,True,True,-22,0,-22,5,22,invalid func unknown#1384,False,batch-032
+object-0_16548.o,bpf_strspn,bpf_strspn,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,19,invalid func unknown#592,False,batch-032
+object-0_18168.o,hashlen_string,hashlen_string,rejected,other,2,load_func_info,normal,0,False,False,True,-22,0,-22,5,0,program of this type cannot use helper bpf_unspec#0,False,batch-035
+object-0_20418.o,handle_exit_race,handle_exit_race,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,14,invalid func unknown#1384,False,batch-039
+object-0_20549.o,__bpf_strnstr,__bpf_strnstr,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,36,invalid func unknown#592,False,batch-040

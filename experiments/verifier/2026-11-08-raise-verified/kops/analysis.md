@@ -233,9 +233,37 @@ These changes affect only KOperation transfers and fixture coverage. Original
 bytes, exception dispatch and the ordinary verifier remain in their existing
 paths. The one observed-record subset target now takes an opcode family and
 output name, preserving its timestamp alias and reusing the same loader.
-The fixed sample, existing negative shadow/recovery controls, processor claims
-and complete observed MOV64rm/MSR subsets are pending on the committed fix.
-No new admission gain is claimed yet.
+The batch completed on kernel `139a27ea0`:
+
+| Check | Actual result |
+| --- | --- |
+| Job 632, fixed sample | All 38 expected labels matched; Native update 452 seconds, sample 43 seconds |
+| Existing GS, thunk and MSR recovery controls | All 36 expected labels matched; actual shadow/recovery refusals retained |
+| Job 633, normal-load processor claims | 67 verified fixture forms, 48 rejected; 137,216 Native-equal successful comparisons, zero invocation failures |
+| Logged return-state membership | 22 constrained forms and 45,056 returns contained; 45 unconstrained forms receive no precision credit; zero excluded actual values |
+| New safe-MSR forms | Each observed both zero and `18446744073709551611` (full-width `-EIO`), all within its logged facts |
+| New identity/goto form | Normally verified; 2,048 Native-equal zero high-half returns |
+| Job 634, complete observed MOV64rm subset | 0 verified, 17 rejected; no admission gain |
+| Job 635, complete observed MSR subset | 22 verified, 1 rejected, 2 incomplete; 22 gains over job 627 |
+
+The GS replay moves thirteen first failures to later native records and one
+to an ordinary nullable-pointer refusal; three retain their marker refusal.
+This supports the identity fix's local effect while leaving whole-definition
+admission open. The remaining MSR rejection is a scalar memory access;
+`msr_set_bit` and `msr_clear_bit` remain incomplete and receive no admission
+credit. These are retained-object subsets, not a refreshed whole image.
+
+Generated rows are retained in
+[identity-gs-subset-20261115.csv](identity-gs-subset-20261115.csv),
+[msr-safe-subset-20261115.csv](msr-safe-subset-20261115.csv) and
+[identity-msr-claims-20261115.csv](identity-msr-claims-20261115.csv).
+Raw directories are `raw/steps-kops-will-identity-msr-base-20261115/`,
+`raw/kops-fidelity-will-identity-msr-20261115/`,
+`raw/kops-will-identity-msr-soundness-20261115/`,
+`raw/kops-identity-gs-subset-will-identity-msr-20261115/` and
+`raw/kops-msr-safe-subset-will-identity-msr-20261115/`. Processor membership
+still covers observed R0 exits rather than every intermediate register or
+memory state. No AOT image or workload boot was performed.
 
 Historical retirement checkpoint, superseded by the restoration above: the
 operator had replaced the KOperation approach with the unmodified external kprog tool. All old-model admission gains below are withdrawn

@@ -120,3 +120,8 @@ d33dba43bd,786,rep_prepared_intersection_movsq,81,,0,75,6,0,28,zero gains; no pr
 3c5d10e7f,will-629,fixed_source_controls,38,18,18,20,0,0,46,pass;all expected outcomes match;incremental Native update436seconds
 3c5d10e7f,will-630,timestamp_cpu_claims,112,,64,48,0,0,50,131072 successful CPU comparisons;19constrained38912returns contained;45unconstrained;zero exclusions or Native differences;two new timestamp forms normally verified
 3c5d10e7f,will-631,timestamp_retained_subset,12,,11,1,0,0,47,11gained against job627;remaining jump budget refusal;retained objects only;not image-wide count
+139a27ea0,will-632,fixed_source_controls,38,18,18,20,0,0,43,pass;all expected outcomes match;incremental Native update452seconds
+139a27ea0,will-632,identity_and_recovery_controls,36,17,17,19,0,0,35,pass;GS18 plus thunk10 plus MSR8 existing controls;shadow and exception refusal expectations retained
+139a27ea0,will-633,identity_msr_cpu_claims,115,,67,48,0,0,48,137216 successful Native-equal CPU comparisons;22constrained45056returns contained;45unconstrained;zero exclusions;safe MSR both0 and fullwidth-EIO observed
+139a27ea0,will-634,retained_mov64rm_subset,17,,0,17,0,0,32,zero admissions;13reach later records and1nullable pointer;3retain marker refusal;retained input scope
+139a27ea0,will-635,retained_msr_safe_subset,25,,22,1,2,0,62,22gained against627;one scalar memory refusal and2incomplete;not image-wide count

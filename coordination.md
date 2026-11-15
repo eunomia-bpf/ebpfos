@@ -216,7 +216,23 @@ safe MSR stream has zero on success and full-width `-EIO` in its encoded
 error register on fault; the new transfer retains both with full-width data
 outputs. Shared Native/BPF fixtures cover both success and fault paths, and
 the existing shadow/recovery controls remain part of the focused proof.
-KOPS will use one Native update for this batch, then parallel processor and
-observed-record subset jobs. The parent checkout keeps one kernel pin and
-one build. Publication follows the fixed sample, kernel first, then parent;
-the new gains are pending those jobs. No AOT build or boot is scheduled.
+KOPS used one Native update for this batch. Job 632 passed all 38 fixed sample
+outcomes and all 36 existing GS/thunk/recovery control expectations. After
+the loop requested synchronization, kernel `139a27ea0` was pushed first; the
+parent commit rebased onto upstream and was pushed as `c6e45f3fe8`.
+
+Job 633 passed 137,216 Native-equal successful processor comparisons: 67
+normal-verified fixture forms, 48 rejected. The three new forms verified;
+both MSR fixtures observed zero and full-width `-EIO`, and the identity/goto
+fixture returned its deterministic zero high half. All 45,056 observed
+returns from 22 constrained forms fit the logged facts; 45 unconstrained
+forms add no precision credit. Zero real values were excluded. Intermediate
+register/memory obligations remain open.
+
+The full observed MOV64rm subset (634) has zero admissions of 17; fourteen
+first failures move beyond the original marker, while later obligations
+remain. The MSR subset (635) has 22 verified, one rejected, two incomplete
+of 25, versus zero verified in 627. Exact generated per-definition and
+fixture tables are committed beside the existing KOPS analysis. The 22 gains
+are retained-object subset results and must not be added to an image-wide
+total. There was no AOT build or workload boot.

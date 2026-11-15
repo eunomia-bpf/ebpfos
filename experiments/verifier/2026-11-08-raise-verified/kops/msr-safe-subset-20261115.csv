@@ -1,0 +1,26 @@
+object,program,function,status,first_error_class,bodies,body_count_source,diagnostic_scope,prototype_functions,prototype_entry_changed,source_invariant_metadata,native_sequence,load_error,caller_context_calls,verified_error,log_level,instruction,first_diagnostic,log_truncated,batch
+object-0_39.o,p6_pmu_enable_event,p6_pmu_enable_event,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_1372.o,p6_pmu_disable_event,p6_pmu_disable_event,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-002
+object-0_2768.o,turbo_disabled,turbo_disabled,verified,verified,1,load_func_info,normal,0,False,False,True,0,,0,0,,no terminating verifier diagnostic,False,batch-005
+object-0_6672.o,check_hw_exists,check_hw_exists,verified,verified,4,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-013
+object-0_6698.o,knc_pmu_enable_event,knc_pmu_enable_event,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-013
+object-0_8030.o,knc_pmu_disable_event,knc_pmu_disable_event,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-015
+object-0_9046.o,msr_set_bit,msr_set_bit,incomplete,incomplete,1,load_func_info,normal,0,False,False,True,-14,0,-14,5,26,no terminating verifier diagnostic (last instruction: instruction),False,batch-017
+object-0_9453.o,check_x2apic,check_x2apic,verified,verified,1,load_func_info,normal,0,False,False,True,0,,0,0,,no terminating verifier diagnostic,False,batch-018
+object-0_9956.o,native_read_msr_safe,native_read_msr_safe,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-019
+object-0_10376.o,__rdmsr_safe_on_cpu,__rdmsr_safe_on_cpu,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-020
+object-0_10378.o,msr_clear_bit,msr_clear_bit,incomplete,incomplete,1,load_func_info,normal,0,False,False,True,-14,0,-14,5,26,no terminating verifier diagnostic (last instruction: instruction),False,batch-020
+object-0_10765.o,init_ia32_feat_ctl,init_ia32_feat_ctl,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-021
+object-0_10798.o,apic_is_x2apic_enabled,apic_is_x2apic_enabled,verified,verified,1,load_func_info,normal,0,False,False,True,0,,0,0,,no terminating verifier diagnostic,False,batch-021
+object-0_12031.o,p4_pmu_disable_event,p4_pmu_disable_event,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-023
+object-0_13041.o,__wrmsr_safe_on_cpu,__wrmsr_safe_on_cpu,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-025
+object-0_13349.o,check_msr,check_msr,verified,verified,1,load_func_info,normal,0,False,False,True,0,,0,0,,no terminating verifier diagnostic,False,batch-026
+object-0_13428.o,intel_set_max_freq_ratio,intel_set_max_freq_ratio,verified,verified,2,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-026
+object-0_14672.o,perf_msr_probe,perf_msr_probe,rejected,pointer_provenance,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,19,R7 invalid mem access 'scalar',False,batch-028
+object-0_16094.o,slv_set_max_freq_ratio,slv_set_max_freq_ratio,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-031
+object-0_17427.o,skx_set_max_freq_ratio,skx_set_max_freq_ratio,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-034
+object-0_17470.o,amd_get_mmconfig_range,amd_get_mmconfig_range,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-034
+object-0_18455.o,lpit_read_residency_counter_us,lpit_read_residency_counter_us,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-036
+object-0_18760.o,knl_set_max_freq_ratio,knl_set_max_freq_ratio,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-036
+object-0_19286.o,native_write_msr_safe,native_write_msr_safe,verified,verified,1,load_func_info,normal,0,False,False,True,0,,0,0,,no terminating verifier diagnostic,False,batch-037
+object-0_20093.o,core_set_max_freq_ratio,core_set_max_freq_ratio,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-039
