@@ -2,3 +2,10 @@ job,revision,kernel,configuration,target,seconds,outcome,raw
 928,805a46bd00,0c66f6c822,04-isolation,perf-feature-controls,13,passed,/workspaces/store/trees/edit-loop-native/raw/steps-perf-boot-features-controls3-20261114/perf-feature-controls.log
 928,805a46bd00,0c66f6c822,04-isolation,perf-unit-control,10,compiled,/workspaces/store/trees/edit-loop-native/raw/steps-perf-boot-features-controls3-20261114/perf-unit-control.log
 928,805a46bd00,0c66f6c822,04-isolation,verified-source-controls,280,38 expected verdicts matched,/workspaces/store/trees/edit-loop-native/raw/verified-source-controls-20261114T200907Z/receipt.json
+957,d7768a8de0,0c66f6c822,02-network,perf-boot-diagnostic,2,BIOS-only incomplete guest; diagnostic completed,/workspaces/store/trees/edit-loop-native/raw/attribution/20261115-network-early-boot/boot
+958,f939532f36,0c66f6c822,02-network,perf-boot-diagnostic,2,KVM shutdown CPU registers captured; guest incomplete,/workspaces/store/trees/edit-loop-native/raw/attribution/20261115-network-stopped-boot/boot
+960,110337ff66,3c5d10e7f4,04-isolation,perf-feature-controls,22,fixture failed before BPF emission: source triple not retargeted,/workspaces/store/trees/edit-loop-native/raw/steps-perf-pic-feature-controls-20261115/perf-feature-controls.log
+961,0849fb0dd3,3c5d10e7f4,04-isolation,perf-feature-controls,18,fixture failed: Native PIC relocation names a local data alias,/workspaces/store/trees/edit-loop-native/raw/steps-perf-pic-feature-controls2-20261115/perf-feature-controls.log
+962,e562fb09ae,3c5d10e7f4,04-isolation,perf-feature-controls,35,PIC and non-PIC NativeSequence addresses match Native,/workspaces/store/trees/edit-loop-native/raw/steps-perf-pic-controls3-20261115/perf-feature-controls.log
+962,e562fb09ae,3c5d10e7f4,04-isolation,verified-source-controls,46,38 expected verdicts matched,/workspaces/store/trees/edit-loop-native/raw/verified-source-controls-20261115T012807Z/receipt.json
+963,e562fb09ae,3c5d10e7f4,04-isolation,perf-unit-control,13,actual startup source compiled; auxiliary data PC32 addend 109,/workspaces/store/trees/edit-loop-native/raw/steps-perf-pic-startup-unit-20261115/perf-unit-control.log

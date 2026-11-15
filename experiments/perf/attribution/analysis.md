@@ -266,3 +266,65 @@ CPU features disabled remains necessary; no second image is produced here.
 The published ten-pair ratios stay nginx throughput cost 1.163699, Redis
 SET 1.045395 and GET 1.046613, and SQLite 1.033560 until a new matched cohort
 runs. They cannot be attributed to this feature-preservation change.
+
+## Source PIC address repair after an observed early boot failure
+
+The question is whether preserving the original CPU-feature test also preserves
+its addressing mode. The network candidate built by job 891 did not reach
+userspace. Its current serial transcript contains only 293 bytes of firmware
+output. The old packed export record in that reused directory describes the
+previous 17:17 boot, not this attempt. The fresh export receipt records QEMU
+exit zero and an incomplete guest. Exit status alone is not a boot result.
+
+Jobs 957 and 958 booted that same candidate in place, with four KVM vCPUs and
+2 GiB RAM. They neither rebuilt nor copied an image. Job 958 used the existing
+shared guest runner and QMP client, adding `-no-shutdown` so the stopped CPUs
+could be inspected before QEMU exited. It observed `running` then `shutdown`
+after 0.555 s. CPU 0 stopped at physical RIP `0x03004de9`, with
+`CR2=0xffffffff82cfdd32`; the other three CPUs remained halted in firmware.
+
+The RIP maps through the early physical alias to
+`0xffffffff83004de9`, `.__bpf_native___pi___startup_64_2_3`, in the candidate's
+`.altinstr_aux`. Its instruction is an absolute `testb` of
+`boot_cpu_data+0x72`, precisely the observed CR2 address. Native's corresponding
+startup auxiliary instruction is RIP-relative. Linux compiles its startup C
+with `-fPIC` because it executes before virtual kernel addresses are available.
+The NativeSequence formatter had printed the symbolic `%a` operand as an
+absolute address, exposing this failure once the original auxiliary test was
+retained instead of folded away.
+
+The generic repair follows the
+[LLVM 18 x86 address-operand printer](https://github.com/llvm/llvm-project/blob/llvmorg-18.1.3/llvm/lib/Target/X86/X86AsmPrinter.cpp#L658):
+an AT&T global address operand in a source PIC module retains RIP-relative
+addressing. Numeric and non-PIC operands keep their existing form. There is
+no function-name exception, verifier-driven rewrite or new call-path check.
+The production change is 3cc1e65de6 (original local commit 110337ff66).
+
+| Evidence | Result |
+|---|---|
+| 958, actual KVM stopped CPUs | Shutdown before userspace; fault address matches absolute auxiliary access |
+| 962, existing alternative helper | PIC/non-PIC embedded relocation types and addends match Native x86; host feature-byte 0/128 behavior retained for all captured vectors |
+| 962, fixed source controls | All 38 actual verdicts equal expectations, 46 s |
+| 963, actual startup source unit 2_21604 | Compiled in 13 s; embedded `__pi_boot_cpu_data` relocation is PC32, offset 2, addend 109 |
+
+The last row matches the Native object exactly: address offset 114 minus the
+five-byte PC-relative correction. Source flags determine addressing; no
+verification result participates. The helper was extended in place, keeping
+the existing test count. Initial fixture attempts 960/961 failed respectively
+at a missing BPF retargeting step and an unhandled Native local data alias;
+both failures and their forward fixes remain recorded.
+
+The observed candidate was built on kernel 0c66f6c822; the protocol commits
+and later source controls used main's new pin 3c5d10e7f4. Their distinction is
+retained in [feature-controls.csv](feature-controls.csv). Controls ran at
+e562fb09ae, before shared history rebased the source/test commits; the repaired
+source was pushed by this lane after the fixed sample passed. Peer integration
+had already published the committed chain while that sample was running.
+
+Raw CPU/serial records and small before/Native disassemblies stay at
+`raw/attribution/20261115-network-stopped-boot/boot/`; source controls stay at
+`raw/verified-source-controls-20261115T012807Z/`. This finishes diagnosis and
+focused source/object validation. CORE's one isolation restore, job 959, owns
+the full image build and subsequent boot. Successful repaired boot, runtime
+CPU-feature-disabled application controls and fresh paired performance remain
+pending; the older performance ratios above are unchanged.
