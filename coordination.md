@@ -249,3 +249,12 @@ the pre-load register state, whereas successful loads produce scalar bits at
 the actual operand width. Local zero-pad continuations retain the ordinary
 memory-access obligations. The existing shared Native/compiled fixture run
 will exercise successful and faulting addresses before publishing the kernel.
+
+KOPS published kernel `529cdf589` before parent `e3b261bd7c` after job 638
+passed fixed 38 and extended load 33 controls. The first CPU run retained all
+67 prior admissions and 137,216 Native-equal successful comparisons. Its four
+new live/null-select fixtures stopped at an ordinary compiler-generated pointer
+AND before reaching assembly, with no new CPU evidence. The fixture macro is
+being corrected to separate live/fault address forms for all four widths;
+ordinary verifier rules and benchmark setup remain unchanged. Retained subset
+job 640 is still running; per-definition results will follow its completion.

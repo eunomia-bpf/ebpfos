@@ -1725,3 +1725,25 @@ continuation, and scalar-address zero-pad counterexamples. Four shared
 Native/compiled fixtures alternate a live address and a real null-address
 fault, covering byte, halfword, word and doubleword loads. Their queued
 processor and subset results remain pending.
+
+Job 638 completed on kernel `529cdf589`: the sole Native update took 462
+seconds; all 38 fixed expectations matched in 68 seconds, and all 33 load
+expectations matched in seven seconds (18 verified, 15 rejected). Kernel
+`529cdf589` was pushed before parent `e3b261bd7c` after the loop requested
+synchronization. Ordinary pointer admission rules were not changed.
+
+Job 639's first processor run completed in 48 seconds: 119 fixture forms,
+67 normally verified and 52 rejected, with all 137,216 successful processor
+comparisons equal to Native. The prior fixture admissions were unchanged;
+22 constrained forms contained all 45,056 observed returns, with zero excluded
+values, invocation failures or Native differences. The four new forms all
+stopped before their instruction: LLVM selected the live/null pointer using
+an ordinary bitwise AND, which the verifier rejected. They produced no CPU
+samples and add no instruction-level execution evidence. Exact return labels
+are in `scalar-fault-initial-claims-20261115.csv`.
+
+The shared fixture macro now supplies separate live-address and null-address
+forms for each of the four widths. This removes the unwanted pointer-selection
+operation from the test source, preserving the actual nofault instruction,
+metadata, output initialization and existing verifier rules. The next processor
+run is required for these eight forms; no new execution gain is claimed here.

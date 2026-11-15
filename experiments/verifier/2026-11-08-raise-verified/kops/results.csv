@@ -126,3 +126,6 @@ d33dba43bd,786,rep_prepared_intersection_movsq,81,,0,75,6,0,28,zero gains; no pr
 139a27ea0,will-634,retained_mov64rm_subset,17,,0,17,0,0,32,zero admissions;13reach later records and1nullable pointer;3retain marker refusal;retained input scope
 139a27ea0,will-635,retained_msr_safe_subset,25,,22,1,2,0,62,22gained against627;one scalar memory refusal and2incomplete;not image-wide count
 139a27ea0,will-637,post_identity_native_records,16,,,,,,1.2,host attribution only;13single-target UACCESS loads and3local ZEROPAD loads;zero unmatched or newer objects;no admission claim
+529cdf589,will-638,fixed_source_controls,38,18,18,20,0,0,68,pass;all expected outcomes match;sole Native update462seconds
+529cdf589,will-638,scalar_fault_load_controls,33,18,18,15,0,0,7,pass;prior25 unchanged and8exception metadata/address controls match;no ordinary rule added
+529cdf589,will-639,scalar_fault_initial_cpu_claims,119,,67,52,0,0,48,137216 Native-equal successful comparisons;prior67 admissions retained;fournew forms rejected before assembly by pointerAND;22constrained45056returns contained;zero exclusions;new fault instruction CPU evidence pending
