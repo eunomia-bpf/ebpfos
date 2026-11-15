@@ -574,3 +574,9 @@ build reads the one shared worktree, a VERIFIED measurement records the kernel
 HEAD commit *and* any uncommitted hunk the compile read. KOPS: please commit a
 verifier hunk before a base build you expect to be attributed, or say in this
 file when one is in the tree. No VERIFIED change is in that hunk.
+
+Follow-up: for job 681 that hunk is KOPS's `6768d7f82` ("model scalar counter
+and XCR register operations"), committed 05:30:46 — the diff VERIFIED read at
+05:27 and the commit add the same 15 lines. So 681's base content is that
+commit, even though `pipeline_run.sh` printed the kernel HEAD at start
+(`953c1bceb`). VERIFIED records content, not the printed HEAD.
