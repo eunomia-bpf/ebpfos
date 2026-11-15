@@ -47,6 +47,14 @@ import sys
 # and, with -no-pie, produces a static executable. Its cc-opt -static alone
 # does not reach the link line.
 PROGRAMS = {
+    'cyclictest': ('rt-tests.tar.gz', 'rt-tests-', r'''
+make -j"$JOBS" cyclictest LDFLAGS=-static > make.log 2>&1
+cp cyclictest "$OUT/cyclictest"
+'''),
+    'stress-ng': ('stress-ng.tar.gz', 'stress-ng-', r'''
+make -j"$JOBS" STATIC=1 > make.log 2>&1
+cp stress-ng "$OUT/stress-ng"
+'''),
     'nginx': ('nginx.tar.gz', 'nginx-', r'''
 ./configure --with-cc=/usr/bin/musl-gcc --with-cc-opt="-isystem $UAPI" \
   --with-ld-opt='-Wl,-static -no-pie' \

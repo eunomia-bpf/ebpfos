@@ -1,6 +1,9 @@
 # PERF uses the shared tree runner; these targets do not rebuild Source.
 # MAKEFILES=$PWD/experiments/perf/attribution/perf.mk is read before tree.mk.
 PERF_RUN ?= $(shell date -u +%Y%m%dT%H%M%SZ)
+.PHONY: perf-realtime-tools
+perf-realtime-tools:
+	$(PYTHON) experiments/usecases/component-composition/applications.py --sources /workspaces/store/apps --output /workspaces/store/apps/static --jobs $(JOBS) --only cyclictest,stress-ng
 .PHONY: perf-address-candidates perf-pairs perf-bodies
 perf-address-candidates:
 	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/addressing.py --objects $(T)/units --out $(T)/raw/attribution/$(PERF_RUN)/address-candidates
