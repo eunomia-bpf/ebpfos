@@ -191,3 +191,4 @@ ec59ec433,will-718,fsgsbase_return_traces,147,,,,,,2,30contained58unconstrained1
 ec59ec433,will-719,normal_census_report_controls,2,,,,,,5,2existingpytestcontrolsPASS1.17seconds;explicitcensuswinsconflictingimageloads;hostonlynotKVMexecution
 ec59ec433,will-720,current_census_preparation,31683,,,,,,4458,FAILEDbeforecensusguests;retainedbit64ID71155missingfromcurrentNativeidentitytable;noverifierverdict;rawretained
 ec59ec433,will-721,symbolic_operation_binding_guest,1,,,,,,35,existingguesttestPASS32.26seconds;exportNativeJITrc0;trustedfixtureloadnotnormaladmission;compiledlegacydriverandownerlabeldrafthostreader
+ec59ec433,will-722,symbolic_binding_preparation,31683,,,,,,29,FAILEDbeforeguests;rootandproviderretaincollidingoldIDs;payloadcodeccorrectlyrefuseswronglatebinding;sourceScopesRetained

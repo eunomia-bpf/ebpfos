@@ -20,7 +20,8 @@ ROOT = Path(__file__).resolve().parents[2]
 def emit_calls(folder, mode):
     """Use the production LLVM emitter to create retained input calls."""
     source = folder/'calls.c'
-    source.write_text('unsigned long bound_count(void){return 32008;}\n' if mode == 'guest' else
+    source.write_text('unsigned long bound_helper(void){return 0;}\n' if mode == 'guest-provider' else
+                      'unsigned long bound_count(void){return 32008;}\n' if mode.startswith('guest') else
                       ''.join(f'unsigned long sample{i}(void){{return 32000;}}\n' for i in range(4)))
     seed = folder/'seed.bc'
     subprocess.run(['clang-18','-target','bpf','-O1','-g','-emit-llvm','-c',source,'-o',seed],check=True)
@@ -50,11 +51,23 @@ def test_rebound_operation_exports_and_executes(request, tmp_path, *, target_btf
               memory_mib=2048,timeout_seconds=180,retire_staging=True)
         target_btf = tmp_path/'guest.btf'
         target_btf.write_bytes(read(output/'image','vmlinux.btf'))
-    original = emit_calls(tmp_path, 'guest')
+    original = emit_calls(tmp_path, 'guest-root')
+    provider = tmp_path/'provider'
+    provider.mkdir()
+    emit_calls(provider, 'guest-provider')
+    # Both input modules assign32000 to different operations. Package each
+    # against the target before their tables meet at the private import.
+    import json
+    providers = tmp_path/'providers.json'
+    providers.write_text(json.dumps({'bound_helper': str(provider/'load.bc')}))
+    native_symbols = tmp_path/'native-symbols.txt'
+    native_symbols.write_text('')
     # A current source/native pair supplies the C entry's real BTF and oracle.
     native = tmp_path/'native.o'
+    native_source = tmp_path/'native.c'
+    native_source.write_text((tmp_path/'calls.c').read_text()+(provider/'calls.c').read_text())
     subprocess.run(['clang-18','-O2','-g','-ffunction-sections','-c',
-                    tmp_path/'calls.c','-o',native],check=True)
+                    native_source,'-o',native],check=True)
     subprocess.run([os.environ.get('RT_NATIVE_PAHOLE','pahole'),'-J',native],check=True)
     ids = tmp_path/'ids'
     subprocess.run(['clang-18','-O2','-I'+str(ROOT/'kernel/tools/lib'),
@@ -67,11 +80,11 @@ def test_rebound_operation_exports_and_executes(request, tmp_path, *, target_btf
     census = os.environ.get('KOP_BINDING_CENSUS_UNIT') or toolchain.path('test-aot-census_unit')
     source = tmp_path/'source.bc'
     (tmp_path/'load.bc').rename(source)
-    subprocess.run([census,source,'bound_count',tmp_path/'load.bc'],check=True)
+    subprocess.run([census,'--type-btf',target_btf,'--imports',providers,native_symbols,
+                    source,'bound_count',tmp_path/'load.bc'],check=True)
     bound = tmp_path/'program.o'
     from runtime.link.pipeline import emit
     from tools.aot.prepare_image_inputs import prepare as prepare_image_inputs
-    import json
     emit(tmp_path,tmp_path/'load.bc',bound,codegen=compiler,name='unbound-codegen')
     from tools.aot.sections import read_entry_program
     program = read_entry_program(bound)
@@ -79,13 +92,13 @@ def test_rebound_operation_exports_and_executes(request, tmp_path, *, target_btf
     inputs.mkdir()
     (inputs/'entries.json').write_text(json.dumps([
         dict(object=str(bound),program=program,target='bound_count',tier='auto')]))
-    # The explicit identity table uses another numbering; only the retained
-    # symbolic metadata can bind this old module to the running guest.
+    # No external numeric table can disambiguate the two original32000s.
     prepare_image_inputs(inputs,toolchain.path('test-aot-constant_names'),{},jobs=1,codegen=compiler,
                          target_image=target_btf,census=census,ids=ids)
     resolved=list(csv.DictReader((tmp_path/'target-bindings/koperation-bindings.csv').open()))
-    assert int(resolved[0]['old_id']) == 32000
-    assert int(resolved[0]['new_id']) == bindings[32000]['new_id']
+    assert {int(row['old_id']) for row in resolved} == {int(row['new_id']) for row in resolved}
+    assert bindings[32000]['new_id'] in {int(row['new_id']) for row in resolved}
+    assert len(resolved) == 2
     bound = Path(json.loads((inputs/'entries.json').read_text())[0]['object'])
     entries = export_fixture(tmp_path,output,kernel,exporter,native,
         [dict(object=str(bound),program=program,target='bound_count',tier='auto')])

@@ -620,6 +620,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 |---|---|
 | Retire orphan native side code after its original body is replaced. | [alternatives.py](../tools/aot/alternatives.py) |
 | Resolve retained LLVM's symbolic KOperations against the target image, share name resolutions across parallel modules, and re-emit through the backend. | [bind_koperations.py](../tools/aot/bind_koperations.py) |
+| Rebind one KOperation's ID/payload in census and the backend, and normalize each source module before provider imports merge their ID tables. | [koperation_rebind.h](../tools/componentizer/plan/koperation_rebind.h) |
 | Select boot milestones from Linux's sections and initcall relocations. | [boot_scope.py](../tools/aot/boot_scope.py) |
 | Bind materialized BTF IDs to the final image, never to the build guest. | [btf.py](../tools/aot/btf.py) |
 | Resolve A1's symbolic scalar IDs with the image's ordinary libbpf reader. | [btf_ids.c](../tools/aot/btf_ids.c) |

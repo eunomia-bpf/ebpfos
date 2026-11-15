@@ -2722,3 +2722,33 @@ relink with an identical graph does not force all binding emissions. The ELF
 remains the preferred source type graph in census.py. The guest proof above
 already uses raw target BTF; the staged preparation now exercises the shared
 make edge. No Native or AOT image rebuild is needed for this stage.
+
+Job722 stopped in29 seconds before guests. Symbolic resolution fixed the
+first missing-ID case, then exposed a second generic preparation defect:
+root `source.bc` maps71190 to frame_address0, while imported unit0_7458 maps
+that same71190 to fault_movzx64rm16. The joined load.bc contains both210-row
+tables. A dictionary keyed by the joined old IDs silently chooses one name;
+the backend correctly rejects the wrongly selected payload codec. The exact
+exception and diagnostic are `binding-merged-failure-20261115.json` and
+`binding-merged-failure-20261115.log`. This attempt supplies no normal-load
+verdict or new execution count. Completed intermediate bindings stay in the
+shared preparation; all run evidence stays.
+
+The correction moves operation normalization before import linking. Census
+normalizes the root module and every Source or standalone provider against
+its existing target type graph while each still has its own old-ID namespace.
+Their joined symbolic tables then agree. The existing backend's per-call ID
+and payload translation is moved into `plan/koperation_rebind.h` and reused
+there and in census; codec checks, output constraints and CallBr handling
+remain. No ordinary instruction rule, pointer capability or runtime check
+changes. The shared Source corpus is retained; current packages are refreshed
+by the changed census tool as make requires, rather than reconstructing an
+ambiguous old joined table or selecting functions by name.
+
+The same existing binding guest fixture now has a root and a private imported
+provider which both use32000 for different operations (tzcnt64 and sfence).
+It packages each against the guest BTF before import linking, re-emits and
+executes the combined entry through the usual production path. This replaces
+the narrower fixture rather than adding a test. Its prior single-operation
+result remains721; the mixed-namespace proof and complete preparation are
+pending the rebuilt shared census/backend tools.

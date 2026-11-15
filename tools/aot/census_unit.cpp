@@ -8,6 +8,7 @@
 #include "native_cursor_abi.h"
 #include "../componentizer/btf/type_names.h"
 #include "../componentizer/component_link/cpu_coordinates.h"
+#include "../componentizer/plan/koperation_rebind.h"
 #include "native_result_abi.h"
 #include "native_symbol_abi.h"
 #include "source_imports.h"
@@ -130,7 +131,13 @@ static std::unique_ptr<Module> packageModule(std::unique_ptr<Module> module,
     StringRef function, bool nativeEntry, StringRef nativeSection,
     const std::set<std::string> &native, StringRef objectSource,
     const json::Object *providers, bool refreshImports = false, bool *unchanged = nullptr, ebpfos::TypeNames *types = nullptr) {
-  bool rebound = types && ebpfos::component_link::bindCpuCoordinates(*module,types->nativeImage());
+  bool rebound = false;
+  if (types) {
+    auto operations=koperation_data::bindModuleKoperations(*module,types->nativeImage());
+    if (!operations) return nullptr;
+    rebound=*operations;
+    rebound=ebpfos::component_link::bindCpuCoordinates(*module,types->nativeImage()) || rebound;
+  }
   rebound = (types && ebpfos::typeNames(*module,*types,true)) || rebound;
   auto *root = module->getFunction(function);
   // A retained admission object can supply already compiled callees. Its old
@@ -182,6 +189,7 @@ static std::unique_ptr<Module> packageModule(std::unique_ptr<Module> module,
     if (!source) { diagnostic.print("AOT source provider", errs()); return nullptr; }
     if (!unit) {
       if (types) {
+        if (!koperation_data::bindModuleKoperations(*source,types->nativeImage())) return nullptr;
         ebpfos::component_link::bindCpuCoordinates(*source,types->nativeImage());
         ebpfos::typeNames(*source,*types,true);
       }

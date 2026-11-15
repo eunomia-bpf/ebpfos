@@ -11,6 +11,7 @@
 #include "native_scalar_results.h"
 #include "native_context_alignment.h"
 #include "../plan/koperation_emitter.h"
+#include "../plan/koperation_rebind.h"
 #include "../component_link/cpu_coordinates.h"
 #include "owned_types.h"
 #include "field_ranges.h"
@@ -332,35 +333,12 @@ static bool bindKoperations(Module &module, StringRef path) {
   auto *call=dyn_cast<CallBase>(&instruction);
   if(!call)continue;
   unsigned old=ebpfos::koperationFunction(*call);if(!old)continue;
-  auto found=bindings.find(old);auto payload=ebpfos::koperationPayload(*call);
-  if(found==bindings.end() || !found->second.id || !payload) {
+  auto found=bindings.find(old);
+  if(found==bindings.end()) {
    errs()<<"KOperation has no target image binding or payload: "<<old<<'\n';return false;
   }
   const auto &binding=found->second;
-  if(binding.shifts) {
-   std::optional<unsigned> selected;
-   for(unsigned shift=0;shift<52;++shift)
-    if((binding.shifts&(uint64_t(1)<<shift)) && (*payload>>shift)==old) {
-     if(selected){errs()<<"ambiguous KOperation payload ID codec\n";return false;}
-     selected=shift;
-    }
-   if(!selected){errs()<<"KOperation payload differs from its declared ID codec\n";return false;}
-   unsigned shift=*selected;
-   if(uint64_t(binding.id)>= (uint64_t(1)<<(52-shift))) {
-    errs()<<"Rebound KOperation ID exceeds its payload field\n";return false;
-   }
-   *payload=(uint64_t(binding.id)<<shift)|(*payload&((uint64_t(1)<<shift)-1));
-  }
-  auto *assembly=cast<InlineAsm>(call->getCalledOperand());
-  call->setCalledOperand(InlineAsm::get(assembly->getFunctionType(),
-      koperation_data::koperationAssembly(binding.id,*payload,call->arg_size(),
-          isa<CallBrInst>(call)),
-      assembly->getConstraintString(),assembly->hasSideEffects(),
-      assembly->isAlignStack(),assembly->getDialect(),assembly->canThrow()));
-  ebpfos::describeKoperation(*call,binding.id);
-  call->setMetadata("ebpfos.koperation.payload",MDNode::get(module.getContext(),
-      ConstantAsMetadata::get(ConstantInt::get(Type::getInt64Ty(module.getContext()),*payload))));
-  call->addFnAttr(Attribute::get(module.getContext(),"ebpfos.koperation.payload",std::to_string(*payload)));
+  if(!koperation_data::rebindKoperation(*call,binding.id,binding.shifts))return false;
  }
  return true;
 }

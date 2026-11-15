@@ -47,3 +47,12 @@ modules share target resolutions by operation name; each module keeps its own
 old IDs. The target ELF and resolver tools are ordinary make dependencies.
 The original failure and focused proof are recorded in the
 [KOperation analysis](../../experiments/verifier/2026-11-08-raise-verified/kops/analysis.md).
+
+The follow-up722 exposes why resolving after import linking is too late:
+root and provider modules assign71190 to frame_address0 and fault_movzx64rm16
+respectively, and LLVM appends both binding tables. Each source module must
+normalize against the target while its numeric namespace is still distinct.
+The census root and both provider paths now use the same per-call payload
+rebinding implementation as backend emission before linking. The existing
+binding guest fixture combines two colliding source namespaces; the earlier
+single-operation fixture did not cover that import boundary.
