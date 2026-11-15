@@ -1724,3 +1724,64 @@ relocated call and data addresses, which move between two loads of the same
 tier as well. A verdict therefore does not reach a byte of the image beyond
 addresses that the loader rewrites at every load. This is a bounded sample on
 one image, not a proof over the whole image.
+
+## Source-BTF kernel symbol addresses, 2026-11-15
+
+Question: the largest remaining refusal class, `invalid mem access 'scalar'`
+(5,289 manifest bodies), refused every prepared definition it reached in job
+636's 24-definition subset. Which origin of a scalar address does the verifier
+miss?
+
+Setup: will's one tree `/workspaces/store/trees/edit-loop-native`, kernel
+`78ba825f9` (the change under test) for the base and both jobs, repository
+`161dd9d128`; image `inputs/native.vmlinux` linked 04:23:46 with
+`kernel/bpf/verifier.o` compiled 04:17:00 from that kernel commit, i.e. before
+any later kernel commit, so the base holds this change alone. The 24-definition
+subset (`REFUSAL_LIMIT=24`) and then all 5,289 class definitions, of which
+3,448 plan entries are prepared on this base. Raw:
+`raw/verified-manifest-class-scalar24b-20261115T043108Z/`,
+`raw/verified-manifest-class-scalar-full-20261115T043543Z/`; per-definition
+table: `address-word.csv`.
+
+Cause, from the logs and from `llvm-objdump -dr` on the prepared objects.
+Every kernel symbol a compiled definition names is an extern VAR with a
+`ksym:name:` tag, so libbpf resolves it through the source-BTF typed-ksym form
+(`insn[0].src_reg = BPF_PSEUDO_BTF_ID`, `insn[1].imm = BPF_BTF_SOURCE`;
+`tools/lib/bpf/libbpf.c:6559`), not a plain `ldimm64`. `check_ld_imm` marked
+`address_word` in its plain-immediate branch only, so the one form compiled
+code uses for `phys_base`, `vmemmap_base`, `page_offset_base` and every other
+kernel global arrived as an ordinary scalar and the first load through it was
+refused. The verifier already had a gate in the built image (disassembled at
+`do_check_insn+0x1f9d`, `cmp $0xffffffff80000000` then the component byte);
+the branch that needed it simply did not set the flag.
+
+Change (`78ba825f9`): the source-BTF branch sets `address_word` under the same
+condition as the plain form — a component, and an address in the negative
+canonical half. A weak or unbound symbol keeps its unknown scalar.
+
+| Selection | Prepared | Verified | Rejected | Incomplete | Load failure |
+|---|---:|---:|---:|---:|---:|
+| 24-definition subset | 13 | 2 | 11 | 0 | 0 |
+| Full class | 3,448 | 672 | 2,564 | 68 | 144 |
+
+The two subset admissions are the exact symbol shapes (`__acpi_osi_setup_darwin`,
+`__UNIQUE_ID_rs690_fix_64bit_dma_562`). The 11 subset refusals moved to
+shallower rules, which the full class then reproduces in the same proportions:
+1, error text still `invalid mem access 'scalar'` on a later, different scalar
+(2,159); `ldimm64 failed to find the address for kernel symbol` (100);
+`sequence of 65537 jumps` (74); `BPF program is too large` (32); nullable
+pointer arithmetic (27); `same insn cannot be used with different pointers`
+(24); `invalid mem access 'mem_or_null'` (19); `bitwise operator |= on pointer`
+(18); `invalid func unknown#` (16); `bpf_unspec#0` (15).
+
+Limits: this is one image and one class on will, not the whole image, and the
+3,448 prepared entries are those the 11-14 00:47 preparation covers, not all
+5,289 class bodies. The 144 load failures and 68 incomplete entries are
+reported as they stand, not as gains. The remaining 2,159 same-text refusals
+are a second and third origin, not this rule failing: they read a scalar word
+out of kernel memory and then dereference a *narrower* load of it, or use a
+native call's result, which the next section treats.
+
+Conclusion: the address-word rule now covers both encodings of a kernel
+address, and that raises 672 prepared definitions to verified — 4.8% of the
+14,048-body trusted population the isolation rung reports, on the one rule.
