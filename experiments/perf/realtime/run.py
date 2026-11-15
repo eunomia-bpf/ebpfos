@@ -17,7 +17,7 @@ import threading
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
-from experiments.perf.attribution.applications import SETUP, application_files, application_launch, require_static_binary
+from experiments.perf.attribution.applications import SETUP, application_files, application_launch, parse, require_static_binary
 from experiments.perf.attribution.run import record_inputs
 from tools.kvm_guest import guest
 from tools.kvm_guest.memory import pin_vcpus
@@ -76,6 +76,9 @@ def collect(tree, applications, output, image, config, seconds, sampled=False, t
     script = launch(config, seconds, tools_only)
     subprocess.run(['bash', '-n'], input=script, text=True, check=True)
     (output/'launch.sh').write_text(script)
+    (output/'configuration.json').write_text(json.dumps(dict(
+        rung=json.loads((tree/'inputs/measurement.json').read_text()).get('measurement_rung'),
+        requested_kernel_config=(tree/'kernel.config').read_text()), indent=2)+'\n')
     record_inputs(tree, output, config['host_cpus'], extra=(HERE/'config.json', Path(__file__), *files.values()))
     stop, started = threading.Event(), threading.Event()
     rips, pinned = [], []
@@ -120,11 +123,19 @@ def collect(tree, applications, output, image, config, seconds, sampled=False, t
     result = json.loads(read(run, 'cyclic.json'))
     scale = .001 if result['resolution_in_ns'] else 1
     threads = list(result['thread'].values())
-    metrics = dict(image=image, sampled=sampled, tools_only=tools_only, duration_seconds=seconds,
+    metrics = dict(image=image, sampled=sampled, tools_only=tools_only, requested_duration_seconds=seconds,
                    max_latency_us=max(row['max'] for row in threads)*scale,
                    min_cycles=min(row['cycles'] for row in threads),
                    avg_latency_us=statistics.mean(row['avg'] for row in threads)*scale,
                    raw=str(output))
+    if tools_only:
+        metrics['requested_cycles'] = seconds*1000000//config['period_us']
+        metrics['completed_requested_cycles'] = metrics['min_cycles'] >= metrics['requested_cycles']
+        metrics['diagnostic_stop_issued'] = (run/'diagnostic-stop.stderr.gz').is_file()
+    else:
+        database = parse(run, ('database',), 'postgres')
+        metrics['postgres_tps'] = database['postgres.transactions']['value']
+        metrics['postgres_p99_ms'] = database['postgres.p99']['value']
     (output/'metrics.json').write_text(json.dumps(metrics, indent=2)+'\n')
     if sampled:
         kallsyms = output/'kallsyms'
@@ -164,13 +175,15 @@ def main():
         rows.append(dict(cycle=cycle, native_max_us=pair['native']['max_latency_us'],
                          aot_max_us=pair['aot']['max_latency_us'],
                          gap_us=pair['aot']['max_latency_us']-pair['native']['max_latency_us'],
-                         ratio=pair['aot']['max_latency_us']/pair['native']['max_latency_us']))
+                         ratio=pair['aot']['max_latency_us']/pair['native']['max_latency_us'],
+                         postgres_cost_ratio=pair['native']['postgres_tps']/pair['aot']['postgres_tps']))
         with (raw/'pairs.csv').open('w', newline='') as stream:
             writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
             writer.writeheader(); writer.writerows(rows)
     summary = dict(pairs=len(rows), instrumented=args.phase == 'attribute',
                    median_paired_max_ratio=statistics.median(row['ratio'] for row in rows),
                    median_paired_gap_us=statistics.median(row['gap_us'] for row in rows),
+                   median_postgres_cost_ratio=statistics.median(row['postgres_cost_ratio'] for row in rows),
                    native_worst_us=max(row['native_max_us'] for row in rows),
                    aot_worst_us=max(row['aot_max_us'] for row in rows))
     (raw/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
