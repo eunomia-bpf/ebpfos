@@ -21,6 +21,9 @@ def test_guest(guest_arguments):
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ['work', 'out', 'image', 'kernel-build', 'codegen']:
         parser.add_argument('--' + name, type=Path, required=True)
+    # A shared guest config may carry it; unset falls back to the pahole that
+    # matches the tree's vmlinux (module_build.pahole).
+    parser.add_argument('--pahole', type=Path)
     args = parser.parse_args(guest_arguments)
     work, out = args.work.resolve(), args.out.resolve()
     work.mkdir(parents=True, exist_ok=True)
@@ -36,7 +39,7 @@ def test_guest(guest_arguments):
     module.mkdir(exist_ok=True)
     for name in ['module.c', 'types.h', 'Makefile']:
         (module / name).write_bytes((here / name).read_bytes())
-    module_build.build('p_native_abi.ko', module, args.kernel_build, out)
+    module_build.build('p_native_abi.ko', module, args.kernel_build, out, args.pahole)
     guest(work / 'guest', out, args.image.resolve(),
           {'driver': work / 'driver', 'program.o': work / 'program.o', 'fixture.ko': module / 'p_native_abi.ko'},
           '/bin/busybox insmod /fixture.ko > /output/module.log 2>&1\n'
