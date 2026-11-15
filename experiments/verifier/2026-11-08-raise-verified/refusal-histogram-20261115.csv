@@ -1,0 +1,11 @@
+class,definitions,top_cause,causes,examples
+pointer_provenance,468,R1 invalid mem access 'scalar',34,arch_stack_walk_reliable; memfd_pin_folios; cmdline_parse_stack_guard_gap
+other,38,same insn cannot be used with different pointers,16,unmap_vmas; chrdev_open; __tty_buffer_request_room
+memory_bounds,29,"invalid access to memory, mem_size=8 off=8 size=8",16,setup_earlycon; post_relocation; __platform_register_drivers
+offset_bounds,18,"R5 is ptr_pipe_buffer invalid variable offset: off=16, var_off=(0x0; 0x3ffffffff8)",18,copy_splice_read; fs_param_is_s32; acquire_reference_state
+memory_alignment,9,misaligned access off (0x0; 0xffffffffffffffff)+52 size 4,5,vdso_fault; filemap_get_entry; build_sched_domains
+pointer_member_access,5,cannot access ptr member prev with moff 8 in struct list_head with off 8 size 4,4,__perf_event_task_sched_in; exit_mmap; fib_netdev_event
+verifier_limit,4,BPF program is too large. Processed 128000001 insn,1,copy_mnt_idmap; trace_event_raw_event_sched_process_fork; trace_event_raw_event_kmem_cache_alloc
+register_initialization,2,R0 !read_ok,1,alloc_low_pages; pcim_iomap
+loop_bound,1,infinite loop detected at insn 62,1,tcp_recv_skb
+stack,1,invalid size of register spill,1,rtnl_fill_ifinfo

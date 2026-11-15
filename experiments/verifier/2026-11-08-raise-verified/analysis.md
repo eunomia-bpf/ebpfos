@@ -1790,3 +1790,53 @@ Conclusion: the address-word rule now covers both encodings of a kernel
 address, and the base holding it verifies 672 prepared definitions in this
 class that were trusted before — 4.8% of the 14,048-body trusted population
 the isolation rung reports.
+
+## Refusal histogram of the retained verify-only census, 2026-11-15
+
+Question: which refusal class should a fix take next, ordered by how many
+distinct definitions it can recover, on the current base?
+
+Setup: will's one tree `/workspaces/store/trees/edit-loop-native`; base kernel
+`ec59ec433ac52388e9aeb99d0b181f8c8d076081` (`raw/verified-manifest-class-
+scalar-full3-20261115T071734Z/image.json`; image 5,014,528 bytes, mtime
+07:16:17Z). The census is a verify-only load of 3,448 prepared definitions —
+the address-word class's 5,289 manifest bodies, 3,448 of which the 11-14 00:47
+preparation covers — over 60 guest batches; every entry is one definition with
+its first terminating diagnostic. Command:
+`python3 -m tools.eval.refusals --tree <tree> --census <census>/verification
+--out <out>`, which is the shared classifier `refusal_histogram(census=...)`
+that the measurement itself calls. Outcome split: 318 verified, 575 rejected,
+2,530 incomplete, 25 load_infrastructure — incomplete and infrastructure
+entries carry an unknown verdict and are excluded from the refusal table, not
+counted as refusals.
+
+| Class | Refused definitions | Distinct causes | Most frequent cause |
+|---|---:|---:|---|
+| pointer_provenance | 468 | 34 | R1 invalid mem access 'scalar' |
+| other | 38 | 16 | same insn cannot be used with different pointers |
+| memory_bounds | 29 | 16 | invalid access to memory, mem_size=8 off=8 size=8 |
+| offset_bounds | 18 | 18 | R5 is ptr_pipe_buffer invalid variable offset |
+| memory_alignment | 9 | 5 | misaligned access off (0x0; 0xffffffffffffffff)+52 size 4 |
+| pointer_member_access | 5 | 4 | cannot access ptr member prev with moff 8 |
+| verifier_limit | 4 | 1 | BPF program is too large. Processed 128000001 insn |
+| register_initialization | 2 | 1 | R0 !read_ok |
+| loop_bound | 1 | 1 | infinite loop detected at insn 62 |
+| stack | 1 | 1 | invalid size of register spill |
+
+Limits: this is one class of the image (the scalar-address class), on one
+base, with 2,530 of its 3,448 prepared entries left incomplete — an incomplete
+entry is a guest that exhausted its turn before the definition's verdict, so
+these counts are a floor for every class, not the image's totals. The published
+`2026-11-15` image measurement's histogram is unusable for ordering: it read
+image-path load rows, where every definition is loaded with
+`BPF_F_TRUSTED_KERNEL` and so carries `trusted_load_ok` rather than a verdict
+(labels renamed in `VERIFIED: name the image path's trusted load`). The 11-12
+full histogram (8,197 `other`, 5,532 `pointer_provenance`, ...) is the normal
+census of that date, not this base.
+
+Conclusion: on this base, over complete verifier verdicts, `pointer_provenance`
+is the largest recoverable class by a factor of twelve over the next
+(`other`, 38). Within it the top cause is still `R1 invalid mem access
+'scalar'`, whose remaining sub-shapes the address-word section above decodes. A
+full-image verify-only census over all prepared definitions, not this one
+class, is the number the isolation rung's histogram needs; it is the next run.
