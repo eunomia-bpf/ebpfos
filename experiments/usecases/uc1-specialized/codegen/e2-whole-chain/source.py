@@ -449,10 +449,14 @@ def main():
     parser.add_argument('--config', type=Path, default=HERE/'config.json')
     parser.add_argument('--scope', default='specialization')
     parser.add_argument('--arms')
+    parser.add_argument('--verifier-trace', action='store_true',
+                        help='Retain instruction diagnostics in the existing probe controller')
     parser.add_argument('phase', choices=('generate', 'package', 'admit', 'control', 'report', 'preflight', 'codegen-probe'))
     args = parser.parse_args()
     tree = args.tree.resolve()
     load(args.config, args.scope, args.arms.split(',') if args.arms else None)
+    if args.verifier_trace:
+        CONFIG['adapter']['verifier_trace'] = True
     if args.phase == 'generate':
         generate(tree, args.arm)
     elif args.phase == 'package':
