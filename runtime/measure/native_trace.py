@@ -60,7 +60,7 @@ def events(path):
                        event=fields['event'], detail=fields['detail'])
 
 
-def wakeup_context(path, comm):
+def wakeup_context(path, comm, *, priority=None):
     """Correlate a task's retained wakeups, timer callbacks and run events.
 
     Missing start/wakeup events stay absent. Timer callbacks are associated
@@ -81,7 +81,8 @@ def wakeup_context(path, comm):
             stack = active.get(cpu, [])
             if stack:
                 stack.pop()
-        elif kind == 'sched_wakeup' and fields.get('comm') == comm:
+        elif kind == 'sched_wakeup' and fields.get('comm') == comm and (
+                priority is None or int(fields['prio']) == priority):
             pid = int(fields['pid'])
             wake = dict(wakeup=row, timer_start=None, timer_expiry=None,
                         timer_deadline_delay_us=None)
@@ -109,7 +110,7 @@ def wakeup_context(path, comm):
             match = re.search(r'hit latency threshold \((\d+) > (\d+)\)', row['detail'])
             markers.append(dict(marker=row, latency_us=int(match[1]),
                                 trigger_us=int(match[2]), cycle=resumed.get(row['pid'])))
-    return dict(comm=comm, retained_wakeups=wakeups, matched_reschedules=runs,
+    return dict(comm=comm, priority=priority, retained_wakeups=wakeups, matched_reschedules=runs,
                 worst_wakeup_to_run=worst, overrun_markers=markers,
                 buffer_entries=list(buffer_counts(path)),
                 scope='instrumented retained event correlation; missing events are not zero delay')

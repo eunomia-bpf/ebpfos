@@ -168,7 +168,7 @@ def collect(tree, applications, output, image, config, seconds, sampled=False, t
         if postgres_integrity:
             metrics['postgres_integrity_rc'] = int(read(run, 'database-integrity.rc'))
     if traced:
-        context = wakeup_context(run/'latency.trace.gz', 'cyclictest')
+        context = wakeup_context(run/'latency.trace.gz', 'cyclictest', priority=99-config['priority'])
         (output/'latency-context.json').write_text(json.dumps(context, indent=2)+'\n')
         metrics.update(instrumented_trace=True, trace_stop_threshold_us=10000,
                        trace_stop_triggered=bool(context['overrun_markers']),
