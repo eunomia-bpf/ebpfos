@@ -192,3 +192,33 @@ loads may therefore disappear without another JIT change. That is a prediction
 to check on the next actual image, not a measured count. PERF keeps the native
 probe-range-prelude proposal at analysis stage and will first inspect CORE's
 booting image and measure the existing register-allocation change.
+
+### Incoming entries and the current implementation boundary, 2026-11-15
+
+The static scanner now includes JCOND targets, which also encode ordinary-call,
+store and KOperation exception continuations. It distinguishes computed JA-X
+from a direct jump and reports symbolic candidates in functions containing
+computed jumps or NativeSequence calls as overlapping uncertainty classes.
+It does not decode NativeSequence payloads again and does not prove that an
+unmarked candidate can be fused. Job 1080 queues this inspection after CORE's
+ordinary isolation producer; its new counts are pending and are not a speedup.
+
+The existing kernel interfaces identify how a future emitter can reuse the
+actual JIT's control-flow information. Ordinary JMP/JMP32 cases already resolve
+their target instruction indexes; `bpf_jit_get_call_exception` supplies call,
+store and KOperation recovery indexes. Parsed NativeSequence records expose
+their goto deltas at `sequence.insn + 1 + delta`. Recording those existing
+decoded destinations during the first sizing pass could avoid introducing
+another payload parser. A computed-jump class with unresolved destinations
+would keep its existing emission; no function is rejected or moved to Native
+for an optimizer's lack of information.
+
+That implementation still needs entry/call/address-taken coverage, stable
+second-instruction coordinates and LD_IMM64 continuation markers across all
+JIT passes. `bpf_insn_is_indirect_target` returns false with a null verifier
+environment, so it supplies no absence fact during AOT export. The optimizer
+must not use a verifier verdict to rewrite emitted code. Symbol/type/addend,
+load width, sign, weak/GOT behavior and original recovery remain separate
+obligations of the existing shared encoders and ELF linker. This is an
+implementation route for the previously recorded optimization, not an emitted
+fold or a new measured gain.
