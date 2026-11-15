@@ -117,3 +117,6 @@ d33dba43bd,786,rep_prepared_intersection_movsq,81,,0,75,6,0,28,zero gains; no pr
 0c66f6c822,will-626,target_btf_binding_control,1,,,,,0,63,pass;existing guest test40.51seconds;trusted component export and Native/JIT execution all return0;not a normal-verifier admission
 0c66f6c822,will-627,retained_native_marker_class,252,,10,239,1,2,233,complete retained-object subset;361selected109absent;208retain native-marker refusal;10gained against manifest;not Source614 or image-matched full count
 0c66f6c822,will-628,native_record_diagnosis,219,,,,,,1.2,host attribution only;all printed offsets resolved;referenced objects unchanged since census;largest exact timestamp group12;no admission claim
+3c5d10e7f,will-629,fixed_source_controls,38,18,18,20,0,0,46,pass;all expected outcomes match;incremental Native update436seconds
+3c5d10e7f,will-630,timestamp_cpu_claims,112,,64,48,0,0,50,131072 successful CPU comparisons;19constrained38912returns contained;45unconstrained;zero exclusions or Native differences;two new timestamp forms normally verified
+3c5d10e7f,will-631,timestamp_retained_subset,12,,11,1,0,0,47,11gained against job627;remaining jump budget refusal;retained objects only;not image-wide count

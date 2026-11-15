@@ -1,0 +1,13 @@
+object,program,function,status,first_error_class,bodies,body_count_source,diagnostic_scope,prototype_functions,prototype_entry_changed,source_invariant_metadata,native_sequence,load_error,caller_context_calls,verified_error,log_level,instruction,first_diagnostic,log_truncated,batch
+object-0_1746.o,update_wall_time,update_wall_time,verified,verified,10,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-003
+object-0_4121.o,check_tsc_warp,check_tsc_warp,rejected,verifier_limit,1,load_func_info,normal,0,False,False,True,-7,0,-7,5,51,The sequence of 65537 jumps is too complex.,True,batch-008
+object-0_4410.o,timekeeping_forward_now,timekeeping_forward_now,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-008
+object-0_7074.o,ktime_get_raw_ts64,ktime_get_raw_ts64,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-013
+object-0_9738.o,ktime_get_raw,ktime_get_raw,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-019
+object-0_11073.o,__timekeeping_advance,__timekeeping_advance,verified,verified,9,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-021
+object-0_12133.o,trace_clock_x86_tsc,trace_clock_x86_tsc,verified,verified,1,load_func_info,normal,0,False,False,True,0,,0,0,,no terminating verifier diagnostic,False,batch-023
+object-0_13739.o,ktime_get_real_ts64_mg,ktime_get_real_ts64_mg,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-026
+object-0_13954.o,rdtsc_ordered,rdtsc_ordered,verified,verified,1,load_func_info,normal,0,False,False,True,0,,0,0,,no terminating verifier diagnostic,False,batch-027
+object-0_14655.o,delay_halt,delay_halt,verified,verified,1,load_func_info,normal,0,False,False,True,0,,0,0,,no terminating verifier diagnostic,False,batch-028
+object-0_16068.o,read_tsc,read_tsc,verified,verified,1,load_func_info,normal,0,False,False,True,0,,0,0,,no terminating verifier diagnostic,False,batch-031
+object-0_16405.o,ktime_get_update_offsets_now,ktime_get_update_offsets_now,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-032

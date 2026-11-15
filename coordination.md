@@ -184,11 +184,23 @@ lowering stay unchanged. Two shared Native/BPF fixture forms return the
 deterministic high-half property of AX/DX and cover an active fenced arm
 and an inactive RDTSCP arm.
 
-The candidate is committed locally for queued proof. It is not published as
-an admission gain. The kernel commit must be pushed after its fixed controls
-and processor evidence, before publishing the parent gitlink. The complete
-observed timestamp subset uses the generated decoder rows and the retained
-preparation, with job 627 as its baseline; no function list was selected by
-hand. The ordinary fixed sample and the existing processor comparison are
-the other focused checks. This work builds only the sole Native verifier
-base, with no AOT image build or publication.
+The complete observed timestamp subset uses the generated decoder rows and
+the retained preparation, with job 627 as its baseline; no function list was
+selected by hand. Job 629 passed all 38 fixed outcomes after updating the one
+Native base. The loop then requested immediate publication: the kernel commit
+was pushed first, followed by parent integration `b571b6d064`. A shared pending
+`tools/aot/census.py` edit prevented rebase; the existing publication helper
+preserved it while integrating upstream. It remains with VERIFIED.
+
+Jobs 630 and 631 completed successfully. The actual timestamp subset is now
+11 verified of 12, versus zero in job 627; `check_tsc_warp` reaches the existing
+jump-sequence budget. The processor run normally verified 64 fixture forms
+and rejected 48, with 131,072 Native-equal successful comparisons, zero
+invocation failures and zero excluded real values. Nineteen constrained
+return forms contain all 38,912 observed values; 45 unconstrained forms
+receive no precision credit. Both new timestamp forms verified and returned
+the same deterministic zero high half as Native. Intermediate register and
+memory proof obligations remain open. The generated per-definition subset
+and fixture outcomes are committed beside the existing KOPS analysis.
+These focused gains must not be added to an image-wide count. This work built
+only the sole Native verifier base, with no AOT image build or publication.

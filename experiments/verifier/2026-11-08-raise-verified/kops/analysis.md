@@ -171,10 +171,34 @@ Two shared Native/BPF fixture forms exercise an always-active fenced RDTSC
 replacement and an inactive RDTSCP replacement. They return the high-half
 property of the AX/DX outputs, rather than comparing timestamp values from
 different calls. This deterministic property permits the existing processor
-comparison without pretending two clock reads should be equal. Fixed controls,
-the processor claims and the complete observed timestamp-record subset are
-pending on the committed candidate; no admission gain is claimed for this
-transfer before those queued checks finish.
+comparison without pretending two clock reads should be equal.
+
+The queued proof completed on kernel `3c5d10e7f`:
+
+| Check | Actual result |
+| --- | --- |
+| Job 629, sole Native update and fixed source sample | Native 436 seconds; all 38 expected labels matched in 46 seconds |
+| Job 630, normal-load processor claims | 64 verified fixture forms, 48 rejected; 131,072 successful processor comparisons; zero Native differences or invocation failures |
+| Logged return-state membership | 19 constrained forms and 38,912 returns contained; 45 unconstrained forms receive no precision credit; zero excluded actual values |
+| New timestamp forms | Both normally verified; 2,048 comparisons per form, all returning zero as Native did |
+| Job 631, complete observed timestamp-record subset | 11 of 12 normally verified, up from zero in job 627 |
+| Remaining subset refusal | `check_tsc_warp`: sequence of 65,537 jumps exceeds the existing budget |
+
+[timestamp-subset-20261115.csv](timestamp-subset-20261115.csv) retains every
+subset verdict; [timestamp-claims-20261115.csv](timestamp-claims-20261115.csv)
+retains every fixture's return-claim outcome. The latter checks observed R0
+exit-state unions, with intermediate register and memory obligations still
+open. In particular, the deterministic timestamp high-half test does not
+constitute a direct processor capture of every intermediate timestamp or CX
+value. The full-width unknown transfer is deliberately conservative.
+
+Raw evidence is under `raw/steps-kops-will-timestamp-base-20261115/`,
+`raw/kops-fidelity-will-timestamp-20261115/`,
+`raw/kops-will-timestamp-soundness-20261115/` and
+`raw/kops-timestamp-subset-will-timestamp-20261115/`. The fixed sample receipt
+is `raw/verified-source-controls-20261115T011424Z/receipt.json`.
+No AOT image or workload boot was run. The eleven gains apply only to this
+retained subset and are not added to any image-wide measurement.
 
 Historical retirement checkpoint, superseded by the restoration above: the
 operator had replaced the KOperation approach with the unmodified external kprog tool. All old-model admission gains below are withdrawn
