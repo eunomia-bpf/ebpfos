@@ -192,3 +192,5 @@ ec59ec433,will-719,normal_census_report_controls,2,,,,,,5,2existingpytestcontrol
 ec59ec433,will-720,current_census_preparation,31683,,,,,,4458,FAILEDbeforecensusguests;retainedbit64ID71155missingfromcurrentNativeidentitytable;noverifierverdict;rawretained
 ec59ec433,will-721,symbolic_operation_binding_guest,1,,,,,,35,existingguesttestPASS32.26seconds;exportNativeJITrc0;trustedfixtureloadnotnormaladmission;compiledlegacydriverandownerlabeldrafthostreader
 ec59ec433,will-722,symbolic_binding_preparation,31683,,,,,,29,FAILEDbeforeguests;rootandproviderretaincollidingoldIDs;payloadcodeccorrectlyrefuseswronglatebinding;sourceScopesRetained
+ec59ec433,will-723,shared_binding_tools,2,,,,,,30,census-unitandbpf-codegenbuiltandinstalled;hostcompilationonly
+ ec59ec433,will-724,mixed_namespace_preparation_control,1,,,,,,21,FAILEDfixtureIRmissingdbgonnormalprovidercall;guestBTFcaptured;nooperationload/execution

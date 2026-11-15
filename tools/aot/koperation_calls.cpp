@@ -13,6 +13,7 @@ int main(int argc,char **argv){
   auto *scope=f.getSubprogram();f.deleteBody();f.setSubprogram(scope);
   f.removeFnAttr(llvm::Attribute::Memory);f.removeFnAttr(llvm::Attribute::NoSync);
   llvm::IRBuilder<> b(llvm::BasicBlock::Create(context,"entry",&f));
+  if(scope)b.SetCurrentDebugLocation(llvm::DILocation::get(context,scope->getLine(),0,scope));
   unsigned id=32000+index;uint64_t payload=index==1?(uint64_t(id)<<8)|3:
     index==2?(uint64_t(id)<<24)|0xfedabc:id;
   if(guest)module->getOrInsertNamedMetadata("ebpfos.koperation.bindings")->addOperand(

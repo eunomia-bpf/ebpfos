@@ -2762,3 +2762,13 @@ committed code while the owner's collector labels remain a draft, before
 another complete package pass. It is not KOperation execution or normal-load
 admission evidence; the default full fixture still performs those later steps.
 No separate fixture implementation or extra test node is added.
+
+Job723 rebuilt and installed the shared census-unit and bpf-codegen in30
+seconds. Job724 then reached the mixed-namespace fixture's private import,
+but LLVM's existing module verifier rejected the newly generated normal
+helper call because it lacked a debug location in a function with debug
+information. The failure is in the fixture producer, before operation load or
+execution. The producer now gives its generated body the retained function's
+source location, including that ordinary helper call. Module verification and
+all expectations remain. Job725 depended on724 and supplies no preparation
+proof. A fresh focused fixture run precedes the complete package retry.
