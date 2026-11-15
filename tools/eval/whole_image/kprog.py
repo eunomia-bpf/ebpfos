@@ -197,6 +197,11 @@ def operation_observations(tree, inputs, output, *, family='mov-gs'):
                     break
             if relocations is None:
                 continue
+            if family == 'lea' and not relocations and encoder.code_address(
+                    encoder.NativeInsn(**instruction['instruction'])) is not None:
+                unavailable.append(dict(id=row['id'], offset=row['offset'], function=row['function'],
+                                        reason='whole-program code-address relation required; direct encoder alone is insufficient'))
+                continue
             shape = (text, tuple(tuple(sorted(relocation.items())) for relocation in relocations))
             form = forms.setdefault(shape, dict(instruction=instruction, relocations=relocations, owners=[]))
             form['owners'].append(dict(id=row['id'], offset=row['offset'], function=row['function']))

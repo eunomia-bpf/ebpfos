@@ -349,7 +349,7 @@ kops-segment-observations:
 .PHONY: kops-lea-observations
 kops-lea-observations:
 	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) \
-	  --lea-observations $(RAW)/kops-operation-inputs-$(KOPS_RUN) \
+	  --lea-observations $(or $(KOPS_OPERATION_INPUTS),$(RAW)/kops-operation-inputs-$(KOPS_RUN)) \
 	  --output $(RAW)/kops-lea-observations-$(KOPS_RUN)
 
 .PHONY: kops-pool-preparation-controls
