@@ -1923,3 +1923,23 @@ parallel inspection finds zero explicit KOperation-ID calls in these objects.
 The existing bit/RMW and exchange rules cover these opcode forms, so current
 per-definition first failures are needed before any further semantic extension.
 This retained preparation is not the full Source-614 or phobos image cohort.
+
+Job 650 completed the same seven string definitions in 20 seconds, all rejected
+with normal load diagnostics and no incomplete or infrastructure rows. The
+previous clock failure cleared without a setting change. Exact generated rows
+are in `string-alternatives-complete-20261115.csv`; the prior partial capture
+is retained. These scalar user-write address obligations stay separate from
+instruction decoding and provide zero image-count gain.
+
+Job 651 completed all 41 automatically selected bit/exchange definitions in
+111 seconds: zero verified, 41 native-marker rejections, no incomplete or
+infrastructure rows. `bit-exchange-before-20261115.csv` records every verdict.
+Logs expose a generic bit-string addressing gap: BTS/BTR register indices can
+select words before or after the base, while the current transfer only accepts
+indices within a single word. Some observed destinations are initialized stack
+bitmaps; the RMW route currently excludes those entirely. Other rows have scalar
+or unresolved pointer addresses and must retain those capability obligations.
+A generic bit-index address transfer must sign-extend at the actual operand
+width and use floor division by the word bit count, retaining Linux's actual
+memory effect. Existing access checks must decide the resulting bounds and
+permissions. No arbitrary scalar write capability follows from this operation.
