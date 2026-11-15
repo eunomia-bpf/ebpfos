@@ -1,7 +1,8 @@
 """Compare real fixture returns with the kernel verifier's logged R0 facts.
 
-This checks the union of observed main-function exit states. It does not claim
-coverage of intermediate registers, memory effects, or an entire opcode family.
+This checks the union of observed main-function exit states only when the log
+does not prune paths before their exits. It does not claim coverage of
+intermediate registers, memory effects, or an entire opcode family.
 No code from this module is imported by the image or compiler paths.
 """
 import argparse
@@ -82,6 +83,13 @@ def exits(log):
         # The earlier topology, stack-use and liveness dumps contain EXITs too,
         # but no register facts. Only do_check's validation trace is evidence.
         if not validating:
+            continue
+        # State pruning proves safety without enumerating every possible
+        # scalar return. A cached safe suffix can omit a different result's
+        # EXIT, so its printed exit union is not a complete postcondition.
+        if re.search(r": safe\s*$", line):
+            unsupported.add("pruned control flow omits exit states")
+            r0 = None
             continue
         tag = re.search(r"\bframe([0-9]+):", line)
         if line.startswith("from "):
@@ -164,7 +172,7 @@ def run(raw, output):
             writer.writeheader()
             writer.writerows(rows)
     (output/"states.json").write_text(json.dumps([data for _, data in records], indent=2)+"\n")
-    summary = dict(scope="fixture return values; intermediate register/memory/family coverage pending",
+    summary = dict(scope="unpruned main-function return traces; pruned paths and intermediate register/memory/family coverage pending",
                    definitions=len(rows), cpu_samples=sum(row["cpu_samples"] for row in rows),
                    statuses={status: sum(row["status"] == status for row in rows)
                              for status in sorted({row["status"] for row in rows})},

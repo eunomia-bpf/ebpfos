@@ -274,6 +274,14 @@ kops-fidelity:
 	  --output $(RAW)/kops-fidelity-$(KOPS_RUN) --csv $(KOPS_FIDELITY_CSV) --fidelity $(if $(KOPS_CLAIMS),--claims,) \
 	  --kernel-args '$(KOPS_FIDELITY_KERNEL_ARGS)'
 
+# Analyze retained CPU observations; this neither loads code nor gates admission.
+KOPS_RETURN_RAW ?= $(RAW)/kops-fidelity-$(KOPS_RUN)
+KOPS_RETURN_OUTPUT ?= $(RAW)/kops-return-observations-$(KOPS_RUN)
+.PHONY: kops-return-observations
+kops-return-observations:
+	$(PYTHON) experiments/verifier/2026-11-08-raise-verified/kops/soundness.py \
+	  --raw $(KOPS_RETURN_RAW) --output $(KOPS_RETURN_OUTPUT)
+
 .PHONY: kops-native-records
 kops-native-records:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m tools.eval.refusals \

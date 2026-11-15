@@ -2333,3 +2333,17 @@ for 684 after shared rebase, both with kernel6768d7f82. Raw data remains under
 `raw/kops-fidelity-will-counter-xcr-20261115/`,
 `raw/kops-will-counter-xcr-soundness-20261115/`, and
 `raw/kops-counter-xcr-subset-will-counter-xcr-20261115/`.
+
+The reader now marks main-function state pruning as unsupported trace
+coverage. It retains the actual logged EXIT states, but neither grants
+containment credit nor alleges an excluded value from an incomplete union.
+This also qualifies previously published msr_safe_write containment labels
+where its captured log prunes a path; the original raw data and generated
+tables remain unchanged. Only three current traces contain this condition:
+counter_width, xcr_restore and msr_safe_write. A dedicated invocation of the
+existing reader is exposed in kops.mk for retained-observation analysis,
+separate from loads and the default fidelity run. Queued analyses use the
+new current capture and both sides of the observed CMPXCHG32 bug; the original
+negative capture is expected to return a nonzero analysis result if its real
+counterexample is still detected. No new kernel or CPU run is needed for
+this evidence-reader correction.
