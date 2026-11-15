@@ -107,8 +107,18 @@ publisher once per source pool. The existing collector/linker regression now
 exercises an older, equally sized current pool with a retained program label;
 the fixed source controls run before the shared-tool change is pushed.
 Job 1054 stopped before tests because the host lacked pytest; the declared
-test dependencies were installed, and job 1055 retries the controls. These
-failures establish neither a new guest timing result nor a paired ratio.
+test dependencies were installed. Job 1055 passed the focused collector/linker
+regression, then hit the failed AOT object again while satisfying the Native
+prerequisite. Job 1056 repeated that preparation failure: the environment's
+make old-target flag did not propagate. The explicit retained-base make
+wrapper then ran the unchanged `verified-source-controls` target in job 1057;
+all 38 expected outcomes matched in the actual Native guest. Its receipt is
+`raw/verified-source-controls-20261115T111652Z/receipt.json`. This control
+reuses the installed Native base; it does not rebuild it or establish a
+successful AOT boot. The shared repair was pushed after those controls.
+Job 1058 now repairs the sole AOT image using that base; jobs 1059–1062
+follow with a short AOT pilot, ten pairs, ROS interference and separate
+attribution. These preparation failures establish no new paired ratio.
 There is no Native/AOT cost ratio for this checkpoint and no new use-case
 specialization gain. The prior complete application ratios stay unchanged.
 
