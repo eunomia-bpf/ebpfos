@@ -188,13 +188,20 @@ $bb cat /proc/uptime > /output/switch-before.uptime
 #
 # The workload keeps the terminal occupied while the link is live; the reads
 # happen from background shells started below, during this window.
-/image-link --result /output/one.transaction.json --cgroup /sys/fs/cgroup/switched \
-  /changed/image.tsv -- $bb sleep @LIVE@ &
+/image-link --result /output/one.transaction.json --jit-metadata \
+  --cgroup /sys/fs/cgroup/switched \
+  /changed/image.tsv -- $bb sleep @LIVE@ > /output/publish.log 2>&1 &
 linkpid=$!
 say publish-started
 # Give the link time to install before the readers open the trace file.
 $bb sleep 1 2>/dev/null || :
 $bb cat /output/one.transaction.json > /dev/ttyS0 2>/dev/null || :
+# The loaded body's address, from the loader itself, printed BEFORE the reads so
+# the host can arm a hardware breakpoint at it. Without this, "the change was
+# live" is argued from the receipt and the serial order; with it, the read is
+# shown to have entered the published body. Format (runtime/link/image_link.c:
+# 642-652): jit <program> <id> <address-hex> <length> <identity> <rc>.
+$bb cat /output/publish.log | $bb sed -n 's/^jit\t/jit /p' > /dev/ttyS0 2>/dev/null || :
 $bb cat /proc/uptime > /output/switch-after.uptime
 # Both readers do the same work, from their own cgroup, at the same time. Each
 # runs in a subshell so `echo $$` names the process that will do the reads:
@@ -276,6 +283,9 @@ def main():
     parser.add_argument('--memory', type=int, default=2048)
     parser.add_argument('--cpu', default='host')
     parser.add_argument('--image-link', type=Path, default=None)
+    parser.add_argument('--witness', action='store_true',
+                        help='arm a hardware breakpoint at the published body '
+                             'and record RIP (perturbs timing)')
     parser.add_argument('--seconds', type=int, default=600)
     args = parser.parse_args()
 
@@ -305,14 +315,41 @@ def main():
     subprocess.run(['sh', '-n'], input=launch, text=True, check=True)
 
     files = {'image-link': image_link, 'tworead': compile_probe(out)}
+    # The witness is optional and off by default: it stops the vCPU to read RIP,
+    # so it perturbs timing and must not run in a plain comparison.
+    observer, extra = None, ('-cpu', args.cpu)
+    if args.witness:
+        from tools.kvm_guest.observation import JitObservation
+        observer = JitObservation(out / 'gdb', out)
+        extra = (*extra, '-gdb', 'unix:' + str(observer.path) + ',server=on,wait=off')
     for name in pd_paths(package):
         files['changed/' + name] = package / name
     # One launcher writes what both sides read; the package is the change.
     from tools.kvm_guest import guest
     started = time.monotonic()
+    def serial(process, data):
+        """Arm a breakpoint at the published body when the loader names it.
+
+        The guest prints `jit <program> <id> <hex-address> <length> <identity>
+        <rc>` from /output/publish.log before any read. Arming there is what
+        makes the witness an entry witness: the breakpoint is in place before
+        the probe touches the trace file, so a hit proves the read entered the
+        body the loader published.
+        """
+        buffer = serial.buffer + data.decode(errors='replace')
+        while '\n' in buffer:
+            line, buffer = buffer.split('\n', 1)
+            fields = line.split()
+            if len(fields) == 7 and fields[0] == 'jit' and fields[6] == '0':
+                observer.begin([1, 'read', fields[2], fields[3], fields[4],
+                                fields[5], 0])
+        serial.buffer = buffer
+    serial.buffer = ''
     guest(tree / 'raw/usecases' / (args.run + '-work'), out, image, files, launch,
           args.run, memory_mib=args.memory, timeout_seconds=args.seconds,
-          extra_qemu_args=('-cpu', args.cpu))
+          extra_qemu_args=extra, on_serial=serial if observer else None)
+    if observer:
+        observer.end(); observer.close(); observer.save()
     verdict = summarise(out, args.run)
     (out / 'summary.json').write_text(json.dumps(dict(
         package=str(package), seconds=round(time.monotonic() - started, 1),
