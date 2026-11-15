@@ -34,6 +34,18 @@ module's current partition. The existing extraction control varies two
 workers to one and back, retaining stale shards while requiring identical
 unchanged units and one row per function. No output deletion is needed.
 
+On November 15, job 734 hit its actual 11 GiB queue PSS limit during
+16-worker extraction, despite declaring 20 GiB: the host reserve reduced the
+admitted budget. Workspace OOM counters stayed zero. The lowering worker
+model used small per-unit costs, while extraction forked the complete module;
+these costs did not justify that width. The make recipe also omitted the
+extractor's existing `--jobs` argument, so choosing fewer make workers could
+not bound extraction. The recipe now forwards `JOBS` to the existing
+allocator. The retry requests eight workers without changing its hard memory
+limit. Its resource result remains separate from compiler/verifier refusals;
+the [KOPS report](../../experiments/verifier/2026-11-08-raise-verified/kops/analysis.md#current-source-extraction-resource-failure-job-734)
+retains the failed run and its dependent job that never started.
+
 The [November4 retained-runtime batch](../../experiments/aot/runtime-rungs/retained-components/analysis.md#recheck-available-memory-for-each-actual-component-compile-2026-11-04)
 shows that an initial memory check does not cover heavy compiler jobs started
 hours later. Its linker receives SIGKILL while cgroup OOM counters are present;

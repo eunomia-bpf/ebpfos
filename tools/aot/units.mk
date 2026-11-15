@@ -58,7 +58,7 @@ tools:
 extract: $(T)/src/index.json
 
 $(T)/src/index.json: $(T)/inputs/linked-ir.bc $(MODULES) $(C)/units
-	$(PYTHON) -m tools.aot.extract_units --tree $(T) --units-tool $(C)/units --native $(NATIVE) --modules $(MODULES)
+	$(PYTHON) -m tools.aot.extract_units --jobs $(JOBS) --tree $(T) --units-tool $(C)/units --native $(NATIVE) --modules $(MODULES)
 	touch $@
 
 # Each included edge watches only its previous bitcode and its own plugins.

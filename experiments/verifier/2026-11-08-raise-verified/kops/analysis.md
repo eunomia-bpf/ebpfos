@@ -2935,3 +2935,31 @@ the step output is `raw/steps-kops-preservation-base-controls-20261115/`.
 Job 734 follows this completed producer and updates the canonical current
 Source graph and compilation collection. Packaging and the official census
 must consume that completed manifest, preserving retired raw data.
+
+## Current Source extraction resource failure, job 734
+
+Question: can the current Source graph complete before packaging the full
+census? Job 734 used the committed shared graph on `c8d24aad1`, with 16
+extraction workers and a declared 20 GiB queue budget. Available memory at
+admission was 23 GiB; the existing host reserve gave this job an actual
+11 GiB aggregate limit. After 470 seconds the queue supervisor terminated
+its process group with exit 137: sampled tree PSS reached 11,816,752,128
+bytes against a limit of 11,811,160,064. Its reported summed RSS was
+25,304,031,232 bytes; two processes needed the supervisor's conservative
+RSS fallback. Workspace cgroup OOM counters stayed zero. This is a queue
+resource failure during extraction, with no compiler or verifier verdict.
+
+Job 737 depended on 734 and never started: its receipt says DependencyFailed
+and its worker log is absent. All raw output remains, including
+`queue/job-734/trials/1794763657363836305/memory-limit.jsonl` and
+`raw/steps-kops-current-source-after-preservation-20261115/`. The extractor's
+module log and worker-plan snapshot are retained beside that step's evidence.
+
+The actual argument boundary explains why make's requested width could not
+control extraction: `units.mk` omitted `--jobs $(JOBS)`, leaving the extractor
+at its CPU-count default. That one argument is now forwarded to the existing
+memory allocator. The retry requests eight workers in this shared tree, with
+the same hard queue budget; it adds no memory threshold or admission rule.
+The completed fixed KVM sample remains job 733. Focused make/memory controls
+and the extraction retry follow this committed recipe change; no recovery
+success is inferred from the failed attempt.
