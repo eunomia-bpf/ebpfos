@@ -157,3 +157,17 @@ Do not change tree.mk's Native export binding edge to depend on AOT: that
 would close the existing build dependency cycle. KOPS leaves CORE's source
 and publication modules with CORE; this paragraph is the exact source
 handoff, independent of the completed KOPS guest control.
+
+### KOPS retained-object label handoff, job 627
+
+The existing manifest-class replay completed on will's `0c66f6c822` Native
+verifier: 252 actual entries, 10 normally verified, 239 rejected, 2 load
+infrastructure failures and 1 incomplete. The generated per-definition data
+is committed at `experiments/verifier/2026-11-08-raise-verified/kops/native-marker-20261115.csv`;
+the adjacent JSON holds its actual image/selection records. Of 361 selected
+manifest definitions, 109 were absent from the preparation and were not loaded.
+These are retained will objects, not the complete Source-614 outputs or a
+phobos image-matched cohort. VERIFIED and the measurement owner can consume
+the exact rows with that scope; do not add ten to a whole-image total.
+KOPS next decodes the actual retained records behind the common remaining
+native-marker diagnostic using the existing parallel decoder.

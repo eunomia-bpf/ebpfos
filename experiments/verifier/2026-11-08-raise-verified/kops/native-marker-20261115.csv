@@ -1,0 +1,253 @@
+object,program,function,status,first_error_class,bodies,body_count_source,diagnostic_scope,prototype_functions,prototype_entry_changed,source_invariant_metadata,native_sequence,load_error,caller_context_calls,verified_error,log_level,instruction,first_diagnostic,log_truncated,batch
+object-0_289.o,enqueue_pushable_task,enqueue_pushable_task,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,32,program of this type cannot use helper bpf_unspec#0,False,batch-000
+object-0_291.o,rq_online_dl,rq_online_dl,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,6,program of this type cannot use helper bpf_unspec#0,False,batch-000
+object-0_39.o,p6_pmu_enable_event,p6_pmu_enable_event,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,11,program of this type cannot use helper bpf_unspec#0,False,batch-000
+object-0_572.o,task_file_seq_stop,task_file_seq_stop,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,11,program of this type cannot use helper bpf_unspec#0,False,batch-001
+object-0_625.o,bpf_cpumask_test_and_clear_cpu,bpf_cpumask_test_and_clear_cpu,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,6,program of this type cannot use helper bpf_unspec#0,False,batch-001
+object-0_729.o,shmem_file_read_iter,shmem_file_read_iter,rejected,other,4,load_func_info,normal,0,False,True,True,-22,0,-22,5,35,program of this type cannot use helper bpf_unspec#0,False,batch-001
+object-0_980.o,blk_queue_flag_clear,blk_queue_flag_clear,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,1,program of this type cannot use helper bpf_unspec#0,False,batch-001
+object-0_1342.o,x86_perf_event_update,x86_perf_event_update,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,13,program of this type cannot use helper bpf_unspec#0,False,batch-002
+object-0_1372.o,p6_pmu_disable_event,p6_pmu_disable_event,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,6,program of this type cannot use helper bpf_unspec#0,False,batch-002
+object-0_1420.o,fpu__resume_cpu,fpu__resume_cpu,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,8,program of this type cannot use helper bpf_unspec#0,False,batch-002
+object-0_1428.o,x86_init_rdrand,x86_init_rdrand,rejected,other,2,load_func_info,normal,0,False,True,True,-22,0,-22,5,11,program of this type cannot use helper bpf_unspec#0,False,batch-002
+object-0_1611.o,set_rq_online,set_rq_online,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,5,program of this type cannot use helper bpf_unspec#0,False,batch-003
+object-0_1746.o,update_wall_time,update_wall_time,rejected,other,10,load_func_info,normal,0,False,True,True,-22,0,-22,5,34,program of this type cannot use helper bpf_unspec#0,False,batch-003
+object-0_1822.o,event_enable_trigger,event_enable_trigger,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,4,program of this type cannot use helper bpf_unspec#0,False,batch-003
+object-0_1864.o,generic_map_delete_batch,generic_map_delete_batch,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,111,invalid func unknown#5512,False,batch-003
+object-0_1958.o,bpf_cpumask_test_and_set_cpu,bpf_cpumask_test_and_set_cpu,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,6,program of this type cannot use helper bpf_unspec#0,False,batch-003
+object-0_2041.o,strncpy_from_kernel_nofault,strncpy_from_kernel_nofault,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,13,program of this type cannot use helper bpf_unspec#0,False,batch-003
+object-0_2518.o,pnpacpi_parse_ext_irq_option,pnpacpi_parse_ext_irq_option,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,17,program of this type cannot use helper bpf_unspec#0,False,batch-004
+object-0_2749.o,save_fpregs_to_fpstate,save_fpregs_to_fpstate,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,6,program of this type cannot use helper bpf_unspec#0,False,batch-005
+object-0_2753.o,xsaves,xsaves,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,12,program of this type cannot use helper bpf_unspec#0,False,batch-005
+object-0_2768.o,turbo_disabled,turbo_disabled,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,1,program of this type cannot use helper bpf_unspec#0,False,batch-005
+object-0_2970.o,cpupri_set,cpupri_set,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,28,program of this type cannot use helper bpf_unspec#0,False,batch-005
+object-0_3224.o,__bpf_strncasecmp,__bpf_strncasecmp,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,17,program of this type cannot use helper bpf_unspec#0,False,batch-006
+object-0_3293.o,x86_fsbase_write_cpu,x86_fsbase_write_cpu,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,8,program of this type cannot use helper bpf_unspec#0,False,batch-006
+object-0_3296.o,__sti_mwait,__sti_mwait,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,2,program of this type cannot use helper bpf_unspec#0,False,batch-006
+object-0_3381.o,folio_batch_move_lru,folio_batch_move_lru,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,19,program of this type cannot use helper bpf_unspec#0,False,batch-006
+object-0_3382.o,folio_add_lru_vma,folio_add_lru_vma,rejected,other,2,load_func_info,normal,0,False,True,True,-22,0,-22,5,5,program of this type cannot use helper bpf_unspec#0,False,batch-006
+object-0_3394.o,shmem_read_folio_gfp,shmem_read_folio_gfp,rejected,other,4,load_func_info,normal,0,False,True,True,-22,0,-22,5,13,program of this type cannot use helper bpf_unspec#0,False,batch-006
+object-0_3458.o,__mmap_complete,__mmap_complete,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,20,program of this type cannot use helper bpf_unspec#0,False,batch-006
+object-0_3514.o,__x64_sys_getdents64,__x64_sys_getdents64,rejected,other,2,load_func_info,normal,0,False,True,True,-22,0,-22,5,43,invalid func unknown#1208,False,batch-006
+object-0_3715.o,__wbnoinvd,__wbnoinvd,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,0,program of this type cannot use helper bpf_unspec#0,False,batch-007
+object-0_3842.o,acpi_extract_apple_properties,acpi_extract_apple_properties,rejected,other,3,load_func_info,normal,0,False,True,True,-22,0,-22,5,94,program of this type cannot use helper bpf_unspec#0,False,batch-007
+object-0_3895.o,serial8250_do_shutdown,serial8250_do_shutdown,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,89,program of this type cannot use helper bpf_unspec#0,False,batch-007
+object-0_4011.o,perf_clear_dirty_counters,perf_clear_dirty_counters,rejected,other,3,load_func_info,normal,0,False,True,True,-22,0,-22,5,14,program of this type cannot use helper bpf_unspec#0,False,batch-007
+object-0_4121.o,check_tsc_warp,check_tsc_warp,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,0,program of this type cannot use helper bpf_unspec#0,False,batch-008
+object-0_4311.o,__percpu_down_read_trylock,__percpu_down_read_trylock,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,2,program of this type cannot use helper bpf_unspec#0,False,batch-008
+object-0_4397.o,__x64_sys_time,__x64_sys_time,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-008
+object-0_4410.o,timekeeping_forward_now,timekeeping_forward_now,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,7,program of this type cannot use helper bpf_unspec#0,False,batch-008
+object-0_4426.o,fixup_pi_owner,fixup_pi_owner,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,1,program of this type cannot use helper bpf_unspec#0,False,batch-008
+object-0_4491.o,do_bpf_send_signal,do_bpf_send_signal,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,13,program of this type cannot use helper bpf_unspec#0,False,batch-008
+object-0_4496.o,kretprobe_dispatcher,kretprobe_dispatcher,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,6,program of this type cannot use helper bpf_unspec#0,False,batch-008
+object-0_4626.o,x86_fsbase_read_cpu,x86_fsbase_read_cpu,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,7,program of this type cannot use helper bpf_unspec#0,False,batch-009
+object-0_4628.o,native_get_debugreg,native_get_debugreg,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,5,program of this type cannot use helper bpf_unspec#0,False,batch-009
+object-0_4683.o,perf_copy_attr,perf_copy_attr,rejected,program_context,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,73,program must be sleepable to call sleepable kfunc _copy_from_user,False,batch-009
+object-0_4745.o,pcpu_alloc_area,pcpu_alloc_area,rejected,other,4,load_func_info,normal,0,False,True,True,-22,0,-22,5,172,program of this type cannot use helper bpf_unspec#0,False,batch-009
+object-0_4864.o,__get_file_rcu,__get_file_rcu,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,4,program of this type cannot use helper bpf_unspec#0,False,batch-009
+object-0_4875.o,copy_mnt_id_req,copy_mnt_id_req,rejected,program_context,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,62,program must be sleepable to call sleepable kfunc _copy_from_user,False,batch-009
+object-0_5040.o,ioread16be,ioread16be,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,6,program of this type cannot use helper bpf_unspec#0,False,batch-009
+object-0_5043.o,percpu_counter_add_batch,percpu_counter_add_batch,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,3,program of this type cannot use helper bpf_unspec#0,False,batch-009
+object-0_5299.o,build_id_parse_buf,build_id_parse_buf,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,19,program of this type cannot use helper bpf_unspec#0,False,batch-010
+object-0_5380.o,exc_debug,exc_debug,rejected,other,11,load_func_info,normal,0,False,True,True,-22,0,-22,5,2,program of this type cannot use helper bpf_unspec#0,False,batch-010
+object-0_5395.o,i8259A_irq_pending,i8259A_irq_pending,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,8,program of this type cannot use helper bpf_unspec#0,False,batch-010
+object-0_5419.o,xrstors,xrstors,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,12,program of this type cannot use helper bpf_unspec#0,False,batch-010
+object-0_5490.o,flush_tlb_one_user,flush_tlb_one_user,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,0,program of this type cannot use helper bpf_unspec#0,False,batch-010
+object-0_5578.o,__x64_sys_listns,__x64_sys_listns,rejected,program_context,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,36,program must be sleepable to call sleepable kfunc check_zeroed_user,False,batch-010
+object-0_5730.o,__x64_sys_stime,__x64_sys_stime,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-011
+object-0_5757.o,exit_robust_list,exit_robust_list,rejected,other,2,load_func_info,normal,0,False,True,True,-22,0,-22,5,128,invalid func unknown#4464,True,batch-011
+object-0_5887.o,bpf_strchrnul,bpf_strchrnul,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,10,program of this type cannot use helper bpf_unspec#0,False,batch-011
+object-0_5960.o,native_set_debugreg,native_set_debugreg,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,5,program of this type cannot use helper bpf_unspec#0,False,batch-011
+object-0_6672.o,check_hw_exists,check_hw_exists,rejected,other,4,load_func_info,normal,0,False,True,True,-22,0,-22,5,37,program of this type cannot use helper bpf_unspec#0,False,batch-013
+object-0_6698.o,knc_pmu_enable_event,knc_pmu_enable_event,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,10,program of this type cannot use helper bpf_unspec#0,False,batch-013
+object-0_6756.o,native_write_cr4,native_write_cr4,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,0,program of this type cannot use helper bpf_unspec#0,False,batch-013
+object-0_7062.o,__x64_sys_gettimeofday,__x64_sys_gettimeofday,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,42,invalid func unknown#2024,False,batch-013
+object-0_7074.o,ktime_get_raw_ts64,ktime_get_raw_ts64,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,18,program of this type cannot use helper bpf_unspec#0,False,batch-013
+object-0_7088.o,get_futex_key,get_futex_key,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,2,program of this type cannot use helper bpf_unspec#0,False,batch-013
+object-0_7190.o,bpf_task_fd_query_copy,bpf_task_fd_query_copy,rejected,memory_bounds,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,10,"invalid access to memory, mem_size=1 off=1 size=1",False,batch-014
+object-0_7288.o,bpf_cpumask_set_cpu,bpf_cpumask_set_cpu,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,5,program of this type cannot use helper bpf_unspec#0,False,batch-014
+object-0_7291.o,wrfsbase,wrfsbase,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,0,program of this type cannot use helper bpf_unspec#0,False,batch-014
+object-0_7292.o,native_safe_halt,native_safe_halt,load_infrastructure,load_infrastructure,1,load_func_info,normal,0,False,False,True,-2,0,-2,5,,ldimm64 failed to find the address for kernel symbol 'x86_clear_cpu_buffers.ds.11880'.,False,batch-014
+object-0_7293.o,iret_to_self,iret_to_self,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,0,program of this type cannot use helper bpf_unspec#0,False,batch-014
+object-0_7400.o,__mod_zone_page_state,__mod_zone_page_state,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,4,program of this type cannot use helper bpf_unspec#0,False,batch-014
+object-0_7433.o,mlock_fixup,mlock_fixup,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,11,program of this type cannot use helper bpf_unspec#0,False,batch-014
+object-0_7504.o,full_name_hash,full_name_hash,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,5,program of this type cannot use helper bpf_unspec#0,False,batch-014
+object-0_7705.o,ioread16,ioread16,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,5,program of this type cannot use helper bpf_unspec#0,False,batch-015
+object-0_8005.o,x86_pmu_del,x86_pmu_del,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,24,program of this type cannot use helper bpf_unspec#0,False,batch-015
+object-0_8030.o,knc_pmu_disable_event,knc_pmu_disable_event,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,10,program of this type cannot use helper bpf_unspec#0,False,batch-015
+object-0_8074.o,native_io_delay,native_io_delay,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,6,program of this type cannot use helper bpf_unspec#0,False,batch-015
+object-0_8108.o,acpi_pic_sci_set_trigger,acpi_pic_sci_set_trigger,rejected,other,2,load_func_info,normal,0,False,False,True,-22,0,-22,5,1,program of this type cannot use helper bpf_unspec#0,False,batch-015
+object-0_8421.o,handle_futex_death,handle_futex_death,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,52,invalid func unknown#2000,False,batch-016
+object-0_8493.o,kprobe_dispatcher,kprobe_dispatcher,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,5,program of this type cannot use helper bpf_unspec#0,False,batch-016
+object-0_8551.o,bpf_strcspn,bpf_strcspn,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,14,program of this type cannot use helper bpf_unspec#0,False,batch-016
+object-0_8556.o,bpf_kptr_xchg,bpf_kptr_xchg,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,1,program of this type cannot use helper bpf_unspec#0,False,batch-016
+object-0_8623.o,wbnoinvd,wbnoinvd,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,0,program of this type cannot use helper bpf_unspec#0,False,batch-016
+object-0_8624.o,native_read_pmc,native_read_pmc,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,1,program of this type cannot use helper bpf_unspec#0,False,batch-016
+object-0_8703.o,copy_from_kernel_nofault,copy_from_kernel_nofault,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,11,program of this type cannot use helper bpf_unspec#0,False,batch-016
+object-0_8732.o,__mod_node_page_state,__mod_node_page_state,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,10,program of this type cannot use helper bpf_unspec#0,False,batch-017
+object-0_9046.o,msr_set_bit,msr_set_bit,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,7,program of this type cannot use helper bpf_unspec#0,False,batch-017
+object-0_9214.o,uart_get_lsr_info,uart_get_lsr_info,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-017
+object-0_9224.o,serial8250_config_port,serial8250_config_port,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,349,program of this type cannot use helper bpf_unspec#0,False,batch-018
+object-0_9321.o,xas_store,xas_store,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,88,program of this type cannot use helper bpf_unspec#0,False,batch-018
+object-0_9402.o,do_sync_core,do_sync_core,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,0,program of this type cannot use helper bpf_unspec#0,False,batch-018
+object-0_9453.o,check_x2apic,check_x2apic,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,1,program of this type cannot use helper bpf_unspec#0,False,batch-018
+object-0_9615.o,rq_online_rt,rq_online_rt,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,6,program of this type cannot use helper bpf_unspec#0,False,batch-018
+object-0_9726.o,__x64_sys_settimeofday,__x64_sys_settimeofday,rejected,program_context,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,26,program must be sleepable to call sleepable kfunc _copy_from_user,False,batch-018
+object-0_10055.o,shmem_get_partial_folio,shmem_get_partial_folio,rejected,other,4,load_func_info,normal,0,False,True,True,-22,0,-22,5,10,program of this type cannot use helper bpf_unspec#0,False,batch-019
+object-0_10217.o,path_from_stashed,path_from_stashed,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,21,program of this type cannot use helper bpf_unspec#0,False,batch-019
+object-0_9738.o,ktime_get_raw,ktime_get_raw,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,16,program of this type cannot use helper bpf_unspec#0,False,batch-019
+object-0_9853.o,bpf_perf_link_fill_common,bpf_perf_link_fill_common,rejected,pointer_provenance,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,42,R1 invalid mem access 'scalar',False,batch-019
+object-0_9951.o,bpf_cpumask_clear_cpu,bpf_cpumask_clear_cpu,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,5,program of this type cannot use helper bpf_unspec#0,False,batch-019
+object-0_9956.o,native_read_msr_safe,native_read_msr_safe,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,2,program of this type cannot use helper bpf_unspec#0,False,batch-019
+object-0_10255.o,iomap_finish_ioend,iomap_finish_ioend,rejected,other,3,load_func_info,normal,0,False,True,True,-22,0,-22,5,9,program of this type cannot use helper bpf_unspec#0,False,batch-020
+object-0_10307.o,blk_queue_flag_set,blk_queue_flag_set,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,1,program of this type cannot use helper bpf_unspec#0,False,batch-020
+object-0_10376.o,__rdmsr_safe_on_cpu,__rdmsr_safe_on_cpu,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,2,program of this type cannot use helper bpf_unspec#0,False,batch-020
+object-0_10378.o,msr_clear_bit,msr_clear_bit,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,7,program of this type cannot use helper bpf_unspec#0,False,batch-020
+object-0_10528.o,tiocsetd,tiocsetd,verified,verified,1,load_func_info,normal,0,False,False,True,0,,0,0,,no terminating verifier diagnostic,False,batch-020
+object-0_10560.o,extract_entropy,extract_entropy,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,20,program of this type cannot use helper bpf_unspec#0,False,batch-020
+object-0_10705.o,__rdgsbase_inactive,__rdgsbase_inactive,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,0,program of this type cannot use helper bpf_unspec#0,False,batch-020
+object-0_10709.o,noist_exc_debug,noist_exc_debug,rejected,other,5,load_func_info,normal,0,False,True,True,-22,0,-22,5,2,program of this type cannot use helper bpf_unspec#0,False,batch-020
+object-0_10741.o,default_idle,default_idle,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,6,program of this type cannot use helper bpf_unspec#0,False,batch-020
+object-0_10765.o,init_ia32_feat_ctl,init_ia32_feat_ctl,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,2,program of this type cannot use helper bpf_unspec#0,False,batch-021
+object-0_10798.o,apic_is_x2apic_enabled,apic_is_x2apic_enabled,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,1,program of this type cannot use helper bpf_unspec#0,False,batch-021
+object-0_10857.o,ptrace_request,ptrace_request,rejected,pointer_provenance,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,427,R1 invalid mem access 'scalar',False,batch-021
+object-0_11073.o,__timekeeping_advance,__timekeeping_advance,rejected,other,9,load_func_info,normal,0,False,True,True,-22,0,-22,5,13,program of this type cannot use helper bpf_unspec#0,False,batch-021
+object-0_11191.o,generic_map_update_batch,generic_map_update_batch,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,156,invalid func unknown#3552,False,batch-021
+object-0_11216.o,bpf_strnchr,bpf_strnchr,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,10,program of this type cannot use helper bpf_unspec#0,False,batch-021
+object-0_11234.o,__htab_lru_percpu_map_update_elem,__htab_lru_percpu_map_update_elem,rejected,other,4,load_func_info,normal,0,False,True,True,-22,0,-22,5,37,program of this type cannot use helper bpf_unspec#0,False,batch-021
+object-0_11397.o,__inc_zone_state,__inc_zone_state,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,5,program of this type cannot use helper bpf_unspec#0,False,batch-022
+object-0_11428.o,remap_pfn_range_prepare,remap_pfn_range_prepare,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,28,program of this type cannot use helper bpf_unspec#0,False,batch-022
+object-0_11525.o,__put_unused_fd,__put_unused_fd,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,3,program of this type cannot use helper bpf_unspec#0,False,batch-022
+object-0_11980.o,sized_strscpy,sized_strscpy,rejected,other,2,load_func_info,normal,0,False,True,True,-22,0,-22,5,11,program of this type cannot use helper bpf_unspec#0,False,batch-023
+object-0_12031.o,p4_pmu_disable_event,p4_pmu_disable_event,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,8,program of this type cannot use helper bpf_unspec#0,False,batch-023
+object-0_12133.o,trace_clock_x86_tsc,trace_clock_x86_tsc,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,0,program of this type cannot use helper bpf_unspec#0,False,batch-023
+object-0_12189.o,__x64_sys_capget,__x64_sys_capget,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,89,invalid func unknown#6296,False,batch-023
+object-0_12190.o,generic_ptrace_peekdata,generic_ptrace_peekdata,verified,verified,1,load_func_info,normal,0,False,False,True,0,,0,0,,no terminating verifier diagnostic,False,batch-023
+object-0_12455.o,trace_get_user,trace_get_user,rejected,verifier_limit,1,load_func_info,normal,0,False,True,True,-7,0,-7,5,51,The sequence of 65537 jumps is too complex.,True,batch-024
+object-0_12524.o,generic_map_lookup_batch,generic_map_lookup_batch,rejected,program_context,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,107,program must be sleepable to call sleepable kfunc _copy_from_user,False,batch-024
+object-0_12549.o,bpf_strnlen,bpf_strnlen,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,9,program of this type cannot use helper bpf_unspec#0,False,batch-024
+object-0_12621.o,serialize,serialize,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,0,program of this type cannot use helper bpf_unspec#0,False,batch-024
+object-0_12624.o,__mwaitx,__mwaitx,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,3,program of this type cannot use helper bpf_unspec#0,False,batch-024
+object-0_12785.o,reusable_anon_vma,reusable_anon_vma,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,5,program of this type cannot use helper bpf_unspec#0,False,batch-024
+object-0_12986.o,blk_mq_dispatch_wake,blk_mq_dispatch_wake,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,15,program of this type cannot use helper bpf_unspec#0,False,batch-025
+object-0_13041.o,__wrmsr_safe_on_cpu,__wrmsr_safe_on_cpu,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,5,program of this type cannot use helper bpf_unspec#0,False,batch-025
+object-0_13319.o,xas_set_mark,xas_set_mark,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,12,program of this type cannot use helper bpf_unspec#0,False,batch-026
+object-0_13348.o,icl_update_topdown_event,icl_update_topdown_event,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,11,program of this type cannot use helper bpf_unspec#0,False,batch-026
+object-0_13349.o,check_msr,check_msr,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,10,program of this type cannot use helper bpf_unspec#0,False,batch-026
+object-0_13408.o,fpu__init_system_generic,fpu__init_system_generic,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,11,program of this type cannot use helper bpf_unspec#0,False,batch-026
+object-0_13428.o,intel_set_max_freq_ratio,intel_set_max_freq_ratio,rejected,other,2,load_func_info,normal,0,False,True,True,-22,0,-22,5,85,program of this type cannot use helper bpf_unspec#0,False,batch-026
+object-0_13522.o,cap_validate_magic,cap_validate_magic,verified,verified,2,load_func_info,normal,0,False,False,True,0,,0,0,,no terminating verifier diagnostic,False,batch-026
+object-0_13667.o,irq_percpu_enable,irq_percpu_enable,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,11,program of this type cannot use helper bpf_unspec#0,False,batch-026
+object-0_13683.o,rcu_barrier_tasks_generic_cb,rcu_barrier_tasks_generic_cb,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,2,program of this type cannot use helper bpf_unspec#0,False,batch-026
+object-0_13739.o,ktime_get_real_ts64_mg,ktime_get_real_ts64_mg,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,22,program of this type cannot use helper bpf_unspec#0,False,batch-026
+object-0_13954.o,rdtsc_ordered,rdtsc_ordered,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,0,program of this type cannot use helper bpf_unspec#0,False,batch-027
+object-0_13957.o,__mwait,__mwait,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,2,program of this type cannot use helper bpf_unspec#0,False,batch-027
+object-0_14063.o,__inc_node_state,__inc_node_state,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,5,program of this type cannot use helper bpf_unspec#0,False,batch-027
+object-0_14160.o,count,count,rejected,verifier_limit,1,load_func_info,normal,0,False,True,True,-7,0,-7,5,23,The sequence of 65537 jumps is too complex.,True,batch-027
+object-0_14170.o,__getname_maybe_null,__getname_maybe_null,rejected,program_context,3,load_func_info,normal,0,False,True,True,-22,0,-22,5,8,sleepable global function do_getname() called in non-sleepable prog,False,batch-027
+object-0_14366.o,sha256_blocks_phe,sha256_blocks_phe,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,18,program of this type cannot use helper bpf_unspec#0,False,batch-028
+object-0_14652.o,xas_clear_mark,xas_clear_mark,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,12,program of this type cannot use helper bpf_unspec#0,False,batch-028
+object-0_14655.o,delay_halt,delay_halt,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,2,program of this type cannot use helper bpf_unspec#0,False,batch-028
+object-0_14672.o,perf_msr_probe,perf_msr_probe,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,36,program of this type cannot use helper bpf_unspec#0,False,batch-028
+object-0_14703.o,clear_page,clear_page,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,4,program of this type cannot use helper bpf_unspec#0,False,batch-028
+object-0_14741.o,fpu__init_check_bugs,fpu__init_check_bugs,rejected,other,2,load_func_info,normal,0,False,False,True,-22,0,-22,5,10,program of this type cannot use helper bpf_unspec#0,False,batch-028
+object-0_14745.o,setup_init_fpu_buf,setup_init_fpu_buf,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,18,program of this type cannot use helper bpf_unspec#0,False,batch-028
+object-0_14855.o,__x64_sys_capset,__x64_sys_capset,rejected,program_context,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,36,program must be sleepable to call sleepable kfunc _copy_from_user,False,batch-029
+object-0_14962.o,dirty_sched_domain_sysctl,dirty_sched_domain_sysctl,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,3,program of this type cannot use helper bpf_unspec#0,False,batch-029
+object-0_15000.o,irq_percpu_disable,irq_percpu_disable,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,11,program of this type cannot use helper bpf_unspec#0,False,batch-029
+object-0_15215.o,bpf_strrchr,bpf_strrchr,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,10,program of this type cannot use helper bpf_unspec#0,False,batch-029
+object-0_15290.o,__loadsegment_fs,__loadsegment_fs,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,0,program of this type cannot use helper bpf_unspec#0,False,batch-029
+object-0_15464.o,memmap_init_reserved_range,memmap_init_reserved_range,rejected,other,3,load_func_info,normal,0,False,False,True,-22,0,-22,5,13,program of this type cannot use helper bpf_unspec#0,False,batch-030
+object-0_15493.o,copy_strings,copy_strings,rejected,program_context,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,31,program must be sleepable to call sleepable kfunc strnlen_user,False,batch-030
+object-0_15545.o,simple_pin_fs,simple_pin_fs,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,30,program of this type cannot use helper bpf_unspec#0,False,batch-030
+object-0_15567.o,ns_ioctl,ns_ioctl,rejected,pointer_provenance,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,130,R9 invalid mem access 'untrusted_ptr_or_null_',False,batch-030
+object-0_15746.o,proc_bus_pci_write,proc_bus_pci_write,incomplete,incomplete,1,load_func_info,normal,0,False,True,True,-28,0,-28,5,60,BPF program is too large. Processed 32000001 insn,True,batch-030
+object-0_15893.o,random_init_early,random_init_early,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,12,program of this type cannot use helper bpf_unspec#0,False,batch-031
+object-0_16000.o,perf_event_nmi_handler,perf_event_nmi_handler,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,4,program of this type cannot use helper bpf_unspec#0,False,batch-031
+object-0_16037.o,__wrgsbase_inactive,__wrgsbase_inactive,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,0,program of this type cannot use helper bpf_unspec#0,False,batch-031
+object-0_16068.o,read_tsc,read_tsc,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,0,program of this type cannot use helper bpf_unspec#0,False,batch-031
+object-0_16094.o,slv_set_max_freq_ratio,slv_set_max_freq_ratio,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,3,program of this type cannot use helper bpf_unspec#0,False,batch-031
+object-0_16405.o,ktime_get_update_offsets_now,ktime_get_update_offsets_now,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,20,program of this type cannot use helper bpf_unspec#0,False,batch-032
+object-0_16419.o,futex_lock_pi_atomic,futex_lock_pi_atomic,rejected,other,4,load_func_info,normal,0,False,True,True,-22,0,-22,5,10,program of this type cannot use helper bpf_unspec#0,False,batch-032
+object-0_16548.o,bpf_strspn,bpf_strspn,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,14,program of this type cannot use helper bpf_unspec#0,False,batch-032
+object-0_16729.o,__dec_zone_state,__dec_zone_state,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,5,program of this type cannot use helper bpf_unspec#0,False,batch-032
+object-0_16921.o,proc_map_release,proc_map_release,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,5,program of this type cannot use helper bpf_unspec#0,False,batch-033
+object-0_17413.o,arch_ptrace,arch_ptrace,verified,verified,1,load_func_info,normal,0,False,False,True,0,,0,0,,no terminating verifier diagnostic,False,batch-034
+object-0_17427.o,skx_set_max_freq_ratio,skx_set_max_freq_ratio,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,4,program of this type cannot use helper bpf_unspec#0,False,batch-034
+object-0_17470.o,amd_get_mmconfig_range,amd_get_mmconfig_range,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,11,program of this type cannot use helper bpf_unspec#0,False,batch-034
+object-0_17902.o,htab_lru_map_update_elem,htab_lru_map_update_elem,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,28,program of this type cannot use helper bpf_unspec#0,False,batch-034
+object-0_17952.o,xsetbv,xsetbv,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,6,program of this type cannot use helper bpf_unspec#0,False,batch-035
+object-0_17953.o,rdfsbase,rdfsbase,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,0,program of this type cannot use helper bpf_unspec#0,False,batch-035
+object-0_18061.o,mod_zone_page_state,mod_zone_page_state,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,4,program of this type cannot use helper bpf_unspec#0,False,batch-035
+object-0_18090.o,remap_pfn_range,remap_pfn_range,rejected,other,2,load_func_info,normal,0,False,True,True,-22,0,-22,5,16,program of this type cannot use helper bpf_unspec#0,False,batch-035
+object-0_18100.o,mprotect_fixup,mprotect_fixup,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,38,program of this type cannot use helper bpf_unspec#0,False,batch-035
+object-0_18147.o,__x64_sys_sendfile,__x64_sys_sendfile,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-035
+object-0_18164.o,path_get,path_get,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,3,program of this type cannot use helper bpf_unspec#0,False,batch-035
+object-0_18168.o,hashlen_string,hashlen_string,rejected,other,2,load_func_info,normal,0,False,False,True,-22,0,-22,5,0,program of this type cannot use helper bpf_unspec#0,False,batch-035
+object-0_18263.o,proc_lookup_de,proc_lookup_de,rejected,other,2,load_func_info,normal,0,False,True,True,-22,0,-22,5,13,program of this type cannot use helper bpf_unspec#0,False,batch-035
+object-0_18366.o,ioread8,ioread8,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,5,program of this type cannot use helper bpf_unspec#0,False,batch-035
+object-0_18455.o,lpit_read_residency_counter_us,lpit_read_residency_counter_us,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,24,program of this type cannot use helper bpf_unspec#0,False,batch-036
+object-0_18525.o,tty_driver_lookup_tty,tty_driver_lookup_tty,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,22,program of this type cannot use helper bpf_unspec#0,False,batch-036
+object-0_18618.o,elcr_set_level_irq,elcr_set_level_irq,rejected,other,2,load_func_info,normal,0,False,False,True,-22,0,-22,5,20,program of this type cannot use helper bpf_unspec#0,False,batch-036
+object-0_18625.o,__build_id_parse,__build_id_parse,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,34,program of this type cannot use helper bpf_unspec#0,False,batch-036
+object-0_18654.o,delay_halt_mwaitx,delay_halt_mwaitx,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,7,program of this type cannot use helper bpf_unspec#0,False,batch-036
+object-0_18760.o,knl_set_max_freq_ratio,knl_set_max_freq_ratio,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,3,program of this type cannot use helper bpf_unspec#0,False,batch-036
+object-0_18954.o,__x64_sys_sched_setattr,__x64_sys_sched_setattr,rejected,program_context,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,70,program must be sleepable to call sleepable kfunc _copy_from_user,False,batch-037
+object-0_19232.o,dec_elem_count,dec_elem_count,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,1,program of this type cannot use helper bpf_unspec#0,False,batch-037
+object-0_19285.o,xgetbv,xgetbv,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,1,program of this type cannot use helper bpf_unspec#0,False,batch-037
+object-0_19286.o,native_write_msr_safe,native_write_msr_safe,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,6,program of this type cannot use helper bpf_unspec#0,False,batch-037
+object-0_19375.o,truncate_inode_pages_range,truncate_inode_pages_range,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,122,program of this type cannot use helper bpf_unspec#0,False,batch-037
+object-0_19394.o,mod_node_page_state,mod_node_page_state,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,10,program of this type cannot use helper bpf_unspec#0,False,batch-037
+object-0_19395.o,__dec_node_state,__dec_node_state,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,5,program of this type cannot use helper bpf_unspec#0,False,batch-037
+object-0_19506.o,__x64_sys_getdents,__x64_sys_getdents,rejected,other,2,load_func_info,normal,0,False,True,True,-22,0,-22,5,43,invalid func unknown#1208,False,batch-038
+object-0_19563.o,__x64_sys_utime,__x64_sys_utime,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-038
+object-0_19702.o,percpu_counter_sync,percpu_counter_sync,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,3,program of this type cannot use helper bpf_unspec#0,False,batch-038
+object-0_19705.o,__sbitmap_queue_get_batch,__sbitmap_queue_get_batch,rejected,other,2,load_func_info,normal,0,False,True,True,-22,0,-22,5,8,program of this type cannot use helper bpf_unspec#0,False,batch-038
+object-0_19973.o,radix_tree_extend,radix_tree_extend,rejected,other,2,load_func_info,normal,0,False,True,True,-22,0,-22,5,36,program of this type cannot use helper bpf_unspec#0,False,batch-039
+object-0_19987.o,delay_halt_tpause,delay_halt_tpause,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,7,program of this type cannot use helper bpf_unspec#0,False,batch-039
+object-0_19988.o,get_segment_selector,get_segment_selector,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,12,program of this type cannot use helper bpf_unspec#0,False,batch-039
+object-0_20083.o,native_write_cr0,native_write_cr0,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,0,program of this type cannot use helper bpf_unspec#0,False,batch-039
+object-0_20093.o,core_set_max_freq_ratio,core_set_max_freq_ratio,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,3,program of this type cannot use helper bpf_unspec#0,False,batch-039
+object-0_20277.o,init_rt_rq,init_rt_rq,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,6,program of this type cannot use helper bpf_unspec#0,False,batch-039
+object-0_20291.o,__wait_on_bit_lock,__wait_on_bit_lock,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,35,program of this type cannot use helper bpf_unspec#0,False,batch-039
+object-0_20418.o,handle_exit_race,handle_exit_race,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,4,program of this type cannot use helper bpf_unspec#0,False,batch-039
+object-0_20549.o,__bpf_strnstr,__bpf_strnstr,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,18,program of this type cannot use helper bpf_unspec#0,False,batch-040
+object-0_20567.o,__htab_map_lookup_and_delete_batch,__htab_map_lookup_and_delete_batch,rejected,pointer_provenance,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,38,R1 invalid mem access 'scalar',False,batch-040
+object-0_20618.o,x86_idle_clear_cpu_buffers,x86_idle_clear_cpu_buffers,load_infrastructure,load_infrastructure,1,load_func_info,normal,0,False,False,True,-2,0,-2,5,,ldimm64 failed to find the address for kernel symbol 'x86_clear_cpu_buffers.ds.11880'.,False,batch-040
+object-0_20687.o,__filemap_get_folio_mpol,__filemap_get_folio_mpol,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,22,program of this type cannot use helper bpf_unspec#0,False,batch-040
+object-0_21194.o,n_tty_ioctl,n_tty_ioctl,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-041
+object-0_21616.o,__sys_recvmsg_sock,__sys_recvmsg_sock,rejected,other,3,load_func_info,normal,0,False,True,True,-22,1,-22,5,62,program of this type cannot use helper bpf_unspec#0,False,batch-042
+object-0_21628.o,__copy_skb_header,__copy_skb_header,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,37,program of this type cannot use helper bpf_unspec#0,False,batch-042
+object-0_21792.o,ip_send_check,ip_send_check,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,4,program of this type cannot use helper bpf_unspec#0,False,batch-042
+object-0_22170.o,____sys_recvmsg,____sys_recvmsg,rejected,other,2,load_func_info,normal,0,False,True,True,-22,0,-22,5,57,program of this type cannot use helper bpf_unspec#0,False,batch-043
+object-0_23283.o,proto_memory_pcpu_drain,proto_memory_pcpu_drain,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,1,program of this type cannot use helper bpf_unspec#0,False,batch-045
+object-0_23536.o,unix_skb_to_scm,unix_skb_to_scm,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,6,program of this type cannot use helper bpf_unspec#0,False,batch-045
+object-0_23825.o,receive_buf,receive_buf,rejected,other,10,load_func_info,normal,0,False,True,True,-22,0,-22,5,10,program of this type cannot use helper bpf_unspec#0,False,batch-046
+object-0_24015.o,ip_copy_metadata,ip_copy_metadata,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,40,program of this type cannot use helper bpf_unspec#0,False,batch-046
+object-0_24406.o,__sk_mem_raise_allocated,__sk_mem_raise_allocated,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,8,program of this type cannot use helper bpf_unspec#0,False,batch-047
+object-0_24567.o,ethtool_get_features,ethtool_get_features,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,39,invalid func unknown#1408,False,batch-047
+object-0_25840.o,dev_map_delete_elem,dev_map_delete_elem,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,10,program of this type cannot use helper bpf_unspec#0,False,batch-050
+object-0_26242.o,netlink_update_socket_mc,netlink_update_socket_mc,rejected,other,2,load_func_info,normal,0,False,True,True,-22,0,-22,5,11,program of this type cannot use helper bpf_unspec#0,False,batch-051
+object-0_26306.o,udp_lib_getsockopt,udp_lib_getsockopt,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,57,invalid func unknown#2024,False,batch-051
+object-0_26631.o,loopback_xmit,loopback_xmit,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,30,program of this type cannot use helper bpf_unspec#0,False,batch-052
+object-0_26641.o,sock_fasync,sock_fasync,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,18,program of this type cannot use helper bpf_unspec#0,False,batch-052
+object-0_26675.o,netdev_core_stats_inc,netdev_core_stats_inc,rejected,other,2,load_func_info,normal,0,False,True,True,-22,0,-22,5,7,program of this type cannot use helper bpf_unspec#0,False,batch-052
+object-0_26903.o,unix_ioctl,unix_ioctl,rejected,pointer_provenance,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,40,R1 invalid mem access 'scalar',False,batch-052
+object-0_27337.o,sock_map_prog_update,sock_map_prog_update,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,27,program of this type cannot use helper bpf_unspec#0,False,batch-053
+object-0_27958.o,tcp_v4_init,tcp_v4_init,rejected,other,3,load_func_info,normal,0,False,True,True,-22,0,-22,5,23,program of this type cannot use helper bpf_unspec#0,False,batch-054
+object-0_28322.o,sock_queue_err_skb,sock_queue_err_skb,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,29,program of this type cannot use helper bpf_unspec#0,False,batch-055
+object-0_28462.o,netlink_getsockopt,netlink_getsockopt,rejected,pointer_provenance,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,97,R2 pointer arithmetic on untrusted_btf_func_or_null prohibited,False,batch-055
+object-0_28494.o,__reqsk_free,__reqsk_free,rejected,pointer_provenance,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,2,R1 invalid mem access 'scalar',False,batch-055
+object-0_28518.o,tcp_child_process,tcp_child_process,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,49,program of this type cannot use helper bpf_unspec#0,False,batch-055
+object-0_28858.o,start_xmit,start_xmit,rejected,other,9,load_func_info,normal,0,False,True,True,-22,0,-22,5,9,program of this type cannot use helper bpf_unspec#0,False,batch-056
+object-0_28875.o,sk_mc_loop,sk_mc_loop,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,3,program of this type cannot use helper bpf_unspec#0,False,batch-056
+object-0_29051.o,inet_csk_complete_hashdance,inet_csk_complete_hashdance,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,12,program of this type cannot use helper bpf_unspec#0,False,batch-056
+object-0_29053.o,sk_forced_mem_schedule,sk_forced_mem_schedule,rejected,other,2,load_func_info,normal,0,False,True,True,-22,0,-22,5,14,program of this type cannot use helper bpf_unspec#0,False,batch-056
+object-0_29070.o,inet_sk_rx_dst_set,inet_sk_rx_dst_set,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,5,program of this type cannot use helper bpf_unspec#0,False,batch-056
+object-0_29081.o,raw_getsockopt,raw_getsockopt,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,46,invalid func unknown#2024,False,batch-056
+object-0_29657.o,ip_mc_check_igmp,ip_mc_check_igmp,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,45,program of this type cannot use helper bpf_unspec#0,False,batch-057
+object-0_30085.o,rx_queue_release,rx_queue_release,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,12,program of this type cannot use helper bpf_unspec#0,False,batch-058
+object-0_30186.o,bpf_iter_fill_batch,bpf_iter_fill_batch,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,6,program of this type cannot use helper bpf_unspec#0,False,batch-058
+object-0_30235.o,bpf_iter_unix_put_batch,bpf_iter_unix_put_batch,rejected,pointer_provenance,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,10,R2 invalid mem access 'scalar',False,batch-059
+object-0_30236.o,unix_sock_destructor,unix_sock_destructor,rejected,other,2,load_func_info,normal,0,False,True,True,-22,0,-22,5,14,program of this type cannot use helper bpf_unspec#0,False,batch-059
+object-0_30603.o,m_stop.16388,m_stop.16388,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,23,program of this type cannot use helper bpf_unspec#0,False,batch-059

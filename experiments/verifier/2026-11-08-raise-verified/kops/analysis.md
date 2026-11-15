@@ -112,6 +112,41 @@ does not repair an ID that names a different function in the target graph.
 Keeping the refusal and fixing target binding is therefore supported by
 CORE's existing execution evidence as well as this independent control.
 
+### Retained native-marker refusal class, job 627
+
+The question is which definitions from the retained export's native-marker
+refusal class now pass the restored rules on will's pinned verifier base.
+The existing `verified-manifest-class` command selected the exact observed
+`program of this type cannot use helper bpf_unspec#0` diagnostic and performed
+normal verify-only loads on `0c66f6c822`. It reused the existing prepared
+objects, without a compiler change, trusted retry, image build or publication.
+
+| Observation | Result |
+| --- | --- |
+| Definitions selected from the retained manifest | 361 |
+| Entries present in its preparation and actually attempted | 252 |
+| Normally verified entries | 10 |
+| Verification-rejected entries | 239 |
+| Load infrastructure errors | 2 |
+| Incomplete result | 1 |
+| Same native-marker diagnostic after this replay | 208 |
+| Job duration | 233 seconds |
+
+[native-marker-20261115.csv](native-marker-20261115.csv) contains every attempted
+entry's status, errno and diagnostic; [native-marker-20261115.json](native-marker-20261115.json)
+retains the generated selection and actual verifier-image records. Raw logs
+remain under `raw/verified-manifest-class-kops-native-marker-20261115T005040Z/`.
+The ten admissions are a focused gain over this retained manifest's trusted
+labels. The other 109 selected definitions were absent from its prepared plan
+and receive no verdict. This is neither the complete Source-614 corpus nor
+phobos's image-matched cohort, so it does not change the official image count.
+
+The remaining common diagnostic calls for inspecting its actual native ELF
+records through the existing `kops-native-records` decoder. A verifier
+rejection remains a trusted-label candidate; infrastructure and incomplete
+results remain separate. No semantic rule follows from the helper number
+alone, and no per-function patch is justified.
+
 Historical retirement checkpoint, superseded by the restoration above: the
 operator had replaced the KOperation approach with the unmodified external kprog tool. All old-model admission gains below are withdrawn
 as current coverage claims; every historical table and raw result remains.

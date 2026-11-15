@@ -1,0 +1,20 @@
+{
+  "job": 627,
+  "scope": "retained will prepared entries selected by the manifests native-marker refusal; not the complete Source614 units or a phobos image-matched cohort",
+  "cohort": {
+    "manifest": "/workspaces/store/trees/edit-loop-native/inputs/export/manifest.json",
+    "pattern": "program of this type cannot use helper bpf_unspec#0",
+    "matched_rows": 361,
+    "selected_definitions": 361,
+    "prepared_entries": 252
+  },
+  "image": {
+    "kernel_commit": "0c66f6c822009ecd62ddeb77f64e319e3249c877",
+    "image": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+    "image_mtime_ns": 1794703109561175256,
+    "image_bytes": 5006336,
+    "vmlinux_mtime_ns": 1794703100283970600,
+    "verifier_object_mtime_ns": 1794702719851479241,
+    "image_predates_verifier_object": false
+  }
+}
