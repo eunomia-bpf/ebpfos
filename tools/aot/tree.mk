@@ -354,6 +354,14 @@ verified-worker-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) \
 	  tools/aot/test_export.py::test_export_cli_forwards_inputs_to_shared_guest_transport
 
+# Re-run one retained census batch through the current loader and report how
+# many of its planned entries reached a verdict. A batch that lost loads to the
+# guest's OOM killer is the case this exists for: CENSUS=<census> BATCH=011.
+verified-batch-control: $(IN)/exporter/image_export
+	@test -n "$(CENSUS)" && test -n "$(BATCH)" || { echo "set CENSUS=<census dir> BATCH=<label>"; exit 2; }
+	$(PYTHON) -m tools.aot.batch_control --census $(CENSUS) --batch $(BATCH) \
+	  --output $(RAW)/verified-batch-control-$(BATCH)-$$(date -u +%Y%m%dT%H%M%SZ)
+
 .PHONY: verified-aot-lifetime
 verified-aot-lifetime: native tools $(IN)/exporter/image_export
 	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
