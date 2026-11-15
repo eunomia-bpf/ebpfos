@@ -71,9 +71,13 @@ def execute(tree, output, image, config, seconds, files, script, sampled=False, 
     output.mkdir(parents=True, exist_ok=True)
     subprocess.run(['bash', '-n'], input=script, text=True, check=True)
     (output/'launch.sh').write_text(script)
+    boot_image = tree/'inputs'/(image+'.bzImage')
+    boot_stat = boot_image.stat()
     (output/'configuration.json').write_text(json.dumps(dict(
         requested_rung=json.loads((tree/'inputs/measurement.json').read_text()).get('measurement_rung'),
-        requested_kernel_config=(tree/'kernel.config').read_text()), indent=2)+'\n')
+        requested_kernel_config=(tree/'kernel.config').read_text(),
+        selected_boot_image=dict(path=str(boot_image), bytes=boot_stat.st_size,
+                                 mtime_ns=boot_stat.st_mtime_ns)), indent=2)+'\n')
     record_inputs(tree, output, config['host_cpus'], extra=(HERE/'config.json', Path(__file__), *files.values()))
     stop, started = threading.Event(), threading.Event()
     rips, pinned = [], []
