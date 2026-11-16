@@ -29,7 +29,8 @@ kops-subset:
 .PHONY: kops-definition-subset
 kops-definition-subset:
 	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py --tree $(T) \
-	  --assembly-group $(KOPS_OPERATION_INPUTS) --assembly-native-family $(KOPS_NATIVE_FAMILY) \
+	  --assembly-group $(KOPS_OPERATION_INPUTS) $(if $(KOPS_NATIVE_FAMILY),--assembly-native-family $(KOPS_NATIVE_FAMILY)) \
+	  $(if $(KOPS_ERROR_CLASS),--assembly-error-class $(KOPS_ERROR_CLASS)) \
 	  --baseline $(KOPS_COMPARE_BASELINE) $(if $(KOPS_DIAGNOSTIC),--assembly-diagnostic "$(KOPS_DIAGNOSTIC)") \
 	  $(if $(KOPS_REPREPARE),--assembly-reprepare) \
 	  $(if $(KOPS_COLLECT_ONLY),--assembly-collect-only) \

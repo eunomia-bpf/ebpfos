@@ -108,7 +108,8 @@ def aot_lifetime(tree, output):
 
 def assembly_group(tree, output, report, baseline, opcode, requires=None, reprepare=False, prepared=None,
                    memory_mib=2048, load_jobs=0, native_family=None, diagnostic=None, collect_only=False,
-                   baseline_cohort=False, batch_size=512, load_cpu_seconds=60, timeout_seconds=1200):
+                   baseline_cohort=False, batch_size=512, load_cpu_seconds=60, timeout_seconds=1200,
+                   error_class=None):
     """Reverify a complete source-opcode family using retained prepared objects."""
     from tools.aot.prepare import pool_labels
     output.mkdir(parents=True, exist_ok=True)
@@ -117,12 +118,14 @@ def assembly_group(tree, output, report, baseline, opcode, requires=None, reprep
     opcode_pattern=re.compile(opcode[3:]) if opcode.startswith('re:') else None
     required=set(requires.split(',')) if requires else set()
     before={row['function']:row for row in csv.DictReader((baseline/'entries.csv').open())}
-    if native_family:
+    if error_class:
+        selected={name for name,row in before.items() if row.get('first_error_class')==error_class}
+    elif native_family:
         for page in sorted(report.glob('records*.csv')):
             for row in csv.DictReader(page.open()):
                 if native_family in row['machine_mnemonics'].split('; '):
                     selected.add(row['function'])
-    for page in (() if native_family else sorted(report.glob('definitions*.csv'))):
+    for page in (() if native_family or error_class else sorted(report.glob('definitions*.csv'))):
         for row in csv.DictReader(page.open()):
             present=set(row['mc_opcodes'].split('; ')) if row['mc_opcodes'] else set()
             complete=(all(opcode_pattern.fullmatch(item) for item in present)
@@ -149,6 +152,13 @@ def assembly_group(tree, output, report, baseline, opcode, requires=None, reprep
     files = json.loads((source/'files.json').read_text())
     lines = [line for line in Path(files['image.tsv']).read_text().splitlines()
              if line.split('\t')[2] in selected]
+    unmapped=sorted(selected-{line.split('\t')[2] for line in lines})
+    missing=[dict(function=name,before=before.get(name,{}).get('status','absent'),
+                  after='unmapped',first_diagnostic='definition absent from current prepared manifest')
+             for name in unmapped]
+    with (output/'unmapped-definitions.csv').open('w') as stream:
+        writer=csv.DictWriter(stream,['function','before','after','first_diagnostic'],lineterminator='\n')
+        writer.writeheader();writer.writerows(missing)
     (output/'image.tsv').write_text(''.join(line+'\n' for line in lines))
     required_files={field for line in lines for field in (line.split('\t')[0],line.split('\t')[4])}
     required_files.add('field-authority.tsv')
@@ -162,6 +172,7 @@ def assembly_group(tree, output, report, baseline, opcode, requires=None, reprep
         native_family=native_family,diagnostic=diagnostic,baseline_cohort=baseline_cohort,
         batch_size=batch_size,memory_mib=memory_mib,load_jobs=load_jobs,
         load_cpu_seconds=load_cpu_seconds,timeout_seconds=timeout_seconds,
+        selection_error_class=error_class,unmapped_definitions=len(unmapped),
         selected_definitions=len(selected), prepared_entries=len(lines)), indent=2)+'\n')
     if collect_only:
         # Read both retained single-guest runs and current batched runs.
@@ -194,6 +205,7 @@ def assembly_group(tree, output, report, baseline, opcode, requires=None, reprep
         writer=csv.DictWriter(stream,['function','before','after','first_diagnostic'],lineterminator='\n');writer.writeheader()
         writer.writerows(dict(function=row['function'],before=before.get(row['function'],{}).get('status','absent'),
                               after=row['status'],first_diagnostic=row['first_diagnostic']) for row in after)
+        writer.writerows(missing)
     print('Focused '+(native_family or opcode)+' admissions:',sum(row['status']=='verified' for row in after),'/',len(after),flush=True)
 
 
@@ -1109,6 +1121,7 @@ def main():
     parser.add_argument('--assembly-timeout-seconds', type=int, default=1200)
     parser.add_argument('--assembly-native-family', help='actual instruction-record family for a whole-definition census batch')
     parser.add_argument('--assembly-diagnostic', help='recorded first refusal to isolate within that family')
+    parser.add_argument('--assembly-error-class', help='select the entire baseline refusal class across instruction families')
     parser.add_argument('--assembly-collect-only', action='store_true', help='summarize saved whole-definition verdict rows without another load')
     parser.add_argument('--assembly-baseline-cohort', action='store_true', help='repeat the baseline cohort including its previously accepted definitions')
     parser.add_argument('--kops-controls', action='store_true')
@@ -1132,7 +1145,8 @@ def main():
                        args.assembly_prepared.resolve() if args.assembly_prepared else None,
                        args.assembly_memory_mib,args.assembly_load_jobs,args.assembly_native_family,args.assembly_diagnostic,
                        args.assembly_collect_only,args.assembly_baseline_cohort,
-                       args.assembly_batch_size,args.assembly_load_cpu_seconds,args.assembly_timeout_seconds)
+                       args.assembly_batch_size,args.assembly_load_cpu_seconds,args.assembly_timeout_seconds,
+                       args.assembly_error_class)
         return
     if args.kops_controls:
         kops_controls(args.tree.resolve(),args.output.resolve(),args.kops_family)
