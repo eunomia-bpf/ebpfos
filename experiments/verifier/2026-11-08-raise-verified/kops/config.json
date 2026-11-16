@@ -87,7 +87,16 @@
     "descriptor_lifetime_crash_source": "b013e4a4da",
     "descriptor_lifetime_crash_steps": "raw/steps-kops-descriptor-lifetime-crash-repair-20261116",
     "descriptor_lifetime_crash_baseline_job": 859,
+    "descriptor_lifetime_crash_job_status": "failed_resource_control",
+    "descriptor_lifetime_crash_observed_oops": 0,
+    "descriptor_lifetime_crash_batch_rows": 2016,
+    "descriptor_lifetime_crash_batch_verified": 1234,
+    "descriptor_lifetime_crash_batch_oom_events": 26,
+    "descriptor_lifetime_crash_native_mtime_ns": 1794866885967756724,
     "register_dispatch_source": "fd21acc987",
+    "register_dispatch_shared_job": 869,
+    "register_dispatch_shared_source": "38ac8d03bc",
+    "register_dispatch_shared_output": "raw/kops-register-observations-shared-register-dispatch-stack-aliases-20261116",
     "stack_lifetime_oracle_sources": [
       "kprog/formal/oracles/test_x86_mov_route_host.c",
       "kprog/formal/oracles/test_invocation_stack_host.c"
