@@ -1906,3 +1906,29 @@ Conclusion: the image's largest recoverable class is still `pointer_provenance`
 (2,554), and the cheapest-to-diagnose class is `register_initialization` (1,770
 over 7 causes). Ordering by refused definitions is now possible on the whole
 image rather than on one class.
+
+### The 3,163 ENOENT entries were a concurrent-writer race
+
+The section above leaves 3,163 entries with `load_error` -2 (ENOENT) and cannot
+date the loss from prepared-object mtimes. The batch `files.json` does date it.
+Each batch names every object's prepared path; sampling the first 40 such entries
+of `batch-000` and comparing that path's mtime with the mtime of the batch's own
+`objects/verifications.json` (11-15 11:56) puts all 40 objects **after** the
+batch ran — the object at the named path was replaced while or after that batch
+loaded it. Batch-level counts and run times agree: `batch-000` 203 of 2,016,
+`batch-002` 251 of 2,020 (12:04), `batch-009` 134 of 2,005 (13:48) — every batch
+that overlapped a packaging pass carries the class, and the count per batch is
+the share of its objects that pass rewrote.
+
+The cause is the one job 832 was resubmitted to remove: a second writer
+(`tools.aot.census --output inputs/prepared`) repackaging the same tree while the
+first census loaded from it. `verified-census: verified-inputs` orders packaging
+before the census inside one job, so the ordering holds only while exactly one
+job touches the tree.
+
+Consequence for the published count: 3,163 entries are unknown, not refused, and
+they are unknown because of the harness, not the verifier. They are a floor
+under both the verified count and the refusal table, in either direction —
+whichever verdict those definitions would have had is simply absent. Job 832
+runs as the only writer, so its census gives these entries a verdict instead of
+an ENOENT; that is the check that closes this finding.
