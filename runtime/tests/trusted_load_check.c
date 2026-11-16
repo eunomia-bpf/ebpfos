@@ -137,7 +137,7 @@ static void check_instruction_preservation(void)
   * proof service, but has no descriptor mask. It must still clobber ARG6. */
  struct btf *vmlinux=btf__load_vmlinux_btf();
  check("ordinary_native_btf",vmlinux && !libbpf_get_error(vmlinux));
- int native_id=btf__find_by_name_kind(vmlinux,"ktime_get_ns",BTF_KIND_FUNC);
+ int native_id=btf__find_by_name_kind(vmlinux,"native_sched_clock",BTF_KIND_FUNC);
  check("ordinary_native_function",native_id>0);
  helper_code[1].src_reg=BPF_PSEUDO_KFUNC_CALL;
  helper_code[1].imm=native_id;
