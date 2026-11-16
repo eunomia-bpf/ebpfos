@@ -403,7 +403,7 @@ def operation_observations(tree, inputs, output, *, family='mov-gs'):
                           scope='concrete GPR observations, not a universal KOperation proof')), flush=True)
 
 
-def run_operation_observer(tree,output,*,subject,workers=1,oracle_sources=()):
+def run_operation_observer(tree,output,*,subject,workers=1,oracle_sources=(),bpf_model=None):
     """Compile the shared observation fixture and retain its real guest run."""
     from tools.kvm_guest import guest
     build = tree/'build/tools/kprog'
@@ -413,6 +413,10 @@ def run_operation_observer(tree,output,*,subject,workers=1,oracle_sources=()):
     command = ['cc', '-O1', '-static', '-I'+str(build), '-I'+str(PREFIX/'vendor/libbpf/src'),
                '-I'+str(PREFIX/'vendor/libbpf/include/uapi'), str(source), str(build/'segment.S'),
                '-o', str(build/'segment-control')]
+    if bpf_model:
+        root=Path(__file__).resolve().parents[3]
+        command += ['-I'+str(root/'kernel/tools/lib'),
+                    str(tree/'build/tools/bpf/bpftool/libbpf/libbpf.a'),'-lelf','-lz','-lzstd']
     programs=[]
     if oracle_sources:
         for index,source in enumerate(oracle_sources):
@@ -429,11 +433,30 @@ def run_operation_observer(tree,output,*,subject,workers=1,oracle_sources=()):
         (output/(stem+'.json')).write_text(json.dumps(command)+'\n')
         with (output/(stem+'.log')).open('wb') as log:
             subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, check=True)
-    with ThreadPoolExecutor(max_workers=min(workers,len(programs))) as pool:
+    def compile_model():
+        with gzip.open(output/'model.bpf.c.gz','wb') as stream:
+            stream.write(bpf_model.read_bytes())
+        command=['clang-18','-target','bpf','-mcpu=v3','-O2','-g','-ffreestanding',
+                 '-I'+str(build),'-I'+str(PREFIX/'vendor/libbpf/src'),
+                 '-I'+str(PREFIX/'vendor/libbpf/include/uapi'),'-I/usr/include/x86_64-linux-gnu',
+                 '-c',str(bpf_model),'-o',str(build/'register-model.o')]
+        (output/'model-build.json').write_text(json.dumps(command)+'\n')
+        with (output/'model-build.log').open('wb') as log:
+            subprocess.run(command,stdout=log,stderr=subprocess.STDOUT,check=True)
+        with gzip.open(output/'model.o.gz','wb') as stream:
+            stream.write((build/'register-model.o').read_bytes())
+    with ThreadPoolExecutor(max_workers=min(workers,len(programs)+bool(bpf_model))) as pool:
+        model=pool.submit(compile_model) if bpf_model else None
         list(pool.map(compile_program,programs))
+        if model:
+            model.result()
     files={key:binary for key,binary,_ in programs}
     script='/check > /output/check.csv 2> /output/check.stderr\necho $? > /output/check.rc\n'
-    if oracle_sources:
+    if bpf_model:
+        files['model.o']=build/'register-model.o'
+        script=f'/check --bpf-observer {workers} > /output/controller.stdout 2> /output/controller.stderr\n'
+        script+='echo $? > /output/check.rc\n'
+    elif oracle_sources:
         script=''.join(f'/{key} > /output/{key}.txt 2> /output/{key}.stderr &\npid_{index}=$!\n'
                        for index,(key,_,_) in enumerate(programs))
         script+='result=0\n'+''.join(f'wait "$pid_{index}" || result=1\n' for index in range(len(programs)))
@@ -453,7 +476,7 @@ def run_operation_observer(tree,output,*,subject,workers=1,oracle_sources=()):
         raise RuntimeError(subject+' observation control failed: '+status)
 
 
-def register_observations(tree,output,jobs,*,stack_aliases=False,dispatch=False):
+def register_observations(tree,output,jobs,*,stack_aliases=False,dispatch=False,bpf=False):
     """Compare the actual C register-width adapter with processor MOVs."""
     from tools.aot.export import csv_rows
     fidelity=fidelity_module()
@@ -470,11 +493,20 @@ def register_observations(tree,output,jobs,*,stack_aliases=False,dispatch=False)
               for src,dshift,sshift in ((dst,8,8),((dst+1)%4,8,8),(dst,8,0),(dst,0,8))]
     code=[f'#include "{PREFIX}/kprog/fidelity/driver.h"',
           '#define X86_SIM_ENABLE_STACK 1',f'#include "{PREFIX}/kprog/x86/x86_sim_local_bpf.h"',
-          'extern uint64_t native_stack_base;',
+          '#ifdef KOPS_MODEL_BPF',
+          '#define native_stack_base (((struct model_observation *)s)->native_base)',
+          '#undef X86_SIM_L_ENTRY_STACK_BASE',
+          '#define X86_SIM_L_ENTRY_STACK_BASE() native_stack_base',
+          '#undef X86_SIM_L_UNSPECIFIED', '#define X86_SIM_L_UNSPECIFIED() 0ULL',
+          '#else', 'extern uint64_t native_stack_base;', '#endif',
           'struct kprog_code_relation {unsigned reg;uint64_t token;const unsigned char *address;};']
+    if bpf:
+        code += ['#define KOPS_REGISTER_BPF 1',
+                 'struct register_arguments { uint32_t destination,input,width,aux; };',
+                 'struct model_observation { struct state state; uint64_t native_base; struct register_arguments args; };']
     if dispatch:
-        code += ['unsigned long native_lab_entry_input(unsigned int kind) {',
-                 'return kind==NATIVE_LAB_INPUT_SP ? native_stack_base : 0;', '}']
+        code += ['#ifndef KOPS_MODEL_BPF','unsigned long native_lab_entry_input(unsigned int kind) {',
+                 'return kind==NATIVE_LAB_INPUT_SP ? native_stack_base : 0;', '}','#endif']
     assembly=['.intel_syntax noprefix','.text']
     metadata=[]
     for index,(width,dst,src,dshift,sshift) in enumerate(forms):
@@ -522,7 +554,6 @@ def register_observations(tree,output,jobs,*,stack_aliases=False,dispatch=False)
             adapter += ['s->flags=(s->flags&~UINT64_C(0x8d5))|'+
                      '|'.join(f'((uint64_t)__x86_{flag}<<{bit})' for flag,bit in flags)+';',
                      's->vec[0]=__x86_xmm0_lo; s->vec[1]=__x86_xmm0_hi;']
-        code.append(f'extern void native_{index}(struct state *);')
         if dispatch:
             # One full macro expansion serves every operand tuple. Keep the
             # adapter out of line so the host compiler cannot duplicate its
@@ -531,25 +562,50 @@ def register_observations(tree,output,jobs,*,stack_aliases=False,dispatch=False)
                 code += ['static __attribute__((noinline)) void sim_dispatch(struct state *s,',
                          'unsigned destination,unsigned input,unsigned width,unsigned aux) {',
                          *adapter,'}']
-            code += [f'static void sim_{index}(struct state *s) {{',
-                     f'sim_dispatch(s,{dst},{src},X86_WIDTH_{width},{(dshift<<8)|(sshift<<16)});','}']
+            simulation=[f'sim_dispatch(s,{dst},{src},X86_WIDTH_{width},{(dshift<<8)|(sshift<<16)});']
         else:
-            code += [f'static void sim_{index}(struct state *s) {{',*adapter,'}']
+            simulation=adapter
+        code += ['#ifndef KOPS_MODEL_BPF',f'extern void native_{index}(struct state *);',
+                 f'static void sim_{index}(struct state *s) {{',*simulation,'}','#endif']
         metadata.append(dict(form=index,width=width,destination=dst,source=src,
                              destination_shift=dshift,source_shift=sshift,native_bytes=list(octets),
                              entry_kind='stack-aliases' if stack_aliases else 'scalar',
                              adapter_path='dispatcher' if dispatch else 'width-macros',
                              stack_offsets=offsets if stack_aliases else None))
-    code += ['const struct form forms[] = {']
+    code += ['#ifndef KOPS_MODEL_BPF','const struct form forms[] = {']
     code += [f'{{"","",native_{i},sim_{i},0,64,0,4,0,0}},' for i in range(len(forms))]
     code += ['};','const unsigned form_count=sizeof(forms)/sizeof(forms[0]);',
              f'const struct kprog_code_relation code_relations[{len(forms)}] = {{0}};']
+    if bpf:
+        code += ['const struct register_arguments model_arguments[] = {']
+        code += [f'{{{dst},{src},X86_WIDTH_{width},{(dshift<<8)|(sshift<<16)}}},'
+                 for width,dst,src,dshift,sshift in forms]
+        code += ['};']
+    code += ['#endif']
     assembly.append('.section .note.GNU-stack,"",@progbits')
     (build/'kprog-operations.h').write_text('\n'.join(code)+'\n')
     (build/'segment.S').write_text('\n'.join(assembly)+'\n')
     (output/'forms.json').write_text(json.dumps(metadata,indent=2)+'\n')
+    bpf_model=None
+    if bpf:
+        bpf_model=build/'register-model.bpf.c'
+        bpf_model.write_text('''#define KOPS_MODEL_BPF 1
+#include "kprog-operations.h"
+struct {
+ __uint(type,BPF_MAP_TYPE_ARRAY); __uint(max_entries,4);
+ __type(key,__u32); __type(value,struct model_observation);
+} observations SEC(".maps");
+SEC("socket") int observe_registers(struct __sk_buff *ctx) {
+ __u32 key=ctx->mark;
+ struct model_observation *input=bpf_map_lookup_elem(&observations,&key);
+ if (!input) return 0;
+ sim_dispatch(&input->state,input->args.destination,input->args.input,input->args.width,input->args.aux);
+ return 0;
+}
+char LICENSE[] SEC("license")="GPL";
+''')
     workers=min(4,max(1,jobs))
-    run_operation_observer(tree,output,subject='kprog scalar register/frame adapter',workers=workers)
+    run_operation_observer(tree,output,subject='kprog scalar register/frame adapter',workers=workers,bpf_model=bpf_model)
     paths=([output/f'run/check-{index}.csv.gz' for index in range(workers)] if workers>1 else
            [output/'run/check.csv.gz'])
     rows=[row for path in paths for row in csv_rows(path)]
@@ -558,6 +614,8 @@ def register_observations(tree,output,jobs,*,stack_aliases=False,dispatch=False)
                  entry_kind='stack-aliases' if stack_aliases else 'scalar',
                  adapter_path='dispatcher' if dispatch else 'width-macros',
                  adapter_expansions=1 if dispatch else len(forms),
+                 bpf_execution=bpf,
+                 bpf_mismatches=sum(int(row.get('bpf_mismatches',0)) for row in rows) if bpf else None,
                  scope='bounded processor/C-adapter comparison for scalar register writes; '
                        'all GPRs/flags/modeled XMM0/caller stack; SP is relative to the observed native base; '
                        'not an entry ABI, private-stack/helper-effect or whole-definition proof')
@@ -1418,6 +1476,7 @@ def main():
     parser.add_argument('--register-observations', action='store_true', help='processor/C-adapter controls for scalar widths, aliases and SP conversion')
     parser.add_argument('--register-stack-aliases', action='store_true', help='seed MOV inputs with actual native-SP offsets and private-arena STACK tags')
     parser.add_argument('--register-dispatch', action='store_true', help='run the full MOV dispatcher, including provenance/SP routes and observed flags/vector state')
+    parser.add_argument('--register-bpf', action='store_true', help='also compare a normal-load BPF build of the shared adapter using the observed native base')
     parser.add_argument('--oracle-observations', type=Path, nargs='+', help='run existing upstream C oracle sources concurrently in the observation guest')
     parser.add_argument('--operation-family', type=Path, help='actual record inventory for a per-definition proof table')
     parser.add_argument('--proof-results', type=Path, help='retained complete kprog model load results')
@@ -1455,7 +1514,7 @@ def main():
         return
     if args.register_observations:
         register_observations(args.tree,args.output,args.jobs,stack_aliases=args.register_stack_aliases,
-                              dispatch=args.register_dispatch)
+                              dispatch=args.register_dispatch or args.register_bpf,bpf=args.register_bpf)
         return
     if args.ud2_observations:
         ud2_observations(args.tree,args.ud2_observations,args.output)

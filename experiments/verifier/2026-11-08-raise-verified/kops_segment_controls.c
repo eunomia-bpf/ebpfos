@@ -11,6 +11,54 @@
 
 uint64_t native_stack_base;
 
+#ifdef KOPS_REGISTER_BPF
+#include <bpf/libbpf.h>
+#include <sys/wait.h>
+static struct bpf_object *model_object;
+static int model_program, model_map;
+
+static int load_model(void)
+{
+	char log[1<<20] = {};
+	struct bpf_object_open_opts options = {.sz=sizeof(options),
+		.kernel_log_buf=log,.kernel_log_size=sizeof(log),.kernel_log_level=2};
+	model_object=bpf_object__open_file("/model.o",&options);
+	if (libbpf_get_error(model_object)) return 1;
+	int result=bpf_object__load(model_object);
+	FILE *out=fopen("/output/model-load.log","w");
+	if (!out) return 1;
+	fputs(log,out);fclose(out);
+	if (result) return 1;
+	struct bpf_program *program=bpf_object__find_program_by_name(model_object,"observe_registers");
+	struct bpf_map *map=bpf_object__find_map_by_name(model_object,"observations");
+	if (!program || !map) return 1;
+	model_program=bpf_program__fd(program);model_map=bpf_map__fd(map);
+	struct bpf_prog_info info={};
+	union bpf_attr attr={.info={.bpf_fd=model_program,.info_len=sizeof(info),.info=(uintptr_t)&info}};
+	if (syscall(__NR_bpf,BPF_OBJ_GET_INFO_BY_FD,&attr,sizeof(attr))) return 1;
+	out=fopen("/output/model-info.json","w");if(!out)return 1;
+	fprintf(out,"{\"normal_load\":true,\"flags\":%u,\"bpf_instructions\":%u,\"jit_bytes\":%u}\n",
+		bpf_program__flags(program),info.xlated_prog_len/8,info.jited_prog_len);
+	fclose(out);
+	return 0;
+}
+
+static int execute_model(unsigned key, unsigned form, const struct state *input,
+			 struct state *output)
+{
+	struct model_observation value={.state=*input,.native_base=native_stack_base,
+		.args=model_arguments[form]};
+	union bpf_attr map={.map_fd=model_map,.key=(uintptr_t)&key,.value=(uintptr_t)&value,.flags=BPF_ANY};
+	if (syscall(__NR_bpf,BPF_MAP_UPDATE_ELEM,&map,sizeof(map))) return -1;
+	unsigned char packet[64]={};struct __sk_buff context={.mark=key};
+	union bpf_attr run={.test={.prog_fd=model_program,.data_size_in=sizeof(packet),
+		.data_in=(uintptr_t)packet,.ctx_size_in=sizeof(context),.ctx_in=(uintptr_t)&context,.repeat=1}};
+	if (syscall(__NR_bpf,BPF_PROG_TEST_RUN,&run,sizeof(run))) return -1;
+	if (syscall(__NR_bpf,BPF_MAP_LOOKUP_ELEM,&map,sizeof(map))) return -1;
+	*output=value.state;return 0;
+}
+#endif
+
 #ifdef KOPS_UD2_OBSERVER
 #include <signal.h>
 #include <ucontext.h>
@@ -49,6 +97,32 @@ static void capture_ud2(int signal, siginfo_t *info, void *context)
 
 int main(int argc, char **argv)
 {
+#ifdef KOPS_REGISTER_BPF
+	if (argc==3 && !strcmp(argv[1],"--bpf-observer")) {
+		unsigned workers=strtoul(argv[2],NULL,10);
+		if (!workers || workers>4 || load_model()) return 1;
+		pid_t children[4];
+		for(unsigned index=0;index<workers;index++) {
+			children[index]=fork();
+			if(children[index]<0)return 1;
+			if(!children[index]) {
+				char path[96],first[16],stride[16];
+				snprintf(path,sizeof(path),"/output/check-%u.csv",index);
+				if(!freopen(path,"w",stdout))_exit(2);
+				snprintf(first,sizeof(first),"%u",index);snprintf(stride,sizeof(stride),"%u",workers);
+				char *arguments[]={argv[0],first,stride,NULL};
+				int result=main(3,arguments);fflush(stdout);_exit(result);
+			}
+		}
+		int result=0;
+		for(unsigned index=0;index<workers;index++) {
+			int status;
+			if(waitpid(children[index],&status,0)!=children[index] ||
+			   !WIFEXITED(status) || WEXITSTATUS(status))result=1;
+		}
+		bpf_object__close(model_object);return result;
+	}
+#endif
 	unsigned long old_gs;
 	unsigned failures = 0;
 	unsigned first = 0, stride = 1;
@@ -77,10 +151,17 @@ int main(int argc, char **argv)
 		fprintf(frames, ",r%u", reg);
 	fputc('\n', frames);
 #endif
-	puts("form,gs_base,cases,mismatches,code_relation_cases");
+	puts("form,gs_base,cases,mismatches,code_relation_cases"
+#ifdef KOPS_REGISTER_BPF
+	     ",bpf_mismatches"
+#endif
+	);
 	for (unsigned form = first; form < form_count; form += stride) {
 		for (unsigned gs = 0; gs <= 32; gs += 32) {
 			unsigned mismatches = 0, relation_cases = 0;
+#ifdef KOPS_REGISTER_BPF
+			unsigned bpf_mismatches=0;
+#endif
 			for (unsigned sample = 0; sample < 16; sample++) {
 				uint64_t memory[32];
 				struct state native = {}, sim;
@@ -98,6 +179,9 @@ int main(int argc, char **argv)
 					memcpy(native.stack, memory + 2, sizeof(native.stack));
 				}
 				sim = native;
+#ifdef KOPS_REGISTER_BPF
+				struct state input=sim, bpf;
+#endif
 #ifdef KOPS_UD2_OBSERVER
 				fault_seen = 0;
 #endif
@@ -107,6 +191,13 @@ int main(int argc, char **argv)
 				forms[form].sim(&sim);
 				if (syscall(SYS_arch_prctl, ARCH_SET_GS, old_gs))
 					return 2;
+#ifdef KOPS_REGISTER_BPF
+				if(execute_model(first,form,&input,&bpf)) {
+					perror("execute BPF register adapter");return 2;
+				}
+				unsigned different=memcmp(&native,&bpf,sizeof(native))!=0;
+				bpf_mismatches+=different;mismatches+=different;
+#endif
 				if (forms[form].mode == 5) {
 #ifdef KOPS_UD2_OBSERVER
 					/* #UD delivery adds RF to the saved frame, not to the ISA step. */
@@ -147,7 +238,11 @@ int main(int argc, char **argv)
 					mismatches += memcmp(native.r, sim.r, sizeof(native.r)) != 0;
 				}
 			}
-			printf("%u,%u,16,%u,%u\n", form, gs, mismatches, relation_cases);
+			printf("%u,%u,16,%u,%u", form, gs, mismatches, relation_cases);
+#ifdef KOPS_REGISTER_BPF
+			printf(",%u",bpf_mismatches);
+#endif
+			putchar('\n');
 			/* GS=0 is the control; nonzero GS witnesses the lost address input. */
 			failures += gs && forms[form].mode == 1 ? mismatches != 16 : mismatches != 0;
 		}

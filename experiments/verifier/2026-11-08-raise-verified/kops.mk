@@ -440,6 +440,7 @@ kops-register-observations:
 	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) --register-observations \
 	  $(if $(KOPS_REGISTER_STACK_ALIASES),--register-stack-aliases) \
 	  $(if $(KOPS_REGISTER_DISPATCH),--register-dispatch) \
+	  $(if $(KOPS_REGISTER_BPF),--register-bpf) \
 	  --output $(RAW)/kops-register-observations-$(KOPS_RUN)
 
 kops-lea-self-observations:

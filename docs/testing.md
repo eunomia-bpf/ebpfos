@@ -375,6 +375,11 @@ materialization and tag dropping on partial writes without a guessed base.
 `KOPS_REGISTER_DISPATCH=1` sends the same operand matrix through the complete
 MOV dispatcher, including full-width provenance copies and SP rebinding;
 it also seeds and observes the adapter's six arithmetic flags and XMM0.
+`KOPS_REGISTER_BPF=1` compiles that same shared body as a normal socket BPF
+program and compares its map output with the processor as well. One load is
+shared by four forked workers, each with a distinct map key and its observed
+native SP supplied explicitly. Fixed fresh fixture values and this supplied
+coordinate do not establish a production entry or memory-authority certificate.
 `kops-oracle-observations KOPS_ORACLE_SOURCES="..."` compiles existing upstream
 C oracle sources in parallel and executes them concurrently in the same
 observation guest, retaining each build command, output and exit status.
