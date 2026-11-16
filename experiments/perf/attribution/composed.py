@@ -113,10 +113,16 @@ say packages-merged
                 # its published arm with no live publication, and `publish`
                 # took 0.000 s).
                 lines.append('$bb cut -d" " -f1 /proc/uptime > /output/pub-start-%d' % index)
-                lines.append('$bb rm -f /output/unpub-%d' % index)
+                # The held command blocks on a FIFO read, so it takes no CPU
+                # while the window runs. A poll loop was used first and its
+                # 50 ms wakeup stole a slice often enough to move `socket`
+                # (a 40 ms window) in 4 of 8 pairs of job 1199 and 5 of 8 of
+                # 1203, in both arm orders, while control stayed flat.
+                lines.append('$bb rm -f /tmp/gate-%d' % index)
+                lines.append('$bb mkfifo /tmp/gate-%d' % index)
                 lines.append('( cd /changed && /image-link --result /output/pub-%d.json '
                              '--jit-metadata --cgroup /sys/fs/cgroup/target image.tsv '
-                             '-- $bb sh -c "while [ ! -f /output/unpub-%d ]; do $bb usleep 50000; done" '
+                             '-- $bb sh -c "read x < /tmp/gate-%d" '
                              ') > /output/pub-%d.log 2>&1 &' % (index, index, index))
                 # The publication ends when the loader reports the link live,
                 # not when the shell spawned it.
@@ -140,7 +146,7 @@ say packages-merged
             if arm == 'published':
                 # Release the held loader; its own exit detaches the link.
                 lines.append('$bb cut -d" " -f1 /proc/uptime > /output/unpub-start-%d' % index)
-                lines.append('$bb touch /output/unpub-%d' % index)
+                lines.append('$bb printf x > /tmp/gate-%d' % index)
                 lines.append('wait')
                 lines.append('$bb cut -d" " -f1 /proc/uptime > /output/unpub-end-%d' % index)
     lines.append('say done\n')
