@@ -641,13 +641,14 @@ def model_observations(tree, inputs, output, *, opcode_only=False, linked=False,
         obj = build/(('linked_'+family_name+'_'+str(index)) if linked else name)
         obj = obj.with_suffix('.o')
         instructions = [] if linked else encoder.parse_asm_text(Path(form['assembly']).read_text())
-        if linked and entry == 'socket-scalar-choice':
+        if linked and entry in ('socket-scalar-choice','socket-scalar-all'):
             original = Path(form['source'])
             body,functions,end,rodata = encoder.parse_proof_object_program('operation',original.parent)
             prelude = Path(__file__).resolve().parents[3]/'experiments/verifier/2026-11-08-raise-verified/kprog-scalar-choice-entry.h'
             source = build/('linked_'+family_name+'_'+str(index)+'_scalar_choice.bpf.c')
+            prefix = '#define KPROG_SCALAR_ENTRY_ALL_GPRS 1\n' if entry=='socket-scalar-all' else ''
             source.write_text(encoder.render_program(name,body,functions,kind='raw',program_section='socket',
-                exit_addr=end,rodata16=rodata,source_prelude=prelude.read_text()))
+                exit_addr=end,rodata16=rodata,source_prelude=prefix+prelude.read_text()))
             obj = build/('linked_'+family_name+'_'+str(index)+'_scalar_choice.o')
         elif not linked and opcode_only:
             lines = [f'#include "{PREFIX}/kprog/x86/x86_sim_local_bpf.h"',
@@ -1273,7 +1274,7 @@ def main():
     parser.add_argument('--fault-observations', type=Path, help='actual UD2 records for a complete kprog model load')
     parser.add_argument('--linked-model-observations', type=Path, help='actual linked proof programs for a normal model load')
     parser.add_argument('--model-load-jobs', type=int, default=1, help='concurrent proof-model loads inside the two-GiB guest')
-    parser.add_argument('--model-entry', choices=['private','socket-scalar-choice'], default='private',
+    parser.add_argument('--model-entry', choices=['private','socket-scalar-choice','socket-scalar-all'], default='private',
                         help='proof-only input ABI; socket scalar choices are a compatibility probe, not native entry certification')
     parser.add_argument('--fault-fragment', action='store_true', help='use the operand-free opcode wrapper without entry-state observers')
     parser.add_argument('--ud2-contexts', type=Path, help='actual UD2 records for Linux bug-table context reporting')
