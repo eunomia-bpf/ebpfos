@@ -109,3 +109,39 @@ class GuestLifecycle(unittest.TestCase):
             finally:
                 if child.poll() is None:
                     child.kill(); child.wait()
+
+    def test_watcher_ends_a_talking_guest_when_a_foreign_owner_ends(self):
+        """The watcher watches the owner it is given, not only its own parent.
+
+        A launcher link that forks clears the parent-death signal it inherited,
+        and a queue kill takes the owner while a link of the chain stays
+        alive, so a guest that keeps talking held its 6 GiB to the full
+        silence allowance (1075, 1141 and 1208, for up to forty minutes).
+        """
+        from tools.kvm_guest import console_watch
+        with tempfile.TemporaryDirectory() as tmp:
+            pidfile = Path(tmp) / 'pid'
+            # A foreign owner: not this process, not its parent, and it outlives
+            # nothing else here. The guest never falls silent, so only the owner
+            # check can end it.
+            owner = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)'])
+            code = ('import os,time\n'
+                    f'open({str(pidfile)!r},"w").write(str(os.getpid())+chr(10))\n'
+                    'while True:\n'
+                    ' os.write(1,b".");time.sleep(.1)\n')
+            result = {}
+            import threading
+            watcher = threading.Thread(target=lambda: result.setdefault(
+                'rc', console_watch([sys.executable, '-c', code], 60, owner=owner.pid)), daemon=True)
+            watcher.start()
+            try:
+                until(lambda: pid_record_ready(pidfile))
+                guest = int(pidfile.read_text())
+                assert alive(guest)
+                owner.kill(); owner.wait(timeout=5)
+                until(lambda: not alive(guest), seconds=5)
+                watcher.join(timeout=5)
+                self.assertEqual(result.get('rc'), 137)
+            finally:
+                if owner.poll() is None:
+                    owner.kill(); owner.wait()

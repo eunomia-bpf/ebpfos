@@ -29,7 +29,7 @@ def owned_exec(parent, argv, *, direct=False, idle=None):
     if os.getppid() != original:
         raise RuntimeError('guest controller exited while establishing ownership')
     if idle is not None:
-        raise SystemExit(console_watch(argv, idle))
+        raise SystemExit(console_watch(argv, idle, owner=parent))
     if not direct and Path(argv[0]).name == 'qemu-system-x86_64':
         sys.path.insert(0,str(Path(__file__).resolve().parent))
         if __package__:
@@ -42,8 +42,15 @@ def owned_exec(parent, argv, *, direct=False, idle=None):
     os.execvp(argv[0], argv)
 
 
-def console_watch(argv, seconds):
-    """Forward every console byte; only silence consumes the time allowance."""
+def console_watch(argv, seconds, owner=None):
+    """Forward every console byte; only silence consumes the time allowance.
+
+    The owner is checked on every poll, not only through the parent-death
+    signal: a queue kill or an owner crash that leaves a link of the launcher
+    chain behind must still end this guest, and the signal alone is cleared
+    whenever a link forks (1075, 1141 and 1208 left 6 GiB guests for up to
+    forty minutes after their owner ended).
+    """
     launcher = [sys.executable, str(Path(__file__).resolve()), '--owned-exec',
                 str(os.getpid())]
     child = subprocess.Popen([*launcher, *argv], stdout=subprocess.PIPE,
@@ -62,6 +69,16 @@ def console_watch(argv, seconds):
                     last_output = time.monotonic()
                     sys.stdout.buffer.write(data)
                     sys.stdout.buffer.flush()
+                if child.poll() is None and owner is not None and not Path(f'/proc/{owner}').exists():
+                    # The owner ended and no link of the chain noticed. Stop the
+                    # guest with it rather than hold its memory until silence.
+                    print(f'guest owner {owner} ended', file=sys.stderr, flush=True)
+                    child.terminate()
+                    try:
+                        child.wait(timeout=5)
+                    except subprocess.TimeoutExpired:
+                        child.kill(); child.wait()
+                    return 137
                 if child.poll() is None and time.monotonic() - last_output >= seconds:
                     print(f'guest console inactive for {seconds:g}s', file=sys.stderr, flush=True)
                     child.terminate()
