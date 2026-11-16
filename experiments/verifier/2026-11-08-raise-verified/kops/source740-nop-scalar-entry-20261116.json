@@ -1,0 +1,26 @@
+{
+  "family": "nop",
+  "forms": 1,
+  "records": 884,
+  "rows": [
+    {
+      "function": "operation_x86_sim_xdp",
+      "tier": "verified",
+      "load_error": "0",
+      "verified_error": "0",
+      "program": "entry-0",
+      "verifier_log_level": "0",
+      "rejection": "verification time 742 usec\nstack depth 0\nprocessed 51 insns (limit 32000000) max_states_per_insn 0 total_states 6 peak_states 6 mark_read 0\n",
+      "bodies": "1",
+      "log_truncated": "0",
+      "diagnostic_scope": "normal",
+      "prototype_functions": "0",
+      "prototype_entry_changed": "0"
+    }
+  ],
+  "kprog_commit": "1c76020b9c6a12b4fd6a5e4fa75ef23ebf34d722",
+  "source_patch": "/workspaces/repository/experiments/verifier/2026-11-08-raise-verified/kprog-empty-stream.patch",
+  "model_entry": "socket-scalar-choice",
+  "entry_obligations": "native input/stack representation, helper abstract-choice simulation and scoped ghost effects remain unproved; CODE/RETURN/NUMERIC/exclusive inputs unchanged",
+  "scope": "full linked kprog nop proof program; actual opcode fidelity, boot transformations and Linux environment remain separate"
+}

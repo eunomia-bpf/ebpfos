@@ -529,7 +529,8 @@ def operation_family(inputs, output, family=None, proof=None, linked=None, addit
     for path,model in zip(proof_paths,models):
         loaded = {row['program']:row for row in model['rows']}
         for index,form in enumerate(json.loads((path/'forms.json').read_text())):
-            result = loaded.get('entry-'+str(form.get('load_index',index)))
+            result = (loaded.get('entry-'+str(form.get('load_index',index)))
+                      if form.get('status') != 'pipeline_bug' else None)
             tier = result['tier'] if result is not None else 'pipeline_bug'
             reason = (verifier_failure(result.get('rejection',''))[0] or result.get('verified_error','')) if result else form.get('reason','missing model load row')
             for owner in form['owners']:
@@ -573,7 +574,8 @@ def operation_family(inputs, output, family=None, proof=None, linked=None, addit
                          'kprog_verifier_refused' if record['model_refusals'] else
                          'kprog_render_unavailable' if record['reasons'] else
                          'model_accepted_refinement_pending' if record['model_accepted'] else 'proof_pending'),
-                 reason=('; '.join(sorted(record['model_refusals'])) if
+                 reason='; '.join(sorted(record['model_errors'])) or
+                        ('; '.join(sorted(record['model_refusals'])) if
                          not record['linked_statuses'] & {'pipeline_bug','missing_link_row','link_unavailable'} else '') or
                         '; '.join(sorted(record['model_errors'] or record['reasons'])) or
                         ('model acceptance needs native entry/stack, object/callback and scoped helper-effect refinement' if record['model_accepted'] else
@@ -591,8 +593,9 @@ def operation_family(inputs, output, family=None, proof=None, linked=None, addit
                    inputs=str(inputs), proof=str(proof) if proof is not None else None, kprog_commit=COMMIT,
                    linked_inputs=str(linked) if linked is not None else None,
                    additional_proofs=[str(path) for path in additional_proofs],
+                   model_entries=sorted({model.get('model_entry','private') for model in models}),
                    source_patch=json.loads((linked/'receipt.json').read_text()).get('source_patch') if linked else None,
-                   scope='KOperation proof dispositions; normal-load census and image bytes are unchanged')
+                   scope='KOperation proof dispositions; accepted/refused proof models retain their entry scope and all definition labels remain trusted pending refinement; normal-load census and image bytes are unchanged')
     (output/'receipt.json').write_text(json.dumps(receipt, indent=2)+'\n')
     print(json.dumps(receipt), flush=True)
 
