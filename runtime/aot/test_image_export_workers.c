@@ -94,6 +94,15 @@ static int budget_loader(struct object *object, const char *directory, FILE *loa
 
 int main(int argc, char **argv)
 {
+ /* The guest reports 6143 MiB of MemTotal for a 6144 MiB request, and the
+  * per-load share is 1536 MiB, so that guest runs three loads: a divisor of
+  * 3072 turned the same guest into one worker and a 2016-object batch
+  * attempted 3 of them before its timeout (census 2026-11-16). */
+ assert(export_workers(4, 6143) == 3);
+ assert(export_workers(4, 4096) == 2);
+ assert(export_workers(1, 6143) == 1);
+ assert(export_workers(0, 6143) > 1);
+ assert(export_workers(8, 1024) == 8);  /* Under one share the clamp states no cap. */
  assert(argc == 4);
  losses = strtoul(argv[2], NULL, 10);
  verification_only = strtoul(argv[3], NULL, 10);

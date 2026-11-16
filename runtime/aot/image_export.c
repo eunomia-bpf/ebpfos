@@ -446,6 +446,34 @@ static int export_parallel(unsigned jobs, const char *directory, FILE *loads,
  return result;
 }
 
+/* Export does not attach programs. Native component entry contexts still
+ * use their source BTF arguments; changing them to syscall contexts would
+ * replace typed native pointers with unrelated syscall-buffer arguments.
+ *
+ * Concurrent loads also multiply the kernel's verifier state, charged to
+ * the guest's own memory. Each load in flight held about 1.2 GiB of
+ * unreclaimable slab at the OOM killer in the 02-network export: with
+ * four workers (4,095 MiB guest) it fired 26 times and lost 2 objects;
+ * with three it fired 17 times and still lost one, that guest's
+ * `slab_unreclaimable` standing at 3.6 GiB of 4,095 MiB with 16 MiB
+ * free. The 2026-11-15 isolation census put the per-load share higher
+ * still: two workers in a 4,095 MiB guest reached 3.73 GiB of
+ * unreclaimable slab, so the OOM killer took a load worker 26 times in
+ * one batch and every worker of that batch died. A lost load is a
+ * pipeline failure, not a verdict, so the cap leaves each load the
+ * measured share of 1536 MiB: two loads in a 4096 MiB guest, as that
+ * census ran them. A 6144 MiB guest reports 6143 MiB of MemTotal, and
+ * the divisor still divides down to its three loads; 3072 was never a
+ * measurement and gave that guest one worker, which attempted 3 of 2016
+ * objects before its timeout (census 2026-11-16). */
+static unsigned export_workers(unsigned requested, unsigned long guest_mib)
+{
+	unsigned fits = (unsigned)(guest_mib / 1536);
+	unsigned jobs = requested ? requested : (unsigned)sysconf(_SC_NPROCESSORS_ONLN);
+	if (fits && jobs > fits) jobs = fits;
+	return jobs;
+}
+
 #ifndef IMAGE_EXPORT_NO_MAIN
 int main(int argc, char **argv)
 {
@@ -516,27 +544,8 @@ int main(int argc, char **argv)
 	rc = read_plan(argv[1]);
 	if (rc) return 2;
 	reserve_file_descriptors(&original);
-	/* Export does not attach programs. Native component entry contexts still
-	 * use their source BTF arguments; changing them to syscall contexts would
-	 * replace typed native pointers with unrelated syscall-buffer arguments.
-	 *
-	 * Concurrent loads also multiply the kernel's verifier state, charged to
-	 * the guest's own memory. Each load in flight held about 1.2 GiB of
-	 * unreclaimable slab at the OOM killer in the 02-network export: with
-	 * four workers (4,095 MiB guest) it fired 26 times and lost 2 objects;
-	 * with three it fired 17 times and still lost one, that guest's
-	 * `slab_unreclaimable` standing at 3.6 GiB of 4,095 MiB with 16 MiB
-	 * free. The 2026-11-15 isolation census put the per-load share higher
-	 * still: two workers in a 4,095 MiB guest reached 3.73 GiB of
-	 * unreclaimable slab, so the OOM killer took a load worker 26 times in
-	 * one batch and every worker of that batch died. Give one load at least
-	 * 3 GiB of guest, which is what the largest definition's verifier state
-	 * measured against, and let the batch carry more guests instead. */
-	unsigned jobs = argc == 4 ? strtoul(argv[3], NULL, 10) : 1;
 	unsigned long pages = (unsigned long)sysconf(_SC_PHYS_PAGES)*sysconf(_SC_PAGE_SIZE);
-	unsigned fits = (unsigned)(pages >> 20) / 3072;
-	if (!jobs) jobs = sysconf(_SC_NPROCESSORS_ONLN);
-	if (fits && jobs > fits) jobs = fits;
+	unsigned jobs = export_workers(argc == 4 ? strtoul(argv[3], NULL, 10) : 1, pages >> 20);
 	/* Verify-only takes the parallel path even for one worker: it is the path
 	 * that retries a killed load and states a plan entry that never loaded.
 	 * The serial path loads in the parent, so one OOM kill there loses every
