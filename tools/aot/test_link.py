@@ -275,6 +275,37 @@ int regular(int x) { return local(x) + boot(x); }
     symbols = subprocess.check_output(('llvm-nm-18', str(replacement)), text=True)
     assert '__ebpfos_aot_tiers_start' in symbols
 
+def test_a_verdict_change_leaves_the_linked_placement_identical(tmp_path):
+    """A verifier change must relink nothing (docs/design/changes.md:175).
+
+    Two links from one source, whose admission reports differ only in the
+    verdict: every definition trusted, against every one verified. The
+    placement table the image carries is the same bytes, so the verdict is a
+    label and the image it labels does not move.
+    """
+    source = tmp_path/'source.c'
+    source.write_text('''
+__attribute__((noinline)) int first(int x) { return x + 1; }
+__attribute__((noinline)) int second(int x) { return x + 2; }
+__attribute__((noinline)) int third(int x) { return first(x) + second(x); }
+''')
+    native = tmp_path/'native.o'
+    subprocess.check_output(('clang-18', '-O2', '-ffunction-sections',
+                             '-fno-asynchronous-unwind-tables', '-c', str(source),
+                             '-o', str(native)), text=True)
+    def entries(tier):
+        return [dict(function=name, object=native, tier=tier, section='.text.'+name)
+                for name in ('first', 'second', 'third')]
+    tables = {}
+    for tier in ('trusted', 'verified'):
+        output, record = tmp_path/(tier+'.o'), tmp_path/(tier+'.csv')
+        counts = link(native, output, record, replacements=entries(tier))
+        assert counts[tier] == 3 and counts['native'] == 0
+        table, = [section.data for section in ELF(output).sections
+                  if section.name == '.rodata.ebpfos.aot.tiers']
+        tables[tier] = table
+    assert tables['trusted'] == tables['verified']
+    assert tables['trusted'].split(b'\n')[0] == b'function,native_section,offset,size,replacement'
 
 def test_extended_section_indices(tmp_path):
     source, native = tmp_path/'source.c', tmp_path/'native.o'
