@@ -1423,3 +1423,33 @@ kernel source, image or base copy. phobos has no cluster client in this shell,
 so direct cross-Workspace read is unavailable here. The compiler already
 consumes the declaration interface; USECASE can run own-body diagnostics
 without changing the installed image or the six measured definitions.
+
+USECASE checkpoint following the coordinator's 12:49 M10 directive:
+single-load/store optimization is paused. Decision for this work period:
+reserve no timing CPUs and start no new timing comparisons while repairing
+M10. The optional nginx perf-stat pair is deferred; i-cache/iTLB/frontend
+stall explanations remain untested, and CONFIG_PERF_EVENTS=y alone does not
+establish that guest hardware counters work. No benchmark setting changes.
+
+Existing work finishes with published results 119b0afc58: scheduler 1160
+completes 165 bodies but increases stores 63→65, so defaults stay. Shared
+host observer 1161 passes the real-time pilot and both existing hot-read
+guests, all USECASE image readers released. Static PC annotation 1162 is
+explicitly not live-byte capture. Atomic compiler output 7c6cce1e48 passes
+1164's existing KVM node in 20.83 s, preserving valid output and failed
+partial evidence on status 8, preserving memfd streaming, then exporting/
+executing 256 inputs and compiling 99 bodies. Failed 1163 build retained.
+
+M10 first cause: PERF/inbox-variadic-ksyms.md and the full audit are read.
+Offline 1165 (f45cdaaa09) re-emits that exact retained loop.c input in 2 s:
+sprintf BTF FUNC 178 has three fixed pointer/pointer/u32 arguments, with no
+ellipsis. The existing fixed-arity pass is active. No new admission result
+or generic fix is claimed. The inbox's type-match hypothesis needs the
+actual call-path check: btf_check_func_type_match is reached by extension
+root matching, whereas kfunc descriptor setup has a native ABI fallback.
+The old scoped-compose-5 failure is real and remains raw. Next is a focused
+normal-only load of the current prepared variadic component to preserve the
+complete terminal rejection, followed by the generic fix/test. Then size
+bpf_unspec#0 in 1068 and fix that class, then nullable dereference. CORE keeps
+one verified / three trusted until actual acceptance changes it; no full
+M10 rerun now. This is the active task at the next lane turn.
