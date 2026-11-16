@@ -190,7 +190,7 @@ def live_config(tree):
     outputs = [dict(file='during.txt')]
     result['live'] = dict(
         command=[sys.executable, str(ROOT/'experiments/measure/live_transaction.py'),
-                 '--tree', str(tree), '--raw', '{raw}', '--split', '2',
+                 '--tree', str(tree), '--raw', '{raw}', '--split', '2', '--no-isolate',
                  '--workers', str(live_workers())],
         native_arm='native', arms=dict(runtime='runtime', aot='aot'),
         outputs=outputs, runtime_outputs=outputs)
