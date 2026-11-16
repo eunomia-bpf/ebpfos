@@ -3825,3 +3825,29 @@ ordinary helper invalidation clears it; the pushf64 native recipe also
 preserves argument registers that its temporary kfunc call clears. The next
 repair extends descriptor-scoped call effects to those actual proof calls,
 leaving ordinary calls and native emitted code unchanged.
+
+Kernel fa4c32bac implements that extension using the existing temporary mask,
+including forward verification, argument tracking, liveness and precision
+backtracking already sharing it. Typed proof-kfunc calls now receive the
+same descriptor contract as stock proof helpers. The fixed typed-opcode
+macro preserves R12 only: its native recipes leave the physical sixth
+argument R9 untouched, while other native scratch outputs retain their
+conservative call effects. Every per-CPU read/store/arithmetic/xadd/cmpxchg
+descriptor preserves argument registers across the temporary CPU-selection
+helper; explicit proof instructions still update all native result/scratch
+registers. Ordinary calls carry no preservation mask, and restoring the
+original KOperation clears the temporary aux data. No native instruction
+bytes, verifier input checks, header layout or ordinary call ABI change.
+
+817 compiles the eight affected verifier/descriptor object targets in the
+one persistent build in 12 seconds, sampled PSS 505,078,784 bytes within its
+4 GiB budget. This is a build diagnostic. The queued execution chain is
+818 Native-only update (12 GiB), 819 target-binding/pool refresh retaining
+815's completed LLVM packages (8 GiB), then independent 820 normal-load
+comparison and 821 existing frame/flags/per-CPU controls (4 GiB each).
+820 repeats all 190 entries, including the 26 accepted in 816, to expose
+both recovery and regressions. 821 adds an ordinary-helper R12-clobber
+negative arm to the existing instruction-preservation control. The new
+kernel's guest results remain pending; no admission increment is inferred
+from compilation or queue submission. The raw 816 inputs and logs remain
+retained, and official measurement definitions remain unchanged.
