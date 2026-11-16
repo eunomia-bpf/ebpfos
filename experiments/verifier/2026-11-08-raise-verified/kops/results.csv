@@ -309,3 +309,8 @@ a7f4337b7,will-845,ud2_current_base_batched,,,,,,,613,COMPLETE190normalcensusloa
 a7f4337b7_base,will-849,worker_reap_retained_cohort_controls,,,,,,,38.97,PASS2existinghostnodes;realforkreapdelayed8seconds;budgettailcompleted;historicalclassandretiredplanselection;4GiB/PSS953473024bytes;noKVMoradmissioncount
 a7f4337b7,will-848,register_class_initial,,,,,,,1402,FAILtransport;1752rows423verified743rejected552incomplete34budget;110confirmedR12;18retirednotinthispart;notcomplete1770count
 a7f4337b7,will-850,register_class_retained,,,,,,,36,COMPLETE18exactretiredinputs;1verified16rejected1incomplete;0R12observed;fixeddriver;sameNativebase
+a7f4337b7,will-851,register_class_incomplete_recovery,,,,,,,881,PASS552targetedloads200verified334rejected17budget1incomplete;0neverattempted;fixeddriver;samebase;oldcompletedverdictsheld
+a7f4337b7_base,will-852,register_class_collector_controls,,,,,,,37,PASS2existinghostnodes;samebasecohortjoinplusretiredroots;noKVMornewadmissioncount
+a7f4337b7,will-853,ordinary_native_clobber_baseline,,,,,,,8,FAILfixtureBTFlookup;ktime_get_nsinlinedandabsent;priorordinaryhelperandcompiledbytecontrolsheld;rawretained
+a7f4337b7,will-854,ordinary_native_clobber_baseline_fixed,,,,,,,10,PASSrealKVM;ordinaryhelperandordinaryNativeARG6clobbersbothrejectR12read;Nativeprototypepathconfirmed;component40slotsretained
+a7f4337b7,will-856,register_class_complete,,,,,,,2,COMPLETE1770unique624verified1093rejected51budget2incomplete;145confirmedR12;joined848850851withoutnewload;historicalclassscopeonly

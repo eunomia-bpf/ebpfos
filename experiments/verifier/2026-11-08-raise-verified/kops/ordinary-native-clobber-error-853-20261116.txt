@@ -1,0 +1,19 @@
+target=kops-frame-preservation-controls start=1794860043
+mkdir -p /workspaces/store/trees/edit-loop-native/inputs/workloads/
+clang-18 -O2 -static \
+  -Ikernel/tools/lib -Ikernel/tools/include/uapi -Ikernel/include/uapi \
+  runtime/tests/trusted_load_check.c /workspaces/store/trees/edit-loop-native/build/tools/bpf/bpftool/libbpf/libbpf.a -lelf -lz -lzstd -o /workspaces/store/trees/edit-loop-native/inputs/workloads/trusted-load
+PYTHONPATH=/workspaces/repository /workspaces/.agent-state/full-test/venv/bin/python experiments/verifier/2026-11-08-raise-verified/controls.py \
+  --tree /workspaces/store/trees/edit-loop-native --instruction-preservation --output /workspaces/store/trees/edit-loop-native/raw/kops-frame-preservation-ordinary-native-mask-baseline-a7-20261116
+instruction-preservation ordinary_opt submitted=40 translated=16
+instruction-preservation compiled_component submitted=40 translated=40
+instruction-preservation frame_kept submitted=40 translated=40
+Traceback (most recent call last):
+  File "/workspaces/repository/experiments/verifier/2026-11-08-raise-verified/controls.py", line 1228, in <module>
+    main()
+  File "/workspaces/repository/experiments/verifier/2026-11-08-raise-verified/controls.py", line 1179, in main
+    instruction_preservation(args.tree.resolve(), args.output.resolve())
+  File "/workspaces/repository/experiments/verifier/2026-11-08-raise-verified/controls.py", line 33, in instruction_preservation
+    raise RuntimeError('instruction-preservation control failed; see '+str(output))
+RuntimeError: instruction-preservation control failed; see /workspaces/store/trees/edit-loop-native/raw/kops-frame-preservation-ordinary-native-mask-baseline-a7-20261116
+make: *** [/workspaces/repository/experiments/verifier/2026-11-08-raise-verified/kops.mk:555: kops-frame-preservation-controls] Error 1
