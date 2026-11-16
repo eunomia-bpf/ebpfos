@@ -1,0 +1,80 @@
+--- a/kprog/tv/NativeLinkRelocation.lean
++++ b/kprog/tv/NativeLinkRelocation.lean
+@@ -1,5 +1,6 @@
+ import Composition
+ import KProgFormal.Reference.X86
++import KProgFormal.Refinement.X86Lea
+ import Std.Tactic.BVDecide
+ 
+ /-! Universal native-link relocation obligations, independent of programs.
+@@ -106,6 +107,70 @@
+   simp only [storeMemory,outside,ite_false]
+   trivial
+ 
++/-- The actual seven-byte REX.W + LEA + RIP-relative operand template.
++No memory bytes are read; mutability and capabilities are not inferred. -/
++def leaRex (dst : X86.Register) : Byte := BitVec.ofNat 8 (0x48+4*(dst.val/8))
++def leaModrm (dst : X86.Register) : Byte := BitVec.ofNat 8 (5+8*(dst.val%8))
++def leaBytes (dst : X86.Register) (displacement : BitVec 32) : Array Byte :=
++  #[leaRex dst,0x8d,leaModrm dst,displacement.setWidth 8,
++    (displacement>>>8).setWidth 8,(displacement>>>16).setWidth 8,
++    (displacement>>>24).setWidth 8]
++
++set_option maxHeartbeats 4000000 in
++theorem lea_decode (s : X86.State) (dst : X86.Register) (displacement : BitVec 32) :
++    X86.decode (leaBytes dst displacement) s =
++      .ok (.lea .w64 dst (s.pc+(7#64)+displacement.signExtend 64) (s.pc+(7#64))) := by
++  have roundtrip : BitVec.ofNat 32
++      (displacement.toNat % 256 + (displacement.toNat >>> 8) % 256 * 256 +
++        (displacement.toNat >>> 16) % 256 * 65536 +
++        (displacement.toNat >>> 24) % 256 * 16777216)=displacement := by
++    apply BitVec.eq_of_toNat_eq
++    have bound := displacement.isLt
++    simp +decide [Nat.shiftRight_eq_div_pow,BitVec.toNat_ofNat] at *
++    omega
++  rcases dst with ⟨reg,bounded⟩
++  have cases : reg=0 ∨ reg=1 ∨ reg=2 ∨ reg=3 ∨ reg=4 ∨ reg=5 ∨ reg=6 ∨ reg=7 ∨
++      reg=8 ∨ reg=9 ∨ reg=10 ∨ reg=11 ∨ reg=12 ∨ reg=13 ∨ reg=14 ∨ reg=15 := by omega
++  rcases cases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
++  all_goals unfold leaBytes leaRex leaModrm
++  all_goals canonical_x86_decode
++  all_goals rw [roundtrip]
++
++/-- Reuse the existing signed32 relocation premise with the LEA's seven-byte
++fallthrough. This states no new native or BPF runtime check. -/
++theorem lea_checked_decode (s : X86.State) (dst : X86.Register)
++    (target : Word) (displacement : BitVec 32)
++    (accepted : checkedRel32 (s.pc+(2#64)) target=some displacement) :
++    X86.decode (leaBytes dst displacement) s =
++      .ok (.lea .w64 dst target (s.pc+(7#64))) := by
++  have reached := checked_rel32_target (s.pc+(2#64)) target displacement accepted
++  have same : s.pc+(7#64)+displacement.signExtend 64=target := by
++    simpa only [BitVec.add_assoc] using reached
++  rw [lea_decode,same]
++
++/-- Materialized native-address core, composed with the existing C-simulator
++LEA refinement. Logical object/code tokens still need their entry relation. -/
++theorem lea_handler_after_decode (s : X86.State) (dst : X86.Register)
++    (displacement : BitVec 32) :
++    KProgFormal.Refinement.X86Lea.handlerStep .w64 dst (s.pc+(7#64))
++      (displacement.signExtend 64) false 0 0 (s.pc+(7#64)) s =
++      X86.step (.lea .w64 dst (s.pc+(7#64)+displacement.signExtend 64) (s.pc+(7#64))) s := by
++  simpa [KProgFormal.Refinement.X86Lea.address] using
++    KProgFormal.Refinement.X86Lea.step_refines .w64 dst (s.pc+(7#64))
++      (displacement.signExtend 64) false 0 0 (s.pc+(7#64)) s
++
++/-- The complete architectural state is retained except destination and PC;
++no flag, vector, memory, permission or ordered event is discarded. -/
++theorem lea_full_frame (s : X86.State) (dst : X86.Register) (target : Word) :
++    X86.step (.lea .w64 dst target (s.pc+(7#64))) s =
++      ⟨{s with gpr := fun r => if r=dst then target else s.gpr r,pc := s.pc+(7#64)},[],none⟩ := by
++  rfl
++
++#print axioms lea_decode
++#print axioms lea_checked_decode
++#print axioms lea_handler_after_decode
++#print axioms lea_full_frame
++
+ end KProgTV.NativeLinkRelocation
+ #print axioms KProgTV.NativeLinkRelocation.checked_rel32_target
+ #print axioms KProgTV.NativeLinkRelocation.decode_call_bytes

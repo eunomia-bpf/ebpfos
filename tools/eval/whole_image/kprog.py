@@ -165,6 +165,18 @@ def operation_inputs(tree, ranking, output, *, jobs, family=None):
     print(json.dumps(receipt), flush=True)
 
 
+def apply_source_patch(patch,output):
+    """Apply a tracked upstream source edit once, keeping the provider's log."""
+    patch = Path(patch).resolve()
+    command = ['patch','--batch','--no-backup-if-mismatch','-p1','-i',str(patch)]
+    present = subprocess.run([*command,'--reverse','--dry-run','--force'],cwd=PREFIX,capture_output=True,text=True)
+    with (output/(patch.stem+'-apply.log')).open('w') as stream:
+        if present.returncode == 0:
+            stream.write('Already applied: '+str(patch)+'\n')
+        else:
+            subprocess.run([*command,'--forward'],cwd=PREFIX,stdout=stream,stderr=subprocess.STDOUT,check=True)
+
+
 def linked_operation_inputs(tree, inputs, output, jobs, *, repair=None, empty_stream_fix=False):
     """Run actual records through the full upstream proof-link input stage.
 
@@ -176,13 +188,7 @@ def linked_operation_inputs(tree, inputs, output, jobs, *, repair=None, empty_st
     output.mkdir(parents=True,exist_ok=True)
     patch = Path(__file__).resolve().parents[3]/'experiments/verifier/2026-11-08-raise-verified/kprog-empty-stream.patch'
     if empty_stream_fix:
-        command = ['patch','--batch','--no-backup-if-mismatch','-p1','-i',str(patch)]
-        present = subprocess.run([*command,'--reverse','--dry-run','--force'],cwd=PREFIX,capture_output=True,text=True)
-        with (output/'source-patch.log').open('w') as stream:
-            if present.returncode == 0:
-                stream.write('Already applied: '+str(patch)+'\n')
-            else:
-                subprocess.run([*command,'--forward'],cwd=PREFIX,stdout=stream,stderr=subprocess.STDOUT,check=True)
+        apply_source_patch(patch,output)
     encoder = encoder_module()
     linker = tree/'build/tools/kprog/release/native-link'
     selected = [row for page in sorted(inputs.glob('records*.csv')) for row in csv.DictReader(page.open())]
@@ -844,7 +850,7 @@ def build_linker(tree, jobs, *, dry_run=False):
     subprocess.run(command,env=environment,check=True)
 
 
-def formal_check(tree, targets, output, jobs, *, lean_threads=None):
+def formal_check(tree, targets, output, jobs, *, lean_threads=None, patches=()):
     """Check upstream model theorems, retaining builds in the shared tool tree."""
     from tools.common import memory_workers, unit_memory_slot, profiled_run
     from tools.aot.link import write_tiers
@@ -855,6 +861,8 @@ def formal_check(tree, targets, output, jobs, *, lean_threads=None):
     prefix = PREFIX.parent/distribution
     lean = prefix/'bin/lean'
     output.mkdir(parents=True, exist_ok=True)
+    for patch in patches:
+        apply_source_patch(patch,output)
     if not lean.is_file():
         archives = tree/'raw/kprog-archives'
         archives.mkdir(parents=True, exist_ok=True)
@@ -894,7 +902,8 @@ def formal_check(tree, targets, output, jobs, *, lean_threads=None):
         visit(target.removeprefix('tv:') if target.startswith('tv:') else 'KProgFormal.'+target)
     (output/'plan.json').write_text(json.dumps(dict(targets=targets, imports={
         name: sorted(dependencies) for name, dependencies in graph.items()},
-        lean_version=version, kprog_commit=COMMIT, lean_threads=lean_threads), indent=2)+'\n')
+        lean_version=version,kprog_commit=COMMIT,lean_threads=lean_threads,
+        source_patches=[str(Path(patch).resolve()) for patch in patches]),indent=2)+'\n')
     memory = tree/'build/tools/kprog/formal-memory'
     workers = memory_workers(jobs, root=memory)
 
@@ -975,6 +984,7 @@ def main():
     parser.add_argument('--native-call-relocations', action='store_true', help='also report actual CALL relocation premises')
     parser.add_argument('--formal-targets', nargs='+', help='upstream ISA theorem modules and imports; tv: selects translation-validation modules')
     parser.add_argument('--lean-threads', type=int, help='Lean threads per module; the independent-module pool remains parallel')
+    parser.add_argument('--formal-patches', type=Path, nargs='+', default=[], help='tracked upstream theorem source patches')
     parser.add_argument('--output', type=Path)
     parser.add_argument('--family')
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
@@ -1000,7 +1010,8 @@ def main():
                          args.additional_proof_results)
         return
     if args.formal_targets:
-        formal_check(args.tree, args.formal_targets, args.output, args.jobs,lean_threads=args.lean_threads)
+        formal_check(args.tree,args.formal_targets,args.output,args.jobs,
+                     lean_threads=args.lean_threads,patches=args.formal_patches)
         return
     if args.segment_observations or args.lea_observations or args.lea_code_observations:
         operation_observations(args.tree, args.segment_observations or args.lea_observations or args.lea_code_observations,
