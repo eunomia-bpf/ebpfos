@@ -1612,3 +1612,44 @@ then case-four application control 1249. The focused fixtures run before
 and 1244 stay stashed; 1240/1241 remain failed. None should be revived in
 parallel with this chain. New raw action data is under
 raw/attribution/20261116-m10-dependency-recovery/producer-stop.json.
+
+### Positive Native source-model controls at 23:01 UTC
+
+The previous dependency chain did not execute: census 1242 failed at
+22:50:53, consuming producer 1245 and controls 1246/1249. Release-only job
+1252 could not recover failed dependencies. The proof-first replacement
+1253 runs the canonical Native build, then both focused KVM tests, in the
+heavy group. Its actual starting source is 11c9dd3c35 with kernel
+035a7de118, including the source-model relaxations and KOperation descriptor
+lifetime repair. Native build takes 376 seconds; each focused target takes
+six seconds. Existing build outputs are updated in place.
+
+| Native control | Normal load | Executions | Result |
+| --- | --- | --- | --- |
+| Unaligned scalar-address u32 compare-exchange | accepted | 256 | Success/failure values, final word and neighboring bytes pass |
+| Unaligned scalar-address u64 compare-exchange | accepted | 256 | Same checks pass |
+| Declared Native stack with reloaded volatile u32 index | accepted | 256 | Expected result for every input |
+| Same stack program without Native frame declaration | rejected, -13 | 0 | Ordinary BPF refusal retained |
+
+These are the first positive execution results for the two generic
+relaxations. They establish the fixture behaviors on the rebuilt Native
+base, not arbitrary C array safety, a heap-field bound, composed replacement
+or an AOT execution result. The new Native base and old installed AOT image
+are temporarily different cohorts until CORE's sole export/aot producer
+1256 finishes. No paired performance result uses that interval.
+
+Normal actual-component diagnostic 1254 failed before guest startup because
+its input directory held entries.json without image.tsv. No loader verdict
+was produced. Job 1258 directly uses the existing complete retained
+input-versions/candidate/files.json through PERF_PREPARED_FILES, avoiding
+any new packaging implementation. filemap_get_entry passes the normal
+verifier (load error 0; 4,239 microseconds; 126 processed instructions).
+alloc_pid reaches the existing one-second load CPU limit (-62), so its
+terminal verifier decision remains pending. Exporter return code zero
+records completion of the diagnostic, not acceptance of both functions.
+The focused target now exposes PERF_VERIFY_CPU_SECONDS with the unchanged
+one-second default; the next diagnostic uses 60 seconds on the same
+objects. This is a diagnostic resource relaxation, not a workload or
+measurement-definition change. Neither actual component is invoked or
+published by verify-only. CORE's composed transaction remains one verified
+and three trusted until its actual composed confirmation.
