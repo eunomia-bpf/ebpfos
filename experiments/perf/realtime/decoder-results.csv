@@ -1,0 +1,4 @@
+job,revision,configuration,input,prior_observed_seconds,parallel_seconds,self_cpu_seconds,worker_cpu_seconds,comparison,raw
+1213,3faf218a57,04-isolation,short_native_pilot,4.543,1.348882323,0.84895,4.126806,entire_context_equal,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-parallel-trace-nonblocking-pilot/pilot-native
+1214,3faf218a57,04-isolation,long_native,105.366,39.889376506,26.005165,116.662995,entire_context_equal,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-parallel-host-guest-trace/00-native
+1214,3faf218a57,04-isolation,early_stopped_image,,0.232862466,0.055069,0.67162,all_semantics_equal_only_source_anchors_differ,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-parallel-host-guest-trace/00-aot

@@ -869,3 +869,39 @@ long Native replay still takes 105.366 seconds on one core. This remains a
 processing defect under the parallel-work requirement; parallel per-CPU
 decoding and merging is the next implementation task, using these retained
 inputs rather than another unchanged guest run. All collected raw survives.
+
+## Parallel decoding of retained CPU streams
+
+Question: can the retained long trace be decoded without another minute on
+one core, while keeping global timer and scheduling associations unchanged?
+fd8d857a43 uses one process per independent compressed CPU stream. Workers
+decode headers and fields into bounded batches of 512 records; pipe
+backpressure bounds queued data. One consumer merges timestamps and runs
+the existing global correlation, including cross-CPU timer and wakeup edges.
+No per-CPU assumption replaces that global state. The raw traces stay intact.
+
+Jobs 1213 and 1214 use the existing trace-report target, with distinct output
+names and no guest run, image rebuild or workload change. Both actually run
+3faf218a57 with the installed kernel checkout still 8630c440b1. Reports retain
+wall time and parent/worker CPU time separately from result serialization.
+
+| Retained input | Job | Prior observed decode, s | Parallel decode, s | Comparison |
+| --- | --- | ---: | ---: | --- |
+| Native short pilot | 1213 | 4.543 | 1.348882 | Entire context JSON equal |
+| Native long diagnostic | 1214 | 105.366 | 39.889377 | Entire context JSON equal |
+| Early-stopped image | 1214 | — | 0.232862 | All semantics equal; direct part/line anchors replace merged-text lines |
+
+The long replay uses 26.005165 parent CPU seconds and 116.662995 worker CPU
+seconds. It preserves all counts, loss status, extrema, markers and retained
+candidate associations, rather than merely matching a maximum. The image
+comparison has exactly 32 differences, all at line or trace_part fields;
+that source-anchor change predates process decoding. Original references and
+new latency-context-workers.json plus .timing.json files are all retained.
+
+Conclusion: this retained long-input decode now finishes below one minute
+with parallel CPU work, removing the observed sequential processing defect.
+Prior and current host exposure differ, so the elapsed-time comparison is
+tool feedback, not a controlled application speedup. Guest trace loss,
+cross-epoch clock binding, the two component admission refusals, and the
+original paired workload costs are unchanged. No new host test node or
+expensive guest confirmation was needed for this host-only decoder change.
