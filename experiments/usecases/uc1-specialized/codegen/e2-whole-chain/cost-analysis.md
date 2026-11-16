@@ -94,3 +94,64 @@ unmeasured check-removal gain from it.
 `ic-20261110` (the earlier three), `addressing.json` from `addressing.py`,
 and `bodies.json` from `bodies.py`, all beside the two images in
 `TREE/inputs/`. Queue job 290 at 25ffad63cd.
+
+## Symbol-load folding execution controls, November 16
+
+Question: does the generic AOT JIT folding in kernel 8630c440b1 emit and
+execute each scalar width and sign extension correctly, while keeping the
+ordinary distinct-register shape? This is a focused correctness item; the
+isolation configuration's production body and paired workload results still
+wait for job 1110 and its restored image.
+
+Setup: job 1120, actual parent 94a97bb21e, installed minimal-configuration
+Native base (3,318,784 bytes, mtime 1794803103724498803), kernel 8630c440b1.
+The shared compiler produces ordinary address models plus seven scalar loads
+in kernel and PIC code models. Four vCPUs and 2 GiB run the real AOT exporter;
+a second KVM boot executes those exported machine bytes, linked against a
+controlled symbol provider, over 256 byte patterns. No kernel image/base was
+produced. Exported objects and all original compiler inputs remain raw.
+
+The source leaf naturally assigns the address to r1 and the result to r0.
+The optimization deliberately folds only an address overwritten by its load;
+that ordinary compiler output therefore retains LEA plus load. Fourteen
+separate fixtures explicitly coalesce the temporary address into r0 in the
+four-instruction leaf. Each records before/after instruction bytes and the
+register change. These are controlled JIT inputs, not a claimed LLVM register
+allocation improvement. The original fourteen scalar outputs remain separate
+controls. Four additional address/literal controls complete the run.
+
+| Scalar width / extension | Original compiler form, bytes | Explicit in-place fixture, bytes | Export and execution |
+| --- | ---: | ---: | --- |
+| unsigned 8 | 51 | 46 | Pass, both code models |
+| unsigned 16 | 51 | 46 | Pass, both code models |
+| unsigned 32 | 49 | 45 | Pass, both code models |
+| unsigned 64 | 50 | 46 | Pass, both code models |
+| signed 8 | 51 | 47 | Pass, both code models |
+| signed 16 | 51 | 47 | Pass, both code models |
+| signed 32 | 50 | 46 | Pass, both code models |
+
+All 32 variants export with no load/body error and execute with return code
+zero. Fourteen original scalar forms retain the address LEA; fourteen explicit
+in-place forms contain one RIP-relative load with the correct PC32 relocation
+and load offset. The literal remains literal, and the small-address form keeps
+its existing relocation. The machine-byte execution prints `exported address
+and load execution matched` after all comparisons. Counts here describe test
+fixtures, not measured kernel coverage.
+
+Failed attempts remain in address-load-results.csv and raw. Job 1118 exported
+all 18 original fixtures but stopped on the mistaken expectation that the
+compiler's distinct-register leaf would fold. e12be9aca9 corrects the control
+population, keeping fallback and explicit in-place inputs separate, and
+resolves the shared compiler tool paths once before parallel fixture builds.
+Job 1119 passed export/disassembly for all 32 but stopped before execution on
+a missing tempfile import. Follow-up 94a97bb21e supplies that import; job 1120
+completed both stages in ten seconds.
+
+Conclusion and limits: the existing in-place JIT fold and ordinary fallback
+are exercised on actual exported bytes for these widths, extensions and
+nonzero offsets. The explicit coalescing fixture supplies no evidence that
+LLVM picks that allocation in production. It also does not test every incoming
+branch/recovery entry, weak/GOT reference or NativeSequence. Their ordinary
+encoders remain in production. This result establishes no workload speedup,
+current isolation ratio or additional production optimization; those need the
+pending body and alternating application measurements.
