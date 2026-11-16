@@ -1042,3 +1042,10 @@ obligations. CALL's full-renderer unresolved targets have their own 408-row
 proof table (758). All of this runs beside 748; KOPS holds no full-census or
 fixed-sample wait. Kernel/Native scope remains the actual `c8d24aad1`
 compilation used by 740; later parent pins are not claimed as its subjects.
+
+KOPS 2026-11-16 00:30 UTC: VERIFIED's 743/748 handoff is accepted. It owns
+canonical preparation and the running census; KOPS currently needs no extra
+guest. KOPS continues the largest actual family through upstream UD2
+reference/dispatcher theorem checks in the existing shared tool build, and
+reviews the Linux WARN-return frame relation from the sole kernel source.
+These jobs add no private proof ISA to the kernel and write no census input.
