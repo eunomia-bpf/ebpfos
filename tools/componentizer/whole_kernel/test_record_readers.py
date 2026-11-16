@@ -84,7 +84,7 @@ def test_record_readers(tmp_path):
     subprocess.run(['llvm-objcopy-18', '--add-section', '.BTF='+str(native_btf), native_object], check=True)
     compiled = tmp_path/'census-units'
     (compiled/'0').mkdir(parents=True)
-    (compiled/'0/lowered.bc').write_bytes(ll.read_bytes())
+    subprocess.run(['llvm-as-18', ll, '-o', compiled/'0/lowered.bc'], check=True)
     (compiled/'compilation.json').write_text(json.dumps([
         dict(id='0', function='scalar.clone', stage='compiled')]))
     census = tmp_path/'census-prepared'
@@ -96,6 +96,8 @@ def test_record_readers(tmp_path):
     entry, = json.loads((census/'entries.json').read_text())
     assert entry['program'] == 'scalar.clone' and entry['tier'] == 'auto'
     assert b'arg:untrusted' in Path(entry['object']).read_bytes()
+    subprocess.run(['llvm-diff-18', compiled/'0/lowered.bc', census/'0/load.bc',
+                    'scalar.clone'], check=True)
 
     # A cast of a loaded header belongs to that pointer's later verification,
     # rather than erasing the enclosing iterator's matched input type.

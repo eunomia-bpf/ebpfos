@@ -308,7 +308,7 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
                 # Refresh existing nominal descriptions after reconstruction.
                 described = folder/'object-arguments.bc'
                 run(folder, 'object-arguments', ['opt-18', '-load-pass-plugin='+str(object_arguments),
-                    '-passes=ebpfos-btf-native-object-arguments,verify', load, '-o', described],
+                    '-passes=ebpfos-btf-native-object-descriptions,verify', load, '-o', described],
                     environment={'EBPFOS_TYPE_BTF': str(type_btf)})
                 replace_if_changed(described, load)
             emitted = folder/'program.new.o'

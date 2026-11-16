@@ -2,7 +2,7 @@
   [
     "opt-18",
     "-load-pass-plugin={tree}/compiler/types.so",
-    "-passes=ebpfos-btf-native-object-arguments,verify",
+    "-passes=ebpfos-btf-native-object-descriptions,verify",
     "{input}",
     "-o",
     "{output}"

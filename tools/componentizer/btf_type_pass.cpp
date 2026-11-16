@@ -2611,7 +2611,18 @@ struct CallTypes : PassInfoMixin<CallTypes> {
 // Infer source-required native object inputs while their establishing accesses
 // are still visible. This adds checked caller obligations, never pointer facts.
 struct NativeObjectArguments : PassInfoMixin<NativeObjectArguments> {
+  bool descriptionsOnly;
+  explicit NativeObjectArguments(bool descriptionsOnly=false):descriptionsOnly(descriptionsOnly) {}
   PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
+    if(descriptionsOnly) {
+      const char *path=std::getenv("EBPFOS_TYPE_BTF");
+      if(!path)report_fatal_error("native object arguments require EBPFOS_TYPE_BTF");
+      ImageTypes types(path,module.getDataLayout());
+      unsigned count=0,changed;
+      do {changed=typedObjectParameters(module,types);count+=changed;} while(changed);
+      outs()<<json::Value(json::Object{{"native_object_descriptions",count}})<<'\n';
+      return count ? PreservedAnalyses::none():PreservedAnalyses::all();
+    }
     unsigned restored=ebpfos::native_set::restoreNativeCallWitnesses(module);
     // Preserve mandatory source objects, including checked address-bit
     // exchanges, before nominal roles and packet guards obscure the source
@@ -2728,6 +2739,7 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
         else if (name=="ebpfos-btf-type-names")passes.addPass(RetainTypeNames());
         else if (name=="ebpfos-btf-call-types")passes.addPass(CallTypes());
         else if (name=="ebpfos-btf-native-object-arguments")passes.addPass(NativeObjectArguments());
+        else if (name=="ebpfos-btf-native-object-descriptions")passes.addPass(NativeObjectArguments(true));
         else if (name=="ebpfos-scalar-object-writers")passes.addPass(ScalarObjectWriters());
         else if (name=="ebpfos-btf-publication-arguments")passes.addPass(PublicationArguments());
         else if (name=="ebpfos-btf-bound-object-consumers")passes.addPass(BoundObjectConsumers());
