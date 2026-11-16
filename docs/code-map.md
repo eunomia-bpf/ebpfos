@@ -222,7 +222,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Population snapshot/commit/restore, preserved ranges and owner-bound generation state across rollback/reapply. | [epoch_snapshot.h](../runtime/link/epoch_snapshot.h) |
 | Prepare one entry-link transaction from compiler-produced BPF objects. | [image.py](../runtime/link/image.py) |
 | Run shared compiler contract passes before component entry packaging. | [image_contracts.py](../runtime/link/image_contracts.py) |
-| Share the image binder and optionally record JIT locations, publication/detach durations and post-release program-ID reachability, without changing publication decisions. | [image_link.c](../runtime/link/image_link.c) |
+| Share the image binder, relocate retained KOperation names and embedded ID fields against the running image BTF, and optionally record JIT locations, publication/detach durations and post-release program-ID reachability. | [image_link.c](../runtime/link/image_link.c) |
 | List every native source member and its reason in a prepared image. | [image_native.py](../runtime/link/image_native.py) |
 | Recompile a source failure class and prepare the complete image transaction. | [image_rebuild.py](../runtime/link/image_rebuild.py) |
 | Compile discovered source components for a trusted image transaction; apply optional stock-compiler transformations to the whole closure before binding and packaging, for source or retained-unit inputs. | [image_source.py](../runtime/link/image_source.py) |
@@ -521,7 +521,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Cgroup selection and concurrent container versions through image links. | [test_image_canary_kvm.py](../runtime/tests/test_image_canary_kvm.py) |
 | One real image-link owner across multiple objects, with guaranteed restore. | [test_image_link_kvm.py](../runtime/tests/test_image_link_kvm.py) |
 | Trusted native entry calls execute an unmodified Linux function's BPF body. | [test_image_source_kvm.py](../runtime/tests/test_image_source_kvm.py) |
-| Normal verifier acceptance and privileged retry in one entry transaction; failed-object continuation with successful sibling publication/restoration and all-failed receipts. | [test_image_tiers_kvm.py](../runtime/tests/test_image_tiers_kvm.py) |
+| Normal verifier acceptance and privileged retry, failed-object continuation with sibling publication/restoration, and retained-name KOperation relocation/execution on the installed Native and AOT images. | [test_image_tiers_kvm.py](../runtime/tests/test_image_tiers_kvm.py) |
 | Keep workload comparisons separate from their timing columns. | [test_image_workloads.py](../runtime/tests/test_image_workloads.py) |
 | The W3 runner on a partial entry-link fixture, not a whole eBPF kernel. | [test_image_workloads_kvm.py](../runtime/tests/test_image_workloads_kvm.py) |
 | Observed missing imports may select checked declarations, never invent them. | [test_imports.py](../runtime/tests/test_imports.py) |
@@ -1823,7 +1823,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Provide bit count fixture implementation; entry points `clz32_zero`, `ctz32_zero`, `clz64_zero`. | [bit_count_fixture.c](../tools/componentizer/whole_kernel/bit_count_fixture.c) |
 | Provide bit count fixture compiler interfaces; entry points `clz32_zero`, `ctz32_zero`, `clz64_zero`. | [bit_count_fixture.h](../tools/componentizer/whole_kernel/bit_count_fixture.h) |
 | Provide bit count program implementation; entry points `bit_counts`. | [bit_count_program.c](../tools/componentizer/whole_kernel/bit_count_program.c) |
-| Emit BPF with image-dependent operation IDs, source-use invariants and stock nonnull argument annotations; forward upstream LLVM backend options for focused register-allocation comparisons. | [bpf_codegen.cpp](../tools/componentizer/whole_kernel/bpf_codegen.cpp) |
+| Emit BPF with image-dependent operation IDs and nonallocated symbolic operation records for final load relocation, source-use invariants and stock nonnull argument annotations; forward upstream LLVM backend options for focused register-allocation comparisons. | [bpf_codegen.cpp](../tools/componentizer/whole_kernel/bpf_codegen.cpp) |
 | Pack isolated four-byte BPF scalar spills after wide frame objects. | [bpf_spill_layout.h](../tools/componentizer/whole_kernel/bpf_spill_layout.h) |
 | Measurement names distinguish LTO functions whose source debug names collide. | [btf_function_names.h](../tools/componentizer/whole_kernel/btf_function_names.h) |
 | Provide build native backend implementation. | [build-native-backend.sh](../tools/componentizer/whole_kernel/build-native-backend.sh) |

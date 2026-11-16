@@ -14,6 +14,100 @@ from tools.kvm_guest import guest
 
 
 @pytest.mark.guest
+def test_koperation_names_relocate_against_each_running_image(request, tmp_path):
+    """Foreign numeric IDs and embedded payload IDs follow the retained name."""
+    from concurrent.futures import ThreadPoolExecutor
+    from tools import toolchain
+    from tests.toolchain import ROOT
+    supplied = os.environ.get('EBPFOS_IMAGE_LINK_TREE')
+    if not supplied:
+        pytest.skip('set EBPFOS_IMAGE_LINK_TREE to the shared persistent tree')
+    tree = Path(supplied)
+    work = tree/'inputs/koperation-rebinding'
+    work.mkdir(parents=True, exist_ok=True)
+    library, codegen = toolchain.path('libbpf'), toolchain.path('bpf-codegen')
+    source = work/'entry.c'
+    source.write_text('''__attribute__((section("syscall"))) int entry(void *ctx) {
+ asm volatile(".byte 0xb7,0x31,0,0,0,0,0,0,0x85,0x40,0,0,1,0,0,0" ::: "r0", "memory");
+ asm volatile(".byte 0xb7,0x32,0x10,0,0,0,0,0,0x85,0x40,0,0,1,0,0,0" ::: "r0", "memory");
+ return 17;
+}
+char LICENSE[] __attribute__((section("license"))) = "GPL";
+''')
+    ir = work/'entry.ll'
+    subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-S', '-emit-llvm',
+                    '-c', source, '-o', ir], check=True)
+    # ID 1 belongs to the fixture's foreign graph, not either running kernel.
+    with ir.open('a') as stream:
+        stream.write('\n!ebpfos.koperation.bindings = !{!999000}\n'
+                     '!999000 = !{!"compiler_barrier", i32 1}\n')
+    obj, stripped = work/'entry.o', work/'unbound.o'
+    emit(work, ir, obj, codegen=codegen)
+    subprocess.run(['llvm-objcopy-18', '--remove-section=.BPF.koperations', obj, stripped], check=True)
+    for name, binary in (('bound', obj), ('unbound', stripped)):
+        prepare([dict(object=str(binary), program='entry', target='entry', tier='trusted')],
+                work/name, pack_objects=True)
+    harness = work/'check.c'
+    harness.write_text('#define main image_link_main\n#include '+json.dumps(str(ROOT/'runtime/link/image_link.c'))+
+                      '\n#undef main\n#include <assert.h>\n'+r'''
+int main(int argc, char **argv) {
+ struct btf *types = NULL;
+ assert(argc == 2 && !read_plan(argv[1]));
+ char *slash = strrchr(argv[1], '/');assert(slash);*slash = 0;assert(!chdir(argv[1]));
+ source_fd = source_btf(NULL, &types);assert(source_fd >= 0);source_types = types;
+ int rc = load_object(objects);
+ if (rc) {printf("{\"load_error\":%d}\n", rc);return 0;}
+ int target = btf__find_by_name_kind(types, "bpf_ebpfos_kop_compiler_barrier", BTF_KIND_FUNC);
+ assert(target > 1);
+ struct bpf_program *program = bpf_object__find_program_by_name(objects->bpf, "entry");
+ const struct bpf_insn *insns = bpf_program__insns(program);unsigned calls = 0;
+ for (size_t i = 1; i < bpf_program__insn_cnt(program); ++i) {
+  if (insns[i].code != (BPF_JMP | BPF_CALL) || insns[i].src_reg != BPF_PSEUDO_KOP_CALL) continue;
+  const struct bpf_insn *side = &insns[i-1];
+  uint64_t payload = side->dst_reg | ((uint64_t)(uint16_t)side->off << 4) | ((uint64_t)(uint32_t)side->imm << 20);
+  assert(insns[i].imm == target);
+  assert(payload == (calls ? ((uint64_t)target << 8) | 2 : (uint64_t)target));++calls;
+ }
+ assert(calls == 2);
+ struct bpf_test_run_opts run = {.sz=sizeof(run)};
+ assert(!bpf_prog_test_run_opts(entries[0].fd, &run) && run.retval == 17);
+ struct bpf_prog_load_opts opts = {.sz=sizeof(opts)};
+ int clone = bpf_program__clone(program, &opts);assert(clone >= 0);
+ assert(!bpf_prog_test_run_opts(clone, &run) && run.retval == 17);close(clone);
+ printf("{\"load_error\":0,\"calls\":%u,\"target_id\":%d,\"return_value\":%u}\n", calls, target, run.retval);
+ return 0;
+}
+''')
+    checker = work/'check'
+    subprocess.run(['cc', '-O2', '-static', '-ffunction-sections', '-fdata-sections', '-Wl,--gc-sections',
+                    '-I'+str(library.parent.parent/'uapi'), '-I'+str(ROOT/'kernel/tools/lib'),
+                    '-I'+str(ROOT/'kernel/tools/include/uapi'), '-I'+str(ROOT/'kernel/include/uapi'),
+                    harness, ROOT/'runtime/link/entry_bpf.c', ROOT/'runtime/link/kernel_rule.c',
+                    ROOT/'runtime/link/cgroup_rule.c', library, '-lelf', '-lz', '-lzstd', '-pthread', '-o', checker], check=True)
+    files = {'check': checker}
+    for name in ('bound', 'unbound'):
+        files.update({name+'/'+p.name: p for p in (work/name).iterdir() if p.is_file()})
+    output = request.config.getoption('--guest-results')
+
+    def run_image(image):
+        guest(tmp_path/image, output, tree/('inputs/'+image+'.bzImage'), files,
+              '/check /unbound/image.tsv > /output/unbound.txt 2>/output/unbound.stderr\n'
+              'echo $? > /output/unbound.rc\n'
+              '/check /bound/image.tsv > /output/bound.txt 2>/output/bound.stderr\n'
+              'echo $? > /output/bound.rc\n',
+              'kop-rebind-'+image, memory_mib=2048, timeout_seconds=180, retire_staging=True)
+        raw = output/('kop-rebind-'+image)
+        def read(name):
+            return gzip.decompress((raw/(name+'.gz')).read_bytes()).decode()
+        assert read('unbound.rc').strip() == read('bound.rc').strip() == '0', read('bound.stderr')
+        assert json.loads(read('unbound.txt').splitlines()[-1])['load_error'] < 0
+        bound = json.loads(read('bound.txt').splitlines()[-1])
+        assert bound['load_error'] == 0 and bound['calls'] == 2 and bound['return_value'] == 17
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        list(pool.map(run_image, ('native', 'aot')))
+
+
+@pytest.mark.guest
 def test_failed_object_does_not_abort_later_loads(request, tmp_path):
     """Keep failed definitions while publishing and restoring later objects."""
     from concurrent.futures import ThreadPoolExecutor

@@ -21,6 +21,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <zlib.h>
+#include <libelf.h>
+#include <gelf.h>
 #include "entry_bpf.h"
 #include "cgroup_rule.h"
 #include "btf_slots.h"
@@ -42,6 +44,8 @@ struct object {
  int load_error;
  int native_error;
  char *native_rejection;
+ char *koperations;
+ size_t koperations_size;
  struct object *next;
 };
 struct entry {
@@ -58,6 +62,7 @@ struct entry {
  uint32_t program_flags, attach_id;
  bool automatic, table_only, field_proto;
  bool fd_owned;
+ bool koperations_relocated;
  bool target_binding_attempted;int target_binding_error;
  size_t load_index; /* First row for this object/program; targets stay distinct. */
  uint32_t bodies; /* Actual libbpf function records submitted to BPF_PROG_LOAD. */
@@ -121,6 +126,7 @@ static char *log_text(const char *log)
 }
 static unsigned rejection_log_level = 4;
 static const struct btf *source_types;
+static uint64_t *koperation_shifts;
 struct image_method {char *field, *marker;struct entry *entry;};
 struct image_table {
  char *name, *section;int fd;uint32_t offset, root, size;
@@ -155,6 +161,60 @@ static bool reserve_file_descriptors(struct rlimit *original)
  return true;
 }
 
+/* Symbolic load relocation, shared by publication and the AOT exporter.
+ * This changes image-local IDs only; the registered operation and the kernel
+ * still decide admission and emission. No instruction is added to a call. */
+static int relocate_koperations(struct object *object, struct bpf_program *program)
+{
+ if (!object->koperations) return 0; /* Older objects keep their original load. */
+ if (!koperation_shifts) {
+  koperation_shifts = calloc(btf__type_cnt(source_types), sizeof(*koperation_shifts));
+  if (!koperation_shifts) return -ENOMEM;
+  for (uint32_t tag = 1; tag < btf__type_cnt(source_types); ++tag) {
+   const struct btf_type *type = btf__type_by_id(source_types, tag);
+   if (!btf_is_decl_tag(type) || btf_decl_tag(type)->component_idx != -1) continue;
+   const char *name = btf__name_by_offset(source_types, type->name_off), *prefix = "bpf_kop_payload_id:";
+   if (strncmp(name, prefix, strlen(prefix))) continue;
+   char *end;unsigned shift = strtoul(name+strlen(prefix), &end, 10);
+   if (!*end && shift < 52) koperation_shifts[type->type] |= 1ULL << shift;
+  }
+ }
+ struct bpf_insn *insns = (void *)bpf_program__insns(program);
+ size_t count = bpf_program__insn_cnt(program);
+ for (size_t i = 0; i < count; ++i) {
+  struct bpf_insn *call = &insns[i];
+  if (call->code != (BPF_JMP | BPF_CALL) || call->src_reg != BPF_PSEUDO_KOP_CALL) continue;
+  const char *cursor = object->koperations, *limit = cursor + object->koperations_size;char *end;
+  unsigned old = call->imm;int id = 0;
+  while (cursor < limit) {
+   unsigned source = strtoul(cursor, &end, 10);
+   if (end == cursor || *end || end >= limit) break;
+   const char *name = end + 1, *next = memchr(name, 0, limit-name);
+   if (!next) break;
+   if (source == old) {
+    id = btf__find_by_name_kind(source_types, name, BTF_KIND_FUNC);break;
+   }
+   cursor = next + 1;
+  }
+  if (id <= 0) return id ?: -ENOENT;
+  if (i && insns[i-1].code == (BPF_ALU64 | BPF_MOV | BPF_K) &&
+      insns[i-1].src_reg == BPF_PSEUDO_KOP_SIDECAR) {
+   struct bpf_insn *side = &insns[i-1];
+   uint64_t payload = side->dst_reg | ((uint64_t)(uint16_t)side->off << 4) | ((uint64_t)(uint32_t)side->imm << 20);
+   /* The descriptor declares where its ID is packed. Translate that same
+    * field along with the call while preserving every non-ID payload bit. */
+   for (unsigned shift = 0; shift < 52; ++shift) {
+    if (!(koperation_shifts[id] & (1ULL << shift)) || payload >> shift != old) continue;
+    payload = ((uint64_t)id << shift) | (payload & ((1ULL << shift)-1));
+    side->dst_reg = payload & 15;side->off = payload >> 4;side->imm = payload >> 20;
+    break;
+   }
+  }
+  call->imm = id;
+ }
+ return 0;
+}
+
 static int prepare_program(struct bpf_program *program,
                            struct bpf_prog_load_opts *opts, long cookie)
 {
@@ -166,6 +226,9 @@ static int prepare_program(struct bpf_program *program,
   if (!object->loading->verification) return -ENOMEM;
  }
  object->loading = entry;
+ int relocated = entry->koperations_relocated ? 0 : relocate_koperations(object, program);
+ if (relocated) return relocated;
+ entry->koperations_relocated = true;
  if (entry->automatic || entry->tier == BPF_PROG_TIER_VERIFIED) object->log[0] = 0;
  /* Trusted function entries need no tracing trampoline. Publication still
   * checks the actual native prototype and execution context through L1/L6. */
@@ -457,6 +520,28 @@ static int read_object(struct object *object)
   object->data_size += bytes;
  }
  if (gzclose(source) != Z_OK && !error) error = -EBADMSG;
+ /* Retained symbolic identities are non-allocated ELF metadata, not a map
+  * or executable input. libbpf continues to own ordinary ELF validation. */
+ if (!error && elf_version(EV_CURRENT) != EV_NONE) {
+  Elf *elf = elf_memory(object->data, object->data_size);
+  size_t strings;
+  if (elf && !elf_getshdrstrndx(elf, &strings)) {
+   Elf_Scn *section = NULL;GElf_Shdr header;
+   while ((section = elf_nextscn(elf, section))) {
+    if (!gelf_getshdr(section, &header)) continue;
+    const char *name = elf_strptr(elf, strings, header.sh_name);
+    if (!name || strcmp(name, ".BPF.koperations")) continue;
+    Elf_Data *data = elf_getdata(section, NULL);
+    if (data && data->d_size) {
+     object->koperations = calloc(1, data->d_size + 1);
+     if (!object->koperations) error = -ENOMEM;
+     else {memcpy(object->koperations, data->d_buf, data->d_size);object->koperations_size = data->d_size;}
+    }
+    break;
+   }
+  }
+  elf_end(elf);
+ }
  return error;
 }
 
@@ -475,6 +560,8 @@ static int load_object_attempt(struct object *object)
  object->bpf = bpf_object__open_mem(object->data, object->data_size, &options);
  rc = libbpf_get_error(object->bpf);
  if (rc) {object->bpf = NULL;object->load_error = rc;return rc;}
+ for (size_t i = 0; i < count; ++i)
+  if (entries[i].object == object) entries[i].koperations_relocated = false;
  /* In this diagnostic, exact local BTF function IDs select independent
   * prototype verification. Entry IDs, prototypes and instructions stay intact.
   * The verifier still checks every called body after checking the entry.
@@ -961,7 +1048,7 @@ done:
  ebpfos_field_authority_close(field_authority);field_authority = NULL;
  for (struct object *object = objects, *next; object; object = next) {
   next = object->next;bpf_object__close(object->bpf);free(object->data);
-  free(object->native_rejection);
+  free(object->native_rejection);free(object->koperations);
   free(object->path);free(object->frames_path);free(object);
  }
  for (size_t i = 0; i < count; ++i) {
@@ -975,7 +1062,7 @@ done:
   for (size_t i = 0; i < table->count; ++i) {free(table->methods[i].field);free(table->methods[i].marker);}
   free(table->methods);free(table->name);free(table->section);free(table);
  }
- free(operations);free(targets);free(programs);
+ free(operations);free(targets);free(programs);free(koperation_shifts);
  struct btf *base = module && types && !libbpf_get_error(types) ? (struct btf *)btf__base_btf(types) : NULL;
  if (!libbpf_get_error(types)) btf__free(types);
  btf__free(base);if (btf_fd > 0) close(btf_fd);

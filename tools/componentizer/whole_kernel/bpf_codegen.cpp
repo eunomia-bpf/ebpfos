@@ -12,6 +12,7 @@
 #include "native_context_alignment.h"
 #include "../plan/koperation_emitter.h"
 #include "../plan/koperation_rebind.h"
+#include "../sections/native_sections.h"
 #include "../component_link/cpu_coordinates.h"
 #include "owned_types.h"
 #include "field_ranges.h"
@@ -340,7 +341,31 @@ static bool bindKoperations(Module &module, StringRef path) {
   const auto &binding=found->second;
   if(!koperation_data::rebindKoperation(*call,binding.id,binding.shifts))return false;
  }
+ if(auto *table=module.getNamedMetadata("ebpfos.koperation.bindings")) {
+  SmallVector<MDNode *,32> rows;
+  for(auto *row:table->operands()) {
+   auto *old=row->getNumOperands()==2 ? mdconst::dyn_extract<ConstantInt>(row->getOperand(1)):nullptr;
+   auto found=old ? bindings.find(old->getZExtValue()):bindings.end();
+   rows.push_back(found==bindings.end() ? row : MDNode::get(module.getContext(),{
+       row->getOperand(0).get(),ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(module.getContext()),found->second.id))}));
+  }
+  table->clearOperands();for(auto *row:rows)table->addOperand(row);
+ }
  return true;
+}
+
+// Names survive object packing so the final loader can relocate calls against
+// the running image's BTF, whose ordinals can differ from the Native base.
+static void retainKoperationNames(Module &module) {
+ auto *table=module.getNamedMetadata("ebpfos.koperation.bindings");
+ if(!table)return;
+ std::vector<std::pair<std::string,std::string>> records;
+ for(auto *row:table->operands()) {
+  auto *name=row->getNumOperands()==2 ? dyn_cast<MDString>(row->getOperand(0)):nullptr;
+  auto *id=name ? mdconst::dyn_extract<ConstantInt>(row->getOperand(1)):nullptr;
+  if(id)records.emplace_back(std::to_string(id->getZExtValue()),"bpf_ebpfos_kop_"+name->getString().str());
+ }
+ if(!records.empty())ebpfos::emitNativeRecords(module,".BPF.koperations",records);
 }
 enum CodegenExit { InvocationFailure=2, InputFailure=3, TargetFailure=4,
                    OutputFailure=5, SelectionSetupFailure=6, PrinterSetupFailure=7,
@@ -405,6 +430,7 @@ int main(int argc,char **argv) {
  }
  if(!poolNamespace.empty()) module->setModuleFlag(Module::Warning,"ebpfos.aot.pool.namespace",MDString::get(context,poolNamespace));
  if(!operationBindings.empty() && !bindKoperations(*module,operationBindings))return InputFailure;
+ retainKoperationNames(*module);
  std::string message;auto *target=TargetRegistry::lookupTarget("bpf",message);
  if(!target){errs()<<message<<'\n';return TargetFailure;}
  TargetOptions options;
