@@ -331,18 +331,23 @@ def uart_clock_brackets(output, family, uart, statistics):
         before, after = (int(fields.get(key, 0)) for key in ('guest_before_ns', 'guest_after_ns'))
         marker = ('EBPFOS_CLOCK_'+label).encode()
         matches = []
-        for tid, records in uart.items():
-            if tid not in family:
-                continue
-            data = bytes(value for value, _ in records)
-            cursor = 0
-            while (offset := data.find(marker, cursor)) >= 0:
-                first, last = records[offset][1], records[offset+len(marker)-1][1]
-                matches.append(dict(host_tid=tid, first=first, last=last))
-                cursor = offset+len(marker)
-        established = rc == '0' and before <= after and before > 0 and lossless and len(matches) == 1
+        # UART interrupts can finish one write on another vCPU. Keep the
+        # launch-family boundary, but merge bytes across all its host TIDs.
+        records = sorted((record for tid, items in uart.items() if tid in family
+                          for record in items), key=lambda item: item[1]['monotonic_ns'])
+        data = bytes(value for value, _ in records)
+        cursor = 0
+        while (offset := data.find(marker, cursor)) >= 0:
+            first, last = records[offset][1], records[offset+len(marker)-1][1]
+            matches.append(dict(host_tids=sorted({row['pid'] for _,row in records[offset:offset+len(marker)]}),
+                                first=first, last=last))
+            cursor = offset+len(marker)
+        transmitted = all(fields.get(key) == '0' for key in
+                          ('initial_drain', 'write', 'final_drain', 'clock_begin', 'clock_end'))
+        established = transmitted and before <= after and before > 0 and lossless and len(matches) == 1
         bracket = dict(label=label, guest_status=rc, guest_before_ns=before,
-                       guest_after_ns=after, host_uart_matches=matches, established=established)
+                       guest_after_ns=after, guest_annotation_status={key: fields.get(key) for key in ('before','after')},
+                       host_uart_matches=matches, established=established)
         if established:
             first = matches[0]['first']['monotonic_ns']
             # The host trace prints six decimal digits, truncating within 1us.

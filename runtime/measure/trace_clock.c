@@ -45,5 +45,9 @@ int main(int argc, char **argv)
            (long long)last.tv_sec * 1000000000 + last.tv_nsec, clock_begin, clock_end);
     close(marker);
     close(uart);
-    return initial || begin || sent || drained || finish || clock_begin || clock_end ? 1 : 0;
+    /* Breaktrace may already have disabled trace_marker. CLOCK_MONOTONIC
+     * brackets and synchronous UART transmission remain independently useful;
+     * retain optional annotation failures rather than failing that observation.
+     */
+    return initial || sent || drained || clock_begin || clock_end ? 1 : 0;
 }
