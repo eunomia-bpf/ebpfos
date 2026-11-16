@@ -4102,3 +4102,29 @@ sorryAx for the unfinished third theorem; this is a failed check, not an
 admitted proof or a verified result. The ordered follow-up patch fixes that
 syntax, preserving the original failed log and all earlier model evidence.
 A complete fresh module check follows the corrective commit.
+
+836 checks the complete corrected NativeLinkRelocation module successfully
+at 11:19:19 UTC. Its dependency table has 50 modules: 49 retained and one
+checked in 86.549 seconds. Sampled tree PSS peaks at 1,132,296,192 bytes
+within the 4 GiB queue budget. The pinned kprog source plus twelve recorded
+patches and Lean 4.19.0 are the setup; compiled kernel definitions, Native,
+prepared inputs and the image remain untouched by this static job.
+
+| New universal law | Result and scope |
+| --- | --- |
+| numeric_value_materializes | SP's converted offset materializes to the requested numeric word for every base and register |
+| register_write_materializes | The existing generated width/slice writer agrees with canonical x86 scalar writes after materialization |
+| register_write_preserves_relation | A coherent relation for all GPRs survives every such write, including partial SP writes and 32-bit zero extension |
+
+The first theorem prints propext. The other two print propext,
+Classical.choice, Lean.ofReduceBool and Quot.sound, inheriting the existing
+generated scalar-refinement proof's trusted reduction. The full log is
+published; the corrected module has no unfinished-proof axiom. The failed
+835 log remains separately published with its error recovery intact.
+
+This settles the numeric register transfer in the stated entry relation.
+It still does not supply the real ABI/frame witness, prove concrete helper
+choices, erase private-stack-release effects, grant object authority or
+certify the generated C/BPF implementation. Those obligations continue;
+all semantic per-definition labels stay trusted. A new whole-cohort guest
+load is unnecessary while the owner's matched census 832 is pending.
