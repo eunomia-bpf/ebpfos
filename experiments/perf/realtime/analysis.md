@@ -4,18 +4,21 @@
 
 Can the one installed eBPFOS image sustain a requested 1 kHz control loop
 under stress-ng and PostgreSQL, and what is its observed latency gap against
-its own Native base? The latest checkpoint is job 1102's ten alternating
-matched pairs with high-resolution timers and HZ=1000 recorded. Both arms
-retain second-scale latency tails. These observations do not establish the
-approved real-time objective or a causal kernel-path explanation.
+its own Native base? The latest checkpoint is job 1129's ten alternating
+matched pairs with host-contention records, high-resolution timers and
+HZ=1000. Its largest observations are 6525/6131 microseconds on Native and
+compiled, respectively. The earlier job 1102 retains second-scale tails under
+different host exposure. Neither establishes the approved real-time objective
+or a causal kernel-path explanation.
 
 ## Setup
 
 The shared tree is `edit-loop-native`, Linux 7.1.8, four guest vCPUs and
 4 GiB guest memory. Each vCPU is individually pinned through QMP to its
 corresponding host CPU 0–3; `pinning.json` retains the actual thread IDs and
-affinity. The host is an ordinary shared KVM host, with CORE's compiler job
-active. The tests provide feasibility feedback, not a hard real-time bound.
+affinity. The host is an ordinary shared KVM host. Earlier cohorts overlap
+shared compilation; the latest cohort follows the CI departure recorded below.
+The tests provide feasibility feedback, not a hard real-time bound.
 
 `config.json` records the prepared baseline: cyclictest 2.11 requests four
 SCHED_FIFO priority-80 threads at 1000 microseconds, with equal periods;
@@ -410,13 +413,13 @@ Cyclictest measurements and ROS application diagnostics remain separate steps.
 
 The standard control/stress tools, complete PostgreSQL runtime, per-vCPU
 pinning, raw export, paired runner and separate attribution are prepared.
-Ten high-resolution-timer pairs on the rebuilt isolation configuration are
-complete and retain second-scale tails in both arms. The compiled arm has
-a median paired maximum cost above Native in this cohort. The approved
-real-time objective and causal attribution remain open. ROS 2 execution
-under interference on the new timer configuration is queued; historical
-250 Hz diagnostics remain separate. Configuration and host constraints
-stay explicit.
+Two high-resolution-timer ten-pair cohorts on the isolation configuration are
+complete. The latest, after CI departure, records millisecond-scale maxima
+and a median paired maximum ratio of 1.117464. Host conditions differ from
+the earlier second-scale cohort. The approved real-time objective and causal
+attribution remain open. ROS 2 dataflow under interference completes on both
+current images; short delivery-rate observations do not establish control-loop
+deadlines. Historical 250 Hz diagnostics remain separate.
 
 ## Host-contention evidence, November 16
 
@@ -564,3 +567,81 @@ lost older events, and the Native delivery-rate observation is incomplete.
 The uninstrumented ten-pair host-contention cohort1129 and application
 cohort1130 are already queued/running on this same installed image; their
 completed results, not these short diagnostics, supply the next ratios.
+
+## Ten pairs with host exposure recorded, November 16
+
+Question: what is the Native/compiled latency gap when the approved workload
+and CPU placement stay fixed and each arm retains its host scheduling evidence?
+Job 1129 runs 08:34:06–09:00:03 after successful producer 1125, at recorded parent
+9f43319168/kernel 8630c440b1. All twenty arms retain the same isolation timer
+configuration, TSC before/after, vCPU-to-host mappings 0–3, image sizes and mtimes
+reported above. Cyclictest and stress-ng statuses are zero for every arm;
+PostgreSQL parses. Four vCPUs / 4 GiB, priority 80, 1 ms period and ten alternating
+60-second pairs are unchanged. All ten pairs and every tail are included.
+
+| Pair | Native maximum, us | Compiled maximum, us | Compiled minus Native, us | Paired maximum ratio |
+| --- | ---: | ---: | ---: | ---: |
+| 0 | 5283 | 4202 | -1081 | 0.795381 |
+| 1 | 4900 | 4862 | -38 | 0.992245 |
+| 2 | 4784 | 5945 | 1161 | 1.242684 |
+| 3 | 6525 | 4408 | -2117 | 0.675556 |
+| 4 | 4581 | 6131 | 1550 | 1.338354 |
+| 5 | 4353 | 5876 | 1523 | 1.349874 |
+| 6 | 6073 | 4648 | -1425 | 0.765355 |
+| 7 | 5223 | 5179 | -44 | 0.991576 |
+| 8 | 4220 | 5470 | 1250 | 1.296209 |
+| 9 | 4778 | 5955 | 1177 | 1.246337 |
+
+The median paired maximum ratio is 1.1174644222, median paired gap +561.5 us.
+Paired gaps range -2117 to +1550 us and ratios 0.675556–1.349874. The cohort maxima
+are 6525 us Native and 6131 us compiled, differing by -394 us; these maxima occur
+in different pairs, so this is distinct from the median or largest paired
+gap. Both exceed the requested 1 ms period. None is a hard upper bound.
+PostgreSQL's paired throughput cost median is 1.0530051991, range
+0.996852–1.110243, for this co-running control workload rather than standalone
+application claim M5. Minimum-thread cycle ranges are 58852–59401 Native and
+59208–59406 compiled. The requested workload duration is not a proof of a
+fixed number of completed deadlines.
+
+Every arm records zero guest steal ticks but positive host vCPU runqueue wait.
+Summed waits over each marker window range 3633.165518–3735.121226 ms Native
+and3655.288823–3701.285384 ms compiled. All four thread spans retain their final
+sample. Host load1 maxima range 5.59–11.11 Native and 5.49–23.51 compiled;
+pair 4/5 compiled windows retain 22.96/23.51. Those global load values do not
+identify interference on a particular pinned CPU or explain a specific
+maximum. All values stay in the paired extract, with no trimming or threshold.
+No host observer errors are recorded.
+
+Five-second queue snapshots show only heavy job 1129 and one visible QEMU
+process per arm. They do not certify host exclusivity or observe every short
+job. Queue receipts independently show postprocessing 1131 at 08:40:00.663–
+08:40:04.918 overlapping pair 2's Native marker window. Its two trace parsers
+run on CPUs 4–23, outside vCPU CPUs 0–3; this overlap is retained rather than
+excluded. The raw process snapshots and scheduler/CPU-pressure timeline remain
+available. Aggregated waits cannot be subtracted from a cyclic maximum, and
+the separate lossy trace pair 1126 cannot identify this cohort's maximum paths.
+
+Infrastructure context is supplied by the cluster coordinator's November 16
+notice: at 06:07:03 UTC phobos-vt exhausted memory during the move of eunomia-x64
+CI runner VMs off the node. The node OOM killer killed a Workspace QEMU guest
+with about 8.4 GB resident. The coordinator attributes this to the external CI
+move, not this project, and reports that CI runners no longer run here
+(spark-manage 258e95cd). A matching guest-death run should be rerun unchanged;
+this notice calls for no project-code fix. The USECASE queue scan finds no
+receipt ending 05:57–06:17; this lane's completed cohort is much later. The
+06:53:47 producer 1109 admitted-budget kill has its own distinct recorded cause.
+
+The earlier 03:00 cohort's 1928.896/3068.138 ms tails remain raw and published.
+This later post-departure cohort has different host exposure as well as a
+fresh producer; the reduction does not isolate a compiler optimization, kernel
+path repair or scoped real-time version. The latest protocol is unchanged,
+and its paired gap is the result for its own observed conditions.
+
+arms-contention-20261116.csv and pairs-contention-20261116.csv are exported
+by the existing report phase from the completed raw cohort. results.csv adds
+the finished job row. Raw remains at TREE/raw/realtime/
+20261116-isolation-1khz-contention-pairs, with the queue and producer logs.
+Conclusion: the requested alternating baseline comparison and host record are
+complete. The compiled arm has the higher median paired maximum, while the
+largest cohort observation is on Native. Hard real-time behavior, causal
+maximum-path attribution and a scoped specialization gain remain unestablished.
