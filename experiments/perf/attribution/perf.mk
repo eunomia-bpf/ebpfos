@@ -93,6 +93,7 @@ perf-m10-source-reemit:
 # PERF_COMPONENT names the retained input, not a new source/build tree.
 PERF_VERIFY_IMAGES ?= native aot
 PERF_VERIFY_CPU_SECONDS ?= 1
+PERF_VERIFY_MEMORY_MIB ?= 2048
 perf-m10-component-verify: $(T)/inputs/exporter/image_export
 	$(if $(PERF_PREPARED_FILES),:,$(PYTHON) -m tools.aot.prepare --source $(PERF_COMPONENT) --output $(T)/raw/attribution/$(PERF_RUN)/component-verify/inputs)
 	@status=0; readers=; \
@@ -104,7 +105,7 @@ perf-m10-component-verify: $(T)/inputs/exporter/image_export
 	   --output $(T)/raw/attribution/$(PERF_RUN)/component-verify/$$image/verdict \
 	   --native $(T)/inputs/native.o --objtool $(T)/build/tools/objtool/objtool \
 	   --config $(T)/kernel.config --source-config $(T)/kernel.config \
-	   --memory-mib 2048 --cpus 4 --timeout-seconds 120 & \
+	   --memory-mib $(PERF_VERIFY_MEMORY_MIB) --cpus 4 --timeout-seconds 120 & \
 	  readers="$$readers $$!"; \
 	 done; \
 	 for reader in $$readers; do wait $$reader || status=$$?; done; exit $$status
