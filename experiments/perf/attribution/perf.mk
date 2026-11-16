@@ -6,13 +6,14 @@ perf-case-switch-prepare perf-case-switch-run:
 	$(PYTHON) experiments/usecases/uc1-specialized/application_cases.py --tree $(T) --run $(PERF_RUN) \
 	 --image $(or $(PERF_SWITCH_IMAGE),aot) $(if $(PERF_SWITCH_PACKAGE),--switch-package $(PERF_SWITCH_PACKAGE),) \
 	 --switch-application $(or $(PERF_SWITCH_APPLICATION),nginx) $(patsubst perf-case-%,%,$@)
-.PHONY: perf-case-switch-original-control
+.PHONY: perf-case-switch-original-control perf-case-switch-original-prepare
 # Reuse the original-body witness producer. Prepare against the newly built
 # image before the no-publication and publication controls; no source splice.
-perf-case-switch-original-control:
+perf-case-switch-original-prepare:
 	$(PYTHON) experiments/usecases/uc1-specialized/application_cases.py --tree $(T) \
 	 --run $(PERF_RUN)-package --image aot --jit-witness \
 	 --witness-function $(or $(PERF_SWITCH_FUNCTION),shmem_file_splice_read) prepare
+perf-case-switch-original-control: perf-case-switch-original-prepare
 	$(PYTHON) experiments/usecases/uc1-specialized/application_cases.py --tree $(T) \
 	 --run $(PERF_RUN)-control --image aot switch-run
 	$(PYTHON) experiments/usecases/uc1-specialized/application_cases.py --tree $(T) \
