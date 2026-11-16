@@ -629,7 +629,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Select boot milestones from Linux's sections and initcall relocations. | [boot_scope.py](../tools/aot/boot_scope.py) |
 | Bind materialized BTF IDs to the final image, never to the build guest. | [btf.py](../tools/aot/btf.py) |
 | Resolve A1's symbolic scalar IDs with the image's ordinary libbpf reader. | [btf_ids.c](../tools/aot/btf_ids.c) |
-| Build native and AOT kernels with Kbuild, completing the Native detached BTF storage through the shared encoder before linking. | [build.py](../tools/aot/build.py) |
+| Build native and AOT kernels with Kbuild, completing Native detached BTF storage before linking; compile focused objects with the same configuration and LLVM recipe without replacing installed images. | [build.py](../tools/aot/build.py) |
 | Build A1 guest artifacts together through CMake against the producer kernel's userspace SDK. | [build_export.py](../tools/aot/build_export.py) |
 | Carry the census compiler's bound runtime captures into its AOT manifest. | [capture_sites.py](../tools/aot/capture_sites.py) |
 | Prepare AOT load bodies directly from Source results; import providers from retained lowered IR on demand, without a full preliminary packaging pass; refresh existing nominal object inputs after Native ABI/debug-layout restoration. | [census.py](../tools/aot/census.py) |

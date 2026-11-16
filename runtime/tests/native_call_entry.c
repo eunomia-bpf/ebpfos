@@ -33,7 +33,7 @@ extern void bpf_task_release(struct task_struct *) __ksym;
 extern unsigned long native_call_task(const struct task_struct *) __ksym;
 unsigned long input;
 #if CASE == 35 || CASE == 36
-volatile unsigned long native_index = 1;
+volatile unsigned int native_index = 1;
 #endif
 #if CASE == 24 || CASE == 29
 __attribute__((noinline)) int inner_resource_call(void)

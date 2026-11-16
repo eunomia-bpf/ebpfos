@@ -113,7 +113,8 @@ def _source_address_controls(request, tmp_path, kind):
     assert len(rows) == 2
     for index, row in enumerate(rows):
         if baseline or (kind == 'stack' and index == 1):
-            reason = 'misaligned' if kind == 'atomics' else 'unbounded'
+            reason = ('misaligned' if kind == 'atomics' else
+                      'invalid unbounded variable-offset write')
             assert row['loaded'] == '0' and reason in read(f'control-{index}.verifier'), row
         else:
             assert row['loaded'] == '1' and row['runs'] == '256', row
