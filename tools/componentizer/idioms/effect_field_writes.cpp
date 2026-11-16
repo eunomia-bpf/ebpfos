@@ -1310,6 +1310,14 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
   // value can refute a proposed field bound by itself; neither kind closes
   // the remaining writer, construction or publication obligations.
   writerBounds<<"function\tinstruction\tbtf_id\ttype\tfield\toffset\tmaximum\tevidence\tread_promotion\texact_value\tbytes\n";
+  auto recordIntegerBound=[&](Function &function,unsigned site,const PointerField &field,
+      unsigned bytes,const std::optional<ebpfos::SourceStoredIntegerBound> &maximum,
+      StringRef evidence) {
+    writerBounds<<function.getName()<<'\t'<<site<<'\t'<<field.root<<'\t'
+        <<image.name(field.root)<<'\t'<<field.name<<'\t'<<field.offset<<'\t';
+    if(maximum)writerBounds<<maximum->maximum;
+    writerBounds<<'\t'<<evidence<<"\t0\t"<<unsigned(maximum && maximum->exact)<<'\t'<<bytes<<'\n';
+  };
   raw_fd_ostream pointerWrites(WriterBounds+".pointers.tsv",ec);
   if(ec){errs()<<ec.message()<<'\n';return 1;}
   pointerWrites<<"function\tinstruction\tbtf_id\ttype\tfield\toffset\tbytes\tvalue_obligation\tconditional\tread_promotion\n";
@@ -1542,6 +1550,21 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
         for(auto address:SourceAccesses->writes(destination,bytes)) {
           effects<<function.getName()<<'\t'<<site<<"\tsource_aggregate_layout_candidate\t"
               <<address.object<<'\t'<<address.offset<<'\t'<<bytes<<"\t0\t1\t0\n";
+          // The stored integer's branch bound is useful independently of
+          // the still-unresolved destination. Keep this in the diagnostic
+          // table only: do not update scalarHints, close the writer graph,
+          // emit an access declaration or promote a read from this candidate.
+          if(!FieldHints.empty() && value && value->getType()->isIntegerTy() &&
+              bytes && bytes<=8 && storedOperation) {
+            std::set<unsigned> path;
+            if(auto field=storedField(image,address.object,address.offset,bytes,path,false)) {
+              auto maximum=ebpfos::sourceStoredIntegerBound(value,bytes*8,
+                  *storedOperation,instruction,dominance,&integerBounds.facts);
+              recordIntegerBound(function,site,*field,bytes,maximum,
+                  maximum && maximum->guarded ? "source_layout_candidate_source_branch" :
+                  maximum ? "source_layout_candidate_integer_value" : "source_layout_candidate_unproved_value");
+            }
+          }
         }
       if (bindings.empty() || !bytes) {openWriter(false,function.getName(),std::to_string(site),"unbound_destination_or_extent");continue;}
       // Array instances share a declaring field. Count each source store
@@ -1577,13 +1600,11 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
                 rememberScalarMaximum(hint,maximum->maximum,maximum->exact);
                 hint.guarded+=maximum->guarded;
               }
-              writerBounds<<function.getName()<<'\t'<<site<<'\t'<<field->root<<'\t'
-                  <<image.name(field->root)<<'\t'<<field->name<<'\t'<<field->offset<<'\t';
-              if(maximum)writerBounds<<maximum->maximum;
-              writerBounds<<'\t'<<(maximum ? (isa<AtomicRMWInst>(instruction) ? "atomic_new_value" :
+              recordIntegerBound(function,site,*field,bytes,maximum,
+                  maximum ? (isa<AtomicRMWInst>(instruction) ? "atomic_new_value" :
                   isa<CallBase>(instruction) ? "decoded_store_new_value" :
                   maximum->interprocedural ? "source_call_graph" : maximum->guarded ? "source_branch" : "integer_representation") :
-                  "unproved_new_stored_value")<<"\t0\t"<<unsigned(maximum && maximum->exact)<<'\t'<<bytes<<'\n';
+                  "unproved_new_stored_value");
             }
           }
           continue;
