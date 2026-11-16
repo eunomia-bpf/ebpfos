@@ -188,15 +188,36 @@ def symbolic_load_lifetimes(folder, out):
                 single_definition_single_load=definitions[reg]==1 and bool(load),
                 load_opcode=load[2] if load else '', load_result_vreg=load[1] if load else '',
                 sole_use=use, input_mir=str(path)))
-        return rows
+        dump = (folder/(item['unit']+'-'+item['variant']+'.mir')).read_text()
+        physical = allocation_input(mir_body(dump, item['function'], 'After Virtual Register Rewriter')) or []
+        pairs = []
+        for index, line in enumerate(physical[:-1]):
+            address = re.fullmatch(r'\$r(\d+) = LD_imm64 (@[^,]+)(?:,.*)?', line)
+            if not address:
+                continue
+            load = re.fullmatch(r'\$[rw](\d+) = (LD[A-Z0-9]+) (?:killed )?\$r'+address[1]+r', (-?\d+)(?:\s+::.*|,.*)?', physical[index+1])
+            if load:
+                pairs.append(dict(unit=item['unit'], function=item['function'], variant=item['variant'],
+                    symbol=address[2], address_register=address[1], result_register=load[1],
+                    same_register=address[1]==load[1], load_opcode=load[2],
+                    materialization=line, load=physical[index+1]))
+        return rows, pairs
 
     with ThreadPoolExecutor(max_workers=len(os.sched_getaffinity(0))) as pool:
-        rows = [row for group in pool.map(one, cohort) for row in group]
+        groups = list(pool.map(one, cohort))
+    rows = [row for virtual, _ in groups for row in virtual]
+    pairs = [row for _, physical in groups for row in physical]
     out.mkdir(parents=True, exist_ok=True)
     (out/'symbolic-load-lifetimes.json').write_text(json.dumps(rows, indent=2)+'\n')
+    (out/'symbolic-load-physical.json').write_text(json.dumps(pairs, indent=2)+'\n')
     summary = dict(input_folder=str(folder), definitions=len(cohort),
                    symbolic_virtual_definitions=len(rows),
                    single_definition_single_load=sum(row['single_definition_single_load'] for row in rows),
+                   adjacent_physical_pairs={variant:dict(
+                       pairs=sum(row['variant']==variant for row in pairs),
+                       same_register=sum(row['variant']==variant and row['same_register'] for row in pairs),
+                       distinct_register=sum(row['variant']==variant and not row['same_register'] for row in pairs))
+                       for variant in sorted({row['variant'] for row in cohort})},
                    limits='Static retained MIR def/use spelling, not interference or CFG proof, allocator change, emitted fold or timing gain. No function selection or compiler admission changes.')
     (out/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
     print(json.dumps(summary))
