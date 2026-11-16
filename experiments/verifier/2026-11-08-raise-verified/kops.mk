@@ -362,6 +362,13 @@ kops-ud2-model:
 	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
 	  --formal-targets Reference.X86 Refinement.X86Dispatcher --output $(RAW)/kops-ud2-model-$(KOPS_RUN)
 
+.PHONY: kops-ud2-model-trace
+kops-ud2-model-trace:
+	mkdir -p $(RAW)/kops-ud2-model-$(KOPS_RUN)
+	strace -f -e trace=mmap,mprotect,clone,clone3 -o $(RAW)/kops-ud2-model-$(KOPS_RUN)/threads.log \
+	  $(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
+	  --formal-targets Reference.X86 Refinement.X86Dispatcher --output $(RAW)/kops-ud2-model-$(KOPS_RUN)
+
 .PHONY: kops-family-dispositions
 kops-family-dispositions:
 	$(PYTHON) -m tools.eval.whole_image.kprog \
