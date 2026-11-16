@@ -1,0 +1,5 @@
+job,revision,capture_job,configuration,image,window,previous_fields_equal,initial_unobserved_tids,crosses_start,crosses_end,largest_clipped_off_cpu_us,largest_clipped_runnable_us,raw
+1225,d3a2402689,1218,04-isolation,native,receipt,True,0,2,3,855.0,393.0,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-uart-clock-bracket-pilot/pilot-native/host-scheduler-boundaries.json
+1225,d3a2402689,1218,04-isolation,native,UART,True,0,2,0,1357.0,656.0,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-uart-clock-bracket-pilot/pilot-native/host-scheduler-boundaries.json
+1226,d3a2402689,1219,04-isolation,native,receipt,True,0,1,4,806.0,376.0,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-uart-clock-handoff-pilot/pilot-native/host-scheduler-boundaries.json
+1226,d3a2402689,1219,04-isolation,native,UART,True,0,1,0,946.0,81.0,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-uart-clock-handoff-pilot/pilot-native/host-scheduler-boundaries.json

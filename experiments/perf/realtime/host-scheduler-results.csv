@@ -12,3 +12,6 @@ job,revision,configuration,image,control,matched_vcpus,host_read_events,host_los
 1217,c48ac60b7f,04-isolation,aot,filtered_stack_threshold,4,1138199,0,0,27516,8999.0,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-filtered-stack-host-guest/00-aot
 1218,b18a3c2bc9,04-isolation,native,uart_bracket_unestablished,4,1140865,0,0,50414,4076.0,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-uart-clock-bracket-pilot/pilot-native
 1219,ccabef88d0,04-isolation,native,uart_bracket_local_offsets,4,1231948,0,0,21117,4052.0,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-uart-clock-handoff-pilot/pilot-native
+1227,f8465e48ff,04-isolation,native,kvm_events_lossy,4,2163116,249725,0,5125,,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-host-kvm-exit-pilot/pilot-native
+1228,c6dae6a464,04-isolation,native,parallel_host_kvm_qualified,4,2331057,0,0,6670,6996.0,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-host-kvm-parallel-pilot/pilot-native
+1229,c6dae6a464,04-isolation,aot,parallel_host_kvm_qualified,4,2285003,0,0,7114,,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-host-kvm-parallel-pilot/pilot-aot
