@@ -1,6 +1,23 @@
 # PERF uses the shared tree runner; these targets do not rebuild Source.
 # MAKEFILES=$PWD/experiments/perf/attribution/perf.mk is read before tree.mk.
 PERF_RUN ?= $(shell date -u +%Y%m%dT%H%M%SZ)
+.PHONY: perf-m10-field-writers
+perf-m10-field-writers:
+	$(PYTHON) -m tools.toolchain effect-field-writes --output $(T)/compiler/effect-field-writes
+	@status=0; readers=; index=0; \
+	 for source in $(PERF_FIELD_INPUTS); do \
+	  output=$(T)/raw/attribution/$(PERF_RUN)/field-writers/$$index; mkdir -p $$output; \
+	  printf '%s\n' "$$source" > $$output/input.txt; \
+	  $(T)/compiler/effect-field-writes \
+	   --input=$$source --btf=$(T)/inputs/native.vmlinux \
+	   --table=$$output/writes.tsv --report=$$output/report.tsv \
+	   --pointer-table=$$output/pointer-writes.tsv --nullability=$$output/nullability.tsv \
+	   --field-hints=$$output/field-hints.tsv --writer-bounds=$$output/writer-bounds.tsv \
+	   --writer-effects=$$output/writer-effects.tsv --argument-bounds=$$output/argument-bounds.tsv \
+	   > $$output/stdout.txt 2> $$output/stderr.txt & readers="$$readers $$!"; \
+	  index=$$((index+1)); \
+	 done; \
+	 for reader in $$readers; do wait $$reader || status=$$?; done; exit $$status
 .PHONY: perf-m10-object-input-test
 perf-m10-object-input-test:
 	$(PYTHON) -m tools.toolchain btf-types.so --output $(T)/compiler/types.so
