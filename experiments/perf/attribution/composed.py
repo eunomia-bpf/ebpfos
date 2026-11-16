@@ -125,10 +125,14 @@ say packages-merged
                 elif args_hold == 'poll':
                     lines.append('$bb rm -f /output/unpub-%d' % index)
                     held = '$bb sh -c "while [ ! -f /output/unpub-%d ]; do $bb usleep 50000; done"' % index
-                else:
-                    # A sleeping process holds the link: no CPU, and no file in
-                    # /tmp, which is where the timed workload makes its hot file.
+                elif args_hold == 'sleep':
+                    # Nothing releases a sleeping holder, so the loader stays
+                    # until its own timeout: `sleep 600` per window made job
+                    # 1211 block for ten minutes a window (killed). Kept only
+                    # for a run whose windows are expected to be abandoned.
                     held = '$bb sleep 600'
+                else:
+                    raise SystemExit('unknown --hold %r' % args_hold)
                 lines.append('( cd /changed && /image-link --result /output/pub-%d.json '
                              '--jit-metadata --cgroup /sys/fs/cgroup/target image.tsv '
                              '-- %s ) > /output/pub-%d.log 2>&1 &' % (index, held, index))
