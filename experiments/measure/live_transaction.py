@@ -48,6 +48,13 @@ ARMS = {'native': ('native', None), 'runtime': ('native', 'entry_link'), 'aot': 
 # the worker count follows this size.
 GUEST_MIB = 6144
 
+# Loads one guest of GUEST_MIB can carry before its own OOM killer takes
+# image-link: 11-15's 2,404 OOM-killed guests held a median of 8 loads, 41 at
+# the 90th percentile, and 215 at most. A piece sized above the ceiling loses
+# the loads it never reached; the per-object receipt keeps the answers of the
+# ones it did (d356a62677), but only a piece under the ceiling publishes.
+GUEST_LOAD_CEILING = 150
+
 
 def launch(mode, progress=False):
     link = ''

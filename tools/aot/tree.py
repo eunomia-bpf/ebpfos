@@ -195,9 +195,17 @@ def live_config(tree):
     from experiments.measure import live_transaction
     result = json.loads((tree/'inputs/measurement.json').read_text())
     outputs = [dict(file='during.txt')]
+    # One piece must fit a guest's measured load ceiling, or its own OOM killer
+    # takes image-link before it publishes: 11-15 lost whole pieces at --split 2
+    # (2,009-entry batches cut in half, 1,004 per piece, against a ceiling of
+    # about 150 loads). The split covers the largest batch, so no batch's piece
+    # exceeds the ceiling.
+    largest = max(len((tree/'inputs/export'/label/'image.tsv').read_text().splitlines())
+                  for label in json.loads((tree/'inputs/export/batches.json').read_text()))
+    split = -(-largest // live_transaction.GUEST_LOAD_CEILING)
     result['live'] = dict(
         command=[sys.executable, str(ROOT/'experiments/measure/live_transaction.py'),
-                 '--tree', str(tree), '--raw', '{raw}', '--split', '2',
+                 '--tree', str(tree), '--raw', '{raw}', '--split', str(split),
                  '--progress', '--timeout', '1800',
                  '--workers', str(live_workers(memory_mib=live_transaction.GUEST_MIB))],
         native_arm='native', arms=dict(runtime='runtime', aot='aot'),

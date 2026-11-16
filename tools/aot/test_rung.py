@@ -510,3 +510,29 @@ def test_make_tree_sync_extraction_and_retained_native_inputs(tmp_path, monkeypa
     assert opt.read_bytes() == (captured/'linked-ir.bc').read_bytes()
     assert preopt.read_bytes() == (captured/'linked-ir.preopt.bc').read_bytes()
     assert any(path.name.endswith('.precodegen.bc') for path in stages)
+
+
+def test_live_split_sizes_every_piece_under_the_guest_load_ceiling(tmp_path):
+    # 11-15 lost whole live pieces at --split 2: a 2,009-entry batch cut in
+    # half is 1,004 loads against a 6,144 MiB guest's measured ceiling of about
+    # 150, so the guest's own OOM killer took image-link before it published
+    # (2,404 of 8,808 guests, only 1,212 complete). The split now covers the
+    # largest batch, so no piece is over the ceiling.
+    import json
+    from experiments.measure import live_transaction
+    from tools.aot.tree import live_config
+    tree = tmp_path/'tree'
+    (tree/'inputs/export').mkdir(parents=True)
+    sizes = {'batch-000': 2009, 'batch-001': 326, 'batch-002': 77}
+    (tree/'inputs/export/batches.json').write_text(json.dumps(sorted(sizes)))
+    for label, size in sizes.items():
+        (tree/'inputs/export'/label).mkdir()
+        (tree/'inputs/export'/label/'image.tsv').write_text(
+            ''.join('object-0_%d.o\t-\tfunction_%d\t-\t-\n' % (i, i) for i in range(size)))
+    (tree/'inputs/measurement.json').write_text(json.dumps(dict(definitions='d')))
+    live_config(tree)
+    live = json.loads((tree/'inputs/measurement-live.json').read_text())['live']
+    split = int(live['command'][live['command'].index('--split')+1])
+    assert split == -(-max(sizes.values()) // live_transaction.GUEST_LOAD_CEILING)
+    for size in sizes.values():
+        assert -(-size // split) <= live_transaction.GUEST_LOAD_CEILING
