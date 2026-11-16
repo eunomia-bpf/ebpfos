@@ -4328,3 +4328,61 @@ batches. This sparse cohort therefore creates 162 batches, rather than six
 consecutive groups, with two guests running concurrently under its admitted
 15 GiB job limit. The initial scheduling note's six-batch prediction is
 withdrawn; no batch result is dropped or rerun to change that grouping.
+
+845 completes all 162 planned batches and all 190 definition loads in 613 s.
+The common census receipt records normal BPF_PROG_LOAD with the kernel JIT,
+without a trusted retry or workload boot. The actual Native image remains
+a7f4337b7, path inputs/native.bzImage, mtime_ns 1794827390688801702,
+size 5,014,528 bytes. The admitted job limit is 15 GiB; peak sampled PSS is
+990,492,672 bytes with no aggregate budget excess.
+
+| Same 190-definition cohort | Native 128 baseline | Native a7, job 845 |
+| --- | ---: | ---: |
+| Verified | 26 | 64 |
+| Rejected | 164 | 124 |
+| Budget exceeded, without a verdict | 0 | 2 |
+| Prior verified definitions lost | — | 0 |
+
+Thirty-eight rejected definitions now verify, and all 26 baseline admissions
+remain verified. The two budget outcomes remain separate from both verdicts.
+The remaining rejected classes are pointer_provenance 57, other 20,
+offset_bounds 17, register_initialization 14, memory_bounds 9,
+memory_alignment 4, ownership 2 and program_context 1. Thirteen definitions
+still terminate at R12 !read_ok; this is the next register-class diagnosis,
+alongside the larger pointer class. These are observations of the whole
+compiled definitions under a7, not a causal attribution to every individual
+intervening descriptor change or to new compiler optimization.
+
+The unchanged generated per-definition entries, baseline comparison, cohort,
+census receipt and memory record are committed with this report. VERIFIED
+receives them for the common measurement publication. The full configuration
+still awaits its own completed census; the six definitions are unchanged.
+Kprog instruction-semantic labels remain trusted pending concrete binding,
+entry/frame, memory authority and event-correspondence proofs. The normal
+64/190 admission result does not promote those separate proof obligations.
+
+### Remaining frame/MSR proof-call preservation class
+
+The completed 845 diagnostics expose the next instance of the same generic
+proof-call contract gap. Frame-address and safe/unchecked MSR descriptors
+live outside the fixed typed-opcode macro updated in fa4. Their temporary
+proof services therefore still clear ARG6, although the native recipes
+preserve its physical R9. The frame-address family reads RBP into RAX;
+the MSR recipes use RAX/RCX/RDX/R8 and their declared pointers/stack only.
+The existing MSR exception handler changes RAX/RDX or its encoded R8 error
+register and retains R9. Ordinary helper/kfunc calls keep their ABI effects.
+
+Kernel 373abf49b extends the existing source-declared
+proof_helper_preserve_mask to both frame-address operations and all four
+safe/unchecked RDMSR/WRMSR variants. It changes no native bytes, proof
+instructions, generated program bytes, verifier rules or runtime checks.
+The width-eight coerce return and compiled-instruction preservation remain
+intact. The incoming alignment change 50f724726 is retained beneath it;
+the current census 846 keeps its already built a7 image unchanged.
+
+The source is committed before object and KVM checks. All object writes,
+the sole Native refresh and focused loads follow 846. Focused comparisons
+will use 845's actually remaining register class, rather than repeat the
+entire 190-definition set. An ordinary-helper rejection control remains
+necessary to distinguish this descriptor-only contract from an ABI change.
+No recovery count is claimed for this new source until those loads finish.

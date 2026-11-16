@@ -305,3 +305,4 @@ a7f4337b7_source,will-842,control_abi_allocation_trace,,,,,,,17,FAILNumericAddre
 a7f4337b7_source,will-843,control_abi_model_sync,,,,,,,84,PASS162modules156retained6checked;NumericAddress56.765s;LeanElab.asyncfalse;actual12GiB;PSS871166976bytes;conditionalmodeltheoremsonly;noKVMoradmissiongain
 a7f4337b7_source,will-841,production_binding_dependency,,,,,,,0,NOTRUNdependency839packagefailed;workerabsent;noKVMorverdict
 a7f4337b7,will-844,production_binding_recovered,,,,,,,24.91,FAILstaleinstalledcodegenoutputpreservation;guestBTFcapturebooted;functionnotexecuted;PSS530012160bytes;noadmissiongain
+a7f4337b7,will-845,ud2_current_base_batched,,,,,,,613,COMPLETE190normalcensusloads;64verified124rejected2budgetexceeded;38newpasses26oldpassesheld;162batches2parallelguests;retainedcompiledobjects;noimagebootorwholeconfigurationclaim

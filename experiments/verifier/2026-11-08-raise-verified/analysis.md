@@ -1933,51 +1933,55 @@ whichever verdict those definitions would have had is simply absent. Job 832
 runs as the only writer, so its census gives these entries a verdict instead of
 an ENOENT; that is the check that closes this finding.
 
-### The 1,770-definition class is one out-of-range register: r12
+### The 1,770-definition class is one register, r12, cleared by a helper call
 
 The full-image histogram ranks `register_initialization` second with 1,770
-definitions, 1,668 of them ending at the same diagnostic. The diagnostic is
-`R12 !read_ok`, and R12 is not a register BPF has: the ISA names r0–r10. That
-is the actual shape of the class, and it is one emitter bug, not 1,770
-independent refusals.
+definitions, 1,668 of them ending at the same diagnostic, `R12 !read_ok`. R12
+is a real register of this kernel: `include/uapi/linux/bpf.h:75` declares
+`BPF_REG_12 = 12`, `include/linux/filter.h:53` aliases it to `BPF_REG_ARG6`,
+and `bpf_arg_regno` places the sixth x86 argument in it. So the class is one
+register and one cleared-liveness path, not 1,770 independent refusals, and not
+an out-of-range encoding.
 
-Cause, from `raw/verified-census-20261115T112238Z` and the prepared object it
-loaded. `object-0_119.o` (`sysvec_reschedule_ipi`) rejects with verifier
-instruction 69, and the diagnostic quotes the three-instruction sequence:
+Cause, from `raw/verified-census-20261115T112238Z` and the object it loaded.
+`object-0_119.o` (`sysvec_reschedule_ipi`) rejects at verifier instruction 69,
+and the diagnostic quotes the sequence:
 
 ```
 59: (b4) w12 = 0                ; R12=0
 ...
+63: (85) call bpf_get_current_task_btf#158
+...
+66: (16) if w1 == 0x0 goto pc+2
 69: (bc) w0 = w12              ; R12 !read_ok
 ```
 
-`b4` is `BPF_ALU32_IMM` with `dst_reg` in the instruction's low nibble: `b4 0c`
-puts 12 in `dst_reg`, and `bc c0` puts 12 in `src_reg`. `llvm-objdump` renders
-both as `<unknown>` because no BPF register has that number:
-`llvm-objdump -dr inputs/prepared/0_119/program.o` shows
-`12: b4 0c 00 00 00 00 00 00 <unknown>`, `24: b4 0c 00 00 01 00 00 00
-<unknown>` and `25: bc c0 00 00 00 00 00 00 <unknown>` inside
-`<irqentry_enter>`. The same object's other instructions use only r0–r10.
+`b4 0c` puts 12 in `dst_reg` and `bc c0` puts 12 in `src_reg`;
+`llvm-objdump` prints both as `<unknown>` because its BPF register table stops
+at r10. The value is written at 59 and read at 69, and the only event between
+them that can drop it is the helper call at 63. `kernel/bpf/verifier.c:1805`
+lists the caller-saved set as `BPF_REG_0 … BPF_REG_5, BPF_REG_ARG6`, so a
+helper call clears R12 by the ABI's own rule, and the read at 69 then sees an
+uninitialized register. The branch at 66 is not the cause: it saves states, and
+a saved state only carries what the call left.
 
-Why the verifier reports it late rather than at instruction 12: BPF tracks
-r11–r15 as internal registers with unreadable state, so writing `w12 = 0`
-records a value on r12 and straight-line flow accepts it. The branch at
-instruction 15 (`if w1 != 0 goto +0x9`) saves states; the read at 25
-(`w0 = w12`) then takes a state where r12 was never marked readable, and
-`check_reg_arg` refuses with `!read_ok`. That is why the class's diagnostic
-points at the *read* and names r12, and why all seven distinct causes in the
-histogram are the same shape at different register numbers (R0 35, R3 34, R4
-14, R2 12, and so on): the read site's destination register moves, the source
-is always an out-of-range one.
+That makes this the proof-helper preservation class, not a register-encoding
+bug. A KOperation region's restore carries a
+`proof_helper_preserve_mask` per descriptor (`verifier.c:5833`), and a
+proof-only helper should not clear an argument register whose value the region
+still needs. On the current pin (`a7f4337b7`) that mask includes ARG6, the fix
+having landed as `12816872d` on `fa4c32bac`. The 1,770 entries are the older
+`c8d24aad1` cohort, so they describe a defect that is already repaired on the
+base the next census runs on, and their recovery is that census's to report,
+not a new emitter change.
 
-One generic fix in the emitter covers the whole class: name the result register
-r0, its function's declared return register, instead of r12. That is one
-constant, not 1,770 cases, and it is a compiler-emission fix with no verifier
-relaxation — the current refusal is correct, given an object that names a
-register the ISA does not have.
+Correction recorded: an earlier version of this section claimed R12 was
+outside the ISA's r0–r10 and proposed naming r0 instead. KOPS showed
+`BPF_REG_12` is declared in this kernel's UAPI and maps to native R9, so
+renaming the register would change which physical register carries the value —
+the class is a lost value across a call boundary, not a misnamed register.
 
-Limits: this is diagnosed on one object and the class's shared cause is
-inferred from its identical diagnostic text across 1,668 entries, not from
-disassembling each. The fix belongs to whoever owns the native-sequence
-emitter; this section records the finding and the evidence for it, not a patch,
-and the count stays 0 recovered until a census runs over a fixed build.
+Limits: diagnosed on one object; the shared cause is inferred from the
+identical diagnostic across 1,668 entries, not from disassembling each. This
+section records the mechanism and the evidence, not a patch. The count stays
+0 recovered until a census runs on the current base.
