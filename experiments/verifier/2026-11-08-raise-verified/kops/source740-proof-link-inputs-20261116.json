@@ -1,0 +1,14 @@
+{
+  "records": 12863,
+  "definitions": 5688,
+  "statuses": {
+    "link_unavailable": 3887,
+    "linked_and_rendered": 6163,
+    "linked_render_unavailable": 1929,
+    "pipeline_bug": 884
+  },
+  "kprog_commit": "1c76020b9c6a12b4fd6a5e4fa75ef23ebf34d722",
+  "inputs": "/workspaces/store/trees/edit-loop-native/raw/kops-operation-inputs-source740-renderer-20261116",
+  "linker": "/workspaces/store/trees/edit-loop-native/build/tools/kprog/release/native-link",
+  "scope": "upstream proof-link and renderer input stage; entry boundary is fixture metadata; original compiled definitions unchanged; no verifier or ISA-fidelity verdict"
+}

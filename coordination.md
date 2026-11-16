@@ -1094,3 +1094,15 @@ minimum fits, instead of admitting this non-scalable proof process at 3 GiB.
 That is a genuine memory requirement, not a dependency on census output.
 KOPS continues independent native-link tool/input adaptation; its Rust host
 dependency will have one shared installation and build in the persistent tree.
+
+
+KOPS 777 updates the proof attachment after the COMPLETE native-link input
+stage. Use `source740-linked-kprog-verdicts-20261116*.csv` (three pages) and
+JSON in the existing kops experiment, superseding the earlier unbound proof
+table. 776 attempted all 12,863 native records and retains every outcome;
+884 NOP-to-empty upstream parser errors make the collection exit nonzero.
+All 5,508 UD2 records link/render; local `__bug_table` LEAs expose a real
+upstream object-binding limitation. Every proof definition remains trusted,
+with ordinary census tiers and all six measurement definitions unchanged.
+Native-link uses one shared Rust 1.85.0 dependency and the persistent tool
+build; no canonical Source/prepared/Native/image writer was added.

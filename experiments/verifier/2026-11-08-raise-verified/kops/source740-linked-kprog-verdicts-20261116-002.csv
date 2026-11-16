@@ -1,0 +1,3123 @@
+id,function,family,label,status,reason,records
+0_7017,irq_matrix_online,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_702,delete_from_page_cache_batch,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7022,exit_tasks_rcu_finish,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7026,rcu_barrier_handler,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_7028,synchronize_rcu,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7029,rcu_momentary_eqs,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_703,mempool_free_bulk,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7033,rcutree_report_cpu_dead,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7044,__dma_sync_sg_for_cpu,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7047,__swiotlb_sync_single_for_cpu,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7060,stack_trace_print,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7088,get_futex_key,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7089,exit_pi_state_list,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",3
+0_7091,futex_unlock_pi,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_7094,__flush_smp_call_function_queue,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_7105,__rb_allocate_pages,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_7123,trace_printk_seq,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7126,trace_buffered_event_disable,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_7131,trace_hwlat_raw,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7142,event_id_read,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7153,traceon_count_func,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7164,bpf_get_kprobe_info,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_717,__lru_add_drain_all,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7170,trace_event_dyn_try_get_ref,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7186,map_lookup_and_delete_elem,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7191,copy_from_bpfptr,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7194,bpf_obj_free_fields,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",3
+0_7201,do_check_insn,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",3
+0_7222,__bpf_list_del,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7255,bpf_convert_ctx_accesses,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_7259,bpf_mprog_detach,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_7277,__free_by_rcu,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_7335,ring_buffer_put,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7338,__perf_event_enable,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_734,memdup_user_nul,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7341,perf_install_in_context,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",4
+0_7343,perf_try_init_event,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7346,perf_event_exec,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_735,account_locked_vm,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7350,perf_event_exit_task,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7353,perf_aux_output_flag,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7365,filemap_unaccount_folio,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7366,mempool_exit,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7388,kswapd_run,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7412,pcpu_dump_alloc_info,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7422,unpin_folios,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7423,try_grab_folio_fast,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",3
+0_7424,populate_vma_page_range,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7427,__zap_vma_range,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7428,insert_page_into_pte_locked,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",3
+0_7432,__x64_sys_mincore,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7433,mlock_fixup,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_7440,dontunmap_complete,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7441,folio_walk_start,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_7445,folio_add_file_rmap_pud,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7449,vmap_range_noflush,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",4
+0_7452,vm_area_add_early,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",3
+0_7454,vma_shrink,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",4
+0_7464,memblock_insert_region,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7475,mminit_validate_memmodel_limits,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_749,pcpu_build_alloc_info,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_75,smp_text_poke_int3_handler,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7510,send_sigio_to_task,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7515,dget_parent,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7540,grab_requested_root,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7548,simple_write_to_buffer,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7551,simple_write_end,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7564,inode_sleep_on_writeback,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7565,umount_one,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7583,load_elf_binary,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7587,iomap_iter_advance,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7588,iomap_writepages,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7589,iomap_page_mkwrite,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_759,is_valid_gup_args,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",6
+0_7590,iomap_dio_bio_iter,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7592,__iomap_read_end_io,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_7614,kernfs_fop_write_iter,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7616,sysfs_create_bin_file,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7619,compat_only_sysfs_link_entry_to_kobj,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7630,blkdev_direct_IO,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7632,bio_endio,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7633,bdev_rw_virt,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_764,vmf_insert_pfn_prot,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",4
+0_766,handle_mm_fault,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",8
+0_7663,blk_mq_put_rq_ref,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7684,sg_last,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_769,mincore_hugetlb,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7692,__kfifo_dma_in_prepare_r,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_770,__x64_sys_munlock,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7709,sg_alloc_table_chained,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7710,sbitmap_queue_get_shallow,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_7719,pci_device_add,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_7735,pci_set_vga_state,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_774,mmap_read_lock_maybe_expand,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_7743,pci_required_resource_failed,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_776,move_pgt_entry,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_7764,acpi_os_read_memory,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_777,walk_page_range_mm_unsafe,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",3
+0_780,folio_mkclean,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_782,folio_remove_rmap_pud,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7852,virtqueue_resize,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7880,uart_carrier_raised,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7902,component_unbind_all,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7904,cleanup_glue_dir,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_791,vms_complete_munmap_vmas,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_792,vma_link,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",3
+0_7929,add_dr,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_793,__vm_munmap,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_794,__alloc_pages_slowpath,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",3
+0_7973,dst_setup,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7975,mtree_alloc_cyclic,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7976,mas_store,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_7978,radix_tree_preload,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7981,seq_buf_to_user,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_7984,timerqueue_add,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_799,alloc_pages_exact_nid_noprof,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8,vdso_fault,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_8003,map_vdso,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8005,x86_pmu_del,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8009,amd_core_pmu_init,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8028,intel_get_arch_pebs_data_config,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8029,intel_pmu_drain_pebs_icl,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_8031,release_lbr_buffers,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8032,intel_pmu_lbr_init_hsw,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8042,decode_bug,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8071,arch_check_bp_in_kernelspace,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8080,fpregs_lock_and_load,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",3
+0_8083,__xfd_enable_feature,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8087,parse_legacy,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8091,retbleed_parse_cmdline,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8095,tsa_apply_mitigation,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",4
+0_8123,noop_apic_read,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8136,kprobe_fault_handler,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_814,memfd_folio_has_extra_refs,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8145,sync_global_pgds,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",3
+0_8146,__kernel_physical_mapping_init,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_8149,iounmap,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_8150,early_ioremap_init,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8153,choose_new_asid,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_816,finish_open,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8184,_local_bh_enable,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_821,vfs_read,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8216,workqueue_set_min_active,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8217,wq_cpu_intensive_thresh_init,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8225,kthread_stop,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8252,dec_rlimit_ucounts,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8270,relax_compatible_cpus_allowed_ptr,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8276,switched_to_fair,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8280,__sched_setscheduler,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8282,push_rt_task,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8288,task_contending,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",3
+0_8293,switching_to_idle,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8296,var_wake_function,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8313,freq_qos_add_notifier,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8322,nbcon_emit_next_record,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8329,irq_thread_dtor,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_833,begin_new_exec,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_8332,free_percpu_nmi,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8345,msi_check_level,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_835,pipe_double_lock,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8355,srcu_funnel_exp_start,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8365,rcutree_migrate_callbacks,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_8382,process_unwind_deferred,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8401,run_timer_softirq,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_8416,clockevents_program_event,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8417,tick_setup_device,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8421,handle_futex_death,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8423,futex_requeue,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",5
+0_8426,smp_call_function_single,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_8431,__unregister_kprobe_top,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8439,rb_buffer_peek,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_844,atomic_open,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8443,ring_buffer_map,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_8445,__ftrace_trace_stack,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8463,trace_print_print,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8472,trace_get_event_file,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8480,create_filter,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8484,register_trigger_traceon_traceoff_cmds,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_8502,trace_event_dyn_put_ref,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_8506,rethook_find_ret_addr,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8511,bpf_jit_blind_constants,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8519,bpf_map_free,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",7
+0_852,d_instantiate,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8542,process_irq_flag,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8564,bpf_iter_link_fill_link_info,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_8574,bpf_percpu_array_copy,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_8591,bpf_mprog_fetch,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",3
+0_8598,btf_parse_fields,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",8
+0_861,ihold,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_862,discard_new_inode,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_865,fd_install,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8665,__static_call_update,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8668,put_pmu_ctx,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",3
+0_8674,perf_event_pause,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8681,perf_mmap_rb,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8697,filemap_remove_folio,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_870,mntput_no_expire_slowpath,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8720,kswapd,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",3
+0_8722,try_to_free_mem_cgroup_pages,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",3
+0_8729,mmap_action_prepare,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8737,cmdline_parse_core,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8752,__list_lru_walk_one,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8755,gup_fast_folio_allowed,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8756,faultin_page_range,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",3
+0_8757,__vma_start_write,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",3
+0_8763,copy_page_range,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8764,mincore_pte_range,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8784,vm_area_register_early,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_8785,vmap_init_free_space,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_8786,do_vmi_align_munmap,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8788,expand_downwards,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",3
+0_8789,__alloc_frozen_pages_noprof,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8796,memblock_double_array,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_880,seq_hex_dump,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_8805,__kmem_obj_info,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8811,do_dentry_open,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",7
+0_8820,super_setup_bdi_name,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8835,putname,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8841,filename_unlinkat,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8844,pollwake,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8854,iput_not_last,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8872,statmount_string,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",5
+0_8878,listxattr,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8880,simple_write_begin,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_890,stashed_dentry_prune,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8919,iomap_iter,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",5
+0_8920,iomap_writeback_folio,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",8
+0_8924,iomap_fail_reads,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8927,proc_apply_options,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8930,mem_rw,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8943,kernfs_get_parent,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8949,sysfs_create_dir_ns,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8955,eventfs_set_attrs,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8959,bd_yield_claim,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",4
+0_8962,blkdev_bio_end_io_async,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8963,bio_free,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",3
+0_8968,elv_iosched_store,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_8974,submit_bio_noacct_nocheck,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_898,writeback_single_inode,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",3
+0_8989,__blk_mq_unfreeze_queue,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9001,bio_cmd_bio_end_io,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9005,badblocks_set,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9009,disk_check_media_change,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9010,disk_register_independent_access_ranges,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9018,iov_iter_kvec,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9027,once_deferred,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_904,page_cache_pipe_buf_try_steal,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9041,sg_pool_alloc,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9075,pci_dev_res_restore,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_9080,__pci_enable_msix_range,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9123,acpi_fwnode_get_name,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9203,tty_ldisc_reinit,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9209,n_null_init,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9228,crng_reseed,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9234,component_unbind,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9261,devres_get,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_927,iomap_dio_bio_end_io,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_928,iomap_add_to_ioend,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_9305,cp_data_write,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9306,mtree_insert_range,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9337,x86_pmu_start,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",3
+0_9344,amd_pmu_lbr_del,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9350,update_pmu_cap,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",3
+0_9354,dyn_constraint,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9363,reserve_lbr_buffers,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9364,intel_pmu_lbr_init_skl,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9365,p4_pmu_handle_irq,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9395,e820__update_table,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_94,cpu_set_bug_bits,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",27
+0_9401,__text_poke,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",7
+0_9413,xfd_update_static_branch,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9427,vmscape_apply_mitigation,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9430,disable_freq_invariance_workfn,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9437,apply_microcode_late,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9458,arch_early_irq_init,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",3
+0_9476,free_init_pages,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9478,phys_p4d_init,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_9499,__put_task_struct,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",3
+0_95,setup_cr_pinning,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9500,replace_mm_exe_file,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9509,__cpuhp_state_remove_instance,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9512,delayed_put_task_struct,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9519,__insert_resource,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9523,file_ns_capable,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9529,force_sig_mceerr,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9541,check_flush_dependency,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9544,__flush_workqueue,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",10
+0_9545,apply_workqueue_attrs_locked,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9548,current_is_workqueue_rescuer,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_955,internal_create_group,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_9551,transfer_pid,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9555,version_sysfs_builtin,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9559,kthread_affine_preferred,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",4
+0_9589,__schedule,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_9610,active_load_balance_cpu_stop,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_9618,set_cpus_allowed_dl,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9619,dequeue_dl_entity,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",4
+0_9620,update_dl_revised_wakeup,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",3
+0_9622,__getparam_dl,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9625,prio_changed_idle,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9633,build_sched_domains,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",8
+0_9639,down_read_interruptible,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_964,bdev_file_open_by_dev,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",3
+0_9649,console_srcu_read_unlock,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9655,nbcon_cpu_emergency_exit,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_967,blkdev_bio_end_io,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9671,irq_domain_remove,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9672,irq_domain_free_fwnode,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9676,__msi_domain_alloc_irqs,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_968,bio_trim,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_9686,tasks_cblist_init_generic,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",3
+0_9688,srcu_expedite_current,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9689,__srcu_check_read_flavor,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",5
+0_9690,rcu_sr_normal_gp_cleanup_work,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_9714,unwind_deferred_request,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_9736,usleep_range_state,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9755,requeue_pi_wake_futex,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_9767,tracepoint_add_func,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",3
+0_9775,__rb_map_vma,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_9787,late_trace_init,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9792,early_trace_init,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9795,trace_print_raw,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9805,event_create_dir,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_9812,create_filter_start,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9816,register_trigger_stacktrace_cmd,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9828,destroy_local_trace_kprobe,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_9839,irq_work_queue_on,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_9851,btf_record_free,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9867,mark_ptr_or_null_regs,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9878,bpf_fill_super,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9884,bpf_throw,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",4
+0_9892,bpf_vlog_reset,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9894,bpf_compute_subprog_arg_access,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_9897,bpf_iter_detach_map,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9910,bpf_lru_pop_free,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9923,bpf_mprog_delete,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2
+0_993,blk_mq_exit_hctx,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1
+0_9939,btf_get_info_by_fd,ud2,trusted,kprog_verifier_refused,"0: R1=ctx() R10=fp0
+; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 277 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",3
+0_10741,default_idle,verw,trusted,kprog_render_unavailable,proof-link linked_render_unavailable: unsupported mnemonic: verw   WORD PTR [rdi],1
+0_1455,hlt_play_dead,verw,trusted,kprog_render_unavailable,proof-link linked_render_unavailable: unsupported mnemonic: verw   WORD PTR [rsi],1
+0_14814,early_fixup_exception,verw,trusted,kprog_render_unavailable,proof-link linked_render_unavailable: unsupported mnemonic: verw   WORD PTR [rsi],1
+0_16073,stop_this_cpu,verw,trusted,kprog_render_unavailable,proof-link linked_render_unavailable: unsupported mnemonic: verw   WORD PTR [rsi],1
+0_20072,mwait_idle,verw,trusted,kprog_render_unavailable,proof-link linked_render_unavailable: unsupported mnemonic: verw   WORD PTR [rdi],1
+0_20618,x86_idle_clear_cpu_buffers,verw,trusted,kprog_render_unavailable,proof-link linked_render_unavailable: unsupported mnemonic: verw   WORD PTR [rdi],1
+0_2782,crash_nmi_callback,verw,trusted,kprog_render_unavailable,proof-link linked_render_unavailable: unsupported mnemonic: verw   WORD PTR [rdi],1
+0_7292,native_safe_halt,verw,trusted,kprog_render_unavailable,proof-link linked_render_unavailable: unsupported mnemonic: verw   WORD PTR [rdi],1
+0_9449,mwait_play_dead,verw,trusted,kprog_render_unavailable,proof-link linked_render_unavailable: unsupported mnemonic: verw   WORD PTR [rsi],1
+0_3715,__wbnoinvd,wbinvd,trusted,kprog_render_unavailable,proof-link linked_render_unavailable: unsupported mnemonic: wbinvd,1
+0_8623,wbnoinvd,wbinvd,trusted,kprog_render_unavailable,proof-link linked_render_unavailable: unsupported mnemonic: wbinvd,1
+0_3293,x86_fsbase_write_cpu,wrfsbase,trusted,kprog_render_unavailable,proof-link linked_render_unavailable: unsupported mnemonic: wrfsbase r9,1
+0_4044,__switch_to,wrfsbase,trusted,kprog_render_unavailable,proof-link linked_render_unavailable: unsupported mnemonic: wrfsbase rdi,1
+0_7291,wrfsbase,wrfsbase,trusted,kprog_render_unavailable,proof-link linked_render_unavailable: unsupported mnemonic: wrfsbase rdi,1
+0_9373,do_arch_prctl_64,wrfsbase,trusted,kprog_render_unavailable,proof-link linked_render_unavailable: unsupported mnemonic: wrfsbase r13,1
+0_16037,__wrgsbase_inactive,wrgsbase,trusted,kprog_render_unavailable,proof-link linked_render_unavailable: unsupported mnemonic: wrgsbase rdi,1
+0_15087,futex_wake_op,xadd,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: unsupported mnemonic: xadd DWORD PTR [rsi],r9d",1
+0_11218,bpf_task_work_cancel_and_free,xchg,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [rdi],r9",1
+0_11239,bpf_fd_array_map_update_elem,xchg,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [rdi+0x160],r13; proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [rsi+0x160],r15",2
+0_11274,drain_mem_cache,xchg,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [rbx+0xb8],rsi; proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [rbx+0xc0],rsi",2
+0_14869,umh_complete,xchg,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [rbx+0x20],rdi",1
+0_15087,futex_wake_op,xchg,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: cannot encode xchg   DWORD PTR [rsi],r9d",1
+0_15692,__genradix_free,xchg,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [rdi],rsi",1
+0_17945,bpf_stackmap_extract,xchg,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [rdi+0x168],rbx; proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [rdi],rbx",2
+0_18324,blk_complete_reqs,xchg,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [rdi],rdx",1
+0_19215,bpf_async_update_prog_callback,xchg,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [r13+0x8],rdi",1
+0_20175,coredump_task_exit,xchg,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [r9+0x10],rdi",1
+0_21754,sock_map_free,xchg,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [r13+0x0],r14",1
+0_21824,tcp_set_default_congestion_control,xchg,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [r13+0x5e8],rdi",1
+0_21928,dev_map_update_elem,xchg,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [rdi],rax",1
+0_22309,sock_hash_release_progs,xchg,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [rbx+0x160],rdi; proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [rbx+0x168],r13; proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [rbx+0x170],rdi; proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [rbx+0x178],r13",4
+0_23415,__sock_map_delete,xchg,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [r13+0x0],rdi",1
+0_23416,sock_map_link,xchg,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [rsi+0x28],rdi; proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [rsi+0x30],rdi; proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [rsi+0x38],rdi; proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [rsi+0x40],r14",4
+0_23417,sock_map_link_update_prog,xchg,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [rdi],r15",2
+0_25094,sk_psock_stop_verdict,xchg,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [rbx+0x38],rdi; proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [rbx+0x40],r14",2
+0_25840,dev_map_delete_elem,xchg,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [rsi],rdi",1
+0_26228,sock_map_release_progs,xchg,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [rbx+0x158],rdi; proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [rbx+0x160],r13; proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [rbx+0x168],rdi; proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [rbx+0x170],r13",4
+0_26421,current_objcg_update,xchg,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [r13+0x888],r9",1
+0_27042,ext4_end_bio,xchg,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [r13+0x20],rdi",1
+0_27337,sock_map_prog_update,xchg,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [rdi],r13",1
+0_27962,tcp_fastopen_reset_cipher,xchg,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [rbx+0x3f0],rax; proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [rdi+0x5f0],rax",2
+0_28529,udp_sk_rx_dst_set,xchg,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [r13+0xb8],r14",1
+0_29183,__cpu_map_entry_replace,xchg,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [rdi],rdx",1
+0_29635,tcp_fastopen_ctx_destroy,xchg,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [rsi+0x5f0],rdi",1
+0_29963,tty_audit_exit,xchg,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [rdi+0x380],rbx",1
+0_30006,gen_kill_estimator,xchg,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [rdi],rbx",1
+0_3282,bpf_stream_stage_free,xchg,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [rsi],rdi",1
+0_4580,__fd_array_map_delete_elem,xchg,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [rsi+0x160],r14",2
+0_5889,bpf_async_irq_worker,xchg,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [r13+0x28],rdi",1
+0_5948,bpf_prog_stream_free,xchg,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [rsi+0x4f0],rdi",1
+0_619,arena_free_worker,xchg,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [r14+0x20],rdi",1
+0_6978,osq_unlock,xchg,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [rdi],r14",1
+0_7094,__flush_smp_call_function_queue,xchg,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [rax],rdi",1
+0_7453,delayed_vfree_work,xchg,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [rsi-0x8],rdi",1
+0_8609,__free_rcu,xchg,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [rbx-0x8],rsi",1
+0_8616,stack_map_delete_elem,xchg,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: cannot encode xchg   QWORD PTR [rsi+0x168],rbx",1
+0_17410,copy_fpstate_to_sigframe,xgetbv,trusted,kprog_render_unavailable,proof-link linked_render_unavailable: unsupported mnemonic: xgetbv,1
+0_19285,xgetbv,xgetbv,trusted,kprog_render_unavailable,proof-link linked_render_unavailable: unsupported mnemonic: xgetbv,1
+0_85,fpu_idle_fpregs,xgetbv,trusted,kprog_render_unavailable,proof-link linked_render_unavailable: unsupported mnemonic: xgetbv,1
+0_14745,setup_init_fpu_buf,xor,trusted,kprog_render_unavailable,proof-link linked_render_unavailable: unsupported mnemonic: xrstor64 [rdi+0x40]; proof-link linked_render_unavailable: unsupported mnemonic: xrstors64 [rdi+0x40],2
+0_15087,futex_wake_op,xor,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: unsupported mnemonic: cmpxchg DWORD PTR [rsi],ecx",1
+0_17410,copy_fpstate_to_sigframe,xor,trusted,kprog_render_unavailable,proof-link linked_render_unavailable: unsupported mnemonic: xsave64 [r13+0x0],1
+0_18704,x64_setup_rt_frame,xor,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: unsupported mnemonic: lar    edi,edi",1
+0_20037,__x64_sys_rt_sigreturn,xor,trusted,kprog_render_unavailable,"proof-link linked_render_unavailable: unsupported mnemonic: lar    edi,esi",1
+0_20076,fpu__restore_sig,xor,trusted,kprog_render_unavailable,proof-link linked_render_unavailable: unsupported mnemonic: xrstor64 [r15],1
+0_2749,save_fpregs_to_fpstate,xor,trusted,kprog_render_unavailable,proof-link linked_render_unavailable: unsupported mnemonic: xsave64 [rsi+0x40],1
+0_2753,xsaves,xor,trusted,kprog_render_unavailable,proof-link linked_render_unavailable: unsupported mnemonic: xsaves64 [rbx],1
+0_5419,xrstors,xor,trusted,kprog_render_unavailable,proof-link linked_render_unavailable: unsupported mnemonic: xrstors64 [rbx],1
+0_14745,setup_init_fpu_buf,xrstor64,trusted,kprog_render_unavailable,proof-link linked_render_unavailable: unsupported mnemonic: xrstor64 [rdi+0x40],1
+0_20076,fpu__restore_sig,xrstor64,trusted,kprog_render_unavailable,proof-link linked_render_unavailable: unsupported mnemonic: xrstor64 [r15]; proof-link linked_render_unavailable: unsupported mnemonic: xrstor64 [rdi+0x40],3
+0_2750,fpu__clear_user_states,xrstor64,trusted,kprog_render_unavailable,proof-link linked_render_unavailable: unsupported mnemonic: xrstor64 [rdi+0x40],2
+0_5415,restore_fpregs_from_fpstate,xrstor64,trusted,kprog_render_unavailable,proof-link linked_render_unavailable: unsupported mnemonic: xrstor64 [r13+0x40],1
+0_14745,setup_init_fpu_buf,xrstors64,trusted,kprog_render_unavailable,proof-link linked_render_unavailable: unsupported mnemonic: xrstors64 [rdi+0x40],1
+0_5419,xrstors,xrstors64,trusted,kprog_render_unavailable,proof-link linked_render_unavailable: unsupported mnemonic: xrstors64 [rbx],1
+0_17410,copy_fpstate_to_sigframe,xsave64,trusted,kprog_render_unavailable,proof-link linked_render_unavailable: unsupported mnemonic: xsave64 [r13+0x0],1
+0_2749,save_fpregs_to_fpstate,xsave64,trusted,kprog_render_unavailable,proof-link linked_render_unavailable: unsupported mnemonic: xsave64 [rsi+0x40],1
+0_2753,xsaves,xsaves64,trusted,kprog_render_unavailable,proof-link linked_render_unavailable: unsupported mnemonic: xsaves64 [rbx],1
+0_1420,fpu__resume_cpu,xsetbv,trusted,kprog_render_unavailable,proof-link linked_render_unavailable: unsupported mnemonic: xsetbv,1
+0_17952,xsetbv,xsetbv,trusted,kprog_render_unavailable,proof-link linked_render_unavailable: unsupported mnemonic: xsetbv,1
+0_86,fpu__init_cpu_xstate,xsetbv,trusted,kprog_render_unavailable,proof-link linked_render_unavailable: unsupported mnemonic: xsetbv,1

@@ -3351,3 +3351,58 @@ needed. Raw 771 and 773 remain available with actual admitted budgets and
 commands. The next independent tool step is the complete upstream native-link
 input path, whose host Rust dependency is not installed yet; current renderer
 and native-CPU controls remain scoped to their actual intermediate inputs.
+
+
+### Complete upstream proof-link input path, 2026-11-16
+
+The question is which actual records can reach the full upstream proof-input
+renderer, including native-link's relocation and entry transformations.
+The unmodified pinned native-link builds in the persistent tool build using
+one shared Rust 1.85.0 host dependency. Job 774 takes 93 seconds under the
+admitted 3 GiB limit, with sampled peak PSS 829,386,752 bytes and no aggregate
+budget excess. Its archive stays in raw; no kernel, image or Source build
+runs. The memory controller chooses one Cargo worker inside the constrained
+budget; all subsequent independent record jobs use 16 workers.
+
+Each original native record receives a sized entry symbol in a separate raw
+proof fixture so the upstream linker can find its boundary. This changes
+fixture metadata, never the canonical compiled unit or original text. The
+command uses `--mode proof --preserve-entry-abi`. Proof-link transformations
+and their preservation premises stay explicit; an intermediate generated
+artifact is not silently treated as the original compiled definition.
+
+| Check | Result | Seconds |
+| --- | --- | ---: |
+| 774 upstream native-link build | succeeds with one shared Rust installation and persistent build | 93 |
+| 775 first linked-input collection | upstream renderer crashes on an empty linked NOP stream; partial raw retained | 2 |
+| 776 complete linked-input collection | every 12,863 record attempted; independent results retained, final command fails for pipeline bugs | 57 |
+| 777 per-definition disposition publication | 5,688 owners / 7,547 overlapping family rows, all trusted | 1 |
+
+The 776 collection retains 6,163 linked-and-rendered records, 3,887 linker
+limitations, 1,929 later rendering limitations and 884 pipeline errors. All
+5,508 pure UD2 records link and render; this confirms that UD2 support itself
+is present beyond the primitive encoder. The existing actual model-load
+refusal still applies in proof scope, with its private-entry ABI and Linux
+fault environment limitations unchanged. Of the pure LEA records, 3,398 fail
+linking (3,389 reference local `__bug_table` section symbols), while the two
+PC-address forms link and render. The upstream linker refuses that section as
+outside its rodata/bss binding. The 752 controls therefore establish only their
+explicit local allocations, not an original `__bug_table` binding.
+
+The upstream linker removes the 884 pure-NOP streams to zero bytes. Its
+renderer then indexes an empty instruction list. The adapter now records that
+pipeline error for each affected record, continues all independent records,
+retains the complete table and returns failure after collection. No NOP
+identity or boot alternative is declared proved, no error is hidden as an
+ordinary verifier rejection and no function is removed from the image.
+
+`source740-linked-kprog-verdicts-20261116*.csv` (three bounded pages) and its
+receipt replace the earlier unbound-renderer table as the current proof
+attachment. Their 7,547 family rows retain 572 pending proofs, 2,098 linker
+limitations, 1,411 renderer limitations, 263 owners/families with pipeline
+errors and 3,203 UD2 opcode-model refusals. These overlap by owning definition;
+all 5,688 unique owners keep trusted proof labels. The earlier table remains
+historical intermediate evidence. None of these counts is a normal census
+loss or a redefinition of any of the six measurements. New whole-definition
+verified gain stays zero; VERIFIED publishes the attachment through the
+existing matched-census measurement command.

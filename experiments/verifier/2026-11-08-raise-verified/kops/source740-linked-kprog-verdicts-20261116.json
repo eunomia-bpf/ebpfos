@@ -1,0 +1,17 @@
+{
+  "family": "*",
+  "definitions": 5688,
+  "family_definitions": 7547,
+  "statuses": {
+    "proof_pending": 572,
+    "kprog_link_unavailable": 2098,
+    "kprog_render_unavailable": 1411,
+    "proof_pipeline_bug": 263,
+    "kprog_verifier_refused": 3203
+  },
+  "inputs": "/workspaces/store/trees/edit-loop-native/raw/kops-operation-inputs-source740-renderer-20261116",
+  "proof": "/workspaces/store/trees/edit-loop-native/raw/kops-fault-observations-source740-ud2-opcode-20261116",
+  "kprog_commit": "1c76020b9c6a12b4fd6a5e4fa75ef23ebf34d722",
+  "linked_inputs": "/workspaces/store/trees/edit-loop-native/raw/kops-linked-operation-inputs-source740-proof-link-complete-20261116",
+  "scope": "KOperation proof dispositions; normal-load census and image bytes are unchanged"
+}
