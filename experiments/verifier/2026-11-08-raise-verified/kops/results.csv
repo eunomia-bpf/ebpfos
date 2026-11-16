@@ -223,3 +223,10 @@ c8d24aad1,will-755,kprog_UD2_full_model_compile,,,,,,,1,FAILEDupstreamrelativehe
 c8d24aad1,will-756,kprog_UD2_full_entry_model,,,,,,,6,PASSrealKVMloadattemptrejectedEINVALprivateentryinputISA;0insnsanalyzed;notUD2semanticrefusal;rawretained
 c8d24aad1,will-757,kprog_UD2_operand_free_model,,,,,,,9,PASSrealKVMmodelrejectedEACCESafter2insnsR0invalidscalaraccess;1actualbyteform5508records3203trustedproofdispositions;zeroverifiedgain
 c8d24aad1,will-758,kprog_CALL_full_renderer_dispositions,,,,,,,0,PASS408definitions747records;unresolvedkernelcalltargetsbyfullrenderer;trustedproofdispositions;normalcensusunchanged
+c8d24aad1,will-759,kprog_UD2_reference_dispatcher,,,,,,,70,FAILEDresource;DivHandlerallocation;Reference.X86checkedud2stepdecodesrefines;dispatcheruncompleted
+c8d24aad1,will-760,kprog_UD2_reference_retained_results,,,,,,,70,FAILEDNumericAddressallocation;85retained62checked1failed1dependency_failed;allindependentresultsretained
+c8d24aad1,will-761,kprog_UD2_reference_memory_trace,,,,,,,11,FAILEDNumericAddress;1GiBvirtualmmapENOMEMthen8MiBthreadstackENOMEM;4GiBaddresslimit;rawretained
+c8d24aad1,will-762,kprog_UD2_Linux_metadata_contexts,,,,,,,3,PASS5508records3203definitions;4177warning1331nonwarning;actualBTF12bytelayout;handlerrelationpending;zeroverifiedgain
+c8d24aad1,will-763,kprog_UD2_reference_allocator_trial,,,,,,,2,FAILEDNumericAddressthreadallocation;ineffectivetuningremoved;rawretained
+c8d24aad1,will-764,kprog_UD2_reference_width8,,,,,,,5,FAILEDNumericAddressallocation;4GiBaddresslimitretained;dispatcheruncompleted
+c8d24aad1,will-765,kprog_LEA_code_address_relation,,,,,,,7,PASSrealKVM2actualPCaddressforms64explicitcodepointerrelationchecks;rawbytespreserved;notwholedefinitionproof;zeroverifiedgain

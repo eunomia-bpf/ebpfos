@@ -1049,3 +1049,15 @@ guest. KOPS continues the largest actual family through upstream UD2
 reference/dispatcher theorem checks in the existing shared tool build, and
 reviews the Linux WARN-return frame relation from the sole kernel source.
 These jobs add no private proof ISA to the kernel and write no census input.
+
+
+KOPS 2026-11-16: scoped job 765 used one 2 GiB verification guest for the
+actual LEA code-pointer relation; it completed in seven seconds with 64
+agreements, leaving 748's configured two-guest census unchanged. UD2 762
+publishes all 5,508 actual metadata contexts and 3,203 trusted owning-definition
+labels. Reference.X86 checks UD2's fault theorem, while the full dispatcher
+remains incomplete after NumericAddress allocation failures under the admitted
+4 GiB address limit. Independent formal successes are now retained. No kernel,
+image, prepared-tree or census writer was added; no whole-definition gain is
+claimed. Earlier KOPS text saying no extra guest described the preceding
+stage; this completed focused guest needed no census dependency.

@@ -1,0 +1,17 @@
+{
+  "records": 5508,
+  "definitions": 3203,
+  "layout": {
+    "size": 12,
+    "flags_offset": 8,
+    "flags_bytes": 2,
+    "address_offset": 0
+  },
+  "contexts": {
+    "warning_metadata": 4177,
+    "nonwarning_metadata": 1331
+  },
+  "native": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+  "inputs": "/workspaces/store/trees/edit-loop-native/raw/kops-operation-inputs-source740-renderer-20261116",
+  "scope": "actual UD2 bug metadata; no handler-return certificate or normal-load verdict"
+}

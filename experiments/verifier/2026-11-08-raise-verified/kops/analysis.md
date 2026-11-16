@@ -3166,3 +3166,58 @@ Raw 751/752, 753, 755/756 and 757 outputs are under the corresponding
 CALL is the next actual family: the full renderer records 747 unresolved-call
 records across 408 definitions; their kernel call-target/context relation
 remains a proof obligation rather than a reason to modify ordinary code.
+
+
+### UD2 Linux contexts and LEA code-address relation, 2026-11-16
+
+The question is whether the largest actual family can be related to Linux's
+returning exception path, and whether the two unresolved LEA PC-address forms
+were failures of the model or of the comparison relation. The subjects stay
+Source 740 and its Native `c8d24aad1`, pinned upstream kprog and Lean 4.19.0;
+no canonical prepared input, image or kernel code changes.
+
+| Check | Result | Seconds |
+| --- | --- | ---: |
+| 759 reference/dispatcher | UD2 reference module checks; another import runs out of memory | 70 |
+| 760 retained independent results | 85 modules retained, 62 checked; NumericAddress fails and dispatcher remains dependent on it | 70 |
+| 761 allocation trace | 1 GiB virtual reservations and then an 8 MiB thread stack fail under the admitted 4 GiB address limit | 11 |
+| 762 actual UD2 contexts | 5,508 records: 4,177 warning metadata, 1,331 nonwarning metadata; all 3,203 owning definitions stay trusted | 3 |
+| 763 allocator option trial | ineffective; NumericAddress still fails; option removed | 2 |
+| 764 reduced worker-width trial | NumericAddress still fails; no complete dispatcher result | 5 |
+| 765 LEA code-address relation | real KVM, 2 actual forms, 64 relation comparisons agree | 7 |
+
+The generic formal runner now retains independent successes when an import
+fails, while failing its actual dependents and the overall command. The
+checked `Reference.X86` prints `ud2_step`, `ud2_decodes` and `ud2_refines`
+depending on `propext` and `Quot.sound`; the retained log and module table are
+published here. This establishes the upstream reference model's architectural
+fault result, not its entire dispatcher, concrete instruction fidelity or the
+Linux handler. The resource failures remain recorded; no memory protection
+was relaxed, no upstream theorem was edited, and ineffective allocator
+settings were removed. Repeating these trials requires a changed resource
+condition, rather than treating them as semantic refusals.
+
+The Native BTF layout gives a 12-byte `bug_entry`, a 16-bit flags field at
+byte 8 and the bug-address displacement at byte 0. Every actual UD2 record
+binds through its ELF relocation to a table entry. The two context tables
+publish the metadata grouping and trusted labels. Warning metadata does not
+prove return: Linux can panic or take another exceptional path. Nonwarning
+metadata also does not prove termination; the CFI handler is a separate path.
+`arch/x86/kernel/traps.c::handle_bug` and `kernel/lib/bug.c::__report_bug`
+show why the interrupted frame and source B/D premises must stay explicit.
+WARN_ONCE can change diagnostic state; there is no assertion that all global
+memory is unchanged. Source 740's verifier fallthrough remains its existing
+conservative returning-frame approximation. These context tables neither
+replace the normal census nor add an ordinary-code check.
+
+For 765 the complete upstream renderer emits `X86_SIM_X86_CODE_ADDRESS` for
+the actual seven-byte RIP-relative LEA records. The comparison relates that
+logical code token to the actual next-instruction label executed by the CPU,
+checks its CODE tag and checks every other architectural GPR for equality.
+There are 16 input states at each of two GS bases for each form; the 64
+relations agree with the original bytes. The earlier scalar mismatch from
+751 remains raw evidence of the inadequate comparison relation. Nine external
+resident targets and fifteen compound LEA records still require binding or
+composition; the successful local controls and model theorem do not certify
+all allocation, flag, fault or concurrency obligations. New whole-definition
+verified gain remains zero, and VERIFIED owns the official matched census.
