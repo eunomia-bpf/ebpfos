@@ -4066,3 +4066,19 @@ delegation, accepted baseline members, explicit budgets, multiple batches,
 and both collection formats. Focused host confirmation follows this commit;
 current fa4 inputs remain with VERIFIED until its census finishes. The six
 measurement definitions and trusted semantic labels remain unchanged.
+
+834 passes both existing focused nodes in 12.22 seconds on adfafd6f64;
+sampled tree PSS is 942,986,240 bytes within 4 GiB. The test exercises the
+actual common runner with mocked transports: four baseline definitions
+remain selected and are loaded in separate batches, while the extra record
+outside the baseline stays outside the cohort. Collection of both current
+and legacy saved data starts no guest. These are host diagnostics; a real
+cohort load remains pending stable prepared inputs after census 832.
+
+833 failed before pytest because its system Python lacks pytest; no test or
+guest started. Its raw failure remains, and 834 uses the existing full-test
+virtual environment. No code change was needed for that invocation repair.
+VERIFIED has accounted for the old orphan and confirmed 832 as the sole
+writer. It rebuilds Native in place from a7f4337b7 before its package/census;
+new results must therefore name a7, rather than the earlier fa4 base. KOPS
+keeps the kernel pin fixed throughout 832, with later Native work after it.
