@@ -4128,3 +4128,34 @@ choices, erase private-stack-release effects, grant object authority or
 certify the generated C/BPF implementation. Those obligations continue;
 all semantic per-definition labels stay trusted. A new whole-cohort guest
 load is unnecessary while the owner's matched census 832 is pending.
+
+## C adapter and processor register writes, 2026-11-16
+
+The numeric-frame laws checked by 836 use kprog's generated width writer.
+The next question is whether the actual surrounding C adapter, including SP
+materialization and re-encoding, produces the same observations as hardware.
+The existing operation observer now generates register MOV forms across all
+scalar widths and GPRs, both same-register and distinct-register inputs,
+plus the encodable legacy high-byte and mixed-lane cases. It calls the pinned
+C read/write macros directly. Native observations retain all GPRs, flags,
+modeled XMM0 and the observer's separate caller stack. SP uses the native
+wrapper's actual base; the wrapper restores the host stack before C resumes.
+
+The control splits forms between four independent guest processes so each
+owns its native stack marker and GS state. This extends the same observer
+and persistent build, with no new pipeline or copied tool/kernel sources.
+It writes no Native/prepared input and uses the sole a7 Native image already
+updated by 832. Commit first, then a dry-run and the focused KVM control.
+It remains a bounded comparison, not a source ABI, private-stack release,
+helper-effect, object-permission or whole-definition certificate. The six
+measurement definitions and existing semantic labels are unchanged.
+
+The older full NumericAddress/ControlABI checks failed with a 4 GiB virtual
+address limit despite less than 1 GiB RSS; their traces show a rejected 1 GiB
+allocation followed by a thread-stack allocation failure. Lean thread-count
+and allocator trials did not fix it. A materially different 12 GiB check can
+reuse the existing call-model target after 832 releases memory. Current
+available memory around 15 GiB would admit only about 3 GiB after the queue's
+12 GiB reserve, so an immediate nominal 12 GiB submission would repeat the
+old restriction. No memory limit or reserve is relaxed; the planned check
+uses the existing dependency queue and the one persistent formal build.

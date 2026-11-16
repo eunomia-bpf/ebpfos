@@ -425,6 +425,11 @@ kops-lea-self-model:
 .PHONY: kops-lea-relocation-contexts
 .PHONY: kops-lea-boundary-observations
 .PHONY: kops-lea-self-observations
+.PHONY: kops-register-observations
+kops-register-observations:
+	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) --register-observations \
+	  --output $(RAW)/kops-register-observations-$(KOPS_RUN)
+
 kops-lea-self-observations:
 	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --lea-boundary-observations --lea-boundary-kind self \
 	  --output $(RAW)/kops-lea-boundary-observations-$(KOPS_RUN)
