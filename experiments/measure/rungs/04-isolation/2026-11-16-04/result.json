@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "stage": "image-tiers",
+  "error": "",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/measure-live-20261116T115730Z",
+  "definition_image": "/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux",
+  "step_seconds": 9056.845756297931,
+  "completed_items": [],
+  "timestamp": "2026-11-16T14:28:51.525143+00:00",
+  "repository": {
+    "commit": "6f433a3cfc10a00376ddd3b41d5126d3c5cc9958",
+    "drafts": "experiments/measure/rungs/04-isolation/runs.csv"
+  },
+  "images": [],
+  "stage_use": "fresh",
+  "input_use": "unrecorded",
+  "runtime_status": "failed",
+  "live_status": "failed"
+}
