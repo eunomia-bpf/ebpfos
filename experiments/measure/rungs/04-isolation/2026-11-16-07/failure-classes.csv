@@ -1,0 +1,4 @@
+phase,failure_class,evidence,definitions,examples,raw
+replacement,[Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/raw/measure-live-20261116T164124Z/live/aot/run-command.json.gz'; live command: live exited -15; see /workspaces/store/trees/edit-loop-native/raw/measure-live-20261116T164124Z/live.log,observed,31747,BUG_func; HAS_UNMAPPED_ID; IO_APIC_get_PCI_irq_vector,/workspaces/store/trees/edit-loop-native/raw/measure-live-20261116T164124Z
+loading,missing_recorded_diagnostic,unrecorded,31746,BUG_func; HAS_UNMAPPED_ID; IO_APIC_get_PCI_irq_vector,/workspaces/store/trees/edit-loop-native/raw/measure-live-20261116T164124Z
+loading,pipeline_bug_-524,observed,1,bpf_ebpfos_x86_wbnoinvd,/workspaces/store/trees/edit-loop-native/raw/measure-live-20261116T164124Z

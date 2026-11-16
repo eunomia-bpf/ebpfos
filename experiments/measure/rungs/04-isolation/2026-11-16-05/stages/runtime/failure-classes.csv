@@ -1,0 +1,2 @@
+phase,failure_class,evidence,definitions,examples,raw
+replacement,[Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/raw/measure-live-20261116T144247Z/live/runtime/run/transaction.json.gz'; live command: live exited 1; see /workspaces/store/trees/edit-loop-native/raw/measure-live-20261116T144247Z/live.log,observed,31747,BUG_func; HAS_UNMAPPED_ID; IO_APIC_get_PCI_irq_vector,/workspaces/store/trees/edit-loop-native/raw/measure-live-20261116T144247Z
