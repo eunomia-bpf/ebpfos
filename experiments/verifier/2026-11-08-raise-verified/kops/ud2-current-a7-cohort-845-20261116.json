@@ -1,0 +1,15 @@
+{
+  "opcode": "TRAP",
+  "requires": null,
+  "source": "/workspaces/store/trees/edit-loop-native/raw/kops-operation-inputs-source740-renderer-20261116",
+  "native_family": "ud2",
+  "diagnostic": null,
+  "baseline_cohort": true,
+  "batch_size": 32,
+  "memory_mib": 6144,
+  "load_jobs": 4,
+  "load_cpu_seconds": 60,
+  "timeout_seconds": 1200,
+  "selected_definitions": 190,
+  "prepared_entries": 190
+}

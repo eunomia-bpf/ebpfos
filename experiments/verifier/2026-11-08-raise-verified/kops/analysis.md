@@ -4328,3 +4328,35 @@ batches. This sparse cohort therefore creates 162 batches, rather than six
 consecutive groups, with two guests running concurrently under its admitted
 15 GiB job limit. The initial scheduling note's six-batch prediction is
 withdrawn; no batch result is dropped or rerun to change that grouping.
+
+845 completes all 162 planned batches and all 190 definition loads in 613 s.
+The common census receipt records normal BPF_PROG_LOAD with the kernel JIT,
+without a trusted retry or workload boot. The actual Native image remains
+a7f4337b7, path inputs/native.bzImage, mtime_ns 1794827390688801702,
+size 5,014,528 bytes. The admitted job limit is 15 GiB; peak sampled PSS is
+990,492,672 bytes with no aggregate budget excess.
+
+| Same 190-definition cohort | Native 128 baseline | Native a7, job 845 |
+| --- | ---: | ---: |
+| Verified | 26 | 64 |
+| Rejected | 164 | 124 |
+| Budget exceeded, without a verdict | 0 | 2 |
+| Prior verified definitions lost | — | 0 |
+
+Thirty-eight rejected definitions now verify, and all 26 baseline admissions
+remain verified. The two budget outcomes remain separate from both verdicts.
+The remaining rejected classes are pointer_provenance 57, other 20,
+offset_bounds 17, register_initialization 14, memory_bounds 9,
+memory_alignment 4, ownership 2 and program_context 1. Thirteen definitions
+still terminate at R12 !read_ok; this is the next register-class diagnosis,
+alongside the larger pointer class. These are observations of the whole
+compiled definitions under a7, not a causal attribution to every individual
+intervening descriptor change or to new compiler optimization.
+
+The unchanged generated per-definition entries, baseline comparison, cohort,
+census receipt and memory record are committed with this report. VERIFIED
+receives them for the common measurement publication. The full configuration
+still awaits its own completed census; the six definitions are unchanged.
+Kprog instruction-semantic labels remain trusted pending concrete binding,
+entry/frame, memory authority and event-correspondence proofs. The normal
+64/190 admission result does not promote those separate proof obligations.
