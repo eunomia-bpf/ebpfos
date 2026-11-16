@@ -403,19 +403,42 @@ def operation_observations(tree, inputs, output, *, family='mov-gs'):
                           scope='concrete GPR observations, not a universal KOperation proof')), flush=True)
 
 
-def run_operation_observer(tree,output,*,subject,workers=1):
+def run_operation_observer(tree,output,*,subject,workers=1,oracle_sources=()):
     """Compile the shared observation fixture and retain its real guest run."""
     from tools.kvm_guest import guest
     build = tree/'build/tools/kprog'
+    build.mkdir(parents=True,exist_ok=True)
+    output.mkdir(parents=True,exist_ok=True)
     source = Path(__file__).resolve().parents[3]/'experiments/verifier/2026-11-08-raise-verified/kops_segment_controls.c'
     command = ['cc', '-O1', '-static', '-I'+str(build), '-I'+str(PREFIX/'vendor/libbpf/src'),
                '-I'+str(PREFIX/'vendor/libbpf/include/uapi'), str(source), str(build/'segment.S'),
                '-o', str(build/'segment-control')]
-    (output/'build.json').write_text(json.dumps(command)+'\n')
-    with (output/'build.log').open('wb') as log:
-        subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, check=True)
+    programs=[]
+    if oracle_sources:
+        for index,source in enumerate(oracle_sources):
+            binary=build/source.stem
+            command=['cc','-O2','-static','-I'+str(PREFIX/'kprog/formal'),
+                     '-I'+str(PREFIX),'-I'+str(PREFIX/'vendor/libbpf/src'),
+                     '-I'+str(PREFIX/'vendor/libbpf/include/uapi'),str(source),'-o',str(binary)]
+            programs.append((f'check-{index}',binary,command))
+    else:
+        programs.append(('check',build/'segment-control',command))
+    def compile_program(program):
+        key,binary,command=program
+        stem=key if oracle_sources else 'build'
+        (output/(stem+'.json')).write_text(json.dumps(command)+'\n')
+        with (output/(stem+'.log')).open('wb') as log:
+            subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, check=True)
+    with ThreadPoolExecutor(max_workers=min(workers,len(programs))) as pool:
+        list(pool.map(compile_program,programs))
+    files={key:binary for key,binary,_ in programs}
     script='/check > /output/check.csv 2> /output/check.stderr\necho $? > /output/check.rc\n'
-    if workers > 1:
+    if oracle_sources:
+        script=''.join(f'/{key} > /output/{key}.txt 2> /output/{key}.stderr &\npid_{index}=$!\n'
+                       for index,(key,_,_) in enumerate(programs))
+        script+='result=0\n'+''.join(f'wait "$pid_{index}" || result=1\n' for index in range(len(programs)))
+        script+='echo "$result" > /output/check.rc\n'
+    elif workers > 1:
         # Each process owns its native stack marker and GS state. Threads
         # would race on the upstream observer's native_stack_base global.
         script=''.join(f'/check {index} {workers} > /output/check-{index}.csv '
@@ -423,7 +446,7 @@ def run_operation_observer(tree,output,*,subject,workers=1):
                        for index in range(workers))
         script+='result=0\n'+''.join(f'wait "$pid_{index}" || result=1\n' for index in range(workers))
         script+='echo "$result" > /output/check.rc\n'
-    guest(build, output, tree/'inputs/native.bzImage', {'check':build/'segment-control'}, script,
+    guest(build, output, tree/'inputs/native.bzImage', files, script,
           'run', memory_mib=2048, cpus=4, timeout_seconds=180)
     status = gzip.decompress((output/'run/check.rc.gz').read_bytes()).decode().strip()
     if status != '0':
@@ -1367,6 +1390,7 @@ def main():
     parser.add_argument('--lea-boundary-kind', choices=['rip','self'], default='rip', help='canonical LEA addressing template for the hardware controls')
     parser.add_argument('--register-observations', action='store_true', help='processor/C-adapter controls for scalar widths, aliases and SP conversion')
     parser.add_argument('--register-stack-aliases', action='store_true', help='seed MOV inputs with actual native-SP offsets and private-arena STACK tags')
+    parser.add_argument('--oracle-observations', type=Path, nargs='+', help='run existing upstream C oracle sources concurrently in the observation guest')
     parser.add_argument('--operation-family', type=Path, help='actual record inventory for a per-definition proof table')
     parser.add_argument('--proof-results', type=Path, help='retained complete kprog model load results')
     parser.add_argument('--proof-linked-inputs', type=Path, help='retained full proof-link results for per-definition dispositions')
@@ -1393,6 +1417,14 @@ def main():
     parser.add_argument('--family')
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
     args = parser.parse_args()
+    if args.oracle_observations:
+        run_operation_observer(args.tree,args.output,subject='upstream C lifetime oracles',
+                               workers=max(1,args.jobs),oracle_sources=args.oracle_observations)
+        (args.output/'receipt.json').write_text(json.dumps(dict(
+            sources=[str(path) for path in args.oracle_observations],kprog_commit=COMMIT,
+            status='passed',scope='existing upstream C oracles executed in KVM; '
+            'bounded adapter/lifetime controls, not concrete entry or whole-definition refinement'),indent=2)+'\n')
+        return
     if args.register_observations:
         register_observations(args.tree,args.output,args.jobs,stack_aliases=args.register_stack_aliases)
         return

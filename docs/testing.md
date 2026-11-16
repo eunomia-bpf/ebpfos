@@ -372,3 +372,6 @@ entry certificate, memory authority or a whole-definition verdict.
 native LEAs seed registers from the actual SP, while the C adapter receives
 the matching private-arena pointers and STACK tags. This exercises numeric
 materialization and tag dropping on partial writes without a guessed base.
+`kops-oracle-observations KOPS_ORACLE_SOURCES="..."` compiles existing upstream
+C oracle sources in parallel and executes them concurrently in the same
+observation guest, retaining each build command, output and exit status.

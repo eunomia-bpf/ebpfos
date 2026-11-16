@@ -431,6 +431,11 @@ kops-lea-self-model:
 .PHONY: kops-lea-boundary-observations
 .PHONY: kops-lea-self-observations
 .PHONY: kops-register-observations
+.PHONY: kops-oracle-observations
+kops-oracle-observations:
+	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
+	  --oracle-observations $(KOPS_ORACLE_SOURCES) \
+	  --output $(RAW)/kops-oracle-observations-$(KOPS_RUN)
 kops-register-observations:
 	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) --register-observations \
 	  $(if $(KOPS_REGISTER_STACK_ALIASES),--register-stack-aliases) \
