@@ -76,6 +76,15 @@ def encoder_module():
     return module
 
 
+def fidelity_module():
+    path = PREFIX/'kprog/fidelity/generate.py'
+    sys.path.insert(0,str(path.parent))
+    spec = importlib.util.spec_from_file_location('kprog_fidelity',path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def operation_inputs(tree, ranking, output, *, jobs, family=None):
     """Prepare a whole observed family for the unmodified kprog encoder.
 
@@ -271,11 +280,7 @@ def operation_observations(tree, inputs, output, *, family='mov-gs'):
     """Compare observed instruction bytes with the unmodified kprog statement."""
     from tools.aot.elf import ELF
     encoder = encoder_module()
-    path = PREFIX/'kprog/fidelity/generate.py'
-    sys.path.insert(0, str(path.parent))
-    spec = importlib.util.spec_from_file_location('kprog_fidelity', path)
-    fidelity = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(fidelity)
+    fidelity = fidelity_module()
     forms, unavailable = {}, []
     for page in sorted(inputs.glob('records*.csv')):
         for row in csv.DictReader(page.open()):
@@ -420,10 +425,7 @@ def run_operation_observer(tree,output,*,subject):
 def lea_boundary_observations(tree,output):
     """Observe hardware against the canonical seven-byte LEA post-state."""
     from tools.aot.export import csv_rows
-    path = PREFIX/'kprog/fidelity/generate.py'
-    spec = importlib.util.spec_from_file_location('kprog_fidelity',path)
-    fidelity = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(fidelity)
+    fidelity = fidelity_module()
     build = tree/'build/tools/kprog'
     build.mkdir(parents=True,exist_ok=True)
     output.mkdir(parents=True,exist_ok=True)
