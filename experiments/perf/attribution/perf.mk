@@ -1,6 +1,13 @@
 # PERF uses the shared tree runner; these targets do not rebuild Source.
 # MAKEFILES=$PWD/experiments/perf/attribution/perf.mk is read before tree.mk.
 PERF_RUN ?= $(shell date -u +%Y%m%dT%H%M%SZ)
+.PHONY: perf-m10-variadic-repro
+perf-m10-variadic-repro:
+	$(PYTHON) -m tools.toolchain btf-versions --output $(T)/compiler/btf-versions
+	mkdir -p $(T)/raw/attribution/$(PERF_RUN)/variadic-repro
+	llvm-dis-18 $(T)/raw/components/pair-four-loopadd-20261114/versions/drivers/image/base/drivers/block/loop.c/prepared/5/load.bc -o $(T)/raw/attribution/$(PERF_RUN)/variadic-repro/input.ll
+	$(T)/compiler/bpf-codegen $(T)/raw/components/pair-four-loopadd-20261114/versions/drivers/image/base/drivers/block/loop.c/prepared/5/load.bc -o $(T)/raw/attribution/$(PERF_RUN)/variadic-repro/program.o
+	$(T)/compiler/btf-versions --btf $(T)/raw/attribution/$(PERF_RUN)/variadic-repro/program.o --out $(T)/raw/attribution/$(PERF_RUN)/variadic-repro/functions.json
 .PHONY: perf-pread-sampled-instructions
 perf-pread-sampled-instructions:
 	$(PYTHON) tools/aot/compare_bodies.py $(T)/inputs/native.vmlinux $(T)/inputs/aot.vmlinux $(T)/inputs/feature-bits.tsv --samples $(T)/raw/attribution/$(PERF_SAMPLE_RUN) --out $(T)/raw/attribution/$(PERF_RUN)/sampled-instructions
