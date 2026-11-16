@@ -223,7 +223,8 @@ def symbolic_load_lifetimes(folder, out):
     print(json.dumps(summary))
 
 
-def pressure_cohort(units, entries, codegen, out, allocator_variants=False, contract_btf=None):
+def pressure_cohort(units, entries, codegen, out, allocator_variants=False, contract_btf=None,
+                    scheduler_variants=False):
     """Inspect actual allocation on the compiler-derived chain, using one backend.
 
     The control uses LLVM's debug stripping to retain the ordinary register
@@ -247,6 +248,13 @@ def pressure_cohort(units, entries, codegen, out, allocator_variants=False, cont
         })
     if contract_btf:
         variants['declared-registers']=()
+    if scheduler_variants:
+        scheduling = ('--enable-misched=true', '--misched-regpressure=true')
+        variants.update({
+            'machine-pressure': scheduling,
+            'pressure-topdown': (*scheduling, '--misched-topdown=true'),
+            'pressure-bottomup': (*scheduling, '--misched-bottomup=true'),
+        })
 
     def one(item):
         row, variant = item
@@ -328,7 +336,7 @@ def pressure_cohort(units, entries, codegen, out, allocator_variants=False, cont
                        reference_loads=sum(paired[(r['unit'],'source-abi')]['frame_loads']
                            for r in rows if r['variant']==variant and r['pre_ra_equal']))
                        for variant in variants if variants[variant]},
-                   limits='MIR frame accesses include locals; debug-stripped control can change debug-derived contracts. Each allocator variant is compared with source-abi only on identical pre-allocation machine inputs; source-abi pre_ra_equal retains its reserved-control comparison. The declared-registers variant intentionally changes invocation scratch defs from supplied BTF fixture declarations, so its full totals are emission diagnostics, not an isolated allocator comparison or an installed-image result. Compile seconds include parallel contention. These are static per-definition metrics, not semantic execution or workload ratios.')
+                   limits='MIR frame accesses include locals; debug-stripped control can change debug-derived contracts. Each allocator variant is compared with source-abi only on identical pre-allocation machine inputs; source-abi pre_ra_equal retains its reserved-control comparison. Scheduler variants reuse the same source IR but may reorder pre-allocation instructions; their full totals are not isolated allocator comparisons. The declared-registers variant intentionally changes invocation scratch defs from supplied BTF fixture declarations, so its full totals are emission diagnostics, not an isolated allocator comparison or an installed-image result. Compile seconds include parallel contention. These are static per-definition metrics, not semantic execution or workload ratios.')
     (out/'pressure-summary.json').write_text(json.dumps(summary, indent=2)+'\n')
     print(json.dumps(summary))
     return 0 if all(row['complete'] for row in rows) else 1
@@ -350,6 +358,8 @@ def main():
     parser.add_argument('--codegen', type=Path, help='the shared candidate compiler')
     parser.add_argument('--allocator-variants', action='store_true',
                         help='also compare upstream greedy spill splitting and wider bounded eviction')
+    parser.add_argument('--scheduler-variants', action='store_true',
+                        help='compare upstream pre-allocation pressure scheduling on the same source IR')
     args = parser.parse_args()
     if args.mir_folder:
         if not args.out:
@@ -360,7 +370,7 @@ def main():
         if not args.entries or not args.codegen or not args.out:
             parser.error('--units requires --entries, --codegen and --out')
         raise SystemExit(pressure_cohort(args.units, args.entries, args.codegen, args.out,
-                                        args.allocator_variants,args.contract_btf))
+                                        args.allocator_variants,args.contract_btf,args.scheduler_variants))
     if not args.native or not args.aot:
         parser.error('native and aot images are required without --units')
     read_chain(args.entries)

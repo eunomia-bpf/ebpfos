@@ -1,6 +1,9 @@
 # PERF uses the shared tree runner; these targets do not rebuild Source.
 # MAKEFILES=$PWD/experiments/perf/attribution/perf.mk is read before tree.mk.
 PERF_RUN ?= $(shell date -u +%Y%m%dT%H%M%SZ)
+.PHONY: perf-register-scheduling
+perf-register-scheduling:
+	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/stackuse.py --units $(T)/units --entries $(T)/inputs/usecases/specialization/specialized/package/entries.json --codegen $(T)/compiler/bpf-codegen --out $(T)/raw/attribution/$(PERF_RUN)/register-pressure --scheduler-variants
 .PHONY: perf-symbolic-load-lifetimes
 perf-symbolic-load-lifetimes:
 	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/stackuse.py --mir-folder $(T)/raw/attribution/$(PERF_MIR_RUN)/register-pressure --out $(T)/raw/attribution/$(PERF_RUN)/symbolic-load-lifetimes
