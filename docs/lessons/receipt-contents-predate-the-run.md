@@ -63,8 +63,17 @@ the current run's, and counting them by name produced "54 failures, several
 distinct bugs" when the run itself had 16, all one signature. Directory names
 embed their own timestamps, which reads like evidence and is not: `find ...
 -newermt <run start>` separated them, and only then did the single RIP appear.
+
 Both directions therefore share one check - state the run's own time window and
 filter the artifact set by it before counting anything.
+
+The window filter has its own trap, measured 2026-11-16. `find ... -newermt
+"-25 minutes"` matches **nothing** on this host and still exits 0, so a
+relative-time count reads zero for a stage that is working normally. The
+absolute form of the same query, `-newermt "2026-11-16 17:00"`, returned 126
+files at the moment the relative one returned 0, and the tree showed a write
+one minute old. A zero from a relative `-newermt` is a broken measurement
+until an absolute bound confirms it; check one known-recent file first.
 
 ## Related
 
