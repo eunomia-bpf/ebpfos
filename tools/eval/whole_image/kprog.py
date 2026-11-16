@@ -422,8 +422,8 @@ def run_operation_observer(tree,output,*,subject):
         raise RuntimeError(subject+' observation control failed: '+status)
 
 
-def lea_boundary_observations(tree,output):
-    """Observe hardware against the canonical seven-byte LEA post-state."""
+def lea_boundary_observations(tree,output,kind='rip'):
+    """Observe hardware against the canonical LEA post-state."""
     from tools.aot.export import csv_rows
     fidelity = fidelity_module()
     build = tree/'build/tools/kprog'
@@ -435,9 +435,18 @@ def lea_boundary_observations(tree,output):
             'struct kprog_code_relation {unsigned reg;uint64_t token;const unsigned char *address;};']
     assembly,metadata = ['.intel_syntax noprefix','.text'],[]
     for dst in range(16):
-        for displacement in (-2**31,-1,0,1,2**31-1):
+        displacements = (-128,-1,0,1,4,127) if kind=='self' else (-2**31,-1,0,1,2**31-1)
+        for displacement in displacements:
             index = len(metadata)
-            octets = bytes((0x48+4*(dst//8),0x8d,5+8*(dst%8)))+displacement.to_bytes(4,'little',signed=True)
+            if kind=='self':
+                octets = bytes((0x48+5*(dst//8),0x8d,0x40+9*(dst%8)))
+                if dst%8==4:
+                    octets += bytes((0x24,))
+                octets += displacement.to_bytes(1,'little',signed=True)
+                expected = f's->r[{dst}]'
+            else:
+                octets = bytes((0x48+4*(dst//8),0x8d,5+8*(dst%8)))+displacement.to_bytes(4,'little',signed=True)
+                expected = f'(uint64_t)(uintptr_t)&native_next_{index}'
             body = '.byte '+','.join(str(byte) for byte in octets)
             wrapper = fidelity.native_wrapper('x86',index,body)
             # The upstream observer captures flags before this epilogue.
@@ -445,9 +454,9 @@ def lea_boundary_observations(tree,output):
             assembly.append(wrapper.removesuffix('\nret')+'\ncld\nret')
             code += [f'extern void native_{index}(struct state *);',f'extern unsigned char native_next_{index};',
                      f'static void sim_{index}(struct state *s) {{',
-                     f's->r[{dst}]=(uint64_t)(uintptr_t)&native_next_{index}+(uint64_t)(int64_t)({displacement}LL)'+
-                     ('-native_stack_base;' if dst==4 else ';'),'}']
-            metadata.append(dict(form=index,destination=dst,displacement=displacement,native_bytes=list(octets)))
+                     f's->r[{dst}]={expected}+(uint64_t)(int64_t)({displacement}LL)'+
+                     ('-native_stack_base;' if kind=='rip' and dst==4 else ';'),'}']
+            metadata.append(dict(form=index,kind=kind,destination=dst,displacement=displacement,native_bytes=list(octets)))
     code += ['const struct form forms[] = {']
     code += [f'{{"","",native_{i},sim_{i},0,64,0,4,0,0}},' for i in range(len(metadata))]
     code += ['};','const unsigned form_count=sizeof(forms)/sizeof(forms[0]);',
@@ -456,9 +465,9 @@ def lea_boundary_observations(tree,output):
     (build/'kprog-operations.h').write_text('\n'.join(code)+'\n')
     (build/'segment.S').write_text('\n'.join(assembly)+'\n')
     (output/'forms.json').write_text(json.dumps(metadata,indent=2)+'\n')
-    run_operation_observer(tree,output,subject='canonical LEA RIP boundary')
+    run_operation_observer(tree,output,subject='canonical LEA '+kind+' boundary')
     rows = list(csv_rows(output/'run/check.csv.gz'))
-    receipt = dict(forms=len(metadata),cases=sum(int(row['cases']) for row in rows),
+    receipt = dict(kind=kind,forms=len(metadata),cases=sum(int(row['cases']) for row in rows),
         mismatches=sum(int(row['mismatches']) for row in rows),kprog_commit=COMMIT,
         scope='bounded hardware observations against the canonical LEA post-state; GPRs/flags/modeled XMM0 and private stack; observer RSP is relative to entry base; no whole-definition or object-authority proof')
     (output/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
@@ -1108,6 +1117,7 @@ def main():
     parser.add_argument('--lea-observations', type=Path, help='retained actual LEA record translations')
     parser.add_argument('--lea-code-observations', type=Path, help='retained LEA records for their code-address relation')
     parser.add_argument('--lea-boundary-observations', action='store_true', help='hardware controls for all RIP64 destinations and displacement boundaries')
+    parser.add_argument('--lea-boundary-kind', choices=['rip','self'], default='rip', help='canonical LEA addressing template for the hardware controls')
     parser.add_argument('--operation-family', type=Path, help='actual record inventory for a per-definition proof table')
     parser.add_argument('--proof-results', type=Path, help='retained complete kprog model load results')
     parser.add_argument('--proof-linked-inputs', type=Path, help='retained full proof-link results for per-definition dispositions')
@@ -1129,7 +1139,7 @@ def main():
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
     args = parser.parse_args()
     if args.lea_boundary_observations:
-        lea_boundary_observations(args.tree,args.output)
+        lea_boundary_observations(args.tree,args.output,args.lea_boundary_kind)
         return
     if args.lea_relocation_contexts:
         lea_relocation_contexts(args.lea_relocation_contexts,args.output,args.jobs,args.formal_results)
