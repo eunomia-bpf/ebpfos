@@ -7,3 +7,8 @@ job,revision,configuration,image,control,matched_vcpus,host_read_events,host_los
 1206,ee1c5b6593,04-isolation,native,nonblocking_parallel_short_pilot,4,1177278,0,0,4086,5267,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-parallel-trace-nonblocking-pilot/pilot-native
 1207,b219ed8fda,04-isolation,native,parallel_long_diagnostic_guest_loss,4,1283536,0,7613,5645,6001,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-parallel-host-guest-trace/00-native
 1207,b219ed8fda,04-isolation,aot,parallel_diagnostic_threshold_stop,4,1908811,0,0,31855,11366,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-parallel-host-guest-trace/00-aot
+1216,a340f69077,04-isolation,native,filtered_stack_pilot,4,1147502,0,0,53626,4003.0,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-filtered-stack-pilot/pilot-native
+1217,c48ac60b7f,04-isolation,native,filtered_stack_threshold,4,1118922,0,0,25671,15434.0,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-filtered-stack-host-guest/00-native
+1217,c48ac60b7f,04-isolation,aot,filtered_stack_threshold,4,1138199,0,0,27516,8999.0,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-filtered-stack-host-guest/00-aot
+1218,b18a3c2bc9,04-isolation,native,uart_bracket_unestablished,4,1140865,0,0,50414,4076.0,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-uart-clock-bracket-pilot/pilot-native
+1219,ccabef88d0,04-isolation,native,uart_bracket_local_offsets,4,1231948,0,0,21117,4052.0,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-uart-clock-handoff-pilot/pilot-native

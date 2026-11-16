@@ -905,3 +905,75 @@ tool feedback, not a controlled application speedup. Guest trace loss,
 cross-epoch clock binding, the two component admission refusals, and the
 original paired workload costs are unchanged. No new host test node or
 expensive guest confirmation was needed for this host-only decoder change.
+
+## Filtered stack triggers and local UART clock observations
+
+Question: why does continuous per-CPU capture still overrun, and can a
+host/guest clock observation avoid the controller's serial polling delay?
+The installed isolation Native base and eBPFOS image remain unchanged,
+kernel checkout 8630c440b1, a 4,096 MiB guest and four vCPUs pinned to host
+CPUs 0–3. The approved 1 kHz / priority 80 loop, stress workers, PostgreSQL and
+10 ms diagnostic stop remain unchanged. These controls qualify observation;
+they do not rerun or replace the original ten timing pairs.
+
+The retained long Native trace contains 4,240,881 stack records across its
+four CPU streams. Tracefs tests an event-output filter separately from a
+trigger's own filter. The old unconditional stacktrace trigger therefore
+recorded unrelated wakeup stacks even when their events were filtered out.
+a340f69077 applies the existing event expression to its stack trigger too,
+and retains the actual installed filters and triggers in latency.trace-setup.
+The qualified guest receipt reads `stacktrace:unlimited if comm == "cyclictest"`.
+Timer, IRQ, scheduling and target wakeup events remain enabled as before.
+
+| Job / control | Native maximum, us | Image maximum, us | Guest events / loss | Result |
+| --- | ---: | ---: | --- | --- |
+| 1216, short filtered-stack pilot | 53,626 | — | 1,875 / 0 | Reader completion and installed filter pass; stops early |
+| 1217, threshold diagnostic | 25,671 | 27,516 | 2,896 / 0; 3,328 / 0 | Both readers and loss accounting pass; both stop early |
+| 1218, first UART pilot | 50,414 | — | 4,954 / 0 | Workload passes; initial clock reduction leaves both offsets unestablished |
+| 1219, UART handoff pilot | 21,117 | — | 3,357 / 0 | Both local clock brackets established; stops early |
+
+1216 runs a340f69077; 1217 actually runs c48ac60b7f; 1218 runs b18a3c2bc9;
+1219 runs ccabef88d0. Every host trace reports zero loss and four identified
+vCPUs. In 1217, Native/image host events are 1,118,922 / 1,138,199; maximum
+host runnable waits are 15,434 / 8,999 us. Both guest steal counters are zero,
+while maximum sampled host load is 11.75 / 13.13. Zero guest steal therefore
+does not establish exclusive CPU service. Visible jobs and process samples
+remain with each arm. The diagnostic maximum ratio is 1.071871 and gap
++1,845 us, from unequal early-stopped loops; it is not a new paired result.
+
+The marked 1217 cycles are 15,807 us Native and 14,527 us image, with retained
+deadline delays 15,754.415 / 14,470.026 us and wake-to-run delays 26 / 28 us.
+Their target wakeup stacks pass through hrtimer_interrupt,
+__hrtimer_run_queues, hrtimer_wakeup, try_to_wake_up and ttwu_do_activate.
+Both interrupt page-fault allocation paths containing kernel_init_pages,
+prep_new_page, get_page_from_freelist and handle_mm_fault. Native interrupts
+PostgreSQL; the image interrupts stress-ng-vm and retains its actual
+.__bpf_native_* frames. Exact anchors are Native latency.cpu0.trace.gz.gz
+line 1469 and image line 1719 under raw/realtime/20261116-filtered-stack-host-guest.
+These are observed enclosing paths for the marked cycles, not established
+causes of their pre-expiry delay. Final maxima 25,671 / 27,516 us belong to
+other cycles and have no claimed stack association.
+
+The optional shared trace-clock tool takes guest CLOCK_MONOTONIC samples
+around a UART write and tcdrain. The host's independent tracefs instance
+records actual port 0x3f8 writes and joins only the observed launch family.
+Guest trace-marker annotations remain separate optional diagnostics.
+The first pilot exposes two real boundaries: START transmission finishes on
+another vCPU, and breaktrace makes END annotations fail. ccabef88d0 merges
+the launch family's UART bytes in timestamp order and uses successful clock,
+write and drain receipts independently of those annotations. Original failed
+reduction and raw output remain intact; no existing receipt is overwritten.
+
+| 1219 observation | Host minus guest lower bound, ns | Upper bound, ns | Width, us | Annotation status |
+| --- | ---: | ---: | ---: | --- |
+| START | 1,129,398,533,407,587 | 1,129,398,533,895,223 | 487.636 | Both succeed |
+| END | 1,129,398,533,429,599 | 1,129,398,533,613,195 | 183.596 | Both unavailable after breaktrace; UART/clock succeed |
+
+Each bound applies only at the first UART byte and includes 1 us for the
+host trace's printed timestamp precision. No intersection across bytes,
+constant-offset assumption, drift interpolation or subtraction from guest
+latency is made. The local epoch observation is now qualified; associating
+an arbitrary earlier guest cycle with a host interval still needs a justified
+clock model. Both 1217 arms stop early, so full-duration zero-loss capacity
+is still unestablished. Further unchanged guests are not justified by these
+controls. The existing timing and measurement definitions remain unchanged.
