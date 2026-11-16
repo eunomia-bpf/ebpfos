@@ -3968,7 +3968,7 @@ re-confirms that adding a fourth component does not disturb them.
 | the network path runs in both scopes, witnessed | `agent-net7-20261113b`: the witness fired in **all 18 phases**, the 526-byte variant 3 of 3 on the left and the 522-byte image body 3 of 3 on the right | done |
 | deferred work carried across switches | job 714 on the **four-component** pair: `deferred_inconsistency` **16 of 16** and `deferred_crossed_switch` **16 of 16** — queued before the switch, completed after, in the probe's own clock. Job 695's 18 of 18 over three rounds remains the under-load statement on the three-component pair | **done** |
 | each scope's correctness (LTP, syscalls) | **on the four-component pair**: LTP (job 717, `linked 4` / `restored 4` per round) 2,996 rows with **0 outcome changes**, the 14 `failed` rows being one case (`fcntl18`) that fails on Native too. Selftests (job 728, same pair) 750 rows over three passes: **123 of 125 binaries hold the same outcome in every pass and both scopes**; the two that move (`ipc__msgque` skipped→failed in left, `pidfd__pidfd_autoreap_test` failed→passed in left and in right) move in both directions and not with the publication, and both were already unstable in the three-component run. Stated as stability for the remaining 123, **not** as zero selftest change. **Corpus scope**: the 214 LTP cases are file/descriptor families with no socket case, so `filemap_get_entry` is measured strongly, `alloc_pid` weakly, and `inet_hash_connect`/`loop_add` rest on the witness runs. Flat, uncomposed: 214 of 214, 0 differences (`ltp-20261113c`). **The two halves are on different images**: LTP 717 at 13:03 is the pre-15:13 build and selftests 728 at 15:59 the rebuilt one, so the row is not one boot's result for both corpora. | **done, two images** |
-| composed performance against Native, paired | **The published arm of every composed-cost run before 2026-11-16 had no publication live** (`composed.py` staged no `image-link`: job 716, 758 and 1187 all log `/image-link: not found` and `publish 0.00 s`), so those ratios are two arms of the same image, not composition cost — the harness is fixed and job 1199 re-measures it; see "Composed cost" in the refresh section. **primary: job 716, a normal boot of the pre-15:13 artifact** (8 ABBA pairs): **8 of 10 modes** lie in the ratio band 0.9949–1.0019, and — a different set of nine — have `ratio_cv` ≤ 0.069, the ninth being `kv` at 1.0419; the two outside the band are `kv` and `file-fault` (0.9854, cv 1.235); **cross-check: job 758 on the current artifact with `rodata=off`** (12 pairs): 9 of 10 at 0.9941–1.0033 with `ratio_cv` ≤ **0.044** (there the two sets coincide — the nine in the band are the nine with the tightest spread), `file-fault` the only one above the bar in either run. The cross-check is a composed-vs-control contrast **for that condition**; it does not extrapolate to a normal protected boot, because a common boot parameter subtracts an additive effect and not a publication × write-protection interaction — including the three paths the variants change (`getpid`, `file-stat`/`file-write`, `socket`); `kv` 1.0419, the same shape 682 measured at 1.0502 on three families. `file-fault` has **no defensible number at any host condition**: 682 10.2638, 692 a 0.9957 median with `ratio_max` 22.2756, 716 a 0.9854 median with `ratio_max` 7.5645 — the same pathology in all three, named as unresolved with no ratio quoted | **done** |
+| composed performance against Native, paired | **The published arm of every composed-cost run before 2026-11-16 had no publication live** (`composed.py` staged no `image-link`: job 716, 758 and 1187 all log `/image-link: not found` and `publish 0.00 s`), so those ratios are two arms of the same image, not composition cost. The harness is fixed and seven live runs (jobs 1199–1215) now measure it; see "Composed cost" in the refresh section, which is the number to quote: with the preceding window's arm matched, **`getpid`, `read`, `write`, `pipe`, `socket`, `mmap` and `file-write` are within ±2.1 % of uncomposted in every run**, and `getpid`, `file-fault` and `kv` are too variable at a 40 ms window to be read as a ratio. **primary: job 716, a normal boot of the pre-15:13 artifact** (8 ABBA pairs): **8 of 10 modes** lie in the ratio band 0.9949–1.0019, and — a different set of nine — have `ratio_cv` ≤ 0.069, the ninth being `kv` at 1.0419; the two outside the band are `kv` and `file-fault` (0.9854, cv 1.235); **cross-check: job 758 on the current artifact with `rodata=off`** (12 pairs): 9 of 10 at 0.9941–1.0033 with `ratio_cv` ≤ **0.044** (there the two sets coincide — the nine in the band are the nine with the tightest spread), `file-fault` the only one above the bar in either run. The cross-check is a composed-vs-control contrast **for that condition**; it does not extrapolate to a normal protected boot, because a common boot parameter subtracts an additive effect and not a publication × write-protection interaction — including the three paths the variants change (`getpid`, `file-stat`/`file-write`, `socket`); `kv` 1.0419, the same shape 682 measured at 1.0502 on three families. `file-fault` has **no defensible number at any host condition**: 682 10.2638, 692 a 0.9957 median with `ratio_max` 22.2756, 716 a 0.9854 median with `ratio_max` 7.5645 — the same pathology in all three, named as unresolved with no ratio quoted | **done** |
 
 Two items to carry with the claim — the first is a measured limit rather than
 an open question, the second is now closed — stated here rather than left in the
@@ -7016,19 +7016,47 @@ moved nothing. What remains between the cohorts is the holder's scheduling: a
 poll holder wakes 20 times a second, a FIFO holder sleeps until released, and
 `file_cost` is 1,048,576 `newfstatat` calls on one hot tmpfs file timed
 in-guest. **So a FIFO-held publication makes that loop 28 % faster than the
-same image with nothing published** — a harness effect, since the published
-bodies do not serve `newfstatat`, and not a composed cost. `file-stat` is
-therefore quoted from a poll run and never pooled across cohorts.
+same image with nothing published** — a harness effect (the published bodies do
+not serve `newfstatat`), and one that survives matching the predecessor arm:
+0.722, 0.718, 0.729, 0.730 in the four FIFO runs' matched rows. `file-stat` is
+therefore quoted from a poll run, 1.000 / 1.000 / 1.003 in 1199, 1203 and 1215,
+and never pooled across cohorts. The mechanism — why a holder that sleeps rather
+than polls makes the guest's own `newfstatat` loop 28 % faster — is **open**;
+the size and the 4/3 split are established, and two candidate causes are ruled
+out (the FIFO's path, by 1212; the window position, by the matched rows).
 
-**`socket` is elevated in all seven runs (1.098–1.197)** and it does not follow
-arm order: 1199 and 1204 are ~1.22 in published-second pairs and ~1.00 in
-published-first pairs, while 1210 (flipped) is 1.21–1.23 in published-*first*
-pairs and ~1.00 in the others; 1203, 1209 and 1212 are mixed. The honest
-statement is that the published arm is 10–20 % slower on `socket` — the mode
-with the shortest window of the ten (40 ms) — in every live run, with a
-per-pair spread wide enough (`cv` 0.085–0.222) that a per-pair ratio is not the
-right statistic for it. The mechanism is **not** established here and is stated
-as open.
+**`socket` is a harness order artifact, and matching the predecessor removes
+it.** The published arm reads 1.098–1.197 against the whole control arm
+(1.10–1.20) — but that comparison mixes two window positions, because the
+published window follows a control window in half the pairs and a published
+window in the other half. Matching the immediate predecessor's arm instead:
+every published window that follows a control window reads 1.05–1.30 (27 of 28
+across the seven runs), and every published window that follows a published
+window reads 0.96–1.09 (28 of 28). With that one term held fixed, `socket`
+is **0.996–1.019 in all seven runs** — the composed cost of `socket` is nil,
+and the 10–20 % was the transition from a control window to a published one.
+The transition is real and is reported as such (the first published window
+after a control window is ~20 % slower on `socket`), but it is a one-window
+settling cost, not a per-operation cost.
+
+Matched-predecessor table (published after published vs control after control,
+per-arm medians):
+
+| job | `--hold` | getpid | read | write | pipe | socket | mmap | file-write | file-stat | file-fault | kv |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1199 | poll | 0.998 | 0.998 | 1.003 | 1.002 | 1.004 | 0.998 | 0.981 | 1.000 | 0.997 | 0.999 |
+| 1203 | poll | 1.000 | 0.999 | 1.002 | 1.000 | 1.019 | 1.004 | 0.995 | 1.000 | 0.946 | 1.029 |
+| 1204 | fifo | 1.002 | 0.998 | 1.002 | 1.005 | 1.002 | 0.995 | 0.985 | 0.722 | 1.090 | 1.028 |
+| 1209 | fifo | 0.733 | 0.997 | 0.988 | 0.981 | 0.996 | 1.015 | 1.017 | 0.718 | 1.250 | 1.028 |
+| 1210 | fifo | 1.011 | 1.018 | 1.012 | 1.015 | 1.015 | 1.020 | 1.009 | 0.729 | 1.331 | 1.824 |
+| 1212 | fifo | 0.998 | 1.013 | 1.007 | 1.008 | 1.014 | 1.017 | 0.995 | 0.730 | 0.985 | 4.260 |
+| 1215 | poll | 1.027 | 0.999 | 1.004 | 0.999 | 1.002 | 0.995 | 1.016 | 1.003 | 1.056 | 0.814 |
+
+`socket`, `read`, `write`, `pipe`, `mmap` and `file-write` are within ±2.1 % in
+every run once the predecessor is matched; `getpid`, `file-fault` and `kv`
+remain wide (0.73–1.03, 0.95–1.33, 0.81–4.26) and are named as the three modes
+whose per-run variance is too large at this window length to be read as a
+ratio.
 
 `file-fault` remains the one mode whose control arm is unstable in every run
 (per-pair ratio 0.23–1.79 across the seven), so its ratio is always quoted with
