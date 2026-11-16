@@ -320,7 +320,7 @@ kops-string-subset:
 .PHONY: kops-frame-preservation-controls
 .PHONY: kprog-linker
 kprog-linker:
-	$(PYTHON) -m tools.eval.whole_image.kprog --build-linker --tree $(T)
+	$(PYTHON) -m tools.eval.whole_image.kprog --build-linker --tree $(T) --jobs $(JOBS)
 
 .PHONY: kops-source-ranking kprog-install
 kops-source-ranking:
