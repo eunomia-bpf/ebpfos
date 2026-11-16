@@ -1023,3 +1023,59 @@ scope, with zero verified gain; the kernel's GS rules stay unchanged. KOPS
 now inventories actual records across all 740 compiled units so later family
 priorities reflect remaining KOperations rather than source MOVs already
 lowered to ordinary BPF. It writes only its own raw evidence.
+
+KOPS 2026-11-16: actual record order is UD2 (3,203 definitions), LEA
+(1,827), then CALL (408). The initial low-level `encode()` refusal for UD2
+was superseded: the complete kprog renderer supports architectural #UD.
+Job 755 rerenders every record correctly; 756 observes the full program's
+private entry-ISA rejection, and 757 checks the operand-free upstream UD2
+macro in real KVM, reaching its modeled fault and receiving a scalar-memory
+rejection. The per-definition UD2 table is a trusted proof disposition,
+not a normal-census admission loss. KOPS hands that table and its actual
+model-load receipt to VERIFIED for the measurement record; it changes no
+measurement definition or image byte.
+
+LEA's nine local-binding forms agree in 288 real-KVM GPR comparisons (752),
+and ten upstream model modules pass Lean (753). Two PC-token forms, nine
+external resident targets and fifteen compound records keep explicit
+obligations. CALL's full-renderer unresolved targets have their own 408-row
+proof table (758). All of this runs beside 748; KOPS holds no full-census or
+fixed-sample wait. Kernel/Native scope remains the actual `c8d24aad1`
+compilation used by 740; later parent pins are not claimed as its subjects.
+
+KOPS 2026-11-16: VERIFIED's 743/748 handoff is accepted. It owns
+canonical preparation and the running census; KOPS currently needs no extra
+guest. KOPS continues the largest actual family through upstream UD2
+reference/dispatcher theorem checks in the existing shared tool build, and
+reviews the Linux WARN-return frame relation from the sole kernel source.
+These jobs add no private proof ISA to the kernel and write no census input.
+
+
+KOPS 2026-11-16: scoped job 765 used one 2 GiB verification guest for the
+actual LEA code-pointer relation; it completed in seven seconds with 64
+agreements, leaving 748's configured two-guest census unchanged. UD2 762
+publishes all 5,508 actual metadata contexts and 3,203 trusted owning-definition
+labels. Reference.X86 checks UD2's fault theorem, while the full dispatcher
+remains incomplete after NumericAddress allocation failures under the admitted
+4 GiB address limit. Independent formal successes are now retained. No kernel,
+image, prepared-tree or census writer was added; no whole-definition gain is
+claimed. Earlier KOPS text saying no extra guest described the preceding
+stage; this completed focused guest needed no census dependency.
+
+
+KOPS 767 completed the generic CALL target-BTF context report: 747 actual
+records contain 783 calls across 408 definitions and 34 targets; the unmodified
+upstream bridge renders 387, while 396 lack target signatures. All proof
+labels stay trusted because rendering a C prototype does not establish the
+assembly ABI or effects. The largest target is the register-preserving
+scheduler thunk (192 owning definitions). KOPS writes no canonical package,
+Native or census output and claims zero verified gain.
+
+
+KOPS 768 publishes every actual instruction family's proof dispositions in
+one batch: two bounded CSV pages, 5,688 owning definitions, 7,547 overlapping
+family rows, all trusted in proof scope. It reuses 755's complete renderer
+and 757's actual UD2 load receipt, without rerunning either. The 387 later
+CALL bridges are rendering evidence rather than verified promotions. This
+complete attachment is ready for VERIFIED's measurement command; the six
+number definitions and ordinary-census tiers remain unchanged.

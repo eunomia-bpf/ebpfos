@@ -352,12 +352,56 @@ kops-lea-observations:
 	  --lea-observations $(or $(KOPS_OPERATION_INPUTS),$(RAW)/kops-operation-inputs-$(KOPS_RUN)) \
 	  --output $(RAW)/kops-lea-observations-$(KOPS_RUN)
 
+.PHONY: kops-lea-code-observations
+kops-lea-code-observations:
+	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) \
+	  --lea-code-observations $(KOPS_OPERATION_INPUTS) --output $(RAW)/kops-lea-code-observations-$(KOPS_RUN)
+
 .PHONY: kops-lea-model
 kops-lea-model:
 	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
 	  --formal-targets X86LeaHandler --output $(RAW)/kops-lea-model-$(KOPS_RUN)
 
+.PHONY: kops-ud2-model
+.PHONY: kops-call-model
+kops-call-model:
+	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
+	  $(if $(KOPS_LEAN_THREADS),--lean-threads $(KOPS_LEAN_THREADS)) \
+	  --formal-targets tv:NativeLinkRelocationTable tv:ControlABIComposition --output $(RAW)/kops-call-model-$(KOPS_RUN)
+
+kops-ud2-model:
+	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
+	  $(if $(KOPS_LEAN_THREADS),--lean-threads $(KOPS_LEAN_THREADS)) \
+	  --formal-targets Reference.X86 Refinement.X86Dispatcher --output $(RAW)/kops-ud2-model-$(KOPS_RUN)
+
+.PHONY: kops-ud2-model-trace
+kops-ud2-model-trace:
+	mkdir -p $(RAW)/kops-ud2-model-$(KOPS_RUN)
+	strace -f -e trace=mmap,mprotect,clone,clone3 -o $(RAW)/kops-ud2-model-$(KOPS_RUN)/threads.log \
+	  $(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
+	  --formal-targets Reference.X86 Refinement.X86Dispatcher --output $(RAW)/kops-ud2-model-$(KOPS_RUN)
+
+.PHONY: kops-ud2-contexts
+kops-ud2-contexts:
+	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
+	  --ud2-contexts $(KOPS_OPERATION_INPUTS) --output $(RAW)/kops-ud2-contexts-$(KOPS_RUN)
+
 .PHONY: kops-family-dispositions
+.PHONY: kops-call-contexts
+kops-call-contexts:
+	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
+	  --call-contexts $(KOPS_OPERATION_INPUTS) --output $(RAW)/kops-call-contexts-$(KOPS_RUN)
+
+.PHONY: kops-call-bodies
+.PHONY: kops-call-relocations
+kops-call-relocations:
+	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
+	  --call-contexts $(KOPS_OPERATION_INPUTS) --native-call-relocations --output $(RAW)/kops-call-contexts-$(KOPS_RUN)
+
+kops-call-bodies:
+	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
+	  --call-contexts $(KOPS_OPERATION_INPUTS) --native-call-bodies --output $(RAW)/kops-call-contexts-$(KOPS_RUN)
+
 kops-family-dispositions:
 	$(PYTHON) -m tools.eval.whole_image.kprog \
 	  --operation-family $(KOPS_OPERATION_INPUTS) \
@@ -367,7 +411,8 @@ kops-family-dispositions:
 .PHONY: kops-fault-observations
 kops-fault-observations:
 	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) \
-	  --fault-observations $(KOPS_OPERATION_INPUTS) --output $(RAW)/kops-fault-observations-$(KOPS_RUN)
+	  --fault-observations $(KOPS_OPERATION_INPUTS) --output $(RAW)/kops-fault-observations-$(KOPS_RUN) \
+	  $(if $(KOPS_OPCODE_ONLY),--fault-fragment)
 
 .PHONY: kops-pool-preparation-controls
 kops-pool-preparation-controls: native tools $(T)/inputs/exporter/image_export

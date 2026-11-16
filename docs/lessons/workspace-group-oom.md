@@ -222,3 +222,22 @@ The [VERIFY3 scalar-context validation](../../archive/experiments/u-verifier/x4-
 The [network Source checkpoint recovery](../../experiments/aot/a3d/rung2/checkpoint-recovery/analysis.md) retains an actual extractor SIGKILL9, producer exit1, and an OOM-kill counter delta0→1. It assigns no compiler-code regression or Native-tier decision and preserves the original partial products and cache. An explicit retry after the separate catalog ended exposed two host recovery problems: the A runner could not reopen its retained directory, and the shared step helper refused a failed same-command receipt after an external repair. The existing functions now reuse successful checkpoints and archive failed receipts before explicit retry. Existing host items fail before/pass after; a focused actual Native42 KVM load/export passes after a controlled host failure, without body invocation or a full-rung claim. The complete network recovery remains separate.
 
 The [November4 full Native2/AOT5 transaction](../../experiments/testclean/analysis.md#full-native2aot5-live-transaction-lost-before-result-export-november-4) ends with VM SIGKILL and no completed RAM export. Its current-container OOM counter increases, and the retained node log identifies a Workspace QEMU victim in the same interval. The original host/container PID mapping was not retained. These records support resource-loss diagnosis but supply no publication, rollback, body-admission or breaking-code verdict. Earlier finite controls remain separate passes; retained prepared inputs allow the owner to recover without recapturing native Source.
+
+
+## 2026-11-16: virtual allocation can fail below the resident limit
+
+KOPS's upstream Lean model DAG (759–764) ran under the queue's admitted
+4 GiB `RLIMIT_AS` and aggregate PSS supervision while the census ran beside
+it. NumericAddress could not reserve a 1 GiB virtual arena and then failed
+an 8 MiB thread stack; the scoped `mmap`/`mprotect`/`clone` trace records
+`ENOMEM`. Resident usage stayed below the aggregate limit, and the pid
+controller had ample capacity. This is an address-space allocation failure,
+not a verifier refusal or evidence that the whole Workspace exhausted RAM.
+Allocator-option trials and a narrower worker trial did not solve it; the
+ineffective settings were removed. Independent module successes are retained
+in the DAG results while the failed import and its dispatcher dependent stay
+incomplete. No memory guard or theorem was relaxed.
+
+Evidence: `raw/kops-ud2-model-source740-reference-thread-trace-20261116/threads.log`
+and `raw/kops-ud2-model-source740-reference-width8-20261116/threads.log` in the
+persistent tree, with [the scoped report and module table](../../experiments/verifier/2026-11-08-raise-verified/kops/analysis.md).

@@ -1,0 +1,408 @@
+{
+  "__clear_pages_unrolled": {
+    "signature": null,
+    "error": ""
+  },
+  "__common_interrupt": {
+    "signature": {
+      "name": "__common_interrupt",
+      "present": true,
+      "weak": false,
+      "result": {
+        "type": "void",
+        "pointer": false,
+        "size": 0
+      },
+      "arguments": [
+        {
+          "type": "struct pt_regs *",
+          "pointer": true,
+          "size": 8
+        },
+        {
+          "type": "__u32",
+          "pointer": false,
+          "size": 4
+        }
+      ],
+      "forwards": [
+        "struct pt_regs;"
+      ]
+    },
+    "error": "",
+    "statement": "\tdo {\n\t    __common_interrupt((struct pt_regs *)(X86_SIM_L_HELPER_CTX_PTR(X86_RDI)), (__u32)((__u32)(X86_SIM_L_READ_REG(X86_RSI))));\n\t    X86_SIM_L_WRITE_REG_WIDTH(X86_RAX, X86_SIM_L_UNSPECIFIED(), X86_WIDTH_64);\n\t    if (X86_SIM_L_REG_TAG(X86_RDI) == X86_SIM_TAG_STACK || (X86_SIM_L_REG_TAG(X86_RDI) == X86_SIM_TAG_SCALAR && X86_SIM_L_READ_REG(X86_RDI) != 0)) X86_SIM_L_STACK_VALUES_CLEAR();\n\t    X86_SIM_L_STACK_VALUES_CALL_FRAME();\n\t    X86_SIM_L_HELPER_REGISTER_CLOBBERS();\n\t} while (0);"
+  },
+  "__do_softirq": {
+    "signature": {
+      "name": "__do_softirq",
+      "present": true,
+      "weak": false,
+      "result": {
+        "type": "void",
+        "pointer": false,
+        "size": 0
+      },
+      "arguments": [],
+      "forwards": []
+    },
+    "error": "",
+    "statement": "\tdo {\n\t    __do_softirq();\n\t    X86_SIM_L_WRITE_REG_WIDTH(X86_RAX, X86_SIM_L_UNSPECIFIED(), X86_WIDTH_64);\n\t    X86_SIM_L_STACK_VALUES_CALL_FRAME();\n\t    X86_SIM_L_HELPER_REGISTER_CLOBBERS();\n\t} while (0);"
+  },
+  "__get_user_1": {
+    "signature": null,
+    "error": ""
+  },
+  "__get_user_2": {
+    "signature": null,
+    "error": ""
+  },
+  "__get_user_4": {
+    "signature": null,
+    "error": ""
+  },
+  "__get_user_8": {
+    "signature": null,
+    "error": ""
+  },
+  "__get_user_nocheck_1": {
+    "signature": null,
+    "error": ""
+  },
+  "__get_user_nocheck_2": {
+    "signature": null,
+    "error": ""
+  },
+  "__get_user_nocheck_4": {
+    "signature": null,
+    "error": ""
+  },
+  "__get_user_nocheck_8": {
+    "signature": null,
+    "error": ""
+  },
+  "__put_user_1": {
+    "signature": null,
+    "error": ""
+  },
+  "__put_user_2": {
+    "signature": null,
+    "error": ""
+  },
+  "__put_user_4": {
+    "signature": null,
+    "error": ""
+  },
+  "__put_user_8": {
+    "signature": null,
+    "error": ""
+  },
+  "__put_user_nocheck_1": {
+    "signature": null,
+    "error": ""
+  },
+  "__put_user_nocheck_2": {
+    "signature": null,
+    "error": ""
+  },
+  "__put_user_nocheck_4": {
+    "signature": null,
+    "error": ""
+  },
+  "__put_user_nocheck_8": {
+    "signature": null,
+    "error": ""
+  },
+  "__spurious_interrupt": {
+    "signature": {
+      "name": "__spurious_interrupt",
+      "present": true,
+      "weak": false,
+      "result": {
+        "type": "void",
+        "pointer": false,
+        "size": 0
+      },
+      "arguments": [
+        {
+          "type": "struct pt_regs *",
+          "pointer": true,
+          "size": 8
+        },
+        {
+          "type": "__u32",
+          "pointer": false,
+          "size": 4
+        }
+      ],
+      "forwards": [
+        "struct pt_regs;"
+      ]
+    },
+    "error": "",
+    "statement": "\tdo {\n\t    __spurious_interrupt((struct pt_regs *)(X86_SIM_L_HELPER_CTX_PTR(X86_RDI)), (__u32)((__u32)(X86_SIM_L_READ_REG(X86_RSI))));\n\t    X86_SIM_L_WRITE_REG_WIDTH(X86_RAX, X86_SIM_L_UNSPECIFIED(), X86_WIDTH_64);\n\t    if (X86_SIM_L_REG_TAG(X86_RDI) == X86_SIM_TAG_STACK || (X86_SIM_L_REG_TAG(X86_RDI) == X86_SIM_TAG_SCALAR && X86_SIM_L_READ_REG(X86_RDI) != 0)) X86_SIM_L_STACK_VALUES_CLEAR();\n\t    X86_SIM_L_STACK_VALUES_CALL_FRAME();\n\t    X86_SIM_L_HELPER_REGISTER_CLOBBERS();\n\t} while (0);"
+  },
+  "__sw_hweight32": {
+    "signature": null,
+    "error": ""
+  },
+  "__sw_hweight64": {
+    "signature": null,
+    "error": ""
+  },
+  "__sysvec_apic_timer_interrupt": {
+    "signature": {
+      "name": "__sysvec_apic_timer_interrupt",
+      "present": true,
+      "weak": false,
+      "result": {
+        "type": "void",
+        "pointer": false,
+        "size": 0
+      },
+      "arguments": [
+        {
+          "type": "struct pt_regs *",
+          "pointer": true,
+          "size": 8
+        }
+      ],
+      "forwards": [
+        "struct pt_regs;"
+      ]
+    },
+    "error": "",
+    "statement": "\tdo {\n\t    __sysvec_apic_timer_interrupt((struct pt_regs *)(X86_SIM_L_HELPER_CTX_PTR(X86_RDI)));\n\t    X86_SIM_L_WRITE_REG_WIDTH(X86_RAX, X86_SIM_L_UNSPECIFIED(), X86_WIDTH_64);\n\t    if (X86_SIM_L_REG_TAG(X86_RDI) == X86_SIM_TAG_STACK || (X86_SIM_L_REG_TAG(X86_RDI) == X86_SIM_TAG_SCALAR && X86_SIM_L_READ_REG(X86_RDI) != 0)) X86_SIM_L_STACK_VALUES_CLEAR();\n\t    X86_SIM_L_STACK_VALUES_CALL_FRAME();\n\t    X86_SIM_L_HELPER_REGISTER_CLOBBERS();\n\t} while (0);"
+  },
+  "__sysvec_call_function": {
+    "signature": {
+      "name": "__sysvec_call_function",
+      "present": true,
+      "weak": false,
+      "result": {
+        "type": "void",
+        "pointer": false,
+        "size": 0
+      },
+      "arguments": [
+        {
+          "type": "struct pt_regs *",
+          "pointer": true,
+          "size": 8
+        }
+      ],
+      "forwards": [
+        "struct pt_regs;"
+      ]
+    },
+    "error": "",
+    "statement": "\tdo {\n\t    __sysvec_call_function((struct pt_regs *)(X86_SIM_L_HELPER_CTX_PTR(X86_RDI)));\n\t    X86_SIM_L_WRITE_REG_WIDTH(X86_RAX, X86_SIM_L_UNSPECIFIED(), X86_WIDTH_64);\n\t    if (X86_SIM_L_REG_TAG(X86_RDI) == X86_SIM_TAG_STACK || (X86_SIM_L_REG_TAG(X86_RDI) == X86_SIM_TAG_SCALAR && X86_SIM_L_READ_REG(X86_RDI) != 0)) X86_SIM_L_STACK_VALUES_CLEAR();\n\t    X86_SIM_L_STACK_VALUES_CALL_FRAME();\n\t    X86_SIM_L_HELPER_REGISTER_CLOBBERS();\n\t} while (0);"
+  },
+  "__sysvec_call_function_single": {
+    "signature": {
+      "name": "__sysvec_call_function_single",
+      "present": true,
+      "weak": false,
+      "result": {
+        "type": "void",
+        "pointer": false,
+        "size": 0
+      },
+      "arguments": [
+        {
+          "type": "struct pt_regs *",
+          "pointer": true,
+          "size": 8
+        }
+      ],
+      "forwards": [
+        "struct pt_regs;"
+      ]
+    },
+    "error": "",
+    "statement": "\tdo {\n\t    __sysvec_call_function_single((struct pt_regs *)(X86_SIM_L_HELPER_CTX_PTR(X86_RDI)));\n\t    X86_SIM_L_WRITE_REG_WIDTH(X86_RAX, X86_SIM_L_UNSPECIFIED(), X86_WIDTH_64);\n\t    if (X86_SIM_L_REG_TAG(X86_RDI) == X86_SIM_TAG_STACK || (X86_SIM_L_REG_TAG(X86_RDI) == X86_SIM_TAG_SCALAR && X86_SIM_L_READ_REG(X86_RDI) != 0)) X86_SIM_L_STACK_VALUES_CLEAR();\n\t    X86_SIM_L_STACK_VALUES_CALL_FRAME();\n\t    X86_SIM_L_HELPER_REGISTER_CLOBBERS();\n\t} while (0);"
+  },
+  "__sysvec_error_interrupt": {
+    "signature": {
+      "name": "__sysvec_error_interrupt",
+      "present": true,
+      "weak": false,
+      "result": {
+        "type": "void",
+        "pointer": false,
+        "size": 0
+      },
+      "arguments": [
+        {
+          "type": "struct pt_regs *",
+          "pointer": true,
+          "size": 8
+        }
+      ],
+      "forwards": [
+        "struct pt_regs;"
+      ]
+    },
+    "error": "",
+    "statement": "\tdo {\n\t    __sysvec_error_interrupt((struct pt_regs *)(X86_SIM_L_HELPER_CTX_PTR(X86_RDI)));\n\t    X86_SIM_L_WRITE_REG_WIDTH(X86_RAX, X86_SIM_L_UNSPECIFIED(), X86_WIDTH_64);\n\t    if (X86_SIM_L_REG_TAG(X86_RDI) == X86_SIM_TAG_STACK || (X86_SIM_L_REG_TAG(X86_RDI) == X86_SIM_TAG_SCALAR && X86_SIM_L_READ_REG(X86_RDI) != 0)) X86_SIM_L_STACK_VALUES_CLEAR();\n\t    X86_SIM_L_STACK_VALUES_CALL_FRAME();\n\t    X86_SIM_L_HELPER_REGISTER_CLOBBERS();\n\t} while (0);"
+  },
+  "__sysvec_irq_work": {
+    "signature": {
+      "name": "__sysvec_irq_work",
+      "present": true,
+      "weak": false,
+      "result": {
+        "type": "void",
+        "pointer": false,
+        "size": 0
+      },
+      "arguments": [
+        {
+          "type": "struct pt_regs *",
+          "pointer": true,
+          "size": 8
+        }
+      ],
+      "forwards": [
+        "struct pt_regs;"
+      ]
+    },
+    "error": "",
+    "statement": "\tdo {\n\t    __sysvec_irq_work((struct pt_regs *)(X86_SIM_L_HELPER_CTX_PTR(X86_RDI)));\n\t    X86_SIM_L_WRITE_REG_WIDTH(X86_RAX, X86_SIM_L_UNSPECIFIED(), X86_WIDTH_64);\n\t    if (X86_SIM_L_REG_TAG(X86_RDI) == X86_SIM_TAG_STACK || (X86_SIM_L_REG_TAG(X86_RDI) == X86_SIM_TAG_SCALAR && X86_SIM_L_READ_REG(X86_RDI) != 0)) X86_SIM_L_STACK_VALUES_CLEAR();\n\t    X86_SIM_L_STACK_VALUES_CALL_FRAME();\n\t    X86_SIM_L_HELPER_REGISTER_CLOBBERS();\n\t} while (0);"
+  },
+  "__sysvec_reboot": {
+    "signature": {
+      "name": "__sysvec_reboot",
+      "present": true,
+      "weak": false,
+      "result": {
+        "type": "void",
+        "pointer": false,
+        "size": 0
+      },
+      "arguments": [
+        {
+          "type": "struct pt_regs *",
+          "pointer": true,
+          "size": 8
+        }
+      ],
+      "forwards": [
+        "struct pt_regs;"
+      ]
+    },
+    "error": "",
+    "statement": "\tdo {\n\t    __sysvec_reboot((struct pt_regs *)(X86_SIM_L_HELPER_CTX_PTR(X86_RDI)));\n\t    X86_SIM_L_WRITE_REG_WIDTH(X86_RAX, X86_SIM_L_UNSPECIFIED(), X86_WIDTH_64);\n\t    if (X86_SIM_L_REG_TAG(X86_RDI) == X86_SIM_TAG_STACK || (X86_SIM_L_REG_TAG(X86_RDI) == X86_SIM_TAG_SCALAR && X86_SIM_L_READ_REG(X86_RDI) != 0)) X86_SIM_L_STACK_VALUES_CLEAR();\n\t    X86_SIM_L_STACK_VALUES_CALL_FRAME();\n\t    X86_SIM_L_HELPER_REGISTER_CLOBBERS();\n\t} while (0);"
+  },
+  "__sysvec_spurious_apic_interrupt": {
+    "signature": {
+      "name": "__sysvec_spurious_apic_interrupt",
+      "present": true,
+      "weak": false,
+      "result": {
+        "type": "void",
+        "pointer": false,
+        "size": 0
+      },
+      "arguments": [
+        {
+          "type": "struct pt_regs *",
+          "pointer": true,
+          "size": 8
+        }
+      ],
+      "forwards": [
+        "struct pt_regs;"
+      ]
+    },
+    "error": "",
+    "statement": "\tdo {\n\t    __sysvec_spurious_apic_interrupt((struct pt_regs *)(X86_SIM_L_HELPER_CTX_PTR(X86_RDI)));\n\t    X86_SIM_L_WRITE_REG_WIDTH(X86_RAX, X86_SIM_L_UNSPECIFIED(), X86_WIDTH_64);\n\t    if (X86_SIM_L_REG_TAG(X86_RDI) == X86_SIM_TAG_STACK || (X86_SIM_L_REG_TAG(X86_RDI) == X86_SIM_TAG_SCALAR && X86_SIM_L_READ_REG(X86_RDI) != 0)) X86_SIM_L_STACK_VALUES_CLEAR();\n\t    X86_SIM_L_STACK_VALUES_CALL_FRAME();\n\t    X86_SIM_L_HELPER_REGISTER_CLOBBERS();\n\t} while (0);"
+  },
+  "__sysvec_x86_platform_ipi": {
+    "signature": {
+      "name": "__sysvec_x86_platform_ipi",
+      "present": true,
+      "weak": false,
+      "result": {
+        "type": "void",
+        "pointer": false,
+        "size": 0
+      },
+      "arguments": [
+        {
+          "type": "struct pt_regs *",
+          "pointer": true,
+          "size": 8
+        }
+      ],
+      "forwards": [
+        "struct pt_regs;"
+      ]
+    },
+    "error": "",
+    "statement": "\tdo {\n\t    __sysvec_x86_platform_ipi((struct pt_regs *)(X86_SIM_L_HELPER_CTX_PTR(X86_RDI)));\n\t    X86_SIM_L_WRITE_REG_WIDTH(X86_RAX, X86_SIM_L_UNSPECIFIED(), X86_WIDTH_64);\n\t    if (X86_SIM_L_REG_TAG(X86_RDI) == X86_SIM_TAG_STACK || (X86_SIM_L_REG_TAG(X86_RDI) == X86_SIM_TAG_SCALAR && X86_SIM_L_READ_REG(X86_RDI) != 0)) X86_SIM_L_STACK_VALUES_CLEAR();\n\t    X86_SIM_L_STACK_VALUES_CALL_FRAME();\n\t    X86_SIM_L_HELPER_REGISTER_CLOBBERS();\n\t} while (0);"
+  },
+  "irq_enter_rcu": {
+    "signature": {
+      "name": "irq_enter_rcu",
+      "present": true,
+      "weak": false,
+      "result": {
+        "type": "void",
+        "pointer": false,
+        "size": 0
+      },
+      "arguments": [],
+      "forwards": []
+    },
+    "error": "",
+    "statement": "\tdo {\n\t    irq_enter_rcu();\n\t    X86_SIM_L_WRITE_REG_WIDTH(X86_RAX, X86_SIM_L_UNSPECIFIED(), X86_WIDTH_64);\n\t    X86_SIM_L_STACK_VALUES_CALL_FRAME();\n\t    X86_SIM_L_HELPER_REGISTER_CLOBBERS();\n\t} while (0);"
+  },
+  "irq_exit_rcu": {
+    "signature": {
+      "name": "irq_exit_rcu",
+      "present": true,
+      "weak": false,
+      "result": {
+        "type": "void",
+        "pointer": false,
+        "size": 0
+      },
+      "arguments": [],
+      "forwards": []
+    },
+    "error": "",
+    "statement": "\tdo {\n\t    irq_exit_rcu();\n\t    X86_SIM_L_WRITE_REG_WIDTH(X86_RAX, X86_SIM_L_UNSPECIFIED(), X86_WIDTH_64);\n\t    X86_SIM_L_STACK_VALUES_CALL_FRAME();\n\t    X86_SIM_L_HELPER_REGISTER_CLOBBERS();\n\t} while (0);"
+  },
+  "preempt_schedule_notrace_thunk": {
+    "signature": {
+      "name": "preempt_schedule_notrace_thunk",
+      "present": true,
+      "weak": false,
+      "result": {
+        "type": "void",
+        "pointer": false,
+        "size": 0
+      },
+      "arguments": [],
+      "forwards": []
+    },
+    "error": "",
+    "statement": "\tdo {\n\t    preempt_schedule_notrace_thunk();\n\t    X86_SIM_L_WRITE_REG_WIDTH(X86_RAX, X86_SIM_L_UNSPECIFIED(), X86_WIDTH_64);\n\t    X86_SIM_L_STACK_VALUES_CALL_FRAME();\n\t    X86_SIM_L_HELPER_REGISTER_CLOBBERS();\n\t} while (0);"
+  },
+  "preempt_schedule_thunk": {
+    "signature": {
+      "name": "preempt_schedule_thunk",
+      "present": true,
+      "weak": false,
+      "result": {
+        "type": "void",
+        "pointer": false,
+        "size": 0
+      },
+      "arguments": [],
+      "forwards": []
+    },
+    "error": "",
+    "statement": "\tdo {\n\t    preempt_schedule_thunk();\n\t    X86_SIM_L_WRITE_REG_WIDTH(X86_RAX, X86_SIM_L_UNSPECIFIED(), X86_WIDTH_64);\n\t    X86_SIM_L_STACK_VALUES_CALL_FRAME();\n\t    X86_SIM_L_HELPER_REGISTER_CLOBBERS();\n\t} while (0);"
+  }
+}

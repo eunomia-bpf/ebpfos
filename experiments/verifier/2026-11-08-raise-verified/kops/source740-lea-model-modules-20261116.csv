@@ -1,0 +1,11 @@
+module,status,seconds
+KProgFormal.Generated.GeneratedAbiLoad,checked,0.747
+KProgFormal.Generated.GeneratedPtrAdd,checked,0.73
+KProgFormal.Generated.GeneratedX86MemOffset,checked,1.123
+KProgFormal.Generated.GeneratedX86RegWrite,checked,4.044
+KProgFormal.Generated.GeneratedX86Width,checked,1.889
+KProgFormal.TagErasure,checked,5.698
+KProgFormal.X86LeaHandler,checked,2.068
+KProgFormal.X86MemOffset,checked,1.497
+KProgFormal.X86RegWrite,checked,3.65
+KProgFormal.X86Width,checked,4.157

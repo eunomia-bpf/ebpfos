@@ -10,7 +10,7 @@ import copy
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
 import csv
-from dataclasses import asdict
+from dataclasses import asdict, replace
 import gzip
 import importlib.util
 import json
@@ -182,7 +182,7 @@ def operation_observations(tree, inputs, output, *, family='mov-gs'):
                 continue
             instruction = record['instructions'][0]
             opcode = (instruction['encoded'] or {}).get('op')
-            matches = (opcode == 'X86_OP_LEA' if family == 'lea' else
+            matches = (opcode == 'X86_OP_LEA' if family in ('lea','lea-code') else
                        opcode == 'X86_OP_MOV_LOAD' and
                        any('gs:' in operand for operand in instruction['instruction']['operands']))
             if not matches:
@@ -209,13 +209,23 @@ def operation_observations(tree, inputs, output, *, family='mov-gs'):
                     break
             if relocations is None:
                 continue
-            if family == 'lea' and not relocations and encoder.code_address(
-                    encoder.NativeInsn(**instruction['instruction'])) is not None:
+            native_insn = encoder.NativeInsn(**instruction['instruction'])
+            code_address = encoder.code_address(native_insn)
+            if family == 'lea-code':
+                if relocations or code_address not in {native_insn.addr,native_insn.end_addr}:
+                    continue
+                lines = []
+                encoder.append_branch_or_ret(lines,native_insn,{native_insn.addr,native_insn.end_addr},
+                                             next_addr=native_insn.end_addr)
+                instruction = dict(instruction,statement='\n'.join(lines))
+            if family == 'lea' and not relocations and code_address is not None:
                 unavailable.append(dict(id=row['id'], offset=row['offset'], function=row['function'],
                                         reason='whole-program code-address relation required; direct encoder alone is insufficient'))
                 continue
             shape = (text, tuple(tuple(sorted(relocation.items())) for relocation in relocations))
             form = forms.setdefault(shape, dict(instruction=instruction, relocations=relocations, owners=[]))
+            if family == 'lea-code':
+                form.update(code_address=code_address, code_destination=encoder.reg_info(native_insn.operands[0])[0])
             form['owners'].append(dict(id=row['id'], offset=row['offset'], function=row['function']))
     build = tree/'build/tools/kprog'
     build.mkdir(parents=True, exist_ok=True)
@@ -223,7 +233,8 @@ def operation_observations(tree, inputs, output, *, family='mov-gs'):
     registers = ['rax','rcx','rdx','rbx','rsp','rbp','rsi','rdi']+[f'r{i}' for i in range(8,16)]
     code = [f'#include "{PREFIX}/kprog/fidelity/driver.h"',
             '#define X86_SIM_ENABLE_STACK 1', f'#include "{PREFIX}/kprog/x86/x86_sim_local_bpf.h"',
-            'extern uint64_t native_stack_base;']
+            'extern uint64_t native_stack_base;',
+            'struct kprog_code_relation { unsigned reg; uint64_t token; const unsigned char *address; };']
     assembly = ['.intel_syntax noprefix', '.text']
     metadata = []
     for index, ((text, _), form) in enumerate(sorted(forms.items())):
@@ -240,6 +251,7 @@ def operation_observations(tree, inputs, output, *, family='mov-gs'):
             native_insn = encoder.NativeInsn(**form['instruction']['instruction'])
             step = encoder.direct_step_statement(encoder.encode(native_insn, bindings))
         code += [f'extern void native_{index}(struct state *);',
+                 f'extern unsigned char native_pc_{index}, native_next_{index};',
                  f'static void sim_{index}(struct state *s) {{',
                  'X86_SIM_L_DECLARE_STATE(); X86_SIM_L_DECLARE_STACK();',
                  '__u8 __x86_sim_abi_kind = KPROG_ABI_KIND_XDP;',
@@ -247,6 +259,8 @@ def operation_observations(tree, inputs, output, *, family='mov-gs'):
         code += [f'__x86_{reg}.ptr=(void *)(uintptr_t)s->r[{number}];'
                  for number, reg in enumerate(registers)]
         code += [step+';']
+        if family == 'lea-code':
+            code += [f's->r[16]=X86_SIM_L_REG_TAG({form["code_destination"]});']
         code += [f's->r[{number}]='+('(uintptr_t)__x86_rsp.ptr;' if reg == 'rsp' else
                                     f'X86_SIM_L_READ_REG({number});')
                  for number, reg in enumerate(registers)]
@@ -256,10 +270,18 @@ def operation_observations(tree, inputs, output, *, family='mov-gs'):
     if not metadata:
         raise ValueError('retained family has no executable single-instruction form')
     code += ['const struct form forms[] = {']
-    mode = 2 if family == 'lea' else 1
+    mode = 3 if family == 'lea-code' else 2 if family == 'lea' else 1
     code += ['{"", "", native_'+str(index)+', sim_'+str(index)+f', 0, 64, 0, {mode}, 0, 0'+ '},'
              for index in range(len(metadata))]
     code += ['};', 'const unsigned form_count=sizeof(forms)/sizeof(forms[0]);']
+    code += ['const struct kprog_code_relation code_relations[] = {']
+    for index, form in enumerate(metadata):
+        if family == 'lea-code':
+            prefix = 'pc' if form['code_address']==form['instruction']['instruction']['addr'] else 'next'
+            code += [f'{{{form["code_destination"]},{form["code_address"]},&native_{prefix}_{index}}},']
+        else:
+            code += ['{0,0,0},']
+    code += ['};']
     assembly += ['.section .note.GNU-stack,"",@progbits']
     (build/'kprog-operations.h').write_text('\n'.join(code)+'\n')
     (build/'segment.S').write_text('\n'.join(assembly)+'\n')
@@ -279,7 +301,8 @@ def operation_observations(tree, inputs, output, *, family='mov-gs'):
     if status != '0':
         raise RuntimeError(family+' observation control failed: '+status)
     print(json.dumps(dict(forms=len(metadata), records=sum(len(row['owners']) for row in metadata),
-                          result=('LEA GPR observations agree' if family == 'lea' else
+                          result=('LEA code-address relation agrees' if family == 'lea-code' else
+                                  'LEA GPR observations agree' if family == 'lea' else
                                   'GS=0 agrees; GS=32 differs from unmodified kprog'),
                           scope='concrete GPR observations, not a universal KOperation proof')), flush=True)
 
@@ -290,30 +313,34 @@ def operation_family(inputs, output, family=None, proof=None):
     ranking = list(csv.DictReader((inputs/'family-ranking.csv').open()))
     family = family or ranking[0]['mnemonic']
     model = json.loads((proof/'receipt.json').read_text()) if proof is not None else None
-    refused = (model is not None and model['family'] == family and model['rows'] and
+    refused = (model is not None and model['rows'] and
                all(row['tier'] == 'rejected' for row in model['rows']))
     model_reasons = ('; '.join(sorted({row.get('rejection') or row['verified_error']
                                       for row in model['rows']})) if refused else '')
     definitions = {}
     for page in sorted(inputs.glob('records*.csv')):
         for row in csv.DictReader(page.open()):
-            if family not in row['machine_mnemonics'].split('; '):
+            families = row['machine_mnemonics'].split('; ')
+            if family != '*' and family not in families:
                 continue
-            entry = definitions.setdefault((row['id'], row['function']), dict(records=0, reasons=set()))
-            entry['records'] += 1
-            if row['status'] == 'translation_unavailable':
-                entry['reasons'].add(row['reason'])
-    rows = [dict(id=identifier, function=name, family=family, label='trusted',
-                 status=('kprog_verifier_refused' if refused else
+            for mnemonic in families if family == '*' else [family]:
+                entry = definitions.setdefault((mnemonic,row['id'],row['function']), dict(records=0, reasons=set()))
+                entry['records'] += 1
+                if row['status'] == 'translation_unavailable':
+                    entry['reasons'].add(row['reason'])
+    rows = [dict(id=identifier, function=name, family=mnemonic, label='trusted',
+                 status=('kprog_verifier_refused' if refused and model['family'] == mnemonic else
                          'kprog_render_unavailable' if record['reasons'] else 'proof_pending'),
-                 reason=model_reasons or '; '.join(sorted(record['reasons'])) or
+                 reason=(model_reasons if refused and model['family'] == mnemonic else '') or
+                        '; '.join(sorted(record['reasons'])) or
                         'rendering alone is not a refinement proof',
                  records=record['records'])
-            for (identifier, name), record in sorted(definitions.items())]
+            for (mnemonic, identifier, name), record in sorted(definitions.items())]
     output.mkdir(parents=True, exist_ok=True)
     write_tiers(output/'verdicts.csv', rows,
                 fieldnames=['id','function','family','label','status','reason','records'])
-    receipt = dict(family=family, definitions=len(rows),
+    receipt = dict(family=family, definitions=len({row['id'] for row in rows}),
+                   family_definitions=len(rows),
                    statuses=dict(Counter(row['status'] for row in rows)),
                    inputs=str(inputs), proof=str(proof) if proof is not None else None, kprog_commit=COMMIT,
                    scope='KOperation proof dispositions; normal-load census and image bytes are unchanged')
@@ -321,7 +348,7 @@ def operation_family(inputs, output, family=None, proof=None):
     print(json.dumps(receipt), flush=True)
 
 
-def fault_observations(tree, inputs, output):
+def fault_observations(tree, inputs, output, *, opcode_only=False):
     """Load kprog's complete UD2 fault model for every distinct observed byte form."""
     from tools.aot.elf import ELF
     from tools.aot.export import csv_rows
@@ -343,7 +370,16 @@ def fault_observations(tree, inputs, output):
         name = 'kprog_fault_'+str(index)
         instructions = encoder.parse_asm_text(Path(form['assembly']).read_text())
         source, obj = build/(name+'.bpf.c'), build/(name+'.o')
-        source.write_text(encoder.render_program(name, instructions, kind='xdp', exit_addr=len(text)))
+        if opcode_only:
+            lines = [f'#include "{PREFIX}/kprog/x86/x86_sim_local_bpf.h"',
+                     'SEC("xdp")', f'int {name}_x86_sim_xdp(struct xdp_md *ctx) {{']
+            for instruction in instructions:
+                encoder.append_branch_or_ret(lines, instruction, {i.addr for i in instructions},
+                                             next_addr=instruction.end_addr)
+            lines += ['}', 'X86_SIM_LICENSE();']
+            source.write_text('\n'.join(lines)+'\n')
+        else:
+            source.write_text(encoder.render_program(name, instructions, kind='xdp', exit_addr=len(text)))
         command = ['clang-18', '-target', 'bpf', '-O2', '-g',
                    '-I'+str(PREFIX/'kprog/x86/micro-prog'),
                    '-I'+str(PREFIX/'vendor/libbpf/src'), '-I'+str(PREFIX/'vendor/libbpf/include/uapi'),
@@ -366,9 +402,245 @@ def fault_observations(tree, inputs, output):
     rows = list(csv_rows(output/'run/objects/loads.csv.gz'))
     receipt = dict(family='ud2', forms=len(forms), records=sum(len(form['owners']) for form in forms.values()),
                    rows=rows, kprog_commit=COMMIT,
-                   scope='full kprog UD2 architectural-fault program; Linux WARN-return relation remains separate')
+                   scope=('operand-free kprog UD2 opcode fragment' if opcode_only else 'full kprog UD2 architectural-fault program')+
+                         '; Linux WARN-return relation remains separate')
     (output/'receipt.json').write_text(json.dumps(receipt, indent=2)+'\n')
     print(json.dumps(receipt), flush=True)
+
+
+def ud2_contexts(tree, inputs, output, jobs):
+    """Retain the Linux metadata obligations of the actual UD2 record family."""
+    from tools.aot.elf import ELF, btf_dump
+    from tools.aot.link import write_tiers
+    types = {row['id']:row for row in btf_dump(tree/'inputs/native.vmlinux')}
+    bug = next(row for row in types.values() if row['kind']=='STRUCT' and row.get('name')=='bug_entry')
+    flags = next(member for member in bug['members'] if member['name']=='flags')
+    address = next(member for member in bug['members'] if member['name'].startswith('bug_addr'))
+    typ = types[flags['type_id']]
+    while typ['kind'] != 'INT':
+        typ = types[typ['type_id']]
+    layout = dict(size=bug['size'], flags_offset=flags['bits_offset']//8,
+                  flags_bytes=typ['size'], address_offset=address['bits_offset']//8)
+    selected = []
+    for page in sorted(inputs.glob('records*.csv')):
+        selected.extend(row for row in csv.DictReader(page.open())
+                        if row['machine_mnemonics']=='ud2')
+
+    def inspect(row):
+        image = ELF(inputs/row['id']/(row['offset']+'.o'))
+        table_index = next((i for i, section in enumerate(image.sections) if section.name=='__bug_table'), None)
+        values, relation = [], 'no_bug_table'
+        if table_index is not None:
+            data = image.sections[table_index].data
+            relation = 'unresolved_bug_binding'
+            if len(data) % layout['size']:
+                relation = 'table_layout_mismatch'
+            else:
+                for index, section in enumerate(image.sections):
+                    if section.header[1] != 4 or section.header[7] != table_index:
+                        continue
+                    for offset, info, addend in image.relocation_entries(index):
+                        if offset % layout['size'] != layout['address_offset']:
+                            continue
+                        symbol = image.symbols[info >> 32]
+                        target = image.symbol_sections[info >> 32]
+                        if (target and target < len(image.sections) and image.sections[target].name=='.text'
+                                and symbol[4]+addend==0):
+                            first = offset-layout['address_offset']+layout['flags_offset']
+                            values.append(int.from_bytes(data[first:first+layout['flags_bytes']], 'little'))
+                if values:
+                    # BUGFLAG_WARNING is bit zero in this kernel's asm-generic/bug.h.
+                    relation = ('warning_metadata' if all(value & 1 for value in values) else
+                                'nonwarning_metadata' if all(not value & 1 for value in values) else 'mixed_metadata')
+        return dict(id=row['id'], function=row['function'], offset=row['offset'], context=relation,
+                    bug_flags='; '.join(map(str, values)), label='trusted',
+                    obligation='Linux exception delivery, returning frame restoration and source B/D remain separate')
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        records = list(pool.map(inspect, selected))
+    output.mkdir(parents=True, exist_ok=True)
+    write_tiers(output/'records.csv', records,
+                fieldnames=['id','function','offset','context','bug_flags','label','obligation'])
+    definitions = {}
+    for row in records:
+        definitions.setdefault((row['id'],row['function']),set()).add(row['context'])
+    write_tiers(output/'definitions.csv', [dict(id=identifier,function=name,contexts='; '.join(sorted(contexts)),
+                                               label='trusted')
+                                         for (identifier,name),contexts in sorted(definitions.items())],
+                fieldnames=['id','function','contexts','label'])
+    receipt = dict(records=len(records), definitions=len(definitions), layout=layout,
+                   contexts=dict(Counter(row['context'] for row in records)),
+                   native=str(tree/'inputs/native.vmlinux'), inputs=str(inputs),
+                   scope='actual UD2 bug metadata; no handler-return certificate or normal-load verdict')
+    (output/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
+    print(json.dumps(receipt),flush=True)
+
+
+def call_contexts(tree, inputs, output, jobs, *, bodies=False, relocations=False):
+    """Report actual call bindings through the upstream target-BTF bridge.
+
+    BTF supplies a C signature, not an assembly calling convention or a
+    callee-effect proof. Every resulting definition therefore stays trusted.
+    """
+    from tools.aot.link import write_tiers
+    encoder = encoder_module()
+    sys.path.insert(0, str(PREFIX/'kprog'))
+    from kernel_function_abi import KernelTypes
+    selected = [row for page in sorted(inputs.glob('records*.csv'))
+                for row in csv.DictReader(page.open())
+                if 'call' in row['machine_mnemonics'].split('; ')]
+
+    def parse(row):
+        instructions = encoder.parse_asm_text((inputs/row['id']/(row['offset']+'.asm')).read_text())
+        return row, instructions
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        parsed = list(pool.map(parse, selected))
+    names = sorted({insn.reloc_symbol for _, instructions in parsed for insn in instructions
+                    if insn.mnemonic == 'call' and insn.reloc_symbol})
+
+    def signature(name):
+        types = KernelTypes(tree/'inputs/native.vmlinux')
+        try:
+            return name, dict(signature=types.function(name, False), error='')
+        except (ValueError, OSError) as error:
+            return name, dict(signature=None, error=str(error))
+        finally:
+            types.close()
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        signatures = dict(pool.map(signature, names))
+    records, targets, definitions = [], {}, {}
+    for row, instructions in parsed:
+        addresses = {insn.addr for insn in instructions} | {instructions[-1].end_addr}
+        for insn in instructions:
+            if insn.mnemonic != 'call':
+                continue
+            target = insn.reloc_symbol or ''
+            info = signatures.get(target, dict(signature=None, error='no relocated target'))
+            signature = info['signature']
+            statement, error = '', info['error']
+            if signature is not None:
+                insn = replace(insn, kernel_function=signature)
+                try:
+                    lines = []
+                    encoder.append_branch_or_ret(lines, insn, addresses, next_addr=insn.end_addr)
+                    statement = '\n'.join(lines)
+                except (ValueError, KeyError, NotImplementedError) as failure:
+                    error = str(failure)
+            status = ('typed_bridge_rendered' if statement else
+                      'typed_bridge_unavailable' if signature is not None else 'target_signature_unavailable')
+            records.append(dict(id=row['id'], function=row['function'], offset=row['offset'],
+                                instruction=insn.addr, target=target, status=status,
+                                reason=error or ('target BTF signature absent' if signature is None else ''),
+                                label='trusted'))
+            key = (row['id'], row['function'])
+            definitions.setdefault(key, set()).add(status)
+            group = targets.setdefault(target, dict(owners=set(), calls=0, status=status))
+            group['owners'].add(key)
+            group['calls'] += 1
+            if statement:
+                signatures[target]['statement'] = statement
+    output.mkdir(parents=True, exist_ok=True)
+    write_tiers(output/'calls.csv', records,
+                fieldnames=['id','function','offset','instruction','target','status','reason','label'])
+    write_tiers(output/'definitions.csv', [dict(id=identifier,function=name,statuses='; '.join(sorted(statuses)),
+                                               label='trusted')
+                                         for (identifier,name),statuses in sorted(definitions.items())],
+                fieldnames=['id','function','statuses','label'])
+    write_tiers(output/'targets.csv', [dict(target=name,definitions=len(group['owners']),
+                                           calls=group['calls'],status=group['status'])
+                                     for name,group in sorted(targets.items(),
+                                         key=lambda item:(-len(item[1]['owners']),item[0]))],
+                fieldnames=['target','definitions','calls','status'])
+    (output/'signatures.json').write_text(json.dumps(signatures,indent=2)+'\n')
+    body_rows = []
+    relocation_rows = []
+    if bodies or relocations:
+        from tools.aot.elf import ELF
+        native = tree/'inputs/native.vmlinux'
+        image = ELF(native,relocatable=False,load_data=False)
+        symbols = {image.symbol_name(symbol):(symbol[4],symbol[5])
+                   for symbol in image.symbols if symbol[3] and symbol[5] and symbol[1] & 15 == 2}
+    if relocations:
+        def call_relocations(pair):
+            row,instructions = pair
+            image = ELF(inputs/row['id']/(row['offset']+'.o'))
+            text_index = next(i for i,s in enumerate(image.sections) if s.name == '.text')
+            text = image.sections[text_index].data
+            entries = [entry for i,section in enumerate(image.sections)
+                       if section.header[1] == 4 and section.header[7] == text_index
+                       for entry in image.relocation_entries(i)]
+            calls = []
+            for insn in instructions:
+                if insn.mnemonic != 'call':
+                    continue
+                matches = [entry for entry in entries if entry[0] == insn.addr+1]
+                binding = []
+                for offset,info,addend in matches:
+                    symbol = image.symbols[info >> 32]
+                    binding.append(dict(offset=offset,type=info & 0xffffffff,addend=addend,
+                                        symbol=image.symbol_name(symbol),section=image.symbol_sections[info >> 32]))
+                direct = (insn.end_addr-insn.addr == 5 and text[insn.addr] == 0xe8)
+                exact = (direct and len(binding) == 1 and binding[0]['type'] in (2,4)
+                         and binding[0]['addend'] == -4 and binding[0]['section'] == 0
+                         and binding[0]['symbol'] == insn.reloc_symbol)
+                address,size = symbols.get(insn.reloc_symbol,(0,0))
+                calls.append(dict(id=row['id'],function=row['function'],offset=row['offset'],
+                    instruction=insn.addr,target=insn.reloc_symbol or '',native_address=address,
+                    native_size=size,relocations=json.dumps(binding,separators=(',',':')),
+                    status='symbolic_rel32' if exact else 'binding_unresolved',label='trusted',
+                    obligation='load-time PC/range and target identity; caller stack and callee effects remain separate'))
+            return calls
+        with ThreadPoolExecutor(max_workers=jobs) as pool:
+            relocation_rows = [row for rows in pool.map(call_relocations,parsed) for row in rows]
+        write_tiers(output/'relocations.csv',relocation_rows,
+                    fieldnames=['id','function','offset','instruction','target','native_address','native_size',
+                                'relocations','status','label','obligation'])
+    if bodies:
+        folder = output/'bodies'
+        folder.mkdir(exist_ok=True)
+
+        def body(name):
+            address,size = symbols.get(name,(0,0))
+            if not size:
+                return dict(target=name,address=address,size=size,instructions=0,
+                            status='native_symbol_unavailable',reason='no sized Native function symbol')
+            command = ['objdump','-d','--insn-width=16','-Mintel',
+                       '--start-address='+str(address),'--stop-address='+str(address+size),str(native)]
+            result = subprocess.run(command,capture_output=True,text=True)
+            (folder/(name+'.asm')).write_text(result.stdout+result.stderr)
+            instructions = encoder.parse_asm_text(result.stdout) if result.returncode == 0 else []
+            addresses = {insn.addr for insn in instructions} | {address+size}
+            emitted,errors = [],[]
+            for insn in instructions:
+                try:
+                    lines = []
+                    encoder.append_branch_or_ret(lines,insn,addresses,next_addr=insn.end_addr)
+                    emitted.append(dict(instruction=asdict(insn),statement='\n'.join(lines)))
+                except (ValueError,KeyError,NotImplementedError) as error:
+                    errors.append(str(error))
+            if result.returncode or not instructions:
+                errors.append('Native disassembly unavailable')
+            (folder/(name+'.json')).write_text(json.dumps(dict(command=command,
+                instructions=emitted,errors=errors),indent=2)+'\n')
+            return dict(target=name,address=address,size=size,instructions=len(instructions),
+                        status='render_unavailable' if errors else 'rendered',reason='; '.join(errors))
+        with ThreadPoolExecutor(max_workers=jobs) as pool:
+            body_rows = list(pool.map(body,names))
+        write_tiers(output/'bodies.csv',body_rows,
+                    fieldnames=['target','address','size','instructions','status','reason'])
+    receipt = dict(records=len(selected), calls=len(records), definitions=len(definitions),
+                   targets=len(targets), statuses=dict(Counter(row['status'] for row in records)),
+                   native=str(tree/'inputs/native.vmlinux'), inputs=str(inputs), kprog_commit=COMMIT,
+                   scope='target-BTF signature and upstream bridge rendering; actual call ABI, effects and normal-load verdict remain separate')
+    if bodies:
+        receipt['body_statuses'] = dict(Counter(row['status'] for row in body_rows))
+        receipt['body_scope'] = ('pre-boot Native ELF bytes; runtime constants, alternatives, exception recovery '
+                                 'and nested-call effects remain separate')
+    if relocations:
+        receipt['relocation_statuses'] = dict(Counter(row['status'] for row in relocation_rows))
+        receipt['relocation_scope'] = ('source ELF E8/relocation shape and pre-boot Native symbol; '
+                                       'symbolic PC/range premise, not an observed relocated execution')
+    (output/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
+    print(json.dumps(receipt),flush=True)
 
 
 def install_one(entry, archives):
@@ -402,11 +674,12 @@ def install_one(entry, archives):
     return entry['path']
 
 
-def formal_check(tree, targets, output, jobs):
+def formal_check(tree, targets, output, jobs, *, lean_threads=None):
     """Check upstream model theorems, retaining builds in the shared tool tree."""
     from tools.common import memory_workers, unit_memory_slot, profiled_run
     from tools.aot.link import write_tiers
     source = PREFIX/'kprog/formal'
+    translation = PREFIX/'kprog/tv'
     version = (source/'lean-toolchain').read_text().strip().split(':v')[1]
     distribution = 'lean-'+version+'-linux'
     prefix = PREFIX.parent/distribution
@@ -426,60 +699,82 @@ def formal_check(tree, targets, output, jobs):
     build = tree/'build/tools/kprog/formal'
     build.mkdir(parents=True, exist_ok=True)
     graph = {}
+    paths = {}
+
+    def module_path(name):
+        relative = name.replace('.', '/')+'.lean'
+        return next((root/relative for root in (source,translation) if (root/relative).is_file()),None)
 
     def visit(name):
         if name in graph:
             return
-        path = source/(name.replace('.', '/')+'.lean')
+        path = module_path(name)
+        if path is None:
+            raise FileNotFoundError('upstream Lean module '+name)
+        paths[name] = path
         dependencies = set()
         graph[name] = dependencies
         for line in path.read_text().splitlines():
             if line.startswith('import '):
                 for dependency in line.split()[1:]:
-                    if (source/(dependency.replace('.', '/')+'.lean')).is_file():
+                    if module_path(dependency) is not None:
                         dependencies.add(dependency)
                         visit(dependency)
     for target in targets:
-        visit('KProgFormal.'+target)
+        visit(target.removeprefix('tv:') if target.startswith('tv:') else 'KProgFormal.'+target)
     (output/'plan.json').write_text(json.dumps(dict(targets=targets, imports={
         name: sorted(dependencies) for name, dependencies in graph.items()},
-        lean_version=version, kprog_commit=COMMIT), indent=2)+'\n')
+        lean_version=version, kprog_commit=COMMIT, lean_threads=lean_threads), indent=2)+'\n')
     memory = tree/'build/tools/kprog/formal-memory'
     workers = memory_workers(jobs, root=memory)
 
     def compile_module(name):
-        path = source/(name.replace('.', '/')+'.lean')
+        path = paths[name]
         obj = build/(name.replace('.', '/')+'.olean')
         obj.parent.mkdir(parents=True, exist_ok=True)
         inputs = [path, lean, *(build/(dependency.replace('.', '/')+'.olean')
                               for dependency in graph[name])]
         if obj.is_file() and all(obj.stat().st_mtime >= dependency.stat().st_mtime for dependency in inputs):
-            return dict(module=name, status='retained', seconds=0)
+            return dict(module=name, status='retained', seconds=0, returncode=0)
         begun = time.monotonic()
-        command = [str(lean), '-j', str(max(1, jobs//workers)), '-o', str(obj), str(path)]
+        command = [str(lean), '-j', str(lean_threads or max(1, jobs//workers)), '-o', str(obj), str(path)]
         (output/(name+'.json')).write_text(json.dumps(command)+'\n')
         with unit_memory_slot(memory/name.replace('.', '_'), 'lean'):
             with (output/(name+'.log')).open('wb') as stream:
-                profiled_run(command, cwd=source, stdout=stream, stderr=subprocess.STDOUT,
-                             env={**os.environ, 'LEAN_PATH':str(build)}, check=True)
-        return dict(module=name, status='checked', seconds=round(time.monotonic()-begun, 3))
-    pending, done, active, results = set(graph), set(), {}, []
+                result = profiled_run(command, cwd=translation if path.is_relative_to(translation) else source,
+                                      stdout=stream, stderr=subprocess.STDOUT,
+                                      env={**os.environ, 'LEAN_PATH':str(build)})
+        return dict(module=name, status='checked' if result.returncode == 0 else 'failed',
+                    seconds=round(time.monotonic()-begun, 3), returncode=result.returncode)
+    pending, done, failed, active, results = set(graph), set(), set(), {}, []
     with ThreadPoolExecutor(max_workers=workers) as pool:
         while pending or active:
+            while blocked := sorted(name for name in pending if graph[name] & failed):
+                for name in blocked:
+                    results.append(dict(module=name, status='dependency_failed', seconds=0, returncode=''))
+                    failed.add(name)
+                    pending.remove(name)
             for name in sorted(pending):
                 if graph[name] <= done and len(active) < workers:
                     active[pool.submit(compile_module, name)] = name
             pending.difference_update(active.values())
             if not active:
-                raise RuntimeError('upstream formal imports have a cycle')
+                if pending:
+                    raise RuntimeError('upstream formal imports have a cycle')
+                break
             finished, _ = wait(active, return_when=FIRST_COMPLETED)
             for future in finished:
-                results.append(future.result())
-                done.add(active.pop(future))
+                result = future.result()
+                results.append(result)
+                name = active.pop(future)
+                (done if result['status'] in ('checked', 'retained') else failed).add(name)
     write_tiers(output/'modules.csv', sorted(results, key=lambda row: row['module']),
-                fieldnames=['module','status','seconds'])
+                fieldnames=['module','status','seconds','returncode'])
     print(json.dumps(dict(targets=targets, modules=len(results), workers=workers,
+                          statuses=dict(Counter(row['status'] for row in results)),
                           scope='upstream Lean model theorems; concrete record binding and ISA fidelity remain separate')), flush=True)
+    if failed:
+        raise RuntimeError('upstream formal modules failed; see '+str(output/'modules.csv'))
 
 
 def main():
@@ -492,26 +787,41 @@ def main():
     parser.add_argument('--operation-inputs', type=Path, help='ranked compiled Source report')
     parser.add_argument('--segment-observations', type=Path, help='retained actual record translations')
     parser.add_argument('--lea-observations', type=Path, help='retained actual LEA record translations')
+    parser.add_argument('--lea-code-observations', type=Path, help='retained LEA records for their code-address relation')
     parser.add_argument('--operation-family', type=Path, help='actual record inventory for a per-definition proof table')
     parser.add_argument('--proof-results', type=Path, help='retained complete kprog model load results')
     parser.add_argument('--fault-observations', type=Path, help='actual UD2 records for a complete kprog model load')
-    parser.add_argument('--formal-targets', nargs='+', help='upstream ISA model theorem modules and their imports')
+    parser.add_argument('--fault-fragment', action='store_true', help='use the operand-free opcode wrapper without entry-state observers')
+    parser.add_argument('--ud2-contexts', type=Path, help='actual UD2 records for Linux bug-table context reporting')
+    parser.add_argument('--call-contexts', type=Path, help='actual CALL records for upstream target-BTF bridge reporting')
+    parser.add_argument('--native-call-bodies', action='store_true', help='also retain actual Native target-body rendering')
+    parser.add_argument('--native-call-relocations', action='store_true', help='also report actual CALL relocation premises')
+    parser.add_argument('--formal-targets', nargs='+', help='upstream ISA theorem modules and imports; tv: selects translation-validation modules')
+    parser.add_argument('--lean-threads', type=int, help='Lean threads per module; the independent-module pool remains parallel')
     parser.add_argument('--output', type=Path)
     parser.add_argument('--family')
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
     args = parser.parse_args()
+    if args.call_contexts:
+        call_contexts(args.tree,args.call_contexts,args.output,args.jobs,bodies=args.native_call_bodies,
+                      relocations=args.native_call_relocations)
+        return
+    if args.ud2_contexts:
+        ud2_contexts(args.tree,args.ud2_contexts,args.output,args.jobs)
+        return
     if args.fault_observations:
-        fault_observations(args.tree, args.fault_observations, args.output)
+        fault_observations(args.tree, args.fault_observations, args.output, opcode_only=args.fault_fragment)
         return
     if args.operation_family:
         operation_family(args.operation_family, args.output, args.family, args.proof_results)
         return
     if args.formal_targets:
-        formal_check(args.tree, args.formal_targets, args.output, args.jobs)
+        formal_check(args.tree, args.formal_targets, args.output, args.jobs,lean_threads=args.lean_threads)
         return
-    if args.segment_observations or args.lea_observations:
-        operation_observations(args.tree, args.segment_observations or args.lea_observations, args.output,
-                               family='lea' if args.lea_observations else 'mov-gs')
+    if args.segment_observations or args.lea_observations or args.lea_code_observations:
+        operation_observations(args.tree, args.segment_observations or args.lea_observations or args.lea_code_observations,
+                               args.output, family='lea-code' if args.lea_code_observations else
+                               'lea' if args.lea_observations else 'mov-gs')
         return
     if args.operation_inputs:
         operation_inputs(args.tree, args.operation_inputs, args.output,

@@ -1,0 +1,23 @@
+{
+  "family": "ud2",
+  "forms": 1,
+  "records": 5508,
+  "rows": [
+    {
+      "function": "kprog_fault_0_x86_sim_xdp",
+      "tier": "rejected",
+      "load_error": "-13",
+      "verified_error": "-13",
+      "program": "entry-0",
+      "verifier_log_level": "5",
+      "rejection": "0: R1=ctx() R10=fp0\n; X86_SIM_L_INVALID_OPCODE_FAULT(); @ kprog_fault_0.bpf.c:5\n0: (b7) r0 = 0                        ; R0=0\n1: (7b) *(u64 *)(r0 +0) = r0\nR0 invalid mem access 'scalar'\nverification time 277 usec\nstack depth 0\nprocessed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+      "bodies": "1",
+      "log_truncated": "0",
+      "diagnostic_scope": "normal",
+      "prototype_functions": "0",
+      "prototype_entry_changed": "0"
+    }
+  ],
+  "kprog_commit": "1c76020b9c6a12b4fd6a5e4fa75ef23ebf34d722",
+  "scope": "operand-free kprog UD2 opcode fragment; Linux WARN-return relation remains separate"
+}

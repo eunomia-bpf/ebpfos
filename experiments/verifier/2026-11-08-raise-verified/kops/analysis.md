@@ -3093,3 +3093,240 @@ Raw outputs remain in `raw/kops-source-ranking-source740-20261115/`,
 `raw/kops-operation-inputs-source740-20261115/` and
 `raw/kops-segment-observations-source740-20261115/`, with the corresponding
 queued step logs and receipts.
+
+## Actual native records, full kprog rendering and scoped model checks, 2026-11-16
+
+Source incidence is an initial priority proxy; actual remaining instruction
+records give a different order after ordinary MOVs have lowered to BPF.
+Job 750 read all 31,690 compiled units in 39 seconds, retaining 12,863 referenced
+native records. Distinct owning definitions rank UD2 first (3,203), then LEA
+(1,827), CALL (408), STI (319), CLI (314) and NOP (295). The actual ranking is
+`source740-native-family-ranking-20261116.csv`. These are overlapping proof
+families, not whole-image verified counts.
+
+An initial adapter error is corrected explicitly. Jobs 746/750 called the
+low-level `encode()` and treated its UD2 error as a complete kprog refusal;
+754 consequently produced a superseded parser-refusal table. The complete
+`append_branch_or_ret()` renderer supports UD2 through
+`X86_SIM_L_INVALID_OPCODE_FAULT()`. Job 755 reran the actual record inventory
+through that full entry point: 10,929 records render and 1,934 remain
+unavailable. The older outputs stay as failure evidence; their parser
+disposition is not a result from the complete tool. No normal-load census
+used these diagnostic tables.
+
+| Check | Result | Seconds |
+| --- | --- | ---: |
+| 750 actual record inventory | 12,863 records; source-only ranking superseded for proof order | 39 |
+| 751 initial LEA GPR observations | failed: two unrelocated PC-address forms lack the complete code-address relation | 11 |
+| 752 LEA with explicit local allocation binding | 9 forms / 3,389 records; 288 GPR comparisons agree | 8 |
+| 753 upstream LEA model | Lean 4.19.0 checks 10 modules with 3 concurrent workers | 40 |
+| 755 full kprog renderer | 10,929 rendered / 1,934 unavailable records | 37 |
+| 755 full-model compile | failed on upstream relative include path; no guest ran | 1 |
+| 756 full UD2 model | real KVM rejects the private entry-input ISA before analyzing UD2 | 6 |
+| 757 operand-free UD2 opcode model | real KVM rejects its architectural-fault memory access after 2 instructions | 9 |
+
+For LEA, nine local `__bug_table` address forms have their original instruction
+bytes and PC-relative relocation shape in the control, bound to explicit
+12-byte control allocations. The comparison observes GPR results, not a
+certificate for every original allocation or its kernel BTF capability.
+The two PC-relative forms from 751 are separate obligations, not evidence
+that kprog's complete code-address model is wrong: the low-level encoding
+alone omits the program's code-token relation. Nine external resident targets
+also require that actual binding, and fifteen compound LEA records are
+outside the single-instruction control. Their raw records stay available.
+The model's ten Lean modules, including `X86LeaHandler`, check without
+warnings or admitted-proof diagnostics. The universal model theorem and
+these concrete comparisons do not establish the remaining record-binding,
+fault, allocation-authority or concurrency obligations.
+
+UD2 has one distinct observed byte form (`0f 0b`) in 5,508 records belonging
+to 3,203 definitions. The unmodified full kprog program first fails in this
+kernel on its private entry observer, `BPF_MOV uses reserved fields`, before
+any instruction analysis. A second control wraps the same upstream,
+operand-free UD2 emitter without those unused entry observers. That ordinary
+BPF artifact reaches its modeled architectural fault and is rejected with
+`R0 invalid mem access 'scalar'` after two instructions. Neither result adds
+support for a private proof ISA to this kernel, and neither changes the
+compiled definition. Linux's returning WARN path is a separate environment
+relation; kprog's architectural fault alone does not prove it.
+
+`source740-ud2-kprog-verdicts-20261116*.csv` publishes the 3,203 per-definition
+trusted proof dispositions from the actual opcode-model load, with its
+diagnostic retained in `source740-ud2-model-load-20261116.json`. They are
+KOperation proof dispositions, not 3,203 new normal-verifier refusals or
+admission losses. Official whole-definition labels still come from VERIFIED's
+matched census and measurement command. New verified gain from this work is
+zero; the verifier's instruction-preservation and width-eight identity
+protections remain unchanged.
+
+Raw 751/752, 753, 755/756 and 757 outputs are under the corresponding
+`raw/kops-lea-observations-*`, `raw/kops-lea-model-*`,
+`raw/kops-operation-inputs-source740-renderer-20261116`, and
+`raw/kops-fault-observations-*` directories, with every queue attempt retained.
+CALL is the next actual family: the full renderer records 747 unresolved-call
+records across 408 definitions; their kernel call-target/context relation
+remains a proof obligation rather than a reason to modify ordinary code.
+
+
+### UD2 Linux contexts and LEA code-address relation, 2026-11-16
+
+The question is whether the largest actual family can be related to Linux's
+returning exception path, and whether the two unresolved LEA PC-address forms
+were failures of the model or of the comparison relation. The subjects stay
+Source 740 and its Native `c8d24aad1`, pinned upstream kprog and Lean 4.19.0;
+no canonical prepared input, image or kernel code changes.
+
+| Check | Result | Seconds |
+| --- | --- | ---: |
+| 759 reference/dispatcher | UD2 reference module checks; another import runs out of memory | 70 |
+| 760 retained independent results | 85 modules retained, 62 checked; NumericAddress fails and dispatcher remains dependent on it | 70 |
+| 761 allocation trace | 1 GiB virtual reservations and then an 8 MiB thread stack fail under the admitted 4 GiB address limit | 11 |
+| 762 actual UD2 contexts | 5,508 records: 4,177 warning metadata, 1,331 nonwarning metadata; all 3,203 owning definitions stay trusted | 3 |
+| 763 allocator option trial | ineffective; NumericAddress still fails; option removed | 2 |
+| 764 reduced worker-width trial | NumericAddress still fails; no complete dispatcher result | 5 |
+| 765 LEA code-address relation | real KVM, 2 actual forms, 64 relation comparisons agree | 7 |
+
+The generic formal runner now retains independent successes when an import
+fails, while failing its actual dependents and the overall command. The
+checked `Reference.X86` prints `ud2_step`, `ud2_decodes` and `ud2_refines`
+depending on `propext` and `Quot.sound`; the retained log and module table are
+published here. This establishes the upstream reference model's architectural
+fault result, not its entire dispatcher, concrete instruction fidelity or the
+Linux handler. The resource failures remain recorded; no memory protection
+was relaxed, no upstream theorem was edited, and ineffective allocator
+settings were removed. Repeating these trials requires a changed resource
+condition, rather than treating them as semantic refusals.
+
+The Native BTF layout gives a 12-byte `bug_entry`, a 16-bit flags field at
+byte 8 and the bug-address displacement at byte 0. Every actual UD2 record
+binds through its ELF relocation to a table entry. The two context tables
+publish the metadata grouping and trusted labels. Warning metadata does not
+prove return: Linux can panic or take another exceptional path. Nonwarning
+metadata also does not prove termination; the CFI handler is a separate path.
+`arch/x86/kernel/traps.c::handle_bug` and `kernel/lib/bug.c::__report_bug`
+show why the interrupted frame and source B/D premises must stay explicit.
+WARN_ONCE can change diagnostic state; there is no assertion that all global
+memory is unchanged. Source 740's verifier fallthrough remains its existing
+conservative returning-frame approximation. These context tables neither
+replace the normal census nor add an ordinary-code check.
+
+For 765 the complete upstream renderer emits `X86_SIM_X86_CODE_ADDRESS` for
+the actual seven-byte RIP-relative LEA records. The comparison relates that
+logical code token to the actual next-instruction label executed by the CPU,
+checks its CODE tag and checks every other architectural GPR for equality.
+There are 16 input states at each of two GS bases for each form; the 64
+relations agree with the original bytes. The earlier scalar mismatch from
+751 remains raw evidence of the inadequate comparison relation. Nine external
+resident targets and fifteen compound LEA records still require binding or
+composition; the successful local controls and model theorem do not certify
+all allocation, flag, fault or concurrency obligations. New whole-definition
+verified gain remains zero, and VERIFIED owns the official matched census.
+
+
+### CALL target contexts, 2026-11-16
+
+Job 767 checks the complete CALL family against the unmodified upstream
+`KernelTypes` and `kfunc_codegen` using the same Native BTF, without loading or
+rewriting a definition. Its 747 records contain 783 call instructions across
+408 owning definitions and 34 relocated target names. The BTF bridge renders
+387 calls; 396 lack a supported target signature. All definitions retain
+trusted proof labels in `source740-call-context-definitions-20261116.csv`.
+The target table and exact upstream signatures/statements are published
+beside it. The earlier job 766 failed because the upstream instruction
+objects are immutable; the adapter now uses their dataclass replacement API.
+Both attempts take one second and their raw output remains retained.
+
+The largest target is `preempt_schedule_thunk`: 320 calls across 192 owning
+definitions have a BTF `void(void)` signature. This only makes the upstream
+bridge render; `arch/x86/entry/thunk.S` and its `THUNK` macro additionally
+preserve interrupted registers around the scheduler. Ordinary SysV argument
+and clobber treatment is not a proof of that assembly contract. Population
+count and user-memory assembly helpers are the next actual target groups;
+they retain missing-signature or exceptional-memory/ABI obligations. There
+is no substitution of a hand-written target list, no new runtime contract
+check, and no assumption that a BTF prototype proves callee effects. The old
+408-row unresolved-call table records the unbound renderer stage; this new
+context evidence supersedes its implication that every target lacks a
+renderable bridge, while preserving every trusted disposition. New verified
+gain remains zero and the official normal-load census is independent.
+
+
+### Complete actual-family proof-disposition handoff, 2026-11-16
+
+Job 768 runs the existing disposition command over every actual mnemonic in
+one batch, with the actual operand-free UD2 model receipt. Its two CSV pages
+contain 7,547 family/definition rows covering 5,688 distinct owning definitions.
+All proof labels stay trusted: 2,905 rows await refinement/binding, 1,439 retain
+full-renderer limitations and 3,203 retain the UD2 model-load refusal. These
+are overlapping family dispositions, never sums of normal-verifier losses.
+The model-refusal association applies only to UD2, not to other families in
+that same definition. Composite records retain their complete rendering
+limitations rather than pretending that each isolated mnemonic suffices.
+
+The full table makes STI, CLI, NOP and every smaller actual family visible
+without replaying a census or publishing incomplete one-function reports.
+CALL's later target-BTF bridge and the successful scoped LEA comparisons are
+additional evidence, not completed whole-definition proofs; their trusted
+labels agree with this table. `source740-all-kprog-verdicts-20261116*.csv`
+and its JSON receipt are the measurement handoff. They attach proof context
+without changing any of the six definitions, normal-load results, code or
+image. VERIFIED owns publication through the measurement command alongside
+the matched 748 census.
+
+
+The independent 760 results also check `Refinement.X86Lea`,
+`Refinement.X86Call`, `Refinement.X86Push`, `Refinement.X86Scalar` and
+`Refinement.EntryEnvironment`. Their model equalities compose materialized
+native addresses and successful stack-transfer/canonical-target premises;
+they do not establish a kernel callee's assembly ABI or mutable effects.
+These successful imports were already retained in the published module table
+and need no repeated build. Job 768's measured reporting time is one second.
+
+
+### Actual CALL target bodies, 2026-11-16
+
+Job 769 takes every target discovered from the actual CALL family, resolves
+its sized function symbol in the same Native ELF, and disassembles the 34
+bodies in parallel. The complete upstream renderer accepts 19 body instruction
+sequences and leaves 15 with external/indirect target or instruction limits.
+The table `source740-call-native-bodies-20261116.csv` retains exact addresses,
+sizes, instruction counts and failures; raw `bodies/*.asm` and `*.json` retain
+all bytes and rendered statements. This diagnostic takes one second, with no
+guest or new compilation and no per-function allow list.
+
+The two scheduler thunks have balanced saves/restores in the actual ELF,
+with their internal C scheduler calls still unresolved by the unbound body
+renderer. Population-count and user-memory leaf instruction bodies render,
+but this alone proves neither their nonstandard call interfaces nor fault
+continuations. Crucially these are pre-boot Native ELF bytes, not observed
+runtime-patched text. The user-memory bodies visibly retain the runtime-const
+placeholder and inactive NOP alternative slots; the boot-time constant and
+feature patches, exception recovery and mutable callee state remain separate
+obligations. No pre-boot disassembly is promoted to a resident-body proof.
+All labels stay trusted and the six measurement definitions are unchanged.
+
+
+### Universal CALL relocation model, 2026-11-16
+
+Job 770 extends the existing parallel Lean import builder to the pinned
+upstream translation-validation modules, without editing those sources.
+`NativeLinkRelocation` and `NativeLinkRelocationTable` check, including the
+E8 signed-displacement target equation, code-byte frame, canonical decoder
+and CALL state/event preservation and reflection for every accepted patch
+table. The exact printed axiom dependencies and module table are published
+here; they include Lean's `ofReduceBool` for some table-separation results.
+These universal model results retain their range, target, code-separation
+and invocation premises. They do not prove that the actual current JIT
+artifact satisfies every premise or that a called C/assembly body preserves
+the caller's state.
+
+The same 39-second job retains 140 modules and checks 16 more, but
+NumericAddress fails to create a thread and its five dependent modules,
+including ControlABIComposition, remain incomplete. Job 771 separates module
+pool parallelism from per-Lean-process threads, trying one internal thread;
+it still fails after six seconds. This time the queue admitted 3 GiB, rather
+than the earlier 4 GiB, so it is not a completed test of the one-thread option
+at 4 GiB. The following UD2 target never runs because the first make target
+fails. No memory protection, model premise or compiled definition changes.
+The independent-module pool remains parallel. There is no whole-definition
+verified gain.

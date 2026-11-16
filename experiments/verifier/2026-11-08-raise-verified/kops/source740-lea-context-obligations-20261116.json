@@ -1,0 +1,68 @@
+[
+  {
+    "id": "0_7116",
+    "offset": "0",
+    "function": "tracing_mark_write",
+    "reason": "whole-program code-address relation required; direct encoder alone is insufficient"
+  },
+  {
+    "id": "0_7125",
+    "offset": "0",
+    "function": "disable_trace_on_warning",
+    "reason": "whole-program code-address relation required; direct encoder alone is insufficient"
+  },
+  {
+    "id": "1_21324",
+    "offset": "0",
+    "function": "__pi_startup_64_load_idt",
+    "reason": "native relocation needs its resident target"
+  },
+  {
+    "id": "1_21325",
+    "offset": "0",
+    "function": "__pi_startup_64_setup_gdt_idt",
+    "reason": "native relocation needs its resident target"
+  },
+  {
+    "id": "1_21325",
+    "offset": "1032",
+    "function": "__pi_startup_64_setup_gdt_idt",
+    "reason": "native relocation needs its resident target"
+  },
+  {
+    "id": "2_21326",
+    "offset": "0",
+    "function": "__pi___startup_64",
+    "reason": "native relocation needs its resident target"
+  },
+  {
+    "id": "2_21326",
+    "offset": "576",
+    "function": "__pi___startup_64",
+    "reason": "native relocation needs its resident target"
+  },
+  {
+    "id": "2_21326",
+    "offset": "2864",
+    "function": "__pi___startup_64",
+    "reason": "native relocation needs its resident target"
+  },
+  {
+    "id": "2_21326",
+    "offset": "3448",
+    "function": "__pi___startup_64",
+    "reason": "native relocation needs its resident target"
+  },
+  {
+    "id": "2_21326",
+    "offset": "4024",
+    "function": "__pi___startup_64",
+    "reason": "native relocation needs its resident target"
+  },
+  {
+    "id": "2_21326",
+    "offset": "4616",
+    "function": "__pi___startup_64",
+    "reason": "native relocation needs its resident target"
+  }
+]

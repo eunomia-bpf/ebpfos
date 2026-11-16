@@ -1,0 +1,14 @@
+{
+  "family": "*",
+  "definitions": 5688,
+  "family_definitions": 7547,
+  "statuses": {
+    "proof_pending": 2905,
+    "kprog_render_unavailable": 1439,
+    "kprog_verifier_refused": 3203
+  },
+  "inputs": "/workspaces/store/trees/edit-loop-native/raw/kops-operation-inputs-source740-renderer-20261116",
+  "proof": "/workspaces/store/trees/edit-loop-native/raw/kops-fault-observations-source740-ud2-opcode-20261116",
+  "kprog_commit": "1c76020b9c6a12b4fd6a5e4fa75ef23ebf34d722",
+  "scope": "KOperation proof dispositions; normal-load census and image bytes are unchanged"
+}
