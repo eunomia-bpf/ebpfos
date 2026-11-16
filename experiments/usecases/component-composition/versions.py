@@ -260,6 +260,7 @@ def main():
         for label, work in (('baseline', baseline_work), ('candidate', candidate_work)):
             published = work/'published'
             published.mkdir(exist_ok=True)
+            unit_files = {}
             for name, path_in in packaged(work).items():
                 chosen = Path(path_in)
                 if name.endswith('.o'):
@@ -271,7 +272,11 @@ def main():
                     # needs no unlink and make still sees the new mtime.
                     shutil.copyfile(chosen, published/Path(path_in).name)
                     chosen = published/Path(path_in).name
+                unit_files[name] = str(chosen)
                 packages[label][name + '-' + Path(path).name] = str(chosen)
+            # The same published objects can enter a focused normal-only
+            # export without a composition guest or another re-emission.
+            write_if_changed(published/'files.json', json.dumps(unit_files, indent=2)+chr(10))
         def objects(work):
             return disassembly(next(Path(path_in) for name, path_in
                                     in sorted(packaged(work).items())

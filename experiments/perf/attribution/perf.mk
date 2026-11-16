@@ -19,11 +19,11 @@ perf-m10-source-reemit:
 # Reuse a prepared component and the normal-only image exporter on both bases.
 # PERF_COMPONENT names the retained input, not a new source/build tree.
 perf-m10-component-verify: $(T)/inputs/exporter/image_export
-	$(PYTHON) -m tools.aot.prepare --source $(PERF_COMPONENT) --output $(T)/raw/attribution/$(PERF_RUN)/component-verify/inputs
+	$(if $(PERF_PREPARED_FILES),:,$(PYTHON) -m tools.aot.prepare --source $(PERF_COMPONENT) --output $(T)/raw/attribution/$(PERF_RUN)/component-verify/inputs)
 	@status=0; \
 	 for image in native aot; do \
 	  $(PYTHON) -m tools.aot.export --verify-only --load-cpu-seconds 1 \
-	   --files $(T)/raw/attribution/$(PERF_RUN)/component-verify/inputs/files.json \
+	   --files $(or $(PERF_PREPARED_FILES),$(T)/raw/attribution/$(PERF_RUN)/component-verify/inputs/files.json) \
 	   --driver $(T)/inputs/exporter/image_export --kernel-image $(T)/inputs/$$image.bzImage \
 	   --run $(T)/raw/attribution/$(PERF_RUN)/component-verify/$$image/guest \
 	   --output $(T)/raw/attribution/$(PERF_RUN)/component-verify/$$image/verdict \
