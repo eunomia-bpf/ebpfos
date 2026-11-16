@@ -56,6 +56,9 @@
     "scalar_choice_prelude": "experiments/verifier/2026-11-08-raise-verified/kprog-scalar-choice-entry.h",
     "scalar_choice_model": "raw/kops-bug-return-model-source740-scalar-choice-bits-20261116",
     "scalar_entry_models": "raw/kops-linked-model-observations-source740-all-scalar-entry-v3-20261116",
-    "scalar_entry_dispositions": "raw/kops-family-dispositions-source740-scalar-entry-bound-20261116"
+    "scalar_entry_dispositions": "raw/kops-family-dispositions-source740-scalar-entry-bound-20261116",
+    "all_scalar_register_models": "raw/kops-linked-model-observations-source740-all-scalar-registers-20261116",
+    "all_scalar_register_dispositions": "raw/kops-family-dispositions-source740-all-scalar-registers-bound-20261116",
+    "current_entry_probe": "socket-scalar-all"
   }
 }

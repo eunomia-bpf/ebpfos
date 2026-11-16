@@ -3697,3 +3697,21 @@ retained from the checked builds, with the full nine-patch input set stated.
 This takes one second plus a zero-second retained theorem step and boots no
 additional guest. Its negative-path receipt is supplementary evidence, not
 the final successful 804 dispositions.
+
+The final input variation removes even the probe's synthetic native RDI/context
+binding. `socket-scalar-all` initializes every ordinary GPR from a fresh
+unknown scalar, keeps RSP's existing offset-zero representation with a separate
+unknown numeric base, and leaves helper/context bases null. The BPF program
+still has its declared raw socket context, but that context supplies no native
+argument capability. This broadens numeric inputs and withholds pointer
+authority; it does not invent a concrete object binding. 807 boots the real
+2 GiB guest, prepares all 42 forms with six workers, and completes every load
+with two workers in 14 seconds: ten accepted, 32 refused. 808 associates those
+actual outcomes in one second; all definition labels remain trusted, with the
+same 93 accepted-model/refinement-pending family rows. The latest supplementary
+`source740-all-scalar-register-*` files state this entry scope; the earlier
+raw-context probe is retained for its explicit, narrower setup. Native code/
+return/stack/object authority, source calling convention and scoped helper
+effects remain separate from the checked all-word choice algebra. These are
+not whole-definition admissions, and the six measurement definitions remain
+unchanged.

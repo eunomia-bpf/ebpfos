@@ -1179,3 +1179,15 @@ failure is retained, repaired with BPFv3 and distinct loader target labels.
 current nine-patch formal input set retains all47 checked module builds.
 No KOPS job or guest is pending; no prepared/Native/image writer or wait on748.
 Source/Native/kernel remain c8d24aad1; the parent pin is still8630c440b.
+
+KOPS 2026-11-16 03:51 UTC: final supplemental entry probe is
+`socket-scalar-all` (807/808), published as source740-all-scalar-register-*
+in the same experiment. Every native GPR is an arbitrary scalar; no native
+RDI/context capability is supplied. RSP retains the explicit offset-zero /
+unknown numeric-base relation. All42 forms again compile/load completely in a
+real 2 GiB guest with six compiler/two load workers: ten model accepts,32
+refusals. Every owning definition remains trusted; source ABI/object/stack,
+code/return environment and scoped helper effects remain unproved. Prefer
+this final entry scope when discussing compatibility; the earlier context-
+bound probe remains historical data. No extra ordinary code/kernel/runtime
+check, image writer, coverage-definition change or new wait is introduced.
