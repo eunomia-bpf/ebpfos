@@ -274,6 +274,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Userspace integrity workload held across native entry publications. | [native_pressure.c](../runtime/measure/native_pressure.c) |
 | Userspace callers for functional coverage across native entry switches. | [native_subsystems.c](../runtime/measure/native_subsystems.c) |
 | Prepare existing tracefs event diagnostics, retain per-CPU buffer statistics and stream function entries or timestamped events without retaining every line in memory; optional continuous gzip drains trace_pipe and retains reader status, while parsers reuse snapshots or streamed captures and keep deadline and wakeup delays as separate samples. | [native_trace.py](../runtime/measure/native_trace.py) |
+| Record host load, per-vCPU scheduler counters, visible processes/jobs and guest steal during the actual marked guest window; share one observer and counter reduction across real-time and instruction-pointer diagnostics. | [host_contention.py](../runtime/measure/host_contention.py) |
 | Provide null result.bpf implementation; entry points `program`, `load_leaf`, `load_forward`. | [null_result.bpf.c](../runtime/measure/null_result.bpf.c) |
 | Provide null result body compiler interfaces. | [null_result_body.h](../runtime/measure/null_result_body.h) |
 | Provide null result native implementation; entry points `show`, `open_probe`. | [null_result_native.c](../runtime/measure/null_result_native.c) |

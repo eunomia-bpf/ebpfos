@@ -31,6 +31,7 @@ sys.path.insert(0, str(ROOT))
 from tools.kvm_guest import guest  # noqa: E402
 from tools.kvm_guest.memory import pin_vcpus  # noqa: E402
 from tools.kvm_guest.rip_sampler import sample_rips, symbols_of  # noqa: E402
+from runtime.measure.host_contention import observe_host, contention_metrics
 
 LOOPS = {
     'fork': 'i=0\nwhile [ $i -lt {count} ]; do ( : ); i=$((i+1)); done\n',
@@ -42,9 +43,13 @@ set -e
 /bin/busybox mkdir -p /tmp
 /bin/busybox mount -t tmpfs none /tmp
 /bin/busybox cat /proc/kallsyms > /output/kallsyms
+/bin/busybox cat /proc/stat > /output/contention-start.stat
+echo PERF_ATTRIBUTION_START > /dev/console
 read start _ < /proc/uptime
 {loop}
 read end _ < /proc/uptime
+/bin/busybox cat /proc/stat > /output/contention-end.stat
+echo PERF_ATTRIBUTION_END > /dev/console
 echo "{count} $start $end" > /output/elapsed
 /bin/busybox dmesg > /output/dmesg
 '''
@@ -54,8 +59,9 @@ def nginx_launch(seconds):
     from experiments.perf.attribution.applications import launch_for
     launch=launch_for(('nginx',),'sqlite',5,seconds,1000000)
     command=f'wrk --latency -t4 -c32 -d{seconds}s http://127.0.0.1:8080/ > /output/nginx.txt 2>&1'
-    before='/bin/busybox cat /proc/kallsyms > /output/kallsyms\n/bin/busybox echo PERF_ATTRIBUTION_START > /dev/console\n'
-    return launch.replace(command,before+command)
+    before='/bin/busybox cat /proc/kallsyms > /output/kallsyms\n/bin/busybox cat /proc/stat > /output/contention-start.stat\n/bin/busybox echo PERF_ATTRIBUTION_START > /dev/console\n'
+    after='\n/bin/busybox cat /proc/stat > /output/contention-end.stat\necho PERF_ATTRIBUTION_END > /dev/console\n'
+    return launch.replace(command,before+command+after)
 
 
 def record_inputs(tree, output, cpus, extra=()):
@@ -203,27 +209,32 @@ def main():
             serial_seen.extend(data)
             if b'PERF_ATTRIBUTION_START' in serial_seen:
                 started.set()
+            if b'PERF_ATTRIBUTION_END' in serial_seen:
+                stop.set()
             del serial_seen[:-256]
         def collect(socket):
-            if args.workload=='nginx':
-                while not stop.is_set() and not started.wait(.5):
-                    pass
+            while not stop.is_set() and not started.wait(.5):
+                pass
             if not stop.is_set():
                 sample_rips(socket,args.samples,args.delay,rips,stop,args.interval)
         with tempfile.TemporaryDirectory(prefix='attribution-', dir='/var/tmp') as control:
             socket = Path(control)/'control'
             sampler = threading.Thread(target=collect, daemon=True,args=(socket,))
+            observer = threading.Thread(target=observe_host, args=(args.out, pinned, started, stop))
             sampler.start()
+            observer.start()
             work = Path(control)/'work'
             work.mkdir()
             try:
                 guest(work, args.out, image, files, launch, 'run',
-                      memory_mib=2048, timeout_seconds=args.timeout, retire_staging=False,staging_root=args.out/'staging',
-                      on_serial=serial_callback if args.workload=='nginx' or args.pin_vcpus else None,
+                      memory_mib=2048, timeout_seconds=args.timeout, retire_staging=True,
+                      on_serial=serial_callback,
                       extra_qemu_args=['-qmp', f'unix:{socket},server=on,wait=off'])
             finally:
                 stop.set()
                 sampler.join(timeout=30)
+                observer.join()
+        (args.out/'contention.json').write_text(json.dumps(contention_metrics(args.out),indent=2)+'\n')
         kallsyms = args.out/'kallsyms'
         kallsyms.write_bytes(gzip.decompress((args.out/'run/kallsyms.gz').read_bytes()))
     starts, names = symbols_of(kallsyms=kallsyms)
