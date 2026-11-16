@@ -1,0 +1,67 @@
+--- a/kprog/tv/NativeLinkRelocation.lean
++++ b/kprog/tv/NativeLinkRelocation.lean
+@@ -1,4 +1,5 @@
+ import Composition
+ import KProgFormal.Reference.X86
+ import KProgFormal.Refinement.X86Lea
++import KProgFormal.Refinement.EntryEnvironment
+ import Std.Tactic.BVDecide
+@@ -350 +351,58 @@
+ end ScalarChoice
++
++/-! Same-source entry witnesses for the scalar compatibility adapter.
++This uses the existing numeric Value and ABI environment. It grants no
++pointer authority, memory frame, helper-event erasure or concrete PRNG
++surjectivity, and assumes the actual entry/frame witness explicitly. -/
++namespace ScalarEntry
++open KProgFormal.Refinement
++
++def values (low high : X86.Register → BitVec 32) (reg : X86.Register) :
++    EntryEnvironment.Value :=
++  if reg=4 then .relative .stack 0
++  else .scalar (ScalarChoice.join (low reg) (high reg))
++
++theorem materializes_source (env : EntryEnvironment.Environment)
++    (frame : EntryEnvironment.Frame) (source : X86.State)
++    (stack : source.gpr 4=EntryEnvironment.base env frame .stack) :
++    ∀ reg, EntryEnvironment.materialize env frame
++      (values (fun r => (ScalarChoice.split (source.gpr r)).1)
++        (fun r => (ScalarChoice.split (source.gpr r)).2) reg)=source.gpr reg := by
++  intro reg
++  by_cases sp : reg=4
++  · subst reg
++    simpa [values,EntryEnvironment.materialize] using stack.symm
++  · simp only [values,if_neg sp,EntryEnvironment.materialize,ScalarChoice.split_join]
++
++theorem all_gprs_from_one_entry (env : EntryEnvironment.Environment)
++    (frame : EntryEnvironment.Frame) (arg : X86.Register)
++    (numericArgument returnSlot : Word) (source : X86.State)
++    (entry : EntryEnvironment.X86Entry env frame arg numericArgument returnSlot source) :
++    ∃ low high : X86.Register → BitVec 32,
++      (∀ reg, EntryEnvironment.materialize env frame (values low high reg)=source.gpr reg) ∧
++      (source.pc,wordAt source.memory returnSlot 8,
++        EntryEnvironment.materialize env frame (values low high arg)) =
++      (EntryEnvironment.base env frame .code,env.outerReturn,numericArgument) := by
++  refine ⟨(fun r => (ScalarChoice.split (source.gpr r)).1),
++    (fun r => (ScalarChoice.split (source.gpr r)).2),
++    materializes_source env frame source entry.stack,?_⟩
++  rw [materializes_source env frame source entry.stack arg,
++    entry.code,entry.outerReturn,entry.argument]
++
++theorem aliases_share_value (env : EntryEnvironment.Environment)
++    (frame : EntryEnvironment.Frame) (source : X86.State)
++    (stack : source.gpr 4=EntryEnvironment.base env frame .stack)
++    (left right : X86.Register) (same : source.gpr left=source.gpr right) :
++    EntryEnvironment.materialize env frame
++      (values (fun r => (ScalarChoice.split (source.gpr r)).1)
++        (fun r => (ScalarChoice.split (source.gpr r)).2) left) =
++    EntryEnvironment.materialize env frame
++      (values (fun r => (ScalarChoice.split (source.gpr r)).1)
++        (fun r => (ScalarChoice.split (source.gpr r)).2) right) := by
++  rw [materializes_source env frame source stack left,
++    materializes_source env frame source stack right,same]
++
++#print axioms materializes_source
++#print axioms all_gprs_from_one_entry
++#print axioms aliases_share_value
++end ScalarEntry

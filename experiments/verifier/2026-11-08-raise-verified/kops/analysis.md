@@ -3942,3 +3942,19 @@ parameters and the request to refresh 826's already-parsed census command.
 This completes the census-speed handoff. The official isolation count still
 waits for VERIFIED's single matched full census, and KOPS schedules every
 future Native rebuild after that census job.
+
+829 passes the two focused host controls in 27.95 seconds after separating
+full-census and short-control defaults. The 22-second accepted tail reported
+by VERIFIED determines the full-census budget; no new guest run is needed to
+repeat the already checked 64-entry short-control result.
+
+Proof work now uses only the external kprog tool source/build, leaving the
+owner's Native and prepared corpus untouched. The next generic entry lemma
+uses the existing EntryEnvironment.Value, Frame and X86Entry relation to bind
+every GPR to the same native source-state witness, including stack-register
+aliases, code position, numeric argument and saved return word. It extends
+the earlier word-coverage algebra without manufacturing a context capability
+or assuming arbitrary independently chosen aliases describe a coherent entry.
+The actual entry/frame certificate, memory authority, helper-event projection
+and concrete generated BPF correspondence remain separate obligations. This
+static model work cannot add a whole-definition or configuration admission.
