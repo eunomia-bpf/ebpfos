@@ -4698,3 +4698,26 @@ the MOV-route fixture in the next scoped run. The failed output fixture stays
 recorded as incompatible and contributes no pass. The separate existing
 X86RemainingTokenO2 module is being checked for its universal release model;
 its result is pending, as is any KVM lifetime result.
+
+865 completes at 21:44:44 UTC, source e8809ee2b6, 233-second step,
+actual 12 GiB budget and peak process-tree PSS 1,449,439,232 bytes.
+The existing X86RemainingTokenO2 module and imports pass: 162 modules,
+160 retained and two checked (X86Dispatcher 229.027 seconds,
+X86RemainingTokenO2 3.869 seconds). Its existing universal stack-release
+body/spec, byte/cell lifetime and allocated-memory coherence laws are checked.
+The module prints four call/return theorem dependencies, retained verbatim;
+it does not print the release laws' individual axiom dependencies, and this
+report does not infer them from the other four. This is model evidence,
+not a concrete C/BPF entry certificate.
+
+866 completes at 21:42:25 UTC, source 0052f4caf4, five-second step.
+The same Native39f observation guest boots normally and runs the two existing
+C controls concurrently. The MOV-route program reports OK (23396 cases);
+the invocation-stack program reports allocated, released, below-SP, boundary
+and provenance cases PASS. Peak process-tree PSS is 297,609,216 bytes within
+the actual 4 GiB budget. The planted fresh value bounds this oracle experiment;
+it proves neither concrete PRNG surjectivity nor a universal C theorem.
+These results complement the universal model above and 863's hardware
+stack-tag comparison. All 864 failed-fixture raw output remains separate.
+Native/prepared/image contents and the six measurement definitions stay fixed,
+and all KOperation semantic labels remain trusted pending complete refinement.

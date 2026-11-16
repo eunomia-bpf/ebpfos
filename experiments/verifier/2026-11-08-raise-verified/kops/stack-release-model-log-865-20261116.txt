@@ -1,0 +1,4 @@
+'KProgFormal.X86RemainingTokenO2.call_helper_body_matches' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'KProgFormal.X86RemainingTokenO2.call_reg_body_matches' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'KProgFormal.X86RemainingTokenO2.ret_body_matches' depends on axioms: [propext, Quot.sound]
+'KProgFormal.X86RemainingTokenO2.ret_default_body_matches' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,9 @@
+{
+  "sources": [
+    "/workspaces/store/tools/kprog-1c76020b9c6a12b4fd6a5e4fa75ef23ebf34d722/kprog/formal/oracles/test_x86_mov_route_host.c",
+    "/workspaces/store/tools/kprog-1c76020b9c6a12b4fd6a5e4fa75ef23ebf34d722/kprog/formal/oracles/test_invocation_stack_host.c"
+  ],
+  "kprog_commit": "1c76020b9c6a12b4fd6a5e4fa75ef23ebf34d722",
+  "status": "passed",
+  "scope": "existing upstream C oracles executed in KVM; bounded adapter/lifetime controls, not concrete entry or whole-definition refinement"
+}

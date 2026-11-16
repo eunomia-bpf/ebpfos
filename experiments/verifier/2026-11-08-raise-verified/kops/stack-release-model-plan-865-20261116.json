@@ -1,0 +1,681 @@
+{
+  "targets": [
+    "X86RemainingTokenO2"
+  ],
+  "imports": {
+    "KProgFormal.X86RemainingTokenO2": [
+      "KProgFormal.ControlABI",
+      "KProgFormal.Refinement.X86Dispatcher",
+      "KProgFormal.X86HelperDispatch"
+    ],
+    "KProgFormal.ControlABI": [
+      "KProgFormal.HelperABI",
+      "KProgFormal.InvocationABI",
+      "KProgFormal.Refinement.X86NumericAddress",
+      "KProgFormal.SpillControl",
+      "KProgFormal.TailCallBinding"
+    ],
+    "KProgFormal.Refinement.X86NumericAddress": [
+      "KProgFormal.Generated.GeneratedPtrAdd",
+      "KProgFormal.Generated.GeneratedX86StackIndex",
+      "KProgFormal.Refinement.EntryEnvironment",
+      "KProgFormal.Refinement.X86Arithmetic",
+      "KProgFormal.Refinement.X86Call",
+      "KProgFormal.Refinement.X86Cmov",
+      "KProgFormal.Refinement.X86Condition",
+      "KProgFormal.Refinement.X86Divide",
+      "KProgFormal.Refinement.X86DoubleShift",
+      "KProgFormal.Refinement.X86Endian",
+      "KProgFormal.Refinement.X86Exchange",
+      "KProgFormal.Refinement.X86Lea",
+      "KProgFormal.Refinement.X86LegacyShift",
+      "KProgFormal.Refinement.X86Logic",
+      "KProgFormal.Refinement.X86Movx",
+      "KProgFormal.Refinement.X86Multiply",
+      "KProgFormal.Refinement.X86Mulx",
+      "KProgFormal.Refinement.X86Popcount",
+      "KProgFormal.Refinement.X86Push",
+      "KProgFormal.Refinement.X86RepMovs",
+      "KProgFormal.Refinement.X86RotateRight",
+      "KProgFormal.Refinement.X86Scalar",
+      "KProgFormal.Refinement.X86Unary",
+      "KProgFormal.Refinement.X86Xmm0",
+      "KProgFormal.X86Immediate",
+      "KProgFormal.X86RegWrite"
+    ],
+    "KProgFormal.Refinement.X86Call": [
+      "KProgFormal.Refinement.X86Push",
+      "KProgFormal.Refinement.X86Scalar"
+    ],
+    "KProgFormal.Refinement.X86Push": [
+      "KProgFormal.Refinement.X86Pop"
+    ],
+    "KProgFormal.Refinement.X86Pop": [
+      "KProgFormal.Refinement.X86Bt",
+      "KProgFormal.X86PushPopHandler"
+    ],
+    "KProgFormal.X86PushPopHandler": [
+      "KProgFormal.Generated.GeneratedX86PushPop",
+      "KProgFormal.Reference.X86",
+      "KProgFormal.TagErasure",
+      "KProgFormal.X86MemAccess",
+      "KProgFormal.X86RegWrite",
+      "KProgFormal.X86StoreHandler",
+      "KProgFormal.X86Width"
+    ],
+    "KProgFormal.Generated.GeneratedX86PushPop": [
+      "KProgFormal.Generated.GeneratedX86Store"
+    ],
+    "KProgFormal.Generated.GeneratedX86Store": [],
+    "KProgFormal.TagErasure": [
+      "KProgFormal.Generated.GeneratedAbiLoad",
+      "KProgFormal.Generated.GeneratedPtrAdd"
+    ],
+    "KProgFormal.Generated.GeneratedAbiLoad": [],
+    "KProgFormal.Generated.GeneratedPtrAdd": [],
+    "KProgFormal.X86MemAccess": [
+      "KProgFormal.Generated.GeneratedX86MemAccess",
+      "KProgFormal.X86Width"
+    ],
+    "KProgFormal.Generated.GeneratedX86MemAccess": [
+      "KProgFormal.Generated.GeneratedX86Width"
+    ],
+    "KProgFormal.Generated.GeneratedX86Width": [],
+    "KProgFormal.X86Width": [
+      "KProgFormal.Generated.GeneratedX86Width"
+    ],
+    "KProgFormal.X86RegWrite": [
+      "KProgFormal.Generated.GeneratedX86RegWrite",
+      "KProgFormal.TagErasure",
+      "KProgFormal.X86Width"
+    ],
+    "KProgFormal.Generated.GeneratedX86RegWrite": [
+      "KProgFormal.Generated.GeneratedX86Width"
+    ],
+    "KProgFormal.X86StoreHandler": [
+      "KProgFormal.Generated.GeneratedX86Store",
+      "KProgFormal.X86Immediate",
+      "KProgFormal.X86MemAccess",
+      "KProgFormal.X86MemOffset",
+      "KProgFormal.X86ShiftCount",
+      "KProgFormal.X86Width"
+    ],
+    "KProgFormal.X86Immediate": [
+      "KProgFormal.Generated.GeneratedX86Immediate",
+      "KProgFormal.X86Width"
+    ],
+    "KProgFormal.Generated.GeneratedX86Immediate": [
+      "KProgFormal.Generated.GeneratedX86Width"
+    ],
+    "KProgFormal.X86MemOffset": [
+      "KProgFormal.Generated.GeneratedX86MemOffset"
+    ],
+    "KProgFormal.Generated.GeneratedX86MemOffset": [],
+    "KProgFormal.X86ShiftCount": [
+      "KProgFormal.Generated.GeneratedX86ShiftCount",
+      "KProgFormal.X86Width"
+    ],
+    "KProgFormal.Generated.GeneratedX86ShiftCount": [
+      "KProgFormal.Generated.GeneratedX86Width"
+    ],
+    "KProgFormal.Reference.X86": [
+      "KProgFormal.Reference.Memory"
+    ],
+    "KProgFormal.Reference.Memory": [],
+    "KProgFormal.Refinement.X86Bt": [
+      "KProgFormal.Refinement.X86Cmov",
+      "KProgFormal.X86BtHandler"
+    ],
+    "KProgFormal.X86BtHandler": [
+      "KProgFormal.Generated.GeneratedX86Bt",
+      "KProgFormal.X86Bitops",
+      "KProgFormal.X86Immediate",
+      "KProgFormal.X86MemAccess",
+      "KProgFormal.X86RegWrite",
+      "KProgFormal.X86Width"
+    ],
+    "KProgFormal.Generated.GeneratedX86Bt": [
+      "KProgFormal.Generated.GeneratedX86Store"
+    ],
+    "KProgFormal.X86Bitops": [
+      "KProgFormal.Generated.GeneratedX86Bitops",
+      "KProgFormal.Reference.X86",
+      "KProgFormal.X86Width"
+    ],
+    "KProgFormal.Generated.GeneratedX86Bitops": [],
+    "KProgFormal.Refinement.X86Cmov": [
+      "KProgFormal.Reference.X86",
+      "KProgFormal.X86CmovHandler"
+    ],
+    "KProgFormal.X86CmovHandler": [
+      "KProgFormal.Generated.GeneratedX86Cmov",
+      "KProgFormal.Generated.GeneratedX86MemDispatch",
+      "KProgFormal.Generated.GeneratedX86Setcc",
+      "KProgFormal.Generated.GeneratedX86Store",
+      "KProgFormal.X86ControlFlow",
+      "KProgFormal.X86MemAccess",
+      "KProgFormal.X86MemDispatch",
+      "KProgFormal.X86MemOffset",
+      "KProgFormal.X86MovHandler",
+      "KProgFormal.X86MovLoadHandler",
+      "KProgFormal.X86RegWrite",
+      "KProgFormal.X86SetccHandler",
+      "KProgFormal.X86SetccMemHandler",
+      "KProgFormal.X86StoreHandler",
+      "KProgFormal.X86Width"
+    ],
+    "KProgFormal.Generated.GeneratedX86Cmov": [
+      "KProgFormal.Generated.GeneratedX86Cond",
+      "KProgFormal.Generated.GeneratedX86Setcc",
+      "KProgFormal.Generated.GeneratedX86Store"
+    ],
+    "KProgFormal.Generated.GeneratedX86Cond": [],
+    "KProgFormal.Generated.GeneratedX86Setcc": [
+      "KProgFormal.Generated.GeneratedX86Cond",
+      "KProgFormal.Generated.GeneratedX86RegWrite"
+    ],
+    "KProgFormal.Generated.GeneratedX86MemDispatch": [],
+    "KProgFormal.X86ControlFlow": [
+      "KProgFormal.Arm64ControlFlow",
+      "KProgFormal.Generated.GeneratedX86Cond"
+    ],
+    "KProgFormal.Arm64ControlFlow": [
+      "KProgFormal.Arm64Cond"
+    ],
+    "KProgFormal.Arm64Cond": [
+      "KProgFormal.Generated.GeneratedArm64Cond"
+    ],
+    "KProgFormal.Generated.GeneratedArm64Cond": [],
+    "KProgFormal.X86MemDispatch": [
+      "KProgFormal.Generated.GeneratedX86MemDispatch"
+    ],
+    "KProgFormal.X86MovHandler": [
+      "KProgFormal.Generated.GeneratedPtrAdd",
+      "KProgFormal.Generated.GeneratedX86RegRead",
+      "KProgFormal.TagErasure",
+      "KProgFormal.X86RegLaneAux",
+      "KProgFormal.X86RegRead",
+      "KProgFormal.X86RegWrite"
+    ],
+    "KProgFormal.X86RegRead": [
+      "KProgFormal.Generated.GeneratedX86RegRead",
+      "KProgFormal.X86RegWrite"
+    ],
+    "KProgFormal.Generated.GeneratedX86RegRead": [
+      "KProgFormal.Generated.GeneratedX86RegWrite",
+      "KProgFormal.Generated.GeneratedX86Width"
+    ],
+    "KProgFormal.X86RegLaneAux": [
+      "KProgFormal.Generated.GeneratedX86RegLaneAux",
+      "KProgFormal.X86RegWrite"
+    ],
+    "KProgFormal.Generated.GeneratedX86RegLaneAux": [],
+    "KProgFormal.X86MovLoadHandler": [
+      "KProgFormal.Generated.GeneratedX86MovLoad",
+      "KProgFormal.TagErasure",
+      "KProgFormal.X86MemAccess",
+      "KProgFormal.X86RegWrite",
+      "KProgFormal.X86Signed"
+    ],
+    "KProgFormal.Generated.GeneratedX86MovLoad": [],
+    "KProgFormal.X86Signed": [
+      "KProgFormal.Generated.GeneratedX86ImulFlags",
+      "KProgFormal.Generated.GeneratedX86Signed",
+      "KProgFormal.Generated.GeneratedX86Width"
+    ],
+    "KProgFormal.Generated.GeneratedX86Signed": [
+      "KProgFormal.Generated.GeneratedX86Width"
+    ],
+    "KProgFormal.Generated.GeneratedX86ImulFlags": [
+      "KProgFormal.Generated.GeneratedX86Width"
+    ],
+    "KProgFormal.X86SetccHandler": [
+      "KProgFormal.Generated.GeneratedX86Setcc",
+      "KProgFormal.X86ControlFlow",
+      "KProgFormal.X86RegLaneAux",
+      "KProgFormal.X86RegWrite"
+    ],
+    "KProgFormal.X86SetccMemHandler": [
+      "KProgFormal.Generated.GeneratedX86RegLaneAux",
+      "KProgFormal.Generated.GeneratedX86SetccMem",
+      "KProgFormal.X86ControlFlow",
+      "KProgFormal.X86MemOffset",
+      "KProgFormal.X86SetccHandler",
+      "KProgFormal.X86StoreHandler",
+      "KProgFormal.X86Width"
+    ],
+    "KProgFormal.Generated.GeneratedX86SetccMem": [
+      "KProgFormal.Generated.GeneratedX86Setcc",
+      "KProgFormal.Generated.GeneratedX86Store",
+      "KProgFormal.Generated.GeneratedX86Width"
+    ],
+    "KProgFormal.Refinement.X86Scalar": [
+      "KProgFormal.Generated.GeneratedX86MemAccess",
+      "KProgFormal.Generated.GeneratedX86RegRead",
+      "KProgFormal.Reference.X86"
+    ],
+    "KProgFormal.Refinement.X86RepMovs": [
+      "KProgFormal.Refinement.X86RepStos",
+      "KProgFormal.Refinement.X86Scalar",
+      "KProgFormal.X86RepMovsHandler"
+    ],
+    "KProgFormal.Refinement.X86RepStos": [
+      "KProgFormal.Refinement.X86Scalar",
+      "KProgFormal.X86RepMovsHandler"
+    ],
+    "KProgFormal.X86RepMovsHandler": [
+      "KProgFormal.Generated.GeneratedX86RepMovs",
+      "KProgFormal.TagErasure",
+      "KProgFormal.X86MemAccess",
+      "KProgFormal.X86RegWrite",
+      "KProgFormal.X86StoreHandler",
+      "KProgFormal.X86Width"
+    ],
+    "KProgFormal.Generated.GeneratedX86RepMovs": [
+      "KProgFormal.Generated.GeneratedX86Store"
+    ],
+    "KProgFormal.Refinement.X86Xmm0": [
+      "KProgFormal.Refinement.X86Scalar",
+      "KProgFormal.X86Xmm0Handler"
+    ],
+    "KProgFormal.X86Xmm0Handler": [
+      "KProgFormal.Generated.GeneratedX86Xmm0",
+      "KProgFormal.X86MemAccess",
+      "KProgFormal.X86MemOffset",
+      "KProgFormal.X86StoreHandler",
+      "KProgFormal.X86Width"
+    ],
+    "KProgFormal.Generated.GeneratedX86Xmm0": [],
+    "KProgFormal.Refinement.X86Divide": [
+      "KProgFormal.Refinement.X86Scalar",
+      "KProgFormal.X86DivHandler"
+    ],
+    "KProgFormal.X86DivHandler": [
+      "KProgFormal.Generated.GeneratedX86Div",
+      "KProgFormal.X86RegWrite",
+      "KProgFormal.X86Width"
+    ],
+    "KProgFormal.Generated.GeneratedX86Div": [],
+    "KProgFormal.Refinement.X86Lea": [
+      "KProgFormal.Refinement.X86Cmov",
+      "KProgFormal.X86LeaHandler"
+    ],
+    "KProgFormal.X86LeaHandler": [
+      "KProgFormal.Generated.GeneratedPtrAdd",
+      "KProgFormal.TagErasure",
+      "KProgFormal.X86MemOffset",
+      "KProgFormal.X86RegWrite"
+    ],
+    "KProgFormal.Refinement.X86DoubleShift": [
+      "KProgFormal.Refinement.X86Cmov",
+      "KProgFormal.Refinement.X86LegacyShift",
+      "KProgFormal.X86DoubleShiftArmHandler"
+    ],
+    "KProgFormal.X86DoubleShiftArmHandler": [
+      "KProgFormal.Generated.GeneratedX86DoubleShiftArm",
+      "KProgFormal.X86AluDecode",
+      "KProgFormal.X86ControlFlow",
+      "KProgFormal.X86DoubleShift",
+      "KProgFormal.X86Opcode",
+      "KProgFormal.X86RegWrite",
+      "KProgFormal.X86ShiftCount",
+      "KProgFormal.X86ShiftFlags",
+      "KProgFormal.X86Width"
+    ],
+    "KProgFormal.Generated.GeneratedX86DoubleShiftArm": [],
+    "KProgFormal.X86DoubleShift": [
+      "KProgFormal.Generated.GeneratedX86DoubleShift",
+      "KProgFormal.Reference.X86"
+    ],
+    "KProgFormal.Generated.GeneratedX86DoubleShift": [],
+    "KProgFormal.X86Opcode": [
+      "KProgFormal.Generated.GeneratedX86Opcode"
+    ],
+    "KProgFormal.Generated.GeneratedX86Opcode": [],
+    "KProgFormal.X86AluDecode": [
+      "KProgFormal.Generated.GeneratedX86AluDecode",
+      "KProgFormal.X86RegLaneAux"
+    ],
+    "KProgFormal.Generated.GeneratedX86AluDecode": [],
+    "KProgFormal.X86ShiftFlags": [
+      "KProgFormal.Generated.GeneratedX86ShiftFlags",
+      "KProgFormal.X86ControlFlow",
+      "KProgFormal.X86ShiftResult"
+    ],
+    "KProgFormal.Generated.GeneratedX86ShiftFlags": [
+      "KProgFormal.Generated.GeneratedX86ShiftCount",
+      "KProgFormal.Generated.GeneratedX86Width"
+    ],
+    "KProgFormal.X86ShiftResult": [
+      "KProgFormal.Generated.GeneratedX86ShiftResult",
+      "KProgFormal.X86ShiftCount"
+    ],
+    "KProgFormal.Generated.GeneratedX86ShiftResult": [
+      "KProgFormal.Generated.GeneratedX86ShiftCount"
+    ],
+    "KProgFormal.Refinement.X86LegacyShift": [
+      "KProgFormal.Refinement.X86Logic",
+      "KProgFormal.X86ShiftFlags"
+    ],
+    "KProgFormal.Refinement.X86Logic": [
+      "KProgFormal.Generated.GeneratedX86AluResult",
+      "KProgFormal.Refinement.X86Arithmetic"
+    ],
+    "KProgFormal.Refinement.X86Arithmetic": [
+      "KProgFormal.Generated.GeneratedX86Adc",
+      "KProgFormal.Generated.GeneratedX86AddFlags",
+      "KProgFormal.Generated.GeneratedX86SbbFlags",
+      "KProgFormal.Generated.GeneratedX86SbbResult",
+      "KProgFormal.Generated.GeneratedX86Signed",
+      "KProgFormal.Generated.GeneratedX86SubFlags",
+      "KProgFormal.Refinement.X86AuxFlags",
+      "KProgFormal.Refinement.X86Scalar"
+    ],
+    "KProgFormal.Refinement.X86AuxFlags": [
+      "KProgFormal.Generated.GeneratedX86AuxFlags",
+      "KProgFormal.Reference.X86"
+    ],
+    "KProgFormal.Generated.GeneratedX86AuxFlags": [],
+    "KProgFormal.Generated.GeneratedX86Adc": [
+      "KProgFormal.Generated.GeneratedX86LogicFlags"
+    ],
+    "KProgFormal.Generated.GeneratedX86LogicFlags": [],
+    "KProgFormal.Generated.GeneratedX86AddFlags": [
+      "KProgFormal.Generated.GeneratedX86LogicFlags"
+    ],
+    "KProgFormal.Generated.GeneratedX86SubFlags": [
+      "KProgFormal.Generated.GeneratedX86LogicFlags"
+    ],
+    "KProgFormal.Generated.GeneratedX86SbbFlags": [
+      "KProgFormal.Generated.GeneratedX86LogicFlags"
+    ],
+    "KProgFormal.Generated.GeneratedX86SbbResult": [],
+    "KProgFormal.Generated.GeneratedX86AluResult": [
+      "KProgFormal.Generated.GeneratedX86Adc",
+      "KProgFormal.Generated.GeneratedX86AluDecode",
+      "KProgFormal.Generated.GeneratedX86Not",
+      "KProgFormal.Generated.GeneratedX86SbbResult",
+      "KProgFormal.Generated.GeneratedX86ShiftResult"
+    ],
+    "KProgFormal.Generated.GeneratedX86Not": [],
+    "KProgFormal.Refinement.X86Mulx": [
+      "KProgFormal.Refinement.X86Bzhi",
+      "KProgFormal.X86MulxHandler"
+    ],
+    "KProgFormal.X86MulxHandler": [
+      "KProgFormal.Arm64Mul",
+      "KProgFormal.X86ControlFlow",
+      "KProgFormal.X86RegWrite"
+    ],
+    "KProgFormal.Arm64Mul": [
+      "KProgFormal.Generated.GeneratedArm64Flags",
+      "KProgFormal.Generated.GeneratedArm64Mul",
+      "KProgFormal.Generated.GeneratedArm64Width",
+      "KProgFormal.Reference.AArch64"
+    ],
+    "KProgFormal.Reference.AArch64": [
+      "KProgFormal.Reference.Memory"
+    ],
+    "KProgFormal.Generated.GeneratedArm64Mul": [],
+    "KProgFormal.Generated.GeneratedArm64Flags": [
+      "KProgFormal.Generated.GeneratedArm64Width"
+    ],
+    "KProgFormal.Generated.GeneratedArm64Width": [],
+    "KProgFormal.Refinement.X86Bzhi": [
+      "KProgFormal.Refinement.X86Bt",
+      "KProgFormal.X86BzhiHandler"
+    ],
+    "KProgFormal.X86BzhiHandler": [
+      "KProgFormal.Generated.GeneratedX86Bzhi",
+      "KProgFormal.TagErasure",
+      "KProgFormal.X86Bitops",
+      "KProgFormal.X86BzhiFlags",
+      "KProgFormal.X86LogicFlags",
+      "KProgFormal.X86MemAccess",
+      "KProgFormal.X86RegWrite",
+      "KProgFormal.X86Width"
+    ],
+    "KProgFormal.Generated.GeneratedX86Bzhi": [
+      "KProgFormal.Generated.GeneratedX86Store"
+    ],
+    "KProgFormal.X86LogicFlags": [
+      "KProgFormal.Generated.GeneratedX86LogicFlags",
+      "KProgFormal.X86ControlFlow"
+    ],
+    "KProgFormal.X86BzhiFlags": [
+      "KProgFormal.Generated.GeneratedX86BzhiFlags",
+      "KProgFormal.Reference.X86",
+      "KProgFormal.X86ControlFlow",
+      "KProgFormal.X86Opcode",
+      "KProgFormal.X86Width"
+    ],
+    "KProgFormal.Generated.GeneratedX86BzhiFlags": [],
+    "KProgFormal.Refinement.X86Movx": [
+      "KProgFormal.Generated.GeneratedX86MovxShape",
+      "KProgFormal.Refinement.X86Scalar",
+      "KProgFormal.X86MovxRegHandler"
+    ],
+    "KProgFormal.X86MovxRegHandler": [
+      "KProgFormal.X86RegWrite",
+      "KProgFormal.X86Signed"
+    ],
+    "KProgFormal.Generated.GeneratedX86MovxShape": [],
+    "KProgFormal.Refinement.X86RotateRight": [
+      "KProgFormal.Refinement.X86BmiShift",
+      "KProgFormal.Refinement.X86LegacyShift"
+    ],
+    "KProgFormal.Refinement.X86BmiShift": [
+      "KProgFormal.Refinement.X86Andn",
+      "KProgFormal.Refinement.X86Scalar",
+      "KProgFormal.X86MemShiftHandler"
+    ],
+    "KProgFormal.Refinement.X86Andn": [
+      "KProgFormal.Refinement.X86Bzhi",
+      "KProgFormal.X86AndnHandler"
+    ],
+    "KProgFormal.X86AndnHandler": [
+      "KProgFormal.Generated.GeneratedX86Andn",
+      "KProgFormal.Reference.X86",
+      "KProgFormal.TagErasure",
+      "KProgFormal.X86LogicFlags",
+      "KProgFormal.X86MemAccess",
+      "KProgFormal.X86RegWrite",
+      "KProgFormal.X86Width"
+    ],
+    "KProgFormal.Generated.GeneratedX86Andn": [
+      "KProgFormal.Generated.GeneratedX86Store"
+    ],
+    "KProgFormal.X86MemShiftHandler": [
+      "KProgFormal.X86AluWriteback",
+      "KProgFormal.X86MemAccess",
+      "KProgFormal.X86ShiftResult"
+    ],
+    "KProgFormal.X86AluWriteback": [
+      "KProgFormal.X86Adc",
+      "KProgFormal.X86AddResult",
+      "KProgFormal.X86Immediate",
+      "KProgFormal.X86ImulFlags",
+      "KProgFormal.X86LogicFlags",
+      "KProgFormal.X86RegRead",
+      "KProgFormal.X86RegWrite",
+      "KProgFormal.X86SbbFlags",
+      "KProgFormal.X86ShiftFlags",
+      "KProgFormal.X86ShiftResult",
+      "KProgFormal.X86SubResult"
+    ],
+    "KProgFormal.X86AddResult": [
+      "KProgFormal.Generated.GeneratedX86Adc",
+      "KProgFormal.X86AddFlags",
+      "KProgFormal.X86Width"
+    ],
+    "KProgFormal.X86AddFlags": [
+      "KProgFormal.Generated.GeneratedX86AddFlags",
+      "KProgFormal.X86ControlFlow"
+    ],
+    "KProgFormal.X86SubResult": [
+      "KProgFormal.Generated.GeneratedX86SbbResult",
+      "KProgFormal.X86SubFlags",
+      "KProgFormal.X86Width"
+    ],
+    "KProgFormal.X86SubFlags": [
+      "KProgFormal.Generated.GeneratedX86SubFlags",
+      "KProgFormal.X86ControlFlow"
+    ],
+    "KProgFormal.X86Adc": [
+      "KProgFormal.Generated.GeneratedX86Adc",
+      "KProgFormal.X86ControlFlow",
+      "KProgFormal.X86Width"
+    ],
+    "KProgFormal.X86SbbFlags": [
+      "KProgFormal.Generated.GeneratedX86SbbFlags",
+      "KProgFormal.X86ControlFlow",
+      "KProgFormal.X86SbbResult"
+    ],
+    "KProgFormal.X86SbbResult": [
+      "KProgFormal.Generated.GeneratedX86SbbResult",
+      "KProgFormal.X86SubFlags",
+      "KProgFormal.X86Width"
+    ],
+    "KProgFormal.X86ImulFlags": [
+      "KProgFormal.Generated.GeneratedX86ImulFlags",
+      "KProgFormal.X86ControlFlow",
+      "KProgFormal.X86Width"
+    ],
+    "KProgFormal.Refinement.X86Multiply": [
+      "KProgFormal.Generated.GeneratedX86AluResult",
+      "KProgFormal.Generated.GeneratedX86ImulFlags",
+      "KProgFormal.Generated.GeneratedX86Signed",
+      "KProgFormal.Refinement.X86Bt"
+    ],
+    "KProgFormal.Refinement.X86Unary": [
+      "KProgFormal.Generated.GeneratedX86AluResult",
+      "KProgFormal.Refinement.X86Arithmetic"
+    ],
+    "KProgFormal.Refinement.X86Endian": [
+      "KProgFormal.Refinement.X86Bzhi",
+      "KProgFormal.X86Bswap"
+    ],
+    "KProgFormal.X86Bswap": [
+      "KProgFormal.Generated.GeneratedX86Bswap",
+      "KProgFormal.Generated.GeneratedX86Width",
+      "KProgFormal.Reference.X86"
+    ],
+    "KProgFormal.Generated.GeneratedX86Bswap": [
+      "KProgFormal.Generated.GeneratedX86Width"
+    ],
+    "KProgFormal.Refinement.X86Popcount": [
+      "KProgFormal.Generated.GeneratedX86PopcntFlags",
+      "KProgFormal.Refinement.X86Arithmetic",
+      "KProgFormal.Refinement.X86Bt",
+      "KProgFormal.X86Popcount"
+    ],
+    "KProgFormal.X86Popcount": [
+      "KProgFormal.Generated.GeneratedX86Popcount"
+    ],
+    "KProgFormal.Generated.GeneratedX86Popcount": [],
+    "KProgFormal.Generated.GeneratedX86PopcntFlags": [],
+    "KProgFormal.Refinement.X86Condition": [
+      "KProgFormal.Generated.GeneratedX86FullCondition",
+      "KProgFormal.Refinement.X86Cmov",
+      "KProgFormal.Refinement.X86Scalar"
+    ],
+    "KProgFormal.Generated.GeneratedX86FullCondition": [
+      "KProgFormal.Generated.GeneratedX86Setcc"
+    ],
+    "KProgFormal.Refinement.EntryEnvironment": [
+      "KProgFormal.Reference.AArch64",
+      "KProgFormal.Reference.X86"
+    ],
+    "KProgFormal.Refinement.X86Exchange": [
+      "KProgFormal.Refinement.X86Scalar",
+      "KProgFormal.X86XchgHandler"
+    ],
+    "KProgFormal.X86XchgHandler": [
+      "KProgFormal.Generated.GeneratedX86Xchg",
+      "KProgFormal.X86RegWrite",
+      "KProgFormal.X86Width"
+    ],
+    "KProgFormal.Generated.GeneratedX86Xchg": [],
+    "KProgFormal.Generated.GeneratedX86StackIndex": [],
+    "KProgFormal.InvocationABI": [
+      "KProgFormal.Generated.GeneratedAbiLoad",
+      "KProgFormal.Refinement.EntryEnvironment"
+    ],
+    "KProgFormal.TailCallBinding": [
+      "KProgFormal.InvocationABI"
+    ],
+    "KProgFormal.HelperABI": [
+      "KProgFormal.Arm64HelperIdents",
+      "KProgFormal.InvocationABI",
+      "KProgFormal.X86HelperDispatch"
+    ],
+    "KProgFormal.X86HelperDispatch": [
+      "KProgFormal.Generated.GeneratedX86HelperDispatch",
+      "KProgFormal.X86CallMemHandler",
+      "KProgFormal.X86StackIndex"
+    ],
+    "KProgFormal.X86StackIndex": [
+      "KProgFormal.Generated.GeneratedX86StackIndex"
+    ],
+    "KProgFormal.Generated.GeneratedX86HelperDispatch": [],
+    "KProgFormal.X86CallMemHandler": [
+      "KProgFormal.Generated.GeneratedX86CallMem",
+      "KProgFormal.Generated.GeneratedX86Opcode",
+      "KProgFormal.Generated.GeneratedX86Specialization",
+      "KProgFormal.Refinement.X86NumericAddress",
+      "KProgFormal.TagErasure",
+      "KProgFormal.X86MemAccess"
+    ],
+    "KProgFormal.Generated.GeneratedX86Specialization": [],
+    "KProgFormal.Generated.GeneratedX86CallMem": [],
+    "KProgFormal.Arm64HelperIdents": [
+      "KProgFormal.Generated.GeneratedArm64HelperIdents"
+    ],
+    "KProgFormal.Generated.GeneratedArm64HelperIdents": [],
+    "KProgFormal.SpillControl": [
+      "KProgFormal.Reference.Memory"
+    ],
+    "KProgFormal.Refinement.X86Dispatcher": [
+      "KProgFormal.Generated.GeneratedX86DispatchFamily",
+      "KProgFormal.Generated.GeneratedX86DispatchSingleton",
+      "KProgFormal.Generated.GeneratedX86MemAux",
+      "KProgFormal.Generated.GeneratedX86Opcode",
+      "KProgFormal.Generated.GeneratedX86PtrWrite",
+      "KProgFormal.Generated.GeneratedX86RegDispatch",
+      "KProgFormal.Generated.GeneratedX86RegLaneAux",
+      "KProgFormal.Generated.GeneratedX86Specialization",
+      "KProgFormal.Refinement.X86NumericAddress",
+      "KProgFormal.X86BranchEmit"
+    ],
+    "KProgFormal.Generated.GeneratedX86PtrWrite": [],
+    "KProgFormal.X86BranchEmit": [
+      "KProgFormal.Generated.GeneratedX86BranchEmit",
+      "KProgFormal.X86ControlFlow"
+    ],
+    "KProgFormal.Generated.GeneratedX86BranchEmit": [],
+    "KProgFormal.Generated.GeneratedX86MemAux": [],
+    "KProgFormal.Generated.GeneratedX86DispatchFamily": [],
+    "KProgFormal.Generated.GeneratedX86RegDispatch": [],
+    "KProgFormal.Generated.GeneratedX86DispatchSingleton": []
+  },
+  "lean_version": "4.19.0",
+  "kprog_commit": "1c76020b9c6a12b4fd6a5e4fa75ef23ebf34d722",
+  "lean_threads": 2,
+  "lean_async": false,
+  "source_patches": [
+    "/workspaces/repository/experiments/verifier/2026-11-08-raise-verified/kprog-lea-relocation.patch",
+    "/workspaces/repository/experiments/verifier/2026-11-08-raise-verified/kprog-lea-relocation-assoc.patch",
+    "/workspaces/repository/experiments/verifier/2026-11-08-raise-verified/kprog-lea-self.patch",
+    "/workspaces/repository/experiments/verifier/2026-11-08-raise-verified/kprog-lea-self-frame.patch",
+    "/workspaces/repository/experiments/verifier/2026-11-08-raise-verified/kprog-bug-return.patch",
+    "/workspaces/repository/experiments/verifier/2026-11-08-raise-verified/kprog-bug-return-fix.patch",
+    "/workspaces/repository/experiments/verifier/2026-11-08-raise-verified/kprog-bug-relative-target.patch",
+    "/workspaces/repository/experiments/verifier/2026-11-08-raise-verified/kprog-scalar-choice.patch",
+    "/workspaces/repository/experiments/verifier/2026-11-08-raise-verified/kprog-scalar-choice-bits.patch",
+    "/workspaces/repository/experiments/verifier/2026-11-08-raise-verified/kprog-scalar-entry-frame.patch",
+    "/workspaces/repository/experiments/verifier/2026-11-08-raise-verified/kprog-scalar-register-frame.patch",
+    "/workspaces/repository/experiments/verifier/2026-11-08-raise-verified/kprog-scalar-register-frame-fix.patch",
+    "/workspaces/repository/experiments/verifier/2026-11-08-raise-verified/kprog-scalar-move-frame.patch",
+    "/workspaces/repository/experiments/verifier/2026-11-08-raise-verified/kprog-scalar-move-frame-fix.patch"
+  ]
+}
