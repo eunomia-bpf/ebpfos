@@ -14,6 +14,94 @@ from tools.kvm_guest import guest
 
 
 @pytest.mark.guest
+def test_failed_object_does_not_abort_later_loads(request, tmp_path):
+    """Keep failed definitions while publishing and restoring later objects."""
+    from concurrent.futures import ThreadPoolExecutor
+    from runtime.native.native_build import observer_module
+    supplied = os.environ.get('EBPFOS_IMAGE_LINK_TREE')
+    if not supplied:
+        pytest.skip('set EBPFOS_IMAGE_LINK_TREE to the shared persistent tree')
+    tree = Path(supplied)
+    work = tree/'inputs/image-load-continuation'
+    work.mkdir(parents=True, exist_ok=True)
+    tools = tree/'toolchain/llvm-bpf'
+    subprocess.run(['cmake', '--build', tools, '--target', 'image-link'], check=True)
+    fixture = observer_module(tree/'build', tree/'kernel', tree/'runtime-observer',
+                              pahole=Path(__file__).resolve().parents[2]/'scripts/pahole-globals.sh')
+
+    def compile_object(name):
+        source, ir, obj = (work/(name+suffix) for suffix in ('.c', '.bc', '.o'))
+        source.write_text(('extern long ebpfos_missing_load_fixture __attribute__((section(".ksyms")));\n'
+                           if name == 'bad' else '') +
+                          f'__attribute__((noinline)) long entry_target_{name}(long x) {{ return '+
+                          ('ebpfos_missing_load_fixture;' if name == 'bad' else
+                           f'x+{301 if name == "a" else 402};') + '}\n'+
+                          f'__attribute__((section("component/{name}"))) int load_{name}(unsigned long *ctx) '+
+                          f'{{ return entry_target_{name}(ctx[0]); }}\n'+
+                          'char LICENSE[] __attribute__((section("license"))) = "GPL";\n')
+        subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-emit-llvm',
+                        '-c', source, '-o', ir], check=True)
+        emit(work, ir, obj, codegen='llc-18', name='codegen-'+name)
+        return dict(object=str(obj), program='load_'+name, target='entry_target_'+name,
+                    tier='trusted', members=['entry_target_'+name])
+
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        a, b, bad = list(pool.map(compile_object, ('a', 'b', 'bad')))
+    malformed = work/'malformed.o'
+    # Prepare normal frame metadata before corrupting the transported ELF.
+    malformed.write_bytes(Path(a['object']).read_bytes())
+    broken = dict(object=str(malformed), program='load_broken', target='broken_definition',
+                  tier='trusted', members=['broken_definition'])
+    files = {'image-link': tools/'bin/image-link', 'fixture.ko': fixture}
+    # read_plan prepends objects: malformed -> good a -> unresolved -> good b.
+    for name, entries in (('partial', [b, bad, a, broken]), ('all-failed', [bad, broken])):
+        bundle = work/name
+        prepare(entries, bundle)
+        files.update({name+'/'+p.name: p for p in bundle.iterdir() if p.is_file()})
+    malformed.write_bytes(b'invalid ELF\n')
+    launch = '''set -e
+/bin/busybox insmod /fixture.ko
+/bin/busybox cat /proc/entry_link_probe > /output/before.txt
+set +e
+/image-link --result /output/partial.json --module entry_link_fixture /partial/image.tsv -- /bin/busybox sh -c '/bin/busybox cat /proc/entry_link_probe > /output/partial.txt' > /output/partial.stdout 2> /output/partial.stderr
+echo $? > /output/partial.rc
+/image-link --result /output/all-failed.json --module entry_link_fixture /all-failed/image.tsv -- /bin/busybox touch /output/unexpected-workload > /output/all-failed.stdout 2> /output/all-failed.stderr
+echo $? > /output/all-failed.rc
+set -e
+/bin/busybox cat /proc/entry_link_probe > /output/restored.txt
+'''
+    output = request.config.getoption('--guest-results')
+    guest(tmp_path, output, tree/'inputs/native.bzImage', files, launch,
+          'load-continuation', memory_mib=2048, timeout_seconds=180, retire_staging=True)
+    raw = output/'load-continuation'
+
+    def read(name):
+        return gzip.decompress((raw/(name+'.gz')).read_bytes()).decode()
+
+    assert read('launch.rc').strip() == '0'
+    assert read('before.txt') == read('restored.txt') == '8,11,1\n'
+    assert read('partial.txt') == '308,411,1\n'
+    for name in ('partial', 'all-failed'):
+        result = json.loads(read(name+'.json'))
+        assert read(name+'.rc').strip() == '1'
+        assert result['returncode'] < 0
+        rows = {r['function']: r for r in result['functions']}
+        for failed in ('broken_definition', 'entry_target_bad'):
+            load = rows[failed]['copies'][0]['load']
+            assert rows[failed]['tier'] == 'pipeline_bug'
+            assert load['load_error'] < 0 and load['object']
+            assert load['program_id'] == 0 and load['publication'] is None
+        assert result['publication_attempted'] == (name == 'partial')
+        assert result['linked_entries'] == result['restored_entries'] == (2 if name == 'partial' else 0)
+        if name == 'partial':
+            for good in ('entry_target_a', 'entry_target_b'):
+                load = rows[good]['copies'][0]['load']
+                assert load['load_error'] == 0 and load['program_id'] > 0
+                assert load['publication'] == dict(mechanism='entry_link', published=True, restored=True)
+    assert not (raw/'unexpected-workload.gz').exists()
+
+
+@pytest.mark.guest
 @pytest.mark.parametrize('outcome', ['success', 'failed-workload', 'failed-publication'])
 def test_verifier_first_transaction(request, tmp_path, outcome):
     supplied = os.environ.get('EBPFOS_IMAGE_LINK_INPUTS')

@@ -784,7 +784,7 @@ int main(int argc, char **argv)
  struct rlimit workload_files;
  bool restore_files = false;
  bool published = false, restored = false, publication_attempted = false;
- int publication_error = 0, restoration_error = 0;
+ int publication_error = 0, restoration_error = 0, load_error = 0;
  size_t linked_count = 0;
  if (argc > 3 && !strcmp(argv[arg], "--result")) {
   result_path = absolute_result_path(argv[arg+1]);
@@ -830,10 +830,35 @@ int main(int argc, char **argv)
  }
  targets = calloc(count, sizeof(*targets));programs = calloc(count, sizeof(*programs));
  if (!targets || !programs || count > UINT32_MAX) {rc = -ENOMEM;goto done;}
+ size_t loaded_objects = 0;
  for (struct object *object = objects; object; object = object->next) {
   printf("loading\t%s\n", object->path);
   rc = load_object(object);
-  if (rc) {fprintf(stderr, "pipeline bug: load %s: %s (%d)\n", object->path, strerror(-rc), rc);goto done;}
+  if (rc) {
+   /* One object's load failure is that object's result, not the batch's.
+    * Its entries keep no program, so the per-function receipt reports them
+    * as pipeline bugs with this errno, and the next object still loads.
+    * Before this the first failing object ended the whole batch: in the
+    * 2026-11-15 isolation live run one bad object of fourteen left twelve
+    * definitions without a result, so one guest per batch could discover
+    * only one bad object and the measurement had to bisect to single
+    * definitions (audit 2026-11-15 23:00, finding 1). A batch whose every
+    * object fails stays fatal: there is nothing to publish. */
+   fprintf(stderr, "pipeline bug: load %s: %s (%d)\n", object->path, strerror(-rc), rc);
+   if (!load_error) load_error = rc;
+   object->load_error = rc;
+   /* An info-query failure can follow successful loads. libbpf closes
+    * those descriptors below, so discard them before another object can
+    * reuse their numbers and before writing per-definition receipts. */
+   for (size_t i = 0; i < count; ++i) if (entries[i].object == object) {
+    entries[i].fd = -1;entries[i].program_id = 0;
+   }
+   rc = 0;
+   bpf_object__close(object->bpf);object->bpf = NULL;
+   free(object->data);object->data = NULL;
+   continue;
+  }
+  ++loaded_objects;
   if (object->native_error) {free(object->data);object->data = NULL;continue;}
   /* The program descriptors retain the kernel programs, maps and BTF. Drop
    * libbpf's userspace relocation/type data before opening the next object;
@@ -846,6 +871,9 @@ int main(int argc, char **argv)
   bpf_object__close(object->bpf);object->bpf = NULL;
   free(object->data);object->data = NULL;
  }
+ /* A link publishes programs; a batch that loaded none has nothing to
+  * publish and keeps the first object's failure as its own result. */
+ if (!loaded_objects) {rc = load_error ?: -EINVAL;goto done;}
  for (size_t i = 0; i < count; ++i) {
   if (entries[i].fd < 0 || entries[i].table_only) continue;
   entries[i].target_binding_attempted = true;
@@ -913,6 +941,9 @@ int main(int argc, char **argv)
  while (waitpid(child, &status, 0) < 0) if (errno != EINTR) {rc = -errno;goto done;}
  rc = WIFEXITED(status) ? WEXITSTATUS(status) : 128 + WTERMSIG(status);
 done:
+ /* Successful siblings still publish and restore, while the batch retains
+  * its failing exit status and each failed definition's load error. */
+ if (!rc && load_error) rc = load_error;
  if (link >= 0) {
   int64_t begin = observe_jit ? observation_ns() : -1;
   if (bpf_link_detach(link)) {restoration_error = -errno;perror("detach");if (!rc) rc = restoration_error;}

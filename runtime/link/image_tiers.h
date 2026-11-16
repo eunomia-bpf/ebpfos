@@ -131,6 +131,8 @@ static void entry_receipt(FILE *file, const struct entry *entry,
  const char *mechanism, bool attempted, bool published, bool restored)
 {
  fprintf(file, "{\"target\":");json_string(file, entry->target);
+ fputs(",\"object\":", file);json_string(file, entry->object->path);
+ fprintf(file, ",\"load_error\":%d", entry->object->load_error);
  fprintf(file, ",\"program\":");json_string(file, entry->program);
  fprintf(file, ",\"program_id\":%u,\"target_btf_id\":%u", entry->program_id, entry->target_id);
  fputs(",\"target_binding\":", file);

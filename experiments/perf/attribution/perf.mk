@@ -1,6 +1,9 @@
 # PERF uses the shared tree runner; these targets do not rebuild Source.
 # MAKEFILES=$PWD/experiments/perf/attribution/perf.mk is read before tree.mk.
 PERF_RUN ?= $(shell date -u +%Y%m%dT%H%M%SZ)
+.PHONY: perf-image-load-continuation
+perf-image-load-continuation:
+	EBPFOS_IMAGE_LINK_TREE=$(T) PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q --guest --kernel-image=$(T)/inputs/native.bzImage --guest-results=$(T)/raw/image-load-continuation/$(PERF_RUN) runtime/tests/test_image_tiers_kvm.py::test_failed_object_does_not_abort_later_loads
 .PHONY: perf-constant-pool-control
 perf-constant-pool-control:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) tools/aot/test_export.py::test_census_root_absent_from_native_still_enters_the_image

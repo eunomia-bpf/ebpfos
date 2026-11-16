@@ -226,7 +226,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | List every native source member and its reason in a prepared image. | [image_native.py](../runtime/link/image_native.py) |
 | Recompile a source failure class and prepare the complete image transaction. | [image_rebuild.py](../runtime/link/image_rebuild.py) |
 | Compile discovered source components for a trusted image transaction; apply optional stock-compiler transformations to the whole closure before binding and packaging, for source or retained-unit inputs. | [image_source.py](../runtime/link/image_source.py) |
-| Transaction receipts. No code here runs on a kernel call path. | [image_tiers.h](../runtime/link/image_tiers.h) |
+| Transaction receipts, including each definition's object and load errno. No code here runs on a kernel call path. | [image_tiers.h](../runtime/link/image_tiers.h) |
 | Select checked native declarations from scoped objects and load refusals. | [imports.py](../runtime/link/imports.py) |
 | Retain LLVM inlining decisions at each native compilation stage. | [inlining_records.py](../runtime/link/inlining_records.py) |
 | Load, link and update kernel selection-rule programs. | [kernel_rule.c](../runtime/link/kernel_rule.c) |
@@ -521,7 +521,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Cgroup selection and concurrent container versions through image links. | [test_image_canary_kvm.py](../runtime/tests/test_image_canary_kvm.py) |
 | One real image-link owner across multiple objects, with guaranteed restore. | [test_image_link_kvm.py](../runtime/tests/test_image_link_kvm.py) |
 | Trusted native entry calls execute an unmodified Linux function's BPF body. | [test_image_source_kvm.py](../runtime/tests/test_image_source_kvm.py) |
-| Normal verifier acceptance and privileged retry in one entry transaction. | [test_image_tiers_kvm.py](../runtime/tests/test_image_tiers_kvm.py) |
+| Normal verifier acceptance and privileged retry in one entry transaction; failed-object continuation with successful sibling publication/restoration and all-failed receipts. | [test_image_tiers_kvm.py](../runtime/tests/test_image_tiers_kvm.py) |
 | Keep workload comparisons separate from their timing columns. | [test_image_workloads.py](../runtime/tests/test_image_workloads.py) |
 | The W3 runner on a partial entry-link fixture, not a whole eBPF kernel. | [test_image_workloads_kvm.py](../runtime/tests/test_image_workloads_kvm.py) |
 | Observed missing imports may select checked declarations, never invent them. | [test_imports.py](../runtime/tests/test_imports.py) |
