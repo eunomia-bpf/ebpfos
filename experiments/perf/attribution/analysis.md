@@ -833,3 +833,93 @@ Raw roots: TREE/raw/attribution/20261116-isolation-pinned-process-costs-fork
 and TREE/raw/attribution/20261116-isolation-pinned-process-costs-syscalls.
 Step log: TREE/raw/steps-usecase-pinned-process-costs-20261116.
 Receipt: /workspaces/store/queue/job-1132/trials/1794820638152472215/receipt.json.
+
+## Declared KOperation register preservation, November 16
+
+Question: can the shared compiler retain registers that an instruction's
+declared invocation contract preserves, including mixed preserved/clobbered
+arguments, without taking emission decisions from a verifier outcome?
+
+Implementation 01c84c8d6d imports function-level
+bpf_kop_preserved_regs:<integer mask> BTF tags on registered operation FUNCs.
+Bit N declares preservation of BPF rN. Operation-name/mask metadata survives
+numeric BTF rebinding. Multiple declarations intersect, argument-level tags
+are ignored, and missing declarations retain the existing clobbers. This is
+a declared native invocation contract; the compiler reads neither the
+verifier-only proof_helper_preserve_mask nor admission results.
+
+The existing emitter retains fixed inputs for preserved argument registers
+and tied outputs for clobbered arguments, numbering those outputs independently
+of argument position. Only declared scratch clobbers are omitted; result r0
+remains an output and the memory clobber remains. The empty-source-footprint
+wrapper handles either scalar or aggregate results. No function-name selection
+list, runtime check or verifier change is added.
+
+Setup: the existing binding/export/execution test is extended; no extra host
+unit-test node or private pipeline is introduced. It appends synthetic tags
+to a BTF fixture derived from the running Native's BTF, without modifying
+the installed kernel/BTF. TZCNT's existing explicit proof retains r1/r4/r5
+and uses r2/r3 as scratch; its native recipe retains those inputs. Two
+function-level masks (50 and 62) intersect to 50; a parameter tag with zero
+mask does not override them. A separate three-input metadata fixture retains
+r2 while r1/r3 remain tied outputs, checking output numbering and LLVM IR
+validity. That model is not a registered kernel operation or an execution
+claim.
+
+The real test keeps the original Native-prepared name rebinding/private import
+scenario (root TZCNT and provider SFENCE have the same initial numeric ID).
+The root additionally keeps a changing scalar argument live across TZCNT.
+Its exported machine bytes and the matching Native C function execute in
+the same KVM guest over 256 nonzero values. The Native kernel remains the
+installed isolation base, kernel 8630c440b1; its proof-helper behavior is not
+will's newer fa4c32bac kernel. No image or base was built.
+
+| Job / actual parent | Focused result | Export | Native / exported execution |
+| --- | --- | --- | --- |
+| 1142 / 01c84c8d6d | Skipped: wrong exporter build target left an empty variable | Not run | Not run |
+| 1143 / 0b089c272c | One existing test passed, 44.86 s | Trusted, rc 0 | 0 / 0, 256 inputs |
+| 1144 / 22310caf12 | One existing test passed, 49.52 s, with own-body control | Trusted, rc 0 | 0 / 0, 256 inputs |
+
+Job 1142's queue receipt says Success because pytest skipped after the
+command-substitution build failed on nonexistent target image-export.
+It is not validation evidence. Follow-up 0b089c272c uses the retained shared
+inputs/exporter/image_export target directly, so build failure propagates
+before testing and the driver variable has its concrete path. Failed raw
+and the skip output remain in [register-contract-results.csv](register-contract-results.csv).
+Job 1144's request used symbolic REV=HEAD; its worker records actual committed
+22310caf12. This result uses the worker identity, not an immutable requested
+revision claim.
+
+The equal-source fixture comparison uses the same constructor, source and
+backend before census/import/export, with only the declared contract present
+or absent. Both compile in parallel through the shared codegen:
+
+| Fixture contract | BPF slots | BPF instructions | Moves | Direct frame stores / loads |
+| --- | ---: | ---: | ---: | ---: |
+| Existing default | 10 | 10 | 4 | 0 / 0 |
+| Declared preservation | 9 | 9 | 3 | 0 / 0 |
+
+[Exact own-body rows](register-contract-bodies.csv) and both BPF objects remain.
+This removes one move in a small controlled body, not an allocator spill.
+It supplies no x86 timing ratio or production read-path gain. The default
+control is a host emission diagnostic; the declared version is the one
+exported and executed in the actual KVM test. Export is trusted, so this
+does not establish ordinary verifier acceptance.
+
+Conclusion and next: the compiler can use a declared register contract and
+retain correct changing arguments across actual exported operation code.
+Installed production images currently lack these tags; their lowering
+therefore stays unchanged. KOPS has the exact generic tag interface through
+the shared coordination file, including the distinction between full
+invocation preservation and helper-only proof preservation. Descriptor
+declarations must agree with native emission and explicit proof scratch
+effects. Once provided on the same source/image input, current definition
+bodies and the matched Native workloads must establish the actual gain.
+No production preservation mask is inferred from native bytes alone or from
+a verifier verdict; a positive live specialization remains open.
+
+Raw: TREE/raw/koperation-register-contract/
+20261116-koperation-register-contract-{shared-exporter,bodies}/compiler-operation-bindings.
+The declared fixture BTF and source IR are retained alongside the export and
+execution logs. Earlier raw remains. The approved workloads, paper, design,
+case-study list and six coverage definitions are unchanged.

@@ -1,0 +1,3 @@
+contract,bpf_slots,instructions,moves,frame_stores,frame_loads
+default,10,10,4,0,0
+declared,9,9,3,0,0
