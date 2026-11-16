@@ -248,3 +248,51 @@ guest JIT, retains the resulting disassembly, links those bytes to a symbol
 provider, and executes them in KVM across varying byte patterns. Its results
 are pending the queued rebuilt Native base. Neither static opportunity totals
 nor the implementation establish execution correctness or a workload gain.
+
+## Current isolation body diagnostic, November 16
+
+Question: what instruction and frame-traffic gap remains after the installed
+image's symbolic address/load changes? This is a static body diagnostic on
+the same isolation ELF pair as the completed application cohort 1130.
+
+Setup: stackuse.py at 292b3da99e now disassembles independent bodies in a thread
+pool bounded by its host affinity. It ran on CPUs 4–23 and completed by 09:34:35
+UTC, without a build or guest. Native ELF is 153,380,904 bytes, mtime seconds
+1794811809; compiled ELF is 177,495,968 bytes, mtime 1794817702. Producer 1125
+uses kernel 8630c440b1. The read selection comes from the retained specialization
+package's source_origins record at inputs/usecases/specialization/specialized/
+package/entries.json (4,716,137 bytes, mtime seconds 1794510715). It is an older
+source-origin selection applied to current bodies, not a newly captured dynamic
+read call graph. Thirty-three names have separate symbols in both current
+images. The legacy fourteen-function fork selection is still a bounded subset,
+as fork-list.md explains.
+
+| Scope | Native instructions | Compiled instructions | Native frame stores / loads | Compiled frame stores / loads | Native / compiled summed frame bytes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Retained read-origin selection | 1808 | 2857 | 35 / 47 | 116 / 128 | 304 / 896 |
+| Legacy fork subset | 2287 | 3591 | 22 / 74 | 109 / 206 | 448 / 984 |
+| vfs_read within the read selection | 158 | 235 | 7 / 1 | 19 / 9 | 88 / 144 |
+| shmem_get_folio_gfp within the read selection | 366 | 547 | 8 / 21 | 18 / 53 | 56 / 128 |
+| shmem_file_read_iter within the read selection | 151 | 199 | 5 / 8 | 13 / 17 | 32 / 96 |
+| copy_process within the fork subset | 893 | 1158 | 13 / 45 | 52 / 142 | 88 / 176 |
+
+[Reported metrics](path-body-totals-20261116.csv) retain the image side explicitly.
+The full per-definition JSON remains at
+TREE/raw/attribution/20261116-symbol-load-optimization/path-bodies/stackuse.json.
+
+Conclusion: address/load encoding repairs leave substantial static frame
+traffic: 81 additional stores and 81 additional loads over this retained read
+selection, and 87 stores / 132 loads over the legacy fork subset. These are
+frame operands, including locals and ABI saves; they are not a count of
+allocator spills or their execution frequency. The frame-byte sum is not
+maximum stack depth. The reported instruction counts use ELF function sizes,
+include padding and unselected alternatives, and retain the existing textual
+classifier's limits. None of the observed differences is a per-site latency
+measurement or a whole-image coverage number.
+
+The historical vfs_read 116→181 report belongs to its earlier image pair;
+current 158→235 must not be subtracted from it as an optimization delta.
+Current application ratios are in the performance analysis; pinned process
+and syscall pairs 1132 remain separate. This CPU 4–23 host diagnostic overlaps
+1132's fork collection, so that collection also lacks an exclusive-host claim.
+No optional register-allocation or JIT change was applied on these observations.

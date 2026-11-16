@@ -1,0 +1,13 @@
+scope,subject,image,instructions,frame_stores,frame_loads,frame_bytes,with_frame_pointer
+retained_read_origins,total,native,1808,35,47,304,7
+retained_read_origins,total,aot,2857,116,128,896,33
+legacy_fork_subset,total,native,2287,22,74,448,8
+legacy_fork_subset,total,aot,3591,109,206,984,14
+retained_read_origins,vfs_read,native,158,7,1,88,0
+retained_read_origins,vfs_read,aot,235,19,9,144,1
+retained_read_origins,shmem_get_folio_gfp,native,366,8,21,56,1
+retained_read_origins,shmem_get_folio_gfp,aot,547,18,53,128,1
+retained_read_origins,shmem_file_read_iter,native,151,5,8,32,1
+retained_read_origins,shmem_file_read_iter,aot,199,13,17,96,1
+legacy_fork_subset,copy_process,native,893,13,45,88,1
+legacy_fork_subset,copy_process,aot,1158,52,142,176,1

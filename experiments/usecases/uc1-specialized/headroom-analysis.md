@@ -133,3 +133,35 @@ feature-disabled readiness passed, while allocator variants reduced only one
 static store on identical inputs. Address-model source/object controls are
 queued; elapsed savings remain unmeasured. The approved specialization still
 has to demonstrate its Native-first gain and correct selected/unselected files.
+
+## Current individually pinned isolation application thresholds, November 16
+
+Completed cohort 1130, published in
+[the performance analysis](../../perf/attribution/analysis.md), supplies a new
+current-image Native denominator. All ten pairs retain their installed image
+states and individually pinned vCPUs. Applying the same fixed-work formula
+to each median paired throughput cost gives:
+
+| Workload | Median cost C | Required saving from whole compiled elapsed time |
+| --- | ---: | ---: |
+| nginx | 1.130637 | More than 11.5543% |
+| Redis SET | 1.099860 | More than 9.0794% |
+| Redis GET | 1.094718 | More than 8.6523% |
+| SQLite updates | 1.018964 | More than 1.8611% |
+
+The thresholds use 1 - 1/C on the exact medians retained in the cohort;
+they are required gains, not measured specialization gains. They apply to
+a version starting from that whole compiled workload. A file-method-only
+version installed on Native needs its own generic timing. Different host
+exposure and individual placement preclude interpreting the change from
+cohort 883 as the isolated gain of the address-load fold. The old 64-byte
+pread shares and the earlier approximately 4.7% specialization result cannot
+supply these workloads' removable fractions.
+
+Current source-origin-selected body inspection still finds extra frame
+accesses; bodygrowth.md under codegen/e2-whole-chain records its bounded
+scope and full raw path. It does not convert a static instruction difference
+into a saved-time prediction. The sampled scalar encodings now execute
+correctly on the isolation Native base, but a per-file/per-process version
+beating this configuration's own Native and published live remains open.
+The approved benchmark setup and historical observations are unchanged.
