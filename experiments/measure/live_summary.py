@@ -94,9 +94,9 @@ def main():
             if not (folder/'run/during.txt.gz').is_file() or oracle not in read(folder/'run/during.txt.gz'):
                 mismatched.append(folder.name)
                 continue
-            if data['returncode']:
-                missing.append(folder.name)
-                continue
+            # A batch's own returncode is not a gate: the loader records each
+            # target's verdict and carries on past an object that fails to load
+            # (USECASE 33111e3a39), so the definitions it names are counted.
             if native_tests and (folder/'run/kselftest.txt.gz').is_file():
                 tests = dict(line.rsplit(' ', 1) for line in read(folder/'run/kselftest.txt.gz').decode().splitlines())
                 tests_differ['differ'] += sum(tests.get(name) != code for name, code in native_tests.items())

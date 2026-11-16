@@ -68,7 +68,9 @@ def main():
         plan = tree/config['source_run']/transaction/'image.tsv'
         label = plan.parent.name.removeprefix('work-')
         folder = out/'replay/runtime'/label
-        passed = healthy(folder, plan.read_text().splitlines())
+        # This proof asks whether the targets were actually replaced, so a
+        # target the loader answered without publishing does not pass it.
+        passed = healthy(folder, plan.read_text().splitlines(), require_publication=True)
         if passed:
             passed = gzip.decompress((folder/'run/during.txt.gz').read_bytes()) == oracle
         rows.append(dict(transaction=label, passed=int(passed), raw=str(out/'replay/runtime'/label)))

@@ -100,14 +100,28 @@ def batches(tree):
     return result
 
 
-def healthy(folder, lines):
-    # A transaction counts when its receipt reports success and names every
-    # published target once (the serial console can drop or repeat text).
+def healthy(folder, lines, require_publication=False):
+    # A transaction answers for each target in its plan when its receipt names
+    # every one of them once (the serial console can drop or repeat text) and
+    # reports no publication or restoration error. The loader carries on past an
+    # object that fails to load and records that object's own error, so a
+    # nonzero returncode with complete per-target answers is a finished batch,
+    # not one whose evidence is lost (USECASE 33111e3a39); the definitions it
+    # names keep their own verdicts. A caller that needs the targets actually
+    # replaced passes require_publication: then each planned target must have
+    # published and restored, not merely been answered.
     try:
         receipt = json.loads(gzip.decompress((folder/'run/transaction.json.gz').read_bytes()))
         names = [function['function'] for function in receipt['functions']]
-        return (receipt['returncode'] == 0 and receipt['publication_error'] == 0 and len(names) == len(set(names))
-                and {line.split('\t')[2] for line in lines} <= set(names))
+        if (receipt['publication_error'] or receipt.get('restoration_error')
+                or len(names) != len(set(names))
+                or not {line.split('\t')[2] for line in lines} <= set(names)):
+            return False
+        if not require_publication:
+            return True
+        from tools.eval.measure import publication_outcome
+        published = {row['function']: publication_outcome(row)[1] for row in receipt['functions']}
+        return all(published[line.split('\t')[2]]['value'] == 1 for line in lines)
     except (OSError, ValueError, KeyError):
         return False
 
@@ -388,16 +402,22 @@ def main():
                 receipt = json.loads(gzip.decompress((folder/label/'run/transaction.json.gz').read_bytes()))
             except (OSError, ValueError):
                 continue
-            if receipt['returncode']:
-                continue
+            # Every leaf keeps its own answers: a batch whose object failed to
+            # load still published and restored its healthy siblings, so its
+            # receipt is evidence for those definitions (USECASE 33111e3a39).
+            # The joined receipt reports the failures it saw.
             if joined is None:
                 joined = receipt
             else:
                 joined['functions'] += receipt['functions']
-                for key in ('linked_entries', 'restored_entries'):
-                    joined[key] += receipt[key]
-        joined['returncode'] = returncode
-        (folder/'run/transaction.json.gz').write_bytes(gzip.compress(json.dumps(joined).encode()))
+                for key in ('linked_entries', 'restored_entries', 'pipeline_bugs'):
+                    joined[key] = joined.get(key, 0) + receipt.get(key, 0)
+                for key in ('publication_error', 'restoration_error'):
+                    joined[key] = joined.get(key, 0) or receipt.get(key, 0)
+            returncode = returncode or receipt['returncode']
+        if joined is not None:
+            joined['returncode'] = returncode
+            (folder/'run/transaction.json.gz').write_bytes(gzip.compress(json.dumps(joined).encode()))
     print('live transaction complete', flush=True)
 
 

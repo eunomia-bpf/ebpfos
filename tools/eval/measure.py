@@ -399,6 +399,11 @@ def publication_outcome(row):
             cause = copy.get('reason') or 'missing_load_record'
         elif load.get('native_error'):
             cause = 'native_load_error:'+str(load['native_error'])
+        elif load.get('load_error'):
+            # The loader carries on past a failed object and records its own
+            # errno for that object's entries (USECASE 33111e3a39), so a
+            # sibling that loaded and restored keeps its evidence.
+            cause = 'load_error:'+str(load['load_error'])
         elif not load.get('program_id'):
             cause = 'missing_loaded_program_id'
         elif (copy.get('scope_record') or {}).get('source_copy', {}).get('candidate_only'):
@@ -467,21 +472,17 @@ def replacement_rows(spec, raw, arm, boot_command, definitions, live_root=None):
     if json.loads(read(baseline/'run-command.json.gz'))['image'] != native:
         raise ValueError('replacement oracle differs from the measured native image')
     receipt = json.loads(read(selected/'run/transaction.json.gz'))
-    transaction_error = ('replacement transaction failed: returncode='+str(receipt['returncode'])+
+    transaction_error = ('replacement transaction reported failures: returncode='+str(receipt['returncode'])+
         ', publication_error='+str(receipt.get('publication_error', 'unrecorded'))+
         ', restoration_error='+str(receipt.get('restoration_error', 'unrecorded'))+'; see '+str(selected)
         if receipt['returncode'] else '')
-    if transaction_error:
-        # Binding can fail before publication after every program was loaded.
-        # Preserve the failing copy's evidence and leave unattempted copies
-        # unknown; an aborted atomic transaction proves no complete replacement.
-        live = {}
-        for row in receipt['functions']:
-            _, outcome = publication_outcome(row)
-            live[row['function']] = dict(value='', cause=';'.join(filter(None,
-                (outcome['cause'], transaction_error))))
-        tiers = [dict(function=row['function'], tier='unknown') for row in definitions]
-        return tiers, live, transaction_error
+    # The loader now carries on past an object that fails to load: that
+    # object's entries name its own load error, and every healthy sibling in
+    # the same receipt keeps the publication and restoration it actually
+    # completed (USECASE 33111e3a39). So a nonzero returncode is not proof
+    # that the whole transaction is unknown; each definition's copies say
+    # what happened to it, and only a definition the receipt does not name is
+    # unknown. The workload still ran, so its output is compared either way.
     comparisons = []
     for folder in (baseline, selected):
         if read(folder/'run/launch.rc.gz').strip() != '0':
@@ -498,12 +499,15 @@ def replacement_rows(spec, raw, arm, boot_command, definitions, live_root=None):
     for row in receipt['functions']:
         published, outcome = publication_outcome(row)
         tiers[row['function']] = dict(row, tier=row['tier'] if published else 'unknown')
-        live[row['function']] = outcome
+        # The batch-level failure belongs on the rows it actually cost: a
+        # definition that published and restored keeps its own verdict.
+        live[row['function']] = dict(outcome, cause=';'.join(filter(None,
+            (outcome['cause'], '' if outcome['value'] == 1 else transaction_error))))
     # The runtime baseline is native Linux: definitions outside the actual
     # transaction keep their native body, without a compiler rejection claim.
     runtime_tiers = [tiers.get(row['function'], dict(function=row['function'], tier='native'))
                      for row in definitions]
-    return runtime_tiers, live, ''
+    return runtime_tiers, live, transaction_error
 
 
 def compare_stderr(config, raw, *, runtime=False):
@@ -649,7 +653,9 @@ def measure(config, output, raw, *, completed=None, resume=False, live_raw=None)
                 runtime['files'] = {**runtime.get('files', {}), **{'image/'+name: path for name, path in json.loads(read(runtime.pop('files_manifest'))).items()}}
             runtime_config = raw/'runtime.json'
             runtime_config.write_text(json.dumps(runtime, indent=2)+'\n')
-            runtime_status, runtime_error, runtime_tiers = 'failed', '', []
+            runtime_status, runtime_error = 'failed', ''
+            runtime_read, failures = False, []
+            runtime_tiers = []
             runtime_publications = []
             try:
                 run_step(raw, stage, command('tools.eval', dict(config=runtime_config, out=raw/'runtime'), 'image-workloads'), resume=resume)
@@ -658,17 +664,29 @@ def measure(config, output, raw, *, completed=None, resume=False, live_raw=None)
                 for cycle in range(cycles):
                     label = f'c{cycle:02d}-linked' if cycles > 1 else 'linked'
                     receipt = json.loads(read(raw/'runtime'/label/'tiers.json.gz'))
-                    if receipt['returncode']:
-                        raise RuntimeError('runtime transaction failed; see '+str(raw/'runtime'/label))
+                    # A loader that carries on past a failed object reports the
+                    # healthy entries' publication and restoration in the same
+                    # receipt; a nonzero aggregate returncode is a fact about
+                    # part of the transaction, not proof that all of it is
+                    # unknown (USECASE 33111e3a39).
+                    transaction = ('' if not receipt['returncode'] else
+                        'runtime transaction reported failures: returncode='+str(receipt['returncode'])+
+                        ', publication_error='+str(receipt.get('publication_error', 'unrecorded'))+
+                        ', restoration_error='+str(receipt.get('restoration_error', 'unrecorded'))+
+                        '; see '+str(raw/'runtime'/label))
+                    if transaction:
+                        failures.append(transaction)
                     cycle_live = {}
                     for row in receipt['functions']:
                         copies = [copy['load'] for copy in row['copies'] if 'load' in copy]
                         published = copies and all(copy.get('publication') and copy['publication']['published'] for copy in copies)
                         runtime_tiers.append(dict(row, tier=row['tier'] if published or row['tier'] == 'native' else 'unknown'))
-                        cycle_live[row['function']] = publication_outcome(row)[1]
+                        outcome = publication_outcome(row)[1]
+                        cycle_live[row['function']] = dict(outcome, cause=';'.join(filter(None,
+                            (outcome['cause'], '' if outcome['value'] == 1 else transaction))))
                     runtime_publications.append(cycle_live)
-                runtime_status = 'passed'
-            except (OSError, ValueError, RuntimeError) as failure:
+                    runtime_read = True
+            except (OSError, ValueError, RuntimeError, KeyError) as failure:
                 runtime_error = str(failure)
             runtime_live = {}
             for name in {name for cycle in runtime_publications for name in cycle}:
@@ -677,8 +695,13 @@ def measure(config, output, raw, *, completed=None, resume=False, live_raw=None)
                 runtime_live[name] = dict(value=1 if all(row['value'] == 1 for row in outcomes) else
                     0 if all(row['value'] == 0 for row in outcomes) else '',
                     cause=';'.join(dict.fromkeys(row['cause'] for row in outcomes if row['cause'])))
+            # The workload ran and the receipts were read, so each row keeps
+            # the evidence its own receipt holds; the stage status names the
+            # failures instead of blanking every row's evidence.
             runtime_rows = list(definition_rows(definitions, compiled, runtime_tiers, cause_rows(config),
-                                booted=runtime_status == 'passed', live=runtime_live))
+                                booted=runtime_read, live=runtime_live))
+            runtime_status = 'failed' if runtime_error or failures else 'passed'
+            runtime_error = '; '.join(filter(None, [runtime_error, *failures]))
             publish_measurement(dict(config, measurement_path='runtime'), report/'stages/runtime.csv', raw,
                                 runtime_rows, runtime_status, runtime_error, stage, definition_image, completed)
             if runtime_status != 'passed':
@@ -736,12 +759,13 @@ def measure(config, output, raw, *, completed=None, resume=False, live_raw=None)
         try:
             for path, arm in spec['arms'].items():
                 live_error, live_status, confirmed = '', 'passed', None
-                runtime_tiers = []
+                runtime_tiers, receipt_read = [], False
                 try:
                     evidence = dict(spec, outputs=spec.get(path+'_outputs', spec['outputs']))
                     runtime_tiers, confirmed, live_error = replacement_rows(evidence, raw, arm,
                         raw/'boot'/('00-native-command.json.gz' if path == 'runtime' else '00-aot-command.json.gz'),
                         native_definitions if path == 'runtime' else definitions, live_root)
+                    receipt_read = True
                     if live_error:
                         live_status = 'failed'
                 except (OSError, ValueError, RuntimeError, KeyError) as failure:
@@ -751,8 +775,10 @@ def measure(config, output, raw, *, completed=None, resume=False, live_raw=None)
                     confirmed = {row['function']: dict(value='', cause=live_error)
                                  for row in (native_definitions if path == 'runtime' else definitions)}
                 if path == 'runtime':
+                    # A receipt that was read carries per-definition evidence
+                    # even when part of its batch failed, so the rows keep it.
                     live_rows = list(definition_rows(native_definitions, compiled, runtime_tiers,
-                        cause_rows(config), booted=live_status == 'passed', live=confirmed))
+                        cause_rows(config), booted=receipt_read, live=confirmed))
                 else:
                     live = confirmed
                     live_rows = list(definition_rows(definitions, compiled, tiers,

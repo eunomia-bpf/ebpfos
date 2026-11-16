@@ -316,6 +316,60 @@ class Measurement(unittest.TestCase):
             self.assertEqual(receipt['status'],'passed')
             self.assertEqual(receipt['runtime_status'],'failed')
 
+    def test_mixed_runtime_receipt_keeps_the_healthy_siblings_evidence(self):
+        # The loader carries on past an object that fails to load and writes the
+        # healthy entries' publication and restoration into the same receipt
+        # (USECASE 33111e3a39). A nonzero aggregate returncode must not blank
+        # every row: the broken definition names its own errno, its restored
+        # sibling keeps its live number, and the stage says it failed.
+        with tempfile.TemporaryDirectory() as directory:
+            p=Path(directory);(p/'definitions.tsv').write_text('id\tfunction\n0\tf\n1\tg\n')
+            (p/'compilation.json').write_text(json.dumps([dict(function='f',stage='compiled'),
+                                                         dict(function='g',stage='compiled')]))
+            (p/'preparation.json').write_text(json.dumps(dict(inventory=[str(p/'definitions.tsv')])))
+            (p/'files.json').write_text(json.dumps({'object.o':'/source/body.o'}))
+            config=dict(staged=True,definitions_manifest=str(p/'preparation.json'),census=str(p),
+                native_vmlinux='native',runtime=dict(cycles=1,files_manifest=str(p/'files.json')))
+            scope=dict(source_copy=dict(holder='f',target='f',observed=True),
+                       source_copy_coverage=dict(required=[dict(holder='f',target='f')],gaps=[]))
+            healthy=dict(load=dict(target='f',program_id=3,target_btf_id=42,load_error=0,
+                target_binding=dict(error=0),
+                publication=dict(mechanism='entry_link',published=True,restored=True)),scope_record=scope)
+            broken=dict(load=dict(target='g',program_id=0,target_btf_id=0,load_error=-4001,
+                target_binding=None,publication=None),scope_record=None)
+            def step(raw,stage,*args,**kwargs):
+                if stage=='runtime':
+                    folder=raw/'runtime/linked';folder.mkdir(parents=True,exist_ok=True)
+                    receipt=dict(returncode=-4001,linked_entries=1,restored_entries=1,
+                        publication_attempted=True,publication_error=0,restoration_error=0,
+                        functions=[dict(function='f',tier='trusted',copies=[healthy]),
+                                   dict(function='g',tier='pipeline_bug',copies=[broken])])
+                    (folder/'tiers.json.gz').write_bytes(gzip.compress(json.dumps(receipt).encode()))
+            definitions=[dict(id='0',function='f'),dict(id='1',function='g')]
+            with patch.object(measure,'image_definitions',return_value=definitions), \
+                 patch.object(measure,'run_step',side_effect=step),patch.object(measure,'compare_stderr'):
+                self.assertEqual(measure.measure(config,p/'mixed.csv',p/'raw'),1)
+            rows=list(csv.DictReader((p/'mixed/stages/runtime.csv').open()))
+            summary={r['metric']:r['value'] for r in rows if r['record']=='summary'}
+            per_function={r['function']:r for r in rows if r['record']=='function'}
+            # One definition has no evidence, so the running total is
+            # unknown; the healthy sibling still counts on its own row.
+            self.assertEqual(summary['running_ebpf_runtime'],'')
+            self.assertEqual(per_function['f']['running_ebpf'],'1')
+            self.assertEqual(summary['live_replaceable'],'1')
+            self.assertEqual(summary['verified'],'')
+            self.assertEqual(per_function['f']['live_replaceable'],'1')
+            self.assertEqual(per_function['g']['live_replaceable'],'')
+            self.assertEqual(per_function['g']['tier'],'unknown')
+            self.assertIn('load_error:-4001',per_function['g']['live_cause'])
+            self.assertIn('returncode=-4001',per_function['g']['live_cause'])
+            self.assertNotIn('returncode=-4001',per_function['f']['live_cause'])
+            receipt=json.loads((p/'mixed/result.json').read_text())
+            self.assertEqual((receipt['status'],receipt['runtime_status']),('passed','failed'))
+            stage=json.loads((p/'mixed/stages/runtime/result.json').read_text())
+            self.assertEqual(stage['status'],'failed')
+            self.assertIn('returncode=-4001',stage['error'])
+
     def test_live_records_require_every_copy_restore_and_matching_outputs_and_images(self):
         # A retained transaction names functions, not reusable export ordinals.
         # The old ordinal now holds a different function after a config change.
@@ -434,7 +488,31 @@ class Measurement(unittest.TestCase):
             self.assertEqual(failed['f']['value'],'')
             self.assertIn('target_binding_error:-2',failed['f']['cause'])
             self.assertIn('missing_publication_record',failed['f']['cause'])
-            self.assertTrue(all(row['tier']=='unknown' for row in failed_tiers))
+            # A definition with no copy record under a reported failure has no
+            # evidence; the runtime baseline of a definition the transaction
+            # never named is still its native body.
+            self.assertEqual([row['tier'] for row in failed_tiers],['unknown','native'])
+            # The loader carries on past a failed object and keeps its healthy
+            # siblings' answers in one mixed receipt (USECASE 33111e3a39).
+            receipt.update(returncode=-4001,publication_error=0,restoration_error=0)
+            receipt['functions']=[
+                dict(function='f',tier='pipeline_bug',copies=covered([dict(load=dict(
+                    target='f',program_id=0,target_btf_id=0,load_error=-4001,publication=None))])),
+                dict(function='g',tier='trusted',copies=covered([dict(load=dict(load,target='g'))]))]
+            put('live/aot-view/run/transaction.json.gz',receipt)
+            mixed_args=(*args[:4],[dict(id='f',function='f'),dict(id='g',function='g'),
+                                   dict(id='n',function='n')])
+            mixed_tiers,mixed,error=measure.replacement_rows(*mixed_args)
+            self.assertIn('returncode=-4001',error)
+            self.assertEqual({row['function']:row['tier'] for row in mixed_tiers},
+                             {'f':'unknown','g':'trusted','n':'native'})
+            self.assertEqual(mixed['g']['value'],1)
+            self.assertEqual(mixed['f']['value'],'')
+            # The batch-level failure lands on the definition it cost, and the
+            # restored sibling keeps its own verdict without it.
+            self.assertIn('load_error:-4001',mixed['f']['cause'])
+            self.assertIn('returncode=-4001',mixed['f']['cause'])
+            self.assertNotIn('returncode=-4001',mixed['g']['cause'])
             receipt['returncode']=0
             put('live/aot-view/run/transaction.json.gz',receipt)
             put('live/aot-view/run/during.stderr.gz',b'workload warning')
