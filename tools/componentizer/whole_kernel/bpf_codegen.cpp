@@ -478,7 +478,7 @@ int main(int argc,char **argv) {
  ebpfos::materializeBooleanResults(*module);
  SmallString<256> pendingPath;int outputDescriptor;
  sys::fs::file_status outputStatus;
- auto statusError=sys::fs::symlink_status(outputPath,outputStatus);
+ auto statusError=sys::fs::status(outputPath,outputStatus,false);
  // Caller-owned descriptor links, devices and pipes remain streams. Named
  // regular files are the publication boundary and use atomic replacement.
  bool streamOutput=outputPath=="-" || (!statusError && !sys::fs::is_regular_file(outputStatus));
