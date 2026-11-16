@@ -1,6 +1,12 @@
 # PERF uses the shared tree runner; these targets do not rebuild Source.
 # MAKEFILES=$PWD/experiments/perf/attribution/perf.mk is read before tree.mk.
 PERF_RUN ?= $(shell date -u +%Y%m%dT%H%M%SZ)
+.PHONY: perf-realtime-trace-report
+perf-realtime-trace-report:
+	@status=0; \
+	 taskset -c 4-23 $(PYTHON) experiments/perf/realtime/run.py --tree $(T) --run $(PERF_RUN) --pilot-image native trace-report > $(T)/raw/realtime/$(PERF_RUN)/00-native/latency-context-deadline.json & native=$$!; \
+	 taskset -c 4-23 $(PYTHON) experiments/perf/realtime/run.py --tree $(T) --run $(PERF_RUN) --pilot-image aot trace-report > $(T)/raw/realtime/$(PERF_RUN)/00-aot/latency-context-deadline.json & aot=$$!; \
+	 wait $$native || status=$$?; wait $$aot || status=$$?; exit $$status
 .PHONY: perf-koperation-rebinding
 perf-koperation-rebinding:
 	EBPFOS_IMAGE_LINK_TREE=$(T) PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q --guest --kernel-image=$(T)/inputs/native.bzImage --guest-results=$(T)/raw/koperation-rebinding/$(PERF_RUN) runtime/tests/test_image_tiers_kvm.py::test_koperation_names_relocate_against_each_running_image

@@ -273,7 +273,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Separate native body-entry evidence from entries into containing callers. | [native_coverage.py](../runtime/measure/native_coverage.py) |
 | Userspace integrity workload held across native entry publications. | [native_pressure.c](../runtime/measure/native_pressure.c) |
 | Userspace callers for functional coverage across native entry switches. | [native_subsystems.c](../runtime/measure/native_subsystems.c) |
-| Prepare existing tracefs event diagnostics, retain per-CPU buffer statistics and stream function entries or timestamped events without retaining every line in memory. | [native_trace.py](../runtime/measure/native_trace.py) |
+| Prepare existing tracefs event diagnostics, retain per-CPU buffer statistics and stream function entries or timestamped events without retaining every line in memory; keep the largest observed timer-deadline and wakeup-to-run delays as separate samples. | [native_trace.py](../runtime/measure/native_trace.py) |
 | Provide null result.bpf implementation; entry points `program`, `load_leaf`, `load_forward`. | [null_result.bpf.c](../runtime/measure/null_result.bpf.c) |
 | Provide null result body compiler interfaces. | [null_result_body.h](../runtime/measure/null_result_body.h) |
 | Provide null result native implementation; entry points `show`, `open_probe`. | [null_result_native.c](../runtime/measure/null_result_native.c) |

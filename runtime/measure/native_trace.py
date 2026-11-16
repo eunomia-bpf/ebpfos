@@ -69,7 +69,7 @@ def wakeup_context(path, comm, *, priority=None):
     evidence from an instrumented run, not a bound or admission decision.
     """
     timers, active, pending, resumed = {}, {}, {}, {}
-    markers, worst, wakeups, runs = [], None, 0, 0
+    markers, worst, worst_deadline, wakeups, runs, deadlines = [], None, None, 0, 0, 0
     for row in events(path):
         fields = dict(re.findall(r'(\w+)=([^\s]+)', row['detail']))
         kind, cpu = row['event'], row['cpu']
@@ -106,12 +106,18 @@ def wakeup_context(path, comm, *, priority=None):
                 runs += 1
                 if worst is None or record['wakeup_to_run_us'] > worst['wakeup_to_run_us']:
                     worst = record
+                delay = record['timer_deadline_delay_us']
+                if delay is not None:
+                    deadlines += 1
+                    if worst_deadline is None or delay > worst_deadline['timer_deadline_delay_us']:
+                        worst_deadline = record
         elif 'hit latency threshold (' in row['detail']:
             match = re.search(r'hit latency threshold \((\d+) > (\d+)\)', row['detail'])
             markers.append(dict(marker=row, latency_us=int(match[1]),
                                 trigger_us=int(match[2]), cycle=resumed.get(row['pid'])))
     return dict(comm=comm, priority=priority, retained_wakeups=wakeups, matched_reschedules=runs,
-                worst_wakeup_to_run=worst, overrun_markers=markers,
+                worst_wakeup_to_run=worst, matched_deadlines=deadlines,
+                worst_timer_deadline_delay=worst_deadline, overrun_markers=markers,
                 buffer_entries=list(buffer_counts(path)),
                 scope='instrumented retained event correlation; missing events are not zero delay')
 
