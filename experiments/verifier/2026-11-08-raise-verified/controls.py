@@ -107,7 +107,8 @@ def aot_lifetime(tree, output):
 
 
 def assembly_group(tree, output, report, baseline, opcode, requires=None, reprepare=False, prepared=None,
-                   memory_mib=2048, load_jobs=0, native_family=None, diagnostic=None, collect_only=False):
+                   memory_mib=2048, load_jobs=0, native_family=None, diagnostic=None, collect_only=False,
+                   baseline_cohort=False):
     """Reverify a complete source-opcode family using retained prepared objects."""
     from tools.aot.prepare import pool_labels
     output.mkdir(parents=True, exist_ok=True)
@@ -129,6 +130,8 @@ def assembly_group(tree, output, report, baseline, opcode, requires=None, reprep
             if (present and (opcodes=={'*'} or row['status']=='decoded' and complete) and
                 (not required or present & required)):
                 selected.add(row['function'])
+    if baseline_cohort:
+        selected.intersection_update(before)
     if diagnostic:
         selected={name for name in selected if before.get(name,{}).get('first_diagnostic')==diagnostic}
     if not selected:
@@ -156,7 +159,7 @@ def assembly_group(tree, output, report, baseline, opcode, requires=None, reprep
     pools = pool_labels(subset, json.loads(pool_source.read_text()), source_files=files)
     (output/'pools.json').write_text(json.dumps(pools)+'\n')
     (output/'cohort.json').write_text(json.dumps(dict(opcode=opcode, requires=requires, source=str(report),
-        native_family=native_family,diagnostic=diagnostic,
+        native_family=native_family,diagnostic=diagnostic,baseline_cohort=baseline_cohort,
         selected_definitions=len(selected), prepared_entries=len(lines)), indent=2)+'\n')
     if native_family:
         # One focused family batch uses the same export/collector as every
@@ -1112,6 +1115,7 @@ def main():
     parser.add_argument('--assembly-native-family', help='actual instruction-record family for a whole-definition census batch')
     parser.add_argument('--assembly-diagnostic', help='recorded first refusal to isolate within that family')
     parser.add_argument('--assembly-collect-only', action='store_true', help='summarize saved whole-definition verdict rows without another load')
+    parser.add_argument('--assembly-baseline-cohort', action='store_true', help='repeat the baseline cohort including its previously accepted definitions')
     parser.add_argument('--kops-controls', action='store_true')
     parser.add_argument('--kops-family', choices=('ud2','percpu','preserving','lea','rmw','percpu_indirect','percpu_rmw','alternatives','literals','architectural','msr_fault','flags','arithmetic','ports','exchange','conditions','literal_binding','bits','thunks','cpu','port_partial','descriptor','absolute_gs','stack_barrier','store','load','typed_exchange','half_rmw','readonly','fault_read','fault_write','strings'), default='ud2')
     args = parser.parse_args()
@@ -1132,7 +1136,7 @@ def main():
                        args.baseline.resolve(),args.assembly_opcode,args.assembly_requires,args.assembly_reprepare,
                        args.assembly_prepared.resolve() if args.assembly_prepared else None,
                        args.assembly_memory_mib,args.assembly_load_jobs,args.assembly_native_family,args.assembly_diagnostic,
-                       args.assembly_collect_only)
+                       args.assembly_collect_only,args.assembly_baseline_cohort)
         return
     if args.kops_controls:
         kops_controls(args.tree.resolve(),args.output.resolve(),args.kops_family)

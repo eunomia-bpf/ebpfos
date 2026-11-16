@@ -33,6 +33,7 @@ kops-definition-subset:
 	  --baseline $(KOPS_COMPARE_BASELINE) $(if $(KOPS_DIAGNOSTIC),--assembly-diagnostic "$(KOPS_DIAGNOSTIC)") \
 	  $(if $(KOPS_REPREPARE),--assembly-reprepare) \
 	  $(if $(KOPS_COLLECT_ONLY),--assembly-collect-only) \
+	  $(if $(KOPS_BASELINE_COHORT),--assembly-baseline-cohort) \
 	  --assembly-prepared $(T)/inputs/prepared/export --assembly-memory-mib $(or $(KOPS_MEMORY_MIB),2048) \
 	  --assembly-load-jobs $(or $(KOPS_LOAD_JOBS),2) --output $(RAW)/kops-definition-subset-$(KOPS_RUN)
 
