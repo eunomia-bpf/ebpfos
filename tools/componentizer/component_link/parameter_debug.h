@@ -61,8 +61,8 @@ inline bool parameterTypeMatches(llvm::DIType *type, llvm::Type *valueType,
 // source prototypes. Retain whole-value source descriptions where available.
 // A promoted integer with no source parameter identity has its exact LLVM bit
 // type; it conveys no native enum identity or pointer authority. Public
-// callables may opt in only when every physical input has a whole source
-// binding; Clang can omit an empty record argument from their source ABI too.
+// callables may opt in to the same projection after extraction removes their
+// private linkage. Pointer inputs still need a whole source description.
 inline bool normalizePrivateParameters(llvm::Function &function,
                                        PointerSourceDescriptions *pointers = nullptr,
                                        bool allowPublicWholeValues = false) {
@@ -78,6 +78,7 @@ inline bool normalizePrivateParameters(llvm::Function &function,
   SmallVector<DILocalVariable *> parameters(function.arg_size(), nullptr);
   DenseMap<DILocalVariable *, Argument *> identities;
   bool conflict = false;
+  bool entryPrefix = true;
   auto observe = [&](DILocalVariable *variable, DIExpression *expression, Value *value) {
     auto *argument = dyn_cast_or_null<Argument>(value);
     // Clang's unsigned i1-to-byte description is the same whole bool value;
@@ -86,21 +87,28 @@ inline bool normalizePrivateParameters(llvm::Function &function,
         dwarf::DW_OP_LLVM_convert, 8, dwarf::DW_ATE_unsigned, dwarf::DW_OP_stack_value};
     bool boolValue = argument && argument->getType()->isIntegerTy(1) &&
         expression->getElements() == ArrayRef<uint64_t>(boolean);
-    if (!argument || argument->getParent() != &function || !variable->getArg() ||
+    // IPO can replace a source record argument with its fields. A pointer
+    // field may survive only as an entry-local debug value, while the original
+    // formal is undef. Retain that exact pointee type without making the local
+    // variable a source formal or transferring its annotations to another slot.
+    bool localPointer = argument && argument->getType()->isPointerTy() && entryPrefix;
+    if (!argument || argument->getParent() != &function || (!variable->getArg() && !localPointer) ||
         variable->getScope() != scope || (expression->getNumElements() && !boolValue)) return;
     auto [found, inserted] = identities.try_emplace(variable, argument);
     if (!inserted && found->second != argument) conflict = true;
     auto *&previous = parameters[argument->getArgNo()];
     if (previous && previous->getType() != variable->getType()) conflict = true;
-    if (!previous) previous = variable;
+    if (!previous || (!previous->getArg() && variable->getArg())) previous = variable;
   };
   for (Instruction &instruction : instructions(function)) {
+    entryPrefix &= instruction.getParent() == &function.getEntryBlock();
     if (auto *value = dyn_cast<DbgValueInst>(&instruction))
       if (value->getNumVariableLocationOps() == 1)
         observe(value->getVariable(), value->getExpression(), value->getValue());
     for (DPValue &value : instruction.getDbgValueRange())
       if (value.isDbgValue() && value.getNumVariableLocationOps() == 1)
         observe(value.getVariable(), value.getExpression(), value.getVariableLocationOp(0));
+    if (!isa<DbgInfoIntrinsic>(instruction)) entryPrefix = false;
   }
   if (conflict) return false;
   auto matches = [&](DIType *type, Type *valueType) {
@@ -145,13 +153,14 @@ inline bool normalizePrivateParameters(llvm::Function &function,
     auto *type = variable ? variable->getType() : nullptr;
     if (variable && !matches(type, argument.getType())) return false;
     if (!variable) {
-      if (!privateCallable) return false;
       auto *integer = dyn_cast<IntegerType>(argument.getType());
       if (integer && integer->getBitWidth() <= 64) promoted.push_back(argument.getArgNo());
       else if (pointers && (type = pointers->incoming(argument)))
         promotedPointers.push_back(argument.getArgNo());
       else return false;
     }
+    if (variable && !variable->getArg())
+      promotedPointers.push_back(argument.getArgNo());
     types.push_back(type);
   }
   // Every pointer still requires an identified, matching source description:

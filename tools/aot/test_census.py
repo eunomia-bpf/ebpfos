@@ -801,6 +801,59 @@ long boot(long a, long b, long c, long d, long e, long f) {
         subprocess.run(['llvm-extract-18', '--func=boot', path, '-o', tmp_path/(label+'.root.bc')], check=True)
     subprocess.run(['llvm-diff-18', tmp_path/'pruned.root.bc', tmp_path/'projected.root.bc'], check=True)
 
+    # IPO splits a source record into a pointer field and raw scalar bits.
+    # Extraction exports the root, but only an entry-local debug value retains
+    # the pointer field's type. Its original source signature remains separate.
+    promoted = tmp_path/'promoted.ll'
+    promoted.write_text('''
+target datalayout = "e-p:64:64-i64:64-n8:16:32:64-S128"
+target triple = "bpf"
+declare void @llvm.dbg.value(metadata, metadata, metadata)
+define dso_local i64 @promoted(ptr %field, i32 %bits, ptr %state, i64 %x, i64 %y, i64 %z) !dbg !4 {
+  call void @llvm.dbg.value(metadata ptr undef, metadata !12, metadata !DIExpression()), !dbg !11
+  call void @llvm.dbg.value(metadata ptr %state, metadata !13, metadata !DIExpression()), !dbg !11
+  call void @llvm.dbg.value(metadata i64 %x, metadata !14, metadata !DIExpression()), !dbg !11
+  call void @llvm.dbg.value(metadata i64 %y, metadata !15, metadata !DIExpression()), !dbg !11
+  call void @llvm.dbg.value(metadata i64 %z, metadata !16, metadata !DIExpression()), !dbg !11
+  call void @llvm.dbg.value(metadata ptr %field, metadata !17, metadata !DIExpression()), !dbg !11
+  %sum = add i64 %x, %z, !dbg !11
+  ret i64 %sum, !dbg !11
+}
+!llvm.dbg.cu = !{!0}
+!llvm.module.flags = !{!2}
+!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: "control", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug)
+!1 = !DIFile(filename: "promoted.c", directory: ".")
+!2 = !{i32 2, !"Debug Info Version", i32 3}
+!4 = distinct !DISubprogram(name: "promoted", scope: !1, file: !1, line: 1, type: !5, scopeLine: 1, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !0, retainedNodes: !18)
+!5 = !DISubroutineType(types: !6)
+!6 = !{!7, !8, !8, !7, !7, !7}
+!7 = !DIBasicType(name: "unsigned long", size: 64, encoding: DW_ATE_unsigned)
+!8 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !9, size: 64)
+!9 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: "source_record", file: !1, line: 1, size: 64, elements: !10)
+!10 = !{}
+!11 = !DILocation(line: 1, column: 1, scope: !4)
+!12 = !DILocalVariable(name: "record", arg: 1, scope: !4, file: !1, line: 1, type: !8)
+!13 = !DILocalVariable(name: "state", arg: 2, scope: !4, file: !1, line: 1, type: !8)
+!14 = !DILocalVariable(name: "x", arg: 3, scope: !4, file: !1, line: 1, type: !7)
+!15 = !DILocalVariable(name: "y", arg: 4, scope: !4, file: !1, line: 1, type: !7)
+!16 = !DILocalVariable(name: "z", arg: 5, scope: !4, file: !1, line: 1, type: !7)
+!17 = !DILocalVariable(name: "field", scope: !4, file: !1, line: 1, type: !8)
+!18 = !{!12, !13, !14, !15, !16, !17}
+''')
+    physical = tmp_path/'physical.bc'
+    subprocess.run([build('../aot/census_unit.cpp'), promoted, 'promoted', physical], check=True)
+    actual = subprocess.check_output(['llvm-dis-18', physical, '-o', '-'], text=True)
+    scope = re.search(r'!DISubprogram\(name: "promoted".*?type: !([0-9]+)', actual).group(1)
+    types = re.search(r'!'+scope+r' = !DISubroutineType\(types: !([0-9]+)', actual).group(1)
+    assert len(re.search(r'!'+types+r' = !\{([^}]+)\}', actual).group(1).split(',')) == 7
+    assert '!ebpfos.source.value-abi' in actual and '__ebpfos_bits32' in actual
+    assert re.search(r'!DILocalVariable\(name: "field", scope:', actual)
+    assert re.search(r'!DILocalVariable\(name: "state", arg: 3,', actual)
+    assert re.search(r'!DILocalVariable\(name: "z", arg: 6,', actual)
+    for label, path in [('promoted', promoted), ('physical', physical)]:
+        subprocess.run(['llvm-extract-18', '--func=promoted', path, '-o', tmp_path/(label+'.root.bc')], check=True)
+    subprocess.run(['llvm-diff-18', tmp_path/'promoted.root.bc', tmp_path/'physical.root.bc'], check=True)
+
     # A retained scalar ksym must regain its original record description
     # after the matching image becomes available, including unwrapped VARs.
     source = tmp_path/'native-record.c'
