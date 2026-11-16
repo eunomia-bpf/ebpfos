@@ -59,7 +59,7 @@ def trace_text(path):
     with ExitStack() as stack:
         stream = stack.enter_context(gzip.open(path, 'rb'))
         if str(path).endswith('.trace.gz.gz'):
-            stream = stack.enter_context(gzip.GzipFile(fileobj=stream))
+            stream = stack.enter_context(gzip.GzipFile(fileobj=stream, mode='rb'))
         yield stack.enter_context(io.TextIOWrapper(stream, encoding='utf-8'))
 
 
