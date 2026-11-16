@@ -51,6 +51,20 @@ completes in 14,506 seconds, with peak aggregate PSS 9,050,470,400 bytes under
 the admitted 15 GiB budget. That is recovery of the producer, not an additional
 verifier-admission count.
 
+KOPS's November 16 Lean check separates address-space failure from resident
+memory exhaustion. Job 840 actually receives 12 GiB yet fails thread creation
+below 1 GiB PSS. Job 842 traces 179 successful clones despite `-j 2`, ending
+at an 8 MiB MAP_STACK allocation returning ENOMEM. The sizes of transient
+mapped regions do not establish peak virtual memory. Lean's official
+`Elab.async=false` option bounds declaration scheduling separately from the
+parallel import pool: job 843 checks the unchanged graph successfully under
+the same actual 12 GiB, with 871,166,976 bytes peak sampled PSS. NumericAddress
+takes 56.765 seconds; six modules are newly checked and 156 reused. The
+[KOPS report](../../experiments/verifier/2026-11-08-raise-verified/kops/analysis.md)
+retains both failures, the complete axiom log and the conditional model scope.
+This recovery changes scheduling, not statements, trust settings, kernel
+semantics or normal-verifier admission.
+
 The [November4 retained-runtime batch](../../experiments/aot/runtime-rungs/retained-components/analysis.md#recheck-available-memory-for-each-actual-component-compile-2026-11-04)
 shows that an initial memory check does not cover heavy compiler jobs started
 hours later. Its linker receives SIGKILL while cgroup OOM counters are present;
