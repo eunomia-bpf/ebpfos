@@ -79,8 +79,10 @@ def test_record_readers(tmp_path):
     # Census reads an x86 relocatable Native object. Reuse the same C/BTF
     # fixture rather than passing its BPF object as a Native ELF.
     native_object, native_btf = tmp_path/'native-x86.o', tmp_path/'fixture-types.btf'
-    subprocess.run(['clang-18', '-O1', '-g', '-c', native, '-o', native_object], check=True)
-    subprocess.run(['llvm-objcopy-18', '--dump-section', '.BTF='+str(native_btf), obj], check=True)
+    transport = tmp_path/'census-types.o'
+    subprocess.run(['clang-18', '-O1', '-g', '-c', source, '-o', native_object], check=True)
+    subprocess.run([*common, '-c', source, '-o', transport], check=True)
+    subprocess.run(['llvm-objcopy-18', '--dump-section', '.BTF='+str(native_btf), transport], check=True)
     subprocess.run(['llvm-objcopy-18', '--add-section', '.BTF='+str(native_btf), native_object], check=True)
     compiled = tmp_path/'census-units'
     (compiled/'0').mkdir(parents=True)
@@ -93,6 +95,9 @@ def test_record_readers(tmp_path):
                    object_arguments=toolchain.path('btf-types.so'))
     packaged = subprocess.check_output(['llvm-dis-18', census/'0/load.bc', '-o', '-'], text=True)
     assert 'arg:untrusted' in packaged
+    nominal = next(line for line in packaged.splitlines()
+                   if line.startswith('define ') and '@scalar.clone(' in line)
+    assert '"ebpfos.inferred.read.object"' in nominal, nominal
     entry, = json.loads((census/'entries.json').read_text())
     assert entry['program'] == 'scalar.clone' and entry['tier'] == 'auto'
     assert b'arg:untrusted' in Path(entry['object']).read_bytes()
