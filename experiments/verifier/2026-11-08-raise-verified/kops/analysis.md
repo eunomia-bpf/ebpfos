@@ -3781,3 +3781,25 @@ The next subset reparses the same selected retained LLVM into the canonical
 prepared tree against that Native, then loads all current 190 R12 failures.
 The source compilation remains 740, distinct from a future official matched
 Source/image census.
+
+813 completes the in-place Native update at 04:40:59 UTC in 642 seconds.
+Its 12 GiB queue budget holds: sampled aggregate PSS peaks at 6,479,104,000
+bytes. This is a build result; execution of the repaired verifier still
+requires a real guest load.
+
+814 ends at 04:47:16 with status 137 before any guest starts. Its 8 GiB
+aggregate budget was exceeded (sampled PSS 8,603,692,032 bytes). The focused
+packager discovered provider dependencies and entered units.mk; the newer
+Native linked IR invalidated src/index.json, triggering full Source
+extraction with sixteen workers. Its report plan is empty. This supplies
+neither a verifier refusal nor a repaired-definition verdict. Raw outputs,
+including partial preparation and extraction, remain in the persistent tree.
+
+The independent VERIFIED package job 815 already owns that same Source and
+prepared update. The next focused load therefore follows 815 and reads its
+canonical export directly, without another preparation request. Selection
+still intersects the actual Source 740 UD2 records with the 190 baseline
+R12 failures. Its resulting cohort must state the current package inputs;
+it cannot support an unchanged-compiled-input causal comparison if the
+provider refresh changed those inputs. Official six-number measurement
+definitions remain unchanged. No further whole-definition gain is claimed.

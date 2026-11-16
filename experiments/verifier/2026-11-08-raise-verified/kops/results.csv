@@ -277,3 +277,5 @@ c8d24aad1,will-809,UD2_whole_definition_census_baseline,,,,,,,1,FAILEDexperiment
 c8d24aad1,will-810,UD2_whole_definition_census_baseline,,,,,,,26,PASS205planned205actualnormalwholedefinitionloads;2baselineverified203rejected190R12readfail;notnewgain;Source740canonicalpreparedunchanged
 12816872d,will-811,KOperation_proof_helper_object_build,,,,,,,11,PASS4changedNativeobjectscompiledinonetree;retainedkcflags;noNativeimageupdate;peak783492KiB;KVMafterpending
 c8d24aad1,will-812,UD2_subset_summary_scope,,,,,,,3,PASSrecollect205retainednormalrows;2baselineverified203rejected190R12;fullcensusunselectedrootsremovedfromfocusedcomparison;noKVMreplay;measurementdefinitionsunchanged
+12816872d,will-813,Native_proof_helper_repair_build,,,,,,,642,PASSsoleNativeincrementalupdate;12GiBbudget;peakPSS6479104000bytes;noAOTimage;executionpending
+12816872d,will-814,UD2_whole_definition_reprepare,,,,,,,377,FAILED137aggregate8GiBbudgetexceeded;peakPSS8603692032bytes;providerMakeTriggeredFullSourceExtraction;noguest;noverdict;rawretained
