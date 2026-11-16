@@ -64,10 +64,8 @@ def symbols(path):
 
 
 def scan(path, functions):
-    table, out = symbols(path), {}
-    for name in functions:
-        if name not in table:
-            continue
+    table = symbols(path)
+    def one(name):
         start, size = table[name]
         text = subprocess.check_output(
             ['llvm-objdump-18', '-d', '--no-show-raw-insn',
@@ -101,10 +99,11 @@ def scan(path, functions):
             if adjust and mnemonic == 'subq':
                 value = int(adjust.group(0).split('$')[1].split(',')[0], 16)
                 frame = max(frame, value)
-        out[name] = dict(instructions=len(rows), bytes=size, frame_bytes=frame,
-                         frame_pointer=frame_pointer, frame_stores=stores,
-                         frame_loads=loads)
-    return out
+        return name, dict(instructions=len(rows), bytes=size, frame_bytes=frame,
+                          frame_pointer=frame_pointer, frame_stores=stores,
+                          frame_loads=loads)
+    with ThreadPoolExecutor(max_workers=len(os.sched_getaffinity(0))) as pool:
+        return dict(pool.map(one, (name for name in functions if name in table)))
 
 
 def mir_body(text, function, phase):
