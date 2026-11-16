@@ -4617,3 +4617,24 @@ metadata priority test; it adds no KVM execution or definition verdict to the
 already published 857/858 table. No further guest replay is required by this
 metadata-only priority correction. Native39f and the sole prepared tree stay
 available for the owner's next census.
+
+### 2026-11-16: scalar MOV entry-coordinate composition
+
+Question: do the existing generated register reader and writer compose into
+the complete reference MOV transition over one coherent entry register bank,
+including SP materialization, widths, high bytes and source/destination aliases?
+Setup: source 1874dd281f, pinned kprog 1c76020b, Lean 4.19.0, one shared
+formal build and NativeLinkRelocation module, 4 GiB job budget. There is no
+guest execution or Native/prepared-image writer in this formal step.
+
+| Job | Result | Seconds |
+| --- | --- | ---: |
+| 861 | failure at record-update lambda syntax, line 519 | 52 |
+
+861 parses the register-read theorem but fails the full transition statement.
+The error recovery prints sorryAx for that statement; it is not an admitted
+proof. Preserve the raw log and module/memory tables. The next patch changes
+only lambda parentheses and will be checked before reporting any new theorem.
+This conditional entry model leaves concrete C/BPF entry/frame correspondence,
+private/helper effects and memory authority open; semantic definition labels
+remain trusted and the normal-load census counts are unchanged.
