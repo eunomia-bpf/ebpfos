@@ -380,6 +380,11 @@ kops-ud2-contexts:
 	  --ud2-contexts $(KOPS_OPERATION_INPUTS) --output $(RAW)/kops-ud2-contexts-$(KOPS_RUN)
 
 .PHONY: kops-family-dispositions
+.PHONY: kops-call-contexts
+kops-call-contexts:
+	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
+	  --call-contexts $(KOPS_OPERATION_INPUTS) --output $(RAW)/kops-call-contexts-$(KOPS_RUN)
+
 kops-family-dispositions:
 	$(PYTHON) -m tools.eval.whole_image.kprog \
 	  --operation-family $(KOPS_OPERATION_INPUTS) \

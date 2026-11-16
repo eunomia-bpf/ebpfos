@@ -471,6 +471,91 @@ def ud2_contexts(tree, inputs, output, jobs):
     print(json.dumps(receipt),flush=True)
 
 
+def call_contexts(tree, inputs, output, jobs):
+    """Report actual call bindings through the upstream target-BTF bridge.
+
+    BTF supplies a C signature, not an assembly calling convention or a
+    callee-effect proof. Every resulting definition therefore stays trusted.
+    """
+    from tools.aot.link import write_tiers
+    encoder = encoder_module()
+    sys.path.insert(0, str(PREFIX/'kprog'))
+    from kernel_function_abi import KernelTypes
+    selected = [row for page in sorted(inputs.glob('records*.csv'))
+                for row in csv.DictReader(page.open())
+                if 'call' in row['machine_mnemonics'].split('; ')]
+
+    def parse(row):
+        instructions = encoder.parse_asm_text((inputs/row['id']/(row['offset']+'.asm')).read_text())
+        return row, instructions
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        parsed = list(pool.map(parse, selected))
+    names = sorted({insn.reloc_symbol for _, instructions in parsed for insn in instructions
+                    if insn.mnemonic == 'call' and insn.reloc_symbol})
+
+    def signature(name):
+        types = KernelTypes(tree/'inputs/native.vmlinux')
+        try:
+            return name, dict(signature=types.function(name, False), error='')
+        except (ValueError, OSError) as error:
+            return name, dict(signature=None, error=str(error))
+        finally:
+            types.close()
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        signatures = dict(pool.map(signature, names))
+    records, targets, definitions = [], {}, {}
+    for row, instructions in parsed:
+        addresses = {insn.addr for insn in instructions} | {instructions[-1].end_addr}
+        for insn in instructions:
+            if insn.mnemonic != 'call':
+                continue
+            target = insn.reloc_symbol or ''
+            info = signatures.get(target, dict(signature=None, error='no relocated target'))
+            signature = info['signature']
+            statement, error = '', info['error']
+            if signature is not None:
+                insn = copy.deepcopy(insn)
+                insn.kernel_function = signature
+                try:
+                    lines = []
+                    encoder.append_branch_or_ret(lines, insn, addresses, next_addr=insn.end_addr)
+                    statement = '\n'.join(lines)
+                except (ValueError, KeyError, NotImplementedError) as failure:
+                    error = str(failure)
+            status = ('typed_bridge_rendered' if statement else
+                      'typed_bridge_unavailable' if signature is not None else 'target_signature_unavailable')
+            records.append(dict(id=row['id'], function=row['function'], offset=row['offset'],
+                                instruction=insn.addr, target=target, status=status,
+                                reason=error or ('target BTF signature absent' if signature is None else ''),
+                                label='trusted'))
+            key = (row['id'], row['function'])
+            definitions.setdefault(key, set()).add(status)
+            group = targets.setdefault(target, dict(owners=set(), calls=0, status=status))
+            group['owners'].add(key)
+            group['calls'] += 1
+            if statement:
+                signatures[target]['statement'] = statement
+    output.mkdir(parents=True, exist_ok=True)
+    write_tiers(output/'calls.csv', records,
+                fieldnames=['id','function','offset','instruction','target','status','reason','label'])
+    write_tiers(output/'definitions.csv', [dict(id=identifier,function=name,statuses='; '.join(sorted(statuses)),
+                                               label='trusted')
+                                         for (identifier,name),statuses in sorted(definitions.items())],
+                fieldnames=['id','function','statuses','label'])
+    write_tiers(output/'targets.csv', [dict(target=name,definitions=len(group['owners']),
+                                           calls=group['calls'],status=group['status'])
+                                     for name,group in sorted(targets.items(),
+                                         key=lambda item:(-len(item[1]['owners']),item[0]))],
+                fieldnames=['target','definitions','calls','status'])
+    (output/'signatures.json').write_text(json.dumps(signatures,indent=2)+'\n')
+    receipt = dict(records=len(selected), calls=len(records), definitions=len(definitions),
+                   targets=len(targets), statuses=dict(Counter(row['status'] for row in records)),
+                   native=str(tree/'inputs/native.vmlinux'), inputs=str(inputs), kprog_commit=COMMIT,
+                   scope='target-BTF signature and upstream bridge rendering; actual call ABI, effects and normal-load verdict remain separate')
+    (output/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
+    print(json.dumps(receipt),flush=True)
+
+
 def install_one(entry, archives):
     target = PREFIX / entry['path']
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -611,11 +696,15 @@ def main():
     parser.add_argument('--fault-observations', type=Path, help='actual UD2 records for a complete kprog model load')
     parser.add_argument('--fault-fragment', action='store_true', help='use the operand-free opcode wrapper without entry-state observers')
     parser.add_argument('--ud2-contexts', type=Path, help='actual UD2 records for Linux bug-table context reporting')
+    parser.add_argument('--call-contexts', type=Path, help='actual CALL records for upstream target-BTF bridge reporting')
     parser.add_argument('--formal-targets', nargs='+', help='upstream ISA model theorem modules and their imports')
     parser.add_argument('--output', type=Path)
     parser.add_argument('--family')
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
     args = parser.parse_args()
+    if args.call_contexts:
+        call_contexts(args.tree,args.call_contexts,args.output,args.jobs)
+        return
     if args.ud2_contexts:
         ud2_contexts(args.tree,args.ud2_contexts,args.output,args.jobs)
         return
