@@ -270,7 +270,6 @@ def linked_operation_inputs(tree, inputs, output, jobs, *, repair=None, empty_st
 def operation_observations(tree, inputs, output, *, family='mov-gs'):
     """Compare observed instruction bytes with the unmodified kprog statement."""
     from tools.aot.elf import ELF
-    from tools.kvm_guest import guest
     encoder = encoder_module()
     path = PREFIX/'kprog/fidelity/generate.py'
     sys.path.insert(0, str(path.parent))
@@ -391,6 +390,18 @@ def operation_observations(tree, inputs, output, *, family='mov-gs'):
     (build/'segment.S').write_text('\n'.join(assembly)+'\n')
     (output/'forms.json').write_text(json.dumps(metadata, indent=2)+'\n')
     (output/'unavailable.json').write_text(json.dumps(unavailable, indent=2)+'\n')
+    run_operation_observer(tree,output,subject=family)
+    print(json.dumps(dict(forms=len(metadata), records=sum(len(row['owners']) for row in metadata),
+                          result=('LEA code-address relation agrees' if family == 'lea-code' else
+                                  'LEA GPR observations agree' if family == 'lea' else
+                                  'GS=0 agrees; GS=32 differs from unmodified kprog'),
+                          scope='concrete GPR observations, not a universal KOperation proof')), flush=True)
+
+
+def run_operation_observer(tree,output,*,subject):
+    """Compile the shared observation fixture and retain its real guest run."""
+    from tools.kvm_guest import guest
+    build = tree/'build/tools/kprog'
     source = Path(__file__).resolve().parents[3]/'experiments/verifier/2026-11-08-raise-verified/kops_segment_controls.c'
     command = ['cc', '-O1', '-static', '-I'+str(build), '-I'+str(PREFIX/'vendor/libbpf/src'),
                '-I'+str(PREFIX/'vendor/libbpf/include/uapi'), str(source), str(build/'segment.S'),
@@ -403,12 +414,53 @@ def operation_observations(tree, inputs, output, *, family='mov-gs'):
           'run', memory_mib=2048, cpus=4, timeout_seconds=180)
     status = gzip.decompress((output/'run/check.rc.gz').read_bytes()).decode().strip()
     if status != '0':
-        raise RuntimeError(family+' observation control failed: '+status)
-    print(json.dumps(dict(forms=len(metadata), records=sum(len(row['owners']) for row in metadata),
-                          result=('LEA code-address relation agrees' if family == 'lea-code' else
-                                  'LEA GPR observations agree' if family == 'lea' else
-                                  'GS=0 agrees; GS=32 differs from unmodified kprog'),
-                          scope='concrete GPR observations, not a universal KOperation proof')), flush=True)
+        raise RuntimeError(subject+' observation control failed: '+status)
+
+
+def lea_boundary_observations(tree,output):
+    """Observe hardware against the canonical seven-byte LEA post-state."""
+    from tools.aot.export import csv_rows
+    path = PREFIX/'kprog/fidelity/generate.py'
+    spec = importlib.util.spec_from_file_location('kprog_fidelity',path)
+    fidelity = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(fidelity)
+    build = tree/'build/tools/kprog'
+    build.mkdir(parents=True,exist_ok=True)
+    output.mkdir(parents=True,exist_ok=True)
+    code = [f'#include "{PREFIX}/kprog/fidelity/driver.h"',
+            f'#include "{PREFIX}/kprog/x86/x86_sim_local_bpf.h"',
+            'extern uint64_t native_stack_base;',
+            'struct kprog_code_relation {unsigned reg;uint64_t token;const unsigned char *address;};']
+    assembly,metadata = ['.intel_syntax noprefix','.text'],[]
+    for dst in range(16):
+        for displacement in (-2**31,-1,0,1,2**31-1):
+            index = len(metadata)
+            octets = bytes((0x48+4*(dst//8),0x8d,5+8*(dst%8)))+displacement.to_bytes(4,'little',signed=True)
+            body = '.byte '+','.join(str(byte) for byte in octets)
+            wrapper = fidelity.native_wrapper('x86',index,body)
+            # The upstream observer captures flags before this epilogue.
+            # Restore the host C ABI's DF without changing the observation.
+            assembly.append(wrapper.removesuffix('\nret')+'\ncld\nret')
+            code += [f'extern void native_{index}(struct state *);',f'extern unsigned char native_next_{index};',
+                     f'static void sim_{index}(struct state *s) {{',
+                     f's->r[{dst}]=(uint64_t)(uintptr_t)&native_next_{index}+(uint64_t)(int64_t)({displacement}LL)'+
+                     ('-native_stack_base;' if dst==4 else ';'),'}']
+            metadata.append(dict(form=index,destination=dst,displacement=displacement,native_bytes=list(octets)))
+    code += ['const struct form forms[] = {']
+    code += [f'{{"","",native_{i},sim_{i},0,64,0,4,0,0}},' for i in range(len(metadata))]
+    code += ['};','const unsigned form_count=sizeof(forms)/sizeof(forms[0]);',
+             f'const struct kprog_code_relation code_relations[{len(metadata)}] = {{0}};']
+    assembly.append('.section .note.GNU-stack,"",@progbits')
+    (build/'kprog-operations.h').write_text('\n'.join(code)+'\n')
+    (build/'segment.S').write_text('\n'.join(assembly)+'\n')
+    (output/'forms.json').write_text(json.dumps(metadata,indent=2)+'\n')
+    run_operation_observer(tree,output,subject='canonical LEA RIP boundary')
+    rows = list(csv_rows(output/'run/check.csv.gz'))
+    receipt = dict(forms=len(metadata),cases=sum(int(row['cases']) for row in rows),
+        mismatches=sum(int(row['mismatches']) for row in rows),kprog_commit=COMMIT,
+        scope='bounded hardware observations against the canonical LEA post-state; GPRs/flags/modeled XMM0 and private stack; observer RSP is relative to entry base; no whole-definition or object-authority proof')
+    (output/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
+    print(json.dumps(receipt),flush=True)
 
 
 def operation_family(inputs, output, family=None, proof=None, linked=None, additional_proofs=()):
@@ -1053,6 +1105,7 @@ def main():
     parser.add_argument('--segment-observations', type=Path, help='retained actual record translations')
     parser.add_argument('--lea-observations', type=Path, help='retained actual LEA record translations')
     parser.add_argument('--lea-code-observations', type=Path, help='retained LEA records for their code-address relation')
+    parser.add_argument('--lea-boundary-observations', action='store_true', help='hardware controls for all RIP64 destinations and displacement boundaries')
     parser.add_argument('--operation-family', type=Path, help='actual record inventory for a per-definition proof table')
     parser.add_argument('--proof-results', type=Path, help='retained complete kprog model load results')
     parser.add_argument('--proof-linked-inputs', type=Path, help='retained full proof-link results for per-definition dispositions')
@@ -1073,6 +1126,9 @@ def main():
     parser.add_argument('--family')
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
     args = parser.parse_args()
+    if args.lea_boundary_observations:
+        lea_boundary_observations(args.tree,args.output)
+        return
     if args.lea_relocation_contexts:
         lea_relocation_contexts(args.lea_relocation_contexts,args.output,args.jobs,args.formal_results)
         return

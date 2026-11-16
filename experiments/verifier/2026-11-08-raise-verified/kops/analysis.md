@@ -3468,8 +3468,8 @@ and reuse its canonical X86 decoder, signed-relocation equation and existing
 interpreter or ordinary-code verifier rule is introduced. The theorems cover
 all 16 destination GPRs and every 32-bit displacement; decoding produces
 `PC + 7 + signExtend(displacement)`. Under the existing signed-range premise,
-the relocated destination equals its target. The complete state theorem
-preserves flags, vector state, memory, permissions and ordered effects, apart
+the relocated destination equals its target. The complete canonical-model state theorem
+preserves flags, modeled XMM0, memory, permissions and ordered effects, apart
 from the specified destination GPR and next PC. Logical code/object tokens
 still need their existing representation relation, and target object authority,
 lifetime, runtime patching and compound-record composition remain separate.

@@ -383,6 +383,11 @@ kops-lea-model:
 .PHONY: kops-call-model
 .PHONY: kops-lea-relocation-model
 .PHONY: kops-lea-relocation-contexts
+.PHONY: kops-lea-boundary-observations
+kops-lea-boundary-observations:
+	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --lea-boundary-observations \
+	  --output $(RAW)/kops-lea-boundary-observations-$(KOPS_RUN)
+
 kops-lea-relocation-contexts:
 	$(PYTHON) -m tools.eval.whole_image.kprog --jobs $(JOBS) \
 	  --lea-relocation-contexts $(KOPS_OPERATION_INPUTS) --formal-results $(KOPS_LEA_MODEL) \

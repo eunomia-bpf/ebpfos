@@ -31,6 +31,11 @@ int main(void)
 						(uintptr_t)(memory + 8);
 				native.r[4] = 0; /* Observer's private, unused architectural SP. */
 				native.flags = 0x202;
+				if (forms[form].mode == 4) {
+					native.flags |= (UINT64_C(0x9e3779b97f4a7c15) * sample) & 0xcd5;
+					memcpy(native.vec, memory, sizeof(native.vec));
+					memcpy(native.stack, memory + 2, sizeof(native.stack));
+				}
 				sim = native;
 				if (syscall(SYS_arch_prctl, ARCH_SET_GS, (unsigned long)gs))
 					return 2;
@@ -48,6 +53,8 @@ int main(void)
 							related = 0;
 					relation_cases += related;
 					mismatches += !related;
+				} else if (forms[form].mode == 4) {
+					mismatches += memcmp(&native, &sim, sizeof(native)) != 0;
 				} else {
 					mismatches += memcmp(native.r, sim.r, sizeof(native.r)) != 0;
 				}
