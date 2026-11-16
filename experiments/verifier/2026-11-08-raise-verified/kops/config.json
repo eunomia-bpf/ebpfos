@@ -73,6 +73,14 @@
     "stack_tagged_register_adapter_source": "770cc935b4",
     "stack_tagged_register_adapter_output": "raw/kops-register-observations-stack-tagged-register-aliases-20261116",
     "stack_tagged_register_adapter_status": "passed",
+    "stack_release_model_job": 865,
+    "stack_release_model_source": "e8809ee2b6",
+    "stack_release_model_output": "raw/kops-call-model-existing-stack-release-model-20261116",
+    "stack_lifetime_incompatible_oracle_job": 864,
+    "stack_lifetime_oracle_sources": [
+      "kprog/formal/oracles/test_x86_mov_route_host.c",
+      "kprog/formal/oracles/test_invocation_stack_host.c"
+    ],
     "scalar_register_adapter_observations": "raw/kops-register-observations-scalar-register-adapter-20261116",
     "control_abi_budget12_job": 840,
     "control_abi_budget12_replaces": 838,

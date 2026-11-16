@@ -4677,3 +4677,24 @@ source-entry certification, private-stack release, helper effects, authority
 and whole-definition correspondence remain separate. All semantic labels stay
 trusted; there is no image build, trusted retry, whole-configuration count or
 normal-load verdict added by this control. All raw outputs remain in the tree.
+
+### 2026-11-16: existing upstream stack lifetime controls
+
+Question: do the pinned C adapter's stack release, byte preservation and
+provenance invalidation agree with the already existing upstream controls?
+Use the existing KVM observation transport and canonical shared tool build,
+compiling the selected upstream sources concurrently. No new oracle or model
+is introduced. Native39f remains fixed; the ordinary image/package is untouched.
+
+864 fails before a guest starts, in three seconds, source 21a1f5817f.
+The MOV-route fixture compiles; test_stack_output_lifetime_host.c references
+X86_SIM_L_HELPER_WRITE_ARG_PTR, which the pinned current header no longer
+defines. Preserve the link failure and raw build logs. This is an incompatible
+upstream test, not a verifier rejection or execution verdict. Do not restore
+a removed production check to make that fixture link. The existing
+current-interface test_invocation_stack_host.c covers allocated/released and
+below-SP bytes, alias boundaries and pointer-fact invalidation; use it with
+the MOV-route fixture in the next scoped run. The failed output fixture stays
+recorded as incompatible and contributes no pass. The separate existing
+X86RemainingTokenO2 module is being checked for its universal release model;
+its result is pending, as is any KVM lifetime result.
