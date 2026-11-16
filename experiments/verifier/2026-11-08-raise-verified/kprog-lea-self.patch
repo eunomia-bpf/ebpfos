@@ -1,0 +1,48 @@
+--- a/kprog/tv/NativeLinkRelocation.lean
++++ b/kprog/tv/NativeLinkRelocation.lean
+@@ -173,6 +173,45 @@
+ #print axioms lea_handler_after_decode
+ #print axioms lea_full_frame
+ 
++/-- In-place base-plus-signed-byte LEA. RSP/R12 use the architectural SIB
++encoding; every other register uses ModRM plus the displacement byte. -/
++def leaSelfRex (dst : X86.Register) : Byte := BitVec.ofNat 8 (0x48+5*(dst.val/8))
++def leaSelfModrm (dst : X86.Register) : Byte := BitVec.ofNat 8 (0x40+9*(dst.val%8))
++def leaSelfNext (dst : X86.Register) (s : X86.State) : Word :=
++  s.pc+(if dst.val%8=4 then (5#64) else (4#64))
++def leaSelfBytes (dst : X86.Register) (displacement : Byte) : Array Byte :=
++  if dst.val%8=4 then #[leaSelfRex dst,0x8d,leaSelfModrm dst,0x24,displacement]
++  else #[leaSelfRex dst,0x8d,leaSelfModrm dst,displacement]
++
++set_option maxHeartbeats 4000000 in
++theorem lea_self_decode (s : X86.State) (dst : X86.Register) (displacement : Byte) :
++    X86.decode (leaSelfBytes dst displacement) s =
++      .ok (.lea .w64 dst (s.gpr dst+displacement.signExtend 64) (leaSelfNext dst s)) := by
++  rcases dst with ⟨reg,bounded⟩
++  have cases : reg=0 ∨ reg=1 ∨ reg=2 ∨ reg=3 ∨ reg=4 ∨ reg=5 ∨ reg=6 ∨ reg=7 ∨
++      reg=8 ∨ reg=9 ∨ reg=10 ∨ reg=11 ∨ reg=12 ∨ reg=13 ∨ reg=14 ∨ reg=15 := by omega
++  rcases cases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
++  all_goals unfold leaSelfBytes leaSelfRex leaSelfModrm leaSelfNext
++  all_goals canonical_x86_decode
++
++theorem lea_self_handler_refines (s : X86.State) (dst : X86.Register) (displacement : Byte) :
++    KProgFormal.Refinement.X86Lea.handlerStep .w64 dst (s.gpr dst)
++      (displacement.signExtend 64) false 0 0 (leaSelfNext dst s) s =
++      X86.step (.lea .w64 dst (s.gpr dst+displacement.signExtend 64) (leaSelfNext dst s)) s := by
++  simpa [KProgFormal.Refinement.X86Lea.address] using
++    KProgFormal.Refinement.X86Lea.step_refines .w64 dst (s.gpr dst)
++      (displacement.signExtend 64) false 0 0 (leaSelfNext dst s) s
++
++theorem lea_self_full_frame (s : X86.State) (dst : X86.Register) (displacement : Byte) :
++    X86.step (.lea .w64 dst (s.gpr dst+displacement.signExtend 64) (leaSelfNext dst s)) s =
++      ⟨{s with gpr := fun r => if r=dst then s.gpr dst+displacement.signExtend 64 else s.gpr r,
++        pc := leaSelfNext dst s},[],none⟩ := by
++  rfl
++
++#print axioms lea_self_decode
++#print axioms lea_self_handler_refines
++#print axioms lea_self_full_frame
++
+ end KProgTV.NativeLinkRelocation
+ #print axioms KProgTV.NativeLinkRelocation.checked_rel32_target
+ #print axioms KProgTV.NativeLinkRelocation.decode_call_bytes

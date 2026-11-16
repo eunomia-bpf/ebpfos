@@ -382,6 +382,15 @@ kops-lea-model:
 .PHONY: kops-ud2-model
 .PHONY: kops-call-model
 .PHONY: kops-lea-relocation-model
+.PHONY: kops-lea-self-model
+kops-lea-self-model:
+	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) --lean-threads 1 \
+	  --formal-targets tv:NativeLinkRelocation \
+	  --formal-patches experiments/verifier/2026-11-08-raise-verified/kprog-lea-relocation.patch \
+	    experiments/verifier/2026-11-08-raise-verified/kprog-lea-relocation-assoc.patch \
+	    experiments/verifier/2026-11-08-raise-verified/kprog-lea-self.patch \
+	  --output $(RAW)/kops-lea-self-model-$(KOPS_RUN)
+
 .PHONY: kops-lea-relocation-contexts
 .PHONY: kops-lea-boundary-observations
 kops-lea-boundary-observations:
