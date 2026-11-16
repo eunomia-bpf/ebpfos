@@ -6,8 +6,11 @@ perf-m10-object-input-test:
 	$(PYTHON) -m tools.toolchain btf-types.so --output $(T)/compiler/types.so
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q tools/componentizer/whole_kernel/test_record_readers.py::test_record_readers
 .PHONY: perf-m10-input-versions
+PERF_SOURCE_ENTRIES ?= $(PERF_SOURCE_COMPONENT)/entries.json
+PERF_INPUT_TRANSFORM ?= agent:native-object-inputs
+PERF_INPUT_SCRIPT ?= experiments/perf/attribution/native-object-inputs.json
 perf-m10-input-versions:
-	EBPFOS_TYPE_BTF=$(T)/inputs/native.vmlinux $(PYTHON) experiments/usecases/component-composition/version.py --tree $(T) --entries $(PERF_SOURCE_COMPONENT)/entries.json --transform agent:native-object-inputs --script experiments/perf/attribution/native-object-inputs.json --out $(T)/raw/attribution/$(PERF_RUN)/input-versions
+	EBPFOS_TYPE_BTF=$(T)/inputs/native.vmlinux $(PYTHON) experiments/usecases/component-composition/version.py --tree $(T) --entries $(PERF_SOURCE_ENTRIES) --transform $(PERF_INPUT_TRANSFORM) --script $(PERF_INPUT_SCRIPT) --out $(T)/raw/attribution/$(PERF_RUN)/input-versions
 .PHONY: perf-m10-native-inputs
 perf-m10-native-inputs:
 	$(PYTHON) -m tools.toolchain btf-types.so --output $(T)/compiler/types.so

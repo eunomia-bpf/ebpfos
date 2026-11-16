@@ -1,0 +1,10 @@
+[
+  [
+    "opt-18",
+    "-load-pass-plugin={tree}/compiler/types.so",
+    "-passes=ebpfos-btf-native-object-descriptions,function(early-cse<memssa>),verify",
+    "{input}",
+    "-o",
+    "{output}"
+  ]
+]
