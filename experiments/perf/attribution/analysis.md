@@ -1500,3 +1500,83 @@ the verifier owner: an x86-specific relaxation of the already admitted
 source-address route needs its own memory/fault-path proof; no alignment
 fact or kernel change was made here. The last normal component controls,
 the actual composed transaction and all paired workload ratios are unchanged.
+
+## Source address and native stack relaxations, 2026-11-16
+
+Question: can the existing component memory model retain Native x86 atomic
+alignment and source stack indexing without introducing a numeric heap-field
+invariant or changing executed instructions? The coordinator's 17:38 UTC
+directive assigns these verifier relaxations directly to USECASE. It
+supersedes the earlier ownership deferral recorded above. The six measurement
+definitions, benchmark setup and frozen design are unchanged.
+
+The x86 component route already admits SCALAR_VALUE addresses marked
+address_word. Kernel commit 50f7247260 makes check_ptr_alignment keep native
+unaligned word semantics for that route, including atomic accesses which
+previously requested strict alignment once. Stack/spill alignment and other
+pointer models retain their existing handling. The operation itself is not
+rewritten and no alignment fact is fabricated.
+
+Kernel de0d65f50a adds the source stack relaxation, refined in 38f6d6d231 and
+0c3197ad88. It applies only to privileged components with a declared native
+frame and to variable indices that previously failed the existing unbounded
+offset test. Already bounded indices retain precise slot handling. The
+relaxation assumes the original Native source obeys its array bounds; it
+does not prove the heap field's range. Abstract tracking covers the declared
+physical frame, with variable writes conservatively invalidating possibly
+aliased slot facts through the existing write machinery. Variable reads
+lose precise slot facts, and full-word scalar reads use the component's
+existing source-address model. Constant offsets retain spill tracking, and
+the frame is identified before a load can replace its address register.
+No source pointer mask, range guard, field32 hint or verifier-directed
+instruction rewrite is introduced. This is a conditional source memory
+model, not a new proof of arbitrary C array safety.
+
+Setup: the existing installed isolation Native base is used for the refusal
+controls, with four vCPUs and 2 GiB guest memory. Both controls use the existing
+native_call_check driver and native_call_entry fixture, normal component
+loads and no trusted fallback. The positive mode requests 256 executions per
+admitted fixture. Atomic fixtures allocate 32 bytes in a disposable guest,
+use an unaligned offset within one cache line, and check both successful and
+failed compare-exchanges, final contents and neighboring bytes. The stack
+fixture writes a bounded actual index and reloads it through volatile global
+storage, losing its verifier range; an otherwise identical ordinary BPF arm
+omits the native frame declaration. The actual two M10 components remain
+retained inputs, not copies of source or another build tree.
+
+| Control | Job | Observed result |
+| --- | --- | --- |
+| 32/64-bit scalar-address atomics on installed Native | 1233 | Both normal loads reject at atomic instruction 46, error -13, misaligned sizes 4 and 8; baseline test passes |
+| Initial 64-bit stack-index fixture | 1234 | Both loads reject earlier during pointer arithmetic, error -22; diagnostic retained, replaced by the source-width control |
+| 32-bit source-width stack-index fixture | 1237 | Both normal loads reject at variable stack write 24, error -13; baseline test passes |
+| Canonical LLVM verifier subset | 1236 / 1238 | Existing Kbuild tree compiles in 16 / 10 seconds; no image installation or kernel execution |
+| Shared pair rebuild and normal verification | 1239 | Queued after CONFIGS reader 1222; positive execution and both actual component verdicts remain pending |
+
+The initial subset target accidentally selected host GCC and changed only
+the persistent build configuration, leaving installed images and the frozen
+configuration input intact. Job 1235 is retained as a noncanonical diagnostic.
+The existing tools.aot.build module now supports focused Kbuild targets via
+--object, using the same configuration restoration, LLVM, frontend plugins
+and compiler flags as the next Native build. Job 1236 restores the canonical
+Clang full-LTO configuration and compiles successfully; job 1238 confirms
+the bounded-index refinement. The final frame-capture fix is committed and
+pushed and will compile in the queued rebuild. Source/model control results
+and raw locations are in source-model-results.csv. Requested revisions are
+labeled as requested; these subset receipts do not establish an independently
+captured runtime revision.
+
+Before the priority directive, the existing effect-field-writes tool gained
+a bounded parallel adapter over the active Native frontend manifest. Smoke
+job 1232 deliberately includes a missing input plus retained pid and
+pid_namespace units. The missing optimizer returns 1, while both valid units
+finish optimizer and analysis with status 0; the batch returns failure after
+continuing. The diagnostic declares complete_image=0 and read_promotions=0.
+The full source-writer scan was not launched after the priority change. This
+does not close writers, aliases or publication, and supplies no field bound.
+
+Conclusion: both observed refusal classes now have committed generic
+relaxations and matching baseline controls. Positive admission/execution on
+the rebuilt kernel remains unestablished. CORE's actual composition still
+stands at one verified and three trusted components until its composed
+transaction is rerun. Existing paired workload ratios and the unachieved
+positive specialization threshold are unchanged.
