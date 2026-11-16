@@ -681,6 +681,37 @@ def test_boot_body_and_native_call_survive_packaging(tmp_path):
     # source declaration has no DISubprogram (the whole-image crash case).
     from tools import toolchain
     from tools.componentizer.btf.btf_report import read_btf
+    # Original option B facts from independent packaged units must survive
+    # parallel generation, and relocation must retain their candidate scope.
+    from runtime.link.source_proposal import original_facts
+    from tools.aot.bind_koperations import relocate
+    original_entries = []
+    for name in ('only_a', 'only_b'):
+        folder = tmp_path/name
+        folder.mkdir()
+        source = folder/'source.c'
+        source.write_text('int common(int *p) { return *p; }\n'+
+                          'int '+name+'(int *p) { return *p; }\n')
+        subprocess.run(['clang-18', '-target', 'bpf', '-O1', '-g', '-emit-llvm',
+                        '-c', source, '-o', folder/'load.bc'], check=True)
+        original_entries.append(dict(object=str(folder/'program.o')))
+    facts = original_facts(original_entries, toolchain.path('bpf-codegen'),
+                           tmp_path/'original-facts', jobs=2)
+    recorded = json.loads(facts.read_text())['functions']
+    assert set(recorded) == {'common', 'only_a', 'only_b'}
+    assert all(paths == ['arg0:p'] for paths in recorded.values()), recorded
+    candidate = tmp_path/'candidate.c'
+    candidate.write_text('int only_a(int *p, int *q) {\n int a = *p;\n return a + *q;\n}\n')
+    unit, emitted, rebound = (tmp_path/name for name in ('candidate.bc', 'candidate.o', 'rebound.o'))
+    subprocess.run(['clang-18', '-target', 'bpf', '-O1', '-g', '-emit-llvm', '-c',
+                    candidate, '-o', unit], check=True)
+    option = '--source-invariants-from='+str(facts)
+    subprocess.run([toolchain.path('bpf-codegen'), option, unit, '-o', emitted], check=True)
+    relocate(emitted, rebound, {}, ir=unit, codegen=toolchain.path('bpf-codegen'),
+             pool_namespace='source-scope', codegen_options=(option,))
+    for obj in (emitted, rebound):
+        assert b'source:unchecked:' in obj.read_bytes()
+    assert 'arg1:q' not in recorded['only_a']
     varargs=tmp_path/'varargs.c'
     varargs.write_text('extern long variadic(void *,...);\n'
         'long arity_entry(void *p){return variadic(p)+variadic(p,7L)+'

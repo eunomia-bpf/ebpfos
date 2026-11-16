@@ -105,7 +105,13 @@ def build(tree, out, path, names, candidate_text, label):
     # they are packaged once. Preparing them again wrote a 47-byte stub with
     # the right symbol and no body, and that is what the loader refused
     # (measured 2026-11-12). The package directory is out/'prepared'.
-    entries = compile_proposal(tree, recipe, names, work, overlay=overlay, source=source)
+    entries = compile_proposal(tree, recipe, names, work, overlay=overlay, source=source,
+        original=label != 'baseline',
+        codegen_options=('--source-invariants',) if label == 'baseline' else None)
+    # Relocation re-emits LLVM rather than editing BPF instructions. Carry
+    # the exact same original-source scope through that second emission.
+    source_options = (() if label == 'baseline' else
+        ('--source-invariants-from='+str(work/'original/facts/option-b-facts.json'),))
     # Each unit's emitted object carries unresolved constant pools; binding
     # them is what turns program.o into a loadable body. Without it the
     # packaged object is a 124-byte stub with LBB labels and no function
@@ -140,7 +146,8 @@ def build(tree, out, path, names, candidate_text, label):
                                    census=tree/'compiler/census-unit',
                                    ids=tree/'compiler/koperation-ids')
         relocate(emitted, relocated, bindings, codegen=tree/'compiler/bpf-codegen',
-                 pool_namespace=emitted.parent.name)
+                 pool_namespace=emitted.parent.name, source_invariants=label == 'baseline',
+                 codegen_options=source_options)
         out_o = emitted.parent/'bound.o'
         present = pool(relocated, out_o, emitted.parent/'constants.o')
         bound.append({**{key: value for key, value in entry.items() if key != 'constant_pool'},

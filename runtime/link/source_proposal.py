@@ -16,8 +16,42 @@ import sys
 from tools.aot.outputs import point, write_if_changed
 from tools.componentizer.native_set.compile_original_unit import frontend_command
 from runtime.native.native_entries import source_type_command
+from tools.common import thread_map
+from runtime.link.pipeline import run
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def original_facts(entries, codegen, out, *, jobs=None):
+    """Retain every original unit's option B facts before merging its copies.
+
+    Parallel emitters must not all truncate one facts file. A private copy's
+    field path is available only when every original copy describes it.
+    """
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    loads = sorted({Path(entry['object']).parent/'load.bc' for entry in entries})
+
+    def one(item):
+        index, load = item
+        folder = out/str(index)
+        folder.mkdir(exist_ok=True)
+        facts = folder/'facts.json'
+        run(folder, 'facts', [str(codegen), '--source-invariant-facts='+str(facts), str(load)])
+        return json.loads(facts.read_text())['functions']
+
+    functions = {}
+    with thread_map(one, list(enumerate(loads)), jobs=jobs or os.cpu_count() or 1) as results:
+        for copies in results:
+            for name, paths in copies.items():
+                if name in functions:
+                    functions[name].intersection_update(paths)
+                else:
+                    functions[name] = set(paths)
+    facts = out/'option-b-facts.json'
+    write_if_changed(facts, json.dumps(dict(functions={name: sorted(paths)
+        for name, paths in sorted(functions.items())}))+chr(10))
+    return facts
 
 
 def prepare(tree, recipe, functions, out, *, source=None, overlay=None, targets=None,
@@ -30,10 +64,9 @@ def prepare(tree, recipe, functions, out, *, source=None, overlay=None, targets=
     if codegen_options is None:
         codegen_options = ('--source-invariants',) if source is None and bitcode is None else ()
     if original and source is not None:
-        facts = out/'original'/'option-b-facts.json'
-        prepare(tree, recipe, functions, out/'original', targets=targets, overlay=overlay,
-                direct_call_closure=direct_call_closure,
-                codegen_options=('--source-invariants', '--source-invariant-facts='+str(facts)))
+        entries = prepare(tree, recipe, functions, out/'original', targets=targets,
+                direct_call_closure=direct_call_closure, codegen_options=('--source-invariants',))
+        facts = original_facts(entries, tree/'compiler/bpf-codegen', out/'original/facts')
         codegen_options = ('--source-invariants-from='+str(facts),)
     build, compiler, inputs = tree/'build', tree/'compiler', tree/'inputs'
     out.mkdir(parents=True, exist_ok=True)
