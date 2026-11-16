@@ -1,6 +1,7 @@
 --- a/kprog/tv/NativeLinkRelocation.lean
 +++ b/kprog/tv/NativeLinkRelocation.lean
 @@ -144,8 +144,10 @@
+     X86.decode (leaBytes dst displacement) s =
        .ok (.lea .w64 dst target (s.pc+(7#64))) := by
    have reached := checked_rel32_target (s.pc+(2#64)) target displacement accepted
 +  have advance : (s.pc+(2#64))+(5#64)=s.pc+(7#64) :=
