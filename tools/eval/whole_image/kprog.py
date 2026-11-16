@@ -313,30 +313,34 @@ def operation_family(inputs, output, family=None, proof=None):
     ranking = list(csv.DictReader((inputs/'family-ranking.csv').open()))
     family = family or ranking[0]['mnemonic']
     model = json.loads((proof/'receipt.json').read_text()) if proof is not None else None
-    refused = (model is not None and model['family'] == family and model['rows'] and
+    refused = (model is not None and model['rows'] and
                all(row['tier'] == 'rejected' for row in model['rows']))
     model_reasons = ('; '.join(sorted({row.get('rejection') or row['verified_error']
                                       for row in model['rows']})) if refused else '')
     definitions = {}
     for page in sorted(inputs.glob('records*.csv')):
         for row in csv.DictReader(page.open()):
-            if family not in row['machine_mnemonics'].split('; '):
+            families = row['machine_mnemonics'].split('; ')
+            if family != '*' and family not in families:
                 continue
-            entry = definitions.setdefault((row['id'], row['function']), dict(records=0, reasons=set()))
-            entry['records'] += 1
-            if row['status'] == 'translation_unavailable':
-                entry['reasons'].add(row['reason'])
-    rows = [dict(id=identifier, function=name, family=family, label='trusted',
-                 status=('kprog_verifier_refused' if refused else
+            for mnemonic in families if family == '*' else [family]:
+                entry = definitions.setdefault((mnemonic,row['id'],row['function']), dict(records=0, reasons=set()))
+                entry['records'] += 1
+                if row['status'] == 'translation_unavailable':
+                    entry['reasons'].add(row['reason'])
+    rows = [dict(id=identifier, function=name, family=mnemonic, label='trusted',
+                 status=('kprog_verifier_refused' if refused and model['family'] == mnemonic else
                          'kprog_render_unavailable' if record['reasons'] else 'proof_pending'),
-                 reason=model_reasons or '; '.join(sorted(record['reasons'])) or
+                 reason=(model_reasons if refused and model['family'] == mnemonic else '') or
+                        '; '.join(sorted(record['reasons'])) or
                         'rendering alone is not a refinement proof',
                  records=record['records'])
-            for (identifier, name), record in sorted(definitions.items())]
+            for (mnemonic, identifier, name), record in sorted(definitions.items())]
     output.mkdir(parents=True, exist_ok=True)
     write_tiers(output/'verdicts.csv', rows,
                 fieldnames=['id','function','family','label','status','reason','records'])
-    receipt = dict(family=family, definitions=len(rows),
+    receipt = dict(family=family, definitions=len({row['id'] for row in rows}),
+                   family_definitions=len(rows),
                    statuses=dict(Counter(row['status'] for row in rows)),
                    inputs=str(inputs), proof=str(proof) if proof is not None else None, kprog_commit=COMMIT,
                    scope='KOperation proof dispositions; normal-load census and image bytes are unchanged')
