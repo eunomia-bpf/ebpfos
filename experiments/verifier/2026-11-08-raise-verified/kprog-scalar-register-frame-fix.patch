@@ -1,0 +1,13 @@
+--- a/kprog/tv/NativeLinkRelocation.lean
++++ b/kprog/tv/NativeLinkRelocation.lean
+@@ -462,8 +462,8 @@
+     (relation : ∀ reg, EntryEnvironment.materialize env frame (cells reg)=source.gpr reg)
+     (width : ScalarWidth) (slice : RegisterSlice) (value : Word) :
+     X86Scalar.write source width (.register slice) value =
+-      .ok ({source with gpr := fun reg => EntryEnvironment.materialize env frame
+-        (registerWrite env frame cells width slice value reg)},[]) := by
++      .ok ({source with gpr := (fun reg => EntryEnvironment.materialize env frame
++        (registerWrite env frame cells width slice value reg))},[]) := by
+   rw [X86Scalar.write_refines]
+   have registers :
+       (fun reg => if reg=slice.reg then X86.scalarWriteValue (source.gpr reg) value width slice

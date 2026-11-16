@@ -1,0 +1,50 @@
+'KProgTV.NativeLinkRelocation.lea_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KProgTV.NativeLinkRelocation.lea_checked_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KProgTV.NativeLinkRelocation.lea_handler_after_decode' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Quot.sound]
+'KProgTV.NativeLinkRelocation.lea_full_frame' depends on axioms: [propext, Quot.sound]
+'KProgTV.NativeLinkRelocation.lea_self_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KProgTV.NativeLinkRelocation.lea_self_handler_refines' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Quot.sound]
+'KProgTV.NativeLinkRelocation.lea_self_full_frame' depends on axioms: [propext, Quot.sound]
+'KProgTV.NativeLinkRelocation.LinuxBug.report_flags_preserve_other_bits' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Quot.sound]
+'KProgTV.NativeLinkRelocation.LinuxBug.report_preserves_warning' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KProgTV.NativeLinkRelocation.LinuxBug.report_marks_once_done' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KProgTV.NativeLinkRelocation.LinuxBug.already_done_skips_warn' depends on axioms: [propext]
+'KProgTV.NativeLinkRelocation.LinuxBug.relative_address_target' depends on axioms: [propext, Quot.sound]
+'KProgTV.NativeLinkRelocation.LinuxBug.returned_unchanged_pc_advances' depends on axioms: [propext]
+'KProgTV.NativeLinkRelocation.LinuxBug.returned_changed_pc_is_retained' depends on axioms: [propext]
+'KProgTV.NativeLinkRelocation.LinuxBug.unhandled_restores_fault_pc' depends on axioms: [propext]
+'KProgTV.NativeLinkRelocation.LinuxBug.finish_retains_reported_frame' depends on axioms: [propext]
+'KProgTV.NativeLinkRelocation.ScalarChoice.split_join' depends on axioms: [propext, Quot.sound]
+'KProgTV.NativeLinkRelocation.ScalarChoice.all_words' depends on axioms: [propext, Quot.sound]
+'KProgTV.NativeLinkRelocation.ScalarChoice.all_choice_prefixes' depends on axioms: [propext, Quot.sound]
+'KProgTV.NativeLinkRelocation.ScalarEntry.materializes_source' depends on axioms: [propext, Quot.sound]
+'KProgTV.NativeLinkRelocation.ScalarEntry.all_gprs_from_one_entry' depends on axioms: [propext, Quot.sound]
+'KProgTV.NativeLinkRelocation.ScalarEntry.aliases_share_value' depends on axioms: [propext, Quot.sound]
+/workspaces/store/tools/kprog-1c76020b9c6a12b4fd6a5e4fa75ef23ebf34d722/kprog/tv/NativeLinkRelocation.lean:465:80: error: unexpected token '('; expected '}'
+'KProgTV.NativeLinkRelocation.ScalarEntry.numeric_value_materializes' depends on axioms: [propext]
+'KProgTV.NativeLinkRelocation.ScalarEntry.register_write_materializes' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Quot.sound]
+'KProgTV.NativeLinkRelocation.ScalarEntry.register_write_preserves_relation' depends on axioms: [propext,
+ sorryAx,
+ Quot.sound]
+'KProgTV.NativeLinkRelocation.checked_rel32_target' depends on axioms: [propext]
+'KProgTV.NativeLinkRelocation.decode_call_bytes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KProgTV.NativeLinkRelocation.checked_call_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KProgTV.NativeLinkRelocation.rel32_call_preservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KProgTV.NativeLinkRelocation.relocated_call_reflects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KProgTV.NativeLinkRelocation.immediate_patch_preserves_outside' depends on axioms: [propext]
