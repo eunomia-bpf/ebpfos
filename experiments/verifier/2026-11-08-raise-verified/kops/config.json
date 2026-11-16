@@ -66,6 +66,7 @@
   "source_register_contracts": {
     "kernel": "a7f4337b7",
     "loaded_native_kernel": "fa4c32bac",
+    "object_check_job": 831,
     "object_check": "raw/steps-kops-register-contract-objects-20261116",
     "scope": "source-declared full invocation register preservation; no Native rebuild or verifier-derived rewrite"
   },

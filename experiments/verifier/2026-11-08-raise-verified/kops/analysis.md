@@ -4020,3 +4020,23 @@ objects or the image. VERIFIED retains Native fa4c32bac throughout its census.
 The metadata reaches a running kernel only in a subsequent Native build,
 queued after that census, followed by the existing compiler/guest controls.
 Object compilation is a diagnostic, not an execution result.
+
+831 succeeds at 10:50:38 UTC on parent 9d9aa281b2 and kernel source
+a7f4337b7. All eight existing targets finish in 49 seconds with 16 make
+workers; sampled process-tree PSS peaks at 390,019,072 bytes within 4 GiB.
+The retained log includes 166 unused-function warnings in koperation.c;
+compilation returns zero. Native fa4 and prepared inputs remain untouched.
+The generated receipt and queue memory record are published with the result.
+
+The objects are LLVM bitcode, so a DWARF-only inspection cannot consume
+koperation.o. That diagnostic failure is retained under the same raw step
+directory. LLVM's bitcode reader instead shows the declared BTF annotation
+values in all five changed translation units; that small generated evidence
+is published too. Final linked BTF and production compilation against it
+remain for the post-census rebuild and existing guest control. No new guest
+was booted for 831, and no per-definition label changes.
+
+VERIFIED's newer retained-data join reports five accepted loads above one
+wall second and a maximum of 29.95 wall seconds. The earlier 22.02-second
+entry remains a real example, rather than the current maximum or an isolated
+CPU sample. The full-census 60-CPU-second budget stays unchanged.
