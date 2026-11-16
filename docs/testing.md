@@ -368,3 +368,7 @@ high-byte lanes. Independent processes split the forms because the upstream
 native wrapper uses one process-local stack marker. Its bounded observations
 complement the universal numeric-frame laws; they do not establish a native
 entry certificate, memory authority or a whole-definition verdict.
+`KOPS_REGISTER_STACK_ALIASES=1` selects the additional entry representation:
+native LEAs seed registers from the actual SP, while the C adapter receives
+the matching private-arena pointers and STACK tags. This exercises numeric
+materialization and tag dropping on partial writes without a guessed base.

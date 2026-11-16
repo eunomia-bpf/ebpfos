@@ -430,7 +430,7 @@ def run_operation_observer(tree,output,*,subject,workers=1):
         raise RuntimeError(subject+' observation control failed: '+status)
 
 
-def register_observations(tree,output,jobs):
+def register_observations(tree,output,jobs,*,stack_aliases=False):
     """Compare the actual C register-width adapter with processor MOVs."""
     from tools.aot.export import csv_rows
     fidelity=fidelity_module()
@@ -438,6 +438,7 @@ def register_observations(tree,output,jobs):
     build.mkdir(parents=True,exist_ok=True)
     output.mkdir(parents=True,exist_ok=True)
     registers=['rax','rcx','rdx','rbx','rsp','rbp','rsi','rdi']+[f'r{i}' for i in range(8,16)]
+    offsets={reg:-(reg%5)*8 for reg in range(16) if reg!=4}
     forms=[(width,dst,src,0,0) for width in (8,16,32,64) for dst in range(16)
            for src in (dst,(dst+1)%16)]
     # Legacy high-byte lanes cannot coexist with a REX prefix. Cover alias,
@@ -462,14 +463,24 @@ def register_observations(tree,output,jobs):
                 prefix.append(rex)
             destination,source=dst%8,src%8
         octets=bytes(prefix+[0x88 if width==8 else 0x89,0xc0+8*source+destination])
-        wrapper=fidelity.native_wrapper('x86',index,'.byte '+','.join(map(str,octets)))
+        # LEA seeds the architectural inputs from the wrapper's actual SP,
+        # preserving flags. The C side uses the corresponding private-arena
+        # pointers and STACK tags, rather than guessing a numeric stack base.
+        setup=([f'lea {registers[reg]}, [rsp{offset:+d}]' for reg,offset in offsets.items()]
+               if stack_aliases else [])
+        wrapper=fidelity.native_wrapper('x86',index,'\n'.join(setup+['.byte '+','.join(map(str,octets))]))
         assembly.append(wrapper.removesuffix('\nret')+'\ncld\nret')
         code += [f'extern void native_{index}(struct state *);',
                  f'static void sim_{index}(struct state *s) {{',
                  'X86_SIM_L_DECLARE_STATE(); X86_SIM_L_DECLARE_STACK();',
                  '__x86_native_stack_base=native_stack_base;']
-        code += [f'__x86_{reg}.ptr=(void *)(uintptr_t)s->r[{number}];'
-                 for number,reg in enumerate(registers)]
+        if stack_aliases:
+            code += [f'__x86_{registers[reg]}.ptr=X86_SIM_L_STACK_PTR({offset}); '
+                     f'__x86_{registers[reg]}_tag=X86_SIM_TAG_STACK;'
+                     for reg,offset in offsets.items()]
+        else:
+            code += [f'__x86_{reg}.ptr=(void *)(uintptr_t)s->r[{number}];'
+                     for number,reg in enumerate(registers)]
         code += [f'X86_SIM_L_WRITE_REG_WIDTH_SHIFT({dst},'
                  f'X86_SIM_L_READ_REG_WIDTH_SHIFT({src},X86_WIDTH_{width},{sshift}),'
                  f'X86_WIDTH_{width},{dshift});']
@@ -478,7 +489,9 @@ def register_observations(tree,output,jobs):
                  for number,reg in enumerate(registers)]
         code.append('}')
         metadata.append(dict(form=index,width=width,destination=dst,source=src,
-                             destination_shift=dshift,source_shift=sshift,native_bytes=list(octets)))
+                             destination_shift=dshift,source_shift=sshift,native_bytes=list(octets),
+                             entry_kind='stack-aliases' if stack_aliases else 'scalar',
+                             stack_offsets=offsets if stack_aliases else None))
     code += ['const struct form forms[] = {']
     code += [f'{{"","",native_{i},sim_{i},0,64,0,4,0,0}},' for i in range(len(forms))]
     code += ['};','const unsigned form_count=sizeof(forms)/sizeof(forms[0]);',
@@ -494,6 +507,7 @@ def register_observations(tree,output,jobs):
     rows=[row for path in paths for row in csv_rows(path)]
     receipt=dict(forms=len(forms),workers=workers,cases=sum(int(row['cases']) for row in rows),
                  mismatches=sum(int(row['mismatches']) for row in rows),kprog_commit=COMMIT,
+                 entry_kind='stack-aliases' if stack_aliases else 'scalar',
                  scope='bounded processor/C-adapter comparison for scalar register writes; '
                        'all GPRs/flags/modeled XMM0/caller stack; SP is relative to the observed native base; '
                        'not an entry ABI, private-stack/helper-effect or whole-definition proof')
@@ -1352,6 +1366,7 @@ def main():
     parser.add_argument('--lea-boundary-observations', action='store_true', help='hardware controls for all RIP64 destinations and displacement boundaries')
     parser.add_argument('--lea-boundary-kind', choices=['rip','self'], default='rip', help='canonical LEA addressing template for the hardware controls')
     parser.add_argument('--register-observations', action='store_true', help='processor/C-adapter controls for scalar widths, aliases and SP conversion')
+    parser.add_argument('--register-stack-aliases', action='store_true', help='seed MOV inputs with actual native-SP offsets and private-arena STACK tags')
     parser.add_argument('--operation-family', type=Path, help='actual record inventory for a per-definition proof table')
     parser.add_argument('--proof-results', type=Path, help='retained complete kprog model load results')
     parser.add_argument('--proof-linked-inputs', type=Path, help='retained full proof-link results for per-definition dispositions')
@@ -1379,7 +1394,7 @@ def main():
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
     args = parser.parse_args()
     if args.register_observations:
-        register_observations(args.tree,args.output,args.jobs)
+        register_observations(args.tree,args.output,args.jobs,stack_aliases=args.register_stack_aliases)
         return
     if args.ud2_observations:
         ud2_observations(args.tree,args.ud2_observations,args.output)

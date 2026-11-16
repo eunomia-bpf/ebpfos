@@ -433,6 +433,7 @@ kops-lea-self-model:
 .PHONY: kops-register-observations
 kops-register-observations:
 	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) --register-observations \
+	  $(if $(KOPS_REGISTER_STACK_ALIASES),--register-stack-aliases) \
 	  --output $(RAW)/kops-register-observations-$(KOPS_RUN)
 
 kops-lea-self-observations:
