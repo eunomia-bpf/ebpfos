@@ -639,12 +639,14 @@ def model_observations(tree, inputs, output, *, opcode_only=False, linked=False,
             source.write_text('\n'.join(lines)+'\n')
         elif not linked:
             source.write_text(encoder.render_program(name, instructions, kind='xdp', exit_addr=len(text)))
-        command = ['clang-18', '-target', 'bpf', '-O2', '-g',
+        command = ['clang-18', '-target', 'bpf', '-mcpu=v3', '-O2', '-g',
                    '-I'+str(PREFIX/'kprog/x86/micro-prog'),
                    '-I'+str(PREFIX/'vendor/libbpf/src'), '-I'+str(PREFIX/'vendor/libbpf/include/uapi'),
                    '-I/usr/include/'+machine,
                    '-c', str(source), '-o', str(obj)]
         (output/(obj.stem+'.build.json')).write_text(json.dumps(command)+'\n')
+        with gzip.open(output/(obj.stem+'.bpf.c.gz'),'wb') as stream:
+            stream.write(source.read_bytes())
         with unit_memory_slot(memory/obj.stem,'clang'):
             with (output/(obj.stem+'.build.log')).open('wb') as stream:
                 result = profiled_run(command,stdout=stream,stderr=subprocess.STDOUT)
@@ -652,8 +654,6 @@ def model_observations(tree, inputs, output, *, opcode_only=False, linked=False,
             raise RuntimeError('proof model clang exit '+str(result.returncode))
         # Build paths are reused by later probes; retain exact generated proof
         # input and BPF bytes in this run's raw evidence before entering a guest.
-        with gzip.open(output/(obj.stem+'.bpf.c.gz'),'wb') as stream:
-            stream.write(source.read_bytes())
         with gzip.open(output/(obj.stem+'.o.gz'),'wb') as stream:
             stream.write(obj.read_bytes())
         metadata = (dict(**form,loaded_source=str(source),model_entry=entry) if linked else
@@ -674,8 +674,9 @@ def model_observations(tree, inputs, output, *, opcode_only=False, linked=False,
     for obj,program,record in outcomes:
         if obj is not None:
             record['load_index'] = len(plan)
+            record['plan_target'] = 'kprog_model_'+str(record['form'])
             files[obj.name] = obj
-            plan.append('\t'.join((obj.name,program,program,'auto','-')))
+            plan.append('\t'.join((obj.name,program,record['plan_target'],'auto','-')))
         metadata.append(record)
     if not forms:
         raise ValueError('actual record inventory has no loadable '+family+' model')
