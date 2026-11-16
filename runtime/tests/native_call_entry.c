@@ -32,6 +32,9 @@ extern struct task_struct *bpf_task_acquire(struct task_struct *) __ksym;
 extern void bpf_task_release(struct task_struct *) __ksym;
 extern unsigned long native_call_task(const struct task_struct *) __ksym;
 unsigned long input;
+#if CASE == 35 || CASE == 36
+volatile unsigned long native_index = 1;
+#endif
 #if CASE == 24 || CASE == 29
 __attribute__((noinline)) int inner_resource_call(void)
 {
@@ -78,9 +81,21 @@ __attribute__((noinline)) int callback_global(void)
  return 17;
 }
 #endif
+#if CASE == 35
+__attribute__((btf_decl_tag("bpf:stack-args:0:0:64:8")))
+#endif
 SEC("syscall") int entry(void *ctx)
 {
-#if CASE == 33 || CASE == 34
+#if CASE == 35 || CASE == 36
+ /* The fixture controls the actual index; its volatile reload deliberately
+  * loses the numeric bound, as an opaque native result does in real source.
+  * The ordinary BPF arm carries no native frame declaration.
+  */
+ volatile unsigned long values[4] = { 11, 23, 37, 41 };
+ native_index = input & 3;
+ values[native_index] = input;
+ return values[native_index] == input ? 17 : 0;
+#elif CASE == 33 || CASE == 34
 #if CASE == 33
  typedef __u32 word;
 #else

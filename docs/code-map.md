@@ -417,7 +417,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Exercise module arguments.bpf controls; entry points `module_arguments`. | [module_arguments.bpf.c](../runtime/tests/module_arguments.bpf.c) |
 | Exercise module arguments check controls; entry points `report`, `check`, `save_log`. | [module_arguments_check.c](../runtime/tests/module_arguments_check.c) |
 | Load actual objects; execute only the explicitly requested fixture objects. | [native_call_check.c](../runtime/tests/native_call_check.c) |
-| Exercise native call entry controls, including exact-width unaligned compare-exchanges through scalar native allocation results, successful/failed exchanges and neighboring bytes. | [native_call_entry.c](../runtime/tests/native_call_entry.c) |
+| Exercise native call entry controls, exact-width unaligned compare-exchanges through scalar native allocation results, and variable native-frame stack accesses with an ordinary BPF comparison. | [native_call_entry.c](../runtime/tests/native_call_entry.c) |
 | Ordinary native entries: BTF is retained, but none is registered as a kfunc. | [native_call_fixture.c](../runtime/tests/native_call_fixture.c) |
 | Exercise native memory entry controls; entry points `bpf_task_release`, `native_memory_write`, `entry`. | [native_memory_entry.c](../runtime/tests/native_memory_entry.c) |
 | Exercise native memory other controls. | [native_memory_other.c](../runtime/tests/native_memory_other.c) |

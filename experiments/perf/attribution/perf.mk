@@ -29,7 +29,10 @@ perf-m10-image-field-writers:
 .PHONY: perf-m10-object-input-test
 .PHONY: perf-m10-source-address-atomics
 perf-m10-source-address-atomics:
-	EBPFOS_IMAGE_LINK_TREE=$(T) PERF_ATOMIC_BASELINE=$(or $(PERF_ATOMIC_BASELINE),0) PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q --guest --kernel-image=$(T)/inputs/native.bzImage --guest-results=$(T)/raw/attribution/$(PERF_RUN)/source-address-atomics runtime/tests/test_native_call_kvm.py::test_source_address_atomics
+	EBPFOS_IMAGE_LINK_TREE=$(T) PERF_SOURCE_BASELINE=$(or $(PERF_SOURCE_BASELINE),$(PERF_ATOMIC_BASELINE),0) PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q --guest --kernel-image=$(T)/inputs/native.bzImage --guest-results=$(T)/raw/attribution/$(PERF_RUN)/source-address-atomics runtime/tests/test_native_call_kvm.py::test_source_address_atomics
+.PHONY: perf-m10-native-source-stack
+perf-m10-native-source-stack:
+	EBPFOS_IMAGE_LINK_TREE=$(T) PERF_SOURCE_BASELINE=$(or $(PERF_SOURCE_BASELINE),0) PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q --guest --kernel-image=$(T)/inputs/native.bzImage --guest-results=$(T)/raw/attribution/$(PERF_RUN)/native-source-stack runtime/tests/test_native_call_kvm.py::test_native_source_stack
 perf-m10-object-input-test:
 	$(PYTHON) -m tools.toolchain btf-types.so --output $(T)/compiler/types.so
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q tools/componentizer/whole_kernel/test_record_readers.py::test_record_readers
