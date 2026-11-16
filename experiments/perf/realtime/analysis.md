@@ -848,4 +848,24 @@ the full merged text view remains available. No event or workload is removed
 from capture. Job 1207 is the one final long diagnostic confirmation, using
 the same workloads and fixed stop. Its worker starts at b219ed8fda, with
 kernel checkout 8630c440b1; its decoder was loaded before this host-only
-processing improvement. Its paired result remains pending completion.
+processing improvement. It completes at 15:47:45 UTC: Native maximum 5,645 us,
+image maximum 31,855 us, diagnostic ratio 5.643047 and gap +26,210 us.
+Native completes 59,790 / 59,161 / 59,354 / 59,452 cycles and reads 11,545,068
+guest events, with 7,613 overruns. The image crosses the unchanged threshold
+early, completes 31 / 28 / 0 / 0 cycles, and reads 20,741 guest events without
+reported loss. All four reader statuses on each arm are zero. Host capture
+reports zero loss on both arms. This confirms correct reader completion,
+while full-duration zero-loss guest capacity remains unachieved.
+
+The image's marked 31,366 us cycle has a retained timer deadline delay of
+31,304.744 us and wake-to-run delay of 12 us. Its final 31,855 us maximum is
+another cycle. Native's lossy event correlations stay unestablished. Neither
+this unequal-duration diagnostic nor host maxima 6,001 / 11,366 us replace
+the ten-pair timing result or identify a host cause for one guest cycle.
+
+The fast decoder reproduces the short pilot's 7,771 wakeups, reschedules and
+deadline matches and exact 11 / 4,076.239 us maxima in 4.543 seconds. Its
+long Native replay still takes 105.366 seconds on one core. This remains a
+processing defect under the parallel-work requirement; parallel per-CPU
+decoding and merging is the next implementation task, using these retained
+inputs rather than another unchanged guest run. All collected raw survives.
