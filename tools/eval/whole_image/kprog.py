@@ -475,7 +475,7 @@ def ud2_contexts(tree, inputs, output, jobs):
     print(json.dumps(receipt),flush=True)
 
 
-def call_contexts(tree, inputs, output, jobs, *, bodies=False):
+def call_contexts(tree, inputs, output, jobs, *, bodies=False, relocations=False):
     """Report actual call bindings through the upstream target-BTF bridge.
 
     BTF supplies a C signature, not an assembly calling convention or a
@@ -552,12 +552,49 @@ def call_contexts(tree, inputs, output, jobs, *, bodies=False):
                 fieldnames=['target','definitions','calls','status'])
     (output/'signatures.json').write_text(json.dumps(signatures,indent=2)+'\n')
     body_rows = []
-    if bodies:
+    relocation_rows = []
+    if bodies or relocations:
         from tools.aot.elf import ELF
         native = tree/'inputs/native.vmlinux'
         image = ELF(native,relocatable=False,load_data=False)
         symbols = {image.symbol_name(symbol):(symbol[4],symbol[5])
                    for symbol in image.symbols if symbol[3] and symbol[5] and symbol[1] & 15 == 2}
+    if relocations:
+        def call_relocations(pair):
+            row,instructions = pair
+            image = ELF(inputs/row['id']/(row['offset']+'.o'))
+            text_index = next(i for i,s in enumerate(image.sections) if s.name == '.text')
+            text = image.sections[text_index].data
+            entries = [entry for i,section in enumerate(image.sections)
+                       if section.header[1] == 4 and section.header[7] == text_index
+                       for entry in image.relocation_entries(i)]
+            calls = []
+            for insn in instructions:
+                if insn.mnemonic != 'call':
+                    continue
+                matches = [entry for entry in entries if entry[0] == insn.addr+1]
+                binding = []
+                for offset,info,addend in matches:
+                    symbol = image.symbols[info >> 32]
+                    binding.append(dict(offset=offset,type=info & 0xffffffff,addend=addend,
+                                        symbol=image.symbol_name(symbol),section=image.symbol_sections[info >> 32]))
+                direct = (insn.end_addr-insn.addr == 5 and text[insn.addr] == 0xe8)
+                exact = (direct and len(binding) == 1 and binding[0]['type'] in (2,4)
+                         and binding[0]['addend'] == -4 and binding[0]['section'] == 0
+                         and binding[0]['symbol'] == insn.reloc_symbol)
+                address,size = symbols.get(insn.reloc_symbol,(0,0))
+                calls.append(dict(id=row['id'],function=row['function'],offset=row['offset'],
+                    instruction=insn.addr,target=insn.reloc_symbol or '',native_address=address,
+                    native_size=size,relocations=json.dumps(binding,separators=(',',':')),
+                    status='symbolic_rel32' if exact else 'binding_unresolved',label='trusted',
+                    obligation='load-time PC/range and target identity; caller stack and callee effects remain separate'))
+            return calls
+        with ThreadPoolExecutor(max_workers=jobs) as pool:
+            relocation_rows = [row for rows in pool.map(call_relocations,parsed) for row in rows]
+        write_tiers(output/'relocations.csv',relocation_rows,
+                    fieldnames=['id','function','offset','instruction','target','native_address','native_size',
+                                'relocations','status','label','obligation'])
+    if bodies:
         folder = output/'bodies'
         folder.mkdir(exist_ok=True)
 
@@ -598,6 +635,10 @@ def call_contexts(tree, inputs, output, jobs, *, bodies=False):
         receipt['body_statuses'] = dict(Counter(row['status'] for row in body_rows))
         receipt['body_scope'] = ('pre-boot Native ELF bytes; runtime constants, alternatives, exception recovery '
                                  'and nested-call effects remain separate')
+    if relocations:
+        receipt['relocation_statuses'] = dict(Counter(row['status'] for row in relocation_rows))
+        receipt['relocation_scope'] = ('source ELF E8/relocation shape and pre-boot Native symbol; '
+                                       'symbolic PC/range premise, not an observed relocated execution')
     (output/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
     print(json.dumps(receipt),flush=True)
 
@@ -754,6 +795,7 @@ def main():
     parser.add_argument('--ud2-contexts', type=Path, help='actual UD2 records for Linux bug-table context reporting')
     parser.add_argument('--call-contexts', type=Path, help='actual CALL records for upstream target-BTF bridge reporting')
     parser.add_argument('--native-call-bodies', action='store_true', help='also retain actual Native target-body rendering')
+    parser.add_argument('--native-call-relocations', action='store_true', help='also report actual CALL relocation premises')
     parser.add_argument('--formal-targets', nargs='+', help='upstream ISA theorem modules and imports; tv: selects translation-validation modules')
     parser.add_argument('--lean-threads', type=int, help='Lean threads per module; the independent-module pool remains parallel')
     parser.add_argument('--output', type=Path)
@@ -761,7 +803,8 @@ def main():
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
     args = parser.parse_args()
     if args.call_contexts:
-        call_contexts(args.tree,args.call_contexts,args.output,args.jobs,bodies=args.native_call_bodies)
+        call_contexts(args.tree,args.call_contexts,args.output,args.jobs,bodies=args.native_call_bodies,
+                      relocations=args.native_call_relocations)
         return
     if args.ud2_contexts:
         ud2_contexts(args.tree,args.ud2_contexts,args.output,args.jobs)

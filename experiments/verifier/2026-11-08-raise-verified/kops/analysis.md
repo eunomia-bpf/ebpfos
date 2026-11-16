@@ -3304,3 +3304,29 @@ placeholder and inactive NOP alternative slots; the boot-time constant and
 feature patches, exception recovery and mutable callee state remain separate
 obligations. No pre-boot disassembly is promoted to a resident-body proof.
 All labels stay trusted and the six measurement definitions are unchanged.
+
+
+### Universal CALL relocation model, 2026-11-16
+
+Job 770 extends the existing parallel Lean import builder to the pinned
+upstream translation-validation modules, without editing those sources.
+`NativeLinkRelocation` and `NativeLinkRelocationTable` check, including the
+E8 signed-displacement target equation, code-byte frame, canonical decoder
+and CALL state/event preservation and reflection for every accepted patch
+table. The exact printed axiom dependencies and module table are published
+here; they include Lean's `ofReduceBool` for some table-separation results.
+These universal model results retain their range, target, code-separation
+and invocation premises. They do not prove that the actual current JIT
+artifact satisfies every premise or that a called C/assembly body preserves
+the caller's state.
+
+The same 39-second job retains 140 modules and checks 16 more, but
+NumericAddress fails to create a thread and its five dependent modules,
+including ControlABIComposition, remain incomplete. Job 771 separates module
+pool parallelism from per-Lean-process threads, trying one internal thread;
+it still fails after six seconds. This time the queue admitted 3 GiB, rather
+than the earlier 4 GiB, so it is not a completed test of the one-thread option
+at 4 GiB. The following UD2 target never runs because the first make target
+fails. No memory protection, model premise or compiled definition changes.
+The independent-module pool remains parallel. There is no whole-definition
+verified gain.

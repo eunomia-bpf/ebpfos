@@ -393,6 +393,11 @@ kops-call-contexts:
 	  --call-contexts $(KOPS_OPERATION_INPUTS) --output $(RAW)/kops-call-contexts-$(KOPS_RUN)
 
 .PHONY: kops-call-bodies
+.PHONY: kops-call-relocations
+kops-call-relocations:
+	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
+	  --call-contexts $(KOPS_OPERATION_INPUTS) --native-call-relocations --output $(RAW)/kops-call-contexts-$(KOPS_RUN)
+
 kops-call-bodies:
 	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
 	  --call-contexts $(KOPS_OPERATION_INPUTS) --native-call-bodies --output $(RAW)/kops-call-contexts-$(KOPS_RUN)

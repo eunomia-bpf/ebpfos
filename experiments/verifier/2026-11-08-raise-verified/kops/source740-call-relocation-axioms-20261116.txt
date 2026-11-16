@@ -1,0 +1,28 @@
+'KProgTV.NativeLinkRelocationTable.stored_bytes' depends on axioms: [propext, Quot.sound]
+'KProgTV.NativeLinkRelocationTable.opcode_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KProgTV.NativeLinkRelocationTable.written_call_bytes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KProgTV.NativeLinkRelocationTable.table_permissions' depends on axioms: [propext]
+'KProgTV.NativeLinkRelocationTable.patch_value_outside' depends on axioms: [propext, Quot.sound]
+'KProgTV.NativeLinkRelocationTable.table_value_outside' depends on axioms: [propext, Quot.sound]
+'KProgTV.NativeLinkRelocationTable.table_span_outside' depends on axioms: [propext, Quot.sound]
+'KProgTV.NativeLinkRelocationTable.table_call_bytes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KProgTV.NativeLinkRelocationTable.table_call_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KProgTV.NativeLinkRelocationTable.table_call_preservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KProgTV.NativeLinkRelocationTable.table_call_reflects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KProgTV.NativeLinkRelocationTable.ordered_offsets_separated' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Quot.sound]
+'KProgTV.NativeLinkRelocationTable.record_offsets_separated' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Quot.sound]
+'KProgTV.NativeLinkRelocationTable.materialized_table_separated' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Quot.sound]
+'KProgTV.NativeLinkRelocationTable.materialized_table_accepted' depends on axioms: [propext, Quot.sound]
+'KProgTV.NativeLinkRelocationTable.record_table_preservation' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Quot.sound]
