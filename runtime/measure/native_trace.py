@@ -110,7 +110,6 @@ def trace_text(path):
                 stream = stack.enter_context(gzip.GzipFile(fileobj=stream, mode='rb'))
             return stack.enter_context(io.TextIOWrapper(stream, encoding='utf-8'))
         if str(path).endswith('.trace-parts.json.gz'):
-            parts = json.load(stack.enter_context(gzip.open(path, 'rt')))
             def blocks(stream):
                 timestamp, pending = -1, []
                 for line in stream:
@@ -125,11 +124,20 @@ def trace_text(path):
                     yield timestamp, pending
             # Keep stack continuation lines with their event. Each CPU's
             # order survives; cross-CPU ties have only printed clock precision.
-            merged = heapq.merge(*(blocks(text(path.parent/(name+'.gz'))) for name in parts),
+            merged = heapq.merge(*(blocks(text(source)) for source in trace_part_paths(path)),
                                  key=lambda block: block[0])
             yield itertools.chain.from_iterable(lines for _, lines in merged)
         else:
             yield text(path)
+
+
+def trace_part_paths(path):
+    """Resolve guest export wrappers and directly retained host CPU streams."""
+    with gzip.open(path, 'rt') as stream:
+        parts = json.load(stream)
+    if isinstance(parts, dict):
+        return [path.parent/name for name in parts['paths']]
+    return [path.parent/(name+'.gz') for name in parts]
 
 
 def trace_statistics(path):
@@ -199,16 +207,13 @@ def events(path, *, event_names=None, decode_fields=False):
     Stack continuation lines and trace headers remain in the original file.
     """
     if str(path).endswith('.trace-parts.json.gz'):
-        with gzip.open(path, 'rt') as stream:
-            parts = json.load(stream)
         # Each CPU's decompression, header and field parsing is independent.
         # Only timestamp merging and causal association stay in the consumer;
         # cross-CPU timer/wakeup edges are not reduced in separate contexts.
         context = multiprocessing.get_context('spawn')
         streams, workers = [], []
         try:
-            for name in parts:
-                source = path.parent/(name+'.gz')
+            for source in trace_part_paths(path):
                 receiver, sender = context.Pipe(duplex=False)
                 worker = context.Process(target=_decode_part,
                     args=(source, event_names, decode_fields, sender))

@@ -136,7 +136,7 @@ class HostSchedulingTrace:
         self.root = Path('/sys/kernel/tracing/instances/ebpfos-usecase')
         self.stop = threading.Event()
         self.error = None
-        self.reader = None
+        self.readers, self.fds, self.reader_errors = [], [], {}
 
     def _write(self, name, text):
         (self.root/name).write_text(str(text)+'\n')
@@ -155,16 +155,17 @@ class HostSchedulingTrace:
                 return
             stream.write(data)
 
-    def _read(self):
+    def _read(self, fd, destination):
         try:
-            with gzip.open(self.output/'host-scheduler.trace.gz', 'wb', compresslevel=1) as stream:
+            with gzip.open(destination, 'wb', compresslevel=1) as stream:
                 while True:
-                    self._copy_available(self.fd, stream)
+                    self._copy_available(fd, stream)
                     if self.stop.wait(.05):
-                        self._copy_available(self.fd, stream)
+                        self._copy_available(fd, stream)
                         return
         except Exception as error:
             self.error = repr(error)
+            self.reader_errors[destination.name] = repr(error)
 
     def __enter__(self):
         from tools.common import file_lock
@@ -175,14 +176,17 @@ class HostSchedulingTrace:
             self._write('tracing_on', 0)
             # An interrupted previous diagnostic may leave unread events.
             # Retain them before changing this instance's clock or buffer.
-            self.fd = os.open(self.root/'trace_pipe', os.O_RDONLY | os.O_NONBLOCK)
-            with gzip.open(self.output/'host-scheduler-preexisting.trace.gz', 'wb') as stream:
-                self._copy_available(self.fd, stream)
+            previous = os.open(self.root/'trace_pipe', os.O_RDONLY | os.O_NONBLOCK)
+            try:
+                with gzip.open(self.output/'host-scheduler-preexisting.trace.gz', 'wb') as stream:
+                    self._copy_available(previous, stream)
+            finally:
+                os.close(previous)
             self._write('events/enable', 0)
             self._write('current_tracer', 'nop')
             self._write('trace_options', 'context-info')
             self._write('trace_clock', 'mono')
-            self._write('buffer_size_kb', 1024)
+            self._write('buffer_size_kb', 16384)
             for event, field in (('sched/sched_switch', 'common_cpu'),
                                  ('sched/sched_wakeup', 'target_cpu'),
                                  ('kvm/kvm_entry', 'common_cpu'),
@@ -195,9 +199,18 @@ class HostSchedulingTrace:
             self._write('events/kvm/kvm_pio/filter',
                         'port == 1016 && rw == 1 && size == 1 && count == 1')
             self._write('events/kvm/kvm_pio/enable', 1)
+            parts = []
+            for cpu in sorted((self.root/'per_cpu').glob('cpu*')):
+                fd = os.open(cpu/'trace_pipe', os.O_RDONLY | os.O_NONBLOCK)
+                self.fds.append(fd)
+                destination = self.output/('host-scheduler.'+cpu.name+'.trace.gz')
+                parts.append(destination.name)
+                reader = threading.Thread(target=self._read, args=(fd, destination))
+                self.readers.append(reader)
+                reader.start()
+            with gzip.open(self.output/'host-scheduler.trace-parts.json.gz', 'wt') as stream:
+                json.dump(dict(paths=parts), stream)
             self._write('tracing_on', 1)
-            self.reader = threading.Thread(target=self._read)
-            self.reader.start()
             self.mark('ebpfos_host_root')
             return self
         except Exception:
@@ -221,10 +234,10 @@ class HostSchedulingTrace:
             if self.root.exists():
                 self._write('tracing_on', 0)
             self.stop.set()
-            if self.reader is not None:
-                self.reader.join()
-            if hasattr(self, 'fd'):
-                os.close(self.fd)
+            for reader in self.readers:
+                reader.join()
+            for fd in self.fds:
+                os.close(fd)
             if self.root.exists():
                 with gzip.open(self.output/'host-scheduler.trace-stats.gz', 'wt') as stream:
                     for stats in sorted((self.root/'per_cpu').glob('cpu*/stats')):
@@ -232,6 +245,7 @@ class HostSchedulingTrace:
                 self._write('events/enable', 0)
             (self.output/'host-scheduler-capture.json').write_text(json.dumps(dict(
                 instance=str(self.root), cpus=self.cpus, reader_error=self.error,
+                reader_errors=self.reader_errors, per_cpu_buffer_kb=16384,
                 scope='optional host scheduling and KVM exit/entry diagnostic; event capture adds observation overhead'),
                 indent=2)+'\n')
         finally:
@@ -240,9 +254,9 @@ class HostSchedulingTrace:
 
 def host_scheduler_metrics(output, destination=None):
     """Retain individual off-CPU intervals, without subtracting them from latency."""
-    from runtime.measure.native_trace import events, trace_statistics
+    from runtime.measure.native_trace import captured_path, events, trace_statistics
     output = Path(output)
-    path = output/'host-scheduler.trace.gz'
+    path = captured_path(output, 'host-scheduler')
     pins = json.loads((output/'host-scheduler-pins.json').read_text())
     root, edges, vcpu_tasks, markers, uart = None, [], {}, {}, {}
     for row in events(path, event_names={'sched_process_fork', 'kvm_entry', 'tracing_mark_write', 'print', 'kvm_pio'}):
