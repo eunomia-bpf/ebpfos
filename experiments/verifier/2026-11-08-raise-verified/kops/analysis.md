@@ -3221,3 +3221,31 @@ resident targets and fifteen compound LEA records still require binding or
 composition; the successful local controls and model theorem do not certify
 all allocation, flag, fault or concurrency obligations. New whole-definition
 verified gain remains zero, and VERIFIED owns the official matched census.
+
+
+### CALL target contexts, 2026-11-16
+
+Job 767 checks the complete CALL family against the unmodified upstream
+`KernelTypes` and `kfunc_codegen` using the same Native BTF, without loading or
+rewriting a definition. Its 747 records contain 783 call instructions across
+408 owning definitions and 34 relocated target names. The BTF bridge renders
+387 calls; 396 lack a supported target signature. All definitions retain
+trusted proof labels in `source740-call-context-definitions-20261116.csv`.
+The target table and exact upstream signatures/statements are published
+beside it. The earlier job 766 failed because the upstream instruction
+objects are immutable; the adapter now uses their dataclass replacement API.
+Both attempts take one second and their raw output remains retained.
+
+The largest target is `preempt_schedule_thunk`: 320 calls across 192 owning
+definitions have a BTF `void(void)` signature. This only makes the upstream
+bridge render; `arch/x86/entry/thunk.S` and its `THUNK` macro additionally
+preserve interrupted registers around the scheduler. Ordinary SysV argument
+and clobber treatment is not a proof of that assembly contract. Population
+count and user-memory assembly helpers are the next actual target groups;
+they retain missing-signature or exceptional-memory/ABI obligations. There
+is no substitution of a hand-written target list, no new runtime contract
+check, and no assumption that a BTF prototype proves callee effects. The old
+408-row unresolved-call table records the unbound renderer stage; this new
+context evidence supersedes its implication that every target lacks a
+renderable bridge, while preserving every trusted disposition. New verified
+gain remains zero and the official normal-load census is independent.

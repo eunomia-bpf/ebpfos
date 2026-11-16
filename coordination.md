@@ -1061,3 +1061,12 @@ remains incomplete after NumericAddress allocation failures under the admitted
 image, prepared-tree or census writer was added; no whole-definition gain is
 claimed. Earlier KOPS text saying no extra guest described the preceding
 stage; this completed focused guest needed no census dependency.
+
+
+KOPS 767 completed the generic CALL target-BTF context report: 747 actual
+records contain 783 calls across 408 definitions and 34 targets; the unmodified
+upstream bridge renders 387, while 396 lack target signatures. All proof
+labels stay trusted because rendering a C prototype does not establish the
+assembly ABI or effects. The largest target is the register-preserving
+scheduler thunk (192 owning definitions). KOPS writes no canonical package,
+Native or census output and claims zero verified gain.

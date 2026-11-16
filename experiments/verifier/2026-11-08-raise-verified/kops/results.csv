@@ -230,3 +230,5 @@ c8d24aad1,will-762,kprog_UD2_Linux_metadata_contexts,,,,,,,3,PASS5508records3203
 c8d24aad1,will-763,kprog_UD2_reference_allocator_trial,,,,,,,2,FAILEDNumericAddressthreadallocation;ineffectivetuningremoved;rawretained
 c8d24aad1,will-764,kprog_UD2_reference_width8,,,,,,,5,FAILEDNumericAddressallocation;4GiBaddresslimitretained;dispatcheruncompleted
 c8d24aad1,will-765,kprog_LEA_code_address_relation,,,,,,,7,PASSrealKVM2actualPCaddressforms64explicitcodepointerrelationchecks;rawbytespreserved;notwholedefinitionproof;zeroverifiedgain
+c8d24aad1,will-766,kprog_CALL_BTF_contexts,,,,,,,1,FAILEDimmutableupstreaminstructionassignment;noguest;rawretained;adapterfixedwithdataclassesreplace
+c8d24aad1,will-767,kprog_CALL_BTF_contexts,,,,,,,1,PASS747records783calls408definitions34targets;387typedbridgerendered396signatureunavailable;alltrusted;ABIEffectsandloadpending;zeroverifiedgain
