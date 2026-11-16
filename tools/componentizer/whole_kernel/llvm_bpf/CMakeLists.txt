@@ -6,6 +6,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 get_filename_component(PROJECT_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../../../.." ABSOLUTE)
 include("${PROJECT_ROOT}/tools/toolchain/targets.cmake")
+include("${PROJECT_ROOT}/tools/toolchain/download.cmake")
 function(bpf_backend)
 # The installed LLVM SDK supplies the core; only its pinned upstream BPF
 # target is fetched and rebuilt. An explicit patched source directory still
@@ -17,22 +18,8 @@ if(NOT LLVM_BPF_SOURCE OR LLVM_BPF_SOURCE STREQUAL "auto")
   file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/upstream-files.txt" upstream_files)
   foreach(name IN LISTS upstream_files)
     if(NOT EXISTS "${upstream}/${name}")
-      get_filename_component(parent "${upstream}/${name}" DIRECTORY)
-      file(MAKE_DIRECTORY "${parent}")
-      # Match CMake's upstream downloader recovery for transient transport errors.
-      foreach(attempt RANGE 0 5)
-        file(DOWNLOAD "https://raw.githubusercontent.com/llvm/llvm-project/llvmorg-18.1.3/llvm/lib/Target/BPF/${name}"
-             "${upstream}/${name}" STATUS status)
-        list(GET status 0 error)
-        if(NOT error MATCHES "^(6|7|8|15|28)$" OR attempt EQUAL 5)
-          break()
-        endif()
-        message(STATUS "Retry upstream BPF/${name}: ${status}")
-      endforeach()
-      if(error)
-        file(REMOVE "${upstream}/${name}")
-        message(FATAL_ERROR "Cannot fetch upstream BPF/${name}: ${status}")
-      endif()
+      ebpfos_download("https://raw.githubusercontent.com/llvm/llvm-project/llvmorg-18.1.3/llvm/lib/Target/BPF/${name}"
+                      "${upstream}/${name}")
     endif()
   endforeach()
 

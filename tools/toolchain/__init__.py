@@ -109,14 +109,13 @@ def _install(binary, output):
         return False
     with tempfile.NamedTemporaryFile(dir=output.parent, delete=False) as stream:
         temporary = Path(stream.name)
-    try:
-        shutil.copy2(binary, temporary)
-        # Changed bytes take the install time, so make sees a newer tool
-        # than the outputs it made before (audit 2026-11-07 F31).
-        os.utime(temporary)
-        os.replace(temporary, output)
-    finally:
-        temporary.unlink(missing_ok=True)
+    # A failed copy keeps its partial output for diagnosis. Successful atomic
+    # replacement consumes the temporary path without deleting build output.
+    shutil.copy2(binary, temporary)
+    # Changed bytes take the install time, so make sees a newer tool
+    # than the outputs it made before (audit 2026-11-07 F31).
+    os.utime(temporary)
+    os.replace(temporary, output)
     return True
 
 

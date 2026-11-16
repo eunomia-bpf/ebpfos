@@ -67,6 +67,35 @@ def test_ninja_rebuilds_only_after_a_change(monkeypatch, tmp_path):
     assert calls == [['helper', 'helper-part.o']]
     assert subprocess.run([published/'helper']).returncode == 7
     assert (published/'helper-part.o').is_file()
+    # A partial install cannot damage the installed tool or erase evidence.
+    before=(published/'helper').read_bytes()
+    failed_output=published/'new-helper';failed_output.write_bytes(b'previous install')
+    def failed_copy(source, target):
+        Path(target).write_bytes(b'partial copy')
+        raise OSError('interrupted tool copy')
+    with monkeypatch.context() as patch:
+        patch.setattr(toolchain.shutil,'copy2',failed_copy)
+        with pytest.raises(OSError,match='interrupted tool copy'):
+            toolchain._install(built,failed_output)
+    assert (published/'helper').read_bytes()==before
+    assert failed_output.read_bytes()==b'previous install'
+    assert any(p.read_bytes()==b'partial copy' for p in published.iterdir() if p.is_file())
+    # Exercise the SAME CMake download function, using local file transport.
+    download=Path(toolchain.__file__).with_name('download.cmake')
+    payload=tmp_path/'download-source';payload.write_bytes(b'complete input')
+    target=tmp_path/'downloaded';target.write_bytes(b'previous input')
+    script=tmp_path/'download.cmake'
+    script.write_text(f'include("{download}")\nebpfos_download("{(tmp_path/"missing").as_uri()}" "{target}")\n')
+    failed=subprocess.run(['cmake','-P',script],capture_output=True,text=True)
+    assert failed.returncode and 'retained' in failed.stderr
+    assert target.read_bytes()==b'previous input'
+    partial=list(tmp_path.glob('downloaded.download-*'))
+    assert any(p.suffix=='.status' for p in partial)
+    retained={p:p.read_bytes() for p in partial}
+    script.write_text(f'include("{download}")\nebpfos_download("{payload.as_uri()}" "{target}")\n')
+    subprocess.run(['cmake','-P',script],check=True)
+    assert target.read_bytes()==payload.read_bytes()
+    assert all(p.read_bytes()==content for p,content in retained.items())
 
 
 def test_build_all_stops_at_the_first_failure(monkeypatch, tmp_path):
