@@ -30,7 +30,10 @@ clients start, holds the publication, then detaches while those clients
 continue. `--switch-application` identifies the server cgroup. Snapshots
 record client completion, process identities, server cgroup membership and
 open descriptor targets around every transition; the existing loader reports
-actual publication and restoration. These controls add no binding mechanism.
+actual publication and restoration. Independent HTTP body and Redis retained
+value probes run in parallel before, during and after publication; their raw
+bytes and return codes stay. These are sampled integrity controls, not byte
+validation of every benchmark response. These controls add no binding mechanism.
 The standard application metrics are diagnostic co-run observations, not the
 frozen paired workload ratios. The existing CPU pinning and plain contention
 recorder are reused, with host tracing and instruction sampling disabled.
@@ -40,7 +43,7 @@ The current isolation image disables the PLT prototype, whose io_uring control
 exposes process/file-descriptor request context. Neither that control nor a
 socket choice establishes a Redis command or HTTP request boundary here.
 Per-file coexistence, request-boundary handoff, exercised version identity,
-HTTP/Redis response-byte integrity and a real invariant-specialized body
+complete HTTP/Redis response-byte integrity and a real invariant-specialized body
 remain separate evidence to complete. This controller must not promote its
 cgroup lifecycle into those claims. The approved capability and target
 numbers remain unchanged.

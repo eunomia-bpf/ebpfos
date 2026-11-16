@@ -1,8 +1,9 @@
 """Real Q2/Q3 workloads, diagnostics and cgroup policy lifecycle dependency.
 
 Reuse CORE's static base and the existing guest runner. Native/compiled here
-names the boot image, not a claimed scope or policy. The lifecycle action publishes before client startup and detaches after exit;
-per-file live selection and scoped performance results remain pending.
+names the boot image, not a claimed scope or policy. Historical lifecycle
+actions publish before client startup. The application switch controller
+publishes during a concurrent run; per-file/request selection remains open.
 """
 import argparse
 import bisect
@@ -864,13 +865,42 @@ for app in nginx redis database; do
  } > /output/$app-$phase.snapshot
 done
 $bb cat /proc/stat > /output/$phase.stat
+case "$phase" in
+ before-publication|published|before-withdraw|midrun|after-withdraw)
+  $bb sh /case4-integrity.sh "$phase" ;;
+esac
+'''
+    integrity = '''set -eu
+bb=/bin/busybox
+phase=$1
+(
+ $bb wget -q -O /output/$phase.http-body http://127.0.0.1:8080/
+ $bb cmp /tmp/nginx/html/index.html /output/$phase.http-body
+) > /output/$phase.http-integrity.stdout 2> /output/$phase.http-integrity.stderr &
+http=$!
+(
+ if [ "$phase" = before-publication ]; then
+  echo case4-retained-value > /output/redis-integrity.expected
+  redis-cli --raw -h 127.0.0.1 -p 6379 SET case4:retained case4-retained-value > /output/redis-integrity.set
+  $bb grep -qx OK /output/redis-integrity.set
+ fi
+ redis-cli --raw -h 127.0.0.1 -p 6379 GET case4:retained > /output/$phase.redis-value
+ $bb cmp /output/redis-integrity.expected /output/$phase.redis-value
+) > /output/$phase.redis-integrity.stdout 2> /output/$phase.redis-integrity.stderr &
+redis=$!
+status=0
+wait "$http" || status=1
+wait "$redis" || status=1
+echo "$status" > /output/$phase.integrity-rc
+exit "$status"
 '''
     hold = '''set -eu
 /bin/busybox sh /case4-snapshot.sh published
 /bin/busybox sleep 1
 /bin/busybox sh /case4-snapshot.sh before-withdraw
 '''
-    for name, text in [('case4-snapshot.sh', snapshot), ('case4-hold.sh', hold)]:
+    for name, text in [('case4-snapshot.sh', snapshot), ('case4-hold.sh', hold),
+                       ('case4-integrity.sh', integrity)]:
         path = out/name
         path.write_text(text)
         subprocess.run(['sh', '-n', path], check=True)
@@ -946,7 +976,7 @@ exit "$status"
                     publication='server cgroup via existing image-link' if package else 'none; concurrent control',
                     package=str(package) if package else None,
                     scope_limit='No application request-boundary selection or per-file coexistence is established by this controller',
-                    integrity='standard application error reports and pg_amcheck; HTTP/Redis byte validation still requires its own evidence')
+                    integrity='standard application errors, sampled HTTP response bytes and a retained Redis value across phases, plus pg_amcheck; not every benchmark response is byte-validated')
     manifest_path = out/'switch-workload.json'
     manifest_path.write_text(json.dumps(manifest, indent=2)+'\n')
     files['case4-workload.json'] = manifest_path
