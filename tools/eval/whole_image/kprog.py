@@ -638,6 +638,7 @@ def formal_check(tree, targets, output, jobs):
     from tools.common import memory_workers, unit_memory_slot, profiled_run
     from tools.aot.link import write_tiers
     source = PREFIX/'kprog/formal'
+    translation = PREFIX/'kprog/tv'
     version = (source/'lean-toolchain').read_text().strip().split(':v')[1]
     distribution = 'lean-'+version+'-linux'
     prefix = PREFIX.parent/distribution
@@ -657,21 +658,29 @@ def formal_check(tree, targets, output, jobs):
     build = tree/'build/tools/kprog/formal'
     build.mkdir(parents=True, exist_ok=True)
     graph = {}
+    paths = {}
+
+    def module_path(name):
+        relative = name.replace('.', '/')+'.lean'
+        return next((root/relative for root in (source,translation) if (root/relative).is_file()),None)
 
     def visit(name):
         if name in graph:
             return
-        path = source/(name.replace('.', '/')+'.lean')
+        path = module_path(name)
+        if path is None:
+            raise FileNotFoundError('upstream Lean module '+name)
+        paths[name] = path
         dependencies = set()
         graph[name] = dependencies
         for line in path.read_text().splitlines():
             if line.startswith('import '):
                 for dependency in line.split()[1:]:
-                    if (source/(dependency.replace('.', '/')+'.lean')).is_file():
+                    if module_path(dependency) is not None:
                         dependencies.add(dependency)
                         visit(dependency)
     for target in targets:
-        visit('KProgFormal.'+target)
+        visit(target.removeprefix('tv:') if target.startswith('tv:') else 'KProgFormal.'+target)
     (output/'plan.json').write_text(json.dumps(dict(targets=targets, imports={
         name: sorted(dependencies) for name, dependencies in graph.items()},
         lean_version=version, kprog_commit=COMMIT), indent=2)+'\n')
@@ -679,7 +688,7 @@ def formal_check(tree, targets, output, jobs):
     workers = memory_workers(jobs, root=memory)
 
     def compile_module(name):
-        path = source/(name.replace('.', '/')+'.lean')
+        path = paths[name]
         obj = build/(name.replace('.', '/')+'.olean')
         obj.parent.mkdir(parents=True, exist_ok=True)
         inputs = [path, lean, *(build/(dependency.replace('.', '/')+'.olean')
@@ -691,7 +700,8 @@ def formal_check(tree, targets, output, jobs):
         (output/(name+'.json')).write_text(json.dumps(command)+'\n')
         with unit_memory_slot(memory/name.replace('.', '_'), 'lean'):
             with (output/(name+'.log')).open('wb') as stream:
-                result = profiled_run(command, cwd=source, stdout=stream, stderr=subprocess.STDOUT,
+                result = profiled_run(command, cwd=translation if path.is_relative_to(translation) else source,
+                                      stdout=stream, stderr=subprocess.STDOUT,
                                       env={**os.environ, 'LEAN_PATH':str(build)})
         return dict(module=name, status='checked' if result.returncode == 0 else 'failed',
                     seconds=round(time.monotonic()-begun, 3), returncode=result.returncode)
@@ -744,7 +754,7 @@ def main():
     parser.add_argument('--ud2-contexts', type=Path, help='actual UD2 records for Linux bug-table context reporting')
     parser.add_argument('--call-contexts', type=Path, help='actual CALL records for upstream target-BTF bridge reporting')
     parser.add_argument('--native-call-bodies', action='store_true', help='also retain actual Native target-body rendering')
-    parser.add_argument('--formal-targets', nargs='+', help='upstream ISA model theorem modules and their imports')
+    parser.add_argument('--formal-targets', nargs='+', help='upstream ISA theorem modules and imports; tv: selects translation-validation modules')
     parser.add_argument('--output', type=Path)
     parser.add_argument('--family')
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)

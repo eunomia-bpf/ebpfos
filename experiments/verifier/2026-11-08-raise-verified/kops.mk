@@ -363,6 +363,11 @@ kops-lea-model:
 	  --formal-targets X86LeaHandler --output $(RAW)/kops-lea-model-$(KOPS_RUN)
 
 .PHONY: kops-ud2-model
+.PHONY: kops-call-model
+kops-call-model:
+	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
+	  --formal-targets tv:NativeLinkRelocationTable tv:ControlABIComposition --output $(RAW)/kops-call-model-$(KOPS_RUN)
+
 kops-ud2-model:
 	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
 	  --formal-targets Reference.X86 Refinement.X86Dispatcher --output $(RAW)/kops-ud2-model-$(KOPS_RUN)
