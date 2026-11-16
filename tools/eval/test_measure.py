@@ -292,7 +292,10 @@ class Measurement(unittest.TestCase):
                 with patch.object(measure,'image_definitions',return_value=[dict(id='0',function='f')]),patch.object(measure,'run_step',side_effect=step),patch.object(measure,'compare_stderr'):
                     self.assertEqual(measure.measure(config,p/'today.csv',p/'raw'),0)
                 rows=list(csv.DictReader((p/'today/stages/runtime.csv').open()))
-                self.assertEqual(next(r['value'] for r in rows if r['metric']=='live_replaceable'),'')
+                # A source-copy gap is a reported fact, not a gate on the label
+                # (2a73bec755 relaxed the three coverage gates); the cause names
+                # the gap and the copy still counts as replaced.
+                self.assertEqual(next(r['value'] for r in rows if r['metric']=='live_replaceable'),'1')
                 failed=next(r for r in rows if r['record']=='function')
                 self.assertTrue(failed['live_cause'])
                 self.assertEqual(next(r['value'] for r in rows if r['metric']=='running_ebpf_runtime'),'1')
