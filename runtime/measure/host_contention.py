@@ -292,13 +292,19 @@ def host_scheduler_metrics(output, destination=None):
         first = observations['START']['host_uart_matches'][0]['last']['monotonic_ns']
         last = observations['END']['host_uart_matches'][0]['first']['monotonic_ns']+1000
         windows.append(dict(start=first, end=last, inactive={}, intervals=[]))
+    for window in windows:
+        window.update(boundary_intervals=[], seen=set(), start_state=None)
     for row in events(path, event_names={'sched_switch', 'sched_wakeup'}):
         now, detail = row['monotonic_ns'], row['detail']
         for window in windows:
             begin, finish = window['start'], window['end']
-            if begin is None or finish is None or now < begin or now > finish:
+            if begin is None or finish is None or now > finish:
                 continue
             inactive = window['inactive']
+            if now >= begin and window['start_state'] is None:
+                window['start_state'] = dict(
+                    unobserved_host_tids=sorted(set(tids)-window['seen']),
+                    off_cpu_host_tids=sorted(inactive))
             if row['event'] == 'sched_wakeup':
                 found = re.search(r'\bpid=(\d+)', detail)
                 if found and int(found[1]) in inactive:
@@ -309,6 +315,7 @@ def host_scheduler_metrics(output, destination=None):
                     continue
                 previous, state, following_comm, following = found.groups()
                 previous, following = int(previous), int(following)
+                window['seen'].update(tid for tid in (previous, following) if tid in tids)
                 if previous in tids:
                     inactive[previous] = dict(out_ns=now, state=state, cpu=row['cpu'],
                         following_comm=following_comm, following_pid=following)
@@ -316,23 +323,55 @@ def host_scheduler_metrics(output, destination=None):
                         inactive[previous]['runnable_ns'] = now
                 if following in inactive:
                     old = inactive.pop(following)
-                    window['intervals'].append(dict(vcpu=tids[following], host_tid=following, **old,
-                        in_ns=now, in_cpu=row['cpu'], off_cpu_us=(now-old['out_ns'])/1000,
-                        runnable_wait_us=(now-old['runnable_ns'])/1000 if 'runnable_ns' in old else None))
+                    if now < begin:
+                        continue
+                    if old['out_ns'] < begin:
+                        window['boundary_intervals'].append(host_boundary_interval(
+                            following, tids[following], old, begin, finish, now, row['cpu']))
+                    else:
+                        window['intervals'].append(dict(vcpu=tids[following], host_tid=following, **old,
+                            in_ns=now, in_cpu=row['cpu'], off_cpu_us=(now-old['out_ns'])/1000,
+                            runnable_wait_us=(now-old['runnable_ns'])/1000 if 'runnable_ns' in old else None))
+    for window in windows:
+        if window['start'] is None or window['end'] is None:
+            continue
+        for tid, old in window['inactive'].items():
+            window['boundary_intervals'].append(host_boundary_interval(
+                tid, tids[tid], old, window['start'], window['end']))
+        # Preserve the original complete/incomplete episode population.
+        # A pre-window switch-out now has its own explicit boundary record.
+        window['inactive'] = {tid: old for tid,old in window['inactive'].items()
+                              if old['out_ns'] >= window['start']}
     inactive, intervals = windows[0]['inactive'], windows[0]['intervals']
     result = dict(root_host_tid=root, pins=matched, markers=markers,
         trace_statistics=statistics, intervals=intervals,
         incomplete_intervals=[dict(host_tid=tid, **row) for tid,row in inactive.items()],
         scope='complete host switch-out/in intervals within host receipt markers; guest epochs are separate; no causal subtraction')
     result['clock_brackets'] = brackets
+    result['window_boundaries'] = dict(start_state=windows[0]['start_state'],
+        intervals=windows[0]['boundary_intervals'],
+        scope='observed episodes crossing receipt-window boundaries; durations clipped to the window; unknown starting state stays explicit')
     if len(windows) == 2:
         window = windows[1]
         result['cyclic_window'] = dict(start_ns=window['start'], end_ns=window['end'],
             intervals=window['intervals'],
+            start_state=window['start_state'], boundary_intervals=window['boundary_intervals'],
             incomplete_intervals=[dict(host_tid=tid, **row) for tid,row in window['inactive'].items()],
             scope='host UART transmissions enclosing cyclictest; includes launch/retirement margins; independent of receipt polling and clock interpolation')
     Path(destination or output/'host-scheduler.json').write_text(json.dumps(result, indent=2)+'\n')
     return result
+
+
+def host_boundary_interval(tid, vcpu, old, begin, finish, resumed=None, cpu=None):
+    """Retain observed off-CPU episodes at a reporting boundary separately."""
+    stop = finish if resumed is None else resumed
+    start = max(begin, old['out_ns'])
+    return dict(host_tid=tid, vcpu=vcpu, **old, in_ns=resumed, in_cpu=cpu,
+        clipped_start_ns=start, clipped_end_ns=stop,
+        crosses_start=old['out_ns'] < begin, crosses_end=resumed is None,
+        window_off_cpu_us=(stop-start)/1000,
+        window_runnable_wait_us=max(0, stop-max(start, old['runnable_ns']))/1000
+            if 'runnable_ns' in old else None)
 
 
 def uart_clock_brackets(output, family, uart, statistics):
