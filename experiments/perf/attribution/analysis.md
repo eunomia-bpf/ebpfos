@@ -687,9 +687,10 @@ four throughput workloads, with nginx's 13.06% cost the largest median.
 The fold's sampled encoding/execution controls pass; its isolated application
 benefit remains unmeasured. These data establish neither a per-file/per-process
 specialization beating Native nor a live mid-run application transaction.
-The original process/syscall pairs are queued separately as 1132, with
-individual vCPU placement and the original counts. Fork retains its existing
-RIP sampler and is labelled instrumented; syscall arms are separate.
+The original process/syscall pairs completed separately as 1132, with
+individual vCPU placement and the original counts, as recorded below. Fork
+retains its existing RIP sampler and is labelled instrumented; syscall arms
+are separate.
 
 Raw roots under /workspaces/store/trees/edit-loop-native:
 - raw/attribution/20261116-symbol-load-optimization/{address-loads,bodies}
@@ -699,3 +700,86 @@ Raw roots under /workspaces/store/trees/edit-loop-native:
 Job receipt: /workspaces/store/queue/job-1130/trials/1794812428381887803/receipt.json.
 All raw, prior failed jobs and historical results remain. The six coverage
 definitions, benchmark setup, paper, design and case-study list are unchanged.
+
+## Individually pinned process and syscall pairs, November 16
+
+Question: what remains of the isolation image's process and syscall cost
+against its own Native after the installed generic compiler/JIT repairs?
+
+Setup: job 1132 ran 09:28:12–09:42:02 UTC, actual parent 12ab4aba6b /
+kernel 8630c440b1, original perf-pairs target and iteration counts. Twenty
+fork guests and twenty syscall guests each have four vCPUs and 2 GiB.
+All forty pinning receipts report 0→0, 1→1, 2→2, 3→3. The shared helper requests
+placement from the first serial callback during guest boot; this
+exercises the placement plumbing in real KVM rather than a mocked observer.
+
+Both cohort manifests' initial Native/AOT image sizes and nanosecond mtimes
+agree with the observed final installed states: 5,014,528 /
+1794811815907201255 and 6,566,912 / 1794817713816019509. These runners record
+initial manifests, not the application's per-arm before/after image checks.
+No image replacement is observed during this job. Unlike the application and
+real-time runners, these launches do not record per-arm clocksource values.
+Both remain actual Native versus compiled boots on the restored isolation pair.
+
+Fork runs 300,000 empty subshell forks per arm. Its original QMP RIP sampler
+is still active, so the resulting timings are instrumented diagnostics.
+The repaired wrapper reads count/start/end from the same raw elapsed.gz that
+the attribution runner uses, avoiding the stale human-text token offset.
+The ten-pair median cost is 1.147336, range 1.123517–1.182540. The arm medians
+are 80.866667 us Native and 92.650000 us compiled. These arm medians'
+difference is not the median of paired differences.
+[All fork pairs](fork-pairs-20261116.csv) retain order and per-arm values.
+
+The syscall driver runs the same retained binaries and modes in alternating
+boot order; these arms have no RIP sampler. Each key-value guest repeats
+its original workload five times and uses the within-guest median, retaining
+the full per-repeat raw values. The table reports medians and full ranges of
+ten individual compiled/Native pair ratios.
+
+| Mode | Native arm median, ns | Compiled arm median, ns | Paired median ratio | Full paired range |
+| --- | ---: | ---: | ---: | ---: |
+| getpid | 79.616750 | 82.495723 | 1.036628 | 0.628097–2.520351 |
+| mmap | 184594.153475 | 202176.384700 | 1.097975 | 1.015608–1.250902 |
+| exec | 313822.843750 | 246882.533500 | 1.047455 | 0.389064–2.092382 |
+| 64 KiB pread | 2633.457485 | 2675.860075 | 1.018351 | 0.507196–1.115161 |
+| write | 127.462608 | 119.615545 | 1.110157 | 0.557283–1.338771 |
+| pipe | 373.756230 | 385.472740 | 1.031409 | 0.524449–1.049910 |
+| socket | 673.953990 | 807.555350 | 1.173197 | 0.590407–1.214847 |
+| key-value request | 9052.975150 | 9364.694225 | 1.041658 | 0.203749–1.888391 |
+| file-write | 181.865860 | 209.615704 | 1.137943 | 0.645968–1.636833 |
+| file-stat | 406.755141 | 509.347913 | 1.251662 | 1.149319–1.465362 |
+| file-fault | 1255.064338 | 1570.878676 | 1.146947 | 0.047814–1.852765 |
+
+[All 110 syscall pairs](syscall-pairs-20261116.csv) and
+[the exact summary](syscall-summary-20261116.csv) keep the ratio of arm medians
+separately from the median of paired ratios. Their difference matters: exec's
+ratio of arm medians is 0.786694 while its median paired ratio is 1.047455.
+Neither statistic can silently replace the other. No pair, reversal or
+high-cost observation is discarded. The 64 KiB pread mode includes much more
+copy work than the old 64-byte workload and cannot refresh its specialization
+threshold or establish a 64-byte latency gain.
+
+Host exposure limits: the static body scan on CPUs 4–23 completed at 09:34:35,
+during fork collection. Fork's last arm completes by 09:38:19.938. CONFIGS
+job 1133 starts config/boot at 09:38:26, overlapping syscall collection in
+the separate heavy group while this job runs in the two-slot kvm group.
+Its config stage lasts eleven seconds and its compilation remains active at
+this reader's completion. Installed image observations stay unchanged.
+The real artifact dependency was communicated to CONFIGS and CORE; no
+process was paused or killed. These arms have no per-arm host scheduler
+observer, and the broad ranges cannot distinguish host contention, guest
+scheduling and workload-level variation. This is not a quiet-host or causal
+old-versus-new compiler comparison.
+
+Conclusion: all paired median ratios in this cohort exceed one. Fork's
+instrumented median remains about 14.7% above Native and file-stat's paired
+median about 25.2%; the broad exec and key-value ranges limit their precision.
+The current image still needs generic body-traffic work before a broad
+near-native claim. The data establish no positive per-file/per-process live
+specialization and no hard real-time bound. Original workload settings,
+historical figures and the six coverage definitions remain unchanged.
+
+Raw roots: TREE/raw/attribution/20261116-isolation-pinned-process-costs-fork
+and TREE/raw/attribution/20261116-isolation-pinned-process-costs-syscalls.
+Step log: TREE/raw/steps-usecase-pinned-process-costs-20261116.
+Receipt: /workspaces/store/queue/job-1132/trials/1794820638152472215/receipt.json.
