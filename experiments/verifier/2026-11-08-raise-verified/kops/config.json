@@ -60,5 +60,16 @@
     "all_scalar_register_models": "raw/kops-linked-model-observations-source740-all-scalar-registers-20261116",
     "all_scalar_register_dispositions": "raw/kops-family-dispositions-source740-all-scalar-registers-bound-20261116",
     "current_entry_probe": "socket-scalar-all"
+  },
+  "current_whole_definition_work": {
+    "family": "ud2",
+    "first_diagnostic": "R12 !read_ok",
+    "selection_census": "raw/verified-census-20261115T112238Z",
+    "baseline": "raw/kops-definition-subset-source740-ud2-r12-baseline-20261116",
+    "compiled_source_job": 740,
+    "baseline_native_kernel": "c8d24aad1",
+    "repair_kernel": "12816872d",
+    "repair": "descriptor-scoped proof-helper argument preservation; matching liveness and precision backtracking",
+    "scope": "whole-definition normal census loader; image bytes and measurement definitions unchanged"
   }
 }

@@ -3715,3 +3715,54 @@ return/stack/object authority, source calling convention and scoped helper
 effects remain separate from the checked all-word choice algebra. These are
 not whole-definition admissions, and the six measurement definitions remain
 unchanged.
+
+### Whole-definition census correction: current-task proof-call clobbers
+
+The coordinator's 03:53 direction identifies the missing outcome: accepting
+small models had not turned whole compiled definitions verified through the
+census load path. Work now starts from the actual census's terminating
+failure. The retained 730 census has 205 UD2-family definitions stopping at
+`R12 !read_ok`. A representative full log initializes W12, expands a current-
+task KOperation to helper158, then loses R12 before its later read. The actual
+prepared body carries the KOperation at that point, not an ordinary helper.
+LLVM's native call-clobber mask already includes R12; changing ordinary helper
+ABI rules would misidentify this failure.
+
+The native current-task recipe emits only a GS load into RAX. Its proof uses
+the ordinary typed current-task helper, whose generic caller-save invalidation
+also clears R1-R5/R12. Kernel 12816872d adds one descriptor-defined preservation
+mask for helper calls in the temporary KOperation proof. Forward verification,
+argument-alias liveness, live-register definitions and precision backtracking
+use the same mask. Ordinary helpers keep their existing effects. Restoring
+the KOperation restores its original instructions and clears temporary aux
+metadata. Native emission and coerce_reg_to_size's early return for size eight
+or larger remain unchanged. The kernel pin moves forward from main's 8630,
+preserving the intervening CORE and PERF changes.
+
+| Focused check | Actual result | Seconds |
+| --- | --- | ---: |
+| 809 subset launcher | import-path failure before a guest starts | 1 |
+| 810 fresh whole-definition baseline | all 205 load through the census exporter: two verified, 203 rejected | 26 |
+| 811 changed verifier/descriptor objects | four objects compile in the one persistent build tree | 11 |
+
+810 selects definitions automatically from Source 740's actual UD2 instruction
+records intersected with that retained diagnostic, then reads the canonical
+prepared objects. It supplies only referenced object/frame inputs, calls the
+same normal export_units and collect_verification used by a census batch,
+and uses the existing census summarizer. No Source or prepared object is
+written, and no trusted retry, standalone model, JIT export or AOT image is
+used. The real 2 GiB/four-CPU Native guest completes all 205 planned rows.
+190 still stop at R12; thirteen stop at other helper diagnostics. The two
+accepted definitions are explicitly the pre-repair baseline, not gains from
+12816872d. The next focused comparison targets the current repeated R12 class
+on the repaired Native, and its rows must supply any claimed whole-definition
+gain. The common paper measurement definitions are unchanged.
+
+The compiled objects in 811 use the retained Native Kbuild flags and peak at
+783,492 KiB for the sampled process tree. This does not yet mean the repaired
+verifier ran: Native c8d remains the input of the in-flight 748 census. Before
+replacing that one Native, its two current guests need a result checkpoint
+and the old reader must stop, otherwise later batches would silently mix
+kernels. VERIFIED was woken by terminating only its listed Pueue wait-client;
+KOPS did not terminate 748 or its guests. Kernel/source/subset work proceeds
+while that concrete input dependency is handled.
