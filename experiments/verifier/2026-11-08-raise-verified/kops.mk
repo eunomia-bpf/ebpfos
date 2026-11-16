@@ -434,6 +434,8 @@ kops-ud2-model-trace:
 	  --formal-targets Reference.X86 Refinement.X86Dispatcher --output $(RAW)/kops-ud2-model-$(KOPS_RUN)
 
 .PHONY: kops-ud2-contexts kops-ud2-observations kops-bug-return-model
+kops-scalar-choice-model: KOPS_SCALAR_CHOICE_MODEL=1
+kops-scalar-choice-model: kops-bug-return-model
 kops-bug-return-model:
 	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) --lean-threads 1 \
 	  --formal-targets tv:NativeLinkRelocation \
@@ -444,6 +446,7 @@ kops-bug-return-model:
 	    experiments/verifier/2026-11-08-raise-verified/kprog-bug-return.patch \
 	    experiments/verifier/2026-11-08-raise-verified/kprog-bug-return-fix.patch \
 	    experiments/verifier/2026-11-08-raise-verified/kprog-bug-relative-target.patch \
+	    $(if $(KOPS_SCALAR_CHOICE_MODEL),experiments/verifier/2026-11-08-raise-verified/kprog-scalar-choice.patch) \
 	  --output $(RAW)/kops-bug-return-model-$(KOPS_RUN)
 
 kops-ud2-observations:

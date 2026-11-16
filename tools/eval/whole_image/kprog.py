@@ -640,6 +640,12 @@ def model_observations(tree, inputs, output, *, opcode_only=False, linked=False,
                    '-c', str(source), '-o', str(obj)]
         with (output/(obj.stem+'.build.log')).open('wb') as stream:
             subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, check=True)
+        # Build paths are reused by later probes; retain exact generated proof
+        # input and BPF bytes in this run's raw evidence before entering a guest.
+        with gzip.open(output/(obj.stem+'.bpf.c.gz'),'wb') as stream:
+            stream.write(source.read_bytes())
+        with gzip.open(output/(obj.stem+'.o.gz'),'wb') as stream:
+            stream.write(obj.read_bytes())
         program = name+'_x86_sim_xdp'
         files[obj.name] = obj
         plan.append('\t'.join((obj.name, program, program, 'auto', '-')))
