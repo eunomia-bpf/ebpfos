@@ -475,7 +475,7 @@ def ud2_contexts(tree, inputs, output, jobs):
     print(json.dumps(receipt),flush=True)
 
 
-def call_contexts(tree, inputs, output, jobs):
+def call_contexts(tree, inputs, output, jobs, *, bodies=False):
     """Report actual call bindings through the upstream target-BTF bridge.
 
     BTF supplies a C signature, not an assembly calling convention or a
@@ -551,10 +551,51 @@ def call_contexts(tree, inputs, output, jobs):
                                          key=lambda item:(-len(item[1]['owners']),item[0]))],
                 fieldnames=['target','definitions','calls','status'])
     (output/'signatures.json').write_text(json.dumps(signatures,indent=2)+'\n')
+    body_rows = []
+    if bodies:
+        from tools.aot.elf import ELF
+        native = tree/'inputs/native.vmlinux'
+        image = ELF(native,relocatable=False,load_data=False)
+        symbols = {image.symbol_name(symbol):(symbol[4],symbol[5])
+                   for symbol in image.symbols if symbol[3] and symbol[5] and symbol[1] & 15 == 2}
+        folder = output/'bodies'
+        folder.mkdir(exist_ok=True)
+
+        def body(name):
+            address,size = symbols.get(name,(0,0))
+            if not size:
+                return dict(target=name,address=address,size=size,instructions=0,
+                            status='native_symbol_unavailable',reason='no sized Native function symbol')
+            command = ['objdump','-d','--insn-width=16','-Mintel',
+                       '--start-address='+str(address),'--stop-address='+str(address+size),str(native)]
+            result = subprocess.run(command,capture_output=True,text=True)
+            (folder/(name+'.asm')).write_text(result.stdout+result.stderr)
+            instructions = encoder.parse_asm_text(result.stdout) if result.returncode == 0 else []
+            addresses = {insn.addr for insn in instructions} | {address+size}
+            emitted,errors = [],[]
+            for insn in instructions:
+                try:
+                    lines = []
+                    encoder.append_branch_or_ret(lines,insn,addresses,next_addr=insn.end_addr)
+                    emitted.append(dict(instruction=asdict(insn),statement='\n'.join(lines)))
+                except (ValueError,KeyError,NotImplementedError) as error:
+                    errors.append(str(error))
+            if result.returncode or not instructions:
+                errors.append('Native disassembly unavailable')
+            (folder/(name+'.json')).write_text(json.dumps(dict(command=command,
+                instructions=emitted,errors=errors),indent=2)+'\n')
+            return dict(target=name,address=address,size=size,instructions=len(instructions),
+                        status='render_unavailable' if errors else 'rendered',reason='; '.join(errors))
+        with ThreadPoolExecutor(max_workers=jobs) as pool:
+            body_rows = list(pool.map(body,names))
+        write_tiers(output/'bodies.csv',body_rows,
+                    fieldnames=['target','address','size','instructions','status','reason'])
     receipt = dict(records=len(selected), calls=len(records), definitions=len(definitions),
                    targets=len(targets), statuses=dict(Counter(row['status'] for row in records)),
                    native=str(tree/'inputs/native.vmlinux'), inputs=str(inputs), kprog_commit=COMMIT,
                    scope='target-BTF signature and upstream bridge rendering; actual call ABI, effects and normal-load verdict remain separate')
+    if bodies:
+        receipt['body_statuses'] = dict(Counter(row['status'] for row in body_rows))
     (output/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
     print(json.dumps(receipt),flush=True)
 
@@ -700,13 +741,14 @@ def main():
     parser.add_argument('--fault-fragment', action='store_true', help='use the operand-free opcode wrapper without entry-state observers')
     parser.add_argument('--ud2-contexts', type=Path, help='actual UD2 records for Linux bug-table context reporting')
     parser.add_argument('--call-contexts', type=Path, help='actual CALL records for upstream target-BTF bridge reporting')
+    parser.add_argument('--native-call-bodies', action='store_true', help='also retain actual Native target-body rendering')
     parser.add_argument('--formal-targets', nargs='+', help='upstream ISA model theorem modules and their imports')
     parser.add_argument('--output', type=Path)
     parser.add_argument('--family')
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
     args = parser.parse_args()
     if args.call_contexts:
-        call_contexts(args.tree,args.call_contexts,args.output,args.jobs)
+        call_contexts(args.tree,args.call_contexts,args.output,args.jobs,bodies=args.native_call_bodies)
         return
     if args.ud2_contexts:
         ud2_contexts(args.tree,args.ud2_contexts,args.output,args.jobs)

@@ -385,6 +385,11 @@ kops-call-contexts:
 	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
 	  --call-contexts $(KOPS_OPERATION_INPUTS) --output $(RAW)/kops-call-contexts-$(KOPS_RUN)
 
+.PHONY: kops-call-bodies
+kops-call-bodies:
+	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
+	  --call-contexts $(KOPS_OPERATION_INPUTS) --native-call-bodies --output $(RAW)/kops-call-contexts-$(KOPS_RUN)
+
 kops-family-dispositions:
 	$(PYTHON) -m tools.eval.whole_image.kprog \
 	  --operation-family $(KOPS_OPERATION_INPUTS) \
