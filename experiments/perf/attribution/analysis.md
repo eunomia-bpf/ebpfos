@@ -983,3 +983,46 @@ unit-test node, passes in job 1148 (0.62 s), including two incoming pin advances
 ordinary-file refresh and preserved staged/working foreign content. Actual
 publication through 77d5b268b7 preserves the foreign report bytes and kernel
 checkout. No kernel source update or image build is part of that repair.
+
+### Prepared argument contracts, November 16 11:24 UTC
+
+Question: can prepared IR consume the native invocation's argument-preservation
+declarations without replaying Source generation? Source 24dd8095e8 extends the
+same shared emitter refresh. For its ordinary raw-byte calls, each declared
+preserved tied output becomes a fixed input. Remaining tied outputs are
+renumbered; the original result aggregate is reconstructed from new outputs
+and preserved inputs for every existing user. The call clone retains operand
+bundles, attributes, metadata, calling convention, flags and debug location.
+Operation bytes and memory effects stay fixed. Exception continuations and
+templates with semantic operand references retain their original layout.
+This is lowering, with no new admission check or verifier-derived rewrite.
+
+Job 1151 requests and actually runs parent 919c0bf0c0 / kernel checkout
+8630c440b1, 11:23:22–11:24:20 UTC. The existing test passes in 27.92 seconds.
+Its mixed three-argument model exercises every old output field, a whole
+aggregate consumer, memory/DF metadata, a durable attribute and repeated
+binding. The exported TZCNT fixture now starts with conservative calls and
+adds declarations after all users exist, exercising the late aggregate-to-scalar
+path. Trusted export succeeds and Native/exported execution both return zero
+over 256 changing inputs. No additional test node or image build is involved.
+
+| Comparison on this commit | Default | Declared preservation |
+| --- | ---: | ---: |
+| Controlled BPF slots / moves | 10 / 4 | 9 / 3 |
+| 33 read-origin definitions, frame stores / loads | 63 / 76 | 63 / 75 |
+| Introduced-object stores / loads | 29 / 74 | 29 / 73 |
+
+All 99 body compilations complete. Every frame-access metric is identical to
+job 1149: the partial current_task/TZCNT fixture supplies no additional
+read-path saving from late argument refresh. The small execution control
+validates the newly implemented path; the static one-reload read-origin gain
+still falls short of establishing the measured Native threshold. The 33
+definitions are compiled, not executed. Full native descriptor declarations
+and matched workloads on the sole updated image remain needed for a production
+gain or positive live-specialization claim. Existing paired isolation costs
+remain nginx 1.130637, Redis SET/GET 1.099860/1.094718, SQLite 1.018964 and
+instrumented fork 1.147336; this source change adds no application ratio.
+
+The linked CSVs retain earlier and current rows with job/revision columns.
+Raw: TREE/raw/koperation-register-contract/20261116-koperation-retained-arguments/
+and TREE/raw/attribution/20261116-koperation-retained-arguments/register-pressure/.
