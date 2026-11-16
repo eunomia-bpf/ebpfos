@@ -1,6 +1,9 @@
 # PERF uses the shared tree runner; these targets do not rebuild Source.
 # MAKEFILES=$PWD/experiments/perf/attribution/perf.mk is read before tree.mk.
 PERF_RUN ?= $(shell date -u +%Y%m%dT%H%M%SZ)
+.PHONY: perf-publication-gitlink
+perf-publication-gitlink:
+	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q tools/eval/whole_image/test_owned_rows.py::OwnedRowTests::test_gitlink_updates_the_index_and_preserves_foreign_stage
 .PHONY: perf-koperation-register-contract
 perf-koperation-register-contract: $(T)/inputs/exporter/image_export
 	$(PYTHON) -m tools.toolchain bpf-codegen --output $(T)/compiler/bpf-codegen

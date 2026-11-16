@@ -3,6 +3,7 @@ from pathlib import Path
 import difflib,fcntl,json,subprocess,tempfile,unittest
 from unittest.mock import patch
 from owned_rows import commit_selected,publish
+from publication import integrate_remote
 
 class OwnedRowTests(unittest.TestCase):
 
@@ -27,3 +28,32 @@ class OwnedRowTests(unittest.TestCase):
    self.assertEqual(subprocess.check_output(['git', *('show', ':foreign')], cwd=root, stderr=subprocess.DEVNULL),b'staged');self.assertEqual((root/'foreign').read_text(),'working')
    self.assertEqual((child/'source').read_text(),'foreign kernel work')
    self.assertFalse((root/'.git/index.lock').exists())
+   # Keep the running-image checkout at its old commit while incoming
+   # parent pins advance twice. A submodule checkout is not an unstaged
+   # parent gitlink edit to merge back into upstream's newer pin.
+   def git(repo,*args,data=None):
+    return subprocess.check_output(['git',*args],cwd=repo,input=data,stderr=subprocess.DEVNULL).strip()
+   git(root,'config','submodule.recurse','true')
+   child_tree=git(child,'rev-parse','HEAD^{tree}');pinned=expected
+   for step in (1,2):
+    incoming_child=git(child,'commit-tree',child_tree.decode(),'-p',pinned.decode(),
+                       '-m',f'incoming kernel {step}')
+    entries=git(root,'ls-tree','HEAD').splitlines()
+    entries=[b'160000 commit '+incoming_child+b'\tkernel'
+             if row.endswith(b'\tkernel') else row for row in entries]
+    contents=f'incoming ordinary file {step}'.encode()
+    blob=git(root,'hash-object','-w','--stdin',data=contents)
+    entries.append(b'100644 blob '+blob+f'\tclean{step}'.encode())
+    tree=git(root,'mktree',data=b'\n'.join(entries)+b'\n')
+    remote=git(root,'commit-tree',tree.decode(),'-p',git(root,'rev-parse','HEAD').decode(),
+               '-m',f'incoming parent {step}')
+    integrate_remote(root,remote.decode())
+    self.assertEqual(git(root,'rev-parse','HEAD:kernel'),incoming_child)
+    self.assertEqual(git(root,'rev-parse',':kernel'),incoming_child)
+    self.assertEqual(git(child,'rev-parse','HEAD'),expected)
+    self.assertEqual((child/'source').read_text(),'foreign kernel work')
+    self.assertEqual(git(root,'show',':foreign'),b'staged')
+    self.assertEqual((root/'foreign').read_text(),'working')
+    self.assertEqual((root/f'clean{step}').read_bytes(),contents)
+    self.assertFalse((root/'.git/index.lock').exists())
+    pinned=incoming_child

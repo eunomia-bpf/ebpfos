@@ -139,6 +139,17 @@ changes, and publish that commit once. The helper now retains either entry
 kind; the [real gitlink control](../../tools/eval/whole_image/test_owned_rows.py)
 also retains another staged path and dirty kernel work.
 
+The November 16 register-contract report exposed the corresponding upstream
+integration case: the parent pin advanced from fa4c32bac to a7f4337b while the
+installed-image checkout remained at 8630c440b. Treating that checkout state as
+an unstaged parent edit manufactured a gitlink merge conflict. Upstream
+integration now excludes unstaged submodule state from the temporary working
+tree and explicitly avoids recursive submodule updates. Staged gitlink edits
+still participate in their normal merge. The same existing Git control advances
+the incoming pin twice with recursion configured, preserving the old child
+checkout, dirty child content, staged/working foreign data and incoming ordinary
+files. No clone or project worktree is created by the repair.
+
 A shared main checkout can have another lane’s paths staged or its push in flight. A plain commit after explicit staging can still include pre-existing staged work.
 
 SC's [regular clock check/CSV](../../archive/experiments/sc-static-calls/NATIVE-REGULAR-20261012.md)

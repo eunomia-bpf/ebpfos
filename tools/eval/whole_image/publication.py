@@ -143,7 +143,7 @@ def integrate_remote(root, revision='origin/main'):
             raise RuntimeError('HEAD changed during upstream integration; retry from its new state')
         staged = _git(root, 'write-tree', index=temporary).decode().strip()
         dirty = _git(root, 'diff-files', '--no-renames', '--name-only', '-z',
-                     '--ignore-submodules=dirty', index=temporary).split(b'\0')
+                     '--ignore-submodules=all', index=temporary).split(b'\0')
         dirty = [path.decode() for path in dirty if path]
         if dirty:
             _git(root, 'add', '--', *dirty, index=temporary)
@@ -163,10 +163,12 @@ def integrate_remote(root, revision='origin/main'):
             working_tree = _git(root, 'merge-tree', '--write-tree', staged_merge,
                                 working_commit).decode().splitlines()[0]
             # Both merges must succeed before any working file changes.
-            _git(root, 'read-tree', '-m', '-u', working, working_tree, index=temporary)
+            _git(root, 'read-tree', '--no-recurse-submodules', '-m', '-u',
+                 working, working_tree, index=temporary)
             _git(root, 'read-tree', '-m', working_tree, staged_tree, index=temporary)
         else:
-            _git(root, 'read-tree', '-m', '-u', head, tree, index=temporary)
+            _git(root, 'read-tree', '--no-recurse-submodules', '-m', '-u',
+                 head, tree, index=temporary)
         _git(root, 'update-ref', '-m', 'integrate upstream with worktree refresh', 'HEAD', commit, head)
         os.replace(temporary, gitdir / 'index')
         temporary = None
