@@ -168,6 +168,10 @@ def recipe(tree, rung, jobs, workload_path=None):
                   census=str(tree/'units'), native_vmlinux=str(inputs/'native.vmlinux'),
                   native_source_root=str(kernel), inventory_source_root='/'.join(kernel.parts[-2:]),
                   verification_records=records, export_records=records,
+                  # The verifier's verdicts are a label the measurement joins to
+                  # the image's placement by name (tools/eval/measure.py), never
+                  # a byte of the image: this manifest is where they come from.
+                  verdicts=str(exported/'manifest.json'),
                   boot=boot, source_state=str(tree/'raw/source-state.json'), tree=str(tree),
                   input_scope='Persistent build tree '+str(tree)+', updated in place by tools/aot/tree.mk.')
     receipt = exported/'receipt.json'
@@ -194,6 +198,7 @@ def live_config(tree):
     result['live'] = dict(
         command=[sys.executable, str(ROOT/'experiments/measure/live_transaction.py'),
                  '--tree', str(tree), '--raw', '{raw}', '--split', '2', '--no-isolate',
+                 '--progress', '--timeout', '1800',
                  '--workers', str(live_workers(memory_mib=live_transaction.GUEST_MIB))],
         native_arm='native', arms=dict(runtime='runtime', aot='aot'),
         outputs=outputs, runtime_outputs=outputs)
