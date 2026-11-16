@@ -35,7 +35,11 @@ kops-definition-subset:
 	  $(if $(KOPS_COLLECT_ONLY),--assembly-collect-only) \
 	  $(if $(KOPS_BASELINE_COHORT),--assembly-baseline-cohort) \
 	  --assembly-prepared $(T)/inputs/prepared/export --assembly-memory-mib $(or $(KOPS_MEMORY_MIB),2048) \
-	  --assembly-load-jobs $(or $(KOPS_LOAD_JOBS),2) --output $(RAW)/kops-definition-subset-$(KOPS_RUN)
+	  --assembly-load-jobs $(or $(KOPS_LOAD_JOBS),2) \
+	  --assembly-batch-size $(or $(KOPS_BATCH_SIZE),512) \
+	  --assembly-load-cpu-seconds $(or $(KOPS_LOAD_CPU_SECONDS),60) \
+	  --assembly-timeout-seconds $(or $(KOPS_TIMEOUT_SECONDS),1200) \
+	  --output $(RAW)/kops-definition-subset-$(KOPS_RUN)
 
 .PHONY: kops-proof-objects
 kops-proof-objects:

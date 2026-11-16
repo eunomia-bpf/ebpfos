@@ -4040,3 +4040,29 @@ VERIFIED's newer retained-data join reports five accepted loads above one
 wall second and a maximum of 29.95 wall seconds. The earlier 22.02-second
 entry remains a real example, rather than the current maximum or an isolated
 CPU sample. The full-census 60-CPU-second budget stays unchanged.
+
+## Durable focused whole-definition loads, 2026-11-16
+
+Job 820 selected the complete 190-definition baseline cohort on Native fa4,
+but a single busy guest exceeded its outer timeout before collection. The
+question is whether focused instruction-family loads can reuse the same
+bounded batches and durable progress that now protect full censuses.
+
+The existing assembly_group selector now sends every fresh family through
+the existing census_export runner. This removes its separate single-guest
+native-family branch. Selection still intersects actual instruction records
+with the requested baseline, including earlier accepted entries; compilation,
+input bindings and verdict definitions are unchanged. Batch sizing, per-load
+CPU budget and guest timeout are explicit options recorded in cohort.json.
+The shared runner controls concurrent guests from available memory and the
+job's budget, records the base image, and saves each finished batch before
+the complete join. A fresh run uses 60 CPU seconds per load by default.
+
+Collection-only mode reads both legacy single-batch data and the active
+batch list from a newer run without launching guests. Such a collection
+describes its retained data, not a newly measured kernel. The existing census
+resume test is extended within the same test node to exercise focused
+delegation, accepted baseline members, explicit budgets, multiple batches,
+and both collection formats. Focused host confirmation follows this commit;
+current fa4 inputs remain with VERIFIED until its census finishes. The six
+measurement definitions and trusted semantic labels remain unchanged.
