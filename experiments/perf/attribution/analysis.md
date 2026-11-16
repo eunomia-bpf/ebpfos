@@ -1190,3 +1190,54 @@ retaining the complete terminal rejection before changing the generic rule.
 Then size bpf_unspec#0 in the 1068 logs and address that class, followed by
 nullable dereference. CORE must retain the measured one verified/three trusted
 status until actual acceptance evidence changes it. No M10 full rerun is needed.
+
+### Current composition refusal paths, 2026-11-16
+
+The question is which current generic cause keeps the existing composition
+components trusted. This is normal-only admission on the installed isolation
+configuration's Native base and eBPFOS image (kernel source 8630c440b1), using
+CORE's retained fresh component packages. Both guests have four vCPUs and
+2 GiB; each normal load has a one CPU-second budget. These are focused load
+diagnostics, with no workload execution, publication or timing comparison.
+
+| Input and change | Native terminal result | eBPFOS image terminal result |
+| --- | --- | --- |
+| Current loop_add, job 1166 | -13 at instruction 114: nullable gendisk read | Same |
+| Current filemap_get_entry, job 1167 | -13 at instruction 36: unknown scalar alignment of atomic_cmpxchg | Same |
+| Original source conditions retained through re-emission, job 1169 | Option B used at instruction 114; -13 at instruction 123: nullable pointer used by bit operation preparation | Same |
+
+The first line of the loop_add log still says the legacy model cannot describe
+sprintf's variadic prototype. The native model then succeeds and the verifier
+enters the body. That line is not the terminal rejection. The proposed
+extension-root type-match relaxation would act on a different path; it was
+not implemented. The current compiler already emits a fixed three-argument
+sprintf declaration in the retained offline reproduction.
+
+The fresh version builder passed an explicit source file, so the common
+proposal adapter omitted its original-source conditions. The subsequent
+KOperation relocation re-emitted LLVM without those conditions again.
+4eddd8c50d and 11269ad017 retain original facts per packaged unit, merge shared
+copies, and transport the original scope through re-emission. This grants no
+unchecked use introduced by a changed version. Existing host packaging test
+1168 passes (173.62 seconds). The real loads of 1169 demonstrate the first
+nullable read advancing, not whole-component admission. Their next failing
+memory use belongs to a decoded KOperation, which the source-use visitor had
+omitted; 39e2514cd5 extends that visitor using the existing decoded memory
+footprint accessor, with its focused test and load control pending.
+
+The requested historical class size comes from job 1068's completed 18 raw
+batch logs at raw/verified-census-20261115T152737Z: 229 entries each contain one
+bpf_unspec#0 diagnostic, agreeing with entries.csv. All 229 currently referenced
+objects carry .bpf.native; ten also carry a __SCT__ symbol. This is not a count
+of 229 static-call failures. For example, paranoid_xstate_size_valid fails at
+instruction 3, its CPU-alternative native-sequence marker, before its later
+__SCT__ call. cgroup_kill_sb has an indirect callback sequence, while
+is_vmalloc_or_module_addr has a CPU-alternative sequence. The common diagnostic
+covers different unmodeled native sequences. Referenced inputs are live store
+paths, so this symbol inspection alone is not a byte-identity assertion about
+the historical guest. Raw load logs remain the historical rejection evidence.
+
+All raw outputs stay under raw/attribution/20261116-m10-* and their matching
+raw/steps-m10-* folders. These results neither change coverage definitions nor
+refresh application ratios. The whole composition remains one verified and
+three trusted until CORE has new transaction evidence.
