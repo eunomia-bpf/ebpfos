@@ -960,6 +960,11 @@ int main(int argc, char **argv)
    * libbpf's userspace relocation/type data before opening the next object;
    * retaining a vmlinux BTF copy per component does not scale to the image. */
   for (size_t i = 0; i < count; ++i) if (entries[i].object == object) {
+   /* An entry whose program did not load has no fd; duping -1 failed with
+    * EBADF and ended the whole piece, so a batch of 924 definitions whose
+    * four healthy sibling objects had loaded published nothing
+    * (aot/batch-000-c00, 2026-11-15). Only a real fd is duped. */
+   if (entries[i].fd < 0) continue;
    int fd = fcntl(entries[i].fd, F_DUPFD_CLOEXEC, 0);
    if (fd < 0) {rc = -errno;goto done;}
    entries[i].fd = fd;entries[i].fd_owned = true;
