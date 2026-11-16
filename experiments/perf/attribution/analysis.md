@@ -1688,3 +1688,34 @@ syntactically matching fields do not exclude bytewise aliases or unknown
 writers. Thus complete_image=0 and read_promotions=0 remain accurate after
 processing the full active population. Existing raw per-unit tables and
 status.tsv are retained; no additional verifier field bound was installed.
+
+### Stock induction-form diagnostic after the source-model repairs
+
+The next short diagnostic uses the existing two-component version adapter,
+not a second compiler or pipeline. Committed input-loop-indvars.json applies
+stock loop-simplify, LCSSA, indvars and simplifycfg after the existing nominal
+Native object descriptions. Independent reference emission uses the existing
+EarlyCSE configuration. Both prepare their KOperations against current Native
+BTF and capture original source facts before transformation. Jobs 1267/1268
+start at actual source 39196547c6 / kernel 035a7de118 and each target takes
+one second.
+
+Executable sections are byte-identical between the newly emitted reference
+and induction-form candidate: alloc_pid 2,496 bytes, filemap_get_entry 544
+bytes. Thus the loop pass supplies no code change or admission gain; no
+unchanged candidate guest is run. These sizes are BPF bytes, not native/JIT
+instruction counts or performance ratios.
+
+The fresh reference differs from the old retained process load by 48 bytes:
+three 64-bit immediate-load pairs disappear, with corresponding branch-offset
+changes. This is a changed re-emission under the current shared compiler,
+not an indvars gain or an isolated attribution to any compiler commit. That
+actual input change justifies one new normal diagnostic, 1269, on Native with
+8 GiB and the same 60-second CPU budget. It finishes in 67 seconds: the
+process component again expires (-62), while filemap_get_entry verifies in
+7,874 microseconds. No function execution or live publication is claimed
+by this verify-only load. Increasing unchanged budgets or rerunning the
+identical induction candidate adds no evidence. Actual loop-state convergence
+and closed source writer/alias evidence remain the process component's next
+work; fabricated field bounds, index masks and instruction rewrites from
+verifier facts remain excluded. Official paired workload ratios are unchanged.
