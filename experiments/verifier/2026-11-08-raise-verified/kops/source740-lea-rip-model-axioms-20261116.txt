@@ -1,0 +1,13 @@
+'KProgTV.NativeLinkRelocation.lea_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KProgTV.NativeLinkRelocation.lea_checked_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KProgTV.NativeLinkRelocation.lea_handler_after_decode' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Quot.sound]
+'KProgTV.NativeLinkRelocation.lea_full_frame' depends on axioms: [propext, Quot.sound]
+'KProgTV.NativeLinkRelocation.checked_rel32_target' depends on axioms: [propext]
+'KProgTV.NativeLinkRelocation.decode_call_bytes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KProgTV.NativeLinkRelocation.checked_call_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KProgTV.NativeLinkRelocation.rel32_call_preservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KProgTV.NativeLinkRelocation.relocated_call_reflects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KProgTV.NativeLinkRelocation.immediate_patch_preserves_outside' depends on axioms: [propext]

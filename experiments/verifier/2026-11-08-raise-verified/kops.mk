@@ -382,6 +382,12 @@ kops-lea-model:
 .PHONY: kops-ud2-model
 .PHONY: kops-call-model
 .PHONY: kops-lea-relocation-model
+.PHONY: kops-lea-relocation-contexts
+kops-lea-relocation-contexts:
+	$(PYTHON) -m tools.eval.whole_image.kprog --jobs $(JOBS) \
+	  --lea-relocation-contexts $(KOPS_OPERATION_INPUTS) --formal-results $(KOPS_LEA_MODEL) \
+	  --output $(RAW)/kops-lea-relocation-contexts-$(KOPS_RUN)
+
 kops-lea-relocation-model:
 	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) --lean-threads 1 \
 	  --formal-targets tv:NativeLinkRelocation \

@@ -3452,3 +3452,35 @@ retain their explicitly intermediate scopes. The same-cohort kernel pointer
 has also been aligned by VERIFIED's `840486e338` with `c8d24aad1`; this does
 not rebuild or relabel Source 740 or the ongoing matched census. New
 whole-definition verified gain stays zero.
+
+
+### Universal RIP-relative LEA step, 2026-11-16
+
+The largest remaining LEA binding class references writable `__bug_table`
+metadata, which also contains code and string relocations. Treating it as a
+fresh readonly byte array would change the premise. This proof instead closes
+the address-only instruction step before object capabilities: a seven-byte
+REX.W/RIP-relative LEA computes a value without reading the target memory.
+
+Tracked patches extend the existing upstream `NativeLinkRelocation` module
+and reuse its canonical X86 decoder, signed-relocation equation and existing
+`Refinement.X86Lea` C-simulator materialized-address core. No separate decoder,
+interpreter or ordinary-code verifier rule is introduced. The theorems cover
+all 16 destination GPRs and every 32-bit displacement; decoding produces
+`PC + 7 + signExtend(displacement)`. Under the existing signed-range premise,
+the relocated destination equals its target. The complete state theorem
+preserves flags, vector state, memory, permissions and ordered effects, apart
+from the specified destination GPR and next PC. Logical code/object tokens
+still need their existing representation relation, and target object authority,
+lifetime, runtime patching and compound-record composition remain separate.
+
+Job 782 fails after 24 seconds because the newly written associativity step
+does not close; its error and generated `sorryAx` diagnostic are retained and
+are not a checked proof. The corrective tracked patch supplies the explicit
+`(PC + 2) + 5 = PC + 7` equality. Job 783 checks the entire module in 25 seconds,
+with the exact printed axiom dependencies retained here. The handler theorem
+uses Lean.ofReduceBool along with the listed foundational axioms; the final
+checked module prints no admitted-proof axiom. No memory guard or theorem
+premise is relaxed. Module-level parallelism remains in the existing runner;
+this focused dependency finishes within a minute. New whole-definition
+verified gain remains zero and the current trusted labels are unchanged.

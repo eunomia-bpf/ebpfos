@@ -614,6 +614,82 @@ def ud2_contexts(tree, inputs, output, jobs):
     print(json.dumps(receipt),flush=True)
 
 
+def lea_relocation_contexts(inputs,output,jobs,model=None):
+    """Bind actual LEA bytes to the checked address-only model premises."""
+    from tools.aot.elf import ELF
+    from tools.aot.link import read_tiers,write_tiers
+    encoder = encoder_module()
+    selected = [row for row in read_tiers(inputs/'records.csv')
+                if 'lea' in row['machine_mnemonics'].split('; ')]
+    module = next((row for row in read_tiers(model/'modules.csv')
+                   if row['module']=='NativeLinkRelocation'),None) if model is not None else None
+    model_status = module['status'] if module else 'unrecorded'
+
+    def inspect(row):
+        folder = inputs/row['id']
+        image = ELF(folder/(row['offset']+'.o'))
+        text_index = next(i for i,s in enumerate(image.sections) if s.name=='.text')
+        text = image.sections[text_index].data
+        instructions = encoder.parse_asm_text((folder/(row['offset']+'.asm')).read_text())
+        entries = [entry for i,s in enumerate(image.sections)
+                   if s.header[1]==4 and s.header[7]==text_index for entry in image.relocation_entries(i)]
+        records = []
+        for insn in instructions:
+            if insn.mnemonic != 'lea':
+                continue
+            code = text[insn.addr:insn.end_addr]
+            template = (len(code)==7 and code[0] in (0x48,0x4c) and code[1]==0x8d and code[2]&0xc7==5)
+            destination = ((code[2]>>3)&7) | ((code[0]&4)<<1) if template else ''
+            relocations = [entry for entry in entries if entry[0]==insn.addr+3]
+            context,target,object_offset,size,flags,contents = 'PC-relative','', '', '', '', []
+            for offset,info,addend in relocations:
+                symbol = image.symbols[info>>32]
+                section = image.symbol_sections[info>>32]
+                target = image.symbol_name(symbol)
+                object_offset = symbol[4]+addend+4
+                if section and section<len(image.sections):
+                    obj = image.sections[section]
+                    context,size,flags = obj.name,obj.header[5],obj.header[2]
+                    for index,s in enumerate(image.sections):
+                        if s.header[1]==4 and s.header[7]==section:
+                            for at,reloc,delta in image.relocation_entries(index):
+                                contents.append(dict(offset=at,type=reloc&0xffffffff,
+                                    symbol=image.symbol_name(image.symbols[reloc>>32]),addend=delta))
+                else:
+                    context = 'external-symbol'
+            records.append(dict(id=row['id'],function=row['function'],offset=row['offset'],
+                instruction=insn.addr,record_instructions=len(instructions),native_bytes=code.hex(' '),
+                template='RIP64' if template else 'outside_RIP64',destination=destination,
+                source_displacement=int.from_bytes(code[3:7],'little',signed=True) if template else '',
+                context=context,target=target,object_offset=object_offset,object_bytes=size,object_flags=flags,
+                writable=bool(flags&1) if isinstance(flags,int) else '',
+                text_relocations=json.dumps(relocations,separators=(',',':')),
+                object_relocations=json.dumps(contents,separators=(',',':')),
+                formal_model=model_status,label='trusted',
+                obligation='final PC/range/target and object capability; compound-record composition and Linux environment remain separate'))
+        return records
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        records = [row for rows in pool.map(inspect,selected) for row in rows]
+    output.mkdir(parents=True,exist_ok=True)
+    write_tiers(output/'instructions.csv',records)
+    definitions = {}
+    for row in records:
+        value = definitions.setdefault((row['id'],row['function']),dict(instructions=0,templates=set(),contexts=set()))
+        value['instructions'] += 1
+        value['templates'].add(row['template'])
+        value['contexts'].add(row['context'])
+    write_tiers(output/'definitions.csv',[dict(id=identity,function=name,instructions=row['instructions'],
+        templates='; '.join(sorted(row['templates'])),contexts='; '.join(sorted(row['contexts'])),
+        formal_model=model_status,label='trusted') for (identity,name),row in sorted(definitions.items())])
+    receipt = dict(records=len(selected),instructions=len(records),definitions=len(definitions),
+        templates=dict(Counter(row['template'] for row in records)),contexts=dict(Counter(row['context'] for row in records)),
+        writable_targets=sum(row['writable'] is True for row in records),
+        formal_results=str(model) if model else None,formal_model=model_status,inputs=str(inputs),kprog_commit=COMMIT,
+        scope='actual RIP64 byte and relocation premises for the universal address-only model; target mutability retained; no object authority or whole-definition acceptance claim')
+    (output/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
+    print(json.dumps(receipt),flush=True)
+
+
 def call_contexts(tree, inputs, output, jobs, *, bodies=False, relocations=False):
     """Report actual call bindings through the upstream target-BTF bridge.
 
@@ -986,6 +1062,8 @@ def main():
     parser.add_argument('--fault-fragment', action='store_true', help='use the operand-free opcode wrapper without entry-state observers')
     parser.add_argument('--ud2-contexts', type=Path, help='actual UD2 records for Linux bug-table context reporting')
     parser.add_argument('--call-contexts', type=Path, help='actual CALL records for upstream target-BTF bridge reporting')
+    parser.add_argument('--lea-relocation-contexts', type=Path, help='actual LEA records for checked address-only model premises')
+    parser.add_argument('--formal-results', type=Path, help='retained model-module outcomes for a premise report')
     parser.add_argument('--native-call-bodies', action='store_true', help='also retain actual Native target-body rendering')
     parser.add_argument('--native-call-relocations', action='store_true', help='also report actual CALL relocation premises')
     parser.add_argument('--formal-targets', nargs='+', help='upstream ISA theorem modules and imports; tv: selects translation-validation modules')
@@ -995,6 +1073,9 @@ def main():
     parser.add_argument('--family')
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
     args = parser.parse_args()
+    if args.lea_relocation_contexts:
+        lea_relocation_contexts(args.lea_relocation_contexts,args.output,args.jobs,args.formal_results)
+        return
     if args.linked_operation_inputs:
         linked_operation_inputs(args.tree,args.linked_operation_inputs,args.output,args.jobs,
                                 repair=args.repair_linked_inputs,empty_stream_fix=args.empty_stream_fix)
