@@ -3093,3 +3093,76 @@ Raw outputs remain in `raw/kops-source-ranking-source740-20261115/`,
 `raw/kops-operation-inputs-source740-20261115/` and
 `raw/kops-segment-observations-source740-20261115/`, with the corresponding
 queued step logs and receipts.
+
+## Actual native records, full kprog rendering and scoped model checks, 2026-11-16
+
+Source incidence is an initial priority proxy; actual remaining instruction
+records give a different order after ordinary MOVs have lowered to BPF.
+Job 750 read all 31,690 compiled units in 39 seconds, retaining 12,863 referenced
+native records. Distinct owning definitions rank UD2 first (3,203), then LEA
+(1,827), CALL (408), STI (319), CLI (314) and NOP (295). The actual ranking is
+`source740-native-family-ranking-20261116.csv`. These are overlapping proof
+families, not whole-image verified counts.
+
+An initial adapter error is corrected explicitly. Jobs 746/750 called the
+low-level `encode()` and treated its UD2 error as a complete kprog refusal;
+754 consequently produced a superseded parser-refusal table. The complete
+`append_branch_or_ret()` renderer supports UD2 through
+`X86_SIM_L_INVALID_OPCODE_FAULT()`. Job 755 reran the actual record inventory
+through that full entry point: 10,929 records render and 1,934 remain
+unavailable. The older outputs stay as failure evidence; their parser
+disposition is not a result from the complete tool. No normal-load census
+used these diagnostic tables.
+
+| Check | Result | Seconds |
+| --- | --- | ---: |
+| 750 actual record inventory | 12,863 records; source-only ranking superseded for proof order | 39 |
+| 751 initial LEA GPR observations | failed: two unrelocated PC-address forms lack the complete code-address relation | 11 |
+| 752 LEA with explicit local allocation binding | 9 forms / 3,389 records; 288 GPR comparisons agree | 8 |
+| 753 upstream LEA model | Lean 4.19.0 checks 10 modules with 3 concurrent workers | 40 |
+| 755 full kprog renderer | 10,929 rendered / 1,934 unavailable records | 37 |
+| 755 full-model compile | failed on upstream relative include path; no guest ran | 1 |
+| 756 full UD2 model | real KVM rejects the private entry-input ISA before analyzing UD2 | 6 |
+| 757 operand-free UD2 opcode model | real KVM rejects its architectural-fault memory access after 2 instructions | 9 |
+
+For LEA, nine local `__bug_table` address forms have their original instruction
+bytes and PC-relative relocation shape in the control, bound to explicit
+12-byte control allocations. The comparison observes GPR results, not a
+certificate for every original allocation or its kernel BTF capability.
+The two PC-relative forms from 751 are separate obligations, not evidence
+that kprog's complete code-address model is wrong: the low-level encoding
+alone omits the program's code-token relation. Nine external resident targets
+also require that actual binding, and fifteen compound LEA records are
+outside the single-instruction control. Their raw records stay available.
+The model's ten Lean modules, including `X86LeaHandler`, check without
+warnings or admitted-proof diagnostics. The universal model theorem and
+these concrete comparisons do not establish the remaining record-binding,
+fault, allocation-authority or concurrency obligations.
+
+UD2 has one distinct observed byte form (`0f 0b`) in 5,508 records belonging
+to 3,203 definitions. The unmodified full kprog program first fails in this
+kernel on its private entry observer, `BPF_MOV uses reserved fields`, before
+any instruction analysis. A second control wraps the same upstream,
+operand-free UD2 emitter without those unused entry observers. That ordinary
+BPF artifact reaches its modeled architectural fault and is rejected with
+`R0 invalid mem access 'scalar'` after two instructions. Neither result adds
+support for a private proof ISA to this kernel, and neither changes the
+compiled definition. Linux's returning WARN path is a separate environment
+relation; kprog's architectural fault alone does not prove it.
+
+`source740-ud2-kprog-verdicts-20261116*.csv` publishes the 3,203 per-definition
+trusted proof dispositions from the actual opcode-model load, with its
+diagnostic retained in `source740-ud2-model-load-20261116.json`. They are
+KOperation proof dispositions, not 3,203 new normal-verifier refusals or
+admission losses. Official whole-definition labels still come from VERIFIED's
+matched census and measurement command. New verified gain from this work is
+zero; the verifier's instruction-preservation and width-eight identity
+protections remain unchanged.
+
+Raw 751/752, 753, 755/756 and 757 outputs are under the corresponding
+`raw/kops-lea-observations-*`, `raw/kops-lea-model-*`,
+`raw/kops-operation-inputs-source740-renderer-20261116`, and
+`raw/kops-fault-observations-*` directories, with every queue attempt retained.
+CALL is the next actual family: the full renderer records 747 unresolved-call
+records across 408 definitions; their kernel call-target/context relation
+remains a proof obligation rather than a reason to modify ordinary code.

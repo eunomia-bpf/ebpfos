@@ -8,5 +8,16 @@
   "source_subset": "raw/kops-subset-20261113-subset",
   "guest_memory_mib": 2048,
   "batch_size": 512,
-  "load_only": true
+  "load_only": true,
+  "current_source_proofs": {
+    "kernel": "c8d24aad1",
+    "compilation": "units/compilation.json",
+    "source_job": 740,
+    "kprog_commit": "1c76020b9c6a12b4fd6a5e4fa75ef23ebf34d722",
+    "actual_inventory": "raw/kops-operation-inputs-source740-renderer-20261116",
+    "ud2_proof": "raw/kops-fault-observations-source740-ud2-opcode-20261116",
+    "lea_model": "raw/kops-lea-model-source740-20261115",
+    "lea_observations": "raw/kops-lea-observations-source740-lea-bindings-20261115",
+    "scope": "KOperation proof dispositions and scoped model evidence; no new whole-definition admission count"
+  }
 }

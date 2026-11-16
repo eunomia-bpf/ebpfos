@@ -1023,3 +1023,22 @@ scope, with zero verified gain; the kernel's GS rules stay unchanged. KOPS
 now inventories actual records across all 740 compiled units so later family
 priorities reflect remaining KOperations rather than source MOVs already
 lowered to ordinary BPF. It writes only its own raw evidence.
+
+KOPS 2026-11-16: actual record order is UD2 (3,203 definitions), LEA
+(1,827), then CALL (408). The initial low-level `encode()` refusal for UD2
+was superseded: the complete kprog renderer supports architectural #UD.
+Job 755 rerenders every record correctly; 756 observes the full program's
+private entry-ISA rejection, and 757 checks the operand-free upstream UD2
+macro in real KVM, reaching its modeled fault and receiving a scalar-memory
+rejection. The per-definition UD2 table is a trusted proof disposition,
+not a normal-census admission loss. KOPS hands that table and its actual
+model-load receipt to VERIFIED for the measurement record; it changes no
+measurement definition or image byte.
+
+LEA's nine local-binding forms agree in 288 real-KVM GPR comparisons (752),
+and ten upstream model modules pass Lean (753). Two PC-token forms, nine
+external resident targets and fifteen compound records keep explicit
+obligations. CALL's full-renderer unresolved targets have their own 408-row
+proof table (758). All of this runs beside 748; KOPS holds no full-census or
+fixed-sample wait. Kernel/Native scope remains the actual `c8d24aad1`
+compilation used by 740; later parent pins are not claimed as its subjects.

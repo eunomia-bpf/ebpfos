@@ -213,3 +213,13 @@ c8d24aad1,will-745,kprog_operation_input_driver,,,,,,,0,FAILEDmissingPyYAMLinthe
 c8d24aad1,will-746,kprog_MOV_operation_inputs,,,,,,,12,PASS5443MOVsourcedefinitions5478actualrecords;3020translations2458unavailable;allproofcandidatestrusted;noverifiercount
 c8d24aad1,will-747,kprog_MOV_GS_address_counterexamples,,,,,,,17,PASSrealKVM11actualforms17records;176zeroGSagreements176nonzeroGSmismatches;unmodifiedkproglosesGSinput;zeroverifiedgain
 c8d24aad1,will-749,kprog_all_operation_inputs,,,,,,,0,FAILEDunquotedfamilyasteriskexpandedbyrecipeshell;nooperationread;retainedraw;quotedfollowup
+c8d24aad1,will-750,kprog_actual_record_inventory,,,,,,,39,PASS31690units12863records;actualfamilyUD23203LEA1827CALL408;lowlevelencoderdispositionssupersededby755
+c8d24aad1,will-751,kprog_LEA_initial_observations,,,,,,,11,FAILED2no-relocPCaddressforms;directencodinglacksprogramcode-tokenrelation;64GPRmismatches;rawretained
+c8d24aad1,will-752,kprog_LEA_local_binding_observations,,,,,,,8,PASSrealKVM9forms3389records288GPRagreements;9external2PC15compoundrecordsretainobligations;noverifiergain
+c8d24aad1,will-753,kprog_LEA_upstream_model,,,,,,,40,PASSLean4.19.0checks10upstreammodules3workers;modeltheoremnotwholedefinitionproof;noverifiergain
+c8d24aad1,will-754,kprog_UD2_lowlevel_dispositions,,,,,,,1,SUPERSEDEDlowlevelencodeisnotfullkprog;fullrendererhandlesUD2;rawretained;noadmissionclaim
+c8d24aad1,will-755,kprog_full_record_renderer,,,,,,,37,PASS31690units12863records10929rendered1934unavailable;UD2supportedbyfullrenderer;earlierlowlevelrefusalinferencewithdrawn
+c8d24aad1,will-755,kprog_UD2_full_model_compile,,,,,,,1,FAILEDupstreamrelativeheaderinclude;noguest;retainedraw;includepathfixed
+c8d24aad1,will-756,kprog_UD2_full_entry_model,,,,,,,6,PASSrealKVMloadattemptrejectedEINVALprivateentryinputISA;0insnsanalyzed;notUD2semanticrefusal;rawretained
+c8d24aad1,will-757,kprog_UD2_operand_free_model,,,,,,,9,PASSrealKVMmodelrejectedEACCESafter2insnsR0invalidscalaraccess;1actualbyteform5508records3203trustedproofdispositions;zeroverifiedgain
+c8d24aad1,will-758,kprog_CALL_full_renderer_dispositions,,,,,,,0,PASS408definitions747records;unresolvedkernelcalltargetsbyfullrenderer;trustedproofdispositions;normalcensusunchanged
