@@ -321,7 +321,7 @@ def operation_family(inputs, output, family=None, proof=None):
     print(json.dumps(receipt), flush=True)
 
 
-def fault_observations(tree, inputs, output):
+def fault_observations(tree, inputs, output, *, opcode_only=False):
     """Load kprog's complete UD2 fault model for every distinct observed byte form."""
     from tools.aot.elf import ELF
     from tools.aot.export import csv_rows
@@ -343,7 +343,16 @@ def fault_observations(tree, inputs, output):
         name = 'kprog_fault_'+str(index)
         instructions = encoder.parse_asm_text(Path(form['assembly']).read_text())
         source, obj = build/(name+'.bpf.c'), build/(name+'.o')
-        source.write_text(encoder.render_program(name, instructions, kind='xdp', exit_addr=len(text)))
+        if opcode_only:
+            lines = [f'#include "{PREFIX}/kprog/x86/x86_sim_local_bpf.h"',
+                     'SEC("xdp")', f'int {name}_x86_sim_xdp(struct xdp_md *ctx) {{']
+            for instruction in instructions:
+                encoder.append_branch_or_ret(lines, instruction, {i.addr for i in instructions},
+                                             next_addr=instruction.end_addr)
+            lines += ['}', 'X86_SIM_LICENSE();']
+            source.write_text('\n'.join(lines)+'\n')
+        else:
+            source.write_text(encoder.render_program(name, instructions, kind='xdp', exit_addr=len(text)))
         command = ['clang-18', '-target', 'bpf', '-O2', '-g',
                    '-I'+str(PREFIX/'kprog/x86/micro-prog'),
                    '-I'+str(PREFIX/'vendor/libbpf/src'), '-I'+str(PREFIX/'vendor/libbpf/include/uapi'),
@@ -366,7 +375,8 @@ def fault_observations(tree, inputs, output):
     rows = list(csv_rows(output/'run/objects/loads.csv.gz'))
     receipt = dict(family='ud2', forms=len(forms), records=sum(len(form['owners']) for form in forms.values()),
                    rows=rows, kprog_commit=COMMIT,
-                   scope='full kprog UD2 architectural-fault program; Linux WARN-return relation remains separate')
+                   scope=('operand-free kprog UD2 opcode fragment' if opcode_only else 'full kprog UD2 architectural-fault program')+
+                         '; Linux WARN-return relation remains separate')
     (output/'receipt.json').write_text(json.dumps(receipt, indent=2)+'\n')
     print(json.dumps(receipt), flush=True)
 
@@ -495,13 +505,14 @@ def main():
     parser.add_argument('--operation-family', type=Path, help='actual record inventory for a per-definition proof table')
     parser.add_argument('--proof-results', type=Path, help='retained complete kprog model load results')
     parser.add_argument('--fault-observations', type=Path, help='actual UD2 records for a complete kprog model load')
+    parser.add_argument('--fault-fragment', action='store_true', help='use the operand-free opcode wrapper without entry-state observers')
     parser.add_argument('--formal-targets', nargs='+', help='upstream ISA model theorem modules and their imports')
     parser.add_argument('--output', type=Path)
     parser.add_argument('--family')
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
     args = parser.parse_args()
     if args.fault_observations:
-        fault_observations(args.tree, args.fault_observations, args.output)
+        fault_observations(args.tree, args.fault_observations, args.output, opcode_only=args.fault_fragment)
         return
     if args.operation_family:
         operation_family(args.operation_family, args.output, args.family, args.proof_results)

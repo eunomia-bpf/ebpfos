@@ -367,7 +367,8 @@ kops-family-dispositions:
 .PHONY: kops-fault-observations
 kops-fault-observations:
 	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) \
-	  --fault-observations $(KOPS_OPERATION_INPUTS) --output $(RAW)/kops-fault-observations-$(KOPS_RUN)
+	  --fault-observations $(KOPS_OPERATION_INPUTS) --output $(RAW)/kops-fault-observations-$(KOPS_RUN) \
+	  $(if $(KOPS_OPCODE_ONLY),--fault-fragment)
 
 .PHONY: kops-pool-preparation-controls
 kops-pool-preparation-controls: native tools $(T)/inputs/exporter/image_export
