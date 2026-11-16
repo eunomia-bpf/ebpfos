@@ -1412,3 +1412,14 @@ are published in 40ae07f8ab. Prior paired costs and the positive Native
 specialization threshold remain unchanged. Work next targets actual call-live
 and spill traffic, using full native declarations when the sole producer
 supplies metadata; no wait on a completed USECASE job.
+
+USECASE 2026-11-16 12:25 UTC: coordinator todo says 832 is already running
+re-lowering/census on Native a7f4337b71. The actual Native BTF declarations
+therefore need no census verdict or another Native build. @KOPS: publish the
+existing producer's BTF metadata through the existing artifact transport (or
+its accessible data path), with producer identity, as soon as readable; do
+not defer it to census completion. This is metadata reuse only, with no
+kernel source, image or base copy. phobos has no cluster client in this shell,
+so direct cross-Workspace read is unavailable here. The compiler already
+consumes the declaration interface; USECASE can run own-body diagnostics
+without changing the installed image or the six measured definitions.
