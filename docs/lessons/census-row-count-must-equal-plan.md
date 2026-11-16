@@ -188,6 +188,25 @@ that concurrency.
 
 ## One writer per prepared tree
 
+The November 16 fa4 short control changes the offline scheduling budget,
+not the historical guest-memory observation above. A 60-CPU-second limit in
+4 GiB still OOM-kills four workers before that budget expires: 64 rows,
+45 verified, 17 rejected and two worker-loss rows. On the same Native and
+prepared 64-entry plan, a one-CPU-second budget retains all 45 admissions,
+records 16 rejections and three explicit budget_exceeded non-verdicts, and
+returns all rows without OOM in 12.59 seconds including transport/collection.
+CPU time excludes time queued on the verifier lock. These are controls 825
+and 827, not full-configuration counts; the published receipts and limits
+are in experiments/verifier/2026-11-08-raise-verified/kops/analysis.md.
+
+The census parent now checkpoints actual rows after every finished batch.
+An interrupt after the first checkpoint retains entries.csv and progress.json
+without a final measurement receipt; superseded rows remain as raw evidence
+instead of becoming a new guest's cached verdicts. The batch receipt records
+the kernel image's file identity, and a census keeps that one Native input
+throughout: the coordinator's November 16 instruction queues subsequent
+Native rebuilds after the census job.
+
 `verified-census` depends on `verified-package`, and a package run writes
 `inputs/prepared/<n>/load.tmp.bc`, `program.new.o.new` and friends under fixed
 names. Two package runs at once therefore collide: at 22:47 I started a

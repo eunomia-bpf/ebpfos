@@ -3929,3 +3929,13 @@ throughout; every future KOPS Native rebuild depends on that census job.
 VERIFIED's already-started 826 parsed the earlier defaults, so it must use a
 fresh make with the validated parameters before its census phase. KOPS has
 handed over that concrete adjustment and performs no Native/prepared write.
+
+828 confirms the final one-CPU-second default forwarding and both existing
+focused test nodes: two pass in 30.43 seconds. No further guest replay is
+needed after the validated 827 control, since these defaults match its
+explicit parameters. The implementation, default change and generated real
+control receipts are committed and pushed; VERIFIED receives the exact
+parameters and the request to refresh 826's already-parsed census command.
+This completes the census-speed handoff. The official isolation count still
+waits for VERIFIED's single matched full census, and KOPS schedules every
+future Native rebuild after that census job.
