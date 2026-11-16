@@ -187,13 +187,15 @@ def _run(args):
             if all(path.stat().st_mtime <= stamp for path in collection_sources if path.exists()):
                 return label, folder, previous['returncode'], label+'.log'
         collect = not verify_only and (args.collect_only or ((args.resume or getattr(args, 'verifier_inputs', None) is not None) and completed))
-        if (args.resume or getattr(args, 'verifier_inputs', None) is not None) and not collect and not persistent and (args.run/label).exists():
+        if (verify_only or args.resume or getattr(args, 'verifier_inputs', None) is not None) and not collect and not persistent and (args.run/label).exists():
             # A cancelled extraction can contain export.rc before the object
             # files have arrived. Preserve it and run the unfinished guest.
             suffix = 0
             while (args.run/(label+f'.incomplete-{suffix:03d}')).exists():
                 suffix += 1
             shutil.move(args.run/label, args.run/(label+f'.incomplete-{suffix:03d}'))
+        if verify_only and not collect:
+            set_aside(folder/'objects/verifications.json')
         if collect:
             command.append('--collect-only')
         (folder/('collect-command.json' if collect else 'command.json')).write_text(json.dumps(command)+'\n')
