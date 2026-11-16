@@ -328,6 +328,12 @@ kops-linked-operation-inputs:
 	  --linked-operation-inputs $(KOPS_OPERATION_INPUTS) --output $(RAW)/kops-linked-operation-inputs-$(KOPS_RUN)
 
 .PHONY: kops-repair-linked-inputs
+.PHONY: kops-linked-model-observations
+kops-linked-model-observations:
+	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) \
+	  --linked-model-observations $(KOPS_LINKED_INPUTS) --family $(KOPS_FAMILY) \
+	  --output $(RAW)/kops-linked-model-observations-$(KOPS_RUN)
+
 kops-repair-linked-inputs:
 	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
 	  --linked-operation-inputs $(KOPS_OPERATION_INPUTS) --repair-linked-inputs $(KOPS_LINKED_INPUTS) \

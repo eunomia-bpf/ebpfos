@@ -453,29 +453,40 @@ def operation_family(inputs, output, family=None, proof=None, linked=None):
     print(json.dumps(receipt), flush=True)
 
 
-def fault_observations(tree, inputs, output, *, opcode_only=False):
-    """Load kprog's complete UD2 fault model for every distinct observed byte form."""
+def model_observations(tree, inputs, output, *, opcode_only=False, linked=False, family='ud2'):
+    """Load actual opcode or linked proof models through the normal verifier."""
     from tools.aot.elf import ELF
     from tools.aot.export import csv_rows
     from tools.kvm_guest import guest
     encoder = encoder_module()
     forms = {}
-    for page in sorted(inputs.glob('records*.csv')):
-        for row in csv.DictReader(page.open()):
-            if row['machine_mnemonics'] != 'ud2':
+    if linked:
+        from tools.aot.link import read_tiers
+        for row in read_tiers(inputs/'records.csv'):
+            if row['families'] != family or row['status'] != 'linked_and_rendered':
                 continue
-            image = ELF(inputs/row['id']/(row['offset']+'.o'), load_symbols=False)
-            text = next(section.data for section in image.sections if section.name == '.text')
-            form = forms.setdefault(text, dict(assembly=str(inputs/row['id']/(row['offset']+'.asm')), owners=[]))
-            form['owners'].append(dict(id=row['id'], function=row['function'], offset=row['offset']))
+            source = Path(row['artifact'])/'operation.bpf.c'
+            form = forms.setdefault(source.read_bytes(),dict(source=str(source),owners=[]))
+            form['owners'].append(dict(id=row['id'],function=row['function'],offset=row['offset']))
+    else:
+        for page in sorted(inputs.glob('records*.csv')):
+            for row in csv.DictReader(page.open()):
+                if row['machine_mnemonics'] != family:
+                    continue
+                image = ELF(inputs/row['id']/(row['offset']+'.o'), load_symbols=False)
+                text = next(section.data for section in image.sections if section.name == '.text')
+                form = forms.setdefault(text, dict(assembly=str(inputs/row['id']/(row['offset']+'.asm')), owners=[]))
+                form['owners'].append(dict(id=row['id'], function=row['function'], offset=row['offset']))
     build = tree/'build/tools/kprog'
     output.mkdir(parents=True, exist_ok=True)
     files, plan, metadata = {}, [], []
     for index, (text, form) in enumerate(sorted(forms.items())):
-        name = 'kprog_fault_'+str(index)
-        instructions = encoder.parse_asm_text(Path(form['assembly']).read_text())
-        source, obj = build/(name+'.bpf.c'), build/(name+'.o')
-        if opcode_only:
+        name = 'operation' if linked else 'kprog_fault_'+str(index)
+        source = Path(form['source']) if linked else build/(name+'.bpf.c')
+        obj = build/(('linked_'+family+'_'+str(index)) if linked else name)
+        obj = obj.with_suffix('.o')
+        instructions = [] if linked else encoder.parse_asm_text(Path(form['assembly']).read_text())
+        if not linked and opcode_only:
             lines = [f'#include "{PREFIX}/kprog/x86/x86_sim_local_bpf.h"',
                      'SEC("xdp")', f'int {name}_x86_sim_xdp(struct xdp_md *ctx) {{']
             for instruction in instructions:
@@ -483,7 +494,7 @@ def fault_observations(tree, inputs, output, *, opcode_only=False):
                                              next_addr=instruction.end_addr)
             lines += ['}', 'X86_SIM_LICENSE();']
             source.write_text('\n'.join(lines)+'\n')
-        else:
+        elif not linked:
             source.write_text(encoder.render_program(name, instructions, kind='xdp', exit_addr=len(text)))
         command = ['clang-18', '-target', 'bpf', '-O2', '-g',
                    '-I'+str(PREFIX/'kprog/x86/micro-prog'),
@@ -495,9 +506,9 @@ def fault_observations(tree, inputs, output, *, opcode_only=False):
         program = name+'_x86_sim_xdp'
         files[obj.name] = obj
         plan.append('\t'.join((obj.name, program, program, 'auto', '-')))
-        metadata.append(dict(native_bytes=list(text), **form))
+        metadata.append(dict(**form) if linked else dict(native_bytes=list(text), **form))
     if not forms:
-        raise ValueError('actual record inventory has no UD2 family')
+        raise ValueError('actual record inventory has no loadable '+family+' model')
     (output/'image.tsv').write_text('\n'.join(plan)+'\n')
     (output/'forms.json').write_text(json.dumps(metadata, indent=2)+'\n')
     files.update({'image.tsv':output/'image.tsv', 'driver':tree/'inputs/exporter/image_export'})
@@ -505,10 +516,12 @@ def fault_observations(tree, inputs, output, *, opcode_only=False):
           '/driver --verify-only /image.tsv /output/objects 1 > /output/driver.stdout 2> /output/driver.stderr\n'
           'echo $? > /output/driver.rc\n', 'run', memory_mib=2048, cpus=4, timeout_seconds=180)
     rows = list(csv_rows(output/'run/objects/loads.csv.gz'))
-    receipt = dict(family='ud2', forms=len(forms), records=sum(len(form['owners']) for form in forms.values()),
+    receipt = dict(family=family, forms=len(forms), records=sum(len(form['owners']) for form in forms.values()),
                    rows=rows, kprog_commit=COMMIT,
-                   scope=('operand-free kprog UD2 opcode fragment' if opcode_only else 'full kprog UD2 architectural-fault program')+
-                         '; Linux WARN-return relation remains separate')
+                   source_patch=json.loads((inputs/'receipt.json').read_text()).get('source_patch') if linked else None,
+                   scope=(('full linked kprog '+family+' proof program') if linked else
+                          'operand-free kprog UD2 opcode fragment' if opcode_only else 'full kprog UD2 architectural-fault program')+
+                         '; actual opcode fidelity, boot transformations and Linux environment remain separate')
     (output/'receipt.json').write_text(json.dumps(receipt, indent=2)+'\n')
     print(json.dumps(receipt), flush=True)
 
@@ -944,6 +957,7 @@ def main():
     parser.add_argument('--proof-results', type=Path, help='retained complete kprog model load results')
     parser.add_argument('--proof-linked-inputs', type=Path, help='retained full proof-link results for per-definition dispositions')
     parser.add_argument('--fault-observations', type=Path, help='actual UD2 records for a complete kprog model load')
+    parser.add_argument('--linked-model-observations', type=Path, help='actual linked proof programs for a normal model load')
     parser.add_argument('--fault-fragment', action='store_true', help='use the operand-free opcode wrapper without entry-state observers')
     parser.add_argument('--ud2-contexts', type=Path, help='actual UD2 records for Linux bug-table context reporting')
     parser.add_argument('--call-contexts', type=Path, help='actual CALL records for upstream target-BTF bridge reporting')
@@ -966,8 +980,10 @@ def main():
     if args.ud2_contexts:
         ud2_contexts(args.tree,args.ud2_contexts,args.output,args.jobs)
         return
-    if args.fault_observations:
-        fault_observations(args.tree, args.fault_observations, args.output, opcode_only=args.fault_fragment)
+    if args.fault_observations or args.linked_model_observations:
+        model_observations(args.tree,args.fault_observations or args.linked_model_observations,args.output,
+                           opcode_only=args.fault_fragment,linked=bool(args.linked_model_observations),
+                           family=args.family or ('nop' if args.linked_model_observations else 'ud2'))
         return
     if args.operation_family:
         operation_family(args.operation_family,args.output,args.family,args.proof_results,args.proof_linked_inputs)
