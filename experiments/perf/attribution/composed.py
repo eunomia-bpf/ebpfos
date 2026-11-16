@@ -241,6 +241,15 @@ def main():
                 switches.append(dict(pair=index, switch=label,
                                      seconds=round(float(gzip.decompress(b.read_bytes()).decode().strip())
                                                    - float(gzip.decompress(a.read_bytes()).decode().strip()), 3)))
+    # The per-window totals, so an arm difference can be attributed to a
+    # window position or to the publication without re-reading the export:
+    # `socket` moves 20 % with window order in every run and `file-stat` moved
+    # 0.72 in one (jobs 1199/1203/1204/1209, 2026-11-16).
+    with (out/'windows.csv').open('w', newline='') as stream:
+        writer = csv.writer(stream)
+        writer.writerow(['pair', 'arm', 'mode', 'nanoseconds'])
+        for (index, arm, mode), value in sorted(measured.items()):
+            writer.writerow([index, arm, mode, '%.0f' % value])
     if switches:
         with (out/'switches.csv').open('w', newline='') as stream:
             writer = csv.DictWriter(stream, fieldnames=list(switches[0]))
