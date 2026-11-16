@@ -29,9 +29,13 @@ def guest_capacity(memory_mib, *, available_bytes=None, budget_bytes=None):
         if limit.is_file() and (value := limit.read_text().strip()) != 'max':
             available_bytes = min(available_bytes, int(value)-int((group/'memory.current').read_text()))
     # The queue inherits its declared job budget as RLIMIT_AS even when the
-    # cgroup memory controller cannot be delegated. Leave room for the host
-    # Python/exporter tree and for QEMU metadata beyond each guest's RAM.
-    available = available_bytes-(12 << 30)
+    # cgroup memory controller cannot be delegated. The reserve covers the
+    # host Python/exporter tree and QEMU metadata; measured on this host
+    # (census 2026-11-16), that tree holds 863 MiB with 16 workers and two
+    # guests, and a guest's RAM is charged as it faults. Guests are the
+    # census's parallelism: in-guest verification takes one bpf_verifier_lock,
+    # and each guest used 1.07 cores of 16 with four loads queued behind it.
+    available = available_bytes-(4 << 30)
     if budget_bytes is None:
         budget_bytes = resource.getrlimit(resource.RLIMIT_AS)[0]
     if budget_bytes != resource.RLIM_INFINITY:

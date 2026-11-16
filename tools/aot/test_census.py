@@ -21,8 +21,12 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
     gib = 1 << 30
     assert guest_capacity(4096, available_bytes=61*gib, budget_bytes=40*gib) == 8
     assert guest_capacity(4096, available_bytes=61*gib, budget_bytes=8*gib) == 1
-    assert guest_capacity(4096, available_bytes=16*gib, budget_bytes=40*gib) == 0
+    assert guest_capacity(4096, available_bytes=16*gib, budget_bytes=40*gib) == 2
     assert guest_capacity(4096, available_bytes=61*gib, budget_bytes=2*gib) == 0
+    # The census guest: 28 GiB of host memory with a 26 GiB job budget holds
+    # three 6,144 MiB guests (each costs 6.5 GiB); 24 GiB holds two.
+    assert guest_capacity(6144, available_bytes=28*gib, budget_bytes=26*gib) == 3
+    assert guest_capacity(6144, available_bytes=24*gib, budget_bytes=20*gib) == 2
     from tools.aot.prepare import prepare as prepare_export
     source, output = tmp_path/'source', tmp_path/'export'
     source.mkdir()
