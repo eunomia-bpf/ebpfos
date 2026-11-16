@@ -226,27 +226,36 @@ set -u
             observer.close()
             observer.save()
 
-    tasks = out / 'output/tasks.tsv'
+    # The launcher unpacks the export into this label's own directory, one
+    # file per member; the guest's /output/tasks.tsv arrives as tasks.tsv.gz.
+    tasks = out / args.run / 'tasks.tsv.gz'
     verdict = dict(seconds=round(time.monotonic() - started, 1), phases=0)
     if tasks.is_file():
-        rows = list(csv.DictReader(tasks.open(), delimiter='\t'))
+        import gzip
+        # The controller's rows carry a `TASK` tag before the plan's columns
+        # (`buildctl.c` prints `TASK\t<phase>\t...`), and the tag is what lets
+        # the guest log be read by eye; strip it here rather than in the row.
+        rows = []
+        for line in gzip.open(tasks, 'rt').read().splitlines():
+            fields = line.split('\t')
+            if fields[0] != 'TASK' or len(fields) != 5:
+                continue
+            phase, task_ns, built, observed = fields[1:]
+            rows.append(dict(phase=phase, task_ns=task_ns, built=built, observed=observed,
+                             component=('image' if phase == 'plain' else
+                                        'function:' + phase.split('-', 1)[1])))
         with (out / 'tasks.csv').open('w') as stream:
             writer = csv.DictWriter(stream, fieldnames=['phase', 'component', 'task_ns',
                                                         'built', 'observed'])
             writer.writeheader()
-            for row in rows:
-                phase = row.get('phase', '')
-                row['component'] = ('image' if phase == 'plain' else
-                                    'function:' + phase.split('-', 1)[1]
-                                    if '-' in phase else '')
-                writer.writerow({k: row.get(k, '') for k in writer.fieldnames})
+            writer.writerows(rows)
         verdict['phases'] = len(rows)
         verdict['failed_build'] = [r['phase'] for r in rows if r.get('built') != '0']
         verdict['failed_observable'] = [r['phase'] for r in rows if r.get('observed') != '0']
         verdict['task_ns'] = {r['phase']: int(r['task_ns'])
                               for r in rows if r.get('task_ns', '').isdigit()}
     else:
-        verdict['missing'] = 'output/tasks.tsv'
+        verdict['missing'] = str(tasks)
     (out / 'summary.json').write_text(json.dumps(verdict, indent=1) + '\n')
     print(json.dumps(verdict, indent=1))
     return 0 if verdict['phases'] and not verdict.get('failed_build') else 1
