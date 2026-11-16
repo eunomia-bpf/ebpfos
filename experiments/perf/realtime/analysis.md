@@ -4,9 +4,10 @@
 
 Can the one installed eBPFOS image sustain a requested 1 kHz control loop
 under stress-ng and PostgreSQL, and what is its observed latency gap against
-its own Native base? This checkpoint reports ten alternating matched pairs
-and supporting workload diagnostics. Requested 1 kHz operation remains
-unachieved on this fixed configuration and shared KVM host.
+its own Native base? The latest checkpoint is job 1102's ten alternating
+matched pairs with high-resolution timers and HZ=1000 recorded. Both arms
+retain second-scale latency tails. These observations do not establish the
+approved real-time objective or a causal kernel-path explanation.
 
 ## Setup
 
@@ -44,6 +45,78 @@ requested configuration. New builds replace the one installed artifact.
 
 ## Results
 
+### High-resolution isolation cohort, November 16
+
+Producer 1101 completed `config boot` at 02:37:01 UTC. Its pipeline start
+records parent `33cc36ff39` and kernel `8630c440b1`. Consumer 1102 ran
+02:37:02–03:05:58 and records parent `7e5e9edd43` and the same kernel pin.
+The recorded configuration has `HIGH_RES_TIMERS=y`, `HZ_1000=y`, `HZ=1000`,
+`PREEMPT_LAZY=y` and `EBPFOS_AUTOBIND=y`. All twenty arms retain the same
+configuration and actual vCPU-to-host-CPU mappings `[0], [1], [2], [3]`.
+Native is 5,014,528 bytes, modified at 00:46:54.243022 UTC; compiled is
+6,566,912 bytes, modified at 02:35:34.837516. These attributes are constant
+within each arm population. Every before/after clock observation is TSC.
+
+The shared checkout advanced during the producer, including a temporary
+backward parent gitlink later corrected by the coordinator. The pipeline
+start pin is retained evidence; this cohort does not isolate the JIT fold's
+effect against a matched earlier compiler on one unchanged configuration.
+No new scoped real-time specialization was published.
+
+| Pair | Native maximum, ms | Compiled maximum, ms | Compiled minus Native, ms | Compiled/Native maximum ratio |
+| --- | ---: | ---: | ---: | ---: |
+| 0 | 46.218 | 779.955 | 733.737 | 16.875568 |
+| 1 | 1913.513 | 1149.376 | -764.137 | 0.600663 |
+| 2 | 432.984 | 956.606 | 523.622 | 2.209333 |
+| 3 | 1921.271 | 544.452 | -1376.819 | 0.283381 |
+| 4 | 684.379 | 1580.162 | 895.783 | 2.308899 |
+| 5 | 1928.896 | 1881.676 | -47.220 | 0.975520 |
+| 6 | 14.287 | 413.224 | 398.937 | 28.923077 |
+| 7 | 75.629 | 1121.937 | 1046.308 | 14.834746 |
+| 8 | 218.088 | 93.451 | -124.637 | 0.428501 |
+| 9 | 423.578 | 3068.138 | 2644.560 | 7.243384 |
+
+The median paired maximum ratio is **2.259116**, and median paired gap is
+**+461.2795 ms**. The worst observations across all windows are **1928.896 ms
+Native and 3068.138 ms compiled**, a difference of **+1139.242 ms**. These
+are observed maxima, not worst-case bounds. Individual paired gaps range
+from -1376.819 to +2644.560 ms; maximum ratios range from 0.283381 to 28.923077.
+Every outlier is retained, including the last compiled arm.
+
+PostgreSQL's median paired throughput cost is **1.233886**, with range
+0.798140–13.075219. The last compiled arm has 422.785148 TPS and p99
+641.987 ms, alongside the largest cyclictest delay and only 13,214 cycles
+in its least-progressing control thread. Minimum completed thread cycles
+over the ten windows range from 38,627 to 59,942 Native and 13,214 to
+59,572 compiled. Dividing these finite-window minima by the requested
+60 seconds gives 643.8–999.0 and 220.2–992.9 cycles/s respectively. These
+values do not establish a sustained deadline guarantee.
+
+All twenty collected cyclic/stress statuses are zero and the driver parsed
+each PostgreSQL workload successfully. The derived arm maxima match every
+original cyclictest JSON; raw dmesg contains no BUG/WARNING/lockup report
+in these runs. Successful completion and the absence of such diagnostics
+do not explain the tails. The host remains shared; vCPU affinity supplies
+placement, not exclusive host CPU time. CONFIGS started its next build
+only after this job ended. No PREEMPT_RT build or additional base was used.
+
+The extract is [pairs-20261116.csv](pairs-20261116.csv) and
+[arms-20261116.csv](arms-20261116.csv). Raw JSON, histograms, launch commands,
+PostgreSQL logs, image attributes and pinning receipts remain under
+`raw/realtime/20261116-isolation-1khz-pairs/`. The existing driver's `report`
+phase exports these records without another guest. The older 250 Hz cohort
+below is retained in its own conditions and supplies no direction for this
+new configuration.
+
+The cause of the second-scale delay is still open. Old periodic-tick traces
+below cannot be substituted for this cohort. Separate high-resolution-timer
+trace job 1111 and Native/compiled ROS 2 load diagnostics 1112/1113 are queued
+after isolation restore 1109, ahead of USECASE's lower-priority compiler
+performance cohort. They reuse the existing launch/configuration, build no
+second image, and do not repeat the completed ten-pair timing measurement.
+
+### Earlier preparation and pilots
+
 All latencies below are observed maxima in short diagnostics, in microseconds.
 
 | Job | Configuration and scope | Minimum cycles per thread | Maximum latency | PostgreSQL TPS | PostgreSQL p99, ms |
@@ -72,7 +145,7 @@ dependency handling, job 1026's missing Native signalfd and jobs 1027/1028's
 timer-tool timeouts. Their raw output is retained. Successful shared tool
 builds are jobs 1021/1030; the complete PostgreSQL build is job 1024.
 
-## Ten matched pairs on the repaired isolation image
+## Historical 250 Hz pairs on the repaired isolation image
 
 Job 1060 completed at 13:05:28 UTC. Every arm retains its own inputs and
 per-vCPU affinity receipt. All ten Native arms use the same 5,014,528-byte
@@ -337,8 +410,10 @@ Cyclictest measurements and ROS application diagnostics remain separate steps.
 
 The standard control/stress tools, complete PostgreSQL runtime, per-vCPU
 pinning, raw export, paired runner and separate attribution are prepared.
-The historical isolation per-object image runs the full short workload;
-restored isolation Native runs both that workload and the standard ROS 2
-dataflow under interference. Ten matched timing pairs are complete. The
-requested 1 kHz objective remains unachieved, and the large observed tails
-still need causal attribution; configuration and host constraints stay explicit.
+Ten high-resolution-timer pairs on the rebuilt isolation configuration are
+complete and retain second-scale tails in both arms. The compiled arm has
+a median paired maximum cost above Native in this cohort. The approved
+real-time objective and causal attribution remain open. ROS 2 execution
+under interference on the new timer configuration is queued; historical
+250 Hz diagnostics remain separate. Configuration and host constraints
+stay explicit.
