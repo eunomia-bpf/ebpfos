@@ -1,9 +1,10 @@
-"""Install the operator-selected, unmodified kprog tool from GitHub archives.
+"""Install pinned kprog and prepare actual KOperation proof inputs.
 
 Each immediate source directory is an archive of the tree object selected by
 the pinned commit. This avoids transferring the upstream historical results
-directory (over seven GB), without changing any tool source. Root-level files
-come from the same commit's raw HTTPS endpoint. Nothing builds in this prefix.
+directory (over seven GB). Root-level files come from the same commit's raw
+HTTPS endpoint. The optional tracked empty-stream analysis patch is recorded
+with its affected proof inputs. Nothing builds in this source prefix.
 """
 import argparse
 import copy
