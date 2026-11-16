@@ -1,10 +1,13 @@
 """Read retained stock function traces without retaining all their lines."""
 import gzip
+import io
 import re
 import shlex
+from contextlib import ExitStack, contextmanager
 
 
-def capture_start(event_names, *, filters=None, stack_events=(), buffer_kb=4096):
+def capture_start(event_names, *, filters=None, stack_events=(), buffer_kb=4096,
+                  stream_prefix=None):
     """Prepare the guest's existing tracefs events for an untimed diagnostic."""
     lines = ['trace_root=/sys/kernel/tracing',
              '/bin/busybox mkdir -p "$trace_root"',
@@ -23,19 +26,62 @@ def capture_start(event_names, *, filters=None, stack_events=(), buffer_kb=4096)
     for name in event_names:
         lines.append('echo 1 > "$trace_root/events/"'+shlex.quote(name)+'/enable')
     lines.append('echo 1 > "$trace_root/tracing_on"')
+    if stream_prefix is not None:
+        # trace_pipe returns EOF after tracing stops and its data is drained
+        # (trace.c:tracing_wait_pipe). A marker guarantees an initial record.
+        lines.extend(['echo trace_stream_start > "$trace_root/trace_marker"',
+                      '/bin/busybox gzip -1 < "$trace_root/trace_pipe" > '+
+                      shlex.quote('/output/'+stream_prefix+'.trace.gz')+' &',
+                      'trace_reader_pid=$!'])
     return '\n'.join(lines)+'\n'
 
 
-def capture_end(prefix):
+def capture_end(prefix, *, streamed=False):
     """Freeze and retain the trace and per-CPU loss/overrun accounting."""
-    return ('echo 0 > "$trace_root/tracing_on"\n'
-            '/bin/busybox cat "$trace_root/trace" > '+shlex.quote('/output/'+prefix+'.trace')+'\n'
+    retain = ('wait "$trace_reader_pid"\necho $? > '+
+              shlex.quote('/output/'+prefix+'.trace-reader.rc')+'\n' if streamed else
+              '/bin/busybox cat "$trace_root/trace" > '+shlex.quote('/output/'+prefix+'.trace')+'\n')
+    return ('echo 0 > "$trace_root/tracing_on"\n'+retain+
             'for trace_stats in "$trace_root"/per_cpu/cpu*/stats; do\n'
             ' echo "$trace_stats"\n /bin/busybox cat "$trace_stats"\n'
             'done > '+shlex.quote('/output/'+prefix+'.trace-stats')+'\n')
 
 
-def events(path):
+def captured_path(folder, prefix):
+    """Guest collection wraps already compressed streams in its usual gzip."""
+    streamed = folder/(prefix+'.trace.gz.gz')
+    return streamed if streamed.exists() else folder/(prefix+'.trace.gz')
+
+
+@contextmanager
+def trace_text(path):
+    """Decode retained snapshots and continuously compressed captures lazily."""
+    with ExitStack() as stack:
+        stream = stack.enter_context(gzip.open(path, 'rb'))
+        if str(path).endswith('.trace.gz.gz'):
+            stream = stack.enter_context(gzip.GzipFile(fileobj=stream))
+        yield stack.enter_context(io.TextIOWrapper(stream, encoding='utf-8'))
+
+
+def trace_statistics(path):
+    stats = path.with_name(path.name.split('.trace', 1)[0]+'.trace-stats.gz')
+    if not stats.exists():
+        return {}
+    cpus, current = {}, None
+    with gzip.open(stats, 'rt') as stream:
+        for line in stream:
+            match = re.search(r'/cpu(\d+)/stats', line)
+            if match:
+                current = cpus.setdefault(match[1], {})
+            elif current is not None and ':' in line:
+                key, value = line.split(':', 1)
+                current[key.strip()] = value.strip()
+    return dict(per_cpu=cpus, **{key.replace(' ', '_')+'_total':
+                sum(int(cpu.get(key, '0')) for cpu in cpus.values())
+                for key in ('overrun', 'commit overrun', 'dropped events', 'read events')})
+
+
+def events(path, *, event_names=None):
     """Stream ordinary tracefs events with integer monotonic timestamps.
 
     Preserve the source line and event payload: task, timer and IRQ consumers
@@ -47,8 +93,12 @@ def events(path):
         r'\[(?P<cpu>\d+)\]\s+\S+\s+'
         r'(?P<seconds>\d+)\.(?P<fraction>\d+):\s+'
         r'(?P<event>[^: ]+):\s*(?P<detail>.*)$')
-    with gzip.open(path, 'rt', encoding='utf-8') as stream:
+    with trace_text(path) as stream:
         for number, line in enumerate(stream, 1):
+            # Skip unrelated high-rate IRQ events before parsing task/timestamp
+            # fields. Raw capture retains them for later causal inspection.
+            if event_names is not None and line.partition(': ')[2].partition(':')[0] not in event_names and 'hit latency threshold (' not in line:
+                continue
             found = pattern.match(line)
             if found is None:
                 continue
@@ -70,7 +120,8 @@ def wakeup_context(path, comm, *, priority=None):
     """
     timers, active, pending, resumed = {}, {}, {}, {}
     markers, worst, worst_deadline, wakeups, runs, deadlines = [], None, None, 0, 0, 0
-    for row in events(path):
+    for row in events(path, event_names={'hrtimer_start', 'hrtimer_expire_entry',
+                                       'hrtimer_expire_exit', 'sched_wakeup', 'sched_switch'}):
         fields = dict(re.findall(r'(\w+)=([^\s]+)', row['detail']))
         kind, cpu = row['event'], row['cpu']
         if kind == 'hrtimer_start':
@@ -118,13 +169,14 @@ def wakeup_context(path, comm, *, priority=None):
     return dict(comm=comm, priority=priority, retained_wakeups=wakeups, matched_reschedules=runs,
                 worst_wakeup_to_run=worst, matched_deadlines=deadlines,
                 worst_timer_deadline_delay=worst_deadline, overrun_markers=markers,
-                buffer_entries=list(buffer_counts(path)),
+                buffer_entries=[] if str(path).endswith('.trace.gz.gz') else list(buffer_counts(path)),
+                trace_statistics=trace_statistics(path),
                 scope='instrumented retained event correlation; missing events are not zero delay')
 
 
 def body_entries(path, aliases):
     """Yield the recorded provider for each exact, known body alias."""
-    with gzip.open(path, 'rt', encoding='utf-8') as stream:
+    with trace_text(path) as stream:
         for line in stream:
             if line.startswith('#') or ': ' not in line:
                 continue
@@ -144,7 +196,7 @@ def body_counts(path, aliases):
 def buffer_counts(path):
     """Yield every retained/written header, including appended windows."""
     pattern = re.compile(r'entries-in-buffer/entries-written: (\d+)/(\d+)')
-    with gzip.open(path, 'rt', encoding='utf-8') as stream:
+    with trace_text(path) as stream:
         for line in stream:
             for match in pattern.finditer(line):
                 yield tuple(map(int, match.groups()))

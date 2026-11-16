@@ -25,7 +25,7 @@ from experiments.perf.attribution.run import record_inputs
 from tools.kvm_guest import guest
 from tools.kvm_guest.memory import pin_vcpus
 from tools.kvm_guest.rip_sampler import sample_rips, symbolize
-from runtime.measure.native_trace import capture_start, capture_end, wakeup_context
+from runtime.measure.native_trace import capture_start, capture_end, captured_path, wakeup_context
 
 HERE = Path(__file__).resolve().parent
 
@@ -58,11 +58,11 @@ echo CASE_REALTIME_END > /dev/console
         prepare_trace = capture_start(events, filters={
             'sched/sched_wakeup': 'comm == "cyclictest"',
             'sched/sched_switch': 'prev_comm == "cyclictest" || next_comm == "cyclictest"'},
-            stack_events=('sched/sched_wakeup',))
+            stack_events=('sched/sched_wakeup',), stream_prefix='latency')
         before = before.replace('echo CASE_REALTIME_START', prepare_trace+'echo CASE_REALTIME_START')
         before = before.replace('--histogram=10000', '--histogram=10000 --breaktrace=10000 --tracemark')
         after = after.replace('echo $? > /output/cyclic.rc',
-                              'echo $? > /output/cyclic.rc\n'+capture_end('latency'))
+                              'echo $? > /output/cyclic.rc\n'+capture_end('latency', streamed=True))
     # Preserve the existing database setup, warmup, timed client and shutdown.
     if tools_only:
         # The network rung omits POSIX interval timers. Bound this diagnostic
@@ -282,9 +282,10 @@ def collect(tree, applications, output, image, config, seconds, sampled=False, t
         if postgres_integrity:
             metrics['postgres_integrity_rc'] = int(read(run, 'database-integrity.rc'))
     if traced:
-        context = wakeup_context(run/'latency.trace.gz', 'cyclictest', priority=99-config['priority'])
+        context = wakeup_context(captured_path(run, 'latency'), 'cyclictest', priority=99-config['priority'])
         (output/'latency-context.json').write_text(json.dumps(context, indent=2)+'\n')
-        metrics.update(instrumented_trace=True, trace_stop_threshold_us=10000,
+        metrics.update(instrumented_trace=True, trace_streamed=True, trace_stop_threshold_us=10000,
+                       trace_reader_rc=int(read(run, 'latency.trace-reader.rc')),
                        trace_stop_triggered=bool(context['overrun_markers']),
                        trace_marker_latencies_us=[row['latency_us'] for row in context['overrun_markers']])
     (output/'metrics.json').write_text(json.dumps(metrics, indent=2)+'\n')
@@ -481,7 +482,7 @@ def main():
         print(json.dumps(contention_metrics(raw/('pilot-'+args.pilot_image)), indent=2))
         return
     if args.phase == 'trace-report':
-        print(json.dumps(wakeup_context(raw/('00-'+args.pilot_image)/'run/latency.trace.gz',
+        print(json.dumps(wakeup_context(captured_path(raw/('00-'+args.pilot_image)/'run', 'latency'),
                                        'cyclictest', priority=99-config['priority'])))
         return
     os.sched_setaffinity(0, set(config['host_cpus']))
