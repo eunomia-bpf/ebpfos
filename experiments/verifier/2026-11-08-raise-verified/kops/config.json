@@ -44,6 +44,7 @@
     "lea_address_model": "raw/kops-lea-self-model-source740-self-frame-20261116",
     "lea_address_contexts": "raw/kops-lea-relocation-contexts-source740-all-lea-context-20261116",
     "lea_rip_boundary": "raw/kops-lea-boundary-observations-source740-rip-boundary-fixed-20261116",
-    "lea_self_boundary": "raw/kops-lea-boundary-observations-source740-self-boundary-20261116"
+    "lea_self_boundary": "raw/kops-lea-boundary-observations-source740-self-boundary-20261116",
+    "ud2_fault_observations": "raw/kops-ud2-observations-source740-ud2-frame-registers-20261116"
   }
 }

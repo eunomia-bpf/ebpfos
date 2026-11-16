@@ -441,6 +441,7 @@ kops-bug-return-model:
 	    experiments/verifier/2026-11-08-raise-verified/kprog-lea-self.patch \
 	    experiments/verifier/2026-11-08-raise-verified/kprog-lea-self-frame.patch \
 	    experiments/verifier/2026-11-08-raise-verified/kprog-bug-return.patch \
+	    experiments/verifier/2026-11-08-raise-verified/kprog-bug-return-fix.patch \
 	  --output $(RAW)/kops-bug-return-model-$(KOPS_RUN)
 
 kops-ud2-observations:
@@ -449,7 +450,8 @@ kops-ud2-observations:
 
 kops-ud2-contexts:
 	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
-	  --ud2-contexts $(KOPS_OPERATION_INPUTS) --output $(RAW)/kops-ud2-contexts-$(KOPS_RUN)
+	  --ud2-contexts $(KOPS_OPERATION_INPUTS) $(if $(KOPS_BUG_MODEL),--formal-results $(KOPS_BUG_MODEL)) \
+	  --output $(RAW)/kops-ud2-contexts-$(KOPS_RUN)
 
 .PHONY: kops-family-dispositions
 .PHONY: kops-call-contexts
