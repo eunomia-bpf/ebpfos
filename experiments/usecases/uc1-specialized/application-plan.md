@@ -15,6 +15,36 @@ PostgreSQL process scope needs the actual backend or WAL writer. Client PIDs
 do not select server syscall paths. The preparation manifest records these
 limits and the required same-process or same-filesystem peers explicitly.
 
+The same driver now offers `switch-prepare` and `switch-run`. These use the
+existing five-second warmups, thirty-second wrk/pgbench runs and one million
+Redis operations unchanged, with all three applications in one guest. Server
+creation runs in a separate cgroup for each application; client PIDs stay
+outside those groups. Independent warmups run in parallel, and a common
+barrier starts clients after all warmups finish. PostgreSQL retains its
+standard pg_amcheck before shutdown. Preparation and execution use distinct
+run names so their input receipts remain immutable.
+
+Without `--switch-package`, this is a concurrent control. With an existing
+prepared package, the controller invokes the existing image-link after
+clients start, holds the publication, then detaches while those clients
+continue. `--switch-application` identifies the server cgroup. Snapshots
+record client completion, process identities, server cgroup membership and
+open descriptor targets around every transition; the existing loader reports
+actual publication and restoration. These controls add no binding mechanism.
+The standard application metrics are diagnostic co-run observations, not the
+frozen paired workload ratios. The existing CPU pinning and plain contention
+recorder are reused, with host tracing and instruction sampling disabled.
+
+File/socket creation choices persist on retained handles through detach.
+The current isolation image disables the PLT prototype, whose io_uring control
+exposes process/file-descriptor request context. Neither that control nor a
+socket choice establishes a Redis command or HTTP request boundary here.
+Per-file coexistence, request-boundary handoff, exercised version identity,
+HTTP/Redis response-byte integrity and a real invariant-specialized body
+remain separate evidence to complete. This controller must not promote its
+cgroup lifecycle into those claims. The approved capability and target
+numbers remain unchanged.
+
 The policy experiments below are historical diagnostics. Their raw data,
 commands and measured results stay; their candidate policies and an arbitrary
 10% gain threshold do not define or block the approved function-body case.

@@ -721,6 +721,15 @@ def witness_policy(a):
 
 
 
+def timed_application_command(script, app):
+    """The established measured command, excluding its separate warmup."""
+    prefix, output = {'nginx': ('wrk ', '/output/nginx.txt'),
+                      'redis': ('redis-benchmark ', '/output/redis.csv'),
+                      'database': ('pgbench ', '/output/database.txt')}[app]
+    return next(line for line in script.splitlines()
+                if line.startswith(prefix) and output in line)
+
+
 def prepare_switches(a):
     """Prepare existing application inputs and actual selection boundaries.
 
@@ -758,11 +767,7 @@ def prepare_switches(a):
         subprocess.run(['bash', '-n'], input=script, text=True, check=True)
         launch = out/(app+'-launch.sh')
         launch.write_text(script)
-        commands = [line for line in script.splitlines() if (
-            line.startswith('wrk ') and '/output/nginx.txt' in line or
-            line.startswith('redis-benchmark ') and '/output/redis.csv' in line or
-            line.startswith('pgbench ') and '/output/database.txt' in line)]
-        return app, dict(launch=str(launch), timed_commands=commands,
+        return app, dict(launch=str(launch), timed_commands=[timed_application_command(script, app)],
                          selection=scopes[app], files={name:str(path) for name,path in files.items()}), files
     with ThreadPoolExecutor(max_workers=3) as workers:
         prepared = list(workers.map(prepare, scopes))
@@ -781,6 +786,216 @@ def prepare_switches(a):
                           launch_syntax='passed', execution='pending', publication='pending')))
 
 
+def switch_workload(a, execute=False):
+    """Parallel existing workloads and a mid-run existing-loader lifecycle.
+
+    Without a package this is a co-run control, never publication evidence.
+    A supplied package selects server cgroups; neither process membership nor
+    a retained socket proves application request-boundary selection.
+    """
+    from experiments.perf.attribution.applications import application_files, application_launch, parse
+    apps = ('nginx', 'redis', 'database')
+    out = a.tree/'raw/usecase-applications'/a.run
+    out.mkdir(parents=True, exist_ok=True)
+    files = application_files(a.applications, apps, 'postgres', postgres_tools=('pg_amcheck',))
+    footer = '\necho done > /output/done\ndmesg > /output/dmesg\n'
+    startup = {'nginx': 'nginx -p /tmp/nginx/ -c /tmp/nginx/nginx.conf\n',
+               'redis': 'redis-server --bind ',
+               'database': "su -s /bin/sh -c 'pg_ctl -D /tmp/pg/data -l /tmp/pg/server.log"}
+
+    def worker(app):
+        original = application_launch((app,), 'postgres', 5, 30, 1000000,
+                                      postgres_integrity=app == 'database')
+        command = timed_application_command(original, app)
+        body = original.removeprefix(SETUP).removesuffix(footer)
+        body = body.replace(startup[app], 'in_server_scope '+startup[app], 1)
+        phase = f'''echo ready > /output/{app}.warm-ready
+while [ ! -e /output/clients-go ]; do $bb sleep 0.05; done
+$bb cat /proc/uptime > /output/{app}.client-start
+{command} &
+client=$!
+echo "$client" > /output/{app}.client-pid
+set +e
+wait "$client"
+client_status=$?
+set -e
+echo "$client_status" > /output/{app}.client-rc
+$bb cat /proc/uptime > /output/{app}.client-end
+'''
+        body = body.replace(command+'\n', phase, 1)
+        header = f'''set -eu
+bb=/bin/busybox
+group=/sys/fs/cgroup/case4-{app}
+in_server_scope() {{
+ $bb sh -c 'group=$1; shift; echo 0 > "$group/cgroup.procs"; exec "$@"' sh "$group" "$@"
+}}
+'''
+        text = header+body+'\nexit "$client_status"\n'
+        subprocess.run(['sh', '-n'], input=text, text=True, check=True)
+        path = out/(app+'-midrun.sh')
+        path.write_text(text)
+        return app, path, command
+
+    with ThreadPoolExecutor(max_workers=3) as workers:
+        prepared = list(workers.map(worker, apps))
+    files.update({'case4-'+app+'.sh': path for app, path, _ in prepared})
+    # Source identities come from the existing cgroup interface; the clients
+    # remain outside each server scope, including PostgreSQL's pgbench.
+    snapshot = '''set -u
+bb=/bin/busybox
+phase=$1
+$bb cat /proc/uptime >> /output/phase-$phase.uptime
+for app in nginx redis database; do
+ {
+  echo "application $app"
+  echo "client_finished $([ -e /output/$app.client-rc ] && echo yes || echo no)"
+  if [ -r /output/$app.client-pid ]; then
+   client=$($bb cat /output/$app.client-pid)
+   echo "client $client"
+   $bb cat /proc/$client/stat 2>/dev/null || :
+  fi
+  for pid in $($bb cat /sys/fs/cgroup/case4-$app/cgroup.procs); do
+   echo "server $pid"
+   $bb cat /proc/$pid/stat 2>/dev/null || :
+   for fd in /proc/$pid/fd/*; do
+    echo "fd $pid ${fd##*/} $($bb readlink "$fd" 2>/dev/null)"
+   done
+  done
+ } > /output/$app-$phase.snapshot
+done
+$bb cat /proc/stat > /output/$phase.stat
+'''
+    hold = '''set -eu
+/bin/busybox sh /case4-snapshot.sh published
+/bin/busybox sleep 1
+/bin/busybox sh /case4-snapshot.sh before-withdraw
+'''
+    for name, text in [('case4-snapshot.sh', snapshot), ('case4-hold.sh', hold)]:
+        path = out/name
+        path.write_text(text)
+        subprocess.run(['sh', '-n', path], check=True)
+        files[name] = path
+    package = a.switch_package
+    if package:
+        supplied = json.loads((package/'files.json').read_text())
+        files.update({'switch/'+name: Path(source).resolve() for name, source in supplied.items()})
+        files['usr/local/bin/image-link'] = current_loader(out)
+        publication = (f'/usr/local/bin/image-link --result /output/publication.json --jit-metadata '
+                       f'--cgroup /sys/fs/cgroup/case4-{a.switch_application} '
+                       '/switch/image.tsv -- /bin/busybox sh /case4-hold.sh '
+                       '> /output/publication.stdout 2> /output/publication.stderr')
+    else:
+        publication = '/bin/busybox sh /case4-snapshot.sh midrun'
+    script = SETUP+'''
+bb=/bin/busybox
+$bb mkdir -p /sys/fs/cgroup
+$bb mount -t cgroup2 none /sys/fs/cgroup
+for app in nginx redis database; do
+ $bb mkdir -p /sys/fs/cgroup/case4-$app
+ $bb sh /case4-$app.sh > /output/$app.worker.stdout 2> /output/$app.worker.stderr &
+ echo $! > /output/$app.worker-pid
+done
+ready=0
+for attempt in $($bb seq 1 6000); do
+ ready=1
+ for app in nginx redis database; do
+  [ -e /output/$app.warm-ready ] || ready=0
+ done
+ [ "$ready" -eq 0 ] || break
+ $bb sleep 0.05
+done
+[ "$ready" -eq 1 ] || exit 124
+echo CASE_REALTIME_START > /dev/console
+echo go > /output/clients-go
+for app in nginx redis database; do
+ for attempt in $($bb seq 1 100); do
+  [ ! -e /output/$app.client-pid ] || break
+  $bb sleep 0.01
+ done
+done
+$bb sh /case4-snapshot.sh clients-started
+$bb sleep 1
+$bb sh /case4-snapshot.sh before-publication
+set +e
+'''+publication+'''
+publication_status=$?
+set -e
+echo "$publication_status" > /output/publication.rc
+$bb sh /case4-snapshot.sh after-withdraw
+status=$publication_status
+for app in nginx redis database; do
+ worker=$($bb cat /output/$app.worker-pid)
+ set +e
+ wait "$worker"
+ worker_status=$?
+ set -e
+ echo "$worker_status" > /output/$app.worker-rc
+ [ "$worker_status" -eq 0 ] || status=$worker_status
+done
+$bb sh /case4-snapshot.sh clients-finished
+echo CASE_REALTIME_END > /dev/console
+echo done > /output/done
+dmesg > /output/dmesg
+exit "$status"
+'''
+    path = out/'launch.sh'
+    path.write_text(script)
+    subprocess.run(['sh', '-n', path], check=True)
+    manifest = dict(workloads={app: command for app, _, command in prepared},
+                    workload_parameters='existing 5-second warmups, 30-second wrk/pgbench, one million Redis operations',
+                    publication='server cgroup via existing image-link' if package else 'none; concurrent control',
+                    package=str(package) if package else None,
+                    scope_limit='No application request-boundary selection or per-file coexistence is established by this controller',
+                    integrity='standard application error reports and pg_amcheck; HTTP/Redis byte validation still requires its own evidence')
+    manifest_path = out/'switch-workload.json'
+    manifest_path.write_text(json.dumps(manifest, indent=2)+'\n')
+    files['case4-workload.json'] = manifest_path
+    if not execute:
+        record_inputs(a.tree, out, [0, 1, 2, 3], extra=(Path(__file__), path, *files.values()))
+        print(json.dumps(dict(prepared=str(out), syntax='passed', execution='pending', **manifest)))
+        return
+    # Reuse the existing ordinary host-contention recorder and CPU-pinning
+    # path. Neither host tracing nor instruction-pointer sampling is enabled.
+    from experiments.perf.realtime.run import execute as execute_guest
+    execute_guest(a.tree, out, a.image,
+                  dict(host_cpus=[0, 1, 2, 3], threads=4, guest_memory_mib=2048),
+                  30, files, script, timeout_seconds=600)
+    raw = out/'run'
+    metrics = parse(raw, apps, 'postgres')
+    if read(raw, 'database-integrity.rc').strip() != '0':
+        raise ValueError('pg_amcheck failed; raw retained')
+    for app in apps:
+        if read(raw, app+'.worker-rc').strip() != '0':
+            raise ValueError(app+' worker failed; raw retained')
+    if read(raw, 'publication.rc').strip() != '0':
+        raise ValueError('publication controller failed; raw retained')
+    receipt = json.loads(read(raw, 'publication.json')) if package else None
+    if receipt and not (receipt.get('publication_attempted') and receipt.get('returncode') == 0 and
+                        receipt.get('linked_entries', 0) > 0 and
+                        receipt.get('linked_entries') == receipt.get('restored_entries')):
+        raise ValueError('publication or withdrawal incomplete; raw retained')
+    phases = ('before-publication', 'published', 'before-withdraw', 'after-withdraw') if package else (
+        'clients-started', 'midrun', 'after-withdraw')
+    active = {}
+    for phase in phases:
+        active[phase] = {}
+        for app in apps:
+            snapshot = read(raw, app+'-'+phase+'.snapshot')
+            client = next((line.split()[1] for line in snapshot.splitlines()
+                           if line.startswith('client ')), '')
+            stat = next((line for line in snapshot.splitlines() if line.startswith(client+' (')), '')
+            active[phase][app] = ('client_finished no' in snapshot and bool(stat) and
+                                 stat.rsplit(') ', 1)[1].split()[0] != 'Z')
+    observations = dict(active_clients=active, publication=receipt,
+                        scope=manifest['scope_limit'])
+    (out/'switch-observations.json').write_text(json.dumps(observations, indent=2)+'\n')
+    if package and not all(value for row in active.values() for value in row.values()):
+        raise ValueError('publication did not overlap all continuing clients; raw retained')
+    (out/'switch-metrics.json').write_text(json.dumps(dict(metrics=metrics, publication=receipt,
+        scope=manifest['scope_limit'], timing='diagnostic concurrent workload; not paired ratios'), indent=2)+'\n')
+    print(json.dumps(dict(raw=str(raw), application_metrics=metrics, publication=receipt)))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument('--tree', type=Path, required=True)
@@ -792,6 +1007,9 @@ def main():
                    help='four-page normal readaround without asynchronous continuation')
     p.add_argument('--image', choices=('native', 'aot'), default='native')
     p.add_argument('--run', required=True)
+    p.add_argument('--switch-package', type=Path,
+                   help='existing prepared package for the mid-run loader; omit for a co-run control')
+    p.add_argument('--switch-application', choices=('nginx', 'redis', 'database'), default='nginx')
     p.add_argument('--observe-files', action='store_true',
                    help='untimed diagnostic: capture existing filemap/readahead tracepoints')
     p.add_argument('--verify-only', action='store_true',
@@ -808,8 +1026,11 @@ def main():
     p.add_argument('--duration', type=int, default=60)
     p.add_argument('--read-ahead-kb', type=int,
                    help='existing device readahead control, applied before files open')
-    p.add_argument('action', nargs='?', choices=('prepare', 'prepare-switches', 'measure', 'witness', 'summarize'), default='measure')
+    p.add_argument('action', nargs='?', choices=('prepare', 'prepare-switches', 'switch-prepare', 'switch-run', 'measure', 'witness', 'summarize'), default='measure')
     a = p.parse_args()
+    if a.action in ('switch-prepare', 'switch-run'):
+        switch_workload(a, execute=a.action == 'switch-run')
+        return
     if a.action == 'prepare-switches':
         prepare_switches(a)
         return
