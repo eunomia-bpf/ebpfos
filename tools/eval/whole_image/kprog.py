@@ -520,17 +520,22 @@ def ud2_observations(tree,inputs,output):
 def operation_family(inputs, output, family=None, proof=None, linked=None, additional_proofs=()):
     """Publish per-definition proof dispositions for an actual machine family."""
     from tools.aot.link import write_tiers,read_tiers
+    from tools.eval.whole_image.verifier_diagnostics import verifier_failure
     ranking = list(csv.DictReader((inputs/'family-ranking.csv').open()))
     family = family or ranking[0]['mnemonic']
     proof_paths = ([proof] if proof is not None else [])+list(additional_proofs)
     models = [json.loads((path/'receipt.json').read_text()) for path in proof_paths]
-    refused_models = {model['family']:'; '.join(sorted({row.get('rejection') or row['verified_error']
-                                                      for row in model['rows']}))
-                      for model in models if model['rows'] and all(row['tier'] == 'rejected' for row in model['rows'])}
-    covered_models = {(model['family'],owner['id'],owner['offset'])
-                      for path,model in zip(proof_paths,models)
-                      if model['family'] in refused_models
-                      for form in json.loads((path/'forms.json').read_text()) for owner in form['owners']}
+    model_records = {}
+    for path,model in zip(proof_paths,models):
+        loaded = {row['program']:row for row in model['rows']}
+        for index,form in enumerate(json.loads((path/'forms.json').read_text())):
+            result = loaded.get('entry-'+str(form.get('load_index',index)))
+            tier = result['tier'] if result is not None else 'pipeline_bug'
+            reason = (verifier_failure(result.get('rejection',''))[0] or result.get('verified_error','')) if result else form.get('reason','missing model load row')
+            for owner in form['owners']:
+                for mnemonic in owner.get('families',model['family']).split('; '):
+                    model_records.setdefault((mnemonic,owner['id'],owner['offset']),[]).append(
+                        dict(tier=tier,reason=reason,entry=model.get('model_entry','private')))
     linked_rows = ({(row['id'],row['offset']):row for row in read_tiers(linked/'records.csv')}
                    if linked is not None else {})
     definitions = {}
@@ -541,10 +546,18 @@ def operation_family(inputs, output, family=None, proof=None, linked=None, addit
                 continue
             for mnemonic in families if family == '*' else [family]:
                 entry = definitions.setdefault((mnemonic,row['id'],row['function']),
-                                               dict(records=0,reasons=set(),linked_statuses=set(),model_refusals=set()))
+                    dict(records=0,reasons=set(),linked_statuses=set(),model_refusals=set(),
+                         model_accepted=0,model_rejected=0,model_errors=set(),model_entries=set()))
                 entry['records'] += 1
-                if (mnemonic,row['id'],row['offset']) in covered_models:
-                    entry['model_refusals'].add(refused_models[mnemonic])
+                outcomes = model_records.get((mnemonic,row['id'],row['offset']),[])
+                entry['model_accepted'] += any(result['tier']=='verified' for result in outcomes)
+                entry['model_rejected'] += any(result['tier']=='rejected' for result in outcomes)
+                for result in outcomes:
+                    entry['model_entries'].add(result['entry'])
+                    if result['tier']=='rejected':
+                        entry['model_refusals'].add(result['reason'])
+                    elif result['tier']=='pipeline_bug':
+                        entry['model_errors'].add(result['reason'])
                 if linked is None and row['status'] == 'translation_unavailable':
                     entry['reasons'].add(row['reason'])
                 if linked is not None:
@@ -555,19 +568,23 @@ def operation_family(inputs, output, family=None, proof=None, linked=None, addit
                         entry['reasons'].add('proof-link '+status+': '+
                                              (artifact['reason'] if artifact else 'no recorded attempt'))
     rows = [dict(id=identifier, function=name, family=mnemonic, label='trusted',
-                 status=('proof_pipeline_bug' if record['linked_statuses'] & {'pipeline_bug','missing_link_row'} else
+                 status=('proof_pipeline_bug' if record['model_errors'] or record['linked_statuses'] & {'pipeline_bug','missing_link_row'} else
                          'kprog_link_unavailable' if 'link_unavailable' in record['linked_statuses'] else
                          'kprog_verifier_refused' if record['model_refusals'] else
-                         'kprog_render_unavailable' if record['reasons'] else 'proof_pending'),
+                         'kprog_render_unavailable' if record['reasons'] else
+                         'model_accepted_refinement_pending' if record['model_accepted'] else 'proof_pending'),
                  reason=('; '.join(sorted(record['model_refusals'])) if
                          not record['linked_statuses'] & {'pipeline_bug','missing_link_row','link_unavailable'} else '') or
-                        '; '.join(sorted(record['reasons'])) or
-                        'rendering alone is not a refinement proof',
-                 records=record['records'])
+                        '; '.join(sorted(record['model_errors'] or record['reasons'])) or
+                        ('model acceptance needs native entry/stack, object/callback and scoped helper-effect refinement' if record['model_accepted'] else
+                         'rendering alone is not a refinement proof'),
+                 records=record['records'],model_accepted_records=record['model_accepted'],
+                 model_rejected_records=record['model_rejected'],model_entries='; '.join(sorted(record['model_entries'])))
             for (mnemonic, identifier, name), record in sorted(definitions.items())]
     output.mkdir(parents=True, exist_ok=True)
     write_tiers(output/'verdicts.csv', rows,
-                fieldnames=['id','function','family','label','status','reason','records'])
+                fieldnames=['id','function','family','label','status','reason','records',
+                            'model_accepted_records','model_rejected_records','model_entries'])
     receipt = dict(family=family, definitions=len({row['id'] for row in rows}),
                    family_definitions=len(rows),
                    statuses=dict(Counter(row['status'] for row in rows)),
