@@ -923,3 +923,63 @@ Raw: TREE/raw/koperation-register-contract/
 The declared fixture BTF and source IR are retained alongside the export and
 execution logs. Earlier raw remains. The approved workloads, paper, design,
 case-study list and six coverage definitions are unchanged.
+
+### Retained-call scratch refresh and real-definition emission diagnostic
+
+Follow-up 36709096eb also refreshes scratch clobber fields on existing managed
+calls when their image BTF supplies the declaration. It keeps the function
+type, fixed output ties, raw operation bytes and memory clobber, so retained
+IR can consume the new declarations before backend allocation. Fresh calls
+continue using the argument-aware constructor above. This path still reads
+no verifier result or helper-preserve field. Kernel a7f4337b71, published by
+KOPS after the initial compiler interface, now declares the corresponding
+whole-invocation masks; its new source is not the installed phobos kernel.
+
+Job 1149 (actual parent 36709096eb / kernel checkout 8630c440b1) passes the
+same existing KVM test in 33.58 seconds, including LLVM checks that late scratch
+refresh leaves operation bytes and function type identical. Export is trusted;
+Native and exported functions both return zero over all 256 inputs. The
+unchanged native and declared fixture bodies remain 10 versus 9 BPF slots.
+
+The next stage compiles the same 33 retained read-origin definitions in three
+modes, 99 compilations in parallel, all complete. Its BTF fixture is the same
+running Native's metadata with the synthetic TZCNT declaration above plus
+current_task's source-declared mask 62 from kernel a7f4337b71. It does not
+contain every new per-CPU descriptor declaration and does not modify any
+installed image. The declaration variant deliberately changes machine inputs'
+KOperation scratch defs; its totals describe a lowering experiment, not an
+identical-input allocator comparison.
+
+| Retained definition mode | Frame stores / loads | Introduced objects | Introduced-object stores / loads |
+| --- | ---: | ---: | ---: |
+| Source ABI reference | 63 / 76 | 26 | 29 / 74 |
+| Declared scratch preservation fixture | 63 / 75 | 26 | 29 / 73 |
+
+[All 99 per-definition rows](register-contract-traffic.csv) retain the target
+BTF path, completion status and machine-input comparison separately. Only
+vfs_read changes these frame-access totals: all frame loads 5→4, of which
+introduced-object loads 4→3. Stores stay 14, including one introduced-object
+store. Removing one static reload establishes no dynamic timing gain or
+reduction in the whole-image Native gap. The other original locals and
+introduced objects remain; these partial declarations have not crossed the
+measured Native threshold.
+
+This tests late scratch refresh only on retained bodies. Existing tied argument
+outputs remain conservative until their calls are emitted again through the
+fresh argument-aware constructor. Production evaluation needs the new source
+contracts in the one Native/image pair and fresh Source compilation, with
+real body and workload comparisons. The KVM control validates the fixture's
+actual exported operation code; it does not execute these 33 changed kernel
+definitions, establish their verifier admission or publish a live specialization.
+Raw: TREE/raw/attribution/20261116-koperation-register-traffic/register-pressure
+and TREE/raw/koperation-register-contract/20261116-koperation-register-traffic/.
+
+The report push also exposed a real shared-checkout integration defect: incoming
+parent gitlinks advanced while the installed-image submodule checkout stayed
+old. Repair 689825a5d4 excludes unstaged submodule checkout state from the
+working merge and disables recursive checkout updates; staged gitlink edits
+still merge normally. The existing Git control, extended without adding a
+unit-test node, passes in job 1148 (0.62 s), including two incoming pin advances,
+ordinary-file refresh and preserved staged/working foreign content. Actual
+publication through 77d5b268b7 preserves the foreign report bytes and kernel
+checkout. No kernel source update or image build is part of that repair.
