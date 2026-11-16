@@ -332,6 +332,7 @@ kops-linked-operation-inputs:
 kops-linked-model-observations:
 	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) \
 	  --linked-model-observations $(KOPS_LINKED_INPUTS) --family $(KOPS_FAMILY) \
+	  $(if $(KOPS_MODEL_ENTRY),--model-entry $(KOPS_MODEL_ENTRY)) \
 	  --output $(RAW)/kops-linked-model-observations-$(KOPS_RUN)
 
 kops-repair-linked-inputs:

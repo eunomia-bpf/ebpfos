@@ -580,12 +580,14 @@ def operation_family(inputs, output, family=None, proof=None, linked=None, addit
     print(json.dumps(receipt), flush=True)
 
 
-def model_observations(tree, inputs, output, *, opcode_only=False, linked=False, family='ud2'):
+def model_observations(tree, inputs, output, *, opcode_only=False, linked=False, family='ud2', entry='private'):
     """Load actual opcode or linked proof models through the normal verifier."""
     from tools.aot.elf import ELF
     from tools.aot.export import csv_rows
     from tools.kvm_guest import guest
     encoder = encoder_module()
+    if entry != 'private' and not linked:
+        raise ValueError('scalar-choice entry probe requires retained full proof-link inputs')
     forms = {}
     if linked:
         from tools.aot.link import read_tiers
@@ -613,7 +615,15 @@ def model_observations(tree, inputs, output, *, opcode_only=False, linked=False,
         obj = build/(('linked_'+family+'_'+str(index)) if linked else name)
         obj = obj.with_suffix('.o')
         instructions = [] if linked else encoder.parse_asm_text(Path(form['assembly']).read_text())
-        if not linked and opcode_only:
+        if linked and entry == 'socket-scalar-choice':
+            original = Path(form['source'])
+            body,functions,end,rodata = encoder.parse_proof_object_program('operation',original.parent)
+            prelude = Path(__file__).resolve().parents[3]/'experiments/verifier/2026-11-08-raise-verified/kprog-scalar-choice-entry.h'
+            source = build/('linked_'+family+'_'+str(index)+'_scalar_choice.bpf.c')
+            source.write_text(encoder.render_program(name,body,functions,kind='raw',program_section='socket',
+                exit_addr=end,rodata16=rodata,source_prelude=prelude.read_text()))
+            obj = build/('linked_'+family+'_'+str(index)+'_scalar_choice.o')
+        elif not linked and opcode_only:
             lines = [f'#include "{PREFIX}/kprog/x86/x86_sim_local_bpf.h"',
                      'SEC("xdp")', f'int {name}_x86_sim_xdp(struct xdp_md *ctx) {{']
             for instruction in instructions:
@@ -628,12 +638,13 @@ def model_observations(tree, inputs, output, *, opcode_only=False, linked=False,
                    '-I'+str(PREFIX/'vendor/libbpf/src'), '-I'+str(PREFIX/'vendor/libbpf/include/uapi'),
                    '-I/usr/include/'+subprocess.check_output(['cc', '-dumpmachine'], text=True).strip(),
                    '-c', str(source), '-o', str(obj)]
-        with (output/(name+'.build.log')).open('wb') as stream:
+        with (output/(obj.stem+'.build.log')).open('wb') as stream:
             subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, check=True)
         program = name+'_x86_sim_xdp'
         files[obj.name] = obj
         plan.append('\t'.join((obj.name, program, program, 'auto', '-')))
-        metadata.append(dict(**form) if linked else dict(native_bytes=list(text), **form))
+        metadata.append(dict(**form,loaded_source=str(source),model_entry=entry) if linked else
+                        dict(native_bytes=list(text), **form))
     if not forms:
         raise ValueError('actual record inventory has no loadable '+family+' model')
     (output/'image.tsv').write_text('\n'.join(plan)+'\n')
@@ -646,6 +657,9 @@ def model_observations(tree, inputs, output, *, opcode_only=False, linked=False,
     receipt = dict(family=family, forms=len(forms), records=sum(len(form['owners']) for form in forms.values()),
                    rows=rows, kprog_commit=COMMIT,
                    source_patch=json.loads((inputs/'receipt.json').read_text()).get('source_patch') if linked else None,
+                   model_entry=entry,
+                   entry_obligations=('native input/stack representation, helper abstract-choice simulation and scoped ghost effects remain unproved; CODE/RETURN/NUMERIC/exclusive inputs unchanged'
+                                      if entry != 'private' else 'upstream private proof-entry ISA'),
                    scope=(('full linked kprog '+family+' proof program') if linked else
                           'operand-free kprog UD2 opcode fragment' if opcode_only else 'full kprog UD2 architectural-fault program')+
                          '; actual opcode fidelity, boot transformations and Linux environment remain separate')
@@ -1197,6 +1211,8 @@ def main():
     parser.add_argument('--additional-proof-results', type=Path, nargs='+', default=[], help='additional actual opcode-family model-load receipts')
     parser.add_argument('--fault-observations', type=Path, help='actual UD2 records for a complete kprog model load')
     parser.add_argument('--linked-model-observations', type=Path, help='actual linked proof programs for a normal model load')
+    parser.add_argument('--model-entry', choices=['private','socket-scalar-choice'], default='private',
+                        help='proof-only input ABI; socket scalar choices are a compatibility probe, not native entry certification')
     parser.add_argument('--fault-fragment', action='store_true', help='use the operand-free opcode wrapper without entry-state observers')
     parser.add_argument('--ud2-contexts', type=Path, help='actual UD2 records for Linux bug-table context reporting')
     parser.add_argument('--ud2-observations', type=Path, help='actual UD2 bytes for userspace fault-frame observations')
@@ -1235,7 +1251,7 @@ def main():
     if args.fault_observations or args.linked_model_observations:
         model_observations(args.tree,args.fault_observations or args.linked_model_observations,args.output,
                            opcode_only=args.fault_fragment,linked=bool(args.linked_model_observations),
-                           family=args.family or ('nop' if args.linked_model_observations else 'ud2'))
+                           family=args.family or ('nop' if args.linked_model_observations else 'ud2'),entry=args.model_entry)
         return
     if args.operation_family:
         operation_family(args.operation_family,args.output,args.family,args.proof_results,args.proof_linked_inputs,
