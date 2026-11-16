@@ -1,0 +1,56 @@
+--- a/kprog/tv/NativeLinkRelocation.lean
++++ b/kprog/tv/NativeLinkRelocation.lean
+@@ -482,2 +482,53 @@
+ #print axioms register_write_preserves_relation
++
++/-- The same source register bank supplies reads and writes. In particular,
++SP is materialized before slicing, and source/destination aliases read their
++old value before any destination update. No memory authority is inferred. -/
++def registerRead (env : EntryEnvironment.Environment) (frame : EntryEnvironment.Frame)
++    (cells : X86.Register → EntryEnvironment.Value) (width : ScalarWidth)
++    (slice : RegisterSlice) : Word :=
++  KProgFormal.GeneratedX86RegRead.readAt
++    (EntryEnvironment.materialize env frame (cells slice.reg))
++    (X86Scalar.handlerWidth width) (X86Scalar.lane slice)
++
++theorem register_read_preserves_relation (env : EntryEnvironment.Environment)
++    (frame : EntryEnvironment.Frame) (cells : X86.Register → EntryEnvironment.Value)
++    (source : X86.State)
++    (relation : ∀ reg, EntryEnvironment.materialize env frame (cells reg)=source.gpr reg)
++    (width : ScalarWidth) (slice : RegisterSlice) :
++    registerRead env frame cells width slice=X86.scalarRegisterValue source width slice := by
++  simp only [registerRead,relation,X86Scalar.register_read_refines,X86.scalarRegisterValue]
++
++def registerMove (env : EntryEnvironment.Environment) (frame : EntryEnvironment.Frame)
++    (cells : X86.Register → EntryEnvironment.Value) (width : ScalarWidth)
++    (destination source : RegisterSlice) : X86.Register → EntryEnvironment.Value :=
++  registerWrite env frame cells width destination
++    (registerRead env frame cells width source)
++
++/-- Full reference transition for a register MOV after numeric entry
++materialization. All GPRs, widths and slices are quantified, including SP
++and aliases. Flags, vector state, memory and bases stay in the same state;
++only the destination register and next PC change, with an empty ISA trace.
++This composes existing generated read/write refinement, not a second ISA.
++The concrete C/BPF entry certificate and private/helper effects stay open. -/
++theorem register_move_preserves_relation (env : EntryEnvironment.Environment)
++    (frame : EntryEnvironment.Frame) (cells : X86.Register → EntryEnvironment.Value)
++    (source : X86.State)
++    (relation : ∀ reg, EntryEnvironment.materialize env frame (cells reg)=source.gpr reg)
++    (width : ScalarWidth) (destination input : RegisterSlice) (nextPc : Word) :
++    X86.step (.move width (.register destination) (.register input) nextPc) source =
++      ⟨{source with gpr := fun reg => EntryEnvironment.materialize env frame
++        (registerMove env frame cells width destination input reg), pc := nextPc},[],none⟩ := by
++  rw [← X86Scalar.move_step_refines]
++  have read : KProgFormal.GeneratedX86RegRead.readAt (source.gpr input.reg)
++      (X86Scalar.handlerWidth width) (X86Scalar.lane input) =
++      registerRead env frame cells width input := by
++    simp only [registerRead,relation]
++  simp only [X86Scalar.moveStep,X86Scalar.read,read]
++  rw [register_write_preserves_relation env frame cells source relation width destination
++    (registerRead env frame cells width input)]
++  rfl
++
++#print axioms register_read_preserves_relation
++#print axioms register_move_preserves_relation
+ end ScalarEntry
