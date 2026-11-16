@@ -1,0 +1,6 @@
+/workspaces/store/trees/edit-loop-native/raw/steps-kops-register-contract-objects-20261116/percpu_stores-tags.txt:!10312 = !{!"btf_decl_tag", !"bpf_kop_preserved_regs:62"}
+/workspaces/store/trees/edit-loop-native/raw/steps-kops-register-contract-objects-20261116/percpu_arithmetic-tags.txt:!10632 = !{!"btf_decl_tag", !"bpf_kop_preserved_regs:54"}
+/workspaces/store/trees/edit-loop-native/raw/steps-kops-register-contract-objects-20261116/koperation-tags.txt:!11945 = !{!"btf_decl_tag", !"bpf_kop_preserved_regs:50"}
+/workspaces/store/trees/edit-loop-native/raw/steps-kops-register-contract-objects-20261116/koperation-tags.txt:!11956 = !{!"btf_decl_tag", !"bpf_kop_preserved_regs:62"}
+/workspaces/store/trees/edit-loop-native/raw/steps-kops-register-contract-objects-20261116/percpu_cmpxchg-tags.txt:!10209 = !{!"btf_decl_tag", !"bpf_kop_preserved_regs:6"}
+/workspaces/store/trees/edit-loop-native/raw/steps-kops-register-contract-objects-20261116/percpu_xadd-tags.txt:!10232 = !{!"btf_decl_tag", !"bpf_kop_preserved_regs:54"}

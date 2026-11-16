@@ -3988,3 +3988,55 @@ not a direct per-load CPU sample, for its slow accepted entry. The runtime
 comment and budget rationale now use that precise unit. The full-census
 60-CPU-second limit is conservative; the small control provides no evidence
 that a one-CPU-second limit covers the entire accepted distribution.
+
+## Source-declared invocation register contracts, 2026-11-16
+
+USECASE's shared compiler now consumes function BTF declarations named
+`bpf_kop_preserved_regs`, retaining operation names across numeric rebinding.
+The remaining question is which production descriptor classes can supply
+those declarations from their static native/proof invocation contract.
+Kernel a7f4337b7 annotates existing declarations and family macros; it changes
+no native emission, proof instruction, verifier rule or runtime instruction.
+The compiler consumes this source metadata before compilation. A verifier
+result never supplies the metadata or rewrites an emitted definition.
+
+| Invocation class | Declared preserved registers among r1–r5 | Explicit scratch excluded |
+| --- | --- | --- |
+| Current-task and ordinary/per-CPU loads | r1, r2, r3, r4, r5 | result r0 |
+| Per-CPU immediate/register stores | r1, r2, r3, r4, r5 | result r0; register stores also write r6 |
+| Per-CPU arithmetic and XADD | r1, r2, r4, r5 | r0, r3, r6 |
+| Per-CPU CMPXCHG | r1, r2 | r0, r3, r4, r5, r6, r7 |
+| TZCNT | r1, r4, r5 | r0 plus the proof's r2/r3 |
+
+The declarations deliberately describe the complete invocation, including
+explicit proof scratch writes, rather than copying the proof helper's larger
+preservation mask. Family macros cover their existing widths and area forms
+without a new operation list. This source step does not establish new
+instruction equivalence, grant memory authority or raise a verified count.
+
+The focused confirmation compiles the existing eight kernel object targets
+in the one shared build; it neither links nor replaces Native, prepared
+objects or the image. VERIFIED retains Native fa4c32bac throughout its census.
+The metadata reaches a running kernel only in a subsequent Native build,
+queued after that census, followed by the existing compiler/guest controls.
+Object compilation is a diagnostic, not an execution result.
+
+831 succeeds at 10:50:38 UTC on parent 9d9aa281b2 and kernel source
+a7f4337b7. All eight existing targets finish in 49 seconds with 16 make
+workers; sampled process-tree PSS peaks at 390,019,072 bytes within 4 GiB.
+The retained log includes 166 unused-function warnings in koperation.c;
+compilation returns zero. Native fa4 and prepared inputs remain untouched.
+The generated receipt and queue memory record are published with the result.
+
+The objects are LLVM bitcode, so a DWARF-only inspection cannot consume
+koperation.o. That diagnostic failure is retained under the same raw step
+directory. LLVM's bitcode reader instead shows the declared BTF annotation
+values in all five changed translation units; that small generated evidence
+is published too. Final linked BTF and production compilation against it
+remain for the post-census rebuild and existing guest control. No new guest
+was booted for 831, and no per-definition label changes.
+
+VERIFIED's newer retained-data join reports five accepted loads above one
+wall second and a maximum of 29.95 wall seconds. The earlier 22.02-second
+entry remains a real example, rather than the current maximum or an isolated
+CPU sample. The full-census 60-CPU-second budget stays unchanged.
