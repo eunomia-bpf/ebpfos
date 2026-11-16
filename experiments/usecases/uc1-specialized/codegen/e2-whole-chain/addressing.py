@@ -122,6 +122,20 @@ def address_folds(path):
                 continue
             load, operands, displacement, _ = insns[index+2]
             register = regs & 15
+            # Keep the distinct-register return class separate: the current
+            # emitter only folds loads that overwrite their address register.
+            terminal = (load & 7 == 1 and load & 0xe0 in (0x60, 0x80)
+                        and operands >> 4 == register and operands & 15 == 0
+                        and register != 0 and index+3 < len(insns)
+                        and insns[index+3][0] == 0x95)
+            if terminal:
+                counts['terminal_return_load_pairs'] += 1
+                if index+2 in entries:
+                    counts['terminal_load_is_branch_target'] += 1
+                elif bool(regs >> 4) or start+8*index in relocations.get(section, ()):
+                    counts['terminal_symbolic_candidates'] += 1
+                    counts['terminal_with_indirect_entry_uncertainty'] += bool(indirect)
+                    counts['terminal_with_native_sequence_calls'] += bool(native_sequences)
             if (load & 7 == 1 and load & 0xe0 in (0x60, 0x80)
                     and operands & 15 == register and operands >> 4 == register):
                 counts['overwrite_load_pairs'] += 1
@@ -172,7 +186,7 @@ def folding_report(root):
             total.update({key: value for key, value in row.items() if key != 'function'})
     return dict(objects_scanned=len(paths), totals=dict(total),
                 objects=[obj for obj in objects if obj['functions']],
-                limits='Adjacent same-register loads only; direct/JMP32 and JCOND recovery targets excluded. Computed jumps and NativeSequence calls are reported as overlapping uncertainty classes; NativeSequence payload targets, final relocation/range and emitted instruction handling still need the existing JIT metadata. No code is changed, and no speedup or equivalence is measured.')
+                limits='Adjacent same-register loads and distinct-register r0 loads immediately followed by EXIT are reported separately; the current emitter implements only the former. Direct/JMP32 and JCOND recovery targets are excluded. Computed jumps and NativeSequence calls are overlapping uncertainty classes; NativeSequence payload targets, symbol strength, final relocation/range and emitted instruction handling still need the existing JIT metadata. No code is changed, and no speedup or equivalence is measured.')
 
 
 def model_controls(tree, out, *, load_controls=False):
