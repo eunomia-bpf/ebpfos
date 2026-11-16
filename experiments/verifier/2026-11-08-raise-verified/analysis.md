@@ -2023,3 +2023,7 @@ KOPS owned the fix (`035a7de1187`: the guard plus a snapshot of the immutable `k
 Sixteen kernel Oops: none. The guest reached `RT_COMPONENT_COMPLETE`. A batch that had produced one verified row now produces 1,234, and every planned load has a verdict row.
 
 This is one batch, not the census. The 43 `signal 9` incompletes are the guest OOM killer's, and the 26 recorded OOM events with them; the published isolation count still waits for all seventeen batches on one tree.
+
+#### What the replay proves, stated against its own transcript
+
+The 867 transcript reconciles exactly: 2,089 `AOT load begin` for 2,016 objects, of which 73 were retried; 1,918 `complete` plus 98 `stopped` equals 2,016 verdict-carrying attempts. Tracking the in-flight set object by object gives a **peak of 3 simultaneous loads**, which is `6143/1536 = 3` — the divisor `d26cfa4daa` measured and `88d07fb978` restored. The 11-15 census, by contrast, ran `--memory-mib 4096 --load-jobs 0`: `export_workers` reads 0 as the host CPU count and caps it by `4096/1536 = 2`, and its batch-000 console shows two concurrent loads. So the comparison is **11-15: 4,096 MiB / 2 workers / no CPU budget** against **this census: 6,144 MiB / 3 workers / 60 s budget**, and the 862 -> 1,234 movement in batch-000 carries the settings change with it, not the kernel fixes alone. The 10,819 verified of 11-15 is a 4096/2/no-budget number and must be quoted with those settings when the new census is compared to it.
