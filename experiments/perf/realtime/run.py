@@ -61,11 +61,11 @@ echo CASE_REALTIME_END > /dev/console
         prepare_trace = capture_start(events, filters={
             'sched/sched_wakeup': 'comm == "cyclictest"',
             'sched/sched_switch': 'prev_comm == "cyclictest" || next_comm == "cyclictest"'},
-            stack_events=('sched/sched_wakeup',), stream_prefix='latency')
+            stack_events=('sched/sched_wakeup',), stream_prefix='latency', parallel=True)
         before = before.replace('echo CASE_REALTIME_START', prepare_trace+'echo CASE_REALTIME_START')
         before = before.replace('--histogram=10000', '--histogram=10000 --breaktrace=10000 --tracemark')
         after = after.replace('echo $? > /output/cyclic.rc',
-                              'echo $? > /output/cyclic.rc\n'+capture_end('latency', streamed=True))
+                              'echo $? > /output/cyclic.rc\n'+capture_end('latency', streamed=True, parallel=True))
     # Preserve the existing database setup, warmup, timed client and shutdown.
     if tools_only:
         # The network rung omits POSIX interval timers. Bound this diagnostic
@@ -393,6 +393,8 @@ def main():
     parser.add_argument('--run', required=True)
     parser.add_argument('--pilot-image', choices=('native', 'aot'), default='native')
     parser.add_argument('--pilot-sample', action='store_true')
+    parser.add_argument('--pilot-event-trace', action='store_true',
+                        help='qualify event capture on the existing short pilot workload')
     parser.add_argument('--host-scheduler-trace', action='store_true',
                         help='optional host tracefs scheduling diagnostic; timings include its overhead')
     parser.add_argument('--report-output', type=Path)
@@ -443,7 +445,7 @@ echo CASE_REALTIME_END > /dev/console
         print(json.dumps(collect(args.tree, args.applications, raw/('pilot-'+args.pilot_image), args.pilot_image, config, 2,
                                  sampled=args.pilot_sample, tools_only=args.phase == 'tools-pilot',
                                  postgres_integrity=args.phase == 'integrity-pilot',
-                                 host_scheduler_trace=args.host_scheduler_trace)))
+                                 host_scheduler_trace=args.host_scheduler_trace, traced=args.pilot_event_trace)))
         return
     rows = []
     for cycle in range(config['pairs'] if args.phase == 'pairs' else 1):

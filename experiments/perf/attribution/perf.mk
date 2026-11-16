@@ -109,7 +109,7 @@ perf-realtime-tools:
 	$(PYTHON) experiments/usecases/component-composition/applications.py --sources /workspaces/store/apps --output /workspaces/store/apps/static --jobs $(JOBS) --only cyclictest,stress-ng
 .PHONY: perf-realtime-pilot perf-realtime-contention-pilot perf-realtime-tools-pilot perf-realtime-integrity-pilot perf-realtime-ros2-pilot perf-realtime-ros2-load-pilot perf-realtime-pairs perf-realtime-attribute perf-realtime-trace
 perf-realtime-pilot perf-realtime-contention-pilot perf-realtime-tools-pilot perf-realtime-integrity-pilot perf-realtime-ros2-pilot perf-realtime-ros2-load-pilot perf-realtime-pairs perf-realtime-attribute perf-realtime-trace:
-	$(PYTHON) experiments/perf/realtime/run.py --tree $(T) --run $(PERF_RUN) $(if $(PERF_REALTIME_PILOT_IMAGE),--pilot-image $(PERF_REALTIME_PILOT_IMAGE),) $(if $(PERF_REALTIME_PILOT_SAMPLE),--pilot-sample,) $(if $(PERF_HOST_SCHEDULER_TRACE),--host-scheduler-trace,) $(patsubst perf-realtime-%,%,$@)
+	$(PYTHON) experiments/perf/realtime/run.py --tree $(T) --run $(PERF_RUN) $(if $(PERF_REALTIME_PILOT_IMAGE),--pilot-image $(PERF_REALTIME_PILOT_IMAGE),) $(if $(PERF_REALTIME_PILOT_SAMPLE),--pilot-sample,) $(if $(PERF_HOST_SCHEDULER_TRACE),--host-scheduler-trace,) $(if $(PERF_PILOT_EVENT_TRACE),--pilot-event-trace,) $(patsubst perf-realtime-%,%,$@)
 .PHONY: perf-address-candidates perf-pairs perf-bodies
 perf-address-candidates:
 	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/addressing.py --objects $(T)/units --out $(T)/raw/attribution/$(PERF_RUN)/address-candidates

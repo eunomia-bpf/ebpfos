@@ -1,13 +1,22 @@
 """Read retained stock function traces without retaining all their lines."""
 import gzip
+import heapq
 import io
+import itertools
+import json
 import re
 import shlex
 from contextlib import ExitStack, contextmanager
 
+EVENT_LINE = re.compile(
+    r'^\s*(?P<comm>.+)-(?P<pid>\d+)\s+(?:\([^)]*\)\s+)?'
+    r'\[(?P<cpu>\d+)\]\s+\S+\s+'
+    r'(?P<seconds>\d+)\.(?P<fraction>\d+):\s+'
+    r'(?P<event>[^: ]+):\s*(?P<detail>.*)$')
+
 
 def capture_start(event_names, *, filters=None, stack_events=(), buffer_kb=4096,
-                  stream_prefix=None):
+                  stream_prefix=None, parallel=False):
     """Prepare the guest's existing tracefs events for an untimed diagnostic."""
     lines = ['trace_root=/sys/kernel/tracing',
              '/bin/busybox mkdir -p "$trace_root"',
@@ -26,7 +35,23 @@ def capture_start(event_names, *, filters=None, stack_events=(), buffer_kb=4096,
     for name in event_names:
         lines.append('echo 1 > "$trace_root/events/"'+shlex.quote(name)+'/enable')
     lines.append('echo 1 > "$trace_root/tracing_on"')
-    if stream_prefix is not None:
+    if stream_prefix is not None and parallel:
+        lines.extend(['trace_prefix='+shlex.quote(stream_prefix),
+            'trace_reader_pids=', 'trace_separator=',
+            'echo "[" > "/output/$trace_prefix.trace-parts.json"',
+            'for trace_cpu in "$trace_root"/per_cpu/cpu*; do',
+            ' trace_cpu_name=${trace_cpu##*/}',
+            ' trace_name="$trace_prefix.$trace_cpu_name.trace.gz"',
+            ' /bin/busybox gzip -1 < "$trace_cpu/trace_pipe" > "/output/$trace_name" &',
+            ' trace_reader_pids="$trace_reader_pids $!"',
+            ' printf \'%s"%s"\' "$trace_separator" "$trace_name" >> "/output/$trace_prefix.trace-parts.json"',
+            ' trace_separator=,',
+            # Every CPU reader sees a record, including on a quiet CPU, so
+            # disabling tracing lets it drain and reach EOF without a kill.
+            ' /bin/busybox taskset -c "${trace_cpu_name#cpu}" /bin/busybox sh -c '+
+                shlex.quote('echo trace_stream_start > /sys/kernel/tracing/trace_marker'),
+            'done', 'echo "]" >> "/output/$trace_prefix.trace-parts.json"'])
+    elif stream_prefix is not None:
         # trace_pipe returns EOF after tracing stops and its data is drained
         # (trace.c:tracing_wait_pipe). A marker guarantees an initial record.
         lines.extend(['echo trace_stream_start > "$trace_root/trace_marker"',
@@ -36,11 +61,15 @@ def capture_start(event_names, *, filters=None, stack_events=(), buffer_kb=4096,
     return '\n'.join(lines)+'\n'
 
 
-def capture_end(prefix, *, streamed=False):
+def capture_end(prefix, *, streamed=False, parallel=False):
     """Freeze and retain the trace and per-CPU loss/overrun accounting."""
     retain = ('wait "$trace_reader_pid"\necho $? > '+
               shlex.quote('/output/'+prefix+'.trace-reader.rc')+'\n' if streamed else
               '/bin/busybox cat "$trace_root/trace" > '+shlex.quote('/output/'+prefix+'.trace')+'\n')
+    if streamed and parallel:
+        retain = ('trace_reader_rc=0\nfor trace_reader_pid in $trace_reader_pids; do\n'
+                  ' wait "$trace_reader_pid" || trace_reader_rc=$?\ndone\n'
+                  'echo "$trace_reader_rc" > '+shlex.quote('/output/'+prefix+'.trace-reader.rc')+'\n')
     return ('echo 0 > "$trace_root/tracing_on"\n'+retain+
             'for trace_stats in "$trace_root"/per_cpu/cpu*/stats; do\n'
             ' echo "$trace_stats"\n /bin/busybox cat "$trace_stats"\n'
@@ -49,6 +78,9 @@ def capture_end(prefix, *, streamed=False):
 
 def captured_path(folder, prefix):
     """Guest collection wraps already compressed streams in its usual gzip."""
+    parts = folder/(prefix+'.trace-parts.json.gz')
+    if parts.is_file():
+        return parts
     streamed = folder/(prefix+'.trace.gz.gz')
     return streamed if streamed.exists() else folder/(prefix+'.trace.gz')
 
@@ -57,10 +89,32 @@ def captured_path(folder, prefix):
 def trace_text(path):
     """Decode retained snapshots and continuously compressed captures lazily."""
     with ExitStack() as stack:
-        stream = stack.enter_context(gzip.open(path, 'rb'))
-        if str(path).endswith('.trace.gz.gz'):
-            stream = stack.enter_context(gzip.GzipFile(fileobj=stream, mode='rb'))
-        yield stack.enter_context(io.TextIOWrapper(stream, encoding='utf-8'))
+        def text(source):
+            stream = stack.enter_context(gzip.open(source, 'rb'))
+            if str(source).endswith('.trace.gz.gz'):
+                stream = stack.enter_context(gzip.GzipFile(fileobj=stream, mode='rb'))
+            return stack.enter_context(io.TextIOWrapper(stream, encoding='utf-8'))
+        if str(path).endswith('.trace-parts.json.gz'):
+            parts = json.load(stack.enter_context(gzip.open(path, 'rt')))
+            def blocks(stream):
+                timestamp, pending = -1, []
+                for line in stream:
+                    found = EVENT_LINE.match(line)
+                    if found:
+                        if pending:
+                            yield timestamp, pending
+                        timestamp = int(found['seconds'])*1000000000+int(found['fraction'].ljust(9,'0')[:9])
+                        pending = []
+                    pending.append(line)
+                if pending:
+                    yield timestamp, pending
+            # Keep stack continuation lines with their event. Each CPU's
+            # order survives; cross-CPU ties have only printed clock precision.
+            merged = heapq.merge(*(blocks(text(path.parent/(name+'.gz'))) for name in parts),
+                                 key=lambda block: block[0])
+            yield itertools.chain.from_iterable(lines for _, lines in merged)
+        else:
+            yield text(path)
 
 
 def trace_statistics(path):
@@ -88,18 +142,13 @@ def events(path, *, event_names=None):
     can correlate the same trace without guessing a function from samples.
     Stack continuation lines and trace headers remain in the original file.
     """
-    pattern = re.compile(
-        r'^\s*(?P<comm>.+)-(?P<pid>\d+)\s+(?:\([^)]*\)\s+)?'
-        r'\[(?P<cpu>\d+)\]\s+\S+\s+'
-        r'(?P<seconds>\d+)\.(?P<fraction>\d+):\s+'
-        r'(?P<event>[^: ]+):\s*(?P<detail>.*)$')
     with trace_text(path) as stream:
         for number, line in enumerate(stream, 1):
             # Skip unrelated high-rate IRQ events before parsing task/timestamp
             # fields. Raw capture retains them for later causal inspection.
             if event_names is not None and line.partition(': ')[2].partition(':')[0] not in event_names and 'hit latency threshold (' not in line:
                 continue
-            found = pattern.match(line)
+            found = EVENT_LINE.match(line)
             if found is None:
                 continue
             fields = found.groupdict()
@@ -194,7 +243,7 @@ def wakeup_context(path, comm, *, priority=None):
     return dict(comm=comm, priority=priority, retained_wakeups=wakeups, matched_reschedules=runs,
                 worst_wakeup_to_run=worst, matched_deadlines=deadlines,
                 worst_timer_deadline_delay=worst_deadline, overrun_markers=markers,
-                buffer_entries=[] if str(path).endswith('.trace.gz.gz') else list(buffer_counts(path)),
+                buffer_entries=[] if str(path).endswith(('.trace.gz.gz', '.trace-parts.json.gz')) else list(buffer_counts(path)),
                 trace_statistics=statistics, retained_events_lossless=lossless, **candidates,
                 scope='instrumented retained event correlation; loss or missing statistics leaves candidate durations unestablished; missing events are not zero delay')
 
