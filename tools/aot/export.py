@@ -455,7 +455,7 @@ def export_units(files, args):
         mode = (' --private-prototypes' if getattr(args, 'private_prototypes', False) else
                 ' --verify-only' if getattr(args, 'verify_only', False) else '')
         if mode:
-            mode += ' --load-cpu-seconds '+str(getattr(args, 'load_cpu_seconds', 1))
+            mode += ' --load-cpu-seconds '+str(getattr(args, 'load_cpu_seconds', 60))
         launch = '/image_export'+mode+' /image.tsv /output/objects'+load_option+' > /output/export.stdout 2> /output/export.stderr\necho $? > /output/export.rc\n/bin/busybox dmesg > /output/kernel.log\n'
         with tempfile.TemporaryDirectory(prefix='aot-a1-guest-', dir=os.environ.get('TMPDIR','/var/tmp')) as temporary:
             scratch = Path(temporary)
@@ -563,7 +563,7 @@ def main():
     parser.add_argument('--cpus', type=int, default=4)
     parser.add_argument('--load-jobs', type=int, default=1,
                         help='concurrent object loads inside each guest; 0 uses its online CPUs')
-    parser.add_argument('--load-cpu-seconds', type=int, default=1,
+    parser.add_argument('--load-cpu-seconds', type=int, default=60,
                         help='verify-only CPU seconds per load; over-budget loads have no verdict; 0 disables')
     parser.add_argument('--timeout-seconds', type=int, default=600,
                         help='stop after this many seconds without console output')
