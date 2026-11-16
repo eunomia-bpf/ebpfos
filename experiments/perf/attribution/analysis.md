@@ -505,3 +505,43 @@ finish and the sole kernel checkout must align with its current parent pin.
 The fixed source sample, this execution fixture and focused body comparison
 follow a committed change; paired workloads follow a stable image. CORE
 received the file ownership and rebuild-order note in coordination.md.
+
+## Failed-object continuation, 2026-11-16
+
+Question: can one bad live-load object retain its own definition and errno
+without stopping the rest of a batch? The motivating isolation run stopped
+at `object-0_1009.o` with EINVAL and left twelve later objects unattempted.
+This repair changes no measurement definition, benchmark, tier policy or
+kernel load decision. CORE continues the BTF-id EINVAL and EFAULT repairs.
+
+Setup: job 1115, actual shared HEAD `bbcc2c3779`, the installed minimal
+configuration's Native base (Linux 7.1.8+, four vCPUs, 2 GiB), production
+image-link rebuilt in the current shared toolchain, and the existing observer
+module rebuilt against the one shared kernel SDK. One focused KVM test
+loads a malformed ELF, a valid object, an unresolved external symbol, then
+another valid object; a second invocation in the same guest uses only the
+two bad objects. No image, base or kernel build was produced. The request's
+REV accidentally names an unknown abbreviation; pipeline_run explicitly
+records actual HEAD above and builds it. This is not an isolated-kernel
+comparison. Job 1114 failed before any guest because the old tree-local
+Ninja cache still named the removed pipeline checkout; follow-up bbcc2c3779
+uses the current shared toolchain instead. Both job logs remain.
+
+| Invocation | Failed objects | Loaded programs | Published / restored entries | Exit | Result |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Mixed batch | 2 | 2 | 2 / 2 | 1 | Passed |
+| All failed | 2 | 0 | 0 / 0 | 1 | Passed |
+
+The failed definitions retain object names and load errors -4001 (libbpf
+invalid ELF) and -2 (missing external symbol), program ID zero and no
+publication claim. Healthy definitions both have program IDs and successful
+publication/restoration receipts. The probe reads `308,411,1` while replaced
+and `8,11,1` before and after. All-failed skips publication and its workload.
+The focused test passed in 19.79 seconds; load-continuation.csv holds the
+extract and raw remains under its recorded tree path, with the queue logs.
+
+Limits: two deliberate loader failures establish continuation and real
+sibling execution, not a cure for the motivating BTF-id mismatch, an
+isolation-image result, whole-image coverage or a performance improvement.
+The batch still exits unsuccessfully when an object failed. Per-definition
+receipts preserve the successful siblings separately from that batch status.

@@ -1,0 +1,3 @@
+job,revision,configuration,case,failed_objects,loaded_programs,linked_entries,restored_entries,returncode,publication_attempted,verdict,raw
+1115,bbcc2c3779,01-minimal,partial,2,2,2,2,-4001,true,passed,/workspaces/store/trees/edit-loop-native/raw/image-load-continuation/20261116-batch-load-continuation-current-tools/load-continuation
+1115,bbcc2c3779,01-minimal,all-failed,2,0,0,0,-4001,false,passed,/workspaces/store/trees/edit-loop-native/raw/image-load-continuation/20261116-batch-load-continuation-current-tools/load-continuation
