@@ -6,6 +6,19 @@ perf-case-switch-prepare perf-case-switch-run:
 	$(PYTHON) experiments/usecases/uc1-specialized/application_cases.py --tree $(T) --run $(PERF_RUN) \
 	 --image $(or $(PERF_SWITCH_IMAGE),aot) $(if $(PERF_SWITCH_PACKAGE),--switch-package $(PERF_SWITCH_PACKAGE),) \
 	 --switch-application $(or $(PERF_SWITCH_APPLICATION),nginx) $(patsubst perf-case-%,%,$@)
+.PHONY: perf-case-switch-original-control
+# Reuse the original-body witness producer. Prepare against the newly built
+# image before the no-publication and publication controls; no source splice.
+perf-case-switch-original-control:
+	$(PYTHON) experiments/usecases/uc1-specialized/application_cases.py --tree $(T) \
+	 --run $(PERF_RUN)-package --image aot --jit-witness \
+	 --witness-function $(or $(PERF_SWITCH_FUNCTION),shmem_file_splice_read) prepare
+	$(PYTHON) experiments/usecases/uc1-specialized/application_cases.py --tree $(T) \
+	 --run $(PERF_RUN)-control --image aot switch-run
+	$(PYTHON) experiments/usecases/uc1-specialized/application_cases.py --tree $(T) \
+	 --run $(PERF_RUN)-published --image aot \
+	 --switch-package $(T)/inputs/usecases/application-execution-witness/package \
+	 --switch-application nginx switch-run
 .PHONY: perf-m10-verifier-object
 # Compile only the changed translation unit in the one existing Kbuild tree;
 # leave the installed base/image available to current measurement readers.

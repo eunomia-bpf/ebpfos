@@ -45,6 +45,16 @@ remain separate evidence to complete. This controller must not promote its
 cgroup lifecycle into those claims. The approved capability and target
 numbers remain unchanged.
 
+`perf-case-switch-original-control` reuses the existing original-body witness
+producer after the shared image rebuild, then runs the concurrent control
+and the same workload with a mid-run nginx cgroup publication. Its initial
+input is the retained `shmem_file_splice_read` body, matching the prepared
+sendfile/tmpfs path. This is an integration control with the unchanged source
+body, not an invariant specialization or performance gain. Preparation waits
+for the rebuilt image so its target bindings and constant-pool namespace
+belong to that image. Actual engagement and the per-file/request claims still
+require their own observations.
+
 The policy experiments below are historical diagnostics. Their raw data,
 commands and measured results stay; their candidate policies and an arbitrary
 10% gain threshold do not define or block the approved function-body case.
