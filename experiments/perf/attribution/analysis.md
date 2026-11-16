@@ -1241,3 +1241,16 @@ All raw outputs stay under raw/attribution/20261116-m10-* and their matching
 raw/steps-m10-* folders. These results neither change coverage definitions nor
 refresh application ratios. The whole composition remains one verified and
 three trusted until CORE has new transaction evidence.
+
+Job 1170 completes the decoded-memory condition repair on the retained
+loop_add baseline. The existing packaging test passes in 33.76 seconds. Both
+Native and the eBPFOS image accept the re-emitted component with normal
+verification, no trusted retry and unchanged instructions: load_error and
+verified_error are zero, processed 249 instructions, stack depth 208 bytes,
+17 total/peak states. Kernel verification times are 13,516 and 13,316 us.
+The load test does not execute or publish loop_add. It demonstrates a verified
+baseline component; its changed version and the full composed transaction
+still require their own evidence. The missing condition at instruction 123
+was a decoded bit-operation memory use, now described through the same
+existing source-use policy as ordinary memory operations. No kernel build,
+verifier edit, runtime check or verifier-derived rewrite was needed.

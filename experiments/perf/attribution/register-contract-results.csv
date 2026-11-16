@@ -19,3 +19,4 @@ job,revision,configuration,stage,outcome,export_rc,native_rc,jit_rc,input_patter
 1167,14498f0d1b,04-isolation,m10-staticcall-normal,normal_rejection_at_atomic_scalar_alignment_on_both_images,0,-13,-13,,/workspaces/store/trees/edit-loop-native/raw/steps-m10-staticcall-normal
 1168,f42b699990,04-isolation,m10-original-source-scope,passed_existing_host_packaging_node,,,,,/workspaces/store/trees/edit-loop-native/raw/steps-m10-source-scope
 1169,e2cfc2f809,04-isolation,m10-original-source-reemit,source_option_B_passes_instruction_114_then_nullable_at_123,0,-13,-13,,/workspaces/store/trees/edit-loop-native/raw/steps-m10-source-scope-loop
+1170,948117bcfb,04-isolation,m10-decoded-operation-source-scope,passed_host_packaging_and_normal_verification_both_images_249_instructions,0,,,,/workspaces/store/trees/edit-loop-native/raw/steps-m10-memory-source-scope
