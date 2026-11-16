@@ -4,6 +4,7 @@ KOPS_CONFIG := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))kops/config.json
 # The experiment already records its inventory and baseline. Explicit job
 # overrides remain available; a missing override uses those recorded inputs.
 KOPS_INVENTORY ?= $(T)/$(shell $(PYTHON) -c 'import json,sys; print(json.load(open(sys.argv[1]))["inventory"])' $(KOPS_CONFIG))
+KOPS_FORMAL_PATCHES = $(shell $(PYTHON) -c 'import json,sys; print(" ".join(json.load(open(sys.argv[1]))["current_source_proofs"]["formal_source_patches"]))' $(KOPS_CONFIG))
 KOPS_BASELINE ?= $(T)/$(shell $(PYTHON) -c 'import json,sys; print(json.load(open(sys.argv[1]))["baseline"])' $(KOPS_CONFIG))
 .PHONY: kops-ranking kops-controls kops-subset kops-host-controls
 kops-ranking:
@@ -330,9 +331,10 @@ kops-linked-operation-inputs:
 .PHONY: kops-repair-linked-inputs
 .PHONY: kops-linked-model-observations
 kops-linked-model-observations:
-	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) \
-	  --linked-model-observations $(KOPS_LINKED_INPUTS) --family $(KOPS_FAMILY) \
+	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
+	  --linked-model-observations $(KOPS_LINKED_INPUTS) --family "$(KOPS_FAMILY)" \
 	  $(if $(KOPS_MODEL_ENTRY),--model-entry $(KOPS_MODEL_ENTRY)) \
+	  $(if $(KOPS_MODEL_LOAD_JOBS),--model-load-jobs $(KOPS_MODEL_LOAD_JOBS)) \
 	  --output $(RAW)/kops-linked-model-observations-$(KOPS_RUN)
 
 kops-repair-linked-inputs:
@@ -378,7 +380,7 @@ kops-lea-code-observations:
 .PHONY: kops-lea-model
 kops-lea-model:
 	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
-	  --formal-targets X86LeaHandler --output $(RAW)/kops-lea-model-$(KOPS_RUN)
+	  --formal-patches $(KOPS_FORMAL_PATCHES) --formal-targets X86LeaHandler --output $(RAW)/kops-lea-model-$(KOPS_RUN)
 
 .PHONY: kops-ud2-model
 .PHONY: kops-call-model
@@ -387,10 +389,7 @@ kops-lea-model:
 kops-lea-self-model:
 	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) --lean-threads 1 \
 	  --formal-targets tv:NativeLinkRelocation \
-	  --formal-patches experiments/verifier/2026-11-08-raise-verified/kprog-lea-relocation.patch \
-	    experiments/verifier/2026-11-08-raise-verified/kprog-lea-relocation-assoc.patch \
-	    experiments/verifier/2026-11-08-raise-verified/kprog-lea-self.patch \
-	    experiments/verifier/2026-11-08-raise-verified/kprog-lea-self-frame.patch \
+	  --formal-patches $(KOPS_FORMAL_PATCHES) \
 	  --output $(RAW)/kops-lea-self-model-$(KOPS_RUN)
 
 .PHONY: kops-lea-relocation-contexts
@@ -412,42 +411,32 @@ kops-lea-relocation-contexts:
 kops-lea-relocation-model:
 	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) --lean-threads 1 \
 	  --formal-targets tv:NativeLinkRelocation \
-	  --formal-patches experiments/verifier/2026-11-08-raise-verified/kprog-lea-relocation.patch \
-	    experiments/verifier/2026-11-08-raise-verified/kprog-lea-relocation-assoc.patch \
+	  --formal-patches $(KOPS_FORMAL_PATCHES) \
 	  --output $(RAW)/kops-lea-relocation-model-$(KOPS_RUN)
 
 kops-call-model:
 	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
 	  $(if $(KOPS_LEAN_THREADS),--lean-threads $(KOPS_LEAN_THREADS)) \
-	  --formal-targets tv:NativeLinkRelocationTable tv:ControlABIComposition --output $(RAW)/kops-call-model-$(KOPS_RUN)
+	  --formal-patches $(KOPS_FORMAL_PATCHES) --formal-targets tv:NativeLinkRelocationTable tv:ControlABIComposition --output $(RAW)/kops-call-model-$(KOPS_RUN)
 
 kops-ud2-model:
 	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
 	  $(if $(KOPS_LEAN_THREADS),--lean-threads $(KOPS_LEAN_THREADS)) \
-	  --formal-targets Reference.X86 Refinement.X86Dispatcher --output $(RAW)/kops-ud2-model-$(KOPS_RUN)
+	  --formal-patches $(KOPS_FORMAL_PATCHES) --formal-targets Reference.X86 Refinement.X86Dispatcher --output $(RAW)/kops-ud2-model-$(KOPS_RUN)
 
 .PHONY: kops-ud2-model-trace
 kops-ud2-model-trace:
 	mkdir -p $(RAW)/kops-ud2-model-$(KOPS_RUN)
 	strace -f -e trace=mmap,mprotect,clone,clone3 -o $(RAW)/kops-ud2-model-$(KOPS_RUN)/threads.log \
 	  $(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
-	  --formal-targets Reference.X86 Refinement.X86Dispatcher --output $(RAW)/kops-ud2-model-$(KOPS_RUN)
+	  --formal-patches $(KOPS_FORMAL_PATCHES) --formal-targets Reference.X86 Refinement.X86Dispatcher --output $(RAW)/kops-ud2-model-$(KOPS_RUN)
 
 .PHONY: kops-ud2-contexts kops-ud2-observations kops-bug-return-model
-kops-scalar-choice-model: KOPS_SCALAR_CHOICE_MODEL=1
 kops-scalar-choice-model: kops-bug-return-model
 kops-bug-return-model:
 	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) --lean-threads 1 \
 	  --formal-targets tv:NativeLinkRelocation \
-	  --formal-patches experiments/verifier/2026-11-08-raise-verified/kprog-lea-relocation.patch \
-	    experiments/verifier/2026-11-08-raise-verified/kprog-lea-relocation-assoc.patch \
-	    experiments/verifier/2026-11-08-raise-verified/kprog-lea-self.patch \
-	    experiments/verifier/2026-11-08-raise-verified/kprog-lea-self-frame.patch \
-	    experiments/verifier/2026-11-08-raise-verified/kprog-bug-return.patch \
-	    experiments/verifier/2026-11-08-raise-verified/kprog-bug-return-fix.patch \
-	    experiments/verifier/2026-11-08-raise-verified/kprog-bug-relative-target.patch \
-	    $(if $(KOPS_SCALAR_CHOICE_MODEL),experiments/verifier/2026-11-08-raise-verified/kprog-scalar-choice.patch \
-	      experiments/verifier/2026-11-08-raise-verified/kprog-scalar-choice-bits.patch) \
+	  --formal-patches $(KOPS_FORMAL_PATCHES) \
 	  --output $(RAW)/kops-bug-return-model-$(KOPS_RUN)
 
 kops-ud2-observations:
@@ -485,7 +474,7 @@ kops-family-dispositions:
 
 .PHONY: kops-fault-observations
 kops-fault-observations:
-	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) \
+	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
 	  --fault-observations $(KOPS_OPERATION_INPUTS) --output $(RAW)/kops-fault-observations-$(KOPS_RUN) \
 	  $(if $(KOPS_OPCODE_ONLY),--fault-fragment)
 

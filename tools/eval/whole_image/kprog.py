@@ -520,17 +520,23 @@ def ud2_observations(tree,inputs,output):
 def operation_family(inputs, output, family=None, proof=None, linked=None, additional_proofs=()):
     """Publish per-definition proof dispositions for an actual machine family."""
     from tools.aot.link import write_tiers,read_tiers
+    from tools.eval.whole_image.verifier_diagnostics import verifier_failure
     ranking = list(csv.DictReader((inputs/'family-ranking.csv').open()))
     family = family or ranking[0]['mnemonic']
     proof_paths = ([proof] if proof is not None else [])+list(additional_proofs)
     models = [json.loads((path/'receipt.json').read_text()) for path in proof_paths]
-    refused_models = {model['family']:'; '.join(sorted({row.get('rejection') or row['verified_error']
-                                                      for row in model['rows']}))
-                      for model in models if model['rows'] and all(row['tier'] == 'rejected' for row in model['rows'])}
-    covered_models = {(model['family'],owner['id'],owner['offset'])
-                      for path,model in zip(proof_paths,models)
-                      if model['family'] in refused_models
-                      for form in json.loads((path/'forms.json').read_text()) for owner in form['owners']}
+    model_records = {}
+    for path,model in zip(proof_paths,models):
+        loaded = {row['program']:row for row in model['rows']}
+        for index,form in enumerate(json.loads((path/'forms.json').read_text())):
+            result = (loaded.get('entry-'+str(form.get('load_index',index)))
+                      if form.get('status') != 'pipeline_bug' else None)
+            tier = result['tier'] if result is not None else 'pipeline_bug'
+            reason = (verifier_failure(result.get('rejection',''))[0] or result.get('verified_error','')) if result else form.get('reason','missing model load row')
+            for owner in form['owners']:
+                for mnemonic in owner.get('families',model['family']).split('; '):
+                    model_records.setdefault((mnemonic,owner['id'],owner['offset']),[]).append(
+                        dict(tier=tier,reason=reason,entry=model.get('model_entry','private')))
     linked_rows = ({(row['id'],row['offset']):row for row in read_tiers(linked/'records.csv')}
                    if linked is not None else {})
     definitions = {}
@@ -541,10 +547,18 @@ def operation_family(inputs, output, family=None, proof=None, linked=None, addit
                 continue
             for mnemonic in families if family == '*' else [family]:
                 entry = definitions.setdefault((mnemonic,row['id'],row['function']),
-                                               dict(records=0,reasons=set(),linked_statuses=set(),model_refusals=set()))
+                    dict(records=0,reasons=set(),linked_statuses=set(),model_refusals=set(),
+                         model_accepted=0,model_rejected=0,model_errors=set(),model_entries=set()))
                 entry['records'] += 1
-                if (mnemonic,row['id'],row['offset']) in covered_models:
-                    entry['model_refusals'].add(refused_models[mnemonic])
+                outcomes = model_records.get((mnemonic,row['id'],row['offset']),[])
+                entry['model_accepted'] += any(result['tier']=='verified' for result in outcomes)
+                entry['model_rejected'] += any(result['tier']=='rejected' for result in outcomes)
+                for result in outcomes:
+                    entry['model_entries'].add(result['entry'])
+                    if result['tier']=='rejected':
+                        entry['model_refusals'].add(result['reason'])
+                    elif result['tier']=='pipeline_bug':
+                        entry['model_errors'].add(result['reason'])
                 if linked is None and row['status'] == 'translation_unavailable':
                     entry['reasons'].add(row['reason'])
                 if linked is not None:
@@ -555,32 +569,38 @@ def operation_family(inputs, output, family=None, proof=None, linked=None, addit
                         entry['reasons'].add('proof-link '+status+': '+
                                              (artifact['reason'] if artifact else 'no recorded attempt'))
     rows = [dict(id=identifier, function=name, family=mnemonic, label='trusted',
-                 status=('proof_pipeline_bug' if record['linked_statuses'] & {'pipeline_bug','missing_link_row'} else
+                 status=('proof_pipeline_bug' if record['model_errors'] or record['linked_statuses'] & {'pipeline_bug','missing_link_row'} else
                          'kprog_link_unavailable' if 'link_unavailable' in record['linked_statuses'] else
                          'kprog_verifier_refused' if record['model_refusals'] else
-                         'kprog_render_unavailable' if record['reasons'] else 'proof_pending'),
-                 reason=('; '.join(sorted(record['model_refusals'])) if
+                         'kprog_render_unavailable' if record['reasons'] else
+                         'model_accepted_refinement_pending' if record['model_accepted'] else 'proof_pending'),
+                 reason='; '.join(sorted(record['model_errors'])) or
+                        ('; '.join(sorted(record['model_refusals'])) if
                          not record['linked_statuses'] & {'pipeline_bug','missing_link_row','link_unavailable'} else '') or
-                        '; '.join(sorted(record['reasons'])) or
-                        'rendering alone is not a refinement proof',
-                 records=record['records'])
+                        '; '.join(sorted(record['model_errors'] or record['reasons'])) or
+                        ('model acceptance needs native entry/stack, object/callback and scoped helper-effect refinement' if record['model_accepted'] else
+                         'rendering alone is not a refinement proof'),
+                 records=record['records'],model_accepted_records=record['model_accepted'],
+                 model_rejected_records=record['model_rejected'],model_entries='; '.join(sorted(record['model_entries'])))
             for (mnemonic, identifier, name), record in sorted(definitions.items())]
     output.mkdir(parents=True, exist_ok=True)
     write_tiers(output/'verdicts.csv', rows,
-                fieldnames=['id','function','family','label','status','reason','records'])
+                fieldnames=['id','function','family','label','status','reason','records',
+                            'model_accepted_records','model_rejected_records','model_entries'])
     receipt = dict(family=family, definitions=len({row['id'] for row in rows}),
                    family_definitions=len(rows),
                    statuses=dict(Counter(row['status'] for row in rows)),
                    inputs=str(inputs), proof=str(proof) if proof is not None else None, kprog_commit=COMMIT,
                    linked_inputs=str(linked) if linked is not None else None,
                    additional_proofs=[str(path) for path in additional_proofs],
+                   model_entries=sorted({model.get('model_entry','private') for model in models}),
                    source_patch=json.loads((linked/'receipt.json').read_text()).get('source_patch') if linked else None,
-                   scope='KOperation proof dispositions; normal-load census and image bytes are unchanged')
+                   scope='KOperation proof dispositions; accepted/refused proof models retain their entry scope and all definition labels remain trusted pending refinement; normal-load census and image bytes are unchanged')
     (output/'receipt.json').write_text(json.dumps(receipt, indent=2)+'\n')
     print(json.dumps(receipt), flush=True)
 
 
-def model_observations(tree, inputs, output, *, opcode_only=False, linked=False, family='ud2', entry='private'):
+def model_observations(tree, inputs, output, *, opcode_only=False, linked=False, family='ud2', entry='private', jobs=1, load_jobs=1):
     """Load actual opcode or linked proof models through the normal verifier."""
     from tools.aot.elf import ELF
     from tools.aot.export import csv_rows
@@ -592,11 +612,11 @@ def model_observations(tree, inputs, output, *, opcode_only=False, linked=False,
     if linked:
         from tools.aot.link import read_tiers
         for row in read_tiers(inputs/'records.csv'):
-            if row['families'] != family or row['status'] != 'linked_and_rendered':
+            if (family != '*' and row['families'] != family) or row['status'] != 'linked_and_rendered':
                 continue
             source = Path(row['artifact'])/'operation.bpf.c'
             form = forms.setdefault(source.read_bytes(),dict(source=str(source),owners=[]))
-            form['owners'].append(dict(id=row['id'],function=row['function'],offset=row['offset']))
+            form['owners'].append(dict(id=row['id'],function=row['function'],offset=row['offset'],families=row['families']))
     else:
         for page in sorted(inputs.glob('records*.csv')):
             for row in csv.DictReader(page.open()):
@@ -608,21 +628,28 @@ def model_observations(tree, inputs, output, *, opcode_only=False, linked=False,
                 form['owners'].append(dict(id=row['id'], function=row['function'], offset=row['offset']))
     build = tree/'build/tools/kprog'
     output.mkdir(parents=True, exist_ok=True)
-    files, plan, metadata = {}, [], []
-    for index, (text, form) in enumerate(sorted(forms.items())):
+    from tools.common import memory_workers, unit_memory_slot, profiled_run
+    memory = build/'model-memory'
+    workers = memory_workers(jobs,root=memory)
+    family_name = 'all' if family == '*' else family
+    machine = subprocess.check_output(['cc','-dumpmachine'],text=True).strip()
+
+    def prepare(item):
+        index,(text,form) = item
         name = 'operation' if linked else 'kprog_fault_'+str(index)
         source = Path(form['source']) if linked else build/(name+'.bpf.c')
-        obj = build/(('linked_'+family+'_'+str(index)) if linked else name)
+        obj = build/(('linked_'+family_name+'_'+str(index)) if linked else name)
         obj = obj.with_suffix('.o')
         instructions = [] if linked else encoder.parse_asm_text(Path(form['assembly']).read_text())
-        if linked and entry == 'socket-scalar-choice':
+        if linked and entry in ('socket-scalar-choice','socket-scalar-all'):
             original = Path(form['source'])
             body,functions,end,rodata = encoder.parse_proof_object_program('operation',original.parent)
             prelude = Path(__file__).resolve().parents[3]/'experiments/verifier/2026-11-08-raise-verified/kprog-scalar-choice-entry.h'
-            source = build/('linked_'+family+'_'+str(index)+'_scalar_choice.bpf.c')
+            source = build/('linked_'+family_name+'_'+str(index)+'_scalar_choice.bpf.c')
+            prefix = '#define KPROG_SCALAR_ENTRY_ALL_GPRS 1\n' if entry=='socket-scalar-all' else ''
             source.write_text(encoder.render_program(name,body,functions,kind='raw',program_section='socket',
-                exit_addr=end,rodata16=rodata,source_prelude=prelude.read_text()))
-            obj = build/('linked_'+family+'_'+str(index)+'_scalar_choice.o')
+                exit_addr=end,rodata16=rodata,source_prelude=prefix+prelude.read_text()))
+            obj = build/('linked_'+family_name+'_'+str(index)+'_scalar_choice.o')
         elif not linked and opcode_only:
             lines = [f'#include "{PREFIX}/kprog/x86/x86_sim_local_bpf.h"',
                      'SEC("xdp")', f'int {name}_x86_sim_xdp(struct xdp_md *ctx) {{']
@@ -633,35 +660,61 @@ def model_observations(tree, inputs, output, *, opcode_only=False, linked=False,
             source.write_text('\n'.join(lines)+'\n')
         elif not linked:
             source.write_text(encoder.render_program(name, instructions, kind='xdp', exit_addr=len(text)))
-        command = ['clang-18', '-target', 'bpf', '-O2', '-g',
+        command = ['clang-18', '-target', 'bpf', '-mcpu=v3', '-O2', '-g',
                    '-I'+str(PREFIX/'kprog/x86/micro-prog'),
                    '-I'+str(PREFIX/'vendor/libbpf/src'), '-I'+str(PREFIX/'vendor/libbpf/include/uapi'),
-                   '-I/usr/include/'+subprocess.check_output(['cc', '-dumpmachine'], text=True).strip(),
+                   '-I/usr/include/'+machine,
                    '-c', str(source), '-o', str(obj)]
-        with (output/(obj.stem+'.build.log')).open('wb') as stream:
-            subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, check=True)
-        # Build paths are reused by later probes; retain exact generated proof
-        # input and BPF bytes in this run's raw evidence before entering a guest.
+        (output/(obj.stem+'.build.json')).write_text(json.dumps(command)+'\n')
         with gzip.open(output/(obj.stem+'.bpf.c.gz'),'wb') as stream:
             stream.write(source.read_bytes())
+        with unit_memory_slot(memory/obj.stem,'clang'):
+            with (output/(obj.stem+'.build.log')).open('wb') as stream:
+                result = profiled_run(command,stdout=stream,stderr=subprocess.STDOUT)
+        if result.returncode:
+            raise RuntimeError('proof model clang exit '+str(result.returncode))
+        # Build paths are reused by later probes; retain exact generated proof
+        # input and BPF bytes in this run's raw evidence before entering a guest.
         with gzip.open(output/(obj.stem+'.o.gz'),'wb') as stream:
             stream.write(obj.read_bytes())
-        program = name+'_x86_sim_xdp'
-        files[obj.name] = obj
-        plan.append('\t'.join((obj.name, program, program, 'auto', '-')))
-        metadata.append(dict(**form,loaded_source=str(source),model_entry=entry) if linked else
-                        dict(native_bytes=list(text), **form))
+        metadata = (dict(**form,loaded_source=str(source),model_entry=entry) if linked else
+                    dict(native_bytes=list(text), **form))
+        return obj,name+'_x86_sim_xdp',dict(metadata,status='compiled',form=index,bpf_object=obj.name)
+
+    def isolated(item):
+        try:
+            return prepare(item)
+        except Exception as failure:
+            index,(_,form) = item
+            (output/('form-'+str(index)+'.pipeline-error.log')).write_text(traceback.format_exc())
+            return None,None,dict(**form,form=index,status='pipeline_bug',reason=type(failure).__name__+': '+str(failure))
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        outcomes = list(pool.map(isolated,enumerate(sorted(forms.items()))))
+    files,plan,metadata = {},[],[]
+    for obj,program,record in outcomes:
+        if obj is not None:
+            record['load_index'] = len(plan)
+            record['plan_target'] = 'kprog_model_'+str(record['form'])
+            files[obj.name] = obj
+            plan.append('\t'.join((obj.name,program,record['plan_target'],'auto','-')))
+        metadata.append(record)
     if not forms:
         raise ValueError('actual record inventory has no loadable '+family+' model')
     (output/'image.tsv').write_text('\n'.join(plan)+'\n')
     (output/'forms.json').write_text(json.dumps(metadata, indent=2)+'\n')
+    if not plan:
+        raise RuntimeError('all proof model preparations failed; see '+str(output/'forms.json'))
     files.update({'image.tsv':output/'image.tsv', 'driver':tree/'inputs/exporter/image_export'})
     guest(build, output, tree/'inputs/native.bzImage', files,
-          '/driver --verify-only /image.tsv /output/objects 1 > /output/driver.stdout 2> /output/driver.stderr\n'
-          'echo $? > /output/driver.rc\n', 'run', memory_mib=2048, cpus=4, timeout_seconds=180)
+          f'/driver --verify-only /image.tsv /output/objects {load_jobs} > /output/driver.stdout 2> /output/driver.stderr\n'
+          'echo $? > /output/driver.rc\n', 'run', memory_mib=2048, cpus=4, timeout_seconds=600 if len(plan)>1 else 180)
     rows = list(csv_rows(output/'run/objects/loads.csv.gz'))
+    driver_rc = gzip.decompress((output/'run/driver.rc.gz').read_bytes()).decode().strip()
     receipt = dict(family=family, forms=len(forms), records=sum(len(form['owners']) for form in forms.values()),
-                   rows=rows, kprog_commit=COMMIT,
+                   rows=rows, kprog_commit=COMMIT,workers=workers,load_jobs=load_jobs,
+                   driver_rc=driver_rc,model_tiers=dict(Counter(row['tier'] for row in rows)),
+                   preparations=dict(Counter(row['status'] for row in metadata)),
                    source_patch=json.loads((inputs/'receipt.json').read_text()).get('source_patch') if linked else None,
                    model_entry=entry,
                    entry_obligations=('native input/stack representation, helper abstract-choice simulation and scoped ghost effects remain unproved; CODE/RETURN/NUMERIC/exclusive inputs unchanged'
@@ -671,6 +724,9 @@ def model_observations(tree, inputs, output, *, opcode_only=False, linked=False,
                          '; actual opcode fidelity, boot transformations and Linux environment remain separate')
     (output/'receipt.json').write_text(json.dumps(receipt, indent=2)+'\n')
     print(json.dumps(receipt), flush=True)
+    if (receipt['preparations'].get('pipeline_bug') or len(rows)!=len(plan) or
+            receipt['model_tiers'].get('pipeline_bug') or driver_rc!='0'):
+        raise RuntimeError('proof model preparation/load rows incomplete; see '+str(output/'receipt.json'))
 
 
 def ud2_contexts(tree, inputs, output, jobs, model=None):
@@ -1217,7 +1273,8 @@ def main():
     parser.add_argument('--additional-proof-results', type=Path, nargs='+', default=[], help='additional actual opcode-family model-load receipts')
     parser.add_argument('--fault-observations', type=Path, help='actual UD2 records for a complete kprog model load')
     parser.add_argument('--linked-model-observations', type=Path, help='actual linked proof programs for a normal model load')
-    parser.add_argument('--model-entry', choices=['private','socket-scalar-choice'], default='private',
+    parser.add_argument('--model-load-jobs', type=int, default=1, help='concurrent proof-model loads inside the two-GiB guest')
+    parser.add_argument('--model-entry', choices=['private','socket-scalar-choice','socket-scalar-all'], default='private',
                         help='proof-only input ABI; socket scalar choices are a compatibility probe, not native entry certification')
     parser.add_argument('--fault-fragment', action='store_true', help='use the operand-free opcode wrapper without entry-state observers')
     parser.add_argument('--ud2-contexts', type=Path, help='actual UD2 records for Linux bug-table context reporting')
@@ -1257,7 +1314,8 @@ def main():
     if args.fault_observations or args.linked_model_observations:
         model_observations(args.tree,args.fault_observations or args.linked_model_observations,args.output,
                            opcode_only=args.fault_fragment,linked=bool(args.linked_model_observations),
-                           family=args.family or ('nop' if args.linked_model_observations else 'ud2'),entry=args.model_entry)
+                           family=args.family or ('nop' if args.linked_model_observations else 'ud2'),entry=args.model_entry,
+                           jobs=args.jobs,load_jobs=args.model_load_jobs)
         return
     if args.operation_family:
         operation_family(args.operation_family,args.output,args.family,args.proof_results,args.proof_linked_inputs,

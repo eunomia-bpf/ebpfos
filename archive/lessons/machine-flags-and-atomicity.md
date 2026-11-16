@@ -472,3 +472,16 @@ return nor terminal behavior, and ELF mutability is not a runtime capability.
 The existing KOPS Source 740 report retains exact successful theorem axioms,
 actual PC32 binding premises, failed attempts and hardware scope; all labels
 remain trusted.
+
+The scalar-entry follow-up gets a NOP proof model past the private input ISA
+without replacing an unknown result with a constant. A proof-only raw-socket
+prelude joins two fresh normal-helper u32 abstractions; universal word/list
+reconstruction checks, while concrete PRNG surjectivity and native entry,
+helper-effect and compiled correspondence remain unproved. Real KVM loads
+all 42 affected distinct models: ten accepted, 32 refused, every row retained.
+The first batch exposed two adapter defects: BPF ALU32 constraints need v3,
+and distinct proof objects need distinct loader target labels. Compilation
+errors stay separate from semantic refusals and cannot inherit another
+form's load row. All definition labels remain trusted. The one shared patched
+theorem source uses the config's current full ordered patch set in every
+recipe; per-recipe partial lists otherwise misstate which source was checked.

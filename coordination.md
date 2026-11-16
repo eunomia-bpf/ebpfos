@@ -1158,3 +1158,36 @@ repaired all-family attachment; no ordinary tiers or six-number definition
 changes, and no prepared/Native/image writer. Actual Source/Native remains
 c8d24aad1, distinct from the parent pin8630c440b. 791/792/794/795 failures and
 796's never-started dependency remain honestly recorded and raw retained.
+
+KOPS 2026-11-16 03:45 UTC: eb283e0941 publishes the proof-only scalar-entry
+compatibility probe and complete mixed outcomes. 804 uses six memory-bounded
+Clang workers and two loads in a real 2 GiB Native guest: all42 distinct forms
+compile/load, ten proof models accepted and32 refused, zero missing rows.
+This covers the7,047 linked/rendered records, not whole definitions. The
+prelude replaces only UNSPECIFIED/numeric-SP inputs with fresh ordinary helper
+abstractions and declares real raw-socket context; CODE/RETURN/NUMERIC/exclusive
+inputs stay unchanged. 802 universally checks all-word/fresh-prefix algebra;
+native entry/stack/object and scoped helper-event/compiled correspondence
+remain unproved. All5,688 definition labels stay trusted. Supplementary
+source740-scalar-entry-verdicts-20261116.csv/-001.csv and JSON show exact
+record-owned mixed outcomes, including93 accepted-model/refinement-pending
+family rows; source740-scalar-entry-model* retains the actual42 load rows.
+The earlier repaired all-family attachment and ordinary census tiers remain
+separate; six measurement definitions unchanged. 803's compiler/duplicate-label
+failure is retained, repaired with BPFv3 and distinct loader target labels.
+806 checks that its incomplete forms remain pipeline errors and that the one
+current nine-patch formal input set retains all47 checked module builds.
+No KOPS job or guest is pending; no prepared/Native/image writer or wait on748.
+Source/Native/kernel remain c8d24aad1; the parent pin is still8630c440b.
+
+KOPS 2026-11-16 03:51 UTC: final supplemental entry probe is
+`socket-scalar-all` (807/808), published as source740-all-scalar-register-*
+in the same experiment. Every native GPR is an arbitrary scalar; no native
+RDI/context capability is supplied. RSP retains the explicit offset-zero /
+unknown numeric-base relation. All42 forms again compile/load completely in a
+real 2 GiB guest with six compiler/two load workers: ten model accepts,32
+refusals. Every owning definition remains trusted; source ABI/object/stack,
+code/return environment and scoped helper effects remain unproved. Prefer
+this final entry scope when discussing compatibility; the earlier context-
+bound probe remains historical data. No extra ordinary code/kernel/runtime
+check, image writer, coverage-definition change or new wait is introduced.

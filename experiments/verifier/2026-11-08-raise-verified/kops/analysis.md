@@ -3623,3 +3623,95 @@ the existing all-family attachment; all 3,203 UD2 owners remain trusted in
 proof scope. The six measurement definitions and ordinary census tiers stay
 unchanged. Raw runs, including both failed comparisons and proof errors, stay
 under their original steps/observation/model directories.
+
+### Proof-only scalar entry compatibility, complete affected-form batch
+
+The question is whether the private proof-entry instruction is essential to
+checking the affected models through this Native kernel. The setup uses the
+same actual Source 740 records, the one shared kprog prefix and Native
+c8d24aad1. A tracked prelude overrides only UNSPECIFIED and numeric entry-SP
+observations with two fresh ordinary helper results per visit. The normal
+verifier marks each get_prandom_u32 RET_INTEGER result unknown; the prelude
+casts two to u32 and joins them into a u64. Raw socket context is declared as
+such, and arbitrary scalar return bits are retained. CODE, RETURN, NUMERIC,
+exclusive-choice and native object/callee bindings keep their upstream
+meaning. No compiled definition, production call path, kernel or image changes.
+This is a proof-input compatibility probe, not a certified native entry ABI.
+
+| Check | Result | Seconds |
+| --- | --- | ---: |
+| 799 NOP with scalar entry | one model accepted, 51 instructions analyzed; real 2 GiB guest | 7 |
+| 800 fresh-choice algebra | proof tactic's constant-shift internal error; not checked | 46 |
+| 801 UD2 with scalar entry | model refused at its null fault-store after 48 helper calls; real guest | 12 |
+| 802 complete algebra module | every u64 and arbitrary fresh-choice prefix reconstructed; checks | 49 |
+| 803 affected-form batch | 34 ALU32 compile errors; eight compiled; duplicate plan targets stop loading | 18 |
+| 804 repaired affected-form batch | all 42 compile and load; ten models accepted, 32 refused | 9 |
+| 805 scoped owner association | 5,688 owners / 7,547 overlapping family rows remain trusted | 0 |
+
+The algebra is universal over two independent abstract u32 outcomes and over
+arbitrary-length lists of choices. Its corrected bitwise proof avoids the
+upstream tactic error; exact successful axioms are published. This says
+nothing about concrete PRNG surjectivity: verification-only never executes
+the proof programs or samples their randomness. The relation from the
+verifier's helper abstraction through the emitted BPF, its scoped private
+helper effects, and the native input/stack/pointer environment still needs
+certification. No native helper event is erased globally, and no finite seed,
+constant return or cached choice substitutes for a fresh input.
+
+All 7,047 currently linked/rendered records reduce to 42 distinct C forms,
+including compound records. Preparation now uses the existing memory-profiled
+pool, retains each compile error and continues independent forms. Its first
+pool used one worker under the actual 3 GiB job budget and initial memory
+estimate; learned per-unit peaks permit six workers on the corrected run.
+The normal guest loads two proof programs at a time in 2 GiB with four CPUs.
+No load is missing from the final 42-row result. The repaired Clang command
+states BPF v3, which the simulator's existing `+w` ALU32 operand requires;
+each loader target label is distinct while its actual program symbol remains
+unchanged. Failed and successful generated C, BPF objects, commands and logs
+stay with the raw runs. Each compiled form receives its own retained load
+index, and preparation errors cannot borrow a different form's load result.
+
+The mixed outcomes are associated through exact form/load-index and compiled
+ID/record-offset ownership, including every mnemonic of a compound record.
+The supplementary table has 3,946 family rows with model refusal, 2,098 link
+limitations, 1,410 render limitations and 93 accepted-model/refinement-pending
+rows. These are overlapping proof-scope diagnostics, not new measurement
+numbers. All 5,688 definition labels remain trusted. In particular, the ten
+accepted proof models do not establish the safety of their containing native
+definitions. The current ordinary census and the previous primary repaired
+attachment stay separate; `source740-scalar-entry-*` supplies the new entry
+scope and outcomes to VERIFIED. Whole-definition verified gain remains zero.
+
+The experiment's existing config now lists the one current ordered formal
+patch set, and all theorem recipes read it. Earlier recipes each listed only
+their local patches even though they shared the cumulatively patched source
+module; the common input list states the actual source rather than implying
+an earlier isolated tool version. It adds no execution gate or second source
+installation. The six measurement definitions remain unchanged.
+
+806 checks the actual failed 803 collection through the corrected owner
+association: 4,039 affected family rows remain pipeline errors, with no
+accepted model or semantic refusal borrowed from another form. It also runs
+the current config-driven theorem recipe: all 47 existing modules are
+retained from the checked builds, with the full nine-patch input set stated.
+This takes one second plus a zero-second retained theorem step and boots no
+additional guest. Its negative-path receipt is supplementary evidence, not
+the final successful 804 dispositions.
+
+The final input variation removes even the probe's synthetic native RDI/context
+binding. `socket-scalar-all` initializes every ordinary GPR from a fresh
+unknown scalar, keeps RSP's existing offset-zero representation with a separate
+unknown numeric base, and leaves helper/context bases null. The BPF program
+still has its declared raw socket context, but that context supplies no native
+argument capability. This broadens numeric inputs and withholds pointer
+authority; it does not invent a concrete object binding. 807 boots the real
+2 GiB guest, prepares all 42 forms with six workers, and completes every load
+with two workers in 14 seconds: ten accepted, 32 refused. 808 associates those
+actual outcomes in one second; all definition labels remain trusted, with the
+same 93 accepted-model/refinement-pending family rows. The latest supplementary
+`source740-all-scalar-register-*` files state this entry scope; the earlier
+raw-context probe is retained for its explicit, narrower setup. Native code/
+return/stack/object authority, source calling convention and scoped helper
+effects remain separate from the checked all-word choice algebra. These are
+not whole-definition admissions, and the six measurement definitions remain
+unchanged.

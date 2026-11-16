@@ -18,3 +18,20 @@ static __always_inline __u64 kprog_scalar_choice64(void)
 #define X86_SIM_L_UNSPECIFIED() kprog_scalar_choice64()
 #undef X86_SIM_L_ENTRY_STACK_BASE
 #define X86_SIM_L_ENTRY_STACK_BASE() kprog_scalar_choice64()
+
+/* The stronger scalar-entry probe does not manufacture a native RDI/context
+ * capability. Every native GPR except offset-coordinate SP remains a fresh
+ * arbitrary scalar; the separate native SP base also remains arbitrary.
+ * Concrete native objects, pointer authority and caller ABI still need their
+ * own relation. A later memory access through an unbound scalar is refused.
+ */
+#ifdef KPROG_SCALAR_ENTRY_ALL_GPRS
+#undef X86_SIM_ENTRY_RAW
+#define X86_SIM_ENTRY_RAW(CTX) \
+	struct x86_sim_skb_abi __x86_sim_abi = {}; \
+	struct __sk_buff *__x86_sim_skb_ctx = (struct __sk_buff *)0; \
+	__u8 __x86_sim_abi_kind = X86_SIM_ABI_KIND_RAW; \
+	X86_SIM_L_DECLARE_STATE(); \
+	X86_SIM_L_DECLARE_STACK(); \
+	__x86_native_stack_base = X86_SIM_L_ENTRY_STACK_BASE()
+#endif
