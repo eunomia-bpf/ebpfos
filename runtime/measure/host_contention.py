@@ -185,11 +185,12 @@ class HostSchedulingTrace:
             self._write('buffer_size_kb', 1024)
             for event, field in (('sched/sched_switch', 'common_cpu'),
                                  ('sched/sched_wakeup', 'target_cpu'),
-                                 ('kvm/kvm_entry', 'common_cpu')):
+                                 ('kvm/kvm_entry', 'common_cpu'),
+                                 ('kvm/kvm_exit', 'common_cpu')):
                 self._write('events/'+event+'/filter',
                             ' || '.join(f'{field} == {cpu}' for cpu in self.cpus))
             for event in ('sched/sched_switch', 'sched/sched_wakeup',
-                          'sched/sched_process_fork', 'kvm/kvm_entry'):
+                          'sched/sched_process_fork', 'kvm/kvm_entry', 'kvm/kvm_exit'):
                 self._write('events/'+event+'/enable', 1)
             self._write('events/kvm/kvm_pio/filter',
                         'port == 1016 && rw == 1 && size == 1 && count == 1')
@@ -210,9 +211,9 @@ class HostSchedulingTrace:
         self.mark('ebpfos_host_pins')
 
     def workload_start(self):
-        # Boot entries already identify the KVM vCPU ID and global host TID.
-        # Do not retain high-rate KVM entry events during the measured load.
-        self._write('events/kvm/kvm_entry/enable', 0)
+        # Scheduler state alone misses time spent handling a VM exit while
+        # the vCPU host thread remains running. Retain both sides of that
+        # host phase in this optional, explicitly instrumented diagnostic.
         self.mark('ebpfos_guest_START')
 
     def __exit__(self, *_):
@@ -231,7 +232,7 @@ class HostSchedulingTrace:
                 self._write('events/enable', 0)
             (self.output/'host-scheduler-capture.json').write_text(json.dumps(dict(
                 instance=str(self.root), cpus=self.cpus, reader_error=self.error,
-                scope='optional host scheduling diagnostic; host receipt markers bound its window'),
+                scope='optional host scheduling and KVM exit/entry diagnostic; event capture adds observation overhead'),
                 indent=2)+'\n')
         finally:
             self.lock.__exit__(None, None, None)
@@ -293,9 +294,36 @@ def host_scheduler_metrics(output, destination=None):
         last = observations['END']['host_uart_matches'][0]['first']['monotonic_ns']+1000
         windows.append(dict(start=first, end=last, inactive={}, intervals=[]))
     for window in windows:
-        window.update(boundary_intervals=[], seen=set(), start_state=None)
-    for row in events(path, event_names={'sched_switch', 'sched_wakeup'}):
+        window.update(boundary_intervals=[], seen=set(), start_state=None, kvm_exit_to_entry=[])
+    last_exit = {}
+    kvm_observations = dict(exit_events=0, entry_events=0, unpaired_exits=0, unpaired_entries=0)
+    for row in events(path, event_names={'sched_switch', 'sched_wakeup', 'kvm_exit', 'kvm_entry'}):
         now, detail = row['monotonic_ns'], row['detail']
+        if row['event'] in ('kvm_exit', 'kvm_entry'):
+            tid = row['pid']
+            if tid not in tids:
+                continue
+            if row['event'] == 'kvm_exit':
+                kvm_observations['exit_events'] += 1
+                kvm_observations['unpaired_exits'] += tid in last_exit
+                last_exit[tid] = row
+            else:
+                kvm_observations['entry_events'] += 1
+                previous = last_exit.pop(tid, None)
+                if previous is None:
+                    kvm_observations['unpaired_entries'] += 1
+                    continue
+                for window in windows:
+                    begin, finish = window['start'], window['end']
+                    if begin is None or finish is None or now < begin or previous['monotonic_ns'] > finish:
+                        continue
+                    first, last = max(begin, previous['monotonic_ns']), min(finish, now)
+                    window['kvm_exit_to_entry'].append(dict(host_tid=tid, vcpu=tids[tid],
+                        exit=previous, entry=row, exit_to_entry_us=(now-previous['monotonic_ns'])/1000,
+                        clipped_start_ns=first, clipped_end_ns=last,
+                        window_exit_to_entry_us=(last-first)/1000,
+                        crosses_start=previous['monotonic_ns'] < begin, crosses_end=now > finish))
+            continue
         for window in windows:
             begin, finish = window['start'], window['end']
             if begin is None or finish is None or now > finish:
@@ -348,6 +376,9 @@ def host_scheduler_metrics(output, destination=None):
         incomplete_intervals=[dict(host_tid=tid, **row) for tid,row in inactive.items()],
         scope='complete host switch-out/in intervals within host receipt markers; guest epochs are separate; no causal subtraction')
     result['clock_brackets'] = brackets
+    result['kvm_observations'] = dict(**kvm_observations, pending_exits=list(last_exit.values()),
+        scope='matched host tracepoint exit-to-next-entry phases; includes host scheduling; absent exit capture is not zero delay')
+    result['kvm_exit_to_entry'] = windows[0]['kvm_exit_to_entry']
     result['window_boundaries'] = dict(start_state=windows[0]['start_state'],
         intervals=windows[0]['boundary_intervals'],
         scope='observed episodes crossing receipt-window boundaries; durations clipped to the window; unknown starting state stays explicit')
@@ -356,6 +387,7 @@ def host_scheduler_metrics(output, destination=None):
         result['cyclic_window'] = dict(start_ns=window['start'], end_ns=window['end'],
             intervals=window['intervals'],
             start_state=window['start_state'], boundary_intervals=window['boundary_intervals'],
+            kvm_exit_to_entry=window['kvm_exit_to_entry'],
             incomplete_intervals=[dict(host_tid=tid, **row) for tid,row in window['inactive'].items()],
             scope='host UART transmissions enclosing cyclictest; includes launch/retirement margins; independent of receipt polling and clock interpolation')
     Path(destination or output/'host-scheduler.json').write_text(json.dumps(result, indent=2)+'\n')
