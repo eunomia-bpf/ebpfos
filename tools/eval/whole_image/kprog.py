@@ -165,9 +165,14 @@ def operation_inputs(tree, ranking, output, *, jobs, family=None):
     print(json.dumps(receipt), flush=True)
 
 
-def apply_source_patch(patch,output):
+def apply_source_patch(patch,output,state):
     """Apply a tracked upstream source edit once, keeping the provider's log."""
     patch = Path(patch).resolve()
+    state.mkdir(parents=True,exist_ok=True)
+    applied = state/(patch.name+'.applied')
+    if applied.is_file() and applied.stat().st_mtime >= patch.stat().st_mtime:
+        (output/(patch.stem+'-apply.log')).write_text('Retained applied input: '+str(patch)+'\n')
+        return
     command = ['patch','--batch','--no-backup-if-mismatch','-p1','-i',str(patch)]
     present = subprocess.run([*command,'--reverse','--dry-run','--force'],cwd=PREFIX,capture_output=True,text=True)
     with (output/(patch.stem+'-apply.log')).open('w') as stream:
@@ -175,6 +180,7 @@ def apply_source_patch(patch,output):
             stream.write('Already applied: '+str(patch)+'\n')
         else:
             subprocess.run([*command,'--forward'],cwd=PREFIX,stdout=stream,stderr=subprocess.STDOUT,check=True)
+    applied.touch()
 
 
 def linked_operation_inputs(tree, inputs, output, jobs, *, repair=None, empty_stream_fix=False):
@@ -188,7 +194,7 @@ def linked_operation_inputs(tree, inputs, output, jobs, *, repair=None, empty_st
     output.mkdir(parents=True,exist_ok=True)
     patch = Path(__file__).resolve().parents[3]/'experiments/verifier/2026-11-08-raise-verified/kprog-empty-stream.patch'
     if empty_stream_fix:
-        apply_source_patch(patch,output)
+        apply_source_patch(patch,output,tree/'build/tools/kprog/patches')
     encoder = encoder_module()
     linker = tree/'build/tools/kprog/release/native-link'
     selected = [row for page in sorted(inputs.glob('records*.csv')) for row in csv.DictReader(page.open())]
@@ -862,7 +868,7 @@ def formal_check(tree, targets, output, jobs, *, lean_threads=None, patches=()):
     lean = prefix/'bin/lean'
     output.mkdir(parents=True, exist_ok=True)
     for patch in patches:
-        apply_source_patch(patch,output)
+        apply_source_patch(patch,output,tree/'build/tools/kprog/patches')
     if not lean.is_file():
         archives = tree/'raw/kprog-archives'
         archives.mkdir(parents=True, exist_ok=True)

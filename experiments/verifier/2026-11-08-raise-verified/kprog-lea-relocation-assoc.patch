@@ -1,0 +1,13 @@
+--- a/kprog/tv/NativeLinkRelocation.lean
++++ b/kprog/tv/NativeLinkRelocation.lean
+@@ -144,8 +144,10 @@
+       .ok (.lea .w64 dst target (s.pc+(7#64))) := by
+   have reached := checked_rel32_target (s.pc+(2#64)) target displacement accepted
++  have advance : (s.pc+(2#64))+(5#64)=s.pc+(7#64) :=
++    BitVec.add_assoc s.pc (2#64) (5#64)
+   have same : s.pc+(7#64)+displacement.signExtend 64=target := by
+-    simpa only [BitVec.add_assoc] using reached
++    simpa only [advance] using reached
+   rw [lea_decode,same]
+ 
+ /-- Materialized native-address core, composed with the existing C-simulator

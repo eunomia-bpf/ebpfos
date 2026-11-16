@@ -386,6 +386,7 @@ kops-lea-relocation-model:
 	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) --lean-threads 1 \
 	  --formal-targets tv:NativeLinkRelocation \
 	  --formal-patches experiments/verifier/2026-11-08-raise-verified/kprog-lea-relocation.patch \
+	    experiments/verifier/2026-11-08-raise-verified/kprog-lea-relocation-assoc.patch \
 	  --output $(RAW)/kops-lea-relocation-model-$(KOPS_RUN)
 
 kops-call-model:
