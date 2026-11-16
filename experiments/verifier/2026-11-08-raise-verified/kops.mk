@@ -28,11 +28,17 @@ kops-subset:
 
 .PHONY: kops-definition-subset
 kops-definition-subset:
-	$(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py --tree $(T) \
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py --tree $(T) \
 	  --assembly-group $(KOPS_OPERATION_INPUTS) --assembly-native-family $(KOPS_NATIVE_FAMILY) \
 	  --baseline $(KOPS_COMPARE_BASELINE) $(if $(KOPS_DIAGNOSTIC),--assembly-diagnostic "$(KOPS_DIAGNOSTIC)") \
 	  --assembly-prepared $(T)/inputs/prepared/export --assembly-memory-mib $(or $(KOPS_MEMORY_MIB),2048) \
 	  --assembly-load-jobs $(or $(KOPS_LOAD_JOBS),2) --output $(RAW)/kops-definition-subset-$(KOPS_RUN)
+
+.PHONY: kops-proof-objects
+kops-proof-objects:
+	$(MAKE) -C $(T)/kernel O=$(T)/build LLVM=-18 -j$(JOBS) \
+	  KCFLAGS="$$(cat $(T)/inputs/native-kcflags.txt)" \
+	  kernel/bpf/verifier.o kernel/bpf/liveness.o kernel/bpf/backtrack.o kernel/ebpfos/koperation.o
 .PHONY: kops-percpu-controls kops-percpu-subset
 kops-percpu-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
