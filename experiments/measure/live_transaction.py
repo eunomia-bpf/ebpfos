@@ -158,6 +158,22 @@ def replay_batches(current, folders):
     return result
 
 
+def answered(folder, lines):
+    """Does this piece's receipt name every target it planned?
+
+    A receipt exists only when the loader reached its end, and it names each
+    planned target it got to. A missing receipt or a missing target means the
+    piece's evidence for that definition was lost (an OOM-killed loader,
+    1189/1208/1222), so only then is a retry of smaller pieces worth a guest.
+    """
+    try:
+        receipt = json.loads(gzip.decompress((folder/'run/transaction.json.gz').read_bytes()))
+        names = {row['function'] for row in receipt['functions']}
+    except (OSError, ValueError, KeyError):
+        return False
+    return {line.split('\t')[2] for line in lines} <= names
+
+
 def isolate_levels(pool, attempt, pending):
     """Hand each level of isolation pieces to the pool at once.
 
@@ -349,7 +365,16 @@ def main():
             # a time made the minimal configuration take seven hours. The level's
             # pieces are collected in `pending` and handed to the pool a level
             # at a time below; this folder stays as raw evidence.
-            if len(lines) == 1 or args.no_isolate:
+            #
+            # Split only a piece that lost evidence: a receipt that names no
+            # planned target and is complete for the others means the whole
+            # piece's answers are gone (an OOM-killed loader writes its receipt
+            # once, at the end, so /var/tmp/probe6 lost a lone definition to a
+            # 6 GiB guest). A loader that carried on past a refused object still
+            # names every target, and its receipt is the evidence for all of
+            # them; halving it would only rerun what it already answered
+            # (USECASE 33111e3a39).
+            if len(lines) == 1 or args.no_isolate or answered(raw/arm/label, lines):
                 failed.append('%s %s: %s: transaction failed' % (arm, label, lines[0].split('\t')[2]))
                 return
             middle = len(lines) // 2

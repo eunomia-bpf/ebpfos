@@ -1109,6 +1109,24 @@ class Measurement(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, 'none wrote transaction.json.gz'):
                 join_arms(raw, [('batch-000-c00', [], {})])
 
+    def test_a_piece_that_lost_a_target_is_the_only_one_halved(self):
+        # A receipt is written once, at the end of a load; an OOM kill leaves
+        # none, so the whole piece's answers are gone and only then is halving
+        # worth a guest. A receipt that names every target is the evidence for
+        # all of them even when an object inside it was refused.
+        from experiments.measure.live_transaction import answered
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)/'piece'
+            (folder/'run').mkdir(parents=True)
+            lines = ['object.o\ta\ta\tauto\tframes.tsv', 'object.o\tb\tb\tauto\tframes.tsv']
+            self.assertFalse(answered(folder, lines))  # no receipt: evidence lost
+            (folder/'run/transaction.json.gz').write_bytes(gzip.compress(json.dumps(
+                dict(returncode=-22, functions=[dict(function='a'), dict(function='b')])).encode()))
+            self.assertTrue(answered(folder, lines))  # both named, nothing to retry
+            (folder/'run/transaction.json.gz').write_bytes(gzip.compress(json.dumps(
+                dict(returncode=-22, functions=[dict(function='a')])).encode()))
+            self.assertFalse(answered(folder, lines))  # b unanswered
+
 
 
 

@@ -197,7 +197,7 @@ def live_config(tree):
     outputs = [dict(file='during.txt')]
     result['live'] = dict(
         command=[sys.executable, str(ROOT/'experiments/measure/live_transaction.py'),
-                 '--tree', str(tree), '--raw', '{raw}', '--split', '2', '--no-isolate',
+                 '--tree', str(tree), '--raw', '{raw}', '--split', '2',
                  '--progress', '--timeout', '1800',
                  '--workers', str(live_workers(memory_mib=live_transaction.GUEST_MIB))],
         native_arm='native', arms=dict(runtime='runtime', aot='aot'),
