@@ -126,7 +126,7 @@ def observe_host(output, pinned, started, stop):
 class HostSchedulingTrace:
     """Optional host event diagnostic, in one independent tracefs instance.
 
-    Fork ancestry and task renames identify the guest's vCPU threads even
+    Fork ancestry and KVM entry IDs identify the guest's vCPU threads even
     when tracefs and QMP expose different PID namespaces. No host root tracer
     setting, task name, affinity or scheduling policy is changed.
     """
@@ -183,11 +183,12 @@ class HostSchedulingTrace:
             self._write('trace_clock', 'mono')
             self._write('buffer_size_kb', 1024)
             for event, field in (('sched/sched_switch', 'common_cpu'),
-                                 ('sched/sched_wakeup', 'target_cpu')):
+                                 ('sched/sched_wakeup', 'target_cpu'),
+                                 ('kvm/kvm_entry', 'common_cpu')):
                 self._write('events/'+event+'/filter',
                             ' || '.join(f'{field} == {cpu}' for cpu in self.cpus))
             for event in ('sched/sched_switch', 'sched/sched_wakeup',
-                          'sched/sched_process_fork', 'task/task_rename'):
+                          'sched/sched_process_fork', 'kvm/kvm_entry'):
                 self._write('events/'+event+'/enable', 1)
             self._write('tracing_on', 1)
             self.reader = threading.Thread(target=self._read)
@@ -203,6 +204,12 @@ class HostSchedulingTrace:
                 for pin in pinned]
         (self.output/'host-scheduler-pins.json').write_text(json.dumps(rows, indent=2)+'\n')
         self.mark('ebpfos_host_pins')
+
+    def workload_start(self):
+        # Boot entries already identify the KVM vCPU ID and global host TID.
+        # Do not retain high-rate KVM entry events during the measured load.
+        self._write('events/kvm/kvm_entry/enable', 0)
+        self.mark('ebpfos_guest_START')
 
     def __exit__(self, *_):
         try:
@@ -226,13 +233,13 @@ class HostSchedulingTrace:
             self.lock.__exit__(None, None, None)
 
 
-def host_scheduler_metrics(output):
+def host_scheduler_metrics(output, destination=None):
     """Retain individual off-CPU intervals, without subtracting them from latency."""
     from runtime.measure.native_trace import events, trace_statistics
     output = Path(output)
     path = output/'host-scheduler.trace.gz'
     pins = json.loads((output/'host-scheduler-pins.json').read_text())
-    root, edges, names, markers = None, [], {}, {}
+    root, edges, vcpu_tasks, markers = None, [], {}, {}
     for row in events(path):
         detail = row['detail']
         if detail == 'ebpfos_host_root':
@@ -243,10 +250,10 @@ def host_scheduler_metrics(output):
             found = re.search(r'\bpid=(\d+).*\bchild_pid=(\d+)', detail)
             if found:
                 edges.append(tuple(map(int, found.groups())))
-        elif row['event'] == 'task_rename':
-            found = re.search(r'\bpid=(\d+).*\bnewcomm=(.*?) oom_score_adj=', detail)
+        elif row['event'] == 'kvm_entry':
+            found = re.search(r'\bvcpu (\d+),', detail)
             if found:
-                names[int(found[1])] = found[2]
+                vcpu_tasks.setdefault(int(found[1]), set()).add(row['pid'])
     family = {root} if root is not None else set()
     children = {}
     for parent, child in edges:
@@ -258,11 +265,13 @@ def host_scheduler_metrics(output):
                 family.add(child); pending.append(child)
     matched = []
     for pin in pins:
-        candidates = sorted(pid for pid in family if names.get(pid) == pin['comm'])
+        candidates = sorted(vcpu_tasks.get(pin['vcpu'], set()) & family)
         matched.append(dict(pin, host_tids=candidates))
-    # A name is used only within the observed launch ancestry. Ambiguous or
-    # missing identities remain unresolved, never another guest's intervals.
-    tids = {row['host_tids'][0]: row['vcpu'] for row in matched if len(row['host_tids']) == 1}
+    # IDs belong to this observed launch ancestry and the current flat QEMU
+    # topology. Shared names establish no identity. Missing or colliding
+    # identities stay unresolved, never another guest's intervals.
+    tids = {row['host_tids'][0]: row['vcpu'] for row in matched if len(row['host_tids']) == 1
+            and sum(row['host_tids'][0] in other['host_tids'] for other in matched) == 1}
     start, end = (markers.get('ebpfos_guest_'+name) for name in ('START', 'END'))
     inactive, intervals = {}, []
     for row in events(path, event_names={'sched_switch', 'sched_wakeup'}):
@@ -293,6 +302,6 @@ def host_scheduler_metrics(output):
         trace_statistics=trace_statistics(path), intervals=intervals,
         incomplete_intervals=[dict(host_tid=tid, **row) for tid,row in inactive.items()],
         scope='complete host switch-out/in intervals within host receipt markers; guest epochs are separate; no causal subtraction')
-    (output/'host-scheduler.json').write_text(json.dumps(result, indent=2)+'\n')
+    Path(destination or output/'host-scheduler.json').write_text(json.dumps(result, indent=2)+'\n')
     return result
 

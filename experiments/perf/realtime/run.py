@@ -130,7 +130,7 @@ def execute(tree, output, image, config, seconds, files, script, sampled=False, 
             serial.extend(data)
             if b'CASE_REALTIME_START' in serial and not started.is_set():
                 if scheduler:
-                    scheduler.mark('ebpfos_guest_START')
+                    scheduler.workload_start()
                 started.set()
             if b'CASE_REALTIME_END' in serial and not stop.is_set():
                 if scheduler:
@@ -396,10 +396,10 @@ def main():
     parser.add_argument('--host-scheduler-trace', action='store_true',
                         help='optional host tracefs scheduling diagnostic; timings include its overhead')
     parser.add_argument('--report-output', type=Path)
-    parser.add_argument('phase', choices=('pilot', 'contention-pilot', 'contention-report', 'tools-pilot', 'integrity-pilot', 'ros2-pilot', 'ros2-load-pilot', 'ros2-report', 'pairs', 'attribute', 'trace', 'trace-report', 'report'))
+    parser.add_argument('phase', choices=('pilot', 'contention-pilot', 'contention-report', 'host-scheduler-report', 'tools-pilot', 'integrity-pilot', 'ros2-pilot', 'ros2-load-pilot', 'ros2-report', 'pairs', 'attribute', 'trace', 'trace-report', 'report'))
     args = parser.parse_args()
     raw = args.tree/'raw/realtime'/args.run
-    config_path = raw/'config.json' if args.phase in ('trace-report', 'ros2-report', 'contention-report', 'report') else HERE/'config.json'
+    config_path = raw/'config.json' if args.phase in ('trace-report', 'ros2-report', 'contention-report', 'host-scheduler-report', 'report') else HERE/'config.json'
     config = json.loads(config_path.read_text())
     if args.phase == 'report':
         report(raw, args.report_output or raw/'report')
@@ -409,6 +409,11 @@ def main():
         return
     if args.phase == 'contention-report':
         print(json.dumps(contention_metrics(raw/('pilot-'+args.pilot_image)), indent=2))
+        return
+    if args.phase == 'host-scheduler-report':
+        output = raw/('pilot-'+args.pilot_image)
+        result = host_scheduler_metrics(output, args.report_output or output/'host-scheduler-recovered.json')
+        print(json.dumps(dict(pins=result['pins'], complete_intervals=len(result['intervals']))))
         return
     if args.phase == 'trace-report':
         print(json.dumps(wakeup_context(captured_path(raw/('00-'+args.pilot_image)/'run', 'latency'),
