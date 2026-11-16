@@ -1550,7 +1550,7 @@ retained inputs, not copies of source or another build tree.
 | Initial 64-bit stack-index fixture | 1234 | Both loads reject earlier during pointer arithmetic, error -22; diagnostic retained, replaced by the source-width control |
 | 32-bit source-width stack-index fixture | 1237 | Both normal loads reject at variable stack write 24, error -13; baseline test passes |
 | Canonical LLVM verifier subset | 1236 / 1238 | Existing Kbuild tree compiles in 16 / 10 seconds; no image installation or kernel execution |
-| Shared pair rebuild and normal verification | 1239 | Queued after CONFIGS reader 1222; positive execution and both actual component verdicts remain pending |
+| Shared pair rebuild and normal verification | 1240 / 1241 | CORE rebuilds after CONFIGS reader 1222; USECASE confirms boot and runs controls after 1240; positive execution and both actual component verdicts remain pending |
 
 The initial subset target accidentally selected host GCC and changed only
 the persistent build configuration, leaving installed images and the frozen
@@ -1564,6 +1564,13 @@ pushed and will compile in the queued rebuild. Source/model control results
 and raw locations are in source-model-results.csv. Requested revisions are
 labeled as requested; these subset receipts do not establish an independently
 captured runtime revision.
+
+The initial USECASE producer 1239 and CORE producer 1240 both depended on
+1222 and could have started together. USECASE stashed its own unstarted 1239,
+retaining its request, and replaced it with 1241 dependent on 1240. This
+serializes the one shared build tree without another kernel, image or base.
+The latter boot target supplies the final confirmation of CORE's export/aot
+producer before the two actual components and fixture controls are loaded.
 
 Before the priority directive, the existing effect-field-writes tool gained
 a bounded parallel adapter over the active Native frontend manifest. Smoke
