@@ -1,6 +1,24 @@
 # PERF uses the shared tree runner; these targets do not rebuild Source.
 # MAKEFILES=$PWD/experiments/perf/attribution/perf.mk is read before tree.mk.
 PERF_RUN ?= $(shell date -u +%Y%m%dT%H%M%SZ)
+.PHONY: perf-m10-component-verify
+# Reuse a prepared component and the normal-only image exporter on both bases.
+# PERF_COMPONENT names the retained input, not a new source/build tree.
+perf-m10-component-verify: $(T)/inputs/exporter/image_export
+	$(PYTHON) -m tools.aot.prepare --source $(PERF_COMPONENT) --output $(T)/raw/attribution/$(PERF_RUN)/component-verify/inputs
+	@status=0; \
+	 for image in native aot; do \
+	  $(PYTHON) -m tools.aot.export --verify-only --load-cpu-seconds 1 \
+	   --files $(T)/raw/attribution/$(PERF_RUN)/component-verify/inputs/files.json \
+	   --driver $(T)/inputs/exporter/image_export --kernel-image $(T)/inputs/$$image.bzImage \
+	   --run $(T)/raw/attribution/$(PERF_RUN)/component-verify/$$image/guest \
+	   --output $(T)/raw/attribution/$(PERF_RUN)/component-verify/$$image/verdict \
+	   --native $(T)/inputs/native.o --objtool $(T)/build/tools/objtool/objtool \
+	   --config $(T)/kernel.config --source-config $(T)/kernel.config \
+	   --memory-mib 2048 --cpus 4 --timeout-seconds 120 & \
+	  if [ $$image = native ]; then native=$$!; else aot=$$!; fi; \
+	 done; \
+	 wait $$native || status=$$?; wait $$aot || status=$$?; exit $$status
 .PHONY: perf-m10-variadic-repro
 perf-m10-variadic-repro:
 	$(PYTHON) -m tools.toolchain btf-versions --output $(T)/compiler/btf-versions
