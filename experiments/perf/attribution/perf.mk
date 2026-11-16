@@ -1,6 +1,11 @@
 # PERF uses the shared tree runner; these targets do not rebuild Source.
 # MAKEFILES=$PWD/experiments/perf/attribution/perf.mk is read before tree.mk.
 PERF_RUN ?= $(shell date -u +%Y%m%dT%H%M%SZ)
+.PHONY: perf-m10-verifier-object
+# Compile only the changed translation unit in the one existing Kbuild tree;
+# leave the installed base/image available to current measurement readers.
+perf-m10-verifier-object:
+	$(MAKE) -C $(T)/kernel O=$(T)/build -j$(JOBS) kernel/bpf/verifier.o
 .PHONY: perf-m10-field-writers
 PERF_FIELD_PASSES ?= function(mem2reg)
 perf-m10-field-writers:
