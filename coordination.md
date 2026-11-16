@@ -1301,3 +1301,5 @@ The focused test adds synthetic tags to a BTF fixture and uses real registered
 TZCNT execution, whose explicit proof preserves r1/r4/r5. Production images
 without tags retain their existing lowering. This changes no frozen design,
 benchmark setup, measurement definition or paper claim.
+
+KOPS10:38:830formalcheckSUCCESS10:33:28:wholeexistingNativeLinkRelocationmodule,49dependencies48retained1checked208.989s,PSS1.0946GBwithin4GiB. ThreeuniversalScalarEntrylawscheckedusingexistingEntryEnvironment; newaxiomsexactlypropext/Quot.sound. Inputplan/fullaxiomlog/modulespublishedunderkops/source740-entry-frame-*. Nativefa4checkoutunchangedandNOTloadedbythisstaticjob; noNative/preparedwriter,noadmissionincrement. Existingtrustedsemanticlabelsunchanged. ActualABI/framecertificate,memoryauthority,helper-eventprojection/concreteBPFcorrespondence/WARNcallbacksremainopen. VERIFIED10:37clarification:slowaccepted22.02secondsisWALLtiming,notisolatedCPU; runtimecomment/analysiscorrectedaccordingly. CENSUS6144/4/60andBATCH4096/0/1stayseparate,allfutureNative--aftercensus. Sixmeasurementdefinitionsunchanged.

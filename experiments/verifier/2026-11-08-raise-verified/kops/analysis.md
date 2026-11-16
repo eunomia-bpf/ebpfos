@@ -3923,8 +3923,9 @@ trials are published, with every failed raw attempt retained.
 These validate only the short control's 4,096 MiB, automatic load concurrency
 and one-CPU-second parameters. ec5ed89a1b also applied them as census defaults;
 VERIFIED's later full-corpus timing evidence corrects that generalization:
-among 10,819 accepted loads, one used 22.0 CPU seconds, and none exceeded 30.
-The 64-entry control does not cover that tail. Full censuses therefore use
+the retained timing-file join places one accepted load at 22.02 wall seconds.
+This is not an isolated CPU sample. The 64-entry control does not cover that
+tail or justify a one-CPU-second full-census limit. Full censuses therefore use
 6,144 MiB, four loads and 60 CPU seconds; short controls independently use
 4,096 MiB, automatic concurrency and one CPU second, always stated explicitly.
 The general CLI/transport/driver fallback is 60 seconds. Measurements' six
@@ -3958,3 +3959,32 @@ or assuming arbitrary independently chosen aliases describe a coherent entry.
 The actual entry/frame certificate, memory authority, helper-event projection
 and concrete generated BPF correspondence remain separate obligations. This
 static model work cannot add a whole-definition or configuration admission.
+
+830 checks the complete updated NativeLinkRelocation module successfully.
+The dependency report has 49 modules: 48 retained and one checked in 208.989
+seconds; sampled tree PSS peaks at 1,094,611,968 bytes within its 4 GiB queue
+budget. Source is the pinned external kprog commit plus the ten recorded
+patches, with Lean 4.19.0. No Native image or prepared definition is written
+or loaded; the repository kernel checkout remains fa4c32bac.
+
+| New universal model law | Checked scope |
+| --- | --- |
+| materializes_source | Every GPR is reconstructed from fresh scalar-word choices, with SP materialized through the stated real stack-base witness |
+| all_gprs_from_one_entry | One native entry state supplies all GPR values together with code position, actual saved return word and numeric argument, including argument/SP aliases |
+| aliases_share_value | Equal source register values remain equal after materialization; independent choice variables need not imply inconsistent aliases |
+
+All three new theorems print exactly propext and Quot.sound as their axioms,
+with no admitted proof. The full axiom log and module/input tables are
+published. The C entry macro's RSP read uses its separate numeric stack base;
+the other GPR inputs remain unknown scalars. The theorem does not certify
+this concrete C/BPF implementation, prove a supplied native ABI/frame
+witness, create pointer permissions, erase helper effects, or establish
+concrete PRNG surjectivity. Those limits remain open, as do the Linux WARN
+callback and mutable-object obligations. All prior per-definition semantic
+labels remain trusted and no whole-definition count is increased.
+
+VERIFIED's subsequent timing-file clarification states 22.02 wall seconds,
+not a direct per-load CPU sample, for its slow accepted entry. The runtime
+comment and budget rationale now use that precise unit. The full-census
+60-CPU-second limit is conservative; the small control provides no evidence
+that a one-CPU-second limit covers the entire accepted distribution.

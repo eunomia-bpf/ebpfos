@@ -18,10 +18,10 @@ static FILE *progress;
 static bool dump_jited, dump_jited_pair;
 /* Offline verify-only scheduling budget; it never changes a program or the
  * kernel verifier's limits. Waiting for the verifier lock costs no CPU.
- * A verified definition used22.0CPU-seconds in the2026-11-15 census:
- * 0of10819 verified loads exceeded30s; p990.08s over23002 loads. The32 loads
- * past60s all ended refused or unfinished, the slowest reaching1021.7s.
- * The64-entry short control does not cover that verified tail.
+ * A retained verified load took22.02 wall seconds in the2026-11-15 census
+ * (VERIFIED's per-load timing-file join). This is not an isolated CPU sample.
+ * Keep the full-census60CPU-second budget conservatively; the64-entry short
+ * control does not cover that verified tail. Stopped loads get no verdict.
  */
 static unsigned load_cpu_seconds = 60;
 
