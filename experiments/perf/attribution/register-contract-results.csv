@@ -15,8 +15,11 @@ job,revision,configuration,stage,outcome,export_rc,native_rc,jit_rc,input_patter
 1163,ebcf6480d1,04-isolation,atomic-codegen-output,failed_build_unavailable_symlink_status_API,,,,,/workspaces/store/trees/edit-loop-native/raw/steps-atomic-codegen-output
 1164,7c6cce1e48,04-isolation,atomic-codegen-output,passed_trusted_export_execution_and_99_bodies,0,0,0,256,/workspaces/store/trees/edit-loop-native/raw/steps-atomic-codegen-output-status
 1165,f45cdaaa09,04-isolation,m10-variadic-offline,emitted_fixed_three_argument_sprintf_BTF,,,,,/workspaces/store/trees/edit-loop-native/raw/steps-m10-variadic-current
-1166,14498f0d1b,04-isolation,m10-variadic-normal,normal_rejection_at_nullable_gendisk_load_on_both_images,0,-13,-13,,/workspaces/store/trees/edit-loop-native/raw/steps-m10-variadic-normal
-1167,14498f0d1b,04-isolation,m10-staticcall-normal,normal_rejection_at_atomic_scalar_alignment_on_both_images,0,-13,-13,,/workspaces/store/trees/edit-loop-native/raw/steps-m10-staticcall-normal
+1166,14498f0d1b,04-isolation,m10-variadic-normal,normal_rejection_minus13_at_nullable_gendisk_load_on_both_images,0,,,,/workspaces/store/trees/edit-loop-native/raw/steps-m10-variadic-normal
+1167,14498f0d1b,04-isolation,m10-staticcall-normal,normal_rejection_minus13_at_atomic_scalar_alignment_on_both_images,0,,,,/workspaces/store/trees/edit-loop-native/raw/steps-m10-staticcall-normal
 1168,f42b699990,04-isolation,m10-original-source-scope,passed_existing_host_packaging_node,,,,,/workspaces/store/trees/edit-loop-native/raw/steps-m10-source-scope
-1169,e2cfc2f809,04-isolation,m10-original-source-reemit,source_option_B_passes_instruction_114_then_nullable_at_123,0,-13,-13,,/workspaces/store/trees/edit-loop-native/raw/steps-m10-source-scope-loop
+1169,e2cfc2f809,04-isolation,m10-original-source-reemit,source_option_B_passes_instruction_114_then_minus13_nullable_at_123,0,,,,/workspaces/store/trees/edit-loop-native/raw/steps-m10-source-scope-loop
 1170,948117bcfb,04-isolation,m10-decoded-operation-source-scope,passed_host_packaging_and_normal_verification_both_images_249_instructions,0,,,,/workspaces/store/trees/edit-loop-native/raw/steps-m10-memory-source-scope
+1171,b9dfe0fe7a,04-isolation,m10-driver-candidate,passed_normal_verification_both_images_309_instructions,0,,,,/workspaces/store/trees/edit-loop-native/raw/steps-20261116-m10-driver-candidate
+1172,b9dfe0fe7a,04-isolation,m10-process-source-scope,minus13_nullable_entry_read_instruction_3_both_images,0,,,,/workspaces/store/trees/edit-loop-native/raw/steps-20261116-m10-process-source-scope
+1173,7728496670,04-isolation,m10-mixed-guarded-source-uses,passed_host_test_nullable_entry_read_then_minus13_stack_index_instruction_99_both_images,0,,,,/workspaces/store/trees/edit-loop-native/raw/steps-m10-process-mixed-source

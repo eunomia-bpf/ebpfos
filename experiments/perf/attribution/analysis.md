@@ -1254,3 +1254,30 @@ still require their own evidence. The missing condition at instruction 123
 was a decoded bit-operation memory use, now described through the same
 existing source-use policy as ordinary memory operations. No kernel build,
 verifier edit, runtime check or verifier-derived rewrite was needed.
+
+Job 1171 also accepts the changed loop_add candidate normally on both images:
+309 processed instructions, stack depth 208 bytes, 21 total/peak states,
+15,328 / 14,987 us. Its original facts come from the baseline package, rather
+than from the candidate itself. A direct comparison of executable sections
+of the original baseline, source-scoped baseline and decoded-memory baseline
+finds identical bytes (1,632 bytes each). Symbolic relocation namespaces and
+BTF metadata can differ; the equality claim is for executable sections.
+
+The alloc_pid baseline still starts with a nullable byte-view argument in
+1172. Its unmodified source reads ns->level before a later NULL check. The
+original-facts collector had erased every unchecked use of a field path when
+any later guarded use of that path existed. 7728496670 removes that erasure:
+a later check does not dominate the earlier read. This implements the frozen
+design sentence, without changing it: "A pointer that the Linux source
+dereferences without a check is non-NULL and trusted in the version too,
+through stock argument annotations inferred from the source."
+
+Job 1173 passes the extended existing host test in 32.74 seconds, including
+both mixed guarded/unchecked uses and an always-guarded negative control.
+Both real normal-only loads advance from the nullable read at instruction 3
+to instruction 99, where a variable-offset stack write lacks a bounded
+array index. Both still reject with -13; processed 100 instructions,
+stack depth 336, kernel verification 4,769 / 5,975 us. This fixes the observed
+nullable-entry class without claiming complete process-component admission.
+The remaining stack-index and filemap atomic-alignment classes are recorded
+as the current blockers. No process workload timing or live publication ran.
