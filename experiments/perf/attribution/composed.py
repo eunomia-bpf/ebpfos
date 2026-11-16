@@ -67,7 +67,7 @@ def order(index, offset=0):
     return first
 
 
-def build(tree, out, pair, pairs, windows, order_offset=0):
+def build(tree, out, pair, pairs, windows, order_offset=0, args_hold='fifo'):
     """The guest script: alternating windows with and without a publication."""
     loops = 'BENCH_FILE=/tmp/payload /syscall-bench getpid 200000 > /output/getpid.csv\n'
     for mode, count in MODES.items():
@@ -118,12 +118,20 @@ say packages-merged
                 # 50 ms wakeup stole a slice often enough to move `socket`
                 # (a 40 ms window) in 4 of 8 pairs of job 1199 and 5 of 8 of
                 # 1203, in both arm orders, while control stayed flat.
-                lines.append('$bb rm -f /tmp/gate-%d' % index)
-                lines.append('$bb mkfifo /tmp/gate-%d' % index)
+                if args_hold == 'fifo':
+                    lines.append('$bb rm -f /output/gate-%d' % index)
+                    lines.append('$bb mkfifo /output/gate-%d' % index)
+                    held = '$bb sh -c "read x < /output/gate-%d"' % index
+                elif args_hold == 'poll':
+                    lines.append('$bb rm -f /output/unpub-%d' % index)
+                    held = '$bb sh -c "while [ ! -f /output/unpub-%d ]; do $bb usleep 50000; done"' % index
+                else:
+                    # A sleeping process holds the link: no CPU, and no file in
+                    # /tmp, which is where the timed workload makes its hot file.
+                    held = '$bb sleep 600'
                 lines.append('( cd /changed && /image-link --result /output/pub-%d.json '
                              '--jit-metadata --cgroup /sys/fs/cgroup/target image.tsv '
-                             '-- $bb sh -c "read x < /tmp/gate-%d" '
-                             ') > /output/pub-%d.log 2>&1 &' % (index, index, index))
+                             '-- %s ) > /output/pub-%d.log 2>&1 &' % (index, held, index))
                 # The publication ends when the loader reports the link live,
                 # not when the shell spawned it.
                 lines.append('while ! $bb grep -q "^linked" /output/pub-%d.log 2>/dev/null; '
@@ -146,7 +154,10 @@ say packages-merged
             if arm == 'published':
                 # Release the held loader; its own exit detaches the link.
                 lines.append('$bb cut -d" " -f1 /proc/uptime > /output/unpub-start-%d' % index)
-                lines.append('$bb printf x > /tmp/gate-%d' % index)
+                if args_hold == 'fifo':
+                    lines.append('$bb printf x > /output/gate-%d' % index)
+                elif args_hold == 'poll':
+                    lines.append('$bb touch /output/unpub-%d' % index)
                 lines.append('wait')
                 lines.append('$bb cut -d" " -f1 /proc/uptime > /output/unpub-end-%d' % index)
     lines.append('say done\n')
@@ -160,6 +171,8 @@ def main():
     parser.add_argument('--run', required=True)
     parser.add_argument('--pairs', type=int, default=8,
                         help='alternating control/published window pairs')
+    parser.add_argument('--hold', default='fifo', choices=('fifo', 'poll', 'sleep'),
+                        help='how the held command keeps the link live')
     parser.add_argument('--order-offset', type=int, default=0,
                         help='flip which arm runs first in pair 0')
     parser.add_argument('--cpus', default='0-3')
@@ -196,7 +209,7 @@ def main():
                 target = 'image.tsv' if name.startswith('image.tsv') else source.name
                 files['%s/%d/%s' % (folder, index, target)] = source
     windows = {}
-    script = build(tree, out, pair, args.pairs, windows, args.order_offset)
+    script = build(tree, out, pair, args.pairs, windows, args.order_offset, args.hold)
     files.update(windows)
     subprocess.run(['bash', '-n'], input=script, text=True, check=True)
     (out/'launch.sh').write_text(script)
