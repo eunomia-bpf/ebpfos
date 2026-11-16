@@ -6953,5 +6953,44 @@ Job 1187's `composed.csv`, for the record, is that second-control-arm reading:
 Nine of ten modes lie within 0.9982–1.0041 with `cv` ≤ 0.020; `file-fault` is
 the exception at 0.9565 / cv 0.066, the same mode that was outside the band in
 jobs 716 and 758. **That is repeatability of an arm against another arm of the
-same image**, which is what the ratio of two control arms measures. Job 1199
-gives the composed cost itself.
+same image**, which is what the ratio of two control arms measures.
+
+**Job 1199, the first run with a live publication** (`composed-perf-refresh3-20261116`,
+8 pairs, `linked 4` / `restored 4` in every pair's loader log, `publish`
+0.09–0.10 s, `rollback` 0.02–0.03 s — against 0.000 s in 1187):
+
+| mode | control ns | published ns | ratio | cv | pairs |
+|---|---:|---:|---:|---:|---:|
+| getpid | 82.0 | 82.1 | 1.0010 | 0.003 | 8 |
+| read | 2,660.4 | 2,662.1 | 0.9998 | 0.002 | 8 |
+| write | 119.6 | 119.6 | 0.9994 | 0.004 | 8 |
+| pipe | 385.6 | 388.2 | 1.0052 | 0.008 | 8 |
+| socket | 815.7 | 904.7 | 1.1087 | 0.103 | 8 |
+| mmap | 202,091.5 | 202,126.6 | 1.0020 | 0.011 | 8 |
+| file-write | 209.1 | 205.1 | 0.9793 | 0.028 | 8 |
+| file-stat | 507.5 | 508.0 | 1.0005 | 0.002 | 8 |
+| file-fault | 1,320.6 | 1,302.9 | 0.9882 | 0.080 | 8 |
+| kv | 9,375.8 | 9,367.5 | 0.9979 | 0.018 | 8 |
+
+Eight of ten modes are within ±0.5 %. `socket` is the exception and it is not
+noise: the published arm reads 49.4–49.8 ms in four pairs and 40.6–41.0 ms in
+the other four, while control reads 40.6–41.0 ms in all eight. The four
+elevated pairs are exactly the even ones — the ones where `order()` runs
+control first — so the first hypothesis was a window-position effect.
+
+**Job 1203** (`composed-perf-refresh4-20261116`, the same 8 pairs with the
+order parity flipped by the new `--order-offset 1`) refutes that: published is
+46.9, 46.6, 40.9, 49.6, 40.8, 46.2, 41.0, 49.3 ms, so the elevation lands on
+both parities and follows nothing about position. What it does follow is the
+published arm having a process polling `usleep 50000` inside the target cgroup
+while a 40 ms window runs: the median published value in 1203 is 1.14× control
+(socket) and 1.0007–1.0019 for every other mode, i.e. only the mode whose
+whole window is shorter than the poll interval moves.
+
+**Job 1204** (`composed-perf-refresh5-20261116`) replaces the poll with a
+blocking FIFO read, so the held waiter takes no CPU at all while the window
+runs; it is the run whose numbers are quoted as the composed cost. `file-fault`
+stays the one mode whose control arm is unstable in every run
+(`340,678–588,327` ns across windows here, `345,328–432,106` in 1203), so its
+ratio carries the same caveat as in 716, 758 and 1187 and is quoted with its
+per-pair range, not alone.
