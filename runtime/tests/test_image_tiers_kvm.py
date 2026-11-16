@@ -37,6 +37,8 @@ char LICENSE[] __attribute__((section("license"))) = "GPL";
     ir = work/'entry.ll'
     subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-S', '-emit-llvm',
                     '-c', source, '-o', ir], check=True)
+    ir.write_text(ir.read_text().replace('attributes #2 = { nounwind }',
+                  'attributes #2 = { nounwind "ebpfos.koperation.func"="1" }'))
     # ID 1 belongs to the fixture's foreign graph, not either running kernel.
     with ir.open('a') as stream:
         stream.write('\n!ebpfos.koperation.bindings = !{!999000}\n'
