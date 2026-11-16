@@ -401,6 +401,8 @@ def main():
     parser.add_argument('--host-scheduler-trace', action='store_true',
                         help='optional host tracefs scheduling diagnostic; timings include its overhead')
     parser.add_argument('--report-output', type=Path)
+    parser.add_argument('--report-input', type=Path,
+                        help='retained arm directory for event or host-scheduler reduction')
     parser.add_argument('phase', choices=('pilot', 'contention-pilot', 'contention-report', 'host-scheduler-report', 'tools-pilot', 'integrity-pilot', 'ros2-pilot', 'ros2-load-pilot', 'ros2-report', 'pairs', 'attribute', 'trace', 'trace-report', 'report'))
     args = parser.parse_args()
     raw = args.tree/'raw/realtime'/args.run
@@ -416,12 +418,12 @@ def main():
         print(json.dumps(contention_metrics(raw/('pilot-'+args.pilot_image)), indent=2))
         return
     if args.phase == 'host-scheduler-report':
-        output = raw/('pilot-'+args.pilot_image)
+        output = args.report_input or raw/('pilot-'+args.pilot_image)
         result = host_scheduler_metrics(output, args.report_output or output/'host-scheduler-recovered.json')
         print(json.dumps(dict(pins=result['pins'], complete_intervals=len(result['intervals']))))
         return
     if args.phase == 'trace-report':
-        result = wakeup_context(captured_path(raw/('00-'+args.pilot_image)/'run', 'latency'),
+        result = wakeup_context(captured_path((args.report_input or raw/('00-'+args.pilot_image))/'run', 'latency'),
                                'cyclictest', priority=99-config['priority'])
         if args.report_output:
             args.report_output.write_text(json.dumps(result, indent=2)+'\n')
