@@ -1070,3 +1070,12 @@ labels stay trusted because rendering a C prototype does not establish the
 assembly ABI or effects. The largest target is the register-preserving
 scheduler thunk (192 owning definitions). KOPS writes no canonical package,
 Native or census output and claims zero verified gain.
+
+
+KOPS 768 publishes every actual instruction family's proof dispositions in
+one batch: two bounded CSV pages, 5,688 owning definitions, 7,547 overlapping
+family rows, all trusted in proof scope. It reuses 755's complete renderer
+and 757's actual UD2 load receipt, without rerunning either. The 387 later
+CALL bridges are rendering evidence rather than verified promotions. This
+complete attachment is ready for VERIFIED's measurement command; the six
+number definitions and ordinary-census tiers remain unchanged.

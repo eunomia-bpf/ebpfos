@@ -3249,3 +3249,26 @@ check, and no assumption that a BTF prototype proves callee effects. The old
 context evidence supersedes its implication that every target lacks a
 renderable bridge, while preserving every trusted disposition. New verified
 gain remains zero and the official normal-load census is independent.
+
+
+### Complete actual-family proof-disposition handoff, 2026-11-16
+
+Job 768 runs the existing disposition command over every actual mnemonic in
+one batch, with the actual operand-free UD2 model receipt. Its two CSV pages
+contain 7,547 family/definition rows covering 5,688 distinct owning definitions.
+All proof labels stay trusted: 2,905 rows await refinement/binding, 1,439 retain
+full-renderer limitations and 3,203 retain the UD2 model-load refusal. These
+are overlapping family dispositions, never sums of normal-verifier losses.
+The model-refusal association applies only to UD2, not to other families in
+that same definition. Composite records retain their complete rendering
+limitations rather than pretending that each isolated mnemonic suffices.
+
+The full table makes STI, CLI, NOP and every smaller actual family visible
+without replaying a census or publishing incomplete one-function reports.
+CALL's later target-BTF bridge and the successful scoped LEA comparisons are
+additional evidence, not completed whole-definition proofs; their trusted
+labels agree with this table. `source740-all-kprog-verdicts-20261116*.csv`
+and its JSON receipt are the measurement handoff. They attach proof context
+without changing any of the six definitions, normal-load results, code or
+image. VERIFIED owns publication through the measurement command alongside
+the matched 748 census.

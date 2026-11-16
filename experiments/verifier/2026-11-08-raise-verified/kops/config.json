@@ -22,6 +22,7 @@
     "ud2_contexts": "raw/kops-ud2-contexts-source740-contexts-20261116",
     "ud2_reference": "raw/kops-ud2-model-source740-reference-recovery-20261116",
     "lea_code_observations": "raw/kops-lea-code-observations-source740-code-relation-20261116",
-    "call_contexts": "raw/kops-call-contexts-source740-btf-bound-20261116"
+    "call_contexts": "raw/kops-call-contexts-source740-btf-bound-20261116",
+    "all_family_dispositions": "raw/kops-family-dispositions-source740-all-20261116"
   }
 }
