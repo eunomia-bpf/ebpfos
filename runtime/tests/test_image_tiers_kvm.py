@@ -1,5 +1,6 @@
 """Normal verifier acceptance and privileged retry in one entry transaction."""
 import gzip
+import csv
 import json
 import os
 from pathlib import Path
