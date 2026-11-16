@@ -30,6 +30,7 @@ inline void bindPreservedRegisters(Module &module,const ebpfos::BTF &image) {
         MDString::get(module.getContext(),operation),ConstantAsMetadata::get(
             ConstantInt::get(Type::getInt32Ty(module.getContext()),*preserved))}));
   }
+  refreshPreservedScratchRegisters(module);
 }
 inline unsigned bindDescriptors(Module &module,const ebpfos::BTF &image,
     std::map<std::string,unsigned> retained={}) {

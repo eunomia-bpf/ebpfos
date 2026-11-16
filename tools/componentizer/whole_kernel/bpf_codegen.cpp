@@ -12,6 +12,7 @@
 #include "native_context_alignment.h"
 #include "../plan/koperation_emitter.h"
 #include "../plan/koperation_rebind.h"
+#include "../idioms/koperation_descriptors.h"
 #include "../sections/native_sections.h"
 #include "../component_link/cpu_coordinates.h"
 #include "owned_types.h"
@@ -427,6 +428,7 @@ int main(int argc,char **argv) {
  if(!typeBtf.empty()) {
   ebpfos::BTF image(typeBtf.str().c_str());
   ebpfos::component_link::bindCpuCoordinates(*module,image);
+  koperation_data::bindPreservedRegisters(*module,image);
  }
  if(!poolNamespace.empty()) module->setModuleFlag(Module::Warning,"ebpfos.aot.pool.namespace",MDString::get(context,poolNamespace));
  if(!operationBindings.empty() && !bindKoperations(*module,operationBindings))return InputFailure;

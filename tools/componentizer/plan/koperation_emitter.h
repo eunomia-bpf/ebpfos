@@ -95,6 +95,36 @@ inline Value *emitKoperation(IRBuilder<> &builder, unsigned btfId, uint64_t payl
   return outputs.size()==1 ? call : builder.CreateExtractValue(call, 0);
 }
 
+// Imported/prepared IR already carries an invocation's outputs and input
+// ties. Refresh only unused scratch clobbers from the declared contract;
+// parameter defs, result defs, memory effects and raw operation bytes stay.
+inline void refreshPreservedScratchRegisters(Module &module) {
+  for (Function &function:module) for (BasicBlock &block:function)
+    for (Instruction &instruction:block) {
+      auto *call=dyn_cast<CallBase>(&instruction);
+      unsigned id=call ? ebpfos::koperationFunction(instruction):0;
+      auto *assembly=id ? dyn_cast<InlineAsm>(call->getCalledOperand()):nullptr;
+      if (!assembly)continue;
+      unsigned preserved=preservedRegisters(module,id);
+      if (!preserved)continue;
+      SmallVector<StringRef,16> fields;
+      StringRef(assembly->getConstraintString()).split(fields,',');
+      std::string constraints;
+      for (StringRef field:fields) {
+        StringRef name=field;unsigned reg=0;
+        if (name.consume_front("~{r") && name.consume_back("}") &&
+            !name.getAsInteger(10,reg) && reg>0 && reg<16 &&
+            (preserved & (1u<<reg)))continue;
+        if (!constraints.empty())constraints+=',';
+        constraints+=field;
+      }
+      if (constraints!=assembly->getConstraintString())
+        call->setCalledOperand(InlineAsm::get(assembly->getFunctionType(),
+            assembly->getAsmString(),constraints,assembly->hasSideEffects(),
+            assembly->isAlignStack(),assembly->getDialect(),assembly->canThrow()));
+    }
+}
+
 // REP's architectural RCX is BPF r4. One assembly body retains the
 // operation and its post-effect exception edge through register allocation.
 inline CallBrInst *emitFaultRep(IRBuilder<> &builder, unsigned btfId,

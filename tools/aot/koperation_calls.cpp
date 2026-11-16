@@ -20,6 +20,10 @@ static void contractFixture(llvm::Module &module,llvm::StringRef target,
  assert(btf__add_decl_tag(original.data,"bpf_kop_preserved_regs:62",tzcnt[0],-1)>0);
  assert(btf__add_decl_tag(original.data,"bpf_kop_preserved_regs:0",tzcnt[0],0)>0);
  assert(btf__add_decl_tag(original.data,"bpf_kop_preserved_regs:4",model,-1)>0);
+ // This same source declaration is published by kernel a7f4337b71. It is
+ // fixture data here; the installed Native and its proof remain unchanged.
+ auto task=original.find(BTF_KIND_FUNC,"bpf_ebpfos_kop_current_task");assert(task.size()==1);
+ assert(btf__add_decl_tag(original.data,"bpf_kop_preserved_regs:62",task[0],-1)>0);
  __u32 size=0;auto *data=btf__raw_data(original.data,&size);assert(data);
  std::error_code error;llvm::raw_fd_ostream output(path,error);assert(!error);
  output.write(static_cast<const char *>(data),size);output.close();
@@ -42,6 +46,19 @@ static void contractFixture(llvm::Module &module,llvm::StringRef target,
  assert(assembly->getConstraintString()=="={r0},={r1},={r3},1,{r2},2,~{r4},~{r5},~{memory}");
  assert(llvm::cast<llvm::StructType>(call->getType())->getNumElements()==3);
  b.CreateRet(value);assert(!llvm::verifyModule(control,&llvm::errs()));
+ // Rebinding an existing call can remove scratch defs without changing
+ // any tied argument outputs, IR result type or encoded operation bytes.
+ control.getNamedMetadata("ebpfos.koperation.preserved-regs")->clearOperands();
+ b.SetInsertPoint(f->getEntryBlock().getTerminator());
+ auto *old=koperation_data::emitKoperation(b,1,1,{},64);
+ auto *scratch=llvm::cast<llvm::CallInst>(old);
+ auto *before=llvm::cast<llvm::InlineAsm>(scratch->getCalledOperand());
+ koperation_data::bindPreservedRegisters(control,image);
+ auto *after=llvm::cast<llvm::InlineAsm>(scratch->getCalledOperand());
+ assert(after->getConstraintString()=="={r0},~{r1},~{r3},~{r4},~{r5},~{memory}");
+ assert(before->getAsmString()==after->getAsmString());
+ assert(before->getFunctionType()==after->getFunctionType());
+ scratch->eraseFromParent();
 }
 
 int main(int argc,char **argv){
