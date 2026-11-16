@@ -1001,6 +1001,92 @@ is retained alongside this corrected reduction.
 
 This fixes omission of the control loop's initial host intervals caused by
 serial polling. It establishes host exposure over the whole loop, including
-small enclosing margins, while individual guest-cycle causal attribution
+startup/shutdown work whose duration is not bounded here, while individual guest-cycle causal attribution
 and full-duration zero-loss capacity remain open. No additional guest run,
 base, image or kernel build was needed for this reduction.
+
+## Window boundary episodes and host VM-exit phases
+
+The UART window encloses the cyclictest process lifetime. It includes startup,
+shutdown and any wait after a threshold stops worker threads; those margins
+are not assumed small. Scheduler episodes that begin before the window also
+need explicit treatment. 963a8395c2 retains the pre-window scheduling state,
+reports its unknown starting identities, and adds separately clipped boundary
+episodes. Existing complete and incomplete interval populations stay intact.
+
+Read-only jobs 1225 / 1226 actually run d3a2402689 and finish in 6 / 7 target
+seconds on retained captures 1218 / 1219. Every previous field is exactly
+equal. Their UART windows gain two / one crossing-start episodes, with maximum
+clipped off-CPU duration 1,357 / 946 us and runnable portions 656 / 81 us.
+All four starting identities have observed state. Receipt-window boundaries
+are separate: two / one cross the start and three / four cross the end.
+No boundary record is added to the old complete-interval population.
+
+Scheduling traces still miss a different kind of host phase: a vCPU host
+thread can remain running while handling a VM exit. f8465e48ff keeps KVM exit
+and entry events throughout the optional host diagnostic, matched by the
+observed launch family and vCPU TID. It retains exit-to-next-entry phases
+with their actual exit reasons and window intersections. These phases can
+include scheduler wait and guest-requested idle; they are not a separate
+quantity to add to off-CPU time or an attribution to a guest kernel function.
+
+The first changed-capture control, real KVM job 1227, completes with Native
+maximum 5,125 us and zero guest trace loss. The host's single compressed
+stream, however, reads 2,163,116 events with 249,725 overruns. Its KVM phases
+and local clock associations remain unqualified. The raw capture and original
+candidate reduction are retained; a successful workload is not successful
+host observation.
+
+c6dae6a464 uses one nonblocking host pipe and compression thread per CPU,
+with 16,384 KiB buffers per CPU. Direct host gzip paths and the existing
+double-compressed guest export wrappers share the same manifest resolver,
+process decoding and global timestamp merge. No alternate parser, intermediate
+raw copy, second image or kernel build is introduced. Per-reader errors and
+buffer capacity are retained with each capture. The larger host buffers and
+parallel compression change this diagnostic's observation cost.
+
+| Short KVM control | Native base, job 1228 | eBPFOS image, job 1229 |
+| --- | ---: | ---: |
+| Cyclic maximum, us | 6,670 | 7,114 |
+| Completed thread cycles, total | 7,624 | 7,613 |
+| Retained deadline associations | 7,623 | 7,611 |
+| Guest events / loss | 245,874 / 0 | 224,089 / 0 |
+| Host events / loss | 2,331,057 / 0 | 2,285,003 / 0 |
+| UART process-lifetime window, s | 2.065993 | 2.066820 |
+| Retained window exit-to-entry phases | 127,903 | 138,047 |
+| Longest window phase, us | 7,006 | 8,009 |
+| Same-phase off-CPU overlap, us | 6,996 | 8,001 |
+
+Both actually run c6dae6a464 on the same installed pair and finish in 37 / 33
+target seconds including collection and reduction. All compression readers
+succeed. Host exit/entry counts are 1,076,151 / 1,076,151 on Native and
+1,047,947 / 1,047,947 on the image. Each has four initial unmatched entries
+and four terminal pending exits, with zero overwritten unmatched exits.
+Both local clock observations are established; START/END widths are
+188.798 / 225.841 us Native and 192.885 / 303.421 us image. Guest steal is
+zero on both; sampled host load maxima are 4.27 / 4.36.
+
+The longest phases both follow EXTERNAL_INTERRUPT exits. The overlaps above
+come from the same host TID and same host monotonic interval: Native
+host-scheduler.cpu0.trace.gz lines 489279 / 489284; image CPU1 lines
+460659 / 460664, under raw/realtime/20261116-host-kvm-parallel-pilot/pilot-*
+respectively. Summing phase duration and scheduler wait would count this
+overlap twice. Their positions are not bound to either guest's final maximum.
+Reasons such as HLT also occur and can include intentional guest idle.
+
+08ddd4050d shares the existing loss qualifier across guest correlation,
+UART clock observations and host phase reports. Host reports expose both
+retained_events_lossless and whether exit events were captured; missing
+events or counters leave candidate associations, and missing exit capture
+does not mean zero delay. Read-only 1230 / 1231 replay the lossy and qualified
+Native captures into separate host-scheduler-loss-qualified.json files;
+both actually run c8747f20ab, finishing in 18 / 16 target seconds. Their
+loss flags are false / true respectively. All existing values and intervals
+remain exactly equal; the scope text now states the loss qualification.
+Original raw and candidate reports remain intact.
+
+Conclusion: short controls qualify the richer observer on both installed
+images and expose overlap between host scheduling and VM-exit phases. These
+two short controls do not replace ten alternating pairs, establish 60-second
+zero-loss capacity, or supply a per-cycle cross-clock attribution. The approved
+workloads, original paired ratios and six measurement definitions are unchanged.
