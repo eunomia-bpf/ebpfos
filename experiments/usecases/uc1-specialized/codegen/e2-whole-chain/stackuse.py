@@ -178,7 +178,10 @@ def symbolic_load_lifetimes(folder, out):
         for reg, symbol, definition in symbols:
             indices = uses[reg]
             use = lines[indices[0]] if len(indices)==1 else ''
-            load = re.fullmatch(r'(?:undef )?%(\d+)(?:\.\w+)?(?::\w+)? = (LD[A-Z0-9]+) (?:killed )?%'+reg+r'(?::\w+)?, (-?\d+)(?:,.*)?', use)
+            # Retain the memory annotation in evidence while matching the
+            # instruction spelling, in both source and debug-stripped modes.
+            instruction = use.split(' :: ', 1)[0]
+            load = re.fullmatch(r'(?:undef )?%(\d+)(?:\.\w+)?(?::\w+)? = (LD[A-Z0-9]+) (?:killed )?%'+reg+r'(?::\w+)?, (-?\d+)(?:,.*)?', instruction)
             rows.append(dict(unit=item['unit'], function=item['function'], variant=item['variant'],
                 address_vreg=reg, symbol=symbol, definition_index=definition,
                 definitions=definitions[reg], uses=len(indices),
