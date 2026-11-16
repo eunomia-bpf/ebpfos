@@ -496,36 +496,45 @@ def register_observations(tree,output,jobs,*,stack_aliases=False,dispatch=False)
                if stack_aliases else [])
         wrapper=fidelity.native_wrapper('x86',index,'\n'.join(setup+['.byte '+','.join(map(str,octets))]))
         assembly.append(wrapper.removesuffix('\nret')+'\ncld\nret')
-        code += [f'extern void native_{index}(struct state *);',
-                 f'static void sim_{index}(struct state *s) {{',
-                 ('X86_SIM_ENTRY_RAW((void *)0);' if dispatch else
+        adapter=[('X86_SIM_ENTRY_RAW((void *)0);' if dispatch else
                   'X86_SIM_L_DECLARE_STATE(); X86_SIM_L_DECLARE_STACK();'),
                  '__x86_native_stack_base=native_stack_base;']
         if stack_aliases:
-            code += [f'__x86_{registers[reg]}.ptr=X86_SIM_L_STACK_PTR({offset}); '
+            adapter += [f'__x86_{registers[reg]}.ptr=X86_SIM_L_STACK_PTR({offset}); '
                      f'__x86_{registers[reg]}_tag=X86_SIM_TAG_STACK;'
                      for reg,offset in offsets.items()]
         else:
-            code += [f'__x86_{reg}.ptr=(void *)(uintptr_t)s->r[{number}];'
+            adapter += [f'__x86_{reg}.ptr=(void *)(uintptr_t)s->r[{number}];'
                      for number,reg in enumerate(registers)]
         if dispatch:
             flags=[('cf',0),('pf',2),('af',4),('zf',6),('sf',7),('of',11)]
-            code += [f'__x86_{flag}=(s->flags>>{bit})&1;' for flag,bit in flags]
-            code += ['__x86_xmm0_lo=s->vec[0]; __x86_xmm0_hi=s->vec[1];',
-                     f'X86_SIM_L_EXEC(X86_OP_MOV_REG,{dst},{src},X86_WIDTH_{width},'
-                     f'{(dshift<<8)|(sshift<<16)},0);']
+            adapter += [f'__x86_{flag}=(s->flags>>{bit})&1;' for flag,bit in flags]
+            adapter += ['__x86_xmm0_lo=s->vec[0]; __x86_xmm0_hi=s->vec[1];',
+                        'X86_SIM_L_EXEC(X86_OP_MOV_REG,destination,input,width,aux,UINT64_C(0));']
         else:
-            code += [f'X86_SIM_L_WRITE_REG_WIDTH_SHIFT({dst},'
+            adapter += [f'X86_SIM_L_WRITE_REG_WIDTH_SHIFT({dst},'
                      f'X86_SIM_L_READ_REG_WIDTH_SHIFT({src},X86_WIDTH_{width},{sshift}),'
                      f'X86_WIDTH_{width},{dshift});']
-        code += [f's->r[{number}]='+('(uintptr_t)__x86_rsp.ptr;' if reg=='rsp' else
+        adapter += [f's->r[{number}]='+('(uintptr_t)__x86_rsp.ptr;' if reg=='rsp' else
                                     f'X86_SIM_L_READ_REG({number});')
                  for number,reg in enumerate(registers)]
         if dispatch:
-            code += ['s->flags=(s->flags&~UINT64_C(0x8d5))|'+
+            adapter += ['s->flags=(s->flags&~UINT64_C(0x8d5))|'+
                      '|'.join(f'((uint64_t)__x86_{flag}<<{bit})' for flag,bit in flags)+';',
                      's->vec[0]=__x86_xmm0_lo; s->vec[1]=__x86_xmm0_hi;']
-        code.append('}')
+        code.append(f'extern void native_{index}(struct state *);')
+        if dispatch:
+            # One full macro expansion serves every operand tuple. Keep the
+            # adapter out of line so the host compiler cannot duplicate its
+            # large dispatcher into every fixed-form observation wrapper.
+            if index==0:
+                code += ['static __attribute__((noinline)) void sim_dispatch(struct state *s,',
+                         'unsigned destination,unsigned input,unsigned width,unsigned aux) {',
+                         *adapter,'}']
+            code += [f'static void sim_{index}(struct state *s) {{',
+                     f'sim_dispatch(s,{dst},{src},X86_WIDTH_{width},{(dshift<<8)|(sshift<<16)});','}']
+        else:
+            code += [f'static void sim_{index}(struct state *s) {{',*adapter,'}']
         metadata.append(dict(form=index,width=width,destination=dst,source=src,
                              destination_shift=dshift,source_shift=sshift,native_bytes=list(octets),
                              entry_kind='stack-aliases' if stack_aliases else 'scalar',
@@ -548,6 +557,7 @@ def register_observations(tree,output,jobs,*,stack_aliases=False,dispatch=False)
                  mismatches=sum(int(row['mismatches']) for row in rows),kprog_commit=COMMIT,
                  entry_kind='stack-aliases' if stack_aliases else 'scalar',
                  adapter_path='dispatcher' if dispatch else 'width-macros',
+                 adapter_expansions=1 if dispatch else len(forms),
                  scope='bounded processor/C-adapter comparison for scalar register writes; '
                        'all GPRs/flags/modeled XMM0/caller stack; SP is relative to the observed native base; '
                        'not an entry ABI, private-stack/helper-effect or whole-definition proof')
