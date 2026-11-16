@@ -4303,3 +4303,28 @@ exporter, unchanged Native a7 and linked BTF from 11:09, with no package or
 Native prerequisite. Its dry-run schedules only that test. The fixture's
 synthetic-contract scope remains unchanged; the six measurement definitions
 and whole-definition verdict labels remain unchanged.
+
+844 boots the retained a7 guest successfully and captures its actual BTF.
+It then fails the existing negative emission control: the installed old
+bpf-codegen removes declared-body.o when an unsupported i256 result is
+submitted. The current source already uses a pending file and atomic rename;
+the installed binary's November 15 10:17 timestamp predates that repair.
+No bound function executes. The test fails in 24.91 s with 530,012,160 bytes
+peak sampled PSS under the actual 8 GiB. The assertion stays intact; the
+diagnosis is handed to VERIFIED for shared tool refresh. The complete error
+and memory records are committed, and all remaining raw files stay.
+
+The coordinator's 17:37 direction prioritizes the existing concrete 190-UD2
+cohort next. 845 selects that same baseline cohort, including all previously
+accepted members, with 190 selected and 190 prepared entries. It uses the
+existing batched census path, a 32-unit-number range per batch, 6144 MiB guests,
+four requested loaders, 60 CPU seconds per load and 1200 s per guest, on
+fixed Native a7. Prepared-input writers follow this focused load; it does
+not reprepare, change the compiler, build a Native or build an image. This
+checks retained compiled definitions under the new verification base; it
+cannot measure code-generation gains from newly declared register tags.
+The common census preserves original unit numbers for stable incremental
+batches. This sparse cohort therefore creates 162 batches, rather than six
+consecutive groups, with two guests running concurrently under its admitted
+15 GiB job limit. The initial scheduling note's six-batch prediction is
+withdrawn; no batch result is dropped or rerun to change that grouping.
