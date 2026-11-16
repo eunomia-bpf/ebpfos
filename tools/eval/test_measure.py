@@ -871,9 +871,15 @@ class Measurement(unittest.TestCase):
             self.assertEqual(boot_call.kwargs['env']['KVM_EXPORT_TRANSPORT'], 'serial')
             row = next(r for r in csv.DictReader((p/'daily.csv').open()) if r['record']=='function')
             self.assertEqual(row['tier'], 'trusted')
+            # The body met the trusted load, not the verifier: the cell is 0 and
+            # the run publishes no verified total (adb50cbd57, 3c41e3499a).
             self.assertEqual(row['verified'], '0')
             self.assertEqual(row['compiled'], '1')
             self.assertEqual(row['compiler_cause'], '')
+            published = next(iter(csv.DictReader((p/'runs.csv').open())))
+            self.assertEqual(published['verified'], '')
+            self.assertEqual(published['definitions'], '1')
+            self.assertEqual(published['running_ebpf_from_boot'], '1')
             tiers.assert_called_once_with('aot')
 
     def test_supplied_rung_image_is_measured_without_rebuilding_its_mechanism(self):

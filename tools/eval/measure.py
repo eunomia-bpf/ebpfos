@@ -316,6 +316,13 @@ def definition_rows(definitions, compiled, tiers, causes, *, booted=False, live=
                    # tier/native/run status; a missing record stays unknown.
                    verified=int(all(r['normal_load_status'] == 'verified' for r in copies)) if normal_load else
                             int(tier == 'verified') if (booted or admitted) and tier != 'unknown' else '',
+                   # Whether the verifier answered at all for this body. The image
+                   # path loads every body with BPF_F_TRUSTED_KERNEL to obtain its
+                   # JIT image, so a trusted body there says nothing about the
+                   # verifier; its 0 must not become a verified total of 0
+                   # (adb50cbd57, 3c41e3499a). summary_rows reports the total only
+                   # when some body carries the verifier's own answer.
+                   verifier_evidence=bool(normal_load or ((booted or admitted) and tier == 'verified')),
                    live_replaceable=replaceable, live_cause=live_cause)
 
 
@@ -325,6 +332,12 @@ def summary_rows(rows, status):
             # An unrestored copy is not live-replaceable; the row's cause says why.
             # Blank until some copy was actually run live; then an unrestored copy counts 0.
             return sum(r[key] or 0 for r in rows) if any(r[key] != '' for r in rows) else ''
+        if key == 'verified' and not any(r.get('verifier_evidence') for r in rows):
+            # The verifier answered for no body in this run, so a sum of the
+            # per-body zeros would read as "the verifier refused all of them".
+            # An image-path run is exactly that case: every body is loaded with
+            # BPF_F_TRUSTED_KERNEL for its JIT image (adb50cbd57, 3c41e3499a).
+            return ''
         return sum(r[key] for r in rows) if rows and all(r[key] != '' for r in rows) else ''
     result = [dict(metric='definitions', cause='', value=len(rows) if rows else '', status=status)]
     for metric, column in [('compiled', 'compiled'), ('running_ebpf_from_boot', 'running_ebpf'),
