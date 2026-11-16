@@ -4242,3 +4242,21 @@ NumericAddress/ControlABI certificate or normal-verifier verdict follows.
 841 is queued after 839 for the existing production-base binding test,
 with driver reuse and an 8 GiB limit. No additional test node was added;
 the test's synthetic-contract scope remains as described above.
+
+842's focused trace actually receives 12 GiB and reproduces the failure.
+It records 179 successful clone/clone3 returns and 135 mappings sized for
+8 MiB thread stacks, despite `-j 2`. The terminal failure is an 8,392,704-byte
+MAP_STACK allocation returning ENOMEM; RSS/PSS stays below 1 GiB. Full raw
+trace: raw/kops-ud2-model-numeric-budget12-allocation-trace-20261116/threads.log.
+This is virtual-address/thread expansion, not an instruction-semantics
+rejection. The trace includes transient mappings, so their sizes are not
+summed as a peak address-space measurement.
+
+Lean 4.19's shipped CoreM/AddDecl/MutualDef sources expose Elab.async, which
+controls asynchronous declaration checks separately from the module pool.
+The existing runner now exposes that official scheduling option and records
+it in plan.json. The next check uses Elab.async=false while retaining two
+Lean threads, the parallel import pool and exactly the same 12 GiB cap.
+Statements, proof tactics and trust level are unchanged. This specifically
+tests the observed thread expansion rather than increasing memory again.
+The existing asynchronous behavior remains the default for other calls.
