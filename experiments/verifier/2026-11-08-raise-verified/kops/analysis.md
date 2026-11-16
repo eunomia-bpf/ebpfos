@@ -4094,3 +4094,11 @@ external existing NativeLinkRelocation module. Actual source ABI/frame
 witnesses, private-stack release, helper effects and C/BPF correspondence
 remain open. Its queued formal check follows this source commit; no Native
 or prepared input is written and no definition is relabelled.
+
+835 reaches the new numeric-value and width-write laws, but the complete
+module fails because a continued lambda in the final state-update expression
+needs parentheses under Lean's layout rules. Its error recovery prints a
+sorryAx for the unfinished third theorem; this is a failed check, not an
+admitted proof or a verified result. The ordered follow-up patch fixes that
+syntax, preserving the original failed log and all earlier model evidence.
+A complete fresh module check follows the corrective commit.

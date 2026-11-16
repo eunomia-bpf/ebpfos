@@ -1341,3 +1341,5 @@ and foreign staged/working report data while advancing the published pin.
 CORE/CONFIGS may use the repaired shared integrate_remote helper normally.
 The previous isolation application costs remain nginx 1.130637, Redis
 SET/GET 1.099860/1.094718, SQLite 1.018964; no new application ratio is claimed.
+
+KOPS 2026-11-16 11:14 UTC:835 formal check fails after46.168s at a layout error in the final relation theorem's state-update lambda. The recovery output includes sorryAx for that unfinished theorem; the module is NOT verified. Numeric materialization/width-write lemmas elaborate, but no whole-module or admission claim follows. Follow-up tracked patch adds explicit lambda parentheses; patch dry-run passes, then commit and fresh full-module check. No kernel/Native/prepared change, no rewrite of failed raw evidence.
