@@ -457,3 +457,18 @@ host C ABI. Neither the finite observations nor an address-only theorem
 establishs full object authority, all vector state or interrupt/concurrency
 behavior. Exact theorem axioms and actual-byte premise tables are retained in
 the same KOPS report; every whole-definition proof label remains trusted.
+
+The Source 740 UD2 follow-up records exception delivery separately from the
+faulting instruction and from Linux report/return behavior. Real KVM captures
+32 user SIGILL frames with unchanged fault PC, vector six, zero error and an
+RF bit added by delivery; fixture recovery happens after capture. Comparing
+unpopulated observer-only register slots initially produced false differences;
+the corrected observer compares all sixteen actual GPRs plus flags, modeled
+XMM0 and private stack. Universal conditional flag/PC algebra keeps an arbitrary
+returned report state, without assuming a callback returns or preserves the
+pre-fault state. All actual bug tables are writable; 2,661 initial once-warning
+sites can write DONE. Static WARNING metadata alone proves neither kernel
+return nor terminal behavior, and ELF mutability is not a runtime capability.
+The existing KOPS Source 740 report retains exact successful theorem axioms,
+actual PC32 binding premises, failed attempts and hardware scope; all labels
+remain trusted.

@@ -1144,3 +1144,17 @@ all-family attachment is unchanged; new source740-lea-address tables and logs
 are supplementary evidence. All guest/Source/kernel inputs remain actual
 c8d24aad1, not 43176632f8's newer parent pin 8630c440b. No KOPS Native/prepared
 writer, census-output dependency or whole-definition admission gain is added.
+
+KOPS 2026-11-16 03:20 UTC: 793 boots a real 2 GiB Native verification guest
+and captures 32 matching UD2 user fault frames (fault PC, #UD6, error0, SIGILL,
+delivery RF, all16 GPRs/flags/modeled XMM0/private stack). User signal recovery
+is fixture-only, not Linux WARN return. 797 checks universal conditional
+bug-flag/relative-address/final-PC algebra while retaining arbitrary returned
+report state and explicit callback/panic/exception obligations. 798 binds all
+5,508 actual UD2 PC32 metadata records: all tables writable, 2,661 initial
+WARN_ONCE records can store DONE. All3,203 owners remain trusted in proof scope.
+New source740-ud2-return-* and source740-ud2-fault-* supplement the current
+repaired all-family attachment; no ordinary tiers or six-number definition
+changes, and no prepared/Native/image writer. Actual Source/Native remains
+c8d24aad1, distinct from the parent pin8630c440b. 791/792/794/795 failures and
+796's never-started dependency remain honestly recorded and raw retained.
