@@ -150,7 +150,81 @@ def introduced_frame_traffic(before, after):
                 introduced_frame_loads=loads)
 
 
-def pressure_cohort(units, entries, codegen, out, allocator_variants=False, contract_btf=None):
+def symbolic_load_lifetimes(folder, out):
+    """Report symbolic-address def/use evidence before allocation, in parallel.
+
+    A single ordinary load use suggests an allocation hint worth testing.
+    This is not interference/liveness proof or permission for a JIT fold.
+    Physical-register definitions and non-symbolic immediates stay outside
+    this virtual-register diagnostic; the complete retained MIR stays raw.
+    """
+    with (folder/'pressure.csv').open() as stream:
+        cohort = list(csv.DictReader(stream))
+
+    def one(item):
+        path = folder/(item['unit']+'-'+item['variant']+'.pre-ra.json')
+        lines = json.loads(path.read_text()) or []
+        definitions, uses, symbols = collections.Counter(), collections.defaultdict(list), []
+        for index, line in enumerate(lines):
+            left, separator, right = line.partition(' = ')
+            for reg in re.findall(r'%(\d+)\b', left if separator else ''):
+                definitions[reg] += 1
+            for reg in re.findall(r'%(\d+)\b', right if separator else line):
+                uses[reg].append(index)
+            symbol = re.fullmatch(r'%(\d+):\w+ = LD_imm64 (@.*)', line)
+            if symbol:
+                symbols.append((symbol[1], symbol[2], index))
+        rows = []
+        for reg, symbol, definition in symbols:
+            indices = uses[reg]
+            use = lines[indices[0]] if len(indices)==1 else ''
+            # Retain the memory annotation in evidence while matching the
+            # instruction spelling, in both source and debug-stripped modes.
+            instruction = use.split(' :: ', 1)[0]
+            load = re.fullmatch(r'(?:undef )?%(\d+)(?:\.\w+)?(?::\w+)? = (LD[A-Z0-9]+) (?:killed )?%'+reg+r'(?::\w+)?, (-?\d+)(?:,.*)?', instruction)
+            rows.append(dict(unit=item['unit'], function=item['function'], variant=item['variant'],
+                address_vreg=reg, symbol=symbol, definition_index=definition,
+                definitions=definitions[reg], uses=len(indices),
+                single_definition_single_load=definitions[reg]==1 and bool(load),
+                load_opcode=load[2] if load else '', load_result_vreg=load[1] if load else '',
+                sole_use=use, input_mir=str(path)))
+        dump = (folder/(item['unit']+'-'+item['variant']+'.mir')).read_text()
+        physical = allocation_input(mir_body(dump, item['function'], 'After Virtual Register Rewriter')) or []
+        pairs = []
+        for index, line in enumerate(physical[:-1]):
+            address = re.fullmatch(r'\$r(\d+) = LD_imm64 (@[^,]+)(?:,.*)?', line)
+            if not address:
+                continue
+            load = re.fullmatch(r'\$[rw](\d+) = (LD[A-Z0-9]+) (?:killed )?\$r'+address[1]+r', (-?\d+)(?:\s+::.*|,.*)?', physical[index+1])
+            if load:
+                pairs.append(dict(unit=item['unit'], function=item['function'], variant=item['variant'],
+                    symbol=address[2], address_register=address[1], result_register=load[1],
+                    same_register=address[1]==load[1], load_opcode=load[2],
+                    materialization=line, load=physical[index+1]))
+        return rows, pairs
+
+    with ThreadPoolExecutor(max_workers=len(os.sched_getaffinity(0))) as pool:
+        groups = list(pool.map(one, cohort))
+    rows = [row for virtual, _ in groups for row in virtual]
+    pairs = [row for _, physical in groups for row in physical]
+    out.mkdir(parents=True, exist_ok=True)
+    (out/'symbolic-load-lifetimes.json').write_text(json.dumps(rows, indent=2)+'\n')
+    (out/'symbolic-load-physical.json').write_text(json.dumps(pairs, indent=2)+'\n')
+    summary = dict(input_folder=str(folder), definitions=len(cohort),
+                   symbolic_virtual_definitions=len(rows),
+                   single_definition_single_load=sum(row['single_definition_single_load'] for row in rows),
+                   adjacent_physical_pairs={variant:dict(
+                       pairs=sum(row['variant']==variant for row in pairs),
+                       same_register=sum(row['variant']==variant and row['same_register'] for row in pairs),
+                       distinct_register=sum(row['variant']==variant and not row['same_register'] for row in pairs))
+                       for variant in sorted({row['variant'] for row in cohort})},
+                   limits='Static retained MIR def/use spelling, not interference or CFG proof, allocator change, emitted fold or timing gain. No function selection or compiler admission changes.')
+    (out/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
+    print(json.dumps(summary))
+
+
+def pressure_cohort(units, entries, codegen, out, allocator_variants=False, contract_btf=None,
+                    scheduler_variants=False):
     """Inspect actual allocation on the compiler-derived chain, using one backend.
 
     The control uses LLVM's debug stripping to retain the ordinary register
@@ -174,6 +248,13 @@ def pressure_cohort(units, entries, codegen, out, allocator_variants=False, cont
         })
     if contract_btf:
         variants['declared-registers']=()
+    if scheduler_variants:
+        scheduling = ('--enable-misched=true', '--misched-regpressure=true')
+        variants.update({
+            'machine-pressure': scheduling,
+            'pressure-topdown': (*scheduling, '--misched-topdown=true'),
+            'pressure-bottomup': (*scheduling, '--misched-bottomup=true'),
+        })
 
     def one(item):
         row, variant = item
@@ -255,7 +336,7 @@ def pressure_cohort(units, entries, codegen, out, allocator_variants=False, cont
                        reference_loads=sum(paired[(r['unit'],'source-abi')]['frame_loads']
                            for r in rows if r['variant']==variant and r['pre_ra_equal']))
                        for variant in variants if variants[variant]},
-                   limits='MIR frame accesses include locals; debug-stripped control can change debug-derived contracts. Each allocator variant is compared with source-abi only on identical pre-allocation machine inputs; source-abi pre_ra_equal retains its reserved-control comparison. The declared-registers variant intentionally changes invocation scratch defs from supplied BTF fixture declarations, so its full totals are emission diagnostics, not an isolated allocator comparison or an installed-image result. Compile seconds include parallel contention. These are static per-definition metrics, not semantic execution or workload ratios.')
+                   limits='MIR frame accesses include locals; debug-stripped control can change debug-derived contracts. Each allocator variant is compared with source-abi only on identical pre-allocation machine inputs; source-abi pre_ra_equal retains its reserved-control comparison. Scheduler variants reuse the same source IR but may reorder pre-allocation instructions; their full totals are not isolated allocator comparisons. The declared-registers variant intentionally changes invocation scratch defs from supplied BTF fixture declarations, so its full totals are emission diagnostics, not an isolated allocator comparison or an installed-image result. Compile seconds include parallel contention. These are static per-definition metrics, not semantic execution or workload ratios.')
     (out/'pressure-summary.json').write_text(json.dumps(summary, indent=2)+'\n')
     print(json.dumps(summary))
     return 0 if all(row['complete'] for row in rows) else 1
@@ -271,17 +352,25 @@ def main():
                         help='package entries.json naming the chain')
     parser.add_argument('--out', type=Path)
     parser.add_argument('--units', type=Path, help='inspect register pressure in retained chain units')
+    parser.add_argument('--mir-folder', type=Path, help='report symbolic-address lifetimes from an existing pressure cohort')
     parser.add_argument('--contract-btf', type=Path,
                         help='also compile a declared-register comparison using this BTF fixture')
     parser.add_argument('--codegen', type=Path, help='the shared candidate compiler')
     parser.add_argument('--allocator-variants', action='store_true',
                         help='also compare upstream greedy spill splitting and wider bounded eviction')
+    parser.add_argument('--scheduler-variants', action='store_true',
+                        help='compare upstream pre-allocation pressure scheduling on the same source IR')
     args = parser.parse_args()
+    if args.mir_folder:
+        if not args.out:
+            parser.error('--mir-folder requires --out')
+        symbolic_load_lifetimes(args.mir_folder, args.out)
+        return
     if args.units:
         if not args.entries or not args.codegen or not args.out:
             parser.error('--units requires --entries, --codegen and --out')
         raise SystemExit(pressure_cohort(args.units, args.entries, args.codegen, args.out,
-                                        args.allocator_variants,args.contract_btf))
+                                        args.allocator_variants,args.contract_btf,args.scheduler_variants))
     if not args.native or not args.aot:
         parser.error('native and aot images are required without --units')
     read_chain(args.entries)

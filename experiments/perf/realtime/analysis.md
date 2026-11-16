@@ -605,7 +605,7 @@ fixed number of completed deadlines.
 
 Every arm records zero guest steal ticks but positive host vCPU runqueue wait.
 Summed waits over each marker window range 3633.165518–3735.121226 ms Native
-and3655.288823–3701.285384 ms compiled. All four thread spans retain their final
+and 3655.288823–3701.285384 ms compiled. All four thread spans retain their final
 sample. Host load1 maxima range 5.59–11.11 Native and 5.49–23.51 compiled;
 pair 4/5 compiled windows retain 22.96/23.51. Those global load values do not
 identify interference on a particular pinned CPU or explain a specific
@@ -645,3 +645,110 @@ Conclusion: the requested alternating baseline comparison and host record are
 complete. The compiled arm has the higher median paired maximum, while the
 largest cohort observation is on Native. Hard real-time behavior, causal
 maximum-path attribution and a scoped specialization gain remain unestablished.
+
+## Continuous trace capture and early-stop attribution, November 16
+
+Question: can the separate event-traced diagnostic retain its threshold event
+and kernel path instead of only the last few seconds of an overwritten ring?
+This repairs capture; the published ten alternating uninstrumented pairs and
+their 1.117464 paired maximum ratio / +561.5 us median gap stay unchanged.
+
+Source 123c4675e5 extends the existing shared tracefs helper with optional
+continuous gzip from trace_pipe. When tracing stops, the existing kernel's
+tracing_wait_pipe returns EOF after draining records; the reader is waited,
+with its status and per-CPU overrun/commit-overrun/dropped/read counts retained.
+There is no process kill or raw deletion. Guest collection adds its ordinary
+outer gzip, so the shared lazy parser handles both snapshot and nested-stream
+files. IRQ events remain raw; wakeup correlation skips their parsing work.
+
+The setup stays four vCPUs individually pinned to host CPUs 0–3, 4 GiB guest,
+priority 80, 1000 us period, the same stress-ng/PostgreSQL load and requested
+60 seconds. The pre-existing separate diagnostic's 10000 us breaktrace and
+tracemark settings also stay. Compression is an additional guest process in
+this instrumented diagnostic; its observations are not uninstrumented results.
+No kernel, base or image was built by this change.
+
+Two failed attempts remain visible in results.csv and raw:
+
+- 1153 / 123c4675e5 captures Native successfully, reader rc 0 and zero loss,
+  but rt-tests 2.11 writes unquoted -nan averages when two threads stop before
+  any sample. The JSON consumer fails. Raw cycles are 9/29/0/0; maximum
+  35345 us differs from the captured 13129 us marker. AOT never starts.
+- a581ac6639 preserves quoted strings while representing unquoted non-finite
+  averages as null, never zero. A direct control on 1153's real output yields
+  the two missing averages and preserves a quoted '-nan' string. 1154 captures
+  Native, then fails because Python 3.12 infers an integer mode from the outer
+  GzipFile. Its raw maximum is 178627 us, marker 14207 us; AOT never starts.
+  eb5b63a099 specifies rb explicitly. The shared checkout's later traceback
+  source-line rendering can show the edited line; 1154 actually loaded the
+  earlier a581ac6639 code. Both failed captures are recoverable through the
+  existing trace-report phase, with separately named recovered JSON outputs.
+
+Job 1155 requests and runs eb5b63a099 / kernel checkout 8630c440b1,
+11:38:58–11:41:36 UTC, and completes both real KVM arms. Reader rc, cyclictest
+rc and stress-ng rc are zero in both; PostgreSQL parses. Both clock receipts
+are tsc/tsc, and every vCPU has its own requested singleton host CPU.
+
+| Observation | Native | Compiled image |
+| --- | ---: | ---: |
+| Final cyclictest maximum, us | 16305 | 70293 |
+| Captured stop marker, us | 16305 | 31577 |
+| Timer deadline to expiry callback at marker, us | 16293.044 | 31534.171 |
+| Wakeup to scheduling at marker, us | 6 | 18 |
+| Thread cycle counts | 4 / 26 / 28 / 1 | 21 / 22 / 15 / 42 |
+| Matched wakeup/reschedule records | 55 | 97 |
+| Read trace events | 1072 | 1962 |
+| Overrun / commit overrun / dropped events | 0 / 0 / 0 | 0 / 0 / 0 |
+| Host load1 maximum | 25.31 | 24.99 |
+| Summed vCPU host runqueue wait, ms | 12496.712953 | 7276.702348 |
+| Guest steal fraction | 0 | 0 |
+
+Native's marked cycle is also its reported maximum. The adjacent wakeup
+stack at trace line 3333 is hrtimer_interrupt → __hrtimer_run_queues →
+hrtimer_wakeup → try_to_wake_up → ttwu_do_activate, reached from the APIC
+timer interrupt while PostgreSQL's interrupted context includes
+do_user_addr_fault. The image's marked cycle at line 6357 has the same
+wakeup chain; literal symbols include .__bpf_native_hrtimer_interrupt_0_1
+and .__bpf_native_try_to_wake_up_0_1. Its interrupted stress-ng-vm context
+includes .__bpf_native_kernel_init_pages_0_1, prep_new_page,
+get_page_from_freelist, .__bpf_native___alloc_frozen_pages_noprof_0_1 and
+.__bpf_native_handle_mm_fault_17_1. These are observed symbols, not a
+classification of every frame's compilation or verifier status.
+
+The largest part of each marked delay precedes expiry callback entry. The
+stack identifies where the wakeup occurred; it does not prove that the
+interrupted fault/allocation path caused that pre-callback delay. Deadline
+subtraction uses the timer's own now/softexpires clock fields; it does not
+subtract that absolute timer epoch from the mono trace timestamp. The image's
+70293 us final maximum is a different, unmarked cycle, so its kernel path
+remains unbound by this capture. Zero ring loss certifies neither continuous
+recording after the fixed stop nor coverage of other threads' final maxima.
+
+Host samples retain running jobs 1141 (configuration live), 1147 (composition)
+and 1155; process snapshots show two visible QEMU processes when sampled.
+Those snapshots are from this process namespace, not a node-wide exclusivity
+claim. Both arms record zero steal despite substantial, different host
+runqueue waits. Aggregate waits cannot be subtracted from individual maxima.
+They do not isolate a host scheduling interval from guest interrupt latency.
+The comparison continues on the same host and pinned CPUs with alternating
+arms and recorded contention; every tail stays. No idle-host assumption,
+post-hoc exclusion or revised benchmark definition is introduced.
+
+Both arm launch records agree on Native 5014528 bytes / mtime_ns
+1794824501581954769 and AOT 6566912 / 1794817713816019509. The Native install
+mtime advanced during CONFIGS's earlier work relative to job 1129; equal size
+and source revision are not a byte-identity claim across those jobs. This
+installed image predates the new register-contract lowering, so these timings
+supply no compiler-change speedup. The early-stopped diagnostic ratio 4.311132
+and gap +53988 us describe only these two final maxima. They replace neither
+the full-duration ten-pair result nor a production specialization result.
+
+Conclusion: continuous capture is validated with loss accounting and real
+threshold-cycle paths, including the Native diagnostic maximum. The compiled
+final maximum and the earlier ten-pair maxima still lack causal path binding;
+that limitation stays explicit. No hard real-time bound or scoped gain follows.
+The existing report phase produced the two arm rows and pair row in
+arms-streamed-trace-20261116.csv / pairs-streamed-trace-20261116.csv;
+streamed-trace-20261116.csv keeps marker/delay/loss/host observations separately.
+Raw remains under TREE/raw/realtime/20261116-isolation-1khz-streamed-trace*,
+with queue trials 1153–1155 and their failed/successful receipts preserved.
