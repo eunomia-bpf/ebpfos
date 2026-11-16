@@ -650,7 +650,7 @@ int main(void) {
     options.run.mkdir()
     selected = export.reload_plan(files, options)
     for i, entry in enumerate(selected['state']['objects'].values()):
-        entry['tier'] = ['verified','trusted','pipeline_bug','trusted','verified'][i]
+        entry['tier'] = ['verified','trusted','pipeline_bug','trusted','verified','trusted'][i]
     (options.run/'verdicts.json').write_text(json.dumps(selected['state']))
     assert export.reload_plan(files, options)['pending'] == []
     for entry in selected['state']['objects'].values():
