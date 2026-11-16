@@ -309,6 +309,8 @@ def collect_verification(raw, output, files):
         cause, instruction = verifier_failure(causal_log) if causal_log else ('', None)
         status = load.get('tier', 'incomplete')
         kind = classify(cause) if cause else 'no_diagnostic'
+        if status == 'budget_exceeded':
+            cause = log.strip()
         if status == 'rejected' and error in (-errno.ENOMEM, -errno.EMFILE, -errno.ENFILE, -errno.EIO, -errno.ENOENT):
             status = 'load_infrastructure'
         if status in ('pipeline_bug', 'diagnostic_pass'):
@@ -452,6 +454,8 @@ def export_units(files, args):
         load_option = ' '+str(args.load_jobs) if getattr(args, 'load_jobs', 1) != 1 else ''
         mode = (' --private-prototypes' if getattr(args, 'private_prototypes', False) else
                 ' --verify-only' if getattr(args, 'verify_only', False) else '')
+        if mode:
+            mode += ' --load-cpu-seconds '+str(getattr(args, 'load_cpu_seconds', 60))
         launch = '/image_export'+mode+' /image.tsv /output/objects'+load_option+' > /output/export.stdout 2> /output/export.stderr\necho $? > /output/export.rc\n/bin/busybox dmesg > /output/kernel.log\n'
         with tempfile.TemporaryDirectory(prefix='aot-a1-guest-', dir=os.environ.get('TMPDIR','/var/tmp')) as temporary:
             scratch = Path(temporary)
@@ -559,6 +563,8 @@ def main():
     parser.add_argument('--cpus', type=int, default=4)
     parser.add_argument('--load-jobs', type=int, default=1,
                         help='concurrent object loads inside each guest; 0 uses its online CPUs')
+    parser.add_argument('--load-cpu-seconds', type=int, default=60,
+                        help='verify-only CPU seconds per load; over-budget loads have no verdict; 0 disables')
     parser.add_argument('--timeout-seconds', type=int, default=600,
                         help='stop after this many seconds without console output')
     parser.add_argument('--constant-pools', type=Path,

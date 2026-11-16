@@ -16,6 +16,9 @@ static FILE *progress;
 /* A flag comparison loads the same compiled definition twice and needs the
  * emitted machine code from both, which no export otherwise keeps. */
 static bool dump_jited, dump_jited_pair;
+/* Offline verify-only scheduling budget; it never changes a program or the
+ * kernel verifier's limits. Waiting for the verifier lock costs no CPU. */
+static unsigned load_cpu_seconds = 60;
 
 /* CSV quoting preserves multiline verifier text without parsing it in C. */
 static void csv_text(FILE *file, const char *text)
@@ -132,7 +135,16 @@ static int join_part(FILE *output, const char *directory, const char *kind, size
  return error;
 }
 
-enum { EXPORT_MAX_WORKERS = 64, EXPORT_HUNG_SECONDS = 300 };
+enum { EXPORT_MAX_WORKERS = 64, EXPORT_HUNG_SECONDS = 300,
+       /* A verified definition's own verification took at most 22.0 s in the
+        * 2026-11-15 census (0 of 10,819 verified loads over 30 s, p99 0.08 s
+        * over 23,002 loads); the 32 loads past 60 s all ended refused or
+        * unfinished, and each held gigabytes of verifier state while it
+        * starved the loads beside it, the slowest reaching 1,021.7 s. A load
+        * still working past the budget is stopped and reported in its own
+        * class: the verifier had not answered, so it is neither verified nor
+        * refused. */
+       EXPORT_LOAD_BUDGET_SECONDS = 60 };
 
 /* Shared between the parent and its forked load workers. Each worker
  * publishes the object it is loading and when it started, so the parent can
@@ -142,6 +154,7 @@ struct export_work {
  _Atomic int result;
  _Atomic size_t current[EXPORT_MAX_WORKERS];
  _Atomic long since[EXPORT_MAX_WORKERS];
+ _Atomic long cpu_since[EXPORT_MAX_WORKERS];
  /* A load a stalled or killed worker lost is retried once, and the retry
   * reaches a verdict: an image-path object switches to the trusted tier without
   * another verification, and a verify-only object is verified again, because a
@@ -209,6 +222,7 @@ static void export_worker(struct export_work *work, unsigned slot, struct object
   FILE *timing = part_file(directory, "timing", index);
   if (!part_loads || !part_records || !timing) {atomic_store(&work->result, 1);break;}
   atomic_store(&work->since[slot], monotonic_seconds());
+  atomic_store(&work->cpu_since[slot], worker_cpu_ms(getpid()));
   atomic_store(&work->current[slot], index);
   if (load(units[index], directory, part_loads, part_records, diagnostic_arm, timing))
    atomic_store(&work->result, 1);
@@ -224,7 +238,8 @@ static void export_worker(struct export_work *work, unsigned slot, struct object
 /* A load that never returned, or whose worker died, is that object's failed
  * load, recorded like any other; the batch continues with the next object. */
 static void record_stopped_load(struct export_work *work, struct object *object, size_t index,
-                                const char *directory, unsigned diagnostic_arm, const char *reason)
+                                const char *directory, unsigned diagnostic_arm, const char *reason,
+                                bool budget)
 {
  FILE *part_loads = part_file(directory, "loads", index);
  FILE *part_records = part_file(directory, "objects", index);
@@ -232,17 +247,18 @@ static void record_stopped_load(struct export_work *work, struct object *object,
  if (part_loads) {
   for (size_t i = 0; i < count; i++) {
    if (entries[i].object != object) continue;
-   fprintf(part_loads, "%s,pipeline_bug,%d,0,entry-%zu,0,", entries[i].target, -ETIME, i);
+   fprintf(part_loads, "%s,%s,%d,0,entry-%zu,0,", entries[i].target,
+           budget ? "budget_exceeded" : "pipeline_bug", -ETIME, i);
    csv_text(part_loads, reason);
    if (diagnostic_arm) { fputc(',', part_loads); csv_text(part_loads, ""); }
-   fputs(",0,0\n", part_loads);
+   fprintf(part_loads, ",0,0,normal,%u,0\n", object->prototype_functions);
   }
   if (fclose(part_loads)) atomic_store(&work->result, 1);
  }
  if (part_records) fclose(part_records);
  if (timing) fclose(timing);
  atomic_fetch_add(&work->done, 1);
- atomic_store(&work->result, 1);
+ if (!budget) atomic_store(&work->result, 1);
  if (progress) fprintf(progress, "AOT load stopped %s: %s\n", object->path, reason);
 }
 
@@ -269,6 +285,7 @@ static int export_parallel(unsigned jobs, const char *directory, FILE *loads,
  atomic_init(&work->done, 0);
  for (unsigned slot = 0; slot < EXPORT_MAX_WORKERS; ++slot) {
   atomic_init(&work->current[slot], SIZE_MAX);atomic_init(&work->since[slot], 0);
+  atomic_init(&work->cpu_since[slot], 0);
  }
  size_t index = 0;
  for (struct object *object = objects; object; object = object->next) units[index++] = object;
@@ -287,8 +304,9 @@ static int export_parallel(unsigned jobs, const char *directory, FILE *loads,
 /* Reap workers. A worker that used no CPU on one object for
  * EXPORT_HUNG_SECONDS, or one that died while loading, loses only that
  * object: it is queued for one retry, the worker is stopped, and a
- * replacement takes its own slot. A load that keeps using CPU (a long
- * verification) runs to its end. A stopped worker that cannot leave the kernel
+ * replacement takes its own slot. Verify-only loads that exhaust their CPU
+ * budget receive a separate non-verdict row and are not retried. CPU-active
+ * loads otherwise run to their end. A stopped worker that cannot leave the kernel
  * is not waited for. Active loads are reported every minute so the console
  * stays live. Slots are reused for the whole batch: a guest with many lost
  * loads needs more replacements than the batch has concurrency, and capping
@@ -305,7 +323,7 @@ static int export_parallel(unsigned jobs, const char *directory, FILE *loads,
    while (slot < jobs && children[slot] != child) ++slot;
    if (slot == jobs) continue;
    size_t held = atomic_exchange(&work->current[slot], SIZE_MAX);
-   if (!stopped_at[slot]) {
+   if (!stopped_at[slot] || held != SIZE_MAX) {
     if (held != SIZE_MAX) {
      char reason[96];
      snprintf(reason, sizeof(reason), "load worker ended during this load (%s %d)",
@@ -328,11 +346,12 @@ static int export_parallel(unsigned jobs, const char *directory, FILE *loads,
       if (progress) fprintf(progress, "AOT load retried after worker loss %s: %s\n",
                             units[held]->path, reason);
      } else
-      record_stopped_load(work, units[held], held, directory, diagnostic_arm, reason);
+      record_stopped_load(work, units[held], held, directory, diagnostic_arm, reason, false);
      replace = 1;
     } else if (!WIFEXITED(status) || WEXITSTATUS(status)) atomic_store(&work->result, 1);
    }
    children[slot] = 0;
+   replace = 1;
   }
   unsigned active = 0;
   long now = monotonic_seconds();
@@ -344,15 +363,23 @@ static int export_parallel(unsigned jobs, const char *directory, FILE *loads,
    long used = worker_cpu_ms(children[slot]);
    if (used != cpu_ms[slot]) {cpu_ms[slot] = used;busy_at[slot] = now;}
    long since = atomic_load(&work->since[slot]);
+   long cpu_since = atomic_load(&work->cpu_since[slot]);
    if (held != SIZE_MAX && report && now - since >= 60)
     fprintf(progress, "AOT load active %s: %ld s, %ld ms CPU\n", units[held]->path, now - since, used);
    long idle = now - (busy_at[slot] > since ? busy_at[slot] : since);
-   if (held != SIZE_MAX && idle >= EXPORT_HUNG_SECONDS) {
+   bool budget = verification_only && load_cpu_seconds && cpu_since >= 0 &&
+                 used >= cpu_since && used - cpu_since >= (long)load_cpu_seconds * 1000;
+   if (held != SIZE_MAX && (budget || idle >= EXPORT_HUNG_SECONDS)) {
     char reason[96];
-    snprintf(reason, sizeof(reason), "load used no CPU for %d s", EXPORT_HUNG_SECONDS);
-    record_stopped_load(work, units[held], held, directory, diagnostic_arm, reason);
-    atomic_store(&work->current[slot], SIZE_MAX);
+    if (budget)
+     snprintf(reason, sizeof(reason), "load CPU budget exceeded: %u seconds", load_cpu_seconds);
+    else
+     snprintf(reason, sizeof(reason), "load used no CPU for %d s", EXPORT_HUNG_SECONDS);
+    /* Claim this still-active load before stopping its worker. If it already
+     * finished, its row is kept; a raced successor is recovered by the reaper. */
+    if (!atomic_compare_exchange_strong(&work->current[slot], &held, SIZE_MAX)) continue;
     kill(children[slot], SIGKILL);
+    record_stopped_load(work, units[held], held, directory, diagnostic_arm, reason, budget);
     stopped_at[slot] = now;
     replace = 1;
     continue;
@@ -375,10 +402,17 @@ static int export_parallel(unsigned jobs, const char *directory, FILE *loads,
      stopped_at[slot] = 0;cpu_ms[slot] = busy_at[slot] = now;
      ++active;
     }
-   } else if (!active) atomic_store(&work->result, 1);
+   }
   }
   if (report) fflush(progress);
-  if (!active) break;
+  if (!active) {
+   bool draining = false;
+   for (unsigned slot = 0; slot < jobs; ++slot)
+    draining |= children[slot] && stopped_at[slot] && now - stopped_at[slot] < 5;
+   if (draining) {usleep(20000);continue;}
+   if (pending) atomic_store(&work->result, 1);
+   break;
+  }
   /* A replacement is forked as soon as its slot frees, so the wait only has
    * to be short enough to notice: a lost load costs one poll, not a second. */
   if (!child) usleep(20000);
@@ -457,6 +491,9 @@ int main(int argc, char **argv)
 	 * census asks for, and the trusted load the image uses. */
 	if (argc > 1 && !strcmp(argv[1], "--dump-jited-pair")) {
 		verification_only = true;dump_jited = dump_jited_pair = true;--argc;++argv;
+	}
+	if (argc > 2 && !strcmp(argv[1], "--load-cpu-seconds")) {
+		load_cpu_seconds = strtoul(argv[2], NULL, 10);argc -= 2;argv += 2;
 	}
 	if (argc != 3 && argc != 4) {
 		fprintf(stderr, "usage: %s [--verify-only|--private-prototypes|--dump-jited|--dump-jited-pair] plan.tsv output-directory [load-jobs]\n", argv[0]);

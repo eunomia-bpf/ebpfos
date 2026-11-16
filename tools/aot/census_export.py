@@ -1,6 +1,7 @@
 """Admit and export a census in bounded build guests, then join its manifests."""
 import argparse
 import csv
+import io
 from collections import defaultdict
 from types import SimpleNamespace
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -82,8 +83,12 @@ def _run(args):
     pools = pool_labels(files, pools)
     plan = Path(files['image.tsv']).read_text().splitlines()
     verify_only = getattr(args, 'verify_only', False)
+    kernel = args.kernel_image.stat()
+    kernel_input = dict(path=str(args.kernel_image), mtime_ns=kernel.st_mtime_ns, size=kernel.st_size)
     if verify_only:
         write_if_changed(args.output/'kernel.config', args.config.read_text())
+        for name in ('receipt.json', 'accepted.json', 'entries.csv', 'progress.json'):
+            set_aside(args.output/name)
     native = None if verify_only else ELF(args.native, load_data=False)
     bodies = {}
     census_rows = []
@@ -122,6 +127,7 @@ def _run(args):
             command.extend(['--constant-pools', str(folder/'pools.json')])
         if verify_only:
             command.append('--verify-only')
+            command.extend(['--load-cpu-seconds', str(getattr(args, 'load_cpu_seconds', 60))])
             if getattr(args, 'private_prototypes', False):
                 command.append('--private-prototypes')
         persistent = not verify_only and getattr(args, 'verifier_inputs', None) is not None and not args.collect_only
@@ -140,7 +146,7 @@ def _run(args):
             write_if_changed(folder/'reload.json', json.dumps(incremental, indent=2)+'\n')
             command.extend(['--reload-plan', str(folder/'reload.json')])
         receipt_path = folder/'receipt.json'
-        identity = dict(command=list(command))
+        identity = dict(command=list(command), kernel_image=kernel_input)
         previous = json.loads(receipt_path.read_text()) if receipt_path.exists() else {}
         recorded = (folder/'objects/manifest.json').is_file() and (previous.get('returncode') == 0 or (
             # In a persistent tree, refused or stopped loads are the batch's
@@ -236,14 +242,8 @@ def _run(args):
                 with (args.run/log_name).open('a') as stream:
                     stream.write(str(error)+'\n')
                 results.append((label, args.output/label, 1, log_name))
-            # Report each batch as it lands: collection above prints only
-            # after every batch has finished, so a long export read like a
-            # hang for twenty minutes (2026-11-13).
-            print(f'{label} finished {len(results)} of {len(futures)}', flush=True)
-        results.sort(key=lambda result: result[0])
-        # Ordered collection retains deterministic native-alias selection.
-        for label, folder, rc, log_name in results:
             if verify_only:
+                _, folder, rc, log_name = results[-1]
                 path = folder/'objects/verifications.json'
                 if not path.is_file():
                     from tools.aot.export import collect_verification
@@ -252,6 +252,26 @@ def _run(args):
                 census_rows.extend(dict(row, batch=label) for row in json.loads(path.read_text()))
                 if rc:
                     failures.append(dict(batch=label, rc=rc, log=str(args.run/log_name)))
+                # Checkpoint only actual rows, without a final measurement
+                # receipt. Per-batch diagnostics already live beside them.
+                checkpoint = io.StringIO()
+                fields = [key for key in census_rows[0] if key != 'diagnostic'] if census_rows else ['object', 'status']
+                writer = csv.DictWriter(checkpoint, fields, lineterminator='\n', extrasaction='ignore')
+                writer.writeheader()
+                writer.writerows(sorted(({key: value for key, value in row.items() if key != 'diagnostic'}
+                                         for row in census_rows), key=lambda row: (row['batch'], row['object'], row['program'])))
+                write_if_changed(args.output/'entries.csv', checkpoint.getvalue())
+                write_if_changed(args.output/'progress.json', json.dumps(dict(
+                    complete=False, completed_batches=sorted(result[0] for result in results),
+                    planned_batches=len(futures), rows=len(census_rows), kernel_image=kernel_input), indent=2)+'\n')
+            # Report each batch as it lands: collection above prints only
+            # after every batch has finished, so a long export read like a
+            # hang for twenty minutes (2026-11-13).
+            print(f'{label} finished {len(results)} of {len(futures)}', flush=True)
+        results.sort(key=lambda result: result[0])
+        # Ordered collection retains deterministic native-alias selection.
+        for label, folder, rc, log_name in results:
+            if verify_only:
                 print(label, 'census collected', flush=True)
                 continue
             partial = rc and all((folder/'objects'/name).is_file()
@@ -309,6 +329,9 @@ def _run(args):
             summarize_verification(args.output, census_rows, getattr(args, 'previous_census', None),
                                    getattr(args, 'baseline_manifest', None))
         write_if_changed(args.output/'transport-failures.json', json.dumps(failures, indent=2)+'\n')
+        write_if_changed(args.output/'progress.json', json.dumps(dict(
+            complete=not failures, completed_batches=sorted(result[0] for result in results),
+            planned_batches=len(futures), rows=len(census_rows), kernel_image=kernel_input), indent=2)+'\n')
         return failures
     write_if_changed(args.output/'transport-failures.json', json.dumps(failures, indent=2)+'\n')
     write_if_changed(manifest, json.dumps(list(manifests.values()), indent=2)+'\n')
@@ -364,7 +387,7 @@ def summarize_verification(output, rows, previous=None, baseline_manifest=None):
     (output/'accepted.json').write_text(json.dumps([
         {key: row[key] for key in ('object', 'program', 'function', 'bodies')} for row in accepted], indent=2)+'\n')
     (output/'diagnostics.json').write_text(json.dumps(rows, indent=2)+'\n')
-    for status in ('incomplete', 'load_infrastructure'):
+    for status in ('incomplete', 'load_infrastructure', 'budget_exceeded'):
         (output/(status+'.json')).write_text(json.dumps(
             [row for row in rows if row['status'] == status], indent=2)+'\n')
     old = json.loads((previous/'accepted.json').read_text()) if previous else []
@@ -460,7 +483,9 @@ def summarize_private_prototypes(output, rows, control=None):
 def write_if_changed(path, text):
     """Keep an unchanged batch input and its time, as make needs."""
     if not path.is_file() or path.read_text() != text:
-        path.write_text(text)
+        temporary = path.with_name(path.name+'.new')
+        temporary.write_text(text)
+        temporary.replace(path)
 
 
 def main():
@@ -477,6 +502,8 @@ def main():
     parser.add_argument('--cpus', type=int, default=4)
     parser.add_argument('--load-jobs', type=int, default=0,
                         help='concurrent object loads per guest; 0 uses its online CPUs')
+    parser.add_argument('--load-cpu-seconds', type=int, default=60,
+                        help='verify-only CPU seconds per load; budget_exceeded is not a verdict; 0 disables')
     parser.add_argument('--timeout-seconds', type=int, default=600,
                         help='stop after this many seconds without console output')
     parser.add_argument('--verify-only', action='store_true', help='fresh normal-verifier census of every prepared entry')

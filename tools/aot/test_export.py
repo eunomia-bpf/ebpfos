@@ -408,12 +408,24 @@ def test_export_cli_forwards_inputs_to_shared_guest_transport(tmp_path, monkeypa
 #include <string.h>
 struct bpf_prog_aux { void *native_image, *extable; int *poke_tab; size_t size_poke_tab; };
 struct bpf_prog { size_t len; struct bpf_prog_aux *aux; };
+/* The spliced region also allocates the entry bitmap the JIT collects entry
+ * points in; it is one more counted allocation, freed in the same region's
+ * cleanup. */
+static struct { unsigned long *entries; } aot;
 static int calls, fail_at, allocated, released, native_released;
 static int source_native, request_native, source_poke;
 static void *allocate(size_t n) {
  if (++calls == fail_at) return NULL;
  void *p = malloc(n); assert(p); ++allocated; return p;
 }
+/* The entry bitmap's own failure is recoverable (the region keeps its two
+ * instructions), so it holds no failure slot: this exercises the request
+ * allocations that do jump to cleanup. */
+static void *bitmap_zalloc(unsigned long n, int flags) {
+ void *p = calloc(n/64+1, sizeof(unsigned long)); assert(p); ++allocated; return p;
+}
+static void set_bit(int bit, unsigned long *p) { p[bit/64] |= 1UL << (bit%64); }
+#define bitmap_free kfree
 static void *kmemdup(const void *p, size_t n, int flags) {
  void *q = allocate(n); if (q) memcpy(q, p, n); return q;
 }
@@ -437,11 +449,12 @@ static void exercise(int failure, int has_pokes) {
  struct bpf_prog *source=&original_prog, *prog=NULL;
  struct bpf_prog_aux *aux=NULL;
  int *addrs=NULL; void *image=NULL;
- calls=allocated=released=native_released=0; fail_at=failure;
+ calls=allocated=released=native_released=0; fail_at=failure; aot.entries=NULL;
 ''' + setup + r'''
  assert(!aux->native_image && !aux->extable);
  aux->native_image = &request_native;
 ''' + cleanup + r'''
+ bitmap_free(aot.entries);
  assert(allocated == released);
  assert(native_released == (failure == 0));
  assert(original.native_image == &source_native && original.poke_tab == &source_poke);
@@ -510,12 +523,12 @@ int main(void) {
     import csv, gzip, io
     from types import SimpleNamespace
     from tools.aot.census_export import summarize_verification
-    plan.write_text(''.join(f'source{i}.o\troot\troot{i}\tauto\t-\n' for i in range(5)))
-    files = {'source'+str(i)+'.o': str(obj) for i in range(5)} | {'image.tsv': str(plan)}
+    plan.write_text(''.join(f'source{i}.o\troot\troot{i}\tauto\t-\n' for i in range(6)))
+    files = {'source'+str(i)+'.o': str(obj) for i in range(6)} | {'image.tsv': str(plan)}
     (tmp_path/'files.json').write_text(json.dumps(files))
     census_rc = [0]
     def census_guest(scratch, capture, image, supplied, launch, *args, **kwargs):
-        assert '/image_export --verify-only /image.tsv' in launch
+        assert '/image_export --verify-only --load-cpu-seconds 60 /image.tsv' in launch
         raw = capture/'run/objects';raw.mkdir(parents=True)
         (raw.parent/'export.rc.gz').write_bytes(gzip.compress(b'%d\n' % census_rc[0]))
         table = io.StringIO()
@@ -523,7 +536,8 @@ int main(void) {
         writer = csv.DictWriter(table, fields, lineterminator='\n');writer.writeheader()
         for i, (tier, code, log) in enumerate([
                 ('verified', 0, ''), ('rejected', -13, "R1 invalid mem access 'scalar'"),
-                ('rejected', -28, 'truncated'), ('load_infrastructure', -2, '')]):
+                ('rejected', -28, 'truncated'), ('load_infrastructure', -2, ''),
+                ('budget_exceeded', -62, 'load CPU budget exceeded: 60 seconds')]):
             writer.writerow(dict(function='root'+str(i),tier=tier,load_error=code,verified_error=code,
                                  program='entry-'+str(i),verifier_log_level=4,rejection=log,bodies=1))
         (raw/'loads.csv.gz').write_bytes(gzip.compress(table.getvalue().encode()))
@@ -536,11 +550,13 @@ int main(void) {
     monkeypatch.setattr(sys, 'argv', argv+['--verify-only'])
     export.main()
     rows = json.loads((tmp_path/'out/verifications.json').read_text())
-    assert [row['status'] for row in rows] == ['verified','rejected','incomplete','load_infrastructure','incomplete']
+    assert [row['status'] for row in rows] == ['verified','rejected','incomplete','load_infrastructure','budget_exceeded','incomplete']
+    assert rows[4]['first_error_class'] == 'budget_exceeded'
+    assert rows[4]['first_diagnostic'] == 'load CPU budget exceeded: 60 seconds'
     assert rows[1]['first_error_class'] == 'pointer_provenance'
     assert rows[0]['caller_context_calls'] is None
     assert rows[0]['source_invariant_metadata'] is False
-    assert rows[2]['log_truncated'] and rows[4]['body_count_source'] == 'prepared_elf'
+    assert rows[2]['log_truncated'] and rows[5]['body_count_source'] == 'prepared_elf'
     assert not (tmp_path/'out/manifest.json').exists()
     # A batch whose guest lost a load must not read as complete: its rc reaches
     # the caller, so census_export reruns it instead of reusing a short plan.
@@ -566,7 +582,7 @@ int main(void) {
     assert targets['tcp_sendmsg']['tier'] == 'unobserved'
 
     receipt = json.loads((tmp_path/'out/receipt.json').read_text())
-    assert receipt['entry_programs'] == 5 and receipt['verified_entry_programs'] == receipt['verified_bodies'] == 1
+    assert receipt['entry_programs'] == 6 and receipt['verified_entry_programs'] == receipt['verified_bodies'] == 1
     assert receipt['configuration_file'] == 'kernel.config'
     assert receipt['verified_target_functions'] == 1 and receipt['target_functions'] == 25
     assert receipt['bodies_note'] == 'includes private subprogram copies'

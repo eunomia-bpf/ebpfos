@@ -1550,6 +1550,24 @@ def test_verify_only_census_reruns_only_the_batches_that_lost_their_guest(tmp_pa
         with pytest.raises(RuntimeError, match='receipt.json'):
             census_export.run(SimpleNamespace(**options))
         assert sorted(submitted) == ['batch-000', 'batch-001', 'batch-002', 'batch-003']
+
+        # Stop at the first durable batch checkpoint, before the final join.
+        # Its actual rows survive without publishing a completed receipt.
+        interrupted = dict(options, output=tmp_path/'interrupted', run=tmp_path/'interrupted-logs')
+        write = census_export.write_if_changed
+        def stop_after_checkpoint(path, text):
+            write(path, text)
+            if path == interrupted['output']/'progress.json':
+                assert not (path.parent/'receipt.json').exists()
+                assert len(list(csv.DictReader((path.parent/'entries.csv').open()))) == 1
+                raise KeyboardInterrupt
+        with monkeypatch.context() as stopped:
+            stopped.setattr(census_export, 'write_if_changed', stop_after_checkpoint)
+            with pytest.raises(KeyboardInterrupt):
+                census_export.run(SimpleNamespace(**interrupted))
+        progress = json.loads((interrupted['output']/'progress.json').read_text())
+        assert not progress['complete'] and progress['rows'] == 1
+        assert progress['planned_batches'] == 4
         lost = json.loads((options['output']/'transport-failures.json').read_text())
         assert [row['batch'] for row in lost] == ['batch-001']
         submitted.clear()

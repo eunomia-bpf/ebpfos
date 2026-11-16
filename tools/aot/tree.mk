@@ -35,6 +35,7 @@ CENSUS_MEMORY_MIB ?= 6144
 # with one (job 742, same batch). Four is what the guest held: three
 # concurrent loads left a heavy definition at full CPU until its own verdict.
 CENSUS_LOAD_JOBS ?= 4
+CENSUS_LOAD_CPU_SECONDS ?= 60
 JOBS ?= 16
 # The rung and its workload; the recipe depends on both (audit 2026-11-07 F28).
 # The tree's own recipe records the configuration it holds, and the measurement
@@ -356,6 +357,7 @@ verified-census: verified-inputs
 	  --driver $(IN)/exporter/image_export --kernel-image $(IN)/native.bzImage \
 	  --run $$census/guests --output $$census \
 	  --jobs $(JOBS) --memory-mib $(CENSUS_MEMORY_MIB) --load-jobs $(CENSUS_LOAD_JOBS) \
+	  --load-cpu-seconds $(CENSUS_LOAD_CPU_SECONDS) \
 	  --native $(IN)/native.o --objtool $(T)/build/tools/objtool/objtool \
 	  --config $(T)/kernel.config --source-config $(T)/kernel.config \
 	  --baseline-manifest $(IN)/export/manifest.json \
@@ -373,7 +375,8 @@ verified-memory-controls:
 
 verified-worker-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) \
-	  tools/aot/test_export.py::test_export_cli_forwards_inputs_to_shared_guest_transport
+	  tools/aot/test_export.py::test_export_cli_forwards_inputs_to_shared_guest_transport \
+	  tools/aot/test_census.py::test_verify_only_census_reruns_only_the_batches_that_lost_their_guest
 
 # Re-run one retained census batch through the current loader and report how
 # many of its planned entries reached a verdict. A batch that lost loads to the
@@ -381,6 +384,9 @@ verified-worker-controls:
 verified-batch-control: $(IN)/exporter/image_export
 	@test -n "$(CENSUS)" && test -n "$(BATCH)" || { echo "set CENSUS=<census dir> BATCH=<label>"; exit 2; }
 	$(PYTHON) -m tools.aot.batch_control --census $(CENSUS) --batch $(BATCH) \
+	  --memory-mib $(CENSUS_MEMORY_MIB) --load-jobs $(CENSUS_LOAD_JOBS) \
+	  --load-cpu-seconds $(CENSUS_LOAD_CPU_SECONDS) \
+	  $(if $(BATCH_PLAN),--plan $(BATCH_PLAN)) $(if $(BATCH_BASELINE),--baseline $(BATCH_BASELINE)) \
 	  --output $(RAW)/verified-batch-control-$(BATCH)-$$(date -u +%Y%m%dT%H%M%SZ)
 
 .PHONY: verified-aot-lifetime
