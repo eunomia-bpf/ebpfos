@@ -417,3 +417,59 @@ real-time objective and causal attribution remain open. ROS 2 execution
 under interference on the new timer configuration is queued; historical
 250 Hz diagnostics remain separate. Configuration and host constraints
 stay explicit.
+
+## Host-contention evidence, November 16
+
+Question: do the second-scale tails belong to guest kernel execution, or to
+a guest that cannot obtain host CPU time? The completed ten-pair cohort did
+not record guest steal counters or the pinned vCPU threads' host runqueue
+wait. Its Native tails alone prevent assigning the difference to compiled
+kernel paths. Those missing observations cannot be reconstructed as zeros.
+
+The existing execute path now records guest /proc/stat at the same timed
+start/end markers in cyclictest and ROS 2 runs. Host observations every second
+retain wall/monotonic times, load averages, CPU pressure, per-CPU counters,
+actual thread affinity and each pinned vCPU's schedstat. Every fifth sample
+and the final one retain process IDs/names/CPU use and running queue job IDs.
+No process arguments, environments or credentials are read. The visible
+process namespace may omit other host workloads, including Kata/CI guests;
+these observations do not certify exclusive host CPUs. The observer's own
+cost is part of both arms and is kept separate from the older cohort.
+
+Setup: job 1116 booted the installed minimal configuration's Native base,
+four vCPUs individually pinned to CPUs 0–3, 4 GiB, for a two-second sleep
+between the same markers. This is a collector diagnostic, not a control-loop
+or application benchmark. No new image/base/kernel was built. Actual source
+was 6d6f3e8e6c. Read-only contention-report at 71f8ba81ed derives the preserved
+host thread intervals after a fast guest exit made its last sample unreadable.
+The original summary and all raw observations remain.
+
+| Guest marker interval | Host samples | Highest 1-minute load | Guest steal | Readable scheduling span | Sum of four vCPU runqueue waits |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Two-second sleep | 3 | 11.41 | 0 ticks | 1.373077 seconds | 13.532437 ms |
+
+Four other QEMU process IDs are visible with the pilot, and queue job 1104
+is running its minimal-configuration census. All four vCPU threads retain
+readable counter deltas over the stated partial span. The final sample
+reports the vanished threads explicitly; the summary uses the last readable
+sample for each and states its offset and covered span. Summed thread waits
+are neither a single control-loop delay nor a value to subtract from a
+maximum. Zero guest steal alongside positive host runqueue waits illustrates
+why either counter alone is insufficient. contention-results.csv holds this
+finished collector proof. Raw stays at its recorded tree path.
+
+Comparison decision: retain the approved ten alternating 60-second pairs,
+identical CPU mappings 0–3 and unchanged cyclictest/stress-ng/PostgreSQL
+settings. Queue them behind the isolation restore in the heavy group so a
+configuration producer cannot replace either denominator during the cohort.
+Attach each arm's observed load, guest steal and vCPU scheduling span to each
+pair, and retain all tails. Compare host scheduling evidence alongside each
+pair before interpreting its gap; no automatic rejection threshold, trimming,
+or latency subtraction is added. A pair whose host exposure differs remains
+an observed shared-host comparison with that limitation. Aggregate counters
+cannot identify which cyclictest maximum was delayed on the host. The
+separate event trace and its host timeline are needed for any specific
+kernel-path attribution; a frozen trace may still have stopped after an
+already delayed guest resumed. Existing queued trace and ROS 2 diagnostics
+consume this same recorder. Their results and the fresh ten pairs remain
+pending the isolation output, so the earlier ratio 2.259116 is unchanged.
