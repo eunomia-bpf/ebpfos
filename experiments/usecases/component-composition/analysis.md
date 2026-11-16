@@ -3968,7 +3968,7 @@ re-confirms that adding a fourth component does not disturb them.
 | the network path runs in both scopes, witnessed | `agent-net7-20261113b`: the witness fired in **all 18 phases**, the 526-byte variant 3 of 3 on the left and the 522-byte image body 3 of 3 on the right | done |
 | deferred work carried across switches | job 714 on the **four-component** pair: `deferred_inconsistency` **16 of 16** and `deferred_crossed_switch` **16 of 16** — queued before the switch, completed after, in the probe's own clock. Job 695's 18 of 18 over three rounds remains the under-load statement on the three-component pair | **done** |
 | each scope's correctness (LTP, syscalls) | **on the four-component pair**: LTP (job 717, `linked 4` / `restored 4` per round) 2,996 rows with **0 outcome changes**, the 14 `failed` rows being one case (`fcntl18`) that fails on Native too. Selftests (job 728, same pair) 750 rows over three passes: **123 of 125 binaries hold the same outcome in every pass and both scopes**; the two that move (`ipc__msgque` skipped→failed in left, `pidfd__pidfd_autoreap_test` failed→passed in left and in right) move in both directions and not with the publication, and both were already unstable in the three-component run. Stated as stability for the remaining 123, **not** as zero selftest change. **Corpus scope**: the 214 LTP cases are file/descriptor families with no socket case, so `filemap_get_entry` is measured strongly, `alloc_pid` weakly, and `inet_hash_connect`/`loop_add` rest on the witness runs. Flat, uncomposed: 214 of 214, 0 differences (`ltp-20261113c`). **The two halves are on different images**: LTP 717 at 13:03 is the pre-15:13 build and selftests 728 at 15:59 the rebuilt one, so the row is not one boot's result for both corpora. | **done, two images** |
-| composed performance against Native, paired | **primary: job 716, a normal boot of the pre-15:13 artifact** (8 ABBA pairs): **8 of 10 modes** lie in the ratio band 0.9949–1.0019, and — a different set of nine — have `ratio_cv` ≤ 0.069, the ninth being `kv` at 1.0419; the two outside the band are `kv` and `file-fault` (0.9854, cv 1.235); **cross-check: job 758 on the current artifact with `rodata=off`** (12 pairs): 9 of 10 at 0.9941–1.0033 with `ratio_cv` ≤ **0.044** (there the two sets coincide — the nine in the band are the nine with the tightest spread), `file-fault` the only one above the bar in either run. The cross-check is a composed-vs-control contrast **for that condition**; it does not extrapolate to a normal protected boot, because a common boot parameter subtracts an additive effect and not a publication × write-protection interaction — including the three paths the variants change (`getpid`, `file-stat`/`file-write`, `socket`); `kv` 1.0419, the same shape 682 measured at 1.0502 on three families. `file-fault` has **no defensible number at any host condition**: 682 10.2638, 692 a 0.9957 median with `ratio_max` 22.2756, 716 a 0.9854 median with `ratio_max` 7.5645 — the same pathology in all three, named as unresolved with no ratio quoted | **done** |
+| composed performance against Native, paired | **The published arm of every composed-cost run before 2026-11-16 had no publication live** (`composed.py` staged no `image-link`: job 716, 758 and 1187 all log `/image-link: not found` and `publish 0.00 s`), so those ratios are two arms of the same image, not composition cost — the harness is fixed and job 1199 re-measures it; see "Composed cost" in the refresh section. **primary: job 716, a normal boot of the pre-15:13 artifact** (8 ABBA pairs): **8 of 10 modes** lie in the ratio band 0.9949–1.0019, and — a different set of nine — have `ratio_cv` ≤ 0.069, the ninth being `kv` at 1.0419; the two outside the band are `kv` and `file-fault` (0.9854, cv 1.235); **cross-check: job 758 on the current artifact with `rodata=off`** (12 pairs): 9 of 10 at 0.9941–1.0033 with `ratio_cv` ≤ **0.044** (there the two sets coincide — the nine in the band are the nine with the tightest spread), `file-fault` the only one above the bar in either run. The cross-check is a composed-vs-control contrast **for that condition**; it does not extrapolate to a normal protected boot, because a common boot parameter subtracts an additive effect and not a publication × write-protection interaction — including the three paths the variants change (`getpid`, `file-stat`/`file-write`, `socket`); `kv` 1.0419, the same shape 682 measured at 1.0502 on three families. `file-fault` has **no defensible number at any host condition**: 682 10.2638, 692 a 0.9957 median with `ratio_max` 22.2756, 716 a 0.9854 median with `ratio_max` 7.5645 — the same pathology in all three, named as unresolved with no ratio quoted | **done** |
 
 Two items to carry with the claim — the first is a measured limit rather than
 an open question, the second is now closed — stated here rather than left in the
@@ -6918,6 +6918,40 @@ moves with the publication, so the statement stays "stability for the remaining
 ### Composed cost
 
 `composed-perf-refresh-20261116` was queued as job 1150 with a dependency on
-1147; 1147's exit 1 made it `DependencyFailed` and it never ran. It is requeued
-as **job 1187** (`composed-perf-refresh2-20261116`, 8 ABBA pairs); its row is
-added here when it lands.
+1147; 1147's exit 1 made it `DependencyFailed` and it never ran. It ran twice
+after that: **job 1187** (`composed-perf-refresh2-20261116`, 8 ABBA pairs,
+`composed.csv`) and then **job 1199** once a harness defect found in 1187 was
+fixed.
+
+**The defect, and what it means for the earlier cost numbers.** `composed.py`
+never staged `image-link` into the guest, and its published arm gave the loader
+no command to hold, so in every one of its runs the loader exited at once: the
+guest log of jobs 716, 758 and 1187 all carry `/init: line 48: /image-link:
+not found`, every `publish` in `switches.csv` reads 0.00 s, and the "published"
+arm measured the image with nothing published. So the cost table's published
+arm is a second control arm; the numbers are still a valid statement about this
+image's own stability, and no longer a statement about composition cost. Both
+halves are now fixed — the loader is staged, and the arm holds it live across
+the window (`-- $bb sh -c "while [ ! -f /output/unpub-<n> ] …"`), with
+`publish` stamped when the loader prints `linked`, not when the shell spawns it.
+
+Job 1187's `composed.csv`, for the record, is that second-control-arm reading:
+
+| mode | control ns | published ns | ratio | cv | pairs |
+|---|---:|---:|---:|---:|---:|
+| getpid | 81.8 | 81.8 | 1.0010 | 0.013 | 8 |
+| read | 2,679.6 | 2,678.6 | 0.9983 | 0.003 | 8 |
+| write | 119.6 | 119.7 | 0.9993 | 0.006 | 8 |
+| pipe | 386.6 | 386.0 | 0.9996 | 0.009 | 8 |
+| socket | 818.9 | 815.2 | 0.9982 | 0.004 | 8 |
+| mmap | 201,700.3 | 201,079.1 | 0.9996 | 0.008 | 8 |
+| file-write | 206.9 | 207.8 | 1.0041 | 0.020 | 8 |
+| file-stat | 508.1 | 507.3 | 0.9985 | 0.006 | 8 |
+| file-fault | 1,288.3 | 1,239.6 | 0.9565 | 0.066 | 8 |
+| kv | 9,324.9 | 9,345.3 | 1.0003 | 0.017 | 8 |
+
+Nine of ten modes lie within 0.9982–1.0041 with `cv` ≤ 0.020; `file-fault` is
+the exception at 0.9565 / cv 0.066, the same mode that was outside the band in
+jobs 716 and 758. **That is repeatability of an arm against another arm of the
+same image**, which is what the ratio of two control arms measures. Job 1199
+gives the composed cost itself.
