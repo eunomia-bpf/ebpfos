@@ -1,0 +1,146 @@
+function,before,after,first_diagnostic
+native_read_msr.262,rejected,verified,no terminating verifier diagnostic
+intel_set_tfa,rejected,verified,no terminating verifier diagnostic
+p4_pmu_disable_all,rejected,verified,no terminating verifier diagnostic
+p6_pmu_enable_event,rejected,verified,no terminating verifier diagnostic
+zhaoxin_pmu_disable_event,rejected,verified,no terminating verifier diagnostic
+stop_one_cpu_nowait,rejected,verified,no terminating verifier diagnostic
+wrmsrq,rejected,verified,no terminating verifier diagnostic
+arch_stack_walk_reliable,rejected,verified,no terminating verifier diagnostic
+copy_mnt_idmap,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+amd_pmu_v2_enable_event,rejected,verified,no terminating verifier diagnostic
+amd_pmu_cpu_starting,rejected,rejected,same insn cannot be used with different pointers
+amd_pmu_lbr_enable_all,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+intel_pmu_nhm_enable_all,rejected,verified,no terminating verifier diagnostic
+intel_tfa_pmu_enable_all,rejected,verified,no terminating verifier diagnostic
+p6_pmu_disable_event,rejected,verified,no terminating verifier diagnostic
+pt_config_buffer,rejected,rejected,math between untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+reload_ucode_amd,rejected,verified,no terminating verifier diagnostic
+arch_memremap_wb,rejected,verified,no terminating verifier diagnostic
+pat_cpu_init,rejected,verified,no terminating verifier diagnostic
+__bpf_strncasecmp,rejected,rejected,"invalid access to memory, mem_size=1 off=1 size=1"
+x86_fsbase_write_cpu,rejected,verified,no terminating verifier diagnostic
+execmem_vmalloc,rejected,verified,no terminating verifier diagnostic
+amd_pmu_lbr_read,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+intel_pmu_save_and_restart,rejected,verified,no terminating verifier diagnostic
+__x86_pmu_enable_event.428,rejected,verified,no terminating verifier diagnostic
+intel_pmu_arch_lbr_restore,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+x86_pmu_disable_all,rejected,verified,no terminating verifier diagnostic
+amd_pmu_test_overflow_topbit,rejected,verified,no terminating verifier diagnostic
+__intel_pmu_enable_all,rejected,verified,no terminating verifier diagnostic
+native_read_msr.597,rejected,verified,no terminating verifier diagnostic
+arch_bpf_stack_walk,rejected,verified,no terminating verifier diagnostic
+platform_device_add_resources,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+x86_pmu_enable_all,rejected,verified,no terminating verifier diagnostic
+perf_ibs_event_update,rejected,verified,no terminating verifier diagnostic
+intel_pmu_handle_irq,rejected,verified,no terminating verifier diagnostic
+knc_pmu_disable_event,rejected,verified,no terminating verifier diagnostic
+p4_pmu_init,rejected,verified,no terminating verifier diagnostic
+zhaoxin_pmu_enable_all,rejected,verified,no terminating verifier diagnostic
+copy_from_kernel_nofault,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+vmalloc_noprof,rejected,verified,no terminating verifier diagnostic
+iomap_iter,rejected,rejected,same insn cannot be used with different pointers
+msr_set_bit,rejected,verified,no terminating verifier diagnostic
+read_current_timer,rejected,verified,no terminating verifier diagnostic
+__x86_pmu_enable_event,rejected,verified,no terminating verifier diagnostic
+amd_pmu_v2_enable_all,rejected,verified,no terminating verifier diagnostic
+msr_event_update,rejected,verified,no terminating verifier diagnostic
+intel_pmu_enable_all,rejected,verified,no terminating verifier diagnostic
+pt_event_start,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+zhaoxin_pmu_enable_event,rejected,verified,no terminating verifier diagnostic
+mwait_play_dead,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+ioremap_wt,rejected,verified,no terminating verifier diagnostic
+early_ioremap_pmd,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__schedule,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+native_read_msr_safe,rejected,verified,no terminating verifier diagnostic
+dup_iter,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+__rdmsr_safe_on_cpu,rejected,verified,no terminating verifier diagnostic
+msr_clear_bit,rejected,verified,no terminating verifier diagnostic
+msix_capability_init,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+amd_pmu_v2_handle_irq,rejected,verified,no terminating verifier diagnostic
+tsc_read_refs,rejected,verified,no terminating verifier diagnostic
+bsp_init_amd,rejected,verified,no terminating verifier diagnostic
+find_patch,rejected,rejected,"R1 unbounded memory access, make sure to bounds check any such access"
+calibrate_APIC_clock,rejected,verified,no terminating verifier diagnostic
+bpf_strnchr,rejected,rejected,"invalid access to memory, mem_size=1 off=1 size=1"
+__kmalloc_large_noprof,rejected,verified,no terminating verifier diagnostic
+calibrate_delay,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+intel_pmu_lbr_read_32,rejected,rejected,math between untrusted_ptr_or_null_ pointer and 8522825728 is not allowed
+p4_pmu_disable_event,rejected,verified,no terminating verifier diagnostic
+ioremap_wc,rejected,verified,no terminating verifier diagnostic
+vmalloc_32_noprof,rejected,verified,no terminating verifier diagnostic
+__kmalloc_cache_noprof,rejected,rejected,R7 is ptr_list_head invalid negative access: off=-16
+__wrmsr_safe_on_cpu,rejected,verified,no terminating verifier diagnostic
+x86_pmu_enable_event,rejected,verified,no terminating verifier diagnostic
+check_msr,rejected,verified,no terminating verifier diagnostic
+intel_pmu_read_event,rejected,verified,no terminating verifier diagnostic
+core_pmu_enable_all,rejected,verified,no terminating verifier diagnostic
+intel_pmu_pebs_disable,rejected,verified,no terminating verifier diagnostic
+intel_pmu_lbr_read_64,rejected,rejected,math between untrusted_ptr_or_null_ pointer and 8522825728 is not allowed
+intel_pmu_arch_lbr_init,rejected,verified,no terminating verifier diagnostic
+show_stack,rejected,verified,no terminating verifier diagnostic
+cyc2ns_init_boot_cpu,rejected,verified,no terminating verifier diagnostic
+update_spec_ctrl,rejected,verified,no terminating verifier diagnostic
+intel_set_max_freq_ratio,rejected,verified,no terminating verifier diagnostic
+hpet_enable,rejected,verified,no terminating verifier diagnostic
+ioremap_uc,rejected,verified,no terminating verifier diagnostic
+pull_dl_task,rejected,verified,no terminating verifier diagnostic
+vmalloc_array_noprof,rejected,verified,no terminating verifier diagnostic
+__kmalloc_cache_node_noprof,rejected,rejected,R7 is ptr_list_head invalid negative access: off=-16
+kernel_read_file,rejected,verified,no terminating verifier diagnostic
+perf_msr_probe,rejected,rejected,R7 invalid mem access 'scalar'
+icl_set_topdown_event_period,rejected,verified,no terminating verifier diagnostic
+core_pmu_enable_event,rejected,verified,no terminating verifier diagnostic
+intel_pmu_lbr_reset_32,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+x86_gsbase_write_cpu_inactive,rejected,rejected,invalid func unknown#880
+pci_map_biosrom,rejected,verified,no terminating verifier diagnostic
+x86_amd_ssb_disable,rejected,verified,no terminating verifier diagnostic
+lapic_cal_handler,rejected,verified,no terminating verifier diagnostic
+ioremap_prot,rejected,verified,no terminating verifier diagnostic
+vzalloc_node_noprof,rejected,verified,no terminating verifier diagnostic
+pci_iomap_wc_range,rejected,verified,no terminating verifier diagnostic
+native_read_msr,rejected,verified,no terminating verifier diagnostic
+amd_pmu_enable_event,rejected,verified,no terminating verifier diagnostic
+x86_pmu_disable_event,rejected,verified,no terminating verifier diagnostic
+intel_pmu_pebs_enable_all,rejected,verified,no terminating verifier diagnostic
+intel_pmu_lbr_reset_64,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+intel_pmu_arch_lbr_reset,rejected,verified,no terminating verifier diagnostic
+pit_hpet_ptimer_calibrate_cpu,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+slv_set_max_freq_ratio,rejected,verified,no terminating verifier diagnostic
+init_intel,rejected,verified,no terminating verifier diagnostic
+tsc_verify_tsc_adjust,rejected,verified,no terminating verifier diagnostic
+delay_with_tsc,rejected,verified,no terminating verifier diagnostic
+hpet_counting,rejected,verified,no terminating verifier diagnostic
+ioremap_encrypted,rejected,verified,no terminating verifier diagnostic
+e820__reallocate_tables,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+skx_set_max_freq_ratio,rejected,verified,no terminating verifier diagnostic
+lapic_next_deadline,rejected,verified,no terminating verifier diagnostic
+amd_get_mmconfig_range,rejected,verified,no terminating verifier diagnostic
+ioremap_cache,rejected,verified,no terminating verifier diagnostic
+kmemdup_noprof,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+pci_iomap_range,rejected,verified,no terminating verifier diagnostic
+__devres_alloc_node,rejected,verified,no terminating verifier diagnostic
+__ext4_journal_start_reserved,rejected,rejected,R4 invalid mem access 'untrusted_ptr_or_null_'
+skb_push,rejected,rejected,R0 !read_ok
+kmalloc_reserve,rejected,verified,no terminating verifier diagnostic
+jbd2_journal_file_inode,rejected,verified,no terminating verifier diagnostic
+ethtool_vzalloc_stats_array,rejected,verified,no terminating verifier diagnostic
+trace_event_raw_event_sk_data_ready,rejected,verified,no terminating verifier diagnostic
+__ext4_journal_start_sb,rejected,verified,no terminating verifier diagnostic
+bpf_ebpfos_x86_fault_ntstore32_1,rejected,verified,no terminating verifier diagnostic
+bpf_ebpfos_x86_rdmsr_unchecked,rejected,verified,no terminating verifier diagnostic
+bpf_ebpfos_x86_fault_ntstore32_3,rejected,verified,no terminating verifier diagnostic
+bpf_ebpfos_x86_fault_movzx32rm16,rejected,verified,no terminating verifier diagnostic
+bpf_ebpfos_x86_fault_movzx32rm8,rejected,verified,no terminating verifier diagnostic
+bpf_ebpfos_x86_fault_movzx64rm16,rejected,verified,no terminating verifier diagnostic
+bpf_ebpfos_x86_fault_movzx64rm8,rejected,verified,no terminating verifier diagnostic
+wrmsrq.1374,rejected,verified,no terminating verifier diagnostic
+bpf_ebpfos_x86_rdmsr,rejected,verified,no terminating verifier diagnostic
+bpf_ebpfos_x86_fault_ntstore64_1,rejected,verified,no terminating verifier diagnostic
+bpf_ebpfos_x86_fault_ntstore64_3,rejected,verified,no terminating verifier diagnostic
+bpf_ebpfos_x86_fault_mov16,rejected,verified,no terminating verifier diagnostic
+bpf_ebpfos_x86_fault_mov32,rejected,verified,no terminating verifier diagnostic
+bpf_ebpfos_x86_fault_mov64,rejected,verified,no terminating verifier diagnostic
+bpf_ebpfos_x86_fault_mov8,rejected,verified,no terminating verifier diagnostic
+bpf_ebpfos_x86_zeropad_mov64,rejected,verified,no terminating verifier diagnostic
+bpf_ebpfos_x86_fault_movzx16rm8,rejected,verified,no terminating verifier diagnostic

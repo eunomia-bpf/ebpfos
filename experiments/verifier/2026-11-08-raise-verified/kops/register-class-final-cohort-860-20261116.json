@@ -1,0 +1,24 @@
+{
+  "opcode": "TRAP",
+  "requires": null,
+  "source": "/workspaces/store/trees/edit-loop-native/raw/kops-definition-subset-register-class-1770-complete-a7-20261116/verification",
+  "native_family": null,
+  "diagnostic": "R12 !read_ok",
+  "baseline_cohort": false,
+  "batch_size": 512,
+  "memory_mib": 6144,
+  "load_jobs": 4,
+  "load_cpu_seconds": 60,
+  "timeout_seconds": 1200,
+  "selection_error_class": "register_initialization",
+  "unmapped_definitions": 0,
+  "retained_missing": false,
+  "selected_definitions": 145,
+  "prepared_entries": 145,
+  "current_manifest_unmapped_definitions": 0,
+  "observed_definitions": 145,
+  "collected_censuses": [
+    "/workspaces/store/trees/edit-loop-native/raw/kops-definition-subset-register-class-r12-native-proof-effects-20261116/verification",
+    "/workspaces/store/trees/edit-loop-native/raw/kops-definition-subset-promoted-entry-physical-abi-20261116/verification"
+  ]
+}

@@ -316,3 +316,4 @@ a7f4337b7,will-854,ordinary_native_clobber_baseline_fixed,,,,,,,10,PASSrealKVM;o
 a7f4337b7,will-856,register_class_complete,,,,,,,2,COMPLETE1770unique624verified1093rejected51budget2incomplete;145confirmedR12;joined848850851withoutnewload;historicalclassscopeonly
 39f235844,will-857,r12_native_proof_effects,,,,,,,806,PASS145focusednormalcensusloads112verified18rejected15budget;1R12remaining;allnegativeMSRfaultandpreservationcontrolsPASS;productionbindingPASS;notnewwhole1770count
 39f235844,will-858,promoted_entry_physical_abi,1,1,1,0,0,0,105,PASSnormalKVMload;physical6logical5projected;existinghostnodePASS159.25s;sourceABIandpointeeidentitykept;noexecutablechange;notwholecohortcount
+39f235844,will-860,r12_class_same_base_collection,145,,113,17,0,0,1,COMPLETEcommoncollector857plus858sameNative;15budget_exceeded;0terminatingR12;notnew1770count;hostfollowupseparatepending

@@ -4588,3 +4588,21 @@ correspondence, and semantic definition labels remain trusted. There is no
 trusted retry, AOT image build, workload boot or change to the measurement
 number definitions. Peak sampled process-tree PSS is 1,815,910,400 bytes within
 the actual 12 GiB job budget. All raw outputs remain under the shared tree.
+
+860's existing common collector completes in one second, joining the 857
+and 858 diagnostics by exact definition identity, without another guest.
+The complete **145-definition** table on Native39f is **113 verified,
+17 rejected, 15 budget exceeded, 0 incomplete/unmapped**. It contains zero
+terminating R12 diagnostics; one other register diagnostic is an R0 read.
+The 17 refusals comprise five pointer-provenance, four memory-bounds, six
+other, one offset-bounds and one register-initialization result. This table
+uses 857's already completed normal verdicts and replaces only the one row
+loaded after the metadata fix. Budget and earlier-refusal uncertainty remains.
+
+A followup separates entry-local pointer candidates from formal debug
+observations, so differing local alias descriptions cannot inhibit an
+existing valid formal's projection. Existing formal types and annotations
+remain authoritative in either record order. Source a63d40fc7e adds both
+orders and LLVM instruction comparisons to the same existing packaging test
+node. 860's host portion is pending at this publication; the joined table
+above records the completed collection step, not its eventual host verdict.

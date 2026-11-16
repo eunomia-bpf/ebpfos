@@ -1,0 +1,105 @@
+{
+  "verified_target_functions": 0,
+  "target_functions": 25,
+  "entry_programs": 145,
+  "bodies": 267,
+  "bodies_note": "includes private subprogram copies",
+  "source_invariant_metadata_entries": 113,
+  "source_invariant_metadata_verified_entries": 85,
+  "source_invariant_guarantee": "option B is conditional on declared source-use invariants; metadata presence is not a visited-use count",
+  "code_bytes": null,
+  "missing_exported_objects": [],
+  "code_definition": "retained AOT x86 ELF executable sections; entry bodies and all copies separately",
+  "verified_entry_programs": 113,
+  "verified_bodies": 211,
+  "caller_context_verified_entries": null,
+  "configuration_file": null,
+  "target_function_report": "target-functions.csv",
+  "target_function_source": "docs/paper/experiments.md#target-functions",
+  "target_export_manifest": null,
+  "classes": [
+    {
+      "status": "verified",
+      "first_error_class": "verified",
+      "native_sequence": false,
+      "entry_programs": 86,
+      "bodies": 101
+    },
+    {
+      "status": "verified",
+      "first_error_class": "verified",
+      "native_sequence": true,
+      "entry_programs": 27,
+      "bodies": 110
+    },
+    {
+      "status": "budget_exceeded",
+      "first_error_class": "budget_exceeded",
+      "native_sequence": false,
+      "entry_programs": 11,
+      "bodies": 14
+    },
+    {
+      "status": "rejected",
+      "first_error_class": "other",
+      "native_sequence": true,
+      "entry_programs": 6,
+      "bodies": 7
+    },
+    {
+      "status": "rejected",
+      "first_error_class": "pointer_provenance",
+      "native_sequence": false,
+      "entry_programs": 4,
+      "bodies": 4
+    },
+    {
+      "status": "budget_exceeded",
+      "first_error_class": "budget_exceeded",
+      "native_sequence": true,
+      "entry_programs": 4,
+      "bodies": 14
+    },
+    {
+      "status": "rejected",
+      "first_error_class": "memory_bounds",
+      "native_sequence": false,
+      "entry_programs": 2,
+      "bodies": 2
+    },
+    {
+      "status": "rejected",
+      "first_error_class": "memory_bounds",
+      "native_sequence": true,
+      "entry_programs": 2,
+      "bodies": 12
+    },
+    {
+      "status": "rejected",
+      "first_error_class": "offset_bounds",
+      "native_sequence": false,
+      "entry_programs": 1,
+      "bodies": 1
+    },
+    {
+      "status": "rejected",
+      "first_error_class": "pointer_provenance",
+      "native_sequence": true,
+      "entry_programs": 1,
+      "bodies": 1
+    },
+    {
+      "status": "rejected",
+      "first_error_class": "register_initialization",
+      "native_sequence": false,
+      "entry_programs": 1,
+      "bodies": 1
+    }
+  ],
+  "previous_census": null,
+  "regressions": [],
+  "baseline_verified_entry_programs": 0,
+  "baseline_manifest_regressions": [],
+  "body_definition": "libbpf func_info submitted to normal load; prepared ELF functions if load preparation failed",
+  "scope": "normal BPF_PROG_LOAD; JIT invoked by kernel; no trusted retry, JIT object export, AOT link or workload boot"
+}
