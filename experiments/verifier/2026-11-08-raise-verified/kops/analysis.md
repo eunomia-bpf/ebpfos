@@ -3272,3 +3272,12 @@ and its JSON receipt are the measurement handoff. They attach proof context
 without changing any of the six definitions, normal-load results, code or
 image. VERIFIED owns publication through the measurement command alongside
 the matched 748 census.
+
+
+The independent 760 results also check `Refinement.X86Lea`,
+`Refinement.X86Call`, `Refinement.X86Push`, `Refinement.X86Scalar` and
+`Refinement.EntryEnvironment`. Their model equalities compose materialized
+native addresses and successful stack-transfer/canonical-target premises;
+they do not establish a kernel callee's assembly ABI or mutable effects.
+These successful imports were already retained in the published module table
+and need no repeated build. Job 768's measured reporting time is one second.

@@ -408,3 +408,26 @@ CMPXCHG32 high-half bug and accepts its repair. The original observations,
 corrected rows and limits are in the
 [KOperation analysis](../../experiments/verifier/2026-11-08-raise-verified/kops/analysis.md).
 Native/JIT agreement and return-state enumeration remain distinct evidence.
+
+
+## 2026-11-16: kprog entry point and comparison relation
+
+Source 740's KOPS jobs initially used upstream `encode()` as if it were the
+complete renderer. That primitive rejects UD2, while `append_branch_or_ret()`
+emits its architectural invalid-opcode fault. The full 755 inventory corrects
+the inference for all actual records; the earlier parser-refusal output is
+retained and explicitly superseded. A low-level encoder result is not a
+complete-tool or verifier verdict.
+
+The MOV-GS control in real KVM agrees at zero segment base and diverges at a
+nonzero base; returned GPR values therefore need the segment input in the
+relation. The initial scalar LEA comparison also diverges for PC-address
+forms. The complete renderer emits a logical CODE token, and 765 relates it
+to the actual CPU next-instruction address without rewriting observations or
+native bytes: 64 relations agree. This repairs the comparison's meaning,
+not an established instruction defect. The local-allocation controls remain
+scoped to those allocations, and BTF-generated CALL prototypes do not prove
+an assembly thunk's register-preserving ABI or effects. All published
+whole-definition proof dispositions remain trusted.
+
+Evidence and both failed/corrected raw paths: [KOPS Source 740 report](../../experiments/verifier/2026-11-08-raise-verified/kops/analysis.md).
