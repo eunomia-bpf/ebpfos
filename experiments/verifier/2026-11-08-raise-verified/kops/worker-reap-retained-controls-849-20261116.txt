@@ -1,0 +1,9 @@
+target=verified-worker-controls start=1794858254
+PYTHONPATH=/workspaces/repository /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q -n 16 \
+  tools/aot/test_export.py::test_export_cli_forwards_inputs_to_shared_guest_transport \
+  tools/aot/test_census.py::test_verify_only_census_reruns_only_the_batches_that_lost_their_guest
+bringing up nodes...
+bringing up nodes...
+
+..                                                                       [100%]
+2 passed in 38.97s

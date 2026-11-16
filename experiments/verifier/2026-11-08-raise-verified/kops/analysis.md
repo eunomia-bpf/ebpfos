@@ -4411,3 +4411,69 @@ unmapped baseline definition. No new host test node is added. The current
 base and prepared inputs stay fixed for this run; all subsequent Native and
 preparation writes follow it. Counts and the next fix will be recorded after
 the actual completed result, with budget/infrastructure outcomes separate.
+
+848 passes the two existing host controls, then loads the 1,752 current
+manifest members on the retained a7 image. Independent inspection recovers
+the exact original batch plans for all 18 absent names: their object and
+frame files still exist, and each original ELF root symbol remains present.
+The focused runner now supports a retained-missing-only supplement. It reads
+those saved plans and rebases their existing pool sidecars through the same
+pool_labels helper; it never guesses a renamed function or recompiles a
+retired source. This allows the original 1,770-member cohort to be completed
+without repeating the 1,752 current members. The existing checkpoint test
+covers that supplement as well.
+
+The current run also reproduces the missing-tail infrastructure failure.
+After stopping all budget-exceeded workers, export_parallel abandoned the
+pending tail if reap notifications took more than five seconds. Verifier
+cleanup can outlive that delay; the kernel already checks signal_pending
+inside its verification loop. The runner now keeps polling for those reaps
+under the existing outer guest timeout, then reuses the slots normally.
+The existing real-fork control hides reap notifications for eight seconds
+after simultaneous budget stops and requires both tail loads to finish.
+This relaxes a scheduler timeout; kernel limits, verifier rules, ordinary
+programs and the six measurement definitions are unchanged. Already
+completed verdicts remain evidence; only never-attempted loads need recovery.
+
+849 checks that repair and the historical-plan supplement successfully:
+both existing host nodes pass in 38.97 s, with 953,473,024 bytes sampled PSS
+under the admitted 4 GiB. It includes actual forked workers and delayed reap
+notifications, plus the existing mocked guest-transport checkpoint controls.
+This is host scheduler/planner evidence, with no new KVM admission count.
+The common focused target now depends on its existing driver build rule, so
+the next load installs the fixed driver incrementally. Installation waits
+for 848 to finish; its already running guests keep their current inputs.
+The retained-18 dry-run schedules that driver refresh and the same loader,
+with no Native or prepared-corpus rebuild. Later retries select only the
+recorded never-attempted loads, and their completed same-base rows join the
+earlier outcomes in the historical cohort report.
+
+848 ends with all 1,752 planned rows retained, but 552 incomplete loads
+(551 never attempted and one unterminated diagnostic). Its attempted rows
+record 423 verified, 743 rejected and 34 budget outcomes; 110 terminate at
+R12 !read_ok. This is a confirmed partial R12 count, not the complete
+1,770-member result. Generated entries and memory evidence are published
+without converting uncertain rows into either verdict.
+
+850 installs the fixed driver and completes the 18 exact retained inputs
+in 36 s: one verified, 16 rejected, one incomplete, and no observed R12
+refusal. There is no remaining unmapped definition. 851 then retries only
+848's 552 incomplete definitions on the same a7 image. Previously completed
+verdicts and budgets stay untouched. The existing focused collector now joins
+these saved same-base rows by exact definition identity through the common
+census summarizer, so the final 1,770-row table needs no additional load.
+
+The attempted R12 rows expose a second path around the descriptor contract.
+Registered typed proof services can enter check_native_prototype_call, whose
+shared clear_caller_saved_regs ignored kop_helper_preserve_mask even though
+the regular kfunc path already honored it. Thus RDTSC and control-register
+descriptors that already declare ARG6 preservation can still lose R12.
+Kernel 39f235844 makes that existing clearing helper honor the same temporary
+mask, while ordinary calls retain a zero mask and their full clobbers. It
+also declares ARG6 preservation on all widths of the fault-load, MOVZX,
+fault-store and bounded-buffer families: their emitted recipes and exception
+fixups retain physical R9. The earlier frame/MSR descriptors remain included.
+No native/proof instruction bytes, compiled definitions, ordinary ABI or
+runtime checks change; coerce>=8 and compiled-instruction preservation stay
+intact. Source is pushed before the parent pin. KVM proof and the sole next
+Native refresh wait for completion of the current-base 1,770-member report.

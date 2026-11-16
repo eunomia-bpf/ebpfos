@@ -5,12 +5,26 @@
  * more loads than it has concurrency must still place every plan entry, so the
  * worker slots are reused rather than capped. */
 #define IMAGE_EXPORT_NO_MAIN
+#include <sys/types.h>
+#include <sys/wait.h>
+static pid_t delayed_waitpid(pid_t pid, int *status, int options);
+#define waitpid delayed_waitpid
 #include "image_export.c"
+#undef waitpid
 #undef NDEBUG
 #include <assert.h>
 
 static _Atomic unsigned *attempts;
 static unsigned losses;
+static long reap_after;
+
+static pid_t delayed_waitpid(pid_t pid, int *status, int options)
+{
+ /* Kernel verifier cleanup can outlive SIGKILL by more than five seconds.
+  * Keep the real children and hide only their reap notification here. */
+ if (reap_after && monotonic_seconds() < reap_after) return 0;
+ return waitpid(pid, status, options);
+}
 
 static int losing_loader(struct object *object, const char *directory, FILE *loads,
                          FILE *records, unsigned diagnostic_arm, FILE *timing)
@@ -149,6 +163,7 @@ int main(int argc, char **argv)
  /* Both slots exceed their CPU budget together. Reap and replace them, then
   * finish the tail: budgets are recorded separately and are never retried. */
  verification_only = true;load_cpu_seconds = 1;
+ reap_after = monotonic_seconds() + 8;
  count = 4;many[3].next = NULL;
  snprintf(path, sizeof(path), "%s/loads-budget.csv", directory);loads = fopen(path, "w+");
  snprintf(path, sizeof(path), "%s/records-budget.csv", directory);records = fopen(path, "w+");

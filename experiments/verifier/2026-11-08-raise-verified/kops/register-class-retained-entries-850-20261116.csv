@@ -1,0 +1,19 @@
+object,program,function,status,first_error_class,bodies,body_count_source,diagnostic_scope,prototype_functions,prototype_entry_changed,source_invariant_metadata,native_sequence,load_error,caller_context_calls,verified_error,log_level,instruction,first_diagnostic,log_truncated,batch
+object-0_30869.o,bpf_enable_instrumentation.11017,bpf_enable_instrumentation.11017,rejected,pointer_provenance,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,16,R12 invalid mem access 'scalar',False,batch-060
+object-0_30971.o,aa_get_newest_profile.23474,aa_get_newest_profile.23474,rejected,pointer_provenance,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,158,R8 invalid mem access 'scalar',False,batch-060
+object-0_31117.o,flags_show.31898,flags_show.31898,incomplete,incomplete,1,load_func_info,normal,0,False,True,True,-524,0,-524,5,,no terminating verifier diagnostic,False,batch-060
+object-0_31232.o,set_is_seen.22163,set_is_seen.22163,rejected,register_initialization,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,1,R2 !read_ok,False,batch-061
+object-0_31338.o,first_valid_pfn.15681,first_valid_pfn.15681,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,35,program of this type cannot use helper bpf_unspec#0,False,batch-061
+object-0_31693.o,s_stop.8870,s_stop.8870,rejected,register_initialization,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,12,R2 !read_ok,False,batch-061
+object-0_31757.o,first_valid_pfn.14244,first_valid_pfn.14244,rejected,other,1,load_func_info,normal,0,False,False,True,-22,0,-22,5,35,program of this type cannot use helper bpf_unspec#0,False,batch-062
+object-0_31784.o,sb_end_intwrite.19239,sb_end_intwrite.19239,rejected,pointer_provenance,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,18,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",False,batch-062
+object-0_32034.o,event_function.13001,event_function.13001,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,18,R2 !read_ok,False,batch-062
+object-0_32082.o,__migrate_enable.33185,__migrate_enable.33185,rejected,register_initialization,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,0,R2 !read_ok,False,batch-062
+object-0_32090.o,native_read_msr.34922,native_read_msr.34922,rejected,pointer_provenance,1,load_func_info,normal,0,False,False,False,-13,0,-13,5,5,R1 type=scalar expected=fp,False,batch-062
+object-0_32223.o,sock_gen_cookie.33186,sock_gen_cookie.33186,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-062
+object-0_32510.o,set_is_seen.4822,set_is_seen.4822,rejected,register_initialization,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,1,R2 !read_ok,False,batch-063
+object-0_32512.o,printk_get_console_flush_type.5814,printk_get_console_flush_type.5814,rejected,pointer_provenance,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,25,R0 invalid mem access 'rdonly_untrusted_mem_or_null',False,batch-063
+object-0_32633.o,__migrate_enable.31198,__migrate_enable.31198,rejected,register_initialization,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,0,R2 !read_ok,False,batch-063
+object-0_32884.o,acpi_power_off.26582,acpi_power_off.26582,rejected,register_initialization,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,1,R2 !read_ok,False,batch-064
+object-0_32897.o,tcp_accecn_option_init.33622,tcp_accecn_option_init.33622,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,2,R3 !read_ok,False,batch-064
+object-0_33012.o,__begin_current_label_crit_section.23291,__begin_current_label_crit_section.23291,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,1,R2 !read_ok,False,batch-064

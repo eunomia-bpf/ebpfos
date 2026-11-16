@@ -1717,6 +1717,32 @@ def test_verify_only_census_reruns_only_the_batches_that_lost_their_guest(tmp_pa
         comparison=list(csv.DictReader((class_output/'comparison.csv').open()))
         assert len(comparison)==5 and comparison[-1]['after']=='unmapped'
 
+        retained=options['output']/'batch-retired';retained.mkdir()
+        (retained/'image.tsv').write_text(objects[0].name+'\tentry_0\tretired_function\tauto\t-\n')
+        (retained/'files.json').write_text(json.dumps({objects[0].name:str(objects[0]),
+                                                      'image.tsv':str(retained/'image.tsv')}))
+        labels=json.loads((options['output']/'batches.json').read_text())
+        (options['output']/'batches.json').write_text(json.dumps(labels+['batch-retired']))
+        supplement=tmp_path/'retained-supplement'
+        control['assembly_group'](**dict(arguments,output=supplement,native_family=None),
+                                  error_class='verified',retained_missing=True)
+        cohort=json.loads((supplement/'cohort.json').read_text())
+        assert cohort['selected_definitions']==cohort['prepared_entries']==1
+        assert cohort['unmapped_definitions']==0 and cohort['retained_missing']
+        comparison=list(csv.DictReader((supplement/'comparison.csv').open()))
+        assert len(comparison)==1 and comparison[0]['function']=='retired_function'
+
+        joined=tmp_path/'joined-cohort';count=len(commands)
+        control['assembly_group'](**dict(arguments,output=joined,native_family=None),
+                                  error_class='verified',
+                                  collect_censuses=(class_output/'verification',supplement/'verification'))
+        assert len(commands)==count
+        comparison=list(csv.DictReader((joined/'comparison.csv').open()))
+        assert len(comparison)==5 and all(row['after']=='verified' for row in comparison)
+        cohort=json.loads((joined/'cohort.json').read_text())
+        assert cohort['current_manifest_unmapped_definitions']==1
+        assert cohort['observed_definitions']==5 and cohort['unmapped_definitions']==0
+
 def qualify_type_names(work):
     """Shift only BTF numbering; names and the packaged object stay equal."""
     work.mkdir()
