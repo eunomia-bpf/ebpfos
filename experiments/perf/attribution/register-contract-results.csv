@@ -40,3 +40,4 @@ job,revision,configuration,stage,outcome,export_rc,native_rc,jit_rc,input_patter
 1193,,04-isolation,m10-metadata-only-normal,dependency_failed_no_job_execution,,,,,/workspaces/store/queue/job-1193/trials/1794840308915220708
 1195,e0dc236d27,04-isolation,m10-metadata-only-host,passed_existing_node_selected_entry_nominal_description_and_LLVM_instruction_diff,,,,,/workspaces/store/trees/edit-loop-native/raw/steps-m10-object-input-test-original-graph
 1196,e0dc236d27,04-isolation,m10-metadata-only-normal,one_restored_description_normal_rejection_minus13_stack_index_99_both_images,0,,,,/workspaces/store/trees/edit-loop-native/raw/steps-m10-process-descriptions
+1198,84813dc243,04-isolation,m10-stock-load-reuse,parallel_two_input_control_unchanged_executable_bytes_and_refusals_99_36_both_images,0,,,,/workspaces/store/trees/edit-loop-native/raw/steps-m10-input-load-reuse

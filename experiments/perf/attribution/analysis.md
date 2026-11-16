@@ -1410,3 +1410,29 @@ normal-only loading with four vCPUs and 2,048 MiB per guest, and the retained
 canonical source packages named above. It makes no timing comparison or
 whole-kernel field-invariant claim. The metadata transport repair is complete;
 the remaining two admission classes are open.
+
+Job 1198 tests stock EarlyCSE with MemorySSA on both retained inputs in
+parallel, after the same nominal-description refresh. It uses the existing
+version adapter, with original source conditions taken before transformation.
+No production compiler pass is changed. Both executable bodies equal their
+already rebound controls exactly: alloc_pid 2,544 bytes, filemap_get_entry
+544 bytes. Both installed images retain the same refusals at instructions
+99 and 36. Process verification takes 4,681 / 5,924 us (100 processed, stack
+336, four states); file verification takes 1,448 / 1,735 us (36 processed,
+stack 56, two states). This rules out this load-reuse pass as a repair of
+these observed inputs. The raw code_changed flag still includes operation-ID
+relocation relative to the original package; equal rebound controls supply
+the comparison used here.
+
+The source lifter already derives four-byte alignment of the filemap compare
+exchange from the preceding executed volatile load on the same address.
+It therefore emits ordinary LLVM cmpxchg, then BPF_ATOMIC. The verifier's
+strict atomic alignment check has no such source alignment description for
+the scalar void-pointer result. Its accepted address_word read/write route
+does not carry a numeric residue. Transporting a type name or masking address
+bits would not establish the missing fact. The process case separately needs
+a closed field invariant, beyond the constructor's local guard. Neither
+missing fact is repaired by another metadata-only replay. Kernel model work
+belongs to the verifier owner and a subsequent shared-image proof; current
+live/census readers keep the installed kernel pair. The next independent
+case-study work can improve host scheduling attribution without replacing it.
