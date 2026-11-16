@@ -4040,3 +4040,57 @@ VERIFIED's newer retained-data join reports five accepted loads above one
 wall second and a maximum of 29.95 wall seconds. The earlier 22.02-second
 entry remains a real example, rather than the current maximum or an isolated
 CPU sample. The full-census 60-CPU-second budget stays unchanged.
+
+## Durable focused whole-definition loads, 2026-11-16
+
+Job 820 selected the complete 190-definition baseline cohort on Native fa4,
+but a single busy guest exceeded its outer timeout before collection. The
+question is whether focused instruction-family loads can reuse the same
+bounded batches and durable progress that now protect full censuses.
+
+The existing assembly_group selector now sends every fresh family through
+the existing census_export runner. This removes its separate single-guest
+native-family branch. Selection still intersects actual instruction records
+with the requested baseline, including earlier accepted entries; compilation,
+input bindings and verdict definitions are unchanged. Batch sizing, per-load
+CPU budget and guest timeout are explicit options recorded in cohort.json.
+The shared runner controls concurrent guests from available memory and the
+job's budget, records the base image, and saves each finished batch before
+the complete join. A fresh run uses 60 CPU seconds per load by default.
+
+Collection-only mode reads both legacy single-batch data and the active
+batch list from a newer run without launching guests. Such a collection
+describes its retained data, not a newly measured kernel. The existing census
+resume test is extended within the same test node to exercise focused
+delegation, accepted baseline members, explicit budgets, multiple batches,
+and both collection formats. Focused host confirmation follows this commit;
+current fa4 inputs remain with VERIFIED until its census finishes. The six
+measurement definitions and trusted semantic labels remain unchanged.
+
+834 passes both existing focused nodes in 12.22 seconds on adfafd6f64;
+sampled tree PSS is 942,986,240 bytes within 4 GiB. The test exercises the
+actual common runner with mocked transports: four baseline definitions
+remain selected and are loaded in separate batches, while the extra record
+outside the baseline stays outside the cohort. Collection of both current
+and legacy saved data starts no guest. These are host diagnostics; a real
+cohort load remains pending stable prepared inputs after census 832.
+
+833 failed before pytest because its system Python lacks pytest; no test or
+guest started. Its raw failure remains, and 834 uses the existing full-test
+virtual environment. No code change was needed for that invocation repair.
+VERIFIED has accounted for the old orphan and confirmed 832 as the sole
+writer. It rebuilds Native in place from a7f4337b7 before its package/census;
+new results must therefore name a7, rather than the earlier fa4 base. KOPS
+keeps the kernel pin fixed throughout 832, with later Native work after it.
+
+The next static entry obligation extends the existing scalar entry relation
+through generated register writes. It materializes a register's actual
+numeric value before the existing width/slice writer, then converts SP back
+to its offset from the certified stack base. The law covers all scalar
+widths, high-byte slices and all registers from one coherent relation. It
+reuses EntryEnvironment and X86Scalar rather than adding another register
+or memory semantics. The tracked eleventh formal patch changes only the
+external existing NativeLinkRelocation module. Actual source ABI/frame
+witnesses, private-stack release, helper effects and C/BPF correspondence
+remain open. Its queued formal check follows this source commit; no Native
+or prepared input is written and no definition is relabelled.

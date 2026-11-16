@@ -108,7 +108,7 @@ def aot_lifetime(tree, output):
 
 def assembly_group(tree, output, report, baseline, opcode, requires=None, reprepare=False, prepared=None,
                    memory_mib=2048, load_jobs=0, native_family=None, diagnostic=None, collect_only=False,
-                   baseline_cohort=False):
+                   baseline_cohort=False, batch_size=512, load_cpu_seconds=60, timeout_seconds=1200):
     """Reverify a complete source-opcode family using retained prepared objects."""
     from tools.aot.prepare import pool_labels
     output.mkdir(parents=True, exist_ok=True)
@@ -160,33 +160,24 @@ def assembly_group(tree, output, report, baseline, opcode, requires=None, reprep
     (output/'pools.json').write_text(json.dumps(pools)+'\n')
     (output/'cohort.json').write_text(json.dumps(dict(opcode=opcode, requires=requires, source=str(report),
         native_family=native_family,diagnostic=diagnostic,baseline_cohort=baseline_cohort,
+        batch_size=batch_size,memory_mib=memory_mib,load_jobs=load_jobs,
+        load_cpu_seconds=load_cpu_seconds,timeout_seconds=timeout_seconds,
         selected_definitions=len(selected), prepared_entries=len(lines)), indent=2)+'\n')
-    if native_family:
-        # One focused family batch uses the same export/collector as every
-        # census batch, without starting a second whole-corpus orchestrator.
+    if collect_only:
+        # Read both retained single-guest runs and current batched runs.
+        # Collection alone never starts a guest or borrows a new verdict.
         from tools.aot.census_export import summarize_verification
-        options=SimpleNamespace(run=output/'verification/guests/batch-000',reload_plan=None,
-            driver=tree/'inputs/exporter/image_export',kernel_image=tree/'inputs/native.bzImage',
-            verify_only=True,private_prototypes=False,load_jobs=load_jobs,
-            memory_mib=memory_mib,cpus=4,timeout_seconds=1200)
-        options.run.mkdir(parents=True,exist_ok=True)
-        saved=output/'verification/batch-000/objects/verifications.json'
-        if collect_only:
-            rows=json.loads(saved.read_text())
-            rc=0
-        else:
-            rc=export_units({name:Path(path) for name,path in subset.items()},options)
-            rows=collect_verification(options.run,saved.parent,subset)
-        for row in rows:
-            row['batch']='batch-000'
+        verification=output/'verification'
+        batches=verification/'batches.json'
+        labels=json.loads(batches.read_text()) if batches.is_file() else ['batch-000']
+        rows=[dict(row,batch=label) for label in labels for row in
+              json.loads((verification/label/'objects/verifications.json').read_text())]
         # The comparison below is scoped to selected definitions. Supplying
         # the full previous census here calls every unselected verified root
         # a regression, although it was never part of this focused load.
         from tools.aot.outputs import set_aside
-        set_aside(output/'verification/receipt.json')
-        summarize_verification(output/'verification',rows)
-        if rc:
-            raise RuntimeError('focused census lost a load; see '+str(options.run))
+        set_aside(verification/'receipt.json')
+        summarize_verification(verification,rows)
     else:
         subprocess.run([sys.executable,'-m','tools.aot.census_export','--verify-only',
         '--files',str(output/'files.json'),'--constant-pools',str(output/'pools.json'),
@@ -195,8 +186,9 @@ def assembly_group(tree, output, report, baseline, opcode, requires=None, reprep
         '--run',str(output/'verification/guests'),'--output',str(output/'verification'),
         '--native',str(tree/'inputs/native.o'),'--objtool',str(tree/'build/tools/objtool/objtool'),
         '--config',str(tree/'kernel.config'),'--source-config',str(tree/'kernel.config'),
-        '--jobs',str(os.cpu_count() or 1),'--memory-mib',str(memory_mib),
-        '--load-jobs',str(load_jobs),'--batch-size','512'],check=True)
+        '--jobs','0','--memory-mib',str(memory_mib),
+        '--load-jobs',str(load_jobs),'--batch-size',str(batch_size),
+        '--load-cpu-seconds',str(load_cpu_seconds),'--timeout-seconds',str(timeout_seconds)],check=True)
     after=list(csv.DictReader((output/'verification/entries.csv').open()))
     with (output/'comparison.csv').open('w') as stream:
         writer=csv.DictWriter(stream,['function','before','after','first_diagnostic'],lineterminator='\n');writer.writeheader()
@@ -1112,6 +1104,9 @@ def main():
     parser.add_argument('--assembly-prepared', type=Path)
     parser.add_argument('--assembly-memory-mib', type=int, default=2048)
     parser.add_argument('--assembly-load-jobs', type=int, default=0)
+    parser.add_argument('--assembly-batch-size', type=int, default=512)
+    parser.add_argument('--assembly-load-cpu-seconds', type=int, default=60)
+    parser.add_argument('--assembly-timeout-seconds', type=int, default=1200)
     parser.add_argument('--assembly-native-family', help='actual instruction-record family for a whole-definition census batch')
     parser.add_argument('--assembly-diagnostic', help='recorded first refusal to isolate within that family')
     parser.add_argument('--assembly-collect-only', action='store_true', help='summarize saved whole-definition verdict rows without another load')
@@ -1136,7 +1131,8 @@ def main():
                        args.baseline.resolve(),args.assembly_opcode,args.assembly_requires,args.assembly_reprepare,
                        args.assembly_prepared.resolve() if args.assembly_prepared else None,
                        args.assembly_memory_mib,args.assembly_load_jobs,args.assembly_native_family,args.assembly_diagnostic,
-                       args.assembly_collect_only,args.assembly_baseline_cohort)
+                       args.assembly_collect_only,args.assembly_baseline_cohort,
+                       args.assembly_batch_size,args.assembly_load_cpu_seconds,args.assembly_timeout_seconds)
         return
     if args.kops_controls:
         kops_controls(args.tree.resolve(),args.output.resolve(),args.kops_family)

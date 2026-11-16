@@ -295,3 +295,5 @@ fa4c32bac,will-828,census_validated_defaults_host_controls,,,,,,,30.43,PASS2exis
 fa4c32bac,will-829,census_tail_default_controls,,,,,,,27.95,PASS2existingnodes;general60CPUfallback;shortcontrolsseparate;checkpointbudgetandreaperchecks
 fa4c32bac_checkout,will-830,scalar_entry_frame_model,,,,,,,208.989,PASSwholeNativeLinkRelocationmodule;3newuniversalentrywitnesslemmas;49modules48retained1checked;propextandQuot.soundonlyfornewlemmas;noKVMorwholedefinitiongain
 a7f4337b7_source,will-831,source_register_contract_objects,,,,,,,49,PASS8existingobjecttargets;16workers;nativefa4unchanged;noKVMoradmissiongain
+a7f4337b7_source,will-833,focused_census_batch_controls,,,,,,,1,INFRAexitbeforepytest;systempythonhasnopytest;noKVMorverdict
+a7f4337b7_source,will-834,focused_census_batch_controls,,,,,,,12.22,PASS2existingnodes;multibatchnativefamilydelegation;acceptedbaselineheld;explicitbudgets;legacyandcurrentcollectonlywithoutloads;hostonly

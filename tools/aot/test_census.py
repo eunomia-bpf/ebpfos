@@ -1586,6 +1586,67 @@ def test_verify_only_census_reruns_only_the_batches_that_lost_their_guest(tmp_pa
         census_export.run(SimpleNamespace(**options))
         assert sorted(submitted) == ['batch-000', 'batch-001', 'batch-002', 'batch-003']
 
+        # Native-instruction cohorts use this same batching/checkpoint path,
+        # including already accepted baseline members. They do not have a
+        # separate single-guest exporter whose timeout loses the entire set.
+        import runpy
+        control = runpy.run_path('experiments/verifier/2026-11-08-raise-verified/controls.py')
+        report = tmp_path/'instruction-records'; report.mkdir()
+        with (report/'records.csv').open('w') as stream:
+            writer = csv.DictWriter(stream, ['function', 'machine_mnemonics'])
+            writer.writeheader()
+            writer.writerows(dict(function=f'function_{i}', machine_mnemonics='ud2') for i in range(5))
+        (tmp_path/'pools.json').write_text('{}')
+        (tmp_path/'inputs').mkdir()
+        (tmp_path/'inputs/native.bzImage').write_bytes(b'focused engine')
+        (tmp_path/'kernel.config').write_bytes(b'config')
+        output = tmp_path/'focused'
+        commands = []
+        def focused_census(command, **kwargs):
+            commands.append(command)
+            assert command[:3] == [sys.executable, '-m', 'tools.aot.census_export']
+            assert command[command.index('--batch-size')+1] == '1'
+            assert command[command.index('--load-cpu-seconds')+1] == '7'
+            assert command[command.index('--timeout-seconds')+1] == '1200'
+            assert command[command.index('--jobs')+1] == '0'
+            with monkeypatch.context() as cli:
+                cli.setattr(sys, 'argv', command[2:])
+                census_export.main()
+            return subprocess.CompletedProcess(command, 0)
+        import sys
+        patch.setattr(subprocess, 'run', focused_census)
+        arguments = dict(tree=tmp_path, output=output, report=report,
+                         baseline=options['output'], opcode='TRAP', prepared=tmp_path,
+                         memory_mib=2048, load_jobs=2, native_family='ud2',
+                         baseline_cohort=True, batch_size=1, load_cpu_seconds=7)
+        submitted.clear()
+        control['assembly_group'](**arguments)
+        assert len(commands) == 1
+        assert sorted(submitted) == ['batch-000', 'batch-001', 'batch-002', 'batch-003']
+        cohort = json.loads((output/'cohort.json').read_text())
+        assert cohort['selected_definitions'] == cohort['prepared_entries'] == 4
+        assert cohort['load_cpu_seconds'] == 7
+        rows = list(csv.DictReader((output/'comparison.csv').open()))
+        assert len(rows) == 4 and all(row['before'] == row['after'] == 'verified' for row in rows)
+        saved = (output/'verification/entries.csv').read_bytes()
+        submitted.clear()
+        control['assembly_group'](**arguments, collect_only=True)
+        assert len(commands) == 1 and submitted == []
+        assert (output/'verification/entries.csv').read_bytes() == saved
+
+        # Retained pre-batching controls still collect their one saved batch
+        # without starting a guest or importing an unrelated baseline row.
+        legacy = tmp_path/'legacy'
+        legacy_rows = legacy/'verification/batch-000/objects/verifications.json'
+        legacy_rows.parent.mkdir(parents=True)
+        legacy_rows.write_text(json.dumps([dict(
+            object=objects[0].name, program='entry_0', function='function_0',
+            status='verified', first_error_class='verified', bodies=1,
+            native_sequence=False, first_diagnostic='', diagnostic='')]))
+        control['assembly_group'](**dict(arguments, output=legacy), collect_only=True)
+        assert len(commands) == 1 and submitted == []
+        assert len(list(csv.DictReader((legacy/'comparison.csv').open()))) == 1
+
 def qualify_type_names(work):
     """Shift only BTF numbering; names and the packaged object stay equal."""
     work.mkdir()
