@@ -726,7 +726,11 @@ def test_boot_body_and_native_call_survive_packaging(tmp_path):
     relocate(emitted, rebound, {}, ir=unit, codegen=toolchain.path('bpf-codegen'),
              pool_namespace='source-scope', codegen_options=(option,))
     for obj in (emitted, rebound):
-        assert b'source:unchecked:' in obj.read_bytes()
+        tags = {part.decode() for part in obj.read_bytes().split(b'\0')
+                if part.startswith(b'source:unchecked:')}
+        assert len(tags) == 1, tags
+        coordinates = next(iter(tags)).rsplit('|', 1)[1].split(',')
+        assert {int(coordinate) >> 10 for coordinate in coordinates} == {2}, tags
     assert 'arg1:q' not in recorded['only_a']
     varargs=tmp_path/'varargs.c'
     varargs.write_text('extern long variadic(void *,...);\n'
