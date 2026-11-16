@@ -178,6 +178,9 @@ def collect(tree, applications, output, image, config, seconds, sampled=False, t
         binary = applications/name
         require_static_binary(binary)
         files['usr/local/bin/'+name] = binary
+    if traced:
+        from tools.toolchain import path
+        files['usr/local/bin/trace-drain'] = path('trace-drain')
     script = launch(config, seconds, tools_only, postgres_integrity, traced)
     rips = execute(tree, output, image, config, seconds, files, script, sampled,
                    timeout_seconds=30 if tools_only else None, host_scheduler_trace=host_scheduler_trace)

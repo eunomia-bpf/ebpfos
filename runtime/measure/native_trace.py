@@ -42,14 +42,11 @@ def capture_start(event_names, *, filters=None, stack_events=(), buffer_kb=4096,
             'for trace_cpu in "$trace_root"/per_cpu/cpu*; do',
             ' trace_cpu_name=${trace_cpu##*/}',
             ' trace_name="$trace_prefix.$trace_cpu_name.trace.gz"',
-            ' /bin/busybox gzip -1 < "$trace_cpu/trace_pipe" > "/output/$trace_name" &',
+            ' /usr/local/bin/trace-drain "$trace_cpu/trace_pipe" "$trace_root/tracing_on" '+
+                '"/output/$trace_prefix.$trace_cpu_name.reader.rc" | /bin/busybox gzip -1 > "/output/$trace_name" &',
             ' trace_reader_pids="$trace_reader_pids $!"',
             ' printf \'%s"%s"\' "$trace_separator" "$trace_name" >> "/output/$trace_prefix.trace-parts.json"',
             ' trace_separator=,',
-            # Every CPU reader sees a record, including on a quiet CPU, so
-            # disabling tracing lets it drain and reach EOF without a kill.
-            ' /bin/busybox taskset -c "${trace_cpu_name#cpu}" /bin/busybox sh -c '+
-                shlex.quote('echo trace_stream_start > /sys/kernel/tracing/trace_marker'),
             'done', 'echo "]" >> "/output/$trace_prefix.trace-parts.json"'])
     elif stream_prefix is not None:
         # trace_pipe returns EOF after tracing stops and its data is drained
@@ -69,6 +66,11 @@ def capture_end(prefix, *, streamed=False, parallel=False):
     if streamed and parallel:
         retain = ('trace_reader_rc=0\nfor trace_reader_pid in $trace_reader_pids; do\n'
                   ' wait "$trace_reader_pid" || trace_reader_rc=$?\ndone\n'
+                  'for trace_cpu in "$trace_root"/per_cpu/cpu*; do\n'
+                  ' trace_cpu_name=${trace_cpu##*/}\n'
+                  ' if read -r trace_drain_rc < "/output/'+prefix+'.$trace_cpu_name.reader.rc"; then\n'
+                  '  [ "$trace_drain_rc" = 0 ] || trace_reader_rc=$trace_drain_rc\n'
+                  ' else trace_reader_rc=1; fi\ndone\n'
                   'echo "$trace_reader_rc" > '+shlex.quote('/output/'+prefix+'.trace-reader.rc')+'\n')
     return ('echo 0 > "$trace_root/tracing_on"\n'+retain+
             'for trace_stats in "$trace_root"/per_cpu/cpu*/stats; do\n'

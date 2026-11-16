@@ -939,6 +939,7 @@ tool(guest-tools-componentizer-native_set-test_integer_record_kvm.o OPT 2 OBJECT
 set_target_properties(guest-tools-componentizer-native_set-test_integer_record_kvm.o-object PROPERTIES CXX_EXTENSIONS ON)
 
 # Runtime loaders use the same SDK and incremental archive targets as tools.
+tool(trace-drain OPT 2 NO_LLVM STATIC SOURCES runtime/measure/trace_drain.c)
 tool(image-link OPT 2 NO_LLVM STATIC
   OPTIONS -std=gnu11
   DEFINES __EXPORTED_HEADERS__
