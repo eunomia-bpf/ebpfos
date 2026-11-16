@@ -752,3 +752,70 @@ arms-streamed-trace-20261116.csv / pairs-streamed-trace-20261116.csv;
 streamed-trace-20261116.csv keeps marker/delay/loss/host observations separately.
 Raw remains under TREE/raw/realtime/20261116-isolation-1khz-streamed-trace*,
 with queue trials 1153–1155 and their failed/successful receipts preserved.
+
+## Host scheduling intervals and the limits of a full event capture
+
+Question: can a host descheduling interval be observed individually, rather
+than inferred by subtracting aggregate schedstat counters from a guest maximum?
+The optional host observer now uses an independent tracefs instance, recording
+scheduler events on the four pinned CPUs and launch ancestry on all CPUs.
+Boot KVM entry records identify the global host TID for each vCPU in this
+guest's flat four-CPU topology. The root host tracer, guest workloads, priority,
+period, vCPU placement, installed isolation Native base and eBPFOS image stay
+unchanged. KVM entry tracing stops before the workload; scheduler capture stays
+on. The diagnostic includes observer overhead and reserves no host CPU.
+
+Job 1200 exposed an identity error: all four local QEMU threads are named
+qemu-system-x86, so names matched the main thread and cannot identify a vCPU.
+Its original events and derived JSON remain. The corrected read-only replay,
+host-scheduler-recovered.json, leaves all four identities unresolved. Its old
+interval numbers are invalid and are not published in the results table.
+Job 1201 instead joins observed fork ancestry with KVM vcpu_id records. It
+maps four distinct local TIDs to four distinct global host TIDs. Its two-second
+sleep pilot records 95,206 events with no reported overrun, commit overrun or
+drop, and 7,914 complete switch-out/in intervals within host receipt markers.
+The largest runnable-to-running wait is 3,155 us. Sleeping time and runnable
+waiting time stay separate. Final incomplete intervals remain explicit.
+
+| Job / arm | Control | Cyclic maximum, us | Largest host runnable wait, us | Host lost events | Guest overruns |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 1200 / Native | Sleep pilot, identity unresolved | — | — | 0 | — |
+| 1201 / Native | Sleep pilot, four KVM identities | — | 3,155 | 0 | — |
+| 1202 / Native | 60-second event diagnostic | 3,749 | 4,001 | 0 | 9,178,438 |
+| 1202 / eBPFOS image | 60-second event diagnostic | 5,312 | 5,997 | 0 | 9,980,415 |
+
+Job 1202 finishes both original 60-second diagnostic workloads: minimum thread
+cycles are 59,205 / 59,207 and neither crosses the fixed 10 ms trace-stop
+threshold. Their maximum ratio is 1.416911 and gap +1,563 us; PostgreSQL cost
+ratio is 1.001215. These are instrumented diagnostic values, not a replacement
+for the ten alternating timing pairs. Host capture reads 1,289,674 / 1,203,589
+events, reports zero loss and identifies all four vCPUs on both arms. Guest
+event capture overruns heavily. Old partial-event association produced timer
+and wakeup durations incompatible with cyclictest's maxima; those cannot
+serve as kernel-path attribution.
+
+51722d9ecb consumes each observed timer start at its expiry, matches callback
+identity, retires a task's pending/resumed episode when it switches out, and
+marks missing/lost event evidence explicitly. Candidate correlations remain
+in the diagnostic JSON, while established duration fields stay unknown when
+loss statistics are missing or nonzero. Read-only replay of both 1202 arms
+now reports retained_events_lossless=false and leaves those duration fields
+empty. The two earlier zero-loss 1155 controls retain the exact marked-cycle
+deadline delays, 16,293.044 / 31,534.171 us. The new outputs are named
+latency-context-loss-aware.json; original raw and earlier JSON are preserved.
+
+Limits: host markers are serial receipt times, polled by the existing guest
+controller, rather than an exact guest/host clock bridge. In particular they
+can omit an initial guest interval. Complete host descheduling intervals do
+not include time spent running inside KVM or interrupt handlers; a runnable
+wall-time interval also differs from a schedstat counter increment. Neither
+the largest host interval nor its sum is subtracted from a guest maximum.
+This captures a missing host observation, without attributing a particular
+guest cycle or claiming exclusive/equal host exposure. Precise clock bridging
+and full-duration lossless guest capture remain separate obligations.
+
+The next capture repair uses independent per-CPU trace pipes and parallel
+compression, preserving stack continuations and per-CPU order when merging
+their printed timestamps. Cross-CPU timestamp ties retain only that printed
+precision. It changes diagnostic collection, not workload settings or the
+10 ms stop. Its focused pilot and final confirmation are recorded below.

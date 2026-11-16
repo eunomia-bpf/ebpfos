@@ -1,0 +1,5 @@
+job,revision,configuration,image,control,matched_vcpus,host_read_events,host_lost_events,guest_overruns,cyclic_max_us,host_max_runnable_wait_us,raw
+1200,78a818a525,04-isolation,native,sleep_pilot_identity_unresolved,0,53091,0,,,,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-host-scheduler-pilot/pilot-native
+1201,a4a1ce1a19,04-isolation,native,sleep_pilot_KVM_identity,4,95206,0,,,3155,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-host-scheduler-pilot-kvm/pilot-native
+1202,a4a1ce1a19,04-isolation,native,full_duration_instrumented_control,4,1289674,0,9178438,3749,4001,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-host-scheduler-latency-trace/00-native
+1202,a4a1ce1a19,04-isolation,aot,full_duration_instrumented_control,4,1203589,0,9980415,5312,5997,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-host-scheduler-latency-trace/00-aot
