@@ -737,7 +737,8 @@ def formal_check(tree, targets, output, jobs, *, lean_threads=None):
         if obj.is_file() and all(obj.stat().st_mtime >= dependency.stat().st_mtime for dependency in inputs):
             return dict(module=name, status='retained', seconds=0, returncode=0)
         begun = time.monotonic()
-        command = [str(lean), '-j', str(lean_threads or max(1, jobs//workers)), '-o', str(obj), str(path)]
+        threads = lean_threads if lean_threads is not None else max(1, jobs//workers)
+        command = [str(lean), '-j', str(threads), '-o', str(obj), str(path)]
         (output/(name+'.json')).write_text(json.dumps(command)+'\n')
         with unit_memory_slot(memory/name.replace('.', '_'), 'lean'):
             with (output/(name+'.log')).open('wb') as stream:
