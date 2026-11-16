@@ -164,8 +164,11 @@ def main():
         baseline = [produced[name] for name in methods]
     from tools.common import thread_map, memory_workers
     jobs = memory_workers(None, root=out/'candidate-units')
-    with thread_map(lambda entry: candidate(tree, entry, args.transform,
-                    out/'candidate-units', args.script), baseline, jobs=jobs) as results:
+    # Different retained packages can reuse the same numeric unit directory.
+    # Independent emitters keep separate outputs even in that case.
+    with thread_map(lambda item: candidate(tree, item[1], args.transform,
+                    out/'candidate-units'/str(item[0]), args.script),
+                    list(enumerate(baseline)), jobs=jobs) as results:
         changed = list(results)
     prepare_image(baseline, out/'baseline', frame_reader=frames, pack_objects=True)
     prepare_image(changed, out/'candidate', frame_reader=frames, pack_objects=True)
