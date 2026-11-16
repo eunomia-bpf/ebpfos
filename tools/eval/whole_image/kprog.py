@@ -10,7 +10,7 @@ import copy
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
 import csv
-from dataclasses import asdict
+from dataclasses import asdict, replace
 import gzip
 import importlib.util
 import json
@@ -514,8 +514,7 @@ def call_contexts(tree, inputs, output, jobs):
             signature = info['signature']
             statement, error = '', info['error']
             if signature is not None:
-                insn = copy.deepcopy(insn)
-                insn.kernel_function = signature
+                insn = replace(insn, kernel_function=signature)
                 try:
                     lines = []
                     encoder.append_branch_or_ret(lines, insn, addresses, next_addr=insn.end_addr)
