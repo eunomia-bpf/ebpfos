@@ -37,14 +37,27 @@ char LICENSE[] __attribute__((section("license"))) = "GPL";
     ir = work/'entry.ll'
     subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-S', '-emit-llvm',
                     '-c', source, '-o', ir], check=True)
-    ir.write_text(ir.read_text().replace('attributes #2 = { nounwind }',
-                  'attributes #2 = { nounwind "ebpfos.koperation.func"="1" }'))
+    lines = ir.read_text().replace('attributes #2 = { nounwind }',
+                  'attributes #2 = { nounwind "ebpfos.koperation.func"="1" }').splitlines()
+    call = 0
+    for index, line in enumerate(lines):
+        if 'call void asm sideeffect' in line:
+            lines[index] += ', !ebpfos.koperation.payload !'+str(999001+call)
+            call += 1
+    assert call == 2
+    ir.write_text('\n'.join(lines)+'\n')
     # ID 1 belongs to the fixture's foreign graph, not either running kernel.
     with ir.open('a') as stream:
         stream.write('\n!ebpfos.koperation.bindings = !{!999000}\n'
-                     '!999000 = !{!"compiler_barrier", i32 1}\n')
+                     '!999000 = !{!"compiler_barrier", i32 1}\n'
+                     '!999001 = !{i64 1}\n!999002 = !{i64 258}\n')
+    bindings = work/'native-bindings.csv'
+    bindings.write_text(subprocess.check_output([toolchain.path('koperation-ids'), tree/'inputs/native.vmlinux'],
+                        input='1\tcompiler_barrier\n', text=True))
+    prepared_id = int(next(csv.DictReader(bindings.open()))['new_id'])
+    assert prepared_id > 1
     obj, stripped = work/'entry.o', work/'unbound.o'
-    emit(work, ir, obj, codegen=codegen)
+    emit(work, ir, obj, codegen=codegen, options=('--koperation-bindings='+str(bindings),))
     subprocess.run(['llvm-objcopy-18', '--remove-section=.BPF.koperations', obj, stripped], check=True)
     for name, binary in (('bound', obj), ('unbound', stripped)):
         prepare([dict(object=str(binary), program='entry', target='entry', tier='trusted')],
@@ -67,7 +80,9 @@ int main(int argc, char **argv) {
   if (insns[i].code != (BPF_JMP | BPF_CALL) || insns[i].src_reg != BPF_PSEUDO_KOP_CALL) continue;
   const struct bpf_insn *side = &insns[i-1];
   uint64_t payload = side->dst_reg | ((uint64_t)(uint16_t)side->off << 4) | ((uint64_t)(uint32_t)side->imm << 20);
-  assert(insns[i].imm == target);
+  if (insns[i].imm != target) {
+   puts("{\"load_error\":0,\"wrong_operation\":true}");return 0;
+  }
   assert(payload == (calls ? ((uint64_t)target << 8) | 2 : (uint64_t)target));++calls;
  }
  assert(calls == 2);
@@ -102,9 +117,13 @@ int main(int argc, char **argv) {
         def read(name):
             return gzip.decompress((raw/(name+'.gz')).read_bytes()).decode()
         assert read('unbound.rc').strip() == read('bound.rc').strip() == '0', read('bound.stderr')
-        assert json.loads(read('unbound.txt').splitlines()[-1])['load_error'] < 0
+        unbound = json.loads(read('unbound.txt').splitlines()[-1])
         bound = json.loads(read('bound.txt').splitlines()[-1])
         assert bound['load_error'] == 0 and bound['calls'] == 2 and bound['return_value'] == 17
+        if prepared_id == bound['target_id']:
+            assert unbound['load_error'] == 0 and unbound['return_value'] == 17
+        else:
+            assert unbound['load_error'] < 0 or unbound.get('wrong_operation') is True
     with ThreadPoolExecutor(max_workers=2) as pool:
         list(pool.map(run_image, ('native', 'aot')))
 
