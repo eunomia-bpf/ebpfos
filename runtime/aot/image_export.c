@@ -302,8 +302,9 @@ static int export_parallel(unsigned jobs, const char *directory, FILE *loads,
  * object: it is queued for one retry, the worker is stopped, and a
  * replacement takes its own slot. Verify-only loads that exhaust their CPU
  * budget receive a separate non-verdict row and are not retried. CPU-active
- * loads otherwise run to their end. A stopped worker that cannot leave the kernel
- * is not waited for. Active loads are reported every minute so the console
+ * loads otherwise run to their end. A stopped worker can still be releasing
+ * verifier state in the kernel; its slot is reused after it is reaped. The
+ * outer guest timeout bounds that wait. Active loads are reported every minute so the console
  * stays live. Slots are reused for the whole batch: a guest with many lost
  * loads needs more replacements than the batch has concurrency, and capping
  * the total left the plan's tail with no load and no row at all (census
@@ -404,7 +405,7 @@ static int export_parallel(unsigned jobs, const char *directory, FILE *loads,
   if (!active) {
    bool draining = false;
    for (unsigned slot = 0; slot < jobs; ++slot)
-    draining |= children[slot] && stopped_at[slot] && now - stopped_at[slot] < 5;
+    draining |= children[slot] && stopped_at[slot];
    if (draining) {usleep(20000);continue;}
    if (pending) atomic_store(&work->result, 1);
    break;

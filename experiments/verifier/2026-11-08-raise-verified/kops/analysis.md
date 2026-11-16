@@ -4411,3 +4411,26 @@ unmapped baseline definition. No new host test node is added. The current
 base and prepared inputs stay fixed for this run; all subsequent Native and
 preparation writes follow it. Counts and the next fix will be recorded after
 the actual completed result, with budget/infrastructure outcomes separate.
+
+848 passes the two existing host controls, then loads the 1,752 current
+manifest members on the retained a7 image. Independent inspection recovers
+the exact original batch plans for all 18 absent names: their object and
+frame files still exist, and each original ELF root symbol remains present.
+The focused runner now supports a retained-missing-only supplement. It reads
+those saved plans and rebases their existing pool sidecars through the same
+pool_labels helper; it never guesses a renamed function or recompiles a
+retired source. This allows the original 1,770-member cohort to be completed
+without repeating the 1,752 current members. The existing checkpoint test
+covers that supplement as well.
+
+The current run also reproduces the missing-tail infrastructure failure.
+After stopping all budget-exceeded workers, export_parallel abandoned the
+pending tail if reap notifications took more than five seconds. Verifier
+cleanup can outlive that delay; the kernel already checks signal_pending
+inside its verification loop. The runner now keeps polling for those reaps
+under the existing outer guest timeout, then reuses the slots normally.
+The existing real-fork control hides reap notifications for eight seconds
+after simultaneous budget stops and requires both tail loads to finish.
+This relaxes a scheduler timeout; kernel limits, verifier rules, ordinary
+programs and the six measurement definitions are unchanged. Already
+completed verdicts remain evidence; only never-attempted loads need recovery.

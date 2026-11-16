@@ -109,7 +109,7 @@ def aot_lifetime(tree, output):
 def assembly_group(tree, output, report, baseline, opcode, requires=None, reprepare=False, prepared=None,
                    memory_mib=2048, load_jobs=0, native_family=None, diagnostic=None, collect_only=False,
                    baseline_cohort=False, batch_size=512, load_cpu_seconds=60, timeout_seconds=1200,
-                   error_class=None):
+                   error_class=None, retained_missing=False):
     """Reverify a complete source-opcode family using retained prepared objects."""
     from tools.aot.prepare import pool_labels
     output.mkdir(parents=True, exist_ok=True)
@@ -152,6 +152,25 @@ def assembly_group(tree, output, report, baseline, opcode, requires=None, reprep
     files = json.loads((source/'files.json').read_text())
     lines = [line for line in Path(files['image.tsv']).read_text().splitlines()
              if line.split('\t')[2] in selected]
+    retained_sources=[]
+    if retained_missing:
+        # A historical cohort can contain retired Source roots. Reuse their
+        # exact saved plans and inputs, never guess a renamed source symbol.
+        selected.difference_update(line.split('\t')[2] for line in lines)
+        lines=[]
+        for label in json.loads((baseline/'batches.json').read_text()):
+            folder=baseline/label
+            original=json.loads((folder/'files.json').read_text())
+            restored=[line for line in Path(original['image.tsv']).read_text().splitlines()
+                      if line.split('\t')[2] in selected]
+            for line in restored:
+                for name in (line.split('\t')[0],line.split('\t')[4]):
+                    if name!='-':
+                        files[name]=original[name]
+            if restored:
+                lines.extend(restored)
+                retained_sources.append((original,json.loads((folder/'pools.json').read_text())
+                                         if (folder/'pools.json').is_file() else {}))
     unmapped=sorted(selected-{line.split('\t')[2] for line in lines})
     missing=[dict(function=name,before=before.get(name,{}).get('status','absent'),
                   after='unmapped',first_diagnostic='definition absent from current prepared manifest')
@@ -167,12 +186,15 @@ def assembly_group(tree, output, report, baseline, opcode, requires=None, reprep
     (output/'files.json').write_text(json.dumps(subset, indent=2)+'\n')
     pool_source=source/'pools.json' if reprepare or prepared else tree/'inputs/prepared/pools.json'
     pools = pool_labels(subset, json.loads(pool_source.read_text()), source_files=files)
+    for original,original_pools in retained_sources:
+        pools.update(pool_labels(subset,original_pools,source_files=original))
     (output/'pools.json').write_text(json.dumps(pools)+'\n')
     (output/'cohort.json').write_text(json.dumps(dict(opcode=opcode, requires=requires, source=str(report),
         native_family=native_family,diagnostic=diagnostic,baseline_cohort=baseline_cohort,
         batch_size=batch_size,memory_mib=memory_mib,load_jobs=load_jobs,
         load_cpu_seconds=load_cpu_seconds,timeout_seconds=timeout_seconds,
         selection_error_class=error_class,unmapped_definitions=len(unmapped),
+        retained_missing=retained_missing,
         selected_definitions=len(selected), prepared_entries=len(lines)), indent=2)+'\n')
     if collect_only:
         # Read both retained single-guest runs and current batched runs.
@@ -1122,6 +1144,8 @@ def main():
     parser.add_argument('--assembly-native-family', help='actual instruction-record family for a whole-definition census batch')
     parser.add_argument('--assembly-diagnostic', help='recorded first refusal to isolate within that family')
     parser.add_argument('--assembly-error-class', help='select the entire baseline refusal class across instruction families')
+    parser.add_argument('--assembly-retained-missing', action='store_true',
+                        help='load only absent historical roots using their exact retained baseline plans')
     parser.add_argument('--assembly-collect-only', action='store_true', help='summarize saved whole-definition verdict rows without another load')
     parser.add_argument('--assembly-baseline-cohort', action='store_true', help='repeat the baseline cohort including its previously accepted definitions')
     parser.add_argument('--kops-controls', action='store_true')
@@ -1146,7 +1170,7 @@ def main():
                        args.assembly_memory_mib,args.assembly_load_jobs,args.assembly_native_family,args.assembly_diagnostic,
                        args.assembly_collect_only,args.assembly_baseline_cohort,
                        args.assembly_batch_size,args.assembly_load_cpu_seconds,args.assembly_timeout_seconds,
-                       args.assembly_error_class)
+                       args.assembly_error_class,args.assembly_retained_missing)
         return
     if args.kops_controls:
         kops_controls(args.tree.resolve(),args.output.resolve(),args.kops_family)
