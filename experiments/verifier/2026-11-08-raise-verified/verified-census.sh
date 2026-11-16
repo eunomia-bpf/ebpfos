@@ -6,8 +6,11 @@
 # means. A load stopped at 1 CPU-second reports budget_exceeded, and the
 # 2026-11-15 census measured a *verified* load's own verification at up to
 # 22.0 s CPU (p99 0.08 s over 23,002 loads), so at 1 s real verifications
-# leave the verified count. Four loads in a 6,144 MiB guest is the
-# configuration that census completed under.
+# leave the verified count.
+# Four loads in a 6,144 MiB guest is a setting, not an inherited default: the
+# 10,819 of 2026-11-15 ran at 4,096 MiB, --load-jobs 0 (which export_workers
+# caps to 2) and no CPU budget, so that count is a 4096/2 number and this
+# census differs from it in workers and budget as well as base.
 #
 # usage: verified-census.sh REV CENSUS_DIR [extra make variables...]
 set -eu
