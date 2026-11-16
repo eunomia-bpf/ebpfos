@@ -1698,6 +1698,25 @@ def test_verify_only_census_reruns_only_the_batches_that_lost_their_guest(tmp_pa
         assert len(commands) == 1 and submitted == []
         assert len(list(csv.DictReader((legacy/'comparison.csv').open()))) == 1
 
+        # A historical refusal class spans instruction families. A source
+        # definition absent from the current manifest stays explicit rather
+        # than silently shrinking the baseline cohort or acquiring a verdict.
+        baseline_rows=list(csv.DictReader((options['output']/'entries.csv').open()))
+        with (options['output']/'entries.csv').open('w') as stream:
+            writer=csv.DictWriter(stream,list(baseline_rows[0]),lineterminator='\n')
+            writer.writeheader();writer.writerows(baseline_rows)
+            writer.writerow(dict(baseline_rows[0],function='retired_function'))
+        class_output=tmp_path/'class-focused'
+        control['assembly_group'](**dict(arguments,output=class_output,native_family=None),
+                                  error_class='verified')
+        cohort=json.loads((class_output/'cohort.json').read_text())
+        assert cohort['selected_definitions']==5 and cohort['prepared_entries']==4
+        assert cohort['unmapped_definitions']==1 and cohort['selection_error_class']=='verified'
+        missing=list(csv.DictReader((class_output/'unmapped-definitions.csv').open()))
+        assert len(missing)==1 and missing[0]['function']=='retired_function'
+        comparison=list(csv.DictReader((class_output/'comparison.csv').open()))
+        assert len(comparison)==5 and comparison[-1]['after']=='unmapped'
+
 def qualify_type_names(work):
     """Shift only BTF numbering; names and the packaged object stay equal."""
     work.mkdir()

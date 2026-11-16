@@ -4386,3 +4386,28 @@ will use 845's actually remaining register class, rather than repeat the
 entire 190-definition set. An ordinary-helper rejection control remains
 necessary to distinguish this descriptor-only contract from an ABI change.
 No recovery count is claimed for this new source until those loads finish.
+
+### Full historical register-initialization cohort on the current base
+
+The coordinator's 18:40 request selects all 1,770 definitions classified
+register_initialization by the completed November 15 census, across every
+instruction family. Of those historical refusals, 1,668 named R12 and the
+other 102 named other registers. This is a historical cohort identity;
+the new run counts each actual outcome on Native a7 rather than extrapolate
+the 190-definition UD2 result. 847 never started after 846 failed, so its
+frame/MSR source repair has not reached the running base.
+
+The existing focused control now accepts a baseline error-class selector.
+It delegates to the same normal-load census batch runner. Current packaging
+maps 1,752 definitions and retains their object files; 18 historical names
+are absent from its manifest. The full 1,770-row comparison retains those
+18 as unmapped, without an attempted-load or verifier verdict. A separate
+unmapped-definitions.csv records them and cohort.json records both sizes.
+This repairs incomplete reporting of a historical cohort, without changing
+the six measurement definitions or introducing another loader.
+
+The existing checkpoint test also covers cross-family selection and an
+unmapped baseline definition. No new host test node is added. The current
+base and prepared inputs stay fixed for this run; all subsequent Native and
+preparation writes follow it. Counts and the next fix will be recorded after
+the actual completed result, with budget/infrastructure outcomes separate.
