@@ -622,7 +622,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Retire orphan native side code after its original body is replaced. | [alternatives.py](../tools/aot/alternatives.py) |
 | Resolve retained LLVM's symbolic KOperations against the target image, share name resolutions across parallel modules, and re-emit through the backend. | [bind_koperations.py](../tools/aot/bind_koperations.py) |
 | Rebind one KOperation's ID/payload in census and the backend, and normalize each source module before provider imports merge their ID tables. | [koperation_rebind.h](../tools/componentizer/plan/koperation_rebind.h) |
-| Replay one retained verification batch through the current loader and report planned entries, load rows and recorded tiers without changing its source census. | [batch_control.py](../tools/aot/batch_control.py) |
+| Replay one retained verification batch or its short plan through the current loader; report actual rows, recorded tiers, OOM evidence and retained baseline admissions without changing the source census. | [batch_control.py](../tools/aot/batch_control.py) |
 | Select boot milestones from Linux's sections and initcall relocations. | [boot_scope.py](../tools/aot/boot_scope.py) |
 | Bind materialized BTF IDs to the final image, never to the build guest. | [btf.py](../tools/aot/btf.py) |
 | Resolve A1's symbolic scalar IDs with the image's ordinary libbpf reader. | [btf_ids.c](../tools/aot/btf_ids.c) |
@@ -630,7 +630,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Build A1 guest artifacts together through CMake against the producer kernel's userspace SDK. | [build_export.py](../tools/aot/build_export.py) |
 | Carry the census compiler's bound runtime captures into its AOT manifest. | [capture_sites.py](../tools/aot/capture_sites.py) |
 | Prepare AOT load bodies directly from Source results; import providers from retained lowered IR on demand, without a full preliminary packaging pass. | [census.py](../tools/aot/census.py) |
-| Admit and export a census in bounded build guests, join manifests, and report paper-target tiers, first refusals and a separate private-prototype diagnostic arm; verified-origins uses shared verifier_diagnostics for observed pointer origins and code bytes. | [census_export.py](../tools/aot/census_export.py) |
+| Admit and export a census in bounded build guests, checkpoint actual rows after each completed batch, retain kernel-image file identity in batch receipts, and join manifests. Report paper-target tiers, first refusals, separate load-budget outcomes and a private-prototype diagnostic arm; verified-origins uses shared verifier_diagnostics for observed pointer origins and code bytes. | [census_export.py](../tools/aot/census_export.py) |
 | Rank all AOT census failures by the phase that actually refused a body. | [census_report.py](../tools/aot/census_report.py) |
 | Prepare an already lowered census unit for build-time admission and export. | [census_unit.cpp](../tools/aot/census_unit.cpp) |
 | Identify constants whose source explicitly permits private copies. | [constant_names.cpp](../tools/aot/constant_names.cpp) |

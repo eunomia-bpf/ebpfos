@@ -69,6 +69,15 @@ static size_t count_rows(const char *path)
  return rows;
 }
 
+static int budget_loader(struct object *object, const char *directory, FILE *loads,
+                         FILE *records, unsigned diagnostic_arm, FILE *timing)
+{
+ if (object == objects || object == objects+1)
+  for (volatile unsigned spin = 0;;++spin) {}
+ fprintf(loads, "%s,verified,0,0\n", object->path);
+ return 0;
+}
+
 int main(int argc, char **argv)
 {
  assert(argc == 4);
@@ -137,6 +146,24 @@ int main(int argc, char **argv)
  }
  for (unsigned i = 0; i < bulk_units; ++i)
   assert(atomic_load(&attempts[i]) == (i < bulk_losses ? 2 : 1));
+ /* Both slots exceed their CPU budget together. Reap and replace them, then
+  * finish the tail: budgets are recorded separately and are never retried. */
+ verification_only = true;load_cpu_seconds = 1;
+ count = 4;many[3].next = NULL;
+ snprintf(path, sizeof(path), "%s/loads-budget.csv", directory);loads = fopen(path, "w+");
+ snprintf(path, sizeof(path), "%s/records-budget.csv", directory);records = fopen(path, "w+");
+ snprintf(path, sizeof(path), "%s/progress-budget.log", directory);progress = fopen(path, "w+");
+ result = export_parallel(2, directory, loads, records, 0, budget_loader);
+ assert(result == 0);
+ fclose(loads);fclose(records);fclose(progress);
+ snprintf(path, sizeof(path), "%s/loads-budget.csv", directory);
+ FILE *budget_rows = fopen(path, "r");assert(budget_rows);
+ unsigned budgets = 0, verified = 0;char line[4096];
+ while (fgets(line, sizeof(line), budget_rows)) {
+  budgets += strstr(line, ",budget_exceeded,") != NULL;
+  verified += strstr(line, ",verified,") != NULL;
+ }
+ fclose(budget_rows);assert(budgets == 2 && verified == 2);
  munmap(attempts, 256 * sizeof(*attempts));
  return 0;
 }
