@@ -84,7 +84,7 @@ def functions(path):
     return found
 
 
-def special_instructions(path):
+def special_instructions(path, observed=None):
     """Sorted (address, mnemonic) of every special instruction in the image's code."""
     found = []
     with subprocess.Popen(['llvm-objdump-18', '-d', '--no-show-raw-insn', '--no-leading-headers', str(path)],
@@ -96,33 +96,48 @@ def special_instructions(path):
             head = head.strip()
             if not re.fullmatch(r'[0-9a-f]{8,16}', head):
                 continue
+            address = int(head, 16)
+            if observed is not None and address in observed:
+                observed[address] = text.strip()
             name = mnemonic(text)
             if name:
-                found.append((int(head, 16), name))
+                found.append((address, name))
     found.sort()
     return found
 
 
 class Image:
-    def __init__(self, path, features):
+    def __init__(self, path, features, observed=None):
         self.functions = functions(path)
         self.ranges = sorted((start, start + size, name) for name, (start, size) in self.functions.items())
         self.starts = [row[0] for row in self.ranges]
-        self.special = special_instructions(path)
+        self.special = special_instructions(path, observed)
         self.addresses = [row[0] for row in self.special]
         elf = ELF(path, relocatable=False, machine=None, load_symbols=False)
         table = next(s for s in elf.sections if s.name == '.altinstructions')
         self.alternatives = collections.defaultdict(list)
         self.records = collections.defaultdict(collections.Counter)
+        self.observed_patch_records = collections.defaultdict(set)
+        sampled = sorted(observed) if observed is not None else []
+        def mark(site, length, table):
+            for address in sampled[bisect.bisect_left(sampled, site):
+                                   bisect.bisect_left(sampled, site+length)]:
+                self.observed_patch_records[address].add(table)
         for section in elf.sections:
             stride = TABLES.get(section.name)
             for at in range(0, len(section.data) - stride + 1, stride) if stride else ():
-                owner = self.owner(section.header[3] + at + struct.unpack_from('<i', section.data, at)[0])
+                site = section.header[3] + at + struct.unpack_from('<i', section.data, at)[0]
+                owner = self.owner(site)
                 if owner:
                     self.records[owner][section.name] += 1
+                if section.name not in ('.altinstructions', '.orc_unwind_ip'):
+                    # Conservative window for one x86 patch instruction;
+                    # alternatives carry their actual original span below.
+                    mark(site, 15, section.name)
         for at in range(0, len(table.data) - ALT.size + 1, ALT.size):
             instr, repl, flags, length, repl_length = ALT.unpack_from(table.data, at)
             site, replacement = table.header[3] + at + instr, table.header[3] + at + 4 + repl
+            mark(site, length, '.altinstructions')
             feature, negate = flags & 0xffff, bool((flags >> 16) & 1)
             owner = self.owner(site)
             if owner:
@@ -165,6 +180,44 @@ def replacement_entries(function_names, manifest=()):
     return entries
 
 
+def annotate_samples(paths, features, folder, out):
+    """Map captured PCs to static image instructions, retaining patch ambiguity.
+
+    This does not read live instruction bytes or infer dynamic spill counts.
+    Missing exact disassembly matches stay missing; no nearest instruction
+    is invented for a PC in a patched sequence, assembly gap or another image.
+    """
+    from tools.kvm_guest.rip_sampler import symbols_of
+    def one(item):
+        label, path = item
+        raw = folder/label
+        counts = collections.Counter(int(line, 16) for line in (raw/'rips-raw.txt').read_text().splitlines())
+        observed = dict.fromkeys(counts)
+        image = Image(path, features, observed)
+        starts, names = symbols_of(kallsyms=raw/'kallsyms')
+        rows = []
+        for pc, count in counts.most_common():
+            index = bisect.bisect_right(starts, pc)-1
+            rows.append(dict(image=label, pc=hex(pc), samples=count,
+                guest_symbol=names[index] if index>=0 else '',
+                static_image_owner=image.owner(pc),
+                static_image_instruction=observed[pc],
+                nearby_patch_records=' '.join(sorted(image.observed_patch_records[pc]))))
+        return rows
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        rows = [row for group in pool.map(one, paths) for row in group]
+    out.mkdir(parents=True, exist_ok=True)
+    with (out/'sampled-instructions.csv').open('w', newline='') as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator='\n')
+        writer.writeheader(); writer.writerows(rows)
+    summary = dict(samples=str(folder), observations=sum(row['samples'] for row in rows),
+        exact_static_instruction_matches=sum(row['samples'] for row in rows if row['static_image_instruction']),
+        near_patch_record=sum(row['samples'] for row in rows if row['nearby_patch_records']),
+        limits='Static image annotation of captured PCs, not live-byte capture, executed instruction totals, spill counts or timing gain. Unmatched PCs stay unknown; patch windows are conservative.')
+    (out/'sample-summary.json').write_text(json.dumps(summary, indent=2)+'\n')
+    print(json.dumps(summary))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('native', type=Path)
@@ -173,12 +226,17 @@ def main():
     parser.add_argument('--object', type=Path, help="the AOT link's relocatable vmlinux.o")
     parser.add_argument('--manifest', type=Path, help='bound replacement manifest for canonical function names')
     parser.add_argument('--out', type=Path)
+    parser.add_argument('--samples', type=Path, help='annotate retained native/aot RIP observations using the same image readers')
     args = parser.parse_args()
     features = {}
     for line in args.features.read_text().splitlines():
         if line and not line.startswith('#'):
             bit, value = line.split('\t')[:2]
             features[int(bit)] = value == '1'
+    if args.samples:
+        annotate_samples((('native', args.native), ('aot', args.aot)), features,
+                         args.samples, args.out or args.samples/'annotation')
+        return
     with ThreadPoolExecutor(max_workers=2) as pool:
         native, aot = list(pool.map(lambda path: Image(path, features), (args.native, args.aot)))
     entries = replacement_entries(aot.functions, json.loads(args.manifest.read_text()) if args.manifest else ())
