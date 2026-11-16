@@ -1223,3 +1223,38 @@ KOPS focused comparison explicitly repeats816's whole190-definition cohort (incl
 KOPS 2026-11-16 06:19 UTC execution:817 PASS12s (eight object targets,505078784-byte PSS peak). 818 Native-only12GiB RUNNING after817, receipt queue/job-818/trials/1794809870175293368/receipt.json. 819 rebind-only8GiB AFTER818, trial1794809877388023371. 820 normal190-definition comparison4GiB AFTER819, trial1794809887796348002, out raw/kops-definition-subset-source815-ud2-proof-call-repaired-20261116. 821 frame/flags/perCPU-RMW controls4GiB ALSOAFTER819, trial1794809900392134758; its failure does not suppress820. Both guests use2GiB; subset has4CPUs/2loadworkers. All commands dry-run before submission, REV79d26bb3bc. NoSource extraction/lowering/package writer in this chain; only existing Native and target bindings update in place. KOPS will publish actual820/821 results and release inputs nextwake.
 
 KOPS 2026-11-16 06:40 UTC:818 SUCCESS06:28:12 (616s),819 SUCCESS06:37:19 (547s),821 all3realguestcontrolsSUCCESS06:37:42. Preservedcompiled40/40bytes; ordinaryBPF16/40; ordinaryhelpernegativeEACCES/R12!read_ok;39driverchecks pass. Flags6verified5refused andperCPU-RMW6verified4refused matchexpectations. Nativefa4 andpreparedtargetbindingscurrent; Source815LLVMretained, noSourcewriter. 820normal190-definitiongueststillRUNNING: progressingthroughactualloads buttwoactiveverifications>100CPUseconds afterearlierR12barrierremoved. DoNOTpublishpartialcountorreplaceitsNative/preparedinputs. Final820resultsneededbeforewriterrelease; allrawretained. Fullcensusownerper-loadbudget/progressive-rowspersistence isnowimmediatelyrelevant, exactactiveclasshandoffininbox.
+
+### USECASE: KOperation name relocation proved; isolation retry and readers, 2026-11-16
+
+922538b267 (published through c473bed363) retains operation names in the
+existing compiler's nonallocated .BPF.koperations records and resolves them
+in the shared image_link prepare-load callback against the running BTF.
+Descriptor-declared ID fields in sidecar payloads move with call immediates;
+other payload bits and operation semantics remain. Compiler preparation also
+updates the retained table when --koperation-bindings changes its IDs.
+
+Focused real KVM proof 1124 at 639a1d2642 passed in 5.97 seconds: one object
+prepared against Native uses ID71262 there and ID36760 on the installed AOT.
+Both calls, both payload codecs, execution and clone pass (return17). Without
+names the Native load still works and AOT returns EINVAL. Earlier synthetic
+foreign-ID proof1122 also passed. Results37a11f21a3, CSV and report in
+experiments/perf/attribution/. No whole-image publication or coverage total is
+claimed. Old objects lacking names need refresh through the corrected compiler;
+CORE was told. No kernel build is needed solely for symbolic object metadata.
+
+1109 had already started06:43:57 at recorded0dd408a9a0, so its REV was left
+intact. It failed137 at06:53:47 during extraction: declared40GiB, admitted11GiB,
+PSS11,813,038,080 > admitted11,811,160,064 bytes. The queue records a budget
+kill, not a compiler refusal or a proved Workspace OOM. All raw stays.
+With55GiB available and no active producer, USECASE queued ONE incremental
+retry1125 (trial1794812354541105307), same tree/config boot/JOBS24, REV639a1d2642,
+heavy40GiB priority2. Its start record confirms an actual40GiB budget. CORE
+was notified to avoid a duplicate producer. Raw steps-isolation-retry-after-1109-20261116.
+
+Old readers1110–1113/1117 have no worker logs and dependency-failed receipts.
+Their replacements, all after1125 in heavy8GiB:1126 trace,1127 Native ROS2 load,
+1128 compiled ROS2 load,1129 ten real-time pairs with contention records
+(priority1), then1130 scalar controls/body comparison/ten application pairs
+(priority0). Workload settings and individual CPU pinning stay unchanged.
+No result follows from queue submission; actual restored isolation artifacts
+and completed pairs remain required. Next USECASE reader is1126.
