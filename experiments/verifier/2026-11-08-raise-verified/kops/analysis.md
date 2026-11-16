@@ -4721,3 +4721,48 @@ These results complement the universal model above and 863's hardware
 stack-tag comparison. All 864 failed-fixture raw output remains separate.
 Native/prepared/image contents and the six measurement definitions stay fixed,
 and all KOperation semantic labels remain trusted pending complete refinement.
+
+### 2026-11-16: descriptor lifetime crash repair, job 867
+
+Question: does retaining an immutable KOperation contract across proof-service
+registration eliminate the observed descriptor-table lifetime failure?
+VERIFIED's corrected 21:55 diagnosis places the old fault at the later
+proof_helper_preserve_mask read: the descriptor address was valid, but its
+loaded kop pointer was NULL. An earlier guard alone does not protect a table
+entry that moves during subsequent krealloc/sort. Kernel035a7de11 copies the
+static kop pointer and flags before registering services, then uses those
+copies through proof expansion; the existing missing-contract error behavior
+also handles a missing entry at the initial lookup.
+
+Setup: source b013e4a4da, kernel035a7de11, one in-place Native replacement,
+20 GiB requested/15 GiB admitted, peak process-tree PSS 13,700,814,848 bytes.
+The new image is 5,014,528 bytes, built 22:08:05 UTC. No AOT image is built.
+
+| Step | Result | Seconds |
+| --- | --- | ---: |
+| Kernel objects / Native replacement | pass / pass | 8 / 732 |
+| Shared binding tools | pass | 1 |
+| Ordinary clobber and compiled-instruction preservation | pass | 6 |
+| Production KOperation binding fixture | 1 passed (58.04 test seconds) | 62 |
+| Full MOV dispatcher / actual STACK aliases | 144 forms, 4608 comparisons, 0 mismatches | 289 |
+| Original four-requested-worker batch-000 replay | resource control failed | 1803 |
+
+The Native verification guests boot normally. Complete serial and kernel
+logs contain no Oops/BUG/lower_kop_proof_regions report in the replay, whereas
+859 had two Oops. The batch writes all 2016 planned rows: 1234 verified,
+684 rejected, 55 budget exceeded and 43 pipeline bugs. It records 26 guest
+OOM events and loader rc 1, so this remains a failed resource control rather
+than a clean census. All unknown/resource outcomes stay distinct from verifier
+refusals. Four requested loaders and the original 6144 MiB/60 CPU-second
+settings are retained; isolated single-object controls do not replace this
+larger in-flight reproduction. This is scoped crash-repair evidence, not a
+claim that every NULL/table-lifetime condition or configuration is proved.
+
+The dispatcher fixture now observes the adapter's own flags and XMM0 as well
+as register values, including provenance-copy and SP-rebinding routes.
+Its 289-second step exposes costly repeated full-dispatch macro expansion
+in the observation build; the next source change shares that adapter body
+across forms and verifies the affected fixture. This changes only proof
+fixture construction. All KOperation semantic labels remain trusted, the old
+39f R12 table keeps its own identity, and the six measurement definitions
+stay fixed. Raw batch/per-entry diagnostics remain at the recorded run path.

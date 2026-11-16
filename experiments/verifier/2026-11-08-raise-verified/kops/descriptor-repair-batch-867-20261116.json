@@ -1,0 +1,18 @@
+{
+  "batch": "batch-000",
+  "planned": 2016,
+  "load_rows": 2016,
+  "missing": 0,
+  "tiers": {
+    "verified": 1234,
+    "rejected": 684,
+    "budget_exceeded": 55,
+    "pipeline_bug": 43
+  },
+  "loader_rc": 1,
+  "seconds": 1801.9080109354109,
+  "memory_mib": 6144,
+  "load_jobs": 4,
+  "load_cpu_seconds": 60,
+  "oom_events": 26
+}

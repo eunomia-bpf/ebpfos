@@ -1,0 +1,7 @@
+kops-proof-objects rc=0 seconds=8 start=1794866188
+native rc=0 seconds=732 start=1794866196
+kops-binding-tools rc=0 seconds=1 start=1794866928
+kops-frame-preservation-controls rc=0 seconds=6 start=1794866929
+kops-binding-controls rc=0 seconds=62 start=1794866935
+kops-register-observations rc=0 seconds=289 start=1794866997
+verified-batch-control rc=2 seconds=1803 start=1794867286
