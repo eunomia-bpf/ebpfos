@@ -4360,3 +4360,29 @@ still awaits its own completed census; the six definitions are unchanged.
 Kprog instruction-semantic labels remain trusted pending concrete binding,
 entry/frame, memory authority and event-correspondence proofs. The normal
 64/190 admission result does not promote those separate proof obligations.
+
+### Remaining frame/MSR proof-call preservation class
+
+The completed 845 diagnostics expose the next instance of the same generic
+proof-call contract gap. Frame-address and safe/unchecked MSR descriptors
+live outside the fixed typed-opcode macro updated in fa4. Their temporary
+proof services therefore still clear ARG6, although the native recipes
+preserve its physical R9. The frame-address family reads RBP into RAX;
+the MSR recipes use RAX/RCX/RDX/R8 and their declared pointers/stack only.
+The existing MSR exception handler changes RAX/RDX or its encoded R8 error
+register and retains R9. Ordinary helper/kfunc calls keep their ABI effects.
+
+Kernel 373abf49b extends the existing source-declared
+proof_helper_preserve_mask to both frame-address operations and all four
+safe/unchecked RDMSR/WRMSR variants. It changes no native bytes, proof
+instructions, generated program bytes, verifier rules or runtime checks.
+The width-eight coerce return and compiled-instruction preservation remain
+intact. The incoming alignment change 50f724726 is retained beneath it;
+the current census 846 keeps its already built a7 image unchanged.
+
+The source is committed before object and KVM checks. All object writes,
+the sole Native refresh and focused loads follow 846. Focused comparisons
+will use 845's actually remaining register class, rather than repeat the
+entire 190-definition set. An ordinary-helper rejection control remains
+necessary to distinguish this descriptor-only contract from an ABI change.
+No recovery count is claimed for this new source until those loads finish.

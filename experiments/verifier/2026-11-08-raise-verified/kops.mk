@@ -46,6 +46,7 @@ kops-proof-objects:
 	$(MAKE) -C $(T)/kernel O=$(T)/build LLVM=-18 -j$(JOBS) \
 	  KCFLAGS="$$(cat $(T)/inputs/native-kcflags.txt)" \
 	  kernel/bpf/verifier.o kernel/bpf/liveness.o kernel/bpf/backtrack.o kernel/ebpfos/koperation.o \
+	  kernel/ebpfos/rdmsr.o kernel/ebpfos/wrmsr.o \
 	  kernel/ebpfos/percpu_arithmetic.o kernel/ebpfos/percpu_xadd.o \
 	  kernel/ebpfos/percpu_cmpxchg.o kernel/ebpfos/percpu_stores.o
 
