@@ -70,6 +70,26 @@ def test_record_readers(tmp_path):
     assert 'arg:untrusted' in emitted
     assert prepared[0]['tier']=='auto'
 
+    # The census path restores debug layouts after lowering too. Its final
+    # object must retain the same nominal input, including a renamed helper
+    # absent from Native's function inventory.
+    import json
+    from tools.aot.census import prepare as prepare_census
+    compiled = tmp_path/'census-units'
+    (compiled/'0').mkdir(parents=True)
+    (compiled/'0/lowered.bc').write_bytes(ll.read_bytes())
+    (compiled/'compilation.json').write_text(json.dumps([
+        dict(id='0', function='scalar.clone', stage='compiled')]))
+    census = tmp_path/'census-prepared'
+    prepare_census(compiled, obj, census, toolchain.path('census-unit'),
+                   toolchain.path('bpf-codegen'), selection={'scalar.clone'},
+                   object_arguments=toolchain.path('btf-types.so'))
+    packaged = subprocess.check_output(['llvm-dis-18', census/'0/load.bc', '-o', '-'], text=True)
+    assert 'arg:untrusted' in packaged
+    entry, = json.loads((census/'entries.json').read_text())
+    assert entry['program'] == 'scalar.clone' and entry['tier'] == 'auto'
+    assert b'arg:untrusted' in __import__('pathlib').Path(entry['object']).read_bytes()
+
     # A cast of a loaded header belongs to that pointer's later verification,
     # rather than erasing the enclosing iterator's matched input type.
     cast_source=tmp_path/'cast.c'

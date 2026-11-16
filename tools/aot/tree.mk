@@ -167,10 +167,10 @@ $(IN)/native-callable-symbols.txt: $(RAW)/native-callable.stamp ;
 CENSUS_CODE := tools/aot/census.py tools/aot/sections.py tools/aot/reemit.py runtime/link/pipeline.py
 POOLS_CODE := tools/aot/prepare_image_inputs.py tools/aot/bind_koperations.py tools/aot/constant_pools.py \
   tools/aot/frames.py tools/aot/prepare.py runtime/link/image.py
-$(IN)/prepared/preparation.csv: $(IN)/percpu-layout.tsv $(T)/units/compilation.json $(wildcard $(T)/units/*/lowered.bc) $(IN)/native.o $(IN)/native.btf $(IN)/native-callable-symbols.txt $(C)/census-unit $(C)/bpf-codegen $(CENSUS_CODE)
+$(IN)/prepared/preparation.csv: $(IN)/percpu-layout.tsv $(T)/units/compilation.json $(wildcard $(T)/units/*/lowered.bc) $(IN)/native.o $(IN)/native.btf $(IN)/native-callable-symbols.txt $(C)/census-unit $(C)/bpf-codegen $(C)/types.so $(CENSUS_CODE)
 	$(PYTHON) -m tools.aot.census --census $(T)/units --native $(IN)/native.o --output $(IN)/prepared \
 	  --compiler $(C)/census-unit --codegen $(C)/bpf-codegen --jobs $(JOBS) \
-	  --native-symbols $(IN)/native-callable-symbols.txt \
+	  --native-symbols $(IN)/native-callable-symbols.txt --object-arguments $(C)/types.so \
 	  $(if $(wildcard $(IN)/prepared/preparation.csv),--reuse-prepared $(IN)/prepared)
 	touch $@
 

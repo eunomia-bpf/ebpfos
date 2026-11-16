@@ -1,6 +1,9 @@
 # PERF uses the shared tree runner; these targets do not rebuild Source.
 # MAKEFILES=$PWD/experiments/perf/attribution/perf.mk is read before tree.mk.
 PERF_RUN ?= $(shell date -u +%Y%m%dT%H%M%SZ)
+.PHONY: perf-m10-object-input-test
+perf-m10-object-input-test:
+	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q tools/componentizer/whole_kernel/test_record_readers.py::test_record_readers
 .PHONY: perf-m10-input-versions
 perf-m10-input-versions:
 	EBPFOS_TYPE_BTF=$(T)/inputs/native.vmlinux $(PYTHON) experiments/usecases/component-composition/version.py --tree $(T) --entries $(PERF_SOURCE_COMPONENT)/entries.json --transform agent:native-object-inputs --script experiments/perf/attribution/native-object-inputs.json --out $(T)/raw/attribution/$(PERF_RUN)/input-versions

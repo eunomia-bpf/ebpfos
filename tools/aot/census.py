@@ -122,7 +122,7 @@ class Inputs:
 def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=False,
             reuse_lowered=None, reuse_prepared=None, refresh_symbols=False, reemit_codegen=False,
             providers=None, native_symbols=None, selection=None, finalize_entry=None,
-            codegen_options=('--source-invariants',), report_output=None):
+            codegen_options=('--source-invariants',), report_output=None, object_arguments=None):
     census, output = Path(census), Path(output).resolve()
     output.mkdir(parents=True, exist_ok=True)
     # Focused class iterations update the same canonical unit products, while
@@ -303,6 +303,14 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
             record['status'] = 'prepared'
             return record, None
         try:
+            if object_arguments is not None:
+                # Packaging restores Native source ABI and debug layouts.
+                # Refresh existing nominal descriptions after reconstruction.
+                described = folder/'object-arguments.bc'
+                run(folder, 'object-arguments', ['opt-18', '-load-pass-plugin='+str(object_arguments),
+                    '-passes=ebpfos-btf-native-object-arguments,verify', load, '-o', described],
+                    environment={'EBPFOS_TYPE_BTF': str(type_btf)})
+                replace_if_changed(described, load)
             emitted = folder/'program.new.o'
             emit(folder, load, emitted, codegen=codegen, environment={'TMPDIR': '/var/tmp'},
                  strip_debug=True, options=codegen_options)
@@ -354,7 +362,8 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
         if compilation.is_file() and not reuse_lowered:
             code = [Path(__file__), Path(__file__).parents[2]/'runtime/link/pipeline.py']
             inputs = Inputs(census, native_symbols, providers,
-                            (compiler, codegen, type_btf, *([layout] if layout.is_file() else []), *code))
+                            (compiler, codegen, type_btf, *([object_arguments] if object_arguments else []),
+                             *([layout] if layout.is_file() else []), *code))
     workers = memory_workers(jobs, root=output) if selected else 1
     print(f'census-unit workers: {workers} (requested {jobs}; recorded per-unit peaks, median for new units)', flush=True)
     with thread_map(package, selected, jobs=workers) as packaged:
@@ -417,12 +426,14 @@ def main():
                         help='native function names; other available compiled callees join the load closure')
     parser.add_argument('--selection', type=Path,
                         help='JSON functions list for a focused compiler failure class')
+    parser.add_argument('--object-arguments', type=Path,
+                        help='existing type plugin, to refresh nominal inputs after ABI restoration')
     args = parser.parse_args()
     prepare(args.census, args.native, args.output, args.compiler.resolve(), args.codegen.resolve(),
             jobs=args.jobs, init_only=args.init_only,
             reuse_lowered=args.reuse_lowered, reuse_prepared=args.reuse_prepared,
             refresh_symbols=args.refresh_symbols, reemit_codegen=args.reemit_codegen,
-            providers=args.providers, native_symbols=args.native_symbols,
+            providers=args.providers, native_symbols=args.native_symbols, object_arguments=args.object_arguments,
             selection=set(json.loads(args.selection.read_text())['functions']) if args.selection else None)
 
 

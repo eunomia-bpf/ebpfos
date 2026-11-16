@@ -152,5 +152,5 @@ def prepare(tree, recipe, functions, out, *, source=None, overlay=None, targets=
                    providers=out/'source-providers.json',
                    native_symbols=inputs/'native-callable-symbols.txt',
                    selection=set(functions if targets is None else targets),
-                   codegen_options=codegen_options)
+                   codegen_options=codegen_options, object_arguments=compiler/'types.so')
     return json.loads((out/'prepared/entries.json').read_text())
