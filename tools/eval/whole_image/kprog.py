@@ -398,16 +398,16 @@ def operation_observations(tree, inputs, output, *, family='mov-gs'):
                           scope='concrete GPR observations, not a universal KOperation proof')), flush=True)
 
 
-def operation_family(inputs, output, family=None, proof=None, linked=None):
+def operation_family(inputs, output, family=None, proof=None, linked=None, additional_proofs=()):
     """Publish per-definition proof dispositions for an actual machine family."""
     from tools.aot.link import write_tiers,read_tiers
     ranking = list(csv.DictReader((inputs/'family-ranking.csv').open()))
     family = family or ranking[0]['mnemonic']
-    model = json.loads((proof/'receipt.json').read_text()) if proof is not None else None
-    refused = (model is not None and model['rows'] and
-               all(row['tier'] == 'rejected' for row in model['rows']))
-    model_reasons = ('; '.join(sorted({row.get('rejection') or row['verified_error']
-                                      for row in model['rows']})) if refused else '')
+    proof_paths = ([proof] if proof is not None else [])+list(additional_proofs)
+    models = [json.loads((path/'receipt.json').read_text()) for path in proof_paths]
+    refused_models = {model['family']:'; '.join(sorted({row.get('rejection') or row['verified_error']
+                                                      for row in model['rows']}))
+                      for model in models if model['rows'] and all(row['tier'] == 'rejected' for row in model['rows'])}
     linked_rows = ({(row['id'],row['offset']):row for row in read_tiers(linked/'records.csv')}
                    if linked is not None else {})
     definitions = {}
@@ -432,9 +432,9 @@ def operation_family(inputs, output, family=None, proof=None, linked=None):
     rows = [dict(id=identifier, function=name, family=mnemonic, label='trusted',
                  status=('proof_pipeline_bug' if record['linked_statuses'] & {'pipeline_bug','missing_link_row'} else
                          'kprog_link_unavailable' if 'link_unavailable' in record['linked_statuses'] else
-                         'kprog_verifier_refused' if refused and model['family'] == mnemonic else
+                         'kprog_verifier_refused' if mnemonic in refused_models else
                          'kprog_render_unavailable' if record['reasons'] else 'proof_pending'),
-                 reason=(model_reasons if refused and model['family'] == mnemonic and
+                 reason=(refused_models.get(mnemonic,'') if
                          not record['linked_statuses'] & {'pipeline_bug','missing_link_row','link_unavailable'} else '') or
                         '; '.join(sorted(record['reasons'])) or
                         'rendering alone is not a refinement proof',
@@ -448,6 +448,8 @@ def operation_family(inputs, output, family=None, proof=None, linked=None):
                    statuses=dict(Counter(row['status'] for row in rows)),
                    inputs=str(inputs), proof=str(proof) if proof is not None else None, kprog_commit=COMMIT,
                    linked_inputs=str(linked) if linked is not None else None,
+                   additional_proofs=[str(path) for path in additional_proofs],
+                   source_patch=json.loads((linked/'receipt.json').read_text()).get('source_patch') if linked else None,
                    scope='KOperation proof dispositions; normal-load census and image bytes are unchanged')
     (output/'receipt.json').write_text(json.dumps(receipt, indent=2)+'\n')
     print(json.dumps(receipt), flush=True)
@@ -956,6 +958,7 @@ def main():
     parser.add_argument('--operation-family', type=Path, help='actual record inventory for a per-definition proof table')
     parser.add_argument('--proof-results', type=Path, help='retained complete kprog model load results')
     parser.add_argument('--proof-linked-inputs', type=Path, help='retained full proof-link results for per-definition dispositions')
+    parser.add_argument('--additional-proof-results', type=Path, nargs='+', default=[], help='additional actual opcode-family model-load receipts')
     parser.add_argument('--fault-observations', type=Path, help='actual UD2 records for a complete kprog model load')
     parser.add_argument('--linked-model-observations', type=Path, help='actual linked proof programs for a normal model load')
     parser.add_argument('--fault-fragment', action='store_true', help='use the operand-free opcode wrapper without entry-state observers')
@@ -986,7 +989,8 @@ def main():
                            family=args.family or ('nop' if args.linked_model_observations else 'ud2'))
         return
     if args.operation_family:
-        operation_family(args.operation_family,args.output,args.family,args.proof_results,args.proof_linked_inputs)
+        operation_family(args.operation_family,args.output,args.family,args.proof_results,args.proof_linked_inputs,
+                         args.additional_proof_results)
         return
     if args.formal_targets:
         formal_check(args.tree, args.formal_targets, args.output, args.jobs,lean_threads=args.lean_threads)
