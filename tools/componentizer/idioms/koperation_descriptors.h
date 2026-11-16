@@ -7,8 +7,33 @@
 
 namespace koperation_data {
 using namespace llvm;
+inline void bindPreservedRegisters(Module &module,const ebpfos::BTF &image) {
+  auto *table=module.getOrInsertNamedMetadata("ebpfos.koperation.preserved-regs");
+  table->clearOperands();
+  for (const auto &[id,tags]:image.declTagIds) {
+    const auto *type=image.type(id);
+    if (!type || !btf_is_func(type))continue;
+    std::string functionName=image.name(id);
+    StringRef operation=functionName;
+    if (!operation.consume_front("bpf_ebpfos_kop_"))continue;
+    std::optional<unsigned> preserved;
+    for (unsigned tag:tags) {
+      if (btf_decl_tag(image.type(tag))->component_idx!=-1)continue;
+      std::string declaration=image.name(tag);
+      StringRef value=declaration;
+      if (!value.consume_front("bpf_kop_preserved_regs:"))continue;
+      unsigned mask=0;
+      if (value.getAsInteger(0,mask))continue;
+      preserved=preserved ? *preserved & mask : mask;
+    }
+    if (preserved)table->addOperand(MDNode::get(module.getContext(),{
+        MDString::get(module.getContext(),operation),ConstantAsMetadata::get(
+            ConstantInt::get(Type::getInt32Ty(module.getContext()),*preserved))}));
+  }
+}
 inline unsigned bindDescriptors(Module &module,const ebpfos::BTF &image,
     std::map<std::string,unsigned> retained={}) {
+  bindPreservedRegisters(module,image);
   auto *table = module.getOrInsertNamedMetadata("ebpfos.koperation.bindings");
   table->clearOperands();
   std::map<std::string, std::string> abis;

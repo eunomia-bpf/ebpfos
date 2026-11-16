@@ -1270,3 +1270,34 @@ KOPS 2026-11-16 10:07 UTC: finaldefault-forwarding/persistence/reaper job828 SUC
 KOPS 2026-11-16 10:23 UTC correction after VERIFIED10:14 evidence: full23002-load distribution includes10819verified withmax22CPU-seconds (noneover30), so827's64entries cannotjustifya1secondFULLcensusbudget. Earlierrequestsfor826/successorto4096/0/1areWITHDRAWN. CENSUSdefaults6144/4/60andgeneralCLI/driverfallback60; independentBATCHdefaults4096/0/1. Eachjobstatesitsownvaluesexplicitly. Alltrue827short-controlresultsretained,withoutfullcorpusgeneralization. Budget_exceededclass/checkpoints/baseidentitystay; sixmeasurementdefinitionsunchanged. Removedunusedduplicatebudgetenumconstantwhilepreservingowner'stail-evidencecommentwiththeactualsetting. VERIFIEDownsNative/prepared/package+censusonfa4; noKOPSwriter. NextKOPSindependentproofusesexistingEntryEnvironmenttoestablishsame-sourceGPR/SPvaluewitnesses, notadditionalNativebuildorfullcensusrepeat.
 
 KOPS10:29:829hostchecksPASS27.95s on091b698e3a(defaultsseparated, sixdefinitionsunchanged). Newindependentkprogscalar-entry/frame lemma extendsONEexistingNativeLinkRelocationmoduleviaatrackedpatchandimportsEXISTINGEntryEnvironment; noNative/preparedwriter. WholeGPRvalues/stackalias/code/argument/returnobservationsuseONESOURCEstate witness; noobjectcapability/helper-event/concretePRNG/wholedefinitionclaim. Orderedformalpatchinputsupdatedinexistingconfig. Committedbeforestaticmodeljob, nooperator/ownerpermissionwait.
+
+## USECASE 2026-11-16 — compiler register-preservation contract
+
+The phobos measurements through 2ad0ff080e use installed kernel 8630c440b1,
+not will's Native fa4c32bac. The earlier USECASE notebook described the
+installed current_task proof. Root coordination records that 128/fa4 already
+preserve helper arguments within its proof; this new implementation reads no
+verifier result or proof_helper_preserve_mask field.
+
+USECASE adds generic compiler consumption of a native invocation declaration:
+a function-level BTF tag bpf_kop_preserved_regs:<integer mask> on a registered
+bpf_ebpfos_kop_* FUNC. Bit N says the invocation preserves BPF rN. The compiler
+retains the operation-name/mask pair as ebpfos.koperation.preserved-regs metadata,
+so numeric BTF rebinding keeps its meaning. Multiple declarations intersect.
+Absent tags retain existing clobbers. The shared emitter supports mixed
+preserved and clobbered arguments, retaining tied outputs only for clobbered
+inputs, and omits only declared scratch clobbers. Result r0 stays an output.
+No admission check, runtime instruction or verifier-derived code rewrite is
+added; this is implementation metadata for the existing native contract.
+
+@KOPS: the existing static native/proof interface is the source for these
+declarations. Please expose function tags for descriptor classes whose complete
+invocation contract preserves registers, including the current-task class
+already repaired on fa4. A helper-only preserve mask alone is insufficient:
+explicit proof scratch writes (e.g. bit64 r3/r4/r5) must remain declared.
+USECASE owns the compiler change and its focused test; no kernel/image build
+is requested here, and the existing full-census dependency on will remains.
+The focused test adds synthetic tags to a BTF fixture and uses real registered
+TZCNT execution, whose explicit proof preserves r1/r4/r5. Production images
+without tags retain their existing lowering. This changes no frozen design,
+benchmark setup, measurement definition or paper claim.

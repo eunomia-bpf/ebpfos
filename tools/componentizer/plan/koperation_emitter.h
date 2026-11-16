@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "koperation_result.h"
+#include "koperation_binding.h"
 #include "llvm/IR/IRBuilder.h"
 #include <cstdio>
 #include <utility>
@@ -55,29 +56,30 @@ inline Value *emitKoperation(IRBuilder<> &builder, unsigned btfId, uint64_t payl
   std::string body = koperationAssembly(btfId, payload, arguments.size());
   SmallVector<Type *> types;
   for (Value *argument : arguments) types.push_back(argument->getType());
+  unsigned preserved=preservedRegisters(*builder.GetInsertBlock()->getModule(),btfId);
+  if (preservesArguments)
+    for (unsigned i=1;i<=arguments.size();++i)preserved|=1u<<i;
   Type *result = builder.getIntNTy(bits);
   SmallVector<Type *> outputs{result};
-  if (!preservesArguments) outputs.append(types.begin(), types.end());
-  Type *returnType = arguments.empty() || preservesArguments ? result :
-      StructType::get(builder.getContext(), outputs);
+  SmallVector<unsigned> tied;
+  for (unsigned i=0;i<types.size();++i) {
+    tied.push_back(preserved & (1u<<(i+1)) ? 0 : outputs.size());
+    if (tied.back())outputs.push_back(types[i]);
+  }
+  Type *returnType = outputs.size()==1 ? result : StructType::get(builder.getContext(),outputs);
   FunctionType *type = FunctionType::get(returnType, types, false);
   // Calls conservatively overwrite r1-r5. A registered instruction whose
   // proof AND native recipe preserve every input can retain those registers.
   // All other instructions keep tied outputs and explicit scratch clobbers.
   std::string constraints = "={r0}";
-  if (preservesArguments) {
-    for (unsigned i = 1; i <= arguments.size(); ++i)
-      constraints += ",{r" + std::to_string(i) + "}";
-  } else {
-    for (unsigned i = 1; i <= arguments.size(); ++i)
-      constraints += ",={r" + std::to_string(i) + "}";
-    for (unsigned i = 1; i <= arguments.size(); ++i)
-      constraints += "," + std::to_string(i);
-  }
+  for (unsigned i=0;i<types.size();++i)
+    if (tied[i])constraints+=",={r"+std::to_string(i+1)+"}";
+  for (unsigned i=0;i<types.size();++i)
+    constraints+=tied[i] ? ","+std::to_string(tied[i]) : ",{r"+std::to_string(i+1)+"}";
   for (unsigned i = arguments.size() + 1; i <= 5; ++i)
-    constraints += ",~{r" + std::to_string(i) + "}";
-  if (clobbersR6) constraints += ",~{r6}";
-  if (clobbersR7) constraints += ",~{r7}";
+    if (!(preserved & (1u<<i)))constraints += ",~{r" + std::to_string(i) + "}";
+  if (clobbersR6 && !(preserved & (1u<<6))) constraints += ",~{r6}";
+  if (clobbersR7 && !(preserved & (1u<<7))) constraints += ",~{r7}";
   constraints += ",~{memory}";
   InlineAsm *operation = InlineAsm::get(type, body, constraints, true);
   CallInst *call = builder.CreateCall(operation, arguments);
@@ -90,7 +92,7 @@ inline Value *emitKoperation(IRBuilder<> &builder, unsigned btfId, uint64_t payl
   // lowering. BPF proof bytes cannot establish an x86 flag transfer.
   if (preservesSourceDirection)
     call->setMetadata("ebpfos.asm.preserves-df", MDNode::get(builder.getContext(), {}));
-  return arguments.empty() || preservesArguments ? call : builder.CreateExtractValue(call, 0);
+  return outputs.size()==1 ? call : builder.CreateExtractValue(call, 0);
 }
 
 // REP's architectural RCX is BPF r4. One assembly body retains the
@@ -121,7 +123,7 @@ inline Value *emitSourceMemoryFreeKoperation(IRBuilder<> &builder, unsigned btfI
     bool preservesSourceDirection=false, bool preservesArguments=false) {
   Value *result=emitKoperation(builder,btfId,payload,arguments,bits,
       preservesSourceDirection,0,false,false,false,preservesArguments);
-  auto *call=arguments.empty() || preservesArguments ? cast<CallInst>(result) :
+  auto *call=isa<CallInst>(result) ? cast<CallInst>(result) :
       cast<CallInst>(cast<ExtractValueInst>(result)->getAggregateOperand());
   ebpfos::describeSourceMemoryFreeKoperation(*call);
   return result;

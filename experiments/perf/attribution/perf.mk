@@ -1,6 +1,10 @@
 # PERF uses the shared tree runner; these targets do not rebuild Source.
 # MAKEFILES=$PWD/experiments/perf/attribution/perf.mk is read before tree.mk.
 PERF_RUN ?= $(shell date -u +%Y%m%dT%H%M%SZ)
+.PHONY: perf-koperation-register-contract
+perf-koperation-register-contract:
+	$(PYTHON) -m tools.toolchain bpf-codegen --output $(T)/compiler/bpf-codegen
+	WK_NATIVE_SEQUENCE_CODEGEN=$(T)/compiler/bpf-codegen KOP_BINDING_EXPORT_DRIVER=$$($(PYTHON) -m tools.toolchain image-export) KOP_BINDING_CENSUS_UNIT=$(T)/compiler/census-unit RT_NATIVE_PAHOLE=$(T)/pahole PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q --guest --kernel-image=$(T)/inputs/native.bzImage --guest-results=$(T)/raw/koperation-register-contract/$(PERF_RUN) tools/aot/test_bind_koperations.py::test_rebound_operation_exports_and_executes
 .PHONY: perf-realtime-trace-report
 perf-realtime-trace-report:
 	@status=0; \

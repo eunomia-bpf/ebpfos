@@ -18,17 +18,17 @@ from runtime.link.pipeline import PipelineBug
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def emit_calls(folder, mode):
+def emit_calls(folder, mode, target_btf=None):
     """Use the production LLVM emitter to create retained input calls."""
     source = folder/'calls.c'
     source.write_text('unsigned long bound_helper(void){return 0;}\n' if mode == 'guest-provider' else
-                      'unsigned long bound_count(void){return 32008;}\n' if mode.startswith('guest') else
+                      'unsigned long bound_count(unsigned long v){return 32000+__builtin_ctzl(v)+v;}\n' if mode.startswith('guest') else
                       ''.join(f'unsigned long sample{i}(void){{return 32000;}}\n' for i in range(4)))
     seed = folder/'seed.bc'
     subprocess.run(['clang-18','-target','bpf','-O1','-g','-emit-llvm','-c',source,'-o',seed],check=True)
     tool = toolchain.path('test-aot-koperation_calls')
     load = folder/'load.bc'
-    subprocess.run([tool,seed,load,mode],check=True)
+    subprocess.run([tool,seed,load,mode,*([target_btf] if target_btf else [])],check=True)
     return folder/'input.o'
 
 
@@ -51,7 +51,7 @@ def test_rebound_operation_exports_and_executes(request, tmp_path, *, target_btf
               memory_mib=2048,timeout_seconds=180,retire_staging=True)
         target_btf = tmp_path/'guest.btf'
         target_btf.write_bytes(gzip.decompress((output/'image/run/vmlinux.btf.gz').read_bytes()))
-    original = emit_calls(tmp_path, 'guest-root')
+    original = emit_calls(tmp_path, 'guest-root', target_btf)
     provider = tmp_path/'provider'
     provider.mkdir()
     emit_calls(provider, 'guest-provider')
@@ -111,5 +111,7 @@ def test_rebound_operation_exports_and_executes(request, tmp_path, *, target_btf
     linked = tmp_path/'linked.o'
     link(native,linked,tmp_path/'tiers.csv',replacements=entries)
     execute_pair(tmp_path,output,kernel,native,linked,
-        '#include <stdio.h>\nextern unsigned long bound_count(void);\n'
-        'int main(void){if(bound_count()!=32008)return 1;puts("rebound count and ordinary scalar agree");return 0;}\n')
+        '#include <stdio.h>\nextern unsigned long bound_count(unsigned long);\n'
+        'int main(void){for(unsigned i=0;i<256;i++){unsigned long v=(37UL*i+1)<<(i%32);'
+        'if(bound_count(v)!=32000UL+__builtin_ctzl(v)+v)return 1;}'
+        'puts("rebound count and preserved scalar arguments agree");return 0;}\n')
