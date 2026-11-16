@@ -4159,3 +4159,34 @@ available memory around 15 GiB would admit only about 3 GiB after the queue's
 12 GiB reserve, so an immediate nominal 12 GiB submission would repeat the
 old restriction. No memory limit or reserve is relaxed; the planned check
 uses the existing dependency queue and the one persistent formal build.
+
+837 succeeds at 11:46:08 UTC on Native a7f4337b7: the real 2 GiB, four-CPU
+guest runs four independent observer processes. All 144 generated forms,
+covering 4,608 input/GS combinations, agree with the pinned C adapter.
+There are zero mismatches. The entire build/guest/transport step takes
+17 seconds, not an isolated instruction timing. Sampled tree PSS peaks at
+442,086,400 bytes within the admitted 4 GiB budget. The four generated CSV
+parts, byte/operand metadata and compact receipt are published unchanged.
+
+| Control | Result |
+| --- | --- |
+| Scalar widths | 8, 16, 32 and 64 bits, every GPR |
+| Alias cases | Same-register and distinct-register sources |
+| Byte lanes | Legal legacy high-byte, high/high and high/low aliases |
+| Observed frame | All GPRs, flags, modeled XMM0, separate caller stack |
+| Parallel execution | Four processes; independent native stack/GS state |
+| Comparisons | 4,608 agree; zero mismatches |
+
+This bounded execution complements the checked numeric laws and exercises
+real SP conversion in the C macro. It does not certify an arbitrary native
+entry, the simulator's private stack-release effects, object permissions or
+whole definitions. Existing trusted labels remain unchanged.
+
+838 is queued after 832 for the existing call-model target, with two Lean
+threads per module, a parallel import pool and a declared 12 GiB budget.
+Both dry-runs passed. Its inputs are commit 6dc078d8b0 and the current twelve
+tracked source patches. The post-census dependency lets the job obtain a
+different virtual-address budget from the earlier admitted 4 GiB failures;
+the actual admission record must still be checked when it starts. It writes
+only the one shared external-tool formal build, with no Native/package
+change. A full model certificate remains unclaimed until that check ends.
