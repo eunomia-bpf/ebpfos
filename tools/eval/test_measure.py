@@ -1043,10 +1043,11 @@ class Measurement(unittest.TestCase):
             self.assertEqual({r['function']: r['tier'] for r in other},
                              {'f': 'trusted', 'alias': 'trusted',
                               'g': 'verified', 'h': 'native'})
-            # With no verdict record the placement still reads: the tier is
-            # only what the image itself records, which is nothing.
-            self.assertEqual([r.get('tier') for r in measure.image_tiers(p/'image')],
-                             [None]*4)
+            # With no verdict record an image linked before 2026-11-16 still
+            # reads: its own column was the verdict. A placement-only image
+            # has nothing admitted for it, so every row is native.
+            self.assertEqual([r['tier'] for r in measure.image_tiers(p/'image')],
+                             ['native']*4)
 
     def test_stderr_difference_fails_the_output_comparison(self):
         with tempfile.TemporaryDirectory() as directory:

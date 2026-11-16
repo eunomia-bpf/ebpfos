@@ -250,6 +250,12 @@ def image_tiers(image_path, verdicts=None):
         raise ValueError('Final ELF AOT tier table has invalid bounds')
     rows = list(csv.DictReader(io.StringIO(data.data[offset:offset+end-begin].decode())))
     if verdicts is None:
+        # An image linked before 2026-11-16 carries its own tier column, which
+        # was the verdict written into bytes. Without a verdict record that
+        # column is all there is; a placement-only image has nothing admitted,
+        # so every row is native.
+        for row in rows:
+            row['tier'] = row.get('tier') or 'native'
         return rows
     by_function, by_section = verdict_labels(verdicts)
     for row in rows:
