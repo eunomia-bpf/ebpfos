@@ -276,3 +276,4 @@ c8d24aad1,will-808,kprog_all_scalar_register_dispositions,,,,,,,1,PASS5688ownerl
 c8d24aad1,will-809,UD2_whole_definition_census_baseline,,,,,,,1,FAILEDexperimentPYTHONPATHbeforeguest;rawretained;fixedrecipeimports
 c8d24aad1,will-810,UD2_whole_definition_census_baseline,,,,,,,26,PASS205planned205actualnormalwholedefinitionloads;2baselineverified203rejected190R12readfail;notnewgain;Source740canonicalpreparedunchanged
 12816872d,will-811,KOperation_proof_helper_object_build,,,,,,,11,PASS4changedNativeobjectscompiledinonetree;retainedkcflags;noNativeimageupdate;peak783492KiB;KVMafterpending
+c8d24aad1,will-812,UD2_subset_summary_scope,,,,,,,3,PASSrecollect205retainednormalrows;2baselineverified203rejected190R12;fullcensusunselectedrootsremovedfromfocusedcomparison;noKVMreplay;measurementdefinitionsunchanged
