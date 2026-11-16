@@ -1,0 +1,5 @@
+job,revision,fixture,image,prepared_id,resolved_id,load_error,without_names_load_error,return_value,clone_return_value,verdict,raw
+1122,3d7f1fb8b5,foreign-id,native,1,71262,0,-22,17,17,passed,/workspaces/store/trees/edit-loop-native/raw/koperation-rebinding/20261116-kop-rebind-structured-controls/kop-rebind-native
+1122,3d7f1fb8b5,foreign-id,aot,1,36760,0,-22,17,17,passed,/workspaces/store/trees/edit-loop-native/raw/koperation-rebinding/20261116-kop-rebind-structured-controls/kop-rebind-aot
+1124,639a1d2642,native-prepared,native,71262,71262,0,0,17,17,passed,/workspaces/store/trees/edit-loop-native/raw/koperation-rebinding/20261116-kop-native-prepared-proof/kop-rebind-native
+1124,639a1d2642,native-prepared,aot,71262,36760,0,-22,17,17,passed,/workspaces/store/trees/edit-loop-native/raw/koperation-rebinding/20261116-kop-native-prepared-proof/kop-rebind-aot

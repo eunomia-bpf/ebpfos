@@ -545,3 +545,79 @@ sibling execution, not a cure for the motivating BTF-id mismatch, an
 isolation-image result, whole-image coverage or a performance improvement.
 The batch still exits unsuccessfully when an object failed. Per-definition
 receipts preserve the successful siblings separately from that batch status.
+
+## KOperation identity across Native and AOT BTF, November 16
+
+Question: can the same component prepared with Native's operation ordinals
+load correctly on an AOT image whose BTF assigns different ordinals? The
+05:52 audit's finding 3 and CORE's 05:05 notes identify the motivating
+EINVAL/EFAULT class. The earlier cross-Workspace diagnosis is retained in
+coordination.md, lines 103 onward. This item fixes symbolic load relocation;
+it changes no benchmark, measurement definition, verifier rule or operation
+semantics, and adds no instruction to the kernel call path.
+
+The compiler now retains its existing operation-name table as nonallocated
+.BPF.koperations records, using the existing native-record emitter. When the
+production --koperation-bindings preparation changes IDs, that table changes
+with the actual calls. The shared image_link prepare-load callback resolves
+those names against the running kernel's BTF. It changes each KOperation
+call's immediate and the descriptor-declared ID portion of its preceding
+sidecar payload, preserving other payload bits. The descriptor tag index is
+built once per process; a clone does not relocate already translated bytes
+again. The same code serves image_export through its existing shared include.
+
+Setup: one focused guest test, four vCPUs and 2 GiB per guest, with the two
+installed images booted in parallel. A compiler_barrier fixture has two calls
+using the existing payload-ID codecs at bit 0 and bit 8, with non-ID bits kept
+in the second payload. The object is stripped/packed through the production
+image preparer before loading. A second object removes only the symbolic
+section. Actual BPF test-run and clone test-run both return 17. These are
+mechanism diagnostics on the currently installed images, not a performance
+pair or an assertion that they share one configuration: Native has already
+been restored toward isolation while the installed AOT still belongs to the
+previous minimal configuration.
+
+| Job / preparation | Running image | Prepared ID | Resolved ID | Load without names | Named load / execute / clone |
+| --- | --- | ---: | ---: | ---: | --- |
+| 1122, foreign-ID fixture | Native | 1 | 71262 | -22 | Pass / 17 / 17 |
+| 1122, foreign-ID fixture | AOT | 1 | 36760 | -22 | Pass / 17 / 17 |
+| 1124, production Native preparation | Native | 71262 | 71262 | 0 | Pass / 17 / 17 |
+| 1124, production Native preparation | AOT | 71262 | 36760 | -22 | Pass / 17 / 17 |
+
+Job 1122 passed in 6.38 seconds at parent 3d7f1fb8b5. The strengthened same
+test in 1124 passes in 5.97 seconds at 639a1d2642 after obtaining the real
+Native ID and payload codecs through koperation-ids and re-emitting via
+--koperation-bindings. It checks both call immediates and both payloads
+before execution, then exercises the clone callback. Removing names preserves
+the working Native load and reproduces EINVAL on AOT. The tracked CSV records
+these fixture results; all raw guest output and queue logs remain at the
+listed paths. These are test fixtures, not kernel coverage numbers.
+
+Earlier failed attempts are retained: 1121 stopped before a guest because
+the fixture did not identify its raw bytes as structured BPF operations;
+3d7f1fb8b5 supplies the existing operation attribute. The first strengthened
+attempt, 1123, stopped before a guest on a missing csv import, supplied by
+639a1d2642. No execution success is inferred from either failed attempt.
+
+Limits and conclusion: this demonstrates real cross-image operation-ID
+rebinding, both sampled payload codecs, packing retention, execution and
+clone behavior. It does not establish whole-image publication, every operation
+recipe or the measured live-replaceable total. Old objects that never retained
+symbolic identities cannot recover names from numeric IDs alone and retain
+the original load path; refresh them through the corrected existing compiler
+before cross-image publication. CORE received that integration requirement.
+No kernel image rebuild is required solely to add this object metadata.
+
+The requested producer 1109 had already started at 06:43:57 with recorded
+REV 0dd408a9a0, so its request was not relabelled. It failed at 06:53:47 with
+status 137: the queue had reduced its declared 40 GiB to an effective 11 GiB
+at startup, and recorded aggregate PSS 11,813,038,080 bytes exceeding its
+11,811,160,064-byte budget during Source extraction. The failed request,
+receipt, phase log and memory log remain. With 55 GiB available, one
+incremental retry 1125 was submitted on the same tree, config boot targets,
+JOBS=24 and current fix commit, with 40 GiB; its start record confirms the
+full 40 GiB budget. No output was deleted and no second tree/image/base was
+created. CORE was told not to submit a duplicate producer. The old dependent
+readers have no worker logs and their dependency-failed statuses are retained;
+replacement readers 1126–1130 follow 1125. Isolation performance remains
+pending a successful restored image and those actual paired runs.
