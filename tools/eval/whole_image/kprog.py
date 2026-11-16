@@ -408,6 +408,10 @@ def operation_family(inputs, output, family=None, proof=None, linked=None, addit
     refused_models = {model['family']:'; '.join(sorted({row.get('rejection') or row['verified_error']
                                                       for row in model['rows']}))
                       for model in models if model['rows'] and all(row['tier'] == 'rejected' for row in model['rows'])}
+    covered_models = {(model['family'],owner['id'],owner['offset'])
+                      for path,model in zip(proof_paths,models)
+                      if model['family'] in refused_models
+                      for form in json.loads((path/'forms.json').read_text()) for owner in form['owners']}
     linked_rows = ({(row['id'],row['offset']):row for row in read_tiers(linked/'records.csv')}
                    if linked is not None else {})
     definitions = {}
@@ -418,8 +422,10 @@ def operation_family(inputs, output, family=None, proof=None, linked=None, addit
                 continue
             for mnemonic in families if family == '*' else [family]:
                 entry = definitions.setdefault((mnemonic,row['id'],row['function']),
-                                               dict(records=0,reasons=set(),linked_statuses=set()))
+                                               dict(records=0,reasons=set(),linked_statuses=set(),model_refusals=set()))
                 entry['records'] += 1
+                if (mnemonic,row['id'],row['offset']) in covered_models:
+                    entry['model_refusals'].add(refused_models[mnemonic])
                 if linked is None and row['status'] == 'translation_unavailable':
                     entry['reasons'].add(row['reason'])
                 if linked is not None:
@@ -432,9 +438,9 @@ def operation_family(inputs, output, family=None, proof=None, linked=None, addit
     rows = [dict(id=identifier, function=name, family=mnemonic, label='trusted',
                  status=('proof_pipeline_bug' if record['linked_statuses'] & {'pipeline_bug','missing_link_row'} else
                          'kprog_link_unavailable' if 'link_unavailable' in record['linked_statuses'] else
-                         'kprog_verifier_refused' if mnemonic in refused_models else
+                         'kprog_verifier_refused' if record['model_refusals'] else
                          'kprog_render_unavailable' if record['reasons'] else 'proof_pending'),
-                 reason=(refused_models.get(mnemonic,'') if
+                 reason=('; '.join(sorted(record['model_refusals'])) if
                          not record['linked_statuses'] & {'pipeline_bug','missing_link_row','link_unavailable'} else '') or
                         '; '.join(sorted(record['reasons'])) or
                         'rendering alone is not a refinement proof',
