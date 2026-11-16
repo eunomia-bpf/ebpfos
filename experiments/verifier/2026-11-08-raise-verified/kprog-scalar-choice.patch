@@ -1,0 +1,39 @@
+--- a/kprog/tv/NativeLinkRelocation.lean
++++ b/kprog/tv/NativeLinkRelocation.lean
+@@ -312,6 +312,36 @@
+ #print axioms finish_retains_reported_frame
+ end LinuxBug
+ 
++/-! Algebra of the proof-only scalar-choice adapter. Two independent abstract
++u32 helper outcomes cover every word, at each dynamic visit. This does not
++claim concrete PRNG surjectivity, helper-event refinement, compiled BPF
++correspondence or a representation relation for a native entry pointer. -/
++namespace ScalarChoice
++def join (low high : BitVec 32) : Word :=
++  low.zeroExtend 64 ||| (high.zeroExtend 64 <<< 32)
++def split (value : Word) : BitVec 32 × BitVec 32 :=
++  (value.setWidth 32,(value >>> 32).setWidth 32)
++
++theorem split_join (value : Word) : join (split value).1 (split value).2=value := by
++  unfold join split
++  bv_decide
++
++theorem all_words (value : Word) : ∃ low high, join low high=value :=
++  ⟨(split value).1,(split value).2,split_join value⟩
++
++/-- Covers arbitrary-length prefixes with a fresh pair per visit, rather
++than reusing a seed or one cached value across flags/bytes/loop iterations. -/
++theorem all_choice_prefixes (values : List Word) :
++    (values.map split).map (fun pair => join pair.1 pair.2)=values := by
++  induction values with
++  | nil => rfl
++  | cons value rest ih => simp only [List.map_cons,split_join,ih]
++
++#print axioms split_join
++#print axioms all_words
++#print axioms all_choice_prefixes
++end ScalarChoice
++
+ end KProgTV.NativeLinkRelocation
+ #print axioms KProgTV.NativeLinkRelocation.checked_rel32_target
+ #print axioms KProgTV.NativeLinkRelocation.decode_call_bytes

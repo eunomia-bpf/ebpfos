@@ -332,6 +332,7 @@ kops-linked-operation-inputs:
 kops-linked-model-observations:
 	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) \
 	  --linked-model-observations $(KOPS_LINKED_INPUTS) --family $(KOPS_FAMILY) \
+	  $(if $(KOPS_MODEL_ENTRY),--model-entry $(KOPS_MODEL_ENTRY)) \
 	  --output $(RAW)/kops-linked-model-observations-$(KOPS_RUN)
 
 kops-repair-linked-inputs:
@@ -433,6 +434,8 @@ kops-ud2-model-trace:
 	  --formal-targets Reference.X86 Refinement.X86Dispatcher --output $(RAW)/kops-ud2-model-$(KOPS_RUN)
 
 .PHONY: kops-ud2-contexts kops-ud2-observations kops-bug-return-model
+kops-scalar-choice-model: KOPS_SCALAR_CHOICE_MODEL=1
+kops-scalar-choice-model: kops-bug-return-model
 kops-bug-return-model:
 	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) --lean-threads 1 \
 	  --formal-targets tv:NativeLinkRelocation \
@@ -441,6 +444,10 @@ kops-bug-return-model:
 	    experiments/verifier/2026-11-08-raise-verified/kprog-lea-self.patch \
 	    experiments/verifier/2026-11-08-raise-verified/kprog-lea-self-frame.patch \
 	    experiments/verifier/2026-11-08-raise-verified/kprog-bug-return.patch \
+	    experiments/verifier/2026-11-08-raise-verified/kprog-bug-return-fix.patch \
+	    experiments/verifier/2026-11-08-raise-verified/kprog-bug-relative-target.patch \
+	    $(if $(KOPS_SCALAR_CHOICE_MODEL),experiments/verifier/2026-11-08-raise-verified/kprog-scalar-choice.patch \
+	      experiments/verifier/2026-11-08-raise-verified/kprog-scalar-choice-bits.patch) \
 	  --output $(RAW)/kops-bug-return-model-$(KOPS_RUN)
 
 kops-ud2-observations:
@@ -449,7 +456,8 @@ kops-ud2-observations:
 
 kops-ud2-contexts:
 	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
-	  --ud2-contexts $(KOPS_OPERATION_INPUTS) --output $(RAW)/kops-ud2-contexts-$(KOPS_RUN)
+	  --ud2-contexts $(KOPS_OPERATION_INPUTS) $(if $(KOPS_BUG_MODEL),--formal-results $(KOPS_BUG_MODEL)) \
+	  --output $(RAW)/kops-ud2-contexts-$(KOPS_RUN)
 
 .PHONY: kops-family-dispositions
 .PHONY: kops-call-contexts

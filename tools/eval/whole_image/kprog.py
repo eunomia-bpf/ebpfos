@@ -580,12 +580,14 @@ def operation_family(inputs, output, family=None, proof=None, linked=None, addit
     print(json.dumps(receipt), flush=True)
 
 
-def model_observations(tree, inputs, output, *, opcode_only=False, linked=False, family='ud2'):
+def model_observations(tree, inputs, output, *, opcode_only=False, linked=False, family='ud2', entry='private'):
     """Load actual opcode or linked proof models through the normal verifier."""
     from tools.aot.elf import ELF
     from tools.aot.export import csv_rows
     from tools.kvm_guest import guest
     encoder = encoder_module()
+    if entry != 'private' and not linked:
+        raise ValueError('scalar-choice entry probe requires retained full proof-link inputs')
     forms = {}
     if linked:
         from tools.aot.link import read_tiers
@@ -613,7 +615,15 @@ def model_observations(tree, inputs, output, *, opcode_only=False, linked=False,
         obj = build/(('linked_'+family+'_'+str(index)) if linked else name)
         obj = obj.with_suffix('.o')
         instructions = [] if linked else encoder.parse_asm_text(Path(form['assembly']).read_text())
-        if not linked and opcode_only:
+        if linked and entry == 'socket-scalar-choice':
+            original = Path(form['source'])
+            body,functions,end,rodata = encoder.parse_proof_object_program('operation',original.parent)
+            prelude = Path(__file__).resolve().parents[3]/'experiments/verifier/2026-11-08-raise-verified/kprog-scalar-choice-entry.h'
+            source = build/('linked_'+family+'_'+str(index)+'_scalar_choice.bpf.c')
+            source.write_text(encoder.render_program(name,body,functions,kind='raw',program_section='socket',
+                exit_addr=end,rodata16=rodata,source_prelude=prelude.read_text()))
+            obj = build/('linked_'+family+'_'+str(index)+'_scalar_choice.o')
+        elif not linked and opcode_only:
             lines = [f'#include "{PREFIX}/kprog/x86/x86_sim_local_bpf.h"',
                      'SEC("xdp")', f'int {name}_x86_sim_xdp(struct xdp_md *ctx) {{']
             for instruction in instructions:
@@ -628,12 +638,19 @@ def model_observations(tree, inputs, output, *, opcode_only=False, linked=False,
                    '-I'+str(PREFIX/'vendor/libbpf/src'), '-I'+str(PREFIX/'vendor/libbpf/include/uapi'),
                    '-I/usr/include/'+subprocess.check_output(['cc', '-dumpmachine'], text=True).strip(),
                    '-c', str(source), '-o', str(obj)]
-        with (output/(name+'.build.log')).open('wb') as stream:
+        with (output/(obj.stem+'.build.log')).open('wb') as stream:
             subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, check=True)
+        # Build paths are reused by later probes; retain exact generated proof
+        # input and BPF bytes in this run's raw evidence before entering a guest.
+        with gzip.open(output/(obj.stem+'.bpf.c.gz'),'wb') as stream:
+            stream.write(source.read_bytes())
+        with gzip.open(output/(obj.stem+'.o.gz'),'wb') as stream:
+            stream.write(obj.read_bytes())
         program = name+'_x86_sim_xdp'
         files[obj.name] = obj
         plan.append('\t'.join((obj.name, program, program, 'auto', '-')))
-        metadata.append(dict(**form) if linked else dict(native_bytes=list(text), **form))
+        metadata.append(dict(**form,loaded_source=str(source),model_entry=entry) if linked else
+                        dict(native_bytes=list(text), **form))
     if not forms:
         raise ValueError('actual record inventory has no loadable '+family+' model')
     (output/'image.tsv').write_text('\n'.join(plan)+'\n')
@@ -646,6 +663,9 @@ def model_observations(tree, inputs, output, *, opcode_only=False, linked=False,
     receipt = dict(family=family, forms=len(forms), records=sum(len(form['owners']) for form in forms.values()),
                    rows=rows, kprog_commit=COMMIT,
                    source_patch=json.loads((inputs/'receipt.json').read_text()).get('source_patch') if linked else None,
+                   model_entry=entry,
+                   entry_obligations=('native input/stack representation, helper abstract-choice simulation and scoped ghost effects remain unproved; CODE/RETURN/NUMERIC/exclusive inputs unchanged'
+                                      if entry != 'private' else 'upstream private proof-entry ISA'),
                    scope=(('full linked kprog '+family+' proof program') if linked else
                           'operand-free kprog UD2 opcode fragment' if opcode_only else 'full kprog UD2 architectural-fault program')+
                          '; actual opcode fidelity, boot transformations and Linux environment remain separate')
@@ -653,10 +673,10 @@ def model_observations(tree, inputs, output, *, opcode_only=False, linked=False,
     print(json.dumps(receipt), flush=True)
 
 
-def ud2_contexts(tree, inputs, output, jobs):
+def ud2_contexts(tree, inputs, output, jobs, model=None):
     """Retain the Linux metadata obligations of the actual UD2 record family."""
     from tools.aot.elf import ELF, btf_dump
-    from tools.aot.link import write_tiers
+    from tools.aot.link import write_tiers, read_tiers
     types = {row['id']:row for row in btf_dump(tree/'inputs/native.vmlinux')}
     bug = next(row for row in types.values() if row['kind']=='STRUCT' and row.get('name')=='bug_entry')
     flags = next(member for member in bug['members'] if member['name']=='flags')
@@ -666,6 +686,9 @@ def ud2_contexts(tree, inputs, output, jobs):
         typ = types[typ['type_id']]
     layout = dict(size=bug['size'], flags_offset=flags['bits_offset']//8,
                   flags_bytes=typ['size'], address_offset=address['bits_offset']//8)
+    module = next((row for row in read_tiers(model/'modules.csv')
+                   if row['module']=='NativeLinkRelocation'),None) if model is not None else None
+    model_status = module['status'] if module else 'unrecorded'
     selected = []
     for page in sorted(inputs.glob('records*.csv')):
         selected.extend(row for row in csv.DictReader(page.open())
@@ -674,9 +697,10 @@ def ud2_contexts(tree, inputs, output, jobs):
     def inspect(row):
         image = ELF(inputs/row['id']/(row['offset']+'.o'))
         table_index = next((i for i, section in enumerate(image.sections) if section.name=='__bug_table'), None)
-        values, relation = [], 'no_bug_table'
+        values, bindings, relation, section_flags = [], [], 'no_bug_table', ''
         if table_index is not None:
             data = image.sections[table_index].data
+            section_flags = image.sections[table_index].header[2]
             relation = 'unresolved_bug_binding'
             if len(data) % layout['size']:
                 relation = 'table_layout_mismatch'
@@ -689,22 +713,38 @@ def ud2_contexts(tree, inputs, output, jobs):
                             continue
                         symbol = image.symbols[info >> 32]
                         target = image.symbol_sections[info >> 32]
-                        if (target and target < len(image.sections) and image.sections[target].name=='.text'
+                        if (info & 0xffffffff == 2 and target and target < len(image.sections) and image.sections[target].name=='.text'
                                 and symbol[4]+addend==0):
                             first = offset-layout['address_offset']+layout['flags_offset']
-                            values.append(int.from_bytes(data[first:first+layout['flags_bytes']], 'little'))
+                            if first+layout['flags_bytes'] > len(data):
+                                continue
+                            value = int.from_bytes(data[first:first+layout['flags_bytes']], 'little')
+                            values.append(value)
+                            bindings.append(dict(field_offset=offset,type=info&0xffffffff,
+                                symbol=image.symbol_name(symbol),symbol_offset=symbol[4],addend=addend,
+                                target_section=image.sections[target].name,target_offset=symbol[4]+addend,
+                                initial_flags=value,initial_done=bool(value&4),
+                                initial_done_store=bool(value&1 and value&2 and not value&4),
+                                once=bool(value&1 and value&2)))
                 if values:
                     # BUGFLAG_WARNING is bit zero in this kernel's asm-generic/bug.h.
                     relation = ('warning_metadata' if all(value & 1 for value in values) else
                                 'nonwarning_metadata' if all(not value & 1 for value in values) else 'mixed_metadata')
         return dict(id=row['id'], function=row['function'], offset=row['offset'], context=relation,
-                    bug_flags='; '.join(map(str, values)), label='trusted',
-                    obligation='Linux exception delivery, returning frame restoration and source B/D remain separate')
+                    bug_flags='; '.join(map(str, values)),object_flags=section_flags,
+                    writable=bool(section_flags&1) if isinstance(section_flags,int) else '',
+                    warning_once=any(value&1 and value&2 for value in values),
+                    initial_done_store=any(value&1 and value&2 and not value&4 for value in values),
+                    bindings=json.dumps(bindings,separators=(',',':')),
+                    runtime_flags='shared mutable; DONE may change' if values else 'unbound',
+                    return_contract=('report/CFI must return; retain its arbitrary state and events; '
+                        'advance PC only if handled and unchanged; warning bit alone cannot establish return'),
+                    formal_model=model_status,label='trusted',
+                    obligation='final relocated table/PC identity and signed range; metadata write authority/lifetime; report effects and panic policy; exception entry/exit and source B/D')
     with ThreadPoolExecutor(max_workers=jobs) as pool:
         records = list(pool.map(inspect, selected))
     output.mkdir(parents=True, exist_ok=True)
-    write_tiers(output/'records.csv', records,
-                fieldnames=['id','function','offset','context','bug_flags','label','obligation'])
+    write_tiers(output/'records.csv', records)
     definitions = {}
     for row in records:
         definitions.setdefault((row['id'],row['function']),set()).add(row['context'])
@@ -714,8 +754,12 @@ def ud2_contexts(tree, inputs, output, jobs):
                 fieldnames=['id','function','contexts','label'])
     receipt = dict(records=len(records), definitions=len(definitions), layout=layout,
                    contexts=dict(Counter(row['context'] for row in records)),
+                   writable_tables=sum(row['writable'] is True for row in records),
+                   warning_once=sum(row['warning_once'] for row in records),
+                   initial_done_stores=sum(row['initial_done_store'] for row in records),
+                   formal_results=str(model) if model else None,formal_model=model_status,
                    native=str(tree/'inputs/native.vmlinux'), inputs=str(inputs),
-                   scope='actual UD2 bug metadata; no handler-return certificate or normal-load verdict')
+                   scope='actual UD2 PC32 bug metadata and initial mutable flags, with conditional report/return model; no C-source, runtime-object, handler-return certificate or normal-load verdict')
     (output/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
     print(json.dumps(receipt),flush=True)
 
@@ -1173,6 +1217,8 @@ def main():
     parser.add_argument('--additional-proof-results', type=Path, nargs='+', default=[], help='additional actual opcode-family model-load receipts')
     parser.add_argument('--fault-observations', type=Path, help='actual UD2 records for a complete kprog model load')
     parser.add_argument('--linked-model-observations', type=Path, help='actual linked proof programs for a normal model load')
+    parser.add_argument('--model-entry', choices=['private','socket-scalar-choice'], default='private',
+                        help='proof-only input ABI; socket scalar choices are a compatibility probe, not native entry certification')
     parser.add_argument('--fault-fragment', action='store_true', help='use the operand-free opcode wrapper without entry-state observers')
     parser.add_argument('--ud2-contexts', type=Path, help='actual UD2 records for Linux bug-table context reporting')
     parser.add_argument('--ud2-observations', type=Path, help='actual UD2 bytes for userspace fault-frame observations')
@@ -1206,12 +1252,12 @@ def main():
                       relocations=args.native_call_relocations)
         return
     if args.ud2_contexts:
-        ud2_contexts(args.tree,args.ud2_contexts,args.output,args.jobs)
+        ud2_contexts(args.tree,args.ud2_contexts,args.output,args.jobs,args.formal_results)
         return
     if args.fault_observations or args.linked_model_observations:
         model_observations(args.tree,args.fault_observations or args.linked_model_observations,args.output,
                            opcode_only=args.fault_fragment,linked=bool(args.linked_model_observations),
-                           family=args.family or ('nop' if args.linked_model_observations else 'ud2'))
+                           family=args.family or ('nop' if args.linked_model_observations else 'ud2'),entry=args.model_entry)
         return
     if args.operation_family:
         operation_family(args.operation_family,args.output,args.family,args.proof_results,args.proof_linked_inputs,

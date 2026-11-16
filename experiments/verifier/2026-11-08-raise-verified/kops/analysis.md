@@ -3561,3 +3561,65 @@ again. These proofs and guest controls still state their actual Source 740 /
 Native c8d24aad1 cohort. KOPS leaves that single in-use tree and image with
 VERIFIED while its census reads them, and claims no experiment on the newer
 parent pin. New whole-definition verified gain remains zero.
+
+### Source 740 UD2 fault delivery and conditional Linux return contract
+
+The question is whether the architectural invalid-opcode model can be treated
+as the Linux WARN/BUG behavior at all actual UD2 sites. The setup retains Source
+740, Native c8d24aad1, pinned kprog plus the tracked proof-input/theorem patches,
+and a real 2 GiB/four-CPU Native verification guest. No AOT image is built or
+booted, and neither a compiled definition nor its admission tier changes.
+
+| Check | Result | Seconds |
+| --- | --- | ---: |
+| 791 fixture build | declaration-order failure before a guest runs | 0 |
+| 792 first fault-frame comparison | guest boots; nonarchitectural observer slots cause comparison failure | 6 |
+| 793 corrected hardware observer | 32 bounded fault frames agree; zero differences | 9 |
+| 794 conditional model | two new proof errors; module not checked | 46 |
+| 795 first proof repair | remaining relative-address cancellation error; not checked | 45 |
+| 796 context report | dependency failed; never starts | 0 |
+| 797 complete theorem module | flags, relative-address and conditional PC/frame lemmas check | 50 |
+| 798 actual metadata premises | 5,508 records / 3,203 owners retain trusted labels | 3 |
+
+Every actual selected UD2 record has the same literal two bytes `0f 0b`.
+The hardware observer installs an alternate signal stack, records SIGILL's
+saved frame before any fixture recovery, and checks the fault PC/address,
+vector six, zero error code, ILL_ILLOPN, all sixteen architectural GPRs,
+flags, modeled XMM0 and 64 private stack bytes. RSP retains the existing
+explicit entry-base coordinate. The saved flags include RF added by exception
+delivery; that expected bit is stated before comparison, separately from the
+ISA's unchanged pre-delivery state. Input arithmetic flags and DF vary; two
+GS bases are used. The original 792 failure compared sixteen extra slots that
+are only observer bookkeeping with sixteen real GPRs; the corrected comparison
+names each actual architectural field and retains component comparisons in the
+raw frame CSV. Recovery changes the user signal frame only after capture and
+advances its PC to the wrapper continuation. This is a userspace fixture,
+not a kernel WARN return certificate or execution of a compiled definition.
+
+The additional lemmas in the existing upstream NativeLinkRelocation module
+check all 16-bit metadata flags: the local report update preserves every bit
+except DONE, retains WARNING, and marks WARN_ONCE done; an already-done once
+warning skips the __warn call but can retain other report effects. The relative
+bug-address theorem retains a signed32 binding premise. The handle_bug PC
+algebra accepts an arbitrary returned report/CFI state: handled and unchanged
+PC advances two, handled changed PC stays changed, and an unhandled result
+restores the fault PC. Other fields remain those of the returned state; no
+claim preserves them from the pre-fault state. Callback return, its memory and
+ordered effects, panic policy, actual exception delivery/exit and the C source's
+correspondence to this conditional algebra remain explicit obligations.
+Diagnostic admitted axioms in failed 794/795 are superseded by the successful
+797 module; exact successful axiom requirements are published.
+
+The actual metadata report now requires the observed PC32 relocation kind,
+retains its field offset/symbol/addend and original section flags, and keeps
+initial flags distinct from shared mutable runtime flags. All 5,508 tables
+are writable; 2,661 initial WARN_ONCE sites can set DONE. There are 4,177
+warning-metadata and 1,331 nonwarning-metadata records. Neither warning nor
+nonwarning alone establishes a return or a terminal behavior: report/panic/CFI
+and frame effects must be related to the actual kernel. ELF writable status
+does not prove runtime write authority, identity or lifetime. The new
+`source740-ud2-return-*` tables and `source740-ud2-fault-*` evidence supplement
+the existing all-family attachment; all 3,203 UD2 owners remain trusted in
+proof scope. The six measurement definitions and ordinary census tiers stay
+unchanged. Raw runs, including both failed comparisons and proof errors, stay
+under their original steps/observation/model directories.

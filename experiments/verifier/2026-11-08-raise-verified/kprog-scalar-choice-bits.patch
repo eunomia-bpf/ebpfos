@@ -1,0 +1,18 @@
+--- a/kprog/tv/NativeLinkRelocation.lean
++++ b/kprog/tv/NativeLinkRelocation.lean
+@@ -324,7 +324,13 @@
+ 
+ theorem split_join (value : Word) : join (split value).1 (split value).2=value := by
+-  unfold join split
+-  bv_decide
++  apply BitVec.eq_of_getLsbD_eq
++  intro bit bounded
++  by_cases low : bit < 32
++  · simp [join,split,BitVec.zeroExtend_eq_setWidth,bounded,low]
++  · have high : bit-32<32 := by omega
++    have outer : bit-32<64 := by omega
++    have index : 32+(bit-32)=bit := by omega
++    simp [join,split,BitVec.zeroExtend_eq_setWidth,bounded,low,high,outer,index]
+ 
+ theorem all_words (value : Word) : ∃ low high, join low high=value :=
+   ⟨(split value).1,(split value).2,split_join value⟩

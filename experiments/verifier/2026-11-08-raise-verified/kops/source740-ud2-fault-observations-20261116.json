@@ -1,0 +1,8 @@
+{
+  "forms": 1,
+  "records": 5508,
+  "cases": 32,
+  "mismatches": 0,
+  "kprog_commit": "1c76020b9c6a12b4fd6a5e4fa75ef23ebf34d722",
+  "scope": "bounded userspace #UD observations: exact fault PC, trap 6, zero error, SIGILL/ILL_ILLOPN, saved RF added by delivery, all GPRs/flags/modeled XMM0/private stack; signal-frame recovery is fixture-only, not a kernel WARN/BUG return or a whole-definition proof"
+}

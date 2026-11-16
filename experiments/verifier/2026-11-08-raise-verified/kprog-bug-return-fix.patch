@@ -1,0 +1,21 @@
+--- a/kprog/tv/NativeLinkRelocation.lean
++++ b/kprog/tv/NativeLinkRelocation.lean
+@@ -242,7 +242,7 @@
+ theorem report_marks_once_done (flags : BitVec 16)
+     (warns : warning flags = true) (one : once flags = true) :
+     done (reportedFlags flags) = true := by
+-  unfold warning once done reportedFlags needsDoneWrite at *
++  simp only [reportedFlags,needsDoneWrite,warning,once,done] at *
+   bv_decide
+ 
+ /-- A previously reported WARN_ONCE skips __warn; this does not erase the
+@@ -261,8 +261,7 @@
+     (fits : checkedRel32 (place-5) target = some displacement) :
+     relativeAddress place displacement = target := by
+   have reached := checked_rel32_target (place-5) target displacement fits
+-  have cancel : place-5+5=place := by bv_decide
+-  simpa only [cancel,relativeAddress] using reached
++  simpa only [BitVec.sub_add_cancel,relativeAddress] using reached
+ 
+ /-- Only the final PC update after a report/CFI callback has returned.
+ The caller must establish that it returns and how its state/events relate
