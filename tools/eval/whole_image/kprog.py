@@ -345,7 +345,9 @@ def fault_observations(tree, inputs, output):
         source, obj = build/(name+'.bpf.c'), build/(name+'.o')
         source.write_text(encoder.render_program(name, instructions, kind='xdp', exit_addr=len(text)))
         command = ['clang-18', '-target', 'bpf', '-O2', '-g',
+                   '-I'+str(PREFIX/'kprog/x86/micro-prog'),
                    '-I'+str(PREFIX/'vendor/libbpf/src'), '-I'+str(PREFIX/'vendor/libbpf/include/uapi'),
+                   '-I/usr/include/'+subprocess.check_output(['cc', '-dumpmachine'], text=True).strip(),
                    '-c', str(source), '-o', str(obj)]
         with (output/(name+'.build.log')).open('wb') as stream:
             subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, check=True)
