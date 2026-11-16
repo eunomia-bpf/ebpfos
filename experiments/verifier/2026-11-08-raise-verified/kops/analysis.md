@@ -3908,3 +3908,24 @@ Its slowest accepted load takes 0.015887 wall seconds. The next control keeps
 this exact Native/input/concurrency setup, uses a one-CPU-second budget, and
 requires all 45 currently accepted entries to remain accepted. No definition
 or verifier limit changes between these controls.
+
+827 passes the stronger same-Native comparison at fa4c32bac: the exact same
+64-entry plan at 4 GiB/default load concurrency and one CPU second per load
+returns 45 verified, 16 rejected, three budget_exceeded, zero missing rows
+and zero OOM events. All 45 admissions from 825 remain accepted. The control
+subprocess takes 12.5899 seconds, including guest transport and collection;
+825 took 130.9932 seconds on the same base. These are scoped control wall
+times, not isolated kernel performance or configuration benchmark results.
+The three over-budget definitions carry explicit non-verdict rows rather
+than rejection or admission labels. Generated completeness receipts for both
+trials are published, with every failed raw attempt retained.
+
+The validated census defaults are therefore 4,096 MiB, load concurrency zero
+(the loader selects online CPUs subject to its existing memory clamp), and
+one CPU second per load. The same default reaches the census CLI, transport
+and guest driver. Measurements' six definitions remain unchanged. The next
+formal census belongs to VERIFIED, with one package and unchanged Native fa4
+throughout; every future KOPS Native rebuild depends on that census job.
+VERIFIED's already-started 826 parsed the earlier defaults, so it must use a
+fresh make with the validated parameters before its census phase. KOPS has
+handed over that concrete adjustment and performs no Native/prepared write.

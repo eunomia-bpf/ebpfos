@@ -18,7 +18,7 @@ static FILE *progress;
 static bool dump_jited, dump_jited_pair;
 /* Offline verify-only scheduling budget; it never changes a program or the
  * kernel verifier's limits. Waiting for the verifier lock costs no CPU. */
-static unsigned load_cpu_seconds = 60;
+static unsigned load_cpu_seconds = 1;
 
 /* CSV quoting preserves multiline verifier text without parsing it in C. */
 static void csv_text(FILE *file, const char *text)
