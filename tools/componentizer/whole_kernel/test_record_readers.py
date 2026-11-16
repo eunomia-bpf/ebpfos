@@ -80,8 +80,10 @@ def test_record_readers(tmp_path):
     # fixture rather than passing its BPF object as a Native ELF.
     native_object, native_btf = tmp_path/'native-x86.o', tmp_path/'fixture-types.btf'
     transport = tmp_path/'census-types.o'
-    subprocess.run(['clang-18', '-O1', '-g', '-c', source, '-o', native_object], check=True)
-    subprocess.run([*common, '-c', source, '-o', transport], check=True)
+    census_source = tmp_path/'census-source.c'
+    census_source.write_text(SOURCE)
+    subprocess.run(['clang-18', '-O1', '-g', '-c', census_source, '-o', native_object], check=True)
+    subprocess.run([*common, '-c', census_source, '-o', transport], check=True)
     subprocess.run(['llvm-objcopy-18', '--dump-section', '.BTF='+str(native_btf), transport], check=True)
     subprocess.run(['llvm-objcopy-18', '--add-section', '.BTF='+str(native_btf), native_object], check=True)
     compiled = tmp_path/'census-units'
