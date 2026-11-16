@@ -78,7 +78,7 @@ def test_record_readers(tmp_path):
     from tools.aot.census import prepare as prepare_census
     # Census reads an x86 relocatable Native object. Reuse the same C/BTF
     # fixture rather than passing its BPF object as a Native ELF.
-    native_object, native_btf = tmp_path/'native-x86.o', tmp_path/'native.btf'
+    native_object, native_btf = tmp_path/'native-x86.o', tmp_path/'fixture-types.btf'
     subprocess.run(['clang-18', '-O1', '-g', '-c', native, '-o', native_object], check=True)
     subprocess.run(['llvm-objcopy-18', '--dump-section', '.BTF='+str(native_btf), obj], check=True)
     subprocess.run(['llvm-objcopy-18', '--add-section', '.BTF='+str(native_btf), native_object], check=True)
