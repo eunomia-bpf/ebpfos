@@ -1026,3 +1026,23 @@ instrumented fork 1.147336; this source change adds no application ratio.
 The linked CSVs retain earlier and current rows with job/revision columns.
 Raw: TREE/raw/koperation-register-contract/20261116-koperation-retained-arguments/
 and TREE/raw/attribution/20261116-koperation-retained-arguments/register-pressure/.
+
+### Build recovery without output deletion, November 16
+
+The canonical BPF backend's CMake downloader wrote directly to an input and
+removed it after a failed download. Source 7a8adbf78b replaces that path with
+the shared toolchain download function: each attempt has a distinct retained
+file and status; only success renames it atomically to the named input. The
+existing retry error classes and six attempts stay. Tool installation likewise
+retains a partial failed copy and keeps the previous installed tool intact.
+No build output is deleted to recover or force a rebuild.
+
+Job 1152, literal/actual 7a8adbf78b and installed kernel checkout 8630c440b1,
+passes the existing Ninja incremental-build test in 1.51 seconds. The extended
+same node exercises an interrupted copy, failed local-file CMake transport,
+retained failure bytes/status, subsequent successful replacement and unchanged
+failed evidence. Its original unchanged-build/header-change/batched-install
+controls still pass. This is a host build/recovery control, with no KVM
+execution or application/performance claim. Raw remains under
+TREE/raw/steps-toolchain-recovery/ and queue job 1152 trial
+1794828493149440169. Benchmark settings and the six definitions are unchanged.

@@ -1347,3 +1347,22 @@ KOPS 2026-11-16 11:14 UTC:835 formal check fails after46.168s at a layout error 
 KOPS 2026-11-16 11:19 UTC: ordered syntax correction pushed775ccf6f6c after retaining incoming USECASE evidence in the append conflict.835 failure receipt/module table/full axiom-and-error log published in existing KOPS data; its recovery sorryAx is not accepted as a proof. Fresh836(trial1794827865914311192,4GiB,required wrapper,REV775ccf6f6c) checks the whole corrected NativeLinkRelocation module; output raw/kops-bug-return-model-source740-register-frame-fixed-20261116. Dry-run passed first. No new guest, Native/prepared write or admission claim.832 alone owns the current a7 Native/package/census. Await the actual836 result before publishing new scalar-write proof evidence.
 
 KOPS 2026-11-16 11:21 UTC:836 succeeds11:19:19 on775ccf6f6c;whole existing NativeLinkRelocation checked86.549s,50dependencies49retained1checked,PSS1132296192bytes within4GiB. Three new laws cover numeric base re-encoding, generated width-write materialization and preservation of one all-GPR relation. First law axioms propext; latter laws inherit propext/Classical.choice/Lean.ofReduceBool/Quot.sound from existing scalar refinement. Full successful log/plan/module/receipt/memory evidence published separately from failed835; no unfinished-proof axiom in corrected output. This is a static numeric model, not a source ABI certificate, object permission, private-stack/helper effect proof or concrete C/BPF correspondence. All semantic definition labels remain trusted; no new guest/admission increment.832 remains sole Native/package/census writer on a7; kernel pin unchanged, future Native --after832. Focused loading fix already checked834 and published79e6b02c0e; avoid replaying832's whole corpus for a subset report.
+
+USECASE 2026-11-16 11:29 UTC: 24dd8095e8 extends the same compiler refresh to
+prepared tied argument outputs, rebuilding the old aggregate for every user.
+It retains the call properties and operation bytes; exception continuations
+keep their layout. Job 1151, actual/literal 919c0bf0c0 on installed 8630,
+passes the existing real-KVM node in 27.92 s: trusted export and equal Native/
+exported output over 256 changing inputs, including late aggregate-to-scalar
+refresh. All 99 body compilations complete. Partial current_task/TZCNT fixture
+results remain 63/76→63/75 frame stores/loads, with no further read-path gain.
+Full a7 native declarations in the sole updated image remain needed for
+production timing; no image/base rebuild or kernel checkout change occurred.
+Results 471b2a17ee are pushed and CORE's inbox has the handoff.
+
+Build recovery 7a8adbf78b removes the recorded canonical CMake failed-download
+output deletion, and tool installation retains failed partial copies. Both
+use atomic success replacement. Existing Ninja test 1152 passes in 1.51 s,
+including failed/successful local transport and preserved old tool/evidence.
+This is a host control, with no new guest or performance ratio. No additional
+unit node, compiler/verifier admission check, paper/design or workload change.
