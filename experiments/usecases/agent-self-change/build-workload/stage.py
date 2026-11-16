@@ -166,15 +166,23 @@ def include_tree(root):
 
 
 def busybox(root):
-    """One busybox and every applet it has, as symlinks: no libc of its own."""
+    """One busybox and its applets, without shadowing the real toolchain.
+
+    `ar`, `ranlib`, `nm`, `strip`, `objcopy` and `make` exist as busybox applets
+    too, and busybox's `ar` takes one mode letter where binutils takes `rcu`, so
+    a shadowing symlink breaks a recursive make (`deps/hiredis`) long after the
+    compiler worked. An applet gets a link only when no file of that name is
+    already staged.
+    """
     (root / 'bin').mkdir(parents=True, exist_ok=True)
     shutil.copy2('/bin/busybox', root / 'bin/busybox')
     applets = subprocess.run(['busybox', '--list'], capture_output=True,
                              text=True).stdout.split()
     for name in applets:
         link = root / 'bin' / name
-        if not link.exists():
-            link.symlink_to('busybox')
+        if link.exists() or link.is_symlink() or (root / 'usr/bin' / name).exists():
+            continue
+        link.symlink_to('busybox')
 
 
 def project_source(out, project):

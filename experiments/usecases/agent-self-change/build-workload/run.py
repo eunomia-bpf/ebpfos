@@ -162,22 +162,27 @@ def main():
 
     launch = r'''#!/bin/busybox sh
 set -u
-/bin/busybox mount -t tmpfs none /mnt
+# The initramfs has no /mnt; the build root travels as one tar and is unpacked
+# onto tmpfs so its make runs on RAM rather than on the initramfs.
+/bin/busybox mkdir -p /mnt
+/bin/busybox mount -t tmpfs none /mnt || exit 89
 /bin/busybox mkdir -p /mnt/rootfs
 /bin/busybox tar -xzf /rootfs.tar.gz -C /mnt/rootfs || exit 90
 /bin/busybox cp /buildctl /image-link /hold.sh /run.sh /mnt/rootfs/ || exit 91
 /bin/busybox chmod 0755 /mnt/rootfs/buildctl /mnt/rootfs/image-link /mnt/rootfs/hold.sh /mnt/rootfs/run.sh
 /bin/busybox cp -r /changed /mnt/rootfs/changed || exit 92
 /bin/busybox mkdir -p /mnt/rootfs/output
-# cgroup2 first, so the later bind of /sys carries it into the root and the
-# controller's `cgroup.procs` writes land in one hierarchy.
+# cgroup2 first, so the bind of /sys carries one hierarchy into the root and a
+# scope directory made here is the one image-link is handed.
 /bin/busybox mkdir -p /sys/fs/cgroup
-/bin/busybox mount -t cgroup2 none /sys/fs/cgroup 2>/dev/null
-/bin/busybox mkdir -p /sys/fs/cgroup/agent /sys/fs/cgroup/peer
+/bin/busybox mount -t cgroup2 none /sys/fs/cgroup || exit 93
+/bin/busybox mkdir -p /sys/fs/cgroup/agent /sys/fs/cgroup/peer || exit 94
+# rbind, not bind: a plain bind does not carry submounts, so the cgroup2
+# hierarchy mounted under /sys/fs/cgroup would be invisible in the root.
 /bin/busybox mount --bind /output /mnt/rootfs/output
-/bin/busybox mount --bind /sys /mnt/rootfs/sys
-/bin/busybox mount --bind /proc /mnt/rootfs/proc
-/bin/busybox mount --bind /dev /mnt/rootfs/dev
+/bin/busybox mount --rbind /sys /mnt/rootfs/sys
+/bin/busybox mount --rbind /proc /mnt/rootfs/proc
+/bin/busybox mount --rbind /dev /mnt/rootfs/dev
 /bin/busybox chroot /mnt/rootfs /bin/sh /run.sh
 /bin/busybox echo "controller_rc=$?" > /output/controller.rc
 '''
