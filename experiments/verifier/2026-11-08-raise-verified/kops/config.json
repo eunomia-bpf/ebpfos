@@ -76,10 +76,18 @@
     "stack_release_model_job": 865,
     "stack_release_model_source": "e8809ee2b6",
     "stack_release_model_output": "raw/kops-call-model-existing-stack-release-model-20261116",
+    "stack_release_model_status": "checked",
     "stack_lifetime_incompatible_oracle_job": 864,
     "stack_lifetime_current_oracle_job": 866,
     "stack_lifetime_current_oracle_source": "0052f4caf4",
     "stack_lifetime_current_oracle_output": "raw/kops-oracle-observations-current-mov-stack-lifetime-20261116",
+    "stack_lifetime_current_oracle_status": "passed",
+    "descriptor_lifetime_crash_kernel": "035a7de11875633b2ab5a865237db641808d599f",
+    "descriptor_lifetime_crash_job": 867,
+    "descriptor_lifetime_crash_source": "b013e4a4da",
+    "descriptor_lifetime_crash_steps": "raw/steps-kops-descriptor-lifetime-crash-repair-20261116",
+    "descriptor_lifetime_crash_baseline_job": 859,
+    "register_dispatch_source": "fd21acc987",
     "stack_lifetime_oracle_sources": [
       "kprog/formal/oracles/test_x86_mov_route_host.c",
       "kprog/formal/oracles/test_invocation_stack_host.c"
