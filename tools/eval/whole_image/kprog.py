@@ -381,6 +381,73 @@ def fault_observations(tree, inputs, output, *, opcode_only=False):
     print(json.dumps(receipt), flush=True)
 
 
+def ud2_contexts(tree, inputs, output, jobs):
+    """Retain the Linux metadata obligations of the actual UD2 record family."""
+    from tools.aot.elf import ELF, btf_dump
+    from tools.aot.link import write_tiers
+    types = {row['id']:row for row in btf_dump(tree/'inputs/native.vmlinux')}
+    bug = next(row for row in types.values() if row['kind']=='STRUCT' and row.get('name')=='bug_entry')
+    flags = next(member for member in bug['members'] if member['name']=='flags')
+    address = next(member for member in bug['members'] if member['name'].startswith('bug_addr'))
+    typ = types[flags['type_id']]
+    while typ['kind'] != 'INT':
+        typ = types[typ['type_id']]
+    layout = dict(size=bug['size'], flags_offset=flags['bits_offset']//8,
+                  flags_bytes=typ['size'], address_offset=address['bits_offset']//8)
+    selected = []
+    for page in sorted(inputs.glob('records*.csv')):
+        selected.extend(row for row in csv.DictReader(page.open())
+                        if row['machine_mnemonics']=='ud2')
+
+    def inspect(row):
+        image = ELF(inputs/row['id']/(row['offset']+'.o'))
+        table_index = next((i for i, section in enumerate(image.sections) if section.name=='__bug_table'), None)
+        values, relation = [], 'no_bug_table'
+        if table_index is not None:
+            data = image.sections[table_index].data
+            relation = 'unresolved_bug_binding'
+            if len(data) % layout['size']:
+                relation = 'table_layout_mismatch'
+            else:
+                for index, section in enumerate(image.sections):
+                    if section.header[1] != 4 or section.header[7] != table_index:
+                        continue
+                    for offset, info, addend in image.relocation_entries(index):
+                        if offset % layout['size'] != layout['address_offset']:
+                            continue
+                        symbol = image.symbols[info >> 32]
+                        target = image.symbol_sections[info >> 32]
+                        if (target and target < len(image.sections) and image.sections[target].name=='.text'
+                                and symbol[4]+addend==0):
+                            first = offset-layout['address_offset']+layout['flags_offset']
+                            values.append(int.from_bytes(data[first:first+layout['flags_bytes']], 'little'))
+                if values:
+                    # BUGFLAG_WARNING is bit zero in this kernel's asm-generic/bug.h.
+                    relation = ('warning_metadata' if all(value & 1 for value in values) else
+                                'nonwarning_metadata' if all(not value & 1 for value in values) else 'mixed_metadata')
+        return dict(id=row['id'], function=row['function'], offset=row['offset'], context=relation,
+                    bug_flags='; '.join(map(str, values)), label='trusted',
+                    obligation='Linux exception delivery, returning frame restoration and source B/D remain separate')
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        records = list(pool.map(inspect, selected))
+    output.mkdir(parents=True, exist_ok=True)
+    write_tiers(output/'records.csv', records,
+                fieldnames=['id','function','offset','context','bug_flags','label','obligation'])
+    definitions = {}
+    for row in records:
+        definitions.setdefault((row['id'],row['function']),set()).add(row['context'])
+    write_tiers(output/'definitions.csv', [dict(id=identifier,function=name,contexts='; '.join(sorted(contexts)),
+                                               label='trusted')
+                                         for (identifier,name),contexts in sorted(definitions.items())],
+                fieldnames=['id','function','contexts','label'])
+    receipt = dict(records=len(records), definitions=len(definitions), layout=layout,
+                   contexts=dict(Counter(row['context'] for row in records)),
+                   native=str(tree/'inputs/native.vmlinux'), inputs=str(inputs),
+                   scope='actual UD2 bug metadata; no handler-return certificate or normal-load verdict')
+    (output/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
+    print(json.dumps(receipt),flush=True)
+
+
 def install_one(entry, archives):
     target = PREFIX / entry['path']
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -519,11 +586,15 @@ def main():
     parser.add_argument('--proof-results', type=Path, help='retained complete kprog model load results')
     parser.add_argument('--fault-observations', type=Path, help='actual UD2 records for a complete kprog model load')
     parser.add_argument('--fault-fragment', action='store_true', help='use the operand-free opcode wrapper without entry-state observers')
+    parser.add_argument('--ud2-contexts', type=Path, help='actual UD2 records for Linux bug-table context reporting')
     parser.add_argument('--formal-targets', nargs='+', help='upstream ISA model theorem modules and their imports')
     parser.add_argument('--output', type=Path)
     parser.add_argument('--family')
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
     args = parser.parse_args()
+    if args.ud2_contexts:
+        ud2_contexts(args.tree,args.ud2_contexts,args.output,args.jobs)
+        return
     if args.fault_observations:
         fault_observations(args.tree, args.fault_observations, args.output, opcode_only=args.fault_fragment)
         return
