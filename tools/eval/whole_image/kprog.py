@@ -284,11 +284,16 @@ def operation_observations(tree, inputs, output, *, family='mov-gs'):
                           scope='concrete GPR observations, not a universal KOperation proof')), flush=True)
 
 
-def operation_family(inputs, output, family=None):
+def operation_family(inputs, output, family=None, proof=None):
     """Publish per-definition proof dispositions for an actual machine family."""
     from tools.aot.link import write_tiers
     ranking = list(csv.DictReader((inputs/'family-ranking.csv').open()))
     family = family or ranking[0]['mnemonic']
+    model = json.loads((proof/'receipt.json').read_text()) if proof is not None else None
+    refused = (model is not None and model['family'] == family and model['rows'] and
+               all(row['tier'] == 'rejected' for row in model['rows']))
+    model_reasons = ('; '.join(sorted({row.get('rejection') or row['verified_error']
+                                      for row in model['rows']})) if refused else '')
     definitions = {}
     for page in sorted(inputs.glob('records*.csv')):
         for row in csv.DictReader(page.open()):
@@ -299,8 +304,10 @@ def operation_family(inputs, output, family=None):
             if row['status'] == 'translation_unavailable':
                 entry['reasons'].add(row['reason'])
     rows = [dict(id=identifier, function=name, family=family, label='trusted',
-                 status='kprog_refused' if record['reasons'] else 'proof_pending',
-                 reason='; '.join(sorted(record['reasons'])) or 'translation alone is not a refinement proof',
+                 status=('kprog_verifier_refused' if refused else
+                         'kprog_render_unavailable' if record['reasons'] else 'proof_pending'),
+                 reason=model_reasons or '; '.join(sorted(record['reasons'])) or
+                        'rendering alone is not a refinement proof',
                  records=record['records'])
             for (identifier, name), record in sorted(definitions.items())]
     output.mkdir(parents=True, exist_ok=True)
@@ -308,7 +315,7 @@ def operation_family(inputs, output, family=None):
                 fieldnames=['id','function','family','label','status','reason','records'])
     receipt = dict(family=family, definitions=len(rows),
                    statuses=dict(Counter(row['status'] for row in rows)),
-                   inputs=str(inputs), kprog_commit=COMMIT,
+                   inputs=str(inputs), proof=str(proof) if proof is not None else None, kprog_commit=COMMIT,
                    scope='KOperation proof dispositions; normal-load census and image bytes are unchanged')
     (output/'receipt.json').write_text(json.dumps(receipt, indent=2)+'\n')
     print(json.dumps(receipt), flush=True)
@@ -484,6 +491,7 @@ def main():
     parser.add_argument('--segment-observations', type=Path, help='retained actual record translations')
     parser.add_argument('--lea-observations', type=Path, help='retained actual LEA record translations')
     parser.add_argument('--operation-family', type=Path, help='actual record inventory for a per-definition proof table')
+    parser.add_argument('--proof-results', type=Path, help='retained complete kprog model load results')
     parser.add_argument('--fault-observations', type=Path, help='actual UD2 records for a complete kprog model load')
     parser.add_argument('--formal-targets', nargs='+', help='upstream ISA model theorem modules and their imports')
     parser.add_argument('--output', type=Path)
@@ -494,7 +502,7 @@ def main():
         fault_observations(args.tree, args.fault_observations, args.output)
         return
     if args.operation_family:
-        operation_family(args.operation_family, args.output, args.family)
+        operation_family(args.operation_family, args.output, args.family, args.proof_results)
         return
     if args.formal_targets:
         formal_check(args.tree, args.formal_targets, args.output, args.jobs)

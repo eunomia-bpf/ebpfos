@@ -361,7 +361,8 @@ kops-lea-model:
 kops-family-dispositions:
 	$(PYTHON) -m tools.eval.whole_image.kprog \
 	  --operation-family $(KOPS_OPERATION_INPUTS) \
-	  --output $(RAW)/kops-family-dispositions-$(KOPS_RUN) $(if $(KOPS_FAMILY),--family "$(KOPS_FAMILY)")
+	  --output $(RAW)/kops-family-dispositions-$(KOPS_RUN) $(if $(KOPS_FAMILY),--family "$(KOPS_FAMILY)") \
+	  $(if $(KOPS_PROOF_RESULTS),--proof-results $(KOPS_PROOF_RESULTS))
 
 .PHONY: kops-fault-observations
 kops-fault-observations:
