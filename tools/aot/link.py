@@ -11,8 +11,8 @@ from tools.aot.elf import ELF, object_input
 from tools.aot.replace import replace_functions, separate_function_sections
 
 
-def identity(source, output, record, *, census=None):
-    return link(source, output, record, census=census)
+def identity(source, output, record):
+    return link(source, output, record)
 
 
 def tier_table(rows, *, fieldnames=None):
@@ -56,7 +56,7 @@ def read_tiers(path):
     return rows
 
 
-def link(source, output, record, *, census=None, replacements=None, btf_ids=None, record_sizes=None, decoder=None, loaded_inputs=None):
+def link(source, output, record, *, replacements=None, btf_ids=None, record_sizes=None, decoder=None, loaded_inputs=None):
     loaded_inputs = {} if loaded_inputs is None else loaded_inputs
     # Resolve shared data groups with the ordinary ELF linker before editing
     # function sections. Data is never compiled by this metadata editor.
@@ -151,24 +151,19 @@ def link(source, output, record, *, census=None, replacements=None, btf_ids=None
         if entry.get('section'):
             for section in sections_of.get(entry['function'], ()):
                 image.sections[section].name = entry['section']
+    # Placement only. The verifier's verdict for a definition is a label the
+    # measurement computes, never a byte of the image, so that a verifier
+    # change recomputes labels and relinks nothing (docs/design/changes.md,
+    # 2026-11-14). The tier was carried here until 2026-11-16; the verdicts
+    # join the placement by function name, else by the section an alias shares,
+    # and a definition the verifier admitted nothing for stays native.
     rows = []
     for _, name, section, offset, size in functions:
         if section not in selected:
             continue
         rows.append(dict(function=name, native_section=image.sections[section].name,
-                         offset=offset, size=size, tier=tiers.get(section, 'native'),
-                         replacement=('jit' if section in tiers else 'native') if replacements is not None else 'identity',
-                         offline_tier=''))
-    if census:
-        # The supplied record is diagnostic input only in the identity stage.
-        # A native body cannot inherit the verdict of a different BPF body.
-        verdicts = {}
-        for row in csv.DictReader(Path(census).open()):
-            key = row['function']
-            verdicts.setdefault(key, set()).add(row['tier'])
-        for row in rows:
-            values = verdicts.get(row['function'], set())
-            row['offline_tier'] = next(iter(values)) if len(values) == 1 else ''
+                         offset=offset, size=size,
+                         replacement=('jit' if section in tiers else 'native') if replacements is not None else 'identity'))
     # Read-only image data: no checks or counters run.
     if objects:
         replace_functions(image, objects, record_sizes=record_sizes, decoder=decoder, loaded_inputs=loaded_inputs,
@@ -185,7 +180,8 @@ def link(source, output, record, *, census=None, replacements=None, btf_ids=None
     image.add_global('__ebpfos_aot_tiers_end', section, len(table.encode()))
     image.write(output)
     write_tiers(record, rows)
-    counts = {tier: sum(row['tier'] == tier for row in rows)
+    counts = {tier: sum(tiers.get(section, 'native') == tier
+                        for _, _, section, _, _ in functions if section in selected)
               for tier in ('verified', 'trusted', 'native')}
     return dict(**counts, replaced_sections=len(selected),
                 mode='identity' if replacements is None else 'jit')
@@ -196,7 +192,6 @@ def main():
     parser.add_argument('--native', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--tiers', type=Path, required=True)
-    parser.add_argument('--census', type=Path)
     parser.add_argument('--manifest', type=Path,
                         help='JSON list of function, object and offline tier from the AOT exporter')
     parser.add_argument('--btf-image', type=Path)
@@ -211,7 +206,7 @@ def main():
         parser.error('Materialized BTF IDs need --btf-image and --btf-tool')
     ids = resolve(args.btf_tool, args.btf_image, names)
     widths = record_sizes(args.btf_tool, args.btf_image) if args.btf_image and args.btf_tool else None
-    print(json.dumps(link(args.native, args.output, args.tiers, census=args.census,
+    print(json.dumps(link(args.native, args.output, args.tiers,
                           replacements=entries, btf_ids=ids, record_sizes=widths, decoder=args.x86_decoder, loaded_inputs=loaded_inputs)))
 
 

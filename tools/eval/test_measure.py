@@ -961,7 +961,7 @@ class Measurement(unittest.TestCase):
             self.assertEqual(published['verified'], '')
             self.assertEqual(published['definitions'], '1')
             self.assertEqual(published['running_ebpf_from_boot'], '1')
-            tiers.assert_called_once_with('aot')
+            tiers.assert_called_once_with('aot', None)
 
     def test_supplied_rung_image_is_measured_without_rebuilding_its_mechanism(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -1008,10 +1008,15 @@ class Measurement(unittest.TestCase):
             self.assertEqual(len(list(csv.DictReader((published.parent/'runs.csv').open()))), 1)
             self.assertFalse((corrected/'rungs/01-minimal').exists())
 
-    def test_tiers_come_from_the_linked_elf_table(self):
+    def test_placement_comes_from_the_elf_and_verdicts_from_their_own_record(self):
+        """The image carries placement; the tier is a label, never a byte."""
         with tempfile.TemporaryDirectory() as directory:
             p = Path(directory)
-            text = 'function,tier\nf,verified\ng,trusted\nh,native\n'
+            text = 'function,native_section,offset,size,replacement\n' \
+                   'f,.text.f,0,8,jit\n' \
+                   'alias,.text.f,0,8,jit\n' \
+                   'g,.text.g,8,8,jit\n' \
+                   'h,.text.h,16,8,native\n'
             (p/'image.c').write_text(
                 'const char __ebpfos_aot_tiers_start[] = '+json.dumps(text)+';\n'
                 '__asm__(".globl __ebpfos_aot_tiers_end\\n.set __ebpfos_aot_tiers_end, '
@@ -1019,13 +1024,29 @@ class Measurement(unittest.TestCase):
                 'void f(void) {}\n')
             subprocess.run(['clang-18', '-nostdlib', '-no-pie', '-Wl,-e,f',
                             str(p/'image.c'), '-o', str(p/'image')], check=True)
-            self.assertEqual(measure.image_tiers(p/'image'), [
-                dict(function='f',tier='verified'), dict(function='g',tier='trusted'),
-                dict(function='h',tier='native')])
-
-
-
-
+            # `alias` has no entry of its own: it shares `.text.f` with `f`, so
+            # it takes f's verdict. `h` was admitted by nothing.
+            (p/'verdicts.json').write_text(json.dumps([
+                dict(function='f', section='.text.f', tier='verified'),
+                dict(function='g', section='.text.g', tier='trusted')]))
+            rows = measure.image_tiers(p/'image', p/'verdicts.json')
+            self.assertEqual({r['function']: r['tier'] for r in rows},
+                             {'f': 'verified', 'alias': 'verified',
+                              'g': 'trusted', 'h': 'native'})
+            # The same image, the same placement, a different verdict record:
+            # only the labels change, which is what "relinks nothing" means.
+            (p/'other.json').write_text(json.dumps([
+                dict(function='f', section='.text.f', tier='trusted'),
+                dict(function='g', section='.text.g', tier='verified')]))
+            other = measure.image_tiers(p/'image', p/'other.json')
+            self.assertEqual([r['offset'] for r in other], [r['offset'] for r in rows])
+            self.assertEqual({r['function']: r['tier'] for r in other},
+                             {'f': 'trusted', 'alias': 'trusted',
+                              'g': 'verified', 'h': 'native'})
+            # With no verdict record the placement still reads: the tier is
+            # only what the image itself records, which is nothing.
+            self.assertEqual([r.get('tier') for r in measure.image_tiers(p/'image')],
+                             [None]*4)
 
     def test_stderr_difference_fails_the_output_comparison(self):
         with tempfile.TemporaryDirectory() as directory:

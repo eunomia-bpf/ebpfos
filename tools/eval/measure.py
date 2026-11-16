@@ -205,8 +205,35 @@ def image_definitions(image_path, inventory, dwarf_path, *, source_root=None, in
     return [definitions[name] for name in sorted(definitions)]
 
 
-def image_tiers(image_path):
-    """Read placement from the final ELF, independently of external CSVs."""
+def verdict_labels(verdicts):
+    """The verifier's verdict per definition, joined later by name or section.
+
+    Read from the exporter's own manifest: one entry per admitted definition,
+    carrying `function`, `section` and `tier`. Nothing here is a byte of the
+    image, so a verifier change recomputes these labels and relinks nothing
+    (docs/design/changes.md, 2026-11-14).
+    """
+    source = Path(verdicts)
+    entries = json.loads(source.read_text()) if source.suffix == '.json' else \
+        list(csv.DictReader(source.open()))
+    by_function, by_section = {}, {}
+    for entry in entries:
+        if not entry.get('tier'):
+            continue
+        by_function[entry['function']] = entry['tier']
+        if entry.get('section'):
+            by_section.setdefault(entry['section'], set()).add(entry['tier'])
+    return by_function, by_section
+
+
+def image_tiers(image_path, verdicts=None):
+    """Read placement from the final ELF and the verdicts from their own record.
+
+    Placement (offset, size, replacement) is a property of the linked image.
+    The tier is not: it joins the placement by function name, else by the
+    section an alias shares with an admitted definition, and a definition
+    nothing admitted for is native.
+    """
     image = ELF(image_path, relocatable=False)
     bounds = {image.symbol_name(symbol): (image.symbol_sections[index], symbol[4])
               for index, symbol in enumerate(image.symbols)
@@ -221,7 +248,17 @@ def image_tiers(image_path):
     offset = begin-data.header[3]
     if section != end_section or not 0 <= offset < offset+end-begin <= len(data.data):
         raise ValueError('Final ELF AOT tier table has invalid bounds')
-    return list(csv.DictReader(io.StringIO(data.data[offset:offset+end-begin].decode())))
+    rows = list(csv.DictReader(io.StringIO(data.data[offset:offset+end-begin].decode())))
+    if verdicts is None:
+        return rows
+    by_function, by_section = verdict_labels(verdicts)
+    for row in rows:
+        tier = by_function.get(row['function'])
+        if tier is None and row['replacement'] == 'jit':
+            shared = by_section.get(row['native_section'], set())
+            tier = next(iter(shared)) if len(shared) == 1 else None
+        row['tier'] = tier or 'native'
+    return rows
 
 
 def cause_rows(config):
@@ -729,7 +766,7 @@ def measure(config, output, raw, *, completed=None, resume=False, live_raw=None)
         stage = 'comparison'
         compare_stderr(boot, raw/'boot')
         stage = 'image-tiers'
-        tiers = image_tiers(definition_image)
+        tiers = image_tiers(definition_image, config.get('verdicts'))
         status = 'passed'
     except (OSError, ValueError, RuntimeError) as failure:
         error = str(failure)
@@ -1038,6 +1075,9 @@ def measurement_main(argv=None):
     parser.add_argument('--rung', help='label for the supplied make-tree measurement recipe')
     parser.add_argument('--verification-census', type=Path,
                         help='publish retained normal-load results as the build-time verification stage')
+    parser.add_argument('--verdicts', type=Path,
+                        help='the exporter manifest whose per-definition verdicts label the '
+                             'linked placement; the image itself carries none')
     parser.add_argument('--live-raw', type=Path,
                         help='join the live transaction already retained in this raw folder instead of running it again')
     parser.add_argument('--ladder', type=Path,
@@ -1057,6 +1097,8 @@ def measurement_main(argv=None):
         config.update(staged=True, verification_census=str(args.verification_census.resolve()),
                       input_scope='Retained normal BPF_PROG_LOAD results; accepted definitions only. '
                                   'Failed/incomplete loads retain unknown execution/native status; no boot or live claim.')
+    if args.verdicts:
+        config = dict(config, verdicts=str(args.verdicts.resolve()))
     if 'rungs' in config:
         return measure_ladder(args.config, args.out, raw=args.raw, resume=args.resume)
     # The tree records the configuration it holds (`tools/aot/tree.py recipe`),

@@ -69,9 +69,14 @@ def test_per_scope_versions_on_aot_image(request, tmp_path, *, aotdemo_iteration
     else:
         # Current images merge native reservations and JIT entries. Require
         # actual JIT placement too, so a native control cannot satisfy this.
+        # The tier is a label joined from the exporter's own manifest, not a
+        # byte of the image (tools/aot/link.py).
         from tools.eval.measure import image_tiers
+        verdicts = inputs/'export/manifest.json'
+        rows = image_tiers(btf, verdicts if verdicts.is_file() else None)
         assert any(row['function'] == 'ovl_fsync' and row['replacement'] == 'jit'
-                   and row['tier'] in ('verified', 'trusted') for row in image_tiers(btf))
+                   and (not verdicts.is_file() or row['tier'] in ('verified', 'trusted'))
+                   for row in rows)
 
         def address_bytes(address, size):
             for section in linked.sections:

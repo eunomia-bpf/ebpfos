@@ -67,7 +67,7 @@ def main():
     names = required_ids(entries, loaded_inputs=loaded_inputs)
     ids = resolve(config.get('btf_ids_tool'), config.get('btf_image'), names)
     widths = record_sizes(config['btf_ids_tool'], config['btf_image']) if entries else None
-    counts = link(native, output, config['tiers_csv'], census=config.get('census_csv'),
+    counts = link(native, output, config['tiers_csv'],
                   replacements=entries, btf_ids=ids, record_sizes=widths, decoder=config.get('x86_decoder'), loaded_inputs=loaded_inputs)
     if ids:
         counts['btf_ids'] = ids

@@ -243,14 +243,15 @@ int regular(int x) { return local(x) + boot(x); }
     native, replacement = tmp_path/'native.o', tmp_path/'replacement.o'
     subprocess.check_output(('clang-18', '-O2', '-fno-asynchronous-unwind-tables', '-ffunction-sections', '-c', str(source), '-o', str(native)), text=True)
     tiers = tmp_path/'tiers.csv'
-    census = tmp_path/'census.csv'
-    census.write_text('function,tier\nregular,verified\nboot,trusted\n')
-    counts = identity(native, replacement, tiers, census=census)
+    counts = identity(native, replacement, tiers)
     assert counts == dict(verified=0, trusted=0, native=3, replaced_sections=3, mode='identity')
     rows = list(csv.DictReader(tiers.open()))
-    assert {r['tier'] for r in rows} == {'native'}
-    assert {r['function']: r['offline_tier'] for r in rows} == {
-        'regular': 'verified', 'boot': 'trusted', 'local': ''}
+    # Placement only: the verifier's verdict is a label the measurement
+    # computes, never a byte of the image, so `--census` can no longer change
+    # this record and a verifier change relinks nothing.
+    assert list(rows[0]) == ['function', 'native_section', 'offset', 'size', 'replacement']
+    assert {r['function']: r['replacement'] for r in rows} == {
+        'regular': 'identity', 'boot': 'identity', 'local': 'identity'}
     old, new = ELF(native), ELF(replacement)
     new_functions = {name: (index, sec, offset, size)
                      for index, name, sec, offset, size in new.functions()}

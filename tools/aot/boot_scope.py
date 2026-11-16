@@ -11,6 +11,7 @@ from pathlib import Path
 
 from tools.aot.elf import ELF, RELA
 from tools.aot.link import read_tiers
+from tools.eval.measure import verdict_labels
 from tools.aot.place_sections import closure
 
 
@@ -92,13 +93,33 @@ def prepare(native, manifest, source_sections, output):
     return rows
 
 
-def inventory(scope, tiers, compiler_results, failures, output):
+def label_tiers(rows, verdicts):
+    """Join placement rows to their verdicts; native when nothing admitted it."""
+    if not verdicts:
+        for row in rows:
+            row['tier'] = 'native'
+        return rows
+    by_function, by_section = verdict_labels(verdicts)
+    for row in rows:
+        tier = by_function.get(row['function'])
+        if tier is None and row.get('replacement') == 'jit':
+            shared = by_section.get(row.get('native_section', ''), set())
+            tier = next(iter(shared)) if len(shared) == 1 else None
+        row['tier'] = tier or 'native'
+    return rows
+
+
+def inventory(scope, tiers, compiler_results, failures, output, verdicts=None):
     """Record installed tiers separately from missing exports and later stages.
+
+    The link record carries placement; the verdict comes from its own record
+    (the exporter's manifest) and joins placement by name, else by the section
+    an alias shares, so a verifier change relabels and relinks nothing.
 
     failures contains actual preparation/load/JIT/link diagnostics, keyed by
     function. An unknown refusal is an open defect, never a backend exception.
     """
-    installed = {row['function']: row for row in read_tiers(tiers)}
+    installed = label_tiers(read_tiers(tiers), verdicts)
     compiler = {row['function']: row for row in compiler_results}
     with Path(scope).open() as stream:
         rows = list(csv.DictReader(stream))
