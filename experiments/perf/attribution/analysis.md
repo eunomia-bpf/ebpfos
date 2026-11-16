@@ -1436,3 +1436,13 @@ missing fact is repaired by another metadata-only replay. Kernel model work
 belongs to the verifier owner and a subsequent shared-image proof; current
 live/census readers keep the installed kernel pair. The next independent
 case-study work can improve host scheduling attribution without replacing it.
+
+A further source inspection rules out replacing these scalar compare-exchanges
+with the already registered atomic32/64 KOperation as an alignment workaround.
+kernel/kernel/ebpfos/koperation.c:1294 and :1434 instantiate recipe 2 as the
+same BPF_ATOMIC compare-exchange, after a register move. The normal verifier
+still analyzes that proof instruction before native emission. This alternate
+encoding supplies no numeric residue and would retain the same obligation.
+No optional pass, admission fact, kernel change or unchanged guest replay was
+added for this route. Current refusals remain stack index 99 and atomic
+alignment 36; the existing source-writer/provenance work remains necessary.

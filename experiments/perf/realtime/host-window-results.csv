@@ -1,0 +1,3 @@
+job,revision,capture_job,configuration,image,legacy_intervals_equal,uart_start_ns,uart_end_ns,window_ns,complete_intervals,max_runnable_wait_us,incomplete_intervals,raw
+1220,deb268f2c4,1218,04-isolation,native,True,1129293819649000,1129295830742000,2011093000,410,5052.0,0,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-uart-clock-bracket-pilot/pilot-native/host-scheduler-uart-window.json
+1221,deb268f2c4,1219,04-isolation,native,True,1129406199594000,1129408213228000,2013634000,331,5015.0,0,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-uart-clock-handoff-pilot/pilot-native/host-scheduler-uart-window.json

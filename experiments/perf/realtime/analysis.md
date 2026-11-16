@@ -977,3 +977,30 @@ an arbitrary earlier guest cycle with a host interval still needs a justified
 clock model. Both 1217 arms stop early, so full-duration zero-loss capacity
 is still unestablished. Further unchanged guests are not justified by these
 controls. The existing timing and measurement definitions remain unchanged.
+
+880fdf28ca also retains a separate host UART window enclosing the control
+loop: START finishes transmitting before cyclictest is launched, and END
+begins after wait(cyclictest) returns. These directly observed host events
+bound that whole execution with launch/retirement margins, independently of
+any cross-clock interpolation. The original polled receipt window and every
+one of its intervals remain in the output. The added cyclic_window carries
+its own bounds, intervals, incomplete episodes and scope.
+
+Read-only jobs 1220 and 1221, both actually deb268f2c4, replay captures 1218
+and 1219 respectively into host-scheduler-uart-window.json. Their target
+times are 11 / 9 seconds; every original non-clock field is preserved exactly. 1220
+recovers START across two vCPU TIDs and establishes both local offsets from
+the successful clock/write/drain receipts; its END annotation failures and
+original helper status 1 remain explicit. The original unestablished JSON
+is retained alongside this corrected reduction.
+
+| Replay / original capture | UART-enclosed span, s | Complete host intervals | Maximum runnable wait, us | Incomplete at end |
+| --- | ---: | ---: | ---: | ---: |
+| 1220 / 1218 | 2.011093 | 410 | 5,052 | 0 |
+| 1221 / 1219 | 2.013634 | 331 | 5,015 | 0 |
+
+This fixes omission of the control loop's initial host intervals caused by
+serial polling. It establishes host exposure over the whole loop, including
+small enclosing margins, while individual guest-cycle causal attribution
+and full-duration zero-loss capacity remain open. No additional guest run,
+base, image or kernel build was needed for this reduction.

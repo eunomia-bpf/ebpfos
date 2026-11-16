@@ -3,3 +3,7 @@ job,revision,configuration,image,label,guest_status,before_annotation_status,aft
 1218,b18a3c2bc9,04-isolation,native,END,1,,,1,False,10236375664,10236533436,,,,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-uart-clock-bracket-pilot/pilot-native
 1219,ccabef88d0,04-isolation,native,START,0,0,0,1,True,7665574777,7666061413,1129398533407587,1129398533895223,487636,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-uart-clock-handoff-pilot/pilot-native
 1219,ccabef88d0,04-isolation,native,END,0,-1,-1,1,True,9679614805,9679797401,1129398533429599,1129398533613195,183596,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-uart-clock-handoff-pilot/pilot-native
+1220,deb268f2c4,04-isolation,native,START,0,0,0,1,True,8225079102,8225346353,1129285594101647,1129285594369898,268251,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-uart-clock-bracket-pilot/pilot-native
+1220,deb268f2c4,04-isolation,native,END,1,-1,-1,1,True,10236375664,10236533436,1129285594207564,1129285594366336,158772,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-uart-clock-bracket-pilot/pilot-native
+1221,deb268f2c4,04-isolation,native,START,0,0,0,1,True,7665574777,7666061413,1129398533407587,1129398533895223,487636,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-uart-clock-handoff-pilot/pilot-native
+1221,deb268f2c4,04-isolation,native,END,0,-1,-1,1,True,9679614805,9679797401,1129398533429599,1129398533613195,183596,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-uart-clock-handoff-pilot/pilot-native
