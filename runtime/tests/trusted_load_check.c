@@ -110,7 +110,7 @@ static void check_instruction_preservation(void)
  /* A proof-only call contract must not escape to an ordinary helper. The
   * native-frame arm makes R12 a valid register, then the helper kills it.
   */
- const struct bpf_insn helper_code[]={
+ struct bpf_insn helper_code[]={
   I(BPF_ALU64|BPF_MOV|BPF_K,12,0,0,7),
   I(BPF_JMP|BPF_CALL,0,0,0,BPF_FUNC_get_prandom_u32),
   I(BPF_ALU64|BPF_MOV|BPF_X,0,12,0,0),
@@ -133,6 +133,22 @@ static void check_instruction_preservation(void)
  FILE *log=fopen("/output/ordinary_helper.log","r");char diagnostic[65536]={};
  if(log){fread(diagnostic,1,sizeof(diagnostic)-1,log);fclose(log);}
  check("ordinary_helper_R12_diagnostic",strstr(diagnostic,"R12 !read_ok")!=NULL);
+ /* An ordinary Native call takes the same prototype branch as a temporary
+  * proof service, but has no descriptor mask. It must still clobber ARG6. */
+ struct btf *vmlinux=btf__load_vmlinux_btf();
+ check("ordinary_native_btf",vmlinux && !libbpf_get_error(vmlinux));
+ int native_id=btf__find_by_name_kind(vmlinux,"ktime_get_ns",BTF_KIND_FUNC);
+ check("ordinary_native_function",native_id>0);
+ helper_code[1].src_reg=BPF_PSEUDO_KFUNC_CALL;
+ helper_code[1].imm=native_id;
+ fd=load_options("ordinary_native",helper_code,
+   sizeof(helper_code)/sizeof(helper_code[0]),&options);
+ check("ordinary_native_still_clobbers",fd<0 && errno==EACCES);
+ log=fopen("/output/ordinary_native.log","r");memset(diagnostic,0,sizeof(diagnostic));
+ if(log){fread(diagnostic,1,sizeof(diagnostic)-1,log);fclose(log);}
+ check("ordinary_native_R12_diagnostic",strstr(diagnostic,"R12 !read_ok")!=NULL);
+ check("ordinary_native_prototype_path",strstr(diagnostic,"relies on verifier option C")!=NULL);
+ btf__free(vmlinux);
  btf__free(types);
 }
 
