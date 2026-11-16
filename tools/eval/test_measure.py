@@ -1084,15 +1084,24 @@ class Measurement(unittest.TestCase):
             guest('runtime', 'batch-000-c00-a', run_files=False)
             guest('runtime', 'batch-000-c00-b', receipt=dict(
                 returncode=0, linked_entries=1, restored_entries=1, pipeline_bugs=0,
-                publication_error=0, restoration_error=0, functions=[dict(function='b')]))
+                publication_error=0, restoration_error=0, functions=[dict(function='b')],
+                publication_attempted=True, function_counts=dict(verified=1, trusted=0, native=0)))
             guest('aot', 'batch-000-c00', receipt=dict(
                 returncode=0, linked_entries=1, restored_entries=1, pipeline_bugs=0,
-                publication_error=0, restoration_error=0, functions=[dict(function='c')]))
+                publication_error=0, restoration_error=0, functions=[dict(function='c')],
+                publication_attempted=True, function_counts=dict(verified=0, trusted=2, native=0)))
             join_arms(raw, [('batch-000-c00', [], {})])
             for arm in ('runtime', 'aot'):
                 joined = json.loads(gzip.decompress((raw/arm/'run/transaction.json.gz').read_bytes()))
                 self.assertEqual([row['function'] for row in joined['functions']],
                                  ['b'] if arm == 'runtime' else ['c'])
+                # One arm, one publication attempt: the piece that answered
+                # says the arm published, and its per-tier counts stand for
+                # the arm rather than for whichever leaf came first.
+                self.assertEqual(joined['publication_attempted'], True)
+                self.assertEqual(joined['function_counts'],
+                                 dict(verified=1, trusted=0, native=0) if arm == 'runtime'
+                                 else dict(verified=0, trusted=2, native=0))
                 self.assertEqual((raw/arm/'run/during.txt.gz').is_file(), True)
             self.assertEqual((raw/'runtime/run/launch.rc.gz').is_file(), True)
 

@@ -478,7 +478,7 @@ def join_arms(raw, cut):
             shutil.copyfile(folder/label/'run'/name, folder/'run'/name)
         if arm == 'native':
             continue
-        joined, returncode, leaf_receipts = None, 0, 0
+        joined, returncode, leaf_receipts, published = None, 0, 0, False
         folders = sorted(path.name for path in folder.glob('batch-*') if path.is_dir())
         leaves = [name for name in folders if not any(other.startswith(name+'-') for other in folders)]
         for leaf in leaves:
@@ -488,20 +488,31 @@ def join_arms(raw, cut):
                 continue
             leaf_receipts += 1
             returncode = returncode or receipt['returncode']
+            published = published or bool(receipt.get('publication_attempted'))
             if joined is None:
-                joined = receipt
+                joined = dict(receipt)
             else:
                 joined['functions'] += receipt['functions']
                 for key in ('linked_entries', 'restored_entries', 'pipeline_bugs'):
                     joined[key] = joined.get(key, 0) + receipt.get(key, 0)
                 for key in ('publication_error', 'restoration_error'):
                     joined[key] = joined.get(key, 0) or receipt.get(key, 0)
+                # Per-definition counts: the first leaf's number would stand
+                # for the whole arm.
+                joined['function_counts'] = {
+                    tier: joined.get('function_counts', {}).get(tier, 0) +
+                          receipt.get('function_counts', {}).get(tier, 0)
+                    for tier in set(joined.get('function_counts', {})) |
+                               set(receipt.get('function_counts', {}))}
         if joined is None:
             # An arm that ran and wrote no receipt answers nothing about any
             # definition; say so rather than publish an empty transaction.
             raise RuntimeError('%s: %d leaf folders, none wrote transaction.json.gz' % (arm, len(leaves)))
         joined['returncode'] = returncode
         joined['leaves'] = leaf_receipts
+        # The arm attempted publication when any of its pieces did; a piece
+        # killed mid-load says so per definition in its own copy records.
+        joined['publication_attempted'] = published
         (folder/'run/transaction.json.gz').write_bytes(gzip.compress(json.dumps(joined).encode()))
 
 if __name__ == '__main__':
