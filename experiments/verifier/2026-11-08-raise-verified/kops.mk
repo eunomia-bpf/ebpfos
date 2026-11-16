@@ -363,6 +363,11 @@ kops-family-dispositions:
 	  --operation-family $(KOPS_OPERATION_INPUTS) \
 	  --output $(RAW)/kops-family-dispositions-$(KOPS_RUN) $(if $(KOPS_FAMILY),--family "$(KOPS_FAMILY)")
 
+.PHONY: kops-fault-observations
+kops-fault-observations:
+	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) \
+	  --fault-observations $(KOPS_OPERATION_INPUTS) --output $(RAW)/kops-fault-observations-$(KOPS_RUN)
+
 .PHONY: kops-pool-preparation-controls
 kops-pool-preparation-controls: native tools $(T)/inputs/exporter/image_export
 	PYTHONPATH=$(CURDIR) SECTION_CENSUS_COMPILER=$(C)/census-unit \

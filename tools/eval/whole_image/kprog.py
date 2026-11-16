@@ -109,11 +109,21 @@ def operation_inputs(tree, ranking, output, *, jobs, family=None):
             emitted, errors = [], []
             if decoded.returncode or not instructions:
                 errors.append('native disassembly unavailable')
-            for instruction in instructions:
+            addresses = {instruction.addr for instruction in instructions}
+            if instructions:
+                addresses.add(instructions[-1].end_addr)
+            for number, instruction in enumerate(instructions):
                 try:
-                    encoded = encoder.encode(instruction, {})
-                    emitted.append(dict(instruction=asdict(instruction), encoded=asdict(encoded),
-                                        statement=encoder.direct_step_statement(encoded)))
+                    lines = []
+                    encoder.append_branch_or_ret(lines, instruction, addresses,
+                        next_addr=(instructions[number+1].addr if number+1 < len(instructions)
+                                   else instruction.end_addr))
+                    try:
+                        encoded = asdict(encoder.encode(instruction, {}))
+                    except (ValueError, KeyError, NotImplementedError):
+                        encoded = None  # Branches, RET and UD2 use the full renderer.
+                    emitted.append(dict(instruction=asdict(instruction), encoded=encoded,
+                                        statement='\n'.join(lines)))
                 except (ValueError, KeyError, NotImplementedError) as error:
                     errors.append(str(error))
             (folder/(str(offset)+'.json')).write_text(json.dumps(dict(
@@ -148,7 +158,7 @@ def operation_inputs(tree, ranking, output, *, jobs, family=None):
     receipt = dict(family=family, definitions=len(definitions), records=len(records),
                    translations=dict(Counter(row['status'] for row in records)),
                    compiler_results=str(tree/'units/compilation.json'), kprog_commit=COMMIT,
-                   scope='unmodified kprog translation of actual Source native records; no refinement or load verdict')
+                   scope='unmodified kprog full instruction renderer for actual Source native records; no refinement or load verdict')
     (output/'receipt.json').write_text(json.dumps(receipt, indent=2)+'\n')
     print(json.dumps(receipt), flush=True)
 
@@ -171,8 +181,9 @@ def operation_observations(tree, inputs, output, *, family='mov-gs'):
             if len(record['instructions']) != 1:
                 continue
             instruction = record['instructions'][0]
-            matches = (instruction['encoded']['op'] == 'X86_OP_LEA' if family == 'lea' else
-                       instruction['encoded']['op'] == 'X86_OP_MOV_LOAD' and
+            opcode = (instruction['encoded'] or {}).get('op')
+            matches = (opcode == 'X86_OP_LEA' if family == 'lea' else
+                       opcode == 'X86_OP_MOV_LOAD' and
                        any('gs:' in operand for operand in instruction['instruction']['operands']))
             if not matches:
                 continue
@@ -303,6 +314,54 @@ def operation_family(inputs, output, family=None):
     print(json.dumps(receipt), flush=True)
 
 
+def fault_observations(tree, inputs, output):
+    """Load kprog's complete UD2 fault model for every distinct observed byte form."""
+    from tools.aot.elf import ELF
+    from tools.aot.export import csv_rows
+    from tools.kvm_guest import guest
+    encoder = encoder_module()
+    forms = {}
+    for page in sorted(inputs.glob('records*.csv')):
+        for row in csv.DictReader(page.open()):
+            if row['machine_mnemonics'] != 'ud2':
+                continue
+            image = ELF(inputs/row['id']/(row['offset']+'.o'), load_symbols=False)
+            text = next(section.data for section in image.sections if section.name == '.text')
+            form = forms.setdefault(text, dict(assembly=str(inputs/row['id']/(row['offset']+'.asm')), owners=[]))
+            form['owners'].append(dict(id=row['id'], function=row['function'], offset=row['offset']))
+    build = tree/'build/tools/kprog'
+    output.mkdir(parents=True, exist_ok=True)
+    files, plan, metadata = {}, [], []
+    for index, (text, form) in enumerate(sorted(forms.items())):
+        name = 'kprog_fault_'+str(index)
+        instructions = encoder.parse_asm_text(Path(form['assembly']).read_text())
+        source, obj = build/(name+'.bpf.c'), build/(name+'.o')
+        source.write_text(encoder.render_program(name, instructions, kind='xdp', exit_addr=len(text)))
+        command = ['clang-18', '-target', 'bpf', '-O2', '-g',
+                   '-I'+str(PREFIX/'vendor/libbpf/src'), '-I'+str(PREFIX/'vendor/libbpf/include/uapi'),
+                   '-c', str(source), '-o', str(obj)]
+        with (output/(name+'.build.log')).open('wb') as stream:
+            subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, check=True)
+        program = name+'_x86_sim_xdp'
+        files[obj.name] = obj
+        plan.append('\t'.join((obj.name, program, program, 'auto', '-')))
+        metadata.append(dict(native_bytes=list(text), **form))
+    if not forms:
+        raise ValueError('actual record inventory has no UD2 family')
+    (output/'image.tsv').write_text('\n'.join(plan)+'\n')
+    (output/'forms.json').write_text(json.dumps(metadata, indent=2)+'\n')
+    files.update({'image.tsv':output/'image.tsv', 'driver':tree/'inputs/exporter/image_export'})
+    guest(build, output, tree/'inputs/native.bzImage', files,
+          '/driver --verify-only /image.tsv /output/objects 1 > /output/driver.stdout 2> /output/driver.stderr\n'
+          'echo $? > /output/driver.rc\n', 'run', memory_mib=2048, cpus=4, timeout_seconds=180)
+    rows = list(csv_rows(output/'run/objects/loads.csv.gz'))
+    receipt = dict(family='ud2', forms=len(forms), records=sum(len(form['owners']) for form in forms.values()),
+                   rows=rows, kprog_commit=COMMIT,
+                   scope='full kprog UD2 architectural-fault program; Linux WARN-return relation remains separate')
+    (output/'receipt.json').write_text(json.dumps(receipt, indent=2)+'\n')
+    print(json.dumps(receipt), flush=True)
+
+
 def install_one(entry, archives):
     target = PREFIX / entry['path']
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -425,11 +484,15 @@ def main():
     parser.add_argument('--segment-observations', type=Path, help='retained actual record translations')
     parser.add_argument('--lea-observations', type=Path, help='retained actual LEA record translations')
     parser.add_argument('--operation-family', type=Path, help='actual record inventory for a per-definition proof table')
+    parser.add_argument('--fault-observations', type=Path, help='actual UD2 records for a complete kprog model load')
     parser.add_argument('--formal-targets', nargs='+', help='upstream ISA model theorem modules and their imports')
     parser.add_argument('--output', type=Path)
     parser.add_argument('--family')
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
     args = parser.parse_args()
+    if args.fault_observations:
+        fault_observations(args.tree, args.fault_observations, args.output)
+        return
     if args.operation_family:
         operation_family(args.operation_family, args.output, args.family)
         return
