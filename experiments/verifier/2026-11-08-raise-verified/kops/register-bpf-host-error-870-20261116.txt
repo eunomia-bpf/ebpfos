@@ -1,0 +1,31 @@
+In file included from /workspaces/repository/experiments/verifier/2026-11-08-raise-verified/kops_segment_controls.c:15:
+/workspaces/repository/kernel/tools/lib/bpf/libbpf.h:999:48: warning: ‘struct bpf_ebpfos_field_access’ declared inside parameter list will not be visible outside of this definition or declaration
+  999 |         struct bpf_program *prog, const struct bpf_ebpfos_field_access *fields,
+      |                                                ^~~~~~~~~~~~~~~~~~~~~~~
+/workspaces/repository/kernel/tools/lib/bpf/libbpf.h:1911:6: error: redeclaration of ‘enum libbpf_tristate’
+ 1911 | enum libbpf_tristate {
+      |      ^~~~~~~~~~~~~~~
+In file included from /workspaces/store/tools/kprog-1c76020b9c6a12b4fd6a5e4fa75ef23ebf34d722/kprog/x86/x86_sim_local_bpf.h:9,
+                 from /workspaces/store/trees/edit-loop-native/build/tools/kprog/kprog-operations.h:3,
+                 from /workspaces/repository/experiments/verifier/2026-11-08-raise-verified/kops_segment_controls.c:10:
+/workspaces/store/tools/kprog-1c76020b9c6a12b4fd6a5e4fa75ef23ebf34d722/vendor/libbpf/src/bpf_helpers.h:185:6: note: originally defined here
+  185 | enum libbpf_tristate {
+      |      ^~~~~~~~~~~~~~~
+/workspaces/repository/kernel/tools/lib/bpf/libbpf.h:1912:9: error: redeclaration of enumerator ‘TRI_NO’
+ 1912 |         TRI_NO = 0,
+      |         ^~~~~~
+/workspaces/store/tools/kprog-1c76020b9c6a12b4fd6a5e4fa75ef23ebf34d722/vendor/libbpf/src/bpf_helpers.h:186:9: note: previous definition of ‘TRI_NO’ with type ‘enum libbpf_tristate’
+  186 |         TRI_NO = 0,
+      |         ^~~~~~
+/workspaces/repository/kernel/tools/lib/bpf/libbpf.h:1913:9: error: redeclaration of enumerator ‘TRI_YES’
+ 1913 |         TRI_YES = 1,
+      |         ^~~~~~~
+/workspaces/store/tools/kprog-1c76020b9c6a12b4fd6a5e4fa75ef23ebf34d722/vendor/libbpf/src/bpf_helpers.h:187:9: note: previous definition of ‘TRI_YES’ with type ‘enum libbpf_tristate’
+  187 |         TRI_YES = 1,
+      |         ^~~~~~~
+/workspaces/repository/kernel/tools/lib/bpf/libbpf.h:1914:9: error: redeclaration of enumerator ‘TRI_MODULE’
+ 1914 |         TRI_MODULE = 2,
+      |         ^~~~~~~~~~
+/workspaces/store/tools/kprog-1c76020b9c6a12b4fd6a5e4fa75ef23ebf34d722/vendor/libbpf/src/bpf_helpers.h:188:9: note: previous definition of ‘TRI_MODULE’ with type ‘enum libbpf_tristate’
+  188 |         TRI_MODULE = 2,
+      |         ^~~~~~~~~~

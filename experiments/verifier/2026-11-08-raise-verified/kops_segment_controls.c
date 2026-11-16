@@ -19,7 +19,7 @@ static int model_program, model_map;
 
 static int load_model(void)
 {
-	char log[1<<20] = {};
+	static char log[1<<20];
 	struct bpf_object_open_opts options = {.sz=sizeof(options),
 		.kernel_log_buf=log,.kernel_log_size=sizeof(log),.kernel_log_level=2};
 	model_object=bpf_object__open_file("/model.o",&options);

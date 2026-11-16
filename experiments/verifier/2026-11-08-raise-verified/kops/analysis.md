@@ -4789,3 +4789,32 @@ or a paper performance result. The same bounded C/hardware comparisons hold;
 this supplies no new entry certificate, whole-definition proof or normal-load
 verdict. All KOperation semantic labels remain trusted. No Native/prepared
 writer, full census or earlier scalar-only control is repeated.
+
+867 classification reconciliation (VERIFIED, 23:22 UTC): the retained
+completeness.json counts loader tiers, while objects/verifications.json
+contains the diagnostic collector's statuses. The loader tiers above stay
+recorded as such. The raw status histogram is 1234 verified, 634 rejected,
+56 incomplete, 37 load_infrastructure and 55 budget_exceeded, totaling 2016.
+Both agree on verified and budget counts. The CSV row now uses those raw
+statuses for its rejected/incomplete/infrastructure columns; the separate
+completeness artifact retains the original loader-tier counters. This changes
+no measurement definition or run verdict.
+
+### 2026-11-16: shared adapter compiled as ordinary BPF
+
+Question: does the same full MOV adapter agree with the processor when
+executed as ordinary BPF, using the fixture's explicitly observed source SP?
+Setup: source7c3e72b591, same Native035a7, canonical shared observation build.
+Host and BPF sources share the generated adapter body. One ordinary socket
+BPF load will serve four forked workers with distinct map keys; each record
+carries its observed numeric base. No shared BPF base variable, trusted retry
+or production input capability is introduced. Fixed fresh fixture values
+and a supplied numeric coordinate do not constitute an entry certificate.
+
+870 fails before a guest starts: its BPF object compiles, but the host loader
+and the pinned simulator helper header both declare enum libbpf_tristate.
+The two-second job remains a failed construction step, not a verifier refusal
+or execution result. Preserve both build logs and memory record. The fix
+namespaces only the helper enum in the host observation translation unit;
+the BPF helper declarations and compiled kernel remain unchanged. The model
+load log buffer also retains storage for the object's full lifetime.

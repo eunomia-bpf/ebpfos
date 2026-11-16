@@ -501,6 +501,14 @@ def register_observations(tree,output,jobs,*,stack_aliases=False,dispatch=False,
           '#else', 'extern uint64_t native_stack_base;', '#endif',
           'struct kprog_code_relation {unsigned reg;uint64_t token;const unsigned char *address;};']
     if bpf:
+        # The upstream simulator's BPF helper header and the host loader
+        # both declare libbpf_tristate. Keep the helper enum private to the
+        # host observation translation unit; the BPF source stays unchanged.
+        code=['#ifndef KOPS_MODEL_BPF',
+              '#define libbpf_tristate kprog_helper_tristate',
+              '#define TRI_NO KPROG_HELPER_TRI_NO',
+              '#define TRI_YES KPROG_HELPER_TRI_YES',
+              '#define TRI_MODULE KPROG_HELPER_TRI_MODULE','#endif',*code]
         code += ['#define KOPS_REGISTER_BPF 1',
                  'struct register_arguments { uint32_t destination,input,width,aux; };',
                  'struct model_observation { struct state state; uint64_t native_base; struct register_arguments args; };']
@@ -582,6 +590,9 @@ def register_observations(tree,output,jobs,*,stack_aliases=False,dispatch=False,
                  for width,dst,src,dshift,sshift in forms]
         code += ['};']
     code += ['#endif']
+    if bpf:
+        code += ['#ifndef KOPS_MODEL_BPF','#undef libbpf_tristate','#undef TRI_NO',
+                 '#undef TRI_YES','#undef TRI_MODULE','#endif']
     assembly.append('.section .note.GNU-stack,"",@progbits')
     (build/'kprog-operations.h').write_text('\n'.join(code)+'\n')
     (build/'segment.S').write_text('\n'.join(assembly)+'\n')

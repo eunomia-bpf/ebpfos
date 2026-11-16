@@ -1,0 +1,19 @@
+In file included from /workspaces/store/trees/edit-loop-native/build/tools/kprog/register-model.bpf.c:2:
+/workspaces/store/trees/edit-loop-native/build/tools/kprog/kprog-operations.h:48:1: warning: label followed by a declaration is a C23 extension [-Wc23-extensions]
+   48 | X86_SIM_L_EXEC(X86_OP_MOV_REG,destination,input,width,aux,UINT64_C(0));
+      | ^
+/workspaces/store/tools/kprog-1c76020b9c6a12b4fd6a5e4fa75ef23ebf34d722/kprog/x86/x86_sim_local_bpf.h:2799:5: note: expanded from macro 'X86_SIM_L_EXEC'
+ 2799 |                                 X86_SIM_L_EXEC_STORE((OP), (DST), (SRC), (FLAGS),  \
+      |                                 ^
+/workspaces/store/tools/kprog-1c76020b9c6a12b4fd6a5e4fa75ef23ebf34d722/kprog/x86/x86_sim_local_bpf.h:1475:4: note: expanded from macro 'X86_SIM_L_EXEC_STORE'
+ 1475 |                         void *__x86_l_addr = KPROG_PTR_ADD64_BITS(__x86_l_base_ptr, __x86_l_disp);               \
+      |                         ^
+In file included from /workspaces/store/trees/edit-loop-native/build/tools/kprog/register-model.bpf.c:2:
+/workspaces/store/trees/edit-loop-native/build/tools/kprog/kprog-operations.h:48:1: warning: label followed by a declaration is a C23 extension [-Wc23-extensions]
+/workspaces/store/tools/kprog-1c76020b9c6a12b4fd6a5e4fa75ef23ebf34d722/kprog/x86/x86_sim_local_bpf.h:2802:4: note: expanded from macro 'X86_SIM_L_EXEC'
+ 2802 |                         X86_SIM_L_EXEC_MOVBE_STORE((DST), (SRC), (FLAGS),\
+      |                         ^
+/workspaces/store/tools/kprog-1c76020b9c6a12b4fd6a5e4fa75ef23ebf34d722/kprog/x86/x86_sim_local_bpf.h:1525:4: note: expanded from macro 'X86_SIM_L_EXEC_MOVBE_STORE'
+ 1525 |                         void *__x86_l_addr = KPROG_PTR_ADD64_BITS(__x86_l_base_ptr, __x86_l_disp);               \
+      |                         ^
+2 warnings generated.
