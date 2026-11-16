@@ -52,6 +52,8 @@ def test_rebound_operation_exports_and_executes(request, tmp_path, *, target_btf
         target_btf = tmp_path/'guest.btf'
         target_btf.write_bytes(gzip.decompress((output/'image/run/vmlinux.btf.gz').read_bytes()))
     original = emit_calls(tmp_path, 'guest-root', target_btf)
+    (output/'declared-register-contract.btf').write_bytes((tmp_path/'load.bc.btf').read_bytes())
+    (output/'source-contract.ll').write_bytes((tmp_path/'load.bc').read_bytes())
     provider = tmp_path/'provider'
     provider.mkdir()
     emit_calls(provider, 'guest-provider')
