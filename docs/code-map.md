@@ -222,14 +222,14 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Population snapshot/commit/restore, preserved ranges and owner-bound generation state across rollback/reapply. | [epoch_snapshot.h](../runtime/link/epoch_snapshot.h) |
 | Prepare one entry-link transaction from compiler-produced BPF objects. | [image.py](../runtime/link/image.py) |
 | Run shared compiler contract passes before component entry packaging. | [image_contracts.py](../runtime/link/image_contracts.py) |
-| Share the image binder, relocate retained KOperation names and embedded ID fields against the running image BTF, and optionally record JIT locations, publication/detach durations and post-release program-ID reachability. | [image_link.c](../runtime/link/image_link.c) |
+| Publish global, cgroup or process-tree transactions through the shared image binder, relocate retained KOperation names and embedded ID fields against the running image BTF, and optionally record JIT locations, publication/detach durations and post-release program-ID reachability. | [image_link.c](../runtime/link/image_link.c) |
 | List every native source member and its reason in a prepared image. | [image_native.py](../runtime/link/image_native.py) |
 | Recompile a source failure class and prepare the complete image transaction. | [image_rebuild.py](../runtime/link/image_rebuild.py) |
 | Compile discovered source components for a trusted image transaction; apply optional stock-compiler transformations to the whole closure before binding and packaging, for source or retained-unit inputs. | [image_source.py](../runtime/link/image_source.py) |
 | Transaction receipts, including each definition's object and load errno. No code here runs on a kernel call path. | [image_tiers.h](../runtime/link/image_tiers.h) |
 | Select checked native declarations from scoped objects and load refusals. | [imports.py](../runtime/link/imports.py) |
 | Retain LLVM inlining decisions at each native compilation stage. | [inlining_records.py](../runtime/link/inlining_records.py) |
-| Load, link and update kernel selection-rule programs. | [kernel_rule.c](../runtime/link/kernel_rule.c) |
+| Load, link and update kernel selection-rule programs; share ancestry-query emission for cgroups and process trees. | [kernel_rule.c](../runtime/link/kernel_rule.c) |
 | The rule returns a prepared set ID: zero is empty, i selects versions[i-1]. | [kernel_rule.h](../runtime/link/kernel_rule.h) |
 | Symbolic indirect-call effects, substituted separately at each source call. | [layout_callbacks.py](../runtime/link/layout_callbacks.py) |
 | Compose nominal source populations and opaque call users, without tier policy. | [layout_flow.py](../runtime/link/layout_flow.py) |
@@ -417,6 +417,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Exercise module arguments.bpf controls; entry points `module_arguments`. | [module_arguments.bpf.c](../runtime/tests/module_arguments.bpf.c) |
 | Exercise module arguments check controls; entry points `report`, `check`, `save_log`. | [module_arguments_check.c](../runtime/tests/module_arguments_check.c) |
 | Load actual objects; execute only the explicitly requested fixture objects. | [native_call_check.c](../runtime/tests/native_call_check.c) |
+| Process-tree rule control with main/thread syscall results, an unselected peer and withdrawal; staged Native body, not compiled execution. | [process_rule_check.c](../runtime/tests/process_rule_check.c) |
 | Exercise native call entry controls, exact-width unaligned compare-exchanges through scalar native allocation results, and variable native-frame stack accesses with an ordinary BPF comparison. | [native_call_entry.c](../runtime/tests/native_call_entry.c) |
 | Ordinary native entries: BTF is retained, but none is registered as a kfunc. | [native_call_fixture.c](../runtime/tests/native_call_fixture.c) |
 | Exercise native memory entry controls; entry points `bpf_task_release`, `native_memory_write`, `entry`. | [native_memory_entry.c](../runtime/tests/native_memory_entry.c) |

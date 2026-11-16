@@ -866,6 +866,7 @@ static int source_btf(const char *module, struct btf **types)
 int main(int argc, char **argv)
 {
  const char *module = NULL;char *cgroup = NULL, *result_path = NULL;
+ uint64_t process_tree = 0;bool process_scope = false;
  int arg = 1, rc = 0, link = -1, btf_fd = -1, cgroup_fd = -1;
  struct btf *types = NULL;uint32_t *targets = NULL;int *programs = NULL, *operations = NULL;size_t operations_count = 0;
  struct rlimit workload_files;
@@ -890,8 +891,11 @@ int main(int argc, char **argv)
   if (!cgroup) {perror("cgroup");return 1;}
   arg += 2;
  }
+ if (argc > arg+1 && !strcmp(argv[arg], "--process-tree")) {
+  process_scope = true;process_tree = strtoull(argv[arg+1], NULL, 10);arg += 2;
+ }
  if (argc < arg+3 || strcmp(argv[arg+1], "--")) {
-  fprintf(stderr, "usage: image-link [--result PATH] [--jit-metadata] [--keep-native] [--reclaim-after SECONDS] [--module NAME] [--cgroup PATH] IMAGE.tsv -- COMMAND [ARG...]\n");free(cgroup);return 2;
+  fprintf(stderr, "usage: image-link [--result PATH] [--jit-metadata] [--keep-native] [--reclaim-after SECONDS] [--module NAME] [--cgroup PATH] [--process-tree PID] IMAGE.tsv -- COMMAND [ARG...]\n");free(cgroup);return 2;
  }
  setvbuf(stdout, NULL, _IOLBF, 0);
  rc = read_plan(argv[arg]);
@@ -953,7 +957,7 @@ int main(int argc, char **argv)
    * piece's own size each time, which the tmpfs output holds for a
    * thousand definitions. Publication below updates it once more. */
   if (result_path)
-   write_tier_result(result_path, rc, false, false, cgroup ? "kernel_rule" : "entry_link",
+   write_tier_result(result_path, rc, false, false, (cgroup || process_scope) ? "kernel_rule" : "entry_link",
                      false, 0, 0);
   if (object->native_error) {free(object->data);object->data = NULL;continue;}
   /* The program descriptors retain the kernel programs, maps and BTF. Drop
@@ -1002,7 +1006,7 @@ int main(int argc, char **argv)
   targets[linked_count] = targets[i];programs[linked_count++] = entries[i].fd;
  }
  rc = populate_image_tables(&operations, &operations_count);if (rc) goto done;
- if (cgroup) {
+ if (cgroup || process_scope) {
   struct bpf_kernel_rule_function *functions = calloc(linked_count ? linked_count : 1,sizeof(*functions));
   if (!functions) {rc = -ENOMEM;goto done;}
   for (size_t i = 0; i < linked_count; ++i)
@@ -1016,7 +1020,8 @@ int main(int argc, char **argv)
    .operations_count=operations_count,.operations_fds=(uintptr_t)operations};
   publication_attempted = true;
   int64_t begin = observe_jit ? observation_ns() : -1;
-  link = rt_cgroup_rule_create(cgroup_fd, &version, 1, NULL, 0);
+  link = process_scope ? rt_process_rule_create(process_tree, &version, 1, cgroup ? cgroup_fd : 0, NULL, 0) :
+                        rt_cgroup_rule_create(cgroup_fd, &version, 1, NULL, 0);
   if (observe_jit) observe_control("publish", begin);
   free(functions);
  } else {
@@ -1062,7 +1067,7 @@ done:
  }
  if (result_path) {
   int report = write_tier_result(result_path, rc, published, restored,
-                               cgroup ? "kernel_rule" : "entry_link",
+                               (cgroup || process_scope) ? "kernel_rule" : "entry_link",
                                publication_attempted, publication_error, restoration_error);
   if (report && !rc) rc = report;
  }

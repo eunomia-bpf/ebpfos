@@ -943,6 +943,9 @@ tool(trace-drain OPT 2 NO_LLVM STATIC SOURCES runtime/measure/trace_drain.c)
 tool(trace-clock OPT 2 NO_LLVM STATIC SOURCES runtime/measure/trace_clock.c)
 tool(native-call-check OPT 2 NO_LLVM STATIC
   INCLUDES "${CMAKE_BINARY_DIR}/uapi" SOURCES runtime/tests/native_call_check.c)
+tool(process-rule-check OPT 2 NO_LLVM STATIC LIBRARIES pthread
+  INCLUDES "${CMAKE_BINARY_DIR}/uapi" "${KERNEL_SOURCE}/tools/include/uapi" "${KERNEL_SOURCE}/include/uapi"
+  SOURCES runtime/tests/process_rule_check.c runtime/link/kernel_rule.c runtime/link/entry_bpf.c)
 tool(image-link OPT 2 NO_LLVM STATIC
   OPTIONS -std=gnu11
   DEFINES __EXPORTED_HEADERS__

@@ -923,8 +923,13 @@ exit "$status"
         supplied = json.loads((package/'files.json').read_text())
         files.update({'switch/'+name: Path(source).resolve() for name, source in supplied.items()})
         files['usr/local/bin/image-link'] = current_loader(out)
+        process_scope = ''
+        if a.switch_process_tree:
+            root_file = {'nginx': '/tmp/nginx/nginx.pid', 'redis': '/tmp/redis/pid',
+                         'database': '/tmp/pg/data/postmaster.pid'}[a.switch_application]
+            process_scope = f'--process-tree "$(/bin/busybox head -n 1 {root_file})" '
         publication = (f'/usr/local/bin/image-link --result /output/publication.json --jit-metadata '
-                       f'--cgroup /sys/fs/cgroup/case4-{a.switch_application} '
+                       f'--cgroup /sys/fs/cgroup/case4-{a.switch_application} '+process_scope+
                        '/switch/image.tsv -- /bin/busybox sh /case4-hold.sh '
                        '> /output/publication.stdout 2> /output/publication.stderr')
     else:
@@ -986,7 +991,8 @@ exit "$status"
     subprocess.run(['sh', '-n', path], check=True)
     manifest = dict(workloads={app: command for app, _, command in prepared},
                     workload_parameters='existing 5-second warmups, 30-second wrk/pgbench, one million requests per Redis SET/GET test',
-                    publication='server cgroup via existing image-link' if package else 'none; concurrent control',
+                    publication=('server process tree within its cgroup via existing image-link' if a.switch_process_tree else
+                                 'server cgroup via existing image-link') if package else 'none; concurrent control',
                     package=str(package) if package else None,
                     scope_limit='No application request-boundary selection or per-file coexistence is established by this controller',
                     integrity='standard application errors, sampled HTTP response bytes and a retained Redis value across phases, plus pg_amcheck; not every benchmark response is byte-validated')
@@ -1050,6 +1056,8 @@ def main():
                    help='four-page normal readaround without asynchronous continuation')
     p.add_argument('--image', choices=('native', 'aot'), default='native')
     p.add_argument('--run', required=True)
+    p.add_argument('--switch-process-tree', action='store_true',
+                   help='restrict publication to the selected server master process and descendants')
     p.add_argument('--switch-package', type=Path,
                    help='existing prepared package for the mid-run loader; omit for a co-run control')
     p.add_argument('--switch-application', choices=('nginx', 'redis', 'database'), default='nginx')

@@ -12,6 +12,25 @@ from tools.kvm_guest import guest
 
 
 @pytest.mark.guest
+def test_process_scope_program(request, tmp_path):
+    """One process's main/thread syscalls change, its peer and withdrawal agree."""
+    from tools import toolchain
+    tree = os.environ.get('EBPFOS_IMAGE_LINK_TREE')
+    if not tree:
+        pytest.skip('set EBPFOS_IMAGE_LINK_TREE to the shared persistent tree')
+    output = request.config.getoption('--guest-results')
+    checker = toolchain.path('process-rule-check')
+    guest(tmp_path, output, Path(tree)/'inputs/native.bzImage', {'check': checker},
+          '/check > /output/check.stdout 2> /output/check.stderr\necho $? > /output/check.rc\n',
+          'process-rule', memory_mib=2048, timeout_seconds=60, retire_staging=True)
+    raw = output/'process-rule'
+    assert gzip.decompress((raw/'check.rc.gz').read_bytes()).strip() == b'0', (
+        gzip.decompress((raw/'check.stderr.gz').read_bytes()).decode())
+    assert b'peer isolation, thread inheritance and withdrawal passed' in gzip.decompress(
+        (raw/'check.stdout.gz').read_bytes())
+
+
+@pytest.mark.guest
 def test_kernel_rule_decisions(request, tmp_path):
     supplied = os.environ.get('EBPFOS_KERNEL_RULE_INPUTS')
     if not supplied:

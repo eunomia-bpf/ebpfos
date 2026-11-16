@@ -5,7 +5,7 @@ PERF_RUN ?= $(shell date -u +%Y%m%dT%H%M%SZ)
 perf-case-switch-prepare perf-case-switch-run:
 	$(PYTHON) experiments/usecases/uc1-specialized/application_cases.py --tree $(T) --run $(PERF_RUN) \
 	 --image $(or $(PERF_SWITCH_IMAGE),aot) $(if $(PERF_SWITCH_PACKAGE),--switch-package $(PERF_SWITCH_PACKAGE),) \
-	 --switch-application $(or $(PERF_SWITCH_APPLICATION),nginx) $(patsubst perf-case-%,%,$@)
+	 $(if $(PERF_SWITCH_PROCESS_TREE),--switch-process-tree,) --switch-application $(or $(PERF_SWITCH_APPLICATION),nginx) $(patsubst perf-case-%,%,$@)
 .PHONY: perf-case-switch-original-control perf-case-switch-original-prepare
 # Reuse the original-body witness producer. Prepare against the newly built
 # image before the no-publication and publication controls; no source splice.
@@ -274,3 +274,7 @@ perf-ros2-downloads: $(ROS_APT)/ros-archive-keyring.gpg
 .PHONY: perf-ros2-stage
 perf-ros2-stage:
 	find $(ROS_APT)/archives -maxdepth 1 -name '*.deb' -print0 | xargs -0 -n1 -P$(JOBS) sh -c 'dpkg-deb -x "$$1" /workspaces/store/apps/static' sh
+
+.PHONY: perf-process-rule-control
+perf-process-rule-control:
+	EBPFOS_IMAGE_LINK_TREE=$(T) PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q --guest --kernel-image=$(T)/inputs/native.bzImage --guest-results=$(T)/raw/attribution/$(PERF_RUN)/process-rule runtime/tests/test_kernel_rule_kvm.py::test_process_scope_program
