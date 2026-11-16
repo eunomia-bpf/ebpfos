@@ -1676,3 +1676,15 @@ loop coverage already uses stock SCC state comparisons; these timed-out
 loads do not identify which invariant fails to converge. That mechanism and
 the source writer/alias obligations, rather than a larger guest alone, are
 the next route to process-component admission.
+
+The source writer batch is complete as diagnostic 1263: all 1,293 active
+frontend records finish optimizer and analysis with status zero in an
+81-second parallel target. Its actual starting source is 332b5e2ba9, kernel
+035a7de118. Matching direct integer candidates for pid_namespace.level are
+init_pid_ns's zero initializer and create_pid_namespace's branch-derived
+maximum 32. Neither promotes reads. The constructor unit also records
+unresolved declaration memory effects and an unbound destination/extent;
+syntactically matching fields do not exclude bytewise aliases or unknown
+writers. Thus complete_image=0 and read_promotions=0 remain accurate after
+processing the full active population. Existing raw per-unit tables and
+status.tsv are retained; no additional verifier field bound was installed.

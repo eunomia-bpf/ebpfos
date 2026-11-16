@@ -521,3 +521,49 @@ this version executed, same-process per-file coexistence, a request-boundary
 handoff, every-response integrity, AOT publication or a specialized-body
 gain. In particular the receipt's trusted tier and JIT metadata alone do
 not establish source-version engagement. Those remain the next evidence.
+
+### Existing process-tree selection exposed to the application loader
+
+Source 05692dc99d factors the existing ancestry-query instruction emission
+into kernel_rule.c. Cgroup selection still uses the same query and enforced
+subtree. The new image-link --process-tree PID adapter uses the existing
+bpf_kernel_rule_task_under query and optional cgroup enforcement; it adds
+no kernel change, context field, hot-path guard or new selection mechanism.
+The existing application controller can read the selected server's master
+PID and select its process family with --switch-process-tree, leaving all
+client commands and parameters unchanged. This process-tree predicate
+works in the current isolation configuration without the PLT-only process
+context field. It selects the root, its threads and descendants; it is not
+an HTTP-request/Redis-command boundary.
+
+Focused KVM job 1264 passes in nine seconds (pytest 5.03 seconds). The real
+rule changes getpgid to the staged Native getsid body for one child process
+and its newly created thread, while a separate peer retains getpgid's
+answer. Both processes return their original answers after detach. Their
+distinct process groups make the results distinguishable from a native
+fallback. This is a selection/control proof using explicitly staged Native
+code, not compiled-body execution or safety admission. The checker builds
+in the canonical toolchain, with assertions enabled, and adds one focused
+KVM node without adding a host unit node.
+
+Application job 1266 then prepares the original compiled body in three
+seconds and completes the real concurrent process-tree publication control
+in 160 seconds. Its actual starting source/kernel checkout are
+05692dc99d / 035a7de118. One trusted shmem_file_splice_read entry publishes
+and restores with zero control errors. All three clients remain active in
+all four lifecycle phases; sampled HTTP index/peer, retained Redis contents,
+worker statuses and pg_amcheck pass. Observed rates are nginx 28,445.21
+requests/s, Redis SET / GET 11,847.64 / 19,540.79 requests/s and PostgreSQL
+1,246.071929 transactions/s. The workload runs concurrently with CORE's
+shared export; ordinary host contention and guest steal records are retained.
+Its different rates and duration are unpaired observations and establish
+no causal process-selection cost.
+
+The original-body package's operations.tsv is empty. These successful
+function publications therefore do not establish per-file operations-table
+replacement or retained distinct choices for two files in one process. The
+existing file-owner mechanism consumes prepared operations bindings; an
+application per-file experiment still needs that actual component packaging.
+The current Native family control, the helper's selected/peer/thread proof
+and the still-open actual version-engagement/request evidence remain
+separate. AOT application publication waits for CORE's sole image producer.
