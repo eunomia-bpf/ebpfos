@@ -1046,3 +1046,58 @@ controls still pass. This is a host build/recovery control, with no KVM
 execution or application/performance claim. Raw remains under
 TREE/raw/steps-toolchain-recovery/ and queue job 1152 trial
 1794828493149440169. Benchmark settings and the six definitions are unchanged.
+
+### Symbolic loads before and after allocation, November 16
+
+Question: does generic register allocation, before JIT processing, leave
+single-load symbolic addresses in a different register from their result?
+This could explain why the current safe overwrite fold does not engage,
+without adding a JIT fold that needs new branch/liveness evidence.
+
+The existing stack-use diagnostic now reads its retained pre/post-allocation
+MIR in parallel. It reports virtual definition/use spellings and adjacent
+physical address/load pairs separately. Input is the already completed 1151
+cohort: 33 read-origin definitions in three modes, 99 retained records. This
+scan builds and boots nothing, changes no allocator default, and selects no
+production function by name. Data spellings are observations, not interference
+proofs, branch-entry facts or admission filters.
+
+| Mode | Symbolic virtual definitions | One definition / one ordinary load use | Adjacent physical pairs | Same register | Different registers |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Source ABI | 24 | 13 | 15 | 7 | 8 |
+| Declared-register fixture | 24 | 13 | 15 | 7 | 8 |
+| Debug-stripped reserved control | 24 | 13 | 15 | 9 | 6 |
+
+Job 1159 on e9126e6535 completes in one second. All eight source-ABI distinct
+pairs occur in iov_iter_zero; source/declared variants have identical pair
+counts. This agrees with the earlier object scan. It does not mean all eight
+virtual addresses have one use, that physical interference permits their
+coalescing, or that every adjacent pair may be folded by the JIT. The debug
+control changes source contracts as well as reservation, so its two fewer
+distinct pairs do not isolate a register-allocation improvement.
+
+The 64-byte read workload in runtime/measure/low_level_workload.c initializes
+8192 bytes to 'u' with pwrite before timing. A static improvement confined to
+the zero-fill definition therefore supplies no demonstrated gain on that
+initialized-data workload. No allocation hint or distinct-register JIT fold
+is implemented from these counts. Full invocation declarations and the
+observed call-live/spill costs remain more relevant next inputs; any hint
+experiment would still need equal-source own-body and real execution evidence.
+
+The intermediate receipts stay: 1156's first scan missed ordinary loads with
+MIR memory annotations; 247d07a156 retains the annotation while matching the
+instruction. 1157 then used an incorrect tree argument and failed on its
+missing pressure.csv before compilation or a guest. Its runner created an
+empty repository/raw data directory, retained; no alternate build was made.
+1158 repeats the corrected scan with the persistent shared tree and finds 13
+one-load addresses per mode. For 1156 I submitted while its already started
+dry-run was still pending; it later exited successfully. For 1157 the
+submitted tree argument differed from the dry-run. Both are submission
+mistakes; 1158/1159 await the matching dry-run before submission. No new
+checker or action gate is added. Failed and intermediate raw remains.
+
+symbolic-load-allocation.csv retains the final table; all 72 virtual records
+and 45 physical pairs stay in raw JSON at TREE/raw/attribution/
+20261116-symbolic-load-allocated/symbolic-load-lifetimes/. Queue receipts
+1156–1159 and each step log identify actual revisions. No new timing ratio,
+execution or positive Native specialization follows from this host analysis.

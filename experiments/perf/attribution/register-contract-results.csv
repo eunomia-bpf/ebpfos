@@ -5,3 +5,7 @@ job,revision,configuration,stage,outcome,export_rc,native_rc,jit_rc,input_patter
 1149,36709096eb,04-isolation,retained-scratch-contract-refresh,passed_trusted_export_and_execution,0,0,0,256,/workspaces/store/trees/edit-loop-native/raw/koperation-register-contract/20261116-koperation-register-traffic/compiler-operation-bindings
 1151,919c0bf0c0,04-isolation,retained-argument-contract-refresh,passed_trusted_export_and_execution,0,0,0,256,/workspaces/store/trees/edit-loop-native/raw/koperation-register-contract/20261116-koperation-retained-arguments/compiler-operation-bindings
 1152,7a8adbf78b,04-isolation,toolchain-recovery,passed_host_recovery_control,,,,,/workspaces/store/trees/edit-loop-native/raw/steps-toolchain-recovery
+1156,8d7528d58f,04-isolation,symbolic-load-lifetimes,passed_host_scan_memory_annotations_not_yet_matched,,,,,/workspaces/store/trees/edit-loop-native/raw/steps-symbolic-load-lifetimes
+1157,247d07a156,04-isolation,symbolic-load-lifetimes,failed_wrong_tree_argument_before_input_read,,,,,/workspaces/store/trees/edit-loop-native/raw/steps-symbolic-load-lifetimes-mmo
+1158,247d07a156,04-isolation,symbolic-load-lifetimes,passed_host_scan_with_memory_annotations,,,,,/workspaces/store/trees/edit-loop-native/raw/steps-symbolic-load-lifetimes-mmo-correct-tree
+1159,e9126e6535,04-isolation,symbolic-load-allocation,passed_host_scan_virtual_and_physical,,,,,/workspaces/store/trees/edit-loop-native/raw/steps-symbolic-load-allocated
