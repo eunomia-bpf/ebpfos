@@ -1,0 +1,3 @@
+job,revision,configuration,image,workloads,rip_observations,busy_observations,instrumented_seconds,guest_steal_fraction,host_samples,host_load1_max,host_window_seconds,aggregate_vcpu_runqueue_wait_ms,raw
+1161,66527597ac,04-isolation,native,300,1600,402,54.71,0.0,51,22.21,54.633456537,6854.315204,/workspaces/store/trees/edit-loop-native/raw/attribution/20261116-pread-hot-contention/native
+1161,66527597ac,04-isolation,aot,300,1600,401,61.35,0.0,58,22.07,61.641981389,7765.99868,/workspaces/store/trees/edit-loop-native/raw/attribution/20261116-pread-hot-contention/aot

@@ -1101,3 +1101,92 @@ and 45 physical pairs stay in raw JSON at TREE/raw/attribution/
 20261116-symbolic-load-allocated/symbolic-load-lifetimes/. Queue receipts
 1156–1159 and each step log identify actual revisions. No new timing ratio,
 execution or positive Native specialization follows from this host analysis.
+
+## November 16: pressure scheduling, actual hot reads and output preservation
+
+The same 33 retained read definitions were compiled in five modes in job 1160
+(913a497a8b), 165 successful compilations. Default frame stores/loads remain
+63/76 and introduced stores/loads 29/74. Upstream pressure scheduling gives
+65/76, top-down 65/77, bottom-up 65/76; all introduce 27 objects against the
+default 26. Scheduling can change the pre-allocation input, so this is an
+equal-source lowering comparison, not an isolated allocator measurement.
+No scheduler default is changed. All rows remain in register-scheduling.csv.
+
+Source 5a866e1ae9 extracts the existing host observer/counter reduction into
+runtime/measure/host_contention.py, with compatibility imports in the real-time
+driver. The shared instruction-pointer driver now records guest CPU counters
+and host load/runqueue/visible-job observations at the actual workload markers.
+Markers are outside the unchanged elapsed-time boundaries. Sampling starts
+at that workload marker; guest export is outside the observation window.
+Regenerable launch staging stays scratch; captured raw output remains.
+The new common reducer reproduces both old 1155 contention JSON records
+exactly. No benchmark commands, duration/count definitions or kernel changed.
+
+Job 1161 (actual 66527597ac / kernel 8630c440b1) passes the existing real-time
+observer pilot and two actual hot-read KVM guests. Each uses the unchanged
+300 repetitions of byte-checked 64-byte reads, four individually pinned vCPUs
+on CPUs 0–3, 2 GiB for the read guests, and tsc/tsc. Each retains 1600 RIP
+observations. Native has 402 busy observations and 54.71 instrumented seconds;
+the image has 401 and 61.35 seconds. These are one instrumented comparison,
+not ten alternating paired measurements, an isolated compiler delta or a
+replacement for published application/process ratios. iov_iter_zero has no
+observations in either arm, supporting deferral of that static-only class.
+Native/image host load maxima are 22.21/22.07 and summed vCPU runqueue waits
+6854.315204/7765.99868 ms; guest steal is zero. All exposure stays recorded.
+The common observer is one implementation, not a second measurement path.
+
+The existing compare_bodies image reader now optionally annotates retained
+PCs using its same disassembly and patch-table handling. Job 1162
+(d3f3ed1394) finishes in 25 seconds: 3104 of 3200 observations have an exact
+static instruction match; the remaining 96 correspond to the profiler's
+user/unknown observations. 109 are in conservative known-patch windows.
+These are static image annotations, not captured live instruction bytes,
+executed instruction totals or dynamic spill counts. The two observed text
+aliases containing shmem_get_folio_gfp show why function-wide static frame
+counts alone cannot identify the hot cost. Every sampled PC and its original
+symbol/instruction/patch ambiguity stays raw in sampled-instructions.csv.
+
+Compiler output still used direct truncating open and removed the file on
+failed emission. Source 38e16402a4 changes regular named output to an LLVM
+unique pending file and atomic successful rename, preserving both the previous
+object and failed output. b4dc5c4d73 preserves direct caller-owned descriptor
+links/devices/pipes; the existing pressure diagnostic uses memfd. Job 1163
+fails compilation because LLVM18 uses status(path, result, follow=false),
+not symlink_status. 7c6cce1e48 corrects that API. Job 1164 on that literal/actual
+commit passes the existing KVM node in 20.83 seconds, with an unsupported i256
+return producing status 8 while preserving the valid object and pending
+artifact, successful memfd ELF output, trusted export and identical native/JIT
+execution over 256 inputs. All 99 subsequent body compilations complete;
+frame totals remain 63/76 versus partial-contract 63/75. No host test node
+was added, no output was deleted and no performance improvement is claimed.
+Raw lives in the corresponding steps/attribution/koperation-register-contract
+folders under TREE/raw; failed 1163 evidence remains alongside 1164.
+
+### Priority change: M10 trusted causes
+
+The coordinator's 12:49 audit instruction, read during this turn, pauses
+single-load/store optimization and assigns variadic call, static-call
+trampoline, then nullable dereference as generic classes. No further such
+micro-optimization is started. Timing-resource decision for this work period:
+reserve no timing CPUs and submit no new timing comparisons while repairing
+M10. Do not run the optional nginx perf-stat pair now; instruction-cache/iTLB/
+frontend-stall explanations remain untested. CONFIG_PERF_EVENTS=y in the
+configuration does not establish guest hardware-counter availability.
+
+The existing PERF/inbox-variadic-ksyms.md and complete audit were read.
+1165 (f45cdaaa09) re-emits that retained loop.c input with the current compiler
+and dumps actual BTF in two seconds, without a guest: sprintf is FUNC 178,
+with three fixed pointer/pointer/u32 parameters and no ellipsis. Input LLVM
+still has the source variadic declaration. This matches the existing
+fixed-arity lowering, so another fixed-arity rewrite is not yet justified.
+The inbox's btf_check_func_type_match explanation needs call-path validation:
+that function is reached through program-extension root matching, while the
+native call descriptor path separately tries btf_distill_native_func_proto
+after the legacy model fails. The old scoped-compose-5 transaction really
+fails before publication with the variadic message; this host re-emission
+alone does not establish current kernel admission or resolve that failure.
+Next is a focused normal-only load of the current prepared variadic component,
+retaining the complete terminal rejection before changing the generic rule.
+Then size bpf_unspec#0 in the 1068 logs and address that class, followed by
+nullable dereference. CORE must retain the measured one verified/three trusted
+status until actual acceptance evidence changes it. No M10 full rerun is needed.

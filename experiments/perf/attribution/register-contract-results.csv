@@ -9,3 +9,9 @@ job,revision,configuration,stage,outcome,export_rc,native_rc,jit_rc,input_patter
 1157,247d07a156,04-isolation,symbolic-load-lifetimes,failed_wrong_tree_argument_before_input_read,,,,,/workspaces/store/trees/edit-loop-native/raw/steps-symbolic-load-lifetimes-mmo
 1158,247d07a156,04-isolation,symbolic-load-lifetimes,passed_host_scan_with_memory_annotations,,,,,/workspaces/store/trees/edit-loop-native/raw/steps-symbolic-load-lifetimes-mmo-correct-tree
 1159,e9126e6535,04-isolation,symbolic-load-allocation,passed_host_scan_virtual_and_physical,,,,,/workspaces/store/trees/edit-loop-native/raw/steps-symbolic-load-allocated
+1160,913a497a8b,04-isolation,preallocation-scheduling,completed_165_no_frame_traffic_gain,,,,,/workspaces/store/trees/edit-loop-native/raw/steps-register-pressure-scheduling
+1161,66527597ac,04-isolation,shared-contention-observer,passed_realtime_pilot_and_two_pread_guests,,,,,/workspaces/store/trees/edit-loop-native/raw/steps-pread-hot-contention
+1162,d3f3ed1394,04-isolation,sampled-instruction-annotation,completed_host_static_image_annotation,,,,,/workspaces/store/trees/edit-loop-native/raw/steps-pread-instruction-sites
+1163,ebcf6480d1,04-isolation,atomic-codegen-output,failed_build_unavailable_symlink_status_API,,,,,/workspaces/store/trees/edit-loop-native/raw/steps-atomic-codegen-output
+1164,7c6cce1e48,04-isolation,atomic-codegen-output,passed_trusted_export_execution_and_99_bodies,0,0,0,256,/workspaces/store/trees/edit-loop-native/raw/steps-atomic-codegen-output-status
+1165,f45cdaaa09,04-isolation,m10-variadic-offline,emitted_fixed_three_argument_sprintf_BTF,,,,,/workspaces/store/trees/edit-loop-native/raw/steps-m10-variadic-current
