@@ -266,6 +266,37 @@ no useful additional frame-traffic reduction; production defaults stay as
 they are. An isolated static store change remains insufficient evidence for
 a new full-image build or an application speedup.
 
+Diagnostic 1139 then separates frame objects already present before greedy
+allocation from object IDs first present after virtual-register rewriting.
+Its actual parent is 0ca062ab06 (the request used symbolic REV=HEAD); all 231
+compilations complete. Source-ABI's 63 stores / 76 loads comprise 29 stores /
+74 loads to 26 introduced objects and 34 stores / 2 loads to original objects.
+Wider eviction changes the introduced totals to 25 objects / 28 stores /
+74 loads; the other allocator options retain 26 / 29 / 74. These pass-boundary
+IDs provide stronger attribution than calling every frame access a spill,
+without assigning a dynamic cost or asserting that every newly seen object
+has one particular compiler purpose. [All rows](register-frame-objects-20261116.csv)
+retain both measures; raw is
+TREE/raw/attribution/20261116-allocation-object-traffic/register-pressure/.
+
+| Source-ABI definition | All frame stores / loads | Introduced objects | Introduced-object stores / loads |
+| --- | ---: | ---: | ---: |
+| shmem_get_folio_gfp | 14 / 49 | 13 | 13 / 49 |
+| shmem_file_read_iter | 9 / 13 | 7 | 7 / 12 |
+| iov_iter_zero | 14 / 7 | 3 | 6 / 7 |
+| bsearch | 2 / 2 | 2 | 2 / 2 |
+| vfs_read | 14 / 5 | 1 | 1 / 4 |
+
+These five rows account for all introduced objects in this retained selection;
+the comparison remains generic across every selected definition. In particular,
+vfs_read's fourteen MIR frame stores do not establish fourteen allocator spills.
+The current image's x86 frame counts additionally include ABI saves and occur
+after later passes. Their extra stores cannot all be assigned to register
+allocation. The next compiler work should address call-live state and actual
+introduced-slot traffic, preserving source locals and call/recovery contracts,
+rather than applying more unchanged greedy options or folding a small return
+leaf class.
+
 ## Nginx lock-wait attribution and hardware hints
 
 Queued profile 868 retained Native's samples from interrupted job 862 and collected

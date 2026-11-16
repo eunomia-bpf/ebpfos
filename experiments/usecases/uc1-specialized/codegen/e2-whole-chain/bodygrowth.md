@@ -296,3 +296,52 @@ Current application ratios are in the performance analysis; pinned process
 and syscall pairs 1132 remain separate. This CPU 4–23 host diagnostic overlaps
 1132's fork collection, so that collection also lacks an exclusive-host claim.
 No optional register-allocation or JIT change was applied on these observations.
+
+### Remaining address shapes and allocation-object attribution
+
+After the current body diagnostic, 52e0c75b52/485e5df38f extend the existing
+all-object address scanner without changing emission. Job 1137 completes in
+14.2 seconds; 1138 completes in 12.4 seconds. Both inspect the same 36,136
+retained objects. [Selected input metrics](address-shapes-20261116.csv) are
+static opportunity data, with full per-function JSON retained in raw.
+
+There are 70 distinct-register r0 loads immediately followed by EXIT; five
+loads are direct branch targets, leaving 65 symbolic candidates, three in
+functions with NativeSequence calls. None intersects the retained read-origin
+selection. This small return-only relaxation therefore supplies no observed
+read-path target and was not added to the emitter.
+
+The broader distinct-register class has 8,935 adjacent address/load pairs:
+300 are direct branch targets and 8,635 have symbolic addresses after that
+exclusion. Of those, 3,275 occur in functions containing NativeSequence calls;
+these are overlapping uncertainty observations. The address may still be live,
+so 8,635 is not a foldable-site count. Only eight intersect the retained
+read-origin names, all within iov_iter_zero and all carrying NativeSequence
+uncertainty. No liveness fact is inferred from verifier acceptance or a final
+zero relocation placeholder. The implemented same-register class remains
+13,909 pairs, 108 direct-branch exclusions and 13,801 symbolic candidates;
+these are input opportunities rather than measured emitted folds.
+
+Raw roots:
+TREE/raw/attribution/20261116-terminal-address-opportunities/address-candidates
+and TREE/raw/attribution/20261116-distinct-address-opportunities/address-candidates.
+The later input population differs from November 14's scan; count differences
+are not an optimization delta.
+
+Separately, stackuse.py now compares frame-object IDs before greedy allocation
+and after virtual-register rewriting. Job 1139 completes all 231 compilations
+in 2.45 seconds, actual source 0ca062ab06, with no guest or image build.
+Across its 33 source-ABI definitions, 29 stores and 74 loads address newly
+introduced frame objects, while 34 stores and two loads address original
+objects. Source-ABI vfs_read has only one store / four loads to its single
+introduced object; most of its frame stores are original local-object traffic.
+The performance analysis retains all rows and the five contributing definitions.
+
+This separates an observed allocator boundary from the earlier x86 textual
+frame counts; it does not subtract the two measures or equate every new object
+with a particular dynamic spill cost. Ordinary locals, ABI saves, stack depth,
+execution frequency and the current Native gap remain distinct quantities.
+Deferred spilling/local reassignment still do not improve these totals, and
+the prior wider-eviction setting saves one static store only. The current
+Native threshold remains unmet by a demonstrated specialization. No production
+allocator setting or new JIT fold is applied on these diagnostics.
