@@ -464,7 +464,10 @@ kops-ud2-model-trace:
 	mkdir -p $(RAW)/kops-ud2-model-$(KOPS_RUN)
 	strace -f -e trace=mmap,mprotect,clone,clone3 -o $(RAW)/kops-ud2-model-$(KOPS_RUN)/threads.log \
 	  $(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
-	  --formal-patches $(KOPS_FORMAL_PATCHES) --formal-targets Reference.X86 Refinement.X86Dispatcher --output $(RAW)/kops-ud2-model-$(KOPS_RUN)
+	  $(if $(KOPS_LEAN_THREADS),--lean-threads $(KOPS_LEAN_THREADS)) \
+	  --formal-patches $(KOPS_FORMAL_PATCHES) \
+	  --formal-targets $(or $(KOPS_FORMAL_TARGETS),Reference.X86 Refinement.X86Dispatcher) \
+	  --output $(RAW)/kops-ud2-model-$(KOPS_RUN)
 
 .PHONY: kops-ud2-contexts kops-ud2-observations kops-bug-return-model
 kops-scalar-choice-model: kops-bug-return-model

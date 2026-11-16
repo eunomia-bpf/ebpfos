@@ -4221,3 +4221,24 @@ VERIFIED also attributes the old census's 3,163 ENOENT loads to concurrent
 packaging writes. Those entries remain infrastructure outcomes, not verifier
 refusals or a claimed source-semantics limitation. The sole 839 writer gives
 those prepared definitions a fresh verdict; KOPS does not repeat its census.
+
+840 actually receives all 12 GiB, then fails in NumericAddress with the same
+thread-creation exception after 18.514 seconds in that module. The graph
+records 155 retained modules, one checked, one failed and five dependent
+modules untested. Sampled tree PSS is 997,001,216 bytes and its aggregate
+budget is not exceeded. Thus the earlier nominal-versus-admitted-budget
+explanation alone is insufficient. The host's task limit is 38,466 with
+about 261 active tasks; this is not evidence of task-count exhaustion.
+
+The next diagnostic traces the failing module at the same actual 12 GiB
+limit and two Lean threads. The existing trace target now forwards the
+thread option and can select the specific formal module; it does not
+change a proof or add another checker. Only mmap/mprotect/clone/clone3 are
+traced. This separates failed virtual allocations from thread-stack/runtime
+behavior without printing process environments or blindly raising limits.
+All 840 outcomes and the failure log are retained and published. No complete
+NumericAddress/ControlABI certificate or normal-verifier verdict follows.
+
+841 is queued after 839 for the existing production-base binding test,
+with driver reuse and an 8 GiB limit. No additional test node was added;
+the test's synthetic-contract scope remains as described above.
