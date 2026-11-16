@@ -100,8 +100,8 @@ and `bodies.json` from `bodies.py`, all beside the two images in
 Question: does the generic AOT JIT folding in kernel 8630c440b1 emit and
 execute each scalar width and sign extension correctly, while keeping the
 ordinary distinct-register shape? This is a focused correctness item; the
-isolation configuration's production body and paired workload results still
-wait for job 1110 and its restored image.
+isolation configuration's production body and paired workload follow-up is
+recorded below, after the initial minimal-configuration control.
 
 Setup: job 1120, actual parent 94a97bb21e, installed minimal-configuration
 Native base (3,318,784 bytes, mtime 1794803103724498803), kernel 8630c440b1.
@@ -153,5 +153,19 @@ nonzero offsets. The explicit coalescing fixture supplies no evidence that
 LLVM picks that allocation in production. It also does not test every incoming
 branch/recovery entry, weak/GOT reference or NativeSequence. Their ordinary
 encoders remain in production. This result establishes no workload speedup,
-current isolation ratio or additional production optimization; those need the
-pending body and alternating application measurements.
+current isolation ratio or additional production optimization by itself.
+
+Job 1130 repeats these same 32 controls on the restored isolation Native
+base after producer 1125, actual parent 037917dc40 / kernel 8630c440b1.
+Export and execution both return zero in nine seconds. The same widths,
+nonzero offsets, original fallback leaves and explicit coalescing fixtures
+retain their scopes above. The production special-instruction comparison
+also completes; its raw differences remain diagnostics, not a proof of
+semantic equivalence. The separate ten-pair application measurements are in
+[the performance analysis](../../../../perf/attribution/analysis.md): median
+throughput cost ratios are nginx 1.130637, Redis SET 1.099860 / GET 1.094718,
+and SQLite 1.018964. They measure this installed image against its own
+Native, with individual vCPU pinning. Changed pinning and host exposure
+prevent attributing differences from historical cohorts to this fold alone.
+Raw: TREE/raw/attribution/20261116-symbol-load-optimization/address-loads
+and the adjacent bodies directory; all previous failed attempts remain.

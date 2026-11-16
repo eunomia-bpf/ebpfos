@@ -2,3 +2,4 @@ job,revision,configuration,stage,variants,export_rc,execution_rc,outcome,raw
 1118,31f32dbc51,01-minimal,initial-original-leaf-controls,18,0,,failed_shape_expectation,/workspaces/store/trees/edit-loop-native/raw/attribution/20261116-symbol-load-current-native-controls/address-loads
 1119,e12be9aca9,01-minimal,original-and-explicit-overwrite-controls,32,0,,failed_missing_tempfile_before_execution,/workspaces/store/trees/edit-loop-native/raw/attribution/20261116-symbol-load-shape-controls/address-loads
 1120,94a97bb21e,01-minimal,original-and-explicit-overwrite-controls,32,0,0,passed_export_and_execution,/workspaces/store/trees/edit-loop-native/raw/attribution/20261116-symbol-load-shape-execution/address-loads
+1130,037917dc40,04-isolation,original-and-explicit-overwrite-controls,32,0,0,passed_export_and_execution,/workspaces/store/trees/edit-loop-native/raw/attribution/20261116-symbol-load-optimization/address-loads

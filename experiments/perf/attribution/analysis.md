@@ -1,14 +1,18 @@
 # Q5: steady-state application cost
 
 The question is the compiled isolation image's cost against its own Native base.
-This is a supporting measurement for M5. The latest ten-pair cohort completes
-without request errors. Its nginx throughput cost remains 16.37%; a broad
-near-native claim remains unestablished. The earlier failed cohort is retained below.
+This is a supporting measurement for M5. The November 16 individually pinned
+ten-pair cohort completes with zero reported nginx request errors, successful
+Redis parsing and SQLite integrity checks. Median throughput cost is 13.06%
+for nginx, 9.99% for Redis SET, 9.47% for Redis GET and 1.90% for SQLite.
+A broad near-native claim remains unestablished. Earlier cohorts remain below;
+the latest cohort and its limits are recorded in the final section.
 
 ## Method
 
-The latest cohort uses kernel pin `0c66f6c822`, built and booted by PERF job 882.
-Both cohorts use four vCPUs with a shared host affinity set of CPUs 0-3 and 2 GiB
+The historical repaired-image cohort uses kernel pin `0c66f6c822`, built and
+booted by PERF job 882. Those historical cohorts use four vCPUs with a shared
+host affinity set of CPUs 0-3 and 2 GiB
 guest RAM, with the same static
 application bundle from successful CORE 846. Clients and servers share those vCPUs.
 Data is on tmpfs. Rates use Native/compiled; latencies use compiled/Native, so a
@@ -621,3 +625,77 @@ created. CORE was told not to submit a duplicate producer. The old dependent
 readers have no worker logs and their dependency-failed statuses are retained;
 replacement readers 1126–1130 follow 1125. Isolation performance remains
 pending a successful restored image and those actual paired runs.
+
+## Individually pinned isolation application pairs, November 16
+
+Question: what does the restored isolation configuration's compiled image cost
+against its own Native base with the generic symbolic address-load fold?
+This measures the current pair; it does not isolate that fold's causal gain.
+
+Setup: producer 1125 completed the incremental isolation build and boot at
+08:29:49 UTC, kernel 8630c440b1, initial parent 639a1d2642. Reader 1130 ran
+09:00:03–09:28:12, actual parent 037917dc40 and the same kernel. Its scalar
+export/execution controls passed in nine seconds, the existing production
+special-instruction comparison completed in 24 seconds, and the application
+cohort completed in 1,655 seconds. The controls retain all fourteen original
+distinct-register leaves separately from fourteen explicitly coalesced fixtures
+and four address/literal controls. All 32 exported variants execute successfully
+over the original 256 patterns; their receipt identifies trusted loads, not
+ordinary verifier admission. The existing body comparison retains special
+instruction differences; a successful comparison command does not establish
+semantic equivalence or attribute elapsed time to any instruction.
+
+All twenty application arms use four vCPUs and 2 GiB. The shared pinning helper
+records vCPU 0→host CPU 0, 1→1, 2→2 and 3→3 for every arm. All clocks report TSC
+before and after. All ten Native arms record 5,014,528-byte images with mtime
+1794811815907201255; all ten compiled arms record 6,566,912-byte images with
+mtime 1794817713816019509. The runner checks installed image and application
+inputs before and after each guest. Launch commands, counts, versions and
+SQLite selection remain those of the Method above. Clients and servers share
+the same four vCPUs; the data remains on tmpfs.
+
+| Metric | Pairs | Median cost ratio | Full observed range |
+| --- | ---: | ---: | ---: |
+| nginx throughput | 10 | 1.130637 | 1.116313–1.158279 |
+| nginx p99 | 10 | 1.028986 | 1.011429–1.068966 |
+| Redis SET throughput | 10 | 1.099860 | 1.064337–1.199893 |
+| Redis GET throughput | 10 | 1.094718 | 0.999871–1.138269 |
+| Redis SET p99 | 10 | 1.135667 | 1.012214–1.225352 |
+| Redis GET p99 | 10 | 1.204196 | 1.072153–1.295974 |
+| SQLite updates | 10 | 1.018964 | 1.012387–1.066641 |
+
+Rates use Native/compiled; p99 uses compiled/Native. Each statistic is over
+individual alternating pairs. All 70 metric rows, raw rates and per-arm error
+fields are in [applications-symbol-load-results.csv](applications-symbol-load-results.csv).
+No pair or reversal is excluded. All nginx socket/timeout/HTTP counters are zero;
+Redis readiness and its existing error parser pass. Four SQLite integrity
+responses are “ok” in each of the twenty arms. The summary's zero request-error
+pairs for Redis/SQLite are default empty error fields, not an independent
+per-request error counter for those applications.
+
+The node's 06:07:03 UTC OOM during the external CI runner move precedes this
+entire cohort; its failed guest, if identified, must be rerun unchanged.
+The cluster coordinator says CI runners had left phobos-vt. This collection
+does not establish exclusive host CPU access and has no application-arm host
+contention observer. Individual pinning and changed host exposure distinguish
+it from the November 14/15 shared-affinity cohorts. Their numerical difference
+does not isolate a compiler gain. No matched prior image is retained, under
+the one-image/one-base rule.
+
+Conclusion: the current compiled image remains slower on the median of all
+four throughput workloads, with nginx's 13.06% cost the largest median.
+The fold's sampled encoding/execution controls pass; its isolated application
+benefit remains unmeasured. These data establish neither a per-file/per-process
+specialization beating Native nor a live mid-run application transaction.
+The original process/syscall pairs are queued separately as 1132, with
+individual vCPU placement and the original counts. Fork retains its existing
+RIP sampler and is labelled instrumented; syscall arms are separate.
+
+Raw roots under /workspaces/store/trees/edit-loop-native:
+- raw/attribution/20261116-symbol-load-optimization/{address-loads,bodies}
+- raw/attribution/20261116-symbol-load-optimization-applications
+- raw/steps-usecase-symbol-load-proof-after-1125-20261116
+
+Job receipt: /workspaces/store/queue/job-1130/trials/1794812428381887803/receipt.json.
+All raw, prior failed jobs and historical results remain. The six coverage
+definitions, benchmark setup, paper, design and case-study list are unchanged.
