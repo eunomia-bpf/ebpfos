@@ -1,0 +1,13 @@
+--- a/kprog/x86/micro-prog/x86_abi.py
++++ b/kprog/x86/micro-prog/x86_abi.py
+@@ -32,6 +32,10 @@
+     constants: tuple[int | None, ...]
+ 
+ def check_definedness(insns, targets, exit_addr, decode, return_sites=None):
++    # native-link can erase an entire alignment-NOP entry. No instruction
++    # contributes a stack extent or a finite return site in that case.
++    if not insns:
++        return 0
+     regs = (*dict.fromkeys((r[0] for r in decode.REGS.values())), 'X86_XMM0')
+     index = {reg: i for i, reg in enumerate(regs)}
+ 

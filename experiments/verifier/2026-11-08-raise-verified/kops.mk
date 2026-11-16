@@ -327,6 +327,12 @@ kops-linked-operation-inputs:
 	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
 	  --linked-operation-inputs $(KOPS_OPERATION_INPUTS) --output $(RAW)/kops-linked-operation-inputs-$(KOPS_RUN)
 
+.PHONY: kops-repair-linked-inputs
+kops-repair-linked-inputs:
+	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
+	  --linked-operation-inputs $(KOPS_OPERATION_INPUTS) --repair-linked-inputs $(KOPS_LINKED_INPUTS) \
+	  --empty-stream-fix --output $(RAW)/kops-linked-operation-inputs-$(KOPS_RUN)
+
 .PHONY: kops-source-ranking kprog-install
 kops-source-ranking:
 	mkdir -p $(RAW)/kops-source-ranking-$(KOPS_RUN)

@@ -164,18 +164,34 @@ def operation_inputs(tree, ranking, output, *, jobs, family=None):
     print(json.dumps(receipt), flush=True)
 
 
-def linked_operation_inputs(tree, inputs, output, jobs):
+def linked_operation_inputs(tree, inputs, output, jobs, *, repair=None, empty_stream_fix=False):
     """Run actual records through the full upstream proof-link input stage.
 
     A sized entry symbol supplies the record boundary that native-link needs;
     the canonical compiled unit and its native bytes are never overwritten.
     """
     from tools.aot.elf import ELF
-    from tools.aot.link import write_tiers
+    from tools.aot.link import write_tiers,read_tiers
+    output.mkdir(parents=True,exist_ok=True)
+    patch = Path(__file__).resolve().parents[3]/'experiments/verifier/2026-11-08-raise-verified/kprog-empty-stream.patch'
+    if empty_stream_fix:
+        command = ['patch','--batch','--no-backup-if-mismatch','-p1','-i',str(patch)]
+        present = subprocess.run([*command,'--reverse','--dry-run'],cwd=PREFIX,capture_output=True,text=True)
+        with (output/'source-patch.log').open('w') as stream:
+            if present.returncode == 0:
+                stream.write('Already applied: '+str(patch)+'\n')
+            else:
+                subprocess.run([*command,'--forward'],cwd=PREFIX,stdout=stream,stderr=subprocess.STDOUT,check=True)
     encoder = encoder_module()
     linker = tree/'build/tools/kprog/release/native-link'
     selected = [row for page in sorted(inputs.glob('records*.csv')) for row in csv.DictReader(page.open())]
-    output.mkdir(parents=True,exist_ok=True)
+    retained = []
+    if repair is not None:
+        previous = read_tiers(repair/'records.csv')
+        failed = {(row['id'],row['offset']) for row in previous if row['status'] == 'pipeline_bug'}
+        selected = [row for row in selected if (row['id'],row['offset']) in failed]
+        retained = [dict(row,artifact=row.get('artifact') or str(repair/row['id']/row['offset']))
+                    for row in previous if row['status'] != 'pipeline_bug']
 
     def link_one(row):
         folder = output/row['id']/row['offset']
@@ -208,7 +224,7 @@ def linked_operation_inputs(tree, inputs, output, jobs):
         return dict(id=row['id'],function=row['function'],offset=row['offset'],
                     families=row['machine_mnemonics'],status=status,returncode=result.returncode,
                     original_bytes=len(before),linked_bytes=after_size,readonly_objects=objects,
-                    reason=error,label='trusted')
+                    reason=error,label='trusted',artifact=str(folder))
     def link(row):
         try:
             return link_one(row)
@@ -219,15 +235,18 @@ def linked_operation_inputs(tree, inputs, output, jobs):
             return dict(id=row['id'],function=row['function'],offset=row['offset'],
                         families=row['machine_mnemonics'],status='pipeline_bug',returncode='',
                         original_bytes='',linked_bytes='',readonly_objects='',
-                        reason=type(failure).__name__+': '+str(failure),label='trusted')
+                        reason=type(failure).__name__+': '+str(failure),label='trusted',artifact=str(folder))
     with ThreadPoolExecutor(max_workers=jobs) as pool:
-        records = list(pool.map(link,selected))
+        records = retained+list(pool.map(link,selected))
     write_tiers(output/'records.csv',records,
                 fieldnames=['id','function','offset','families','status','returncode','original_bytes',
-                            'linked_bytes','readonly_objects','reason','label'])
+                            'linked_bytes','readonly_objects','reason','label','artifact'])
     receipt = dict(records=len(records),definitions=len({row['id'] for row in records}),
                    statuses=dict(Counter(row['status'] for row in records)),kprog_commit=COMMIT,
                    inputs=str(inputs),linker=str(linker),
+                   retained_records=len(retained),attempted_records=len(selected),
+                   repaired_from=str(repair) if repair is not None else None,
+                   source_patch=str(patch) if empty_stream_fix else None,
                    scope='upstream proof-link and renderer input stage; entry boundary is fixture metadata; original compiled definitions unchanged; no verifier or ISA-fidelity verdict')
     (output/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
     print(json.dumps(receipt),flush=True)
@@ -916,6 +935,8 @@ def main():
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--operation-inputs', type=Path, help='ranked compiled Source report')
     parser.add_argument('--linked-operation-inputs', type=Path, help='actual records for the full upstream proof-link input stage')
+    parser.add_argument('--repair-linked-inputs', type=Path, help='reuse a complete prior table and retry its recorded pipeline errors')
+    parser.add_argument('--empty-stream-fix', action='store_true', help='apply the tracked upstream empty-stream stack-analysis patch')
     parser.add_argument('--segment-observations', type=Path, help='retained actual record translations')
     parser.add_argument('--lea-observations', type=Path, help='retained actual LEA record translations')
     parser.add_argument('--lea-code-observations', type=Path, help='retained LEA records for their code-address relation')
@@ -935,7 +956,8 @@ def main():
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
     args = parser.parse_args()
     if args.linked_operation_inputs:
-        linked_operation_inputs(args.tree,args.linked_operation_inputs,args.output,args.jobs)
+        linked_operation_inputs(args.tree,args.linked_operation_inputs,args.output,args.jobs,
+                                repair=args.repair_linked_inputs,empty_stream_fix=args.empty_stream_fix)
         return
     if args.call_contexts:
         call_contexts(args.tree,args.call_contexts,args.output,args.jobs,bodies=args.native_call_bodies,
