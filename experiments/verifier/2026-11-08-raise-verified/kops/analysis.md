@@ -3803,3 +3803,25 @@ R12 failures. Its resulting cohort must state the current package inputs;
 it cannot support an unchanged-compiled-input causal comparison if the
 provider refresh changed those inputs. Official six-number measurement
 definitions remain unchanged. No further whole-definition gain is claimed.
+
+816 completes the focused whole-definition load at 06:06:47 UTC, after shared
+package 815 succeeds. All 190 selected definitions have prepared entries and
+normal-load rows: 26 verified, 164 rejected, with no missing rows. The real
+2 GiB/four-CPU guest uses two load workers and finishes in 16 seconds. The
+published native128-definition-* tables retain every definition's outcome.
+120 still stop at R12 !read_ok; the other refusals include pointer contracts,
+bounds, alignment and helper binding/type diagnostics. The 26 passes are
+actual whole-definition normal-load verdicts, rather than accepted models.
+All selected definitions were rejected in 810, but 815 refreshed provider
+inputs before 816, so this is a current-package result rather than an
+isolated numerical effect of the current-task descriptor patch. It is not
+an official whole-configuration measurement.
+
+The remaining R12 logs expose the same proof-call boundary class in two
+forms: the per-CPU descriptors' temporary this_cpu_ptr helper, and temporary
+typed proof services such as pushf64. Both appear inside original compiled
+KOperation definitions. The per-CPU native emitter preserves R12, while
+ordinary helper invalidation clears it; the pushf64 native recipe also
+preserves argument registers that its temporary kfunc call clears. The next
+repair extends descriptor-scoped call effects to those actual proof calls,
+leaving ordinary calls and native emitted code unchanged.

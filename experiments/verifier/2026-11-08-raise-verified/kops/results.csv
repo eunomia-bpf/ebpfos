@@ -279,3 +279,4 @@ c8d24aad1,will-810,UD2_whole_definition_census_baseline,,,,,,,26,PASS205planned2
 c8d24aad1,will-812,UD2_subset_summary_scope,,,,,,,3,PASSrecollect205retainednormalrows;2baselineverified203rejected190R12;fullcensusunselectedrootsremovedfromfocusedcomparison;noKVMreplay;measurementdefinitionsunchanged
 12816872d,will-813,Native_proof_helper_repair_build,,,,,,,642,PASSsoleNativeincrementalupdate;12GiBbudget;peakPSS6479104000bytes;noAOTimage;executionpending
 12816872d,will-814,UD2_whole_definition_reprepare,,,,,,,377,FAILED137aggregate8GiBbudgetexceeded;peakPSS8603692032bytes;providerMakeTriggeredFullSourceExtraction;noguest;noverdict;rawretained
+12816872d,will-816,UD2_whole_definition_current_package,190,,26,164,0,0,16,PASS190actualnormalrows;26wholedefinitionsverified;120remainingR12;providerrefreshlimitsisolatedcausalclaim;noofficialwholeconfigurationcount

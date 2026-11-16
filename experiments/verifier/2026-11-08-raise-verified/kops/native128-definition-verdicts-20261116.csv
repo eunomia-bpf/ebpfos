@@ -1,0 +1,191 @@
+object,program,function,status,first_error_class,bodies,body_count_source,diagnostic_scope,prototype_functions,prototype_entry_changed,source_invariant_metadata,native_sequence,load_error,caller_context_calls,verified_error,log_level,instruction,first_diagnostic,log_truncated,batch
+object-0_10674.o,amd_pmu_v2_handle_irq,amd_pmu_v2_handle_irq,rejected,register_initialization,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,310,R12 !read_ok,False,batch-000
+object-0_10746.o,fpu__init_system_xstate,fpu__init_system_xstate,rejected,register_initialization,5,load_func_info,normal,0,False,False,True,-13,0,-13,5,30,R12 !read_ok,False,batch-000
+object-0_10766.o,bsp_init_amd,bsp_init_amd,rejected,register_initialization,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,124,R12 !read_ok,False,batch-000
+object-0_10876.o,queue_work_node,queue_work_node,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,35,R12 !read_ok,False,batch-000
+object-0_10880.o,wq_worker_running,wq_worker_running,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,19,R12 !read_ok,False,batch-000
+object-0_10985.o,devkmsg_read,devkmsg_read,rejected,register_initialization,2,load_func_info,normal,0,False,True,True,-13,1,-13,5,249,R12 !read_ok,False,batch-000
+object-0_10986.o,nbcon_context_try_acquire,nbcon_context_try_acquire,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,17,R12 !read_ok,False,batch-000
+object-0_10990.o,handle_irq_desc,handle_irq_desc,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,10,R12 !read_ok,False,batch-000
+object-0_11011.o,msi_device_domain_alloc_wired,msi_device_domain_alloc_wired,rejected,pointer_provenance,3,load_func_info,normal,0,False,True,True,-13,0,-13,5,20,R1 invalid mem access 'untrusted_ptr_or_null_',False,batch-000
+object-0_11021.o,srcu_barrier,srcu_barrier,rejected,pointer_provenance,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,16,R1 invalid mem access 'untrusted_ptr_or_null_',False,batch-000
+object-0_11154.o,bpf_event_output,bpf_event_output,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,185,R12 !read_ok,False,batch-000
+object-0_11433.o,vm_brk_flags,vm_brk_flags,verified,verified,2,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_11444.o,__get_vm_area_node,__get_vm_area_node,rejected,register_initialization,7,load_func_info,normal,0,False,True,True,-13,0,-13,5,16,R12 !read_ok,False,batch-000
+object-0_11500.o,vfs_mknod,vfs_mknod,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_12027.o,intel_pmu_save_and_restart_reload,intel_pmu_save_and_restart_reload,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,31,R12 !read_ok,False,batch-000
+object-0_12042.o,exc_debug_user,exc_debug_user,rejected,other,4,load_func_info,normal,0,False,True,True,-22,0,-22,5,110,invalid func unknown#2832,False,batch-000
+object-0_12162.o,bpf_tail_call_direct_fixup,bpf_tail_call_direct_fixup,rejected,memory_alignment,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,32,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8,False,batch-000
+object-0_12182.o,__local_bh_enable_ip,__local_bh_enable_ip,rejected,register_initialization,1,load_func_info,normal,0,False,False,True,-13,0,-13,5,10,R12 !read_ok,False,batch-000
+object-0_12229.o,__x64_sys_semctl,__x64_sys_semctl,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,45,R12 !read_ok,False,batch-000
+object-0_12763.o,__x64_sys_munlockall,__x64_sys_munlockall,verified,verified,2,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_12769.o,__x64_sys_mremap,__x64_sys_mremap,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,68,invalid func unknown#1000,False,batch-000
+object-0_12786.o,relocate_vma_down,relocate_vma_down,rejected,pointer_provenance,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,178,R1 invalid mem access 'mem_or_null',False,batch-000
+object-0_12917.o,iomap_write_begin,iomap_write_begin,rejected,offset_bounds,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,69,"R1 is ptr_folio_batch invalid variable offset: off=8, var_off=(0x0; 0x7f8)",False,batch-000
+object-0_13013.o,sg_miter_stop,sg_miter_stop,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,40,R12 !read_ok,False,batch-000
+object-0_13363.o,intel_pmu_arch_lbr_init,intel_pmu_arch_lbr_init,rejected,register_initialization,5,load_func_info,normal,0,False,True,True,-13,0,-13,5,48,R12 !read_ok,False,batch-000
+object-0_1349.o,amd_pmu_cpu_starting,amd_pmu_cpu_starting,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,52,R12 !read_ok,False,batch-000
+object-0_13545.o,current_work,current_work,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_13618.o,pull_dl_task,pull_dl_task,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,150,R12 !read_ok,False,batch-000
+object-0_13770.o,ring_buffer_lock_reserve,ring_buffer_lock_reserve,rejected,register_initialization,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,13,R12 !read_ok,False,batch-000
+object-0_14240.o,vfs_clone_file_range,vfs_clone_file_range,rejected,register_initialization,3,load_func_info,normal,0,False,True,True,-13,0,-13,5,93,R12 !read_ok,False,batch-000
+object-0_14613.o,pci_conf2_read,pci_conf2_read,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,66,R12 !read_ok,False,batch-000
+object-0_1471.o,unlock_ExtINT_logic,unlock_ExtINT_logic,rejected,register_initialization,4,load_func_info,normal,0,False,True,True,-13,0,-13,5,58,R12 !read_ok,False,batch-000
+object-0_14888.o,kthread_worker_fn,kthread_worker_fn,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_15004.o,irq_dispose_mapping,irq_dispose_mapping,rejected,memory_alignment,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,45,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8,False,batch-000
+object-0_15010.o,msi_device_domain_free_wired,msi_device_domain_free_wired,rejected,pointer_provenance,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,23,R1 invalid mem access 'untrusted_ptr_or_null_',False,batch-000
+object-0_15343.o,___perf_sw_event,___perf_sw_event,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,67,R12 !read_ok,False,batch-000
+object-0_15452.o,do_mseal,do_mseal,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_15509.o,d_lru_del,d_lru_del,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,20,R12 !read_ok,False,batch-000
+object-0_15574.o,pidfs_file_release,pidfs_file_release,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,15,R12 !read_ok,False,batch-000
+object-0_15619.o,eventfs_root_lookup,eventfs_root_lookup,rejected,pointer_provenance,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,28,R6 invalid mem access 'scalar',False,batch-000
+object-0_15946.o,pci_conf2_write,pci_conf2_write,rejected,register_initialization,1,load_func_info,normal,0,False,False,True,-13,0,-13,5,67,R12 !read_ok,False,batch-000
+object-0_1604.o,try_to_wake_up,try_to_wake_up,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,230,R12 !read_ok,False,batch-000
+object-0_16174.o,__cpuhp_remove_state_cpuslocked,__cpuhp_remove_state_cpuslocked,rejected,other,2,load_func_info,normal,0,False,True,True,-22,0,-22,5,205,scalar pointer offset -9223372036854775808 is not allowed,False,batch-000
+object-0_16175.o,cpuhp_report_idle_dead,cpuhp_report_idle_dead,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,17,R12 !read_ok,False,batch-000
+object-0_16224.o,set_kthread_struct,set_kthread_struct,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_16242.o,get_task_cred,get_task_cred,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,12,R12 !read_ok,False,batch-000
+object-0_16297.o,sched_update_asym_prefer_cpu,sched_update_asym_prefer_cpu,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,16,R12 !read_ok,False,batch-000
+object-0_16318.o,nbcon_context_can_proceed,nbcon_context_can_proceed,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,9,R12 !read_ok,False,batch-000
+object-0_16355.o,sync_rcu_exp_select_node_cpus,sync_rcu_exp_select_node_cpus,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,287,R12 !read_ok,False,batch-000
+object-0_1670.o,teardown_percpu_nmi,teardown_percpu_nmi,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,17,R12 !read_ok,False,batch-000
+object-0_1677.o,irq_domain_push_irq,irq_domain_push_irq,rejected,pointer_provenance,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,51,R1 invalid mem access 'untrusted_ptr_or_null_',False,batch-000
+object-0_1687.o,irq_matrix_assign_system,irq_matrix_assign_system,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,9,R12 !read_ok,False,batch-000
+object-0_1718.o,irqentry_nmi_enter,irqentry_nmi_enter,rejected,register_initialization,3,load_func_info,normal,0,False,True,True,-13,0,-13,5,46,R12 !read_ok,False,batch-000
+object-0_17393.o,e820__reallocate_tables,e820__reallocate_tables,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,6,R12 !read_ok,False,batch-000
+object-0_17410.o,copy_fpstate_to_sigframe,copy_fpstate_to_sigframe,rejected,other,2,load_func_info,normal,0,False,True,True,-22,0,-22,5,16,program of this type cannot use helper bpf_unspec#0,False,batch-000
+object-0_1755.o,tick_assert_timekeeping_handover,tick_assert_timekeeping_handover,rejected,register_initialization,1,load_func_info,normal,0,False,False,True,-13,0,-13,5,8,R12 !read_ok,False,batch-000
+object-0_17575.o,__put_cred,__put_cred,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_17579.o,current_is_async,current_is_async,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_1761.o,futex_wait_requeue_pi,futex_wait_requeue_pi,rejected,pointer_provenance,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,251,R1 invalid mem access 'scalar',False,batch-000
+object-0_17755.o,generic_exec_single,generic_exec_single,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,8,R12 !read_ok,False,batch-000
+object-0_17770.o,ring_buffer_discard_commit,ring_buffer_discard_commit,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,43,R12 !read_ok,False,batch-000
+object-0_18058.o,vm_mmap_pgoff,vm_mmap_pgoff,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_18085.o,fixup_user_fault,fixup_user_fault,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_1827.o,bpf_perf_event_output,bpf_perf_event_output,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,46,R12 !read_ok,False,batch-000
+object-0_18311.o,flush_end_io,flush_end_io,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,34,R12 !read_ok,False,batch-000
+object-0_18320.o,blk_mq_release,blk_mq_release,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,16,R12 !read_ok,False,batch-000
+object-0_19442.o,vfree_atomic,vfree_atomic,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,15,R12 !read_ok,False,batch-000
+object-0_19625.o,bio_alloc_irq_cache_splice,bio_alloc_irq_cache_splice,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,7,R12 !read_ok,False,batch-000
+object-0_20036.o,x86_fsbase_write_task,x86_fsbase_write_task,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_20107.o,nmi_shootdown_cpus,nmi_shootdown_cpus,rejected,register_initialization,1,load_func_info,normal,0,False,False,True,-13,0,-13,5,15,R12 !read_ok,False,batch-000
+object-0_20151.o,cpa_flush_all,cpa_flush_all,rejected,register_initialization,1,load_func_info,normal,0,False,False,True,-13,0,-13,5,13,R12 !read_ok,False,batch-000
+object-0_20368.o,dma_free_attrs,dma_free_attrs,rejected,register_initialization,2,load_func_info,normal,0,False,False,True,-13,0,-13,5,17,R12 !read_ok,False,batch-000
+object-0_20444.o,tracing_buffers_read,tracing_buffers_read,rejected,pointer_provenance,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,56,R1 invalid mem access 'ptr_or_null_',False,batch-000
+object-0_20971.o,blk_check_plugged,blk_check_plugged,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_21306.o,radix_tree_node_alloc,radix_tree_node_alloc,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,18,R12 !read_ok,False,batch-000
+object-0_21522.o,jbd2_journal_force_commit,jbd2_journal_force_commit,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_21767.o,netlink_release,netlink_release,rejected,register_initialization,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,18,R12 !read_ok,False,batch-000
+object-0_22305.o,sk_msg_alloc,sk_msg_alloc,rejected,offset_bounds,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,103,"R1 is ptr_sk_msg invalid variable offset: off=32, var_off=(0x0; 0x1fffffffe0)",False,batch-000
+object-0_22516.o,backing_file_splice_read,backing_file_splice_read,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_233.o,kthread_affine_node,kthread_affine_node,rejected,other,2,load_func_info,normal,0,False,True,True,-22,0,-22,5,136,scalar pointer offset -9223372036854775808 is not allowed,False,batch-000
+object-0_23764.o,ovl_copy_up_file,ovl_copy_up_file,verified,verified,2,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_23871.o,do_xdp_generic,do_xdp_generic,rejected,register_initialization,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,94,R12 !read_ok,False,batch-000
+object-0_23978.o,bpf_sk_storage_diag_put,bpf_sk_storage_diag_put,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,175,R12 !read_ok,False,batch-000
+object-0_23992.o,genlmsg_multicast_allns,genlmsg_multicast_allns,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,24,R12 !read_ok,False,batch-000
+object-0_24193.o,fanotify_handle_event,fanotify_handle_event,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,1131,R12 !read_ok,False,batch-000
+object-0_24204.o,__ext4_journal_start_reserved,__ext4_journal_start_reserved,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,43,R12 !read_ok,False,batch-000
+object-0_24324.o,ovl_link,ovl_link,rejected,pointer_provenance,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,42,R1 invalid mem access 'trusted_ptr_or_null_',False,batch-000
+object-0_24421.o,msg_zerocopy_realloc,msg_zerocopy_realloc,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,59,R12 !read_ok,False,batch-000
+object-0_24493.o,fib_notifier_net_exit,fib_notifier_net_exit,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,16,R12 !read_ok,False,batch-000
+object-0_25524.o,__sk_backlog_rcv,__sk_backlog_rcv,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_26195.o,xps_rxqs_store,xps_rxqs_store,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_26409.o,mem_cgroup_shrink_node,mem_cgroup_shrink_node,rejected,pointer_provenance,2,load_func_info,normal,0,False,True,True,-22,0,-22,5,69,math between trusted_ptr_ pointer and register with unbounded min value is not allowed,False,batch-000
+object-0_26476.o,ext4_mb_initialize_context,ext4_mb_initialize_context,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,103,R12 !read_ok,False,batch-000
+object-0_27307.o,netstat_show,netstat_show,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,20,R12 !read_ok,False,batch-000
+object-0_27383.o,inet_twsk_hashdance_schedule,inet_twsk_hashdance_schedule,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,34,R12 !read_ok,False,batch-000
+object-0_27646.o,ext4_fc_del,ext4_fc_del,rejected,memory_bounds,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,31,R8 is ptr_inode invalid negative access: off=-72,False,batch-000
+object-0_27652.o,jbd2_journal_file_inode,jbd2_journal_file_inode,rejected,register_initialization,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,0,R12 !read_ok,False,batch-000
+object-0_27680.o,ovl_override_creator_creds,ovl_override_creator_creds,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_27852.o,skb_mac_gso_segment,skb_mac_gso_segment,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,42,R12 !read_ok,False,batch-000
+object-0_28103.o,inotify_read,inotify_read,rejected,pointer_provenance,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,197,R2 invalid mem access 'scalar',False,batch-000
+object-0_28200.o,ext4_fc_mark_ineligible,ext4_fc_mark_ineligible,rejected,register_initialization,2,load_func_info,normal,0,False,True,True,-13,1,-13,5,194,R12 !read_ok,False,batch-000
+object-0_28477.o,ethtool_vzalloc_stats_array,ethtool_vzalloc_stats_array,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,11,R12 !read_ok,False,batch-000
+object-0_28875.o,sk_mc_loop,sk_mc_loop,rejected,register_initialization,1,load_func_info,normal,0,False,False,True,-13,0,-13,5,11,R12 !read_ok,False,batch-000
+object-0_2914.o,srcu_init_notifier_head,srcu_init_notifier_head,rejected,register_initialization,3,load_func_info,normal,0,False,True,True,-13,0,-13,5,113,R12 !read_ok,False,batch-000
+object-0_29151.o,cgroup_get_live,cgroup_get_live,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,20,R12 !read_ok,False,batch-000
+object-0_29158.o,cgroup_mkdir,cgroup_mkdir,rejected,pointer_provenance,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,238,R7 invalid mem access 'scalar',False,batch-000
+object-0_29231.o,__ext4_journal_start_sb,__ext4_journal_start_sb,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,13,R12 !read_ok,False,batch-000
+object-0_29318.o,__track_dentry_update,__track_dentry_update,rejected,memory_bounds,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,102,R8 is ptr_inode invalid negative access: off=-88,False,batch-000
+object-0_29426.o,sock_wfree,sock_wfree,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,23,R12 !read_ok,False,batch-000
+object-0_29513.o,dev_ioctl,dev_ioctl,rejected,register_initialization,3,load_func_info,normal,0,False,True,True,-13,0,-13,5,275,R12 !read_ok,False,batch-000
+object-0_29606.o,__inet_hash_connect,__inet_hash_connect,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,20,R12 !read_ok,False,batch-000
+object-0_29728.o,tag_mounts,tag_mounts,rejected,pointer_provenance,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,24,R1 invalid mem access 'untrusted_ptr_or_null_',False,batch-000
+object-0_29775.o,backing_file_splice_write,backing_file_splice_write,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,48,R12 !read_ok,False,batch-000
+object-0_2985.o,__wake_up_klogd,__wake_up_klogd,rejected,register_initialization,1,load_func_info,normal,0,False,False,True,-13,0,-13,5,28,R12 !read_ok,False,batch-000
+object-0_2997.o,generic_handle_domain_nmi,generic_handle_domain_nmi,rejected,register_initialization,1,load_func_info,normal,0,False,False,True,-13,0,-13,5,11,R12 !read_ok,False,batch-000
+object-0_30000.o,skb_attempt_defer_free,skb_attempt_defer_free,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,20,R12 !read_ok,False,batch-000
+object-0_30015.o,napi_complete_done,napi_complete_done,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,50,R12 !read_ok,False,batch-000
+object-0_30059.o,bpf_skb_set_tunnel_key,bpf_skb_set_tunnel_key,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,22,R12 !read_ok,False,batch-000
+object-0_3020.o,irq_matrix_assign,irq_matrix_assign,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,8,R12 !read_ok,False,batch-000
+object-0_30201.o,skb_udp_tunnel_segment,skb_udp_tunnel_segment,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,54,R12 !read_ok,False,batch-000
+object-0_312.o,down_read,down_read,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,12,R12 !read_ok,False,batch-000
+object-0_31659.o,exit_sem,exit_sem,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,31,R12 !read_ok,False,batch-000
+object-0_31660.o,__shm_close,__shm_close,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,24,R12 !read_ok,False,batch-000
+object-0_31769.o,aio_read_events,aio_read_events,rejected,pointer_provenance,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,33,R2 invalid mem access 'scalar',False,batch-000
+object-0_32341.o,__do_semtimedop,__do_semtimedop,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,137,R12 !read_ok,False,batch-000
+object-0_32455.o,madvise_vma_behavior,madvise_vma_behavior,rejected,pointer_provenance,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,923,R1 invalid mem access 'mem_or_null',False,batch-000
+object-0_3284.o,arena_vm_close,arena_vm_close,rejected,register_initialization,2,load_func_info,normal,0,False,True,True,-13,1,-13,5,177,R12 !read_ok,False,batch-000
+object-0_32876.o,ipc_kht_remove,ipc_kht_remove,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,18,R12 !read_ok,False,batch-000
+object-0_33007.o,do_semtimedop,do_semtimedop,rejected,program_context,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,75,program must be sleepable to call sleepable kfunc _copy_from_user,False,batch-000
+object-0_3341.o,event_sched_out,event_sched_out,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,9,R12 !read_ok,False,batch-000
+object-0_3362.o,filemap_add_folio,filemap_add_folio,rejected,register_initialization,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,27,R12 !read_ok,False,batch-000
+object-0_3499.o,kernel_execve,kernel_execve,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_3615.o,kernfs_remove_self,kernfs_remove_self,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,12,R12 !read_ok,False,batch-000
+object-0_363.o,synchronize_rcu_expedited,synchronize_rcu_expedited,rejected,other,2,load_func_info,normal,0,False,True,True,-22,0,-22,5,333,scalar pointer offset -9223372036854775808 is not allowed,False,batch-000
+object-0_3658.o,blk_mq_map_swqueue,blk_mq_map_swqueue,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,338,R12 !read_ok,False,batch-000
+object-0_4074.o,arch_install_hw_breakpoint,arch_install_hw_breakpoint,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,11,R12 !read_ok,False,batch-000
+object-0_4183.o,release_task,release_task,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,34,R12 !read_ok,False,batch-000
+object-0_4277.o,sched_init,sched_init,rejected,register_initialization,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,453,R12 !read_ok,False,batch-000
+object-0_4284.o,do_idle,do_idle,rejected,offset_bounds,8,load_func_info,normal,0,False,True,True,-13,0,-13,5,30,"R8 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",False,batch-000
+object-0_4332.o,irq_thread,irq_thread,rejected,memory_alignment,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,163,misaligned access off (0x0; 0xffffffffffffffff)+0 size 4,False,batch-000
+object-0_4361.o,rcu_barrier,rcu_barrier,rejected,other,2,load_func_info,normal,0,False,True,True,-22,0,-22,5,351,scalar pointer offset -9223372036854775808 is not allowed,False,batch-000
+object-0_448.o,__rb_inc_dec_mapped,__rb_inc_dec_mapped,rejected,pointer_provenance,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,20,R1 invalid mem access 'untrusted_ptr_or_null_',False,batch-000
+object-0_4714.o,lru_add,lru_add,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,20,R12 !read_ok,False,batch-000
+object-0_4723.o,check_move_unevictable_folios,check_move_unevictable_folios,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,106,R12 !read_ok,False,batch-000
+object-0_4725.o,try_to_free_pages,try_to_free_pages,rejected,pointer_provenance,3,load_func_info,normal,0,False,True,True,-13,0,-13,5,89,R8 invalid mem access 'scalar',False,batch-000
+object-0_4758.o,gup_fast_fallback,gup_fast_fallback,rejected,other,2,load_func_info,normal,0,False,True,True,-22,0,-22,5,41,invalid func unknown#1072,False,batch-000
+object-0_4772.o,special_mapping_mremap,special_mapping_mremap,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_4774.o,__x64_sys_mprotect,__x64_sys_mprotect,rejected,pointer_provenance,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,306,R1 invalid mem access 'mem_or_null',False,batch-000
+object-0_4791.o,do_brk_flags,do_brk_flags,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_4966.o,bioset_exit,bioset_exit,rejected,pointer_provenance,3,load_func_info,normal,0,False,True,True,-22,0,-22,5,66,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed,False,batch-000
+object-0_5355.o,__intel_pmu_enable_all,__intel_pmu_enable_all,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,60,R12 !read_ok,False,batch-000
+object-0_5409.o,native_calibrate_tsc,native_calibrate_tsc,rejected,register_initialization,1,load_func_info,normal,0,False,False,True,-13,0,-13,5,66,R12 !read_ok,False,batch-000
+object-0_5426.o,cpu_init,cpu_init,rejected,register_initialization,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,27,R12 !read_ok,False,batch-000
+object-0_5591.o,perf_trace_sched_switch,perf_trace_sched_switch,rejected,register_initialization,3,load_func_info,normal,0,False,True,True,-13,0,-13,5,22,R12 !read_ok,False,batch-000
+object-0_5640.o,__ww_mutex_lock,__ww_mutex_lock,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,36,R12 !read_ok,False,batch-000
+object-0_5647.o,rt_mutex_slowlock_block,rt_mutex_slowlock_block,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,57,scalar pointer offset -9223372036854775808 is not allowed,False,batch-000
+object-0_5690.o,exit_tasks_rcu_start,exit_tasks_rcu_start,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,33,R12 !read_ok,False,batch-000
+object-0_5827.o,bpf_perf_event_output_raw_tp,bpf_perf_event_output_raw_tp,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,36,R12 !read_ok,False,batch-000
+object-0_5905.o,bpf_percpu_hash_copy,bpf_percpu_hash_copy,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,19,R12 !read_ok,False,batch-000
+object-0_5908.o,__htab_map_lookup_and_delete_elem,__htab_map_lookup_and_delete_elem,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,56,R12 !read_ok,False,batch-000
+object-0_676.o,group_sched_out,group_sched_out,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,11,R12 !read_ok,False,batch-000
+object-0_6812.o,poking_init,poking_init,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_6868.o,do_sigaction,do_sigaction,rejected,offset_bounds,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,67,"R8 is ptr_sighand_struct invalid variable offset: off=0, var_off=(0x0; 0x3e0)",False,batch-000
+object-0_6975.o,down_read_killable,down_read_killable,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,13,R12 !read_ok,False,batch-000
+object-0_7017.o,irq_matrix_online,irq_matrix_online,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,6,R12 !read_ok,False,batch-000
+object-0_7088.o,get_futex_key,get_futex_key,rejected,pointer_provenance,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,46,R1 type=scalar expected=fp,False,batch-000
+object-0_7338.o,__perf_event_enable,__perf_event_enable,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,38,R12 !read_ok,False,batch-000
+object-0_7433.o,mlock_fixup,mlock_fixup,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_7510.o,send_sigio_to_task,send_sigio_to_task,rejected,register_initialization,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,18,R12 !read_ok,False,batch-000
+object-0_7515.o,dget_parent,dget_parent,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,12,R12 !read_ok,False,batch-000
+object-0_7540.o,grab_requested_root,grab_requested_root,rejected,memory_bounds,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,42,R8 is ptr_rb_node invalid negative access: off=-48,False,batch-000
+object-0_766.o,handle_mm_fault,handle_mm_fault,rejected,other,5,load_func_info,normal,0,False,True,True,-22,0,-22,5,111,invalid func unknown#3216,False,batch-000
+object-0_7764.o,acpi_os_read_memory,acpi_os_read_memory,rejected,register_initialization,7,load_func_info,normal,0,False,True,True,-13,0,-13,5,14,R12 !read_ok,False,batch-000
+object-0_8083.o,__xfd_enable_feature,__xfd_enable_feature,rejected,register_initialization,3,load_func_info,normal,0,False,True,True,-13,0,-13,5,89,R12 !read_ok,False,batch-000
+object-0_8136.o,kprobe_fault_handler,kprobe_fault_handler,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,40,R12 !read_ok,False,batch-000
+object-0_835.o,pipe_double_lock,pipe_double_lock,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_865.o,fd_install,fd_install,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,20,R12 !read_ok,False,batch-000
+object-0_8681.o,perf_mmap_rb,perf_mmap_rb,rejected,pointer_provenance,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,169,R1 invalid mem access 'untrusted_ptr_or_null_',False,batch-000
+object-0_8722.o,try_to_free_mem_cgroup_pages,try_to_free_mem_cgroup_pages,rejected,offset_bounds,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,114,"R2 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",False,batch-000
+object-0_8788.o,expand_downwards,expand_downwards,rejected,memory_bounds,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,153,R9 is ptr_list_head invalid negative access: off=-8,False,batch-000
+object-0_8919.o,iomap_iter,iomap_iter,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,10,R12 !read_ok,False,batch-000
+object-0_9350.o,update_pmu_cap,update_pmu_cap,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,178,R12 !read_ok,False,batch-000
+object-0_9437.o,apply_microcode_late,apply_microcode_late,rejected,register_initialization,1,load_func_info,normal,0,False,False,True,-13,0,-13,5,8,R12 !read_ok,False,batch-000
+object-0_9541.o,check_flush_dependency,check_flush_dependency,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,26,R12 !read_ok,False,batch-000
+object-0_9548.o,current_is_workqueue_rescuer,current_is_workqueue_rescuer,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_9589.o,__schedule,__schedule,rejected,register_initialization,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,62,R12 !read_ok,False,batch-000
+object-0_9639.o,down_read_interruptible,down_read_interruptible,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,13,R12 !read_ok,False,batch-000
+object-0_9689.o,__srcu_check_read_flavor,__srcu_check_read_flavor,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,12,R12 !read_ok,False,batch-000
+object-0_9714.o,unwind_deferred_request,unwind_deferred_request,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,62,R12 !read_ok,False,batch-000
+object-0_9910.o,bpf_lru_pop_free,bpf_lru_pop_free,rejected,register_initialization,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,10,R12 !read_ok,False,batch-000

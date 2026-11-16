@@ -1,0 +1,191 @@
+function,before,after,first_diagnostic
+amd_pmu_v2_handle_irq,rejected,rejected,R12 !read_ok
+fpu__init_system_xstate,rejected,rejected,R12 !read_ok
+bsp_init_amd,rejected,rejected,R12 !read_ok
+queue_work_node,rejected,rejected,R12 !read_ok
+wq_worker_running,rejected,rejected,R12 !read_ok
+devkmsg_read,rejected,rejected,R12 !read_ok
+nbcon_context_try_acquire,rejected,rejected,R12 !read_ok
+handle_irq_desc,rejected,rejected,R12 !read_ok
+msi_device_domain_alloc_wired,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+srcu_barrier,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+bpf_event_output,rejected,rejected,R12 !read_ok
+vm_brk_flags,rejected,verified,no terminating verifier diagnostic
+__get_vm_area_node,rejected,rejected,R12 !read_ok
+vfs_mknod,rejected,verified,no terminating verifier diagnostic
+intel_pmu_save_and_restart_reload,rejected,rejected,R12 !read_ok
+exc_debug_user,rejected,rejected,invalid func unknown#2832
+bpf_tail_call_direct_fixup,rejected,rejected,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8
+__local_bh_enable_ip,rejected,rejected,R12 !read_ok
+__x64_sys_semctl,rejected,rejected,R12 !read_ok
+__x64_sys_munlockall,rejected,verified,no terminating verifier diagnostic
+__x64_sys_mremap,rejected,rejected,invalid func unknown#1000
+relocate_vma_down,rejected,rejected,R1 invalid mem access 'mem_or_null'
+iomap_write_begin,rejected,rejected,"R1 is ptr_folio_batch invalid variable offset: off=8, var_off=(0x0; 0x7f8)"
+sg_miter_stop,rejected,rejected,R12 !read_ok
+intel_pmu_arch_lbr_init,rejected,rejected,R12 !read_ok
+amd_pmu_cpu_starting,rejected,rejected,R12 !read_ok
+current_work,rejected,verified,no terminating verifier diagnostic
+pull_dl_task,rejected,rejected,R12 !read_ok
+ring_buffer_lock_reserve,rejected,rejected,R12 !read_ok
+vfs_clone_file_range,rejected,rejected,R12 !read_ok
+pci_conf2_read,rejected,rejected,R12 !read_ok
+unlock_ExtINT_logic,rejected,rejected,R12 !read_ok
+kthread_worker_fn,rejected,verified,no terminating verifier diagnostic
+irq_dispose_mapping,rejected,rejected,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8
+msi_device_domain_free_wired,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+___perf_sw_event,rejected,rejected,R12 !read_ok
+do_mseal,rejected,verified,no terminating verifier diagnostic
+d_lru_del,rejected,rejected,R12 !read_ok
+pidfs_file_release,rejected,rejected,R12 !read_ok
+eventfs_root_lookup,rejected,rejected,R6 invalid mem access 'scalar'
+pci_conf2_write,rejected,rejected,R12 !read_ok
+try_to_wake_up,rejected,rejected,R12 !read_ok
+__cpuhp_remove_state_cpuslocked,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+cpuhp_report_idle_dead,rejected,rejected,R12 !read_ok
+set_kthread_struct,rejected,verified,no terminating verifier diagnostic
+get_task_cred,rejected,rejected,R12 !read_ok
+sched_update_asym_prefer_cpu,rejected,rejected,R12 !read_ok
+nbcon_context_can_proceed,rejected,rejected,R12 !read_ok
+sync_rcu_exp_select_node_cpus,rejected,rejected,R12 !read_ok
+teardown_percpu_nmi,rejected,rejected,R12 !read_ok
+irq_domain_push_irq,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+irq_matrix_assign_system,rejected,rejected,R12 !read_ok
+irqentry_nmi_enter,rejected,rejected,R12 !read_ok
+e820__reallocate_tables,rejected,rejected,R12 !read_ok
+copy_fpstate_to_sigframe,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+tick_assert_timekeeping_handover,rejected,rejected,R12 !read_ok
+__put_cred,rejected,verified,no terminating verifier diagnostic
+current_is_async,rejected,verified,no terminating verifier diagnostic
+futex_wait_requeue_pi,rejected,rejected,R1 invalid mem access 'scalar'
+generic_exec_single,rejected,rejected,R12 !read_ok
+ring_buffer_discard_commit,rejected,rejected,R12 !read_ok
+vm_mmap_pgoff,rejected,verified,no terminating verifier diagnostic
+fixup_user_fault,rejected,verified,no terminating verifier diagnostic
+bpf_perf_event_output,rejected,rejected,R12 !read_ok
+flush_end_io,rejected,rejected,R12 !read_ok
+blk_mq_release,rejected,rejected,R12 !read_ok
+vfree_atomic,rejected,rejected,R12 !read_ok
+bio_alloc_irq_cache_splice,rejected,rejected,R12 !read_ok
+x86_fsbase_write_task,rejected,verified,no terminating verifier diagnostic
+nmi_shootdown_cpus,rejected,rejected,R12 !read_ok
+cpa_flush_all,rejected,rejected,R12 !read_ok
+dma_free_attrs,rejected,rejected,R12 !read_ok
+tracing_buffers_read,rejected,rejected,R1 invalid mem access 'ptr_or_null_'
+blk_check_plugged,rejected,verified,no terminating verifier diagnostic
+radix_tree_node_alloc,rejected,rejected,R12 !read_ok
+jbd2_journal_force_commit,rejected,verified,no terminating verifier diagnostic
+netlink_release,rejected,rejected,R12 !read_ok
+sk_msg_alloc,rejected,rejected,"R1 is ptr_sk_msg invalid variable offset: off=32, var_off=(0x0; 0x1fffffffe0)"
+backing_file_splice_read,rejected,verified,no terminating verifier diagnostic
+kthread_affine_node,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+ovl_copy_up_file,rejected,verified,no terminating verifier diagnostic
+do_xdp_generic,rejected,rejected,R12 !read_ok
+bpf_sk_storage_diag_put,rejected,rejected,R12 !read_ok
+genlmsg_multicast_allns,rejected,rejected,R12 !read_ok
+fanotify_handle_event,rejected,rejected,R12 !read_ok
+__ext4_journal_start_reserved,rejected,rejected,R12 !read_ok
+ovl_link,rejected,rejected,R1 invalid mem access 'trusted_ptr_or_null_'
+msg_zerocopy_realloc,rejected,rejected,R12 !read_ok
+fib_notifier_net_exit,rejected,rejected,R12 !read_ok
+__sk_backlog_rcv,rejected,verified,no terminating verifier diagnostic
+xps_rxqs_store,rejected,verified,no terminating verifier diagnostic
+mem_cgroup_shrink_node,rejected,rejected,math between trusted_ptr_ pointer and register with unbounded min value is not allowed
+ext4_mb_initialize_context,rejected,rejected,R12 !read_ok
+netstat_show,rejected,rejected,R12 !read_ok
+inet_twsk_hashdance_schedule,rejected,rejected,R12 !read_ok
+ext4_fc_del,rejected,rejected,R8 is ptr_inode invalid negative access: off=-72
+jbd2_journal_file_inode,rejected,rejected,R12 !read_ok
+ovl_override_creator_creds,rejected,verified,no terminating verifier diagnostic
+skb_mac_gso_segment,rejected,rejected,R12 !read_ok
+inotify_read,rejected,rejected,R2 invalid mem access 'scalar'
+ext4_fc_mark_ineligible,rejected,rejected,R12 !read_ok
+ethtool_vzalloc_stats_array,rejected,rejected,R12 !read_ok
+sk_mc_loop,rejected,rejected,R12 !read_ok
+srcu_init_notifier_head,rejected,rejected,R12 !read_ok
+cgroup_get_live,rejected,rejected,R12 !read_ok
+cgroup_mkdir,rejected,rejected,R7 invalid mem access 'scalar'
+__ext4_journal_start_sb,rejected,rejected,R12 !read_ok
+__track_dentry_update,rejected,rejected,R8 is ptr_inode invalid negative access: off=-88
+sock_wfree,rejected,rejected,R12 !read_ok
+dev_ioctl,rejected,rejected,R12 !read_ok
+__inet_hash_connect,rejected,rejected,R12 !read_ok
+tag_mounts,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+backing_file_splice_write,rejected,rejected,R12 !read_ok
+__wake_up_klogd,rejected,rejected,R12 !read_ok
+generic_handle_domain_nmi,rejected,rejected,R12 !read_ok
+skb_attempt_defer_free,rejected,rejected,R12 !read_ok
+napi_complete_done,rejected,rejected,R12 !read_ok
+bpf_skb_set_tunnel_key,rejected,rejected,R12 !read_ok
+irq_matrix_assign,rejected,rejected,R12 !read_ok
+skb_udp_tunnel_segment,rejected,rejected,R12 !read_ok
+down_read,rejected,rejected,R12 !read_ok
+exit_sem,rejected,rejected,R12 !read_ok
+__shm_close,rejected,rejected,R12 !read_ok
+aio_read_events,rejected,rejected,R2 invalid mem access 'scalar'
+__do_semtimedop,rejected,rejected,R12 !read_ok
+madvise_vma_behavior,rejected,rejected,R1 invalid mem access 'mem_or_null'
+arena_vm_close,rejected,rejected,R12 !read_ok
+ipc_kht_remove,rejected,rejected,R12 !read_ok
+do_semtimedop,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+event_sched_out,rejected,rejected,R12 !read_ok
+filemap_add_folio,rejected,rejected,R12 !read_ok
+kernel_execve,rejected,verified,no terminating verifier diagnostic
+kernfs_remove_self,rejected,rejected,R12 !read_ok
+synchronize_rcu_expedited,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+blk_mq_map_swqueue,rejected,rejected,R12 !read_ok
+arch_install_hw_breakpoint,rejected,rejected,R12 !read_ok
+release_task,rejected,rejected,R12 !read_ok
+sched_init,rejected,rejected,R12 !read_ok
+do_idle,rejected,rejected,"R8 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+irq_thread,rejected,rejected,misaligned access off (0x0; 0xffffffffffffffff)+0 size 4
+rcu_barrier,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+__rb_inc_dec_mapped,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+lru_add,rejected,rejected,R12 !read_ok
+check_move_unevictable_folios,rejected,rejected,R12 !read_ok
+try_to_free_pages,rejected,rejected,R8 invalid mem access 'scalar'
+gup_fast_fallback,rejected,rejected,invalid func unknown#1072
+special_mapping_mremap,rejected,verified,no terminating verifier diagnostic
+__x64_sys_mprotect,rejected,rejected,R1 invalid mem access 'mem_or_null'
+do_brk_flags,rejected,verified,no terminating verifier diagnostic
+bioset_exit,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+__intel_pmu_enable_all,rejected,rejected,R12 !read_ok
+native_calibrate_tsc,rejected,rejected,R12 !read_ok
+cpu_init,rejected,rejected,R12 !read_ok
+perf_trace_sched_switch,rejected,rejected,R12 !read_ok
+__ww_mutex_lock,rejected,rejected,R12 !read_ok
+rt_mutex_slowlock_block,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+exit_tasks_rcu_start,rejected,rejected,R12 !read_ok
+bpf_perf_event_output_raw_tp,rejected,rejected,R12 !read_ok
+bpf_percpu_hash_copy,rejected,rejected,R12 !read_ok
+__htab_map_lookup_and_delete_elem,rejected,rejected,R12 !read_ok
+group_sched_out,rejected,rejected,R12 !read_ok
+poking_init,rejected,verified,no terminating verifier diagnostic
+do_sigaction,rejected,rejected,"R8 is ptr_sighand_struct invalid variable offset: off=0, var_off=(0x0; 0x3e0)"
+down_read_killable,rejected,rejected,R12 !read_ok
+irq_matrix_online,rejected,rejected,R12 !read_ok
+get_futex_key,rejected,rejected,R1 type=scalar expected=fp
+__perf_event_enable,rejected,rejected,R12 !read_ok
+mlock_fixup,rejected,verified,no terminating verifier diagnostic
+send_sigio_to_task,rejected,rejected,R12 !read_ok
+dget_parent,rejected,rejected,R12 !read_ok
+grab_requested_root,rejected,rejected,R8 is ptr_rb_node invalid negative access: off=-48
+handle_mm_fault,rejected,rejected,invalid func unknown#3216
+acpi_os_read_memory,rejected,rejected,R12 !read_ok
+__xfd_enable_feature,rejected,rejected,R12 !read_ok
+kprobe_fault_handler,rejected,rejected,R12 !read_ok
+pipe_double_lock,rejected,verified,no terminating verifier diagnostic
+fd_install,rejected,rejected,R12 !read_ok
+perf_mmap_rb,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+try_to_free_mem_cgroup_pages,rejected,rejected,"R2 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+expand_downwards,rejected,rejected,R9 is ptr_list_head invalid negative access: off=-8
+iomap_iter,rejected,rejected,R12 !read_ok
+update_pmu_cap,rejected,rejected,R12 !read_ok
+apply_microcode_late,rejected,rejected,R12 !read_ok
+check_flush_dependency,rejected,rejected,R12 !read_ok
+current_is_workqueue_rescuer,rejected,verified,no terminating verifier diagnostic
+__schedule,rejected,rejected,R12 !read_ok
+down_read_interruptible,rejected,rejected,R12 !read_ok
+__srcu_check_read_flavor,rejected,rejected,R12 !read_ok
+unwind_deferred_request,rejected,rejected,R12 !read_ok
+bpf_lru_pop_free,rejected,rejected,R12 !read_ok
