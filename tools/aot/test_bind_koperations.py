@@ -54,6 +54,33 @@ def test_rebound_operation_exports_and_executes(request, tmp_path, *, target_btf
     original = emit_calls(tmp_path, 'guest-root', target_btf)
     (output/'declared-register-contract.btf').write_bytes((tmp_path/'load.bc.btf').read_bytes())
     (output/'source-contract.ll').write_bytes((tmp_path/'load.bc').read_bytes())
+    # Same source and backend: quantify the contract's own emitted fixture,
+    # separately from census/import/export and the executed root below.
+    from runtime.link.pipeline import emit
+    from concurrent.futures import ThreadPoolExecutor
+    baseline = tmp_path/'default-contract'
+    baseline.mkdir()
+    emit_calls(baseline, 'guest-root-default')
+    def body(item):
+        label,folder=item
+        obj=output/(label+'-body.o')
+        emit(folder,folder/'load.bc',obj,codegen=compiler)
+        image=ELF(obj,machine=247)
+        name,section,start,size=next(row[1:] for row in image.functions() if row[1]=='bound_count')
+        code=image.sections[section].data[start:start+size]
+        insns=[];index=0
+        while index<len(code):
+            insn=struct.unpack_from('<BBhi',code,index);insns.append(insn)
+            index+=16 if insn[0]==0x18 else 8
+        return dict(contract=label,bpf_slots=len(code)//8,instructions=len(insns),
+                    moves=sum(op&7 in (4,7) and op&0xf0==0xb0 for op,_,_,_ in insns),
+                    frame_stores=sum(op&7 in (2,3) and regs&15==10 for op,regs,_,_ in insns),
+                    frame_loads=sum(op&7==1 and regs>>4==10 for op,regs,_,_ in insns))
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        bodies=list(pool.map(body,(('default',baseline),('declared',tmp_path))))
+    with (output/'bodies.csv').open('w',newline='') as stream:
+        writer=csv.DictWriter(stream,fieldnames=list(bodies[0]),lineterminator='\n')
+        writer.writeheader();writer.writerows(bodies)
     provider = tmp_path/'provider'
     provider.mkdir()
     emit_calls(provider, 'guest-provider')

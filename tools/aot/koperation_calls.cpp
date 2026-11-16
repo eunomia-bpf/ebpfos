@@ -64,10 +64,12 @@ int main(int argc,char **argv){
   llvm::SmallVector<llvm::Value *> args;if(guest && !provider)args.push_back(f.getArg(0));
   auto *value=koperation_data::emitKoperation(b,id,payload,args,64);
   if(provider){b.CreateRet(b.getInt64(0));++index;continue;}
-  if(mode=="guest-root") {
-   auto *call=llvm::cast<llvm::CallInst>(value);
-   assert(llvm::cast<llvm::InlineAsm>(call->getCalledOperand())->getConstraintString()==
-      "={r0},{r1},~{r2},~{r3},~{memory}");
+  if(mode.starts_with("guest-root")) {
+   if(mode=="guest-root") {
+    auto *call=llvm::cast<llvm::CallInst>(value);
+    assert(llvm::cast<llvm::InlineAsm>(call->getCalledOperand())->getConstraintString()==
+       "={r0},{r1},~{r2},~{r3},~{memory}");
+   }
    value=b.CreateAdd(value,args[0]);
    value=b.CreateAdd(value,b.CreateCall(module->getOrInsertFunction(
       "bound_helper",llvm::FunctionType::get(b.getInt64Ty(),false))));
