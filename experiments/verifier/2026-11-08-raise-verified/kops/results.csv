@@ -286,3 +286,7 @@ fa4c32bac,will-819,retained_Source815_target_binding,,,,,,,547,PASSexistingLLVMp
 fa4c32bac,will-821,instruction_preservation_controls,,,,,,,7,PASS39driverchecks;compiled40byteskept;ordinary16of40;ordinaryhelperR12stillclobberedwithactualEACCESdiagnostic
 fa4c32bac,will-821,flags_controls,11,6,6,5,0,0,6,PASSall11expectednormalverdicts
 fa4c32bac,will-821,percpu_rmw_controls,10,6,6,4,0,0,9,PASSall10expectednormalverdicts
+fa4c32bac,will-822,census_speed_host_controls,,,,,,,30,FAILoldfiveentryfixturelength;interruptpersistencePASS;budgetforkrecoveryPASS;rawretained
+fa4c32bac,will-823,census_speed_batch011,,,,,,,,NOTSTARTEDdependency822failed;workerlogabsent
+fa4c32bac,will-824,census_speed_host_controls,,,,,,,13,PASS2existingtestnodes;budgetclassification;simultaneousworkerstops;checkpointsurvivesinterrupt
+fa4c32bac,will-825,census_speed_batch011_60cpu,64,32,45,17,2,0,131,FAILnoOOMcondition;4OOMkills8logmarkers;all32referenceverifiedheld;64rowscomplete;defaultsunchanged

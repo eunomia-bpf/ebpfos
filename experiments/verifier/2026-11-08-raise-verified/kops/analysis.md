@@ -3870,3 +3870,41 @@ verified and four rejected. These are scoped controls, not whole-definition
 or whole-configuration counts. The 190-definition comparison 820 is still
 running; its active-load serial records are retained and no final result
 or repair increment is inferred from partial progress.
+
+### Census scheduling budget and durable batch rows
+
+The coordinator's November 16 07:39 task prioritizes a complete, affordable
+census on one unchanged Native base. Native remains fa4c32bac for this work.
+Future KOPS Native rebuilds are queued after VERIFIED's census job. The six
+measurement definitions are unchanged.
+
+The shared offline loader now measures each verify-only object's own CPU
+usage, excluding time waiting for another load's verifier lock. Crossing the
+stated budget stops that worker, records budget_exceeded without a verified
+or rejected verdict, and continues the plan without retrying that budgeted
+load. Ordinary image-path loading and the kernel verifier are unchanged.
+The census parent atomically checkpoints actual entry rows and progress as
+each batch finishes; an interrupted first batch does not publish a final
+measurement receipt. Completed batch receipts include the kernel-image path,
+mtime and size, without custom digests; superseded guest rows stay preserved
+and are not reused for a new guest identity.
+
+822 passed the interruption/persistence control but exposed an outdated
+five-entry fixture list after adding the sixth budget sample; 823 never
+started because that dependency failed. c8f833a513 fixes the fixture and keeps
+superseded rows separate. 824 passes both existing focused test nodes in
+13 seconds, including the real fork/reaper's two simultaneous CPU-budget
+stops followed by successful queue-tail loads. These are host diagnostics.
+
+825 is the real 4 GiB, default-load-concurrency control on batch-011's retained
+64-entry throughput plan, using the current prepared objects and Native fa4.
+In 131 seconds it returns all 64 rows: 45 verified, 17 rejected, two worker-loss
+rows. Every one of the reference's 32 accepted entries remains accepted.
+Four OOM kills occur before the 60-CPU-second budget; the original summary's
+8 oom_events counted both the invocation and kill markers, and stays retained
+as generated. The reporter now counts each pair once. This control fails the
+no-OOM condition, so the 6 GiB/four-load census defaults remain unchanged.
+Its slowest accepted load takes 0.015887 wall seconds. The next control keeps
+this exact Native/input/concurrency setup, uses a one-CPU-second budget, and
+requires all 45 currently accepted entries to remain accepted. No definition
+or verifier limit changes between these controls.
