@@ -3988,3 +3988,35 @@ not a direct per-load CPU sample, for its slow accepted entry. The runtime
 comment and budget rationale now use that precise unit. The full-census
 60-CPU-second limit is conservative; the small control provides no evidence
 that a one-CPU-second limit covers the entire accepted distribution.
+
+## Source-declared invocation register contracts, 2026-11-16
+
+USECASE's shared compiler now consumes function BTF declarations named
+`bpf_kop_preserved_regs`, retaining operation names across numeric rebinding.
+The remaining question is which production descriptor classes can supply
+those declarations from their static native/proof invocation contract.
+Kernel a7f4337b7 annotates existing declarations and family macros; it changes
+no native emission, proof instruction, verifier rule or runtime instruction.
+The compiler consumes this source metadata before compilation. A verifier
+result never supplies the metadata or rewrites an emitted definition.
+
+| Invocation class | Declared preserved registers among r1–r5 | Explicit scratch excluded |
+| --- | --- | --- |
+| Current-task and ordinary/per-CPU loads | r1, r2, r3, r4, r5 | result r0 |
+| Per-CPU immediate/register stores | r1, r2, r3, r4, r5 | result r0; register stores also write r6 |
+| Per-CPU arithmetic and XADD | r1, r2, r4, r5 | r0, r3, r6 |
+| Per-CPU CMPXCHG | r1, r2 | r0, r3, r4, r5, r6, r7 |
+| TZCNT | r1, r4, r5 | r0 plus the proof's r2/r3 |
+
+The declarations deliberately describe the complete invocation, including
+explicit proof scratch writes, rather than copying the proof helper's larger
+preservation mask. Family macros cover their existing widths and area forms
+without a new operation list. This source step does not establish new
+instruction equivalence, grant memory authority or raise a verified count.
+
+The focused confirmation compiles the existing eight kernel object targets
+in the one shared build; it neither links nor replaces Native, prepared
+objects or the image. VERIFIED retains Native fa4c32bac throughout its census.
+The metadata reaches a running kernel only in a subsequent Native build,
+queued after that census, followed by the existing compiler/guest controls.
+Object compilation is a diagnostic, not an execution result.
