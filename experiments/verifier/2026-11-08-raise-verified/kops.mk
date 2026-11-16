@@ -330,9 +330,10 @@ kops-linked-operation-inputs:
 .PHONY: kops-repair-linked-inputs
 .PHONY: kops-linked-model-observations
 kops-linked-model-observations:
-	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) \
+	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
 	  --linked-model-observations $(KOPS_LINKED_INPUTS) --family $(KOPS_FAMILY) \
 	  $(if $(KOPS_MODEL_ENTRY),--model-entry $(KOPS_MODEL_ENTRY)) \
+	  $(if $(KOPS_MODEL_LOAD_JOBS),--model-load-jobs $(KOPS_MODEL_LOAD_JOBS)) \
 	  --output $(RAW)/kops-linked-model-observations-$(KOPS_RUN)
 
 kops-repair-linked-inputs:
@@ -485,7 +486,7 @@ kops-family-dispositions:
 
 .PHONY: kops-fault-observations
 kops-fault-observations:
-	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) \
+	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
 	  --fault-observations $(KOPS_OPERATION_INPUTS) --output $(RAW)/kops-fault-observations-$(KOPS_RUN) \
 	  $(if $(KOPS_OPCODE_ONLY),--fault-fragment)
 
