@@ -640,8 +640,8 @@ def lea_relocation_contexts(inputs,output,jobs,model=None):
             code = text[insn.addr:insn.end_addr]
             template = (len(code)==7 and code[0] in (0x48,0x4c) and code[1]==0x8d and code[2]&0xc7==5)
             destination = ((code[2]>>3)&7) | ((code[0]&4)<<1) if template else ''
-            relocations = [entry for entry in entries if entry[0]==insn.addr+3]
-            context,target,object_offset,size,flags,contents = 'PC-relative','', '', '', '', []
+            relocations = [entry for entry in entries if entry[0]==insn.addr+3] if template else []
+            context,target,object_offset,size,flags,contents = ('PC-relative' if template else 'outside-template'),'', '', '', '', []
             for offset,info,addend in relocations:
                 symbol = image.symbols[info>>32]
                 section = image.symbol_sections[info>>32]
