@@ -1,0 +1,3 @@
+job,image,requested_update_rate_hz,interference_seconds,all_eight_statuses_zero,observed_position,reported_state_rates_hz,max_reported_delivery_gap_ms,max_logged_loop_overrun_ms,lost_state_messages,postgres_tps,postgres_p99_ms,guest_steal_fraction,host_load1_max,aggregate_host_vcpu_runqueue_wait_ms,scheduler_covered_span_seconds,last_scheduler_sample_readable,raw
+1127,native,1000,10,true,1.0,[],,22.765544,1,6013.892342,14.117,0,5.49,924.209652,15.031317209,true,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-isolation-1khz-ros2/pilot-native
+1128,aot,1000,10,true,1.0,"[968.323, 964.762]",18,8.582475,1,4374.362172,18.018,0,6.81,913.200705,14.934699859,false,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-isolation-1khz-ros2/pilot-aot

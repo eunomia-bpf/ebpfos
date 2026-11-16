@@ -1,0 +1,3 @@
+cycle,image,requested_seconds,minimum_thread_cycles,mean_thread_average_us,observed_max_latency_us,postgres_tps,postgres_p99_ms,image_bytes,image_mtime_ns,requested_hz,requested_high_res_timers,requested_preempt_lazy,actual_vcpu_host_cpus,guest_steal_fraction,host_load1_max,host_vcpu_runqueue_wait_ms,raw
+0,aot,60,59029,19.4675,4719,4876.608842,14.836,6566912,1794817713816019509,1000,y,y,"[[0], [1], [2], [3]]",0.0,5.93,3672.483309,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-isolation-1khz-trace/00-aot
+0,native,60,59049,18.5925,5934,5322.818057,13.759,5014528,1794811815907201255,1000,y,y,"[[0], [1], [2], [3]]",0.0,5.41,3657.760642,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-isolation-1khz-trace/00-native

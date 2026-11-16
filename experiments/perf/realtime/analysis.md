@@ -473,3 +473,94 @@ kernel-path attribution; a frozen trace may still have stopped after an
 already delayed guest resumed. Existing queued trace and ROS 2 diagnostics
 consume this same recorder. Their results and the fresh ten pairs remain
 pending the isolation output, so the earlier ratio 2.259116 is unchanged.
+
+## Restored isolation image: trace and ROS 2 diagnostics, November 16
+
+Question: after the one isolation image is restored, what timing and kernel
+path evidence survives an event-traced control-loop run, and does the standard
+ROS 2 control application complete its real dataflow under the existing load?
+The producer 1125 succeeds at 08:29:49 UTC after 5424 seconds in boot. Its
+recorded pipeline starts at parent639a1d2642/kernel8630c440b1; the shared
+checkout advances before its final workload comparison. The raw boot comparison
+at raw/measure-20261116T082849Z/boot/comparison.csv matches the declared outputs.
+This report claims no coverage total and no isolated compiler delta.
+
+The retained requested configuration has HZ1000, HIGH_RES_TIMERS=y,
+PREEMPT_LAZY=y and EBPFOS_AUTOBIND=y. Native is5,014,528 bytes, modified at
+1794811815907201255 ns; AOT is6,566,912 bytes, modified at1794817713816019509 ns.
+Trace arms retain those exact selected attributes and individual vCPU mappings
+0–3. Both clock readbacks are TSC. All use the existing four-vCPU,4GiB guest,
+control periods, FIFO priorities and load settings. The installed image now
+matches the isolation configuration; the preceding minimal image is replaced.
+
+Job1126 runs 08:29:49–08:32:50 as one separate event-traced pair, at recorded
+parent9f43319168/kernel8630c440b1. Its cyclictest/stress statuses are zero and
+PostgreSQL parses. Neither arm reaches the existing10,000us trace-stop threshold.
+
+| Instrumented arm | Observed cyclic maximum, us | Minimum thread cycles | Largest retained wakeup-to-run, us | Largest retained timer deadline delay, us | Host load1 maximum | Sum of vCPU runqueue waits, ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Native | 5934 | 59049 | 9 | 182.599 | 5.41 | 3657.760642 |
+| Compiled | 4719 | 59029 | 12 | 21.077 | 5.93 | 3672.483309 |
+
+The observed maximum gap is-1215us and ratio0.7952477; PostgreSQL's diagnostic
+throughput cost ratio is1.0914999. This one instrumented pair is neither the
+new ten-pair result nor evidence that an optimization lowered worst-case
+latency. Summed host waits cover about65.13 seconds across four threads and
+cannot be subtracted from one cyclic maximum. Guest steal is zero in both
+arms; host waits are nevertheless positive. Visible process/queue snapshots,
+CPU pressure and per-CPU counters remain with every arm. Host exclusivity is
+unestablished, including workloads hidden by the process namespace.
+
+The finite rings retain236,483 of15,866,464 written Native events and209,058
+of15,162,863 compiled events. The respective per-CPU ring-overrun sums are
+15,629,981 and14,953,805; dropped-event fields are zero, which does not undo
+ring overwrite. Oldest retained events are around65.38–66.30 seconds for
+Native and65.66–66.37 for compiled, leaving only a short tail of the run.
+Consequently the full5934/4719us maxima lack causal trace records.
+
+The largest retained wakeup-to-run and largest retained timer deadline delay
+are different samples. b4c1fddfe0 extends the existing streaming parser to
+retain both separately; postprocessing job1131 reprocesses the original raw
+traces in parallel on host CPUs4–23, without another guest, in three seconds.
+Original latency-context.json files remain; added latency-context-deadline.json
+files retain the separate samples. No workload or trace setting changed.
+
+At the largest retained Native deadline delay (182.599us), the interrupted
+context is pgbench on CPU2; expiry is hrtimer_wakeup, followed by a6us
+wakeup-to-run interval. Its stack includes hrtimer_interrupt,
+__hrtimer_run_queues, hrtimer_wakeup, try_to_wake_up and ttwu_do_activate.
+The compiled sample (21.077us, then10us to run) interrupts stress-ng-cpu on
+CPU1 and follows the same named timer/wakeup path, with retained
+.__bpf_native_hrtimer_interrupt_0_1 and
+.__bpf_native_try_to_wake_up_0_1 aliases. These are literal observed stack
+samples in the retained window, not attribution of the full-run maxima.
+Trace-event/stack collection itself adds work. latency-trace-20261116.csv
+and arms-trace-20261116.csv retain the extracts and image attributes.
+
+Jobs1127/1128 then run the unchanged ROS 2 simulated-hardware diagnostic with
+ten-second stress-ng/PostgreSQL interference. Both activate joint-state and
+forward-position controllers, accept the command and observe position1.0;
+all eight collected process/command statuses are zero. Both report one lost
+state message. The completed dataflow remains distinct from a1kHz deadline
+claim or physical robot execution.
+
+| ROS 2 arm | Reported delivery rates, Hz | Maximum reported delivery gap, ms | Maximum logged loop period, ms | PostgreSQL TPS / p99 ms |
+| --- | --- | ---: | ---: | --- |
+| Native | Unobserved in four-second observer window | Unobserved | 22.765544 | 6013.892342 / 14.117 |
+| Compiled | 968.323, 964.762 | 18 | 8.582475 | 4374.362172 / 18.018 |
+
+Native frequency.txt contains only a discovery warning that the topic does
+not yet appear published; its missing rate stays missing, despite successful
+earlier position output. It is not zero Hz or a measured deadline failure.
+ROS delivery rates include middleware/observer effects; throttled loop logs
+include startup. Their maxima are not worst control-loop bounds or a paired
+improvement. ROS host steal is zero; summed vCPU waits are924.209652ms over a
+15.031317s Native span and913.200705ms over a14.934700s readable compiled span
+whose final sample is unavailable. ros2-load-20261116.csv retains these limits.
+
+Conclusion: restoration, an instrumented timer/wakeup path sample and real
+ROS control dataflow are observed on the isolation configuration. The trace
+lost older events, and the Native delivery-rate observation is incomplete.
+The uninstrumented ten-pair host-contention cohort1129 and application
+cohort1130 are already queued/running on this same installed image; their
+completed results, not these short diagnostics, supply the next ratios.
