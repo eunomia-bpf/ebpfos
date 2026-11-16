@@ -3920,15 +3920,18 @@ The three over-budget definitions carry explicit non-verdict rows rather
 than rejection or admission labels. Generated completeness receipts for both
 trials are published, with every failed raw attempt retained.
 
-The validated census defaults are therefore 4,096 MiB, load concurrency zero
-(the loader selects online CPUs subject to its existing memory clamp), and
-one CPU second per load. The same default reaches the census CLI, transport
-and guest driver. Measurements' six definitions remain unchanged. The next
-formal census belongs to VERIFIED, with one package and unchanged Native fa4
-throughout; every future KOPS Native rebuild depends on that census job.
-VERIFIED's already-started 826 parsed the earlier defaults, so it must use a
-fresh make with the validated parameters before its census phase. KOPS has
-handed over that concrete adjustment and performs no Native/prepared write.
+These validate only the short control's 4,096 MiB, automatic load concurrency
+and one-CPU-second parameters. ec5ed89a1b also applied them as census defaults;
+VERIFIED's later full-corpus timing evidence corrects that generalization:
+among 10,819 accepted loads, one used 22.0 CPU seconds, and none exceeded 30.
+The 64-entry control does not cover that tail. Full censuses therefore use
+6,144 MiB, four loads and 60 CPU seconds; short controls independently use
+4,096 MiB, automatic concurrency and one CPU second, always stated explicitly.
+The general CLI/transport/driver fallback is 60 seconds. Measurements' six
+definitions remain unchanged. VERIFIED owns one package and unchanged Native
+fa4 throughout its full census; every future KOPS Native rebuild depends on
+that census job. KOPS performs no Native/prepared write. Earlier requests to
+change 826 to the short-control parameters are withdrawn.
 
 828 confirms the final one-CPU-second default forwarding and both existing
 focused test nodes: two pass in 30.43 seconds. No further guest replay is

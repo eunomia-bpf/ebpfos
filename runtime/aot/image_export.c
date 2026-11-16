@@ -17,8 +17,13 @@ static FILE *progress;
  * emitted machine code from both, which no export otherwise keeps. */
 static bool dump_jited, dump_jited_pair;
 /* Offline verify-only scheduling budget; it never changes a program or the
- * kernel verifier's limits. Waiting for the verifier lock costs no CPU. */
-static unsigned load_cpu_seconds = 1;
+ * kernel verifier's limits. Waiting for the verifier lock costs no CPU.
+ * A verified definition used22.0CPU-seconds in the2026-11-15 census:
+ * 0of10819 verified loads exceeded30s; p990.08s over23002 loads. The32 loads
+ * past60s all ended refused or unfinished, the slowest reaching1021.7s.
+ * The64-entry short control does not cover that verified tail.
+ */
+static unsigned load_cpu_seconds = 60;
 
 /* CSV quoting preserves multiline verifier text without parsing it in C. */
 static void csv_text(FILE *file, const char *text)
@@ -135,16 +140,7 @@ static int join_part(FILE *output, const char *directory, const char *kind, size
  return error;
 }
 
-enum { EXPORT_MAX_WORKERS = 64, EXPORT_HUNG_SECONDS = 300,
-       /* A verified definition's own verification took at most 22.0 s in the
-        * 2026-11-15 census (0 of 10,819 verified loads over 30 s, p99 0.08 s
-        * over 23,002 loads); the 32 loads past 60 s all ended refused or
-        * unfinished, and each held gigabytes of verifier state while it
-        * starved the loads beside it, the slowest reaching 1,021.7 s. A load
-        * still working past the budget is stopped and reported in its own
-        * class: the verifier had not answered, so it is neither verified nor
-        * refused. */
-       EXPORT_LOAD_BUDGET_SECONDS = 60 };
+enum { EXPORT_MAX_WORKERS = 64, EXPORT_HUNG_SECONDS = 300 };
 
 /* Shared between the parent and its forked load workers. Each worker
  * publishes the object it is loading and when it started, so the parent can

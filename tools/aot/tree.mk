@@ -20,17 +20,19 @@
 # costs its check only.
 
 PYTHON ?= python3
-# The fa4 Native batch-011 short control (KOPS827, 2026-11-16) returned all64
-# rows at4GiB/default concurrency with45verified,16refused,3budget_exceeded,
-# zeroOOM and every45 prior admission retained. The60CPU-second trial OOMed;
-# a one-CPU-second scheduling budget finishes this control in12.59s. Budget
-# rows are non-verdicts, not verifier rejections. Historical unbounded6GiB
-# results and failures remain in docs/lessons/census-row-count-must-equal-plan.md.
-# Parallel guests are sized by census_export; each loader clamps its online
-# CPU default to its measured memory capacity. Measurement definitions stay.
-CENSUS_MEMORY_MIB ?= 4096
-CENSUS_LOAD_JOBS ?= 0
-CENSUS_LOAD_CPU_SECONDS ?= 1
+# Full-corpus evidence includes verified loads taking22CPU-seconds: the64-row
+# short control cannot justify a1-second census limit. Preserve that known
+# tail with6144MiB/4loads/60CPU-seconds (VERIFIED,2026-11-16). Parallel guests
+# remain bounded by census_export's memory capacity. Definitions unchanged.
+CENSUS_MEMORY_MIB ?= 6144
+CENSUS_LOAD_JOBS ?= 4
+CENSUS_LOAD_CPU_SECONDS ?= 60
+# KOPS827 validated ONLY its retained64-entry short control at4096/0/1:
+# 45verified,16refused,3budget_exceeded,zeroOOM,all45previousadmissionsheld.
+# Controls and full censuses state their own parameters independently.
+BATCH_MEMORY_MIB ?= 4096
+BATCH_LOAD_JOBS ?= 0
+BATCH_LOAD_CPU_SECONDS ?= 1
 JOBS ?= 16
 # The rung and its workload; the recipe depends on both (audit 2026-11-07 F28).
 # The tree's own recipe records the configuration it holds, and the measurement
@@ -379,8 +381,8 @@ verified-worker-controls:
 verified-batch-control: $(IN)/exporter/image_export
 	@test -n "$(CENSUS)" && test -n "$(BATCH)" || { echo "set CENSUS=<census dir> BATCH=<label>"; exit 2; }
 	$(PYTHON) -m tools.aot.batch_control --census $(CENSUS) --batch $(BATCH) \
-	  --memory-mib $(CENSUS_MEMORY_MIB) --load-jobs $(CENSUS_LOAD_JOBS) \
-	  --load-cpu-seconds $(CENSUS_LOAD_CPU_SECONDS) \
+	  --memory-mib $(BATCH_MEMORY_MIB) --load-jobs $(BATCH_LOAD_JOBS) \
+	  --load-cpu-seconds $(BATCH_LOAD_CPU_SECONDS) \
 	  $(if $(BATCH_PLAN),--plan $(BATCH_PLAN)) $(if $(BATCH_BASELINE),--baseline $(BATCH_BASELINE)) \
 	  --output $(RAW)/verified-batch-control-$(BATCH)-$$(date -u +%Y%m%dT%H%M%SZ)
 

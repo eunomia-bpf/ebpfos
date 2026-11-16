@@ -528,7 +528,7 @@ int main(void) {
     (tmp_path/'files.json').write_text(json.dumps(files))
     census_rc = [0]
     def census_guest(scratch, capture, image, supplied, launch, *args, **kwargs):
-        assert '/image_export --verify-only --load-cpu-seconds 1 /image.tsv' in launch
+        assert '/image_export --verify-only --load-cpu-seconds 60 /image.tsv' in launch
         raw = capture/'run/objects';raw.mkdir(parents=True)
         (raw.parent/'export.rc.gz').write_bytes(gzip.compress(b'%d\n' % census_rc[0]))
         table = io.StringIO()
