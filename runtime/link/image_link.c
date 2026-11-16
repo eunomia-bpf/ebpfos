@@ -975,17 +975,25 @@ int main(int argc, char **argv)
   entries[i].target_binding_attempted = true;
   int id = entries[i].target_id ?: btf__find_by_name_kind(types, entries[i].target, BTF_KIND_FUNC);
   if (id < 0) {
+   /* One unbound target is that definition's result, not the batch's: the
+    * receipt names its target_binding error and every other definition in
+    * the same piece still publishes. Ending the batch on it left a whole
+    * piece unlinked in 2026-11-15 (aot/batch-000-c00: 5 objects loaded,
+    * 4 published, 924 definitions with no publication at all). */
    fprintf(stderr, "native target %s: %s (%d)\n", entries[i].target, strerror(-id), id);
-   rc = entries[i].target_binding_error = id;goto done;
+   entries[i].target_binding_error = id;
+   continue;
   }
   const struct btf_type *type = btf__type_by_id(types, id);
   if (!type || !btf_is_func(type) || strcmp(entries[i].target, btf__name_by_offset(types, type->name_off))) {
-   rc = entries[i].target_binding_error = -EINVAL;goto done;
+   entries[i].target_binding_error = -EINVAL;
+   continue;
   }
   targets[i] = id;
   entries[i].target_id = id;
  }
- for (size_t i = 0; i < count; ++i) if (entries[i].fd >= 0 && !entries[i].table_only) {
+ for (size_t i = 0; i < count; ++i) if (entries[i].fd >= 0 && !entries[i].table_only &&
+                                         !entries[i].target_binding_error) {
   targets[linked_count] = targets[i];programs[linked_count++] = entries[i].fd;
  }
  rc = populate_image_tables(&operations, &operations_count);if (rc) goto done;

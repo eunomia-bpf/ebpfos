@@ -120,6 +120,9 @@ static unsigned member_tier(const struct function_member *member)
 static bool entry_bound(const struct entry *entry)
 {
  if (entry->fd < 0) return false;
+ /* A target the image's BTF could not bind has no publication of its own;
+  * the loader names its binding error and publishes its siblings. */
+ if (entry->target_binding_error) return false;
  if (!entry->table_only) return true;
  for (struct image_table *table = tables; table; table = table->next)
   for (size_t i = 0; table->fd >= 0 && i < table->count; ++i)

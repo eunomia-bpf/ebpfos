@@ -346,20 +346,29 @@ set -e
             assert function['copies'][0]['scope_record'] == scopes[function['function']]
     if outcome == 'failed-publication':
         binding = json.loads(read('binding.json'))
+        # One unbindable target is that definition's result, not the batch's:
+        # the other two programs still link and restore, and the receipt names
+        # the unbound target's own error (2026-11-15: a whole piece of 924
+        # definitions published nothing because one target was unbound).
         assert binding['returncode'] == -2, read('binding.stderr')
         assert read('binding.rc').strip() != '0'
-        assert binding['publication_attempted'] is False
+        assert binding['publication_attempted'] is True
         assert binding['publication_error'] == binding['restoration_error'] == 0
-        assert binding['linked_entries'] == binding['restored_entries'] == 0
+        assert binding['linked_entries'] == binding['restored_entries'] == 2
         assert sum(binding['loaded_programs'].values()) == 3
         assert binding['pipeline_bugs'] == 0
         loaded = {f['function']: f['copies'][0]['load'] for f in binding['functions'] if 'load' in f['copies'][0]}
         assert loaded['entry_target_a']['target_binding'] == dict(error=0)
         assert loaded['entry_target_b']['target_binding'] == dict(error=-2)
         assert loaded['retired_init']['target_binding'] is None
-        for load in loaded.values():
+        for name, load in loaded.items():
             assert load['program_id'] > 0
-            assert load['publication'] is None
+            if name == 'entry_target_b':
+                # Unbound: no publication of its own; its error says why.
+                assert load['publication'] is None
+            else:
+                assert load['publication']['mechanism'] == 'entry_link'
+                assert load['publication']['published'] is True
         assert result['publication_attempted'] is True
         assert result['publication_error'] < 0
         assert read('owner.rc').strip() != '0', read('owner.stderr')
