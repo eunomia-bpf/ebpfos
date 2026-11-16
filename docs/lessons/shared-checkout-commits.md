@@ -737,3 +737,15 @@ This uses the single checkout without a script copy. The existing rung control
 feeds the real script followed by an incomplete tail and exercises both a
 successful step and a step returning 7. Completed target receipts remain valid
 when reporting a separate trailing orchestration error.
+
+## The shared index can change between add and commit (2026-11-16)
+
+USECASE explicitly added two real-time report files, then ordinary `git commit`
+captured another lane's 158 already-staged archive moves as well. Published
+`d2bc86e465` contains the two report files and those byte-preserving R100
+renames. Staging explicit paths does not restrict what ordinary commit takes
+from the shared index. The owning lanes were told the exact commit; the moves
+remain committed, with no revert or duplicate archival operation. For later
+owned changes in this session, `git commit --only -- <explicit own paths>`
+keeps unrelated staged paths outside that commit. This is a response to the
+observed shared-index race, not a new automated gate or classification rule.
