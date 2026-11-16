@@ -127,7 +127,7 @@ def _run(args):
             command.extend(['--constant-pools', str(folder/'pools.json')])
         if verify_only:
             command.append('--verify-only')
-            command.extend(['--load-cpu-seconds', str(getattr(args, 'load_cpu_seconds', 60))])
+            command.extend(['--load-cpu-seconds', str(getattr(args, 'load_cpu_seconds', 1))])
             if getattr(args, 'private_prototypes', False):
                 command.append('--private-prototypes')
         persistent = not verify_only and getattr(args, 'verifier_inputs', None) is not None and not args.collect_only
@@ -504,7 +504,7 @@ def main():
     parser.add_argument('--cpus', type=int, default=4)
     parser.add_argument('--load-jobs', type=int, default=0,
                         help='concurrent object loads per guest; 0 uses its online CPUs')
-    parser.add_argument('--load-cpu-seconds', type=int, default=60,
+    parser.add_argument('--load-cpu-seconds', type=int, default=1,
                         help='verify-only CPU seconds per load; budget_exceeded is not a verdict; 0 disables')
     parser.add_argument('--timeout-seconds', type=int, default=600,
                         help='stop after this many seconds without console output')

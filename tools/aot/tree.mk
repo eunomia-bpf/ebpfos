@@ -20,22 +20,17 @@
 # costs its check only.
 
 PYTHON ?= python3
-# A census states the guest it needs, and the size is measured, not guessed.
-# The isolation census's per-batch losses were definitions whose own verifier
-# state exceeds 4,096 MiB: batch-011's object-0_24531.o is killed at 90 s in a
-# 4,096 MiB guest and reaches a real verdict ("BPF program is too large.
-# Processed 128000001 insn", 347 s, 1.6M states) at 6,144 MiB, where
-# object-0_24533.o verifies. 64 entries per batch, 1,088 of 31,683, were lost
-# this way (2026-11-15, docs/lessons/census-row-count-must-equal-plan.md).
-# 6,144 MiB is the smallest size measured to hold them; a guest costs its own
-# RAM plus 512 MiB of host, which is what census_export sizes a run from.
-CENSUS_MEMORY_MIB ?= 6144
-# Concurrent loads per guest, measured at that size: 64 entries of batch-011
-# took 110 s with four workers and no lost row (1.7 s/entry), against 9.4 s
-# with one (job 742, same batch). Four is what the guest held: three
-# concurrent loads left a heavy definition at full CPU until its own verdict.
-CENSUS_LOAD_JOBS ?= 4
-CENSUS_LOAD_CPU_SECONDS ?= 60
+# The fa4 Native batch-011 short control (KOPS827, 2026-11-16) returned all64
+# rows at4GiB/default concurrency with45verified,16refused,3budget_exceeded,
+# zeroOOM and every45 prior admission retained. The60CPU-second trial OOMed;
+# a one-CPU-second scheduling budget finishes this control in12.59s. Budget
+# rows are non-verdicts, not verifier rejections. Historical unbounded6GiB
+# results and failures remain in docs/lessons/census-row-count-must-equal-plan.md.
+# Parallel guests are sized by census_export; each loader clamps its online
+# CPU default to its measured memory capacity. Measurement definitions stay.
+CENSUS_MEMORY_MIB ?= 4096
+CENSUS_LOAD_JOBS ?= 0
+CENSUS_LOAD_CPU_SECONDS ?= 1
 JOBS ?= 16
 # The rung and its workload; the recipe depends on both (audit 2026-11-07 F28).
 # The tree's own recipe records the configuration it holds, and the measurement

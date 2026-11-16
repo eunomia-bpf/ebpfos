@@ -1,0 +1,19 @@
+{
+  "batch": "batch-011",
+  "planned": 64,
+  "load_rows": 64,
+  "missing": 0,
+  "tiers": {
+    "rejected": 17,
+    "verified": 45,
+    "pipeline_bug": 2
+  },
+  "loader_rc": 1,
+  "seconds": 130.99318851344287,
+  "memory_mib": 4096,
+  "load_jobs": 0,
+  "load_cpu_seconds": 60,
+  "oom_events": 8,
+  "baseline_verified": 32,
+  "lost_verified": []
+}

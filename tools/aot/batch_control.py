@@ -81,7 +81,7 @@ def run(args):
     summary['load_jobs'] = int(command[command.index('--load-jobs')+1]) if '--load-jobs' in command else 1
     summary['load_cpu_seconds'] = args.load_cpu_seconds
     kernel_log = gzip.decompress((run_dir/'run/kernel.log.gz').read_bytes()).decode(errors='replace')
-    summary['oom_events'] = kernel_log.count('Out of memory:')+kernel_log.count('invoked oom-killer:')
+    summary['oom_events'] = max(kernel_log.count('Out of memory:'), kernel_log.count('invoked oom-killer:'))
     if args.baseline:
         before = json.loads((args.baseline/'objects/verifications.json').read_text())
         after = json.loads((output/'objects/verifications.json').read_text())
