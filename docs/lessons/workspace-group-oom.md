@@ -241,3 +241,19 @@ incomplete. No memory guard or theorem was relaxed.
 Evidence: `raw/kops-ud2-model-source740-reference-thread-trace-20261116/threads.log`
 and `raw/kops-ud2-model-source740-reference-width8-20261116/threads.log` in the
 persistent tree, with [the scoped report and module table](../../experiments/verifier/2026-11-08-raise-verified/kops/analysis.md).
+
+## A declared queue budget can exceed the admitted budget (2026-11-16)
+
+Isolation producer 1109 requested 40 GiB, but the queue admitted only 11 GiB
+while earlier guests still occupied host memory. Its memory-limit.jsonl
+records 11,811,160,064 admitted bytes and aggregate PSS 11,813,038,080 bytes
+at termination during Source extraction, with aggregate_budget_exceeded=true
+and exit137. That is the queue's process-group limit, not evidence of a
+Workspace OOM or a compiler refusal. The requested size alone does not state
+what the job received. Raw request, receipt, partial products and memory log
+remain under queue/job-1109/trials/1794786696233613490 and its tree step path.
+
+When 55 GiB was available, incremental retry1125 reused the same persistent
+tree and config/boot targets. Its start record confirms the full requested
+40 GiB. The retry and dependent measurements remain pending; a larger admitted
+budget alone does not establish a successful rebuild. No output was removed.

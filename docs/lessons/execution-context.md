@@ -702,3 +702,22 @@ is retained separately; the final worker trace and rollback pass in KVM. This
 repairs test setup and supplies no verifier context proof.
 
 The [Native result lifetime control](../../experiments/v-linking/l9/native-return-lifetime/analysis.md) shows why an empty Native descriptor is not evidence that no code address escaped. A typed function-pointer result can remain in an object after the returning frame drains; the old descriptor retired and its provider unloaded. Reuse the existing BTF function-pointer resolver during code retirement. The corrected control keeps the private callback callable after rollback while its scalar peer retires. This conservative result-type rule supplies neither complete Native escape analysis nor automatic release on object close.
+
+## Operation ordinals belong to the running BTF graph (2026-11-16)
+
+CORE's AOT live loads rejected Native-prepared KOperation IDs that named
+unrelated types in the image's BTF. A same-version kernel and an existing
+operation name do not make numeric ordinals portable. The earlier will
+observation is in coordination.md (November 15, 00:36); the phobos recurrence
+and actual guest proof are in the [rebinding report](../../experiments/perf/attribution/analysis.md#koperation-identity-across-native-and-aot-btf-november-16).
+
+The compiler retains symbolic names in nonallocated object records and keeps
+them aligned with IDs after Native preparation. The final shared loader binds
+those names against the actual running graph. Descriptor-declared embedded
+payload IDs move with the call immediate; translating only the immediate is
+insufficient. The focused Native-prepared object uses 71262 on Native and
+36760 on AOT, with successful execution and clone on both. Removing its names
+retains Native execution and reproduces AOT EINVAL. Old objects without these
+records require an input refresh through the existing compiler; the loader
+cannot infer their names from foreign numbers. This is load relocation, not
+an execution-context relaxation, verifier permission or coverage result.
