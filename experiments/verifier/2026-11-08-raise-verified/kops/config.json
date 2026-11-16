@@ -97,6 +97,10 @@
     "register_dispatch_shared_job": 869,
     "register_dispatch_shared_source": "38ac8d03bc",
     "register_dispatch_shared_output": "raw/kops-register-observations-shared-register-dispatch-stack-aliases-20261116",
+    "register_dispatch_shared_status": "passed",
+    "register_bpf_execution_job": 870,
+    "register_bpf_execution_source": "7c3e72b591",
+    "register_bpf_execution_output": "raw/kops-register-observations-register-bpf-execution-20261116",
     "stack_lifetime_oracle_sources": [
       "kprog/formal/oracles/test_x86_mov_route_host.c",
       "kprog/formal/oracles/test_invocation_stack_host.c"
