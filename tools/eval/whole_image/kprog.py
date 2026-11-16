@@ -453,7 +453,7 @@ def run_operation_observer(tree,output,*,subject,workers=1,oracle_sources=()):
         raise RuntimeError(subject+' observation control failed: '+status)
 
 
-def register_observations(tree,output,jobs,*,stack_aliases=False):
+def register_observations(tree,output,jobs,*,stack_aliases=False,dispatch=False):
     """Compare the actual C register-width adapter with processor MOVs."""
     from tools.aot.export import csv_rows
     fidelity=fidelity_module()
@@ -472,6 +472,9 @@ def register_observations(tree,output,jobs,*,stack_aliases=False):
           '#define X86_SIM_ENABLE_STACK 1',f'#include "{PREFIX}/kprog/x86/x86_sim_local_bpf.h"',
           'extern uint64_t native_stack_base;',
           'struct kprog_code_relation {unsigned reg;uint64_t token;const unsigned char *address;};']
+    if dispatch:
+        code += ['unsigned long native_lab_entry_input(unsigned int kind) {',
+                 'return kind==NATIVE_LAB_INPUT_SP ? native_stack_base : 0;', '}']
     assembly=['.intel_syntax noprefix','.text']
     metadata=[]
     for index,(width,dst,src,dshift,sshift) in enumerate(forms):
@@ -495,7 +498,8 @@ def register_observations(tree,output,jobs,*,stack_aliases=False):
         assembly.append(wrapper.removesuffix('\nret')+'\ncld\nret')
         code += [f'extern void native_{index}(struct state *);',
                  f'static void sim_{index}(struct state *s) {{',
-                 'X86_SIM_L_DECLARE_STATE(); X86_SIM_L_DECLARE_STACK();',
+                 ('X86_SIM_ENTRY_RAW((void *)0);' if dispatch else
+                  'X86_SIM_L_DECLARE_STATE(); X86_SIM_L_DECLARE_STACK();'),
                  '__x86_native_stack_base=native_stack_base;']
         if stack_aliases:
             code += [f'__x86_{registers[reg]}.ptr=X86_SIM_L_STACK_PTR({offset}); '
@@ -504,16 +508,28 @@ def register_observations(tree,output,jobs,*,stack_aliases=False):
         else:
             code += [f'__x86_{reg}.ptr=(void *)(uintptr_t)s->r[{number}];'
                      for number,reg in enumerate(registers)]
-        code += [f'X86_SIM_L_WRITE_REG_WIDTH_SHIFT({dst},'
-                 f'X86_SIM_L_READ_REG_WIDTH_SHIFT({src},X86_WIDTH_{width},{sshift}),'
-                 f'X86_WIDTH_{width},{dshift});']
+        if dispatch:
+            flags=[('cf',0),('pf',2),('af',4),('zf',6),('sf',7),('of',11)]
+            code += [f'__x86_{flag}=(s->flags>>{bit})&1;' for flag,bit in flags]
+            code += ['__x86_xmm0_lo=s->vec[0]; __x86_xmm0_hi=s->vec[1];',
+                     f'X86_SIM_L_EXEC(X86_OP_MOV_REG,{dst},{src},X86_WIDTH_{width},'
+                     f'{(dshift<<8)|(sshift<<16)},0);']
+        else:
+            code += [f'X86_SIM_L_WRITE_REG_WIDTH_SHIFT({dst},'
+                     f'X86_SIM_L_READ_REG_WIDTH_SHIFT({src},X86_WIDTH_{width},{sshift}),'
+                     f'X86_WIDTH_{width},{dshift});']
         code += [f's->r[{number}]='+('(uintptr_t)__x86_rsp.ptr;' if reg=='rsp' else
                                     f'X86_SIM_L_READ_REG({number});')
                  for number,reg in enumerate(registers)]
+        if dispatch:
+            code += ['s->flags=(s->flags&~UINT64_C(0x8d5))|'+
+                     '|'.join(f'((uint64_t)__x86_{flag}<<{bit})' for flag,bit in flags)+';',
+                     's->vec[0]=__x86_xmm0_lo; s->vec[1]=__x86_xmm0_hi;']
         code.append('}')
         metadata.append(dict(form=index,width=width,destination=dst,source=src,
                              destination_shift=dshift,source_shift=sshift,native_bytes=list(octets),
                              entry_kind='stack-aliases' if stack_aliases else 'scalar',
+                             adapter_path='dispatcher' if dispatch else 'width-macros',
                              stack_offsets=offsets if stack_aliases else None))
     code += ['const struct form forms[] = {']
     code += [f'{{"","",native_{i},sim_{i},0,64,0,4,0,0}},' for i in range(len(forms))]
@@ -531,6 +547,7 @@ def register_observations(tree,output,jobs,*,stack_aliases=False):
     receipt=dict(forms=len(forms),workers=workers,cases=sum(int(row['cases']) for row in rows),
                  mismatches=sum(int(row['mismatches']) for row in rows),kprog_commit=COMMIT,
                  entry_kind='stack-aliases' if stack_aliases else 'scalar',
+                 adapter_path='dispatcher' if dispatch else 'width-macros',
                  scope='bounded processor/C-adapter comparison for scalar register writes; '
                        'all GPRs/flags/modeled XMM0/caller stack; SP is relative to the observed native base; '
                        'not an entry ABI, private-stack/helper-effect or whole-definition proof')
@@ -1390,6 +1407,7 @@ def main():
     parser.add_argument('--lea-boundary-kind', choices=['rip','self'], default='rip', help='canonical LEA addressing template for the hardware controls')
     parser.add_argument('--register-observations', action='store_true', help='processor/C-adapter controls for scalar widths, aliases and SP conversion')
     parser.add_argument('--register-stack-aliases', action='store_true', help='seed MOV inputs with actual native-SP offsets and private-arena STACK tags')
+    parser.add_argument('--register-dispatch', action='store_true', help='run the full MOV dispatcher, including provenance/SP routes and observed flags/vector state')
     parser.add_argument('--oracle-observations', type=Path, nargs='+', help='run existing upstream C oracle sources concurrently in the observation guest')
     parser.add_argument('--operation-family', type=Path, help='actual record inventory for a per-definition proof table')
     parser.add_argument('--proof-results', type=Path, help='retained complete kprog model load results')
@@ -1426,7 +1444,8 @@ def main():
             'bounded adapter/lifetime controls, not concrete entry or whole-definition refinement'),indent=2)+'\n')
         return
     if args.register_observations:
-        register_observations(args.tree,args.output,args.jobs,stack_aliases=args.register_stack_aliases)
+        register_observations(args.tree,args.output,args.jobs,stack_aliases=args.register_stack_aliases,
+                              dispatch=args.register_dispatch)
         return
     if args.ud2_observations:
         ud2_observations(args.tree,args.ud2_observations,args.output)
