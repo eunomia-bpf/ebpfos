@@ -1587,3 +1587,28 @@ the rebuilt kernel remains unestablished. CORE's actual composition still
 stands at one verified and three trusted components until its composed
 transaction is rerun. Existing paired workload ratios and the unachieved
 positive specialization threshold are unchanged.
+
+### Dependency recovery at 18:39 UTC
+
+The coordinator stopped 1222 to run census-only 1242 first. Both 1240 and
+1241 failed their dependencies without executing. CORE's replacement 1243
+started without a dependency while 1242 read the installed pair. USECASE
+listed its exact process tree, then sent SIGTERM only to supervisor PID
+523693 at 18:43:15. The runner reaped child session 523695; a fresh listing
+was empty. Installed Native/AOT image timestamps remained 10:21:41 and
+08:28:33 UTC. Partial build outputs and raw queue evidence remain.
+
+Its observed effective memory budget was 9 GiB from a declared 20 GiB, but
+exit 143 is the explicit supervisor signal above, not evidence that the
+link hit a memory limit. The earlier CORE note attributing it to RLIMIT_AS
+is corrected by this direct action record. The Native builder had reset
+inputs/link.json to its capture request before cancellation; installed image
+timestamps alone do not assert that every generated input stayed unchanged.
+
+Own replacement 1244 was stashed when CORE queued its serialized producer
+1245. Current order: census 1242, CORE producer 1245, USECASE controls 1246,
+then case-four application control 1249. The focused fixtures run before
+1246's boot confirmation and actual two-component normal loads. Own 1239
+and 1244 stay stashed; 1240/1241 remain failed. None should be revived in
+parallel with this chain. New raw action data is under
+raw/attribution/20261116-m10-dependency-recovery/producer-stop.json.

@@ -985,7 +985,7 @@ exit "$status"
     path.write_text(script)
     subprocess.run(['sh', '-n', path], check=True)
     manifest = dict(workloads={app: command for app, _, command in prepared},
-                    workload_parameters='existing 5-second warmups, 30-second wrk/pgbench, one million Redis operations',
+                    workload_parameters='existing 5-second warmups, 30-second wrk/pgbench, one million requests per Redis SET/GET test',
                     publication='server cgroup via existing image-link' if package else 'none; concurrent control',
                     package=str(package) if package else None,
                     scope_limit='No application request-boundary selection or per-file coexistence is established by this controller',

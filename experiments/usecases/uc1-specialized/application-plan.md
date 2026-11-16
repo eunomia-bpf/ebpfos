@@ -17,7 +17,7 @@ limits and the required same-process or same-filesystem peers explicitly.
 
 The same driver now offers `switch-prepare` and `switch-run`. These use the
 existing five-second warmups, thirty-second wrk/pgbench runs and one million
-Redis operations unchanged, with all three applications in one guest. Server
+requests per Redis SET/GET test unchanged, with all three applications in one guest. Server
 creation runs in a separate cgroup for each application; client PIDs stay
 outside those groups. Independent warmups run in parallel, and a common
 barrier starts clients after all warmups finish. PostgreSQL retains its

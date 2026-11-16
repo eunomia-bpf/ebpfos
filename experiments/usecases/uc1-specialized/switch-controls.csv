@@ -1,0 +1,6 @@
+job,requested_revision,observed_start_revision,source_kernel_checkout,configuration,control,outcome,target_seconds,guest_executed,root_bpf_bytes,interior_bpf_bytes,raw
+1247,d37027602b,234b8fb4ef,0c3197ad88,04-isolation,parallel_application_shell_preparation,passed,1,false,,,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261116-case4-parallel-prepare
+1248,924012510e,924012510e,0c3197ad88,04-isolation,phase_integrity_shell_preparation,passed,1,false,,,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261116-case4-integrity-prepare
+1250,7088c84008,7088c84008,0c3197ad88,04-isolation,retained_original_body_preparation,passed,2,false,1360,4248,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261116-case4-body-prepare-package
+1251,4a53076a53,4a53076a53,0c3197ad88,04-isolation,nonzero_peer_shell_preparation,passed,1,false,,,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261116-case4-peer-prepare
+1249,924012510e,,,04-isolation,concurrent_original_body_publication_control,queued_after_1246,,pending,,,/workspaces/store/trees/edit-loop-native/raw/steps-case4-original-body

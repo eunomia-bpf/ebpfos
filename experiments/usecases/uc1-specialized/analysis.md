@@ -384,3 +384,81 @@ This is dependency evidence, with no application execution, live switch,
 integrity result or performance ratio from the preparation step. Historical
 policy experiments and the old arbitrary ten-percent prerequisite do not
 block the approved function-body case.
+
+## Concurrent application switch controller, 2026-11-16
+
+Question: can the prepared nginx, Redis and PostgreSQL workloads stay active
+in one isolation guest while the existing loader publishes and withdraws a
+body version? This step connects existing applications, binding interfaces
+and integrity checks. It changes no approved case, benchmark parameter,
+measurement definition, frozen paper or design.
+
+Setup: application_cases.py now warms the three established workloads in
+parallel, then releases their clients through one barrier. Each server is
+created in its own cgroup before it forks workers/backends; clients stay
+outside those cgroups. The original five-second warmups, thirty-second wrk
+and pgbench commands, Redis four-thread SET/GET commands with one million
+requests per test, four vCPUs and 2 GiB guest memory remain. Redis 7.2.5's
+benchmark source resets its completion counter for each benchmark, then
+invokes SET and GET separately; the documentation describes that existing
+command accurately rather than treating the parameter as their combined
+request total. All three application paths still use the prepared /tmp
+layout. The existing pinning and ordinary host-contention recorder are
+reused with host tracing and instruction sampling disabled.
+
+An optional existing package goes through image-link after clients start.
+Its child holds the publication while snapshots record actual server/client
+identities, client completion state, cgroup membership and open descriptors.
+The loader detaches before the final active-client observation. Parsed
+publication/restoration receipts and continued client activity are required
+before this controller can call the transition complete. This uses the
+existing loader and rule interface, not another publisher.
+
+HTTP response bytes and a Redis value retained across the transition are
+sampled in parallel around those phases. HTTP samples cover the unchanged
+zero-filled benchmark index and a distinct nonzero peer file on the same
+filesystem, so a version returning zeros for every file would fail that peer
+check. The connections do not identify the serving nginx worker. Redis's
+extra key has a separate namespace from the benchmark's keys. Standard
+benchmark error reports remain, and PostgreSQL runs pg_amcheck before its
+existing shutdown. These are bounded sampled checks, not validation of every
+HTTP/Redis benchmark reply or proof for every file a process might touch.
+
+| Focused control | Job | Result |
+| --- | --- | --- |
+| Parallel app workers, warmup barrier and phase scripts | 1247 | Host preparation and shell syntax pass, one second |
+| Phase integrity probes | 1248 | Host preparation and shell syntax pass, one second |
+| Retained original sendfile/tmpfs body and image bindings | 1250 | Host preparation passes, two seconds; root BPF section 1,360 bytes and interior code 4,248 bytes |
+| Nonzero peer input and probe scripts | 1251 | Host preparation and shell syntax pass, one second |
+| Same concurrent workload without and with mid-run publication | 1249 | Queued after the rebuilt-image proofs; no guest result yet |
+
+Source and actual starting checkout identities come from each queue trial's
+worker.log, which already retains the pipeline's git/kernel line. A bare
+rg --files can omit these ignored logs; they still exist. The source-kernel
+checkout column in switch-controls.csv is a source observation, not an
+independent identification of a running guest kernel. No new receipt, hash,
+identity binding or source snapshot was added.
+
+The original-body preparation reuses prepare_policy's existing retained-IR
+witness branch and backend/image binding path. It neither splices source nor
+adds an invariant. The initial input is shmem_file_splice_read, matching the
+existing nginx sendfile/tmpfs path; one original-body control is not evidence
+that the path was exercised. Job 1249 will prepare it again after the shared
+image changes, then run concurrent control and publication arms in the same
+image. Its rates will be diagnostic, not new paired Native ratios.
+
+Limits: current per-object file/socket choices are cached at creation and
+retained through detach. The isolation image disables CONFIG_EBPFOS_PLT;
+the io_uring process/file-descriptor request-control fields belong to that
+prototype. A cgroup lifecycle, a connection choice or the old io_uring control
+does not establish an HTTP-request/Redis-command boundary in these apps.
+Per-file coexistence, application request handoff, exercised version identity
+and a real invariant-specialized body remain to complete. The existing
+controller does not promote its cgroup observation into those claims.
+
+Conclusion: the application/controller integration is committed and its
+host preparation is qualified. Kernel admission, actual live switches,
+application integrity and performance remain pending real KVM runs. These
+controls are ready to run after the M10 image and focused proofs, while the
+current census retains its installed pair. The positive specialization
+threshold against this configuration's own Native remains unachieved.
