@@ -1,0 +1,66 @@
+'KProgTV.ControlABIComposition.successful_B_outcome' depends on axioms: [propext]
+'KProgTV.ControlABIComposition.tail_transfer_simulation' depends on axioms: [propext]
+'KProgTV.ControlABIComposition.control_effects_checked' depends on axioms: [propext]
+'KProgTV.ControlABIComposition.compiled_spill_execution' depends on axioms: [propext, Quot.sound]
+'KProgTV.ControlABIComposition.compiled_spill_effects_checked' depends on axioms: [propext, Quot.sound]
+'KProgTV.ControlABIComposition.resolved_returning_helper_execute' depends on axioms: [propext, Quot.sound]
+'KProgFormal.ControlABI.x86_physical_return' depends on axioms: [propext, Quot.sound]
+'KProgFormal.ControlABI.arm64_jit_result' depends on axioms: [propext, Quot.sound]
+'KProgFormal.ControlABI.rcu_derives_retained' does not depend on any axioms
+'KProgFormal.ControlABI.resolver_identity_signature' depends on axioms: [propext]
+'KProgFormal.ControlABI.compiler_spill_cfg' depends on axioms: [propext]
+'KProgFormal.HelperABI.x86_precall_effect' depends on axioms: [propext, Quot.sound]
+'KProgFormal.HelperABI.arm64_precall_effect' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'KProgFormal.HelperABI.x86_generated_precall' depends on axioms: [propext, Quot.sound]
+'KProgFormal.Refinement.X86NumericAddress.FreshAux.flags_realize' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Quot.sound]
+'KProgFormal.Refinement.X86NumericAddress.FreshAux.matches_preserved' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Quot.sound]
+'KProgFormal.Refinement.X86NumericAddress.FreshAux.realizes' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Quot.sound]
+'KProgFormal.Refinement.X86NumericAddress.FreshAux.realizes_stream' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Quot.sound]
+'KProgFormal.Refinement.X86NumericAddress.FreshAux.andn_register_body_refines' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Quot.sound]
+'KProgFormal.Refinement.X86NumericAddress.FreshAux.andn_register_body_realizes' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Quot.sound]
+'KProgFormal.Refinement.X86NumericAddress.FreshAux.bzhi_register_body_refines' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Quot.sound]
+'KProgFormal.Refinement.X86NumericAddress.FreshAux.bzhi_register_body_realizes' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Quot.sound]
+'KProgFormal.Refinement.X86NumericAddress.FreshAux.andn_memory_body_refines' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Quot.sound]
+'KProgFormal.Refinement.X86NumericAddress.FreshAux.andn_memory_body_realizes' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Quot.sound]
+'KProgFormal.Refinement.X86NumericAddress.FreshAux.bzhi_memory_body_refines' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Quot.sound]
+'KProgFormal.Refinement.X86NumericAddress.FreshAux.bzhi_memory_body_realizes' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Quot.sound]
+'KProgFormal.X86HelperBody.readonly_helper_frame' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Quot.sound]

@@ -4242,3 +4242,47 @@ NumericAddress/ControlABI certificate or normal-verifier verdict follows.
 841 is queued after 839 for the existing production-base binding test,
 with driver reuse and an 8 GiB limit. No additional test node was added;
 the test's synthetic-contract scope remains as described above.
+
+842's focused trace actually receives 12 GiB and reproduces the failure.
+It records 179 successful clone/clone3 returns and 135 mappings sized for
+8 MiB thread stacks, despite `-j 2`. The terminal failure is an 8,392,704-byte
+MAP_STACK allocation returning ENOMEM; RSS/PSS stays below 1 GiB. Full raw
+trace: raw/kops-ud2-model-numeric-budget12-allocation-trace-20261116/threads.log.
+This is virtual-address/thread expansion, not an instruction-semantics
+rejection. The trace includes transient mappings, so their sizes are not
+summed as a peak address-space measurement.
+
+Lean 4.19's shipped CoreM/AddDecl/MutualDef sources expose Elab.async, which
+controls asynchronous declaration checks separately from the module pool.
+The existing runner now exposes that official scheduling option and records
+it in plan.json. The next check uses Elab.async=false while retaining two
+Lean threads, the parallel import pool and exactly the same 12 GiB cap.
+Statements, proof tactics and trust level are unchanged. This specifically
+tests the observed thread expansion rather than increasing memory again.
+The existing asynchronous behavior remains the default for other calls.
+
+843 completes the same two requested model targets successfully. Its 162-module
+graph retains 156 already checked modules and checks six: NumericAddress
+(56.765 s), X86CallMemHandler (5.632 s), X86HelperDispatch (4.946 s), HelperABI
+(0.935 s), ControlABI (13.486 s), and ControlABIComposition (1.343 s). The
+whole step takes 84 s, with sampled PSS 871,166,976 bytes under the actually
+admitted 12 GiB. There is no aggregate budget excess. This isolates the
+asynchronous declaration expansion as the effective cause of the previous
+resource failure; changing the official scheduling option fixes it without
+changing theorem statements, tactics, trust settings or the module pool.
+
+| Check | Result | Scope |
+| --- | --- | --- |
+| NumericAddress and dependent control/helper modules | Passed | Universal model theorems under their stated premises |
+| NativeLinkRelocationTable and remaining graph | Retained checked outputs | Same pinned source, tracked patches and shared formal build |
+| Concrete compiled definition binding and full ABI/frame correspondence | Open | No new whole-definition verified label |
+
+The generated module table, execution plan, receipt, memory record and complete
+axiom output for the six newly checked modules are committed alongside this
+report. Reported dependencies include propext, Classical.choice,
+Lean.ofReduceBool and Quot.sound; the log contains no sorryAx. The successful
+tail-transfer and returning-helper composition theorems still require the
+concrete entry, retained object, memory authority and event correspondences
+that their statements accept as premises. This is a completed model-checking
+step, with no guest boot, no new normal-verifier admission and no change to
+the six measurement definitions. Failed 840/842 evidence stays separate.

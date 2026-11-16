@@ -1223,7 +1223,7 @@ def build_linker(tree, jobs, *, dry_run=False):
     subprocess.run(command,env=environment,check=True)
 
 
-def formal_check(tree, targets, output, jobs, *, lean_threads=None, patches=()):
+def formal_check(tree, targets, output, jobs, *, lean_threads=None, lean_async=True, patches=()):
     """Check upstream model theorems, retaining builds in the shared tool tree."""
     from tools.common import memory_workers, unit_memory_slot, profiled_run
     from tools.aot.link import write_tiers
@@ -1275,7 +1275,7 @@ def formal_check(tree, targets, output, jobs, *, lean_threads=None, patches=()):
         visit(target.removeprefix('tv:') if target.startswith('tv:') else 'KProgFormal.'+target)
     (output/'plan.json').write_text(json.dumps(dict(targets=targets, imports={
         name: sorted(dependencies) for name, dependencies in graph.items()},
-        lean_version=version,kprog_commit=COMMIT,lean_threads=lean_threads,
+        lean_version=version,kprog_commit=COMMIT,lean_threads=lean_threads,lean_async=lean_async,
         source_patches=[str(Path(patch).resolve()) for patch in patches]),indent=2)+'\n')
     memory = tree/'build/tools/kprog/formal-memory'
     workers = memory_workers(jobs, root=memory)
@@ -1291,6 +1291,11 @@ def formal_check(tree, targets, output, jobs, *, lean_threads=None, patches=()):
         begun = time.monotonic()
         threads = lean_threads if lean_threads is not None else max(1, jobs//workers)
         command = [str(lean), '-j', str(threads), '-o', str(obj), str(path)]
+        if not lean_async:
+            # Large chains of asynchronous declaration checks can create
+            # many more OS threads than -j. Keep the module pool parallel;
+            # this changes scheduling only, never statements or trust level.
+            command.extend(['-D', 'Elab.async=false'])
         (output/(name+'.json')).write_text(json.dumps(command)+'\n')
         with unit_memory_slot(memory/name.replace('.', '_'), 'lean'):
             with (output/(name+'.log')).open('wb') as stream:
@@ -1366,6 +1371,8 @@ def main():
     parser.add_argument('--native-call-relocations', action='store_true', help='also report actual CALL relocation premises')
     parser.add_argument('--formal-targets', nargs='+', help='upstream ISA theorem modules and imports; tv: selects translation-validation modules')
     parser.add_argument('--lean-threads', type=int, help='Lean threads per module; the independent-module pool remains parallel')
+    parser.add_argument('--lean-async', action=argparse.BooleanOptionalAction, default=True,
+                        help='asynchronous declarations within each Lean module; the module pool remains parallel')
     parser.add_argument('--formal-patches', type=Path, nargs='+', default=[], help='tracked upstream theorem source patches')
     parser.add_argument('--output', type=Path)
     parser.add_argument('--family')
@@ -1406,7 +1413,7 @@ def main():
         return
     if args.formal_targets:
         formal_check(args.tree,args.formal_targets,args.output,args.jobs,
-                     lean_threads=args.lean_threads,patches=args.formal_patches)
+                     lean_threads=args.lean_threads,lean_async=args.lean_async,patches=args.formal_patches)
         return
     if args.segment_observations or args.lea_observations or args.lea_code_observations:
         operation_observations(args.tree, args.segment_observations or args.lea_observations or args.lea_code_observations,
