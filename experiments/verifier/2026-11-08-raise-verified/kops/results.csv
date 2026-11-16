@@ -291,3 +291,4 @@ fa4c32bac,will-823,census_speed_batch011,,,,,,,,NOTSTARTEDdependency822failed;wo
 fa4c32bac,will-824,census_speed_host_controls,,,,,,,13,PASS2existingtestnodes;budgetclassification;simultaneousworkerstops;checkpointsurvivesinterrupt
 fa4c32bac,will-825,census_speed_batch011_60cpu,64,32,45,17,2,0,131,FAILnoOOMcondition;4OOMkills8logmarkers;all32referenceverifiedheld;64rowscomplete;defaultsunchanged
 fa4c32bac,will-827,census_speed_batch011_1cpu,64,45,45,16,0,0,12.589909,PASS3budget_exceedednonverdictrows;0OOM;all45priorverifiedheld;4GiBdefaultloadconcurrency;definitionsunchanged
+fa4c32bac,will-828,census_validated_defaults_host_controls,,,,,,,30.43,PASS2existingtestnodes;new1CPUdefaultforwarded;budgetclassandreaperrecovery;firstbatchcheckpointsurvivesinterrupt
