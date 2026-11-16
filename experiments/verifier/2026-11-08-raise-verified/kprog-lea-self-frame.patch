@@ -1,0 +1,12 @@
+--- a/kprog/tv/NativeLinkRelocation.lean
++++ b/kprog/tv/NativeLinkRelocation.lean
+@@ -204,8 +204,7 @@
+ 
+ theorem lea_self_full_frame (s : X86.State) (dst : X86.Register) (displacement : Byte) :
+     X86.step (.lea .w64 dst (s.gpr dst+displacement.signExtend 64) (leaSelfNext dst s)) s =
+-      ⟨{s with gpr := fun r => if r=dst then s.gpr dst+displacement.signExtend 64 else s.gpr r,
+-        pc := leaSelfNext dst s},[],none⟩ := by
++      ⟨{s with gpr := (fun r => if r=dst then s.gpr dst+displacement.signExtend 64 else s.gpr r), pc := leaSelfNext dst s},[],none⟩ := by
+   rfl
+ 
+ #print axioms lea_self_decode
