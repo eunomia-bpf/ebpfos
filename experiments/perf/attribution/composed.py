@@ -29,6 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from tools.kvm_guest import guest  # noqa: E402
+from tools.toolchain import path as tool_path  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 
@@ -95,11 +96,23 @@ say packages-merged
             if arm == 'published':
                 # The publication's own wall time, kept apart from the window:
                 # the steady-state measurement must not contain the switch
-                # (KOPS, 2026-11-13).
+                # (KOPS, 2026-11-13). The loader holds its link while the
+                # command it was given runs, so it is handed a waiter that
+                # `unpub-<n>` releases after the window: an arm that published
+                # and then returned immediately would measure nothing
+                # published (found 2026-11-16: every earlier composed run left
+                # its published arm with no live publication, and `publish`
+                # took 0.000 s).
                 lines.append('$bb cut -d" " -f1 /proc/uptime > /output/pub-start-%d' % index)
-                lines.append('/image-link --result /output/pub-%d.json --jit-metadata '
-                             '--cgroup /sys/fs/cgroup/target /changed/image.tsv '
-                             '> /output/pub-%d.log 2>&1 || :' % (index, index))
+                lines.append('$bb rm -f /output/unpub-%d' % index)
+                lines.append('( cd /changed && /image-link --result /output/pub-%d.json '
+                             '--jit-metadata --cgroup /sys/fs/cgroup/target image.tsv '
+                             '-- $bb sh -c "while [ ! -f /output/unpub-%d ]; do $bb usleep 50000; done" '
+                             ') > /output/pub-%d.log 2>&1 &' % (index, index, index))
+                # The publication ends when the loader reports the link live,
+                # not when the shell spawned it.
+                lines.append('while ! $bb grep -q "^linked" /output/pub-%d.log 2>/dev/null; '
+                             'do $bb usleep 1000; done' % index)
                 lines.append('$bb cut -d" " -f1 /proc/uptime > /output/pub-end-%d' % index)
                 lines.append('$bb printf "COMPOSED_PUBLISHED %d\\n" %d > /dev/ttyS0' % (index, index))
             # The workload runs as a member of the target cgroup in both arms,
@@ -116,10 +129,10 @@ say packages-merged
                          'exec $bb sh /%s"' % window_name)
             lines.append('$bb printf "COMPOSED_DONE %d\\n" %d > /dev/ttyS0' % (index, index))
             if arm == 'published':
+                # Release the held loader; its own exit detaches the link.
                 lines.append('$bb cut -d" " -f1 /proc/uptime > /output/unpub-start-%d' % index)
-                lines.append('/image-link --result /output/unpub-%d.json --jit-metadata '
-                             '--cgroup /sys/fs/cgroup/target /dev/null > /output/unpub-%d.log 2>&1 || :'
-                             % (index, index))
+                lines.append('$bb touch /output/unpub-%d' % index)
+                lines.append('wait')
                 lines.append('$bb cut -d" " -f1 /proc/uptime > /output/unpub-end-%d' % index)
     lines.append('say done\n')
     return '\n'.join(lines)
@@ -154,7 +167,8 @@ def main():
         version for version in component['versions']
         if version['release'] != component['versions'][0]['release']) for component in components}
     files = {'syscall-bench': bench, 'kv-server': kv,
-             'low-level': tree/'inputs/workloads/low-level'}
+             'low-level': tree/'inputs/workloads/low-level',
+             'image-link': tool_path('image-link')}
     for index, component in enumerate(components):
         for folder, version in (('changed', changed[component['holder']]),
                                 ('image', next(v for v in component['versions']
