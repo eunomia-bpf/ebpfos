@@ -39,6 +39,15 @@ for i in 1 2 3; do ( : ); done; echo forked
 EXCLUDED = {'planned': set(), 'export_failed': set(), 'retired_init_text': set()}
 ARMS = {'native': ('native', None), 'runtime': ('native', 'entry_link'), 'aot': ('aot', 'kernel_rule')}
 
+# A live guest is 6,144 MiB: the census measured that size for this image
+# (tools/aot/tree.mk, CENSUS_MEMORY_MIB), because one definition's verifier
+# state fills 4,096 MiB. At 4,096 the guest's own OOM killer took image-link
+# (link.rc 137) in 68 of 73 guests and the slab plateau was 3.87 GiB even in a
+# guest that had completed two loads, so no receipt was written at all
+# (measure-live-20261116T144247Z). Guest RSS equals its configured RAM, so
+# the worker count follows this size.
+GUEST_MIB = 6144
+
 
 def launch(mode, progress=False):
     link = ''
@@ -306,7 +315,7 @@ def main():
                         try:
                             guest(work, raw/arm/label, inputs/(kernel+'.bzImage'), supplied,
                                   launch(mode, args.progress), 'run',
-                                  memory_mib=4096, timeout_seconds=bound, retire_staging=True,
+                                  memory_mib=GUEST_MIB, timeout_seconds=bound, retire_staging=True,
                                   staging_root=Path(control)/'staging',
                                   kernel_args='loglevel=7' if args.only and args.split == 1 else '',
                                   extra_qemu_args=['-qmp', f'unix:{socket},server=on,wait=off'] if mode else [])
