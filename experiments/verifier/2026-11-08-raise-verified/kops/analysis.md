@@ -4190,3 +4190,34 @@ different virtual-address budget from the earlier admitted 4 GiB failures;
 the actual admission record must still be checked when it starts. It writes
 only the one shared external-tool formal build, with no Native/package
 change. A full model certificate remains unclaimed until that check ends.
+
+## Queue recovery and actual model memory admission, 2026-11-16
+
+The Workspace restarted at 12:00:37 and 16:37:58, interrupting 832 during
+packaging. VERIFIED recovered the daemon and resumed the sole package/census
+writer as 839 on the same Native a7 base. The old 838 formal task remains
+stashed behind killed 832 and has no worker, memory-admission or result
+record; it did not check a module. Its request and queued history stay.
+
+839's actual hard budget is 15 GiB, although it requested 20 GiB. At 17:00,
+26 GiB is available. A separate 12 GiB formal check therefore fits beside
+that actual bound on the 31 GiB host. The earlier serialization plan used
+the requested 20 GiB rather than this actual admission. KOPS will resubmit
+the existing model target independently, keeping both hard limits and the
+queue's reserve unchanged. This is the first actual larger-budget check,
+not a repeat of the old admitted 4 GiB failure. It writes only the shared
+external formal build, with no Native/prepared access or competing producer.
+The start receipt must confirm that the full new budget was admitted.
+
+The existing production-BTF binding KVM target can run after 839 releases
+its shared compiler/input producer. It reuses the current compiler and the
+existing test node. Its synthetic mixed-argument fixture and exercised
+TZCNT root remain explicit limits; it is not a full descriptor-semantics
+certificate. Both jobs use the current committed code and existing build
+paths. The six measurement definitions and per-definition labels stay as
+before until actual verdicts arrive.
+
+VERIFIED also attributes the old census's 3,163 ENOENT loads to concurrent
+packaging writes. Those entries remain infrastructure outcomes, not verifier
+refusals or a claimed source-semantics limitation. The sole 839 writer gives
+those prepared definitions a fresh verdict; KOPS does not repeat its census.
