@@ -1,6 +1,9 @@
 # PERF uses the shared tree runner; these targets do not rebuild Source.
 # MAKEFILES=$PWD/experiments/perf/attribution/perf.mk is read before tree.mk.
 PERF_RUN ?= $(shell date -u +%Y%m%dT%H%M%SZ)
+.PHONY: perf-m10-source-scope
+perf-m10-source-scope:
+	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q tools/aot/test_census.py::test_boot_body_and_native_call_survive_packaging
 .PHONY: perf-m10-component-verify
 # Reuse a prepared component and the normal-only image exporter on both bases.
 # PERF_COMPONENT names the retained input, not a new source/build tree.
