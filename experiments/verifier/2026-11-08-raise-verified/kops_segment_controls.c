@@ -7,6 +7,9 @@
 #include <sys/syscall.h>
 #include <unistd.h>
 #include "kprog-operations.h"
+
+uint64_t native_stack_base;
+
 #ifdef KOPS_UD2_OBSERVER
 #include <signal.h>
 #include <ucontext.h>
@@ -42,8 +45,6 @@ static void capture_ud2(int signal, siginfo_t *info, void *context)
 	uc->uc_mcontext.gregs[REG_RIP] = (uintptr_t)forms[0].next_pc;
 }
 #endif
-
-uint64_t native_stack_base;
 
 int main(void)
 {
