@@ -28,3 +28,4 @@ job,revision,configuration,stage,outcome,export_rc,native_rc,jit_rc,input_patter
 1176,b8d487160d,04-isolation,m10-driver-version-producer,preparation_complete_unchanged_release_candidate_returns1,,,,,/workspaces/store/trees/edit-loop-native/raw/steps-m10-driver-version-producer
 1177,c95d96aaaa,04-isolation,m10-retained-driver-producer,prepared_exact_retained_candidate_through_original_scope_adapter,,,,,/workspaces/store/trees/edit-loop-native/raw/steps-m10-driver-retained-producer
 1178,5bcd38bf3b,04-isolation,m10-published-driver-candidate,passed_normal_verification_actual_published_candidate_both_images_309_processed_instructions,0,,,,/workspaces/store/trees/edit-loop-native/raw/steps-m10-driver-published-normal
+1179,6b9fc65b80,04-isolation,m10-source-scope-negative,passed_existing_host_node_original_coordinate_only_new_pointer_use_excluded,,,,,/workspaces/store/trees/edit-loop-native/raw/steps-m10-source-scope-negative

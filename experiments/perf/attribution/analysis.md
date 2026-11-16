@@ -1316,3 +1316,14 @@ emission, target relocation, pool publication and normal loading. It does
 not execute the driver or republish the composed transaction. CORE has the
 published package path and keeps the previous full-transaction status until
 its planned rerun.
+
+Job 1179 strengthens and passes the same existing host node (32.97 seconds):
+for a candidate that reads original pointer p on line two and a newly added
+pointer q on line three, the actual emitted and rebound BTF source-condition
+tags contain only line two. This checks the transported permission, beyond
+checking the input fact map. The always-guarded memory control also keeps an
+empty fact set. No additional host unit-test node was added; the isolated
+trampoline test is a focused KVM node. All USECASE jobs through 1179 are
+complete. Application timing ratios and the specialization threshold remain
+unchanged; this work supplies admission/transport evidence, not a Native
+performance gain.

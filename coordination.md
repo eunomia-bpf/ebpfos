@@ -1491,3 +1491,13 @@ single-load/store PERF work. No new timing reservation or PMU comparison.
 Source/results through the commits in the attribution report; failure1174
 and unchanged-version control1176 are kept. Negative source-coordinate
 control1179 is running; no whole composition rerun was queued.
+
+USECASE 13:56 UTC completion:1179 passes the existing host node in32.97s.
+The candidate's actual emitted AND rebound BTF condition contains only the
+original pointer's line2, excluding new pointer q on line3. All own jobs
+1166–1179 are finished, no queue wait or timing reservation.1178's actual
+published driver candidate verifies on both installed images, as above.
+CORE has the package paths and the next generic stack-index / scalar atomic
+alignment causes. Official whole-composition status stays with its actual
+transaction receipt. All source/results/lessons are pushed; foreign official
+measurement rows and installed kernel checkout stay with their owners.
