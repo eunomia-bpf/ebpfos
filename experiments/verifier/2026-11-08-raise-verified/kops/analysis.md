@@ -3688,3 +3688,12 @@ their local patches even though they shared the cumulatively patched source
 module; the common input list states the actual source rather than implying
 an earlier isolated tool version. It adds no execution gate or second source
 installation. The six measurement definitions remain unchanged.
+
+806 checks the actual failed 803 collection through the corrected owner
+association: 4,039 affected family rows remain pipeline errors, with no
+accepted model or semantic refusal borrowed from another form. It also runs
+the current config-driven theorem recipe: all 47 existing modules are
+retained from the checked builds, with the full nine-patch input set stated.
+This takes one second plus a zero-second retained theorem step and boots no
+additional guest. Its negative-path receipt is supplementary evidence, not
+the final successful 804 dispositions.
