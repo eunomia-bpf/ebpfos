@@ -5,3 +5,4 @@ job,requested_revision,observed_start_revision,source_kernel_checkout,configurat
 1251,4a53076a53,4a53076a53,0c3197ad88,04-isolation,nonzero_peer_shell_preparation,passed,1,false,,,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261116-case4-peer-prepare
 1249,924012510e,,,04-isolation,concurrent_original_body_publication_control,dependency_failed_without_execution,,false,,,/workspaces/store/queue/job-1249/trials/1794855880745154219
 1260,8504cab8ec,8504cab8ec,035a7de118,04-isolation,native_three_application_concurrent_control,passed,74,true,,,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261116-case4-native-concurrent
+1262,332b5e2ba9,332b5e2ba9,035a7de118,04-isolation,native_midrun_original_body_cgroup_publication,passed_trusted_publish_and_withdraw,79,true,,,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261116-case4-native-original-publication

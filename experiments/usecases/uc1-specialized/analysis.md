@@ -492,3 +492,32 @@ now honor the already exposed PERF_SWITCH_IMAGE choice with the unchanged
 AOT default, allowing a Native live-publication control before the whole
 AOT producer completes. Actual publication and version engagement remain
 separate evidence to obtain.
+
+### First live original-body control on Native
+
+Job 1262 prepares the unchanged shmem_file_splice_read body in three
+seconds against the rebuilt Native base, then completes the concurrent
+publication run in 79 seconds. Actual source starts at 332b5e2ba9, kernel
+checkout 035a7de118. The existing loader publishes one entry through the
+nginx server cgroup rule and restores it; returncode, publication_error and
+restoration_error are zero. The body loads in the trusted tier after normal
+verification rejects a variable offset on typed pipe_buffer memory. This
+is an honest trusted publication result, not static acceptance.
+
+All three measured clients remain active before publication, during the
+published interval, before withdrawal and after withdrawal. HTTP index and
+nonzero peer samples, the retained Redis value, all worker statuses and
+pg_amcheck pass. Rates are nginx 51,051.05 requests/s, Redis SET / GET
+21,193.18 / 76,400.03 requests/s, PostgreSQL 2,767.865922 transactions/s.
+Raw output and phase observations are under
+raw/usecase-applications/20261116-case4-native-original-publication; both
+concurrent controls' rates are retained in application-results.csv. The
+independent runs are unpaired diagnostics; their rate difference is not a
+causal publication cost or specialization gain.
+
+This establishes live publication/withdrawal overlapping real applications
+and the stated sampled correctness controls. It does not establish that
+this version executed, same-process per-file coexistence, a request-boundary
+handoff, every-response integrity, AOT publication or a specialized-body
+gain. In particular the receipt's trusted tier and JIT metadata alone do
+not establish source-version engagement. Those remain the next evidence.

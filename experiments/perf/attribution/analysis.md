@@ -1653,3 +1653,26 @@ objects. This is a diagnostic resource relaxation, not a workload or
 measurement-definition change. Neither actual component is invoked or
 published by verify-only. CORE's composed transaction remains one verified
 and three trusted until its actual composed confirmation.
+
+The subsequent resource diagnostics distinguish two outcomes. Job 1259
+uses a 60-second load CPU budget in the same 2 GiB guest and loses the
+alloc_pid worker to signal 9. Its retained kernel log explicitly reports
+guest OOM, about 502,946 unreclaimable slab pages and allocation through
+bpf_copy_verifier_state / push_stack / do_check_insn. This is a real guest
+OOM during verifier state growth, distinct from the explicitly cancelled
+producer 1243 and the external 06:07 host OOM. Job 1261 changes only guest
+RAM to 8 GiB, retaining the same 60-second CPU budget and component bytes.
+It completes the diagnostic in 64 seconds: alloc_pid reaches the CPU
+budget (-62), filemap_get_entry again verifies (4,804 microseconds). The
+queue supervisor records roughly 4.72 GiB proportional tree peak, with
+no aggregate budget exceedance. The ordinary stack refusal has moved;
+actual process-component admission still has no completed decision.
+
+No further unchanged budget replay is justified. The existing whole-source
+writer diagnostic is now launched against the restored Native manifest to
+find actual writer/alias evidence; its output remains diagnostic and cannot
+supply a fabricated pid_namespace.level bound. Existing component protocol
+loop coverage already uses stock SCC state comparisons; these timed-out
+loads do not identify which invariant fails to converge. That mechanism and
+the source writer/alias obligations, rather than a larger guest alone, are
+the next route to process-component admission.
