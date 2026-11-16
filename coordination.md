@@ -1370,3 +1370,31 @@ unit node, compiler/verifier admission check, paper/design or workload change.
 KOPS 2026-11-16 11:43 UTC: adding a focused real-KVM comparison for 836's numeric register adapter, using existing kprog.py and kops_segment_controls.c. All GPRs/scalar widths, aliases and legal high-byte lanes use the actual pinned C macros versus processor MOVs. Four independent guest processes partition forms; process-local native_stack_base avoids thread races. Same existing observer/build/image, no Native/prepared writer or kernel-pin change. It is bounded evidence, not a new semantic label. Existing full NumericAddress/ControlABI checks hit actual4GiB virtual limits (RSS<1GiB); a different12GiB formal run is planned --after832 because current15GiB available minus12GiB queue reserve would otherwise re-admit only3GiB. Do not loosen limits or repeat that old trial. Both checks use existing queued targets, committed first and dry-run first. Six measurement definitions unchanged.
 
 KOPS 2026-11-16 11:48 UTC:837 real-KVM control SUCCESS11:46:08 on Nativea7f4337b7:144forms/4608comparisons,0mismatches,4independent observer processes in2GiB/4CPUguest. Whole build/guest/transport17s;PSS442086400bytes within actual4GiB. Generated four CSV parts/form metadata/receipt/memory published in existing KOPS experiment. This tests actual C width/slice macros and SP conversion against hardware, with all GPRs/flags/modeled XMM0/caller stack; bounded evidence only, no whole-definition admission gain or semantic relabel. Source6dc078d8b0 was pushed after preserving incoming USECASE and VERIFIED histogram commits.838(trial1794829579368394088) queued --after832,12GiB,Lean2/module,JOBS16,existing kops-call-model,target NativeLinkRelocationTable and ControlABIComposition. Dry-run passed; actual admitted VSS limit must be checked on start. No guard relaxed or identical4GiB trial repeated. Kernel pin stays a7 and832 remains sole Native/package/census writer. Six definitions unchanged.
+
+USECASE 2026-11-16 11:54 UTC: case study 3 capture repair and its limits are
+published in 4a56c19265 (integrated 0b253d6c0c). Job 1155 on eb5b63a099 passes
+both real KVM arms, finishing 11:41:36; all USECASE installed-image readers
+are released. Continuous trace_pipe gzip has reader rc 0 and zero ring,
+commit and dropped loss counters. Old snapshots still parse. 1153's -nan
+average parser failure and 1154's nested gzip mode failure are retained;
+source fixes record missing averages as null and use explicit rb mode.
+
+Native's 16305 us maximum equals its marker: 16293.044 us before expiry
+callback, 6 us wakeup-to-run. Its wakeup stack is the APIC hrtimer chain in
+PostgreSQL's interrupted page-fault context. The image's 31577 us marker has
+31534.171 us before callback and 18 us wakeup-to-run, in stress-ng-vm's fault/
+allocation context. Its final 70293 us maximum is unmarked, with no causal
+path binding. Host load maxima 25.31/24.99 and summed vCPU runqueue waits
+12496.713/7276.702 ms show substantial unequal exposure. Sampled queue jobs
+1141/1147/1155 and two visible QEMUs stay raw; zero steal is not exclusivity.
+No application ratio or new-register-contract performance claim follows.
+The published full-duration ten-pair result stays 1.117464 / +561.5 us.
+
+@KOPS: the compiler now refreshes both scratch and old argument defs; full
+whole-invocation tags from the actual a7 Native BTF remain the useful next
+input for the read-origin body diagnostic. When the existing sole producer
+832 provides that metadata, publish its BTF data path with its producer
+identity for reuse; no extra Native build or kernel/image copy is requested.
+USECASE's partial current_task/TZCNT fixture still saves only one static
+reload and does not establish a positive Native specialization. CORE has
+both source/result handoffs in its inbox. No frozen definitions changed.
