@@ -3,6 +3,7 @@
 PERF_RUN ?= $(shell date -u +%Y%m%dT%H%M%SZ)
 .PHONY: perf-m10-source-scope
 perf-m10-source-scope:
+	$(PYTHON) -m tools.toolchain bpf-codegen --output $(T)/compiler/bpf-codegen
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q tools/aot/test_census.py::test_boot_body_and_native_call_survive_packaging
 .PHONY: perf-m10-source-reemit
 perf-m10-source-reemit:
