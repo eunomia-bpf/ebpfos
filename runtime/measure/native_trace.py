@@ -33,9 +33,20 @@ def capture_start(event_names, *, filters=None, stack_events=(), buffer_kb=4096,
         lines.append('echo '+shlex.quote(expression)+' > "$trace_root/events/"'+
                      shlex.quote(name)+'/filter')
     for name in stack_events:
-        lines.append('echo stacktrace > "$trace_root/events/"'+shlex.quote(name)+'/trigger')
+        # Event-output filters and trigger filters are independent in tracefs.
+        # Otherwise filtered-out wakeups still produce unrelated stack records.
+        expression = (filters or {}).get(name)
+        trigger = 'stacktrace'+(' if '+expression if expression else '')
+        lines.append('echo '+shlex.quote(trigger)+' > "$trace_root/events/"'+shlex.quote(name)+'/trigger')
     for name in event_names:
         lines.append('echo 1 > "$trace_root/events/"'+shlex.quote(name)+'/enable')
+    if stream_prefix is not None:
+        lines.append('{')
+        for name in event_names:
+            lines.append('echo '+shlex.quote(name))
+            for setting in ('filter', 'trigger'):
+                lines.append('/bin/busybox cat "$trace_root/events/"'+shlex.quote(name)+'/'+setting)
+        lines.append('} > '+shlex.quote('/output/'+stream_prefix+'.trace-setup'))
     lines.append('echo 1 > "$trace_root/tracing_on"')
     if stream_prefix is not None and parallel:
         lines.extend(['trace_prefix='+shlex.quote(stream_prefix),

@@ -7,7 +7,10 @@ TIDs. The qualified observer joins launch ancestry with boot KVM vCPU IDs;
 the failed name-based control remains unresolved. A full guest event run also
 overran despite a successful workload. Missing events can associate an old
 timer or wakeup with a later cycle, so lossy correlations remain explicit
-candidates rather than established durations. Parallel per-CPU compression
+candidates rather than established durations. Event-output filters do not filter
+stacktrace triggers: install the same condition on the trigger, or every
+filtered-out wakeup still records an unrelated stack. Retain the installed
+filters and triggers with the raw capture. Parallel per-CPU compression
 needs nonblocking drains: disabling tracing wakes global pipe waiters without
 necessarily waking a blocked per-CPU reader. The failed guest and subsequent
 successful short pilot are retained. Serial receipt markers still do not
