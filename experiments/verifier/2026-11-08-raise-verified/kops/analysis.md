@@ -3851,3 +3851,22 @@ negative arm to the existing instruction-preservation control. The new
 kernel's guest results remain pending; no admission increment is inferred
 from compilation or queue submission. The raw 816 inputs and logs remain
 retained, and official measurement definitions remain unchanged.
+
+818 finishes the sole Native update at 06:28:12 UTC in 616 seconds with
+sampled PSS 6,461,455,360 bytes under its 12 GiB budget. 819 completes the
+binding/pool refresh at 06:37:19 in 547 seconds, sampled PSS 1,429,948,416
+bytes under 8 GiB. The completed LLVM preparation remains the 815 input;
+this chain does not extract Source or rerun its lowering/package stages.
+
+821 completes all three real Native-fa4 guest controls at 06:37:42 UTC.
+The instruction-preservation control takes seven seconds: ordinary BPF
+optimizes 40 submitted bytes to 16, while both compiled-component arms
+retain all 40 original bytes. The ordinary-helper negative arm reaches
+R12 !read_ok and rejects with EACCES, confirming the proof-only contract
+has not changed that ordinary helper's clobbers. All 39 driver checks pass.
+The flags controls finish in six seconds with the expected six verified
+and five rejected; per-CPU RMW controls finish in nine seconds with six
+verified and four rejected. These are scoped controls, not whole-definition
+or whole-configuration counts. The 190-definition comparison 820 is still
+running; its active-load serial records are retained and no final result
+or repair increment is inferred from partial progress.

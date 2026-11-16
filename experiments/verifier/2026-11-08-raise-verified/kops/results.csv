@@ -281,3 +281,8 @@ c8d24aad1,will-812,UD2_subset_summary_scope,,,,,,,3,PASSrecollect205retainednorm
 12816872d,will-814,UD2_whole_definition_reprepare,,,,,,,377,FAILED137aggregate8GiBbudgetexceeded;peakPSS8603692032bytes;providerMakeTriggeredFullSourceExtraction;noguest;noverdict;rawretained
 12816872d,will-816,UD2_whole_definition_current_package,190,,26,164,0,0,16,PASS190actualnormalrows;26wholedefinitionsverified;120remainingR12;providerrefreshlimitsisolatedcausalclaim;noofficialwholeconfigurationcount
 fa4c32bac,will-817,KOperation_proof_call_objects,,,,,,,12,PASS8objecttargets;solepersistentbuild;peakPSS505078784bytes;4GiBbudget;actualfa4guestpending
+fa4c32bac,will-818,Native_proof_call_repair_build,,,,,,,616,PASSsoleNativeincrementalupdate;peakPSS6461455360bytes;12GiBbudget;noAOTimage
+fa4c32bac,will-819,retained_Source815_target_binding,,,,,,,547,PASSexistingLLVMpackagesretained;NativeBTFbindingandpoolsrefreshed;peakPSS1429948416bytes;8GiBbudget
+fa4c32bac,will-821,instruction_preservation_controls,,,,,,,7,PASS39driverchecks;compiled40byteskept;ordinary16of40;ordinaryhelperR12stillclobberedwithactualEACCESdiagnostic
+fa4c32bac,will-821,flags_controls,11,6,6,5,0,0,6,PASSall11expectednormalverdicts
+fa4c32bac,will-821,percpu_rmw_controls,10,6,6,4,0,0,9,PASSall10expectednormalverdicts
