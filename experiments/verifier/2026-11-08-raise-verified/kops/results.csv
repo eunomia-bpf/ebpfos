@@ -314,3 +314,4 @@ a7f4337b7_base,will-852,register_class_collector_controls,,,,,,,37,PASS2existing
 a7f4337b7,will-853,ordinary_native_clobber_baseline,,,,,,,8,FAILfixtureBTFlookup;ktime_get_nsinlinedandabsent;priorordinaryhelperandcompiledbytecontrolsheld;rawretained
 a7f4337b7,will-854,ordinary_native_clobber_baseline_fixed,,,,,,,10,PASSrealKVM;ordinaryhelperandordinaryNativeARG6clobbersbothrejectR12read;Nativeprototypepathconfirmed;component40slotsretained
 a7f4337b7,will-856,register_class_complete,,,,,,,2,COMPLETE1770unique624verified1093rejected51budget2incomplete;145confirmedR12;joined848850851withoutnewload;historicalclassscopeonly
+39f235844,will-857,r12_native_proof_effects,,,,,,,806,PASS145focusednormalcensusloads112verified18rejected15budget;1R12remaining;allnegativeMSRfaultandpreservationcontrolsPASS;productionbindingPASS;notnewwhole1770count

@@ -4521,3 +4521,38 @@ isolation image. Using native_sched_clock, confirmed in the actual ELF/BTF,
 The Native prototype-path diagnostic is checked, rather than assuming the
 ordinary kfunc path. This adds no host test node or runtime image check.
 The new kernel repair remains committed source pending its next-base tests.
+
+857 completes every queued step on the single updated Native 39f235844.
+The remaining-R12 cohort has all 145 loads recorded in 806 s: 112 verified,
+18 rejected and 15 budget outcomes, with one terminating R12 !read_ok.
+There are no incomplete or never-attempted rows. The image's mtime_ns is
+1794861164461525654 and size is 5,018,624 bytes. Peak sampled job PSS is
+6,775,260,160 bytes under the admitted 15 GiB; no aggregate excess occurs.
+
+| 857 check | Result |
+| --- | --- |
+| Changed kernel objects | Passed, 10 s |
+| Sole Native update | Passed, 438 s |
+| Shared tools and target bindings | Passed, 39 s and 522 s |
+| Ordinary helper and Native ARG6 clobbers; compiled instruction retention | Passed |
+| Existing MSR and fault read/write controls | Passed |
+| Same 145 former R12 refusals | 112 verified, 18 rejected, 15 budget; one R12 remains |
+| Production binding regression | Passed; existing synthetic-contract execution fixture |
+
+The generated per-definition entries/comparison, common census receipt,
+memory and step records, positive/negative control receipts and instruction
+preservation checks are committed. This is a scoped result on the new base,
+not a fresh whole-1,770 or whole-configuration count. The shared compiler and
+binding refresh are part of its setup; the result is not an isolated timing
+or single-commit attribution. Semantic trust labels and the six definitions
+remain unchanged.
+
+The one R12 first-refusal is at function entry, before a call: original source
+has five arguments, while LLVM argument promotion materializes six physical
+arguments. The existing debug projector declines the promoted pointer, even
+though its actual SSA argument has an entry-block whole-value local debug
+binding; extraction also removed the original private debug linkage. This
+leaves a stale five-argument BTF prototype and R12 unreadable at instruction
+zero. The next change targets the existing generic parameter-description
+writer, retaining logical source ABI and source roles; it will not initialize
+an extra kernel register without a real physical parameter.

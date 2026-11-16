@@ -1,0 +1,22 @@
+{
+  "expected": [
+    "verified",
+    "verified",
+    "rejected",
+    "rejected",
+    "rejected",
+    "rejected",
+    "rejected",
+    "rejected"
+  ],
+  "actual": [
+    "verified",
+    "verified",
+    "rejected",
+    "rejected",
+    "rejected",
+    "rejected",
+    "rejected",
+    "rejected"
+  ]
+}
