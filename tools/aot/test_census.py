@@ -690,15 +690,17 @@ def test_boot_body_and_native_call_survive_packaging(tmp_path):
         folder = tmp_path/name
         folder.mkdir()
         source = folder/'source.c'
-        source.write_text('int common(int *p) { return *p; }\n'+
+        source.write_text('int common(int *p) { return *p; }\n'
+                          'int mixed(int *p) { int v = *p; if(p) v += *(volatile int *)p; return v; }\n'+
                           'int '+name+'(int *p) { return *p; }\n')
         subprocess.run(['clang-18', '-target', 'bpf', '-O1', '-g', '-emit-llvm',
+                        '-fno-delete-null-pointer-checks',
                         '-c', source, '-o', folder/'load.bc'], check=True)
         original_entries.append(dict(object=str(folder/'program.o')))
     facts = original_facts(original_entries, toolchain.path('bpf-codegen'),
                            tmp_path/'original-facts', jobs=2)
     recorded = json.loads(facts.read_text())['functions']
-    assert set(recorded) == {'common', 'only_a', 'only_b'}
+    assert set(recorded) == {'common', 'mixed', 'only_a', 'only_b'}
     assert all(paths == ['arg0:p'] for paths in recorded.values()), recorded
     memory_source, memory_ir = tmp_path/'memory.c', tmp_path/'memory.ll'
     memory_source.write_text('void memory_only(int *p) { asm volatile(""::"r"(p):"memory"); }\n'

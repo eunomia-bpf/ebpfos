@@ -202,19 +202,19 @@ inline void forEachSourceUse(llvm::Function &function, Visit &&visit) {
 }
 
 // The unmodified image's facts: each function's field paths that the source
-// dereferences without a test and never tests anywhere in that function.
+// dereferences without a prior test. A later guarded use does not establish
+// a check before an earlier dereference of the same pointer.
 using SourceInvariantFacts=std::map<std::string,std::set<std::string>>;
 
 inline SourceInvariantFacts sourceInvariantFacts(llvm::Module &module) {
   SourceInvariantFacts facts;
   for(llvm::Function &function:module) {
     if(function.isDeclaration() || !function.getSubprogram() || function.getName().contains('.'))continue;
-    std::set<std::string> unchecked,tested;
+    std::set<std::string> unchecked;
     forEachSourceUse(function,[&](llvm::Instruction &,llvm::Value *base,bool checked) {
-      if(auto path=sourceFieldPath(base))(checked?tested:unchecked).insert(*path);
+      if(!checked)if(auto path=sourceFieldPath(base))unchecked.insert(*path);
     });
-    auto &paths=facts[function.getName().str()];
-    for(auto &path:unchecked)if(!tested.count(path))paths.insert(path);
+    facts[function.getName().str()]=std::move(unchecked);
   }
   return facts;
 }
