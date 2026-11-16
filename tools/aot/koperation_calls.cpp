@@ -46,10 +46,46 @@ static void contractFixture(llvm::Module &module,llvm::StringRef target,
  assert(assembly->getConstraintString()=="={r0},={r1},={r3},1,{r2},2,~{r4},~{r5},~{memory}");
  assert(llvm::cast<llvm::StructType>(call->getType())->getNumElements()==3);
  b.CreateRet(value);assert(!llvm::verifyModule(control,&llvm::errs()));
- // Rebinding an existing call can remove scratch defs without changing
- // any tied argument outputs, IR result type or encoded operation bytes.
+ // Refresh an imported conservative invocation. Keep an aggregate consumer
+ // and users of EVERY old output to exercise reconstruction, not just r0.
  control.getNamedMetadata("ebpfos.koperation.preserved-regs")->clearOperands();
+ auto *late=llvm::Function::Create(f->getFunctionType(),llvm::GlobalValue::ExternalLinkage,"late",control);
+ llvm::IRBuilder<> imported(llvm::BasicBlock::Create(ctx,"entry",late));
+ llvm::SmallVector<llvm::Value *> lateArgs;for(auto &arg:late->args())lateArgs.push_back(&arg);
+ auto *lateValue=koperation_data::emitKoperation(imported,1,1,lateArgs,64,true,8,true);
+ auto *lateCall=llvm::cast<llvm::CallInst>(llvm::cast<llvm::ExtractValueInst>(lateValue)->getAggregateOperand());
+ auto *lateAsm=llvm::cast<llvm::InlineAsm>(lateCall->getCalledOperand());
+ lateCall->addFnAttr(llvm::Attribute::get(ctx,"fixture-attribute","kept"));
+ auto *consumer=imported.CreateCall(control.getOrInsertFunction("consume",
+    llvm::FunctionType::get(imported.getVoidTy(),{lateCall->getType()},false)),{lateCall});
+ llvm::SmallVector<llvm::ExtractValueInst *> oldFields;
+ llvm::Value *sum=lateValue;
+ for(unsigned i=1;i<=3;++i) {
+  auto *field=llvm::cast<llvm::ExtractValueInst>(imported.CreateExtractValue(lateCall,i));
+  oldFields.push_back(field);sum=imported.CreateAdd(sum,field);
+ }
+ imported.CreateRet(sum);
+ auto *df=lateCall->getMetadata("ebpfos.asm.preserves-df");
+ auto *memory=lateCall->getMetadata("ebpfos.koperation.memory");
+ koperation_data::bindPreservedRegisters(control,image);
+ auto *aggregate=llvm::cast<llvm::InsertValueInst>(consumer->getArgOperand(0));
+ auto *updated=llvm::cast<llvm::CallInst>(llvm::cast<llvm::ExtractValueInst>(
+    aggregate->getInsertedValueOperand())->getAggregateOperand());
+ auto *updatedAsm=llvm::cast<llvm::InlineAsm>(updated->getCalledOperand());
+ assert(updatedAsm->getConstraintString()==assembly->getConstraintString());
+ assert(updatedAsm->getAsmString()==lateAsm->getAsmString());
+ assert(updated->getMetadata("ebpfos.asm.preserves-df")==df);
+ assert(updated->getMetadata("ebpfos.koperation.memory")==memory);
+ assert(updated->getFnAttr("fixture-attribute").getValueAsString()=="kept");
+ for(auto *field:oldFields)assert(field->getAggregateOperand()==aggregate);
+ auto *second=llvm::cast<llvm::InsertValueInst>(aggregate->getAggregateOperand());
+ assert(second->getInsertedValueOperand()==lateArgs[1]);
+ assert(!llvm::verifyModule(control,&llvm::errs()));
+ // The same refresh is idempotent and leaves old scalar calls scalar.
+ koperation_data::bindPreservedRegisters(control,image);
+ assert(consumer->getArgOperand(0)==aggregate);
  b.SetInsertPoint(f->getEntryBlock().getTerminator());
+ control.getNamedMetadata("ebpfos.koperation.preserved-regs")->clearOperands();
  auto *old=koperation_data::emitKoperation(b,1,1,{},64);
  auto *scratch=llvm::cast<llvm::CallInst>(old);
  auto *before=llvm::cast<llvm::InlineAsm>(scratch->getCalledOperand());
@@ -67,7 +103,10 @@ int main(int argc,char **argv){
  module->setDataLayout("e-m:e-p:64:64-i64:64-i128:128-n32:64-S128");
  unsigned index=0;llvm::StringRef mode(argv[3]);bool guest=mode.starts_with("guest");
  bool provider=mode=="guest-provider";
- if(mode=="guest-root") {assert(argc==5);contractFixture(*module,argv[4],std::string(argv[2])+".btf");}
+ if(mode=="guest-root") {assert(argc==5);contractFixture(*module,argv[4],std::string(argv[2])+".btf");
+  // Start with conservative retained IR; bind the declaration AFTER calls
+  // have users, as the production backend does with prepared components.
+  module->getNamedMetadata("ebpfos.koperation.preserved-regs")->clearOperands();}
  for(llvm::Function &f:*module){if(f.isDeclaration())continue;
   auto *scope=f.getSubprogram();f.deleteBody();f.setSubprogram(scope);
   f.removeFnAttr(llvm::Attribute::Memory);f.removeFnAttr(llvm::Attribute::NoSync);
@@ -82,16 +121,21 @@ int main(int argc,char **argv){
   auto *value=koperation_data::emitKoperation(b,id,payload,args,64);
   if(provider){b.CreateRet(b.getInt64(0));++index;continue;}
   if(mode.starts_with("guest-root")) {
-   if(mode=="guest-root") {
-    auto *call=llvm::cast<llvm::CallInst>(value);
-    assert(llvm::cast<llvm::InlineAsm>(call->getCalledOperand())->getConstraintString()==
-       "={r0},{r1},~{r2},~{r3},~{memory}");
-   }
    value=b.CreateAdd(value,args[0]);
    value=b.CreateAdd(value,b.CreateCall(module->getOrInsertFunction(
       "bound_helper",llvm::FunctionType::get(b.getInt64Ty(),false))));
   }
   b.CreateRet(b.CreateAdd(value,b.getInt64(32000)));++index;
+ }
+ if(mode=="guest-root") {
+  ebpfos::BTF image((std::string(argv[2])+".btf").c_str());assert(image.data);
+  koperation_data::bindPreservedRegisters(*module,image);
+  for(auto &function:*module)for(auto &block:function)for(auto &instruction:block)
+   if(auto *call=llvm::dyn_cast<llvm::CallInst>(&instruction))
+    if(ebpfos::koperationFunction(*call))
+     assert(llvm::cast<llvm::InlineAsm>(call->getCalledOperand())->getConstraintString()==
+       "={r0},{r1},~{r2},~{r3},~{memory}");
+  assert(!llvm::verifyModule(*module,&llvm::errs()));
  }
  std::error_code ec;llvm::raw_fd_ostream output(argv[2],ec);if(ec)return 1;
  module->print(output,nullptr);return 0;

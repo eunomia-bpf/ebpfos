@@ -95,12 +95,80 @@ inline Value *emitKoperation(IRBuilder<> &builder, unsigned btfId, uint64_t payl
   return outputs.size()==1 ? call : builder.CreateExtractValue(call, 0);
 }
 
-// Imported/prepared IR already carries an invocation's outputs and input
-// ties. Refresh only unused scratch clobbers from the declared contract;
-// parameter defs, result defs, memory effects and raw operation bytes stay.
+// A tied register output that the native invocation preserves equals its
+// input. Remove that def and reconstruct the original aggregate for every
+// user, including users of the tied fields rather than just result zero.
+inline void refreshPreservedArguments(CallInst &call, InlineAsm &assembly,
+                                      unsigned id, unsigned preserved) {
+  auto *structure=dyn_cast<StructType>(call.getType());
+  auto payload=ebpfos::koperationPayload(call);
+  // Only the shared raw-byte encoder has operand references confined to
+  // comments. Other assembly templates keep their original operand numbers.
+  if (!structure || call.isMustTailCall() || !payload ||
+      assembly.getAsmString()!=koperationAssembly(id,*payload,call.arg_size()))return;
+  auto parsed=assembly.ParseConstraints();
+  SmallVector<StringRef,16> fields;
+  StringRef(assembly.getConstraintString()).split(fields,',');
+  if (fields.size()!=parsed.size())return;
+  SmallVector<int,16> arguments(parsed.size(),-1);
+  unsigned argument=0;
+  for (unsigned i=0;i<parsed.size();++i)
+    if (parsed[i].hasArg())arguments[i]=argument++;
+  SmallVector<int,8> replacements(structure->getNumElements(),-1);
+  SmallVector<unsigned,8> oldToNew;
+  SmallVector<Type *,8> outputs;
+  bool changed=false;
+  for (unsigned i=0;i<structure->getNumElements();++i) {
+    StringRef field=fields[i];unsigned reg=0;
+    int matching=parsed[i].MatchingInput;
+    if (field.consume_front("={r") && field.consume_back("}") &&
+        !field.getAsInteger(10,reg) && reg>0 && reg<16 &&
+        (preserved&(1u<<reg)) && matching>=0 &&
+        unsigned(matching)<arguments.size() && arguments[matching]>=0 &&
+        call.getArgOperand(arguments[matching])->getType()==structure->getElementType(i)) {
+      replacements[i]=arguments[matching];changed=true;
+    }
+    oldToNew.push_back(outputs.size());
+    if (replacements[i]<0)outputs.push_back(structure->getElementType(i));
+  }
+  if (!changed)return;
+  std::string constraints;
+  for (unsigned i=0;i<fields.size();++i) {
+    if (i<replacements.size() && replacements[i]>=0)continue;
+    std::string field=fields[i].str();unsigned output=0;
+    if (parsed[i].Type==InlineAsm::isInput && !fields[i].getAsInteger(10,output)) {
+      if (replacements[output]>=0)
+        field=fields[output].drop_front().str(); // ={rN} -> {rN}
+      else field=std::to_string(oldToNew[output]);
+    }
+    if (!constraints.empty())constraints+=',';
+    constraints+=field;
+  }
+  Type *result=outputs.size()==1 ? outputs.front():StructType::get(call.getContext(),outputs);
+  auto *type=FunctionType::get(result,call.getFunctionType()->params(),false);
+  auto *target=InlineAsm::get(type,assembly.getAsmString(),constraints,
+      assembly.hasSideEffects(),assembly.isAlignStack(),assembly.getDialect(),assembly.canThrow());
+  // Clone preserves bundles, calling convention, attributes, metadata, debug
+  // location and flags. Parameter types and the encoded operation stay fixed.
+  auto *updated=cast<CallInst>(call.clone());
+  updated->mutateFunctionType(type);updated->setCalledOperand(target);
+  updated->insertBefore(&call);updated->takeName(&call);
+  IRBuilder<> builder(&call);builder.SetCurrentDebugLocation(call.getDebugLoc());
+  Value *original=PoisonValue::get(structure);
+  for (unsigned i=0;i<replacements.size();++i) {
+    Value *value=replacements[i]>=0 ? call.getArgOperand(replacements[i]):
+        outputs.size()==1 ? updated:builder.CreateExtractValue(updated,oldToNew[i]);
+    original=builder.CreateInsertValue(original,value,i);
+  }
+  call.replaceAllUsesWith(original);call.eraseFromParent();
+}
+
+// Refresh retained calls as well as fresh emissions. Exception continuations
+// keep their result/edge layout; unused declared scratch defs can still go.
 inline void refreshPreservedScratchRegisters(Module &module) {
   for (Function &function:module) for (BasicBlock &block:function)
-    for (Instruction &instruction:block) {
+    for (auto cursor=block.begin();cursor!=block.end();) {
+      Instruction &instruction=*cursor++;
       auto *call=dyn_cast<CallBase>(&instruction);
       unsigned id=call ? ebpfos::koperationFunction(instruction):0;
       auto *assembly=id ? dyn_cast<InlineAsm>(call->getCalledOperand()):nullptr;
@@ -118,10 +186,14 @@ inline void refreshPreservedScratchRegisters(Module &module) {
         if (!constraints.empty())constraints+=',';
         constraints+=field;
       }
-      if (constraints!=assembly->getConstraintString())
-        call->setCalledOperand(InlineAsm::get(assembly->getFunctionType(),
+      if (constraints!=assembly->getConstraintString()) {
+        assembly=InlineAsm::get(assembly->getFunctionType(),
             assembly->getAsmString(),constraints,assembly->hasSideEffects(),
-            assembly->isAlignStack(),assembly->getDialect(),assembly->canThrow()));
+            assembly->isAlignStack(),assembly->getDialect(),assembly->canThrow());
+        call->setCalledOperand(assembly);
+      }
+      if (auto *ordinary=dyn_cast<CallInst>(call))
+        refreshPreservedArguments(*ordinary,*assembly,id,preserved);
     }
 }
 
