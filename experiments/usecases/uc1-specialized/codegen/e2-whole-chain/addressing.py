@@ -19,6 +19,7 @@ import struct
 import sys
 import os
 import gzip
+import tempfile
 from types import SimpleNamespace
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
