@@ -9,8 +9,13 @@ row per clause of the deliverable with the run that settles it, is "M10 status
 against the claim's clauses" at the end of this file** — that is the table to
 quote. Its driver row is settled by `agent-loopadd5-boot-20261113` (job 714):
 **all four families witnessed 4 of 4 in both scopes**, so the composition
-claim now covers the file path, the network path, the scheduler and the
-driver.
+claim now covers the file path, the network path, the scheduler and the driver.
+
+**On the current image the claim's tier status is one verified and three
+trusted**, from the four-family pair rebuilt against job 1125's image: "The
+four-family pair re-run on the 1125 image" (jobs 1145–1147) gives the sixteen
+phases, the per-component tiers from each phase's own transaction receipt, and
+both corpora's rows, all from the run files themselves.
 
 **Two things to know before quoting a number from here.** First, which image it
 came from: 713/714 (boots), 716 (cost) and 717 (LTP) ran on the build that was
@@ -6823,3 +6828,96 @@ is after 15:13 except job 728's selftest corpus, which completed at 15:59 — th
 one boot that survived, which is why it produced a corpus while the boots
 around it died. Everything else (713/714 at 12:41–12:52, 716 at 12:54, 717 at
 13:03) predates the break by hours and is unaffected.
+
+## The four-family pair re-run on the 1125 image (jobs 1145–1147, 2026-11-16)
+
+Every earlier composition number in this file came from a pair built against an
+older image. Job 1125 replaced `inputs/aot.bzImage` (kernel `8630c440b1`, AOT
+image written 08:28 UTC), so the four components were rebuilt against it
+(`pair-four-refresh-20261116/pair.json`, holders `function:alloc_pid`,
+`function:filemap_get_entry`, `function:inet_hash_connect`,
+`function:loop_add`; 210 name-resolvable `bpf_ebpfos_kop_*` records over the
+four packages) and the three measurements that settle the claim were repeated on
+that pair.
+
+**The claim's status is one verified, three trusted** — the same split as job
+714 and for the same per-component reasons, read this time from the run's own
+transaction receipts. Nothing here is a new admission.
+
+### The 16 phases (job 1145, `composition-four-refresh-boot-20261116`)
+
+16 phases = 4 components × 2 sides × 2 rounds, with the witnesses armed
+(`--witness`). From `scoped.csv`, every count is 16 of 16 unless noted:
+
+| field | value |
+|---|---|
+| `loader_rc` | 0 in 16 of 16 |
+| `linked_entries` / `restored_entries` | 1 / 1 in 16 of 16 |
+| `methods_observed` / `methods_executed` | 1 / 1 in 16 of 16 |
+| `other_task_executions` | **0** in 16 of 16 |
+| `shared_object_read_across_cgroups` | True in 16 of 16 |
+| `deferred_completed`, `deferred_crossed_switch` | True in 16 of 16 |
+| `same_processes` | True in 16 of 16 |
+| application progress, left rounds | 3,750 → **55,561** |
+| application progress, right rounds | 3,868 → **55,442** |
+
+So publications and rollbacks happen while both applications advance, nothing
+executes in the other cgroup, one descriptor is read across the cgroups in every
+phase, and deferred work queued before a switch completes after it.
+
+`judge.py` over the same run: 12 criteria, **6 pass, 5 record, 1 unknown, 0
+fail**. The passes are `application_restart`, `global_change`,
+`deferred_inconsistency`, `shared_object_crosses`, `deferred_crossed_switch`
+and `driver_path_reached` (4 of 4 phases carried a loop-control ioctl the driver
+served: `loop-ctl added index 70 rc=0`). The records are the five witness rows:
+all 16 phases ran a published body, and each component 4 of 4 phases. The
+unknown is `cells_read_full_file`, which needs a per-file arm this experiment
+does not compose — unchanged from job 714.
+
+### Per-component tier from the phases' own receipts
+
+Each phase writes `*.transaction.json`; the tiers in them, counted per
+component over the 4 phases each component has:
+
+| component | tier | phases |
+|---|---|---|
+| `alloc_pid` | trusted | 4 of 4 |
+| `filemap_get_entry` | trusted | 4 of 4 |
+| `inet_hash_connect` | **verified** | 4 of 4 |
+| `loop_add` | trusted | 4 of 4 |
+
+**One verified, three trusted.** The three trusted causes are the ones
+recorded above (nullable dereference, unresolved helper id, variadic
+`sprintf`); USECASE's repairs of them are in progress and this run predates
+them, so the status stands as measured until a rerun admits more.
+
+### Scope correctness on the same pair
+
+| run | corpus | rows | result |
+|---|---|---|---|
+| job 1146 `scoped-cases-four-refresh-20261116` | LTP, 3 published/rolled-back rounds | 1,498 case rows, 2,996 scope-correctness rows | **0 outcome changes, 0 unobserved** |
+| job 1147 `scoped-kst-four-refresh-20261116` | selftests, 1 round | 375 case rows (125 binaries × 3 passes), 750 scope-correctness rows | **6 of 750 changed, 0 unobserved** (exit 1) |
+
+Job 1146 publishes all four components in one transaction (`linked 4` /
+`restored 4` in its single `published-0.transaction.json`, with the same
+one-verified/three-trusted split). Its 8 differing left/right rows are
+`mkdir09` in all seven phases — a case that fails in `plain` too — plus
+`rolledback-0 writev03`, whose right side reported `TBROK Test killed!
+(timeout?)`: a timeout on one side, not an outcome change against the case's own
+baseline, which is why the 2,996 scope rows show 0 changes.
+
+Job 1147's six changed scope rows are two binaries, both already unstable in
+job 728: `ipc__msgque` (`skipped` → `failed` on the left in `published-0` and
+`rolledback-0`; its own `plain` left run reports `SKIP MSG_COPY not
+supported`, so the case is skip/fail-flaky on this image) and
+`pidfd__pidfd_autoreap_test` (`failed` → `passed` on **both** scopes in both
+later passes, moving in the opposite direction from the publication). Neither
+moves with the publication, so the statement stays "stability for the remaining
+123 of 125", not zero selftest change.
+
+### Composed cost
+
+`composed-perf-refresh-20261116` was queued as job 1150 with a dependency on
+1147; 1147's exit 1 made it `DependencyFailed` and it never ran. It is requeued
+as **job 1187** (`composed-perf-refresh2-20261116`, 8 ABBA pairs); its row is
+added here when it lands.
