@@ -48,7 +48,8 @@
       "experiments/verifier/2026-11-08-raise-verified/kprog-scalar-entry-frame.patch",
       "experiments/verifier/2026-11-08-raise-verified/kprog-scalar-register-frame.patch",
       "experiments/verifier/2026-11-08-raise-verified/kprog-scalar-register-frame-fix.patch",
-      "experiments/verifier/2026-11-08-raise-verified/kprog-scalar-move-frame.patch"
+      "experiments/verifier/2026-11-08-raise-verified/kprog-scalar-move-frame.patch",
+      "experiments/verifier/2026-11-08-raise-verified/kprog-scalar-move-frame-fix.patch"
     ],
     "lea_address_model": "raw/kops-lea-self-model-source740-self-frame-20261116",
     "lea_address_contexts": "raw/kops-lea-relocation-contexts-source740-all-lea-context-20261116",

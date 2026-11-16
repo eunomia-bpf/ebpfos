@@ -1,0 +1,13 @@
+--- a/kprog/tv/NativeLinkRelocation.lean
++++ b/kprog/tv/NativeLinkRelocation.lean
+@@ -516,8 +516,8 @@
+     (relation : ∀ reg, EntryEnvironment.materialize env frame (cells reg)=source.gpr reg)
+     (width : ScalarWidth) (destination input : RegisterSlice) (nextPc : Word) :
+     X86.step (.move width (.register destination) (.register input) nextPc) source =
+-      ⟨{source with gpr := fun reg => EntryEnvironment.materialize env frame
+-        (registerMove env frame cells width destination input reg), pc := nextPc},[],none⟩ := by
++      ⟨{source with gpr := (fun reg => EntryEnvironment.materialize env frame
++        (registerMove env frame cells width destination input reg)), pc := nextPc},[],none⟩ := by
+   rw [← X86Scalar.move_step_refines]
+   have read : KProgFormal.GeneratedX86RegRead.readAt (source.gpr input.reg)
+       (X86Scalar.handlerWidth width) (X86Scalar.lane input) =
