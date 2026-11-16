@@ -230,7 +230,7 @@ acceptance of C6 remains open.
 
 That storage mismatch is historical: IMAGE recaptured native24 source, native
 object and export guest together. MEASURE published the completed configured
-compiler stage in `969b354843`; its [report](../../measure/rungs/01-minimal-matched-source/2026-10-30/stages/compilation/analysis.md) is the authoritative
+compiler stage in `969b354843`; its [report](../../../archive/experiments/measure/rungs/01-minimal-matched-source/2026-10-30/stages/compilation/analysis.md) is the authoritative
 compiler-stage result. The frozen compiler includes the published native
 sequence and residual frame-intrinsic rules. No guessed ordinal binding or
 private constant was introduced. This handoff does not establish verifier/JIT

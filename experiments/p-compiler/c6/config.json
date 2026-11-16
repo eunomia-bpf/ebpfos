@@ -196,7 +196,7 @@
   "shared_exporter_limits": "Consolidation only, no new lowering, verifier authority, image-coverage or whole-kernel boot claim. Current shared guest #10 and existing single compiler build reused.",
   "compiler_stage_publication": {
     "commit": "969b3548439a1bb879eb32286bdfc4ad3839ac4d",
-    "report": "experiments/measure/rungs/01-minimal-matched-source/2026-10-30/stages/compilation/analysis.md",
+    "report": "archive/experiments/measure/rungs/01-minimal-matched-source/2026-10-30/stages/compilation/analysis.md",
     "scope": "Matching native24 configured-source compiler stage published by MEASURE; verifier/JIT export and complete AOT/native workload parity remain unfinished.",
     "compiler_snapshot": "5c91ab4d1b",
     "observation": "No new backend failure class in the completed receipt; no COMPILER measurement or coverage count."

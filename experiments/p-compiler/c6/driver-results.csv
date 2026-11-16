@@ -649,7 +649,7 @@ utc,test,observation,raw
 2026-10-30T18:40:02.430583+00:00,missing native frame,trusted pattern=0 fd=-524 errno=524 log=trusted kernel tier: safety proof skipped,results/asm/compiler-version-kvm
 2026-10-30T18:40:02.430587+00:00,missing native frame,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-version-kvm
 2026-10-30T18:40:02.430591+00:00,missing native frame,,results/asm/compiler-version-kvm
-2026-10-30T21:27:55.743173+00:00,published compiler stage,MEASURE publication969b354843; matching native24 compiler stage only; JIT export and completed AOT/native workload parity remain open,experiments/measure/rungs/01-minimal-matched-source/2026-10-30/stages/compilation/analysis.md
+2026-10-30T21:27:55.743173+00:00,published compiler stage,MEASURE publication969b354843; matching native24 compiler stage only; JIT export and completed AOT/native workload parity remain open,archive/experiments/measure/rungs/01-minimal-matched-source/2026-10-30/stages/compilation/analysis.md
 2026-10-30T22:56:50.588361+00:00,native comparison,normal name=accumulator_choice rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/native-symbol-integration-kvm
 2026-10-30T22:56:50.588389+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/native-symbol-integration-kvm
 2026-10-30T22:56:50.588396+00:00,native comparison,,results/asm/native-symbol-integration-kvm

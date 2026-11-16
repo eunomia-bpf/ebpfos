@@ -272,7 +272,7 @@ stdout and stderr. Actual Linux7.1.8 clang/LLD18.1.3 identities, serial logs,
 launch commands, image hashes, result archives and comparisons are retained
 under `results/measure-staged-runtime-matched-20261030/boot/`. Native24 was
 built18:34:45UTC, AOT25 at19:02:53UTC; each guest uses four CPUs and2GiB RAM.
-The [matching report](../rungs/01-minimal-matched/2026-10-30/analysis.md) and
+The [matching report](../../../archive/experiments/measure/rungs/01-minimal-matched/2026-10-30/analysis.md) and
 its compilation, verification and runtime snapshots publish the six fields
 and per-definition rows for each path. Its AOT result passes, runtime result
 fails, and the command returns failure overall. Compiler/verifier totals for
@@ -330,7 +330,7 @@ Staged publication now bypasses the historical once-daily gate: a completed
 stage does not need a new top-level schedule token. The regression preserves
 the preceding failed report while allowing the next stage report; all44
 focused measurement/CLI controls pass in0.91seconds. The same command produced
-the [next matching startup report](../rungs/01-minimal-matched/2026-10-30-02/analysis.md)
+the [next matching startup report](../../../archive/experiments/measure/rungs/01-minimal-matched/2026-10-30-02/analysis.md)
 without changing the completion tokens. Real KVM native24/startup AOT26
 BusyBox/virtio stdout and stderr parity passes. The runtime transaction still
 returns `EOPNOTSUPP`, so the overall command exits1 and runtime running remains
@@ -425,12 +425,12 @@ no clean source identity asserted. The source outputs and extracted inputs
 are retained in IMAGE's closed workspace archive.
 
 The same `measure` command, using the new
-[compiler-stage recipe](../rungs/01-minimal-matched-source/config.json), reads
+[compiler-stage recipe](../../../archive/experiments/measure/rungs/01-minimal-matched-source/config.json), reads
 those existing results and the matching native ELF. It performs no source
 extraction, native rebuild, recompilation or inventory refresh. It starts no
 parallel preparation/verification pipeline while the independent six-rung
 worker remains active. The compiler-stage report and per-definition rows
-are published in the [separate report](../rungs/01-minimal-matched-source/2026-10-30/analysis.md).
+are published in the [separate report](../../../archive/experiments/measure/rungs/01-minimal-matched-source/2026-10-30/analysis.md).
 The ELF reader took2.7971033938229084seconds. Raw commands and outputs are
 retained under `results/measure-native24-source-compilation-20261030/`;
 the source compilation itself is retained by IMAGE under
@@ -461,7 +461,7 @@ original startup results?
 
 Setup: [live-inputs.json](live-inputs.json) uses the existing inventory reader
 for every supplied non-LTO startup module and the LIVEAOT native ELF. There
-is no native rebuild. The separate [measurement recipe](../rungs/01-minimal-live/config.json)
+is no native rebuild. The separate [measurement recipe](../../../archive/experiments/measure/rungs/01-minimal-live/config.json)
 consumes LIVEAOT's extended configuration, startup export and unchanged Linux
 `hex_to_bin` source control. The source base is10101d3fb plus LIVEAOT's
 ec9e70ba08 repair and its retained shared overlay; no clean source snapshot
@@ -483,7 +483,7 @@ verifier rejection/retry and transactions remain in raw evidence.
 | Focused measurement/CLI controls |46 pass,0.90seconds |
 | Paired native/AOT BusyBox and virtio stdout/stderr | Pass |
 | Existing source replacement KVM control | All4 cases pass,34.42seconds |
-| AOT per-copy publication and restoration | Confirmed; six fields and per-definition rows in the [separate report](../rungs/01-minimal-live/2026-10-30/analysis.md) |
+| AOT per-copy publication and restoration | Confirmed; six fields and per-definition rows in the [separate report](../../../archive/experiments/measure/rungs/01-minimal-live/2026-10-30/analysis.md) |
 | Runtime source/BusyBox/virtio phase stdout and publication/restore | Controls pass |
 | Runtime separate workload stderr | Missing; running and live totals remain unknown |
 | Earlier unsupported startup results | Preserved unchanged |
