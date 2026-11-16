@@ -94,7 +94,7 @@ perf-m10-source-reemit:
 PERF_VERIFY_IMAGES ?= native aot
 perf-m10-component-verify: $(T)/inputs/exporter/image_export
 	$(if $(PERF_PREPARED_FILES),:,$(PYTHON) -m tools.aot.prepare --source $(PERF_COMPONENT) --output $(T)/raw/attribution/$(PERF_RUN)/component-verify/inputs)
-	@status=0; \
+	@status=0; readers=; \
 	 for image in $(PERF_VERIFY_IMAGES); do \
 	  $(PYTHON) -m tools.aot.export --verify-only --load-cpu-seconds 1 \
 	   --files $(or $(PERF_PREPARED_FILES),$(T)/raw/attribution/$(PERF_RUN)/component-verify/inputs/files.json) \
