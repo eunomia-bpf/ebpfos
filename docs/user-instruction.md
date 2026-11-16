@@ -2017,3 +2017,10 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-15 about 15:00Z: "后两个配置按文档不挡投稿就先不做" 不需要推迟, 直接删掉?" then "不要放进去." and "archove 也行吧". The BPF and full configurations left the ladder; their records moved to archive/ (b051c9993f, LEVELS fixed in 1484efeb30).
 - 2026-11-15 about 22:40Z: "是不是浪费时间了" (a question). Answered yes: the coordinator's own 00:00-08:00 UTC window rule left the heavy slot idle and lanes waiting; it is withdrawn, and the configuration chain and the isolation rebuild now run right after job 1075 (new jobs 1092-1098).
 - 2026-11-15 about 23:05Z: "还有哪些自己定的规定在造成等待? 全部查一遍 我们是不说禁止做一些莫名其妙的规定?" The coordinator checked every lane prompt, both coordination.md files, AGENTS.md, the hourly skill and the queue. Withdrawn and deleted (all the coordinator's own): the 00:00-08:00 UTC window and the daytime-isolation rule still written in the CORE, CONFIGS and USECASE prompts; KOPS's "no new inline-assembly family proof until the full census" (KOPS sat on a wait for it); USECASE's "Native single arm first, pairs only while the heavy group is idle"; running the control sample or verified-source-controls before pushing compiler paths and waiting for VERIFIED to settle them; E7 queued behind job 1075 (CORE sat on that wait from 19:33 to 23:22 UTC; E7 now runs as job 1099); the leftover BPF and full configurations sentence. Kept: the operator's words, the heavy group's single slot and the memory and disk waits (OOM, disk and eviction protection), and job dependencies where a job needs another job's output.
+
+## Restored 2026-11-16 (six-hour audit 2026-11-16 05:52: the record only grows)
+
+Two operator quotes that later rewrites of this file dropped, restored verbatim from the commits that first recorded them:
+
+- 2026-10-30 (recorded in 3fd21e7958): "另外, 代码是不是只有一套, 软件工程是不是也要改进? 不能各自做各自的代码, 代码模块功能不能重复."
+- 2026-11-11 (recorded in 7e6ecb97a6, on component discovery running single-threaded for 36 minutes): "所有都必须是多线程并行, 不要单线程的算法, 记住"
