@@ -132,6 +132,24 @@ def allocation_input(body):
     return result
 
 
+def introduced_frame_traffic(before, after):
+    """Count accesses to object IDs first seen between the two MIR dumps.
+
+    Keep original locals separate from allocator-introduced objects. This
+    records pass-boundary evidence, not dynamic traffic or a spill proof.
+    """
+    old = set(re.findall(r'^\s*fi#(-?\d+):', before, re.M))
+    new = set(re.findall(r'^\s*fi#(-?\d+):', after, re.M)) - old
+    stores = loads = 0
+    for line in after.splitlines():
+        store = re.search(r'\bST\w* [^\n]*, %stack\.(-?\d+)', line)
+        load = re.search(r'= LD\w* %stack\.(-?\d+)', line)
+        stores += bool(store and store[1] in new)
+        loads += bool(load and load[1] in new)
+    return dict(introduced_frame_objects=len(new), introduced_frame_stores=stores,
+                introduced_frame_loads=loads)
+
+
 def pressure_cohort(units, entries, codegen, out, allocator_variants=False):
     """Inspect actual allocation on the compiler-derived chain, using one backend.
 
@@ -181,7 +199,8 @@ def pressure_cohort(units, entries, codegen, out, allocator_variants=False):
         stem.with_suffix('.stdout').write_bytes(result.stdout)
         text = result.stderr.decode(errors='replace')
         body = mir_body(text, row['function'], 'After Virtual Register Rewriter')
-        before = allocation_input(mir_body(text, row['function'], 'Before Greedy Register Allocator'))
+        before_body = mir_body(text, row['function'], 'Before Greedy Register Allocator')
+        before = allocation_input(before_body)
         stem.with_suffix('.pre-ra.json').write_text(json.dumps(before, indent=2)+'\n')
         complete = result.returncode == 0 and body is not None and before is not None
         return dict(unit=row['id'], function=row['function'], variant=variant,
@@ -190,7 +209,10 @@ def pressure_cohort(units, entries, codegen, out, allocator_variants=False):
                     frame_stores=len(re.findall(r'\bST\w* [^\n]*, %stack\.', body)) if complete else None,
                     frame_loads=len(re.findall(r'= LD\w* %stack\.', body)) if complete else None,
                     r12_explicit=sum(bool(re.search(r'\$(?:r12|w12)\b', line.split(', implicit')[0]))
-                                     for line in body.splitlines()) if complete else None)
+                                     for line in body.splitlines()) if complete else None,
+                    **(introduced_frame_traffic(before_body, body) if complete else dict(
+                        introduced_frame_objects=None, introduced_frame_stores=None,
+                        introduced_frame_loads=None)))
 
     tasks = [(row, variant) for row in selected for variant in variants]
     with ThreadPoolExecutor(max_workers=os.cpu_count()) as pool:
