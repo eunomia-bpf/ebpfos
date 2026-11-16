@@ -56,3 +56,16 @@ The census root and both provider paths now use the same per-call payload
 rebinding implementation as backend emission before linking. The existing
 binding guest fixture combines two colliding source namespaces; the earlier
 single-operation fixture did not cover that import boundary.
+
+November 16's focused composition loads 1166–1173 expose the source-condition
+variant. Passing an explicit baseline C file suppressed the proposal adapter's
+original-source conditions, and the later KOperation relocation re-emitted
+LLVM without those conditions again. A leading legacy variadic-model message
+was followed by real body verification and a terminal nullable-pointer refusal.
+The shared proposal path now retains original facts per unit before merging
+private copies, and the version producer carries that same original scope
+through relocation. Decoded KOperation memory uses also need their original
+source-use coordinates. After those repairs the unchanged driver baseline and
+its retained candidate both load normally on Native and the isolation image;
+the process component advances to an independent stack-index refusal. The
+full evidence and remaining limits are in the [attribution analysis](../../experiments/perf/attribution/analysis.md).
