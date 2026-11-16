@@ -144,6 +144,19 @@ def events(path, *, event_names=None):
     can correlate the same trace without guessing a function from samples.
     Stack continuation lines and trace headers remain in the original file.
     """
+    if str(path).endswith('.trace-parts.json.gz'):
+        with gzip.open(path, 'rt') as stream:
+            parts = json.load(stream)
+        def records(name):
+            source = path.parent/(name+'.gz')
+            for row in events(source, event_names=event_names):
+                yield dict(row, trace_part=str(source))
+        # Filter each CPU's headers before parsing and merging, rather than
+        # decoding every unrelated IRQ header twice through the text view.
+        # A record's line now refers directly to its retained trace_part.
+        yield from heapq.merge(*(records(name) for name in parts),
+                               key=lambda row: row['monotonic_ns'])
+        return
     with trace_text(path) as stream:
         for number, line in enumerate(stream, 1):
             # Skip unrelated high-rate IRQ events before parsing task/timestamp
