@@ -464,7 +464,9 @@ kops-call-model:
 	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
 	  $(if $(KOPS_LEAN_THREADS),--lean-threads $(KOPS_LEAN_THREADS)) \
 	  $(if $(filter 0,$(KOPS_LEAN_ASYNC)),--no-lean-async) \
-	  --formal-patches $(KOPS_FORMAL_PATCHES) --formal-targets tv:NativeLinkRelocationTable tv:ControlABIComposition --output $(RAW)/kops-call-model-$(KOPS_RUN)
+	  --formal-patches $(KOPS_FORMAL_PATCHES) \
+	  --formal-targets $(or $(KOPS_FORMAL_TARGETS),tv:NativeLinkRelocationTable tv:ControlABIComposition) \
+	  --output $(RAW)/kops-call-model-$(KOPS_RUN)
 
 kops-ud2-model:
 	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
