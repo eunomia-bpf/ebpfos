@@ -151,6 +151,8 @@ def pressure_cohort(units, entries, codegen, out, allocator_variants=False):
             'split-size': ('--split-spill-mode=size',),
             'split-speed': ('--split-spill-mode=speed',),
             'eviction-wide': ('--regalloc-eviction-max-interference-cutoff=64',),
+            'deferred-spilling': ('--enable-deferred-spilling=true',),
+            'local-reassign': ('--enable-local-reassign=true',),
         })
 
     def one(item):
