@@ -946,6 +946,15 @@ int main(int argc, char **argv)
    continue;
   }
   ++loaded_objects;
+  /* Keep each finished object's answer on disk: the receipt below is
+   * written once, at the end, so a guest killed by its own OOM killer
+   * (2,404 of 11-15's 8,808 live guests) exported none, and every
+   * definition in the piece lost its result. A per-object write costs the
+   * piece's own size each time, which the tmpfs output holds for a
+   * thousand definitions. Publication below updates it once more. */
+  if (result_path)
+   write_tier_result(result_path, rc, false, false, cgroup ? "kernel_rule" : "entry_link",
+                     false, 0, 0);
   if (object->native_error) {free(object->data);object->data = NULL;continue;}
   /* The program descriptors retain the kernel programs, maps and BTF. Drop
    * libbpf's userspace relocation/type data before opening the next object;

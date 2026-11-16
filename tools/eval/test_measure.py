@@ -1122,9 +1122,13 @@ class Measurement(unittest.TestCase):
             self.assertFalse(answered(folder, lines))  # no receipt: evidence lost
             (folder/'run/transaction.json.gz').write_bytes(gzip.compress(json.dumps(
                 dict(returncode=-22, functions=[dict(function='a'), dict(function='b')])).encode()))
-            self.assertTrue(answered(folder, lines))  # both named, nothing to retry
+            self.assertFalse(answered(folder, lines))  # named, but publication never ran
             (folder/'run/transaction.json.gz').write_bytes(gzip.compress(json.dumps(
-                dict(returncode=-22, functions=[dict(function='a')])).encode()))
+                dict(returncode=-22, publication_attempted=True,
+                     functions=[dict(function='a'), dict(function='b')])).encode()))
+            self.assertTrue(answered(folder, lines))  # finished: both named
+            (folder/'run/transaction.json.gz').write_bytes(gzip.compress(json.dumps(
+                dict(returncode=-22, publication_attempted=True, functions=[dict(function='a')])).encode()))
             self.assertFalse(answered(folder, lines))  # b unanswered
 
     def test_the_object_the_killed_loader_named_is_retried_alone(self):

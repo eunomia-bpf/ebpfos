@@ -175,17 +175,19 @@ def loading_object(folder):
 
 
 def answered(folder, lines):
-    """Does this piece's receipt name every target it planned?
+    """Did this piece's loader finish the transaction for every target?
 
-    A receipt exists only when the loader reached its end, and it names each
-    planned target it got to. A missing receipt or a missing target means the
-    piece's evidence for that definition was lost (an OOM-killed loader,
-    1189/1208/1222), so only then is a retry of smaller pieces worth a guest.
+    A receipt names every planned target, and the loader now also writes one
+    after each object, so a receipt alone does not say the piece finished: only
+    one that attempted publication covers the whole piece. A killed loader's
+    receipt leaves the targets it never reached unanswered.
     """
     try:
         receipt = json.loads(gzip.decompress((folder/'run/transaction.json.gz').read_bytes()))
         names = {row['function'] for row in receipt['functions']}
     except (OSError, ValueError, KeyError):
+        return False
+    if not receipt.get('publication_attempted'):
         return False
     return {line.split('\t')[2] for line in lines} <= names
 
