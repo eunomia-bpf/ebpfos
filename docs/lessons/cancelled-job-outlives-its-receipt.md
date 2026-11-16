@@ -47,3 +47,23 @@ signal. This recurrence distinguishes a supervisor signal from a queue receipt:
 the active process tree and artifact timestamps establish whether a base writer
 has ended. Raw receipts and the two artifact times remain in the
 [KOperation analysis](../../experiments/verifier/2026-11-08-raise-verified/kops/analysis.md).
+
+On November 16, phobos-vt's cancelled job 1082 supplied a delayed recurrence.
+Its queue entry said Killed, but shell 2336164, parent 1, had survived since
+November 15 19:27:33. The shell slept until 00:05 and then launched the old
+`config boot` command at 00:04:59, even though its replacement 1101 was still
+queued behind live measurement 1075. The surviving shell started profiler
+2564888, tree runner 2564895 and make 2567047. Configuration completed and
+Native compilation began outside the intended queue order.
+
+USECASE listed descendants by that exact parent relation, stopped the listed
+tree, refreshed the exact PID list, and killed those obsolete processes only.
+All raw build outputs remain. The installed Native and AOT image timestamps
+read after the stop were November 15 14:54:46 and 17:52:02, both before this
+orphan run; the host load and configuration did change. This observation
+supplies no workload or coverage result. Raw process evidence is
+`TREE/raw/steps-isolation-pair-timers-20261116/cancelled-1082-processes.json`;
+the original request and worker log remain under `queue/job-1082/trials/`.
+The existing terminating-signal handler does not retroactively own a shell
+whose supervisor was already lost. A future-dated sleeper can therefore
+restart work hours after the receipt, rather than merely continue it.
