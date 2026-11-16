@@ -4286,3 +4286,20 @@ concrete entry, retained object, memory authority and event correspondences
 that their statements accept as premises. This is a completed model-checking
 step, with no guest boot, no new normal-verifier admission and no change to
 the six measurement definitions. Failed 840/842 evidence stays separate.
+
+### Production-base binding control after the package failure
+
+839 ends before a census guest starts: packaging's object-arguments stage
+loads the canonical types.so, which reports unknown pass name
+`ebpfos-btf-native-object-descriptions`. The source registers that pass,
+while the shared plugin is dated November 15 00:40. This is a stale tool
+artifact, with no aggregate budget excess (2,944,713,728 bytes sampled PSS
+under the actual 15 GiB). VERIFIED receives the exact stage/source diagnosis
+and retains ownership of shared tool refresh and packaging.
+
+841 is dependency-failed without a worker or memory record, so it executes
+no test or guest. The next binding job uses the same existing test, reused
+exporter, unchanged Native a7 and linked BTF from 11:09, with no package or
+Native prerequisite. Its dry-run schedules only that test. The fixture's
+synthetic-contract scope remains unchanged; the six measurement definitions
+and whole-definition verdict labels remain unchanged.
