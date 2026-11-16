@@ -1,6 +1,12 @@
 # PERF uses the shared tree runner; these targets do not rebuild Source.
 # MAKEFILES=$PWD/experiments/perf/attribution/perf.mk is read before tree.mk.
 PERF_RUN ?= $(shell date -u +%Y%m%dT%H%M%SZ)
+.PHONY: perf-m10-native-inputs
+perf-m10-native-inputs:
+	$(PYTHON) -m tools.toolchain btf-types.so --output $(T)/compiler/types.so
+	mkdir -p $(T)/raw/attribution/$(PERF_RUN)/native-inputs
+	EBPFOS_TYPE_BTF=$(T)/inputs/native.vmlinux opt-18 -load-pass-plugin=$(T)/compiler/types.so -passes=ebpfos-btf-native-object-arguments,verify $(PERF_INPUT_IR) -o $(T)/raw/attribution/$(PERF_RUN)/native-inputs/load.bc
+	llvm-dis-18 $(T)/raw/attribution/$(PERF_RUN)/native-inputs/load.bc -o $(T)/raw/attribution/$(PERF_RUN)/native-inputs/load.ll
 .PHONY: perf-m10-static-trampoline
 perf-m10-static-trampoline: $(T)/inputs/exporter/image_export
 	EBPFOS_IMAGE_LINK_TREE=$(T) PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q --guest --kernel-image=$(T)/inputs/native.bzImage --guest-results=$(T)/raw/attribution/$(PERF_RUN) runtime/tests/test_native_call_kvm.py::test_variadic_static_trampoline_load
