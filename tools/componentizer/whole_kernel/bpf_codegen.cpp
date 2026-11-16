@@ -42,6 +42,7 @@
 #include <cstdlib>
 #include "llvm/Support/MemoryBuffer.h"
 #include "llvm/ADT/DenseMap.h"
+#include "llvm/ADT/SmallString.h"
 #include "llvm/Support/JSON.h"
 #include <optional>
 
@@ -476,9 +477,21 @@ int main(int argc,char **argv) {
  }
  ebpfos::materializeBooleanResults(*module);
  SmallString<256> pendingPath;int outputDescriptor;
- std::error_code ec=sys::fs::createUniqueFile(Twine(outputPath)+".pending-%%%%%%",outputDescriptor,pendingPath);
+ sys::fs::file_status outputStatus;
+ auto statusError=sys::fs::symlink_status(outputPath,outputStatus);
+ // Caller-owned descriptor links, devices and pipes remain streams. Named
+ // regular files are the publication boundary and use atomic replacement.
+ bool streamOutput=outputPath=="-" || (!statusError && !sys::fs::is_regular_file(outputStatus));
+ std::error_code ec;
+ std::unique_ptr<raw_fd_ostream> outputStream;
+ if(streamOutput) {
+  pendingPath=outputPath;outputStream=std::make_unique<raw_fd_ostream>(outputPath,ec,sys::fs::OF_None);
+ } else {
+  ec=sys::fs::createUniqueFile(Twine(outputPath)+".pending-%%%%%%",outputDescriptor,pendingPath);
+  if(!ec)outputStream=std::make_unique<raw_fd_ostream>(outputDescriptor,true);
+ }
  if(ec){errs()<<ec.message()<<'\n';return OutputFailure;}
- raw_fd_ostream output(outputDescriptor,true);
+ auto &output=*outputStream;
  legacy::PassManager passes;passes.add(createTargetTransformInfoWrapperPass(machine->getTargetIRAnalysis()));
  auto *configuration=machine->createPassConfig(passes);
  configuration->setDisableVerify(false);
@@ -508,7 +521,7 @@ int main(int argc,char **argv) {
  if(failed) {
   errs()<<"retained incomplete BPF output: "<<pendingPath<<'\n';return BodyEmissionFailure;
  }
- if(auto error=sys::fs::rename(pendingPath,outputPath)) {
+ if(!streamOutput)if(auto error=sys::fs::rename(pendingPath,outputPath)) {
   errs()<<error.message()<<"; retained BPF output: "<<pendingPath<<'\n';return OutputFailure;
  }
  return 0;

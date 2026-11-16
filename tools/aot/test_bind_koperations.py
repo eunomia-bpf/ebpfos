@@ -95,6 +95,14 @@ def test_rebound_operation_exports_and_executes(request, tmp_path, *, target_btf
     assert failure.returncode == 8, failure.stderr.decode(errors='replace')
     assert preserved.read_bytes() == original_bytes
     assert list(output.glob('declared-body.o.pending-*'))
+    descriptor = os.memfd_create('emission-output-control')
+    try:
+        subprocess.run([compiler,tmp_path/'load.bc','-o','/proc/self/fd/'+str(descriptor)],
+                       pass_fds=(descriptor,),check=True)
+        os.lseek(descriptor,0,os.SEEK_SET)
+        assert os.read(descriptor,4) == b'\x7fELF'
+    finally:
+        os.close(descriptor)
     provider = tmp_path/'provider'
     provider.mkdir()
     emit_calls(provider, 'guest-provider')
