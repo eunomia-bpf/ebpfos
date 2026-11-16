@@ -17,14 +17,17 @@ usage (heavy group, one job):
 import argparse
 import csv
 import json
+import os
 import statistics
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from tools.kvm_guest import guest  # noqa: E402
+from tools.kvm_guest.memory import pin_vcpus  # noqa: E402
 from experiments.perf.attribution.run import record_inputs  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
@@ -124,6 +127,8 @@ def main():
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--run', required=True)
     parser.add_argument('--cpus', default='0-3')
+    parser.add_argument('--pin-vcpus', action='store_true',
+                        help='bind each guest vCPU to one host CPU in the selected set')
     parser.add_argument('--cycles', type=int, default=1,
                         help='repeat the whole Native/compiled pair and take the median per mode; '
                              'alternates the order so host drift hits both arms')
@@ -183,11 +188,20 @@ def main():
           # affinity, so the whole driver runs pinned and both arms share one CPU
           # set without a wrapper.
           if not args.summarize_only:
-              guest(out, out, tree/'inputs'/('native.bzImage' if image == 'native' else 'aot.bzImage'),
-                    {'syscall-bench': bench, 'bench-body': body, 'kv-server': kv,
-                     'low-level': tree/'inputs/workloads/low-level',
-                     'fio': tree/'inputs/workloads/e4/fio', 'fio.job': raw/'fio.job'}, launch, image,
-                    memory_mib=2048, staging_root=raw/'staging')
+              with tempfile.TemporaryDirectory(prefix='perf-pinning-', dir='/var/tmp') as control:
+                  qmp = Path(control)/'qmp.sock'
+                  pinned = []
+                  def pin(process, data):
+                      if not pinned:
+                          pinned.extend(pin_vcpus(qmp, sorted(os.sched_getaffinity(0))))
+                          (out/'pinning.json').write_text(json.dumps(pinned, indent=2)+'\n')
+                  placement = dict(extra_qemu_args=('-qmp', f'unix:{qmp},server=on,wait=off'),
+                                   on_serial=pin) if args.pin_vcpus else {}
+                  guest(out, out, tree/'inputs'/('native.bzImage' if image == 'native' else 'aot.bzImage'),
+                        {'syscall-bench': bench, 'bench-body': body, 'kv-server': kv,
+                         'low-level': tree/'inputs/workloads/low-level',
+                         'fio': tree/'inputs/workloads/e4/fio', 'fio.job': raw/'fio.job'}, launch, image,
+                        memory_mib=2048, staging_root=raw/'staging', **placement)
           measured = {}
           if USE_FIO:
               fio = []

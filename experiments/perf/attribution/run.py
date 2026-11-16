@@ -17,6 +17,7 @@ import csv
 import gzip
 from concurrent.futures import ThreadPoolExecutor
 import json
+import os
 import re
 import subprocess
 import sys
@@ -28,6 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from tools.kvm_guest import guest  # noqa: E402
+from tools.kvm_guest.memory import pin_vcpus  # noqa: E402
 from tools.kvm_guest.rip_sampler import sample_rips, symbols_of  # noqa: E402
 
 LOOPS = {
@@ -158,6 +160,8 @@ def main():
     parser.add_argument('--count', type=int, help='loop count; nginx uses timed seconds (default120)')
     parser.add_argument('--applications',type=Path,help='shared static bundle for nginx')
     parser.add_argument('--cpus',default='0-3')
+    parser.add_argument('--pin-vcpus', action='store_true',
+                        help='bind each guest vCPU to one host CPU in the selected set')
     parser.add_argument('--resume',action='store_true',help='reanalyze retained RIP samples; run missing arms')
     parser.add_argument('--samples', type=int, default=400)
     parser.add_argument('--interval', type=float, default=0.1)
@@ -191,7 +195,11 @@ def main():
         subprocess.run(['bash', '-n'], input=launch, text=True, check=True)
         rips, stop, started = [], threading.Event(), threading.Event()
         serial_seen=bytearray()
+        pinned=[]
         def serial_callback(process, data):
+            if args.pin_vcpus and not pinned:
+                pinned.extend(pin_vcpus(socket, sorted(os.sched_getaffinity(0))))
+                (args.out/'pinning.json').write_text(json.dumps(pinned, indent=2)+'\n')
             serial_seen.extend(data)
             if b'PERF_ATTRIBUTION_START' in serial_seen:
                 started.set()
@@ -211,7 +219,7 @@ def main():
             try:
                 guest(work, args.out, image, files, launch, 'run',
                       memory_mib=2048, timeout_seconds=args.timeout, retire_staging=False,staging_root=args.out/'staging',
-                      on_serial=serial_callback if args.workload=='nginx' else None,
+                      on_serial=serial_callback if args.workload=='nginx' or args.pin_vcpus else None,
                       extra_qemu_args=['-qmp', f'unix:{socket},server=on,wait=off'])
             finally:
                 stop.set()
