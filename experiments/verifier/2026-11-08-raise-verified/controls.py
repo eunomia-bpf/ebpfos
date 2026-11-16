@@ -107,7 +107,7 @@ def aot_lifetime(tree, output):
 
 
 def assembly_group(tree, output, report, baseline, opcode, requires=None, reprepare=False, prepared=None,
-                   memory_mib=2048, load_jobs=0):
+                   memory_mib=2048, load_jobs=0, native_family=None, diagnostic=None):
     """Reverify a complete source-opcode family using retained prepared objects."""
     from tools.aot.prepare import pool_labels
     output.mkdir(parents=True, exist_ok=True)
@@ -115,7 +115,13 @@ def assembly_group(tree, output, report, baseline, opcode, requires=None, reprep
     opcodes=set(opcode.split(','))
     opcode_pattern=re.compile(opcode[3:]) if opcode.startswith('re:') else None
     required=set(requires.split(',')) if requires else set()
-    for page in sorted(report.glob('definitions*.csv')):
+    before={row['function']:row for row in csv.DictReader((baseline/'entries.csv').open())}
+    if native_family:
+        for page in sorted(report.glob('records*.csv')):
+            for row in csv.DictReader(page.open()):
+                if native_family in row['machine_mnemonics'].split('; '):
+                    selected.add(row['function'])
+    for page in (() if native_family else sorted(report.glob('definitions*.csv'))):
         for row in csv.DictReader(page.open()):
             present=set(row['mc_opcodes'].split('; ')) if row['mc_opcodes'] else set()
             complete=(all(opcode_pattern.fullmatch(item) for item in present)
@@ -123,6 +129,8 @@ def assembly_group(tree, output, report, baseline, opcode, requires=None, reprep
             if (present and (opcodes=={'*'} or row['status']=='decoded' and complete) and
                 (not required or present & required)):
                 selected.add(row['function'])
+    if diagnostic:
+        selected={name for name in selected if before.get(name,{}).get('first_diagnostic')==diagnostic}
     if not selected:
         raise ValueError('source inventory has no complete '+opcode+' family')
     source = prepared or tree/'inputs/prepared/export'
@@ -139,14 +147,35 @@ def assembly_group(tree, output, report, baseline, opcode, requires=None, reprep
     lines = [line for line in Path(files['image.tsv']).read_text().splitlines()
              if line.split('\t')[2] in selected]
     (output/'image.tsv').write_text(''.join(line+'\n' for line in lines))
-    subset = dict(files, **{'image.tsv':str(output/'image.tsv')})
+    required_files={field for line in lines for field in (line.split('\t')[0],line.split('\t')[4])}
+    required_files.add('field-authority.tsv')
+    subset={name:path for name,path in files.items() if name in required_files}
+    subset['image.tsv']=str(output/'image.tsv')
     (output/'files.json').write_text(json.dumps(subset, indent=2)+'\n')
     pool_source=source/'pools.json' if reprepare or prepared else tree/'inputs/prepared/pools.json'
     pools = pool_labels(subset, json.loads(pool_source.read_text()), source_files=files)
     (output/'pools.json').write_text(json.dumps(pools)+'\n')
     (output/'cohort.json').write_text(json.dumps(dict(opcode=opcode, requires=requires, source=str(report),
+        native_family=native_family,diagnostic=diagnostic,
         selected_definitions=len(selected), prepared_entries=len(lines)), indent=2)+'\n')
-    subprocess.run([sys.executable,'-m','tools.aot.census_export','--verify-only',
+    if native_family:
+        # One focused family batch uses the same export/collector as every
+        # census batch, without starting a second whole-corpus orchestrator.
+        from tools.aot.census_export import summarize_verification
+        options=SimpleNamespace(run=output/'verification/guests/batch-000',reload_plan=None,
+            driver=tree/'inputs/exporter/image_export',kernel_image=tree/'inputs/native.bzImage',
+            verify_only=True,private_prototypes=False,load_jobs=load_jobs,
+            memory_mib=memory_mib,cpus=4,timeout_seconds=1200)
+        options.run.mkdir(parents=True,exist_ok=True)
+        rc=export_units({name:Path(path) for name,path in subset.items()},options)
+        rows=collect_verification(options.run,output/'verification/batch-000/objects',subset)
+        for row in rows:
+            row['batch']='batch-000'
+        summarize_verification(output/'verification',rows,baseline)
+        if rc:
+            raise RuntimeError('focused census lost a load; see '+str(options.run))
+    else:
+        subprocess.run([sys.executable,'-m','tools.aot.census_export','--verify-only',
         '--files',str(output/'files.json'),'--constant-pools',str(output/'pools.json'),
         '--driver',str(tree/'inputs/exporter/image_export'),
         '--kernel-image',str(tree/'inputs/native.bzImage'),
@@ -155,13 +184,12 @@ def assembly_group(tree, output, report, baseline, opcode, requires=None, reprep
         '--config',str(tree/'kernel.config'),'--source-config',str(tree/'kernel.config'),
         '--jobs',str(os.cpu_count() or 1),'--memory-mib',str(memory_mib),
         '--load-jobs',str(load_jobs),'--batch-size','512'],check=True)
-    before={row['function']:row for row in csv.DictReader((baseline/'entries.csv').open())}
     after=list(csv.DictReader((output/'verification/entries.csv').open()))
     with (output/'comparison.csv').open('w') as stream:
         writer=csv.DictWriter(stream,['function','before','after','first_diagnostic'],lineterminator='\n');writer.writeheader()
         writer.writerows(dict(function=row['function'],before=before.get(row['function'],{}).get('status','absent'),
                               after=row['status'],first_diagnostic=row['first_diagnostic']) for row in after)
-    print('Focused '+opcode+' admissions:',sum(row['status']=='verified' for row in after),'/',len(after),flush=True)
+    print('Focused '+(native_family or opcode)+' admissions:',sum(row['status']=='verified' for row in after),'/',len(after),flush=True)
 
 
 def literal_group(tree, output, censuses):
@@ -1071,6 +1099,8 @@ def main():
     parser.add_argument('--assembly-prepared', type=Path)
     parser.add_argument('--assembly-memory-mib', type=int, default=2048)
     parser.add_argument('--assembly-load-jobs', type=int, default=0)
+    parser.add_argument('--assembly-native-family', help='actual instruction-record family for a whole-definition census batch')
+    parser.add_argument('--assembly-diagnostic', help='recorded first refusal to isolate within that family')
     parser.add_argument('--kops-controls', action='store_true')
     parser.add_argument('--kops-family', choices=('ud2','percpu','preserving','lea','rmw','percpu_indirect','percpu_rmw','alternatives','literals','architectural','msr_fault','flags','arithmetic','ports','exchange','conditions','literal_binding','bits','thunks','cpu','port_partial','descriptor','absolute_gs','stack_barrier','store','load','typed_exchange','half_rmw','readonly','fault_read','fault_write','strings'), default='ud2')
     args = parser.parse_args()
@@ -1090,7 +1120,7 @@ def main():
         assembly_group(args.tree.resolve(),args.output.resolve(),args.assembly_group.resolve(),
                        args.baseline.resolve(),args.assembly_opcode,args.assembly_requires,args.assembly_reprepare,
                        args.assembly_prepared.resolve() if args.assembly_prepared else None,
-                       args.assembly_memory_mib,args.assembly_load_jobs)
+                       args.assembly_memory_mib,args.assembly_load_jobs,args.assembly_native_family,args.assembly_diagnostic)
         return
     if args.kops_controls:
         kops_controls(args.tree.resolve(),args.output.resolve(),args.kops_family)

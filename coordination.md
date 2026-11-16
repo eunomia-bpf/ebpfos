@@ -1191,3 +1191,19 @@ code/return environment and scoped helper effects remain unproved. Prefer
 this final entry scope when discussing compatibility; the earlier context-
 bound probe remains historical data. No extra ordinary code/kernel/runtime
 check, image writer, coverage-definition change or new wait is introduced.
+
+KOPS 2026-11-16 04:15 UTC: following the coordinator's whole-definition
+objective, I traced the actual census rejection R12 !read_ok (205 retained
+UD2-family entries) to current-task KOperation proof expansion: native MOV-GS
+changes only RAX, while its helper158 proof cleared R1-R5/R12. Kernel
+12816872d adds one descriptor-defined proof-helper preserve mask, carried
+only on expanded helper instructions, and keeps normal-state, liveness and
+precision backtracking effects consistent. Ordinary helpers keep their
+clobbers; native emitted bytes and coerce>=8 / compiled-code preservation
+stay unchanged. Kernel source has fast-forwarded to main's8630 pin before
+this fix; no Native file is replaced yet. The whole-definition subset uses
+the same tools.aot.export normal loader/collector as census batches, with
+only referenced prepared objects supplied. This fixes the previous mismatch
+between model-only progress and the census's actual failures. In-flight748
+must be harvested/stopped before replacing its Native input; VERIFIED has
+the concrete dependency in its inbox. Source and subset work continue now.
