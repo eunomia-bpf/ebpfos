@@ -538,7 +538,12 @@ def formal_check(tree, targets, output, jobs):
         with unit_memory_slot(memory/name.replace('.', '_'), 'lean'):
             with (output/(name+'.log')).open('wb') as stream:
                 result = profiled_run(command, cwd=source, stdout=stream, stderr=subprocess.STDOUT,
-                                      env={**os.environ, 'LEAN_PATH':str(build), 'MALLOC_ARENA_MAX':'2'})
+                                      # Lean's bundled mimalloc reserves 1 GiB arenas by default.
+                                      # Job 761 exhausted RLIMIT_AS on those virtual reservations
+                                      # with <1 GiB resident in the failing process. Use 128 MiB
+                                      # arenas; the queue's address-space and PSS limits stay.
+                                      env={**os.environ, 'LEAN_PATH':str(build),
+                                           'MIMALLOC_ARENA_RESERVE':'131072'})
         return dict(module=name, status='checked' if result.returncode == 0 else 'failed',
                     seconds=round(time.monotonic()-begun, 3), returncode=result.returncode)
     pending, done, failed, active, results = set(graph), set(), set(), {}, []
