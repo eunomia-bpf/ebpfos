@@ -403,7 +403,7 @@ def operation_observations(tree, inputs, output, *, family='mov-gs'):
                           scope='concrete GPR observations, not a universal KOperation proof')), flush=True)
 
 
-def run_operation_observer(tree,output,*,subject):
+def run_operation_observer(tree,output,*,subject,workers=1):
     """Compile the shared observation fixture and retain its real guest run."""
     from tools.kvm_guest import guest
     build = tree/'build/tools/kprog'
@@ -414,12 +414,91 @@ def run_operation_observer(tree,output,*,subject):
     (output/'build.json').write_text(json.dumps(command)+'\n')
     with (output/'build.log').open('wb') as log:
         subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, check=True)
-    guest(build, output, tree/'inputs/native.bzImage', {'check':build/'segment-control'},
-          '/check > /output/check.csv 2> /output/check.stderr\necho $? > /output/check.rc\n',
+    script='/check > /output/check.csv 2> /output/check.stderr\necho $? > /output/check.rc\n'
+    if workers > 1:
+        # Each process owns its native stack marker and GS state. Threads
+        # would race on the upstream observer's native_stack_base global.
+        script=''.join(f'/check {index} {workers} > /output/check-{index}.csv '
+                       f'2> /output/check-{index}.stderr &\npid_{index}=$!\n'
+                       for index in range(workers))
+        script+='result=0\n'+''.join(f'wait "$pid_{index}" || result=1\n' for index in range(workers))
+        script+='echo "$result" > /output/check.rc\n'
+    guest(build, output, tree/'inputs/native.bzImage', {'check':build/'segment-control'}, script,
           'run', memory_mib=2048, cpus=4, timeout_seconds=180)
     status = gzip.decompress((output/'run/check.rc.gz').read_bytes()).decode().strip()
     if status != '0':
         raise RuntimeError(subject+' observation control failed: '+status)
+
+
+def register_observations(tree,output,jobs):
+    """Compare the actual C register-width adapter with processor MOVs."""
+    from tools.aot.export import csv_rows
+    fidelity=fidelity_module()
+    build=tree/'build/tools/kprog'
+    build.mkdir(parents=True,exist_ok=True)
+    output.mkdir(parents=True,exist_ok=True)
+    registers=['rax','rcx','rdx','rbx','rsp','rbp','rsi','rdi']+[f'r{i}' for i in range(8,16)]
+    forms=[(width,dst,src,0,0) for width in (8,16,32,64) for dst in range(16)
+           for src in (dst,(dst+1)%16)]
+    # Legacy high-byte lanes cannot coexist with a REX prefix. Cover alias,
+    # distinct-register and mixed high/low writes in the encodable bank.
+    forms += [(8,dst,src,dshift,sshift) for dst in range(4)
+              for src,dshift,sshift in ((dst,8,8),((dst+1)%4,8,8),(dst,8,0),(dst,0,8))]
+    code=[f'#include "{PREFIX}/kprog/fidelity/driver.h"',
+          '#define X86_SIM_ENABLE_STACK 1',f'#include "{PREFIX}/kprog/x86/x86_sim_local_bpf.h"',
+          'extern uint64_t native_stack_base;',
+          'struct kprog_code_relation {unsigned reg;uint64_t token;const unsigned char *address;};']
+    assembly=['.intel_syntax noprefix','.text']
+    metadata=[]
+    for index,(width,dst,src,dshift,sshift) in enumerate(forms):
+        prefix=[]
+        if width==16:
+            prefix.append(0x66)
+        if dshift or sshift:
+            destination,source=dst+(4 if dshift else 0),src+(4 if sshift else 0)
+        else:
+            rex=0x40+(8 if width==64 else 0)+4*(src//8)+dst//8
+            if width in (8,64) or rex!=0x40:
+                prefix.append(rex)
+            destination,source=dst%8,src%8
+        octets=bytes(prefix+[0x88 if width==8 else 0x89,0xc0+8*source+destination])
+        wrapper=fidelity.native_wrapper('x86',index,'.byte '+','.join(map(str,octets)))
+        assembly.append(wrapper.removesuffix('\nret')+'\ncld\nret')
+        code += [f'extern void native_{index}(struct state *);',
+                 f'static void sim_{index}(struct state *s) {{',
+                 'X86_SIM_L_DECLARE_STATE(); X86_SIM_L_DECLARE_STACK();',
+                 '__x86_native_stack_base=native_stack_base;']
+        code += [f'__x86_{reg}.ptr=(void *)(uintptr_t)s->r[{number}];'
+                 for number,reg in enumerate(registers)]
+        code += [f'X86_SIM_L_WRITE_REG_WIDTH_SHIFT({dst},'
+                 f'X86_SIM_L_READ_REG_WIDTH_SHIFT({src},X86_WIDTH_{width},{sshift}),'
+                 f'X86_WIDTH_{width},{dshift});']
+        code += [f's->r[{number}]='+('(uintptr_t)__x86_rsp.ptr;' if reg=='rsp' else
+                                    f'X86_SIM_L_READ_REG({number});')
+                 for number,reg in enumerate(registers)]
+        code.append('}')
+        metadata.append(dict(form=index,width=width,destination=dst,source=src,
+                             destination_shift=dshift,source_shift=sshift,native_bytes=list(octets)))
+    code += ['const struct form forms[] = {']
+    code += [f'{{"","",native_{i},sim_{i},0,64,0,4,0,0}},' for i in range(len(forms))]
+    code += ['};','const unsigned form_count=sizeof(forms)/sizeof(forms[0]);',
+             f'const struct kprog_code_relation code_relations[{len(forms)}] = {{0}};']
+    assembly.append('.section .note.GNU-stack,"",@progbits')
+    (build/'kprog-operations.h').write_text('\n'.join(code)+'\n')
+    (build/'segment.S').write_text('\n'.join(assembly)+'\n')
+    (output/'forms.json').write_text(json.dumps(metadata,indent=2)+'\n')
+    workers=min(4,max(1,jobs))
+    run_operation_observer(tree,output,subject='kprog scalar register/frame adapter',workers=workers)
+    paths=([output/f'run/check-{index}.csv.gz' for index in range(workers)] if workers>1 else
+           [output/'run/check.csv.gz'])
+    rows=[row for path in paths for row in csv_rows(path)]
+    receipt=dict(forms=len(forms),workers=workers,cases=sum(int(row['cases']) for row in rows),
+                 mismatches=sum(int(row['mismatches']) for row in rows),kprog_commit=COMMIT,
+                 scope='bounded processor/C-adapter comparison for scalar register writes; '
+                       'all GPRs/flags/modeled XMM0/caller stack; SP is relative to the observed native base; '
+                       'not an entry ABI, private-stack/helper-effect or whole-definition proof')
+    (output/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
+    print(json.dumps(receipt),flush=True)
 
 
 def lea_boundary_observations(tree,output,kind='rip'):
@@ -1267,6 +1346,7 @@ def main():
     parser.add_argument('--lea-code-observations', type=Path, help='retained LEA records for their code-address relation')
     parser.add_argument('--lea-boundary-observations', action='store_true', help='hardware controls for all RIP64 destinations and displacement boundaries')
     parser.add_argument('--lea-boundary-kind', choices=['rip','self'], default='rip', help='canonical LEA addressing template for the hardware controls')
+    parser.add_argument('--register-observations', action='store_true', help='processor/C-adapter controls for scalar widths, aliases and SP conversion')
     parser.add_argument('--operation-family', type=Path, help='actual record inventory for a per-definition proof table')
     parser.add_argument('--proof-results', type=Path, help='retained complete kprog model load results')
     parser.add_argument('--proof-linked-inputs', type=Path, help='retained full proof-link results for per-definition dispositions')
@@ -1291,6 +1371,9 @@ def main():
     parser.add_argument('--family')
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
     args = parser.parse_args()
+    if args.register_observations:
+        register_observations(args.tree,args.output,args.jobs)
+        return
     if args.ud2_observations:
         ud2_observations(args.tree,args.ud2_observations,args.output)
         return

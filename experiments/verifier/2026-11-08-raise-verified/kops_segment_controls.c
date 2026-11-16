@@ -3,6 +3,7 @@
 #include <asm/prctl.h>
 #include <inttypes.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <sys/syscall.h>
 #include <unistd.h>
@@ -46,10 +47,19 @@ static void capture_ud2(int signal, siginfo_t *info, void *context)
 }
 #endif
 
-int main(void)
+int main(int argc, char **argv)
 {
 	unsigned long old_gs;
 	unsigned failures = 0;
+	unsigned first = 0, stride = 1;
+	if (argc == 3) {
+		first = strtoul(argv[1], NULL, 10);
+		stride = strtoul(argv[2], NULL, 10);
+		if (!stride || first >= stride)
+			return 2;
+	} else if (argc != 1) {
+		return 2;
+	}
 	if (syscall(SYS_arch_prctl, ARCH_GET_GS, &old_gs))
 		return 2;
 #ifdef KOPS_UD2_OBSERVER
@@ -68,7 +78,7 @@ int main(void)
 	fputc('\n', frames);
 #endif
 	puts("form,gs_base,cases,mismatches,code_relation_cases");
-	for (unsigned form = 0; form < form_count; form++) {
+	for (unsigned form = first; form < form_count; form += stride) {
 		for (unsigned gs = 0; gs <= 32; gs += 32) {
 			unsigned mismatches = 0, relation_cases = 0;
 			for (unsigned sample = 0; sample < 16; sample++) {

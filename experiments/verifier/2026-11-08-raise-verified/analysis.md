@@ -1840,3 +1840,69 @@ is the largest recoverable class by a factor of twelve over the next
 'scalar'`, whose remaining sub-shapes the address-word section above decodes. A
 full-image verify-only census over all prepared definitions, not this one
 class, is the number the isolation rung's histogram needs; it is the next run.
+
+## Full-image refusal histogram of the published 11-15 census
+
+Question: the section above ordered classes over one 3,448-definition class with
+2,530 of its entries incomplete, and said a full-image census was the next run.
+What does the histogram say over every prepared definition of the published
+baseline?
+
+Setup: the retained census `raw/verified-census-20261115T112238Z` of the
+`c8d24aad1` cohort, 31,683 entry definitions, the same file the published
+`experiments/measure/rungs/04-isolation` verified count of 10,819 is read from.
+Command: `python3 -m tools.eval.refusals --tree
+/workspaces/store/trees/edit-loop-native --census
+<tree>/raw/verified-census-20261115T112238Z --out
+refusal-histogram-20261115.csv`, the same shared classifier the measurement
+calls. Outcome split: 10,819 verified, 7,955 rejected, 9,746 incomplete, 3,163
+load infrastructure. The table below counts rejected definitions only, once
+each, by first terminating diagnostic; its 7,955 rows and its 1,271 distinct
+causes both sum to the rejected total exactly. Incomplete and infrastructure
+entries carry no verifier verdict and stay out of the table.
+
+| Class | Refused definitions | Distinct causes | Most frequent cause |
+|---|---:|---:|---|
+| pointer_provenance | 2,554 | 144 | R1 invalid mem access 'scalar' |
+| register_initialization | 1,770 | 7 | R12 !read_ok |
+| offset_bounds | 1,114 | 346 | R2 is ptr_cpumask invalid variable offset |
+| memory_bounds | 1,107 | 537 | invalid access to memory, mem_size=8 off=8 size=8 |
+| other | 716 | 43 | scalar pointer offset -9223372036854775808 is not allowed |
+| program_context | 218 | 42 | program must be sleepable to call sleepable kfunc |
+| memory_alignment | 172 | 25 | misaligned access off (0x0; 0xffffffffffffffff)+0 size 4 |
+| call_structure | 106 | 70 | recursive call from a function to itself |
+| btf_prototype | 58 | 29 | arg#0 has unsupported set of tags |
+| ownership | 57 | 2 | R1 must be referenced or trusted |
+| verifier_limit | 40 | 2 | The sequence of 1,048,577 jumps is too complex |
+| stack | 30 | 16 | invalid size of register spill |
+| global_linkage | 5 | 1 | callback function not static |
+| pointer_member_access | 5 | 4 | cannot access ptr member with off 0 size 4 |
+| loop_bound | 1 | 1 | infinite loop detected at insn 92 |
+| return_abi | 1 | 1 | global function return value not void or scalar |
+| scalar_argument | 1 | 1 | R2 is not a scalar |
+
+Two classes hold 54% of every refusal. `pointer_provenance` keeps its position
+from the single-class census — its top cause is the same `R1 invalid mem access
+'scalar'` — but `register_initialization` is second at 1,770 definitions over
+only 7 distinct causes, one cause (`R12 !read_ok`) accounting for the class. That
+is one shape repeated 1,770 times, not a long tail, so it is cheaper to diagnose
+than its rank suggests.
+
+The 3,163 load-infrastructure entries are not refusals: their `load_error` is
+`-2` (ENOENT) for every one of them, so the loader found no object at the path
+its batch's `files.json` names. This is an infrastructure loss, not a verdict, and
+it is 10% of the entry population — an unknown floor under both the verified
+count and this table, not a bias in either direction. Prepared-object mtimes
+cannot date the loss: 3,128 of the 3,163 objects, 1,536 of the 10,819 verified
+and 5,471 of the 7,955 rejected ones were all rewritten after that census's
+`entries.csv` (11-15 14:35), so later packaging passes replaced the files and
+erased the evidence of which state the loader saw.
+
+Limits: one base (`c8d24aad1`), one census, first terminating diagnostic only —
+a definition that later meets a second class appears once, under its first. The
+incomplete 9,746 are unknown, so every row is a floor.
+
+Conclusion: the image's largest recoverable class is still `pointer_provenance`
+(2,554), and the cheapest-to-diagnose class is `register_initialization` (1,770
+over 7 causes). Ordering by refused definitions is now possible on the whole
+image rather than on one class.
