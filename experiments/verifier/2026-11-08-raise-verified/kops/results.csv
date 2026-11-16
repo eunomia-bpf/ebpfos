@@ -293,3 +293,4 @@ fa4c32bac,will-825,census_speed_batch011_60cpu,64,32,45,17,2,0,131,FAILnoOOMcond
 fa4c32bac,will-827,census_speed_batch011_1cpu,64,45,45,16,0,0,12.589909,PASS3budget_exceedednonverdictrows;0OOM;all45priorverifiedheld;4GiBdefaultloadconcurrency;definitionsunchanged
 fa4c32bac,will-828,census_validated_defaults_host_controls,,,,,,,30.43,PASS2existingtestnodes;new1CPUdefaultforwarded;budgetclassandreaperrecovery;firstbatchcheckpointsurvivesinterrupt
 fa4c32bac,will-829,census_tail_default_controls,,,,,,,27.95,PASS2existingnodes;general60CPUfallback;shortcontrolsseparate;checkpointbudgetandreaperchecks
+fa4c32bac_checkout,will-830,scalar_entry_frame_model,,,,,,,208.989,PASSwholeNativeLinkRelocationmodule;3newuniversalentrywitnesslemmas;49modules48retained1checked;propextandQuot.soundonlyfornewlemmas;noKVMorwholedefinitiongain
