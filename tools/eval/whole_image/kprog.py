@@ -379,9 +379,9 @@ def operation_observations(tree, inputs, output, *, family='mov-gs'):
                           scope='concrete GPR observations, not a universal KOperation proof')), flush=True)
 
 
-def operation_family(inputs, output, family=None, proof=None):
+def operation_family(inputs, output, family=None, proof=None, linked=None):
     """Publish per-definition proof dispositions for an actual machine family."""
-    from tools.aot.link import write_tiers
+    from tools.aot.link import write_tiers,read_tiers
     ranking = list(csv.DictReader((inputs/'family-ranking.csv').open()))
     family = family or ranking[0]['mnemonic']
     model = json.loads((proof/'receipt.json').read_text()) if proof is not None else None
@@ -389,6 +389,8 @@ def operation_family(inputs, output, family=None, proof=None):
                all(row['tier'] == 'rejected' for row in model['rows']))
     model_reasons = ('; '.join(sorted({row.get('rejection') or row['verified_error']
                                       for row in model['rows']})) if refused else '')
+    linked_rows = ({(row['id'],row['offset']):row for row in read_tiers(linked/'records.csv')}
+                   if linked is not None else {})
     definitions = {}
     for page in sorted(inputs.glob('records*.csv')):
         for row in csv.DictReader(page.open()):
@@ -396,12 +398,22 @@ def operation_family(inputs, output, family=None, proof=None):
             if family != '*' and family not in families:
                 continue
             for mnemonic in families if family == '*' else [family]:
-                entry = definitions.setdefault((mnemonic,row['id'],row['function']), dict(records=0, reasons=set()))
+                entry = definitions.setdefault((mnemonic,row['id'],row['function']),
+                                               dict(records=0,reasons=set(),linked_statuses=set()))
                 entry['records'] += 1
                 if row['status'] == 'translation_unavailable':
                     entry['reasons'].add(row['reason'])
+                if linked is not None:
+                    artifact = linked_rows.get((row['id'],row['offset']))
+                    status = artifact['status'] if artifact else 'missing_link_row'
+                    entry['linked_statuses'].add(status)
+                    if status != 'linked_and_rendered':
+                        entry['reasons'].add('proof-link '+status+': '+
+                                             (artifact['reason'] if artifact else 'no recorded attempt'))
     rows = [dict(id=identifier, function=name, family=mnemonic, label='trusted',
-                 status=('kprog_verifier_refused' if refused and model['family'] == mnemonic else
+                 status=('proof_pipeline_bug' if record['linked_statuses'] & {'pipeline_bug','missing_link_row'} else
+                         'kprog_link_unavailable' if 'link_unavailable' in record['linked_statuses'] else
+                         'kprog_verifier_refused' if refused and model['family'] == mnemonic else
                          'kprog_render_unavailable' if record['reasons'] else 'proof_pending'),
                  reason=(model_reasons if refused and model['family'] == mnemonic else '') or
                         '; '.join(sorted(record['reasons'])) or
@@ -415,6 +427,7 @@ def operation_family(inputs, output, family=None, proof=None):
                    family_definitions=len(rows),
                    statuses=dict(Counter(row['status'] for row in rows)),
                    inputs=str(inputs), proof=str(proof) if proof is not None else None, kprog_commit=COMMIT,
+                   linked_inputs=str(linked) if linked is not None else None,
                    scope='KOperation proof dispositions; normal-load census and image bytes are unchanged')
     (output/'receipt.json').write_text(json.dumps(receipt, indent=2)+'\n')
     print(json.dumps(receipt), flush=True)
@@ -907,6 +920,7 @@ def main():
     parser.add_argument('--lea-code-observations', type=Path, help='retained LEA records for their code-address relation')
     parser.add_argument('--operation-family', type=Path, help='actual record inventory for a per-definition proof table')
     parser.add_argument('--proof-results', type=Path, help='retained complete kprog model load results')
+    parser.add_argument('--proof-linked-inputs', type=Path, help='retained full proof-link results for per-definition dispositions')
     parser.add_argument('--fault-observations', type=Path, help='actual UD2 records for a complete kprog model load')
     parser.add_argument('--fault-fragment', action='store_true', help='use the operand-free opcode wrapper without entry-state observers')
     parser.add_argument('--ud2-contexts', type=Path, help='actual UD2 records for Linux bug-table context reporting')
@@ -933,7 +947,7 @@ def main():
         fault_observations(args.tree, args.fault_observations, args.output, opcode_only=args.fault_fragment)
         return
     if args.operation_family:
-        operation_family(args.operation_family, args.output, args.family, args.proof_results)
+        operation_family(args.operation_family,args.output,args.family,args.proof_results,args.proof_linked_inputs)
         return
     if args.formal_targets:
         formal_check(args.tree, args.formal_targets, args.output, args.jobs,lean_threads=args.lean_threads)
