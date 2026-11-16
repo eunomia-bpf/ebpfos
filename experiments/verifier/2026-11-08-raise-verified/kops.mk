@@ -40,7 +40,16 @@ kops-definition-subset:
 kops-proof-objects:
 	$(MAKE) -C $(T)/kernel O=$(T)/build LLVM=-18 -j$(JOBS) \
 	  KCFLAGS="$$(cat $(T)/inputs/native-kcflags.txt)" \
-	  kernel/bpf/verifier.o kernel/bpf/liveness.o kernel/bpf/backtrack.o kernel/ebpfos/koperation.o
+	  kernel/bpf/verifier.o kernel/bpf/liveness.o kernel/bpf/backtrack.o kernel/ebpfos/koperation.o \
+	  kernel/ebpfos/percpu_arithmetic.o kernel/ebpfos/percpu_xadd.o \
+	  kernel/ebpfos/percpu_cmpxchg.o kernel/ebpfos/percpu_stores.o
+
+.PHONY: kops-rebind-prepared
+# Mechanism comparisons retain the completed source/package inputs. Refresh
+# only their existing target-BTF binding and pools against the new Native.
+kops-rebind-prepared:
+	$(MAKE) -f tools/aot/tree.mk T=$(T) -o $(T)/inputs/prepared/preparation.csv \
+	  $(T)/inputs/prepared/pools.json
 .PHONY: kops-percpu-controls kops-percpu-subset
 kops-percpu-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \

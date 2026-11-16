@@ -69,6 +69,8 @@
     "compiled_source_job": 740,
     "baseline_native_kernel": "c8d24aad1",
     "repair_kernel": "12816872d",
+    "proof_call_extension_kernel": "fa4c32bac",
+    "extension_baseline": "raw/kops-definition-subset-source740-ud2-r12-current-package-20261116",
     "native_build_job": 813,
     "failed_reprepare_job": 814,
     "current_package_dependency": 815,

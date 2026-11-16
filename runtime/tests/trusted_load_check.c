@@ -107,6 +107,33 @@ static void check_instruction_preservation(void)
   else check(arms[arm].kept,info.xlated_prog_len<sizeof(code));
   close(fd);btf__free(types);
  }
+ /* A proof-only call contract must not escape to an ordinary helper. The
+  * native-frame arm makes R12 a valid register, then the helper kills it.
+  */
+ const struct bpf_insn helper_code[]={
+  I(BPF_ALU64|BPF_MOV|BPF_K,12,0,0,7),
+  I(BPF_JMP|BPF_CALL,0,0,0,BPF_FUNC_get_prandom_u32),
+  I(BPF_ALU64|BPF_MOV|BPF_X,0,12,0,0),
+  I(BPF_JMP|BPF_EXIT,0,0,0,0)};
+ struct btf *types=btf__new_empty();
+ check("ordinary_helper_btf",types && !libbpf_get_error(types));
+ int integer=btf__add_int(types,"int",4,BTF_INT_SIGNED);
+ int proto=btf__add_func_proto(types,integer);
+ int function=btf__add_func(types,"ordinary_helper",BTF_FUNC_GLOBAL,proto);
+ check("ordinary_helper_frame_tag",function>0 &&
+   btf__add_decl_tag(types,"bpf:stack-args:0:0:0:8",function,-1)>0);
+ check("ordinary_helper_btf_load",!btf__load_into_kernel(types));
+ struct bpf_func_info fn={.type_id=function};
+ struct bpf_prog_load_opts options={.sz=sizeof(options),.prog_flags=COMPONENT,
+   .prog_btf_fd=btf__fd(types),.func_info=&fn,.func_info_cnt=1,
+   .func_info_rec_size=sizeof(fn)};
+ int fd=load_options("ordinary_helper",helper_code,
+   sizeof(helper_code)/sizeof(helper_code[0]),&options);
+ check("ordinary_helper_still_clobbers",fd<0 && errno==EACCES);
+ FILE *log=fopen("/output/ordinary_helper.log","r");char diagnostic[65536]={};
+ if(log){fread(diagnostic,1,sizeof(diagnostic)-1,log);fclose(log);}
+ check("ordinary_helper_R12_diagnostic",strstr(diagnostic,"R12 !read_ok")!=NULL);
+ btf__free(types);
 }
 
 static void inspect(int fd, unsigned tier)
