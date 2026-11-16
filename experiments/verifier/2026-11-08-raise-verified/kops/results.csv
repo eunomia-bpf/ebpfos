@@ -303,3 +303,5 @@ a7f4337b7,will-837,scalar_register_adapter_hardware,,,,,,,17,PASS144forms4608com
 a7f4337b7_source,will-840,control_abi_model_budget12,,,,,,,21,FAILNumericAddressthreadcreation;actual12GiBVSS;PSS997001216bytes;155retained1checked1failed5dependent;noISAoradmissionverdict
 a7f4337b7_source,will-842,control_abi_allocation_trace,,,,,,,17,FAILNumericAddressthreadstackENOMEM;actual12GiB;179successfulclones;135eightMiBstackmappings;PSS829630464bytes;noISAoradmissionverdict
 a7f4337b7_source,will-843,control_abi_model_sync,,,,,,,84,PASS162modules156retained6checked;NumericAddress56.765s;LeanElab.asyncfalse;actual12GiB;PSS871166976bytes;conditionalmodeltheoremsonly;noKVMoradmissiongain
+a7f4337b7_source,will-841,production_binding_dependency,,,,,,,0,NOTRUNdependency839packagefailed;workerabsent;noKVMorverdict
+a7f4337b7,will-844,production_binding_recovered,,,,,,,24.91,FAILstaleinstalledcodegenoutputpreservation;guestBTFcapturebooted;functionnotexecuted;PSS530012160bytes;noadmissiongain

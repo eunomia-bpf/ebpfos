@@ -1,0 +1,38 @@
+target=kops-binding-controls start=1794850626
+PYTHONPATH=/workspaces/repository TMPDIR=/var/tmp \
+  WK_NATIVE_SEQUENCE_CODEGEN=/workspaces/store/trees/edit-loop-native/compiler/bpf-codegen \
+  KOP_BINDING_EXPORT_DRIVER=/workspaces/store/trees/edit-loop-native/inputs/exporter/image_export \
+  KOP_BINDING_CENSUS_UNIT=/workspaces/store/trees/edit-loop-native/compiler/census-unit RT_NATIVE_PAHOLE=/workspaces/store/trees/edit-loop-native/pahole \
+  /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q --guest --kernel-image /workspaces/store/trees/edit-loop-native/inputs/native.bzImage \
+  --guest-results /workspaces/store/trees/edit-loop-native/raw/kops-bindings-production-a7-register-contract-recovered-20261116 \
+  tools/aot/test_bind_koperations.py::test_rebound_operation_exports_and_executes
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________________ test_rebound_operation_exports_and_executes __________________
+tools/aot/test_bind_koperations.py:96: in test_rebound_operation_exports_and_executes
+    assert preserved.read_bytes() == original_bytes
+           ^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/pathlib.py:1021: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/pathlib.py:1015: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/raw/kops-bindings-production-a7-register-contract-recovered-20261116/compiler-operation-bindings/declared-body.o'
+----------------------------- Captured stderr call -----------------------------
+-- Could NOT find LibEdit (missing: LibEdit_INCLUDE_DIRS LibEdit_LIBRARIES) 
+-- Configuring done (1.8s)
+-- Generating done (1.7s)
+-- Build files have been written to: /workspaces/.agent-state/toolchain/llvm-bpf
+[1/3] cd /workspaces/.agent-state/toolchain/llvm-bpf && /usr/bin/make -s -C /workspaces/repository/kernel/tools/lib/bpf OUTPUT=/workspaces/.agent-state/toolchain/llvm-bpf/libbpf/ "EXTRA_CFLAGS=-fPIC -I/workspaces/.agent-state/toolchain/llvm-bpf/uapi" /workspaces/.agent-state/toolchain/llvm-bpf/libbpf/libbpf.a
+[2/3] Building CXX object CMakeFiles/test-aot-koperation_calls.dir/source/tools/aot/koperation_calls.cpp.o
+[3/3] Linking CXX executable bin/test-aot-koperation_calls
+-- Could NOT find LibEdit (missing: LibEdit_INCLUDE_DIRS LibEdit_LIBRARIES) 
+-- Configuring done (0.4s)
+-- Generating done (0.3s)
+-- Build files have been written to: /workspaces/.agent-state/toolchain/llvm-bpf
+[1/2] cd /workspaces/.agent-state/toolchain/llvm-bpf && /usr/bin/make -s -C /workspaces/repository/kernel/tools/lib/bpf OUTPUT=/workspaces/.agent-state/toolchain/llvm-bpf/libbpf/ "EXTRA_CFLAGS=-fPIC -I/workspaces/.agent-state/toolchain/llvm-bpf/uapi" /workspaces/.agent-state/toolchain/llvm-bpf/libbpf/libbpf.a
+=========================== short test summary info ============================
+FAILED tools/aot/test_bind_koperations.py::test_rebound_operation_exports_and_executes
+1 failed in 24.91s
+make: *** [/workspaces/repository/experiments/verifier/2026-11-08-raise-verified/kops.mk:535: kops-binding-controls] Error 1
