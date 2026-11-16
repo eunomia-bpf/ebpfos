@@ -810,6 +810,13 @@ def switch_workload(a, execute=False):
         command = timed_application_command(original, app)
         body = original.removeprefix(SETUP).removesuffix(footer)
         body = body.replace(startup[app], 'in_server_scope '+startup[app], 1)
+        if app == 'nginx':
+            # Keep the benchmark's zero-filled index unchanged. A separate
+            # correctness input catches a version which merely returns zeros.
+            server = 'in_server_scope '+startup[app]
+            body = body.replace(server,
+                "$bb printf '%s\\n' 'case4 distinct peer bytes 0123456789' "
+                "> /tmp/nginx/html/peer.txt\n"+server, 1)
         phase = f'''echo ready > /output/{app}.warm-ready
 while [ ! -e /output/clients-go ]; do $bb sleep 0.05; done
 $bb cat /proc/uptime > /output/{app}.client-start
@@ -879,6 +886,11 @@ phase=$1
 ) > /output/$phase.http-integrity.stdout 2> /output/$phase.http-integrity.stderr &
 http=$!
 (
+ $bb wget -q -O /output/$phase.http-peer-body http://127.0.0.1:8080/peer.txt
+ $bb cmp /tmp/nginx/html/peer.txt /output/$phase.http-peer-body
+) > /output/$phase.http-peer-integrity.stdout 2> /output/$phase.http-peer-integrity.stderr &
+peer=$!
+(
  if [ "$phase" = before-publication ]; then
   echo case4-retained-value > /output/redis-integrity.expected
   redis-cli --raw -h 127.0.0.1 -p 6379 SET case4:retained case4-retained-value > /output/redis-integrity.set
@@ -890,6 +902,7 @@ http=$!
 redis=$!
 status=0
 wait "$http" || status=1
+wait "$peer" || status=1
 wait "$redis" || status=1
 echo "$status" > /output/$phase.integrity-rc
 exit "$status"

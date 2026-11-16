@@ -32,7 +32,9 @@ record client completion, process identities, server cgroup membership and
 open descriptor targets around every transition; the existing loader reports
 actual publication and restoration. Independent HTTP body and Redis retained
 value probes run in parallel before, during and after publication; their raw
-bytes and return codes stay. These are sampled integrity controls, not byte
+bytes and return codes stay. HTTP samples cover the unchanged zero-filled
+benchmark index and a distinct nonzero peer file on the same filesystem.
+They do not identify which nginx worker served each connection. These are sampled integrity controls, not byte
 validation of every benchmark response. These controls add no binding mechanism.
 The standard application metrics are diagnostic co-run observations, not the
 frozen paired workload ratios. The existing CPU pinning and plain contention
