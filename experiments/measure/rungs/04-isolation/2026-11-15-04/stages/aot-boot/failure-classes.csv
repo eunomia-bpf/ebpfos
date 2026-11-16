@@ -1,0 +1,4 @@
+phase,failure_class,evidence,definitions,examples,raw
+replacement,missing_same_image_transaction_receipt,unrecorded,31697,BUG_func; HAS_UNMAPPED_ID; IO_APIC_get_PCI_irq_vector,/workspaces/store/trees/edit-loop-native/raw/measure-live-20261115T175257Z
+loading,missing_recorded_diagnostic,unrecorded,31696,BUG_func; HAS_UNMAPPED_ID; IO_APIC_get_PCI_irq_vector,/workspaces/store/trees/edit-loop-native/raw/measure-live-20261115T175257Z
+loading,pipeline_bug_-524,observed,1,bpf_ebpfos_x86_wbnoinvd,/workspaces/store/trees/edit-loop-native/raw/measure-live-20261115T175257Z

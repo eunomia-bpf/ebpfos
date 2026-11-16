@@ -1,0 +1,159 @@
+{
+  "staged": true,
+  "measurement_rung": "04-isolation",
+  "definitions": [
+    "/workspaces/store/trees/edit-loop-native/inputs/inventory/0/functions.tsv",
+    "/workspaces/store/trees/edit-loop-native/inputs/inventory/1/functions.tsv",
+    "/workspaces/store/trees/edit-loop-native/inputs/inventory/2/functions.tsv"
+  ],
+  "census": "/workspaces/store/trees/edit-loop-native/units",
+  "native_vmlinux": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+  "native_source_root": "/workspaces/store/trees/edit-loop-native/kernel",
+  "inventory_source_root": "edit-loop-native/kernel",
+  "verification_records": [
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-000/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-001/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-002/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-003/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-004/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-005/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-006/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-007/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-008/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-009/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-010/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-011/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-012/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-013/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-014/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-015/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-016/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-017/objects/functions.csv"
+  ],
+  "export_records": [
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-000/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-001/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-002/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-003/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-004/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-005/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-006/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-007/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-008/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-009/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-010/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-011/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-012/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-013/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-014/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-015/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-016/objects/functions.csv",
+    "/workspaces/store/trees/edit-loop-native/inputs/export/batch-017/objects/functions.csv"
+  ],
+  "boot": {
+    "workloads": [
+      {
+        "name": "busybox",
+        "argv": [
+          "/bin/busybox",
+          "sh",
+          "-c",
+          "echo EBPFOS | /bin/busybox cat; /bin/busybox printf '3\\n1\\n2\\n' | /bin/busybox sort -n"
+        ]
+      },
+      {
+        "name": "virtio",
+        "argv": [
+          "/bin/busybox",
+          "sh",
+          "-ec",
+          "test -c /dev/hvc0; /bin/busybox printf EBPFOS-VIRTIO-CONSOLE > /dev/hvc0; test -b /dev/vda; /bin/busybox dd if=/dev/vda of=/tmp/block-head bs=512 count=1 2>/dev/null; /bin/busybox printf 'db2df387283d23e1200249f339996ae9b5c42942b20f832789b7efeebefd2ae2  /tmp/block-head\\n' | /bin/busybox sha256sum -c -; /bin/busybox cat /sys/block/vda/size"
+        ]
+      },
+      {
+        "name": "network",
+        "argv": [
+          "/bin/busybox",
+          "sh",
+          "-ec",
+          "test -r /proc/net/tcp\ntest -r /proc/net/unix\n/bin/busybox readlink /sys/class/net/eth0/device/driver | /bin/busybox grep -q '/virtio_net$'\n/bin/busybox ifconfig eth0 10.0.2.15 netmask 255.255.255.0 up\n/bin/busybox ping -c 1 -W 2 10.0.2.2 >/dev/null\n/bin/busybox ifconfig lo 127.0.0.1 up\n/bin/busybox mkdir -p /tmp/www\n/bin/busybox echo EBPFOS-TCP > /tmp/www/index.html\n/bin/busybox httpd -f -p 127.0.0.1:18080 -h /tmp/www &\nhttp=$!\n/bin/busybox syslogd -n -O /tmp/messages &\nlog=$!\n/bin/busybox sleep 1\n/bin/busybox wget -q -O /tmp/tcp-response http://127.0.0.1:18080/\n/bin/busybox grep -qx EBPFOS-TCP /tmp/tcp-response\n/bin/busybox logger -t RUNG2 EBPFOS-UNIX\n/bin/busybox sleep 1\n/bin/busybox grep -q EBPFOS-UNIX /tmp/messages\nkill \"$http\" \"$log\"\nwait \"$http\" 2>/dev/null || :\nwait \"$log\" 2>/dev/null || :\n/bin/busybox printf 'virtio-net OK\\nTCP OK\\nUNIX OK\\n'\n"
+        ]
+      },
+      {
+        "name": "filesystems",
+        "argv": [
+          "/bin/busybox",
+          "sh",
+          "-ec",
+          "test -r /proc/meminfo\ntest -d /sys/class/block/vdb\n/bin/busybox mkdir -p /mnt/ext4 /mnt/layers /mnt/merged\n/bin/busybox mount -t ext4 -o ro /dev/vdb /mnt/ext4\n/bin/busybox grep -qx EBPFOS-EXT4 /mnt/ext4/oracle.txt\n/bin/busybox mount -t tmpfs tmpfs /mnt/layers\n/bin/busybox mkdir /mnt/layers/upper /mnt/layers/work\n/bin/busybox mount -t overlay overlay -o lowerdir=/mnt/ext4,upperdir=/mnt/layers/upper,workdir=/mnt/layers/work /mnt/merged\n/bin/busybox grep -qx EBPFOS-EXT4 /mnt/merged/oracle.txt\n/bin/busybox printf 'EBPFOS-OVERLAY\\n' > /mnt/merged/oracle.txt\n/bin/busybox grep -qx EBPFOS-OVERLAY /mnt/merged/oracle.txt\n/bin/busybox grep -qx EBPFOS-EXT4 /mnt/ext4/oracle.txt\n/bin/busybox touch /mnt/merged/created\ntest -f /mnt/layers/upper/created\n/bin/busybox rm /mnt/merged/oracle.txt\ntest ! -e /mnt/merged/oracle.txt\n/bin/busybox grep -qx EBPFOS-EXT4 /mnt/ext4/oracle.txt\n/bin/busybox umount /mnt/merged /mnt/layers /mnt/ext4\n/bin/busybox printf 'ext4 OK\\noverlayfs OK\\nproc OK\\nsysfs OK\\n'\n"
+        ]
+      },
+      {
+        "name": "isolation",
+        "argv": [
+          "/bin/busybox",
+          "sh",
+          "-ec",
+          "/bin/busybox mkdir -p /mnt/cgroups /mnt/ns-only\n/bin/busybox mount -t cgroup2 none /mnt/cgroups\n/bin/busybox mkdir /mnt/cgroups/rung\necho $$ > /mnt/cgroups/rung/cgroup.procs\n/bin/busybox grep -qx '0::/rung' /proc/self/cgroup\necho $$ > /mnt/cgroups/cgroup.procs\n/bin/busybox rmdir /mnt/cgroups/rung\n/bin/busybox umount /mnt/cgroups\nfor ns in mnt uts ipc net pid user; do\n if ! /bin/busybox readlink /proc/self/ns/$ns > /tmp/outer-ns-$ns; then\n  echo \"namespace unavailable: $ns\" >&2\n  exit 1\n fi\ndone\n/bin/busybox hostname > /tmp/outer-hostname\n/bin/busybox unshare -m -u -i -n -p -r -f --mount-proc /bin/busybox sh -ec '\n test \"$$\" = 1\n test \"$(/bin/busybox id -u)\" = 0\n for ns in mnt uts ipc net pid user; do\n  test \"$(/bin/busybox readlink /proc/self/ns/$ns)\" != \"$(/bin/busybox cat /tmp/outer-ns-$ns)\"\n done\n /bin/busybox hostname EBPFOS-NS\n test \"$(/bin/busybox hostname)\" = EBPFOS-NS\n ! /bin/busybox grep -q eth0 /proc/net/dev\n /bin/busybox ifconfig lo 127.0.0.1 up\n /bin/busybox ping -c 1 -W 2 127.0.0.1 >/dev/null\n /bin/busybox mount -t tmpfs tmpfs /mnt/ns-only\n /bin/busybox touch /mnt/ns-only/private\n'\ntest ! -e /mnt/ns-only/private\ntest \"$(/bin/busybox hostname)\" = \"$(/bin/busybox cat /tmp/outer-hostname)\"\n/bin/busybox grep -q eth0 /proc/net/dev\n/bin/busybox printf 'cgroups OK\\nnamespaces OK\\n'\n"
+        ]
+      }
+    ],
+    "extra_qemu_args": [
+      "-device",
+      "virtio-serial-pci",
+      "-chardev",
+      "null,id=rungconsole",
+      "-device",
+      "virtconsole,chardev=rungconsole",
+      "-drive",
+      "if=virtio,format=raw,file=/workspaces/store/trees/edit-loop-native/inputs/virtio-block.raw,readonly=on",
+      "-netdev",
+      "user,id=rungnet",
+      "-device",
+      "virtio-net-pci,netdev=rungnet",
+      "-drive",
+      "if=virtio,format=raw,file=/workspaces/store/trees/edit-loop-native/inputs/filesystems.raw,readonly=on"
+    ],
+    "mode": "aot",
+    "cycles": 1,
+    "memory_mib": 2048,
+    "timeout_seconds": 180,
+    "native_image": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+    "aot_image": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
+    "aot_vmlinux": "/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux"
+  },
+  "source_state": "/workspaces/store/trees/edit-loop-native/raw/source-state.json",
+  "tree": "/workspaces/store/trees/edit-loop-native",
+  "input_scope": "Persistent build tree /workspaces/store/trees/edit-loop-native, updated in place by tools/aot/tree.mk.",
+  "export_failures": "/workspaces/store/trees/edit-loop-native/inputs/export/receipt.json",
+  "live": {
+    "command": [
+      "/usr/bin/python3",
+      "/workspaces/repository/experiments/measure/live_transaction.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--raw",
+      "{raw}",
+      "--split",
+      "2",
+      "--workers",
+      "10"
+    ],
+    "native_arm": "native",
+    "arms": {
+      "runtime": "runtime",
+      "aot": "aot"
+    },
+    "outputs": [
+      {
+        "file": "during.txt"
+      }
+    ],
+    "runtime_outputs": [
+      {
+        "file": "during.txt"
+      }
+    ]
+  },
+  "measurement_path": "aot"
+}
