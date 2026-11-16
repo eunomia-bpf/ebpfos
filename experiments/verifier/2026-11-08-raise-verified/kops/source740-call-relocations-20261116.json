@@ -1,0 +1,18 @@
+{
+  "records": 747,
+  "calls": 783,
+  "definitions": 408,
+  "targets": 34,
+  "statuses": {
+    "target_signature_unavailable": 396,
+    "typed_bridge_rendered": 387
+  },
+  "native": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+  "inputs": "/workspaces/store/trees/edit-loop-native/raw/kops-operation-inputs-source740-renderer-20261116",
+  "kprog_commit": "1c76020b9c6a12b4fd6a5e4fa75ef23ebf34d722",
+  "scope": "target-BTF signature and upstream bridge rendering; actual call ABI, effects and normal-load verdict remain separate",
+  "relocation_statuses": {
+    "symbolic_rel32": 783
+  },
+  "relocation_scope": "source ELF E8/relocation shape and pre-boot Native symbol; symbolic PC/range premise, not an observed relocated execution"
+}

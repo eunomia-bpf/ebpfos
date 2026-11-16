@@ -3330,3 +3330,24 @@ at 4 GiB. The following UD2 target never runs because the first make target
 fails. No memory protection, model premise or compiled definition changes.
 The independent-module pool remains parallel. There is no whole-definition
 verified gain.
+
+
+Job 772 binds the generic CALL relocation model to all 783 actual source ELF
+call sites: every call is five-byte E8 with exactly its external target's
+PC32/PLT32 relocation at the immediate, addend -4 and an undefined source
+symbol. The published table retains each raw relocation and the corresponding
+sized target in the pre-boot Native ELF. ELF's `S + A - P` then gives
+`target - (PC + 5)`. The checked universal model applies only after its
+signed-range, final target identity, code-frame and caller-state premises
+are supplied. These symbolic facts do not claim that a runtime patch occurred;
+all definition labels remain trusted. The check takes one second.
+
+A distinct internal-task-pool configuration in 773 also fails after one
+second: Lean's frontend asserts `g_task_manager` when its internal pool is
+disabled. Thus neither that configuration nor the earlier one-thread trial
+solves the resource issue. The independent-module pool and its retained
+successful results remain useful; no further identical resource trial is
+needed. Raw 771 and 773 remain available with actual admitted budgets and
+commands. The next independent tool step is the complete upstream native-link
+input path, whose host Rust dependency is not installed yet; current renderer
+and native-CPU controls remain scoped to their actual intermediate inputs.

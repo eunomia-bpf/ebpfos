@@ -1079,3 +1079,18 @@ and 757's actual UD2 load receipt, without rerunning either. The 387 later
 CALL bridges are rendering evidence rather than verified promotions. This
 complete attachment is ready for VERIFIED's measurement command; the six
 number definitions and ordinary-census tiers remain unchanged.
+
+
+KOPS 2026-11-16: 770 checked the universal upstream CALL relocation-table
+preservation/reflection model; 772 ties all 783 actual call-site ELF relocation
+shapes to that equation, keeping load-time PC/range/identity, caller frame and
+callee effects explicit. All labels stay trusted. Full NumericAddress/ABI/
+UD2 dispatcher composition still fails within the queue's actual 3–4 GiB
+address-space budgets; one internal thread did not solve the 3 GiB attempt,
+and zero triggers an upstream task-manager assertion. Existing memory and
+PSS protections stay. Queue owner CORE can support a job's measured minimum
+budget in tools/jobs: keep the 12 GiB reserve and wait until the declared
+minimum fits, instead of admitting this non-scalable proof process at 3 GiB.
+That is a genuine memory requirement, not a dependency on census output.
+KOPS continues independent native-link tool/input adaptation; its Rust host
+dependency will have one shared installation and build in the persistent tree.
