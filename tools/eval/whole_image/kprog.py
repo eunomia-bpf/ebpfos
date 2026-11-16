@@ -21,6 +21,7 @@ import subprocess
 import sys
 import tarfile
 import time
+import traceback
 import urllib.request
 
 
@@ -176,7 +177,7 @@ def linked_operation_inputs(tree, inputs, output, jobs):
     selected = [row for page in sorted(inputs.glob('records*.csv')) for row in csv.DictReader(page.open())]
     output.mkdir(parents=True,exist_ok=True)
 
-    def link(row):
+    def link_one(row):
         folder = output/row['id']/row['offset']
         folder.mkdir(parents=True,exist_ok=True)
         image = ELF(inputs/row['id']/(row['offset']+'.o'))
@@ -208,6 +209,17 @@ def linked_operation_inputs(tree, inputs, output, jobs):
                     families=row['machine_mnemonics'],status=status,returncode=result.returncode,
                     original_bytes=len(before),linked_bytes=after_size,readonly_objects=objects,
                     reason=error,label='trusted')
+    def link(row):
+        try:
+            return link_one(row)
+        except Exception as failure:
+            folder = output/row['id']/row['offset']
+            folder.mkdir(parents=True,exist_ok=True)
+            (folder/'pipeline-error.log').write_text(traceback.format_exc())
+            return dict(id=row['id'],function=row['function'],offset=row['offset'],
+                        families=row['machine_mnemonics'],status='pipeline_bug',returncode='',
+                        original_bytes='',linked_bytes='',readonly_objects='',
+                        reason=type(failure).__name__+': '+str(failure),label='trusted')
     with ThreadPoolExecutor(max_workers=jobs) as pool:
         records = list(pool.map(link,selected))
     write_tiers(output/'records.csv',records,
@@ -219,6 +231,8 @@ def linked_operation_inputs(tree, inputs, output, jobs):
                    scope='upstream proof-link and renderer input stage; entry boundary is fixture metadata; original compiled definitions unchanged; no verifier or ISA-fidelity verdict')
     (output/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
     print(json.dumps(receipt),flush=True)
+    if receipt['statuses'].get('pipeline_bug'):
+        raise RuntimeError('upstream proof-link pipeline errors; all record outcomes retained in '+str(output/'records.csv'))
 
 
 def operation_observations(tree, inputs, output, *, family='mov-gs'):
