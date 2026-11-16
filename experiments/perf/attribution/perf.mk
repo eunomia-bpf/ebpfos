@@ -11,13 +11,13 @@ perf-case-switch-prepare perf-case-switch-run:
 # image before the no-publication and publication controls; no source splice.
 perf-case-switch-original-prepare:
 	$(PYTHON) experiments/usecases/uc1-specialized/application_cases.py --tree $(T) \
-	 --run $(PERF_RUN)-package --image aot --jit-witness \
+	 --run $(PERF_RUN)-package --image $(or $(PERF_SWITCH_IMAGE),aot) --jit-witness \
 	 --witness-function $(or $(PERF_SWITCH_FUNCTION),shmem_file_splice_read) prepare
 perf-case-switch-original-control: perf-case-switch-original-prepare
 	$(PYTHON) experiments/usecases/uc1-specialized/application_cases.py --tree $(T) \
-	 --run $(PERF_RUN)-control --image aot switch-run
+	 --run $(PERF_RUN)-control --image $(or $(PERF_SWITCH_IMAGE),aot) switch-run
 	$(PYTHON) experiments/usecases/uc1-specialized/application_cases.py --tree $(T) \
-	 --run $(PERF_RUN)-published --image aot \
+	 --run $(PERF_RUN)-published --image $(or $(PERF_SWITCH_IMAGE),aot) \
 	 --switch-package $(T)/inputs/usecases/application-execution-witness/package \
 	 --switch-application nginx switch-run
 .PHONY: perf-m10-verifier-object

@@ -462,3 +462,33 @@ application integrity and performance remain pending real KVM runs. These
 controls are ready to run after the M10 image and focused proofs, while the
 current census retains its installed pair. The positive specialization
 threshold against this configuration's own Native remains unachieved.
+
+### First concurrent Native control, November 16 at 23:11 UTC
+
+The failed census dependency consumed 1249 without execution. Native-only
+job 1260 now runs the existing controller against the newly rebuilt base
+while CORE updates the AOT image. Its actual starting source is 8504cab8ec
+and kernel checkout 035a7de118. Four guest vCPUs are individually pinned to
+host CPUs 0–3; the existing contention record is retained. The three server
+cgroups, parallel warmups, client barrier and standard application commands
+are unchanged. The target completes in 74 seconds.
+
+| Concurrent Native workload | Observed rate |
+| --- | ---: |
+| nginx | 43,086.1 requests/s |
+| Redis SET | 25,452.42 requests/s |
+| Redis GET | 114,194.36 requests/s |
+| PostgreSQL | 1,984.243147 transactions/s |
+
+All three workers succeed, the controller records continuing clients in its
+phases, sampled HTTP index/peer bytes and the retained Redis value agree,
+and pg_amcheck succeeds. nginx reports zero connect/read/write errors,
+timeouts and HTTP errors. Raw commands, phase observations and output are
+under raw/usecase-applications/20261116-case4-native-concurrent. These are
+unpaired diagnostic rates from one concurrent control, not speedups, new
+benchmark settings or validated per-request/per-file selection. This run
+has no publication. The existing original-body preparation/control targets
+now honor the already exposed PERF_SWITCH_IMAGE choice with the unchanged
+AOT default, allowing a Native live-publication control before the whole
+AOT producer completes. Actual publication and version engagement remain
+separate evidence to obtain.

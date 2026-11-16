@@ -3,4 +3,5 @@ job,requested_revision,observed_start_revision,source_kernel_checkout,configurat
 1248,924012510e,924012510e,0c3197ad88,04-isolation,phase_integrity_shell_preparation,passed,1,false,,,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261116-case4-integrity-prepare
 1250,7088c84008,7088c84008,0c3197ad88,04-isolation,retained_original_body_preparation,passed,2,false,1360,4248,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261116-case4-body-prepare-package
 1251,4a53076a53,4a53076a53,0c3197ad88,04-isolation,nonzero_peer_shell_preparation,passed,1,false,,,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261116-case4-peer-prepare
-1249,924012510e,,,04-isolation,concurrent_original_body_publication_control,queued_after_1246,,pending,,,/workspaces/store/trees/edit-loop-native/raw/steps-case4-original-body
+1249,924012510e,,,04-isolation,concurrent_original_body_publication_control,dependency_failed_without_execution,,false,,,/workspaces/store/queue/job-1249/trials/1794855880745154219
+1260,8504cab8ec,8504cab8ec,035a7de118,04-isolation,native_three_application_concurrent_control,passed,74,true,,,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261116-case4-native-concurrent
