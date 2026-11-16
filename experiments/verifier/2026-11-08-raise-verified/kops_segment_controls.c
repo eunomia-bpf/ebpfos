@@ -7,6 +7,9 @@
 #include <sys/syscall.h>
 #include <unistd.h>
 #include "kprog-operations.h"
+
+uint64_t native_stack_base;
+
 #ifdef KOPS_UD2_OBSERVER
 #include <signal.h>
 #include <ucontext.h>
@@ -43,8 +46,6 @@ static void capture_ud2(int signal, siginfo_t *info, void *context)
 }
 #endif
 
-uint64_t native_stack_base;
-
 int main(void)
 {
 	unsigned long old_gs;
@@ -61,7 +62,7 @@ int main(void)
 	FILE *frames = fopen("/output/fault-frames.csv", "w");
 	if (!frames)
 		return 2;
-	fputs("sample,gs_base,pc,signal_address,trap,error,code,saved_flags,input_flags", frames);
+	fputs("sample,gs_base,pc,signal_address,trap,error,code,saved_flags,input_flags,gpr_equal,flags_equal,vector_equal,stack_equal", frames);
 	for (unsigned reg = 0; reg < 16; reg++)
 		fprintf(frames, ",r%u", reg);
 	fputc('\n', frames);
@@ -104,12 +105,21 @@ int main(void)
 						",%" PRIu64 ",%d,%" PRIu64 ",%" PRIu64,
 						sample, gs, fault_pc, fault_address, fault_trap, fault_error,
 						fault_code, fault_state.flags, sim.flags & ~(UINT64_C(1) << 16));
+					fprintf(frames, ",%d,%d,%d,%d",
+						!memcmp(fault_state.r, sim.r, 16 * sizeof(uint64_t)),
+						fault_state.flags == sim.flags,
+						!memcmp(fault_state.vec, sim.vec, sizeof(sim.vec)),
+						!memcmp(fault_state.stack, sim.stack, sizeof(sim.stack)));
 					for (unsigned reg = 0; reg < 16; reg++)
 						fprintf(frames, ",%" PRIu64, fault_state.r[reg]);
 					fputc('\n', frames);
 					mismatches += fault_seen != 1 || fault_trap != 6 || fault_error != 0 ||
 						fault_pc != (uintptr_t)forms[form].pc || fault_address != fault_pc ||
-						fault_code != ILL_ILLOPN || memcmp(&fault_state, &sim, sizeof(sim));
+						fault_code != ILL_ILLOPN ||
+						memcmp(fault_state.r, sim.r, 16 * sizeof(uint64_t)) ||
+						fault_state.flags != sim.flags ||
+						memcmp(fault_state.vec, sim.vec, sizeof(sim.vec)) ||
+						memcmp(fault_state.stack, sim.stack, sizeof(sim.stack));
 #endif
 				} else if (forms[form].mode == 3) {
 					const struct kprog_code_relation *relation = &code_relations[form];

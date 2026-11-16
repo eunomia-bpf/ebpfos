@@ -1,0 +1,106 @@
+--- a/kprog/tv/NativeLinkRelocation.lean
++++ b/kprog/tv/NativeLinkRelocation.lean
+@@ -212,6 +212,103 @@
+ #print axioms lea_self_handler_refines
+ #print axioms lea_self_full_frame
+ 
++/-! Conditional Linux bug-table algebra. This does NOT verify Linux C,
++exception entry/exit, panic policy or a report callback. The report's returned
++state is arbitrary; no register, memory or event frame is assumed for it.
++The equations are the flags/PC operations in lib/bug.c and handle_bug(). -/
++namespace LinuxBug
++
++def warning (flags : BitVec 16) : Bool := flags.getLsbD 0
++def once (flags : BitVec 16) : Bool := flags.getLsbD 1
++def done (flags : BitVec 16) : Bool := flags.getLsbD 2
++def needsDoneWrite (flags : BitVec 16) : Bool :=
++  warning flags && once flags && !done flags
++def callsWarn (flags : BitVec 16) : Bool :=
++  warning flags && !(once flags && done flags)
++def reportedFlags (flags : BitVec 16) : BitVec 16 :=
++  if needsDoneWrite flags then flags ||| 4 else flags
++
++/-- The only local flag update is bit2, including arbitrary taint/high bits.
++The authority/lifetime to perform this store is a separate obligation. -/
++theorem report_flags_preserve_other_bits (flags : BitVec 16) :
++    reportedFlags flags &&& 0xfffb = flags &&& 0xfffb := by
++  unfold reportedFlags needsDoneWrite warning once done
++  bv_decide
++
++theorem report_preserves_warning (flags : BitVec 16) :
++    warning (reportedFlags flags) = warning flags := by
++  unfold warning reportedFlags needsDoneWrite once done
++  bv_decide
++
++theorem report_marks_once_done (flags : BitVec 16)
++    (warns : warning flags = true) (one : once flags = true) :
++    done (reportedFlags flags) = true := by
++  unfold warning once done reportedFlags needsDoneWrite at *
++  bv_decide
++
++/-- A previously reported WARN_ONCE skips __warn; this does not erase the
++other report_bug effects (for example disable_trace_on_warning). -/
++theorem already_done_skips_warn (flags : BitVec 16)
++    (one : once flags = true) (finished : done flags = true) :
++    callsWarn flags = false := by
++  simp [callsWarn,one,finished]
++
++def relativeAddress (place : Word) (displacement : BitVec 32) : Word :=
++  place + displacement.signExtend 64
++
++/-- ELF PC32 at the field address must retain a signed32 target witness.
++Reusing the existing rel32 guard here is a proof premise, not a kernel check. -/
++theorem relative_address_target (place target : Word) (displacement : BitVec 32)
++    (fits : checkedRel32 (place-5) target = some displacement) :
++    relativeAddress place displacement = target := by
++  have reached := checked_rel32_target (place-5) target displacement fits
++  have cancel : place-5+5=place := by bv_decide
++  simpa only [cancel,relativeAddress] using reached
++
++/-- Only the final PC update after a report/CFI callback has returned.
++The caller must establish that it returns and how its state/events relate
++to the actual kernel. No return from a warning bit alone is asserted. -/
++def finish (faultPc length : Word) (handled : Bool) (reported : X86.State) : X86.State :=
++  {reported with pc := if handled then
++    if reported.pc = faultPc then reported.pc+length else reported.pc
++    else faultPc}
++
++theorem returned_unchanged_pc_advances (faultPc : Word) (reported : X86.State)
++    (same : reported.pc=faultPc) :
++    (finish faultPc 2 true reported).pc = faultPc+2 := by
++  simp [finish,same]
++
++theorem returned_changed_pc_is_retained (faultPc : Word) (reported : X86.State)
++    (changed : reported.pc≠faultPc) :
++    (finish faultPc 2 true reported).pc = reported.pc := by
++  simp [finish,changed]
++
++theorem unhandled_restores_fault_pc (faultPc : Word) (reported : X86.State) :
++    (finish faultPc 2 false reported).pc = faultPc := rfl
++
++/-- Explicitly preserve the arbitrary REPORT result, not the pre-fault frame. -/
++theorem finish_retains_reported_frame (faultPc length : Word) (handled : Bool)
++    (reported : X86.State) :
++    (finish faultPc length handled reported).gpr = reported.gpr ∧
++    (finish faultPc length handled reported).rflags = reported.rflags ∧
++    (finish faultPc length handled reported).xmm0 = reported.xmm0 ∧
++    (finish faultPc length handled reported).memory = reported.memory ∧
++    (finish faultPc length handled reported).fsBase = reported.fsBase ∧
++    (finish faultPc length handled reported).gsBase = reported.gsBase ∧
++    (finish faultPc length handled reported).addressWidth = reported.addressWidth := by
++  exact ⟨rfl,rfl,rfl,rfl,rfl,rfl,rfl⟩
++
++#print axioms report_flags_preserve_other_bits
++#print axioms report_preserves_warning
++#print axioms report_marks_once_done
++#print axioms already_done_skips_warn
++#print axioms relative_address_target
++#print axioms returned_unchanged_pc_advances
++#print axioms returned_changed_pc_is_retained
++#print axioms unhandled_restores_fault_pc
++#print axioms finish_retains_reported_frame
++end LinuxBug
++
+ end KProgTV.NativeLinkRelocation
+ #print axioms KProgTV.NativeLinkRelocation.checked_rel32_target
+ #print axioms KProgTV.NativeLinkRelocation.decode_call_bytes

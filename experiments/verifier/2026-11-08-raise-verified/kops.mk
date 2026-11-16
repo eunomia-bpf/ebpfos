@@ -432,7 +432,17 @@ kops-ud2-model-trace:
 	  $(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
 	  --formal-targets Reference.X86 Refinement.X86Dispatcher --output $(RAW)/kops-ud2-model-$(KOPS_RUN)
 
-.PHONY: kops-ud2-contexts
+.PHONY: kops-ud2-contexts kops-ud2-observations kops-bug-return-model
+kops-bug-return-model:
+	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) --lean-threads 1 \
+	  --formal-targets tv:NativeLinkRelocation \
+	  --formal-patches experiments/verifier/2026-11-08-raise-verified/kprog-lea-relocation.patch \
+	    experiments/verifier/2026-11-08-raise-verified/kprog-lea-relocation-assoc.patch \
+	    experiments/verifier/2026-11-08-raise-verified/kprog-lea-self.patch \
+	    experiments/verifier/2026-11-08-raise-verified/kprog-lea-self-frame.patch \
+	    experiments/verifier/2026-11-08-raise-verified/kprog-bug-return.patch \
+	  --output $(RAW)/kops-bug-return-model-$(KOPS_RUN)
+
 kops-ud2-observations:
 	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
 	  --ud2-observations $(KOPS_OPERATION_INPUTS) --output $(RAW)/kops-ud2-observations-$(KOPS_RUN)
