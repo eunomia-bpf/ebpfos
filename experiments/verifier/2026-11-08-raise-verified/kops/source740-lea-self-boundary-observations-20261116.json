@@ -1,0 +1,8 @@
+{
+  "kind": "self",
+  "forms": 96,
+  "cases": 3072,
+  "mismatches": 0,
+  "kprog_commit": "1c76020b9c6a12b4fd6a5e4fa75ef23ebf34d722",
+  "scope": "bounded hardware observations against the canonical LEA post-state; GPRs/flags/modeled XMM0 and private stack; observer RSP is relative to entry base; no whole-definition or object-authority proof"
+}

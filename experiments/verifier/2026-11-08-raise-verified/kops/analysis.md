@@ -3499,3 +3499,65 @@ explicit premises; an unrelocated zero displacement is never mistaken for a
 final relocated address. All owning definitions keep trusted proof labels.
 The template/model evidence adds no ordinary code check or new whole-image
 number; it does not establish all operations in a compound record.
+
+
+### Remaining LEA instruction form and hardware boundaries, 2026-11-16
+
+The fourteen LEAs outside the RIP64 template are all in-place register-plus-
+signed-byte forms inside sixteen-instruction compound records. A second
+tracked extension to the same upstream relocation module proves this generic
+form for every one of the 16 GPRs and all 256 displacement bytes, including
+the RSP/R12 SIB encoding. It composes the existing materialized-address LEA
+handler with the canonical decoder and preserves the rest of the canonical
+state and event trace. It proves the local instruction step; the surrounding
+loop, atomic behavior, object authority and entry/token representation are
+still independent obligations.
+
+| Check | Result | Seconds |
+| --- | --- | ---: |
+| 785 RIP hardware fixture preparation | fails on missing upstream import path; no guest runs | 1 |
+| 786 RIP hardware boundaries | 80 forms / 2,560 state comparisons, zero differences in real KVM | 7 |
+| 787 added self-addressing model | full-frame statement syntax fails; not a checked module | 44 |
+| 788 self-addressing hardware boundaries | 96 forms / 3,072 comparisons, zero differences in real KVM | 10 |
+| 789 complete model module | both template decoders, materialized handler composition and full-frame theorems check | 46 |
+| 790 actual instruction premises | all 3,415 LEAs bind to one of the two modeled templates | 3 |
+
+The same hardware runner observes all destination registers, signed32 or
+signed8 displacement boundaries, arbitrary test input GPR values, selected
+arithmetic flags and DF, modeled XMM0 and 64 private stack bytes. The signed-
+byte control also includes the actual displacement four. Each input uses two
+GS bases; the proof's LEA templates have no segment override. RSP is represented
+as an offset from the observer's captured entry stack base, and the expected
+post-state uses that explicit relation. Hardware outputs are not normalized
+after comparison. The observer captures flags before clearing DF only in its
+host-C epilogue, so the recorded DF remains available for comparison while
+the C caller's ABI is restored. These are bounded hardware observations,
+separate from the universal theorems and from a certificate for all hardware
+state or concurrent/interrupt behavior. They compare against the canonical
+LEA post-state, not the complete production simulator dispatcher.
+
+The initial 787 module error generates a diagnostic admitted-proof axiom;
+that failed result remains raw and is superseded. The corrected 789 checks
+all prior RIP64 and new self-addressing results together; exact axiom
+requirements (including Lean.ofReduceBool for handler composition) are
+published in the model log. The shared patch installer records applied inputs
+by timestamp in the persistent tool build so later patches to the same source
+do not reapply earlier ones. No duplicate theorem implementation or source
+copy is installed, and no ordinary code check, runtime instruction or compiled
+body changes.
+
+The latest LEA address table contains 3,401 RIP64 and 14 SELF64_disp8
+instructions across the same 1,827 owners. It preserves all 3,389 writable
+bug-table targets, nine external symbols and three PC-relative contexts;
+the self-addressing contexts need compound-record composition. All definition
+labels remain trusted and the six measurement definitions stay unchanged.
+`source740-lea-address-*` supplements the current all-family proof attachment,
+not a new whole-definition count. The older RIP instruction table's second
+page is moved to the standard `...-20261116-001.csv` name so the shared paged
+reader discovers it; its contents are retained.
+
+Coordinator commit 43176632f8 advances main's kernel gitlink to 8630c440b
+again. These proofs and guest controls still state their actual Source 740 /
+Native c8d24aad1 cohort. KOPS leaves that single in-use tree and image with
+VERIFIED while its census reads them, and claims no experiment on the newer
+parent pin. New whole-definition verified gain remains zero.

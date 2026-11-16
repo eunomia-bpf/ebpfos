@@ -1131,3 +1131,16 @@ lifetime, final target/range, token representation and compound composition
 remain separate; no readonly relabeling, compiled-code rewrite or whole-
 definition verified promotion. Supplementary proof tables and axioms are in
 the current kops experiment, alongside the existing all-trusted attachment.
+
+
+KOPS 789/790 complete the LEA address-only model layer for the actual Source
+740 records: all 3,415 instructions match RIP64 or in-place disp8 templates.
+Both universal decoder/handler/frame theorems check; 786 and 788 independently
+observe 2,560 and 3,072 bounded canonical-state comparisons in real KVM with
+zero differences. Model and hardware scopes stay separate, original writable
+metadata remains writable, and 1,827 owning definitions remain trusted in
+proof scope because object/token/callee/compound obligations remain. Current
+all-family attachment is unchanged; new source740-lea-address tables and logs
+are supplementary evidence. All guest/Source/kernel inputs remain actual
+c8d24aad1, not 43176632f8's newer parent pin 8630c440b. No KOPS Native/prepared
+writer, census-output dependency or whole-definition admission gain is added.
