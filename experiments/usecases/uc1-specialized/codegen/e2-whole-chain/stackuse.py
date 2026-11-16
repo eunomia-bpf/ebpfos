@@ -150,6 +150,55 @@ def introduced_frame_traffic(before, after):
                 introduced_frame_loads=loads)
 
 
+def symbolic_load_lifetimes(folder, out):
+    """Report symbolic-address def/use evidence before allocation, in parallel.
+
+    A single ordinary load use suggests an allocation hint worth testing.
+    This is not interference/liveness proof or permission for a JIT fold.
+    Physical-register definitions and non-symbolic immediates stay outside
+    this virtual-register diagnostic; the complete retained MIR stays raw.
+    """
+    with (folder/'pressure.csv').open() as stream:
+        cohort = list(csv.DictReader(stream))
+
+    def one(item):
+        path = folder/(item['unit']+'-'+item['variant']+'.pre-ra.json')
+        lines = json.loads(path.read_text()) or []
+        definitions, uses, symbols = collections.Counter(), collections.defaultdict(list), []
+        for index, line in enumerate(lines):
+            left, separator, right = line.partition(' = ')
+            for reg in re.findall(r'%(\d+)\b', left if separator else ''):
+                definitions[reg] += 1
+            for reg in re.findall(r'%(\d+)\b', right if separator else line):
+                uses[reg].append(index)
+            symbol = re.fullmatch(r'%(\d+):\w+ = LD_imm64 (@.*)', line)
+            if symbol:
+                symbols.append((symbol[1], symbol[2], index))
+        rows = []
+        for reg, symbol, definition in symbols:
+            indices = uses[reg]
+            use = lines[indices[0]] if len(indices)==1 else ''
+            load = re.fullmatch(r'(?:undef )?%(\d+)(?:\.\w+)?(?::\w+)? = (LD[A-Z0-9]+) (?:killed )?%'+reg+r'(?::\w+)?, (-?\d+)(?:,.*)?', use)
+            rows.append(dict(unit=item['unit'], function=item['function'], variant=item['variant'],
+                address_vreg=reg, symbol=symbol, definition_index=definition,
+                definitions=definitions[reg], uses=len(indices),
+                single_definition_single_load=definitions[reg]==1 and bool(load),
+                load_opcode=load[2] if load else '', load_result_vreg=load[1] if load else '',
+                sole_use=use, input_mir=str(path)))
+        return rows
+
+    with ThreadPoolExecutor(max_workers=len(os.sched_getaffinity(0))) as pool:
+        rows = [row for group in pool.map(one, cohort) for row in group]
+    out.mkdir(parents=True, exist_ok=True)
+    (out/'symbolic-load-lifetimes.json').write_text(json.dumps(rows, indent=2)+'\n')
+    summary = dict(input_folder=str(folder), definitions=len(cohort),
+                   symbolic_virtual_definitions=len(rows),
+                   single_definition_single_load=sum(row['single_definition_single_load'] for row in rows),
+                   limits='Static retained MIR def/use spelling, not interference or CFG proof, allocator change, emitted fold or timing gain. No function selection or compiler admission changes.')
+    (out/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
+    print(json.dumps(summary))
+
+
 def pressure_cohort(units, entries, codegen, out, allocator_variants=False, contract_btf=None):
     """Inspect actual allocation on the compiler-derived chain, using one backend.
 
@@ -271,12 +320,18 @@ def main():
                         help='package entries.json naming the chain')
     parser.add_argument('--out', type=Path)
     parser.add_argument('--units', type=Path, help='inspect register pressure in retained chain units')
+    parser.add_argument('--mir-folder', type=Path, help='report symbolic-address lifetimes from an existing pressure cohort')
     parser.add_argument('--contract-btf', type=Path,
                         help='also compile a declared-register comparison using this BTF fixture')
     parser.add_argument('--codegen', type=Path, help='the shared candidate compiler')
     parser.add_argument('--allocator-variants', action='store_true',
                         help='also compare upstream greedy spill splitting and wider bounded eviction')
     args = parser.parse_args()
+    if args.mir_folder:
+        if not args.out:
+            parser.error('--mir-folder requires --out')
+        symbolic_load_lifetimes(args.mir_folder, args.out)
+        return
     if args.units:
         if not args.entries or not args.codegen or not args.out:
             parser.error('--units requires --entries, --codegen and --out')

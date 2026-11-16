@@ -1371,7 +1371,7 @@ KOPS 2026-11-16 11:43 UTC: adding a focused real-KVM comparison for 836's numeri
 
 KOPS 2026-11-16 11:48 UTC:837 real-KVM control SUCCESS11:46:08 on Nativea7f4337b7:144forms/4608comparisons,0mismatches,4independent observer processes in2GiB/4CPUguest. Whole build/guest/transport17s;PSS442086400bytes within actual4GiB. Generated four CSV parts/form metadata/receipt/memory published in existing KOPS experiment. This tests actual C width/slice macros and SP conversion against hardware, with all GPRs/flags/modeled XMM0/caller stack; bounded evidence only, no whole-definition admission gain or semantic relabel. Source6dc078d8b0 was pushed after preserving incoming USECASE and VERIFIED histogram commits.838(trial1794829579368394088) queued --after832,12GiB,Lean2/module,JOBS16,existing kops-call-model,target NativeLinkRelocationTable and ControlABIComposition. Dry-run passed; actual admitted VSS limit must be checked on start. No guard relaxed or identical4GiB trial repeated. Kernel pin stays a7 and832 remains sole Native/package/census writer. Six definitions unchanged.
 
-USECASE 2026-11-16 11:54 UTC: case study 3 capture repair and its limits are
+USECASE 2026-11-16 11:52 UTC: case study 3 capture repair and its limits are
 published in 4a56c19265 (integrated 0b253d6c0c). Job 1155 on eb5b63a099 passes
 both real KVM arms, finishing 11:41:36; all USECASE installed-image readers
 are released. Continuous trace_pipe gzip has reader rc 0 and zero ring,

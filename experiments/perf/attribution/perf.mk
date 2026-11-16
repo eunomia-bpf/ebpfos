@@ -1,6 +1,9 @@
 # PERF uses the shared tree runner; these targets do not rebuild Source.
 # MAKEFILES=$PWD/experiments/perf/attribution/perf.mk is read before tree.mk.
 PERF_RUN ?= $(shell date -u +%Y%m%dT%H%M%SZ)
+.PHONY: perf-symbolic-load-lifetimes
+perf-symbolic-load-lifetimes:
+	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/stackuse.py --mir-folder $(T)/raw/attribution/$(PERF_MIR_RUN)/register-pressure --out $(T)/raw/attribution/$(PERF_RUN)/symbolic-load-lifetimes
 .PHONY: perf-toolchain-recovery
 perf-toolchain-recovery:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q tests/test_toolchain.py::test_ninja_rebuilds_only_after_a_change
