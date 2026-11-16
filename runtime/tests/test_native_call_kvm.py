@@ -26,7 +26,6 @@ def test_variadic_static_trampoline_load(request, tmp_path):
     from tools import toolchain
     from runtime.link.image import prepare
     from runtime.link.pipeline import emit
-    from tools.aot.prepare import prepare as prepare_export
     from tools.aot.export import export_units, csv_rows
     supplied = os.environ.get('EBPFOS_IMAGE_LINK_TREE')
     if not supplied:
@@ -47,9 +46,8 @@ def test_variadic_static_trampoline_load(request, tmp_path):
     package = output/'package'
     prepare([dict(object=str(obj), program='variadic_entry', target='variadic_entry', tier='auto')],
             package)
-    prepare_export(package, package/'export')
     files = {name: Path(path) for name, path in
-             json.loads((package/'export/files.json').read_text()).items()}
+             json.loads((package/'files.json').read_text()).items()}
 
     def load(image):
         raw = output/image
