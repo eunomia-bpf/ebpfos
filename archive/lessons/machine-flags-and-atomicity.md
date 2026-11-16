@@ -431,3 +431,15 @@ an assembly thunk's register-preserving ABI or effects. All published
 whole-definition proof dispositions remain trusted.
 
 Evidence and both failed/corrected raw paths: [KOPS Source 740 report](../../experiments/verifier/2026-11-08-raise-verified/kops/analysis.md).
+
+
+The full proof-link recurrence also matters: native-link removes pure-NOP
+entries to zero bytes, while its stack-range analysis indexed the first
+instruction. KOPS 778 applies the tracked empty-stream analysis patch and
+repairs only 884 recorded errors, reusing 11,979 successes. The subsequent
+actual KVM model load still refuses the external private entry ISA before
+analysis. Separately, a pure-NOP model receipt cannot be assigned to a
+compound record merely because both contain NOP: KOPS 781 associates every
+model with its actual compiled-ID/record-offset owners. All proof labels
+remain trusted and the six measurement definitions stay unchanged. See the
+same Source 740 report and its repaired verdict tables.

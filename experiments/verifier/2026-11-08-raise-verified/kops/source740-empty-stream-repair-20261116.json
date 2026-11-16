@@ -1,0 +1,17 @@
+{
+  "records": 12863,
+  "definitions": 5688,
+  "statuses": {
+    "link_unavailable": 3887,
+    "linked_and_rendered": 7047,
+    "linked_render_unavailable": 1929
+  },
+  "kprog_commit": "1c76020b9c6a12b4fd6a5e4fa75ef23ebf34d722",
+  "inputs": "/workspaces/store/trees/edit-loop-native/raw/kops-operation-inputs-source740-renderer-20261116",
+  "linker": "/workspaces/store/trees/edit-loop-native/build/tools/kprog/release/native-link",
+  "retained_records": 11979,
+  "attempted_records": 884,
+  "repaired_from": "/workspaces/store/trees/edit-loop-native/raw/kops-linked-operation-inputs-source740-proof-link-complete-20261116",
+  "source_patch": "/workspaces/repository/experiments/verifier/2026-11-08-raise-verified/kprog-empty-stream.patch",
+  "scope": "upstream proof-link and renderer input stage; entry boundary is fixture metadata; original compiled definitions unchanged; no verifier or ISA-fidelity verdict"
+}

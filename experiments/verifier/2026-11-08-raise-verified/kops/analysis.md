@@ -3406,3 +3406,49 @@ historical intermediate evidence. None of these counts is a normal census
 loss or a redefinition of any of the six measurements. New whole-definition
 verified gain stays zero; VERIFIED publishes the attachment through the
 existing matched-census measurement command.
+
+
+### Empty-stream repair and focused normal model load, 2026-11-16
+
+The 884-record pipeline error is repaired once in the existing upstream
+`x86_abi.check_definedness`: an empty instruction sequence contributes zero
+stack extent and zero finite return sites. The tracked four-line patch is
+`../kprog-empty-stream.patch`; it is applied to the single shared kprog source
+installation, without a second implementation or source copy. Nonempty
+analysis, C simulator semantics and the Rust linker stay unchanged. This
+relaxes an invalid analysis entry assumption; it adds no ordinary-code
+compiler, runtime or verifier check. Tool identity from this point is the
+pinned upstream source plus that explicitly recorded patch.
+
+Job 778 retries only the 884 recorded pipeline errors in parallel and retains
+the other 11,979 outcomes with their original artifact paths. It finishes in
+five seconds: 7,047 linked-and-rendered records, 3,887 linker limitations,
+1,929 renderer limitations, zero pipeline errors. The total remains 12,863;
+none of the raw failed attempts is deleted or overwritten. Empty linked
+models are generated rather than treated as proved NOP erasure; boot
+alternatives and original artifact correspondence remain obligations.
+
+Job 779 compiles the actual repaired source and performs its normal verify-only
+load in a 2 GiB KVM guest. All 884 empty-record models have one exact C source
+form, so one compiled model load represents that form. The guest boots and
+the model is refused with EINVAL (`BPF_MOV uses reserved fields`) before
+instruction analysis. This is the existing private proof-entry ABI limitation,
+not evidence that a native NOP is unsafe. The generator fix succeeds; no
+whole-definition verifier gain is claimed and every label stays trusted.
+
+The first combined report, 780, incorrectly associated the pure-NOP model
+receipt with 32 compound NOP-family rows. Its raw output is retained and
+superseded. The shared reporter now binds every model outcome to its actual
+form owners by exact compiled ID and record offset, covering all families
+without function-name lists or aliases. Job 781 publishes the corrected
+complete table: 572 pending family rows, 2,098 linker limitations, 1,411
+renderer limitations and 3,466 actual model refusals (UD2 plus the covered
+NOP records), across 7,547 overlapping family rows / 5,688 unique owners.
+The six measurement definitions and all ordinary census tiers are unchanged.
+
+Use `source740-repaired-kprog-verdicts-20261116*.csv` (three bounded pages) and
+its JSON receipt as the latest measurement proof attachment. Earlier tables
+retain their explicitly intermediate scopes. The same-cohort kernel pointer
+has also been aligned by VERIFIED's `840486e338` with `c8d24aad1`; this does
+not rebuild or relabel Source 740 or the ongoing matched census. New
+whole-definition verified gain stays zero.

@@ -1106,3 +1106,16 @@ upstream object-binding limitation. Every proof definition remains trusted,
 with ordinary census tiers and all six measurement definitions unchanged.
 Native-link uses one shared Rust 1.85.0 dependency and the persistent tool
 build; no canonical Source/prepared/Native/image writer was added.
+
+
+KOPS 778–781: the tracked upstream empty-stream stack-analysis patch repairs
+all 884 pipeline errors in a five-second subset run, reusing 11,979 outcomes.
+A real 2 GiB KVM guest loads the repaired NOP proof model; its private-entry
+ISA is still refused before analysis, so no NOP safety/refinement promotion
+follows. Latest measurement attachment is now
+`source740-repaired-kprog-verdicts-20261116*.csv` (three pages) plus JSON,
+with exact ID/record-offset model ownership; 780's over-associated compound
+NOP rows are superseded. All 5,688 proof owners stay trusted, no normal tiers
+or six-number definitions change. VERIFIED 840486e338 aligned the parent
+kernel pointer with the actual c8d24aad1 cohort. KOPS has no pending guest or
+writer and holds no wait on 748.

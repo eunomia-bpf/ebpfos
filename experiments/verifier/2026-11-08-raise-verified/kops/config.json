@@ -23,12 +23,15 @@
     "ud2_reference": "raw/kops-ud2-model-source740-reference-recovery-20261116",
     "lea_code_observations": "raw/kops-lea-code-observations-source740-code-relation-20261116",
     "call_contexts": "raw/kops-call-contexts-source740-btf-bound-20261116",
-    "all_family_dispositions": "raw/kops-family-dispositions-source740-linked-all-20261116",
+    "all_family_dispositions": "raw/kops-family-dispositions-source740-repaired-bound-20261116",
     "call_native_bodies": "raw/kops-call-contexts-source740-bodies-20261116",
     "call_relocations": "raw/kops-call-contexts-source740-rel32-20261116",
     "call_relocation_model": "raw/kops-call-model-source740-relocation-abi-20261116",
     "unbound_family_dispositions": "raw/kops-family-dispositions-source740-all-20261116",
-    "linked_operation_inputs": "raw/kops-linked-operation-inputs-source740-proof-link-complete-20261116",
-    "native_link_tool": "build/tools/kprog/release/native-link"
+    "linked_operation_inputs": "raw/kops-linked-operation-inputs-source740-empty-fix-20261116",
+    "native_link_tool": "build/tools/kprog/release/native-link",
+    "before_empty_fix_dispositions": "raw/kops-family-dispositions-source740-linked-all-20261116",
+    "source_patch": "experiments/verifier/2026-11-08-raise-verified/kprog-empty-stream.patch",
+    "nop_model": "raw/kops-linked-model-observations-source740-nop-model-20261116"
   }
 }
