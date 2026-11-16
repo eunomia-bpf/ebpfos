@@ -4556,3 +4556,35 @@ leaves a stale five-argument BTF prototype and R12 unreadable at instruction
 zero. The next change targets the existing generic parameter-description
 writer, retaining logical source ABI and source roles; it will not initialize
 an extra kernel register without a real physical parameter.
+
+### 2026-11-16: residual promoted-entry metadata, job 858
+
+Question: does projecting IPO's actual physical arguments from existing whole
+source debug values resolve the entry-time R12 failure without changing the
+compiled instructions or inventing an input contract?
+
+Setup: source 1a1ccc76ad, existing shared census-unit and prepared-object tree,
+Native kernel 39f235844 (image mtime_ns 1794861164461525654, size 5,018,624),
+6,144 MiB guest, four requested loads, 60 CPU-second load budget. Selection is
+the register-initialization/R12 diagnostic class from 857; it contains one row.
+The original five-argument source signature stays in source.value-abi; the
+six physical inputs use the existing whole formal debug values, an initial
+local pointer's exact pointee description, and raw integer field bits.
+
+| Step | Result | Seconds |
+| --- | --- | ---: |
+| Shared tool refresh | pass | 30 |
+| Existing packaging host node | 1 passed, including LLVM instruction comparison | 161 |
+| Focused reprepare and normal KVM load | 1 verified, 0 rejected/budget/incomplete | 105 |
+
+The normal BPF_PROG_LOAD/JIT verdict becomes verified. All 145 previous R12
+rows have now been observed on this same Native: 857 provided 112 verified,
+18 rejected and 15 budget results; 858 replaces its one remaining R12
+rejection with a verified row. Their common-collector table follows separately.
+The 15 budget results and other earlier diagnostics retain uncertainty about
+latent R12 failures. This is not a new 1,770-definition or whole-configuration
+count. It does not supply concrete kprog instruction/entry/frame/object/event
+correspondence, and semantic definition labels remain trusted. There is no
+trusted retry, AOT image build, workload boot or change to the measurement
+number definitions. Peak sampled process-tree PSS is 1,815,910,400 bytes within
+the actual 12 GiB job budget. All raw outputs remain under the shared tree.

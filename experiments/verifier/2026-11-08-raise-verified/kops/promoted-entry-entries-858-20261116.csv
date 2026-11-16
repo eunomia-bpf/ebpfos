@@ -1,0 +1,2 @@
+object,program,function,status,first_error_class,bodies,body_count_source,diagnostic_scope,prototype_functions,prototype_entry_changed,source_invariant_metadata,native_sequence,load_error,caller_context_calls,verified_error,log_level,instruction,first_diagnostic,log_truncated,batch
+object-0_27652.o,jbd2_journal_file_inode,jbd2_journal_file_inode,verified,verified,2,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-054

@@ -1,0 +1,13 @@
+{
+  "complete": true,
+  "completed_batches": [
+    "batch-054"
+  ],
+  "planned_batches": 1,
+  "rows": 1,
+  "kernel_image": {
+    "path": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+    "mtime_ns": 1794861164461525654,
+    "size": 5018624
+  }
+}

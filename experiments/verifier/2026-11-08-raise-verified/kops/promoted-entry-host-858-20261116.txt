@@ -1,0 +1,8 @@
+target=kops-parameter-controls start=1794863567
+PYTHONPATH=/workspaces/repository /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q -n 16 \
+  tools/aot/test_census.py::test_boot_body_and_native_call_survive_packaging
+bringing up nodes...
+bringing up nodes...
+
+.                                                                        [100%]
+1 passed in 159.25s (0:02:39)

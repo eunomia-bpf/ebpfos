@@ -1,0 +1,2 @@
+function,before,after,first_diagnostic
+jbd2_journal_file_inode,rejected,verified,no terminating verifier diagnostic
