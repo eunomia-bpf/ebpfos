@@ -83,11 +83,17 @@ perf-koperation-register-contract: $(T)/inputs/exporter/image_export
 	$(PYTHON) -m tools.toolchain bpf-codegen --output $(T)/compiler/bpf-codegen
 	WK_NATIVE_SEQUENCE_CODEGEN=$(T)/compiler/bpf-codegen KOP_BINDING_EXPORT_DRIVER=$(T)/inputs/exporter/image_export KOP_BINDING_CENSUS_UNIT=$(T)/compiler/census-unit RT_NATIVE_PAHOLE=$(T)/pahole PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q --guest --kernel-image=$(T)/inputs/native.bzImage --guest-results=$(T)/raw/koperation-register-contract/$(PERF_RUN) tools/aot/test_bind_koperations.py::test_rebound_operation_exports_and_executes
 .PHONY: perf-realtime-trace-report
+PERF_TRACE_REPORT_ARMS ?= 00-native 00-aot
+PERF_TRACE_REPORT_NAME ?= latency-context-deadline.json
 perf-realtime-trace-report:
-	@status=0; \
-	 taskset -c 4-23 $(PYTHON) experiments/perf/realtime/run.py --tree $(T) --run $(PERF_RUN) --pilot-image native trace-report > $(T)/raw/realtime/$(PERF_RUN)/00-native/latency-context-deadline.json & native=$$!; \
-	 taskset -c 4-23 $(PYTHON) experiments/perf/realtime/run.py --tree $(T) --run $(PERF_RUN) --pilot-image aot trace-report > $(T)/raw/realtime/$(PERF_RUN)/00-aot/latency-context-deadline.json & aot=$$!; \
-	 wait $$native || status=$$?; wait $$aot || status=$$?; exit $$status
+	@status=0; readers=; \
+	 for arm in $(PERF_TRACE_REPORT_ARMS); do \
+	  taskset -c 4-23 $(PYTHON) experiments/perf/realtime/run.py --tree $(T) --run $(PERF_RUN) \
+	   --report-input $(T)/raw/realtime/$(PERF_RUN)/$$arm \
+	   --report-output $(T)/raw/realtime/$(PERF_RUN)/$$arm/$(PERF_TRACE_REPORT_NAME) trace-report \
+	   > $(T)/raw/realtime/$(PERF_RUN)/$$arm/$(PERF_TRACE_REPORT_NAME).stdout & readers="$$readers $$!"; \
+	 done; \
+	 for reader in $$readers; do wait $$reader || status=$$?; done; exit $$status
 .PHONY: perf-koperation-rebinding
 perf-koperation-rebinding:
 	EBPFOS_IMAGE_LINK_TREE=$(T) PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q --guest --kernel-image=$(T)/inputs/native.bzImage --guest-results=$(T)/raw/koperation-rebinding/$(PERF_RUN) runtime/tests/test_image_tiers_kvm.py::test_koperation_names_relocate_against_each_running_image
