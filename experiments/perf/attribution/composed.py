@@ -47,18 +47,27 @@ def window(tag, arm, loops, group):
             loops.replace('/output/', '/output/%s-' % tag))
 
 
-def order(index):
+def order(index, offset=0):
     """The arm order of one pair: balanced, not always A then B.
 
     KOPS (2026-11-13): with every pair running control first, a monotonic
     drift of the host lands entirely on the published arm. ABBA over two pairs
     balances it: pair 0 runs A B, pair 1 runs B A, and the pair-0 and pair-1
     windows are adjacent in time.
+
+    `offset` flips the parity, so a second run can put the published arm in the
+    even pairs instead: with 8 pairs half the pairs run published first and
+    half second in both cases, but a per-mode arm difference that follows
+    *position* rather than arm shows up as a change of which pairs carry it
+    (job 1199, 2026-11-16: `socket` is 49.4-49.8 ms whenever the published
+    window runs second and 40.6-41.0 ms when it runs first, control steady at
+    40.8 ms either way).
     """
-    return ('control', 'published') if index % 2 == 0 else ('published', 'control')
+    first = ('control', 'published') if (index + offset) % 2 == 0 else ('published', 'control')
+    return first
 
 
-def build(tree, out, pair, pairs, windows):
+def build(tree, out, pair, pairs, windows, order_offset=0):
     """The guest script: alternating windows with and without a publication."""
     loops = 'BENCH_FILE=/tmp/payload /syscall-bench getpid 200000 > /output/getpid.csv\n'
     for mode, count in MODES.items():
@@ -90,7 +99,7 @@ done
 say packages-merged
 ''']
     for index in range(pairs):
-        for arm in order(index):
+        for arm in order(index, order_offset):
             lines.append('$bb printf "COMPOSED_WINDOW %d %s\\n" %d %s > /dev/ttyS0'
                          % (index, arm, index, arm))
             if arm == 'published':
@@ -145,6 +154,8 @@ def main():
     parser.add_argument('--run', required=True)
     parser.add_argument('--pairs', type=int, default=8,
                         help='alternating control/published window pairs')
+    parser.add_argument('--order-offset', type=int, default=0,
+                        help='flip which arm runs first in pair 0')
     parser.add_argument('--cpus', default='0-3')
     parser.add_argument('--kernel-args', default='',
                         help='extra kernel command line; rodata=off skips '
@@ -179,7 +190,7 @@ def main():
                 target = 'image.tsv' if name.startswith('image.tsv') else source.name
                 files['%s/%d/%s' % (folder, index, target)] = source
     windows = {}
-    script = build(tree, out, pair, args.pairs, windows)
+    script = build(tree, out, pair, args.pairs, windows, args.order_offset)
     files.update(windows)
     subprocess.run(['bash', '-n'], input=script, text=True, check=True)
     (out/'launch.sh').write_text(script)
