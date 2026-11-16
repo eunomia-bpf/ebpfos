@@ -184,11 +184,17 @@ def model_controls(tree, out, *, load_controls=False):
                   'u32': 'unsigned int', 'u64': 'unsigned long',
                   's8': 'signed char', 's16': 'short', 's32': 'int'}
     if load_controls:
-        variants += [(model+'_'+kind, model == 'pic')
-                     for model in ('kernel', 'pic') for kind in load_types]
+        variants += [(model+'_'+kind+suffix, model == 'pic')
+                     for model in ('kernel', 'pic') for kind in load_types
+                     for suffix in ('', '_overwrite')]
+    retarget, packager = (toolchain.path(name) for name in ('inlineasm-retarget', 'census-unit'))
+
+    def load_kind(name):
+        return name.removesuffix('_overwrite').rsplit('_', 1)[-1]
+
     def build(spec):
         model, pic = spec
-        address_model, _, kind = model.partition('_')
+        address_model, _, kind = model.removesuffix('_overwrite').partition('_')
         name = 'address_model_'+model
         source, native, lowered, packaged, obj = [out/(model+suffix)
             for suffix in ('.c', '.native.bc', '.bpf.bc', '.packaged.bc', '.o')]
@@ -201,14 +207,35 @@ def model_controls(tree, out, *, load_controls=False):
              '-fPIC' if pic else '-fno-pic',
              '-mcmodel='+('kernel' if address_model == 'kernel' else 'small'),
              '-emit-llvm', '-c', str(source), '-o', str(native)],
-            [str(toolchain.path('inlineasm-retarget')), str(native), str(lowered)],
-            [str(toolchain.path('census-unit')), str(lowered), name, str(packaged)],
+            [str(retarget), str(native), str(lowered)],
+            [str(packager), str(lowered), name, str(packaged)],
             [str(tree/'compiler/bpf-codegen'), '--source-invariants',
              '-stack-size-section', str(packaged), '-o', str(obj)]]
         (out/(model+'.build.json')).write_text(json.dumps(commands, indent=2)+'\n')
         with (out/(model+'.build.log')).open('w') as log:
             for command in commands:
                 subprocess.run(command, check=True, stdout=log, stderr=subprocess.STDOUT)
+        if model.endswith('_overwrite'):
+            # A controlled register-coalescing fixture exercises the JIT's
+            # in-place shape. Keep the compiler's distinct-register version
+            # as a separate fallback control; this is not an LLVM result.
+            data = bytearray(obj.read_bytes())
+            image = ELF(bytes(data), machine=247)
+            function = next(row for row in image.functions() if row[1] == name)
+            _, _, section, start, size = function
+            offset = image.sections[section].header[4]+start
+            before = bytes(data[offset:offset+size])
+            insns = list(struct.iter_unpack('<BBhi', before))
+            assert len(insns) == 4 and insns[0][0] == 0x18 and insns[3][0] == 0x95, insns
+            address, target = insns[0][1] & 15, insns[2][1] & 15
+            assert insns[2][0] & 7 == 1 and insns[2][1] >> 4 == address and target == 0, insns
+            data[offset+1] = (data[offset+1] & 0xf0) | target
+            data[offset+17] = target | (target << 4)
+            (out/(model+'.register-coalescing.json')).write_text(json.dumps(dict(
+                input='compiler output; four-instruction leaf', old_address_register=address,
+                result_register=target, before=before.hex(),
+                after=bytes(data[offset:offset+size]).hex()), indent=2)+'\n')
+            obj.write_bytes(data)
         frame = out/(model+'.frames.tsv')
         frame.write_text(''.join(f'{fn}\t{size}\n' for fn,size in frames(obj).items()))
         return model, name, obj, frame, commands
@@ -247,7 +274,7 @@ def model_controls(tree, out, *, load_controls=False):
             path = out/(row['program']+'-exported.o')
             path.write_bytes(blob)
             exported.append(path)
-            if names[row['program']].rsplit('_', 1)[-1] in load_types:
+            if load_kind(names[row['program']]) in load_types:
                 listing = subprocess.check_output(['llvm-objdump-18', '-dr', str(path)], text=True)
                 (out/(row['program']+'-exported.txt')).write_text(listing)
                 load_instructions[names[row['program']]] = [line.strip() for line in listing.splitlines()
@@ -269,7 +296,7 @@ def model_controls(tree, out, *, load_controls=False):
     expected = dict(address_model_small=1, address_model_kernel=2, address_model_pic=2)
     if load_controls:
         expected.update({name: 2 for _, name, *_ in prepared
-                         if name.rsplit('_', 1)[-1] in load_types})
+                         if load_kind(name) in load_types})
     observed = {r['program']:r['type'] for r in report['relocations']}
     if report['export_rc'] or len(bodies) != len(variants) or observed != expected or not report['literal_retained'] or any(
             int(row['error']) for row in bodies):
@@ -277,9 +304,12 @@ def model_controls(tree, out, *, load_controls=False):
     if load_controls:
         report['load_instructions'] = load_instructions
         (out/'receipt.json').write_text(json.dumps(report, indent=2)+'\n')
-        if len(load_instructions) != 14 or any(len(lines) != 1 or 'mov' not in lines[0]
-                                             for lines in load_instructions.values()):
-            raise AssertionError('symbol load did not fold; see '+str(out/'receipt.json'))
+        report['register_coalescing'] = 'explicit fixture only for _overwrite; original compiler output retained separately'
+        (out/'receipt.json').write_text(json.dumps(report, indent=2)+'\n')
+        if len(load_instructions) != 28 or any(len(lines) != 1 or
+                ('mov' if name.endswith('_overwrite') else 'lea') not in lines[0]
+                for name, lines in load_instructions.items()):
+            raise AssertionError('symbol load shape differs; see '+str(out/'receipt.json'))
         # Link the real guest-exported bytes to a controlled symbol provider,
         # then execute them in KVM. This exercises widths, sign extension and
         # relocation addends, rather than substituting a host-side encoder.
@@ -287,7 +317,7 @@ def model_controls(tree, out, *, load_controls=False):
         declarations = '\n'.join(f'extern unsigned long {name}(void);' for _, name, *_ in prepared)
         comparisons = []
         for model, name, *_ in prepared:
-            kind = model.partition('_')[2]
+            kind = model.removesuffix('_overwrite').partition('_')[2]
             expected_value = (f'(unsigned long)*(volatile {load_types[kind]} *)(schedule+8)' if kind else
                               '0x123456789abcdef0UL' if model == 'literal' else '(unsigned long)schedule')
             comparisons.append(f'if ({name}() != ({expected_value})) return {len(comparisons)+1};')
