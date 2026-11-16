@@ -4434,3 +4434,16 @@ after simultaneous budget stops and requires both tail loads to finish.
 This relaxes a scheduler timeout; kernel limits, verifier rules, ordinary
 programs and the six measurement definitions are unchanged. Already
 completed verdicts remain evidence; only never-attempted loads need recovery.
+
+849 checks that repair and the historical-plan supplement successfully:
+both existing host nodes pass in 38.97 s, with 953,473,024 bytes sampled PSS
+under the admitted 4 GiB. It includes actual forked workers and delayed reap
+notifications, plus the existing mocked guest-transport checkpoint controls.
+This is host scheduler/planner evidence, with no new KVM admission count.
+The common focused target now depends on its existing driver build rule, so
+the next load installs the fixed driver incrementally. Installation waits
+for 848 to finish; its already running guests keep their current inputs.
+The retained-18 dry-run schedules that driver refresh and the same loader,
+with no Native or prepared-corpus rebuild. Later retries select only the
+recorded never-attempted loads, and their completed same-base rows join the
+earlier outcomes in the historical cohort report.

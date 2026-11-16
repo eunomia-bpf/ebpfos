@@ -27,7 +27,7 @@ kops-subset:
 	  $(if $(KOPS_REPREPARE),--assembly-reprepare,) --output $(RAW)/kops-subset-$(KOPS_RUN)
 
 .PHONY: kops-definition-subset
-kops-definition-subset:
+kops-definition-subset: $(T)/inputs/exporter/image_export
 	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py --tree $(T) \
 	  --assembly-group $(KOPS_OPERATION_INPUTS) $(if $(KOPS_NATIVE_FAMILY),--assembly-native-family $(KOPS_NATIVE_FAMILY)) \
 	  $(if $(KOPS_ERROR_CLASS),--assembly-error-class $(KOPS_ERROR_CLASS)) \
