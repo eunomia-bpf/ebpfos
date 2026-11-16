@@ -674,6 +674,49 @@ def install_one(entry, archives):
     return entry['path']
 
 
+def build_linker(tree, jobs, *, dry_run=False):
+    """Build the pinned upstream linker with one shared host Rust installation."""
+    from tools.common import memory_workers
+    version = '1.85.0'
+    distribution = 'rust-'+version+'-x86_64-unknown-linux-gnu'
+    rust = PREFIX.parent/distribution
+    manifest = PREFIX/'kprog/x86/native_lab/native_link/Cargo.toml'
+    output = tree/'build/tools/kprog'
+    command = [str(rust/'bin/cargo'),'build','--manifest-path',str(manifest),
+               '--locked','--release','--jobs',str(jobs),'--target-dir',str(output)]
+    if dry_run:
+        print(json.dumps(dict(commit=COMMIT,rust=version,command=command)),flush=True)
+        return
+    if not (rust/'bin/rustc').is_file():
+        archives = tree/'raw/kprog-archives'
+        archives.mkdir(parents=True,exist_ok=True)
+        archive = archives/(distribution+'.tar.xz')
+        if not archive.is_file():
+            pending = archive.with_name(archive.name+'.partial-'+str(time.time_ns()))
+            with urllib.request.urlopen('https://static.rust-lang.org/dist/'+archive.name) as response, pending.open('wb') as stream:
+                shutil.copyfileobj(response,stream)
+            os.replace(pending,archive)
+        rust.mkdir(parents=True,exist_ok=True)
+        # Install binary components directly into their single shared prefix;
+        # the complete download remains raw, without a second unpacked copy.
+        components = {'rustc','cargo','rust-std-x86_64-unknown-linux-gnu'}
+        with tarfile.open(archive) as package:
+            for member in package:
+                parts = Path(member.name).parts
+                if len(parts) < 4 or parts[1] not in components or parts[2] not in {'bin','lib','share'}:
+                    continue
+                member = copy.copy(member)
+                member.name = str(Path(*parts[2:]))
+                package.extract(member,rust,filter='data')
+    workers = memory_workers(jobs,root=output/'rust-memory')
+    command[command.index('--jobs')+1] = str(workers)
+    environment = dict(os.environ)
+    environment.update(CARGO_HOME='/var/tmp/kops-cargo',RUSTC=str(rust/'bin/rustc'),
+                       PATH=str(rust/'bin')+os.pathsep+os.defpath)
+    print(json.dumps(dict(commit=COMMIT,rust=version,command=command)),flush=True)
+    subprocess.run(command,env=environment,check=True)
+
+
 def formal_check(tree, targets, output, jobs, *, lean_threads=None):
     """Check upstream model theorems, retaining builds in the shared tool tree."""
     from tools.common import memory_workers, unit_memory_slot, profiled_run
@@ -831,15 +874,7 @@ def main():
     if args.build_linker:
         if args.tree is None:
             parser.error('--build-linker requires --tree')
-        manifest = PREFIX/'kprog/x86/native_lab/native_link/Cargo.toml'
-        command = ['/usr/bin/cargo-1.85', 'build', '--manifest-path', str(manifest),
-                   '--locked', '--release', '--jobs', str(os.cpu_count() or 1),
-                   '--target-dir', str(args.tree/'build/tools/kprog')]
-        print(json.dumps(dict(commit=COMMIT, command=command)), flush=True)
-        if not args.dry_run:
-            environment = dict(os.environ)
-            environment.update(CARGO_HOME='/var/tmp/kops-cargo', RUSTC='/usr/bin/rustc-1.85')
-            subprocess.run(command, env=environment, check=True)
+        build_linker(args.tree,args.jobs,dry_run=args.dry_run)
         return
     if args.archives is None:
         parser.error('installation requires --archives')
