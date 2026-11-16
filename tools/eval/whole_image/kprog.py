@@ -474,6 +474,49 @@ def lea_boundary_observations(tree,output,kind='rip'):
     print(json.dumps(receipt),flush=True)
 
 
+def ud2_observations(tree,inputs,output):
+    """Observe actual UD2 bytes through userspace #UD signal delivery."""
+    from tools.aot.elf import ELF
+    from tools.aot.export import csv_rows
+    from tools.aot.link import read_tiers
+    owners, forms = [], set()
+    for row in read_tiers(inputs/'records.csv'):
+        if row['machine_mnemonics'] == 'ud2':
+            image = ELF(inputs/row['id']/(row['offset']+'.o'),load_symbols=False)
+            forms.add(next(section.data for section in image.sections if section.name=='.text'))
+            owners.append({key:row[key] for key in ('id','function','offset')})
+    # This fixture's recovery skips one two-byte UD2; other byte streams need
+    # their own decoded extent, never a silent interpretation as this form.
+    if forms != {bytes((0x0f,0x0b))}:
+        raise ValueError('UD2 observer requires the actual two-byte opcode family')
+    build = tree/'build/tools/kprog'
+    build.mkdir(parents=True,exist_ok=True)
+    output.mkdir(parents=True,exist_ok=True)
+    code = [f'#include "{PREFIX}/kprog/fidelity/driver.h"',
+            f'#include "{PREFIX}/kprog/x86/x86_sim_local_bpf.h"',
+            '#define KOPS_UD2_OBSERVER 1',
+            'extern unsigned char native_pc_0, native_next_0;',
+            'extern void native_0(struct state *);',
+            'static void sim_0(struct state *s) {(void)s;}',
+            'struct kprog_code_relation {unsigned reg;uint64_t token;const unsigned char *address;};',
+            'const struct kprog_code_relation code_relations[1] = {0};',
+            'const struct form forms[] = {{"ud2","invalidOpcode",native_0,sim_0,0,64,0,5,&native_pc_0,&native_next_0}};',
+            'const unsigned form_count=1;']
+    wrapper = fidelity_module().native_wrapper('x86',0,'.byte 0x0f,0x0b')
+    assembly = '.intel_syntax noprefix\n.text\n'+wrapper.removesuffix('\nret')+\
+        '\ncld\nret\n.section .note.GNU-stack,"",@progbits\n'
+    (build/'kprog-operations.h').write_text('\n'.join(code)+'\n')
+    (build/'segment.S').write_text(assembly)
+    (output/'forms.json').write_text(json.dumps(dict(native_bytes=[15,11],owners=owners),indent=2)+'\n')
+    run_operation_observer(tree,output,subject='UD2 architectural fault and userspace delivery frame')
+    rows = list(csv_rows(output/'run/check.csv.gz'))
+    receipt = dict(forms=1,records=len(owners),cases=sum(int(row['cases']) for row in rows),
+        mismatches=sum(int(row['mismatches']) for row in rows),kprog_commit=COMMIT,
+        scope='bounded userspace #UD observations: exact fault PC, trap 6, zero error, SIGILL/ILL_ILLOPN, saved RF added by delivery, all GPRs/flags/modeled XMM0/private stack; signal-frame recovery is fixture-only, not a kernel WARN/BUG return or a whole-definition proof')
+    (output/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
+    print(json.dumps(receipt),flush=True)
+
+
 def operation_family(inputs, output, family=None, proof=None, linked=None, additional_proofs=()):
     """Publish per-definition proof dispositions for an actual machine family."""
     from tools.aot.link import write_tiers,read_tiers
@@ -1132,6 +1175,7 @@ def main():
     parser.add_argument('--linked-model-observations', type=Path, help='actual linked proof programs for a normal model load')
     parser.add_argument('--fault-fragment', action='store_true', help='use the operand-free opcode wrapper without entry-state observers')
     parser.add_argument('--ud2-contexts', type=Path, help='actual UD2 records for Linux bug-table context reporting')
+    parser.add_argument('--ud2-observations', type=Path, help='actual UD2 bytes for userspace fault-frame observations')
     parser.add_argument('--call-contexts', type=Path, help='actual CALL records for upstream target-BTF bridge reporting')
     parser.add_argument('--lea-relocation-contexts', type=Path, help='actual LEA records for checked address-only model premises')
     parser.add_argument('--formal-results', type=Path, help='retained model-module outcomes for a premise report')
@@ -1144,6 +1188,9 @@ def main():
     parser.add_argument('--family')
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
     args = parser.parse_args()
+    if args.ud2_observations:
+        ud2_observations(args.tree,args.ud2_observations,args.output)
+        return
     if args.lea_boundary_observations:
         lea_boundary_observations(args.tree,args.output,args.lea_boundary_kind)
         return
