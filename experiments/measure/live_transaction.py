@@ -387,7 +387,8 @@ def main():
     # One arm folder as tools.eval.measure reads it: the receipt of every batch joined.
     for arm in ('native', 'runtime', 'aot'):
         folder = raw/arm
-        label = next(label for label, _, _ in cut if (folder/label/'run/launch.rc.gz').is_file())
+        # A transaction whose guest wrote no during.txt.gz (1189) cannot stand for the arm's run files.
+        label = next(label for label, _, _ in cut if all((folder/label/'run'/name).is_file() for name in ('launch.rc.gz', 'during.txt.gz')))
         shutil.copyfile(folder/label/'run-command.json.gz', folder/'run-command.json.gz')
         (folder/'run').mkdir(exist_ok=True)
         for name in ('launch.rc.gz', 'during.txt.gz'):
