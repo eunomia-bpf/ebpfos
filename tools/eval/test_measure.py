@@ -1061,6 +1061,54 @@ class Measurement(unittest.TestCase):
             rows = list(csv.DictReader((p/'stderr-comparison.csv').open()))
             self.assertEqual(rows[0]['matched'], '0')
 
+    def test_joined_transaction_takes_run_files_from_any_leaf_and_keeps_each_leafs_answer(self):
+        # A leaf folder, not a plan label, holds the guest files once a batch is
+        # split by halving; taking the label from the plan alone raised
+        # StopIteration after 11-15's 6,403 leaves and no joined receipt was
+        # ever written, so live_replaceable stayed empty.
+        from experiments.measure.live_transaction import join_arms
+        with tempfile.TemporaryDirectory() as directory:
+            raw = Path(directory)
+            def guest(arm, label, receipt=None, run_files=True):
+                place = raw/arm/label
+                (place/'run').mkdir(parents=True)
+                (place/'run-command.json.gz').write_bytes(gzip.compress(b'{}'))
+                if run_files:
+                    for name in ('launch.rc.gz', 'during.txt.gz'):
+                        (place/'run'/name).write_bytes(gzip.compress(b'output\n'))
+                if receipt is not None:
+                    (place/'run/transaction.json.gz').write_bytes(gzip.compress(json.dumps(receipt).encode()))
+            guest('native', 'batch-000-c00')
+            # Two leaves of one split batch: the first wrote no receipt (its
+            # loader was killed), the second answered for its own definitions.
+            guest('runtime', 'batch-000-c00-a', run_files=False)
+            guest('runtime', 'batch-000-c00-b', receipt=dict(
+                returncode=0, linked_entries=1, restored_entries=1, pipeline_bugs=0,
+                publication_error=0, restoration_error=0, functions=[dict(function='b')]))
+            guest('aot', 'batch-000-c00', receipt=dict(
+                returncode=0, linked_entries=1, restored_entries=1, pipeline_bugs=0,
+                publication_error=0, restoration_error=0, functions=[dict(function='c')]))
+            join_arms(raw, [('batch-000-c00', [], {})])
+            for arm in ('runtime', 'aot'):
+                joined = json.loads(gzip.decompress((raw/arm/'run/transaction.json.gz').read_bytes()))
+                self.assertEqual([row['function'] for row in joined['functions']],
+                                 ['b'] if arm == 'runtime' else ['c'])
+                self.assertEqual((raw/arm/'run/during.txt.gz').is_file(), True)
+            self.assertEqual((raw/'runtime/run/launch.rc.gz').is_file(), True)
+
+    def test_a_live_arm_with_no_receipt_is_an_error_not_an_empty_transaction(self):
+        from experiments.measure.live_transaction import join_arms
+        with tempfile.TemporaryDirectory() as directory:
+            raw = Path(directory)
+            for arm in ('native', 'runtime', 'aot'):
+                place = raw/arm/'batch-000-c00'
+                (place/'run').mkdir(parents=True)
+                (place/'run-command.json.gz').write_bytes(gzip.compress(b'{}'))
+                for name in ('launch.rc.gz', 'during.txt.gz'):
+                    (place/'run'/name).write_bytes(gzip.compress(b'output\n'))
+            with self.assertRaisesRegex(RuntimeError, 'none wrote transaction.json.gz'):
+                join_arms(raw, [('batch-000-c00', [], {})])
+
 
 
 

@@ -393,29 +393,45 @@ def main():
     (raw/'failed-batches.txt').write_text('\n'.join(failed)+'\n')
     if args.only:
         return
-    # One arm folder as tools.eval.measure reads it: the receipt of every batch joined.
+    join_arms(raw, cut)
+    print('live transaction complete', flush=True)
+
+
+def join_arms(raw, cut):
+    """Write one arm folder as tools.eval.measure reads it: every leaf joined.
+
+    A piece that wrote no receipt (an OOM-killed loader, 1189) leaves the
+    definitions it held unanswered; the leaves that did write one keep their
+    own answers (USECASE 33111e3a39). The run files the workload comparison
+    needs come from any guest that ran the workload.
+    """
     for arm in ('native', 'runtime', 'aot'):
         folder = raw/arm
-        # A transaction whose guest wrote no during.txt.gz (1189) cannot stand for the arm's run files.
-        label = next(label for label, _, _ in cut if all((folder/label/'run'/name).is_file() for name in ('launch.rc.gz', 'during.txt.gz')))
+        # Every batch ran the workload, but a guest that stopped short left no
+        # during.txt.gz, so only a folder that has both files can stand for the
+        # arm. A plan label is tried first, then any folder with the files.
+        present = [label for label, _, _ in cut if all((folder/label/'run'/name).is_file() for name in ('launch.rc.gz', 'during.txt.gz'))]
+        present += [path.parent.parent.name for path in sorted(folder.glob('*/run/during.txt.gz'))
+                    if (path.parent/'launch.rc.gz').is_file()]
+        if not present:
+            raise RuntimeError('%s: no arm guest wrote during.txt.gz; the workload comparison has no run files' % arm)
+        label = present[0]
         shutil.copyfile(folder/label/'run-command.json.gz', folder/'run-command.json.gz')
         (folder/'run').mkdir(exist_ok=True)
         for name in ('launch.rc.gz', 'during.txt.gz'):
             shutil.copyfile(folder/label/'run'/name, folder/'run'/name)
         if arm == 'native':
             continue
-        joined, returncode = None, 0
+        joined, returncode, leaf_receipts = None, 0, 0
         folders = sorted(path.name for path in folder.glob('batch-*') if path.is_dir())
         leaves = [name for name in folders if not any(other.startswith(name+'-') for other in folders)]
-        for label in leaves:
+        for leaf in leaves:
             try:
-                receipt = json.loads(gzip.decompress((folder/label/'run/transaction.json.gz').read_bytes()))
+                receipt = json.loads(gzip.decompress((folder/leaf/'run/transaction.json.gz').read_bytes()))
             except (OSError, ValueError):
                 continue
-            # Every leaf keeps its own answers: a batch whose object failed to
-            # load still published and restored its healthy siblings, so its
-            # receipt is evidence for those definitions (USECASE 33111e3a39).
-            # The joined receipt reports the failures it saw.
+            leaf_receipts += 1
+            returncode = returncode or receipt['returncode']
             if joined is None:
                 joined = receipt
             else:
@@ -424,12 +440,13 @@ def main():
                     joined[key] = joined.get(key, 0) + receipt.get(key, 0)
                 for key in ('publication_error', 'restoration_error'):
                     joined[key] = joined.get(key, 0) or receipt.get(key, 0)
-            returncode = returncode or receipt['returncode']
-        if joined is not None:
-            joined['returncode'] = returncode
-            (folder/'run/transaction.json.gz').write_bytes(gzip.compress(json.dumps(joined).encode()))
-    print('live transaction complete', flush=True)
-
+        if joined is None:
+            # An arm that ran and wrote no receipt answers nothing about any
+            # definition; say so rather than publish an empty transaction.
+            raise RuntimeError('%s: %d leaf folders, none wrote transaction.json.gz' % (arm, len(leaves)))
+        joined['returncode'] = returncode
+        joined['leaves'] = leaf_receipts
+        (folder/'run/transaction.json.gz').write_bytes(gzip.compress(json.dumps(joined).encode()))
 
 if __name__ == '__main__':
     main()
