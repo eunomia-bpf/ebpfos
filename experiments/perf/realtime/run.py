@@ -306,6 +306,39 @@ echo $? > /output/stress.rc
     return metrics
 
 
+def report(raw, output):
+    """Export an existing cohort's observations without booting another guest."""
+    output.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for arm in sorted(raw.glob('[0-9][0-9]-*')):
+        metrics = json.loads((arm/'metrics.json').read_text())
+        configuration = json.loads((arm/'configuration.json').read_text())
+        settings = dict(line.split('=', 1) for line in
+                        configuration['requested_kernel_config'].splitlines()
+                        if line.startswith('CONFIG_') and '=' in line)
+        boot = configuration['selected_boot_image']
+        pins = json.loads((arm/'pinning.json').read_text())
+        rows.append(dict(cycle=int(arm.name.split('-', 1)[0]), image=metrics['image'],
+                         requested_seconds=metrics['requested_duration_seconds'],
+                         minimum_thread_cycles=metrics['min_cycles'],
+                         mean_thread_average_us=metrics['avg_latency_us'],
+                         observed_max_latency_us=metrics['max_latency_us'],
+                         postgres_tps=metrics['postgres_tps'], postgres_p99_ms=metrics['postgres_p99_ms'],
+                         image_bytes=boot['bytes'], image_mtime_ns=boot['mtime_ns'],
+                         requested_hz=settings.get('CONFIG_HZ'),
+                         requested_high_res_timers=settings.get('CONFIG_HIGH_RES_TIMERS'),
+                         requested_preempt_lazy=settings.get('CONFIG_PREEMPT_LAZY'),
+                         actual_vcpu_host_cpus=json.dumps([pin['host_cpus'] for pin in pins]),
+                         raw=str(arm)))
+    with (output/'arms.csv').open('w', newline='') as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(rows)
+    for name in ('pairs.csv', 'summary.json'):
+        (output/name).write_text((raw/name).read_text())
+    print(json.dumps(dict(report=str(output), arms=len(rows), guest_execution='retained cohort only')))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tree', type=Path, required=True)
@@ -313,11 +346,15 @@ def main():
     parser.add_argument('--run', required=True)
     parser.add_argument('--pilot-image', choices=('native', 'aot'), default='native')
     parser.add_argument('--pilot-sample', action='store_true')
-    parser.add_argument('phase', choices=('pilot', 'tools-pilot', 'integrity-pilot', 'ros2-pilot', 'ros2-load-pilot', 'ros2-report', 'pairs', 'attribute', 'trace', 'trace-report'))
+    parser.add_argument('--report-output', type=Path)
+    parser.add_argument('phase', choices=('pilot', 'tools-pilot', 'integrity-pilot', 'ros2-pilot', 'ros2-load-pilot', 'ros2-report', 'pairs', 'attribute', 'trace', 'trace-report', 'report'))
     args = parser.parse_args()
     raw = args.tree/'raw/realtime'/args.run
-    config_path = raw/'config.json' if args.phase == 'trace-report' else HERE/'config.json'
+    config_path = raw/'config.json' if args.phase in ('trace-report', 'ros2-report', 'report') else HERE/'config.json'
     config = json.loads(config_path.read_text())
+    if args.phase == 'report':
+        report(raw, args.report_output or raw/'report')
+        return
     if args.phase == 'ros2-report':
         print(json.dumps(ros2_metrics(raw/('pilot-'+args.pilot_image), args.pilot_image)))
         return
