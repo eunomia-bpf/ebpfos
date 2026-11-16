@@ -1,0 +1,35 @@
+target,address,size,instructions,status,reason
+__clear_pages_unrolled,18446744071580970080,58,16,rendered,
+__common_interrupt,18446744071581101440,124,31,render_unavailable,indirect target needs a 64-bit register: call   QWORD PTR [rdi+0x68]; unsupported unresolved call target in call   ffffffff817c2a10 <_raw_spin_lock>; unsupported unresolved call target in call   ffffffff81226e00 <reevaluate_vector>; unsupported unresolved call target in call   ffffffff817c2920 <_raw_spin_unlock>; indirect target needs a 64-bit register: call   QWORD PTR [rbx+0x68]; unsupported unresolved call target in call   ffffffff817c3528 <__SCT__apic_call_eoi>
+__do_softirq,18446744071586984608,7,2,render_unavailable,unsupported external jump target in jmp    ffffffff81266fa0 <handle_softirqs>
+__get_user_1,18446744071580971504,29,12,rendered,
+__get_user_2,18446744071580971536,29,12,rendered,
+__get_user_4,18446744071580971568,28,12,rendered,
+__get_user_8,18446744071580971600,29,12,rendered,
+__get_user_nocheck_1,18446744071580971632,15,12,rendered,
+__get_user_nocheck_2,18446744071580971648,15,12,rendered,
+__get_user_nocheck_4,18446744071580971664,14,12,rendered,
+__get_user_nocheck_8,18446744071580971680,15,12,rendered,
+__put_user_1,18446744071580971712,21,12,rendered,
+__put_user_2,18446744071580971760,22,12,rendered,
+__put_user_4,18446744071580971808,21,12,rendered,
+__put_user_8,18446744071580971856,22,12,rendered,
+__put_user_nocheck_1,18446744071580971744,11,9,rendered,
+__put_user_nocheck_2,18446744071580971792,12,9,rendered,
+__put_user_nocheck_4,18446744071580971840,11,9,rendered,
+__put_user_nocheck_8,18446744071580971888,12,9,rendered,
+__spurious_interrupt,18446744071581201776,9,2,render_unavailable,unsupported external jump target in jmp    ffffffff8123f580 <handle_spurious_interrupt>
+__sw_hweight32,18446744071580969920,56,19,rendered,
+__sw_hweight64,18446744071580969984,94,24,rendered,
+__sysvec_apic_timer_interrupt,18446744071581200032,138,31,render_unavailable,unsupported unresolved call target in call   ffffffff817c3528 <__SCT__apic_call_eoi>; indirect target needs a 64-bit register: call   QWORD PTR [rbx]; unsupported unresolved call target in call   ffffffff81200380 <_printk>; unsupported unresolved call target in call   ffffffff8123edc0 <lapic_timer_shutdown>; unsupported unresolved call target in call   ffffffff8123ef30 <__do_trace_local_timer_entry>; unsupported unresolved call target in call   ffffffff8123ef70 <__do_trace_local_timer_exit>
+__sysvec_call_function,18446744071581192032,52,11,render_unavailable,unsupported unresolved call target in call   ffffffff817c3528 <__SCT__apic_call_eoi>; unsupported unresolved call target in call   ffffffff812f2d30 <__flush_smp_call_function_queue>; unsupported external branch target in jg     ffffffff8123cfe0 <__do_trace_call_function_exit>; unsupported unresolved call target in call   ffffffff8123cfa0 <__do_trace_call_function_entry>
+__sysvec_call_function_single,18446744071581192320,52,11,render_unavailable,unsupported unresolved call target in call   ffffffff817c3528 <__SCT__apic_call_eoi>; unsupported unresolved call target in call   ffffffff812f2d30 <__flush_smp_call_function_queue>; unsupported external branch target in jg     ffffffff8123d100 <__do_trace_call_function_single_exit>; unsupported unresolved call target in call   ffffffff8123d0c0 <__do_trace_call_function_single_entry>
+__sysvec_error_interrupt,18446744071581202176,224,59,render_unavailable,unsupported unresolved call target in call   ffffffff817c3548 <__SCT__apic_call_read>; unsupported unresolved call target in call   ffffffff817c3598 <__SCT__apic_call_write>; unsupported unresolved call target in call   ffffffff817c3548 <__SCT__apic_call_read>; unsupported unresolved call target in call   ffffffff817c3528 <__SCT__apic_call_eoi>; unsupported unresolved call target in call   ffffffff81200380 <_printk>; unsupported unresolved call target in call   ffffffff81200380 <_printk>; unsupported unresolved call target in call   ffffffff81200380 <_printk>; unsupported unresolved call target in call   ffffffff8123f7e0 <__do_trace_error_apic_entry>; unsupported external jump target in jmp    ffffffff8123f820 <__do_trace_error_apic_exit>
+__sysvec_irq_work,18446744071581108304,82,15,render_unavailable,unsupported unresolved call target in call   ffffffff817c3528 <__SCT__apic_call_eoi>; unsupported unresolved call target in call   ffffffff81347310 <irq_work_run_list>; unsupported unresolved call target in call   ffffffff81347310 <irq_work_run_list>; unsupported external branch target in jg     ffffffff812288f0 <__do_trace_irq_work_exit>; unsupported unresolved call target in call   ffffffff812288b0 <__do_trace_irq_work_entry>
+__sysvec_reboot,18446744071581191664,10,2,render_unavailable,unsupported unresolved call target in call   ffffffff817c3528 <__SCT__apic_call_eoi>; unsupported unresolved call target in call   ffffffff8122e9f0 <stop_this_cpu>
+__sysvec_spurious_apic_interrupt,18446744071581202064,10,2,render_unavailable,unsupported external jump target in jmp    ffffffff8123f580 <handle_spurious_interrupt>
+__sysvec_x86_platform_ipi,18446744071581101680,93,21,render_unavailable,unsupported unresolved call target in call   ffffffff817c3528 <__SCT__apic_call_eoi>; unsupported unresolved call target in call   ffffffff81226ed0 <__do_trace_x86_platform_ipi_entry>; unsupported unresolved call target in call   ffffffff81226f10 <__do_trace_x86_platform_ipi_exit>
+irq_enter_rcu,18446744071581365328,46,8,render_unavailable,"unsupported unresolved call target in call   ffffffff813f03a0 <ebpfos_ptview_irq_enter>; cannot encode mov    rax,QWORD PTR gs:0xffffffff82469020"
+irq_exit_rcu,18446744071581365392,163,34,render_unavailable,unsupported mnemonic: cli; unsupported unresolved call target in call   ffffffff81266fa0 <handle_softirqs>; unsupported external branch target in jle    ffffffff813f03f0 <ebpfos_ptview_irq_exit>; unsupported external branch target in je     ffffffff813f03f0 <ebpfos_ptview_irq_exit>; unsupported external branch target in jne    ffffffff813f03f0 <ebpfos_ptview_irq_exit>; unsupported external branch target in je     ffffffff813f03f0 <ebpfos_ptview_irq_exit>; unsupported unresolved call target in call   ffffffff8128f0e0 <try_to_wake_up>; unsupported external jump target in jmp    ffffffff813f03f0 <ebpfos_ptview_irq_exit>; unsupported unresolved call target in call   ffffffff8128f0e0 <try_to_wake_up>
+preempt_schedule_notrace_thunk,18446744071580950768,37,23,render_unavailable,unsupported unresolved call target in call   ffffffff817bcfb0 <preempt_schedule_notrace>
+preempt_schedule_thunk,18446744071580950720,37,23,render_unavailable,unsupported unresolved call target in call   ffffffff817bc810 <preempt_schedule>

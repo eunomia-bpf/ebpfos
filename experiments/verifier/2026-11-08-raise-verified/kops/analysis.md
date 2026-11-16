@@ -3281,3 +3281,26 @@ native addresses and successful stack-transfer/canonical-target premises;
 they do not establish a kernel callee's assembly ABI or mutable effects.
 These successful imports were already retained in the published module table
 and need no repeated build. Job 768's measured reporting time is one second.
+
+
+### Actual CALL target bodies, 2026-11-16
+
+Job 769 takes every target discovered from the actual CALL family, resolves
+its sized function symbol in the same Native ELF, and disassembles the 34
+bodies in parallel. The complete upstream renderer accepts 19 body instruction
+sequences and leaves 15 with external/indirect target or instruction limits.
+The table `source740-call-native-bodies-20261116.csv` retains exact addresses,
+sizes, instruction counts and failures; raw `bodies/*.asm` and `*.json` retain
+all bytes and rendered statements. This diagnostic takes one second, with no
+guest or new compilation and no per-function allow list.
+
+The two scheduler thunks have balanced saves/restores in the actual ELF,
+with their internal C scheduler calls still unresolved by the unbound body
+renderer. Population-count and user-memory leaf instruction bodies render,
+but this alone proves neither their nonstandard call interfaces nor fault
+continuations. Crucially these are pre-boot Native ELF bytes, not observed
+runtime-patched text. The user-memory bodies visibly retain the runtime-const
+placeholder and inactive NOP alternative slots; the boot-time constant and
+feature patches, exception recovery and mutable callee state remain separate
+obligations. No pre-boot disassembly is promoted to a resident-body proof.
+All labels stay trusted and the six measurement definitions are unchanged.

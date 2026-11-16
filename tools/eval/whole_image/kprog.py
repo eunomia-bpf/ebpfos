@@ -596,6 +596,8 @@ def call_contexts(tree, inputs, output, jobs, *, bodies=False):
                    scope='target-BTF signature and upstream bridge rendering; actual call ABI, effects and normal-load verdict remain separate')
     if bodies:
         receipt['body_statuses'] = dict(Counter(row['status'] for row in body_rows))
+        receipt['body_scope'] = ('pre-boot Native ELF bytes; runtime constants, alternatives, exception recovery '
+                                 'and nested-call effects remain separate')
     (output/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
     print(json.dumps(receipt),flush=True)
 

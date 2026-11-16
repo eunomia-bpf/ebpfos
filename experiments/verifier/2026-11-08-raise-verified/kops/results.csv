@@ -233,3 +233,4 @@ c8d24aad1,will-765,kprog_LEA_code_address_relation,,,,,,,7,PASSrealKVM2actualPCa
 c8d24aad1,will-766,kprog_CALL_BTF_contexts,,,,,,,1,FAILEDimmutableupstreaminstructionassignment;noguest;rawretained;adapterfixedwithdataclassesreplace
 c8d24aad1,will-767,kprog_CALL_BTF_contexts,,,,,,,1,PASS747records783calls408definitions34targets;387typedbridgerendered396signatureunavailable;alltrusted;ABIEffectsandloadpending;zeroverifiedgain
 c8d24aad1,will-768,kprog_all_family_proof_dispositions,,,,,,,1,PASS5688owningdefinitions7547familydefinitionrows;alltrusted;2905proofpending1439renderunavailable3203UD2modelrefusal;proofscopeonly;zeroverifiedgain
+c8d24aad1,will-769,kprog_CALL_Native_ELF_bodies,,,,,,,1,PASS34actualtargets19rendered15unavailable;prebootELFnotruntimepatchedbodies;BTFcannotproveassemblyABI;alltrusted;zeroverifiedgain
