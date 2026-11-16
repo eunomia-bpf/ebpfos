@@ -109,7 +109,7 @@ def aot_lifetime(tree, output):
 def assembly_group(tree, output, report, baseline, opcode, requires=None, reprepare=False, prepared=None,
                    memory_mib=2048, load_jobs=0, native_family=None, diagnostic=None, collect_only=False,
                    baseline_cohort=False, batch_size=512, load_cpu_seconds=60, timeout_seconds=1200,
-                   error_class=None, retained_missing=False):
+                   error_class=None, retained_missing=False, collect_censuses=()):
     """Reverify a complete source-opcode family using retained prepared objects."""
     from tools.aot.prepare import pool_labels
     output.mkdir(parents=True, exist_ok=True)
@@ -196,7 +196,29 @@ def assembly_group(tree, output, report, baseline, opcode, requires=None, reprep
         selection_error_class=error_class,unmapped_definitions=len(unmapped),
         retained_missing=retained_missing,
         selected_definitions=len(selected), prepared_entries=len(lines)), indent=2)+'\n')
-    if collect_only:
+    if collect_censuses:
+        # Recovery replaces only the same definition's previous incomplete
+        # row. Every other completed verdict stays in the joined cohort.
+        from tools.aot.census_export import summarize_verification
+        verification=output/'verification';verification.mkdir(exist_ok=True)
+        collected={}
+        for census in collect_censuses:
+            for row in json.loads((census/'diagnostics.json').read_text()):
+                if row['function'] in selected:
+                    collected[row['function']]=row
+        summarize_verification(verification,list(collected.values()))
+        missing=[dict(function=name,before=before.get(name,{}).get('status','absent'),
+                      after='unmapped',first_diagnostic='definition absent from collected census rows')
+                 for name in sorted(selected-collected.keys())]
+        with (output/'unmapped-definitions.csv').open('w') as stream:
+            writer=csv.DictWriter(stream,['function','before','after','first_diagnostic'],lineterminator='\n')
+            writer.writeheader();writer.writerows(missing)
+        cohort=json.loads((output/'cohort.json').read_text())
+        cohort.update(current_manifest_unmapped_definitions=len(unmapped),
+                      unmapped_definitions=len(missing),observed_definitions=len(collected),
+                      collected_censuses=[str(path) for path in collect_censuses])
+        (output/'cohort.json').write_text(json.dumps(cohort,indent=2)+'\n')
+    elif collect_only:
         # Read both retained single-guest runs and current batched runs.
         # Collection alone never starts a guest or borrows a new verdict.
         from tools.aot.census_export import summarize_verification
@@ -1146,6 +1168,8 @@ def main():
     parser.add_argument('--assembly-error-class', help='select the entire baseline refusal class across instruction families')
     parser.add_argument('--assembly-retained-missing', action='store_true',
                         help='load only absent historical roots using their exact retained baseline plans')
+    parser.add_argument('--assembly-collect-censuses', type=Path, nargs='+',
+                        help='join completed same-base cohort and focused recovery rows without another load')
     parser.add_argument('--assembly-collect-only', action='store_true', help='summarize saved whole-definition verdict rows without another load')
     parser.add_argument('--assembly-baseline-cohort', action='store_true', help='repeat the baseline cohort including its previously accepted definitions')
     parser.add_argument('--kops-controls', action='store_true')
@@ -1170,7 +1194,8 @@ def main():
                        args.assembly_memory_mib,args.assembly_load_jobs,args.assembly_native_family,args.assembly_diagnostic,
                        args.assembly_collect_only,args.assembly_baseline_cohort,
                        args.assembly_batch_size,args.assembly_load_cpu_seconds,args.assembly_timeout_seconds,
-                       args.assembly_error_class,args.assembly_retained_missing)
+                       args.assembly_error_class,args.assembly_retained_missing,
+                       args.assembly_collect_censuses or ())
         return
     if args.kops_controls:
         kops_controls(args.tree.resolve(),args.output.resolve(),args.kops_family)

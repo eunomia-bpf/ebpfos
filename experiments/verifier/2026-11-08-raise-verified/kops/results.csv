@@ -307,3 +307,5 @@ a7f4337b7_source,will-841,production_binding_dependency,,,,,,,0,NOTRUNdependency
 a7f4337b7,will-844,production_binding_recovered,,,,,,,24.91,FAILstaleinstalledcodegenoutputpreservation;guestBTFcapturebooted;functionnotexecuted;PSS530012160bytes;noadmissiongain
 a7f4337b7,will-845,ud2_current_base_batched,,,,,,,613,COMPLETE190normalcensusloads;64verified124rejected2budgetexceeded;38newpasses26oldpassesheld;162batches2parallelguests;retainedcompiledobjects;noimagebootorwholeconfigurationclaim
 a7f4337b7_base,will-849,worker_reap_retained_cohort_controls,,,,,,,38.97,PASS2existinghostnodes;realforkreapdelayed8seconds;budgettailcompleted;historicalclassandretiredplanselection;4GiB/PSS953473024bytes;noKVMoradmissioncount
+a7f4337b7,will-848,register_class_initial,,,,,,,1402,FAILtransport;1752rows423verified743rejected552incomplete34budget;110confirmedR12;18retirednotinthispart;notcomplete1770count
+a7f4337b7,will-850,register_class_retained,,,,,,,36,COMPLETE18exactretiredinputs;1verified16rejected1incomplete;0R12observed;fixeddriver;sameNativebase

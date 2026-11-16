@@ -4447,3 +4447,33 @@ The retained-18 dry-run schedules that driver refresh and the same loader,
 with no Native or prepared-corpus rebuild. Later retries select only the
 recorded never-attempted loads, and their completed same-base rows join the
 earlier outcomes in the historical cohort report.
+
+848 ends with all 1,752 planned rows retained, but 552 incomplete loads
+(551 never attempted and one unterminated diagnostic). Its attempted rows
+record 423 verified, 743 rejected and 34 budget outcomes; 110 terminate at
+R12 !read_ok. This is a confirmed partial R12 count, not the complete
+1,770-member result. Generated entries and memory evidence are published
+without converting uncertain rows into either verdict.
+
+850 installs the fixed driver and completes the 18 exact retained inputs
+in 36 s: one verified, 16 rejected, one incomplete, and no observed R12
+refusal. There is no remaining unmapped definition. 851 then retries only
+848's 552 incomplete definitions on the same a7 image. Previously completed
+verdicts and budgets stay untouched. The existing focused collector now joins
+these saved same-base rows by exact definition identity through the common
+census summarizer, so the final 1,770-row table needs no additional load.
+
+The attempted R12 rows expose a second path around the descriptor contract.
+Registered typed proof services can enter check_native_prototype_call, whose
+shared clear_caller_saved_regs ignored kop_helper_preserve_mask even though
+the regular kfunc path already honored it. Thus RDTSC and control-register
+descriptors that already declare ARG6 preservation can still lose R12.
+Kernel 39f235844 makes that existing clearing helper honor the same temporary
+mask, while ordinary calls retain a zero mask and their full clobbers. It
+also declares ARG6 preservation on all widths of the fault-load, MOVZX,
+fault-store and bounded-buffer families: their emitted recipes and exception
+fixups retain physical R9. The earlier frame/MSR descriptors remain included.
+No native/proof instruction bytes, compiled definitions, ordinary ABI or
+runtime checks change; coerce>=8 and compiled-instruction preservation stay
+intact. Source is pushed before the parent pin. KVM proof and the sole next
+Native refresh wait for completion of the current-base 1,770-member report.
