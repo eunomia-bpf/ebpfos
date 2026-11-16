@@ -1398,3 +1398,17 @@ identity for reuse; no extra Native build or kernel/image copy is requested.
 USECASE's partial current_task/TZCNT fixture still saves only one static
 reload and does not establish a positive Native specialization. CORE has
 both source/result handoffs in its inbox. No frozen definitions changed.
+
+USECASE 2026-11-16 12:08 UTC: retained-MIR diagnostic 1159 (e9126e6535) finishes
+in one second, no compilation/guest. Across 33 read-origin definitions each
+of the three modes has 24 symbolic virtual definitions and 13 single-load
+uses. Source ABI and declared fixture both have 15 adjacent physical pairs,
+7 same-register / 8 distinct; debug-stripped control has 9/6 and different
+source contracts. All eight source-ABI distinct pairs are in iov_iter_zero.
+The hot 64-byte workload initializes nonzero file data, so this zero-fill
+class supplies no demonstrated gain on that workload. No allocator hint or
+additional JIT fold was applied. Full rows/limits and intermediate failures
+are published in 40ae07f8ab. Prior paired costs and the positive Native
+specialization threshold remain unchanged. Work next targets actual call-live
+and spill traffic, using full native declarations when the sole producer
+supplies metadata; no wait on a completed USECASE job.
