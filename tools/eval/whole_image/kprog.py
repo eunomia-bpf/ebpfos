@@ -176,7 +176,7 @@ def linked_operation_inputs(tree, inputs, output, jobs, *, repair=None, empty_st
     patch = Path(__file__).resolve().parents[3]/'experiments/verifier/2026-11-08-raise-verified/kprog-empty-stream.patch'
     if empty_stream_fix:
         command = ['patch','--batch','--no-backup-if-mismatch','-p1','-i',str(patch)]
-        present = subprocess.run([*command,'--reverse','--dry-run'],cwd=PREFIX,capture_output=True,text=True)
+        present = subprocess.run([*command,'--reverse','--dry-run','--force'],cwd=PREFIX,capture_output=True,text=True)
         with (output/'source-patch.log').open('w') as stream:
             if present.returncode == 0:
                 stream.write('Already applied: '+str(patch)+'\n')
