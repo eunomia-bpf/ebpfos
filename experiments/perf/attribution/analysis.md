@@ -1327,3 +1327,86 @@ trampoline test is a focused KVM node. All USECASE jobs through 1179 are
 complete. Application timing ratios and the specialization threshold remain
 unchanged; this work supplies admission/transport evidence, not a Native
 performance gain.
+
+The next focused question is whether final Native ABI packaging loses nominal
+input descriptions. The retained alloc_pid package lacks the namespace role;
+the existing NativeObjectArguments classifier restores one description when
+run against the installed Native type graph. Job 1180 builds and runs that
+control. Job 1181 transports it through the existing version producer and
+normally loads it on both installed images. Both still reject with -13 at
+instruction 99: 100 processed instructions, stack 336, four states, kernel
+times 6,326 / 6,491 us. The input is now a trusted pid_namespace pointer.
+After target-operation relocation, its executable sections equal the 1173
+control exactly, 2,544 bytes. A producer-level code_changed flag compares
+different relocation namespaces and is not evidence of an instruction gain.
+
+Job 1183 exercises fresh canonical source preparation using CORE's retained
+process candidate, and loads the baseline actually published by that producer.
+Fresh preparation already supplies the nominal role, so the late refresh adds
+zero descriptions. Both normal loads still reject at instruction 99, with
+100 processed instructions, stack 336, four states, 5,725 / 6,743 us. This is
+an idempotence control, not evidence that the new refresh repairs fresh
+process admission. Job 1185 adds zero descriptions to the retained filemap
+package. Both normal loads retain the atomic-alignment rejection at instruction
+36: 36 processed instructions, stack 56, two states, 1,381 / 917 us.
+
+The generic repair reuses typedObjectParameters after final ABI/debug-layout
+restoration in census.prepare. Its metadata-only NativeObjectArguments mode
+avoids the full pass's body lowerings after original source coordinates have
+been captured. The plugin is a make/input dependency. The existing version
+adapter also accepts retained prepared entries, substitutes the shared tree
+path into its command, and processes independent entries in parallel with
+separate entry output directories. This is the existing compiler and version
+pipeline; it creates no additional kernel image or base.
+
+Three host fixture failures are retained explicitly: 1182 passed a BPF ELF to
+the x86 Native-object reader; 1184 accidentally selected a raw native.btf
+fallback without the Native ELF's pointer width; 1186 supplied textual LLVM
+IR to an input declared as bitcode. The fixture now uses a matching x86/BTF
+type graph, real bitcode and a selected-entry assertion. These setup failures
+reached no guest load and supply no execution result. The existing host test
+node is extended, rather than adding another host node.
+
+The remaining process bound is not established by nominal type recovery.
+create_pid_namespace checks its constructed level against 32, but a local
+constructor guard alone does not prove a whole-kernel invariant for a mutable
+heap field. The existing static-field range analysis applies to closed static
+objects, not that namespace field. Filemap's local path excludes sentinels
+and address bit zero; this alone does not establish the four-byte alignment
+of its later atomic access. No bound or alignment fact is fabricated, and
+no verifier/runtime/compiler admission check is added. These are the current
+limits, with the existing composition transaction and performance ratios
+unchanged. Final focused metadata-only controls are recorded below when done.
+
+Job 1192 exposed one further fixture error: its source path had already been
+overwritten by the earlier shorter-record negative control. e0dc236d27 writes
+the original complete SOURCE into a separate fixture input. Dependent job
+1193 did not execute because 1192 failed. Both receipts and failure output
+are retained; neither is a guest rejection.
+
+Final job 1195 passes the existing host node in 40.43 seconds, including the
+selected renamed entry's nominal input, emitted BTF role, and LLVM instruction
+diff. Job 1196 uses the metadata-only mode on the retained process package:
+one description is restored, preparation takes one second and the two real
+normal-only loads six seconds. Both retain the instruction-99 rejection,
+100 processed instructions, stack 336, four states, with kernel verification
+times 6,148 / 7,350 us. Its executable sections equal the 1173 control exactly,
+2,544 bytes. These final jobs run e0dc236d27 against the installed pair with
+kernel checkout 8630c440b1. All jobs in this focused sequence have completed.
+No process execution, live transaction, performance gain or broader admission
+claim follows from this metadata transport repair. The current substantive
+work remains bounded stack indexing and atomic pointer alignment.
+
+| Focused control | Job | Result on installed isolation Native / eBPFOS image |
+| --- | --- | --- |
+| Retained process input, existing full classifier | 1181 | One nominal input restored; both reject at stack write 99 |
+| Fresh canonical process producer | 1183 | Refresh adds zero descriptions; both reject at stack write 99 |
+| Retained filemap input | 1185 | Refresh adds zero descriptions; both reject at atomic access 36 |
+| Final metadata-only packaging fixture | 1195 | Existing host node passes; selected entry and instruction diff checked |
+| Final metadata-only process control | 1196 | One nominal input restored; both reject at stack write 99; executable bytes unchanged |
+
+The setup reuses the one installed isolation Native base and eBPFOS image,
+normal-only loading with four vCPUs and 2,048 MiB per guest, and the retained
+canonical source packages named above. It makes no timing comparison or
+whole-kernel field-invariant claim. The metadata transport repair is complete;
+the remaining two admission classes are open.

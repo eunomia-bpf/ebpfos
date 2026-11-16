@@ -29,3 +29,14 @@ job,revision,configuration,stage,outcome,export_rc,native_rc,jit_rc,input_patter
 1177,c95d96aaaa,04-isolation,m10-retained-driver-producer,prepared_exact_retained_candidate_through_original_scope_adapter,,,,,/workspaces/store/trees/edit-loop-native/raw/steps-m10-driver-retained-producer
 1178,5bcd38bf3b,04-isolation,m10-published-driver-candidate,passed_normal_verification_actual_published_candidate_both_images_309_processed_instructions,0,,,,/workspaces/store/trees/edit-loop-native/raw/steps-m10-driver-published-normal
 1179,6b9fc65b80,04-isolation,m10-source-scope-negative,passed_existing_host_node_original_coordinate_only_new_pointer_use_excluded,,,,,/workspaces/store/trees/edit-loop-native/raw/steps-m10-source-scope-negative
+1180,b5aff7fc84,04-isolation,m10-retained-nominal-inputs,restored_one_namespace_input_description_host_control,,,,,/workspaces/store/trees/edit-loop-native/raw/steps-m10-process-native-inputs
+1181,b5aff7fc84,04-isolation,m10-retained-input-versions,normal_rejection_minus13_stack_index_99_both_images_identical_executable_bytes,0,,,,/workspaces/store/trees/edit-loop-native/raw/attribution/20261116-m10-process-input-versions
+1182,87bc73c310,04-isolation,m10-nominal-input-host-test,failed_fixture_bpf_ELF_used_as_x86_Native_object,,,,,/workspaces/store/trees/edit-loop-native/raw/steps-m10-object-input-test
+1183,87bc73c310,04-isolation,m10-canonical-inputs,normal_rejection_minus13_stack_index_99_both_images_refresh_idempotent,0,,,,/workspaces/store/trees/edit-loop-native/raw/steps-m10-process-canonical-inputs
+1184,3d558bfcf5,04-isolation,m10-nominal-input-host-test,failed_fixture_raw_BTF_fallback_without_Native_pointer_width,,,,,/workspaces/store/trees/edit-loop-native/raw/steps-m10-object-input-test-x86
+1185,3d558bfcf5,04-isolation,m10-filemap-inputs,normal_rejection_minus13_atomic_alignment_36_both_images_zero_new_descriptions,0,,,,/workspaces/store/trees/edit-loop-native/raw/attribution/20261116-m10-filemap-input-versions
+1186,a570488714,04-isolation,m10-nominal-input-host-test,failed_fixture_text_IR_supplied_as_bitcode_to_llvm_nm,,,,,/workspaces/store/trees/edit-loop-native/raw/steps-m10-object-input-test-native-elf
+1192,37085e70b8,04-isolation,m10-nominal-input-host-test,failed_fixture_reused_previously_shortened_source_type_graph,,,,,/workspaces/store/trees/edit-loop-native/raw/steps-m10-object-input-test-descriptions
+1193,,04-isolation,m10-metadata-only-normal,dependency_failed_no_job_execution,,,,,/workspaces/store/queue/job-1193/trials/1794840308915220708
+1195,e0dc236d27,04-isolation,m10-metadata-only-host,passed_existing_node_selected_entry_nominal_description_and_LLVM_instruction_diff,,,,,/workspaces/store/trees/edit-loop-native/raw/steps-m10-object-input-test-original-graph
+1196,e0dc236d27,04-isolation,m10-metadata-only-normal,one_restored_description_normal_rejection_minus13_stack_index_99_both_images,0,,,,/workspaces/store/trees/edit-loop-native/raw/steps-m10-process-descriptions
