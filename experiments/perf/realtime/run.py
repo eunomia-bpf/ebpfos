@@ -182,7 +182,22 @@ def collect(tree, applications, output, image, config, seconds, sampled=False, t
     if traced:
         from tools.toolchain import path
         files['usr/local/bin/trace-drain'] = path('trace-drain')
+        if host_scheduler_trace:
+            files['usr/local/bin/trace-clock'] = path('trace-clock')
     script = launch(config, seconds, tools_only, postgres_integrity, traced)
+    if traced and host_scheduler_trace:
+        for label in ('START', 'END'):
+            marker = f'echo CASE_REALTIME_{label} > /dev/console'
+            bridge = (f'if /usr/local/bin/trace-clock {label} > /output/clock-{label}.txt '
+                      f'2>/output/clock-{label}.stderr; then echo 0; else echo $?; fi '
+                      f'> /output/clock-{label}.rc\n')
+            if label == 'START':
+                script = script.replace(marker, bridge+marker)
+            else:
+                # Keep the end bracket in the guest trace before capture_end
+                # disables tracing; the observer itself is outside the load.
+                script = script.replace(capture_end('latency', streamed=True, parallel=True),
+                    bridge+capture_end('latency', streamed=True, parallel=True))
     rips = execute(tree, output, image, config, seconds, files, script, sampled,
                    timeout_seconds=30 if tools_only else None, host_scheduler_trace=host_scheduler_trace)
     run = output/'run'

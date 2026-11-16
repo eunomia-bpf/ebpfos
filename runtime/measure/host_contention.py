@@ -99,6 +99,7 @@ def contention_metrics(output):
         trace = json.loads(scheduler.read_text())
         result['host_scheduler_trace'] = dict(pins=trace['pins'], markers=trace['markers'],
             trace_statistics=trace['trace_statistics'], complete_intervals=len(trace['intervals']),
+            clock_brackets=trace.get('clock_brackets'),
             max_off_cpu_us=max((row['off_cpu_us'] for row in trace['intervals']), default=None),
             max_runnable_wait_us=max((row['runnable_wait_us'] for row in trace['intervals']
                                      if row['runnable_wait_us'] is not None), default=None))
@@ -190,6 +191,9 @@ class HostSchedulingTrace:
             for event in ('sched/sched_switch', 'sched/sched_wakeup',
                           'sched/sched_process_fork', 'kvm/kvm_entry'):
                 self._write('events/'+event+'/enable', 1)
+            self._write('events/kvm/kvm_pio/filter',
+                        'port == 1016 && rw == 1 && size == 1 && count == 1')
+            self._write('events/kvm/kvm_pio/enable', 1)
             self._write('tracing_on', 1)
             self.reader = threading.Thread(target=self._read)
             self.reader.start()
@@ -239,8 +243,8 @@ def host_scheduler_metrics(output, destination=None):
     output = Path(output)
     path = output/'host-scheduler.trace.gz'
     pins = json.loads((output/'host-scheduler-pins.json').read_text())
-    root, edges, vcpu_tasks, markers = None, [], {}, {}
-    for row in events(path, event_names={'sched_process_fork', 'kvm_entry', 'tracing_mark_write', 'print'}):
+    root, edges, vcpu_tasks, markers, uart = None, [], {}, {}, {}
+    for row in events(path, event_names={'sched_process_fork', 'kvm_entry', 'tracing_mark_write', 'print', 'kvm_pio'}):
         detail = row['detail']
         if detail == 'ebpfos_host_root':
             root = row['pid']
@@ -254,6 +258,10 @@ def host_scheduler_metrics(output, destination=None):
             found = re.search(r'\bvcpu (\d+),', detail)
             if found:
                 vcpu_tasks.setdefault(int(found[1]), set()).add(row['pid'])
+        elif row['event'] == 'kvm_pio':
+            found = re.search(r'pio_write at 0x3f8 size 1 count 1 val 0x([0-9a-f]+)', detail)
+            if found:
+                uart.setdefault(row['pid'], []).append((int(found[1], 16), row))
     family = {root} if root is not None else set()
     children = {}
     for parent, child in edges:
@@ -302,6 +310,48 @@ def host_scheduler_metrics(output, destination=None):
         trace_statistics=trace_statistics(path), intervals=intervals,
         incomplete_intervals=[dict(host_tid=tid, **row) for tid,row in inactive.items()],
         scope='complete host switch-out/in intervals within host receipt markers; guest epochs are separate; no causal subtraction')
+    result['clock_brackets'] = uart_clock_brackets(output, family, uart, result['trace_statistics'])
     Path(destination or output/'host-scheduler.json').write_text(json.dumps(result, indent=2)+'\n')
     return result
+
+
+def uart_clock_brackets(output, family, uart, statistics):
+    """Bound local epoch offsets at observed UART writes, without drift assumptions."""
+    rows = []
+    lossless = bool(statistics) and not any(statistics[key] for key in
+        ('overrun_total', 'commit_overrun_total', 'dropped_events_total'))
+    for label in ('START', 'END'):
+        receipt = output/'run'/('clock-'+label+'.txt.gz')
+        status = output/'run'/('clock-'+label+'.rc.gz')
+        if not receipt.is_file() or not status.is_file():
+            continue
+        text = gzip.decompress(receipt.read_bytes()).decode()
+        rc = gzip.decompress(status.read_bytes()).decode().strip()
+        fields = dict(re.findall(r'(\w+)=(-?\d+)', text))
+        before, after = (int(fields.get(key, 0)) for key in ('guest_before_ns', 'guest_after_ns'))
+        marker = ('EBPFOS_CLOCK_'+label).encode()
+        matches = []
+        for tid, records in uart.items():
+            if tid not in family:
+                continue
+            data = bytes(value for value, _ in records)
+            cursor = 0
+            while (offset := data.find(marker, cursor)) >= 0:
+                first, last = records[offset][1], records[offset+len(marker)-1][1]
+                matches.append(dict(host_tid=tid, first=first, last=last))
+                cursor = offset+len(marker)
+        established = rc == '0' and before <= after and before > 0 and lossless and len(matches) == 1
+        bracket = dict(label=label, guest_status=rc, guest_before_ns=before,
+                       guest_after_ns=after, host_uart_matches=matches, established=established)
+        if established:
+            first = matches[0]['first']['monotonic_ns']
+            # The host trace prints six decimal digits, truncating within 1us.
+            # Only the first byte's local epoch difference is bounded. Do not
+            # intersect different bytes or interpolate across the workload.
+            bracket.update(host_minus_guest_lower_ns=first-after,
+                           host_minus_guest_upper_ns=first+1000-before,
+                           uncertainty_ns=after-before+1000)
+        rows.append(bracket)
+    return dict(observations=rows,
+        scope='local host-minus-guest offset at the first UART byte; no constant-offset, drift, interpolation or latency-subtraction claim')
 

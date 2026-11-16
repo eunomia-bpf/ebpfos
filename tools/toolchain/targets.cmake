@@ -940,6 +940,7 @@ set_target_properties(guest-tools-componentizer-native_set-test_integer_record_k
 
 # Runtime loaders use the same SDK and incremental archive targets as tools.
 tool(trace-drain OPT 2 NO_LLVM STATIC SOURCES runtime/measure/trace_drain.c)
+tool(trace-clock OPT 2 NO_LLVM STATIC SOURCES runtime/measure/trace_clock.c)
 tool(image-link OPT 2 NO_LLVM STATIC
   OPTIONS -std=gnu11
   DEFINES __EXPORTED_HEADERS__
