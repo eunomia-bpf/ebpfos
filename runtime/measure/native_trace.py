@@ -158,6 +158,12 @@ def trace_statistics(path):
                 for key in ('overrun', 'commit overrun', 'dropped events', 'read events')})
 
 
+def trace_lossless(statistics):
+    """Missing counters or observed loss leave event associations unqualified."""
+    return bool(statistics) and not any(statistics[key] for key in
+        ('overrun_total', 'commit_overrun_total', 'dropped_events_total'))
+
+
 def _decode_part(source, event_names, decode_fields, sender):
     """Decode one independent gzip stream; send bounded batches, not files."""
     try:
@@ -320,8 +326,7 @@ def wakeup_context(path, comm, *, priority=None):
             markers.append(dict(marker=row, latency_us=int(match[1]),
                                 trigger_us=int(match[2]), cycle=resumed.get(row['pid'])))
     statistics = trace_statistics(path)
-    lossless = bool(statistics) and not any(statistics[key] for key in
-        ('overrun_total', 'commit_overrun_total', 'dropped_events_total'))
+    lossless = trace_lossless(statistics)
     candidates = {}
     if not lossless:
         # Missing events can pair a reused timer or a wakeup with a much later

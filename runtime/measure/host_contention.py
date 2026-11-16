@@ -7,6 +7,7 @@ import re
 import subprocess
 import threading
 import time
+from runtime.measure.native_trace import trace_lossless
 
 
 def host_snapshot(pinned, include_processes=False):
@@ -386,12 +387,13 @@ def host_scheduler_metrics(output, destination=None):
                               if old['out_ns'] >= window['start']}
     inactive, intervals = windows[0]['inactive'], windows[0]['intervals']
     result = dict(root_host_tid=root, pins=matched, markers=markers,
-        trace_statistics=statistics, intervals=intervals,
+        trace_statistics=statistics, retained_events_lossless=trace_lossless(statistics), intervals=intervals,
         incomplete_intervals=[dict(host_tid=tid, **row) for tid,row in inactive.items()],
         scope='complete host switch-out/in intervals within host receipt markers; guest epochs are separate; no causal subtraction')
     result['clock_brackets'] = brackets
     result['kvm_observations'] = dict(**kvm_observations, pending_exits=list(last_exit.values()),
-        scope='matched host tracepoint exit-to-next-entry phases; includes host scheduling; absent exit capture is not zero delay')
+        retained_events_lossless=trace_lossless(statistics), capture_present=bool(kvm_observations['exit_events']),
+        scope='matched host tracepoint exit-to-next-entry phases; includes host scheduling; loss or absent counters leaves candidates; absent exit capture is not zero delay')
     result['kvm_exit_to_entry'] = windows[0]['kvm_exit_to_entry']
     result['window_boundaries'] = dict(start_state=windows[0]['start_state'],
         intervals=windows[0]['boundary_intervals'],
@@ -423,8 +425,7 @@ def host_boundary_interval(tid, vcpu, old, begin, finish, resumed=None, cpu=None
 def uart_clock_brackets(output, family, uart, statistics):
     """Bound local epoch offsets at observed UART writes, without drift assumptions."""
     rows = []
-    lossless = bool(statistics) and not any(statistics[key] for key in
-        ('overrun_total', 'commit_overrun_total', 'dropped_events_total'))
+    lossless = trace_lossless(statistics)
     for label in ('START', 'END'):
         receipt = output/'run'/('clock-'+label+'.txt.gz')
         status = output/'run'/('clock-'+label+'.rc.gz')
