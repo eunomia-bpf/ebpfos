@@ -182,7 +182,7 @@ def operation_observations(tree, inputs, output, *, family='mov-gs'):
                 continue
             instruction = record['instructions'][0]
             opcode = (instruction['encoded'] or {}).get('op')
-            matches = (opcode == 'X86_OP_LEA' if family == 'lea' else
+            matches = (opcode == 'X86_OP_LEA' if family in ('lea','lea-code') else
                        opcode == 'X86_OP_MOV_LOAD' and
                        any('gs:' in operand for operand in instruction['instruction']['operands']))
             if not matches:
@@ -209,13 +209,23 @@ def operation_observations(tree, inputs, output, *, family='mov-gs'):
                     break
             if relocations is None:
                 continue
-            if family == 'lea' and not relocations and encoder.code_address(
-                    encoder.NativeInsn(**instruction['instruction'])) is not None:
+            native_insn = encoder.NativeInsn(**instruction['instruction'])
+            code_address = encoder.code_address(native_insn)
+            if family == 'lea-code':
+                if relocations or code_address not in {native_insn.addr,native_insn.end_addr}:
+                    continue
+                lines = []
+                encoder.append_branch_or_ret(lines,native_insn,{native_insn.addr,native_insn.end_addr},
+                                             next_addr=native_insn.end_addr)
+                instruction = dict(instruction,statement='\n'.join(lines))
+            if family == 'lea' and not relocations and code_address is not None:
                 unavailable.append(dict(id=row['id'], offset=row['offset'], function=row['function'],
                                         reason='whole-program code-address relation required; direct encoder alone is insufficient'))
                 continue
             shape = (text, tuple(tuple(sorted(relocation.items())) for relocation in relocations))
             form = forms.setdefault(shape, dict(instruction=instruction, relocations=relocations, owners=[]))
+            if family == 'lea-code':
+                form.update(code_address=code_address, code_destination=encoder.reg_info(native_insn.operands[0])[0])
             form['owners'].append(dict(id=row['id'], offset=row['offset'], function=row['function']))
     build = tree/'build/tools/kprog'
     build.mkdir(parents=True, exist_ok=True)
@@ -223,7 +233,8 @@ def operation_observations(tree, inputs, output, *, family='mov-gs'):
     registers = ['rax','rcx','rdx','rbx','rsp','rbp','rsi','rdi']+[f'r{i}' for i in range(8,16)]
     code = [f'#include "{PREFIX}/kprog/fidelity/driver.h"',
             '#define X86_SIM_ENABLE_STACK 1', f'#include "{PREFIX}/kprog/x86/x86_sim_local_bpf.h"',
-            'extern uint64_t native_stack_base;']
+            'extern uint64_t native_stack_base;',
+            'struct kprog_code_relation { unsigned reg; uint64_t token; const unsigned char *address; };']
     assembly = ['.intel_syntax noprefix', '.text']
     metadata = []
     for index, ((text, _), form) in enumerate(sorted(forms.items())):
@@ -240,6 +251,7 @@ def operation_observations(tree, inputs, output, *, family='mov-gs'):
             native_insn = encoder.NativeInsn(**form['instruction']['instruction'])
             step = encoder.direct_step_statement(encoder.encode(native_insn, bindings))
         code += [f'extern void native_{index}(struct state *);',
+                 f'extern unsigned char native_pc_{index}, native_next_{index};',
                  f'static void sim_{index}(struct state *s) {{',
                  'X86_SIM_L_DECLARE_STATE(); X86_SIM_L_DECLARE_STACK();',
                  '__u8 __x86_sim_abi_kind = KPROG_ABI_KIND_XDP;',
@@ -247,6 +259,8 @@ def operation_observations(tree, inputs, output, *, family='mov-gs'):
         code += [f'__x86_{reg}.ptr=(void *)(uintptr_t)s->r[{number}];'
                  for number, reg in enumerate(registers)]
         code += [step+';']
+        if family == 'lea-code':
+            code += [f's->r[16]=X86_SIM_L_REG_TAG({form["code_destination"]});']
         code += [f's->r[{number}]='+('(uintptr_t)__x86_rsp.ptr;' if reg == 'rsp' else
                                     f'X86_SIM_L_READ_REG({number});')
                  for number, reg in enumerate(registers)]
@@ -256,10 +270,18 @@ def operation_observations(tree, inputs, output, *, family='mov-gs'):
     if not metadata:
         raise ValueError('retained family has no executable single-instruction form')
     code += ['const struct form forms[] = {']
-    mode = 2 if family == 'lea' else 1
+    mode = 3 if family == 'lea-code' else 2 if family == 'lea' else 1
     code += ['{"", "", native_'+str(index)+', sim_'+str(index)+f', 0, 64, 0, {mode}, 0, 0'+ '},'
              for index in range(len(metadata))]
     code += ['};', 'const unsigned form_count=sizeof(forms)/sizeof(forms[0]);']
+    code += ['const struct kprog_code_relation code_relations[] = {']
+    for index, form in enumerate(metadata):
+        if family == 'lea-code':
+            prefix = 'pc' if form['code_address']==form['instruction']['instruction']['addr'] else 'next'
+            code += [f'{{{form["code_destination"]},{form["code_address"]},&native_{prefix}_{index}}},']
+        else:
+            code += ['{0,0,0},']
+    code += ['};']
     assembly += ['.section .note.GNU-stack,"",@progbits']
     (build/'kprog-operations.h').write_text('\n'.join(code)+'\n')
     (build/'segment.S').write_text('\n'.join(assembly)+'\n')
@@ -279,7 +301,8 @@ def operation_observations(tree, inputs, output, *, family='mov-gs'):
     if status != '0':
         raise RuntimeError(family+' observation control failed: '+status)
     print(json.dumps(dict(forms=len(metadata), records=sum(len(row['owners']) for row in metadata),
-                          result=('LEA GPR observations agree' if family == 'lea' else
+                          result=('LEA code-address relation agrees' if family == 'lea-code' else
+                                  'LEA GPR observations agree' if family == 'lea' else
                                   'GS=0 agrees; GS=32 differs from unmodified kprog'),
                           scope='concrete GPR observations, not a universal KOperation proof')), flush=True)
 
@@ -582,6 +605,7 @@ def main():
     parser.add_argument('--operation-inputs', type=Path, help='ranked compiled Source report')
     parser.add_argument('--segment-observations', type=Path, help='retained actual record translations')
     parser.add_argument('--lea-observations', type=Path, help='retained actual LEA record translations')
+    parser.add_argument('--lea-code-observations', type=Path, help='retained LEA records for their code-address relation')
     parser.add_argument('--operation-family', type=Path, help='actual record inventory for a per-definition proof table')
     parser.add_argument('--proof-results', type=Path, help='retained complete kprog model load results')
     parser.add_argument('--fault-observations', type=Path, help='actual UD2 records for a complete kprog model load')
@@ -604,9 +628,10 @@ def main():
     if args.formal_targets:
         formal_check(args.tree, args.formal_targets, args.output, args.jobs)
         return
-    if args.segment_observations or args.lea_observations:
-        operation_observations(args.tree, args.segment_observations or args.lea_observations, args.output,
-                               family='lea' if args.lea_observations else 'mov-gs')
+    if args.segment_observations or args.lea_observations or args.lea_code_observations:
+        operation_observations(args.tree, args.segment_observations or args.lea_observations or args.lea_code_observations,
+                               args.output, family='lea-code' if args.lea_code_observations else
+                               'lea' if args.lea_observations else 'mov-gs')
         return
     if args.operation_inputs:
         operation_inputs(args.tree, args.operation_inputs, args.output,
