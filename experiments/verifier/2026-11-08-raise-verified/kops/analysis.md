@@ -4082,3 +4082,15 @@ VERIFIED has accounted for the old orphan and confirmed 832 as the sole
 writer. It rebuilds Native in place from a7f4337b7 before its package/census;
 new results must therefore name a7, rather than the earlier fa4 base. KOPS
 keeps the kernel pin fixed throughout 832, with later Native work after it.
+
+The next static entry obligation extends the existing scalar entry relation
+through generated register writes. It materializes a register's actual
+numeric value before the existing width/slice writer, then converts SP back
+to its offset from the certified stack base. The law covers all scalar
+widths, high-byte slices and all registers from one coherent relation. It
+reuses EntryEnvironment and X86Scalar rather than adding another register
+or memory semantics. The tracked eleventh formal patch changes only the
+external existing NativeLinkRelocation module. Actual source ABI/frame
+witnesses, private-stack release, helper effects and C/BPF correspondence
+remain open. Its queued formal check follows this source commit; no Native
+or prepared input is written and no definition is relabelled.

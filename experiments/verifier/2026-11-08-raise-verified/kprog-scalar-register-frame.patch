@@ -1,0 +1,90 @@
+--- a/kprog/tv/NativeLinkRelocation.lean
++++ b/kprog/tv/NativeLinkRelocation.lean
+@@ -2,6 +2,7 @@
+ import KProgFormal.Reference.X86
+ import KProgFormal.Refinement.X86Lea
+ import KProgFormal.Refinement.EntryEnvironment
++import KProgFormal.Refinement.X86Scalar
+ import Std.Tactic.BVDecide
+
+ /-! Universal native-link relocation obligations, independent of programs.
+@@ -409,6 +410,79 @@
+ #print axioms aliases_share_value
+ end ScalarEntry
+
++/-! Numeric register transfer after entry materialization. This isolates the
++base-coordinate conversion surrounding the existing generated width writer.
++It does not model private-stack release, memory permissions, helper events,
++C compilation, or obtain an actual native entry/frame certificate. -/
++namespace ScalarEntry
++open KProgFormal.Refinement
++open X86 (ScalarWidth RegisterSlice)
++
++def numericValue (env : EntryEnvironment.Environment) (frame : EntryEnvironment.Frame)
++    (reg : X86.Register) (bits : Word) : EntryEnvironment.Value :=
++  if reg=4 then .relative .stack (bits-EntryEnvironment.base env frame .stack)
++  else .scalar bits
++
++theorem numeric_value_materializes (env : EntryEnvironment.Environment)
++    (frame : EntryEnvironment.Frame) (reg : X86.Register) (bits : Word) :
++    EntryEnvironment.materialize env frame (numericValue env frame reg bits)=bits := by
++  by_cases sp : reg=4
++  · simp only [numericValue,if_pos sp,EntryEnvironment.materialize]
++    rw [BitVec.add_comm,BitVec.sub_add_cancel]
++  · simp only [numericValue,if_neg sp,EntryEnvironment.materialize]
++
++/-- SP is materialized before a partial write, then converted back to its
++offset coordinate. This includes low/high bytes and zero-extending32 writes.
++The generated writer is the one covered by the existing scalar refinement. -/
++def registerWrite (env : EntryEnvironment.Environment) (frame : EntryEnvironment.Frame)
++    (cells : X86.Register → EntryEnvironment.Value) (width : ScalarWidth)
++    (slice : RegisterSlice) (value : Word) (reg : X86.Register) : EntryEnvironment.Value :=
++  if reg=slice.reg then
++    numericValue env frame reg
++      (KProgFormal.GeneratedX86RegWrite.writeAt (EntryEnvironment.materialize env frame (cells reg))
++        value (X86Scalar.handlerWidth width) (X86Scalar.lane slice)).bits
++  else cells reg
++
++theorem register_write_materializes (env : EntryEnvironment.Environment)
++    (frame : EntryEnvironment.Frame) (cells : X86.Register → EntryEnvironment.Value)
++    (width : ScalarWidth) (slice : RegisterSlice) (value : Word) (reg : X86.Register) :
++    EntryEnvironment.materialize env frame (registerWrite env frame cells width slice value reg) =
++      if reg=slice.reg then
++        X86.scalarWriteValue (EntryEnvironment.materialize env frame (cells reg)) value width slice
++      else EntryEnvironment.materialize env frame (cells reg) := by
++  by_cases written : reg=slice.reg
++  · simp only [registerWrite,if_pos written,numeric_value_materializes,
++      X86Scalar.register_write_refines]
++  · simp only [registerWrite,if_neg written]
++
++/-- One coherent representation relation survives every generated scalar
++register write. The canonical operation has the same GPR state and empty
++architectural event list. Private simulator/helper effects remain separate. -/
++theorem register_write_preserves_relation (env : EntryEnvironment.Environment)
++    (frame : EntryEnvironment.Frame) (cells : X86.Register → EntryEnvironment.Value)
++    (source : X86.State)
++    (relation : ∀ reg, EntryEnvironment.materialize env frame (cells reg)=source.gpr reg)
++    (width : ScalarWidth) (slice : RegisterSlice) (value : Word) :
++    X86Scalar.write source width (.register slice) value =
++      .ok ({source with gpr := fun reg => EntryEnvironment.materialize env frame
++        (registerWrite env frame cells width slice value reg)},[]) := by
++  rw [X86Scalar.write_refines]
++  have registers :
++      (fun reg => if reg=slice.reg then X86.scalarWriteValue (source.gpr reg) value width slice
++        else source.gpr reg) =
++      (fun reg => EntryEnvironment.materialize env frame
++        (registerWrite env frame cells width slice value reg)) := by
++    funext reg
++    simpa only [relation] using
++      (register_write_materializes env frame cells width slice value reg).symm
++  simp only [X86.scalarWrite]
++  rw [registers]
++
++#print axioms numeric_value_materializes
++#print axioms register_write_materializes
++#print axioms register_write_preserves_relation
++end ScalarEntry
++
+ end KProgTV.NativeLinkRelocation
+ #print axioms KProgTV.NativeLinkRelocation.checked_rel32_target
+ #print axioms KProgTV.NativeLinkRelocation.decode_call_bytes
