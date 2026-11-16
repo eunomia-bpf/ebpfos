@@ -20,6 +20,11 @@ perf-m10-field-writers:
 	  index=$$((index+1)); \
 	 done; \
 	 for reader in $$readers; do wait $$reader || status=$$?; done; exit $$status
+.PHONY: perf-m10-image-field-writers
+perf-m10-image-field-writers:
+	$(PYTHON) -m tools.toolchain effect-field-writes --output $(T)/compiler/effect-field-writes
+	$(T)/compiler/effect-field-writes --native-source-manifest=$(T)/inputs/link.json \
+	 --btf=$(T)/inputs/native.vmlinux --batch-output=$(T)/raw/attribution/$(PERF_RUN)/field-writers --jobs=$(JOBS)
 .PHONY: perf-m10-object-input-test
 perf-m10-object-input-test:
 	$(PYTHON) -m tools.toolchain btf-types.so --output $(T)/compiler/types.so

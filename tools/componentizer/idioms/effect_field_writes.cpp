@@ -51,13 +51,25 @@
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Support/KnownBits.h"
+#include "llvm/Support/JSON.h"
+#include "llvm/Support/MemoryBuffer.h"
+#include "llvm/Support/Path.h"
+#include "llvm/Support/Program.h"
+#include "llvm/Support/ThreadPool.h"
 #include "llvm/ADT/ScopeExit.h"
+#include <atomic>
+#include <chrono>
 #include <map>
+#include <mutex>
 #include <set>
 #include <tuple>
 using namespace llvm;
-static cl::opt<std::string> Input("input", cl::Required), Image("btf", cl::Required),
-    Table("table", cl::Required), Report("report", cl::Required);
+static cl::opt<std::string> Input("input", cl::init("")), Image("btf", cl::Required),
+    Table("table", cl::init("")), Report("report", cl::init(""));
+static cl::opt<std::string> NativeManifest("native-source-manifest", cl::init(""),
+    cl::desc("analyze the frontend inputs recorded by the existing Native build"));
+static cl::opt<std::string> BatchOutput("batch-output", cl::init(""));
+static cl::opt<unsigned> BatchJobs("jobs", cl::init(0));
 static cl::opt<std::string> PointerTable("pointer-table", cl::init("")),
     Nullability("nullability", cl::init("")), LoadTable("load-table", cl::init(""));
 static cl::opt<std::string> Postconditions("postconditions", cl::init(""));
@@ -1886,8 +1898,77 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
         <<" read_promotions=0\n";
   return 0;
 }
+// Batch the same diagnostic, not a second analysis implementation. Each
+// child owns one LLVM context; all source units come from the build's active
+// frontend manifest rather than a directory walk over stale cached units.
+static int sourceBatch(StringRef executable) {
+  auto buffer=MemoryBuffer::getFile(NativeManifest);
+  if(!buffer){errs()<<buffer.getError().message()<<'\n';return 1;}
+  auto document=json::parse((*buffer)->getBuffer());
+  if(!document){errs()<<toString(document.takeError())<<'\n';return 1;}
+  auto *root=document->getAsObject();
+  auto *capture=root ? root->getObject("native_inline_inputs"):nullptr;
+  auto *frontend=capture ? capture->getArray("frontend"):nullptr;
+  if(!frontend){errs()<<"Native build has no frontend input records\n";return 1;}
+  std::error_code error=sys::fs::create_directories(BatchOutput);
+  if(error){errs()<<error.message()<<'\n';return 1;}
+  auto optimizer=sys::findProgramByName("opt-18");
+  if(!optimizer){errs()<<optimizer.getError().message()<<'\n';return 1;}
+  SmallString<256> statusPath(BatchOutput);sys::path::append(statusPath,"status.tsv");
+  raw_fd_ostream status(statusPath,error);
+  if(error){errs()<<error.message()<<'\n';return 1;}
+  status<<"object\tsymbol_prefix\tinput\toptimizer_rc\tanalysis_rc\tseconds\terror\n";
+  std::mutex outputMutex;std::atomic<unsigned> failures{0};
+  ThreadPool pool(hardware_concurrency(BatchJobs));
+  for(const auto &record:*frontend) {
+    auto *entry=record.getAsObject();
+    std::string object=entry ? entry->getString("object").value_or("").str():"";
+    std::string input=entry ? entry->getString("input").value_or("").str():"";
+    std::string prefix=entry ? entry->getString("symbol_prefix").value_or("").str():"";
+    pool.async([&,object,input,prefix] {
+      auto begin=std::chrono::steady_clock::now();
+      SmallString<256> folder(BatchOutput);sys::path::append(folder,object);
+      sys::path::replace_extension(folder,"");
+      std::error_code ec=sys::fs::create_directories(folder);
+      std::string message=ec ? ec.message():"";
+      int optimized=-1,analyzed=-1;
+      auto path=[&](StringRef name) {SmallString<256> value(folder);sys::path::append(value,name);return value.str().str();};
+      auto execute=[&](const std::vector<std::string> &command,StringRef out,StringRef err) {
+        SmallVector<StringRef,32> arguments;
+        for(const auto &argument:command)arguments.push_back(argument);
+        std::optional<StringRef> redirects[]={StringRef(""),out,err};
+        return sys::ExecuteAndWait(arguments.front(),arguments,std::nullopt,redirects,
+                                  0,0,&message);
+      };
+      if(!ec && !input.empty()) {
+        optimized=execute({*optimizer,"-passes=function(mem2reg)",input,"-o",path("source.bc")},
+                          path("optimizer.stdout"),path("optimizer.stderr"));
+        if(!optimized) {
+          std::vector<std::string> command={executable.str(),"--input",path("source.bc"),"--btf",Image,
+              "--table",path("writes.tsv"),"--report",path("report.tsv"),
+              "--pointer-table",path("pointer-writes.tsv"),"--nullability",path("nullability.tsv"),
+              "--field-hints",path("field-hints.tsv"),"--writer-bounds",path("writer-bounds.tsv"),
+              "--writer-effects",path("writer-effects.tsv"),"--argument-bounds",path("argument-bounds.tsv")};
+          analyzed=execute(command,path("stdout.txt"),path("stderr.txt"));
+        }
+      }
+      if(optimized || analyzed)++failures;
+      double seconds=std::chrono::duration<double>(std::chrono::steady_clock::now()-begin).count();
+      std::lock_guard<std::mutex> lock(outputMutex);
+      status<<object<<'\t'<<prefix<<'\t'<<input<<'\t'<<optimized<<'\t'<<analyzed<<'\t'
+            <<seconds<<'\t'<<json::Value(message)<<'\n';status.flush();
+    });
+  }
+  pool.wait();
+  outs()<<"SOURCE_WRITER_BATCH inputs="<<frontend->size()<<" failed="<<failures.load()
+        <<" complete_image=0 read_promotions=0\n";
+  return failures ? 1:0;
+}
+
 int main(int argc,char **argv) {
   cl::ParseCommandLineOptions(argc,argv);
+  if(!NativeManifest.empty())
+    return sourceBatch(sys::fs::getMainExecutable(argv[0],reinterpret_cast<void *>(&sourceBatch)));
   LLVMContext context; SMDiagnostic error;
   auto module=parseIRFile(Input,error,context);
   if (!module) { error.print(argv[0],errs()); return 1; }
