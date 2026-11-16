@@ -6981,16 +6981,55 @@ control first — so the first hypothesis was a window-position effect.
 **Job 1203** (`composed-perf-refresh4-20261116`, the same 8 pairs with the
 order parity flipped by the new `--order-offset 1`) refutes that: published is
 46.9, 46.6, 40.9, 49.6, 40.8, 46.2, 41.0, 49.3 ms, so the elevation lands on
-both parities and follows nothing about position. What it does follow is the
-published arm having a process polling `usleep 50000` inside the target cgroup
-while a 40 ms window runs: the median published value in 1203 is 1.14× control
-(socket) and 1.0007–1.0019 for every other mode, i.e. only the mode whose
-whole window is shorter than the poll interval moves.
+both parities. The first explanation offered here was the published arm's poll
+holder (`usleep 50000`) stealing a slice from a 40 ms window; four more runs
+below show that reading was partly right and partly wrong, and they are what the
+`socket` and `file-stat` statements rest on.
 
-**Job 1204** (`composed-perf-refresh5-20261116`) replaces the poll with a
-blocking FIFO read, so the held waiter takes no CPU at all while the window
-runs; it is the run whose numbers are quoted as the composed cost. `file-fault`
-stays the one mode whose control arm is unstable in every run
-(`340,678–588,327` ns across windows here, `345,328–432,106` in 1203), so its
-ratio carries the same caveat as in 716, 758 and 1187 and is quoted with its
-per-pair range, not alone.
+Four more live runs followed, and they separate two effects from noise.
+`--hold` now chooses how the held command keeps the link live: `poll` re-reads a
+file every 50 ms, `fifo` blocks on a FIFO read, and `sleep` was added and
+abandoned (nothing releases it, so job 1211 blocked per window and was killed
+with no output). Every run below has `linked 4` / `restored 4` and `publish`
+0.09–0.20 s.
+
+| job | `--hold` | order | getpid | read | write | pipe | socket | mmap | file-write | file-stat | file-fault |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1199 | poll | ABBA | 1.000 | 1.001 | 0.999 | 1.007 | 1.109 | 1.000 | 0.981 | 1.001 | 0.987 |
+| 1203 | poll | flipped | 1.002 | 1.001 | 1.002 | 1.001 | 1.140 | 1.001 | 0.992 | 1.001 | 0.962 |
+| 1204 | fifo | ABBA | 0.999 | 0.998 | 0.999 | 1.000 | 1.119 | 0.996 | 0.985 | 0.722 | 1.098 |
+| 1209 | fifo | ABBA | 0.760 | 1.016 | 1.004 | 0.997 | 1.147 | 1.012 | 0.998 | 0.715 | 1.091 |
+| 1210 | fifo | flipped | 1.014 | 1.013 | 1.010 | 0.999 | 1.197 | 1.019 | 0.999 | 0.730 | 1.107 |
+| 1212 | fifo | ABBA | 0.998 | 1.002 | 0.998 | 0.994 | 1.098 | 1.004 | 0.993 | 0.726 | 0.974 |
+| 1215 | poll | ABBA | 0.992 | 1.000 | 1.009 | 1.015 | 1.110 | 1.000 | 0.998 | 1.000 | 1.027 |
+
+Ratios are published/control of the per-arm medians over 8 pairs; the full
+per-pair tables are in each run's `windows.csv` and `composed.csv`.
+
+**`file-stat` is 0.72 in all four FIFO runs and 1.00 in all three poll runs,
+and no other variable separates the two groups** (order is balanced across
+both: 1203 and 1210 are flipped, 1215 and 1204 are not). 1204, 1209, 1210 and
+1212 read 0.715–0.730 with `cv` 0.012–0.038 — all 32 windows inside that band
+— against 1.001, 1.001 and 1.000. Job 1212 tested the FIFO's location, moving
+it from `/tmp` (where `file_cost` makes its hot file) to `/output`, and it
+moved nothing. What remains between the cohorts is the holder's scheduling: a
+poll holder wakes 20 times a second, a FIFO holder sleeps until released, and
+`file_cost` is 1,048,576 `newfstatat` calls on one hot tmpfs file timed
+in-guest. **So a FIFO-held publication makes that loop 28 % faster than the
+same image with nothing published** — a harness effect, since the published
+bodies do not serve `newfstatat`, and not a composed cost. `file-stat` is
+therefore quoted from a poll run and never pooled across cohorts.
+
+**`socket` is elevated in all seven runs (1.098–1.197)** and it does not follow
+arm order: 1199 and 1204 are ~1.22 in published-second pairs and ~1.00 in
+published-first pairs, while 1210 (flipped) is 1.21–1.23 in published-*first*
+pairs and ~1.00 in the others; 1203, 1209 and 1212 are mixed. The honest
+statement is that the published arm is 10–20 % slower on `socket` — the mode
+with the shortest window of the ten (40 ms) — in every live run, with a
+per-pair spread wide enough (`cv` 0.085–0.222) that a per-pair ratio is not the
+right statistic for it. The mechanism is **not** established here and is stated
+as open.
+
+`file-fault` remains the one mode whose control arm is unstable in every run
+(per-pair ratio 0.23–1.79 across the seven), so its ratio is always quoted with
+its range.
