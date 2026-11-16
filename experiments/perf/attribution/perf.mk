@@ -35,7 +35,7 @@ PERF_DATABASE ?= postgres
 PERF_APPLICATIONS ?=
 .PHONY: perf-applications
 perf-applications:
-	$(PYTHON) experiments/perf/attribution/applications.py --tree $(T) --run $(PERF_RUN)-applications --pairs 10 --cpus 0-3 --database $(PERF_DATABASE) $(if $(PERF_APPLICATIONS),--applications $(PERF_APPLICATIONS),) $(if $(PERF_RESUME),--resume,)
+	$(PYTHON) experiments/perf/attribution/applications.py --tree $(T) --run $(PERF_RUN)-applications --pairs 10 --cpus 0-3 --database $(PERF_DATABASE) $(if $(PERF_APPLICATIONS),--applications $(PERF_APPLICATIONS),) $(if $(PERF_PIN_VCPUS),--pin-vcpus,) $(if $(PERF_RESUME),--resume,)
 
 # QMP samples start at the real timed wrk phase; these are attribution, not Q5 timing.
 .PHONY: perf-nginx-attribution

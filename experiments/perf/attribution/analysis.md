@@ -24,11 +24,20 @@ ratios and full observed ranges, without dropping reversals or outliers.
   `PRAGMA integrity_check` calls follow timing. SQL parsing and user code are included.
 
 SQLite was selected explicitly after PostgreSQL guest bootstrap failures. The
-last PostgreSQL guest attempt (851) stopped at a missing `snowball_create.sql`,
-before extension loading. The current bundle still lacks that resource and the
-PL/pgSQL module; source packaging changes alone do not establish a working guest.
-Static extension loading remains untested on this path. These data do not measure
+last PostgreSQL guest attempt in that cohort (851) stopped at a missing
+`snowball_create.sql`, before extension loading. That bundle lacked the resource
+and PL/pgSQL module. Subsequent shared-bundle packaging and real PostgreSQL
+startup/integrity runs are recorded in `../realtime/analysis.md`; they do not
+turn this SQLite cohort into a PostgreSQL comparison. These data do not measure
 PostgreSQL, YCSB, shared-database contention or durable-storage throughput.
+
+The current performance task additionally requires individual vCPU pinning.
+The existing application runner offers `--pin-vcpus`, using the same QMP
+thread-affinity helper as the real-time runner. Each arm retains its actual
+vCPU/thread/host-CPU mapping. Workload commands and the default shared-affinity
+mode stay unchanged. New pinned cohorts must identify that placement separately
+from these historical shared-affinity observations; comparisons across them
+cannot isolate a compiler change.
 
 ## Latest repaired-image cohort, 2026-11-14
 

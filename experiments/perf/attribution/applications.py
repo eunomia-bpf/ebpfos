@@ -17,12 +17,14 @@ import struct
 from concurrent.futures import ThreadPoolExecutor
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from experiments.perf.attribution.run import record_inputs
 from tools.kvm_guest import guest
+from tools.kvm_guest.memory import pin_vcpus
 
 SETUP = '''exec 2>/output/controller.stderr
 set -e
@@ -405,6 +407,8 @@ def main():
     parser.add_argument('--run',required=True)
     parser.add_argument('--pairs',type=int,default=10)
     parser.add_argument('--cpus',default='0-3')
+    parser.add_argument('--pin-vcpus',action='store_true',
+                        help='pin each guest vCPU to its corresponding selected host CPU and retain the mapping')
     parser.add_argument('--apps',nargs='+',choices=('nginx','redis','database'),default=['nginx','redis','database'])
     parser.add_argument('--database',choices=('postgres','sqlite'),default='postgres')
     parser.add_argument('--duration',type=int,default=30)
@@ -498,8 +502,18 @@ def main():
                 if state!=expected_images[image]:
                     raise ValueError('kernel image changed before application boot')
                 (out/'image.json').write_text(json.dumps(dict(image=image,path=str(kernel),bytes=state[0],mtime_ns=state[1]))+'\n')
-                guest(out,out,kernel,files,launch,image,
-                      memory_mib=2048,timeout_seconds=max(900,args.duration*len(args.apps)+600),staging_root=raw/'staging')
+                with tempfile.TemporaryDirectory(prefix='perf-pinning-',dir='/var/tmp') as control:
+                    qmp=Path(control)/'qmp.sock'
+                    pinned=[]
+                    def pin(process,data):
+                        if not pinned:
+                            pinned.extend(pin_vcpus(qmp,sorted(os.sched_getaffinity(0))))
+                            (out/'pinning.json').write_text(json.dumps(pinned,indent=2)+'\n')
+                    placement=dict(extra_qemu_args=('-qmp',f'unix:{qmp},server=on,wait=off'),
+                                   on_serial=pin) if args.pin_vcpus else {}
+                    guest(out,out,kernel,files,launch,image,
+                          memory_mib=2048,timeout_seconds=max(900,args.duration*len(args.apps)+600),
+                          staging_root=raw/'staging',**placement)
                 unchanged_sources()
                 stat=kernel.stat()
                 if (stat.st_size,stat.st_mtime_ns)!=state:
