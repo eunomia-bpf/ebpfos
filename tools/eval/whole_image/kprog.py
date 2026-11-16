@@ -701,10 +701,15 @@ def lea_relocation_contexts(inputs,output,jobs,model=None):
             if insn.mnemonic != 'lea':
                 continue
             code = text[insn.addr:insn.end_addr]
-            template = (len(code)==7 and code[0] in (0x48,0x4c) and code[1]==0x8d and code[2]&0xc7==5)
-            destination = ((code[2]>>3)&7) | ((code[0]&4)<<1) if template else ''
-            relocations = [entry for entry in entries if entry[0]==insn.addr+3] if template else []
-            context,target,object_offset,size,flags,contents = ('PC-relative' if template else 'outside-template'),'', '', '', '', []
+            rip = (len(code)==7 and code[0] in (0x48,0x4c) and code[1]==0x8d and code[2]&0xc7==5)
+            self_base = (len(code) in (4,5) and code[0] in (0x48,0x4d) and code[1]==0x8d
+                         and code[2]&0xc0==0x40 and (code[2]>>3)&7==code[2]&7
+                         and ((code[2]&7==4 and len(code)==5 and code[3]==0x24)
+                              or (code[2]&7!=4 and len(code)==4)))
+            template = 'RIP64' if rip else 'SELF64_disp8' if self_base else 'outside_model'
+            destination = ((code[2]>>3)&7) | ((code[0]&4)<<1) if rip or self_base else ''
+            relocations = [entry for entry in entries if entry[0]==insn.addr+3] if rip else []
+            context,target,object_offset,size,flags,contents = ('PC-relative' if rip else 'register-relative' if self_base else 'outside-template'),'', '', '', '', []
             for offset,info,addend in relocations:
                 symbol = image.symbols[info>>32]
                 section = image.symbol_sections[info>>32]
@@ -722,8 +727,9 @@ def lea_relocation_contexts(inputs,output,jobs,model=None):
                     context = 'external-symbol'
             records.append(dict(id=row['id'],function=row['function'],offset=row['offset'],
                 instruction=insn.addr,record_instructions=len(instructions),native_bytes=code.hex(' '),
-                template='RIP64' if template else 'outside_RIP64',destination=destination,
-                source_displacement=int.from_bytes(code[3:7],'little',signed=True) if template else '',
+                template=template,destination=destination,
+                source_displacement=(int.from_bytes(code[3:7],'little',signed=True) if rip else
+                                     int.from_bytes(code[-1:],'little',signed=True) if self_base else ''),
                 context=context,target=target,object_offset=object_offset,object_bytes=size,object_flags=flags,
                 writable=bool(flags&1) if isinstance(flags,int) else '',
                 text_relocations=json.dumps(relocations,separators=(',',':')),
@@ -748,7 +754,7 @@ def lea_relocation_contexts(inputs,output,jobs,model=None):
         templates=dict(Counter(row['template'] for row in records)),contexts=dict(Counter(row['context'] for row in records)),
         writable_targets=sum(row['writable'] is True for row in records),
         formal_results=str(model) if model else None,formal_model=model_status,inputs=str(inputs),kprog_commit=COMMIT,
-        scope='actual RIP64 byte and relocation premises for the universal address-only model; target mutability retained; no object authority or whole-definition acceptance claim')
+        scope='actual selected LEA template/relocation premises for the universal address-only model; target mutability retained; no object authority or whole-definition acceptance claim')
     (output/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
     print(json.dumps(receipt),flush=True)
 
