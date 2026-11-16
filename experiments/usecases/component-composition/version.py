@@ -42,26 +42,27 @@ def defined_functions(bitcode):
                   if len(fields) >= 2 and fields[-2] in ('T', 't'))
 
 
-def image_bindings(tree):
-    """KOperation ids of the compiled image, keyed by the id the units carry.
+def image_bindings(tree, unit, function):
+    """KOperation ids for one unit's calls, resolved by name in the image.
 
-    A unit's `load.bc` is compiled against the source image's BTF
-    (`inputs/native.btf`), and the guest resolves each kop call through the BTF
-    the *running* image carries -- `inputs/aot.vmlinux`, whose numbering differs
-    (one kop lives at 53476 there and at 71261 in the source). Binding from
-    `raw/bindings.log` alone is not enough: that file is written with
-    `koperation-ids native.vmlinux native.vmlinux`, so every row is an identity
-    and a package keeps the source ids. The kernel then finds a non-kop
-    descriptor at that id -- 71261 is `kstrdup_quotable_file` in the image --
-    and `bpf_prog_kop_requirements` refuses it with a silent -EFAULT
-    (`kernel/bpf/verifier.c:3224-3233`), which is the -14 load failure.
+    A unit's `load.bc` carries the BTF ids of the table its census frontend
+    compiled against, and the guest resolves each kop call through the BTF the
+    *running* image carries (`inputs/aot.vmlinux`), which numbers them
+    differently. A numeric table keyed on one source BTF is not enough either:
+    `inputs/native.btf` and `inputs/native.vmlinux` number the same operations
+    at 71241 and 58570, and a unit carries whichever its frontend read -- a
+    table from the other one leaves `KOperation has no target image binding or
+    payload: 58686` and the emission dies with code 3 (measured 2026-11-16).
+
+    So the ids are resolved by NAME through the reader the loader uses:
+    `census-unit --bindings` names each of this unit's calls, and
+    `koperation-ids` resolves that name in the image's BTF. Nothing here
+    decodes an instruction or assumes a numbering.
     """
-    from tools.toolchain import path as tool_path
-    output = subprocess.run([str(tool_path('koperation-ids')),
-                             str(tree/'inputs/native.btf'), str(tree/'inputs/aot.vmlinux')],
-                            capture_output=True, text=True, check=True).stdout
-    return {int(line['old_id']): {key: int(value) for key, value in line.items()}
-            for line in csv.DictReader(output.splitlines())}
+    from tools.aot.bind_koperations import target_bindings
+    return target_bindings(unit/'load.bc', function, tree/'inputs/aot.vmlinux',
+                           unit/'target-bindings', census=tree/'compiler/census-unit',
+                           ids=tree/'compiler/koperation-ids')
 
 
 def code(path):
@@ -96,7 +97,7 @@ def transform_commands(tree, kind, script=None):
     return []
 
 
-def candidate(tree, entry, kind, out, bindings, script=None):
+def candidate(tree, entry, kind, out, script=None):
     """Transform one census unit and emit it as the tree's preparation does."""
     folder = Path(entry['object']).parent
     work = out/folder.name
@@ -111,6 +112,10 @@ def candidate(tree, entry, kind, out, bindings, script=None):
     run(work, 'original-facts', [str(tree/'compiler/bpf-codegen'), '--source-invariant-facts='+str(facts),
                                  str(folder/'load.bc')])
     options = ['--aot-pool-namespace='+folder.name, '--source-invariants-from='+str(facts)]
+    # This unit's own calls, resolved by name in the image that will run them
+    # (see image_bindings): one table for every unit is a numbering the units
+    # need not share.
+    bindings = image_bindings(tree, folder, entry['program'])
     if bindings:
         table = work/'bindings.csv'
         with table.open('w', newline='') as stream:
@@ -148,9 +153,8 @@ def main():
     produced = {entry['target']: entry for entry in json.loads((tree/'inputs/prepared/entries.json').read_text())}
     exported = {entry['function']: entry['tier'] for entry in
                 json.loads((tree/'inputs/export/manifest.json').read_text())}
-    bindings = image_bindings(tree)
     baseline = [produced[name] for name in methods]
-    changed = [candidate(tree, entry, args.transform, out/'candidate-units', bindings,
+    changed = [candidate(tree, entry, args.transform, out/'candidate-units',
                          args.script) for entry in baseline]
     prepare_image(baseline, out/'baseline', frame_reader=frames, pack_objects=True)
     prepare_image(changed, out/'candidate', frame_reader=frames, pack_objects=True)

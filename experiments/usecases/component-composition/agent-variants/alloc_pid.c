@@ -1,10 +1,12 @@
 /* An agent-authored variant of alloc_pid, for one process's scope.
  *
- * One change from the image's body: the argument check runs before the two
- * stack arrays are declared and zeroed, so an invalid arg_set_tid_size costs
- * a comparison instead of 16 ints of memset on a path that then fails. The
- * arrays are declared after the check, so the initialisation cannot be
- * hoisted back above it. Every other statement is the image's own text.
+ * One change from the image's body: the common fork path requests no TID
+ * (`arg_set_tid_size` is 0), so the per-level capacity check and the
+ * capability test have nothing to run. The agent splits the walk: when no TID
+ * was requested one loop only reads the maxima, and the full loop with its two
+ * tests stays for the requested-TID case. Every path writes the same
+ * `pid_max`, `i` and `tmp` the image's single loop left behind, and both
+ * branches meet before `idr_preload`.
  */
 
 
@@ -27,13 +29,11 @@ struct pid *alloc_pid(struct pid_namespace *ns, pid_t *arg_set_tid,
 	 * for a process in all nested PID namespaces but arg_set_tid_size must
 	 * never be greater than the current ns->level + 1.
 	 */
-
 	if (arg_set_tid_size > ns->level + 1)
 		return ERR_PTR(-EINVAL);
 
 	int set_tid[MAX_PID_NS_LEVEL + 1] = {};
 	int pid_max[MAX_PID_NS_LEVEL + 1] = {};
-
 
 	/*
 	 * Prep before we take locks:
@@ -60,6 +60,14 @@ struct pid *alloc_pid(struct pid_namespace *ns, pid_t *arg_set_tid,
 	 * This stores found pid_max to make sure the used value is the same should
 	 * later code need it.
 	 */
+	/* The agent's change: the common fork path passes no requested TID, so
+	 * the per-level capacity check and the capability test have nothing to
+	 * run; one loop reads the maxima and the other keeps the checks. */
+	if (!arg_set_tid_size) {
+		for (tmp = ns, i = ns->level; i >= 0; i--, tmp = tmp->parent)
+			pid_max[ns->level - i] = READ_ONCE(tmp->pid_max);
+		goto prepared;
+	}
 	for (tmp = ns, i = ns->level; i >= 0; i--) {
 		pid_max[ns->level - i] = READ_ONCE(tmp->pid_max);
 
@@ -78,6 +86,7 @@ struct pid *alloc_pid(struct pid_namespace *ns, pid_t *arg_set_tid,
 		tmp = tmp->parent;
 	}
 
+prepared:
 	/*
 	 * Prep is done, id allocation goes here:
 	 */
