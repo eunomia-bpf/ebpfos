@@ -219,7 +219,7 @@ def build(source, work, inputs, config, **options):
 
 
 def _build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=False,
-          function_pass=None, pahole=None, native_ir=None, native_only=False):
+          function_pass=None, pahole=None, native_ir=None, native_only=False, objects=()):
     source, work, inputs = (Path(p).resolve() for p in (source, work, inputs))
     work.mkdir(parents=True, exist_ok=True)
     inputs.mkdir(parents=True, exist_ok=True)
@@ -255,6 +255,12 @@ def _build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fal
                KBUILD_BUILD_TIMESTAMP='1970-01-01 00:00:00 +0000',
                KBUILD_BUILD_USER='ebpfos', KBUILD_BUILD_HOST='ebpfos', KBUILD_BUILD_VERSION='1',
                EBPFOS_NATIVE_SOURCE_TREE=str(source), EBPFOS_NATIVE_BUILD_TREE=str(work))
+    if objects:
+        # A focused compile uses exactly the same configuration, LLVM and
+        # frontend/pass recipe as the next Native build. No link or installed
+        # image is touched while an existing measurement reads that pair.
+        subprocess.run([*make, *map(str, objects)], env=env, check=True)
+        return dict(objects=list(map(str, objects)), work=str(work))
     if not link_only:
         # Save the relocatable native input before objtool mutates it, while
         # allowing the original native link to continue without replacement.
@@ -412,11 +418,14 @@ def main():
                         help='retain the full-LTO optimized source used for the native machine code')
     parser.add_argument('--native-only', action='store_true',
                         help='capture the native baseline without an identity AOT relink')
+    parser.add_argument('--object', action='append', default=[],
+                        help='compile a Kbuild target in place without linking or installing images')
     args = parser.parse_args()
     print(json.dumps(build(args.kernel_source, args.work, args.inputs, args.config,
                            jobs=args.jobs, manifest=args.manifest, link_only=args.link_only,
                            function_pass=args.function_pass, pahole=args.pahole,
-                           native_ir=args.native_ir, native_only=args.native_only)))
+                           native_ir=args.native_ir, native_only=args.native_only,
+                           objects=args.object)))
 
 
 if __name__ == '__main__':

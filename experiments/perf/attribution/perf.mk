@@ -5,7 +5,9 @@ PERF_RUN ?= $(shell date -u +%Y%m%dT%H%M%SZ)
 # Compile only the changed translation unit in the one existing Kbuild tree;
 # leave the installed base/image available to current measurement readers.
 perf-m10-verifier-object:
-	$(MAKE) -C $(T)/kernel O=$(T)/build -j$(JOBS) kernel/bpf/verifier.o
+	$(PYTHON) -m tools.aot.build --kernel-source $(T)/kernel --work $(T)/build \
+	 --inputs $(T)/inputs --config $(T)/kernel.config --native-ir $(T)/inputs/linked-ir.bc \
+	 --jobs $(JOBS) --object kernel/bpf/verifier.o
 .PHONY: perf-m10-field-writers
 PERF_FIELD_PASSES ?= function(mem2reg)
 perf-m10-field-writers:
