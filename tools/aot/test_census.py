@@ -854,6 +854,33 @@ define dso_local i64 @promoted(ptr %field, i32 %bits, ptr %state, i64 %x, i64 %y
         subprocess.run(['llvm-extract-18', '--func=promoted', path, '-o', tmp_path/(label+'.root.bc')], check=True)
     subprocess.run(['llvm-diff-18', tmp_path/'promoted.root.bc', tmp_path/'physical.root.bc'], check=True)
 
+    # A source formal owns its type even when an entry-local alias describes
+    # the same pointer with another pointee type, in either debug record order.
+    state_binding = '  call void @llvm.dbg.value(metadata ptr %state, metadata !13, metadata !DIExpression()), !dbg !11\n'
+    alias_binding = '  call void @llvm.dbg.value(metadata ptr %state, metadata !19, metadata !DIExpression()), !dbg !11\n'
+    for local_first in (False, True):
+        alias = tmp_path/('alias-first.ll' if local_first else 'formal-first.ll')
+        alias.write_text(promoted.read_text().replace(state_binding,
+            alias_binding+state_binding if local_first else state_binding+alias_binding)+'''
+!19 = !DILocalVariable(name: "alias", scope: !4, file: !1, line: 1, type: !20)
+!20 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !7, size: 64)
+''')
+        projected_alias = alias.with_suffix('.bc')
+        subprocess.run([build('../aot/census_unit.cpp'), alias, 'promoted', projected_alias], check=True)
+        actual = subprocess.check_output(['llvm-dis-18', projected_alias, '-o', '-'], text=True)
+        scope = re.search(r'!DISubprogram\(name: "promoted".*?type: !([0-9]+)', actual).group(1)
+        types = re.search(r'!'+scope+r' = !DISubroutineType\(types: !([0-9]+)', actual).group(1)
+        arguments = re.search(r'!'+types+r' = !\{([^}]+)\}', actual).group(1).split(',')
+        assert len(arguments) == 7
+        formal_type = re.search(r'!DILocalVariable\(name: "state", arg: 3,.*?type: (![0-9]+)', actual).group(1)
+        assert arguments[3].strip() == formal_type
+        assert re.search(r'!DILocalVariable\(name: "alias", scope:', actual)
+        for label, path in [('source', alias), ('projected', projected_alias)]:
+            subprocess.run(['llvm-extract-18', '--func=promoted', path, '-o',
+                            tmp_path/(alias.stem+'-'+label+'.root.bc')], check=True)
+        subprocess.run(['llvm-diff-18', tmp_path/(alias.stem+'-source.root.bc'),
+                        tmp_path/(alias.stem+'-projected.root.bc')], check=True)
+
     # A retained scalar ksym must regain its original record description
     # after the matching image becomes available, including unwrapped VARs.
     source = tmp_path/'native-record.c'

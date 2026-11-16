@@ -76,6 +76,8 @@ inline bool normalizePrivateParameters(llvm::Function &function,
   auto signature = scope->getType()->getTypeArray();
   if (!signature.size()) return false;
   SmallVector<DILocalVariable *> parameters(function.arg_size(), nullptr);
+  SmallVector<DILocalVariable *> localPointers(function.arg_size(), nullptr);
+  SmallVector<unsigned char> localConflicts(function.arg_size(), 0);
   DenseMap<DILocalVariable *, Argument *> identities;
   bool conflict = false;
   bool entryPrefix = true;
@@ -94,11 +96,18 @@ inline bool normalizePrivateParameters(llvm::Function &function,
     bool localPointer = argument && argument->getType()->isPointerTy() && entryPrefix;
     if (!argument || argument->getParent() != &function || (!variable->getArg() && !localPointer) ||
         variable->getScope() != scope || (expression->getNumElements() && !boolValue)) return;
+    if (!variable->getArg()) {
+      auto index = argument->getArgNo();
+      auto *&previous = localPointers[index];
+      if (previous && previous->getType() != variable->getType()) localConflicts[index] = 1;
+      if (!previous) previous = variable;
+      return;
+    }
     auto [found, inserted] = identities.try_emplace(variable, argument);
     if (!inserted && found->second != argument) conflict = true;
     auto *&previous = parameters[argument->getArgNo()];
     if (previous && previous->getType() != variable->getType()) conflict = true;
-    if (!previous || (!previous->getArg() && variable->getArg())) previous = variable;
+    if (!previous) previous = variable;
   };
   for (Instruction &instruction : instructions(function)) {
     entryPrefix &= instruction.getParent() == &function.getEntryBlock();
@@ -110,6 +119,14 @@ inline bool normalizePrivateParameters(llvm::Function &function,
         observe(value.getVariable(), value.getExpression(), value.getVariableLocationOp(0));
     if (!isa<DbgInfoIntrinsic>(instruction)) entryPrefix = false;
   }
+  // Source formals retain their own roles and descriptions regardless of
+  // local aliases or debug record order. Local evidence fills only IPO's
+  // otherwise undescribed pointer fields.
+  for (unsigned index = 0; index < parameters.size(); ++index)
+    if (!parameters[index]) {
+      if (localConflicts[index]) conflict = true;
+      parameters[index] = localPointers[index];
+    }
   if (conflict) return false;
   auto matches = [&](DIType *type, Type *valueType) {
     return parameterTypeMatches(type, valueType, function.getParent()->getDataLayout());
