@@ -1985,3 +1985,41 @@ Limits: diagnosed on one object; the shared cause is inferred from the
 identical diagnostic across 1,668 entries, not from disassembling each. This
 section records the mechanism and the evidence, not a patch. The count stays
 0 recovered until a census runs on the current base.
+
+### The batch-000 replay: 3 loads to 2,016 rows, and a kernel NULL deref on the way
+
+Two independent defects hid behind the 31,258 `incomplete` rows of census 846, and a third one was in the kernel.
+
+**One: a per-in-flight-load figure replaced a measured one.** `5d5c7c2f4b` raised the divisor at `runtime/aot/image_export.c` from `d26cfa4daa`'s measured 1536 MiB to 3072 without a measurement. A 6144 MiB guest reports 6143 MiB of MemTotal, so `6143/3072 = 1` worker, and every one of 846's seventeen batches printed `export load workers: 1` and attempted between 1 and 72 of its 2,016 planned loads. Restoring 1536 gives `6143/1536 = 3`, and the cap moved into `export_workers()` (`image_export.c:469`) with five asserts in `test_image_export_workers.c:97-105`.
+
+**Two: the driver's five-second drain cutoff.** The driver 846 ran was built at 11:09, before `de910c01ac` (19:43) stopped a reaped worker's slot from expiring while it released verifier state. Both defects were live in 846.
+
+Replaying 846's batch-000 on the repaired driver, at the census's own 6144 MiB / 4 requested / 60 CPU-s (`verified-batch-control`, job 859), **began 247 loads and completed 225** — against 846's 3 — with three `AOT load begin` lines concurrent on the console. The worker fix is confirmed in a real guest, not only in the C harness.
+
+That replay then died, and the reason was not a timeout. The guest panicked:
+
+```
+BUG: kernel NULL pointer dereference, address: 0000000000000040
+#PF: supervisor read access in kernel mode   CR2: 0000000000000040
+RIP: 0010:lower_kop_proof_regions+0x52b/0x6e0
+Call Trace: bpf_check -> bpf_prog_load -> __sys_bpf
+```
+
+Disassembling the guest's own `native.vmlinux` at `ffffffff8135c79b` (symbol `ffffffff8135c270` plus 0x52b) gives `mov 0x140(%r13),%rsi` then `movzwl 0x40(%rsi),%esi`, with `rsi = 0`. `CR2` is 0x40 rather than 0x140, so the base register held a valid descriptor and the **loaded** pointer was NULL: `desc->kop`. The offset identifies the read as `kop->proof_helper_preserve_mask` (`verifier.c:5842`), reached because `bpf_add_kfunc_call` had reallocated and sorted the descriptor table, leaving the earlier `desc` stale (`verifier.c:5711`). The same function already guarded this at 3238 with `if (!desc || !desc->kop) return -EFAULT;`, and its comment records the identical `NULL+0x28` panic from an earlier round.
+
+Isolated probes did not reproduce it (`object-0_79.o` alone verified; `0_790`+`0_79` at two workers clean; `0_779.o` alone budget-stopped), which is what a stale-pointer defect looks like: it needs the inbound set large enough to grow the table while a load is in flight.
+
+KOPS owned the fix (`035a7de1187`: the guard plus a snapshot of the immutable `kop` and `flags` before any table growth) and rebuilt Native. Its replay of the same batch-000 on the repaired kernel (job 867) returned:
+
+| tier | rows |
+| --- | --- |
+| verified | 1,234 |
+| rejected | 634 |
+| budget_exceeded | 55 |
+| incomplete (`load worker ended during this load (signal 9)`) | 56 |
+| load_infrastructure (`ldimm64` symbol miss) | 37 |
+| **planned / load rows / missing** | **2,016 / 2,016 / 0** |
+
+Sixteen kernel Oops: none. The guest reached `RT_COMPONENT_COMPLETE`. A batch that had produced one verified row now produces 1,234, and every planned load has a verdict row.
+
+This is one batch, not the census. The 43 `signal 9` incompletes are the guest OOM killer's, and the 26 recorded OOM events with them; the published isolation count still waits for all seventeen batches on one tree.
