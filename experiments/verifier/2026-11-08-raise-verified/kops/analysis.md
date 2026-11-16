@@ -4606,3 +4606,14 @@ remain authoritative in either record order. Source a63d40fc7e adds both
 orders and LLVM instruction comparisons to the same existing packaging test
 node. 860's host portion is pending at this publication; the joined table
 above records the completed collection step, not its eventual host verdict.
+
+860 completes successfully at 21:21:52 UTC. Its source a63d40fc7e refreshes
+shared tools in 30 seconds and passes the existing packaging host node in
+80.56 seconds (82-second step). Both formal/local record orders preserve the
+formal's pointee type and physical parameter slot while retaining local
+variables and unchanged LLVM instructions. Peak process-tree PSS is
+1,812,046,848 bytes within the actual 4 GiB budget. This closes the followup
+metadata priority test; it adds no KVM execution or definition verdict to the
+already published 857/858 table. No further guest replay is required by this
+metadata-only priority correction. Native39f and the sole prepared tree stay
+available for the owner's next census.
