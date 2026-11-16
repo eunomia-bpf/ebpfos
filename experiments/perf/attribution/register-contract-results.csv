@@ -23,3 +23,8 @@ job,revision,configuration,stage,outcome,export_rc,native_rc,jit_rc,input_patter
 1171,b9dfe0fe7a,04-isolation,m10-driver-candidate,passed_normal_verification_both_images_309_instructions,0,,,,/workspaces/store/trees/edit-loop-native/raw/steps-20261116-m10-driver-candidate
 1172,b9dfe0fe7a,04-isolation,m10-process-source-scope,minus13_nullable_entry_read_instruction_3_both_images,0,,,,/workspaces/store/trees/edit-loop-native/raw/steps-20261116-m10-process-source-scope
 1173,7728496670,04-isolation,m10-mixed-guarded-source-uses,passed_host_test_nullable_entry_read_then_minus13_stack_index_instruction_99_both_images,0,,,,/workspaces/store/trees/edit-loop-native/raw/steps-m10-process-mixed-source
+1174,b05024400c,04-isolation,m10-static-trampoline,failed_host_fixture_expected_entries_json_no_guest_load,,,,,/workspaces/store/trees/edit-loop-native/raw/steps-m10-static-trampoline
+1175,b8d487160d,04-isolation,m10-static-trampoline,passed_normal_verification_two_physical_arities_both_images_9_processed_instructions,0,,,,/workspaces/store/trees/edit-loop-native/raw/steps-m10-static-trampoline-files
+1176,b8d487160d,04-isolation,m10-driver-version-producer,preparation_complete_unchanged_release_candidate_returns1,,,,,/workspaces/store/trees/edit-loop-native/raw/steps-m10-driver-version-producer
+1177,c95d96aaaa,04-isolation,m10-retained-driver-producer,prepared_exact_retained_candidate_through_original_scope_adapter,,,,,/workspaces/store/trees/edit-loop-native/raw/steps-m10-driver-retained-producer
+1178,5bcd38bf3b,04-isolation,m10-published-driver-candidate,passed_normal_verification_actual_published_candidate_both_images_309_processed_instructions,0,,,,/workspaces/store/trees/edit-loop-native/raw/steps-m10-driver-published-normal

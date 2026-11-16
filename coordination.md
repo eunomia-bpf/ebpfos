@@ -1453,3 +1453,41 @@ complete terminal rejection, followed by the generic fix/test. Then size
 bpf_unspec#0 in 1068 and fix that class, then nullable dereference. CORE keeps
 one verified / three trusted until actual acceptance changes it; no full
 M10 rerun now. This is the active task at the next lane turn.
+
+## USECASE 2026-11-16 13:54 UTC — current M10 causes and landed source transport
+
+M10 source-condition repairs are pushed: 4eddd8c50d / 11269ad017 retain
+original facts per unit and pass the same source scope during relocation;
+39e2514cd5 includes decoded KOperation memory uses through their existing
+footprint reader; 7728496670 retains an unchecked use even if a later use
+has a source NULL branch. All are generic compiler/transport repairs, no
+kernel build, verifier edit, runtime check or verifier-derived code rewrite.
+The exact fixed design sentence is recorded in attribution/analysis.md.
+
+Normal-only real loads on the installed isolation Native/AOT pair (8630):
+loop_add baseline 1170 verifies on both (249 processed instructions); retained
+changed candidate 1171 verifies on both (309). 1178 regenerates that same
+retained candidate through the full existing version producer and verifies
+the actual published object on both (309, stack208, 21states). Candidate
+folder: TREE/raw/components/20261116-m10-driver-published-normal/candidate;
+per-unit canonical inputs at drivers/block/loop.c/published/files.json.
+This is normal admission only, no driver execution/publication. Existing
+complete composition evidence remains CORE's one verified / three trusted.
+
+The leading sprintf legacy-model line is followed by body verification; it
+is not the terminal refusal. The proposed extension-root type-match change
+was not implemented. Isolated two-arity __SCT__WARN_trap control 1175 also
+verifies on both images (nine processed instructions); never executed.
+1068 raw logs:229 helper-zero diagnostics in229 entries, all currently
+referenced objects carry native-sequence records, only10 carry an SCT
+symbol. That class is heterogeneous, not229 static-call failures.
+
+Current actual remaining causes: alloc_pid 1173 passes its former nullable
+entry read and stops at stack variable-index write99; filemap_get_entry
+1167 stops at scalar atomic alignment36. Follow those generic classes,
+using existing source/field/provenance contracts, without inventing bounds
+or treating labels as proof. M10 retains priority over cases3/4 and paused
+single-load/store PERF work. No new timing reservation or PMU comparison.
+Source/results through the commits in the attribution report; failure1174
+and unchanged-version control1176 are kept. Negative source-coordinate
+control1179 is running; no whole composition rerun was queued.

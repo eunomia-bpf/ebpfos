@@ -1281,3 +1281,38 @@ stack depth 336, kernel verification 4,769 / 5,975 us. This fixes the observed
 nullable-entry class without claiming complete process-component admission.
 The remaining stack-index and filemap atomic-alignment classes are recorded
 as the current blockers. No process workload timing or live publication ran.
+
+The static-trampoline control is now isolated from callers' native-sequence
+records. Existing compiler fixed-arity preparation handles two calls to
+__SCT__WARN_trap, at two and three physical arguments, in one program. Job
+1174 failed in host fixture setup because runtime transaction preparation
+writes files.json, not entries.json; it reached no guest load. f55b3f4775
+uses that existing file map directly. Job 1175's focused guest test passes
+in 4.78 seconds: both Native and the eBPFOS image verify normally, processing
+nine instructions, stack zero, one state, with kernel times 606 / 569 us.
+The trampoline is not executed. This establishes current direct trampoline
+import preparation, not verification of the unrelated native-sequence
+records behind the historical helper-zero diagnostic.
+
+The full version producer is also tested through its actual published object.
+Job 1176 successfully prepares both sides from v7.1.8, then returns one
+because the selected release definition equals the current definition;
+there is no distinct candidate in that control. No code was changed to turn
+that result into a positive version comparison. Job 1177 instead reuses
+CORE's exact retained changed definition as the existing --agent-source
+input, and completes in 21 seconds. The candidate's original unit is compiled
+through the canonical adapter; original facts and both emission commands
+are retained. Each published unit now has its own canonical files.json,
+using the objects already selected by the version producer.
+
+Job 1178 takes that complete producer path and loads its actual published
+candidate without another re-emission. Preparation takes 22 seconds, the two
+normal-only guest loads eight seconds. Both verify, processing 309
+instructions, stack 208, 21 states, with kernel times 13,700 / 15,460 us.
+Inputs and outputs remain at raw/components/20261116-m10-driver-published-normal
+and raw/attribution/20261116-m10-driver-published-normal. This demonstrates
+that original-source conditions survive frontend preparation, candidate
+emission, target relocation, pool publication and normal loading. It does
+not execute the driver or republish the composed transaction. CORE has the
+published package path and keeps the previous full-transaction status until
+its planned rerun.
