@@ -3,7 +3,9 @@ import gzip
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
+import threading
 import time
 
 
@@ -92,6 +94,14 @@ def contention_metrics(output):
                                final_window_sample_readable=finish is last))
     result['host_vcpu_scheduler_deltas'] = delays
     result['host_vcpu_runqueue_wait_ms'] = sum(row['runqueue_wait_ns'] for row in delays)/1e6 if delays else None
+    scheduler = output/'host-scheduler.json'
+    if scheduler.is_file():
+        trace = json.loads(scheduler.read_text())
+        result['host_scheduler_trace'] = dict(pins=trace['pins'], markers=trace['markers'],
+            trace_statistics=trace['trace_statistics'], complete_intervals=len(trace['intervals']),
+            max_off_cpu_us=max((row['off_cpu_us'] for row in trace['intervals']), default=None),
+            max_runnable_wait_us=max((row['runnable_wait_us'] for row in trace['intervals']
+                                     if row['runnable_wait_us'] is not None), default=None))
     return result
 
 
@@ -111,4 +121,178 @@ def observe_host(output, pinned, started, stop):
                 break
             stop.wait(1)
             index += 1
+
+
+class HostSchedulingTrace:
+    """Optional host event diagnostic, in one independent tracefs instance.
+
+    Fork ancestry and task renames identify the guest's vCPU threads even
+    when tracefs and QMP expose different PID namespaces. No host root tracer
+    setting, task name, affinity or scheduling policy is changed.
+    """
+    def __init__(self, output, cpus):
+        self.output, self.cpus = Path(output), tuple(cpus)
+        self.root = Path('/sys/kernel/tracing/instances/ebpfos-usecase')
+        self.stop = threading.Event()
+        self.error = None
+        self.reader = None
+
+    def _write(self, name, text):
+        (self.root/name).write_text(str(text)+'\n')
+
+    def mark(self, text):
+        self._write('trace_marker', text)
+
+    @staticmethod
+    def _copy_available(fd, stream):
+        while True:
+            try:
+                data = os.read(fd, 65536)
+            except BlockingIOError:
+                return
+            if not data:
+                return
+            stream.write(data)
+
+    def _read(self):
+        try:
+            with gzip.open(self.output/'host-scheduler.trace.gz', 'wb', compresslevel=1) as stream:
+                while True:
+                    self._copy_available(self.fd, stream)
+                    if self.stop.wait(.05):
+                        self._copy_available(self.fd, stream)
+                        return
+        except Exception as error:
+            self.error = repr(error)
+
+    def __enter__(self):
+        from tools.common import file_lock
+        self.lock = file_lock(Path('/workspaces/.agent-state/ebpfos-lanes/USECASE/host-trace.lock'))
+        self.lock.__enter__()
+        try:
+            self.root.mkdir(exist_ok=True)
+            self._write('tracing_on', 0)
+            # An interrupted previous diagnostic may leave unread events.
+            # Retain them before changing this instance's clock or buffer.
+            self.fd = os.open(self.root/'trace_pipe', os.O_RDONLY | os.O_NONBLOCK)
+            with gzip.open(self.output/'host-scheduler-preexisting.trace.gz', 'wb') as stream:
+                self._copy_available(self.fd, stream)
+            self._write('events/enable', 0)
+            self._write('current_tracer', 'nop')
+            self._write('trace_options', 'context-info')
+            self._write('trace_clock', 'mono')
+            self._write('buffer_size_kb', 1024)
+            for event, field in (('sched/sched_switch', 'common_cpu'),
+                                 ('sched/sched_wakeup', 'target_cpu')):
+                self._write('events/'+event+'/filter',
+                            ' || '.join(f'{field} == {cpu}' for cpu in self.cpus))
+            for event in ('sched/sched_switch', 'sched/sched_wakeup',
+                          'sched/sched_process_fork', 'task/task_rename'):
+                self._write('events/'+event+'/enable', 1)
+            self._write('tracing_on', 1)
+            self.reader = threading.Thread(target=self._read)
+            self.reader.start()
+            self.mark('ebpfos_host_root')
+            return self
+        except Exception:
+            self.__exit__(None, None, None)
+            raise
+
+    def pins(self, pinned):
+        rows = [dict(pin, comm=(Path('/proc')/str(pin['tid'])/'comm').read_text().strip())
+                for pin in pinned]
+        (self.output/'host-scheduler-pins.json').write_text(json.dumps(rows, indent=2)+'\n')
+        self.mark('ebpfos_host_pins')
+
+    def __exit__(self, *_):
+        try:
+            if self.root.exists():
+                self._write('tracing_on', 0)
+            self.stop.set()
+            if self.reader is not None:
+                self.reader.join()
+            if hasattr(self, 'fd'):
+                os.close(self.fd)
+            if self.root.exists():
+                with gzip.open(self.output/'host-scheduler.trace-stats.gz', 'wt') as stream:
+                    for stats in sorted((self.root/'per_cpu').glob('cpu*/stats')):
+                        stream.write(str(stats)+'\n'+stats.read_text())
+                self._write('events/enable', 0)
+            (self.output/'host-scheduler-capture.json').write_text(json.dumps(dict(
+                instance=str(self.root), cpus=self.cpus, reader_error=self.error,
+                scope='optional host scheduling diagnostic; host receipt markers bound its window'),
+                indent=2)+'\n')
+        finally:
+            self.lock.__exit__(None, None, None)
+
+
+def host_scheduler_metrics(output):
+    """Retain individual off-CPU intervals, without subtracting them from latency."""
+    from runtime.measure.native_trace import events, trace_statistics
+    output = Path(output)
+    path = output/'host-scheduler.trace.gz'
+    pins = json.loads((output/'host-scheduler-pins.json').read_text())
+    root, edges, names, markers = None, [], {}, {}
+    for row in events(path):
+        detail = row['detail']
+        if detail == 'ebpfos_host_root':
+            root = row['pid']
+        elif detail in ('ebpfos_guest_START', 'ebpfos_guest_END'):
+            markers[detail] = row['monotonic_ns']
+        elif row['event'] == 'sched_process_fork':
+            found = re.search(r'\bpid=(\d+).*\bchild_pid=(\d+)', detail)
+            if found:
+                edges.append(tuple(map(int, found.groups())))
+        elif row['event'] == 'task_rename':
+            found = re.search(r'\bpid=(\d+).*\bnewcomm=(.*?) oom_score_adj=', detail)
+            if found:
+                names[int(found[1])] = found[2]
+    family = {root} if root is not None else set()
+    children = {}
+    for parent, child in edges:
+        children.setdefault(parent, []).append(child)
+    pending = list(family)
+    for parent in pending:
+        for child in children.get(parent, ()):
+            if child not in family:
+                family.add(child); pending.append(child)
+    matched = []
+    for pin in pins:
+        candidates = sorted(pid for pid in family if names.get(pid) == pin['comm'])
+        matched.append(dict(pin, host_tids=candidates))
+    # A name is used only within the observed launch ancestry. Ambiguous or
+    # missing identities remain unresolved, never another guest's intervals.
+    tids = {row['host_tids'][0]: row['vcpu'] for row in matched if len(row['host_tids']) == 1}
+    start, end = (markers.get('ebpfos_guest_'+name) for name in ('START', 'END'))
+    inactive, intervals = {}, []
+    for row in events(path, event_names={'sched_switch', 'sched_wakeup'}):
+        now, detail = row['monotonic_ns'], row['detail']
+        if start is None or end is None or now < start or now > end:
+            continue
+        if row['event'] == 'sched_wakeup':
+            found = re.search(r'\bpid=(\d+)', detail)
+            if found and int(found[1]) in inactive:
+                inactive[int(found[1])].setdefault('runnable_ns', now)
+        else:
+            found = re.search(r'prev_pid=(\d+).*prev_state=(\S+).*next_comm=(.*?) next_pid=(\d+)', detail)
+            if found is None:
+                continue
+            previous, state, following_comm, following = found.groups()
+            previous, following = int(previous), int(following)
+            if previous in tids:
+                inactive[previous] = dict(out_ns=now, state=state, cpu=row['cpu'],
+                    following_comm=following_comm, following_pid=following)
+                if state.startswith('R'):
+                    inactive[previous]['runnable_ns'] = now
+            if following in inactive:
+                old = inactive.pop(following)
+                intervals.append(dict(vcpu=tids[following], host_tid=following, **old,
+                    in_ns=now, in_cpu=row['cpu'], off_cpu_us=(now-old['out_ns'])/1000,
+                    runnable_wait_us=(now-old['runnable_ns'])/1000 if 'runnable_ns' in old else None))
+    result = dict(root_host_tid=root, pins=matched, markers=markers,
+        trace_statistics=trace_statistics(path), intervals=intervals,
+        incomplete_intervals=[dict(host_tid=tid, **row) for tid,row in inactive.items()],
+        scope='complete host switch-out/in intervals within host receipt markers; guest epochs are separate; no causal subtraction')
+    (output/'host-scheduler.json').write_text(json.dumps(result, indent=2)+'\n')
+    return result
 

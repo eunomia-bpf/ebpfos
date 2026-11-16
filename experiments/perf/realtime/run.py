@@ -17,6 +17,7 @@ import sys
 import tempfile
 import threading
 import time
+from contextlib import ExitStack
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
@@ -25,7 +26,8 @@ from experiments.perf.attribution.run import record_inputs
 from tools.kvm_guest import guest
 from tools.kvm_guest.memory import pin_vcpus
 from tools.kvm_guest.rip_sampler import sample_rips, symbolize
-from runtime.measure.host_contention import host_snapshot, cpu_counters, contention_metrics, observe_host
+from runtime.measure.host_contention import (host_snapshot, cpu_counters, contention_metrics,
+    observe_host, HostSchedulingTrace, host_scheduler_metrics)
 from runtime.measure.native_trace import capture_start, capture_end, captured_path, wakeup_context
 
 HERE = Path(__file__).resolve().parent
@@ -95,7 +97,8 @@ def cyclic_result(text):
     return json.loads(normalized, parse_constant=lambda value: None)
 
 
-def execute(tree, output, image, config, seconds, files, script, sampled=False, timeout_seconds=None):
+def execute(tree, output, image, config, seconds, files, script, sampled=False, timeout_seconds=None,
+            host_scheduler_trace=False):
     """One guest, input recorder and CPU-pinning path for both control programs."""
     output.mkdir(parents=True, exist_ok=True)
     for marker, name in (('START', 'start'), ('END', 'end')):
@@ -114,17 +117,24 @@ def execute(tree, output, image, config, seconds, files, script, sampled=False, 
     stop, started = threading.Event(), threading.Event()
     rips, pinned = [], []
     serial = bytearray()
-    with tempfile.TemporaryDirectory(prefix='realtime-', dir='/var/tmp') as scratch:
+    scheduler = HostSchedulingTrace(output, config['host_cpus']) if host_scheduler_trace else None
+    with tempfile.TemporaryDirectory(prefix='realtime-', dir='/var/tmp') as scratch, ExitStack() as captures:
         qmp = Path(scratch)/'qmp.sock'
 
         def serial_callback(process, data):
             if not pinned:
                 pinned.extend(pin_vcpus(qmp, config['host_cpus']))
                 (output/'pinning.json').write_text(json.dumps(pinned, indent=2)+'\n')
+                if scheduler:
+                    scheduler.pins(pinned)
             serial.extend(data)
-            if b'CASE_REALTIME_START' in serial:
+            if b'CASE_REALTIME_START' in serial and not started.is_set():
+                if scheduler:
+                    scheduler.mark('ebpfos_guest_START')
                 started.set()
-            if b'CASE_REALTIME_END' in serial:
+            if b'CASE_REALTIME_END' in serial and not stop.is_set():
+                if scheduler:
+                    scheduler.mark('ebpfos_guest_END')
                 stop.set()
             del serial[:-256]
 
@@ -137,6 +147,8 @@ def execute(tree, output, image, config, seconds, files, script, sampled=False, 
 
         worker = threading.Thread(target=sample) if sampled else None
         observer = threading.Thread(target=observe_host, args=(output, pinned, started, stop))
+        if scheduler:
+            captures.enter_context(scheduler)
         observer.start()
         if worker:
             worker.start()
@@ -151,11 +163,14 @@ def execute(tree, output, image, config, seconds, files, script, sampled=False, 
             if worker:
                 worker.join()
             observer.join()
+    if scheduler:
+        host_scheduler_metrics(output)
     (output/'contention.json').write_text(json.dumps(contention_metrics(output), indent=2)+'\n')
     return rips
 
 
-def collect(tree, applications, output, image, config, seconds, sampled=False, tools_only=False, postgres_integrity=False, traced=False):
+def collect(tree, applications, output, image, config, seconds, sampled=False, tools_only=False, postgres_integrity=False, traced=False,
+            host_scheduler_trace=False):
     output.mkdir(parents=True, exist_ok=True)
     files = {} if tools_only else application_files(applications, ('database',), 'postgres',
                                 postgres_tools=('pg_amcheck',) if postgres_integrity else ())
@@ -165,7 +180,7 @@ def collect(tree, applications, output, image, config, seconds, sampled=False, t
         files['usr/local/bin/'+name] = binary
     script = launch(config, seconds, tools_only, postgres_integrity, traced)
     rips = execute(tree, output, image, config, seconds, files, script, sampled,
-                   timeout_seconds=30 if tools_only else None)
+                   timeout_seconds=30 if tools_only else None, host_scheduler_trace=host_scheduler_trace)
     run = output/'run'
     for name in ('cyclic', 'stress'):
         if read(run, name+'.rc').strip() != '0':
@@ -174,7 +189,8 @@ def collect(tree, applications, output, image, config, seconds, sampled=False, t
     scale = .001 if result['resolution_in_ns'] else 1
     threads = list(result['thread'].values())
     averages = [row['avg']*scale if row['avg'] is not None else None for row in threads]
-    metrics = dict(image=image, sampled=sampled, tools_only=tools_only, requested_duration_seconds=seconds,
+    metrics = dict(image=image, sampled=sampled, tools_only=tools_only,
+                   host_scheduler_instrumented=host_scheduler_trace, requested_duration_seconds=seconds,
                    max_latency_us=max(row['max'] for row in threads)*scale,
                    min_cycles=min(row['cycles'] for row in threads),
                    avg_latency_us=statistics.mean(averages) if all(value is not None for value in averages) else None,
@@ -252,7 +268,7 @@ def ros2_metrics(output, image):
     return metrics
 
 
-def collect_ros2(tree, applications, output, image, config, interference=False):
+def collect_ros2(tree, applications, output, image, config, interference=False, host_scheduler_trace=False):
     output.mkdir(parents=True, exist_ok=True)
     files = ros2_runtime_files(applications)
     if interference:
@@ -323,7 +339,8 @@ echo $? > /output/stress.rc
 '''+finish
         script = script.replace(' echo CASE_REALTIME_START', load+'\n echo CASE_REALTIME_START')
         script = script.replace(' echo CASE_REALTIME_END', end+'\n echo CASE_REALTIME_END')
-    execute(tree, output, image, config, 2, files, script, timeout_seconds=90)
+    execute(tree, output, image, config, 2, files, script, timeout_seconds=90,
+            host_scheduler_trace=host_scheduler_trace)
     metrics = ros2_metrics(output, image)
     metrics['contention'] = json.loads((output/'contention.json').read_text())
     (output/'metrics.json').write_text(json.dumps(metrics, indent=2)+'\n')
@@ -376,6 +393,8 @@ def main():
     parser.add_argument('--run', required=True)
     parser.add_argument('--pilot-image', choices=('native', 'aot'), default='native')
     parser.add_argument('--pilot-sample', action='store_true')
+    parser.add_argument('--host-scheduler-trace', action='store_true',
+                        help='optional host tracefs scheduling diagnostic; timings include its overhead')
     parser.add_argument('--report-output', type=Path)
     parser.add_argument('phase', choices=('pilot', 'contention-pilot', 'contention-report', 'tools-pilot', 'integrity-pilot', 'ros2-pilot', 'ros2-load-pilot', 'ros2-report', 'pairs', 'attribute', 'trace', 'trace-report', 'report'))
     args = parser.parse_args()
@@ -404,17 +423,19 @@ def main():
 echo CASE_REALTIME_START > /dev/console
 /bin/busybox sleep 2
 echo CASE_REALTIME_END > /dev/console
-''', timeout_seconds=90)
+''', timeout_seconds=90, host_scheduler_trace=args.host_scheduler_trace)
         print((output/'contention.json').read_text())
         return
     if args.phase in ('ros2-pilot', 'ros2-load-pilot'):
         print(json.dumps(collect_ros2(args.tree, args.applications, raw/('pilot-'+args.pilot_image), args.pilot_image, config,
-                                     interference=args.phase == 'ros2-load-pilot')))
+                                     interference=args.phase == 'ros2-load-pilot',
+                                     host_scheduler_trace=args.host_scheduler_trace)))
         return
     if args.phase in ('pilot', 'tools-pilot', 'integrity-pilot'):
         print(json.dumps(collect(args.tree, args.applications, raw/('pilot-'+args.pilot_image), args.pilot_image, config, 2,
                                  sampled=args.pilot_sample, tools_only=args.phase == 'tools-pilot',
-                                 postgres_integrity=args.phase == 'integrity-pilot')))
+                                 postgres_integrity=args.phase == 'integrity-pilot',
+                                 host_scheduler_trace=args.host_scheduler_trace)))
         return
     rows = []
     for cycle in range(config['pairs'] if args.phase == 'pairs' else 1):
@@ -423,7 +444,7 @@ echo CASE_REALTIME_END > /dev/console
         for image in arms:
             pair[image] = collect(args.tree, args.applications, raw/f'{cycle:02d}-{image}',
                                   image, config, config['duration_seconds'], args.phase == 'attribute',
-                                  traced=args.phase == 'trace')
+                                  traced=args.phase == 'trace', host_scheduler_trace=args.host_scheduler_trace)
         rows.append(dict(cycle=cycle, native_max_us=pair['native']['max_latency_us'],
                          aot_max_us=pair['aot']['max_latency_us'],
                          gap_us=pair['aot']['max_latency_us']-pair['native']['max_latency_us'],
@@ -436,7 +457,8 @@ echo CASE_REALTIME_END > /dev/console
         with (raw/'pairs.csv').open('w', newline='') as stream:
             writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator='\n')
             writer.writeheader(); writer.writerows(rows)
-    summary = dict(pairs=len(rows), instrumented=args.phase in ('attribute', 'trace'),
+    summary = dict(pairs=len(rows), instrumented=args.phase in ('attribute', 'trace') or args.host_scheduler_trace,
+                   host_scheduler_instrumented=args.host_scheduler_trace,
                    median_paired_max_ratio=statistics.median(row['ratio'] for row in rows),
                    median_paired_gap_us=statistics.median(row['gap_us'] for row in rows),
                    median_postgres_cost_ratio=statistics.median(row['postgres_cost_ratio'] for row in rows),
