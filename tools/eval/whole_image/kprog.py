@@ -464,32 +464,45 @@ def formal_check(tree, targets, output, jobs):
         inputs = [path, lean, *(build/(dependency.replace('.', '/')+'.olean')
                               for dependency in graph[name])]
         if obj.is_file() and all(obj.stat().st_mtime >= dependency.stat().st_mtime for dependency in inputs):
-            return dict(module=name, status='retained', seconds=0)
+            return dict(module=name, status='retained', seconds=0, returncode=0)
         begun = time.monotonic()
         command = [str(lean), '-j', str(max(1, jobs//workers)), '-o', str(obj), str(path)]
         (output/(name+'.json')).write_text(json.dumps(command)+'\n')
         with unit_memory_slot(memory/name.replace('.', '_'), 'lean'):
             with (output/(name+'.log')).open('wb') as stream:
-                profiled_run(command, cwd=source, stdout=stream, stderr=subprocess.STDOUT,
-                             env={**os.environ, 'LEAN_PATH':str(build)}, check=True)
-        return dict(module=name, status='checked', seconds=round(time.monotonic()-begun, 3))
-    pending, done, active, results = set(graph), set(), {}, []
+                result = profiled_run(command, cwd=source, stdout=stream, stderr=subprocess.STDOUT,
+                                      env={**os.environ, 'LEAN_PATH':str(build), 'MALLOC_ARENA_MAX':'2'})
+        return dict(module=name, status='checked' if result.returncode == 0 else 'failed',
+                    seconds=round(time.monotonic()-begun, 3), returncode=result.returncode)
+    pending, done, failed, active, results = set(graph), set(), set(), {}, []
     with ThreadPoolExecutor(max_workers=workers) as pool:
         while pending or active:
+            while blocked := sorted(name for name in pending if graph[name] & failed):
+                for name in blocked:
+                    results.append(dict(module=name, status='dependency_failed', seconds=0, returncode=''))
+                    failed.add(name)
+                    pending.remove(name)
             for name in sorted(pending):
                 if graph[name] <= done and len(active) < workers:
                     active[pool.submit(compile_module, name)] = name
             pending.difference_update(active.values())
             if not active:
-                raise RuntimeError('upstream formal imports have a cycle')
+                if pending:
+                    raise RuntimeError('upstream formal imports have a cycle')
+                break
             finished, _ = wait(active, return_when=FIRST_COMPLETED)
             for future in finished:
-                results.append(future.result())
-                done.add(active.pop(future))
+                result = future.result()
+                results.append(result)
+                name = active.pop(future)
+                (done if result['status'] in ('checked', 'retained') else failed).add(name)
     write_tiers(output/'modules.csv', sorted(results, key=lambda row: row['module']),
-                fieldnames=['module','status','seconds'])
+                fieldnames=['module','status','seconds','returncode'])
     print(json.dumps(dict(targets=targets, modules=len(results), workers=workers,
+                          statuses=dict(Counter(row['status'] for row in results)),
                           scope='upstream Lean model theorems; concrete record binding and ISA fidelity remain separate')), flush=True)
+    if failed:
+        raise RuntimeError('upstream formal modules failed; see '+str(output/'modules.csv'))
 
 
 def main():
