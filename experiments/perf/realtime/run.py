@@ -10,6 +10,7 @@ import gzip
 import json
 import os
 import re
+import resource
 from pathlib import Path
 import statistics
 import subprocess
@@ -423,10 +424,22 @@ def main():
         print(json.dumps(dict(pins=result['pins'], complete_intervals=len(result['intervals']))))
         return
     if args.phase == 'trace-report':
+        started = time.monotonic()
+        usage = [resource.getrusage(kind) for kind in (resource.RUSAGE_SELF, resource.RUSAGE_CHILDREN)]
         result = wakeup_context(captured_path((args.report_input or raw/('00-'+args.pilot_image))/'run', 'latency'),
                                'cyclictest', priority=99-config['priority'])
+        finished = time.monotonic()
+        final_usage = [resource.getrusage(kind) for kind in (resource.RUSAGE_SELF, resource.RUSAGE_CHILDREN)]
         if args.report_output:
             args.report_output.write_text(json.dumps(result, indent=2)+'\n')
+            args.report_output.with_suffix('.timing.json').write_text(json.dumps(dict(
+                wall_seconds=finished-started,
+                self_cpu_seconds=sum((getattr(final_usage[0], key)-getattr(usage[0], key))
+                                     for key in ('ru_utime', 'ru_stime')),
+                worker_cpu_seconds=sum((getattr(final_usage[1], key)-getattr(usage[1], key))
+                                       for key in ('ru_utime', 'ru_stime')),
+                scope='retained event decoding and global correlation; excludes result serialization'),
+                indent=2)+'\n')
         print(json.dumps(result))
         return
     os.sched_setaffinity(0, set(config['host_cpus']))

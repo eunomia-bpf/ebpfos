@@ -4,6 +4,7 @@ import heapq
 import io
 import itertools
 import json
+import multiprocessing
 import re
 import shlex
 from contextlib import ExitStack, contextmanager
@@ -13,6 +14,7 @@ EVENT_LINE = re.compile(
     r'\[(?P<cpu>\d+)\]\s+\S+\s+'
     r'(?P<seconds>\d+)\.(?P<fraction>\d+):\s+'
     r'(?P<event>[^: ]+):\s*(?P<detail>.*)$')
+DETAIL_FIELDS = re.compile(r'(\w+)=([^\s]+)')
 
 
 def capture_start(event_names, *, filters=None, stack_events=(), buffer_kb=4096,
@@ -137,7 +139,48 @@ def trace_statistics(path):
                 for key in ('overrun', 'commit overrun', 'dropped events', 'read events')})
 
 
-def events(path, *, event_names=None):
+def _decode_part(source, event_names, decode_fields, sender):
+    """Decode one independent gzip stream; send bounded batches, not files."""
+    try:
+        batch = []
+        for row in events(source, event_names=event_names, decode_fields=decode_fields):
+            batch.append((row['monotonic_ns'], row['line'], row['comm'], row['pid'],
+                          row['cpu'], row['event'], row['detail'], row.get('_fields')))
+            if len(batch) == 512:
+                sender.send(('rows', batch)); batch = []
+        if batch:
+            sender.send(('rows', batch))
+        sender.send(('done', None))
+    except (BrokenPipeError, ConnectionResetError):
+        pass  # The consumer closed; no output or source file is removed.
+    except Exception as error:
+        try:
+            sender.send(('error', repr(error)))
+        except OSError:
+            pass
+    finally:
+        sender.close()
+
+
+def _part_records(receiver, source, decode_fields):
+    while True:
+        try:
+            kind, payload = receiver.recv()
+        except EOFError as error:
+            raise RuntimeError('trace decoder exited before completion: '+str(source)) from error
+        if kind == 'done':
+            return
+        if kind == 'error':
+            raise RuntimeError('trace decoder failed for '+str(source)+': '+payload)
+        for timestamp, number, comm, pid, cpu, event, detail, fields in payload:
+            row = dict(monotonic_ns=timestamp, line=number, comm=comm, pid=pid,
+                       cpu=cpu, event=event, detail=detail, trace_part=str(source))
+            if decode_fields:
+                row['_fields'] = fields
+            yield row
+
+
+def events(path, *, event_names=None, decode_fields=False):
     """Stream ordinary tracefs events with integer monotonic timestamps.
 
     Preserve the source line and event payload: task, timer and IRQ consumers
@@ -147,15 +190,30 @@ def events(path, *, event_names=None):
     if str(path).endswith('.trace-parts.json.gz'):
         with gzip.open(path, 'rt') as stream:
             parts = json.load(stream)
-        def records(name):
-            source = path.parent/(name+'.gz')
-            for row in events(source, event_names=event_names):
-                yield dict(row, trace_part=str(source))
-        # Filter each CPU's headers before parsing and merging, rather than
-        # decoding every unrelated IRQ header twice through the text view.
-        # A record's line now refers directly to its retained trace_part.
-        yield from heapq.merge(*(records(name) for name in parts),
-                               key=lambda row: row['monotonic_ns'])
+        # Each CPU's decompression, header and field parsing is independent.
+        # Only timestamp merging and causal association stay in the consumer;
+        # cross-CPU timer/wakeup edges are not reduced in separate contexts.
+        context = multiprocessing.get_context('spawn')
+        streams, workers = [], []
+        try:
+            for name in parts:
+                source = path.parent/(name+'.gz')
+                receiver, sender = context.Pipe(duplex=False)
+                worker = context.Process(target=_decode_part,
+                    args=(source, event_names, decode_fields, sender))
+                workers.append((worker, receiver))
+                try:
+                    worker.start()
+                finally:
+                    sender.close()
+                streams.append(_part_records(receiver, source, decode_fields))
+            yield from heapq.merge(*streams, key=lambda row: row['monotonic_ns'])
+        finally:
+            for _, receiver in workers:
+                receiver.close()
+            for worker, _ in workers:
+                if worker.pid is not None:
+                    worker.join()
         return
     with trace_text(path) as stream:
         for number, line in enumerate(stream, 1):
@@ -167,11 +225,14 @@ def events(path, *, event_names=None):
             if found is None:
                 continue
             fields = found.groupdict()
-            yield dict(line=number, comm=fields['comm'].strip(),
+            row = dict(line=number, comm=fields['comm'].strip(),
                        pid=int(fields['pid']), cpu=int(fields['cpu']),
                        monotonic_ns=int(fields['seconds'])*1000000000+
                                     int(fields['fraction'].ljust(9, '0')[:9]),
                        event=fields['event'], detail=fields['detail'])
+            if decode_fields:
+                row['_fields'] = dict(DETAIL_FIELDS.findall(row['detail']))
+            yield row
 
 
 def wakeup_context(path, comm, *, priority=None):
@@ -185,8 +246,9 @@ def wakeup_context(path, comm, *, priority=None):
     timers, active, pending, resumed = {}, {}, {}, {}
     markers, worst, worst_deadline, wakeups, runs, deadlines = [], None, None, 0, 0, 0
     for row in events(path, event_names={'hrtimer_start', 'hrtimer_expire_entry',
-                                       'hrtimer_expire_exit', 'sched_wakeup', 'sched_switch'}):
-        fields = dict(re.findall(r'(\w+)=([^\s]+)', row['detail']))
+                                       'hrtimer_expire_exit', 'sched_wakeup', 'sched_switch'},
+                      decode_fields=True):
+        fields = row.pop('_fields')
         kind, cpu = row['event'], row['cpu']
         if kind == 'hrtimer_start':
             timers[fields['hrtimer']] = dict(row, fields=fields)
