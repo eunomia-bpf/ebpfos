@@ -14,7 +14,15 @@ filters and triggers with the raw capture. Parallel per-CPU compression
 needs nonblocking drains: disabling tracing wakes global pipe waiters without
 necessarily waking a blocked per-CPU reader. The failed guest and subsequent
 successful short pilot are retained. Serial receipt markers still do not
-establish a precise guest/host clock bridge.
+establish a precise guest/host clock bridge. An optional synchronous UART
+observation instead brackets actual KVM I/O with guest monotonic samples.
+One message can finish on another vCPU: merge the launch family's bytes by
+time, rather than matching per TID or including another guest's serial data.
+After breaktrace, trace-marker annotations can fail while the independent
+clock samples and UART drain succeed; retain both statuses separately. Each
+result bounds only the local epoch difference at its first byte. Start/end
+observations do not establish constant offset, clock drift or causal latency
+subtraction across the workload.
 
 The [sixteen-caller CRC reuse](../experiments/eval/git-crc-sixteen-reuse-20261022/analysis.md) keeps both candidates yet realizes +29.72s/−10.77s bounded net: 25.99–27.00s rollout overhead was absent from the decision fee, while both full audit/history balances stay negative. The [next fixed-workload trial](../experiments/eval/git-crc-rollout-budget-20261022/analysis.md) charges a predeclared27.000s prior-rollout allowance and changes one qualification-only keep into a rejection; both new futures remain unobserved,with no avoided-loss credit. The [source-pack mode comparison](../experiments/eval/git-crc-source-deployment-20261022/analysis.md) measures a15.172ms whole-run remainder outside recorded phases;charge that remainder in full to each standalone agent comparison rather than call phase sums contiguous wall time. Shared preparation is charged once per standalone mode;the modes and overlapping histories are not additive. Normalize with receipt commands:the uniform complete-mode receipts record4,290 public CRC calls and4,258 actual compiled component requests per Git job. Public calls include NULL-input initialization calls that issue no component request. An assumed4,097 from input size failed a readback diagnostic;counting public calls as requests also mislabeled the source-pack total. Timings and selection decisions are unchanged by the corrected counts. Fixed fixture restrictions also stopped the [one-MiB selector](../experiments/eval/openssl-small-live-20261022/setup-refusal/analysis.md) at its retained64MiB check and the [longer-reuse controller](../experiments/eval/openssl-small-reuse-20261022/setup-refusal/analysis.md) at its512-batch check. Their corrected constants accompany the new fixture and horizon; original compiled bodies and decision arithmetic remain unchanged. All three failed guest attempts stay recorded and charged; neither is a compiler/verifier rejection.
 

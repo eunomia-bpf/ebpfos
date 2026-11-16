@@ -1,4 +1,4 @@
-/* Bracket actual UART transmission with guest monotonic trace events. */
+/* Bracket actual UART transmission with guest monotonic clock samples. */
 #include <errno.h>
 #include <fcntl.h>
 #include <stdio.h>

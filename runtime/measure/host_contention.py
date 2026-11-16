@@ -281,36 +281,56 @@ def host_scheduler_metrics(output, destination=None):
     tids = {row['host_tids'][0]: row['vcpu'] for row in matched if len(row['host_tids']) == 1
             and sum(row['host_tids'][0] in other['host_tids'] for other in matched) == 1}
     start, end = (markers.get('ebpfos_guest_'+name) for name in ('START', 'END'))
-    inactive, intervals = {}, []
+    statistics = trace_statistics(path)
+    brackets = uart_clock_brackets(output, family, uart, statistics)
+    windows = [dict(start=start, end=end, inactive={}, intervals=[])]
+    observations = {row['label']: row for row in brackets['observations'] if row['established']}
+    if all(label in observations for label in ('START', 'END')):
+        # START is synchronously drained before cyclictest is launched; END
+        # is sent after wait(cyclictest). These host events enclose the loop
+        # without using a guest/host clock interpolation or receipt polling.
+        first = observations['START']['host_uart_matches'][0]['last']['monotonic_ns']
+        last = observations['END']['host_uart_matches'][0]['first']['monotonic_ns']+1000
+        windows.append(dict(start=first, end=last, inactive={}, intervals=[]))
     for row in events(path, event_names={'sched_switch', 'sched_wakeup'}):
         now, detail = row['monotonic_ns'], row['detail']
-        if start is None or end is None or now < start or now > end:
-            continue
-        if row['event'] == 'sched_wakeup':
-            found = re.search(r'\bpid=(\d+)', detail)
-            if found and int(found[1]) in inactive:
-                inactive[int(found[1])].setdefault('runnable_ns', now)
-        else:
-            found = re.search(r'prev_pid=(\d+).*prev_state=(\S+).*next_comm=(.*?) next_pid=(\d+)', detail)
-            if found is None:
+        for window in windows:
+            begin, finish = window['start'], window['end']
+            if begin is None or finish is None or now < begin or now > finish:
                 continue
-            previous, state, following_comm, following = found.groups()
-            previous, following = int(previous), int(following)
-            if previous in tids:
-                inactive[previous] = dict(out_ns=now, state=state, cpu=row['cpu'],
-                    following_comm=following_comm, following_pid=following)
-                if state.startswith('R'):
-                    inactive[previous]['runnable_ns'] = now
-            if following in inactive:
-                old = inactive.pop(following)
-                intervals.append(dict(vcpu=tids[following], host_tid=following, **old,
-                    in_ns=now, in_cpu=row['cpu'], off_cpu_us=(now-old['out_ns'])/1000,
-                    runnable_wait_us=(now-old['runnable_ns'])/1000 if 'runnable_ns' in old else None))
+            inactive = window['inactive']
+            if row['event'] == 'sched_wakeup':
+                found = re.search(r'\bpid=(\d+)', detail)
+                if found and int(found[1]) in inactive:
+                    inactive[int(found[1])].setdefault('runnable_ns', now)
+            else:
+                found = re.search(r'prev_pid=(\d+).*prev_state=(\S+).*next_comm=(.*?) next_pid=(\d+)', detail)
+                if found is None:
+                    continue
+                previous, state, following_comm, following = found.groups()
+                previous, following = int(previous), int(following)
+                if previous in tids:
+                    inactive[previous] = dict(out_ns=now, state=state, cpu=row['cpu'],
+                        following_comm=following_comm, following_pid=following)
+                    if state.startswith('R'):
+                        inactive[previous]['runnable_ns'] = now
+                if following in inactive:
+                    old = inactive.pop(following)
+                    window['intervals'].append(dict(vcpu=tids[following], host_tid=following, **old,
+                        in_ns=now, in_cpu=row['cpu'], off_cpu_us=(now-old['out_ns'])/1000,
+                        runnable_wait_us=(now-old['runnable_ns'])/1000 if 'runnable_ns' in old else None))
+    inactive, intervals = windows[0]['inactive'], windows[0]['intervals']
     result = dict(root_host_tid=root, pins=matched, markers=markers,
-        trace_statistics=trace_statistics(path), intervals=intervals,
+        trace_statistics=statistics, intervals=intervals,
         incomplete_intervals=[dict(host_tid=tid, **row) for tid,row in inactive.items()],
         scope='complete host switch-out/in intervals within host receipt markers; guest epochs are separate; no causal subtraction')
-    result['clock_brackets'] = uart_clock_brackets(output, family, uart, result['trace_statistics'])
+    result['clock_brackets'] = brackets
+    if len(windows) == 2:
+        window = windows[1]
+        result['cyclic_window'] = dict(start_ns=window['start'], end_ns=window['end'],
+            intervals=window['intervals'],
+            incomplete_intervals=[dict(host_tid=tid, **row) for tid,row in window['inactive'].items()],
+            scope='host UART transmissions enclosing cyclictest; includes launch/retirement margins; independent of receipt polling and clock interpolation')
     Path(destination or output/'host-scheduler.json').write_text(json.dumps(result, indent=2)+'\n')
     return result
 

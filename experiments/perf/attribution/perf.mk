@@ -85,12 +85,13 @@ perf-koperation-register-contract: $(T)/inputs/exporter/image_export
 .PHONY: perf-realtime-trace-report
 PERF_TRACE_REPORT_ARMS ?= 00-native 00-aot
 PERF_TRACE_REPORT_NAME ?= latency-context-deadline.json
+PERF_TRACE_REPORT_PHASE ?= trace-report
 perf-realtime-trace-report:
 	@status=0; readers=; \
 	 for arm in $(PERF_TRACE_REPORT_ARMS); do \
 	  taskset -c 4-23 $(PYTHON) experiments/perf/realtime/run.py --tree $(T) --run $(PERF_RUN) \
 	   --report-input $(T)/raw/realtime/$(PERF_RUN)/$$arm \
-	   --report-output $(T)/raw/realtime/$(PERF_RUN)/$$arm/$(PERF_TRACE_REPORT_NAME) trace-report \
+	   --report-output $(T)/raw/realtime/$(PERF_RUN)/$$arm/$(PERF_TRACE_REPORT_NAME) $(PERF_TRACE_REPORT_PHASE) \
 	   > $(T)/raw/realtime/$(PERF_RUN)/$$arm/$(PERF_TRACE_REPORT_NAME).stdout & readers="$$readers $$!"; \
 	 done; \
 	 for reader in $$readers; do wait $$reader || status=$$?; done; exit $$status
