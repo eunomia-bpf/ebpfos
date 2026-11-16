@@ -3,8 +3,8 @@
 Each immediate source directory is an archive of the tree object selected by
 the pinned commit. This avoids transferring the upstream historical results
 directory (over seven GB). Root-level files come from the same commit's raw
-HTTPS endpoint. The optional tracked empty-stream analysis patch is recorded
-with its affected proof inputs. Nothing builds in this source prefix.
+HTTPS endpoint. Tracked analysis and theorem patches are recorded with their
+affected proof inputs. Nothing builds in this source prefix.
 """
 import argparse
 import copy

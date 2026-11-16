@@ -443,3 +443,17 @@ compound record merely because both contain NOP: KOPS 781 associates every
 model with its actual compiled-ID/record-offset owners. All proof labels
 remain trusted and the six measurement definitions stay unchanged. See the
 same Source 740 report and its repaired verdict tables.
+
+
+The Source 740 LEA follow-up separates address computation from memory
+capability. The actual 3,389 bug-table targets are writable and contain code
+and string relocations; their identity is not a readonly zero array. Two
+universal canonical decoder/materialized-handler/frame theorems now cover
+all actual RIP64 and self-disp8 LEA steps, while object rights and compound
+record composition remain explicit. Real KVM observations cover 5,632 bounded
+states, including flags, modeled XMM0 and private stack. RSP uses the existing
+entry-base coordinate, and DF is captured before the observer restores its
+host C ABI. Neither the finite observations nor an address-only theorem
+establishs full object authority, all vector state or interrupt/concurrency
+behavior. Exact theorem axioms and actual-byte premise tables are retained in
+the same KOPS report; every whole-definition proof label remains trusted.
