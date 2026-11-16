@@ -83,6 +83,17 @@ def read(run, name):
     return gzip.decompress((run/(name+'.gz')).read_bytes()).decode()
 
 
+def cyclic_result(text):
+    """rt-tests 2.11 emits -nan for a thread stopped before its first cycle.
+
+    Preserve quoted strings; missing observations become null, never zero.
+    The raw producer output remains unchanged in the retained guest capture.
+    """
+    token = re.compile(r'"(?:[^"\\]|\\.)*"|(?P<missing>-?\bnan\b)', re.IGNORECASE)
+    normalized = token.sub(lambda match: 'null' if match.group('missing') else match[0], text)
+    return json.loads(normalized, parse_constant=lambda value: None)
+
+
 def host_snapshot(pinned, include_processes=False):
     """Observe visible host scheduling without reading argv or environments."""
     result = dict(wall_ns=time.time_ns(), monotonic_ns=time.monotonic_ns(),
@@ -262,13 +273,15 @@ def collect(tree, applications, output, image, config, seconds, sampled=False, t
     for name in ('cyclic', 'stress'):
         if read(run, name+'.rc').strip() != '0':
             raise RuntimeError(name+' failed; retained output: '+str(run))
-    result = json.loads(read(run, 'cyclic.json'))
+    result = cyclic_result(read(run, 'cyclic.json'))
     scale = .001 if result['resolution_in_ns'] else 1
     threads = list(result['thread'].values())
+    averages = [row['avg']*scale if row['avg'] is not None else None for row in threads]
     metrics = dict(image=image, sampled=sampled, tools_only=tools_only, requested_duration_seconds=seconds,
                    max_latency_us=max(row['max'] for row in threads)*scale,
                    min_cycles=min(row['cycles'] for row in threads),
-                   avg_latency_us=statistics.mean(row['avg'] for row in threads)*scale,
+                   avg_latency_us=statistics.mean(averages) if all(value is not None for value in averages) else None,
+                   thread_averages_us=averages, thread_cycles=[row['cycles'] for row in threads],
                    raw=str(output))
     metrics['contention'] = json.loads((output/'contention.json').read_text())
     if tools_only:
