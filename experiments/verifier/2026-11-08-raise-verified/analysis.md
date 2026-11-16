@@ -1932,3 +1932,52 @@ under both the verified count and the refusal table, in either direction —
 whichever verdict those definitions would have had is simply absent. Job 832
 runs as the only writer, so its census gives these entries a verdict instead of
 an ENOENT; that is the check that closes this finding.
+
+### The 1,770-definition class is one out-of-range register: r12
+
+The full-image histogram ranks `register_initialization` second with 1,770
+definitions, 1,668 of them ending at the same diagnostic. The diagnostic is
+`R12 !read_ok`, and R12 is not a register BPF has: the ISA names r0–r10. That
+is the actual shape of the class, and it is one emitter bug, not 1,770
+independent refusals.
+
+Cause, from `raw/verified-census-20261115T112238Z` and the prepared object it
+loaded. `object-0_119.o` (`sysvec_reschedule_ipi`) rejects with verifier
+instruction 69, and the diagnostic quotes the three-instruction sequence:
+
+```
+59: (b4) w12 = 0                ; R12=0
+...
+69: (bc) w0 = w12              ; R12 !read_ok
+```
+
+`b4` is `BPF_ALU32_IMM` with `dst_reg` in the instruction's low nibble: `b4 0c`
+puts 12 in `dst_reg`, and `bc c0` puts 12 in `src_reg`. `llvm-objdump` renders
+both as `<unknown>` because no BPF register has that number:
+`llvm-objdump -dr inputs/prepared/0_119/program.o` shows
+`12: b4 0c 00 00 00 00 00 00 <unknown>`, `24: b4 0c 00 00 01 00 00 00
+<unknown>` and `25: bc c0 00 00 00 00 00 00 <unknown>` inside
+`<irqentry_enter>`. The same object's other instructions use only r0–r10.
+
+Why the verifier reports it late rather than at instruction 12: BPF tracks
+r11–r15 as internal registers with unreadable state, so writing `w12 = 0`
+records a value on r12 and straight-line flow accepts it. The branch at
+instruction 15 (`if w1 != 0 goto +0x9`) saves states; the read at 25
+(`w0 = w12`) then takes a state where r12 was never marked readable, and
+`check_reg_arg` refuses with `!read_ok`. That is why the class's diagnostic
+points at the *read* and names r12, and why all seven distinct causes in the
+histogram are the same shape at different register numbers (R0 35, R3 34, R4
+14, R2 12, and so on): the read site's destination register moves, the source
+is always an out-of-range one.
+
+One generic fix in the emitter covers the whole class: name the result register
+r0, its function's declared return register, instead of r12. That is one
+constant, not 1,770 cases, and it is a compiler-emission fix with no verifier
+relaxation — the current refusal is correct, given an object that names a
+register the ISA does not have.
+
+Limits: this is diagnosed on one object and the class's shared cause is
+inferred from its identical diagnostic text across 1,668 entries, not from
+disassembling each. The fix belongs to whoever owns the native-sequence
+emitter; this section records the finding and the evidence for it, not a patch,
+and the count stays 0 recovered until a census runs over a fixed build.
