@@ -127,11 +127,16 @@ def wakeup_context(path, comm, *, priority=None):
         if kind == 'hrtimer_start':
             timers[fields['hrtimer']] = dict(row, fields=fields)
         elif kind == 'hrtimer_expire_entry':
-            active.setdefault(cpu, []).append(dict(row, fields=fields))
+            start = timers.pop(fields['hrtimer'], None)
+            if start is not None and start['fields'].get('function') != fields.get('function'):
+                start = None
+            active.setdefault(cpu, []).append(dict(row, fields=fields, timer_start=start))
         elif kind == 'hrtimer_expire_exit':
             stack = active.get(cpu, [])
-            if stack:
-                stack.pop()
+            while stack:
+                previous = stack.pop()
+                if previous['fields'].get('hrtimer') == fields.get('hrtimer'):
+                    break
         elif kind == 'sched_wakeup' and fields.get('comm') == comm and (
                 priority is None or int(fields['prio']) == priority):
             pid = int(fields['pid'])
@@ -140,14 +145,20 @@ def wakeup_context(path, comm, *, priority=None):
             stack = active.get(cpu, [])
             if stack:
                 expiry = stack[-1]
-                start = timers.get(expiry['fields']['hrtimer'])
+                start = expiry['timer_start']
                 wake.update(timer_start=start, timer_expiry=expiry)
                 if start is not None and start['pid'] == pid:
                     wake['timer_deadline_delay_us'] = (
                         int(expiry['fields']['now'])-int(start['fields']['softexpires']))/1000
             pending[pid] = wake
             wakeups += 1
-        elif kind == 'sched_switch' and fields.get('next_comm') == comm:
+        elif kind == 'sched_switch':
+            if fields.get('prev_comm') == comm:
+                previous = int(fields['prev_pid'])
+                resumed.pop(previous, None)
+                pending.pop(previous, None)
+            if fields.get('next_comm') != comm:
+                continue
             pid = int(fields['next_pid'])
             wake = pending.pop(pid, None)
             if wake is not None:
@@ -166,12 +177,26 @@ def wakeup_context(path, comm, *, priority=None):
             match = re.search(r'hit latency threshold \((\d+) > (\d+)\)', row['detail'])
             markers.append(dict(marker=row, latency_us=int(match[1]),
                                 trigger_us=int(match[2]), cycle=resumed.get(row['pid'])))
+    statistics = trace_statistics(path)
+    lossless = bool(statistics) and not any(statistics[key] for key in
+        ('overrun_total', 'commit_overrun_total', 'dropped_events_total'))
+    candidates = {}
+    if not lossless:
+        # Missing events can pair a reused timer or a wakeup with a much later
+        # switch. Preserve those candidates, but do not publish their durations
+        # as established correlations. Raw cyclictest maxima are independent.
+        candidates = dict(candidate_worst_wakeup_to_run=worst,
+                          candidate_worst_timer_deadline_delay=worst_deadline)
+        worst = worst_deadline = None
+        for marker in markers:
+            marker['candidate_cycle'] = marker['cycle']
+            marker['cycle'] = None
     return dict(comm=comm, priority=priority, retained_wakeups=wakeups, matched_reschedules=runs,
                 worst_wakeup_to_run=worst, matched_deadlines=deadlines,
                 worst_timer_deadline_delay=worst_deadline, overrun_markers=markers,
                 buffer_entries=[] if str(path).endswith('.trace.gz.gz') else list(buffer_counts(path)),
-                trace_statistics=trace_statistics(path),
-                scope='instrumented retained event correlation; missing events are not zero delay')
+                trace_statistics=statistics, retained_events_lossless=lossless, **candidates,
+                scope='instrumented retained event correlation; loss or missing statistics leaves candidate durations unestablished; missing events are not zero delay')
 
 
 def body_entries(path, aliases):

@@ -416,8 +416,11 @@ def main():
         print(json.dumps(dict(pins=result['pins'], complete_intervals=len(result['intervals']))))
         return
     if args.phase == 'trace-report':
-        print(json.dumps(wakeup_context(captured_path(raw/('00-'+args.pilot_image)/'run', 'latency'),
-                                       'cyclictest', priority=99-config['priority'])))
+        result = wakeup_context(captured_path(raw/('00-'+args.pilot_image)/'run', 'latency'),
+                               'cyclictest', priority=99-config['priority'])
+        if args.report_output:
+            args.report_output.write_text(json.dumps(result, indent=2)+'\n')
+        print(json.dumps(result))
         return
     os.sched_setaffinity(0, set(config['host_cpus']))
     raw.mkdir(parents=True, exist_ok=True)

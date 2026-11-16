@@ -240,7 +240,7 @@ def host_scheduler_metrics(output, destination=None):
     path = output/'host-scheduler.trace.gz'
     pins = json.loads((output/'host-scheduler-pins.json').read_text())
     root, edges, vcpu_tasks, markers = None, [], {}, {}
-    for row in events(path):
+    for row in events(path, event_names={'sched_process_fork', 'kvm_entry', 'tracing_mark_write', 'print'}):
         detail = row['detail']
         if detail == 'ebpfos_host_root':
             root = row['pid']
