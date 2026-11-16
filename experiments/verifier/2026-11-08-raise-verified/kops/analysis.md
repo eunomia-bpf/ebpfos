@@ -4638,3 +4638,18 @@ only lambda parentheses and will be checked before reporting any new theorem.
 This conditional entry model leaves concrete C/BPF entry/frame correspondence,
 private/helper effects and memory authority open; semantic definition labels
 remain trusted and the normal-load census counts are unchanged.
+
+862 checks the corrected complete module successfully at 21:29:37 UTC,
+source 9a69abf74a, 50-second step, within the actual 4 GiB budget and peak
+process-tree PSS 1,131,033,600 bytes. Both register_read_preserves_relation
+and register_move_preserves_relation depend on propext, Classical.choice,
+Lean.ofReduceBool and Quot.sound; the successful log contains no sorryAx.
+The theorem uses one coherent source register bank, reads before writes even
+for aliases, materializes SP before slicing, and re-encodes SP after writes.
+It derives the whole canonical MOV transition including PC and unchanged
+flags, vector, memory and base fields, with no ISA events. This is a universal
+conditional numeric entry-model result, complementing 837's bounded actual
+C-adapter/hardware matrix. It supplies neither the concrete C/BPF entry
+certificate nor the private-stack/helper-event correspondence. Semantic
+KOperation labels remain trusted; no guest or normal-load count is added.
+The 861 failure remains recorded separately above.

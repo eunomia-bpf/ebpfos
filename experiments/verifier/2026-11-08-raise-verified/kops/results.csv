@@ -319,3 +319,4 @@ a7f4337b7,will-856,register_class_complete,,,,,,,2,COMPLETE1770unique624verified
 39f235844,will-860,r12_class_same_base_collection,145,,113,17,0,0,1,COMPLETEcommoncollector857plus858sameNative;15budget_exceeded;0terminatingR12;notnew1770count;hostfollowupseparatepending
 39f235844,will-860,formal_parameter_debug_priority,,,,,,,82,PASShost1node80.56s;formalfirstandlocalfirstexacttypepriority;LLVMphysicalinstructionsunchanged;nonewguestcount
 39f235844,will-861,scalar_move_frame_model,,,,,,,52,FAILLeanrecordlambdaoffsideparse519;wholemodulenotverified;errorrecoverySorryAxisnotproof;normalKVMcountsunchanged
+39f235844,will-862,scalar_move_frame_model_fixed,,,,,,,50,PASSwholeLeanmodule;registerreadandfullMOVrelation;axiomspropextClassical.choiceLean.ofReduceBoolQuot.sound;nosorryAx;conditionalentrymodelnotwholedefinitionproof
