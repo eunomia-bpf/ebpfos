@@ -158,6 +158,22 @@ def replay_batches(current, folders):
     return result
 
 
+def loading_object(folder):
+    """The object the loader named as loading when its receipt was lost.
+
+    `image-link` prints `loading <object>` before each object and writes its
+    receipt once, at the end, so a guest killed mid-load leaves the last such
+    line as the only record of where it died. That object holds the definition
+    that consumed the guest.
+    """
+    try:
+        out = gzip.decompress((folder/'run/link.out.gz').read_bytes()).decode('utf-8', 'replace')
+    except OSError:
+        return None
+    names = [line.split('\t', 1)[1] for line in out.splitlines() if line.startswith('loading\t')]
+    return names[-1] if names else None
+
+
 def answered(folder, lines):
     """Does this piece's receipt name every target it planned?
 
@@ -359,26 +375,39 @@ def main():
                 raise
             print('guest failed', arm, label, error, flush=True)
         if mode and not healthy(raw/arm/label, lines):
-            # A failing transaction is isolated by halving, and the halves of
-            # every failing batch are handed to as many guests at once as the
-            # memory bound allows (operator, 2026-11-13): recursing one guest at
-            # a time made the minimal configuration take seven hours. The level's
-            # pieces are collected in `pending` and handed to the pool a level
-            # at a time below; this folder stays as raw evidence.
+            # A failing piece is retried in smaller pieces, and every retry of
+            # a level is handed to as many guests at once as the memory bound
+            # allows (operator, 2026-11-13): recursing one guest at a time made
+            # the minimal configuration take seven hours. `pending` collects a
+            # level's pieces below; this folder stays as raw evidence.
             #
-            # Split only a piece that lost evidence: a receipt that names no
-            # planned target and is complete for the others means the whole
-            # piece's answers are gone (an OOM-killed loader writes its receipt
-            # once, at the end, so /var/tmp/probe6 lost a lone definition to a
-            # 6 GiB guest). A loader that carried on past a refused object still
-            # names every target, and its receipt is the evidence for all of
-            # them; halving it would only rerun what it already answered
-            # (USECASE 33111e3a39).
-            if len(lines) == 1 or args.no_isolate or answered(raw/arm/label, lines):
+            # Only a piece that lost evidence is retried. A receipt that names
+            # every planned target is the evidence for all of them, even when
+            # an object inside it was refused (USECASE 33111e3a39): there is
+            # nothing left to learn by rerunning it.
+            if len(lines) == 1 or args.no_isolate:
                 failed.append('%s %s: %s: transaction failed' % (arm, label, lines[0].split('\t')[2]))
                 return
-            middle = len(lines) // 2
-            for suffix, part in (('a', lines[:middle]), ('b', lines[middle:])):
+            # The killed loader names the object it was loading when it died,
+            # so that object holds the definition that consumed the guest.
+            # Retrying the piece without it answers every other definition in
+            # one guest rather than walking down log2 levels: a 920-entry piece
+            # died at load 15 (/var/tmp/tune1) and a 460-entry half died too.
+            if answered(raw/arm/label, lines):
+                failed.append('%s %s: %s: transaction failed' % (arm, label, lines[0].split('\t')[2]))
+                return
+            killer = loading_object(raw/arm/label)
+            parts = []
+            if killer:
+                killer_lines = [line for line in lines if line.split('\t')[0] == killer]
+                rest = [line for line in lines if line.split('\t')[0] != killer]
+                parts = [(rest, 'rest'), (killer_lines, 'killer')]
+            if not killer:
+                # Nothing names the killer (a guest that never printed): halve
+                # it, which loses nothing but time.
+                middle = len(lines) // 2
+                parts = [(lines[:middle], 'a'), (lines[middle:], 'b')]
+            for part, suffix in parts:
                 names = {name for line in part for name in (line.split('\t')[0], line.split('\t')[4])}
                 pending.add((arm, label+'-'+suffix, tuple(part),
                              tuple(sorted((n, p) for n, p in files.items() if n in names))))

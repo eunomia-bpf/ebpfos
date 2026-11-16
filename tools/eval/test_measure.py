@@ -1127,6 +1127,23 @@ class Measurement(unittest.TestCase):
                 dict(returncode=-22, functions=[dict(function='a')])).encode()))
             self.assertFalse(answered(folder, lines))  # b unanswered
 
+    def test_the_object_the_killed_loader_named_is_retried_alone(self):
+        # The loader prints `loading <object>` before each object and writes its
+        # receipt once, at the end; a guest killed mid-load leaves that line as
+        # the only record of where it died. Retrying the piece without that
+        # object answers every other definition in one guest instead of log2.
+        from experiments.measure.live_transaction import loading_object
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)/'piece'
+            (folder/'run').mkdir(parents=True)
+            self.assertIsNone(loading_object(folder))  # nothing to read
+            (folder/'run/link.out.gz').write_bytes(gzip.compress(
+                b'loading\tobject-0_1.o\nloaded\ta\tverified\t1\t2\n'
+                b'loading\tobject-0_7140.o\n'))
+            self.assertEqual(loading_object(folder), 'object-0_7140.o')
+            (folder/'run/link.out.gz').write_bytes(gzip.compress(b'no objects\n'))
+            self.assertIsNone(loading_object(folder))
+
 
 
 
