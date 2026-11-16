@@ -366,10 +366,12 @@ kops-lea-model:
 .PHONY: kops-call-model
 kops-call-model:
 	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
+	  $(if $(KOPS_LEAN_THREADS),--lean-threads $(KOPS_LEAN_THREADS)) \
 	  --formal-targets tv:NativeLinkRelocationTable tv:ControlABIComposition --output $(RAW)/kops-call-model-$(KOPS_RUN)
 
 kops-ud2-model:
 	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
+	  $(if $(KOPS_LEAN_THREADS),--lean-threads $(KOPS_LEAN_THREADS)) \
 	  --formal-targets Reference.X86 Refinement.X86Dispatcher --output $(RAW)/kops-ud2-model-$(KOPS_RUN)
 
 .PHONY: kops-ud2-model-trace

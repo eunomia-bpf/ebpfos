@@ -633,7 +633,7 @@ def install_one(entry, archives):
     return entry['path']
 
 
-def formal_check(tree, targets, output, jobs):
+def formal_check(tree, targets, output, jobs, *, lean_threads=None):
     """Check upstream model theorems, retaining builds in the shared tool tree."""
     from tools.common import memory_workers, unit_memory_slot, profiled_run
     from tools.aot.link import write_tiers
@@ -683,7 +683,7 @@ def formal_check(tree, targets, output, jobs):
         visit(target.removeprefix('tv:') if target.startswith('tv:') else 'KProgFormal.'+target)
     (output/'plan.json').write_text(json.dumps(dict(targets=targets, imports={
         name: sorted(dependencies) for name, dependencies in graph.items()},
-        lean_version=version, kprog_commit=COMMIT), indent=2)+'\n')
+        lean_version=version, kprog_commit=COMMIT, lean_threads=lean_threads), indent=2)+'\n')
     memory = tree/'build/tools/kprog/formal-memory'
     workers = memory_workers(jobs, root=memory)
 
@@ -696,7 +696,7 @@ def formal_check(tree, targets, output, jobs):
         if obj.is_file() and all(obj.stat().st_mtime >= dependency.stat().st_mtime for dependency in inputs):
             return dict(module=name, status='retained', seconds=0, returncode=0)
         begun = time.monotonic()
-        command = [str(lean), '-j', str(max(1, jobs//workers)), '-o', str(obj), str(path)]
+        command = [str(lean), '-j', str(lean_threads or max(1, jobs//workers)), '-o', str(obj), str(path)]
         (output/(name+'.json')).write_text(json.dumps(command)+'\n')
         with unit_memory_slot(memory/name.replace('.', '_'), 'lean'):
             with (output/(name+'.log')).open('wb') as stream:
@@ -755,6 +755,7 @@ def main():
     parser.add_argument('--call-contexts', type=Path, help='actual CALL records for upstream target-BTF bridge reporting')
     parser.add_argument('--native-call-bodies', action='store_true', help='also retain actual Native target-body rendering')
     parser.add_argument('--formal-targets', nargs='+', help='upstream ISA theorem modules and imports; tv: selects translation-validation modules')
+    parser.add_argument('--lean-threads', type=int, help='Lean threads per module; the independent-module pool remains parallel')
     parser.add_argument('--output', type=Path)
     parser.add_argument('--family')
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
@@ -772,7 +773,7 @@ def main():
         operation_family(args.operation_family, args.output, args.family, args.proof_results)
         return
     if args.formal_targets:
-        formal_check(args.tree, args.formal_targets, args.output, args.jobs)
+        formal_check(args.tree, args.formal_targets, args.output, args.jobs,lean_threads=args.lean_threads)
         return
     if args.segment_observations or args.lea_observations or args.lea_code_observations:
         operation_observations(args.tree, args.segment_observations or args.lea_observations or args.lea_code_observations,
