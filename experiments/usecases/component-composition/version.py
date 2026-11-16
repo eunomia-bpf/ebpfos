@@ -88,7 +88,7 @@ def transform_commands(tree, kind, script=None):
     verification differs between an agent's version and a tool's.
     """
     if kind.startswith('agent:') and script:
-        return [[argument for argument in command]
+        return [[argument.replace('{tree}', str(tree)) for argument in command]
                 for command in json.loads(Path(script).read_text())]
     if kind.startswith('unroll'):
         return [[str(tree/'compiler/version-object'), '{input}', '{output}', '', '--unroll-count=4'],
@@ -136,7 +136,10 @@ def candidate(tree, entry, kind, out, script=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--tree', type=Path, required=True)
-    parser.add_argument('--holder', required=True)
+    inputs = parser.add_mutually_exclusive_group(required=True)
+    inputs.add_argument('--holder')
+    inputs.add_argument('--entries', type=Path,
+                        help='retained prepared entries instead of the shared holder inventory')
     parser.add_argument('--transform', required=True,
                         help='unroll | isa-v3 | unroll-isa-v3 | agent:PATH (a JSON list of '
                              'commands over {input}/{output})')
@@ -147,15 +150,23 @@ def main():
     tree = args.tree.resolve()
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
-    row = next(row for row in csv.DictReader((tree/'inputs/components/components.csv').open())
-               if row['id'] == args.holder)
-    methods = json.loads(row['holder_functions'])
-    produced = {entry['target']: entry for entry in json.loads((tree/'inputs/prepared/entries.json').read_text())}
-    exported = {entry['function']: entry['tier'] for entry in
-                json.loads((tree/'inputs/export/manifest.json').read_text())}
-    baseline = [produced[name] for name in methods]
-    changed = [candidate(tree, entry, args.transform, out/'candidate-units',
-                         args.script) for entry in baseline]
+    if args.entries:
+        baseline = json.loads(args.entries.read_text())
+        methods = [entry['target'] for entry in baseline]
+        row, exported = None, {}
+    else:
+        row = next(row for row in csv.DictReader((tree/'inputs/components/components.csv').open())
+                   if row['id'] == args.holder)
+        methods = json.loads(row['holder_functions'])
+        produced = {entry['target']: entry for entry in json.loads((tree/'inputs/prepared/entries.json').read_text())}
+        exported = {entry['function']: entry['tier'] for entry in
+                    json.loads((tree/'inputs/export/manifest.json').read_text())}
+        baseline = [produced[name] for name in methods]
+    from tools.common import thread_map, memory_workers
+    jobs = memory_workers(None, root=out/'candidate-units')
+    with thread_map(lambda entry: candidate(tree, entry, args.transform,
+                    out/'candidate-units', args.script), baseline, jobs=jobs) as results:
+        changed = list(results)
     prepare_image(baseline, out/'baseline', frame_reader=frames, pack_objects=True)
     prepare_image(changed, out/'candidate', frame_reader=frames, pack_objects=True)
     rows, closure = [], set()
@@ -175,8 +186,9 @@ def main():
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
-    summary = dict(holder=args.holder, transform=args.transform, methods=len(methods),
-                   discovery_members=int(row['members']), closure_functions=len(closure),
+    summary = dict(holder=args.holder, entries=str(args.entries) if args.entries else None,
+                   transform=args.transform, methods=len(methods),
+                   discovery_members=int(row['members']) if row else None, closure_functions=len(closure),
                    closure=sorted(closure), changed_methods=sum(r['code_changed'] for r in rows),
                    baseline=str(out/'baseline/image.tsv'), candidate=str(out/'candidate/image.tsv'))
     (out/'versions.json').write_text(json.dumps(summary, indent=2)+'\n')
