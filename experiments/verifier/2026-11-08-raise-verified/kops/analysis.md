@@ -4766,3 +4766,26 @@ across forms and verifies the affected fixture. This changes only proof
 fixture construction. All KOperation semantic labels remain trusted, the old
 39f R12 table keeps its own identity, and the six measurement definitions
 stay fixed. Raw batch/per-entry diagnostics remain at the recorded run path.
+
+### 2026-11-16: shared full-dispatch observation body, job 869
+
+Question: can the full C dispatcher cover the same operand matrix with one
+compiled adapter body, eliminating the repeated expansion seen in 867?
+Setup: source38ac8d03bc, same Native035a7 image and observed-SP STACK-alias
+inputs, existing four-process/two-GiB-guest observation control. A shared
+noinline function takes destination, source, width and lane operands; 144
+small wrappers select the same processor encodings. Flags and XMM0 remain
+seeded and observed. Product code and the kernel are untouched.
+
+| Job | Adapter expansions | Forms | Comparisons | Mismatches | Step seconds |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 867 | 144 | 144 | 4608 | 0 | 289 |
+| 869 | 1 | 144 | 4608 | 0 | 6 |
+
+869 completes at 22:52:30 UTC. Peak process-tree PSS is 249,849,856 bytes
+inside the actual 4 GiB job budget. The verification guest boots normally.
+These are observation-build/run wall times, not isolated instruction timings
+or a paper performance result. The same bounded C/hardware comparisons hold;
+this supplies no new entry certificate, whole-definition proof or normal-load
+verdict. All KOperation semantic labels remain trusted. No Native/prepared
+writer, full census or earlier scalar-only control is repeated.

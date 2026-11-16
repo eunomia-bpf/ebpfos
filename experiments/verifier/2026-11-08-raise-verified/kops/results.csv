@@ -327,3 +327,4 @@ a7f4337b7,will-856,register_class_complete,,,,,,,2,COMPLETE1770unique624verified
 035a7de11,will-867,descriptor_lifetime_kernel_controls,,,,,,,62,PASSNativeboot;ordinaryclobberand40slotpreservation;productionbinding1PASS58.04s;kernelbuild732s;notnewdefinitioncount
 035a7de11,will-867,register_dispatch_stack_aliases,144,,,,,,289,PASSrealKVM4processes4608comparisons0mismatches;fullMOVdispatcherwithflagsXMM0observed;boundedCcorrespondence
 035a7de11,will-867,descriptor_crash_batch_control,2016,,1234,684,,,1803,FAILresourcecontrol;all2016rows;55budget43pipelinebug26OOM;noOopsincompletekernelANDseriallogs;notcleanfullcensus
+035a7de11,will-869,shared_register_dispatch_stack_aliases,144,,,,,,6,PASSrealKVM4608comparisons0mismatches;oneadapterexpansion;prior867samebase289s;4GiBbudgetPSS249849856;boundednotsemanticadmission

@@ -1,0 +1,1 @@
+kops-register-observations rc=0 seconds=6 start=1794869543
