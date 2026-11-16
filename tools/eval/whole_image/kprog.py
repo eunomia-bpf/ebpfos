@@ -401,7 +401,7 @@ def operation_family(inputs, output, family=None, proof=None, linked=None):
                 entry = definitions.setdefault((mnemonic,row['id'],row['function']),
                                                dict(records=0,reasons=set(),linked_statuses=set()))
                 entry['records'] += 1
-                if row['status'] == 'translation_unavailable':
+                if linked is None and row['status'] == 'translation_unavailable':
                     entry['reasons'].add(row['reason'])
                 if linked is not None:
                     artifact = linked_rows.get((row['id'],row['offset']))
@@ -415,7 +415,8 @@ def operation_family(inputs, output, family=None, proof=None, linked=None):
                          'kprog_link_unavailable' if 'link_unavailable' in record['linked_statuses'] else
                          'kprog_verifier_refused' if refused and model['family'] == mnemonic else
                          'kprog_render_unavailable' if record['reasons'] else 'proof_pending'),
-                 reason=(model_reasons if refused and model['family'] == mnemonic else '') or
+                 reason=(model_reasons if refused and model['family'] == mnemonic and
+                         not record['linked_statuses'] & {'pipeline_bug','missing_link_row','link_unavailable'} else '') or
                         '; '.join(sorted(record['reasons'])) or
                         'rendering alone is not a refinement proof',
                  records=record['records'])
