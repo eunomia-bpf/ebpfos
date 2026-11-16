@@ -81,6 +81,20 @@ def test_rebound_operation_exports_and_executes(request, tmp_path, *, target_btf
     with (output/'bodies.csv').open('w',newline='') as stream:
         writer=csv.DictWriter(stream,fieldnames=list(bodies[0]),lineterminator='\n')
         writer.writeheader();writer.writerows(bodies)
+    # A rejected emission preserves the old object and its failed partial
+    # output, then the same node still exports/executes the valid program.
+    preserved = output/'declared-body.o'
+    original_bytes = preserved.read_bytes()
+    invalid = output/'unsupported-result.ll'
+    headers = [line for line in (tmp_path/'load.bc').read_text().splitlines()
+               if line.startswith(('target datalayout', 'target triple'))]
+    invalid.write_text('\n'.join(headers)+'\ndefine i256 @unsupported_result() { ret i256 0 }\n')
+    failure = subprocess.run([compiler,invalid,'-o',preserved],capture_output=True)
+    (output/'failed-emission.stderr').write_bytes(failure.stderr)
+    (output/'failed-emission.stdout').write_bytes(failure.stdout)
+    assert failure.returncode == 8, failure.stderr.decode(errors='replace')
+    assert preserved.read_bytes() == original_bytes
+    assert list(output.glob('declared-body.o.pending-*'))
     provider = tmp_path/'provider'
     provider.mkdir()
     emit_calls(provider, 'guest-provider')

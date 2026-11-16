@@ -475,8 +475,10 @@ int main(int argc,char **argv) {
   ebpfos::describeSourceInvariantDereferences(*module,&*facts);
  }
  ebpfos::materializeBooleanResults(*module);
- std::error_code ec;raw_fd_ostream output(outputPath,ec,sys::fs::OF_None);
+ SmallString<256> pendingPath;int outputDescriptor;
+ std::error_code ec=sys::fs::createUniqueFile(Twine(outputPath)+".pending-%%%%%%",outputDescriptor,pendingPath);
  if(ec){errs()<<ec.message()<<'\n';return OutputFailure;}
+ raw_fd_ostream output(outputDescriptor,true);
  legacy::PassManager passes;passes.add(createTargetTransformInfoWrapperPass(machine->getTargetIRAnalysis()));
  auto *configuration=machine->createPassConfig(passes);
  configuration->setDisableVerify(false);
@@ -489,12 +491,25 @@ int main(int argc,char **argv) {
  passes.add(createFreeMachineFunctionPass());
  // Expected backend rejections keep their diagnostic and normal body-error
  // status. Internal crashes remain crashes; output errors keep their status.
+ struct EmissionOutput {raw_fd_ostream &stream;StringRef pending;};
+ EmissionOutput emission{output,pendingPath};
  ScopedFatalErrorHandler errors([](void *opaque,const char *reason,bool crash) {
-  errs()<<"LLVM ERROR: "<<reason<<'\n';
-  if(!crash)std::exit(static_cast<raw_fd_ostream *>(opaque)->has_error()?5:8);
- },&output);
+  auto &emission=*static_cast<EmissionOutput *>(opaque);
+  errs()<<"LLVM ERROR: "<<reason<<"\nretained incomplete BPF output: "<<emission.pending<<'\n';
+  if(!crash)std::exit(emission.stream.has_error()?5:8);
+ },&emission);
  // A variadic callee called at a fixed arity becomes a fixed-argument
  // function, the only form the verifier accepts.
  ebpfos::fixedArityCalls(*module);
- passes.run(*module);output.close();if(output.has_error()){sys::fs::remove(outputPath);return OutputFailure;}if(failed){sys::fs::remove(outputPath);return BodyEmissionFailure;}return 0;
+ passes.run(*module);output.close();
+ if(output.has_error()) {
+  output.clear_error();errs()<<"retained incomplete BPF output: "<<pendingPath<<'\n';return OutputFailure;
+ }
+ if(failed) {
+  errs()<<"retained incomplete BPF output: "<<pendingPath<<'\n';return BodyEmissionFailure;
+ }
+ if(auto error=sys::fs::rename(pendingPath,outputPath)) {
+  errs()<<error.message()<<"; retained BPF output: "<<pendingPath<<'\n';return OutputFailure;
+ }
+ return 0;
 }
