@@ -16,6 +16,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
@@ -82,9 +83,89 @@ def read(run, name):
     return gzip.decompress((run/(name+'.gz')).read_bytes()).decode()
 
 
+def host_snapshot(pinned, include_processes=False):
+    """Observe visible host scheduling without reading argv or environments."""
+    result = dict(wall_ns=time.time_ns(), monotonic_ns=time.monotonic_ns(),
+                  loadavg=Path('/proc/loadavg').read_text().strip(),
+                  cpu_stat=[line for line in Path('/proc/stat').read_text().splitlines()
+                            if line.split()[0].startswith('cpu')], vcpus=[])
+    try:
+        result['cpu_pressure'] = Path('/proc/pressure/cpu').read_text()
+    except OSError as error:
+        result['cpu_pressure_error'] = str(error)
+    for pin in tuple(pinned):
+        row = dict(pin)
+        try:
+            row['schedstat'] = list(map(int, (Path('/proc')/str(pin['tid'])/'schedstat').read_text().split()))
+            row['actual_host_cpus'] = sorted(os.sched_getaffinity(pin['tid']))
+        except OSError as error:
+            row['observation_error'] = str(error)
+        result['vcpus'].append(row)
+    if include_processes:
+        # Only process IDs, command names and CPU use. The process namespace
+        # may hide host Kata/CI guests; absence here cannot prove exclusivity.
+        for key, command in (
+            ('visible_processes', ['ps', '-e', '-o', 'pid,ppid,comm,psr,pcpu']),
+            ('running_queue_jobs', ['pueue', '-c', '/workspaces/store/queue/pueue.yml',
+                                    'status', 'columns=id,status,label,start', 'status=running'])):
+            try:
+                observed = subprocess.run(command, capture_output=True, text=True, timeout=2)
+                result[key] = dict(returncode=observed.returncode, stdout=observed.stdout,
+                                   stderr=observed.stderr)
+            except (OSError, subprocess.TimeoutExpired) as error:
+                result[key] = dict(observation_error=str(error))
+    return result
+
+
+def cpu_counters(text):
+    return {row[0]: list(map(int, row[1:])) for line in text.splitlines()
+            if (row := line.split()) and (row[0] == 'cpu' or row[0][3:].isdigit())}
+
+
+def contention_metrics(output):
+    """Keep steal counters and vCPU runqueue delay separate from kernel time."""
+    result = dict(scope='guest marker window; visible host process namespace; no outlier exclusion')
+    run = output/'run'
+    if all((run/(name+'.gz')).is_file() for name in ('contention-start.stat', 'contention-end.stat')):
+        start, end = (cpu_counters(read(run, name)) for name in
+                      ('contention-start.stat', 'contention-end.stat'))
+        rows = {}
+        for cpu in start.keys() & end.keys():
+            # guest/guest_nice are already included in user/nice. Linux's
+            # first eight fields include steal and count each tick once.
+            delta = [b-a for a, b in zip(start[cpu][:8], end[cpu][:8])]
+            total = sum(delta)
+            rows[cpu] = dict(delta_ticks=delta, steal_ticks=delta[7] if len(delta) > 7 else None,
+                             steal_fraction=delta[7]/total if len(delta) > 7 and total > 0 else None)
+        result['guest_cpu_counters'] = rows
+    else:
+        result['guest_cpu_counters'] = None
+    path = output/'host-contention.jsonl'
+    samples = [json.loads(line) for line in path.read_text().splitlines()] if path.is_file() else []
+    observed = [row for row in samples if 'loadavg' in row]
+    result['host_samples'] = len(observed)
+    result['host_load1_max'] = max((float(row['loadavg'].split()[0]) for row in observed), default=None)
+    delays = []
+    if len(observed) >= 2:
+        first, last = observed[0], observed[-1]
+        result['host_window_seconds'] = (last['monotonic_ns']-first['monotonic_ns'])/1e9
+        for pin in first['vcpus']:
+            final = next((row for row in last['vcpus'] if row['tid'] == pin['tid']), {})
+            if 'schedstat' in pin and 'schedstat' in final:
+                deltas = [b-a for a, b in zip(pin['schedstat'], final['schedstat'])]
+                delays.append(dict(vcpu=pin['vcpu'], tid=pin['tid'], runtime_ns=deltas[0],
+                                   runqueue_wait_ns=deltas[1], timeslices=deltas[2]))
+    result['host_vcpu_scheduler_deltas'] = delays
+    result['host_vcpu_runqueue_wait_ms'] = sum(row['runqueue_wait_ns'] for row in delays)/1e6 if delays else None
+    return result
+
+
 def execute(tree, output, image, config, seconds, files, script, sampled=False, timeout_seconds=None):
     """One guest, input recorder and CPU-pinning path for both control programs."""
     output.mkdir(parents=True, exist_ok=True)
+    for marker, name in (('START', 'start'), ('END', 'end')):
+        text = f'echo CASE_REALTIME_{marker} > /dev/console'
+        script = script.replace(text, f'/bin/busybox cat /proc/stat > /output/contention-{name}.stat\n'+text)
     subprocess.run(['bash', '-n'], input=script, text=True, check=True)
     (output/'launch.sh').write_text(script)
     boot_image = tree/'inputs'/(image+'.bzImage')
@@ -118,7 +199,26 @@ def execute(tree, output, image, config, seconds, files, script, sampled=False, 
             if not stop.is_set():
                 sample_rips(qmp, seconds*100, 0, rips, stop, interval=.01)
 
+        def observe_host():
+            while not started.wait(.1):
+                if stop.is_set():
+                    return
+            with (output/'host-contention.jsonl').open('w') as stream:
+                index = 0
+                while True:
+                    try:
+                        row = host_snapshot(pinned, include_processes=index % 5 == 0 or stop.is_set())
+                    except Exception as error:
+                        row = dict(wall_ns=time.time_ns(), observation_error=str(error))
+                    stream.write(json.dumps(row)+'\n');stream.flush()
+                    if stop.is_set():
+                        break
+                    stop.wait(1)
+                    index += 1
+
         worker = threading.Thread(target=sample) if sampled else None
+        observer = threading.Thread(target=observe_host)
+        observer.start()
         if worker:
             worker.start()
         try:
@@ -131,6 +231,8 @@ def execute(tree, output, image, config, seconds, files, script, sampled=False, 
             stop.set()
             if worker:
                 worker.join()
+            observer.join()
+    (output/'contention.json').write_text(json.dumps(contention_metrics(output), indent=2)+'\n')
     return rips
 
 
@@ -157,6 +259,7 @@ def collect(tree, applications, output, image, config, seconds, sampled=False, t
                    min_cycles=min(row['cycles'] for row in threads),
                    avg_latency_us=statistics.mean(row['avg'] for row in threads)*scale,
                    raw=str(output))
+    metrics['contention'] = json.loads((output/'contention.json').read_text())
     if tools_only:
         metrics['requested_cycles'] = seconds*1000000//config['period_us']
         metrics['completed_requested_cycles'] = metrics['min_cycles'] >= metrics['requested_cycles']
@@ -300,6 +403,7 @@ echo $? > /output/stress.rc
         script = script.replace(' echo CASE_REALTIME_END', end+'\n echo CASE_REALTIME_END')
     execute(tree, output, image, config, 2, files, script, timeout_seconds=90)
     metrics = ros2_metrics(output, image)
+    metrics['contention'] = json.loads((output/'contention.json').read_text())
     (output/'metrics.json').write_text(json.dumps(metrics, indent=2)+'\n')
     if any(status != 0 for status in metrics['statuses'].values()):
         raise RuntimeError('ROS 2 startup/dataflow failed: '+str(metrics['statuses']))
@@ -318,6 +422,7 @@ def report(raw, output):
                         if line.startswith('CONFIG_') and '=' in line)
         boot = configuration['selected_boot_image']
         pins = json.loads((arm/'pinning.json').read_text())
+        contention = metrics.get('contention', {})
         rows.append(dict(cycle=int(arm.name.split('-', 1)[0]), image=metrics['image'],
                          requested_seconds=metrics['requested_duration_seconds'],
                          minimum_thread_cycles=metrics['min_cycles'],
@@ -329,6 +434,9 @@ def report(raw, output):
                          requested_high_res_timers=settings.get('CONFIG_HIGH_RES_TIMERS'),
                          requested_preempt_lazy=settings.get('CONFIG_PREEMPT_LAZY'),
                          actual_vcpu_host_cpus=json.dumps([pin['host_cpus'] for pin in pins]),
+                         guest_steal_fraction=(contention.get('guest_cpu_counters') or {}).get('cpu', {}).get('steal_fraction'),
+                         host_load1_max=contention.get('host_load1_max'),
+                         host_vcpu_runqueue_wait_ms=contention.get('host_vcpu_runqueue_wait_ms'),
                          raw=str(arm)))
     with (output/'arms.csv').open('w', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator='\n')
@@ -347,7 +455,7 @@ def main():
     parser.add_argument('--pilot-image', choices=('native', 'aot'), default='native')
     parser.add_argument('--pilot-sample', action='store_true')
     parser.add_argument('--report-output', type=Path)
-    parser.add_argument('phase', choices=('pilot', 'tools-pilot', 'integrity-pilot', 'ros2-pilot', 'ros2-load-pilot', 'ros2-report', 'pairs', 'attribute', 'trace', 'trace-report', 'report'))
+    parser.add_argument('phase', choices=('pilot', 'contention-pilot', 'tools-pilot', 'integrity-pilot', 'ros2-pilot', 'ros2-load-pilot', 'ros2-report', 'pairs', 'attribute', 'trace', 'trace-report', 'report'))
     args = parser.parse_args()
     raw = args.tree/'raw/realtime'/args.run
     config_path = raw/'config.json' if args.phase in ('trace-report', 'ros2-report', 'report') else HERE/'config.json'
@@ -365,6 +473,15 @@ def main():
     os.sched_setaffinity(0, set(config['host_cpus']))
     raw.mkdir(parents=True, exist_ok=True)
     (raw/'config.json').write_text(json.dumps(config, indent=2)+'\n')
+    if args.phase == 'contention-pilot':
+        output = raw/('pilot-'+args.pilot_image)
+        execute(args.tree, output, args.pilot_image, config, 2, {}, '''set -e
+echo CASE_REALTIME_START > /dev/console
+/bin/busybox sleep 2
+echo CASE_REALTIME_END > /dev/console
+''', timeout_seconds=90)
+        print((output/'contention.json').read_text())
+        return
     if args.phase in ('ros2-pilot', 'ros2-load-pilot'):
         print(json.dumps(collect_ros2(args.tree, args.applications, raw/('pilot-'+args.pilot_image), args.pilot_image, config,
                                      interference=args.phase == 'ros2-load-pilot')))
@@ -386,9 +503,13 @@ def main():
                          aot_max_us=pair['aot']['max_latency_us'],
                          gap_us=pair['aot']['max_latency_us']-pair['native']['max_latency_us'],
                          ratio=pair['aot']['max_latency_us']/pair['native']['max_latency_us'],
-                         postgres_cost_ratio=pair['native']['postgres_tps']/pair['aot']['postgres_tps']))
+                         postgres_cost_ratio=pair['native']['postgres_tps']/pair['aot']['postgres_tps'],
+                         **{image+'_'+field: pair[image]['contention'].get(field)
+                            for image in arms for field in ('host_load1_max', 'host_vcpu_runqueue_wait_ms')},
+                         **{image+'_guest_steal_fraction': (pair[image]['contention'].get('guest_cpu_counters') or {}).get('cpu', {}).get('steal_fraction')
+                            for image in arms}))
         with (raw/'pairs.csv').open('w', newline='') as stream:
-            writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+            writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator='\n')
             writer.writeheader(); writer.writerows(rows)
     summary = dict(pairs=len(rows), instrumented=args.phase in ('attribute', 'trace'),
                    median_paired_max_ratio=statistics.median(row['ratio'] for row in rows),
