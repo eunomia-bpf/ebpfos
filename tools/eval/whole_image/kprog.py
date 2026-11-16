@@ -163,6 +163,64 @@ def operation_inputs(tree, ranking, output, *, jobs, family=None):
     print(json.dumps(receipt), flush=True)
 
 
+def linked_operation_inputs(tree, inputs, output, jobs):
+    """Run actual records through the full upstream proof-link input stage.
+
+    A sized entry symbol supplies the record boundary that native-link needs;
+    the canonical compiled unit and its native bytes are never overwritten.
+    """
+    from tools.aot.elf import ELF
+    from tools.aot.link import write_tiers
+    encoder = encoder_module()
+    linker = tree/'build/tools/kprog/release/native-link'
+    selected = [row for page in sorted(inputs.glob('records*.csv')) for row in csv.DictReader(page.open())]
+    output.mkdir(parents=True,exist_ok=True)
+
+    def link(row):
+        folder = output/row['id']/row['offset']
+        folder.mkdir(parents=True,exist_ok=True)
+        image = ELF(inputs/row['id']/(row['offset']+'.o'))
+        text = next(i for i,s in enumerate(image.sections) if s.name == '.text')
+        before = image.sections[text].data
+        image.add_global('__kprog_record_entry',text,0,len(before))
+        image.symbols[-1][1] = 0x12
+        native = folder/'operation.native.o'
+        image.write(native)
+        proof = folder/'operation.proof.o'
+        command = [str(linker),'--input',str(native),'--symbol','__kprog_record_entry',
+                   '--mode','proof','--preserve-entry-abi','--output',str(proof)]
+        (folder/'command.json').write_text(json.dumps(command)+'\n')
+        result = subprocess.run(command,capture_output=True,text=True)
+        (folder/'native-link.log').write_text(result.stdout+result.stderr)
+        status,error,after_size,objects = 'link_unavailable',result.stderr.strip(),'',0
+        if result.returncode == 0:
+            try:
+                entry,functions,end,rodata = encoder.parse_proof_object_program('operation',folder)
+                source = encoder.render_program('operation',entry,functions,kind='xdp',exit_addr=end,rodata16=rodata)
+                (folder/'operation.bpf.c').write_text(source)
+                after = ELF(proof,load_symbols=False)
+                after_size = len(next(s.data for s in after.sections if s.name == '.text'))
+                objects = len(rodata)
+                status,error = 'linked_and_rendered',''
+            except (ValueError,KeyError,NotImplementedError,RuntimeError,subprocess.CalledProcessError) as failure:
+                status,error = 'linked_render_unavailable',str(failure)
+        return dict(id=row['id'],function=row['function'],offset=row['offset'],
+                    families=row['machine_mnemonics'],status=status,returncode=result.returncode,
+                    original_bytes=len(before),linked_bytes=after_size,readonly_objects=objects,
+                    reason=error,label='trusted')
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        records = list(pool.map(link,selected))
+    write_tiers(output/'records.csv',records,
+                fieldnames=['id','function','offset','families','status','returncode','original_bytes',
+                            'linked_bytes','readonly_objects','reason','label'])
+    receipt = dict(records=len(records),definitions=len({row['id'] for row in records}),
+                   statuses=dict(Counter(row['status'] for row in records)),kprog_commit=COMMIT,
+                   inputs=str(inputs),linker=str(linker),
+                   scope='upstream proof-link and renderer input stage; entry boundary is fixture metadata; original compiled definitions unchanged; no verifier or ISA-fidelity verdict')
+    (output/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
+    print(json.dumps(receipt),flush=True)
+
+
 def operation_observations(tree, inputs, output, *, family='mov-gs'):
     """Compare observed instruction bytes with the unmodified kprog statement."""
     from tools.aot.elf import ELF
@@ -829,6 +887,7 @@ def main():
     parser.add_argument('--tree', type=Path)
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--operation-inputs', type=Path, help='ranked compiled Source report')
+    parser.add_argument('--linked-operation-inputs', type=Path, help='actual records for the full upstream proof-link input stage')
     parser.add_argument('--segment-observations', type=Path, help='retained actual record translations')
     parser.add_argument('--lea-observations', type=Path, help='retained actual LEA record translations')
     parser.add_argument('--lea-code-observations', type=Path, help='retained LEA records for their code-address relation')
@@ -846,6 +905,9 @@ def main():
     parser.add_argument('--family')
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
     args = parser.parse_args()
+    if args.linked_operation_inputs:
+        linked_operation_inputs(args.tree,args.linked_operation_inputs,args.output,args.jobs)
+        return
     if args.call_contexts:
         call_contexts(args.tree,args.call_contexts,args.output,args.jobs,bodies=args.native_call_bodies,
                       relocations=args.native_call_relocations)
