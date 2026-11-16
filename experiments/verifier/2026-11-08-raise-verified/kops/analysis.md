@@ -4477,3 +4477,47 @@ No native/proof instruction bytes, compiled definitions, ordinary ABI or
 runtime checks change; coerce>=8 and compiled-instruction preservation stay
 intact. Source is pushed before the parent pin. KVM proof and the sole next
 Native refresh wait for completion of the current-base 1,770-member report.
+
+851 completes all 552 targeted loads in 881 s: 200 verified, 334 rejected,
+17 budget outcomes and one incomplete diagnostic. No definition is left
+never attempted. Together with 848's completed outcomes and 850's 18 exact
+retained inputs, the common collector records all 1,770 unique definitions.
+
+| Current Native a7, same historical 1,770-member class | Definitions |
+| --- | ---: |
+| Verified | 624 |
+| Rejected | 1,093 |
+| Of those rejected, terminating R12 !read_ok | 145 |
+| Other terminating register-initialization diagnostics | 111 |
+| CPU budget exceeded, without a verdict | 51 |
+| Incomplete verifier diagnostic, without a verdict | 2 |
+| Never attempted or absent from the combined cohort | 0 |
+
+The remaining 145 is an observed first-refusal count. The 53 uncertain loads
+do not establish absence of a latent R12 failure, and other earlier refusal
+classes do not prove later instructions. Historical R12 diagnostics numbered
+1,668; that difference is not a claim that every shifted diagnostic verified.
+The 624 admissions are normal kernel/JIT outcomes, not completed kprog
+instruction-correspondence proofs. All semantic trust labels keep their
+existing scope. This is a finished historical-class report, not a new full
+configuration result or a change to the six measurement definitions.
+
+856 publishes the generated 1,770-row entries and baseline comparison,
+common census receipt and cohort metadata. It only collects completed
+same-base observations; no guest is rerun. Collection settings explicitly
+record the actual 6144 MiB/four requested loaders/60 CPU-second budget used
+by the three source parts. 855's first collection used the collector's
+default settings in that metadata; 856 corrects those descriptive fields
+without changing any verdict or rerunning a guest. Native remains
+a7f4337b7, image mtime_ns 1794851442859442771, size 5,014,528 bytes.
+
+852 passes the two existing host controls for collection and retained-root
+handling. The existing instruction-preservation KVM controller now also
+loads an ordinary Native call, without a KOperation marker or descriptor
+mask, and requires the same R12 rejection as an ordinary helper. 853 fails
+that fixture's initial BTF lookup because ktime_get_ns is inlined in this
+isolation image. Using native_sched_clock, confirmed in the actual ELF/BTF,
+854 passes both negative arms and all compiled-instruction controls on a7.
+The Native prototype-path diagnostic is checked, rather than assuming the
+ordinary kfunc path. This adds no host test node or runtime image check.
+The new kernel repair remains committed source pending its next-base tests.
