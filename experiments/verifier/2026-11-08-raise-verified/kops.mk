@@ -433,6 +433,10 @@ kops-ud2-model-trace:
 	  --formal-targets Reference.X86 Refinement.X86Dispatcher --output $(RAW)/kops-ud2-model-$(KOPS_RUN)
 
 .PHONY: kops-ud2-contexts
+kops-ud2-observations:
+	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
+	  --ud2-observations $(KOPS_OPERATION_INPUTS) --output $(RAW)/kops-ud2-observations-$(KOPS_RUN)
+
 kops-ud2-contexts:
 	$(PYTHON) -m tools.eval.whole_image.kprog --tree $(T) --jobs $(JOBS) \
 	  --ud2-contexts $(KOPS_OPERATION_INPUTS) --output $(RAW)/kops-ud2-contexts-$(KOPS_RUN)
