@@ -74,21 +74,28 @@ def test_record_readers(tmp_path):
     # object must retain the same nominal input, including a renamed helper
     # absent from Native's function inventory.
     import json
+    from pathlib import Path
     from tools.aot.census import prepare as prepare_census
+    # Census reads an x86 relocatable Native object. Reuse the same C/BTF
+    # fixture rather than passing its BPF object as a Native ELF.
+    native_object, native_btf = tmp_path/'native-x86.o', tmp_path/'native.btf'
+    subprocess.run(['clang-18', '-O1', '-g', '-c', native, '-o', native_object], check=True)
+    subprocess.run(['llvm-objcopy-18', '--dump-section', '.BTF='+str(native_btf), obj], check=True)
+    subprocess.run(['llvm-objcopy-18', '--add-section', '.BTF='+str(native_btf), native_object], check=True)
     compiled = tmp_path/'census-units'
     (compiled/'0').mkdir(parents=True)
     (compiled/'0/lowered.bc').write_bytes(ll.read_bytes())
     (compiled/'compilation.json').write_text(json.dumps([
         dict(id='0', function='scalar.clone', stage='compiled')]))
     census = tmp_path/'census-prepared'
-    prepare_census(compiled, obj, census, toolchain.path('census-unit'),
+    prepare_census(compiled, native_object, census, toolchain.path('census-unit'),
                    toolchain.path('bpf-codegen'), selection={'scalar.clone'},
                    object_arguments=toolchain.path('btf-types.so'))
     packaged = subprocess.check_output(['llvm-dis-18', census/'0/load.bc', '-o', '-'], text=True)
     assert 'arg:untrusted' in packaged
     entry, = json.loads((census/'entries.json').read_text())
     assert entry['program'] == 'scalar.clone' and entry['tier'] == 'auto'
-    assert b'arg:untrusted' in __import__('pathlib').Path(entry['object']).read_bytes()
+    assert b'arg:untrusted' in Path(entry['object']).read_bytes()
 
     # A cast of a loaded header belongs to that pointer's later verification,
     # rather than erasing the enclosing iterator's matched input type.
