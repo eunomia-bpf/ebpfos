@@ -4,6 +4,9 @@ PERF_RUN ?= $(shell date -u +%Y%m%dT%H%M%SZ)
 .PHONY: perf-m10-static-trampoline
 perf-m10-static-trampoline: $(T)/inputs/exporter/image_export
 	EBPFOS_IMAGE_LINK_TREE=$(T) PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q --guest --kernel-image=$(T)/inputs/native.bzImage --guest-results=$(T)/raw/attribution/$(PERF_RUN) runtime/tests/test_native_call_kvm.py::test_variadic_static_trampoline_load
+.PHONY: perf-m10-component-versions
+perf-m10-component-versions:
+	$(PYTHON) experiments/usecases/component-composition/versions.py --tree $(T) --holder $(PERF_HOLDER) --release $(PERF_RELEASE) --scope components-view --kernel $(T)/kernel --out $(T)/raw/components/$(PERF_RUN)
 .PHONY: perf-m10-source-scope
 perf-m10-source-scope:
 	$(PYTHON) -m tools.toolchain bpf-codegen --output $(T)/compiler/bpf-codegen
