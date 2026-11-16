@@ -320,3 +320,4 @@ a7f4337b7,will-856,register_class_complete,,,,,,,2,COMPLETE1770unique624verified
 39f235844,will-860,formal_parameter_debug_priority,,,,,,,82,PASShost1node80.56s;formalfirstandlocalfirstexacttypepriority;LLVMphysicalinstructionsunchanged;nonewguestcount
 39f235844,will-861,scalar_move_frame_model,,,,,,,52,FAILLeanrecordlambdaoffsideparse519;wholemodulenotverified;errorrecoverySorryAxisnotproof;normalKVMcountsunchanged
 39f235844,will-862,scalar_move_frame_model_fixed,,,,,,,50,PASSwholeLeanmodule;registerreadandfullMOVrelation;axiomspropextClassical.choiceLean.ofReduceBoolQuot.sound;nosorryAx;conditionalentrymodelnotwholedefinitionproof
+39f235844,will-863,stack_tagged_register_adapter,144,,,,,,9,PASSrealKVM4processes4608comparisons0mismatches;actualSPnativeLEAinputsandprivatearenastacktags;boundedCcorrespondencenotsemanticdefinitionproof

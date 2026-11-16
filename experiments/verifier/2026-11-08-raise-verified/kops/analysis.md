@@ -4653,3 +4653,27 @@ C-adapter/hardware matrix. It supplies neither the concrete C/BPF entry
 certificate nor the private-stack/helper-event correspondence. Semantic
 KOperation labels remain trusted; no guest or normal-load count is added.
 The 861 failure remains recorded separately above.
+
+### 2026-11-16: actual C adapter with stack-tagged aliases, job 863
+
+Question: do native register values derived from the actual SP agree with
+the pinned C adapter's private-arena STACK pointers across MOV widths, aliases,
+high bytes and SP writes? Setup: source 770cc935b4, Native39f unchanged
+(image mtime_ns 1794861164461525654, size 5,018,624), 2 GiB/four-CPU KVM
+guest, four independent observer processes, same shared kprog observer build.
+Native fixture LEAs seed non-SP inputs at offsets from the observed SP,
+preserving flags. C inputs use matching private-arena pointers with STACK
+tags. Per-form metadata retains exact MOV bytes and seed offsets.
+
+| Forms | Comparisons | Mismatches | Step seconds |
+| ---: | ---: | ---: | ---: |
+| 144 | 4,608 | 0 | 9 |
+
+The guest boots normally. The actual C read/write macros materialize aliases
+and handle partial writes consistently with the processor for these inputs.
+The previous scalar-input control is not replayed. These bounded observations
+complement 862's universal coherent-entry numeric MOV theorem; concrete
+source-entry certification, private-stack release, helper effects, authority
+and whole-definition correspondence remain separate. All semantic labels stay
+trusted; there is no image build, trusted retry, whole-configuration count or
+normal-load verdict added by this control. All raw outputs remain in the tree.
