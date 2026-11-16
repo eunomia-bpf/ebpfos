@@ -32,6 +32,12 @@
     "native_link_tool": "build/tools/kprog/release/native-link",
     "before_empty_fix_dispositions": "raw/kops-family-dispositions-source740-linked-all-20261116",
     "source_patch": "experiments/verifier/2026-11-08-raise-verified/kprog-empty-stream.patch",
-    "nop_model": "raw/kops-linked-model-observations-source740-nop-model-20261116"
+    "nop_model": "raw/kops-linked-model-observations-source740-nop-model-20261116",
+    "lea_rip_model": "raw/kops-lea-relocation-model-source740-rip-assoc-20261116",
+    "lea_rip_contexts": "raw/kops-lea-relocation-contexts-source740-rip-context-20261116",
+    "formal_source_patches": [
+      "experiments/verifier/2026-11-08-raise-verified/kprog-lea-relocation.patch",
+      "experiments/verifier/2026-11-08-raise-verified/kprog-lea-relocation-assoc.patch"
+    ]
   }
 }

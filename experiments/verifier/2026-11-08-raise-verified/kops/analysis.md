@@ -3484,3 +3484,18 @@ checked module prints no admitted-proof axiom. No memory guard or theorem
 premise is relaxed. Module-level parallelism remains in the existing runner;
 this focused dependency finishes within a minute. New whole-definition
 verified gain remains zero and the current trusted labels are unchanged.
+
+
+Job 784 completes the actual-record premise table in three seconds: 3,415
+LEA instructions across 1,827 owning definitions, with 3,401 matching the
+proved RIP64 template and 14 outside it. Of the matching contexts, 3,389
+point to writable `__bug_table`, nine need external-symbol binding and three
+are unrelocated PC-relative forms. One PC-relative form belongs to a compound
+record; this is separate from the two earlier single-instruction controls.
+The CSV retains every actual instruction byte, destination, source displacement,
+text relocation, target section flags and object-internal code/string
+relocations. Final load-time PC/range/target and object authority remain
+explicit premises; an unrelocated zero displacement is never mistaken for a
+final relocated address. All owning definitions keep trusted proof labels.
+The template/model evidence adds no ordinary code check or new whole-image
+number; it does not establish all operations in a compound record.

@@ -1119,3 +1119,15 @@ NOP rows are superseded. All 5,688 proof owners stay trusted, no normal tiers
 or six-number definitions change. VERIFIED 840486e338 aligned the parent
 kernel pointer with the actual c8d24aad1 cohort. KOPS has no pending guest or
 writer and holds no wait on 748.
+
+
+KOPS 783 checks a universal seven-byte RIP64 LEA decode/relocation/full-frame
+model in the existing upstream theorem module, covering all 16 destination
+registers and arbitrary signed32 displacement. 782's failed associativity
+proof is retained and superseded. 784 binds actual bytes and relocation
+premises: 3,401 matching LEA instructions, 14 outside, 3,389 writable bug-table
+targets, nine external symbols and three PC-relative contexts. Object rights,
+lifetime, final target/range, token representation and compound composition
+remain separate; no readonly relabeling, compiled-code rewrite or whole-
+definition verified promotion. Supplementary proof tables and axioms are in
+the current kops experiment, alongside the existing all-trusted attachment.

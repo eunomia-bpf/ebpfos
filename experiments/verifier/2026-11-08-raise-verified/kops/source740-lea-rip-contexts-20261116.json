@@ -1,0 +1,21 @@
+{
+  "records": 3415,
+  "instructions": 3415,
+  "definitions": 1827,
+  "templates": {
+    "RIP64": 3401,
+    "outside_RIP64": 14
+  },
+  "contexts": {
+    "__bug_table": 3389,
+    "outside-template": 14,
+    "PC-relative": 3,
+    "external-symbol": 9
+  },
+  "writable_targets": 3389,
+  "formal_results": "/workspaces/store/trees/edit-loop-native/raw/kops-lea-relocation-model-source740-rip-assoc-20261116",
+  "formal_model": "checked",
+  "inputs": "/workspaces/store/trees/edit-loop-native/raw/kops-operation-inputs-source740-renderer-20261116",
+  "kprog_commit": "1c76020b9c6a12b4fd6a5e4fa75ef23ebf34d722",
+  "scope": "actual RIP64 byte and relocation premises for the universal address-only model; target mutability retained; no object authority or whole-definition acceptance claim"
+}
