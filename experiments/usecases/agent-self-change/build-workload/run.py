@@ -72,8 +72,10 @@ build_phase plain
 for component in COMPONENTS; do
   short=${component#function:}
   rm -f /output/hold-ready /output/release
-  /image-link --result "/output/tx-$short.json" --jit-metadata \
-      --cgroup /sys/fs/cgroup/agent "/changed/$short/image.tsv" -- /hold.sh \
+  # A plan names its objects relative to itself and the loader resolves them
+  # from its own working directory, so the package directory is the cwd.
+  ( cd "/changed/$short" && /image-link --result "/output/tx-$short.json" \
+      --jit-metadata --cgroup /sys/fs/cgroup/agent image.tsv -- /hold.sh ) \
       > "/output/link-$short.published.log" 2>&1 &
   linkpid=$!
   # The build starts only once the loader reports the link live.
@@ -83,10 +85,10 @@ for component in COMPONENTS; do
       "$( [ -f /output/hold-ready ] && echo yes || echo no )" >> /output/links.tsv
   build_phase "published-$short"
   touch /output/release
+  # The loader detaches its own link when the held command returns, so the
+  # phase after this one runs with the image's bodies restored by that exit.
   wait $linkpid
-  /image-link --result "/output/tx-$short.rollback.json" --jit-metadata \
-      --cgroup /sys/fs/cgroup/agent /dev/null > "/output/link-$short.rollback.log" 2>&1
-  printf 'rolledback-%s\t%s\trollback_rc=%s\n' "$short" "$short" "$?" >> /output/links.tsv
+  printf 'rolledback-%s\t%s\tloader_rc=%s\n' "$short" "$short" "$?" >> /output/links.tsv
   build_phase "rolledback-$short"
 done
 touch /output/peer-stop
@@ -107,15 +109,19 @@ def pair_components(pair, wanted):
 
 
 def package_files(directory):
-    names = []
-    for line in (directory / 'image.tsv').read_text().splitlines():
-        if not line.strip():
-            continue
-        fields = line.split('\t')
-        names.append(fields[0])
-        if len(fields) > 4 and fields[4]:
-            names.append(fields[4])
-    return [n for n in dict.fromkeys(names) if (directory / n).is_file()]
+    """The package's own file list, as the producer wrote it.
+
+    A plan names its object and frame table, but the loader also reads
+    `functions.tsv` and `operations.tsv` beside it, and a package that carries
+    only the two the plan names fails at its first load. `files.json` is what
+    the producer records as the package's inputs, so it is what travels.
+    """
+    listing = json.loads((directory / 'files.json').read_text())
+    names = {'image.tsv': directory / 'image.tsv'}
+    for name, path in listing.items():
+        base = 'image.tsv' if name.startswith('image.tsv') else Path(path).name
+        names[base] = Path(path)
+    return {n: p for n, p in names.items() if p.is_file()}
 
 
 def main():
@@ -157,8 +163,8 @@ def main():
              'hold.sh': out / 'hold.sh', 'run.sh': out / 'run.sh'}
     for holder, directory in chosen:
         short = holder.split(':', 1)[1]
-        for name in package_files(directory):
-            files['changed/%s/%s' % (short, name)] = directory / name
+        for name, path in package_files(directory).items():
+            files['changed/%s/%s' % (short, name)] = path
 
     launch = r'''#!/bin/busybox sh
 set -u
