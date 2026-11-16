@@ -3,3 +3,5 @@ job,revision,configuration,image,control,matched_vcpus,host_read_events,host_los
 1201,a4a1ce1a19,04-isolation,native,sleep_pilot_KVM_identity,4,95206,0,,,3155,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-host-scheduler-pilot-kvm/pilot-native
 1202,a4a1ce1a19,04-isolation,native,full_duration_instrumented_control,4,1289674,0,9178438,3749,4001,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-host-scheduler-latency-trace/00-native
 1202,a4a1ce1a19,04-isolation,aot,full_duration_instrumented_control,4,1203589,0,9980415,5312,5997,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-host-scheduler-latency-trace/00-aot
+1205,3377dccb3e,04-isolation,native,parallel_reader_wait_guest_incomplete,,,,,,,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-parallel-trace-pilot/pilot-native
+1206,ee1c5b6593,04-isolation,native,nonblocking_parallel_short_pilot,4,1177278,0,0,4086,5267,/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-parallel-trace-nonblocking-pilot/pilot-native

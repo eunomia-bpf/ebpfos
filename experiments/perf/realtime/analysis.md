@@ -819,3 +819,33 @@ compression, preserving stack continuations and per-CPU order when merging
 their printed timestamps. Cross-CPU timestamp ties retain only that printed
 precision. It changes diagnostic collection, not workload settings or the
 10 ms stop. Its focused pilot and final confirmation are recorded below.
+
+The first parallel pilot, job 1205, reaches workload startup but never exports
+a completed guest result. The source tracing_on path wakes the global pipe's
+waiters when tracing stops, leaving a blocked per-CPU pipe reader asleep.
+The controller times out; collected host events and serial output remain,
+while guest workload/result files were not exported. This failure supplies
+no cyclic maximum or admission result.
+
+ee1c5b6593 uses a small canonical trace-drain program with nonblocking reads,
+polling the tracing state, one process per CPU, feeding parallel compression.
+Each reader has a retained status file, and quiet CPUs can finish without a
+signal or a fabricated event. Job 1206 passes the real short Native pilot in
+29 seconds including tool build and guest setup: all four drain statuses and
+the aggregate reader status are zero, guest read events 377,343, no reported
+overrun/commit-overrun/drop, 7,771 matched deadlines, and cyclic thread counts
+1,977 / 1,807 / 1,997 / 1,990. Its maximum is 4,086 us; the largest retained
+timer deadline delay is 4,076.239 us and largest wake-to-run delay 11 us.
+Those two maxima can belong to different cycles and are not added. Host
+capture also reports zero loss and maps all four vCPUs. This qualifies the
+parallel capture path on the short pilot, not its full-duration capacity.
+
+The merged text decoder exposed a host processing bottleneck on the long
+confirmation. 1f97b89e73 instead filters each CPU's event headers before
+timestamp merging, retaining a direct trace_part and source line for each
+record. Raw stack continuations remain in their original compressed parts;
+the full merged text view remains available. No event or workload is removed
+from capture. Job 1207 is the one final long diagnostic confirmation, using
+the same workloads and fixed stop. Its worker starts at b219ed8fda, with
+kernel checkout 8630c440b1; its decoder was loaded before this host-only
+processing improvement. Its paired result remains pending completion.
