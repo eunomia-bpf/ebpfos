@@ -700,6 +700,20 @@ def test_boot_body_and_native_call_survive_packaging(tmp_path):
     recorded = json.loads(facts.read_text())['functions']
     assert set(recorded) == {'common', 'only_a', 'only_b'}
     assert all(paths == ['arg0:p'] for paths in recorded.values()), recorded
+    memory_source, memory_ir = tmp_path/'memory.c', tmp_path/'memory.ll'
+    memory_source.write_text('void memory_only(int *p) { asm volatile(""::"r"(p):"memory"); }\n'
+        'void guarded_memory(int *p) { if(p) asm volatile(""::"r"(p):"memory"); }\n')
+    subprocess.run(['clang-18', '-target', 'bpf', '-O1', '-g', '-S', '-emit-llvm',
+                    '-c', memory_source, '-o', memory_ir], check=True)
+    memory_ir.write_text('\n'.join(line+', !ebpfos.koperation.func !99000, '
+        '!ebpfos.koperation.memory !99001' if 'asm sideeffect' in line else line
+        for line in memory_ir.read_text().splitlines())+
+        '\n!99000 = !{i32 1}\n!99001 = !{i32 0, i32 4, i1 true}\n')
+    memory_facts = tmp_path/'memory-facts.json'
+    subprocess.run([toolchain.path('bpf-codegen'), '--source-invariant-facts='+str(memory_facts),
+                    memory_ir], check=True)
+    assert json.loads(memory_facts.read_text())['functions'] == {
+        'memory_only': ['arg0:p'], 'guarded_memory': []}
     candidate = tmp_path/'candidate.c'
     candidate.write_text('int only_a(int *p, int *q) {\n int a = *p;\n return a + *q;\n}\n')
     unit, emitted, rebound = (tmp_path/name for name in ('candidate.bc', 'candidate.o', 'rebound.o'))

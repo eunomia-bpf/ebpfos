@@ -172,7 +172,7 @@ inline std::optional<std::string> sourceFieldPath(llvm::Value *base) {
   return sourceFieldPath(base,0,active);
 }
 
-// Visit every load, store and atomic of FUNCTION through a pointer the
+// Visit every load, store, atomic and decoded KOperation memory use through a pointer the
 // source may leave NULL (not a local, a global or a constant), with its base
 // pointer and whether a dominating source branch tests that pointer first.
 template<typename Visit>
@@ -180,15 +180,24 @@ inline void forEachSourceUse(llvm::Function &function, Visit &&visit) {
   using namespace llvm;
   DominatorTree dominance(function);
   for(Instruction &instruction:instructions(function)) {
+    auto use=[&](Value *pointer) {
+      if(!pointer || pointer->getType()->getPointerAddressSpace())return;
+      Value *base=sourceInvariantBase(pointer);
+      if(isa<AllocaInst>(base) || isa<GlobalVariable>(base) || isa<ConstantPointerNull>(base))return;
+      visit(instruction,base,image_nonnull_detail::sourceNonnullByBranch(base,instruction,dominance));
+    };
     Value *pointer=nullptr;
     if(auto *load=dyn_cast<LoadInst>(&instruction))pointer=load->getPointerOperand();
     else if(auto *store=dyn_cast<StoreInst>(&instruction))pointer=store->getPointerOperand();
     else if(auto *atomic=dyn_cast<AtomicRMWInst>(&instruction))pointer=atomic->getPointerOperand();
     else if(auto *atomic=dyn_cast<AtomicCmpXchgInst>(&instruction))pointer=atomic->getPointerOperand();
-    if(!pointer || pointer->getType()->getPointerAddressSpace())continue;
-    Value *base=sourceInvariantBase(pointer);
-    if(isa<AllocaInst>(base) || isa<GlobalVariable>(base) || isa<ConstantPointerNull>(base))continue;
-    visit(instruction,base,image_nonnull_detail::sourceNonnullByBranch(base,instruction,dominance));
+    use(pointer);
+    // The decoded source footprint is already shared with pointer-result
+    // inference. Backend preparation loads/stores for that very access use
+    // this call's line, so retain its original condition at the same site.
+    if(auto *call=dyn_cast<CallBase>(&instruction))
+      for(Use &operand:call->args())
+        if(koperationMemoryAccess(*call,operand))use(operand.get());
   }
 }
 
