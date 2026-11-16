@@ -1446,3 +1446,57 @@ encoding supplies no numeric residue and would retain the same obligation.
 No optional pass, admission fact, kernel change or unchanged guest replay was
 added for this route. Current refusals remain stack index 99 and atomic
 alignment 36; the existing source-writer/provenance work remains necessary.
+
+## Retained source writer bounds for the process component
+
+Question: which initialization and stored-value evidence is actually present
+for the namespace level used by the process component's local array index?
+The existing effect-field-writes tool analyzes the two complete retained
+Native source units kernel/pid and kernel/pid_namespace in parallel, against
+the installed isolation Native BTF. Neither invocation uses complete-image:
+these source slices cannot close an image-wide writer or alias graph. The
+installed Native base, eBPFOS image and kernel checkout 8630c440b1 remain
+unchanged. No component guest is rerun for this diagnostic.
+
+Job 1223 actually runs c020e51c29, completing in 24 seconds including tool
+build. It retains the static initializer level = 0. The constructor's field
+write appears only as source_aggregate_layout_candidate at byte offset 176;
+its value evidence is omitted because the destination provenance remains
+open. This is a diagnostic omission, not a newly discovered field contract.
+
+8e3829ee99 keeps the existing candidate destination classification and records
+its independent integer-value evidence in writer-bounds.tsv. It reuses the
+existing source branch bound analysis and the shared row emitter; candidate
+rows never update scalarHints, field hints, access declarations, writer
+closure or read permissions. The diagnostic adapter first applies stock
+mem2reg to each retained source unit, so a source local's store/reload spelling
+does not hide its dominating branch. This modifies only diagnostic IR; no
+production compilation pass or runtime guard is added.
+
+| Retained source evidence | Job | Maximum | Evidence / status |
+| --- | --- | ---: | --- |
+| Static namespace initializer | 1223, 1224 | 0 | Exact integer initializer |
+| Constructor store, original diagnostic | 1223 | — | Layout candidate; destination unresolved |
+| Constructor store, promoted SSA diagnostic | 1224 | 32 | Existing source branch; layout candidate; upper bound, not exact value |
+
+1224 actually runs 8e3829ee99 and completes in 24 seconds including tool
+build. The actual constructor row is instruction 76, Native BTF type 96850,
+field level, offset 176, width 4, maximum 32,
+source_layout_candidate_source_branch, read_promotion 0 and exact_value 0.
+Focused inspection confirms that no aggregate field bound or unsigned_max
+hint is emitted for this candidate and its unresolved destination remains
+in writer-effects.tsv. The initializer remains maximum 0. Source inputs,
+diagnostic bitcode and all tables are retained under
+raw/attribution/20261116-m10-guarded-source-writers/field-writers/{0,1}; the
+original diagnostic remains under 20261116-m10-source-field-writers.
+
+Conclusion: actual source initialization and one guarded constructor store
+are now separately visible, without promoting a local observation into a
+whole-image invariant. Remaining work is the constructor/object provenance,
+all writers and aliases, bulk/assembly effects, and publication/replacement
+closure. The process rejection at stack index 99 therefore remains open.
+The atomic alignment implementation boundary has been handed to CORE for
+the verifier owner: an x86-specific relaxation of the already admitted
+source-address route needs its own memory/fault-path proof; no alignment
+fact or kernel change was made here. The last normal component controls,
+the actual composed transaction and all paired workload ratios are unchanged.

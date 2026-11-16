@@ -1,0 +1,5 @@
+job,revision,configuration,source_unit,field,offset,maximum,evidence,read_promotion,exact_value,scope,raw
+1223,c020e51c29,04-isolation,kernel/pid,pid_namespace.level,176,0,integer_initializer,0,1,source_unit_diagnostic,/workspaces/store/trees/edit-loop-native/raw/attribution/20261116-m10-source-field-writers/field-writers/0
+1223,c020e51c29,04-isolation,kernel/pid_namespace,pid_namespace.level,176,,source_aggregate_layout_candidate_value_omitted,0,,unresolved_destination,/workspaces/store/trees/edit-loop-native/raw/attribution/20261116-m10-source-field-writers/field-writers/1
+1224,8e3829ee99,04-isolation,kernel/pid,pid_namespace.level,176,0,integer_initializer,0,1,source_unit_diagnostic,/workspaces/store/trees/edit-loop-native/raw/attribution/20261116-m10-guarded-source-writers/field-writers/0
+1224,8e3829ee99,04-isolation,kernel/pid_namespace,pid_namespace.level,176,32,source_layout_candidate_source_branch,0,0,unresolved_destination_and_open_writer_graph,/workspaces/store/trees/edit-loop-native/raw/attribution/20261116-m10-guarded-source-writers/field-writers/1
