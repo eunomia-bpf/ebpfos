@@ -249,6 +249,23 @@ application gain. The separate debug-stripped control still has only twelve
 input-equal definitions and equal 2/2 traffic. Raw MIR and summaries stay at
 `raw/attribution/20261115-restored-greedy-allocation/register-pressure/`.
 
+On November 16, diagnostic 1136 adds upstream deferred spilling and local
+reassignment to this same retained-input search (source ccb8482789, integrated
+as 8cecd78f32). All 231 compilations complete in the 2.45-second queue trial;
+each of the five allocator variants has 33 machine inputs identical to its
+source-ABI reference before allocation. Deferred spilling and local
+reassignment each retain all 63 stores and 76 loads. Both split modes also
+retain 63/76; wider eviction remains 62/76, with the same single-definition
+store difference. The debug-stripped control still has only twelve equal
+inputs and equal 2/2 accesses. [All per-definition rows](register-heuristics-20261116.csv)
+retain failures, exact options and the equality comparison. Raw MIR and summary:
+TREE/raw/attribution/20261116-retained-allocation-search/register-pressure/.
+These are retained compiler-input observations, not a fresh source call graph,
+an emitted production change or guest execution. The option search supplies
+no useful additional frame-traffic reduction; production defaults stay as
+they are. An isolated static store change remains insufficient evidence for
+a new full-image build or an application speedup.
+
 ## Nginx lock-wait attribution and hardware hints
 
 Queued profile 868 retained Native's samples from interrupted job 862 and collected
@@ -763,10 +780,12 @@ Host exposure limits: the static body scan on CPUs 4–23 completed at 09:34:35,
 during fork collection. Fork's last arm completes by 09:38:19.938. CONFIGS
 job 1133 starts config/boot at 09:38:26, overlapping syscall collection in
 the separate heavy group while this job runs in the two-slot kvm group.
-Its config stage lasts eleven seconds and its compilation remains active at
-this reader's completion. Installed image observations stay unchanged.
-The real artifact dependency was communicated to CONFIGS and CORE; no
-process was paused or killed. These arms have no per-arm host scheduler
+Its config stage lasts eleven seconds and the native-reader LLVM pass remains
+active at this reader's completion; boot.log identifies that exact pass.
+The 1133 receipt subsequently records Killed at 09:43:10, after this reader
+finished. Installed image observations stay unchanged. The real artifact
+dependency was communicated to CONFIGS and CORE; USECASE paused or killed
+no process. These arms have no per-arm host scheduler
 observer, and the broad ranges cannot distinguish host contention, guest
 scheduling and workload-level variation. This is not a quiet-host or causal
 old-versus-new compiler comparison.
