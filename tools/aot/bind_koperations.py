@@ -88,14 +88,34 @@ def relocate(source, output, bindings, *, codegen=None, ir=None, pool_namespace=
          source_invariants=source_invariants)
 
 
-def prepare(entries, bindings, output, *, codegen=None):
+def prepare(entries, bindings, output, *, codegen=None, original_entries=None, jobs=4):
     output.mkdir(parents=True, exist_ok=True)
-    result = []
-    for index, entry in enumerate(entries):
+    options = ()
+    if original_entries is not None:
+        from runtime.link.source_proposal import original_facts
+        facts = original_facts(original_entries, codegen, output/'original-facts', jobs=jobs)
+        options = ('--source-invariants-from='+str(facts),)
+
+    def one(item):
+        index, entry = item
         obj = output/f'bound-{index}.o'
-        relocate(entry['object'], obj, bindings, codegen=codegen,
-                 ir=entry.get('ir') or str(Path(entry['object']).parent/'load.bc'))
-        result.append({**entry, 'object': str(obj.resolve())})
+        emitted = output/f'emitted-{index}.o' if original_entries is not None else obj
+        relocate(entry['object'], emitted, bindings, codegen=codegen,
+                 ir=entry.get('ir') or str(Path(entry['object']).parent/'load.bc'),
+                 pool_namespace=str(index) if original_entries is not None else None,
+                 codegen_options=options)
+        result = dict(entry, object=str(obj.resolve()))
+        if original_entries is not None:
+            from tools.aot.constant_pools import pool
+            constants = output/f'constants-{index}.o'
+            result.pop('constant_pool', None)
+            if pool(emitted, obj, constants):
+                result['constant_pool'] = str(constants)
+        return result
+
+    from tools.common import thread_map
+    with thread_map(one, list(enumerate(entries)), jobs=jobs) as results:
+        result = list(results)
     (output/'entries.json').write_text(json.dumps(result, indent=2)+'\n')
     (output/'pools.json').write_text(json.dumps({entry['object']: entry['constant_pool']
         for entry in result if entry.get('constant_pool')}, indent=2)+'\n')
@@ -108,12 +128,16 @@ def main():
     for name in ('entries', 'bindings', 'output'):
         parser.add_argument('--'+name, type=Path, required=True)
     parser.add_argument('--codegen', type=Path, required=True)
+    parser.add_argument('--original-entries', type=Path,
+                        help='unmodified source entries supplying option B field paths')
+    parser.add_argument('--jobs', type=int, default=4)
     args = parser.parse_args()
     rows = list(csv.DictReader(args.bindings.open()))
     bindings = {int(row['old_id']): {key: int(value) for key, value in row.items()}
                 for row in rows}
     prepare(json.loads(args.entries.read_text()), bindings, args.output.resolve(),
-            codegen=args.codegen.resolve())
+            codegen=args.codegen.resolve(), jobs=args.jobs,
+            original_entries=json.loads(args.original_entries.read_text()) if args.original_entries else None)
 
 
 if __name__ == '__main__':

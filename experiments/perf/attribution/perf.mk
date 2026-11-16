@@ -4,6 +4,9 @@ PERF_RUN ?= $(shell date -u +%Y%m%dT%H%M%SZ)
 .PHONY: perf-m10-source-scope
 perf-m10-source-scope:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q tools/aot/test_census.py::test_boot_body_and_native_call_survive_packaging
+.PHONY: perf-m10-source-reemit
+perf-m10-source-reemit:
+	$(PYTHON) -m tools.aot.bind_koperations --entries $(PERF_COMPONENT)/entries.json --original-entries $(PERF_COMPONENT)/entries.json --bindings $(PERF_BINDINGS) --codegen $(T)/compiler/bpf-codegen --jobs $(JOBS) --output $(T)/raw/attribution/$(PERF_RUN)/source-scope/package
 .PHONY: perf-m10-component-verify
 # Reuse a prepared component and the normal-only image exporter on both bases.
 # PERF_COMPONENT names the retained input, not a new source/build tree.
