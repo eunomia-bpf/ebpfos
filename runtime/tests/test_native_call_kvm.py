@@ -65,6 +65,51 @@ def test_variadic_static_trampoline_load(request, tmp_path):
 
 
 @pytest.mark.guest
+def test_source_address_atomics(request, tmp_path):
+    """Normal-load scalar native addresses; execute exact-width unaligned CAS."""
+    from concurrent.futures import ThreadPoolExecutor
+    from tools import toolchain
+    tree = Path(os.environ['EBPFOS_IMAGE_LINK_TREE'])
+    work = tree/'inputs/source-address-atomics'
+    work.mkdir(parents=True, exist_ok=True)
+    driver = toolchain.path('native-call-check')
+    library = libbpf()
+    includes = ['-I'+str(library.parent.parent/'uapi'),
+                '-I'+str(ROOT/'kernel/tools/lib'), '-I/usr/include/x86_64-linux-gnu']
+
+    def build(case):
+        obj = work/f'case-{case}.o'
+        subprocess.run(['clang-18', '-target', 'bpf', '-mcpu=v3', '-O2', '-g',
+                        *includes, f'-DCASE={case}', '-c',
+                        ROOT/'runtime/tests/native_call_entry.c', '-o', obj], check=True)
+        return obj
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        objects = list(pool.map(build, (33, 34)))
+    files = {'driver': driver, **{obj.name: obj for obj in objects}}
+    baseline = os.environ.get('PERF_ATOMIC_BASELINE') == '1'
+    command = '/driver '+('' if baseline else '--execute ')+'/case-33.o /case-34.o'
+    launch = command+' > /output/loads.csv 2> /output/load.log\necho $? > /output/driver.rc\n'
+    output = request.config.getoption('--guest-results')
+    guest(tmp_path/'guest', output, request.config.getoption('--kernel-image'),
+          files, launch, 'source-address-atomic', cpus=4, memory_mib=2048,
+          timeout_seconds=120, retire_staging=True)
+    run = output/'source-address-atomic'
+    def read(name):
+        return gzip.decompress((run/(name+'.gz')).read_bytes()).decode()
+    assert read('driver.rc').strip() == '0', read('load.log')
+    rows = list(csv.DictReader(io.StringIO(read('loads.csv'))))
+    assert len(rows) == 2
+    for index, row in enumerate(rows):
+        if baseline:
+            assert row['loaded'] == '0' and 'misaligned' in read(f'control-{index}.verifier'), row
+        else:
+            assert row['loaded'] == '1' and row['runs'] == '256', row
+            values = list(csv.DictReader(io.StringIO(read(f'run-{index}.csv'))))
+            assert len(values) == 256 and all(value['result'] == '17' for value in values)
+
+
+@pytest.mark.guest
 def test_native_calls(request, tmp_path, *, supplied=None, native_call_baseline=None):
     image = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')

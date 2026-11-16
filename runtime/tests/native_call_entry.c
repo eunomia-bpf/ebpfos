@@ -26,6 +26,7 @@ extern unsigned long native_call_filtered(void) __ksym;
 extern unsigned long native_call_oracle(unsigned long) __ksym;
 extern unsigned long native_call_linux_wait(void) __ksym;
 extern unsigned long native_call_linux_skip(void) __ksym;
+extern void *__kmalloc_noprof(unsigned long, unsigned int) __ksym;
 struct task_struct;
 extern struct task_struct *bpf_task_acquire(struct task_struct *) __ksym;
 extern void bpf_task_release(struct task_struct *) __ksym;
@@ -79,7 +80,31 @@ __attribute__((noinline)) int callback_global(void)
 #endif
 SEC("syscall") int entry(void *ctx)
 {
-#if CASE == 0 || CASE == 5
+#if CASE == 33 || CASE == 34
+#if CASE == 33
+ typedef __u32 word;
+#else
+ typedef __u64 word;
+#endif
+ /* Keep the allocation inside this short-lived guest fixture. Offset one
+  * exercises an actual unaligned native address, within one cache line.
+  */
+ volatile unsigned char *bytes = __kmalloc_noprof(32, 0);
+ if (!bytes) return 0;
+#pragma clang loop unroll(full)
+ for (unsigned i = 0; i < 32; ++i) bytes[i] = 0xa5;
+ volatile word *slot = (volatile word *)(bytes + 1);
+ word expected = (word)input, desired = expected + 1;
+ *slot = expected;
+ word first = __sync_val_compare_and_swap(slot, expected, desired);
+ word second = __sync_val_compare_and_swap(slot, expected, expected + 2);
+ if (first != expected || second != desired || *slot != desired) return 1;
+ if (bytes[0] != 0xa5) return 2;
+#pragma clang loop unroll(full)
+ for (unsigned i = 1 + sizeof(word); i < 32; ++i)
+  if (bytes[i] != 0xa5) return 3;
+ return 17;
+#elif CASE == 0 || CASE == 5
  return native_call_sum(input, input + 1, input ^ 0x55, input * 3, input >> 3);
 #elif CASE == 1
  return native_call_zero();

@@ -27,6 +27,9 @@ perf-m10-image-field-writers:
 	$(T)/compiler/effect-field-writes --native-source-manifest=$(PERF_WRITER_MANIFEST) \
 	 --btf=$(T)/inputs/native.vmlinux --batch-output=$(T)/raw/attribution/$(PERF_RUN)/field-writers --jobs=$(JOBS)
 .PHONY: perf-m10-object-input-test
+.PHONY: perf-m10-source-address-atomics
+perf-m10-source-address-atomics:
+	EBPFOS_IMAGE_LINK_TREE=$(T) PERF_ATOMIC_BASELINE=$(or $(PERF_ATOMIC_BASELINE),0) PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q --guest --kernel-image=$(T)/inputs/native.bzImage --guest-results=$(T)/raw/attribution/$(PERF_RUN)/source-address-atomics runtime/tests/test_native_call_kvm.py::test_source_address_atomics
 perf-m10-object-input-test:
 	$(PYTHON) -m tools.toolchain btf-types.so --output $(T)/compiler/types.so
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q tools/componentizer/whole_kernel/test_record_readers.py::test_record_readers
