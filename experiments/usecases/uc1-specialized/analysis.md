@@ -353,3 +353,34 @@ errno -13: respectively `ptr_cpumask` invalid variable offset and an
 `untrusted_ptr_or_null_` memory access. Exporter return code zero means the
 diagnostic completed. Trusted loading, successful publication, application
 integrity and proof admission remain distinct observations.
+
+## 2026-11-15 — real application switch preparation
+
+Question: are the existing nginx, Redis and PostgreSQL assets and workload
+launches ready to attach CORE's per-file, per-request and per-process switch?
+
+Setup: committed driver `38d618c11c`, the shared application bundle at
+`/workspaces/store/apps/static`, and the existing workload commands. This
+preparation runs on the host and boots no kernel. The three input maps and
+launches are prepared in parallel. The PostgreSQL launch includes the existing
+post-workload `pg_amcheck` path; it is prepared, not newly executed here.
+
+| Application | Asset mapping and launch syntax | Live publication |
+| --- | --- | --- |
+| nginx / wrk | Passed | Pending CORE integration |
+| Redis / redis-benchmark | Passed | Pending CORE integration |
+| PostgreSQL / pgbench / pg_amcheck | Passed | Pending CORE integration |
+
+Raw preparation is `TREE/raw/usecase-applications/20261116-large-application-switch-preparation/`.
+`switch-points.json` records unchanged timed commands, asset paths and the
+publish/withdraw boundaries with clients kept active. nginx's current tmpfs
+sendfile path requires splice-read engagement; a read_iter specialization
+does not establish it. Persistent HTTP/Redis connections can carry multiple
+requests, and PostgreSQL client PIDs differ from backend and WAL-writer PIDs.
+Those identities remain explicit requirements of the actual switch run.
+
+Conclusion: assets and shell launches are ready for mechanism integration.
+This is dependency evidence, with no application execution, live switch,
+integrity result or performance ratio from the preparation step. Historical
+policy experiments and the old arbitrary ten-percent prerequisite do not
+block the approved function-body case.
