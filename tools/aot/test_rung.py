@@ -98,7 +98,10 @@ def test_rung_enables_requested_features_in_kernel_kconfig(tmp_path, level):
         assert ('CONFIG_'+name+'=y' in resolved) == (level >= 2), name
     for name in ('EXT4_FS', 'OVERLAY_FS'):
         assert ('CONFIG_'+name+'=y' in resolved) == (level >= 3), name
-    for name in ('CGROUPS', 'NAMESPACES', 'UTS_NS', 'SYSVIPC', 'IPC_NS',
+    # The file systems configuration turns on the cgroup menu for MEMCG
+    # (configs/aot-filesystems.config), so CGROUPS belongs to level 3.
+    assert ('CONFIG_CGROUPS=y' in resolved) == (level >= 3)
+    for name in ('NAMESPACES', 'UTS_NS', 'SYSVIPC', 'IPC_NS',
                  'USER_NS', 'PID_NS', 'NET_NS'):
         assert ('CONFIG_'+name+'=y' in resolved) == (level >= 4), name
     assert {'CONFIG_PROC_FS=y', 'CONFIG_SYSFS=y', 'CONFIG_TMPFS=y'} <= resolved
