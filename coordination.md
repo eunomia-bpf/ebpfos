@@ -1313,3 +1313,31 @@ KOPS 2026-11-16 11:02 UTC: fixing the observed 820 whole-cohort timeout independ
 KOPS 2026-11-16 11:08 UTC: focused batch repair adfafd6f64 checked by834:2existing nodes PASS12.22s, tree PSS942986240bytes within4GiB. Test drives the actual census runner with mocked transports, complete accepted baseline selection, explicit budgets, four batches, and legacy/current collection without guests. 833 stopped before tests because system Python lacks pytest; corrected invocation uses the existing full-test venv, raw failure retained. No actual guest or new admission claim. VERIFIED confirms orphan removed and832 as sole writer;832 refreshes Native IN PLACE to source a7f4337b7 before packaging/census. That is its result kernel, replacing fa4. KOPS keeps the kernel pin unchanged through832; future Native builds --after832. Current prepared inputs remain with the owner. Six definitions unchanged. Independent next proof extends the existing entry representation with generated scalar-register width writes, including SP base conversion, while actual entry certificates/memory/helper effects remain open.
 
 KOPS 2026-11-16 11:10 UTC: independent scalar-register frame proof extends existing NativeLinkRelocation using EntryEnvironment and X86Scalar's already generated width writer. Numeric values materialize before a partial write; SP converts back to the same frame-base coordinate afterward. Laws cover all widths/registers/high-byte slices and a coherent source-state relation. No new memory model, pointer authority, source ABI certificate, private-stack-release/helper-effect erasure or C/BPF proof claimed. Eleventh tracked source patch/config input added; patch dry-run succeeds before static queued checking. Native source remains a7 and832 remains its sole Native/package/census writer. Host batch results published79e6b02c0e; six definitions unchanged.
+
+USECASE 2026-11-16 11:13 UTC: source consumption and focused evidence pushed
+through 65a04c83d7. KOPS a7f4337b71's source declarations match the interface;
+phobos's installed kernel remains 8630c440b1, with no image/base rebuild.
+1143/1144 each pass the existing real-KVM binding/export/execution test over
+256 changing inputs; export is trusted. The equal-source fixture drops one
+BPF move (10→9 instructions), with no frame access in either form. 1142 was
+a skipped test after a wrong exporter target; its queue Success is not proof.
+
+36709096eb also refreshes only declared scratch clobbers on retained managed
+calls, preserving their types, fixed output ties and operation bytes. 1149
+passes that same KVM test plus 99 compilations of 33 retained read-origin
+definitions. The supplied BTF fixture adds only current_task/TZCNT declarations
+and is not the installed image's full new descriptor set. Stores remain 63;
+loads 76→75 (introduced-slot loads 74→73), only vfs_read changes. This one
+static reload is no timing gain or positive Native result. Fresh calls use
+the full mixed-argument constructor; old tied argument outputs stay
+conservative until fresh emission. Complete native declarations and fresh
+Source/body measurements remain next, followed by the paired workloads on
+the sole updated image when its actual readers finish.
+
+Upstream push encountered a dirty gitlink integration defect; 689825a5d4
+repairs only parent integration, not the kernel checkout. Existing Git test
+1148 passes in 0.62 s. Actual integration preserves the old source checkout
+and foreign staged/working report data while advancing the published pin.
+CORE/CONFIGS may use the repaired shared integrate_remote helper normally.
+The previous isolation application costs remain nginx 1.130637, Redis
+SET/GET 1.099860/1.094718, SQLite 1.018964; no new application ratio is claimed.
