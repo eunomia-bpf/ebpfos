@@ -273,6 +273,36 @@ def operation_observations(tree, inputs, output, *, family='mov-gs'):
                           scope='concrete GPR observations, not a universal KOperation proof')), flush=True)
 
 
+def operation_family(inputs, output, family=None):
+    """Publish per-definition proof dispositions for an actual machine family."""
+    from tools.aot.link import write_tiers
+    ranking = list(csv.DictReader((inputs/'family-ranking.csv').open()))
+    family = family or ranking[0]['mnemonic']
+    definitions = {}
+    for page in sorted(inputs.glob('records*.csv')):
+        for row in csv.DictReader(page.open()):
+            if family not in row['machine_mnemonics'].split('; '):
+                continue
+            entry = definitions.setdefault((row['id'], row['function']), dict(records=0, reasons=set()))
+            entry['records'] += 1
+            if row['status'] == 'translation_unavailable':
+                entry['reasons'].add(row['reason'])
+    rows = [dict(id=identifier, function=name, family=family, label='trusted',
+                 status='kprog_refused' if record['reasons'] else 'proof_pending',
+                 reason='; '.join(sorted(record['reasons'])) or 'translation alone is not a refinement proof',
+                 records=record['records'])
+            for (identifier, name), record in sorted(definitions.items())]
+    output.mkdir(parents=True, exist_ok=True)
+    write_tiers(output/'verdicts.csv', rows,
+                fieldnames=['id','function','family','label','status','reason','records'])
+    receipt = dict(family=family, definitions=len(rows),
+                   statuses=dict(Counter(row['status'] for row in rows)),
+                   inputs=str(inputs), kprog_commit=COMMIT,
+                   scope='KOperation proof dispositions; normal-load census and image bytes are unchanged')
+    (output/'receipt.json').write_text(json.dumps(receipt, indent=2)+'\n')
+    print(json.dumps(receipt), flush=True)
+
+
 def install_one(entry, archives):
     target = PREFIX / entry['path']
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -394,11 +424,15 @@ def main():
     parser.add_argument('--operation-inputs', type=Path, help='ranked compiled Source report')
     parser.add_argument('--segment-observations', type=Path, help='retained actual record translations')
     parser.add_argument('--lea-observations', type=Path, help='retained actual LEA record translations')
+    parser.add_argument('--operation-family', type=Path, help='actual record inventory for a per-definition proof table')
     parser.add_argument('--formal-targets', nargs='+', help='upstream ISA model theorem modules and their imports')
     parser.add_argument('--output', type=Path)
     parser.add_argument('--family')
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
     args = parser.parse_args()
+    if args.operation_family:
+        operation_family(args.operation_family, args.output, args.family)
+        return
     if args.formal_targets:
         formal_check(args.tree, args.formal_targets, args.output, args.jobs)
         return
