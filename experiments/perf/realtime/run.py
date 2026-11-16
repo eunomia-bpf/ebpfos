@@ -149,12 +149,23 @@ def contention_metrics(output):
     if len(observed) >= 2:
         first, last = observed[0], observed[-1]
         result['host_window_seconds'] = (last['monotonic_ns']-first['monotonic_ns'])/1e9
-        for pin in first['vcpus']:
-            final = next((row for row in last['vcpus'] if row['tid'] == pin['tid']), {})
-            if 'schedstat' in pin and 'schedstat' in final:
-                deltas = [b-a for a, b in zip(pin['schedstat'], final['schedstat'])]
-                delays.append(dict(vcpu=pin['vcpu'], tid=pin['tid'], runtime_ns=deltas[0],
-                                   runqueue_wait_ns=deltas[1], timeslices=deltas[2]))
+        tids = {pin['tid'] for row in observed for pin in row['vcpus']}
+        for tid in sorted(tids):
+            # QEMU can exit before the final serial marker is delivered to
+            # the host. Retain each thread's last readable sample and state
+            # its exact covered span instead of discarding all earlier data.
+            available = [(row, pin) for row in observed for pin in row['vcpus']
+                         if pin['tid'] == tid and 'schedstat' in pin]
+            if len(available) < 2:
+                continue
+            (begin, pin), (finish, final) = available[0], available[-1]
+            deltas = [b-a for a, b in zip(pin['schedstat'], final['schedstat'])]
+            delays.append(dict(vcpu=pin['vcpu'], tid=tid, runtime_ns=deltas[0],
+                               runqueue_wait_ns=deltas[1], timeslices=deltas[2],
+                               sampled_span_seconds=(finish['monotonic_ns']-begin['monotonic_ns'])/1e9,
+                               first_sample_offset_seconds=(begin['monotonic_ns']-first['monotonic_ns'])/1e9,
+                               last_sample_offset_seconds=(finish['monotonic_ns']-first['monotonic_ns'])/1e9,
+                               final_window_sample_readable=finish is last))
     result['host_vcpu_scheduler_deltas'] = delays
     result['host_vcpu_runqueue_wait_ms'] = sum(row['runqueue_wait_ns'] for row in delays)/1e6 if delays else None
     return result
@@ -455,16 +466,19 @@ def main():
     parser.add_argument('--pilot-image', choices=('native', 'aot'), default='native')
     parser.add_argument('--pilot-sample', action='store_true')
     parser.add_argument('--report-output', type=Path)
-    parser.add_argument('phase', choices=('pilot', 'contention-pilot', 'tools-pilot', 'integrity-pilot', 'ros2-pilot', 'ros2-load-pilot', 'ros2-report', 'pairs', 'attribute', 'trace', 'trace-report', 'report'))
+    parser.add_argument('phase', choices=('pilot', 'contention-pilot', 'contention-report', 'tools-pilot', 'integrity-pilot', 'ros2-pilot', 'ros2-load-pilot', 'ros2-report', 'pairs', 'attribute', 'trace', 'trace-report', 'report'))
     args = parser.parse_args()
     raw = args.tree/'raw/realtime'/args.run
-    config_path = raw/'config.json' if args.phase in ('trace-report', 'ros2-report', 'report') else HERE/'config.json'
+    config_path = raw/'config.json' if args.phase in ('trace-report', 'ros2-report', 'contention-report', 'report') else HERE/'config.json'
     config = json.loads(config_path.read_text())
     if args.phase == 'report':
         report(raw, args.report_output or raw/'report')
         return
     if args.phase == 'ros2-report':
         print(json.dumps(ros2_metrics(raw/('pilot-'+args.pilot_image), args.pilot_image)))
+        return
+    if args.phase == 'contention-report':
+        print(json.dumps(contention_metrics(raw/('pilot-'+args.pilot_image)), indent=2))
         return
     if args.phase == 'trace-report':
         print(json.dumps(wakeup_context(raw/('00-'+args.pilot_image)/'run/latency.trace.gz',
