@@ -18,14 +18,14 @@ def test_failed_object_does_not_abort_later_loads(request, tmp_path):
     """Keep failed definitions while publishing and restoring later objects."""
     from concurrent.futures import ThreadPoolExecutor
     from runtime.native.native_build import observer_module
+    from tools import toolchain
     supplied = os.environ.get('EBPFOS_IMAGE_LINK_TREE')
     if not supplied:
         pytest.skip('set EBPFOS_IMAGE_LINK_TREE to the shared persistent tree')
     tree = Path(supplied)
     work = tree/'inputs/image-load-continuation'
     work.mkdir(parents=True, exist_ok=True)
-    tools = tree/'toolchain/llvm-bpf'
-    subprocess.run(['cmake', '--build', tools, '--target', 'image-link'], check=True)
+    loader = toolchain.path('image-link')
     fixture = observer_module(tree/'build', tree/'kernel', tree/'runtime-observer',
                               pahole=Path(__file__).resolve().parents[2]/'scripts/pahole-globals.sh')
 
@@ -52,7 +52,7 @@ def test_failed_object_does_not_abort_later_loads(request, tmp_path):
     malformed.write_bytes(Path(a['object']).read_bytes())
     broken = dict(object=str(malformed), program='load_broken', target='broken_definition',
                   tier='trusted', members=['broken_definition'])
-    files = {'image-link': tools/'bin/image-link', 'fixture.ko': fixture}
+    files = {'image-link': loader, 'fixture.ko': fixture}
     # read_plan prepends objects: malformed -> good a -> unresolved -> good b.
     for name, entries in (('partial', [b, bad, a, broken]), ('all-failed', [bad, broken])):
         bundle = work/name
