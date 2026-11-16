@@ -107,7 +107,7 @@ def aot_lifetime(tree, output):
 
 
 def assembly_group(tree, output, report, baseline, opcode, requires=None, reprepare=False, prepared=None,
-                   memory_mib=2048, load_jobs=0, native_family=None, diagnostic=None):
+                   memory_mib=2048, load_jobs=0, native_family=None, diagnostic=None, collect_only=False):
     """Reverify a complete source-opcode family using retained prepared objects."""
     from tools.aot.prepare import pool_labels
     output.mkdir(parents=True, exist_ok=True)
@@ -167,11 +167,21 @@ def assembly_group(tree, output, report, baseline, opcode, requires=None, reprep
             verify_only=True,private_prototypes=False,load_jobs=load_jobs,
             memory_mib=memory_mib,cpus=4,timeout_seconds=1200)
         options.run.mkdir(parents=True,exist_ok=True)
-        rc=export_units({name:Path(path) for name,path in subset.items()},options)
-        rows=collect_verification(options.run,output/'verification/batch-000/objects',subset)
+        saved=output/'verification/batch-000/objects/verifications.json'
+        if collect_only:
+            rows=json.loads(saved.read_text())
+            rc=0
+        else:
+            rc=export_units({name:Path(path) for name,path in subset.items()},options)
+            rows=collect_verification(options.run,saved.parent,subset)
         for row in rows:
             row['batch']='batch-000'
-        summarize_verification(output/'verification',rows,baseline)
+        # The comparison below is scoped to selected definitions. Supplying
+        # the full previous census here calls every unselected verified root
+        # a regression, although it was never part of this focused load.
+        from tools.aot.outputs import set_aside
+        set_aside(output/'verification/receipt.json')
+        summarize_verification(output/'verification',rows)
         if rc:
             raise RuntimeError('focused census lost a load; see '+str(options.run))
     else:
@@ -1101,6 +1111,7 @@ def main():
     parser.add_argument('--assembly-load-jobs', type=int, default=0)
     parser.add_argument('--assembly-native-family', help='actual instruction-record family for a whole-definition census batch')
     parser.add_argument('--assembly-diagnostic', help='recorded first refusal to isolate within that family')
+    parser.add_argument('--assembly-collect-only', action='store_true', help='summarize saved whole-definition verdict rows without another load')
     parser.add_argument('--kops-controls', action='store_true')
     parser.add_argument('--kops-family', choices=('ud2','percpu','preserving','lea','rmw','percpu_indirect','percpu_rmw','alternatives','literals','architectural','msr_fault','flags','arithmetic','ports','exchange','conditions','literal_binding','bits','thunks','cpu','port_partial','descriptor','absolute_gs','stack_barrier','store','load','typed_exchange','half_rmw','readonly','fault_read','fault_write','strings'), default='ud2')
     args = parser.parse_args()
@@ -1120,7 +1131,8 @@ def main():
         assembly_group(args.tree.resolve(),args.output.resolve(),args.assembly_group.resolve(),
                        args.baseline.resolve(),args.assembly_opcode,args.assembly_requires,args.assembly_reprepare,
                        args.assembly_prepared.resolve() if args.assembly_prepared else None,
-                       args.assembly_memory_mib,args.assembly_load_jobs,args.assembly_native_family,args.assembly_diagnostic)
+                       args.assembly_memory_mib,args.assembly_load_jobs,args.assembly_native_family,args.assembly_diagnostic,
+                       args.assembly_collect_only)
         return
     if args.kops_controls:
         kops_controls(args.tree.resolve(),args.output.resolve(),args.kops_family)

@@ -31,6 +31,7 @@ kops-definition-subset:
 	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py --tree $(T) \
 	  --assembly-group $(KOPS_OPERATION_INPUTS) --assembly-native-family $(KOPS_NATIVE_FAMILY) \
 	  --baseline $(KOPS_COMPARE_BASELINE) $(if $(KOPS_DIAGNOSTIC),--assembly-diagnostic "$(KOPS_DIAGNOSTIC)") \
+	  $(if $(KOPS_COLLECT_ONLY),--assembly-collect-only) \
 	  --assembly-prepared $(T)/inputs/prepared/export --assembly-memory-mib $(or $(KOPS_MEMORY_MIB),2048) \
 	  --assembly-load-jobs $(or $(KOPS_LOAD_JOBS),2) --output $(RAW)/kops-definition-subset-$(KOPS_RUN)
 
