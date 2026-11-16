@@ -64,3 +64,5 @@ Result: passed.
 Limits: installed eBPF from boot is image placement, not a call witness for every body. Missing compile or same-image live-publication evidence is unknown. Trusted code has no verifier safety claim. Other coverage reports are diagnostics with different inputs and counting units.
 
 Conclusion: The paired AOT workloads match native Linux; this describes the supplied image only.
+
+Correction (coordinator, 2026-11-16 21:40 UTC): live_replaceable 269 is withdrawn from runs.csv. This run used 4,096 MiB live guests; image-link was OOM-killed (link.rc 137) in 34 of 36 aot transactions, so 70 of 72 transactions wrote no receipt and the other definitions count as unknown, not as failed. The raw stays in measure-live-20261116T154210Z; live guests are 6,144 MiB since 6f64db6a86.
