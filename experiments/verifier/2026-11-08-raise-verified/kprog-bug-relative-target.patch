@@ -1,0 +1,17 @@
+--- a/kprog/tv/NativeLinkRelocation.lean
++++ b/kprog/tv/NativeLinkRelocation.lean
+@@ -261,7 +261,13 @@
+     (fits : checkedRel32 (place-5) target = some displacement) :
+     relativeAddress place displacement = target := by
+   have reached := checked_rel32_target (place-5) target displacement fits
+-  simpa only [BitVec.sub_add_cancel,relativeAddress] using reached
++  have cancel : place-(5 : Word)+(5#64)=place := by bv_decide
++  change place+displacement.signExtend 64=target
++  calc
++    place+displacement.signExtend 64 =
++        (place-(5 : Word)+(5#64))+displacement.signExtend 64 :=
++      congrArg (fun address => address+displacement.signExtend 64) cancel.symm
++    _ = target := reached
+ 
+ /-- Only the final PC update after a report/CFI callback has returned.
+ The caller must establish that it returns and how its state/events relate

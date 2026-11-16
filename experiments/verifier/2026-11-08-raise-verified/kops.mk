@@ -442,6 +442,7 @@ kops-bug-return-model:
 	    experiments/verifier/2026-11-08-raise-verified/kprog-lea-self-frame.patch \
 	    experiments/verifier/2026-11-08-raise-verified/kprog-bug-return.patch \
 	    experiments/verifier/2026-11-08-raise-verified/kprog-bug-return-fix.patch \
+	    experiments/verifier/2026-11-08-raise-verified/kprog-bug-relative-target.patch \
 	  --output $(RAW)/kops-bug-return-model-$(KOPS_RUN)
 
 kops-ud2-observations:
