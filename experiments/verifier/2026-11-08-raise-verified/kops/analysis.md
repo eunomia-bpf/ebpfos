@@ -3766,3 +3766,18 @@ and the old reader must stop, otherwise later batches would silently mix
 kernels. VERIFIED was woken by terminating only its listed Pueue wait-client;
 KOPS did not terminate 748 or its guests. Kernel/source/subset work proceeds
 while that concrete input dependency is handled.
+
+812 recollects the retained 205 load rows without a second guest. The focused
+summary now has no full-census previous manifest: definitions outside this
+selection are excluded from its comparison, rather than falsely reported
+as regressions. comparison.csv retains the exact selected before/after rows.
+The superseded derived receipt stays in raw output; the published receipt
+is corrected. Measurement definitions are unchanged.
+
+After VERIFIED stopped the two old census readers, job 813 incrementally
+updates the sole Native verification base at kernel 12816872d. It requests
+12 GiB and 16 build workers and runs native-only, with no AOT image target.
+The next subset reparses the same selected retained LLVM into the canonical
+prepared tree against that Native, then loads all current 190 R12 failures.
+The source compilation remains 740, distinct from a future official matched
+Source/image census.
