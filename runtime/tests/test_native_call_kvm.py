@@ -2,14 +2,68 @@
 import csv
 import gzip
 import io
+import json
+import os
 from pathlib import Path
 import subprocess
+from types import SimpleNamespace
 
 import pytest
 
 from tests.toolchain import ROOT, libbpf
 from tools.kvm_guest import guest
 from tools.common import run_logged
+
+
+@pytest.mark.guest
+def test_variadic_static_trampoline_load(request, tmp_path):
+    """Normal-load distinct physical arities of one mutable native trampoline.
+
+    The trampoline is never executed: this isolates import/model preparation
+    from unrelated native-sequence instructions in a Linux caller's body.
+    """
+    from concurrent.futures import ThreadPoolExecutor
+    from tools import toolchain
+    from runtime.link.image import prepare
+    from runtime.link.pipeline import emit
+    from tools.aot.prepare import prepare as prepare_export
+    from tools.aot.export import export_units, csv_rows
+    supplied = os.environ.get('EBPFOS_IMAGE_LINK_TREE')
+    if not supplied:
+        pytest.skip('set EBPFOS_IMAGE_LINK_TREE to the shared persistent tree')
+    tree = Path(supplied)
+    output = request.config.getoption('--guest-results')/'variadic-trampoline'
+    output.mkdir(parents=True, exist_ok=True)
+    source, unit, obj = (output/name for name in ('source.c', 'source.bc', 'program.o'))
+    source.write_text('extern void __SCT__WARN_trap(void *, ...) '
+        '__attribute__((section(".ksyms")));\n'
+        '__attribute__((section("component/variadic_entry"))) int variadic_entry(void) {\n'
+        ' __SCT__WARN_trap((void *)0, 7);\n'
+        ' __SCT__WARN_trap((void *)0, 9, 11);\n return 17;\n}\n'
+        'char LICENSE[] __attribute__((section("license"))) = "GPL";\n')
+    subprocess.run(['clang-18', '-target', 'bpf', '-O1', '-g', '-emit-llvm',
+                    '-c', source, '-o', unit], check=True)
+    emit(output, unit, obj, codegen=tree/'compiler/bpf-codegen')
+    package = output/'package'
+    prepare([dict(object=str(obj), program='variadic_entry', target='variadic_entry', tier='auto')],
+            package)
+    prepare_export(package, package/'export')
+    files = {name: Path(path) for name, path in
+             json.loads((package/'export/files.json').read_text()).items()}
+
+    def load(image):
+        raw = output/image
+        args = SimpleNamespace(run=raw, driver=tree/'inputs/exporter/image_export',
+            kernel_image=tree/('inputs/'+image+'.bzImage'), verify_only=True,
+            load_jobs=1, load_cpu_seconds=1, memory_mib=2048, cpus=4, timeout_seconds=120)
+        raw.mkdir(parents=True, exist_ok=True)
+        assert export_units(files, args) == 0
+        rows = list(csv_rows(raw/'run/objects/loads.csv.gz'))
+        assert len(rows) == 1 and rows[0]['tier'] == 'verified', rows
+        assert rows[0]['verified_error'] == rows[0]['load_error'] == '0'
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        list(pool.map(load, ('native', 'aot')))
 
 
 @pytest.mark.guest
