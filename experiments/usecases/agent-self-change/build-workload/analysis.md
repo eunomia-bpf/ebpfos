@@ -89,10 +89,14 @@ four `linked 1` / `restored 1`:
 | `inet_hash_connect` | **verified** | 1 / 0 | 10.99 ms | 27.6 µs |
 | `loop_add` | trusted | 0 / 1 | — | — |
 
-The tier split is the same one verified / three trusted the composition claim
-carries (see `component-composition/analysis.md`, "The four-family pair re-run
-on the 1125 image"), measured here in a different workload: a build, not a
-syscall probe. `program_id_lookup` is 0 for every published program after the
+The tier split here is the same one the composition claim carries. This run
+read one verified / three trusted, the split the composition pair showed on job
+1125's image; job 1302 later read two verified / two trusted
+(`filemap_get_entry` and `inet_hash_connect` verified, `alloc_pid` and
+`loop_add` trusted) on a rebuilt image, and job 1423 re-reads it on the image
+now in the tree. This workload's own four rows above are unchanged by that
+move, and are what a build, rather than a syscall probe, shows.
+`program_id_lookup` is 0 for every published program after the
 loader released it, i.e. the id was gone on the first query, in all four.
 
 ## What this establishes, and what it does not
