@@ -3154,9 +3154,10 @@ task_matches_application is False)` (`scoped.py:460`), and the observer writes
 neither written into any script `scoped.py` generates nor parsed by its serial
 handler (`:759-778`). The field is therefore absent on every row, `None is
 False` is false, the sum is 0, and the judge's `> 0` test (`judge.py:271`)
-can only pass. Verified on every `witness.json` under `raw/components/`:
-`task_matches_application` is `None` on all of them — 16 of 16 in 1434,
-18 of 18 in `agent-net7-20261113b`, 16 of 16 in `agent-four4-20261113`. So
+can only pass. Verified on every `witness.json` under `raw/components/` —
+104 files, 15 of them empty, 6,322 rows in the rest, and **not one row
+carries a real verdict**; the named ones are 16 of 16 in 1434, 18 of 18 in
+`agent-net7-20261113b`, 16 of 16 in `agent-four4-20261113`. So
 "0 of N" is a property of the harness, not evidence that no version ran
 outside its cgroup. What carries the clause instead is the publication being
 cgroup-scoped (`rt_cgroup_rule_create`, `runtime/link/image_link.c:1049`) plus

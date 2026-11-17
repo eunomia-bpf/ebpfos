@@ -228,8 +228,9 @@ For each milestone, when reached:
       false, the sum is 0, and the judge's test (`judge.py:271`, `> 0`) can
       only pass. Checked on disk: `task_matches_application` is `None` on
       16 of 16 rows of 1434, 18 of 18 of `agent-net7-20261113b`, and 16 of
-      16 of `agent-four4-20261113` — and every other `witness.json` under
-      `raw/components/` (searched all of them; none differs). What the column
+      16 of `agent-four4-20261113` — and of all **104** `witness.json` files
+      under `raw/components/` taken together (15 empty, 6,322 rows in the
+      rest), not one row carries a real verdict. What the column
       *does* prove when populated is worth keeping in mind: it compares the
       observed `current_task` pointer against the application's, so a version
       executing in a worker would show as a mismatch. That comparison has
