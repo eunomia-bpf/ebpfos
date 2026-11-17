@@ -37,6 +37,7 @@ import time
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 SOURCE = ROOT/'experiments/usecases/uc1-specialized/codegen/e2-whole-chain/source.py'
+import debug_body
 sys.path.insert(0, str(ROOT))
 # The published loader is the toolchain's own build, the same binary the live
 # transaction loads with; the tree keeps an older copy.
@@ -136,6 +137,52 @@ int main(int argc, char **argv) {
 }
 '''
 
+# tmpfs files, so the read path reaches shmem_get_folio_gfp - the function
+# the debug arm's checked body replaces. The guest root is ramfs, which never
+# takes that path, so the workload mounts its own tmpfs first.
+SHMEM_WORKLOAD = r'''#include <fcntl.h>
+#include <pthread.h>
+#include <stdio.h>
+#include <string.h>
+#include <sys/mount.h>
+#include <unistd.h>
+#define ROUNDS 200
+#define THREADS 8
+#define SIZE 65536
+static const char *worker_name;
+static unsigned read_bytes[THREADS], failed[THREADS];
+static void *read_pages(void *arg) {
+  long thread = (long)arg;
+  char path[64];
+  static char buffer[SIZE];
+  for (int round = 0; round < ROUNDS; ++round) {
+    snprintf(path, sizeof path, "/shmem/%s-%ld-%d", worker_name, thread, round);
+    int fd = open(path, O_CREAT | O_RDWR | O_TRUNC, 0600);
+    if (fd < 0) { ++failed[thread]; continue; }
+    if (write(fd, buffer, SIZE) != SIZE) ++failed[thread];
+    close(fd);
+    fd = open(path, O_RDONLY);
+    if (fd < 0) { ++failed[thread]; continue; }
+    ssize_t got = read(fd, buffer, SIZE);
+    if (got != SIZE) ++failed[thread]; else read_bytes[thread] += got;
+    close(fd);
+    unlink(path);
+  }
+  return 0;
+}
+int main(int argc, char **argv) {
+  pthread_t threads[THREADS];
+  unsigned total_read = 0, total_failed = 0;
+  worker_name = argc > 1 ? argv[1] : "worker";
+  if (mount("none", "/shmem", "tmpfs", 0, "size=64m")) { perror("mount"); return 3; }
+  for (long i = 0; i < THREADS; ++i) pthread_create(&threads[i], 0, read_pages, (void *)i);
+  for (int i = 0; i < THREADS; ++i) pthread_join(threads[i], 0);
+  for (int i = 0; i < THREADS; ++i) { total_read += read_bytes[i]; total_failed += failed[i]; }
+  printf("shmem,%s,%d,%u,%u\\n", worker_name, ROUNDS*THREADS, total_read, total_failed);
+  return 0;
+}
+'''
+
 # Each arm: what the image holds, and what a rule binds.
 # `machine` is the value the boot gives every process through the machine-wide
 # setting; `None` keeps the image's own 4096. The bound arm's body carries 0
@@ -158,11 +205,16 @@ ARMS = {
     # the machine-value arm only logs the same one. The bound form folds the
     # same switch into one process's body.
     'panic-on-warn': dict(bind=None, machine=None, panic_on_warn=1),
+    # The debug arm: the checked body bound to one process, which reads tmpfs
+    # files so the read path takes shmem_get_folio_gfp. The peer does the same
+    # work on the image's body.
+    'debug-on': dict(bind='process', machine=None, workload='shmem',
+                     usecase='debug-on'),
 }
 
 SETUP = '\n'.join([
     '/bin/busybox ln -s busybox /bin/sh',
-    '/bin/busybox mkdir -p /tmp /sys/fs/cgroup',
+    '/bin/busybox mkdir -p /tmp /shmem /sys/fs/cgroup',
     '/bin/busybox mount -t cgroup2 none /sys/fs/cgroup',
     '/bin/busybox mkdir -p /sys/fs/cgroup/selected',
     ''])
@@ -195,7 +247,8 @@ def workload(raw, kind='maps'):
     """The guest binary for one arm's work: mapping memory or creating files."""
     raw.mkdir(parents=True, exist_ok=True)
     source, binary = raw/('workload-'+kind+'.c'), raw/('workload-'+kind+'.bin')
-    source.write_text(FILES_WORKLOAD if kind == 'files' else WORKLOAD)
+    source.write_text(SHMEM_WORKLOAD if kind == 'shmem' else
+                      FILES_WORKLOAD if kind == 'files' else WORKLOAD)
     command(raw, 'workload-build-'+kind,
             ['clang-18', '-static', '-O2', '-pthread', source, '-o', binary])
     return binary
@@ -289,14 +342,15 @@ def read_boot(folder):
     return row
 
 
-def staged_files(tree, config):
-    """The bound arm's export, by the names and paths its files.json states.
+def staged_files(tree, config, usecase=None):
+    """An arm's export, by the names and paths its files.json states.
 
     The export's own files are symlinks into prepared/; files.json names the
     real file behind each, so both the boot and the application stage what
-    the plan points at.
+    the plan points at. `usecase` names a second export (the debug arm's own
+    checked body); the case's bound arm is the default.
     """
-    export = tree/'inputs/usecases/case1'/config['bound_arm']/'package/export'
+    export = tree/'inputs/usecases/case1'/(usecase or config['bound_arm'])/'package/export'
     return {'candidate/'+name: Path(source)
             for name, source in json.loads((export/'files.json').read_text()).items()}
 
@@ -314,7 +368,7 @@ def run_arm(tree, raw, arm, boots):
         (folder/'launch.sh').write_text(script)
         files = {'workload-'+kind: binary,
                  'image-link': LOADER}
-        files.update(staged_files(tree, config))
+        files.update(staged_files(tree, config, ARMS[arm].get('usecase')))
         guest(folder, folder/'run', tree/'inputs/native.bzImage', files, script,
               'case1', kernel_args='pti=off', retire_staging=True,
               staging_root=Path('/var/tmp/case1-staging')/arm/('boot-%02d' % index))
@@ -422,6 +476,31 @@ def application(tree, raw, arms, label=None):
     return rows
 
 
+def debug(tree, raw):
+    """Package the debug arm: one checked body, the image's own everything else.
+
+    The check is compiled into the body from the unit's saved Kbuild command
+    (`debug_body.py`), and the body replaces its functions in the shared IR.
+    Nothing in the image, its kernel.config or another lane's input moves.
+    """
+    from runtime.link.source_proposal import prepare as compile_proposal
+    from runtime.link.image import prepare
+    from tools.aot.prepare import prepare as prepare_export
+    configuration = json.loads((HERE/'config.json').read_text())
+    arm = configuration['debug_arm']
+    checked = raw/'debug-on.bc'
+    debug_body.substitute(tree, tree/'inputs/linked-ir.preopt.bc', arm['units'],
+                          checked, HERE/'debug-arm.config',
+                          tuple(arm['reporter'].rsplit(':', 1)))
+    out = tree/'inputs/usecases/case1/debug-on'
+    entries = compile_proposal(tree, None, [arm['root']], out, bitcode=checked,
+                               direct_call_closure=True)
+    prepare(entries, out/'package')
+    (out/'package/entries.json').write_text(json.dumps(entries, indent=2)+'\n')
+    prepare_export(out/'package', out/'package/export')
+    print('debug-on compiled entries:', len(entries), flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--tree', type=Path, required=True)
@@ -430,13 +509,17 @@ def main():
     parser.add_argument('--arms', default='machine-off,process-on')
     parser.add_argument('--label', help='the run folder; default is the UTC time')
     parser.add_argument('phase', nargs='?', default='run',
-                        choices=('codegen', 'run', 'summarize', 'application'))
+                        choices=('codegen', 'run', 'summarize', 'application',
+                                 'debug'))
     args = parser.parse_args()
     tree, raw = args.tree.resolve(), args.raw.resolve()
     arms = args.arms.split(',')
     raw.mkdir(parents=True, exist_ok=True)
     if args.phase == 'codegen':
         codegen(tree, raw, arms)
+        return
+    if args.phase == 'debug':
+        debug(tree, raw)
         return
     if args.phase == 'application':
         application(tree, raw, arms, args.label)
