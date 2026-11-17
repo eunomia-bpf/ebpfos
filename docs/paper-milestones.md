@@ -16,6 +16,13 @@ The finished paper goes on the website on 2026-12-01, written to the standard of
 
 A result goes into the paper only when it meets every criterion below (operator, 2026-10-31: "这套标准和里程碑可以, 写进去"). Each milestone has a card. Fill in the card's evidence when the milestone is reached; until then its status says what is missing.
 
+### Freeze schedule (coordinator, 2026-11-17; six-hour audit 2026-11-16 23:52, finding 5)
+
+- Until 2026-11-20 12:00 UTC: development, and the case-study runs (the M10 composed run, case studies 2, 3 and 4) on the current isolation image; the live pipeline is tuned on one or two batches until both arms write their receipts.
+- 2026-11-20 12:00 UTC: the kernel pin and the compiler paths (kernel/, tools/aot, tools/componentizer, runtime/) freeze; after that only fixes for defects the final runs expose, each named in coordination.md.
+- 2026-11-20 12:00 to 2026-11-22 24:00 UTC, phobos-vt heavy group, one job per configuration with boot, live and census together, in this order: isolation (then the final case-study runs on that image), minimal, network, file systems. will confirms the isolation census at the frozen pin in parallel.
+- 2026-11-23: every paper number is published from those runs.
+
 ## Criteria for a paper claim
 
 1. **One source of numbers.** The numbers are the six numbers of [measurement.md](measurement.md), from the one measurement command, for a named kernel commit and configuration rung. No hand-picked subset of functions is used.
