@@ -196,7 +196,7 @@ caller's publication lock serializes resolution with owner release, and it does
 not. `resolve` runs under `inode->i_lock` from `d_flags_for_inode`
 (`fs/dcache.c:2017`), which all three of that function's callers hold; release
 runs in `destroy_inode` (`fs/inode.c:413`), which `evict` calls after
-`spin_unlock(&inode->i_lock)` (`fs/inode.c:894`, call at `:904`), with
+`spin_unlock(&inode->i_lock)` (`fs/inode.c:886`, call at `:913`), with
 `__destroy_inode`'s put (`:404`) and the local-copy put (`:431`) also
 unlocked. `resolve` holds no reference of its own while reading and writing
 `resolved`, `decision` and `global`, so a put may complete and the slab slot be
@@ -213,6 +213,60 @@ rerun of the same arm on the same image (no extra kernel arguments) completed
 the dataflow with no fault. Three bound boots were run in all; one oopsed. The
 missing datum is the first warning's stack; the loud arm now reaches the
 console (see below), and neither of its two boots hit the fault.
+
+### The fix, and the boot proof
+
+The kernel change is `kernel` commit `3f43929d1d` (pushed to
+`origin/ebpfos/v7.1.8`; parent gitlink `0ac5ab1a5e` on `main`). It is the
+smallest repair the mechanism allows and adds no check: `destroy_inode` takes
+the field and NULLs it under the very lock every reader already holds across
+its use, instead of after the lock is dropped.
+
+	spin_lock(&inode->i_lock);
+	owner = inode->ebpfos_operations;
+	inode->ebpfos_operations = NULL;
+	spin_unlock(&inode->i_lock);
+
+`__destroy_inode`'s own put stays where it was, so direct `__destroy_inode`
+callers keep their coverage; only the handoff moved. A reader that arrives
+before the handoff finishes with the owner while the writer waits, and a reader
+that arrives after sees NULL and resolves nothing — which is the original
+unconfigured behaviour. Deadlock was excluded first: neither `destroy_inode`
+caller holds `i_lock` (`evict` unlocks at `fs/inode.c:886` and calls at
+`:913`; `iget_locked` unlocks at `:1534` and calls at `:1550`).
+
+Proof, in the compiled image rather than in the source. `fs/inode.o` carries
+`R_X86_64_PLT32 _raw_spin_lock-0x4` and `_raw_spin_unlock-0x4` bracketing the
+load and store of `0x210(%rbx)` — the field's offset in `struct inode`. The
+linked image says the same with resolved addresses:
+
+	ffffffff814998c9: call <_raw_spin_lock>
+	ffffffff814998ce: mov    0x210(%r14),%rbx
+	ffffffff814998d5: movq   $0x0,0x210(%r14)
+	ffffffff814998e3: call <_raw_spin_unlock>
+
+Two traps cost time and are recorded here because they will recur. A bare
+`make -jN vmlinux` in the shared build tree cannot link this kernel:
+`tools/bpf/resolve_btfids/native_set.h:106` makes a second matching ELF symbol
+fatal, and the four `NATIVE_INLINE_FUNCTION` entries legitimately have many
+inlined copies in a plain Kbuild link (nine for `native_read_msr_safe`, against
+one in the project link and the shipped image). It reports itself as
+`native set: missing original code symbol …`. The image comes only from
+`python3 -m tools.aot.build …`, which links with `LD=tools/aot/ld.py` and
+leaves one copy per native body; `--link-only` links but does not refresh
+`inputs/native.vmlinux|bzImage`. Second, `spin_lock` compiles to an
+out-of-line call with a relocation, so a grep for `lock`-prefixed instructions
+finds nothing in the object even when the lock is there.
+
+Boot result: four `process-on-loud` boots on the refreshed image (10:16), all
+with `loglevel=7` in the command line, all reaching `RT_COMPONENT_COMPLETE`
+with 235 serial lines, each publishing and restoring its one entry
+(`linked_entries 1`, `restored_entries 1`, `verified 1`, `trusted 0`), and
+none containing a `refcount_t` line or `c0000000` anywhere in the transcript.
+This sits beside a before-state of 24 clean level-7 boots and the single
+recorded oops; 28 clean boots bound the rate of an intermittent fault and do
+not by themselves prove the mechanism, which rests on the trace and the
+register reading above.
 
 Second, every bound boot so far hangs at shutdown: the serial log shows the
 dataflow's two markers and then `ROS shutdown PIDs`, and the guest's console
