@@ -1392,3 +1392,26 @@ the corrected replay is its `report/` child. Both original control programs
 have complete ten-pair measurement cohorts on this pair; command application
 and causal real-time improvement remain open. No second PREEMPT_RT build,
 stopped host trace route, benchmark setting, design or paper number changes.
+
+### Retained host steal counters, November 17 follow-up
+
+The existing host snapshots also retain /proc/stat CPU lines. A read-only,
+parallel replay of all twenty cyclictest windows and twenty loaded-ROS2
+windows finds zero first-to-last steal-tick deltas, both for the aggregate
+CPU row and for every visible per-CPU row. The sampled spans are
+64.635547–65.143566 seconds for cyclictest and 15.027883–15.032765 seconds
+for ROS2. These are the host observer's actual spans, not newly asserted
+60-second/four-second exact kernel windows. All original samples stay in
+each arm's host-contention.jsonl; no latency sample or ratio changes.
+This supplies no evidence of steal time charged to the visible host during
+those windows. It does not exclude host runqueue delay, blocked vCPU work,
+hardware/VM-exit stalls or unobserved competing work, and does not turn the
+remaining maximum into a guest kernel-path attribution.
+
+A separate current read of the visible task's unified CPU-cgroup ancestry
+finds four non-root cpu.max values of "max 100000", zero recorded throttled
+periods/usec, and effective CPUs 0–23 at each visible level. The hierarchy
+root has cpu.stat but no cpu.max. This is a current diagnostic observation,
+not a retained per-arm cgroup record or proof of historical limits; it is
+not used to subtract or discard any tail. No quota, affinity, trace setting,
+benchmark command, duration, kernel, base or image is changed.
