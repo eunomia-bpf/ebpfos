@@ -55,3 +55,59 @@ For each milestone, when reached:
 - **Claim:** the exact sentence for the paper.
 - **Evidence:** commit, configuration, measurement CSV, KVM run id and analysis path.
 - **Limits:** what it does not show.
+
+## M10 card (CORE, 2026-11-17; due 11-19)
+
+- **Claim:** One boot of the isolation image runs two unmodified, long-running
+  BusyBox applications, each inside its own cgroup with its own composition of
+  four components — the scheduler's `alloc_pid`, the file system's
+  `filemap_get_entry`, the network stack's `inet_hash_connect` and the loop
+  driver's `loop_add` — while the rest of the kernel stays shared. Each variant
+  is an agent-written method body that the generic producer compiled and the
+  verifier admitted; publishing and rolling back repeats under load in every
+  phase; a shared descriptor passes between the two scopes; and deferred work
+  queued before a switch completes after it. Carrying those four published
+  bodies costs 1.0000–1.0015 of the same image with nothing published on seven
+  of ten syscall modes.
+- **Evidence:**
+  - Kernel `4e83a3af00`, configuration `04-isolation`, tree
+    `/workspaces/store/trees/edit-loop-native`.
+  - Tier and correctness: job **1434**, `raw/components/four-scoped-20261117`,
+    16 phases each with `loader_rc 0`, `linked_entries 1`, `restored_entries 1`,
+    `other_task_executions 0`, `shared_object_read_across_cgroups true`;
+    `judge.py` **6 passed, 0 failed, 1 unknown** (`cells_read_full_file`).
+    Measured split **two verified / two trusted** (`filemap_get_entry`,
+    `inet_hash_connect` verified; `alloc_pid`, `loop_add` trusted).
+  - Composition cost: job **1443**, `raw/composed-perf-composed-current-20261117`,
+    8 alternating pairs, publication live (`publish` 0.08–0.09 s, `rollback`
+    0.01–0.03 s, `linked 4` / `restored 4` / `returncode 0` per receipt).
+  - Composed against Native: job **1446**,
+    `raw/attribution/composed-native-pair-20261117`, four alternating pairs,
+    both arms publishing the same four components at identical tiers; image
+    pair pinned in that run's `inputs.json` (`native.bzImage` 5,018,624 B /
+    `1794919156527520609`, `aot.bzImage` 6,554,624 B /
+    `1794934863017505248`).
+  - Correctness corpora on the four-component pair: LTP job 717 (2,996 rows, 0
+    outcome changes), selftests job 728 (750 rows, 5 movements, both bins).
+  - Analysis: `experiments/usecases/component-composition/analysis.md`. C1's
+    six fail conditions each measured in the table there: `only_tunables` pass
+    (7 method bodies differ), `duplicated_objects` pass (584 definitions over
+    one object, none repeated), `removed_reachable_code` pass (none dropped),
+    `handwritten_wrappers` pass (0 symbols outside the image),
+    `application_restart` pass (36 of 36 phases kept the same processes),
+    `global_change` pass (0 of 36 phases ran in the other cgroup),
+    `deferred_inconsistency` pass (15 of 36 phases witnessed execution under
+    their composition).
+- **Limits:** The composition-cost figure is stated against the same image
+  with nothing published; it is not a ratio against Native, and the separate
+  composed-vs-Native column shows 1.02–1.26, of which the publication's own
+  share is the 1.000–1.0015 above and the rest is the compiled image's cost
+  with nothing published. `socket` publication cost is bimodal at 1.12–1.20 in
+  this run and `file-fault` is unresolvable (cv 0.132). One component
+  candidate, `loop_add`, has no release variant, so it publishes the image's
+  own body; `lo_ioctl` and `pci_restore_rebar_state` are blocked by
+  `CONFIG_IA32_EMULATION` and `CONFIG_PM` being unset. Two image cohorts were
+  measured (15:23 and 17:01); the publication-cost result agrees across both
+  to within 0.003 on eight modes, so it is not one build's artefact, but the
+  final numbers for the 11-23 freeze are to be rerun from one clean commit by
+  the measurement command.

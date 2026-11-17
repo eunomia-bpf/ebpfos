@@ -1970,7 +1970,27 @@ removes_reachable_code   pass    0 of 12 selected-arm cells read zero or short (
 ```
 
 Zero short reads on the file the version does not assume, i.e. the removed
-branches did not drop a live path. That is the last condition of the claim the
+branches did not drop a live path.
+
+**Which arm that 12 counts, and a trap when re-running it (CORE, 2026-11-17).**
+The 12 are the **generic** arm's selected cells. The cells file that exists in
+the tree, `raw/specialization/perfile/pf-20261110/perfile.csv`, holds 108 rows
+covering three arms; per selected-arm short reads it reads
+
+| arm | selected cells | cells with `short_reads > 0` |
+|---|---:|---:|
+| `generic` | 12 | **0** |
+| `specialized` | 12 | 6 |
+| `stock` | 12 | 0 |
+
+so the generic arm is clean and the claim stands. Feeding that whole file to
+`judge.py --cells` reports **`fail` 6 of 36**, because the judge selects
+`row['arm'] in ('selected', 'specialized')` — it counts the `specialized` arm
+too, whose six short disk reads are E2's subject and not this claim's. A
+re-runner must filter to the generic arm or read the six as a different
+question. The `specialized` arm's short reads are real (all six fully short,
+`short_bytes 0`, on the disk handle), so they are a finding about E2, not noise
+here. That is the last condition of the claim the
 judge could not resolve, and it is now measured on a kernel that ran the
 compiled body, not asserted from source.
 
