@@ -66,3 +66,20 @@ branch, which requires an `R_X86_64_32S` relocation against a per-cpu
 symbol, and neither carries a base register the verifier can type. The
 refusal is correct for the instructions as emitted; the defect is in the
 lowering, not in a verifier rule, so no verifier relaxation is claimed here.
+
+## Why the result has to stay nullable
+
+`bpf_this_cpu_ptr`'s proto returns `RET_PTR_TO_MEM_OR_BTF_ID | MEM_RDONLY`
+with no `PTR_MAYBE_NULL`, so relaxing only the argument set would turn
+
+```
+R1 = percpu_ptr_or_null_<t>      (NULL on a path the source does not test)
+R0 = bpf_this_cpu_ptr(R1)        -> R0 = ptr_<t>        (non-null)
+R1 = *(u64 *)(R0 + 8)             -> accepted
+```
+
+into an unchecked dereference of possibly-NULL memory. The argument is
+relaxed and the result keeps `PTR_MAYBE_NULL` whenever the argument had it
+(`returns_nullable_percpu`), so the null test the source wrote is still the
+one that guards the load. The `MEM_RCU -> MEM_ALLOC | MEM_RCU` result branch
+constructs its own type and does not read `ret_flag`, so it is unaffected.
