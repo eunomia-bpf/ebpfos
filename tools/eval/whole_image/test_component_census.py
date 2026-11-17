@@ -349,6 +349,44 @@ def test_a_stated_scalar_global_becomes_a_constant_in_the_body(tmp_path):
                                '--constant-global=missing:1'], capture_output=True, text=True)
     assert rejected.returncode == 2 and 'invalid scalar global assumption' in rejected.stderr
 
+
+def test_a_configuration_fold_changes_the_decision_the_body_makes(tmp_path):
+    # Case study 1 binds vm.mmap_min_addr per process through cap_mmap_addr,
+    # whose body is `if (addr < dac_mmap_min_addr) {capability check}`. The
+    # claim rests on the fold changing that comparison, so the check is the
+    # comparison itself: 0 admits every address, a positive value takes the
+    # capability path for anything below it.
+    source = tmp_path/'cap.c'
+    source.write_text(
+        'extern unsigned long dac_mmap_min_addr; extern int deny(void); '
+        'int cap_mmap_addr(unsigned long addr){'
+        'if (addr < dac_mmap_min_addr) return deny(); return 0;}')
+    ir = tmp_path/'cap.bc'
+    subprocess.run(['clang-18', '-O1', '-g', '-fno-inline', '-emit-llvm', '-c',
+                    source, '-o', ir], check=True)
+    generator = toolchain.path('test-component_link-version_object')
+    comparisons = {}
+    for value in (0, 4096):
+        folded = tmp_path/('folded-%d.bc' % value)
+        subprocess.run([generator, ir, folded, '',
+                        '--constant-global=dac_mmap_min_addr:%d' % value],
+                       capture_output=True, text=True, check=True)
+        optimized = tmp_path/('optimized-%d.bc' % value)
+        subprocess.run(['opt-18', '-passes=default<O2>', folded, '-o', optimized],
+                       check=True)
+        comparisons[value] = subprocess.check_output(
+            ['llvm-dis-18', optimized, '-o', '-'], text=True)
+    # Zero: the comparison is constant, so the body always returns 0 and the
+    # capability call is gone. A positive value keeps the check.
+    assert 'call i32 @deny' not in comparisons[0]
+    assert 'ret i32 0' in comparisons[0]
+    # A positive value keeps a real comparison against that value; the
+    # optimizer states it as the right-hand operand.
+    assert 'call i32 @deny' in comparisons[4096]
+    assert 'icmp ult i64 %0, 4096' in comparisons[4096]
+    assert 'icmp' not in comparisons[0].split('define')[1].split('ret i32 0')[0]
+
+
 def test_measurement_timeout_is_not_a_verifier_rejection():
     timeout = dict(rc=None, outcome='timeout', diagnostic='host deadline')
     result = load_verdict(dict(members=['entry', 'private']), timeout, dict(rc=0))
