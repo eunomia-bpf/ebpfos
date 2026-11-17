@@ -75,3 +75,79 @@
  }
 
  SDValue BPFTargetLowering::LowerOperation(SDValue Op, SelectionDAG &DAG) const {
+
+--- a/llvm/lib/Target/BPF/BPFInstrInfo.h
++++ b/llvm/lib/Target/BPF/BPFInstrInfo.h
+@@ -29,6 +29,15 @@
+ public:
+   BPFInstrInfo();
+ 
++  unsigned isLoadFromStackSlot(const MachineInstr &MI,
++                              int &FrameIndex) const override;
++  unsigned isLoadFromStackSlot(const MachineInstr &MI, int &FrameIndex,
++                              unsigned &MemBytes) const override;
++  unsigned isStoreToStackSlot(const MachineInstr &MI,
++                             int &FrameIndex) const override;
++  unsigned isStoreToStackSlot(const MachineInstr &MI, int &FrameIndex,
++                             unsigned &MemBytes) const override;
++
+   const BPFRegisterInfo &getRegisterInfo() const { return RI; }
+ 
+   void copyPhysReg(MachineBasicBlock &MBB, MachineBasicBlock::iterator I,
+--- a/llvm/lib/Target/BPF/BPFInstrInfo.cpp
++++ b/llvm/lib/Target/BPF/BPFInstrInfo.cpp
+@@ -28,6 +28,54 @@
+ BPFInstrInfo::BPFInstrInfo()
+     : BPFGenInstrInfo(BPF::ADJCALLSTACKDOWN, BPF::ADJCALLSTACKUP) {}
+ 
++// Describe existing full-register stack transfers to LLVM's spill machinery.
++// Offset/width and ordered-memory facts stay explicit: a partial object access
++// or a volatile operation cannot masquerade as a disposable spill/reload.
++static unsigned stackSlotTransfer(const MachineInstr &MI, int &FrameIndex,
++                                  unsigned &MemBytes, bool Load) {
++  MemBytes = 0;
++  switch (MI.getOpcode()) {
++  case BPF::LDD: if (!Load) return 0; MemBytes = 8; break;
++  case BPF::LDW32: if (!Load) return 0; MemBytes = 4; break;
++  case BPF::STD: if (Load) return 0; MemBytes = 8; break;
++  case BPF::STW32: if (Load) return 0; MemBytes = 4; break;
++  default: return 0;
++  }
++  if (MI.getNumExplicitOperands() != 3 || !MI.getOperand(0).isReg() ||
++      !MI.getOperand(1).isFI() || !MI.getOperand(2).isImm() ||
++      MI.getOperand(2).getImm() != 0 || MI.hasUnmodeledSideEffects() ||
++      MI.hasOrderedMemoryRef()) {
++    MemBytes = 0;
++    return 0;
++  }
++  FrameIndex = MI.getOperand(1).getIndex();
++  return MI.getOperand(0).getReg();
++}
++
++unsigned BPFInstrInfo::isLoadFromStackSlot(const MachineInstr &MI,
++                                         int &FrameIndex) const {
++  unsigned Bytes;
++  return isLoadFromStackSlot(MI, FrameIndex, Bytes);
++}
++
++unsigned BPFInstrInfo::isLoadFromStackSlot(const MachineInstr &MI,
++                                         int &FrameIndex,
++                                         unsigned &MemBytes) const {
++  return stackSlotTransfer(MI, FrameIndex, MemBytes, true);
++}
++
++unsigned BPFInstrInfo::isStoreToStackSlot(const MachineInstr &MI,
++                                        int &FrameIndex) const {
++  unsigned Bytes;
++  return isStoreToStackSlot(MI, FrameIndex, Bytes);
++}
++
++unsigned BPFInstrInfo::isStoreToStackSlot(const MachineInstr &MI,
++                                        int &FrameIndex,
++                                        unsigned &MemBytes) const {
++  return stackSlotTransfer(MI, FrameIndex, MemBytes, false);
++}
++
+ void BPFInstrInfo::copyPhysReg(MachineBasicBlock &MBB,
+                                MachineBasicBlock::iterator I,
+                                const DebugLoc &DL, MCRegister DestReg,

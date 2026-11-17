@@ -68,7 +68,10 @@ the implicit definitions of direct and indirect calls. Register allocation
 then preserves incoming values that remain in use after a call, including
 32-bit aliases. The native x86 ABI places this caller-clobbered value in R9.
 
-`native-word-memory.patch` keeps 16-, 32- and 64-bit scalar accesses intact
+`native-word-memory.patch` also describes zero-offset, nonvolatile 32- and
+64-bit frame transfers through LLVM's stack-slot callbacks, including their
+actual byte widths, so upstream spill optimization can recognize them. It
+keeps 16-, 32- and 64-bit scalar accesses intact
 at unknown alignment. The native x86 ABI can execute those word instructions;
 splitting volatile MMIO into byte accesses changes the device operation.
 The original IR alignment and the verifier's access checks remain in force.
