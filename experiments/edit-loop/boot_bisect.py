@@ -108,7 +108,6 @@ def subset(tree, cohort, out, jobs):
     from tools.aot.capture_sites import bind
     out.mkdir(parents=True, exist_ok=True)
     native, compiler = tree/'inputs/native.vmlinux',tree/'compiler'
-    full = json.loads((tree/'inputs/export/bound-manifest.json').read_text())
     records = json.loads(cohort.read_text())
     tools(compiler, native)  # Includes abi.so and subprograms.so in shared PLUGINS.
     outcomes = lower_batch(compiler,native,records,jobs)
@@ -138,13 +137,18 @@ def subset(tree, cohort, out, jobs):
     with (out/'export.log').open('w') as log:
         subprocess.run(command,cwd=ROOT,stdout=log,stderr=subprocess.STDOUT,check=True)
     bound = export/'bound-manifest.json'
-    bind(tree/'inputs/native.o',prepared,export/'manifest.json',compiler/'census-unit',bound)
-    result = dict(source_cohort=str(cohort),lowering=outcomes,
-                  scope='Affected-unit subset; no full export or coverage claim')
+    bind(tree/'inputs/native.o',tree/'inputs/prepared',export/'manifest.json',compiler/'census-unit',bound)
+    return install_subset(tree,json.loads(bound.read_text()),out,jobs)
+
+
+def install_subset(tree, rows, out, jobs):
+    """Install/boot one subset and restore the same sole full image."""
+    full = json.loads((tree/'inputs/export/bound-manifest.json').read_text())
+    result = dict(scope='Affected-unit subset; no full export or coverage claim')
     # Restoration is a relink of the retained known-good full manifest, not a
     # second kept image or a claim that those old objects use the new compiler.
     try:
-        result['subset_link'] = link(tree,json.loads(bound.read_text()),out/'subset-link',jobs)
+        result['subset_link'] = link(tree,rows,out/'subset-link',jobs)
         if result['subset_link']:
             raise RuntimeError('subset link failed; see '+str(out/'subset-link/link.log'))
         result['subset_boot'] = smoke(tree,out/'subset-boot')
@@ -158,15 +162,31 @@ def subset(tree, cohort, out, jobs):
     print(json.dumps(result))
 
 
+def resume_subset(tree, exported, out, jobs):
+    """Reuse a completed focused export after a later adapter failure."""
+    from tools.aot.capture_sites import bind
+    out.mkdir(parents=True,exist_ok=True)
+    bound = out/'bound-manifest.json'
+    # The subset report owns metadata; Source IR remains in the ONE
+    # canonical prepared directory, not in the report's numbered folders.
+    bind(tree/'inputs/native.o',tree/'inputs/prepared',exported/'manifest.json',
+         tree/'compiler/census-unit',bound)
+    return install_subset(tree,json.loads(bound.read_text()),out,jobs)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--cohort', type=Path, help='one affected-unit JSON cohort: refresh, subset boot and restore')
+    parser.add_argument('--exported-subset', type=Path, help='resume a completed subset export after preparation')
     parser.add_argument('--jobs', type=int, default=os.cpu_count())
     args = parser.parse_args()
     tree, out = args.tree.resolve(), args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
+    if args.exported_subset:
+        resume_subset(tree,args.exported_subset,out,args.jobs)
+        return
     if args.cohort:
         subset(tree,args.cohort,out,args.jobs)
         return

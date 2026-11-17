@@ -336,3 +336,7 @@ perf-symbolic-real-bodies:
 .PHONY: perf-compiler-subset-boot
 perf-compiler-subset-boot:
 	$(PYTHON) experiments/edit-loop/boot_bisect.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/subset-boot --cohort $(PERF_UNIT_BATCH) --jobs $(JOBS)
+
+.PHONY: perf-compiler-subset-resume
+perf-compiler-subset-resume:
+	$(PYTHON) experiments/edit-loop/boot_bisect.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/subset-boot --exported-subset $(PERF_SUBSET_EXPORT) --jobs $(JOBS)
