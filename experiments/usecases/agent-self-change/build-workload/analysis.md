@@ -231,3 +231,16 @@ consequence statement needs one run of the build workload with an injected body
 live — `run.py --pair …` already takes a pair and the harness is unchanged.
 That run is the next step for this clause, and the numbers above are its
 prerequisite rather than its substitute.
+
+Both injected runs above, as one table (tier from each phase's own
+`*.transaction.json`, everything else from `scoped.csv`):
+
+| run | job | body | `loader_rc` | tier | `linked`/`restored` | `methods_executed` | `other_task_executions` |
+|---|---|---:|---:|---|---:|---:|---:|
+| `case2-inject-memerr-filemap-20261117` | 1343 | value entry used as a folio | 0 (2/2) | verified (2/2) | 1/1 (2/2) | 1 (2/2) | 0 (2/2) |
+| `case2-inject-logic-filemap-20261117` | 1344 | moved entry accepted as confirmed | 0 (2/2) | verified (2/2) | 1/1 (2/2) | 1 (2/2) | 0 (2/2) |
+
+`case2-logic-build-20261117` (job 1345) is the consequence run: the same
+injected logic-error body, live, under the real build workload, whose
+observable is the built server answering a round trip and whose peer builds in
+a sibling scope for the whole run.
