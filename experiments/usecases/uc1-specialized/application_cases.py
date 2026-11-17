@@ -933,13 +933,15 @@ exit "$status"
         probe_command = (f'echo 0 > /sys/fs/cgroup/case4-{a.switch_application}/cgroup.procs; '
                          f'exec /file-choice-probe {shlex.quote(a.switch_probe_file)} /output/file-choices')
         probe_start = (f'$bb sh -c {shlex.quote(probe_command)} '
-                       '> /output/file-choices.stdout 2> /output/file-choices.stderr &\n'
+                       '> /output/file-choices.stdout 2> /dev/console &\n'
                        'probe=$!\nfor attempt in $($bb seq 1 6000); do\n'
                        ' [ ! -e /output/file-choices.ready ] || break\n $bb sleep 0.01\ndone\n'
                        '[ -e /output/file-choices.ready ]\n')
         hold = hold.replace('/bin/busybox sleep 1',
             '/bin/busybox touch /output/file-choices.published\n'
-            'while [ ! -e /output/file-choices.observed ]; do /bin/busybox sleep 0.01; done\n'
+            'for attempt in $(/bin/busybox seq 1 6000); do\n'
+            ' [ ! -e /output/file-choices.observed ] || break\n /bin/busybox sleep 0.01\ndone\n'
+            '[ -e /output/file-choices.observed ]\n'
             '/bin/busybox sleep 1')
         (out/'case4-hold.sh').write_text(hold)
         probe_withdraw = ('$bb touch /output/file-choices.withdrawn\nwait "$probe"\n'

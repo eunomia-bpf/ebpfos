@@ -26,7 +26,9 @@ static struct handle_snapshot observe(int fd, const char *phase, const char *han
  fprintf(observations,"%s,%s,%llu,%llu,%llu,%llu,%u\n",phase,handle,
   (unsigned long long)s.handle,(unsigned long long)s.inode,
   (unsigned long long)s.operations_table,(unsigned long long)s.splice_read,s.bound_operations);
- fflush(observations);return s;
+ fflush(observations);
+ fprintf(stderr,"FILE_CHOICE %s %s bound=%u table=%llu splice=%llu\n",phase,handle,s.bound_operations,
+  (unsigned long long)s.operations_table,(unsigned long long)s.splice_read);return s;
 }
 static void transfer(int fd)
 {
