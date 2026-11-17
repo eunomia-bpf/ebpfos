@@ -72,8 +72,13 @@ def plans(tree, count, loads=None, tier=None):
     return result
 
 
-def launch(rounds, kept):
-    """Load every plan alone, then load several plans in one loader."""
+def launch(rounds, kept, many=0):
+    """Load plans alone, then several in one loader, then `many` in one loader.
+
+    A single loader over `many` plans is the shape the whole-image transaction
+    has. Its memory is sampled every two seconds while it runs, because the
+    loaded programs are freed when it exits.
+    """
     body = ['exec 2>/output/controller.stderr',
             '/bin/busybox ln -s busybox /bin/sh',
             '/bin/busybox mkdir -p /dev /proc /sys',
@@ -92,11 +97,15 @@ def launch(rounds, kept):
                     f'/cand/plan-{index}.tsv -- /bin/busybox true > /output/link-{index}.out 2>&1')
         body.append(f'echo "rc={index} $?" >> /output/meminfo.txt')
         body.append(f'/bin/busybox sleep 1; snap after-{index}')
-    if kept:
-        body.append('/cand/image-link --result /output/kept.json --cgroup /sys/fs/cgroup/a '
-                    '/cand/kept.tsv -- /bin/busybox true > /output/kept.out 2>&1')
-        body.append('echo "rc=kept $?" >> /output/meminfo.txt')
-        body.append('/bin/busybox sleep 1; snap after-kept')
+    if many:
+        body.append('( while :; do echo "slab $(/bin/busybox date +%s) '
+                    "$(/bin/busybox awk '/^SUnreclaim/ {u=$2} /^MemFree/ {f=$2} END {print u, f}' /proc/meminfo)"
+                    '" >> /output/samples.txt; /bin/busybox sleep 2; done ) &')
+        body.append('sampler=$!')
+        body.append('/cand/image-link --result /output/many.json --cgroup /sys/fs/cgroup/a '
+                    '/cand/many.tsv -- /bin/busybox true > /output/many.out 2>&1')
+        body.append('echo "rc=many $?" >> /output/meminfo.txt')
+        body.append('snap after-many; /bin/busybox kill $sampler')
     return '\n'.join(body) + '\n'
 
 
@@ -111,6 +120,8 @@ def main():
     parser.add_argument('--timeout', type=int, default=900)
     parser.add_argument('--loads', type=Path,
                         help='a prior raw run/link.out whose loaded rows order the plans by JIT length')
+    parser.add_argument('--many', type=int, default=0,
+                        help='plans one final loader loads, sampled while it runs')
     parser.add_argument('--tier', choices=('verified', 'trusted'),
                         help='keep only bodies the loader reports at this execution tier')
     parser.add_argument('--image-link', type=Path,
@@ -134,13 +145,17 @@ def main():
         lines = '\n'.join(line for line, _ in chosen[:args.kept])+'\n'
         (raw/'kept.tsv').write_text(lines)
         files['cand/kept.tsv'] = raw/'kept.tsv'
+    if args.many:
+        lines = '\n'.join(line for line, _ in chosen)+'\n'
+        (raw/'many.tsv').write_text(lines)
+        files['cand/many.tsv'] = raw/'many.tsv'
     authority = json.loads((tree/'inputs/prepared/export/files.json').read_text()).get('field-authority.tsv')
     if authority:
         files['cand/field-authority.tsv'] = Path(authority)
     with tempfile.TemporaryDirectory(prefix='live-mem-', dir='/var/tmp') as scratch:
         scratch = Path(scratch)
         guest(scratch/'work', raw, tree/'inputs'/(args.image+'.bzImage'), files,
-              launch(args.objects, args.kept), 'run', memory_mib=args.memory_mib,
+              launch(args.objects, args.kept, args.many), 'run', memory_mib=args.memory_mib,
               timeout_seconds=args.timeout, retire_staging=True, staging_root=scratch)
     print('memory probe complete', flush=True)
 
