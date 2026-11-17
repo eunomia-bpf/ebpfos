@@ -7147,6 +7147,13 @@ widely as `socket` — and there the **control** itself moves (1458, 1348, 1302,
 1502), so its 0.9734 is a ratio of two noisy quantities and is unresolvable
 for that reason, unlike `socket` where the control is steady at 790–791.
 
+**Cohort pin.** This section measures the image pair its own run recorded in
+`raw/attribution/composed-native-pair-20261117/inputs.json`: `native.bzImage`
+5,018,624 B / mtime_ns `1794919156527520609` and `aot.bzImage` 6,554,624 B /
+`1794934863017505248` (the 17:01 relink). A later full compiled export
+replaces `aot.bzImage` in the tree; these readings stay attached to the pair
+above and are not to be re-read against a newer image.
+
 **The `image cost` column is a compiler difference, not a configuration
 one.** Both images carry the same configuration: `build/.config` (17:44, the
 one the 17:46 AOT relink used) differs from `kernel.config` in exactly one
