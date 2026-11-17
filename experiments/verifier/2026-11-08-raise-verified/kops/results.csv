@@ -359,3 +359,4 @@ c6acd9425_source,will-908,undefined_phi_returning_operation_host,,,,,,,20,PASSho
 c6acd9425_owner891,will-909,undefined_phi_returning_continuations,26,,3,23,0,0,283,0budget0missing;20remainingregister2pointer1other;R0R6R7R8refusalscleared;Nativeunchanged;12GiBPSS1370826752
 c6acd9425_source,will-910,layout_annotated_field_host,,,,,,,129,PASShostABI8/plainfield-callerdescriptions;semantic/malformedABI3/unknownleafunchanged;sourceABIbodycallidentity/idempotence;8GiBPSS458375168;notguestgain
 c6acd9425_owner891,will-911,layout_annotated_source_fields,20,,5,14,0,0,939,1budget0missing;6remainingregister3memory3pointer2offset;toolsbd5f9403e1;wait1917;12GiBPSS12216187904
+4e83a3af_source,will-915,call_result_source_pointer_host,,,,,,,13,PASShosttypedcall/missing/conflict/inlineasm/markedKOp;sourceABIbodycallidentity/idempotence/LLVMverify;25imports0errors;8GiBPSS481898496;actualsource2d0225d273;notguestgain

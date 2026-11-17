@@ -66,3 +66,14 @@ nothing in the job's own command line shows it. The dry-run does:
 `RUNG=02-network`, which is how this was caught before the 00:00 UTC window was
 spent. Pass `WORKLOAD=<the configuration's own rung config>` explicitly whenever the
 job changes the configuration; the recipe is then the one the numbers belong to.
+
+On November17, class readers912/913 declared8GiB jobs with6144MiB guests.
+Both reached census_export but then slept for86/60minutes without a guest or
+batch: their inherited RLIMIT_AS was8589934592bytes; guest_capacity subtracted
+2GiB of host reserve and divided the remaining6144MiB by6656MiB per guest,
+so its capacity stayed zero despite27GiB available on the host. Reader914 had
+the same request. This is an impossible job-budget combination, not slow
+verification or host memory pressure. Repair the queue request budget (12GiB
+admits a guest), retaining the frozen guest size, load concurrency and CPU
+budget. The sleeping processes and empty raw batch directories distinguish
+this from an executing guest; do not report them as attempted loads.

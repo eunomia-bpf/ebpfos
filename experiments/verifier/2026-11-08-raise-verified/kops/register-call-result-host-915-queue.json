@@ -1,0 +1,61 @@
+{
+  "job": 915,
+  "trial": "1794911847997277712",
+  "requested_source": "3f97a364b95b56f9499fe6cf20e23afa9e1c50ef",
+  "actual_source": "2d0225d273",
+  "actual_kernel_source": "4e83a3af00508e09bbbed8a8ad24f9d4067a3ec0",
+  "request": {
+    "command": [
+      "env",
+      "RUNG=04-isolation",
+      "REV=3f97a364b95b56f9499fe6cf20e23afa9e1c50ef",
+      "JOBS=16",
+      "PYTHON=/workspaces/.agent-state/full-test/venv/bin/python",
+      "MAKEFILES=/workspaces/repository/experiments/verifier/2026-11-08-raise-verified/kops.mk",
+      "KOPS_RUN=register-call-result-c-descriptions-20261117",
+      "sh",
+      "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+      "/workspaces/store/trees/edit-loop-native",
+      "/workspaces/store/trees/edit-loop-native/raw/steps-kops-register-call-result-c-descriptions-host-20261117",
+      "kops-unreachable-exit-controls"
+    ],
+    "cwd": "/workspaces/repository",
+    "lane": "KOPS",
+    "group": "kvm",
+    "priority": 0,
+    "memory_gib": 8.0,
+    "task": "915",
+    "key": "job-915",
+    "cleanup": true,
+    "scratch": "/var/tmp/ebpfos/job-915"
+  },
+  "original_request": {
+    "command": [
+      "env",
+      "RUNG=04-isolation",
+      "REV=3f97a364b95b56f9499fe6cf20e23afa9e1c50ef",
+      "JOBS=16",
+      "PYTHON=/workspaces/.agent-state/full-test/venv/bin/python",
+      "MAKEFILES=/workspaces/repository/experiments/verifier/2026-11-08-raise-verified/kops.mk",
+      "KOPS_RUN=register-call-result-c-descriptions-20261117",
+      "sh",
+      "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+      "/workspaces/store/trees/edit-loop-native",
+      "/workspaces/store/trees/edit-loop-native/raw/steps-kops-register-call-result-c-descriptions-host-20261117",
+      "kops-unreachable-exit-controls"
+    ],
+    "cwd": "/workspaces/repository",
+    "lane": "KOPS",
+    "group": "kvm",
+    "priority": 0,
+    "memory_gib": 8.0,
+    "task": "916",
+    "key": "job-916",
+    "cleanup": true,
+    "scratch": "/var/tmp/ebpfos/job-916"
+  },
+  "status": "SUCCESS",
+  "seconds": 13,
+  "normal_guest_verdicts": 0,
+  "scope": "host compiler fixture only; old Native remainsc6ac; measurement definitions unchanged"
+}

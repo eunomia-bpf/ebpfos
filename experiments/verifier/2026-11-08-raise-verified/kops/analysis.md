@@ -5425,3 +5425,29 @@ RSS includes shared forked Source pages and is not private memory. Generated
 entry/comparison/class/preparation/completeness, actual tools log and queue/
 memory/times evidence are committed. No process was killed; Native/Source/
 prepared are released. No Native/AOT image or workload boot was built.
+
+The remaining six physical-entry mismatches are present in Source, lowered IR
+and loaded IR alike. One observed caller passes a PHI leaf produced by an
+ordinary allocator call with an existing whole-value C pointer debug binding.
+The existing source-description reader retained the pointee object but ignored
+that call result when tracing incoming argument values. Source3f97a364b9 retains
+its exact full pointer DI description alongside the object binding and reuses
+it for ordinary call results. It infers no type from allocator names or sizes,
+and preserves source instructions, call operands and logical source ABI.
+
+| Focused control | Result |
+| --- | --- |
+| Existing typed ordinary-call C description | Recovered physical pointer description |
+| Missing or conflicting C descriptions | Unresolved |
+| Inline assembly or marked KOperation result | Unresolved |
+| Original annotation, hidden-result, variadic and continuation controls | Pass |
+| Existing compiler import fixture | 25 cases, zero errors |
+
+Actual host job915/trial1794911847997277712 completed at10:39:59 UTC in13s,
+with8GiB budget and481898496-byte sampled PSS. Pipeline actual main2d0225d273,
+kernel source4e83a3af00508e09bbbed8a8ad24f9d4067a3ec0. The original queued
+host916 and owner census915 were removed before execution; their requests
+remain raw, and the numeric IDs were reused. These controls claim no guest
+admission gain. The sole Native image remains thec6ac build used by911;
+subsequent focused loads must record the actual base if the owner replaces it.
+Measurement definitions and frozen class-load settings are unchanged.
