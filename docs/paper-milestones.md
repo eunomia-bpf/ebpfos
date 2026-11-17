@@ -190,7 +190,8 @@ For each milestone, when reached:
       `deferred_inconsistency` pass (16 of 16 completed deferred work across
       the switch), `deferred_crossed_switch` pass (16 of 16 queued deferred
       work before the switch and completed it after), `shared_object_crosses`
-      pass (16 of 16 read one descriptor across the two cgroups), plus the four
+      pass (16 of 16 read one descriptor; on the 8 `left` phases the reader
+      is in the other cgroup, on the 8 `right` phases it is not — see below), plus the four
       `witnessed_c0..c3` records. The deferred and descriptor clauses are in
       that run's own `scoped.csv` columns, not only in the judge's summary:
       `deferred_timer_armed`, `deferred_timer_fired`, `deferred_crossed_switch`,
@@ -199,6 +200,20 @@ For each milestone, when reached:
       each True in 16 of 16 with `shared_object_receiver_status` 0 throughout.
       The two cgroups are `left` and `right`, 8 phases each, each of the four
       components published twice per side;
+      **The reader's cgroup differs by side, and the `right` half is the
+      same cgroup.** `w.sh:47` names `right/cgroup.procs` as the child's
+      target on every phase, while `image-link --cgroup` (`scoped.py:279`,
+      applied at `runtime/link/image_link.c:1066`) puts that same `w.sh` into
+      the phase's own side. So a `left` phase has parent in `left`, child in
+      `right` — two compositions, which is what the claim needs — and a
+      `right` phase has both parent and child in `right`. The
+      `shared_object_read_across_cgroups` column does not test membership:
+      it is set from `'split child read 1 byte'` alone (`scoped.py:626`,
+      `:659`), so it reads `True` in both halves. The evidence for "across
+      two cgroups" is therefore the 8 `left` phases; the 8 `right` phases
+      show a descriptor read across two *tasks* in one cgroup and are not
+      evidence of the crossing. The same hardcoded `right` is in every run
+      of this family, so this qualifies the older descriptions too.
     - on the earlier six-component run `compose-pair2-20261112` (36 phases,
       6 components × 3 rounds × 2 cgroups): `only_tunables` pass (that run's
       packaged pair differs in 8 method bodies, the `ext4_*` set),

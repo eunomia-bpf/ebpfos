@@ -707,9 +707,16 @@ per-view semantics still need the proof the paper's scope section asks for.
 The open question was whether a descriptor shared between processes follows
 the object's version or the receiving process's composition. `state.c` gains
 `split`: the parent holds an inode and sends its descriptor with SCM_RIGHTS to
-a child that has first written its own pid into `right/cgroup.procs`. The two
-processes are therefore in different cgroups, each with its own published
-composition, and both reach the same `struct file` and inode.
+a child that has first written its own pid into `right/cgroup.procs`. That
+target is hardcoded to `right` in the `split` line `scoped.py` writes into
+`w.sh`, on **every** phase, while `image-link --cgroup` puts that same `w.sh`
+into the phase's own side (`runtime/link/image_link.c:1066`). So the two
+processes are in different cgroups on a `left` phase (parent `left`, child
+`right`) and in the **same** cgroup on a `right` phase (both `right`); both
+reach the same `struct file` and inode either way. The crossing claim rests on
+the `left` phases. `shared_object_read_across_cgroups` does not test
+membership — it is `'split child read 1 byte'` alone (`:626`, `:659`) — so it
+reports `True` on both halves.
 
 In **all six** published windows of scoped-split-1:
 
@@ -3815,6 +3822,14 @@ now fire.
 | `deferred_crossed_switch` | **pass** | 18 of 18 queued deferred work before the switch and completed it after, in the probe's clock |
 | `shared_object_crosses` | **pass** | 18 of 18 read one descriptor across the two cgroups (SCM_RIGHTS, reader in the other scope) |
 | `cells_read_full_file` | unknown | needs `measure3.py`'s per-file cells (`arm` ∈ stock/generic/specialized, one scope named `selected`), i.e. a **per-file-selection** publication. This experiment publishes per-process component variants, not per-file selections, so it never produces that CSV; the `__SCT__` gap is a separate matter and is **not** its cause (corrected 2026-11-13) |
+
+Read the "across the two cgroups" in that verdict narrowly: the `split`
+probe's child target is hardcoded to `right/cgroup.procs`, so on a `right`
+phase parent and child are both in `right` and the crossing holds only for the
+`left` phases (nine of the eighteen). The column the judge reads is
+`'split child read 1 byte'`, which does not test membership. The verdict
+itself is the judge's own text and is left as recorded; the qualifier is
+here.
 
 `witnessed_execution` moving from 15 of 18 to 18 of 18 is the network fix,
 and `deferred_crossed_switch` is new: the earlier runs could only report that
