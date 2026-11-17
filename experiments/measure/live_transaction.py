@@ -416,17 +416,24 @@ def main():
             if not mode:
                 raise
             print('guest failed', arm, label, error, flush=True)
-        if mode and not healthy(raw/arm/label, lines):
+        # A receipt names every planned target even when the loader was killed
+        # mid-piece: image_link writes one row per planned entry and labels an
+        # entry it never loaded `pipeline_bug`. So naming every target does not
+        # say the piece finished, and a killed piece was accepted as healthy and
+        # never isolated (measured 17:37: 6 of 14 pieces of batch-000 held
+        # `linked 0` with a kernel.log `Out of memory: Killed process ...
+        # image-link`, and no `-rest`/`-killer` retry folder appeared).
+        # `answered` is the flag that says the loader reached publication.
+        if mode and not (healthy(raw/arm/label, lines) and answered(raw/arm/label, lines)):
             # A failing piece is retried in smaller pieces, and every retry of
             # a level is handed to as many guests at once as the memory bound
             # allows (operator, 2026-11-13): recursing one guest at a time made
             # the minimal configuration take seven hours. `pending` collects a
             # level's pieces below; this folder stays as raw evidence.
             #
-            # Only a piece that lost evidence is retried. A receipt that names
-            # every planned target is the evidence for all of them, even when
-            # an object inside it was refused (USECASE 33111e3a39): there is
-            # nothing left to learn by rerunning it.
+            # Only a piece that lost evidence is retried: one whose loader
+            # reached publication is the evidence for every target it names,
+            # even when an object inside it was refused (USECASE 33111e3a39).
             if len(lines) == 1 or args.no_isolate:
                 failed.append('%s %s: %s: transaction failed' % (arm, label, lines[0].split('\t')[2]))
                 return
@@ -435,9 +442,6 @@ def main():
             # Retrying the piece without it answers every other definition in
             # one guest rather than walking down log2 levels: a 920-entry piece
             # died at load 15 (/var/tmp/tune1) and a 460-entry half died too.
-            if answered(raw/arm/label, lines):
-                failed.append('%s %s: %s: transaction failed' % (arm, label, lines[0].split('\t')[2]))
-                return
             killer = loading_object(raw/arm/label)
             parts = []
             if killer:

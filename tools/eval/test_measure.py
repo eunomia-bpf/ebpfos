@@ -1142,6 +1142,41 @@ class Measurement(unittest.TestCase):
                 self.assertEqual((raw/arm/'run/during.txt.gz').is_file(), True)
             self.assertEqual((raw/'runtime/run/launch.rc.gz').is_file(), True)
 
+
+    def test_a_killed_piece_naming_every_target_is_isolated_not_accepted(self):
+        # image_link writes one row per planned entry and labels an entry it
+        # never loaded `pipeline_bug`, so a piece its guest OOM-killed still
+        # names every target. Accepted on that alone, six of fourteen pieces of
+        # batch-000 sat at `linked 0` with no `-rest`/`-killer` retry, and the
+        # live column stayed empty (raw/case1/20261117/proof-split14).
+        from experiments.measure.live_transaction import answered, healthy
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)/'aot/batch-000-c00'
+            (folder/'run').mkdir(parents=True)
+            # Plan fields: object, program, target, tier, frames. The target
+            # names the definition the receipt must answer for.
+            lines = ['object-0_1.o\tf\tf\tverified\t-',
+                     'object-0_2.o\tg\tg\tverified\t-']
+            # A killed loader: every planned target named, publication never
+            # attempted, both entries labelled pipeline_bug.
+            (folder/'run/transaction.json.gz').write_bytes(gzip.compress(json.dumps(dict(
+                returncode=0, linked_entries=0, restored_entries=0, pipeline_bugs=2,
+                publication_attempted=False, publication_error=0, restoration_error=0,
+                function_counts=dict(verified=0, trusted=0, native=0),
+                functions=[dict(function='f', tier='pipeline_bug'),
+                           dict(function='g', tier='pipeline_bug')])).encode()))
+            self.assertEqual(healthy(folder, lines), True)
+            self.assertEqual(answered(folder, lines), False)
+            # The same receipt with publication attempted is the evidence for
+            # both targets, so it must not be isolated a second time.
+            (folder/'run/transaction.json.gz').write_bytes(gzip.compress(json.dumps(dict(
+                returncode=0, linked_entries=2, restored_entries=2, pipeline_bugs=0,
+                publication_attempted=True, publication_error=0, restoration_error=0,
+                function_counts=dict(verified=0, trusted=2, native=0),
+                functions=[dict(function='f', tier='trusted'),
+                           dict(function='g', tier='trusted')])).encode()))
+            self.assertEqual((healthy(folder, lines), answered(folder, lines)), (True, True))
+
     def test_a_live_arm_with_no_receipt_is_an_error_not_an_empty_transaction(self):
         from experiments.measure.live_transaction import join_arms
         with tempfile.TemporaryDirectory() as directory:
