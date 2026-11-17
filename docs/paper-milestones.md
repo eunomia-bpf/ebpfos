@@ -110,13 +110,33 @@ For each milestone, when reached:
     these tiers from either; `manifest.json`'s `tier` field says `trusted` on
     all 42,395 rows in both images and is a carrier label, not a verdict. The
     receipts state placements.)
-  - Composition cost: job **1443**, `raw/composed-perf-composed-current-20261117`,
-    8 alternating pairs, publication live (`publish` 0.08–0.09 s, `rollback`
-    0.01–0.03 s, `linked 4` / `restored 4` / `returncode 0` per receipt).
+  - Composition cost: job **1446**'s AOT arm is the source of the claim's
+    `1.0000–1.0015`, its `composition_cost_aot` column read with nothing
+    published: `getpid`, `write`, `file-write` 1.0000, `read` 1.0002,
+    `file-stat` 1.0010, `pipe` 1.0013, `mmap` 1.0015; `kv` 1.0094,
+    `file-fault` 0.9734, `socket` 1.1613. Job **1443**
+    (`raw/composed-perf-composed-current-20261117`) measured the same
+    question on the 15:23 image and reads **1.0005–1.0022** across those
+    seven (`composed.csv` `ratio`), so the two cohorts agree on the
+    conclusion and differ by up to 0.0007 on a mode; quote whichever run is
+    named, not both. Liveness is recorded in 1443's own `switches.csv`
+    (8 pairs × publish/rollback, 16 rows): `publish` 0.080–0.090 s and
+    `rollback` 0.000–0.050 s across the eight pairs. Its publication
+    receipts are `pub-<n>.json` in the guest's exported archive
+    (`results/kvm-fast-export-20261117/170107-1821529/archive.bin`), eight
+    of them, every one `linked_entries 4` / `restored_entries 4` /
+    `returncode 0` / `publication_error 0`. 1446 wrote no such receipts: it
+    kept only `composed-pairs.csv`, `pairs.csv` and `inputs.json`.
   - Composed against Native: job **1446**,
     `raw/attribution/composed-native-pair-20261117`, four alternating pairs,
-    both arms publishing the same four components at identical tiers; image
-    pair pinned in that run's `inputs.json` (`native.bzImage` 5,018,624 B /
+    both arms publishing the same four components at identical tiers — read
+    from the 24 publication receipts (`pub-<n>.json`) inside that run's eight
+    guest exports under `results/kvm-fast-export-20261117/173???-*`:
+    every one `linked_entries 4` / `restored_entries 4` / `returncode 0` /
+    `publication_error 0`, and all 24 carry `alloc_pid` trusted,
+    `filemap_get_entry` verified, `inet_hash_connect` verified, `loop_add`
+    trusted. The image pair is pinned in that run's `inputs.json`
+    (`native.bzImage` 5,018,624 B /
     `1794919156527520609`, `aot.bzImage` 6,554,624 B /
     `1794934863017505248`). That AOT file is the 17:01 relink; the tree's
     `aot.bzImage` was replaced at 17:46:12 (mtime_ns `1794937572386201810`,

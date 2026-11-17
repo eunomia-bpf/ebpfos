@@ -7113,11 +7113,16 @@ pair so host drift lands on both arms. Four pairs, three control/published
 windows per arm, `--hold poll`; `returncode 0`;
 `raw/attribution/composed-native-pair-20261117`.
 
-**The pair is real, not nominal.** In pair 0 both arms read `linked 4` /
-`restored 4` / `rc 0` with **identical tiers** — `alloc_pid` trusted,
-`filemap_get_entry` verified, `inet_hash_connect` verified, `loop_add`
-trusted — so the two arms differ in the kernel, not in which components are
-live.
+**The pair is real, not nominal.** Both arms publish the same four entries
+with **identical tiers** — `alloc_pid` trusted, `filemap_get_entry`
+verified, `inet_hash_connect` verified, `loop_add` trusted — so the two arms
+differ in the kernel, not in which components are live. Read from the run's
+own `pub-<n>.json` receipts: the eight guest exports under
+`results/kvm-fast-export-20261117/173???-*` hold 24 of them, every one
+`linked_entries 4` / `restored_entries 4` / `returncode 0` /
+`publication_error 0`, and all 24 name those four tiers. The run directory
+itself keeps only the aggregated CSVs, which is why the receipts are cited
+here by path.
 
 | mode | composed/Native | cv | publication cost in AOT | cv | image cost | cv |
 |---|---:|---:|---:|---:|---:|---:|
@@ -7247,9 +7252,13 @@ alternating pairs, `--hold poll`), and it booted **the restored full-image
 AOT**, not the 15:23 one: job 1442 relinked `inputs/aot.vmlinux` at 17:00:51
 and wrote `inputs/aot.bzImage` (6,554,624 B) at 17:01:03, and 1443 started at
 17:01:06.35, 3.3 s later. The publication was live in this cohort: `switches.csv` reads `publish` 0.08–0.09 s and `rollback`
-0.01–0.03 s per pair, and each publication receipt reads `linked_entries 4`,
-`restored_entries 4`, `returncode 0`, with the tiers `alloc_pid` trusted,
-`filemap_get_entry` verified, `inet_hash_connect` verified, `loop_add` trusted.
+0.00–0.05 s per pair (the eight measured values: 0.00, 0.01, 0.02, 0.02,
+0.03, 0.04, 0.05, 0.05), and each of the eight publication receipts
+(`pub-<n>.json` in the guest export,
+`results/kvm-fast-export-20261117/170107-1821529/archive.bin`) reads
+`linked_entries 4`, `restored_entries 4`, `returncode 0`, with the tiers
+`alloc_pid` trusted, `filemap_get_entry` verified, `inet_hash_connect`
+verified, `loop_add` trusted.
 
 Job 1446 closes this clause: "The composed system against Native, paired"
 below boots both images with the four components live on each. What *this*
