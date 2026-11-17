@@ -1,4 +1,4 @@
-# `load worker ended (signal 9)`: 418 rows, and it is not the CPU budget
+# `load worker ended (signal 9)`: not the budget, and not the idle clock
 
 Replaying batch-000's 59 `load CPU budget exceeded` rows at 600 CPU-seconds
 (`/var/tmp/replay-budget-c0`, 4096 MiB, one load job per guest) separates the
@@ -22,28 +22,39 @@ AOT load active object-0_997.o: 359 s, 358370 ms CPU
 AOT load active object-0_997.o: 419 s, 418360 ms CPU
 ```
 
-## The cause
+## What the logs rule out
 
-`runtime/aot/image_export.c:143` sets `EXPORT_HUNG_SECONDS = 300`, and the
-supervisor kills a worker when `now - busy_at >= 300`, where `busy_at` is
-refreshed only when `worker_cpu_ms()` changes. `worker_cpu_ms` reads
-`utime+stime` from `/proc`, in whole clock ticks. A worker whose process is
-**starved of CPU** - two 4-vCPU guests on a host also running the census's two
-6 GiB guests - can have an unchanged tick count for 300 wall seconds while
-doing nothing wrong, and is killed as "hung".
+`image_export` loses a worker two ways, and they print different text:
 
-So the 418 `signal 9` rows and the 622 `load CPU budget` rows are different:
-raising `--load-cpu-seconds` does not affect the former at all, because the
-kill is `EXPORT_HUNG_SECONDS`, not the budget.
+- its own kill (`kill(children[slot], SIGKILL)`, at the idle or budget test)
+  is followed by `AOT load stopped <obj>: load used no CPU for 300 s`, or
+  `load CPU budget exceeded ...`;
+- the `waitpid` reaper prints `AOT load retried after worker loss <obj>: load
+  worker ended during this load (signal 9)` when the child died **without**
+  `image_export` killing it.
 
-## What to change
+Every casualty in this replay printed the **reaper** text. Its own
+`EXPORT_HUNG_SECONDS` kill did not fire: `busy_at` was fresh (the CPU line
+tracked wall 1:1, 298,370 ms at 299 s) and the 600 s budget was not reached.
+The child was killed **externally, inside the guest**.
 
-One of two, and the second is cheaper:
+The likely external killer is the in-guest OOM killer: the guest has 4 GiB and
+a load that ran 298 s carries a verifier state large enough to keep `bpf()`
+busy that long. The census rows carry `load_error -62` (ETIME) with this same
+text, from the same `waitpid` arm.
 
-1. Detect liveness by something other than an unchanged tick count (e.g. the
-   worker touching a heartbeat the supervisor reads).
-2. Raise `EXPORT_HUNG_SECONDS`, or count "no CPU" only while the *guest* is
-   also idle.
+## What this means for the 556 signal-9 rows
 
-A real hang and a starved worker are currently indistinguishable, which is a
-defect in the measurement, not in the object being verified.
+`--load-cpu-seconds` cannot move them (not the budget path), and neither can
+an idle-clock repair. The running single-object probe answers the real
+question: if `object-0_996.o` verifies alone in a 6 GiB guest with a 1,800 s
+budget, the binding constraint is **guest memory**, not time, and the census's
+6,144 MiB is what refuses these objects.
+
+## Earlier hypothesis, corrected
+
+The first reading - `EXPORT_HUNG_SECONDS = 300` firing because a starved
+worker's `/proc` tick count was frozen - is **wrong for these rows**: that path
+prints `load stopped ... no CPU`, which none of them printed. The
+`worker_runnable()` change stays (a runnable worker should not age out, and it
+is harmless), but it is not this family's repair.
