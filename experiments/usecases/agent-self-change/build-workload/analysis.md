@@ -136,3 +136,71 @@ Output: `<tree>/raw/components/<run>/tasks.csv` (one row per phase),
 `<tree>/raw/components/<run>/<run>/` (`tasks.tsv.gz`, `links.tsv.gz`,
 `link-*.published.log.gz`, `tx-*.json.gz`, `build-*.log.gz`,
 `server-*.log.gz`, `peer.tsv.gz`).
+## Injected faults: what the second half measures, and what it found (2026-11-17)
+
+The contract's second half names three outcomes: injected **memory errors are
+all refused before they run**, an injected **logic error's consequence stays in
+the agent's own scope**, and the **task time**. This section records the
+apparatus and the first measurements, on the current image
+(`inputs/aot.bzImage`, 05:11 UTC, kernel `c6acd9425e`).
+
+### The apparatus
+
+An injected body is spliced, compiled and admitted through the same path a
+release's body takes — `experiments/usecases/component-composition/versions.py
+--agent-source`, which replaces one definition in the image source, compiles the
+whole translation unit against the image's own headers, and runs the unit
+through the shared lowering and the verifier. `variants/` holds the bodies:
+
+| file | holder | fault |
+|---|---|---|
+| `alloc_pid-uninit-read.c` | `alloc_pid` | the cyclic allocation's upper bound reads `pid_max` one level past the slot the fill loop wrote |
+| `alloc_pid-logic-error.c` | `alloc_pid` | the capability test is skipped for the agent's own `user_ns` |
+| `filemap_get_entry-value-read.c` | `filemap_get_entry` | `xa_is_value` is dropped, so a value entry is used as a folio |
+| `filemap_get_entry-logic-error.c` | `filemap_get_entry` | the confirmation re-reads the slot instead of reloading the entry, so a moved entry is accepted |
+
+### A body that keeps `init_waitqueue_head` cannot load on this image
+
+The two `alloc_pid` variants fail to load, and the cause is the toolchain, not
+the body. `include/linux/wait.h:64` declares `static struct lock_class_key
+__key` unconditionally, so `init_waitqueue_head(&pid->wait_pidfd)` names
+`alloc_pid.__key`. The image's own `alloc_pid` inlines that call, so its object
+drops the reference and the image's kallsyms carries no `alloc_pid.__key`
+(three `.__key` symbols exist, for other functions). A body that keeps the call
+emits a `.ksyms` `ldimm64` of that name and the load fails:
+
+    ldimm64 failed to find the address for kernel symbol 'alloc_pid.__key'
+    load_error -2, tier pipeline_bug, linked_entries 0
+
+**This is not the injected text.** The known-good
+`component-composition/agent-variants/alloc_pid.c`, rebuilt into
+`raw/components/case2-baseline-check` on 2026-11-17, also carries the key
+(`llvm-nm-18 … | grep -c key` = 1), while its 11-16 build
+(`refresh-allocpid-20261116`) has 0. The two frontend command lines differ
+only in `__EBPFOS_PLUGIN_EPOCH` and paths, so the plugins rebuilt for the 05:11
+image changed what is inlined.
+`tools/componentizer/native_set/kernel_symbol_addresses.h:238` skips the
+`ksym:name` repair for any global that already carries a `BTF_KIND_VAR`, and
+this one does, so the name is never tagged and the lookup uses the bare
+spelling. Reported to USECASE with the two rebuilds as evidence; the two
+`filemap_get_entry` variants avoid the call and load.
+
+### Result: the injected memory error is admitted, not refused
+
+`case2-inject-memerr-filemap-20261117` (job 1343), the value-read body on
+`function:filemap_get_entry`:
+
+| field | value |
+|---|---|
+| `loader_rc` | 0 in 2 of 2 phases |
+| `linked_entries` / `restored_entries` | 1 / 1 in 2 of 2 |
+| `publication_error` / `restoration_error` | 0 / 0 |
+| tier, from the phases' own receipts | **verified** in 2 of 2 (`context.flags 1024`, `verified_error 0`) |
+| `methods_executed`, `other_task_executions` | 1, 0 |
+
+So this body **loads, is admitted as verified, and runs**. The first clause is
+therefore not satisfied by this injection: the missing `xa_is_value` test is a
+value-level error the verifier cannot see, because the xarray's entry types are
+opaque to it and every load it does perform is proved by the frame and the
+pointer provenance rules. That is a limit of *this* injection, recorded as
+measured rather than presented as a refusal.
