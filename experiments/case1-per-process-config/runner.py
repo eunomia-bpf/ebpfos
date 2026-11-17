@@ -310,7 +310,14 @@ def application(tree, raw, arms):
     staged = staged_files(tree, config)
     rows = []
     for arm in arms:
+        # A fresh directory per run: record_inputs refuses an existing
+        # inputs.json, and the realtime case's runs each get their own.
         folder = raw/'application'/arm
+        if folder.is_dir():
+            for path in folder.iterdir():
+                if path.is_dir():
+                    continue
+                path.unlink()
         bind = None
         if ARMS[arm]['bind']:
             bind = dict(loader='/image-link',
