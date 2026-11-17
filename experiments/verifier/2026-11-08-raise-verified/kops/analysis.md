@@ -5298,3 +5298,30 @@ memory usage. Raw extraction/guest logs and the generated per-entry table,
 comparison, preparation, completeness and queue/memory/times are retained.
 No Native or AOT image was built; no workload boot, new semantic proof or
 headline coverage gain is claimed. Native/Source/prepared are released.
+
+### 2026-11-17: explicit undef PHIs and returning-operation continuations
+
+Actual907 logs show four residual R6/R7/R8 reads whose registers were never
+defined, rather than clobbered. Their retained LLVM has scalar/pointer PHIs
+with explicit undef on initial edges. The existing undefined_operand module
+now refines just those scalar PHI undef inputs to zero/null during the existing
+late BPF ABI pass. LLVM permits any value for undef; defined inputs, poison
+and wide values remain unchanged. This is compiler refinement before emission,
+not an invented entry assumption or post-compilation register initialization.
+No verifier rule, runtime check or ordinary call is added.
+
+The two residual R0 entries have a returning return-address KOperation followed
+by an ordinary source-noreturn call in the same block. The existing protection
+marked any KOperation as terminal. It now uses the operation's actual noreturn
+attribute; the canonical terminal producer explicitly retains that attribute.
+Returning operation calls/results stay intact while the ordinary undefined
+continuation is materialized. Known registered terminals remain protected.
+
+908 source5b9b5a1859 passes the existing fixture: scalar/pointer undef PHIs
+refine, defined/poison/wide inputs stay, the second invocation is idle, and
+LLVM verifies. A returning marked operation and its result feeding the native
+call survive continuation materialization; the real noreturn KOperation and
+live return remain intact. Existing25 imports finish with zero errors.
+Host pipeline20s only; new definition passes require the next focused real
+load. Both repairs use shared existing modules; no new test node, Native
+image, runtime helper/check, measurement definition or census setting changes.

@@ -373,6 +373,10 @@
     "incoming_parameter_class_output": "raw/kops-definition-subset-register-caller-source-abi-20261117",
     "incoming_parameter_class_verified": 0,
     "incoming_parameter_class_seconds": 1490,
-    "incoming_parameter_class_sampled_pss": 12556874752
+    "incoming_parameter_class_sampled_pss": 12556874752,
+    "undefined_phi_source": "5b9b5a1859",
+    "undefined_phi_host_job": 908,
+    "undefined_phi_host_status": "PASS scalar/pointer undef incoming refined;defined and poison and wide inputs retained;idempotence;returning KOp preserved before ordinary continuation;real terminal/live/call retained",
+    "undefined_phi_host_output": "raw/kops-unreachable-exit-controls-undefined-phi-returning-operation-20261117"
   }
 }
