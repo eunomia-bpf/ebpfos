@@ -123,7 +123,14 @@ For each milestone, when reached:
       the switch), `deferred_crossed_switch` pass (16 of 16 queued deferred
       work before the switch and completed it after), `shared_object_crosses`
       pass (16 of 16 read one descriptor across the two cgroups), plus the four
-      `witnessed_c0..c3` records;
+      `witnessed_c0..c3` records. The deferred and descriptor clauses are in
+      that run's own `scoped.csv` columns, not only in the judge's summary:
+      `deferred_timer_armed`, `deferred_timer_fired`, `deferred_crossed_switch`,
+      `deferred_completed` each 16 of 16; `shared_object_child_joined`,
+      `shared_object_descriptor_received`, `shared_object_read_across_cgroups`
+      each True in 16 of 16 with `shared_object_receiver_status` 0 throughout.
+      The two cgroups are `left` and `right`, 8 phases each, each of the four
+      components published twice per side;
     - on the earlier six-component run `compose-pair2-20261112` (36 phases,
       6 components × 3 rounds × 2 cgroups): `only_tunables` pass (that run's
       packaged pair differs in 8 method bodies, the `ext4_*` set),
