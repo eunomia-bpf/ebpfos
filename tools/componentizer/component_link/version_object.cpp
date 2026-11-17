@@ -25,7 +25,7 @@
 #include "llvm/Support/raw_ostream.h"
 int main(int argc, char **argv) {
  if (argc < 4) {
-  llvm::errs() << "usage: version-object INPUT.bc OUTPUT.bc PREFIX [--inline-internal] [--share-data] [--constant-argument=FUNCTION:INDEX:VALUE] [--constant-field=FUNCTION:INDEX:OFFSET:GLOBAL] [--inline-chain=ROOT] [--extract-chain] [--unroll-count=N]\n"; return 2;
+  llvm::errs() << "usage: version-object INPUT.bc OUTPUT.bc PREFIX [--inline-internal] [--share-data] [--constant-argument=FUNCTION:INDEX:VALUE] [--constant-field=FUNCTION:INDEX:OFFSET:GLOBAL] [--constant-global=GLOBAL:VALUE] [--inline-chain=ROOT] [--extract-chain] [--unroll-count=N]\n"; return 2;
  }
  bool inlineInternal=false,shareData=false,extractChain=false;
  unsigned unrollCount=0;
@@ -39,6 +39,7 @@ int main(int argc, char **argv) {
   else if(option=="--share-data" && !shareData)shareData=true;
   else if(option=="--extract-chain")extractChain=true;
   else if(option.consume_front("--constant-argument="))constants.push_back(option);
+  else if(option.consume_front("--constant-field="))fields.push_back(option);
   else if(option.consume_front("--constant-global="))globals.push_back(option);
   else if(option.consume_front("--inline-chain="))chainRoots.insert(option.str());
   else if(option.consume_front("--unroll-count="))option.getAsInteger(10,unrollCount);
@@ -69,25 +70,34 @@ int main(int argc, char **argv) {
   llvm::errs()<<"ASSUMED_ARGUMENT "<<named.first<<' '<<index<<' '<<value<<'\n';
  }
  // A scalar global is a configuration value the body reads at run time
- // (init_on_alloc, mmap_min_addr). Folding its loads makes the configuration
- // part of this body, which is what a per-process configuration version is;
- // the same rule as above holds, the scope must satisfy the value.
+ // (init_on_alloc is a static key; mmap_min_addr is a plain unsigned long).
+ // Folding that read makes the configuration part of this body, which is what
+ // a per-process configuration version is; the rule above holds, the scope
+ // must satisfy the value.
  for(auto option:globals) {
   auto named=option.split(':');int64_t value;
   auto *global=module->getGlobalVariable(named.first);
-  if(!global || !global->getValueType()->isIntegerTy() ||
-     named.second.getAsInteger(0,value)) {
+  if(!global || named.second.getAsInteger(0,value)) {
    llvm::errs()<<"invalid scalar global assumption: "<<option<<'\n';return 2;
   }
-  auto *type=llvm::cast<llvm::IntegerType>(global->getValueType());
-  auto *constant=llvm::ConstantInt::getSigned(type,value);
+  // static_branch_maybe reads the key as a plain integer load of the global
+  // (static_key's single word), so every integer-typed read of the named
+  // global is that configuration value. A load of it as a pointer is a
+  // different object and keeps its own type.
   llvm::SmallVector<llvm::LoadInst *,8> loads;
   for(auto *user:global->users()) {
    auto *load=llvm::dyn_cast<llvm::LoadInst>(user);
-   if(!load || load->getType()!=type)continue;
-   load->replaceAllUsesWith(constant);loads.push_back(load);
+   if(!load || !load->getType()->isIntegerTy())continue;
+   loads.push_back(load);
   }
-  for(auto *load:loads)load->eraseFromParent();
+  if(loads.empty()) {
+   llvm::errs()<<"invalid scalar global assumption: "<<option<<'\n';return 2;
+  }
+  for(auto *load:loads) {
+   auto *type=llvm::cast<llvm::IntegerType>(load->getType());
+   load->replaceAllUsesWith(llvm::ConstantInt::getSigned(type,value));
+   load->eraseFromParent();
+  }
   llvm::errs()<<"ASSUMED_GLOBAL "<<named.first<<' '<<value<<'\n';
  }
  // A scoped immutable pointer field is a producer assumption. Substitute
