@@ -99,8 +99,10 @@ For each milestone, when reached:
     `inet_hash_connect` verified; `alloc_pid`, `loop_add` trusted). That
     split is read from 1434's own 16 transaction receipts, four per
     component, and belongs to the image it booted (`images.json`: `aot`
-    6,550,528 B / mtime 15:23:23). It is not the tree's current
-    `aot.bzImage` (6,554,624 B / 17:46:12): in that file the embedded
+    6,550,528 B / mtime 15:23:23). It is not a later relink of the tree's
+    `aot.bzImage` (6,554,624 B; rebuilt 22:31:00, its `inputs/counts.json`
+    reading `verified 0 / trusted 42,444 / native 1,214`, `mode jit`): in
+    that file the embedded
     `__ebpfos_aot_tiers` table, 43,658 rows, lists all four components with
     `replacement` `jit`, and that column records only whether a separate
     replacement section exists (`tools/aot/link.py:166`), not a verification
@@ -139,10 +141,10 @@ For each milestone, when reached:
     (`native.bzImage` 5,018,624 B /
     `1794919156527520609`, `aot.bzImage` 6,554,624 B /
     `1794934863017505248`). That AOT file is the 17:01 relink; the tree's
-    `aot.bzImage` was replaced at 17:46:12 (mtime_ns `1794937572386201810`,
-    same byte count) after 1446 ended at 17:35:12, so the run measured the
-    17:01 file. A reader comparing against the tree today will find the newer
-    file and should not read these numbers against it.
+    `aot.bzImage` was replaced twice after 1446 ended at 17:35:12 (17:46:12
+    and 22:31:00, same byte count each), so the run measured the 17:01 file.
+    A reader comparing against the tree today will find the 22:31 file and
+    should not read these numbers against it.
   - Correctness corpora on the four-component pair, both recomputed from their
     CSVs by CORE 2026-11-17: LTP job 717,
     `raw/components/scoped-cases-four-20261113/scope-correctness.csv`, **2,996
