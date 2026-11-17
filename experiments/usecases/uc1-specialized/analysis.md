@@ -567,3 +567,27 @@ application per-file experiment still needs that actual component packaging.
 The current Native family control, the helper's selected/peer/thread proof
 and the still-open actual version-engagement/request evidence remain
 separate. AOT application publication waits for CORE's sole image producer.
+
+### Original-body process-family publication on the updated AOT image
+
+CORE's sole producer 1256 installed the new AOT image at 00:25 on November
+17. Job 1271 starts at 788656048e / kernel checkout 035a7de118 and runs
+the same controller on that image, after preparing its original-body bindings
+against the image's own BTF. Preparation takes one second; the real application
+control completes in 60 seconds. One trusted shmem_file_splice_read entry
+publishes and restores with zero control errors. All three clients remain
+active in all four phases; sampled HTTP index/nonzero-peer contents, Redis
+retained value, worker statuses and pg_amcheck pass.
+
+Diagnostic rates are nginx 53,638.78 requests/s, Redis SET / GET
+26,959.99 / 121,124.04 requests/s and PostgreSQL 4,228.573067 transactions/s.
+These are unpaired observations from the newly installed image; the earlier
+Native controls had different host exposure and supply no causal speedup
+comparison. Commands, parameters, four vCPUs, 2 GiB and individual host CPU
+0–3 pinning are unchanged. Raw ordinary contention and guest steal records
+remain alongside output.
+
+This closes the pending AOT application publication/withdrawal control.
+The body remains trusted, version engagement remains unobserved, and the
+package still has no operations map. Per-file coexistence, request-boundary
+selection and specialization gain remain open.

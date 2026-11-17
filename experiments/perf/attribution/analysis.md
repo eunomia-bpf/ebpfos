@@ -1719,3 +1719,33 @@ identical induction candidate adds no evidence. Actual loop-state convergence
 and closed source writer/alias evidence remain the process component's next
 work; fabricated field bounds, index masks and instruction rewrites from
 verifier facts remain excluded. Official paired workload ratios are unchanged.
+
+### New-image component loads and a partial-summary repair, November 17
+
+After the updated image is installed, 1271 performs the normal-only two-entry
+load against AOT in five seconds. filemap_get_entry verifies, error zero,
+10,864 microseconds; alloc_pid reaches the unchanged one-second diagnostic
+CPU budget (-62). This supports the filemap relaxation on both bases; it
+establishes no process-component admission or function execution. A real
+three-application process-family publication control on AOT also passes;
+its sampled integrity and scope limits are in the use-case analysis.
+
+The coordinator's retained census request exposed an independent summary
+bug: completed verifier acceptances were hidden whenever another definition
+had a blank verified cell. Source c09c702cb1 retains the existing normal
+status mapping and unknown per-definition cells, counts observed acceptances
+when actual verifier evidence exists, and leaves the total unknown when
+there is no such evidence. Compiled, running and Native uncertainty rules
+and all six measurement definitions stay unchanged. Existing focused nodes
+in queued job 1273 pass in six seconds, including an actually absent
+definition beside accepted, rejected, incomplete and transport outcomes.
+No host test node was added. CONFIGS owns publication through the measurement
+command and the already untracked retained measurement outputs; this lane
+does not turn these diagnostics into coverage counts.
+
+Read-only performance job 1272 is queued after 1271 and now runs the existing
+body comparison followed by ten alternating Native/AOT fork pairs and ten
+syscall/application cycles, individually pinned to host CPUs 0–3. The body
+comparison completes in 22 seconds. Timing results remain pending until
+the established pair sets finish. Installed artifacts stay stable under
+these readers; no new kernel or compiler mutation is mixed into the cohort.
