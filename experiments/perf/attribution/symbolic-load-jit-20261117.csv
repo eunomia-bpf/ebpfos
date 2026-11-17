@@ -1,0 +1,3 @@
+job,source_at_start,kernel,function,hints,instructions,movabs,rip_relative,bytes,exported_object,load_tier,load_error,export_rc,scope
+1320,e842370a23,c6acd9425e,iov_iter_zero,False,578,1,12,2070,/workspaces/store/trees/edit-loop-native/raw/attribution/20261117-symbolic-real-bodies-counted/real-bodies/off/entry-0-jit.o,trusted_load_ok,0,0,JIT export only; full body not invoked
+1320,e842370a23,c6acd9425e,iov_iter_zero,True,571,1,12,2038,/workspaces/store/trees/edit-loop-native/raw/attribution/20261117-symbolic-real-bodies-counted/real-bodies/on/entry-0-jit.o,trusted_load_ok,0,0,JIT export only; full body not invoked

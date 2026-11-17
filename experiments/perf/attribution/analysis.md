@@ -1990,3 +1990,128 @@ change and remain attached to that actual image. The complete static extract
 is cpu-read-effects-20261117.csv; both raw phases and all focused results stay
 in their recorded paths. A valid scoped optimization beating Native remains
 open after the current overhead work.
+
+### Frame transfer descriptions and symbolic-load allocation, November 17
+
+Question: can the ordinary LLVM spill machinery recognize BPF frame accesses,
+and can an allocation preference expose more of the existing x86 JIT's
+in-place symbolic-load fold without introducing a new JIT rule or run-time
+check?
+
+The compiler now supplies LLVM's stack-slot load/store callbacks for existing
+zero-offset 32- and 64-bit register transfers, including their actual byte
+width. Ordered memory accesses remain ordered. Allocator-generated spills
+also retain their actual frame object, access width and alignment as machine
+memory operands. The existing narrow-slot packing pass updates both the
+instruction's frame index and its memory description, including its new
+four-byte alignment. These are compiler memory facts, not verifier results,
+new admission requirements or additional executed checks.
+
+The first callback implementation treated an absent optional memory operand
+as an unknown ordering barrier. Source ce4ba88440 retains recognition when
+that optional annotation is absent; explicit ordered operands remain excluded
+from disposable-spill recognition. Source 3b5c745c3f keeps packed-slot alignment
+honest. The header landed while 1313 was building the shared compiler; its
+installed compiler timestamp is later than that header. The pipeline start
+still records bdc8f587a6. This subset therefore does not isolate the two
+commits as separate compiler treatments.
+
+Jobs 1310, 1311 and 1313 re-emit the same 33 derived read bodies through the
+canonical Source-unit pipeline with 24 workers. Every body compiles. Before
+and after each change the totals remain **1,988 BPF instruction slots,
+63 direct frame stores and 75 direct frame loads**. These descriptions supply
+no demonstrated static reduction on that real cohort. The per-definition
+before/after rows are in
+[frame-transfer-controls-20261117.csv](frame-transfer-controls-20261117.csv).
+These direct frame accesses include locals; they are not allocator-only
+spills or dynamic workload traffic.
+
+A second change adds a soft register-allocation preference when a symbolic
+address has one non-debug load use: prefer one physical register for the
+address and the loaded result. The allocator retains its ordinary live-range
+interference, register classes and reservations, including narrow aliases.
+The preference does not force a tie, remove a load or alter the source's
+memory operation. It uses no function-name selection or verifier facts. The
+existing x86 JIT supplies the already validated in-place RIP-relative load.
+
+The diagnostic cohort unions the previously derived 33 read definitions with
+the existing fourteen-body fork diagnostic. Job 1314 emits all 47 definitions
+in three modes, 141 emissions total, from retained current lowered inputs;
+all 47 hint-on/off pairs have identical machine input before allocation.
+The debug-stripped reserved-register comparison remains separate because its
+source contracts differ. Job 1315 scans those retained machine dumps.
+
+| Same-source allocation comparison | Hints disabled | Hints enabled |
+| --- | ---: | ---: |
+| All frame stores / loads, 47 bodies | 165 / 248 | 165 / 248 |
+| Introduced frame objects | 59 | 59 |
+| Introduced-object stores / loads | 90 / 239 | 90 / 239 |
+| Adjacent symbolic-address/load pairs | 36 | 36 |
+| Address and load result in the same register | 23 | 30 |
+| Address and load result in different registers | 13 | 6 |
+
+All seven changed pairs occur in iov_iter_zero. No fork-body pair improves in
+this subset. These are own-body diagnostic observations, not a narrower
+production optimization or an isolated improvement on the timed pread path.
+[All machine-level rows](symbolic-load-hints-20261117.csv) retain both 1314's
+option-on comparison and 1321's final default-on/off confirmation. The latter
+again has 47 identical pre-allocation inputs and unchanged frame totals;
+its 47 canonical Source-unit lowerings also all finish compiled.
+
+The existing address-model control now records the original compiler-selected
+registers and determines its expected JIT shape from that input, rather than
+assuming every unedited object uses different registers. Explicit `_overwrite`
+fixtures stay labelled separately. Jobs 1316 and 1322 each export all 32
+existing address/load controls and execute them on 256 patterns in KVM,
+including seven widths/sign extensions in both kernel and PIC address models.
+All fourteen unedited scalar-load objects already use one register, and their
+exported RIP-relative loads return the expected values. Job 1322 uses the
+production default with no backend-option override. The existing nested-call
+oracle also passes 4,096 inputs and four fields, **16,384 value comparisons
+with zero errors**, on the trusted tier; neither run establishes normal
+verification of that oracle. No host test node was added.
+
+The actual improved component is re-emitted from its existing retained load
+IR, with only the allocation option differing. The same target-binding,
+constant-pool, frame and export modules prepare both arms. Each arm loads in
+its own parallel guest of the sole Native base, kernel c6acd9425e. The diagnostic
+selects every improved body from the preceding comparison; it supplies no
+production function list. Job 1320 exports both actual bodies successfully:
+
+| Actual iov_iter_zero JIT body | Hints disabled | Hints enabled |
+| --- | ---: | ---: |
+| Machine instructions | 578 | 571 |
+| Code bytes | 2,070 | 2,038 |
+| RIP-relative operands | 12 | 12 |
+| Load/export status | Trusted success | Trusted success |
+
+[The exported-body rows](symbolic-load-jit-20261117.csv) establish **seven
+fewer machine instructions and 32 fewer code bytes**, approximately 1.21% and
+1.55%, respectively. They establish loading and JIT emission, not invocation
+of the full component. The separate scalar controls execute the affected load
+encodings. The component's complete semantics still need the ordinary full
+confirmation and workload comparison.
+
+Intermediate failures remain recorded: 1317 stopped before a guest because
+the preparation adapter omitted entries.json; 1318's combined plan rejected
+two versions of the same publication target before attempting any load.
+Independent parallel plans preserve the existing loader rule. Job 1319 then
+exports both bodies, but the old disassembly counter misses short addresses
+in relocatable ELF and incorrectly prints zero instructions. Source
+e842370a23 fixes that counter; final 1320 records 578/571. All earlier raw
+plans, logs and receipts stay; none is relabelled a compiler refusal.
+
+Source d282ca8027 enables the validated preference by default. Raw evidence
+is under TREE/raw/attribution/20261117-symbolic-hints,
+20261117-symbolic-hints-scan, 20261117-symbolic-load-execution,
+20261117-symbolic-real-bodies-counted and 20261117-symbolic-default-kvm.
+[source-model-results.csv](source-model-results.csv) keeps every subset outcome.
+Native and the installed 1300 image are unchanged. The latter predates these
+compiler changes. Current ten-pair costs therefore remain fork **1.135946**,
+exec **1.150825** and key-value **1.046170**, with the previously published
+ranges and instrumentation limits. The initialized pread workload does not
+exercise the zero-fill path shown here, so this static gain cannot be converted
+into a saving against its 2.4087% whole-compiled threshold or a positive
+specialization result. Batch this compiler change into the next justified
+image confirmation; the paper, benchmark setup and six definitions stay as
+written.
