@@ -1750,7 +1750,7 @@ comparison completes in 22 seconds. Timing results remain pending until
 the established pair sets finish. Installed artifacts stay stable under
 these readers; no new kernel or compiler mutation is mixed into the cohort.
 
-### Completed isolation performance cohort on the November 17 image
+### Development measurements on the incomplete November 17 image
 
 Read-only job 1272 starts at 788656048e / kernel 035a7de118 after the
 new-image application control. Body comparison takes 22 seconds; the
@@ -1780,8 +1780,8 @@ arm medians and ratios of medians remain distinct in retained CSVs. The
 exec and key-value ranges are especially wide; all pairs remain present
 and no outlier exclusion or causal attribution is made. CORE's composed
 reader overlaps part of collection, and the host remains shared. This is
-a current whole-image cost result, not the isolated gain of either verifier
-relaxation or one compiler commit. It demonstrates no positive specialization
+an observed cost on the retained development image, not the isolated gain of
+either verifier relaxation or one compiler commit. It demonstrates no positive specialization
 beating this configuration's own Native. The older application thresholds
 are not recomputed from unrelated syscall modes or unpaired co-run rates.
 
@@ -1791,3 +1791,14 @@ syscall-summary-20261117.csv retain all measured values. These are development
 results. The coordinator's updated schedule freezes kernel/compiler paths
 on November 20 at 12:00 UTC, then runs the final cohorts before publication
 on November 23; these results do not replace that final confirmation.
+
+CORE's retained build investigation, read on November 17 at 01:46 UTC,
+invalidates a complete-image interpretation of job 1272. The 00:25 image
+came from export 1256, whose receipt reports failed/unrecorded assembly units.
+The shared emitter returned a direct single-result KOperation, while several
+readers assumed an ExtractValueInst; CORE repaired those readers at
+5b8d821e80 and reruns the image as job 1282. All timing rows and raw outputs
+above remain observations of the actually booted incomplete image. They
+supply neither a complete-image M5 result nor a final specialization
+threshold. A corrected, stable Native/image cohort is required before the
+next comparison; workloads and historical numbers are unchanged.

@@ -682,3 +682,9 @@ uses an object-context policy: task context (object identity zero) selects
 the empty set; actual object creation selects the prepared operations set.
 This reuses the existing binding-rule context and object-owned table cache,
 without changing kernel code, compiled bodies or application workloads.
+
+CORE's 01:05 retained producer analysis also limits AOT control 1271: its
+00:25 image contains the assembly-output defect fixed at 5b8d821e80. The
+observed publication/withdrawal and sampled application outputs remain real
+controls on that image; they establish no corrected complete-image case
+study result. Native controls and their failure observations are unaffected.
