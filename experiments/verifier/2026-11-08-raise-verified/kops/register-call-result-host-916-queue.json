@@ -1,0 +1,37 @@
+{
+  "job": 916,
+  "after": [
+    915
+  ],
+  "trial": "1794909611094932475",
+  "status": "queued",
+  "source": "3f97a364b95b56f9499fe6cf20e23afa9e1c50ef",
+  "request": {
+    "command": [
+      "env",
+      "RUNG=04-isolation",
+      "REV=3f97a364b95b56f9499fe6cf20e23afa9e1c50ef",
+      "JOBS=16",
+      "PYTHON=/workspaces/.agent-state/full-test/venv/bin/python",
+      "MAKEFILES=/workspaces/repository/experiments/verifier/2026-11-08-raise-verified/kops.mk",
+      "KOPS_RUN=register-call-result-c-descriptions-20261117",
+      "sh",
+      "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+      "/workspaces/store/trees/edit-loop-native",
+      "/workspaces/store/trees/edit-loop-native/raw/steps-kops-register-call-result-c-descriptions-host-20261117",
+      "kops-unreachable-exit-controls"
+    ],
+    "cwd": "/workspaces/repository",
+    "lane": "KOPS",
+    "group": "kvm",
+    "priority": 0,
+    "memory_gib": 8.0,
+    "task": "916",
+    "key": "job-916",
+    "cleanup": true,
+    "scratch": "/var/tmp/ebpfos/job-916"
+  },
+  "dry_run": "passed make -n kops-unreachable-exit-controls before submission",
+  "scope": "host fixture only; no guest admission claim",
+  "measurement_definitions": "unchanged"
+}

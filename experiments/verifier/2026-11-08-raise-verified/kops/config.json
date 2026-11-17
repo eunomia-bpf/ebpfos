@@ -407,6 +407,16 @@
     "layout_annotation_class_seconds": 939,
     "layout_annotation_class_resource_wait_seconds": 1917,
     "layout_annotation_class_tools_source": "bd5f9403e1",
-    "layout_annotation_class_sampled_pss": 12216187904
+    "layout_annotation_class_sampled_pss": 12216187904,
+    "call_result_pointer_source": "3f97a364b95b56f9499fe6cf20e23afa9e1c50ef",
+    "call_result_pointer_host_job": 916,
+    "call_result_pointer_host_after": [
+      915
+    ],
+    "call_result_pointer_host_status": "QUEUED after owner census915; no host or new guest verdict yet",
+    "call_result_pointer_host_output": "raw/kops-unreachable-exit-controls-register-call-result-c-descriptions-20261117",
+    "call_result_pointer_rule": "retain the exact whole-value C pointer description already accepted for an ordinary call result; missing/conflicting/inlineasm/KOperation sources unresolved",
+    "call_result_pointer_next_class": "select all six remaining register_initialization rows automatically from completed911 verification; only after916 passes and owner census915 finishes; frozen focused-load settings",
+    "call_result_pointer_shared_kernel_note": "main pin advanced via CORE to3f43929d1; checked-out kernel and measured Native remainc6acd9425 at submission; never relabel c6ac guest results as new pin"
   }
 }
