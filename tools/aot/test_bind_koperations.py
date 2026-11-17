@@ -51,7 +51,8 @@ def test_rebound_operation_exports_and_executes(request, tmp_path, *, target_btf
               memory_mib=2048,timeout_seconds=180,retire_staging=True)
         target_btf = tmp_path/'guest.btf'
         target_btf.write_bytes(gzip.decompress((output/'image/run/vmlinux.btf.gz').read_bytes()))
-    original = emit_calls(tmp_path, 'guest-root', target_btf)
+    barrier = os.environ.get('KOP_PURE_COUNT_CONTROL') == 'barrier'
+    original = emit_calls(tmp_path, 'guest-root-barrier' if barrier else 'guest-root', target_btf)
     (output/'declared-register-contract.btf').write_bytes((tmp_path/'load.bc.btf').read_bytes())
     (output/'source-contract.ll').write_bytes((tmp_path/'load.bc').read_bytes())
     # Same source and backend: quantify the contract's own emitted fixture,
@@ -60,7 +61,7 @@ def test_rebound_operation_exports_and_executes(request, tmp_path, *, target_btf
     from concurrent.futures import ThreadPoolExecutor
     baseline = tmp_path/'default-contract'
     baseline.mkdir()
-    emit_calls(baseline, 'guest-root-default')
+    emit_calls(baseline, 'guest-root-default-barrier' if barrier else 'guest-root-default')
     def body(item):
         label,folder=item
         obj=output/(label+'-body.o')

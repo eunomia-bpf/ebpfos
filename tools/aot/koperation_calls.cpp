@@ -114,7 +114,9 @@ int main(int argc,char **argv){
  module->setDataLayout("e-m:e-p:64:64-i64:64-i128:128-n32:64-S128");
  unsigned index=0;llvm::StringRef mode(argv[3]);bool guest=mode.starts_with("guest");
  bool provider=mode=="guest-provider";
- if(mode=="guest-root") {assert(argc==5);contractFixture(*module,argv[4],std::string(argv[2])+".btf");
+ bool declared=mode=="guest-root" || mode=="guest-root-barrier";
+ bool pure=!mode.ends_with("-barrier");
+ if(declared) {assert(argc==5);contractFixture(*module,argv[4],std::string(argv[2])+".btf");
   // Start with conservative retained IR; bind the declaration AFTER calls
   // have users, as the production backend does with prepared components.
   module->getNamedMetadata("ebpfos.koperation.preserved-regs")->clearOperands();}
@@ -130,7 +132,7 @@ int main(int argc,char **argv){
       llvm::ConstantAsMetadata::get(b.getInt32(id))}));
   llvm::SmallVector<llvm::Value *> args;if(guest && !provider)args.push_back(f.getArg(0));
   auto *value=mode.starts_with("guest-root") ?
-    koperation_data::emitSourceMemoryFreeKoperation(b,id,payload,args,64,true,false,true) :
+    koperation_data::emitSourceMemoryFreeKoperation(b,id,payload,args,64,true,false,pure) :
     koperation_data::emitKoperation(b,id,payload,args,64);
   if(provider){b.CreateRet(b.getInt64(0));++index;continue;}
   if(mode.starts_with("guest-root")) {
@@ -140,16 +142,16 @@ int main(int argc,char **argv){
   }
   b.CreateRet(b.CreateAdd(value,b.getInt64(32000)));++index;
  }
- if(mode=="guest-root") {
+ if(declared) {
   ebpfos::BTF image((std::string(argv[2])+".btf").c_str());assert(image.data);
   koperation_data::bindPreservedRegisters(*module,image);
   for(auto &function:*module)for(auto &block:function)for(auto &instruction:block)
    if(auto *call=llvm::dyn_cast<llvm::CallInst>(&instruction))
     if(ebpfos::koperationFunction(*call)) {
      assert(llvm::cast<llvm::InlineAsm>(call->getCalledOperand())->getConstraintString()==
-       "={r0},{r1},~{r2},~{r3}");
-     assert(!llvm::cast<llvm::InlineAsm>(call->getCalledOperand())->hasSideEffects());
-     assert(call->doesNotAccessMemory());
+       (pure?"={r0},{r1},~{r2},~{r3}":"={r0},{r1},~{r2},~{r3},~{memory}"));
+     assert(llvm::cast<llvm::InlineAsm>(call->getCalledOperand())->hasSideEffects()!=pure);
+     assert(call->doesNotAccessMemory()==pure);
     }
   assert(!llvm::verifyModule(*module,&llvm::errs()));
  }
