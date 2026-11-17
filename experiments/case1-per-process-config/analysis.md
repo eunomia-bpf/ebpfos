@@ -201,8 +201,32 @@ The `process-touch` arm shows a process in the tree creating 4,000 files from
 eight threads is not sufficient, so the report states that rather than
 guessing a cause.
 
-Open, and blocked on a configuration window: the `lockdep` debug arm. Its
-fold (`check_panic_on_warn`, `panic_on_warn:1`) is verified and `CONFIG_BUG`
-is on the image, but no compiled-in check in this configuration is reachable
-by a userspace task on demand; `config.json`'s `debug_arm` block records the
-candidate check, the one-command build and the blocker.
+The debug arm needs no configuration window, and the earlier note that it did
+was wrong. The check travels in the body:
+
+- `debug_body.py` replays a unit's own saved Kbuild command
+  (`build/<unit>.cmd`) with `CONFIG_DEBUG_LIST` and `CONFIG_LIST_HARDENED`,
+  which the image leaves unset, plus `-D__DISABLE_EXPORTS` so the body does
+  not repeat the image's export asm records. On `mm/.shmem.o.cmd` the body
+  holds 3 references to `__list_add_valid_or_report` with the defines and 0
+  without, inside `shmem_get_folio_gfp`.
+- the reporter is a separate unit (`lib/list_debug.c`, built only under
+  `CONFIG_LIST_HARDENED`), so its own replay is compiled and linked in:
+  90,238 of the image's 90,157 definitions are retained, the root holds one
+  call to the reporter, and no reference is undeclared.
+- packaged through the same `compile_proposal`/`prepare`/`prepare_export`
+  path as every other arm, the arm is **1 compiled entry**
+  (`shmem_get_folio_gfp`), and its BPF object defines
+  `__list_add_valid_or_report` itself and relocates a call to it - the check
+  travels with the body rather than needing the image to have it.
+
+Two more facts, both verified: `fs/open.c filp_flush` already carries
+`CHECK_DATA_CORRUPTION` from the image's own compile, and
+`CONFIG_BUG_ON_DATA_CORRUPTION` only chooses the branch inside that body (the
+WARN trap becomes printk plus `ud2`); so a fatal-versus-logging switch needs
+no rebuilt unit at all. And `panic_on_warn=1` written machine-wide leaves the
+whole dataflow completing, so no warning occurs naturally in it - the checked
+body is what raises one.
+
+The arm is measured only when its bound and peer boots both report; until
+then this section states the mechanism and claims no number.
