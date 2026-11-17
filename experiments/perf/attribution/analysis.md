@@ -3086,3 +3086,37 @@ differences and unreachable padding are not an executed-divergence proof.
 No new image, verifier/compiler check, benchmark definition, paper number
 or design change is made while consuming these results. Case-3 readers
 1403 and 1406 follow this stable repaired pair with their own raw paths.
+
+### Syscall-batch host observation: focused KVM qualification
+
+The completed 1402 syscall cohort lacks host/steal capture, as recorded
+above. Source 20bb594b4e connects the existing shared host observer to each
+syscall guest's serial markers, records guest CPU counters around the batch
+and retains per-arm inputs. The existing metrics reader accepts the captured
+`native`/`aot` output label in place of its default `run`. No collector,
+trace mechanism, benchmark command/count or admission check is duplicated
+or added. These observations bracket the batch; they do not align individual
+syscall modes with a particular host scheduling event.
+
+Focused job 1425 /1794930336734044147 actually runs 92990b8872 with kernel
+4e83a3af00, finishes in 19 target seconds, and boots Native and AOT once
+each. Both retain start/end guest counters, host JSONL, per-arm inputs,
+four correct vCPU affinity records and four readable scheduler deltas.
+
+| Capture | Native | AOT |
+| --- | ---: | ---: |
+| Host samples | 7 | 8 |
+| Host sample window, seconds | 6.007374 | 7.010114 |
+| Maximum host one-minute load | 5.77 | 5.74 |
+| Summed vCPU runnable wait, ms | 262.804494 | 550.390163 |
+| Guest steal fraction | 0 | 0 |
+
+This establishes real two-guest capture behavior through both output labels,
+not a ten-pair performance result or causal decomposition. It neither adds
+missing records to 1402 nor replaces its measured ratios. The future freeze
+collection uses these observations with its original paired parameters;
+an unchanged ten-pair cohort is not repeated merely to qualify the observer.
+The two rows are retained in `syscall-contention-control-20261117.csv`.
+Raw stays in attribution/20261117-syscall-contention-control-syscalls and
+steps-syscall-contention-control. Native/AOT remain the same repaired pair
+recorded for 1402; no image/base was built by this control.
