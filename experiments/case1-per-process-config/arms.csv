@@ -1,0 +1,5 @@
+arm,boots,machine_value,peer_low_ok,selected_low_ok,peer_uid,peer_ns_median,peer_ns_iqr,selected_ns_median
+machine-off,7,4096,"0,0,0,0,0,0,0","0,0,0,0,0,0,0",65534,48.6,45.0-67.6,69.0
+machine-on,7,0,"1,1,1,1,1,1,1","1,1,1,1,1,1,1",65534,51.0,45.4-78.3,65.9
+process-on,7,4096,"0,0,0,0,0,0,0","1,1,1,1,1,1,1",65534,59.5,47.0-67.7,46.8
+process-on-cgroup,7,4096,"0,0,0,0,0,0,0","1,1,1,1,1,1,1",65534,59.9,49.1-62.8,62.0

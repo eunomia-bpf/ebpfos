@@ -41,14 +41,51 @@ what was measured.
 
 ## Results
 
-Recorded in [claim.csv](claim.csv) and [arms.csv](arms.csv) when the runs
-finish. The reading:
+28 boots, seven per arm, one boot per arm per round on the shared host
+(kernel 7.1.8, four vCPUs, 4 GiB). `claim.csv` holds one row per boot and
+`arms.csv` one row per arm; both are copies of what the run wrote under
+`/workspaces/store/trees/edit-loop-native/raw/case1/20261117/`, where the
+guests' own output stays (raw data is never deleted). Every arm's workers ran as uid 65534 (the
+workload drops `CAP_SYS_RAWIO` itself), so `CAP_SYS_RAWIO` never let a peer
+past the check.
 
-- **selected** must report the bound value's allocation result;
-- **peer** must report the machine value's result in the same boot, which is
-  the case's "the others keep their own" clause read from one table;
-- the peer's ns/op against `machine-off` is the throughput clause, reported
-  with its spread over boots, never as a single point.
+| Arm | Machine value the boot reported | Peer `low_ok` (7 boots) | Selected `low_ok` (7 boots) | Peer ns/op median (IQR) | Selected ns/op median |
+|---|---|---|---|---|---|
+| `machine-off` | 4096 | 0,0,0,0,0,0,0 | 0,0,0,0,0,0,0 | 48.6 (45.0–67.6) | 69.0 |
+| `machine-on` | 0 | 1,1,1,1,1,1,1 | 1,1,1,1,1,1,1 | 51.0 (45.4–78.3) | 65.9 |
+| `process-on` | 4096 | 0,0,0,0,0,0,0 | **1,1,1,1,1,1,1** | 59.5 (47.0–67.7) | 46.8 |
+| `process-on-cgroup` | 4096 | 0,0,0,0,0,0,0 | **1,1,1,1,1,1,1** | 59.9 (49.1–62.8) | 62.0 |
+
+The case's two clauses, read from the table:
+
+- **The selected process gets the bound value.** In `process-on` and
+  `process-on-cgroup`, with the machine value at 4096 refusing a low mapping,
+  the selected worker obtained page 0 in all seven boots of each arm
+  (`low_errno` 0), while its peer in the *same* boot got `EPERM` in all
+  seven. Nothing was changed machine-wide to make that happen: the boot's
+  `/proc/sys/vm/mmap_min_addr` readback is 4096 in every one of those boots.
+- **The machine-wide control behaves as the premise says.** Setting the
+  machine value to 0 (`machine-on`) lets every process map low, which is the
+  same answer the bound body gives one process. So the table separates "the
+  value changed for everyone" from "the value changed for one process".
+
+Throughput: the peer's median ranges 48.6–59.9 ns/op across arms, with
+interquartile ranges 45.0–67.6 overlapping every arm's — the peer in the
+bound arms is inside the machine arms' spread, which is what the case
+promises its peers. The spread is wider than the difference between arms, so
+this table supports "no measurable cost to the peer" and does not support any
+ordering between arms. The selected worker's own numbers are not compared
+across arms for the same reason.
+
+## Publication receipts
+
+In all 14 boots with a rule (`process-on` and `process-on-cgroup`, seven
+each), `image-link`'s receipt records one entry, `cap_mmap_addr`, loaded at
+tier `verified` (`loaded_programs {"verified": 1, "trusted": 0}`) through the
+upstream verifier, with `load_error` 0 and `target_binding.error` 0, and
+`publication {mechanism: kernel_rule, published: true, restored: true}`. The
+rule was retired at the end of each boot (`restored_entries` 1), so no boot
+left a bound body behind for the next.
 
 ## Limits
 
@@ -60,5 +97,8 @@ finish. The reading:
 
 ## Status
 
-Codegen and the first boots are in progress; this section states exactly what
-has run.
+The configuration claim is measured for both binding forms (process tree and
+cgroup), 7 boots per arm over four arms, and the receipts are in the table
+above. Still open, and stated as open rather than claimed: the `lockdep`
+debug arm and the ROS 2 application integration, both specified in
+[plan.md](plan.md).
