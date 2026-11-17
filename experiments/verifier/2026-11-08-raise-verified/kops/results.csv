@@ -337,3 +337,4 @@ a7f4337b7,will-856,register_class_complete,,,,,,,2,COMPLETE1770unique624verified
 035a7de11,will-877,register_mov_byte_model_initial,,,,,,,210,FAILresourcebad_allocNativeLinkRelocation;49retained1failed;actual7GiBdeclared8PSS5628750848;noaxiomorproofclaim
 035a7de11,will-878,register_mov_byte_model_reduce,,,,,,,151,FAILrflcannotunfoldirreducibleNatdivand2recordsyntaxerrors;49retained1failed;7GiBPSS1375545344;errorrecoverysorryAxnotproof
 035a7de11,will-879,register_mov_byte_model_unfold,,,,,,,63,FAILmaxRecDepth5decodelemmas;recordsyntaxfixed;49retained1failed;actual3GiBPSS1136555008;noaxiomorproofclaim
+035a7de11,will-880,register_mov_byte_model_depth,,,,,,,1938,FAILheartbeatwhnf5decodelemmas;49retained1failed;actual3GiBPSS1114742784;errorrecoveryaxiomsnotproof

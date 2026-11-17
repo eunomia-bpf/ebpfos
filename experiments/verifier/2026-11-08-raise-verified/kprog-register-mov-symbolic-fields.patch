@@ -1,0 +1,197 @@
+--- a/kprog/formal/KProgFormal/Reference/X86.lean
++++ b/kprog/formal/KProgFormal/Reference/X86.lean
+@@ -1673,6 +1673,55 @@
+     Bind.bind,Pure.pure,Except.instMonad])
+ 
+ 
++
++/-- Decode the register-only MOV field domain through the canonical parser.
++REX, ModRM and width remain symbolic; the bounds establish register mode,
++so no memory addressing path or caller-supplied decoder is substituted. -/
++set_option maxHeartbeats 2000000 in
++theorem register_mov_rex_decode (s : State) (operand16 byte : Bool)
++    (rexBits : Fin 16) (operandBits : Fin 64) :
++    let width : ScalarWidth := if byte then .w8 else if rexBits.val/8=1 then .w64
++      else if operand16 then .w16 else .w32
++    decode ((if operand16 then #[(0x66 : Byte)] else #[]) ++
++      #[BitVec.ofNat 8 (0x40+rexBits.val),(if byte then 0x88 else 0x89),
++        BitVec.ofNat 8 (0xc0+operandBits.val)]) s =
++      .ok (.move width
++        (.register (.low ⟨operandBits.val%8+8*(rexBits.val%2),by omega⟩))
++        (.register (.low ⟨operandBits.val/8+8*((rexBits.val/4)%2),by omega⟩))
++        (s.pc+BitVec.ofNat 64 (if operand16 then 4 else 3))) := by
++  have rb := rexBits.isLt
++  have mb := operandBits.isLt
++  cases operand16 <;> cases byte
++  all_goals by_cases wide : rexBits.val/8=1
++  all_goals
++    simp (disch := omega) [decode,prefixes,byteAt,operand,addressParts,
++      registerCode,scalarWidth,scalarSlice,scalarSource,scalarDestination,
++      BitVec.toNat_ofNat,Nat.mod_eq_of_lt,wide,
++      Except.bind,Except.map,Except.pure,Bind.bind,Pure.pure,Except.instMonad]
++
++/-- No-REX MOV includes the legacy high-byte lane encoding. The statement
++uses the canonical slices, with no address, tag or private-frame assumption. -/
++set_option maxHeartbeats 2000000 in
++theorem register_mov_plain_decode (s : State) (operand16 byte : Bool)
++    (dst src : Fin 8) :
++    let width : ScalarWidth := if byte then .w8 else if operand16 then .w16 else .w32
++    let destination : RegisterSlice := if h : byte=true ∧ 4≤dst.val
++      then .high ⟨dst.val-4,by omega⟩ else .low ⟨dst.val,by omega⟩
++    let source : RegisterSlice := if h : byte=true ∧ 4≤src.val
++      then .high ⟨src.val-4,by omega⟩ else .low ⟨src.val,by omega⟩
++    decode ((if operand16 then #[(0x66 : Byte)] else #[]) ++
++      #[(if byte then 0x88 else 0x89),BitVec.ofNat 8 (0xc0+8*src.val+dst.val)]) s =
++      .ok (.move width (.register destination) (.register source)
++        (s.pc+BitVec.ofNat 64 (if operand16 then 3 else 2))) := by
++  have db := dst.isLt
++  have sb := src.isLt
++  cases operand16 <;> cases byte
++  all_goals
++    simp (disch := omega) [decode,prefixes,byteAt,operand,addressParts,
++      registerCode,scalarWidth,scalarSlice,scalarSource,scalarDestination,
++      BitVec.toNat_ofNat,Nat.mod_eq_of_lt,
++      Except.bind,Except.map,Except.pure,Bind.bind,Pure.pure,Except.instMonad]
++
+ /-- Concrete C9 decodes at any code origin without a supplied operand/step. -/
+ theorem leave64_decode (s : State) :
+     decode #[(0xc9 : Byte)] s = .ok (.leave64 (s.pc + 1)) := by rfl
+--- a/kprog/tv/NativeLinkRelocation.lean
++++ b/kprog/tv/NativeLinkRelocation.lean
+@@ -558,13 +558,13 @@
+     X86.decode (encode .w8 dst src) s =
+       .ok (.move .w8 (.register (.low dst)) (.register (.low src))
+         (s.pc+BitVec.ofNat 64 (encode .w8 dst src).size)) := by
+-  rcases dst with ⟨dst,db⟩
+-  rcases src with ⟨src,sb⟩
+-  have dstCases : dst=0 ∨ dst=1 ∨ dst=2 ∨ dst=3 ∨ dst=4 ∨ dst=5 ∨ dst=6 ∨ dst=7 ∨ dst=8 ∨ dst=9 ∨ dst=10 ∨ dst=11 ∨ dst=12 ∨ dst=13 ∨ dst=14 ∨ dst=15 := by omega
+-  rcases dstCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+-  all_goals have srcCases : src=0 ∨ src=1 ∨ src=2 ∨ src=3 ∨ src=4 ∨ src=5 ∨ src=6 ∨ src=7 ∨ src=8 ∨ src=9 ∨ src=10 ∨ src=11 ∨ src=12 ∨ src=13 ∨ src=14 ∨ src=15 := by omega
+-  all_goals rcases srcCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+-  all_goals rfl'
++  have db := dst.isLt
++  have sb := src.isLt
++  let r : Fin 16 := ⟨4*(src.val/8)+dst.val/8,by omega⟩
++  let m : Fin 64 := ⟨8*(src.val%8)+dst.val%8,by omega⟩
++  have decoded := X86.register_mov_rex_decode s false true r m
++  simpa (disch := omega) [encode,rex,modrm,r,m,BitVec.toNat_ofNat,
++    Nat.mod_eq_of_lt,Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using decoded
+ 
+ set_option maxRecDepth 8192 in
+ set_option maxHeartbeats 12000000 in
+@@ -572,13 +572,30 @@
+     X86.decode (encode .w16 dst src) s =
+       .ok (.move .w16 (.register (.low dst)) (.register (.low src))
+         (s.pc+BitVec.ofNat 64 (encode .w16 dst src).size)) := by
+-  rcases dst with ⟨dst,db⟩
+-  rcases src with ⟨src,sb⟩
+-  have dstCases : dst=0 ∨ dst=1 ∨ dst=2 ∨ dst=3 ∨ dst=4 ∨ dst=5 ∨ dst=6 ∨ dst=7 ∨ dst=8 ∨ dst=9 ∨ dst=10 ∨ dst=11 ∨ dst=12 ∨ dst=13 ∨ dst=14 ∨ dst=15 := by omega
+-  rcases dstCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+-  all_goals have srcCases : src=0 ∨ src=1 ∨ src=2 ∨ src=3 ∨ src=4 ∨ src=5 ∨ src=6 ∨ src=7 ∨ src=8 ∨ src=9 ∨ src=10 ∨ src=11 ∨ src=12 ∨ src=13 ∨ src=14 ∨ src=15 := by omega
+-  all_goals rcases srcCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+-  all_goals rfl'
++  have db := dst.isLt
++  have sb := src.isLt
++  let r : Fin 16 := ⟨4*(src.val/8)+dst.val/8,by omega⟩
++  let m : Fin 64 := ⟨8*(src.val%8)+dst.val%8,by omega⟩
++  by_cases zero : r.val=0
++  · have d8 : dst.val<8 := by dsimp [r] at zero; omega
++    have s8 : src.val<8 := by dsimp [r] at zero; omega
++    have absent : rex .w16 dst src=0x40 := by
++      apply BitVec.eq_of_toNat_eq
++      simp only [rex,BitVec.toNat_ofNat]
++      dsimp [r] at zero
++      omega
++    have decoded := X86.register_mov_plain_decode s true false ⟨dst.val,d8⟩ ⟨src.val,s8⟩
++    simpa (disch := omega) [encode,absent,modrm,BitVec.toNat_ofNat,
++      Nat.mod_eq_of_lt,Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using decoded
++  · have present : rex .w16 dst src≠0x40 := by
++      intro equal
++      have same := congrArg BitVec.toNat equal
++      simp only [rex,BitVec.toNat_ofNat] at same
++      dsimp [r] at zero
++      omega
++    have decoded := X86.register_mov_rex_decode s true false r m
++    simpa (disch := omega) [encode,present,rex,modrm,r,m,BitVec.toNat_ofNat,
++      Nat.mod_eq_of_lt,Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using decoded
+ 
+ set_option maxRecDepth 8192 in
+ set_option maxHeartbeats 12000000 in
+@@ -586,13 +603,30 @@
+     X86.decode (encode .w32 dst src) s =
+       .ok (.move .w32 (.register (.low dst)) (.register (.low src))
+         (s.pc+BitVec.ofNat 64 (encode .w32 dst src).size)) := by
+-  rcases dst with ⟨dst,db⟩
+-  rcases src with ⟨src,sb⟩
+-  have dstCases : dst=0 ∨ dst=1 ∨ dst=2 ∨ dst=3 ∨ dst=4 ∨ dst=5 ∨ dst=6 ∨ dst=7 ∨ dst=8 ∨ dst=9 ∨ dst=10 ∨ dst=11 ∨ dst=12 ∨ dst=13 ∨ dst=14 ∨ dst=15 := by omega
+-  rcases dstCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+-  all_goals have srcCases : src=0 ∨ src=1 ∨ src=2 ∨ src=3 ∨ src=4 ∨ src=5 ∨ src=6 ∨ src=7 ∨ src=8 ∨ src=9 ∨ src=10 ∨ src=11 ∨ src=12 ∨ src=13 ∨ src=14 ∨ src=15 := by omega
+-  all_goals rcases srcCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+-  all_goals rfl'
++  have db := dst.isLt
++  have sb := src.isLt
++  let r : Fin 16 := ⟨4*(src.val/8)+dst.val/8,by omega⟩
++  let m : Fin 64 := ⟨8*(src.val%8)+dst.val%8,by omega⟩
++  by_cases zero : r.val=0
++  · have d8 : dst.val<8 := by dsimp [r] at zero; omega
++    have s8 : src.val<8 := by dsimp [r] at zero; omega
++    have absent : rex .w32 dst src=0x40 := by
++      apply BitVec.eq_of_toNat_eq
++      simp only [rex,BitVec.toNat_ofNat]
++      dsimp [r] at zero
++      omega
++    have decoded := X86.register_mov_plain_decode s false false ⟨dst.val,d8⟩ ⟨src.val,s8⟩
++    simpa (disch := omega) [encode,absent,modrm,BitVec.toNat_ofNat,
++      Nat.mod_eq_of_lt,Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using decoded
++  · have present : rex .w32 dst src≠0x40 := by
++      intro equal
++      have same := congrArg BitVec.toNat equal
++      simp only [rex,BitVec.toNat_ofNat] at same
++      dsimp [r] at zero
++      omega
++    have decoded := X86.register_mov_rex_decode s false false r m
++    simpa (disch := omega) [encode,present,rex,modrm,r,m,BitVec.toNat_ofNat,
++      Nat.mod_eq_of_lt,Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using decoded
+ 
+ set_option maxRecDepth 8192 in
+ set_option maxHeartbeats 12000000 in
+@@ -600,13 +634,13 @@
+     X86.decode (encode .w64 dst src) s =
+       .ok (.move .w64 (.register (.low dst)) (.register (.low src))
+         (s.pc+BitVec.ofNat 64 (encode .w64 dst src).size)) := by
+-  rcases dst with ⟨dst,db⟩
+-  rcases src with ⟨src,sb⟩
+-  have dstCases : dst=0 ∨ dst=1 ∨ dst=2 ∨ dst=3 ∨ dst=4 ∨ dst=5 ∨ dst=6 ∨ dst=7 ∨ dst=8 ∨ dst=9 ∨ dst=10 ∨ dst=11 ∨ dst=12 ∨ dst=13 ∨ dst=14 ∨ dst=15 := by omega
+-  rcases dstCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+-  all_goals have srcCases : src=0 ∨ src=1 ∨ src=2 ∨ src=3 ∨ src=4 ∨ src=5 ∨ src=6 ∨ src=7 ∨ src=8 ∨ src=9 ∨ src=10 ∨ src=11 ∨ src=12 ∨ src=13 ∨ src=14 ∨ src=15 := by omega
+-  all_goals rcases srcCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+-  all_goals rfl'
++  have db := dst.isLt
++  have sb := src.isLt
++  let r : Fin 16 := ⟨8+4*(src.val/8)+dst.val/8,by omega⟩
++  let m : Fin 64 := ⟨8*(src.val%8)+dst.val%8,by omega⟩
++  have decoded := X86.register_mov_rex_decode s false false r m
++  simpa (disch := omega) [encode,rex,modrm,r,m,BitVec.toNat_ofNat,
++    Nat.mod_eq_of_lt,Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using decoded
+ 
+ theorem decode_low (s : X86.State) (width : ScalarWidth) (dst src : X86.Register) :
+     X86.decode (encode width dst src) s =
+@@ -631,13 +665,11 @@
+     X86.decode (legacyEncode dst src) s =
+       .ok (.move .w8 (.register (legacySlice dst)) (.register (legacySlice src))
+         (s.pc+(2#64))) := by
+-  rcases dst with ⟨dst,db⟩
+-  rcases src with ⟨src,sb⟩
+-  have dstCases : dst=0 ∨ dst=1 ∨ dst=2 ∨ dst=3 ∨ dst=4 ∨ dst=5 ∨ dst=6 ∨ dst=7 := by omega
+-  rcases dstCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+-  all_goals have srcCases : src=0 ∨ src=1 ∨ src=2 ∨ src=3 ∨ src=4 ∨ src=5 ∨ src=6 ∨ src=7 := by omega
+-  all_goals rcases srcCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+-  all_goals rfl'
++  have db := dst.isLt
++  have sb := src.isLt
++  have decoded := X86.register_mov_plain_decode s false true dst src
++  by_cases dh : dst.val<4 <;> by_cases sh : src.val<4
++  all_goals simpa (disch := omega) [legacyEncode,legacySlice,dh,sh] using decoded
+ 
+ /-- Compose actual byte decoding with the existing coherent numeric-entry
+ MOV theorem. The entire public architectural state and empty ordered trace

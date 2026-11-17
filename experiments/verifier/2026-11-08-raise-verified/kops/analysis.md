@@ -4956,3 +4956,20 @@ proof results. All49 dependency modules remain retained. The next18th patch
 locally gives those five reductions maxRecDepth8192; it changes no theorem,
 case domain, decoder or trust assumption. Existing heartbeat bounds remain.
 This is proof elaboration budgeting only, not a kernel verifier/runtime limit.
+
+880 ends after1938s at the proof heartbeat limits: all five decoding lemmas
+time out in whnf, and dependent declarations report missing constants.
+Actual3 GiB, sampled PSS1114742784, no budget excess. Printed self-named
+dependencies/axioms are failed elaboration artifacts, not checked proofs.
+The expanded-depth brute-force kernel reduction route is too slow; no further
+heartbeat/depth increase is made.
+
+The next19th tracked patch changes proof construction to two symbolic field
+lemmas in the existing canonical Reference.X86 module: REX/ModRM register mode,
+and no-REX legacy byte mode. Nat bounds establish register addressing directly;
+the canonical parser still supplies every instruction/operand/PC. The existing
+four width lemmas and legacy lemma instantiate those symbolic fields with
+arithmetic relations, retaining their original public statements and complete
+encoding domain. No decoder implementation, ISA rule, runtime/verifier check,
+input restriction or semantic-label change is introduced. Module parallelism
+and conservative Lean scheduling are retained for the focused check.

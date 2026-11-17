@@ -53,7 +53,8 @@
       "experiments/verifier/2026-11-08-raise-verified/kprog-register-mov-decode.patch",
       "experiments/verifier/2026-11-08-raise-verified/kprog-register-mov-decode-reduce.patch",
       "experiments/verifier/2026-11-08-raise-verified/kprog-register-mov-decode-unfold.patch",
-      "experiments/verifier/2026-11-08-raise-verified/kprog-register-mov-decode-depth.patch"
+      "experiments/verifier/2026-11-08-raise-verified/kprog-register-mov-decode-depth.patch",
+      "experiments/verifier/2026-11-08-raise-verified/kprog-register-mov-symbolic-fields.patch"
     ],
     "lea_address_model": "raw/kops-lea-self-model-source740-self-frame-20261116",
     "lea_address_contexts": "raw/kops-lea-relocation-contexts-source740-all-lea-context-20261116",
@@ -156,7 +157,7 @@
     "register_mov_byte_depth_model_job": 880,
     "register_mov_byte_depth_model_source": "522f029856",
     "register_mov_byte_depth_model_output": "raw/kops-call-model-register-mov-byte-depth-model-20261117",
-    "register_mov_byte_depth_model_status": "queued; local proof recursion budget only"
+    "register_mov_byte_depth_model_status": "failed heartbeat timeout; replacing exhaustive kernel reduction with symbolic field proof"
   },
   "source_register_contracts": {
     "kernel": "a7f4337b7",
