@@ -284,7 +284,7 @@ def pressure_cohort(units, entries, codegen, out, allocator_variants=False, cont
         descriptor = os.memfd_create('bpf-pressure')
         allocator_pass, allocator_label = {
             'basic': ('regallocbasic', 'Basic Register Allocator'),
-            'pbqp': ('regallocpbqp', 'PBQP Register Allocator'),
+            'pbqp': ('regalloc', 'PBQP Register Allocator'),
         }.get(variant, ('greedy', 'Greedy Register Allocator'))
         command = [str(codegen), '--source-invariants',
                    '--type-btf='+str(contract_btf if variant=='declared-registers' else
