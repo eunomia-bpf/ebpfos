@@ -1,12 +1,17 @@
 # Q5: steady-state application cost
 
 The question is the compiled isolation image's cost against its own Native base.
-This is a supporting measurement for M5. The November 16 individually pinned
-ten-pair cohort completes with zero reported nginx request errors, successful
+This is a supporting measurement for M5. The latest completed application
+cohort, on November 16, has ten individually pinned pairs with zero reported nginx request errors, successful
 Redis parsing and SQLite integrity checks. Median throughput cost is 13.06%
 for nginx, 9.99% for Redis SET, 9.47% for Redis GET and 1.90% for SQLite.
-A broad near-native claim remains unestablished. Earlier cohorts remain below;
-the latest cohort and its limits are recorded in the final section.
+A broad near-native claim remains unestablished. Its results and limits are
+in "Individually pinned isolation application pairs, November 16" below.
+The separately completed November 17 process/syscall cohort records costs
+of 1.129813 times Native for fork, 1.178533 for exec, 1.052593 for the
+key-value workload and 1.016041 for initialized 64 KiB pread. Each cohort
+keeps its own input identities; subsequent compiler body reductions and
+image relinks do not change those measured ratios.
 
 ## Method
 
