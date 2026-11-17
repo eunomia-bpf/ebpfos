@@ -9,7 +9,7 @@ the family text are attributable to a fix.
 | Rows | Family | Fix | In a base |
 |---:|---|---|---|
 | 241 | `math between percpu_untrusted_ptr_or_null_ pointer` (unbounded min) | 4: `PTR_UNTRUSTED` offset early return | no |
-| 432 | `percpu` argument/result type mismatch | 5: nullable per-cpu args + nullable result | no |
+| 432 | `percpu` argument/result type mismatch | 5 covers the 324 nullable + 45 untyped-mem; 7 covers the 42 that are both nullable and unchecked. 21 remain `scalar`: the source pointer itself was lowered to a raw word | no |
 | 728 | `invalid mem access 'scalar'` | 2 covers the **337** whose retained log carries the option-A line; the other 391 do not (322 const-base, 106 helper, 65 const, 33 half-word, overlapping) | no |
 | 310 | `program of this type cannot use helper bpf_unspec#0` | compiler: `asm goto` + ALTERNATIVE_TERNARY at `cpufeature.h:101` lowers to `call unknown#0` | no |
 | 227 | option-B `mem_or_null` | 6: `PTR_TO_MEM` accepted by `use_source_invariant` | no |
@@ -28,3 +28,9 @@ After 922 installs the five-fix image, a census re-reads these same families.
 The five fix cohorts (241 + 432 + 548 + 227 + left-shift's real share) are
 what a fix can move; the budget and worker families move only with a queue
 setting; the four compiler families need lowering work and will not move.
+
+## Second fix in this pass
+
+`percpu_btf_ptr_types` listed `PTR_MAYBE_NULL` and `PTR_UNTRUSTED` as
+separate combinations; a per-cpu field loaded without a check *and* without
+a null test matched neither (kernel `ebf063aad`, parent `cce7b8bbc6`).
