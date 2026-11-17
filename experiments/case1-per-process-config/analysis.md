@@ -286,6 +286,23 @@ body is what raises one.
 The arm is measured only when its bound and peer boots both report; until
 then this section states the mechanism and claims no number.
 
+As of 2026-11-17 the package builds and compiles one entry but has not yet
+loaded, and the record says where: after the duplicate `.rodata` was fixed
+(libbpf's `object_0.rodata` -EINVAL), the boot's remaining refusal is
+`libbpf: failed to load object 'object-0': -EINVAL` preceded by
+`cannot find address for kernel function cmp_map_id`. That name is a kernel
+`static` comparator in `kernel/kernel/user_namespace.c:251`, so the kernel has
+no symbol for it, while the packaged object's BTF carries
+`{kind: FUNC, name: cmp_map_id, linkage: extern}` with two `.rel.BTF`
+relocations. The definition exists in the chain the arm builds
+(`define internal i32 @cmp_map_id`) and is gone from the unit
+`census-unit` then produces, which keeps
+`bsearch(..., @cmp_map_id)` in `map_id_range_up` and reduces the comparator to
+a declaration carrying `ebpfos.source.value-abi`. Naming it as a second chain
+root keeps it `T` through the extraction; the end-to-end package still needs a
+build tree on `kernel.config`, whose 09:54 host-gcc `make` left
+`build/.config` disagreeing with it.
+
 ### The loud arm now prints what it was built to print (2026-11-17)
 
 The arm exists to capture the stack of the first `refcount_t` warning that
