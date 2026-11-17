@@ -5539,3 +5539,17 @@ inline fallback and still conflict. The next repair must reconcile actual
 ancestor inline activations, with unrelated or sibling views unresolved.
 Before another guest, the existing product inventory mode will exercise the
 complete Native module and show which source projections actually succeed.
+
+Product inventory932 succeeded on the complete canonical Native module. The
+current seven-entry cohort join shows add_tracer_options now projects its two
+missing pointer inputs; the other six remain unresolved. This is evidence
+that the actual all-caller source context, rather than only the synthetic
+fixture, reaches the repair. It establishes no normal-load admission.
+
+The existing19-mode fixture passed14s, shared tools refreshed50s, and product
+inventory took25s. Actual9GiB budget/PSS2404231168bytes. Raw full inventory
+remains in the store; the seven-row join and projection log are committed.
+The reader had ignored --jobs=16 whenever inventory mode was set. Removing
+that exclusion uses its existing fork/shard implementation; the existing
+inventory fixture now requests two workers. A parallel product inventory
+must retain the actual projection before the focused guest class proceeds.

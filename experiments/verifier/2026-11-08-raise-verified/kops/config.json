@@ -505,9 +505,12 @@
     "inline_ancestor_source": "3f6f716db1e8ced365b62fb84b1fd9a744b9640f",
     "inline_ancestor_inventory_job": 932,
     "inline_ancestor_inventory_trial": "1794940324361385050",
-    "inline_ancestor_inventory_status": "RUNNING;19-modefixture passed14s; sharedtoolrefresh then existingproductinventory; no guest or Sourcebitcode output",
+    "inline_ancestor_inventory_status": "932SUCCESS:19-modefixture14s/toolrefresh50s/completeNativeinventory25s;actualprojectionadd_tracer_options2pointers; no guest gain",
     "inline_ancestor_inventory_output": "raw/kops-source-abi-inventory-register-inline-ancestor-20261117",
     "inline_ancestor_inventory_actual_memory_bytes": 9663676416,
-    "inline_ancestor_next_guest": "only after inventory establishes actual projection for current class; no identical931 replay"
+    "inline_ancestor_next_guest": "only after inventory establishes actual projection for current class; no identical931 replay",
+    "inline_ancestor_inventory_sampled_pss": 2404231168,
+    "inline_ancestor_inventory_current_cohort_projected": 1,
+    "inline_ancestor_inventory_parallel_issue": "product inventory ignoredJobs16 because fork excluded Inventory; remove that exclusion and exercise existing inventory fixture withjobs2, then confirm same actualprojection with16productworkers"
   }
 }

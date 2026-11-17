@@ -22,7 +22,7 @@ than a second source of module ownership.
 | Compare bounded Source recipes and their actual object bytes | [compare.py](../experiments/p-compiler/source-speed/compare.py) |
 | Rebuild only affected readers against retained compiler sources | [build_reader.py](../experiments/p-compiler/source-speed/build_reader.py) |
 | Dispatch compiler commands and discover their recipes | [tools/componentizer/driver.py](../tools/componentizer/driver.py) |
-| Extract and assemble source-function units | [tools/componentizer/whole_kernel/batch_units.cpp](../tools/componentizer/whole_kernel/batch_units.cpp) |
+| Extract and assemble source-function units; shard requested parallel inventory through the same workers | [tools/componentizer/whole_kernel/batch_units.cpp](../tools/componentizer/whole_kernel/batch_units.cpp) |
 | Lower x86 inline assembly and KOperations | [tools/componentizer/plan/x86_ir_pass.cpp](../tools/componentizer/plan/x86_ir_pass.cpp); [native-sequence hardware comparisons](../tools/componentizer/whole_kernel/native_sequence_kvm.py) reuse the shared fixture with boundary/random input states and report verified/trusted execution separately. |
 | Bind symbolic per-CPU coordinates at census and transient codegen | [tools/componentizer/component_link/cpu_coordinates.h](../tools/componentizer/component_link/cpu_coordinates.h); source symbols plus in-object addends survive lowering, including address constants and imported providers. |
 | Check fixture returns against logged verifier ranges and tnum | [KOperation return soundness](../experiments/verifier/2026-11-08-raise-verified/kops/soundness.py); reads CPU observations and normal-verifier logs only. |

@@ -499,7 +499,7 @@ int main(int argc, char **argv) {
                 existingUnits[name->str()] = ExistingUnits + "/" + file->str() + ".bc";
     }
   }
-  if (Jobs > 1 && !Inventory) {
+  if (Jobs > 1) {
     SmallVector<pid_t> children;
     bool worker = false;
     int result = 0;
