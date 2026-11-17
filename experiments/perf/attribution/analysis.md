@@ -2393,3 +2393,36 @@ with the earlier cohort's ranges and instrumentation. Positive valid
 specialization still has to cross its own Native threshold. The source
 contract mechanism is tested; the mutable namespace bound, original process
 verification budget and real-time kernel-path attribution remain open.
+
+
+### Reused symbolic addresses: controlled allocation trial, November 17
+
+Question: can soft register preferences recover additional address/load
+coalescing when a symbolic address has more than one source use? The existing
+LLVM BPF register-allocation hook can express preferences for all ordinary
+load users, with normal interference, register classes and reservations
+still authoritative. Source 8681fa96e9 adds the opt-in diagnostic
+--bpf-symbolic-load-single-use=false. The default stays single-use; no forced
+tie, extra physical register, JIT/kernel change or runtime check is added.
+
+Job 1349, actual/requested 8681fa96e9 / kernel c6acd9425e, builds the same
+shared backend and emits the existing 47 read/fork definitions in four modes,
+all 188 attempts completing in 29 seconds. All 47 expanded-hint inputs match
+their default pre-allocation inputs, and their normalized post-allocation
+MIR is identical too. Both retain 165 frame stores, 248 frame loads, 59 new
+frame objects, 90 stores and 239 loads to introduced objects. Those are
+static accesses, including locals, without dynamic weights. The 94 direct
+comparison rows are in
+[multi-use-symbolic-hints-20261117.csv](multi-use-symbolic-hints-20261117.csv).
+Raw remains under TREE/raw/attribution/20261117-multi-use-symbolic-hints.
+
+This trial supplies no demonstrated body or workload gain, so the default
+is not expanded and no image/timing rerun is queued for it. The retained
+physical-pair diagnostic also distinguishes the last six different-register
+pairs: only the iov_iter_zero pair carries a killed-address marker; the five
+fork/cgroup pairs lack that marker. That absence alone is not a liveness
+proof, and the former remains outside initialized pread. They cannot all be
+counted as removable address instructions. Native/image costs retain the
+previous ten-pair results: fork 1.135946, exec 1.150825 and key-value
+1.046170. A positive valid specialization still has to cross its own Native
+threshold; this neutral allocation trial does not lower it.
