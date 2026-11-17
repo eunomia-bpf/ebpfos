@@ -324,3 +324,32 @@ these bodies perform. The statement for the case study is therefore:
   stock obligation covers (an out-of-bounds frame or map access, or a
   nullable-pointer dereference), which is the next body to splice, not a
   re-reading of these three.
+
+### The refusal class the verifier does check, measured
+
+`case2-inject-frame-filemap-20261117` (job 1353) splices a frame of 8,784 B
+into `filemap_get_entry`. The image's own body is unchanged in the right
+cgroup; the changed body runs in the left one, so the two verdicts below are
+two different programs, not one program judged twice.
+
+| cgroup | body | frame | `verified_error` | tier | verifier's own message |
+|---|---|---:|---:|---|---|
+| left | injected | 8,784 B | **-13** (`-EACCES`) | trusted (after refusal) | `combined stack size of 1 calls is 8808. Too large` / `stack depth 8784` |
+| right | image | 56 B | 0 | verified | `stack depth 56`, `processed 126 insns` |
+
+`CONFIG_BPF_STACK_SHIFT` is `13` in `kernel/bpf/Kconfig` (default), so the
+image grants 8 KiB; 8,784 B exceeds it and the verifier says so in its own
+words, then the loader falls back to the trusted tier and the program still
+publishes and runs (`loader_rc 0`, `linked/restored 1/1`).
+
+This is the first measured refusal of an injected memory error on this image,
+and it fixes the boundary of the claim: the verifier refuses a **frame** the
+body's own size breaks, and admits the three value-level errors above. The
+memory-error statement for case study 2 is therefore class-by-class:
+
+| injected class | verifier verdict | evidence |
+|---|---|---|
+| frame over the granted stack (8,784 B vs 8 KiB) | **refused**, `-13`, its own message | job 1353, left cgroup |
+| value entry used as a folio | admitted `verified` | job 1343 |
+| value dereferenced as an address (`*(u64 *)`) | admitted `verified` | job 1348 |
+| uninitialised slot (first body; LLVM zero-initialised the slot) | admitted `verified`, not a true instance | job 1350 |
