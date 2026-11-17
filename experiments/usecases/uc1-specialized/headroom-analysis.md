@@ -196,3 +196,37 @@ assumption remains incorrect for other files and its apparent approximately
 five-percent reduction cannot be credited as a valid gain. A valid scoped
 read-path improvement exceeding its actual Native denominator remains open;
 this result does not establish universal close-to-Native performance.
+
+## Repaired full image and rebuilt Native base, November 17
+
+Reader 1402 completes ten alternating pairs per workload shape on the
+repaired full isolation image and its retained Native base. The Native
+bzImage is 5,018,624 bytes / mtime_ns 1794919156527520609; AOT is
+6,550,528 / 1794929003245344062. Its actual source is 67f9c82e37 with kernel
+4e83a3af00. The two full-image smoke boots pass all six functional modes.
+The full ratios, ranges and input observations are in the
+[performance analysis](../../perf/attribution/analysis.md).
+
+| Workload shape | Median paired cost C | Required saving from that whole compiled elapsed time |
+| --- | ---: | ---: |
+| fork | 1.129813 | More than 11.489797% |
+| exec | 1.178533 | More than 15.148777% |
+| key-value | 1.052593 | More than 4.996499% |
+| initialized 64 KiB pread | 1.016041 | More than 1.578750% |
+
+These use `1 - 1/C` on the exact paired medians, with every observation
+retained. All forty vCPU pinning maps match. Fork retains per-arm plain
+host contention; the completed syscall/application batch has pinning but
+lacks per-arm contention and guest steal capture. Its tails cannot be
+attributed using fork's separate windows. The driver is being qualified
+with the shared observer for future collection; those records cannot be
+retroactively supplied to reader 1402.
+
+The older producer-1300 table remains a separate base/image cohort. A
+lower initialized-64-KiB threshold is not a valid specialization speedup,
+and cannot be transferred to the 64-byte read, nginx, or a sparse method
+replacement. The retired process-wide tmpfs assumption remains invalid
+for other files; its apparent gain stays withdrawn. A valid version
+covering every file the process touches, beating its own matched Native
+and published live, remains open after the overhead work to date. Paper
+numbers and benchmark definitions stay unchanged.
