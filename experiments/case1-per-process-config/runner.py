@@ -319,6 +319,12 @@ def read_worker(folder, worker):
                     elapsed_ns='', sink='', uid='',
                     created=opened, create_failed=failed,
                     ns_per_operation='')
+    if rows[0][0] == 'shmem':
+        # The debug arm's workload: rounds, bytes read, failures.
+        kind, _, rounds, read, failed = rows[0][:5]
+        return dict(status='ok', operations=rounds, low_ok='', low_errno='',
+                    elapsed_ns='', sink='', uid='',
+                    created=read, create_failed=failed, ns_per_operation='')
     _, _, operations, low_ok, low_errno, elapsed, sink, uid = rows[0][:8]
     return dict(status='ok', operations=operations, low_ok=low_ok,
                 low_errno=low_errno, elapsed_ns=elapsed, sink=sink, uid=uid,
@@ -492,6 +498,14 @@ def debug(tree, raw):
     debug_body.substitute(tree, tree/'inputs/linked-ir.preopt.bc', arm['units'],
                           checked, HERE/'debug-arm.config',
                           tuple(arm['reporter'].rsplit(':', 1)))
+    # The body is the checked function's own chain, the same shape the case's
+    # working arm publishes: without it the proposal's closure keeps every
+    # callee in the image and the object is the whole kernel.
+    chain = raw/'debug-on.chain.bc'
+    command(raw, 'chain', [tree/'compiler/version-object', checked, chain, '',
+                           '--share-data', '--inline-chain='+arm['root'],
+                           '--extract-chain'])
+    checked = chain
     out = tree/'inputs/usecases/case1/debug-on'
     entries = compile_proposal(tree, None, [arm['root']], out, bitcode=checked,
                                direct_call_closure=True)
