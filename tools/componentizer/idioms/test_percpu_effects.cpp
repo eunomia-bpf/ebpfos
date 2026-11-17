@@ -292,7 +292,7 @@ int main() {
   }
   // Stock optimization merges branch-local reads and drops their unknown
   // metadata. The surviving call must still name the original CPU source.
-  {
+  for(bool distinct:{false,true}) {
     LLVMContext c;Module m("merged CPU source coordinate",c);
     m.setDataLayout("e-p:64:64-i64:64-n8:16:32:64-S128");
     IRBuilder<> b(c);
@@ -301,6 +301,8 @@ int main() {
     source->setMetadata("ebpfos.percpu.area",MDNode::get(c,{
         MDString::get(c,"__percpu_area"),MDString::get(c,"__percpu_layout"),
         MDString::get(c,"member"),MDString::get(c,"__percpu_layout")}));
+    auto *peer=cast<GlobalVariable>(source->getParent()->getOrInsertGlobal("peer",b.getInt64Ty()));
+    peer->setMetadata("ebpfos.percpu.area",source->getMetadata("ebpfos.percpu.area"));
     auto *f=Function::Create(FunctionType::get(b.getInt64Ty(),{b.getInt1Ty()},false),
         GlobalValue::ExternalLinkage,"read_choice",m);
     auto *entry=BasicBlock::Create(c,"entry",f),*left=BasicBlock::Create(c,"left",f),
@@ -310,7 +312,7 @@ int main() {
       b.SetInsertPoint(block);
       auto *value=koperation_data::emitKoperation(b,7,uint64_t(7)<<24,{source},64,true);
       auto *call=ebpfos::koperationOperation(value);
-      x86_effects::retainCpuEffectSource(*call,*source,8);b.CreateRet(value);
+      x86_effects::retainCpuEffectSource(*call,distinct && block==right ? *peer:*source,8);b.CreateRet(value);
     }
     PassBuilder passes;LoopAnalysisManager loops;FunctionAnalysisManager functions;
     CGSCCAnalysisManager calls;ModuleAnalysisManager modules;
@@ -323,12 +325,13 @@ int main() {
     for(auto &i:instructions(*f))if(auto *call=dyn_cast<CallInst>(&i)) {
       if(!ebpfos::koperationFunction(*call))continue;
       ++reads;
-      expect(!call->getMetadata("ebpfos.koperation.percpu-source"));
+      if(!distinct)expect(!call->getMetadata("ebpfos.koperation.percpu-source"));
       auto *coordinate=x86_effects::cpuEffectSource(*call);expect(coordinate);
-      expect(cast<MDString>(coordinate->getOperand(0))->getString()=="member");
+      auto name=cast<MDString>(coordinate->getOperand(0))->getString();
+      expect(name=="member" || (distinct && name=="peer"));
       expect(mdconst::extract<ConstantInt>(coordinate->getOperand(1))->equalsInt(8));
     }
-    expect(reads==1);expect(!verifyModule(m,&errs()));
+    expect(reads==(distinct?2U:1U));expect(!verifyModule(m,&errs()));
   }
   // The existing image-link encoding path keeps high immediate/ID/flag bits.
   for (unsigned bits:{20U,24U}) {
