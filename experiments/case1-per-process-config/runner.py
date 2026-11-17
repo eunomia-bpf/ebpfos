@@ -32,6 +32,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import time
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
@@ -85,13 +86,53 @@ int main(int argc,char **argv){
   char *b = blocks[round & 255];
   b[4096] = (char)round;
   sink += (unsigned char)b[4096];
-  if (round & 1) munmap(b, 16384);
-  else { b[8192] = b[0]; }
+  b[8192] = b[0];
  }
  uint64_t elapsed = now()-start;
+ for (int i = 0; i < 256; ++i) munmap(blocks[i], 16384);
  printf("worker,%s,%d,%d,%d,%llu,%u,%d\n", name, ROUNDS, low_ok, low_errno,
         (unsigned long long)elapsed, (unsigned)sink, (int)getuid());
  return 0;
+}
+'''
+
+FILES_WORKLOAD = r'''#include <fcntl.h>
+#include <pthread.h>
+#include <stdio.h>
+#include <unistd.h>
+#define ROUNDS 500
+#define THREADS 8
+/* Creating a file makes the kernel allocate an inode and instantiate a
+   dentry, which is the path the rule's operations owner is created on. ROS 2
+   creates files from many threads at once; the arm does the same, since a
+   refcount defect on that path needs two tasks on it. */
+static const char *worker_name;
+static unsigned opened[THREADS], failed[THREADS];
+static void *create_files(void *arg) {
+  long thread = (long)arg;
+  char path[64];
+  for (int round = 0; round < ROUNDS; ++round) {
+    snprintf(path, sizeof path, "/tmp/%s-%ld-%d", worker_name, thread, round);
+    int fd = open(path, O_CREAT | O_WRONLY | O_TRUNC, 0600);
+    if (fd < 0) { ++failed[thread]; continue; }
+    if (write(fd, "x", 1) != 1) ++failed[thread];
+    close(fd);
+    ++opened[thread];
+    /* Every fourth round keeps its file, so dentries stay instantiated and
+       the owner is put while other threads still resolve it. */
+    if (round % 4) unlink(path);
+  }
+  return 0;
+}
+int main(int argc, char **argv) {
+  pthread_t threads[THREADS];
+  unsigned total_opened = 0, total_failed = 0;
+  worker_name = argc > 1 ? argv[1] : "worker";
+  for (long i = 0; i < THREADS; ++i) pthread_create(&threads[i], 0, create_files, (void *)i);
+  for (int i = 0; i < THREADS; ++i) pthread_join(threads[i], 0);
+  for (int i = 0; i < THREADS; ++i) { total_opened += opened[i]; total_failed += failed[i]; }
+  printf("files,%s,%d,%u,%u\\n", worker_name, ROUNDS*THREADS, total_opened, total_failed);
+  return 0;
 }
 '''
 
@@ -105,6 +146,13 @@ ARMS = {
     'machine-on': dict(bind=None, machine=0),
     'process-on': dict(bind='process', machine=None),
     'process-on-cgroup': dict(bind='cgroup', machine=None),
+    # Same rule as process-on; the workload creates files, which is what the
+    # application arm does and what the mapper workload never did.
+    'process-touch': dict(bind='process', machine=None, workload='files'),
+    # The same arm with the guest's loglevel raised, so the first refcount
+    # warning that precedes the oops prints its own stack.
+    'process-on-loud': dict(bind='process', machine=None, loglevel=True),
+    'machine-off-loud': dict(bind=None, machine=None, loglevel=True),
 }
 
 SETUP = '\n'.join([
@@ -138,11 +186,13 @@ def codegen(tree, raw, arms):
                                      '--scope', 'case1', 'package'])
 
 
-def workload(raw):
+def workload(raw, kind='maps'):
+    """The guest binary for one arm's work: mapping memory or creating files."""
     raw.mkdir(parents=True, exist_ok=True)
-    source, binary = raw/'workload.c', raw/'workload.bin'
-    source.write_text(WORKLOAD)
-    command(raw, 'workload-build', ['clang-18', '-static', '-O2', source, '-o', binary])
+    source, binary = raw/('workload-'+kind+'.c'), raw/('workload-'+kind+'.bin')
+    source.write_text(FILES_WORKLOAD if kind == 'files' else WORKLOAD)
+    command(raw, 'workload-build-'+kind,
+            ['clang-18', '-static', '-O2', '-pthread', source, '-o', binary])
     return binary
 
 
@@ -157,14 +207,17 @@ def launch(arm):
     """
     bind = ARMS[arm]['bind']
     machine = ARMS[arm]['machine']
+    kind = ARMS[arm].get('workload', 'maps')
+    worker = '/workload-' + kind
     setting = ('' if machine is None else
                'echo ' + str(machine) + ' > /proc/sys/vm/mmap_min_addr\n')
     # Every arm records what the kernel reports, so a reader never has to
     # infer the machine value from the arm's name.
     readback = '/bin/busybox cat /proc/sys/vm/mmap_min_addr > /output/mmap-min-addr\n'
-    peer = setting + readback + '/workload peer > /output/peer.csv 2> /output/peer.stderr\n'
+    peer = (setting + readback + worker +
+            ' peer > /output/peer.csv 2> /output/peer.stderr\n')
     if not bind:
-        selected = ('/workload selected > /output/selected.csv '
+        selected = (worker + ' selected > /output/selected.csv '
                     '2> /output/selected.stderr\necho $? > /output/selected.rc\n')
     elif bind == 'process':
         # image-link takes its options before the plan, and the tree root is
@@ -172,7 +225,7 @@ def launch(arm):
         # inside that tree.
         selected = ('/bin/busybox sh -c \'exec /image-link '
                     '--result /output/publication.json --process-tree $$ '
-                    '/candidate/image.tsv -- /workload selected\' '
+                    '/candidate/image.tsv -- ' + worker + " selected' "
                     '> /output/selected.csv 2> /output/selected.stderr\n'
                     'echo $? > /output/selected.rc\n')
     else:
@@ -188,13 +241,23 @@ def read_worker(folder, worker):
     path = folder/(worker+'.csv.gz')
     if not path.is_file():
         return dict(status='missing', operations='', low_ok='', low_errno='',
-                    elapsed_ns='', sink='', uid='', ns_per_operation='')
+                    elapsed_ns='', sink='', uid='', created='', create_failed='',
+                    ns_per_operation='')
     text = gzip.decompress(path.read_bytes()).decode()
+    # The maps workload prints `worker,...`; the files workload prints
+    # `files,...`. Either way the second field names the arm's worker.
     rows = [row for row in csv.reader(text.splitlines())
-            if row and row[0] == 'worker' and row[1] == worker]
+            if len(row) >= 2 and row[1] == worker]
     if not rows:
         return dict(status='no-row', operations='', low_ok='', low_errno='',
-                    elapsed_ns='', sink='', uid='', ns_per_operation='')
+                    elapsed_ns='', sink='', uid='', created='', create_failed='',
+                    ns_per_operation='')
+    if rows[0][0] == 'files':
+        kind, _, rounds, opened, failed = rows[0][:5]
+        return dict(status='ok', operations=rounds, low_ok='', low_errno='',
+                    elapsed_ns='', sink='', uid='',
+                    created=opened, create_failed=failed,
+                    ns_per_operation='')
     _, _, operations, low_ok, low_errno, elapsed, sink, uid = rows[0][:8]
     return dict(status='ok', operations=operations, low_ok=low_ok,
                 low_errno=low_errno, elapsed_ns=elapsed, sink=sink, uid=uid,
@@ -205,10 +268,12 @@ def read_boot(folder):
     run = folder/'run'/'case1'
     row = dict(arm=folder.parent.name, boot=folder.name)
     for name in ('publication.json', 'publication.rc', 'selected.rc',
-                 'mmap-min-addr'):
+                 'mmap-min-addr', 'launch.rc'):
         path = run/(name+'.gz')
-        row[name.replace('.', '_')] = (gzip.decompress(path.read_bytes()).decode().strip()
-                                       if path.is_file() else '')
+        # One key form for both separators, so a reader names a column once.
+        row[name.replace('.', '_').replace('-', '_')] = (
+            gzip.decompress(path.read_bytes()).decode().strip()
+            if path.is_file() else '')
     for worker in ('peer', 'selected'):
         worker_row = read_worker(run, worker)
         row[worker+'_status'] = worker_row.pop('status')
@@ -216,27 +281,131 @@ def read_boot(folder):
     return row
 
 
+def staged_files(tree, config):
+    """The bound arm's export, by the names and paths its files.json states.
+
+    The export's own files are symlinks into prepared/; files.json names the
+    real file behind each, so both the boot and the application stage what
+    the plan points at.
+    """
+    export = tree/'inputs/usecases/case1'/config['bound_arm']/'package/export'
+    return {'candidate/'+name: Path(source)
+            for name, source in json.loads((export/'files.json').read_text()).items()}
+
+
 def run_arm(tree, raw, arm, boots):
     from tools.kvm_guest import guest
     config = json.loads((HERE/'config.json').read_text())
-    binary = workload(raw)
+    kind = ARMS[arm].get('workload', 'maps')
+    binary = workload(raw, kind)
     script = launch(arm)
     rows = []
     for index in range(boots):
         folder = raw/arm/('boot-%02d' % index)
         folder.mkdir(parents=True, exist_ok=True)
         (folder/'launch.sh').write_text(script)
-        files = {'workload': binary,
+        files = {'workload-'+kind: binary,
                  'image-link': LOADER}
-        package = (tree/'inputs/usecases/case1'/config['bound_arm']
-                   /'package/export')
-        for path in package.parent.iterdir():
-            if path.is_file():
-                files['candidate/'+path.name] = path.resolve()
+        files.update(staged_files(tree, config))
         guest(folder, folder/'run', tree/'inputs/native.bzImage', files, script,
               'case1', kernel_args='pti=off', retire_staging=True,
               staging_root=Path('/var/tmp/case1-staging')/arm/('boot-%02d' % index))
         rows.append(read_boot(folder))
+    return rows
+
+
+def middle(values):
+    """The median of already-ordered values."""
+    half = len(values)//2
+    return (values[half] if len(values) % 2 else
+            (values[half-1] + values[half]) / 2)
+
+
+def quarter(values):
+    """Median and the interquartile range of one arm's numbers.
+
+    The halves exclude the median when the count is odd, so no boot is
+    counted twice and no boundary is invented.
+    """
+    ordered = sorted(values)
+    half = len(ordered)//2
+    low = ordered[:half]
+    high = ordered[half + len(ordered) % 2:]
+    return middle(ordered), middle(low), middle(high)
+
+
+def summarize(raw):
+    """One row per arm from claim.csv, and the case's verdict from its arms."""
+    rows = list(csv.DictReader((raw/'claim.csv').open()))
+    arms = []
+    for arm in dict.fromkeys(row['arm'] for row in rows):
+        mine = [row for row in rows if row['arm'] == arm]
+        peer = [float(row['peer_ns_per_operation']) for row in mine
+                if row['peer_ns_per_operation']]
+        selected = [float(row['selected_ns_per_operation']) for row in mine
+                    if row['selected_ns_per_operation']]
+        median, low, high = quarter(peer)
+        arms.append(dict(
+            arm=arm, boots=len(mine),
+            machine_value=mine[0]['mmap_min_addr'],
+            peer_low_ok=','.join(row['peer_low_ok'] for row in mine),
+            selected_low_ok=','.join(row['selected_low_ok'] for row in mine),
+            peer_uid=','.join(sorted({row['peer_uid'] for row in mine})),
+            peer_ns_median='%.1f' % median,
+            peer_ns_iqr='%.1f-%.1f' % (low, high),
+            selected_ns_median='%.1f' % quarter(selected)[0]))
+    with (raw/'arms.csv').open('w', newline='') as stream:
+        writer = csv.DictWriter(stream, list(arms[0]), lineterminator=chr(10))
+        writer.writeheader()
+        writer.writerows(arms)
+    return arms
+
+
+def application(tree, raw, arms, label=None):
+    """The case's claim on the ROS 2 dataflow, one boot per arm.
+
+    The controller manager runs under the published rule (the bound arm) or as
+    the image runs it (the machine arm); everything else in the dataflow, the
+    payload and the report are the existing ROS 2 case's.
+
+    Each invocation writes its own folder, `<raw>/application/<label>/<arm>`,
+    the way the realtime case gives every run its own `pilot-native`. Nothing
+    is ever unlinked: an earlier run is raw data and stays where it is.
+    """
+    label = label or time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())
+    from experiments.perf.realtime import run as realtime
+    applications = Path('/workspaces/store/apps/static')
+    config = json.loads((HERE/'config.json').read_text())
+    staged = staged_files(tree, config)
+    rows = []
+    for arm in arms:
+        folder = raw/'application'/label/arm
+        bind = None
+        if ARMS[arm]['bind']:
+            bind = dict(loader='/image-link',
+                        plan='/candidate/image.tsv',
+                        files=dict(staged, **{'image-link': LOADER}))
+        # The dataflow's own settings, from its config: the vCPUs it pins and
+        # the warm-up it stages. Only the manager's binding differs here.
+        settings = json.loads((ROOT/'experiments/perf/realtime/config.json').read_text())
+        # A rule adds a published body to one node's calls; the dataflow's own
+        # 90 s deadline is kept for the machine arm and raised for the bound one
+        # so a slow first start reports its log instead of being cut off.
+        settings['timeout_seconds'] = 90 if not bind else 240
+        # The guest boots at loglevel=3, which suppresses WARN; a later
+        # argument wins, so this makes a refcount warning's stack visible.
+        if ARMS[arm].get('loglevel'):
+            settings['kernel_args'] = 'loglevel=4'
+        metrics = realtime.collect_ros2(tree, applications, folder, 'native', settings,
+                                        bind=bind)
+        receipt = folder/'run'/'case1'/'publication.json.gz'
+        metrics['publication'] = (json.loads(gzip.decompress(receipt.read_bytes()))
+                                   if receipt.is_file() else None)
+        metrics['arm'] = arm
+        rows.append(metrics)
+        print(json.dumps({k: metrics[k] for k in ('arm', 'statuses', 'controllers',
+               'reported_joint_state_rates_hz', 'max_logged_overrun_loop_ms')}))
+    (raw/'application'/label/'arms.json').write_text(json.dumps(rows, indent=2)+'\n')
     return rows
 
 
@@ -246,7 +415,9 @@ def main():
     parser.add_argument('--raw', type=Path, required=True)
     parser.add_argument('--boots', type=int, default=1)
     parser.add_argument('--arms', default='machine-off,process-on')
-    parser.add_argument('phase', nargs='?', default='run', choices=('codegen', 'run'))
+    parser.add_argument('--label', help='the run folder; default is the UTC time')
+    parser.add_argument('phase', nargs='?', default='run',
+                        choices=('codegen', 'run', 'summarize', 'application'))
     args = parser.parse_args()
     tree, raw = args.tree.resolve(), args.raw.resolve()
     arms = args.arms.split(',')
@@ -254,13 +425,29 @@ def main():
     if args.phase == 'codegen':
         codegen(tree, raw, arms)
         return
+    if args.phase == 'application':
+        application(tree, raw, arms, args.label)
+        return
+    if args.phase == 'summarize':
+        for arm in summarize(raw):
+            print(json.dumps(arm), flush=True)
+        return
     rows = [row for arm in arms for row in run_arm(tree, raw, arm, args.boots)]
     for row in rows:
         print(json.dumps(row), flush=True)
+    # Arms are run in batches (a boot takes minutes), so a batch replaces its
+    # own arms' rows and keeps every other arm's. A workload that prints a
+    # different row kind adds columns, and the schema is the union.
+    keep = []
+    if (raw/'claim.csv').exists():
+        keep = [row for row in csv.DictReader((raw/'claim.csv').open())
+                if row['arm'] not in set(arms)]
+    merged = keep + rows
+    fields = list(dict.fromkeys(key for row in merged for key in row))
     with (raw/'claim.csv').open('w', newline='') as stream:
-        writer = csv.DictWriter(stream, list(rows[0]), lineterminator=chr(10))
+        writer = csv.DictWriter(stream, fields, lineterminator=chr(10))
         writer.writeheader()
-        writer.writerows(rows)
+        writer.writerows(merged)
 
 
 if __name__ == '__main__':

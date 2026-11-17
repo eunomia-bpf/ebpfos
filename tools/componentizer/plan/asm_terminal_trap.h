@@ -41,8 +41,9 @@ inline void retainHardwareEntries(CallInst &call,ArrayRef<StringRef> entries) {
 }
 inline void emitTerminalTrap(IRBuilder<> &builder,unsigned descriptor) {
   component_link::closeCompilerRcuBeforeTerminal(builder);
-  auto *call=cast<CallInst>(koperation_data::emitKoperation(builder,descriptor,
-      descriptor,{},64,true));
+  Value *result=koperation_data::emitKoperation(builder,descriptor,
+      descriptor,{},64,true);
+  auto *call=ebpfos::koperationOperation(result);
   call->addFnAttr(Attribute::NoReturn);
   retainHardwareEntries(*call,{"asm_exc_invalid_op","exc_invalid_op"});
 }

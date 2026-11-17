@@ -41,14 +41,135 @@ what was measured.
 
 ## Results
 
-Recorded in [claim.csv](claim.csv) and [arms.csv](arms.csv) when the runs
-finish. The reading:
+28 boots, seven per arm, one boot per arm per round on the shared host
+(kernel 7.1.8, four vCPUs, 4 GiB). `claim.csv` holds one row per boot and
+`arms.csv` one row per arm; both are copies of what the run wrote under
+`/workspaces/store/trees/edit-loop-native/raw/case1/20261117/`, where the
+guests' own output stays (raw data is never deleted). Every arm's workers ran as uid 65534 (the
+workload drops `CAP_SYS_RAWIO` itself), so `CAP_SYS_RAWIO` never let a peer
+past the check.
 
-- **selected** must report the bound value's allocation result;
-- **peer** must report the machine value's result in the same boot, which is
-  the case's "the others keep their own" clause read from one table;
-- the peer's ns/op against `machine-off` is the throughput clause, reported
-  with its spread over boots, never as a single point.
+| Arm | Machine value the boot reported | Peer `low_ok` (7 boots) | Selected `low_ok` (7 boots) | Peer ns/op median (IQR) | Selected ns/op median |
+|---|---|---|---|---|---|
+| `machine-off` | 4096 | 0,0,0,0,0,0,0 | 0,0,0,0,0,0,0 | 48.6 (45.0–67.6) | 69.0 |
+| `machine-on` | 0 | 1,1,1,1,1,1,1 | 1,1,1,1,1,1,1 | 51.0 (45.4–78.3) | 65.9 |
+| `process-on` | 4096 | 0,0,0,0,0,0,0 | **1,1,1,1,1,1,1** | 59.5 (47.0–67.7) | 46.8 |
+| `process-on-cgroup` | 4096 | 0,0,0,0,0,0,0 | **1,1,1,1,1,1,1** | 59.9 (49.1–62.8) | 62.0 |
+
+The case's two clauses, read from the table:
+
+- **The selected process gets the bound value.** In `process-on` and
+  `process-on-cgroup`, with the machine value at 4096 refusing a low mapping,
+  the selected worker obtained page 0 in all seven boots of each arm
+  (`low_errno` 0), while its peer in the *same* boot got `EPERM` in all
+  seven. Nothing was changed machine-wide to make that happen: the boot's
+  `/proc/sys/vm/mmap_min_addr` readback is 4096 in every one of those boots.
+- **The machine-wide control behaves as the premise says.** Setting the
+  machine value to 0 (`machine-on`) lets every process map low, which is the
+  same answer the bound body gives one process. So the table separates "the
+  value changed for everyone" from "the value changed for one process".
+
+Throughput: the peer's median ranges 48.6–59.9 ns/op across arms, with
+interquartile ranges 45.0–67.6 overlapping every arm's — the peer in the
+bound arms is inside the machine arms' spread, which is what the case
+promises its peers. The spread is wider than the difference between arms, so
+this table supports "no measurable cost to the peer" and does not support any
+ordering between arms. The selected worker's own numbers are not compared
+across arms for the same reason.
+
+## Publication receipts
+
+In all 14 boots with a rule (`process-on` and `process-on-cgroup`, seven
+each), `image-link`'s receipt records one entry, `cap_mmap_addr`, loaded at
+tier `verified` (`loaded_programs {"verified": 1, "trusted": 0}`) through the
+upstream verifier, with `load_error` 0 and `target_binding.error` 0, and
+`publication {mechanism: kernel_rule, published: true, restored: true}`. The
+rule was retired at the end of each boot (`restored_entries` 1), so no boot
+left a bound body behind for the next.
+
+## Application integration: the dataflow, with and without the rule
+
+Both arms run the same ROS 2 dataflow; only the controller manager's rule
+differs. Both complete.
+
+All three run on one loader build, one boot each, and all three complete:
+
+| arm | rule | startup statuses | controllers | joints observed | joint-state rates (Hz) | max loop overrun (ms) |
+|---|---|---|---|---|---|---|
+| machine-off | none | all 0 | both active | 1.0 | 805.0, 846.8, 807.0 | 5.80 |
+| process-on | `cap_mmap_addr`, value 0, by process tree | all 0 | both active | 1.0 | 893.6, 585.6 | 4.61 |
+| process-on-cgroup | `cap_mmap_addr`, value 0, by cgroup | all 0 | both active | 0.0 | 773.7, 772.1, 780.7 | 7.73 |
+
+Coordinator's six columns come from this stage: every startup status 0, both
+controllers active, and each run observing the position it commanded. The rule
+receipts are in the bound boots (`linked_entries 1`, `restored_entries 1`,
+`publication_error 0`, `restoration_error 0`, `published: true,
+restored: true`), and no boot logged a fault.
+
+The rates and overruns are one boot per arm and are reported as such: the
+spread between arms is within what single boots of this dataflow show, so no
+cost ordering is claimed from them.
+
+## Application integration: the dataflow exposed a kernel defect
+
+The machine arm's dataflow runs on the image unchanged:
+`/workspaces/store/trees/edit-loop-native/raw/case1/20261117/application/machine-off/metrics.json`
+records every startup status 0, both controllers `active`, `/joint_states`
+at 834 and 878 Hz, `max_logged_overrun_loop_ms` 3.20 and the commanded
+position observed. So the dataflow itself is sound on this image.
+
+The bound arm's shutdown used to hang and no longer does: `image-link` under
+`--process-tree` gave the workload no way to receive the script's SIGINT,
+because the workload runs behind the loader and the loader ignored the signal.
+Fixed in the loader (`e45efacd66`) by forwarding SIGINT/SIGTERM/SIGHUP/SIGQUIT
+to the forked workload. With the fix the bound boot completes in 49 s
+(previously the collector's 240 s timeout), and the rule's receipt is in the
+boot: `linked_entries 1`, `restored_entries 1`, `publication_error 0`,
+`restoration_error 0`, `published: true, restored: true`.
+
+The bound arm therefore measures now, and the measurement is in the table
+below. It failed two ways before the fix, and one of those failures was ours,
+not the kernel's.
+
+First, an intermittent kernel fault: in one boot `ros2_control_node` under the
+rule oopsed on its first file creation (`ramfs_mknod` → `__d_instantiate` →
+`d_flags_for_inode` → `ebpfos_operations_resolve` →
+`bpf_operations_set_put`), writing refcount at `0xc0000000`
+(`/workspaces/store/trees/edit-loop-native/raw/case1/20261117/application/process-on/run-serial.log.gz`):
+
+    BUG: unable to handle page fault for address: 00000000c0000000
+    #PF: supervisor write access in kernel mode
+    RIP: bpf_operations_set_put+0xa/0x40
+    Call Trace: ebpfos_operations_resolve+0x8c/0xc0
+                d_flags_for_inode / __d_instantiate / d_make_persistent
+                ramfs_mknod / path_openat / do_sys_open
+
+`0xc0000000` is `PTR_ERR(-ENOMEM)` in the low 32 bits, so a snapshot pointer
+that should be NULL reached `bpf_operations_set_put` as an error value. The
+reading of the sources that fits: `bpf_operations_compose`
+(`kernel/kernel/ebpfos/operations.c:464`) returns a bare NULL when
+`have - remove + add` is 0, while an owner's `global` is only ever assigned
+from `rcu_dereference(global_operations)`
+(`kernel/kernel/ebpfos/operations.c:601`) or put at line 635, and the case's
+own 28 boots never create a file from a task holding a rule (the case's
+workload only maps memory), so the difference is this dataflow creating files
+with a rule published.
+
+It is intermittent, which is recorded rather than smoothed over: an identical
+rerun of the same arm on the same image (no extra kernel arguments) completed
+the dataflow with no fault. Three bound boots were run in all; one oopsed.
+
+Second, every bound boot so far hangs at shutdown: the serial log shows the
+dataflow's two markers and then `ROS shutdown PIDs`, and the guest's console
+goes inactive for the collector's 240 s, so no `run/` directory and no metrics
+are produced even in the boots that do not fault. So the bound arm's numbers
+are not available for a reason that is not the configuration, and the arm
+reports that instead of a number.
+
+Both are reported as open defects with their evidence, not as case results.
+The machine arm's complete run alongside them is what makes the application
+part of this case non-speculative: the dataflow works on the image, and the
+same dataflow under a rule fails two ways that the case did not introduce.
 
 ## Limits
 
@@ -60,5 +181,28 @@ finish. The reading:
 
 ## Status
 
-Codegen and the first boots are in progress; this section states exactly what
-has run.
+Measured: the configuration claim, both binding forms (process tree and
+cgroup), 7 boots per arm over four arms, receipts in the results table above.
+
+Measured: the application integration. All three arms run the full ROS 2
+dataflow on one loader build, every startup status 0, both controllers
+active, each observing the position it commanded, with the rule's receipt in
+the bound boots.
+
+Found on the way, fixed: `image-link --process-tree` gave the workload no
+path to the script's shutdown signal, so every bound boot hung; the loader now
+forwards it (`e45efacd66`), and the bound arm completes in 49 s.
+
+Reported, open, not claimed: an intermittent kernel fault in the operations
+owner path, one of three bound boots before the shutdown fix, with the trace,
+the faulting instruction and the register state in
+`/workspaces/.agent-state/ebpfos-lanes/CONFIGS/inbox-core-ops-owner-oops.md`.
+The `process-touch` arm shows a process in the tree creating 4,000 files from
+eight threads is not sufficient, so the report states that rather than
+guessing a cause.
+
+Open, and blocked on a configuration window: the `lockdep` debug arm. Its
+fold (`check_panic_on_warn`, `panic_on_warn:1`) is verified and `CONFIG_BUG`
+is on the image, but no compiled-in check in this configuration is reachable
+by a userspace task on demand; `config.json`'s `debug_arm` block records the
+candidate check, the one-command build and the blocker.

@@ -138,12 +138,39 @@ instruction:
 
 ## The debug arm
 
-A second arm binds the `lockdep` check to one process. `CONFIG_DEBUG_LOCK_ALLOC`
-is set and `__mutex_lock_common` (`kernel/locking/mutex.c:623`) is in the
-prepared set with its `might_sleep()` and `lock_acquired()` path. The switch
-`debug_locks` is a plain `__read_mostly int`, so it folds the same way, and
-the arm shows two things at once: only the inspected process pays the check's
-cost, and the violation is reported without restarting the machine.
+A second arm binds a debug check to one process. The intended switch was
+`debug_locks` (the lockdep switch `lockdep_enabled()` reads,
+`kernel/locking/lockdep.c:118`).
+
+Checked against the image, this arm cannot run on the current build:
+
+- `kernel.config` (rung 04-isolation) has `# CONFIG_DEBUG_LOCK_ALLOC is not
+  set`, `# CONFIG_DEBUG_MUTEXES is not set`, `# CONFIG_DEBUG_LIST is not set`,
+  `# CONFIG_PAGE_POISONING is not set`, `# CONFIG_KFENCE is not set`,
+  `# CONFIG_DEBUG_ATOMIC_SLEEP is not set`, `# CONFIG_FAULT_INJECTION` absent.
+  So the mutex path carries no compiled-in check to enable: `MUTEX_WARN_ON`
+  (`kernel/locking/mutex.c:159`, `lock->magic != lock`) is inside
+  `#ifdef CONFIG_DEBUG_MUTEXES`.
+- Folding `debug_locks` into `__mutex_lock`'s chain with
+  `--constant-global=debug_locks:1` is accepted (`ASSUMED_GLOBAL debug_locks
+  1`) and does change the body, but only at `debug_locks_off()`'s own
+  definition: the chain's two calls are from `switch_mm_irqs_off` and
+  `vpanic`, neither of which is a per-process cost the case can measure.
+- `might_sleep()` does not read `debug_locks` at all (`__might_resched`,
+  `kernel/sched/core.c:9156`, is gated by `CONFIG_DEBUG_ATOMIC_SLEEP`).
+
+What the arm needs, therefore, is a build with one of those options on and a
+rebuilt `native.vmlinux` — a `kernel.config` change, which replaces the one
+image every other lane is measuring until the 2026-11-20 12:00 freeze. The
+arm runs after the freeze; it is recorded as open, not claimed.
+
+The arm's design once the build has the check: the same two shells and
+`--process-tree` as `process-on`, the body folding the check's switch to
+"on", and a workload that raises the check deliberately. `panic_on_warn`
+(`kernel/panic.c:64`, a plain `__read_mostly int`, folded into `__warn`'s
+chain) gives the arm its reading: under the bound body the selected
+process's warning is fatal for the guest, while the machine-value arm only
+logs the same warning.
 
 ## Application integration
 
