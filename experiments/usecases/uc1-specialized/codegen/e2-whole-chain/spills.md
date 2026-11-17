@@ -89,3 +89,16 @@ states the cohort-specific threshold.
 `TREE/units/0_16681/` stage bitcodes and `units/optimize.recipe.json`;
 `stackuse.json` for both chains; `units/codegen.recipe.json` for the backend
 flags (`-mtriple=bpf -mcpu=v4`).
+
+## Stack counter qualification, November 17
+
+The historical frame-store/load counters count explicit MOV accesses through
+frame/stack bases; Native PUSH/POP and the compiled LEAVE frame-pointer pop
+were outside those counters. They cannot be read as total stack memory
+traffic or allocator-only spill counts. The same diagnostic now retains
+those separate instruction forms. On the current fourteen-body fork subset,
+tracked stores are 81 Native / 124 compiled and tracked loads 133 / 220,
+whereas explicit MOV stores alone are 22 / 109 and loads 74 / 205.
+This newer static subset does not recompute the older read-chain observation
+or explain a measured fraction of its latency. Per-definition data and limits
+are in [the performance analysis](../../../../perf/attribution/analysis.md).

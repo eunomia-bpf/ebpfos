@@ -1845,3 +1845,42 @@ test node. It proves the focused emission/load/execute behavior; another
 full-image boot is still needed before performance pairs or the composed
 case study can use the repaired image. Historical timing rows are unchanged.
 Raw step and guest paths are retained in source-model-results.csv.
+
+### Comparable stack instruction accounting on the restored pair
+
+The existing stack-use diagnostic counted MOV accesses through frame/stack
+bases but omitted PUSH/POP. Native vfs_read saves five registers with PUSH,
+while the compiled prologue uses one PUSH plus explicit frame-slot stores.
+Consequently a difference in frame_stores is not an allocator-only spill
+count or the full stack-memory difference. Historical counters keep their
+original meanings and values. The diagnostic now additionally records
+PUSH, POP, and LEAVE's frame-pointer pop; CALL/RET effects remain separate.
+No workload, six-number definition, compiler/JIT or measured image is changed.
+
+Read-only job 1304 completes in one second; its initial output exposed the
+LEAVE omission. The corrected read-only job 1305 also completes in one
+second on the same installed Native/image pair. The existing fourteen-body
+fork diagnostic gives:
+
+| Static instruction forms | Native | Compiled |
+| --- | ---: | ---: |
+| Explicit frame-slot MOV stores | 22 | 109 |
+| Explicit frame-slot MOV loads | 74 | 205 |
+| PUSH | 59 | 15 |
+| POP | 59 | 1 |
+| LEAVE | 0 | 14 |
+| Tracked stores, including PUSH | 81 | 124 |
+| Tracked loads, including POP/LEAVE | 133 | 220 |
+
+Thus this current subset's tracked store difference is 43 and load
+difference 87, rather than treating the raw MOV differences 87/131 as
+allocator spills. Other memory addressing forms are outside these counters.
+This is static per-definition accounting over the existing bounded fork
+subset, not dynamic frequency, complete call closure, a measured contribution
+to latency, or a new read-chain result. Native and compiled instruction
+counts are 2287/3594; that difference likewise supplies no causal timing split.
+Two light diagnostics briefly overlap paired reader 1301; both finish in one
+second, with no guest, build or image write. Full timing samples stay present.
+The per-definition extract is stack-traffic-20261117.csv; raw final JSON is
+under attribution/20261117-stack-save-leave/stack-traffic. Original initial
+output remains under attribution/20261117-stack-save-accounting.
