@@ -3218,3 +3218,22 @@ Operation controls remain under raw/koperation-register-contract with
 20261117-pure-zero-count-rebound. source-model-results.csv retains every
 attempt. No frozen design, paper number, workload setting or six-number
 definition changes.
+
+Final affected-unit proof 1442 completes successfully in 537 seconds at
+17:01:06 UTC, actual ace8ba4d97 / kernel 4e83a3af00. The subset and full
+restoration links both return zero. Each installed image is compared against
+Native in two real KVM boots with six deterministic workload modes; all
+outputs agree in both phases. This adds twenty-four image/mode rows to the
+existing boot CSV, not a claim that every changed function was individually
+engaged. One preceding export guest gives five guests in the proof job.
+The provider-import make first refreshes the shared Source extraction after
+the extractor tool rebuild, explaining the longer preparation. It remains
+parallel in the one persistent tree; no extra Source/build/base is created.
+
+The restored full manifest retains its existing compiled objects. This is
+not a full export of every definition with the new compiler, and the relink's
+new installation time does not relabel the earlier measured 1402 pair.
+The same Native base remains installed. No full-image timing replay is
+justified by the neutral static result; final clean-commit confirmation
+remains the freeze run. The pending status above is superseded by this
+actual completed proof. All intermediate failed/neutral attempts stay raw.
