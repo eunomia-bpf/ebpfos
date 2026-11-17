@@ -2359,3 +2359,37 @@ The compiler's affected-unit boot requirement is now met; a final existing
 47-definition MIR comparison follows its producer to check code-shape
 stability. Paired performance numbers and their source cohorts remain as
 previously published.
+
+
+Job 1347 completes that existing body diagnostic in 157 seconds, including
+incremental shared-tool refresh. Requested revision a56d8b539e is contained
+in actual pipeline revision 59df9dfe33, kernel c6acd9425e. It waits for
+1342's canonical unit production, then emits the same 47 prior read/fork
+definitions in the three existing modes, all 141 attempts completing.
+Against job 1321's retained default-on result, every one of the 47
+source-ABI pre-allocation inputs is identical, and every normalized
+post-allocation MIR body is identical too. The existing normalizer drops
+debug records/locations while retaining operands, CFG and memory operands;
+this is an instruction/allocation-shape comparison, not final ELF identity.
+
+Both source-ABI cohorts retain 165 frame stores, 248 frame loads, 59
+allocator-introduced frame objects, 90 stores and 239 loads to those new
+objects. The hint-disabled control also retains 165/248; the debug-stripped
+reserved-register control has different source contracts and is not used
+as an isolated allocator improvement. Static accesses include locals and
+lack dynamic-frequency weighting. The 94 before/after rows are in
+[source-facts-body-effects-20261117.csv](source-facts-body-effects-20261117.csv),
+with full MIR under TREE/raw/attribution/20261117-source-facts-body-effects
+and retained reference 20261117-symbolic-default. Thus these actual
+source-contract repairs supply no demonstrated static spill reduction or
+paired timing gain. The earlier iov_iter_zero address-hint gain remains a
+separate result; its initialized-pread limitation still applies.
+
+All own checks through 1347 are complete, and the affected-unit subset and
+restored-full boot proof have passed. No new full export or unchanged timing
+rerun is warranted for this neutral body result. Current ten-pair costs
+remain fork 1.135946, exec 1.150825 and key-value 1.046170 against Native,
+with the earlier cohort's ranges and instrumentation. Positive valid
+specialization still has to cross its own Native threshold. The source
+contract mechanism is tested; the mutable namespace bound, original process
+verification budget and real-time kernel-path attribution remain open.
