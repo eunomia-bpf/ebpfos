@@ -152,6 +152,22 @@ __attribute__((noinline)) unsigned long percpu(void) {
                  work/'direct-program.bc', '-o', work/(label+'.o')],
                 out/(label+'.log.gz'), label=label)
             labels.append(label)
+        run([*flags, '-DBIT_COUNT_MIN_SIZE', '-emit-llvm', '-c', fixture,
+             '-o', work/'minsize-source.bc'], out/'minsize-source.log.gz', label='minsize-source')
+        run(['opt-18', '-load-pass-plugin='+str(lowering), '-passes=p-x86-lower,verify',
+             work/'minsize-source.bc', '-o', work/'minsize-lowered.bc'],
+            out/'minsize-lower.log.gz', label='minsize-lower')
+        run(['llvm-link-18',work/'minsize-lowered.bc',work/'entry.bc','-o',work/'minsize-program.bc'],
+            out/'minsize-link.log.gz',label='minsize-link')
+        run(['opt-18','-load-pass-plugin='+str(preparation),'-passes=ebpfos-component-elf,verify',
+             work/'minsize-program.bc','-o',work/'minsize-runtime-program.bc'],
+            out/'minsize-runtime-prepare.log.gz',label='minsize-runtime-prepare')
+        for cpu in ['v3','v4']:
+            label='minsize-'+cpu
+            run([args.codegen.resolve(),'-mcpu='+cpu,'-stack-size-section',
+                 work/'minsize-runtime-program.bc','-o',work/(label+'.o')],
+                out/(label+'.log.gz'),label=label)
+            labels.append(label)
     run([*flags, '-c', here / 'bit_count_fixture.c', '-o', work / 'native.o'], out / ('native' + '.log.gz'), label='native')
     run(['clang++-18', '-O2', '-static', toolchain.path('guest-tools-componentizer-whole_kernel-bit_count_driver.o'), work / 'native.o', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'], out / ('driver' + '.log.gz'), label='driver')
     guest(work / 'guest', out, args.image.resolve(),

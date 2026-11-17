@@ -7,10 +7,10 @@
 #include <vector>
 int main(int argc,char **argv)
 {
- if(argc!=4 && argc!=6)return 2;
+ if(argc!=4 && argc!=6 && argc!=8)return 2;
  puts("cpu,comparisons,errors,tier,static_fallbacks");
  for(unsigned arm=0;arm<unsigned(argc-2);++arm) {
-  std::string label=(arm<2?"v":"direct-v")+std::to_string(3+arm%2);
+  std::string label=(arm<2?"v":arm<4?"direct-v":"minsize-v")+std::to_string(3+arm%2);
   auto *object=bpf_object__open_file(argv[arm+1],nullptr);
   if(libbpf_get_error(object))return 3;
   auto *program=bpf_object__find_program_by_name(object,"bit_counts");

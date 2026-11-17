@@ -1,5 +1,10 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "bit_count_fixture.h"
+#ifdef BIT_COUNT_MIN_SIZE
+#define SIGNED_SIZE __attribute__((minsize))
+#else
+#define SIGNED_SIZE
+#endif
 static volatile struct count_state { unsigned long bias; } count_state;
 __attribute__((noinline)) unsigned int clz32_zero(unsigned int x)
 { return x?__builtin_clz(x):32; }
@@ -27,11 +32,11 @@ __attribute__((noinline)) unsigned int div32_7(unsigned int x)
 { return x/7; }
 __attribute__((noinline)) unsigned int div32_high(unsigned int x)
 { return x/0x80000001U; }
-__attribute__((noinline)) unsigned int sdiv32_5(unsigned int x)
+__attribute__((noinline)) SIGNED_SIZE unsigned int sdiv32_5(unsigned int x)
 { return (int)x/5; }
-__attribute__((noinline)) unsigned int sdiv32_neg7(unsigned int x)
+__attribute__((noinline)) SIGNED_SIZE unsigned int sdiv32_neg7(unsigned int x)
 { return (int)x/-7; }
 __attribute__((noinline)) unsigned int rem32_5(unsigned int x)
 { return x%5; }
-__attribute__((noinline)) unsigned int srem32_5(unsigned int x)
+__attribute__((noinline)) SIGNED_SIZE unsigned int srem32_5(unsigned int x)
 { return (int)x%5; }

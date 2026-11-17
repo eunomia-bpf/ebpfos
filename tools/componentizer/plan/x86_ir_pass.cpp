@@ -1407,7 +1407,8 @@ struct Lower : PassInfoMixin<Lower> {
     }
     // Preserve signed i32 constants for the shared backend's reciprocal
     // expansion. Keep the magnitude fallback for other widths and variable
-    // divisors, including targets without signed hardware division.
+    // divisors, including targets without signed hardware division. MinSize
+    // can retain hardware DIV despite the cost policy, so keep its fallback.
     for (Function &F : M)
       for (BasicBlock &B : F)
         for (Instruction &I : make_early_inc_range(B)) {
@@ -1418,7 +1419,7 @@ struct Lower : PassInfoMixin<Lower> {
           auto *type = dyn_cast<IntegerType>(operation->getType());
           if (!type || type->getBitWidth() > 64 || type->getBitWidth() < 2)
             continue;
-          if (type->getBitWidth() == 32)
+          if (type->getBitWidth() == 32 && !F.hasMinSize())
             if (auto *divisor = dyn_cast<ConstantInt>(operation->getOperand(1));
                 divisor && !divisor->isZero())
               continue;
