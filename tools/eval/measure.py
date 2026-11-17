@@ -381,6 +381,11 @@ def summary_rows(rows, status):
             # An image-path run is exactly that case: every body is loaded with
             # BPF_F_TRUSTED_KERNEL for its JIT image (adb50cbd57, 3c41e3499a).
             return ''
+        if key == 'verified':
+            # Count observed acceptances even when other definitions have no
+            # verdict. Their blank cells and unknown tiers remain unchanged;
+            # a failed batch cannot erase completed normal-load evidence.
+            return sum(r[key] or 0 for r in rows)
         return sum(r[key] for r in rows) if rows and all(r[key] != '' for r in rows) else ''
     result = [dict(metric='definitions', cause='', value=len(rows) if rows else '', status=status)]
     for metric, column in [('compiled', 'compiled'), ('running_ebpf_from_boot', 'running_ebpf'),

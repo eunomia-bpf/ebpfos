@@ -219,6 +219,14 @@ class Measurement(unittest.TestCase):
             totals={r['metric']:r['value'] for r in measure.summary_rows(observed,'passed')}
             self.assertEqual(totals['verified'],1)
             self.assertEqual([totals[k] for k in ('running_ebpf_from_boot','native','live_replaceable')],['','',''])
+            missing=list(measure.definition_rows([dict(id='missing',function='missing')],
+                         {},[],{},admitted=True))
+            self.assertEqual(missing[0]['verified'],'')
+            partial={r['metric']:r['value'] for r in measure.summary_rows(observed+missing,'passed')}
+            self.assertEqual(partial['verified'],1)
+            self.assertEqual([partial[k] for k in ('compiled','running_ebpf_from_boot','native')],['','',''])
+            absent={r['metric']:r['value'] for r in measure.summary_rows(missing,'passed')}
+            self.assertEqual(absent['verified'],'')
             from tools.eval.refusals import refusal_histogram
             histogram,_=refusal_histogram(p,p/'histogram.csv',{'trusted'},census=p)
             self.assertEqual(sum(r['definitions'] for r in histogram),1)
