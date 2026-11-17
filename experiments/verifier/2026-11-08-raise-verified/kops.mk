@@ -595,3 +595,17 @@ kops-export-recovery:
 	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
 	  --tree $(T) --cohort $(or $(KOPS_COHORT),$(T)/inputs/export/receipt.json) --baseline $(KOPS_BASELINE) \
 	  --output $(RAW)/kops-export-recovery-$(KOPS_RUN)
+
+# Replay chosen entries of a retained census batch against the image the tree
+# holds now, so a verifier repair is measured on the definitions it touches in
+# minutes instead of by a whole census. The plan, files and command come from
+# the retained batch; nothing is written into the census. KOPS_FAMILY_DIAGNOSTIC
+# narrows the plan to the entries whose retained diagnostic starts with it.
+.PHONY: verified-replay
+verified-replay:
+	PYTHONPATH=$(CURDIR) $(PYTHON) -m tools.aot.replay_batch \
+	  --census $(KOPS_BASELINE) --diagnostic $(KOPS_FAMILY_DIAGNOSTIC) \
+	  $(if $(KOPS_REPLAY_BATCHES),--batches $(KOPS_REPLAY_BATCHES)) \
+	  --memory-mib $(or $(KOPS_MEMORY_MIB),4096) --load-jobs $(or $(KOPS_LOAD_JOBS),2) \
+	  --load-cpu-seconds $(or $(KOPS_LOAD_CPU_SECONDS),60) \
+	  --output $(RAW)/verified-replay-$(KOPS_RUN)
