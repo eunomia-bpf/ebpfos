@@ -50,8 +50,14 @@ def one(tree, out, image, pair, args):
     if args.kernel_args:
         command += ['--kernel-args', args.kernel_args]
     subprocess.run(command, check=True, stdout=subprocess.DEVNULL)
-    rows = list(csv.DictReader((tree/'raw'/('composed-perf-' + out.name)/'composed.csv').open()))
-    return {row['mode']: (float(row['control_ns']), float(row['published_ns'])) for row in rows}
+    # Windows carry one row per pair, arm and mode, so every figure below is a
+    # median of per-pair ratios rather than a ratio of two medians.
+    windows = {}
+    for row in csv.DictReader((tree/'raw'/('composed-perf-' + out.name)/'windows.csv').open()):
+        windows.setdefault(row['mode'], {'control': [], 'published': []})
+        windows[row['mode']][row['arm']].append(float(row['nanoseconds']))
+    return {mode: arms for mode, arms in windows.items()
+            if arms['control'] and arms['published']}
 
 
 def main():
@@ -81,10 +87,14 @@ def main():
             out = raw/f'{index:02d}-{image}'
             out.mkdir(parents=True, exist_ok=True)
             measured[image] = one(tree, out, image, args.pair, args)
-        for mode, (aot_control, aot_published) in measured['aot'].items():
+        for mode, aot in measured['aot'].items():
             if mode not in measured['native']:
                 continue
-            native_control, native_published = measured['native'][mode]
+            native = measured['native'][mode]
+            aot_control = statistics.median(aot['control'])
+            aot_published = statistics.median(aot['published'])
+            native_control = statistics.median(native['control'])
+            native_published = statistics.median(native['published'])
             if not (aot_control and aot_published and native_control and native_published):
                 continue
             # The claim's ratio: the composed system (AOT with four components
@@ -93,12 +103,13 @@ def main():
                 composed_over_native=aot_published/native_control,
                 composition_cost_aot=aot_published/aot_control,
                 composition_cost_native=native_published/native_control,
-                image_cost=aot_control/native_control))
+                image_cost=aot_control/native_control,
+                native_ns=native_control, aot_ns=aot_control))
         rows.append(dict(pair=index, order='-'.join(order),
-                         **{'native_control_' + mode: value[0] for mode, value in measured['native'].items()},
-                         **{'native_published_' + mode: value[1] for mode, value in measured['native'].items()},
-                         **{'aot_control_' + mode: value[0] for mode, value in measured['aot'].items()},
-                         **{'aot_published_' + mode: value[1] for mode, value in measured['aot'].items()}))
+                         **{'native_control_' + mode: round(statistics.median(arms['control']), 1)
+                            for mode, arms in measured['native'].items()},
+                         **{'aot_published_' + mode: round(statistics.median(arms['published']), 1)
+                            for mode, arms in measured['aot'].items()}))
         with (raw/'pairs.csv').open('w', newline='') as stream:
             writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
             writer.writeheader()
@@ -108,7 +119,7 @@ def main():
     for mode, samples in per_mode.items():
         row = dict(mode=mode)
         for key in ('composed_over_native', 'composition_cost_aot',
-                    'composition_cost_native', 'image_cost'):
+                    'composition_cost_native', 'image_cost', 'native_ns', 'aot_ns'):
             values = [sample[key] for sample in samples]
             spread = (statistics.stdev(values)/statistics.mean(values)
                       if len(values) > 1 and statistics.mean(values) else None)
