@@ -2672,3 +2672,56 @@ performance result follows. Isolation configuration costs stay fork 1.135946,
 exec 1.150825 and key-value 1.046170 times Native from the prior ten-pair
 cohort. Positive valid specialization still has to exceed its own Native
 threshold. Paper, story, design, benchmark and coverage definitions are fixed.
+
+
+### Current image fault-recovery records, November 17
+
+The performance brief's remaining 397 probe loads describes an earlier image.
+The earlier body-growth analysis already predicted that independent trusted
+export could change that figure. Before changing another JIT path, job 1378
+uses the existing compare_bodies.py on the current Native and restored full
+producer-1300 AOT images, including the retained CPU feature-bit input and
+bound manifest. It completes in 25 seconds. Raw special-mnemonic differences
+include int3 padding and alternative-instruction effects; those differences
+are diagnostic candidates, not proof that thousands of functions execute
+incorrectly. This run boots nothing and changes no image.
+
+Source 38006d94c6 extends the SAME Image table reader and body comparison to
+retain BPF-specific fault-recovery records separately from other exception
+entries. Stock x86 extable_fixup_types.h defines EX_DATA_TYPE_MASK=0xff and
+EX_TYPE_BPF=7; current x86 bpf_jit_comp.c emits that type for probe/arena
+recovery. The existing parsed relative instruction address assigns each
+record to the same function owner used for other patch tables. The new raw
+bpf-exception-records.csv lists Native and AOT records per existing replacement
+entry; it changes neither emitted code nor any admission or coverage definition.
+No new test node is added for this output-only extension.
+
+Job 1380, requested/actual 38006d94c6 / checkout kernel 3f43929d1d, completes
+the same actual-image diagnostic with the new record output in 36 seconds.
+Every reported entry has zero BPF fault-recovery records. A separate short
+read-only inspection through the existing ELF reader counts type 7 over the
+ENTIRE __ex_table in Native and AOT, including entries without a function
+owner: both totals are zero. This avoids inferring table-wide absence from
+only the replacement rows. The two full-table observations and ELF sizes and
+mtimes are in [body-fault-records-20261117.csv](body-fault-records-20261117.csv).
+Raw full comparison output remains under
+TREE/raw/attribution/20261117-current-image-fault-records/bodies, with its
+prior diagnostic under 20261117-current-image-body-review/bodies. All raw
+special-instruction candidates are retained rather than silently filtered.
+
+A zero BPF recovery-record count is not an instruction count, proof that every
+address-range prelude disappeared, a code-fidelity proof or a timing gain.
+NativeSequence exception records have other types. The actual inputs remain
+the prior boot-proven full image, not a new image built from the current
+checkout's CORE kernel change. The old 397-load figure cannot serve as a
+current-image optimization measurement. Any future JIT change must start
+from actual current bodies and source semantics, without deriving executable
+rewrites from verifier labels. This result adds no kernel build, guest,
+private tree, second base or second image.
+
+Current isolation configuration costs retain their prior ten-pair values:
+fork 1.135946, exec 1.150825 and key-value 1.046170 times Native. Required
+whole-compiled savings still exceed 11.9676%, 13.1058% and 4.4132%; initialized
+64 KiB pread requires more than 2.4087%. Positive valid specialization remains
+short of Native after the demonstrated overhead work. No current speedup is
+claimed from the padding inventory or these fault-record observations.

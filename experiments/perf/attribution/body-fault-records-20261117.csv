@@ -1,0 +1,3 @@
+image,bytes,mtime_ns,bpf_fault_recovery_records,scope,raw
+native,153392552,1794885064770778065,0,entire_x86___ex_table_EX_DATA_TYPE_MASK0xff_EX_TYPE_BPF7,/workspaces/store/trees/edit-loop-native/raw/attribution/20261117-current-image-fault-records/bodies/bpf-exception-records.csv
+aot,177513336,1794907976095764917,0,entire_x86___ex_table_EX_DATA_TYPE_MASK0xff_EX_TYPE_BPF7,/workspaces/store/trees/edit-loop-native/raw/attribution/20261117-current-image-fault-records/bodies/bpf-exception-records.csv
