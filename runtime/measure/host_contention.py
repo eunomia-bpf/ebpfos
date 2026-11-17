@@ -49,10 +49,10 @@ def cpu_counters(text):
             if (row := line.split()) and (row[0] == 'cpu' or row[0][3:].isdigit())}
 
 
-def contention_metrics(output):
+def contention_metrics(output, *, run=None):
     """Keep steal counters and vCPU runqueue delay separate from kernel time."""
     result = dict(scope='guest marker window; visible host process namespace; no outlier exclusion')
-    run = output/'run'
+    run = output/'run' if run is None else run
     if all((run/(name+'.gz')).is_file() for name in ('contention-start.stat', 'contention-end.stat')):
         start, end = (cpu_counters(gzip.decompress((run/(name+'.gz')).read_bytes()).decode()) for name in
                       ('contention-start.stat', 'contention-end.stat'))

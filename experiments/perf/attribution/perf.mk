@@ -214,6 +214,10 @@ perf-pairs:
 	$(PYTHON) experiments/perf/attribution/pairs.py --tree $(T) --run $(PERF_RUN)-fork --pairs 10 --cpus 0-3 $(if $(PERF_PIN_VCPUS),--pin-vcpus,)
 	$(PYTHON) experiments/perf/attribution/syscalls.py --tree $(T) --run $(PERF_RUN)-syscalls --cycles 10 --cpus 0-3 $(if $(PERF_PIN_VCPUS),--pin-vcpus,)
 
+.PHONY: perf-syscall-contention-control
+perf-syscall-contention-control:
+	$(PYTHON) experiments/perf/attribution/syscalls.py --tree $(T) --run $(PERF_RUN)-syscalls --cycles 1 --cpus 0-3 --pin-vcpus
+
 .PHONY: perf-register-pressure
 perf-register-pressure: tools
 	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/stackuse.py --units $(T)/units --entries $(T)/inputs/usecases/specialization/specialized/package/entries.json --codegen $(T)/compiler/bpf-codegen --out $(T)/raw/attribution/$(PERF_RUN)/register-pressure $(if $(PERF_ALLOCATION_VARIANTS),--allocator-variants,) $(if $(PERF_ALLOCATION_ALGORITHMS),--allocation-algorithms,) $(if $(PERF_UNIT_BATCH),--pressure-cohort $(PERF_UNIT_BATCH),)

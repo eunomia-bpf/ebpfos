@@ -22,6 +22,7 @@ import statistics
 import subprocess
 import sys
 import tempfile
+import threading
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -29,6 +30,7 @@ sys.path.insert(0, str(ROOT))
 from tools.kvm_guest import guest  # noqa: E402
 from tools.kvm_guest.memory import pin_vcpus  # noqa: E402
 from experiments.perf.attribution.run import record_inputs  # noqa: E402
+from runtime.measure.host_contention import observe_host, contention_metrics  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 # Iterations per mode: enough that one call is a small part of the whole, few
@@ -78,7 +80,11 @@ set -e
 /bin/busybox mkdir -p /tmp /data
 /bin/busybox mount -t tmpfs none /tmp
 /bin/busybox dd if=/dev/zero of=/tmp/payload bs=64k count=1 2> /dev/null
+/bin/busybox cat /proc/stat > /output/contention-start.stat
+echo PERF_SYSCALL_START > /dev/console
 {loops}
+/bin/busybox cat /proc/stat > /output/contention-end.stat
+echo PERF_SYSCALL_END > /dev/console
 echo done > /output/done
 /bin/busybox dmesg > /output/dmesg
 '''
@@ -188,20 +194,38 @@ def main():
           # affinity, so the whole driver runs pinned and both arms share one CPU
           # set without a wrapper.
           if not args.summarize_only:
+              record_inputs(tree, out, args.cpus, extra=(Path(__file__), bench, kv, body))
               with tempfile.TemporaryDirectory(prefix='perf-pinning-', dir='/var/tmp') as control:
                   qmp = Path(control)/'qmp.sock'
                   pinned = []
+                  started, stop = threading.Event(), threading.Event()
+                  serial = bytearray()
                   def pin(process, data):
-                      if not pinned:
+                      if args.pin_vcpus and not pinned:
                           pinned.extend(pin_vcpus(qmp, sorted(os.sched_getaffinity(0))))
                           (out/'pinning.json').write_text(json.dumps(pinned, indent=2)+'\n')
-                  placement = dict(extra_qemu_args=('-qmp', f'unix:{qmp},server=on,wait=off'),
-                                   on_serial=pin) if args.pin_vcpus else {}
-                  guest(out, out, tree/'inputs'/('native.bzImage' if image == 'native' else 'aot.bzImage'),
-                        {'syscall-bench': bench, 'bench-body': body, 'kv-server': kv,
-                         'low-level': tree/'inputs/workloads/low-level',
-                         'fio': tree/'inputs/workloads/e4/fio', 'fio.job': raw/'fio.job'}, launch, image,
-                        memory_mib=2048, staging_root=raw/'staging', **placement)
+                      serial.extend(data)
+                      if b'PERF_SYSCALL_START' in serial:
+                          started.set()
+                      if b'PERF_SYSCALL_END' in serial:
+                          stop.set()
+                      del serial[:-256]
+                  placement = dict(on_serial=pin)
+                  if args.pin_vcpus:
+                      placement['extra_qemu_args'] = ('-qmp', f'unix:{qmp},server=on,wait=off')
+                  observer = threading.Thread(target=observe_host, args=(out, pinned, started, stop))
+                  observer.start()
+                  try:
+                      guest(out, out, tree/'inputs'/('native.bzImage' if image == 'native' else 'aot.bzImage'),
+                            {'syscall-bench': bench, 'bench-body': body, 'kv-server': kv,
+                             'low-level': tree/'inputs/workloads/low-level',
+                             'fio': tree/'inputs/workloads/e4/fio', 'fio.job': raw/'fio.job'}, launch, image,
+                            memory_mib=2048, staging_root=raw/'staging', **placement)
+                  finally:
+                      stop.set()
+                      observer.join()
+                  (out/'contention.json').write_text(json.dumps(
+                      contention_metrics(out, run=out/image), indent=2)+'\n')
           measured = {}
           if USE_FIO:
               fio = []
