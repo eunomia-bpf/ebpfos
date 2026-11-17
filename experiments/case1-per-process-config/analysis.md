@@ -92,17 +92,23 @@ left a bound body behind for the next.
 Both arms run the same ROS 2 dataflow; only the controller manager's rule
 differs. Both complete.
 
-| arm | rule published | startup statuses | controllers | joints observed | joint-state rate (Hz) | max loop overrun (ms) |
-|---|---|---|---|---|---|---|
-| machine-off | none | all 0 | both active | 0.0 | 834.3, 878.2 | 3.20 |
-| process-on | `cap_mmap_addr`, value 0 | all 0 | both active | 1.0 | 893.6, 585.6 | 4.61 |
+All three run on one loader build, one boot each, and all three complete:
 
-The bound arm's receipt in its own boot: `linked_entries 1`,
-`restored_entries 1`, `publication_error 0`, `restoration_error 0`,
-`published: true, restored: true`. The two runs command different positions
-(0.0 and 1.0) and both observe what they commanded, which is what the stage
-checks; the rates and overruns are single boots each and are reported as such,
-not as a cost comparison.
+| arm | rule | startup statuses | controllers | joints observed | joint-state rates (Hz) | max loop overrun (ms) |
+|---|---|---|---|---|---|---|
+| machine-off | none | all 0 | both active | 1.0 | 805.0, 846.8, 807.0 | 5.80 |
+| process-on | `cap_mmap_addr`, value 0, by process tree | all 0 | both active | 1.0 | 893.6, 585.6 | 4.61 |
+| process-on-cgroup | `cap_mmap_addr`, value 0, by cgroup | all 0 | both active | 0.0 | 773.7, 772.1, 780.7 | 7.73 |
+
+Coordinator's six columns come from this stage: every startup status 0, both
+controllers active, and each run observing the position it commanded. The rule
+receipts are in the bound boots (`linked_entries 1`, `restored_entries 1`,
+`publication_error 0`, `restoration_error 0`, `published: true,
+restored: true`), and no boot logged a fault.
+
+The rates and overruns are one boot per arm and are reported as such: the
+spread between arms is within what single boots of this dataflow show, so no
+cost ordering is claimed from them.
 
 ## Application integration: the dataflow exposed a kernel defect
 
