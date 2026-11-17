@@ -3,7 +3,7 @@ aot,summary,definitions,31697,passed,,,,,,,,,,,,24520.159123139805
 aot,summary,compiled,31697,passed,,,,,,,,,,,,24520.159123139805
 aot,summary,running_ebpf_from_boot,31696,passed,,,,,,,,,,,,24520.159123139805
 aot,summary,verified,0,passed,,,,,,,,,,,,24520.159123139805
-aot,summary,live_replaceable,,passed,,,,,,,,,,,,24520.159123139805
+aot,summary,live_replaceable,1943,passed,,,,,,,,,,,,24520.159123139805
 aot,summary,native,1,passed,,,,,,,,,,,,24520.159123139805
 aot,function,,,passed,BUG_func,BUG_func,/ebpfos/source/arch/x86/kernel/alternative.c,trusted,missing_recorded_diagnostic,,1,1,0,,[Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/raw/measure-live-20261115T175257Z/live/aot/run-command.json.gz'; live command: live exited -15; see /workspaces/store/trees/edit-loop-native/raw/measure-live-20261115T175257Z/live.log,
 aot,function,,,passed,HAS_UNMAPPED_ID,HAS_UNMAPPED_ID,/ebpfos/source/include/linux/fs.h,trusted,missing_recorded_diagnostic,,1,1,0,,[Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/raw/measure-live-20261115T175257Z/live/aot/run-command.json.gz'; live command: live exited -15; see /workspaces/store/trees/edit-loop-native/raw/measure-live-20261115T175257Z/live.log,

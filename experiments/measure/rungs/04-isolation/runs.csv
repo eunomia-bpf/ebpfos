@@ -23,7 +23,7 @@ build-stages,passed,30048,,,,,,4.2026890758425,/workspaces/repository/results/me
 2026-11-15,passed,31685,31685,31683,,,2,20.635399956139736,/workspaces/store/trees/edit-loop-native/raw/measure-20261115T024951Z
 2026-11-15-02,passed,31697,31697,31696,,,1,21.473636584123597,/workspaces/store/trees/edit-loop-native/raw/measure-20261115T144937Z
 2026-11-15-03,passed,31697,31697,31696,,,1,20.238804441061802,/workspaces/store/trees/edit-loop-native/raw/measure-20261115T175218Z
-2026-11-15-04,passed,31697,31697,31696,,,1,24520.159123139805,/workspaces/store/trees/edit-loop-native/raw/measure-live-20261115T175257Z
+2026-11-15-04,passed,31697,31697,31696,,1943,1,24520.159123139805,/workspaces/store/trees/edit-loop-native/raw/measure-live-20261115T175257Z
 2026-11-16,passed,31747,31747,31746,,,1,22.405935175949708,/workspaces/store/trees/edit-loop-native/raw/measure-20261116T023555Z
 2026-11-16-02,passed,31747,31747,31746,,,1,20.117833440890536,/workspaces/store/trees/edit-loop-native/raw/measure-20261116T082849Z
 2026-11-16-03,passed,31747,31747,31746,,,1,20.987136767013,/workspaces/store/trees/edit-loop-native/raw/measure-20261116T115626Z
@@ -31,4 +31,4 @@ build-stages,passed,30048,,,,,,4.2026890758425,/workspaces/repository/results/me
 2026-11-16-05,passed,31747,31747,31746,,,1,1082.6363903868478,/workspaces/store/trees/edit-loop-native/raw/measure-live-20261116T144247Z
 2026-11-16-06,passed,31747,31747,31746,,,1,1103.1284063276835,/workspaces/store/trees/edit-loop-native/raw/measure-live-20261116T154210Z
 2026-11-16-07,passed,31747,31747,31746,,,1,7047.306259513367,/workspaces/store/trees/edit-loop-native/raw/measure-live-20261116T164124Z
-2026-11-16-08,passed,31747,31747,31746,,1943,1,51.79571557044983,/workspaces/store/trees/edit-loop-native/raw/measure-live-20261115T175257Z
+2026-11-16-09,passed,31748,,,,,,3.304910816019401,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261116T233811Z
