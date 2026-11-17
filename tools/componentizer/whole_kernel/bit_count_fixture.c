@@ -33,3 +33,5 @@ __attribute__((noinline)) unsigned int sdiv32_neg7(unsigned int x)
 { return (int)x/-7; }
 __attribute__((noinline)) unsigned int rem32_5(unsigned int x)
 { return x%5; }
+__attribute__((noinline)) unsigned int srem32_5(unsigned int x)
+{ return (int)x%5; }

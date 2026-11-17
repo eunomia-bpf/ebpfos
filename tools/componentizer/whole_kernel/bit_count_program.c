@@ -23,6 +23,7 @@ SEC("syscall") int bit_counts(struct bit_count_context *s)
  s->counts[13]=sdiv32_5(narrow);
  s->counts[14]=sdiv32_neg7(narrow);
  s->counts[15]=rem32_5(narrow);
+ s->counts[16]=srem32_5(narrow);
  return 0;
 }
 char _license[] SEC("license")="GPL";
