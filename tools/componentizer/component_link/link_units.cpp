@@ -1252,7 +1252,7 @@ stage("report-files",stageClock);
   bool matches=false;for(auto &name:sources)matches|=sourceMembers.count(name);
   if(!componentRoot.empty())matches=component.getString("root_function").value_or("")==componentRoot;
   auto key=std::make_tuple(fileOperations,members.size(),entries.size(),component.getString("id")->str());
-  if(!matches||members.size()<=1||entries.empty()||(selected&&key<=selectionKey))return false;
+  if(!matches||(componentRoot.empty()&&members.size()<=1)||entries.empty()||(selected&&key<=selectionKey))return false;
   selectionKey=std::move(key);return true;
  };
 
