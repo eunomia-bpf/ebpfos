@@ -22,13 +22,15 @@ from tools.aot.export import csv_rows
 from tools.aot import batch_control
 
 
-def retained(census, diagnostic, batches):
+def retained(census, diagnostic, batches, objects):
     """Retained rows whose diagnostic starts with the repaired text, by batch."""
     entries = {}
     for row in csv.DictReader((Path(census) / 'entries.csv').open()):
         if batches and row['batch'] not in batches:
             continue
         if not (row['first_diagnostic'] or '').startswith(diagnostic):
+            continue
+        if objects and row['object'] not in objects:
             continue
         entries.setdefault(row['batch'], set()).add(row['object'])
     return entries
@@ -37,7 +39,8 @@ def retained(census, diagnostic, batches):
 def run(args):
     census = Path(args.census)
     output = Path(args.output)
-    chosen = retained(census, args.diagnostic, set(args.batches or ()))
+    chosen = retained(census, args.diagnostic, set(args.batches or ()),
+                      set(args.objects or ()))
     if not chosen:
         raise SystemExit('no retained entry carries a diagnostic starting '
                          +repr(args.diagnostic))
@@ -74,6 +77,9 @@ def main():
     parser.add_argument('--diagnostic', required=True,
                         help='retained first_diagnostic prefix that names the family')
     parser.add_argument('--batches', nargs='+', help='only these batch names')
+    parser.add_argument('--objects', nargs='+',
+                        help='only these object names: a single-object probe of '
+                             'what the object needs, not a family measurement')
     parser.add_argument('--memory-mib', type=int, default=4096)
     parser.add_argument('--load-jobs', type=int, default=2)
     parser.add_argument('--load-cpu-seconds', type=int, default=60)
