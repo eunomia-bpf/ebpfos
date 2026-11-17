@@ -351,3 +351,4 @@ c6acd9425_source,will-899,ordinary_noreturn_registration_host,,,,,,,18,PASShosto
 c6acd9425_owner891,will-900,residual_r0_ordinary_noreturn,22,,15,7,0,0,333,0budget0missing;2R0remain;6144/3/60;Nativeunchangedfrom898;13GiBactualPSS1581369344
 c6acd9425_source,will-901,hidden_result_parameter_host_initial,,,,,,,16,FAILfixtureoldscopeaftervoidprojection;notguest;productioncasesreachednormalizer
 c6acd9425_source,will-902,hidden_result_parameter_host_revised,,,,,,,20,PASShostbeforeandaftervoidprojection;sretphysicalptrandnamedslots;sourceABIandbodyretained;idempotent;ordinarypointerandsizemismatchunchanged;25imports0errors
+c6acd9425_owner891,will-904,remaining_register_hidden_result_abi,34,,3,31,0,0,409,0budget0missing;26remainingregister;4offset1pointer;Nativeunchanged;12GiBactualPSS1370353664
