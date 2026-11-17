@@ -294,3 +294,8 @@ perf-operation-storage-control:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q runtime/tests/test_component_version.py::test_cgroup_targets_keep_each_programs_actual_provider
 perf-process-rule-control:
 	EBPFOS_IMAGE_LINK_TREE=$(T) PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q --guest --kernel-image=$(T)/inputs/native.bzImage --guest-results=$(T)/raw/attribution/$(PERF_RUN)/process-rule runtime/tests/test_kernel_rule_kvm.py::test_process_scope_program
+
+.PHONY: perf-cpu-coordinate-controls
+perf-cpu-coordinate-controls:
+	$(PYTHON) -m tools.toolchain test-idioms-test_percpu_effects --output $(T)/compiler/test-percpu-effects
+	$(T)/compiler/test-percpu-effects
