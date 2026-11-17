@@ -136,6 +136,22 @@ oopses once a real application creates files under a rule.
 
 The configuration claim is measured for both binding forms (process tree and
 cgroup), 7 boots per arm over four arms, and the receipts are in the table
-above. Still open, and stated as open rather than claimed: the `lockdep`
-debug arm and the ROS 2 application integration, both specified in
-[plan.md](plan.md).
+above.
+
+The dataflow runs on the image with no rule and does not complete under one,
+because of a kernel fault reported above: that is the application arm's
+result, not a configuration result.
+
+The `process-touch` arm isolates the fault's precondition and comes back
+negative: the same rule, the same publication receipt, and a workload that
+creates, writes and unlinks 4,000 files from eight threads on the image's own
+ramfs root completes with `selected_rc 0` and no fault. So a process inside
+the tree creating files is not what the oops needs, and the report to the
+owning lane says exactly that rather than offering "ROS 2 creates files" as
+the cause.
+
+Still open, and stated as open rather than claimed: the `lockdep` debug arm,
+which needs a build with a userspace-reachable check (none of
+`DEBUG_LOCK_ALLOC`, `DEBUG_MUTEXES`, `DEBUG_ATOMIC_SLEEP`, `KFENCE` or
+`PAGE_POISONING` is set in the isolation configuration), and the bound
+application arm, which waits on the fault.
