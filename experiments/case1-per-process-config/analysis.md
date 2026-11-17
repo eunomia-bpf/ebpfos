@@ -14,30 +14,60 @@ what was measured.
 
 - Tree `edit-loop-native`, rung 04-isolation, Linux 7.1.8, four guest vCPUs
   and 4 GiB guest memory, KVM on a shared host.
-- Knob: `init_on_alloc` (`include/linux/mm.h`, a static key), read on the
-  allocation path. The body is `prep_new_page` and the inline chain it
-  reaches (`mm/page_alloc.c`), generated from the tree's own
-  `inputs/linked-ir.preopt.bc`.
-- Bodies: `generic` keeps the image's own value; `specialized` states
-  `init_on_alloc`'s value as a constant (`--constant-global`), so the
-  configuration is compiled into that one body. Neither body adds a check to
-  the call path: the choice is which body the target address holds.
+- Knob: `vm.mmap_min_addr`, read on the mapping path. The body is
+  `cap_mmap_addr` (`kernel/security/commoncap.c:1469`), whose inline chain
+  the image generates from its own `inputs/linked-ir.preopt.bc`; the fold
+  names the loader by `--inline-chain=cap_mmap_addr`, the LSM callback, not
+  `security_mmap_addr`.
+- The case's premise, at this knob: `cap_mmap_addr` lets a process holding
+  `CAP_SYS_RAWIO` map below the minimum even when the machine value refuses
+  it. So the difference this case makes is granularity, not a new permission:
+  one check is relaxed for one process, and no whole capability is granted.
+  The workload drops `CAP_SYS_RAWIO` itself, so the arm's workers show the
+  relaxed value only when the bound body supplies it.
+- Bodies: `generic` keeps the image's own value; `specialized` states the
+  knob's value as a constant (`--constant-global`), so the configuration is
+  compiled into that one body. Neither body adds a check to the call path:
+  the choice is which body the target address holds.
 - Binding: `image-link --process-tree <pid>` publishes a kernel rule; the
   kernel evaluates it per call (`kernel/ebpfos/kernel_rule.c`
   `ebpfos_rule_resolve`) and the selected tree's call takes the other body.
-- Workload: one static binary, two workers. Each allocates, dirties, frees,
-  reallocates, and records whether the allocator handed the page back zeroed.
-  The value reported therefore comes from the body the process ran, not from
-  the workload.
+- Workload: one static binary, two workers (`runner.py`'s `WORKLOAD`). Each
+  asks for page 0 with `MAP_FIXED_NOREPLACE` (page 0, not 2048: the flag
+  needs page alignment) and records whether it got it, then times 20,000
+  rounds of pointer-chasing writes across 256 pre-mapped 16 KiB blocks as its
+  throughput reading. The value reported therefore comes from the body the
+  process ran, not from the workload.
+- Why not `init_on_alloc`: measured first and set aside for this arm. An
+  anonymous mapping carries `__GFP_ZERO`, so a block arrives zeroed whether
+  or not the knob is on; over 20,000 rounds both arms read zero on every
+  round. The knob cannot be read from that workload.
 
 ## Arms
 
-| Arm | Image value | Rule | What it is |
+| Arm | Machine value | Rule | What it is |
 |---|---|---|---|
-| `machine-off` | 0 | none | Linux today, the machine value off |
-| `machine-on` | 1 | none | Linux today, the machine value on |
-| `process-on` | 0 | `--process-tree` | the case: selected process on, peer at the machine value |
-| `process-on-cgroup` | 0 | `--cgroup` | the same for a container owner |
+| `machine-off` | 4096 | none | Linux today, the machine value refusing low mappings |
+| `machine-on` | 0 | none | Linux today, the machine value allowing them |
+| `process-on` | 4096 | `--process-tree` | the case: selected process allowed, peer at the machine value |
+| `process-on-cgroup` | 4096 | `--cgroup` | the same for a container owner |
+
+The correctness demonstration is the `mmap_min_addr` pair above. The
+approved text's applications are Wine running an old program (which needs 0)
+against the machine's 4096, with the per-process route as its comparison.
+Two further arms were run and are reported as integration, not as the
+correctness claim:
+
+- the ROS 2 dataflow: an unrelated rule on an application that never maps
+  low addresses. It tests that a published rule leaves a real application
+  working, and it found a kernel defect on the way (below).
+- `debug-on`: the debug arm, whose target is "only the inspected process
+  pays the check's cost". Lockdep is excluded by the approved text itself -
+  `DEBUG_LOCK_ALLOC` grows the lock structures, so it changes shared data
+  layouts, and the text admits only configurations that change code, not
+  layouts. The arm therefore carries **body-only** checks (`DEBUG_LIST` with
+  `LIST_HARDENED`, and `BUG_ON_DATA_CORRUPTION`) into the inspected
+  process's own body.
 
 ## Results
 

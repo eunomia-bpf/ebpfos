@@ -501,8 +501,16 @@ def debug(tree, raw):
     # The body is the checked function's own chain, the same shape the case's
     # working arm publishes: without it the proposal's closure keeps every
     # callee in the image and the object is the whole kernel.
+    # `--extract-chain` keeps every definition the module holds, which for
+    # this root is the whole mm subsystem (28,265 definitions, a 7.8 MB unit
+    # against the case's own 8 KB). Cutting the module to what the root
+    # reaches first takes it to 3,007, and the chain then inlines that.
+    reachable = raw/'debug-on.reachable.bc'
+    command(raw, 'reachable', ['llvm-extract-18', '--func='+arm['root'],
+                               '--recursive', '--keep-const-init', checked,
+                               '-o', reachable])
     chain = raw/'debug-on.chain.bc'
-    command(raw, 'chain', [tree/'compiler/version-object', checked, chain, '',
+    command(raw, 'chain', [tree/'compiler/version-object', reachable, chain, '',
                            '--share-data', '--inline-chain='+arm['root'],
                            '--extract-chain'])
     checked = chain
