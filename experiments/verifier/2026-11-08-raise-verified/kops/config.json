@@ -361,6 +361,11 @@
     "hidden_result_class_verified": 3,
     "hidden_result_class_remaining_register": 26,
     "hidden_result_class_seconds": 409,
-    "hidden_result_class_sampled_pss": 1370353664
+    "hidden_result_class_sampled_pss": 1370353664,
+    "incoming_parameter_source": "38d71dfca0",
+    "incoming_parameter_host_job": 906,
+    "incoming_parameter_host_source": "04d9d7868f",
+    "incoming_parameter_host_status": "PASS exact caller field-load types, original source ABI/body/call identities and idempotence; unknown input unresolved; import25zeroerrors",
+    "incoming_parameter_source_refresh": "existing units extracts Native source eagerly once then per-root metadata projection in parallel workers; no body or call signature rewrite"
   }
 }

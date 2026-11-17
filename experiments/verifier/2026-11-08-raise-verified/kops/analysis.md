@@ -5240,3 +5240,32 @@ PSS1370353664bytes, no excess. Generated comparison, per-entry/classes,
 preparation, completeness, queue/memory/times and receipts are committed.
 All raw guest evidence remains in the run folder. The prepared writer is
 released after904; future focused loads continue on this one Native.
+
+### 2026-11-17: retain complete-source physical parameter evidence
+
+Normal extraction invokes units with native-pointer-results, without prepare.
+The existing complete-caller parameter projector was inside the prepare-only
+branch; the root's later package has already lost those callers. Thus real
+LTO-promoted field registers kept the old enclosing-record prototype even
+though PointerSourceDescriptions can describe their actual incoming loads.
+
+Native-pointer extraction now parses the one module once before forking and
+applies only the existing fragment/private-parameter metadata projectors per
+root in its existing parallel worker. Actual source callers remain available
+for exact field-load descriptions. No body, LLVM argument or call signature
+is rewritten, and no new pointer inference or runtime/verifier check is added.
+The shared focused tool refresh includes units, so make refreshes the one
+canonical Source extraction before lowering only the selected failure class.
+There is no second Source tree or private compile.
+
+905 fails its fixture's missing inlinable-call debug location, before the
+projection assertion. Fixture repair04d9d7868f supplies that location.906
+then passes the existing analysis on complete caller field loads: exact
+pointer types in their physical slots, original logical ABI retained,
+identical body instructions/call operands, LLVM verification and idempotence.
+A caller supplying an unknown int-to-pointer value keeps the projection
+unresolved; it acquires no guessed pointer contract. Existing import fixture
+ends25 cases/zero errors. Pipeline14s, actual8GiB/PSS443655168bytes.
+These are host results only, with both failure/pass evidence retained.
+The next real comparison selects all26 remaining register refusals from904
+on the same Native/frozen settings. Coverage definitions remain unchanged.
