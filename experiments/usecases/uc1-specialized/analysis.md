@@ -688,3 +688,22 @@ CORE's 01:05 retained producer analysis also limits AOT control 1271: its
 observed publication/withdrawal and sampled application outputs remain real
 controls on that image; they establish no corrected complete-image case
 study result. Native controls and their failure observations are unaffected.
+
+Object-context policy control 1291 fails in 102 seconds on the same Native
+base, with a different and predicted observation. Both old and new handles
+now retain the original table and callback, with zero bound operations.
+The old callback interference is gone, but new-object selection is absent.
+No splice transfer runs because the selected-map assertion fails first.
+This narrows the missing mechanism to inheritance of an empty task decision:
+AUTOBIND marks operation-only generations has_tasks, and
+`ebpfos_rule_task_choices` tests that generation flag without examining the
+actual choice. Thus a zero task selection is retained and prevents the
+existing object resolver from running with the real object identity.
+
+The generic cold-resolution repair must retain only an actually selected
+valid task choice. This changes no compiled method, adds no per-call guard
+and needs no function/type allowlist. Its kernel edit and shared-base rebuild
+follow the active sole producer 1282 so its captured Native inputs and image
+cannot be mixed. The object-context publisher is already committed, while
+successful file selection, splice engagement and withdrawal retention remain
+open until that kernel repair is built and the same focused control passes.
