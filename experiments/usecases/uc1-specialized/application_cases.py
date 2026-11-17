@@ -932,7 +932,12 @@ exit "$status"
         probe_load = '/bin/busybox insmod /handle_binding_fixture.ko\n'
         probe_command = (f'echo 0 > /sys/fs/cgroup/case4-{a.switch_application}/cgroup.procs; '
                          f'exec /file-choice-probe {shlex.quote(a.switch_probe_file)} /output/file-choices')
-        probe_start = (f'$bb sh -c {shlex.quote(probe_command)} '
+        peer_prepare = ''
+        if a.switch_probe_peer_file:
+            peer = shlex.quote(a.switch_probe_peer_file)
+            peer_prepare = f"$bb printf '%s\\n' 'case4-independent-filesystem-value' > {peer}\n"
+            probe_command += ' '+peer
+        probe_start = peer_prepare+(f'$bb sh -c {shlex.quote(probe_command)} '
                        '> /output/file-choices.stdout 2> /dev/console &\n'
                        'probe=$!\nfor attempt in $($bb seq 1 6000); do\n'
                        ' [ ! -e /output/file-choices.ready ] || break\n $bb sleep 0.01\ndone\n'
@@ -1131,6 +1136,7 @@ def main():
     p.add_argument('--image', choices=('native', 'aot'), default='native')
     p.add_argument('--run', required=True)
     p.add_argument('--switch-probe-file', help='observe old and selected handles across withdrawal, in the server cgroup')
+    p.add_argument('--switch-probe-peer-file', help='also byte-check a different-filesystem file from the same process')
     p.add_argument('--switch-objects', action='store_true',
                    help='select at object creation while leaving the task view unselected')
     p.add_argument('--switch-process-tree', action='store_true',
