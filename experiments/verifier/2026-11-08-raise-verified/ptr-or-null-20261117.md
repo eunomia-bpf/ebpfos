@@ -1,29 +1,71 @@
-# The `ptr_or_null_` refusals (139 rows)
+# 804 rows load through a may-be-null pointer with no null test
 
-Census `raw/verified-census-20261117T122029Z`, batches 000-009.
+Census 917, full-log classification. A load whose base register's printed
+type carries `_or_null_` and whose source has no null test:
 
-| Split | Rows |
+```
+; bus.c:88
+87: (07) r1 += 16          ; R1=untrusted_ptr_or_null_list_head(id=108)
+88: (79) r9 = *(u64 *)(r1 +0)
+R1 invalid mem access 'untrusted_ptr_or_null_'
+```
+
+```
+; set_blocksize
+12: (79) r2 = *(u64 *)(r1 +16)   ; R2=untrusted_ptr_or_null_address_space(id=5)
+13: (79) r7 = *(u64 *)(r2 +0)
+R2 invalid mem access 'untrusted_ptr_or_null_'
+```
+
+**804 loads**, split by the refusing register:
+
+| Register kind | Rows |
 |---|---:|
-| log prints an option-B line | 63 |
-| no option-B line | 76 |
-| of all 139, `p += -<offset>` just before the failing read (container-of shape) | 46 |
+| `untrusted_ptr_or_null_<t>` | 504 |
+| `*_mem` with `_or_null_` | 448 |
+| `trusted_ptr_or_null_<t>` | 300 |
+| `rdonly_untrusted_mem` may-be-null | 44 |
 
-Two mechanisms, neither a missing verifier relaxation.
+## Where the refusal comes from
 
-**Container-of through a list member.** `chroot_fs_refs` (`fs_struct.c:62`)
-walks `for_each_process_thread`; the lowering turns the container macro into
-`r3 = *(u64 *)(r2 + 904)` (`ptr_or_null_list_head`), `r1 = r3 - 904`,
-`if r1 != r2 goto`. The pointer keeps the `list_head` BTF type through the
-subtraction, so the later `*(u64 *)(r3 + 736)` is bounds-checked against
-`struct list_head`, not the containing `task_struct`, and the reachable
-`fs` field lies outside it. Native computed the same address without a type;
-the verifier needs the container type, which only the lowering knows.
+Two distinct sites, both explicit `type_may_be_null` tests before the access:
 
-**Null check swallowed at a merge.** The failing instruction sits at a join
-(`10: if ... goto pc+4` -> `18: goto pc+6` -> `25:`), and the state arriving
-from the false arm still carries `PTR_MAYBE_NULL`. Whether that is a merge
-defect or the source's own path needs the two predecessor states side by
-side, which the log for these 139 rows does not print.
+- `PTR_TO_MEM` may-be-null: `check_mem_access`, verifier.c:9998, prints
+  `R%d invalid mem access '<type>'` and returns `-EACCES` before
+  `check_mem_region_access`.
+- `PTR_TO_BTF_ID` may-be-null: the `PTR_TO_BTF_ID` branch at :10163 requires
+  `!type_may_be_null(reg->type)`, so such a pointer falls through to the
+  final else, which prints the same message at :10178.
 
-Both are recorded as compiler/merge work, not as candidates for a rule
-relaxation.
+So the family is one rule stated twice: a nullable pointer may not be
+dereferenced directly; the source must test it.
+
+## Why the fix is not a verifier relaxation yet
+
+The refusal is about the *program's* invariant, not the load's safety: a
+`List_empty`-guarded walk dereferences a pointer the source proved non-NULL
+on the taken path, but the compiler recorded the walk before that proof, or
+the lowering dropped the test. Two candidate repairs, in order of cost:
+
+1. **Lowering**: keep the source's null test (the `w2 == 0` branch at the
+   site exists in the log for several of these), so the register is no
+   longer `_or_null_` at the load. No verifier rule changes.
+2. **Verifier**: admit a may-be-null pointer when the source's own invariant
+   coordinate says the walk is inside a proven-non-null scope, the way
+   `use_source_invariant` already admits a mem access (fix 6).
+
+Neither is implemented. Recorded so the family is counted where it belongs
+once my two tree fixes stop masking it: batch-000 of the 20:06Z census shows
+`R0 invalid mem access 'ptr_or_null_'` at 49 rows against 4 in 917, i.e. the
+loads now reach this refusal instead of stopping earlier.
+
+## First measured signal (census 934, batch-000 only)
+
+| Outcome | 917 | 934 |
+|---|---:|---:|
+| verified | 1,325 | **1,357** |
+| `invalid mem access 'ptr_or_null_'` | 4 | **49** |
+| `load worker ended (signal 9)` | 39 | 79 |
+| `load CPU budget exceeded` | 59 | 38 |
+
+One batch of 17; the full comparison follows the census.
