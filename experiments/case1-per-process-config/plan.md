@@ -119,3 +119,37 @@ reboot, so the state accumulated over the run survives.
    `runtime/tests/test_kernel_rule_kvm.py::test_task_entry_versions` already
    shows per-thread versions of one target in one boot; the case's own check
    repeats it for a configuration-differing pair.
+## The knob and why it changed
+
+The first choice was `init_on_alloc`'s effect on `prep_new_page`. Its result
+is invisible from userspace: an anonymous mapping carries `__GFP_ZERO`, so a
+block arrives zeroed whether the knob zeroed it or `__GFP_ZERO` did. With the
+image value off, 20,000 rounds reported a zeroed block every time on both
+arms.
+
+The knob is now `vm.mmap_min_addr`, read on the mmap path by `cap_mmap_addr`
+(`security/commoncap.c`, in the prepared set). A process that drops
+`CAP_SYS_RAWIO` sees the value directly: mapping page 0 is refused at the
+image's 4096 and allowed at 0. The two bodies differ in exactly one
+instruction:
+
+    %2 = icmp ugt i64 4096, %0      ; the image value
+    %2 = icmp ugt i64 0, %0         ; the bound value
+
+## The debug arm
+
+A second arm binds the `lockdep` check to one process. `CONFIG_DEBUG_LOCK_ALLOC`
+is set and `__mutex_lock_common` (`kernel/locking/mutex.c:623`) is in the
+prepared set with its `might_sleep()` and `lock_acquired()` path. The switch
+`debug_locks` is a plain `__read_mostly int`, so it folds the same way, and
+the arm shows two things at once: only the inspected process pays the check's
+cost, and the violation is reported without restarting the machine.
+
+## Application integration
+
+The ROS 2 dataflow already used by `experiments/perf/realtime/run.py`
+(`ros2_control_node`, the controller manager, `/joint_states`) is the
+application surface, with its payload from
+`experiments/perf/attribution/applications.py:ros2_runtime_files`. One node
+runs under `--process-tree`, so the case's claim is read on a real dataflow
+at full length rather than on a synthetic loop.
