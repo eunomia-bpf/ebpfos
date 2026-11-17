@@ -95,6 +95,30 @@ int main(int argc,char **argv){
 }
 '''
 
+FILES_WORKLOAD = r'''#include <fcntl.h>
+#include <stdio.h>
+#include <unistd.h>
+#define ROUNDS 200
+/* Creating a file makes the kernel allocate an inode and instantiate a
+   dentry, which is the path the rule's operations owner is created on. */
+int main(int argc, char **argv) {
+  const char *name = argc > 1 ? argv[1] : "worker";
+  char path[64];
+  unsigned opened = 0, failed = 0;
+  for (int round = 0; round < ROUNDS; ++round) {
+    snprintf(path, sizeof path, "/tmp/%s-%d", name, round);
+    int fd = open(path, O_CREAT | O_WRONLY | O_TRUNC, 0600);
+    if (fd < 0) { ++failed; continue; }
+    if (write(fd, "x", 1) != 1) ++failed;
+    close(fd);
+    ++opened;
+    unlink(path);
+  }
+  printf("files,%s,%d,%u,%u\n", name, ROUNDS, opened, failed);
+  return 0;
+}
+'''
+
 # Each arm: what the image holds, and what a rule binds.
 # `machine` is the value the boot gives every process through the machine-wide
 # setting; `None` keeps the image's own 4096. The bound arm's body carries 0
@@ -105,6 +129,9 @@ ARMS = {
     'machine-on': dict(bind=None, machine=0),
     'process-on': dict(bind='process', machine=None),
     'process-on-cgroup': dict(bind='cgroup', machine=None),
+    # Same rule as process-on; the workload creates files, which is what the
+    # application arm does and what the mapper workload never did.
+    'process-touch': dict(bind='process', machine=None, workload='files'),
 }
 
 SETUP = '\n'.join([
@@ -138,11 +165,13 @@ def codegen(tree, raw, arms):
                                      '--scope', 'case1', 'package'])
 
 
-def workload(raw):
+def workload(raw, kind='maps'):
+    """The guest binary for one arm's work: mapping memory or creating files."""
     raw.mkdir(parents=True, exist_ok=True)
-    source, binary = raw/'workload.c', raw/'workload.bin'
-    source.write_text(WORKLOAD)
-    command(raw, 'workload-build', ['clang-18', '-static', '-O2', source, '-o', binary])
+    source, binary = raw/('workload-'+kind+'.c'), raw/('workload-'+kind+'.bin')
+    source.write_text(FILES_WORKLOAD if kind == 'files' else WORKLOAD)
+    command(raw, 'workload-build-'+kind,
+            ['clang-18', '-static', '-O2', source, '-o', binary])
     return binary
 
 
@@ -157,14 +186,17 @@ def launch(arm):
     """
     bind = ARMS[arm]['bind']
     machine = ARMS[arm]['machine']
+    kind = ARMS[arm].get('workload', 'maps')
+    worker = '/workload-' + kind
     setting = ('' if machine is None else
                'echo ' + str(machine) + ' > /proc/sys/vm/mmap_min_addr\n')
     # Every arm records what the kernel reports, so a reader never has to
     # infer the machine value from the arm's name.
     readback = '/bin/busybox cat /proc/sys/vm/mmap_min_addr > /output/mmap-min-addr\n'
-    peer = setting + readback + '/workload peer > /output/peer.csv 2> /output/peer.stderr\n'
+    peer = (setting + readback + worker +
+            ' peer > /output/peer.csv 2> /output/peer.stderr\n')
     if not bind:
-        selected = ('/workload selected > /output/selected.csv '
+        selected = (worker + ' selected > /output/selected.csv '
                     '2> /output/selected.stderr\necho $? > /output/selected.rc\n')
     elif bind == 'process':
         # image-link takes its options before the plan, and the tree root is
@@ -172,7 +204,7 @@ def launch(arm):
         # inside that tree.
         selected = ('/bin/busybox sh -c \'exec /image-link '
                     '--result /output/publication.json --process-tree $$ '
-                    '/candidate/image.tsv -- /workload selected\' '
+                    '/candidate/image.tsv -- ' + worker + " selected' "
                     '> /output/selected.csv 2> /output/selected.stderr\n'
                     'echo $? > /output/selected.rc\n')
     else:
@@ -188,13 +220,23 @@ def read_worker(folder, worker):
     path = folder/(worker+'.csv.gz')
     if not path.is_file():
         return dict(status='missing', operations='', low_ok='', low_errno='',
-                    elapsed_ns='', sink='', uid='', ns_per_operation='')
+                    elapsed_ns='', sink='', uid='', created='', create_failed='',
+                    ns_per_operation='')
     text = gzip.decompress(path.read_bytes()).decode()
+    # The maps workload prints `worker,...`; the files workload prints
+    # `files,...`. Either way the second field names the arm's worker.
     rows = [row for row in csv.reader(text.splitlines())
-            if row and row[0] == 'worker' and row[1] == worker]
+            if len(row) >= 2 and row[1] == worker]
     if not rows:
         return dict(status='no-row', operations='', low_ok='', low_errno='',
-                    elapsed_ns='', sink='', uid='', ns_per_operation='')
+                    elapsed_ns='', sink='', uid='', created='', create_failed='',
+                    ns_per_operation='')
+    if rows[0][0] == 'files':
+        kind, _, rounds, opened, failed = rows[0][:5]
+        return dict(status='ok', operations=rounds, low_ok='', low_errno='',
+                    elapsed_ns='', sink='', uid='',
+                    created=opened, create_failed=failed,
+                    ns_per_operation='')
     _, _, operations, low_ok, low_errno, elapsed, sink, uid = rows[0][:8]
     return dict(status='ok', operations=operations, low_ok=low_ok,
                 low_errno=low_errno, elapsed_ns=elapsed, sink=sink, uid=uid,
@@ -233,14 +275,15 @@ def staged_files(tree, config):
 def run_arm(tree, raw, arm, boots):
     from tools.kvm_guest import guest
     config = json.loads((HERE/'config.json').read_text())
-    binary = workload(raw)
+    kind = ARMS[arm].get('workload', 'maps')
+    binary = workload(raw, kind)
     script = launch(arm)
     rows = []
     for index in range(boots):
         folder = raw/arm/('boot-%02d' % index)
         folder.mkdir(parents=True, exist_ok=True)
         (folder/'launch.sh').write_text(script)
-        files = {'workload': binary,
+        files = {'workload-'+kind: binary,
                  'image-link': LOADER}
         files.update(staged_files(tree, config))
         guest(folder, folder/'run', tree/'inputs/native.bzImage', files, script,
