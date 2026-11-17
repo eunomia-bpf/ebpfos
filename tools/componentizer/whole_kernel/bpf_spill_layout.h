@@ -3,6 +3,7 @@
 #pragma once
 #include "llvm/CodeGen/MachineFrameInfo.h"
 #include "llvm/CodeGen/MachineFunctionPass.h"
+#include "llvm/CodeGen/PseudoSourceValue.h"
 #include "llvm/CodeGen/TargetInstrInfo.h"
 #include "llvm/CodeGen/TargetRegisterInfo.h"
 #include "llvm/Target/TargetMachine.h"
@@ -35,7 +36,12 @@ struct NaturalSpillAlignment : MachineFunctionPass {
         instruction.getOperand(0).isReg() && instruction.getOperand(0).getReg().isPhysical() &&
         instruction.getOperand(1).isFI() && instruction.getOperand(1).getIndex()==index &&
         instruction.getOperand(2).isImm() && instruction.getOperand(2).getImm()==0 &&
-        instruction.memoperands_empty() && !instruction.isBundled();
+        !instruction.isBundled();
+    for(auto *memory:instruction.memoperands()) {
+     auto *slot=dyn_cast_or_null<FixedStackPseudoSourceValue>(memory->getPseudoValue());
+     valid &= slot && slot->getFrameIndex()==index && memory->getOffset()==0 &&
+         memory->getSize()==4 && memory->isUnordered();
+    }
     if(instruction.getOperand(0).isReg() && instruction.getOperand(0).getReg().isPhysical()) {
      auto *kind=registers.getMinimalPhysRegClass(instruction.getOperand(0).getReg());
      valid &= kind && registers.getRegSizeInBits(*kind)==32;
@@ -47,8 +53,18 @@ struct NaturalSpillAlignment : MachineFunctionPass {
   // changing alignment leaves holes between alternating wide/narrow slots.
   for(int old:selected) {
    int replacement=frame.CreateSpillStackObject(4,Align(4));
-   for(auto &block:function)for(auto &instruction:block)for(auto &operand:instruction.operands())
-    if(operand.isFI() && operand.getIndex()==old)operand.setIndex(replacement);
+   for(auto &block:function)for(auto &instruction:block) {
+    bool replaced=false;
+    for(auto &operand:instruction.operands())
+     if(operand.isFI() && operand.getIndex()==old) {operand.setIndex(replacement);replaced=true;}
+    if(replaced && !instruction.memoperands_empty()) {
+     SmallVector<MachineMemOperand *,2> memory;
+     for(auto *access:instruction.memoperands())
+      memory.push_back(function.getMachineMemOperand(access,
+          MachinePointerInfo::getFixedStack(function,replacement),access->getSize()));
+     instruction.setMemRefs(function,memory);
+    }
+   }
    frame.RemoveStackObject(old);++changed;
   }
   if(changed)outs()<<"bpf_natural_spills "<<function.getName()<<" slots="<<changed<<'\n';

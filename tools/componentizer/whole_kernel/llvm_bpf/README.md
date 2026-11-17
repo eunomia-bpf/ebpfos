@@ -70,7 +70,9 @@ then preserves incoming values that remain in use after a call, including
 
 `native-word-memory.patch` also describes zero-offset, nonvolatile 32- and
 64-bit frame transfers through LLVM's stack-slot callbacks, including their
-actual byte widths, so upstream spill optimization can recognize them. It
+actual byte widths, so upstream spill optimization can recognize them. Spill
+loads/stores carry their actual frame object, size and alignment as machine
+memory operands; narrow-slot packing updates that identity with the slot. It
 keeps 16-, 32- and 64-bit scalar accesses intact
 at unknown alignment. The native x86 ABI can execute those word instructions;
 splitting volatile MMIO into byte accesses changes the device operation.

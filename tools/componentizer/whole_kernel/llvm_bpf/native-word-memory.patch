@@ -153,3 +153,59 @@
  void BPFInstrInfo::copyPhysReg(MachineBasicBlock &MBB,
                                 MachineBasicBlock::iterator I,
                                 const DebugLoc &DL, MCRegister DestReg,
+
+--- a/llvm/lib/Target/BPF/BPFInstrInfo.cpp
++++ b/llvm/lib/Target/BPF/BPFInstrInfo.cpp
+@@ -15,5 +15,6 @@
+ #include "llvm/ADT/SmallVector.h"
+ #include "llvm/CodeGen/MachineBasicBlock.h"
++#include "llvm/CodeGen/MachineFrameInfo.h"
+ #include "llvm/CodeGen/MachineInstrBuilder.h"
+ #include "llvm/IR/DebugLoc.h"
+ #include "llvm/Support/ErrorHandling.h"
+@@ -130,16 +131,23 @@
+   if (I != MBB.end())
+     DL = I->getDebugLoc();
+ 
++  auto &MF = *MBB.getParent();
++  auto *Memory = MF.getMachineMemOperand(
++      MachinePointerInfo::getFixedStack(MF, FI), MachineMemOperand::MOStore,
++      TRI->getSpillSize(*RC), MF.getFrameInfo().getObjectAlign(FI));
++
+   if (RC == &BPF::GPRRegClass)
+     BuildMI(MBB, I, DL, get(BPF::STD))
+         .addReg(SrcReg, getKillRegState(IsKill))
+         .addFrameIndex(FI)
+-        .addImm(0);
++        .addImm(0)
++        .addMemOperand(Memory);
+   else if (RC == &BPF::GPR32RegClass)
+     BuildMI(MBB, I, DL, get(BPF::STW32))
+         .addReg(SrcReg, getKillRegState(IsKill))
+         .addFrameIndex(FI)
+-        .addImm(0);
++        .addImm(0)
++        .addMemOperand(Memory);
+   else
+     llvm_unreachable("Can't store this register to stack slot");
+ }
+@@ -156,10 +164,17 @@
+   if (I != MBB.end())
+     DL = I->getDebugLoc();
+ 
++  auto &MF = *MBB.getParent();
++  auto *Memory = MF.getMachineMemOperand(
++      MachinePointerInfo::getFixedStack(MF, FI), MachineMemOperand::MOLoad,
++      TRI->getSpillSize(*RC), MF.getFrameInfo().getObjectAlign(FI));
++
+   if (RC == &BPF::GPRRegClass)
+-    BuildMI(MBB, I, DL, get(BPF::LDD), DestReg).addFrameIndex(FI).addImm(0);
++    BuildMI(MBB, I, DL, get(BPF::LDD), DestReg)
++        .addFrameIndex(FI).addImm(0).addMemOperand(Memory);
+   else if (RC == &BPF::GPR32RegClass)
+-    BuildMI(MBB, I, DL, get(BPF::LDW32), DestReg).addFrameIndex(FI).addImm(0);
++    BuildMI(MBB, I, DL, get(BPF::LDW32), DestReg)
++        .addFrameIndex(FI).addImm(0).addMemOperand(Memory);
+   else
+     llvm_unreachable("Can't load this register from stack slot");
+ }
