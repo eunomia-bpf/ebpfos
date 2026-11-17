@@ -181,24 +181,28 @@ same dataflow under a rule fails two ways that the case did not introduce.
 
 ## Status
 
-The configuration claim is measured for both binding forms (process tree and
-cgroup), 7 boots per arm over four arms, and the receipts are in the table
-above.
+Measured: the configuration claim, both binding forms (process tree and
+cgroup), 7 boots per arm over four arms, receipts in the results table above.
 
-The dataflow runs on the image with no rule and does not complete under one,
-because of a kernel fault reported above: that is the application arm's
-result, not a configuration result.
+Measured: the application integration. All three arms run the full ROS 2
+dataflow on one loader build, every startup status 0, both controllers
+active, each observing the position it commanded, with the rule's receipt in
+the bound boots.
 
-The `process-touch` arm isolates the fault's precondition and comes back
-negative: the same rule, the same publication receipt, and a workload that
-creates, writes and unlinks 4,000 files from eight threads on the image's own
-ramfs root completes with `selected_rc 0` and no fault. So a process inside
-the tree creating files is not what the oops needs, and the report to the
-owning lane says exactly that rather than offering "ROS 2 creates files" as
-the cause.
+Found on the way, fixed: `image-link --process-tree` gave the workload no
+path to the script's shutdown signal, so every bound boot hung; the loader now
+forwards it (`e45efacd66`), and the bound arm completes in 49 s.
 
-Still open, and stated as open rather than claimed: the `lockdep` debug arm,
-which needs a build with a userspace-reachable check (none of
-`DEBUG_LOCK_ALLOC`, `DEBUG_MUTEXES`, `DEBUG_ATOMIC_SLEEP`, `KFENCE` or
-`PAGE_POISONING` is set in the isolation configuration), and the bound
-application arm, which waits on the fault.
+Reported, open, not claimed: an intermittent kernel fault in the operations
+owner path, one of three bound boots before the shutdown fix, with the trace,
+the faulting instruction and the register state in
+`/workspaces/.agent-state/ebpfos-lanes/CONFIGS/inbox-core-ops-owner-oops.md`.
+The `process-touch` arm shows a process in the tree creating 4,000 files from
+eight threads is not sufficient, so the report states that rather than
+guessing a cause.
+
+Open, and blocked on a configuration window: the `lockdep` debug arm. Its
+fold (`check_panic_on_warn`, `panic_on_warn:1`) is verified and `CONFIG_BUG`
+is on the image, but no compiled-in check in this configuration is reachable
+by a userspace task on demand; `config.json`'s `debug_arm` block records the
+candidate check, the one-command build and the blocker.
