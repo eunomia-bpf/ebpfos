@@ -7157,6 +7157,18 @@ on the socket path has a **bimodal cost, 1.12 in one stretch of the run and
 direction is solid — publication is visible on this path and nowhere else —
 while its magnitude is only pinned to 1.12–1.20 by this run.
 
+**The socket cost reproduces in the Native arm, so it is publication and not
+the image.** Both arms publish the same four components at identical tiers, so
+the Native arm measures the same event on stock code. Its socket column reads
+**1.1710 with cv 0.013** — as tight as any mode in that arm — against 1.1613
+(cv 0.042) in the AOT arm. Two independent kernels, an 11 % gap on the socket
+path, the same direction, and the flat-cv arm being the one without the step.
+That resolves the bimodality's meaning: the step is noise in the AOT arm's
+published column, while the cost itself is a property of publishing on this
+path in either kernel. Every other mode agrees between the arms at the 1 %
+level, so socket is the single mode where publication is visible at all, and it
+is visible twice.
+
 **The result holds across two image cohorts, which is what makes it safe to
 quote after the image moves.** Job 1443 measured a different AOT image (the
 15:23 one) with the same `--hold poll` method; comparing its per-mode
