@@ -1,0 +1,20 @@
+mechanism,operation,pointer_class,definitions,examples
+signed minimum dropped,add,,333,x86_pmu_stop; intel_pmu_enable_event_ext; bts_buffer_setup_aux
+other scalar,add,percpu_untrusted_ptr_or_null_,294,perf_trace_workqueue_execute_start; irq_matrix_assign_system; perf_trace_softirq
+unknown word,add,,112,strcasecmp; ds_update_cea; pt_config_buffer
+unknown word,sub,,111,alloc_pmd_page; __set_pages_p; dma_alloc_pages
+unknown word,add,percpu_untrusted_ptr_or_null_,104,bdev_count_inflight_rw; perf_trace_sched_process_wait; irq_matrix_alloc
+state-not-printed,op2f,,64,task_clear_jobctl_trapping; work_busy; bpf_selem_link_map
+other scalar,add,,39,__bpf_dynptr_read; bpf_fd_array_map_lookup_elem; flush_buffer
+unknown word,add,percpu_ptr_,24,switch_hrtimer_base; acpi_processor_osc; cpu_init_exception_handling
+other scalar,op2f,,8,inode_insert5; ilookup; ilookup5_nowait
+state-not-printed,op5f,,8,xas_find_marked; xas_find_conflict; xas_find
+state-not-printed,add,,6,init_hybrid_pmu; early_ioremap_init; insn_get_addr_ref
+signed minimum dropped,add,percpu_ptr_,6,reevaluate_vector; __common_interrupt; x86_perf_event_set_period
+other scalar,add,percpu_ptr_,2,bts_event_add; intel_bts_interrupt
+signed minimum dropped,add,percpu_untrusted_ptr_or_null_,2,__srcu_read_unlock; tcp_oow_rate_limited
+unknown word,op5f,,2,trace_pid_list_is_set; ring_buffer_discard_commit
+other scalar,sub,,2,bpf_prog_pack_free; ext4_journalled_zero_new_buffers
+unknown word,op2f,,2,find_inode_rcu; find_inode_by_ino_rcu
+state-not-printed,sub,,1,free_percpu
+other scalar,op5f,,1,vrealloc_node_align_noprof
