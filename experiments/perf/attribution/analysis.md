@@ -3245,3 +3245,82 @@ mtime_ns 1794919156527520609. Relinked AOT bzImage is 6,554,624 bytes /
 The full bound manifest and Native object retain their earlier timestamps,
 and its constant-pool paths name the retained full export objects rather
 than the subset's prepared directory.
+
+### Matched image call boundaries and retained source tail flags
+
+Question: does an excess of ordinary calls or lost sibling-call lowering
+explain the remaining read/fork body overhead? Jobs 1445 and 1447 inspect
+exactly the existing automatically derived forty-eight-definition subset,
+with no function-selection change, image write, new build or guest. Both
+requests were dry-run first and used a hard 12 GiB queue budget. Job 1445
+ran at 101a92112a / kernel 4e83a3af00 in two target seconds; job 1447 ran at
+9a184fcbf9 / the same kernel in seven target seconds. These are host
+machine-code/IR diagnostics, not KVM execution or timing evidence.
+
+The Native base is vmlinux 153,392,656 bytes / mtime_ns
+1794919144981543389; the compiled image is vmlinux 177,506,968 bytes /
+1794934851955534164. The compressed pair remains 5,018,624 / 6,554,624
+bytes, with the exact identities retained in each job's inputs.json.
+No timing from the earlier 1402 image is assigned to this relink.
+
+| Static forms across matched definitions | Native | Compiled image |
+| --- | ---: | ---: |
+| CALL instructions | 290 | 286 |
+| Unconditional jumps outside the symbol extent | 13 | 0 |
+| Instructions | 4,409 | 7,083 |
+| Tracked frame/stack stores, including pushes | 182 | 293 |
+| Tracked frame/stack loads, including pops and leave | 247 | 402 |
+
+Twelve Native outgoing jumps are direct sibling transfers. They occur in
+__folio_lock, __x64_sys_pread64, folio_unlock, from_kgid, from_kuid,
+make_vfsgid, make_vfsuid, map_id_down, map_id_up, rw_verify_area,
+shmem_get_folio and xas_next_entry. Their corresponding compiled bodies
+perform an ordinary call and return through their own epilogue. The other
+Native outgoing jump is iov_iter_zero's indexed dispatch table: it is not
+classified as a sibling call. Native also contains sixteen memset/memcpy
+calls absent from the compiled counterparts; twelve added ordinary calls
+and sixteen removed memory-helper calls explain the net four-call decrease.
+This does not establish an improvement from replacing those memory helpers
+or show how often any instruction executes.
+
+The source and current lowered LLVM units retain explicit tail call
+spelling at all twelve corresponding direct sites. The shared upstream BPF
+backend's LowerCall unconditionally sets CLI.IsTailCall to false. The
+existing call lowering is therefore a concrete optimization opportunity;
+it does not justify another blind allocator sweep or an inlining claim.
+The current unit inputs were refreshed after the full image's retained
+object export, so they are retained separately from the machine-code
+cohort. They identify the current source property, not an exact replay of
+the historical full-image producer. Merely marking a call tail in LLVM
+also does not prove that every such call is in return position or that its
+physical ABI permits a sibling transfer.
+
+In vfs_read, Native and compiled images both have five CALL instructions.
+Their instruction counts are 158 and 238, with tracked stores 13 and 24
+and tracked loads 6 and 13. Extra call sites do not explain that frame
+traffic. The retained current source-ABI MIR has two original local objects
+of 48 and 40 bytes and one allocator-introduced eight-byte object; it must
+not be described as fourteen new spill objects (that larger result belongs
+to the reserved-register control). These MIR objects are not a count of
+all emitted loads/stores or the older full image's allocator activity.
+
+A JIT-only CALL followed by EXIT fold would lose the source compiler's tail
+conditions and can destroy a frame still referenced by a callee. Generic
+sibling lowering must retain source/compiler eligibility, physical
+argument and result assignments, stack-argument ownership, callee saves,
+exception continuation and unwind/relocation semantics. No such fold,
+ABI change or new admission/runtime check is added here. This investigation
+establishes a concrete call-boundary gap and keeps the separate frame
+cause open; it establishes no performance gain.
+
+The two result CSVs retain every matched body and actual transfer target:
+call-boundary-body-metrics-20261117.csv and
+call-boundary-transfers-20261117.csv. Raw machine-code summaries and
+source/lowered call/return instruction lines stay in
+raw/attribution/20261117-source-call-boundaries/call-boundaries; the first
+machine-code-only run stays in 20261117-current-call-boundaries. Source
+projections are diagnostic text, not a complete LLVM parser or liveness
+proof. Symbol extents, indirect dispatch, return thunks and boot-patched
+tracing calls require interpretation before a static difference becomes
+an executed-call claim. Existing benchmark settings, six measurement
+definitions, frozen results and design remain unchanged.
