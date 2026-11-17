@@ -82,6 +82,8 @@ static cl::opt<std::string> WriterEffects("writer-effects", cl::init(""),
 static cl::opt<std::string> ArgumentBounds("argument-bounds", cl::init(""),
     cl::desc("whole-source integer call/return evidence; never unchecked contracts"));
 static cl::opt<std::string> ConstructionCalls("construction-calls", cl::init(""));
+static cl::opt<std::string> ReturnLayouts("return-layouts", cl::init(""),
+    cl::desc("diagnose source return layouts and their immediate fields; grants no capability"));
 static cl::opt<std::string> WriteTypes("write-types", cl::init(""),
     cl::desc("source-written type inventory for option F; grants no field permission"));
 static cl::opt<bool> CompleteImage("complete-image", cl::init(false),
@@ -1988,6 +1990,56 @@ int main(int argc,char **argv) {
   // Keep original IDs: deduplication would renumber the kernel's types.
   if (btf__pointer_size(image.data)!=module->getDataLayout().getPointerSize(0)) {
     errs()<<"source BTF/IR pointer sizes differ\n"; return 1;
+  }
+  if(!ReturnLayouts.empty()) {
+    std::error_code error;
+    raw_fd_ostream diagnostic(ReturnLayouts,error);
+    if(error){errs()<<error.message()<<'\n';return 1;}
+    diagnostic<<"function\trecord\tbtf_id\tmember\treturn_storage\tobject_layout\t"
+                "source_offset_bits\tnative_offset_bits\tsource_size_bits\tnative_size_bits\t"
+                "member_name_equal\tmember_type_layout\tnative_declaration_tags\n";
+    for(Function &function:*module) {
+      if(!function.getReturnType()->isPointerTy())continue;
+      auto *scope=function.getSubprogram();
+      auto *signature=scope ? scope->getType():nullptr;
+      if(!signature || signature->getTypeArray().empty())continue;
+      auto *pointer=dyn_cast_or_null<DIDerivedType>(signature->getTypeArray()[0]);
+      if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type)continue;
+      DIType *pointee=pointer->getBaseType();
+      SmallPtrSet<DIType *,8> aliases;
+      while(auto *alias=dyn_cast_or_null<DIDerivedType>(pointee)) {
+        if(!aliases.insert(alias).second)break;
+        pointee=alias->getBaseType();
+      }
+      auto *record=dyn_cast_or_null<DICompositeType>(pointee);
+      if(!record || record->getTag()!=dwarf::DW_TAG_structure_type)continue;
+      unsigned result=ebpfos::sourceReturnStorage(function,storage,true);
+      for(unsigned id:image.find(BTF_KIND_STRUCT,record->getName())) {
+        bool complete=ebpfos::objectParameterLayout(storage,id,record);
+        diagnostic<<function.getName()<<'\t'<<record->getName()<<'\t'<<id
+                  <<"\t<record>\t"<<result<<'\t'<<complete
+                  <<"\t\t\t"<<record->getSizeInBits()<<'\t'<<uint64_t(image.type(id)->size)*8
+                  <<"\t\t\t"<<storage.declarationTags.count(id)<<'\n';
+        unsigned index=0;
+        for(auto *element:record->getElements()) {
+          auto *member=dyn_cast<DIDerivedType>(element);
+          if(!member || member->getTag()!=dwarf::DW_TAG_member || member->isStaticMember())continue;
+          if(index>=btf_vlen(image.type(id)))break;
+          auto field=btf_members(image.type(id))[index];
+          unsigned bits=btf_member_bitfield_size(image.type(id),index);
+          int64_t bytes=btf__resolve_size(image.data,field.type);
+          bool layout=ebpfos::objectParameterLayout(storage,field.type,member->getBaseType(),
+              btf_is_ptr(image.type(image.strip(field.type,false))),false);
+          diagnostic<<function.getName()<<'\t'<<record->getName()<<'\t'<<id<<'\t'
+                    <<member->getName()<<'\t'<<result<<'\t'<<complete<<'\t'
+                    <<member->getOffsetInBits()<<'\t'<<btf_member_bit_offset(image.type(id),index)<<'\t'
+                    <<member->getSizeInBits()<<'\t'<<(bits ? int64_t(bits):bytes<0 ? -1:bytes*8)<<'\t'
+                    <<(member->getName()==btf__name_by_offset(image.data,field.name_off))<<'\t'
+                    <<layout<<'\t'<<storage.declarationTags.count(id)<<'\n';
+          ++index;
+        }
+      }
+    }
   }
   x86_effects::sourceStorageRoots(*module,storage,OriginalStorageRoots,true);
   // Source tables precede lowering. Reuse the same checked symbol/initializer

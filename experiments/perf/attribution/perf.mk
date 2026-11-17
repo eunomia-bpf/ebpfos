@@ -55,6 +55,7 @@ perf-m10-field-writers:
 	   --pointer-table=$$output/pointer-writes.tsv --nullability=$$output/nullability.tsv \
 	   --field-hints=$$output/field-hints.tsv --writer-bounds=$$output/writer-bounds.tsv \
 	   --writer-effects=$$output/writer-effects.tsv --argument-bounds=$$output/argument-bounds.tsv \
+	   --return-layouts=$$output/return-layouts.tsv \
 	   ) > $$output/stdout.txt 2> $$output/stderr.txt & readers="$$readers $$!"; \
 	  index=$$((index+1)); \
 	 done; \

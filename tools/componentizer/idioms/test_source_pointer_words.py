@@ -126,9 +126,12 @@ struct stored *made_unreturned(unsigned n) {
          '--table', out/'writes.tsv', '--report', out/'report.tsv',
          '--pointer-table', out/'pointer-writes.tsv', '--nullability', out/'nullability.tsv',
          '--field-hints', out/'hints.tsv', '--writer-bounds', out/'bounds.tsv',
-         '--writer-effects', out/'effects.tsv'], out/'analysis.log',
+         '--writer-effects', out/'effects.tsv', '--return-layouts', out/'return-layouts.tsv'], out/'analysis.log',
          record=out/'commands.json', label='constructor-layouts')
     reports = list(csv.DictReader((out/'report.tsv').open(), delimiter='\t'))
+    layouts = list(csv.DictReader((out/'return-layouts.tsv').open(), delimiter='\t'))
+    assert layouts and all(row['return_storage']==row['btf_id'] and
+                           row['object_layout']=='1' for row in layouts), layouts
     for name, expected in [('made_error', True), ('made_null', True),
                            ('made_two', True), ('made_loaded', False),
                            ('made_integer_only', False), ('made_unreturned', True)]:
@@ -155,10 +158,14 @@ struct stored *made_unreturned(unsigned n) {
     run([*common, '-emit-llvm', '-c', unknown_source, '-o', unknown_unit], out/'unknown-frontend.log',
         record=out/'commands.json', label='unknown-role-source')
     run([tool.resolve(), '--input', unknown_unit, '--btf', image,
-         '--table', out/'unknown-writes.tsv', '--report', out/'unknown-report.tsv'],
+         '--table', out/'unknown-writes.tsv', '--report', out/'unknown-report.tsv',
+         '--return-layouts', out/'unknown-return-layouts.tsv'],
         out/'unknown-analysis.log', record=out/'commands.json', label='unknown-role-layout')
     unknown = list(csv.DictReader((out/'unknown-report.tsv').open(), delimiter='\t'))
     assert not any(row['origin']=='returned_object_layout' for row in unknown), unknown
+    unknown_layouts = list(csv.DictReader((out/'unknown-return-layouts.tsv').open(), delimiter='\t'))
+    assert unknown_layouts and all(row['return_storage']=='0' and row['object_layout']=='0'
+                                   for row in unknown_layouts), unknown_layouts
     print('CONSTRUCTOR_LAYOUT_CONTROLS 6 errors=0 source_unchanged=1 read_promotions=0')
 
 def main():
