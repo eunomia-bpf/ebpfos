@@ -7198,9 +7198,13 @@ for that reason, unlike `socket` where the control is steady at 790–791.
 **Cohort pin.** This section measures the image pair its own run recorded in
 `raw/attribution/composed-native-pair-20261117/inputs.json`: `native.bzImage`
 5,018,624 B / mtime_ns `1794919156527520609` and `aot.bzImage` 6,554,624 B /
-`1794934863017505248` (the 17:01 relink). A later full compiled export
-replaces `aot.bzImage` in the tree; these readings stay attached to the pair
-above and are not to be re-read against a newer image.
+`1794934863017505248` (the 17:01 relink). The replacement has since happened
+and can be named: the tree now holds `aot.bzImage` 6,554,624 B / mtime_ns
+`1794937572386201810` (17:46:12), written **after** 1446 finished at 17:35:12,
+so 1446 measured the 17:01 file and not this one. These readings stay attached
+to the pair above and are not to be re-read against the newer image; the byte
+count matching is a coincidence of the two builds, not evidence they are the
+same file.
 
 **The `image cost` column is a compiler difference, not a configuration
 one.** Both images carry the same configuration: `build/.config` (17:44, the
