@@ -404,6 +404,11 @@ def application(tree, raw, arms, label=None):
         # argument wins, so this makes a refcount warning's stack visible.
         if ARMS[arm].get('loglevel'):
             settings['kernel_args'] = 'loglevel=4'
+        # The machine-value side of a debug arm is a sysctl write; the bound
+        # side is the same switch folded into one process's body.
+        if ARMS[arm].get('panic_on_warn') is not None:
+            settings['settings'] = ('echo %d > /proc/sys/kernel/panic_on_warn\n'
+                                    % ARMS[arm]['panic_on_warn'])
         metrics = realtime.collect_ros2(tree, applications, folder, 'native', settings,
                                         bind=bind)
         receipt = folder/'run'/'case1'/'publication.json.gz'

@@ -313,7 +313,10 @@ def collect_ros2(tree, applications, output, image, config, interference=False, 
         files.update(bind['files'])
         manager = ("/bin/busybox sh -c 'exec " + bind['loader'] + " --result /output/publication.json"
                    " --process-tree $$ " + bind['plan'] + " -- " + manager + "'")
-    script = SETUP + '''
+    # `settings` is a guest shell fragment the caller supplies for the
+    # machine-value side of an arm (a sysctl write); empty for the dataflow's
+    # own runs, which reproduces its bytes.
+    script = SETUP + config.get('settings', '') + '''
 export PATH=/opt/ros/kilted/bin:/usr/local/bin:/usr/bin:/bin
 export PYTHONHOME=/usr
 export PYTHONPATH=/opt/ros/kilted/lib/python3.12/site-packages:/usr/lib/python3/dist-packages
