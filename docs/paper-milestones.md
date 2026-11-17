@@ -101,8 +101,11 @@ For each milestone, when reached:
     component, and belongs to the image it booted (`images.json`: `aot`
     6,550,528 B / mtime 15:23:23). It is not a later relink of the tree's
     `aot.bzImage` (6,554,624 B; rebuilt 22:31:00, its `inputs/counts.json`
-    reading `verified 0 / trusted 42,444 / native 1,214`, `mode jit`): in
-    that file the embedded
+    reading `verified 0 / trusted 42,444 / native 1,214`, `mode jit` — and
+    that `verified 0` is the manifest's doing, not evidence that no function
+    in this image verifies: `link.py:146` sets `tiers[section]` from the
+    manifest entry's `tier`, and every manifest from today's subset boots is
+    `trusted` on all 42,395 rows). In that file the embedded
     `__ebpfos_aot_tiers` table, 43,658 rows, lists all four components with
     `replacement` `jit`, and that column records only whether a separate
     replacement section exists (`tools/aot/link.py:166`), not a verification
