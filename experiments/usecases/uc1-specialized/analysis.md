@@ -663,3 +663,22 @@ as the unchanged entry counters, so an operation-only transaction can retain
 its actual lifecycle result. Only populated tables count. Preparation 1289
 and real file-only control 1290 are the next evidence; their existence alone
 establishes no engagement or scope result.
+
+Operation-only control 1290 completes its failure in 121 seconds on Native
+kernel 035a7de118. Disabling all task-function targets leaves the same
+counterexample: the old handle keeps its original table pointer and zero
+bound operations, while its splice callback changes to the selected handle's
+callback. Both descriptors name the same inode and different file objects.
+The assertion fails before any splice transfer. Thus removal of task-function
+entries is insufficient, and neither per-file isolation nor compiled splice
+execution is established. Raw observations remain under
+`raw/usecase-applications/20261117-case4-file-only-probe`.
+
+The shared cgroup policy currently selects at both task and object contexts.
+The kernel prepares operation-table pages in the task view even with no
+function targets. This offers a concrete explanation for the old table's
+unchanged virtual address and changed contents. The next focused control
+uses an object-context policy: task context (object identity zero) selects
+the empty set; actual object creation selects the prepared operations set.
+This reuses the existing binding-rule context and object-owned table cache,
+without changing kernel code, compiled bodies or application workloads.
