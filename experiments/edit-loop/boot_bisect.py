@@ -18,6 +18,7 @@ import argparse
 import csv
 import gzip
 import json
+from concurrent.futures import ThreadPoolExecutor
 import os
 import re
 import subprocess
@@ -151,6 +152,26 @@ def install_subset(tree, rows, out, jobs):
         result['subset_link'] = link(tree,rows,out/'subset-link',jobs)
         if result['subset_link']:
             raise RuntimeError('subset link failed; see '+str(out/'subset-link/link.log'))
+        # Retain diagnostics before restoration replaces the sole AOT image.
+        # These tools report differences; no difference threshold gates load.
+        manifest = out/'subset-manifest.json'
+        manifest.write_text(json.dumps(rows,indent=2)+'\n')
+        commands = [
+            ('special', [sys.executable,str(ROOT/'tools/aot/compare_bodies.py'),
+                str(tree/'inputs/native.vmlinux'),str(tree/'inputs/aot.vmlinux'),
+                str(tree/'inputs/feature-bits.tsv'),'--manifest',str(manifest),
+                '--out',str(out/'subset-special')]),
+            ('frames', [sys.executable,str(ROOT/'experiments/usecases/uc1-specialized/codegen/e2-whole-chain/stackuse.py'),
+                str(tree/'inputs/native.vmlinux'),str(tree/'inputs/aot.vmlinux'),
+                '--pressure-cohort',str(manifest),'--out',str(out/'subset-frames')])]
+        def report(item):
+            name,command=item
+            with (out/('subset-'+name+'.log')).open('w') as log:
+                subprocess.run(command,cwd=ROOT,stdout=log,stderr=subprocess.STDOUT,check=True)
+        with ThreadPoolExecutor(max_workers=2) as workers:
+            list(workers.map(report,commands))
+        result['subset_body_reports'] = dict(special=str(out/'subset-special'),
+                                            frames=str(out/'subset-frames'))
         result['subset_boot'] = smoke(tree,out/'subset-boot')
     finally:
         result['restore_link'] = link(tree,full,out/'restore-link',jobs)
