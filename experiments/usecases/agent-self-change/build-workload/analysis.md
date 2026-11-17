@@ -289,3 +289,38 @@ So the three named outcomes now have a measurement each:
   phase is 0.9 s slower than the plain one and the rollback 3.4 s faster, which
   is inside the variation the same harness shows across phases of one run
   (the peer's own 34.62–37.25 s spread).
+
+### The refusal measurement: three injected memory errors, all admitted
+
+The coordinator's split — the classes the verifier states it checks versus the
+value-level confusion it cannot see — measured on the same holder and image.
+All three bodies compile to real BPF, publish in both scopes, and run.
+
+| run | job | injected read | emitted | `loader_rc` | tier | `rejection` |
+|---|---|---|---:|---:|---|---|
+| `case2-inject-memerr-filemap-20261117` | 1343 | `xa_is_value` dropped, a value entry used as a folio | yes | 0 (2/2) | verified (2/2) | null |
+| `case2-inject-scalar-filemap-20261117` | 1348 | a value entry dereferenced as an address before the test | yes, `r1 = *(u64 *)(r7 + 0x0)` at insn 24 | 0 (2/2) | verified (2/2) | null |
+| `case2-inject-logic-filemap-20261117` | 1344 | (logic) a moved entry accepted as confirmed | yes | 0 (2/2) | verified (2/2) | null |
+
+The second row is the one that settles the clause as the design now stands: a
+`*(u64 *)` of a slot whose value the body never proved is a pointer is
+**emitted and admitted `verified`**, `load_error 0`, `verified_error 0`,
+`rejection null`, in both phases. So on this image the verifier refuses none
+of these three memory errors before the body runs — not the type confusion, and
+not the dereference of a value as an address.
+
+That is consistent with the recorded rule history rather than a surprise: the
+typed-pointer-store rule that would have covered the second row was deleted on
+2026-11-04 (`docs/design/changes.md:9`, operator "派去一个全部删除所有新增的
+规则代码"), so today's verifier carries stock obligations for the typed loads
+these bodies perform. The statement for the case study is therefore:
+
+- the verifier's admissions are **per-implementation**, and for this holder,
+  on this image, all three injected reads pass;
+- the clause "injected memory errors are refused before running" holds for the
+  classes whose proof obligation survives, and the class this study thought it
+  had — a value used as a pointer — is not among them today;
+- a refusal measurement for the surviving classes needs a holder whose read a
+  stock obligation covers (an out-of-bounds frame or map access, or a
+  nullable-pointer dereference), which is the next body to splice, not a
+  re-reading of these three.
