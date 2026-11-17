@@ -326,3 +326,7 @@ perf-symbolic-hint-cohort: tools
 .PHONY: perf-symbolic-load-kvm
 perf-symbolic-load-kvm:
 	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/addressing.py --model-controls $(T) --load-controls --llvm-option=--bpf-symbolic-load-hints=true --out $(T)/raw/attribution/$(PERF_RUN)/symbolic-loads
+
+.PHONY: perf-symbolic-real-bodies
+perf-symbolic-real-bodies:
+	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/addressing.py --hint-body-controls $(T) --hint-pairs $(PERF_HINT_PAIRS) --out $(T)/raw/attribution/$(PERF_RUN)/real-bodies

@@ -392,6 +392,85 @@ int main(void) {
                ' and relocations only; no execution or performance claim.'))))
 
 
+def hint_body_controls(tree, physical_pairs, out):
+    """Export every real body whose allocation comparison gained overwrite pairs.
+
+    Reuse the retained component load IR, the target-binding resolver, pool
+    preparation and ordinary exporter. This is a focused JIT body comparison,
+    with no new source extraction, image or full-function execution claim.
+    """
+    from tools.aot.bind_koperations import TargetBindings, relocate
+    from tools.aot.constant_pools import pool
+    from tools.aot.frames import frames
+    from tools.aot.export import export_units, csv_rows
+    from tools.aot.prepare import prepare as prepare_export
+    from runtime.link.image import prepare as prepare_image
+    pairs = json.loads(physical_pairs.read_text())
+    by_function = collections.defaultdict(collections.Counter)
+    for row in pairs:
+        if row['same_register']:
+            by_function[row['function']][row['variant']] += 1
+    selected = {name for name, row in by_function.items()
+                if row['symbolic-hints'] > row['source-abi']}
+    entries = [entry for entry in json.loads((tree/'inputs/prepared/entries.json').read_text())
+               if entry['target'] in selected]
+    out.mkdir(parents=True, exist_ok=True)
+    resolver = TargetBindings(tree/'inputs/native.vmlinux')
+
+    def build(item):
+        original, hint = item
+        folder = out/Path(original['object']).parent.name/('on' if hint else 'off')
+        folder.mkdir(parents=True, exist_ok=True)
+        ir = Path(original['object']).parent/'load.bc'
+        bindings = resolver(ir, original['program'], folder/'target-bindings')
+        bound, obj, constants = (folder/name for name in ('bound.o', 'program.o', 'constants.o'))
+        relocate(original['object'], bound, bindings, codegen=tree/'compiler/bpf-codegen',
+                 ir=ir, pool_namespace=folder.parent.name, source_invariants=True,
+                 codegen_options=('--type-btf='+str(tree/'inputs/native.vmlinux'),
+                    '--llvm-option=--bpf-symbolic-load-hints='+str(hint).lower()))
+        present = pool(bound, obj, constants)
+        record = dict(original, object=str(obj), **({'constant_pool':str(constants)} if present else {}))
+        if not present:
+            record.pop('constant_pool', None)
+        return record, dict(function=original['target'], hints=hint,
+                            ir=str(ir), object=str(obj))
+    tasks = [(entry, hint) for entry in entries for hint in (False, True)]
+    with ThreadPoolExecutor(max_workers=os.cpu_count()) as workers:
+        built = list(workers.map(build, tasks))
+    (out/'source-comparisons.json').write_text(json.dumps([row for _,row in built], indent=2)+'\n')
+    prepare_image([entry for entry,_ in built], out, frame_reader=frames)
+    prepare_export(out, out/'export')
+    files = {name:Path(path) for name,path in json.loads((out/'export/files.json').read_text()).items()}
+    options = SimpleNamespace(run=out/'raw', reload_plan=None,
+        driver=tree/'inputs/exporter/image_export', kernel_image=tree/'inputs/native.bzImage',
+        verify_only=False, private_prototypes=False, load_jobs=4, memory_mib=4096,
+        cpus=4, timeout_seconds=180)
+    options.run.mkdir(exist_ok=True)
+    export_units(files, options)
+    raw = options.run/'run'
+    loads = list(csv_rows(raw/'objects/loads.csv.gz'))
+    bodies = list(csv_rows(raw/'objects/objects.csv.gz'))
+    rows = []
+    for record in bodies:
+        if record['index'] != '0' or int(record['error']) or not record['file']:
+            continue
+        index = int(record['program'].removeprefix('entry-'))
+        source = built[index][1]
+        obj = out/(record['program']+'-jit.o')
+        obj.write_bytes(gzip.decompress((raw/'objects'/(record['file']+'.gz')).read_bytes()))
+        metrics = counts(obj, [source['function']])
+        rows.append(dict(function=source['function'], hints=source['hints'],
+            **metrics[source['function']], exported_object=str(obj)))
+    report = dict(selected=sorted(selected), source_comparisons=[row for _,row in built],
+        export_rc=int(gzip.decompress((raw/'export.rc.gz').read_bytes())),
+        loads=loads, bodies=rows,
+        limits='Same retained real component IR, option-only allocation comparison. Real KVM load/JIT export, no invocation of these full bodies, whole-image rebuild or workload speedup. Selection is diagnostic evidence, not an optimization/admission name list.')
+    (out/'receipt.json').write_text(json.dumps(report, indent=2)+'\n')
+    print(json.dumps(report))
+    if report['export_rc'] or len(rows) != len(tasks):
+        raise AssertionError('real body export incomplete; see '+str(out/'receipt.json'))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -399,10 +478,17 @@ def main():
     parser.add_argument('aot', type=Path, nargs='?')
     parser.add_argument('--out', type=Path)
     parser.add_argument('--objects', type=Path, help='scan retained unit program.o files for address-load folds')
+    parser.add_argument('--hint-body-controls', type=Path, metavar='TREE', help='export actual bodies with gained overwrite pairs')
+    parser.add_argument('--hint-pairs', type=Path, help='existing symbolic-load-physical.json comparison')
     parser.add_argument('--model-controls', type=Path, metavar='TREE', help='real-kernel export of source address models')
     parser.add_argument('--llvm-option', action='append', default=[], help='forward one upstream backend option to every control')
     parser.add_argument('--load-controls', action='store_true', help='also export and execute all scalar symbol-load widths')
     args = parser.parse_args()
+    if args.hint_body_controls:
+        if not args.hint_pairs or not args.out:
+            parser.error('--hint-body-controls requires --hint-pairs and --out')
+        hint_body_controls(args.hint_body_controls, args.hint_pairs, args.out)
+        return
     if args.model_controls:
         if not args.out:
             parser.error('--model-controls requires --out')
