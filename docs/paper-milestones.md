@@ -143,7 +143,13 @@ For each milestone, when reached:
   the Native arm alone at 0.165 and the image column at 0.116. One component
   candidate, `loop_add`, has no release variant, so it publishes the image's
   own body; `lo_ioctl` and `pci_restore_rebar_state` are blocked by
-  `CONFIG_IA32_EMULATION` and `CONFIG_PM` being unset. Two image cohorts were
+  `CONFIG_IA32_EMULATION` and `CONFIG_PM` being unset. **The selftest corpus
+  does not exercise two of the four**: no binary in it touches the loop driver
+  at all, so `loop_add` has no coverage there, and `inet_hash_connect` is
+  reached only as a by-product of `ipc__msgque`; `alloc_pid` (`pidfd__*`,
+  `timers__*`) and `filemap_get_entry` (`exec__*`, `x86__*`) are covered. The
+  LTP corpus's 2,996 rows are the general path check, and the witness runs
+  (jobs 695, 714) are what put the network and driver bodies into execution. Two image cohorts were
   measured (15:23 and 17:01); the publication-cost result agrees across both
   to within 0.003 on eight modes, so it is not one build's artefact, but the
   final numbers for the 11-23 freeze are to be rerun from one clean commit by
