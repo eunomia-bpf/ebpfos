@@ -425,6 +425,45 @@ def report(raw, output):
     print(json.dumps(dict(report=str(output), arms=len(rows), guest_execution='retained cohort only')))
 
 
+def ros2_pairs(tree, applications, raw, config):
+    """Repeat the existing loaded dataflow, preserving its diagnostics' scope."""
+    rows = []
+    for cycle in range(config['pairs']):
+        arms = ('native', 'aot') if cycle % 2 == 0 else ('aot', 'native')
+        pair = {image: collect_ros2(tree, applications, raw/f'{cycle:02d}-{image}',
+                                   image, config, interference=True) for image in arms}
+        row = dict(cycle=cycle)
+        for image, metrics in pair.items():
+            rates = metrics.get('reported_joint_state_rates_hz', [])
+            row.update({image+'_'+field: metrics.get(field) for field in (
+                'max_logged_overrun_loop_ms', 'max_reported_state_delivery_gap_ms',
+                'reported_lost_state_messages', 'postgres_tps', 'postgres_p99_ms')})
+            row[image+'_median_reported_state_rate_hz'] = statistics.median(rates) if rates else None
+            row.update({image+'_'+field: metrics['contention'].get(field) for field in (
+                'host_load1_max', 'host_vcpu_runqueue_wait_ms')})
+            row[image+'_guest_steal_fraction'] = (metrics['contention'].get(
+                'guest_cpu_counters') or {}).get('cpu', {}).get('steal_fraction')
+        for field in ('max_logged_overrun_loop_ms', 'max_reported_state_delivery_gap_ms'):
+            native, aot = (row[image+'_'+field] for image in ('native', 'aot'))
+            row[field+'_gap'] = aot-native if native is not None and aot is not None else None
+            row[field+'_ratio'] = aot/native if native and aot is not None else None
+        row['postgres_cost_ratio'] = pair['native']['postgres_tps']/pair['aot']['postgres_tps']
+        rows.append(row)
+        with (raw/'ros2-pairs.csv').open('w', newline='') as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(row), lineterminator='\n')
+            writer.writeheader()
+            writer.writerows(rows)
+    summary = dict(pairs=len(rows), requested_update_rate_hz=1000,
+                   simulated_hardware=True, interfering_load=True,
+                   scope='Existing loaded ROS 2 dataflow; logged overruns and state delivery are not a complete control-loop latency distribution')
+    for field in rows[0]:
+        if field.endswith(('_gap', '_ratio')):
+            values = [row[field] for row in rows if row[field] is not None]
+            summary[field] = dict(observed_pairs=len(values), median=statistics.median(values) if values else None)
+    (raw/'ros2-summary.json').write_text(json.dumps(summary, indent=2)+'\n')
+    print(json.dumps(summary))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tree', type=Path, required=True)
@@ -439,7 +478,7 @@ def main():
     parser.add_argument('--report-output', type=Path)
     parser.add_argument('--report-input', type=Path,
                         help='retained arm directory for event or host-scheduler reduction')
-    parser.add_argument('phase', choices=('pilot', 'contention-pilot', 'contention-report', 'host-scheduler-report', 'tools-pilot', 'integrity-pilot', 'ros2-pilot', 'ros2-load-pilot', 'ros2-report', 'pairs', 'attribute', 'trace', 'trace-report', 'report'))
+    parser.add_argument('phase', choices=('pilot', 'contention-pilot', 'contention-report', 'host-scheduler-report', 'tools-pilot', 'integrity-pilot', 'ros2-pilot', 'ros2-load-pilot', 'ros2-pairs', 'ros2-report', 'pairs', 'attribute', 'trace', 'trace-report', 'report'))
     args = parser.parse_args()
     raw = args.tree/'raw/realtime'/args.run
     config_path = raw/'config.json' if args.phase in ('trace-report', 'ros2-report', 'contention-report', 'host-scheduler-report', 'report') else HERE/'config.json'
@@ -493,6 +532,9 @@ echo CASE_REALTIME_END > /dev/console
         print(json.dumps(collect_ros2(args.tree, args.applications, raw/('pilot-'+args.pilot_image), args.pilot_image, config,
                                      interference=args.phase == 'ros2-load-pilot',
                                      host_scheduler_trace=args.host_scheduler_trace)))
+        return
+    if args.phase == 'ros2-pairs':
+        ros2_pairs(args.tree, args.applications, raw, config)
         return
     if args.phase in ('pilot', 'tools-pilot', 'integrity-pilot'):
         print(json.dumps(collect(args.tree, args.applications, raw/('pilot-'+args.pilot_image), args.pilot_image, config, 2,
