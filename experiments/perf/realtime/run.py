@@ -19,6 +19,7 @@ import tempfile
 import threading
 import time
 from contextlib import ExitStack
+from collections import Counter
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
@@ -382,9 +383,9 @@ echo $? > /output/stress.rc
             host_scheduler_trace=host_scheduler_trace)
     metrics = ros2_metrics(output, image)
     metrics['contention'] = json.loads((output/'contention.json').read_text())
-    metrics['dataflow_complete'] = all(status == 0 for status in metrics['statuses'].values())
+    metrics['commands_completed'] = all(status == 0 for status in metrics['statuses'].values())
     (output/'metrics.json').write_text(json.dumps(metrics, indent=2)+'\n')
-    if not metrics['dataflow_complete'] and not keep_failed:
+    if not metrics['commands_completed'] and not keep_failed:
         raise RuntimeError('ROS 2 startup/dataflow failed: '+str(metrics['statuses']))
     return metrics
 
@@ -426,16 +427,20 @@ def report(raw, output):
     print(json.dumps(dict(report=str(output), arms=len(rows), guest_execution='retained cohort only')))
 
 
-def ros2_pairs(tree, applications, raw, config):
+def ros2_pairs(tree, applications, raw, config, *, retained=False, report_output=None):
     """Repeat the existing loaded dataflow, preserving its diagnostics' scope."""
     rows = []
     for cycle in range(config['pairs']):
         arms = ('native', 'aot') if cycle % 2 == 0 else ('aot', 'native')
-        pair = {image: collect_ros2(tree, applications, raw/f'{cycle:02d}-{image}',
-                                   image, config, interference=True, keep_failed=True) for image in arms}
+        pair = {image: (json.loads((raw/f'{cycle:02d}-{image}'/'metrics.json').read_text())
+                       if retained else collect_ros2(tree, applications, raw/f'{cycle:02d}-{image}',
+                                   image, config, interference=True, keep_failed=True)) for image in arms}
         row = dict(cycle=cycle)
         for image, metrics in pair.items():
-            row[image+'_dataflow_complete'] = metrics['dataflow_complete']
+            # Successful commands and the returned state are distinct
+            # observations: an echo can succeed while reporting old state.
+            row[image+'_commands_completed'] = all(status == 0 for status in metrics['statuses'].values())
+            row[image+'_observed_joint_positions'] = json.dumps(metrics.get('observed_joint_positions'))
             row[image+'_statuses'] = json.dumps(metrics['statuses'], sort_keys=True)
             rates = metrics.get('reported_joint_state_rates_hz', [])
             row.update({image+'_'+field: metrics.get(field) for field in (
@@ -452,20 +457,24 @@ def ros2_pairs(tree, applications, raw, config):
             row[field+'_ratio'] = aot/native if native and aot is not None else None
         row['postgres_cost_ratio'] = pair['native']['postgres_tps']/pair['aot']['postgres_tps']
         rows.append(row)
-        with (raw/'ros2-pairs.csv').open('w', newline='') as stream:
+        destination = report_output or raw
+        destination.mkdir(parents=True, exist_ok=True)
+        with (destination/'ros2-pairs.csv').open('w', newline='') as stream:
             writer = csv.DictWriter(stream, fieldnames=list(row), lineterminator='\n')
             writer.writeheader()
             writer.writerows(rows)
-    summary = dict(pairs=len(rows), complete_dataflow_pairs=sum(
-                       row['native_dataflow_complete'] and row['aot_dataflow_complete'] for row in rows),
+    summary = dict(pairs=len(rows), completed_status_pairs=sum(
+                       row['native_commands_completed'] and row['aot_commands_completed'] for row in rows),
+                   position_observations={image: dict(Counter(
+                       row[image+'_observed_joint_positions'] for row in rows)) for image in ('native','aot')},
                    requested_update_rate_hz=1000,
                    simulated_hardware=True, interfering_load=True,
-                   scope='Existing loaded ROS 2 dataflow; logged overruns and state delivery are not a complete control-loop latency distribution')
+                   scope='Successful statuses do not establish command application; returned positions are reported separately. Logged overruns and state delivery are not a complete control-loop latency distribution')
     for field in rows[0]:
         if field.endswith(('_gap', '_ratio')):
             values = [row[field] for row in rows if row[field] is not None]
             summary[field] = dict(observed_pairs=len(values), median=statistics.median(values) if values else None)
-    (raw/'ros2-summary.json').write_text(json.dumps(summary, indent=2)+'\n')
+    (destination/'ros2-summary.json').write_text(json.dumps(summary, indent=2)+'\n')
     print(json.dumps(summary))
 
 
@@ -483,13 +492,17 @@ def main():
     parser.add_argument('--report-output', type=Path)
     parser.add_argument('--report-input', type=Path,
                         help='retained arm directory for event or host-scheduler reduction')
-    parser.add_argument('phase', choices=('pilot', 'contention-pilot', 'contention-report', 'host-scheduler-report', 'tools-pilot', 'integrity-pilot', 'ros2-pilot', 'ros2-load-pilot', 'ros2-pairs', 'ros2-report', 'pairs', 'attribute', 'trace', 'trace-report', 'report'))
+    parser.add_argument('phase', choices=('pilot', 'contention-pilot', 'contention-report', 'host-scheduler-report', 'tools-pilot', 'integrity-pilot', 'ros2-pilot', 'ros2-load-pilot', 'ros2-pairs', 'ros2-pairs-report', 'ros2-report', 'pairs', 'attribute', 'trace', 'trace-report', 'report'))
     args = parser.parse_args()
     raw = args.tree/'raw/realtime'/args.run
-    config_path = raw/'config.json' if args.phase in ('trace-report', 'ros2-report', 'contention-report', 'host-scheduler-report', 'report') else HERE/'config.json'
+    config_path = raw/'config.json' if args.phase in ('trace-report', 'ros2-report', 'ros2-pairs-report', 'contention-report', 'host-scheduler-report', 'report') else HERE/'config.json'
     config = json.loads(config_path.read_text())
     if args.phase == 'report':
         report(raw, args.report_output or raw/'report')
+        return
+    if args.phase == 'ros2-pairs-report':
+        ros2_pairs(args.tree, args.applications, raw, config, retained=True,
+                   report_output=args.report_output or raw/'report')
         return
     if args.phase == 'ros2-report':
         print(json.dumps(ros2_metrics(raw/('pilot-'+args.pilot_image), args.pilot_image)))
