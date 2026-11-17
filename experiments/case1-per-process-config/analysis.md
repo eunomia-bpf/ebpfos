@@ -87,6 +87,43 @@ upstream verifier, with `load_error` 0 and `target_binding.error` 0, and
 rule was retired at the end of each boot (`restored_entries` 1), so no boot
 left a bound body behind for the next.
 
+## Application integration: the dataflow exposed a kernel defect
+
+The machine arm's dataflow runs on the image unchanged:
+`/workspaces/store/trees/edit-loop-native/raw/case1/20261117/application/machine-off/metrics.json`
+records every startup status 0, both controllers `active`, `/joint_states`
+at 834 and 878 Hz, `max_logged_overrun_loop_ms` 3.20 and the commanded
+position observed. So the dataflow itself is sound on this image.
+
+The bound arm does not complete. `ros2_control_node` under the rule oopses on
+its first file creation (`ramfs_mknod` → `__d_instantiate` →
+`d_flags_for_inode` → `ebpfos_operations_resolve` →
+`bpf_operations_set_put`), writing refcount at `0xc0000000`
+(`/workspaces/store/trees/edit-loop-native/raw/case1/20261117/application/process-on/run-serial.log.gz`):
+
+    BUG: unable to handle page fault for address: 00000000c0000000
+    #PF: supervisor write access in kernel mode
+    RIP: bpf_operations_set_put+0xa/0x40
+    Call Trace: ebpfos_operations_resolve+0x8c/0xc0
+                d_flags_for_inode / __d_instantiate / d_make_persistent
+                ramfs_mknod / path_openat / do_sys_open
+
+`0xc0000000` is `PTR_ERR(-ENOMEM)` in the low 32 bits, so a snapshot pointer
+that should be NULL reached `bpf_operations_set_put` as an error value. The
+reading of the sources that fits: `bpf_operations_compose`
+(`kernel/kernel/ebpfos/operations.c:464`) returns a bare NULL when
+`have - remove + add` is 0, while an owner's `global` is only ever assigned
+from `rcu_dereference(global_operations)`
+(`kernel/kernel/ebpfos/operations.c:601`) or put at line 635, and the case's
+own 28 boots never create a file from a task holding a rule (the case's
+workload only maps memory), so the difference is this dataflow creating files
+with a rule published.
+
+This is reported as an open defect with its raw trace, not as a case result.
+It is the first thing the case's application arm contributed: the per-process
+configuration works for the workload it was measured on and the same image
+oopses once a real application creates files under a rule.
+
 ## Limits
 
 - The configuration promise is externally maintained: a process that changes
