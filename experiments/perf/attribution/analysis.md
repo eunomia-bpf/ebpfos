@@ -1828,17 +1828,17 @@ compiled helper dispatch or symbol-specific exclusion is added.
 | Control | Result | Target seconds |
 | --- | --- | ---: |
 | 1295 existing host binary, same-source merge | 248 assertions pass | 6 |
-| 1296 real Linux unit re-emission | branch reads at0x245a0 /0x14020 retained | 106 |
+| 1296 real Linux unit re-emission | branch reads at 0x245a0 / 0x14020 retained | 106 |
 | 1297 first guest fixture preparation | unsupported p operand, before guest | 31 |
 | 1298 expanded same-/different-source host control | 256 assertions pass | 5 |
-| 1299 existing four-CPU KVM node | six normal loads,768 exact CPU comparisons,zero failures | 10 |
+| 1299 existing four-CPU KVM node | six normal loads, 768 exact CPU comparisons, zero failures | 10 |
 
 The first fixture used a source operand form this MC lifter does not support;
 it was corrected to two supported spellings of the same memory operand.
 That failed codegen and its raw output remain. The successful control uses
 kernel c6acd9425e, the sole rebuilt Native base, and the existing per-CPU
 program/driver in defined and external-storage modes. Each existing,
-selected and merged route executes128times across four guest CPUs. Every
+selected and merged route executes128 times across four guest CPUs. Every
 loaded JIT body contains GS access and no call instruction. This extends
 one existing guest node and one existing host binary, without adding a host
 test node. It proves the focused emission/load/execute behavior; another
