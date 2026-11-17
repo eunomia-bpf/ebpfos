@@ -2819,3 +2819,82 @@ already shows the read-only per-CPU invocation without the old full scratch
 def set. Future lowering work must inspect the actual operation and its full
 native invocation contract, not infer preservation from a helper-only proof
 or rerun the old missing-declaration fixture as a production improvement.
+
+
+### Existing CPU pointer producer and invocation-effect annotations, November 17
+
+Question: did the declared register effects accidentally block an already
+supported typed CPU pointer producer? bindCpuPointerProducer matched the
+actual symbol and identical Native return type but rejected every additional
+function annotation beyond registration and the existing payload-ID codec.
+The current Native's function-level bpf_kop_preserved_regs declaration was
+therefore treated as an unsupported return-type contract. Invocation register
+effects do not change that return type.
+
+The existing test_percpu_effects host node now includes four small Native BTF
+controls: existing registration/payload metadata, an added function-level
+preserved-register declaration, an unknown return role, and a parameter-level
+declaration. Its temporary BTF fixtures use libbpf APIs; no second kernel,
+Native build or image is created. Baseline 1391 fails assertion seven in ten
+seconds: the added function-level register-effect tag blocks the producer.
+Source 8c85dd0c70 relaxes that one annotation filter. Original symbol and
+return matching, unknown roles, parameter-level annotations and tag flags
+retain their existing behavior. No name list, new ABI, descriptor, source
+permission, verifier/runtime/compiler admission check or Native instruction
+inference is added. Final 1393 passes all 287 assertions in the SAME host
+node in eight seconds. Producer metadata still grants no storage or writes.
+
+To inspect bodies before another image run, the existing lower_unit --batch
+and --collect interfaces are composed into perf-compiler-subset-lower. It
+refreshes both shared plugins/tools, updates the same 48 canonical unit paths
+and index, and records its lowering JSON. It does not prepare or export
+objects or write an image. CORE's concurrent export1392 reads sealed bound.o
+inputs under inputs/prepared, separately from these unit paths. This separates
+real data dependencies without another lowerer, Source copy, build tree or lock.
+
+Job 1394, actual/requested b786dd150b / checkout kernel 3f43929d1d, completes
+48-unit lowering in 83 seconds, then all 96 pressure emissions over those
+units in 12 seconds, 24 workers. On the intersection with the prior 47-body
+Greedy cohort, frame stores change 165 to 164 and loads remain 248. The
+representative get_current MIR previously materialized __percpu_area into r1
+and passed that address to the per-CPU read operation. It now emits the
+EXISTING zero-argument current_task KOperation and returns its result, removing
+one LD_imm64 machine instruction and that r1 input. copy_process has one fewer
+static frame store. Fourteen normalized post-allocation bodies differ.
+
+[The 94 before/after rows](cpu-producer-body-effects-20261117.csv) retain the
+same-function intersection, frame metrics and raw MIR paths. The additional
+48th unit remains in raw, not silently included in the 47-body total. These
+are static accesses, including locals, not dynamically weighted spill costs.
+Crucially, CORE also rebuilt the Native base between these cohorts. Current
+Native bzImage is 5,018,624 bytes / mtime_ns 1794912306261190810; its vmlinux
+is 153,392,680 bytes / mtime_ns 1794912299654207712. The earlier cohort's
+Native was 5,022,720 bytes. These are DIFFERENT base cohorts; the aggregate
+body changes cannot be attributed solely to this annotation fix or promoted
+to timing improvement. The direct producer filter regression has its own
+host reproduction above.
+
+Focused KVM and paired measurements are pending, not claimed passing:
+1396 /1794913821917635776 uses the standard 48-unit subset link/smoke and
+full-manifest restore/smoke after CORE's canonical rebuild1395. CORE found
+that re-export1392 still used stale prepared Native slices, so1395 first
+regenerates the canonical preparation/export/link chain. Our Source-only
+work could proceed while that export ran; image writes must follow the
+real current producer. That full export was already ahead of our subset
+KVM proof; this actual order is recorded, not described as a pre-export
+proof. No further full export is requested for this compiler fix before
+consuming the subset result. The restore will use the CURRENT regenerated
+full manifest, not claim the old producer1300 remains installed.
+
+Reader1397 /1794913906398693529 follows1396: existing body comparison,
+ten alternating fork pairs and ten syscall/application cycles, four vCPUs
+individually pinned to host0-3, same workloads and parameters. The existing
+plain contention records remain enabled; no host tracing or benchmark
+change. Both image and Native base changed, so new same-base ratios are
+necessary. Previous fork1.135946/exec1.150825/key-value1.046170 results remain
+historical to producer1300 and its Native base, not measurements of the new
+pair. A failed dependency means new proof/ratios are unobserved. Raw starts
+under attribution/20261117-cpu-producer-subset-boot and
+20261117-owner-producer-isolation-pairs-{fork,syscalls}. Readers/writers are
+coordinated through actual queue IDs and lane inboxes. No second image/base,
+private source copy, paper/design/story/benchmark or coverage change.
