@@ -85,10 +85,10 @@ int main(int argc,char **argv){
   char *b = blocks[round & 255];
   b[4096] = (char)round;
   sink += (unsigned char)b[4096];
-  if (round & 1) munmap(b, 16384);
-  else { b[8192] = b[0]; }
+  b[8192] = b[0];
  }
  uint64_t elapsed = now()-start;
+ for (int i = 0; i < 256; ++i) munmap(blocks[i], 16384);
  printf("worker,%s,%d,%d,%d,%llu,%u,%d\n", name, ROUNDS, low_ok, low_errno,
         (unsigned long long)elapsed, (unsigned)sink, (int)getuid());
  return 0;
