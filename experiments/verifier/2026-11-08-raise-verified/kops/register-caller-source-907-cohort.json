@@ -1,0 +1,18 @@
+{
+  "opcode": "TRAP",
+  "requires": null,
+  "source": "/workspaces/store/trees/edit-loop-native/raw/kops-definition-subset-register-hidden-result-abi-20261117/verification",
+  "native_family": null,
+  "diagnostic": null,
+  "baseline_cohort": true,
+  "batch_size": 2048,
+  "memory_mib": 6144,
+  "load_jobs": 3,
+  "load_cpu_seconds": 60,
+  "timeout_seconds": 600,
+  "selection_error_class": "register_initialization",
+  "unmapped_definitions": 0,
+  "retained_missing": false,
+  "selected_definitions": 26,
+  "prepared_entries": 26
+}

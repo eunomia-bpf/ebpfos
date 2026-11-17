@@ -5269,3 +5269,32 @@ ends25 cases/zero errors. Pipeline14s, actual8GiB/PSS443655168bytes.
 These are host results only, with both failure/pass evidence retained.
 The next real comparison selects all26 remaining register refusals from904
 on the same Native/frozen settings. Coverage definitions remain unchanged.
+
+### 2026-11-17: complete-caller focused result and route limit
+
+907 completes26/26 real normal-load verdicts, all rejected at the same
+register initialization diagnostics as904: zero new passes. All16 retained
+batch labels finish, with0 missing, budget, incomplete or infrastructure
+outcomes. Same captured Native kernelc6acd9425e7214a1b87b20c874a5aae75701b7fa,
+image5010432/mtime_ns1794894843944256681, sourcec1a50661e5 and frozen
+6144MiB/3loads/60CPU seconds/2048batch/600timeout.
+
+| Outcome | Selected baseline | Focused907 |
+| --- | ---: | ---: |
+| Verified | 0 | 0 |
+| Register initialization refusal | 26 | 26 |
+
+The canonical extraction log confirms existing parameter projections ran,
+including hidden-result entries, but none of this residual cohort received
+a sufficient physical description. The complete-caller wiring and its host
+fixture are not evidence of definition admission. Do not repeat this class
+without a new observed cause. Next inspect the distinct undefined/callee
+register cases and the source evidence missing from promoted fields.
+
+Compiler64s plus class1490s includes the one canonical Source refresh. Actual
+12GiB, sampled PSS12556874752bytes, below its12884901888byte limit. Summed RSS
+reaches37.7GB because forked workers share source pages; it is not private
+memory usage. Raw extraction/guest logs and the generated per-entry table,
+comparison, preparation, completeness and queue/memory/times are retained.
+No Native or AOT image was built; no workload boot, new semantic proof or
+headline coverage gain is claimed. Native/Source/prepared are released.
