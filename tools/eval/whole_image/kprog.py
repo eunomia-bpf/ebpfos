@@ -567,9 +567,13 @@ def register_observations(tree,output,jobs,*,stack_aliases=False,dispatch=False,
             # adapter out of line so the host compiler cannot duplicate its
             # large dispatcher into every fixed-form observation wrapper.
             if index==0:
-                code += ['static __attribute__((noinline)) void sim_dispatch(struct state *s,',
+                # Consume an explicit scalar BPF return: a void subprogram
+                # can leave a private stack pointer in R0 at its exit.
+                result_type='unsigned' if bpf else 'void'
+                result=['return width;'] if bpf else []
+                code += [f'static __attribute__((noinline)) {result_type} sim_dispatch(struct state *s,',
                          'unsigned destination,unsigned input,unsigned width,unsigned aux) {',
-                         *adapter,'}']
+                         *adapter,*result,'}']
             simulation=[f'sim_dispatch(s,{dst},{src},X86_WIDTH_{width},{(dshift<<8)|(sshift<<16)});']
         else:
             simulation=adapter
@@ -610,8 +614,7 @@ SEC("socket") int observe_registers(struct __sk_buff *ctx) {
  __u32 key=ctx->mark;
  struct model_observation *input=bpf_map_lookup_elem(&observations,&key);
  if (!input) return 0;
- sim_dispatch(&input->state,input->args.destination,input->args.input,input->args.width,input->args.aux);
- return 0;
+ return sim_dispatch(&input->state,input->args.destination,input->args.input,input->args.width,input->args.aux);
 }
 char LICENSE[] SEC("license")="GPL";
 ''')
