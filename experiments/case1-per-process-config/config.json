@@ -1,0 +1,24 @@
+{
+  "question": "Case study 1: a whole-machine configuration bound to one process",
+  "root": "prep_new_page",
+  "assumption": {
+    "global": "init_on_alloc",
+    "value": 1,
+    "scope": "the selected process tree only; the peer keeps the image's own value",
+    "lifetime": "retire before the setting changes; the case's promise is externally maintained"
+  },
+  "generator": "tools/componentizer/component_link/version_object.cpp",
+  "source_profile": "Isolation configuration Native, Clang/LLD18, shared persistent tree",
+  "source_snapshot": "inputs/linked-ir.preopt.bc",
+  "generated_root": "prep_new_page",
+  "arms": [
+    "generic",
+    "specialized"
+  ],
+  "machine_value": 0,
+  "bound_value": 1,
+  "claim": "the selected process allocates under init_on_alloc=1, its peer stays at the image value, and the peer's throughput and latency match the machine-value arms",
+  "performance": "not measured",
+  "bound_arm": "specialized",
+  "image_arm": "generic"
+}
