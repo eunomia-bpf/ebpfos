@@ -236,7 +236,7 @@ def symbolic_load_lifetimes(folder, out):
 
 
 def pressure_cohort(units, entries, codegen, out, allocator_variants=False, contract_btf=None,
-                    scheduler_variants=False):
+                    scheduler_variants=False, cohort=None, symbolic_hints=False):
     """Inspect actual allocation on the compiler-derived chain, using one backend.
 
     The control uses LLVM's debug stripping to retain the ordinary register
@@ -244,12 +244,14 @@ def pressure_cohort(units, entries, codegen, out, allocator_variants=False, cont
     controlled old-compiler speedup. Object bytes stay in anonymous memory;
     compiler MIR, outcomes and per-definition metrics are retained as raw data.
     """
-    names = set(reachable(entries))
+    names = {row['function'] for row in json.loads(cohort.read_text())} if cohort else set(reachable(entries))
     selected = [row for row in json.loads((units/'compilation.json').read_text())
                 if row.get('stage') == 'compiled' and row.get('function') in names]
     out.mkdir(parents=True, exist_ok=True)
 
     variants = {'source-abi': (), 'reserved-control': ()}
+    if symbolic_hints:
+        variants['symbolic-hints'] = ('--bpf-symbolic-load-hints=true',)
     if allocator_variants:
         variants.update({
             'split-size': ('--split-spill-mode=size',),
@@ -400,6 +402,8 @@ def main():
     parser.add_argument('--contract-btf', type=Path,
                         help='also compile a declared-register comparison using this BTF fixture')
     parser.add_argument('--codegen', type=Path, help='the shared candidate compiler')
+    parser.add_argument('--pressure-cohort', type=Path, help='diagnostic unit/function cohort instead of entry origins')
+    parser.add_argument('--symbolic-hints', action='store_true', help='compare single-use symbolic-load allocation hints')
     parser.add_argument('--allocator-variants', action='store_true',
                         help='also compare upstream greedy spill splitting and wider bounded eviction')
     parser.add_argument('--scheduler-variants', action='store_true',
@@ -419,7 +423,8 @@ def main():
         if not args.entries or not args.codegen or not args.out:
             parser.error('--units requires --entries, --codegen and --out')
         raise SystemExit(pressure_cohort(args.units, args.entries, args.codegen, args.out,
-                                        args.allocator_variants,args.contract_btf,args.scheduler_variants))
+                                        args.allocator_variants,args.contract_btf,args.scheduler_variants,
+                                        args.pressure_cohort,args.symbolic_hints))
     if not args.native or not args.aot:
         parser.error('native and aot images are required without --units')
     read_chain(args.entries)

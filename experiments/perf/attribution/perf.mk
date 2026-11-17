@@ -318,3 +318,7 @@ perf-object-before perf-object-after:
 .PHONY: perf-stack-slot-kvm
 perf-stack-slot-kvm:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q --guest --guest-config=$(PERF_STACK_CONFIG) --guest-results=$(T)/raw/attribution/$(PERF_RUN)/stack-slots tools/componentizer/whole_kernel/test_native_call_clobber_guest.py::test_native_call_clobber_guest
+
+.PHONY: perf-symbolic-hint-cohort
+perf-symbolic-hint-cohort: tools
+	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/stackuse.py --units $(T)/units --entries $(T)/inputs/usecases/specialization/specialized/package/entries.json --pressure-cohort $(PERF_UNIT_BATCH) --symbolic-hints --codegen $(T)/compiler/bpf-codegen --out $(T)/raw/attribution/$(PERF_RUN)/register-pressure

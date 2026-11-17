@@ -113,3 +113,77 @@ diff --git a/llvm/lib/Target/BPF/BPFISelLowering.cpp b/llvm/lib/Target/BPF/BPFIS
      Callee = DAG.getTargetGlobalAddress(G->getGlobal(), CLI.DL, PtrVT,
                                          G->getOffset(), 0);
    } else if (ExternalSymbolSDNode *E = dyn_cast<ExternalSymbolSDNode>(Callee)) {
+
+--- a/llvm/lib/Target/BPF/BPFRegisterInfo.h
++++ b/llvm/lib/Target/BPF/BPFRegisterInfo.h
+@@ -29,3 +29,9 @@
+   BitVector getReservedRegs(const MachineFunction &MF) const override;
+ 
++  bool getRegAllocationHints(Register VirtReg, ArrayRef<MCPhysReg> Order,
++                             SmallVectorImpl<MCPhysReg> &Hints,
++                             const MachineFunction &MF,
++                             const VirtRegMap *VRM = nullptr,
++                             const LiveRegMatrix *Matrix = nullptr) const override;
++
+   bool eliminateFrameIndex(MachineBasicBlock::iterator MI, int SPAdj,
+--- a/llvm/lib/Target/BPF/BPFRegisterInfo.cpp
++++ b/llvm/lib/Target/BPF/BPFRegisterInfo.cpp
+@@ -12,3 +12,5 @@
+ 
+ #include "BPFRegisterInfo.h"
++#include "BPFInstrInfo.h"
++#include "llvm/CodeGen/VirtRegMap.h"
+ #include "BPF.h"
+@@ -51,3 +53,52 @@
+ }
+ 
++static cl::opt<bool> BPFSymbolicLoadHints(
++    "bpf-symbolic-load-hints", cl::Hidden, cl::init(false),
++    cl::desc("Prefer one register for a single-use symbolic address and load"));
++
++bool BPFRegisterInfo::getRegAllocationHints(
++    Register VirtReg, ArrayRef<MCPhysReg> Order,
++    SmallVectorImpl<MCPhysReg> &Hints, const MachineFunction &MF,
++    const VirtRegMap *VRM, const LiveRegMatrix *Matrix) const {
++  bool Hard = TargetRegisterInfo::getRegAllocationHints(
++      VirtReg, Order, Hints, MF, VRM, Matrix);
++  if (!BPFSymbolicLoadHints || !VRM)
++    return Hard;
++  const auto &MRI = MF.getRegInfo();
++  auto ordinaryLoad = [](const MachineInstr &MI) {
++    return MI.mayLoad() && !MI.mayStore() && !MI.hasUnmodeledSideEffects() &&
++           MI.getNumExplicitOperands() == 3 && MI.getOperand(0).isReg() &&
++           MI.getOperand(1).isReg() && MI.getOperand(2).isImm();
++  };
++  auto symbolicAddress = [&](Register Reg) {
++    if (!Reg.isVirtual() || !MRI.hasOneNonDBGUse(Reg)) return false;
++    const auto *Def = MRI.getUniqueVRegDef(Reg);
++    return Def && Def->getOpcode() == BPF::LD_imm64 &&
++           Def->getOperand(1).isGlobal();
++  };
++  const auto *Def = MRI.getUniqueVRegDef(VirtReg);
++  Register Peer;
++  if (symbolicAddress(VirtReg)) {
++    const auto &Use = *MRI.use_instr_nodbg_begin(VirtReg);
++    if (ordinaryLoad(Use) && Use.getOperand(1).getReg() == VirtReg)
++      Peer = Use.getOperand(0).getReg();
++  } else if (Def && ordinaryLoad(*Def) &&
++             symbolicAddress(Def->getOperand(1).getReg())) {
++    Peer = Def->getOperand(1).getReg();
++  }
++  if (!Peer.isVirtual()) return Hard;
++  auto Physical = VRM->getPhys(Peer);
++  if (!Physical) return Hard;
++  // Hints change preference only. Greedy allocation retains its ordinary
++  // interference, register-class and reservation decisions, including aliases.
++  auto Reserved = getReservedRegs(MF);
++  for (auto Candidate : Order)
++    if (!Reserved.test(Candidate) && regsOverlap(Candidate, Physical)) {
++      if (!llvm::is_contained(Hints, Candidate))
++        Hints.insert(Hints.begin(), Candidate);
++      break;
++    }
++  return Hard;
++}
++
+ static void WarnSize(int Offset, MachineFunction &MF, DebugLoc& DL)
