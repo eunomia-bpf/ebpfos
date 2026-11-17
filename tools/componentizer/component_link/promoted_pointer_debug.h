@@ -2,6 +2,7 @@
 #pragma once
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "unit_types.h"
+#include "../plan/koperation_result.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/MapVector.h"
 #include "llvm/ADT/SmallPtrSet.h"
@@ -14,11 +15,12 @@
 namespace component_link {
 // Recover an actual promoted pointer value from caller debug bindings and
 // exact source field loads. This describes an existing SSA argument; it adds
-// neither executable operations nor pointer authority. Unknown/escaping calls,
-// ambiguous objects, unions and padding never supply a source description.
+// neither executable operations nor pointer authority. Values without source
+// bindings, ambiguous objects, unions and padding supply no description.
 class PointerSourceDescriptions {
   llvm::Module &module;
   llvm::DenseMap<llvm::Function *, llvm::DenseMap<llvm::Value *, llvm::DIType *>> objects;
+  llvm::DenseMap<llvm::Function *, llvm::DenseMap<llvm::Value *, llvm::DIType *>> pointerValues;
   static llvm::DIType *unqualified(llvm::DIType *type) {
     using namespace llvm;
     SmallPtrSet<DIType *, 8> seen;
@@ -40,6 +42,7 @@ class PointerSourceDescriptions {
     auto [found, inserted] = objects.try_emplace(&function);
     if (!inserted) return found->second;
     auto &result = found->second;
+    auto &values = pointerValues[&function];
     auto assignedBase = [](DIExpression *expression) {
       auto elements = expression->getElements();
       return elements.empty() || (elements.size() == 3 &&
@@ -85,6 +88,7 @@ class PointerSourceDescriptions {
         if (outer->getScope()->getSubprogram() != function.getSubprogram()) return;
       }
       DIType *type = variable->getType();
+      DIType *pointerType = nullptr;
       int64_t offset = 0;
       Value *base = value;
       if (address) {
@@ -107,11 +111,17 @@ class PointerSourceDescriptions {
                 cast<Instruction>(base)->getFunction() != &function)) ||
             !pointer || pointer->getTag() != dwarf::DW_TAG_pointer_type ||
             pointer->getSizeInBits() != 64 || hasSourceTypeQualifiers(pointer->getAnnotations())) return;
+        pointerType = type;
         type = unqualified(pointer->getBaseType());
       }
       if (!type) return;
       auto [previous, fresh] = result.try_emplace(base, type);
       if (!fresh && (!previous->second || !same(previous->second, type))) previous->second = nullptr;
+      if (pointerType) {
+        auto [previousValue, freshValue] = values.try_emplace(base, pointerType);
+        if (!freshValue && (!previousValue->second || !same(previousValue->second, pointerType)))
+          previousValue->second = nullptr;
+      }
     };
     for (Instruction &instruction : instructions(function)) {
       if (auto *value = dyn_cast<DbgDeclareInst>(&instruction))
@@ -205,6 +215,22 @@ class PointerSourceDescriptions {
     using namespace llvm;
     if (!value->getType()->isPointerTy() || value->getType()->getPointerAddressSpace() ||
         !active.insert(value).second) return nullptr;
+    // Optimized record fields can arrive directly from an ordinary call,
+    // without an intervening load. Reuse its exact whole-value C description
+    // already accepted by bindings(), not the allocator's opaque prototype.
+    // Machine-operation results retain their separate semantic obligations.
+    if (auto *call = dyn_cast<CallInst>(value);
+        call && !call->isInlineAsm() && !isa<IntrinsicInst>(call) &&
+        !call->hasFnAttr("ebpfos.koperation.func") &&
+        !ebpfos::existingKoperationMetadata(*call, "ebpfos.koperation.func")) {
+      auto &source = bindings(*call->getFunction());
+      auto &values = pointerValues[call->getFunction()];
+      auto object = source.find(value), pointer = values.find(value);
+      DIType *result = object != source.end() && object->second && pointer != values.end()
+          ? pointer->second : nullptr;
+      active.erase(value);
+      return result;
+    }
     // A private caller can itself have a promoted pointer formal. Follow its
     // real incoming values rather than assigning its stale enclosing-record
     // prototype to that register. Every non-null leaf must identify the same

@@ -8,6 +8,7 @@
 #include "../component_link/value_debug.h"
 #include "../component_link/undefined_operand.h"
 #include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/InlineAsm.h"
 #include "llvm/IR/Verifier.h"
 #include <fstream>
 #include <iostream>
@@ -121,10 +122,10 @@ static void nativeSRetParameterABI() {
   std::cout << "native_sret_parameter_abi,1\n";
 }
 static void promotedIncomingParameterABI() {
-  for (unsigned mode : {0U, 1U, 2U, 3U, 4U}) {
+  for (unsigned mode : {0U, 1U, 2U, 3U, 4U, 5U, 6U, 7U, 8U, 9U}) {
     bool unknown = mode == 4;
-    bool layoutOnly = mode == 0 || mode == 1 || mode == 4;
-    bool expected = layoutOnly && !unknown;
+    bool layoutOnly = mode == 0 || mode == 1 || mode >= 4;
+    bool expected = layoutOnly && !unknown && mode != 6 && mode != 7 && mode != 8 && mode != 9;
     LLVMContext context; Module module("incoming-parameter-abi", context);
     module.setTargetTriple("x86_64-unknown-linux-gnu");
     module.setDataLayout("e-p:64:64-i64:64-n32:64");
@@ -178,11 +179,35 @@ static void promotedIncomingParameterABI() {
     auto *a = builder.CreateLoad(ptr, caller->getArg(0));
     auto *b = builder.CreateLoad(ptr, builder.CreateConstGEP1_64(builder.getInt8Ty(), caller->getArg(0), 8));
     Value *actualFirst = unknown ? builder.CreateIntToPtr(caller->getArg(1), ptr) : a;
-    auto *call = builder.CreateCall(root, {actualFirst, b, caller->getArg(1)});
+    Value *actualSecond = b;
+    if (mode >= 5) {
+      auto *providerType = FunctionType::get(ptr, false);
+      if (mode == 8)
+        actualSecond = builder.CreateCall(providerType,
+            InlineAsm::get(providerType, "", "=r", true));
+      else {
+        auto *provider = Function::Create(providerType, GlobalValue::ExternalLinkage,
+            "opaque_provider", module);
+        actualSecond = builder.CreateCall(provider);
+      }
+      cast<Instruction>(actualSecond)->setDebugLoc(DILocation::get(context, 2, 0, callerScope));
+      if (mode == 9) ebpfos::describeKoperation(*cast<CallInst>(actualSecond), 1);
+    }
+    auto *call = builder.CreateCall(root, {actualFirst, actualSecond, caller->getArg(1)});
     call->setDebugLoc(DILocation::get(context, 2, 0, callerScope));
     builder.CreateRet(call);
     debug.insertDbgValueIntrinsic(caller->getArg(0), input, debug.createExpression(),
         DILocation::get(context, 2, 0, callerScope), a);
+    if (mode >= 5 && mode != 6) {
+      auto *result = debug.createAutoVariable(callerScope, "second_value", file, 2, secondType);
+      debug.insertDbgValueIntrinsic(actualSecond, result, debug.createExpression(),
+          DILocation::get(context, 2, 0, callerScope), call);
+      if (mode == 7) {
+        auto *conflict = debug.createAutoVariable(callerScope, "conflicting_value", file, 2, firstType);
+        debug.insertDbgValueIntrinsic(actualSecond, conflict, debug.createExpression(),
+            DILocation::get(context, 2, 0, callerScope), call);
+      }
+    }
     debug.finalize(); assert(!verifyModule(module, &errs()));
     SmallPtrSet<DIType *, 8> fields;
     assert((component_link::sourceFragmentField(record, 0, 64, fields) == firstType) == layoutOnly);
@@ -198,7 +223,7 @@ static void promotedIncomingParameterABI() {
     } else assert(root->getSubprogram()->getType() == logical);
     unsigned index = 0;
     for (Instruction &instruction : instructions(root)) assert(body[index++] == &instruction);
-    assert(index == body.size() && call->getArgOperand(0) == actualFirst && call->getArgOperand(1) == b);
+    assert(index == body.size() && call->getArgOperand(0) == actualFirst && call->getArgOperand(1) == actualSecond);
     assert(!verifyModule(module, &errs()));
   }
   std::cout << "promoted_incoming_parameter_abi,1\n";
