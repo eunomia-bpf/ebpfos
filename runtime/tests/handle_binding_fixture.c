@@ -7,6 +7,7 @@
 #include <linux/net.h>
 #include <linux/miscdevice.h>
 #include <linux/uaccess.h>
+#include <linux/ebpfos_operations.h>
 #include <net/sock.h>
 #include <net/net_namespace.h>
 #include "handle_binding_fixture.h"
@@ -70,6 +71,9 @@ static long snapshot(struct file *control, unsigned int cmd, unsigned long arg)
  view.inode = (unsigned long)file_inode(file);
  view.data_inode = (unsigned long)d_real_inode(file_dentry(file));
  view.file_selected = file->f_op->fsync == handle_fsync;
+ view.operations_table = (unsigned long)file->f_op;
+ view.splice_read = (unsigned long)file->f_op->splice_read;
+ view.bound_operations = file->ebpfos_operations ? ebpfos_operations_bound(file->ebpfos_operations) : 0;
  sock = sock_from_file(file);
  view.sock = sock ? (unsigned long)sock->sk : 0;
  view.socket_selected = sock && sock->ops->mmap == handle_mmap;

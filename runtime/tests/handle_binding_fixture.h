@@ -7,6 +7,8 @@ struct handle_snapshot {
  __s32 fd;
  __u32 file_selected, socket_selected;
  __u64 handle, inode, data_inode, sock;
+ __u64 operations_table, splice_read;
+ __u32 bound_operations;
 };
 #define HANDLE_SNAPSHOT _IOWR('H', 7, struct handle_snapshot)
 #endif

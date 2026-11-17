@@ -920,6 +920,30 @@ exit "$status"
         subprocess.run(['sh', '-n', path], check=True)
         files[name] = path
     package = a.switch_package
+    probe = bool(package and a.switch_probe_file)
+    probe_load = probe_start = probe_withdraw = ''
+    if probe:
+        from runtime.native.native_build import observer_module
+        from tools import toolchain
+        files['handle_binding_fixture.ko'] = observer_module(
+            a.tree/'build', a.tree/'kernel', a.tree/'runtime-observer',
+            pahole=ROOT/'scripts/pahole-globals.sh', fixture=ROOT/'runtime/tests/handle_binding_fixture.c')
+        files['file-choice-probe'] = toolchain.path('file-choice-probe')
+        probe_load = '/bin/busybox insmod /handle_binding_fixture.ko\n'
+        probe_command = (f'echo 0 > /sys/fs/cgroup/case4-{a.switch_application}/cgroup.procs; '
+                         f'exec /file-choice-probe {shlex.quote(a.switch_probe_file)} /output/file-choices')
+        probe_start = (f'$bb sh -c {shlex.quote(probe_command)} '
+                       '> /output/file-choices.stdout 2> /output/file-choices.stderr &\n'
+                       'probe=$!\nfor attempt in $($bb seq 1 6000); do\n'
+                       ' [ ! -e /output/file-choices.ready ] || break\n $bb sleep 0.01\ndone\n'
+                       '[ -e /output/file-choices.ready ]\n')
+        hold = hold.replace('/bin/busybox sleep 1',
+            '/bin/busybox touch /output/file-choices.published\n'
+            'while [ ! -e /output/file-choices.observed ]; do /bin/busybox sleep 0.01; done\n'
+            '/bin/busybox sleep 1')
+        (out/'case4-hold.sh').write_text(hold)
+        probe_withdraw = ('$bb touch /output/file-choices.withdrawn\nwait "$probe"\n'
+                          'echo 0 > /output/file-choices.rc\n')
     if package:
         supplied = json.loads((package/'files.json').read_text())
         files.update({'switch/'+name: Path(source).resolve() for name, source in supplied.items()})
@@ -935,7 +959,7 @@ exit "$status"
                        '> /output/publication.stdout 2> /output/publication.stderr')
     else:
         publication = '/bin/busybox sh /case4-snapshot.sh midrun'
-    script = SETUP+'''
+    script = SETUP+probe_load+'''
 bb=/bin/busybox
 $bb mkdir -p /sys/fs/cgroup
 $bb mount -t cgroup2 none /sys/fs/cgroup
@@ -954,7 +978,7 @@ for attempt in $($bb seq 1 6000); do
  $bb sleep 0.05
 done
 [ "$ready" -eq 1 ] || exit 124
-echo CASE_REALTIME_START > /dev/console
+'''+probe_start+'''echo CASE_REALTIME_START > /dev/console
 echo go > /output/clients-go
 for app in nginx redis database; do
  for attempt in $($bb seq 1 100); do
@@ -970,7 +994,7 @@ set +e
 publication_status=$?
 set -e
 echo "$publication_status" > /output/publication.rc
-$bb sh /case4-snapshot.sh after-withdraw
+'''+probe_withdraw+'''$bb sh /case4-snapshot.sh after-withdraw
 status=$publication_status
 for app in nginx redis database; do
  worker=$($bb cat /output/$app.worker-pid)
@@ -1012,6 +1036,8 @@ exit "$status"
                   30, files, script, timeout_seconds=600)
     raw = out/'run'
     metrics = parse(raw, apps, 'postgres')
+    if probe and read(raw, 'file-choices.rc').strip() != '0':
+        raise ValueError('file choice probe failed; raw retained')
     if read(raw, 'database-integrity.rc').strip() != '0':
         raise ValueError('pg_amcheck failed; raw retained')
     for app in apps:
@@ -1090,6 +1116,7 @@ def main():
                    help='four-page normal readaround without asynchronous continuation')
     p.add_argument('--image', choices=('native', 'aot'), default='native')
     p.add_argument('--run', required=True)
+    p.add_argument('--switch-probe-file', help='observe old and selected handles across withdrawal, in the server cgroup')
     p.add_argument('--switch-process-tree', action='store_true',
                    help='restrict publication to the selected server master process and descendants')
     p.add_argument('--switch-source', default='/mm/shmem.c',

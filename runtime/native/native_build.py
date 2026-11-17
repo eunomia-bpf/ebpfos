@@ -105,16 +105,17 @@ def additional_symbols(requested, existing, destination):
 
 
 
-def observer_module(build, source_tree, out, *, pahole=None):
+def observer_module(build, source_tree, out, *, pahole=None, fixture=None):
     """Build the existing off-path source/object observer in the shared SDK."""
     import subprocess
     build, source_tree, out = map(lambda path: Path(path).resolve(), (build, source_tree, out))
     out.mkdir(parents=True, exist_ok=True)
-    source = Path(__file__).resolve().parents[2]/'runtime/tests/entry_link_fixture.c'
+    source = (Path(fixture).resolve() if fixture else
+              Path(__file__).resolve().parents[2]/'runtime/tests/entry_link_fixture.c')
     if not (out/source.name).exists():
         (out/source.name).symlink_to(source)
     from tools.aot.outputs import write_if_changed
-    write_if_changed(out/'Makefile', 'obj-m := entry_link_fixture.o\n')
+    write_if_changed(out/'Makefile', 'obj-m := '+source.stem+'.o\nccflags-y += -I'+str(source.parent)+'\n')
     additional = additional_symbols(build/'vmlinux.symvers', build/'Module.symvers', out/'sdk.symvers')
     release = (build/'include/generated/utsrelease.h').read_text().split('"')[1]
     make = ['make', '-C', str(source_tree), 'O='+str(build),
@@ -123,7 +124,7 @@ def observer_module(build, source_tree, out, *, pahole=None):
         make.append('PAHOLE='+str(pahole))
     subprocess.run([*make, 'modules_prepare'], check=True)
     subprocess.run([*make, 'M='+str(out), 'KBUILD_EXTRA_SYMBOLS='+str(additional), 'modules'], check=True)
-    return out/'entry_link_fixture.ko'
+    return out/(source.stem+'.ko')
 
 
 def main(arguments=None):
