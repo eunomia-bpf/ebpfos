@@ -84,10 +84,12 @@ inline std::string sourceArgumentKey(llvm::Argument &argument) {
 // global, "call:name" a direct call's result, an unchanged inline-assembly
 // result with its signature and operand paths, "PATH+OFFSET" a pointer loaded
 // at a constant byte offset from PATH (with the CO-RE relocations of the
-// access in brackets), "{PATH|PATH}" a merge. A pointer reached any other
-// way, through a cycle, or through a name LLVM made unique ('.') has none.
+// access in brackets), "{PATH|PATH}" a merge. A recursive walk retains a
+// back-reference to its enclosing expression, so an unchanged field walk
+// can match across versions without unrolling it or assuming a trip bound.
+// Other expressions and names LLVM made unique ('.') have no path.
 inline std::optional<std::string> sourceFieldPath(llvm::Value *value, unsigned depth,
-                                                  llvm::SmallPtrSetImpl<llvm::Value *> &active) {
+                                                  llvm::SmallVectorImpl<llvm::Value *> &active) {
   using namespace llvm;
   value=sourceInvariantBase(value);
   if(auto *argument=dyn_cast<Argument>(value))return sourceArgumentKey(*argument);
@@ -99,7 +101,10 @@ inline std::optional<std::string> sourceFieldPath(llvm::Value *value, unsigned d
     std::string text;raw_string_ostream stream(text);integer->printAsOperand(stream,true);
     return stream.str();
   }
-  if(depth>8 || !active.insert(value).second)return std::nullopt;
+  auto recursive=llvm::find(active,value);
+  if(recursive!=active.end())return "^"+std::to_string(recursive-active.begin());
+  if(depth>8)return std::nullopt;
+  active.push_back(value);
   std::optional<std::string> path;
   if(auto *conversion=dyn_cast<IntToPtrInst>(value)) {
     if(auto origin=sourceFieldPath(conversion->getOperand(0),depth+1,active))
@@ -163,12 +168,12 @@ inline std::optional<std::string> sourceFieldPath(llvm::Value *value, unsigned d
       path=text+"}";
     }
   }
-  active.erase(value);
+  active.pop_back();
   return path;
 }
 
 inline std::optional<std::string> sourceFieldPath(llvm::Value *base) {
-  llvm::SmallPtrSet<llvm::Value *,16> active;
+  llvm::SmallVector<llvm::Value *,16> active;
   return sourceFieldPath(base,0,active);
 }
 

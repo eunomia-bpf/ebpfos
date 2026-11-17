@@ -691,7 +691,12 @@ def test_boot_body_and_native_call_survive_packaging(tmp_path):
         folder = tmp_path/name
         folder.mkdir()
         source = folder/'source.c'
-        source.write_text('int common(int *p) { return *p; }\n'
+        source.write_text('struct link { struct link *next, *other; int value; };\n'
+                          'int walk(struct link *p, unsigned n) { int sum=0; '
+                          'for(unsigned i=0;i<n;++i,p=p->next) sum+=p->value; return sum; }\n'
+                          'int guarded_walk(struct link *p, unsigned n) { int sum=0; '
+                          'while(p && n--) { sum+=p->value; p=p->next; } return sum; }\n'
+                          'int common(int *p) { return *p; }\n'
                           'int mixed(int *p) { int v = *p; if(p) v += *(volatile int *)p; return v; }\n'+
                           'int '+name+'(int *p) { return *p; }\n')
         subprocess.run(['clang-18', '-target', 'bpf', '-O1', '-g', '-emit-llvm',
@@ -701,8 +706,26 @@ def test_boot_body_and_native_call_survive_packaging(tmp_path):
     facts = original_facts(original_entries, toolchain.path('bpf-codegen'),
                            tmp_path/'original-facts', jobs=2)
     recorded = json.loads(facts.read_text())['functions']
-    assert set(recorded) == {'common', 'mixed', 'only_a', 'only_b'}
-    assert all(paths == ['arg0:p'] for paths in recorded.values()), recorded
+    assert set(recorded) == {'common', 'mixed', 'only_a', 'only_b', 'walk', 'guarded_walk'}
+    assert all(recorded[name] == ['arg0:p'] for name in ('common', 'mixed', 'only_a', 'only_b')), recorded
+    assert recorded['guarded_walk'] == [], recorded
+    assert any('^' in path for path in recorded['walk']), recorded
+    # Reordered/split loops may retain the original pointer walk, while a
+    # changed next-field cannot acquire its source permission. Neither loop
+    # needs a fabricated trip limit or any executable rewrite.
+    for label, field in (('same', 'next'), ('different', 'other')):
+        source = tmp_path/('walk-'+label+'.c')
+        source.write_text('struct link { struct link *next, *other; int value; };\n'
+            'int walk(struct link *p, unsigned n) {\n int sum=0;\n'
+            ' for(unsigned i=0;i<n;++i,p=p->'+field+') sum+=p->value;\n return sum;\n}\n')
+        unit, obj = source.with_suffix('.bc'), source.with_suffix('.o')
+        subprocess.run(['clang-18', '-target', 'bpf', '-O1', '-g', '-emit-llvm',
+                        '-c', source, '-o', unit], check=True)
+        subprocess.run([toolchain.path('bpf-codegen'), '--source-invariants-from='+str(facts),
+                        unit, '-o', obj], check=True)
+        tags = {part for part in obj.read_bytes().split(b'\0')
+                if part.startswith(b'source:unchecked:')}
+        assert bool(tags) == (label == 'same'), (label, tags, recorded['walk'])
     memory_source, memory_ir = tmp_path/'memory.c', tmp_path/'memory.ll'
     memory_source.write_text('void memory_only(int *p) { asm volatile(""::"r"(p):"memory"); }\n'
         'void guarded_memory(int *p) { if(p) asm volatile(""::"r"(p):"memory"); }\n')
