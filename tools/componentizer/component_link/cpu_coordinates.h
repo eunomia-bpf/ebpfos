@@ -83,7 +83,7 @@ inline bool bindCpuCoordinates(llvm::Module &module, const BTF &image) {
  for (auto *coordinate:coordinates)coordinate->eraseFromParent();
  for (Function &function:module)for (Instruction &instruction:instructions(function)) {
   auto *call=dyn_cast<CallInst>(&instruction);
-  auto *source=call ? call->getMetadata("ebpfos.koperation.percpu-source"):nullptr;
+  auto *source=call ? x86_effects::cpuEffectSource(*call):nullptr;
   if (!source || !isa<MDString>(source->getOperand(0)))continue;
   auto symbol=cast<MDString>(source->getOperand(0))->getString();
   unsigned base=offset(symbol);

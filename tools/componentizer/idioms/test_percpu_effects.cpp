@@ -290,6 +290,46 @@ int main() {
     expect(cast<ConstantInt>(result(equal))->isOne());
     expect(!verifyModule(m,&errs()));
   }
+  // Stock optimization merges branch-local reads and drops their unknown
+  // metadata. The surviving call must still name the original CPU source.
+  {
+    LLVMContext c;Module m("merged CPU source coordinate",c);
+    m.setDataLayout("e-p:64:64-i64:64-n8:16:32:64-S128");
+    IRBuilder<> b(c);
+    auto *source=new GlobalVariable(m,b.getInt64Ty(),false,
+        GlobalValue::ExternalLinkage,nullptr,"member");
+    source->setMetadata("ebpfos.percpu.area",MDNode::get(c,{
+        MDString::get(c,"__percpu_area"),MDString::get(c,"__percpu_layout"),
+        MDString::get(c,"member"),MDString::get(c,"__percpu_layout")}));
+    auto *f=Function::Create(FunctionType::get(b.getInt64Ty(),{b.getInt1Ty()},false),
+        GlobalValue::ExternalLinkage,"read_choice",m);
+    auto *entry=BasicBlock::Create(c,"entry",f),*left=BasicBlock::Create(c,"left",f),
+         *right=BasicBlock::Create(c,"right",f);
+    b.SetInsertPoint(entry);b.CreateCondBr(f->getArg(0),left,right);
+    for(auto *block:{left,right}) {
+      b.SetInsertPoint(block);
+      auto *value=koperation_data::emitKoperation(b,7,uint64_t(7)<<24,{source},64,true);
+      auto *call=ebpfos::koperationOperation(value);
+      x86_effects::retainCpuEffectSource(*call,*source,8);b.CreateRet(value);
+    }
+    PassBuilder passes;LoopAnalysisManager loops;FunctionAnalysisManager functions;
+    CGSCCAnalysisManager calls;ModuleAnalysisManager modules;
+    passes.registerLoopAnalyses(loops);passes.registerFunctionAnalyses(functions);
+    passes.registerCGSCCAnalyses(calls);passes.registerModuleAnalyses(modules);
+    passes.crossRegisterProxies(loops,functions,calls,modules);
+    auto pipeline=passes.buildPerModuleDefaultPipeline(OptimizationLevel::O2);
+    pipeline.run(m,modules);
+    unsigned reads=0;
+    for(auto &i:instructions(*f))if(auto *call=dyn_cast<CallInst>(&i)) {
+      if(!ebpfos::koperationFunction(*call))continue;
+      ++reads;
+      expect(!call->getMetadata("ebpfos.koperation.percpu-source"));
+      auto *coordinate=x86_effects::cpuEffectSource(*call);expect(coordinate);
+      expect(cast<MDString>(coordinate->getOperand(0))->getString()=="member");
+      expect(mdconst::extract<ConstantInt>(coordinate->getOperand(1))->equalsInt(8));
+    }
+    expect(reads==1);expect(!verifyModule(m,&errs()));
+  }
   // The existing image-link encoding path keeps high immediate/ID/flag bits.
   for (unsigned bits:{20U,24U}) {
     uint64_t mask=(uint64_t(1)<<bits)-1,data=(uint64_t(7)<<bits)|8;

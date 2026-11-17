@@ -27,6 +27,21 @@ inline bool cpuAreaBound(llvm::GlobalVariable &source) {
       (cpuAreaNumber(source,0) && cpuAreaNumber(source,1) && cpuAreaNumber(source,3));
 }
 
+// Recover the same source coordinate when LLVM merges calls and drops their
+// unknown metadata. These attributes describe linking only, not permissions.
+inline llvm::MDNode *cpuEffectSource(llvm::CallInst &call) {
+  using namespace llvm;
+  if (auto *source=call.getMetadata("ebpfos.koperation.percpu-source"))return source;
+  auto name=call.getFnAttr("ebpfos.koperation.percpu-source.name");
+  auto addend=call.getFnAttr("ebpfos.koperation.percpu-source.offset");
+  uint64_t offset;
+  if (!name.isStringAttribute() || !addend.isStringAttribute() ||
+      addend.getValueAsString().getAsInteger(10,offset))return nullptr;
+  auto &context=call.getContext();
+  return MDNode::get(context,{MDString::get(context,name.getValueAsString()),
+      ConstantAsMetadata::get(ConstantInt::get(Type::getInt64Ty(context),offset))});
+}
+
 // An integer link coordinate, never storage or a runtime lookup. LLVM keeps
 // the source symbol and every in-object addend/index in constant expressions.
 // Census substitutes the current image's displacement before ELF emission.

@@ -28,6 +28,13 @@ enum class CpuAccess { Read, Write, LockedRmw, LocalRmw };
 // selected-pointer, field-write or stored-value authority.
 inline void retainCpuEffectSource(CallInst &call,GlobalVariable &source,uint64_t offset) {
   if (!cpuAreaBound(source))return;
+  // SimplifyCFG merges identical calls while discarding unknown metadata.
+  // Equal call attributes retain the source coordinate through that merge,
+  // just as the operation ID and payload already do.
+  if (cpuAreaSymbolic(source)) {
+    call.addFnAttr(Attribute::get(call.getContext(),"ebpfos.koperation.percpu-source.name",source.getName()));
+    call.addFnAttr(Attribute::get(call.getContext(),"ebpfos.koperation.percpu-source.offset",std::to_string(offset)));
+  }
   call.setMetadata("ebpfos.koperation.percpu-source",MDNode::get(call.getContext(),{
       cpuAreaSymbolic(source) ? static_cast<Metadata *>(MDString::get(call.getContext(),source.getName())) :
       ValueAsMetadata::get(&source),ConstantAsMetadata::get(

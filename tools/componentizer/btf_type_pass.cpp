@@ -1448,7 +1448,7 @@ static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned po
           // that object happens to sit in the Native CPU area.
           unsigned object=area->type;
           uint64_t displacement=offset->getZExtValue();
-          if (auto *source=call->getMetadata("ebpfos.koperation.percpu-source"))
+          if (auto *source=x86_effects::cpuEffectSource(*call))
             if (auto *name=dyn_cast<MDString>(source->getOperand(0))) {
               auto variables=types.image.find(BTF_KIND_VAR,name->getString());
               object=variables.empty() ? 0:types.image.type(variables.front())->type;
