@@ -194,6 +194,14 @@ class ELF:
             self.sections[self.extended].data = struct.pack('<' + 'I'*len(extended), *extended)
         # LLVM may share .strtab between symbol and section names. Retain its
         # existing offsets; rebuilding only section names corrupts symbols.
+        # A BPF loader derives one map per .rodata/.data/.bss name, so two
+        # sections of the same name in one object are rejected outright
+        # (-EINVAL on object_0.rodata). A module compiled beside the reporter
+        # carries both its own constants and image tables, each under
+        # `.rodata`. The first keeps the name the loader knows; the rest are
+        # told apart by index, which nothing reads.
+        for index, name in repeated_section_names([s.name for s in self.sections]):
+            self.sections[index].name = name
         names = bytearray(self.sections[self.shstr].data)
         for section in self.sections:
             section.header[0] = len(names)
@@ -233,6 +241,41 @@ def sections(data):
     image = ELF(bytes(data), relocatable=False, machine=None, load_symbols=False)
     return tuple(image.header), {s.name: (tuple(s.header), data[s.header[4]:s.header[4]+s.header[5]])
                                  for s in image.sections}
+
+
+def repeated_section_names(names):
+    """Indices and new names for repeated .rodata/.data/.bss names.
+
+    A BPF loader derives one map per section of these names and rejects an
+    object in which a name repeats, so the first keeps its name and the rest
+    are told apart by index. Nothing but the loader reads these names.
+    """
+    seen, renamed = {}, []
+    for index, name in enumerate(names):
+        if not name.startswith(('.rodata', '.data', '.bss')):
+            continue
+        count = seen.get(name, 0)
+        seen[name] = count + 1
+        if count:
+            renamed.append((index, name + '.' + str(count)))
+    return renamed
+
+
+def rename_repeated_sections(path):
+    """Rewrite one object so no .rodata/.data/.bss name repeats.
+
+    llvm-objcopy's --rename-section renames every section of that name, so
+    two duplicates collapse into one name again; this walks the object and
+    renames by index.
+    """
+    image = ELF(path, machine=None)
+    renamed = repeated_section_names([s.name for s in image.sections])
+    if not renamed:
+        return 0
+    for index, name in renamed:
+        image.sections[index].name = name
+    image.write(path)
+    return len(renamed)
 
 
 BTF_HEADER = struct.Struct('<HBBIIIII')

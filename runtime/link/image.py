@@ -17,6 +17,7 @@ import sys
 import tempfile
 import zlib
 
+from tools.aot.elf import rename_repeated_sections
 from tools.aot.frames import frames
 from tools.aot.outputs import point
 from .components import source_identity
@@ -252,6 +253,12 @@ def pack_object(path, destination, *, compress=True):
         else:
             original = path
         subprocess.run(['llvm-objcopy-18', '--strip-debug', original, stripped], check=True)
+        # llvm-objcopy keeps both sections a module emitted under the same
+        # name. libbpf derives one map per .rodata/.data/.bss name and
+        # rejects the object when a name repeats (-EINVAL on
+        # object_0.rodata), so the first keeps its name and the rest are
+        # told apart by index; nothing but libbpf reads a section by name.
+        rename_repeated_sections(stripped)
         if not compress:
             shutil.copyfile(stripped, destination)
             return
