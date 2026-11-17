@@ -284,15 +284,15 @@ def pressure_cohort(units, entries, codegen, out, allocator_variants=False, cont
         descriptor = os.memfd_create('bpf-pressure')
         allocator_pass, allocator_label = {
             'basic': ('regallocbasic', 'Basic Register Allocator'),
-            # PBQP has no registered pass instrumentation point in this LLVM.
-            # Retain the preceding analysis boundary explicitly; its liveness
-            # annotations can differ from Greedy's immediate input.
-            'pbqp': ('livedebugvars', 'Debug Variable Analysis'),
+            # PBQP has no allocator-before callback in this LLVM. Its later
+            # required analyses can already see allocated spill objects;
+            # never present those snapshots as the allocator's input.
+            'pbqp': (None, None),
         }.get(variant, ('greedy', 'Greedy Register Allocator'))
         command = [str(codegen), '--source-invariants',
                    '--type-btf='+str(contract_btf if variant=='declared-registers' else
                                      units.parent/'inputs/native.vmlinux'),
-                   '--llvm-option=--print-before='+allocator_pass,
+                   *(('--llvm-option=--print-before='+allocator_pass,) if allocator_pass else ()),
                    '--llvm-option=--print-after=virtregrewriter',
                    *('--llvm-option='+option for option in variants[variant]),
                    '/dev/stdin' if data is not None else str(source),
@@ -309,12 +309,12 @@ def pressure_cohort(units, entries, codegen, out, allocator_variants=False, cont
         stem.with_suffix('.stdout').write_bytes(result.stdout)
         text = result.stderr.decode(errors='replace')
         body = mir_body(text, row['function'], 'After Virtual Register Rewriter')
-        before_body = mir_body(text, row['function'], 'Before '+allocator_label)
+        before_body = mir_body(text, row['function'], 'Before '+allocator_label) if allocator_label else None
         before = allocation_input(before_body)
         stem.with_suffix('.pre-ra.json').write_text(json.dumps(before, indent=2)+'\n')
-        complete = result.returncode == 0 and body is not None and before is not None
+        complete = result.returncode == 0 and body is not None and (before is not None or variant=='pbqp')
         return dict(unit=row['id'], function=row['function'], variant=variant,
-                    input_phase='Before '+allocator_label,
+                    input_phase='Before '+allocator_label if allocator_label else 'unavailable',
                     contract_btf=str(contract_btf) if variant=='declared-registers' else '',
                     llvm_options=' '.join(variants[variant]), compile_seconds=elapsed,
                     returncode=result.returncode, complete=complete, _before=before,
@@ -322,7 +322,7 @@ def pressure_cohort(units, entries, codegen, out, allocator_variants=False, cont
                     frame_loads=len(re.findall(r'= LD\w* %stack\.', body)) if complete else None,
                     r12_explicit=sum(bool(re.search(r'\$(?:r12|w12)\b', line.split(', implicit')[0]))
                                      for line in body.splitlines()) if complete else None,
-                    **(introduced_frame_traffic(before_body, body) if complete else dict(
+                    **(introduced_frame_traffic(before_body, body) if complete and before_body is not None else dict(
                         introduced_frame_objects=None, introduced_frame_stores=None,
                         introduced_frame_loads=None)))
 
@@ -344,8 +344,9 @@ def pressure_cohort(units, entries, codegen, out, allocator_variants=False, cont
     summary = dict(entries=str(entries), origin_names=len(names), matched_units=len(selected),
                    completed=sum(row['complete'] for row in rows), attempts=len(rows),
                    contract_btf=str(contract_btf) if contract_btf else None,
-                   variant_frame_traffic={v: {key:sum(r[key] for r in rows
-                       if r['variant']==v and r['complete']) for key in (
+                   variant_frame_traffic={v: {key:(sum(r[key] for r in rows
+                       if r['variant']==v and r['complete']) if all(r[key] is not None for r in rows
+                       if r['variant']==v and r['complete']) else None) for key in (
                        'frame_stores','frame_loads','introduced_frame_objects',
                        'introduced_frame_stores','introduced_frame_loads')} for v in variants},
                    identical_pre_ra_units=sum(row['pre_ra_equal'] for row in rows if row['variant']=='source-abi'),
