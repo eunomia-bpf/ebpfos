@@ -1,0 +1,2 @@
+phase,failure_class,evidence,definitions,examples,raw
+compilation,missing_current_compile_receipt,unrecorded,170,__begin_current_label_crit_section.23388; __do_trace_consume_skb.31448; __do_trace_contention_begin.12417,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261116T233811Z

@@ -294,6 +294,29 @@ def verification_rows(config):
                  normal_load_status=row['status'])
             for row in table(Path(census)/'entries.csv')]
 
+def census_definitions(census):
+    """The definitions a census measured, from its own prepared plan.
+
+    A census states its plan in `<batch>/image.tsv`, one line per definition
+    (`object`, `program`, `function`, mode, frames file, and for some a field
+    authority and a scope column). Its verdicts describe exactly those
+    definitions. The live image's own DWARF is not that set: relinking after a
+    kernel fast-forward renumbers LTO's local-name copies (`audit_cb.23342`
+    becomes `.23343`), so joining today's names to an earlier census silently
+    loses every renamed definition's verdict (2026-11-17: 114 of 17,579
+    verified definitions, `missing_image_tier_record`).
+    """
+    rows = {}
+    for path in sorted(Path(census).glob('batch-*/image.tsv')):
+        for line in path.read_text().splitlines():
+            fields = line.split('\t')
+            if len(fields) < 3:
+                continue
+            name = fields[2]
+            rows.setdefault(name, dict(id=name, function=name, object=fields[0],
+                                       source=fields[4] if len(fields) > 4 else ''))
+    return [rows[name] for name in sorted(rows)]
+
 
 def definition_rows(definitions, compiled, tiers, causes, *, booted=False, live=None, admitted=False):
     installed = defaultdict(list)
@@ -693,6 +716,13 @@ def measure(config, output, raw, *, completed=None, resume=False, live_raw=None)
         if config.get('verification_records') or config.get('verification_census'):
             tiers = verification_rows(config)
             admitted = True
+            if config.get('verification_census'):
+                # These verdicts describe the census's own plan, not the image
+                # a later relink produced; a supplied image's rows would join
+                # renamed copies to nothing and report them unknown.
+                measured = census_definitions(config['verification_census'])
+                if measured:
+                    definitions = measured
             checkpoint('verification')
         if config.get('runtime'):
             stage = 'runtime'

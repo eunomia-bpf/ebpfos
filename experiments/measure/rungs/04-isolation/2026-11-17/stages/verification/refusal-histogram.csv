@@ -1,0 +1,17 @@
+class,definitions,top_cause,causes,examples
+pointer_provenance,4073,R1 invalid mem access 'scalar',157,page_fault_oops; initialize_tlbstate_and_flush; show_state_filter
+register_initialization,2693,R12 !read_ok,8,bpf_tail_call_direct_fixup; perf_trace_task_prctl_unknown; copy_files
+memory_bounds,1784,"invalid access to memory, mem_size=1 off=1 size=1",781,set_memory_x; rcu_free_wq; process_scheduled_works
+offset_bounds,1701,"R2 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",502,phys_pud_init; _cpu_up; __do_trace_softirq_raise
+other,1257,scalar pointer offset -9223372036854775808 is not allowed,54,phys_p4d_init; kernel_ident_mapping_free; flush_tlb_multi
+program_context,303,program must be sleepable to call sleepable kfunc _copy_from_user,44,__x64_sys_rt_sigtimedwait; btf_get_info_by_fd; post_copy_siginfo_from_user
+memory_alignment,262,misaligned access off (0x0; 0xffffffffffffffff)+0 size 4,32,free_irq; ring_buffer_reset_online_cpus; bpf_entry_code_get
+call_structure,218,recursive call from __nla_validate_parse() to __nla_validate_parse(),118,native_scalar_record_arg; check_ptr_to_btf_access; process_kf_arg_ptr_to_btf_id
+verifier_limit,126,The sequence of 1048577 jumps is too complex.,1,_parse_integer_limit; cred_fscmp; topo_register_apic
+ownership,76,R1 must be referenced or trusted,2,do_syslog; prb_read_valid; lru_activate
+btf_prototype,64,arg#0 has unsupported set of tags,20,bpf_list_push_front_impl; bpf_copy_from_user_dynptr; bpf_dynptr_memset
+stack,59,invalid size of register spill,23,__arg_track_join; proc_task_name; record_print_text
+loop_bound,7,infinite loop detected at insn 74,7,deferred_probe_timeout_work_func; setup_boot_kprobe_events; seq_buf_do_printk
+pointer_member_access,6,cannot access ptr member module with moff 0 in struct (anon) with off 0 size 4,4,trace_event_dyn_try_get_ref; trace_event_dyn_put_ref; d_add
+scalar_argument,3,R2 is not a scalar,1,__apply_microcode_amd; __apply_microcode; perf_restore_debug_store
+return_abi,2,Global function format_decode() return value not void or scalar. Only those are supported.,2,format_decode; next_tgid
