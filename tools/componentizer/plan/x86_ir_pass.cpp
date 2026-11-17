@@ -1405,9 +1405,9 @@ struct Lower : PassInfoMixin<Lower> {
 
         }
     }
-    // The BPF backend has unsigned division, but no signed division. Express
-    // the signed result with unsigned magnitudes so the generated arithmetic
-    // remains visible to the ordinary verifier.
+    // Preserve signed i32 constants for the shared backend's reciprocal
+    // expansion. Keep the magnitude fallback for other widths and variable
+    // divisors, including targets without signed hardware division.
     for (Function &F : M)
       for (BasicBlock &B : F)
         for (Instruction &I : make_early_inc_range(B)) {
@@ -1418,6 +1418,10 @@ struct Lower : PassInfoMixin<Lower> {
           auto *type = dyn_cast<IntegerType>(operation->getType());
           if (!type || type->getBitWidth() > 64 || type->getBitWidth() < 2)
             continue;
+          if (type->getBitWidth() == 32)
+            if (auto *divisor = dyn_cast<ConstantInt>(operation->getOperand(1));
+                divisor && !divisor->isZero())
+              continue;
           IRBuilder<> builder(operation);
           Value *lhs = operation->getOperand(0);
           Value *rhs = operation->getOperand(1);
