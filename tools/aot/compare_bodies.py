@@ -6,8 +6,9 @@ replacement, so the effective instructions of a function are its body's
 minus the patched originals plus the replacements. For every AOT entry
 (<function>__batch_<b>_entry_<n>) the effective special instructions
 (privileged, ordering, cache, state save, port I/O, traps) are compared with
-the native function's. A difference is a body that runs differently from
-native code on that CPU. Rows also count the native alternatives that run a
+the native function's. Differences identify candidates for instruction-level
+review: symbol extents can include unreachable padding, and this comparison
+does not establish which paths execute. Rows also count native alternatives that run a
 replacement, per feature, for the functions the AOT image replaces.
 
 Every kernel patch table whose records start with a relative instruction
