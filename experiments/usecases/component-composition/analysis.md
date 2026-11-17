@@ -7126,6 +7126,15 @@ seven modes).
 the one path where making a component live is itself visible, consistent with
 the `inet_hash_connect` hot path being the published body's own call.
 
+**The `image cost` column is a compiler difference, not a configuration
+one.** Both images carry the same configuration: `build/.config` (17:44, the
+one the 17:46 AOT relink used) differs from `kernel.config` in exactly one
+line, `CONFIG_PAHOLE_VERSION=131` vs `125`, and no `.c` reads it — it records
+the BTF tool's version. So the 1.02–1.29 spread is what compiling the same
+source with the BPF backend costs, measured with nothing published. The two
+images were built at different times (Native 12:37/12:39, AOT 17:46), which is
+why each pair ran both arms alternately rather than trusting one ordering.
+
 Two limits, stated plainly:
 - `file-fault` is not resolvable: cv 0.132 on the combined ratio and 0.116 on
   the image cost, over four pairs. Its row is reported, not relied on.
