@@ -375,8 +375,13 @@ def run_arm(tree, raw, arm, boots):
         files = {'workload-'+kind: binary,
                  'image-link': LOADER}
         files.update(staged_files(tree, config, ARMS[arm].get('usecase')))
+        # Boots at loglevel=3, which suppresses WARN; a later argument wins.
+        # WARN is KERN_WARNING, level 4, and printk drops `level >=
+        # console_loglevel` (kernel/printk/printk.c:1289), so the console has
+        # to be above 4 for that line to appear at all.
+        kernel_args = 'pti=off' + (' loglevel=7' if ARMS[arm].get('loglevel') else '')
         guest(folder, folder/'run', tree/'inputs/native.bzImage', files, script,
-              'case1', kernel_args='pti=off', retire_staging=True,
+              'case1', kernel_args=kernel_args, retire_staging=True,
               staging_root=Path('/var/tmp/case1-staging')/arm/('boot-%02d' % index))
         rows.append(read_boot(folder))
     return rows
