@@ -1,0 +1,11 @@
+status,first_error_class,native_sequence,entry_programs,bodies
+rejected,register_initialization,False,6,10
+verified,verified,False,4,6
+rejected,memory_bounds,True,2,4
+rejected,pointer_provenance,True,2,3
+rejected,memory_bounds,False,1,1
+budget_exceeded,budget_exceeded,False,1,2
+rejected,pointer_provenance,False,1,1
+rejected,offset_bounds,False,1,1
+verified,verified,True,1,1
+rejected,offset_bounds,True,1,1

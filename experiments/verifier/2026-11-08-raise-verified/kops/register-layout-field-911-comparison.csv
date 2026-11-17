@@ -1,0 +1,21 @@
+function,before,after,first_diagnostic
+percpu_modalloc,rejected,rejected,R3 !read_ok
+do_change_type,rejected,rejected,R7 is ptr_list_head invalid negative access: off=-16
+add_tracer_options,rejected,rejected,R3 !read_ok
+bpf_mprog_tuple_put,rejected,verified,no terminating verifier diagnostic
+hash_cands,rejected,rejected,R2 !read_ok
+aot_address_name,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+bd_yield_claim,rejected,rejected,"invalid access to memory, mem_size=536 off=-656 size=8"
+pcpu_block_refresh_hint,rejected,rejected,math between mem pointer and register with unbounded min value is not allowed
+rb_range_buffer,rejected,rejected,R0 invalid mem access 'scalar'
+do_move_mount,rejected,verified,no terminating verifier diagnostic
+in_rbtree_lock_required_cb,rejected,rejected,"R2 unbounded memory access, make sure to bounds check any such access"
+sane_fdtable_size,rejected,verified,no terminating verifier diagnostic
+do_mount_setattr,rejected,rejected,R3 !read_ok
+xdp_copy_frags_from_zc,rejected,rejected,R8 invalid mem access 'scalar'
+inet_lhash2_bucket_sk,rejected,verified,no terminating verifier diagnostic
+ovl_dir_reset,rejected,rejected,"invalid access to memory, mem_size=536 off=-16 size=8"
+__ext4_sb_bread_gfp,rejected,rejected,R5 !read_ok
+skb_clone_fraglist,rejected,verified,no terminating verifier diagnostic
+posixtimer_get_target,rejected,rejected,R2 !read_ok
+tcp_accecn_option_init.33627,rejected,rejected,R2 max value is outside of the allowed memory range

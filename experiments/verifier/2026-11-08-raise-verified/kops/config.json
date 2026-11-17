@@ -398,9 +398,15 @@
     "layout_annotation_resource_dependency": "observed unqueued make units producer; next canonical Source writer waits for both exact producer PIDs and retains its raw log",
     "layout_annotation_class_job": 911,
     "layout_annotation_class_requested_source": "f09566c78d",
-    "layout_annotation_class_status": "queued pipeline running: waits for existing Source scheduler1377683/root1374669;then tool refresh and automatic20-entry class loads",
+    "layout_annotation_class_status": "SUCCESS20/20rows5verified14rejected1budget;6remainingregister;0missing0infra0incomplete",
     "layout_annotation_class_output": "raw/kops-definition-subset-register-layout-annotated-fields-20261117",
     "layout_annotation_class_producer_log": "raw/source-writer-register-layout-annotated-fields-20261117.log",
-    "layout_annotation_actual_source_note": "tools phase logs current main/kernel after wait; requested source is ancestor, shared main may advance while old producer finishes"
+    "layout_annotation_actual_source_note": "tools phase logs current main/kernel after wait; requested source is ancestor, shared main may advance while old producer finishes",
+    "layout_annotation_class_verified": 5,
+    "layout_annotation_class_remaining_register": 6,
+    "layout_annotation_class_seconds": 939,
+    "layout_annotation_class_resource_wait_seconds": 1917,
+    "layout_annotation_class_tools_source": "bd5f9403e1",
+    "layout_annotation_class_sampled_pss": 12216187904
   }
 }

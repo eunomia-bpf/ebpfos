@@ -1,0 +1,3 @@
+kops-source-writer-finish rc=0 seconds=1917 start=1794905371
+kops-binding-tools rc=0 seconds=56 start=1794907288
+kops-definition-subset rc=0 seconds=939 start=1794907344

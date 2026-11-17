@@ -5389,3 +5389,39 @@ retains their raw log, then refreshes shared tools/Source and loads only the
 20 residual entries. The owner receives the resource dependency; the running
 producer is left intact. No new lock, admission gate, Native image, compiler
 check, test node or measurement-definition change is introduced.
+
+### 2026-11-17: ABI-layout field-description focused result
+
+911 finishes20/20 real normal-load entry verdicts, all15 retained batch labels
+complete and0 missing/incomplete/infrastructure outcomes. Captured Native
+remains kernelc6acd9425e7214a1b87b20c874a5aae75701b7fa from owner891, image
+5010432/mtime_ns1794894843944256681, frozen6144MiB/3loads/60CPU seconds/
+2048batch/600timeout. Requested sourcef09566c78d preceded the resource wait;
+the actual tool-refresh log records mainbd5f9403e1/kernelc6acd9425.
+
+| Outcome | Selected baseline909 | Focused911 |
+| --- | ---: | ---: |
+| Verified | 0 | 5 |
+| Register initialization refusal | 20 | 6 |
+| Memory bounds refusal | 0 | 3 |
+| Pointer provenance refusal | 0 | 3 |
+| Offset bounds refusal | 0 | 2 |
+| CPU budget exceeded | 0 | 1 |
+
+The five new passes are bpf_mprog_tuple_put,do_move_mount,sane_fdtable_size,
+inet_lhash2_bucket_sk andskb_clone_fraglist. Eight entries advance to deeper
+pointer/bounds refusals; aot_address_name exceeds60CPU seconds. These nine
+are trusted labels, not additional passes. Six entry-register cases remain
+and require source/lowered/package description comparison before another fix.
+This confirms that ABI alignment annotations blocked real caller field types;
+it does not establish whole-corpus regression results or headline coverage.
+Common measurement receives all generated per-entry verdicts.
+
+The pre-existing Source writer ended before the tools/class steps: resource
+wait1917s, compiler refresh56s, class939s. Its10537byte raw log is retained at
+raw/source-writer-register-layout-annotated-fields-20261117.log. Actual12GiB
+from20 declared, sampled PSS12216187904bytes below12884901888 limit. Summed
+RSS includes shared forked Source pages and is not private memory. Generated
+entry/comparison/class/preparation/completeness, actual tools log and queue/
+memory/times evidence are committed. No process was killed; Native/Source/
+prepared are released. No Native/AOT image or workload boot was built.
