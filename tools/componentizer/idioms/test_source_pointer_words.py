@@ -69,6 +69,43 @@ join:
 rows=[]
 
 
+
+def constructor_controls(tool, out):
+    """Returned layout evidence stays separate from object/writer closure."""
+    out.mkdir(parents=True, exist_ok=True)
+    source = out/'constructors.c'
+    source.write_text('struct stored { unsigned value; };\nextern void *allocate(void);\nextern struct stored *alternate;\nstruct stored *made_error(unsigned n) {\n if(n>32) return (void *)-22L;\n struct stored *p=allocate(); if(!p) return (void *)-12L;\n p->value=n; return p;\n}\nstruct stored *made_null(unsigned n) {\n if(n>32) return 0;\n struct stored *p=allocate(); if(!p) return 0;\n p->value=n; return p;\n}\nstruct stored *made_two(unsigned n, unsigned choose) {\n if(n>32) return (void *)-22L;\n struct stored *p=allocate(), *q=allocate();\n if(!p || !q) return (void *)-12L;\n p->value=n; q->value=n; return choose ? p : q;\n}\nstruct stored *made_loaded(unsigned n, unsigned choose) {\n if(n>32) return (void *)-22L;\n struct stored *p=allocate(); if(!p) return (void *)-12L;\n p->value=n; return choose ? p : alternate;\n}\nstruct stored *made_integer_only(unsigned n) {\n if(n>32) return (void *)-22L;\n struct stored *p=allocate(); if(!p) return (void *)-12L;\n p->value=n; return (void *)-22L;\n}\n')
+    unit, image = out/'constructors.bc', out/'constructors.o'
+    common = ['clang-18', '-target', 'bpf', '-O1', '-g', '-fno-delete-null-pointer-checks']
+    run([*common, '-emit-llvm', '-c', source, '-o', unit], out/'frontend.log',
+        record=out/'commands.json', label='constructor-source')
+    run([*common, '-c', source, '-o', image], out/'btf.log',
+        record=out/'commands.json', label='constructor-types')
+    before = unit.read_bytes()
+    run([tool.resolve(), '--input', unit, '--btf', image,
+         '--table', out/'writes.tsv', '--report', out/'report.tsv',
+         '--field-hints', out/'hints.tsv', '--writer-bounds', out/'bounds.tsv',
+         '--writer-effects', out/'effects.tsv'], out/'analysis.log',
+         record=out/'commands.json', label='constructor-layouts')
+    reports = list(csv.DictReader((out/'report.tsv').open(), delimiter='\t'))
+    for name, expected in [('made_error', True), ('made_null', True),
+                           ('made_two', False), ('made_loaded', False),
+                           ('made_integer_only', False)]:
+        bound = any(row['function']==name and row['origin']=='returned_object_layout'
+                    for row in reports)
+        assert bound == expected, (name, expected, reports)
+    bounds = list(csv.DictReader((out/'bounds.tsv').open(), delimiter='\t'))
+    for name in ('made_error', 'made_null'):
+        assert any(row['function']==name and row['maximum']=='32' and
+                   row['evidence']=='source_branch' for row in bounds), (name, bounds)
+    assert all(row['read_promotion']=='0' for row in bounds), bounds
+    fields = list(csv.DictReader((out/'bounds.tsv.fields.tsv').open(), delimiter='\t'))
+    assert fields and all(row['writer_graph_closed']=='0' and
+                          row['read_promotion']=='0' for row in fields), fields
+    assert '\tunsigned_max\t' not in (out/'hints.tsv').read_text()
+    assert unit.read_bytes() == before
+    print('CONSTRUCTOR_LAYOUT_CONTROLS 5 errors=0 source_unchanged=1 read_promotions=0')
+
 def main():
     global a, args, before, check, expected, f, facts, ir, name, nonnull, old, operation, origin, out, p, pointer, text, w
     p=argparse.ArgumentParser(description=__doc__)
@@ -107,4 +144,5 @@ def main():
             effective_nullable=f['effective_nullable'],passed=1))
     with(out/'checks.csv').open('w',newline='')as f:
         w=csv.DictWriter(f,list(rows[0]),lineterminator='\n');w.writeheader();w.writerows(rows)
+    constructor_controls(a.tool, out/'constructors')
     print(f'SOURCE_POINTER_WORD_CONTROLS {len(rows)} errors=0 source_unchanged=1 read_promotions=0')

@@ -295,7 +295,9 @@ static std::optional<Binding> sourceStackWriter(Value *destination,unsigned byte
 // its original record-pointer prototype. Recover that declared storage layout
 // for its writes. This is not an allocation, alias, bounds, lifetime or non-null
 // proof: every write through this root remains an unresolved nullability writer.
-// Only one direct call result (or NULL) may reach any normal source return.
+// Only one direct call result may supply the returned object root. NULL and
+// integer-address alternatives supply no object identity; they never close
+// alias, allocation, lifetime, value or publication obligations for that root.
 static DenseMap<Function *,std::pair<Value *,unsigned>> ReturnedStorageRoots;
 static unsigned returnedStorageType(CallBase &call,Function &function,
                                     const btf_type *signature,const ebpfos::BTF &image) {
@@ -361,6 +363,12 @@ static unsigned returnedStorageType(CallBase &call,Function &function,
         if (auto *select=dyn_cast<SelectInst>(value)) {
           pending.push_back(select->getTrueValue());pending.push_back(select->getFalseValue());continue;
         }
+        // Source constructors can return address bits on a failure path
+        // (e.g. an inlined error-pointer conversion). These bits are not an
+        // allocation root. This is layout evidence only: unresolvedStorage
+        // below still prevents closing the writer/phase graph or a read.
+        if(auto *conversion=dyn_cast<Operator>(value);
+            conversion && conversion->getOpcode()==Instruction::IntToPtr)continue;
         auto *producer=dyn_cast<CallInst>(value);
         if (!producer || producer->getFunction()!=&function ||
             !producer->getCalledFunction() || producer->getCalledFunction()->isIntrinsic() ||

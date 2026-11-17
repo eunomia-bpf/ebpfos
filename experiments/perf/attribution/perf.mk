@@ -59,6 +59,10 @@ perf-m10-field-writers:
 	  index=$$((index+1)); \
 	 done; \
 	 for reader in $$readers; do wait $$reader || status=$$?; done; exit $$status
+.PHONY: perf-m10-writer-controls
+perf-m10-writer-controls:
+	$(PYTHON) -m tools.toolchain effect-field-writes --output $(T)/compiler/effect-field-writes
+	PYTHONPATH=$(CURDIR) $(PYTHON) -c "from tests.compiler.run_case import run; run('tools/componentizer/idioms/test_source_pointer_words.py', ['--tool', '$(T)/compiler/effect-field-writes', '--out', '$(T)/raw/attribution/$(PERF_RUN)/writer-controls'])"
 .PHONY: perf-m10-image-field-writers
 PERF_WRITER_MANIFEST ?= $(T)/inputs/link.json
 perf-m10-image-field-writers:
