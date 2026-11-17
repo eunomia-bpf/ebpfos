@@ -353,6 +353,10 @@
     "hidden_result_parameter_host_status": "PASS before/after void projection; named physical slots; source logical ABI/instruction identities; idempotent; ordinary-pointer and size-mismatch unchanged",
     "residual_register_collection_job": 903,
     "residual_register_baseline": "raw/kops-definition-subset-register-residual-after900-20261117/verification",
-    "residual_register_collection_status": "reuses898+900savedrows;54cohort observed54;34register refusals remain;no new guests or gains"
+    "residual_register_collection_status": "reuses898+900savedrows;54cohort observed54;34register refusals remain;no new guests or gains",
+    "hidden_result_class_job": 904,
+    "hidden_result_class_source": "bb85269d22",
+    "hidden_result_class_status": "running after902+903;automatic34 remaining register entries;unchanged post891Native;verdicts pending",
+    "hidden_result_class_output": "raw/kops-definition-subset-register-hidden-result-abi-20261117"
   }
 }
