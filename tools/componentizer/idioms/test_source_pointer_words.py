@@ -84,6 +84,7 @@ def constructor_controls(tool, out):
     before = unit.read_bytes()
     run([tool.resolve(), '--input', unit, '--btf', image,
          '--table', out/'writes.tsv', '--report', out/'report.tsv',
+         '--pointer-table', out/'pointer-writes.tsv', '--nullability', out/'nullability.tsv',
          '--field-hints', out/'hints.tsv', '--writer-bounds', out/'bounds.tsv',
          '--writer-effects', out/'effects.tsv'], out/'analysis.log',
          record=out/'commands.json', label='constructor-layouts')
