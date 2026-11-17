@@ -11,6 +11,17 @@ written by the same compile that produced the image), so this replays it with
 the fragment's defines and writes private bitcode. Verified on
 `mm/.shmem.o.cmd`: 0 references to `__list_add_valid_or_report` without the
 defines, 3 with them.
+
+`substitute` turns that into a publishable input: the shared linked IR with
+each unit's own definitions replaced by the checked body. Verified on the real
+image (2026-11-17): 90,238 of 90,157 definitions retained, one call to the
+reporter inside `shmem_get_folio_gfp`, no undeclared reference. Three things
+are load-bearing and each cost a wrong attempt: `__DISABLE_EXPORTS` keeps the
+body from repeating the image's export_symbol asm records (an llvm-link
+collision); file-local metadata (`.str`, `__UNIQUE_ID`, `__func__`) is shared
+with other units, so deleting it takes most of the image with it (`llvm-extract`
+prunes to what it keeps); and a name's kind must be read from the image, since
+the same name can be a function here and an object there.
 """
 import argparse
 import subprocess
@@ -35,8 +46,12 @@ def defines(fragment):
     return out
 
 
-def compile_with_check(tree, unit, output, fragment):
-    """Replay `unit`'s saved command with the fragment's defines, to `output`."""
+def compile_with_check(tree, unit, output, fragment, source=None):
+    """Replay `unit`'s saved command with the fragment's defines, to `output`.
+
+    `source` substitutes the translation unit, which compiles a file the image
+    does not build (lib/list_debug.c) with a neighbouring unit's flags.
+    """
     tree, output = Path(tree).resolve(), Path(output).resolve()
     build = tree/'build'
     argv = configured_command(build, unit)
@@ -53,21 +68,117 @@ def compile_with_check(tree, unit, output, fragment):
             continue
         result.append(argument)
         index += 1
-    result += defines(fragment) + ['-emit-llvm', '-fno-lto']
+    if source is not None:
+        # A saved command's last argument is its translation unit.
+        for index in range(len(result)-1, -1, -1):
+            if result[index].endswith('.c'):
+                result[index] = str(Path(source).resolve())
+                break
+        else:
+            raise SystemExit('no translation unit in '+unit)
+    # The image already carries every export_symbol asm record; a body that
+    # repeated them would collide in llvm-link, and `__DISABLE_EXPORTS` is the
+    # kernel's own switch for reusing a C unit without them.
+    result += defines(fragment) + ['-D__DISABLE_EXPORTS=1', '-emit-llvm', '-fno-lto']
     run = subprocess.run(result, cwd=str(build), capture_output=True, text=True)
     return run
+
+
+def symbols(path):
+    """`llvm-nm`'s defined names with their kind letter, pad line dropped."""
+    listing = subprocess.run(['llvm-nm-18', '--defined-only', path],
+                             capture_output=True, text=True, check=True)
+    result = {}
+    for line in listing.stdout.splitlines():
+        row = line.split()
+        if row and row[0] == '----------------':
+            row = row[1:]
+        if len(row) == 2:
+            result[row[1]] = row[0]
+    return result
+
+
+def substitute(tree, linked, units, output, fragment, reporter=None):
+    """`linked` with each unit's own definitions replaced by its checked body.
+
+    `llvm-link` rejects a duplicate definition, so the image's copy is deleted
+    first; only the public functions and data a unit defines are removed, which
+    is what lets a checked body take their place. The reporter
+    (`lib/list_debug.c`) is built only under `CONFIG_LIST_HARDENED`, so its own
+    checked body is linked in when the check calls it.
+    """
+    tree, output = Path(tree).resolve(), Path(output).resolve()
+    work = output.parent/('debug-'+output.stem)
+    work.mkdir(parents=True, exist_ok=True)
+    bodies = []
+    for index, unit in enumerate(units):
+        body = work/('body-%d.bc' % index)
+        run = compile_with_check(tree, unit, body, fragment)
+        if run.returncode:
+            sys.stderr.write(run.stderr[-4000:])
+            raise SystemExit(run.returncode)
+        bodies.append(body)
+    if reporter:
+        body = work/'reporter.bc'
+        run = compile_with_check(tree, reporter[0], body, fragment,
+                                 source=reporter[1])
+        if run.returncode:
+            sys.stderr.write(run.stderr[-4000:])
+            raise SystemExit(run.returncode)
+        bodies.append(body)
+    # A replacement may only touch what the image itself defines under that
+    # name: file-local metadata (`.str`, `__UNIQUE_ID`, `__func__`) is shared
+    # with other units, and an `__export_symbol` alias is the export table's
+    # own record, which `llvm-extract` cannot delete. The image's symbol kind
+    # decides whether a name is a function or an object.
+    image = symbols(str(linked))
+    metadata = ('.str', '__UNIQUE_ID', '__func__', '__export_symbol')
+    functions, objects = [], []
+    for body in bodies:
+        for name, kind in symbols(str(body)).items():
+            if name not in image or name.startswith(metadata):
+                continue
+            target = (functions if image[name] in 'TtWw' else
+                      objects if image[name] in 'DdBbRr' else None)
+            if target is not None:
+                target.append(name)
+    options = []
+    for name in dict.fromkeys(functions):
+        options += ['--delete', '--func='+name]
+    for name in dict.fromkeys(objects):
+        options += ['--delete', '--glob='+name]
+    without = work/'without.bc'
+    subprocess.run(['llvm-extract-18', *options, str(linked), '-o', str(without)],
+                   check=True)
+    subprocess.run(['llvm-link-18', str(without), *map(str, bodies),
+                    '-o', str(output)], check=True)
+    return output
+
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--tree', type=Path, required=True)
-    parser.add_argument('--unit', required=True,
+    parser.add_argument('--unit', action='append', default=[], required=True,
                         help='a saved Kbuild command, e.g. mm/.shmem.o.cmd')
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--source', type=Path,
+                        help='substitute this translation unit for the saved one')
+    parser.add_argument('--linked', type=Path,
+                        help='with --unit (repeatable): or the shared linked IR '
+                             'with every listed unit replaced by its checked body')
+    parser.add_argument('--reporter', metavar='CMD:SOURCE',
+                        help='unit command and source of a reporter the check calls')
     parser.add_argument('--fragment', type=Path,
                         default=Path(__file__).with_name('debug-arm.config'))
     args = parser.parse_args()
-    run = compile_with_check(args.tree, args.unit, args.output, args.fragment)
+    if args.linked:
+        substitute(args.tree, args.linked, args.unit, args.output, args.fragment,
+                   tuple(args.reporter.rsplit(':', 1)) if args.reporter else None)
+        print(str(args.output))
+        return 0
+    run = compile_with_check(args.tree, args.unit[0], args.output, args.fragment,
+                              args.source)
     if run.returncode:
         sys.stderr.write(run.stderr[-4000:])
         return run.returncode
