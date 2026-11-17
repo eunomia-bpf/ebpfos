@@ -1,0 +1,158 @@
+--- a/kprog/tv/NativeLinkRelocation.lean
++++ b/kprog/tv/NativeLinkRelocation.lean
+@@ -532,6 +532,155 @@
+ #print axioms register_move_preserves_relation
+ end ScalarEntry
+ 
++
++/-! Register MOV byte templates used by the shared processor/C/BPF matrix.
++Only the canonical decoder supplies their ISA meaning. Constant register
++fields below range over the entire encoding domain, not definition names.
++Entry/frame, C compilation and private/helper effects remain separate. -/
++namespace RegisterMoveBytes
++open X86 (ScalarWidth RegisterSlice)
++
++def rex (width : ScalarWidth) (dst src : X86.Register) : Byte :=
++  BitVec.ofNat 8 (0x40+(if width=.w64 then 8 else 0)+4*(src.val/8)+dst.val/8)
++
++def modrm (dst src : X86.Register) : Byte :=
++  BitVec.ofNat 8 (0xc0+8*(src.val%8)+dst.val%8)
++
++def encode (width : ScalarWidth) (dst src : X86.Register) : Array Byte :=
++  let body := #[(if width=.w8 then 0x88 else 0x89),modrm dst src]
++  let body := if width=.w8 ∨ width=.w64 ∨ rex width dst src≠0x40
++    then #[rex width dst src]++body else body
++  if width=.w16 then #[0x66]++body else body
++
++set_option maxHeartbeats 12000000 in
++theorem decode_w8 (s : X86.State) (dst src : X86.Register) :
++    X86.decode (encode .w8 dst src) s =
++      .ok (.move .w8 (.register (.low dst)) (.register (.low src))
++        (s.pc+BitVec.ofNat 64 (encode .w8 dst src).size)) := by
++  rcases dst with ⟨dst,db⟩
++  rcases src with ⟨src,sb⟩
++  have dstCases : dst=0 ∨ dst=1 ∨ dst=2 ∨ dst=3 ∨ dst=4 ∨ dst=5 ∨ dst=6 ∨ dst=7 ∨ dst=8 ∨ dst=9 ∨ dst=10 ∨ dst=11 ∨ dst=12 ∨ dst=13 ∨ dst=14 ∨ dst=15 := by omega
++  rcases dstCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
++  all_goals have srcCases : src=0 ∨ src=1 ∨ src=2 ∨ src=3 ∨ src=4 ∨ src=5 ∨ src=6 ∨ src=7 ∨ src=8 ∨ src=9 ∨ src=10 ∨ src=11 ∨ src=12 ∨ src=13 ∨ src=14 ∨ src=15 := by omega
++  all_goals rcases srcCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
++  all_goals unfold encode rex modrm
++  all_goals canonical_x86_decode
++
++set_option maxHeartbeats 12000000 in
++theorem decode_w16 (s : X86.State) (dst src : X86.Register) :
++    X86.decode (encode .w16 dst src) s =
++      .ok (.move .w16 (.register (.low dst)) (.register (.low src))
++        (s.pc+BitVec.ofNat 64 (encode .w16 dst src).size)) := by
++  rcases dst with ⟨dst,db⟩
++  rcases src with ⟨src,sb⟩
++  have dstCases : dst=0 ∨ dst=1 ∨ dst=2 ∨ dst=3 ∨ dst=4 ∨ dst=5 ∨ dst=6 ∨ dst=7 ∨ dst=8 ∨ dst=9 ∨ dst=10 ∨ dst=11 ∨ dst=12 ∨ dst=13 ∨ dst=14 ∨ dst=15 := by omega
++  rcases dstCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
++  all_goals have srcCases : src=0 ∨ src=1 ∨ src=2 ∨ src=3 ∨ src=4 ∨ src=5 ∨ src=6 ∨ src=7 ∨ src=8 ∨ src=9 ∨ src=10 ∨ src=11 ∨ src=12 ∨ src=13 ∨ src=14 ∨ src=15 := by omega
++  all_goals rcases srcCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
++  all_goals unfold encode rex modrm
++  all_goals canonical_x86_decode
++
++set_option maxHeartbeats 12000000 in
++theorem decode_w32 (s : X86.State) (dst src : X86.Register) :
++    X86.decode (encode .w32 dst src) s =
++      .ok (.move .w32 (.register (.low dst)) (.register (.low src))
++        (s.pc+BitVec.ofNat 64 (encode .w32 dst src).size)) := by
++  rcases dst with ⟨dst,db⟩
++  rcases src with ⟨src,sb⟩
++  have dstCases : dst=0 ∨ dst=1 ∨ dst=2 ∨ dst=3 ∨ dst=4 ∨ dst=5 ∨ dst=6 ∨ dst=7 ∨ dst=8 ∨ dst=9 ∨ dst=10 ∨ dst=11 ∨ dst=12 ∨ dst=13 ∨ dst=14 ∨ dst=15 := by omega
++  rcases dstCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
++  all_goals have srcCases : src=0 ∨ src=1 ∨ src=2 ∨ src=3 ∨ src=4 ∨ src=5 ∨ src=6 ∨ src=7 ∨ src=8 ∨ src=9 ∨ src=10 ∨ src=11 ∨ src=12 ∨ src=13 ∨ src=14 ∨ src=15 := by omega
++  all_goals rcases srcCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
++  all_goals unfold encode rex modrm
++  all_goals canonical_x86_decode
++
++set_option maxHeartbeats 12000000 in
++theorem decode_w64 (s : X86.State) (dst src : X86.Register) :
++    X86.decode (encode .w64 dst src) s =
++      .ok (.move .w64 (.register (.low dst)) (.register (.low src))
++        (s.pc+BitVec.ofNat 64 (encode .w64 dst src).size)) := by
++  rcases dst with ⟨dst,db⟩
++  rcases src with ⟨src,sb⟩
++  have dstCases : dst=0 ∨ dst=1 ∨ dst=2 ∨ dst=3 ∨ dst=4 ∨ dst=5 ∨ dst=6 ∨ dst=7 ∨ dst=8 ∨ dst=9 ∨ dst=10 ∨ dst=11 ∨ dst=12 ∨ dst=13 ∨ dst=14 ∨ dst=15 := by omega
++  rcases dstCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
++  all_goals have srcCases : src=0 ∨ src=1 ∨ src=2 ∨ src=3 ∨ src=4 ∨ src=5 ∨ src=6 ∨ src=7 ∨ src=8 ∨ src=9 ∨ src=10 ∨ src=11 ∨ src=12 ∨ src=13 ∨ src=14 ∨ src=15 := by omega
++  all_goals rcases srcCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
++  all_goals unfold encode rex modrm
++  all_goals canonical_x86_decode
++
++theorem decode_low (s : X86.State) (width : ScalarWidth) (dst src : X86.Register) :
++    X86.decode (encode width dst src) s =
++      .ok (.move width (.register (.low dst)) (.register (.low src))
++        (s.pc+BitVec.ofNat 64 (encode width dst src).size)) := by
++  cases width with
++  | w8 => exact decode_w8 s dst src
++  | w16 => exact decode_w16 s dst src
++  | w32 => exact decode_w32 s dst src
++  | w64 => exact decode_w64 s dst src
++
++def legacySlice (code : Fin 8) : RegisterSlice :=
++  if h : code.val<4 then .low ⟨code.val,by omega⟩
++  else .high ⟨code.val-4,by omega⟩
++
++def legacyEncode (dst src : Fin 8) : Array Byte :=
++  #[0x88,BitVec.ofNat 8 (0xc0+8*src.val+dst.val)]
++
++set_option maxHeartbeats 4000000 in
++theorem decode_legacy (s : X86.State) (dst src : Fin 8) :
++    X86.decode (legacyEncode dst src) s =
++      .ok (.move .w8 (.register (legacySlice dst)) (.register (legacySlice src))
++        (s.pc+(2#64))) := by
++  rcases dst with ⟨dst,db⟩
++  rcases src with ⟨src,sb⟩
++  have dstCases : dst=0 ∨ dst=1 ∨ dst=2 ∨ dst=3 ∨ dst=4 ∨ dst=5 ∨ dst=6 ∨ dst=7 := by omega
++  rcases dstCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
++  all_goals have srcCases : src=0 ∨ src=1 ∨ src=2 ∨ src=3 ∨ src=4 ∨ src=5 ∨ src=6 ∨ src=7 := by omega
++  all_goals rcases srcCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
++  all_goals unfold legacyEncode legacySlice
++  all_goals canonical_x86_decode
++
++/-- Compose actual byte decoding with the existing coherent numeric-entry
++MOV theorem. The entire public architectural state and empty ordered trace
++are retained. This does not assert a concrete C/BPF entry certificate. -/
++theorem decoded_low_preserves_relation
++    (env : KProgFormal.Refinement.EntryEnvironment.Environment)
++    (frame : KProgFormal.Refinement.EntryEnvironment.Frame)
++    (cells : X86.Register → KProgFormal.Refinement.EntryEnvironment.Value)
++    (source : X86.State)
++    (relation : ∀ reg, KProgFormal.Refinement.EntryEnvironment.materialize env frame
++      (cells reg)=source.gpr reg)
++    (width : ScalarWidth) (dst src : X86.Register) :
++    ∃ instruction, X86.decode (encode width dst src) source=.ok instruction ∧
++      X86.step instruction source =
++        ⟨{source with gpr := (fun reg => KProgFormal.Refinement.EntryEnvironment.materialize env frame
++          (ScalarEntry.registerMove env frame cells width (.low dst) (.low src) reg)),
++          pc := source.pc+BitVec.ofNat 64 (encode width dst src).size},[],none⟩ :=
++  ⟨_,decode_low source width dst src,
++    ScalarEntry.register_move_preserves_relation env frame cells source relation width
++      (.low dst) (.low src) _⟩
++
++theorem decoded_legacy_preserves_relation
++    (env : KProgFormal.Refinement.EntryEnvironment.Environment)
++    (frame : KProgFormal.Refinement.EntryEnvironment.Frame)
++    (cells : X86.Register → KProgFormal.Refinement.EntryEnvironment.Value)
++    (source : X86.State)
++    (relation : ∀ reg, KProgFormal.Refinement.EntryEnvironment.materialize env frame
++      (cells reg)=source.gpr reg) (dst src : Fin 8) :
++    ∃ instruction, X86.decode (legacyEncode dst src) source=.ok instruction ∧
++      X86.step instruction source =
++        ⟨{source with gpr := (fun reg => KProgFormal.Refinement.EntryEnvironment.materialize env frame
++          (ScalarEntry.registerMove env frame cells .w8 (legacySlice dst) (legacySlice src) reg)),
++          pc := source.pc+(2#64)},[],none⟩ :=
++  ⟨_,decode_legacy source dst src,
++    ScalarEntry.register_move_preserves_relation env frame cells source relation .w8
++      (legacySlice dst) (legacySlice src) _⟩
++
++#print axioms decode_low
++#print axioms decode_legacy
++#print axioms decoded_low_preserves_relation
++#print axioms decoded_legacy_preserves_relation
++end RegisterMoveBytes
++
+ end KProgTV.NativeLinkRelocation
+ #print axioms KProgTV.NativeLinkRelocation.checked_rel32_target
+ #print axioms KProgTV.NativeLinkRelocation.decode_call_bytes
