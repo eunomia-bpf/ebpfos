@@ -4894,3 +4894,22 @@ using libbpf's documented-in-code default retry for diagnostics on failure
 values and verifier semantics stay unchanged. The custom log buffer still
 captures failure diagnostics. Retry only the affected scalar-input matrix;
 874's STACK-tagged comparison remains passed and is not repeated.
+
+876 succeeds on source76f0bce073, unchanged Native035a7. All144 scalar-input
+fixture programs load with flags0 and JIT, translated sizes18–348 instructions.
+Four workers complete4608 varying scalar-input CPU/C/BPF comparisons, zero
+C/CPU or BPF/CPU differences. Each worker records72 rows/1152 cases. The
+20-second pipeline stays within the actual3 GiB admitted limit (8 declared),
+PSS972622848. The normal load with default logging succeeds, supporting the
+875 log-buffer diagnosis without relaxing verifier or input constraints.
+
+Together874 and876 cover9216 bounded cases across STACK-tagged and scalar
+input representations through the existing144-form MOV matrix. These are
+two separate representation controls, not9216 definitions, universal states
+or new whole-kernel admissions. The arbitrary-operand model872 remains
+refused. Production entry, private-frame/helper effects, ownership and
+instruction-to-compiled-definition correspondence remain open; all5688
+semantic definition labels stay trusted. Full raw compiler sources/objects,
+commands and guest logs remain in each run directory; receipts, normal-load
+program tables and worker CSVs are published. Native/prepared and census
+settings stay fixed throughout.

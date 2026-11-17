@@ -333,3 +333,4 @@ a7f4337b7,will-856,register_class_complete,,,,,,,2,COMPLETE1770unique624verified
 035a7de11,will-872,register_bpf_scalar_return,,,,,,,10,FAILordinaryBPFmodelload;unboundedminFPmath;voidexitfixed;hostBPFcompileandguestbootPASS;4GiBPSS408369152;noexecutioncomparison
 035a7de11,will-874,register_bpf_constant_operand_matrix,144,,,,,,11,PASSrealKVM4608CPU-C-BPFcomparisons0host0BPFmismatches;144normalflags0programsJIT75to87insns;16parallelobjects4workers;8GiBPSS1134676992;boundednotdefinitionproof
 035a7de11,will-875,register_bpf_scalar_inputs_initial,144,,,,,,18,FAILloadlogbufferENOSPC1048575capturedbytes;noexecution;91418processedinsnsnotsemanticrefusal;7GiBadmitted8declaredPSS1041819648
+035a7de11,will-876,register_bpf_scalar_operand_matrix,144,,,,,,20,PASSrealKVM4608CPU-C-BPFcomparisons0host0BPFmismatches;144normalflags0JIT18to348insns;3GiBadmitted8declaredPSS972622848;boundednotdefinitionproof
