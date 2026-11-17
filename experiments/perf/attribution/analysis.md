@@ -1749,3 +1749,45 @@ syscall/application cycles, individually pinned to host CPUs 0–3. The body
 comparison completes in 22 seconds. Timing results remain pending until
 the established pair sets finish. Installed artifacts stay stable under
 these readers; no new kernel or compiler mutation is mixed into the cohort.
+
+### Completed isolation performance cohort on the November 17 image
+
+Read-only job 1272 starts at 788656048e / kernel 035a7de118 after the
+new-image application control. Body comparison takes 22 seconds; the
+established fork and syscall/application pair sets finish in 841 seconds.
+Each uses ten alternating Native/AOT pairs, individually pinned vCPUs on
+host CPUs 0–3, the same static workload and iteration counts. The fork
+receipt explicitly retains instrumented=true. No compiled image or Native
+base is installed during collection.
+
+| Workload | Median paired cost | Full paired range |
+| --- | ---: | ---: |
+| fork | 1.056924 | 0.883956–1.205265 |
+| exec | 1.087461 | 0.139388–2.873508 |
+| key-value | 1.020642 | 0.646103–3.416952 |
+| file fault | 1.174796 | 0.528634–1.573864 |
+| file stat | 1.153856 | 0.990366–1.157679 |
+| file write | 1.064433 | 0.792568–1.073251 |
+| getpid | 0.998407 | 0.834948–1.057338 |
+| mmap | 1.027662 | 0.785782–1.046699 |
+| pipe | 1.007975 | 0.404443–1.200647 |
+| read | 1.005650 | 0.669555–1.064116 |
+| socket | 1.039015 | 0.919065–1.274973 |
+| write | 1.014792 | 0.379043–1.952496 |
+
+Fork arm medians are Native 88.816667 us and AOT 94.95 us. Paired medians,
+arm medians and ratios of medians remain distinct in retained CSVs. The
+exec and key-value ranges are especially wide; all pairs remain present
+and no outlier exclusion or causal attribution is made. CORE's composed
+reader overlaps part of collection, and the host remains shared. This is
+a current whole-image cost result, not the isolated gain of either verifier
+relaxation or one compiler commit. It demonstrates no positive specialization
+beating this configuration's own Native. The older application thresholds
+are not recomputed from unrelated syscall modes or unpaired co-run rates.
+
+Raw roots are attribution/20261117-isolation-pinned-{fork,syscalls};
+fork-pairs-20261117.csv, syscall-pairs-20261117.csv and
+syscall-summary-20261117.csv retain all measured values. These are development
+results. The coordinator's updated schedule freezes kernel/compiler paths
+on November 20 at 12:00 UTC, then runs the final cohorts before publication
+on November 23; these results do not replace that final confirmation.
