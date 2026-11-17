@@ -157,7 +157,11 @@
     "register_mov_byte_depth_model_job": 880,
     "register_mov_byte_depth_model_source": "522f029856",
     "register_mov_byte_depth_model_output": "raw/kops-call-model-register-mov-byte-depth-model-20261117",
-    "register_mov_byte_depth_model_status": "failed heartbeat timeout; replacing exhaustive kernel reduction with symbolic field proof"
+    "register_mov_byte_depth_model_status": "failed heartbeat timeout; replacing exhaustive kernel reduction with symbolic field proof",
+    "register_mov_symbolic_fields_job": 884,
+    "register_mov_symbolic_fields_source": "71175844f8",
+    "register_mov_symbolic_fields_output": "raw/kops-call-model-register-mov-symbolic-fields-20261117",
+    "register_mov_symbolic_fields_status": "queued; symbolic decode fields replace exhaustive reduction"
   },
   "source_register_contracts": {
     "kernel": "a7f4337b7",
