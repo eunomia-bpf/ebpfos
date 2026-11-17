@@ -5451,3 +5451,30 @@ remain raw, and the numeric IDs were reused. These controls claim no guest
 admission gain. The sole Native image remains thec6ac build used by911;
 subsequent focused loads must record the actual base if the owner replaces it.
 Measurement definitions and frozen class-load settings are unchanged.
+
+The completed917 census on Native4e83 contains seven register-initialization
+entry refusals, collected by the common class mechanism in job928 without
+another guest. All six remaining911 entries are present; one additional entry
+now belongs to the same failure class. This replaces the historical six-entry
+selection for the queued source fix with the complete current failure class.
+
+| Current917 register diagnostic | Entries |
+| --- | ---: |
+| R3 not initialized | 3 |
+| R2 not initialized | 2 |
+| R4 not initialized | 1 |
+| R5 not initialized | 1 |
+| R12 not initialized | 0 |
+
+All seven collected rows are rejected; no entry is missing. These are scoped
+entry-program diagnostics, not the common measurement's headline definition
+count. Collector928 took5s with no new load. Native4e83 is the same base for
+this baseline and the queued compiler comparison; the full census used four
+load workers while the focused loader retains its three-worker setting.
+
+Original921 never ran because readers918-920 failed before starting a guest:
+their declared20GiB budgets were clipped to7GiB. VERIFIED recovered them as
+sequential heavy jobs923-925 and recovered the register job as926, followed by
+Native927. The queued926 command keeps its existing mechanism and frozen
+settings; only its two input paths move to the seven-row current baseline.
+The original request remains in the report beside the updated request.

@@ -360,3 +360,4 @@ c6acd9425_owner891,will-909,undefined_phi_returning_continuations,26,,3,23,0,0,2
 c6acd9425_source,will-910,layout_annotated_field_host,,,,,,,129,PASShostABI8/plainfield-callerdescriptions;semantic/malformedABI3/unknownleafunchanged;sourceABIbodycallidentity/idempotence;8GiBPSS458375168;notguestgain
 c6acd9425_owner891,will-911,layout_annotated_source_fields,20,,5,14,0,0,939,1budget0missing;6remainingregister3memory3pointer2offset;toolsbd5f9403e1;wait1917;12GiBPSS12216187904
 4e83a3af_source,will-915,call_result_source_pointer_host,,,,,,,13,PASShosttypedcall/missing/conflict/inlineasm/markedKOp;sourceABIbodycallidentity/idempotence/LLVMverify;25imports0errors;8GiBPSS481898496;actualsource2d0225d273;notguestgain
+4e83a3af_owner916,will-928,current_register_census917_collection,7,,0,7,0,0,5,readonlycommoncollector;allcurrentregister7;R12zero;6oldplus1new;fullcensus6144/4/60;noadditionalguest;notheadlinecoverage
