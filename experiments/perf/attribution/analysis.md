@@ -3442,3 +3442,16 @@ emissions; the JIT-body CSV retains both actual component exports. The
 existing source-model results and subset-boot CSVs retain every attempted
 job and completed mode. Benchmark settings, measurement definitions,
 frozen paper/results/story and design remain unchanged.
+
+The final runtime-preparation execution 1456 passes at e20f504b68 /
+kernel 4e83a3af00: 64 target seconds, 17.74 pytest seconds, ending
+17:55:45 UTC. One actual KVM guest loads both ordinary v3/v4 programs;
+each completes 4,096 inputs over all sixteen fields with zero errors and
+zero static fallbacks. The actual ELF preparer runs before those emissions.
+This supersedes the pending sentence above and verifies the shared backend
+path after removal of the duplicate IR helper. It adds no full-image
+installation or performance measurement. Every own job in this item is
+now terminal, including the two failed host/submission attempts retained
+separately. Next is the single batched full-image export and clean paired
+workload confirmation, rather than treating the static body reduction as
+a reduction in the recorded Native ratios.
