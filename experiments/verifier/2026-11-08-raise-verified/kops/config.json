@@ -137,7 +137,11 @@
     "register_bpf_scalar_matrix_job": 876,
     "register_bpf_scalar_matrix_source": "76f0bce073",
     "register_bpf_scalar_matrix_output": "raw/kops-register-observations-register-bpf-scalar-inputs-log-fixed-20261117",
-    "register_bpf_scalar_matrix_status": "passed bounded constant operands with scalar input values; arbitrary operand model not admitted"
+    "register_bpf_scalar_matrix_status": "passed bounded constant operands with scalar input values; arbitrary operand model not admitted",
+    "register_mov_byte_model_job": 877,
+    "register_mov_byte_model_source": "c7c7a1c618",
+    "register_mov_byte_model_output": "raw/kops-call-model-register-mov-byte-model-20261117",
+    "register_mov_byte_model_status": "queued formal check; no proof claim"
   },
   "source_register_contracts": {
     "kernel": "a7f4337b7",
