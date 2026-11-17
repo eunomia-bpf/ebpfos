@@ -318,10 +318,10 @@ static unsigned returnedStorageType(CallBase &call,Function &function,
       if (!nativeDescription) {
         // Optimized private functions may lose their native FUNC signature.
         // Their complete source return still names the destination layout;
-        // the single-call/NULL return check below keeps the object identity.
+        // the return-root walk below keeps the actual call identities.
         // Embedded pointer targets need their nominal type here, not unused
         // pointee layouts; subsequent accesses check those layouts separately.
-        record=ebpfos::sourceReturnStorage(function,*StorageTypes);
+        record=ebpfos::sourceReturnStorage(function,*StorageTypes,true);
         if (signature) {
           auto *native=image.type(image.strip(signature->type));
           if (!native || !btf_is_ptr(native) || image.strip(native->type)!=record)return result;

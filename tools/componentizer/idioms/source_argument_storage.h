@@ -28,7 +28,9 @@ inline unsigned sourceRecordPointerStorage(DIType *source,ImageTypes &types,
   }
   auto *record=dyn_cast_or_null<DICompositeType>(pointee);
   if(!record || record->isForwardDecl() || !record->getSizeInBits() ||
-      !record->getAnnotations().empty() || record->getTag()!=dwarf::DW_TAG_structure_type)return 0;
+      (layoutOnly ? ImageTypes::hasOtherTypeAnnotations(record) :
+                    !record->getAnnotations().empty()) ||
+      record->getTag()!=dwarf::DW_TAG_structure_type)return 0;
   unsigned result=0;
   for(unsigned id:types.image.find(BTF_KIND_STRUCT,record->getName())) {
     if(types.declarationTags.count(id) || !objectParameterLayout(types,id,record))continue;
@@ -70,13 +72,13 @@ inline unsigned sourceArgumentStorage(Argument &argument,ImageTypes &types,
   return sourceRecordPointerStorage(source,types,layoutOnly);
 }
 
-inline unsigned sourceReturnStorage(Function &function,ImageTypes &types) {
+inline unsigned sourceReturnStorage(Function &function,ImageTypes &types,bool layoutOnly=false) {
   auto *scope=function.getSubprogram();
   auto *signature=scope ? scope->getType():nullptr;
   if(function.isVarArg() || !function.getReturnType()->isPointerTy() ||
       function.getReturnType()->getPointerAddressSpace() || !signature ||
       signature->getTypeArray().size()!=function.arg_size()+1)return 0;
   return sourceRecordPointerStorage(
-      dyn_cast_or_null<DIType>(signature->getTypeArray()[0]),types);
+      dyn_cast_or_null<DIType>(signature->getTypeArray()[0]),types,layoutOnly);
 }
 } // namespace ebpfos

@@ -74,7 +74,7 @@ def constructor_controls(tool, out):
     """Returned layout evidence stays separate from object/writer closure."""
     out.mkdir(parents=True, exist_ok=True)
     source = out/'constructors.c'
-    source.write_text("""struct stored { unsigned value; };
+    source.write_text("""struct __attribute__((btf_decl_tag("bpf:abi-align:4"))) stored { unsigned value; };
 extern void *allocate(void);
 extern struct stored *alternate;
 struct stored *made_error(unsigned n) {
@@ -114,7 +114,12 @@ struct stored *made_unreturned(unsigned n) {
     common = ['clang-18', '-target', 'bpf', '-O1', '-g', '-fno-delete-null-pointer-checks']
     run([*common, '-emit-llvm', '-c', source, '-o', unit], out/'frontend.log',
         record=out/'commands.json', label='constructor-source')
-    run([*common, '-c', source, '-o', image], out/'btf.log',
+    # Deliberately omit the constructors' FUNC records: the real private
+    # constructor also needs its source return layout without a Native FUNC.
+    anchor = out/'types.c'
+    anchor.write_text('struct __attribute__((btf_decl_tag("bpf:abi-align:4"))) stored { unsigned value; };\n'
+                      'void type_anchor(struct stored *p) { p->value=0; }\n')
+    run([*common, '-c', anchor, '-o', image], out/'btf.log',
         record=out/'commands.json', label='constructor-types')
     before = unit.read_bytes()
     run([tool.resolve(), '--input', unit, '--btf', image,
@@ -145,6 +150,15 @@ struct stored *made_unreturned(unsigned n) {
                           row['read_promotion']=='0' for row in fields), fields
     assert '\tunsigned_max\t' not in (out/'hints.tsv').read_text()
     assert unit.read_bytes() == before
+    unknown_source, unknown_unit = out/'unknown-role.c', out/'unknown-role.bc'
+    unknown_source.write_text(source.read_text().replace('bpf:abi-align:4', 'unknown:record-role'))
+    run([*common, '-emit-llvm', '-c', unknown_source, '-o', unknown_unit], out/'unknown-frontend.log',
+        record=out/'commands.json', label='unknown-role-source')
+    run([tool.resolve(), '--input', unknown_unit, '--btf', image,
+         '--table', out/'unknown-writes.tsv', '--report', out/'unknown-report.tsv'],
+        out/'unknown-analysis.log', record=out/'commands.json', label='unknown-role-layout')
+    unknown = list(csv.DictReader((out/'unknown-report.tsv').open(), delimiter='\t'))
+    assert not any(row['origin']=='returned_object_layout' for row in unknown), unknown
     print('CONSTRUCTOR_LAYOUT_CONTROLS 6 errors=0 source_unchanged=1 read_promotions=0')
 
 def main():
