@@ -1,0 +1,145 @@
+function,before,after,first_diagnostic
+alloc_low_pages,rejected,rejected,R0 !read_ok
+set_worker_desc,rejected,verified,no terminating verifier diagnostic
+kthread,rejected,rejected,R0 !read_ok
+trace_event_printf,rejected,verified,no terminating verifier diagnostic
+btf_verifier_log,rejected,rejected,R1 invalid mem access 'mem_or_null'
+__msi_create_irq_domain,rejected,verified,no terminating verifier diagnostic
+percpu_modalloc,rejected,rejected,R3 !read_ok
+trace_output_call,rejected,rejected,R6 invalid mem access 'mem_or_null'
+extend_brk,rejected,rejected,R4 invalid mem access 'scalar'
+do_change_type,rejected,rejected,R3 !read_ok
+dynamic_dname,rejected,rejected,value -2147483648 makes mem_or_null pointer be out of bounds
+dev_printk_emit,rejected,verified,no terminating verifier diagnostic
+dev_set_name,rejected,verified,no terminating verifier diagnostic
+find_cpio_data,rejected,rejected,R5 !read_ok
+trace_seq_printf,rejected,rejected,R6 invalid mem access 'mem_or_null'
+__trace_bprintk,rejected,verified,no terminating verifier diagnostic
+btf_show,rejected,rejected,R1 invalid mem access 'mem_or_null'
+copy_mnt_ns,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+kernfs_get_inode,rejected,verified,no terminating verifier diagnostic
+dev_warn_probe,rejected,verified,no terminating verifier diagnostic
+kobject_set_name,rejected,verified,no terminating verifier diagnostic
+kernel_init,rejected,rejected,R0 !read_ok
+smp_stop_nmi_callback,rejected,rejected,R0 !read_ok
+add_tracer_options,rejected,rejected,R3 !read_ok
+verbose,rejected,rejected,R1 invalid mem access 'mem_or_null'
+bpf_verifier_log_write,rejected,rejected,R1 invalid mem access 'mem_or_null'
+seq_printf,rejected,verified,no terminating verifier diagnostic
+reenter_kprobe,rejected,rejected,R0 !read_ok
+panic,rejected,verified,no terminating verifier diagnostic
+_printk,rejected,verified,no terminating verifier diagnostic
+trace_array_printk_buf,rejected,verified,no terminating verifier diagnostic
+bpf_mprog_tuple_put,rejected,rejected,R2 !read_ok
+hash_cands,rejected,rejected,R2 !read_ok
+sscanf,rejected,verified,no terminating verifier diagnostic
+aot_address_name,rejected,rejected,R5 !read_ok
+_printk_deferred,rejected,verified,no terminating verifier diagnostic
+futex_unlock_pi,rejected,rejected,R8 !read_ok
+__kprobe_event_gen_cmd_start,rejected,rejected,R6 invalid mem access 'mem_or_null'
+bpf_log,rejected,verified,no terminating verifier diagnostic
+__btf_verifier_log,rejected,verified,no terminating verifier diagnostic
+bdi_register,rejected,verified,no terminating verifier diagnostic
+dget_parent,rejected,verified,no terminating verifier diagnostic
+dev_err_probe,rejected,verified,no terminating verifier diagnostic
+mas_store,rejected,verified,no terminating verifier diagnostic
+sprintf,rejected,verified,no terminating verifier diagnostic
+unpack_to_rootfs,rejected,rejected,R0 !read_ok
+find_link,rejected,rejected,R0 !read_ok
+get_signal,rejected,rejected,R0 !read_ok
+futex_requeue,rejected,rejected,R6 !read_ok
+__kprobe_event_add_fields,rejected,rejected,R6 invalid mem access 'mem_or_null'
+super_setup_bdi_name,rejected,rejected,R6 invalid mem access 'mem_or_null'
+bd_yield_claim,rejected,rejected,R2 !read_ok
+kasprintf,rejected,verified,no terminating verifier diagnostic
+sg_pool_alloc,rejected,rejected,"invalid access to memory, mem_size=160 off=184 size=8"
+snprintf,rejected,verified,no terminating verifier diagnostic
+__text_poke,rejected,rejected,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed
+__warn_printk,rejected,verified,no terminating verifier diagnostic
+console_prepend_message,rejected,rejected,R6 invalid mem access 'mem_or_null'
+_dev_err,rejected,verified,no terminating verifier diagnostic
+_dev_printk,rejected,verified,no terminating verifier diagnostic
+devtmpfsd,rejected,rejected,R0 !read_ok
+dump_stack_set_arch_desc,rejected,verified,no terminating verifier diagnostic
+__request_module,rejected,verified,no terminating verifier diagnostic
+SEQ_printf,rejected,verified,no terminating verifier diagnostic
+pcpu_block_refresh_hint,rejected,rejected,R3 !read_ok
+rb_range_buffer,rejected,rejected,R3 !read_ok
+virtqueue_detach_unused_buf,rejected,verified,no terminating verifier diagnostic
+kobject_init_and_add,rejected,verified,no terminating verifier diagnostic
+add_uevent_var,rejected,rejected,R6 invalid mem access 'mem_or_null'
+spp_getpage,rejected,rejected,R0 !read_ok
+call_usermodehelper_exec_async,rejected,rejected,R0 !read_ok
+trace_array_printk,rejected,verified,no terminating verifier diagnostic
+__dentry_kill,rejected,rejected,R1 is ptr_hlist_node invalid negative access: off=-152
+kernfs_node_dentry,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+sysfs_emit_at,rejected,verified,no terminating verifier diagnostic
+devm_kasprintf,rejected,verified,no terminating verifier diagnostic
+scnprintf,rejected,verified,no terminating verifier diagnostic
+devm_alloc_workqueue_noprof,rejected,verified,no terminating verifier diagnostic
+kthread_create_worker_on_node,rejected,verified,no terminating verifier diagnostic
+futex_wake_op,rejected,rejected,R6 !read_ok
+do_move_mount,rejected,rejected,R4 !read_ok
+sysfs_emit,rejected,verified,no terminating verifier diagnostic
+radix_tree_tag_set,rejected,rejected,R1 invalid mem access 'scalar'
+seq_buf_printf,rejected,verified,no terminating verifier diagnostic
+save_mr,rejected,rejected,R0 !read_ok
+param_check_unsafe,rejected,rejected,R0 !read_ok
+futex_private_hash,rejected,rejected,R7 !read_ok
+in_rbtree_lock_required_cb,rejected,rejected,R2 !read_ok
+bpf_stream_stage_printk,rejected,rejected,R6 invalid mem access 'mem_or_null'
+acpi_os_printf,rejected,verified,no terminating verifier diagnostic
+__x64_sys_exit,rejected,rejected,R0 !read_ok
+devkmsg_emit,rejected,verified,no terminating verifier diagnostic
+sane_fdtable_size,rejected,rejected,R3 !read_ok
+do_mount_setattr,rejected,rejected,R3 !read_ok
+device_create,rejected,verified,no terminating verifier diagnostic
+kobject_add,rejected,verified,no terminating verifier diagnostic
+__trace_printk,rejected,verified,no terminating verifier diagnostic
+pnp_printf,rejected,rejected,R6 invalid mem access 'mem_or_null'
+cpu_device_create,rejected,verified,no terminating verifier diagnostic
+__x64_sys_exit_group,rejected,rejected,R0 !read_ok
+alloc_workqueue_noprof,rejected,verified,no terminating verifier diagnostic
+kthread_create_on_node,rejected,verified,no terminating verifier diagnostic
+dentry_open,rejected,verified,no terminating verifier diagnostic
+build_open_how,rejected,rejected,R3 !read_ok
+xdp_copy_frags_from_zc,rejected,rejected,R4 !read_ok
+inet_lhash2_bucket_sk,rejected,rejected,R3 !read_ok
+net_dim_get_def_tx_moderation,rejected,rejected,R2 !read_ok
+netlink_proto_init,rejected,rejected,R0 !read_ok
+fsnotify_peek_first_event,rejected,verified,no terminating verifier diagnostic
+net_dim_get_def_rx_moderation,rejected,rejected,R2 !read_ok
+virtnet_rq_get_buf,rejected,verified,no terminating verifier diagnostic
+ovl_path_open,rejected,verified,no terminating verifier diagnostic
+ovl_dir_reset,rejected,rejected,R2 !read_ok
+ethtool_sprintf,rejected,rejected,R6 invalid mem access 'mem_or_null'
+tnode_new,rejected,verified,no terminating verifier diagnostic
+skb_pull_rcsum,rejected,verified,no terminating verifier diagnostic
+skb_push,rejected,rejected,R0 !read_ok
+netdev_err,rejected,verified,no terminating verifier diagnostic
+neigh_seq_next,rejected,rejected,R2 invalid mem access 'mem_or_null'
+__ext4_sb_bread_gfp,rejected,rejected,R5 !read_ok
+copy_cgroup_ns,rejected,rejected,R7 invalid mem access 'scalar'
+audit_log_format,rejected,verified,no terminating verifier diagnostic
+inotify_idr_find_locked,rejected,verified,no terminating verifier diagnostic
+skb_clone_fraglist,rejected,rejected,R2 !read_ok
+genl_pernet_init,rejected,rejected,R0 !read_ok
+ip_rt_init,rejected,rejected,R0 !read_ok
+folio_create_buffers,rejected,verified,no terminating verifier diagnostic
+audit_log,rejected,verified,no terminating verifier diagnostic
+__secure_computing,rejected,rejected,R0 !read_ok
+net_dim_get_tx_moderation,rejected,rejected,R3 !read_ok
+ext4_last_io_end_vec,rejected,verified,no terminating verifier diagnostic
+net_dim_get_tx_irq_moder,rejected,rejected,R3 !read_ok
+net_dim_get_rx_moderation,rejected,rejected,R3 !read_ok
+skb_put,rejected,rejected,R0 !read_ok
+netdev_printk,rejected,verified,no terminating verifier diagnostic
+jbd2_alloc,rejected,verified,no terminating verifier diagnostic
+net_dim_get_rx_irq_moder,rejected,rejected,R3 !read_ok
+__netlink_kernel_create,rejected,rejected,"R1 is ptr_netlink_table invalid variable offset: off=224, var_off=(0x0; 0x1ff8)"
+copy_utsname,rejected,verified,no terminating verifier diagnostic
+posixtimer_get_target,rejected,rejected,R2 !read_ok
+sysctl_head_grab,rejected,verified,no terminating verifier diagnostic
+proc_taint,rejected,rejected,R0 !read_ok
+lookup_undo,rejected,verified,no terminating verifier diagnostic
+tcp_accecn_option_init.33627,rejected,rejected,R3 !read_ok

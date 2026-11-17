@@ -1,0 +1,145 @@
+object,program,function,status,first_error_class,bodies,body_count_source,diagnostic_scope,prototype_functions,prototype_entry_changed,source_invariant_metadata,native_sequence,load_error,caller_context_calls,verified_error,log_level,instruction,first_diagnostic,log_truncated,batch
+object-0_1481.o,alloc_low_pages,alloc_low_pages,rejected,register_initialization,3,load_func_info,normal,0,False,False,True,-13,0,-13,5,66,R0 !read_ok,False,batch-000
+object-0_1549.o,set_worker_desc,set_worker_desc,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_1566.o,kthread,kthread,rejected,register_initialization,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,116,R0 !read_ok,False,batch-000
+object-0_1799.o,trace_event_printf,trace_event_printf,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_1937.o,btf_verifier_log,btf_verifier_log,rejected,pointer_provenance,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,4,R1 invalid mem access 'mem_or_null',False,batch-000
+object-0_350.o,__msi_create_irq_domain,__msi_create_irq_domain,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_390.o,percpu_modalloc,percpu_modalloc,rejected,register_initialization,3,load_func_info,normal,0,False,True,False,-13,0,-13,5,2,R3 !read_ok,False,batch-000
+object-0_466.o,trace_output_call,trace_output_call,rejected,pointer_provenance,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,17,R6 invalid mem access 'mem_or_null',False,batch-000
+object-0_61.o,extend_brk,extend_brk,rejected,pointer_provenance,1,load_func_info,normal,0,False,False,True,-13,0,-13,5,36,R4 invalid mem access 'scalar',False,batch-000
+object-0_2208.o,do_change_type,do_change_type,rejected,register_initialization,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,0,R3 !read_ok,False,batch-001
+object-0_2239.o,dynamic_dname,dynamic_dname,rejected,offset_bounds,1,load_func_info,normal,0,False,False,False,-22,0,-22,5,29,value -2147483648 makes mem_or_null pointer be out of bounds,False,batch-001
+object-0_2575.o,dev_printk_emit,dev_printk_emit,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-001
+object-0_2577.o,dev_set_name,dev_set_name,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-001
+object-0_2635.o,find_cpio_data,find_cpio_data,rejected,register_initialization,2,load_func_info,normal,0,False,True,False,-13,0,-13,5,0,R5 !read_ok,False,batch-001
+object-0_3135.o,trace_seq_printf,trace_seq_printf,rejected,pointer_provenance,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,5,R6 invalid mem access 'mem_or_null',False,batch-001
+object-0_3137.o,__trace_bprintk,__trace_bprintk,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-001
+object-0_3270.o,btf_show,btf_show,rejected,pointer_provenance,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,4,R1 invalid mem access 'mem_or_null',False,batch-001
+object-0_3541.o,copy_mnt_ns,copy_mnt_ns,rejected,pointer_provenance,2,load_func_info,normal,0,False,True,True,-13,1,-13,5,55,R1 invalid mem access 'untrusted_ptr_or_null_',False,batch-001
+object-0_3612.o,kernfs_get_inode,kernfs_get_inode,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-001
+object-0_3913.o,dev_warn_probe,dev_warn_probe,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-001
+object-0_3971.o,kobject_set_name,kobject_set_name,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-001
+object-0_4001.o,kernel_init,kernel_init,rejected,register_initialization,5,load_func_info,normal,0,False,False,False,-13,0,-13,5,65,R0 !read_ok,False,batch-001
+object-0_4117.o,smp_stop_nmi_callback,smp_stop_nmi_callback,rejected,register_initialization,1,load_func_info,normal,0,False,False,False,-13,0,-13,5,13,R0 !read_ok,False,batch-002
+object-0_4449.o,add_tracer_options,add_tracer_options,rejected,register_initialization,2,load_func_info,normal,0,False,True,False,-13,0,-13,5,2,R3 !read_ok,False,batch-002
+object-0_4532.o,verbose,verbose,rejected,pointer_provenance,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,4,R1 invalid mem access 'mem_or_null',False,batch-002
+object-0_4563.o,bpf_verifier_log_write,bpf_verifier_log_write,rejected,pointer_provenance,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,4,R1 invalid mem access 'mem_or_null',False,batch-002
+object-0_4877.o,seq_printf,seq_printf,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-002
+object-0_5472.o,reenter_kprobe,reenter_kprobe,rejected,register_initialization,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,37,R0 !read_ok,False,batch-002
+object-0_5508.o,panic,panic,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-002
+object-0_5650.o,_printk,_printk,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-002
+object-0_5804.o,trace_array_printk_buf,trace_array_printk_buf,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-002
+object-0_5927.o,bpf_mprog_tuple_put,bpf_mprog_tuple_put,rejected,register_initialization,1,load_func_info,normal,0,False,False,False,-13,0,-13,5,0,R2 !read_ok,False,batch-002
+object-0_5942.o,hash_cands,hash_cands,rejected,register_initialization,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,0,R2 !read_ok,False,batch-002
+object-0_6656.o,sscanf,sscanf,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-003
+object-0_6831.o,aot_address_name,aot_address_name,rejected,register_initialization,2,load_func_info,normal,0,False,True,False,-13,0,-13,5,0,R5 !read_ok,False,batch-003
+object-0_6988.o,_printk_deferred,_printk_deferred,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-003
+object-0_7091.o,futex_unlock_pi,futex_unlock_pi,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,16,R8 !read_ok,False,batch-003
+object-0_7163.o,__kprobe_event_gen_cmd_start,__kprobe_event_gen_cmd_start,rejected,pointer_provenance,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,6,R6 invalid mem access 'mem_or_null',False,batch-003
+object-0_7228.o,bpf_log,bpf_log,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-003
+object-0_7268.o,__btf_verifier_log,__btf_verifier_log,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-003
+object-0_7403.o,bdi_register,bdi_register,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-003
+object-0_7515.o,dget_parent,dget_parent,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-003
+object-0_7911.o,dev_err_probe,dev_err_probe,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-003
+object-0_7976.o,mas_store,mas_store,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-003
+object-0_7988.o,sprintf,sprintf,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-003
+object-0_8001.o,unpack_to_rootfs,unpack_to_rootfs,rejected,register_initialization,3,load_func_info,normal,0,False,True,False,-13,0,-13,5,8,R0 !read_ok,False,batch-003
+object-0_8002.o,find_link,find_link,rejected,register_initialization,2,load_func_info,normal,0,False,True,False,-13,0,-13,5,45,R0 !read_ok,False,batch-003
+object-0_8198.o,get_signal,get_signal,rejected,register_initialization,3,load_func_info,normal,0,False,True,False,-13,0,-13,5,376,R0 !read_ok,False,batch-004
+object-0_8423.o,futex_requeue,futex_requeue,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,90,R6 !read_ok,False,batch-004
+object-0_8495.o,__kprobe_event_add_fields,__kprobe_event_add_fields,rejected,pointer_provenance,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,7,R6 invalid mem access 'mem_or_null',False,batch-004
+object-0_8820.o,super_setup_bdi_name,super_setup_bdi_name,rejected,pointer_provenance,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,30,R6 invalid mem access 'mem_or_null',False,batch-004
+object-0_8959.o,bd_yield_claim,bd_yield_claim,rejected,register_initialization,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,0,R2 !read_ok,False,batch-004
+object-0_9013.o,kasprintf,kasprintf,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-004
+object-0_9041.o,sg_pool_alloc,sg_pool_alloc,rejected,memory_bounds,2,load_func_info,normal,0,False,False,True,-13,0,-13,5,57,"invalid access to memory, mem_size=160 off=184 size=8",False,batch-004
+object-0_9320.o,snprintf,snprintf,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-004
+object-0_9401.o,__text_poke,__text_poke,rejected,pointer_provenance,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,149,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,False,batch-004
+object-0_9504.o,__warn_printk,__warn_printk,verified,verified,2,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-004
+object-0_9647.o,console_prepend_message,console_prepend_message,rejected,pointer_provenance,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,6,R6 invalid mem access 'mem_or_null',False,batch-004
+object-0_10569.o,_dev_err,_dev_err,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-005
+object-0_10575.o,_dev_printk,_dev_printk,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-005
+object-0_10609.o,devtmpfsd,devtmpfsd,rejected,register_initialization,1,load_func_info,normal,0,False,False,False,-13,0,-13,5,10,R0 !read_ok,False,batch-005
+object-0_10629.o,dump_stack_set_arch_desc,dump_stack_set_arch_desc,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-005
+object-0_11054.o,__request_module,__request_module,verified,verified,2,load_func_info,normal,0,False,False,True,0,,0,0,,no terminating verifier diagnostic,False,batch-005
+object-0_11077.o,SEQ_printf,SEQ_printf,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-005
+object-0_11408.o,pcpu_block_refresh_hint,pcpu_block_refresh_hint,rejected,register_initialization,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,1,R3 !read_ok,False,batch-005
+object-0_12435.o,rb_range_buffer,rb_range_buffer,rejected,register_initialization,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,0,R3 !read_ok,False,batch-006
+object-0_13182.o,virtqueue_detach_unused_buf,virtqueue_detach_unused_buf,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-006
+object-0_13299.o,kobject_init_and_add,kobject_init_and_add,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-006
+object-0_13300.o,add_uevent_var,add_uevent_var,rejected,pointer_provenance,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,6,R6 invalid mem access 'mem_or_null',False,batch-006
+object-0_13476.o,spp_getpage,spp_getpage,rejected,register_initialization,2,load_func_info,normal,0,False,False,False,-13,0,-13,5,20,R0 !read_ok,False,batch-006
+object-0_13536.o,call_usermodehelper_exec_async,call_usermodehelper_exec_async,rejected,register_initialization,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,76,R0 !read_ok,False,batch-006
+object-0_13797.o,trace_array_printk,trace_array_printk,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-006
+object-0_14176.o,__dentry_kill,__dentry_kill,rejected,memory_bounds,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,83,R1 is ptr_hlist_node invalid negative access: off=-152,False,batch-006
+object-0_14271.o,kernfs_node_dentry,kernfs_node_dentry,budget_exceeded,budget_exceeded,1,prepared_elf,normal,0,False,True,True,-62,0,0,0,,load CPU budget exceeded: 60 seconds,False,batch-006
+object-0_14278.o,sysfs_emit_at,sysfs_emit_at,verified,verified,1,load_func_info,normal,0,False,False,True,0,,0,0,,no terminating verifier diagnostic,False,batch-006
+object-0_14593.o,devm_kasprintf,devm_kasprintf,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-007
+object-0_14651.o,scnprintf,scnprintf,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-007
+object-0_14876.o,devm_alloc_workqueue_noprof,devm_alloc_workqueue_noprof,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-007
+object-0_14890.o,kthread_create_worker_on_node,kthread_create_worker_on_node,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-007
+object-0_15087.o,futex_wake_op,futex_wake_op,rejected,register_initialization,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,69,R6 !read_ok,False,batch-007
+object-0_15534.o,do_move_mount,do_move_mount,rejected,register_initialization,3,load_func_info,normal,0,False,True,False,-13,0,-13,5,0,R4 !read_ok,False,batch-007
+object-0_15611.o,sysfs_emit,sysfs_emit,verified,verified,1,load_func_info,normal,0,False,False,True,0,,0,0,,no terminating verifier diagnostic,False,batch-007
+object-0_15973.o,radix_tree_tag_set,radix_tree_tag_set,rejected,pointer_provenance,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,18,R1 invalid mem access 'scalar',False,batch-007
+object-0_15976.o,seq_buf_printf,seq_buf_printf,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-007
+object-0_16140.o,save_mr,save_mr,rejected,register_initialization,2,load_func_info,normal,0,False,True,False,-13,0,-13,5,7,R0 !read_ok,False,batch-007
+object-0_16220.o,param_check_unsafe,param_check_unsafe,rejected,register_initialization,3,load_func_info,normal,0,False,True,False,-13,0,-13,5,27,R0 !read_ok,False,batch-007
+object-0_16416.o,futex_private_hash,futex_private_hash,rejected,register_initialization,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,29,R7 !read_ok,False,batch-008
+object-0_16533.o,in_rbtree_lock_required_cb,in_rbtree_lock_required_cb,rejected,register_initialization,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,1,R2 !read_ok,False,batch-008
+object-0_16608.o,bpf_stream_stage_printk,bpf_stream_stage_printk,rejected,pointer_provenance,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,32,R6 invalid mem access 'mem_or_null',False,batch-008
+object-0_17091.o,acpi_os_printf,acpi_os_printf,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-008
+object-0_17510.o,__x64_sys_exit,__x64_sys_exit,rejected,register_initialization,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,4,R0 !read_ok,False,batch-008
+object-0_17650.o,devkmsg_emit,devkmsg_emit,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-008
+object-0_18191.o,sane_fdtable_size,sane_fdtable_size,rejected,register_initialization,1,load_func_info,normal,0,False,False,False,-13,0,-13,5,0,R3 !read_ok,False,batch-008
+object-0_18201.o,do_mount_setattr,do_mount_setattr,rejected,register_initialization,2,load_func_info,normal,0,False,True,False,-13,0,-13,5,0,R3 !read_ok,False,batch-008
+object-0_18572.o,device_create,device_create,verified,verified,2,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-009
+object-0_18631.o,kobject_add,kobject_add,verified,verified,2,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-009
+object-0_19129.o,__trace_printk,__trace_printk,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-009
+object-0_19840.o,pnp_printf,pnp_printf,rejected,pointer_provenance,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,6,R6 invalid mem access 'mem_or_null',False,batch-009
+object-0_19921.o,cpu_device_create,cpu_device_create,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-009
+object-0_20176.o,__x64_sys_exit_group,__x64_sys_exit_group,rejected,register_initialization,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,4,R0 !read_ok,False,batch-009
+object-0_20210.o,alloc_workqueue_noprof,alloc_workqueue_noprof,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-009
+object-0_20222.o,kthread_create_on_node,kthread_create_on_node,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-009
+object-0_20807.o,dentry_open,dentry_open,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-010
+object-0_20809.o,build_open_how,build_open_how,rejected,register_initialization,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,1,R3 !read_ok,False,batch-010
+object-0_22263.o,xdp_copy_frags_from_zc,xdp_copy_frags_from_zc,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,0,R4 !read_ok,False,batch-010
+object-0_22351.o,inet_lhash2_bucket_sk,inet_lhash2_bucket_sk,rejected,register_initialization,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,1,R3 !read_ok,False,batch-010
+object-0_22700.o,net_dim_get_def_tx_moderation,net_dim_get_def_tx_moderation,rejected,register_initialization,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,1,R2 !read_ok,False,batch-011
+object-0_22873.o,netlink_proto_init,netlink_proto_init,rejected,register_initialization,2,load_func_info,normal,0,False,False,False,-13,0,-13,5,38,R0 !read_ok,False,batch-011
+object-0_23068.o,fsnotify_peek_first_event,fsnotify_peek_first_event,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-011
+object-0_23258.o,net_dim_get_def_rx_moderation,net_dim_get_def_rx_moderation,rejected,register_initialization,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,1,R2 !read_ok,False,batch-011
+object-0_23267.o,virtnet_rq_get_buf,virtnet_rq_get_buf,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-011
+object-0_23755.o,ovl_path_open,ovl_path_open,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-011
+object-0_23763.o,ovl_dir_reset,ovl_dir_reset,rejected,register_initialization,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,0,R2 !read_ok,False,batch-011
+object-0_24000.o,ethtool_sprintf,ethtool_sprintf,rejected,pointer_provenance,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,15,R6 invalid mem access 'mem_or_null',False,batch-011
+object-0_24078.o,tnode_new,tnode_new,verified,verified,1,load_func_info,normal,0,False,False,True,0,,0,0,,no terminating verifier diagnostic,False,batch-011
+object-0_24415.o,skb_pull_rcsum,skb_pull_rcsum,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-011
+object-0_25536.o,skb_push,skb_push,rejected,register_initialization,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,18,R0 !read_ok,False,batch-012
+object-0_25553.o,netdev_err,netdev_err,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-012
+object-0_25582.o,neigh_seq_next,neigh_seq_next,rejected,pointer_provenance,3,load_func_info,normal,0,False,True,True,-13,1,-13,5,59,R2 invalid mem access 'mem_or_null',False,batch-012
+object-0_25931.o,__ext4_sb_bread_gfp,__ext4_sb_bread_gfp,rejected,register_initialization,1,load_func_info,normal,0,False,False,False,-13,0,-13,5,5,R5 !read_ok,False,batch-012
+object-0_26377.o,copy_cgroup_ns,copy_cgroup_ns,rejected,pointer_provenance,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,138,R7 invalid mem access 'scalar',False,batch-012
+object-0_26381.o,audit_log_format,audit_log_format,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-012
+object-0_26439.o,inotify_idr_find_locked,inotify_idr_find_locked,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-012
+object-0_26659.o,skb_clone_fraglist,skb_clone_fraglist,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,1,R2 !read_ok,False,batch-013
+object-0_27356.o,genl_pernet_init,genl_pernet_init,rejected,register_initialization,2,load_func_info,normal,0,False,True,False,-13,0,-13,5,31,R0 !read_ok,False,batch-013
+object-0_27373.o,ip_rt_init,ip_rt_init,rejected,register_initialization,2,load_func_info,normal,0,False,True,False,-13,0,-13,5,159,R0 !read_ok,False,batch-013
+object-0_27541.o,folio_create_buffers,folio_create_buffers,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-013
+object-0_28045.o,audit_log,audit_log,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-013
+object-0_28056.o,__secure_computing,__secure_computing,rejected,register_initialization,2,load_func_info,normal,0,False,True,True,-13,0,-13,5,33,R0 !read_ok,False,batch-013
+object-0_28293.o,net_dim_get_tx_moderation,net_dim_get_tx_moderation,rejected,register_initialization,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,7,R3 !read_ok,False,batch-013
+object-0_28705.o,ext4_last_io_end_vec,ext4_last_io_end_vec,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-014
+object-0_28850.o,net_dim_get_tx_irq_moder,net_dim_get_tx_irq_moder,rejected,register_initialization,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,0,R3 !read_ok,False,batch-014
+object-0_29408.o,net_dim_get_rx_moderation,net_dim_get_rx_moderation,rejected,register_initialization,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,7,R3 !read_ok,False,batch-014
+object-0_29437.o,skb_put,skb_put,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,24,R0 !read_ok,False,batch-014
+object-0_29458.o,netdev_printk,netdev_printk,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-014
+object-0_29891.o,jbd2_alloc,jbd2_alloc,verified,verified,1,load_func_info,normal,0,False,False,True,0,,0,0,,no terminating verifier diagnostic,False,batch-014
+object-0_29960.o,net_dim_get_rx_irq_moder,net_dim_get_rx_irq_moder,rejected,register_initialization,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,0,R3 !read_ok,False,batch-014
+object-0_30131.o,__netlink_kernel_create,__netlink_kernel_create,rejected,offset_bounds,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,95,"R1 is ptr_netlink_table invalid variable offset: off=224, var_off=(0x0; 0x1ff8)",False,batch-014
+object-0_31271.o,copy_utsname,copy_utsname,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-015
+object-0_31401.o,posixtimer_get_target,posixtimer_get_target,rejected,register_initialization,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,1,R2 !read_ok,False,batch-015
+object-0_31918.o,sysctl_head_grab,sysctl_head_grab,verified,verified,1,load_func_info,normal,0,False,False,True,0,,0,0,,no terminating verifier diagnostic,False,batch-015
+object-0_32366.o,proc_taint,proc_taint,rejected,register_initialization,2,load_func_info,normal,0,False,True,False,-13,0,-13,5,98,R0 !read_ok,False,batch-015
+object-0_32482.o,lookup_undo,lookup_undo,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-015
+object-0_33133.o,tcp_accecn_option_init.33627,tcp_accecn_option_init.33627,rejected,register_initialization,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,2,R3 !read_ok,False,batch-016

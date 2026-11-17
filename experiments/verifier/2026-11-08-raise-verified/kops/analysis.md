@@ -5093,3 +5093,38 @@ Native. This is needed after owner891 replaced Native. No new pipeline,
 measurement definition, census parameter, image build or workload is introduced.
 The next real comparison takes the full144 register class together, at the
 frozen settings; any gain requires its completed normal-load verdict rows.
+
+### 2026-11-17: completed physical-ABI/register class comparison
+
+898 finishes all144 normal-load entry verdicts on the sole Native produced
+by owner891, whose pipeline started on kernelc6acd9425e7214a1b87b20c874a5aae75701b7fa.
+Captured image size5010432/mtime_ns1794894843944256681 stays unchanged across
+the run. The baseline873 used035a7; this comparison includes that base change
+and the R0/variadic compiler repairs, rather than isolating each causal effect.
+Guest settings remain6144MiB/3loads/60CPU seconds/2048batch/600timeout. All17
+retained batch labels complete,144 rows,0 missing,0 incomplete/infrastructure.
+No workload boot or AOT image was built; these are real verifier/JIT loads.
+
+| Outcome | Baseline873 | Focused898 |
+| --- | ---: | ---: |
+| Verified entries | 0 | 65 |
+| Register initialization refusal | 144 | 54 |
+| Other verifier refusal | 0 | 24 |
+| Budget exceeded | 0 | 1 |
+| R12 refusal (within register class) | 1 | 0 |
+
+The remaining R12 entry device_create now verifies. Current residuals are
+R0=22,R3=14,R2=9,R5=3,R6=2,R4=2,R8=1,R7=1. Other refusals are20 pointer
+provenance,2 offset bounds and2 memory bounds. Among the original50 R0 entries,
+18 verify,31 reject and1 exceeds budget. Among other original register entries,
+47 verify. No prior successful entry was selected, so this focused result
+does not establish a corpus-wide regression count or the headline definition
+join. VERIFIED receives the generated per-entry verdicts for common measurement.
+
+Pipeline compiler refresh11s plus class466s, queue wall478s; actual14GiB from
+20 declared, sampled PSS2650030080bytes, no budget excess. Preparation, cohort,
+comparison, entries/classes, completeness, queue/memory/times and receipts are
+committed alongside this report. Raw guest transcripts stay in the run folder.
+The Native/prepared writer is released after898; owner pointer/bounds repairs
+can reuse the refreshed selected-stage and binding path. Next work diagnoses
+the remaining register classes from actual logs, with no further MOV checks.

@@ -302,7 +302,7 @@
       888
     ],
     "r0_unreachable_comparison_output": "raw/kops-definition-subset-register-r0-unreachable-paths-20261117",
-    "r0_unreachable_comparison_status": "889 DependencyFailed without worker; reschedule after owner891 and class readers",
+    "r0_unreachable_comparison_status": "superseded by completed898 full144 class; original50 R0 entries yield18verified31rejected1budget",
     "census_status": "873 failed infrastructure; all 31690 planned rows preserved",
     "census873_preserved_rows": "raw/kops-census873-final-20261117",
     "current_register_entries": 144,
@@ -321,7 +321,7 @@
     "class_reprepare_refresh": "same ProviderLowering make writer before packaging and common target-binding finalizer after packaging",
     "register_class_comparison_job": 898,
     "register_class_comparison_source": "9110ff59a9",
-    "register_class_comparison_status": "running; full144 automatic register class; post891 Native; verified count pending",
+    "register_class_comparison_status": "SUCCESS:144 rows;65verified78rejected1budget;54register refusals;0R12;0infra0incomplete",
     "register_class_comparison_output": "raw/kops-definition-subset-register-class-physical-abi-20261117",
     "register_class_comparison_baseline": "raw/kops-census873-final-20261117",
     "register_class_declared_memory_gib": 20,
@@ -329,6 +329,11 @@
     "register_class_native_image_size": 5010432,
     "register_class_native_image_mtime_ns": 1794894843944256681,
     "register_class_kernel_source": "c6acd9425e7214a1b87b20c874a5aae75701b7fa",
-    "register_class_native_source_note": "owner891 pipeline started at kernel c6acd9425; image rebuilt05:54; compare against873 kernel035a7 with base change explicit"
+    "register_class_native_source_note": "owner891 pipeline started at kernel c6acd9425; image rebuilt05:54; compare against873 kernel035a7 with base change explicit",
+    "register_class_comparison_verified": 65,
+    "register_class_comparison_remaining_register": 54,
+    "register_class_comparison_remaining_r12": 0,
+    "register_class_comparison_seconds": 466,
+    "register_class_comparison_sampled_pss": 2650030080
   }
 }
