@@ -3120,3 +3120,101 @@ The two rows are retained in `syscall-contention-control-20261117.csv`.
 Raw stays in attribution/20261117-syscall-contention-control-syscalls and
 steps-syscall-contention-control. Native/AOT remain the same repaired pair
 recorded for 1402; no image/base was built by this control.
+
+### Pure zero-count source operations: correct binding, neutral frame trial
+
+Question: does preserving a pure LLVM zero-count intrinsic's source effects
+through the existing tzcnt64 operation remove body overhead? The shared
+lower_cttz pass already selects that registered operation for scalar i64
+cttz. Its emitter nevertheless adds a memory clobber and marks every such
+invocation side-effecting. Hardware memory-free behavior alone cannot remove
+ordering: STAC/CLAC and fences are counterexamples. This trial carries
+purity only from the original pure LLVM arithmetic intrinsic. Other
+memory-free machine-state operations retain the default barrier.
+
+Source e94d7c758b extends the existing emitter's effect argument and uses it
+at this intrinsic lowering. It preserves the operation's encoded bytes,
+payload and native register contracts, omits the unnecessary memory clobber
+and retains LLVM memory(none) for this source operation. No verifier fact,
+new descriptor, runtime/verifier/compiler admission check or function-name
+selection is used. The source property's optimization opportunities are
+ordinary compiler behavior, independent of the verifier verdict.
+
+The existing operation-control host/KVM node exercises both effect forms,
+including equal operation encoding/result type, the default barrier and
+prepared-call register rebinding. Initial job 1436 passes its host fixture
+assertions but its real export fails ENOENT before machine execution.
+The old-barrier control is then exposed through the SAME node and source
+ABI, not a second implementation: 1439 succeeds on the same Native base.
+This establishes an actual defect in the pure-operation path, rather than
+a base/fixture excuse for that failure.
+
+The shared koperationFunction discovery routine required inline-asm
+hasSideEffects, so it returned no identity for every pure invocation. Those
+calls consequently missed register refresh and operation-ID relocation;
+the old fixture ID 32000 could reach the loader. Source cf91402285 removes
+that stale discovery predicate and retains the same explicit compiler
+function/payload identity. The existing host fixture now explicitly asserts
+that pure calls are discovered; the final bound calls retain both their
+pure attributes and correct register constraints. No new check is added to
+production admission. Protected ordinary calls keep their own side-effect
+requirements.
+
+| Attempt | Result | Actual scope |
+| --- | --- | --- |
+| 1435 | Baseline pressure capture, 27 s | 48 definitions, same Native, no guest |
+| 1436 | Export ENOENT, 33 s | Native BTF capture and failed export; execution unstarted |
+| 1437 | Lowering/pressure, 110 + 13 s | Static capture, before discovery fix |
+| 1438 | Dependency failure | No worker, guest or image write |
+| 1439 | Old-barrier control passes, 21 s | Three KVM boots, Native/JIT outputs agree |
+| 1440 | Pure rebound control passes, 105 s | Same three-boot path; pytest reports 88.72 s |
+| 1441 | Rebound lowering/pressure, 126 + 13 s | Final static capture, no guest |
+
+Baseline 1435 actually runs cdb4fc0e5f, initial lowering e94d7c758b, and
+final controls/capture ace8ba4d97, all with kernel source 4e83a3af00 and
+the same retained Native base. Both shared plugins refresh through units.mk
+tools. The KVM control captures the running BTF, exports the model and then
+executes Native and the exported JIT body in one comparison guest over
+256 input patterns. The fixture's existing declared-register versus
+conservative comparison is 9 versus 10 BPF slots; that is not a new
+source-purity speedup. These fixture tests are not a full-image boot or
+coverage publication. All failed outputs remain.
+
+The final same-48-definition source-ABI frame trial is neutral:
+
+| Static metric | Before | After |
+| --- | ---: | ---: |
+| Frame stores | 167 | 167 |
+| Frame loads | 255 | 255 |
+| Allocation-introduced frame objects | 62 | 62 |
+| Stores into introduced objects | 92 | 92 |
+| Loads from introduced objects | 246 | 246 |
+
+Only two normalized post-allocation bodies differ, and their differences
+are the INLINEASM sideeffect/mayload/maystore flags. No instruction/spill
+saving or elapsed-time gain is established. This input cohort contains
+the affected intrinsic in cgroup_can_fork and mem_cgroup_css_alloc; the
+production rule remains generic across all such intrinsics, with no list
+of kernel functions. The complete 96-row before/after extract is
+`pure-zero-count-body-effects-20261117.csv`. Job 1441's tree argument is
+lexically `/workspaces/repository/../store/trees/edit-loop-native`, which
+resolves to the sole canonical tree; its actual request is retained rather
+than edited after execution. No second tree/build is created. The subsequent
+subset job uses the canonical spelling.
+
+Affected-unit proof 1442 /1794934219580967793 follows the completed CORE
+image reader 1434 and both final controls/capture. It uses the existing
+subset export/link/smoke and restores/boots the current full manifest; its
+execution result is pending here. No full export or unchanged paired timing
+run is requested for this neutral static trial before that proof. The
+published 1402 ratios retain the currently measured full-image cohort;
+they do not become ratios for this compiler change. A valid specialization
+beating Native remains unestablished after this overhead trial.
+
+Raw pressure roots are attribution/20261117-pure-zero-count-baseline,
+20261117-pure-zero-count-fixed and 20261117-pure-zero-count-rebound-bodies.
+Operation controls remain under raw/koperation-register-contract with
+20261117-pure-zero-count-control, 20261117-zero-count-barrier-control and
+20261117-pure-zero-count-rebound. source-model-results.csv retains every
+attempt. No frozen design, paper number, workload setting or six-number
+definition changes.
