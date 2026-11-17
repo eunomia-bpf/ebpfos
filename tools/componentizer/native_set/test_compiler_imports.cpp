@@ -101,13 +101,13 @@ static void nativeSRetParameterABI() {
     bool expected = mode < 2;
     assert(component_link::normalizePrivateParameters(*function, nullptr, true) == expected);
     if (expected) {
-      auto types = scope->getType()->getTypeArray();
+      auto types = function->getSubprogram()->getType()->getTypeArray();
       assert(types.size() == 3 && !types[0] && types[2] == integer);
       auto *pointer = cast<DIDerivedType>(types[1]);
       assert(pointer->getTag() == dwarf::DW_TAG_pointer_type && pointer->getBaseType() == record);
       assert(function->getMetadata("ebpfos.source.value-abi")->getOperand(0).get() == logical);
       unsigned named = 0;
-      for (auto *node : scope->getRetainedNodes())
+      for (auto *node : function->getSubprogram()->getRetainedNodes())
         if (auto *variable = dyn_cast<DILocalVariable>(node))
           if (variable->getArg() && !variable->getName().empty()) ++named;
       assert(named == 2);
