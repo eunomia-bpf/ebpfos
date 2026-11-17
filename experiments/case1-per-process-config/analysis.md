@@ -174,20 +174,45 @@ rule oopsed on its first file creation (`ramfs_mknod` → `__d_instantiate` →
                 d_flags_for_inode / __d_instantiate / d_make_persistent
                 ramfs_mknod / path_openat / do_sys_open
 
-`0xc0000000` is `PTR_ERR(-ENOMEM)` in the low 32 bits, so a snapshot pointer
-that should be NULL reached `bpf_operations_set_put` as an error value. The
-reading of the sources that fits: `bpf_operations_compose`
-(`kernel/kernel/ebpfos/operations.c:464`) returns a bare NULL when
-`have - remove + add` is 0, while an owner's `global` is only ever assigned
-from `rcu_dereference(global_operations)`
-(`kernel/kernel/ebpfos/operations.c:601`) or put at line 635, and the case's
-own 28 boots never create a file from a task holding a rule (the case's
-workload only maps memory), so the difference is this dataflow creating files
-with a rule published.
+`0xc0000000` is not an error pointer: `PTR_ERR(-ENOMEM)` is
+`0xfffffffffffffff4`, while `0xc0000000` is `REFCOUNT_SATURATED`
+(`INT_MIN / 2`, `kernel/include/linux/refcount.h:115`), a value a
+`refcount_t` field takes and `refcount_warn_saturate` sets
+(`kernel/lib/refcount.c:15`). The fault is therefore a decrement whose address
+is a 32-bit saturated counter, not a pointer — and the boot carried
+`Tainted: G W` from an earlier `refcount_t` warning whose own stack the guest's
+`loglevel=3` suppressed.
+
+The mechanism that fits every register in the trace:
+`struct ebpfos_operations_owner` (`kernel/kernel/ebpfos/operations.c:572`) is
+48 bytes with `global` at offset 0, and `struct bpf_operations_set` (`:43`) is
+64 bytes with `refs` at offset 0. They share the kmalloc-64 slab, so a freed
+owner reused as a set reads back exactly a saturated `refs` plus zero padding —
+the observed `0x00000000c0000000` in `%rdi`/`CR2`, reached from
+`movq (%r14),%rdi` (the `owner->global` load) at `resolve+0x8c`.
+
+What opens the window: `resolve`'s comment at `operations.c:630` states the
+caller's publication lock serializes resolution with owner release, and it does
+not. `resolve` runs under `inode->i_lock` from `d_flags_for_inode`
+(`fs/dcache.c:2017`), which all three of that function's callers hold; release
+runs in `destroy_inode` (`fs/inode.c:413`), which `evict` calls after
+`spin_unlock(&inode->i_lock)` (`fs/inode.c:894`, call at `:904`), with
+`__destroy_inode`'s put (`:404`) and the local-copy put (`:431`) also
+unlocked. `resolve` holds no reference of its own while reading and writing
+`resolved`, `decision` and `global`, so a put may complete and the slab slot be
+reused underneath it.
+
+Two mechanisms were ruled out by reading rather than assumed: a double put in
+teardown (the field is NULLed before `__destroy_inode`, and XFS's direct
+`__destroy_inode` at `fs/xfs/xfs_icache.c:748` never reaches `destroy_inode`),
+and the `u32` wrap in `bpf_operations_compose` (`operations.c:464`), which
+yields `ERR_PTR(-ENOMEM)` and so cannot produce this value.
 
 It is intermittent, which is recorded rather than smoothed over: an identical
 rerun of the same arm on the same image (no extra kernel arguments) completed
-the dataflow with no fault. Three bound boots were run in all; one oopsed.
+the dataflow with no fault. Three bound boots were run in all; one oopsed. The
+missing datum is the first warning's stack; the loud arm now reaches the
+console (see below), and neither of its two boots hit the fault.
 
 Second, every bound boot so far hangs at shutdown: the serial log shows the
 dataflow's two markers and then `ROS shutdown PIDs`, and the guest's console
