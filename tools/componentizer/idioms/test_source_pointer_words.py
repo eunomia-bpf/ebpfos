@@ -142,7 +142,7 @@ struct stored *made_joined(unsigned n, unsigned choose) {
     for name, expected in [('made_error', True), ('made_null', True),
                            ('made_two', True), ('made_loaded', False),
                            ('made_integer_only', False), ('made_unreturned', True),
-                           ('made_joined', True)]:
+                           ('made_joined', False)]:
         bound = any(row['function']==name and row['origin']=='returned_object_layout'
                     for row in reports)
         assert bound == expected, (name, expected, reports)
@@ -152,6 +152,9 @@ struct stored *made_joined(unsigned n, unsigned choose) {
         assert sum(row['function']==name and row['origin']=='returned_object_layout'
                    for row in reports) == count, (name, reports)
     bounds = list(csv.DictReader((out/'bounds.tsv').open(), delimiter='\t'))
+    # The direct pointer report retains an unresolved PHI. The all-writer
+    # inventory separately retains each independently described destination,
+    # without turning their union into a direct pointer capability.
     for name in ('made_error', 'made_null', 'made_joined'):
         assert any(row['function']==name and row['maximum']=='32' and
                    row['evidence']=='source_branch' for row in bounds), (name, bounds)
