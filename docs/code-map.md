@@ -229,7 +229,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Transaction receipts, including each definition's object and load errno. No code here runs on a kernel call path. | [image_tiers.h](../runtime/link/image_tiers.h) |
 | Select checked native declarations from scoped objects and load refusals. | [imports.py](../runtime/link/imports.py) |
 | Retain LLVM inlining decisions at each native compilation stage. | [inlining_records.py](../runtime/link/inlining_records.py) |
-| Load, link and update kernel selection-rule programs; share ancestry-query emission for cgroups and process trees. | [kernel_rule.c](../runtime/link/kernel_rule.c) |
+| Load, link and update kernel selection-rule programs; share ancestry-query emission for cgroups and process trees, and select object contexts independently of task views. | [kernel_rule.c](../runtime/link/kernel_rule.c) |
 | The rule returns a prepared set ID: zero is empty, i selects versions[i-1]. | [kernel_rule.h](../runtime/link/kernel_rule.h) |
 | Symbolic indirect-call effects, substituted separately at each source call. | [layout_callbacks.py](../runtime/link/layout_callbacks.py) |
 | Compose nominal source populations and opaque call users, without tier policy. | [layout_flow.py](../runtime/link/layout_flow.py) |

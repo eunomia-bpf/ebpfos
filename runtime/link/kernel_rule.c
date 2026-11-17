@@ -4,6 +4,8 @@
 #include <sys/syscall.h>
 #include <string.h>
 #include <errno.h>
+#include <stdbool.h>
+#include <stddef.h>
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>
 #include <linux/btf.h>
@@ -19,24 +21,48 @@ int rt_kernel_rule_load(const struct bpf_insn *insns, uint32_t count,
  if (name) strncpy(attr.prog_name, name, sizeof(attr.prog_name) - 1);
  return command(BPF_PROG_LOAD, &attr);
 }
-int rt_kernel_rule_query_program(const char *query, uint64_t root, uint32_t selection,
- char *log, uint32_t log_size)
+static int scope_program(const char *query, uint64_t root, uint32_t selection,
+ bool objects, char *log, uint32_t log_size)
 {
- struct btf *types = btf__load_vmlinux_btf();
- int error = libbpf_get_error(types);
- if (!types || error) {if (error) errno = -error;return -1;}
- int id = btf__find_by_name_kind(types, query, BTF_KIND_FUNC);
- if (id <= 0) {btf__free(types);errno = EOPNOTSUPP;return -1;}
- struct bpf_insn insns[] = {
-  {.code=BPF_LD|BPF_IMM|BPF_DW,.dst_reg=BPF_REG_2,.imm=(uint32_t)root},
-  {.imm=root >> 32},
-  {.code=BPF_JMP|BPF_CALL,.src_reg=BPF_PSEUDO_KFUNC_CALL,.imm=id},
-  {.code=BPF_ALU64|BPF_MUL|BPF_K,.dst_reg=BPF_REG_0,.imm=selection},
-  {.code=BPF_JMP|BPF_EXIT},
- };
- int program = rt_kernel_rule_load(insns, sizeof(insns)/sizeof(insns[0]), log, log_size, "scope_query");
+ struct btf *types = query ? btf__load_vmlinux_btf() : NULL;
+ int error = libbpf_get_error(types), id = 0;
+ if (query && (!types || error)) {if (error) errno = -error;return -1;}
+ if (query) {
+  id = btf__find_by_name_kind(types, query, BTF_KIND_FUNC);
+  if (id <= 0) {btf__free(types);errno = EOPNOTSUPP;return -1;}
+ }
+ struct bpf_insn insns[8];uint32_t count = 0;
+ /* This is the user's cold binding policy, not a method-call guard. Task
+  * resolution has object zero; an actual owner supplies its object identity. */
+ if (objects) {
+  insns[count++] = (struct bpf_insn){.code=BPF_LDX|BPF_MEM|BPF_DW,
+   .dst_reg=BPF_REG_0,.src_reg=BPF_REG_1,.off=offsetof(struct bpf_kernel_rule_ctx, object)};
+  insns[count++] = (struct bpf_insn){.code=BPF_JMP|BPF_JNE|BPF_K,.dst_reg=BPF_REG_0,.off=1};
+  insns[count++] = (struct bpf_insn){.code=BPF_JMP|BPF_EXIT};
+ }
+ if (query) {
+  insns[count++] = (struct bpf_insn){.code=BPF_LD|BPF_IMM|BPF_DW,.dst_reg=BPF_REG_2,.imm=(uint32_t)root};
+  insns[count++] = (struct bpf_insn){.imm=root >> 32};
+  insns[count++] = (struct bpf_insn){.code=BPF_JMP|BPF_CALL,.src_reg=BPF_PSEUDO_KFUNC_CALL,.imm=id};
+  insns[count++] = (struct bpf_insn){.code=BPF_ALU64|BPF_MUL|BPF_K,.dst_reg=BPF_REG_0,.imm=selection};
+ } else insns[count++] = (struct bpf_insn){.code=BPF_ALU64|BPF_MOV|BPF_K,.dst_reg=BPF_REG_0,.imm=selection};
+ insns[count++] = (struct bpf_insn){.code=BPF_JMP|BPF_EXIT};
+ int program = rt_kernel_rule_load(insns, count, log, log_size, "scope_query");
  error = errno;btf__free(types);errno = error;return program;
 }
+int rt_kernel_rule_query_program(const char *query, uint64_t root, uint32_t selection,
+ char *log, uint32_t log_size)
+{ return scope_program(query, root, selection, false, log, log_size); }
+int rt_object_rule_create(const char *query, uint64_t root,
+ const struct bpf_kernel_rule_version *versions, uint32_t count, int cgroup,
+ char *log, uint32_t log_size)
+{
+ int program = scope_program(query, root, 1, true, log, log_size);
+ if (program < 0) return -1;
+ int link = rt_kernel_rule_link(program, versions, count, cgroup), error = errno;
+ close(program);errno = error;return link;
+}
+
 int rt_process_rule_create(uint64_t process, const struct bpf_kernel_rule_version *versions,
  uint32_t count, int cgroup, char *log, uint32_t log_size)
 {

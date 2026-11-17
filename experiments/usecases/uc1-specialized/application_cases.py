@@ -955,8 +955,9 @@ exit "$status"
             root_file = {'nginx': '/tmp/nginx/nginx.pid', 'redis': '/tmp/redis/pid',
                          'database': '/tmp/pg/data/postmaster.pid'}[a.switch_application]
             process_scope = f'--process-tree "$(/bin/busybox head -n 1 {root_file})" '
+        object_scope = '--objects ' if a.switch_objects else ''
         publication = (f'/usr/local/bin/image-link --result /output/publication.json --jit-metadata '
-                       f'--cgroup /sys/fs/cgroup/case4-{a.switch_application} '+process_scope+
+                       f'--cgroup /sys/fs/cgroup/case4-{a.switch_application} '+process_scope+object_scope+
                        '/switch/image.tsv -- /bin/busybox sh /case4-hold.sh '
                        '> /output/publication.stdout 2> /output/publication.stderr')
     else:
@@ -1018,7 +1019,8 @@ exit "$status"
     subprocess.run(['sh', '-n', path], check=True)
     manifest = dict(workloads={app: command for app, _, command in prepared},
                     workload_parameters='existing 5-second warmups, 30-second wrk/pgbench, one million requests per Redis SET/GET test',
-                    publication=('server process tree within its cgroup via existing image-link' if a.switch_process_tree else
+                    publication=('object creation within server scope via existing image-link' if a.switch_objects else
+                                 'server process tree within its cgroup via existing image-link' if a.switch_process_tree else
                                  'server cgroup via existing image-link') if package else 'none; concurrent control',
                     package=str(package) if package else None,
                     scope_limit='No application request-boundary selection or per-file coexistence is established by this controller',
@@ -1129,6 +1131,8 @@ def main():
     p.add_argument('--image', choices=('native', 'aot'), default='native')
     p.add_argument('--run', required=True)
     p.add_argument('--switch-probe-file', help='observe old and selected handles across withdrawal, in the server cgroup')
+    p.add_argument('--switch-objects', action='store_true',
+                   help='select at object creation while leaving the task view unselected')
     p.add_argument('--switch-process-tree', action='store_true',
                    help='restrict publication to the selected server master process and descendants')
     p.add_argument('--switch-source', default='/mm/shmem.c',
