@@ -1049,8 +1049,9 @@ exit "$status"
         raise ValueError('publication controller failed; raw retained')
     receipt = json.loads(read(raw, 'publication.json')) if package else None
     if receipt and not (receipt.get('publication_attempted') and receipt.get('returncode') == 0 and
-                        receipt.get('linked_entries', 0) > 0 and
-                        receipt.get('linked_entries') == receipt.get('restored_entries')):
+                        (receipt.get('linked_entries', 0) > 0 or receipt.get('linked_operations', 0) > 0) and
+                        receipt.get('linked_entries') == receipt.get('restored_entries') and
+                        receipt.get('linked_operations', 0) == receipt.get('restored_operations', 0)):
         raise ValueError('publication or withdrawal incomplete; raw retained')
     phases = ('before-publication', 'published', 'before-withdraw', 'after-withdraw') if package else (
         'clients-started', 'midrun', 'after-withdraw')

@@ -189,7 +189,12 @@ static int write_tier_result(const char *path, int rc, bool published, bool rest
    ++loaded[entries[i].execution_tier == BPF_PROG_TIER_TRUSTED ? 1 : 0];
   if (entry_bound(&entries[i])) ++bound;
  }
- fprintf(file, "{\"returncode\":%d,\"linked_entries\":%zu,\"restored_entries\":%zu,"
+ size_t operation_tables = 0;
+ for (struct image_table *table = tables; table; table = table->next)
+  if (table->fd >= 0) ++operation_tables;
+ fprintf(file, "{\"linked_operations\":%zu,\"restored_operations\":%zu,",
+         published ? operation_tables : 0, restored ? operation_tables : 0);
+ fprintf(file, "\"returncode\":%d,\"linked_entries\":%zu,\"restored_entries\":%zu,"
          "\"loaded_programs\":{\"verified\":%zu,\"trusted\":%zu}",
          rc, published ? bound : 0, restored ? bound : 0, loaded[0], loaded[1]);
  fprintf(file, ",\"publication_attempted\":%s,\"publication_error\":%d,\"restoration_error\":%d,\"functions\":[",
