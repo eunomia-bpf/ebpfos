@@ -122,10 +122,12 @@ static void nativeSRetParameterABI() {
   std::cout << "native_sret_parameter_abi,1\n";
 }
 static void promotedIncomingParameterABI() {
-  for (unsigned mode : {0U, 1U, 2U, 3U, 4U, 5U, 6U, 7U, 8U, 9U}) {
+  for (unsigned mode : {0U, 1U, 2U, 3U, 4U, 5U, 6U, 7U, 8U, 9U,
+                        10U, 11U, 12U, 13U, 14U}) {
     bool unknown = mode == 4;
     bool layoutOnly = mode == 0 || mode == 1 || mode >= 4;
-    bool expected = layoutOnly && !unknown && mode != 6 && mode != 7 && mode != 8 && mode != 9;
+    bool expected = layoutOnly && !unknown && mode != 6 && mode != 7 && mode != 8 && mode != 9 &&
+        mode != 11 && mode != 12;
     LLVMContext context; Module module("incoming-parameter-abi", context);
     module.setTargetTriple("x86_64-unknown-linux-gnu");
     module.setDataLayout("e-p:64:64-i64:64-n32:64");
@@ -176,11 +178,18 @@ static void promotedIncomingParameterABI() {
     caller->setSubprogram(callerScope);
     auto *input = debug.createParameterVariable(callerScope, "object", 1, file, 2, recordPointer, true);
     builder.SetInsertPoint(BasicBlock::Create(context, "entry", caller));
-    auto *a = builder.CreateLoad(ptr, caller->getArg(0));
-    auto *b = builder.CreateLoad(ptr, builder.CreateConstGEP1_64(builder.getInt8Ty(), caller->getArg(0), 8));
+    Value *object = caller->getArg(0);
+    if (mode >= 10) {
+      auto *provider = Function::Create(FunctionType::get(ptr, false), GlobalValue::ExternalLinkage,
+          "object_provider", module);
+      object = builder.CreateCall(provider);
+      cast<Instruction>(object)->setDebugLoc(DILocation::get(context, 2, 0, callerScope));
+    }
+    auto *a = builder.CreateLoad(ptr, object);
+    auto *b = builder.CreateLoad(ptr, builder.CreateConstGEP1_64(builder.getInt8Ty(), object, 8));
     Value *actualFirst = unknown ? builder.CreateIntToPtr(caller->getArg(1), ptr) : a;
     Value *actualSecond = b;
-    if (mode >= 5) {
+    if (mode >= 5 && mode <= 9) {
       auto *providerType = FunctionType::get(ptr, false);
       if (mode == 8)
         actualSecond = builder.CreateCall(providerType,
@@ -198,7 +207,7 @@ static void promotedIncomingParameterABI() {
     builder.CreateRet(call);
     debug.insertDbgValueIntrinsic(caller->getArg(0), input, debug.createExpression(),
         DILocation::get(context, 2, 0, callerScope), a);
-    if (mode >= 5 && mode != 6) {
+    if (mode >= 5 && mode <= 9 && mode != 6) {
       auto *result = debug.createAutoVariable(callerScope, "second_value", file, 2, secondType);
       debug.insertDbgValueIntrinsic(actualSecond, result, debug.createExpression(),
           DILocation::get(context, 2, 0, callerScope), call);
@@ -207,6 +216,27 @@ static void promotedIncomingParameterABI() {
         debug.insertDbgValueIntrinsic(actualSecond, conflict, debug.createExpression(),
             DILocation::get(context, 2, 0, callerScope), call);
       }
+    }
+    if (mode >= 10) {
+      // An inline helper sees the address of the first pointer member,
+      // while the caller retains the complete allocated record's C type.
+      auto *viewType = mode == 14 ? recordPointer :
+          debug.createPointerType(mode == 11 ? secondType : firstType, 64);
+      auto *viewSignature = debug.createSubroutineType(debug.getOrCreateTypeArray({nullptr, viewType}));
+      auto *viewScope = mode == 12 ? callerScope : debug.createFunction(file, "inline_view", "",
+          file, 3, viewSignature, 3, DINode::FlagZero, DISubprogram::SPFlagDefinition);
+      auto *view = debug.createAutoVariable(viewScope, "member_view", file, 3, viewType);
+      auto *where = DILocation::get(context, 2, 0, callerScope);
+      auto inlineView = [&] {
+        auto *location = mode == 12 ? where : DILocation::get(context, 3, 0, viewScope, where);
+        debug.insertDbgValueIntrinsic(object, view, debug.createExpression(), location, a);
+      };
+      if (mode == 13) inlineView();
+      if (mode != 14) {
+        auto *allocated = debug.createAutoVariable(callerScope, "allocated_object", file, 2, recordPointer);
+        debug.insertDbgValueIntrinsic(object, allocated, debug.createExpression(), where, a);
+      }
+      if (mode != 13) inlineView();
     }
     debug.finalize(); assert(!verifyModule(module, &errs()));
     SmallPtrSet<DIType *, 8> fields;
