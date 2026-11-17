@@ -501,6 +501,13 @@
     "inline_prefix_class_seconds": 732,
     "inline_prefix_class_tools_seconds": 58,
     "inline_prefix_class_actual_memory_bytes": 16106127360,
-    "inline_prefix_class_sampled_pss": 12547694592
+    "inline_prefix_class_sampled_pss": 12547694592,
+    "inline_ancestor_source": "3f6f716db1e8ced365b62fb84b1fd9a744b9640f",
+    "inline_ancestor_inventory_job": 932,
+    "inline_ancestor_inventory_trial": "1794940324361385050",
+    "inline_ancestor_inventory_status": "RUNNING;19-modefixture passed14s; sharedtoolrefresh then existingproductinventory; no guest or Sourcebitcode output",
+    "inline_ancestor_inventory_output": "raw/kops-source-abi-inventory-register-inline-ancestor-20261117",
+    "inline_ancestor_inventory_actual_memory_bytes": 9663676416,
+    "inline_ancestor_next_guest": "only after inventory establishes actual projection for current class; no identical931 replay"
   }
 }
