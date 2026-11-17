@@ -1,0 +1,7 @@
+status,first_error_class,native_sequence,entry_programs,bodies
+rejected,register_initialization,False,14,21
+rejected,register_initialization,True,6,9
+rejected,pointer_provenance,True,2,2
+verified,verified,False,2,2
+rejected,other,True,1,2
+verified,verified,True,1,1
