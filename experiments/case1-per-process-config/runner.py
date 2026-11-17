@@ -218,6 +218,18 @@ def read_boot(folder):
     return row
 
 
+def staged_files(tree, config):
+    """The bound arm's export, by the names and paths its files.json states.
+
+    The export's own files are symlinks into prepared/; files.json names the
+    real file behind each, so both the boot and the application stage what
+    the plan points at.
+    """
+    export = tree/'inputs/usecases/case1'/config['bound_arm']/'package/export'
+    return {'candidate/'+name: Path(source)
+            for name, source in json.loads((export/'files.json').read_text()).items()}
+
+
 def run_arm(tree, raw, arm, boots):
     from tools.kvm_guest import guest
     config = json.loads((HERE/'config.json').read_text())
@@ -230,11 +242,7 @@ def run_arm(tree, raw, arm, boots):
         (folder/'launch.sh').write_text(script)
         files = {'workload': binary,
                  'image-link': LOADER}
-        package = (tree/'inputs/usecases/case1'/config['bound_arm']
-                   /'package/export')
-        for path in package.parent.iterdir():
-            if path.is_file():
-                files['candidate/'+path.name] = path.resolve()
+        files.update(staged_files(tree, config))
         guest(folder, folder/'run', tree/'inputs/native.bzImage', files, script,
               'case1', kernel_args='pti=off', retire_staging=True,
               staging_root=Path('/var/tmp/case1-staging')/arm/('boot-%02d' % index))
@@ -299,10 +307,7 @@ def application(tree, raw, arms):
     from experiments.perf.realtime import run as realtime
     applications = Path('/workspaces/store/apps/static')
     config = json.loads((HERE/'config.json').read_text())
-    export = tree/'inputs/usecases/case1'/config['bound_arm']/'package/export'
-    staged = {}
-    for name, source in json.loads((export/'files.json').read_text()).items():
-        staged['candidate/'+name] = Path(source)
+    staged = staged_files(tree, config)
     rows = []
     for arm in arms:
         folder = raw/'application'/arm
@@ -311,8 +316,11 @@ def application(tree, raw, arms):
             bind = dict(loader='/image-link',
                         plan='/candidate/image.tsv',
                         files=dict(staged, **{'image-link': LOADER}))
-        metrics = realtime.collect_ros2(tree, applications, folder,
-                                        'native', {'warmup_seconds': 2}, bind=bind)
+        # The dataflow's own settings, from its config: the vCPUs it pins and
+        # the warm-up it stages. Only the manager's binding differs here.
+        settings = json.loads((ROOT/'experiments/perf/realtime/config.json').read_text())
+        metrics = realtime.collect_ros2(tree, applications, folder, 'native', settings,
+                                        bind=bind)
         receipt = folder/'run'/'case1'/'publication.json.gz'
         metrics['publication'] = (json.loads(gzip.decompress(receipt.read_bytes()))
                                    if receipt.is_file() else None)
