@@ -1,0 +1,3 @@
+job,option,function,enabled,instructions,movabs,rip_relative,bytes,pushes,pops,divisions,multiplications,exported_object
+1454,--bpf-expand-constant-div32,vfs_read,False,226,0,1,902,5,4,2,0,/workspaces/store/trees/edit-loop-native/raw/attribution/20261117-constant-div32/division-real-bodies/off/entry-0-jit.o
+1454,--bpf-expand-constant-div32,vfs_read,True,214,0,1,881,1,0,0,2,/workspaces/store/trees/edit-loop-native/raw/attribution/20261117-constant-div32/division-real-bodies/on/entry-0-jit.o

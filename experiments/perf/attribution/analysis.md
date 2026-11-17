@@ -3345,3 +3345,100 @@ account for the seven extra loads. This is a reviewed static-body
 attribution, not a new general alias analysis or a claim that both DIV
 sites execute on every call. It motivates the generic i32 constant-division
 cost correction and avoids attributing all memory operations to allocation.
+
+### Constant 32-bit division: shared cost policy and focused execution
+
+Question: can a generic compiler correction remove the two expensive
+DIV-by-5 expansions identified in vfs_read, without another allocator
+policy or source-function selection? The pinned BPF backend declares every
+integer division cheap, whereas its x86 JIT saves RAX/RDX and executes
+hardware DIV. The existing LLVM reciprocal expansion can represent a
+32-bit quotient with legal 64-bit multiply/shift operations. Commit
+d58de7df53 corrects this cost policy for i32; i64 retains its prior policy.
+The diagnostic option --bpf-expand-constant-div32=false reproduces the old
+policy through the same compiler, with the same retained input. This adds
+no verifier, compiler-admission or runtime check and changes no physical
+register set, kernel ABI, JIT or Native base.
+
+The pre-existing forty-eight-definition cohort is unchanged. Both shared
+plugins are refreshed through units.mk tools before job 1448 lowers those
+units in 34 seconds. Job 1449 completes all 144 source-ABI, reserved-register
+and old-cost-policy emissions in 17 seconds. The old-policy versus corrected
+source-ABI comparison has identical pre-allocation MIR in 47 definitions;
+vfs_read is the one changed definition. Its frame traffic stays fourteen
+stores/four loads, with one introduced object, one store and three loads.
+All-cohort source-ABI frame totals remain 167/255, with 62 introduced objects
+and 92/246 introduced-object accesses. This is not an allocator improvement.
+
+| Same input vfs_read emission | Old cost policy | Corrected cost policy |
+| --- | ---: | ---: |
+| BPF slots | 172 | 178 |
+| BPF divisions | 2 | 0 |
+| BPF multiplications | 0 | 2 |
+| Exported x86 instructions | 226 | 214 |
+| Exported x86 bytes | 902 | 881 |
+| x86 pushes / pops | 5 / 4 | 1 / 0 |
+| x86 divisions / multiplications | 2 / 0 | 0 / 2 |
+
+Job 1454 exports both real component versions in two parallel guests of
+the sole Native base, actual 08411f01b1 / kernel 4e83a3af00, seven target
+seconds. Both use exactly inputs/prepared/0_14961/load.bc; only the backend
+option differs. Both trusted loads succeed and their ordinary JIT emits
+the shown objects. The two divisions disappear together with four fixed
+register saves and restores, despite six more BPF slots. These are exported
+function-body forms: the 226-instruction value excludes the linked image's
+entry/prefix accounting used by the earlier 238-instruction row. Neither
+version invokes the full real kernel function in this export control, and
+these static reductions are not a workload speedup. Selection derives
+from the changed emission rows, with no production function-name list.
+The first attempt 1452 failed before any guest with a missing CSV import;
+08411f01b1 fixes it, retaining that failed attempt's output.
+
+The existing bit-count KVM node gains six ordinary scalar oracle cases:
+unsigned division by 5, 7 and 0x80000001, signed division by 5 and -7,
+and unsigned remainder by 5. It retains the ten existing bit-count fields
+and all existing source-splitting checks, adding no host test node. Job
+1450 passes in 32.79 pytest seconds / 51 target seconds. A single real
+guest loads v3 and v4 programs through ordinary verification; each compares
+4,096 boundary/bit-pattern/random inputs and sixteen fields against Native
+C, with zero errors and zero static fallbacks. The CSV's comparisons value
+counts input records; it is not sixteen independent program executions.
+This bounded oracle is not a proof over every 32-bit input.
+
+Job 1451 then passes the affected-unit subset export/link/boot and retained
+full-image restoration in 201 seconds, ending 17:46:16 UTC. Both links
+return zero. Four actual smoke guests compare six deterministic modes
+per image/phase, all equal; the preceding export guest gives five guests
+in the proof. This satisfies the affected-subset boot requirement before
+a full export uses the compiler, without claiming engagement of every
+changed body or new whole-image timings. Its queued tree argument was
+corrected to the canonical shared tree before its dependencies completed
+and before the job started. The actual running pipeline uses that tree.
+
+Full restoration reuses the retained full manifest's older objects. Native
+bzImage remains 5,018,624 bytes / mtime_ns 1794919156527520609. Restored AOT
+bzImage remains 6,554,624 bytes with new installation mtime_ns
+1794937572386201810; AOT vmlinux remains 177,506,968 bytes with new
+mtime_ns 1794937560608233819. These installation times neither identify a
+full export with the new compiler nor relabel 1402's performance ratios.
+The clean-commit full-image export and paired workload confirmation remain
+necessary before a performance claim.
+
+Inspection also found an older, separate unsigned-i32 reciprocal rewrite
+in the runtime ELF preparer (constant_word_division.h). Commit e20f504b68
+removes that duplicate helper and call: runtime and image compilation now
+use the one shared backend policy. The same existing KVM node now runs
+its input through the actual ebpfos-component-elf preparer before emission,
+covering both supported instruction sets and all sixteen oracle fields.
+The first submission 1455 had a misspelled MAKEFILES path and ran no
+compiler or guest; replacement 1456 uses the corrected, dry-run invocation.
+Its actual result is recorded below when complete. This is a submission
+error, separate from the earlier host import error and from compiler/JIT
+failures.
+
+Raw data remains in attribution/20261117-constant-div32 and
+20261117-constant-div32-runtime. The body-effect CSV retains all 144
+emissions; the JIT-body CSV retains both actual component exports. The
+existing source-model results and subset-boot CSVs retain every attempted
+job and completed mode. Benchmark settings, measurement definitions,
+frozen paper/results/story and design remain unchanged.
