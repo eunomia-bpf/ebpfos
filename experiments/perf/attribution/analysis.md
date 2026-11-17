@@ -2309,3 +2309,27 @@ always-guarded source walk acquires no unchecked permission. No executable
 instruction, runtime check, kernel verifier rule or trip limit is added.
 The replacement host and actual-component checks have their own pending job
 and must supply the result before this is described as passing.
+
+
+Replacement job 1340, parent 38ef3d01ea / kernel c6acd9425e, passes the
+existing host node in 71.92 seconds (including its incremental compiler
+consumers). The whole host target takes 89 seconds, input emission 42 seconds
+and normal loading four seconds. Its unchanged-field, changed-field and
+rotated-guard negatives all pass; the prior newly introduced unchecked q
+access remains excluded too. Source permissions are not optimizer facts.
+
+The three changed file-system, network and driver components still verify
+normally on BOTH images. The changed process now advances through the
+recursive parent read and reaches a terminal stack-bound refusal at
+instruction 91: `invalid write to stack R1 off=0 size=4`. The verifier visits
+596 instructions, stack depth 336 bytes, 13 total/peak states, in 9,027 us
+Native / 7,535 us AOT. Without a closed invariant for the mutable namespace
+level, the modeled array-writing pointer can reach fp0. The actual early
+nullable-pointer refusal is repaired for these inputs; complete process
+admission remains unestablished. The original version's separate 60-second
+budget result is unchanged. No field maximum of 32, truncation, inserted
+branch or arbitrary iteration cap is supplied. The eight new normal rows
+are appended to m10-four-source-normal-20261117.csv. This is generic
+source-contract transport, without a Native workload gain or transaction
+publication claim. Its affected-unit boot is queued behind the current
+image reader, before any subsequent full export.
