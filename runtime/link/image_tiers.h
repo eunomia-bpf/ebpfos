@@ -190,8 +190,11 @@ static int write_tier_result(const char *path, int rc, bool published, bool rest
   if (entry_bound(&entries[i])) ++bound;
  }
  size_t operation_tables = 0;
- for (struct image_table *table = tables; table; table = table->next)
-  if (table->fd >= 0) ++operation_tables;
+ for (struct image_table *table = tables; table; table = table->next) {
+  bool populated = false;
+  for (size_t i = 0; i < table->count; ++i) populated |= table->methods[i].entry->fd >= 0;
+  if (table->fd >= 0 && populated) ++operation_tables;
+ }
  fprintf(file, "{\"linked_operations\":%zu,\"restored_operations\":%zu,",
          published ? operation_tables : 0, restored ? operation_tables : 0);
  fprintf(file, "\"returncode\":%d,\"linked_entries\":%zu,\"restored_entries\":%zu,"
