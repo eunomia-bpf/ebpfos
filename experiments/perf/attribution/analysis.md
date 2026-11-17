@@ -3432,9 +3432,9 @@ its input through the actual ebpfos-component-elf preparer before emission,
 covering both supported instruction sets and all sixteen oracle fields.
 The first submission 1455 had a misspelled MAKEFILES path and ran no
 compiler or guest; replacement 1456 uses the corrected, dry-run invocation.
-Its actual result is recorded below when complete. This is a submission
-error, separate from the earlier host import error and from compiler/JIT
-failures.
+The corrected invocation completes in job 1456 as recorded below. This
+submission error is separate from the earlier host import error and from
+compiler/JIT failures.
 
 Raw data remains in attribution/20261117-constant-div32 and
 20261117-constant-div32-runtime. The body-effect CSV retains all 144
@@ -3448,8 +3448,8 @@ kernel 4e83a3af00: 64 target seconds, 17.74 pytest seconds, ending
 17:55:45 UTC. One actual KVM guest loads both ordinary v3/v4 programs;
 each completes 4,096 inputs over all sixteen fields with zero errors and
 zero static fallbacks. The actual ELF preparer runs before those emissions.
-This supersedes the pending sentence above and verifies the shared backend
-path after removal of the duplicate IR helper. It adds no full-image
+This verifies the shared backend path after removal of the duplicate IR
+helper. It adds no full-image
 installation or performance measurement. Every own job in this item is
 now terminal, including the two failed host/submission attempts retained
 separately. Next is the single batched full-image export and clean paired
