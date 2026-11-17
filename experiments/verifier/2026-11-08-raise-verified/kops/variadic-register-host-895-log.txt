@@ -1,0 +1,123 @@
+target=kops-unreachable-exit-controls start=1794896154
+mkdir -p /workspaces/store/trees/edit-loop-native/raw/kops-unreachable-exit-controls-variadic-register-abi-20261117
+set -e; fixture_binary=$(/workspaces/.agent-state/full-test/venv/bin/python -m tools.toolchain test-native_set-test_compiler_imports); \
+  "$fixture_binary" /workspaces/store/trees/edit-loop-native/raw/kops-unreachable-exit-controls-variadic-register-abi-20261117/contracts.btf \
+  > /workspaces/store/trees/edit-loop-native/raw/kops-unreachable-exit-controls-variadic-register-abi-20261117/controls.txt
+-- Could NOT find LibEdit (missing: LibEdit_INCLUDE_DIRS LibEdit_LIBRARIES) 
+patching file BPFCallingConv.td
+patching file BPFISelLowering.cpp
+patching file BPFRegisterInfo.cpp
+patching file BPFRegisterInfo.td
+patching file MCTargetDesc/BPFMCTargetDesc.h
+patching file BPFISelLowering.cpp
+patching file BPFRegisterInfo.h
+Hunk #1 succeeded at 29 with fuzz 1.
+patching file BPFRegisterInfo.cpp
+Hunk #1 succeeded at 12 with fuzz 1.
+Hunk #2 succeeded at 53 with fuzz 1.
+patching file BTFDebug.cpp
+patching file BPFCallingConv.td
+patching file BPFFrameLowering.h
+patching file BPFISelLowering.cpp
+Hunk #7 succeeded at 588 (offset 1 line).
+patching file BPFMachineFunctionInfo.h
+patching file BPFRegisterInfo.cpp
+Hunk #1 succeeded at 48 with fuzz 2 (offset 2 lines).
+Hunk #2 succeeded at 144 (offset 51 lines).
+patching file BPFRegisterInfo.td
+patching file BPFTargetMachine.cpp
+patching file BPFTargetMachine.h
+patching file BTFDebug.cpp
+Hunk #2 succeeded at 450 (offset 4 lines).
+Hunk #3 succeeded at 1224 (offset 4 lines).
+patching file BTFDebug.h
+patching file BPFISelDAGToDAG.cpp
+patching file BPFISelLowering.cpp
+Hunk #1 succeeded at 115 with fuzz 1 (offset 1 line).
+Hunk #2 succeeded at 133 with fuzz 1 (offset 1 line).
+Hunk #3 succeeded at 308 (offset 1 line).
+patching file BPFISelLowering.cpp
+patching file BPFISelLowering.h
+patching file BPFMachineFunctionInfo.h
+patching file BPFInstrInfo.td
+patching file BPFISelLowering.h
+Hunk #1 succeeded at 40 with fuzz 1.
+patching file BPFISelLowering.cpp
+Hunk #3 succeeded at 306 (offset -15 lines).
+patching file BPFInstrInfo.h
+Hunk #1 succeeded at 27 (offset -2 lines).
+patching file BPFInstrInfo.cpp
+patching file BPFInstrInfo.cpp
+Hunk #2 succeeded at 182 (offset 51 lines).
+Hunk #3 succeeded at 213 (offset 49 lines).
+patching file BPFAsmPrinter.cpp
+patching file BPFCheckAndAdjustIR.cpp
+patching file BPFInstrInfo.td
+patching file BPFMIChecking.cpp
+patching file BPFISelDAGToDAG.cpp
+patching file BPFNativeSequence.cpp
+patching file BPFNativeSequence.h
+patching file CMakeLists.txt
+patching file BPFRegisterInfo.td
+patching file BPFISelLowering.cpp
+Hunk #1 succeeded at 253 (offset 3 lines).
+Hunk #2 succeeded at 273 (offset 3 lines).
+patching file BPFISelLowering.h
+Hunk #1 succeeded at 70 (offset -1 lines).
+patching file BTFDebug.cpp
+Hunk #1 succeeded at 1333 with fuzz 1 (offset 16 lines).
+patching file BPFISelLowering.cpp
+Hunk #2 succeeded at 355 (offset 31 lines).
+patching file BPFISelLowering.h
+patching file BTFDebug.cpp
+Hunk #2 succeeded at 1336 (offset 4 lines).
+Hunk #3 succeeded at 1617 (offset 7 lines).
+Hunk #4 succeeded at 1722 (offset 7 lines).
+patching file BTFDebug.h
+patching file BPFTargetMachine.cpp
+-- Configuring done (2.8s)
+-- Generating done (0.3s)
+-- Build files have been written to: /workspaces/.agent-state/toolchain/llvm-bpf
+[1/3] cd /workspaces/.agent-state/toolchain/llvm-bpf && /usr/bin/make -s -C /workspaces/repository/kernel/tools/lib/bpf OUTPUT=/workspaces/.agent-state/toolchain/llvm-bpf/libbpf/ "EXTRA_CFLAGS=-fPIC -I/workspaces/.agent-state/toolchain/llvm-bpf/uapi" /workspaces/.agent-state/toolchain/llvm-bpf/libbpf/libbpf.a
+[2/3] Building CXX object CMakeFiles/test-native_set-test_compiler_imports.dir/source/tools/componentizer/native_set/test_compiler_imports.cpp.o
+FAILED: CMakeFiles/test-native_set-test_compiler_imports.dir/source/tools/componentizer/native_set/test_compiler_imports.cpp.o 
+/usr/bin/clang++-18 -D_GNU_SOURCE -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/workspaces/repository/kernel/tools/lib -I/workspaces/.agent-state/toolchain/llvm-bpf/uapi -isystem /usr/lib/llvm-18/include -std=c++17 -fmacro-prefix-map=/workspaces/.agent-state/toolchain/llvm-bpf/source=/workspaces/repository -funwind-tables -O0 -fno-exceptions -fexceptions -MD -MT CMakeFiles/test-native_set-test_compiler_imports.dir/source/tools/componentizer/native_set/test_compiler_imports.cpp.o -MF CMakeFiles/test-native_set-test_compiler_imports.dir/source/tools/componentizer/native_set/test_compiler_imports.cpp.o.d -o CMakeFiles/test-native_set-test_compiler_imports.dir/source/tools/componentizer/native_set/test_compiler_imports.cpp.o -c /workspaces/.agent-state/toolchain/llvm-bpf/source/tools/componentizer/native_set/test_compiler_imports.cpp
+In file included from /workspaces/.agent-state/toolchain/llvm-bpf/source/tools/componentizer/native_set/test_compiler_imports.cpp:8:
+/workspaces/.agent-state/toolchain/llvm-bpf/source/tools/componentizer/native_set/../component_link/value_debug.h:56:69: error: invalid operands to binary expression ('iterator' and 'int')
+   56 |   SmallVector<Metadata *, 8> types(original.begin(), original.end() - 1);
+      |                                                      ~~~~~~~~~~~~~~ ^ ~
+/usr/lib/llvm-18/include/llvm/ADT/APInt.h:2147:14: note: candidate function not viable: no known conversion from 'iterator' to 'APInt' for 1st argument
+ 2147 | inline APInt operator-(APInt a, uint64_t RHS) {
+      |              ^         ~~~~~~~
+/usr/lib/llvm-18/include/llvm/ADT/APInt.h:2136:14: note: candidate function not viable: no known conversion from 'iterator' to 'APInt' for 1st argument
+ 2136 | inline APInt operator-(APInt a, const APInt &b) {
+      |              ^         ~~~~~~~
+/usr/lib/llvm-18/include/llvm/ADT/APInt.h:2141:14: note: candidate function not viable: no known conversion from 'iterator' to 'const APInt' for 1st argument
+ 2141 | inline APInt operator-(const APInt &a, APInt &&b) {
+      |              ^         ~~~~~~~~~~~~~~
+/usr/lib/llvm-18/include/llvm/ADT/APInt.h:2152:14: note: candidate function not viable: no known conversion from 'iterator' to 'uint64_t' (aka 'unsigned long') for 1st argument
+ 2152 | inline APInt operator-(uint64_t LHS, APInt b) {
+      |              ^         ~~~~~~~~~~~~
+/usr/lib/llvm-18/include/llvm/ADT/APInt.h:2111:14: note: candidate function not viable: requires single argument 'v', but 2 arguments were provided
+ 2111 | inline APInt operator-(APInt v) {
+      |              ^         ~~~~~~~
+1 error generated.
+ninja: build stopped: subcommand failed.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspaces/repository/tools/toolchain/__main__.py", line 6, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspaces/repository/tools/toolchain/__init__.py", line 143, in main
+    print(path(args.name, **options))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/repository/tools/toolchain/__init__.py", line 82, in path
+    return _build(name, work)
+           ^^^^^^^^^^^^^^^^^^
+  File "/workspaces/repository/tools/toolchain/__init__.py", line 87, in _build
+    subprocess.run(['cmake', '--build', str(work), '--target', name],
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['cmake', '--build', '/workspaces/.agent-state/toolchain/llvm-bpf', '--target', 'test-native_set-test_compiler_imports']' returned non-zero exit status 1.
+make: *** [/workspaces/repository/experiments/verifier/2026-11-08-raise-verified/kops.mk:20: kops-unreachable-exit-controls] Error 1

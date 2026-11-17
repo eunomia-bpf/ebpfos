@@ -343,3 +343,6 @@ a7f4337b7,will-856,register_class_complete,,,,,,,2,COMPLETE1770unique624verified
 035a7de11,will-892,current_register_census873,144,,0,144,0,0,4,saved873rows;R12=1;no new guest
 035a7de11,will-893,historical_register1770_census873,1752,,736,913,66,1,4,36budget;18unmapped of1770;R12=0;saved873rows
 035a7de11,will-894,historical_r12_145_census873,145,,113,17,8,0,4,7budget;R12=0;saved873rows
+c6acd9425_source,will-895,variadic_register_abi_host_initial,,,,,,,17,FAILhostcompile LLVM typearray iterator subtraction; no guest
+c6acd9425_source,will-896,variadic_register_abi_host_iterator,,,,,,,17,FAILfixture noncanonical va_start overload; no guest
+c6acd9425_source,will-897,variadic_register_abi_host_canonical,,,,,,,11,PASShost2and5fixedargs;scalar64anddeclared32tail;sourceABIretained;instructionidentity;LLVMverify;idempotent;8GiBPSS470426624;notguestgain

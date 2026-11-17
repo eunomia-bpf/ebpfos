@@ -5060,3 +5060,36 @@ Owner891 has since rebuilt the sole Native (image size5010432,mtime_ns
 new dependencies after891 and its readers. R0 host control888 remains passed;
 its real class gain awaits that comparison. Measurement definitions and frozen
 census settings are unchanged.
+
+### 2026-11-17: native variadic physical register contract
+
+Question: can the normal verifier read the incoming words that the existing
+SysV va_start prologue saves after the fixed C prefix? The BTF metadata now
+describes those physical inputs as arbitrary unsigned scalar bits, honoring
+the backend's existing optional count and32-bit width declaration. The source
+C signature stays in ebpfos.source.value-abi. Actual LLVM arguments, calls and
+instructions remain unchanged; no pointer capability or ordinary verifier
+rule is added. Defined-function BTF input names accompany all physical slots.
+
+| Focused host job | Result | Pipeline seconds |
+| --- | --- | ---: |
+| 895 | Failed LLVM type-array iterator subtraction; repaired0e58995a6b | 17 |
+| 896 | Failed fixture noncanonical va_start overload; repairedc62b47ce91 | 17 |
+| 897 | Passed existing fixture with2/5 named arguments and64/32-bit tails | 11 |
+
+897 sourcec62b47ce91 verifies LLVM modules before/after normalization, original
+logical type retention, unchanged instruction identities, idempotence, and
+unaffected non-native/non-BPF inputs. The same existing compiler-import fixture
+finishes25 cases/zero errors. Actual budget8GiB, sampled PSS470426624bytes.
+These are host construction results, with no guest or admission increment.
+The two initial failures and all queue/memory evidence remain committed.
+
+The class reprepare path also now refreshes selected lowered.bc through the
+existing ProviderLowering make writer before packaging: repackaging stale
+lowered.bc had previously bypassed compiler repairs. Its new plan goes through
+the same current-target KOperation binding/constant-pool finalizer as full
+image inputs, and make refreshes current Native BTF/bindings without rebuilding
+Native. This is needed after owner891 replaced Native. No new pipeline,
+measurement definition, census parameter, image build or workload is introduced.
+The next real comparison takes the full144 register class together, at the
+frozen settings; any gain requires its completed normal-load verdict rows.

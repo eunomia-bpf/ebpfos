@@ -312,6 +312,12 @@
     "historical_1770_verified": 736,
     "historical_1770_r12": 0,
     "prior145_verified": 113,
-    "prior145_r12": 0
+    "prior145_r12": 0,
+    "variadic_physical_abi_source": "e4af119d5f with iterator0e58995a6b",
+    "variadic_physical_abi_host_job": 897,
+    "variadic_physical_abi_host_status": "passed LLVM verification; 2/5 fixed arguments; arbitrary64 and declared32 tails; source ABI and instruction identity retained; idempotent; ordinary/non-BPF unchanged",
+    "variadic_physical_abi_host_source": "c62b47ce91",
+    "variadic_physical_abi_host_output": "raw/kops-unreachable-exit-controls-variadic-register-abi-intrinsic-20261117",
+    "class_reprepare_refresh": "same ProviderLowering make writer before packaging and common target-binding finalizer after packaging"
   }
 }

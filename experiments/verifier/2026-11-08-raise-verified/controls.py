@@ -141,13 +141,29 @@ def assembly_group(tree, output, report, baseline, opcode, requires=None, reprep
         raise ValueError('source inventory has no complete '+opcode+' family')
     source = prepared or tree/'inputs/prepared/export'
     if reprepare:
-        from tools.aot.census import prepare
+        from tools.aot.census import ProviderLowering, prepare
+        # Repackaging alone consumes retained lowered.bc and can miss the
+        # compiler repair being tested. Refresh the whole selected class
+        # through the same make writer already used for imported providers.
+        rows = json.loads((tree/'units/compilation.json').read_text())
+        ProviderLowering(tree/'units', os.cpu_count() or 1).require(
+            str(row['id']) for row in rows if row['function'] in selected)
         prepare(tree/'units',tree/'inputs/native.o',tree/'inputs/prepared',
                 tree/'compiler/census-unit',tree/'compiler/bpf-codegen',
                 jobs=os.cpu_count() or 1,selection=selected,
                 providers=tree/'inputs/prepared/source-providers.json',
                 native_symbols=tree/'inputs/native-callable-symbols.txt',
                 report_output=output/'plan')
+        # Use the shared image-input finalizer for the new plan as well:
+        # current target bindings and constant pools belong to this Native,
+        # independently of which base produced the historical cohort.
+        subprocess.run([sys.executable, '-m', 'tools.aot.prepare_image_inputs',
+            '--inputs', str(output/'plan'), '--names-tool', str(tree/'compiler/constant-names'),
+            '--bindings', str(tree/'raw/bindings.log'),
+            '--codegen', str(tree/'compiler/bpf-codegen'), '--jobs', str(os.cpu_count() or 1),
+            '--target-image', str(tree/'inputs/native.btf'),
+            '--census-unit', str(tree/'compiler/census-unit'),
+            '--koperation-ids', str(tree/'compiler/koperation-ids')], check=True)
         source=output/'plan/export'
     files = json.loads((source/'files.json').read_text())
     lines = [line for line in Path(files['image.tsv']).read_text().splitlines()
