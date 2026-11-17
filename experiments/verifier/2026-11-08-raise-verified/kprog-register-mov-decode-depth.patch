@@ -1,0 +1,42 @@
+--- a/kprog/tv/NativeLinkRelocation.lean
++++ b/kprog/tv/NativeLinkRelocation.lean
+@@ -552,6 +552,7 @@
+     then #[rex width dst src]++body else body
+   if width=.w16 then #[0x66]++body else body
+ 
++set_option maxRecDepth 8192 in
+ set_option maxHeartbeats 12000000 in
+ theorem decode_w8 (s : X86.State) (dst src : X86.Register) :
+     X86.decode (encode .w8 dst src) s =
+@@ -565,6 +566,7 @@
+   all_goals rcases srcCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+   all_goals rfl'
+ 
++set_option maxRecDepth 8192 in
+ set_option maxHeartbeats 12000000 in
+ theorem decode_w16 (s : X86.State) (dst src : X86.Register) :
+     X86.decode (encode .w16 dst src) s =
+@@ -578,6 +580,7 @@
+   all_goals rcases srcCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+   all_goals rfl'
+ 
++set_option maxRecDepth 8192 in
+ set_option maxHeartbeats 12000000 in
+ theorem decode_w32 (s : X86.State) (dst src : X86.Register) :
+     X86.decode (encode .w32 dst src) s =
+@@ -591,6 +594,7 @@
+   all_goals rcases srcCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+   all_goals rfl'
+ 
++set_option maxRecDepth 8192 in
+ set_option maxHeartbeats 12000000 in
+ theorem decode_w64 (s : X86.State) (dst src : X86.Register) :
+     X86.decode (encode .w64 dst src) s =
+@@ -621,6 +625,7 @@
+ def legacyEncode (dst src : Fin 8) : Array Byte :=
+   #[0x88,BitVec.ofNat 8 (0xc0+8*src.val+dst.val)]
+ 
++set_option maxRecDepth 8192 in
+ set_option maxHeartbeats 4000000 in
+ theorem decode_legacy (s : X86.State) (dst src : Fin 8) :
+     X86.decode (legacyEncode dst src) s =

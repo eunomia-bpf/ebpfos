@@ -4947,3 +4947,12 @@ cases, retaining the canonical decoder and all statements. The composed
 record fields use the already-established single-line field separation.
 No source definition, case coverage, trust assumption or input contract is
 changed. Outcome pending; semantic labels remain trusted.
+
+879 (sourcee326128827) eliminates the record syntax errors and reaches
+Lean's maximum recursion depth in all five constant-encoding decode lemmas.
+Pipeline63s, actual3 GiB (8 declared), PSS1136555008, no budget excess.
+The new combined theorems still contain error-recovery sorryAx and are not
+proof results. All49 dependency modules remain retained. The next18th patch
+locally gives those five reductions maxRecDepth8192; it changes no theorem,
+case domain, decoder or trust assumption. Existing heartbeat bounds remain.
+This is proof elaboration budgeting only, not a kernel verifier/runtime limit.
