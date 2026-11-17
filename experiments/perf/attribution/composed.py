@@ -180,6 +180,10 @@ def main():
     parser.add_argument('--order-offset', type=int, default=0,
                         help='flip which arm runs first in pair 0')
     parser.add_argument('--cpus', default='0-3')
+    parser.add_argument('--image', choices=('native', 'aot'), default='aot',
+                        help='which image to boot; the published arm loads the '
+                             'same four components on either one, so a Native '
+                             'run is the second arm of a composed-vs-Native pair')
     parser.add_argument('--kernel-args', default='',
                         help='extra kernel command line; rodata=off skips '
                              'mark_rodata_ro, which the 15:13 aot image traps in')
@@ -217,7 +221,7 @@ def main():
     files.update(windows)
     subprocess.run(['bash', '-n'], input=script, text=True, check=True)
     (out/'launch.sh').write_text(script)
-    guest(out/'staging', out, tree/'inputs/aot.bzImage', files, script, 'guest',
+    guest(out/'staging', out, tree/'inputs'/f'{args.image}.bzImage', files, script, 'guest',
           memory_mib=8192, retire_staging=True, timeout_seconds=3600,
           kernel_args=args.kernel_args)
     measured = {}
