@@ -4,6 +4,7 @@
 #include "../component_link/value_debug.h"
 #include "../component_link/global_fragment_debug.h"
 #include "../component_link/overflow_results.h"
+#include "../component_link/undefined_operand.h"
 #include "../idioms/finite_global_loads.h"
 #include "../idioms/integer_result_abi.h"
 #include "../idioms/finite_symbol_results.h"
@@ -36,7 +37,8 @@ struct AbiDebug : PassInfoMixin<AbiDebug> {
     // independent prototype check. Pick a valid refinement of that undefined
     // integer value after optimization, without changing any defined operand.
     if (Triple(module.getTargetTriple()).isBPF())
-      for (Function &function : module)
+      for (Function &function : module) {
+        changed |= component_link::materializeUndefinedPhiInputs(function) != 0;
         for (Instruction &instruction : instructions(function)) {
           auto *call = dyn_cast<CallBase>(&instruction);
           if (!call || call->isInlineAsm() || isa<IntrinsicInst>(call)) continue;
@@ -48,6 +50,7 @@ struct AbiDebug : PassInfoMixin<AbiDebug> {
               changed = true;
             }
         }
+      }
     for (Function &function : module) {
       // Native kfunc BTF describes the registered C interface. Compiled
       // global ABI descriptions must not retarget that import prototype.

@@ -6,6 +6,7 @@
 #include "../whole_kernel/fixed_arity_calls.h"
 #include "../component_link/unreachable_exits.h"
 #include "../component_link/value_debug.h"
+#include "../component_link/undefined_operand.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Verifier.h"
 #include <fstream>
@@ -188,6 +189,46 @@ static void promotedIncomingParameterABI() {
   }
   std::cout << "promoted_incoming_parameter_abi,1\n";
 }
+static void undefinedPhiInputs() {
+  LLVMContext context; Module module("undefined-phi-inputs", context);
+  module.setTargetTriple("bpfel");
+  IRBuilder<> builder(context);
+  auto *function = Function::Create(FunctionType::get(builder.getInt32Ty(),
+      {builder.getPtrTy(), builder.getInt32Ty(), builder.getInt1Ty()}, false),
+      GlobalValue::ExternalLinkage, "merge", module);
+  auto *entry = BasicBlock::Create(context, "entry", function);
+  auto *left = BasicBlock::Create(context, "left", function);
+  auto *right = BasicBlock::Create(context, "right", function);
+  auto *merge = BasicBlock::Create(context, "merge", function);
+  builder.SetInsertPoint(entry); builder.CreateCondBr(function->getArg(2), left, right);
+  builder.SetInsertPoint(left); builder.CreateBr(merge);
+  builder.SetInsertPoint(right); builder.CreateBr(merge);
+  builder.SetInsertPoint(merge);
+  auto *integer = builder.CreatePHI(builder.getInt32Ty(), 2);
+  integer->addIncoming(UndefValue::get(builder.getInt32Ty()), left);
+  integer->addIncoming(function->getArg(1), right);
+  auto *pointer = builder.CreatePHI(builder.getPtrTy(), 2);
+  pointer->addIncoming(UndefValue::get(builder.getPtrTy()), left);
+  pointer->addIncoming(function->getArg(0), right);
+  auto *poison = builder.CreatePHI(builder.getInt32Ty(), 2);
+  poison->addIncoming(PoisonValue::get(builder.getInt32Ty()), left);
+  poison->addIncoming(function->getArg(1), right);
+  auto *wide = builder.CreatePHI(builder.getInt128Ty(), 2);
+  wide->addIncoming(UndefValue::get(builder.getInt128Ty()), left);
+  wide->addIncoming(ConstantInt::get(builder.getInt128Ty(), 1), right);
+  builder.CreateRet(integer);
+  assert(!verifyModule(module, &errs()));
+  assert(component_link::materializeUndefinedPhiInputs(*function) == 2);
+  assert(cast<ConstantInt>(integer->getIncomingValue(0))->isZero());
+  assert(isa<ConstantPointerNull>(pointer->getIncomingValue(0)));
+  assert(integer->getIncomingValue(1) == function->getArg(1));
+  assert(pointer->getIncomingValue(1) == function->getArg(0));
+  assert(isa<PoisonValue>(poison->getIncomingValue(0)));
+  assert(isa<UndefValue>(wide->getIncomingValue(0)));
+  assert(!component_link::materializeUndefinedPhiInputs(*function));
+  assert(!verifyModule(module, &errs()));
+  std::cout << "undefined_phi_inputs,1\n";
+}
 static void unreachablePointerReturn() {
   LLVMContext context;
   Module module("unreachable-pointer-return",context);
@@ -218,11 +259,15 @@ static void unreachablePointerReturn() {
   builder.SetInsertPoint(ordinary);
   auto *call=builder.CreateCall(forwarder);
   builder.CreateUnreachable();
-  auto *ordinaryNative=Function::Create(FunctionType::get(builder.getVoidTy(),false),
+  auto *ordinaryNative=Function::Create(FunctionType::get(builder.getVoidTy(),{builder.getInt64Ty()},false),
       GlobalValue::ExternalLinkage,"ordinary_native",module);
   ordinaryNative->addFnAttr(Attribute::NoReturn);
+  auto *returningOperation=Function::Create(FunctionType::get(builder.getInt64Ty(),false),
+      GlobalValue::ExternalLinkage,"returning_operation",module);
   builder.SetInsertPoint(native);
-  auto *nativeCall=builder.CreateCall(ordinaryNative);
+  auto *value=builder.CreateCall(returningOperation);
+  value->addFnAttr(Attribute::get(context,"ebpfos.koperation.func","2"));
+  auto *nativeCall=builder.CreateCall(ordinaryNative,{value});
   nativeCall->setDoesNotReturn();
   builder.CreateUnreachable();
   builder.SetInsertPoint(terminal);
@@ -237,6 +282,7 @@ static void unreachablePointerReturn() {
   auto *nativeCompleted=dyn_cast<ReturnInst>(native->getTerminator());
   assert(nativeCompleted && isa<ConstantPointerNull>(nativeCompleted->getReturnValue()));
   assert(nativeCall->getCalledFunction()==ordinaryNative && !nativeCall->doesNotReturn());
+  assert(nativeCall->getArgOperand(0)==value && !value->doesNotReturn());
   assert(isa<ReturnInst>(forwarder->getEntryBlock().getTerminator()));
   assert(!call->doesNotReturn() && stop->doesNotReturn());
   assert(isa<UnreachableInst>(terminal->getTerminator()));
@@ -249,6 +295,7 @@ int main(int argc,char **argv) {
   nativeVariadicRegisterABI();
   nativeSRetParameterABI();
   promotedIncomingParameterABI();
+  undefinedPhiInputs();
   unreachablePointerReturn();
   auto *native=btf__new_empty();
   btf__set_pointer_size(native,8);
