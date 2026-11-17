@@ -2024,3 +2024,9 @@ Two operator quotes that later rewrites of this file dropped, restored verbatim 
 
 - 2026-10-30 (recorded in 3fd21e7958): "另外, 代码是不是只有一套, 软件工程是不是也要改进? 不能各自做各自的代码, 代码模块功能不能重复."
 - 2026-11-11 (recorded in 7e6ecb97a6, on component discovery running single-threaded for 36 minutes): "所有都必须是多线程并行, 不要单线程的算法, 记住"
+
+Recorded 2026-11-17. The six-hour audit of 2026-11-17 05:52 found that AGENTS.md ("Rule hygiene") cites this sentence and that this file had no record of it. The operator said it on 2026-09-25 in the DatRail coordinator session (the coordinator's memory few-non-interfering-rules holds it):
+
+> 明确反对过多的规则相互干扰
+>
+> 没做的事情你也要想办法做完…总之都做掉
