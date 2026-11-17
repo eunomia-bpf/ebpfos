@@ -7137,6 +7137,16 @@ on the socket path has a **bimodal cost, 1.12 in one stretch of the run and
 direction is solid — publication is visible on this path and nowhere else —
 while its magnitude is only pinned to 1.12–1.20 by this run.
 
+The other modes do not behave this way, which is what makes the qualifier
+specific rather than general caution. Pair by pair, the AOT control and
+published readings are flat to the unit wherever the figure is tight: `getpid`
+82/82 in all four pairs (cost 1.000 every time), `write` 120/120 (1.000),
+`file-stat` 512–513 (1.000–1.002), `read` 2678–2687 (1.000–1.002). `kv` and
+`mmap` wander by well under 2 % with no step. Only `file-fault` swings as
+widely as `socket` — and there the **control** itself moves (1458, 1348, 1302,
+1502), so its 0.9734 is a ratio of two noisy quantities and is unresolvable
+for that reason, unlike `socket` where the control is steady at 790–791.
+
 **The `image cost` column is a compiler difference, not a configuration
 one.** Both images carry the same configuration: `build/.config` (17:44, the
 one the 17:46 AOT relink used) differs from `kernel.config` in exactly one
