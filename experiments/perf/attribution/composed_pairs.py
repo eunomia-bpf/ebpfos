@@ -7,9 +7,22 @@ four-component workload booted on `inputs/native.bzImage` and on
 `inputs/aot.bzImage`, alternating their order so host drift falls on both.
 
 Each pair runs `composed.py` twice, once per image, into its own directory, and
-emits one row per syscall mode: the AOT ratio over the Native ratio. A value of
-1.000 means publishing four components on the compiled image costs the same as
-publishing them on the stock kernel.
+emits one row per syscall mode with four figures, from the absolute times the
+inner run records:
+
+  composed_over_native      AOT time with the four components published, over
+                            Native time with nothing published -- the claim's
+                            ratio. 1.000 means the composed system runs like
+                            the stock kernel on this workload.
+  composition_cost_aot      AOT published over AOT control: what publishing
+                            costs inside the compiled image.
+  composition_cost_native   Native published over Native control: what the same
+                            publication costs on the stock kernel.
+  image_cost                AOT control over Native control: the compiled
+                            image against the stock one, nothing published.
+
+`composed.py` alone reports only the second figure, which is why the pair shell
+divides absolute times rather than one run's ratios.
 
 usage (heavy group, one job):
   python3 experiments/perf/attribution/composed_pairs.py --tree T --run NAME \
@@ -38,7 +51,7 @@ def one(tree, out, image, pair, args):
         command += ['--kernel-args', args.kernel_args]
     subprocess.run(command, check=True, stdout=subprocess.DEVNULL)
     rows = list(csv.DictReader((tree/'raw'/('composed-perf-' + out.name)/'composed.csv').open()))
-    return {row['mode']: float(row['ratio']) for row in rows}
+    return {row['mode']: (float(row['control_ns']), float(row['published_ns'])) for row in rows}
 
 
 def main():
@@ -68,33 +81,51 @@ def main():
             out = raw/f'{index:02d}-{image}'
             out.mkdir(parents=True, exist_ok=True)
             measured[image] = one(tree, out, image, args.pair, args)
-        for mode, ratio in measured['aot'].items():
-            if mode in measured['native'] and measured['native'][mode]:
-                per_mode.setdefault(mode, []).append(ratio/measured['native'][mode])
+        for mode, (aot_control, aot_published) in measured['aot'].items():
+            if mode not in measured['native']:
+                continue
+            native_control, native_published = measured['native'][mode]
+            if not (aot_control and aot_published and native_control and native_published):
+                continue
+            # The claim's ratio: the composed system (AOT with four components
+            # published) against plain Native on the same workload.
+            per_mode.setdefault(mode, []).append(dict(
+                composed_over_native=aot_published/native_control,
+                composition_cost_aot=aot_published/aot_control,
+                composition_cost_native=native_published/native_control,
+                image_cost=aot_control/native_control))
         rows.append(dict(pair=index, order='-'.join(order),
-                         **{'native_' + mode: value for mode, value in measured['native'].items()},
-                         **{'aot_' + mode: value for mode, value in measured['aot'].items()}))
+                         **{'native_control_' + mode: value[0] for mode, value in measured['native'].items()},
+                         **{'native_published_' + mode: value[1] for mode, value in measured['native'].items()},
+                         **{'aot_control_' + mode: value[0] for mode, value in measured['aot'].items()},
+                         **{'aot_published_' + mode: value[1] for mode, value in measured['aot'].items()}))
         with (raw/'pairs.csv').open('w', newline='') as stream:
             writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
             writer.writeheader()
             writer.writerows(rows)
 
     summary = []
-    for mode, ratios in per_mode.items():
-        spread = (statistics.stdev(ratios)/statistics.mean(ratios)
-                  if len(ratios) > 1 and statistics.mean(ratios) else None)
-        summary.append(dict(mode=mode, composed_over_native=round(statistics.median(ratios), 4),
-                            ratio_cv=round(spread, 3) if spread is not None else None,
-                            pairs=len(ratios)))
+    for mode, samples in per_mode.items():
+        row = dict(mode=mode)
+        for key in ('composed_over_native', 'composition_cost_aot',
+                    'composition_cost_native', 'image_cost'):
+            values = [sample[key] for sample in samples]
+            spread = (statistics.stdev(values)/statistics.mean(values)
+                      if len(values) > 1 and statistics.mean(values) else None)
+            row[key] = round(statistics.median(values), 4)
+            row[key + '_cv'] = round(spread, 3) if spread is not None else None
+        row['pairs'] = len(samples)
+        summary.append(row)
     with (raw/'composed-pairs.csv').open('w', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=list(summary[0]))
         writer.writeheader()
         writer.writerows(summary)
     print(json.dumps(summary, indent=1))
     for row in summary:
-        if row['ratio_cv'] is not None and row['ratio_cv'] > 0.10:
-            print('%s: cv %.2f over %d pairs, its median is not resolvable at this spread'
-                  % (row['mode'], row['ratio_cv'], row['pairs']), flush=True)
+        for key in ('composed_over_native', 'composition_cost_aot', 'image_cost'):
+            if row[key + '_cv'] is not None and row[key + '_cv'] > 0.10:
+                print('%s %s: cv %.2f over %d pairs, its median is not resolvable at this spread'
+                      % (row['mode'], key, row[key + '_cv'], row['pairs']), flush=True)
     return 0
 
 
