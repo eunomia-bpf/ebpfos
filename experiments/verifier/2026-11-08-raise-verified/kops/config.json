@@ -366,6 +366,10 @@
     "incoming_parameter_host_job": 906,
     "incoming_parameter_host_source": "04d9d7868f",
     "incoming_parameter_host_status": "PASS exact caller field-load types, original source ABI/body/call identities and idempotence; unknown input unresolved; import25zeroerrors",
-    "incoming_parameter_source_refresh": "existing units extracts Native source eagerly once then per-root metadata projection in parallel workers; no body or call signature rewrite"
+    "incoming_parameter_source_refresh": "existing units extracts Native source eagerly once then per-root metadata projection in parallel workers; no body or call signature rewrite",
+    "incoming_parameter_class_job": 907,
+    "incoming_parameter_class_source": "c1a50661e5",
+    "incoming_parameter_class_status": "running after904+906;automatic26 residual register entries;canonicalSource metadata refresh then focused lower/load;sameNative",
+    "incoming_parameter_class_output": "raw/kops-definition-subset-register-caller-source-abi-20261117"
   }
 }
