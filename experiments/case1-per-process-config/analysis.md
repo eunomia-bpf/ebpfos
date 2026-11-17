@@ -276,34 +276,32 @@ once in twenty-five boots. The proof of the mechanism is the trace and the
 register reading above; the boots show the repair did not disturb publication
 or restoration.
 
-### The AOT image does not yet carry the fix, and why
+### The AOT image carries the fix after the canonical chain ran
 
 The fix is in the Native image at every point checked: `_raw_spin_lock` →
 `mov 0x210(%r14)` → `movq $0x0,0x210(%r14)` → `_raw_spin_unlock`, both before
-and after the `--native-ir` rebuild. The AOT image does not. After relinking
-it from freshly regenerated IR (`inputs/linked-ir.bc` 10:44, `aot.vmlinux`
-10:48), its `destroy_inode` still reads
-`mov 0x210(%r13),%rbx` then `movq $0x0,0x210(%r13)` with no lock.
+and after the `--native-ir` rebuild. Before job 1399 the AOT image lacked it:
+after relinking from freshly regenerated IR (`inputs/linked-ir.bc` 10:44,
+`aot.vmlinux` 10:48), its `destroy_inode` read `mov 0x210(%r13),%rbx` then
+`movq $0x0,0x210(%r13)` with no lock.
 
-The reason is a chain of stale stages, each read from the tool that gates it.
+The reason was a chain of stale stages, each read from the tool that gates it.
 The export compiles bodies from `inputs/prepared/preparation.csv`
 (`tools/aot/tree.mk:170`), which slices them from `native.o` and was 05:07 —
 older than the recompiled `native.o` at 10:44. Re-running the export alone
-does not help: job 1392 rebuilt all 36 batches (`export_rc 0`) and still wrote
+did not help: job 1392 rebuilt all 36 batches (`export_rc 0`) and still wrote
 an unlocked `destroy_inode` at 10:55, because it consumed the stale
-preparation. `inputs/tiers.csv` is stale in the same way and by the same
+preparation. `inputs/tiers.csv` was stale in the same way and by the same
 cause: `tools/aot/ld.py:29` sets
 `selected = output == 'vmlinux.o' and '-r' in args`, and `write_tiers` runs
 only past that gate, so the 10:48 link reused an existing `vmlinux.o` and left
 `tiers.csv` at 00:47 saying `destroy_inode … 203` while `native.o`'s symbol is
-185 (`0xb9`). One way to see the chain is that a body exported from a file
-whose symbol is 185 bytes carries 203 bytes of an older layout.
+185 (`0xb9`).
 
-So a fix built by calling `tools.aot.build` directly reaches the Native image
-and stops there: no stage downstream re-runs. The canonical path is
+A fix built by calling `tools.aot.build` directly reaches the Native image and
+stops there: no stage downstream re-runs. The canonical path is
 `make -f tools/aot/tree.mk T=<tree> aot`, whose dependencies regenerate
-`prepared`, then the export, then the link. Until that completes, an AOT-mode
-guest runs the unfixed teardown.
+`prepared`, then the export, then the link.
 
 Two related traps. The full build needs `--native-ir`: without it
 `compiler_flags` omits `-save-temps=obj …`, `linked-ir.preopt.bc` never
@@ -312,11 +310,41 @@ made exactly that mistake and left the IR at 03:10. And the IR capture needs a
 recompile, so `--link-only` cannot produce it either.
 
 What this means for the numbers: the bound arm boots `inputs/native.bzImage`
-in every recorded run, so the case's own boots are on the fixed image. Any
-AOT-mode guest today still runs the unfixed teardown, so an AOT-vs-Native
-comparison is not yet like-for-like on this function.
+in every recorded run, so the case's own boots are on the fixed image. Both
+images now carry the fix, so an AOT-vs-Native comparison is like-for-like on
+this function.
 
-Second, every bound boot so far hangs at shutdown: the serial log shows the
+How it was resolved. Job 1399 ran `make -f tools/aot/tree.mk T=<tree> -j16 aot`
+alone in the tree and finished `chain_rc=0`, in this order by file time:
+`prepared/preparation.csv` 14:40, `export/manifest.json` 14:55 (42,369
+rows), `tiers.csv` 14:57, `aot.vmlinux` 14:58. Disassembly of the rebuilt
+`inputs/aot.vmlinux` at `destroy_inode` (`ffffffff816a2650`) now shows
+`call <_raw_spin_lock>` at `+0x38`, `mov 0x210(%r13),%rbx`,
+`movq $0x0,0x210(%r13)`, `call <_raw_spin_unlock>` at `+0x52` — the same
+shape as the Native image. The manifest binds the fixed body too:
+`destroy_inode` → `batch-001/objects/entry-1239-0.o`, which carries two
+`_raw_spin` relocations.
+
+Two traps from the repair. First, `--reuse-lowered` is wrong for a source
+change: `tools/aot/census.py:246` points the input at the retained prepared
+`source.bc`, and the `reusable` branch (229–244) then points `load.bc` and
+`program.o` at the retained ones and returns `status='prepared'` without
+emitting — so job 1398 re-packaged the old body. Plain census, or
+`--reuse-prepared --reemit-codegen`, re-emits. Second, two jobs must not drive
+`src.staging` or `$T/build` at once: job 1395 died `FileNotFoundError:
+src.staging/0/10768.bc` alongside 1398, and a queue receipt reporting `rc=0`
+masks the real exit status — quote `chain_rc`.
+
+A further defect surfaced through this repair, explicit and not fixed here: a
+restore link can fail with `Additional object must define its original
+function` (`tools/aot/link.py:89`) when a manifest row and its object come from
+different generations. The regenerated export cleared the observed case:
+`idt_setup_from_table` had bound to `entry-1976-1.o`, whose sole root was a
+`__wk_btf_…` wrapper; it now binds to `batch-005/objects/entry-595-0.o`, whose
+sole defined symbol is `idt_setup_from_table`. For the first 400 manifest
+rows, each object defines its manifest function name — 0 mismatches.
+
+Separately, every bound boot so far hangs at shutdown: the serial log shows the
 dataflow's two markers and then `ROS shutdown PIDs`, and the guest's console
 goes inactive for the collector's 240 s, so no `run/` directory and no metrics
 are produced even in the boots that do not fault. So the bound arm's numbers
