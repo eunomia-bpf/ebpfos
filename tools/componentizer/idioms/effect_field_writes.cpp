@@ -2002,7 +2002,7 @@ int main(int argc,char **argv) {
       if(!function.getReturnType()->isPointerTy())continue;
       auto *scope=function.getSubprogram();
       auto *signature=scope ? scope->getType():nullptr;
-      if(!signature || signature->getTypeArray().empty())continue;
+      if(!signature || !signature->getTypeArray().size())continue;
       auto *pointer=dyn_cast_or_null<DIDerivedType>(signature->getTypeArray()[0]);
       if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type)continue;
       DIType *pointee=pointer->getBaseType();
