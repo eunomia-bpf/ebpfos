@@ -1,0 +1,40 @@
+target=kops-binding-tools start=1794938889
+git log -1 --oneline
+940a9b6b74 VERIFIED: 75 rows: a kfunc argument that is an untrusted BTF pointer
+git -C kernel log -1 --oneline
+6f62d6e8f VERIFIED: a PTR_TO_MEM with no tracked size has no region to bound
+/workspaces/.agent-state/full-test/venv/bin/python -m tools.toolchain --target census-unit --target bpf-codegen \
+  --target units --target abi.so --target subprograms.so --target test-aot-koperation_calls --output /workspaces/store/trees/edit-loop-native/compiler
+-- Could NOT find LibEdit (missing: LibEdit_INCLUDE_DIRS LibEdit_LIBRARIES) 
+-- Configuring done (0.4s)
+-- Generating done (0.2s)
+-- Build files have been written to: /workspaces/.agent-state/toolchain/llvm-bpf
+[1/30] Building CXX object CMakeFiles/LLVMModifiedBPFTarget.dir/native-BPF/GISel/BPFCallLowering.cpp.o
+[2/30] Building CXX object CMakeFiles/LLVMModifiedBPFTarget.dir/native-BPF/BPFFrameLowering.cpp.o
+[3/30] cd /workspaces/.agent-state/toolchain/llvm-bpf && /usr/bin/make -s -C /workspaces/repository/kernel/tools/lib/bpf OUTPUT=/workspaces/.agent-state/toolchain/llvm-bpf/libbpf/ "EXTRA_CFLAGS=-fPIC -I/workspaces/.agent-state/toolchain/llvm-bpf/uapi" /workspaces/.agent-state/toolchain/llvm-bpf/libbpf/libbpf.a
+[4/29] Building CXX object CMakeFiles/LLVMModifiedBPFTarget.dir/native-BPF/BPFMIChecking.cpp.o
+[5/29] Building CXX object CMakeFiles/LLVMModifiedBPFTarget.dir/native-BPF/BPFMIPeephole.cpp.o
+[6/29] cd /workspaces/.agent-state/toolchain/llvm-bpf && /usr/bin/make -s -C /workspaces/repository/kernel/tools/lib/bpf OUTPUT=/workspaces/.agent-state/toolchain/llvm-bpf/libbpf-native/ /workspaces/.agent-state/toolchain/llvm-bpf/libbpf-native/libbpf.a
+[7/29] Building CXX object CMakeFiles/LLVMModifiedBPFTarget.dir/native-BPF/BPFMISimplifyPatchable.cpp.o
+[8/29] Building CXX object CMakeFiles/LLVMModifiedBPFTarget.dir/native-BPF/BPFAdjustOpt.cpp.o
+[9/29] Building CXX object CMakeFiles/LLVMModifiedBPFTarget.dir/native-BPF/BPFISelDAGToDAG.cpp.o
+[10/29] Building CXX object CMakeFiles/LLVMModifiedBPFTarget.dir/native-BPF/BPFSelectionDAGInfo.cpp.o
+[11/29] Building CXX object CMakeFiles/LLVMModifiedBPFTarget.dir/native-BPF/BPFRegisterInfo.cpp.o
+[12/29] Building CXX object CMakeFiles/LLVMModifiedBPFTarget.dir/native-BPF/BPFCheckAndAdjustIR.cpp.o
+[13/29] Building CXX object CMakeFiles/LLVMModifiedBPFTarget.dir/native-BPF/BPFSubtarget.cpp.o
+[14/29] Building CXX object CMakeFiles/LLVMModifiedBPFTarget.dir/native-BPF/BPFAsmPrinter.cpp.o
+[15/29] Building CXX object CMakeFiles/LLVMModifiedBPFTarget.dir/native-BPF/BPFAbstractMemberAccess.cpp.o
+[16/29] Building CXX object CMakeFiles/LLVMModifiedBPFTarget.dir/native-BPF/BPFISelLowering.cpp.o
+[17/29] Building CXX object CMakeFiles/LLVMModifiedBPFTarget.dir/native-BPF/GISel/BPFInstructionSelector.cpp.o
+[18/29] Building CXX object CMakeFiles/abi.so.dir/source/tools/componentizer/abi/abi_debug_pass.cpp.o
+[19/29] Building CXX object CMakeFiles/LLVMModifiedBPFTarget.dir/native-BPF/BPFNativeSequence.cpp.o
+[20/29] Building CXX object CMakeFiles/LLVMModifiedBPFTarget.dir/native-BPF/BPFTargetMachine.cpp.o
+[21/29] Linking CXX shared library bin/abi.so
+[22/29] Linking CXX static library libLLVMModifiedBPFTarget.a
+[23/29] Linking CXX executable bin/bpf-codegen
+[24/29] Building CXX object CMakeFiles/subprograms.so.dir/source/tools/componentizer/whole_kernel/subprograms.cpp.o
+[25/29] Linking CXX shared library bin/subprograms.so
+[26/29] Building CXX object CMakeFiles/census-unit.dir/source/tools/aot/census_unit.cpp.o
+[27/29] Linking CXX executable bin/census-unit
+[28/29] Building CXX object CMakeFiles/units.dir/source/tools/componentizer/whole_kernel/batch_units.cpp.o
+[29/29] Linking CXX executable bin/units

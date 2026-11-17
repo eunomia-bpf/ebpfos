@@ -11,6 +11,7 @@
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Module.h"
+#include <algorithm>
 
 namespace component_link {
 // Recover an actual promoted pointer value from caller debug bindings and
@@ -43,8 +44,8 @@ class PointerSourceDescriptions {
     if (!inserted) return found->second;
     auto &result = found->second;
     auto &values = pointerValues[&function];
-    SmallPtrSet<Value *, 16> localBindings;
-    bool inlineBindings = false;
+    struct Origin { DISubprogram *scope; DILocation *caller; };
+    DenseMap<Value *, Origin> origins;
     auto assignedBase = [](DIExpression *expression) {
       auto elements = expression->getElements();
       return elements.empty() || (elements.size() == 3 &&
@@ -53,7 +54,6 @@ class PointerSourceDescriptions {
     auto bind = [&](Value *value, DILocalVariable *variable, DIExpression *expression, bool address, DILocation *location) {
       if (!value || !value->getType()->isPointerTy() || value->getType()->getPointerAddressSpace() ||
           !expression) return;
-      if ((variable->getScope()->getSubprogram() != function.getSubprogram()) != inlineBindings) return;
       // Optimized address-taken locals can use dbg.value(address, deref)
       // instead of dbg.declare(address). Both describe the same complete
       // stack object. Keep fragments, offsets and composed expressions out;
@@ -118,12 +118,18 @@ class PointerSourceDescriptions {
         type = unqualified(pointer->getBaseType());
       }
       if (!type) return;
-      if (!inlineBindings) localBindings.insert(base);
-      else if (localBindings.contains(base)) {
-        // An inline list/container helper can describe the first subobject
-        // at the same address as the caller's original complete C object.
-        // Keep that enclosing description only for the exact embedded view;
-        // conflicting caller-local or unrelated inline types stay unresolved.
+      auto *scope = variable->getScope()->getSubprogram();
+      auto [origin, firstOrigin] = origins.try_emplace(base, Origin{scope,
+          scope == function.getSubprogram() ? nullptr : location->getInlinedAt()});
+      bool descendant = false;
+      for (auto *frame = location ? location->getInlinedAt() : nullptr;
+           frame; frame = frame->getInlinedAt())
+        descendant |= frame->getScope()->getSubprogram() == origin->second.scope &&
+            frame->getInlinedAt() == origin->second.caller;
+      if (!firstOrigin && descendant) {
+        // The enclosing C object may itself live in an inline activation.
+        // Only an actual descendant activation's exact first subobject can
+        // retain that description; sibling/local conflicts remain unresolved.
         auto local = result.find(base);
         SmallPtrSet<DIType *, 8> seen;
         if (local != result.end() && local->second &&
@@ -137,29 +143,44 @@ class PointerSourceDescriptions {
           previousValue->second = nullptr;
       }
     };
-    // Visit caller-local bindings before inline aliases, independent of the
-    // debug record order left by optimization.
-    for (bool inlined : {false, true}) {
-      inlineBindings = inlined;
-      for (Instruction &instruction : instructions(function)) {
+    struct Description {
+      Value *value; DILocalVariable *variable; DIExpression *expression;
+      bool address; DILocation *location;
+    };
+    SmallVector<Description, 32> descriptions;
+    auto describe = [&](Value *value, DILocalVariable *variable, DIExpression *expression,
+                        bool address, DILocation *location) {
+      descriptions.push_back({value, variable, expression, address, location});
+    };
+    for (Instruction &instruction : instructions(function)) {
         if (auto *value = dyn_cast<DbgDeclareInst>(&instruction))
-          bind(value->getAddress(), value->getVariable(), value->getExpression(), true, value->getDebugLoc().get());
+          describe(value->getAddress(), value->getVariable(), value->getExpression(), true, value->getDebugLoc().get());
         else if (auto *value = dyn_cast<DbgAssignIntrinsic>(&instruction)) {
           if (assignedBase(value->getExpression()))
-            bind(value->getAddress(), value->getVariable(), value->getAddressExpression(), true, value->getDebugLoc().get());
+            describe(value->getAddress(), value->getVariable(), value->getAddressExpression(), true, value->getDebugLoc().get());
         } else if (auto *value = dyn_cast<DbgValueInst>(&instruction))
           if (value->getNumVariableLocationOps() == 1)
-            bind(value->getValue(), value->getVariable(), value->getExpression(), false, value->getDebugLoc().get());
+            describe(value->getValue(), value->getVariable(), value->getExpression(), false, value->getDebugLoc().get());
         for (DPValue &value : instruction.getDbgValueRange()) {
           if (value.isDbgAssign()) {
             if (assignedBase(value.getExpression()))
-              bind(value.getAddress(), value.getVariable(), value.getAddressExpression(), true, value.getDebugLoc().get());
+              describe(value.getAddress(), value.getVariable(), value.getAddressExpression(), true, value.getDebugLoc().get());
           }
           else if (value.getNumVariableLocationOps() == 1)
-            bind(value.getVariableLocationOp(0), value.getVariable(), value.getExpression(), value.isDbgDeclare(), value.getDebugLoc().get());
+            describe(value.getVariableLocationOp(0), value.getVariable(), value.getExpression(), value.isDbgDeclare(), value.getDebugLoc().get());
         }
-      }
     }
+    auto depth = [](DILocation *location) {
+      unsigned result = 0;
+      for (; location && location->getInlinedAt(); location = location->getInlinedAt()) ++result;
+      return result;
+    };
+    // Parent activations precede deeper inline views regardless of record order.
+    std::stable_sort(descriptions.begin(), descriptions.end(), [&](const auto &a, const auto &b) {
+      return depth(a.location) < depth(b.location);
+    });
+    for (const auto &item : descriptions)
+      bind(item.value, item.variable, item.expression, item.address, item.location);
     return result;
   }
   static llvm::DIType *pointerField(llvm::DIType *type, uint64_t offset, llvm::ArrayRef<uint64_t> strides,

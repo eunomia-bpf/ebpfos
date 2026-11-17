@@ -1,0 +1,8 @@
+function,object,normal_load_status,verdict_label,first_diagnostic,measured_native_kernel
+percpu_modalloc,object-0_390.o,rejected,trusted,R3 !read_ok,6f62d6e8f
+add_tracer_options,object-0_4449.o,rejected,trusted,R3 !read_ok,6f62d6e8f
+hash_cands,object-0_5942.o,rejected,trusted,R2 !read_ok,6f62d6e8f
+do_mount_setattr,object-0_18201.o,rejected,trusted,R3 !read_ok,6f62d6e8f
+verify_reserved_gdb,object-0_22561.o,rejected,trusted,R4 !read_ok,6f62d6e8f
+__ext4_sb_bread_gfp,object-0_25931.o,rejected,trusted,R5 !read_ok,6f62d6e8f
+posixtimer_get_target,object-0_31401.o,rejected,trusted,R2 !read_ok,6f62d6e8f

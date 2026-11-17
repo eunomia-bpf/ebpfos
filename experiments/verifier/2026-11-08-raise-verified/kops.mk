@@ -20,6 +20,15 @@ kops-unreachable-exit-controls:
 	set -e; fixture_binary=$$($(PYTHON) -m tools.toolchain test-native_set-test_compiler_imports); \
 	  "$$fixture_binary" $(RAW)/kops-unreachable-exit-controls-$(KOPS_RUN)/contracts.btf \
 	  > $(RAW)/kops-unreachable-exit-controls-$(KOPS_RUN)/controls.txt
+.PHONY: kops-source-abi-inventory
+# Exercise the product's full caller context without emitting Source bitcode
+# or starting a guest. Its existing projection diagnostics remain raw evidence.
+kops-source-abi-inventory:
+	mkdir -p $(RAW)/kops-source-abi-inventory-$(KOPS_RUN)
+	$(C)/units --input $(T)/inputs/linked-ir.bc --native-pointer-results --inventory \
+	  --jobs $(JOBS) --out $(RAW)/kops-source-abi-inventory-$(KOPS_RUN) \
+	  > $(RAW)/kops-source-abi-inventory-$(KOPS_RUN)/inventory.txt \
+	  2> $(RAW)/kops-source-abi-inventory-$(KOPS_RUN)/projections.txt
 .PHONY: kops-diagnostic-controls
 kops-diagnostic-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) \

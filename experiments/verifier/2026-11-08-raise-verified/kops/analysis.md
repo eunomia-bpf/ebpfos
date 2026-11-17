@@ -5523,3 +5523,33 @@ exact embedded views, wrong member offset/type, conflicting caller-local views,
 debug-order independence and the existing inline-only fallback. All original
 controls and25 compiler import cases pass. This is host evidence; actual new
 admission remains pending a focused seven-entry load after Native929.
+
+Actual931 completed seven normal-load rows with all seven unchanged register
+refusals and zero new verified entries. All labels remain trusted; R12 remains
+zero. No row is missing, incomplete, infrastructure or over budget. The tools
+refresh took58s and the class732s. Actual main940a9b6b74, Native6f62d6e8f with
+image5014528bytes/mtime_ns1794938872965285383, and15GiB actual budget are
+recorded; PSS12547694592bytes stayed within that budget. Baseline926 used4e83,
+so this comparison also includes the declared Native change.
+
+The full caller inventory reveals why the caller-local prefix repair remains
+insufficient: another caller contains the complete record in one inline frame
+and its list-head view in a deeper inline frame. Both were classified as
+inline fallback and still conflict. The next repair must reconcile actual
+ancestor inline activations, with unrelated or sibling views unresolved.
+Before another guest, the existing product inventory mode will exercise the
+complete Native module and show which source projections actually succeed.
+
+Product inventory932 succeeded on the complete canonical Native module. The
+current seven-entry cohort join shows add_tracer_options now projects its two
+missing pointer inputs; the other six remain unresolved. This is evidence
+that the actual all-caller source context, rather than only the synthetic
+fixture, reaches the repair. It establishes no normal-load admission.
+
+The existing19-mode fixture passed14s, shared tools refreshed50s, and product
+inventory took25s. Actual9GiB budget/PSS2404231168bytes. Raw full inventory
+remains in the store; the seven-row join and projection log are committed.
+The reader had ignored --jobs=16 whenever inventory mode was set. Removing
+that exclusion uses its existing fork/shard implementation; the existing
+inventory fixture now requests two workers. A parallel product inventory
+must retain the actual projection before the focused guest class proceeds.

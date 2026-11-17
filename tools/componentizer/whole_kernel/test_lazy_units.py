@@ -146,7 +146,7 @@ word data_root(word n) { return data_alias[n & 1]; }
                             '-o', work/(source+'.ll')], check=True)
         cases = [('selected', 'source.bc', ['--select-function=helper,root']),
                  ('shard', 'source.bc', ['--shard=1', '--shards=2', '--start=1', '--count=4']),
-                 ('inventory', 'source.bc', ['--inventory']),
+                 ('inventory', 'source.bc', ['--inventory', '--jobs=2']),
                  ('prepare', 'source.bc', ['--prepare']),
                  ('native pointer ABI', 'source.bc', ['--native-pointer-results', '--select-function=helper,root']),
                  ('closure', 'source.bc', ['--select-function=root,recursive', '--direct-call-closure']),
