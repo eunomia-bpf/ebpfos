@@ -2245,3 +2245,22 @@ relaxation, fabricated field bound or new runtime check was added. Current
 paired performance remains fork 1.135946, exec 1.150825 and key-value 1.046170;
 these new correctness jobs supply no replacement timing cohort. Case-study
 runs still stop November 20 at 12:00 UTC. Paper numbers remain frozen.
+
+
+The next source-contract refresh is recorded separately from those retained
+objects. Source 126d3eb07d extends the existing version adapter to accept
+multiple retained packages and optional original-package field facts. Its
+changed inputs inherit only the original functions' field paths through
+original_facts; they never acquire their own newly unchecked accesses as
+original permissions. It reuses the metadata-only native-object description
+pass, per-unit target-operation binding, backend and packager. No kernel,
+verifier, runtime check or additional compilation pipeline is introduced.
+
+Initial job 1332 stops after 42 seconds while importing the shared ELF module:
+another lane's in-progress edit temporarily has inconsistent indentation at
+line 212. It reaches no guest, load or image writer. The file parses at the
+next inspection; its foreign edits are preserved and its owner is notified.
+Dependent 1333 never starts. These setup outcomes remain in the CSV and raw
+steps-m10-four-source-original/perf-m10-input-versions.log. They do not change
+any component's normal-load verdict. Replacement checks consume committed
+shared source; their actual outcomes will be recorded with their own jobs.
