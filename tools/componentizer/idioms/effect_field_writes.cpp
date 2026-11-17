@@ -1816,7 +1816,20 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
         std::set<unsigned> active;
         auto bytes=layout.getTypeStoreSize(type);
         auto field=storedField(image,root,offset,bytes.getFixedValue(),active,false);
-        if(!field){openWriter(true,global.getName(),"initializer","partial_or_unbound_scalar_initializer");return;}
+        if(!field) {
+          // The source representation can contain explicit LLVM padding
+          // elements. Reuse the complete object write partition: an empty
+          // field set names padding only, not a partial field or union.
+          bool overlapsField=false;
+          bool described=ebpfos::writtenObjectFields(image,root,offset,bytes.getFixedValue(),
+              [&](ebpfos::WrittenObjectField){overlapsField=true;});
+          if(described && !overlapsField) {
+            effects<<'@'<<global.getName()<<"\tinitializer\tpadding_initializer\t"
+                   <<root<<'\t'<<offset<<'\t'<<bytes.getFixedValue()<<"\t0\t0\t0\n";
+            return;
+          }
+          openWriter(true,global.getName(),"initializer","partial_or_unbound_scalar_initializer");return;
+        }
         auto &hint=scalarHints[{field->root,field->offset}];++hint.initializers;
         auto *integer=dyn_cast<ConstantInt>(value);
         if(integer)rememberScalarMaximum(hint,integer->getZExtValue(),true);

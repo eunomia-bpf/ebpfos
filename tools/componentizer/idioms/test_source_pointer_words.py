@@ -76,6 +76,10 @@ def constructor_controls(tool, out):
     source = out/'constructors.c'
     source.write_text("""struct __attribute__((aligned(8), btf_decl_tag("bpf:abi-align:8"))) stored { unsigned value; };
 struct stored seed = {7};
+union overlay { unsigned value; void *pointer; };
+union overlay seed_overlay = {.value=7};
+struct bits { unsigned value:3; };
+struct bits seed_bits = {3};
 extern void *allocate(void);
 extern void *allocate_second(void);
 extern struct stored *alternate;
@@ -127,6 +131,9 @@ struct stored *made_joined(unsigned n, unsigned choose) {
     anchor = out/'types.c'
     anchor.write_text('struct __attribute__((aligned(8), btf_decl_tag("bpf:abi-align:8"))) stored { unsigned value; };\n'
                       'struct stored seed = {7};\n'
+                      'union overlay { unsigned value; void *pointer; };\n'
+                      'union overlay seed_overlay = {.value=7};\n'
+                      'struct bits { unsigned value:3; };\nstruct bits seed_bits = {3};\n'
                       'void type_anchor(struct stored *p) { p->value=0; }\n')
     run([*common, '-c', anchor, '-o', image], out/'btf.log',
         record=out/'commands.json', label='constructor-types')
@@ -173,6 +180,12 @@ struct stored *made_joined(unsigned n, unsigned choose) {
                    for row in unknown_writers), unknown_writers
     assert any(row['function']=='@seed' and row['maximum']=='7' and
                row['evidence']=='integer_initializer' for row in bounds), bounds
+    for name in ['seed_overlay', 'seed_bits']:
+        assert any(row['function']==name and row['reason']=='partial_or_unbound_scalar_initializer'
+                   for row in unknown_writers), (name, unknown_writers)
+    effects = list(csv.DictReader((out/'effects.tsv').open(), delimiter='\t'))
+    assert sum(int(row['bytes']) for row in effects if row['function']=='@seed' and
+               row['effect']=='padding_initializer')==4, effects
     assert unit.read_bytes() == before
     unknown_source, unknown_unit = out/'unknown-role.c', out/'unknown-role.bc'
     unknown_source.write_text(source.read_text().replace('bpf:abi-align:8', 'unknown:record-role'))
