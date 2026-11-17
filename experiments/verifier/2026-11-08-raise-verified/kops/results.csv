@@ -354,3 +354,4 @@ c6acd9425_source,will-902,hidden_result_parameter_host_revised,,,,,,,20,PASShost
 c6acd9425_owner891,will-904,remaining_register_hidden_result_abi,34,,3,31,0,0,409,0budget0missing;26remainingregister;4offset1pointer;Nativeunchanged;12GiBactualPSS1370353664
 c6acd9425_source,will-905,incoming_parameter_host_initial,,,,,,,18,FAILfixturecallmissingdbglocation;notguest
 c6acd9425_source,will-906,incoming_parameter_host_location,,,,,,,14,PASShostexactcallerfieldtypes/sourceABI/bodyandcallidentities/idempotence;unknowninputunresolved;8GiBPSS443655168;notguestgain
+c6acd9425_owner891,will-907,remaining_register_caller_source,26,,0,26,0,0,1490,0budget0missing;26unchangedregisterrefusals;0gain;12GiBactualPSS12556874752;no repeatwithoutnew cause
