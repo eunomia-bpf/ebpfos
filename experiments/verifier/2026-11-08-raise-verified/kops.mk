@@ -14,6 +14,12 @@ kops-ranking:
 kops-host-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) \
 	  tools/eval/test_measure.py::Measurement::test_original_definitions_exclude_aliases_and_generated_helpers
+.PHONY: kops-unreachable-exit-controls
+kops-unreachable-exit-controls:
+	mkdir -p $(RAW)/kops-unreachable-exit-controls-$(KOPS_RUN)
+	set -e; fixture_binary=$$($(PYTHON) -m tools.toolchain test-native_set-test_compiler_imports); \
+	  "$$fixture_binary" $(RAW)/kops-unreachable-exit-controls-$(KOPS_RUN)/contracts.btf \
+	  > $(RAW)/kops-unreachable-exit-controls-$(KOPS_RUN)/controls.txt
 .PHONY: kops-diagnostic-controls
 kops-diagnostic-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) \

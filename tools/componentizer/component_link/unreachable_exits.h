@@ -59,9 +59,11 @@ inline unsigned materializeUnreachableExits(llvm::Module &module) {
   std::optional<ebpfos::native_set::List> registry;
   if(const char *path=std::getenv("EBPFOS_NATIVE_SET"))registry=ebpfos::native_set::read(path);
   SmallPtrSet<Function *,8> protectedFunctions;
-  // A real terminal has no successor in the verifier. Preserve it, including
-  // through compiled forwarders. Missing registration information and opaque
-  // no-return operations stay unresolved rather than acquiring an exit.
+  SmallPtrSet<BasicBlock *,8> protectedBlocks;
+  // A real terminal has no successor in the verifier. Preserve its block,
+  // including call sites of compiled forwarders. Sibling branches may still
+  // have ordinary source-unreachable continuations. Missing registration
+  // information and opaque no-return operations stay unresolved.
   for(Function &function:module)for(BasicBlock &block:function) {
     if(!isa<UnreachableInst>(block.getTerminator()))continue;
     for(Instruction &instruction:block)if(auto *call=dyn_cast<CallBase>(&instruction)) {
@@ -74,7 +76,10 @@ inline unsigned materializeUnreachableExits(llvm::Module &module) {
       } else if(!callee || callee->isIntrinsic()) {
         protect |= call->doesNotReturn();
       }
-      if(protect)protectedFunctions.insert(&function);
+      if(protect) {
+        protectedBlocks.insert(&block);
+        protectedFunctions.insert(&function);
+      }
     }
   }
   bool changed=true;
@@ -83,21 +88,24 @@ inline unsigned materializeUnreachableExits(llvm::Module &module) {
     for(Function &function:module)for(Instruction &instruction:instructions(function))
       if(auto *call=dyn_cast<CallBase>(&instruction)) {
         auto *callee=dyn_cast<Function>(call->getCalledOperand()->stripPointerCasts());
-        if(callee && protectedFunctions.contains(callee))
+        if(callee && protectedFunctions.contains(callee)) {
+          protectedBlocks.insert(instruction.getParent());
           changed |= protectedFunctions.insert(&function).second;
+        }
       }
   }
   SmallVector<UnreachableInst *,8> ends;
   SmallPtrSet<Function *,8> relaxed;
   SmallVector<CallBase *,8> calls;
   for(Function &function:module) {
-    if(protectedFunctions.contains(&function))continue;
     Type *result=function.getReturnType();
-    if(!result->isVoidTy() && (!result->isIntegerTy() ||
-        result->getIntegerBitWidth()>64))continue;
+    if(!result->isVoidTy() && !result->isPointerTy() &&
+        (!result->isIntegerTy() || result->getIntegerBitWidth()>64))continue;
     for(BasicBlock &block:function) {
       auto *end=dyn_cast<UnreachableInst>(block.getTerminator());
-      if(!end || block.isEHPad())continue;
+      // A terminal on one branch does not protect unrelated unreachable
+      // source paths. Keep the terminal and its forwarder call sites intact.
+      if(!end || block.isEHPad() || protectedBlocks.contains(&block))continue;
       ends.push_back(end);relaxed.insert(&function);
       for(Instruction &instruction:block)
         if(auto *call=dyn_cast<CallBase>(&instruction);call && call->doesNotReturn()) {
@@ -119,7 +127,7 @@ inline unsigned materializeUnreachableExits(llvm::Module &module) {
     IRBuilder<> builder(end);builder.SetCurrentDebugLocation(end->getDebugLoc());
     Type *result=end->getFunction()->getReturnType();
     if(result->isVoidTy())builder.CreateRetVoid();
-    else builder.CreateRet(ConstantInt::get(result,0));
+    else builder.CreateRet(Constant::getNullValue(result));
     end->eraseFromParent();
   }
   return ends.size();

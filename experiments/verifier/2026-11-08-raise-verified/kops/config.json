@@ -264,6 +264,26 @@
       882,
       883
     ],
-    "scope": "entry-program cohorts; VERIFIED publishes definition counts with the common measurement command"
+    "scope": "entry-program cohorts; VERIFIED publishes definition counts with the common measurement command",
+    "current_register_collection_job": 885,
+    "historical_1770_collection_job": 886,
+    "historical_145_r12_collection_job": 887,
+    "current_register_collection_output": "raw/kops-definition-subset-current-register-census873-20261117",
+    "historical_1770_collection_output": "raw/kops-definition-subset-historical-register1770-census873-20261117",
+    "historical_145_r12_collection_output": "raw/kops-definition-subset-historical-r12-145-census873-20261117",
+    "current_native_mtime_ns": 1794866885967756724,
+    "collection_jobs_source": "ebfd00d8b8",
+    "unreachable_return_class": "register_initialization: R0 !read_ok",
+    "unreachable_return_rule": "materialize ordinary unreachable scalar/pointer exits by block; preserve actual terminals and live returns",
+    "reprepare_only_after_jobs": [
+      873,
+      881,
+      882,
+      883,
+      885,
+      886,
+      887
+    ],
+    "native_rebuild_required": false
   }
 }

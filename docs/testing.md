@@ -367,6 +367,12 @@ consumers and committed experiment configuration when preparing a replay.
 Historical per-mode load/refusal counts remain in the experiment analyses and
 Git history.
 
+The existing `native_set/test_compiler_imports.cpp` fixture also checks that
+ordinary unreachable pointer-return paths acquire a null return while live
+returns and terminal KOperation branches stay intact. Its focused queued
+entry is `kops-unreachable-exit-controls`; the existing packaging test still
+runs the same fixture. This adds no pytest node.
+
 The focused KOperation register adapter control is `kops-register-observations`
 in `experiments/verifier/2026-11-08-raise-verified/kops.mk`. It uses the existing
 KVM operation observer to compare processor MOVs with the pinned kprog C

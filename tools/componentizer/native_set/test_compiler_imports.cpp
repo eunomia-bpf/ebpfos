@@ -4,14 +4,60 @@
 #include "kernel_symbol_addresses.h"
 #include "../btf/btf_debug_types.h"
 #include "../whole_kernel/fixed_arity_calls.h"
+#include "../component_link/unreachable_exits.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Verifier.h"
 #include <fstream>
 #include <iostream>
 using namespace llvm;
 using namespace ebpfos;
+static void unreachablePointerReturn() {
+  LLVMContext context;
+  Module module("unreachable-pointer-return",context);
+  IRBuilder<> builder(context);
+  auto *forwarder=Function::Create(FunctionType::get(builder.getVoidTy(),false),
+      GlobalValue::InternalLinkage,"forwarder",module);
+  forwarder->addFnAttr(Attribute::NoReturn);
+  builder.SetInsertPoint(BasicBlock::Create(context,"entry",forwarder));
+  builder.CreateUnreachable();
+  auto *operation=Function::Create(FunctionType::get(builder.getVoidTy(),false),
+      GlobalValue::ExternalLinkage,"operation",module);
+  operation->addFnAttr(Attribute::NoReturn);
+  auto *root=Function::Create(FunctionType::get(builder.getPtrTy(),
+      {builder.getInt32Ty(),builder.getPtrTy()},false),
+      GlobalValue::ExternalLinkage,"pointer_result",module);
+  auto *entry=BasicBlock::Create(context,"entry",root);
+  auto *live=BasicBlock::Create(context,"live",root);
+  auto *ordinary=BasicBlock::Create(context,"ordinary",root);
+  auto *terminal=BasicBlock::Create(context,"terminal",root);
+  builder.SetInsertPoint(entry);
+  auto *choice=builder.CreateSwitch(root->getArg(0),live,2);
+  choice->addCase(builder.getInt32(1),ordinary);
+  choice->addCase(builder.getInt32(2),terminal);
+  builder.SetInsertPoint(live);
+  auto *retained=builder.CreateRet(root->getArg(1));
+  builder.SetInsertPoint(ordinary);
+  auto *call=builder.CreateCall(forwarder);
+  builder.CreateUnreachable();
+  builder.SetInsertPoint(terminal);
+  auto *stop=builder.CreateCall(operation);
+  stop->addFnAttr(Attribute::get(context,"ebpfos.koperation.func","1"));
+  builder.CreateUnreachable();
+  assert(!verifyModule(module,&errs()));
+  assert(component_link::materializeUnreachableExits(module)==2);
+  assert(live->getTerminator()==retained && retained->getReturnValue()==root->getArg(1));
+  auto *completed=dyn_cast<ReturnInst>(ordinary->getTerminator());
+  assert(completed && isa<ConstantPointerNull>(completed->getReturnValue()));
+  assert(isa<ReturnInst>(forwarder->getEntryBlock().getTerminator()));
+  assert(!call->doesNotReturn() && stop->doesNotReturn());
+  assert(isa<UnreachableInst>(terminal->getTerminator()));
+  assert(!component_link::materializeUnreachableExits(module));
+  assert(!verifyModule(module,&errs()));
+  std::cout<<"unreachable_pointer_return,1\n";
+}
 int main(int argc,char **argv) {
   if(argc!=2)return 2;
+  unreachablePointerReturn();
   auto *native=btf__new_empty();
   btf__set_pointer_size(native,8);
   int word=btf__add_int(native,"unsigned long",8,0);
