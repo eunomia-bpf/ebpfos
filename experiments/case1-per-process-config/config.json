@@ -31,7 +31,11 @@
       "value": 1,
       "machine_default": 0
     },
-    "needs": "a build with a userspace-reachable check; recorded in plan.md, blocked on the freeze",
-    "claim": "a warning raised by the selected process ends that boot while the peer's identical warning only logs"
+    "fold": "verified: the two bodies differ at the check_panic_on_warn definition (icmp eq i32 1, 0), so the fold changes the decision",
+    "claim": "a warning raised by the selected process ends that boot while the peer's identical warning only logs",
+    "blocker": "panic_on_warn, CONFIG_BUG and the fold are all in place on this image; what it lacks is a warning a userspace task can raise on demand. Every candidate checked needs a kernel-internal misuse: MUTEX_WARN_ON(lock->magic != lock) needs a corrupted mutex (kernel/locking/mutex.c:159, inside CONFIG_DEBUG_MUTEXES); dcache.c:881 needs a dentry refcount bug; the scheduler's WARN_ON_ONCEs are not userspace-controlled. So the arm needs either a configuration whose check a missable syscall reaches (CONFIG_DEBUG_LIST via a crafted list operation, CONFIG_DEBUG_ATOMIC_SLEEP via a sleeping call in atomic context through a device the guest can open) or one line of test-only code in the image. Neither is a case-study change and both need the config window.",
+    "fragment": "experiments/case1-per-process-config/debug-arm.config",
+    "build": "make -f tools/aot/tree.mk T=<tree> RUNG=04-isolation EXTRA_CONFIG=experiments/case1-per-process-config/debug-arm.config config",
+    "note": "the switch rewrites kernel.config, so it runs in a window the other image users agree to, and RUNG=04-isolation without the fragment restores the case-study image"
   }
 }
