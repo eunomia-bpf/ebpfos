@@ -7,17 +7,18 @@
 #include <vector>
 int main(int argc,char **argv)
 {
- if(argc!=4)return 2;
+ if(argc!=4 && argc!=6)return 2;
  puts("cpu,comparisons,errors,tier,static_fallbacks");
- for(unsigned cpu=0;cpu<2;++cpu) {
-  auto *object=bpf_object__open_file(argv[cpu+1],nullptr);
+ for(unsigned arm=0;arm<unsigned(argc-2);++arm) {
+  std::string label=(arm<2?"v":"direct-v")+std::to_string(3+arm%2);
+  auto *object=bpf_object__open_file(argv[arm+1],nullptr);
   if(libbpf_get_error(object))return 3;
   auto *program=bpf_object__find_program_by_name(object,"bit_counts");
   if(!program)return 4;
   std::vector<char> log(8<<20);
   bpf_program__set_log_buf(program,log.data(),log.size());bpf_program__set_log_level(program,2);
   int rc=bpf_object__load(object);
-  auto *file=fopen((std::string(argv[3])+"/v"+std::to_string(cpu+3)+".verifier").c_str(),"w");
+  auto *file=fopen((std::string(argv[argc-1])+"/"+label+".verifier").c_str(),"w");
   if(!file)return 5;fputs(log.data(),file);fclose(file);if(rc)return 6;
   unsigned errors=0;unsigned long random=0xd1b54a32d192ed03UL;
   for(unsigned i=0;i<4096;++i) {
@@ -32,7 +33,7 @@ int main(int argc,char **argv)
    if(bpf_prog_test_run_opts(bpf_program__fd(program),&opts)||opts.retval)return 7;
    for(unsigned n=0;n<16;++n)errors+=actual.counts[n]!=expected[n];
   }
-  printf("v%u,4096,%u,ordinary,0\n",cpu+3,errors);
+  printf("%s,4096,%u,ordinary,0\n",label.c_str(),errors);
   bpf_object__close(object);if(errors)return 8;
  }
  return 0;

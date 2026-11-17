@@ -19,6 +19,8 @@ def test_bit_counts_guest(guest_arguments):
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ['work', 'out', 'image', 'codegen']:
         parser.add_argument('--' + name, type=Path, required=True)
+    parser.add_argument('--direct-signed-ir', action='store_true',
+                        help='also compare original signed arithmetic with the source fallback')
     parser.add_argument('--before', type=Path)
     parser.add_argument('--units', type=Path)
     args = parser.parse_args(guest_arguments)
@@ -135,21 +137,37 @@ __attribute__((noinline)) unsigned long percpu(void) {
         out/('runtime-prepare'+'.log.gz'), label='runtime-prepare')
     for cpu in ['v3', 'v4']:
         run([args.codegen.resolve(), '-mcpu=' + cpu, '-stack-size-section', work / 'runtime-program.bc', '-o', work / (cpu + '.o')], out / ('codegen-' + cpu + '.log.gz'), label='codegen-' + cpu)
+    labels = ['v3', 'v4']
+    if args.direct_signed_ir:
+        # Preserve the original C signed quotients, without the x86 Source
+        # pass's absolute-value rewrite. This is a target arithmetic control,
+        # not a change to the production Source lowering or its v3 fallback.
+        run([*flags, '-target', 'bpf', '-emit-llvm', '-c', here/'bit_count_fixture.c',
+             '-o', work/'direct-source.bc'], out/'direct-source.log.gz', label='direct-source')
+        run(['llvm-link-18', work/'direct-source.bc', work/'entry.bc',
+             '-o', work/'direct-program.bc'], out/'direct-link.log.gz', label='direct-link')
+        for cpu in ['v3', 'v4']:
+            label = 'direct-'+cpu
+            run([args.codegen.resolve(), '-mcpu='+cpu, '-stack-size-section',
+                 work/'direct-program.bc', '-o', work/(label+'.o')],
+                out/(label+'.log.gz'), label=label)
+            labels.append(label)
     run([*flags, '-c', here / 'bit_count_fixture.c', '-o', work / 'native.o'], out / ('native' + '.log.gz'), label='native')
     run(['clang++-18', '-O2', '-static', toolchain.path('guest-tools-componentizer-whole_kernel-bit_count_driver.o'), work / 'native.o', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'], out / ('driver' + '.log.gz'), label='driver')
     guest(work / 'guest', out, args.image.resolve(),
-        {'driver': work / 'driver', 'v3.o': work / 'v3.o', 'v4.o': work / 'v4.o'},
-        '/driver /v3.o /v4.o /output > /output/results.csv 2> /output/stderr\necho $? >/output/rc\n',
+        {'driver': work / 'driver', **{label+'.o':work/(label+'.o') for label in labels}},
+        '/driver '+' '.join('/'+label+'.o' for label in labels)+
+        ' /output > /output/results.csv 2> /output/stderr\necho $? >/output/rc\n',
         'bit-counts', memory_mib=1024, timeout_seconds=180)
     raw = out / 'bit-counts'
     assert gzip.decompress((raw / 'rc.gz').read_bytes()).strip() == b'0'
     rows = list(csv.DictReader(io.StringIO(gzip.decompress((raw / 'results.csv.gz').read_bytes()).decode())))
-    assert len(rows) == 2 and all(r['comparisons'] == '4096' and r['errors'] == '0' for r in rows)
+    assert len(rows) == len(labels) and all(r['comparisons'] == '4096' and r['errors'] == '0' for r in rows)
     functions = ['clz32_zero', 'ctz32_zero', 'clz64_zero', 'ctz64_zero',
                  'clz32_nonzero', 'ctz32_nonzero', 'clz64_nonzero', 'ctz64_nonzero', 'pop32', 'pop64',
                  'div32_5', 'div32_7', 'div32_high', 'sdiv32_5', 'sdiv32_neg7', 'rem32_5']
-    for cpu in ['v3', 'v4']:
-        log = gzip.decompress((raw / (cpu + '.verifier.gz')).read_bytes()).decode()
+    for label in labels:
+        log = gzip.decompress((raw / (label + '.verifier.gz')).read_bytes()).decode()
         for name in functions:
             assert log.count('Validating ' + name + '()') == 1
             assert "('" + name + "') is safe for any args that match its prototype" in log

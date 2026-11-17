@@ -2,6 +2,7 @@
   "tools/componentizer/whole_kernel": [
     "--work", "/workspaces/store/trees/edit-loop-native/inputs/bit-count-control",
     "--image", "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
-    "--codegen", "/workspaces/store/trees/edit-loop-native/compiler/bpf-codegen"
+    "--codegen", "/workspaces/store/trees/edit-loop-native/compiler/bpf-codegen",
+    "--direct-signed-ir"
   ]
 }
