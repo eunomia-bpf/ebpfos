@@ -67,7 +67,7 @@ def plans(tree, count, loads=None, tier=None):
     for name in order:
         fields = by_name[name].split('\t')
         result.append((by_name[name], {n: known[n] for n in (fields[0], fields[4]) if n != '-'}))
-        if len(result) == count:
+        if count and len(result) == count:
             break
     return result
 
@@ -113,7 +113,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--raw', type=Path, required=True)
-    parser.add_argument('--objects', type=int, default=8)
+    parser.add_argument('--objects', type=int, default=8,
+                        help='plans taken from the batch (0 takes all of it)')
     parser.add_argument('--kept', type=int, default=8, help='plans loaded by one loader afterwards (0 skips)')
     parser.add_argument('--image', default='aot', choices=('aot', 'native'))
     parser.add_argument('--memory-mib', type=int, default=6144)
