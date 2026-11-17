@@ -142,7 +142,11 @@
     "register_mov_byte_model_job": 877,
     "register_mov_byte_model_source": "c7c7a1c618",
     "register_mov_byte_model_output": "raw/kops-call-model-register-mov-byte-model-20261117",
-    "register_mov_byte_model_status": "failed resource allocation; proof result pending"
+    "register_mov_byte_model_status": "failed resource allocation; proof result pending",
+    "register_mov_byte_reduce_model_job": 878,
+    "register_mov_byte_reduce_model_source": "70455867e6",
+    "register_mov_byte_reduce_model_output": "raw/kops-call-model-register-mov-byte-reduce-model-20261117",
+    "register_mov_byte_reduce_model_status": "queued; same theorem statements"
   },
   "source_register_contracts": {
     "kernel": "a7f4337b7",
