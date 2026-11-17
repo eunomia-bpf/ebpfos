@@ -95,11 +95,15 @@ int main(int argc,char **argv){
 '''
 
 # Each arm: what the image holds, and what a rule binds.
+# `machine` is the value the boot gives every process through the machine-wide
+# setting; `None` keeps the image's own 4096. The bound arm's body carries 0
+# regardless, so `process-on` asks for a low mapping with the machine value
+# refusing it.
 ARMS = {
-    'machine-off': dict(bind=None),      # the image's own value, as Linux gives it
-    'machine-on': dict(bind=None),       # the other machine-wide value, for the controls
-    'process-on': dict(bind='process'),  # the image's value, with the bound body on one tree
-    'process-on-cgroup': dict(bind='cgroup'),
+    'machine-off': dict(bind=None, machine=None),
+    'machine-on': dict(bind=None, machine=0),
+    'process-on': dict(bind='process', machine=None),
+    'process-on-cgroup': dict(bind='cgroup', machine=None),
 }
 
 SETUP = '\n'.join([
@@ -151,7 +155,13 @@ def launch(arm):
     cgroup before exec, as the loader already does.
     """
     bind = ARMS[arm]['bind']
-    peer = '/workload peer > /output/peer.csv 2> /output/peer.stderr\n'
+    machine = ARMS[arm]['machine']
+    setting = ('' if machine is None else
+               'echo ' + str(machine) + ' > /proc/sys/vm/mmap_min_addr\n')
+    # Every arm records what the kernel reports, so a reader never has to
+    # infer the machine value from the arm's name.
+    readback = '/bin/busybox cat /proc/sys/vm/mmap_min_addr > /output/mmap-min-addr\n'
+    peer = setting + readback + '/workload peer > /output/peer.csv 2> /output/peer.stderr\n'
     if not bind:
         selected = ('/workload selected > /output/selected.csv '
                     '2> /output/selected.stderr\necho $? > /output/selected.rc\n')
@@ -193,7 +203,8 @@ def read_worker(folder, worker):
 def read_boot(folder):
     run = folder/'run'/'case1'
     row = dict(arm=folder.parent.name, boot=folder.name)
-    for name in ('publication.json', 'publication.rc', 'selected.rc'):
+    for name in ('publication.json', 'publication.rc', 'selected.rc',
+                 'mmap-min-addr'):
         path = run/(name+'.gz')
         row[name.replace('.', '_')] = (gzip.decompress(path.read_bytes()).decode().strip()
                                        if path.is_file() else '')
