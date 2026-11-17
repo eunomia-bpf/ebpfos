@@ -163,10 +163,8 @@ def capture_native_sources(work, output, namespace_tool, *, optimizer_inputs=Non
                 _refresh(produced.with_suffix('.bc'), original_input)
                 _refresh(produced.with_suffix('.opt.yaml'), remarks)
                 observed.update(input=str(original_input), remarks=str(remarks))
-                # Native objects and required optimizer inputs are retained.
-                # Preprocessed text and generated assembly are only scratch.
-                for suffix in ('.i', '.s'):
-                    produced.with_suffix(suffix).unlink(missing_ok=True)
+                # Retain preprocessing and assembly products too. Source
+                # capture does not delete outputs from the shared build.
             if magic in (b'BC\xc0\xde', b'\xde\xc0\x17\x0b'):
                 return  # this optimized input is in the full-LTO module
             original = output/relative.with_suffix('.source.bc')
