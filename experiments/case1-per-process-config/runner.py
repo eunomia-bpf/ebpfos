@@ -205,10 +205,12 @@ def read_boot(folder):
     run = folder/'run'/'case1'
     row = dict(arm=folder.parent.name, boot=folder.name)
     for name in ('publication.json', 'publication.rc', 'selected.rc',
-                 'mmap-min-addr'):
+                 'mmap-min-addr', 'launch.rc'):
         path = run/(name+'.gz')
-        row[name.replace('.', '_')] = (gzip.decompress(path.read_bytes()).decode().strip()
-                                       if path.is_file() else '')
+        # One key form for both separators, so a reader names a column once.
+        row[name.replace('.', '_').replace('-', '_')] = (
+            gzip.decompress(path.read_bytes()).decode().strip()
+            if path.is_file() else '')
     for worker in ('peer', 'selected'):
         worker_row = read_worker(run, worker)
         row[worker+'_status'] = worker_row.pop('status')
