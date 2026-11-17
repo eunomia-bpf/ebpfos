@@ -532,9 +532,12 @@ def debug(tree, raw):
             break
         names += lost
     chain = raw/'debug-on.chain.bc'
+    # `--share-data` turns the body's own comparator definition into a bare
+    # declaration, which the loader then refuses; without it the chain keeps
+    # every definition the reachable set had (3,962 here) and still holds the
+    # check.
     command(raw, 'chain', [tree/'compiler/version-object', reachable, chain, '',
-                           '--share-data', '--inline-chain='+arm['root'],
-                           '--extract-chain'])
+                           '--inline-chain='+arm['root'], '--extract-chain'])
     checked = chain
     out = tree/'inputs/usecases/case1/debug-on'
     entries = compile_proposal(tree, None, [arm['root']], out, bitcode=checked,
