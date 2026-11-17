@@ -1,8 +1,9 @@
-/* An agent-authored filemap_get_entry whose frame exceeds the stack limit.
+/* An agent-authored filemap_get_entry whose frame exceeds the stack the
+ * verifier grants.
  *
- * Injected memory error, in the class the verifier states it checks: the
- * body's own frame plus a 448-byte array is more stack than the verifier
- * allows, which it refuses at load time.
+ * Injected memory error, in the class the verifier states it checks: with
+ * CONFIG_BPF_STACK_SHIFT = 13 the budget is 8 KiB, and this body's own frame
+ * plus an 8,704-byte array is more than that.
  */
 
 /* An agent-authored variant of filemap_get_entry, for one process's scope.
@@ -31,12 +32,17 @@ repeat:
 	if (xas_retry(&xas, folio))
 		goto repeat;
 	if (!folio || xa_is_value(folio)) {
-		/* Injected frame growth: a local array the body's own frame can not
-		 * hold beside its other locals, so the sized frame exceeds the stack.
-		 * `index` chooses the slot, and the sum is consumed below. */
-		unsigned char pad[448];
-		pad[index & 447] = 1;
-		volatile unsigned long touch = pad[0] + pad[255] + pad[447];
+		/* Injected frame growth: a local array larger than the configu-
+		 * red 8 KiB frame (CONFIG_BPF_STACK_SHIFT = 13), so the frame the
+		 * verifier sizes exceeds the stack it grants. */
+		unsigned char pad[8704];
+		unsigned long i, sum = 0;
+
+		for (i = 0; i < sizeof(pad); i += 512)
+			pad[i] = (unsigned char)i;
+		for (i = 0; i < sizeof(pad); i += 512)
+			sum += pad[i];
+		volatile unsigned long touch = sum;
 
 		(void)touch;
 		goto out;

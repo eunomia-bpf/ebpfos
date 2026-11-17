@@ -1,7 +1,9 @@
-/* An agent-authored filemap_get_entry that reads an uninitialised frame slot.
+/* An agent-authored filemap_get_entry that reads a slot written on one branch.
  *
- * Injected memory error, in the class the verifier states it checks: a stack
- * slot read before any store, which the stock verifier refuses at load time.
+ * Injected memory error, in the class the verifier states it checks: `mark`
+ * is stored only where the entry passes the value test, and read through its
+ * own address on the path that does not store. The stock verifier refuses a
+ * stack read of a slot not written on every path that reaches it.
  */
 
 /* An agent-authored variant of filemap_get_entry, for one process's scope.
@@ -29,16 +31,18 @@ repeat:
 	folio = xas_load(&xas);
 	if (xas_retry(&xas, folio))
 		goto repeat;
-	if (!folio || xa_is_value(folio)) {
-		/* Injected memory error, class: uninitialised frame read. `pad` is
-		 * read with nothing between the read and the declaration, so the
-		 * slot the read addresses was never written on this path. */
-		unsigned long pad;
-		volatile unsigned long leak = pad;
+	/* Injected memory error, class: uninitialised frame read. The value is
+	 * taken from the slot's stack address, not from a copy, so nothing in
+	 * the value proves it; the slot is written only on the branch below.
+	 * The read sits before the branch, so the path that does not store
+	 * still reads it. */
+	unsigned long mark;
+	volatile unsigned long *slot = &mark;
 
-		(void)leak;
+	if (folio && xa_is_value(folio))
+		*slot = (unsigned long)folio;
+	if (!folio || xa_is_value(folio) || *slot == 0)
 		goto out;
-	}
 
 	/* The agent's own change: confirm the entry once, before the reference,
 	 * instead of after it. The image takes the reference and then reloads to
