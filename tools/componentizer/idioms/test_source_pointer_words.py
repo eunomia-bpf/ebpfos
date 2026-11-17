@@ -187,6 +187,9 @@ struct stored *made_joined(unsigned n, unsigned choose) {
     effects = list(csv.DictReader((out/'effects.tsv').open(), delimiter='\t'))
     assert sum(int(row['bytes']) for row in effects if row['function']=='@seed' and
                row['effect']=='padding_initializer')==4, effects
+    assert any(row['function']=='@seed_bits' and row['effect']=='unresolved_scalar_initializer'
+               and row['phase_obligation']=='1' and row['read_promotion']=='0'
+               for row in effects), effects
     assert unit.read_bytes() == before
     unknown_source, unknown_unit = out/'unknown-role.c', out/'unknown-role.bc'
     unknown_source.write_text(source.read_text().replace('bpf:abi-align:8', 'unknown:record-role'))

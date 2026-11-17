@@ -1828,6 +1828,8 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
                    <<root<<'\t'<<offset<<'\t'<<bytes.getFixedValue()<<"\t0\t0\t0\n";
             return;
           }
+          effects<<'@'<<global.getName()<<"\tinitializer\tunresolved_scalar_initializer\t"
+                 <<root<<'\t'<<offset<<'\t'<<bytes.getFixedValue()<<"\t0\t1\t0\n";
           openWriter(true,global.getName(),"initializer","partial_or_unbound_scalar_initializer");return;
         }
         auto &hint=scalarHints[{field->root,field->offset}];++hint.initializers;
