@@ -1,0 +1,52 @@
+--- a/kprog/tv/NativeLinkRelocation.lean
++++ b/kprog/tv/NativeLinkRelocation.lean
+@@ -563,8 +563,7 @@
+   rcases dstCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+   all_goals have srcCases : src=0 ∨ src=1 ∨ src=2 ∨ src=3 ∨ src=4 ∨ src=5 ∨ src=6 ∨ src=7 ∨ src=8 ∨ src=9 ∨ src=10 ∨ src=11 ∨ src=12 ∨ src=13 ∨ src=14 ∨ src=15 := by omega
+   all_goals rcases srcCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+-  all_goals unfold encode rex modrm
+-  all_goals canonical_x86_decode
++  all_goals rfl
+ 
+ set_option maxHeartbeats 12000000 in
+ theorem decode_w16 (s : X86.State) (dst src : X86.Register) :
+@@ -577,8 +576,7 @@
+   rcases dstCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+   all_goals have srcCases : src=0 ∨ src=1 ∨ src=2 ∨ src=3 ∨ src=4 ∨ src=5 ∨ src=6 ∨ src=7 ∨ src=8 ∨ src=9 ∨ src=10 ∨ src=11 ∨ src=12 ∨ src=13 ∨ src=14 ∨ src=15 := by omega
+   all_goals rcases srcCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+-  all_goals unfold encode rex modrm
+-  all_goals canonical_x86_decode
++  all_goals rfl
+ 
+ set_option maxHeartbeats 12000000 in
+ theorem decode_w32 (s : X86.State) (dst src : X86.Register) :
+@@ -591,8 +589,7 @@
+   rcases dstCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+   all_goals have srcCases : src=0 ∨ src=1 ∨ src=2 ∨ src=3 ∨ src=4 ∨ src=5 ∨ src=6 ∨ src=7 ∨ src=8 ∨ src=9 ∨ src=10 ∨ src=11 ∨ src=12 ∨ src=13 ∨ src=14 ∨ src=15 := by omega
+   all_goals rcases srcCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+-  all_goals unfold encode rex modrm
+-  all_goals canonical_x86_decode
++  all_goals rfl
+ 
+ set_option maxHeartbeats 12000000 in
+ theorem decode_w64 (s : X86.State) (dst src : X86.Register) :
+@@ -605,8 +602,7 @@
+   rcases dstCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+   all_goals have srcCases : src=0 ∨ src=1 ∨ src=2 ∨ src=3 ∨ src=4 ∨ src=5 ∨ src=6 ∨ src=7 ∨ src=8 ∨ src=9 ∨ src=10 ∨ src=11 ∨ src=12 ∨ src=13 ∨ src=14 ∨ src=15 := by omega
+   all_goals rcases srcCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+-  all_goals unfold encode rex modrm
+-  all_goals canonical_x86_decode
++  all_goals rfl
+ 
+ theorem decode_low (s : X86.State) (width : ScalarWidth) (dst src : X86.Register) :
+     X86.decode (encode width dst src) s =
+@@ -636,8 +632,7 @@
+   rcases dstCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+   all_goals have srcCases : src=0 ∨ src=1 ∨ src=2 ∨ src=3 ∨ src=4 ∨ src=5 ∨ src=6 ∨ src=7 := by omega
+   all_goals rcases srcCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+-  all_goals unfold legacyEncode legacySlice
+-  all_goals canonical_x86_decode
++  all_goals rfl
+ 
+ /-- Compose actual byte decoding with the existing coherent numeric-entry
+ MOV theorem. The entire public architectural state and empty ordered trace

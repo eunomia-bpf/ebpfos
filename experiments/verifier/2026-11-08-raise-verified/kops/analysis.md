@@ -4913,3 +4913,23 @@ semantic definition labels stay trusted. Full raw compiler sources/objects,
 commands and guest logs remain in each run directory; receipts, normal-load
 program tables and worker CSVs are published. Native/prepared and census
 settings stay fixed throughout.
+
+### 2026-11-17: register MOV byte decoding and numeric entry composition
+
+Question: do the processor fixture's actual register-MOV encodings decode
+through the single canonical x86 decoder to the instruction used in the
+existing coherent numeric-register MOV theorem? Setup: tracked15th patch
+on pinned kprog1c76020b9c6a12b4fd6a5e4fa75ef23ebf34d722, existing shared formal
+build, no Native/prepared/image writer. The theorem quantifies all16x16
+register pairs at8/16/32/64bits and8x8 legacy byte codes including high bytes;
+the composed result retains the full architectural frame and empty ISA trace.
+It supplies no concrete C/BPF entry, private/helper or authority certificate.
+
+877 aborts with std::bad_alloc: 49 dependency modules retained, updated
+NativeLinkRelocation failed209.085s, pipeline210s. Actual7 GiB from8 declared,
+sampled PSS5628750848, aggregate-excess flag false. No completed proof or
+axiom result is claimed. The tactic expanded the general decoder simplifier
+for1088 concrete byte cases. The next tracked patch keeps every statement
+and case but uses definitional reduction (rfl) after constant-field splitting,
+so it checks the same canonical decoder without large simplifier proof
+terms. Outcome pending; all semantic definition labels remain trusted.
