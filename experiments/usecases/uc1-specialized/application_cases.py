@@ -1107,6 +1107,15 @@ def prepare_switch_component(a):
     print(json.dumps(dict(package=str(out/'files.json'), publication='pending')))
 
 
+def prepare_switch_operations(a):
+    """Retain the component's operations bindings without its task-entry view."""
+    from runtime.link.image import prepare
+    entries = json.loads((a.switch_package/'entries.json').read_text())
+    out = a.tree/'raw/usecase-applications'/a.run/'operations'
+    prepare([dict(entry, text_target=False) for entry in entries], out, pack_objects=True)
+    print(json.dumps(dict(package=str(out/'files.json'), publication='pending')))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument('--tree', type=Path, required=True)
@@ -1144,8 +1153,11 @@ def main():
     p.add_argument('--duration', type=int, default=60)
     p.add_argument('--read-ahead-kb', type=int,
                    help='existing device readahead control, applied before files open')
-    p.add_argument('action', nargs='?', choices=('prepare', 'prepare-switches', 'switch-discover', 'switch-component', 'switch-prepare', 'switch-run', 'measure', 'witness', 'summarize'), default='measure')
+    p.add_argument('action', nargs='?', choices=('prepare', 'prepare-switches', 'switch-discover', 'switch-component', 'switch-operations', 'switch-prepare', 'switch-run', 'measure', 'witness', 'summarize'), default='measure')
     a = p.parse_args()
+    if a.action == 'switch-operations':
+        prepare_switch_operations(a)
+        return
     if a.action == 'switch-discover':
         discover_switch_components(a)
         return

@@ -8,6 +8,10 @@ perf-case-switch-discover:
 	$(PYTHON) experiments/usecases/uc1-specialized/application_cases.py --tree $(T) --run $(PERF_RUN) \
 	 --witness-function $(or $(PERF_SWITCH_FUNCTION),shmem_file_splice_read) switch-discover
 .PHONY: perf-case-switch-component
+.PHONY: perf-case-switch-operations
+perf-case-switch-operations:
+	$(PYTHON) experiments/usecases/uc1-specialized/application_cases.py --tree $(T) --run $(PERF_RUN) \
+	 --switch-package $(PERF_SWITCH_PACKAGE) switch-operations
 perf-case-switch-component:
 	$(PYTHON) experiments/usecases/uc1-specialized/application_cases.py --tree $(T) --run $(PERF_RUN) \
 	 --image $(or $(PERF_SWITCH_IMAGE),native) --switch-catalog $(PERF_SWITCH_CATALOG) switch-component
