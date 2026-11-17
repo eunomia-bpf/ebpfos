@@ -36,10 +36,12 @@ static void nativeVariadicRegisterABI() {
     }
     IRBuilder<> builder(BasicBlock::Create(context, "entry", function));
     auto *list = builder.CreateAlloca(ArrayType::get(builder.getInt8Ty(), 24));
-    builder.CreateCall(Intrinsic::getDeclaration(&module, Intrinsic::vastart,
-        {builder.getPtrTy()}), {list});
+    SmallVector<Type *, 1> overloads;
+    if (Intrinsic::isOverloaded(Intrinsic::vastart)) overloads.push_back(builder.getPtrTy());
+    builder.CreateCall(Intrinsic::getDeclaration(&module, Intrinsic::vastart, overloads), {list});
     builder.CreateRet(function->getArg(0));
     debug.finalize();
+    assert(!verifyModule(module, &errs()));
     SmallVector<Instruction *, 8> body;
     for (Instruction &instruction : instructions(function)) body.push_back(&instruction);
     bool expected = mode < 2;
