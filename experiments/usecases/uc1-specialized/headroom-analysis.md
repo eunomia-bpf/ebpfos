@@ -165,3 +165,34 @@ into a saved-time prediction. The sampled scalar encodings now execute
 correctly on the isolation Native base, but a per-file/per-process version
 beating this configuration's own Native and published live remains open.
 The approved benchmark setup and historical observations are unchanged.
+
+## Restored isolation image: current fixed-work cost thresholds, November 17
+
+Completed reader 1301 uses the booting image produced by 1300, kernel
+c6acd9425e, ten alternating Native/image pairs with individually pinned
+vCPUs. The performance analysis retains all ratios and ranges. Applying the
+same fixed-work formula to these median paired costs gives:
+
+| Workload shape | Cost C | Required saving from that whole compiled elapsed time |
+| --- | ---: | ---: |
+| fork | 1.135946 | More than 11.9676% |
+| exec | 1.150825 | More than 13.1058% |
+| key-value | 1.046170 | More than 4.4132% |
+| 64 KiB pread | 1.024681 | More than 2.4087% |
+
+These are required gains, not measured specialization gains. In particular,
+the read mode issues 64 KiB preads and differs from the earlier 64-byte
+headroom workload. It supplies no removable-symbol share for that workload.
+The key-value server and process workloads likewise cannot supply nginx or
+SQLite thresholds. The older application table remains in its own cohort.
+A sparse file-method replacement on Native needs its own matching generic
+baseline; none of these whole-image fractions can be transferred to it.
+
+The restored image's real same-inode file control now executes selected
+compiled splice callbacks with exact bytes and retains them after detach,
+on both Native and the AOT image. Those versions use original bodies and
+show no specialization gain. The retired process-wide tmpfs-operations
+assumption remains incorrect for other files and its apparent approximately
+five-percent reduction cannot be credited as a valid gain. A valid scoped
+read-path improvement exceeding its actual Native denominator remains open;
+this result does not establish universal close-to-Native performance.
