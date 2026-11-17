@@ -299,3 +299,7 @@ perf-process-rule-control:
 perf-cpu-coordinate-controls:
 	$(PYTHON) -m tools.toolchain test-idioms-test_percpu_effects --output $(T)/compiler/test-percpu-effects
 	$(T)/compiler/test-percpu-effects
+
+.PHONY: perf-cpu-coordinate-kvm
+perf-cpu-coordinate-kvm:
+	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q --guest --guest-config=$(PERF_CPU_CONFIG) --guest-results=$(T)/raw/attribution/$(PERF_RUN)/cpu-coordinate tools/componentizer/tests/percpu/test_guest.py::test_guest

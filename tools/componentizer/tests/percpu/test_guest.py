@@ -41,7 +41,7 @@ def test_guest(guest_arguments):
             assert b'@original_offset_alias' in selected
         run_logged(['opt-18', '-passes=default<O2>', work / (mode + '.bc'), '-o', work / (mode + '-normalized.bc')], out / (mode + '-normalize' + '.log.gz'), env=None)
         run_logged(['opt-18', '-load-pass-plugin=' + str(bindings), '-load-pass-plugin=' + str(assembly), '-passes=ebpfos-koperation-bindings,p-x86-lower,p-x86-memory-lower,p-x86-require-lowered,verify', work / (mode + '-normalized.bc'), '-o', work / (mode + '-bpf.bc')], out / (mode + '-lower' + '.log.gz'), env=dict(os.environ, EBPFOS_TYPE_BTF=str(args.btf.resolve())))
-        run_logged([codegen, work / (mode + '-bpf.bc'), '-o', work / (mode + '.o')], out / (mode + '-codegen' + '.log.gz'), env=None)
+        run_logged([codegen, work / (mode + '-bpf.bc'), '--type-btf='+str(args.btf.resolve()), '-o', work / (mode + '.o')], out / (mode + '-codegen' + '.log.gz'), env=None)
         files[mode + '.o'] = work / (mode + '.o')
     run_logged(['clang++-18', '-O2', '-static', toolchain.path('guest-tools-componentizer-tests-percpu-driver.o'), libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'], out / ('driver' + '.log.gz'), env=None)
     files['driver'] = work / 'driver'
@@ -53,7 +53,7 @@ def test_guest(guest_arguments):
         data = out / 'percpu' / mode
         assert gzip.decompress((data / 'rc.gz').read_bytes()).strip() == b'0'
         rows = list(csv.DictReader(io.StringIO(gzip.decompress((data / 'results.csv.gz').read_bytes()).decode())))
-        assert {row['route'] for row in rows} == {'existing', 'selected'}
+        assert {row['route'] for row in rows} == {'existing', 'selected', 'merged'}
         assert all(row['load_rc'] == '0' and row['comparisons'] == '128' and
                    row['failures'] == '0' for row in rows)
         for row in rows:
