@@ -3480,3 +3480,116 @@ kernel build, KVM execution or a changed Native/image result. Raw output
 stays in steps-20261117-native-products-retained. This closes the observed
 fixture regression while preserving the operator's retained-output rule;
 it establishes no compiler performance improvement.
+
+### Preserve signed i32 constants before the shared backend
+
+Question: does the Source pass's signed-magnitude rewrite hide additional
+work from the now-corrected 32-bit division cost policy? A parallel scan of
+the same forty-eight Native Source definitions finds two signed operations,
+both sdiv i32 by 5 in vfs_read. The existing p-x86 pass converts all signed
+quotients/remainders into unsigned magnitudes plus sign restoration before
+instruction selection. The supported backend can handle signed constants
+through its own reciprocal expansion, including on v3 where variable signed
+hardware division remains unsupported. Removing that source property early
+therefore discards another optimization opportunity.
+
+The preliminary host attempt to emit an extracted Native-target module
+fails the existing target/data-layout requirement on both v3 and v4; this
+is not evidence of unsupported signed arithmetic. Compiling the same
+unmodified scalar fixture for the BPF target retains the original signed
+IR and emits successfully on both targets under the default cost policy.
+The existing KVM node then compares its original signed IR with the Source
+magnitude path, keeping the same Native C oracle and input patterns. Job
+1461 /1794939372828842370 passes at actual 00c0bec844 / kernel 4e83a3af00,
+requested 840da68b35: 135 target / 21.06 pytest seconds, ending
+19:22:34 UTC. One real guest loads four ordinary programs: v3, v4,
+direct-v3 and direct-v4. Each completes 4,096 inputs and sixteen result
+fields with zero errors and zero static fallbacks. This establishes bounded
+target-arithmetic execution; it is not an integrated Source optimization
+or full-image performance result.
+
+Commit 22dc002281 lets nonzero constant i32 signed division and remainder
+reach the shared backend. Variable divisors and all other widths retain
+the prior Source magnitude lowering. There is no function-name selection,
+new arithmetic implementation, register/ABI/JIT/kernel change, verifier-fact
+rewrite or admission/runtime check. Commit 6281ccf319 adds signed remainder
+by 5 to the same fixture, seventeen fields with no additional host test
+node. Job 1464 passes at actual dcb546eb5b / kernel 4e83a3af00: affected-unit
+lowering 61 seconds, pressure/emission 14 seconds and the oracle 34 seconds
+(20.52 pytest seconds), 109 target seconds total. The four ordinary
+programs each compare 4,096 inputs over seventeen fields in one real guest,
+with zero errors and zero static fallbacks.
+
+| Matched vfs_read emission | Magnitude Source / reciprocal backend | Preserved signed Source / reciprocal backend |
+| --- | ---: | ---: |
+| BPF slots | 178 | 168 |
+| BPF division / multiplication instructions | 0 / 2 | 0 / 2 |
+| MIR frame stores / loads | 14 / 4 | 14 / 4 |
+| Introduced objects / their stores / loads | 1 / 1 / 3 | 1 / 1 / 3 |
+
+Across all forty-eight matching rows, vfs_read's slot count is the only
+changed recorded emission metric. Total source-ABI frame traffic remains
+167 stores / 255 loads, with 62 introduced objects and 92/246 accesses.
+The earlier magnitude-path CSV and new Source CSV remain separate. The new
+cheap-division-control uses the current signed IR with the old target-cost
+policy (158 slots, two BPF signed-divide instructions); it is not a replay of
+the old magnitude Source path. No spill reduction or speedup is inferred
+from instruction slots, and the debug-stripped reserved-register control
+remains a different contract rather than an isolated allocator change.
+
+An additional host control exposes a real feature boundary. Direct signed
+constant functions emit on v3/v4 with -O2 and -Os. With -Oz/minsize, v3 can
+retain an unsupported signed hardware operation and returns codegen error
+8, while v4 emits it. This incomplete host emission is not a successful
+execution or a field-contract failure. Minimum-size policy can bypass the
+reciprocal expansion, so 04ae0aaf96 preserves the existing Source magnitude
+fallback for MinSize functions as well. This narrows the optimization and
+keeps prior target support; it does not reject a function or add a runtime
+condition. A diagnostic override disabling the reciprocal policy still
+changes the target's available lowering; it is not a new supported-variable
+signed-division claim for v3.
+
+The same scalar node now also compiles the signed cases with their actual
+minsize attributes through the production Source and ELF-preparation
+passes. Job 1465 /1794944636974364801 passes at actual 04ae0aaf96 / kernel
+4e83a3af00: 60-second lower, 14-second emission control and 34-second
+oracle (20.64 pytest seconds), 108 target seconds total, ending
+19:45:46 UTC. One actual guest loads six ordinary programs: Source and
+direct-IR v3/v4 plus minsize-fallback v3/v4. Each completes 4,096 inputs
+and seventeen fields with zero errors/static fallbacks. This is 24,576
+program test runs and 417,792 compared values, not that many independent
+kernel boots or a proof over every integer. Final vfs_read emission stays
+168 slots and 14/4 frame accesses. The seventeen-field fixture extends
+seven quotient/remainder cases and retains all ten original bit-count
+cases and the existing source-splitting checks.
+
+The completed canonical unit-refresh job 1458, actual 7c1c04aa63 / kernel
+4e83a3af00, takes 4,331 target seconds and ends 19:20:19 UTC. It finishes
+the configured shared unit pipeline without replacing Native or AOT;
+it is neither the full image nor the six measurement numbers. The Source
+constant refinement above follows that result and will be refreshed through
+make in the same canonical tree, not a private Source build. Both completed
+unit-update and new scoped emission results retain their actual revisions;
+they are not relabelled as one frozen producer.
+
+The queued retained-Native full-image job now runs the existing affected
+subset export/link/boot/restoration before full preparation/export/link.
+The subset writer also retains the existing special-instruction and frame/
+call diagnostics while that sole subset image is installed, before its
+restoration replaces it. Those reports contain differences without an
+admission threshold. The full-image smoke and ten alternating pinned
+process/syscall pairs follow the full image, and the prepared Native/AOT
+same-filesystem file-handle controls follow those readers. These execution
+and paired performance results remain pending; the current installed full
+image still uses the older retained objects. The final official clean-commit
+freeze rerun remains separate.
+
+Raw: attribution/20261117-direct-signed-control,
+20261117-signed-constant-source and 20261117-signed-constant-minsize.
+signed-constant-source-controls-20261117.csv retains all four/four/six
+program results. The Source and final minimum-size body-effect CSVs each
+retain all 144 matched emission rows. No benchmark setting, frozen paper
+number/story, design or measurement definition changes. A positive live
+specialization correct for every accessed file and faster than its own
+Native remains unestablished; these static savings are a compiler result,
+not a substitute for that claim.
