@@ -1,0 +1,9 @@
+{
+  "workers": 16,
+  "manifest_parts": 16,
+  "serial_functions": 31690,
+  "parallel_functions": 31690,
+  "identical_inventory_rows": true,
+  "source_projection_scope": "seven prior normal-load register refusals",
+  "new_guest_verdicts": 0
+}

@@ -508,9 +508,17 @@
     "inline_ancestor_inventory_status": "932SUCCESS:19-modefixture14s/toolrefresh50s/completeNativeinventory25s;actualprojectionadd_tracer_options2pointers; no guest gain",
     "inline_ancestor_inventory_output": "raw/kops-source-abi-inventory-register-inline-ancestor-20261117",
     "inline_ancestor_inventory_actual_memory_bytes": 9663676416,
-    "inline_ancestor_next_guest": "only after inventory establishes actual projection for current class; no identical931 replay",
+    "inline_ancestor_next_guest": "ownerfullcensus934 is now RUNNING its Native/package pipeline; no concurrent Source/prepared writer; inspect actual fresh Source/compiler and collect seven verdicts from934 before further focused loads",
     "inline_ancestor_inventory_sampled_pss": 2404231168,
     "inline_ancestor_inventory_current_cohort_projected": 1,
-    "inline_ancestor_inventory_parallel_issue": "product inventory ignoredJobs16 because fork excluded Inventory; remove that exclusion and exercise existing inventory fixture withjobs2, then confirm same actualprojection with16productworkers"
+    "inline_ancestor_inventory_parallel_issue": "product inventory ignoredJobs16 because fork excluded Inventory; remove that exclusion and exercise existing inventory fixture withjobs2, then confirm same actualprojection with16productworkers",
+    "inline_ancestor_parallel_inventory_job": 935,
+    "inline_ancestor_parallel_inventory_status": "SUCCESS16manifests/31690functions identical to serial inventory; actualadd_tracer_options projection2pointerinputs retained; no guest gain",
+    "inline_ancestor_parallel_inventory_actual_source": "e71b4bec8b",
+    "inline_ancestor_parallel_inventory_seconds": 25,
+    "inline_ancestor_parallel_tools_seconds": 55,
+    "inline_ancestor_parallel_sampled_pss": 2382021632,
+    "inline_ancestor_parallel_actual_memory_bytes": 15032385536,
+    "inline_ancestor_owner_census_job": 934
   }
 }
