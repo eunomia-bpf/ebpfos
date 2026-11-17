@@ -486,6 +486,11 @@ def test_make_tree_sync_extraction_and_retained_native_inputs(tmp_path, monkeypa
     subprocess.run(['llvm-ar-18', 'rcsT', native_work/'vmlinux.a', *objects], check=True)
     namespace = captured/'namespace-private-bodies'
     toolchain.install('namespace-private-bodies', namespace)
+    # Save only products the actual compiler emitted: full-LTO objects need
+    # not have assembly output. Capture retains every existing .i/.s file.
+    compiler_products = {path:path.read_bytes() for suffix in ('.i', '.s')
+                         for path in native_work.glob('*'+suffix)}
+    assert compiler_products
     observed = []
     modules = build.capture_native_sources(native_work, captured/'native-units', namespace, optimizer_inputs=observed)
     assert modules == [captured/'native-units/early.bc']
@@ -500,8 +505,7 @@ def test_make_tree_sync_extraction_and_retained_native_inputs(tmp_path, monkeypa
         stem = captured/'native-units'/name
         assert stem.with_suffix('.preopt.bc').read_bytes() == (native_work/(name+'.bc')).read_bytes()
         assert stem.with_suffix('.opt.yaml').read_bytes() == (native_work/(name+'.opt.yaml')).read_bytes()
-        assert not (native_work/(name+'.i')).exists()
-        assert not (native_work/(name+'.s')).exists()
+    assert all(path.read_bytes() == data for path,data in compiler_products.items())
     frontend = subprocess.check_output(['llvm-dis-18', captured/'native-units/callee.preopt.bc', '-o', '-'], text=True)
     assert re.search(r'call.*@inner\(', frontend)
     assert 'DISubprogram(name: "inner"' in frontend
