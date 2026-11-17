@@ -180,8 +180,9 @@ struct stored *made_joined(unsigned n, unsigned choose) {
                    for row in unknown_writers), unknown_writers
     assert any(row['function']=='@seed' and row['maximum']=='7' and
                row['evidence']=='integer_initializer' for row in bounds), bounds
-    for name in ['seed_overlay', 'seed_bits']:
-        assert any(row['function']==name and row['reason']=='partial_or_unbound_scalar_initializer'
+    for name, reason in [('seed_overlay', 'unbound_initializer_type'),
+                         ('seed_bits', 'partial_or_unbound_scalar_initializer')]:
+        assert any(row['function']==name and row['reason']==reason
                    for row in unknown_writers), (name, unknown_writers)
     effects = list(csv.DictReader((out/'effects.tsv').open(), delimiter='\t'))
     assert sum(int(row['bytes']) for row in effects if row['function']=='@seed' and
