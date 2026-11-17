@@ -1,5 +1,7 @@
 # Kernel measurement
 
+**Superseded for refusal classes.** The `refusal-histogram.csv` in this folder records the whole image as one bucket (`other`, 31,746 definitions, "unrecorded verifier rejection"), so it does not classify anything; `2026-11-16-09/refusal-histogram.csv` classifies the same image into 18 classes. See `superseded.md`.
+
 Path: aot. Stage: image-tiers.
 
 Scope: Persistent build tree /workspaces/store/trees/edit-loop-native, updated in place by tools/aot/tree.mk.
