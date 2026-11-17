@@ -505,13 +505,7 @@ def debug(tree, raw):
     command(raw, 'chain', [tree/'compiler/version-object', checked, chain, '',
                            '--share-data', '--inline-internal',
                            '--inline-chain='+arm['root'], '--extract-chain'])
-    # `--extract-chain` keeps every definition the chain module holds, so the
-    # root's own reachable set is what a unit should contain.
-    narrow = raw/'debug-on.narrow.bc'
-    command(raw, 'narrow', ['llvm-extract-18', '--func='+arm['root'],
-                            '--recursive', '--keep-const-init', chain,
-                            '-o', narrow])
-    checked = narrow
+    checked = chain
     out = tree/'inputs/usecases/case1/debug-on'
     entries = compile_proposal(tree, None, [arm['root']], out, bitcode=checked,
                                direct_call_closure=True)
