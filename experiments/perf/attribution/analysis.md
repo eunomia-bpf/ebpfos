@@ -2968,3 +2968,28 @@ at 04a303f45c, kernel source 4e83a3af00: pytest reports 25.85 seconds,
 while the profiled stage spans 119 seconds. This is a host fixture,
 not a KVM execution claim. No competing canonical Source or prepared writer is started
 while CORE's repair 1399 owns those inputs.
+
+Continuation 1402 /1794919599628075424 is queued after 1399, at requested
+2870278cfb, with a 40 GiB hard budget. It runs the existing retained-base
+canonical AOT target first, so a masked failure of 1399 is not accepted as a
+finished full image. It then reuses the same six-mode smoke through the new
+smoke-only CLI, without installing another subset; body comparison and the
+original ten-pair pinned fork/syscall/application reader follow only on
+success. The Native base is retained rather than rebuilt by this continuation.
+Every actual image/base and source identity must come from that job's outputs,
+not its requested commit alone. The dry-run completes before submission;
+51 GiB is available at the memory check. No result is claimed yet.
+
+Case-study readers follow the same restored pair: 1403
+/1794919663074157526 runs the original cyclictest ten pairs; 1406
+/1794919821117427380 then runs ros2_control ten pairs. Each has a 12 GiB
+hard budget, unchanged workload settings and per-arm plain host contention
+capture. Their run directories are respectively
+`raw/realtime/20261117-restored-full-control-loops` and its `-ros2` sibling.
+The initial queued 1403 command included both phases; before either started,
+the ROS2 target was moved to its own queued job and directory, since the
+two existing collectors both use `00-native`/`00-aot` arm names. No raw run
+is overwritten. All exact commands are dry-run. The image/base writer
+dependency through 1406 protects the comparison inputs; unrelated host work
+continues. These are pending new-base observations, not replacements for
+historical results or changes to frozen benchmark definitions.
