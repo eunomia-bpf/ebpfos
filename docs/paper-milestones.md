@@ -107,14 +107,22 @@ For each milestone, when reached:
     that move being `ipc__msgque` (failed/skipped) and
     `pidfd__pidfd_autoreap_test` (failed/passed).
   - Analysis: `experiments/usecases/component-composition/analysis.md`. C1's
-    six fail conditions each measured in the table there: `only_tunables` pass
-    (7 method bodies differ), `duplicated_objects` pass (584 definitions over
-    one object, none repeated), `removed_reachable_code` pass (none dropped),
-    `handwritten_wrappers` pass (0 symbols outside the image),
-    `application_restart` pass (36 of 36 phases kept the same processes),
-    `global_change` pass (0 of 36 phases ran in the other cgroup),
-    `deferred_inconsistency` pass (15 of 36 phases witnessed execution under
-    their composition).
+    fail conditions are measured on **two different runs**, and the card must
+    not merge them:
+    - on **this** four-component run (1434), re-run by CORE 2026-11-17:
+      `application_restart` pass (16 of 16 phases kept the same processes),
+      `global_change` pass (0 of 16 phases ran in the other cgroup),
+      `deferred_inconsistency` pass (16 of 16 completed deferred work across
+      the switch), `shared_object_crosses` pass (16 of 16 read one descriptor
+      across the two cgroups), plus the four `witnessed_c0..c3` records;
+    - on the earlier six-component run `compose-pair2-20261112` (36 phases,
+      6 components × 3 rounds × 2 cgroups): `only_tunables` pass (that run's
+      packaged pair differs in 8 method bodies, the `ext4_*` set),
+      `duplicated_objects` pass (584 definitions over one object, none
+      repeated), `removed_reachable_code` pass (none dropped),
+      `handwritten_wrappers` pass (0 symbols outside the image).
+    The structural conditions are per packaged pair, so they do not transfer
+    from one run to the other; each row above names the run it came from.
 - **Limits:** The composition-cost figure is stated against the same image
   with nothing published; it is not a ratio against Native, and the separate
   composed-vs-Native column shows 1.02–1.26, of which the publication's own
