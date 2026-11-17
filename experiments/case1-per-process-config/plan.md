@@ -159,18 +159,41 @@ Checked against the image, this arm cannot run on the current build:
 - `might_sleep()` does not read `debug_locks` at all (`__might_resched`,
   `kernel/sched/core.c:9156`, is gated by `CONFIG_DEBUG_ATOMIC_SLEEP`).
 
-What the arm needs, therefore, is a build with one of those options on and a
-rebuilt `native.vmlinux` — a `kernel.config` change, which replaces the one
-image every other lane is measuring until the 2026-11-20 12:00 freeze. The
-arm runs after the freeze; it is recorded as open, not claimed.
+What the arm needs, then, is a *body* that carries a check, not a different
+whole image. Coordinator, 2026-11-17 04:39 UTC, corrected an earlier claim of
+mine that the freeze forbids this: the freeze starts 2026-11-20 12:00 UTC
+(`bc0cc42150`) and case-study runs continue until then; the whole image stays
+04-isolation, and the debug checks arrive as **version bodies for the
+inspected process**, which is exactly what the approved target says ("only the
+inspected process pays, the error is caught without a restart"). The checks to
+choose are the ones whose code lives in function bodies and leaves data
+layouts alone — `DEBUG_LIST`, `DEBUG_ATOMIC_SLEEP`, `BUG_ON_DATA_CORRUPTION`
+— while raw, DEBUG_MUTEXES=`__mutex_lock`'s own file and body
+(`kernel/locking/mutex.c:159`) is in the mutex body, it is `MUTEX_WARN_ON`,
+gated by `CONFIG_DEBUG_MUTEXES`; with that off the body carries no check, so
+the version body has to be *compiled* with it on, which is what the fragment
+in `debug-arm.config` does; lockdep and KFENCE are excluded because they
+change layouts or need boot-time pools.
 
-The arm's design once the build has the check: the same two shells and
-`--process-tree` as `process-on`, the body folding the check's switch to
-"on", and a workload that raises the check deliberately. `panic_on_warn`
-(`kernel/panic.c:64`, a plain `__read_mostly int`, folded into `__warn`'s
-chain) gives the arm its reading: under the bound body the selected
-process's warning is fatal for the guest, while the machine-value arm only
-logs the same warning.
+The image's own list path confirms the shape: `LIST_HARDENED` and
+`DEBUG_LIST` are both unset, so `lib/list_debug.c` is not compiled and
+`__list_add_valid_or_report` is absent from the image (`nm native.vmlinux`),
+while `check_panic_on_warn` and `__warn` are present. So the check a debug
+body needs is in `__list_add_valid_or_report`'s body, and `WARN(1, ...)`
+(`include/linux/bug.h:105`) reaches `check_panic_on_warn`
+(`kernel/panic.c:519`), which is a plain `__read_mostly int` read. Folding
+`panic_on_warn:1` into the inspected process's body therefore makes that
+process's warning fatal for the guest, while the peer that keeps the image's
+body only logs the same warning.
+
+The arm's design: the same two shells and `--process-tree` as `process-on`;
+the selected process's body carries the check version and the folded switch;
+a workload raises the check deliberately; `check_panic_on_warn` in the bound
+chain gives the reading — under the bound body that process's warning ends the
+boot, while the machine-value arm logs it. Blocker at the time of writing:
+the check has to be compiled into the body (a fragment compile, one command,
+`debug-arm.config`), and no path yet compiles one function with a different
+config from the rest. That compile is the arm's remaining work.
 
 ## Application integration
 
