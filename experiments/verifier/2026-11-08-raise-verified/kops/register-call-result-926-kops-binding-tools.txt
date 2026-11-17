@@ -1,0 +1,28 @@
+target=kops-binding-tools start=1794937212
+git log -1 --oneline
+73c21f85b5 VERIFIED: census 917 family histogram, classified from full verifier logs
+git -C kernel log -1 --oneline
+8be76251b VERIFIED: four times the component jump-sequence depth
+/workspaces/.agent-state/full-test/venv/bin/python -m tools.toolchain --target census-unit --target bpf-codegen \
+  --target units --target abi.so --target subprograms.so --target test-aot-koperation_calls --output /workspaces/store/trees/edit-loop-native/compiler
+-- Could NOT find LibEdit (missing: LibEdit_INCLUDE_DIRS LibEdit_LIBRARIES) 
+-- Configuring done (0.4s)
+-- Generating done (0.2s)
+-- Build files have been written to: /workspaces/.agent-state/toolchain/llvm-bpf
+[1/17] cd /workspaces/.agent-state/toolchain/llvm-bpf && /usr/bin/make -s -C /workspaces/repository/kernel/tools/lib/bpf OUTPUT=/workspaces/.agent-state/toolchain/llvm-bpf/libbpf-native/ /workspaces/.agent-state/toolchain/llvm-bpf/libbpf-native/libbpf.a
+[2/17] cd /workspaces/.agent-state/toolchain/llvm-bpf && /usr/bin/make -s -C /workspaces/repository/kernel/tools/lib/bpf OUTPUT=/workspaces/.agent-state/toolchain/llvm-bpf/libbpf/ "EXTRA_CFLAGS=-fPIC -I/workspaces/.agent-state/toolchain/llvm-bpf/uapi" /workspaces/.agent-state/toolchain/llvm-bpf/libbpf/libbpf.a
+[3/17] Building CXX object CMakeFiles/LLVMModifiedBPFTarget.dir/native-BPF/BPFRegisterInfo.cpp.o
+[4/17] Building CXX object CMakeFiles/test-aot-koperation_calls.dir/source/tools/aot/koperation_calls.cpp.o
+[5/17] Linking CXX executable bin/test-aot-koperation_calls
+[6/17] Building CXX object CMakeFiles/LLVMModifiedBPFTarget.dir/native-BPF/BPFNativeSequence.cpp.o
+[7/17] Linking CXX static library libLLVMModifiedBPFTarget.a
+[8/17] Building CXX object CMakeFiles/abi.so.dir/source/tools/componentizer/abi/abi_debug_pass.cpp.o
+[9/17] Linking CXX shared library bin/abi.so
+[10/17] Building CXX object CMakeFiles/bpf-codegen.dir/workspaces/repository/tools/componentizer/whole_kernel/bpf_codegen.cpp.o
+[11/17] Linking CXX executable bin/bpf-codegen
+[12/17] Building CXX object CMakeFiles/subprograms.so.dir/source/tools/componentizer/whole_kernel/subprograms.cpp.o
+[13/17] Linking CXX shared library bin/subprograms.so
+[14/17] Building CXX object CMakeFiles/census-unit.dir/source/tools/aot/census_unit.cpp.o
+[15/17] Linking CXX executable bin/census-unit
+[16/17] Building CXX object CMakeFiles/units.dir/source/tools/componentizer/whole_kernel/batch_units.cpp.o
+[17/17] Linking CXX executable bin/units

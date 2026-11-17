@@ -5486,3 +5486,19 @@ join; the table itself makes no whole-image coverage claim. The queued926
 request was atomically updated after confirming it was still queued, had no
 worker log and still matched the preserved original request. Only the two
 cohort input paths changed; Native927 still depends on926.
+
+Actual926 completed all seven normal-load verdicts on the same4e83 Native
+as baseline917. All seven retain the same register-initialization refusal;
+zero new entries are verified, and their labels remain trusted. The six batch
+labels are complete with zero missing, infrastructure, incomplete or budget
+rows. R12 refusals remain zero. This execution disproves the proposed source
+repair's admission gain on the current class; the host fixture alone was
+insufficient production evidence.
+
+The tools refresh took49s and the focused class667s. Actual tools revision
+73c21f85b5, checked-out kernel source8be76251, and measured Native4e83 are
+recorded separately. The image identity stayed5014528bytes withmtime_ns
+1794912945999830979. Sampled PSS12449052672bytes stayed below the actual15GiB
+job budget; summed fork-shared RSS is not a private-memory charge. The queued
+Native927 began only after926 completed. No identical class replay follows;
+the next step must identify an additional cause in actual caller/type data.

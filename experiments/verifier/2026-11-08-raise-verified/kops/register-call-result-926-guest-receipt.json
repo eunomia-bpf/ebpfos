@@ -1,0 +1,35 @@
+{
+  "verified_target_functions": 0,
+  "target_functions": 25,
+  "entry_programs": 7,
+  "bodies": 12,
+  "bodies_note": "includes private subprogram copies",
+  "source_invariant_metadata_entries": 6,
+  "source_invariant_metadata_verified_entries": 0,
+  "source_invariant_guarantee": "option B is conditional on declared source-use invariants; metadata presence is not a visited-use count",
+  "code_bytes": null,
+  "missing_exported_objects": [],
+  "code_definition": "retained AOT x86 ELF executable sections; entry bodies and all copies separately",
+  "verified_entry_programs": 0,
+  "verified_bodies": 0,
+  "caller_context_verified_entries": 0,
+  "configuration_file": "kernel.config",
+  "target_function_report": "target-functions.csv",
+  "target_function_source": "docs/paper/experiments.md#target-functions",
+  "target_export_manifest": null,
+  "classes": [
+    {
+      "status": "rejected",
+      "first_error_class": "register_initialization",
+      "native_sequence": false,
+      "entry_programs": 7,
+      "bodies": 12
+    }
+  ],
+  "previous_census": null,
+  "regressions": [],
+  "baseline_verified_entry_programs": 0,
+  "baseline_manifest_regressions": [],
+  "body_definition": "libbpf func_info submitted to normal load; prepared ELF functions if load preparation failed",
+  "scope": "normal BPF_PROG_LOAD; JIT invoked by kernel; no trusted retry, JIT object export, AOT link or workload boot"
+}

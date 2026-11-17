@@ -444,7 +444,7 @@
     "call_result_pointer_class_job": 926,
     "call_result_pointer_class_trial": "1794936500764678431",
     "call_result_pointer_class_source": "33789b22de5334550001f28eca4fec1fce2a607b",
-    "call_result_pointer_class_status": "QUEUED owner recovery after923/924/925; update selection from oldsix911 to currentallseven928 before execution; no guest gain yet",
+    "call_result_pointer_class_status": "926SUCCESS execution7/7normal-loadrows;0verified7same register refusals;0budget0missing0infra0incomplete;no repeat without new production cause",
     "call_result_pointer_class_declared_memory_gib": 20,
     "call_result_pointer_owner_census_source_note": "verified-package suppresses full units target but nested ProviderLowering does Source extraction for a missing provider; actual units binary09:22 predates3f97header09:59, so that extraction still uses the old source-description code",
     "call_result_pointer_owner_native_btf_note": "newNative BTF extraction ran10:56:25 and cmp found identical bytes, so native.btf correctly keeps its older22:08mtime; stamp and recipe prove freshness",
@@ -462,6 +462,16 @@
       "R5": 1
     },
     "call_result_pointer_class_baseline": "/workspaces/store/trees/edit-loop-native/raw/kops-definition-subset-register-current-census917-20261117/verification",
-    "call_result_pointer_queue_note": "original926 queued request preserved in report; only two cohort input paths updated to completed current-register collector; actual commands/settings/dependencies preserved"
+    "call_result_pointer_queue_note": "original926 queued request preserved in report; only two cohort input paths updated to completed current-register collector; actual commands/settings/dependencies preserved",
+    "call_result_pointer_class_verified": 0,
+    "call_result_pointer_class_remaining_register": 7,
+    "call_result_pointer_class_remaining_r12": 0,
+    "call_result_pointer_class_actual_source": "73c21f85b5",
+    "call_result_pointer_class_actual_kernel_source": "8be76251b73893808b447a29af1f2066d3981523",
+    "call_result_pointer_class_measured_native_kernel": "4e83a3af00508e09bbbed8a8ad24f9d4067a3ec0",
+    "call_result_pointer_class_seconds": 667,
+    "call_result_pointer_class_tools_seconds": 49,
+    "call_result_pointer_class_actual_memory_bytes": 16106127360,
+    "call_result_pointer_class_sampled_pss": 12449052672
   }
 }
