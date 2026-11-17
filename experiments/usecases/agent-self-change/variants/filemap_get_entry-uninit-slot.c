@@ -1,9 +1,9 @@
-/* An agent-authored filemap_get_entry that reads a slot written on one branch.
+/* An agent-authored filemap_get_entry that reads a slot before its only store.
  *
- * Injected memory error, in the class the verifier states it checks: `mark`
- * is stored only where the entry passes the value test, and read through its
- * own address on the path that does not store. The stock verifier refuses a
- * stack read of a slot not written on every path that reaches it.
+ * Injected memory error, in the class the verifier states it checks: the
+ * load of `mark` precedes the store to it on the path that reaches it, and
+ * the slot is chosen at a branch the verifier explores both ways. The stock
+ * verifier refuses a stack read of a slot not yet written.
  */
 
 /* An agent-authored variant of filemap_get_entry, for one process's scope.
@@ -31,17 +31,17 @@ repeat:
 	folio = xas_load(&xas);
 	if (xas_retry(&xas, folio))
 		goto repeat;
-	/* Injected memory error, class: uninitialised frame read. The value is
-	 * taken from the slot's stack address, not from a copy, so nothing in
-	 * the value proves it; the slot is written only on the branch below.
-	 * The read sits before the branch, so the path that does not store
-	 * still reads it. */
-	unsigned long mark;
-	volatile unsigned long *slot = &mark;
+	/* Injected memory error, class: uninitialised frame read. The load
+	 * happens before the only store to the slot, and the pointer used is
+	 * chosen by the entry's own test, so the optimizer can not drop the
+	 * load and the verifier sees a read of a slot written later. */
+	unsigned long mark, other = 0;
+	unsigned long *slot = (folio && xa_is_value(folio)) ? &other : &mark;
+	unsigned long before = *slot;
 
 	if (folio && xa_is_value(folio))
-		*slot = (unsigned long)folio;
-	if (!folio || xa_is_value(folio) || *slot == 0)
+		mark = (unsigned long)folio;
+	if (!folio || xa_is_value(folio) || before == 0x5a5a5a5a)
 		goto out;
 
 	/* The agent's own change: confirm the entry once, before the reference,

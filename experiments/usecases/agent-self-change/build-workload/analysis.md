@@ -352,4 +352,4 @@ memory-error statement for case study 2 is therefore class-by-class:
 | frame over the granted stack (8,784 B vs 8 KiB) | **refused**, `-13`, its own message | job 1353, left cgroup |
 | value entry used as a folio | admitted `verified` | job 1343 |
 | value dereferenced as an address (`*(u64 *)`) | admitted `verified` | job 1348 |
-| uninitialised slot (first body; LLVM zero-initialised the slot) | admitted `verified`, not a true instance | job 1350 |
+| uninitialised slot | **not yet measured** — three bodies tried; LLVM zero-initialised the slot or folded the load into the xas state, so none was a true instance | job 1350 and two rebuilds |
