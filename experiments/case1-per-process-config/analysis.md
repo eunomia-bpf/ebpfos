@@ -258,15 +258,22 @@ leaves one copy per native body; `--link-only` links but does not refresh
 out-of-line call with a relocation, so a grep for `lock`-prefixed instructions
 finds nothing in the object even when the lock is there.
 
-Boot result: four `process-on-loud` boots on the refreshed image (10:16), all
-with `loglevel=7` in the command line, all reaching `RT_COMPONENT_COMPLETE`
-with 235 serial lines, each publishing and restoring its one entry
-(`linked_entries 1`, `restored_entries 1`, `verified 1`, `trusted 0`), and
-none containing a `refcount_t` line or `c0000000` anywhere in the transcript.
-This sits beside a before-state of 24 clean level-7 boots and the single
-recorded oops; 28 clean boots bound the rate of an intermittent fault and do
-not by themselves prove the mechanism, which rests on the trace and the
-register reading above.
+Boot result: 20 `process-on-loud` boots on the refreshed image (10:16) — four
+into `raw/process-on-loud/`, then sixteen into `raw/fix-20261117/` so the
+before-state stays intact. Every one named `inputs/native.bzImage` in its own
+`case1-command.json`, every command line ended `pti=off loglevel=7`, every
+transcript reached `RT_COMPONENT_COMPLETE` (235 serial lines), and every boot
+published and restored its one entry (`linked_entries 1`, `restored_entries
+1`, `verified 1`, `trusted 0`). None of the twenty contains a `refcount_t`
+line, `c0000000`, or a `Call Trace`.
+
+That sits beside a before-state of 24 clean level-7 boots on the old image and
+the single recorded oops. Twenty clean boots after the change, against one
+fault in twenty-five before it, is consistent with the window being closed but
+does not prove it on its own — at that rate a fault would appear only about
+once in twenty-five boots. The proof of the mechanism is the trace and the
+register reading above; the boots show the repair did not disturb publication
+or restoration.
 
 Second, every bound boot so far hangs at shutdown: the serial log shows the
 dataflow's two markers and then `ROS shutdown PIDs`, and the guest's console
