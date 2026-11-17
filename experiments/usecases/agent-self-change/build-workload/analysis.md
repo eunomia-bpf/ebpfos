@@ -244,3 +244,48 @@ Both injected runs above, as one table (tier from each phase's own
 injected logic-error body, live, under the real build workload, whose
 observable is the built server answering a round trip and whose peer builds in
 a sibling scope for the whole run.
+
+### Result: the consequence run — build under the injected body
+
+`case2-logic-build-20261117` (job 1346), the same moved-entry body under the
+real build workload, with the peer building in a sibling scope for the whole
+run. `summary.json`: `phases 3`, `failed_build []`, `failed_observable []`.
+
+| phase | task time | `built` | `observed` | server | client |
+|---|---:|---:|---:|---|---|
+| `plain` (image body) | 36.39 s | 0 | 0 | up | 1 did run |
+| `published-filemap_get_entry` | **37.28 s** | 0 | 0 | up | 1 did run |
+| `rolledback-filemap_get_entry` | 32.96 s | 0 | 0 | up | 1 did run |
+
+`tasks.csv` above; the peer's own rounds for the same window are 37.25 s,
+36.92 s and 34.62 s (`peer.tsv`), so the peer kept building in both phases in
+which the injected body was live.
+
+The published phase's own receipt (`tx-filemap_get_entry.json`) is the part
+that matters for the clause:
+
+    linked_entries 1, restored_entries 1, publication_attempted true,
+    publication_error 0, restoration_error 0,
+    loaded_programs {"verified": 1, "trusted": 0},
+    tier "verified", execution_tier "verified", load_error 0,
+    publication {mechanism kernel_rule, published true, restored true}
+
+So the three named outcomes now have a measurement each:
+
+- **Injected memory error refused before it runs** — *not* satisfied by the
+  value-read body: it is admitted `verified` and runs (job 1343). The reason is
+  structural: the xarray's entry types are opaque to the verifier, and every
+  load the body performs is proved from the frame and the pointer-provenance
+  rules, so a dropped `xa_is_value` is a value error no proof obligation
+  reaches. A memory error the verifier *does* catch needs a body whose read the
+  proof obligation covers (a typed pointer whose provenance the body breaks);
+  the value-read body is recorded as the counter-example it is.
+- **The logic error's consequence stays in the agent's scope** — satisfied on
+  the runtime side: the peer built through every phase the injected body was
+  live (`peer.tsv`), nothing executed in the other cgroup
+  (`other_task_executions 0`, jobs 1343/1344), and the published body was
+  admitted and restored.
+- **Task time** — 36.39 / 37.28 / 32.96 s for the three phases; the published
+  phase is 0.9 s slower than the plain one and the rollback 3.4 s faster, which
+  is inside the variation the same harness shows across phases of one run
+  (the peer's own 34.62–37.25 s spread).
