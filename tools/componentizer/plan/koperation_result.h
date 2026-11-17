@@ -55,6 +55,17 @@ inline unsigned koperationFunction(llvm::Instruction &value) {
   return id ? id->getZExtValue():durable;
 }
 
+// emitKoperation returns the operation itself when the call has one result
+// and an extract of its first element otherwise, so every reader that needs
+// the call takes it through here rather than through a fixed shape.
+inline llvm::CallInst *koperationOperation(llvm::Value *value) {
+  auto *call = llvm::dyn_cast_or_null<llvm::CallInst>(value);
+  if (call) return call;
+  auto *extract = llvm::dyn_cast_or_null<llvm::ExtractValueInst>(value);
+  if (!extract || extract->getNumIndices() != 1 || *extract->idx_begin() != 0) return nullptr;
+  return llvm::dyn_cast<llvm::CallInst>(extract->getAggregateOperand());
+}
+
 inline std::optional<uint64_t> koperationPayload(llvm::CallBase &call) {
   auto *record=existingKoperationMetadata(call,"ebpfos.koperation.payload");
   auto *value=record && record->getNumOperands()==1?

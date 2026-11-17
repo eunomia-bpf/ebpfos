@@ -238,7 +238,7 @@ inline Value *cpuNativeRead(IRBuilder<> &builder, Value *address, unsigned bits)
   auto emit=[&](IRBuilder<> &at,uint64_t offset)->Value * {
     auto *read=koperation_data::emitKoperation(at,descriptor,
         (uint64_t(descriptor)<<(area?24:16))|(offset+cpuAreaNumber(*field->global,2)),{root},64,true);
-    auto *call=cast<CallInst>(cast<ExtractValueInst>(read)->getAggregateOperand());
+    auto *call=ebpfos::koperationOperation(read);
     retainCpuEffectSource(*call,*field->global,offset);
     return at.CreateTruncOrBitCast(read,at.getIntNTy(bits));
   };
@@ -313,7 +313,7 @@ inline bool cpuNativeImmediateStore(IRBuilder<> &builder, Value *address,
     uint64_t word=immediate.zextOrTrunc(32).getZExtValue();
     auto *result=koperation_data::emitKoperation(builder,id,(word<<20)|operand->offset,
         {operand->root},64,true);
-    auto *call=cast<CallInst>(cast<ExtractValueInst>(result)->getAggregateOperand());
+    auto *call=ebpfos::koperationOperation(result);
     call->setMetadata("ebpfos.koperation.percpu-store",MDNode::get(module->getContext(),{
         ConstantAsMetadata::get(builder.getInt32(bits)),
         ConstantAsMetadata::get(builder.getInt32(operand->offset)),
@@ -334,7 +334,7 @@ inline bool cpuNativeImmediateStore(IRBuilder<> &builder, Value *address,
   unsigned offset=field->first+cpuAreaNumber(*field->global,2);
   auto *result=koperation_data::emitKoperation(builder,id,(word<<(area?20:16))|offset,
       {root},64,true);
-  auto *call=cast<CallInst>(cast<ExtractValueInst>(result)->getAggregateOperand());
+  auto *call=ebpfos::koperationOperation(result);
   // The argument names the whole template, not the selected field. Keep the
   // complete footprint separately; opaque-effect consumers stay conservative.
   call->setMetadata("ebpfos.koperation.percpu-store",MDNode::get(module->getContext(),{
@@ -364,7 +364,7 @@ inline bool cpuNativeRegisterStore(IRBuilder<> &builder, Value *address,
         {operand->root,value->getType()->isPointerTy() ? value :
                        builder.CreateZExtOrBitCast(value,builder.getInt64Ty())},
         64,true,0,false,true);
-    auto *call=cast<CallInst>(cast<ExtractValueInst>(result)->getAggregateOperand());
+    auto *call=ebpfos::koperationOperation(result);
     call->setMetadata("ebpfos.koperation.percpu-regstore",MDNode::get(module->getContext(),{
         ConstantAsMetadata::get(builder.getInt32(bits)),
         ConstantAsMetadata::get(builder.getInt32(operand->offset))}));
@@ -385,7 +385,7 @@ inline bool cpuNativeRegisterStore(IRBuilder<> &builder, Value *address,
       {root,value->getType()->isPointerTy() ? value :
                      builder.CreateZExtOrBitCast(value,builder.getInt64Ty())},
       64,true,0,false,true);
-  auto *call=cast<CallInst>(cast<ExtractValueInst>(result)->getAggregateOperand());
+  auto *call=ebpfos::koperationOperation(result);
   call->setMetadata("ebpfos.koperation.percpu-regstore",MDNode::get(module->getContext(),{
       ConstantAsMetadata::get(builder.getInt32(bits)),
       ConstantAsMetadata::get(builder.getInt32(offset))}));
@@ -449,7 +449,7 @@ inline Value *cpuNativeCompare(CallInst &source,Value *address,unsigned bits,
     auto *result=koperation_data::emitKoperation(builder,id,selected,
         {root,builder.CreateZExtOrBitCast(desired,builder.getInt64Ty()),
               builder.CreateZExtOrBitCast(expected,builder.getInt64Ty())},64,true,0,false,true,true);
-    auto *call=cast<CallInst>(cast<ExtractValueInst>(result)->getAggregateOperand());
+    auto *call=ebpfos::koperationOperation(result);
     call->setMetadata("ebpfos.koperation.percpu-cmpxchg",MDNode::get(module->getContext(),{
         ConstantAsMetadata::get(builder.getInt32(bits)),
         ConstantAsMetadata::get(builder.getInt32(selected))}));
@@ -494,7 +494,7 @@ inline Value *cpuNativeArithmetic(CallInst &source,Value *address,unsigned bits,
     auto *result=koperation_data::emitKoperation(builder,id,
         (uint64_t(flag)<<24)|operand->offset,
         {operand->root,builder.CreateZExtOrBitCast(amount,builder.getInt64Ty())},64,true,0,false,true);
-    auto *call=cast<CallInst>(cast<ExtractValueInst>(result)->getAggregateOperand());
+    auto *call=ebpfos::koperationOperation(result);
     call->setMetadata("ebpfos.koperation.percpu-rmw",MDNode::get(module->getContext(),{
         ConstantAsMetadata::get(builder.getInt32(bits)),
         ConstantAsMetadata::get(builder.getInt32(operand->offset))}));
@@ -558,7 +558,7 @@ inline Value *cpuNativeArithmetic(CallInst &source,Value *address,unsigned bits,
     IRBuilder<> builder(point);builder.SetCurrentDebugLocation(source.getDebugLoc());
     auto *result=koperation_data::emitKoperation(builder,id,(uint64_t(flag)<<(area?24:16))|offset,
         {root,builder.CreateZExtOrBitCast(amount,builder.getInt64Ty())},64,true,0,false,true);
-    auto *call=cast<CallInst>(cast<ExtractValueInst>(result)->getAggregateOperand());
+    auto *call=ebpfos::koperationOperation(result);
     call->setMetadata("ebpfos.koperation.percpu-rmw",MDNode::get(module->getContext(),{
         ConstantAsMetadata::get(builder.getInt32(bits)),ConstantAsMetadata::get(builder.getInt32(offset))}));
     retainCpuEffectSource(*call,*field->global,sourceOffset);

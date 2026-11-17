@@ -1035,9 +1035,9 @@ public:
           if (!descriptor) return fail("control-register transfer requires its image descriptor");
           if (writing) {
             Value *value=read(general);if (!value) return fail(error);
-            auto *result=cast<ExtractValueInst>(koperation_data::emitKoperation(builder,
-                descriptor,descriptor,{value},64,true));
-            retainHardwareEntries(*cast<CallInst>(result->getAggregateOperand()),
+            Value *result=koperation_data::emitKoperation(builder,
+                descriptor,descriptor,{value},64,true);
+            retainHardwareEntries(*ebpfos::koperationOperation(result),
                 {"asm_exc_general_protection","exc_general_protection"});
           } else if (!write(general,koperation_data::emitKoperation(builder,descriptor,
               descriptor,{},64,true))) return fail(error);
@@ -1051,10 +1051,10 @@ public:
               opcode=="LGDT64m"?"lgdt64":opcode=="SGDT64m"?"sgdt64":storing?"sidt64":"lidt64");
           if (!descriptor) return fail("descriptor-register transfer requires its image descriptor");
           Value *address=memoryAddress(inst,0,10,true);if (!address) return fail(error);
-          auto *result=cast<ExtractValueInst>(koperation_data::emitKoperation(builder,
+          Value *result=koperation_data::emitKoperation(builder,
               descriptor,descriptor,{builder.CreateIntToPtr(address,builder.getPtrTy())},
-              64,true,10,storing));
-          retainHardwareEntries(*cast<CallInst>(result->getAggregateOperand()),
+              64,true,10,storing);
+          retainHardwareEntries(*ebpfos::koperationOperation(result),
               {"asm_exc_general_protection","exc_general_protection",
                "asm_exc_page_fault","exc_page_fault"});
           continue;
@@ -1109,9 +1109,9 @@ public:
             IRBuilder<> entry(&*function.getEntryBlock().getFirstInsertionPt());
             auto *status=entry.CreateAlloca(builder.getInt32Ty(),nullptr,"asm.msr.error");
             builder.CreateStore(builder.getInt32(0),status);
-            auto *value=cast<ExtractValueInst>(koperation_data::emitKoperation(builder,descriptor,
-                descriptor,{index,status},64,true));
-            ebpfos::describeKoperationMemory(*cast<CallInst>(value->getAggregateOperand()),1,4,true);
+            Value *value=koperation_data::emitKoperation(builder,descriptor,
+                descriptor,{index,status},64,true);
+            ebpfos::describeKoperationMemory(*ebpfos::koperationOperation(value),1,4,true);
             result=value;fault=builder.CreateLoad(builder.getInt32Ty(),status);
           }
           auto *success=BasicBlock::Create(function.getContext(),"asm.msr.success",&function);
@@ -1199,11 +1199,11 @@ public:
           IRBuilder<> entry(&*function.getEntryBlock().getFirstInsertionPt());
           auto *status=entry.CreateAlloca(builder.getInt32Ty(),nullptr,"asm.mov.fault");
           builder.CreateStore(builder.getInt32(0),status);
-          auto *result=cast<ExtractValueInst>(koperation_data::emitKoperation(builder,descriptor,
+          Value *result=koperation_data::emitKoperation(builder,descriptor,
               (uint64_t(descriptor)<<8)|item.exceptionData,
               {builder.CreateZExtOrTrunc(value,builder.getInt64Ty()),
-               builder.CreateIntToPtr(address,builder.getPtrTy()),status},64,true));
-          auto *operation=cast<CallInst>(result->getAggregateOperand());
+               builder.CreateIntToPtr(address,builder.getPtrTy()),status},64,true);
+          auto *operation=ebpfos::koperationOperation(result);
           ebpfos::describeKoperationMemory(*operation,1,width/8,!load);
           Value *fault=builder.CreateICmpNE(builder.CreateLoad(builder.getInt32Ty(),status),builder.getInt32(0));
           auto *success=blocks[instructions[i+1].offset];
@@ -1562,10 +1562,10 @@ public:
           Value *address=memoryAddress(inst,0,bits/8,true);
           Value *value=read(inst.getOperand(5).getReg());
           if (!address || !value || !value->getType()->isIntegerTy(bits)) return fail(error);
-          auto *result=cast<ExtractValueInst>(koperation_data::emitKoperation(builder,descriptor,
+          Value *result=koperation_data::emitKoperation(builder,descriptor,
               descriptor,{builder.CreateZExtOrTrunc(value,builder.getInt64Ty()),
-                          builder.CreateIntToPtr(address,builder.getPtrTy())},64,true));
-          ebpfos::describeKoperationMemory(*cast<CallInst>(result->getAggregateOperand()),1,bits/8,true);
+                          builder.CreateIntToPtr(address,builder.getPtrTy())},64,true);
+          ebpfos::describeKoperationMemory(*ebpfos::koperationOperation(result),1,bits/8,true);
           // MOVNTI changes neither registers nor flags. Keep ordering at the
           // source's fence; a normal IR store loses its non-temporal effect.
           continue;
@@ -1601,9 +1601,9 @@ public:
             builder.SetInsertPoint(body);
           }
           Value *port=read(registerNumber("DX"));if (!port) return fail(error);
-          auto *result=cast<ExtractValueInst>(koperation_data::emitKoperation(builder,descriptor,descriptor,
-              {builder.CreateZExt(port,builder.getInt64Ty()),address},64,true));
-          ebpfos::describeKoperationMemory(*cast<CallInst>(result->getAggregateOperand()),1,bits/8,input);
+          Value *result=koperation_data::emitKoperation(builder,descriptor,descriptor,
+              {builder.CreateZExt(port,builder.getInt64Ty()),address},64,true);
+          ebpfos::describeKoperationMemory(*ebpfos::koperationOperation(result),1,bits/8,input);
           Value *step=builder.CreateSelect(flag(5),builder.getInt64(-int64_t(bits/8)),builder.getInt64(bits/8));
           Value *advanced=builder.CreateGEP(builder.getInt8Ty(),address,step);
           if (!write(index,builder.CreatePtrToInt(advanced,builder.getInt64Ty()))) return fail(error);

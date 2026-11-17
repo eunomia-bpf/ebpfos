@@ -108,7 +108,7 @@ inline bool liftFaultLoad(CallBase *source,InlineAsm *assembly) {
   builder.CreateStore(builder.getInt32(0),status);
   Value *value=koperation_data::emitKoperation(builder,descriptor,(uint64_t(descriptor)<<8)|exception,
       {builder.getInt64(0),address,status},64,true);
-  ebpfos::describeKoperationMemory(*cast<CallInst>(cast<ExtractValueInst>(value)->getAggregateOperand()),
+  ebpfos::describeKoperationMemory(*ebpfos::koperationOperation(value),
       1,load.memoryBits/8,false);
   if (!branch) {source->replaceAllUsesWith(value);source->eraseFromParent();return true;}
   Value *fault=builder.CreateICmpNE(builder.CreateLoad(builder.getInt32Ty(),status),builder.getInt32(0));
