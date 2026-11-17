@@ -7163,6 +7163,21 @@ source with the BPF backend costs, measured with nothing published. The two
 images were built at different times (Native 12:37/12:39, AOT 17:46), which is
 why each pair ran both arms alternately rather than trusting one ordering.
 
+**How this column relates to the whole-image fork pairs, and why the numbers
+differ.** USECASE's M5 statement quotes alternating `fork` pairs of the two
+images; three such runs in the tree give AOT/Native **1.130, 1.147, 1.159**
+(`raw/attribution/20261117-restored-full-isolation-pairs-fork`,
+`…20261116-isolation-pinned-process-costs-fork`, `…fork-pairs-20261112`).
+This section's `image cost` column spans 1.021–1.291 with median 1.111 across
+ten modes, and its `getpid` entry is 1.038. The two do not contradict: the
+`fork` workload is "fork, exit, wait of an empty subshell"
+(`experiments/perf/attribution/run.py:9`) — process creation plus exec plus
+reaping — while `getpid` here is a single bare syscall, the floor of the
+syscall bench by its own comment. Heavier process work shows the compiled
+image's cost more strongly. So the fork pairs and this column are two
+measurements of the same underlying quantity on different work, which is also
+why neither should be converted into the other.
+
 Two limits, stated plainly:
 - `file-fault` is not resolvable: cv 0.132 on the combined ratio and 0.116 on
   the image cost, over four pairs. Its row is reported, not relied on.
