@@ -190,6 +190,24 @@ static long worker_cpu_ms(pid_t pid)
  return (long)((user+system)*1000/(unsigned long)ticks);
 }
 
+/* Whether the worker is waiting for a core rather than for an event. State
+ * 'R' in /proc/PID/stat is runnable: on a host that runs more guests than
+ * cores, a worker sits in R for long stretches with its tick count frozen,
+ * which is starvation and not a hang. */
+static bool worker_runnable(pid_t pid)
+{
+ char path[64], text[1024], state = 0;
+ snprintf(path, sizeof(path), "/proc/%d/stat", (int)pid);
+ FILE *file = fopen(path, "re");
+ if (!file) return false;
+ size_t length = fread(text, 1, sizeof(text)-1, file);
+ fclose(file);
+ text[length] = 0;
+ char *name_end = strrchr(text, ')');
+ if (!name_end || sscanf(name_end+1, " %c", &state) != 1) return false;
+ return state == 'R';
+}
+
 static FILE *part_file(const char *directory, const char *kind, size_t index)
 {
  char path[2048];
@@ -358,7 +376,13 @@ static int export_parallel(unsigned jobs, const char *directory, FILE *loads,
    if (!children[slot] || stopped_at[slot]) continue;
    size_t held = atomic_load(&work->current[slot]);
    long used = worker_cpu_ms(children[slot]);
-   if (used != cpu_ms[slot]) {cpu_ms[slot] = used;busy_at[slot] = now;}
+   /* A worker that is runnable but not scheduled - the host is
+    * oversubscribed - has an unchanged tick count for as long as it is
+    * starved, and was killed as hung at EXPORT_HUNG_SECONDS. Starvation is
+    * not a hang: state R means it wants a core, so keep the idle clock
+    * starting now. A worker blocked or spinning without CPU still ages out. */
+   if (worker_runnable(children[slot])) busy_at[slot] = now;
+   else if (used != cpu_ms[slot]) {cpu_ms[slot] = used;busy_at[slot] = now;}
    long since = atomic_load(&work->since[slot]);
    long cpu_since = atomic_load(&work->cpu_since[slot]);
    if (held != SIZE_MAX && report && now - since >= 60)
