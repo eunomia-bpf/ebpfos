@@ -6,9 +6,87 @@
 #include "../idioms/scalar_source_bits.h"
 #include "../idioms/integer_result_abi.h"
 #include "llvm/Analysis/ValueTracking.h"
+#include "llvm/IR/InstIterator.h"
+#include "llvm/IR/IntrinsicInst.h"
 #include "llvm/TargetParser/Triple.h"
 
 namespace component_link {
+// The native SysV va_start prologue saves incoming GP words beyond the named
+// source prefix. BTF describes those physical inputs as arbitrary scalar bits;
+// the logical C prototype remains available to component binding. This grants
+// no pointer capability and changes neither the LLVM arguments nor the body.
+inline bool normalizeNativeVariadicRegisterABI(llvm::Function &function) {
+  using namespace llvm;
+  auto *scope = function.getSubprogram();
+  if (!Triple(function.getParent()->getTargetTriple()).isBPF() ||
+      function.isDeclaration() || !function.isVarArg() || !scope || !scope->getType() ||
+      !function.hasFnAttribute("bpf-native-varargs") ||
+      function.getFnAttribute("bpf-native-varargs").getValueAsString() != "sysv-gpr")
+    return false;
+  bool starts = false;
+  for (Instruction &instruction : instructions(function))
+    if (auto *call = dyn_cast<IntrinsicInst>(&instruction))
+      starts |= call->getIntrinsicID() == Intrinsic::vastart;
+  if (!starts) return false;
+  // Match the backend's six SysV GP slots. Aggregate/vector formals use a
+  // different physical projection, handled by their existing ABI lowering.
+  constexpr unsigned registers = 6;
+  unsigned named = function.arg_size();
+  if (named >= registers) return false;
+  for (Argument &argument : function.args())
+    if (!argument.getType()->isPointerTy() &&
+        !argument.getType()->isIntegerTy(64) &&
+        !(argument.getType()->isIntegerTy() && argument.getType()->getIntegerBitWidth() < 64))
+      return false;
+  auto original = scope->getType()->getTypeArray();
+  if (original.size() != named + 2 || original[original.size() - 1]) return false;
+  uint64_t required = registers - named;
+  if (function.hasFnAttribute("bpf-native-vararg-count") &&
+      function.getFnAttribute("bpf-native-vararg-count").getValueAsString().getAsInteger(10, required))
+    return false;
+  unsigned tail = std::min<uint64_t>(required, registers - named);
+  if (!tail) return false;
+  SmallVector<StringRef, 8> widths;
+  if (function.hasFnAttribute("bpf-native-vararg-widths"))
+    function.getFnAttribute("bpf-native-vararg-widths").getValueAsString().split(widths, ',');
+  Module &module = *function.getParent();
+  if (!function.getMetadata("ebpfos.source.value-abi"))
+    function.setMetadata("ebpfos.source.value-abi", MDNode::get(module.getContext(), {scope->getType()}));
+  DIBuilder debug(module, true);
+  SmallVector<Metadata *, 8> types(original.begin(), original.end() - 1);
+  for (unsigned index = 0; index < tail; ++index) {
+    unsigned bits = index < widths.size() && widths[index] == "4" ? 32 : 64;
+    types.push_back(debug.createBasicType("__ebpfos_vararg_bits", bits, dwarf::DW_ATE_unsigned));
+  }
+  types.push_back(nullptr);
+  auto *signature = DISubroutineType::get(module.getContext(), scope->getType()->getFlags(),
+      scope->getType()->getCC(), debug.getOrCreateTypeArray(types).get());
+  auto *revised = MDNode::replaceWithDistinct(scope->clone());
+  ebpfos::rebaseDebugSubprogram(function, revised);
+  revised->replaceType(signature);
+  // Defined-function BTF requires a name for every typed input, including
+  // physical save slots without an LLVM Argument or a source variable.
+  SmallVector<Metadata *, 8> retained;
+  SmallVector<bool, 8> namedSlots(named + tail, false);
+  for (DINode *node : revised->getRetainedNodes()) {
+    retained.push_back(node);
+    if (auto *variable = dyn_cast<DILocalVariable>(node))
+      if (variable->getArg() && variable->getArg() <= namedSlots.size() &&
+          !variable->getName().empty()) namedSlots[variable->getArg() - 1] = true;
+  }
+  for (unsigned index = 0; index < namedSlots.size(); ++index)
+    if (!namedSlots[index])
+      retained.push_back(debug.createParameterVariable(revised,
+          "__ebpfos_physical_arg" + std::to_string(index + 1), index + 1,
+          revised->getFile(), revised->getLine(), cast<DIType>(types[index + 1]),
+          true, DINode::FlagArtificial));
+  revised->replaceRetainedNodes(debug.getOrCreateArray(retained));
+  debug.finalize();
+  errs() << "native_variadic_register_abi " << function.getName() << " named=" << named
+         << " saved=" << tail << '\n';
+  return true;
+}
+
 // LLVM's dead-argument/result elimination marks the old source prototype
 // DW_CC_nocall. An integer-only record may then have only one live integer
 // result register, even though the retained logical record is larger. Describe

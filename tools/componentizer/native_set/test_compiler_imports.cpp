@@ -5,12 +5,64 @@
 #include "../btf/btf_debug_types.h"
 #include "../whole_kernel/fixed_arity_calls.h"
 #include "../component_link/unreachable_exits.h"
+#include "../component_link/value_debug.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Verifier.h"
 #include <fstream>
 #include <iostream>
 using namespace llvm;
 using namespace ebpfos;
+static void nativeVariadicRegisterABI() {
+  // Five named inputs expose the R12 save; two expose the R3-R5 saves.
+  // Declared 32-bit tails must retain their narrower source transport.
+  for (unsigned named : {2U, 5U}) for (unsigned mode : {0U, 1U, 2U, 3U}) {
+    LLVMContext context; Module module("variadic-register-abi", context);
+    module.setTargetTriple(mode == 3 ? "x86_64-unknown-linux-gnu" : "bpfel");
+    DIBuilder debug(module); auto *file = debug.createFile("varargs.c", "/");
+    debug.createCompileUnit(dwarf::DW_LANG_C, file, "test", false, "", 0);
+    auto *word = debug.createBasicType("unsigned long", 64, dwarf::DW_ATE_unsigned);
+    SmallVector<Metadata *, 8> types(named + 1, word); types.push_back(nullptr);
+    auto *logical = debug.createSubroutineType(debug.getOrCreateTypeArray(types));
+    auto *scope = debug.createFunction(file, "variadic", "variadic", file, 1,
+        logical, 1, DINode::FlagZero, DISubprogram::SPFlagDefinition);
+    auto *function = Function::Create(FunctionType::get(Type::getInt64Ty(context),
+        SmallVector<Type *, 8>(named, Type::getInt64Ty(context)), true),
+        GlobalValue::ExternalLinkage, "variadic", module);
+    function->setSubprogram(scope);
+    if (mode != 2) function->addFnAttr("bpf-native-varargs", "sysv-gpr");
+    if (mode == 1) {
+      function->addFnAttr("bpf-native-vararg-count", "1");
+      function->addFnAttr("bpf-native-vararg-widths", "4");
+    }
+    IRBuilder<> builder(BasicBlock::Create(context, "entry", function));
+    auto *list = builder.CreateAlloca(ArrayType::get(builder.getInt8Ty(), 24));
+    builder.CreateCall(Intrinsic::getDeclaration(&module, Intrinsic::vastart,
+        {builder.getPtrTy()}), {list});
+    builder.CreateRet(function->getArg(0));
+    debug.finalize();
+    SmallVector<Instruction *, 8> body;
+    for (Instruction &instruction : instructions(function)) body.push_back(&instruction);
+    bool expected = mode < 2;
+    assert(component_link::normalizeNativeVariadicRegisterABI(*function) == expected);
+    assert(!component_link::normalizeNativeVariadicRegisterABI(*function));
+    assert(function->arg_size() == named && function->isVarArg());
+    unsigned index = 0;
+    for (Instruction &instruction : instructions(function)) assert(body[index++] == &instruction);
+    assert(index == body.size());
+    auto physical = function->getSubprogram()->getType()->getTypeArray();
+    assert(physical.size() == (expected ? (mode == 1 ? named + 3 : 8) : named + 2));
+    if (expected) {
+      assert(function->getMetadata("ebpfos.source.value-abi")->getOperand(0).get() == logical);
+      assert(!physical[physical.size() - 1]);
+      for (unsigned i = 0; i <= named; ++i) assert(physical[i] == types[i]);
+      auto *tail = cast<DIBasicType>(physical[named + 1]);
+      assert(tail->getEncoding() == dwarf::DW_ATE_unsigned);
+      assert(tail->getSizeInBits() == (mode == 1 ? 32 : 64));
+    }
+    assert(!verifyModule(module, &errs()));
+  }
+  std::cout << "native_variadic_register_abi,1\n";
+}
 static void unreachablePointerReturn() {
   LLVMContext context;
   Module module("unreachable-pointer-return",context);
@@ -57,6 +109,7 @@ static void unreachablePointerReturn() {
 }
 int main(int argc,char **argv) {
   if(argc!=2)return 2;
+  nativeVariadicRegisterABI();
   unreachablePointerReturn();
   auto *native=btf__new_empty();
   btf__set_pointer_size(native,8);

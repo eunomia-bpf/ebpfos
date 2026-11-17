@@ -63,6 +63,7 @@ struct AbiDebug : PassInfoMixin<AbiDebug> {
       if (Triple(module.getTargetTriple()).isBPF())
         changed |= component_link::normalizeFragmentParameters(function);
       changed |= component_link::normalizePointerResultABI(function);
+      changed |= component_link::normalizeNativeVariadicRegisterABI(function);
     }
     changed |= ebpfos::lowerIntegerResultABI(module) != 0;
     changed |= component_link::normalizeGlobalFragments(module, debug) != 0;
