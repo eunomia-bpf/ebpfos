@@ -33,7 +33,7 @@
     },
     "fold": "verified: the two bodies differ at the check_panic_on_warn definition (icmp eq i32 1, 0), so the fold changes the decision",
     "claim": "a warning raised by the selected process ends that boot while the peer's identical warning only logs",
-    "blocker": "none of the chosen checks is compiled into the isolation image, so the inspected process's body must be compiled with its check (the KReplay command in build/<unit>.cmd plus the define). The image itself stays 04-isolation; `make ... RUNG=04-isolation EXTRA_CONFIG=<fragment> config` is what rewrites kernel.config and is for a config window only. Remaining work is that compile plus the workload, both of which fit before the 2026-11-20 12:00 UTC freeze.",
+    "blocker": "none. The checked body is two replays plus a link (debug_body.py, verified); the image, its kernel.config and every other lane's measurement stay 04-isolation. Remaining is the arm's boot: publish that body to one process and raise the corruption from that process's own workload.",
     "note": "the switch rewrites kernel.config, so it runs in a window the other image users agree to, and RUNG=04-isolation without the fragment restores the case-study image",
     "checks": {
       "chosen": [
@@ -51,9 +51,11 @@
       "verified": [
         "LIST_HARDENED and DEBUG_LIST are both unset in the isolation config, so lib/list_debug.c is not compiled and __list_add_valid_or_report is absent from native.vmlinux, while check_panic_on_warn and __warn are present.",
         "with DEBUG_LIST off, __list_add_valid (include/linux/list.h:74) is the inline check and calls __list_add_valid_or_report, whose WARN(1, ...) (include/linux/bug.h:105) reaches check_panic_on_warn (kernel/panic.c:519) and so panic_on_warn, a plain __read_mostly int.",
-        "check_panic_on_warn is in the image's callable targets and its chain extracts with --inline-chain=check_panic_on_warn; --constant-global=panic_on_warn:1 is accepted."
+        "check_panic_on_warn is in the image's callable targets and its chain extracts with --inline-chain=check_panic_on_warn; --constant-global=panic_on_warn:1 is accepted.",
+        "the checked body links: llvm-link of the DEBUG_LIST mm/shmem unit and a CONFIG_LIST_HARDENED lib/list_debug unit gives 1 definition of __list_add_valid_or_report, 1 call to it inside shmem_get_folio_gfp, and 0 undeclared list_add_valid references.",
+        "fs/open.c filp_flush already contains CHECK_DATA_CORRUPTION from the image's own compile (mem_dump_obj + the WARN trap), and CONFIG_BUG_ON_DATA_CORRUPTION only chooses the branch inside that same body: with the define the WARN trap leaves the body and a printk+ud2 BUG takes its place. So a fatal-vs-warn switch needs no rebuilt unit at all."
       ],
-      "body": "a unit's exact Kbuild command is saved in build/<unit>.cmd; replaying it with the check's define, then taking the body through version-object, gives the same function with the check in its body",
+      "body": "a unit's exact Kbuild command is saved in build/<unit>.cmd; replaying it with the check's define gives the same function with the check in its body. The reporter it calls (lib/list_debug.c __list_add_valid_or_report, built only under CONFIG_LIST_HARDENED) is a separate unit, so its own replay is linked in as well: mm/shmem.o with DEBUG_LIST+LIST_HARDENED plus lib/list_debug.o defines the check inside shmem_get_folio_gfp with no undefined symbol, and 0 references without it.",
       "trigger": "a list_add in a path ordinary file I/O reaches (add_to_page_cache_lru and shmem_add_to_page_cache are in prepared/entries.json), with the inspected process handing a corrupted list"
     }
   }
