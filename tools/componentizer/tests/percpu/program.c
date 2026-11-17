@@ -36,7 +36,7 @@ SEC("syscall") int merged(void *ctx)
  if (*(volatile unsigned long *)ctx)
   asm volatile("movl %%gs:%1,%0" : "=r"(number) : "m"(cpu_number));
  else
-  asm volatile("movl %%gs:%P1,%0" : "=r"(number) : "p"(&cpu_number));
+  asm volatile("movl\t%%gs:%1,%0" : "=r"(number) : "m"(cpu_number));
  return number;
 }
 
