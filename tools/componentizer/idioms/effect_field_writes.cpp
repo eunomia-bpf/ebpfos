@@ -829,10 +829,10 @@ static std::vector<Binding> loadingBindingsImpl(Value *destination, Function &fu
   if(!joins.insert(destination).second)return {};
   auto leave=make_scope_exit([&]{joins.erase(destination);});
   // A source store may select between several independently described
-  // destinations. Retain every alternative for load-time authority; require
+  // destinations. Retain every alternative in the writer inventory too; require
   // complete resolution, and never consume this union as an all-writer,
   // non-null or pointer-lifetime fact. Cyclic or unknown alternatives refuse.
-  if(!bounded) {
+  {
     int64_t offset=0;
     auto *base=GetPointerBaseWithConstantOffset(destination,offset,
         function.getParent()->getDataLayout());
@@ -844,7 +844,7 @@ static std::vector<Binding> loadingBindingsImpl(Value *destination, Function &fu
     if(!alternatives.empty()) {
       std::vector<Binding> result;
       for(auto *alternative:alternatives) {
-        auto bindings=loadingBindingsImpl(alternative,function,signature,image,false,joins);
+        auto bindings=loadingBindingsImpl(alternative,function,signature,image,bounded,joins);
         if(bindings.empty())return {};
         for(auto binding:bindings) {
           if(__builtin_add_overflow(binding.offset,offset,&binding.offset) ||

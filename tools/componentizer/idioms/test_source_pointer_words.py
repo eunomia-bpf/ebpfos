@@ -76,6 +76,7 @@ def constructor_controls(tool, out):
     source = out/'constructors.c'
     source.write_text("""struct __attribute__((btf_decl_tag("bpf:abi-align:4"))) stored { unsigned value; };
 extern void *allocate(void);
+extern void *allocate_second(void);
 extern struct stored *alternate;
 struct stored *made_error(unsigned n) {
  if(n>32) return (void *)-22L;
@@ -109,6 +110,12 @@ struct stored *made_unreturned(unsigned n) {
  if(!p || !q) return (void *)-12L;
  p->value=n; q->value=n; return p;
 }
+struct stored *made_joined(unsigned n, unsigned choose) {
+ if(n>32) return (void *)-22L;
+ struct stored *p=choose ? allocate() : allocate_second();
+ if(!p) return (void *)-12L;
+ p->value=n; return p;
+}
 """)
     unit, image = out/'constructors.bc', out/'constructors.o'
     common = ['clang-18', '-target', 'bpf', '-O1', '-g', '-fno-delete-null-pointer-checks']
@@ -134,7 +141,8 @@ struct stored *made_unreturned(unsigned n) {
                            row['object_layout']=='1' for row in layouts), layouts
     for name, expected in [('made_error', True), ('made_null', True),
                            ('made_two', True), ('made_loaded', False),
-                           ('made_integer_only', False), ('made_unreturned', True)]:
+                           ('made_integer_only', False), ('made_unreturned', True),
+                           ('made_joined', True)]:
         bound = any(row['function']==name and row['origin']=='returned_object_layout'
                     for row in reports)
         assert bound == expected, (name, expected, reports)
@@ -144,7 +152,7 @@ struct stored *made_unreturned(unsigned n) {
         assert sum(row['function']==name and row['origin']=='returned_object_layout'
                    for row in reports) == count, (name, reports)
     bounds = list(csv.DictReader((out/'bounds.tsv').open(), delimiter='\t'))
-    for name in ('made_error', 'made_null'):
+    for name in ('made_error', 'made_null', 'made_joined'):
         assert any(row['function']==name and row['maximum']=='32' and
                    row['evidence']=='source_branch' for row in bounds), (name, bounds)
     assert all(row['read_promotion']=='0' for row in bounds), bounds
@@ -166,7 +174,7 @@ struct stored *made_unreturned(unsigned n) {
     unknown_layouts = list(csv.DictReader((out/'unknown-return-layouts.tsv').open(), delimiter='\t'))
     assert unknown_layouts and all(row['return_storage']=='0' and row['object_layout']=='0'
                                    for row in unknown_layouts), unknown_layouts
-    print('CONSTRUCTOR_LAYOUT_CONTROLS 6 errors=0 source_unchanged=1 read_promotions=0')
+    print('CONSTRUCTOR_LAYOUT_CONTROLS 7 errors=0 source_unchanged=1 read_promotions=0')
 
 def main():
     global a, args, before, check, expected, f, facts, ir, name, nonnull, old, operation, origin, out, p, pointer, text, w
