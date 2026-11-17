@@ -64,6 +64,35 @@ reasons, both from this base:
 So part of this population is the same loads showing up under a later,
 narrower refusal.
 
+## The printed value is the widened bound, exactly
+
+`-154618822656 = -(1<<31) * 72` and `-17179869184 = -(1<<31) * 8`, to the
+digit. Both are `S32_MIN` times the scale factor the log shows (`*= 72`,
+`<<= 3`). So the offending `smin` is not a measured value at all: it is
+`set_sext64_default_val(reg, 4)` — verifier.c:8806 — which assigns
+
+```c
+reg->smin_value = reg->s32_min_value = S32_MIN;
+reg->smax_value = reg->s32_max_value = S32_MAX;
+reg->umin_value = reg->u32_min_value = 0;
+reg->umax_value = U64_MAX;
+reg->var_off = tnum_unknown;
+```
+
+`coerce_reg_to_size_sx` (verifier.c:8786) reaches that `out:` whenever
+`top_smax_value != top_smin_value`, i.e. whenever the operand's bounds do not
+share their high 32 bits. For `smax=0xffffffff, smin=0` they do not (top
+words `0xffffffff` vs `0`), so a **zero-based unsigned** index is widened to
+`[S32_MIN, S32_MAX]` — a range that includes every negative number the test
+then rejects.
+
+The precise fix is therefore inside `coerce_reg_to_size_sx`: when the
+operand's upper 32 bits are known zero (`umax <= U32_MAX`), the sign
+extension cannot produce a negative value, and
+`[0, S32_MAX]`/`[0, u32_max]` is exact. That is a tighter bound, not a
+relaxed test, and it removes the whole 292-row family without touching
+`check_reg_sane_offset_scalar`.
+
 ## Candidate fix and its cost
 
 The test is a **sanity bound on the offset**, not a memory test:
