@@ -1239,3 +1239,75 @@ TREE/raw/realtime/20261117-current-image-ros2-typed-pairs. Both control
 programs now have their own ten-pair current-image cohorts. The observed
 tails still leave the approved real-time objective and kernel-path
 attribution open. The paper and benchmark definitions remain unchanged.
+
+## Repaired full image, ten cyclictest pairs, November 17
+
+Question: what latency gap remains on the repaired full isolation image
+against its own Native base, with host exposure recorded for every arm?
+Job 1403 /1794919663074157526 runs actual source 4dfb4a0b7b with kernel
+4e83a3af00. It completes in 1,652 seconds at 16:05:05 UTC. The preceding
+full-image smoke and paired-cost reader 1402 passes. This cohort uses the
+original cyclictest 2.11, 1,000 us period, four priority-80 threads,
+60-second measured runs, stress-ng 0.17.06 and PostgreSQL interference,
+4 GiB guest RAM and ten alternating Native/AOT pairs. Four vCPUs remain
+individually pinned to host CPUs 0–3. No tracing or IP sampling is enabled.
+
+Every arm records CONFIG_HZ=1000, high-resolution timers and PREEMPT_LAZY.
+All twenty pinning maps match. Native stays 5,018,624 bytes /
+mtime_ns 1794919156527520609, AOT 6,550,528 /
+1794929003245344062 across all twenty arm configuration receipts.
+The existing report phase reads retained data only; it boots no new guest.
+
+| Observation | Result |
+| --- | ---: |
+| Complete alternating pairs | 10 |
+| Native largest observed latency | 258,467 us |
+| AOT largest observed latency | 295,602 us |
+| Difference of cohort maxima, AOT minus Native | +37,135 us |
+| Median within-pair maximum-latency ratio | 0.967612 |
+| Full within-pair ratio range | 0.022460–28.764332 |
+| Median within-pair gap | −1,829 us |
+| Full within-pair gap range | −176,792 to +157,396 us |
+| Median PostgreSQL throughput cost | 1.047641 |
+| Full PostgreSQL cost range | 0.984754–1.137108 |
+
+The cohort maxima occur in different pairs: Native's maximum is pair 0,
+whose AOT maximum is 250,691 us; AOT's maximum is pair 1, whose Native
+maximum is 147,890 us. Their +37,135 us difference is therefore not a
+within-pair latency gap. The largest AOT-minus-Native paired gap is
++157,396 us in pair 7 (163,065 versus 5,669 us). Every pair and tail stays;
+no subtraction, exclusion or pooling with earlier images is performed.
+
+The median ratio below one does not establish a reliable latency improvement
+with this spread. Both images exceed the 1 ms period by large margins.
+Minimum per-thread progress ranges 58,451–58,988 cycles Native and
+58,489–59,334 AOT, below the requested 60,000. This is neither a sustained
+deadline demonstration nor a hard latency bound. It does not isolate a
+particular compiler fix from the simultaneously changed base and bodies.
+
+Plain host records cover all arms: maximum one-minute load per arm ranges
+5.72–8.42, summed vCPU runnable-wait exposure ranges
+4,028.427377–4,211.433039 ms per captured window, and every guest steal
+fraction is zero. Visible queue observations include 1403 and CONFIGS's
+1424, 1426, 1429, 1430 and 1431 memory/load probes. Their actual process
+names and queue snapshots remain in each arm's host-contention.jsonl.
+These windows do not have identical competing work; alternating order and
+fixed placement distribute exposure without proving equal host scheduling.
+The visible process namespace can omit other guests, and zero steal does
+not establish exclusive host CPU time.
+
+Aggregate runnable wait cannot attribute an individual outlier to a kernel
+path or be subtracted from its cyclictest maximum. The large tails stay
+unattributed pending temporally aligned evidence separating host scheduling
+from guest kernel execution. The stopped host scheduler trace route is not
+restarted. PREEMPT_RT remains published context only; no second kernel
+build/base is introduced. The approved real-time objective remains open.
+
+The complete extracts are
+[pairs-restored-full-20261117.csv](pairs-restored-full-20261117.csv) and
+[arms-restored-full-20261117.csv](arms-restored-full-20261117.csv).
+Raw receipts, requested settings, cyclictest JSON, PostgreSQL/stress output,
+per-arm inputs, affinity and contention records remain under
+TREE/raw/realtime/20261117-restored-full-control-loops. Results of ROS2
+reader 1406 belong to its separate `-ros2` tree and are pending here.
+Frozen benchmark settings, paper numbers and design are unchanged.
