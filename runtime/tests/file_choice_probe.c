@@ -30,11 +30,14 @@ static struct handle_snapshot observe(int fd, const char *phase, const char *han
  fprintf(stderr,"FILE_CHOICE %s %s bound=%u table=%llu splice=%llu\n",phase,handle,s.bound_operations,
   (unsigned long long)s.operations_table,(unsigned long long)s.splice_read);return s;
 }
-static void transfer(int fd)
+static void transfer(int fd, const char *phase, const char *handle)
 {
  int pipefd[2];char actual[4096];assert(!pipe(pipefd));assert(lseek(fd,0,SEEK_SET)==0);
- ssize_t n=splice(fd,NULL,pipefd[1],NULL,sizeof(actual),0);assert(n==extent);
+ fprintf(stderr,"FILE_SPLICE_ENTER %s %s expected=%zd\n",phase,handle,extent);
+ ssize_t n=splice(fd,NULL,pipefd[1],NULL,sizeof(actual),0);
+ fprintf(stderr,"FILE_SPLICE_RETURN %s %s actual=%zd\n",phase,handle,n);assert(n==extent);
  assert(read(pipefd[0],actual,n)==n);assert(!memcmp(actual,expected,n));
+ fprintf(stderr,"FILE_SPLICE_BYTES_OK %s %s bytes=%zd\n",phase,handle,n);
  close(pipefd[0]);close(pipefd[1]);
 }
 int main(int argc,char **argv)
@@ -54,13 +57,15 @@ int main(int argc,char **argv)
  assert(active.inode==peer.inode && active.handle!=peer.handle);
  assert(active.bound_operations && !peer.bound_operations);
  assert(active.splice_read!=baseline.splice_read && peer.splice_read==baseline.splice_read);
- transfer(old);transfer(selected);marker("observed",0);marker("withdrawn",1);
+ transfer(old,"published","old");transfer(selected,"published","selected");
+ marker("observed",0);marker("withdrawn",1);
  struct handle_snapshot retained=observe(selected,"withdrawn","selected");
  assert(retained.operations_table==active.operations_table && retained.splice_read==active.splice_read);
  int fresh=open(argv[1],O_RDONLY);assert(fresh>=0);
  struct handle_snapshot restored=observe(fresh,"withdrawn","fresh");
  assert(!restored.bound_operations && restored.splice_read==baseline.splice_read);
- transfer(old);transfer(selected);transfer(fresh);
+ transfer(old,"withdrawn","old");transfer(selected,"withdrawn","selected");
+ transfer(fresh,"withdrawn","fresh");
  close(fresh);close(selected);close(old);close(control);fclose(observations);marker("done",0);
  return 0;
 }
