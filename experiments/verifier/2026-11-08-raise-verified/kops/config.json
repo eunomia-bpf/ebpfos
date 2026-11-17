@@ -416,7 +416,7 @@
     "call_result_pointer_host_status": "SUCCESS13s; existing ten-mode fixture exact typed-call positive; missing/conflicting/inlineasm/KOperation negative; sourceABI/body/call identities/idempotence/LLVM verification; import25zeroerrors; host only",
     "call_result_pointer_host_output": "raw/kops-unreachable-exit-controls-register-call-result-c-descriptions-20261117",
     "call_result_pointer_rule": "retain the exact whole-value C pointer description already accepted for an ordinary call result; missing/conflicting/inlineasm/KOperation sources unresolved",
-    "call_result_pointer_next_class": "after917, collect all six historical911 register rows from actual full census diagnostics without another guest; use actual new Native identity and note full-census settings6144/4/60; only focused reprepare if actual census omitted the source fix",
+    "call_result_pointer_next_class": "focused tools/Source refresh and only six selected register entries AFTER917/918/919/920; verified-inputs never runs units, compiler09:22 and Sourceindex09:32 predate3f97header09:59 so current full census omits typed-call fix",
     "call_result_pointer_shared_kernel_note": "main pin advanced via CORE to3f43929d1; checked-out kernel and measured Native remainc6acd9425 at submission; never relabel c6ac guest results as new pin",
     "call_result_pointer_host_trial": "1794911847997277712",
     "call_result_pointer_host_actual_source": "2d0225d273",
@@ -429,6 +429,18 @@
     "call_result_pointer_owner_next_census_job": 917,
     "call_result_pointer_owner_sequence": "Native916 after host915; census917 after Native916; owner repaired queue and removed old permanently idle readers912-914",
     "call_result_pointer_reader_budget_failure": "8GiB inherited RLIMIT_AS minus2GiB reserve is below6656MiB guest cost; no guest/batch in912/913 before owner removed them",
-    "call_result_pointer_queue_recovery_note": "KOPS915host force-started after old full915 vanished; attempted exact TERM reached no process after concurrent owner repair; KOPS temporarily stashed only917 and immediately re-enqueued it; no before-reader replays submitted"
+    "call_result_pointer_queue_recovery_note": "KOPS915host force-started after old full915 vanished; attempted exact TERM reached no process after concurrent owner repair; KOPS temporarily stashed only917 and immediately re-enqueued it; no before-reader replays submitted",
+    "call_result_pointer_owner_native_status": "916SUCCESS10:56:03;757s;Native4e83a3af;soleimage5014528mtime1794912945999830979",
+    "call_result_pointer_owner_census_status": "917RUNNING;actualsourcec4d798770a/kernel4e83;actual15GiBbudget;package retains Source units",
+    "call_result_pointer_class_after": [
+      917,
+      918,
+      919,
+      920
+    ],
+    "call_result_pointer_class_output": "raw/kops-definition-subset-register-call-result-c-descriptions-20261117",
+    "call_result_pointer_class_native_kernel": "4e83a3af00508e09bbbed8a8ad24f9d4067a3ec0",
+    "call_result_pointer_class_native_image_size": 5014528,
+    "call_result_pointer_class_native_mtime_ns": 1794912945999830979
   }
 }
