@@ -2523,3 +2523,78 @@ neutral. Its CSV now explicitly names each pre-allocation reference
 post-allocation source-abi reference, preventing those two comparisons from
 being confused. A positive valid specialization still has to exceed its own
 Native threshold.
+
+
+### Actual returned layout matches; joined writer inventory, November 17
+
+The optional --return-layouts report in the existing effect-field-writes tool
+answers the unresolved matching question above without changing any decision.
+Job 1361 (source 89e360aa2a) fails in ten seconds while building this diagnostic:
+LLVM DITypeRefArray has size(), not empty(). No host fixture or actual input
+runs. Source 9461035620 fixes the interface spelling. Job 1362, actual
+9461035620 / kernel c6acd9425e, then passes the same 21 source-pointer-word
+and six constructor cases, plus valid/unknown-role report assertions, in 25
+seconds, followed by both current actual frontend inputs in two seconds.
+
+The actual create_pid_namespace report resolves sourceReturnStorage to Native
+BTF 96950 and objectParameterLayout=true. All 16 immediate members have equal
+names, offsets, widths and matching member type layouts; declaration tags do
+not obstruct the result. This rules out the hypothesized nested-layout
+mismatch in this input. The earlier candidate-only writer row was not evidence
+that its complete source return type failed to match.
+
+Inspection instead identifies the existing loadingBindingsImpl distinction:
+PHI/select destinations are expanded only in its non-bounded mode. The scalar
+all-writer inventory uses bounded mode, so a write through the two allocation
+results' PHI remains a layout candidate despite independently matching roots.
+Source ee4346bcb4, integrated 5e830449ee, applies the SAME alternative walk to
+both modes, preserving each mode on recursion. Every alternative must resolve;
+unknown/cyclic alternatives remain unresolved. All returned alternatives retain
+unresolvedStorage=true. The union supplies no direct pointer capability,
+non-nullness, allocation/alias identity, lifetime or publication fact.
+
+The existing constructor node gains one joined-destination case with two
+independent allocator calls, one guarded store and a returned PHI. Job 1363
+fails its fixture in 25 seconds before actual inputs: the test incorrectly
+expects the direct-pointer report to resolve that PHI. The all-writer bound
+rows already record the guarded store. The direct report intentionally uses
+pointerBinding, whereas the writer inventory uses loadingBindings. Source
+36527de799 corrects this distinction in the expectation and documentation;
+it still requires the joined store's source_branch evidence and open writer
+graph. Separately, source f402bcafd9 counts this one scalar store once per
+declaring field when both alternatives name that field, using the existing
+per-store field set. Its added assertion requires one joined bound row. These
+fixes change inventory accounting, not any of the six coverage definitions.
+Failed build and fixture evidence is retained; neither is a passing guest run.
+
+
+Final job 1365 / 1794908637310994056, actual/requested 36527de799 /
+c6acd9425e, passes all 21 pointer and seven constructor cases, including
+unknown-role negatives and exactly one joined scalar-store observation, in
+25 seconds. Both actual frontend diagnostics finish in one further second.
+The actual level row is now instruction 76, BTF 96950, byte 176, four bytes,
+maximum 32, source_branch, read_promotion=0. Its declaring-field summary has
+one write, one source-guarded write, 144 unknown writers, one unknown scalar
+span, writer_graph_closed=0 and read_promotion=0. Thus the local constructor
+write is tied to the declared destination, while the mutable-field invariant
+remains open. The direct pointer report still leaves the PHI unresolved.
+
+[constructor-local-evidence-20261117.csv](constructor-local-evidence-20261117.csv)
+adds before/after actual rows from 1362 and 1365. Optional full return-layout
+reports and field summaries remain under
+TREE/raw/attribution/20261117-constructor-return-match-size and
+20261117-constructor-joined-inventory; the failed attempts remain in
+steps-constructor-return-match-diagnostic and
+attribution/20261117-constructor-joined-writers. All job outcomes append to
+source-model-results.csv. These later changes affect diagnostic writer
+inventory and reporting; they add no production lowering, runtime check,
+field contract, BTF rewrite, guest, image writer or full export. The prior
+1360 subset/restore boot proof remains scoped to its recorded source.
+
+Conclusion: the actual record match succeeds and the joined destination
+inventory now retains its guarded writer once per field. Establishing all
+writers and alias, lifetime and replacement closure still precedes any
+mutable-field read permission. No new normal-verifier outcome, live
+publication or performance gain follows. Isolation configuration costs stay
+fork 1.135946, exec 1.150825 and key-value 1.046170 times Native from the
+prior ten-pair cohort. The valid specialization threshold remains open.
