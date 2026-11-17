@@ -2164,3 +2164,84 @@ in the sole image path and restores the retained known-good full manifest
 in place. The source/model and scalar controls above do not substitute for
 that real subset boot. Case-study runs stop on November 20 at 12:00 UTC; no
 full export is submitted before the affected-unit boot result.
+
+
+### Affected compiler subset boots and full-component normal loads, November 17
+
+Question: can the changed compiler boot its affected units before a full image
+export, and which of the four retained real component versions load normally
+on the current Native base and AOT image? These are focused correctness
+checks, with the existing measurement definitions unchanged.
+
+Jobs 1327–1329 use the single canonical source/build tree and kernel
+c6acd9425e. The affected diagnostic cohort combines the prior 47 read/fork
+units with the previously failing CPU-coordinate unit, mem_cgroup_css_alloc.
+The shared tools refresh both abi.so and subprograms.so. All 48 units finish
+current lowering; the ordinary preparation and exporter emit their subset.
+No full export is run. Job 1327 stops before preparation because the script
+module path is missing. After that adapter fix, 1328 completes lowering and
+export, then stops before linking because capture binding looked for Source
+in the report directory. Job 1329, source d340c88804, reuses that completed
+export and binds against the canonical prepared Source. Every failed attempt
+and its raw output remain available.
+
+The subset replaces the sole AOT image in place. Actual Native and subset
+AOT KVM boots run in parallel, with four vCPUs and 2 GiB per guest. Afterward
+the retained known-good full manifest from producer 1300 is linked back into
+the same image path and compared with Native again. Both links and both
+functional comparisons pass in 194 seconds. The six deterministic output
+modes match in each comparison: syscall, file-mask, page-fault,
+context-switch, file-fault and c-paths. The 24 per-boot/mode observations are
+in [compiler-subset-boot-20261117.csv](compiler-subset-boot-20261117.csv).
+Boot success does not establish invocation of every selected function, a
+performance gain, full-image coverage or a full export of the new compiler.
+The restored full manifest retains producer 1300's old compiled objects;
+the relinked image is 6,566,912 bytes (mtime_ns 1794900692552075985), while
+Native remains 5,022,720 bytes (mtime_ns 1794885071234767836);
+there is still one image and one Native base. Raw evidence is
+TREE/raw/attribution/20261117-compiler-subset-capture/subset-boot, with the
+completed subset export retained under
+20261117-compiler-subset-boot-import/subset-boot.
+
+Next, jobs 1330 and 1331 check the actual four-component original and changed
+packages from raw/components/pair-four-refresh-20261116/pair.json. Each
+version has its own preparation plan; Native and the restored AOT load its
+four objects in parallel. The existing normal-only exporter uses two load
+workers, 8 GiB per guest and the unchanged 60 CPU-second per-load budget.
+The 300-second guest deadline accommodates the batch. The two jobs are
+serialized because an unrelated visible opt process consumes about 32 GiB;
+this avoids overlapping two 24 GiB job reservations. The target durations
+are 14 and 21 seconds. No trusted retry or live publication is part of these
+normal-load diagnostics.
+
+| Actual component | Original on Native / AOT | Changed on Native / AOT |
+| --- | --- | --- |
+| alloc_pid | Both refused, −13, nullable entry pointer | Both refused, −13, nullable entry pointer |
+| filemap_get_entry | Both verified | Both verified |
+| inet_hash_connect | Both verified | Both verified |
+| loop_add | Both refused, −13, nullable untrusted pointer | Both refused, −13, nullable untrusted pointer |
+
+All 16 observations and first diagnostics are in
+[m10-four-normal-20261117.csv](m10-four-normal-20261117.csv). alloc_pid stops
+at instruction 3, `R6 invalid mem access 'mem_or_null'`. loop_add stops at
+instruction 114 in the original and 130 in the changed version,
+`R9 invalid mem access 'untrusted_ptr_or_null_'`. The driver return follows
+`__blk_mq_alloc_disk` and an IS_ERR comparison; that comparison alone leaves
+NULL possible in the current model. Each retained object reports
+source_invariant_metadata=false. These input packages differ from job 1326's
+fresh reference candidate, whose alloc_pid reaches the CPU budget. A refusal
+of these retained objects is not that candidate's terminal verdict, and the
+metadata difference alone does not establish which later failure a fresh
+source lowering would reach. Raw plans, ordinary load logs and full verifier
+traces remain under TREE/raw/attribution/20261117-m10-four-original and
+20261117-m10-four-changed. The milestone still includes two trusted component
+families; this result cannot be described as all four normally verified.
+
+The required affected-unit boot and current-image normal checks are now
+executed. The remaining generic work is the source entry/call pointer
+contract and the fresh process candidate's state growth, preserving real
+source assumptions and pointer/resource facts. No unconditional NULL
+relaxation, fabricated field bound or new runtime check was added. Current
+paired performance remains fork 1.135946, exec 1.150825 and key-value 1.046170;
+these new correctness jobs supply no replacement timing cohort. Case-study
+runs still stop November 20 at 12:00 UTC. Paper numbers remain frozen.
