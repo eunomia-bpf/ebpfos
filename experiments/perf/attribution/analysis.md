@@ -1802,3 +1802,46 @@ above remain observations of the actually booted incomplete image. They
 supply neither a complete-image M5 result nor a final specialization
 threshold. A corrected, stable Native/image cohort is required before the
 next comparison; workloads and historical numbers are unchanged.
+
+### Symbolic CPU coordinates survive branch merging, November 17
+
+Question: why does the corrected assembly export 1282 still fail before
+userspace? Its dependent composed control 1283 has queue status Success but
+actual scoped-rc=1, all phase cells absent, and an early kernel panic at
+mem_cgroup_css_alloc+0x72. The image reads GS:(CPU-area+0) and then dereferences
+that zero result at offset0x880. Native reads current_task at CPU-area+0x14020.
+This is a source-coordinate bug, not evidence of a completed live transaction.
+
+Retained unit0_33621 explains it. Two branch-local 64-bit reads name different
+CPU symbols (int_active_memcg and current_task), but their not-yet-bound
+instruction strings and payloads are identical. Only unknown metadata
+holds their distinct source identity. Stock optimization merges those calls
+and discards the differing metadata; late codegen therefore emits offset0.
+Later unmerged current_task reads retain their metadata and correct offset.
+The generic compiler repair retains symbol/addend as call attributes,
+matching existing durable operation-ID/payload transport. Distinct sources
+stay distinct, while a legitimately merged same-source call can recover its
+coordinate when metadata was dropped. The existing coordinate binder and
+source-type reader share that recovery. No call-path guard, verifier rule,
+compiled helper dispatch or symbol-specific exclusion is added.
+
+| Control | Result | Target seconds |
+| --- | --- | ---: |
+| 1295 existing host binary, same-source merge | 248 assertions pass | 6 |
+| 1296 real Linux unit re-emission | branch reads at0x245a0 /0x14020 retained | 106 |
+| 1297 first guest fixture preparation | unsupported p operand, before guest | 31 |
+| 1298 expanded same-/different-source host control | 256 assertions pass | 5 |
+| 1299 existing four-CPU KVM node | six normal loads,768 exact CPU comparisons,zero failures | 10 |
+
+The first fixture used a source operand form this MC lifter does not support;
+it was corrected to two supported spellings of the same memory operand.
+That failed codegen and its raw output remain. The successful control uses
+kernel c6acd9425e, the sole rebuilt Native base, and the existing per-CPU
+program/driver in defined and external-storage modes. Each existing,
+selected and merged route executes128times across four guest CPUs. Every
+loaded JIT body contains GS access and no call instruction. This extends
+one existing guest node and one existing host binary, without adding a host
+test node. It proves the focused emission/load/execute behavior; another
+full-image boot is still needed before performance pairs or the composed
+case study can use the repaired image. Historical timing rows are unchanged.
+Raw step and guest paths are retained in source-model-results.csv.

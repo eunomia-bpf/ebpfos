@@ -104,6 +104,8 @@ into BPF, while retaining and assembling a BPF provider's target assembly.
 It uses the section recipe's exporter/backend and compiler selection, then
 exports, links and compares the imported body with an independent native build.
 
+`tools/componentizer/tests/percpu/test_guest.py::test_guest` executes the existing, selected and branch-merged CPU reads in defined/external storage modes on four guest CPUs. Symbolic coordinates are bound before emission; loaded JIT bodies retain direct GS accesses. The existing host `test_percpu_effects` covers same-source merging and distinct-source separation.
+
 Check B compares the complete linked image with its matching native workload.
 Focused export/link controls retain their own input scope and receipts.
 
