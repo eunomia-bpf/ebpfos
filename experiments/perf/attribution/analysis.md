@@ -1942,3 +1942,51 @@ fork-pairs-20261117-rebuilt.csv, syscall-pairs-20261117-rebuilt.csv and
 syscall-summary-20261117-rebuilt.csv. All original raw and prior qualified
 results remain. These are development measurements; final freeze reruns and
 paper numbers are unchanged.
+
+### Native source read effects: correct precision, no read-body reduction yet
+
+The original decoded GS MOV can have no memory clobber, while the lowered
+KOperation used a broad write-all clobber. The shared compiler now retains
+that actual source distinction: the invocation stays volatile; a source read
+without a memory clobber gets memory(read); a source with a memory clobber
+keeps the original broad barrier. This uses the existing decoder's
+memoryClobber fact, not a verifier fact or a new instruction/check. Unknown
+or direct callers keep the conservative default. The existing kernel read
+helper lowering already uses the same LLVM readonly effect.
+
+Host 1306 passes 266 assertions in five seconds: an ordinary load before and
+after the CPU read folds to one when the source supplies no barrier, while
+an explicit source barrier retains two. The existing host binary is then
+extended to check an unused volatile read still executes; 1309 passes
+271 assertions in five seconds. No host test node is added. Existing KVM
+node 1308 passes in 37 target seconds: defined/external storage, three routes,
+four guest CPUs, six normal loads, 768 exact CPU-number comparisons, zero
+failures and direct GS/no CALL in each loaded JIT body. Native stays
+c6acd9425e. These controls establish source-effect preservation, not a
+complete-image performance gain.
+
+For actual body feedback, the prior compiler-derived read cohort's 33 names
+are resolved against the current Source index. The canonical lower_unit
+pipeline now accepts a parallel JSON cohort and calls the same existing
+lower function for each unit, writing the same shared unit outputs. It is
+not a second compiler pipeline or private build. Job 1307 uses 24 workers,
+takes 97 seconds including shared tool rebuild, and finishes all 33 units.
+Before/after direct BPF frame metrics are exactly equal: 1988 instruction
+slots, 63 stores and 75 loads. All program outputs retain pre-batch mtimes
+under the existing equal-byte output retention. Fresh assembly contains the
+readonly CPU attributes in get_current, vfs_read and fdget, so the change
+is present rather than an entirely unexercised option. Other shared compiler
+changes can also reach this re-emission; the cohort is source-matched, not
+an isolated compiler-binary A/B experiment.
+
+There is therefore no demonstrated reduction in these real read bodies from
+this change. Direct BPF frame accesses include locals and are not allocator-
+only spills. The fixture's one-load reduction cannot be converted into a
+Native speedup or credited against the specialization threshold. No new
+whole-image rebuild or timing replay was queued for this neutral subset;
+future justified compiler/JIT changes are batched before the next complete
+confirmation. Installed-image ratios from 1301 precede this source-effect
+change and remain attached to that actual image. The complete static extract
+is cpu-read-effects-20261117.csv; both raw phases and all focused results stay
+in their recorded paths. A valid scoped optimization beating Native remains
+open after the current overhead work.
