@@ -165,7 +165,7 @@ def main():
         lines = '\n'.join(line for line, _ in chosen[:args.kept])+'\n'
         (raw/'kept.tsv').write_text(lines)
         files['cand/kept.tsv'] = raw/'kept.tsv'
-    if args.many:
+    if args.many and chosen:
         lines = '\n'.join(line for line, _ in chosen)+'\n'
         (raw/'many.tsv').write_text(lines)
         files['cand/many.tsv'] = raw/'many.tsv'
