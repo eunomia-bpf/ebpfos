@@ -1,0 +1,118 @@
+"""What one image load leaves in the guest kernel, and whether it returns.
+
+The live transaction's own guests die at `link.rc 137` with the guest's
+`slab_unreclaimable` standing at about 5.7 GiB of a 6 GiB guest while the
+loader holds 13 MiB (raw/case1/20261117/sample-live). Two readings separate
+the causes, and this script takes both in one guest:
+
+  n-way  one `image-link` per plan, each loading one object and exiting, with
+         /proc/meminfo and /proc/vmallocinfo taken before and after it. Memory
+         that does not return when the loader exits was never released by the
+         kernel, so cutting the transaction into smaller pieces cannot help.
+  kept   one `image-link` per plan for several plans in sequence, which is what
+         the transaction does: every loaded program is held until the end.
+
+`vmallocinfo` names the caller of every vmalloc area, so the growth is
+attributed without CONFIG_SLUB_DEBUG (this image sets CONFIG_SLUB_TINY, which
+removes /proc/slabinfo and /sys/kernel/slab).
+
+usage:
+  python3 experiments/measure/live_memory.py --tree T --raw RAW --objects 8
+"""
+import argparse
+import json
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from tools.kvm_guest import guest  # noqa: E402
+
+MEMINFO = ('/bin/busybox grep -E "^(MemFree|MemAvailable|Slab|SUnreclaim|SReclaimable|'
+           'VmallocUsed|VmallocTotal|KernelStack|PageTables):" /proc/meminfo')
+
+
+def plans(tree, count):
+    """One plan per object, taken in the export's own order."""
+    batch = 'batch-000'
+    known = json.loads((tree/'inputs/prepared/export/files.json').read_text())
+    lines = (tree/'inputs/export'/batch/'image.tsv').read_text().splitlines()
+    result, seen = [], set()
+    for line in lines:
+        fields = line.split('\t')
+        if fields[2] in seen:
+            continue
+        seen.add(fields[2])
+        result.append((line, {name: known[name] for name in (fields[0], fields[4]) if name != '-'}))
+        if len(result) == count:
+            break
+    return result
+
+
+def launch(rounds, kept):
+    """Load every plan alone, then load several plans in one loader."""
+    body = ['exec 2>/output/controller.stderr',
+            '/bin/busybox ln -s busybox /bin/sh',
+            '/bin/busybox mkdir -p /dev /proc /sys',
+            '/bin/busybox mount -t proc proc /proc',
+            '/bin/busybox mount -t sysfs sysfs /sys',
+            '/bin/busybox mount -t cgroup2 none /sys/fs/cgroup',
+            '/bin/busybox mkdir -p /sys/fs/cgroup/a',
+            'echo "slabinfo: $(/bin/busybox ls /proc/slabinfo 2>&1)" > /output/present.txt',
+            'echo "slab-dir: $(/bin/busybox ls /sys/kernel/slab 2>&1 | /bin/busybox head -c 200)" >> /output/present.txt',
+            'echo "prog-load: $(/bin/busybox cat /proc/sys/kernel/unprivileged_bpf_disabled 2>&1)" >> /output/present.txt',
+            'snap() { echo "== $1" >> /output/meminfo.txt; ' + MEMINFO + ' >> /output/meminfo.txt; '
+            '  /bin/busybox cp /proc/vmallocinfo /output/vmallocinfo-$1.txt; }',
+            'snap before']
+    for index in range(rounds):
+        body.append(f'/cand/image-link --result /output/st-{index}.json --cgroup /sys/fs/cgroup/a '
+                    f'/cand/plan-{index}.tsv -- /bin/busybox true > /output/link-{index}.out 2>&1')
+        body.append(f'echo "rc={index} $?" >> /output/meminfo.txt')
+        body.append(f'/bin/busybox sleep 1; snap after-{index}')
+    if kept:
+        body.append('/cand/image-link --result /output/kept.json --cgroup /sys/fs/cgroup/a '
+                    '/cand/kept.tsv -- /bin/busybox true > /output/kept.out 2>&1')
+        body.append('echo "rc=kept $?" >> /output/meminfo.txt')
+        body.append('/bin/busybox sleep 1; snap after-kept')
+    return '\n'.join(body) + '\n'
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument('--tree', type=Path, required=True)
+    parser.add_argument('--raw', type=Path, required=True)
+    parser.add_argument('--objects', type=int, default=8)
+    parser.add_argument('--kept', type=int, default=8, help='plans loaded by one loader afterwards (0 skips)')
+    parser.add_argument('--image', default='aot', choices=('aot', 'native'))
+    parser.add_argument('--memory-mib', type=int, default=6144)
+    parser.add_argument('--timeout', type=int, default=900)
+    parser.add_argument('--image-link', type=Path,
+                        default=Path('/workspaces/.agent-state/toolchain/llvm-bpf/bin/image-link'))
+    args = parser.parse_args()
+    tree, raw = args.tree.resolve(), args.raw.resolve()
+    raw.mkdir(parents=True, exist_ok=True)
+    chosen = plans(tree, args.objects)
+    files = {'cand/image-link': args.image_link}
+    for index, (line, objects) in enumerate(chosen):
+        (raw/f'plan-{index}.tsv').write_text(line+'\n')
+        files[f'cand/plan-{index}.tsv'] = raw/f'plan-{index}.tsv'
+        files.update({'cand/'+name: path for name, path in objects.items()})
+    if args.kept:
+        lines = '\n'.join(line for line, _ in chosen[:args.kept])+'\n'
+        (raw/'kept.tsv').write_text(lines)
+        files['cand/kept.tsv'] = raw/'kept.tsv'
+    authority = json.loads((tree/'inputs/prepared/export/files.json').read_text()).get('field-authority.tsv')
+    if authority:
+        files['cand/field-authority.tsv'] = Path(authority)
+    with tempfile.TemporaryDirectory(prefix='live-mem-', dir='/var/tmp') as scratch:
+        scratch = Path(scratch)
+        guest(scratch/'work', raw, tree/'inputs'/(args.image+'.bzImage'), files,
+              launch(args.objects, args.kept), 'run', memory_mib=args.memory_mib,
+              timeout_seconds=args.timeout, retire_staging=True, staging_root=scratch)
+    print('memory probe complete', flush=True)
+
+
+if __name__ == '__main__':
+    main()
