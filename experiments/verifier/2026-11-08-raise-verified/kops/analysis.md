@@ -4838,3 +4838,21 @@ be assigned to kernel changes alone. Census settings are frozen; CONFIGS
 owns default changes. The earlier 145-row 39f R12 subset has 113 verified,
 17 rejected and 15 budget outcomes, with zero terminating R12 diagnostics;
 it does not establish the current full register_initialization class count.
+
+872 (source5a02abe2b9, Native035a7) fixes the void return and reaches the next
+ordinary-verifier refusal: "math between fp pointer and register with unbounded
+min value is not allowed", after 3341 instructions. Both compilations and guest
+boot pass; no comparison executes. Ten seconds, 4 GiB, PSS408369152, no excess.
+This dynamic operand model is not admitted; preserve its refusal separately.
+
+Next bounded fixture uses the identical 144 operand tuples as the existing
+CPU/C matrix, supplied as compile-time arguments to the same inline C adapter
+in the BPF source. This does not establish admission for arbitrary map-supplied
+operand indices, widths or lane shifts. Sixteen generated source shards compile
+in parallel into the existing shared build. Each BPF program is normally loaded
+once, and the objects reuse one observation map; four forked workers select
+the program for their matrix tuple and retain distinct map keys. Host adapter
+construction stays shared and out of line. No tuple is omitted, input runtime
+check added, verifier rule relaxed, or trusted load attempted. Native/prepared,
+census settings and semantic labels stay unchanged. Measurement definitions
+are unchanged.

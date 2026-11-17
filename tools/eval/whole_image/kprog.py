@@ -433,27 +433,30 @@ def run_operation_observer(tree,output,*,subject,workers=1,oracle_sources=(),bpf
         (output/(stem+'.json')).write_text(json.dumps(command)+'\n')
         with (output/(stem+'.log')).open('wb') as log:
             subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, check=True)
-    def compile_model():
-        with gzip.open(output/'model.bpf.c.gz','wb') as stream:
-            stream.write(bpf_model.read_bytes())
+    models=list(bpf_model) if bpf_model else []
+    def compile_model(item):
+        index,source=item
+        stem=f'model-{index}'
+        with gzip.open(output/(stem+'.bpf.c.gz'),'wb') as stream:
+            stream.write(source.read_bytes())
         command=['clang-18','-target','bpf','-mcpu=v3','-O2','-g','-ffreestanding',
                  '-I'+str(build),'-I'+str(PREFIX/'vendor/libbpf/src'),
                  '-I'+str(PREFIX/'vendor/libbpf/include/uapi'),'-I/usr/include/x86_64-linux-gnu',
-                 '-c',str(bpf_model),'-o',str(build/'register-model.o')]
-        (output/'model-build.json').write_text(json.dumps(command)+'\n')
-        with (output/'model-build.log').open('wb') as log:
+                 '-c',str(source),'-o',str(build/(stem+'.o'))]
+        (output/(stem+'-build.json')).write_text(json.dumps(command)+'\n')
+        with (output/(stem+'-build.log')).open('wb') as log:
             subprocess.run(command,stdout=log,stderr=subprocess.STDOUT,check=True)
-        with gzip.open(output/'model.o.gz','wb') as stream:
-            stream.write((build/'register-model.o').read_bytes())
-    with ThreadPoolExecutor(max_workers=min(workers,len(programs)+bool(bpf_model))) as pool:
-        model=pool.submit(compile_model) if bpf_model else None
+        with gzip.open(output/(stem+'.o.gz'),'wb') as stream:
+            stream.write((build/(stem+'.o')).read_bytes())
+    with ThreadPoolExecutor(max_workers=min(os.cpu_count() or 1,len(programs)+len(models))) as pool:
+        model_jobs=[pool.submit(compile_model,item) for item in enumerate(models)]
         list(pool.map(compile_program,programs))
-        if model:
+        for model in model_jobs:
             model.result()
     files={key:binary for key,binary,_ in programs}
     script='/check > /output/check.csv 2> /output/check.stderr\necho $? > /output/check.rc\n'
     if bpf_model:
-        files['model.o']=build/'register-model.o'
+        files.update({f'model-{index}.o':build/f'model-{index}.o' for index in range(len(models))})
         script=f'/check --bpf-observer {workers} > /output/controller.stdout 2> /output/controller.stderr\n'
         script+='echo $? > /output/check.rc\n'
     elif oracle_sources:
@@ -491,6 +494,8 @@ def register_observations(tree,output,jobs,*,stack_aliases=False,dispatch=False,
     # distinct-register and mixed high/low writes in the encodable bank.
     forms += [(8,dst,src,dshift,sshift) for dst in range(4)
               for src,dshift,sshift in ((dst,8,8),((dst+1)%4,8,8),(dst,8,0),(dst,0,8))]
+    model_chunks=[list(range(index,len(forms),max(1,min(jobs,16))))
+                  for index in range(max(1,min(jobs,16)))] if bpf else []
     code=[f'#include "{PREFIX}/kprog/fidelity/driver.h"',
           '#define X86_SIM_ENABLE_STACK 1',f'#include "{PREFIX}/kprog/x86/x86_sim_local_bpf.h"',
           '#ifdef KOPS_MODEL_BPF',
@@ -509,7 +514,7 @@ def register_observations(tree,output,jobs,*,stack_aliases=False,dispatch=False,
               '#define TRI_NO KPROG_HELPER_TRI_NO',
               '#define TRI_YES KPROG_HELPER_TRI_YES',
               '#define TRI_MODULE KPROG_HELPER_TRI_MODULE','#endif',*code]
-        code += ['#define KOPS_REGISTER_BPF 1',
+        code += ['#define KOPS_REGISTER_BPF 1',f'#define KOPS_MODEL_OBJECTS {len(model_chunks)}',
                  'struct register_arguments { uint32_t destination,input,width,aux; };',
                  'struct model_observation { struct state state; uint64_t native_base; struct register_arguments args; };']
     if dispatch:
@@ -571,7 +576,10 @@ def register_observations(tree,output,jobs,*,stack_aliases=False,dispatch=False,
                 # can leave a private stack pointer in R0 at its exit.
                 result_type='unsigned' if bpf else 'void'
                 result=['return width;'] if bpf else []
-                code += [f'static __attribute__((noinline)) {result_type} sim_dispatch(struct state *s,',
+                code += ['#ifdef KOPS_MODEL_BPF',
+                         '#define KOPS_DISPATCH_ATTRIBUTE __attribute__((always_inline)) inline',
+                         '#else','#define KOPS_DISPATCH_ATTRIBUTE __attribute__((noinline))','#endif',
+                         f'static KOPS_DISPATCH_ATTRIBUTE {result_type} sim_dispatch(struct state *s,',
                          'unsigned destination,unsigned input,unsigned width,unsigned aux) {',
                          *adapter,*result,'}']
             simulation=[f'sim_dispatch(s,{dst},{src},X86_WIDTH_{width},{(dshift<<8)|(sshift<<16)});']
@@ -603,21 +611,27 @@ def register_observations(tree,output,jobs,*,stack_aliases=False,dispatch=False,
     (output/'forms.json').write_text(json.dumps(metadata,indent=2)+'\n')
     bpf_model=None
     if bpf:
-        bpf_model=build/'register-model.bpf.c'
-        bpf_model.write_text('''#define KOPS_MODEL_BPF 1
+        bpf_model=[]
+        for chunk,indices in enumerate(model_chunks):
+            source=build/f'register-model-{chunk}.bpf.c'
+            text='''#define KOPS_MODEL_BPF 1
 #include "kprog-operations.h"
 struct {
  __uint(type,BPF_MAP_TYPE_ARRAY); __uint(max_entries,4);
  __type(key,__u32); __type(value,struct model_observation);
 } observations SEC(".maps");
-SEC("socket") int observe_registers(struct __sk_buff *ctx) {
+'''
+            for index in indices:
+                width,dst,src,dshift,sshift=forms[index]
+                text+=f'''SEC("socket") int observe_registers_{index}(struct __sk_buff *ctx) {{
  __u32 key=ctx->mark;
  struct model_observation *input=bpf_map_lookup_elem(&observations,&key);
  if (!input) return 0;
- return sim_dispatch(&input->state,input->args.destination,input->args.input,input->args.width,input->args.aux);
-}
-char LICENSE[] SEC("license")="GPL";
-''')
+ return sim_dispatch(&input->state,{dst},{src},X86_WIDTH_{width},{(dshift<<8)|(sshift<<16)});
+}}
+'''
+            source.write_text(text+'char LICENSE[] SEC("license")="GPL";\n')
+            bpf_model.append(source)
     workers=min(4,max(1,jobs))
     run_operation_observer(tree,output,subject='kprog scalar register/frame adapter',workers=workers,bpf_model=bpf_model)
     paths=([output/f'run/check-{index}.csv.gz' for index in range(workers)] if workers>1 else

@@ -330,3 +330,4 @@ a7f4337b7,will-856,register_class_complete,,,,,,,2,COMPLETE1770unique624verified
 035a7de11,will-869,shared_register_dispatch_stack_aliases,144,,,,,,6,PASSrealKVM4608comparisons0mismatches;oneadapterexpansion;prior867samebase289s;4GiBbudgetPSS249849856;boundednotsemanticadmission
 035a7de11,will-870,register_bpf_execution_initial,,,,,,,2,FAILhostcompilelibbpf_tristateredeclaration;BPFmodelcompiled;noguestorexecution;4GiBbudgetPSS341857280
 035a7de11,will-871,register_bpf_execution_header_fixed,,,,,,,17,FAILordinaryBPFmodelload;cannotreturnstackpointertocaller;hostandBPFcompilePASS;guestbootPASS;4GiBPSS351453184;noexecutioncomparison
+035a7de11,will-872,register_bpf_scalar_return,,,,,,,10,FAILordinaryBPFmodelload;unboundedminFPmath;voidexitfixed;hostBPFcompileandguestbootPASS;4GiBPSS408369152;noexecutioncomparison

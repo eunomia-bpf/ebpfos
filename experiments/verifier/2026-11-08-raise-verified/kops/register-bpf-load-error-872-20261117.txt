@@ -1,0 +1,47 @@
+Full raw log: /workspaces/store/trees/edit-loop-native/raw/kops-register-observations-register-bpf-scalar-return-20261117/run/model-load.log.gz
+
+1461: safe
+
+from 141 to 600: frame1: R3=fp0 R5=scalar(id=11,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-80=fp-16 fp-88=fp-24 fp-96=fp-32 fp-104=fp-8 fp-112=map_value(map=observations,ks=4,vs=368) fp-128=fp0 fp-264=scalar() fp-280=ppppscalar(id=11,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) fp-312=ppppscalar(id=2,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) fp-320=scalar() fp-328=scalar() fp-336=scalar()
+600: frame1: R3=fp0 R5=scalar(id=11,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-80=fp-16 fp-88=fp-24 fp-96=fp-32 fp-104=fp-8 fp-112=map_value(map=observations,ks=4,vs=368) fp-128=fp0 fp-264=scalar() fp-280=ppppscalar(id=11,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) fp-312=ppppscalar(id=2,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) fp-320=scalar() fp-328=scalar() fp-336=scalar()
+600: (bf) r6 = r3                     ; frame1: R3=fp0 R6=fp0
+601: (05) goto pc+855
+1457: (79) r2 = *(u64 *)(r10 -264)    ; frame1: R2=scalar(id=192) R10=fp0 fp-264=scalar(id=192)
+1458: (0f) r6 += r2
+mark_precise: frame1: last_idx 1458 first_idx 141 subseq_idx -1 
+mark_precise: frame1: regs=r2 stack= before 1457: (79) r2 = *(u64 *)(r10 -264)
+mark_precise: frame1: regs= stack=-264 before 601: (05) goto pc+855
+mark_precise: frame1: regs= stack=-264 before 600: (bf) r6 = r3
+mark_precise: frame1: regs= stack=-264 before 141: (16) if w2 == 0x0 goto pc+458
+mark_precise: frame1: parent state regs= stack=-264:  frame1: R2=Pscalar(smin=smin32=0,smax=umax=smax32=umax32=2,var_off=(0x0; 0x3)) R3=fp0 R5=Pscalar(id=11,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R8=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-80=fp-16 fp-88=fp-24 fp-96=fp-32 fp-104=fp-8 fp-112=map_value(map=observations,ks=4,vs=368) fp-128=fp0 fp-264=Pscalar() fp-280=ppppPscalar(id=11,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) fp-312=ppppscalar(id=2,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) fp-320=scalar() fp-328=scalar() fp-336=scalar()
+mark_precise: frame0: parent state regs= stack=:  R6=scalar(id=2,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0
+mark_precise: frame1: last_idx 140 first_idx 133 subseq_idx 141 
+mark_precise: frame1: regs= stack=-264 before 140: (bf) r3 = r6
+mark_precise: frame1: regs= stack=-264 before 139: (66) if w2 s> 0x2 goto pc+121
+mark_precise: frame1: regs= stack=-264 before 138: (66) if w2 s> 0x6 goto pc+64
+mark_precise: frame1: regs= stack=-264 before 137: (54) w2 &= 255
+mark_precise: frame1: regs= stack=-264 before 136: (bc) w2 = w8
+mark_precise: frame1: regs= stack=-264 before 135: (56) if w2 != 0x4 goto pc+34
+mark_precise: frame1: regs= stack=-264 before 134: (54) w2 &= 255
+mark_precise: frame1: regs= stack=-264 before 133: (bc) w2 = w5
+mark_precise: frame1: parent state regs= stack=-264:  frame1: R5=Pscalar(id=11,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=fp0 R8=Pscalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-80=fp-16 fp-88=fp-24 fp-96=fp-32 fp-104=fp-8 fp-112=map_value(map=observations,ks=4,vs=368) fp-128=fp0 fp-264=Pscalar() fp-280=ppppPscalar(id=11,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) fp-312=ppppscalar(id=2,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) fp-320=scalar() fp-328=scalar() fp-336=scalar()
+mark_precise: frame0: parent state regs= stack=:  R6=scalar(id=2,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0
+mark_precise: frame1: last_idx 59 first_idx 59 subseq_idx 133 
+mark_precise: frame1: regs= stack=-264 before 59: (56) if w5 != 0x4 goto pc+73
+mark_precise: frame1: parent state regs= stack=-264:  frame1: R5=Pscalar(id=11,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=fp0 R8=Pscalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-80=fp-16 fp-88=fp-24 fp-96=fp-32 fp-104=fp-8 fp-112=map_value(map=observations,ks=4,vs=368) fp-128=fp0 fp-264=Pscalar() fp-280=ppppPscalar(id=11,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) fp-312=ppppscalar(id=2,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) fp-320=scalar() fp-328=scalar() fp-336=scalar()
+mark_precise: frame0: parent state regs= stack=:  R6=scalar(id=2,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0
+mark_precise: frame1: last_idx 58 first_idx 27 subseq_idx 59 
+mark_precise: frame1: regs= stack=-264 before 58: (61) r5 = *(u32 *)(r10 -280)
+mark_precise: frame1: regs= stack=-264 before 57: (56) if w3 != 0x4 goto pc+8
+mark_precise: frame1: regs= stack=-264 before 56: (56) if w5 != 0x8 goto pc+9
+mark_precise: frame1: regs= stack=-264 before 55: (7b) *(u64 *)(r10 -128) = r6
+mark_precise: frame1: regs= stack=-264 before 54: (7b) *(u64 *)(r10 -336) = r9
+mark_precise: frame1: regs= stack=-264 before 53: (7b) *(u64 *)(r10 -328) = r7
+mark_precise: frame1: regs= stack=-264 before 52: (7b) *(u64 *)(r10 -320) = r0
+mark_precise: frame1: regs= stack=-264 before 51: (63) *(u32 *)(r10 -312) = r4
+mark_precise: frame1: regs= stack=-264 before 50: (54) w5 &= 255
+mark_precise: frame1: regs= stack=-264 before 49: (bc) w5 = w1
+mark_precise: frame1: regs= stack=-264 before 48: (7b) *(u64 *)(r10 -264) = r5
+mark_precise: frame1: regs=r5 stack= before 47: (79) r5 = *(u64 *)(r2 +344)
+math between fp pointer and register with unbounded min value is not allowed
+processed 3341 insns (limit 32000000) max_states_per_insn 7 total_states 175 peak_states 112 mark_read 0

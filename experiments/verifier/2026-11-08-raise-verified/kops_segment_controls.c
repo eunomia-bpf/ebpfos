@@ -14,33 +14,44 @@ uint64_t native_stack_base;
 #ifdef KOPS_REGISTER_BPF
 #include <bpf/libbpf.h>
 #include <sys/wait.h>
-static struct bpf_object *model_object;
-static int model_program, model_map;
+static struct bpf_object *model_objects[KOPS_MODEL_OBJECTS];
+static int model_programs[sizeof(forms)/sizeof(forms[0])], model_map = -1;
 
 static int load_model(void)
 {
 	static char log[1<<20];
-	struct bpf_object_open_opts options = {.sz=sizeof(options),
-		.kernel_log_buf=log,.kernel_log_size=sizeof(log),.kernel_log_level=2};
-	model_object=bpf_object__open_file("/model.o",&options);
-	if (libbpf_get_error(model_object)) return 1;
-	int result=bpf_object__load(model_object);
-	FILE *out=fopen("/output/model-load.log","w");
-	if (!out) return 1;
-	fputs(log,out);fclose(out);
-	if (result) return 1;
-	struct bpf_program *program=bpf_object__find_program_by_name(model_object,"observe_registers");
-	struct bpf_map *map=bpf_object__find_map_by_name(model_object,"observations");
-	if (!program || !map) return 1;
-	model_program=bpf_program__fd(program);model_map=bpf_map__fd(map);
-	struct bpf_prog_info info={};
-	union bpf_attr attr={.info={.bpf_fd=model_program,.info_len=sizeof(info),.info=(uintptr_t)&info}};
-	if (syscall(__NR_bpf,BPF_OBJ_GET_INFO_BY_FD,&attr,sizeof(attr))) return 1;
-	out=fopen("/output/model-info.json","w");if(!out)return 1;
-	fprintf(out,"{\"normal_load\":true,\"flags\":%u,\"bpf_instructions\":%u,\"jit_bytes\":%u}\n",
-		bpf_program__flags(program),info.xlated_prog_len/8,info.jited_prog_len);
-	fclose(out);
-	return 0;
+	FILE *info_out=fopen("/output/model-info.csv","w");
+	if (!info_out) return 1;
+	fputs("form,flags,bpf_instructions,jit_bytes\n",info_out);
+	for (unsigned index=0;index<KOPS_MODEL_OBJECTS;index++) {
+		char name[128];snprintf(name,sizeof(name),"/model-%u.o",index);
+		struct bpf_object_open_opts options = {.sz=sizeof(options),
+			.kernel_log_buf=log,.kernel_log_size=sizeof(log),.kernel_log_level=2};
+		struct bpf_object *object=bpf_object__open_file(name,&options);
+		if (libbpf_get_error(object)) return 1;
+		model_objects[index]=object;
+		struct bpf_map *map=bpf_object__find_map_by_name(object,"observations");
+		if (!map || (model_map>=0 && bpf_map__reuse_fd(map,model_map))) return 1;
+		log[0]=0;
+		int result=bpf_object__load(object);
+		snprintf(name,sizeof(name),"/output/model-load-%u.log",index);
+		FILE *out=fopen(name,"w");if(!out)return 1;
+		fputs(log,out);fclose(out);if(result)return 1;
+		if (model_map<0) model_map=bpf_map__fd(map);
+		for (unsigned form=index;form<form_count;form+=KOPS_MODEL_OBJECTS) {
+			snprintf(name,sizeof(name),"observe_registers_%u",form);
+			struct bpf_program *program=bpf_object__find_program_by_name(object,name);
+			if (!program) return 1;
+			model_programs[form]=bpf_program__fd(program);
+			struct bpf_prog_info info={};
+			union bpf_attr attr={.info={.bpf_fd=model_programs[form],
+				.info_len=sizeof(info),.info=(uintptr_t)&info}};
+			if (syscall(__NR_bpf,BPF_OBJ_GET_INFO_BY_FD,&attr,sizeof(attr))) return 1;
+			fprintf(info_out,"%u,%u,%u,%u\n",form,bpf_program__flags(program),
+				info.xlated_prog_len/8,info.jited_prog_len);
+		}
+	}
+	fclose(info_out);return 0;
 }
 
 static int execute_model(unsigned key, unsigned form, const struct state *input,
@@ -51,7 +62,7 @@ static int execute_model(unsigned key, unsigned form, const struct state *input,
 	union bpf_attr map={.map_fd=model_map,.key=(uintptr_t)&key,.value=(uintptr_t)&value,.flags=BPF_ANY};
 	if (syscall(__NR_bpf,BPF_MAP_UPDATE_ELEM,&map,sizeof(map))) return -1;
 	unsigned char packet[64]={};struct __sk_buff context={.mark=key};
-	union bpf_attr run={.test={.prog_fd=model_program,.data_size_in=sizeof(packet),
+	union bpf_attr run={.test={.prog_fd=model_programs[form],.data_size_in=sizeof(packet),
 		.data_in=(uintptr_t)packet,.ctx_size_in=sizeof(context),.ctx_in=(uintptr_t)&context,.repeat=1}};
 	if (syscall(__NR_bpf,BPF_PROG_TEST_RUN,&run,sizeof(run))) return -1;
 	if (syscall(__NR_bpf,BPF_MAP_LOOKUP_ELEM,&map,sizeof(map))) return -1;
@@ -120,7 +131,9 @@ int main(int argc, char **argv)
 			if(waitpid(children[index],&status,0)!=children[index] ||
 			   !WIFEXITED(status) || WEXITSTATUS(status))result=1;
 		}
-		bpf_object__close(model_object);return result;
+		for (unsigned index=0;index<KOPS_MODEL_OBJECTS;index++)
+			bpf_object__close(model_objects[index]);
+		return result;
 	}
 #endif
 	unsigned long old_gs;
