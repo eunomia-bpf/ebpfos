@@ -4,7 +4,9 @@ PERF_RUN ?= $(shell date -u +%Y%m%dT%H%M%SZ)
 .PHONY: perf-case-switch-prepare perf-case-switch-run
 .PHONY: perf-case-switch-discover
 perf-case-switch-discover:
-	$(PYTHON) experiments/usecases/uc1-specialized/application_cases.py --tree $(T) --run $(PERF_RUN) switch-discover
+	$(PYTHON) -m tools.toolchain test-component_link-link_units --output $(T)/compiler/link-units
+	$(PYTHON) experiments/usecases/uc1-specialized/application_cases.py --tree $(T) --run $(PERF_RUN) \
+	 --witness-function $(or $(PERF_SWITCH_FUNCTION),shmem_file_splice_read) switch-discover
 .PHONY: perf-case-switch-component
 perf-case-switch-component:
 	$(PYTHON) experiments/usecases/uc1-specialized/application_cases.py --tree $(T) --run $(PERF_RUN) \

@@ -210,7 +210,7 @@ int main(int argc,char **argv) {
   addRecord(record);auto &inputs=recordInputs[record];
   if(std::find(inputs.begin(),inputs.end(),input)==inputs.end())inputs.push_back(input);
  };
- std::string componentReport,componentSource;
+ std::string componentReport,componentSource,componentRoot;
  bool afterInitmem=false,components=false,taskView=false,bothScopes=false;std::set<std::string> viewChanges;
  for(int index=3;index<argc;++index) {
   if(StringRef(argv[index])=="--components") {components=true;continue;}
@@ -220,6 +220,9 @@ int main(int argc,char **argv) {
   }
   if(StringRef(argv[index])=="--component-source") {
    componentSource=argv[++index];continue;
+  }
+  if(StringRef(argv[index])=="--component-root") {
+   componentRoot=argv[++index];continue;
   }
   if(StringRef(argv[index])=="--inline-inputs") {
    if(index+1>=argc){errs()<<"inline inputs requires the owning native link receipt\n";return 2;}
@@ -1247,6 +1250,7 @@ stage("report-files",stageClock);
   quoted(holderField);
   detail<<char(10);
   bool matches=false;for(auto &name:sources)matches|=sourceMembers.count(name);
+  if(!componentRoot.empty())matches=component.getString("root_function").value_or("")==componentRoot;
   auto key=std::make_tuple(fileOperations,members.size(),entries.size(),component.getString("id")->str());
   if(!matches||members.size()<=1||entries.empty()||(selected&&key<=selectionKey))return false;
   selectionKey=std::move(key);return true;

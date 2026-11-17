@@ -15,6 +15,7 @@ import io
 from importlib import import_module
 import json
 import math
+import os
 from pathlib import Path
 import re
 import shlex
@@ -1053,7 +1054,8 @@ def discover_switch_components(a):
     out = a.tree/'raw/usecase-applications'/a.run/'discovery'
     Components.discover(listed[0], a.tree/'inputs/native.vmlinux', work=out,
                         reader=a.tree/'compiler/link-units', source_modules=listed[1:],
-                        remarks=['--inline-inputs', a.tree/'inputs/link.json'],
+                        remarks=['--inline-inputs', a.tree/'inputs/link.json',
+                                 '--component-root', a.witness_function],
                         after_initmem=True, task_view=True, report_source=a.switch_source)
     print(json.dumps(dict(catalog=str(out/'selection/catalog.json.gz'),
                           source=a.switch_source, publication='pending')))
@@ -1065,11 +1067,11 @@ def prepare_switch_component(a):
     from runtime.link.image_source import compile_components
     from tools import toolchain
     catalog = Components.open(a.switch_catalog)
-    selected = Components({**catalog.catalog, 'components': catalog.list(kind='operations')})
     out = a.tree/'raw/usecase-applications'/a.run/'component'
     compiler = a.tree/'compiler'
     image = a.tree/'inputs'/(a.image+'.vmlinux')
-    compile_components(selected, None, out, units=a.tree/'units/compilation.json',
+    compile_components(catalog, None, out, units=a.tree/'units/compilation.json',
+                       jobs=int(os.environ.get('JOBS', os.cpu_count() or 1)),
                        linker=compiler/'linker', driver=compiler/'driver',
                        codegen=compiler/'bpf-codegen',
                        packager=toolchain.path('test-component_link-native_component'),
