@@ -556,6 +556,8 @@ kops-parameter-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) \
 	  tools/aot/test_census.py::test_boot_body_and_native_call_survive_packaging
 kops-binding-tools:
+	git log -1 --oneline
+	git -C kernel log -1 --oneline
 	$(PYTHON) -m tools.toolchain --target census-unit --target bpf-codegen \
 	  --target units --target abi.so --target subprograms.so --target test-aot-koperation_calls --output $(C)
 kops-binding-preparation-controls: export KOP_BINDING_PREPARE_ONLY=1
