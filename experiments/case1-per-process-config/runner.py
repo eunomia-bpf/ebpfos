@@ -96,25 +96,41 @@ int main(int argc,char **argv){
 '''
 
 FILES_WORKLOAD = r'''#include <fcntl.h>
+#include <pthread.h>
 #include <stdio.h>
 #include <unistd.h>
-#define ROUNDS 200
+#define ROUNDS 500
+#define THREADS 8
 /* Creating a file makes the kernel allocate an inode and instantiate a
-   dentry, which is the path the rule's operations owner is created on. */
-int main(int argc, char **argv) {
-  const char *name = argc > 1 ? argv[1] : "worker";
+   dentry, which is the path the rule's operations owner is created on. ROS 2
+   creates files from many threads at once; the arm does the same, since a
+   refcount defect on that path needs two tasks on it. */
+static const char *worker_name;
+static unsigned opened[THREADS], failed[THREADS];
+static void *create_files(void *arg) {
+  long thread = (long)arg;
   char path[64];
-  unsigned opened = 0, failed = 0;
   for (int round = 0; round < ROUNDS; ++round) {
-    snprintf(path, sizeof path, "/tmp/%s-%d", name, round);
+    snprintf(path, sizeof path, "/tmp/%s-%ld-%d", worker_name, thread, round);
     int fd = open(path, O_CREAT | O_WRONLY | O_TRUNC, 0600);
-    if (fd < 0) { ++failed; continue; }
-    if (write(fd, "x", 1) != 1) ++failed;
+    if (fd < 0) { ++failed[thread]; continue; }
+    if (write(fd, "x", 1) != 1) ++failed[thread];
     close(fd);
-    ++opened;
-    unlink(path);
+    ++opened[thread];
+    /* Every fourth round keeps its file, so dentries stay instantiated and
+       the owner is put while other threads still resolve it. */
+    if (round % 4) unlink(path);
   }
-  printf("files,%s,%d,%u,%u\n", name, ROUNDS, opened, failed);
+  return 0;
+}
+int main(int argc, char **argv) {
+  pthread_t threads[THREADS];
+  unsigned total_opened = 0, total_failed = 0;
+  worker_name = argc > 1 ? argv[1] : "worker";
+  for (long i = 0; i < THREADS; ++i) pthread_create(&threads[i], 0, create_files, (void *)i);
+  for (int i = 0; i < THREADS; ++i) pthread_join(threads[i], 0);
+  for (int i = 0; i < THREADS; ++i) { total_opened += opened[i]; total_failed += failed[i]; }
+  printf("files,%s,%d,%u,%u\\n", worker_name, ROUNDS*THREADS, total_opened, total_failed);
   return 0;
 }
 '''
@@ -171,7 +187,7 @@ def workload(raw, kind='maps'):
     source, binary = raw/('workload-'+kind+'.c'), raw/('workload-'+kind+'.bin')
     source.write_text(FILES_WORKLOAD if kind == 'files' else WORKLOAD)
     command(raw, 'workload-build-'+kind,
-            ['clang-18', '-static', '-O2', source, '-o', binary])
+            ['clang-18', '-static', '-O2', '-pthread', source, '-o', binary])
     return binary
 
 
@@ -411,10 +427,19 @@ def main():
     rows = [row for arm in arms for row in run_arm(tree, raw, arm, args.boots)]
     for row in rows:
         print(json.dumps(row), flush=True)
+    # Arms are run in batches (a boot takes minutes), so a batch replaces its
+    # own arms' rows and keeps every other arm's. A workload that prints a
+    # different row kind adds columns, and the schema is the union.
+    keep = []
+    if (raw/'claim.csv').exists():
+        keep = [row for row in csv.DictReader((raw/'claim.csv').open())
+                if row['arm'] not in set(arms)]
+    merged = keep + rows
+    fields = list(dict.fromkeys(key for row in merged for key in row))
     with (raw/'claim.csv').open('w', newline='') as stream:
-        writer = csv.DictWriter(stream, list(rows[0]), lineterminator=chr(10))
+        writer = csv.DictWriter(stream, fields, lineterminator=chr(10))
         writer.writeheader()
-        writer.writerows(rows)
+        writer.writerows(merged)
 
 
 if __name__ == '__main__':
