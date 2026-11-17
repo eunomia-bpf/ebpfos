@@ -591,3 +591,57 @@ This closes the pending AOT application publication/withdrawal control.
 The body remains trusted, version engagement remains unobserved, and the
 package still has no operations map. Per-file coexistence, request-boundary
 selection and specialization gain remain open.
+
+### Preparing a real operations map and resolving final-link storage
+
+The current component reader streams a source-selected catalog from active
+Native/Source inputs without loading the old large catalog. Initial 1274
+finishes in 145 seconds but its existing largest-overlapping-source heuristic
+selects blkdev_ioctl, not the desired method. The reader now accepts an
+explicit component root for its report selection, leaving discovery, closure
+construction, admission and default selection unchanged. Explicit leaf roots
+also remain selectable. No function allowlist or admission gate is added.
+Job 1275 finishes in 158 seconds and retains the actual
+function:shmem_file_splice_read component and its discovered
+shmem_file_operations.splice_read binding. The existing image compiler and
+packager prepare its complete original closure in three seconds (1276),
+including the operations map previously absent from the simple witness.
+
+First live control 1277 fails before publication with -ENOENT. Its final
+ELF table offset is 2,315,456 while the provider BTF offset is 676,864; the
+local VAR is static and the loader's existing fallback only handles globals.
+The kernel already resolves unique resident storage by its actual symbol.
+The shared link-time lookup now permits a unique local allocation in the
+requested provider section to use that existing resolution path. Same-named
+local allocations still require matching coordinates. No kernel code, runtime
+I/O wrapper, verifier check or compiled instruction is changed.
+
+Focused host control 1280 passes in eleven seconds (pytest 9.06 seconds),
+covering unique local movement, ambiguous stale coordinates, exact duplicate
+coordinates and the existing provider checks. Initial 1278 failed to compile
+its fixture because added variable names collided with existing cases; those
+names were corrected. Dependent 1279 never executed. Real control 1281 then
+passes in 58 seconds: one trusted entry and its operations map publish and
+withdraw, application workers and sampled integrity/pg_amcheck pass. Rates
+are nginx 71,971.42 requests/s, Redis SET / GET 27,514.10 / 133,244.50 and
+PostgreSQL 4,499.613639 transactions/s. These remain unpaired diagnostics,
+not a specialization gain.
+
+An optional control-plane observer reuses the existing handle fixture and
+shared module builder. It adds file table/callback identities and bound-map
+observations, with no I/O hook or counter. A helper is intended to keep an
+unselected handle, open the same inode under publication, invoke actual
+splice on both and compare bytes, retain the selected handle after detach
+and open a fresh unselected handle. It runs alongside the existing apps.
+Initial 1284 is incomplete after 624 seconds: a phase does not complete and
+the original hold script waits indefinitely. This establishes no per-file
+coexistence or engagement result. The controller now bounds that phase and
+retains helper diagnostics on the existing guest console; bounded control
+1285 is the next diagnostic. Current application publication remains proven
+separately from that unfinished file-choice assertion.
+
+The coordinator's November 20 12:00 UTC kernel/compiler freeze is observed.
+The previously failed dependency chain was replaced by producer 1256 and
+real image controls 1271; old failed/stashed IDs are not revived. Per-request
+handoff, actual file-choice proof and a positive specialized-body comparison
+remain open.
