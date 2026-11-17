@@ -166,6 +166,7 @@ static void promotedIncomingParameterABI() {
     auto *b = builder.CreateLoad(ptr, builder.CreateConstGEP1_64(builder.getInt8Ty(), caller->getArg(0), 8));
     Value *actualFirst = unknown ? builder.CreateIntToPtr(caller->getArg(1), ptr) : a;
     auto *call = builder.CreateCall(root, {actualFirst, b, caller->getArg(1)});
+    call->setDebugLoc(DILocation::get(context, 2, 0, callerScope));
     builder.CreateRet(call);
     debug.insertDbgValueIntrinsic(caller->getArg(0), input, debug.createExpression(),
         DILocation::get(context, 2, 0, callerScope), a);
