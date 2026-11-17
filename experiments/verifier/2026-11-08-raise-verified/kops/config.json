@@ -441,6 +441,13 @@
     "call_result_pointer_class_output": "raw/kops-definition-subset-register-call-result-c-descriptions-20261117",
     "call_result_pointer_class_native_kernel": "4e83a3af00508e09bbbed8a8ad24f9d4067a3ec0",
     "call_result_pointer_class_native_image_size": 5014528,
-    "call_result_pointer_class_native_mtime_ns": 1794912945999830979
+    "call_result_pointer_class_native_mtime_ns": 1794912945999830979,
+    "call_result_pointer_class_job": 921,
+    "call_result_pointer_class_trial": "1794913127326862765",
+    "call_result_pointer_class_source": "33789b22de5334550001f28eca4fec1fce2a607b",
+    "call_result_pointer_class_status": "QUEUED after917/918/919/920; no new guest verdict yet",
+    "call_result_pointer_class_declared_memory_gib": 20,
+    "call_result_pointer_owner_census_source_note": "verified-package suppresses full units target but nested ProviderLowering does Source extraction for a missing provider; actual units binary09:22 predates3f97header09:59, so that extraction still uses the old source-description code",
+    "call_result_pointer_owner_native_btf_note": "newNative BTF extraction ran10:56:25 and cmp found identical bytes, so native.btf correctly keeps its older22:08mtime; stamp and recipe prove freshness"
   }
 }
