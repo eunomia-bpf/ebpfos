@@ -5325,3 +5325,35 @@ live return remain intact. Existing25 imports finish with zero errors.
 Host pipeline20s only; new definition passes require the next focused real
 load. Both repairs use shared existing modules; no new test node, Native
 image, runtime helper/check, measurement definition or census setting changes.
+
+### 2026-11-17: undefined-PHI/returning-operation focused result
+
+909 sourcefa0dded77c completes26/26 real normal-load verdicts on unchanged
+Native kernelc6acd9425e7214a1b87b20c874a5aae75701b7fa from owner891, captured
+image5010432/mtime_ns1794894843944256681. Frozen6144MiB/3loads/60CPU
+seconds/2048batch/600timeout; all16 retained labels complete, with0 missing,
+budget, infrastructure or incomplete outcomes.
+
+| Outcome | Selected baseline907 | Focused909 |
+| --- | ---: | ---: |
+| Verified | 0 | 3 |
+| Register initialization refusal | 26 | 20 |
+| Pointer provenance refusal | 0 | 2 |
+| Other verifier refusal | 0 | 1 |
+
+The new passes are futex_private_hash,skb_push andskb_put. Both ordinary
+noreturn continuations after returning KOperations now pass; actual terminal
+protection remains intact. All four undef-PHI register failures advance: one
+passes, two reach pointer refusals, and futex_wake_op reports invalid func
+unknown#976. Those three deeper failures remain trusted labels, not passes.
+The remaining20 register refusals are the unresolved physical entry-parameter
+class; no identical complete-caller replay is planned. Coverage definitions
+are unchanged, and common measurement receives the per-entry test verdicts.
+This focused rejected cohort supplies no whole-image regression guarantee.
+
+Compiler61s plus class283s; actual12GiB from20 declared, sampled
+PSS1370826752bytes, no excess. The previously completed extraction stayed
+current; no repeated eager Source refresh inflated this focused run. Full
+entry/comparison/classes, preparation, completeness and queue/memory/times
+evidence are committed. Raw guests remain under the run folder. No workload
+boot, Native or AOT image build occurred. Native/Source/prepared are released.

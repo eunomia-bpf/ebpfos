@@ -1,0 +1,27 @@
+function,before,after,first_diagnostic
+percpu_modalloc,rejected,rejected,R3 !read_ok
+do_change_type,rejected,rejected,R3 !read_ok
+add_tracer_options,rejected,rejected,R3 !read_ok
+bpf_mprog_tuple_put,rejected,rejected,R2 !read_ok
+hash_cands,rejected,rejected,R2 !read_ok
+aot_address_name,rejected,rejected,R5 !read_ok
+futex_unlock_pi,rejected,rejected,R9 invalid mem access 'scalar'
+futex_requeue,rejected,rejected,R1 type=scalar expected=fp
+bd_yield_claim,rejected,rejected,R2 !read_ok
+pcpu_block_refresh_hint,rejected,rejected,R3 !read_ok
+rb_range_buffer,rejected,rejected,R3 !read_ok
+futex_wake_op,rejected,rejected,invalid func unknown#976
+do_move_mount,rejected,rejected,R4 !read_ok
+futex_private_hash,rejected,verified,no terminating verifier diagnostic
+in_rbtree_lock_required_cb,rejected,rejected,R2 !read_ok
+sane_fdtable_size,rejected,rejected,R3 !read_ok
+do_mount_setattr,rejected,rejected,R3 !read_ok
+xdp_copy_frags_from_zc,rejected,rejected,R4 !read_ok
+inet_lhash2_bucket_sk,rejected,rejected,R3 !read_ok
+ovl_dir_reset,rejected,rejected,R2 !read_ok
+skb_push,rejected,verified,no terminating verifier diagnostic
+__ext4_sb_bread_gfp,rejected,rejected,R5 !read_ok
+skb_clone_fraglist,rejected,rejected,R2 !read_ok
+skb_put,rejected,verified,no terminating verifier diagnostic
+posixtimer_get_target,rejected,rejected,R2 !read_ok
+tcp_accecn_option_init.33627,rejected,rejected,R3 !read_ok
