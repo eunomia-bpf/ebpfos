@@ -337,6 +337,10 @@
     "register_class_comparison_sampled_pss": 2650030080,
     "ordinary_noreturn_source": "501f89e795",
     "ordinary_noreturn_host_job": 899,
-    "ordinary_noreturn_host_status": "passed ordinary external/source-noreturn continuation; call retained, live/terminal intact, idempotent; existing25 imports zero errors"
+    "ordinary_noreturn_host_status": "passed ordinary external/source-noreturn continuation; call retained, live/terminal intact, idempotent; existing25 imports zero errors",
+    "residual_r0_comparison_job": 900,
+    "residual_r0_comparison_source": "b12026321b",
+    "residual_r0_comparison_status": "running after host899;automatic22 residualR0 entries from898;same post891 Native",
+    "residual_r0_comparison_output": "raw/kops-definition-subset-register-r0-ordinary-noreturn-20261117"
   }
 }
