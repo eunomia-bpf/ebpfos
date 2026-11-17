@@ -438,37 +438,46 @@ def hint_body_controls(tree, physical_pairs, out):
     with ThreadPoolExecutor(max_workers=os.cpu_count()) as workers:
         built = list(workers.map(build, tasks))
     (out/'source-comparisons.json').write_text(json.dumps([row for _,row in built], indent=2)+'\n')
-    (out/'entries.json').write_text(json.dumps([entry for entry,_ in built], indent=2)+'\n')
-    prepare_image([entry for entry,_ in built], out, frame_reader=frames)
-    prepare_export(out, out/'export')
-    files = {name:Path(path) for name,path in json.loads((out/'export/files.json').read_text()).items()}
-    options = SimpleNamespace(run=out/'raw', reload_plan=None,
-        driver=tree/'inputs/exporter/image_export', kernel_image=tree/'inputs/native.bzImage',
-        verify_only=False, private_prototypes=False, load_jobs=4, memory_mib=4096,
-        cpus=4, timeout_seconds=180)
-    options.run.mkdir(exist_ok=True)
-    export_units(files, options)
-    raw = options.run/'run'
-    loads = list(csv_rows(raw/'objects/loads.csv.gz'))
-    bodies = list(csv_rows(raw/'objects/objects.csv.gz'))
-    rows = []
-    for record in bodies:
-        if record['index'] != '0' or int(record['error']) or not record['file']:
-            continue
-        index = int(record['program'].removeprefix('entry-'))
-        source = built[index][1]
-        obj = out/(record['program']+'-jit.o')
-        obj.write_bytes(gzip.decompress((raw/'objects'/(record['file']+'.gz')).read_bytes()))
-        metrics = counts(obj, [source['function']])
-        rows.append(dict(function=source['function'], hints=source['hints'],
-            **metrics[source['function']], exported_object=str(obj)))
+    def export_arm(hint):
+        group = [(entry,row) for entry,row in built if row['hints'] == hint]
+        folder = out/('on' if hint else 'off')
+        folder.mkdir(exist_ok=True)
+        (folder/'entries.json').write_text(json.dumps([entry for entry,_ in group], indent=2)+'\n')
+        prepare_image([entry for entry,_ in group], folder, frame_reader=frames)
+        prepare_export(folder, folder/'export')
+        files = {name:Path(path) for name,path in json.loads((folder/'export/files.json').read_text()).items()}
+        options = SimpleNamespace(run=folder/'raw', reload_plan=None,
+            driver=tree/'inputs/exporter/image_export', kernel_image=tree/'inputs/native.bzImage',
+            verify_only=False, private_prototypes=False, load_jobs=4, memory_mib=4096,
+            cpus=4, timeout_seconds=180)
+        options.run.mkdir(exist_ok=True)
+        export_units(files, options)
+        raw = options.run/'run'
+        loads = [dict(row,hints=hint) for row in csv_rows(raw/'objects/loads.csv.gz')]
+        bodies = list(csv_rows(raw/'objects/objects.csv.gz'))
+        rows = []
+        for record in bodies:
+            if record['index'] != '0' or int(record['error']) or not record['file']:
+                continue
+            index = int(record['program'].removeprefix('entry-'))
+            source = group[index][1]
+            obj = folder/(record['program']+'-jit.o')
+            obj.write_bytes(gzip.decompress((raw/'objects'/(record['file']+'.gz')).read_bytes()))
+            metrics = counts(obj, [source['function']])
+            rows.append(dict(function=source['function'], hints=hint,
+                **metrics[source['function']], exported_object=str(obj)))
+        return dict(hints=hint,export_rc=int(gzip.decompress((raw/'export.rc.gz').read_bytes())),
+                    loads=loads,bodies=rows)
+    # A transaction plan has unique targets. Independent load-only versions
+    # use two parallel guests of the same base, each retaining its own plan.
+    with ThreadPoolExecutor(max_workers=2) as workers:
+        arms = list(workers.map(export_arm, (False,True)))
     report = dict(selected=sorted(selected), source_comparisons=[row for _,row in built],
-        export_rc=int(gzip.decompress((raw/'export.rc.gz').read_bytes())),
-        loads=loads, bodies=rows,
-        limits='Same retained real component IR, option-only allocation comparison. Real KVM load/JIT export, no invocation of these full bodies, whole-image rebuild or workload speedup. Selection is diagnostic evidence, not an optimization/admission name list.')
+        arms=arms,
+        limits='Same retained real component IR, option-only allocation comparison. Parallel KVM load/JIT exports on the one Native base, no invocation of these full bodies, whole-image rebuild or workload speedup. Selection is diagnostic evidence, not an optimization/admission name list.')
     (out/'receipt.json').write_text(json.dumps(report, indent=2)+'\n')
     print(json.dumps(report))
-    if report['export_rc'] or len(rows) != len(tasks):
+    if any(arm['export_rc'] or len(arm['bodies']) != len(entries) for arm in arms):
         raise AssertionError('real body export incomplete; see '+str(out/'receipt.json'))
 
 
