@@ -20,6 +20,7 @@ usage:
   python3 experiments/measure/live_memory.py --tree T --raw RAW --objects 8
 """
 import argparse
+import gzip
 import json
 import shutil
 import sys
@@ -109,7 +110,10 @@ def main():
     args = parser.parse_args()
     tree, raw = args.tree.resolve(), args.raw.resolve()
     raw.mkdir(parents=True, exist_ok=True)
-    loads = args.loads.read_text() if args.loads else None
+    loads = None
+    if args.loads:
+        raw_loads = args.loads.read_bytes()
+        loads = (gzip.decompress(raw_loads) if raw_loads[:2] == b'\x1f\x8b' else raw_loads).decode()
     if not loads:
         (raw/'order.txt').write_text('export order\n')
     chosen = plans(tree, args.objects, loads)
