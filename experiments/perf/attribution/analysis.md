@@ -2115,3 +2115,52 @@ into a saving against its 2.4087% whole-compiled threshold or a positive
 specialization result. Batch this compiler change into the next justified
 image confirmation; the paper, benchmark setup and six definitions stay as
 written.
+
+### M10 relaxation checks on the restored current image, November 17
+
+The coordinator's audit requested a fresh normal-only check on image 1300
+after earlier dependent jobs died before execution. Job 1326 is submitted
+without a producer dependency and finishes all three existing targets in
+78 seconds. It records parent 7580fe2b85 / kernel c6acd9425e and uses the
+current Native base and installed AOT1300, both unchanged by this check.
+
+The two retained actual components use the fresh reference candidate from
+raw/attribution/20261116-m10-loop-reference/input-versions/candidate/files.json.
+Native and AOT run in parallel, each with 8 GiB and the existing 60 CPU-second
+load budget. The exporter is normal-only: no trusted retry supplies a success.
+
+| Actual component | Native normal load | Current AOT normal load |
+| --- | --- | --- |
+| filemap_get_entry | Verified | Verified |
+| alloc_pid | Budget exceeded,−62 | Budget exceeded,−62 |
+
+The accepted filemap body processes 126 instructions, with reported verification
+times 12,748 us Native and 6,346 us AOT. These are individual load diagnostics,
+not a verifier-speed benchmark. Both alloc_pid attempts exhaust 60 CPU seconds
+and supply no terminal rejection or admission. They do not prove that the
+process component is verified. This normal-load subset does not relabel
+CORE's four-component milestone or demonstrate live publication/execution of
+these two actual components.
+
+The existing source-address atomic32/64 fixtures then load normally and each
+execute 256 inputs correctly. The bounded native-source stack fixture also
+loads normally and executes256 inputs; its ordinary BPF control still refuses
+with −13 and executes zero inputs. All 768 positive observations match the
+expected result 17. No source truncation, mask, fabricated heap-field bound,
+new run-time/verifier check or compiler rewrite from verifier facts was added.
+The rows and remaining budget outcomes are in
+[source-model-results.csv](source-model-results.csv). Raw is
+TREE/raw/attribution/20261117-m10-current-image-normal, and step timings are
+in raw/steps-m10-current-image-normal.
+
+For the compiler boot-order instruction, units.mk's tools target already
+calls lower_unit.tools and the shared build_all. Its PLUGINS list contains
+both abi.so and subprograms.so, so no second installer is introduced. The
+new affected-cohort mode in the existing boot diagnostic refreshes those
+shared tools and canonical selected units before packaging/exporting them;
+it refreshes the compilation index too, so stale compiled labels cannot
+select an old object after a current lowering failure. It boots one subset
+in the sole image path and restores the retained known-good full manifest
+in place. The source/model and scalar controls above do not substitute for
+that real subset boot. Case-study runs stop on November 20 at 12:00 UTC; no
+full export is submitted before the affected-unit boot result.
