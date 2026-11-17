@@ -80,12 +80,21 @@ For each milestone, when reached:
     `other_task_executions 0`, `shared_object_read_across_cgroups true`;
     `judge.py` **6 passed, 0 failed, 1 unknown** (`cells_read_full_file`,
     re-run by CORE 2026-11-17; the unknown is the dropped-branch check, which
-    needs the per-file regression cells). Supplying the generic arm's cells
-    (`perfile.csv`, 12 selected cells) sets that check to **pass**: 0 of 12
-    read zero or short. Feeding the whole 108-row file instead reports `fail
-    6 of 36`, because the judge also counts the `specialized` arm, whose six
-    short disk reads belong to E2; the distinction and the table are in the
-    analysis.
+    needs the per-file regression cells). Six is the count for a run-only
+    call: the judge's other five conditions (`removed_reachable_code`,
+    `handwritten_wrappers`, `duplicated_objects` twice, `only_tunables`) are
+    only evaluated when `--prepared` names a packaged baseline/candidate pair,
+    and the one in `inputs/usecases/components` is the ext4 pair, not this
+    four-component one — feeding it there scores 11 passed but reads objects
+    from a different pair. Supplying the generic arm's boot cells sets that
+    check to **pass**: 0 of 12 read zero or short, all twelve reading the
+    full 1,048,576 B. Those twelve are the `00-generic/rows.json` rows of
+    `perfile-regression4-20261112` (before/after/peer×2/selected×2 ×
+    tmpfs/disk); that run's consolidated `perfile.csv` is no longer on disk,
+    so the rows are read from the arm's own JSON. Feeding instead the
+    36-cell `specialized` arm of `pf-20261110` reports `fail 6 of 36`,
+    because six of those cells are the short disk reads that belong to E2;
+    the distinction and the table are in the analysis.
     Measured split **two verified / two trusted** (`filemap_get_entry`,
     `inet_hash_connect` verified; `alloc_pid`, `loop_add` trusted). That
     split is read from 1434's own 16 transaction receipts, four per
