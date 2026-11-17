@@ -1,0 +1,18 @@
+class,definitions,top_cause,causes,examples
+pointer_provenance,3702,R1 invalid mem access 'scalar',160,x86_pmu_stop; bdev_count_inflight_rw; prev_badblocks
+memory_bounds,1725,"invalid access to memory, mem_size=8 off=8 size=8",758,blk_mq_dispatch_rq_list; part_inflight_show; part_uevent
+offset_bounds,1664,"R2 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",502,cpu_show_mds; __do_trace_pcie_link_event; pci_reset_function_locked
+other,1459,scalar pointer offset -9223372036854775808 is not allowed,70,__bitmap_weighted_or; __initstub__kmod_aperfmperf__213_546_bp_init_aperfmperfearly; __find_nth_bit
+program_context,315,program must be sleepable to call sleepable kfunc _copy_from_user,43,kstrtouint_from_user; uart_set_rs485_config; copy_clone_args_from_user
+call_structure,166,recursive call from __nla_validate_parse() to __nla_validate_parse(),96,emit_bpf_dispatcher; native_result_buffer_state; operations_alloc
+register_initialization,144,R0 !read_ok,9,alloc_low_pages; set_worker_desc; kthread
+ownership,76,R1 must be referenced or trusted,2,devkmsg_llseek; copy_creds; tick_check_new_device
+memory_alignment,71,misaligned access off (0x0; 0xffffffffffffffff)+0 size 4,9,page_cache_pipe_buf_try_steal; anon_pipe_put_page; perf_ibs_stop
+verifier_limit,66,The sequence of 1048577 jumps is too complex.,1,acpi_rs_get_pci_routing_table_length; bpf_prog_array_copy_info; __iov_iter_get_pages_alloc
+btf_prototype,61,arg#0 has unsupported set of tags,23,ioapic_configure_entry; try_enable_preferred_console; adjust_scalar_min_max_vals
+stack,52,invalid read from stack R2 off=0 size=1,23,print_worker_info; mapping_try_invalidate; begin_new_exec
+loop_bound,9,infinite loop detected at insn 227,9,show_all_workqueues; setup_boot_kprobe_events; dequeue_signal
+global_linkage,6,callback function not static,1,bpf_native_prog_init; event_function_call; securityfs_remove
+pointer_member_access,6,cannot access ptr member module with moff 0 in struct (anon) with off 0 size 4,4,trace_event_dyn_try_get_ref; d_add; trace_event_dyn_put_ref
+scalar_argument,3,R2 is not a scalar,1,__apply_microcode_amd; perf_restore_debug_store; __apply_microcode
+return_abi,2,Global function next_tgid() return value not void or scalar. Only those are supported.,2,next_tgid; format_decode
