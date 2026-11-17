@@ -5020,3 +5020,43 @@ not a new guest, runtime execution or definition admission. The subsequent
 real KVM comparison selects the entire873 R0 !read_ok register class
 automatically and runs only after the census and all class readers.
 Native035a7 and prepared inputs remain fixed until those readers finish.
+
+### 2026-11-17: completed register cohorts from census873
+
+Question: what remains of the historical register/R12 cohorts on the current
+census? Jobs892–894 recover the read-only collectors whose original dependencies
+failed after873 ended. All rows were already produced by real normal-load KVM
+guests on kernel035a7de11875633b2ab5a865237db641808d599f,6144MiB/3loads/60CPU
+seconds/2048batch. The collectors start no guests and change no prepared inputs.
+873 finished all17 batches/31690 rows but returned failure for infrastructure.
+Its original row tables and batch plans are retained in
+raw/kops-census873-final-20261117 before the owner's same-folder retry891.
+
+| Entry cohort | Selected | Matched | Verified | Other rejected | Budget | Incomplete | Infrastructure | R12 rejection |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Current register class | 144 | 144 | 0 | 143 | 0 | 0 | 0 | 1 |
+| Historical register1770 | 1770 | 1752 | 736 | 913 | 36 | 66 | 1 | 0 |
+| Previous R12 cohort145 | 145 | 145 | 113 | 17 | 7 | 8 | 0 | 0 |
+
+The18 unmatched historical identities are retained explicitly, not guessed or
+counted as verifier refusals. Entry cohorts are distinct from the measurement
+definition join; VERIFIED publishes the headline through the common command.
+The145 cohort has the same113 verified as the earlier39f subset, so this is
+confirmation on035a7, not113 new admissions. Each generated entry table, cohort,
+comparison, unmatched list, queue receipt and memory record is committed here.
+Each collector completes in4s; these are data-collection times, not guest times.
+
+Current register diagnostics: R0=50,R3=44,R4=19,R2=17,R5=9,R6=2,R8=1,R7=1,R12=1.
+The remaining R12 entry is device_create,object-0_18572.o,batch009. Instruction1
+spills R12 from a five-fixed-parameter variadic entry; the verifier initializes
+only its logical fixed parameters. This is the generic native variadic
+register-save ABI, not a proof-helper preserve-mask failure. The same entry
+contract explains early R2–R5 spills. Next fix describes physical variadic
+register transport while preserving the logical source ABI and code.
+
+Owner891 has since rebuilt the sole Native (image size5010432,mtime_ns
+1794894843944256681); its current results must not be labeled035a7. Failed
+881–887/889/890 dependency jobs had no worker; actual class comparisons need
+new dependencies after891 and its readers. R0 host control888 remains passed;
+its real class gain awaits that comparison. Measurement definitions and frozen
+census settings are unchanged.

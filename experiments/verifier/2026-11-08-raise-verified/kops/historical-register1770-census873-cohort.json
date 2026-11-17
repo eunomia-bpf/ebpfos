@@ -1,0 +1,23 @@
+{
+  "opcode": "TRAP",
+  "requires": null,
+  "source": "/workspaces/store/trees/edit-loop-native/raw/verified-census-20261115T112238Z",
+  "native_family": null,
+  "diagnostic": null,
+  "baseline_cohort": true,
+  "batch_size": 2048,
+  "memory_mib": 6144,
+  "load_jobs": 3,
+  "load_cpu_seconds": 60,
+  "timeout_seconds": 600,
+  "selection_error_class": "register_initialization",
+  "unmapped_definitions": 18,
+  "retained_missing": false,
+  "selected_definitions": 1770,
+  "prepared_entries": 1752,
+  "current_manifest_unmapped_definitions": 18,
+  "observed_definitions": 1752,
+  "collected_censuses": [
+    "/workspaces/store/trees/edit-loop-native/raw/verified-census-20261117T010748Z"
+  ]
+}

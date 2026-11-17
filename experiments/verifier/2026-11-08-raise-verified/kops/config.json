@@ -258,21 +258,21 @@
     "prior_r12_baseline": "raw/kops-definition-subset-register-class-1770-complete-a7-20261116/verification",
     "historical_class_entries": 1770,
     "prior_r12_entries": 145,
-    "verdict_source": "complete census873 through existing assembly_group collector; no duplicate loads",
+    "verdict_source": "completed census873 saved rows; collector recovery892-894; no duplicate guest loads",
     "owner_pointer_bounds_jobs": [
       881,
       882,
       883
     ],
     "scope": "entry-program cohorts; VERIFIED publishes definition counts with the common measurement command",
-    "current_register_collection_job": 885,
-    "historical_1770_collection_job": 886,
-    "historical_145_r12_collection_job": 887,
+    "current_register_collection_job": 892,
+    "historical_1770_collection_job": 893,
+    "historical_145_r12_collection_job": 894,
     "current_register_collection_output": "raw/kops-definition-subset-current-register-census873-20261117",
     "historical_1770_collection_output": "raw/kops-definition-subset-historical-register1770-census873-20261117",
     "historical_145_r12_collection_output": "raw/kops-definition-subset-historical-r12-145-census873-20261117",
     "current_native_mtime_ns": 1794866885967756724,
-    "collection_jobs_source": "ebfd00d8b8",
+    "collection_jobs_source": "8a1f05b646",
     "unreachable_return_class": "register_initialization: R0 !read_ok",
     "unreachable_return_rule": "materialize ordinary unreachable scalar/pointer exits by block; preserve actual terminals and live returns",
     "reprepare_only_after_jobs": [
@@ -302,6 +302,16 @@
       888
     ],
     "r0_unreachable_comparison_output": "raw/kops-definition-subset-register-r0-unreachable-paths-20261117",
-    "r0_unreachable_comparison_status": "queued; reprepare all current R0 refusals after readers; no Native build"
+    "r0_unreachable_comparison_status": "889 DependencyFailed without worker; reschedule after owner891 and class readers",
+    "census_status": "873 failed infrastructure; all 31690 planned rows preserved",
+    "census873_preserved_rows": "raw/kops-census873-final-20261117",
+    "current_register_entries": 144,
+    "current_r12_entries": 1,
+    "historical_1770_matched": 1752,
+    "historical_1770_unmapped": 18,
+    "historical_1770_verified": 736,
+    "historical_1770_r12": 0,
+    "prior145_verified": 113,
+    "prior145_r12": 0
   }
 }

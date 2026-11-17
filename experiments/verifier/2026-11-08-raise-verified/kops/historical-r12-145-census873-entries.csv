@@ -1,0 +1,146 @@
+object,program,function,status,first_error_class,bodies,body_count_source,diagnostic_scope,prototype_functions,prototype_entry_changed,source_invariant_metadata,native_sequence,load_error,caller_context_calls,verified_error,log_level,instruction,first_diagnostic,log_truncated,batch
+object-0_1347.o,amd_pmu_v2_enable_event,amd_pmu_v2_enable_event,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_1349.o,amd_pmu_cpu_starting,amd_pmu_cpu_starting,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,157,same insn cannot be used with different pointers,False,batch-000
+object-0_1350.o,amd_pmu_lbr_enable_all,amd_pmu_lbr_enable_all,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,33,program of this type cannot use helper bpf_unspec#0,False,batch-000
+object-0_1354.o,intel_pmu_nhm_enable_all,intel_pmu_nhm_enable_all,verified,verified,3,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_1355.o,intel_tfa_pmu_enable_all,intel_tfa_pmu_enable_all,verified,verified,2,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_1372.o,p6_pmu_disable_event,p6_pmu_disable_event,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_1374.o,pt_config_buffer,pt_config_buffer,rejected,pointer_provenance,1,load_func_info,normal,0,False,True,False,-22,0,-22,5,28,math between untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed,False,batch-000
+object-0_1444.o,reload_ucode_amd,reload_ucode_amd,verified,verified,2,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_18.o,native_read_msr.262,native_read_msr.262,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_27.o,intel_set_tfa,intel_set_tfa,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_38.o,p4_pmu_disable_all,p4_pmu_disable_all,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_39.o,p6_pmu_enable_event,p6_pmu_enable_event,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_43.o,zhaoxin_pmu_disable_event,zhaoxin_pmu_disable_event,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_435.o,stop_one_cpu_nowait,stop_one_cpu_nowait,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_49.o,wrmsrq,wrmsrq,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_90.o,arch_stack_walk_reliable,arch_stack_walk_reliable,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-000
+object-0_914.o,copy_mnt_idmap,copy_mnt_idmap,budget_exceeded,budget_exceeded,1,prepared_elf,normal,0,False,True,False,-62,0,0,0,,load CPU budget exceeded: 60 seconds,False,batch-000
+object-0_2820.o,arch_memremap_wb,arch_memremap_wb,verified,verified,7,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-001
+object-0_2830.o,pat_cpu_init,pat_cpu_init,verified,verified,2,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-001
+object-0_3224.o,__bpf_strncasecmp,__bpf_strncasecmp,rejected,memory_bounds,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,42,"invalid access to memory, mem_size=1 off=1 size=1",False,batch-001
+object-0_3293.o,x86_fsbase_write_cpu,x86_fsbase_write_cpu,verified,verified,1,load_func_info,normal,0,False,False,True,0,,0,0,,no terminating verifier diagnostic,False,batch-001
+object-0_3480.o,execmem_vmalloc,execmem_vmalloc,verified,verified,2,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-001
+object-0_4015.o,amd_pmu_lbr_read,amd_pmu_lbr_read,budget_exceeded,budget_exceeded,1,prepared_elf,normal,0,False,True,False,-62,0,0,0,,load CPU budget exceeded: 60 seconds,False,batch-001
+object-0_4019.o,intel_pmu_save_and_restart,intel_pmu_save_and_restart,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-001
+object-0_4026.o,__x86_pmu_enable_event.428,__x86_pmu_enable_event.428,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-001
+object-0_4036.o,intel_pmu_arch_lbr_restore,intel_pmu_arch_lbr_restore,budget_exceeded,budget_exceeded,1,prepared_elf,normal,0,False,True,False,-62,0,0,0,,load CPU budget exceeded: 60 seconds,False,batch-001
+object-0_5343.o,x86_pmu_disable_all,x86_pmu_disable_all,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-002
+object-0_5345.o,amd_pmu_test_overflow_topbit,amd_pmu_test_overflow_topbit,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-002
+object-0_5355.o,__intel_pmu_enable_all,__intel_pmu_enable_all,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-002
+object-0_5367.o,native_read_msr.597,native_read_msr.597,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-002
+object-0_5501.o,arch_bpf_stack_walk,arch_bpf_stack_walk,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-002
+object-0_7925.o,platform_device_add_resources,platform_device_add_resources,budget_exceeded,budget_exceeded,1,prepared_elf,normal,0,False,True,False,-62,0,0,0,,load CPU budget exceeded: 60 seconds,False,batch-003
+object-0_8007.o,x86_pmu_enable_all,x86_pmu_enable_all,verified,verified,2,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-003
+object-0_8013.o,perf_ibs_event_update,perf_ibs_event_update,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-003
+object-0_8023.o,intel_pmu_handle_irq,intel_pmu_handle_irq,verified,verified,3,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-003
+object-0_8030.o,knc_pmu_disable_event,knc_pmu_disable_event,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-003
+object-0_8033.o,p4_pmu_init,p4_pmu_init,verified,verified,3,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-003
+object-0_8038.o,zhaoxin_pmu_enable_all,zhaoxin_pmu_enable_all,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-003
+object-0_8703.o,copy_from_kernel_nofault,copy_from_kernel_nofault,incomplete,incomplete,1,prepared_elf,normal,0,False,True,False,-62,0,0,0,,load worker ended during this load (signal 9),False,batch-004
+object-0_8782.o,vmalloc_noprof,vmalloc_noprof,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-004
+object-0_8919.o,iomap_iter,iomap_iter,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,80,same insn cannot be used with different pointers,False,batch-004
+object-0_9046.o,msr_set_bit,msr_set_bit,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-004
+object-0_9325.o,read_current_timer,read_current_timer,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-004
+object-0_9339.o,__x86_pmu_enable_event,__x86_pmu_enable_event,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-004
+object-0_9341.o,amd_pmu_v2_enable_all,amd_pmu_v2_enable_all,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-004
+object-0_9347.o,msr_event_update,msr_event_update,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-004
+object-0_9355.o,intel_pmu_enable_all,intel_pmu_enable_all,verified,verified,2,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-004
+object-0_9367.o,pt_event_start,pt_event_start,incomplete,incomplete,1,prepared_elf,normal,0,False,True,False,-62,0,0,0,,load worker ended during this load (signal 9),False,batch-004
+object-0_9370.o,zhaoxin_pmu_enable_event,zhaoxin_pmu_enable_event,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-004
+object-0_9449.o,mwait_play_dead,mwait_play_dead,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,21,program of this type cannot use helper bpf_unspec#0,False,batch-004
+object-0_9481.o,ioremap_wt,ioremap_wt,verified,verified,7,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-004
+object-0_9482.o,early_ioremap_pmd,early_ioremap_pmd,rejected,other,1,load_func_info,normal,0,False,True,True,-22,0,-22,5,16,program of this type cannot use helper bpf_unspec#0,False,batch-004
+object-0_9589.o,__schedule,__schedule,incomplete,incomplete,2,prepared_elf,normal,0,False,True,True,-62,0,0,0,,load worker ended during this load (signal 9),False,batch-004
+object-0_9956.o,native_read_msr_safe,native_read_msr_safe,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-004
+object-0_10352.o,dup_iter,dup_iter,budget_exceeded,budget_exceeded,1,prepared_elf,normal,0,False,True,False,-62,0,0,0,,load CPU budget exceeded: 60 seconds,False,batch-005
+object-0_10376.o,__rdmsr_safe_on_cpu,__rdmsr_safe_on_cpu,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-005
+object-0_10378.o,msr_clear_bit,msr_clear_bit,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-005
+object-0_10412.o,msix_capability_init,msix_capability_init,incomplete,incomplete,7,prepared_elf,normal,0,False,True,True,-62,0,0,0,,load worker ended during this load (signal 9),False,batch-005
+object-0_10674.o,amd_pmu_v2_handle_irq,amd_pmu_v2_handle_irq,verified,verified,2,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-005
+object-0_10737.o,tsc_read_refs,tsc_read_refs,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-005
+object-0_10766.o,bsp_init_amd,bsp_init_amd,verified,verified,2,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-005
+object-0_10771.o,find_patch,find_patch,rejected,offset_bounds,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,16,"R1 unbounded memory access, make sure to bounds check any such access",False,batch-005
+object-0_10784.o,calibrate_APIC_clock,calibrate_APIC_clock,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-005
+object-0_11216.o,bpf_strnchr,bpf_strnchr,rejected,memory_bounds,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,32,"invalid access to memory, mem_size=1 off=1 size=1",False,batch-005
+object-0_11468.o,__kmalloc_large_noprof,__kmalloc_large_noprof,verified,verified,3,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-005
+object-0_12000.o,calibrate_delay,calibrate_delay,incomplete,incomplete,4,prepared_elf,normal,0,False,True,False,-62,0,0,0,,load worker ended during this load (signal 9),False,batch-005
+object-0_12029.o,intel_pmu_lbr_read_32,intel_pmu_lbr_read_32,rejected,pointer_provenance,1,load_func_info,normal,0,False,True,False,-22,0,-22,5,86,math between untrusted_ptr_or_null_ pointer and 8522825728 is not allowed,False,batch-005
+object-0_12031.o,p4_pmu_disable_event,p4_pmu_disable_event,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-005
+object-0_12147.o,ioremap_wc,ioremap_wc,verified,verified,7,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-005
+object-0_12780.o,vmalloc_32_noprof,vmalloc_32_noprof,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-006
+object-0_12801.o,__kmalloc_cache_noprof,__kmalloc_cache_noprof,rejected,memory_bounds,6,load_func_info,normal,0,False,True,True,-13,1,-13,5,242,R7 is ptr_list_head invalid negative access: off=-16,False,batch-006
+object-0_13041.o,__wrmsr_safe_on_cpu,__wrmsr_safe_on_cpu,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-006
+object-0_13338.o,x86_pmu_enable_event,x86_pmu_enable_event,verified,verified,2,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-006
+object-0_13349.o,check_msr,check_msr,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-006
+object-0_13354.o,intel_pmu_read_event,intel_pmu_read_event,verified,verified,2,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-006
+object-0_13355.o,core_pmu_enable_all,core_pmu_enable_all,verified,verified,2,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-006
+object-0_13359.o,intel_pmu_pebs_disable,intel_pmu_pebs_disable,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-006
+object-0_13362.o,intel_pmu_lbr_read_64,intel_pmu_lbr_read_64,rejected,pointer_provenance,1,load_func_info,normal,0,False,True,False,-22,0,-22,5,273,math between untrusted_ptr_or_null_ pointer and 8522825728 is not allowed,False,batch-006
+object-0_13363.o,intel_pmu_arch_lbr_init,intel_pmu_arch_lbr_init,verified,verified,5,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-006
+object-0_13385.o,show_stack,show_stack,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-006
+object-0_13404.o,cyc2ns_init_boot_cpu,cyc2ns_init_boot_cpu,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-006
+object-0_13423.o,update_spec_ctrl,update_spec_ctrl,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-006
+object-0_13428.o,intel_set_max_freq_ratio,intel_set_max_freq_ratio,verified,verified,2,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-006
+object-0_13469.o,hpet_enable,hpet_enable,verified,verified,10,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-006
+object-0_13480.o,ioremap_uc,ioremap_uc,verified,verified,7,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-006
+object-0_13618.o,pull_dl_task,pull_dl_task,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-006
+object-0_14059.o,vmalloc_array_noprof,vmalloc_array_noprof,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-006
+object-0_14134.o,__kmalloc_cache_node_noprof,__kmalloc_cache_node_noprof,rejected,memory_bounds,6,load_func_info,normal,0,False,True,True,-13,1,-13,5,243,R7 is ptr_list_head invalid negative access: off=-16,False,batch-006
+object-0_14239.o,kernel_read_file,kernel_read_file,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-006
+object-0_14672.o,perf_msr_probe,perf_msr_probe,rejected,pointer_provenance,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,18,R7 invalid mem access 'scalar',False,batch-007
+object-0_14681.o,icl_set_topdown_event_period,icl_set_topdown_event_period,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-007
+object-0_14688.o,core_pmu_enable_event,core_pmu_enable_event,verified,verified,2,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-007
+object-0_14694.o,intel_pmu_lbr_reset_32,intel_pmu_lbr_reset_32,incomplete,incomplete,1,prepared_elf,normal,0,False,False,False,-62,0,0,0,,load worker ended during this load (signal 9),False,batch-007
+object-0_14704.o,x86_gsbase_write_cpu_inactive,x86_gsbase_write_cpu_inactive,rejected,other,2,load_func_info,normal,0,False,False,True,-22,0,-22,5,32,invalid func unknown#880,False,batch-007
+object-0_14724.o,pci_map_biosrom,pci_map_biosrom,verified,verified,7,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-007
+object-0_14756.o,x86_amd_ssb_disable,x86_amd_ssb_disable,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-007
+object-0_14783.o,lapic_cal_handler,lapic_cal_handler,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-007
+object-0_14813.o,ioremap_prot,ioremap_prot,verified,verified,7,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-007
+object-0_15445.o,vzalloc_node_noprof,vzalloc_node_noprof,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-007
+object-0_15754.o,pci_iomap_wc_range,pci_iomap_wc_range,verified,verified,7,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-007
+object-0_16004.o,native_read_msr,native_read_msr,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-007
+object-0_16007.o,amd_pmu_enable_event,amd_pmu_enable_event,verified,verified,2,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-007
+object-0_16021.o,x86_pmu_disable_event,x86_pmu_disable_event,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-007
+object-0_16025.o,intel_pmu_pebs_enable_all,intel_pmu_pebs_enable_all,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-007
+object-0_16027.o,intel_pmu_lbr_reset_64,intel_pmu_lbr_reset_64,incomplete,incomplete,1,prepared_elf,normal,0,False,False,False,-62,0,0,0,,load worker ended during this load (signal 9),False,batch-007
+object-0_16029.o,intel_pmu_arch_lbr_reset,intel_pmu_arch_lbr_reset,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-007
+object-0_16070.o,pit_hpet_ptimer_calibrate_cpu,pit_hpet_ptimer_calibrate_cpu,budget_exceeded,budget_exceeded,4,prepared_elf,normal,0,False,True,True,-62,0,0,0,,load CPU budget exceeded: 60 seconds,False,batch-007
+object-0_16094.o,slv_set_max_freq_ratio,slv_set_max_freq_ratio,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-007
+object-0_16097.o,init_intel,init_intel,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-007
+object-0_16114.o,tsc_verify_tsc_adjust,tsc_verify_tsc_adjust,verified,verified,2,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-007
+object-0_16130.o,delay_with_tsc,delay_with_tsc,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-007
+object-0_16136.o,hpet_counting,hpet_counting,verified,verified,2,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-007
+object-0_16146.o,ioremap_encrypted,ioremap_encrypted,verified,verified,7,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-007
+object-0_17393.o,e820__reallocate_tables,e820__reallocate_tables,incomplete,incomplete,1,prepared_elf,normal,0,False,True,True,-62,0,0,0,,load worker ended during this load (signal 9),False,batch-008
+object-0_17427.o,skx_set_max_freq_ratio,skx_set_max_freq_ratio,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-008
+object-0_17449.o,lapic_next_deadline,lapic_next_deadline,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-008
+object-0_17470.o,amd_get_mmconfig_range,amd_get_mmconfig_range,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-008
+object-0_17479.o,ioremap_cache,ioremap_cache,verified,verified,7,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-008
+object-0_18059.o,kmemdup_noprof,kmemdup_noprof,budget_exceeded,budget_exceeded,1,prepared_elf,normal,0,False,False,False,-62,0,0,0,,load CPU budget exceeded: 60 seconds,False,batch-008
+object-0_18420.o,pci_iomap_range,pci_iomap_range,verified,verified,7,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-008
+object-0_19925.o,__devres_alloc_node,__devres_alloc_node,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-009
+object-0_24204.o,__ext4_journal_start_reserved,__ext4_journal_start_reserved,rejected,pointer_provenance,1,load_func_info,normal,0,False,True,True,-13,0,-13,5,18,R4 invalid mem access 'untrusted_ptr_or_null_',False,batch-011
+object-0_25536.o,skb_push,skb_push,rejected,register_initialization,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,18,R0 !read_ok,False,batch-012
+object-0_26102.o,kmalloc_reserve,kmalloc_reserve,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-012
+object-0_27652.o,jbd2_journal_file_inode,jbd2_journal_file_inode,verified,verified,2,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-013
+object-0_28477.o,ethtool_vzalloc_stats_array,ethtool_vzalloc_stats_array,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-013
+object-0_28985.o,trace_event_raw_event_sk_data_ready,trace_event_raw_event_sk_data_ready,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-014
+object-0_29231.o,__ext4_journal_start_sb,__ext4_journal_start_sb,verified,verified,1,load_func_info,normal,0,False,True,True,0,,0,0,,no terminating verifier diagnostic,False,batch-014
+object-0_30894.o,bpf_ebpfos_x86_fault_ntstore32_1,bpf_ebpfos_x86_fault_ntstore32_1,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-015
+object-0_30903.o,bpf_ebpfos_x86_rdmsr_unchecked,bpf_ebpfos_x86_rdmsr_unchecked,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-015
+object-0_31033.o,bpf_ebpfos_x86_fault_ntstore32_3,bpf_ebpfos_x86_fault_ntstore32_3,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-015
+object-0_31170.o,bpf_ebpfos_x86_fault_movzx32rm16,bpf_ebpfos_x86_fault_movzx32rm16,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-015
+object-0_31304.o,bpf_ebpfos_x86_fault_movzx32rm8,bpf_ebpfos_x86_fault_movzx32rm8,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-015
+object-0_31450.o,bpf_ebpfos_x86_fault_movzx64rm16,bpf_ebpfos_x86_fault_movzx64rm16,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-015
+object-0_31596.o,bpf_ebpfos_x86_fault_movzx64rm8,bpf_ebpfos_x86_fault_movzx64rm8,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-015
+object-0_31805.o,wrmsrq.1374,wrmsrq.1374,verified,verified,1,load_func_info,normal,0,False,False,False,0,,0,0,,no terminating verifier diagnostic,False,batch-015
+object-0_31864.o,bpf_ebpfos_x86_rdmsr,bpf_ebpfos_x86_rdmsr,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-015
+object-0_32001.o,bpf_ebpfos_x86_fault_ntstore64_1,bpf_ebpfos_x86_fault_ntstore64_1,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-015
+object-0_32141.o,bpf_ebpfos_x86_fault_ntstore64_3,bpf_ebpfos_x86_fault_ntstore64_3,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-015
+object-0_32275.o,bpf_ebpfos_x86_fault_mov16,bpf_ebpfos_x86_fault_mov16,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-015
+object-0_32415.o,bpf_ebpfos_x86_fault_mov32,bpf_ebpfos_x86_fault_mov32,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-015
+object-0_32553.o,bpf_ebpfos_x86_fault_mov64,bpf_ebpfos_x86_fault_mov64,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-015
+object-0_32697.o,bpf_ebpfos_x86_fault_mov8,bpf_ebpfos_x86_fault_mov8,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-015
+object-0_32822.o,bpf_ebpfos_x86_zeropad_mov64,bpf_ebpfos_x86_zeropad_mov64,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-016
+object-0_32948.o,bpf_ebpfos_x86_fault_movzx16rm8,bpf_ebpfos_x86_fault_movzx16rm8,verified,verified,1,load_func_info,normal,0,False,True,False,0,,0,0,,no terminating verifier diagnostic,False,batch-016

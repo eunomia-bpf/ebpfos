@@ -340,3 +340,6 @@ a7f4337b7,will-856,register_class_complete,,,,,,,2,COMPLETE1770unique624verified
 035a7de11,will-880,register_mov_byte_model_depth,,,,,,,1938,FAILheartbeatwhnf5decodelemmas;49retained1failed;actual3GiBPSS1114742784;errorrecoveryaxiomsnotproof
 035a7de11,will-884,register_mov_symbolic_fields,,,,,,,255,FAILproofsyntaxandsimpstepbudget;actual3GiBPSS1134217216;0definitiongain;MOVworkstoppedpercoordinator
 035a7de11,will-888,unreachable_pointer_blocks_host,,,,,,,10,PASShostLLVMmixedlive-null-terminalpathsandidempotence;existingcompilerimports0errors;actual3GiBPSS450172928;notKVMoradmissiongain
+035a7de11,will-892,current_register_census873,144,,0,144,0,0,4,saved873rows;R12=1;no new guest
+035a7de11,will-893,historical_register1770_census873,1752,,736,913,66,1,4,36budget;18unmapped of1770;R12=0;saved873rows
+035a7de11,will-894,historical_r12_145_census873,145,,113,17,8,0,4,7budget;R12=0;saved873rows

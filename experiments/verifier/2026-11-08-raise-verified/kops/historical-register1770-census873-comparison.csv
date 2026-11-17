@@ -1,0 +1,1771 @@
+function,before,after,first_diagnostic
+sysvec_reschedule_ipi,rejected,rejected,"R2 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+kernel_termios_to_user_termios,rejected,rejected,invalid func unknown#976
+uart_hangup,rejected,incomplete,no terminating verifier diagnostic
+bus_rescan_devices_helper,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+__initstub__kmod_amd_bus__343_412_amd_postcore_init2,rejected,rejected,R8 invalid mem access 'scalar'
+print_PIC,rejected,verified,no terminating verifier diagnostic
+csum_and_copy_from_user,rejected,verified,no terminating verifier diagnostic
+get_seg_base_limit,rejected,rejected,R1 invalid mem access 'scalar'
+vdso_mremap,rejected,rejected,same insn cannot be used with different pointers
+amd_pmu_v2_enable_event,rejected,verified,no terminating verifier diagnostic
+amd_pmu_cpu_starting,rejected,rejected,same insn cannot be used with different pointers
+amd_pmu_lbr_enable_all,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+intel_pmu_nhm_enable_all,rejected,verified,no terminating verifier diagnostic
+intel_tfa_pmu_enable_all,rejected,verified,no terminating verifier diagnostic
+p6_pmu_disable_event,rejected,verified,no terminating verifier diagnostic
+pt_config_buffer,rejected,rejected,math between untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+exc_general_protection,rejected,rejected,invalid func unknown#2832
+exit_thread,rejected,verified,no terminating verifier diagnostic
+__switch_to_xtra,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+fpu__init_cpu,rejected,rejected,invalid func unknown#880
+fpu__resume_cpu,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+x86_init_rdrand,rejected,verified,no terminating verifier diagnostic
+reload_ucode_amd,rejected,verified,no terminating verifier diagnostic
+unlock_ExtINT_logic,rejected,rejected,value -154618822656 makes rdonly_mem pointer be out of bounds
+alloc_low_pages,rejected,rejected,R0 !read_ok
+mm_access,rejected,verified,no terminating verifier diagnostic
+__save_altstack,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+perf_trace_workqueue_execute_start,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+set_worker_desc,rejected,rejected,R2 !read_ok
+find_get_pid,rejected,incomplete,no terminating verifier diagnostic
+kthread,rejected,rejected,R0 !read_ok
+trace_event_raw_event_sched_process_template,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+try_to_wake_up,rejected,verified,no terminating verifier diagnostic
+__trace_set_need_resched,rejected,verified,no terminating verifier diagnostic
+sched_getaffinity,rejected,verified,no terminating verifier diagnostic
+prepare_to_wait_event,rejected,rejected,R3 is ptr_list_head invalid negative access: off=-24
+finish_swait,rejected,verified,no terminating verifier diagnostic
+_raw_spin_lock_bh,rejected,verified,no terminating verifier diagnostic
+rt_mutex_unlock,rejected,verified,no terminating verifier diagnostic
+generic_handle_irq_safe,rejected,verified,no terminating verifier diagnostic
+kstat_irqs_usr,rejected,verified,no terminating verifier diagnostic
+irq_has_action,rejected,verified,no terminating verifier diagnostic
+teardown_percpu_nmi,rejected,verified,no terminating verifier diagnostic
+irq_domain_push_irq,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+irq_matrix_assign_system,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+irqentry_nmi_enter,rejected,verified,no terminating verifier diagnostic
+module_address_lookup,rejected,verified,no terminating verifier diagnostic
+stack_trace_save_user,rejected,verified,no terminating verifier diagnostic
+schedule_timeout_uninterruptible,rejected,verified,no terminating verifier diagnostic
+ktime_get_with_offset,rejected,verified,no terminating verifier diagnostic
+tick_assert_timekeeping_handover,rejected,verified,no terminating verifier diagnostic
+futex_wait_requeue_pi,rejected,verified,no terminating verifier diagnostic
+__sprint_symbol,rejected,rejected,value -2147483648 makes mem pointer be out of bounds
+__ring_buffer_alloc_range,rejected,rejected,R1 invalid mem access 'scalar'
+tracing_resize_ring_buffer,rejected,rejected,R3 max value is outside of the allowed memory range
+trace_buffer_unlock_commit_nostack,rejected,verified,no terminating verifier diagnostic
+trace_adjust_address,rejected,rejected,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed
+trace_event_printf,rejected,rejected,R3 !read_ok
+native_read_msr.262,rejected,verified,no terminating verifier diagnostic
+trace_vbprintk,rejected,rejected,"R1 type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+bpf_send_signal_common,rejected,incomplete,no terminating verifier diagnostic
+bpf_probe_read_compat,rejected,rejected,R3 invalid mem access 'scalar'
+bpf_perf_event_output,rejected,rejected,math between ptr_ pointer and register with unbounded min value is not allowed
+generic_map_delete_batch,rejected,rejected,invalid func unknown#3264
+perf_trace_softirq,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+__tasklet_schedule_common,rejected,rejected,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed
+bpf_task_work_ctx_put,rejected,incomplete,no terminating verifier diagnostic
+irq_enter,rejected,verified,no terminating verifier diagnostic
+bpf_percpu_hash_update,rejected,verified,no terminating verifier diagnostic
+htab_lru_map_delete_node,rejected,rejected,value -17179869184 makes percpu_ptr_ pointer be out of bounds
+bpf_fd_array_map_lookup_elem,rejected,rejected,math between trusted_ptr_ pointer and register with unbounded min value is not allowed
+__queue_map_get,rejected,rejected,value -17179869184 makes percpu_ptr_ pointer be out of bounds
+bpf_selem_unlink,rejected,rejected,value -17179869184 makes percpu_ptr_ pointer be out of bounds
+__bpf_prog_enter,rejected,verified,no terminating verifier diagnostic
+btf_verifier_log,rejected,rejected,R3 !read_ok
+bpf_mem_alloc_destroy,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+bpf_mem_cache_alloc_flags,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+__bpf_get_stack,rejected,rejected,"invalid access to memory, mem_size=0 off=0 size=8"
+capable_wrt_inode_uidgid,rejected,verified,no terminating verifier diagnostic
+perf_adjust_freq_unthr_events,rejected,rejected,R1 invalid mem access 'scalar'
+perf_event_get,rejected,verified,no terminating verifier diagnostic
+__sys_setgid,rejected,verified,no terminating verifier diagnostic
+kthread_fetch_affinity,rejected,verified,no terminating verifier diagnostic
+kthread_affine_node,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+perf_trace_sched_kthread_work_queue_work,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+intel_set_tfa,rejected,verified,no terminating verifier diagnostic
+check_same_owner,rejected,verified,no terminating verifier diagnostic
+prepare_to_wait_exclusive,rejected,verified,no terminating verifier diagnostic
+up_write,rejected,verified,no terminating verifier diagnostic
+down_read,rejected,rejected,R0 bitwise operator |= on pointer prohibited
+_raw_spin_lock_irq,rejected,verified,no terminating verifier diagnostic
+rt_mutex_wait_proxy_lock,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+is_printk_cpu_sync_owner,rejected,verified,no terminating verifier diagnostic
+is_printk_legacy_deferred,rejected,verified,no terminating verifier diagnostic
+nbcon_can_proceed,rejected,verified,no terminating verifier diagnostic
+__msi_create_irq_domain,rejected,rejected,R0 !read_ok
+msi_domain_alloc_irq_at,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+perf_trace_irq_matrix_global,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+intel_pmu_lbr_del,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+synchronize_rcu_expedited,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+rcu_gp_kthread_wake,rejected,verified,no terminating verifier diagnostic
+p4_pmu_disable_all,rejected,verified,no terminating verifier diagnostic
+p6_pmu_enable_event,rejected,verified,no terminating verifier diagnostic
+percpu_modalloc,rejected,rejected,R3 !read_ok
+perf_trace_timer_expire_entry,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_hrtimer_expire_entry,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+round_jiffies,rejected,verified,no terminating verifier diagnostic
+schedule_hrtimeout_range_clock,rejected,verified,no terminating verifier diagnostic
+zhaoxin_pmu_disable_event,rejected,verified,no terminating verifier diagnostic
+sprint_symbol_no_offset,rejected,rejected,value -2147483648 makes mem pointer be out of bounds
+stop_one_cpu_nowait,rejected,verified,no terminating verifier diagnostic
+tracepoint_probe_register_prio,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+__rb_inc_dec_mapped,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+tracing_gen_ctx_irq_test,rejected,verified,no terminating verifier diagnostic
+tracing_buffers_splice_read,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+tracer_alloc_buffers,rejected,rejected,R1 invalid mem access 'scalar'
+exc_divide_error,rejected,rejected,invalid func unknown#2832
+tracing_record_taskinfo_sched_switch,rejected,verified,no terminating verifier diagnostic
+wrmsrq,rejected,verified,no terminating verifier diagnostic
+perf_trace_cpu_idle_miss,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+rethook_flush_task,rejected,verified,no terminating verifier diagnostic
+trace_event_raw_event_xdp_cpumap_kthread,rejected,verified,no terminating verifier diagnostic
+perf_trace_vector_config,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+__bpf_map_area_alloc,rejected,rejected,invalid func unknown#1072
+__common_interrupt,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+bpf_percpu_array_update,rejected,rejected,"R2 is ptr_bpf_array invalid variable offset: off=352, var_off=(0x0; 0x7fffffff8)"
+bpf_task_storage_free,rejected,verified,no terminating verifier diagnostic
+extend_brk,rejected,rejected,R0 !read_ok
+arena_free_worker,rejected,rejected,value -17179869184 makes percpu_ptr_ pointer be out of bounds
+snb_gfx_workaround_needed,rejected,verified,no terminating verifier diagnostic
+bpf_get_stack,rejected,rejected,"invalid access to memory, mem_size=0 off=0 size=8"
+ebpfos_operations_reserve,rejected,incomplete,load worker ended during this load (signal 9)
+group_sched_out,rejected,rejected,R0 invalid mem access 'scalar'
+perf_pmu_enable,rejected,rejected,R0 invalid mem access 'scalar'
+perf_mmap_calc_limits,rejected,verified,no terminating verifier diagnostic
+task_bp_pinned,rejected,rejected,R12 invalid mem access 'scalar'
+copy_to_kernel_nofault,rejected,rejected,R1 invalid mem access 'mem_or_null'
+perf_trace_mm_vmscan_reclaim_pages,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_mm_vmscan_kswapd_clear_hopeless,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_percpu_free_percpu,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+vmf_insert_pfn_prot,rejected,rejected,invalid func unknown#1072
+handle_mm_fault,rejected,rejected,invalid func unknown#3216
+__tlb_gather_mmu,rejected,rejected,R1 invalid mem access 'mem_or_null'
+perf_trace_free_vmap_area_noflush,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+preload_this_cpu_lock,rejected,verified,no terminating verifier diagnostic
+vmalloc_huge_node_noprof,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+rtc_cmos_write,rejected,verified,no terminating verifier diagnostic
+vfs_writev,rejected,rejected,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+fput_close_sync,rejected,verified,no terminating verifier diagnostic
+pipe_double_lock,rejected,verified,no terminating verifier diagnostic
+wait_for_partner,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+unlock_rename,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+select_estimate_accuracy,rejected,verified,no terminating verifier diagnostic
+fpu__init_cpu_xstate,rejected,rejected,invalid func unknown#880
+setattr_prepare,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+fd_install,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+fget,rejected,verified,no terminating verifier diagnostic
+mnt_get_write_access,rejected,rejected,"R1 type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+open_new_namespace,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+perf_trace_writeback_inode_template,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+arch_stack_walk_reliable,rejected,verified,no terminating verifier diagnostic
+copy_splice_read,rejected,rejected,"R5 is ptr_pipe_buffer invalid variable offset: off=16, var_off=(0x0; 0x3ffffffff8)"
+vfs_fsconfig_locked,rejected,verified,no terminating verifier diagnostic
+copy_mnt_idmap,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+proc_pid_lookup,rejected,incomplete,no terminating verifier diagnostic
+kernfs_fop_open,rejected,rejected,R8 pointer += pointer prohibited
+sysfs_kf_bin_read,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+perf_trace_block_plug,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+blk_mq_stop_hw_queues,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+kprobe_post_process,rejected,verified,no terminating verifier diagnostic
+bad_area_nosemaphore,rejected,rejected,invalid func unknown#440
+arch_memremap_wb,rejected,verified,no terminating verifier diagnostic
+get_mmap_base,rejected,verified,no terminating verifier diagnostic
+flush_tlb_func,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+pat_cpu_init,rejected,verified,no terminating verifier diagnostic
+copy_files,rejected,verified,no terminating verifier diagnostic
+panic_on_other_cpu,rejected,verified,no terminating verifier diagnostic
+__x64_sys_rt_sigprocmask,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+prctl_set_mdwe,rejected,verified,no terminating verifier diagnostic
+srcu_init_notifier_head,rejected,rejected,R12 invalid mem access 'untrusted_ptr_or_null_'
+in_group_p,rejected,rejected,"R0 is ptr_group_info invalid variable offset: off=8, var_off=(0x0; 0x1fffffffc)"
+perf_trace_sched_wake_idle_without_ipi,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_ipi_send_cpumask,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+double_rq_lock,rejected,verified,no terminating verifier diagnostic
+__x64_sys_sched_getscheduler,rejected,verified,no terminating verifier diagnostic
+wait_woken,rejected,verified,no terminating verifier diagnostic
+mutex_lock_interruptible,rejected,verified,no terminating verifier diagnostic
+__percpu_rwsem_trylock,rejected,verified,no terminating verifier diagnostic
+_raw_read_lock_bh,rejected,verified,no terminating verifier diagnostic
+__wake_up_klogd,rejected,verified,no terminating verifier diagnostic
+nbcon_legacy_emit_next_record,rejected,rejected,R0 invalid mem access 'rdonly_untrusted_mem_or_null'
+generic_handle_domain_nmi,rejected,verified,no terminating verifier diagnostic
+irq_matrix_assign,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_rcu_utilization,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+finish_rcuwait,rejected,verified,no terminating verifier diagnostic
+check_init_srcu_struct,rejected,rejected,R12 invalid mem access 'untrusted_ptr_or_null_'
+rcu_exp_handler,rejected,verified,no terminating verifier diagnostic
+irqentry_enter,rejected,verified,no terminating verifier diagnostic
+trace_event_raw_event_module_load,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+perf_trace_hrtimer_start,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+ring_buffer_time_stamp,rejected,verified,no terminating verifier diagnostic
+trace_seq_printf,rejected,rejected,R3 !read_ok
+stat_seq_stop,rejected,verified,no terminating verifier diagnostic
+__trace_bprintk,rejected,rejected,R3 !read_ok
+perf_trace_guest_halt_poll_ns,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+is_bpf_text_address,rejected,verified,no terminating verifier diagnostic
+bpf_init_fs_context,rejected,verified,no terminating verifier diagnostic
+bpf_timer_cb,rejected,verified,no terminating verifier diagnostic
+__bpf_strncasecmp,rejected,rejected,"invalid access to memory, mem_size=1 off=1 size=1"
+bpf_rb_root_free,rejected,rejected,R1 invalid mem access 'scalar'
+bpf_fd_htab_map_update_elem,rejected,verified,no terminating verifier diagnostic
+percpu_array_map_lookup_elem,rejected,rejected,"R12 is ptr_bpf_array invalid variable offset: off=352, var_off=(0x0; 0x7fffffff8)"
+__pcpu_freelist_push,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+btf_show,rejected,rejected,R3 !read_ok
+arena_vm_close,rejected,incomplete,no terminating verifier diagnostic
+x86_fsbase_write_cpu,rejected,verified,no terminating verifier diagnostic
+perf_swevent_event,rejected,verified,no terminating verifier diagnostic
+perf_callchain,rejected,verified,no terminating verifier diagnostic
+__perf_event_stop,rejected,verified,no terminating verifier diagnostic
+event_sched_out,rejected,rejected,R0 invalid mem access 'scalar'
+__perf_event_read_cpu,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+modify_user_hw_breakpoint,rejected,verified,no terminating verifier diagnostic
+filemap_add_folio,rejected,rejected,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed
+filemap_page_mkwrite,rejected,rejected,"R1 type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+perf_trace_oom_score_adj_update,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_mm_lru_insertion,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_mm_vmscan_kswapd_wake,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+vmstat_shepherd,rejected,verified,no terminating verifier diagnostic
+fault_in_safe_writeable,rejected,verified,no terminating verifier diagnostic
+tlb_remove_table,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+vrm_stat_account,rejected,verified,no terminating verifier diagnostic
+alloc_frozen_pages_nolock_noprof,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+page_alloc_cpu_dead,rejected,rejected,dereference of modified percpu_ptr_ ptr R1 off=8 disallowed
+execmem_vmalloc,rejected,verified,no terminating verifier diagnostic
+file_end_write,rejected,rejected,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+vfs_copy_file_range,rejected,rejected,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+__x64_sys_readv,rejected,rejected,R8 invalid mem access 'scalar'
+acct_arg_size,rejected,verified,no terminating verifier diagnostic
+kernel_execve,rejected,verified,no terminating verifier diagnostic
+choose_mountpoint,rejected,verified,no terminating verifier diagnostic
+send_sigurg,rejected,rejected,"R12 is ptr_pid invalid variable offset: off=48, var_off=(0x0; 0x7fffffff8)"
+__d_rehash,rejected,rejected,math between ptr_or_null_ pointer and register with unbounded min value is not allowed
+__x64_sys_dup2,rejected,rejected,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8
+copy_mnt_ns,rejected,rejected,R0 !read_ok
+simple_attr_read,rejected,incomplete,load worker ended during this load (signal 9)
+kernfs_get_inode,rejected,rejected,R0 !read_ok
+kernfs_remove_self,rejected,verified,no terminating verifier diagnostic
+sysfs_file_ops,rejected,verified,no terminating verifier diagnostic
+blk_attempt_plug_merge,rejected,rejected,R2 invalid mem access 'scalar'
+blk_mq_map_swqueue,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+blk_freeze_queue_start,rejected,verified,no terminating verifier diagnostic
+blk_mq_sched_free_rqs,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+get_task_ioprio,rejected,verified,no terminating verifier diagnostic
+acpi_power_on_list,rejected,verified,no terminating verifier diagnostic
+acpi_ut_create_generic_state,rejected,verified,no terminating verifier diagnostic
+vp_del_vq,rejected,verified,no terminating verifier diagnostic
+uart_ioctl,rejected,rejected,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8
+dev_warn_probe,rejected,rejected,R4 !read_ok
+__device_attach,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+pci_check_type2,rejected,verified,no terminating verifier diagnostic
+write_pci_config_16,rejected,verified,no terminating verifier diagnostic
+kobject_set_name,rejected,rejected,R3 !read_ok
+dentry_name,rejected,rejected,R5 invalid mem access 'mem_or_null'
+kernel_init,rejected,rejected,R0 !read_ok
+amd_pmu_lbr_read,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+intel_pmu_save_and_restart,rejected,verified,no terminating verifier diagnostic
+__x86_pmu_enable_event.428,rejected,verified,no terminating verifier diagnostic
+intel_pmu_lbr_sched_task,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+intel_pmu_arch_lbr_restore,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+pt_pmu_hw_init,rejected,verified,no terminating verifier diagnostic
+exc_alignment_check,rejected,rejected,invalid func unknown#2832
+get_stack_info,rejected,rejected,same insn cannot be used with different pointers
+show_trace_log_lvl,rejected,verified,no terminating verifier diagnostic
+arch_install_hw_breakpoint,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+sched_clock,rejected,verified,no terminating verifier diagnostic
+speculation_ctrl_update,rejected,rejected,invalid func unknown#440
+fpregs_mark_activate,rejected,verified,no terminating verifier diagnostic
+amd_fill_cpuid4_info,rejected,verified,no terminating verifier diagnostic
+perf_trace_task_prctl_unknown,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+copy_fs,rejected,verified,no terminating verifier diagnostic
+release_task,rejected,rejected,R1 must be referenced or trusted
+run_ktimerd,rejected,verified,no terminating verifier diagnostic
+sigprocmask,rejected,verified,no terminating verifier diagnostic
+ptrace_stop,rejected,rejected,math between trusted_ptr_ pointer and 8224014511697361600 is not allowed
+__x64_sys_setpriority,rejected,rejected,R7 invalid mem access 'ptr_or_null_'
+kernel_param_unlock,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+in_egroup_p,rejected,rejected,"R0 is ptr_group_info invalid variable offset: off=8, var_off=(0x0; 0x1fffffffc)"
+trace_event_raw_event_sched_pi_setprio,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+sched_init,rejected,rejected,R1 invalid mem access 'ptr_or_null_'
+do_idle,rejected,rejected,"R8 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+__x64_sys_sched_getparam,rejected,rejected,invalid func unknown#976
+local_clock,rejected,verified,no terminating verifier diagnostic
+perf_trace_contention_begin,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+__ww_mutex_lock_interruptible_slowpath,rejected,rejected,R2 bitwise operator |= on pointer prohibited
+down_write,rejected,verified,no terminating verifier diagnostic
+_raw_read_lock,rejected,verified,no terminating verifier diagnostic
+irq_thread,rejected,verified,no terminating verifier diagnostic
+rcu_barrier,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+unwind_user,rejected,verified,no terminating verifier diagnostic
+perf_trace_module_load,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+__is_insn_slot_addr,rejected,verified,no terminating verifier diagnostic
+__trace_event_discard_commit,rejected,verified,no terminating verifier diagnostic
+add_tracer_options,rejected,rejected,R3 !read_ok
+trace_user_fault_read,rejected,rejected,math between rdonly_mem pointer and register with unbounded min value is not allowed
+trace_buffer_lock_reserve,rejected,verified,no terminating verifier diagnostic
+tracing_record_taskinfo,rejected,verified,no terminating verifier diagnostic
+tracing_saved_cmdlines_size_write,rejected,verified,no terminating verifier diagnostic
+perf_trace_buf_update,rejected,verified,no terminating verifier diagnostic
+bpf_prog_array_copy_to_user,rejected,rejected,invalid func unknown#2048
+verbose,rejected,rejected,R3 !read_ok
+bpf_verifier_log_write,rejected,rejected,R3 !read_ok
+__fd_array_map_delete_elem,rejected,rejected,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8
+pcpu_freelist_push,rejected,verified,no terminating verifier diagnostic
+__bpf_prog_exit_recur_rcu,rejected,rejected,"R1 type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+remote_function,rejected,verified,no terminating verifier diagnostic
+ct_irq_enter_irqson,rejected,verified,no terminating verifier diagnostic
+trace_event_raw_event_mark_victim,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+oom_badness,rejected,verified,no terminating verifier diagnostic
+lru_add,rejected,rejected,R1 must be referenced or trusted
+check_move_unevictable_folios,rejected,rejected,R12 is ptr_lruvec invalid negative access: off=-64
+try_to_free_pages,rejected,rejected,R8 invalid mem access 'scalar'
+shmem_init_fs_context,rejected,verified,no terminating verifier diagnostic
+perf_trace_mm_page_free_batched,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_kmalloc,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+gup_fast_fallback,rejected,rejected,invalid func unknown#1072
+zap_vma_range,rejected,rejected,R1 invalid mem access 'mem_or_null'
+perf_trace_exit_mmap,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+special_mapping_mremap,rejected,verified,no terminating verifier diagnostic
+__x64_sys_mprotect,rejected,rejected,R1 invalid mem access 'mem_or_null'
+perf_trace_mm_migrate_pages_start,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+do_brk_flags,rejected,verified,no terminating verifier diagnostic
+do_readv,rejected,rejected,R8 invalid mem access 'scalar'
+alloc_file,rejected,verified,no terminating verifier diagnostic
+send_sigurg_to_task,rejected,verified,no terminating verifier diagnostic
+filldir64,rejected,rejected,R1 invalid mem access 'scalar'
+finish_dput,rejected,verified,no terminating verifier diagnostic
+find_inode,rejected,rejected,R7 is ptr_hlist_node invalid negative access: off=-160
+__x64_sys_close_range,rejected,rejected,R8 invalid mem access 'untrusted_ptr_or_null_'
+seq_printf,rejected,rejected,R3 !read_ok
+simple_xattrs_free,rejected,rejected,"R3 is ptr_list_head invalid variable offset: off=8, var_off=(0xfffffffffffe0000; 0x1ffff)"
+direct_splice_actor,rejected,rejected,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+bioset_exit,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+set_task_ioprio,rejected,rejected,same insn cannot be used with different pointers
+blk_account_io_completion,rejected,rejected,"R1 type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+blk_mq_wake_waiters,rejected,incomplete,load worker ended during this load (signal 9)
+uart_set_termios,rejected,verified,no terminating verifier diagnostic
+get_random_bytes_user,rejected,incomplete,load worker ended during this load (signal 9)
+kobj_map,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+pirq_esc_get,rejected,verified,no terminating verifier diagnostic
+x86_pmu_disable_all,rejected,verified,no terminating verifier diagnostic
+amd_pmu_test_overflow_topbit,rejected,verified,no terminating verifier diagnostic
+__intel_pmu_enable_all,rejected,verified,no terminating verifier diagnostic
+native_read_msr.597,rejected,verified,no terminating verifier diagnostic
+load_trampoline_pgtable,rejected,verified,no terminating verifier diagnostic
+perf_trace_vector_mod,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+i8259A_irq_pending,rejected,verified,no terminating verifier diagnostic
+native_calibrate_tsc,rejected,verified,no terminating verifier diagnostic
+cacheinfo_hygon_init_llc_id,rejected,verified,no terminating verifier diagnostic
+parse_topology,rejected,verified,no terminating verifier diagnostic
+enable_lass,rejected,verified,no terminating verifier diagnostic
+cpu_init,rejected,rejected,invalid func unknown#880
+cpu_detect_tlb_hygon,rejected,verified,no terminating verifier diagnostic
+load_ucode_ap,rejected,rejected,"R2 unbounded memory access, make sure to bounds check any such access"
+reenter_kprobe,rejected,rejected,R0 !read_ok
+__amd_smn_rw,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+__unwind_start,rejected,rejected,R2 invalid mem access 'scalar'
+arch_bpf_stack_walk,rejected,verified,no terminating verifier diagnostic
+mm_alloc,rejected,verified,no terminating verifier diagnostic
+__x64_sys_personality,rejected,verified,no terminating verifier diagnostic
+panic,rejected,rejected,R2 !read_ok
+__ptrace_may_access,rejected,rejected,R9 invalid mem access 'untrusted_ptr_or_null_'
+do_getpgid,rejected,verified,no terminating verifier diagnostic
+execute_in_process_context,rejected,verified,no terminating verifier diagnostic
+kernel_param_lock,rejected,verified,no terminating verifier diagnostic
+__x64_sys_msgget,rejected,verified,no terminating verifier diagnostic
+perf_trace_sched_switch,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_sched_pi_setprio,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_ipi_send_cpu,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+io_schedule_finish,rejected,verified,no terminating verifier diagnostic
+dump_cpu_task,rejected,verified,no terminating verifier diagnostic
+select_task_rq_dl,rejected,rejected,math between rdonly_mem pointer and register with unbounded min value is not allowed
+__x64_sys_nice,rejected,verified,no terminating verifier diagnostic
+__x64_sys_sched_getattr,rejected,rejected,invalid func unknown#4312
+sched_clock_tick,rejected,verified,no terminating verifier diagnostic
+local_clock_noinstr,rejected,verified,no terminating verifier diagnostic
+__ww_mutex_lock,rejected,rejected,R2 bitwise operator |= on pointer prohibited
+mutex_lock,rejected,verified,no terminating verifier diagnostic
+down_read_trylock,rejected,rejected,R0 bitwise operator |= on pointer prohibited
+osq_lock,rejected,verified,no terminating verifier diagnostic
+rt_mutex_slowlock_block,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+_printk,rejected,rejected,R2 !read_ok
+__nbcon_atomic_flush_pending_con,rejected,rejected,R0 invalid mem access 'rdonly_untrusted_mem_or_null'
+msi_domain_alloc_irqs_range,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+msi_remove_device_irq_domain,rejected,rejected,"R1 is ptr_msi_device_data invalid variable offset: off=48, var_off=(0x0; 0x1ffffffff8)"
+perf_trace_rcu_stall_warning,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+exit_tasks_rcu_start,rejected,rejected,math between percpu_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_hrtimer_setup,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_alarm_class,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+futex_wait,rejected,verified,no terminating verifier diagnostic
+sprint_backtrace,rejected,rejected,value -2147483648 makes mem pointer be out of bounds
+aggr_post_handler,rejected,verified,no terminating verifier diagnostic
+kprobe_cache_get_kallsym,rejected,verified,no terminating verifier diagnostic
+write_raw_marker_to_buffer,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+tracing_wait_pipe,rejected,verified,no terminating verifier diagnostic
+trace_array_printk_buf,rejected,rejected,R4 !read_ok
+tracing_record_cmdline,rejected,verified,no terminating verifier diagnostic
+ignore_task_cpu,rejected,rejected,"R1 type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+trace_call_bpf,rejected,rejected,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed
+bpf_perf_event_output_raw_tp,rejected,rejected,value -360777252864 makes ptr_ pointer be out of bounds
+bpf_enable_instrumentation,rejected,verified,no terminating verifier diagnostic
+bpf_iter_link_replace,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+bpf_percpu_hash_copy,rejected,rejected,"invalid access to memory, mem_size=0 off=0 size=1"
+__htab_map_lookup_and_delete_elem,rejected,rejected,value -17179869184 makes percpu_ptr_ pointer be out of bounds
+trie_update_elem,rejected,rejected,value -17179869184 makes percpu_ptr_ pointer be out of bounds
+bpf_mprog_tuple_put,rejected,rejected,R2 !read_ok
+hash_cands,rejected,rejected,R2 !read_ok
+native_cpuid,rejected,verified,no terminating verifier diagnostic
+ring_buffer_get,rejected,incomplete,no terminating verifier diagnostic
+__perf_event_disable,rejected,rejected,R0 invalid mem access 'scalar'
+find_lively_task_by_vpid,rejected,rejected,same insn cannot be used with different pointers
+__perf_read_group_add,rejected,rejected,"invalid access to memory, mem_size=16 off=16 size=8"
+perf_trace_mark_victim,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_mm_lru_activate,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_mm_vmscan_wakeup_kswapd,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_mm_vmscan_kswapd_sleep,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+apply_vma_lock_flags,rejected,verified,no terminating verifier diagnostic
+tlb_table_flush,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+folio_get_anon_vma,rejected,rejected,misaligned access off 0+39 size 4
+vmalloc_user_noprof,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+poking_init,rejected,verified,no terminating verifier diagnostic
+switch_mm_irqs_off,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+aot_address_name,rejected,rejected,R5 !read_ok
+perf_trace_task_newtask,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+ptrace_has_cap,rejected,verified,no terminating verifier diagnostic
+dequeue_signal,rejected,rejected,infinite loop detected at insn 70
+force_sig_fault,rejected,verified,no terminating verifier diagnostic
+do_sigaction,rejected,rejected,"R8 is ptr_sighand_struct invalid variable offset: off=0, var_off=(0x0; 0x3e0)"
+__x64_sys_getpriority,rejected,rejected,R7 invalid mem access 'ptr_or_null_'
+__x64_sys_getcpu,rejected,verified,no terminating verifier diagnostic
+get_task_pid,rejected,rejected,"R1 is ptr_signal_struct invalid variable offset: off=376, var_off=(0x0; 0x7fffffff8)"
+trace_event_raw_event_sched_stat_runtime,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+trace_event_raw_event_sched_migrate_task,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+io_schedule_timeout,rejected,verified,no terminating verifier diagnostic
+set_task_max_allowed_capacity,rejected,verified,no terminating verifier diagnostic
+select_task_rq_rt,rejected,verified,no terminating verifier diagnostic
+dl_task_check_affinity,rejected,verified,no terminating verifier diagnostic
+__finish_swait,rejected,verified,no terminating verifier diagnostic
+init_wait_var_entry,rejected,verified,no terminating verifier diagnostic
+down_read_killable,rejected,rejected,R0 bitwise operator |= on pointer prohibited
+_raw_spin_trylock_bh,rejected,verified,no terminating verifier diagnostic
+osq_unlock,rejected,verified,no terminating verifier diagnostic
+_printk_deferred,rejected,rejected,R2 !read_ok
+nbcon_get_default_prio,rejected,rejected,R0 invalid mem access 'rdonly_untrusted_mem_or_null'
+irq_forced_thread_fn,rejected,verified,no terminating verifier diagnostic
+irq_domain_free_irqs,rejected,incomplete,load worker ended during this load (signal 9)
+irq_create_mapping_affinity,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+msi_match_device_irq_domain,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+irq_matrix_online,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+rcu_needs_cpu,rejected,verified,no terminating verifier diagnostic
+__bpf_trace_sys_exit,rejected,verified,no terminating verifier diagnostic
+perf_trace_module_free,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+round_jiffies_up_relative,rejected,verified,no terminating verifier diagnostic
+get_futex_key,rejected,rejected,R1 type=scalar expected=fp
+futex_unlock_pi,rejected,rejected,R8 !read_ok
+sprint_backtrace_build_id,rejected,rejected,value -2147483648 makes mem pointer be out of bounds
+unregister_kretprobes,rejected,rejected,"invalid access to memory, mem_size=8 off=8 size=8"
+kprobes_module_callback,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+__ring_buffer_alloc,rejected,rejected,R1 invalid mem access 'scalar'
+trace_buffer_unlock_commit_regs,rejected,verified,no terminating verifier diagnostic
+tracing_mark_write,rejected,verified,no terminating verifier diagnostic
+bpf_get_stackid_raw_tp,rejected,rejected,value -360777252864 makes ptr_ pointer be out of bounds
+rethook_hook,rejected,verified,no terminating verifier diagnostic
+perf_trace_xdp_exception,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+bpf_log,rejected,rejected,R3 !read_ok
+htab_percpu_map_lookup_elem,rejected,verified,no terminating verifier diagnostic
+trie_delete_elem,rejected,rejected,value -17179869184 makes percpu_ptr_ pointer be out of bounds
+queue_stack_map_push_elem,rejected,rejected,value -17179869184 makes percpu_ptr_ pointer be out of bounds
+__bpf_prog_exit_sleepable_recur,rejected,rejected,"R1 type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+__btf_verifier_log,rejected,rejected,R3 !read_ok
+bpf_mem_cache_alloc,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+arena_vm_fault,rejected,rejected,value -17179869184 makes percpu_ptr_ pointer be out of bounds
+ebpfos_native_function,rejected,incomplete,load worker ended during this load (signal 9)
+__perf_event_enable,rejected,verified,no terminating verifier diagnostic
+perf_sample_event_took,rejected,verified,no terminating verifier diagnostic
+perf_iterate_sb,rejected,rejected,R9 is ptr_list_head invalid negative access: off=-496
+shmem_reacct_size,rejected,verified,no terminating verifier diagnostic
+perf_trace_mm_page_free,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_kfree,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+unmap_mapping_range_tree,rejected,rejected,R1 invalid mem access 'mem_or_null'
+mlock_fixup,rejected,verified,no terminating verifier diagnostic
+perf_trace_mm_migrate_pages,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+__fput_deferred,rejected,verified,no terminating verifier diagnostic
+vfs_path_parent_lookup,rejected,rejected,R2 invalid mem access 'mem_or_null'
+send_sigio_to_task,rejected,verified,no terminating verifier diagnostic
+dget_parent,rejected,rejected,R0 !read_ok
+find_inode_fast,rejected,rejected,R7 is ptr_hlist_node invalid negative access: off=-136
+f_dupfd,rejected,incomplete,no terminating verifier diagnostic
+grab_requested_root,rejected,rejected,R8 is ptr_rb_node invalid negative access: off=-48
+stashed_dentry_get,rejected,verified,no terminating verifier diagnostic
+start_dirtytime_writeback,rejected,verified,no terminating verifier diagnostic
+perf_trace_iomap_readpage_class,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+version_proc_show,rejected,verified,no terminating verifier diagnostic
+kernfs_xattr_get,rejected,verified,no terminating verifier diagnostic
+kernfs_root_flags,rejected,verified,no terminating verifier diagnostic
+blk_start_plug,rejected,verified,no terminating verifier diagnostic
+blk_mq_complete_request_remote,rejected,rejected,"R2 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+blk_mq_sched_reg_debugfs,rejected,incomplete,load worker ended during this load (signal 9)
+acpi_os_read_memory,rejected,verified,no terminating verifier diagnostic
+tty_buffer_unlock_exclusive,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+dev_err_probe,rejected,rejected,R4 !read_ok
+platform_device_add_resources,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+pirq_pico_get,rejected,verified,no terminating verifier diagnostic
+mas_store,rejected,rejected,R0 !read_ok
+sprintf,rejected,rejected,R3 !read_ok
+find_link,rejected,rejected,R0 !read_ok
+x86_pmu_enable_all,rejected,verified,no terminating verifier diagnostic
+perf_ibs_event_update,rejected,verified,no terminating verifier diagnostic
+intel_pmu_handle_irq,rejected,verified,no terminating verifier diagnostic
+knc_pmu_disable_event,rejected,verified,no terminating verifier diagnostic
+p4_pmu_init,rejected,verified,no terminating verifier diagnostic
+zhaoxin_pmu_enable_all,rejected,verified,no terminating verifier diagnostic
+exc_bounds,rejected,rejected,invalid func unknown#2832
+perf_trace_vector_free_moved,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+arch_get_unmapped_area,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+sbf_write,rejected,verified,no terminating verifier diagnostic
+__xfd_enable_feature,rejected,rejected,invalid func unknown#1072
+i8237A_resume,rejected,verified,no terminating verifier diagnostic
+init_hygon_cacheinfo,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+cr4_update_irqsoff,rejected,verified,no terminating verifier diagnostic
+acpi_pic_sci_set_trigger,rejected,verified,no terminating verifier diagnostic
+__lapic_update_tsc_freq,rejected,verified,no terminating verifier diagnostic
+__sysvec_apic_timer_interrupt,rejected,rejected,"R2 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+kprobe_fault_handler,rejected,verified,no terminating verifier diagnostic
+pfn_modify_allowed,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+flush_tlb_mm_range,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+copy_mm,rejected,verified,no terminating verifier diagnostic
+perf_trace_tasklet,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+has_ns_capability_noaudit,rejected,verified,no terminating verifier diagnostic
+pcpu_freelist_pop,rejected,verified,no terminating verifier diagnostic
+__bpf_tramp_enter,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+check_deadlock_ABBA,rejected,rejected,"R6 is ptr___percpu_layout invalid variable offset: off=8, var_off=(0x25c00; 0x1f8)"
+stack_map_get_build_id_offset,rejected,incomplete,load worker ended during this load (signal 9)
+__perf_event_period,rejected,rejected,R0 invalid mem access 'scalar'
+perf_mmap_rb,rejected,incomplete,no terminating verifier diagnostic
+memremap,rejected,rejected,invalid func unknown#832
+perf_trace_finish_task_reaping,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+copy_from_kernel_nofault,rejected,incomplete,load worker ended during this load (signal 9)
+perf_trace_mm_vmscan_throttled,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_mm_vmscan_kswapd_reclaim_fail,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+try_to_free_mem_cgroup_pages,rejected,rejected,"R2 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+__x64_sys_msync,rejected,incomplete,no terminating verifier diagnostic
+perf_trace_purge_vmap_area_lazy,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+pfn_valid,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+vmalloc_noprof,rejected,verified,no terminating verifier diagnostic
+expand_downwards,rejected,rejected,R9 is ptr_list_head invalid negative access: off=-8
+gfp_pfmemalloc_allowed,rejected,verified,no terminating verifier diagnostic
+__x64_sys_writev,rejected,rejected,R8 invalid mem access 'scalar'
+super_setup_bdi_name,rejected,rejected,R3 !read_ok
+pipe_release,rejected,verified,no terminating verifier diagnostic
+__filename_parentat,rejected,verified,no terminating verifier diagnostic
+fget_raw,rejected,verified,no terminating verifier diagnostic
+mnt_want_write_file,rejected,rejected,"R1 type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+simple_xattr_get,rejected,rejected,R1 invalid mem access 'scalar'
+perf_trace_writeback_pages_written,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+iomap_iter,rejected,rejected,same insn cannot be used with different pointers
+perf_trace_cap_capable,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+bd_yield_claim,rejected,rejected,R2 !read_ok
+perf_trace_block_rq,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+blk_mq_sysfs_unregister,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+blk_mq_sched_unreg_debugfs,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+kasprintf,rejected,rejected,R3 !read_ok
+sg_pool_alloc,rejected,rejected,R0 !read_ok
+perf_trace_msr_trace_class,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+msr_set_bit,rejected,verified,no terminating verifier diagnostic
+isig,rejected,verified,no terminating verifier diagnostic
+mc146818_get_time_callback,rejected,verified,no terminating verifier diagnostic
+pirq_pico_set,rejected,verified,no terminating verifier diagnostic
+pirq_esc_set,rejected,verified,no terminating verifier diagnostic
+snprintf,rejected,rejected,R4 !read_ok
+read_current_timer,rejected,verified,no terminating verifier diagnostic
+__x86_pmu_enable_event,rejected,verified,no terminating verifier diagnostic
+amd_pmu_v2_enable_all,rejected,verified,no terminating verifier diagnostic
+msr_event_update,rejected,verified,no terminating verifier diagnostic
+update_pmu_cap,rejected,rejected,same insn cannot be used with different pointers
+intel_pmu_enable_all,rejected,verified,no terminating verifier diagnostic
+intel_pmu_pebs_event_update_no_drain,rejected,verified,no terminating verifier diagnostic
+pt_event_start,rejected,incomplete,load worker ended during this load (signal 9)
+zhaoxin_pmu_enable_event,rejected,verified,no terminating verifier diagnostic
+show_opcodes,rejected,verified,no terminating verifier diagnostic
+arch_get_unmapped_area_topdown,rejected,rejected,invalid func unknown#1000
+__text_poke,rejected,rejected,R0 !read_ok
+__x64_sys_arch_prctl,rejected,verified,no terminating verifier diagnostic
+check_xtile_data_against_struct,rejected,incomplete,load worker ended during this load (signal 9)
+init_intel_cacheinfo,rejected,incomplete,load worker ended during this load (signal 9)
+apply_microcode_late,rejected,verified,no terminating verifier diagnostic
+acpi_register_gsi_ioapic,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+check_dev_quirk,rejected,incomplete,load worker ended during this load (signal 9)
+mwait_play_dead,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__bad_area_nosemaphore,rejected,rejected,invalid func unknown#440
+ioremap_wt,rejected,verified,no terminating verifier diagnostic
+early_ioremap_pmd,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__tasklet_schedule,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+do_sigaltstack,rejected,verified,no terminating verifier diagnostic
+__x64_sys_umask,rejected,verified,no terminating verifier diagnostic
+kick_pool,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+check_flush_dependency,rejected,verified,no terminating verifier diagnostic
+current_is_workqueue_rescuer,rejected,verified,no terminating verifier diagnostic
+kthread_freezable_should_stop,rejected,verified,no terminating verifier diagnostic
+__schedule,rejected,incomplete,load worker ended during this load (signal 9)
+rto_next_cpu,rejected,verified,no terminating verifier diagnostic
+init_wait_entry,rejected,verified,no terminating verifier diagnostic
+down_read_interruptible,rejected,rejected,R0 bitwise operator |= on pointer prohibited
+_raw_spin_lock_irqsave,rejected,verified,no terminating verifier diagnostic
+console_prepend_message,rejected,rejected,R3 !read_ok
+irq_matrix_offline,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+raw_spin_lock_irqsave_ssp_contention,rejected,verified,no terminating verifier diagnostic
+__srcu_check_read_flavor,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+unwind_deferred_request,rejected,verified,no terminating verifier diagnostic
+stack_trace_save_regs,rejected,verified,no terminating verifier diagnostic
+round_jiffies_relative,rejected,verified,no terminating verifier diagnostic
+call_timer_fn,rejected,verified,no terminating verifier diagnostic
+stop_two_cpus,rejected,verified,no terminating verifier diagnostic
+buffer_ftrace_now,rejected,verified,no terminating verifier diagnostic
+__trace_array_vprintk,rejected,rejected,"R1 type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+ftrace_profile_set_filter,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+perf_trace_xdp_devmap_xmit,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+bpf_stack_walker,rejected,verified,no terminating verifier diagnostic
+bpf_lru_pop_free,rejected,rejected,math between rdonly_mem pointer and register with unbounded min value is not allowed
+__bpf_tramp_exit,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+bpf_arena_reserve_pages,rejected,rejected,value -17179869184 makes percpu_ptr_ pointer be out of bounds
+native_read_msr_safe,rejected,verified,no terminating verifier diagnostic
+dup_iter,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+__rdmsr_safe_on_cpu,rejected,verified,no terminating verifier diagnostic
+msr_clear_bit,rejected,verified,no terminating verifier diagnostic
+msix_capability_init,rejected,incomplete,load worker ended during this load (signal 9)
+acpi_power_get_inferred_state,rejected,rejected,infinite loop detected at insn 215
+kernel_termios_to_user_termios_1,rejected,rejected,invalid func unknown#976
+_dev_printk,rejected,rejected,R4 !read_ok
+devtmpfsd,rejected,rejected,R0 !read_ok
+dump_stack_set_arch_desc,rejected,rejected,R2 !read_ok
+mt_prev,rejected,verified,no terminating verifier diagnostic
+amd_pmu_v2_handle_irq,rejected,verified,no terminating verifier diagnostic
+exc_overflow,rejected,rejected,invalid func unknown#2832
+tsc_read_refs,rejected,verified,no terminating verifier diagnostic
+ret_from_fork,rejected,rejected,invalid func unknown#1320
+fpu__init_system_xstate,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+fpu_xstate_prctl,rejected,rejected,invalid func unknown#616
+ptrace_triggered,rejected,verified,no terminating verifier diagnostic
+__initstub__kmod_cacheinfo__343_820_cache_ap_registerearly,rejected,rejected,R12 max value is outside of the allowed memory range
+bsp_init_amd,rejected,verified,no terminating verifier diagnostic
+find_patch,rejected,rejected,"R1 unbounded memory access, make sure to bounds check any such access"
+calibrate_APIC_clock,rejected,verified,no terminating verifier diagnostic
+setup_detour_execution,rejected,verified,no terminating verifier diagnostic
+flush_tlb_kernel_range,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+perf_trace_irq_handler_exit,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+__tasklet_hi_schedule,rejected,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+task_join_group_stop,rejected,verified,no terminating verifier diagnostic
+kill_proc_info,rejected,verified,no terminating verifier diagnostic
+override_release,rejected,rejected,invalid func unknown#976
+queue_work_on,rejected,verified,no terminating verifier diagnostic
+queue_work_node,rejected,verified,no terminating verifier diagnostic
+apply_wqattrs_commit,rejected,rejected,R5 invalid mem access 'untrusted_ptr_or_null_'
+wq_worker_running,rejected,verified,no terminating verifier diagnostic
+find_get_task_by_vpid,rejected,incomplete,no terminating verifier diagnostic
+perf_trace_sched_process_template,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_sched_kthread_work_execute_start,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+__trace_set_current_state,rejected,verified,no terminating verifier diagnostic
+account_user_time,rejected,verified,no terminating verifier diagnostic
+do_wait_intr_irq,rejected,verified,no terminating verifier diagnostic
+ww_mutex_unlock,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+_raw_spin_lock,rejected,verified,no terminating verifier diagnostic
+rt_mutex_lock_interruptible,rejected,rejected,R1 invalid mem access 'ptr_or_null_'
+devkmsg_read,rejected,rejected,invalid func unknown#2048
+nbcon_context_try_acquire,rejected,verified,no terminating verifier diagnostic
+handle_irq_desc,rejected,verified,no terminating verifier diagnostic
+irq_can_handle_pm,rejected,verified,no terminating verifier diagnostic
+msi_device_domain_alloc_wired,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+init_srcu_struct_fields,rejected,rejected,R12 invalid mem access 'untrusted_ptr_or_null_'
+srcu_barrier,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+perf_trace_timer_class,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_hrtimer_class,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+SEQ_printf,rejected,rejected,R3 !read_ok
+futex_private_hash_put,rejected,rejected,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+futex_hash_allocate_default,rejected,verified,no terminating verifier diagnostic
+multi_cpu_stop,rejected,rejected,"R1 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+__ring_buffer_alloc_remote,rejected,rejected,R1 invalid mem access 'scalar'
+tracing_reset_online_cpus,rejected,verified,no terminating verifier diagnostic
+trace_function,rejected,rejected,"invalid access to memory, mem_size=0 off=112 size=8"
+tracing_update_buffers,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+bpf_probe_read_compat_str,rejected,rejected,R3 invalid mem access 'scalar'
+bpf_event_output,rejected,rejected,value -360777252864 makes percpu_ptr_ pointer be out of bounds
+perf_trace_error_report_template,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_cpu_frequency_limits,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+trace_event_raw_event_xdp_cpumap_enqueue,rejected,verified,no terminating verifier diagnostic
+generic_map_update_batch,rejected,rejected,invalid func unknown#3736
+bpf_local_irq_save,rejected,verified,no terminating verifier diagnostic
+bpf_strnchr,rejected,rejected,"invalid access to memory, mem_size=1 off=1 size=1"
+bpf_hash_map_seq_find_next,rejected,rejected,"R12 is ptr_bucket invalid variable offset: off=0, var_off=(0x0; 0xffffffff0)"
+bpf_fd_array_map_update_elem,rejected,rejected,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8
+bpf_get_stack_sleepable,rejected,rejected,"invalid access to memory, mem_size=0 off=0 size=8"
+bpf_struct_ops_map_link_fill_link_info,rejected,verified,no terminating verifier diagnostic
+generation_put,rejected,rejected,invalid func unknown#840
+perf_event_read_local,rejected,verified,no terminating verifier diagnostic
+map_range,rejected,rejected,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed
+perf_output_begin_forward,rejected,rejected,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed
+perf_trace_wake_reaper,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+strncpy_from_user_nofault,rejected,rejected,program must be sleepable to call sleepable kfunc strncpy_from_user
+lru_add_drain_cpu,rejected,verified,no terminating verifier diagnostic
+perf_trace_mm_vmscan_node_reclaim_begin,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_mm_vmscan_direct_reclaim_end_template,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_percpu_destroy_chunk,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+pcpu_block_refresh_hint,rejected,rejected,R3 !read_ok
+trace_event_raw_event_mmap_lock_acquire_returned,rejected,verified,no terminating verifier diagnostic
+apply_mlockall_flags,rejected,verified,no terminating verifier diagnostic
+vm_brk_flags,rejected,verified,no terminating verifier diagnostic
+tlb_gather_mmu_vma,rejected,rejected,R1 invalid mem access 'mem_or_null'
+perf_trace_alloc_vmap_area,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+__get_vm_area_node,rejected,rejected,invalid func unknown#1072
+vmalloc_32_user_noprof,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+memalloc_restore_scope,rejected,verified,no terminating verifier diagnostic
+unmap_region,rejected,rejected,R1 invalid mem access 'mem_or_null'
+setup_per_zone_wmarks,rejected,incomplete,The sequence of 1048577 jumps is too complex.
+__kmalloc_large_noprof,rejected,verified,no terminating verifier diagnostic
+execmem_cache_free_slow,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+do_faccessat,rejected,rejected,sleepable global function do_getname() called in non-sleepable prog
+vfs_mknod,rejected,verified,no terminating verifier diagnostic
+select_collect2,rejected,verified,no terminating verifier diagnostic
+__f_unlock_pos,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+lock_mount_exact,rejected,verified,no terminating verifier diagnostic
+our_mnt,rejected,verified,no terminating verifier diagnostic
+simple_xattr_set,rejected,rejected,R5 invalid mem access 'scalar'
+wait_for_space,rejected,verified,no terminating verifier diagnostic
+kernfs_sop_show_options,rejected,rejected,R12 invalid mem access 'scalar'
+sysfs_kf_bin_mmap,rejected,verified,no terminating verifier diagnostic
+perf_trace_block_zwplug,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+blkdev_issue_secure_erase,rejected,verified,no terminating verifier diagnostic
+blk_mq_start_stopped_hw_queues,rejected,incomplete,load worker ended during this load (signal 9)
+sg_miter_next,rejected,verified,no terminating verifier diagnostic
+_copy_to_iter,rejected,rejected,invalid func unknown#2048
+tty_do_resize,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+console_store,rejected,verified,no terminating verifier diagnostic
+get_random_u8,rejected,rejected,"R2 is ptr___percpu_layout invalid variable offset: off=0, var_off=(0x23e00; 0xff)"
+early_root_info_init,rejected,rejected,R8 invalid mem access 'scalar'
+cpumask_any_distribute,rejected,incomplete,load worker ended during this load (signal 9)
+calibrate_delay,rejected,incomplete,load worker ended during this load (signal 9)
+amd_pmu_handle_irq,rejected,verified,no terminating verifier diagnostic
+intel_pmu_save_and_restart_reload,rejected,verified,no terminating verifier diagnostic
+intel_pmu_lbr_read_32,rejected,rejected,math between untrusted_ptr_or_null_ pointer and 8522825728 is not allowed
+p4_pmu_disable_event,rejected,verified,no terminating verifier diagnostic
+get_sigframe,rejected,rejected,R2 invalid mem access 'scalar'
+gp_user_force_sig_segv,rejected,verified,no terminating verifier diagnostic
+exc_debug_user,rejected,rejected,invalid func unknown#2832
+__sysvec_x86_platform_ipi,rejected,rejected,"R2 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+mask_and_ack_8259A,rejected,verified,no terminating verifier diagnostic
+__set_cyc2ns_scale,rejected,verified,no terminating verifier diagnostic
+setup_xstate_cache,rejected,rejected,"invalid access to memory, mem_size=80 off=252 size=4"
+cache_ap_register,rejected,rejected,R12 max value is outside of the allowed memory range
+load_ucode_amd_ap,rejected,rejected,"R2 unbounded memory access, make sure to bounds check any such access"
+ati_bugs,rejected,verified,no terminating verifier diagnostic
+i85x_stolen_base,rejected,verified,no terminating verifier diagnostic
+ioapic_ack_level,rejected,rejected,R7 invalid mem access 'scalar'
+optimized_callback,rejected,verified,no terminating verifier diagnostic
+perf_trace_exceptions,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+ioremap_wc,rejected,verified,no terminating verifier diagnostic
+memtype_kernel_map_sync,rejected,verified,no terminating verifier diagnostic
+bpf_tail_call_direct_fixup,rejected,rejected,"R2 is ptr_bpf_map invalid variable offset: off=352, var_off=(0x0; 0x7fffffff8)"
+__local_bh_enable_ip,rejected,verified,no terminating verifier diagnostic
+__x64_sys_capget,rejected,rejected,invalid func unknown#3024
+kill_pid_info_type,rejected,verified,no terminating verifier diagnostic
+force_sig_seccomp,rejected,verified,no terminating verifier diagnostic
+ptrace_signal,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+__x64_sys_sigprocmask,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+perf_trace_workqueue_execute_end,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+__task_pid_nr_ns,rejected,rejected,"R1 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)"
+__x64_sys_semctl,rejected,rejected,invalid func unknown#976
+copy_namespaces,rejected,rejected,same insn cannot be used with different pointers
+account_guest_time,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+bpf_spin_lock,rejected,rejected,misaligned access off (0x0; 0xffffffffffffffff)+0 size 4
+htab_map_update_elem_in_place,rejected,rejected,value -17179869184 makes percpu_ptr_ pointer be out of bounds
+fd_array_map_delete_elem,rejected,rejected,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8
+__bpf_prog_enter_lsm_cgroup,rejected,verified,no terminating verifier diagnostic
+arena_alloc_pages,rejected,rejected,value -17179869184 makes percpu_ptr_ pointer be out of bounds
+perf_output_read,rejected,rejected,R5 invalid mem access 'untrusted_ptr_or_null_'
+perf_sched_cb_dec,rejected,rejected,R0 invalid mem access 'scalar'
+get_callchain_entry,rejected,rejected,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed
+filemap_splice_read,rejected,rejected,invalid read from stack R1 off=0 size=8
+strnlen_user_nofault,rejected,rejected,program must be sleepable to call sleepable kfunc strnlen_user
+shmem_get_unmapped_area,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+workingset_test_recent,rejected,rejected,R2 pointer arithmetic with >>= operator prohibited
+gup_signal_pending,rejected,verified,no terminating verifier diagnostic
+perf_trace_mmap_lock_acquire_returned,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+__x64_sys_munlockall,rejected,verified,no terminating verifier diagnostic
+__x64_sys_mremap,rejected,rejected,invalid func unknown#1000
+__pte_offset_map,rejected,verified,no terminating verifier diagnostic
+vmalloc_32_noprof,rejected,verified,no terminating verifier diagnostic
+do_vmi_munmap,rejected,rejected,invalid func unknown#1000
+relocate_vma_down,rejected,rejected,R1 invalid mem access 'mem_or_null'
+__build_all_zonelists,rejected,rejected,same insn cannot be used with different pointers
+__kmalloc_cache_noprof,rejected,rejected,R7 is ptr_list_head invalid negative access: off=-16
+__x64_sys_preadv2,rejected,rejected,R8 invalid mem access 'scalar'
+do_execveat_common,rejected,rejected,sleepable global function copy_strings() called in non-sleepable prog
+do_o_path,rejected,verified,no terminating verifier diagnostic
+do_select,rejected,incomplete,load worker ended during this load (signal 9)
+inode_init_owner,rejected,verified,no terminating verifier diagnostic
+mnt_put_write_access,rejected,rejected,"R1 type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+perf_trace_iomap_dio_rw_begin,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+iomap_write_begin,rejected,rejected,"R1 is ptr_folio_batch invalid variable offset: off=8, var_off=(0x0; 0x7f8)"
+proc_invalidate_siblings_dcache,rejected,rejected,R7 invalid mem access 'scalar'
+pid_revalidate,rejected,rejected,R6 is ptr_inode invalid negative access: off=-72
+sysfs_kf_bin_llseek,rejected,verified,no terminating verifier diagnostic
+trace_event_raw_event_block_unplug,rejected,verified,no terminating verifier diagnostic
+blkdev_issue_discard,rejected,verified,no terminating verifier diagnostic
+blk_mq_timeout_work,rejected,rejected,R12 is ptr_work_struct invalid negative access: off=-344
+sg_miter_stop,rejected,verified,no terminating verifier diagnostic
+__wrmsr_safe_on_cpu,rejected,verified,no terminating verifier diagnostic
+acpi_initialize_hp_context,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+virtqueue_detach_unused_buf,rejected,rejected,R0 !read_ok
+uart_set_ldisc,rejected,verified,no terminating verifier diagnostic
+pirq_serverworks_set,rejected,verified,no terminating verifier diagnostic
+cpumask_any_and_distribute,rejected,verified,no terminating verifier diagnostic
+kobject_init_and_add,rejected,rejected,R5 !read_ok
+add_uevent_var,rejected,rejected,R3 !read_ok
+perf_trace_ma_read,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+__const_udelay,rejected,verified,no terminating verifier diagnostic
+perf_trace_initcall_start,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+fixup_vdso_exception,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+x86_pmu_enable_event,rejected,verified,no terminating verifier diagnostic
+check_msr,rejected,verified,no terminating verifier diagnostic
+intel_pmu_read_event,rejected,verified,no terminating verifier diagnostic
+core_pmu_enable_all,rejected,verified,no terminating verifier diagnostic
+intel_pmu_pebs_disable,rejected,verified,no terminating verifier diagnostic
+intel_pmu_lbr_read_64,rejected,rejected,math between untrusted_ptr_or_null_ pointer and 8522825728 is not allowed
+intel_pmu_arch_lbr_init,rejected,verified,no terminating verifier diagnostic
+perf_trace_x86_irq_vector,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+show_stack,rejected,verified,no terminating verifier diagnostic
+__cyc2ns_read,rejected,verified,no terminating verifier diagnostic
+cyc2ns_init_boot_cpu,rejected,verified,no terminating verifier diagnostic
+cpu_detect_cache_sizes,rejected,verified,no terminating verifier diagnostic
+update_spec_ctrl,rejected,verified,no terminating verifier diagnostic
+intel_set_max_freq_ratio,rejected,verified,no terminating verifier diagnostic
+cpu_detect_tlb_amd,rejected,verified,no terminating verifier diagnostic
+ati_bugs_contd,rejected,verified,no terminating verifier diagnostic
+default_send_IPI_single_phys,rejected,verified,no terminating verifier diagnostic
+hpet_enable,rejected,verified,no terminating verifier diagnostic
+ioremap_uc,rejected,verified,no terminating verifier diagnostic
+switch_mm,rejected,verified,no terminating verifier diagnostic
+__get_current_cr3_fast,rejected,rejected,math between untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_cpuhp_multi_enter,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+__cpuhp_setup_state_cpuslocked,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+group_send_sig_info,rejected,verified,no terminating verifier diagnostic
+signal_setup_done,rejected,verified,no terminating verifier diagnostic
+flag_nproc_exceeded,rejected,verified,no terminating verifier diagnostic
+call_usermodehelper_exec_async,rejected,rejected,R0 !read_ok
+current_work,rejected,verified,no terminating verifier diagnostic
+param_attr_show,rejected,rejected,R2 invalid mem access 'scalar'
+__x64_sys_io_setup,rejected,rejected,invalid func unknown#1232
+perf_trace_sched_process_fork,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_sched_kthread_work_execute_end,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+pull_dl_task,rejected,verified,no terminating verifier diagnostic
+prepare_to_swait_event,rejected,verified,no terminating verifier diagnostic
+__prepare_to_swait,rejected,verified,no terminating verifier diagnostic
+__ww_mutex_lock_slowpath,rejected,rejected,R2 bitwise operator |= on pointer prohibited
+_raw_write_lock_nested,rejected,verified,no terminating verifier diagnostic
+rt_mutex_trylock,rejected,verified,no terminating verifier diagnostic
+generic_handle_domain_irq_safe,rejected,verified,no terminating verifier diagnostic
+irq_check_status_bit,rejected,verified,no terminating verifier diagnostic
+msi_domain_free_irqs_all,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+__msi_unlock_descs,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+msi_domain_free_irqs_range,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+irq_matrix_available,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_timer_base_idle,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+schedule_timeout_killable,rejected,verified,no terminating verifier diagnostic
+ktime_get_real_ts64_mg,rejected,verified,no terminating verifier diagnostic
+futex_private_hash_get,rejected,rejected,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+__futex_queue,rejected,verified,no terminating verifier diagnostic
+futex_pivot_pending,rejected,verified,no terminating verifier diagnostic
+smp_call_function,rejected,verified,no terminating verifier diagnostic
+rb_irq_work_queue,rejected,verified,no terminating verifier diagnostic
+ring_buffer_lock_reserve,rejected,rejected,"R2 is ptr_trace_buffer invalid variable offset: off=16, var_off=(0x0; 0x1ffffff8)"
+trace_last_func_repeats,rejected,verified,no terminating verifier diagnostic
+trace_array_printk,rejected,rejected,R4 !read_ok
+perf_event_attach_bpf_prog,rejected,rejected,R3 invalid mem access 'untrusted_ptr_or_null_'
+perf_trace_suspend_resume,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_cpu,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+bpf_map_update_value,rejected,verified,no terminating verifier diagnostic
+bpf_prog_inc_misses_counter,rejected,rejected,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed
+map_seq_next,rejected,verified,no terminating verifier diagnostic
+bpf_async_refcount_put,rejected,incomplete,no terminating verifier diagnostic
+bpf_task_work_irq,rejected,rejected,R1 is ptr_irq_work invalid negative access: off=-24
+bpf_get_ns_current_pid_tgid,rejected,rejected,R3 invalid mem access 'scalar'
+htab_map_update_elem,rejected,rejected,value -17179869184 makes percpu_ptr_ pointer be out of bounds
+prog_fd_array_get_ptr,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+__stack_map_get,rejected,rejected,value -17179869184 makes percpu_ptr_ pointer be out of bounds
+bpf_trampoline_update_link,rejected,rejected,R6 is ptr_hlist_node invalid negative access: off=-56
+__bpf_prog_enter_body,rejected,verified,no terminating verifier diagnostic
+apply_range_set_cb,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__bpf_get_task_stack,rejected,rejected,R4 invalid mem access 'mem_or_null'
+perf_sched_cb_inc,rejected,rejected,R0 invalid mem access 'scalar'
+perf_swevent_put_recursion_context,rejected,rejected,"R0 is ptr_task_struct invalid variable offset: off=2020, var_off=(0x0; 0xff)"
+filemap_get_pages,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+perf_trace_start_task_reaping,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+node_dirty_ok,rejected,verified,no terminating verifier diagnostic
+perf_trace_mm_vmscan_lru_shrink_inactive,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+perf_trace_mm_vmscan_direct_reclaim_begin_template,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+vmalloc_array_noprof,rejected,verified,no terminating verifier diagnostic
+perf_trace_percpu_create_chunk,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+list_lru_del,rejected,rejected,math between untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+__kmalloc_cache_node_noprof,rejected,rejected,R7 is ptr_list_head invalid negative access: off=-16
+vfs_iter_write,rejected,rejected,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+setup_new_exec,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+count,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+vfs_tmpfile,rejected,verified,no terminating verifier diagnostic
+poll_schedule_timeout,rejected,rejected,R8 invalid mem access 'ptr_or_null_'
+__dentry_kill,rejected,rejected,R0 !read_ok
+perf_trace_ctime_ns_xchg,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+get_close_on_exec,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+mnt_drop_write_file,rejected,rejected,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+scan_positives,rejected,rejected,R7 is ptr_hlist_node invalid negative access: off=-152
+do_splice,rejected,rejected,"R1 type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+kernel_read_file,rejected,verified,no terminating verifier diagnostic
+vfs_clone_file_range,rejected,rejected,"R1 type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+kernfs_node_dentry,rejected,rejected,R0 !read_ok
+kernfs_seq_stop,rejected,verified,no terminating verifier diagnostic
+sysfs_emit_at,rejected,rejected,R4 !read_ok
+cap_safe_nice,rejected,verified,no terminating verifier diagnostic
+perf_trace_block_unplug,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+submit_bio,rejected,verified,no terminating verifier diagnostic
+blk_mq_update_nr_requests,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+_copy_from_iter,rejected,rejected,invalid func unknown#2048
+task_current_syscall,rejected,verified,no terminating verifier diagnostic
+acpi_ns_normalize_pathname,rejected,rejected,"invalid access to memory, mem_size=2 off=2 size=1"
+devm_kasprintf,rejected,rejected,R4 !read_ok
+pci_conf2_read,rejected,verified,no terminating verifier diagnostic
+pirq_finali_get,rejected,verified,no terminating verifier diagnostic
+pci_enable_pci_io_ecs,rejected,verified,no terminating verifier diagnostic
+scnprintf,rejected,rejected,R4 !read_ok
+perf_msr_probe,rejected,rejected,R7 invalid mem access 'scalar'
+icl_set_topdown_event_period,rejected,verified,no terminating verifier diagnostic
+core_pmu_enable_event,rejected,verified,no terminating verifier diagnostic
+intel_pmu_lbr_reset_32,rejected,incomplete,load worker ended during this load (signal 9)
+x86_gsbase_write_cpu_inactive,rejected,rejected,invalid func unknown#880
+arch_do_signal_or_restart,rejected,verified,no terminating verifier diagnostic
+pci_map_biosrom,rejected,verified,no terminating verifier diagnostic
+cyc2ns_read_begin,rejected,verified,no terminating verifier diagnostic
+send_sigtrap,rejected,verified,no terminating verifier diagnostic
+x86_amd_ssb_disable,rejected,verified,no terminating verifier diagnostic
+intel_remapping_check,rejected,verified,no terminating verifier diagnostic
+lapic_cal_handler,rejected,verified,no terminating verifier diagnostic
+default_send_IPI_mask_sequence_phys,rejected,verified,no terminating verifier diagnostic
+irq_complete_move,rejected,verified,no terminating verifier diagnostic
+ioremap_prot,rejected,verified,no terminating verifier diagnostic
+cr4_update_pce,rejected,verified,no terminating verifier diagnostic
+perf_trace_workqueue_activate_work,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+queue_delayed_work_on,rejected,verified,no terminating verifier diagnostic
+param_attr_store,rejected,rejected,R2 invalid mem access 'scalar'
+kthread_worker_fn,rejected,verified,no terminating verifier diagnostic
+kthread_create_worker_on_node,rejected,rejected,R4 !read_ok
+perf_trace_notifier_info,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+account_system_time,rejected,verified,no terminating verifier diagnostic
+mutex_lock_killable,rejected,verified,no terminating verifier diagnostic
+down_write_trylock,rejected,verified,no terminating verifier diagnostic
+_raw_write_lock_irqsave,rejected,verified,no terminating verifier diagnostic
+vprintk_emit,rejected,verified,no terminating verifier diagnostic
+__nbcon_context_update_unsafe,rejected,verified,no terminating verifier diagnostic
+irq_dispose_mapping,rejected,verified,no terminating verifier diagnostic
+__msi_lock_descs,rejected,verified,no terminating verifier diagnostic
+msi_device_domain_free_wired,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+trace_event_raw_event_sys_exit,rejected,verified,no terminating verifier diagnostic
+syscall_user_dispatch,rejected,verified,no terminating verifier diagnostic
+schedule_timeout_interruptible,rejected,verified,no terminating verifier diagnostic
+perf_trace_csd_queue_cpu,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+on_each_cpu_cond_mask,rejected,verified,no terminating verifier diagnostic
+opt_pre_handler,rejected,verified,no terminating verifier diagnostic
+tracing_mark_raw_write,rejected,rejected,R9 is ptr_list_head invalid negative access: off=-336
+tracing_stat_open,rejected,incomplete,load worker ended during this load (signal 9)
+perf_trace_xdp_bulk_tx,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+bpf_prog_bind_map,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+bpf_tracing_prog_attach,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+pcpu_copy_value,rejected,rejected,math between percpu_mem_or_null pointer and register with unbounded min value is not allowed
+htab_map_delete_elem,rejected,rejected,value -17179869184 makes percpu_ptr_ pointer be out of bounds
+htab_lru_percpu_map_lookup_elem,rejected,verified,no terminating verifier diagnostic
+prog_fd_array_put_ptr,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+perf_event_wakeup,rejected,verified,no terminating verifier diagnostic
+_perf_event_reset,rejected,verified,no terminating verifier diagnostic
+___perf_sw_event,rejected,verified,no terminating verifier diagnostic
+__perf_pmu_output_stop,rejected,verified,no terminating verifier diagnostic
+perf_output_begin_backward,rejected,rejected,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed
+get_perf_callchain,rejected,rejected,"R0 is ptr___percpu_layout invalid variable offset: off=0, var_off=(0x22e00; 0x1ff)"
+vma_is_stack_for_current,rejected,verified,no terminating verifier diagnostic
+perf_trace_mm_calculate_totalreserve_pages,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+list_lru_count_one,rejected,rejected,math between untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+workingset_activation,rejected,rejected,R2 invalid mem access 'scalar'
+perf_trace_mmap_lock,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+mm_get_unmapped_area_vmflags,rejected,verified,no terminating verifier diagnostic
+invalid_folio_referenced_vma,rejected,verified,no terminating verifier diagnostic
+vzalloc_node_noprof,rejected,verified,no terminating verifier diagnostic
+do_mseal,rejected,verified,no terminating verifier diagnostic
+drain_local_pages,rejected,incomplete,ptr_ pointer offset 536871296 is not allowed
+generic_permission,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+d_lru_del,rejected,verified,no terminating verifier diagnostic
+replace_fd,rejected,verified,no terminating verifier diagnostic
+mnt_drop_write,rejected,rejected,"R1 type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+do_move_mount,rejected,rejected,R4 !read_ok
+ns_ioctl,rejected,rejected,invalid func unknown#2208
+pidfs_file_release,rejected,verified,no terminating verifier diagnostic
+perf_trace_iomap_dio_complete,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+kernfs_find_and_get_node_by_id,rejected,verified,no terminating verifier diagnostic
+sysfs_emit,rejected,rejected,R3 !read_ok
+eventfs_root_lookup,rejected,rejected,R6 invalid mem access 'scalar'
+blk_mq_update_tag_set_shared,rejected,verified,no terminating verifier diagnostic
+blk_mq_alloc_request,rejected,rejected,same insn cannot be used with different pointers
+part_devt,rejected,verified,no terminating verifier diagnostic
+rht_deferred_worker,rejected,rejected,access beyond struct work_struct at off 64 size 8
+pci_vpd_read,rejected,rejected,R6 invalid mem access 'mem_or_null'
+pci_iomap_wc_range,rejected,verified,no terminating verifier diagnostic
+acpi_os_read_port,rejected,verified,no terminating verifier diagnostic
+acpi_hw_gpe_read,rejected,verified,no terminating verifier diagnostic
+acpi_ns_create_node,rejected,verified,no terminating verifier diagnostic
+hub6_serial_in,rejected,verified,no terminating verifier diagnostic
+random_init_early,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+device_initial_probe,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+pci_conf2_write,rejected,verified,no terminating verifier diagnostic
+pirq_finali_set,rejected,verified,no terminating verifier diagnostic
+perf_trace_ma_op,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+mt_next,rejected,verified,no terminating verifier diagnostic
+radix_tree_tag_set,rejected,rejected,R0 !read_ok
+seq_buf_printf,rejected,rejected,R3 !read_ok
+native_read_msr,rejected,verified,no terminating verifier diagnostic
+amd_pmu_enable_event,rejected,verified,no terminating verifier diagnostic
+x86_pmu_disable_event,rejected,verified,no terminating verifier diagnostic
+intel_pmu_pebs_enable_all,rejected,verified,no terminating verifier diagnostic
+intel_pmu_lbr_reset_64,rejected,incomplete,load worker ended during this load (signal 9)
+intel_pmu_arch_lbr_reset,rejected,verified,no terminating verifier diagnostic
+p4_pmu_schedule_events,rejected,rejected,R2 invalid mem access 'scalar'
+exc_coprocessor_error,rejected,rejected,invalid func unknown#1952
+perf_trace_vector_teardown,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_vector_activate,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+mask_8259A_irq,rejected,verified,no terminating verifier diagnostic
+pit_hpet_ptimer_calibrate_cpu,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+disable_TSC,rejected,verified,no terminating verifier diagnostic
+xstateregs_set,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+user_single_step_report,rejected,verified,no terminating verifier diagnostic
+slv_set_max_freq_ratio,rejected,verified,no terminating verifier diagnostic
+init_intel,rejected,verified,no terminating verifier diagnostic
+intel_graphics_quirks,rejected,verified,no terminating verifier diagnostic
+i830_stolen_base,rejected,verified,no terminating verifier diagnostic
+tsc_verify_tsc_adjust,rejected,verified,no terminating verifier diagnostic
+delay_with_tsc,rejected,verified,no terminating verifier diagnostic
+hpet_counting,rejected,verified,no terminating verifier diagnostic
+perf_get_regs_user,rejected,verified,no terminating verifier diagnostic
+save_mr,rejected,rejected,R0 !read_ok
+ioremap_encrypted,rejected,verified,no terminating verifier diagnostic
+arch_tlbbatch_flush,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__x64_sys_set_tid_address,rejected,verified,no terminating verifier diagnostic
+perf_trace_cpuhp_exit,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+__cpuhp_remove_state_cpuslocked,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+cpuhp_report_idle_dead,rejected,verified,no terminating verifier diagnostic
+has_ns_capability,rejected,verified,no terminating verifier diagnostic
+force_sig_info,rejected,verified,no terminating verifier diagnostic
+__sys_setuid,rejected,verified,no terminating verifier diagnostic
+__x64_sys_gethostname,rejected,rejected,R5 invalid mem access 'untrusted_ptr_or_null_'
+__x64_sys_prctl,rejected,rejected,program must be sleepable to call sleepable kfunc strncpy_from_user
+set_kthread_struct,rejected,verified,no terminating verifier diagnostic
+__x64_sys_io_submit,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+get_task_cred,rejected,verified,no terminating verifier diagnostic
+perf_trace_sched_process_exit,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_sched_kthread_stop_ret,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+find_get_task,rejected,rejected,same insn cannot be used with different pointers
+__x64_sys_sched_rr_get_interval,rejected,verified,no terminating verifier diagnostic
+sched_update_asym_prefer_cpu,rejected,rejected,R0 invalid mem access 'ptr_or_null_'
+mutex_trylock,rejected,rejected,R3 bitwise operator |= on pointer prohibited
+down_write_killable,rejected,verified,no terminating verifier diagnostic
+_raw_write_lock_irq,rejected,verified,no terminating verifier diagnostic
+printk_get_console_flush_type,rejected,rejected,R0 invalid mem access 'rdonly_untrusted_mem_or_null'
+__down_trylock_console_sem,rejected,verified,no terminating verifier diagnostic
+nbcon_context_can_proceed,rejected,verified,no terminating verifier diagnostic
+irq_matrix_allocated,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+init_srcu_struct_fast_updown,rejected,rejected,R12 invalid mem access 'untrusted_ptr_or_null_'
+sync_rcu_exp_select_node_cpus,rejected,verified,no terminating verifier diagnostic
+perf_trace_sys_exit,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+trigger_sigsys,rejected,verified,no terminating verifier diagnostic
+unmask_8259A_irq,rejected,verified,no terminating verifier diagnostic
+e820__reallocate_tables,rejected,incomplete,load worker ended during this load (signal 9)
+native_sched_clock,rejected,verified,no terminating verifier diagnostic
+get_tsc_mode,rejected,verified,no terminating verifier diagnostic
+trace_event_raw_event_x86_fpu,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+fpu__drop,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+copy_fpstate_to_sigframe,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+fpu__init_disable_system_xstate,rejected,verified,no terminating verifier diagnostic
+init_scattered_cpuid_features,rejected,verified,no terminating verifier diagnostic
+cpu_detect,rejected,verified,no terminating verifier diagnostic
+skx_set_max_freq_ratio,rejected,verified,no terminating verifier diagnostic
+ati_ixp4x0_rev,rejected,verified,no terminating verifier diagnostic
+lapic_next_deadline,rejected,verified,no terminating verifier diagnostic
+amd_get_mmconfig_range,rejected,verified,no terminating verifier diagnostic
+ioremap_cache,rejected,verified,no terminating verifier diagnostic
+nmi_uaccess_okay,rejected,verified,no terminating verifier diagnostic
+unshare_fd,rejected,verified,no terminating verifier diagnostic
+rcuwait_wake_up,rejected,verified,no terminating verifier diagnostic
+__x64_sys_exit,rejected,rejected,R0 !read_ok
+ptracer_capable,rejected,verified,no terminating verifier diagnostic
+do_send_specific,rejected,verified,no terminating verifier diagnostic
+prctl_set_mm,rejected,rejected,R7 invalid mem access 'scalar'
+kernel_text_address,rejected,verified,no terminating verifier diagnostic
+__x64_sys_shmget,rejected,verified,no terminating verifier diagnostic
+__x64_sys_madvise,rejected,verified,no terminating verifier diagnostic
+atomic_notifier_call_chain,rejected,verified,no terminating verifier diagnostic
+__put_cred,rejected,verified,no terminating verifier diagnostic
+current_is_async,rejected,verified,no terminating verifier diagnostic
+trace_event_raw_event_sched_kthread_stop,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+_raw_spin_rq_lock_irqsave,rejected,verified,no terminating verifier diagnostic
+finish_wait,rejected,verified,no terminating verifier diagnostic
+_raw_write_lock_bh,rejected,verified,no terminating verifier diagnostic
+_raw_read_trylock,rejected,verified,no terminating verifier diagnostic
+nbcon_context_release,rejected,verified,no terminating verifier diagnostic
+__irq_alloc_descs,rejected,incomplete,load worker ended during this load (signal 9)
+irq_domain_associate,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+init_srcu_struct_fast,rejected,rejected,R12 invalid mem access 'untrusted_ptr_or_null_'
+trace_event_raw_event_sys_enter,rejected,verified,no terminating verifier diagnostic
+set_syscall_user_dispatch,rejected,verified,no terminating verifier diagnostic
+is_module_address,rejected,verified,no terminating verifier diagnostic
+find_kallsyms_symbol_value,rejected,verified,no terminating verifier diagnostic
+put_old_itimerspec32,rejected,rejected,invalid func unknown#976
+ktime_get_snapshot,rejected,verified,no terminating verifier diagnostic
+do_adjtimex,rejected,verified,no terminating verifier diagnostic
+clocksource_select_watchdog,rejected,rejected,R1 is ptr_list_head invalid negative access: off=-64
+lock_pi_update_atomic,rejected,rejected,invalid func unknown#976
+perf_trace_csd_function,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+generic_exec_single,rejected,rejected,"R3 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+sprint_symbol,rejected,rejected,value -2147483648 makes mem pointer be out of bounds
+ring_buffer_discard_commit,rejected,rejected,math between trusted_ptr_ pointer and register with unbounded min value is not allowed
+ring_buffer_nest_start,rejected,verified,no terminating verifier diagnostic
+ftrace_now,rejected,verified,no terminating verifier diagnostic
+tracing_event_time_stamp,rejected,verified,no terminating verifier diagnostic
+__trace_array_puts,rejected,incomplete,load worker ended during this load (signal 9)
+perf_trace_mem_disconnect,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+pcpu_init_value,rejected,rejected,math between percpu_mem_or_null pointer and register with unbounded min value is not allowed
+array_map_update_elem,rejected,rejected,"R3 is ptr_bpf_map invalid variable offset: off=352, var_off=(0x0; 0x7fffffff8)"
+bpf_local_storage_alloc,rejected,rejected,value -17179869184 makes percpu_ptr_ pointer be out of bounds
+__bpf_prog_enter_recur,rejected,rejected,"R1 type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+__bpf_prog_exit_sleepable,rejected,rejected,"R1 type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+bpf_mem_alloc,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+native_load_gs_index,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+ebpfos_task_rule_decision,rejected,verified,no terminating verifier diagnostic
+__pmu_ctx_sched_in,rejected,rejected,R0 invalid mem access 'scalar'
+mempool_alloc_noprof,rejected,verified,no terminating verifier diagnostic
+vm_mmap_pgoff,rejected,verified,no terminating verifier diagnostic
+kmemdup_noprof,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+fixup_user_fault,rejected,verified,no terminating verifier diagnostic
+pipe_unlock,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+may_create_dentry,rejected,verified,no terminating verifier diagnostic
+__start_renaming,rejected,verified,no terminating verifier diagnostic
+fillonedir,rejected,rejected,R1 invalid mem access 'scalar'
+__x64_sys_pselect6,rejected,rejected,R1 type=scalar expected=fp
+sane_fdtable_size,rejected,rejected,R3 !read_ok
+do_add_mount,rejected,verified,no terminating verifier diagnostic
+can_move_mount_beneath,rejected,verified,no terminating verifier diagnostic
+do_mount_setattr,rejected,rejected,R3 !read_ok
+wakeup_flusher_threads_bdi,rejected,verified,no terminating verifier diagnostic
+pidfs_fh_to_dentry,rejected,rejected,R12 invalid mem access 'scalar'
+perf_trace_iomap_class,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+task_dump_owner,rejected,verified,no terminating verifier diagnostic
+kernfs_should_drain_open_files,rejected,verified,no terminating verifier diagnostic
+cap_ptrace_traceme,rejected,verified,no terminating verifier diagnostic
+cap_task_prctl,rejected,rejected,R5 invalid mem access 'untrusted_ptr_or_null_'
+iocb_bio_iopoll,rejected,verified,no terminating verifier diagnostic
+blk_finish_plug,rejected,verified,no terminating verifier diagnostic
+flush_end_io,rejected,rejected,R12 invalid mem access 'untrusted_ptr_or_null_'
+blk_mq_release,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+blk_mq_queue_tag_busy_iter,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+blk_mq_init_sched,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+pci_iomap_range,rejected,verified,no terminating verifier diagnostic
+vfree_atomic,rejected,rejected,"invalid access to memory, mem_size=0 off=0 size=8"
+flush_rcu_sheaf,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+vfs_iocb_iter_write,rejected,rejected,"R1 type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+pipe_lock,rejected,verified,no terminating verifier diagnostic
+inode_bit_waitqueue,rejected,rejected,math between untrusted_ptr_ pointer and 7046029254386353131 is not allowed
+is_current_namespace,rejected,rejected,"R1 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)"
+cap_capget,rejected,verified,no terminating verifier diagnostic
+bio_alloc_irq_cache_splice,rejected,verified,no terminating verifier diagnostic
+perf_trace_block_rq_requeue,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+bio_poll,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+blk_mq_exit_sched,rejected,incomplete,load worker ended during this load (signal 9)
+partition_overlaps,rejected,verified,no terminating verifier diagnostic
+_copy_to_user,rejected,rejected,invalid func unknown#976
+pnp_printf,rejected,rejected,R3 !read_ok
+tty_jobctrl_ioctl,rejected,verified,no terminating verifier diagnostic
+read_iter_zero,rejected,verified,no terminating verifier diagnostic
+get_random_u16,rejected,rejected,"R2 is ptr___percpu_layout invalid variable offset: off=0, var_off=(0x23e00; 0x1fe)"
+cpu_device_create,rejected,rejected,R5 !read_ok
+__devres_alloc_node,rejected,verified,no terminating verifier diagnostic
+write_pci_config,rejected,verified,no terminating verifier diagnostic
+xa_extract,rejected,rejected,"invalid access to memory, mem_size=8 off=8 size=8"
+copy_from_user_nmi,rejected,rejected,"invalid access to memory, mem_size=0 off=0 size=536870911"
+x86_fsbase_write_task,rejected,verified,no terminating verifier diagnostic
+exc_segment_not_present,rejected,rejected,invalid func unknown#2832
+default_do_nmi,rejected,verified,no terminating verifier diagnostic
+unmask_8259A,rejected,verified,no terminating verifier diagnostic
+native_write_cr0,rejected,verified,no terminating verifier diagnostic
+get_cpu_address_sizes,rejected,verified,no terminating verifier diagnostic
+update_spec_ctrl_cond,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+nmi_shootdown_cpus,rejected,verified,no terminating verifier diagnostic
+arch_cpuhp_cleanup_kick_cpu,rejected,verified,no terminating verifier diagnostic
+check_tsc_sync_target,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+handle_spurious_interrupt,rejected,verified,no terminating verifier diagnostic
+read_hpet,rejected,verified,no terminating verifier diagnostic
+probe_page_size_mask,rejected,verified,no terminating verifier diagnostic
+exc_page_fault,rejected,rejected,invalid func unknown#2392
+cpa_flush_all,rejected,verified,no terminating verifier diagnostic
+panic_on_this_cpu,rejected,verified,no terminating verifier diagnostic
+__x64_sys_exit_group,rejected,rejected,R0 !read_ok
+takeover_tasklets,rejected,rejected,R0 invalid mem access 'ptr_or_null_'
+alloc_workqueue_noprof,rejected,rejected,R4 !read_ok
+kthread_create_on_node,rejected,rejected,R5 !read_ok
+kthread_should_stop_or_park,rejected,verified,no terminating verifier diagnostic
+__x64_sys_shmctl,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+find_ucounts,rejected,verified,no terminating verifier diagnostic
+migrate_enable,rejected,verified,no terminating verifier diagnostic
+raw_spin_rq_trylock,rejected,verified,no terminating verifier diagnostic
+account_process_tick,rejected,verified,no terminating verifier diagnostic
+perf_trace_contention_end,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+_raw_read_lock_irq,rejected,verified,no terminating verifier diagnostic
+nbcon_allow_unsafe_takeover,rejected,verified,no terminating verifier diagnostic
+__irq_resolve_mapping,rejected,rejected,"R9 is ptr_irq_domain invalid variable offset: off=176, var_off=(0x0; 0x7fffffff8)"
+dma_free_attrs,rejected,rejected,"R2 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+syscall_user_dispatch_get_config,rejected,rejected,invalid func unknown#976
+stack_trace_save_tsk,rejected,incomplete,no terminating verifier diagnostic
+msleep_interruptible,rejected,verified,no terminating verifier diagnostic
+futex_ref_is_dead,rejected,verified,no terminating verifier diagnostic
+__x64_sys_get_robust_list,rejected,rejected,same insn cannot be used with different pointers
+ring_buffer_unlock_commit,rejected,verified,no terminating verifier diagnostic
+__migrate_enable,rejected,verified,no terminating verifier diagnostic
+trace_event_buffer_lock_reserve,rejected,verified,no terminating verifier diagnostic
+tracing_buffers_read,rejected,rejected,invalid func unknown#2048
+pidfs_export_open,rejected,verified,no terminating verifier diagnostic
+perf_trace_iomap_add_to_ioend,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+sysfs_kf_write,rejected,verified,no terminating verifier diagnostic
+blk_check_plugged,rejected,verified,no terminating verifier diagnostic
+blk_mq_sched_tags_teardown,rejected,incomplete,load worker ended during this load (signal 9)
+__x64_sys_ioprio_get,rejected,rejected,R1 invalid mem access 'scalar'
+_copy_from_user,rejected,rejected,"invalid access to memory, mem_size=0 off=0 size=536870911"
+strncpy_from_user,rejected,rejected,R1 type=scalar expected=fp
+pci_reset_bridge,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+acpi_acquire_global_lock,rejected,verified,no terminating verifier diagnostic
+acpi_ns_internalize_name,rejected,verified,no terminating verifier diagnostic
+device_attach,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+virtblk_remove,rejected,verified,no terminating verifier diagnostic
+pci_check_type1,rejected,verified,no terminating verifier diagnostic
+write_pci_config_byte,rejected,verified,no terminating verifier diagnostic
+find_io_range_by_fwnode,rejected,verified,no terminating verifier diagnostic
+radix_tree_node_alloc,rejected,rejected,same insn cannot be used with different pointers
+copy_mc_to_user,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+insn_get_code_seg_params,rejected,rejected,R1 invalid mem access 'scalar'
+trace_event_raw_event_cgroup_root,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+__cgroup_account_cputime_field,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+audit_filter,rejected,rejected,"R2 unbounded memory access, make sure to bounds check any such access"
+__audit_mq_open,rejected,rejected,R2 invalid mem access 'untrusted_ptr_or_null_'
+seccomp_notify_poll,rejected,verified,no terminating verifier diagnostic
+lruvec_stat_mod_folio,rejected,rejected,R1 invalid mem access 'scalar'
+ext4_page_mkwrite,rejected,rejected,"R1 type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+perf_trace_ext4_sync_fs,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_ext4_prefetch_bitmaps,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_ext4_mb_release_group_pa,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_ext4_fc_cleanup,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_ext4_es_lookup_extent_enter,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_ext4_da_write_pages_extent,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_ext4_allocate_inode,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+jbd2_journal_force_commit,rejected,verified,no terminating verifier diagnostic
+__begin_current_label_crit_section,rejected,incomplete,no terminating verifier diagnostic
+get_timestamp,rejected,verified,no terminating verifier diagnostic
+sockopt_ns_capable,rejected,verified,no terminating verifier diagnostic
+sock_bindtoindex_locked,rejected,verified,no terminating verifier diagnostic
+sock_gen_cookie,rejected,verified,no terminating verifier diagnostic
+netdev_xa_find_lock_ops_compat,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+netdev_store,rejected,verified,no terminating verifier diagnostic
+rx_over_errors_show,rejected,rejected,R12 is ptr_device invalid negative access: off=-32
+perf_trace_tcp_retransmit_skb,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_sock_rcvqueue_full,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_net_dev_xmit,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+netlink_release,rejected,rejected,"R12 is ptr_netlink_table invalid variable offset: off=0, var_off=(0x0; 0xfffff8)"
+xdp_convert_md_to_buff,rejected,rejected,"R1 is ptr_netdev_rx_queue invalid variable offset: off=12, var_off=(0x0; 0xffffffffc0)"
+sk_wake_async,rejected,verified,no terminating verifier diagnostic
+tcp_set_default_congestion_control,rejected,verified,no terminating verifier diagnostic
+tcp_set_congestion_control,rejected,rejected,R4 invalid mem access 'mem_or_null'
+fib_route_seq_start,rejected,verified,no terminating verifier diagnostic
+nexthop_set_hw_flags,rejected,verified,no terminating verifier diagnostic
+perf_trace_cgroup_root,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+cgroup_idr_alloc,rejected,verified,no terminating verifier diagnostic
+audit_ctl_unlock,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+__audit_mq_sendrecv,rejected,rejected,R2 invalid mem access 'untrusted_ptr_or_null_'
+dev_map_update_elem,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+bpf_iter_detach_cgroup,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+drain_obj_stock,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+uncharge_batch,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+get_proc_task_net,rejected,rejected,R12 is ptr_inode invalid negative access: off=-72
+get_orlov_stats,rejected,verified,no terminating verifier diagnostic
+jbd2_write_access_granted,rejected,verified,no terminating verifier diagnostic
+perf_trace_jbd2_write_superblock,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_jbd2_handle_stats,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+ovl_ensure_verity_loaded,rejected,verified,no terminating verifier diagnostic
+ovl_open_realfile,rejected,verified,no terminating verifier diagnostic
+ovl_xattr_get,rejected,verified,no terminating verifier diagnostic
+sockopt_lock_sock,rejected,verified,no terminating verifier diagnostic
+put_cmsg,rejected,rejected,R8 invalid mem access 'mem_or_null'
+dev_kfree_skb_any_reason,rejected,verified,no terminating verifier diagnostic
+bpf_get_socket_ptr_cookie,rejected,verified,no terminating verifier diagnostic
+xdp_copy_frags_from_zc,rejected,rejected,R4 !read_ok
+rx_length_errors_show,rejected,rejected,R12 is ptr_device invalid negative access: off=-32
+ptype_seq_start,rejected,verified,no terminating verifier diagnostic
+sk_msg_alloc,rejected,rejected,"R1 is ptr_sk_msg invalid variable offset: off=32, var_off=(0x0; 0x1fffffffe0)"
+netif_freeze_queues,rejected,incomplete,load worker ended during this load (signal 9)
+fib_dump_info_fnhe,rejected,incomplete,load worker ended during this load (signal 9)
+inet_lhash2_bucket_sk,rejected,rejected,R3 !read_ok
+tcp_splice_read,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+icmpv4_xrlim_allow,rejected,rejected,"R1 type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+cgroup_get_from_path,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+cgroup_get_e_css,rejected,rejected,math between trusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+audit_get_sk,rejected,rejected,"R1 is ptr_net_generic invalid variable offset: off=0, var_off=(0x0; 0x7fffffff8)"
+dev_hash_map_redirect,rejected,rejected,"R3 is ptr_hlist_head invalid variable offset: off=0, var_off=(0x0; 0x7fffffff8)"
+vm_events_fold_cpu,rejected,rejected,dereference of modified percpu_ptr_ ptr R1 off=8 disallowed
+perf_trace_memcg_flush_stats,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+backing_file_splice_read,rejected,verified,no terminating verifier diagnostic
+__pi___startup_64,rejected,rejected,invalid func unknown#1168
+ovl_path_open,rejected,rejected,R0 !read_ok
+ovl_copy_file_range,rejected,verified,no terminating verifier diagnostic
+ovl_dir_reset,rejected,rejected,R2 !read_ok
+ovl_copy_up_file,rejected,verified,no terminating verifier diagnostic
+policy_update,rejected,rejected,sleepable global function aa_simple_write_to_buffer() called in non-sleepable prog
+apparmor_bprm_committing_creds,rejected,verified,no terminating verifier diagnostic
+aa_file_perm,rejected,incomplete,load worker ended during this load (signal 9)
+aa_label_merge,rejected,rejected,R9 invalid mem access 'scalar'
+sockfd_lookup,rejected,verified,no terminating verifier diagnostic
+sockopt_release_sock,rejected,verified,no terminating verifier diagnostic
+netif_tx_wake_queue,rejected,verified,no terminating verifier diagnostic
+do_xdp_generic,rejected,rejected,"R2 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+kick_defer_list_purge,rejected,verified,no terminating verifier diagnostic
+bpf_redirect_peer,rejected,verified,no terminating verifier diagnostic
+fib_notifier_net_init,rejected,rejected,"R1 is ptr_net_generic invalid variable offset: off=0, var_off=(0x0; 0x7fffffff8)"
+rx_missed_errors_show,rejected,rejected,R12 is ptr_device invalid negative access: off=-32
+perf_trace_tcp_send_reset,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_tcp_cong_state_set,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_qdisc_enqueue,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_page_pool_release,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_consume_skb,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+bpf_sk_storage_diag_put,rejected,rejected,R12 invalid mem access 'trusted_ptr_or_null_'
+bpf_sk_storage_clone,rejected,rejected,"R4 is ptr_hlist_node invalid variable offset: off=0, var_off=(0x0; 0x1ffffffff)"
+netlink_tap_init_net,rejected,rejected,"R1 is ptr_net_generic invalid variable offset: off=0, var_off=(0x0; 0x7fffffff8)"
+genlmsg_multicast_allns,rejected,rejected,R6 invalid mem access 'scalar'
+ethtool_sprintf,rejected,rejected,R3 !read_ok
+__ethtool_get_ts_info,rejected,verified,no terminating verifier diagnostic
+fib_lookup,rejected,verified,no terminating verifier diagnostic
+inet_netconf_dump_devconf,rejected,rejected,R2 32-bit pointer arithmetic prohibited
+inet_addr_type_dev_table,rejected,verified,no terminating verifier diagnostic
+tnode_new,rejected,rejected,R0 !read_ok
+cgroup_get_from_fd,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__audit_log_capset,rejected,verified,no terminating verifier diagnostic
+bpf_cgroup_release,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+mem_cgroup_charge_hugetlb,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+fanotify_handle_event,rejected,rejected,R3 bitwise operator |= on pointer prohibited
+__ext4_journal_start_reserved,rejected,rejected,R4 invalid mem access 'untrusted_ptr_or_null_'
+perf_trace_jbd2_lock_buffer_stall,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_jbd2_checkpoint,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+ovl_fileattr_get,rejected,verified,no terminating verifier diagnostic
+ovl_link,rejected,verified,no terminating verifier diagnostic
+disconnect,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+tty_audit_fork,rejected,verified,no terminating verifier diagnostic
+sock_create,rejected,verified,no terminating verifier diagnostic
+sk_setup_caps,rejected,rejected,R4 invalid mem access 'scalar'
+skb_free_head,rejected,rejected,math between mem_or_null pointer and register with unbounded min value is not allowed
+skb_pull_rcsum,rejected,rejected,R0 !read_ok
+msg_zerocopy_realloc,rejected,rejected,same insn cannot be used with different pointers
+pneigh_delete,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+bpf_redirect_neigh,rejected,rejected,R12 invalid mem access 'scalar'
+xdp_btf_struct_access,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+fib_notifier_net_exit,rejected,rejected,"R1 is ptr_net_generic invalid variable offset: off=0, var_off=(0x0; 0x7fffffff8)"
+netdev_nl_napi_set_doit,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+rx_fifo_errors_show,rejected,rejected,R12 is ptr_device invalid negative access: off=-32
+netlink_deliver_tap,rejected,rejected,"R1 is ptr_net_generic invalid variable offset: off=0, var_off=(0x0; 0x7fffffff8)"
+ext4_unregister_sysfs,rejected,verified,no terminating verifier diagnostic
+perf_trace_jbd2_journal_shrink,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+__jbd2_journal_force_commit,rejected,verified,no terminating verifier diagnostic
+ovl_copy_up_end,rejected,rejected,access beyond struct inode at off 544 size 8
+ovl_create_or_link,rejected,verified,no terminating verifier diagnostic
+ns_revision_poll,rejected,verified,no terminating verifier diagnostic
+apparmor_task_alloc,rejected,incomplete,no terminating verifier diagnostic
+__sk_backlog_rcv,rejected,verified,no terminating verifier diagnostic
+skb_push,rejected,rejected,R0 !read_ok
+__napi_schedule_irqoff,rejected,verified,no terminating verifier diagnostic
+netdev_xa_find_lock,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+napi_resume_irqs,rejected,verified,no terminating verifier diagnostic
+neigh_seq_next,rejected,rejected,R0 !read_ok
+pneigh_create,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+sock_diag_save_cookie,rejected,verified,no terminating verifier diagnostic
+rx_crc_errors_show,rejected,rejected,R12 is ptr_device invalid negative access: off=-32
+trace_event_raw_event_net_dev_xmit,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+ipv4_mtu,rejected,rejected,"invalid access to memory, mem_size=136 off=172 size=4"
+tcp_zerocopy_receive,rejected,rejected,invalid func unknown#1912
+udp4_lib_lookup2,rejected,rejected,same insn cannot be used with different pointers
+cgroupstats_build,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__audit_mq_notify,rejected,verified,no terminating verifier diagnostic
+__audit_tk_injoffset,rejected,verified,no terminating verifier diagnostic
+bpf_map_memcg_exit,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__memcg_slab_post_alloc_hook,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+inotify_show_fdinfo,rejected,verified,no terminating verifier diagnostic
+__ext4_sb_bread_gfp,rejected,rejected,R5 !read_ok
+perf_trace_ext4_sync_file_exit,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_ext4_other_inode_update_time,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_ext4_mb_discard_preallocations,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_ext4_insert_range,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_ext4_fc_track_inode,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_ext4_fallocate_exit,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_ext4_da_write_folios_start,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_ext4_allocate_blocks,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+aa_get_task_label,rejected,incomplete,no terminating verifier diagnostic
+aa_sk_perm,rejected,rejected,R2 invalid mem access 'untrusted_ptr_or_null_'
+__sys_socket_create,rejected,verified,no terminating verifier diagnostic
+kmalloc_reserve,rejected,verified,no terminating verifier diagnostic
+napi_enable,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+xdp_do_generic_redirect,rejected,rejected,"R3 is ptr_hlist_head invalid variable offset: off=0, var_off=(0x0; 0x7f8)"
+netdev_nl_queue_fill_mp,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+ifalias_store,rejected,verified,no terminating verifier diagnostic
+dev_id_show,rejected,incomplete,no terminating verifier diagnostic
+xps_rxqs_store,rejected,verified,no terminating verifier diagnostic
+collisions_show,rejected,rejected,R12 is ptr_device invalid negative access: off=-32
+perf_trace_tcp_rcvbuf_grow,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_sock_msg_length,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_kfree_skb,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+__ip_queue_xmit,rejected,rejected,R1 invalid mem access 'scalar'
+inet_csk_bind_conflict,rejected,rejected,"R2 min value is negative, either use unsigned index or do a if (index >=0) check."
+tcp_update_metrics,rejected,verified,no terminating verifier diagnostic
+icmp_tag_validation,rejected,verified,no terminating verifier diagnostic
+nh_grp_entry_stats_inc,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+copy_cgroup_ns,rejected,rejected,R0 !read_ok
+audit_log_format,rejected,rejected,R3 !read_ok
+audit_del_rule,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+__audit_mq_getsetattr,rejected,verified,no terminating verifier diagnostic
+__audit_ntp_log,rejected,verified,no terminating verifier diagnostic
+bq_enqueue,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+dev_map_redirect,rejected,verified,no terminating verifier diagnostic
+mem_cgroup_shrink_node,rejected,rejected,math between trusted_ptr_ pointer and register with unbounded min value is not allowed
+css_get,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+__account_obj_stock,rejected,rejected,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed
+check_stack_object,rejected,verified,no terminating verifier diagnostic
+inotify_idr_find_locked,rejected,rejected,R0 !read_ok
+mb_cache_entry_get,rejected,rejected,math between untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+ext4_mb_initialize_context,rejected,rejected,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8
+perf_trace_jbd2_update_log_tail,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_jbd2_handle_start_class,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+ovl_copyfile,rejected,verified,no terminating verifier diagnostic
+__next_ns,rejected,rejected,access beyond struct list_head at off 40 size 8
+aa_replace_current_label,rejected,rejected,math between trusted_ptr_ pointer and register with unbounded min value is not allowed
+apparmor_ptrace_traceme,rejected,rejected,misaligned access off (0x0; 0xffffffffffffffff)+0 size 4
+common_perm_create,rejected,verified,no terminating verifier diagnostic
+sock_diag_put_filterinfo,rejected,rejected,R4 invalid mem access 'untrusted_ptr_or_null_'
+unregister_fib_notifier,rejected,rejected,"R1 is ptr_net_generic invalid variable offset: off=0, var_off=(0x0; 0x7fffffff8)"
+netstat_show,rejected,rejected,R12 is ptr_device invalid negative access: off=-32
+tx_dropped_show,rejected,rejected,R12 is ptr_device invalid negative access: off=-32
+perf_trace_sock_exceed_buf_limit,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_qdisc_create,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_net_dev_start_xmit,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_inet_sock_set_state,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+ip_output,rejected,rejected,R1 invalid mem access 'scalar'
+ip_append_data,rejected,rejected,"R1 type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+sk_dst_get,rejected,verified,no terminating verifier diagnostic
+inet_twsk_hashdance_schedule,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+tcp_fastopen_init_key_once,rejected,verified,no terminating verifier diagnostic
+inet_gifconf,rejected,rejected,invalid func unknown#2048
+ip_rt_ioctl,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+__call_nexthop_res_bucket_notifiers,rejected,verified,no terminating verifier diagnostic
+udp_bpf_ioctl,rejected,incomplete,no terminating verifier diagnostic
+__audit_ipc_set_perm,rejected,verified,no terminating verifier diagnostic
+cgroup_iter_seq_fini,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+mem_cgroup_iter_break,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+folio_create_buffers,rejected,rejected,R0 !read_ok
+__entry_find,rejected,rejected,math between untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+ext4_fill_flex_info,rejected,incomplete,load worker ended during this load (signal 9)
+ext4_fc_del,rejected,rejected,R8 is ptr_inode invalid negative access: off=-72
+jbd2_journal_file_inode,rejected,verified,no terminating verifier diagnostic
+perf_trace_jbd2_submit_inode_data,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_jbd2_handle_extend,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+ovl_get_link,rejected,verified,no terminating verifier diagnostic
+ovl_flush,rejected,verified,no terminating verifier diagnostic
+ovl_override_creator_creds,rejected,verified,no terminating verifier diagnostic
+napi_busy_loop,rejected,verified,no terminating verifier diagnostic
+backlog_napi_setup,rejected,verified,no terminating verifier diagnostic
+__dev_direct_xmit,rejected,rejected,"R7 is ptr_netdev_queue invalid variable offset: off=132, var_off=(0x0; 0xffffc0)"
+rtnl_dev_link_net_capable,rejected,verified,no terminating verifier diagnostic
+rtnl_prop_list_size,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+sock_diag_destroy,rejected,verified,no terminating verifier diagnostic
+register_fib_notifier,rejected,rejected,"R1 is ptr_net_generic invalid variable offset: off=0, var_off=(0x0; 0x7fffffff8)"
+netdev_nl_qstats_get_dumpit,rejected,rejected,invalid write to stack R5 off=7 size=1
+skb_mac_gso_segment,rejected,rejected,R2 is ptr_list_head invalid negative access: off=-32
+tx_compressed_show,rejected,rejected,R12 is ptr_device invalid negative access: off=-32
+rx_dropped_show,rejected,rejected,R12 is ptr_device invalid negative access: off=-32
+netdev_watchdog_up,rejected,incomplete,no terminating verifier diagnostic
+netlink_add_tap,rejected,rejected,"R1 is ptr_net_generic invalid variable offset: off=0, var_off=(0x0; 0x7fffffff8)"
+arp_xmit,rejected,verified,no terminating verifier diagnostic
+ip_mc_add_src,rejected,rejected,math between trusted_ptr_ pointer and register with unbounded min value is not allowed
+ib_prctl_set,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+cgroupns_install,rejected,incomplete,no terminating verifier diagnostic
+audit_log,rejected,rejected,R5 !read_ok
+__audit_bprm,rejected,verified,no terminating verifier diagnostic
+__secure_computing,rejected,rejected,R0 !read_ok
+cpu_map_redirect,rejected,verified,no terminating verifier diagnostic
+perf_trace_memcg_rstat_stats,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+css_tryget,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+inotify_read,rejected,rejected,invalid func unknown#976
+__mb_cache_entry_free,rejected,rejected,math between untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+ext4_has_free_clusters,rejected,verified,no terminating verifier diagnostic
+perf_trace_ext4_shutdown,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_ext4_load_inode,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_ext4_get_implied_cluster_alloc_exit,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_ext4_fc_stats,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_ext4_evict_inode,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_ext4_es_find_extent_range_enter,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_ext4__write_end,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_ext4__folio_op,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+ext4_fc_mark_ineligible,rejected,verified,no terminating verifier diagnostic
+ovl_lower_positive,rejected,incomplete,load worker ended during this load (signal 9)
+ovl_fiemap,rejected,verified,no terminating verifier diagnostic
+ovl_dir_open_realfile,rejected,verified,no terminating verifier diagnostic
+aa_restore_previous_label,rejected,incomplete,no terminating verifier diagnostic
+aa_str_perms,rejected,rejected,R8 invalid mem access 'untrusted_ptr_or_null_'
+aa_move_mount,rejected,rejected,R3 invalid mem access 'scalar'
+net_dim_get_tx_moderation,rejected,rejected,R3 !read_ok
+sock_def_wakeup,rejected,verified,no terminating verifier diagnostic
+skb_may_tx_timestamp,rejected,verified,no terminating verifier diagnostic
+__napi_busy_loop,rejected,rejected,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+tc_cls_act_btf_struct_access,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+sock_diag_check_cookie,rejected,verified,no terminating verifier diagnostic
+fib_seq_sum,rejected,rejected,"R1 is ptr_net_generic invalid variable offset: off=0, var_off=(0x0; 0x7fffffff8)"
+rx_compressed_show,rejected,rejected,R12 is ptr_device invalid negative access: off=-32
+tx_errors_show,rejected,rejected,R12 is ptr_device invalid negative access: off=-32
+perf_trace_tcp_hash_event,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_skb_copy_datagram_iovec,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_page_pool_update_nid,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_inet_sk_error_report,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+ethtool_vzalloc_stats_array,rejected,verified,no terminating verifier diagnostic
+ip_route_output_key_hash,rejected,verified,no terminating verifier diagnostic
+tcp_init_metrics,rejected,rejected,R3 invalid mem access 'scalar'
+fib_trie_seq_start,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+__audit_socketcall,rejected,verified,no terminating verifier diagnostic
+page_cgroup_ino,rejected,rejected,R1 invalid mem access 'scalar'
+mem_cgroup_sk_free,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+bpf_get_mem_cgroup,rejected,rejected,math between untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+net_dim_get_tx_irq_moder,rejected,rejected,R3 !read_ok
+sk_mc_loop,rejected,verified,no terminating verifier diagnostic
+netif_receive_skb_list_internal,rejected,rejected,same insn cannot be used with different pointers
+__netif_receive_skb,rejected,verified,no terminating verifier diagnostic
+busy_poll_stop,rejected,verified,no terminating verifier diagnostic
+neigh_for_each,rejected,rejected,same insn cannot be used with different pointers
+rtnetlink_bind,rejected,verified,no terminating verifier diagnostic
+tx_window_errors_show,rejected,rejected,R12 is ptr_device invalid negative access: off=-32
+rx_errors_show,rejected,rejected,R12 is ptr_device invalid negative access: off=-32
+trace_event_raw_event_sk_data_ready,rejected,verified,no terminating verifier diagnostic
+genl_bind,rejected,verified,no terminating verifier diagnostic
+ethtool_rxfh_ctxs_resize,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+tcp_ca_get_key_by_name,rejected,verified,no terminating verifier diagnostic
+tcp_peer_is_proven,rejected,rejected,math between untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+inet_addr_onlink,rejected,verified,no terminating verifier diagnostic
+ip_mc_sf_allow,rejected,rejected,The sequence of 1048577 jumps is too complex.
+nl_fib_input,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+nexthop_bucket_set_hw_flags,rejected,rejected,R1 invalid mem access 'scalar'
+syscall_enter_audit,rejected,verified,no terminating verifier diagnostic
+cgroup_get_live,rejected,rejected,invalid func unknown#1072
+cgroup_mkdir,rejected,rejected,R7 invalid mem access 'scalar'
+__audit_uring_entry,rejected,verified,no terminating verifier diagnostic
+__audit_fd_pair,rejected,verified,no terminating verifier diagnostic
+audit_killed_trees,rejected,verified,no terminating verifier diagnostic
+audit_exe_compare,rejected,verified,no terminating verifier diagnostic
+dev_map_hash_update_elem,rejected,rejected,R2 invalid mem access 'scalar'
+bpf_offload_find_netdev,rejected,rejected,R6 pointer arithmetic with >>= operator prohibited
+perf_trace_memcg_rstat_events,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+mem_cgroup_sk_inherit,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+backing_aio_rw_complete,rejected,rejected,"R1 type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+ext4_sb_block_valid,rejected,verified,no terminating verifier diagnostic
+__ext4_journal_start_sb,rejected,verified,no terminating verifier diagnostic
+sb_start_intwrite_trylock,rejected,rejected,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+perf_trace_ext4_writepages,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_ext4_request_inode,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_ext4_lazy_itable_init,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_ext4_fsmap_class,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+perf_trace_ext4_fc_replay_scan,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_ext4_ext_rm_idx,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_ext4_es_shrink_scan_exit,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_ext4_error,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_ext4_da_reserve_space,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_ext4__write_begin,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_ext4__fallocate_mode,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+__track_dentry_update,rejected,rejected,R8 is ptr_inode invalid negative access: off=-88
+exportfs_get_name,rejected,verified,no terminating verifier diagnostic
+ovl_start_write,rejected,rejected,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+ovl_splice_write,rejected,verified,no terminating verifier diagnostic
+aa_get_newest_profile,rejected,rejected,R8 invalid mem access 'scalar'
+net_dim_get_rx_moderation,rejected,rejected,R3 !read_ok
+sock_wfree,rejected,incomplete,no terminating verifier diagnostic
+skb_put,rejected,rejected,R0 !read_ok
+napi_consume_skb,rejected,verified,no terminating verifier diagnostic
+peernet2id,rejected,verified,no terminating verifier diagnostic
+netdev_printk,rejected,rejected,R4 !read_ok
+dev_ioctl,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+fib_notifier_ops_register,rejected,rejected,"R1 is ptr_net_generic invalid variable offset: off=0, var_off=(0x0; 0x7fffffff8)"
+netdev_nl_napi_get_doit,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+tx_heartbeat_errors_show,rejected,rejected,R12 is ptr_device invalid negative access: off=-32
+tx_bytes_show,rejected,rejected,R12 is ptr_device invalid negative access: off=-32
+perf_trace_tcp_event_skb,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_sk_data_ready,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+perf_trace_net_dev_rx_exit_template,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+sock_hash_seq_start,rejected,verified,no terminating verifier diagnostic
+ethtool_rxfh_ctxs_can_resize,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+__inet_hash_connect,rejected,rejected,R7 invalid mem access 'untrusted_ptr_or_null_'
+tcp_tsq_workfn,rejected,rejected,R2 invalid mem access 'scalar'
+tcp_ca_get_name_by_key,rejected,verified,no terminating verifier diagnostic
+tcp_fastopen_cache_get,rejected,verified,no terminating verifier diagnostic
+check_lifetime,rejected,rejected,R1 is ptr_work_struct invalid negative access: off=-8
+ping_init_sock,rejected,rejected,R7 invalid mem access 'untrusted_ptr_or_null_'
+tcp_bpf_recvmsg,rejected,incomplete,no terminating verifier diagnostic
+__UNIQUE_ID_sb600_disable_hpet_bar_537,rejected,verified,no terminating verifier diagnostic
+audit_syscall_exit,rejected,verified,no terminating verifier diagnostic
+cgroup_do_get_tree,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+css_visible,rejected,verified,no terminating verifier diagnostic
+__audit_uring_exit,rejected,verified,no terminating verifier diagnostic
+tag_mounts,rejected,rejected,"invalid access to memory, mem_size=16 off=24 size=8"
+bpf_fd_reuseport_array_lookup_elem,rejected,rejected,math between mem pointer and register with unbounded min value is not allowed
+fsnotify_init,rejected,load_infrastructure,ldimm64 failed to find the address for kernel symbol '.str.3.17763'.
+eventfd_fget,rejected,verified,no terminating verifier diagnostic
+backing_file_splice_write,rejected,rejected,"R1 type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+mb_cache_entry_create,rejected,rejected,math between untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+sb_end_intwrite,rejected,rejected,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+__check_block_validity,rejected,verified,no terminating verifier diagnostic
+ext4_mb_mark_context,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+perf_trace_jbd2_shrink_checkpoint_list,rejected,rejected,"invalid access to memory, mem_size=0 off=96 size=8"
+perf_trace_jbd2_commit,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+jbd2_alloc,rejected,rejected,R0 !read_ok
+ovl_splice_read,rejected,verified,no terminating verifier diagnostic
+net_dim_get_rx_irq_moder,rejected,rejected,R3 !read_ok
+xsk_wakeup,rejected,verified,no terminating verifier diagnostic
+skb_attempt_defer_free,rejected,rejected,"R2 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ff8)"
+get_net_ns_by_pid,rejected,incomplete,no terminating verifier diagnostic
+napi_complete_done,rejected,verified,no terminating verifier diagnostic
+netif_schedule_queue,rejected,verified,no terminating verifier diagnostic
+dev_get_by_name,rejected,incomplete,no terminating verifier diagnostic
+dev_eth_ioctl,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+bpf_skb_set_tunnel_key,rejected,rejected,R4 invalid mem access 'scalar'
+dev_ifsioc,rejected,rejected,scalar pointer offset -9223372036854775808 is not allowed
+reuseport_select_sock,rejected,rejected,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed
+tx_fifo_errors_show,rejected,rejected,R12 is ptr_device invalid negative access: off=-32
+rx_bytes_show,rejected,rejected,R12 is ptr_device invalid negative access: off=-32
+netlink_unicast,rejected,rejected,"invalid access to memory, mem_size=728 off=736 size=4"
+__netlink_kernel_create,rejected,rejected,R0 !read_ok
+perf_trace_bpf_trigger_tp,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+rt_cache_valid,rejected,verified,no terminating verifier diagnostic
+tcp_assign_congestion_control,rejected,rejected,R1 invalid mem access 'scalar'
+tcp_fastopen_cache_set,rejected,verified,no terminating verifier diagnostic
+tcp_fastopen_get_cipher,rejected,rejected,"invalid access to memory, mem_size=8 off=8 size=8"
+raw_icmp_error,rejected,rejected,R6 is ptr_hlist_node invalid negative access: off=-24
+skb_udp_tunnel_segment,rejected,rejected,R2 32-bit pointer arithmetic prohibited
+tcp_bpf_ioctl,rejected,incomplete,no terminating verifier diagnostic
+proc_first_pos_non_zero_ignore,rejected,verified,no terminating verifier diagnostic
+bpf_ebpfos_x86_fault_ntstore32_1,rejected,verified,no terminating verifier diagnostic
+bpf_ebpfos_x86_rdmsr_unchecked,rejected,verified,no terminating verifier diagnostic
+do_madvise,rejected,rejected,R1 invalid mem access 'mem_or_null'
+ipc_permissions,rejected,verified,no terminating verifier diagnostic
+create_user_ns,rejected,verified,no terminating verifier diagnostic
+bpf_ebpfos_x86_fault_ntstore32_3,rejected,verified,no terminating verifier diagnostic
+do_shmat,rejected,rejected,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8
+sched_rr_handler,rejected,rejected,R5 invalid mem access 'mem_or_null'
+bpf_ebpfos_x86_cpuid,rejected,verified,no terminating verifier diagnostic
+bpf_ebpfos_x86_fault_movzx32rm16,rejected,verified,no terminating verifier diagnostic
+evict_lazy_borrower,rejected,verified,no terminating verifier diagnostic
+flock_make_lock,rejected,verified,no terminating verifier diagnostic
+ksys_shmget,rejected,verified,no terminating verifier diagnostic
+do_setitimer,rejected,rejected,infinite loop detected at insn 123
+copy_utsname,rejected,rejected,R0 !read_ok
+bpf_ebpfos_x86_fault_movzx32rm8,rejected,verified,no terminating verifier diagnostic
+ebpfos_ptview_work_enter,rejected,verified,no terminating verifier diagnostic
+ksys_msgget,rejected,verified,no terminating verifier diagnostic
+sig_get_ucounts,rejected,verified,no terminating verifier diagnostic
+posixtimer_get_target,rejected,rejected,R2 !read_ok
+bpf_ebpfos_x86_fault_movzx64rm16,rejected,verified,no terminating verifier diagnostic
+aio_write,rejected,rejected,"R1 type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+perf_trace_filelock_lock,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+__shm_open,rejected,incomplete,no terminating verifier diagnostic
+pid_table_root_permissions,rejected,verified,no terminating verifier diagnostic
+current_in_userns,rejected,verified,no terminating verifier diagnostic
+bpf_ebpfos_x86_fault_movzx64rm8,rejected,verified,no terminating verifier diagnostic
+do_io_getevents,rejected,rejected,R2 invalid mem access 'scalar'
+ipcperms,rejected,verified,no terminating verifier diagnostic
+exit_sem,rejected,rejected,R1 invalid mem access 'scalar'
+__shm_close,rejected,incomplete,no terminating verifier diagnostic
+__initstub__kmod_fsnotify__393_728_fsnotify_init1,rejected,rejected,R12 invalid mem access 'untrusted_ptr_or_null_'
+aio_read_events,rejected,rejected,R2 invalid mem access 'scalar'
+perf_trace_filelock_lease,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+wrmsrq.1374,rejected,verified,no terminating verifier diagnostic
+lock_timer,rejected,verified,no terminating verifier diagnostic
+posix_cpu_clock_set,rejected,verified,no terminating verifier diagnostic
+pid_for_clock,rejected,verified,no terminating verifier diagnostic
+bpf_ebpfos_x86_rdmsr,rejected,verified,no terminating verifier diagnostic
+ebpfos_ptview_prepare,rejected,incomplete,load worker ended during this load (signal 9)
+ebpfos_ptview_compose,rejected,rejected,The sequence of 1048577 jumps is too complex.
+signalfd_poll,rejected,verified,no terminating verifier diagnostic
+percpu_ref_get,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+vfs_setlease,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+sysctl_head_grab,rejected,rejected,R0 !read_ok
+proc_do_dev_weight,rejected,rejected,R5 invalid mem access 'mem_or_null'
+is_seen,rejected,verified,no terminating verifier diagnostic
+posix_cpu_nsleep,rejected,verified,no terminating verifier diagnostic
+bpf_ebpfos_x86_fault_ntstore64_1,rejected,verified,no terminating verifier diagnostic
+ipcget,rejected,incomplete,no terminating verifier diagnostic (last instruction: instruction)
+ipv4_ping_group_range,rejected,verified,no terminating verifier diagnostic
+process_cpu_nsleep,rejected,verified,no terminating verifier diagnostic
+get_clock_desc,rejected,verified,no terminating verifier diagnostic
+userns_get,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+bpf_ebpfos_x86_fault_ntstore64_3,rejected,verified,no terminating verifier diagnostic
+epoll_sendevents,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+audit_replace,rejected,verified,no terminating verifier diagnostic
+bpf_ebpfos_x86_fault_mov16,rejected,verified,no terminating verifier diagnostic
+__initstub__kmod_fs_writeback__805_2581_start_dirtytime_writeback6,rejected,verified,no terminating verifier diagnostic
+ep_try_send_events,rejected,budget_exceeded,load CPU budget exceeded: 60 seconds
+__do_semtimedop,rejected,rejected,R1 invalid mem access 'scalar'
+audit_syscall_exit.1372,rejected,verified,no terminating verifier diagnostic
+posix_cpu_timer_get,rejected,verified,no terminating verifier diagnostic
+userns_install,rejected,incomplete,no terminating verifier diagnostic
+bpf_ebpfos_x86_rdrand64,rejected,verified,no terminating verifier diagnostic
+bpf_ebpfos_x86_fault_mov32,rejected,verified,no terminating verifier diagnostic
+madvise_vma_behavior,rejected,rejected,R1 invalid mem access 'mem_or_null'
+locks_translate_pid,rejected,verified,no terminating verifier diagnostic
+lookup_undo,rejected,rejected,R0 !read_ok
+shm_lock,rejected,verified,no terminating verifier diagnostic
+lo_open,rejected,verified,no terminating verifier diagnostic
+neigh_proc_update,rejected,verified,no terminating verifier diagnostic
+ip_skb_dst_mtu,rejected,rejected,R12 invalid mem access 'scalar'
+proc_do_uts_string,rejected,rejected,math between untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+bpf_ebpfos_x86_rdseed64,rejected,verified,no terminating verifier diagnostic
+bpf_ebpfos_x86_fault_mov64,rejected,verified,no terminating verifier diagnostic
+perf_trace_locks_get_lock_context,rejected,rejected,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+ns_get_owner,rejected,incomplete,no terminating verifier diagnostic
+bpf_ebpfos_x86_fault_mov8,rejected,verified,no terminating verifier diagnostic
+aio_fsync_work,rejected,rejected,R6 is ptr_work_struct invalid negative access: off=-8
+locks_remove_posix,rejected,verified,no terminating verifier diagnostic
+ksys_msgrcv,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+lo_ioctl,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+set_permissions,rejected,verified,no terminating verifier diagnostic
+pidns_get,rejected,rejected,"R1 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)"
+bpf_ebpfos_x86_rdtscp,rejected,verified,no terminating verifier diagnostic
+bpf_ebpfos_x86_wbnoinvd,rejected,verified,no terminating verifier diagnostic
+bpf_ebpfos_x86_zeropad_mov64,rejected,verified,no terminating verifier diagnostic
+ipc_kht_remove,rejected,rejected,"R5 min value is negative, either use unsigned index or do a if (index >=0) check."
+bpf_ebpfos_x86_fault_movzx16rm8,rejected,verified,no terminating verifier diagnostic
+ep_insert,rejected,rejected,same insn cannot be used with different pointers
+lease_alloc,rejected,verified,no terminating verifier diagnostic
+do_semtimedop,rejected,rejected,program must be sleepable to call sleepable kfunc _copy_from_user
+__begin_current_label_crit_section.23291,rejected,unmapped,definition absent from collected census rows
+__migrate_enable.31198,rejected,unmapped,definition absent from collected census rows
+__migrate_enable.33185,rejected,unmapped,definition absent from collected census rows
+aa_get_newest_profile.23474,rejected,unmapped,definition absent from collected census rows
+acpi_power_off.26582,rejected,unmapped,definition absent from collected census rows
+bpf_enable_instrumentation.11017,rejected,unmapped,definition absent from collected census rows
+event_function.13001,rejected,unmapped,definition absent from collected census rows
+first_valid_pfn.14244,rejected,unmapped,definition absent from collected census rows
+first_valid_pfn.15681,rejected,unmapped,definition absent from collected census rows
+flags_show.31898,rejected,unmapped,definition absent from collected census rows
+native_read_msr.34922,rejected,unmapped,definition absent from collected census rows
+printk_get_console_flush_type.5814,rejected,unmapped,definition absent from collected census rows
+s_stop.8870,rejected,unmapped,definition absent from collected census rows
+sb_end_intwrite.19239,rejected,unmapped,definition absent from collected census rows
+set_is_seen.22163,rejected,unmapped,definition absent from collected census rows
+set_is_seen.4822,rejected,unmapped,definition absent from collected census rows
+sock_gen_cookie.33186,rejected,unmapped,definition absent from collected census rows
+tcp_accecn_option_init.33622,rejected,unmapped,definition absent from collected census rows
