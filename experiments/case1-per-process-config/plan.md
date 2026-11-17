@@ -1,0 +1,121 @@
+# Case study 1: per-process kernel configuration
+
+Question (docs/case-studies.md §1): a configuration that Linux can only hold
+machine-wide is bound to one process, while every other process keeps the
+machine's own value. The measured claim is the case's own: **the chosen
+process gets its configuration, and the other processes' throughput and
+latency stay at the values they have under their own best whole-machine
+configuration.**
+
+## What is new, and what is reused
+
+New: the case's claim and its runner. Reused, with no second implementation:
+
+- codegen: `experiments/usecases/uc1-specialized/codegen/e2-whole-chain/source.py`
+  (`generate`, `package`, `admit`, `preflight`). Its generator is
+  `tools/componentizer/component_link/version_object.cpp`, which already
+  substitutes a stated scalar argument (`--constant-argument=FUNCTION:INDEX:VALUE`)
+  and a stated immutable pointer field (`--constant-field=...`) into an
+  unmodified source body and keeps the entry ABI.
+- binding: `runtime/link/image_link.c` `--process-tree PID` (through
+  `bpf_kernel_rule_task_under`) and `--cgroup PATH`
+  (`rt_process_rule_create` / `rt_cgroup_rule_create`). The kernel keeps every
+  published rule in `rule_links` and evaluates each one per call
+  (`kernel/ebpfos/kernel_rule.c` `ebpfos_rule_resolve`); `ebpfos_rule_selected_bindings`
+  applies every rule whose program selected a version, so a machine-wide rule
+  and a process rule for the same target coexist. `rule_targets_overlap` is
+  defined and never called, so overlap is admitted, not rejected.
+- measurement: `tools/kvm_guest.guest` for the boot, and `resources/csv` of the
+  experiment for the timing table.
+
+## Configurations
+
+The case allows only configurations that change code and not shared-data
+layout (docs/case-studies.md: the level of "same source, different compile").
+Two candidates, both real operator-facing knobs:
+
+| Knob | Machine-wide today | Per-process here | Body |
+|---|---|---|---|
+| `init_on_alloc` | boot parameter / `CONFIG_INIT_ON_ALLOC_DEFAULT_ON`, whole machine | the allocation path of one process | `mm/page_alloc.c` `post_alloc_hook`, whose `init` comes from `want_init_on_alloc(gfp_flags)` (`include/linux/mm.h`) |
+| `vm.mmap_min_addr` | sysctl, whole machine | one process (the Wine 16-bit case) | `security/min_addr.c` `mmap_min_addr`, read on the mapping path |
+
+The configuration is frozen into the body the way the generator does it: the
+statically-known value becomes a constant in that body, and the process rule
+binds that body to the chosen process tree. The whole-machine rule keeps the
+unmodified body. Nothing is inserted on the call path
+(`docs/design/verifier-scope.md`): the choice is which body the target
+address holds, resolved by the rule, not a branch added to the source.
+
+## Arms
+
+Five arms, one boot each, rotated:
+
+1. `native` — the Native kernel, both knobs at the machine value.
+2. `machine-on` — the AOT image, the knob on for every process.
+3. `machine-off` — the AOT image, the knob off for every process.
+4. `process-on` — the AOT image with the knob off machine-wide, `--process-tree`
+   binding the knob-on body to the selected worker's tree.
+5. `process-on-cgroup` — the same with `--cgroup`, which is what a container
+   owner would use.
+
+Arms 2 and 3 are the case's own controls: they are what Linux gives today.
+
+## Workload
+
+Two workers on the same data, in the same boot, alternating timed windows,
+as uc1 already does (one frozen static executable, descriptors and mappings
+prepared before selection, results over shared atomic memory):
+
+- `selected` — the process whose configuration is bound; its measured result
+  must show the bound configuration's effect.
+- `peer` — an unbound process doing the same work; its throughput and latency
+  must match the machine-configuration arms (2 or 3), which is the case's
+  "the others keep their own best machine configuration" clause.
+
+The workload is allocation-heavy and zero-sensitive for `init_on_alloc`
+(repeated allocate/free of a page working set with a read-after-free check),
+and mapping-heavy for `mmap_min_addr` (repeated `mmap` at a low hint, which
+fails under the machine value and succeeds under the relaxed one).
+
+## Debug case (the same runner, second claim)
+
+`lockdep` cannot be flipped at run time, so this part uses the same mechanism
+with a body whose configuration value is the check's enable flag: the
+`process-on` arm binds a checking body to the inspected process only. Claim:
+only the inspected process pays the cost (measured against its peer), and a
+deliberate violation in it is caught while the kernel keeps running — no
+reboot, so the state accumulated over the run survives.
+
+## Numbers and statistics
+
+- per worker: complete operations, wall ns/op (median, IQR, min/max), and the
+  case's zero-check result;
+- the case's claim is the pair (selected moves toward the bound value) and
+  (peer within the machine arm's own spread), reported as a ratio with its
+  intervals, never as a single point;
+- arms rotate over the boots so history does not favour either side; the
+  within-boot windows are not independent image repetitions (uc1's rule).
+
+## Limits to keep visible
+
+- An externally maintained configuration promise, not a statically inferred
+  one: a process that changes the knob's underlying state mid-window is out of
+  scope and the runner says so.
+- A worker's descendants inherit the tree rule only through
+  `bpf_kernel_rule_task_under`; a process outside the tree is the peer.
+- KVM on a shared host, so host exposure stays visible in every table.
+- `init_on_free` is a separate knob and is not changed here.
+
+## Preconditions checked before any run
+
+1. `--constant-argument` on a real prepared body produces a different body
+   (the generator's own log line `ASSUMED_ARGUMENT`).
+2. Both variants are admitted by the verifier at the tier the case needs;
+   a rejected body is reported, and the arm falls back to the trusted tier
+   with the rejection recorded, as uc1 did.
+3. Two rules over one target coexist: the machine rule plus the process rule,
+   with the selected process taking the process body and the peer the machine
+   body in the same boot. The existing KVM test
+   `runtime/tests/test_kernel_rule_kvm.py::test_task_entry_versions` already
+   shows per-thread versions of one target in one boot; the case's own check
+   repeats it for a configuration-differing pair.

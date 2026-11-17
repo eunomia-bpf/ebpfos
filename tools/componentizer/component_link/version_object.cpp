@@ -31,6 +31,7 @@ int main(int argc, char **argv) {
  unsigned unrollCount=0;
  llvm::SmallVector<llvm::StringRef,4> constants;
  llvm::SmallVector<llvm::StringRef,4> fields;
+ llvm::SmallVector<llvm::StringRef,4> globals;
  std::set<std::string> chainRoots;
  for(int i=4;i<argc;++i) {
   llvm::StringRef option(argv[i]);
@@ -38,7 +39,7 @@ int main(int argc, char **argv) {
   else if(option=="--share-data" && !shareData)shareData=true;
   else if(option=="--extract-chain")extractChain=true;
   else if(option.consume_front("--constant-argument="))constants.push_back(option);
-  else if(option.consume_front("--constant-field="))fields.push_back(option);
+  else if(option.consume_front("--constant-global="))globals.push_back(option);
   else if(option.consume_front("--inline-chain="))chainRoots.insert(option.str());
   else if(option.consume_front("--unroll-count="))option.getAsInteger(10,unrollCount);
   else {llvm::errs()<<"unknown or repeated version option: "<<option<<'\n';return 2;}
@@ -66,6 +67,28 @@ int main(int argc, char **argv) {
   }
   input->replaceAllUsesWith(llvm::ConstantInt::getSigned(input->getType(),value));
   llvm::errs()<<"ASSUMED_ARGUMENT "<<named.first<<' '<<index<<' '<<value<<'\n';
+ }
+ // A scalar global is a configuration value the body reads at run time
+ // (init_on_alloc, mmap_min_addr). Folding its loads makes the configuration
+ // part of this body, which is what a per-process configuration version is;
+ // the same rule as above holds, the scope must satisfy the value.
+ for(auto option:globals) {
+  auto named=option.split(':');int64_t value;
+  auto *global=module->getGlobalVariable(named.first);
+  if(!global || !global->getValueType()->isIntegerTy() ||
+     named.second.getAsInteger(0,value)) {
+   llvm::errs()<<"invalid scalar global assumption: "<<option<<'\n';return 2;
+  }
+  auto *type=llvm::cast<llvm::IntegerType>(global->getValueType());
+  auto *constant=llvm::ConstantInt::getSigned(type,value);
+  llvm::SmallVector<llvm::LoadInst *,8> loads;
+  for(auto *user:global->users()) {
+   auto *load=llvm::dyn_cast<llvm::LoadInst>(user);
+   if(!load || load->getType()!=type)continue;
+   load->replaceAllUsesWith(constant);loads.push_back(load);
+  }
+  for(auto *load:loads)load->eraseFromParent();
+  llvm::errs()<<"ASSUMED_GLOBAL "<<named.first<<' '<<value<<'\n';
  }
  // A scoped immutable pointer field is a producer assumption. Substitute
  // uses while retaining the load, including volatile and atomic effects.

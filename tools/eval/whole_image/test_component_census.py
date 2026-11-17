@@ -317,6 +317,38 @@ def test_production_loader_builds_without_the_publication_entry_point(tmp_path):
     assert b'component-load PLAN PREFIX' in result.stderr
 
 
+def test_a_stated_scalar_global_becomes_a_constant_in_the_body(tmp_path):
+    # A configuration value is a scalar global the body reads at run time
+    # (init_on_alloc is a volatile read of one). A per-process configuration
+    # version is that read folded to a constant, so the check is on the body:
+    # no read of the global survives, and the stated value appears.
+    source = tmp_path/'config.c'
+    source.write_text('volatile int setting; extern int other; '
+                      'int read_setting(int fallback){'
+                      'if(setting) return 7; return fallback?other:0;}')
+    ir = tmp_path/'config.bc'
+    subprocess.run(['clang-18', '-O1', '-g', '-fno-inline', '-emit-llvm', '-c',
+                    source, '-o', ir], check=True)
+    generator = toolchain.path('test-component_link-version_object')
+    folded = tmp_path/'folded.bc'
+    result = subprocess.run([generator, ir, folded, '', '--constant-global=setting:1'],
+                            capture_output=True, text=True, check=True)
+    assert 'ASSUMED_GLOBAL setting 1' in result.stderr
+    body = subprocess.check_output(['llvm-dis-18', folded, '-o', '-'], text=True)
+    assert 'load volatile i32, ptr @setting' not in body
+    # The generator states the value; the ordinary optimizer folds it into
+    # the body, and the surviving read of the unrelated global proves only
+    # the named value was folded.
+    assert 'select i1 %2, i32 %5, i32 7' in body
+    optimized = tmp_path/'optimized.bc'
+    subprocess.run(['opt-18', '-passes=default<O2>', folded, '-o', optimized], check=True)
+    assert 'ret i32 7' in subprocess.check_output(
+        ['llvm-dis-18', optimized, '-o', '-'], text=True)
+    assert 'load i32, ptr @other' in body
+    rejected = subprocess.run([generator, ir, tmp_path/'rejected.bc', '',
+                               '--constant-global=missing:1'], capture_output=True, text=True)
+    assert rejected.returncode == 2 and 'invalid scalar global assumption' in rejected.stderr
+
 def test_measurement_timeout_is_not_a_verifier_rejection():
     timeout = dict(rc=None, outcome='timeout', diagnostic='host deadline')
     result = load_verdict(dict(members=['entry', 'private']), timeout, dict(rc=0))
