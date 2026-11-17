@@ -37,9 +37,9 @@ no previously verified program ever took that branch. A row that goes from
 verified to refused therefore changed for another reason; the re-lower's new
 object bytes are the only candidate observed.
 
-## batches 000-015 (15 of 17), measured 16:56 UTC
+## batches 000-015 (16 of 17), measured 17:21 UTC
 
-Batch 014 is still being written; the totals below skip it.
+Batch 016 is still being written; the totals below skip it.
 
 | batch | verified | previous | delta |
 |---|---:|---:|---:|
@@ -57,8 +57,9 @@ Batch 014 is still being written; the totals below skip it.
 | 011 | 1,126 | 923 | +203 |
 | 012 | 1,101 | 867 | +234 |
 | 013 | 1,089 | 897 | +192 |
+| 014 | 844 | 702 | +142 |
 | 015 | 1,119 | 1,018 | +101 |
-| **total** | **18,583** | **15,850** | **+2,733** |
+| **total** | **19,427** | **16,552** | **+2,875** |
 
 Batch 010 also shows where part of the delta comes from that is *not* a fix:
 `load_infrastructure` fell 245 -> 0 (135 of those rows verify, 98 are
