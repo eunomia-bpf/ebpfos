@@ -1,0 +1,35 @@
+function,before,after,first_diagnostic
+percpu_modalloc,rejected,rejected,R3 !read_ok
+do_change_type,rejected,rejected,R3 !read_ok
+find_cpio_data,rejected,rejected,R1 invalid mem access 'mem_or_null'
+add_tracer_options,rejected,rejected,R3 !read_ok
+bpf_mprog_tuple_put,rejected,rejected,R2 !read_ok
+hash_cands,rejected,rejected,R2 !read_ok
+aot_address_name,rejected,rejected,R5 !read_ok
+futex_unlock_pi,rejected,rejected,R8 !read_ok
+futex_requeue,rejected,rejected,R6 !read_ok
+bd_yield_claim,rejected,rejected,R2 !read_ok
+pcpu_block_refresh_hint,rejected,rejected,R3 !read_ok
+rb_range_buffer,rejected,rejected,R3 !read_ok
+futex_wake_op,rejected,rejected,R6 !read_ok
+do_move_mount,rejected,rejected,R4 !read_ok
+futex_private_hash,rejected,rejected,R7 !read_ok
+in_rbtree_lock_required_cb,rejected,rejected,R2 !read_ok
+sane_fdtable_size,rejected,rejected,R3 !read_ok
+do_mount_setattr,rejected,rejected,R3 !read_ok
+build_open_how,rejected,verified,no terminating verifier diagnostic
+xdp_copy_frags_from_zc,rejected,rejected,R4 !read_ok
+inet_lhash2_bucket_sk,rejected,rejected,R3 !read_ok
+net_dim_get_def_tx_moderation,rejected,rejected,R3 max value is outside of the allowed memory range
+net_dim_get_def_rx_moderation,rejected,rejected,R3 max value is outside of the allowed memory range
+ovl_dir_reset,rejected,rejected,R2 !read_ok
+skb_push,rejected,rejected,R0 !read_ok
+__ext4_sb_bread_gfp,rejected,rejected,R5 !read_ok
+skb_clone_fraglist,rejected,rejected,R2 !read_ok
+net_dim_get_tx_moderation,rejected,rejected,value -51539607552 makes rdonly_mem pointer be out of bounds
+net_dim_get_tx_irq_moder,rejected,verified,no terminating verifier diagnostic
+net_dim_get_rx_moderation,rejected,rejected,value -51539607552 makes rdonly_mem pointer be out of bounds
+skb_put,rejected,rejected,R0 !read_ok
+net_dim_get_rx_irq_moder,rejected,verified,no terminating verifier diagnostic
+posixtimer_get_target,rejected,rejected,R2 !read_ok
+tcp_accecn_option_init.33627,rejected,rejected,R3 !read_ok

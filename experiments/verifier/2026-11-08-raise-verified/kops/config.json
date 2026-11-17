@@ -356,7 +356,11 @@
     "residual_register_collection_status": "reuses898+900savedrows;54cohort observed54;34register refusals remain;no new guests or gains",
     "hidden_result_class_job": 904,
     "hidden_result_class_source": "bb85269d22",
-    "hidden_result_class_status": "running after902+903;automatic34 remaining register entries;unchanged post891Native;verdicts pending",
-    "hidden_result_class_output": "raw/kops-definition-subset-register-hidden-result-abi-20261117"
+    "hidden_result_class_status": "SUCCESS34/34 rows;3verified31rejected0budget0infra0incomplete;26register refusals remain",
+    "hidden_result_class_output": "raw/kops-definition-subset-register-hidden-result-abi-20261117",
+    "hidden_result_class_verified": 3,
+    "hidden_result_class_remaining_register": 26,
+    "hidden_result_class_seconds": 409,
+    "hidden_result_class_sampled_pss": 1370353664
   }
 }

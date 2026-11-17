@@ -5208,3 +5208,35 @@ focused baseline, so the15 previously published900 passes are not counted
 again. The next normal-load comparison selects that remaining register class
 automatically on the unchanged Native and frozen settings. Measurement
 definitions remain unchanged; headline coverage belongs to common measurement.
+
+### 2026-11-17: hidden result-storage focused result
+
+904 completes34/34 real normal-load verdicts on the same Native captured
+for898/900: kernelc6acd9425e7214a1b87b20c874a5aae75701b7fa from owner891, image
+size5010432/mtime_ns1794894843944256681. Sourcebb85269d22 and frozen
+6144MiB/3loads/60CPU seconds/2048batch/600timeout. All16 retained batch
+labels finish, with0 missing, infrastructure, incomplete or budget outcomes.
+
+| Outcome | Selected baseline | Focused904 |
+| --- | ---: | ---: |
+| Verified | 0 | 3 |
+| Register initialization refusal | 34 | 26 |
+| Offset bounds refusal | 0 | 4 |
+| Pointer provenance refusal | 0 | 1 |
+
+The three newly passing entries are build_open_how and the transmit/receive
+net_dim IRQ-moderation helpers. Five other hidden-result entries now reach
+deeper bounds/pointer refusals; those remain trusted labels, not passes.
+The source hidden-result pointer is described correctly without rewriting
+body instructions. Remaining register cases include IPO-promoted pointer
+fields and a separate callee-preservation class; they need their own generic
+source-ABI repair. This previously rejected focused cohort does not establish
+whole-corpus regression results or headline coverage; common measurement
+receives its generated per-entry verdicts. No workload boot or Native/AOT
+image build was performed.
+
+Compiler refresh40s plus class409s; actual12GiB from20 declared, sampled
+PSS1370353664bytes, no excess. Generated comparison, per-entry/classes,
+preparation, completeness, queue/memory/times and receipts are committed.
+All raw guest evidence remains in the run folder. The prepared writer is
+released after904; future focused loads continue on this one Native.
