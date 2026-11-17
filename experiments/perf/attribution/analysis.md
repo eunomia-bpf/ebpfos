@@ -3254,7 +3254,8 @@ exactly the existing automatically derived forty-eight-definition subset,
 with no function-selection change, image write, new build or guest. Both
 requests were dry-run first and used a hard 12 GiB queue budget. Job 1445
 ran at 101a92112a / kernel 4e83a3af00 in two target seconds; job 1447 ran at
-9a184fcbf9 / the same kernel in seven target seconds. These are host
+9a184fcbf9 / the same kernel in six target seconds (7.29 seconds of
+queue wall time). These are host
 machine-code/IR diagnostics, not KVM execution or timing evidence.
 
 The Native base is vmlinux 153,392,656 bytes / mtime_ns
