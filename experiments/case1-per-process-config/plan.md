@@ -186,6 +186,20 @@ body needs is in `__list_add_valid_or_report`'s body, and `WARN(1, ...)`
 process's warning fatal for the guest, while the peer that keeps the image's
 body only logs the same warning.
 
+Verified in the mechanism (2026-11-17): replaying `mm/shmem.o`'s own saved
+Kbuild command with `DEBUG_LIST` and `LIST_HARDENED` defined yields 3
+references to `__list_add_valid_or_report` in the unit, 0 without them, and
+the check lands inside `shmem_get_folio_gfp` - an internal function reached by
+an ordinary page-cache read, so the inspected process's read reaches the
+checked body while every other process keeps the image's. The image's own
+`__list_add_valid` is the inline check that calls the reporter, so a body
+compiled with the option contains the check with no layout change.
+
+Also measured, and it narrows what the arm still needs: with `panic_on_warn=1`
+written into the guest (`--arms panic-on-warn`), the whole dataflow completes,
+so no warning occurs naturally in it. The arm therefore needs a check that
+raises one, which is exactly what the `DEBUG_LIST` body supplies.
+
 The arm's design: the same two shells and `--process-tree` as `process-on`;
 the selected process's body carries the check version and the folded switch;
 a workload raises the check deliberately; `check_panic_on_warn` in the bound
