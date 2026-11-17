@@ -250,6 +250,35 @@ class Measurement(unittest.TestCase):
                          {'absent':dict(compiled=True)},evidence,{},admitted=True))
             self.assertEqual(missing[0]['verified'],'')
 
+    def test_census_verdicts_are_joined_to_the_plan_the_census_measured(self):
+        # A relink after a kernel fast-forward renumbers LTO local-name copies
+        # (`audit_cb.23342` becomes `.23343`), so the live image's DWARF no
+        # longer names the definitions a retained census answered. The census
+        # states its own plan; a name join to another image would drop every
+        # renamed copy and report it unknown.
+        with tempfile.TemporaryDirectory() as directory:
+            p=Path(directory)
+            batch=p/'batch-000';batch.mkdir()
+            (batch/'image.tsv').write_text(
+                'object-0.o\taudit_cb.23343\taudit_cb.23343\tauto\tframes-0.tsv\n'
+                'object-1.o\tgone\tgone\tauto\tframes-1.tsv\n'
+                + 'object-2.o\twide\twide\tauto\tframes-2.tsv\t0\ttable\n')
+            with (p/'entries.csv').open('w') as stream:
+                writer=csv.DictWriter(stream,['function','status','first_error_class','first_diagnostic'])
+                writer.writeheader()
+                for name,status in [('audit_cb.23343','verified'),('gone','rejected')]:
+                    writer.writerow(dict(function=name,status=status,first_error_class=status,first_diagnostic=''))
+            self.assertEqual([row['function'] for row in measure.census_definitions(p)],
+                             ['audit_cb.23343','gone','wide'])
+            self.assertEqual(measure.census_definitions(p)[2]['object'],'object-2.o')
+            evidence=measure.verification_rows(dict(verification_census=str(p)))
+            rows=list(measure.definition_rows(measure.census_definitions(p),{},evidence,{},admitted=True))
+            self.assertEqual([(row['id'],row['tier']) for row in rows],
+                             [('audit_cb.23343','verified'),('gone','trusted'),('wide','unknown')])
+            totals={row['metric']:row['value'] for row in measure.summary_rows(rows,'passed')}
+            self.assertEqual(totals['definitions'],3)
+            self.assertEqual(totals['verified'],1)
+
     def test_runtime_path_counts_publication_only_after_shared_workload_comparison(self):
         with tempfile.TemporaryDirectory() as directory:
             p=Path(directory);(p/'definitions.tsv').write_text('id\tfunction\n0\tf\n')

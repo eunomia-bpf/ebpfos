@@ -13,5 +13,6 @@
   "source_state": "/workspaces/store/trees/edit-loop-native/raw/source-state.json",
   "tree": "/workspaces/store/trees/edit-loop-native",
   "input_scope": "Retained normal BPF_PROG_LOAD results; accepted definitions only. Failed/incomplete loads retain unknown execution/native status; no boot or live claim.",
-  "verification_census": "/workspaces/store/trees/edit-loop-native/raw/verified-census-20261116T160136Z"
+  "verification_census": "/workspaces/store/trees/edit-loop-native/raw/verified-census-20261116T160136Z",
+  "completed_items": []
 }
