@@ -1,9 +1,10 @@
 {
   "question": "Case study 1: a whole-machine configuration bound to one process",
-  "root": "prep_new_page",
+  "root": "cap_mmap_addr",
   "assumption": {
-    "global": "init_on_alloc",
-    "value": 1,
+    "global": "dac_mmap_min_addr",
+    "value": 0,
+    "machine_default": 4096,
     "scope": "the selected process tree only; the peer keeps the image's own value",
     "lifetime": "retire before the setting changes; the case's promise is externally maintained"
   },
@@ -15,10 +16,11 @@
     "generic",
     "specialized"
   ],
-  "machine_value": 0,
-  "bound_value": 1,
-  "claim": "the selected process allocates under init_on_alloc=1, its peer stays at the image value, and the peer's throughput and latency match the machine-value arms",
+  "machine_value": 4096,
+  "bound_value": 0,
+  "claim": "the selected unprivileged process maps at a low address because the bound body folds vm.mmap_min_addr to 0, while its peer in the same boot still gets EPERM at the machine value; the peer's throughput and latency match the machine-value arms",
   "performance": "not measured",
   "bound_arm": "specialized",
-  "image_arm": "generic"
+  "image_arm": "generic",
+  "assumed_configuration": "vm.mmap_min_addr"
 }

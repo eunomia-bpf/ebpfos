@@ -37,41 +37,57 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 SOURCE = ROOT/'experiments/usecases/uc1-specialized/codegen/e2-whole-chain/source.py'
 sys.path.insert(0, str(ROOT))
+# The published loader is the toolchain's own build, the same binary the live
+# transaction loads with; the tree keeps an older copy.
+LOADER = Path('/workspaces/.agent-state/toolchain/llvm-bpf/bin/image-link')
 
 # Allocate, dirty, free, allocate again, and record what the allocator gave
 # back before this worker wrote it. Under init_on_alloc the fresh page is
 # zeroed; under the machine value it may still hold the earlier bytes.
-WORKLOAD = r'''#include <stdint.h>
+WORKLOAD = r'''#define _GNU_SOURCE
+#include <errno.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
+#include <sys/mman.h>
 #include <time.h>
-#define PAGES 256
+#include <unistd.h>
 #define ROUNDS 20000
-#define PAGE 4096
 static inline uint64_t now(void){struct timespec t;clock_gettime(CLOCK_MONOTONIC,&t);
  return (uint64_t)t.tv_sec*1000000000ull+(uint64_t)t.tv_nsec;}
+/* A low mapping is refused below vm.mmap_min_addr, and CAP_SYS_RAWIO is what
+   lets this process past that check. Dropping to an unprivileged uid removes
+   it, so the answer comes from the body the kernel ran for this process:
+   `low_ok` is 1 exactly when that body held a value below the address asked
+   for. The loop below is the throughput arm and does not depend on the knob. */
 int main(int argc,char **argv){
  const char *name = argc>1?argv[1]:"worker";
- char *set = calloc(PAGES, PAGE);
- if (!set) return 2;
- uint64_t zero=0, dirty=0, start=now();
- for (int round=0; round<ROUNDS; ++round) {
-  char *page = malloc(PAGE);
-  if (!page) return 3;
-  memset(set+(round%PAGES)*PAGE, (char)(round|1), PAGE);
-  free(page);
-  char *again = malloc(PAGE);
-  if (!again) return 4;
-  if (again[0] == 0) zero++; else dirty++;
-  again[0] = (char)round;
-  free(again);
+ if (getuid() == 0 && setgid(65534)) return 2;
+ if (getuid() == 0 && setuid(65534)) return 2;
+ char *low = mmap((void *)16384, 4096, PROT_READ|PROT_WRITE,
+                  MAP_PRIVATE|MAP_ANONYMOUS|MAP_FIXED_NOREPLACE, -1, 0);
+ int low_ok = low != MAP_FAILED;
+ int low_errno = low_ok ? 0 : errno;
+ if (low_ok) munmap(low, 4096);
+ volatile unsigned sink = 0;
+ char *blocks[256];
+ for (int i = 0; i < 256; ++i) {
+  blocks[i] = mmap(NULL, 16384, PROT_READ|PROT_WRITE,
+                   MAP_PRIVATE|MAP_ANONYMOUS, -1, 0);
+  if (blocks[i] == MAP_FAILED) return 3;
+  blocks[i][0] = (char)i;
+ }
+ uint64_t start = now();
+ for (int round = 0; round < ROUNDS; ++round) {
+  char *b = blocks[round & 255];
+  b[4096] = (char)round;
+  sink += (unsigned char)b[4096];
+  if (round & 1) munmap(b, 16384);
+  else { b[8192] = b[0]; }
  }
  uint64_t elapsed = now()-start;
- printf("worker,%s,%llu,%llu,%llu,%llu\n", name,
-  (unsigned long long)ROUNDS, (unsigned long long)zero,
-  (unsigned long long)dirty, (unsigned long long)elapsed);
- free(set);
+ printf("worker,%s,%d,%d,%d,%llu,%u,%d\n", name, ROUNDS, low_ok, low_errno,
+        (unsigned long long)elapsed, (unsigned)sink, (int)getuid());
  return 0;
 }
 '''
@@ -117,7 +133,7 @@ def codegen(tree, raw, arms):
 
 def workload(raw):
     raw.mkdir(parents=True, exist_ok=True)
-    source, binary = raw/'workload.c', raw/'workload'
+    source, binary = raw/'workload.c', raw/'workload.bin'
     source.write_text(WORKLOAD)
     command(raw, 'workload-build', ['clang-18', '-static', '-O2', source, '-o', binary])
     return binary
@@ -138,9 +154,12 @@ def launch(arm):
         selected = ('/workload selected > /output/selected.csv '
                     '2> /output/selected.stderr\necho $? > /output/selected.rc\n')
     elif bind == 'process':
-        selected = ('/bin/busybox sh -c \'echo $$ > /output/selected.pid; '
-                    'exec /image-link --result /output/publication.json '
-                    '--process-tree $$ /candidate/image.tsv -- /workload selected\' '
+        # image-link takes its options before the plan, and the tree root is
+        # this shell, which becomes the loader; the workload it forks is
+        # inside that tree.
+        selected = ('/bin/busybox sh -c \'exec /image-link '
+                    '--result /output/publication.json --process-tree $$ '
+                    '/candidate/image.tsv -- /workload selected\' '
                     '> /output/selected.csv 2> /output/selected.stderr\n'
                     'echo $? > /output/selected.rc\n')
     else:
@@ -155,17 +174,17 @@ def read_worker(folder, worker):
     """One worker's row, or the exact reason it has none."""
     path = folder/(worker+'.csv.gz')
     if not path.is_file():
-        return dict(status='missing', operations='', observed_zero='',
-                    dirty_at_start='', elapsed_ns='', ns_per_operation='')
+        return dict(status='missing', operations='', low_ok='', low_errno='',
+                    elapsed_ns='', sink='', uid='', ns_per_operation='')
     text = gzip.decompress(path.read_bytes()).decode()
     rows = [row for row in csv.reader(text.splitlines())
             if row and row[0] == 'worker' and row[1] == worker]
     if not rows:
-        return dict(status='no-row', operations='', observed_zero='',
-                    dirty_at_start='', elapsed_ns='', ns_per_operation='')
-    _, _, operations, zero, dirty, elapsed = rows[0][:6]
-    return dict(status='ok', operations=operations, observed_zero=zero,
-                dirty_at_start=dirty, elapsed_ns=elapsed,
+        return dict(status='no-row', operations='', low_ok='', low_errno='',
+                    elapsed_ns='', sink='', uid='', ns_per_operation='')
+    _, _, operations, low_ok, low_errno, elapsed, sink, uid = rows[0][:8]
+    return dict(status='ok', operations=operations, low_ok=low_ok,
+                low_errno=low_errno, elapsed_ns=elapsed, sink=sink, uid=uid,
                 ns_per_operation='%.1f' % (int(elapsed)/max(int(operations), 1)))
 
 
@@ -186,7 +205,7 @@ def read_boot(folder):
 def run_arm(tree, raw, arm, boots):
     from tools.kvm_guest import guest
     config = json.loads((HERE/'config.json').read_text())
-    binary = workload(raw/'workload')
+    binary = workload(raw)
     script = launch(arm)
     rows = []
     for index in range(boots):
@@ -194,7 +213,7 @@ def run_arm(tree, raw, arm, boots):
         folder.mkdir(parents=True, exist_ok=True)
         (folder/'launch.sh').write_text(script)
         files = {'workload': binary,
-                 'image-link': tree/'toolchain/llvm-bpf/bin/image-link'}
+                 'image-link': LOADER}
         package = (tree/'inputs/usecases/case1'/config['bound_arm']
                    /'package/export')
         for path in package.parent.iterdir():
