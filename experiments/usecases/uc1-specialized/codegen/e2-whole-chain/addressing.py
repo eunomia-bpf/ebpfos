@@ -410,8 +410,10 @@ def hint_body_controls(tree, physical_pairs, out):
     for row in pairs:
         if row['same_register']:
             by_function[row['function']][row['variant']] += 1
-    selected = {name for name, row in by_function.items()
-                if row['symbolic-hints'] > row['source-abi']}
+    variants = {row['variant'] for row in pairs}
+    enabled, disabled = (('source-abi','symbolic-hints-off') if 'symbolic-hints-off' in variants
+                         else ('symbolic-hints','source-abi'))
+    selected = {name for name, row in by_function.items() if row[enabled] > row[disabled]}
     entries = [entry for entry in json.loads((tree/'inputs/prepared/entries.json').read_text())
                if entry['target'] in selected]
     out.mkdir(parents=True, exist_ok=True)

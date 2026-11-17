@@ -251,7 +251,7 @@ def pressure_cohort(units, entries, codegen, out, allocator_variants=False, cont
 
     variants = {'source-abi': (), 'reserved-control': ()}
     if symbolic_hints:
-        variants['symbolic-hints'] = ('--bpf-symbolic-load-hints=true',)
+        variants['symbolic-hints-off'] = ('--bpf-symbolic-load-hints=false',)
     if allocator_variants:
         variants.update({
             'split-size': ('--split-spill-mode=size',),

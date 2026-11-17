@@ -138,7 +138,7 @@ diff --git a/llvm/lib/Target/BPF/BPFISelLowering.cpp b/llvm/lib/Target/BPF/BPFIS
  }
  
 +static cl::opt<bool> BPFSymbolicLoadHints(
-+    "bpf-symbolic-load-hints", cl::Hidden, cl::init(false),
++    "bpf-symbolic-load-hints", cl::Hidden, cl::init(true),
 +    cl::desc("Prefer one register for a single-use symbolic address and load"));
 +
 +bool BPFRegisterInfo::getRegAllocationHints(

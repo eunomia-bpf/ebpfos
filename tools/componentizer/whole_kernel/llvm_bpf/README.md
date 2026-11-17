@@ -63,6 +63,13 @@ Definitions without a live `va_start` need only their fixed prefix. Other
 argument-list layouts reach a backend diagnostic. Full variadic BTF prototypes
 are retained; their frame layout currently requires trusted preparation.
 
+The BPF register allocator prefers the same physical register for a symbolic
+address with one ordinary load use and that load's result. This is a soft
+hint: LLVM still decides interference, class membership and reservation,
+including 32-bit aliases. The existing x86 JIT can then emit its in-place
+RIP-relative load. `--bpf-symbolic-load-hints=false` supplies an option-only
+body comparison through the same compiler.
+
 `native-call-clobbers.patch` includes the sixth native argument register in
 the implicit definitions of direct and indirect calls. Register allocation
 then preserves incoming values that remain in use after a call, including
