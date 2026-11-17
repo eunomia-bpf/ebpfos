@@ -165,9 +165,34 @@ inline bool normalizePrivateParameters(llvm::Function &function,
   SmallVector<Metadata *> types{result};
   SmallVector<unsigned> promoted;
   SmallVector<unsigned> promotedPointers;
+  // The source C prototype omits LLVM's hidden result-storage pointer. Its
+  // sret attribute supplies the physical slot; the retained source result
+  // supplies its actual pointee, including after the void-result projection.
+  DIType *hiddenResult = signature[0];
+  if (!hiddenResult)
+    if (auto *saved = function.getMetadata("ebpfos.source.value-abi"))
+      if (saved->getNumOperands() == 1)
+        if (auto *logical = dyn_cast<DISubroutineType>(saved->getOperand(0)))
+          if (logical->getTypeArray().size()) hiddenResult = logical->getTypeArray()[0];
+  SmallVector<unsigned> hiddenResults;
   for (Argument &argument : function.args()) {
     auto *variable = parameters[argument.getArgNo()];
     auto *type = variable ? variable->getType() : nullptr;
+    if (!variable && argument.hasStructRetAttr() && hiddenResult) {
+      auto *storage = argument.getParamStructRetType();
+      DIType *source = hiddenResult;
+      while (auto *alias = dyn_cast_or_null<DIDerivedType>(source)) source = alias->getBaseType();
+      auto *record = dyn_cast_or_null<DICompositeType>(source);
+      const auto &layout = function.getParent()->getDataLayout();
+      if (argument.getType()->isPointerTy() && function.getReturnType()->isVoidTy() &&
+          record && storage && storage->isSized() &&
+          record->getSizeInBits() == layout.getTypeAllocSizeInBits(storage)) {
+        hiddenResults.push_back(argument.getArgNo());
+        promotedPointers.push_back(argument.getArgNo());
+        types.push_back(nullptr);
+        continue;
+      }
+    }
     if (variable && !matches(type, argument.getType())) return false;
     if (!variable) {
       auto *integer = dyn_cast<IntegerType>(argument.getType());
@@ -192,6 +217,10 @@ inline bool normalizePrivateParameters(llvm::Function &function,
     types[index + 1] = debug.createBasicType("__ebpfos_bits" + std::to_string(bits),
         bits == 1 ? 8 : bits, bits == 1 ? dwarf::DW_ATE_boolean : dwarf::DW_ATE_unsigned);
   }
+  for (unsigned index : hiddenResults)
+    types[index + 1] = debug.createPointerType(hiddenResult,
+        function.getParent()->getDataLayout().getPointerSizeInBits(
+            function.getArg(index)->getType()->getPointerAddressSpace()));
   DenseMap<DILocalVariable *, DILocalVariable *> variables;
   auto remap = [&](DILocalVariable *variable) {
     if (!variable || variable->getScope() != scope || !variable->getArg()) return variable;

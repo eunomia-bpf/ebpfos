@@ -65,6 +65,60 @@ static void nativeVariadicRegisterABI() {
   }
   std::cout << "native_variadic_register_abi,1\n";
 }
+static void nativeSRetParameterABI() {
+  for (unsigned mode : {0U, 1U, 2U, 3U}) {
+    LLVMContext context; Module module("sret-parameter-abi", context);
+    module.setTargetTriple("bpfel"); module.setDataLayout("e-p:64:64-i64:64-n32:64");
+    DIBuilder debug(module); auto *file = debug.createFile("result.c", "/");
+    debug.createCompileUnit(dwarf::DW_LANG_C, file, "test", false, "", 0);
+    auto *word = debug.createBasicType("unsigned long", 64, dwarf::DW_ATE_unsigned);
+    auto *integer = debug.createBasicType("unsigned int", 32, dwarf::DW_ATE_unsigned);
+    auto *member = debug.createMemberType(file, "word", file, 1, 64, 64, 0,
+        DINode::FlagZero, word);
+    auto *record = debug.createStructType(file, "result", file, 1,
+        mode == 3 ? 64 : 128, 64, DINode::FlagZero, nullptr,
+        debug.getOrCreateArray({member}));
+    auto *logical = debug.createSubroutineType(debug.getOrCreateTypeArray({record, integer}));
+    auto *scope = debug.createFunction(file, "result", "result", file, 1,
+        logical, 1, DINode::FlagZero, DISubprogram::SPFlagDefinition);
+    auto *storage = StructType::get(context, {Type::getInt64Ty(context), Type::getInt64Ty(context)});
+    auto *function = Function::Create(FunctionType::get(Type::getVoidTy(context),
+        {PointerType::getUnqual(context), Type::getInt32Ty(context)}, false),
+        GlobalValue::ExternalLinkage, "result", module);
+    function->setSubprogram(scope);
+    if (mode != 2) function->addParamAttr(0, Attribute::getWithStructRetType(context, storage));
+    auto *parameter = debug.createParameterVariable(scope, "input", 1, file, 1, integer, true);
+    IRBuilder<> builder(BasicBlock::Create(context, "entry", function));
+    builder.CreateStore(function->getArg(1), function->getArg(0));
+    auto *end = builder.CreateRetVoid();
+    debug.insertDbgValueIntrinsic(function->getArg(1), parameter, debug.createExpression(),
+        DILocation::get(context, 1, 0, scope), end);
+    debug.finalize();
+    assert(!verifyModule(module, &errs()));
+    SmallVector<Instruction *, 8> body;
+    for (Instruction &instruction : instructions(function)) body.push_back(&instruction);
+    if (mode == 1) assert(component_link::normalizeVoidResultABI(*function));
+    bool expected = mode < 2;
+    assert(component_link::normalizePrivateParameters(*function, nullptr, true) == expected);
+    if (expected) {
+      auto types = scope->getType()->getTypeArray();
+      assert(types.size() == 3 && !types[0] && types[2] == integer);
+      auto *pointer = cast<DIDerivedType>(types[1]);
+      assert(pointer->getTag() == dwarf::DW_TAG_pointer_type && pointer->getBaseType() == record);
+      assert(function->getMetadata("ebpfos.source.value-abi")->getOperand(0).get() == logical);
+      unsigned named = 0;
+      for (auto *node : scope->getRetainedNodes())
+        if (auto *variable = dyn_cast<DILocalVariable>(node))
+          if (variable->getArg() && !variable->getName().empty()) ++named;
+      assert(named == 2);
+      assert(!component_link::normalizePrivateParameters(*function, nullptr, true));
+    }
+    unsigned index = 0;
+    for (Instruction &instruction : instructions(function)) assert(body[index++] == &instruction);
+    assert(index == body.size() && !verifyModule(module, &errs()));
+  }
+  std::cout << "native_sret_parameter_abi,1\n";
+}
 static void unreachablePointerReturn() {
   LLVMContext context;
   Module module("unreachable-pointer-return",context);
@@ -124,6 +178,7 @@ static void unreachablePointerReturn() {
 int main(int argc,char **argv) {
   if(argc!=2)return 2;
   nativeVariadicRegisterABI();
+  nativeSRetParameterABI();
   unreachablePointerReturn();
   auto *native=btf__new_empty();
   btf__set_pointer_size(native,8);
