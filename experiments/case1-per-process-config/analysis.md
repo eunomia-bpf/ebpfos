@@ -258,22 +258,52 @@ leaves one copy per native body; `--link-only` links but does not refresh
 out-of-line call with a relocation, so a grep for `lock`-prefixed instructions
 finds nothing in the object even when the lock is there.
 
-Boot result: 20 `process-on-loud` boots on the refreshed image (10:16) — four
-into `raw/process-on-loud/`, then sixteen into `raw/fix-20261117/` so the
-before-state stays intact. Every one named `inputs/native.bzImage` in its own
-`case1-command.json`, every command line ended `pti=off loglevel=7`, every
-transcript reached `RT_COMPONENT_COMPLETE` (235 serial lines), and every boot
-published and restored its one entry (`linked_entries 1`, `restored_entries
-1`, `verified 1`, `trusted 0`). None of the twenty contains a `refcount_t`
-line, `c0000000`, or a `Call Trace`.
+Boot result: 28 `process-on-loud` boots on the fixed Native image — four into
+`raw/process-on-loud/`, sixteen into `raw/fix-20261117/`, and eight into
+`raw/fix-ir-20261117/` after the image was rebuilt with `--native-ir`. Each
+batch kept the previous one intact, so the before-state survives. Every boot
+named `inputs/native.bzImage` in its own `case1-command.json`, every command
+line ended `pti=off loglevel=7`, every transcript reached
+`RT_COMPONENT_COMPLETE`, and every boot published and restored its one entry
+(`linked_entries 1`, `restored_entries 1`, `verified 1`, `trusted 0`). None of
+the twenty-eight contains a `refcount_t` line, `c0000000`, or a `Call Trace`.
 
 That sits beside a before-state of 24 clean level-7 boots on the old image and
-the single recorded oops. Twenty clean boots after the change, against one
-fault in twenty-five before it, is consistent with the window being closed but
-does not prove it on its own — at that rate a fault would appear only about
+the single recorded oops. Twenty-eight clean boots after the change, against
+one fault in twenty-five before it, is consistent with the window being closed
+but does not prove it on its own — at that rate a fault would appear about
 once in twenty-five boots. The proof of the mechanism is the trace and the
 register reading above; the boots show the repair did not disturb publication
 or restoration.
+
+### The AOT image does not yet carry the fix, and why
+
+The fix is in the Native image at every point checked: `_raw_spin_lock` →
+`mov 0x210(%r14)` → `movq $0x0,0x210(%r14)` → `_raw_spin_unlock`, both before
+and after the `--native-ir` rebuild. The AOT image does not. After relinking
+it from freshly regenerated IR (`inputs/linked-ir.bc` 10:44, `aot.vmlinux`
+10:48), its `destroy_inode` still reads
+`mov 0x210(%r13),%rbx` then `movq $0x0,0x210(%r13)` with no lock.
+
+The reason is one stage further back than the IR. `inputs/tiers.csv` records
+`destroy_inode,.text.destroy_inode,0,203,jit`, so AOT mode replaces that
+function with a compiled body taken from the export, and the export is stale:
+`inputs/export/manifest.json` is 05:09 and `pools.json` 05:07, both before the
+fix, and `inputs/export/batch-001/objects/entry-1239-0.o` carries the unlocked
+body. `tools/aot/build.py --link-only` consumes those objects, so no relink
+can repair it; `tools/aot/census_export` has to run again
+(`tools/aot/tree.mk:206`).
+
+Two related traps. The full build needs `--native-ir`: without it
+`compiler_flags` omits `-save-temps=obj …`, `linked-ir.preopt.bc` never
+regenerates, and everything downstream is built from old IR — my first rebuild
+made exactly that mistake and left the IR at 03:10. And the IR capture needs a
+recompile, so `--link-only` cannot produce it either.
+
+What this means for the numbers: the bound arm boots `inputs/native.bzImage`
+in every recorded run, so the case's own boots are on the fixed image. Any
+AOT-mode guest today still runs the unfixed teardown, so an AOT-vs-Native
+comparison is not yet like-for-like on this function.
 
 Second, every bound boot so far hangs at shutdown: the serial log shows the
 dataflow's two markers and then `ROS shutdown PIDs`, and the guest's console
