@@ -152,7 +152,11 @@
     "register_mov_byte_unfold_model_job": 879,
     "register_mov_byte_unfold_model_source": "e326128827",
     "register_mov_byte_unfold_model_output": "raw/kops-call-model-register-mov-byte-unfold-model-20261117",
-    "register_mov_byte_unfold_model_status": "failed Lean maxRecDepth at five decode lemmas; no proof claim"
+    "register_mov_byte_unfold_model_status": "failed Lean maxRecDepth at five decode lemmas; no proof claim",
+    "register_mov_byte_depth_model_job": 880,
+    "register_mov_byte_depth_model_source": "522f029856",
+    "register_mov_byte_depth_model_output": "raw/kops-call-model-register-mov-byte-depth-model-20261117",
+    "register_mov_byte_depth_model_status": "queued; local proof recursion budget only"
   },
   "source_register_contracts": {
     "kernel": "a7f4337b7",
