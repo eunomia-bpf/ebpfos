@@ -4,10 +4,11 @@
 
 Can the one installed eBPFOS image sustain a requested 1 kHz control loop
 under stress-ng and PostgreSQL, and what is its observed latency gap against
-its own Native base? The latest checkpoint is job 1129's ten alternating
-matched pairs with host-contention records, high-resolution timers and
-HZ=1000. Its largest observations are 6525/6131 microseconds on Native and
-compiled, respectively. The earlier job 1102 retains second-scale tails under
+its own Native base? The latest checkpoint is job 1323's ten alternating
+matched pairs on the repaired November 17 image, with host-contention records,
+high-resolution timers and HZ=1000. Its largest observations are
+650619/309199 microseconds on Native and compiled, respectively, in different
+pairs. The earlier job 1102 retains second-scale tails under
 different host exposure. Neither establishes the approved real-time objective
 or a causal kernel-path explanation.
 
@@ -1090,3 +1091,64 @@ images and expose overlap between host scheduling and VM-exit phases. These
 two short controls do not replace ten alternating pairs, establish 60-second
 zero-loss capacity, or supply a per-cycle cross-clock attribution. The approved
 workloads, original paired ratios and six measurement definitions are unchanged.
+
+## Current repaired isolation image, November 17
+
+Question: what is the 1 kHz comparison on the repaired, booting isolation
+image, with the existing plain host-contention records on every arm? Job1323
+runs the unchanged ten alternating 60-second pairs, four priority-80 FIFO
+threads, stress-ng and PostgreSQL, on four individually pinned vCPUs and
+4 GiB per guest. It finishes in1,555 seconds. Pipeline source is d282ca8027,
+with kernel c6acd9425e; the image is the earlier1300 producer, b25c104fa1.
+It predates the newest source-effect, spill-description and allocation-hint
+changes. No image was rebuilt during these pairs.
+
+All twenty arms retain the same actual mapping0→0,1→1,2→2,3→3. Native is
+5,022,720 bytes /mtime_ns1794885071234767836; the compiled image is
+6,575,104 bytes /1794892297194251808. Thus this comparison has one fixed
+base and image. It is not an isolated timing effect of the new compiler.
+The existing60-second workload parameters and every observation remain.
+
+| Observation | Value |
+| --- | ---: |
+| Completed alternating pairs |10 |
+| Median paired compiled/Native maximum ratio |1.085777 |
+| Median paired maximum gap |+1,631.5 us |
+| Paired maximum-ratio range |0.050248–4.800638 |
+| Paired gap range |−617,927 to+152,512 us |
+| Largest Native observation |650,619 us |
+| Largest compiled observation |309,199 us |
+| Median paired PostgreSQL throughput cost |1.037333 |
+| PostgreSQL paired cost range |0.942758–1.131905 |
+
+The two population maxima belong to different pairs and cannot establish
+a paired worst-case improvement. Native's largest observation occurs in
+pair9, whose compiled maximum is32,692 us. Minimum thread progress ranges
+from58,458–59,139 cycles Native and58,525–59,165 compiled, below60,000
+requested cycles. Neither image establishes the requested sustained
+deadline objective or a hard latency bound.
+
+The existing collector records host load, visible process IDs/command names,
+visible running queue jobs, per-vCPU scheduler counters and guest CPU
+counters for every arm. Host one-minute-load maxima across arms range
+5.17–7.88. Summed per-vCPU runnable-wait deltas range3,883.071–4,145.544 ms
+per observed host window. Every reported guest steal fraction is zero;
+that does not prove absence of host scheduling delay or exclusive CPUs.
+The capture's visible process namespace may omit other host guests.
+Its own per-thread spans remain in contention.json.
+
+These cumulative runnable-wait observations are exposure records, not a
+clock-aligned attribution of an individual cyclictest outlier. In particular,
+no tail is subtracted or relabelled a kernel delay from these aggregates.
+The large spread remains, including Native's650.619ms observation.
+The paired order and fixed placement expose both images to the same shared
+host arrangement, but do not make its individual time windows identical.
+A causal kernel-path explanation remains open. The stopped host scheduler
+trace-observer route was not restarted, and no PREEMPT_RT kernel was built.
+
+The complete rows are[pairs-current-image-20261117.csv](pairs-current-image-20261117.csv)
+and[arms-current-image-20261117.csv](arms-current-image-20261117.csv). Raw
+JSON, host samples, pinning/configuration/input receipts and logs stay at
+TREE/raw/realtime/20261117-current-image-1khz. The report phase only reads
+that completed cohort. Earlier1129 and1102 results keep their original
+conditions; their maxima are not pooled into this comparison.
