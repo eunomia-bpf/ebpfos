@@ -22,5 +22,16 @@
   "performance": "not measured",
   "bound_arm": "specialized",
   "image_arm": "generic",
-  "assumed_configuration": "vm.mmap_min_addr"
+  "assumed_configuration": "vm.mmap_min_addr",
+  "debug_arm": {
+    "name": "debug-on",
+    "root": "check_panic_on_warn",
+    "assumption": {
+      "global": "panic_on_warn",
+      "value": 1,
+      "machine_default": 0
+    },
+    "needs": "a build with a userspace-reachable check; recorded in plan.md, blocked on the freeze",
+    "claim": "a warning raised by the selected process ends that boot while the peer's identical warning only logs"
+  }
 }
