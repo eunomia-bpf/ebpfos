@@ -2725,3 +2725,83 @@ whole-compiled savings still exceed 11.9676%, 13.1058% and 4.4132%; initialized
 64 KiB pread requires more than 2.4087%. Positive valid specialization remains
 short of Native after the demonstrated overhead work. No current speedup is
 claimed from the padding inventory or these fault-record observations.
+
+
+### Upstream allocation algorithms on the retained bodies, November 17
+
+Question: can another upstream allocator reduce the read/fork bodies' frame
+traffic before another compiler default, image export or expensive paired run?
+The existing stackuse.py pressure-cohort implementation now accepts
+--allocation-algorithms for upstream Basic and PBQP alongside current Greedy
+(source-abi) and the existing debug-stripped reserved-register control. The
+same perf-register-pressure target refreshes BOTH shared compiler plugins/tools
+through units.mk tools and consumes the prior automatically derived 47-unit
+cohort. No second compiler, private Source/build, new algorithm implementation,
+function-name admission rule or production default is added.
+
+Final job 1387 / 1794911415786254937, actual/requested 905e8cbf98 / checkout
+kernel 3f43929d1d, completes all 188 emissions in 13 seconds. Same canonical
+unit IR, current shared bpf-codegen and retained Native BTF inputs; 24 workers,
+40 GiB hard job budget, free memory checked and exact make dry-run passed.
+No guest, installed image, base rebuild or full export is involved.
+
+| Allocation mode | Static frame stores | Static frame loads | Introduced objects | Introduced stores / loads | Immediate input comparison |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Current Greedy, source ABI | 165 | 248 | 59 | 90 / 239 | Reference |
+| Basic, source ABI | 204 | 585 | 62 | 129 / 576 | All 47 inputs equal Greedy |
+| PBQP, source ABI | 223 | 374 | Unavailable | Unavailable | Allocator-before callback unavailable |
+| Greedy, reserved-register control | 174 | 253 | 63 | 99 / 244 | Debug-derived contracts differ; not an isolated allocator control |
+
+Static accesses include source locals and have no dynamic weights. Basic's
+comparison retains all normalized operands, CFG, memory operands and liveness
+annotations before allocation; it is an isolated algorithm comparison on
+this cohort. PBQP's output is an equal-source emission diagnostic, not an
+identical-machine-input or introduced-spill comparison. Neither alternative
+reduces total static accesses for any definition in this selection. There are
+component tradeoffs: copy_process changes from Greedy 49 stores / 138 loads
+to Basic 39 / 322, or PBQP 60 / 135. A smaller count of stores alone would
+hide Basic's additional 184 loads. These observations do not prove a dynamic
+slowdown, but supply no demonstrated overall gain supporting a default change.
+
+[allocator-algorithms-20261117.csv](allocator-algorithms-20261117.csv) retains
+all 188 final rows, explicit input_phase, input reference, compile outcomes
+and unavailable PBQP attribution fields as empty CSV values (JSON null in
+raw summary). Default source-abi pre_ra_equal still compares the existing
+reserved-control, whereas Basic compares source-abi. Raw final MIR and
+pre-input JSON remain under
+TREE/raw/attribution/20261117-allocation-observed-output/register-pressure.
+
+Intermediate capture mistakes stay explicit. Job 1382 (76 seconds including
+tools) successfully emits all 188 objects but captures only 141 expected
+before/after pairs: the guessed PBQP pass name has no before callback. Job
+1383 (12 seconds) tries another named callback with the same limitation.
+Neither failure is a compiler rejection or evidence of zero PBQP spills.
+Job 1384 (15 seconds) retains full pass instrumentation for the actual cohort
+functions and still has no PBQP allocator-before callback. Source function
+names here only select debug output; all cohort compilations remain parallel
+and no executable function admission or source transform is selected by name.
+
+Job 1386 (13 seconds, requested 92518d0104, actual e950d2d398) captures the
+Debug Variable Analysis boundary. That required analysis can already see
+PBQP-created frame objects, so its apparent zero introduced objects is NOT
+valid evidence of spill elimination. Those raw files remain for diagnosis.
+Source 905e8cbf98 fixes the collector: PBQP allocator input is explicitly
+unavailable, its actual post-rewriter body is still counted, and introduced
+object/store/load fields stay null. It no longer calls a later analysis
+snapshot the allocator input. The successful final 1387 verifies this output.
+All earlier raw prefixes are allocation-algorithms, allocation-algorithms-captured,
+allocation-algorithms-instrumented and allocation-algorithms-final, each with
+20261117- prefix under TREE/raw/attribution. Outcomes append to the existing
+source-model-results.csv. No host unit-test node or new full test is added
+for this diagnostic driver extension.
+
+Conclusion: keep Greedy and its current single-use symbolic-load preference.
+No default compiler/JIT change or image/timing rerun follows these negative
+static results. The next productive compiler route needs actual call-live
+state or introduced-slot evidence; more unchanged global allocation-policy
+sweeps or another small return-leaf fold do not address the dominant cost.
+Current isolation configuration ten-pair costs remain fork 1.135946, exec
+1.150825 and key-value 1.046170 times Native. Positive valid specialization
+remains short of Native after the demonstrated overhead work; its saving
+thresholds and the mutable-field/normal-verifier limitations remain as stated
+above. Paper, benchmark, story, design and coverage definitions stay fixed.

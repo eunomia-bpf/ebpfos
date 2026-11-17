@@ -1,0 +1,189 @@
+unit,function,variant,input_phase,contract_btf,llvm_options,compile_seconds,returncode,complete,frame_stores,frame_loads,r12_explicit,introduced_frame_objects,introduced_frame_stores,introduced_frame_loads,pre_ra_equal,input_reference
+0_1016,copy_files,source-abi,Before Greedy Register Allocator,,,0.1367182049434632,0,True,0,0,0,0,0,0,False,reserved-control
+0_1016,copy_files,reserved-control,Before Greedy Register Allocator,,,0.18834181409329176,0,True,0,0,0,0,0,0,False,source-abi
+0_1016,copy_files,basic,Before Basic Register Allocator,,--regalloc=basic,0.16610323707573116,0,True,0,0,0,0,0,0,True,source-abi
+0_1016,copy_files,pbqp,unavailable,,--regalloc=pbqp,0.15477513405494392,0,True,0,0,0,,,,False,source-abi
+0_10797,xas_start,source-abi,Before Greedy Register Allocator,,,0.0638721538707614,0,True,0,0,0,0,0,0,False,reserved-control
+0_10797,xas_start,reserved-control,Before Greedy Register Allocator,,,0.05978495394811034,0,True,0,0,0,0,0,0,False,source-abi
+0_10797,xas_start,basic,Before Basic Register Allocator,,--regalloc=basic,0.060062361881136894,0,True,0,0,0,0,0,0,True,source-abi
+0_10797,xas_start,pbqp,unavailable,,--regalloc=pbqp,0.05869433702901006,0,True,0,0,0,,,,False,source-abi
+0_10917,copy_fs,source-abi,Before Greedy Register Allocator,,,0.16649157204665244,0,True,0,0,0,0,0,0,False,reserved-control
+0_10917,copy_fs,reserved-control,Before Greedy Register Allocator,,,0.13330587605014443,0,True,0,0,0,0,0,0,False,source-abi
+0_10917,copy_fs,basic,Before Basic Register Allocator,,--regalloc=basic,0.1668237461708486,0,True,0,0,0,0,0,0,True,source-abi
+0_10917,copy_fs,pbqp,unavailable,,--regalloc=pbqp,0.11061187786981463,0,True,0,0,0,,,,False,source-abi
+0_11009,__percpu_down_read,source-abi,Before Greedy Register Allocator,,,0.13931762310676277,0,True,0,0,0,0,0,0,False,reserved-control
+0_11009,__percpu_down_read,reserved-control,Before Greedy Register Allocator,,,0.07326139602810144,0,True,0,0,0,0,0,0,False,source-abi
+0_11009,__percpu_down_read,basic,Before Basic Register Allocator,,--regalloc=basic,0.08048028615303338,0,True,0,0,0,0,0,0,True,source-abi
+0_11009,__percpu_down_read,pbqp,unavailable,,--regalloc=pbqp,0.07170475204475224,0,True,0,0,0,,,,False,source-abi
+0_11496,iov_iter_zero,source-abi,Before Greedy Register Allocator,,,0.08035443094559014,0,True,14,7,90,3,6,7,False,reserved-control
+0_11496,iov_iter_zero,reserved-control,Before Greedy Register Allocator,,,0.1136287811677903,0,True,24,20,0,7,16,20,False,source-abi
+0_11496,iov_iter_zero,basic,Before Basic Register Allocator,,--regalloc=basic,0.08009274117648602,0,True,19,11,116,5,11,11,True,source-abi
+0_11496,iov_iter_zero,pbqp,unavailable,,--regalloc=pbqp,0.16262875008396804,0,True,32,43,99,,,,False,source-abi
+0_115,dup_task_struct,source-abi,Before Greedy Register Allocator,,,0.1291112971957773,0,True,0,0,0,0,0,0,False,reserved-control
+0_115,dup_task_struct,reserved-control,Before Greedy Register Allocator,,,0.11380989500321448,0,True,0,0,0,0,0,0,False,source-abi
+0_115,dup_task_struct,basic,Before Basic Register Allocator,,--regalloc=basic,0.12942519807256758,0,True,0,0,0,0,0,0,True,source-abi
+0_115,dup_task_struct,pbqp,unavailable,,--regalloc=pbqp,0.17310591787099838,0,True,0,0,0,,,,False,source-abi
+0_11698,xas_find,source-abi,Before Greedy Register Allocator,,,0.07186264800839126,0,True,0,0,7,0,0,0,False,reserved-control
+0_11698,xas_find,reserved-control,Before Greedy Register Allocator,,,0.0670354780741036,0,True,0,0,0,0,0,0,False,source-abi
+0_11698,xas_find,basic,Before Basic Register Allocator,,--regalloc=basic,0.0727287819609046,0,True,0,0,19,0,0,0,True,source-abi
+0_11698,xas_find,pbqp,unavailable,,--regalloc=pbqp,0.058468139031901956,0,True,0,0,0,,,,False,source-abi
+0_11703,rcu_read_unlock,source-abi,Before Greedy Register Allocator,,,0.05985774798318744,0,True,0,0,0,0,0,0,False,reserved-control
+0_11703,rcu_read_unlock,reserved-control,Before Greedy Register Allocator,,,0.05400426615960896,0,True,0,0,0,0,0,0,False,source-abi
+0_11703,rcu_read_unlock,basic,Before Basic Register Allocator,,--regalloc=basic,0.0578474379144609,0,True,0,0,0,0,0,0,True,source-abi
+0_11703,rcu_read_unlock,pbqp,unavailable,,--regalloc=pbqp,0.05205421498976648,0,True,0,0,0,,,,False,source-abi
+0_12200,shmem_mapping,source-abi,Before Greedy Register Allocator,,,0.0671483192127198,0,True,0,0,0,0,0,0,False,reserved-control
+0_12200,shmem_mapping,reserved-control,Before Greedy Register Allocator,,,0.060542330145835876,0,True,0,0,0,0,0,0,False,source-abi
+0_12200,shmem_mapping,basic,Before Basic Register Allocator,,--regalloc=basic,0.06725191115401685,0,True,0,0,0,0,0,0,True,source-abi
+0_12200,shmem_mapping,pbqp,unavailable,,--regalloc=pbqp,0.06285056984052062,0,True,0,0,0,,,,False,source-abi
+0_12260,rw_verify_area,source-abi,Before Greedy Register Allocator,,,0.16296253120526671,0,True,0,0,0,0,0,0,False,reserved-control
+0_12260,rw_verify_area,reserved-control,Before Greedy Register Allocator,,,0.06485567498020828,0,True,0,0,0,0,0,0,False,source-abi
+0_12260,rw_verify_area,basic,Before Basic Register Allocator,,--regalloc=basic,0.15495712193660438,0,True,0,0,16,0,0,0,True,source-abi
+0_12260,rw_verify_area,pbqp,unavailable,,--regalloc=pbqp,0.08605109411291778,0,True,0,0,0,,,,False,source-abi
+0_1333,get_current,source-abi,Before Greedy Register Allocator,,,0.07215033890679479,0,True,0,0,0,0,0,0,True,reserved-control
+0_1333,get_current,reserved-control,Before Greedy Register Allocator,,,0.05609804205596447,0,True,0,0,0,0,0,0,True,source-abi
+0_1333,get_current,basic,Before Basic Register Allocator,,--regalloc=basic,0.04427279997617006,0,True,0,0,0,0,0,0,True,source-abi
+0_1333,get_current,pbqp,unavailable,,--regalloc=pbqp,0.036225850926712155,0,True,0,0,0,,,,False,source-abi
+0_13616,pidfd_prepare,source-abi,Before Greedy Register Allocator,,,0.2164882270153612,0,True,1,1,0,1,1,1,False,reserved-control
+0_13616,pidfd_prepare,reserved-control,Before Greedy Register Allocator,,,0.08306465903297067,0,True,1,1,0,1,1,1,False,source-abi
+0_13616,pidfd_prepare,basic,Before Basic Register Allocator,,--regalloc=basic,0.2133377999998629,0,True,1,1,0,1,1,1,True,source-abi
+0_13616,pidfd_prepare,pbqp,unavailable,,--regalloc=pbqp,0.10254378011450171,0,True,1,1,0,,,,False,source-abi
+0_13649,alloc_pid,source-abi,Before Greedy Register Allocator,,,0.23988443613052368,0,True,41,16,0,6,7,16,False,reserved-control
+0_13649,alloc_pid,reserved-control,Before Greedy Register Allocator,,,0.14726095204241574,0,True,41,16,0,6,7,16,False,source-abi
+0_13649,alloc_pid,basic,Before Basic Register Allocator,,--regalloc=basic,0.18822649982757866,0,True,57,61,0,7,23,61,True,source-abi
+0_13649,alloc_pid,pbqp,unavailable,,--regalloc=pbqp,0.2642678029369563,0,True,49,62,0,,,,False,source-abi
+0_1400,shmem_file_read_iter,source-abi,Before Greedy Register Allocator,,,0.19791780901141465,0,True,9,13,12,7,7,12,False,reserved-control
+0_1400,shmem_file_read_iter,reserved-control,Before Greedy Register Allocator,,,0.07369278417900205,0,True,9,13,1,7,7,12,False,source-abi
+0_1400,shmem_file_read_iter,basic,Before Basic Register Allocator,,--regalloc=basic,0.20182698918506503,0,True,13,46,1,8,11,45,True,source-abi
+0_1400,shmem_file_read_iter,pbqp,unavailable,,--regalloc=pbqp,0.10345970699563622,0,True,15,34,1,,,,False,source-abi
+0_14516,copy_process,source-abi,Before Greedy Register Allocator,,,0.3368535148911178,0,True,49,138,50,17,43,131,False,reserved-control
+0_14516,copy_process,reserved-control,Before Greedy Register Allocator,,,0.31780747789889574,0,True,49,138,0,18,43,131,False,source-abi
+0_14516,copy_process,basic,Before Basic Register Allocator,,--regalloc=basic,0.5106112079229206,0,True,39,322,13,15,33,315,True,source-abi
+0_14516,copy_process,pbqp,unavailable,,--regalloc=pbqp,0.5070859240368009,0,True,60,135,13,,,,False,source-abi
+0_14961,vfs_read,source-abi,Before Greedy Register Allocator,,,0.1254033490549773,0,True,14,4,15,1,1,3,False,reserved-control
+0_14961,vfs_read,reserved-control,Before Greedy Register Allocator,,,0.05419162195175886,0,True,14,4,1,1,1,3,False,source-abi
+0_14961,vfs_read,basic,Before Basic Register Allocator,,--regalloc=basic,0.20126540982164443,0,True,14,7,29,1,1,6,True,source-abi
+0_14961,vfs_read,pbqp,unavailable,,--regalloc=pbqp,0.10710717597976327,0,True,14,5,17,,,,False,source-abi
+0_15417,copy_sighand,source-abi,Before Greedy Register Allocator,,,0.15789477014914155,0,True,0,0,24,0,0,0,False,reserved-control
+0_15417,copy_sighand,reserved-control,Before Greedy Register Allocator,,,0.10633396706543863,0,True,0,0,0,0,0,0,False,source-abi
+0_15417,copy_sighand,basic,Before Basic Register Allocator,,--regalloc=basic,0.17861721711233258,0,True,0,0,24,0,0,0,True,source-abi
+0_15417,copy_sighand,pbqp,unavailable,,--regalloc=pbqp,0.1245974600315094,0,True,0,0,24,,,,False,source-abi
+0_15996,xas_next_entry,source-abi,Before Greedy Register Allocator,,,0.05367652187123895,0,True,0,0,0,0,0,0,False,reserved-control
+0_15996,xas_next_entry,reserved-control,Before Greedy Register Allocator,,,0.08168244594708085,0,True,0,0,0,0,0,0,False,source-abi
+0_15996,xas_next_entry,basic,Before Basic Register Allocator,,--regalloc=basic,0.06474965997040272,0,True,0,0,0,0,0,0,True,source-abi
+0_15996,xas_next_entry,pbqp,unavailable,,--regalloc=pbqp,0.03686658386141062,0,True,0,0,0,,,,False,source-abi
+0_16255,copy_thread,source-abi,Before Greedy Register Allocator,,,0.2180199578870088,0,True,4,7,0,4,4,7,False,reserved-control
+0_16255,copy_thread,reserved-control,Before Greedy Register Allocator,,,0.1267288289964199,0,True,4,7,0,4,4,7,False,source-abi
+0_16255,copy_thread,basic,Before Basic Register Allocator,,--regalloc=basic,0.12146717892028391,0,True,5,16,0,4,5,16,True,source-abi
+0_16255,copy_thread,pbqp,unavailable,,--regalloc=pbqp,0.19816802605055273,0,True,5,13,0,,,,False,source-abi
+0_16317,copy_signal,source-abi,Before Greedy Register Allocator,,,0.19358387705869973,0,True,0,0,0,0,0,0,False,reserved-control
+0_16317,copy_signal,reserved-control,Before Greedy Register Allocator,,,0.06862896005623043,0,True,0,0,0,0,0,0,False,source-abi
+0_16317,copy_signal,basic,Before Basic Register Allocator,,--regalloc=basic,0.11389124905690551,0,True,0,0,0,0,0,0,True,source-abi
+0_16317,copy_signal,pbqp,unavailable,,--regalloc=pbqp,0.10923382802866399,0,True,0,0,0,,,,False,source-abi
+0_17217,copy_mm,source-abi,Before Greedy Register Allocator,,,0.13431926001794636,0,True,0,0,0,0,0,0,False,reserved-control
+0_17217,copy_mm,reserved-control,Before Greedy Register Allocator,,,0.08534266799688339,0,True,0,0,0,0,0,0,False,source-abi
+0_17217,copy_mm,basic,Before Basic Register Allocator,,--regalloc=basic,0.10856977594085038,0,True,0,0,0,0,0,0,True,source-abi
+0_17217,copy_mm,pbqp,unavailable,,--regalloc=pbqp,0.17365534487180412,0,True,0,0,0,,,,False,source-abi
+0_17268,copy_creds,source-abi,Before Greedy Register Allocator,,,0.1862479280680418,0,True,0,0,0,0,0,0,False,reserved-control
+0_17268,copy_creds,reserved-control,Before Greedy Register Allocator,,,0.0638831090182066,0,True,0,0,0,0,0,0,False,source-abi
+0_17268,copy_creds,basic,Before Basic Register Allocator,,--regalloc=basic,0.17049915785901248,0,True,0,0,0,0,0,0,True,source-abi
+0_17268,copy_creds,pbqp,unavailable,,--regalloc=pbqp,0.16988424700684845,0,True,0,0,0,,,,False,source-abi
+0_17662,ksys_pread64,source-abi,Before Greedy Register Allocator,,,0.14379753195680678,0,True,1,0,0,0,0,0,False,reserved-control
+0_17662,ksys_pread64,reserved-control,Before Greedy Register Allocator,,,0.07268572202883661,0,True,1,0,0,0,0,0,False,source-abi
+0_17662,ksys_pread64,basic,Before Basic Register Allocator,,--regalloc=basic,0.1330833921674639,0,True,2,1,0,1,1,1,True,source-abi
+0_17662,ksys_pread64,pbqp,unavailable,,--regalloc=pbqp,0.07573702302761376,0,True,2,1,0,,,,False,source-abi
+0_17686,touch_atime,source-abi,Before Greedy Register Allocator,,,0.10509372712112963,0,True,1,0,0,0,0,0,False,reserved-control
+0_17686,touch_atime,reserved-control,Before Greedy Register Allocator,,,0.17007614905014634,0,True,1,0,0,0,0,0,False,source-abi
+0_17686,touch_atime,basic,Before Basic Register Allocator,,--regalloc=basic,0.12442060001194477,0,True,1,0,0,0,0,0,True,source-abi
+0_17686,touch_atime,pbqp,unavailable,,--regalloc=pbqp,0.09122342499904335,0,True,1,0,0,,,,False,source-abi
+0_18562,__x64_sys_pread64,source-abi,Before Greedy Register Allocator,,,0.043990978971123695,0,True,0,0,0,0,0,0,False,reserved-control
+0_18562,__x64_sys_pread64,reserved-control,Before Greedy Register Allocator,,,0.0733390529640019,0,True,0,0,0,0,0,0,False,source-abi
+0_18562,__x64_sys_pread64,basic,Before Basic Register Allocator,,--regalloc=basic,0.047858283855021,0,True,0,0,0,0,0,0,True,source-abi
+0_18562,__x64_sys_pread64,pbqp,unavailable,,--regalloc=pbqp,0.060990518890321255,0,True,0,0,0,,,,False,source-abi
+0_18586,atime_needs_update,source-abi,Before Greedy Register Allocator,,,0.06672248197719455,0,True,0,0,0,0,0,0,False,reserved-control
+0_18586,atime_needs_update,reserved-control,Before Greedy Register Allocator,,,0.04937051306478679,0,True,0,0,0,0,0,0,False,source-abi
+0_18586,atime_needs_update,basic,Before Basic Register Allocator,,--regalloc=basic,0.09479685593396425,0,True,0,0,0,0,0,0,True,source-abi
+0_18586,atime_needs_update,pbqp,unavailable,,--regalloc=pbqp,0.06110707693733275,0,True,0,0,0,,,,False,source-abi
+0_19064,copy_namespaces,source-abi,Before Greedy Register Allocator,,,0.12369423196651042,0,True,0,0,0,0,0,0,False,reserved-control
+0_19064,copy_namespaces,reserved-control,Before Greedy Register Allocator,,,0.07713841507211328,0,True,0,0,0,0,0,0,False,source-abi
+0_19064,copy_namespaces,basic,Before Basic Register Allocator,,--regalloc=basic,0.12736843386664987,0,True,1,2,0,1,1,2,True,source-abi
+0_19064,copy_namespaces,pbqp,unavailable,,--regalloc=pbqp,0.15798314893618226,0,True,1,2,0,,,,False,source-abi
+0_20302,shmem_get_folio,source-abi,Before Greedy Register Allocator,,,0.15888221003115177,0,True,0,0,1,0,0,0,False,reserved-control
+0_20302,shmem_get_folio,reserved-control,Before Greedy Register Allocator,,,0.07381659001111984,0,True,0,0,1,0,0,0,False,source-abi
+0_20302,shmem_get_folio,basic,Before Basic Register Allocator,,--regalloc=basic,0.15855939080938697,0,True,0,0,1,0,0,0,True,source-abi
+0_20302,shmem_get_folio,pbqp,unavailable,,--regalloc=pbqp,0.1466802549548447,0,True,0,0,1,,,,False,source-abi
+0_21200,shmem_confirm_swap,source-abi,Before Greedy Register Allocator,,,0.07109854114241898,0,True,8,0,0,0,0,0,False,reserved-control
+0_21200,shmem_confirm_swap,reserved-control,Before Greedy Register Allocator,,,0.06411207397468388,0,True,8,0,0,0,0,0,False,source-abi
+0_21200,shmem_confirm_swap,basic,Before Basic Register Allocator,,--regalloc=basic,0.06949082994833589,0,True,8,0,0,0,0,0,True,source-abi
+0_21200,shmem_confirm_swap,pbqp,unavailable,,--regalloc=pbqp,0.037234562914818525,0,True,8,0,0,,,,False,source-abi
+0_2498,bsearch,source-abi,Before Greedy Register Allocator,,,0.0627190200611949,0,True,2,2,0,2,2,2,True,reserved-control
+0_2498,bsearch,reserved-control,Before Greedy Register Allocator,,,0.06602843082509935,0,True,2,2,0,2,2,2,True,source-abi
+0_2498,bsearch,basic,Before Basic Register Allocator,,--regalloc=basic,0.06194041296839714,0,True,2,2,0,2,2,2,True,source-abi
+0_2498,bsearch,pbqp,unavailable,,--regalloc=pbqp,0.0488118149805814,0,True,2,2,0,,,,False,source-abi
+0_26481,map_id_down,source-abi,Before Greedy Register Allocator,,,0.10652027814649045,0,True,0,0,0,0,0,0,True,reserved-control
+0_26481,map_id_down,reserved-control,Before Greedy Register Allocator,,,0.08272925298660994,0,True,0,0,0,0,0,0,True,source-abi
+0_26481,map_id_down,basic,Before Basic Register Allocator,,--regalloc=basic,0.054172916105017066,0,True,0,0,0,0,0,0,True,source-abi
+0_26481,map_id_down,pbqp,unavailable,,--regalloc=pbqp,0.07505476498045027,0,True,0,0,0,,,,False,source-abi
+0_26785,map_id_up,source-abi,Before Greedy Register Allocator,,,0.08126994501799345,0,True,0,0,0,0,0,0,True,reserved-control
+0_26785,map_id_up,reserved-control,Before Greedy Register Allocator,,,0.10214640898630023,0,True,0,0,0,0,0,0,True,source-abi
+0_26785,map_id_up,basic,Before Basic Register Allocator,,--regalloc=basic,0.04295468097552657,0,True,0,0,0,0,0,0,True,source-abi
+0_26785,map_id_up,pbqp,unavailable,,--regalloc=pbqp,0.06243391497991979,0,True,0,0,0,,,,False,source-abi
+0_27098,HAS_UNMAPPED_ID,source-abi,Before Greedy Register Allocator,,,0.08200555900111794,0,True,0,0,0,0,0,0,False,reserved-control
+0_27098,HAS_UNMAPPED_ID,reserved-control,Before Greedy Register Allocator,,,0.06647506495937705,0,True,0,0,0,0,0,0,False,source-abi
+0_27098,HAS_UNMAPPED_ID,basic,Before Basic Register Allocator,,--regalloc=basic,0.17221503797918558,0,True,0,0,0,0,0,0,True,source-abi
+0_27098,HAS_UNMAPPED_ID,pbqp,unavailable,,--regalloc=pbqp,0.17902643093839288,0,True,0,0,0,,,,False,source-abi
+0_27386,map_id_range_up,source-abi,Before Greedy Register Allocator,,,0.0720786009915173,0,True,0,0,20,0,0,0,False,reserved-control
+0_27386,map_id_range_up,reserved-control,Before Greedy Register Allocator,,,0.06236233515664935,0,True,0,0,0,0,0,0,False,source-abi
+0_27386,map_id_range_up,basic,Before Basic Register Allocator,,--regalloc=basic,0.0771388418506831,0,True,0,0,18,0,0,0,True,source-abi
+0_27386,map_id_range_up,pbqp,unavailable,,--regalloc=pbqp,0.0630290328990668,0,True,0,0,29,,,,False,source-abi
+0_27691,from_kuid,source-abi,Before Greedy Register Allocator,,,0.06277307495474815,0,True,0,0,0,0,0,0,True,reserved-control
+0_27691,from_kuid,reserved-control,Before Greedy Register Allocator,,,0.055624659871682525,0,True,0,0,0,0,0,0,True,source-abi
+0_27691,from_kuid,basic,Before Basic Register Allocator,,--regalloc=basic,0.059857168002054095,0,True,0,0,0,0,0,0,True,source-abi
+0_27691,from_kuid,pbqp,unavailable,,--regalloc=pbqp,0.06052502593956888,0,True,0,0,0,,,,False,source-abi
+0_28887,from_kgid,source-abi,Before Greedy Register Allocator,,,0.061129318084567785,0,True,0,0,0,0,0,0,True,reserved-control
+0_28887,from_kgid,reserved-control,Before Greedy Register Allocator,,,0.03338726703077555,0,True,0,0,0,0,0,0,True,source-abi
+0_28887,from_kgid,basic,Before Basic Register Allocator,,--regalloc=basic,0.03694468503817916,0,True,0,0,0,0,0,0,True,source-abi
+0_28887,from_kgid,pbqp,unavailable,,--regalloc=pbqp,0.05743920896202326,0,True,0,0,0,,,,False,source-abi
+0_4100,shmem_get_folio_gfp,source-abi,Before Greedy Register Allocator,,,0.22217671712860465,0,True,14,49,29,13,13,49,False,reserved-control
+0_4100,shmem_get_folio_gfp,reserved-control,Before Greedy Register Allocator,,,0.15463235205970705,0,True,13,41,4,12,12,41,False,source-abi
+0_4100,shmem_get_folio_gfp,basic,Before Basic Register Allocator,,--regalloc=basic,0.26883618207648396,0,True,26,93,10,12,25,93,True,source-abi
+0_4100,shmem_get_folio_gfp,pbqp,unavailable,,--regalloc=pbqp,0.2214940118137747,0,True,23,50,7,,,,False,source-abi
+0_4798,cgroup_can_fork,source-abi,Before Greedy Register Allocator,,,0.26900941506028175,0,True,7,11,0,5,6,11,False,reserved-control
+0_4798,cgroup_can_fork,reserved-control,Before Greedy Register Allocator,,,0.1310889609158039,0,True,7,11,0,5,6,11,False,source-abi
+0_4798,cgroup_can_fork,basic,Before Basic Register Allocator,,--regalloc=basic,0.19113275408744812,0,True,16,23,0,5,15,23,True,source-abi
+0_4798,cgroup_can_fork,pbqp,unavailable,,--regalloc=pbqp,0.20989339891821146,0,True,10,26,0,,,,False,source-abi
+0_5584,sched_fork,source-abi,Before Greedy Register Allocator,,,0.1333414048422128,0,True,0,0,0,0,0,0,False,reserved-control
+0_5584,sched_fork,reserved-control,Before Greedy Register Allocator,,,0.043378288857638836,0,True,0,0,0,0,0,0,False,source-abi
+0_5584,sched_fork,basic,Before Basic Register Allocator,,--regalloc=basic,0.11832831893116236,0,True,0,0,0,0,0,0,True,source-abi
+0_5584,sched_fork,pbqp,unavailable,,--regalloc=pbqp,0.16653763898648322,0,True,0,0,0,,,,False,source-abi
+0_5881,folio_unlock,source-abi,Before Greedy Register Allocator,,,0.13723134016618133,0,True,0,0,8,0,0,0,True,reserved-control
+0_5881,folio_unlock,reserved-control,Before Greedy Register Allocator,,,0.06323239696212113,0,True,0,0,0,0,0,0,True,source-abi
+0_5881,folio_unlock,basic,Before Basic Register Allocator,,--regalloc=basic,0.1515821700450033,0,True,0,0,8,0,0,0,True,source-abi
+0_5881,folio_unlock,pbqp,unavailable,,--regalloc=pbqp,0.12737794290296733,0,True,0,0,8,,,,False,source-abi
+0_590,fdget,source-abi,Before Greedy Register Allocator,,,0.17041601706296206,0,True,0,0,0,0,0,0,False,reserved-control
+0_590,fdget,reserved-control,Before Greedy Register Allocator,,,0.07499834918417037,0,True,0,0,0,0,0,0,False,source-abi
+0_590,fdget,basic,Before Basic Register Allocator,,--regalloc=basic,0.09297567396424711,0,True,0,0,0,0,0,0,True,source-abi
+0_590,fdget,pbqp,unavailable,,--regalloc=pbqp,0.08599630394019186,0,True,0,0,0,,,,False,source-abi
+0_6297,xas_load,source-abi,Before Greedy Register Allocator,,,0.07538929302245378,0,True,0,0,0,0,0,0,False,reserved-control
+0_6297,xas_load,reserved-control,Before Greedy Register Allocator,,,0.06763878301717341,0,True,0,0,0,0,0,0,False,source-abi
+0_6297,xas_load,basic,Before Basic Register Allocator,,--regalloc=basic,0.060116590932011604,0,True,0,0,0,0,0,0,True,source-abi
+0_6297,xas_load,pbqp,unavailable,,--regalloc=pbqp,0.06347703491337597,0,True,0,0,0,,,,False,source-abi
+0_7634,__preempt_count_dec_and_test,source-abi,Before Greedy Register Allocator,,,0.03311142302118242,0,True,0,0,0,0,0,0,True,reserved-control
+0_7634,__preempt_count_dec_and_test,reserved-control,Before Greedy Register Allocator,,,0.04117452003993094,0,True,0,0,0,0,0,0,True,source-abi
+0_7634,__preempt_count_dec_and_test,basic,Before Basic Register Allocator,,--regalloc=basic,0.04781887214630842,0,True,0,0,0,0,0,0,True,source-abi
+0_7634,__preempt_count_dec_and_test,pbqp,unavailable,,--regalloc=pbqp,0.05911504104733467,0,True,0,0,0,,,,False,source-abi
+0_8534,__preempt_count_add,source-abi,Before Greedy Register Allocator,,,0.06696076109074056,0,True,0,0,0,0,0,0,True,reserved-control
+0_8534,__preempt_count_add,reserved-control,Before Greedy Register Allocator,,,0.0776322700548917,0,True,0,0,0,0,0,0,True,source-abi
+0_8534,__preempt_count_add,basic,Before Basic Register Allocator,,--regalloc=basic,0.04134366102516651,0,True,0,0,0,0,0,0,True,source-abi
+0_8534,__preempt_count_add,pbqp,unavailable,,--regalloc=pbqp,0.05913015711121261,0,True,0,0,0,,,,False,source-abi
+0_8582,__folio_lock,source-abi,Before Greedy Register Allocator,,,0.1102489500772208,0,True,0,0,0,0,0,0,True,reserved-control
+0_8582,__folio_lock,reserved-control,Before Greedy Register Allocator,,,0.0928171151317656,0,True,0,0,0,0,0,0,True,source-abi
+0_8582,__folio_lock,basic,Before Basic Register Allocator,,--regalloc=basic,0.09485693485476077,0,True,0,0,0,0,0,0,True,source-abi
+0_8582,__folio_lock,pbqp,unavailable,,--regalloc=pbqp,0.10890929703600705,0,True,0,0,0,,,,False,source-abi
+0_8723,make_vfsuid,source-abi,Before Greedy Register Allocator,,,0.07298735482618213,0,True,0,0,0,0,0,0,True,reserved-control
+0_8723,make_vfsuid,reserved-control,Before Greedy Register Allocator,,,0.06447180896066129,0,True,0,0,0,0,0,0,True,source-abi
+0_8723,make_vfsuid,basic,Before Basic Register Allocator,,--regalloc=basic,0.07107495609670877,0,True,0,0,0,0,0,0,True,source-abi
+0_8723,make_vfsuid,pbqp,unavailable,,--regalloc=pbqp,0.07769758789800107,0,True,0,0,0,,,,False,source-abi
+0_9623,make_vfsgid,source-abi,Before Greedy Register Allocator,,,0.0687730188947171,0,True,0,0,0,0,0,0,True,reserved-control
+0_9623,make_vfsgid,reserved-control,Before Greedy Register Allocator,,,0.0545064730104059,0,True,0,0,0,0,0,0,True,source-abi
+0_9623,make_vfsgid,basic,Before Basic Register Allocator,,--regalloc=basic,0.08795111812651157,0,True,0,0,0,0,0,0,True,source-abi
+0_9623,make_vfsgid,pbqp,unavailable,,--regalloc=pbqp,0.07994435308501124,0,True,0,0,0,,,,False,source-abi
