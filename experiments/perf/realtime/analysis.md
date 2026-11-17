@@ -1095,19 +1095,19 @@ workloads, original paired ratios and six measurement definitions are unchanged.
 ## Current repaired isolation image, November 17
 
 Question: what is the 1 kHz comparison on the repaired, booting isolation
-image, with the existing plain host-contention records on every arm? Job1323
+image, with the existing plain host-contention records on every arm? Job 1323
 runs the unchanged ten alternating 60-second pairs, four priority-80 FIFO
 threads, stress-ng and PostgreSQL, on four individually pinned vCPUs and
-4 GiB per guest. It finishes in1,555 seconds. Pipeline source is d282ca8027,
-with kernel c6acd9425e; the image is the earlier1300 producer, b25c104fa1.
+4 GiB per guest. It finishes in 1,555 seconds. Pipeline source is d282ca8027,
+with kernel c6acd9425e; the image is the earlier 1300 producer, b25c104fa1.
 It predates the newest source-effect, spill-description and allocation-hint
 changes. No image was rebuilt during these pairs.
 
-All twenty arms retain the same actual mapping0→0,1→1,2→2,3→3. Native is
+All twenty arms retain the same actual mapping 0→0, 1→1, 2→2, 3→3. Native is
 5,022,720 bytes /mtime_ns1794885071234767836; the compiled image is
 6,575,104 bytes /1794892297194251808. Thus this comparison has one fixed
 base and image. It is not an isolated timing effect of the new compiler.
-The existing60-second workload parameters and every observation remain.
+The existing 60-second workload parameters and every observation remain.
 
 | Observation | Value |
 | --- | ---: |
@@ -1123,15 +1123,15 @@ The existing60-second workload parameters and every observation remain.
 
 The two population maxima belong to different pairs and cannot establish
 a paired worst-case improvement. Native's largest observation occurs in
-pair9, whose compiled maximum is32,692 us. Minimum thread progress ranges
-from58,458–59,139 cycles Native and58,525–59,165 compiled, below60,000
+pair 9, whose compiled maximum is 32,692 us. Minimum thread progress ranges
+from 58,458–59,139 cycles Native and 58,525–59,165 compiled, below 60,000
 requested cycles. Neither image establishes the requested sustained
 deadline objective or a hard latency bound.
 
 The existing collector records host load, visible process IDs/command names,
 visible running queue jobs, per-vCPU scheduler counters and guest CPU
 counters for every arm. Host one-minute-load maxima across arms range
-5.17–7.88. Summed per-vCPU runnable-wait deltas range3,883.071–4,145.544 ms
+5.17–7.88. Summed per-vCPU runnable-wait deltas range 3,883.071–4,145.544 ms
 per observed host window. Every reported guest steal fraction is zero;
 that does not prove absence of host scheduling delay or exclusive CPUs.
 The capture's visible process namespace may omit other host guests.
@@ -1140,15 +1140,15 @@ Its own per-thread spans remain in contention.json.
 These cumulative runnable-wait observations are exposure records, not a
 clock-aligned attribution of an individual cyclictest outlier. In particular,
 no tail is subtracted or relabelled a kernel delay from these aggregates.
-The large spread remains, including Native's650.619ms observation.
+The large spread remains, including Native's 650.619 ms observation.
 The paired order and fixed placement expose both images to the same shared
 host arrangement, but do not make its individual time windows identical.
 A causal kernel-path explanation remains open. The stopped host scheduler
 trace-observer route was not restarted, and no PREEMPT_RT kernel was built.
 
-The complete rows are[pairs-current-image-20261117.csv](pairs-current-image-20261117.csv)
-and[arms-current-image-20261117.csv](arms-current-image-20261117.csv). Raw
+The complete rows are [pairs-current-image-20261117.csv](pairs-current-image-20261117.csv)
+and [arms-current-image-20261117.csv](arms-current-image-20261117.csv). Raw
 JSON, host samples, pinning/configuration/input receipts and logs stay at
 TREE/raw/realtime/20261117-current-image-1khz. The report phase only reads
-that completed cohort. Earlier1129 and1102 results keep their original
+that completed cohort. Earlier 1129 and 1102 results keep their original
 conditions; their maxima are not pooled into this comparison.

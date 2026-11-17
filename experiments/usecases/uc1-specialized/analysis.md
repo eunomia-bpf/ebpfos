@@ -805,3 +805,56 @@ with 52 GiB available and one of two KVM slots occupied, the already queued
 1303 was explicitly started beside 1302, respecting the memory and group
 capacity. No extra guest was submitted or repeated. Raw process control
 remains under usecase-applications/20261117-case4-good-image-process.
+
+### Same process, selected tmpfs and unselected ramfs files, November 17
+
+Question: can the selected process continue using a file with a different
+operations table while its new tmpfs handle receives the compiled version?
+This addresses the mixed-file correctness failure of the retired process-wide
+tmpfs f_op substitution; it does not restore that invalid specialization.
+
+Source 0f0ee1e22f extends the existing file-choice probe with an optional peer.
+The unchanged application controller creates a separate root ramfs data file,
+then the same helper in the selected nginx server cgroup opens both types.
+The normal three-argument helper keeps its original five transfers. No
+production selector, kernel context or method body is changed.
+
+Jobs 1324 and 1325 each finish in 61 seconds on Native and the installed 1300
+AOT image, kernel c6acd9425e, using the retained operations-only component.
+Both verify distinct filesystem types through fstatfs: tmpfs 0x01021994 and
+ramfs 0x858458f6. Both publish and restore one root/operation table, with
+publication/restoration errors zero and helper rc zero.
+
+| Same-process observation | Native | Compiled image |
+| --- | --- | --- |
+| Same-inode old/new target handles | Original / selected, distinct tables | Original / selected, distinct tables |
+| Selected handle after withdrawal | Selected callback retained | Selected callback retained |
+| Fresh target handle after withdrawal | Original callback, unbound | Original callback, unbound |
+| Old/new/retained/fresh ramfs handles | Original callback, all unbound | Original callback, all unbound |
+| Target splices with exact bytes | 5 x 4096 bytes | 5 x 4096 bytes |
+| Peer splices with exact bytes | 4 x 35 bytes | 4 x 35 bytes |
+
+Two target transfers in each boot execute the selected compiled method; the
+remaining three target transfers and all four peer transfers use their
+original handles/callbacks. The actual pointer and inode observations are in
+[mixed-file-handles-20261117.csv](mixed-file-handles-20261117.csv). All three
+clients remain active before publication, while published, before withdrawal
+and after withdrawal. Sampled HTTP and Redis integrity, all workers and
+PostgreSQL pg_amcheck pass under the existing controller.
+
+Unpaired diagnostic rates are Native/AOT: nginx 72,433.00/59,589.20 req/s;
+Redis SET 27,708.51/27,520.16 and GET 128,915.82/124,875.12 req/s; PostgreSQL
+4,525.964721/3,703.532860 TPS. These single correctness runs do not establish
+a throughput ratio or a specialization gain. The selected method still uses
+its original implementation and remains trusted after the recorded normal
+pipe_buffer offset refusal. The installed AOT image predates the latest
+compiler allocation preference.
+
+The test establishes coexistence of selected and unselected handles and
+correct accesses to two filesystem types by one process. It supplies no
+arbitrary pathname/inode predicate, per-request selector, ext4 execution or
+proof for every file type. CORE's separately observed operations-owner
+lifetime defect remains open; these successful runs do not repair it.
+Raw receipts, nine FILE_SPLICE_BYTES_OK markers in each serial log and
+application snapshots remain at TREE/raw/usecase-applications/
+20261117-case4-mixed-{native,aot}. No new base/image was built.
