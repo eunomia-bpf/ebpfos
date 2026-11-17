@@ -68,8 +68,11 @@ inline unsigned materializeUnreachableExits(llvm::Module &module) {
     if(!isa<UnreachableInst>(block.getTerminator()))continue;
     for(Instruction &instruction:block)if(auto *call=dyn_cast<CallBase>(&instruction)) {
       auto *callee=dyn_cast<Function>(call->getCalledOperand()->stripPointerCasts());
-      bool protect=call->hasFnAttr("ebpfos.koperation.func") ||
+      bool operation=call->hasFnAttr("ebpfos.koperation.func") ||
           ebpfos::existingKoperationMetadata(*call,"ebpfos.koperation.func");
+      // Returning operations do not make a later ordinary source-noreturn
+      // call terminal. The terminal producer explicitly retains noreturn.
+      bool protect=operation && call->doesNotReturn();
       if(callee && callee->isDeclaration() && !callee->isIntrinsic()) {
         auto terminal=registeredTerminal(*callee,registry ? &*registry:nullptr);
         protect |= terminal && *terminal;
