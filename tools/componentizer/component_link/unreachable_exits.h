@@ -48,7 +48,7 @@ inline std::optional<bool> registeredTerminal(llvm::Function &callee,
 // An ordinary call may be source-noreturn without terminating the verifier's
 // path. LLVM unreachable has no defined continuation: a zero return there
 // changes no defined source execution and leaves the call intact. Registered
-// terminals and unresolved operations stay terminal. Run this after source
+// terminals and marked operations stay terminal. Run this after source
 // analysis/optimization; otherwise noreturn can erase the materialized exit.
 inline unsigned materializeUnreachableExits(llvm::Module &module) {
   using namespace llvm;
@@ -62,8 +62,8 @@ inline unsigned materializeUnreachableExits(llvm::Module &module) {
   SmallPtrSet<BasicBlock *,8> protectedBlocks;
   // A real terminal has no successor in the verifier. Preserve its block,
   // including call sites of compiled forwarders. Sibling branches may still
-  // have ordinary source-unreachable continuations. Missing registration
-  // information and opaque no-return operations stay unresolved.
+  // have ordinary source-unreachable continuations. A source noreturn flag
+  // without registration information does not establish a verifier terminal.
   for(Function &function:module)for(BasicBlock &block:function) {
     if(!isa<UnreachableInst>(block.getTerminator()))continue;
     for(Instruction &instruction:block)if(auto *call=dyn_cast<CallBase>(&instruction)) {
@@ -72,7 +72,7 @@ inline unsigned materializeUnreachableExits(llvm::Module &module) {
           ebpfos::existingKoperationMetadata(*call,"ebpfos.koperation.func");
       if(callee && callee->isDeclaration() && !callee->isIntrinsic()) {
         auto terminal=registeredTerminal(*callee,registry ? &*registry:nullptr);
-        protect |= !terminal || *terminal;
+        protect |= terminal && *terminal;
       } else if(!callee || callee->isIntrinsic()) {
         protect |= call->doesNotReturn();
       }
