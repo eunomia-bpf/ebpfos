@@ -285,14 +285,25 @@ it from freshly regenerated IR (`inputs/linked-ir.bc` 10:44, `aot.vmlinux`
 10:48), its `destroy_inode` still reads
 `mov 0x210(%r13),%rbx` then `movq $0x0,0x210(%r13)` with no lock.
 
-The reason is one stage further back than the IR. `inputs/tiers.csv` records
-`destroy_inode,.text.destroy_inode,0,203,jit`, so AOT mode replaces that
-function with a compiled body taken from the export, and the export is stale:
-`inputs/export/manifest.json` is 05:09 and `pools.json` 05:07, both before the
-fix, and `inputs/export/batch-001/objects/entry-1239-0.o` carries the unlocked
-body. `tools/aot/build.py --link-only` consumes those objects, so no relink
-can repair it; `tools/aot/census_export` has to run again
-(`tools/aot/tree.mk:206`).
+The reason is a chain of stale stages, each read from the tool that gates it.
+The export compiles bodies from `inputs/prepared/preparation.csv`
+(`tools/aot/tree.mk:170`), which slices them from `native.o` and was 05:07 —
+older than the recompiled `native.o` at 10:44. Re-running the export alone
+does not help: job 1392 rebuilt all 36 batches (`export_rc 0`) and still wrote
+an unlocked `destroy_inode` at 10:55, because it consumed the stale
+preparation. `inputs/tiers.csv` is stale in the same way and by the same
+cause: `tools/aot/ld.py:29` sets
+`selected = output == 'vmlinux.o' and '-r' in args`, and `write_tiers` runs
+only past that gate, so the 10:48 link reused an existing `vmlinux.o` and left
+`tiers.csv` at 00:47 saying `destroy_inode … 203` while `native.o`'s symbol is
+185 (`0xb9`). One way to see the chain is that a body exported from a file
+whose symbol is 185 bytes carries 203 bytes of an older layout.
+
+So a fix built by calling `tools.aot.build` directly reaches the Native image
+and stops there: no stage downstream re-runs. The canonical path is
+`make -f tools/aot/tree.mk T=<tree> aot`, whose dependencies regenerate
+`prepared`, then the export, then the link. Until that completes, an AOT-mode
+guest runs the unfixed teardown.
 
 Two related traps. The full build needs `--native-ir`: without it
 `compiler_flags` omits `-save-temps=obj …`, `linked-ir.preopt.bc` never
