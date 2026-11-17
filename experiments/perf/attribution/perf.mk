@@ -2,6 +2,9 @@
 # MAKEFILES=$PWD/experiments/perf/attribution/perf.mk is read before tree.mk.
 PERF_RUN ?= $(shell date -u +%Y%m%dT%H%M%SZ)
 .PHONY: perf-case-switch-prepare perf-case-switch-run
+.PHONY: perf-case-switch-discover
+perf-case-switch-discover:
+	$(PYTHON) experiments/usecases/uc1-specialized/application_cases.py --tree $(T) --run $(PERF_RUN) switch-discover
 perf-case-switch-prepare perf-case-switch-run:
 	$(PYTHON) experiments/usecases/uc1-specialized/application_cases.py --tree $(T) --run $(PERF_RUN) \
 	 --image $(or $(PERF_SWITCH_IMAGE),aot) $(if $(PERF_SWITCH_PACKAGE),--switch-package $(PERF_SWITCH_PACKAGE),) \

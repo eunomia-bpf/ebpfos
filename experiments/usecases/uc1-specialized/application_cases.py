@@ -1045,6 +1045,20 @@ exit "$status"
     print(json.dumps(dict(raw=str(raw), application_metrics=metrics, publication=receipt)))
 
 
+def discover_switch_components(a):
+    """Retain current operations bindings through the shared image discovery."""
+    from runtime.link.components import Components
+    from tools.aot.tree import modules
+    listed = modules(a.tree)
+    out = a.tree/'raw/usecase-applications'/a.run/'discovery'
+    Components.discover(listed[0], a.tree/'inputs/native.vmlinux', work=out,
+                        reader=a.tree/'compiler/link-units', source_modules=listed[1:],
+                        remarks=['--inline-inputs', a.tree/'inputs/link.json'],
+                        after_initmem=True, task_view=True, report_source=a.switch_source)
+    print(json.dumps(dict(catalog=str(out/'selection/catalog.json.gz'),
+                          source=a.switch_source, publication='pending')))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument('--tree', type=Path, required=True)
@@ -1058,6 +1072,8 @@ def main():
     p.add_argument('--run', required=True)
     p.add_argument('--switch-process-tree', action='store_true',
                    help='restrict publication to the selected server master process and descendants')
+    p.add_argument('--switch-source', default='/mm/shmem.c',
+                   help='source selection for the existing operations component discovery')
     p.add_argument('--switch-package', type=Path,
                    help='existing prepared package for the mid-run loader; omit for a co-run control')
     p.add_argument('--switch-application', choices=('nginx', 'redis', 'database'), default='nginx')
@@ -1077,8 +1093,11 @@ def main():
     p.add_argument('--duration', type=int, default=60)
     p.add_argument('--read-ahead-kb', type=int,
                    help='existing device readahead control, applied before files open')
-    p.add_argument('action', nargs='?', choices=('prepare', 'prepare-switches', 'switch-prepare', 'switch-run', 'measure', 'witness', 'summarize'), default='measure')
+    p.add_argument('action', nargs='?', choices=('prepare', 'prepare-switches', 'switch-discover', 'switch-prepare', 'switch-run', 'measure', 'witness', 'summarize'), default='measure')
     a = p.parse_args()
+    if a.action == 'switch-discover':
+        discover_switch_components(a)
+        return
     if a.action in ('switch-prepare', 'switch-run'):
         switch_workload(a, execute=a.action == 'switch-run')
         return
