@@ -100,19 +100,21 @@ For each milestone, when reached:
     split is read from 1434's own 16 transaction receipts, four per
     component, and belongs to the image it booted (`images.json`: `aot`
     6,550,528 B / mtime 15:23:23). It is not a later relink of the tree's
-    `aot.bzImage` (6,554,624 B; rebuilt 22:31:00, its `inputs/counts.json`
-    reading `verified 0 / trusted 42,444 / native 1,214`, `mode jit` — and
+    `aot.bzImage` (6,554,624 B; rebuilt 23:40:55, its `inputs/counts.json`
+    reading `verified 0 / trusted 42,443 / native 1,214`, `mode jit` — and
     that `verified 0` is the manifest's doing, not evidence that no function
     in this image verifies: `link.py:146` sets `tiers[section]` from the
     manifest entry's `tier`, and every manifest from today's subset boots is
     `trusted` on all 42,395 rows). In that file the embedded
-    `__ebpfos_aot_tiers` table, 43,658 rows, lists all four components with
+    `__ebpfos_aot_tiers` table, 43,657 rows, lists all four components with
     `replacement` `jit`, and that column records only whether a separate
     replacement section exists (`tools/aot/link.py:166`), not a verification
     verdict, so the split must not be re-read from it.
-    (`inputs/tiers.csv` is a 17,093-row subset of that table — it happens to
-    hold `loop_add` and not the other three, so it is not a place to read
-    these tiers from either; `manifest.json`'s `tier` field says `trusted` on
+    (`inputs/tiers.csv` is the first of ten chunks and holds 17,093 rows, a
+    subset of that table — it happens to hold `loop_add` and not the other
+    three, so it is not a place to read these tiers from either; the full
+    43,657 come from the concatenation, and they split `jit` 42,443 /
+    `native` 1,214 exactly as `counts.json` says; `manifest.json`'s `tier` field says `trusted` on
     all 42,395 rows in both images and is a carrier label, not a verdict. The
     receipts state placements.)
   - "Unmodified, long-running" is the guest's own snapshots, not an
@@ -161,10 +163,10 @@ For each milestone, when reached:
     (`native.bzImage` 5,018,624 B /
     `1794919156527520609`, `aot.bzImage` 6,554,624 B /
     `1794934863017505248`). That AOT file is the 17:01 relink; the tree's
-    `aot.bzImage` was replaced twice after 1446 ended at 17:35:12 (17:46:12
-    and 22:31:00, same byte count each), so the run measured the 17:01 file.
-    A reader comparing against the tree today will find the 22:31 file and
-    should not read these numbers against it.
+    `aot.bzImage` was replaced three times after 1446 ended at 17:35:12
+    (17:46:12, 22:31:00 and 23:40:55, the same byte count each), so the run
+    measured the 17:01 file. A reader comparing against the tree today will
+    find the 23:40 file and should not read these numbers against it.
   - Correctness corpora on the four-component pair, both recomputed from their
     CSVs by CORE 2026-11-17: LTP job 717,
     `raw/components/scoped-cases-four-20261113/scope-correctness.csv`, **2,996
