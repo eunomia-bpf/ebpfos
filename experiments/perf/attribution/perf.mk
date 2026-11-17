@@ -322,3 +322,7 @@ perf-stack-slot-kvm:
 .PHONY: perf-symbolic-hint-cohort
 perf-symbolic-hint-cohort: tools
 	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/stackuse.py --units $(T)/units --entries $(T)/inputs/usecases/specialization/specialized/package/entries.json --pressure-cohort $(PERF_UNIT_BATCH) --symbolic-hints --codegen $(T)/compiler/bpf-codegen --out $(T)/raw/attribution/$(PERF_RUN)/register-pressure
+
+.PHONY: perf-symbolic-load-kvm
+perf-symbolic-load-kvm:
+	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/addressing.py --model-controls $(T) --load-controls --llvm-option=--bpf-symbolic-load-hints=true --out $(T)/raw/attribution/$(PERF_RUN)/symbolic-loads

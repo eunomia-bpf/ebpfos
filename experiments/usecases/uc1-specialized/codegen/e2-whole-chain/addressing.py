@@ -198,7 +198,7 @@ def folding_report(root):
                 limits='Adjacent same-register loads, all distinct-register loads and the terminal r0/EXIT subset are reported separately; the current emitter implements only the first. Distinct-register pairs have no address-liveness proof and are not counted as foldable candidates. Direct/JMP32 and JCOND recovery targets are excluded. Computed jumps and NativeSequence calls are overlapping uncertainty classes; NativeSequence payload targets, symbol strength, final relocation/range and emitted instruction handling still need the existing JIT metadata. No code is changed, and no speedup or equivalence is measured.')
 
 
-def model_controls(tree, out, *, load_controls=False):
+def model_controls(tree, out, *, load_controls=False, llvm_options=()):
     """Export source address models through the shared real-kernel AOT path."""
     from tools.aot.export import export_units, csv_rows
     from tools.aot.frames import frames
@@ -234,11 +234,23 @@ def model_controls(tree, out, *, load_controls=False):
             [str(retarget), str(native), str(lowered)],
             [str(packager), str(lowered), name, str(packaged)],
             [str(tree/'compiler/bpf-codegen'), '--source-invariants',
-             '-stack-size-section', str(packaged), '-o', str(obj)]]
+             '-stack-size-section', *('--llvm-option='+option for option in llvm_options),
+             str(packaged), '-o', str(obj)]]
         (out/(model+'.build.json')).write_text(json.dumps(commands, indent=2)+'\n')
         with (out/(model+'.build.log')).open('w') as log:
             for command in commands:
                 subprocess.run(command, check=True, stdout=log, stderr=subprocess.STDOUT)
+        if kind:
+            image = ELF(obj, machine=247)
+            _, _, section, start, size = next(row for row in image.functions() if row[1] == name)
+            insns = list(struct.iter_unpack('<BBhi', image.sections[section].data[start:start+size]))
+            assert len(insns) == 4 and insns[0][0] == 0x18 and insns[3][0] == 0x95, insns
+            address, target = insns[0][1] & 15, insns[2][1] & 15
+            assert insns[2][0] & 7 == 1 and insns[2][1] >> 4 == address, insns
+            (out/(model+'.source-registers.json')).write_text(json.dumps(dict(
+                source_address_register=address, source_result_register=target,
+                compiler_overwrite=address==target, explicit_overwrite=model.endswith('_overwrite'),
+                llvm_options=list(llvm_options)), indent=2)+'\n')
         if model.endswith('_overwrite'):
             # A controlled register-coalescing fixture exercises the JIT's
             # in-place shape. Keep the compiler's distinct-register version
@@ -328,10 +340,13 @@ def model_controls(tree, out, *, load_controls=False):
     if load_controls:
         report['load_instructions'] = load_instructions
         (out/'receipt.json').write_text(json.dumps(report, indent=2)+'\n')
-        report['register_coalescing'] = 'explicit fixture only for _overwrite; original compiler output retained separately'
+        report['register_coalescing'] = 'compiler allocation retained separately; _overwrite explicitly coalesces its controlled fixture'
+        report['source_registers'] = {name:json.loads((out/(model+'.source-registers.json')).read_text())
+            for model,name,*_ in prepared if load_kind(name) in load_types}
         (out/'receipt.json').write_text(json.dumps(report, indent=2)+'\n')
         if len(load_instructions) != 28 or any(len(lines) != 1 or
-                ('mov' if name.endswith('_overwrite') else 'lea') not in lines[0]
+                ('mov' if (report['source_registers'][name]['compiler_overwrite'] or
+                           report['source_registers'][name]['explicit_overwrite']) else 'lea') not in lines[0]
                 for name, lines in load_instructions.items()):
             raise AssertionError('symbol load shape differs; see '+str(out/'receipt.json'))
         # Link the real guest-exported bytes to a controlled symbol provider,
@@ -385,12 +400,14 @@ def main():
     parser.add_argument('--out', type=Path)
     parser.add_argument('--objects', type=Path, help='scan retained unit program.o files for address-load folds')
     parser.add_argument('--model-controls', type=Path, metavar='TREE', help='real-kernel export of source address models')
+    parser.add_argument('--llvm-option', action='append', default=[], help='forward one upstream backend option to every control')
     parser.add_argument('--load-controls', action='store_true', help='also export and execute all scalar symbol-load widths')
     args = parser.parse_args()
     if args.model_controls:
         if not args.out:
             parser.error('--model-controls requires --out')
-        model_controls(args.model_controls, args.out, load_controls=args.load_controls)
+        model_controls(args.model_controls, args.out, load_controls=args.load_controls,
+                       llvm_options=args.llvm_option)
         return
     if args.objects:
         result = folding_report(args.objects)
