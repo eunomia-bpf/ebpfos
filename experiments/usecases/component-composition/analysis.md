@@ -3143,8 +3143,25 @@ global_change            pass    0 of 18 phases executed in the other cgroup
 deferred_inconsistency   pass    15 of 18 phases witnessed execution under their own composition
 ```
 
-`global_change 0 of 18` is the load-bearing one: in no phase did a version
-execute in the cgroup it was not published into.
+`global_change 0 of 18` is **not** the load-bearing one, and this is the
+correction of 2026-11-17: that pass is vacuous on every run produced by
+`scoped.py`. `other_task_executions` is `sum(hardware_hit and
+task_matches_application is False)` (`scoped.py:460`), and the observer writes
+`task_matches_application` only when its context has `expected_task`
+(`tools/kvm_guest/observation.py:145`). `scoped.py:811` sets only
+`percpu_offset` and `comm_offset`; the one marker that would supply
+`expected_task` (`COMPOSE_TASK_CONTEXT`) is emitted by `run.py:101` and is
+neither written into any script `scoped.py` generates nor parsed by its serial
+handler (`:759-778`). The field is therefore absent on every row, `None is
+False` is false, the sum is 0, and the judge's `> 0` test (`judge.py:271`)
+can only pass. Verified on every `witness.json` under `raw/components/`:
+`task_matches_application` is `None` on all of them — 16 of 16 in 1434,
+18 of 18 in `agent-net7-20261113b`, 16 of 16 in `agent-four4-20261113`. So
+"0 of N" is a property of the harness, not evidence that no version ran
+outside its cgroup. What carries the clause instead is the publication being
+cgroup-scoped (`rt_cgroup_rule_create`, `runtime/link/image_link.c:1049`) plus
+the per-phase `cgroup` column; and if the witness comparison is wanted, the
+fix is to emit `COMPOSE_TASK_CONTEXT` and parse it on this path.
 
 ### C1's remaining criteria, checked against this boot's own outputs
 

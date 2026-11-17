@@ -186,7 +186,8 @@ For each milestone, when reached:
     not merge them:
     - on **this** four-component run (1434), re-run by CORE 2026-11-17:
       `application_restart` pass (16 of 16 phases kept the same processes),
-      `global_change` pass (0 of 16 phases ran in the other cgroup),
+      `global_change` pass (0 of 16 phases ran in the other cgroup — but that
+      pass is **vacuous** on any `scoped.py` run; see below),
       `deferred_inconsistency` pass (16 of 16 completed deferred work across
       the switch), `deferred_crossed_switch` pass (16 of 16 queued deferred
       work before the switch and completed it after), `shared_object_crosses`
@@ -214,6 +215,29 @@ For each milestone, when reached:
       show a descriptor read across two *tasks* in one cgroup and are not
       evidence of the crossing. The same hardcoded `right` is in every run
       of this family, so this qualifies the older descriptions too.
+      **`global_change` cannot fail on this harness, and "0 of 16" is not
+      evidence.** `other_task_executions` is built from the witness field
+      `task_matches_application` (`scoped.py:460`), which the observer writes
+      only when its context carries `expected_task`
+      (`tools/kvm_guest/observation.py:145`). Two things keep it out of
+      context on this path: `scoped.py:811` sets only `percpu_offset` and
+      `comm_offset`, and the marker that would supply it
+      (`COMPOSE_TASK_CONTEXT`, emitted by `run.py:101`) is not in any script
+      `scoped.py` generates, nor parsed by `scoped.py`'s serial handler
+      (`:759-778`). So the field is absent on every row, `None is False` is
+      false, the sum is 0, and the judge's test (`judge.py:271`, `> 0`) can
+      only pass. Checked on disk: `task_matches_application` is `None` on
+      16 of 16 rows of 1434, 18 of 18 of `agent-net7-20261113b`, and 16 of
+      16 of `agent-four4-20261113` — and every other `witness.json` under
+      `raw/components/` (searched all of them; none differs). What the column
+      *does* prove when populated is worth keeping in mind: it compares the
+      observed `current_task` pointer against the application's, so a version
+      executing in a worker would show as a mismatch. That comparison has
+      simply never run on these boots. The "rest of the kernel stays shared"
+      clause therefore rests on the publication being cgroup-scoped (a rule
+      published into one cgroup, `image_link.c:1049`) and on
+      `other_task_executions` being a *possible* observation, not on a
+      measured zero.
     - on the earlier six-component run `compose-pair2-20261112` (36 phases,
       6 components × 3 rounds × 2 cgroups): `only_tunables` pass (that run's
       packaged pair differs in 8 method bodies, the `ext4_*` set),
