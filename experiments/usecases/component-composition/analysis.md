@@ -7085,10 +7085,12 @@ unchanged: it names `.c` source directories, not image bytes) on that image.
 
 ### Composed cost on the current image (job 1443, 2026-11-17)
 
-The runs above were measured before the 15:23 image. Job 1443 reran the same
-method on that image (`raw/composed-perf-composed-current-20261117`,
-`composed_rc=0`, 8 alternating pairs, `--hold poll`), and the publication was
-live in this cohort: `switches.csv` reads `publish` 0.08–0.09 s and `rollback`
+The runs above were measured on earlier images. Job 1443 reran the same
+method (`raw/composed-perf-composed-current-20261117`, `composed_rc=0`, 8
+alternating pairs, `--hold poll`), and it booted **the restored full-image
+AOT**, not the 15:23 one: job 1442 relinked `inputs/aot.vmlinux` at 17:00:51
+and wrote `inputs/aot.bzImage` (6,554,624 B) at 17:01:03, and 1443 started at
+17:01:06.35, 3.3 s later. The publication was live in this cohort: `switches.csv` reads `publish` 0.08–0.09 s and `rollback`
 0.01–0.03 s per pair, and each publication receipt reads `linked_entries 4`,
 `restored_entries 4`, `returncode 0`, with the tiers `alloc_pid` trusted,
 `filemap_get_entry` verified, `inet_hash_connect` verified, `loop_add` trusted.
