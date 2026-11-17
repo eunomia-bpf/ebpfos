@@ -332,7 +332,8 @@ not one of them printed a `refcount_t` line, a `Call Trace`, or the page fault:
 | page-fault lines at `0xc0000000` | 0 |
 
 So the arm is now capable of printing the warning, and six independent boots
-did not produce it. That narrows the rate rather than the mechanism: one
+did not produce it. Eighteen more (job 1366) also produced none: **24
+level-7 boots, 24 rule publications, zero warnings and zero faults.** That narrows the rate rather than the mechanism: one
 occurrence in the earlier nine bound boots is not a "one in three" law, and a
 reproducer needs more boots or a tighter load, not a different arm. It also
 means the earlier clean boots plus these six are all consistent with a
