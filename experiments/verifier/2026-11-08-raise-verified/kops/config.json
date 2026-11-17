@@ -284,6 +284,10 @@
       886,
       887
     ],
-    "native_rebuild_required": false
+    "native_rebuild_required": false,
+    "unreachable_return_source": "11caab17a4",
+    "unreachable_return_host_job": 888,
+    "unreachable_return_host_status": "passed mixed live/null/terminal and idempotence control; existing compiler imports zero errors",
+    "unreachable_return_host_output": "raw/kops-unreachable-exit-controls-unreachable-pointer-blocks-20261117"
   }
 }

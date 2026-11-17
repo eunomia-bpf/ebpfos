@@ -4998,3 +4998,25 @@ returns from a compiled void panic forwarder into an exit with R0 uninitialized.
 These are source ABI/unreachable-exit issues, not evidence to reintroduce a
 synthetic R12 constant. Full-census and definition counts await873 and the
 measurement owner. No new verifier rule or base change is made.
+
+### 2026-11-17: register-class unreachable-return repair
+
+Question: does a terminal KOperation on one branch prevent materialization
+of an unrelated ordinary source-unreachable exit, leaving a pointer-return
+caller with unreadable R0? Current873 logs show precisely this continuation
+through the compiled panic forwarder. The existing pass excluded pointer
+results and protected entire functions. The generic relaxation protects
+actual terminal blocks and forwarder call sites, and permits null results
+for ordinary unreachable pointer-return paths. It adds no runtime check,
+changes no defined return path or source call, and keeps terminals intact.
+
+888 tests source11caab17a4 through the existing compiler-import fixture:
+the mixed live return retains the original pointer, the ordinary unreachable
+path gains null, the actual KOperation terminal remains unreachable and
+noreturn, and a second normalization is idle. The existing import cases
+finish with zero errors. Pipeline10s, actual3 GiB from8 declared,
+PSS450172928, no excess. This is host LLVM construction evidence only,
+not a new guest, runtime execution or definition admission. The subsequent
+real KVM comparison selects the entire873 R0 !read_ok register class
+automatically and runs only after the census and all class readers.
+Native035a7 and prepared inputs remain fixed until those readers finish.
