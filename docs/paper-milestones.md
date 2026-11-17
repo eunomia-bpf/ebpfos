@@ -87,7 +87,16 @@ For each milestone, when reached:
     short disk reads belong to E2; the distinction and the table are in the
     analysis.
     Measured split **two verified / two trusted** (`filemap_get_entry`,
-    `inet_hash_connect` verified; `alloc_pid`, `loop_add` trusted).
+    `inet_hash_connect` verified; `alloc_pid`, `loop_add` trusted). That
+    split is read from 1434's own 16 transaction receipts, four per
+    component, and belongs to the image it booted (`images.json`: `aot`
+    6,550,528 B / mtime 15:23:23). It is not the tree's current
+    `aot.bzImage` (6,554,624 B / 17:46:12): in that file `inputs/tiers.csv`
+    carries a replacement for `loop_add` only, marked `jit`, and none for the
+    other three, so the tiers of the 15:23 image must not be re-read from the
+    current one. (`manifest.json`'s `tier` field says `trusted` for all
+    42,395 rows in both images and is a carrier label, not a verdict; the
+    receipts are what state a placement.)
   - Composition cost: job **1443**, `raw/composed-perf-composed-current-20261117`,
     8 alternating pairs, publication live (`publish` 0.08–0.09 s, `rollback`
     0.01–0.03 s, `linked 4` / `restored 4` / `returncode 0` per receipt).
