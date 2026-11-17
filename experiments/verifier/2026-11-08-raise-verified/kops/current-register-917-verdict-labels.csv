@@ -1,0 +1,8 @@
+function,object,normal_load_status,verdict_label,first_diagnostic,measured_native_kernel,source_census,scope
+percpu_modalloc,object-0_390.o,rejected,trusted,R3 !read_ok,4e83a3af00508e09bbbed8a8ad24f9d4067a3ec0,verified-census-20261117T122029Z,common-collector selected register entry cohort; no headline definition join
+add_tracer_options,object-0_4449.o,rejected,trusted,R3 !read_ok,4e83a3af00508e09bbbed8a8ad24f9d4067a3ec0,verified-census-20261117T122029Z,common-collector selected register entry cohort; no headline definition join
+hash_cands,object-0_5942.o,rejected,trusted,R2 !read_ok,4e83a3af00508e09bbbed8a8ad24f9d4067a3ec0,verified-census-20261117T122029Z,common-collector selected register entry cohort; no headline definition join
+do_mount_setattr,object-0_18201.o,rejected,trusted,R3 !read_ok,4e83a3af00508e09bbbed8a8ad24f9d4067a3ec0,verified-census-20261117T122029Z,common-collector selected register entry cohort; no headline definition join
+verify_reserved_gdb,object-0_22561.o,rejected,trusted,R4 !read_ok,4e83a3af00508e09bbbed8a8ad24f9d4067a3ec0,verified-census-20261117T122029Z,common-collector selected register entry cohort; no headline definition join
+__ext4_sb_bread_gfp,object-0_25931.o,rejected,trusted,R5 !read_ok,4e83a3af00508e09bbbed8a8ad24f9d4067a3ec0,verified-census-20261117T122029Z,common-collector selected register entry cohort; no headline definition join
+posixtimer_get_target,object-0_31401.o,rejected,trusted,R2 !read_ok,4e83a3af00508e09bbbed8a8ad24f9d4067a3ec0,verified-census-20261117T122029Z,common-collector selected register entry cohort; no headline definition join
