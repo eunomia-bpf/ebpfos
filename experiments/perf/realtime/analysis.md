@@ -1188,3 +1188,54 @@ never a zero delay. Fresh job 1341 has a separate raw directory,
 20261117-current-image-ros2-typed-pairs. Its eventual complete/failed-arm
 result, rather than queue completion alone, determines the cohort's scope.
 The initial eight arms are retained separately, never silently replaced.
+
+
+Job 1341 completes the fresh cohort in 770 seconds, recording source
+38ef3d01ea / kernel c6acd9425e. All twenty arms have eight zero statuses,
+both controllers active and observed joint position 1.0 after the command.
+The ten pairs alternate order. All 80 per-vCPU affinity observations match
+host CPUs 0–3. The sole Native base is constant at 5,022,720 bytes /
+mtime_ns 1794885071234767836; the restored full AOT image is constant at
+6,566,912 bytes / 1794900692552075985. These compiled objects retain
+producer 1300's full manifest and predate the current source-metadata fixes;
+this is not a performance comparison of the new compiler change.
+
+| Observed ROS 2 quantity | Result | Scope |
+| --- | ---: | --- |
+| Complete loaded dataflow pairs | 10 of 10 | Twenty arms, all eight statuses zero |
+| Median paired logged maximum-loop ratio | 1.218807 | AOT / Native, ten pairs |
+| Median paired logged maximum-loop gap | +0.503734 ms | AOT minus Native, ten pairs |
+| Logged maximum-loop ratio range | 0.091378–35.812511 | Every pair retained |
+| Logged maximum-loop gap range | −49.612138 to +104.265141 ms | Every pair retained |
+| Largest logged Native / AOT loop | 65.436390 / 107.260189 ms | Population maxima, different windows |
+| Median paired PostgreSQL throughput cost | 1.066733 | Range 0.902165–1.396127 |
+| Median paired state-delivery maximum-gap ratio | 0.875 | Nine observable pairs |
+| Median paired state-delivery maximum-gap difference | −1.0 ms | Nine observable pairs |
+
+Reported state-rate observations range 764.059–992.106 Hz Native and
+901.509–989.441 Hz AOT; they are brief observer windows, not a sustained
+control-frequency guarantee. One Native frequency observer produces no rate
+or delivery gap. Its dataflow still succeeds, and that absent observation
+is retained rather than turned into a zero or silently paired. Available
+reported state-delivery maxima range 4–14 ms Native and 4–10 ms AOT. The
+controller's overrun log is thresholded: its maximum is not cyclictest's
+wake-up latency, a complete per-cycle distribution or a hard bound.
+
+Each arm retains plain host load, visible guests/processes and queue jobs,
+per-vCPU schedstat and guest CPU counters. Host load maxima range 6.62–12.12;
+summed vCPU runnable-wait exposure ranges 977.966–1,241.156 ms per captured
+window. Every guest steal fraction is zero. Independent source-contract
+check 1340 overlaps early arms; its visibility is part of the capture, not a
+reason to remove samples. The namespace may hide other host activity.
+Aggregate host exposure cannot locate a specific controller overrun inside
+a kernel path, and zero steal cannot establish exclusive host CPU time.
+No host scheduler trace, second kernel/base or PREEMPT_RT build is used.
+
+All observations are in [ros2-pairs-20261117.csv](ros2-pairs-20261117.csv) and
+[ros2-arms-20261117.csv](ros2-arms-20261117.csv). Full standard ROS outputs,
+controller logs, PostgreSQL/stress results, pinning, image/input records and
+contention captures remain under
+TREE/raw/realtime/20261117-current-image-ros2-typed-pairs. Both control
+programs now have their own ten-pair current-image cohorts. The observed
+tails still leave the approved real-time objective and kernel-path
+attribution open. The paper and benchmark definitions remain unchanged.
