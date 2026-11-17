@@ -42,3 +42,21 @@ Two limits, both outside this rule:
 
 Kernel `01ed07e03`, built into `verifier.o` (15:33); redemption needs the
 next Native image (job 922).
+
+## Why 246 of the 392 `mem_or_null` rows stay refused
+
+`use_source_invariant` matches a decl-tag coordinate against the **failing
+instruction's** `line_col`, and the emitter
+(`tools/componentizer/whole_kernel/bpf_codegen.cpp:269`) writes
+`(line << 10) | (col & 1023)` for each source use it can place. Two gaps
+follow, both measured in this census:
+
+- 17 rows fail at a use whose `getDebugLoc()` has no line, so the emitter
+  returns early and the coordinate 0 is never listed. `cap_inode_getsecurity`
+  is one: the load is a stack reload at `commoncap.c:0`.
+- The rest fail at an instruction that is not the source use the tag names -
+  the pointer was spilled and reloaded, and the reload's line differs from
+  the tagged one.
+
+So option B's own coordinate is correct; the coverage limit is in which
+instruction carries the debug location, on the compiler side.
