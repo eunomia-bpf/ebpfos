@@ -214,8 +214,18 @@ def _run(args):
         temporary.replace(receipt_path)
         return label, folder, rc, log_name
 
-    while not (capacity := guest_capacity(args.memory_mib)):
+    # A job whose budget cannot hold one guest never leaves this loop: the
+    # queue passes its declared memory budget as RLIMIT_AS, and capacity
+    # subtracts the 4 GiB host reserve above. Two class readers sat here
+    # 86 and 64 minutes with no guest started (2026-11-17, 8 GiB jobs with
+    # 6,144 MiB guests => floor(6 GiB / 6.5 GiB) == 0). Report it instead.
+    if not (capacity := guest_capacity(args.memory_mib)):
+        raise RuntimeError('no guest fits this job\'s budget: guest %d MiB needs %d MiB '
+                           'plus the host reserve; raise the job memory budget'
+                           % (args.memory_mib, args.memory_mib+512))
+    while not capacity:
         time.sleep(1)
+        capacity = guest_capacity(args.memory_mib)
     workers = min(getattr(args, 'jobs', 1) or capacity, capacity)
     print('export batch workers:', workers, flush=True)
     executor = ThreadPoolExecutor(max_workers=workers)
