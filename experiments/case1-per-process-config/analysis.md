@@ -87,6 +87,23 @@ upstream verifier, with `load_error` 0 and `target_binding.error` 0, and
 rule was retired at the end of each boot (`restored_entries` 1), so no boot
 left a bound body behind for the next.
 
+## Application integration: the dataflow, with and without the rule
+
+Both arms run the same ROS 2 dataflow; only the controller manager's rule
+differs. Both complete.
+
+| arm | rule published | startup statuses | controllers | joints observed | joint-state rate (Hz) | max loop overrun (ms) |
+|---|---|---|---|---|---|---|
+| machine-off | none | all 0 | both active | 0.0 | 834.3, 878.2 | 3.20 |
+| process-on | `cap_mmap_addr`, value 0 | all 0 | both active | 1.0 | 893.6, 585.6 | 4.61 |
+
+The bound arm's receipt in its own boot: `linked_entries 1`,
+`restored_entries 1`, `publication_error 0`, `restoration_error 0`,
+`published: true, restored: true`. The two runs command different positions
+(0.0 and 1.0) and both observe what they commanded, which is what the stage
+checks; the rates and overruns are single boots each and are reported as such,
+not as a cost comparison.
+
 ## Application integration: the dataflow exposed a kernel defect
 
 The machine arm's dataflow runs on the image unchanged:
@@ -95,7 +112,18 @@ records every startup status 0, both controllers `active`, `/joint_states`
 at 834 and 878 Hz, `max_logged_overrun_loop_ms` 3.20 and the commanded
 position observed. So the dataflow itself is sound on this image.
 
-The bound arm does not complete, and it fails in two different ways.
+The bound arm's shutdown used to hang and no longer does: `image-link` under
+`--process-tree` gave the workload no way to receive the script's SIGINT,
+because the workload runs behind the loader and the loader ignored the signal.
+Fixed in the loader (`e45efacd66`) by forwarding SIGINT/SIGTERM/SIGHUP/SIGQUIT
+to the forked workload. With the fix the bound boot completes in 49 s
+(previously the collector's 240 s timeout), and the rule's receipt is in the
+boot: `linked_entries 1`, `restored_entries 1`, `publication_error 0`,
+`restoration_error 0`, `published: true, restored: true`.
+
+The bound arm therefore measures now, and the measurement is in the table
+below. It failed two ways before the fix, and one of those failures was ours,
+not the kernel's.
 
 First, an intermittent kernel fault: in one boot `ros2_control_node` under the
 rule oopsed on its first file creation (`ramfs_mknod` → `__d_instantiate` →
