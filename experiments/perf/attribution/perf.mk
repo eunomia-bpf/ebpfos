@@ -285,5 +285,8 @@ perf-ros2-stage:
 	find $(ROS_APT)/archives -maxdepth 1 -name '*.deb' -print0 | xargs -0 -n1 -P$(JOBS) sh -c 'dpkg-deb -x "$$1" /workspaces/store/apps/static' sh
 
 .PHONY: perf-process-rule-control
+.PHONY: perf-operation-storage-control
+perf-operation-storage-control:
+	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q runtime/tests/test_component_version.py::test_cgroup_targets_keep_each_programs_actual_provider
 perf-process-rule-control:
 	EBPFOS_IMAGE_LINK_TREE=$(T) PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q --guest --kernel-image=$(T)/inputs/native.bzImage --guest-results=$(T)/raw/attribution/$(PERF_RUN)/process-rule runtime/tests/test_kernel_rule_kvm.py::test_process_scope_program
