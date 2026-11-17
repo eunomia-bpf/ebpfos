@@ -937,6 +937,8 @@ exit "$status"
             peer = shlex.quote(a.switch_probe_peer_file)
             peer_prepare = f"$bb printf '%s\\n' 'case4-independent-filesystem-value' > {peer}\n"
             probe_command += ' '+peer
+            if a.switch_probe_peer_same_filesystem:
+                probe_command += ' same-filesystem'
         probe_start = peer_prepare+(f'$bb sh -c {shlex.quote(probe_command)} '
                        '> /output/file-choices.stdout 2> /dev/console &\n'
                        'probe=$!\nfor attempt in $($bb seq 1 6000); do\n'
@@ -1137,6 +1139,8 @@ def main():
     p.add_argument('--run', required=True)
     p.add_argument('--switch-probe-file', help='observe old and selected handles across withdrawal, in the server cgroup')
     p.add_argument('--switch-probe-peer-file', help='also byte-check a different-filesystem file from the same process')
+    p.add_argument('--switch-probe-peer-same-filesystem', action='store_true',
+                   help='expect a distinct peer inode to inherit the same matching object-creation view')
     p.add_argument('--switch-objects', action='store_true',
                    help='select at object creation while leaving the task view unselected')
     p.add_argument('--switch-process-tree', action='store_true',

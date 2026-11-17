@@ -4,6 +4,7 @@
 #include <assert.h>
 #include <fcntl.h>
 #include <stdio.h>
+#include <stdbool.h>
 #include <string.h>
 #include <sys/ioctl.h>
 #include <sys/vfs.h>
@@ -44,7 +45,8 @@ static void transfer(int fd, const char *phase, const char *handle,
 }
 int main(int argc,char **argv)
 {
- assert(argc==3 || argc==4);prefix=argv[2];
+ bool same=argc==5 && !strcmp(argv[4],"same-filesystem");
+ assert(argc==3 || argc==4 || same);prefix=argv[2];
  char output[4096];snprintf(output,sizeof(output),"%s.csv",prefix);
  observations=fopen(output,"w");assert(observations);
  fputs("phase,handle,file,inode,table,splice_read,bound_operations\n",observations);
@@ -53,17 +55,23 @@ int main(int argc,char **argv)
  extent=read(old,expected,sizeof(expected));assert(extent>0);
  struct handle_snapshot baseline=observe(old,"before","old");assert(!baseline.bound_operations);
  int peer_old=-1,peer_active=-1;char peer_bytes[4096];ssize_t peer_length=0;
- struct handle_snapshot peer_baseline={0};
- if(argc==4) {
+ struct handle_snapshot peer_baseline={0},peer_published={0};
+ const char *peer_old_label=same?"same-filesystem-old":"other-filesystem-old";
+ const char *peer_new_label=same?"same-filesystem-new":"other-filesystem-new";
+ const char *peer_retained_label=same?"same-filesystem-retained":"other-filesystem-retained";
+ const char *peer_fresh_label=same?"same-filesystem-fresh":"other-filesystem-fresh";
+ if(argc>=4) {
   peer_old=open(argv[3],O_RDONLY);assert(peer_old>=0);
   peer_length=read(peer_old,peer_bytes,sizeof(peer_bytes));assert(peer_length>0);
   struct statfs selected_fs,peer_fs;
   assert(!fstatfs(old,&selected_fs) && !fstatfs(peer_old,&peer_fs));
-  assert(selected_fs.f_type!=peer_fs.f_type);
+  assert((selected_fs.f_type==peer_fs.f_type)==same);
   fprintf(stderr,"FILE_CHOICE_FILESYSTEMS selected=%lx peer=%lx\n",
       (unsigned long)selected_fs.f_type,(unsigned long)peer_fs.f_type);
-  peer_baseline=observe(peer_old,"before","other-filesystem-old");
-  assert(!peer_baseline.bound_operations && peer_baseline.splice_read!=baseline.splice_read);
+  peer_baseline=observe(peer_old,"before",peer_old_label);
+  assert(!peer_baseline.bound_operations);
+  assert((peer_baseline.splice_read==baseline.splice_read)==same);
+  assert(peer_baseline.inode!=baseline.inode);
  }
  marker("ready",0);marker("published",1);
  int selected=open(argv[1],O_RDONLY);assert(selected>=0);
@@ -73,13 +81,19 @@ int main(int argc,char **argv)
  assert(active.bound_operations && !peer.bound_operations);
  assert(active.splice_read!=baseline.splice_read && peer.splice_read==baseline.splice_read);
  transfer(old,"published","old",expected,extent);transfer(selected,"published","selected",expected,extent);
- if(argc==4) {
+ if(argc>=4) {
   peer_active=open(argv[3],O_RDONLY);assert(peer_active>=0);
-  struct handle_snapshot other=observe(peer_active,"published","other-filesystem-new");
+  if(same) {
+   struct handle_snapshot old_peer=observe(peer_old,"published",peer_old_label);
+   assert(!old_peer.bound_operations && old_peer.splice_read==peer_baseline.splice_read);
+  }
+  struct handle_snapshot other=observe(peer_active,"published",peer_new_label);
   assert(other.inode==peer_baseline.inode && other.handle!=peer_baseline.handle);
-  assert(!other.bound_operations && other.splice_read==peer_baseline.splice_read);
-  transfer(peer_old,"published","other-filesystem-old",peer_bytes,peer_length);
-  transfer(peer_active,"published","other-filesystem-new",peer_bytes,peer_length);
+  assert(other.bound_operations==same);
+  assert(other.splice_read==(same?active.splice_read:peer_baseline.splice_read));
+  peer_published=other;
+  transfer(peer_old,"published",peer_old_label,peer_bytes,peer_length);
+  transfer(peer_active,"published",peer_new_label,peer_bytes,peer_length);
  }
  marker("observed",0);marker("withdrawn",1);
  struct handle_snapshot retained=observe(selected,"withdrawn","selected");
@@ -89,14 +103,21 @@ int main(int argc,char **argv)
  assert(!restored.bound_operations && restored.splice_read==baseline.splice_read);
  transfer(old,"withdrawn","old",expected,extent);transfer(selected,"withdrawn","selected",expected,extent);
  transfer(fresh,"withdrawn","fresh",expected,extent);
- if(argc==4) {
-  struct handle_snapshot other=observe(peer_active,"withdrawn","other-filesystem-retained");
-  assert(!other.bound_operations && other.splice_read==peer_baseline.splice_read);
+ if(argc>=4) {
+  if(same) {
+   struct handle_snapshot old_peer=observe(peer_old,"withdrawn",peer_old_label);
+   assert(!old_peer.bound_operations && old_peer.splice_read==peer_baseline.splice_read);
+   transfer(peer_old,"withdrawn",peer_old_label,peer_bytes,peer_length);
+  }
+  struct handle_snapshot other=observe(peer_active,"withdrawn",peer_retained_label);
+  assert(other.bound_operations==same);
+  assert(other.operations_table==peer_published.operations_table &&
+         other.splice_read==peer_published.splice_read);
   int peer_fresh=open(argv[3],O_RDONLY);assert(peer_fresh>=0);
-  other=observe(peer_fresh,"withdrawn","other-filesystem-fresh");
+  other=observe(peer_fresh,"withdrawn",peer_fresh_label);
   assert(!other.bound_operations && other.splice_read==peer_baseline.splice_read);
-  transfer(peer_active,"withdrawn","other-filesystem-retained",peer_bytes,peer_length);
-  transfer(peer_fresh,"withdrawn","other-filesystem-fresh",peer_bytes,peer_length);
+  transfer(peer_active,"withdrawn",peer_retained_label,peer_bytes,peer_length);
+  transfer(peer_fresh,"withdrawn",peer_fresh_label,peer_bytes,peer_length);
   close(peer_fresh);close(peer_active);close(peer_old);
  }
  close(fresh);close(selected);close(old);close(control);fclose(observations);marker("done",0);

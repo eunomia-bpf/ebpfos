@@ -417,7 +417,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Exercise module arguments.bpf controls; entry points `module_arguments`. | [module_arguments.bpf.c](../runtime/tests/module_arguments.bpf.c) |
 | Exercise module arguments check controls; entry points `report`, `check`, `save_log`. | [module_arguments_check.c](../runtime/tests/module_arguments_check.c) |
 | Load actual objects; execute only the explicitly requested fixture objects. | [native_call_check.c](../runtime/tests/native_call_check.c) |
-| Observe retained and selected real-file handles and splice output across withdrawal; control-plane fixture only. | [file_choice_probe.c](../runtime/tests/file_choice_probe.c) |
+| Observe retained and selected real-file handles and splice output across withdrawal. The optional distinct-inode, same-filesystem peer tests matching object-creation view inheritance and old/retained/fresh handles; the original different-filesystem control remains. This control-plane fixture does not select arbitrary pathnames or individual application requests. | [file_choice_probe.c](../runtime/tests/file_choice_probe.c) |
 | Process-tree rule control with main/thread syscall results, an unselected peer and withdrawal; staged Native body, not compiled execution. | [process_rule_check.c](../runtime/tests/process_rule_check.c) |
 | Exercise native call entry controls, exact-width unaligned compare-exchanges through scalar native allocation results, and variable native-frame stack accesses with an ordinary BPF comparison. | [native_call_entry.c](../runtime/tests/native_call_entry.c) |
 | Ordinary native entries: BTF is retained, but none is registered as a kfunc. | [native_call_fixture.c](../runtime/tests/native_call_fixture.c) |
