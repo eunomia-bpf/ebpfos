@@ -153,6 +153,11 @@ ARMS = {
     # warning that precedes the oops prints its own stack.
     'process-on-loud': dict(bind='process', machine=None, loglevel=True),
     'machine-off-loud': dict(bind=None, machine=None, loglevel=True),
+    # The debug arm's reading, without a debug check: panic_on_warn is a
+    # writable sysctl, so this arm proves that a warning ends the boot while
+    # the machine-value arm only logs the same one. The bound form folds the
+    # same switch into one process's body.
+    'panic-on-warn': dict(bind=None, machine=None, panic_on_warn=1),
 }
 
 SETUP = '\n'.join([
@@ -211,6 +216,9 @@ def launch(arm):
     worker = '/workload-' + kind
     setting = ('' if machine is None else
                'echo ' + str(machine) + ' > /proc/sys/vm/mmap_min_addr\n')
+    if ARMS[arm].get('panic_on_warn') is not None:
+        setting += ('echo ' + str(ARMS[arm]['panic_on_warn']) +
+                    ' > /proc/sys/kernel/panic_on_warn\n')
     # Every arm records what the kernel reports, so a reader never has to
     # infer the machine value from the arm's name.
     readback = '/bin/busybox cat /proc/sys/vm/mmap_min_addr > /output/mmap-min-addr\n'
