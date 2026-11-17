@@ -319,6 +319,10 @@ def application(tree, raw, arms):
         # The dataflow's own settings, from its config: the vCPUs it pins and
         # the warm-up it stages. Only the manager's binding differs here.
         settings = json.loads((ROOT/'experiments/perf/realtime/config.json').read_text())
+        # A rule adds a published body to one node's calls; the dataflow's own
+        # 90 s deadline is kept for the machine arm and raised for the bound one
+        # so a slow first start reports its log instead of being cut off.
+        settings['timeout_seconds'] = 90 if not bind else 240
         metrics = realtime.collect_ros2(tree, applications, folder, 'native', settings,
                                         bind=bind)
         receipt = folder/'run'/'case1'/'publication.json.gz'

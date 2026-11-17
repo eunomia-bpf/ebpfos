@@ -373,7 +373,8 @@ echo $? > /output/stress.rc
         script = script.replace(' echo CASE_REALTIME_START', load+'\n echo CASE_REALTIME_START')
         script = script.replace(' echo CASE_REALTIME_END', end+'\n echo CASE_REALTIME_END')
     script = script.replace('@MANAGER@', manager)
-    execute(tree, output, image, config, 2, files, script, timeout_seconds=90,
+    execute(tree, output, image, config, 2, files, script,
+            timeout_seconds=config.get('timeout_seconds', 90),
             host_scheduler_trace=host_scheduler_trace)
     metrics = ros2_metrics(output, image)
     metrics['contention'] = json.loads((output/'contention.json').read_text())
