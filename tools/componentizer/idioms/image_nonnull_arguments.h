@@ -444,8 +444,11 @@ inline bool nonnullCondition(llvm::Value *value, llvm::Value *condition, bool tr
 }
 // Read the actual source branch edges, including earlier NULL comparisons
 // and conjunctions. Optimization attributes and assumptions are not inputs.
+inline bool nonzeroIncomingEdge(llvm::Value *value, llvm::BasicBlock &from,
+                                llvm::BasicBlock &to);
 inline bool sourceNonnullByBranch(llvm::Value *value, llvm::Instruction &site,
-                                  llvm::DominatorTree &dominance) {
+                                  llvm::DominatorTree &dominance,
+                                  llvm::SmallPtrSetImpl<llvm::Value *> *incomingPath=nullptr) {
   using namespace llvm;
   for (auto *node = dominance.getNode(site.getParent()); node; node = node->getIDom()) {
     BasicBlock *block = node->getBlock();
@@ -457,7 +460,22 @@ inline bool sourceNonnullByBranch(llvm::Value *value, llvm::Instruction &site,
       if (nonnullCondition(value,branch->getCondition(),edge == 0,active)) return true;
     }
   }
-  return false;
+  // Loop rotation checks incoming pointers on the preheader/backedge, then
+  // merges them into a PHI. No single edge dominates the body on every
+  // iteration, but each actual incoming value still has its source check.
+  auto *phi=dyn_cast<PHINode>(value);
+  if(!phi || !phi->getNumIncomingValues() || !dominance.dominates(phi,&site))return false;
+  SmallPtrSet<Value *,16> localPath;
+  auto &path=incomingPath ? *incomingPath:localPath;
+  if(!path.insert(value).second)return false;
+  auto leave=make_scope_exit([&]{path.erase(value);});
+  for(unsigned i=0;i<phi->getNumIncomingValues();++i) {
+    Value *input=phi->getIncomingValue(i);
+    BasicBlock *from=phi->getIncomingBlock(i);
+    if(!nonzeroIncomingEdge(input,*from,*phi->getParent()) &&
+       !sourceNonnullByBranch(input,*from->getTerminator(),dominance,&path))return false;
+  }
+  return true;
 }
 inline bool nonzeroIncomingEdge(llvm::Value *value, llvm::BasicBlock &from,
                                 llvm::BasicBlock &to) {
