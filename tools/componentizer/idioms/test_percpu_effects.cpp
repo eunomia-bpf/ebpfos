@@ -335,7 +335,8 @@ int main() {
   }
   // Source read-only assembly does not invalidate an unrelated loaded value;
   // a source memory clobber still acts as the original compiler barrier.
-  for(bool barrier:{false,true}) {
+  for(unsigned mode=0;mode<3;++mode) {
+    bool barrier=mode==1;
     LLVMContext c;Module m("CPU source read effects",c);
     m.setDataLayout("e-p:64:64-i64:64-n8:16:32:64-S128");
     IRBuilder<> b(c);
@@ -352,7 +353,7 @@ int main() {
     auto *first=b.CreateLoad(b.getInt64Ty(),f->getArg(0));
     auto *read=x86_effects::cpuNativeRead(b,source,64,barrier);expect(read);
     auto *last=b.CreateLoad(b.getInt64Ty(),f->getArg(0));
-    b.CreateRet(b.CreateAdd(read,b.CreateAdd(first,last)));
+    b.CreateRet(b.CreateAdd(mode==2 ? b.getInt64(0):read,b.CreateAdd(first,last)));
     PassBuilder passes;LoopAnalysisManager loops;FunctionAnalysisManager functions;
     CGSCCAnalysisManager calls;ModuleAnalysisManager modules;
     passes.registerLoopAnalyses(loops);passes.registerFunctionAnalyses(functions);
