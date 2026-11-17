@@ -37,9 +37,7 @@ no previously verified program ever took that branch. A row that goes from
 verified to refused therefore changed for another reason; the re-lower's new
 object bytes are the only candidate observed.
 
-## batches 000-015 (16 of 17), measured 17:21 UTC
-
-Batch 016 is still being written; the totals below skip it.
+## all batches 000-016 (17 of 17), census complete, 17:24 UTC
 
 | batch | verified | previous | delta |
 |---|---:|---:|---:|
@@ -59,12 +57,17 @@ Batch 016 is still being written; the totals below skip it.
 | 013 | 1,089 | 897 | +192 |
 | 014 | 844 | 702 | +142 |
 | 015 | 1,119 | 1,018 | +101 |
-| **total** | **19,427** | **16,552** | **+2,875** |
+| 016 | 340 | 287 | +53 |
+| **total** | **19,767** | **16,839** | **+2,928** |
 
 Batch 010 also shows where part of the delta comes from that is *not* a fix:
 `load_infrastructure` fell 245 -> 0 (135 of those rows verify, 98 are
 rejected for their own reason, 11 incomplete), because the load timeout that
 produced them did not recur.
+
+**Census 917 is complete: 31,693 rows, 19,767 verified (62.4%), 10,037
+rejected, 1,045 budget, 842 incomplete, 2 load_infrastructure.** Every batch
+wrote exactly its planned rows (batch 016: 503 planned, 503 written).
 
 **The S64_MIN family grew in these batches** (63 vs 59, 87 vs 80, 85 vs 76,
 ...), so the two runs' compiler state differs: the 11:07 re-lower rebuilt
