@@ -156,6 +156,8 @@ struct stored *made_joined(unsigned n, unsigned choose) {
         assert any(row['function']==name and row['maximum']=='32' and
                    row['evidence']=='source_branch' for row in bounds), (name, bounds)
     assert all(row['read_promotion']=='0' for row in bounds), bounds
+    assert sum(row['function']=='made_joined' and row['evidence']=='source_branch'
+               for row in bounds)==1, bounds
     fields = list(csv.DictReader((out/'bounds.tsv.fields.tsv').open(), delimiter='\t'))
     assert fields and all(row['writer_graph_closed']=='0' and
                           row['read_promotion']=='0' for row in fields), fields

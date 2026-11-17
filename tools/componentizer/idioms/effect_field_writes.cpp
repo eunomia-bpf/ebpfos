@@ -1607,6 +1607,7 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
             auto field=storedField(image,binding.root,binding.offset,bytes,active,false);
             if (!field)openWriter(true,function.getName(),std::to_string(site),"partial_or_unbound_scalar_field");
             else {
+              if(!counted.emplace(field->root,field->offset).second)continue;
               if(stack)effects<<function.getName()<<'\t'<<site<<"\tstack_construction_write\t"
                   <<field->root<<'\t'<<field->offset<<'\t'<<bytes<<"\t1\t1\t0\n";
               if(!decodedAtomic.empty())effects<<function.getName()<<'\t'<<site<<'\t'
