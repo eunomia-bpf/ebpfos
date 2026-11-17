@@ -1059,6 +1059,24 @@ def discover_switch_components(a):
                           source=a.switch_source, publication='pending')))
 
 
+def prepare_switch_component(a):
+    """Compile discovered operations closures with the existing packager."""
+    from runtime.link.components import Components
+    from runtime.link.image_source import compile_components
+    from tools import toolchain
+    catalog = Components.open(a.switch_catalog)
+    selected = Components({**catalog.catalog, 'components': catalog.list(kind='operations')})
+    out = a.tree/'raw/usecase-applications'/a.run/'component'
+    compiler = a.tree/'compiler'
+    image = a.tree/'inputs'/(a.image+'.vmlinux')
+    compile_components(selected, None, out, units=a.tree/'units/compilation.json',
+                       linker=compiler/'linker', driver=compiler/'driver',
+                       codegen=compiler/'bpf-codegen',
+                       packager=toolchain.path('test-component_link-native_component'),
+                       native_image=image, environment={'EBPFOS_TYPE_BTF': str(image)})
+    print(json.dumps(dict(package=str(out/'files.json'), publication='pending')))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument('--tree', type=Path, required=True)
@@ -1074,6 +1092,8 @@ def main():
                    help='restrict publication to the selected server master process and descendants')
     p.add_argument('--switch-source', default='/mm/shmem.c',
                    help='source selection for the existing operations component discovery')
+    p.add_argument('--switch-catalog', type=Path,
+                   help='current discovery catalog for operations component preparation')
     p.add_argument('--switch-package', type=Path,
                    help='existing prepared package for the mid-run loader; omit for a co-run control')
     p.add_argument('--switch-application', choices=('nginx', 'redis', 'database'), default='nginx')
@@ -1093,10 +1113,13 @@ def main():
     p.add_argument('--duration', type=int, default=60)
     p.add_argument('--read-ahead-kb', type=int,
                    help='existing device readahead control, applied before files open')
-    p.add_argument('action', nargs='?', choices=('prepare', 'prepare-switches', 'switch-discover', 'switch-prepare', 'switch-run', 'measure', 'witness', 'summarize'), default='measure')
+    p.add_argument('action', nargs='?', choices=('prepare', 'prepare-switches', 'switch-discover', 'switch-component', 'switch-prepare', 'switch-run', 'measure', 'witness', 'summarize'), default='measure')
     a = p.parse_args()
     if a.action == 'switch-discover':
         discover_switch_components(a)
+        return
+    if a.action == 'switch-component':
+        prepare_switch_component(a)
         return
     if a.action in ('switch-prepare', 'switch-run'):
         switch_workload(a, execute=a.action == 'switch-run')
