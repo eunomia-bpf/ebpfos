@@ -7083,7 +7083,7 @@ loads (`futex_unlock_pi`, `bpf_ebpfos_x86_wbnoinvd`, both retained native).
 Job 1302 re-ran the same pair (`pair-four-refresh-20261116/pair.json`,
 unchanged: it names `.c` source directories, not image bytes) on that image.
 
-### Composed cost on the current image (job 1443, 2026-11-17)
+### Composed cost on the restored full image (job 1443, 2026-11-17)
 
 The runs above were measured on earlier images. Job 1443 reran the same
 method (`raw/composed-perf-composed-current-20261117`, `composed_rc=0`, 8
