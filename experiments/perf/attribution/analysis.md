@@ -2598,3 +2598,77 @@ mutable-field read permission. No new normal-verifier outcome, live
 publication or performance gain follows. Isolation configuration costs stay
 fork 1.135946, exec 1.150825 and key-value 1.046170 times Native from the
 prior ten-pair cohort. The valid specialization threshold remains open.
+
+
+### Explicit initializer padding and retained unresolved spans, November 17
+
+Question: are explicit padding bytes in matched global objects incorrectly
+polluting scalar-field initialization obligations? The same writer inventory
+recurses through LLVM global initializers, including explicit [N x i8] padding.
+Its prior storedField lookup treated a byte in padding as an unresolved scalar
+field, even when the complete original object layout was already matched.
+
+Source 35a02e7c72 extends the existing host node's stored record to physical
+alignment eight and adds a seed initializer with value seven and four explicit
+padding bytes. Baseline job 1368 fails as expected in 26 seconds: all four bytes
+are counted as partial_or_unbound_scalar_initializer. Requested 12efda5dfc
+predates rebase; the pipeline explicitly records actual 35a02e7c72. No actual
+frontend stage or guest runs in this baseline. Actual source identities stay
+separate from requested identities.
+
+Source 29f6df3729 reuses writtenObjectFields, the SAME complete object-write
+partition used for bulk writes. When storedField fails and the partition
+succeeds with an empty field set, the initializer span names only padding.
+It is retained as padding_initializer in writer-effects.tsv, supplies no
+scalar value, and no longer adds an unresolved scalar-field entry. Partial
+fields still overlap a field; union/bitfield or unknown extents still leave
+unresolved obligations. No new compiler admission, verifier or runtime check,
+source instruction change, field permission, BTF rewrite or duplicate layout
+walker is introduced.
+
+Job 1369 fails its negative fixture expectation in 26 seconds, before actual
+inputs: the union global already has unbound_initializer_type, earlier than
+the expected partial-scalar stage. That unresolved result remains unchanged.
+Source e87c1ee796 makes the test assert that actual earlier result; bitfields
+still assert partial_or_unbound_scalar_initializer. The positive record keeps
+its exact seven initializer and four padding-byte effects. Final job 1370
+passes the existing 21 pointer and seven constructor cases plus padding and
+union/bitfield negatives in two seconds, then both actual frontend diagnostics
+in one second. All graphs remain open and read promotions remain zero.
+
+The actual inputs are the same shared Native frontend captures as job 1365,
+kernel/pid.preopt.bc and kernel/pid_namespace.preopt.bc, analyzed using
+always-inline,function(mem2reg) against the same Native BTF. The checkout's
+kernel is now CORE's 3f43929d1d; these host diagnostics perform no kernel/base
+build or guest boot, and do not relabel retained Native inputs as new builds.
+The actual kernel/pid unit's unknown scalar spans fall from 151 to 15, with
+136 explicit padding bytes retained as 136 effect rows. Its unknown writer
+count stays 242. The other unit stays at 144 unknown writers and one unknown
+scalar span. The level initializer stays zero and its constructor's guarded
+maximum stays 32. Both writer_graph_closed and read_promotion remain zero.
+These are diagnostic obligation categories, not the six coverage numbers.
+
+Source d4b2e8a7e4 additionally retains the object BTF ID, byte offset and width
+of each remaining unresolved scalar initializer in the existing effects table,
+without changing its unresolved result. Job 1375 passes the same controls and
+the coordinate/phase assertion in 25 seconds, then actual inputs in two seconds.
+All 15 remaining process-unit entries have coordinates: ten in init_pid_ns,
+four in pid_table_root and one in pidmap_lock. Their unresolved and phase
+obligations remain explicit. No unknown category is dropped merely because
+it seems unrelated to namespace.level.
+
+[initializer-padding-20261117.csv](initializer-padding-20261117.csv) records the
+six before/after field summaries. Raw is under TREE/raw/attribution with
+20261117-padding-baseline, padding-partition, padding-negative-results and
+padding-coordinates (each with its 20261117- prefix). Failed attempts and
+queue receipts remain. No new host test node, image writer, guest or full
+export is used. Prior KVM proofs retain their recorded source scope.
+
+Conclusion: explicit padding no longer invents scalar-field uncertainty;
+ambiguous initializer and all writer/alias/lifetime obligations remain open.
+This does not establish the mutable namespace invariant or repair changed
+alloc_pid's prior fp0 stack refusal. No new normal-verifier, transaction or
+performance result follows. Isolation configuration costs stay fork 1.135946,
+exec 1.150825 and key-value 1.046170 times Native from the prior ten-pair
+cohort. Positive valid specialization still has to exceed its own Native
+threshold. Paper, story, design, benchmark and coverage definitions are fixed.
