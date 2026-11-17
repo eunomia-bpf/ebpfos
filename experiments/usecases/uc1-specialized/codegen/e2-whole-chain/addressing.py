@@ -63,7 +63,7 @@ def counts(path, functions):
         relative = 0
         for line in text.splitlines():
             head, colon, body = line.partition(':')
-            if not colon or not re.fullmatch(r'[0-9a-f]{8,16}', head.strip()):
+            if not colon or not re.fullmatch(r'[0-9a-f]{1,16}', head.strip()):
                 continue
             rows += 1
             absolute += body.count('movabs')
