@@ -42,3 +42,14 @@ different repairs:
   the word kept as a distinct register.
 
 No repair is in this table; it is the split that decides which one to write.
+
+## Why skipping offset tracking is safe (fix 4)
+
+An untrusted pointer's loads are already probe reads. In `check_mem_access`
+the address-word/untrusted branch sets `insn_aux_data[insn_idx].probe_load`
+when the offset is not a linked-image constant (verifier.c:10145), and
+`fixups.c:970` turns that instruction into `BPF_PROBE_MEM`, whose faulting
+access yields zero. So an untracked offset cannot make the load read a
+different object: the JIT's fault fixup is the guard. Trusted pointers keep
+their `check_reg_sane_offset_scalar`/`_ptr` checks unchanged, and a write
+through an untrusted pointer stays a plain store, exactly as Native's was.
