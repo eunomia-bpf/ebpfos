@@ -72,7 +72,7 @@ def plans(tree, count, loads=None, tier=None):
     return result
 
 
-def launch(rounds, kept, many=0):
+def launch(rounds, kept, many=0, idle=0):
     """Load plans alone, then several in one loader, then `many` in one loader.
 
     A single loader over `many` plans is the shape the whole-image transaction
@@ -92,6 +92,15 @@ def launch(rounds, kept, many=0):
             'snap() { echo "== $1" >> /output/meminfo.txt; ' + MEMINFO + ' >> /output/meminfo.txt; '
             '  /bin/busybox cp /proc/vmallocinfo /output/vmallocinfo-$1.txt; }',
             'snap before']
+    if idle:
+        # A guest that loads nothing: growth here is the kernel's own, and a
+        # flat line here means every byte the rounds add belongs to a load.
+        body.append('( while :; do echo "slab $(/bin/busybox date +%s) '
+                    "$(/bin/busybox awk '/^SUnreclaim/ {u=$2} /^MemFree/ {f=$2} END {print u, f}' /proc/meminfo)"
+                    '" >> /output/samples.txt; /bin/busybox sleep 2; done ) &')
+        body.append('sampler=$!')
+        body.append(f'/bin/busybox sleep {idle}')
+        body.append('snap after-idle; /bin/busybox kill $sampler')
     for index in range(rounds):
         body.append(f'/cand/image-link --result /output/st-{index}.json --cgroup /sys/fs/cgroup/a '
                     f'/cand/plan-{index}.tsv -- /bin/busybox true > /output/link-{index}.out 2>&1')
@@ -121,6 +130,8 @@ def main():
     parser.add_argument('--timeout', type=int, default=900)
     parser.add_argument('--loads', type=Path,
                         help='a prior raw run/link.out whose loaded rows order the plans by JIT length')
+    parser.add_argument('--idle', type=int, default=0,
+                        help='seconds sampled with no loader running, before the rounds')
     parser.add_argument('--many', type=int, default=0,
                         help='plans one final loader loads, sampled while it runs')
     parser.add_argument('--plan', type=Path,
@@ -138,25 +149,32 @@ def main():
         loads = (gzip.decompress(raw_loads) if raw_loads[:2] == b'\x1f\x8b' else raw_loads).decode()
     if not loads:
         (raw/'order.txt').write_text('export order\n')
+    rounds = args.objects
     chosen = plans(tree, args.objects, loads, args.tier)
     files = {'cand/image-link': args.image_link}
     if args.plan:
         # The transaction's own plan, verbatim: every entry of the batch, with
         # the object and frame file each line names. Nothing is filtered, so
-        # what the loader does here is what the live batch does.
+        # what the loader does with these lines is what the live batch does.
+        # `--objects N` takes the plan's first N lines as the rounds, so each
+        # entry's cost is measured with one loader holding only that entry.
         known = json.loads((tree/'inputs/prepared/export/files.json').read_text())
         lines = args.plan.read_text().splitlines()
         (raw/'plan-full.tsv').write_text('\n'.join(lines)+'\n')
         files['cand/plan-full.tsv'] = raw/'plan-full.tsv'
         for line in lines:
-            fields = line.split('\t')
-            for name in (fields[0], fields[4]):
+            for name in (line.split('\t')[0], line.split('\t')[4]):
                 if name != '-' and name in known:
                     files['cand/'+name] = known[name]
         if args.many:
-            (raw/'many.tsv').write_text('\n'.join(lines)+'\n')
+            (raw/'many.tsv').write_text('\n'.join(lines[:args.objects or None])+'\n')
             files['cand/many.tsv'] = raw/'many.tsv'
         chosen = []
+        for line in lines[:args.objects or None]:
+            fields = line.split('\t')
+            chosen.append((line, {n: known[n] for n in (fields[0], fields[4])
+                                  if n != '-' and n in known}))
+        rounds = len(chosen)
     for index, (line, objects) in enumerate(chosen):
         (raw/f'plan-{index}.tsv').write_text(line+'\n')
         files[f'cand/plan-{index}.tsv'] = raw/f'plan-{index}.tsv'
@@ -165,7 +183,7 @@ def main():
         lines = '\n'.join(line for line, _ in chosen[:args.kept])+'\n'
         (raw/'kept.tsv').write_text(lines)
         files['cand/kept.tsv'] = raw/'kept.tsv'
-    if args.many and chosen:
+    if args.many and chosen and not args.plan:
         lines = '\n'.join(line for line, _ in chosen)+'\n'
         (raw/'many.tsv').write_text(lines)
         files['cand/many.tsv'] = raw/'many.tsv'
@@ -175,7 +193,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix='live-mem-', dir='/var/tmp') as scratch:
         scratch = Path(scratch)
         guest(scratch/'work', raw, tree/'inputs'/(args.image+'.bzImage'), files,
-              launch(args.objects, args.kept, args.many), 'run', memory_mib=args.memory_mib,
+              launch(rounds, args.kept, args.many, args.idle), 'run', memory_mib=args.memory_mib,
               timeout_seconds=args.timeout, retire_staging=True, staging_root=scratch)
     print('memory probe complete', flush=True)
 
