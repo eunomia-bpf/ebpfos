@@ -2264,3 +2264,48 @@ Dependent 1333 never starts. These setup outcomes remain in the CSV and raw
 steps-m10-four-source-original/perf-m10-input-versions.log. They do not change
 any component's normal-load verdict. Replacement checks consume committed
 shared source; their actual outcomes will be recorded with their own jobs.
+
+
+The committed-source replacements complete as jobs 1334 and 1336. The
+former records pipeline revision 191d8a1d41, the latter a8a88ca52b, both
+kernel c6acd9425e; the version adapter is the same. Preparation takes two
+seconds in each; normal verification takes 65 seconds for original and five
+seconds for changed inputs. All four inputs per version are re-emitted
+through the metadata-only native-object description pass and backend with
+only the original packages' field facts. The target binding names are
+resolved against the installed AOT type graph as in the normal producer.
+
+| Actual re-emitted component | Original, Native / AOT | Changed, Native / AOT |
+| --- | --- | --- |
+| alloc_pid | Both exhaust 60 CPU seconds | Both refuse nullable parent-walk pointer at instruction 90 |
+| filemap_get_entry | Both verified | Both verified |
+| inet_hash_connect | Both verified | Both verified |
+| loop_add | Both verified | Both verified |
+
+The 16 rows are in [m10-four-source-normal-20261117.csv](m10-four-source-normal-20261117.csv).
+They demonstrate normal loading, with no trusted retry or execution. The
+loop_add early refusal of the old packages therefore does not describe
+these source-scoped objects. The changed process stops on the second
+iteration's tmp->pid_max access: the original-fact set contains only
+arg0:ns and arg1:arg_set_tid because the existing field-path encoder drops
+recursive PHIs. The split loop's actual parent walk has no matching fact.
+The original process's budget result remains separate. Raw is
+TREE/raw/attribution/20261117-m10-four-source-{original,changed}-committed.
+These new inputs do not retroactively upgrade CORE's earlier transaction.
+
+The subsequent generic field-path repair represents recursive expressions
+with finite structural back-references, retaining each original field offset
+and source root rather than inventing an iteration bound. Its existing host
+test includes an unchanged next-field walk, a changed other-field negative
+and an always-guarded walk. Initial job 1339 fails that last negative: source
+NULL tests rotated onto both PHI incoming edges were not recognized by the
+old source-use collector. The failed test prevents any downstream component
+load in that job. Source a849c5b15b extends the existing branch-only query to
+those actual incoming checks; cycles of evidence still supply no proof.
+Optimizer nonnull attributes, pointer type names and field bounds are not
+inputs. The precise intended behavior is: An unchanged recursive field walk
+may retain the original source-use condition; a different link field or an
+always-guarded source walk acquires no unchecked permission. No executable
+instruction, runtime check, kernel verifier rule or trip limit is added.
+The replacement host and actual-component checks have their own pending job
+and must supply the result before this is described as passing.
