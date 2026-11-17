@@ -67,50 +67,61 @@ narrower refusal.
 ## The printed value is the widened bound, exactly
 
 `-154618822656 = -(1<<31) * 72` and `-17179869184 = -(1<<31) * 8`, to the
-digit. Both are `S32_MIN` times the scale factor the log shows (`*= 72`,
-`<<= 3`). So the offending `smin` is not a measured value at all: it is
-`set_sext64_default_val(reg, 4)` — verifier.c:8806 — which assigns
+digit. Both are `S32_MIN` times the scale factor in the log (`*= 72`,
+`<<= 3`). So the offending `smin` is not a measured value: it is the
+**lower end of the widened range** produced by `coerce_reg_to_size_sx`
+(verifier.c:8786), which delegates to `set_sext64_default_val` (:8806):
 
 ```c
 reg->smin_value = reg->s32_min_value = S32_MIN;
 reg->smax_value = reg->s32_max_value = S32_MAX;
 reg->umin_value = reg->u32_min_value = 0;
 reg->umax_value = U64_MAX;
-reg->var_off = tnum_unknown;
 ```
 
-`coerce_reg_to_size_sx` (verifier.c:8786) reaches that `out:` whenever
-`top_smax_value != top_smin_value`, i.e. whenever the operand's bounds do not
-share their high 32 bits. For `smax=0xffffffff, smin=0` they do not (top
-words `0xffffffff` vs `0`), so a **zero-based unsigned** index is widened to
-`[S32_MIN, S32_MAX]` — a range that includes every negative number the test
-then rejects.
+The question a fix must answer is whether `[S32_MIN, S32_MAX]` is *exact*
+for the operand or merely conservative. It is exact when the operand's
+`umax > S32_MAX`: sign-extending `0x80000000` gives `-2^31`, so the
+extended range really does reach `S32_MIN`.
 
-The precise fix is therefore inside `coerce_reg_to_size_sx`: when the
-operand's upper 32 bits are known zero (`umax <= U32_MAX`), the sign
-extension cannot produce a negative value, and
-`[0, S32_MAX]`/`[0, u32_max]` is exact. That is a tighter bound, not a
-relaxed test, and it removes the whole 292-row family without touching
-`check_reg_sane_offset_scalar`.
+Measured split of the 292 rows at the cast:
 
-## Candidate fix and its cost
+| Shape at the `(s32)` cast | Rows | Is `[S32_MIN,S32_MAX]` exact? |
+|---|---:|---|
+| operand `umax > S32_MAX` | 73 | **yes** |
+| operand `umax <= S32_MAX` | 0 | no — could be tightened |
+| operand bounds not printed on that line | 124 | unknown |
+| no cast at all: `(81)` signed 32-bit **load** | 95 | n/a — the value is genuinely signed |
 
-The test is a **sanity bound on the offset**, not a memory test:
-`BPF_MAX_VAR_OFF` caps a variable offset at 512 MB. For a component the
-native function's own arithmetic used the full 64-bit wrap, so the honest
-question is whether the scaled index stays inside the object.
+So a tightening of `coerce_reg_to_size_sx` would fix **none** of the rows
+whose operand bounds the log shows: every one of the 73 printed operands
+already exceeds `S32_MAX`. The other 95 rows are a `(81)` sign-extending
+load, where a negative index is real; 124 print no operand state, so nothing
+about their exactness is established.
 
-Two shapes:
+An earlier draft of this section claimed the fix was to keep `smin = 0` when
+the upper 32 bits are zero. That is wrong: with `umax = 0xffffffff`,
+`sext(0x80000000) = -2^31` is inside the operand's range, so `S32_MIN` is
+reached and the current bound is exact. Corrected here before acting on it.
 
-- `(s32)` then scale (all 292): the operands' *unsigned* bounds are known
-  (`smin=0`, `smax=0xffffffff` before the cast), so `reg_bounds_sync` can
-  keep `smin=0` when the source's upper half is zero. That is a bounds
-  improvement, not a relaxation, and it would leave this test untouched.
-- A genuinely negative index — none seen in this cohort.
+## What a fix would have to be
+
+Two different claims, neither a bound tightening:
+
+1. **The scaled index cannot exceed the object** (73 + 124 rows): the test
+   `smin <= -BPF_MAX_VAR_OFF` (:19347) is a sanity cap on a variable offset,
+   not a memory test. For a component the native arithmetic used the full
+   64-bit wrap; admitting it means accepting that the *object* bounds hold it,
+   which is a relaxation, and `BPF_MAX_VAR_OFF` is where the design's
+   verifier-scope options live.
+2. **A sign-extending load's index is non-negative** (95 rows): the source
+   index is `unsigned` (`pages[pg]`, `mpc_ioapic_ver(apic)`) and the load
+   was `(s32)` because the C type was `int`. That is a source-type fact the
+   IR lost, so it belongs to the compiler if anywhere.
 
 ## Status
 
-Nothing changed. Recorded because the family is now the second-largest
-`math`-class refusal in the census and the fix candidate (a bounds
-improvement in `(s32)` on a zero-extended scalar) is a different kind of
-change from the refusals already relaxed.
+Nothing changed. The family is the second-largest `math`-class refusal in
+this census, and its two halves need different kinds of change — a scope
+relaxation for the offset cap, a source-type fact for the signed load — so
+neither is a bound tightening as first assumed.
