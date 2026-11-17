@@ -83,3 +83,15 @@ job,phase,image,mode,functional_fields,native_equal,raw
 1396,subset_boot,aot,context-switch,context-switch;6156;2048,True,/workspaces/store/trees/edit-loop-native/raw/attribution/20261117-cpu-producer-subset-boot/subset-boot/subset-result.json
 1396,subset_boot,aot,file-fault,file-fault;272;8224,True,/workspaces/store/trees/edit-loop-native/raw/attribution/20261117-cpu-producer-subset-boot/subset-boot/subset-result.json
 1396,subset_boot,aot,c-paths,c-paths;158850;433284,True,/workspaces/store/trees/edit-loop-native/raw/attribution/20261117-cpu-producer-subset-boot/subset-boot/subset-result.json
+1402,full_smoke,native,syscall,syscall;32771;32769,True,/workspaces/store/trees/edit-loop-native/raw/attribution/20261117-restored-full-isolation-pairs/full-smoke/smoke.json
+1402,full_smoke,native,file-mask,file-mask;10;416,True,/workspaces/store/trees/edit-loop-native/raw/attribution/20261117-restored-full-isolation-pairs/full-smoke/smoke.json
+1402,full_smoke,native,page-fault,page-fault;521;65280,True,/workspaces/store/trees/edit-loop-native/raw/attribution/20261117-restored-full-isolation-pairs/full-smoke/smoke.json
+1402,full_smoke,native,context-switch,context-switch;6156;2048,True,/workspaces/store/trees/edit-loop-native/raw/attribution/20261117-restored-full-isolation-pairs/full-smoke/smoke.json
+1402,full_smoke,native,file-fault,file-fault;272;8224,True,/workspaces/store/trees/edit-loop-native/raw/attribution/20261117-restored-full-isolation-pairs/full-smoke/smoke.json
+1402,full_smoke,native,c-paths,c-paths;158850;433284,True,/workspaces/store/trees/edit-loop-native/raw/attribution/20261117-restored-full-isolation-pairs/full-smoke/smoke.json
+1402,full_smoke,aot,syscall,syscall;32771;32769,True,/workspaces/store/trees/edit-loop-native/raw/attribution/20261117-restored-full-isolation-pairs/full-smoke/smoke.json
+1402,full_smoke,aot,file-mask,file-mask;10;416,True,/workspaces/store/trees/edit-loop-native/raw/attribution/20261117-restored-full-isolation-pairs/full-smoke/smoke.json
+1402,full_smoke,aot,page-fault,page-fault;521;65280,True,/workspaces/store/trees/edit-loop-native/raw/attribution/20261117-restored-full-isolation-pairs/full-smoke/smoke.json
+1402,full_smoke,aot,context-switch,context-switch;6156;2048,True,/workspaces/store/trees/edit-loop-native/raw/attribution/20261117-restored-full-isolation-pairs/full-smoke/smoke.json
+1402,full_smoke,aot,file-fault,file-fault;272;8224,True,/workspaces/store/trees/edit-loop-native/raw/attribution/20261117-restored-full-isolation-pairs/full-smoke/smoke.json
+1402,full_smoke,aot,c-paths,c-paths;158850;433284,True,/workspaces/store/trees/edit-loop-native/raw/attribution/20261117-restored-full-isolation-pairs/full-smoke/smoke.json

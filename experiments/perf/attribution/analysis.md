@@ -2993,3 +2993,96 @@ is overwritten. All exact commands are dry-run. The image/base writer
 dependency through 1406 protects the comparison inputs; unrelated host work
 continues. These are pending new-base observations, not replacements for
 historical results or changes to frozen benchmark definitions.
+
+### November 17: repaired full image, new-base paired costs
+
+Question: after refreshing canonical preparation, export and full link, does
+the full image boot correctly, and what are its costs against its own Native
+base? Job 1402 /1794919599628075424 actually runs 67f9c82e37 with kernel
+source 4e83a3af00 (requested 2870278cfb). It finishes successfully at
+15:37:33 UTC: retained-base canonical AOT continuation 1,292 seconds,
+full smoke 22 seconds, body comparison 25 seconds, paired workloads 802
+seconds. CORE's earlier 1399 also reports actual `chain_rc=0`; its
+disassembly confirms the lock/unlock pair around the operations owner in
+both images, and its regenerated manifest/object binding repairs the
+definition mismatch seen by 1396. These facts supersede that failed
+restoration's installed-image status while preserving its failure evidence.
+
+The full smoke boots Native and AOT through the existing six deterministic
+modes; all fields agree. Twelve image/mode rows are appended to the existing
+boot CSV. This is functional smoke evidence, not a per-function execution
+proof or an official coverage publication.
+
+The comparison retains the same Native base throughout: bzImage 5,018,624
+bytes / mtime_ns 1794919156527520609, vmlinux 153,392,656 bytes /
+1794919144981543389. AOT bzImage is 6,550,528 bytes / 1794929003245344062;
+vmlinux is 177,506,968 / 1794928991510214080. Input observations are in
+`paired-inputs-20261117-restored.csv`. All twenty fork arm receipts agree on
+these image identities. The syscall batch's initial receipt matches this
+pair; its per-arm records contain pinning, rather than separate image
+identity receipts. Both paths use four vCPUs individually pinned to host
+CPUs 0–3; all forty arm pinning records match. Ten fork pairs alternate image
+order. Ten syscall/application cycles also alternate order, with the original
+iteration counts and five key-value repetitions per boot.
+
+| Mode | Native arm median | AOT arm median | Median paired cost | Full paired range |
+| --- | ---: | ---: | ---: | ---: |
+| fork, us | 83.050000 | 93.550000 | 1.129813 | 1.036518–1.164706 |
+| exec, ns | 172966.632000 | 203610.351500 | 1.178533 | 1.013479–1.437104 |
+| file-fault, ns | 1159.974265 | 1421.698529 | 1.275733 | 0.209467–1.488490 |
+| file-stat, ns | 405.515425 | 512.953884 | 1.264901 | 1.242651–1.266389 |
+| file-write, ns | 180.293359 | 207.862597 | 1.152651 | 1.141643–1.198357 |
+| getpid, ns | 79.467878 | 82.113537 | 1.033060 | 0.587726–1.038845 |
+| kv, ns | 8869.795800 | 9518.201425 | 1.052593 | 0.989875–1.124990 |
+| mmap, ns | 183980.958150 | 202047.198325 | 1.100112 | 0.994386–1.112864 |
+| pipe, ns | 363.736190 | 384.293960 | 1.057153 | 1.054030–3.150156 |
+| initialized 64 KiB pread, ns | 2614.834390 | 2656.347020 | 1.016041 | 1.001096–1.028358 |
+| socket, ns | 666.425410 | 791.782990 | 1.187890 | 1.150654–1.344160 |
+| write, ns | 107.189755 | 119.921210 | 1.118682 | 1.091761–1.124675 |
+
+All ratios are computed within pairs before taking the median. Every sample
+stays, including the low file-fault/getpid observations and large pipe tail;
+arm-median ratios are retained separately in the CSV and not substituted.
+Fork median cost is 1.12981324397, exec 1.17853340088 and key-value
+1.05259279129 times Native. These are development measurements of the
+repaired full image, not the older producer-1300 cohort or isolated CPU
+producer optimization effects. Both base and compiled bodies changed between
+those cohorts, so their differences cannot establish the effect of one fix.
+
+Fork records plain host contention in every arm: maximum one-minute load
+per arm ranges 3.70–5.71; summed vCPU runnable wait ranges
+878.863565–2373.883880 ms per observation window; all guest steal fractions
+are zero. Visible queue observations include 1402 and CONFIGS's 1424 memory
+probe. Process names and guest/process exposure stay in raw JSONL. These
+aggregate counters neither isolate a workload interval's kernel time nor
+prove exclusive host CPUs; the visible namespace can omit other guests.
+`fork-contention-20261117-restored.csv` retains each arm.
+
+The syscall driver has no per-arm host observer or guest steal capture in
+this completed cohort. Its twenty pinning records do not supply those
+missing observations. Earlier descriptions of the reader's plain contention
+coverage must therefore be limited to fork. We do not borrow fork windows
+to explain the syscall tails or exclude those tails. This is a material
+limit on attributing exec and key-value changes to kernel paths. The case-3
+collector independently captures contention for every control-loop arm.
+
+At these paired medians, a matching specialization must save more than
+11.489797% of compiled fork time, 15.148777% of exec, 4.996499% of key-value,
+or 1.578750% of this initialized 64 KiB pread time to cross Native
+(`1 - 1 / ratio`). A 64-byte read or a different application needs its own
+denominator. This threshold calculation supplies no observed specialization
+gain; a valid version covering every file the process touches still needs
+its matching transaction-published paired comparison. Material overhead
+remains, particularly exec, stat and socket; this is not a universal
+close-to-Native or positive-specialization result.
+
+Raw roots are `attribution/20261117-restored-full-isolation-pairs` and its
+`-fork`/`-syscalls` siblings, with `steps-restored-full-isolation-pairs`.
+Complete extracts are `fork-pairs-20261117-restored.csv`,
+`syscall-pairs-20261117-restored.csv` and
+`syscall-summary-20261117-restored.csv`; the existing `paired-ratios.csv`
+also gains this cohort. The mnemonic/body report stays diagnostic: static
+differences and unreachable padding are not an executed-divergence proof.
+No new image, verifier/compiler check, benchmark definition, paper number
+or design change is made while consuming these results. Case-3 readers
+1403 and 1406 follow this stable repaired pair with their own raw paths.
