@@ -1742,7 +1742,7 @@ claim's fail list, each from measured data:
 
 | condition | verdict | evidence |
 |---|---|---|
-| only_tunables | pass | 1 of 1 packaged object differs, and **7 method bodies** differ (`ext4_file_open`, `ext4_file_write_iter`, `ext4_ioctl`, …) |
+| only_tunables | pass | 1 of 1 packaged object differs, and **8 method bodies** differ (`ext4_fallocate`, `ext4_file_open`, `ext4_file_write_iter`, …) — re-run by CORE 2026-11-17, the judge's own count |
 | duplicated_objects | pass | 584 definitions over 1 object in each arm, none repeated |
 | removed_reachable_code | pass | 584 definitions in each arm, none dropped |
 | handwritten_wrappers | pass | 0 candidate symbols outside the image |
