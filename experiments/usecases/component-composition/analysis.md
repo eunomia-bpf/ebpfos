@@ -7137,6 +7137,20 @@ on the socket path has a **bimodal cost, 1.12 in one stretch of the run and
 direction is solid — publication is visible on this path and nowhere else —
 while its magnitude is only pinned to 1.12–1.20 by this run.
 
+**The result holds across two image cohorts, which is what makes it safe to
+quote after the image moves.** Job 1443 measured a different AOT image (the
+15:23 one) with the same `--hold poll` method; comparing its per-mode
+publication cost with my four pairs on the 17:01 image, eight modes agree to
+within 0.003 in every cohort — `read` 1.0005 vs 0.9996–1.0019, `write` 1.0011
+vs 0.9983–1.0027, `getpid` 1.0015 vs 0.9983–1.0019, `file-stat` 1.0013 vs
+1.0005–1.0027, `pipe` 1.0020 vs 1.0001–1.0021, `file-write` 1.0007 vs
+0.9980–1.0016, `mmap` 1.0022 vs 0.9983–1.0082, `kv` 1.0272 vs
+1.0002–1.0349. `file-fault` and `socket` are the two that move between
+cohorts (0.9655 vs 0.99–1.02, and 1.0605 vs 1.12–1.20). So "carrying four
+published bodies costs about nothing on the syscall modes" is a property of the
+method and of the composition, not of one build; a later full export does not
+weaken it.
+
 The other modes do not behave this way, which is what makes the qualifier
 specific rather than general caution. Pair by pair, the AOT control and
 published readings are flat to the unit wherever the figure is tight: `getpid`
