@@ -125,7 +125,10 @@
     "scalar_entry_dispositions": "raw/kops-family-dispositions-source740-scalar-entry-bound-20261116",
     "all_scalar_register_models": "raw/kops-linked-model-observations-source740-all-scalar-registers-20261116",
     "all_scalar_register_dispositions": "raw/kops-family-dispositions-source740-all-scalar-registers-bound-20261116",
-    "current_entry_probe": "socket-scalar-all"
+    "current_entry_probe": "socket-scalar-all",
+    "register_bpf_execution_header_fixed_job": 871,
+    "register_bpf_execution_header_fixed_source": "d593fa0a9d",
+    "register_bpf_execution_header_fixed_status": "failed ordinary model load; cannot return stack pointer to caller"
   },
   "source_register_contracts": {
     "kernel": "a7f4337b7",
@@ -169,7 +172,10 @@
     "register_class_measured_kernel": "a7f4337b7",
     "ordinary_native_baseline_job": 854,
     "register_class_r12_repair_job": 857,
-    "register_class_r12_repair_after": [856, 854],
+    "register_class_r12_repair_after": [
+      856,
+      854
+    ],
     "register_class_r12_repair_steps": "raw/steps-kops-register-class-r12-native-proof-effects-20261116",
     "register_class_r12_repair_output": "raw/kops-definition-subset-register-class-r12-native-proof-effects-20261116",
     "native_proof_effect_kernel": "39f235844",

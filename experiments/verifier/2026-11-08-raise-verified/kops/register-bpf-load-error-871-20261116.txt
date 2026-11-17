@@ -1,0 +1,67 @@
+Full raw log: /workspaces/store/trees/edit-loop-native/raw/kops-register-observations-register-bpf-execution-header-fixed-20261116/run/model-load.log.gz
+
+mark_precise: frame1: regs= stack=-272 before 3331: (79) r2 = *(u64 *)(r10 -80)
+mark_precise: frame1: regs= stack=-272 before 3330: (7b) *(u64 *)(r10 -80) = r2
+mark_precise: frame1: regs= stack=-272 before 3329: (0f) r2 += r9
+mark_precise: frame1: regs= stack=-272 before 3328: (1f) r2 -= r7
+mark_precise: frame1: regs= stack=-272 before 3327: (79) r2 = *(u64 *)(r10 -80)
+mark_precise: frame1: regs= stack=-272 before 3326: (56) if w2 != 0x4 goto pc+4
+mark_precise: frame1: regs= stack=-272 before 3325: (61) r2 = *(u32 *)(r10 -288)
+mark_precise: frame1: regs= stack=-272 before 3324: (7b) *(u64 *)(r1 +8) = r2
+mark_precise: frame1: parent state regs= stack=-272:  frame1: R0=fp-8 R1=map_value(map=observations,ks=4,vs=368) R2=scalar() R4=fp-16 R5=fp-32 R6=fp-24 R7=fp0 R8=fp0 R9=scalar() R10=fp0 fp-80=fp-16 fp-88=fp-24 fp-104=fp-32 fp-120=fp0 fp-136=ppppP4 fp-144=ppppP4 fp-152=fp-8 fp-160=ppppP4 fp-168=fp-16 fp-176=ppppP4 fp-184=fp-24 fp-192=ppppP4 fp-200=ppppP4 fp-208=fp0 fp-216=ppppP4 fp-224=ppppP0 fp-232=ppppP4 fp-240=ppppP4 fp-248=ppppP4 fp-272=ppppP4 fp-288=ppppP4 fp-296=0 fp-312=scalar() fp-320=scalar() fp-328=scalar()
+mark_precise: frame0: parent state regs= stack=:  R10=fp0
+mark_precise: frame1: last_idx 3520 first_idx 3314 subseq_idx 3324 
+mark_precise: frame1: regs= stack=-272 before 3520: (05) goto pc-197
+mark_precise: frame1: regs= stack=-272 before 3519: (0f) r2 += r9
+mark_precise: frame1: regs= stack=-272 before 3518: (1f) r2 -= r7
+mark_precise: frame1: regs= stack=-272 before 3323: (56) if w3 != 0x0 goto pc+194
+mark_precise: frame1: regs= stack=-272 before 3322: (61) r3 = *(u32 *)(r10 -304)
+mark_precise: frame1: regs= stack=-272 before 3321: (79) r2 = *(u64 *)(r10 -96)
+mark_precise: frame1: regs= stack=-272 before 3320: (7b) *(u64 *)(r1 +0) = r2
+mark_precise: frame1: regs= stack=-272 before 3319: (79) r1 = *(u64 *)(r10 -112)
+mark_precise: frame1: regs= stack=-272 before 3318: (0f) r2 += r9
+mark_precise: frame1: regs= stack=-272 before 3317: (79) r9 = *(u64 *)(r10 -264)
+mark_precise: frame1: regs= stack=-272 before 3316: (1f) r2 -= r7
+mark_precise: frame1: regs= stack=-272 before 3315: (79) r7 = *(u64 *)(r10 -128)
+mark_precise: frame1: regs= stack=-272 before 3314: (79) r2 = *(u64 *)(r10 -256)
+mark_precise: frame1: parent state regs= stack=-272:  frame1: R0=fp-8 R4=fp-16 R5=fp-32 R6=fp-24 R8=fp0 R10=fp0 fp-80=fp-16 fp-88=fp-24 fp-96=fp-8 fp-104=fp-32 fp-112=map_value(map=observations,ks=4,vs=368) fp-120=fp0 fp-128=fp0 fp-136=ppppP4 fp-144=ppppP4 fp-152=fp-8 fp-160=ppppP4 fp-168=fp-16 fp-176=ppppP4 fp-184=fp-24 fp-192=ppppP4 fp-200=ppppP4 fp-208=fp0 fp-216=ppppP4 fp-224=ppppP0 fp-232=ppppP4 fp-240=ppppP4 fp-248=ppppP4 fp-256=fp0 fp-264=scalar() fp-272=ppppP4 fp-288=ppppP4 fp-296=0 fp-304=ppppP1 fp-312=scalar() fp-320=scalar() fp-328=scalar()
+mark_precise: frame0: parent state regs= stack=:  R10=fp0
+mark_precise: frame1: last_idx 354 first_idx 1629 subseq_idx 3314 
+mark_precise: frame1: regs= stack=-272 before 354: (05) goto pc+2959
+mark_precise: frame1: regs= stack=-272 before 353: (63) *(u32 *)(r10 -272) = r2
+mark_precise: frame1: regs=r2 stack= before 352: (63) *(u32 *)(r10 -248) = r1
+mark_precise: frame1: regs=r2 stack= before 1654: (05) goto pc-1303
+mark_precise: frame1: regs=r2 stack= before 1653: (b4) w1 = 4
+mark_precise: frame1: regs=r2 stack= before 1652: (bf) r5 = r1
+mark_precise: frame1: regs=r2 stack= before 1651: (63) *(u32 *)(r10 -240) = r2
+mark_precise: frame1: regs=r2 stack= before 1650: (63) *(u32 *)(r10 -232) = r2
+mark_precise: frame1: regs=r2 stack= before 1649: (bf) r0 = r9
+mark_precise: frame1: regs=r2 stack= before 1648: (63) *(u32 *)(r10 -216) = r2
+mark_precise: frame1: regs=r2 stack= before 1647: (7b) *(u64 *)(r10 -208) = r8
+mark_precise: frame1: regs=r2 stack= before 1646: (63) *(u32 *)(r10 -200) = r2
+mark_precise: frame1: regs=r2 stack= before 1645: (63) *(u32 *)(r10 -192) = r2
+mark_precise: frame1: regs=r2 stack= before 1644: (7b) *(u64 *)(r10 -184) = r6
+mark_precise: frame1: regs=r2 stack= before 1643: (79) r6 = *(u64 *)(r10 -88)
+mark_precise: frame1: regs=r2 stack= before 1642: (63) *(u32 *)(r10 -176) = r2
+mark_precise: frame1: regs=r2 stack= before 1641: (7b) *(u64 *)(r10 -168) = r4
+mark_precise: frame1: regs=r2 stack= before 1640: (79) r4 = *(u64 *)(r10 -80)
+mark_precise: frame1: regs=r2 stack= before 1639: (63) *(u32 *)(r10 -160) = r2
+mark_precise: frame1: regs=r2 stack= before 1638: (b4) w2 = 4
+3404: frame1: R4=4
+3405: (1f) r8 -= r7                   ; frame1: R7=fp0 R8=scalar()
+3406: (0f) r8 += r9                   ; frame1: R8=scalar()
+3407: (7b) *(u64 *)(r1 +120) = r8     ; frame1: R1=map_value(map=observations,ks=4,vs=368) R8=scalar()
+; s->vec[0]=__x86_xmm0_lo; s->vec[1]=__x86_xmm0_hi; @ kprog-operations.h:72
+3408: (7b) *(u64 *)(r1 +272) = r3     ; frame1: R1=map_value(map=observations,ks=4,vs=368) R3=scalar(id=163)
+3409: (7b) *(u64 *)(r1 +264) = r2     ; frame1: R1=map_value(map=observations,ks=4,vs=368) R2=scalar()
+3410: (79) r3 = *(u64 *)(r10 -312)    ; frame1: R3=scalar(id=164) R10=fp0 fp-312=scalar(id=164)
+; s->flags=(s->flags&~UINT64_C(0x8d5))|((uint64_t)__x86_cf<<0)|((uint64_t)__x86_pf<<2)|((uint64_t)__x86_af<<4)|((uint64_t)__x86_zf<<6)|((uint64_t)__x86_sf<<7)|((uint64_t)__x86_of<<11); @ kprog-operations.h:71
+3411: (57) r3 &= 2261                 ; frame1: R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=2261,var_off=(0x0; 0x8d5))
+3412: (79) r2 = *(u64 *)(r1 +256)     ; frame1: R1=map_value(map=observations,ks=4,vs=368) R2=scalar()
+3413: (57) r2 &= -2262                ; frame1: R2=scalar(smax=0x7ffffffffffff72a,umax=0xfffffffffffff72a,smax32=0x7ffff72a,umax32=0xfffff72a,var_off=(0x0; 0xfffffffffffff72a))
+3414: (4f) r2 |= r3                   ; frame1: R2=scalar() R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=2261,var_off=(0x0; 0x8d5))
+3415: (7b) *(u64 *)(r1 +256) = r2     ; frame1: R1=map_value(map=observations,ks=4,vs=368) R2=scalar()
+; } @ kprog-operations.h:73
+3416: (95) exit
+cannot return stack pointer to the caller
+processed 2959 insns (limit 32000000) max_states_per_insn 7 total_states 169 peak_states 107 mark_read 0

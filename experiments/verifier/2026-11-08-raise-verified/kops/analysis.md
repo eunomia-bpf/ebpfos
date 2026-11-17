@@ -4818,3 +4818,23 @@ or execution result. Preserve both build logs and memory record. The fix
 namespaces only the helper enum in the host observation translation unit;
 the BPF helper declarations and compiled kernel remain unchanged. The model
 load log buffer also retains storage for the object's full lifetime.
+
+871 (source d593fa0a9d, same Native035a7) compiles both sources and boots the
+verification guest, then fails its ordinary BPF model load. The retained
+verifier log ends with "cannot return stack pointer to the caller" at the
+out-of-line void sim_dispatch exit, after 2959 processed instructions; libbpf
+reports -ENOSPC with the verbose log buffer. No comparison cases execute.
+The 17-second job peaks at 351453184 bytes PSS within 4 GiB. The next fixture
+repair should give this adapter an explicit scalar result consumed by the
+BPF entry, rather than altering ordinary verifier rules or retrying trusted.
+Full raw load/serial/kernel logs remain in the header-fixed run directory.
+This is fixture admission evidence only; all semantic labels remain trusted.
+
+2026-11-17 coordination: the owner reports 868 at about 20 units/minute,
+estimated completion November 18 02:30 UTC. Keep Native035a7 fixed. Its
+6144 MiB / 3 workers / 60 CPU-second census differs from the historical
+10819 result at 4096 MiB / 2 workers / no CPU budget, so a count delta cannot
+be assigned to kernel changes alone. Census settings are frozen; CONFIGS
+owns default changes. The earlier 145-row 39f R12 subset has 113 verified,
+17 rejected and 15 budget outcomes, with zero terminating R12 diagnostics;
+it does not establish the current full register_initialization class count.
