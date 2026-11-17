@@ -376,11 +376,14 @@ def application(tree, raw, arms):
         # A fresh directory per run: record_inputs refuses an existing
         # inputs.json, and the realtime case's runs each get their own.
         folder = raw/'application'/arm
-        if folder.is_dir():
-            for path in folder.iterdir():
-                if path.is_dir():
-                    continue
-                path.unlink()
+        # record_inputs refuses an existing inputs.json, so a rerun needs a
+        # clean folder - but a previous boot is raw data and raw data is never
+        # deleted. A folder that holds a boot moves aside as archive-N.
+        if (folder/'inputs.json').exists() or (folder/'run-serial.log.gz').exists():
+            archive, n = folder.parent/('archive-'+arm), 1
+            while archive.is_dir():
+                archive, n = folder.parent/('archive-'+arm+'-'+str(n)), n+1
+            folder.rename(archive)
         bind = None
         if ARMS[arm]['bind']:
             bind = dict(loader='/image-link',
