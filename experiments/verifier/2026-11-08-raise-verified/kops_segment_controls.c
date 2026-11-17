@@ -26,7 +26,9 @@ static int load_model(void)
 	for (unsigned index=0;index<KOPS_MODEL_OBJECTS;index++) {
 		char name[128];snprintf(name,sizeof(name),"/model-%u.o",index);
 		struct bpf_object_open_opts options = {.sz=sizeof(options),
-			.kernel_log_buf=log,.kernel_log_size=sizeof(log),.kernel_log_level=2};
+			/* libbpf collects diagnostics after a failed normal load.
+			 * A successful verbose trace can itself exceed this buffer. */
+			.kernel_log_buf=log,.kernel_log_size=sizeof(log),.kernel_log_level=0};
 		struct bpf_object *object=bpf_object__open_file(name,&options);
 		if (libbpf_get_error(object)) return 1;
 		model_objects[index]=object;

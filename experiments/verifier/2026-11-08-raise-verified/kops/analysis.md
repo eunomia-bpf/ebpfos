@@ -4878,3 +4878,19 @@ definition labels remain trusted. The normal-load program table, form matrix,
 four decoded worker CSVs, receipt and queue/memory records are published.
 All generated BPF sources, objects, compile commands and guest logs remain
 under the raw run directory. No base/prepared/census settings changed.
+
+875 (source0f22d15fee) tests the same BPF path with the existing scalar input
+representation. Both compilations and guest boot pass, but the ninth object's
+load returns ENOSPC with exactly1048575 captured log bytes, filling the fixed
+1 MiB verbose buffer. Its tail reports91418 processed instructions without
+a semantic rejection. Earlier objects supply72 normal-load program-info rows;
+the complete144-program fixture has not loaded or executed. Eighteen seconds,
+7 GiB admitted from8 declared, PSS1041819648, no budget excess. This is a
+failed logging/transport step, not proof that the scalar model is refused.
+
+The fixture now requests normal loading without an initial verbose trace,
+using libbpf's documented-in-code default retry for diagnostics on failure
+(kernel/tools/lib/bpf/libbpf.c retry_load). Ordinary program flags, input
+values and verifier semantics stay unchanged. The custom log buffer still
+captures failure diagnostics. Retry only the affected scalar-input matrix;
+874's STACK-tagged comparison remains passed and is not repeated.
