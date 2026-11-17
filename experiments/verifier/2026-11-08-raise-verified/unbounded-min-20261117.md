@@ -53,3 +53,42 @@ access yields zero. So an untracked offset cannot make the load read a
 different object: the JIT's fault fixup is the guard. Trusted pointers keep
 their `check_reg_sane_offset_scalar`/`_ptr` checks unchanged, and a write
 through an untrusted pointer stays a plain store, exactly as Native's was.
+
+## Measured split of the unbounded-min family, twelve batches
+
+892 rows in census `raw/verified-census-20261117T122029Z` batches 000-011
+(an earlier pass counted 1,121 over ten batches including `*=`; this count is
+by retained diagnostic text).
+
+By the pointer named in the refusal:
+
+| Rows | Pointer | Covered by |
+|---:|---|---|
+| 327 | `percpu_untrusted_ptr_or_null_` and friends | fix 4 (`PTR_UNTRUSTED` early return) |
+| 189 | `untrusted_ptr_` / `untrusted_ptr_or_null_` | fix 4 |
+| 108 | `trusted_ptr_` | none |
+| 108 | `mem_or_null` | none |
+| 70 | `rdonly_*mem*` | none |
+| 57 | `percpu_ptr_` (trusted per-cpu) | none |
+| 23 | `ptr_` / `ptr_or_null_` | none |
+| 6 | `map_value` | none |
+| 3 | `fp` | none |
+
+By the failing opcode: `0f` (`rX += rY`) 771, `1f` (`rX -= rY`) 108,
+`2f` (`rX *= rY`) 10, `5f` (`rX &= rY`) 3.
+
+The 10 multiplication rows show the third shape: `ilookup` computes
+`7: (2f) r3 *= r6` where `r3` is `untrusted_ptr_super_block` - the lowering
+multiplies a pointer as if it were an integer in a hash. Same category as
+`struct fd`: the pointer type exists only in source syntax.
+
+## The trusted half is the real remaining relaxation
+
+375 rows are a *trusted* pointer taking a scalar offset whose `smin` is
+`S64_MIN`. `check_reg_sane_offset_scalar` refuses `smin == S64_MIN` because
+an unknown-sign offset could leave the object. The honest fix is in
+`scalar_min_max_sub`/`add`: a difference of two kernel words keeps the
+difference arm of the range instead of collapsing to `S64_MIN`, so a later
+`scalar += pointer` has a bound. That is a bounds-precision change, not an
+early return, and it needs its own property test; it is the next item after
+922.
