@@ -327,6 +327,11 @@ perf-cpu-coordinate-kvm:
 perf-stack-traffic:
 	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/stackuse.py $(T)/inputs/native.vmlinux $(T)/inputs/aot.vmlinux --out $(T)/raw/attribution/$(PERF_RUN)/stack-traffic
 
+.PHONY: perf-call-boundaries
+perf-call-boundaries:
+	PYTHONPATH=$(CURDIR) $(PYTHON) -c "from pathlib import Path; from experiments.perf.attribution.run import record_inputs; record_inputs(Path('$(T)'), Path('$(T)/raw/attribution/$(PERF_RUN)/call-boundaries'), 'host-only inspection')"
+	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/stackuse.py $(T)/inputs/native.vmlinux $(T)/inputs/aot.vmlinux --pressure-cohort $(PERF_UNIT_BATCH) --out $(T)/raw/attribution/$(PERF_RUN)/call-boundaries
+
 .PHONY: perf-unit-batch-control perf-object-before perf-object-after
 perf-unit-batch-control: tools
 	$(PYTHON) -m tools.aot.lower_unit --compiler $(T)/compiler --native $(T)/inputs/native.vmlinux --batch $(PERF_UNIT_BATCH) --jobs $(JOBS)

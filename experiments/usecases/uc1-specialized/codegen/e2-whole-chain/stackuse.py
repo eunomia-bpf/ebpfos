@@ -7,7 +7,13 @@ from the frame, and instructions whose operand is an rbp- or rsp-relative
 slot.
 
 usage: stackuse.py NATIVE AOT [FUNCTION...] [--out DIR]
+       stackuse.py NATIVE AOT --pressure-cohort COHORT.json --out DIR
        stackuse.py --units TREE/units --entries ENTRIES --codegen CODEGEN --out DIR
+
+Image inspection also retains calls and unconditional jumps outside each
+symbol's extent. These are static instructions, not execution counts or an
+inlining proof. Outgoing jumps include return thunks; tracing calls may be
+patched at boot. Review the recorded targets before interpreting a difference.
 """
 import argparse
 import collections
@@ -73,16 +79,18 @@ def scan(path, functions):
             ['llvm-objdump-18', '-d', '--no-show-raw-insn',
              '--start-address=' + hex(start), '--stop-address=' + hex(start + size),
              str(path)], text=True, errors='replace')
-        rows = []
+        rows, addresses = [], []
         for line in text.splitlines():
             head, colon, body = line.partition(':')
             if not colon or not re.fullmatch(r'[0-9a-f]{8,16}', head.strip()):
                 continue
             rows.append(body.split('#')[0].strip())
+            addresses.append(int(head.strip(), 16))
         frame = 0
         stores = loads = frame_pointer = 0
         pushes = pops = leaves = calls = returns = 0
-        for text_row in rows:
+        transfers = []
+        for address, text_row in zip(addresses, rows):
             words = text_row.split()
             if not words:
                 continue
@@ -92,6 +100,17 @@ def scan(path, functions):
             leaves += mnemonic.startswith('leave')
             calls += mnemonic.startswith('call')
             returns += mnemonic.startswith('ret')
+            if mnemonic.startswith(('call', 'jmp')) and len(words) > 1:
+                indirect = words[1].startswith('*')
+                try:
+                    target = None if indirect else int(words[1].rstrip(','), 0)
+                except ValueError:
+                    target = None
+                if mnemonic.startswith('call') or indirect or target is None or not start <= target < start+size:
+                    symbol = text_row.partition('<')[2].rpartition('>')[0] or None
+                    transfers.append(dict(offset=address-start,
+                        kind='call' if mnemonic.startswith('call') else 'jump_out',
+                        indirect=indirect, target=target, symbol=symbol, instruction=text_row))
             if SLOT.search(text_row):
                 if mnemonic.startswith('mov') and len(words) > 2:
                     # AT&T: source, destination. A slot as destination is a store.
@@ -113,7 +132,7 @@ def scan(path, functions):
                           stack_leaves=leaves,
                           tracked_stack_stores=stores+pushes,
                           tracked_stack_loads=loads+pops+leaves,
-                          calls=calls, returns=returns)
+                          calls=calls, returns=returns, transfers=transfers)
     with ThreadPoolExecutor(max_workers=len(os.sched_getaffinity(0))) as pool:
         return dict(pool.map(one, (name for name in functions if name in table)))
 
@@ -447,6 +466,9 @@ def main():
     groups = [('read', READ), ('fork', FORK)]
     if args.functions:
         groups = [('named', tuple(args.functions))]
+    if args.pressure_cohort:
+        groups = [('cohort', tuple(row['function'] for row in
+                                 json.loads(args.pressure_cohort.read_text())))]
     result = {}
     for label, functions in groups:
         native, aot = scan(args.native, functions), scan(args.aot, functions)
@@ -471,6 +493,16 @@ def main():
     if args.out:
         args.out.mkdir(parents=True, exist_ok=True)
         (args.out / 'stackuse.json').write_text(json.dumps(result, indent=2) + '\n')
+        transfers = [dict(group=group, function=name, image=side, **site)
+                     for group, data in result.items()
+                     for name, images in data['functions'].items()
+                     for side, body in images.items() if body
+                     for site in body['transfers']]
+        with (args.out/'transfers.csv').open('w', newline='') as stream:
+            writer = csv.DictWriter(stream, fieldnames=(
+                'group','function','image','offset','kind','indirect','target','symbol','instruction'),
+                lineterminator='\n')
+            writer.writeheader();writer.writerows(transfers)
 
 
 if __name__ == '__main__':
