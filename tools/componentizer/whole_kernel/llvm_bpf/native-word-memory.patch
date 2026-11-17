@@ -96,7 +96,7 @@
    void copyPhysReg(MachineBasicBlock &MBB, MachineBasicBlock::iterator I,
 --- a/llvm/lib/Target/BPF/BPFInstrInfo.cpp
 +++ b/llvm/lib/Target/BPF/BPFInstrInfo.cpp
-@@ -28,6 +28,54 @@
+@@ -28,6 +28,56 @@
  BPFInstrInfo::BPFInstrInfo()
      : BPFGenInstrInfo(BPF::ADJCALLSTACKDOWN, BPF::ADJCALLSTACKUP) {}
  
@@ -116,7 +116,9 @@
 +  if (MI.getNumExplicitOperands() != 3 || !MI.getOperand(0).isReg() ||
 +      !MI.getOperand(1).isFI() || !MI.getOperand(2).isImm() ||
 +      MI.getOperand(2).getImm() != 0 || MI.hasUnmodeledSideEffects() ||
-+      MI.hasOrderedMemoryRef()) {
++      llvm::any_of(MI.memoperands(), [](const MachineMemOperand *Memory) {
++        return !Memory->isUnordered();
++      })) {
 +    MemBytes = 0;
 +    return 0;
 +  }
