@@ -161,7 +161,9 @@
     "register_mov_symbolic_fields_job": 884,
     "register_mov_symbolic_fields_source": "71175844f8",
     "register_mov_symbolic_fields_output": "raw/kops-call-model-register-mov-symbolic-fields-20261117",
-    "register_mov_symbolic_fields_status": "queued; symbolic decode fields replace exhaustive reduction"
+    "register_mov_symbolic_fields_status": "failed syntax/simp; shelved after coordinator steering; no further MOV check queued",
+    "mov_definition_gain": 0,
+    "mov_pre_freeze_definition_gain_committed": 0
   },
   "source_register_contracts": {
     "kernel": "a7f4337b7",
@@ -241,5 +243,27 @@
     "next_load": "raw/kops-definition-subset-source740-ud2-r12-current-package-20261116",
     "repair": "descriptor-scoped proof-helper argument preservation; matching liveness and precision backtracking",
     "scope": "whole-definition normal census loader; image bytes and measurement definitions unchanged"
+  },
+  "current_register_class_work": {
+    "kernel": "035a7de11875633b2ab5a865237db641808d599f",
+    "census_job": 873,
+    "census": "raw/verified-census-20261117T010748Z",
+    "class": "register_initialization",
+    "collect_after_census": true,
+    "guest_memory_mib": 6144,
+    "load_jobs": 3,
+    "load_cpu_seconds": 60,
+    "batch_size": 2048,
+    "historical_baseline": "raw/verified-census-20261115T112238Z",
+    "prior_r12_baseline": "raw/kops-definition-subset-register-class-1770-complete-a7-20261116/verification",
+    "historical_class_entries": 1770,
+    "prior_r12_entries": 145,
+    "verdict_source": "complete census873 through existing assembly_group collector; no duplicate loads",
+    "owner_pointer_bounds_jobs": [
+      881,
+      882,
+      883
+    ],
+    "scope": "entry-program cohorts; VERIFIED publishes definition counts with the common measurement command"
   }
 }

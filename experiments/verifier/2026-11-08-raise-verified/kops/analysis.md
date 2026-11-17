@@ -4973,3 +4973,28 @@ arithmetic relations, retaining their original public statements and complete
 encoding domain. No decoder implementation, ISA rule, runtime/verifier check,
 input restriction or semantic-label change is introduced. Module parallelism
 and conservative Lean scheduling are retained for the focused check.
+
+2026-11-17 coordinator steering: MOV proof work is shelved. Its realized
+definition-level increment is0, with no supported nonzero increment or
+delivery date before November20 12:00 UTC. No further MOV check is queued.
+884, already submitted before this steering, is the final check:255s,
+Reference.X86 fails syntax/simplifier-step errors; dependent declarations are
+not proof results. Actual3 GiB/PSS1134217216, no aggregate excess. Preserve
+its evidence and source changes; no definition label was promoted.
+
+Work returns to register initialization/R12 and the shared class-batch runner.
+Owner census873 is still running on Native035a7. Its completed rows will be
+reused through the existing assembly_group collector for three explicit
+cohorts: current register refusals, historical1770 entry programs, and the
+previous145 terminating-R12 entries. No successful load is replayed and
+unmatched historical identities remain explicit. The earlier39f 145-entry
+result was113verified/17other rejected/15budget/0terminatingR12;145 was the
+pre-fix count, not a current residual. VERIFIED already queued pointer881,
+memory-bounds882 and offset-bounds883 after873 at frozen6144/3/60 settings.
+
+Current completed batches reveal non-R12 register classes for diagnosis:
+variadic entry registers are unread at the first spills; a separate R0 case
+returns from a compiled void panic forwarder into an exit with R0 uninitialized.
+These are source ABI/unreachable-exit issues, not evidence to reintroduce a
+synthetic R12 constant. Full-census and definition counts await873 and the
+measurement owner. No new verifier rule or base change is made.
