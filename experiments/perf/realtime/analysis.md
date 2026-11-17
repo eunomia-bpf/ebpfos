@@ -4,13 +4,16 @@
 
 Can the one installed eBPFOS image sustain a requested 1 kHz control loop
 under stress-ng and PostgreSQL, and what is its observed latency gap against
-its own Native base? The latest checkpoint is job 1323's ten alternating
-matched pairs on the repaired November 17 image, with host-contention records,
-high-resolution timers and HZ=1000. Its largest observations are
-650619/309199 microseconds on Native and compiled, respectively, in different
-pairs. The earlier job 1102 retains second-scale tails under
-different host exposure. Neither establishes the approved real-time objective
-or a causal kernel-path explanation.
+its own Native base? The latest completed cyclictest checkpoint is job
+1403's ten alternating pairs on the repaired full November 17 image, with
+host-contention records, high-resolution timers and HZ=1000. The largest
+observations are 258467/295602 microseconds on Native and compiled in
+different pairs; the largest within-pair compiled-minus-Native gap is
+157396 microseconds. Job 1406 also completes ten loaded ROS 2 pairs, with
+three first returned states still at zero despite successful commands.
+Earlier cohorts remain below with their own host exposure. These results
+establish neither the approved real-time objective nor a causal kernel-path
+explanation; the final two sections retain the complete results and limits.
 
 ## Setup
 
