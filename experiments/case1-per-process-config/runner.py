@@ -505,8 +505,16 @@ def debug(tree, raw):
     # this root is the whole mm subsystem (28,265 definitions, a 7.8 MB unit
     # against the case's own 8 KB). Cutting the module to what the root
     # reaches first takes it to 3,007, and the chain then inlines that.
+    # `--recursive` follows calls, not a function taken as an argument: the
+    # body's inlined `bsearch` passes `@cmp_map_id`, and the extraction left
+    # it declared-only, so the loader refused the object ("cannot find
+    # address for kernel function cmp_map_id"). Every function the root's own
+    # module takes the address of is named in the same extraction.
+    referenced = debug_body.address_taken(debug_body.text(checked),
+                                          debug_body.symbols(str(checked)))
     reachable = raw/'debug-on.reachable.bc'
     command(raw, 'reachable', ['llvm-extract-18', '--func='+arm['root'],
+                               *sum((['--func='+name] for name in referenced), []),
                                '--recursive', '--keep-const-init', checked,
                                '-o', reachable])
     chain = raw/'debug-on.chain.bc'

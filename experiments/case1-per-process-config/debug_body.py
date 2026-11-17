@@ -24,6 +24,7 @@ prunes to what it keeps); and a name's kind must be read from the image, since
 the same name can be a function here and an object there.
 """
 import argparse
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -82,6 +83,25 @@ def compile_with_check(tree, unit, output, fragment, source=None):
     result += defines(fragment) + ['-D__DISABLE_EXPORTS=1', '-emit-llvm', '-fno-lto']
     run = subprocess.run(result, cwd=str(build), capture_output=True, text=True)
     return run
+
+
+def text(path):
+    """The module's IR as text, read once per call site."""
+    return subprocess.run(['llvm-dis-18', str(path), '-o', '-'], check=True,
+                          capture_output=True, text=True).stdout
+
+
+def address_taken(ir, kinds):
+    """Defined functions whose address the module takes, as `ptr @name`.
+
+    `llvm-extract --recursive` follows calls but not a function passed as an
+    argument, so a body's inlined `bsearch(..., @cmp_map_id)` loses the
+    comparator's definition while keeping the use, and the loader refuses the
+    object because that name has an address in no symbol table.
+    """
+    used = re.findall(r'@([A-Za-z0-9_.$]+)(?!\s*\()', ir)
+    return [name for name, kind in kinds.items()
+            if kind in 'TtWw' and name in set(used)]
 
 
 def symbols(path):
