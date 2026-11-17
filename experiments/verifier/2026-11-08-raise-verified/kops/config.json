@@ -318,6 +318,17 @@
     "variadic_physical_abi_host_status": "passed LLVM verification; 2/5 fixed arguments; arbitrary64 and declared32 tails; source ABI and instruction identity retained; idempotent; ordinary/non-BPF unchanged",
     "variadic_physical_abi_host_source": "c62b47ce91",
     "variadic_physical_abi_host_output": "raw/kops-unreachable-exit-controls-variadic-register-abi-intrinsic-20261117",
-    "class_reprepare_refresh": "same ProviderLowering make writer before packaging and common target-binding finalizer after packaging"
+    "class_reprepare_refresh": "same ProviderLowering make writer before packaging and common target-binding finalizer after packaging",
+    "register_class_comparison_job": 898,
+    "register_class_comparison_source": "9110ff59a9",
+    "register_class_comparison_status": "running; full144 automatic register class; post891 Native; verified count pending",
+    "register_class_comparison_output": "raw/kops-definition-subset-register-class-physical-abi-20261117",
+    "register_class_comparison_baseline": "raw/kops-census873-final-20261117",
+    "register_class_declared_memory_gib": 20,
+    "register_class_actual_memory_bytes": 15032385536,
+    "register_class_native_image_size": 5010432,
+    "register_class_native_image_mtime_ns": 1794894843944256681,
+    "register_class_kernel_source": "c6acd9425e7214a1b87b20c874a5aae75701b7fa",
+    "register_class_native_source_note": "owner891 pipeline started at kernel c6acd9425; image rebuilt05:54; compare against873 kernel035a7 with base change explicit"
   }
 }
