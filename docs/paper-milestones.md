@@ -115,6 +115,21 @@ For each milestone, when reached:
     these tiers from either; `manifest.json`'s `tier` field says `trusted` on
     all 42,395 rows in both images and is a carrier label, not a verdict. The
     receipts state placements.)
+  - "Unmodified, long-running" is the guest's own snapshots, not an
+    assumption. 1434's first and last snapshot (`guest/both-before.snap.gz`,
+    `guest/both-after.snap.gz`): `uptime` 2.45 s → 652.13 s, `left pid 87`
+    and `right pid 88` unchanged at both ends, rounds 29 → 179,976 (left)
+    and 29 → 180,276 (right). `snap.sh` reads those pid and round fields
+    from `/proc/<pid>/stat` and from the round counter `workload.sh` writes
+    each iteration, so both are the applications' own. `scoped.csv`'s
+    `same_processes` is the per-phase form of the same check: it compares
+    the whole `pid → start_ticks` map of the before, published and after
+    snapshots against the first phase's (`scoped.py:427`), so a restart
+    anywhere in a phase breaks it; 16 of 16 phases hold. `left_rounds` /
+    `right_rounds` in that CSV are the same counter, and each phase's
+    `before`/`after` pair brackets that phase's publication — the scrolling
+    numbers are therefore work done *around* the switch, and every phase
+    moved by at least 1 (the largest single-phase gain is 3).
   - Composition cost: job **1446**'s AOT arm is the source of the claim's
     `1.0000–1.0015`, its `composition_cost_aot` column read with nothing
     published: `getpid`, `write`, `file-write` 1.0000, `read` 1.0002,
