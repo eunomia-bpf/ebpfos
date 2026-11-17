@@ -260,3 +260,34 @@ body is what raises one.
 
 The arm is measured only when its bound and peer boots both report; until
 then this section states the mechanism and claims no number.
+
+### The loud arm now prints what it was built to print (2026-11-17)
+
+The arm exists to capture the stack of the first `refcount_t` warning that
+precedes the `bpf_operations_set_put` oops. Two defects kept it from doing so,
+both found in the boot's own record rather than in the arm's name:
+
+1. The arm asked for `loglevel=4`. `WARN` is `KERN_WARNING`, level 4, and
+   `printk` drops every message with `level >= console_loglevel`
+   (`kernel/printk/printk.c:1289`), so level 4 still suppressed the line.
+2. The default phase is `run`, which boots through `run_arm`, and `run_arm`
+   passed only `pti=off`; the arm's `loglevel` flag was read in
+   `application()`, a phase this arm never took. The boot's
+   `case1-command.json.gz` carried only the base `loglevel=3`.
+
+Both fixed: the arm now passes `loglevel=7`, and `run_arm` appends it. Job
+1358, two boots, the same arm:
+
+| quantity | before | after |
+|---|---:|---:|
+| `loglevel` in the qemu args | 3 | 3 and 7 |
+| `Kernel command line` | `… loglevel=3` | `… pti=off loglevel=7` |
+| console lines captured | 16 | 235 / 236 |
+| `refcount_t` lines | 0 | 0 |
+
+The console now carries the boot-time info the old level dropped, so the arm
+can print the warning's stack when the fault recurs. Neither of these two
+boots hit it: the oops remains intermittent, and this run narrows the
+apparatus rather than producing the stack. The bound boots reported clean
+before this fix carried `loglevel=3`, so "no oops" stands while "no warning"
+was not observable in them.
