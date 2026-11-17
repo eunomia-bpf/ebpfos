@@ -288,6 +288,20 @@
     "unreachable_return_source": "11caab17a4",
     "unreachable_return_host_job": 888,
     "unreachable_return_host_status": "passed mixed live/null/terminal and idempotence control; existing compiler imports zero errors",
-    "unreachable_return_host_output": "raw/kops-unreachable-exit-controls-unreachable-pointer-blocks-20261117"
+    "unreachable_return_host_output": "raw/kops-unreachable-exit-controls-unreachable-pointer-blocks-20261117",
+    "r0_unreachable_comparison_job": 889,
+    "r0_unreachable_comparison_source": "30ad544d17",
+    "r0_unreachable_comparison_after": [
+      873,
+      881,
+      882,
+      883,
+      885,
+      886,
+      887,
+      888
+    ],
+    "r0_unreachable_comparison_output": "raw/kops-definition-subset-register-r0-unreachable-paths-20261117",
+    "r0_unreachable_comparison_status": "queued; reprepare all current R0 refusals after readers; no Native build"
   }
 }
