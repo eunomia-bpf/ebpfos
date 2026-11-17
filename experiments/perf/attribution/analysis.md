@@ -2805,3 +2805,17 @@ Current isolation configuration ten-pair costs remain fork 1.135946, exec
 remains short of Native after the demonstrated overhead work; its saving
 thresholds and the mutable-field/normal-verifier limitations remain as stated
 above. Paper, benchmark, story, design and coverage definitions stay fixed.
+
+
+A further short read-only check resolves another historical premise before
+future call-live work: the current retained Native BTF already contains 95
+function-level bpf_kop_preserved_regs declarations. Its corresponding current
+unit metadata has the preserved-register table as well. This uses libbpf's
+public type/name APIs, not synthetic fixture tags or a verifier result.
+Earlier statements that the then-installed image lacked these declarations
+belong to that earlier cohort. Availability alone establishes neither that
+every call consumes them nor a spill/timing gain; existing Source-ABI MIR
+already shows the read-only per-CPU invocation without the old full scratch
+def set. Future lowering work must inspect the actual operation and its full
+native invocation contract, not infer preservation from a helper-only proof
+or rerun the old missing-declaration fixture as a production improvement.
