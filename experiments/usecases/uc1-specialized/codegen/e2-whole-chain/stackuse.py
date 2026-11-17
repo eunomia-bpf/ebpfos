@@ -137,6 +137,29 @@ def scan(path, functions):
         return dict(pool.map(one, (name for name in functions if name in table)))
 
 
+def source_call_lines(cohort, out):
+    """Retain LLVM's call/return spelling from the same matched definitions.
+
+    llvm-extract selects the definition. The text projection is a diagnostic,
+    not a parser, tail-call eligibility proof or production transformation.
+    """
+    def one(row):
+        result = dict(function=row['function'], inputs={})
+        for role, path in (('source', Path(row['source'])),
+                           ('lowered', Path(row['unit'])/'type-names.bc')):
+            bitcode = subprocess.check_output([
+                'llvm-extract-18', '--func='+row['function'], str(path), '-o', '-'])
+            text = subprocess.check_output(['llvm-dis-18', '-o', '-'], input=bitcode).decode()
+            result['inputs'][role] = dict(path=str(path), lines=[
+                line.strip() for line in text.splitlines()
+                if (re.search(r'\bcall\b', line) and '@llvm.dbg.' not in line)
+                or line.lstrip().startswith('ret ')])
+        return result
+    with ThreadPoolExecutor(max_workers=len(os.sched_getaffinity(0))) as pool:
+        rows = list(pool.map(one, json.loads(cohort.read_text())))
+    (out/'source-call-lines.json').write_text(json.dumps(rows, indent=2)+'\n')
+
+
 def mir_body(text, function, phase):
     start = '# Machine code for function '+function+':'
     end = '# End machine code for function '+function+'.'
@@ -436,6 +459,8 @@ def main():
                         help='also compile a declared-register comparison using this BTF fixture')
     parser.add_argument('--codegen', type=Path, help='the shared candidate compiler')
     parser.add_argument('--pressure-cohort', type=Path, help='diagnostic unit/function cohort instead of entry origins')
+    parser.add_argument('--retain-call-ir', action='store_true',
+                        help='retain source/lowered LLVM call and return lines from --pressure-cohort')
     parser.add_argument('--symbolic-hints', action='store_true', help='compare single-use symbolic-load allocation hints')
     parser.add_argument('--allocator-variants', action='store_true',
                         help='also compare upstream greedy spill splitting and wider bounded eviction')
@@ -493,6 +518,15 @@ def main():
     if args.out:
         args.out.mkdir(parents=True, exist_ok=True)
         (args.out / 'stackuse.json').write_text(json.dumps(result, indent=2) + '\n')
+        metrics = [dict(group=group, function=name, image=side,
+                        **{key:value for key,value in body.items() if key!='transfers'})
+                   for group, data in result.items()
+                   for name, images in data['functions'].items()
+                   for side, body in images.items() if body]
+        if metrics:
+            with (args.out/'body-metrics.csv').open('w', newline='') as stream:
+                writer = csv.DictWriter(stream, fieldnames=list(metrics[0]), lineterminator='\n')
+                writer.writeheader();writer.writerows(metrics)
         transfers = [dict(group=group, function=name, image=side, **site)
                      for group, data in result.items()
                      for name, images in data['functions'].items()
@@ -503,6 +537,8 @@ def main():
                 'group','function','image','offset','kind','indirect','target','symbol','instruction'),
                 lineterminator='\n')
             writer.writeheader();writer.writerows(transfers)
+        if args.retain_call_ir:
+            source_call_lines(args.pressure_cohort, args.out)
 
 
 if __name__ == '__main__':
