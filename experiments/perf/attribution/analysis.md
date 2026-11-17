@@ -3237,3 +3237,11 @@ The same Native base remains installed. No full-image timing replay is
 justified by the neutral static result; final clean-commit confirmation
 remains the freeze run. The pending status above is superseded by this
 actual completed proof. All intermediate failed/neutral attempts stay raw.
+After restoration Native bzImage remains 5,018,624 bytes /
+mtime_ns 1794919156527520609. Relinked AOT bzImage is 6,554,624 bytes /
+1794934863017505248; vmlinux remains 177,506,968 bytes with new mtime_ns
+1794934851955534164. The compressed image is 4,096 bytes larger than the
+1402 input; exact binary equality and new timing ratios are not claimed.
+The full bound manifest and Native object retain their earlier timestamps,
+and its constant-pool paths name the retained full export objects rather
+than the subset's prepared directory.
