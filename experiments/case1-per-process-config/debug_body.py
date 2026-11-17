@@ -112,13 +112,14 @@ def dangling(path, defined, functions=None):
     return sorted(lost & functions if functions is not None else lost)
 
 
-def function_names(path):
-    """Names the module defines as functions.
+def function_names(path, functions):
+    """Names the module defines as functions, given an `llvm-dis` listing.
 
-    `llvm-extract --func` refuses a global that happens to live in .text
-    (`C_A_D` is one), so only a name with a kind of code is worth naming.
+    `llvm-nm`'s kind letter is not this distinction: `C_A_D` and
+    `arena_kfuncs` both read T while neither has a body, and `--func` refuses
+    both. A definition line is the fact.
     """
-    return {name for name, kind in symbols(str(path)).items() if kind in 'TtWw'}
+    return set(re.findall(r'^define [^@]*@([A-Za-z0-9_.$]+)', functions, re.M))
 
 
 def symbols(path):

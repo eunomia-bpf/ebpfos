@@ -515,7 +515,7 @@ def debug(tree, raw):
     # round brings its definition along. Only functions are named - a global
     # that happens to live in .text (`C_A_D`) is refused by --func.
     defined = set(debug_body.symbols(str(checked)))
-    functions = debug_body.function_names(str(checked))
+    functions = debug_body.function_names(str(checked), debug_body.text(checked))
     reachable = raw/'debug-on.reachable.bc'
     names = [arm['root']]
     for _ in range(3):
