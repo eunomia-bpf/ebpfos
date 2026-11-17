@@ -158,6 +158,7 @@ def execute(tree, output, image, config, seconds, files, script, sampled=False, 
                   script, 'run', cpus=config['threads'], memory_mib=config['guest_memory_mib'],
                   extra_qemu_args=('-qmp', f'unix:{qmp},server=on,wait=off'),
                   timeout_seconds=timeout_seconds or seconds+180,
+                  kernel_args=config.get('kernel_args', ''),
                   retire_staging=True, on_serial=serial_callback)
         finally:
             stop.set()

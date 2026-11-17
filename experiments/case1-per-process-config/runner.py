@@ -148,6 +148,10 @@ ARMS = {
     # Same rule as process-on; the workload creates files, which is what the
     # application arm does and what the mapper workload never did.
     'process-touch': dict(bind='process', machine=None, workload='files'),
+    # The same arm with the guest's loglevel raised, so the first refcount
+    # warning that precedes the oops prints its own stack.
+    'process-on-loud': dict(bind='process', machine=None, loglevel=True),
+    'machine-off-loud': dict(bind=None, machine=None, loglevel=True),
 }
 
 SETUP = '\n'.join([
@@ -389,6 +393,10 @@ def application(tree, raw, arms):
         # 90 s deadline is kept for the machine arm and raised for the bound one
         # so a slow first start reports its log instead of being cut off.
         settings['timeout_seconds'] = 90 if not bind else 240
+        # The guest boots at loglevel=3, which suppresses WARN; a later
+        # argument wins, so this makes a refcount warning's stack visible.
+        if ARMS[arm].get('loglevel'):
+            settings['kernel_args'] = 'loglevel=7'
         metrics = realtime.collect_ros2(tree, applications, folder, 'native', settings,
                                         bind=bind)
         receipt = folder/'run'/'case1'/'publication.json.gz'
