@@ -64,7 +64,10 @@ For each milestone, when reached:
   `filemap_get_entry`, the network stack's `inet_hash_connect` and the loop
   driver's `loop_add` — while the rest of the kernel stays shared. Each variant
   is an agent-written method body that the generic producer compiled and the
-  verifier admitted; publishing and rolling back repeats under load in every
+  loader accepted — the verifier proves one of them, `filemap_get_entry` and
+  `inet_hash_connect`, and holds `alloc_pid` and `loop_add` in the trusted
+  tier, where a rejection is a placement and not a fault (`docs/design/changes.md`,
+  2026-10-29); publishing and rolling back repeats under load in every
   phase; a shared descriptor passes between the two scopes; and deferred work
   queued before a switch completes after it. Carrying those four published
   bodies costs 1.0000–1.0015 of the same image with nothing published on seven
