@@ -97,7 +97,7 @@ def transform_commands(tree, kind, script=None):
     return []
 
 
-def candidate(tree, entry, kind, out, script=None):
+def candidate(tree, entry, kind, out, script=None, source_facts=None):
     """Transform one census unit and emit it as the tree's preparation does."""
     folder = Path(entry['object']).parent
     work = out/folder.name
@@ -108,9 +108,11 @@ def candidate(tree, entry, kind, out, script=None):
         run(work, f'transform-{index}', [str(arg).replace('{input}', str(current)).replace(
             '{output}', str(output)) for arg in command])
         current = output
-    facts = work/'original-option-b.json'
-    run(work, 'original-facts', [str(tree/'compiler/bpf-codegen'), '--source-invariant-facts='+str(facts),
-                                 str(folder/'load.bc')])
+    facts = source_facts
+    if facts is None:
+        facts = work/'original-option-b.json'
+        run(work, 'original-facts', [str(tree/'compiler/bpf-codegen'), '--source-invariant-facts='+str(facts),
+                                     str(folder/'load.bc')])
     options = ['--aot-pool-namespace='+folder.name, '--source-invariants-from='+str(facts)]
     # This unit's own calls, resolved by name in the image that will run them
     # (see image_bindings): one table for every unit is a numbering the units
@@ -138,8 +140,10 @@ def main():
     parser.add_argument('--tree', type=Path, required=True)
     inputs = parser.add_mutually_exclusive_group(required=True)
     inputs.add_argument('--holder')
-    inputs.add_argument('--entries', type=Path,
+    inputs.add_argument('--entries', type=Path, action='append',
                         help='retained prepared entries instead of the shared holder inventory')
+    parser.add_argument('--original-entries', type=Path, action='append',
+                        help='original source packages supplying option B facts for changed inputs')
     parser.add_argument('--transform', required=True,
                         help='unroll | isa-v3 | unroll-isa-v3 | agent:PATH (a JSON list of '
                              'commands over {input}/{output})')
@@ -151,7 +155,7 @@ def main():
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     if args.entries:
-        baseline = json.loads(args.entries.read_text())
+        baseline = [entry for path in args.entries for entry in json.loads(path.read_text())]
         methods = [entry['target'] for entry in baseline]
         row, exported = None, {}
     else:
@@ -164,10 +168,17 @@ def main():
         baseline = [produced[name] for name in methods]
     from tools.common import thread_map, memory_workers
     jobs = memory_workers(None, root=out/'candidate-units')
+    source_facts = None
+    if args.original_entries:
+        from runtime.link.source_proposal import original_facts
+        originals = [entry for path in args.original_entries
+                     for entry in json.loads(path.read_text())]
+        source_facts = original_facts(originals, tree/'compiler/bpf-codegen',
+                                      out/'original-facts', jobs=jobs)
     # Different retained packages can reuse the same numeric unit directory.
     # Independent emitters keep separate outputs even in that case.
     with thread_map(lambda item: candidate(tree, item[1], args.transform,
-                    out/'candidate-units'/str(item[0]), args.script),
+                    out/'candidate-units'/str(item[0]), args.script, source_facts),
                     list(enumerate(baseline)), jobs=jobs) as results:
         changed = list(results)
     prepare_image(baseline, out/'baseline', frame_reader=frames, pack_objects=True)
@@ -189,7 +200,9 @@ def main():
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
-    summary = dict(holder=args.holder, entries=str(args.entries) if args.entries else None,
+    summary = dict(holder=args.holder, entries=(str(args.entries[0]) if len(args.entries)==1 else
+                   list(map(str,args.entries))) if args.entries else None,
+                   original_entries=list(map(str,args.original_entries or [])),
                    transform=args.transform, methods=len(methods),
                    discovery_members=int(row['members']) if row else None, closure_functions=len(closure),
                    closure=sorted(closure), changed_methods=sum(r['code_changed'] for r in rows),

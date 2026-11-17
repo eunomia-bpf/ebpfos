@@ -80,7 +80,9 @@ PERF_SOURCE_ENTRIES ?= $(PERF_SOURCE_COMPONENT)/entries.json
 PERF_INPUT_TRANSFORM ?= agent:native-object-inputs
 PERF_INPUT_SCRIPT ?= experiments/perf/attribution/native-object-inputs.json
 perf-m10-input-versions:
-	EBPFOS_TYPE_BTF=$(T)/inputs/native.vmlinux $(PYTHON) experiments/usecases/component-composition/version.py --tree $(T) --entries $(PERF_SOURCE_ENTRIES) --transform $(PERF_INPUT_TRANSFORM) --script $(PERF_INPUT_SCRIPT) --out $(T)/raw/attribution/$(PERF_RUN)/input-versions
+	$(PYTHON) -m tools.toolchain btf-types.so --output $(T)/compiler/types.so
+	$(PYTHON) -m tools.toolchain bpf-codegen --output $(T)/compiler/bpf-codegen
+	EBPFOS_TYPE_BTF=$(T)/inputs/native.vmlinux $(PYTHON) experiments/usecases/component-composition/version.py --tree $(T) $(foreach path,$(PERF_SOURCE_ENTRIES),--entries $(path)) $(foreach path,$(PERF_ORIGINAL_ENTRIES),--original-entries $(path)) --transform $(PERF_INPUT_TRANSFORM) --script $(PERF_INPUT_SCRIPT) --out $(T)/raw/attribution/$(PERF_RUN)/input-versions
 .PHONY: perf-m10-native-inputs
 perf-m10-native-inputs:
 	$(PYTHON) -m tools.toolchain btf-types.so --output $(T)/compiler/types.so
