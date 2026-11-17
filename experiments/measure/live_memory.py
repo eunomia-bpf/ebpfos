@@ -173,8 +173,9 @@ def main():
         if args.many:
             (raw/'many.tsv').write_text('\n'.join(lines[:args.objects or None])+'\n')
             files['cand/many.tsv'] = raw/'many.tsv'
+        rounds = 0
         chosen = []
-        for line in lines[:args.objects or None]:
+        for line in lines[:args.objects]:
             fields = line.split('\t')
             chosen.append((line, {n: known[n] for n in (fields[0], fields[4])
                                   if n != '-' and n in known}))
