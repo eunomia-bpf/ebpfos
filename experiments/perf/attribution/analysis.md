@@ -2964,6 +2964,7 @@ simultaneous real extractors on changed tiny LLVM fixture input. It also
 forces legacy equal staging output and checks retained output plus unchanged
 canonical bytes/times. The host node count is unchanged. Focused job 1401
 /1794919308432658985 runs this node through the canonical queue and passes
-in 119 seconds at 04a303f45c, kernel source 4e83a3af00. This is a host fixture,
+at 04a303f45c, kernel source 4e83a3af00: pytest reports 25.85 seconds,
+while the profiled stage spans 119 seconds. This is a host fixture,
 not a KVM execution claim. No competing canonical Source or prepared writer is started
 while CORE's repair 1399 owns those inputs.

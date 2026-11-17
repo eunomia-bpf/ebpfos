@@ -358,3 +358,7 @@ perf-compiler-subset-boot:
 .PHONY: perf-compiler-subset-resume
 perf-compiler-subset-resume:
 	$(PYTHON) experiments/edit-loop/boot_bisect.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/subset-boot --exported-subset $(PERF_SUBSET_EXPORT) --jobs $(JOBS)
+
+.PHONY: perf-compiler-full-smoke
+perf-compiler-full-smoke:
+	$(PYTHON) experiments/edit-loop/boot_bisect.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/full-smoke --smoke-only --jobs $(JOBS)

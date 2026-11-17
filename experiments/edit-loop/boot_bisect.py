@@ -180,10 +180,14 @@ def main():
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--cohort', type=Path, help='one affected-unit JSON cohort: refresh, subset boot and restore')
     parser.add_argument('--exported-subset', type=Path, help='resume a completed subset export after preparation')
+    parser.add_argument('--smoke-only', action='store_true', help='compare the installed image and Native without relinking')
     parser.add_argument('--jobs', type=int, default=os.cpu_count())
     args = parser.parse_args()
     tree, out = args.tree.resolve(), args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
+    if args.smoke_only:
+        print(json.dumps(smoke(tree, out)))
+        return
     if args.exported_subset:
         resume_subset(tree,args.exported_subset,out,args.jobs)
         return
