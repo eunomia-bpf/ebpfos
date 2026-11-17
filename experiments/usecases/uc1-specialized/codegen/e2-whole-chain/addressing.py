@@ -58,7 +58,7 @@ def counts(path, functions):
             ['llvm-objdump-18', '-d', '--no-show-raw-insn',
              '--start-address=' + hex(start), '--stop-address=' + hex(start + size),
              str(path)], text=True, errors='replace')
-        rows = 0
+        rows = pushes = pops = divisions = multiplications = 0
         absolute = 0
         relative = 0
         for line in text.splitlines():
@@ -68,8 +68,15 @@ def counts(path, functions):
             rows += 1
             absolute += body.count('movabs')
             relative += body.count('(%rip)')
+            words = body.split()
+            if words:
+                pushes += words[0].startswith('push')
+                pops += words[0].startswith('pop')
+                divisions += words[0].startswith(('div', 'idiv'))
+                multiplications += words[0].startswith(('mul', 'imul'))
         total[name] = dict(instructions=rows, movabs=absolute, rip_relative=relative,
-                           bytes=size)
+                           bytes=size, pushes=pushes, pops=pops,
+                           divisions=divisions, multiplications=multiplications)
     return total
 
 
@@ -392,8 +399,8 @@ int main(void) {
                ' and relocations only; no execution or performance claim.'))))
 
 
-def hint_body_controls(tree, physical_pairs, out):
-    """Export every real body whose allocation comparison gained overwrite pairs.
+def hint_body_controls(tree, physical_pairs, out, *, division_comparison=None):
+    """Export real bodies changed by the existing allocation or division trial.
 
     Reuse the retained component load IR, the target-binding resolver, pool
     preparation and ordinary exporter. This is a focused JIT body comparison,
@@ -405,7 +412,7 @@ def hint_body_controls(tree, physical_pairs, out):
     from tools.aot.export import export_units, csv_rows
     from tools.aot.prepare import prepare as prepare_export
     from runtime.link.image import prepare as prepare_image
-    pairs = json.loads(physical_pairs.read_text())
+    pairs = json.loads(physical_pairs.read_text()) if not division_comparison else []
     by_function = collections.defaultdict(collections.Counter)
     for row in pairs:
         if row['same_register']:
@@ -414,6 +421,15 @@ def hint_body_controls(tree, physical_pairs, out):
     enabled, disabled = (('source-abi','symbolic-hints-off') if 'symbolic-hints-off' in variants
                          else ('symbolic-hints','source-abi'))
     selected = {name for name, row in by_function.items() if row[enabled] > row[disabled]}
+    option, switch = '--bpf-symbolic-load-hints', 'hints'
+    if division_comparison:
+        with division_comparison.open() as stream:
+            compared = list(csv.DictReader(stream))
+        paired = {(r['function'], r['variant']):r for r in compared}
+        selected = {name for name,variant in paired if variant=='source-abi' and
+                    any(paired[(name,'source-abi')][key] != paired[(name,'cheap-division-control')][key]
+                        for key in ('emitted_slots','emitted_divisions','emitted_modulos'))}
+        option, switch = '--bpf-expand-constant-div32', 'enabled'
     entries = [entry for entry in json.loads((tree/'inputs/prepared/entries.json').read_text())
                if entry['target'] in selected]
     out.mkdir(parents=True, exist_ok=True)
@@ -429,19 +445,19 @@ def hint_body_controls(tree, physical_pairs, out):
         relocate(original['object'], bound, bindings, codegen=tree/'compiler/bpf-codegen',
                  ir=ir, pool_namespace=folder.parent.name, source_invariants=True,
                  codegen_options=('--type-btf='+str(tree/'inputs/native.vmlinux'),
-                    '--llvm-option=--bpf-symbolic-load-hints='+str(hint).lower()))
+                    '--llvm-option='+option+'='+str(hint).lower()))
         present = pool(bound, obj, constants)
         record = dict(original, object=str(obj), **({'constant_pool':str(constants)} if present else {}))
         if not present:
             record.pop('constant_pool', None)
-        return record, dict(function=original['target'], hints=hint,
+        return record, dict(function=original['target'], **{switch:hint}, option=option,
                             ir=str(ir), object=str(obj))
     tasks = [(entry, hint) for entry in entries for hint in (False, True)]
     with ThreadPoolExecutor(max_workers=os.cpu_count()) as workers:
         built = list(workers.map(build, tasks))
     (out/'source-comparisons.json').write_text(json.dumps([row for _,row in built], indent=2)+'\n')
     def export_arm(hint):
-        group = [(entry,row) for entry,row in built if row['hints'] == hint]
+        group = [(entry,row) for entry,row in built if row[switch] == hint]
         folder = out/('on' if hint else 'off')
         folder.mkdir(exist_ok=True)
         (folder/'entries.json').write_text(json.dumps([entry for entry,_ in group], indent=2)+'\n')
@@ -455,7 +471,7 @@ def hint_body_controls(tree, physical_pairs, out):
         options.run.mkdir(exist_ok=True)
         export_units(files, options)
         raw = options.run/'run'
-        loads = [dict(row,hints=hint) for row in csv_rows(raw/'objects/loads.csv.gz')]
+        loads = [dict(row,**{switch:hint}) for row in csv_rows(raw/'objects/loads.csv.gz')]
         bodies = list(csv_rows(raw/'objects/objects.csv.gz'))
         rows = []
         for record in bodies:
@@ -466,9 +482,9 @@ def hint_body_controls(tree, physical_pairs, out):
             obj = folder/(record['program']+'-jit.o')
             obj.write_bytes(gzip.decompress((raw/'objects'/(record['file']+'.gz')).read_bytes()))
             metrics = counts(obj, [source['function']])
-            rows.append(dict(function=source['function'], hints=hint,
+            rows.append(dict(function=source['function'], **{switch:hint},
                 **metrics[source['function']], exported_object=str(obj)))
-        return dict(hints=hint,export_rc=int(gzip.decompress((raw/'export.rc.gz').read_bytes())),
+        return dict(**{switch:hint},export_rc=int(gzip.decompress((raw/'export.rc.gz').read_bytes())),
                     loads=loads,bodies=rows)
     # A transaction plan has unique targets. Independent load-only versions
     # use two parallel guests of the same base, each retaining its own plan.
@@ -476,7 +492,8 @@ def hint_body_controls(tree, physical_pairs, out):
         arms = list(workers.map(export_arm, (False,True)))
     report = dict(selected=sorted(selected), source_comparisons=[row for _,row in built],
         arms=arms,
-        limits='Same retained real component IR, option-only allocation comparison. Parallel KVM load/JIT exports on the one Native base, no invocation of these full bodies, whole-image rebuild or workload speedup. Selection is diagnostic evidence, not an optimization/admission name list.')
+        option=option,
+        limits='Same retained real component IR, one backend-option comparison. Parallel KVM load/JIT exports on the one Native base, no invocation of these full bodies, whole-image rebuild or workload speedup. Selection is diagnostic evidence, not an optimization/admission name list.')
     (out/'receipt.json').write_text(json.dumps(report, indent=2)+'\n')
     print(json.dumps(report))
     if any(arm['export_rc'] or len(arm['bodies']) != len(entries) for arm in arms):
@@ -492,14 +509,16 @@ def main():
     parser.add_argument('--objects', type=Path, help='scan retained unit program.o files for address-load folds')
     parser.add_argument('--hint-body-controls', type=Path, metavar='TREE', help='export actual bodies with gained overwrite pairs')
     parser.add_argument('--hint-pairs', type=Path, help='existing symbolic-load-physical.json comparison')
+    parser.add_argument('--division-comparison', type=Path, help='existing pressure.csv division-policy comparison')
     parser.add_argument('--model-controls', type=Path, metavar='TREE', help='real-kernel export of source address models')
     parser.add_argument('--llvm-option', action='append', default=[], help='forward one upstream backend option to every control')
     parser.add_argument('--load-controls', action='store_true', help='also export and execute all scalar symbol-load widths')
     args = parser.parse_args()
     if args.hint_body_controls:
-        if not args.hint_pairs or not args.out:
-            parser.error('--hint-body-controls requires --hint-pairs and --out')
-        hint_body_controls(args.hint_body_controls, args.hint_pairs, args.out)
+        if not (args.hint_pairs or args.division_comparison) or not args.out:
+            parser.error('--hint-body-controls requires --hint-pairs or --division-comparison, and --out')
+        hint_body_controls(args.hint_body_controls, args.hint_pairs, args.out,
+                           division_comparison=args.division_comparison)
         return
     if args.model_controls:
         if not args.out:

@@ -359,6 +359,10 @@ perf-symbolic-load-kvm:
 perf-symbolic-real-bodies:
 	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/addressing.py --hint-body-controls $(T) --hint-pairs $(PERF_HINT_PAIRS) --out $(T)/raw/attribution/$(PERF_RUN)/real-bodies
 
+.PHONY: perf-division-real-bodies
+perf-division-real-bodies:
+	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/addressing.py --hint-body-controls $(T) --division-comparison $(T)/raw/attribution/$(PERF_RUN)/register-pressure/pressure.csv --out $(T)/raw/attribution/$(PERF_RUN)/division-real-bodies
+
 .PHONY: perf-compiler-subset-boot
 .PHONY: perf-compiler-subset-lower
 perf-compiler-subset-lower: tools
