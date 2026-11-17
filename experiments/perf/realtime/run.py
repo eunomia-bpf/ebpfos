@@ -287,7 +287,16 @@ def ros2_metrics(output, image):
     return metrics
 
 
-def collect_ros2(tree, applications, output, image, config, interference=False, host_scheduler_trace=False):
+def collect_ros2(tree, applications, output, image, config, interference=False, host_scheduler_trace=False,
+                 bind=None):
+    """One ROS 2 dataflow boot.
+
+    `bind` runs the controller manager under a published kernel rule, so that
+    node's calls take the selected body while the other nodes keep the
+    image's own: `bind` holds the loader's guest path, the plan's guest path
+    and the files to stage (`files`). The manager keeps one pid (a shell that
+    execs the loader), so the shutdown below still reaches it.
+    """
     output.mkdir(parents=True, exist_ok=True)
     files = ros2_runtime_files(applications)
     if interference:
@@ -298,6 +307,11 @@ def collect_ros2(tree, applications, output, image, config, interference=False, 
     files['ros2-library-path'] = libraries
     files['control-system.urdf'] = HERE/'control-system.urdf'
     files['ros2-control.yaml'] = HERE/'ros2-control.yaml'
+    manager = '/opt/ros/kilted/lib/controller_manager/ros2_control_node --ros-args --params-file /ros2-control.yaml'
+    if bind:
+        files.update(bind['files'])
+        manager = ("/bin/busybox sh -c 'exec " + bind['loader'] + " --result /output/publication.json"
+                   " --process-tree $$ " + bind['plan'] + " -- " + manager + "'")
     script = SETUP + '''
 export PATH=/opt/ros/kilted/bin:/usr/local/bin:/usr/bin:/bin
 export PYTHONHOME=/usr
@@ -313,7 +327,7 @@ ulimit -l unlimited
 set +e
 /opt/ros/kilted/lib/robot_state_publisher/robot_state_publisher --ros-args -p robot_description:="$(/bin/busybox cat /control-system.urdf)" > /output/robot-description.txt 2>&1 &
 publisher_pid=$!
-/opt/ros/kilted/lib/controller_manager/ros2_control_node --ros-args --params-file /ros2-control.yaml > /output/controller-manager.txt 2>&1 &
+@MANAGER@ > /output/controller-manager.txt 2>&1 &
 manager_pid=$!
 /usr/bin/python3.12 /opt/ros/kilted/lib/controller_manager/spawner joint_state_broadcaster forward_position_controller -c /controller_manager --controller-manager-timeout 10 --switch-timeout 5 > /output/spawner.txt 2>&1
 spawner_status=$?
@@ -358,6 +372,7 @@ echo $? > /output/stress.rc
 '''+finish
         script = script.replace(' echo CASE_REALTIME_START', load+'\n echo CASE_REALTIME_START')
         script = script.replace(' echo CASE_REALTIME_END', end+'\n echo CASE_REALTIME_END')
+    script = script.replace('@MANAGER@', manager)
     execute(tree, output, image, config, 2, files, script, timeout_seconds=90,
             host_scheduler_trace=host_scheduler_trace)
     metrics = ros2_metrics(output, image)

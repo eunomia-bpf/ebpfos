@@ -289,6 +289,41 @@ def summarize(raw):
     return arms
 
 
+def application(tree, raw, arms):
+    """The case's claim on the ROS 2 dataflow, one boot per arm.
+
+    The controller manager runs under the published rule (the bound arm) or as
+    the image runs it (the machine arm); everything else in the dataflow, the
+    payload and the report are the existing ROS 2 case's.
+    """
+    from experiments.perf.realtime import run as realtime
+    applications = Path('/workspaces/store/apps/static')
+    config = json.loads((HERE/'config.json').read_text())
+    export = tree/'inputs/usecases/case1'/config['bound_arm']/'package/export'
+    staged = {}
+    for name, source in json.loads((export/'files.json').read_text()).items():
+        staged['candidate/'+name] = Path(source)
+    rows = []
+    for arm in arms:
+        folder = raw/'application'/arm
+        bind = None
+        if ARMS[arm]['bind']:
+            bind = dict(loader='/image-link',
+                        plan='/candidate/image.tsv',
+                        files=dict(staged, **{'image-link': LOADER}))
+        metrics = realtime.collect_ros2(tree, applications, folder,
+                                        'native', {'warmup_seconds': 2}, bind=bind)
+        receipt = folder/'run'/'case1'/'publication.json.gz'
+        metrics['publication'] = (json.loads(gzip.decompress(receipt.read_bytes()))
+                                   if receipt.is_file() else None)
+        metrics['arm'] = arm
+        rows.append(metrics)
+        print(json.dumps({k: metrics[k] for k in ('arm', 'statuses', 'controllers',
+               'reported_joint_state_rates_hz', 'max_logged_overrun_loop_ms')}))
+    (raw/'application'/'arms.json').write_text(json.dumps(rows, indent=2)+'\n')
+    return rows
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--tree', type=Path, required=True)
@@ -296,13 +331,16 @@ def main():
     parser.add_argument('--boots', type=int, default=1)
     parser.add_argument('--arms', default='machine-off,process-on')
     parser.add_argument('phase', nargs='?', default='run',
-                        choices=('codegen', 'run', 'summarize'))
+                        choices=('codegen', 'run', 'summarize', 'application'))
     args = parser.parse_args()
     tree, raw = args.tree.resolve(), args.raw.resolve()
     arms = args.arms.split(',')
     raw.mkdir(parents=True, exist_ok=True)
     if args.phase == 'codegen':
         codegen(tree, raw, arms)
+        return
+    if args.phase == 'application':
+        application(tree, raw, arms)
         return
     if args.phase == 'summarize':
         for arm in summarize(raw):
