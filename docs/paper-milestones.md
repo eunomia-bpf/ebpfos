@@ -1,6 +1,6 @@
 # Paper milestones
 
-No change goes into docs/paper without the operator's agreement (operator, 2026-11-12: "论文不能改. 除非我同意."). On 2026-11-15 he added "你原话里要你同意的东西（benchmark 设置、论文、故事、设计）保持原样是吧? 确认一下.", "强调一下, 通知其他人" and "所有都不能问我". Coordinator's decision (2026-11-17, after the six-hour audit of 05:52 found this file and AGENTS.md in conflict): the paper stays as it is, and no agent drafts a new version, because a new version exists only to be agreed and he asked not to be asked. The 11-26 and 11-30 rows below therefore wait for his word; the results freeze and publication (2026-11-20 to 11-23, Freeze schedule) go ahead, and their numbers are published in runs.csv and the analyses.
+No change goes into docs/paper without the operator's agreement (operator, 2026-11-12: "论文不能改. 除非我同意."). On 2026-11-15 he added "你原话里要你同意的东西（benchmark 设置、论文、故事、设计）保持原样是吧? 确认一下.", "强调一下, 通知其他人" and "所有都不能问我". assistant writes the paper (operator, 2026-11-03: "论文 assistant 负责写."; 2026-11-12 18:57Z: "删除所有的论文叫我来写的话."). Coordinator's decision (2026-11-17 12:5x UTC, replacing the one of 06:42, which left those two sentences out; six-hour audit of 11:52, finding 2): docs/paper stays exactly as it is, and the coordinator writes the 12-01 version in docs/paper-1201/, keeping the story and the approved case-study list. It is delivered as a finished draft on 11-26 and stated in the report, with no question put to him; it replaces docs/paper only when he agrees. The results freeze and publication (2026-11-20 to 11-23, Freeze schedule) feed it.
 
 ## Target
 
