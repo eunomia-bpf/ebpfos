@@ -15,6 +15,7 @@ import os
 from pathlib import Path
 import subprocess
 from tools.common import profiled_run
+from tools.aot.elf import rename_repeated_sections
 
 
 class BackendFailure(subprocess.CalledProcessError):
@@ -85,6 +86,12 @@ def emit(directory, source, output, *, codegen, environment=None, name='codegen'
             result = rc, diagnostic
     if strip_debug:
         subprocess.run(['llvm-objcopy-18', '--strip-debug', str(pending)], check=True)
+        # llvm-objcopy keeps every section a module emitted under one name, and
+        # libbpf derives one map per .rodata/.data/.bss name: it rejects the
+        # object when a name repeats (-EINVAL on object_0.rodata). Only libbpf
+        # reads these by name, so the first keeps it and the rest are told
+        # apart by index. `pack_object` does the same for the retained copy.
+        rename_repeated_sections(pending)
     pending.replace(output)
     return result
 

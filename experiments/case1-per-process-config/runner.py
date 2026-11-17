@@ -542,8 +542,7 @@ def debug(tree, raw):
     # every definition the reachable set had (3,962 here) and still holds the
     # check.
     command(raw, 'chain', [tree/'compiler/version-object', reachable, chain, '',
-                           '--inline-chain='+arm['root'],
-                           '--inline-chain=cmp_map_id', '--extract-chain'])
+                           '--inline-chain='+arm['root'], '--extract-chain'])
     checked = chain
     out = tree/'inputs/usecases/case1/debug-on'
     entries = compile_proposal(tree, None, [arm['root']], out, bitcode=checked,
