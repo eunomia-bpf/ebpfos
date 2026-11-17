@@ -1,0 +1,3 @@
+job,image,linked_entries,restored_entries,linked_operations,restored_operations,publication_error,restoration_error,exact_splice_markers,all_clients_active,pg_amcheck_rc,nginx_requests_s,redis_set_s,redis_get_s,postgres_tps,boot_bytes,boot_mtime_ns,raw
+1427,native,1,1,1,1,0,0,9,True,0,69892.41,26958.54,114116.18,4243.889627,5018624,1794919156527520609,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261117-case4-owner-fixed-native
+1428,aot,1,1,1,1,0,0,9,True,0,59132.85,27145.14,117467.41,3864.414571,6550528,1794929003245344062,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261117-case4-owner-fixed-aot

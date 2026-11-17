@@ -858,3 +858,65 @@ lifetime defect remains open; these successful runs do not repair it.
 Raw receipts, nine FILE_SPLICE_BYTES_OK markers in each serial log and
 application snapshots remain at TREE/raw/usecase-applications/
 20261117-case4-mixed-{native,aot}. No new base/image was built.
+
+### Mixed-file control after the operations-owner repair, November 17
+
+Question: on the repaired full isolation pair, do a process's original,
+selected, retained and fresh file handles preserve their callbacks and exact
+bytes across live publication/withdrawal while the three applications run?
+The original operations-only component and unchanged mixed-file controller
+are reused. Jobs 1427 /1794930448458149237 (Native, actual 92990b8872) and
+1428 /1794930457501691152 (AOT, actual ae3efee472) both run kernel source
+4e83a3af00 and pass in 72 and 61 target seconds respectively. These are two
+real KVM correctness runs; the shared runtime-observer/helper build explains
+their sequential dependency. Neither builds a new image or base.
+
+Both use the same repaired pair as the completed performance/control-loop
+cohorts: Native 5,018,624 bytes / mtime_ns 1794919156527520609, AOT
+6,550,528 / 1794929003245344062. CORE's disassembly confirms the operations
+owner lock/unlock in both images; the following results are the actual
+transaction checks, rather than an inference from that disassembly.
+
+| Observation | Native | AOT |
+| --- | --- | --- |
+| Root and operations table published/restored | 1 / 1 each | 1 / 1 each |
+| Publication/restoration errors | 0 / 0 | 0 / 0 |
+| Old versus selected same-inode target handles | Original / selected, distinct tables | Original / selected, distinct tables |
+| Selected handle after withdrawal | Selected callback retained | Selected callback retained |
+| Fresh target after withdrawal | Original callback, unbound | Original callback, unbound |
+| Old/new/retained/fresh ramfs handles | Original callback, unbound | Original callback, unbound |
+| Exact target/peer splice checks | Five / four | Five / four |
+| Three clients active in all four lifecycle snapshots | Yes | Yes |
+| Workers, sampled HTTP/Redis bytes and pg_amcheck | Pass | Pass |
+
+Each run retains nine `FILE_SPLICE_BYTES_OK` markers. The target's five
+transfers return 4,096 exact bytes; the different-filesystem peer's four
+return its distinct 35-byte contents. Two target transfers use the selected
+callback, including after withdrawal; the remaining target transfers and
+all peer transfers use their original callbacks. Observed inode/table/
+callback addresses are in
+[mixed-file-handles-owner-fixed-20261117.csv](mixed-file-handles-owner-fixed-20261117.csv).
+This succeeds for the retained component against both current bases; no
+binding failure or native fallback is substituted for a selected transfer.
+The selected original-body method still uses the trusted tier after its
+recorded normal-verifier pipe-buffer offset refusal; this supplies no new
+verification or coverage claim.
+
+Unpaired diagnostic rates are Native/AOT: nginx 69,892.41/59,132.85 requests/s,
+Redis SET 26,958.54/27,145.14 and GET 114,116.18/117,467.41 requests/s,
+PostgreSQL 4,243.889627/3,864.414571 TPS. These correctness windows are not
+paired timing measurements, so they establish neither an overhead ratio nor
+a specialization gain. Publication state, active-client observations, image
+inputs and those rates are retained in
+[switch-owner-fixed-results-20261117.csv](switch-owner-fixed-results-20261117.csv).
+
+This control demonstrates the recorded handle lifetime and selected versus
+unselected operations types; two successful runs do not prove the absence
+of every concurrent owner-lifetime race. It supplies no arbitrary pathname/
+inode predicate, unselected new file in the same filesystem, per-request
+boundary selector, every-response validation or ext4 execution. The
+original-body version has no measured specialization gain. These limits
+remain open parts of case 4 and use case 1. Existing workloads/settings,
+paper numbers and design stay unchanged. Raw stays at
+TREE/raw/usecase-applications/20261117-case4-owner-fixed-{native,aot}, with
+their corresponding steps directories; the older controls remain intact.
