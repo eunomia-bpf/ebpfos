@@ -25,7 +25,7 @@
   "assumed_configuration": "vm.mmap_min_addr",
   "debug_arm": {
     "name": "debug-on",
-    "root": "check_panic_on_warn",
+    "root": "shmem_get_folio_gfp",
     "assumption": {
       "global": "panic_on_warn",
       "value": 1,
@@ -33,7 +33,6 @@
     },
     "fold": "verified: the two bodies differ at the check_panic_on_warn definition (icmp eq i32 1, 0), so the fold changes the decision",
     "claim": "a warning raised by the selected process ends that boot while the peer's identical warning only logs",
-    "blocker": "none. The checked body is two replays plus a link (debug_body.py, verified); the image, its kernel.config and every other lane's measurement stay 04-isolation. Remaining is the arm's boot: publish that body to one process and raise the corruption from that process's own workload.",
     "note": "the switch rewrites kernel.config, so it runs in a window the other image users agree to, and RUNG=04-isolation without the fragment restores the case-study image",
     "checks": {
       "chosen": [
@@ -57,6 +56,11 @@
       ],
       "body": "a unit's exact Kbuild command is saved in build/<unit>.cmd; replaying it with the check's define gives the same function with the check in its body. The reporter it calls (lib/list_debug.c __list_add_valid_or_report, built only under CONFIG_LIST_HARDENED) is a separate unit, so its own replay is linked in as well: mm/shmem.o with DEBUG_LIST+LIST_HARDENED plus lib/list_debug.o defines the check inside shmem_get_folio_gfp with no undefined symbol, and 0 references without it.",
       "trigger": "a list_add in a path ordinary file I/O reaches (add_to_page_cache_lru and shmem_add_to_page_cache are in prepared/entries.json), with the inspected process handing a corrupted list"
-    }
+    },
+    "units": [
+      "mm/.shmem.o.cmd"
+    ],
+    "reporter": "lib/.argv_split.o.cmd:kernel/lib/list_debug.c",
+    "body": "one checked body: mm/shmem.c compiled from its own saved Kbuild command with CONFIG_DEBUG_LIST and CONFIG_LIST_HARDENED, plus lib/list_debug.c as the reporter, substituted into the shared linked IR (debug_body.py substitute). Package it with `runner.py ... debug`, bind it with --process-tree like process-on, and every other process keeps the image's body."
   }
 }
