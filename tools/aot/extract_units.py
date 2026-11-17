@@ -14,10 +14,20 @@ from pathlib import Path
 
 from tools.aot.lower_stage import runner
 from tools.aot.outputs import write_if_changed
-from tools.common import memory_workers
+from tools.common import memory_workers, file_lock
 
 
 def extract(tree, units_tool, native, modules, jobs):
+    # The generator and publisher share staging paths, stable IDs and index.
+    # Serialize just these writers; each invocation still forks its measured
+    # worker pool, and unrelated tree work does not take this resource lock.
+    staging = tree/'src.staging'
+    staging.mkdir(parents=True, exist_ok=True)
+    with file_lock(staging/'.extract.lock'):
+        return _extract(tree, units_tool, native, modules, jobs)
+
+
+def _extract(tree, units_tool, native, modules, jobs):
     run = runner(tree, native)
     sources, staging = tree/'src', tree/'src.staging'
     sources.mkdir(parents=True, exist_ok=True)
@@ -59,7 +69,10 @@ def extract(tree, units_tool, native, modules, jobs):
                     if unchanged:
                         pass
                     elif target.is_file() and filecmp.cmp(staged, target, shallow=False):
-                        staged.unlink()
+                        # Keep equal scratch outputs too. The canonical unit
+                        # retains its time; a later generation overwrites its
+                        # own staging path without deleting build products.
+                        pass
                     else:
                         os.replace(staged, target)
                         changed += 1

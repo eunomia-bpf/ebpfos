@@ -67,6 +67,9 @@ perf-m10-writer-controls:
 .PHONY: perf-cpu-producer-controls
 perf-cpu-producer-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -c "import subprocess; from tests.toolchain import build; subprocess.run([str(build('idioms/test_percpu_effects.cpp'))],check=True)"
+.PHONY: perf-source-extract-controls
+perf-source-extract-controls:
+	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q tools/aot/test_rung.py::test_make_tree_sync_extraction_and_retained_native_inputs
 .PHONY: perf-m10-image-field-writers
 PERF_WRITER_MANIFEST ?= $(T)/inputs/link.json
 perf-m10-image-field-writers:

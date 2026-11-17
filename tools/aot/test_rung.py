@@ -364,8 +364,27 @@ def test_make_tree_sync_extraction_and_retained_native_inputs(tmp_path, monkeypa
     assert len(current) == len({row['function'] for row in current}) == len(table)
     assert unchanged == {name: (path.read_bytes(), path.stat().st_mtime_ns) for name,path in retained.items()}
     assert not list((persistent/'src.staging').glob('*/*.bc'))
+    # Older generators can still emit identical scratch files. Keep those
+    # outputs while preserving canonical bytes/mtime, rather than unlinking.
+    real_run = subprocess.run
+    def duplicate_outputs(command, *args, **options):
+        if str(command[0]) == str(extractor):
+            command = list(command)
+            for flag in ('--existing-units', '--source-module-index'):
+                index = command.index(flag)
+                del command[index:index+2]
+        return real_run(command, *args, **options)
+    with monkeypatch.context() as legacy:
+        legacy.setattr('tools.aot.extract_units.subprocess.run', duplicate_outputs)
+        extract(persistent, extractor, native, [ir], 1)
+    assert list((persistent/'src.staging').glob('*/*.bc'))
+    assert unchanged == {name: (path.read_bytes(), path.stat().st_mtime_ns) for name,path in retained.items()}
     ir.write_text(ir.read_text().replace('ret i32 2', 'ret i32 3'))
-    extract(persistent, extractor, native, [ir], 16)
+    # Independent consumers may request the same changed Source concurrently.
+    # Both must finish with one consistent stable-ID/index publication.
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        list(pool.map(lambda _: extract(persistent, extractor, native, [ir], 16), range(2)))
     assert (retained['first'].read_bytes(), retained['first'].stat().st_mtime_ns) == unchanged['first']
     assert retained['second'].read_bytes() != unchanged['second'][0]
     # A real extraction can add a unit while make is reading its prerequisite
