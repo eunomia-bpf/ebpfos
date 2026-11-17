@@ -47,3 +47,22 @@ The 19 `scalar` rows are the compiler's: `stage_microcode` opens with
 Verification is pending an image: the kernel commit is `8b1e8e6c5`, built
 into `verifier.o` (15:15), and job 922 rebuilds the Native image after
 KOPS's 921 finishes.
+
+## The compiler's constant-base loads (322 rows)
+
+Beyond the helper-argument family, 322 of the `invalid mem access 'scalar'`
+rows open the failing access as a constant base:
+
+```
+36: (b7) r7 = 0                     ; R7=0
+51: (61) r1 = *(u32 *)(r7 +80)      ; R7 invalid mem access 'scalar'
+```
+
+and `stage_microcode` as `0: (b7) r1 = 28; 1: (61) r1 = *(u32 *)(r1 +0)`.
+Those are addresses that the source reached through a base the lowering
+folded to a constant: a per-cpu word at a known offset (`mov %gs:28`), or a
+zero-based static address. Neither reaches `native_seq_memory_load`'s per-cpu
+branch, which requires an `R_X86_64_32S` relocation against a per-cpu
+symbol, and neither carries a base register the verifier can type. The
+refusal is correct for the instructions as emitted; the defect is in the
+lowering, not in a verifier rule, so no verifier relaxation is claimed here.
