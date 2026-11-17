@@ -204,3 +204,30 @@ value-level error the verifier cannot see, because the xarray's entry types are
 opaque to it and every load it does perform is proved by the frame and the
 pointer provenance rules. That is a limit of *this* injection, recorded as
 measured rather than presented as a refusal.
+
+### Result: the injected logic error loads and stays in its scope
+
+`case2-inject-logic-filemap-20261117` (job 1344), the moved-entry body on the
+same holder:
+
+| field | value |
+|---|---|
+| `loader_rc` | 0 in 2 of 2 |
+| `linked_entries` / `restored_entries` | 1 / 1 in 2 of 2 |
+| `publication_error` / `restoration_error` | 0 / 0 |
+| tier | **verified** in 2 of 2, `load_error 0` |
+| `methods_executed` | 1 in 2 of 2 |
+| `other_task_executions` | **0** in 2 of 2 |
+| `shared_object_read_across_cgroups`, `deferred_completed` | True in 2 of 2 |
+
+The body with the logic error is admitted, publishes in both scopes, executes,
+and nothing runs in the other cgroup — the confinement half of the clause, on
+the runtime side. What is **not** yet established for this clause is a
+*consequence*: these phases have the publication live, and the peer keeps
+building, but the run does not yet record a peer-observable that the error
+would have broken. The peer's observable is `buildctl`'s own round trip, which
+runs in `agent-build-20261116`'s harness and not in `scoped.py`'s, so the
+consequence statement needs one run of the build workload with an injected body
+live — `run.py --pair …` already takes a pair and the harness is unchanged.
+That run is the next step for this clause, and the numbers above are its
+prerequisite rather than its substitute.
