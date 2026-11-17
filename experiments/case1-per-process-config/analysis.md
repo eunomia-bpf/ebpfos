@@ -95,8 +95,10 @@ records every startup status 0, both controllers `active`, `/joint_states`
 at 834 and 878 Hz, `max_logged_overrun_loop_ms` 3.20 and the commanded
 position observed. So the dataflow itself is sound on this image.
 
-The bound arm does not complete. `ros2_control_node` under the rule oopses on
-its first file creation (`ramfs_mknod` → `__d_instantiate` →
+The bound arm does not complete, and it fails in two different ways.
+
+First, an intermittent kernel fault: in one boot `ros2_control_node` under the
+rule oopsed on its first file creation (`ramfs_mknod` → `__d_instantiate` →
 `d_flags_for_inode` → `ebpfos_operations_resolve` →
 `bpf_operations_set_put`), writing refcount at `0xc0000000`
 (`/workspaces/store/trees/edit-loop-native/raw/case1/20261117/application/process-on/run-serial.log.gz`):
@@ -119,10 +121,21 @@ own 28 boots never create a file from a task holding a rule (the case's
 workload only maps memory), so the difference is this dataflow creating files
 with a rule published.
 
-This is reported as an open defect with its raw trace, not as a case result.
-It is the first thing the case's application arm contributed: the per-process
-configuration works for the workload it was measured on and the same image
-oopses once a real application creates files under a rule.
+It is intermittent, which is recorded rather than smoothed over: an identical
+rerun of the same arm on the same image (no extra kernel arguments) completed
+the dataflow with no fault. Three bound boots were run in all; one oopsed.
+
+Second, every bound boot so far hangs at shutdown: the serial log shows the
+dataflow's two markers and then `ROS shutdown PIDs`, and the guest's console
+goes inactive for the collector's 240 s, so no `run/` directory and no metrics
+are produced even in the boots that do not fault. So the bound arm's numbers
+are not available for a reason that is not the configuration, and the arm
+reports that instead of a number.
+
+Both are reported as open defects with their evidence, not as case results.
+The machine arm's complete run alongside them is what makes the application
+part of this case non-speculative: the dataflow works on the image, and the
+same dataflow under a rule fails two ways that the case did not introduce.
 
 ## Limits
 
