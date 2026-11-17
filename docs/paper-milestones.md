@@ -122,7 +122,8 @@ For each milestone, when reached:
   with nothing published. `socket` publication cost is 1.12–1.20 in the AOT arm (bimodal
   within the run, cv 0.042) and **1.171 at cv 0.013 in the Native arm**, so
   the cost is real on that path in both kernels while its AOT magnitude is
-  only pinned to a range; `file-fault` is unresolvable (cv 0.132). One component
+  only pinned to a range; `file-fault` is unresolvable: its composed/Native ratio has cv 0.132, with
+  the Native arm alone at 0.165 and the image column at 0.116. One component
   candidate, `loop_add`, has no release variant, so it publishes the image's
   own body; `lo_ioctl` and `pci_restore_rebar_state` are blocked by
   `CONFIG_IA32_EMULATION` and `CONFIG_PM` being unset. Two image cohorts were
