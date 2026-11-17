@@ -472,6 +472,18 @@
     "call_result_pointer_class_seconds": 667,
     "call_result_pointer_class_tools_seconds": 49,
     "call_result_pointer_class_actual_memory_bytes": 16106127360,
-    "call_result_pointer_class_sampled_pss": 12449052672
+    "call_result_pointer_class_sampled_pss": 12449052672,
+    "inline_prefix_source": "b4ae6d68fd300869e3c89b339dbfb2026533467c",
+    "inline_prefix_host_job": 930,
+    "inline_prefix_host_status": "SUCCESS10s; existing15-mode fixture; exact inline prefix and record-order positives,wrongoffset/type and direct-caller conflict negatives,inline-only fallback retained;25imports0errors",
+    "inline_prefix_host_actual_source": "b4ae6d68fd",
+    "inline_prefix_host_actual_kernel_source": "6f62d6e8f",
+    "inline_prefix_host_sampled_pss": 465930240,
+    "inline_prefix_next_load_after": [
+      929,
+      930
+    ],
+    "inline_prefix_next_load_baseline": "raw/kops-definition-subset-register-call-result-c-descriptions-20261117/verification",
+    "inline_prefix_production_cause": "complete caller C record allocation gets inline list-head first-member aliases; old object map marks valid zero-offset embedded views conflicting; preserve caller-local layout with existing embeddedObject matcher"
   }
 }

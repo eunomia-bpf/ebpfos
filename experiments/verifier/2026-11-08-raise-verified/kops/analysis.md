@@ -5502,3 +5502,24 @@ recorded separately. The image identity stayed5014528bytes withmtime_ns
 job budget; summed fork-shared RSS is not a private-memory charge. The queued
 Native927 began only after926 completed. No identical class replay follows;
 the next step must identify an additional cause in actual caller/type data.
+
+The next concrete source cause is an allocation with both a caller-local
+complete-record debug binding and inline list-helper first-member bindings.
+In the actual caller, the complete record is256bits and its first embedded
+list record128bits at offset zero. The old map marks these distinct, legitimate
+views as a conflict, losing the later field pointer descriptions. Ordinary
+call-result support alone could not recover those fields.
+
+Sourceb4ae6d68fd visits caller-local bindings before inline bindings. An inline
+view leaves the caller's original complete C description intact only when the
+existing embeddedObject matcher establishes that exact zero-offset subobject.
+Unrelated inline types and conflicting caller-local descriptions remain
+unresolved. The original pointer DI and annotations remain; no source
+instruction, call operand, compiled definition or runtime operation changes.
+
+Host930 completed the existing15-mode fixture in10s on sourceb4ae6d68fd,
+kernel source6f62d6e8f,4GiB budget and465930240-byte PSS. Added controls cover
+exact embedded views, wrong member offset/type, conflicting caller-local views,
+debug-order independence and the existing inline-only fallback. All original
+controls and25 compiler import cases pass. This is host evidence; actual new
+admission remains pending a focused seven-entry load after Native929.
