@@ -340,7 +340,12 @@
     "ordinary_noreturn_host_status": "passed ordinary external/source-noreturn continuation; call retained, live/terminal intact, idempotent; existing25 imports zero errors",
     "residual_r0_comparison_job": 900,
     "residual_r0_comparison_source": "b12026321b",
-    "residual_r0_comparison_status": "running after host899;automatic22 residualR0 entries from898;same post891 Native",
-    "residual_r0_comparison_output": "raw/kops-definition-subset-register-r0-ordinary-noreturn-20261117"
+    "residual_r0_comparison_status": "SUCCESS22rows15verified7rejected0budget0infra0incomplete;2R0remain",
+    "residual_r0_comparison_output": "raw/kops-definition-subset-register-r0-ordinary-noreturn-20261117",
+    "residual_r0_verified": 15,
+    "residual_r0_remaining": 2,
+    "residual_r0_seconds": 333,
+    "residual_r0_actual_memory_bytes": 13958643712,
+    "residual_r0_sampled_pss": 1581369344
   }
 }

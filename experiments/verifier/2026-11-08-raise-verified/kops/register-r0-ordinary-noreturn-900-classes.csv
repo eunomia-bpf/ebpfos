@@ -1,0 +1,9 @@
+status,first_error_class,native_sequence,entry_programs,bodies
+verified,verified,False,13,25
+verified,verified,True,2,4
+rejected,pointer_provenance,False,2,6
+rejected,other,True,1,3
+rejected,offset_bounds,False,1,2
+rejected,register_initialization,False,1,1
+rejected,memory_bounds,True,1,2
+rejected,register_initialization,True,1,1

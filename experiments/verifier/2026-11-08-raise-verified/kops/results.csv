@@ -348,3 +348,4 @@ c6acd9425_source,will-896,variadic_register_abi_host_iterator,,,,,,,17,FAILfixtu
 c6acd9425_source,will-897,variadic_register_abi_host_canonical,,,,,,,11,PASShost2and5fixedargs;scalar64anddeclared32tail;sourceABIretained;instructionidentity;LLVMverify;idempotent;8GiBPSS470426624;notguestgain
 c6acd9425_owner891,will-898,register_class_physical_abi,144,,65,78,0,0,466,1budget;0R12;54remainingregister;0missing;frozen6144/3/60;baseline035basechanged;14GiBactualPSS2650030080
 c6acd9425_source,will-899,ordinary_noreturn_registration_host,,,,,,,18,PASShostordinaryexternalcontinuation;callretained;liveandKOpterminalintact;idempotent;25imports0errors;notguestgain
+c6acd9425_owner891,will-900,residual_r0_ordinary_noreturn,22,,15,7,0,0,333,0budget0missing;2R0remain;6144/3/60;Nativeunchangedfrom898;13GiBactualPSS1581369344

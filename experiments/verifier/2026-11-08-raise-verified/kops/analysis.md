@@ -5149,3 +5149,34 @@ Host evidence only; the next real comparison takes all22 residual R0 entries.
 The shared binding-tools target now explicitly refreshes abi.so and
 subprograms.so along with the packager/backend before make refreshes roots,
 so a focused repair cannot silently consume an old installed pass.
+
+### 2026-11-17: residual R0 focused result
+
+900 tests all22 R0 entries remaining after898 on the same captured Native
+image5010432/mtime_ns1794894843944256681, kernelc6acd9425e7214a1b87b20c874a5aae75701b7fa
+from owner891. The ordinary-noreturn protection relaxation is compiled through
+the refreshed shared subprograms pass. Sourceb12026321b; frozen6144MiB/3loads/
+60CPU seconds/2048batch/600timeout. All22 normal-load verdicts complete, with
+zero missing, infrastructure, incomplete or budget outcomes.
+
+| Outcome | Baseline898 selected entries | Focused900 |
+| --- | ---: | ---: |
+| Verified | 0 | 15 |
+| R0 initialization refusal | 22 | 2 |
+| Other verifier refusal | 0 | 5 |
+
+The five other refusals are2 pointer provenance,1 offset bounds,1 memory
+bounds and1 unsupported helper. In particular, an alloc_low_pages path now
+reaches bpf_unspec helper0; that raw refusal remains a trusted label, not a
+verified entry. skb_push/skb_put remain R0 refusals; their shared mechanism
+needs diagnosis. The15 new focused passes are distinct from898's65 passes;
+only VERIFIED/common measurement may publish their image-definition join.
+A focused cohort of previously rejected entries gives no corpus regression
+guarantee. No workload boot or new Native/AOT image was built.
+
+Compiler refresh35s, class333s; actual13GiB from20 declared, sampled
+PSS1581369344bytes, no aggregate excess. Generated entry/comparison/class
+tables, preparation, completeness and queue/memory/times evidence are
+committed here; all raw guests remain in the run folder. The prepared writer
+is released after900. Next class is physical parameter projection after IPO;
+KOperation/known registered terminal protection and frozen settings stay.

@@ -1,0 +1,23 @@
+function,before,after,first_diagnostic
+alloc_low_pages,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+kthread,rejected,verified,no terminating verifier diagnostic
+kernel_init,rejected,verified,no terminating verifier diagnostic
+smp_stop_nmi_callback,rejected,verified,no terminating verifier diagnostic
+reenter_kprobe,rejected,verified,no terminating verifier diagnostic
+unpack_to_rootfs,rejected,rejected,R6 invalid mem access 'mem_or_null'
+find_link,rejected,verified,no terminating verifier diagnostic
+get_signal,rejected,rejected,R7 invalid mem access 'trusted_ptr_or_null_'
+devtmpfsd,rejected,verified,no terminating verifier diagnostic
+spp_getpage,rejected,verified,no terminating verifier diagnostic
+call_usermodehelper_exec_async,rejected,verified,no terminating verifier diagnostic
+save_mr,rejected,rejected,value -51539607552 makes untrusted_ptr_ pointer be out of bounds
+param_check_unsafe,rejected,verified,no terminating verifier diagnostic
+__x64_sys_exit,rejected,verified,no terminating verifier diagnostic
+__x64_sys_exit_group,rejected,verified,no terminating verifier diagnostic
+netlink_proto_init,rejected,verified,no terminating verifier diagnostic
+skb_push,rejected,rejected,R0 !read_ok
+genl_pernet_init,rejected,verified,no terminating verifier diagnostic
+ip_rt_init,rejected,verified,no terminating verifier diagnostic
+__secure_computing,rejected,rejected,"invalid access to memory, mem_size=28 off=28 size=4"
+skb_put,rejected,rejected,R0 !read_ok
+proc_taint,rejected,verified,no terminating verifier diagnostic
