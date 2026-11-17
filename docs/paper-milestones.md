@@ -94,8 +94,15 @@ For each milestone, when reached:
     pair pinned in that run's `inputs.json` (`native.bzImage` 5,018,624 B /
     `1794919156527520609`, `aot.bzImage` 6,554,624 B /
     `1794934863017505248`).
-  - Correctness corpora on the four-component pair: LTP job 717 (2,996 rows, 0
-    outcome changes), selftests job 728 (750 rows, 5 movements, both bins).
+  - Correctness corpora on the four-component pair, both recomputed from their
+    CSVs by CORE 2026-11-17: LTP job 717,
+    `raw/components/scoped-cases-four-20261113/scope-correctness.csv`, **2,996
+    rows, 0 differing from baseline**, the 14 `failed` rows being the single
+    case `fcntl18`; selftests job 728,
+    `raw/components/scoped-kst-four2-20261113/scope-correctness.csv`, **750
+    rows over 125 binaries, 123 stable in every pass and both scopes**, the two
+    that move being `ipc__msgque` (failed/skipped) and
+    `pidfd__pidfd_autoreap_test` (failed/passed).
   - Analysis: `experiments/usecases/component-composition/analysis.md`. C1's
     six fail conditions each measured in the table there: `only_tunables` pass
     (7 method bodies differ), `duplicated_objects` pass (584 definitions over
