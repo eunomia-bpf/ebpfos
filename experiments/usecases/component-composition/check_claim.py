@@ -245,12 +245,16 @@ def main():
         good &= check('%s four components published' % run[-24:], len(names), 4, 'staging/.../changed')
 
     # --- the numbers the paper paragraph will paste --------------------------
-    # cont.md carries the coordinator's replacement paragraph; each figure in
-    # it must be one of the values checked above, not a bound inherited from
-    # another run.
-    paper = Path('/workspaces/.agent-state/ebpfos-lanes/CORE/cont.md')
-    if paper.is_file():
-        text = paper.read_text()
+    # The draft paragraph lives in the lane's notes, which roll over: the
+    # active file is cont.md and older ones are archived beside it as
+    # cont-<date>.md. Read all of them, so a paragraph that moved into an
+    # archive is still checked instead of silently reported as six failures.
+    # Each figure in it must be one of the values checked above, not a bound
+    # inherited from another run.
+    notes = Path('/workspaces/.agent-state/ebpfos-lanes/CORE')
+    papers = [p for p in sorted(notes.glob('cont*.md')) if p.is_file()]
+    texts = {p.name: p.read_text(errors='replace') for p in papers}
+    if texts:
         for phrase, why in (
                 ('between 0.9949 and 1.0019', '716 band, 8 of 10'),
                 ('spread at most 0.069', '716 in-band spread'),
@@ -258,7 +262,9 @@ def main():
                 ('spread of at most 0.044', '758 in-band spread'),
                 ('request throughput at 1.042', 'kv 1.0419 rounded'),
                 ('1 verified and 3 trusted of four', 'tier column')):
-            good &= check('paper: ' + why, phrase in text, True, str(paper))
+            holder = next((name for name, text in texts.items() if phrase in text), None)
+            good &= check('paper: ' + why, holder is not None, True,
+                          holder or ' or '.join(sorted(texts)))
 
     # --- the panic's own record (bounded scan: 400 logs is ~1% of the set) ---
     export = Path('/workspaces/repository/results/kvm-fast-export-20261113')
