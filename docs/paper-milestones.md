@@ -121,10 +121,12 @@ For each milestone, when reached:
     `file-stat` 1.0010, `pipe` 1.0013, `mmap` 1.0015; `kv` 1.0094,
     `file-fault` 0.9734, `socket` 1.1613. Job **1443**
     (`raw/composed-perf-composed-current-20261117`) measured the same
-    question on the 15:23 image and reads **1.0005–1.0022** across those
-    seven (`composed.csv` `ratio`), so the two cohorts agree on the
-    conclusion and differ by up to 0.0007 on a mode; quote whichever run is
-    named, not both. Liveness is recorded in 1443's own `switches.csv`
+    question on the 17:01 image and reads **1.0005–1.0022** across those
+    seven (`composed.csv` `ratio`: `read` 1.0005, `file-write` 1.0007,
+    `write` 1.0011, `file-stat` 1.0013, `getpid` 1.0015, `pipe` 1.0020,
+    `mmap` 1.0022), so the two cohorts agree on the conclusion and differ by
+    up to 0.0007 on a mode; quote whichever run is named, not both.
+    Liveness is recorded in 1443's own `switches.csv`
     (8 pairs × publish/rollback, 16 rows): `publish` 0.080–0.090 s and
     `rollback` 0.000–0.050 s across the eight pairs. Its publication
     receipts are `pub-<n>.json` in the guest's exported archive
