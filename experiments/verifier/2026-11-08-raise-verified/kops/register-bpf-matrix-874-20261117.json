@@ -1,0 +1,13 @@
+{
+  "forms": 144,
+  "workers": 4,
+  "cases": 4608,
+  "mismatches": 0,
+  "kprog_commit": "1c76020b9c6a12b4fd6a5e4fa75ef23ebf34d722",
+  "entry_kind": "stack-aliases",
+  "adapter_path": "dispatcher",
+  "adapter_expansions": 1,
+  "bpf_execution": true,
+  "bpf_mismatches": 0,
+  "scope": "bounded processor/C-adapter comparison for scalar register writes; all GPRs/flags/modeled XMM0/caller stack; SP is relative to the observed native base; not an entry ABI, private-stack/helper-effect or whole-definition proof"
+}

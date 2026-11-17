@@ -128,7 +128,11 @@
     "current_entry_probe": "socket-scalar-all",
     "register_bpf_execution_header_fixed_job": 871,
     "register_bpf_execution_header_fixed_source": "d593fa0a9d",
-    "register_bpf_execution_header_fixed_status": "failed ordinary model load; cannot return stack pointer to caller"
+    "register_bpf_execution_header_fixed_status": "failed ordinary model load; cannot return stack pointer to caller",
+    "register_bpf_matrix_job": 874,
+    "register_bpf_matrix_source": "a62cfc2cbc",
+    "register_bpf_matrix_output": "raw/kops-register-observations-register-bpf-matrix-20261117",
+    "register_bpf_matrix_status": "passed bounded constant operand matrix; arbitrary operands not admitted"
   },
   "source_register_contracts": {
     "kernel": "a7f4337b7",

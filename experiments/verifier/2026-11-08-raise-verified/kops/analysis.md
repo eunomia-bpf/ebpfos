@@ -4856,3 +4856,25 @@ construction stays shared and out of line. No tuple is omitted, input runtime
 check added, verifier rule relaxed, or trusted load attempted. Native/prepared,
 census settings and semantic labels stay unchanged. Measurement definitions
 are unchanged.
+
+874 succeeds on source a62cfc2cbc and unchanged Native035a7. The verification
+guest boots, 16 generated objects load all 144 BPF programs with flags=0
+(no trusted flag or retry), and each has JIT code. Their translated sizes
+range from 75 to 87 instructions after constant-operand specialization.
+Four workers complete 4608 comparisons: zero C/CPU and zero BPF/CPU mismatches.
+The original 144 MOV forms, high-byte lanes, full/partial register aliases,
+SP, arithmetic flags and modeled XMM0 remain in the matrix. Each worker's
+two input families produce 72 CSV rows and 1152 cases. Pipeline wall time
+is 11 seconds, actual 8 GiB job budget, PSS peak1134676992, no budget excess.
+
+The compiler partially evaluates the C adapter for fixed operands and the
+fixture's STACK-tagged entry representation. This is bounded evidence about
+those compiled programs and observed inputs, not admission of the arbitrary
+operand model that 872 refused, a universal C/BPF correspondence proof,
+or an original kernel-definition verdict. The supplied numeric source SP,
+fixed fresh values and modeled private stack do not close the production
+entry/frame/helper/object-authority obligations. All5688 KOperation semantic
+definition labels remain trusted. The normal-load program table, form matrix,
+four decoded worker CSVs, receipt and queue/memory records are published.
+All generated BPF sources, objects, compile commands and guest logs remain
+under the raw run directory. No base/prepared/census settings changed.
