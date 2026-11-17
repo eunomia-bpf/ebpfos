@@ -387,6 +387,39 @@ def test_a_configuration_fold_changes_the_decision_the_body_makes(tmp_path):
     assert 'icmp' not in comparisons[0].split('define')[1].split('ret i32 0')[0]
 
 
+
+def test_a_folded_panic_switch_makes_the_warning_fatal(tmp_path):
+    # Case study 1's debug arm binds panic_on_warn to one process. The claim
+    # ("the inspected process's warning ends that boot, the peer's only
+    # logs") rests on the fold removing the switch, so the check is the body
+    # the fold produces: the global's read is gone and the comparison is on
+    # the stated constant.
+    source = tmp_path/'panic.c'
+    source.write_text('int panic_on_warn; extern void panic(const char*, ...); '
+                      'void check_panic_on_warn(const char *origin){'
+                      'if(panic_on_warn) panic("%s", origin);}')
+    ir = tmp_path/'panic.bc'
+    subprocess.run(['clang-18', '-O1', '-g', '-fno-inline', '-emit-llvm', '-c',
+                    source, '-o', ir], check=True)
+    generator = toolchain.path('test-component_link-version_object')
+    bodies = {}
+    for value in (0, 1):
+        folded = tmp_path/('folded-%d.bc' % value)
+        result = subprocess.run([generator, ir, folded, '',
+                                 '--constant-global=panic_on_warn:%d' % value],
+                                capture_output=True, text=True, check=True)
+        assert 'ASSUMED_GLOBAL panic_on_warn %d' % value in result.stderr
+        bodies[value] = subprocess.check_output(
+            ['llvm-dis-18', folded, '-o', '-'], text=True
+        ).split('define')[1].split('}')[0]
+    assert 'load i32, ptr @panic_on_warn' not in bodies[0]
+    assert 'load i32, ptr @panic_on_warn' not in bodies[1]
+    assert 'icmp eq i32 0, 0' in bodies[0]
+    assert 'icmp eq i32 1, 0' in bodies[1]
+    assert 'call void (ptr, ...) @panic' in bodies[0]
+    assert 'call void (ptr, ...) @panic' in bodies[1]
+
+
 def test_measurement_timeout_is_not_a_verifier_rejection():
     timeout = dict(rc=None, outcome='timeout', diagnostic='host deadline')
     result = load_verdict(dict(members=['entry', 'private']), timeout, dict(rc=0))
