@@ -4,7 +4,6 @@
 #include "../native_import_names.h"
 #include "code_address_arguments.h"
 #include "native_readonly_bodies.h"
-#include "../idioms/constant_word_division.h"
 #include "../idioms/parallel_pointer_selects.h"
 #include "../idioms/finite_effect_loops.h"
 #include "../idioms/binary_call_results.h"
@@ -101,7 +100,6 @@ struct ElfPrepare : llvm::PassInfoMixin<ElfPrepare> {
   // Retain literal native names through libbpf's ordinary flavor lookup here
   // too, using the previously checked native prototype and call binding.
   changed |= ebpfos::finalizeNativeImportNames(module);
-  changed |= ebpfos::lowerConstantWordDivision(module)!=0;
   changed |= ebpfos::resolveParallelPointerSelections(module)!=0;
   if(llvm::Triple(module.getTargetTriple()).isBPF()) {
    auto &functions=analyses.getResult<llvm::FunctionAnalysisManagerModuleProxy>(module).getManager();

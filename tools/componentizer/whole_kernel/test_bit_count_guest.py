@@ -127,8 +127,14 @@ __attribute__((noinline)) unsigned long percpu(void) {
             [b'unimplemented opcode', b'Cannot select'])
     run([*flags, '-target', 'bpf', '-I/usr/include/x86_64-linux-gnu', '-I' + str(ROOT / 'kernel/tools/lib'), '-emit-llvm', '-c', here / 'bit_count_program.c', '-o', work / 'entry.bc'], out / ('entry' + '.log.gz'), label='entry')
     run(['llvm-link-18', work / 'split.bc', work / 'entry.bc', '-o', work / 'program.bc'], out / ('link' + '.log.gz'), label='link')
+    # Runtime and whole-image paths share the backend's division policy;
+    # exercise the real ELF preparation pass without a separate IR rewrite.
+    preparation = toolchain.path('elf-prepare.so')
+    run(['opt-18', '-load-pass-plugin='+str(preparation), '-passes=ebpfos-component-elf,verify',
+         work/'program.bc', '-o', work/'runtime-program.bc'],
+        out/('runtime-prepare'+'.log.gz'), label='runtime-prepare')
     for cpu in ['v3', 'v4']:
-        run([args.codegen.resolve(), '-mcpu=' + cpu, '-stack-size-section', work / 'program.bc', '-o', work / (cpu + '.o')], out / ('codegen-' + cpu + '.log.gz'), label='codegen-' + cpu)
+        run([args.codegen.resolve(), '-mcpu=' + cpu, '-stack-size-section', work / 'runtime-program.bc', '-o', work / (cpu + '.o')], out / ('codegen-' + cpu + '.log.gz'), label='codegen-' + cpu)
     run([*flags, '-c', here / 'bit_count_fixture.c', '-o', work / 'native.o'], out / ('native' + '.log.gz'), label='native')
     run(['clang++-18', '-O2', '-static', toolchain.path('guest-tools-componentizer-whole_kernel-bit_count_driver.o'), work / 'native.o', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'], out / ('driver' + '.log.gz'), label='driver')
     guest(work / 'guest', out, args.image.resolve(),
