@@ -25,6 +25,15 @@ The verdicts describe the census's own prepared plan, so this row's definitions 
 
 Acceptance and coverage, for whoever reports the rate: 17,579 verified of 31,747 definitions is **55.4 % coverage**; of the 30,213 loads that reached a verdict (17,579 verified + 12,634 rejected) it is **58.2 % acceptance**. The 1,534 loads with no verdict (901 stopped at the 60 s CPU budget, 633 incomplete, all with a diagnostic) are the difference and are counted as coverage lost, never as acceptance or rejection. The refusal histogram behind that count is [refusal-histogram.csv](refusal-histogram.csv); its classes are the census's own, largest first (pointer_provenance 4,073; register_initialization 2,693; ...).
 
+One live batch on the current image, the design check the coordinator asked for (changes.md 2026-11-14: the image is built through one trusted load, so a definition's verdict is a label; the runtime publication path is a separate load, and it is what this table reads). Batch-016's first piece of 14 (`--split 14`, one guest per arm, runtime = entry link on the Native kernel, aot = per-view rule on the compiled kernel), 96 planned targets. Both arms: tier `verified` entries loaded with program flags **1024** (no `BPF_F_TRUSTED_KERNEL`, so each passed the upstream verifier), `verified_error 0`; tier `trusted` entries loaded with **3072**. Publication, both arms identical:
+
+| Tier | Definitions | Loaded with the verifier | Live-replaceable |
+|---|---:|---:|---:|
+| verified | 66 | 66 | 65 |
+| trusted | 30 | 0 | 30 |
+
+The one verified definition that did not publish, `seccomp_assign_mode`, is a `table` plan entry (last column), which the loader loads and never links: it is excluded from `live_replaceable` by the plan, not by the verifier. Per-definition rows: [tier-check.csv](tier-check.csv). This is one piece, not the image: the image-wide `live_replaceable` stays unknown until the freeze's whole-image run, which is what fills the tier split for real.
+
 Scope is build time: no boot and no live replacement in this row. The number is docs/measurement.md's number 4, "Verified", for this configuration.
 Failure classes come from these same per-definition rows, using the shared cause labels. Each class counts original C definitions, not exported copies. Classes are sorted largest first. [Complete class table](failure-classes.csv). Stage-wide errors remain in result.json; unattempted stages are not failures.
 

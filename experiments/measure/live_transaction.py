@@ -219,6 +219,39 @@ def isolate_levels(pool, attempt, pending):
     return total
 
 
+def tier_check(raw):
+    """Write each piece's definitions with the tier the loader landed on.
+
+    A body the image labels `trusted` is loaded with BPF_F_TRUSTED_KERNEL and
+    meets no verifier; a `verified` body is loaded without that flag, so it
+    passed the upstream verifier on this load. The receipt carries both the
+    label and the load's own flags, and publication is what a batch's link
+    reached, so this table answers per definition, per arm, whether the
+    publishing path loads verified definitions through the verifier.
+    """
+    import csv
+    rows = []
+    for path in sorted(raw.glob('*/batch-*/run/transaction.json.gz')):
+        receipt = json.loads(gzip.decompress(path.read_bytes()))
+        arm = path.relative_to(raw).parts[0]
+        for function in receipt['functions']:
+            loads = [copy['load'] for copy in function.get('copies') or []
+                     if isinstance(copy, dict) and isinstance(copy.get('load'), dict)]
+            published = bool(loads) and all(
+                (load.get('publication') or {}).get('published') and
+                (load.get('publication') or {}).get('restored') for load in loads)
+            rows.append(dict(arm=arm, function=function['function'], tier=function['tier'],
+                             flags=loads[0].get('context', {}).get('flags', '') if loads else '',
+                             load_error=loads[0].get('load_error', '') if loads else '',
+                             verified_error=loads[0].get('verified_error', '') if loads else '',
+                             published=int(published)))
+    if rows:
+        with (raw/'tier-check.csv').open('w', newline='') as file:
+            writer = csv.DictWriter(file, list(rows[0]))
+            writer.writeheader()
+            writer.writerows(rows)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--tree', type=Path, required=True)
@@ -454,6 +487,7 @@ def main():
             future.result()
         isolate_levels(pool, attempt, pending)
     (raw/'failed-batches.txt').write_text('\n'.join(failed)+'\n')
+    tier_check(raw)
     if args.only:
         return
     join_arms(raw, cut)
