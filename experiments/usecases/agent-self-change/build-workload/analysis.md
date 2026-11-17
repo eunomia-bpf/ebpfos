@@ -99,6 +99,30 @@ move, and are what a build, rather than a syscall probe, shows.
 `program_id_lookup` is 0 for every published program after the
 loader released it, i.e. the id was gone on the first query, in all four.
 
+### Second run on the 2026-11-17 image (job 1433)
+
+The same nine phases were rerun on the image linked at 14:58 from kernel
+`4e83a3af00`, with the witness observer armed (job 1433,
+`raw/components/four-current2-20261117`, `pair_rc=0`, 294.3 s):
+
+| field | value |
+|---|---|
+| `phases` | 9 |
+| `failed_build` | `[]` |
+| `failed_observable` | `[]` |
+| `task_ns` range | 31.399–31.941 s |
+
+So every phase linked the project and the built server answered the client
+round trip (`OK` in each `client-*` log), on the current image and not only on
+the earlier one. The nine phase times stay a spread, for the reason above: the
+peer builds concurrently throughout.
+
+This run also exposed a tool defect, since fixed in `721979c488`: the witness
+observer's `end()` and `close()` assumed a connected socket, and a
+`--witness` run whose guest prints no matching `jit` line never connects. The
+first attempt (job 1423) failed `pair_rc=1` on that `AttributeError`; the
+rerun above is the same pair with the fix.
+
 ## What this establishes, and what it does not
 
 Established, from this run's files:
@@ -109,7 +133,9 @@ Established, from this run's files:
 - the agent's variant is **live** while that build runs: `hold_ready=yes`,
   `linked 1` before the build, `restored 1` after it, per component;
 - the build and its observable are unaffected by any of the four publications;
-- the same one-verified/three-trusted tier split appears in this workload.
+- the tier split this workload reads is one verified / three trusted of the
+  four, on the image it ran; the composition pair's later two/two (job 1302)
+  is a different image, which job 1434 re-reads.
 
 Not established:
 
