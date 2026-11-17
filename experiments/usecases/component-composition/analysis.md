@@ -7083,6 +7083,41 @@ loads (`futex_unlock_pi`, `bpf_ebpfos_x86_wbnoinvd`, both retained native).
 Job 1302 re-ran the same pair (`pair-four-refresh-20261116/pair.json`,
 unchanged: it names `.c` source directories, not image bytes) on that image.
 
+### Composed cost on the current image (job 1443, 2026-11-17)
+
+The runs above were measured before the 15:23 image. Job 1443 reran the same
+method on that image (`raw/composed-perf-composed-current-20261117`,
+`composed_rc=0`, 8 alternating pairs, `--hold poll`), and the publication was
+live in this cohort: `switches.csv` reads `publish` 0.08–0.09 s and `rollback`
+0.01–0.03 s per pair, and each publication receipt reads `linked_entries 4`,
+`restored_entries 4`, `returncode 0`, with the tiers `alloc_pid` trusted,
+`filemap_get_entry` verified, `inet_hash_connect` verified, `loop_add` trusted.
+
+| mode | control ns | published ns | ratio | ratio cv | pairs |
+|---|---:|---:|---:|---:|---:|
+| getpid | 82.3 | 82.3 | 1.0015 | 0.007 | 8 |
+| read | 2,682.0 | 2,684.4 | 1.0005 | 0.003 | 8 |
+| write | 119.8 | 120.0 | 1.0011 | 0.005 | 8 |
+| pipe | 384.3 | 384.9 | 1.0020 | 0.004 | 8 |
+| socket | 790.5 | 838.6 | 1.0605 | 0.083 | 8 |
+| mmap | 202,124.4 | 201,600.1 | 1.0022 | 0.010 | 8 |
+| file-write | 208.0 | 208.2 | 1.0007 | 0.015 | 8 |
+| file-stat | 512.7 | 513.3 | 1.0013 | 0.002 | 8 |
+| file-fault | 1,383.9 | 1,295.3 | 0.9655 | 0.131 | 8 |
+| kv | 9,227.3 | 9,495.8 | 1.0272 | 0.020 | 8 |
+
+Seven of the ten modes lie within 0.22 % of uncomposted (`getpid` 0.15,
+`read` 0.05, `write` 0.11, `pipe` 0.20, `mmap` 0.22, `file-write` 0.07,
+`file-stat` 0.13), each with `cv` ≤ 0.015. Three are outside: `socket` at
++6.05 % (cv 0.083, the control-to-published transition described above),
+`file-fault` at −3.45 % (cv 0.131), and `kv` at +2.72 % (cv 0.020). So this
+cohort reads one more mode outside the band than the 1199–1215 cohort did, and
+`kv`'s 2.72 % is the difference worth naming rather than smoothing: it was
+0.998–1.042 across those runs, so 1.027 is inside its own earlier spread and
+not a new effect.
+`file-stat` here is 1.0013 with cv 0.002 from a poll run, which is the cohort
+the `file-stat` statement is quoted from.
+
 ### The 16 phases (`composition-four-bootfix-20261117`)
 
 16 phases = 4 components × 2 sides × 2 rounds, `--witness` armed. From
