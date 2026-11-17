@@ -236,7 +236,8 @@ def symbolic_load_lifetimes(folder, out):
 
 
 def pressure_cohort(units, entries, codegen, out, allocator_variants=False, contract_btf=None,
-                    scheduler_variants=False, cohort=None, symbolic_hints=False):
+                    scheduler_variants=False, cohort=None, symbolic_hints=False,
+                    allocation_algorithms=False):
     """Inspect actual allocation on the compiler-derived chain, using one backend.
 
     The control uses LLVM's debug stripping to retain the ordinary register
@@ -250,6 +251,9 @@ def pressure_cohort(units, entries, codegen, out, allocator_variants=False, cont
     out.mkdir(parents=True, exist_ok=True)
 
     variants = {'source-abi': (), 'reserved-control': ()}
+    if allocation_algorithms:
+        variants.update({'basic': ('--regalloc=basic',),
+                         'pbqp': ('--regalloc=pbqp',)})
     if symbolic_hints:
         variants['symbolic-hints-off'] = ('--bpf-symbolic-load-hints=false',)
         variants['symbolic-multi-use'] = ('--bpf-symbolic-load-single-use=false',)
@@ -278,10 +282,14 @@ def pressure_cohort(units, entries, codegen, out, allocator_variants=False, cont
         if variant == 'reserved-control':
             data = subprocess.check_output(['opt-18', '--strip-debug', str(source), '-o', '-'])
         descriptor = os.memfd_create('bpf-pressure')
+        allocator_pass, allocator_label = {
+            'basic': ('regallocbasic', 'Basic Register Allocator'),
+            'pbqp': ('regallocpbqp', 'PBQP Register Allocator'),
+        }.get(variant, ('greedy', 'Greedy Register Allocator'))
         command = [str(codegen), '--source-invariants',
                    '--type-btf='+str(contract_btf if variant=='declared-registers' else
                                      units.parent/'inputs/native.vmlinux'),
-                   '--llvm-option=--print-before=greedy',
+                   '--llvm-option=--print-before='+allocator_pass,
                    '--llvm-option=--print-after=virtregrewriter',
                    *('--llvm-option='+option for option in variants[variant]),
                    '/dev/stdin' if data is not None else str(source),
@@ -298,7 +306,7 @@ def pressure_cohort(units, entries, codegen, out, allocator_variants=False, cont
         stem.with_suffix('.stdout').write_bytes(result.stdout)
         text = result.stderr.decode(errors='replace')
         body = mir_body(text, row['function'], 'After Virtual Register Rewriter')
-        before_body = mir_body(text, row['function'], 'Before Greedy Register Allocator')
+        before_body = mir_body(text, row['function'], 'Before '+allocator_label)
         before = allocation_input(before_body)
         stem.with_suffix('.pre-ra.json').write_text(json.dumps(before, indent=2)+'\n')
         complete = result.returncode == 0 and body is not None and before is not None
@@ -407,6 +415,8 @@ def main():
     parser.add_argument('--symbolic-hints', action='store_true', help='compare single-use symbolic-load allocation hints')
     parser.add_argument('--allocator-variants', action='store_true',
                         help='also compare upstream greedy spill splitting and wider bounded eviction')
+    parser.add_argument('--allocation-algorithms', action='store_true',
+                        help='compare upstream Basic and PBQP with default Greedy on the same source')
     parser.add_argument('--scheduler-variants', action='store_true',
                         help='compare upstream pre-allocation pressure scheduling on the same source IR')
     args = parser.parse_args()
@@ -425,7 +435,7 @@ def main():
             parser.error('--units requires --entries, --codegen and --out')
         raise SystemExit(pressure_cohort(args.units, args.entries, args.codegen, args.out,
                                         args.allocator_variants,args.contract_btf,args.scheduler_variants,
-                                        args.pressure_cohort,args.symbolic_hints))
+                                        args.pressure_cohort,args.symbolic_hints,args.allocation_algorithms))
     if not args.native or not args.aot:
         parser.error('native and aot images are required without --units')
     read_chain(args.entries)
