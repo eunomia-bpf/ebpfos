@@ -106,3 +106,25 @@ is a word the source read out of kernel memory, and its loads already carry
 a fault fixup - but for a *trusted* pointer the verifier must also keep the
 object bound, so the relaxation is a different, less obvious one. It stays
 open, with the 8-row precision route explicitly not worth taking.
+
+## Counted again over 15 batches (17:15 UTC)
+
+The family is 1,079 rows at 15 of 17 batches, by pointer name in the
+refusal:
+
+| Pointer named | Rows | Covered by |
+|---|---:|---|
+| `percpu_untrusted_ptr_or_null_` + `percpu_untrusted_ptr_` | 417 | fix 4 (+ fix 7 for the type) |
+| `trusted_ptr_` | 116 | **open** |
+| `untrusted_ptr_` | 111 | fix 4 |
+| `untrusted_ptr_or_null_` | 110 | fix 4 |
+| `mem_or_null` | 72 | **open** |
+| `rdonly_mem` | 56 | **open** |
+| `mem` | 55 | **open** |
+| `percpu_ptr_` | 38 | **open** |
+| `ptr_` / `ptr_or_null_` | 20 | **open** |
+
+So 638 of 1,079 are the untrusted shape fix 4 already answers; 441 are
+trusted pointers and stay open. The open part needs a rule that keeps the
+object bound while permitting an unknown-sign word - not the 8-row
+precision fix.
