@@ -386,6 +386,15 @@
     "undefined_phi_class_verified": 3,
     "undefined_phi_class_remaining_register": 20,
     "undefined_phi_class_seconds": 283,
-    "undefined_phi_class_sampled_pss": 1370826752
+    "undefined_phi_class_sampled_pss": 1370826752,
+    "layout_annotation_source": "893b5a7183",
+    "layout_annotation_host_job": 910,
+    "layout_annotation_host_status": "PASS ABI-only annotations preserve exact caller pointer types and source fragments;semantic/malformed/unknown leaf unchanged;sourceABI/body/calls/idempotence",
+    "layout_annotation_active_source_writer_pids": [
+      1377683,
+      1374669
+    ],
+    "layout_annotation_active_source_writer_log": "/var/tmp/units2.log",
+    "layout_annotation_resource_dependency": "observed unqueued make units producer; next canonical Source writer waits for both exact producer PIDs and retains its raw log"
   }
 }

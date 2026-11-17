@@ -548,6 +548,10 @@ kops-pool-preparation-controls: native tools $(T)/inputs/exporter/image_export
 	  runtime/tests/test_section_metadata_kvm.py::test_source_constant_pools_reach_the_image_link
 
 .PHONY: kops-binding-tools kops-binding-controls kops-binding-preparation-controls kops-parameter-controls
+.PHONY: kops-source-writer-finish
+kops-source-writer-finish:
+	for writer in $(KOPS_SOURCE_WRITER_PIDS); do tail --pid=$$writer --sleep-interval=2 -f /dev/null; done
+	$(if $(KOPS_SOURCE_WRITER_LOG),cp -- $(KOPS_SOURCE_WRITER_LOG) $(RAW)/source-writer-$(KOPS_RUN).log,:)
 kops-parameter-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) \
 	  tools/aot/test_census.py::test_boot_body_and_native_call_survive_packaging

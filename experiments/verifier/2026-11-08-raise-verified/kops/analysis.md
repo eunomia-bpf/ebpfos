@@ -5357,3 +5357,35 @@ current; no repeated eager Source refresh inflated this focused run. Full
 entry/comparison/classes, preparation, completeness and queue/memory/times
 evidence are committed. Raw guests remain under the run folder. No workload
 boot, Native or AOT image build occurred. Native/Source/prepared are released.
+
+### 2026-11-17: source layout annotations blocking field descriptions
+
+Read-only inspection of the one linked input finds actual callers for every
+remaining register-refused entry. For example, path_mount loads both fields
+of its declared const path object before calling the promoted interface.
+The retained source record carries bpf:abi-align:8. pointerField rejects all
+record annotations, so it discards this exact field evidence. The problem is
+its treatment of physical layout metadata, not missing callers.
+
+The callback-owner reader already distinguishes ABI alignment from semantic
+qualifiers. Factor that existing interpretation into unit_types and reuse it
+in pointer/fragment descriptions, keeping the annotations themselves. Valid
+physical alignment tags permit reading the original source layout; semantic
+or malformed tags keep their previous unresolved behavior. Trust, lifetime,
+extent and permissions are not inferred from the alignment metadata.
+
+910 source893b5a7183 passes the existing host fixture with plain and ABI8
+records, source-fragment and actual caller-field types, retained original ABI,
+identical body/call operands and idempotence. Mixed semantic annotations,
+malformed ABI3 and unknown incoming leaves stay unresolved. Existing import
+fixture ends25 cases/zero errors. Actual8GiB, PSS458375168bytes; host evidence
+only, with no new guest passes until the focused class load.
+
+An existing full units producer is still writing the canonical products:
+make PIDs1377683/1374669, with output in /var/tmp/units2.log. It is outside
+the queue and must finish before another Source writer. The next queued
+pipeline waits for those observed exact producer processes with GNU tail,
+retains their raw log, then refreshes shared tools/Source and loads only the
+20 residual entries. The owner receives the resource dependency; the running
+producer is left intact. No new lock, admission gate, Native image, compiler
+check, test node or measurement-definition change is introduced.
