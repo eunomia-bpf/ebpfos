@@ -119,6 +119,75 @@ static void nativeSRetParameterABI() {
   }
   std::cout << "native_sret_parameter_abi,1\n";
 }
+static void promotedIncomingParameterABI() {
+  for (bool unknown : {false, true}) {
+    LLVMContext context; Module module("incoming-parameter-abi", context);
+    module.setTargetTriple("x86_64-unknown-linux-gnu");
+    module.setDataLayout("e-p:64:64-i64:64-n32:64");
+    DIBuilder debug(module); auto *file = debug.createFile("incoming.c", "/");
+    debug.createCompileUnit(dwarf::DW_LANG_C, file, "test", true, "", 0);
+    auto *integer = debug.createBasicType("unsigned int", 32, dwarf::DW_ATE_unsigned);
+    auto *wide = debug.createBasicType("unsigned long", 64, dwarf::DW_ATE_unsigned);
+    auto *firstType = debug.createPointerType(integer, 64);
+    auto *secondType = debug.createPointerType(wide, 64);
+    auto *firstMember = debug.createMemberType(file, "first", file, 1, 64, 64, 0,
+        DINode::FlagZero, firstType);
+    auto *secondMember = debug.createMemberType(file, "second", file, 1, 64, 64, 64,
+        DINode::FlagZero, secondType);
+    auto *record = debug.createStructType(file, "arguments", file, 1, 128, 64,
+        DINode::FlagZero, nullptr, debug.getOrCreateArray({firstMember, secondMember}));
+    auto *recordPointer = debug.createPointerType(record, 64);
+    auto *logical = debug.createSubroutineType(debug.getOrCreateTypeArray({integer, recordPointer, integer}));
+    auto *rootScope = debug.createFunction(file, "promoted", "promoted", file, 1,
+        logical, 1, DINode::FlagZero, DISubprogram::SPFlagDefinition);
+    auto *ptr = PointerType::getUnqual(context); auto *i32 = Type::getInt32Ty(context);
+    auto *root = Function::Create(FunctionType::get(i32, {ptr, ptr, i32}, false),
+        GlobalValue::ExternalLinkage, "promoted", module);
+    root->setSubprogram(rootScope);
+    auto *sourceRecord = debug.createParameterVariable(rootScope, "object", 1, file, 1, recordPointer, true);
+    auto *sourceScalar = debug.createParameterVariable(rootScope, "scalar", 2, file, 1, integer, true);
+    IRBuilder<> builder(BasicBlock::Create(context, "entry", root));
+    auto *first = builder.CreateLoad(i32, root->getArg(0));
+    auto *second = builder.CreateLoad(builder.getInt64Ty(), root->getArg(1));
+    auto *sum = builder.CreateAdd(first, builder.CreateTrunc(second, i32));
+    auto *end = builder.CreateRet(builder.CreateAdd(sum, root->getArg(2)));
+    debug.insertDbgValueIntrinsic(UndefValue::get(ptr), sourceRecord, debug.createExpression(),
+        DILocation::get(context, 1, 0, rootScope), end);
+    debug.insertDbgValueIntrinsic(root->getArg(2), sourceScalar, debug.createExpression(),
+        DILocation::get(context, 1, 0, rootScope), end);
+    auto *callerScope = debug.createFunction(file, "caller", "caller", file, 2,
+        logical, 2, DINode::FlagZero, DISubprogram::SPFlagDefinition);
+    auto *caller = Function::Create(FunctionType::get(i32, {ptr, i32}, false),
+        GlobalValue::ExternalLinkage, "caller", module);
+    caller->setSubprogram(callerScope);
+    auto *input = debug.createParameterVariable(callerScope, "object", 1, file, 2, recordPointer, true);
+    builder.SetInsertPoint(BasicBlock::Create(context, "entry", caller));
+    auto *a = builder.CreateLoad(ptr, caller->getArg(0));
+    auto *b = builder.CreateLoad(ptr, builder.CreateConstGEP1_64(builder.getInt8Ty(), caller->getArg(0), 8));
+    Value *actualFirst = unknown ? builder.CreateIntToPtr(caller->getArg(1), ptr) : a;
+    auto *call = builder.CreateCall(root, {actualFirst, b, caller->getArg(1)});
+    call->setDebugLoc(DILocation::get(context, 2, 0, callerScope));
+    builder.CreateRet(call);
+    debug.insertDbgValueIntrinsic(caller->getArg(0), input, debug.createExpression(),
+        DILocation::get(context, 2, 0, callerScope), a);
+    debug.finalize(); assert(!verifyModule(module, &errs()));
+    SmallVector<Instruction *, 8> body;
+    for (Instruction &instruction : instructions(root)) body.push_back(&instruction);
+    component_link::PointerSourceDescriptions pointers(module);
+    assert(component_link::normalizePrivateParameters(*root, &pointers, true) == !unknown);
+    if (!unknown) {
+      auto types = root->getSubprogram()->getType()->getTypeArray();
+      assert(types.size() == 4 && types[1] == firstType && types[2] == secondType && types[3] == integer);
+      assert(root->getMetadata("ebpfos.source.value-abi")->getOperand(0).get() == logical);
+      assert(!component_link::normalizePrivateParameters(*root, &pointers, true));
+    } else assert(root->getSubprogram()->getType() == logical);
+    unsigned index = 0;
+    for (Instruction &instruction : instructions(root)) assert(body[index++] == &instruction);
+    assert(index == body.size() && call->getArgOperand(0) == actualFirst && call->getArgOperand(1) == b);
+    assert(!verifyModule(module, &errs()));
+  }
+  std::cout << "promoted_incoming_parameter_abi,1\n";
+}
 static void unreachablePointerReturn() {
   LLVMContext context;
   Module module("unreachable-pointer-return",context);
@@ -179,6 +248,7 @@ int main(int argc,char **argv) {
   if(argc!=2)return 2;
   nativeVariadicRegisterABI();
   nativeSRetParameterABI();
+  promotedIncomingParameterABI();
   unreachablePointerReturn();
   auto *native=btf__new_empty();
   btf__set_pointer_size(native,8);

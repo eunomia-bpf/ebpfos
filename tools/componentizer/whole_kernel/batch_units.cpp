@@ -350,7 +350,10 @@ int main(int argc, char **argv) {
     return 2;
   }
   LLVMContext context; SMDiagnostic error;
-  bool lazy = LazyInput && !Prepare && !Inventory && LinkerMap.empty();
+  // Native extraction needs the actual incoming field loads before callers
+  // become declarations. Parse once before forking, then project each root's
+  // debug ABI in its worker using the existing source-description analysis.
+  bool lazy = LazyInput && !Prepare && !NativePointerResults && !Inventory && LinkerMap.empty();
   auto source = lazy ? getLazyIRFileModule(Input, error, context)
                      : parseIRFile(Input, error, context);
   if (!source) { error.print(argv[0], errs()); return 1; }
@@ -539,6 +542,7 @@ int main(int argc, char **argv) {
     }
   }
   std::set<std::string> selectedFunctions(SelectFunctions.begin(), SelectFunctions.end());
+  component_link::PointerSourceDescriptions pointerDescriptions(*source);
   unsigned id = 0;
   for (Function &root : *source) {
     if (root.isDeclaration() || root.isIntrinsic()) continue;
@@ -547,6 +551,10 @@ int main(int argc, char **argv) {
     if (!Select.empty() && !llvm::is_contained(Select,index)) continue;
     if (!selectedFunctions.empty() && !selectedFunctions.count(root.getName().str())) continue;
     materializeBody(root);
+    if (NativePointerResults) {
+      component_link::normalizeFragmentParameters(root);
+      component_link::normalizePrivateParameters(root, &pointerDescriptions, true);
+    }
     std::set<std::string> calls, nativeCalls, ordinaryCalls; unsigned indirect = 0, assembly = 0;
     for (auto *target : dependencies.forFunction(root)) {
       calls.insert(target->getName().str());
