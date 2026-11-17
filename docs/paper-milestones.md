@@ -113,8 +113,10 @@ For each milestone, when reached:
       `application_restart` pass (16 of 16 phases kept the same processes),
       `global_change` pass (0 of 16 phases ran in the other cgroup),
       `deferred_inconsistency` pass (16 of 16 completed deferred work across
-      the switch), `shared_object_crosses` pass (16 of 16 read one descriptor
-      across the two cgroups), plus the four `witnessed_c0..c3` records;
+      the switch), `deferred_crossed_switch` pass (16 of 16 queued deferred
+      work before the switch and completed it after), `shared_object_crosses`
+      pass (16 of 16 read one descriptor across the two cgroups), plus the four
+      `witnessed_c0..c3` records;
     - on the earlier six-component run `compose-pair2-20261112` (36 phases,
       6 components × 3 rounds × 2 cgroups): `only_tunables` pass (that run's
       packaged pair differs in 8 method bodies, the `ext4_*` set),
