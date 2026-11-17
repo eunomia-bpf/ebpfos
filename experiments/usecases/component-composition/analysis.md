@@ -1748,7 +1748,9 @@ claim's fail list, each from measured data:
 | handwritten_wrappers | pass | 0 candidate symbols outside the image |
 | application_restart | pass | 36 of 36 phases kept the same processes |
 | global_change | pass | 0 of 36 phases executed in the other cgroup |
-| deferred_inconsistency | pass | 15 of 36 phases witnessed execution under their composition |
+| witnessed_execution | record | 15 of 36 phases ran a published body under their own composition |
+| deferred_inconsistency | pass, weakly | the judge's own words: "15 of 36 phases witnessed execution under their own composition (**no deferred columns in this run**)" — so it is discharged by witnessed execution here, and this run says nothing about deferred work |
+| deferred_crossed_switch | **unknown here** | "this run recorded no switch boundary; the ordering needs one". Carried instead by job 1434, which has the columns: `deferred_inconsistency` 16 of 16 completed deferred work across the switch, `deferred_crossed_switch` 16 of 16 queued before and completed after |
 | removes_reachable_code | **unknown** | needs the per-file regression cells; that check is wired (`--cells`) and awaits a per-file run |
 
 The run's job exited non-zero after writing `scoped.csv`: the guest completed
