@@ -1,0 +1,67 @@
+--- a/kprog/tv/NativeLinkRelocation.lean
++++ b/kprog/tv/NativeLinkRelocation.lean
+@@ -563,7 +563,7 @@
+   rcases dstCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+   all_goals have srcCases : src=0 ∨ src=1 ∨ src=2 ∨ src=3 ∨ src=4 ∨ src=5 ∨ src=6 ∨ src=7 ∨ src=8 ∨ src=9 ∨ src=10 ∨ src=11 ∨ src=12 ∨ src=13 ∨ src=14 ∨ src=15 := by omega
+   all_goals rcases srcCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+-  all_goals rfl
++  all_goals rfl'
+ 
+ set_option maxHeartbeats 12000000 in
+ theorem decode_w16 (s : X86.State) (dst src : X86.Register) :
+@@ -576,7 +576,7 @@
+   rcases dstCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+   all_goals have srcCases : src=0 ∨ src=1 ∨ src=2 ∨ src=3 ∨ src=4 ∨ src=5 ∨ src=6 ∨ src=7 ∨ src=8 ∨ src=9 ∨ src=10 ∨ src=11 ∨ src=12 ∨ src=13 ∨ src=14 ∨ src=15 := by omega
+   all_goals rcases srcCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+-  all_goals rfl
++  all_goals rfl'
+ 
+ set_option maxHeartbeats 12000000 in
+ theorem decode_w32 (s : X86.State) (dst src : X86.Register) :
+@@ -589,7 +589,7 @@
+   rcases dstCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+   all_goals have srcCases : src=0 ∨ src=1 ∨ src=2 ∨ src=3 ∨ src=4 ∨ src=5 ∨ src=6 ∨ src=7 ∨ src=8 ∨ src=9 ∨ src=10 ∨ src=11 ∨ src=12 ∨ src=13 ∨ src=14 ∨ src=15 := by omega
+   all_goals rcases srcCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+-  all_goals rfl
++  all_goals rfl'
+ 
+ set_option maxHeartbeats 12000000 in
+ theorem decode_w64 (s : X86.State) (dst src : X86.Register) :
+@@ -602,7 +602,7 @@
+   rcases dstCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+   all_goals have srcCases : src=0 ∨ src=1 ∨ src=2 ∨ src=3 ∨ src=4 ∨ src=5 ∨ src=6 ∨ src=7 ∨ src=8 ∨ src=9 ∨ src=10 ∨ src=11 ∨ src=12 ∨ src=13 ∨ src=14 ∨ src=15 := by omega
+   all_goals rcases srcCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+-  all_goals rfl
++  all_goals rfl'
+ 
+ theorem decode_low (s : X86.State) (width : ScalarWidth) (dst src : X86.Register) :
+     X86.decode (encode width dst src) s =
+@@ -632,7 +632,7 @@
+   rcases dstCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+   all_goals have srcCases : src=0 ∨ src=1 ∨ src=2 ∨ src=3 ∨ src=4 ∨ src=5 ∨ src=6 ∨ src=7 := by omega
+   all_goals rcases srcCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+-  all_goals rfl
++  all_goals rfl'
+ 
+ /-- Compose actual byte decoding with the existing coherent numeric-entry
+ MOV theorem. The entire public architectural state and empty ordered trace
+@@ -648,8 +648,7 @@
+     ∃ instruction, X86.decode (encode width dst src) source=.ok instruction ∧
+       X86.step instruction source =
+         ⟨{source with gpr := (fun reg => KProgFormal.Refinement.EntryEnvironment.materialize env frame
+-          (ScalarEntry.registerMove env frame cells width (.low dst) (.low src) reg)),
+-          pc := source.pc+BitVec.ofNat 64 (encode width dst src).size},[],none⟩ :=
++          (ScalarEntry.registerMove env frame cells width (.low dst) (.low src) reg)), pc := source.pc+BitVec.ofNat 64 (encode width dst src).size},[],none⟩ :=
+   ⟨_,decode_low source width dst src,
+     ScalarEntry.register_move_preserves_relation env frame cells source relation width
+       (.low dst) (.low src) _⟩
+@@ -664,8 +663,7 @@
+     ∃ instruction, X86.decode (legacyEncode dst src) source=.ok instruction ∧
+       X86.step instruction source =
+         ⟨{source with gpr := (fun reg => KProgFormal.Refinement.EntryEnvironment.materialize env frame
+-          (ScalarEntry.registerMove env frame cells .w8 (legacySlice dst) (legacySlice src) reg)),
+-          pc := source.pc+(2#64)},[],none⟩ :=
++          (ScalarEntry.registerMove env frame cells .w8 (legacySlice dst) (legacySlice src) reg)), pc := source.pc+(2#64)},[],none⟩ :=
+   ⟨_,decode_legacy source dst src,
+     ScalarEntry.register_move_preserves_relation env frame cells source relation .w8
+       (legacySlice dst) (legacySlice src) _⟩

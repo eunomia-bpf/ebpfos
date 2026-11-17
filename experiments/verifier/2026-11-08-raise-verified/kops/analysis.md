@@ -4933,3 +4933,17 @@ for1088 concrete byte cases. The next tracked patch keeps every statement
 and case but uses definitional reduction (rfl) after constant-field splitting,
 so it checks the same canonical decoder without large simplifier proof
 terms. Outcome pending; all semantic definition labels remain trusted.
+
+878 uses much less memory (PSS1375545344 within7 GiB), but fails151s:
+plain rfl cannot reduce the concrete decoder cases, and the two composed
+record expressions have a newline/layout syntax error. The printed sorryAx
+sets are error recovery, not checked theorems. All49 dependencies remain
+retained; the changed module fails. Preserve the full compressed error log.
+
+Lean's own Init/Data/Nat/Div/Basic.lean declares Nat.div irreducible. Its
+Init/Tactics.lean defines rfl' as smartUnfolding=false with_unfolding_all rfl.
+The next17th tracked patch uses that standard tactic on the same constant
+cases, retaining the canonical decoder and all statements. The composed
+record fields use the already-established single-line field separation.
+No source definition, case coverage, trust assumption or input contract is
+changed. Outcome pending; semantic labels remain trusted.

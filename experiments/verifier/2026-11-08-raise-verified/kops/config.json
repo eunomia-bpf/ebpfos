@@ -51,7 +51,8 @@
       "experiments/verifier/2026-11-08-raise-verified/kprog-scalar-move-frame.patch",
       "experiments/verifier/2026-11-08-raise-verified/kprog-scalar-move-frame-fix.patch",
       "experiments/verifier/2026-11-08-raise-verified/kprog-register-mov-decode.patch",
-      "experiments/verifier/2026-11-08-raise-verified/kprog-register-mov-decode-reduce.patch"
+      "experiments/verifier/2026-11-08-raise-verified/kprog-register-mov-decode-reduce.patch",
+      "experiments/verifier/2026-11-08-raise-verified/kprog-register-mov-decode-unfold.patch"
     ],
     "lea_address_model": "raw/kops-lea-self-model-source740-self-frame-20261116",
     "lea_address_contexts": "raw/kops-lea-relocation-contexts-source740-all-lea-context-20261116",
@@ -146,7 +147,7 @@
     "register_mov_byte_reduce_model_job": 878,
     "register_mov_byte_reduce_model_source": "70455867e6",
     "register_mov_byte_reduce_model_output": "raw/kops-call-model-register-mov-byte-reduce-model-20261117",
-    "register_mov_byte_reduce_model_status": "queued; same theorem statements"
+    "register_mov_byte_reduce_model_status": "failed proof reduction and record syntax; no proof claim"
   },
   "source_register_contracts": {
     "kernel": "a7f4337b7",
