@@ -779,3 +779,29 @@ remain pending. Per-request selection, every-response integrity and a
 positive specialized-body gain remain open. The separate operations-owner
 lifetime oops reported by CONFIGS is CORE's active repair; this successful
 file-handle control does not disprove that intermittent failure elsewhere.
+
+### Server process-family publication on the restored image
+
+Job 1303 completes the original-body process-family control on the same
+restored AOT image in 68 target seconds. It starts at reader source
+16411f1fcf / kernel c6acd9425e and replaces the earlier broken-image 1271
+observation for this current configuration. One trusted root and its operation
+table publish and restore, all control errors zero. All three clients remain
+active through four lifecycle phases; sampled HTTP bytes, Redis retained
+value, worker status and pg_amcheck pass. No file-helper probe is attached to
+this process-family control, because that independent helper is outside the
+nginx master's ancestry.
+
+Unpaired rates are nginx 57,445.82 requests/s, Redis SET/GET
+22,914.23 / 107,968.04 requests/s, PostgreSQL 3,592.980521 transactions/s.
+CORE's independent composed guest overlaps this control. These rates do not
+measure a process-selection cost, a specialization speedup or every request's
+compiled entry. The distinct selected method engagement is established by
+the separate actual file-splice control, not inferred from this receipt.
+
+Its originally queued dependency on 1302 was unnecessary: both read the same
+installed image and share no generated output. After paired timings ended,
+with 52 GiB available and one of two KVM slots occupied, the already queued
+1303 was explicitly started beside 1302, respecting the memory and group
+capacity. No extra guest was submitted or repeated. Raw process control
+remains under usecase-applications/20261117-case4-good-image-process.
