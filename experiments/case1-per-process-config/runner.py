@@ -242,19 +242,71 @@ def run_arm(tree, raw, arm, boots):
     return rows
 
 
+def middle(values):
+    """The median of already-ordered values."""
+    half = len(values)//2
+    return (values[half] if len(values) % 2 else
+            (values[half-1] + values[half]) / 2)
+
+
+def quarter(values):
+    """Median and the interquartile range of one arm's numbers.
+
+    The halves exclude the median when the count is odd, so no boot is
+    counted twice and no boundary is invented.
+    """
+    ordered = sorted(values)
+    half = len(ordered)//2
+    low = ordered[:half]
+    high = ordered[half + len(ordered) % 2:]
+    return middle(ordered), middle(low), middle(high)
+
+
+def summarize(raw):
+    """One row per arm from claim.csv, and the case's verdict from its arms."""
+    rows = list(csv.DictReader((raw/'claim.csv').open()))
+    arms = []
+    for arm in dict.fromkeys(row['arm'] for row in rows):
+        mine = [row for row in rows if row['arm'] == arm]
+        peer = [float(row['peer_ns_per_operation']) for row in mine
+                if row['peer_ns_per_operation']]
+        selected = [float(row['selected_ns_per_operation']) for row in mine
+                    if row['selected_ns_per_operation']]
+        median, low, high = quarter(peer)
+        arms.append(dict(
+            arm=arm, boots=len(mine),
+            machine_value=mine[0]['mmap_min_addr'],
+            peer_low_ok=','.join(row['peer_low_ok'] for row in mine),
+            selected_low_ok=','.join(row['selected_low_ok'] for row in mine),
+            peer_uid=','.join(sorted({row['peer_uid'] for row in mine})),
+            peer_ns_median='%.1f' % median,
+            peer_ns_iqr='%.1f-%.1f' % (low, high),
+            selected_ns_median='%.1f' % quarter(selected)[0]))
+    with (raw/'arms.csv').open('w', newline='') as stream:
+        writer = csv.DictWriter(stream, list(arms[0]), lineterminator=chr(10))
+        writer.writeheader()
+        writer.writerows(arms)
+    return arms
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--raw', type=Path, required=True)
     parser.add_argument('--boots', type=int, default=1)
     parser.add_argument('--arms', default='machine-off,process-on')
-    parser.add_argument('phase', nargs='?', default='run', choices=('codegen', 'run'))
+    parser.add_argument('phase', nargs='?', default='run',
+                        choices=('codegen', 'run', 'summarize'))
     args = parser.parse_args()
     tree, raw = args.tree.resolve(), args.raw.resolve()
     arms = args.arms.split(',')
     raw.mkdir(parents=True, exist_ok=True)
     if args.phase == 'codegen':
         codegen(tree, raw, arms)
+        return
+    if args.phase == 'summarize':
+        for arm in summarize(raw):
+            print(json.dumps(arm), flush=True)
         return
     rows = [row for arm in arms for row in run_arm(tree, raw, arm, args.boots)]
     for row in rows:
