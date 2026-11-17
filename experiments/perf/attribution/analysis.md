@@ -3460,3 +3460,23 @@ now terminal, including the two failed host/submission attempts retained
 separately. Next is the single batched full-image export and clean paired
 workload confirmation, rather than treating the static body reduction as
 a reduction in the recorded Native ratios.
+
+### Native capture retains compiler products: focused fixture correction
+
+The earlier Native-capture cleanup removal in 14221d8a03 intentionally
+retains preprocessed/assembly products. Its existing source-extraction
+fixture still asserted that those products were deleted, causing a real
+host-test failure reported by CONFIGS. Commit 44a0e30d1b updates that same
+node to retain a byte snapshot of the .i/.s files the actual compiler
+produces and require unchanged contents after capture. A full-LTO object
+need not produce assembly, so the fixture does not fabricate that file.
+It retains the existing frontend/LTO input, optimizer-record and linking
+assertions, adding no test node or production check.
+
+Job 1457 /1794938627772088327 passes the focused node at actual
+44a0e30d1b / kernel checkout 4e83a3af00: 55.39 pytest seconds, 80 target
+seconds. Its small compiler/link fixtures are host controls, not a real
+kernel build, KVM execution or a changed Native/image result. Raw output
+stays in steps-20261117-native-products-retained. This closes the observed
+fixture regression while preserving the operator's retained-output rule;
+it establishes no compiler performance improvement.
