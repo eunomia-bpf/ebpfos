@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Storage identity, bounds and excluded semantics, using LLVM objects and MC.
 #include "percpu_sources.h"
+#include "percpu_symbol_types.h"
 #include "llvm/IR/Verifier.h"
 #include "../component_link/cpu_coordinates.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Support/Signals.h"
+#include "llvm/Support/FileSystem.h"
 #include <cstdio>
 
 int main() {
@@ -14,6 +16,34 @@ int main() {
   auto expect = [&](bool condition) { ++checks; if (!condition) {
     std::fprintf(stderr,"CPU_EFFECT_FAILED check=%u\n",checks);std::abort();
   } };
+  // Invocation register effects do not change this existing producer's
+  // pointer return type. Unknown roles and parameter contracts still do.
+  for(unsigned mode=0;mode<4;++mode) {
+    auto *data=btf__new_empty();expect(data);
+    int integer=btf__add_int(data,"unsigned long",8,0);
+    int record=btf__add_struct(data,"task_struct",8);
+    btf__add_field(data,"value",integer,0,0);
+    int pointer=btf__add_ptr(data,record);
+    int prototype=btf__add_func_proto(data,pointer);
+    int producer=btf__add_func(data,"bpf_ebpfos_kop_current_task",BTF_FUNC_GLOBAL,prototype);
+    btf__add_decl_tag(data,"bpf_kfunc",producer,-1);
+    btf__add_decl_tag(data,"bpf_kop_payload_id:0",producer,-1);
+    if(mode)btf__add_decl_tag(data,mode==2 ? "unknown:return-role" :
+        "bpf_kop_preserved_regs:62",producer,mode==3 ? 0:-1);
+    int fd;SmallString<128> path;
+    expect(!sys::fs::createTemporaryFile("percpu-producer-contract","btf",fd,path));
+    __u32 size=0;const void *raw=btf__raw_data(data,&size);
+    {raw_fd_ostream output(fd,true);output.write(static_cast<const char *>(raw),size);}
+    btf__free(data);
+    LLVMContext context;Module module("CPU producer invocation tags",context);
+    module.setDataLayout("e-p:64:64-i64:64-n8:16:32:64-S128");
+    ebpfos::ImageTypes types(path.c_str(),module.getDataLayout());
+    auto *slot=new GlobalVariable(module,PointerType::get(context,0),false,
+        GlobalValue::ExternalLinkage,nullptr,"current_task");
+    x86_effects::bindCpuPointerProducer(module,*slot,types,pointer);
+    expect(bool(slot->getMetadata("ebpfos.percpu.pointer-producer"))==(mode<2));
+    expect(!slot->getMetadata("ebpfos.percpu.symbol"));
+  }
   for (unsigned bits : {8U, 16U, 32U, 64U}) {
     LLVMContext context; Module module("CPU storage", context);
     module.setDataLayout("e-p:64:64-i64:64-n8:16:32:64-S128");
