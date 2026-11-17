@@ -396,7 +396,7 @@ def application(tree, raw, arms):
         # The guest boots at loglevel=3, which suppresses WARN; a later
         # argument wins, so this makes a refcount warning's stack visible.
         if ARMS[arm].get('loglevel'):
-            settings['kernel_args'] = 'loglevel=7'
+            settings['kernel_args'] = 'loglevel=4'
         metrics = realtime.collect_ros2(tree, applications, folder, 'native', settings,
                                         bind=bind)
         receipt = folder/'run'/'case1'/'publication.json.gz'
