@@ -5478,3 +5478,11 @@ sequential heavy jobs923-925 and recovered the register job as926, followed by
 Native927. The queued926 command keeps its existing mechanism and frozen
 settings; only its two input paths move to the seven-row current baseline.
 The original request remains in the report beside the updated request.
+
+The per-entry verdict-label table retains all seven definitions as trusted,
+using the common collector's actual normal-load refusals. It changes no image
+or compiled definition. VERIFIED receives these rows for the common definition
+join; the table itself makes no whole-image coverage claim. The queued926
+request was atomically updated after confirming it was still queued, had no
+worker log and still matched the preserved original request. Only the two
+cohort input paths changed; Native927 still depends on926.
