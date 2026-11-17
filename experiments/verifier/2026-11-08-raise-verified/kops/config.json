@@ -147,7 +147,11 @@
     "register_mov_byte_reduce_model_job": 878,
     "register_mov_byte_reduce_model_source": "70455867e6",
     "register_mov_byte_reduce_model_output": "raw/kops-call-model-register-mov-byte-reduce-model-20261117",
-    "register_mov_byte_reduce_model_status": "failed proof reduction and record syntax; no proof claim"
+    "register_mov_byte_reduce_model_status": "failed proof reduction and record syntax; no proof claim",
+    "register_mov_byte_unfold_model_job": 879,
+    "register_mov_byte_unfold_model_source": "e326128827",
+    "register_mov_byte_unfold_model_output": "raw/kops-call-model-register-mov-byte-unfold-model-20261117",
+    "register_mov_byte_unfold_model_status": "queued; standard rfl-prime reduction and record syntax fix"
   },
   "source_register_contracts": {
     "kernel": "a7f4337b7",
