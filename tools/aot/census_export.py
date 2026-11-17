@@ -251,9 +251,24 @@ def _run(args):
                     from tools.aot.export import collect_verification
                     inputs = json.loads((folder/'files.json').read_text())
                     collect_verification(args.run/label, folder/'objects', inputs)
-                census_rows.extend(dict(row, batch=label) for row in json.loads(path.read_text()))
+                landed = json.loads(path.read_text())
+                census_rows.extend(dict(row, batch=label) for row in landed)
                 if rc:
-                    failures.append(dict(batch=label, rc=rc, log=str(args.run/log_name)))
+                    # A batch's return code is not its coverage. The guest sets
+                    # it when any load is stopped at the CPU budget or its worker
+                    # is killed, and a stopped load is a verdict the batch still
+                    # wrote (`budget_exceeded`, or a lost load whose row reads
+                    # "load never attempted"). Only a batch that wrote fewer
+                    # rows than its plan, or never attempted a planned entry,
+                    # lacks rows the census needs (2026-11-16: 18 batches, all
+                    # complete, aborted a 31,747-entry census).
+                    planned = len((folder/'image.tsv').read_text().splitlines())
+                    lost = [row for row in landed if row['status'] == 'incomplete'
+                            and 'load never attempted' in (row.get('first_diagnostic') or '')]
+                    if len(landed) < planned or lost:
+                        failures.append(dict(batch=label, rc=rc, log=str(args.run/log_name),
+                                             planned=planned, rows=len(landed),
+                                             never_attempted=len(lost)))
                 # Checkpoint only actual rows, without a final measurement
                 # receipt. Per-batch diagnostics already live beside them.
                 checkpoint = io.StringIO()

@@ -306,8 +306,9 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
             # The batch's objects are transport fixtures here, not ELF files.
             reading.setattr(export_module, 'ELF',
                             lambda *a, **k: SimpleNamespace(sections=[], functions=lambda: []))
-            with pytest.raises(RuntimeError):
-                census_export.run(SimpleNamespace(**options))
+            # The fixture's guest returns 0 and writes every planned row, so
+            # the batch reruns for its verifier input and lands complete.
+            census_export.run(SimpleNamespace(**options))
         assert collected and not any(collected)
         options.pop('verify_only')
         # A tree plan names objects by unit, and a batch holds a range of
@@ -1652,14 +1653,16 @@ def test_verify_only_census_reruns_only_the_batches_that_lost_their_guest(tmp_pa
         destination = Path(command[command.index('--output')+1])
         destination.mkdir(parents=True, exist_ok=True)
         rows = [line.split('\t') for line in (batch/'image.tsv').read_text().splitlines()]
-        # A lost transport still leaves the rows it finished; only its
-        # return code says the guest died (2026-11-13, batches 008-013).
+        died = batch.name == 'batch-001' and attempts[batch.name] == 1
+        # A lost transport leaves fewer rows than the plan: the guest died
+        # before its load wrote a verdict (2026-11-13, batches 008-013). A
+        # nonzero return code alone is not a loss; a stopped load still
+        # carries its row and its reason.
         (destination/'verifications.json').write_text(json.dumps([
             dict(object=row[0], program=row[1], function=row[2], status='verified',
                  first_error_class='verified', bodies=1, native_sequence=False,
                  first_diagnostic='', diagnostic='')
-            for row in rows]))
-        died = batch.name == 'batch-001' and attempts[batch.name] == 1
+            for row in (rows[:-1] if died else rows)]))
         return subprocess.CompletedProcess(command, 1 if died else 0)
     class ExportProcess:
         def __init__(self, command, **kwargs):
@@ -2229,6 +2232,71 @@ def qualify_percpu_layout(work):
         subprocess.run([codegen, '--type-btf='+str(image), bound, '-o', rebound], check=True)
         assert packaged.read_bytes() == rebound.read_bytes()
     assert lowered[0] == lowered[1]
+
+
+def test_a_batch_that_wrote_every_planned_row_is_complete_despite_its_return_code(tmp_path, monkeypatch):
+    """A stopped load is a verdict; a lost row is infrastructure."""
+    from types import SimpleNamespace
+    from tools.aot import census_export
+    objects, rows = [], []
+    for unit in range(4):
+        path = tmp_path/f'object-{unit}.o'; path.write_bytes(b'object %d' % unit)
+        objects.append(path)
+        rows.append(f'{path.name}\tentry_{unit}\tfunction_{unit}\tauto\t-')
+    plan = tmp_path/'image.tsv'; plan.write_text('\n'.join(rows)+'\n')
+    files = tmp_path/'files.json'
+    files.write_text(json.dumps({path.name: str(path) for path in objects} | {'image.tsv': str(plan)}))
+    for name in ('driver', 'native', 'objtool', 'config', 'source_config'):
+        (tmp_path/name).write_bytes(b'input')
+    verdicts = {'complete': [], 'lost': []}
+    def export_batch(command, **kwargs):
+        batch = Path(command[command.index('--files')+1]).parent
+        destination = Path(command[command.index('--output')+1])
+        destination.mkdir(parents=True, exist_ok=True)
+        planned = [line.split('\t') for line in (batch/'image.tsv').read_text().splitlines()]
+        written = planned if batch.name == 'batch-000' else planned[:1]
+        (destination/'verifications.json').write_text(json.dumps([
+            dict(object=row[0], program=row[1], function=row[2],
+                 # The guest's own rc-1 case: one load stopped at the CPU
+                 # budget still carries its row and its reason.
+                 status='budget_exceeded' if (batch.name, index) == ('batch-000', 0) else 'verified',
+                 first_error_class='verified', bodies=1, native_sequence=False,
+                 first_diagnostic=('load CPU budget exceeded: 60 seconds'
+                                   if (batch.name, index) == ('batch-000', 0) else ''),
+                 diagnostic='')
+            for index, row in enumerate(written)]))
+        return 1
+    class ExportProcess:
+        def __init__(self, command, **kwargs):
+            self.returncode = export_batch(command, **kwargs)
+        def wait(self, **kwargs):
+            return self.returncode
+        def terminate(self):
+            pass
+    with monkeypatch.context() as patch:
+        patch.setattr(census_export, 'ELF', lambda _, **options: SimpleNamespace(functions=lambda: []))
+        patch.setattr(census_export.subprocess, 'Popen', ExportProcess)
+        patch.setattr(census_export, 'guest_capacity', lambda _: 2)
+        options = dict(files=files, output=tmp_path/'batches', run=tmp_path/'logs',
+                       constant_pools=None, batch_size=2, collect_only=False, resume=False,
+                       memory_mib=2048, timeout_seconds=1200, jobs=2, verify_only=True,
+                       native=tmp_path/'native', driver=tmp_path/'driver', objtool=tmp_path/'objtool',
+                       config=tmp_path/'config', source_config=tmp_path/'source_config',
+                       kernel_image=tmp_path/'native.bzImage')
+        (tmp_path/'native.bzImage').write_bytes(b'engine')
+        # batch-001 wrote one of its two planned rows: that is the only
+        # failure, although every batch returned 1.
+        with pytest.raises(RuntimeError, match='receipt.json'):
+            census_export.run(SimpleNamespace(**options))
+        lost = json.loads((options['output']/'transport-failures.json').read_text())
+        assert [(row['batch'], row['planned'], row['rows']) for row in lost] == [('batch-001', 2, 1)]
+        assert [row['function'] for row in json.loads((options['output']/'accepted.json').read_text())] == ['function_1', 'function_2']
+        # The complete batch keeps its stopped load's verdict, and the partial
+        # batch's missing row is an infrastructure failure rather than a
+        # silent zero.
+        entries = list(csv.DictReader((options['output']/'entries.csv').open()))
+        assert [row['function'] for row in entries] == ['function_0', 'function_1', 'function_2']
+        assert {row['batch'] for row in entries if row['status'] == 'budget_exceeded'} == {'batch-000'}
 
 
 if __name__ == '__main__':
