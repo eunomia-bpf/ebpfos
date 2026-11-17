@@ -25,9 +25,11 @@ inline void bindCpuPointerProducer(Module &module,GlobalVariable &global,
    if(functions.size()==1)
      for(auto [flag,index,name]:types.image.storageDeclTags[functions[0]])
        contracts |= flag || index!=-1 ||
-           (name!="bpf_kfunc" && name!="bpf_kop_payload_id:0");
+           (name!="bpf_kfunc" && name!="bpf_kop_payload_id:0" &&
+            !StringRef(name).starts_with("bpf_kop_preserved_regs:"));
    // The payload codec describes this instruction's ID encoding, not a
-   // parameter or result contract. This producer emits the ID at bit zero;
+   // parameter or result contract. Invocation register effects do not change
+   // the return type either. This producer emits the ID at bit zero;
    // other codecs and actual callable contracts remain unmatched.
    if (functions.size()==1 && !contracts) {
      auto *signature=types.image.type(types.image.type(functions[0])->type);
