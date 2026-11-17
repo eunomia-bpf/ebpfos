@@ -3157,7 +3157,10 @@ False` is false, the sum is 0, and the judge's `> 0` test (`judge.py:271`)
 can only pass. Verified on every `witness.json` under `raw/components/` —
 104 files, 15 of them empty, 6,322 rows in the rest, and **not one row
 carries a real verdict**; the named ones are 16 of 16 in 1434, 18 of 18 in
-`agent-net7-20261113b`, 16 of 16 in `agent-four4-20261113`. So
+`agent-net7-20261113b`, 16 of 16 in `agent-four4-20261113`. The sibling
+filter is empty for the same reason: `expected_comm` is unset, so
+`task_matches_expected_comm` is `None` on those rows and no `other_task_hits`
+list is ever produced (`observation.py:221-234`). So
 "0 of N" is a property of the harness, not evidence that no version ran
 outside its cgroup. What carries the clause instead is the publication being
 cgroup-scoped (`rt_cgroup_rule_create`, `runtime/link/image_link.c:1049`) plus

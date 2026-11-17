@@ -234,7 +234,11 @@ For each milestone, when reached:
       *does* prove when populated is worth keeping in mind: it compares the
       observed `current_task` pointer against the application's, so a version
       executing in a worker would show as a mismatch. That comparison has
-      simply never run on these boots. The "rest of the kernel stays shared"
+      simply never run on these boots, and neither has its sibling: the
+      observer can also filter stops by task name (`expected_comm`, giving
+      `task_matches_expected_comm` and an `other_task_hits` list,
+      `observation.py:221-234`), and both are `None`/absent on the same rows
+      for the same reason. The "rest of the kernel stays shared"
       clause therefore rests on the publication being cgroup-scoped (a rule
       published into one cgroup, `image_link.c:1049`) and on
       `other_task_executions` being a *possible* observation, not on a
