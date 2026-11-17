@@ -75,7 +75,14 @@ For each milestone, when reached:
   - Tier and correctness: job **1434**, `raw/components/four-scoped-20261117`,
     16 phases each with `loader_rc 0`, `linked_entries 1`, `restored_entries 1`,
     `other_task_executions 0`, `shared_object_read_across_cgroups true`;
-    `judge.py` **6 passed, 0 failed, 1 unknown** (`cells_read_full_file`).
+    `judge.py` **6 passed, 0 failed, 1 unknown** (`cells_read_full_file`,
+    re-run by CORE 2026-11-17; the unknown is the dropped-branch check, which
+    needs the per-file regression cells). Supplying the generic arm's cells
+    (`perfile.csv`, 12 selected cells) sets that check to **pass**: 0 of 12
+    read zero or short. Feeding the whole 108-row file instead reports `fail
+    6 of 36`, because the judge also counts the `specialized` arm, whose six
+    short disk reads belong to E2; the distinction and the table are in the
+    analysis.
     Measured split **two verified / two trusted** (`filemap_get_entry`,
     `inet_hash_connect` verified; `alloc_pid`, `loop_add` trusted).
   - Composition cost: job **1443**, `raw/composed-perf-composed-current-20261117`,
