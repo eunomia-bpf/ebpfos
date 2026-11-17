@@ -284,14 +284,15 @@ def pressure_cohort(units, entries, codegen, out, allocator_variants=False, cont
         descriptor = os.memfd_create('bpf-pressure')
         allocator_pass, allocator_label = {
             'basic': ('regallocbasic', 'Basic Register Allocator'),
-            'pbqp': ('regalloc', 'PBQP Register Allocator'),
+            # PBQP has no registered pass instrumentation point in this LLVM.
+            # Retain the preceding analysis boundary explicitly; its liveness
+            # annotations can differ from Greedy's immediate input.
+            'pbqp': ('livedebugvars', 'Debug Variable Analysis'),
         }.get(variant, ('greedy', 'Greedy Register Allocator'))
         command = [str(codegen), '--source-invariants',
                    '--type-btf='+str(contract_btf if variant=='declared-registers' else
                                      units.parent/'inputs/native.vmlinux'),
-                   *(('--llvm-option=--print-before-all',
-                      '--llvm-option=--filter-print-funcs='+row['function']) if variant=='pbqp'
-                     else ('--llvm-option=--print-before='+allocator_pass,)),
+                   '--llvm-option=--print-before='+allocator_pass,
                    '--llvm-option=--print-after=virtregrewriter',
                    *('--llvm-option='+option for option in variants[variant]),
                    '/dev/stdin' if data is not None else str(source),
@@ -313,6 +314,7 @@ def pressure_cohort(units, entries, codegen, out, allocator_variants=False, cont
         stem.with_suffix('.pre-ra.json').write_text(json.dumps(before, indent=2)+'\n')
         complete = result.returncode == 0 and body is not None and before is not None
         return dict(unit=row['id'], function=row['function'], variant=variant,
+                    input_phase='Before '+allocator_label,
                     contract_btf=str(contract_btf) if variant=='declared-registers' else '',
                     llvm_options=' '.join(variants[variant]), compile_seconds=elapsed,
                     returncode=result.returncode, complete=complete, _before=before,
