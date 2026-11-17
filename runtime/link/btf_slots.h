@@ -249,7 +249,8 @@ static inline int rt_btf_method_slot(const struct btf *btf, uint32_t root,
 static inline int rt_btf_storage_variable(const struct btf *btf, const char *name,
  const char *section, uint64_t offset)
 {
- int found = -ENOENT, global = -ENOENT;
+ int found = -ENOENT, global = -ENOENT, local = -ENOENT;
+ unsigned local_matches = 0;
  for (uint32_t id = 1; id < btf__type_cnt(btf); ++id) {
   const struct btf_type *type = btf__type_by_id(btf, id);
   if (!type) continue;
@@ -264,15 +265,20 @@ static inline int rt_btf_storage_variable(const struct btf *btf, const char *nam
    if (!var || !btf_is_var(var) || strcmp(name, btf__name_by_offset(btf, var->name_off))) continue;
    if (btf_var(var)->linkage == BTF_VAR_GLOBAL_ALLOCATED) {
     global = vars[i].type;
+   } else {
+    local = vars[i].type;++local_matches;
    }
    if (vars[i].offset != offset) continue;
    found = vars[i].type;
   }
  }
  if (found > 0 || !section) return found;
- if (global < 0) return global;
- /* A same-named local or base-image allocation still needs coordinates. */
- return global;
+ if (global > 0) return global;
+ /* Final ELF and provider BTF section offsets can differ after linking.
+  * One local allocation in the requested provider section is still nominally
+  * unambiguous; duplicate locals retain coordinate resolution. The kernel's
+  * existing storage resolver supplies the resident relocation anchor. */
+ return local_matches == 1 ? local : global;
 }
 /* Both component and image owners use the actual provider VAR for map layout. */
 static inline int rt_btf_operations_prepare(const struct btf *btf, int source,

@@ -180,6 +180,19 @@ static int global_publish(int program,int target,enum bpf_attach_type kind,
 '''
     harness += entry + r'''
 int main(void) {
+ struct btf *storage=btf__new_empty();assert(!libbpf_get_error(storage));
+ int integer=btf__add_int(storage,"int",4,BTF_INT_SIGNED);
+ int unique=btf__add_var(storage,"unique_local",BTF_VAR_STATIC,integer);
+ int first=btf__add_var(storage,"duplicate_local",BTF_VAR_STATIC,integer);
+ int second=btf__add_var(storage,"duplicate_local",BTF_VAR_STATIC,integer);
+ assert(btf__add_datasec(storage,".rodata",4096)>0);
+ assert(!btf__add_datasec_var_info(storage,unique,32,4));
+ assert(!btf__add_datasec_var_info(storage,first,64,4));
+ assert(!btf__add_datasec_var_info(storage,second,96,4));
+ assert(rt_btf_storage_variable(storage,"unique_local",".rodata",1024)==unique);
+ assert(rt_btf_storage_variable(storage,"duplicate_local",".rodata",1024)==-ENOENT);
+ assert(rt_btf_storage_variable(storage,"duplicate_local",".rodata",96)==second);
+ btf__free(storage);
  struct rt_bpf_jit_location location;
  assert(!rt_bpf_jit_metadata(20,"shared_function_beta",&location));
  assert(location.id==20&&location.address==0x2000&&location.length==200);
