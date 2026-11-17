@@ -316,3 +316,26 @@ boots hit it: the oops remains intermittent, and this run narrows the
 apparatus rather than producing the stack. The bound boots reported clean
 before this fix carried `loglevel=3`, so "no oops" stands while "no warning"
 was not observable in them.
+
+### The loud arm's six boots: the fault did not recur
+
+With the arm finally at `loglevel=7` (job 1364, six boots, the same image and
+the same bound rule), every boot published the rule — `returncode 0`,
+`linked_entries 1`, `restored_entries 1`, `loaded_programs {verified 1}` — and
+not one of them printed a `refcount_t` line, a `Call Trace`, or the page fault:
+
+| quantity | value over six boots |
+|---|---|
+| boots publishing the rule | 6 / 6 |
+| console lines per boot | 235 |
+| `refcount_t` / saturation lines | 0 |
+| page-fault lines at `0xc0000000` | 0 |
+
+So the arm is now capable of printing the warning, and six independent boots
+did not produce it. That narrows the rate rather than the mechanism: one
+occurrence in the earlier nine bound boots is not a "one in three" law, and a
+reproducer needs more boots or a tighter load, not a different arm. It also
+means the earlier clean boots plus these six are all consistent with a
+low-frequency race whose window is the unlocked `destroy_inode` put described
+above — an interval of a few instructions, entered only when an inode is
+evicted while another dentry of the same inode is being instantiated.
