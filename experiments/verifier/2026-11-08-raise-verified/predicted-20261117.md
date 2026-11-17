@@ -23,5 +23,16 @@ tests it. Each is counted by its retained text, one row per program.
 | `same insn cannot be used with different pointers` | 253 | 8 | diagnostic only, moves nothing |
 | `program must be sleepable to call sleepable kfunc _copy_from_user` | 150 | none | open, new family |
 
-The table is the test plan for 922. Two rows name no fix: 116 trusted
-`+=` rows and the 379-row `asm goto` lowering gap.
+The table is the test plan for the next Native image. Two rows name no fix:
+116 trusted `+=` rows and the 379-row `asm goto` lowering gap.
+
+## Added after this census (in `main`, first image at job 929)
+
+| Row | Source fix | Measured cohort |
+|---|---|---:|
+| `The sequence of 1048577 jumps is too complex` | `BPF_COMPONENT_LIMIT_JMP_SEQ` 1<<20 -> 1<<22, kernel `8be76251b` | 111 |
+| `R<n> min value is outside of the allowed memory range` with `mem(sz=0)` | `check_mem_region_access` skips the range tests when no size is tracked, kernel `6f62d6e8f` | 150 |
+
+Both are measured from full verifier logs (`option-a-cohort-20261117.md` has
+the method). The 929 image carries the jump-depth fix and the mem-size fix
+together, so one census tests both.
