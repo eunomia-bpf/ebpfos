@@ -3572,17 +3572,58 @@ make in the same canonical tree, not a private Source build. Both completed
 unit-update and new scoped emission results retain their actual revisions;
 they are not relabelled as one frozen producer.
 
-The queued retained-Native full-image job now runs the existing affected
-subset export/link/boot/restoration before full preparation/export/link.
-The subset writer also retains the existing special-instruction and frame/
-call diagnostics while that sole subset image is installed, before its
-restoration replaces it. Those reports contain differences without an
-admission threshold. The full-image smoke and ten alternating pinned
-process/syscall pairs follow the full image, and the prepared Native/AOT
-same-filesystem file-handle controls follow those readers. These execution
-and paired performance results remain pending; the current installed full
-image still uses the older retained objects. The final official clean-commit
-freeze rerun remains separate.
+The retained-Native full-image job 1459 /1794938896804949202 completes
+successfully, actual f6e6b21e48 / kernel checkout 4e83a3af00, at
+23:40:57 UTC. Its existing affected-subset export/link/boot/restoration
+takes 732 target seconds, followed by 4,192 seconds for the incremental
+full preparation/export/link. The subset and restored-full images each
+pass all six deterministic modes against Native, four smoke boots in total
+plus the preceding export guest. This does not establish execution of
+every changed body or the six measurement numbers. The completed subset
+rows are appended to compiler-subset-boot-20261117.csv.
+
+While that sole subset image is installed, the existing special-instruction
+and frame/call diagnostics are retained before restoration replaces it.
+They contain differences without an admission threshold. Comparing the
+same forty-eight exact root names with the earlier linked-body rows gives:
+
+| Matched linked bodies | Earlier full objects | Refreshed subset |
+| --- | ---: | ---: |
+| vfs_read instructions / bytes | 238 / 902 | 218 / 859 |
+| vfs_read frame stores / loads | 19 / 8 | 19 / 8 |
+| vfs_read pushes / pops | 5 / 4 | 1 / 0 |
+| vfs_read tracked stack stores / loads | 24 / 13 | 20 / 9 |
+| Forty-eight AOT roots, instructions / bytes | 7,083 / 27,889 | 7,062 / 27,844 |
+| Forty-eight AOT roots, tracked stores / loads | 293 / 402 | 289 / 398 |
+| Forty-eight AOT roots, calls | 286 | 286 |
+
+Native rows match all recorded metrics. The only other changed root is
+copy_process, smaller by one instruction/two bytes with unchanged recorded
+stack/call metrics; no isolated compiler-cause or timing claim is assigned
+to that small difference. The exported subset also carries six additional
+subprogram copies, retained in full-compiler-subset-body-metrics-20261117.csv
+but excluded from this exact-root comparison. Summing its automatic
+54-body AOT report against the old 48-root totals would mix cohorts. The
+four removed push/pop pairs in vfs_read reflect eliminated hardware-DIV
+register preservation, rather than lower MIR spill traffic. These linked
+figures include prefix accounting and are distinct from the earlier
+same-IR exported-body 226-to-214 instruction comparison. Several compiler
+changes are now batched; the linked comparison is not a single-change
+runtime attribution.
+
+The sole new full AOT image is 6,554,624 bytes / mtime_ns
+1794958855916906664; its vmlinux is 177,506,872 bytes /
+1794958842933920810. Native remains 5,018,624 bytes /
+1794919156527520609, vmlinux 153,392,656 / 1794919144981543389.
+Full-image inputs are recorded in full-compiler-image-inputs-20261117.csv;
+the full export/bound manifest is refreshed. Job 1460, actual 0a4651c72c /
+kernel 4e83a3af00, passes its two-guest, six-mode full-image smoke in
+29 seconds. Its ten alternating pinned process/syscall pairs are running;
+the new full image has no completed paired timing claim yet. Native's
+same-filesystem control 1462 has completed independently, and the
+compiled-image counterpart 1463 remains queued after those readers. The
+foreign parent gitlink and retained Native mean this is not the final
+official clean-commit freeze rerun. That confirmation remains separate.
 
 Raw: attribution/20261117-direct-signed-control,
 20261117-signed-constant-source and 20261117-signed-constant-minsize.
