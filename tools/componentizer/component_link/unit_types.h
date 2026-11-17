@@ -5,9 +5,33 @@
 #include "llvm/IR/Function.h"
 #include "llvm/IR/Constants.h"
 #include "llvm/IR/Module.h"
+#include "llvm/Support/MathExtras.h"
 #include <set>
 
 namespace component_link {
+// Preserve physical ABI alignment metadata while distinguishing it from
+// semantic type qualifiers. This is the same annotation interpretation used
+// by callback-owner descriptions; an alignment tag grants no pointer role.
+inline bool hasSourceTypeQualifiers(llvm::DINodeArray annotations) {
+  using namespace llvm;
+  auto *array = annotations.get();
+  if (!array) return false;
+  for (const MDOperand &operand : array->operands()) {
+    auto *tuple = dyn_cast_or_null<MDNode>(operand.get());
+    auto *kind = tuple && tuple->getNumOperands() == 2 ?
+        dyn_cast_or_null<MDString>(tuple->getOperand(0)) : nullptr;
+    auto *value = kind ? dyn_cast_or_null<MDString>(tuple->getOperand(1)) : nullptr;
+    if (kind && value && kind->getString() == "btf_decl_tag") {
+      StringRef spelling = value->getString();
+      uint64_t alignment = 0;
+      if (spelling.consume_front("bpf:abi-align:") &&
+          !spelling.getAsInteger(10, alignment) && isPowerOf2_64(alignment)) continue;
+    }
+    return true;
+  }
+  return false;
+}
+
 // Enumerate complete source records once. Consumers retain their own naming,
 // layout-schema and migration-policy rules over these module-owned types.
 inline llvm::SmallVector<llvm::DICompositeType *> sourceRecords(llvm::Module &module) {

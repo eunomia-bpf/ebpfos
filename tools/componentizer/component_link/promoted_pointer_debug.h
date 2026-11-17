@@ -26,7 +26,7 @@ class PointerSourceDescriptions {
       unsigned tag = derived->getTag();
       if (tag != dwarf::DW_TAG_typedef && tag != dwarf::DW_TAG_const_type &&
           tag != dwarf::DW_TAG_volatile_type && tag != dwarf::DW_TAG_restrict_type) break;
-      if (!seen.insert(type).second || !derived->getAnnotations().empty()) return nullptr;
+      if (!seen.insert(type).second || hasSourceTypeQualifiers(derived->getAnnotations())) return nullptr;
       type = derived->getBaseType();
     }
     return type;
@@ -106,7 +106,7 @@ class PointerSourceDescriptions {
             (!argument && (isa<AllocaInst>(base) || !isa<Instruction>(base) ||
                 cast<Instruction>(base)->getFunction() != &function)) ||
             !pointer || pointer->getTag() != dwarf::DW_TAG_pointer_type ||
-            pointer->getSizeInBits() != 64 || !pointer->getAnnotations().empty()) return;
+            pointer->getSizeInBits() != 64 || hasSourceTypeQualifiers(pointer->getAnnotations())) return;
         type = unqualified(pointer->getBaseType());
       }
       if (!type) return;
@@ -141,9 +141,9 @@ class PointerSourceDescriptions {
     if (!type || !seen.insert(type).second) return nullptr;
     if (auto *pointer = dyn_cast<DIDerivedType>(type))
       return pointer->getTag() == dwarf::DW_TAG_pointer_type && !offset && strides.empty() &&
-          pointer->getSizeInBits() == 64 && pointer->getAnnotations().empty() ? original : nullptr;
+          pointer->getSizeInBits() == 64 && !hasSourceTypeQualifiers(pointer->getAnnotations()) ? original : nullptr;
     auto *record = dyn_cast<DICompositeType>(type);
-    if (!record || record->isForwardDecl() || !record->getAnnotations().empty() ||
+    if (!record || record->isForwardDecl() || hasSourceTypeQualifiers(record->getAnnotations()) ||
         offset > record->getSizeInBits() || 64 > record->getSizeInBits() - offset) return nullptr;
     if (record->getTag() == dwarf::DW_TAG_array_type) {
       auto *element = record->getBaseType();
@@ -164,7 +164,7 @@ class PointerSourceDescriptions {
       if (!member || member->getTag() != dwarf::DW_TAG_member) continue;
       uint64_t start = member->getOffsetInBits(), bits = member->getSizeInBits();
       if (offset < start || offset - start > bits || 64 > bits - (offset - start)) continue;
-      if (selected || member->isBitField() || !member->getAnnotations().empty()) return nullptr;
+      if (selected || member->isBitField() || hasSourceTypeQualifiers(member->getAnnotations())) return nullptr;
       selected = member;
     }
     return selected ? pointerField(selected->getBaseType(), offset - selected->getOffsetInBits(), strides, seen) : nullptr;
@@ -181,7 +181,7 @@ class PointerSourceDescriptions {
     if(!offset && sameSourceType(object,outer,pairs,zeroBased,true))return true;
     auto *record=dyn_cast<DICompositeType>(outer);
     uint64_t bits=object->getSizeInBits();
-    if(!record || record->isForwardDecl() || !record->getAnnotations().empty() || !bits ||
+    if(!record || record->isForwardDecl() || hasSourceTypeQualifiers(record->getAnnotations()) || !bits ||
         offset>record->getSizeInBits() || bits>record->getSizeInBits()-offset)return false;
     if(record->getTag()==dwarf::DW_TAG_array_type) {
       auto *element=unqualified(record->getBaseType());
@@ -195,7 +195,7 @@ class PointerSourceDescriptions {
       if(!member || member->getTag()!=dwarf::DW_TAG_member)continue;
       uint64_t start=member->getOffsetInBits(),size=member->getSizeInBits();
       if(offset<start || offset-start>size || bits>size-(offset-start))continue;
-      if(selected || member->isBitField() || !member->getAnnotations().empty())return false;
+      if(selected || member->isBitField() || hasSourceTypeQualifiers(member->getAnnotations()))return false;
       selected=member;
     }
     return selected && embeddedObject(selected->getBaseType(),object,
@@ -267,7 +267,7 @@ class PointerSourceDescriptions {
     auto found = source.find(base);
     if (found != source.end()) object = found->second;
     else if (auto *pointer = dyn_cast_or_null<DIDerivedType>(unqualified(loadedType(base, active))))
-      if (pointer->getTag() == dwarf::DW_TAG_pointer_type && pointer->getAnnotations().empty())
+      if (pointer->getTag() == dwarf::DW_TAG_pointer_type && !hasSourceTypeQualifiers(pointer->getAnnotations()))
         object = pointer->getBaseType();
     SmallVector<uint64_t, 4> strides;
     bool valid = offset <= UINT64_MAX / 8;

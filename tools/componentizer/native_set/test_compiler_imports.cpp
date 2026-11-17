@@ -121,7 +121,10 @@ static void nativeSRetParameterABI() {
   std::cout << "native_sret_parameter_abi,1\n";
 }
 static void promotedIncomingParameterABI() {
-  for (bool unknown : {false, true}) {
+  for (unsigned mode : {0U, 1U, 2U, 3U, 4U}) {
+    bool unknown = mode == 4;
+    bool layoutOnly = mode == 0 || mode == 1 || mode == 4;
+    bool expected = layoutOnly && !unknown;
     LLVMContext context; Module module("incoming-parameter-abi", context);
     module.setTargetTriple("x86_64-unknown-linux-gnu");
     module.setDataLayout("e-p:64:64-i64:64-n32:64");
@@ -135,8 +138,17 @@ static void promotedIncomingParameterABI() {
         DINode::FlagZero, firstType);
     auto *secondMember = debug.createMemberType(file, "second", file, 1, 64, 64, 64,
         DINode::FlagZero, secondType);
-    auto *record = debug.createStructType(file, "arguments", file, 1, 128, 64,
-        DINode::FlagZero, nullptr, debug.getOrCreateArray({firstMember, secondMember}));
+    SmallVector<Metadata *, 2> annotations;
+    if (mode)
+      annotations.push_back(MDTuple::get(context, {MDString::get(context, "btf_decl_tag"),
+          MDString::get(context, mode == 3 ? "bpf:abi-align:3" : "bpf:abi-align:8")}));
+    if (mode == 2)
+      annotations.push_back(MDTuple::get(context, {MDString::get(context, "btf_decl_tag"),
+          MDString::get(context, "__rcu")}));
+    auto *record = DICompositeType::getDistinct(context, dwarf::DW_TAG_structure_type,
+        "arguments", file, 1, file, nullptr, 128, 64, 0, DINode::FlagZero,
+        debug.getOrCreateArray({firstMember, secondMember}), 0, nullptr, nullptr, "",
+        nullptr, nullptr, nullptr, nullptr, nullptr, debug.getOrCreateArray(annotations));
     auto *recordPointer = debug.createPointerType(record, 64);
     auto *logical = debug.createSubroutineType(debug.getOrCreateTypeArray({integer, recordPointer, integer}));
     auto *rootScope = debug.createFunction(file, "promoted", "promoted", file, 1,
@@ -172,11 +184,13 @@ static void promotedIncomingParameterABI() {
     debug.insertDbgValueIntrinsic(caller->getArg(0), input, debug.createExpression(),
         DILocation::get(context, 2, 0, callerScope), a);
     debug.finalize(); assert(!verifyModule(module, &errs()));
+    SmallPtrSet<DIType *, 8> fields;
+    assert((component_link::sourceFragmentField(record, 0, 64, fields) == firstType) == layoutOnly);
     SmallVector<Instruction *, 8> body;
     for (Instruction &instruction : instructions(root)) body.push_back(&instruction);
     component_link::PointerSourceDescriptions pointers(module);
-    assert(component_link::normalizePrivateParameters(*root, &pointers, true) == !unknown);
-    if (!unknown) {
+    assert(component_link::normalizePrivateParameters(*root, &pointers, true) == expected);
+    if (expected) {
       auto types = root->getSubprogram()->getType()->getTypeArray();
       assert(types.size() == 4 && types[1] == firstType && types[2] == secondType && types[3] == integer);
       assert(root->getMetadata("ebpfos.source.value-abi")->getOperand(0).get() == logical);

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "image_nonnull_arguments.h"
+#include "../component_link/unit_types.h"
 #include "../scope/tiers.h"
 #include "../btf_image.h"
 #include "llvm/IR/InstIterator.h"
@@ -244,23 +245,7 @@ inline unsigned describeRequiredCallbackArguments(llvm::Module &module) {
 // is a checked entry requirement, not trust inferred from loaded address bits.
 inline bool requiresCallbackOwner(llvm::Argument &argument, bool *nullableResult=nullptr) {
   using namespace llvm;
-  auto qualified=[](DINodeArray annotations) {
-    auto *array=annotations.get();if(!array)return false;
-    for(const MDOperand &operand:array->operands()) {
-      auto *tuple=dyn_cast_or_null<MDNode>(operand.get());
-      auto *kind=tuple && tuple->getNumOperands()==2 ?
-          dyn_cast_or_null<MDString>(tuple->getOperand(0)):nullptr;
-      auto *value=kind ? dyn_cast_or_null<MDString>(tuple->getOperand(1)):nullptr;
-      if(kind && value && kind->getString()=="btf_decl_tag") {
-        StringRef spelling=value->getString();uint64_t alignment=0;
-        if(spelling.consume_front("bpf:abi-align:") &&
-            !spelling.getAsInteger(10,alignment) && isPowerOf2_64(alignment))
-          continue; // Preserved physical-layout metadata, not a type qualifier.
-      }
-      return true;
-    }
-    return false;
-  };
+  auto qualified = component_link::hasSourceTypeQualifiers;
   auto ordinary=[&](DIType *type,bool mutableObject=false) {
     while(auto *d=dyn_cast_or_null<DIDerivedType>(type)) {
       if(qualified(d->getAnnotations()))return static_cast<DIType *>(nullptr);
