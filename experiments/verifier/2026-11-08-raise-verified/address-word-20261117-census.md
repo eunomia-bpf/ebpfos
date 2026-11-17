@@ -2,7 +2,7 @@
 
 Census `raw/verified-census-20261117T122029Z` (image 5,014,528 B, kernel
 `4e83a3af0`, rule 1 only) against the retained census
-`raw/verified-census-20261117T010748Z` (873), batch by batch. Seven of the
+`raw/verified-census-20261117T010748Z` (873), batch by batch. Eight of the
 seventeen batches had completed when this table was written; the numbers
 below are those batches only.
 
@@ -20,9 +20,10 @@ column `verified_after - verified_before` mixes the re-lower with the fix.
 | batch-004 | 1122 | 1275 | 46 | 38 |
 | batch-005 | 1116 | 1309 | 32 | 30 |
 | batch-006 | 1109 | 1274 | 40 | 33 |
+| batch-007 | 1163 | 1351 | 35 | 31 |
 
-Family rows redeemed: 247 of 282 (88%). Every batch lands between 80% and
-91%, so the repair holds across the corpus rather than in one shard. The 35
+Family rows redeemed: 278 of 317 (88%). Every batch lands between 80% and
+91%, so the repair holds across the corpus rather than in one shard. The 39
 that stay refused carry a different diagnostic (variable offsets on
 `ptr_maple_copy`/`ptr_irq_domain`, `same insn cannot be used with different
 pointers`, `invalid mem access 'ptr_or_null_'`), or hit the 60 CPU-second
