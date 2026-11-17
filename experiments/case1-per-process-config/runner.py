@@ -105,10 +105,14 @@ def codegen(tree, raw, arms):
     """Generate and package the bodies from one source with this case's config."""
     # source.py produces both bodies from one root: `generic` keeps the
     # image's own value, `specialized` freezes the case's value into it.
-    for phase in ('generate', 'package'):
-        command(raw, 'codegen-'+phase, [sys.executable, SOURCE, '--tree', tree,
-                                        '--config', HERE/'config.json',
-                                        '--scope', 'case1', phase])
+    for arm in ('generic', 'specialized'):
+        command(raw, 'codegen-generate-'+arm, [sys.executable, SOURCE, '--tree', tree,
+                                              '--config', HERE/'config.json',
+                                              '--scope', 'case1', '--arm', arm,
+                                              'generate'])
+    command(raw, 'codegen-package', [sys.executable, SOURCE, '--tree', tree,
+                                     '--config', HERE/'config.json',
+                                     '--scope', 'case1', 'package'])
 
 
 def workload(raw):
