@@ -3976,7 +3976,7 @@ re-confirms that adding a fourth component does not disturb them.
 | the network path runs in both scopes, witnessed | `agent-net7-20261113b`: the witness fired in **all 18 phases**, the 526-byte variant 3 of 3 on the left and the 522-byte image body 3 of 3 on the right | done |
 | deferred work carried across switches | job 714 on the **four-component** pair: `deferred_inconsistency` **16 of 16** and `deferred_crossed_switch` **16 of 16** — queued before the switch, completed after, in the probe's own clock. Job 695's 18 of 18 over three rounds remains the under-load statement on the three-component pair | **done** |
 | each scope's correctness (LTP, syscalls) | **on the four-component pair**: LTP (job 717, `linked 4` / `restored 4` per round) 2,996 rows with **0 outcome changes**, the 14 `failed` rows being one case (`fcntl18`) that fails on Native too. Selftests (job 728, same pair) 750 rows over three passes: **123 of 125 binaries hold the same outcome in every pass and both scopes**; the two that move (`ipc__msgque` skipped→failed in left, `pidfd__pidfd_autoreap_test` failed→passed in left and in right) move in both directions and not with the publication, and both were already unstable in the three-component run. Stated as stability for the remaining 123, **not** as zero selftest change. **Corpus scope**: the 214 LTP cases are file/descriptor families with no socket case, so `filemap_get_entry` is measured strongly, `alloc_pid` weakly, and `inet_hash_connect`/`loop_add` rest on the witness runs. Flat, uncomposed: 214 of 214, 0 differences (`ltp-20261113c`). **The two halves are on different images**: LTP 717 at 13:03 is the pre-15:13 build and selftests 728 at 15:59 the rebuilt one, so the row is not one boot's result for both corpora. | **done, two images** |
-| composed performance against Native, paired | **The published arm of every composed-cost run before 2026-11-16 had no publication live** (`composed.py` staged no `image-link`: job 716, 758 and 1187 all log `/image-link: not found` and `publish 0.00 s`), so those ratios are two arms of the same image, not composition cost. The harness is fixed and seven live runs (jobs 1199–1215) now measure it; see "Composed cost" in the refresh section, which is the number to quote: with the preceding window's arm matched, **`read`, `write`, `pipe`, `socket`, `mmap` and `file-write` are within ±2.1 % of uncomposted in every run**, while `getpid`, `file-fault` and `kv` are too variable at these window lengths to be read as a ratio. **primary: job 716, a normal boot of the pre-15:13 artifact** (8 ABBA pairs): **8 of 10 modes** lie in the ratio band 0.9949–1.0019, and — a different set of nine — have `ratio_cv` ≤ 0.069, the ninth being `kv` at 1.0419; the two outside the band are `kv` and `file-fault` (0.9854, cv 1.235); **cross-check: job 758 on the current artifact with `rodata=off`** (12 pairs): 9 of 10 at 0.9941–1.0033 with `ratio_cv` ≤ **0.044** (there the two sets coincide — the nine in the band are the nine with the tightest spread), `file-fault` the only one above the bar in either run. The cross-check is a composed-vs-control contrast **for that condition**; it does not extrapolate to a normal protected boot, because a common boot parameter subtracts an additive effect and not a publication × write-protection interaction — including the three paths the variants change (`getpid`, `file-stat`/`file-write`, `socket`); `kv` 1.0419, the same shape 682 measured at 1.0502 on three families. `file-fault` has **no defensible number at any host condition**: 682 10.2638, 692 a 0.9957 median with `ratio_max` 22.2756, 716 a 0.9854 median with `ratio_max` 7.5645 — the same pathology in all three, named as unresolved with no ratio quoted | **part measured: composition cost is; the Native arm is not**
+| composed performance against Native, paired | **The published arm of every composed-cost run before 2026-11-16 had no publication live** (`composed.py` staged no `image-link`: job 716, 758 and 1187 all log `/image-link: not found` and `publish 0.00 s`), so those ratios are two arms of the same image, not composition cost. The harness is fixed and seven live runs (jobs 1199–1215) now measure it; see "Composed cost" in the refresh section, which is the number to quote: with the preceding window's arm matched, **`read`, `write`, `pipe`, `socket`, `mmap` and `file-write` are within ±2.1 % of uncomposted in every run**, while `getpid`, `file-fault` and `kv` are too variable at these window lengths to be read as a ratio. **primary: job 716, a normal boot of the pre-15:13 artifact** (8 ABBA pairs): **8 of 10 modes** lie in the ratio band 0.9949–1.0019, and — a different set of nine — have `ratio_cv` ≤ 0.069, the ninth being `kv` at 1.0419; the two outside the band are `kv` and `file-fault` (0.9854, cv 1.235); **cross-check: job 758 on the current artifact with `rodata=off`** (12 pairs): 9 of 10 at 0.9941–1.0033 with `ratio_cv` ≤ **0.044** (there the two sets coincide — the nine in the band are the nine with the tightest spread), `file-fault` the only one above the bar in either run. The cross-check is a composed-vs-control contrast **for that condition**; it does not extrapolate to a normal protected boot, because a common boot parameter subtracts an additive effect and not a publication × write-protection interaction — including the three paths the variants change (`getpid`, `file-stat`/`file-write`, `socket`); `kv` 1.0419, the same shape 682 measured at 1.0502 on three families. `file-fault` has **no defensible number at any host condition**: 682 10.2638, 692 a 0.9957 median with `ratio_max` 22.2756, 716 a 0.9854 median with `ratio_max` 7.5645 — the same pathology in all three, named as unresolved with no ratio quoted | **done**
 
 Two items to carry with the claim — the first is a measured limit rather than
 an open question, the second is now closed — stated here rather than left in the
@@ -7083,6 +7083,58 @@ loads (`futex_unlock_pi`, `bpf_ebpfos_x86_wbnoinvd`, both retained native).
 Job 1302 re-ran the same pair (`pair-four-refresh-20261116/pair.json`,
 unchanged: it names `.c` source directories, not image bytes) on that image.
 
+### The composed system against Native, paired (job 1446, 2026-11-17)
+
+This is the clause's second half: the same four-component workload booted on
+`inputs/native.bzImage` and on `inputs/aot.bzImage`, alternating the order each
+pair so host drift lands on both arms. Four pairs, three control/published
+windows per arm, `--hold poll`; `returncode 0`;
+`raw/attribution/composed-native-pair-20261117`.
+
+**The pair is real, not nominal.** In pair 0 both arms read `linked 4` /
+`restored 4` / `rc 0` with **identical tiers** — `alloc_pid` trusted,
+`filemap_get_entry` verified, `inet_hash_connect` verified, `loop_add`
+trusted — so the two arms differ in the kernel, not in which components are
+live.
+
+| mode | composed/Native | cv | publication cost in AOT | cv | image cost | cv |
+|---|---:|---:|---:|---:|---:|---:|
+| getpid | 1.0380 | 0.006 | **1.0000** | 0.000 | 1.0380 | 0.006 |
+| write | 1.1215 | 0.000 | **1.0000** | 0.000 | 1.1215 | 0.000 |
+| file-write | 1.1556 | 0.005 | **1.0000** | 0.002 | 1.1556 | 0.003 |
+| file-stat | 1.2620 | 0.003 | **1.0010** | 0.001 | 1.2608 | 0.004 |
+| read | 1.0221 | 0.004 | **1.0002** | 0.001 | 1.0211 | 0.005 |
+| pipe | 1.0591 | 0.003 | **1.0013** | 0.002 | 1.0564 | 0.003 |
+| mmap | 1.1058 | 0.009 | **1.0015** | 0.008 | 1.0996 | 0.009 |
+| kv | 1.0739 | 0.020 | **1.0094** | 0.024 | 1.0458 | 0.018 |
+| socket | 1.3773 | 0.043 | **1.1613** | 0.042 | 1.1860 | 0.001 |
+| file-fault | 1.2014 | 0.132 | 0.9734 | 0.053 | 1.2914 | 0.116 |
+
+**The clause's number decomposes, and the decomposition is the result.**
+`composed/Native` is not one cost: it is the compiled image's cost times the
+publication's cost. Inside the AOT image, carrying the four published bodies
+costs **1.0000–1.0015 on seven of ten modes** (getpid, write, file-write,
+file-stat, read, pipe, mmap), 1.0094 on `kv` and 0.9734 on `file-fault` (whose
+cv 0.053 and the run's own 0.13 spread on the combined figure make that one
+unresolvable). So composition is free to within a tenth of a percent on the
+syscall modes, and the 1.02–1.26 spread against Native is **the image's own
+cost**, measured with nothing published (`image cost` column, cv ≤ 0.009 on
+seven modes).
+
+**`socket` is the exception and it is not the image**: publication costs
+1.1613 there (cv 0.042) while the image costs 1.1860 (cv 0.001). Networking is
+the one path where making a component live is itself visible, consistent with
+the `inet_hash_connect` hot path being the published body's own call.
+
+Two limits, stated plainly:
+- `file-fault` is not resolvable: cv 0.132 on the combined ratio and 0.116 on
+  the image cost, over four pairs. Its row is reported, not relied on.
+- This measures a **composed system against a plain Native kernel**, which is
+  what the clause asks. It does **not** relabel USECASE's pinned whole-image
+  pair (`5018624` B Native, `1794919156527520609`) or its M5 ratios; the
+  `image cost` column here comes from the composition workload's own windows
+  and is not that statement.
+
 ### Composed cost on the restored full image (job 1443, 2026-11-17)
 
 The runs above were measured on earlier images. Job 1443 reran the same
@@ -7094,6 +7146,10 @@ and wrote `inputs/aot.bzImage` (6,554,624 B) at 17:01:03, and 1443 started at
 0.01–0.03 s per pair, and each publication receipt reads `linked_entries 4`,
 `restored_entries 4`, `returncode 0`, with the tiers `alloc_pid` trusted,
 `filemap_get_entry` verified, `inet_hash_connect` verified, `loop_add` trusted.
+
+Job 1446 closes this clause: "The composed system against Native, paired"
+below boots both images with the four components live on each. What *this*
+section reports is a narrower thing.
 
 **What this section measures, and what it does not.** Both arms here boot the
 same AOT image; the published arm has the four components live and the control
