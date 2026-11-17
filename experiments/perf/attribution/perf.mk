@@ -199,6 +199,11 @@ perf-retained-base-controls:
 	$(MAKE) MAKEFILES= -f tools/aot/tree.mk T=$(T) RUNG=$(RUNG) JOBS=$(JOBS) -o native verified-source-controls
 perf-retained-base-image:
 	$(MAKE) MAKEFILES= -f tools/aot/tree.mk T=$(T) RUNG=$(RUNG) JOBS=$(JOBS) -o native aot
+.PHONY: perf-compiler-units
+# Refresh the sole canonical units while a reader retains prepared/image
+# objects. Image preparation/linking runs after that reader completes.
+perf-compiler-units: tools
+	$(MAKE) -f tools/aot/units.mk T=$(T) JOBS=$(JOBS) -j$(JOBS) all
 .PHONY: perf-realtime-tools
 perf-realtime-tools:
 	$(PYTHON) experiments/usecases/component-composition/applications.py --sources /workspaces/store/apps --output /workspaces/store/apps/static --jobs $(JOBS) --only cyclictest,stress-ng
