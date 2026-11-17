@@ -36,3 +36,30 @@ was refused by `check_reg_sane_offset_ptr` (the mark made `smin` S64_MIN), so
 no previously verified program ever took that branch. A row that goes from
 verified to refused therefore changed for another reason; the re-lower's new
 object bytes are the only candidate observed.
+
+## batches 000-010 (11 of 17), measured 15:57 UTC
+
+| batch | verified | previous | delta |
+|---|---:|---:|---:|
+| 000 | 1,325 | 1,141 | +184 |
+| 001 | 1,271 | 1,073 | +198 |
+| 002 | 1,284 | 1,117 | +167 |
+| 003 | 1,294 | 1,088 | +206 |
+| 004 | 1,275 | 1,122 | +153 |
+| 005 | 1,309 | 1,116 | +193 |
+| 006 | 1,274 | 1,109 | +165 |
+| 007 | 1,351 | 1,163 | +188 |
+| 008 | 1,286 | 1,104 | +182 |
+| 009 | 1,276 | 1,112 | +164 |
+| 010 | 1,203 | 1,000 | +203 |
+| **total** | **14,148** | **12,145** | **+2,003** |
+
+Batch 010 also shows where part of the delta comes from that is *not* a fix:
+`load_infrastructure` fell 245 -> 0 (135 of those rows verify, 98 are
+rejected for their own reason, 11 incomplete), because the load timeout that
+produced them did not recur.
+
+**The S64_MIN family grew in these batches** (63 vs 59, 87 vs 80, 85 vs 76,
+...), so the two runs' compiler state differs: the 11:07 re-lower rebuilt
+every unit. Per-batch totals therefore are not a fix measurement; only rows
+whose retained diagnostic names the family are.
