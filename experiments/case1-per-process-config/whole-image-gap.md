@@ -44,13 +44,26 @@ loader). The share those figures project to is meaningless while the kill
 stands: the denominator is the whole plan, and the kill cuts the numerator
 at an arbitrary point set by memory, not by verifiability.
 
+## Where the memory goes (measured on the cut piece)
+
+Cutting `batch-000` into eight pieces did not help: `batch-000-c01` (230
+entries) still ended at `link.rc 137` after 69 entries. The guest's own
+`Mem-Info` at the kill names the consumer:
+
+    slab_reclaimable:0 slab_unreclaimable:1500371
+    Node 0 active_anon:8kB inactive_anon:13328kB ... unevictable:22308kB
+
+1,500,371 unreclaimable slab pages is about 5.7 GiB of the 6 GiB guest, while
+the killed `image-link` held 13 MiB of anonymous memory. So the loader is not
+what grows: the kernel's unreclaimable slab is, and each loaded program adds
+to it without the previous one's memory coming back. That is why a shorter
+piece does not help - the bound is per entry, not per batch.
+
 ## The fix this points at
 
-Reclaim between entries, or give the loader's own live set a bound that the
-guest's memory can hold for a whole batch - the existing `--split` already
-cuts a batch into several transactions, which is the cheap test: if a batch
-cut in four stops being killed, the bound is the transaction's length, and the
-whole-image run should use that split.
+Release a loaded program's kernel memory before the next entry is loaded in
+the same guest, or load one entry per guest. `--split` is not a fix: it was
+measured, and a one-eighth piece still died at 69 entries.
 
 Raw: `raw/case1/20261117/sample-live/{native,aot}/batch-00{0,3,4,7}/`
 (`run-output.tar.gz` holds `link.rc`, `dmesg`, `link.out`, `transaction.json`).
