@@ -2426,3 +2426,100 @@ counted as removable address instructions. Native/image costs retain the
 previous ten-pair results: fork 1.135946, exec 1.150825 and key-value
 1.046170. A positive valid specialization still has to cross its own Native
 threshold; this neutral allocation trial does not lower it.
+
+
+### Constructor return layout evidence and default subset boots, November 17
+
+Question: can the existing source writer inventory retain the destination
+layout of returned allocation calls across error-pointer alternatives, distinct
+returned call roots and known ABI alignment metadata, without granting an
+object capability or a mutable-field invariant? The existing effect-field-writes
+implementation is extended; there is no separate pipeline or runtime change.
+The benchmark, six-number definitions, design and paper stay unchanged.
+
+Sources 30fff3d437, 76d33d0708 and 1310ce3f14 retain distinct returned call
+identities while omitting integer-address alternatives from nominal object
+roots. An unreturned allocation does not inherit another call's return layout.
+A return through an unknown loaded pointer still leaves the return-root result
+unresolved. The layout-only source return lookup reuses the existing valid
+ABI-alignment metadata handling; its ordinary capability consumers retain
+their default policy. Unknown record roles remain unresolved. Every returned
+layout binding still has unresolvedStorage=true: layout evidence supplies no
+allocation identity, non-nullness, lifetime, publication phase or read bound.
+Source instructions are unchanged.
+
+The existing host test node now exercises six constructor cases: error-pointer
+and NULL alternatives, two distinct returned calls, an additional unreturned
+call, a loaded-pointer alternative and integer-only returns. Its Native type
+fixture deliberately omits constructor FUNC records, matching the actual
+private-constructor situation. Valid ABI alignment is retained; a separate
+unknown-role variant receives no returned layout binding. All writer graphs
+remain open, read promotions remain zero, and the source bitcode stays byte
+identical. The prior 21 source-pointer-word cases run in the same node; no host
+test node or verifier check is added.
+
+| Job | Actual source | Focused result | Actual namespace level destination |
+| --- | --- | --- | --- |
+| 1352 | 5e18285cc8 | Two current Native frontend diagnostics, 24 s | Source layout candidate |
+| 1354 | 30fff3d437 | Host fixture invocation failed, 26 s; actual-input stage unstarted | Unobserved |
+| 1355 | 2dda62d43e | 21 pointer and 5 constructor cases pass, then actual inputs, 3 s | Source layout candidate |
+| 1357 | 76d33d0708 | 21 pointer and 6 constructor cases pass, then actual inputs, 27 s | Source layout candidate |
+| 1359 | 1310ce3f14 | Same cases plus unknown-role negative pass, then actual inputs, 27 s | Source layout candidate |
+| 1360 | 69826e5eb6 | Default affected-unit subset and restored-full KVM comparisons pass, 571 s | No new field invariant claimed |
+
+Job 1354 omitted required pointer-table/nullability fixture arguments. The
+failure preceded any actual-input diagnostic or guest; 2dda62d43e repairs the
+invocation. The failed log is retained, rather than counted as a production
+compiler failure or a passing test. All runs use kernel c6acd9425e and the
+canonical isolation configuration. The actual diagnostic inputs are current
+kernel/pid.preopt.bc and kernel/pid_namespace.preopt.bc from the shared Native
+frontend store, with always-inline,function(mem2reg) for source inspection.
+These diagnostic passes do not change production lowering.
+
+The actual create_pid_namespace store remains instruction 76, Native BTF
+pid_namespace 96950, level at byte 176, width four, local guarded maximum 32,
+source_layout_candidate_source_branch, read_promotion=0. Its top-level source
+and Native declarations have equal 576-byte size and 16 fields, and the
+Native FUNC record is absent. Neither the distinct-root recovery nor the
+known-alignment change converts this actual destination to a returned-object
+binding. Further diagnosis of the complete structural match and root walk is
+needed; a nested-layout mismatch is a possibility, not an established cause.
+The four actual observations are in
+[constructor-local-evidence-20261117.csv](constructor-local-evidence-20261117.csv).
+Raw directories are TREE/raw/attribution/20261117-constructor-return-baseline,
+constructor-return-outputs, constructor-return-roots and
+constructor-layout-alignment, each latter name with the same 20261117- prefix.
+The failed fixture remains in TREE/raw/steps-constructor-return-layout.
+
+Even a successful nominal binding would leave all writers, aliases, bulk and
+assembly effects, construction, lifetime and replacement closure to establish.
+This work does not justify a heap-field <=32 contract. The changed alloc_pid
+still has its prior normal-verifier refusal at instruction 91, invalid stack
+write at fp0; its original version's separate 60-second budget result remains
+distinct. The other three component families' prior normal verification
+results do not establish process-component verification or live publication.
+
+Before any full export, job 1360 refreshes both shared compiler plugins/tools,
+lowers the same affected 48 units with 24 workers, performs the ordinary subset
+export, then boots Native and that subset image. It restores the retained full
+producer-1300 manifest into the sole image and boots Native and the restored
+image. Both six-mode functional output comparisons are equal; subset_link
+and restore_link return zero. These are four real KVM boots, not assertions
+that every body in the subset was dynamically invoked. The 24 functional
+observations append to
+[compiler-subset-boot-20261117.csv](compiler-subset-boot-20261117.csv), with raw
+TREE/raw/attribution/20261117-constructor-default-subset-boot/subset-boot.
+The final sole compiled image is 6,566,912 bytes, mtime_ns
+1794907987164738174; Native remains 5,022,720 bytes, mtime_ns
+1794885071234767836. No new full export or base is created.
+
+Conclusion: the generic layout evidence has focused positive and negative
+controls and the default compiler has passed its affected-unit boot proof.
+The actual process bound stays open. No new performance cohort is inferred;
+current ten-pair costs remain fork 1.135946, exec 1.150825 and key-value
+1.046170 versus Native. The reused-address allocation trial also stays
+neutral. Its CSV now explicitly names each pre-allocation reference
+(reserved-control for source-abi, source-abi for the opt-in trial) and the
+post-allocation source-abi reference, preventing those two comparisons from
+being confused. A positive valid specialization still has to exceed its own
+Native threshold.
