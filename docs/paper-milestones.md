@@ -253,9 +253,12 @@ For each milestone, when reached:
     from one run to the other; each row above names the run it came from.
 - **Limits:** The composition-cost figure is stated against the same image
   with nothing published; it is not a ratio against Native, and the separate
-  composed-vs-Native column shows 1.02–1.26, of which the publication's own
-  share is the 1.000–1.0015 above and the rest is the compiled image's cost
-  with nothing published. `socket` publication cost is 1.12–1.20 in the AOT arm (bimodal
+  composed-vs-Native column is 1.02–1.26 on **nine of the ten** modes
+  (`read` 1.0221 up to `file-stat` 1.2620, from job 1446's
+  `composed-pairs.csv`), of which the publication's own share is the
+  1.0000–1.0015 above and the rest is the compiled image's cost with nothing
+  published. The tenth is `socket` at **1.3773**, which is why it is treated
+  on its own: `socket` publication cost is 1.12–1.20 in the AOT arm (bimodal
   within the run, cv 0.042) and **1.171 at cv 0.013 in the Native arm**, so
   the cost is real on that path in both kernels while its AOT magnitude is
   only pinned to a range; `file-fault` is unresolvable: its composed/Native ratio has cv 0.132, with
