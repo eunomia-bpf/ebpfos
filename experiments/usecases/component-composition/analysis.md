@@ -11,11 +11,20 @@ quote. Its driver row is settled by `agent-loopadd5-boot-20261113` (job 714):
 **all four families witnessed 4 of 4 in both scopes**, so the composition
 claim now covers the file path, the network path, the scheduler and the driver.
 
-**On the current image the claim's tier status is one verified and three
-trusted**, from the four-family pair rebuilt against job 1125's image: "The
-four-family pair re-run on the 1125 image" (jobs 1145–1147) gives the sixteen
-phases, the per-component tiers from each phase's own transaction receipt, and
-both corpora's rows, all from the run files themselves.
+**On the newest image measured, the claim's tier status is two verified and
+two trusted.** Job 1302, on the post-boot-fix image (kernel `c6acd9425e`,
+source `b25c104fa1`), read `filemap_get_entry` and `inet_hash_connect`
+verified, `alloc_pid` and `loop_add` trusted, in all sixteen phases (the
+driver row of "M10 status against the claim's clauses" and "The four-family
+pair on the post-boot-fix image"). An earlier pair on job 1125's image
+(jobs 1145–1147) read one verified and three trusted; job 1302 supersedes it.
+
+**Job 1302's split is not yet re-read on the image now in the tree.** The
+kernel has moved to `4e83a3af00` (VERIFIED's address-word changes on top of
+CORE's `3f43929d1d`) and the image was relinked on 2026-11-17, with counts
+`verified 0, trusted 42418, native 1236` against 1302's `trusted 42443,
+native 1215`. The tier split must be rerun on that pair before this sentence
+is quoted as current.
 
 **Two things to know before quoting a number from here.** First, which image it
 came from: 713/714 (boots), 716 (cost) and 717 (LTP) ran on the build that was
