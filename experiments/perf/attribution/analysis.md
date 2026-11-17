@@ -2898,3 +2898,72 @@ under attribution/20261117-cpu-producer-subset-boot and
 20261117-owner-producer-isolation-pairs-{fork,syscalls}. Readers/writers are
 coordinated through actual queue IDs and lane inboxes. No second image/base,
 private source copy, paper/design/story/benchmark or coverage change.
+
+### November 17: subset passes; full restoration exposes a stale manifest
+
+The question is whether the restored CPU producer survives the real affected
+unit path, and whether a full-image restore leaves a usable comparison pair.
+Job 1396 /1794913821917635776 requested b786dd150b and actually ran
+ca0362423e with kernel source 4e83a3af00. It completed in 465 seconds.
+Its subset links and boots Native and the AOT image through the existing
+six-mode low-level functional workload. All deterministic fields agree.
+`compiler-subset-boot-20261117.csv` records the twelve image/mode observations.
+These are two actual KVM boots; they establish affected-subset functional
+agreement, with neither performance nor whole-image coverage inferred.
+
+| Phase | Observed result |
+| --- | --- |
+| Affected subset link | Return code 0 |
+| Native/AOT subset smoke | Two boots, six modes equal |
+| Full manifest restore link | Return code 1; definition/object mismatch |
+| Full restored-image smoke | Unstarted |
+| Dependent paired reader 1397 | Unstarted, dependency failure |
+
+The earliest restore error is `Additional object must define its original
+function: idt_setup_from_table__batch_000_entry_1976`. The retained manifest
+expects that name in `inputs/export/batch-000/objects/entry-1976-1.o`.
+The existing ELF parser instead finds its sole root is
+`__wk_btf_5f7072696e746b2e656270666f732e76612e30__batch_000_entry_1976`, at
+offset zero, size 109. That object is 1,344 bytes, mtime_ns
+1794912933809868937. Native defines `idt_setup_from_table`, rather than this
+generated helper. This is direct evidence that the retained full manifest
+and its numbered object disagree. It does not identify an executed compiler
+fault in the subset. Job 1396 ends at 12:31:09 UTC; CORE's next canonical
+repair 1399 starts later. Their timing alone cannot establish overlapping
+builds as the cause. CORE is repairing the canonical preparation/export;
+the actual full image remains unproven until that succeeds and boots.
+
+Raw proof and failed restoration stay under
+`raw/attribution/20261117-cpu-producer-subset-boot/subset-boot`.
+Reader 1397 /1794913906398693529 has a dependency-failure receipt and no
+worker log. There are no new same-base paired ratios. Historical producer
+1300 costs remain fork 1.135946, exec 1.150825 and key-value 1.046170 times
+its Native base; the rebuilt base is a different comparison cohort.
+
+### November 17: shared Source staging writers
+
+A separate real failure in CORE's canonical repair 1395 is
+`FileNotFoundError: src.staging/0/10768.bc` from `filecmp.cmp` during Source
+publication. CORE ran its preparation 1398 concurrently. Each extractor
+shares the same staging names and moves changed bitcode to stable unit
+paths, so a second publisher can move a file before the first compares it.
+The queue receipt for 1395 says success, while its own log says
+`chain_rc=2`; its trailing reporting commands masked the real failure.
+
+The existing extractor now takes the existing common file-lock helper on
+`src.staging/.extract.lock` around generation, stable IDs and index
+publication. Its independent unit workers remain parallel. This lock is
+limited to that shared writer resource; unrelated tree readers, guests and
+host tests do not acquire it. Equal scratch outputs are retained, replacing
+the old unlink; canonical equal bytes and timestamps stay unchanged.
+No source copy, new build tree, runtime/compiler/verifier admission check or
+tree/job-wide lock is added.
+
+The existing extraction/incremental-input host node is extended to run two
+simultaneous real extractors on changed tiny LLVM fixture input. It also
+forces legacy equal staging output and checks retained output plus unchanged
+canonical bytes/times. The host node count is unchanged. Focused job 1401
+/1794919308432658985 runs this node through the canonical queue and passes
+in 119 seconds at 04a303f45c, kernel source 4e83a3af00. This is a host fixture,
+not a KVM execution claim. No competing canonical Source or prepared writer is started
+while CORE's repair 1399 owns those inputs.
