@@ -134,6 +134,8 @@ def main():
                         help='seconds sampled with no loader running, before the rounds')
     parser.add_argument('--many', type=int, default=0,
                         help='plans one final loader loads, sampled while it runs')
+    parser.add_argument('--plan-last', type=int, default=0,
+                        help='with --plan, take the plan\'s last N lines (image-link loads a plan from its end)')
     parser.add_argument('--plan', type=Path,
                         help='use this image.tsv as the one plan, unchanged (the batch as the transaction runs it)')
     parser.add_argument('--tier', choices=('verified', 'trusted'),
@@ -160,6 +162,8 @@ def main():
         # entry's cost is measured with one loader holding only that entry.
         known = json.loads((tree/'inputs/prepared/export/files.json').read_text())
         lines = args.plan.read_text().splitlines()
+        if args.plan_last:
+            lines = lines[-args.plan_last:]
         (raw/'plan-full.tsv').write_text('\n'.join(lines)+'\n')
         files['cand/plan-full.tsv'] = raw/'plan-full.tsv'
         for line in lines:
