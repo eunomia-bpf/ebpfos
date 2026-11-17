@@ -74,7 +74,8 @@ def constructor_controls(tool, out):
     """Returned layout evidence stays separate from object/writer closure."""
     out.mkdir(parents=True, exist_ok=True)
     source = out/'constructors.c'
-    source.write_text("""struct __attribute__((btf_decl_tag("bpf:abi-align:4"))) stored { unsigned value; };
+    source.write_text("""struct __attribute__((aligned(8), btf_decl_tag("bpf:abi-align:8"))) stored { unsigned value; };
+struct stored seed = {7};
 extern void *allocate(void);
 extern void *allocate_second(void);
 extern struct stored *alternate;
@@ -124,7 +125,8 @@ struct stored *made_joined(unsigned n, unsigned choose) {
     # Deliberately omit the constructors' FUNC records: the real private
     # constructor also needs its source return layout without a Native FUNC.
     anchor = out/'types.c'
-    anchor.write_text('struct __attribute__((btf_decl_tag("bpf:abi-align:4"))) stored { unsigned value; };\n'
+    anchor.write_text('struct __attribute__((aligned(8), btf_decl_tag("bpf:abi-align:8"))) stored { unsigned value; };\n'
+                      'struct stored seed = {7};\n'
                       'void type_anchor(struct stored *p) { p->value=0; }\n')
     run([*common, '-c', anchor, '-o', image], out/'btf.log',
         record=out/'commands.json', label='constructor-types')
@@ -165,9 +167,15 @@ struct stored *made_joined(unsigned n, unsigned choose) {
     assert fields and all(row['writer_graph_closed']=='0' and
                           row['read_promotion']=='0' for row in fields), fields
     assert '\tunsigned_max\t' not in (out/'hints.tsv').read_text()
+    unknown_writers = list(csv.DictReader((out/'bounds.tsv.unknown.tsv').open(), delimiter='\t'))
+    assert not any(row['function']=='seed' and
+                   row['reason']=='partial_or_unbound_scalar_initializer'
+                   for row in unknown_writers), unknown_writers
+    assert any(row['function']=='@seed' and row['maximum']=='7' and
+               row['evidence']=='integer_initializer' for row in bounds), bounds
     assert unit.read_bytes() == before
     unknown_source, unknown_unit = out/'unknown-role.c', out/'unknown-role.bc'
-    unknown_source.write_text(source.read_text().replace('bpf:abi-align:4', 'unknown:record-role'))
+    unknown_source.write_text(source.read_text().replace('bpf:abi-align:8', 'unknown:record-role'))
     run([*common, '-emit-llvm', '-c', unknown_source, '-o', unknown_unit], out/'unknown-frontend.log',
         record=out/'commands.json', label='unknown-role-source')
     run([tool.resolve(), '--input', unknown_unit, '--btf', image,
