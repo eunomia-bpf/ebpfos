@@ -49,8 +49,10 @@ struct LowerCttz : PassInfoMixin<LowerCttz> {
       if (call->getIntrinsicID() == Intrinsic::cttz && width == 64 && tzcnt) {
         // Both the registered proof and TZCNTQ RDI,RAX leave R1 intact.
         // Keep that input live; R0 and all scratch clobbers stay unchanged.
+        // The original LLVM intrinsic is pure. Carry that source property
+        // rather than introducing a memory/side-effect barrier around it.
         Value *count = koperation_data::emitSourceMemoryFreeKoperation(
-            builder, tzcnt, tzcnt, {builder.CreateFreeze(input)}, 64, true, true);
+            builder, tzcnt, tzcnt, {builder.CreateFreeze(input)}, 64, true, true, true);
         call->replaceAllUsesWith(count);
         call->eraseFromParent();
         continue;

@@ -3,6 +3,7 @@
 #include "koperation_result.h"
 #include "koperation_binding.h"
 #include "llvm/IR/IRBuilder.h"
+#include "llvm/Support/ModRef.h"
 #include <cstdio>
 #include <utility>
 
@@ -52,7 +53,7 @@ inline Value *emitKoperation(IRBuilder<> &builder, unsigned btfId, uint64_t payl
                              bool preservesSourceDirection=false,
                              unsigned memoryBytes=0, bool memoryWrite=false,
                              bool clobbersR6=false, bool clobbersR7=false,
-                             bool preservesArguments=false) {
+                             bool preservesArguments=false, bool sourcePure=false) {
   std::string body = koperationAssembly(btfId, payload, arguments.size());
   SmallVector<Type *> types;
   for (Value *argument : arguments) types.push_back(argument->getType());
@@ -80,9 +81,12 @@ inline Value *emitKoperation(IRBuilder<> &builder, unsigned btfId, uint64_t payl
     if (!(preserved & (1u<<i)))constraints += ",~{r" + std::to_string(i) + "}";
   if (clobbersR6 && !(preserved & (1u<<6))) constraints += ",~{r6}";
   if (clobbersR7 && !(preserved & (1u<<7))) constraints += ",~{r7}";
-  constraints += ",~{memory}";
-  InlineAsm *operation = InlineAsm::get(type, body, constraints, true);
+  // Only the original source operation can establish purity. Empty machine
+  // storage effects alone do not remove ordering (for example STAC/CLAC).
+  if (!sourcePure) constraints += ",~{memory}";
+  InlineAsm *operation = InlineAsm::get(type, body, constraints, !sourcePure);
   CallInst *call = builder.CreateCall(operation, arguments);
+  if (sourcePure) call->setMemoryEffects(MemoryEffects::none());
   ebpfos::describeKoperation(*call, btfId);
   call->setMetadata("ebpfos.koperation.payload", MDNode::get(builder.getContext(),
       ConstantAsMetadata::get(builder.getInt64(payload))));
@@ -219,12 +223,14 @@ inline CallBrInst *emitFaultRep(IRBuilder<> &builder, unsigned btfId,
 }
 
 // Used only after the source instruction's complete memory footprint is
-// known to be empty. The proof call and its memory clobber remain intact.
+// known to be empty. Memory ordering remains unless the original source
+// operation itself is pure; a verifier result never supplies that fact.
 inline Value *emitSourceMemoryFreeKoperation(IRBuilder<> &builder, unsigned btfId,
     uint64_t payload, ArrayRef<Value *> arguments, unsigned bits,
-    bool preservesSourceDirection=false, bool preservesArguments=false) {
+    bool preservesSourceDirection=false, bool preservesArguments=false,
+    bool sourcePure=false) {
   Value *result=emitKoperation(builder,btfId,payload,arguments,bits,
-      preservesSourceDirection,0,false,false,false,preservesArguments);
+      preservesSourceDirection,0,false,false,false,preservesArguments,sourcePure);
   auto *call=isa<CallInst>(result) ? cast<CallInst>(result) :
       cast<CallInst>(cast<ExtractValueInst>(result)->getAggregateOperand());
   ebpfos::describeSourceMemoryFreeKoperation(*call);

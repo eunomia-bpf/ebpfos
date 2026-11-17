@@ -44,6 +44,17 @@ static void contractFixture(llvm::Module &module,llvm::StringRef target,
  auto *call=llvm::cast<llvm::CallInst>(extract->getAggregateOperand());
  auto *assembly=llvm::cast<llvm::InlineAsm>(call->getCalledOperand());
  assert(assembly->getConstraintString()=="={r0},={r1},={r3},1,{r2},2,~{r4},~{r5},~{memory}");
+ assert(assembly->hasSideEffects() && !call->doesNotAccessMemory());
+ // The same memory-free machine footprint can still order source accesses.
+ // Only a pure source operation can shed the barrier; its encoded operation,
+ // payload, register contract and result type remain identical.
+ auto *pureValue=koperation_data::emitSourceMemoryFreeKoperation(b,1,1,args,64,false,false,true);
+ auto *pureCall=llvm::cast<llvm::CallInst>(llvm::cast<llvm::ExtractValueInst>(pureValue)->getAggregateOperand());
+ auto *pureAsm=llvm::cast<llvm::InlineAsm>(pureCall->getCalledOperand());
+ assert(!pureAsm->hasSideEffects() && pureCall->doesNotAccessMemory());
+ assert(pureAsm->getAsmString()==assembly->getAsmString());
+ assert(pureAsm->getConstraintString()=="={r0},={r1},={r3},1,{r2},2,~{r4},~{r5}");
+ assert(pureCall->getType()==call->getType());
  assert(llvm::cast<llvm::StructType>(call->getType())->getNumElements()==3);
  b.CreateRet(value);assert(!llvm::verifyModule(control,&llvm::errs()));
  // Refresh an imported conservative invocation. Keep an aggregate consumer
@@ -118,7 +129,9 @@ int main(int argc,char **argv){
     llvm::MDNode::get(context,{llvm::MDString::get(context,provider?"sfence":"tzcnt64"),
       llvm::ConstantAsMetadata::get(b.getInt32(id))}));
   llvm::SmallVector<llvm::Value *> args;if(guest && !provider)args.push_back(f.getArg(0));
-  auto *value=koperation_data::emitKoperation(b,id,payload,args,64);
+  auto *value=mode.starts_with("guest-root") ?
+    koperation_data::emitSourceMemoryFreeKoperation(b,id,payload,args,64,true,false,true) :
+    koperation_data::emitKoperation(b,id,payload,args,64);
   if(provider){b.CreateRet(b.getInt64(0));++index;continue;}
   if(mode.starts_with("guest-root")) {
    value=b.CreateAdd(value,args[0]);
@@ -132,9 +145,12 @@ int main(int argc,char **argv){
   koperation_data::bindPreservedRegisters(*module,image);
   for(auto &function:*module)for(auto &block:function)for(auto &instruction:block)
    if(auto *call=llvm::dyn_cast<llvm::CallInst>(&instruction))
-    if(ebpfos::koperationFunction(*call))
+    if(ebpfos::koperationFunction(*call)) {
      assert(llvm::cast<llvm::InlineAsm>(call->getCalledOperand())->getConstraintString()==
-       "={r0},{r1},~{r2},~{r3},~{memory}");
+       "={r0},{r1},~{r2},~{r3}");
+     assert(!llvm::cast<llvm::InlineAsm>(call->getCalledOperand())->hasSideEffects());
+     assert(call->doesNotAccessMemory());
+    }
   assert(!llvm::verifyModule(*module,&llvm::errs()));
  }
  std::error_code ec;llvm::raw_fd_ostream output(argv[2],ec);if(ec)return 1;
