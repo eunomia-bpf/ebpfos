@@ -16,6 +16,7 @@
 #include "llvm/IR/Operator.h"
 #include "llvm/Transforms/Utils/ModuleUtils.h"
 #include "llvm/Transforms/Utils/BasicBlockUtils.h"
+#include "llvm/Support/ModRef.h"
 #include <functional>
 #include <memory>
 
@@ -181,8 +182,16 @@ inline Value *cpuPointerRead(IRBuilder<> &builder, Value *address, unsigned bits
 
 // The original GS access is indivisible with respect to migration. Never
 // replace it with selection followed by a second machine memory instruction.
-inline Value *cpuNativeRead(IRBuilder<> &builder, Value *address, unsigned bits) {
-  if (auto *pointer=cpuPointerRead(builder,address,bits))return pointer;
+inline Value *cpuNativeRead(IRBuilder<> &builder, Value *address, unsigned bits,
+                            bool memoryClobber=true) {
+  // A decoded source read without a compiler memory barrier writes no
+  // memory. Keep its volatile invocation, but do not invent a write effect.
+  auto readEffect=[&](Value *value)->Value * {
+    if (!memoryClobber)
+      ebpfos::koperationOperation(value)->setMemoryEffects(MemoryEffects::readOnly());
+    return value;
+  };
+  if (auto *pointer=cpuPointerRead(builder,address,bits))return readEffect(pointer);
   if (bits!=8 && bits!=16 && bits!=32 && bits!=64)return nullptr;
   auto *module=builder.GetInsertBlock()->getModule();
   auto field=cpuFieldAddress(address,bits/8,module->getDataLayout());
@@ -190,8 +199,8 @@ inline Value *cpuNativeRead(IRBuilder<> &builder, Value *address, unsigned bits)
     auto operand=cpuPointerOperand(address,module->getDataLayout());
     unsigned id=koperation_data::descriptorId(*module,"percpu_area_read"+std::to_string(bits));
     if (!operand || !id)return nullptr;
-    auto *read=koperation_data::emitKoperation(builder,id,
-        (uint64_t(id)<<24)|operand->offset,{operand->root},64,true);
+    auto *read=readEffect(koperation_data::emitKoperation(builder,id,
+        (uint64_t(id)<<24)|operand->offset,{operand->root},64,true));
     return builder.CreateTruncOrBitCast(read,builder.getIntNTy(bits));
   }
   if (!field || field->last+cpuAreaNumber(*field->global,2)>(cpuAreaBound(*field->global)?0xffffff:32767) ||
@@ -243,8 +252,8 @@ inline Value *cpuNativeRead(IRBuilder<> &builder, Value *address, unsigned bits)
   if (!exposeCpuSymbol(*field->global))return nullptr;
   auto *root=cpuTemplate(*field->global);if (!root)return nullptr;
   auto emit=[&](IRBuilder<> &at,uint64_t offset)->Value * {
-    auto *read=koperation_data::emitKoperation(at,descriptor,
-        (uint64_t(descriptor)<<(area?24:16))|(offset+cpuAreaNumber(*field->global,2)),{root},64,true);
+    auto *read=readEffect(koperation_data::emitKoperation(at,descriptor,
+        (uint64_t(descriptor)<<(area?24:16))|(offset+cpuAreaNumber(*field->global,2)),{root},64,true));
     auto *call=ebpfos::koperationOperation(read);
     retainCpuEffectSource(*call,*field->global,offset);
     return at.CreateTruncOrBitCast(read,at.getIntNTy(bits));

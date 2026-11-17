@@ -2066,7 +2066,7 @@ static bool liftMemoryLoad(CallBase *call, InlineAsm *assembly,
   auto [memory,bits,memoryClobber]=*read;
   IRBuilder<> builder(call);
   builder.SetCurrentDebugLocation(call->getDebugLoc());
-  if (auto *pointer=x86_effects::cpuNativeRead(builder,memory,bits)) {
+  if (auto *pointer=x86_effects::cpuNativeRead(builder,memory,bits,memoryClobber)) {
     if (memoryClobber) {
       // The producer has a memory clobber itself; preserve the source's
       // broader ordering on its outgoing edge as well.

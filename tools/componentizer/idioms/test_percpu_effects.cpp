@@ -333,6 +333,42 @@ int main() {
     }
     expect(reads==(distinct?2U:1U));expect(!verifyModule(m,&errs()));
   }
+  // Source read-only assembly does not invalidate an unrelated loaded value;
+  // a source memory clobber still acts as the original compiler barrier.
+  for(bool barrier:{false,true}) {
+    LLVMContext c;Module m("CPU source read effects",c);
+    m.setDataLayout("e-p:64:64-i64:64-n8:16:32:64-S128");
+    IRBuilder<> b(c);
+    auto *source=new GlobalVariable(m,b.getInt64Ty(),false,
+        GlobalValue::ExternalLinkage,nullptr,"counter");
+    source->setSection(".ksyms");
+    source->setMetadata("ebpfos.percpu.symbol",MDNode::get(c,{
+        ConstantAsMetadata::get(b.getInt32(1)),ConstantAsMetadata::get(b.getInt32(2))}));
+    m.getOrInsertNamedMetadata("ebpfos.koperation.bindings")->addOperand(MDNode::get(c,{
+        MDString::get(c,"percpu_read64"),ConstantAsMetadata::get(b.getInt32(7))}));
+    auto *f=Function::Create(FunctionType::get(b.getInt64Ty(),{b.getPtrTy()},false),
+        GlobalValue::ExternalLinkage,"read_effect",m);
+    b.SetInsertPoint(BasicBlock::Create(c,"entry",f));
+    auto *first=b.CreateLoad(b.getInt64Ty(),f->getArg(0));
+    auto *read=x86_effects::cpuNativeRead(b,source,64,barrier);expect(read);
+    auto *last=b.CreateLoad(b.getInt64Ty(),f->getArg(0));
+    b.CreateRet(b.CreateAdd(read,b.CreateAdd(first,last)));
+    PassBuilder passes;LoopAnalysisManager loops;FunctionAnalysisManager functions;
+    CGSCCAnalysisManager calls;ModuleAnalysisManager modules;
+    passes.registerLoopAnalyses(loops);passes.registerFunctionAnalyses(functions);
+    passes.registerCGSCCAnalyses(calls);passes.registerModuleAnalyses(modules);
+    passes.crossRegisterProxies(loops,functions,calls,modules);
+    auto pipeline=passes.buildPerModuleDefaultPipeline(OptimizationLevel::O2);
+    pipeline.run(m,modules);
+    unsigned loads=0,reads=0;
+    for(auto &i:instructions(*f)) {
+      loads+=isa<LoadInst>(i);
+      if(auto *call=dyn_cast<CallInst>(&i))if(ebpfos::koperationFunction(*call)) {
+        ++reads;expect(call->onlyReadsMemory()==!barrier);
+      }
+    }
+    expect(reads==1);expect(loads==(barrier?2U:1U));expect(!verifyModule(m,&errs()));
+  }
   // The existing image-link encoding path keeps high immediate/ID/flag bits.
   for (unsigned bits:{20U,24U}) {
     uint64_t mask=(uint64_t(1)<<bits)-1,data=(uint64_t(7)<<bits)|8;
