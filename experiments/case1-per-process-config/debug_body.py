@@ -99,9 +99,9 @@ def address_taken(ir, kinds):
     comparator's definition while keeping the use, and the loader refuses the
     object because that name has an address in no symbol table.
     """
-    used = re.findall(r'@([A-Za-z0-9_.$]+)(?!\s*\()', ir)
+    used = set(re.findall(r'@([A-Za-z0-9_.$]+)(?!\s*\()', ir))
     return [name for name, kind in kinds.items()
-            if kind in 'TtWw' and name in set(used)]
+            if kind in 'TtWw' and name in used]
 
 
 def symbols(path):
