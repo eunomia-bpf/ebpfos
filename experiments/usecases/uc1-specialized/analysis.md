@@ -645,3 +645,21 @@ The previously failed dependency chain was replaced by producer 1256 and
 real image controls 1271; old failed/stashed IDs are not revived. Per-request
 handoff, actual file-choice proof and a positive specialized-body comparison
 remain open.
+
+Bounded file observer 1285 completes its failure in 104 seconds and retains
+the actual observations. Before publication the old handle has zero bound
+operations. During publication a second handle of the same inode has one
+bound operation and a different file table. However, the old table's callback
+also changes to the selected callback address. The assertion requiring its
+original callback fails. This is not a successful per-file isolation or
+splice execution result. The package publishes both a task-entry view and
+an operations table, which mixes the two scopes.
+
+The next control repackages that same original component through the shared
+image preparer with text targets disabled, retaining its actual operations
+bindings. No compiler body, kernel, workload or measurement definition changes.
+The loader receipt now records linked_operations/restored_operations as well
+as the unchanged entry counters, so an operation-only transaction can retain
+its actual lifecycle result. Only populated tables count. Preparation 1289
+and real file-only control 1290 are the next evidence; their existence alone
+establishes no engagement or scope result.
