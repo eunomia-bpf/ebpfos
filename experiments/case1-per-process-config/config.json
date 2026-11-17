@@ -33,9 +33,28 @@
     },
     "fold": "verified: the two bodies differ at the check_panic_on_warn definition (icmp eq i32 1, 0), so the fold changes the decision",
     "claim": "a warning raised by the selected process ends that boot while the peer's identical warning only logs",
-    "blocker": "panic_on_warn, CONFIG_BUG and the fold are all in place on this image; what it lacks is a warning a userspace task can raise on demand. Every candidate checked needs a kernel-internal misuse: MUTEX_WARN_ON(lock->magic != lock) needs a corrupted mutex (kernel/locking/mutex.c:159, inside CONFIG_DEBUG_MUTEXES); dcache.c:881 needs a dentry refcount bug; the scheduler's WARN_ON_ONCEs are not userspace-controlled. So the arm needs either a configuration whose check a missable syscall reaches (CONFIG_DEBUG_LIST via a crafted list operation, CONFIG_DEBUG_ATOMIC_SLEEP via a sleeping call in atomic context through a device the guest can open) or one line of test-only code in the image. Neither is a case-study change and both need the config window.",
-    "fragment": "experiments/case1-per-process-config/debug-arm.config",
-    "build": "make -f tools/aot/tree.mk T=<tree> RUNG=04-isolation EXTRA_CONFIG=experiments/case1-per-process-config/debug-arm.config config",
-    "note": "the switch rewrites kernel.config, so it runs in a window the other image users agree to, and RUNG=04-isolation without the fragment restores the case-study image"
+    "blocker": "none of the chosen checks is compiled into the isolation image, so the inspected process's body must be compiled with its check (the KReplay command in build/<unit>.cmd plus the define). The image itself stays 04-isolation; `make ... RUNG=04-isolation EXTRA_CONFIG=<fragment> config` is what rewrites kernel.config and is for a config window only. Remaining work is that compile plus the workload, both of which fit before the 2026-11-20 12:00 UTC freeze.",
+    "note": "the switch rewrites kernel.config, so it runs in a window the other image users agree to, and RUNG=04-isolation without the fragment restores the case-study image",
+    "checks": {
+      "chosen": [
+        "CONFIG_DEBUG_LIST",
+        "CONFIG_BUG_ON_DATA_CORRUPTION"
+      ],
+      "why": "their code is in function bodies and they leave data layouts alone",
+      "rejected": {
+        "CONFIG_DEBUG_ATOMIC_SLEEP": "declares and compiles new reporters (__might_resched declared only under it, include/linux/kernel.h:73), so it is a build of new functions rather than a body of an existing one",
+        "CONFIG_LOCKDEP": "changes layouts and needs boot-time state",
+        "CONFIG_KFENCE": "needs a boot-time pool"
+      }
+    },
+    "mechanism": {
+      "verified": [
+        "LIST_HARDENED and DEBUG_LIST are both unset in the isolation config, so lib/list_debug.c is not compiled and __list_add_valid_or_report is absent from native.vmlinux, while check_panic_on_warn and __warn are present.",
+        "with DEBUG_LIST off, __list_add_valid (include/linux/list.h:74) is the inline check and calls __list_add_valid_or_report, whose WARN(1, ...) (include/linux/bug.h:105) reaches check_panic_on_warn (kernel/panic.c:519) and so panic_on_warn, a plain __read_mostly int.",
+        "check_panic_on_warn is in the image's callable targets and its chain extracts with --inline-chain=check_panic_on_warn; --constant-global=panic_on_warn:1 is accepted."
+      ],
+      "body": "a unit's exact Kbuild command is saved in build/<unit>.cmd; replaying it with the check's define, then taking the body through version-object, gives the same function with the check in its body",
+      "trigger": "a list_add in a path ordinary file I/O reaches (add_to_page_cache_lru and shmem_add_to_page_cache are in prepared/entries.json), with the inspected process handing a corrupted list"
+    }
   }
 }
