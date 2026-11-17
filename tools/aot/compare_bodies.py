@@ -117,6 +117,7 @@ class Image:
         table = next(s for s in elf.sections if s.name == '.altinstructions')
         self.alternatives = collections.defaultdict(list)
         self.records = collections.defaultdict(collections.Counter)
+        self.bpf_exception_records = collections.Counter()
         self.observed_patch_records = collections.defaultdict(set)
         sampled = sorted(observed) if observed is not None else []
         def mark(site, length, table):
@@ -130,6 +131,11 @@ class Image:
                 owner = self.owner(site)
                 if owner:
                     self.records[owner][section.name] += 1
+                    # Stock x86 EX_DATA_TYPE_MASK=0xff, EX_TYPE_BPF=7.
+                    # These are retained BPF fault-recovery records, including
+                    # arena accesses, not a count of loads or range checks.
+                    if section.name == '__ex_table' and struct.unpack_from('<I', section.data, at+8)[0] & 0xff == 7:
+                        self.bpf_exception_records[owner] += 1
                 if section.name not in ('.altinstructions', '.orc_unwind_ip'):
                     # Conservative window for one x86 patch instruction;
                     # alternatives carry their actual original span below.
@@ -301,6 +307,14 @@ def main():
                                     lineterminator='\n')
             writer.writeheader()
             writer.writerows(uneven)
+        with (args.out/'bpf-exception-records.csv').open('w', newline='') as stream:
+            writer = csv.writer(stream, lineterminator='\n')
+            writer.writerow(['function', 'entry', 'native_bpf_exception_records',
+                             'aot_bpf_exception_records'])
+            for function, names in sorted(entries.items()):
+                for name in sorted(names):
+                    writer.writerow([function, name, native.bpf_exception_records[function],
+                                     aot.bpf_exception_records[name]])
 
 
 if __name__ == '__main__':
