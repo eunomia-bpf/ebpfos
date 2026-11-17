@@ -123,6 +123,8 @@ def main():
                         help='a prior raw run/link.out whose loaded rows order the plans by JIT length')
     parser.add_argument('--many', type=int, default=0,
                         help='plans one final loader loads, sampled while it runs')
+    parser.add_argument('--plan', type=Path,
+                        help='use this image.tsv as the one plan, unchanged (the batch as the transaction runs it)')
     parser.add_argument('--tier', choices=('verified', 'trusted'),
                         help='keep only bodies the loader reports at this execution tier')
     parser.add_argument('--image-link', type=Path,
@@ -138,6 +140,23 @@ def main():
         (raw/'order.txt').write_text('export order\n')
     chosen = plans(tree, args.objects, loads, args.tier)
     files = {'cand/image-link': args.image_link}
+    if args.plan:
+        # The transaction's own plan, verbatim: every entry of the batch, with
+        # the object and frame file each line names. Nothing is filtered, so
+        # what the loader does here is what the live batch does.
+        known = json.loads((tree/'inputs/prepared/export/files.json').read_text())
+        lines = args.plan.read_text().splitlines()
+        (raw/'plan-full.tsv').write_text('\n'.join(lines)+'\n')
+        files['cand/plan-full.tsv'] = raw/'plan-full.tsv'
+        for line in lines:
+            fields = line.split('\t')
+            for name in (fields[0], fields[4]):
+                if name != '-' and name in known:
+                    files['cand/'+name] = known[name]
+        if args.many:
+            (raw/'many.tsv').write_text('\n'.join(lines)+'\n')
+            files['cand/many.tsv'] = raw/'many.tsv'
+        chosen = []
     for index, (line, objects) in enumerate(chosen):
         (raw/f'plan-{index}.tsv').write_text(line+'\n')
         files[f'cand/plan-{index}.tsv'] = raw/f'plan-{index}.tsv'
