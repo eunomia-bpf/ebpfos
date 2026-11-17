@@ -707,3 +707,37 @@ follow the active sole producer 1282 so its captured Native inputs and image
 cannot be mixed. The object-context publisher is already committed, while
 successful file selection, splice engagement and withdrawal retention remain
 open until that kernel repair is built and the same focused control passes.
+
+### Same-inode file choices and actual compiled splice, November 17
+
+Generic kernel fix c6acd9425e retains an enclosing task decision only when a
+valid version was actually selected. Zero task choices no longer suppress
+object-identity resolution. Parent d58173db8e pins it; job 1294 rebuilds the
+single Native base in 261 seconds, then the unchanged concurrent application
+and optional file control passes in 69 seconds. No hot-path guard, source
+method rewrite or type/function list is added. Native/image pairing is not
+claimed while the compiled image still predates this base repair.
+
+The old and selected descriptors identify the same inode and distinct Linux
+file objects. During publication the old callback stays
+18446744071583198944 with zero bound operations; the new selected callback
+is 18446744072101056528 in a distinct table with one bound operation.
+After withdrawal, that selected table/callback remains retained while a
+fresh descriptor again uses the original callback with zero bound operations.
+Actual splice executes on old/selected descriptors during publication and
+on old/selected/fresh descriptors after withdrawal: all five return 4096
+bytes, exactly matching the retained input. This establishes compiled method
+engagement through the selected descriptor, beyond a JIT receipt alone.
+The body loads in the trusted tier after the recorded normal rejection;
+this is not a normal-verifier acceptance or specialization gain.
+
+All application clients stay active in the four lifecycle snapshots; sampled
+HTTP bytes, retained Redis value, pg_amcheck and worker statuses pass.
+Unpaired rates are nginx 69,559.82 requests/s, Redis SET/GET
+27,523.95 / 124,921.92 requests/s and PostgreSQL 4,124.575713 transactions/s.
+The probe runs alongside nginx inside its server cgroup; these observations
+do not demonstrate that nginx itself dispatched every request to that
+method, an application request-boundary selector, all-response integrity or
+a throughput speedup. Raw CSV, phase/transfer console, publication receipt,
+ordinary host-contention record and application outputs stay under
+`raw/usecase-applications/20261117-case4-empty-task-fixed`.
