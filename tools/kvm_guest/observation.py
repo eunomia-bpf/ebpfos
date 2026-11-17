@@ -245,10 +245,15 @@ class JitObservation:
    except Exception as error:row['resume_error']=str(error)
    row['stop_host_ns']=time.monotonic_ns();self.done.set()
  def end(self):
+  # No arm ever connected: the guest printed no matching jit line, so there is
+  # nothing to interrupt and no row to complete. The run still ends normally.
+  if self.sock is None:return
   if not self.done.is_set():self.sock.sendall(b'\x03')
   if self.worker:self.worker.join()
   self.row['guest_completed']=True;self.save()
  def close(self):
+  # Never connected, so there is no socket to detach and no row to record on.
+  if self.sock is None:return
   # The guest may already be gone, and then both the interrupt and D fail; that
   # is an ordinary end of a run, not an error to raise on.
   try:
