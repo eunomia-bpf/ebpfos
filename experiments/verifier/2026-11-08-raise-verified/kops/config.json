@@ -346,6 +346,13 @@
     "residual_r0_remaining": 2,
     "residual_r0_seconds": 333,
     "residual_r0_actual_memory_bytes": 13958643712,
-    "residual_r0_sampled_pss": 1581369344
+    "residual_r0_sampled_pss": 1581369344,
+    "hidden_result_parameter_source": "b8fe0ab1bb",
+    "hidden_result_parameter_host_job": 902,
+    "hidden_result_parameter_host_source": "d21978d5f3",
+    "hidden_result_parameter_host_status": "PASS before/after void projection; named physical slots; source logical ABI/instruction identities; idempotent; ordinary-pointer and size-mismatch unchanged",
+    "residual_register_collection_job": 903,
+    "residual_register_baseline": "raw/kops-definition-subset-register-residual-after900-20261117/verification",
+    "residual_register_collection_status": "reuses898+900savedrows;54cohort observed54;34register refusals remain;no new guests or gains"
   }
 }

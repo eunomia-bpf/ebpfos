@@ -5180,3 +5180,31 @@ tables, preparation, completeness and queue/memory/times evidence are
 committed here; all raw guests remain in the run folder. The prepared writer
 is released after900. Next class is physical parameter projection after IPO;
 KOperation/known registered terminal protection and frozen settings stay.
+
+### 2026-11-17: hidden result-storage parameter description
+
+Question: why do structure-return entries reach their first use of the last
+fixed input with that register uninitialized? Native LLVM already supplies a
+hidden sret pointer, but the logical C prototype omits it and the existing
+parameter projection requires a source variable for every pointer. Describe
+that actual physical slot from its sret attribute and retained logical result
+with matching storage size. The BTF physical result is void; the original C
+result and parameter list remain in source.value-abi. Instructions, calls and
+LLVM argument types stay unchanged. An ordinary undescribed pointer acquires
+no contract, and mismatched source/storage sizes remain unresolved.
+
+901 fails only its fixture's use of an old subprogram object after the existing
+void-result normalizer cloned that object. Repaird21978d5f3 reads the function's
+current subprogram.902 then passes before/after void projection, complete
+physical input names, source ABI retention, identical instruction objects,
+LLVM verification and idempotence. Ordinary non-sret and mismatched-size cases
+stay unchanged; the existing import fixture ends25 cases/zero errors. Host
+pipeline20s, not a guest admission result;901 failure evidence is retained.
+
+Read-only collector903 reuses898 and900 rows for the original54 residual
+register entries. All54 are observed, with34 current register refusals after
+replacing the22 R0 outcomes. It starts no guests and supplies only the next
+focused baseline, so the15 previously published900 passes are not counted
+again. The next normal-load comparison selects that remaining register class
+automatically on the unchanged Native and frozen settings. Measurement
+definitions remain unchanged; headline coverage belongs to common measurement.

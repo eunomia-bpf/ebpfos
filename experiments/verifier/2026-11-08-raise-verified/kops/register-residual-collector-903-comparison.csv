@@ -1,0 +1,55 @@
+function,before,after,first_diagnostic
+alloc_low_pages,rejected,rejected,program of this type cannot use helper bpf_unspec#0
+kthread,rejected,verified,no terminating verifier diagnostic
+percpu_modalloc,rejected,rejected,R3 !read_ok
+do_change_type,rejected,rejected,R3 !read_ok
+find_cpio_data,rejected,rejected,R5 !read_ok
+kernel_init,rejected,verified,no terminating verifier diagnostic
+smp_stop_nmi_callback,rejected,verified,no terminating verifier diagnostic
+add_tracer_options,rejected,rejected,R3 !read_ok
+reenter_kprobe,rejected,verified,no terminating verifier diagnostic
+bpf_mprog_tuple_put,rejected,rejected,R2 !read_ok
+hash_cands,rejected,rejected,R2 !read_ok
+aot_address_name,rejected,rejected,R5 !read_ok
+futex_unlock_pi,rejected,rejected,R8 !read_ok
+unpack_to_rootfs,rejected,rejected,R6 invalid mem access 'mem_or_null'
+find_link,rejected,verified,no terminating verifier diagnostic
+get_signal,rejected,rejected,R7 invalid mem access 'trusted_ptr_or_null_'
+futex_requeue,rejected,rejected,R6 !read_ok
+bd_yield_claim,rejected,rejected,R2 !read_ok
+devtmpfsd,rejected,verified,no terminating verifier diagnostic
+pcpu_block_refresh_hint,rejected,rejected,R3 !read_ok
+rb_range_buffer,rejected,rejected,R3 !read_ok
+spp_getpage,rejected,verified,no terminating verifier diagnostic
+call_usermodehelper_exec_async,rejected,verified,no terminating verifier diagnostic
+futex_wake_op,rejected,rejected,R6 !read_ok
+do_move_mount,rejected,rejected,R4 !read_ok
+save_mr,rejected,rejected,value -51539607552 makes untrusted_ptr_ pointer be out of bounds
+param_check_unsafe,rejected,verified,no terminating verifier diagnostic
+futex_private_hash,rejected,rejected,R7 !read_ok
+in_rbtree_lock_required_cb,rejected,rejected,R2 !read_ok
+__x64_sys_exit,rejected,verified,no terminating verifier diagnostic
+sane_fdtable_size,rejected,rejected,R3 !read_ok
+do_mount_setattr,rejected,rejected,R3 !read_ok
+__x64_sys_exit_group,rejected,verified,no terminating verifier diagnostic
+build_open_how,rejected,rejected,R3 !read_ok
+xdp_copy_frags_from_zc,rejected,rejected,R4 !read_ok
+inet_lhash2_bucket_sk,rejected,rejected,R3 !read_ok
+net_dim_get_def_tx_moderation,rejected,rejected,R2 !read_ok
+netlink_proto_init,rejected,verified,no terminating verifier diagnostic
+net_dim_get_def_rx_moderation,rejected,rejected,R2 !read_ok
+ovl_dir_reset,rejected,rejected,R2 !read_ok
+skb_push,rejected,rejected,R0 !read_ok
+__ext4_sb_bread_gfp,rejected,rejected,R5 !read_ok
+skb_clone_fraglist,rejected,rejected,R2 !read_ok
+genl_pernet_init,rejected,verified,no terminating verifier diagnostic
+ip_rt_init,rejected,verified,no terminating verifier diagnostic
+__secure_computing,rejected,rejected,"invalid access to memory, mem_size=28 off=28 size=4"
+net_dim_get_tx_moderation,rejected,rejected,R3 !read_ok
+net_dim_get_tx_irq_moder,rejected,rejected,R3 !read_ok
+net_dim_get_rx_moderation,rejected,rejected,R3 !read_ok
+skb_put,rejected,rejected,R0 !read_ok
+net_dim_get_rx_irq_moder,rejected,rejected,R3 !read_ok
+posixtimer_get_target,rejected,rejected,R2 !read_ok
+proc_taint,rejected,verified,no terminating verifier diagnostic
+tcp_accecn_option_init.33627,rejected,rejected,R3 !read_ok
