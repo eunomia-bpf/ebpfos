@@ -79,11 +79,16 @@ def scan(path, functions):
             rows.append(body.split('#')[0].strip())
         frame = 0
         stores = loads = frame_pointer = 0
+        pushes = pops = calls = returns = 0
         for text_row in rows:
             words = text_row.split()
             if not words:
                 continue
             mnemonic = words[0]
+            pushes += mnemonic.startswith('push')
+            pops += mnemonic.startswith('pop')
+            calls += mnemonic.startswith('call')
+            returns += mnemonic.startswith('ret')
             if SLOT.search(text_row):
                 if mnemonic.startswith('mov') and len(words) > 2:
                     # AT&T: source, destination. A slot as destination is a store.
@@ -101,7 +106,10 @@ def scan(path, functions):
                 frame = max(frame, value)
         return name, dict(instructions=len(rows), bytes=size, frame_bytes=frame,
                           frame_pointer=frame_pointer, frame_stores=stores,
-                          frame_loads=loads)
+                          frame_loads=loads, stack_pushes=pushes, stack_pops=pops,
+                          tracked_stack_stores=stores+pushes,
+                          tracked_stack_loads=loads+pops,
+                          calls=calls, returns=returns)
     with ThreadPoolExecutor(max_workers=len(os.sched_getaffinity(0))) as pool:
         return dict(pool.map(one, (name for name in functions if name in table)))
 
@@ -391,8 +399,12 @@ def main():
                 frame_stores=sum(v['frame_stores'] for v in source.values()),
                 frame_loads=sum(v['frame_loads'] for v in source.values()),
                 frame_bytes=sum(v['frame_bytes'] for v in source.values()),
-                with_frame_pointer=sum(v['frame_pointer'] for v in source.values()))
-        result[label] = dict(functions=rows, totals=totals)
+                with_frame_pointer=sum(v['frame_pointer'] for v in source.values()),
+                **{key:sum(v[key] for v in source.values()) for key in (
+                    'stack_pushes','stack_pops','tracked_stack_stores',
+                    'tracked_stack_loads','calls','returns')})
+        result[label] = dict(functions=rows, totals=totals,
+            limits='Static instruction forms per retained body, not dynamic memory operations or allocator-only spills. Legacy frame_stores/loads count mov accesses through the frame/stack base. Tracked totals add push/pop, including register saves; call/ret stack effects are separate. Other memory addressing forms are not included.')
     print(json.dumps(result, indent=2))
     if args.out:
         args.out.mkdir(parents=True, exist_ok=True)

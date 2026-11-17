@@ -303,3 +303,7 @@ perf-cpu-coordinate-controls:
 .PHONY: perf-cpu-coordinate-kvm
 perf-cpu-coordinate-kvm:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q --guest --guest-config=$(PERF_CPU_CONFIG) --guest-results=$(T)/raw/attribution/$(PERF_RUN)/cpu-coordinate tools/componentizer/tests/percpu/test_guest.py::test_guest
+
+.PHONY: perf-stack-traffic
+perf-stack-traffic:
+	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/stackuse.py $(T)/inputs/native.vmlinux $(T)/inputs/aot.vmlinux --out $(T)/raw/attribution/$(PERF_RUN)/stack-traffic
