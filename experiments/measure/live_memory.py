@@ -35,13 +35,16 @@ MEMINFO = ('/bin/busybox grep -E "^(MemFree|MemAvailable|Slab|SUnreclaim|SReclai
            'VmallocUsed|VmallocTotal|KernelStack|PageTables):" /proc/meminfo')
 
 
-def plans(tree, count, loads=None):
+def plans(tree, count, loads=None, tier=None):
     """One plan per object: the export's first `count`, or its heaviest bodies.
 
     `loads` is a prior raw `run/link.out`: its `loaded` rows carry each
-    definition's JIT length, so the bodies with the largest verifier working
-    set come first. A load's cost is its verifier state, which the smallest
-    bodies do not exercise (six of them add 292 kB of slab together).
+    definition's execution tier and JIT length. `tier=verified` keeps only the
+    bodies that met the verifier, which is where a load's memory goes; the
+    image's trusted loads skip it. A whole-image batch is mostly verified, so
+    its cost per load belongs to those bodies, not to the smallest ones
+    (six trivial bodies add 292 kB of slab together) and not to a trusted
+    body's JIT length (12904's heaviest four were all trusted).
     """
     batch = 'batch-000'
     known = json.loads((tree/'inputs/prepared/export/files.json').read_text())
@@ -54,8 +57,11 @@ def plans(tree, count, loads=None):
         size = {}
         for row in loads.splitlines():
             part = row.split('\t')
-            if part[0] == 'loaded':
-                size[part[1]] = int(part[4])
+            if part[0] != 'loaded' or len(part) < 5:
+                continue
+            if tier and part[2] != tier:
+                continue
+            size[part[1]] = int(part[4])
         order = sorted((name for name in order if name in size), key=lambda name: -size[name])
     result = []
     for name in order:
@@ -105,6 +111,8 @@ def main():
     parser.add_argument('--timeout', type=int, default=900)
     parser.add_argument('--loads', type=Path,
                         help='a prior raw run/link.out whose loaded rows order the plans by JIT length')
+    parser.add_argument('--tier', choices=('verified', 'trusted'),
+                        help='keep only bodies the loader reports at this execution tier')
     parser.add_argument('--image-link', type=Path,
                         default=Path('/workspaces/.agent-state/toolchain/llvm-bpf/bin/image-link'))
     args = parser.parse_args()
@@ -116,7 +124,7 @@ def main():
         loads = (gzip.decompress(raw_loads) if raw_loads[:2] == b'\x1f\x8b' else raw_loads).decode()
     if not loads:
         (raw/'order.txt').write_text('export order\n')
-    chosen = plans(tree, args.objects, loads)
+    chosen = plans(tree, args.objects, loads, args.tier)
     files = {'cand/image-link': args.image_link}
     for index, (line, objects) in enumerate(chosen):
         (raw/f'plan-{index}.tsv').write_text(line+'\n')
