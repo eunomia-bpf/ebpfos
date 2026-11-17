@@ -46,7 +46,12 @@ def generate(tree, arm):
     # substitute; a scope that freezes nothing generates one plain chain.
     fact = CONFIG.get('assumption')
     options = ['--share-data', '--inline-chain='+CONFIG['root'], '--extract-chain']
-    if arm == 'specialized' and fact:
+    # A configuration arm states a value of a scalar global the body reads
+    # (`global` + `value`); a per-field arm states an immutable pointer field.
+    if arm == 'specialized' and fact and fact.get('global'):
+        options += ['--constant-global='+':'.join(map(str, [fact['global'],
+            fact['value']]))]
+    elif arm == 'specialized' and fact:
         options += ['--constant-field='+':'.join(map(str, [fact['function'],
             fact['argument'], fact['byte_offset'], fact['value']]))]
     command(raw, 'generate', [tree/'compiler/version-object',
