@@ -3960,7 +3960,7 @@ re-confirms that adding a fourth component does not disturb them.
 | one running kernel, two unmodified applications, own cgroup | two runs of this form: `agent-net7-20261113b` (three components, 18 phases) and `agent-loopadd5-boot-20261113` (job 714, four components, 16 phases); **714's own snapshots** show **both** applications unmodified and working under load — pid 89 and pid 90, both `busybox`, at both ends; left rounds 7 → **161,611** and right 7 → **161,383**, stream items 4 → **54,113** and 4 → **54,112**, over uptime 2.49 s → 654.25 s (`guest/both-{before,after}.snap.gz`) — both with both applications exiting 0 and the same processes throughout (18 of 18 and 16 of 16). The application is `busybox` by `/proc/<pid>/comm`, pid and start time unchanged, 151,944 progress rounds and 62,529 stream items in the earlier equivalent boot. The rows below cite whichever of the two measures their clause on the four-component pair | **done** |
 | agent-written variants, file path, network path, scheduler — **and the driver** | `agent-variants/{alloc_pid,filemap_get_entry,inet_hash_connect,loop_add}.c`, one per component; all four are the components job 714 publishes and witnesses, and each is the whole function with a real branch. The pair's own family labels are `alloc_pid` → **scheduler**, `filemap_get_entry` → **file_systems**, `inet_hash_connect` → **network**, `loop_add` → **drivers**, so the four families the clause names are the four the pair carries | **done** |
 | method bodies change | strict judge: 1 method body differs per variant, `only_tunables`/`removed_reachable_code`/`handwritten_wrappers`/`duplicated_objects` pass. Checked at the packaged-artifact level too: for **all four** components the pair's `release: "agent"` candidate differs from its baseline candidate (`functions.tsv`, and for `alloc_pid` also `entries.json`, `files.json`), so the four variants are four real agent packages and not one changed body plus three copies | done |
-| **each variant admitted by the verifier** | job 714, from the loaders' own log: `inet_hash_connect` **verified** (`verified 1`, 526 B), `alloc_pid`, `filemap_get_entry` and `loop_add` **trusted** (`verified 0 trusted 1`); `pipeline_bugs 0` and `native 0` throughout, so no variant was refused and none stayed native. The same split job 695 showed for the network component. **Re-measured on the current image** (job 1145, the same four components rebuilt against job 1125's image): one verified, three trusted again, 4 of 4 phases per component — "The four-family pair re-run on the 1125 image" | **done, tier as measured** |
+| **each variant admitted by the verifier** | job 714, from the loaders' own log: `inet_hash_connect` **verified** (`verified 1`, 526 B), `alloc_pid`, `filemap_get_entry` and `loop_add` **trusted** (`verified 0 trusted 1`); `pipeline_bugs 0` and `native 0` throughout, so no variant was refused and none stayed native. The same split job 695 showed for the network component. **Re-measured twice on a rebuilt pair**: job 1145 on the 1125 image read one verified / three trusted 4 of 4 phases per component ("The four-family pair re-run on the 1125 image"); job 1302 on the post-boot-fix 05:11 image (kernel `c6acd9425e`, source `b25c104fa1`) read **two verified / two trusted**, `filemap_get_entry` and `inet_hash_connect` verified, `alloc_pid` and `loop_add` trusted, `load_error 0` in all 16 phases ("The four-family pair on the post-boot-fix image"). The claim quotes the weaker 1/3 until a rerun repeats the 2/2 | **done, tier as measured** |
 | published for its own scope, rest of kernel shared | job 714: `other_task_executions` is **0 in all 16 phases** — recorded per phase in `scoped.csv`, so nothing executed in the other cgroup — and `judge.py`'s `global_change` reads 0 of 18 on the three-component run, the same test under load | done |
 | C1's **driver** component | `agent-loopadd5-boot-20261113` (job 714, the run after both harness faults; 713 has the same witnesses): `loop_add` is published in both scopes and **witnessed 4 of 4** — `stop T05`, `rip` inside the published program, in both cgroups and both rounds. It is reached on the image's own 64-bit path (`LOOP_CTL_ADD` → `loop_control_ioctl` → `loop_add`, a direct call) by an agent-written body the generic producer compiled with **no** release relative (`code_changed ['loop_add']`). `lo_ioctl` remains unreachable and its exclusion table still stands; the four components' `lo_*` family is served by `loop_add` | **done** |
 | publish and roll back repeatedly under load | job 714 on the four-component pair: **16 of 16** transactions `linked_entries 1` and `restored_entries 1`, and the load is recorded in the same rows — both applications' round counters advance *during* each phase (14,048→14,050, 23,081→23,083, 31,838→31,839, …), so the publication happens while they are running. Under sustained load, job 695's 18 phases over three rounds do the same with both applications running, which is the sharper statement (2 rounds × 4 components × 2 sides here, 3 rounds × 3 components × 2 sides there) | **done** |
@@ -7061,3 +7061,59 @@ ratio.
 `file-fault` remains the one mode whose control arm is unstable in every run
 (per-pair ratio 0.23–1.79 across the seven), so its ratio is always quoted with
 its range.
+
+## The four-family pair on the post-boot-fix image (job 1302, 2026-11-17)
+
+Job 1125's image was linked at 02:50 from unit objects that predate USECASE's
+durable-coordinate fix (unit `0_33621` rebuilt 03:01), and that kernel+AOT body
+panicked at boot (`mem_cgroup_css_alloc` reached through
+`.__bpf_native_cgroup_init_7_1`). Producer job 1300 rebuilt the image at 05:11
+from source `b25c104fa1` on kernel `c6acd9425e`; `inputs/counts.json` reads
+`{"verified":0,"trusted":42443,"native":1215,"replaced_sections":42401}`, and
+`inputs/export/receipt.json` holds exactly the two designed `-524` partial
+loads (`futex_unlock_pi`, `bpf_ebpfos_x86_wbnoinvd`, both retained native).
+Job 1302 re-ran the same pair (`pair-four-refresh-20261116/pair.json`,
+unchanged: it names `.c` source directories, not image bytes) on that image.
+
+### The 16 phases (`composition-four-bootfix-20261117`)
+
+16 phases = 4 components × 2 sides × 2 rounds, `--witness` armed. From
+`scoped.csv`:
+
+| field | value |
+|---|---|
+| `loader_rc` | 0 in 16 of 16 |
+| `publication_error` / `restoration_error` | 0 / 0 in 16 of 16 |
+| `linked_entries` / `restored_entries` | 1 / 1 in 16 of 16 |
+| `methods_observed` / `methods_executed` | 1 / 1 in 16 of 16 |
+| `other_task_executions` | **0** in 16 of 16 |
+| `shared_object_read_across_cgroups` | True in 16 of 16 |
+| `deferred_completed`, `deferred_crossed_switch` | True in 16 of 16 |
+| `same_processes`, `execution_observed` | True in 16 of 16 |
+| application rounds, left | 16,673 → **172,698** |
+| application rounds, right | 16,989 → **172,627** |
+
+`witness.json` holds one entry per phase: `hardware_hit` and `inside_jit` are
+**True in 16 of 16**, `at_armed_address` True in 16 of 16, with the observed
+`task_comm` `busybox` (8), `tcp-inq` (4) and `loop-ctl64` (4), so the
+published body is reached in the application's own task rather than in a
+harness task.
+
+### Per-component tier from the phases' own receipts
+
+Counted from the 16 `*.transaction.json` files (`loaded_programs` and every
+`functions[].tier`):
+
+| component | tier | phases |
+|---|---|---|
+| `alloc_pid` | trusted | 4 of 4 |
+| `filemap_get_entry` | **verified** | 4 of 4 |
+| `inet_hash_connect` | **verified** | 4 of 4 |
+| `loop_add` | trusted | 4 of 4 |
+
+**Two verified, two trusted**, `load_error 0` in all 16, every copy
+`published: true` / `restored: true` with `target_binding.error 0`. That is one
+more verified than job 1145's 1/3 on the 1125 image: `filemap_get_entry` now
+loads with `context.flags 1024` (no `BPF_F_TRUSTED_KERNEL`) while `alloc_pid`
+and `loop_add` still carry 3072. The claim's sentence in the clause table stays
+at the older, weaker split until a rerun repeats this measurement.
