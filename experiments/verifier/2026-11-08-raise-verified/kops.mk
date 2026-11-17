@@ -552,7 +552,8 @@ kops-parameter-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) \
 	  tools/aot/test_census.py::test_boot_body_and_native_call_survive_packaging
 kops-binding-tools:
-	$(PYTHON) -m tools.toolchain --target census-unit --target bpf-codegen --target test-aot-koperation_calls --output $(C)
+	$(PYTHON) -m tools.toolchain --target census-unit --target bpf-codegen \
+	  --target abi.so --target subprograms.so --target test-aot-koperation_calls --output $(C)
 kops-binding-preparation-controls: export KOP_BINDING_PREPARE_ONLY=1
 kops-binding-preparation-controls: kops-binding-controls
 kops-binding-controls: $(T)/inputs/native.btf $(if $(KOPS_BINDING_REUSE_DRIVER),,$(T)/inputs/exporter/image_export)

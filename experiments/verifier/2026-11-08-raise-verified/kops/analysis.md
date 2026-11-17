@@ -5128,3 +5128,24 @@ committed alongside this report. Raw guest transcripts stay in the run folder.
 The Native/prepared writer is released after898; owner pointer/bounds repairs
 can reuse the refreshed selected-stage and binding path. Next work diagnoses
 the remaining register classes from actual logs, with no further MOV checks.
+
+### 2026-11-17: ordinary source-noreturn registration gap
+
+The remaining22 R0 refusals include a compiled panic forwarder calling vpanic
+and returning to an unreadable caller exit. Its retained load IR still has
+unreachable because the protection treated absent registration information
+as proof of a verifier terminal. The actual types recipe has no native-set
+registry. Ordinary source-noreturn attributes do not establish a verifier
+terminal: retain the call and materialize only its undefined continuation.
+The existing pass now protects marked KOperations and known registered
+terminals while relaxing that unknown-registration case. No defined source
+execution, actual terminal, verifier rule or runtime check changes.
+
+899 source501f89e795 passes the existing host fixture with an added ordinary
+external noreturn branch: its call survives, continuation returns null, live
+return identity and KOperation terminal survive, and rerunning is idle. The
+existing import fixture completes25 cases with zero errors, pipeline18s.
+Host evidence only; the next real comparison takes all22 residual R0 entries.
+The shared binding-tools target now explicitly refreshes abi.so and
+subprograms.so along with the packager/backend before make refreshes roots,
+so a focused repair cannot silently consume an old installed pass.

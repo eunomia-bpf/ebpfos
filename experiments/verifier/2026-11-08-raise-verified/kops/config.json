@@ -334,6 +334,9 @@
     "register_class_comparison_remaining_register": 54,
     "register_class_comparison_remaining_r12": 0,
     "register_class_comparison_seconds": 466,
-    "register_class_comparison_sampled_pss": 2650030080
+    "register_class_comparison_sampled_pss": 2650030080,
+    "ordinary_noreturn_source": "501f89e795",
+    "ordinary_noreturn_host_job": 899,
+    "ordinary_noreturn_host_status": "passed ordinary external/source-noreturn continuation; call retained, live/terminal intact, idempotent; existing25 imports zero errors"
   }
 }
