@@ -21,3 +21,15 @@ __attribute__((noinline)) unsigned int pop32(unsigned int x)
 { return __builtin_popcount(x); }
 __attribute__((noinline)) unsigned int pop64(unsigned long x)
 { return __builtin_popcountl(x) + count_state.bias; }
+__attribute__((noinline)) unsigned int div32_5(unsigned int x)
+{ return x/5; }
+__attribute__((noinline)) unsigned int div32_7(unsigned int x)
+{ return x/7; }
+__attribute__((noinline)) unsigned int div32_high(unsigned int x)
+{ return x/0x80000001U; }
+__attribute__((noinline)) unsigned int sdiv32_5(unsigned int x)
+{ return (int)x/5; }
+__attribute__((noinline)) unsigned int sdiv32_neg7(unsigned int x)
+{ return (int)x/-7; }
+__attribute__((noinline)) unsigned int rem32_5(unsigned int x)
+{ return x%5; }

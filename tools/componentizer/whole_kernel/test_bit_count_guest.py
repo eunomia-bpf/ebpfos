@@ -140,7 +140,8 @@ __attribute__((noinline)) unsigned long percpu(void) {
     rows = list(csv.DictReader(io.StringIO(gzip.decompress((raw / 'results.csv.gz').read_bytes()).decode())))
     assert len(rows) == 2 and all(r['comparisons'] == '4096' and r['errors'] == '0' for r in rows)
     functions = ['clz32_zero', 'ctz32_zero', 'clz64_zero', 'ctz64_zero',
-                 'clz32_nonzero', 'ctz32_nonzero', 'clz64_nonzero', 'ctz64_nonzero', 'pop32', 'pop64']
+                 'clz32_nonzero', 'ctz32_nonzero', 'clz64_nonzero', 'ctz64_nonzero', 'pop32', 'pop64',
+                 'div32_5', 'div32_7', 'div32_high', 'sdiv32_5', 'sdiv32_neg7', 'rem32_5']
     for cpu in ['v3', 'v4']:
         log = gzip.decompress((raw / (cpu + '.verifier.gz')).read_bytes()).decode()
         for name in functions:

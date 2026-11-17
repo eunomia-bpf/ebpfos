@@ -279,7 +279,7 @@ def symbolic_load_lifetimes(folder, out):
 
 def pressure_cohort(units, entries, codegen, out, allocator_variants=False, contract_btf=None,
                     scheduler_variants=False, cohort=None, symbolic_hints=False,
-                    allocation_algorithms=False):
+                    allocation_algorithms=False, division_variants=False):
     """Inspect actual allocation on the compiler-derived chain, using one backend.
 
     The control uses LLVM's debug stripping to retain the ordinary register
@@ -293,6 +293,8 @@ def pressure_cohort(units, entries, codegen, out, allocator_variants=False, cont
     out.mkdir(parents=True, exist_ok=True)
 
     variants = {'source-abi': (), 'reserved-control': ()}
+    if division_variants:
+        variants['cheap-division-control'] = ('--bpf-expand-constant-div32=false',)
     if allocation_algorithms:
         variants.update({'basic': ('--regalloc=basic',),
                          'pbqp': ('--regalloc=pbqp',)})
@@ -340,9 +342,23 @@ def pressure_cohort(units, entries, codegen, out, allocator_variants=False, cont
                    '/dev/stdin' if data is not None else str(source),
                    '-o', '/proc/self/fd/'+str(descriptor)]
         started = time.monotonic()
+        emitted = {}
         try:
             result = subprocess.run(command, input=data, stdout=subprocess.PIPE,
                                     stderr=subprocess.PIPE, pass_fds=(descriptor,))
+            if result.returncode == 0:
+                sys.path.insert(0, str(Path(__file__).resolve().parents[5]))
+                from tools.aot.elf import ELF
+                from tools.eval.whole_image.helper_closure import instruction_words
+                image = ELF(os.pread(descriptor, os.fstat(descriptor).st_size, 0), machine=247)
+                _, _, section, start, size = next(item for item in image.functions()
+                                                 if item[1]==row['function'])
+                words = [struct.unpack('<BBhi', word[:8])[0] for _,word in
+                         instruction_words(image.sections[section].data[start:start+size])]
+                emitted = dict(emitted_slots=size//8,
+                    emitted_divisions=sum(op&7 in (4,7) and op&0xf0==0x30 for op in words),
+                    emitted_modulos=sum(op&7 in (4,7) and op&0xf0==0x90 for op in words),
+                    emitted_multiplications=sum(op&7 in (4,7) and op&0xf0==0x20 for op in words))
         finally:
             os.close(descriptor)
         elapsed = time.monotonic()-started
@@ -360,6 +376,8 @@ def pressure_cohort(units, entries, codegen, out, allocator_variants=False, cont
                     contract_btf=str(contract_btf) if variant=='declared-registers' else '',
                     llvm_options=' '.join(variants[variant]), compile_seconds=elapsed,
                     returncode=result.returncode, complete=complete, _before=before,
+                    **{key:emitted.get(key) for key in ('emitted_slots', 'emitted_divisions',
+                        'emitted_modulos', 'emitted_multiplications')},
                     frame_stores=len(re.findall(r'\bST\w* [^\n]*, %stack\.', body)) if complete else None,
                     frame_loads=len(re.findall(r'= LD\w* %stack\.', body)) if complete else None,
                     r12_explicit=sum(bool(re.search(r'\$(?:r12|w12)\b', line.split(', implicit')[0]))
@@ -468,6 +486,8 @@ def main():
                         help='compare upstream Basic and PBQP with default Greedy on the same source')
     parser.add_argument('--scheduler-variants', action='store_true',
                         help='compare upstream pre-allocation pressure scheduling on the same source IR')
+    parser.add_argument('--division-variants', action='store_true',
+                        help='compare the old cheap 32-bit division policy on the same source IR')
     args = parser.parse_args()
     if args.object_cohort:
         if not args.out:
@@ -484,7 +504,8 @@ def main():
             parser.error('--units requires --entries, --codegen and --out')
         raise SystemExit(pressure_cohort(args.units, args.entries, args.codegen, args.out,
                                         args.allocator_variants,args.contract_btf,args.scheduler_variants,
-                                        args.pressure_cohort,args.symbolic_hints,args.allocation_algorithms))
+                                        args.pressure_cohort,args.symbolic_hints,args.allocation_algorithms,
+                                        args.division_variants))
     if not args.native or not args.aot:
         parser.error('native and aot images are required without --units')
     read_chain(args.entries)

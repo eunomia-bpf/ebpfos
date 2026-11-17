@@ -1824,8 +1824,8 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Expose native C entries with their original prototypes and contexts; retain the separate diagnostic load-entry interface for compiler controls. | [batch_driver.cpp](../tools/componentizer/whole_kernel/batch_driver.cpp) |
 | Measurement loader: libbpf and the guest's unmodified BPF_PROG_LOAD path. | [batch_load.cpp](../tools/componentizer/whole_kernel/batch_load.cpp) |
 | Bounded per-function extraction for the whole-image measurement. | [batch_units.cpp](../tools/componentizer/whole_kernel/batch_units.cpp) |
-| Provide bit count driver implementation; entry points `main`. | [bit_count_driver.cpp](../tools/componentizer/whole_kernel/bit_count_driver.cpp) |
-| Provide bit count fixture implementation; entry points `clz32_zero`, `ctz32_zero`, `clz64_zero`. | [bit_count_fixture.c](../tools/componentizer/whole_kernel/bit_count_fixture.c) |
+| Compare bit counts and constant 32-bit quotient/remainder results with Native C; entry points `main`. | [bit_count_driver.cpp](../tools/componentizer/whole_kernel/bit_count_driver.cpp) |
+| Provide bit count and constant 32-bit quotient/remainder fixtures; entry points `clz32_zero`, `ctz32_zero`, `clz64_zero`. | [bit_count_fixture.c](../tools/componentizer/whole_kernel/bit_count_fixture.c) |
 | Provide bit count fixture compiler interfaces; entry points `clz32_zero`, `ctz32_zero`, `clz64_zero`. | [bit_count_fixture.h](../tools/componentizer/whole_kernel/bit_count_fixture.h) |
 | Provide bit count program implementation; entry points `bit_counts`. | [bit_count_program.c](../tools/componentizer/whole_kernel/bit_count_program.c) |
 | Emit BPF with image-dependent operation IDs and nonallocated symbolic operation records for final load relocation, source-use invariants with finite recursive field-path expressions and stock nonnull argument annotations; forward upstream LLVM backend options for focused register-allocation comparisons. | [bpf_codegen.cpp](../tools/componentizer/whole_kernel/bpf_codegen.cpp) |

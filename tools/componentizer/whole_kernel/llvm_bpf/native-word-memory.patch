@@ -81,7 +81,7 @@
 @@ -29,6 +29,15 @@
  public:
    BPFInstrInfo();
- 
+
 +  unsigned isLoadFromStackSlot(const MachineInstr &MI,
 +                              int &FrameIndex) const override;
 +  unsigned isLoadFromStackSlot(const MachineInstr &MI, int &FrameIndex,
@@ -92,14 +92,14 @@
 +                             unsigned &MemBytes) const override;
 +
    const BPFRegisterInfo &getRegisterInfo() const { return RI; }
- 
+
    void copyPhysReg(MachineBasicBlock &MBB, MachineBasicBlock::iterator I,
 --- a/llvm/lib/Target/BPF/BPFInstrInfo.cpp
 +++ b/llvm/lib/Target/BPF/BPFInstrInfo.cpp
 @@ -28,6 +28,56 @@
  BPFInstrInfo::BPFInstrInfo()
      : BPFGenInstrInfo(BPF::ADJCALLSTACKDOWN, BPF::ADJCALLSTACKUP) {}
- 
+
 +// Describe existing full-register stack transfers to LLVM's spill machinery.
 +// Offset/width and ordered-memory facts stay explicit: a partial object access
 +// or a volatile operation cannot masquerade as a disposable spill/reload.
@@ -166,7 +166,7 @@
 @@ -130,16 +131,23 @@
    if (I != MBB.end())
      DL = I->getDebugLoc();
- 
+
 +  auto &MF = *MBB.getParent();
 +  auto *Memory = MF.getMachineMemOperand(
 +      MachinePointerInfo::getFixedStack(MF, FI), MachineMemOperand::MOStore,
@@ -192,7 +192,7 @@
 @@ -156,10 +164,17 @@
    if (I != MBB.end())
      DL = I->getDebugLoc();
- 
+
 +  auto &MF = *MBB.getParent();
 +  auto *Memory = MF.getMachineMemOperand(
 +      MachinePointerInfo::getFixedStack(MF, FI), MachineMemOperand::MOLoad,
@@ -209,3 +209,41 @@
    else
      llvm_unreachable("Can't load this register from stack slot");
  }
+--- a/llvm/lib/Target/BPF/BPFISelLowering.h
++++ b/llvm/lib/Target/BPF/BPFISelLowering.h
+@@ -145,7 +145,7 @@
+     return Op.size() >= 8 ? MVT::i64 : MVT::i32;
+   }
+
+-  bool isIntDivCheap(EVT VT, AttributeList Attr) const override { return true; }
++  bool isIntDivCheap(EVT VT, AttributeList Attr) const override;
+
+   bool shouldConvertConstantLoadToIntImm(const APInt &Imm,
+                                          Type *Ty) const override {
+--- a/llvm/lib/Target/BPF/BPFISelLowering.cpp
++++ b/llvm/lib/Target/BPF/BPFISelLowering.cpp
+@@ -39,6 +39,10 @@
+
+ #define DEBUG_TYPE "bpf-lower"
+
++static cl::opt<bool> BPFExpandConstantDiv32("bpf-expand-constant-div32",
++  cl::Hidden, cl::init(true),
++  cl::desc("Use LLVM reciprocal expansion for constant 32-bit division"));
++
+ static cl::opt<bool> BPFExpandMemcpyInOrder("bpf-expand-memcpy-in-order",
+   cl::Hidden, cl::init(false),
+   cl::desc("Expand memcpy into load/store pairs in order"));
+@@ -198,6 +202,13 @@
+   HasJmp32 = STI.getHasJmp32();
+   HasJmpExt = STI.getHasJmpExt();
+   HasMovsx = STI.hasMovsx();
++}
++
++// x86 JIT division saves fixed registers and executes hardware DIV.
++// For 32-bit constants LLVM can use a legal 64-bit multiply and shift;
++// retain the ordinary 64-bit policy, whose high multiply is more costly.
++bool BPFTargetLowering::isIntDivCheap(EVT VT, AttributeList) const {
++  return VT != MVT::i32 || !BPFExpandConstantDiv32;
+ }
+
+ bool BPFTargetLowering::isOffsetFoldingLegal(const GlobalAddressSDNode *GA) const {

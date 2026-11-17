@@ -220,7 +220,11 @@ perf-syscall-contention-control:
 
 .PHONY: perf-register-pressure
 perf-register-pressure: tools
-	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/stackuse.py --units $(T)/units --entries $(T)/inputs/usecases/specialization/specialized/package/entries.json --codegen $(T)/compiler/bpf-codegen --out $(T)/raw/attribution/$(PERF_RUN)/register-pressure $(if $(PERF_ALLOCATION_VARIANTS),--allocator-variants,) $(if $(PERF_ALLOCATION_ALGORITHMS),--allocation-algorithms,) $(if $(PERF_UNIT_BATCH),--pressure-cohort $(PERF_UNIT_BATCH),)
+	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/stackuse.py --units $(T)/units --entries $(T)/inputs/usecases/specialization/specialized/package/entries.json --codegen $(T)/compiler/bpf-codegen --out $(T)/raw/attribution/$(PERF_RUN)/register-pressure $(if $(PERF_ALLOCATION_VARIANTS),--allocator-variants,) $(if $(PERF_ALLOCATION_ALGORITHMS),--allocation-algorithms,) $(if $(PERF_DIVISION_VARIANTS),--division-variants,) $(if $(PERF_UNIT_BATCH),--pressure-cohort $(PERF_UNIT_BATCH),)
+
+.PHONY: perf-integer-div-kvm
+perf-integer-div-kvm: tools
+	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q --guest --guest-config=experiments/perf/attribution/input-integer-div.json --guest-results=$(T)/raw/attribution/$(PERF_RUN)/integer-div tools/componentizer/whole_kernel/test_bit_count_guest.py::test_bit_counts_guest
 
 # CORE supplies application binaries in the shared guest base; no build here.
 PERF_DATABASE ?= postgres

@@ -25,11 +25,12 @@ int main(int argc,char **argv)
    unsigned long value=i==0?0:i==1?~0UL:i<66?1UL<<(i-2):i<130?~(1UL<<(i-66)):random;
    unsigned int narrow=value,nz32=narrow?narrow:1;unsigned long nz64=value?value:1;
    unsigned long expected[]={clz32_zero(narrow),ctz32_zero(narrow),clz64_zero(value),ctz64_zero(value),
-       clz32_nonzero(nz32),ctz32_nonzero(nz32),clz64_nonzero(nz64),ctz64_nonzero(nz64),pop32(narrow),pop64(value)};
+       clz32_nonzero(nz32),ctz32_nonzero(nz32),clz64_nonzero(nz64),ctz64_nonzero(nz64),pop32(narrow),pop64(value),
+       div32_5(narrow),div32_7(narrow),div32_high(narrow),sdiv32_5(narrow),sdiv32_neg7(narrow),rem32_5(narrow)};
    bit_count_context actual{};actual.input=value;
    bpf_test_run_opts opts{};opts.sz=sizeof(opts);opts.ctx_in=&actual;opts.ctx_size_in=sizeof(actual);
    if(bpf_prog_test_run_opts(bpf_program__fd(program),&opts)||opts.retval)return 7;
-   for(unsigned n=0;n<10;++n)errors+=actual.counts[n]!=expected[n];
+   for(unsigned n=0;n<16;++n)errors+=actual.counts[n]!=expected[n];
   }
   printf("v%u,4096,%u,ordinary,0\n",cpu+3,errors);
   bpf_object__close(object);if(errors)return 8;
