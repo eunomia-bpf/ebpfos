@@ -134,12 +134,15 @@ diff --git a/llvm/lib/Target/BPF/BPFISelLowering.cpp b/llvm/lib/Target/BPF/BPFIS
 +#include "BPFInstrInfo.h"
 +#include "llvm/CodeGen/VirtRegMap.h"
  #include "BPF.h"
-@@ -51,3 +53,52 @@
+@@ -51,3 +53,60 @@
  }
  
 +static cl::opt<bool> BPFSymbolicLoadHints(
 +    "bpf-symbolic-load-hints", cl::Hidden, cl::init(true),
-+    cl::desc("Prefer one register for a single-use symbolic address and load"));
++    cl::desc("Prefer one register for a symbolic address and load"));
++static cl::opt<bool> BPFSymbolicLoadSingleUse(
++    "bpf-symbolic-load-single-use", cl::Hidden, cl::init(true),
++    cl::desc("Limit symbolic-load hints to single-use addresses"));
 +
 +bool BPFRegisterInfo::getRegAllocationHints(
 +    Register VirtReg, ArrayRef<MCPhysReg> Order,
@@ -156,33 +159,38 @@ diff --git a/llvm/lib/Target/BPF/BPFISelLowering.cpp b/llvm/lib/Target/BPF/BPFIS
 +           MI.getOperand(1).isReg() && MI.getOperand(2).isImm();
 +  };
 +  auto symbolicAddress = [&](Register Reg) {
-+    if (!Reg.isVirtual() || !MRI.hasOneNonDBGUse(Reg)) return false;
++    if (!Reg.isVirtual() || (BPFSymbolicLoadSingleUse && !MRI.hasOneNonDBGUse(Reg)))
++      return false;
 +    const auto *Def = MRI.getUniqueVRegDef(Reg);
 +    return Def && Def->getOpcode() == BPF::LD_imm64 &&
 +           Def->getOperand(1).isGlobal();
 +  };
 +  const auto *Def = MRI.getUniqueVRegDef(VirtReg);
-+  Register Peer;
++  SmallVector<Register, 4> Peers;
 +  if (symbolicAddress(VirtReg)) {
-+    const auto &Use = *MRI.use_instr_nodbg_begin(VirtReg);
-+    if (ordinaryLoad(Use) && Use.getOperand(1).getReg() == VirtReg)
-+      Peer = Use.getOperand(0).getReg();
++    for (const auto &Use : MRI.use_nodbg_instructions(VirtReg))
++      if (ordinaryLoad(Use) && Use.getOperand(1).getReg() == VirtReg)
++        Peers.push_back(Use.getOperand(0).getReg());
 +  } else if (Def && ordinaryLoad(*Def) &&
 +             symbolicAddress(Def->getOperand(1).getReg())) {
-+    Peer = Def->getOperand(1).getReg();
++    Peers.push_back(Def->getOperand(1).getReg());
 +  }
-+  if (!Peer.isVirtual()) return Hard;
-+  auto Physical = VRM->getPhys(Peer);
-+  if (!Physical) return Hard;
++  if (Peers.empty()) return Hard;
 +  // Hints change preference only. Greedy allocation retains its ordinary
 +  // interference, register-class and reservation decisions, including aliases.
 +  auto Reserved = getReservedRegs(MF);
-+  for (auto Candidate : Order)
-+    if (!Reserved.test(Candidate) && regsOverlap(Candidate, Physical)) {
-+      if (!llvm::is_contained(Hints, Candidate))
-+        Hints.insert(Hints.begin(), Candidate);
-+      break;
-+    }
++  unsigned Position = 0;
++  for (auto Peer : Peers) {
++    if (!Peer.isVirtual()) continue;
++    auto Physical = VRM->getPhys(Peer);
++    if (!Physical) continue;
++    for (auto Candidate : Order)
++      if (!Reserved.test(Candidate) && regsOverlap(Candidate, Physical)) {
++        if (!llvm::is_contained(Hints, Candidate))
++          Hints.insert(Hints.begin() + Position++, Candidate);
++        break;
++      }
++  }
 +  return Hard;
 +}
 +
