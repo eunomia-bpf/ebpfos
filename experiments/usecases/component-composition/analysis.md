@@ -7126,6 +7126,17 @@ seven modes).
 the one path where making a component live is itself visible, consistent with
 the `inet_hash_connect` hot path being the published body's own call.
 
+That 1.1613 needs one qualifier, because its spread is not noise. Per pair the
+AOT socket reading is 885, 883, 951, 952 µs while the AOT **control** stays at
+790, 791 and the Native arm stays at 666–667 throughout. Native and the AOT
+control are flat; only the AOT published arm moves, and it moves in a step
+between pair 1 and pair 2, not with the arm order (pairs 0 and 2 are
+Native-first, 1 and 3 AOT-first, and the step cuts across that). So publishing
+on the socket path has a **bimodal cost, 1.12 in one stretch of the run and
+1.20 in the other**, and the 1.1613 median is where those two modes meet. The
+direction is solid — publication is visible on this path and nowhere else —
+while its magnitude is only pinned to 1.12–1.20 by this run.
+
 **The `image cost` column is a compiler difference, not a configuration
 one.** Both images carry the same configuration: `build/.config` (17:44, the
 one the 17:46 AOT relink used) differs from `kernel.config` in exactly one
