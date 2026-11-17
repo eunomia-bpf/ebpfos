@@ -313,3 +313,8 @@ perf-unit-batch-control: tools
 	$(PYTHON) -m tools.aot.lower_unit --compiler $(T)/compiler --native $(T)/inputs/native.vmlinux --batch $(PERF_UNIT_BATCH) --jobs $(JOBS)
 perf-object-before perf-object-after:
 	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/stackuse.py --object-cohort $(PERF_UNIT_BATCH) --out $(T)/raw/attribution/$(PERF_RUN)/objects-$(patsubst perf-object-%,%,$@)
+
+# Current compiler only; the same established four-field call/spill oracle.
+.PHONY: perf-stack-slot-kvm
+perf-stack-slot-kvm:
+	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q --guest --guest-config=$(PERF_STACK_CONFIG) --guest-results=$(T)/raw/attribution/$(PERF_RUN)/stack-slots tools/componentizer/whole_kernel/test_native_call_clobber_guest.py::test_native_call_clobber_guest
