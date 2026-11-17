@@ -3325,3 +3325,23 @@ proof. Symbol extents, indirect dispatch, return thunks and boot-patched
 tracing calls require interpretation before a static difference becomes
 an executed-call claim. Existing benchmark settings, six measurement
 definitions, frozen results and design remain unchanged.
+
+A subsequent instruction-level review makes the vfs_read counting boundary
+concrete. At Native addresses ffffffff8147b594 and ffffffff8147b59c, LEA
+and MOV create stack aliases in RSI and RDI. The six stores at
+ffffffff8147b599, ffffffff8147b59f, ffffffff8147b5a3,
+ffffffff8147b5a7, ffffffff8147b5ab and ffffffff8147b5af use those
+aliases and are outside the direct RBP/RSP metric. Native therefore has
+thirteen local stores here, matching the thirteen compiled local stores;
+the direct-frame metric alone cannot establish local-store growth.
+For this reviewed body, adding those six alias stores to the recorded
+tracked counts gives Native nineteen stores and six loads versus compiled
+twenty-four and thirteen. The compiled direct-frame stores decompose into
+thirteen local stores, one spill store, four callee saves and one outgoing
+stack argument. Its separate pushes consist of one frame-pointer save and
+four RAX/RDX saves around two immediate DIV-by-5 sites. Their four matching
+pops, together with three reloads from the single introduced object,
+account for the seven extra loads. This is a reviewed static-body
+attribution, not a new general alias analysis or a claim that both DIV
+sites execute on every call. It motivates the generic i32 constant-division
+cost correction and avoids attributing all memory operations to allocation.
