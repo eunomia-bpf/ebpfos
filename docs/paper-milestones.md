@@ -167,6 +167,33 @@ For each milestone, when reached:
     (17:46:12, 22:31:00 and 23:40:55, the same byte count each), so the run
     measured the 17:01 file. A reader comparing against the tree today will
     find the 23:40 file and should not read these numbers against it.
+    A note on image lineage, since the card above pins 15:23 and the tree has
+    moved on: the third of those three replacements, **23:40:55**, is job
+    1459's (`raw/steps-20261117-full-compiler-image`;
+    `perf-compiler-subset-boot` rc 0 in 732 s, then
+    `perf-retained-base-image` rc 0 in 4,192 s; `aot.bzImage` 6,554,624 B /
+    mtime_ns `1794958855916906664`, `aot.vmlinux` 177,506,872 B /
+    `1794958842933920810`, `native.bzImage` unchanged 5,018,624 B /
+    `1794919156527520609`). Read those mtimes, not the clock times, when
+    comparing images; the three post-1446 files have the same byte count.
+    1459's own
+    result is subset-boot level only — its `subset-result.json` scope says
+    "Two real KVM boots, functional fields only; not coverage or performance
+    measurement", `subset_link 0`, `restore_link 0`, both arms identical on
+    all six functional fields — so it neither reinforces nor supersedes the
+    composition figures here, which remain 1443's and 1446's.
+    One static figure from it is worth keeping because it is the first
+    checkable number of the compiler change itself, and it is not a
+    performance claim: `vfs_read`'s retained body in
+    `subset-boot/export/entry-15-0.o` is **218 instructions / 859 B** with
+    **one `push` and no `pop`**, against the same function's **238 / 902 B**
+    with **five `push` and four `pop`** in
+    `raw/attribution/20261117-cpu-producer-subset-boot` (and the same 238 in
+    `pure-zero-count-rebound-subset`). The image's own
+    `__ebpfos_aot_tiers` row agrees with the object —
+    `vfs_read,.text.vfs_read,0,859,jit` — so the subset object and the final
+    image carry the same body size. All three read from disk by CORE
+    2026-11-17; `llvm-objdump-18 -d -j .text.vfs_read` gives the counts.
   - Correctness corpora on the four-component pair, both recomputed from their
     CSVs by CORE 2026-11-17: LTP job 717,
     `raw/components/scoped-cases-four-20261113/scope-correctness.csv`, **2,996
