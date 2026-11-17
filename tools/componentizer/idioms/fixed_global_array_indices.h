@@ -301,10 +301,16 @@ inline unsigned boundGlobalRecordFieldAccesses(llvm::Function &function,
   for (Instruction &instruction : instructions(function)) {
     auto *address = dyn_cast<GetElementPtrInst>(&instruction);
     auto *global = address ? dyn_cast<GlobalVariable>(address->getPointerOperand()) : nullptr;
-    if (!global || !global->hasDefinitiveInitializer() ||
+    // An external declaration has no initializer, but its declared type is
+    // still the extent this unit promises for the object, which is what the
+    // verifier bounds against. A single type-punned index (``gep i64, ptr
+    // @mask, i64 %word``) reaches the same bytes as a record field, and is
+    // bounded by that same extent.
+    unsigned indices = address ? address->getNumIndices() : 0;
+    if (!global || !(global->hasDefinitiveInitializer() || global->isDeclaration()) ||
         !global->getValueType()->isStructTy() || !global->getValueType()->isSized() ||
         global->isThreadLocal() || global->getAddressSpace() ||
-        global->getSection().contains("percpu") || address->getNumIndices() < 3) continue;
+        global->getSection().contains("percpu") || (indices != 1 && indices < 3)) continue;
     Type *storage = address->getResultElementType();
     Type *field = storage;
     unsigned depth = 0;
