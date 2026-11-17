@@ -68,3 +68,57 @@ switch, or the acceptance becomes a `verifier_bug()`. The three census
 families that went to zero between 917 and 934 (`percpu_ptr_or_null_`
 276 + 199 + `rdonly_` 54) were admitted through this same set; this case was
 the one member the switch missed.
+
+## The second gap in the same argument: an untyped `void __percpu *`
+
+**55 rows** (0 in 917) stop at `Helper has invalid btf_id in R1`:
+
+```
+17: (79) r1 = *(u64 *)(r9 +64)
+18: R1=rdonly_percpu_untrusted_mem(sz=0) R9=trusted_ptr_bpf_prog(id=4)
+19: (85) call bpf_this_cpu_ptr#154
+Helper has invalid btf_id in R1
+```
+
+`rdonly_percpu_untrusted_mem(sz=0)` is the **untyped** form:
+`PTR_TO_MEM | MEM_PERCPU | PTR_UNTRUSTED`, item 10 of
+`percpu_btf_ptr_types`, added with the comment "A `void __percpu *` field is
+the same address with no typed pointee; 33 census rows pass one to
+this_cpu_ptr()". So the compatible-type loop admits it and the argument
+handler then refuses it:
+
+```c
+case ARG_PTR_TO_PERCPU_BTF_ID:
+	if (!reg->btf_id) {
+		verbose(env, "Helper has invalid btf_id in R%d\n", regno);
+		return -EACCES;
+	}
+```
+
+The `btf_id` exists only to name the helper's **result** pointee
+(`meta->ret_btf`/`ret_btf_id` feed `RET_PTR_TO_MEM_OR_BTF_ID`). An untyped
+argument has no pointee to name, and the honest result is the same cell with
+no tracked size — the `mem_size == 0` form the tree already treats as "no
+region to bound" (`6f62d6e8f`).
+
+### Fix
+
+`kernel` `4f3bf8ff4` + comment correction `057d63d7e`, pinned by main
+`9c3c85dcc7`:
+
+- `ARG_PTR_TO_PERCPU_BTF_ID` sets `meta->ret_btf`/`ret_btf_id` only when
+  the argument has a `btf_id`.
+- `RET_PTR_TO_MEM_OR_BTF_ID` returns `PTR_TO_MEM | ret_flag` directly when
+  `meta.ret_btf` is empty, before `btf_type_skip_modifiers` would dereference
+  a NULL `btf`.
+
+The typed paths are untouched: every argument that supplies a `btf_id` still
+reaches the same branches with the same values.
+
+## Both gaps are one cause
+
+A type admitted to a compatible-type set must also be accepted by everything
+downstream of that set. For `this_cpu_ptr()` the downstream is (1) the
+dispatch switch's case labels and (2) the `btf_id` the return type names.
+Two of the ten admitted forms fell between them, and both fell on forms the
+set's own comment says it was added for.
