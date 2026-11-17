@@ -1,0 +1,31 @@
+{
+  "observed_at_utc": "2026-11-17 10:39",
+  "class_jobs": [
+    912,
+    913
+  ],
+  "class_request_memory_gib": 8,
+  "frozen_guest_memory_mib": 6144,
+  "frozen_load_jobs": 3,
+  "frozen_load_cpu_seconds": 60,
+  "inherited_rlimit_as_bytes": 8589934592,
+  "host_reserve_bytes": 2147483648,
+  "guest_cost_bytes": 6979321856,
+  "calculated_guest_capacity": 0,
+  "observed_processes": [
+    {
+      "pid": 2521400,
+      "command": "tools.aot.census_export --verify-only",
+      "wchan": "hrtimer_nanosleep"
+    },
+    {
+      "pid": 2598152,
+      "command": "tools.aot.census_export --verify-only",
+      "wchan": "hrtimer_nanosleep"
+    }
+  ],
+  "observed_artifacts": "kernel.config only in both verification directories; no guest/batch output",
+  "observed_host_available_gib": 27,
+  "limitation": "no guest started, so no entry verifier verdict or boot claim",
+  "resolution": "owner concurrently removed old idle jobs; Native916 and census917 now sequenced; original request/log evidence retained"
+}
