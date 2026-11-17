@@ -462,8 +462,11 @@ def application(tree, raw, arms, label=None):
         settings['timeout_seconds'] = 90 if not bind else 240
         # The guest boots at loglevel=3, which suppresses WARN; a later
         # argument wins, so this makes a refcount warning's stack visible.
+        # WARN is KERN_WARNING, level 4, and printk drops every message with
+        # `level >= console_loglevel` (kernel/printk/printk.c:1289), so the
+        # console has to be at 5 or higher for that line to appear at all.
         if ARMS[arm].get('loglevel'):
-            settings['kernel_args'] = 'loglevel=4'
+            settings['kernel_args'] = 'loglevel=7'
         # The machine-value side of a debug arm is a sysctl write; the bound
         # side is the same switch folded into one process's body.
         if ARMS[arm].get('panic_on_warn') is not None:
