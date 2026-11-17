@@ -74,7 +74,42 @@ def constructor_controls(tool, out):
     """Returned layout evidence stays separate from object/writer closure."""
     out.mkdir(parents=True, exist_ok=True)
     source = out/'constructors.c'
-    source.write_text('struct stored { unsigned value; };\nextern void *allocate(void);\nextern struct stored *alternate;\nstruct stored *made_error(unsigned n) {\n if(n>32) return (void *)-22L;\n struct stored *p=allocate(); if(!p) return (void *)-12L;\n p->value=n; return p;\n}\nstruct stored *made_null(unsigned n) {\n if(n>32) return 0;\n struct stored *p=allocate(); if(!p) return 0;\n p->value=n; return p;\n}\nstruct stored *made_two(unsigned n, unsigned choose) {\n if(n>32) return (void *)-22L;\n struct stored *p=allocate(), *q=allocate();\n if(!p || !q) return (void *)-12L;\n p->value=n; q->value=n; return choose ? p : q;\n}\nstruct stored *made_loaded(unsigned n, unsigned choose) {\n if(n>32) return (void *)-22L;\n struct stored *p=allocate(); if(!p) return (void *)-12L;\n p->value=n; return choose ? p : alternate;\n}\nstruct stored *made_integer_only(unsigned n) {\n if(n>32) return (void *)-22L;\n struct stored *p=allocate(); if(!p) return (void *)-12L;\n p->value=n; return (void *)-22L;\n}\n')
+    source.write_text("""struct stored { unsigned value; };
+extern void *allocate(void);
+extern struct stored *alternate;
+struct stored *made_error(unsigned n) {
+ if(n>32) return (void *)-22L;
+ struct stored *p=allocate(); if(!p) return (void *)-12L;
+ p->value=n; return p;
+}
+struct stored *made_null(unsigned n) {
+ if(n>32) return 0;
+ struct stored *p=allocate(); if(!p) return 0;
+ p->value=n; return p;
+}
+struct stored *made_two(unsigned n, unsigned choose) {
+ if(n>32) return (void *)-22L;
+ struct stored *p=allocate(), *q=allocate();
+ if(!p || !q) return (void *)-12L;
+ p->value=n; q->value=n; return choose ? p : q;
+}
+struct stored *made_loaded(unsigned n, unsigned choose) {
+ if(n>32) return (void *)-22L;
+ struct stored *p=allocate(); if(!p) return (void *)-12L;
+ p->value=n; return choose ? p : alternate;
+}
+struct stored *made_integer_only(unsigned n) {
+ if(n>32) return (void *)-22L;
+ struct stored *p=allocate(); if(!p) return (void *)-12L;
+ p->value=n; return (void *)-22L;
+}
+struct stored *made_unreturned(unsigned n) {
+ if(n>32) return (void *)-22L;
+ struct stored *p=allocate(), *q=allocate();
+ if(!p || !q) return (void *)-12L;
+ p->value=n; q->value=n; return p;
+}
+""")
     unit, image = out/'constructors.bc', out/'constructors.o'
     common = ['clang-18', '-target', 'bpf', '-O1', '-g', '-fno-delete-null-pointer-checks']
     run([*common, '-emit-llvm', '-c', source, '-o', unit], out/'frontend.log',
@@ -90,11 +125,16 @@ def constructor_controls(tool, out):
          record=out/'commands.json', label='constructor-layouts')
     reports = list(csv.DictReader((out/'report.tsv').open(), delimiter='\t'))
     for name, expected in [('made_error', True), ('made_null', True),
-                           ('made_two', False), ('made_loaded', False),
-                           ('made_integer_only', False)]:
+                           ('made_two', True), ('made_loaded', False),
+                           ('made_integer_only', False), ('made_unreturned', True)]:
         bound = any(row['function']==name and row['origin']=='returned_object_layout'
                     for row in reports)
         assert bound == expected, (name, expected, reports)
+    # Distinct returned call roots keep separate writes; an unreturned call
+    # gains no nominal root merely because another allocation is returned.
+    for name, count in [('made_two', 2), ('made_unreturned', 1)]:
+        assert sum(row['function']==name and row['origin']=='returned_object_layout'
+                   for row in reports) == count, (name, reports)
     bounds = list(csv.DictReader((out/'bounds.tsv').open(), delimiter='\t'))
     for name in ('made_error', 'made_null'):
         assert any(row['function']==name and row['maximum']=='32' and
@@ -105,7 +145,7 @@ def constructor_controls(tool, out):
                           row['read_promotion']=='0' for row in fields), fields
     assert '\tunsigned_max\t' not in (out/'hints.tsv').read_text()
     assert unit.read_bytes() == before
-    print('CONSTRUCTOR_LAYOUT_CONTROLS 5 errors=0 source_unchanged=1 read_promotions=0')
+    print('CONSTRUCTOR_LAYOUT_CONTROLS 6 errors=0 source_unchanged=1 read_promotions=0')
 
 def main():
     global a, args, before, check, expected, f, facts, ir, name, nonnull, old, operation, origin, out, p, pointer, text, w

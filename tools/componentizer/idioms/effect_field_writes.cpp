@@ -295,16 +295,16 @@ static std::optional<Binding> sourceStackWriter(Value *destination,unsigned byte
 // its original record-pointer prototype. Recover that declared storage layout
 // for its writes. This is not an allocation, alias, bounds, lifetime or non-null
 // proof: every write through this root remains an unresolved nullability writer.
-// Only one direct call result may supply the returned object root. NULL and
-// integer-address alternatives supply no object identity; they never close
-// alias, allocation, lifetime, value or publication obligations for that root.
-static DenseMap<Function *,std::pair<Value *,unsigned>> ReturnedStorageRoots;
+// Direct call results can supply distinct returned object roots. NULL and
+// integer-address alternatives supply no object identity; neither merging
+// return edges nor sharing a nominal type closes alias/allocation/phase facts.
+static DenseMap<Function *,std::pair<SmallVector<Value *,4>,unsigned>> ReturnedStorageRoots;
 static unsigned returnedStorageType(CallBase &call,Function &function,
                                     const btf_type *signature,const ebpfos::BTF &image) {
   auto found=ReturnedStorageRoots.find(&function);
   if (found==ReturnedStorageRoots.end()) {
-    std::pair<Value *,unsigned> result{nullptr,0};
-    auto analyze=[&]() -> std::pair<Value *,unsigned> {
+    std::pair<SmallVector<Value *,4>,unsigned> result{{},0};
+    auto analyze=[&]() -> std::pair<SmallVector<Value *,4>,unsigned> {
       auto *description=function.getSubprogram();
       auto *source=description ? description->getType():nullptr;
       if (!StorageTypes || !source || !source->getTypeArray().size() ||
@@ -350,7 +350,7 @@ static unsigned returnedStorageType(CallBase &call,Function &function,
       for (BasicBlock &block:function)if (auto *ret=dyn_cast<ReturnInst>(block.getTerminator())) {
         ++returns;pending.push_back(ret->getReturnValue());
       }
-      Value *root=nullptr;
+      SmallVector<Value *,4> roots;
       for (unsigned n=0;n<pending.size();++n) {
         Value *value=pending[n];
         if (!value || !value->getType()->isPointerTy() ||
@@ -371,15 +371,14 @@ static unsigned returnedStorageType(CallBase &call,Function &function,
             conversion && conversion->getOpcode()==Instruction::IntToPtr)continue;
         auto *producer=dyn_cast<CallInst>(value);
         if (!producer || producer->getFunction()!=&function ||
-            !producer->getCalledFunction() || producer->getCalledFunction()->isIntrinsic() ||
-            (root && root!=producer))return result;
-        root=producer;
+            !producer->getCalledFunction() || producer->getCalledFunction()->isIntrinsic())return result;
+        roots.push_back(producer);
       }
-      return returns && root ? std::make_pair(root,record):result;
+      return returns && !roots.empty() ? std::make_pair(std::move(roots),record):result;
     };
     found=ReturnedStorageRoots.insert({&function,analyze()}).first;
   }
-  return found->second.first==&call ? found->second.second:0;
+  return llvm::is_contained(found->second.first,&call) ? found->second.second:0;
 }
 // Optimization can remove a pointer cell's native VAR while retaining its
 // complete debug declaration. Identify its storage type from that declaration,
