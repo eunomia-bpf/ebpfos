@@ -1152,3 +1152,39 @@ JSON, host samples, pinning/configuration/input receipts and logs stay at
 TREE/raw/realtime/20261117-current-image-1khz. The report phase only reads
 that completed cohort. Earlier 1129 and 1102 results keep their original
 conditions; their maxima are not pooled into this comparison.
+
+
+### Alternating loaded ROS 2 dataflow, November 17
+
+The approved next control program uses the existing controller manager,
+standard simulated hardware, joint-state broadcaster and forward-position
+controller, with the unchanged 1,000 Hz request and priority 50. Job 1337
+adds an outer ten-pair alternating Native/AOT loop around the existing loaded
+pilot: the same ten-second PostgreSQL window, stress-ng workers, four pinned
+vCPUs, 4 GiB, host exposure and guest steal capture. The four-second topic-rate
+observer and existing query deadlines are unchanged. This is simulated
+hardware dataflow, not physical robot timing. Logged controller overruns
+and state-delivery intervals have distinct meanings; neither is a complete
+control-loop latency distribution or a replacement for cyclictest's result.
+
+The initial job, requested/actual 191d8a1d41 / kernel c6acd9425e, stops after
+313 seconds with eight arms collected and three complete pair rows. Cycle 3
+Native's position query returns one: its stderr says it could not determine
+the topic's type and stdout says /joint_states does not appear published yet.
+The other seven statuses are zero, and both controllers are listed active.
+This is an observation/discovery failure, not a successful ten-pair cohort
+or evidence of a kernel fault. Every arm and its partial metrics remain in
+raw/realtime/20261117-current-image-ros2-pairs and
+[ros2-arms-interrupted-20261117.csv](ros2-arms-interrupted-20261117.csv).
+
+Source 38ef3d01ea supplies the existing sensor_msgs/msg/JointState type to
+the same echo command, removing its unnecessary type-discovery query while
+keeping the publisher, control parameters, load and deadlines. The paired
+adapter now retains nonzero dataflow statuses and proceeds through later
+arms rather than discarding the remainder of a batch; the pre-existing
+single-pilot caller still raises on a failed status. Each pair records both
+completion flags and every status. Missing observer output remains missing,
+never a zero delay. Fresh job 1341 has a separate raw directory,
+20261117-current-image-ros2-typed-pairs. Its eventual complete/failed-arm
+result, rather than queue completion alone, determines the cohort's scope.
+The initial eight arms are retained separately, never silently replaced.
