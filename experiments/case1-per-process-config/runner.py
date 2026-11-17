@@ -503,8 +503,8 @@ def debug(tree, raw):
     # callee in the image and the object is the whole kernel.
     chain = raw/'debug-on.chain.bc'
     command(raw, 'chain', [tree/'compiler/version-object', checked, chain, '',
-                           '--share-data', '--inline-internal',
-                           '--inline-chain='+arm['root'], '--extract-chain'])
+                           '--share-data', '--inline-chain='+arm['root'],
+                           '--extract-chain'])
     checked = chain
     out = tree/'inputs/usecases/case1/debug-on'
     entries = compile_proposal(tree, None, [arm['root']], out, bitcode=checked,
