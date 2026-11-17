@@ -1311,3 +1311,81 @@ per-arm inputs, affinity and contention records remain under
 TREE/raw/realtime/20261117-restored-full-control-loops. Results of ROS2
 reader 1406 belong to its separate `-ros2` tree and are pending here.
 Frozen benchmark settings, paper numbers and design are unchanged.
+
+## Repaired full image, loaded ROS2 pairs and returned state, November 17
+
+Question: do the original loaded ROS2 commands and state observations
+complete on the repaired pair, and what do the logged control-loop
+durations show? Job 1406 /1794919821117427380 runs actual 521d810ff1 /
+kernel 4e83a3af00, finishes in 745 seconds at 16:17:31 UTC. The standard
+simulated-hardware controller manager, joint-state broadcaster and forward
+position controller keep the original 1,000 Hz request, priority 50,
+ten-second PostgreSQL window, stress workers, four-second rate observer,
+query deadlines and four vCPUs individually pinned to host 0–3. This
+simulated dataflow is not physical robot timing or cyclictest latency.
+
+All twenty arms return zero for the eight recorded commands/processes and
+list both controllers active. However, the first returned joint position
+is 0.0 in `04-aot`, `06-native` and `07-native`, despite publication of
+the requested 1.0. The other seventeen first observations are 1.0: eight
+Native and nine AOT. Seven pairs observe 1.0 on both sides. A single echo
+cannot establish whether the other three later reach 1.0, nor locate the
+cause of an old first state. These are neither hidden failures nor evidence
+that a kernel change caused a missed command. All twenty observers also
+report one lost state message. Successful exit statuses do not establish
+loss-free or completed command application.
+
+The original collector incorrectly named its status-only summary
+`complete_dataflow_pairs`. Source 4e563ed86a renames that observation to
+`completed_status_pairs` and reports returned-position histograms and the
+positions in each pair. It leaves all workload commands, counts, deadlines,
+failure handling and timing calculations unchanged; it adds no acceptance
+gate. The same pair reducer can read retained arm metrics into a separate
+`report/` directory. Focused host job 1432 /1794932563448137836 runs at
+4e563ed86a and passes in less than a second, with no guest. Every old numeric
+ratio/gap summary matches exactly. Original arm metrics, pair CSV and
+summary remain untouched as execution evidence. No rerun or extra wait for
+a desired value is introduced.
+
+| Observation | Result | Scope |
+| --- | ---: | --- |
+| Completed command-status pairs | 10 | All eight statuses zero in twenty arms |
+| First returned position equals requested 1.0 | 17 of 20 arms | Seven pairs on both sides |
+| Median paired logged maximum-loop ratio | 0.943435 | AOT / Native, all ten pairs |
+| Median paired logged maximum-loop gap | −0.174992 ms | All ten pairs |
+| Logged maximum-loop ratio range | 0.405220–1.922596 | Every pair retained |
+| Logged maximum-loop gap range | −1.721548 to +1.491661 ms | Every pair retained |
+| Largest logged Native / AOT loop | 3.353701 / 3.108469 ms | Different observation windows |
+| Median paired PostgreSQL throughput cost | 1.067600 | Range 0.958511–1.303466 |
+| Median state-delivery maximum-gap ratio / gap | 1.0 / 0.0 ms | Seven pairs with observations |
+
+Available reported state rates range 763.444–984.799 Hz Native and
+782.333–994.651 Hz AOT; available delivery maxima range 3–9 ms Native
+and 4–18 ms AOT. Rate/gap observations are absent in `05-native`,
+`08-native`, `04-aot` and `08-aot`; they remain missing, never zero. The
+seven pairs with delivery observations differ from the seven with matching
+first command positions. Neither observer's short window supplies a
+sustained control-frequency guarantee. Thresholded overrun logs supply
+neither the complete cycle distribution nor a hard bound. The median below
+one therefore does not establish the approved real-time objective.
+
+All twenty affinity maps match. Native remains 5,018,624 bytes /
+mtime_ns 1794919156527520609, AOT 6,550,528 /
+1794929003245344062 throughout. Per-arm host load maxima range 4.97–7.84;
+summed vCPU runnable wait ranges 991.475262–1,032.957181 ms per captured
+window; steal fractions are zero. Visible queue samples contain 1406 only,
+which cannot establish exclusive host CPUs or reveal activity outside the
+process namespace. These aggregates do not temporally attribute an
+individual logged overrun to a guest kernel path. Base, code and host
+windows differ from earlier cohorts, so smaller logs here cannot isolate
+one compiler repair's benefit. Every arm remains in the result.
+
+Corrected extracts are
+[ros2-pairs-restored-full-20261117.csv](ros2-pairs-restored-full-20261117.csv)
+and [ros2-arms-restored-full-20261117.csv](ros2-arms-restored-full-20261117.csv).
+Original standard outputs, command/state records, image/input receipts and
+host samples stay at TREE/raw/realtime/20261117-restored-full-control-loops-ros2;
+the corrected replay is its `report/` child. Both original control programs
+have complete ten-pair measurement cohorts on this pair; command application
+and causal real-time improvement remain open. No second PREEMPT_RT build,
+stopped host trace route, benchmark setting, design or paper number changes.
