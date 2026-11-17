@@ -484,6 +484,14 @@
       930
     ],
     "inline_prefix_next_load_baseline": "raw/kops-definition-subset-register-call-result-c-descriptions-20261117/verification",
-    "inline_prefix_production_cause": "complete caller C record allocation gets inline list-head first-member aliases; old object map marks valid zero-offset embedded views conflicting; preserve caller-local layout with existing embeddedObject matcher"
+    "inline_prefix_production_cause": "complete caller C record allocation gets inline list-head first-member aliases; old object map marks valid zero-offset embedded views conflicting; preserve caller-local layout with existing embeddedObject matcher",
+    "inline_prefix_class_job": 931,
+    "inline_prefix_class_trial": "1794938717190608072",
+    "inline_prefix_class_status": "QUEUED afterNative929 and passedhost930; seven current register entries; new observed inline-subobject conflict cause, not identical926 replay",
+    "inline_prefix_class_source": "fadf498dfbfadb57d63e374cebe91062d5cb7d1d",
+    "inline_prefix_class_output": "raw/kops-definition-subset-register-inline-prefix-views-20261117",
+    "inline_prefix_class_declared_memory_gib": 20,
+    "inline_prefix_class_actual_memory_note": "record runtime clamp when it starts afterNative929; host had23GiBavailable at submit, actualSource previousPSS11.6GiB",
+    "source926_preserved_raw": "raw/kops-source-extraction-926-20261117"
   }
 }
