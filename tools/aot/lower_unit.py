@@ -7,6 +7,7 @@ change (docs/design/engineering.md, "Three minutes from edit to boot").
 import argparse
 import json
 import os
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from tools.aot.outputs import write_if_changed
@@ -72,6 +73,17 @@ def lower(compiler, native, source, unit, *, bind_cpu=True, planned=None):
         previous = name
 
 
+def lower_batch(compiler, native, records, jobs):
+    """Run the same unit pipeline in parallel over a supplied diagnostic cohort."""
+    planned = stages(runner(Path(compiler).parent, native), compiler)
+    def one(record):
+        unit = Path(record['unit']).resolve()
+        lower(compiler, native, Path(record['source']).resolve(), unit, planned=planned)
+        return json.loads((unit/'result.json').read_text())
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        return list(pool.map(one, records))
+
+
 def collect(units, sources):
     """compilation.json for preparation, with each unit's function from the extraction index."""
     functions = {row['name']: row['function'] for row in json.loads((Path(sources)/'index.json').read_text())}
@@ -101,12 +113,17 @@ def main():
     parser.add_argument('--unit', type=Path)
     parser.add_argument('--collect', type=Path, help='units folder: write compilation.json')
     parser.add_argument('--sources', type=Path)
+    parser.add_argument('--batch', type=Path, help='JSON records with source/unit paths for the same parallel pipeline')
+    parser.add_argument('--jobs', type=int, default=os.cpu_count())
     parser.add_argument('--stage', help='run one edge from units/<stage>.recipe.json')
     parser.add_argument('--make-rules', type=Path, help="write this tree's stage make rules")
     parser.add_argument('--tools', action='store_true', help='build the compiler tools into --compiler')
     args = parser.parse_args()
     if args.make_rules:
         make_rules(args.make_rules.resolve(), args.compiler.resolve(), args.native.resolve())
+    elif args.batch:
+        print(json.dumps(lower_batch(args.compiler.resolve(), args.native.resolve(),
+                                    json.loads(args.batch.read_text()), args.jobs)))
     elif args.stage:
         recipe = json.loads((args.unit.parent/(args.stage+'.recipe.json')).read_text())
         lower_stage(args.compiler.resolve(), args.native.resolve(), args.source.resolve(),

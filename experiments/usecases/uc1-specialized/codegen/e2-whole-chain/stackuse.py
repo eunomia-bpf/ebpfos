@@ -17,6 +17,8 @@ from concurrent.futures import ThreadPoolExecutor
 import json
 import re
 import subprocess
+import struct
+import sys
 import time
 from pathlib import Path
 
@@ -352,12 +354,44 @@ def pressure_cohort(units, entries, codegen, out, allocator_variants=False, cont
     return 0 if all(row['complete'] for row in rows) else 1
 
 
+def object_frames(cohort, out):
+    """Direct BPF frame-base accesses, including locals; not allocator-only spills."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[5]))
+    from tools.aot.elf import ELF
+    def one(record):
+        unit = Path(record['unit'])
+        status = json.loads((unit/'result.json').read_text())['stage']
+        row = dict(unit=unit.name, function=record['function'], stage=status,
+                   instruction_slots=0, frame_stores=0, frame_loads=0)
+        if status != 'compiled':
+            return row
+        image = ELF(unit/'program.o', machine=247)
+        for section in image.sections:
+            if not section.header[2] & 4:
+                continue
+            data = section.data
+            row['instruction_slots'] += len(data)//8
+            for opcode, registers, offset, immediate in struct.iter_unpack('<BBhi', data):
+                kind, mode = opcode & 7, opcode & 0xe0
+                row['frame_loads'] += kind == 1 and mode == 0x60 and registers >> 4 == 10
+                row['frame_stores'] += kind in (2, 3) and mode == 0x60 and registers & 15 == 10
+        return row
+    with ThreadPoolExecutor(max_workers=os.cpu_count()) as pool:
+        rows = list(pool.map(one, json.loads(cohort.read_text())))
+    out.mkdir(parents=True, exist_ok=True)
+    with (out/'object-frames.csv').open('w', newline='') as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator='\n')
+        writer.writeheader();writer.writerows(rows)
+    print(json.dumps(rows))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('native', type=Path, nargs='?')
     parser.add_argument('aot', type=Path, nargs='?')
     parser.add_argument('functions', nargs='*')
+    parser.add_argument('--object-cohort', type=Path, help='JSON unit/function records for static BPF frame accesses')
     parser.add_argument('--entries', type=Path,
                         help='package entries.json naming the chain')
     parser.add_argument('--out', type=Path)
@@ -371,6 +405,11 @@ def main():
     parser.add_argument('--scheduler-variants', action='store_true',
                         help='compare upstream pre-allocation pressure scheduling on the same source IR')
     args = parser.parse_args()
+    if args.object_cohort:
+        if not args.out:
+            parser.error('--object-cohort requires --out')
+        object_frames(args.object_cohort, args.out)
+        return
     if args.mir_folder:
         if not args.out:
             parser.error('--mir-folder requires --out')

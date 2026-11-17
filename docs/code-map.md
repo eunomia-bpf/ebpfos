@@ -83,7 +83,7 @@ Standalone verifier work is indexed by [verifier/README.md](../verifier/README.m
 | Evaluation command | `tools/eval/__main__.py`, `tools/eval/commands.py` | Dispatch evaluation to the shared compiler, runtime and guest libraries. |
 | Common host operations | `tools/common.py` | Shared logs, worker maps and file locks; record per-unit compiler peaks, use their median for new units, and admit weighted concurrent units within host/job memory budgets. |
 | Build and test entry points | `Makefile`, `conftest.py`, `pytest.ini` | Build targets, test configuration and shared collection behavior. |
-| Persistent edit loop | `tools/aot/tree.mk`, `tree.py`, `units.mk` | Alias the sole kernel submodule; use Kbuild and per-unit make dependencies, with parallelism bounded by available memory. |
+| Persistent edit loop | `tools/aot/tree.mk`, `tree.py`, `units.mk`, `lower_unit.py` | Alias the sole kernel submodule; use Kbuild and the same unit pipeline for make and bounded parallel diagnostic cohorts, with parallelism bounded by available memory. |
 | Formal model | `formal/` | Lean definitions and proofs; its design and paper have their own owners. |
 
 ## Compiler

@@ -307,3 +307,9 @@ perf-cpu-coordinate-kvm:
 .PHONY: perf-stack-traffic
 perf-stack-traffic:
 	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/stackuse.py $(T)/inputs/native.vmlinux $(T)/inputs/aot.vmlinux --out $(T)/raw/attribution/$(PERF_RUN)/stack-traffic
+
+.PHONY: perf-unit-batch-control perf-object-before perf-object-after
+perf-unit-batch-control: tools
+	$(PYTHON) -m tools.aot.lower_unit --compiler $(T)/compiler --native $(T)/inputs/native.vmlinux --batch $(PERF_UNIT_BATCH) --jobs $(JOBS)
+perf-object-before perf-object-after:
+	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/stackuse.py --object-cohort $(PERF_UNIT_BATCH) --out $(T)/raw/attribution/$(PERF_RUN)/objects-$(patsubst perf-object-%,%,$@)
