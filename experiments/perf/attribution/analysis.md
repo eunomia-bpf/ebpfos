@@ -1884,3 +1884,61 @@ second, with no guest, build or image write. Full timing samples stay present.
 The per-definition extract is stack-traffic-20261117.csv; raw final JSON is
 under attribution/20261117-stack-save-leave/stack-traffic. Original initial
 output remains under attribution/20261117-stack-save-accounting.
+
+### Restored isolation image: ten alternating pairs, November 17
+Question: what is the current compiled cost against its own Native after
+repairing symbolic CPU source coordinates and empty object-selection
+inheritance? Job 1301 runs 05:12:48–05:26:33 on kernel c6acd9425e. Its
+reader source starts at e0eec38e24; the image producer starts at b25c104fa1.
+Body comparison takes 25 seconds and the original paired targets 799 seconds.
+Each fork arm runs 300,000 forks; syscall/application modes and iteration
+counts remain unchanged. All forty individual pinning receipts report
+vCPU 0→host0, 1→1, 2→2, 3→3, four vCPUs and 2 GiB per guest. Fork retains
+its existing RIP sampler (instrumented=true); syscall arms are uninstrumented.
+
+Both initial manifests agree on Native 5,022,720 bytes / mtime_ns
+1794885071234767836 and AOT 6,575,104 bytes / 1794892297194251808, matching
+the installed pair after collection. No image writer runs during these pairs.
+The repaired image boots and its actual per-file splice/application control
+passes. Its export receipt retains two -524 load failures, with the affected
+definitions left Native by the existing partial collector. Neither is counted
+here as a successful compiled export; coverage publication remains CONFIGS.
+
+| Mode | Native arm median | Compiled arm median | Median paired cost | Full paired range |
+| --- | ---: | ---: | ---: | ---: |
+| fork, us | 83.416667 | 94.316667 | 1.135946 | 1.105901–1.160989 |
+| exec, ns | 152925.747250 | 178151.794000 | 1.150825 | 0.857151–1.377760 |
+| file-fault, ns | 1051.803309 | 1281.525735 | 1.238211 | 1.174320–1.698261 |
+| file-stat, ns | 406.588710 | 512.247990 | 1.260100 | 1.254391–1.288841 |
+| file-write, ns | 180.633417 | 206.911602 | 1.144947 | 1.103178–1.160902 |
+| getpid, ns | 79.189153 | 82.365485 | 1.039380 | 1.037792–1.042249 |
+| kv, ns | 8904.310050 | 9220.820050 | 1.046170 | 0.857581–1.089269 |
+| mmap, ns | 183365.357625 | 200963.301300 | 1.097375 | 1.077245–1.111408 |
+| pipe, ns | 362.435130 | 386.470780 | 1.067242 | 1.061101–1.068252 |
+| read, ns | 2610.308915 | 2671.175325 | 1.024681 | 1.011340–1.038681 |
+| socket, ns | 668.347030 | 814.300010 | 1.219527 | 1.169439–1.221894 |
+| write, ns | 107.373595 | 119.631548 | 1.114175 | 1.110452–1.117159 |
+
+Fork cost is 1.1359458081, exec 1.1508254117 and key-value 1.0461696914
+Native over ten pairs each. This is a real result on the restored, booting
+image; it does not isolate either fix's performance effect. The earlier
+incomplete-image 1272 values are not a valid before arm for that inference.
+All samples stay, including exec/key-value ratios below one; no outlier
+exclusion or ratio-of-medians substitution is made. The host remains shared.
+The two read-only stack diagnostics overlap briefly (one second each), and
+CORE's composed reader starts only after these pairs finish.
+
+The actual image still has material overhead: fork about 13.6%, exec 15.1%,
+key-value 4.6%, file stat 26.0% and socket 22.0% at these paired medians.
+This is not a universal close-to-Native result or a positive specialization
+beating Native. The older large-application ratios retain their own cohorts;
+these syscall shapes cannot replace their thresholds or the 64-byte pread
+headroom comparison. A sparse file-method specialization still needs its
+own matching generic denominator, rather than borrowing the full-image cost.
+
+Raw roots are attribution/20261117-cpu-coordinate-isolation-pinned-{fork,syscalls}
+and the corresponding bodies directory. The complete extracts are
+fork-pairs-20261117-rebuilt.csv, syscall-pairs-20261117-rebuilt.csv and
+syscall-summary-20261117-rebuilt.csv. All original raw and prior qualified
+results remain. These are development measurements; final freeze reruns and
+paper numbers are unchanged.
