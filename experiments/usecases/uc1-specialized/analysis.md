@@ -741,3 +741,41 @@ method, an application request-boundary selector, all-response integrity or
 a throughput speedup. Raw CSV, phase/transfer console, publication receipt,
 ordinary host-contention record and application outputs stay under
 `raw/usecase-applications/20261117-case4-empty-task-fixed`.
+
+### Rebuilt image: file choices and actual splice execution
+
+Job 1300 starts at b25c104fa1 / kernel c6acd9425e and completes export in
+5756 seconds, AOT link in 1728 seconds, then the same concurrent application
+and file-choice control in 70 seconds. The repaired image boots and the
+actual test passes. This establishes the focused image execution result
+that the earlier panic did not supply.
+
+Before publication the old callback is 18446744071585064528 with zero bound
+operations. The new selected descriptor uses callback 18446744072101056536
+and one bound operation in a different table; both refer to the same inode
+and different file objects. Old stays unchanged during publication. After
+withdrawal selected stays retained and fresh returns the original callback.
+All five actual splices again return 4096 bytes and match the original bytes
+exactly. The root executes trusted after its recorded normal-load rejection.
+Application clients continue through the four phases, sampled integrity,
+pg_amcheck and all workers pass. Unpaired rates: nginx 59,384.86 requests/s,
+Redis SET/GET 27,335.10 / 117,564.08 requests/s and PostgreSQL 4,332.283465 TPS.
+These diagnostic rates are not a throughput comparison or specialization gain.
+
+The export receipt still says failed: two retained loads return -524,
+futex_unlock_pi and bpf_ebpfos_x86_wbnoinvd. The existing partial collector
+records both failures and keeps those definitions native; the actual export,
+image link and application control complete. They remain explicit limitations,
+not successful exports or unreported transport losses. The manifest omits
+those failed loads. This differs from the earlier thousands of assembly
+aborts and early boot panic, whose timing observations were qualified.
+No six-number coverage result is published here.
+
+Raw observations are under
+`raw/usecase-applications/20261117-cpu-coordinate-rebuilt`, with full stage
+logs under `raw/steps-cpu-coordinate-rebuild`. Paired performance reader 1301
+starts after this job and uses the retained Native/image pair. Its results
+remain pending. Per-request selection, every-response integrity and a
+positive specialized-body gain remain open. The separate operations-owner
+lifetime oops reported by CONFIGS is CORE's active repair; this successful
+file-handle control does not disprove that intermittent failure elsewhere.
