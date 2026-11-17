@@ -91,7 +91,7 @@ def text(path):
                           capture_output=True, text=True).stdout
 
 
-def dangling(path, defined):
+def dangling(path, defined, functions=None):
     """Names the extraction left declared-only that its input defined.
 
     `llvm-extract --recursive --func=ROOT` follows calls, so a name the kept
@@ -108,7 +108,17 @@ def dangling(path, defined):
             row = row[1:]
         if len(row) == 2 and row[0] in ('U', 'u'):
             undefined.add(row[1])
-    return sorted(undefined & defined)
+    lost = undefined & defined
+    return sorted(lost & functions if functions is not None else lost)
+
+
+def function_names(path):
+    """Names the module defines as functions.
+
+    `llvm-extract --func` refuses a global that happens to live in .text
+    (`C_A_D` is one), so only a name with a kind of code is worth naming.
+    """
+    return {name for name, kind in symbols(str(path)).items() if kind in 'TtWw'}
 
 
 def symbols(path):
