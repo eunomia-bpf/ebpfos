@@ -52,6 +52,7 @@ static void contractFixture(llvm::Module &module,llvm::StringRef target,
  auto *pureCall=llvm::cast<llvm::CallInst>(llvm::cast<llvm::ExtractValueInst>(pureValue)->getAggregateOperand());
  auto *pureAsm=llvm::cast<llvm::InlineAsm>(pureCall->getCalledOperand());
  assert(!pureAsm->hasSideEffects() && pureCall->doesNotAccessMemory());
+ assert(ebpfos::koperationFunction(*pureCall)==1);
  assert(pureAsm->getAsmString()==assembly->getAsmString());
  assert(pureAsm->getConstraintString()=="={r0},={r1},={r3},1,{r2},2,~{r4},~{r5}");
  assert(pureCall->getType()==call->getType());

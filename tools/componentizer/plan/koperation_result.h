@@ -41,7 +41,9 @@ inline unsigned koperationFunction(llvm::Instruction &value) {
     call = llvm::dyn_cast<llvm::CallBase>(extract->getAggregateOperand());
   }
   auto *assembly = call ? llvm::dyn_cast<llvm::InlineAsm>(call->getCalledOperand()) : nullptr;
-  if (!assembly || !assembly->hasSideEffects()) return 0;
+  // Invocation identity comes from its compiler record, independently of
+  // source purity. Pure arithmetic operations still need image ID rebinding.
+  if (!assembly) return 0;
   auto *record = existingKoperationMetadata(*call, "ebpfos.koperation.func");
   auto *operand = record && record->getNumOperands() == 1 ?
       llvm::dyn_cast<llvm::ConstantAsMetadata>(record->getOperand(0)) : nullptr;
