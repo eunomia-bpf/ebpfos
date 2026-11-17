@@ -34,18 +34,32 @@ MEMINFO = ('/bin/busybox grep -E "^(MemFree|MemAvailable|Slab|SUnreclaim|SReclai
            'VmallocUsed|VmallocTotal|KernelStack|PageTables):" /proc/meminfo')
 
 
-def plans(tree, count):
-    """One plan per object, taken in the export's own order."""
+def plans(tree, count, loads=None):
+    """One plan per object: the export's first `count`, or its heaviest bodies.
+
+    `loads` is a prior raw `run/link.out`: its `loaded` rows carry each
+    definition's JIT length, so the bodies with the largest verifier working
+    set come first. A load's cost is its verifier state, which the smallest
+    bodies do not exercise (six of them add 292 kB of slab together).
+    """
     batch = 'batch-000'
     known = json.loads((tree/'inputs/prepared/export/files.json').read_text())
     lines = (tree/'inputs/export'/batch/'image.tsv').read_text().splitlines()
-    result, seen = [], set()
+    by_name = {}
     for line in lines:
-        fields = line.split('\t')
-        if fields[2] in seen:
-            continue
-        seen.add(fields[2])
-        result.append((line, {name: known[name] for name in (fields[0], fields[4]) if name != '-'}))
+        by_name.setdefault(line.split('\t')[2], line)
+    order = list(by_name)
+    if loads:
+        size = {}
+        for row in loads.splitlines():
+            part = row.split('\t')
+            if part[0] == 'loaded':
+                size[part[1]] = int(part[4])
+        order = sorted((name for name in order if name in size), key=lambda name: -size[name])
+    result = []
+    for name in order:
+        fields = by_name[name].split('\t')
+        result.append((by_name[name], {n: known[n] for n in (fields[0], fields[4]) if n != '-'}))
         if len(result) == count:
             break
     return result
@@ -88,12 +102,17 @@ def main():
     parser.add_argument('--image', default='aot', choices=('aot', 'native'))
     parser.add_argument('--memory-mib', type=int, default=6144)
     parser.add_argument('--timeout', type=int, default=900)
+    parser.add_argument('--loads', type=Path,
+                        help='a prior raw run/link.out whose loaded rows order the plans by JIT length')
     parser.add_argument('--image-link', type=Path,
                         default=Path('/workspaces/.agent-state/toolchain/llvm-bpf/bin/image-link'))
     args = parser.parse_args()
     tree, raw = args.tree.resolve(), args.raw.resolve()
     raw.mkdir(parents=True, exist_ok=True)
-    chosen = plans(tree, args.objects)
+    loads = args.loads.read_text() if args.loads else None
+    if not loads:
+        (raw/'order.txt').write_text('export order\n')
+    chosen = plans(tree, args.objects, loads)
     files = {'cand/image-link': args.image_link}
     for index, (line, objects) in enumerate(chosen):
         (raw/f'plan-{index}.tsv').write_text(line+'\n')
