@@ -920,3 +920,58 @@ remain open parts of case 4 and use case 1. Existing workloads/settings,
 paper numbers and design stay unchanged. Raw stays at
 TREE/raw/usecase-applications/20261117-case4-owner-fixed-{native,aot}, with
 their corresponding steps directories; the older controls remain intact.
+
+### Same-filesystem file lifetimes on Native, November 17
+
+Question: can two distinct inodes using the same original operations method
+retain the correct file views before, during and after publication? The
+existing control adds a nonzero 35-byte peer at
+`/tmp/nginx/html/same-filesystem-peer.txt` beside the 4,096-byte nginx target.
+This is an additional correctness input; the nginx, Redis and PostgreSQL
+commands, durations and switch points stay unchanged. The same original-body
+operations package and helper/controller implementation are reused.
+
+Job 1462 /1794940238226968287 passes in 69 target seconds (one real KVM
+guest, 19:55:24–19:56:35 UTC). Requested source is 7e3930f742; actual source
+is 30cce9f282 and kernel checkout 4e83a3af00. It boots the retained isolation
+configuration Native base, 5,018,624 bytes / mtime_ns 1794919156527520609,
+without replacing either image. The Native control was advanced ahead of
+the full-image chain because it needs only this base. Its shared
+`modules_prepare` resource was protected by briefly holding our own queued
+image job; that job was immediately re-enqueued after this control.
+
+| Observation | Native result |
+| --- | --- |
+| Filesystem type, target / peer | tmpfs `0x1021994` / `0x1021994` |
+| Target / peer inode | Distinct, same original callback |
+| Old target and peer handles during publication | Original callback, unbound |
+| New target and peer handles during publication | Selected callback, bound |
+| Both selected handles retained after withdrawal | Published table and callback retained |
+| Fresh target and peer handles after withdrawal | Original callback, unbound |
+| Exact target / peer splice checks | Five / five, 4,096 / 35 bytes each |
+| Root and operations table published / restored | One / one each, zero errors |
+| Clients active at all four lifecycle snapshots | All three |
+| Workers, sampled HTTP/Redis bytes, pg_amcheck | Pass |
+
+All ten transfers report `FILE_SPLICE_BYTES_OK`; this includes the old peer
+after withdrawal. Both old handles coexist with newly selected handles for
+the same respective inodes. Publication selects the matching object-creation
+view: a peer opened during publication is selected too. This result does
+not establish arbitrary pathname/inode selection, an unselected new peer
+within the same matching view, per-request selection, every-response byte
+validation or the absence of every concurrent lifetime race. The original
+method still runs in the trusted tier following its recorded normal-verifier
+pipe-buffer offset rejection; this is not a new verification result.
+
+Unpaired concurrent diagnostic rates are nginx 55,835.9 requests/s, Redis
+SET/GET 27,521.67/117,550.25 requests/s and PostgreSQL 4,062.934135 TPS.
+They are correctness-window observations, not a paired performance ratio or
+a specialization gain. Detailed inputs and outcomes are in
+[switch-same-filesystem-results-20261117.csv](switch-same-filesystem-results-20261117.csv)
+and
+[mixed-file-handles-same-filesystem-20261117.csv](mixed-file-handles-same-filesystem-20261117.csv).
+Raw output remains at TREE/raw/usecase-applications/
+20261117-case4-same-filesystem-native. The compiled-image counterpart is
+queued after the new full image and its paired measurements; this Native
+proof does not substitute for that execution. Paper, design and benchmark
+settings stay unchanged.

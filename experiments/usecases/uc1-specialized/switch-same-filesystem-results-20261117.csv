@@ -1,0 +1,2 @@
+job,image,requested_revision,actual_revision,kernel_revision,target_seconds,linked_entries,restored_entries,linked_operations,restored_operations,publication_error,restoration_error,exact_splice_markers,all_clients_active,pg_amcheck_rc,nginx_requests_s,redis_set_s,redis_get_s,postgres_tps,boot_bytes,boot_mtime_ns,raw
+1462,native,7e3930f742,30cce9f282,4e83a3af00,69,1,1,1,1,0,0,10,True,0,55835.9,27521.67,117550.25,4062.934135,5018624,1794919156527520609,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261117-case4-same-filesystem-native
