@@ -10,7 +10,7 @@ the family text are attributable to a fix.
 |---:|---|---|---|
 | 241 | `math between percpu_untrusted_ptr_or_null_ pointer` (unbounded min) | 4: `PTR_UNTRUSTED` offset early return | no |
 | 432 | `percpu` argument/result type mismatch | 5: nullable per-cpu args + nullable result | no |
-| 728 | `invalid mem access 'scalar'` | 2 covers 548; 180 remain (322 const-base, 106 helper, 65 const, 33 half-word, overlapping) | no |
+| 728 | `invalid mem access 'scalar'` | 2 covers the **337** whose retained log carries the option-A line; the other 391 do not (322 const-base, 106 helper, 65 const, 33 half-word, overlapping) | no |
 | 310 | `program of this type cannot use helper bpf_unspec#0` | compiler: `asm goto` + ALTERNATIVE_TERNARY at `cpufeature.h:101` lowers to `call unknown#0` | no |
 | 227 | option-B `mem_or_null` | 6: `PTR_TO_MEM` accepted by `use_source_invariant` | no |
 | 175 | `same insn cannot be used with different pointers` | none: source assigns two different pointer types on the two arms of a branch | — |
