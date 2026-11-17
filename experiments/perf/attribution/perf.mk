@@ -330,3 +330,7 @@ perf-symbolic-load-kvm:
 .PHONY: perf-symbolic-real-bodies
 perf-symbolic-real-bodies:
 	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/addressing.py --hint-body-controls $(T) --hint-pairs $(PERF_HINT_PAIRS) --out $(T)/raw/attribution/$(PERF_RUN)/real-bodies
+
+.PHONY: perf-compiler-subset-boot
+perf-compiler-subset-boot:
+	$(PYTHON) experiments/edit-loop/boot_bisect.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/subset-boot --cohort $(PERF_UNIT_BATCH) --jobs $(JOBS)

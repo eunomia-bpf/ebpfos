@@ -36,7 +36,7 @@ def programs(rows):
     return list(groups.values())
 
 
-def link(tree, rows, out):
+def link(tree, rows, out, jobs=16):
     out.mkdir(parents=True, exist_ok=True)
     manifest = out/'manifest.json'
     manifest.write_text(json.dumps(rows, indent=1) + '\n')
@@ -44,7 +44,7 @@ def link(tree, rows, out):
         return subprocess.run(
             [sys.executable, '-m', 'tools.aot.build', '--kernel-source', str(tree/'kernel'), '--work', str(tree/'build'),
              '--inputs', str(tree/'inputs'), '--config', str(tree/'kernel.config'), '--manifest', str(manifest),
-             '--pahole', 'scripts/pahole-globals.sh', '--link-only', '--jobs', '16'],
+             '--pahole', 'scripts/pahole-globals.sh', '--link-only', '--jobs', str(jobs)],
             cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, env=dict(os.environ, PAHOLE_BINARY=str(tree/'pahole'))).returncode
 
 
@@ -63,13 +63,112 @@ def boot(tree, out):
     return code, signature
 
 
+def smoke(tree, out):
+    """Boot the installed subset and Native base through the shared guest runner.
+
+    The existing functional workload checks its own results; compare its
+    deterministic fields, retaining elapsed times only as diagnostic output.
+    This does not publish the measurement framework's six numbers.
+    """
+    from concurrent.futures import ThreadPoolExecutor
+    from tools.kvm_guest import guest
+    modes = ('syscall','file-mask','page-fault','context-switch','file-fault','c-paths')
+    launch = ('set -e\n/bin/busybox mkdir -p /tmp\n'
+              '/bin/busybox mount -t tmpfs none /tmp\n' +
+              ''.join('/low-level '+mode+' > /output/'+mode+'\n' for mode in modes))
+    def one(image):
+        destination = out/image
+        guest(destination/'staging', destination, tree/'inputs'/(image+'.bzImage'),
+              {'low-level':tree/'inputs/workloads/low-level'}, launch, 'run',
+              cpus=4, memory_mib=2048, timeout_seconds=120, retire_staging=True)
+        return image, {mode:gzip.decompress((destination/'run'/(mode+'.gz')).read_bytes()).decode().strip().split(',')[:3]
+                       for mode in modes}
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        results = dict(pool.map(one, ('native','aot')))
+    report = dict(functional_outputs=results, equal=results['native']==results['aot'],
+                  scope='Two real KVM boots, functional fields only; not coverage or performance measurement')
+    out.joinpath('smoke.json').write_text(json.dumps(report, indent=2)+'\n')
+    if not report['equal']:
+        raise RuntimeError('subset functional outputs differ; see '+str(out/'smoke.json'))
+    return report
+
+
+def subset(tree, cohort, out, jobs):
+    """Refresh and boot one affected class, then restore the sole full image.
+
+    Source units and prepared objects use the same persistent canonical paths.
+    Raw subset plans/exports stay evidence. At every link the one AOT image
+    is replaced in place; no second image or Native build is created.
+    """
+    from tools.aot.lower_unit import tools, lower_batch, collect
+    from tools.aot.census import prepare
+    from tools.aot.prepare_image_inputs import prepare_entry
+    from tools.aot.bind_koperations import TargetBindings
+    from tools.aot.capture_sites import bind
+    out.mkdir(parents=True, exist_ok=True)
+    native, compiler = tree/'inputs/native.vmlinux',tree/'compiler'
+    full = json.loads((tree/'inputs/export/bound-manifest.json').read_text())
+    records = json.loads(cohort.read_text())
+    tools(compiler, native)  # Includes abi.so and subprograms.so in shared PLUGINS.
+    outcomes = lower_batch(compiler,native,records,jobs)
+    (out/'lowering.json').write_text(json.dumps(outcomes,indent=2)+'\n')
+    # The packaging reader consumes the index; refresh it after canonical
+    # per-unit results, so a stale compiled label cannot reuse an old object.
+    collect(tree/'units',tree/'src')
+    resolver = TargetBindings(native,census=compiler/'census-unit',ids=compiler/'koperation-ids')
+    prepared = out/'prepared'
+    prepare(tree/'units',tree/'inputs/native.o',tree/'inputs/prepared',
+        compiler/'census-unit',compiler/'bpf-codegen',jobs=jobs,
+        native_symbols=tree/'inputs/native-callable-symbols.txt',
+        object_arguments=compiler/'types.so',
+        selection={row['function'] for row in records},report_output=prepared,
+        finalize_entry=lambda entry:prepare_entry(entry,{},codegen=compiler/'bpf-codegen',resolver=resolver))
+    entries = json.loads((prepared/'entries.json').read_text())
+    (prepared/'pools.json').write_text(json.dumps({e['object']:e['constant_pool']
+        for e in entries if e.get('constant_pool')},indent=2)+'\n')
+    export = out/'export'
+    command = [sys.executable,'-m','tools.aot.export',
+        '--files',str(prepared/'export/files.json'),'--constant-pools',str(prepared/'pools.json'),
+        '--driver',str(tree/'inputs/exporter/image_export'),'--kernel-image',str(tree/'inputs/native.bzImage'),
+        '--run',str(out/'export-guest'),'--output',str(export),'--native',str(tree/'inputs/native.o'),
+        '--objtool',str(tree/'build/tools/objtool/objtool'),'--config',str(tree/'kernel.config'),
+        '--source-config',str(tree/'kernel.config'),'--memory-mib','8192','--load-jobs','4',
+        '--cpus','4','--timeout-seconds','300']
+    with (out/'export.log').open('w') as log:
+        subprocess.run(command,cwd=ROOT,stdout=log,stderr=subprocess.STDOUT,check=True)
+    bound = export/'bound-manifest.json'
+    bind(tree/'inputs/native.o',prepared,export/'manifest.json',compiler/'census-unit',bound)
+    result = dict(source_cohort=str(cohort),lowering=outcomes,
+                  scope='Affected-unit subset; no full export or coverage claim')
+    # Restoration is a relink of the retained known-good full manifest, not a
+    # second kept image or a claim that those old objects use the new compiler.
+    try:
+        result['subset_link'] = link(tree,json.loads(bound.read_text()),out/'subset-link',jobs)
+        if result['subset_link']:
+            raise RuntimeError('subset link failed; see '+str(out/'subset-link/link.log'))
+        result['subset_boot'] = smoke(tree,out/'subset-boot')
+    finally:
+        result['restore_link'] = link(tree,full,out/'restore-link',jobs)
+        if result['restore_link'] == 0:
+            result['restore_boot'] = smoke(tree,out/'restore-boot')
+        (out/'subset-result.json').write_text(json.dumps(result,indent=2)+'\n')
+    if result['restore_link']:
+        raise RuntimeError('full-image restoration link failed; see '+str(out/'restore-link/link.log'))
+    print(json.dumps(result))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--cohort', type=Path, help='one affected-unit JSON cohort: refresh, subset boot and restore')
+    parser.add_argument('--jobs', type=int, default=os.cpu_count())
     args = parser.parse_args()
     tree, out = args.tree.resolve(), args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
+    if args.cohort:
+        subset(tree,args.cohort,out,args.jobs)
+        return
     groups = programs(json.loads((tree/'inputs/export/bound-manifest.json').read_text()))
     with (out/'steps.csv').open('w', newline='') as stream:
         writer = csv.writer(stream, lineterminator='\n')

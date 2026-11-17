@@ -88,8 +88,10 @@ def collect(units, sources):
     """compilation.json for preparation, with each unit's function from the extraction index."""
     functions = {row['name']: row['function'] for row in json.loads((Path(sources)/'index.json').read_text())}
     names = sorted(path.stem for path in Path(sources).glob('*.bc'))
-    records = [dict(json.loads((Path(units)/name/'result.json').read_text()), function=functions[name])
-               for name in names]
+    def one(name):
+        return dict(json.loads((Path(units)/name/'result.json').read_text()), function=functions[name])
+    with ThreadPoolExecutor(max_workers=os.cpu_count()) as pool:
+        records = list(pool.map(one, names))
     # Unchanged results keep the table's time, so preparation does not rerun.
     write_if_changed(Path(units)/'compilation.json', json.dumps(records, indent=2)+'\n')
 
