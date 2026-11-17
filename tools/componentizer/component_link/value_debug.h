@@ -53,7 +53,8 @@ inline bool normalizeNativeVariadicRegisterABI(llvm::Function &function) {
   if (!function.getMetadata("ebpfos.source.value-abi"))
     function.setMetadata("ebpfos.source.value-abi", MDNode::get(module.getContext(), {scope->getType()}));
   DIBuilder debug(module, true);
-  SmallVector<Metadata *, 8> types(original.begin(), original.end() - 1);
+  SmallVector<Metadata *, 8> types(original.begin(), original.end());
+  types.pop_back();
   for (unsigned index = 0; index < tail; ++index) {
     unsigned bits = index < widths.size() && widths[index] == "4" ? 32 : 64;
     types.push_back(debug.createBasicType("__ebpfos_vararg_bits", bits, dwarf::DW_ATE_unsigned));
