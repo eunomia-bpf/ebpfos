@@ -289,7 +289,7 @@ def ros2_metrics(output, image):
 
 
 def collect_ros2(tree, applications, output, image, config, interference=False, host_scheduler_trace=False,
-                 bind=None):
+                 bind=None, keep_failed=False):
     """One ROS 2 dataflow boot.
 
     `bind` runs the controller manager under a published kernel rule, so that
@@ -342,7 +342,7 @@ if [ "$spawner_status" -eq 0 ]; then
  echo $? > /output/controllers.rc
  /bin/busybox timeout 12 ros2 topic pub --once /forward_position_controller/commands std_msgs/msg/Float64MultiArray '{data: [1.0]}' > /output/command.txt 2>/output/command.stderr
  echo $? > /output/command.rc
- /bin/busybox timeout 12 ros2 topic echo --once /joint_states --field position > /output/position.txt 2>/output/position.stderr
+ /bin/busybox timeout 12 ros2 topic echo --once /joint_states sensor_msgs/msg/JointState --field position > /output/position.txt 2>/output/position.stderr
  echo $? > /output/position.rc
  /bin/busybox timeout -s INT 4 ros2 topic hz /joint_states > /output/frequency.txt 2>/output/frequency.stderr
  echo CASE_REALTIME_END > /dev/console
@@ -382,8 +382,9 @@ echo $? > /output/stress.rc
             host_scheduler_trace=host_scheduler_trace)
     metrics = ros2_metrics(output, image)
     metrics['contention'] = json.loads((output/'contention.json').read_text())
+    metrics['dataflow_complete'] = all(status == 0 for status in metrics['statuses'].values())
     (output/'metrics.json').write_text(json.dumps(metrics, indent=2)+'\n')
-    if any(status != 0 for status in metrics['statuses'].values()):
+    if not metrics['dataflow_complete'] and not keep_failed:
         raise RuntimeError('ROS 2 startup/dataflow failed: '+str(metrics['statuses']))
     return metrics
 
@@ -431,9 +432,11 @@ def ros2_pairs(tree, applications, raw, config):
     for cycle in range(config['pairs']):
         arms = ('native', 'aot') if cycle % 2 == 0 else ('aot', 'native')
         pair = {image: collect_ros2(tree, applications, raw/f'{cycle:02d}-{image}',
-                                   image, config, interference=True) for image in arms}
+                                   image, config, interference=True, keep_failed=True) for image in arms}
         row = dict(cycle=cycle)
         for image, metrics in pair.items():
+            row[image+'_dataflow_complete'] = metrics['dataflow_complete']
+            row[image+'_statuses'] = json.dumps(metrics['statuses'], sort_keys=True)
             rates = metrics.get('reported_joint_state_rates_hz', [])
             row.update({image+'_'+field: metrics.get(field) for field in (
                 'max_logged_overrun_loop_ms', 'max_reported_state_delivery_gap_ms',
@@ -453,7 +456,9 @@ def ros2_pairs(tree, applications, raw, config):
             writer = csv.DictWriter(stream, fieldnames=list(row), lineterminator='\n')
             writer.writeheader()
             writer.writerows(rows)
-    summary = dict(pairs=len(rows), requested_update_rate_hz=1000,
+    summary = dict(pairs=len(rows), complete_dataflow_pairs=sum(
+                       row['native_dataflow_complete'] and row['aot_dataflow_complete'] for row in rows),
+                   requested_update_rate_hz=1000,
                    simulated_hardware=True, interfering_load=True,
                    scope='Existing loaded ROS 2 dataflow; logged overruns and state delivery are not a complete control-loop latency distribution')
     for field in rows[0]:
