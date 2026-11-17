@@ -105,7 +105,14 @@ For each milestone, when reached:
     `raw/components/scoped-kst-four2-20261113/scope-correctness.csv`, **750
     rows over 125 binaries, 123 stable in every pass and both scopes**, the two
     that move being `ipc__msgque` (failed/skipped) and
-    `pidfd__pidfd_autoreap_test` (failed/passed).
+    `pidfd__pidfd_autoreap_test` (failed/passed). Both corpus runs carry the
+    **same four components as 1434** — read from their own
+    `guest/*.transaction.json.gz`, which name `alloc_pid`,
+    `filemap_get_entry`, `inet_hash_connect` and `loop_add` — so the
+    correctness evidence is about this component set and not the older
+    `lo_ioctl` one. One difference to state: on those 11-13 boots
+    `filemap_get_entry` sat in the **trusted** tier, so the corpora validate
+    the four bodies, not the later promotion of that one to verified.
   - Analysis: `experiments/usecases/component-composition/analysis.md`. C1's
     fail conditions are measured on **two different runs**, and the card must
     not merge them:
