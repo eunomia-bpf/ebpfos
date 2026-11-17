@@ -67,12 +67,42 @@ def prepare(source, output):
     return len(plan)
 
 
+def combine(sources, output):
+    """Join independent prepared components using the existing image packager.
+
+    Preserve each producer's staged object, including retained versions, rather
+    than following an object path its producer may since have re-emitted.
+    No component source is compiled or rewritten here.
+    """
+    from runtime.link.image import prepare as prepare_image
+    from tools.aot.frames import frames
+    output = Path(output).resolve()
+    package = output/'package'
+    package.mkdir(parents=True, exist_ok=True)
+    entries = []
+    for source in map(lambda path: Path(path).resolve(),sources):
+        original = json.loads((source/'entries.json').read_text())
+        plan = [line.split('\t') for line in (source/'image.tsv').read_text().splitlines()]
+        for entry,row in zip(original,plan):
+            staged = source/row[0]
+            record = dict(entry,object=str(staged if staged.is_file() else Path(entry['object']).resolve()))
+            authority = source/'field-authority.tsv'
+            if authority.is_file():
+                record['field_authority'] = str(authority)
+            entries.append(record)
+    (package/'entries.json').write_text(json.dumps(entries,indent=2)+'\n')
+    prepare_image(entries,package,frame_reader=frames)
+    return prepare(package,output)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--source', type=Path, required=True)
+    parser.add_argument('--source', type=Path, action='append', required=True)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
-    print(json.dumps(dict(entries=prepare(args.source, args.output))))
+    count = (prepare(args.source[0],args.output) if len(args.source)==1 else
+             combine(args.source,args.output))
+    print(json.dumps(dict(entries=count)))
 
 
 if __name__ == '__main__':

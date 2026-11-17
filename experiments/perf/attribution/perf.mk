@@ -107,8 +107,10 @@ perf-m10-source-reemit:
 PERF_VERIFY_IMAGES ?= native aot
 PERF_VERIFY_CPU_SECONDS ?= 1
 PERF_VERIFY_MEMORY_MIB ?= 2048
+PERF_VERIFY_LOAD_JOBS ?= 1
+PERF_VERIFY_TIMEOUT_SECONDS ?= 120
 perf-m10-component-verify: $(T)/inputs/exporter/image_export
-	$(if $(PERF_PREPARED_FILES),:,$(PYTHON) -m tools.aot.prepare --source $(PERF_COMPONENT) --output $(T)/raw/attribution/$(PERF_RUN)/component-verify/inputs)
+	$(if $(PERF_PREPARED_FILES),:,$(PYTHON) -m tools.aot.prepare $(foreach source,$(or $(PERF_COMPONENTS),$(PERF_COMPONENT)),--source $(source)) --output $(T)/raw/attribution/$(PERF_RUN)/component-verify/inputs)
 	@status=0; readers=; \
 	 for image in $(PERF_VERIFY_IMAGES); do \
 	  $(PYTHON) -m tools.aot.export --verify-only --load-cpu-seconds $(PERF_VERIFY_CPU_SECONDS) \
@@ -118,7 +120,7 @@ perf-m10-component-verify: $(T)/inputs/exporter/image_export
 	   --output $(T)/raw/attribution/$(PERF_RUN)/component-verify/$$image/verdict \
 	   --native $(T)/inputs/native.o --objtool $(T)/build/tools/objtool/objtool \
 	   --config $(T)/kernel.config --source-config $(T)/kernel.config \
-	   --memory-mib $(PERF_VERIFY_MEMORY_MIB) --cpus 4 --timeout-seconds 120 & \
+	   --memory-mib $(PERF_VERIFY_MEMORY_MIB) --load-jobs $(PERF_VERIFY_LOAD_JOBS) --cpus 4 --timeout-seconds $(PERF_VERIFY_TIMEOUT_SECONDS) & \
 	  readers="$$readers $$!"; \
 	 done; \
 	 for reader in $$readers; do wait $$reader || status=$$?; done; exit $$status
