@@ -438,6 +438,7 @@ def hint_body_controls(tree, physical_pairs, out):
     with ThreadPoolExecutor(max_workers=os.cpu_count()) as workers:
         built = list(workers.map(build, tasks))
     (out/'source-comparisons.json').write_text(json.dumps([row for _,row in built], indent=2)+'\n')
+    (out/'entries.json').write_text(json.dumps([entry for entry,_ in built], indent=2)+'\n')
     prepare_image([entry for entry,_ in built], out, frame_reader=frames)
     prepare_export(out, out/'export')
     files = {name:Path(path) for name,path in json.loads((out/'export/files.json').read_text()).items()}
