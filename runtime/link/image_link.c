@@ -11,6 +11,7 @@
 #include <linux/btf.h>
 #include <sys/wait.h>
 #include <sys/resource.h>
+#include <signal.h>
 #include <unistd.h>
 #include <fcntl.h>
 #include <errno.h>
@@ -863,6 +864,27 @@ static int source_btf(const char *module, struct btf **types)
 
 #include "image_tiers.h"
 
+/* The workload runs behind this loader, so the script's shutdown signal would
+ * otherwise reach the loader only: it must arrive at the workload, which is
+ * what acts on it (ROS 2 nodes shut down on SIGINT and exit non-zero on the
+ * default action). */
+static volatile sig_atomic_t forwarded_child;
+
+static void forward_signal(int signal_number)
+{
+ if (forwarded_child > 0) kill(forwarded_child, signal_number);
+}
+
+static void forward_signals(void)
+{
+ static const int numbers[] = {SIGINT, SIGTERM, SIGHUP, SIGQUIT};
+ struct sigaction action = {.sa_handler = forward_signal};
+ size_t i;
+ sigemptyset(&action.sa_mask);
+ action.sa_flags = SA_RESTART;
+ for (i = 0; i < sizeof numbers / sizeof *numbers; ++i) sigaction(numbers[i], &action, NULL);
+}
+
 int main(int argc, char **argv)
 {
  const char *module = NULL;char *cgroup = NULL, *result_path = NULL;
@@ -1054,8 +1076,11 @@ int main(int argc, char **argv)
   }
   execvp(argv[arg+2], &argv[arg+2]);perror("workload");_exit(127);
  }
+ forwarded_child = child;
+ forward_signals();
  int status;
  while (waitpid(child, &status, 0) < 0) if (errno != EINTR) {rc = -errno;goto done;}
+ forwarded_child = 0;
  rc = WIFEXITED(status) ? WEXITSTATUS(status) : 128 + WTERMSIG(status);
 done:
  /* Successful siblings still publish and restore, while the batch retains
