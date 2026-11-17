@@ -2333,3 +2333,29 @@ are appended to m10-four-source-normal-20261117.csv. This is generic
 source-contract transport, without a Native workload gain or transaction
 publication claim. Its affected-unit boot is queued behind the current
 image reader, before any subsequent full export.
+
+
+The final affected-unit confirmation is job 1342, requested 38ef3d01ea and
+actually starting a094f6f0d8 / kernel c6acd9425e. Its real dependency is the
+completed ROS 2 image reader 1341. It finishes in 755 seconds: both shared
+plugins refresh, all 48 affected canonical units compile, and their ordinary
+subset preparation/export completes. A shared-header dependency also
+rebuilds the units tool and re-extracts the same canonical Source with 24
+workers; no private source tree or full-image export is introduced.
+
+Both subset and full-restoration links return zero. Native versus subset
+AOT and Native versus restored full AOT each pass the same six-mode
+functional comparison, four real KVM boots total. The 24 added observations
+are in compiler-subset-boot-20261117.csv; they do not establish that every
+selected body was invoked or that a new full image has been exported.
+The retained producer-1300 full manifest is restored into the sole image
+path. Final Native is unchanged at 5,022,720 bytes / mtime_ns
+1794885071234767836; relinked AOT is 6,566,912 bytes /
+1794904470215996343. The changed timestamp is not a new performance cohort
+or a full export of these source-contract changes. Every subset plan,
+load/export result, link log and boot output remains under
+TREE/raw/attribution/20261117-recursive-source-subset-boot/subset-boot.
+The compiler's affected-unit boot requirement is now met; a final existing
+47-definition MIR comparison follows its producer to check code-shape
+stability. Paired performance numbers and their source cohorts remain as
+previously published.
