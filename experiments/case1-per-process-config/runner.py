@@ -510,13 +510,33 @@ def debug(tree, raw):
     # it declared-only, so the loader refused the object ("cannot find
     # address for kernel function cmp_map_id"). Every function the root's own
     # module takes the address of is named in the same extraction.
-    referenced = debug_body.address_taken(debug_body.text(checked),
-                                          debug_body.symbols(str(checked)))
+    # Extract, then see what came out declared-only: those are the names a use
+    # inside the kept code needs and the extraction dropped, and naming them in
+    # the same extraction brings their definitions along. A name the extraction
+    # cannot take (a static-call target has no body to extract) is dropped from
+    # the list and the round retried.
+    defined = set(debug_body.symbols(str(checked)))
     reachable = raw/'debug-on.reachable.bc'
-    command(raw, 'reachable', ['llvm-extract-18', '--func='+arm['root'],
-                               *sum((['--func='+name] for name in referenced), []),
-                               '--recursive', '--keep-const-init', checked,
-                               '-o', reachable])
+    names, tried, refused, before = [arm['root']], {arm['root']}, set(), 1
+    for _ in range(4):
+        try:
+            command(raw, 'reachable', ['llvm-extract-18',
+                                       *['--func=' + n for n in names],
+                                       '--recursive', '--keep-const-init',
+                                       checked, '-o', reachable])
+        except subprocess.CalledProcessError:
+            # A name llvm-extract cannot take - a static-call target has no
+            # body to extract - is dropped and the round retried.
+            refused.update(names[before:])
+            names = names[:before]
+            continue
+        lost = [n for n in debug_body.dangling(reachable, defined)
+                if n not in tried and n not in refused]
+        if not lost:
+            break
+        before = len(names)
+        names += lost
+        tried.update(lost)
     chain = raw/'debug-on.chain.bc'
     command(raw, 'chain', [tree/'compiler/version-object', reachable, chain, '',
                            '--share-data', '--inline-chain='+arm['root'],

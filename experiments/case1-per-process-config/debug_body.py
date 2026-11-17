@@ -91,17 +91,24 @@ def text(path):
                           capture_output=True, text=True).stdout
 
 
-def address_taken(ir, kinds):
-    """Defined functions whose address the module takes, as `ptr @name`.
+def dangling(path, defined):
+    """Names the extraction left declared-only that its input defined.
 
-    `llvm-extract --recursive` follows calls but not a function passed as an
-    argument, so a body's inlined `bsearch(..., @cmp_map_id)` loses the
-    comparator's definition while keeping the use, and the loader refuses the
-    object because that name has an address in no symbol table.
+    `llvm-extract --recursive --func=ROOT` follows calls, so a name the kept
+    code uses without calling it - a comparator passed to `bsearch` - keeps
+    its declaration and loses its definition. The loader then refuses the
+    whole object because that name has an address in no symbol table.
     """
-    used = set(re.findall(r'@([A-Za-z0-9_.$]+)(?!\s*\()', ir))
-    return [name for name, kind in kinds.items()
-            if kind in 'TtWw' and name in used]
+    listing = subprocess.run(['llvm-nm-18', str(path)], capture_output=True,
+                             text=True, check=True)
+    undefined = set()
+    for line in listing.stdout.splitlines():
+        row = line.split()
+        if row and row[0] == '----------------':
+            row = row[1:]
+        if len(row) == 2 and row[0] in ('U', 'u'):
+            undefined.add(row[1])
+    return sorted(undefined & defined)
 
 
 def symbols(path):
