@@ -59,12 +59,14 @@ static inline uint64_t now(void){struct timespec t;clock_gettime(CLOCK_MONOTONIC
    lets this process past that check. Dropping to an unprivileged uid removes
    it, so the answer comes from the body the kernel ran for this process:
    `low_ok` is 1 exactly when that body held a value below the address asked
-   for. The loop below is the throughput arm and does not depend on the knob. */
+   for: the address is 2048, below both the image's 4096 and the usual 65536,
+   so a peer cannot pass by luck. The loop below is the throughput arm and
+   does not depend on the knob. */
 int main(int argc,char **argv){
  const char *name = argc>1?argv[1]:"worker";
  if (getuid() == 0 && setgid(65534)) return 2;
  if (getuid() == 0 && setuid(65534)) return 2;
- char *low = mmap((void *)16384, 4096, PROT_READ|PROT_WRITE,
+ char *low = mmap((void *)2048, 4096, PROT_READ|PROT_WRITE,
                   MAP_PRIVATE|MAP_ANONYMOUS|MAP_FIXED_NOREPLACE, -1, 0);
  int low_ok = low != MAP_FAILED;
  int low_errno = low_ok ? 0 : errno;
