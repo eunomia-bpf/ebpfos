@@ -89,6 +89,20 @@ multiplies a pointer as if it were an integer in a hash. Same category as
 an unknown-sign offset could leave the object. The honest fix is in
 `scalar_min_max_sub`/`add`: a difference of two kernel words keeps the
 difference arm of the range instead of collapsing to `S64_MIN`, so a later
-`scalar += pointer` has a bound. That is a bounds-precision change, not an
-early return, and it needs its own property test; it is the next item after
-922.
+`scalar += pointer` has a bound.
+
+**Measured refutation of the precision route (16:32 UTC):** of the 376
+trusted rows, the failing `+=`/`-=` prints a bound for either operand on
+only 8; 337 print none, so the scalar is fully `scalar()` - not a range
+that Z3 failed to tighten, but one with no information at all. Two sampled
+shapes confirm it: `sysfs_kf_read` has `R8=scalar(smax=4094,umin=1)` yet
+`smin` still `S64_MIN` (the one shape a 32->64 or sign deduction could
+explain, 8 rows at most), while `pidfs_add_pid` and the 183 `<<=` rows
+have a genuinely unbounded scalar.
+
+So a `smin` tightening moves at most 8 rows. The real mechanism for the
+trusted half is the same one fix 4 used for untrusted pointers: the offset
+is a word the source read out of kernel memory, and its loads already carry
+a fault fixup - but for a *trusted* pointer the verifier must also keep the
+object bound, so the relaxation is a different, less obvious one. It stays
+open, with the 8-row precision route explicitly not worth taking.
