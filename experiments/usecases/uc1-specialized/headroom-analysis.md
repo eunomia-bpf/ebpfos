@@ -218,8 +218,8 @@ These use `1 - 1/C` on the exact paired medians, with every observation
 retained. All forty vCPU pinning maps match. Fork retains per-arm plain
 host contention; the completed syscall/application batch has pinning but
 lacks per-arm contention and guest steal capture. Its tails cannot be
-attributed using fork's separate windows. The driver is being qualified
-with the shared observer for future collection; those records cannot be
+attributed using fork's separate windows. Subsequent driver qualification
+adds the shared observer to future collection; those records cannot be
 retroactively supplied to reader 1402.
 
 The older producer-1300 table remains a separate base/image cohort. A
@@ -230,3 +230,19 @@ for other files; its apparent gain stays withdrawn. A valid version
 covering every file the process touches, beating its own matched Native
 and published live, remains open after the overhead work to date. Paper
 numbers and benchmark definitions stay unchanged.
+
+The batched compiler refresh now completes as job 1459, actual f6e6b21e48
+with the same retained Native/kernel 4e83a3af00. Its affected-subset and
+restored-full controls pass, followed by full incremental image linking;
+the new full image passes the two-guest six-mode smoke in job 1460. The
+sole AOT bzImage is 6,554,624 bytes / mtime_ns 1794958855916906664. On
+the affected linked subset, vfs_read drops from 238 instructions/902 bytes
+to 218/859, with four fewer register-save push/pop pairs and unchanged
+recorded frame-slot traffic. These static differences do not lower any
+elapsed-time threshold in the table above. Job 1460 is collecting the new
+ten alternating pinned pairs with per-arm host/guest contention records;
+its completed results are needed before deriving a new matching threshold.
+The same-filesystem Native object-lifetime control also passes ten exact
+splice transfers, but its original-body version supplies no specialization
+gain. The positive result against a matching Native denominator remains
+outstanding after the completed compiler work.
