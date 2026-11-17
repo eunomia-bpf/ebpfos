@@ -32,6 +32,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import time
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
@@ -360,30 +361,25 @@ def summarize(raw):
     return arms
 
 
-def application(tree, raw, arms):
+def application(tree, raw, arms, label=None):
     """The case's claim on the ROS 2 dataflow, one boot per arm.
 
     The controller manager runs under the published rule (the bound arm) or as
     the image runs it (the machine arm); everything else in the dataflow, the
     payload and the report are the existing ROS 2 case's.
+
+    Each invocation writes its own folder, `<raw>/application/<label>/<arm>`,
+    the way the realtime case gives every run its own `pilot-native`. Nothing
+    is ever unlinked: an earlier run is raw data and stays where it is.
     """
+    label = label or time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())
     from experiments.perf.realtime import run as realtime
     applications = Path('/workspaces/store/apps/static')
     config = json.loads((HERE/'config.json').read_text())
     staged = staged_files(tree, config)
     rows = []
     for arm in arms:
-        # A fresh directory per run: record_inputs refuses an existing
-        # inputs.json, and the realtime case's runs each get their own.
-        folder = raw/'application'/arm
-        # record_inputs refuses an existing inputs.json, so a rerun needs a
-        # clean folder - but a previous boot is raw data and raw data is never
-        # deleted. A folder that holds a boot moves aside as archive-N.
-        if (folder/'inputs.json').exists() or (folder/'run-serial.log.gz').exists():
-            archive, n = folder.parent/('archive-'+arm), 1
-            while archive.is_dir():
-                archive, n = folder.parent/('archive-'+arm+'-'+str(n)), n+1
-            folder.rename(archive)
+        folder = raw/'application'/label/arm
         bind = None
         if ARMS[arm]['bind']:
             bind = dict(loader='/image-link',
@@ -409,7 +405,7 @@ def application(tree, raw, arms):
         rows.append(metrics)
         print(json.dumps({k: metrics[k] for k in ('arm', 'statuses', 'controllers',
                'reported_joint_state_rates_hz', 'max_logged_overrun_loop_ms')}))
-    (raw/'application'/'arms.json').write_text(json.dumps(rows, indent=2)+'\n')
+    (raw/'application'/label/'arms.json').write_text(json.dumps(rows, indent=2)+'\n')
     return rows
 
 
@@ -419,6 +415,7 @@ def main():
     parser.add_argument('--raw', type=Path, required=True)
     parser.add_argument('--boots', type=int, default=1)
     parser.add_argument('--arms', default='machine-off,process-on')
+    parser.add_argument('--label', help='the run folder; default is the UTC time')
     parser.add_argument('phase', nargs='?', default='run',
                         choices=('codegen', 'run', 'summarize', 'application'))
     args = parser.parse_args()
@@ -429,7 +426,7 @@ def main():
         codegen(tree, raw, arms)
         return
     if args.phase == 'application':
-        application(tree, raw, arms)
+        application(tree, raw, arms, args.label)
         return
     if args.phase == 'summarize':
         for arm in summarize(raw):
