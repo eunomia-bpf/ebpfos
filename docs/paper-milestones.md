@@ -96,7 +96,11 @@ For each milestone, when reached:
     both arms publishing the same four components at identical tiers; image
     pair pinned in that run's `inputs.json` (`native.bzImage` 5,018,624 B /
     `1794919156527520609`, `aot.bzImage` 6,554,624 B /
-    `1794934863017505248`).
+    `1794934863017505248`). That AOT file is the 17:01 relink; the tree's
+    `aot.bzImage` was replaced at 17:46:12 (mtime_ns `1794937572386201810`,
+    same byte count) after 1446 ended at 17:35:12, so the run measured the
+    17:01 file. A reader comparing against the tree today will find the newer
+    file and should not read these numbers against it.
   - Correctness corpora on the four-component pair, both recomputed from their
     CSVs by CORE 2026-11-17: LTP job 717,
     `raw/components/scoped-cases-four-20261113/scope-correctness.csv`, **2,996
