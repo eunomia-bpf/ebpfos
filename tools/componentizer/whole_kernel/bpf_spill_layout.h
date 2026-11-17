@@ -60,8 +60,10 @@ struct NaturalSpillAlignment : MachineFunctionPass {
     if(replaced && !instruction.memoperands_empty()) {
      SmallVector<MachineMemOperand *,2> memory;
      for(auto *access:instruction.memoperands())
-      memory.push_back(function.getMachineMemOperand(access,
-          MachinePointerInfo::getFixedStack(function,replacement),access->getSize()));
+      memory.push_back(function.getMachineMemOperand(
+          MachinePointerInfo::getFixedStack(function,replacement),access->getFlags(),
+          access->getSize(),Align(4),access->getAAInfo(),access->getRanges(),
+          access->getSyncScopeID(),access->getSuccessOrdering(),access->getFailureOrdering()));
      instruction.setMemRefs(function,memory);
     }
    }
