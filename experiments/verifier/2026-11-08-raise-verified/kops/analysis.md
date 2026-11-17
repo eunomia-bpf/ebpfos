@@ -5553,3 +5553,18 @@ The reader had ignored --jobs=16 whenever inventory mode was set. Removing
 that exclusion uses its existing fork/shard implementation; the existing
 inventory fixture now requests two workers. A parallel product inventory
 must retain the actual projection before the focused guest class proceeds.
+
+Parallel inventory935 produced16 manifests containing exactly the same31,690
+function inventory rows as the serial inventory. The real all-caller pointer
+projection for add_tracer_options remains present with both missing slots
+recovered. The other six current register entries remain unresolved at this
+source step. Tools took55s and inventory25s; actual14GiB budget and
+2382021632-byte PSS. These are source-analysis controls, not verifier verdicts.
+
+VERIFIED started full census934 while this read-only inventory ran. Its
+Native/package pipeline owns the current base and prepared inputs. No second
+Source or prepared writer is submitted beside it. Once its actual source
+refresh and guest rows exist, the seven-entry cohort will be collected from
+that common run; a focused reprepare is needed only if that run omitted the
+new source projections. The latest actual seven normal-load labels remain
+trusted until a new guest result establishes otherwise.
