@@ -289,7 +289,9 @@ def pressure_cohort(units, entries, codegen, out, allocator_variants=False, cont
         command = [str(codegen), '--source-invariants',
                    '--type-btf='+str(contract_btf if variant=='declared-registers' else
                                      units.parent/'inputs/native.vmlinux'),
-                   '--llvm-option=--print-before='+allocator_pass,
+                   *(('--llvm-option=--print-before-all',
+                      '--llvm-option=--filter-print-funcs='+row['function']) if variant=='pbqp'
+                     else ('--llvm-option=--print-before='+allocator_pass,)),
                    '--llvm-option=--print-after=virtregrewriter',
                    *('--llvm-option='+option for option in variants[variant]),
                    '/dev/stdin' if data is not None else str(source),
