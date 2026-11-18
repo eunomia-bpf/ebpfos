@@ -38,10 +38,23 @@ what was measured.
   rounds of pointer-chasing writes across 256 pre-mapped 16 KiB blocks as its
   throughput reading. The value reported therefore comes from the body the
   process ran, not from the workload.
-- Why not `init_on_alloc`: measured first and set aside for this arm. An
-  anonymous mapping carries `__GFP_ZERO`, so a block arrives zeroed whether
-  or not the knob is on; over 20,000 rounds both arms read zero on every
-  round. The knob cannot be read from that workload.
+- `init_on_alloc`, the throughput arm: measured with `throughput.py` on
+  PostgreSQL writing tmpfs page cache, three boots per arm, each boot a
+  complete 30 s client window (`seconds` equals `asked` in every row). The
+  machine arm (`init_on_alloc` off for everyone, nothing bound) reads
+  1233.60 tps, interval 1206.61-1335.57. The bound arm, where the
+  `--constant-global=init_on_alloc:1` body is published for the server's
+  process tree only, reads 1279.82 tps, interval 1209.62-1296.77. All three
+  bound boots' receipts say `publication_attempted true`, `linked_entries 1`,
+  one trusted body loaded and restored, so the rule bound in every boot. The
+  bound arm is not slower here, at 1.038x the machine arm's median with the
+  intervals overlapping: the second zeroing pass the knob adds to every
+  tmpfs folio does not surface above this workload's run-to-run spread.
+- An earlier attempt to read the same knob from anonymous mappings found
+  nothing: such a fault carries `__GFP_ZERO`, so the block arrives zeroed
+  whether or not the knob is on, and over 20,000 rounds both arms read zero
+  every round. Writing tmpfs page cache is the path where the knob is both
+  reachable and observable, which is why the arm runs PostgreSQL.
 
 ## Arms
 
@@ -368,6 +381,12 @@ same dataflow under a rule fails two ways that the case did not introduce.
 
 Measured: the configuration claim, both binding forms (process tree and
 cgroup), 7 boots per arm over four arms, receipts in the results table above.
+
+Measured: the throughput claim for `init_on_alloc`, 3 boots per arm on the
+frozen image (`a9fb3c7c94`): machine 1233.60 tps (1206.61-1335.57), bound
+1279.82 tps (1209.62-1296.77), every boot a complete 30 s window, the bound
+arm's receipts all `linked_entries 1`. Raw:
+`/workspaces/store/trees/edit-loop-native/raw/case1/20261118/throughput-run`.
 
 Measured: the application integration. All three arms run the full ROS 2
 dataflow on one loader build, every startup status 0, both controllers
