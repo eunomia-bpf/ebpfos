@@ -17,7 +17,8 @@ namespace component_link {
 // Recover an actual promoted pointer value from caller debug bindings and
 // exact source field loads. This describes an existing SSA argument; it adds
 // neither executable operations nor pointer authority. Values without source
-// bindings, ambiguous objects, unions and padding supply no description.
+// bindings, ambiguous objects, disagreeing union views and padding supply no
+// description.
 class PointerSourceDescriptions {
   llvm::Module &module;
   llvm::DenseMap<llvm::Function *, llvm::DenseMap<llvm::Value *, llvm::DIType *>> objects;
@@ -233,6 +234,25 @@ class PointerSourceDescriptions {
       if (!bits || offset % bits + 64 > bits) return nullptr;
       for (uint64_t stride : strides) if (stride % bits) return nullptr;
       return pointerField(element, offset % bits, {}, seen);
+    }
+    if (record->getTag() == dwarf::DW_TAG_union_type) {
+      // Const and mutable views of one embedded record can share a union.
+      // Describe a pointer slot only when every possible view supplies the
+      // same source pointer type there. No active-member choice is inferred.
+      DIType *result = nullptr;
+      for (DINode *node : record->getElements()) {
+        auto *member = dyn_cast<DIDerivedType>(node);
+        if (!member || member->getTag() != dwarf::DW_TAG_member) continue;
+        uint64_t start = member->getOffsetInBits(), bits = member->getSizeInBits();
+        if (member->isBitField() || hasSourceTypeQualifiers(member->getAnnotations()) ||
+            offset < start || offset - start > bits || 64 > bits - (offset - start)) return nullptr;
+        SmallPtrSet<DIType *, 8> branch;
+        branch.insert(seen.begin(), seen.end());
+        auto *next = pointerField(member->getBaseType(), offset - start, strides, branch);
+        if (!next || (result && !same(result, next))) return nullptr;
+        result = next;
+      }
+      return result;
     }
     if (record->getTag() != dwarf::DW_TAG_structure_type && record->getTag() != dwarf::DW_TAG_class_type)
       return nullptr;

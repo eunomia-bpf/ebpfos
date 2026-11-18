@@ -124,12 +124,12 @@ static void nativeSRetParameterABI() {
 static void promotedIncomingParameterABI() {
   for (unsigned mode : {0U, 1U, 2U, 3U, 4U, 5U, 6U, 7U, 8U, 9U,
                         10U, 11U, 12U, 13U, 14U, 15U, 16U, 17U, 18U,
-                        19U, 20U, 21U, 22U, 23U}) {
+                        19U, 20U, 21U, 22U, 23U, 24U, 25U}) {
     bool unknown = mode == 4;
     bool layoutOnly = mode == 0 || mode == 1 || mode >= 4;
     bool expected = layoutOnly && !unknown && mode != 6 && mode != 7 && mode != 8 && mode != 9 &&
         mode != 11 && mode != 12 && mode != 16 && mode != 17 &&
-        mode != 21 && mode != 22 && mode != 23;
+        mode != 21 && mode != 22 && mode != 23 && mode != 25;
     LLVMContext context; Module module("incoming-parameter-abi", context);
     module.setTargetTriple("x86_64-unknown-linux-gnu");
     module.setDataLayout("e-p:64:64-i64:64-n32:64");
@@ -222,7 +222,7 @@ static void promotedIncomingParameterABI() {
             DILocation::get(context, 2, 0, callerScope), call);
       }
     }
-    if (mode >= 10) {
+    if (mode >= 10 && mode < 24) {
       // An inline helper sees the address of the first pointer member,
       // while the caller retains the complete allocated record's C type.
       auto *viewType = mode == 14 ? recordPointer :
@@ -253,6 +253,24 @@ static void promotedIncomingParameterABI() {
         debug.insertDbgValueIntrinsic(object, allocated, debug.createExpression(), objectLocation, a);
       }
       if (!aliasFirst) inlineView();
+    }
+    if (mode >= 24) {
+      auto *otherFirst = debug.createMemberType(file, "first", file, 1, 64, 64, 0,
+          DINode::FlagZero, secondType);
+      DIType *other = debug.createQualifiedType(dwarf::DW_TAG_const_type, record);
+      if (mode == 25)
+        other = debug.createStructType(file, "different", file, 1, 128, 64, DINode::FlagZero,
+            nullptr, debug.getOrCreateArray({otherFirst, secondMember}));
+      auto *plainView = debug.createMemberType(file, "plain", file, 1, 128, 64, 0,
+          DINode::FlagZero, record);
+      auto *otherView = debug.createMemberType(file, "other", file, 1, 128, 64, 0,
+          DINode::FlagZero, other);
+      auto *views = debug.createUnionType(file, "views", file, 1, 128, 64,
+          DINode::FlagZero, debug.getOrCreateArray({plainView, otherView}));
+      auto *allocated = debug.createAutoVariable(callerScope, "union_object", file, 2,
+          debug.createPointerType(views, 64));
+      debug.insertDbgValueIntrinsic(object, allocated, debug.createExpression(),
+          DILocation::get(context, 2, 0, callerScope), a);
     }
     debug.finalize(); assert(!verifyModule(module, &errs()));
     SmallPtrSet<DIType *, 8> fields;
