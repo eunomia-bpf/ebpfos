@@ -269,8 +269,15 @@ def main():
         record('application_restart', 'pass' if continuing == len(run) else 'fail',
                '%d of %d phases kept the same processes' % (continuing, len(run)))
         leaked = sum(1 for row in run if int(row.get('other_task_executions') or 0) > 0)
+        # The column is built from a witness field that only exists when the
+        # observer's context carries `expected_task`; no `scoped.py` run
+        # supplies it, so the sum is 0 and `leaked == 0` cannot fail here
+        # (CORE, 2026-11-18). Say so in the verdict rather than letting
+        # "0 of 16" read as a measurement.
         record('global_change', 'pass' if leaked == 0 else 'fail',
-               '%d of %d phases executed in the other cgroup' % (leaked, len(run)))
+               '%d of %d phases executed in the other cgroup (the column never '
+               'carries a verdict on this harness; see the analysis)'
+               % (leaked, len(run)))
         # What the hardware breakpoint saw, kept as its own record: whether a
         # published body ran at all is a different question from whether the
         # deferred work completed, and the run answers both.
@@ -319,8 +326,9 @@ def main():
                        row['shared_object_read_across_cgroups'] == 'True' and
                        (row.get('shared_object_receiver_status') in ('0', '')))
             record('shared_object_crosses', 'pass' if done == len(crossing) else 'fail',
-                   '%d of %d phases read one descriptor across the two cgroups '
-                   '(SCM_RIGHTS, reader in the other scope)' % (done, len(crossing)))
+                   '%d of %d phases read one descriptor across a process boundary '
+                   '(SCM_RIGHTS; the child target is hardcoded to `right`, so the '
+                   'reader is in the other cgroup on the `left` phases only)' % (done, len(crossing)))
 
     if args.run and (args.run / 'scoped.csv').is_file():
         timed = [row for row in run if row.get('deferred_crossed_switch') in ('True', 'False')]
