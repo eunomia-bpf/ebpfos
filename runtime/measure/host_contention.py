@@ -10,6 +10,49 @@ import time
 from runtime.measure.native_trace import trace_lossless
 
 
+def cohort_table(cohorts, output):
+    """Export retained arm observations without changing timings or filtering arms."""
+    import csv
+    from concurrent.futures import ThreadPoolExecutor
+
+    def one(item):
+        cohort, path = item
+        arm = path.parent
+        metrics = json.loads(path.read_text())
+        samples = [json.loads(line) for line in
+                   (arm/'host-contention.jsonl').read_text().splitlines()]
+        guest = metrics.get('guest_cpu_counters') or {}
+        aggregate = guest.get('cpu') or {}
+        inputs = json.loads((arm/'inputs.json').read_text())
+        queues = sorted({json.dumps(row['running_queue_jobs'], sort_keys=True)
+                         for row in samples if 'running_queue_jobs' in row})
+        return dict(cohort=str(cohort), arm=str(arm.relative_to(cohort)),
+            host_samples=metrics.get('host_samples'),
+            host_window_seconds=metrics.get('host_window_seconds'),
+            host_load1_max=metrics.get('host_load1_max'),
+            host_vcpu_runqueue_wait_ms=metrics.get('host_vcpu_runqueue_wait_ms'),
+            guest_steal_ticks=aggregate.get('steal_ticks'),
+            guest_steal_fraction=aggregate.get('steal_fraction'),
+            guest_cpu_counters=json.dumps(guest, sort_keys=True),
+            pinning=(arm/'pinning.json').read_text().strip(),
+            host_vcpu_scheduler_deltas=json.dumps(metrics.get('host_vcpu_scheduler_deltas')),
+            running_queue_observations=json.dumps(queues),
+            visible_process_samples=sum('visible_processes' in row for row in samples),
+            input_artifacts=json.dumps(inputs['artifacts']), raw=str(arm))
+
+    paths = [(cohort, path) for cohort in cohorts
+             for path in sorted(cohort.rglob('contention.json'))]
+    with ThreadPoolExecutor(max_workers=os.cpu_count()) as workers:
+        rows = list(workers.map(one, paths))
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with output.open('w', newline='') as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]) if rows else
+                               ['cohort', 'arm', 'raw'], lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(rows)
+    return len(rows)
+
+
 def host_snapshot(pinned, include_processes=False):
     """Observe visible host scheduling without reading argv or environments."""
     result = dict(wall_ns=time.time_ns(), monotonic_ns=time.monotonic_ns(),
@@ -465,4 +508,14 @@ def uart_clock_brackets(output, family, uart, statistics):
         rows.append(bracket)
     return dict(observations=rows,
         scope='local host-minus-guest offset at the first UART byte; no constant-offset, drift, interpolation or latency-subtraction claim')
+
+
+if __name__ == '__main__':
+    import argparse
+    parser = argparse.ArgumentParser(description='Export retained per-arm contention observations')
+    parser.add_argument('--cohort', type=Path, action='append', required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    print(json.dumps(dict(rows=cohort_table(args.cohort, args.output),
+                          output=str(args.output), scope='retained observations; no timing correction or outlier exclusion')))
 

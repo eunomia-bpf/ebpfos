@@ -219,6 +219,10 @@ perf-pairs:
 	$(PYTHON) experiments/perf/attribution/pairs.py --tree $(T) --run $(PERF_RUN)-fork --pairs 10 --cpus 0-3 $(if $(PERF_PIN_VCPUS),--pin-vcpus,)
 	$(PYTHON) experiments/perf/attribution/syscalls.py --tree $(T) --run $(PERF_RUN)-syscalls --cycles 10 --cpus 0-3 $(if $(PERF_PIN_VCPUS),--pin-vcpus,)
 
+.PHONY: perf-paired-contention
+perf-paired-contention:
+	$(PYTHON) -m runtime.measure.host_contention --cohort $(T)/raw/attribution/$(PERF_RUN)-fork --cohort $(T)/raw/attribution/$(PERF_RUN)-syscalls --output $(T)/raw/attribution/$(PERF_RUN)/paired-contention.csv
+
 .PHONY: perf-syscall-contention-control
 perf-syscall-contention-control:
 	$(PYTHON) experiments/perf/attribution/syscalls.py --tree $(T) --run $(PERF_RUN)-syscalls --cycles 1 --cpus 0-3 --pin-vcpus
