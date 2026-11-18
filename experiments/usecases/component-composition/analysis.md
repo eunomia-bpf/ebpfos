@@ -7909,3 +7909,51 @@ errors on a proved function are admitted. Stated as measured; which way to
 close it (a verifier rule for typed pointer dereferences on the value-entry
 path, or a variant that reads through a pointer the verifier tracks more
 loosely) is a design decision for the operator, not for this file.
+
+### The `alloc_pid` memory error, run on the frozen image (job 1516)
+
+Built a pair for the variant that actually over-reads: `pid_max[ns->level - i
++ 1]` on `int pid_max[MAX_PID_NS_LEVEL + 1]` (`case2-memerr-allocpid`,
+`case2-logic-allocpid`; pair files written beside the case2 ones with the same
+shape). Run with `--verified-only` on the freeze image.
+
+| variant | left | right |
+|---|---|---|
+| `memerr` (alloc_pid) | `loader_rc 1`, `refused 1`, `refusal_error -2`, linked 0, same processes | `loader_rc 1`, linked 0, same processes |
+| `logic` (alloc_pid) | same: `refused 1`, `-2`, linked 0 | same: `loader_rc 1`, linked 0 |
+
+**Both sides fail, and the errno is not the verifier's.** The loader's own
+stderr names the cause on every phase:
+
+```
+object-0.o: no legacy compiler stack size for alloc_pid; kernel checks BTF frames
+libbpf: prog 'alloc_pid': BPF program load failed: -ENOENT
+verified refusal	alloc_pid	-2
+ldimm64 failed to find the address for kernel symbol 'alloc_pid.__key'.
+```
+
+So the last line is the operative one: the body carries a ksymbol
+`alloc_pid.__key` (the `__wait_queue_head` lock-class key) that
+`raw/native-symbols.log` does not contain (it has `alloc_pid`, and 0 `__key`
+entries), so `relocate_koperations` cannot resolve it and the load fails with
+`-ENOENT` before any verifier verdict. The **right** side fails the same way
+and is not marked `refused` (the flag is on the left only), which is how the
+run itself shows that this is a loading error and not the scope's decision.
+
+Two consequences, stated rather than smoothed over:
+
+1. `alloc_pid` cannot be the variant that demonstrates the claim. Its
+   component is `trusted` in the image anyway (`R6 invalid mem access
+   'trusted_ptr_or_null_'`, 4 insns), so a refusal there could not be
+   separated from the image's own verdict — and in this run there is no
+   verifier verdict at all.
+2. The reason `-ENOENT` reproduced despite `frames-0.tsv` holding
+   `alloc_pid 336` is that frames are read only for an entry whose tier is
+   `trusted` (`image_link.c:795-800`), while an `auto` candidate is
+   `automatic` and stays `verified`; so the frame table is never consulted
+   here. The message is about the legacy sizes, but the failure is the
+   unresolved ksymbol.
+
+The measurement that answers the claim therefore remains `scalar` on
+`filemap_get_entry`: a value-entry dereference, admitted, on a function the
+image proves.
