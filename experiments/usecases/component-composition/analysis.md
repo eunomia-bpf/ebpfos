@@ -3170,7 +3170,7 @@ correction of 2026-11-17: that pass is vacuous on every run produced by
 `scoped.py`. `other_task_executions` is `sum(hardware_hit and
 task_matches_application is False)` (`scoped.py:460`), and the observer writes
 `task_matches_application` only when its context has `expected_task`
-(`tools/kvm_guest/observation.py:145`). `scoped.py:811` sets only
+(`tools/kvm_guest/observation.py:145`). `scoped.py:817-819` sets only
 `percpu_offset` and `comm_offset`; the one marker that would supply
 `expected_task` (`COMPOSE_TASK_CONTEXT`) is emitted by `run.py:101` and is
 neither written into any script `scoped.py` generates nor parsed by its serial

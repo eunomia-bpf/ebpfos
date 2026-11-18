@@ -330,7 +330,7 @@ For each milestone, when reached:
       `task_matches_application` (`scoped.py:460`), which the observer writes
       only when its context carries `expected_task`
       (`tools/kvm_guest/observation.py:145`). Two things keep it out of
-      context on this path: `scoped.py:811` sets only `percpu_offset` and
+      context on this path: `scoped.py:817-819` sets only `percpu_offset` and
       `comm_offset`, and the marker that would supply it
       (`COMPOSE_TASK_CONTEXT`, emitted by `run.py:101`) is not in any script
       `scoped.py` generates, nor parsed by `scoped.py`'s serial handler
