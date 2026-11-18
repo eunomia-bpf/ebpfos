@@ -151,7 +151,9 @@ For each milestone, when reached:
     seven (`composed.csv` `ratio`: `read` 1.0005, `file-write` 1.0007,
     `write` 1.0011, `file-stat` 1.0013, `getpid` 1.0015, `pipe` 1.0020,
     `mmap` 1.0022), so the two cohorts agree on the conclusion and differ by
-    up to 0.0007 on a mode; quote whichever run is named, not both.
+    at most 0.0015 on a mode (`getpid`, 1.0000 vs 1.0015; `write` 1.0011,
+    `pipe` and `file-write` 0.0007, the rest 0.0003); quote whichever run is
+    named, not both.
     These are two different questions and their numbers are not
     interchangeable: **1446/1443 measure the four bodies published against
     nothing published on the same image** (hence ~1.00), while
