@@ -1910,3 +1910,11 @@ on the image that holds it.
 Evidence and the dry-run trace:
 `experiments/verifier/2026-11-08-raise-verified/verifier-only-census-20261118.md`.
 Census 955 died on the current behaviour, not on a verdict: see the same file.
+
+CORE 2026-11-18 18:28 UTC: **the frozen isolation image is built and booted, and both runs are queued on it.**
+Image: `inputs/aot.bzImage` 6,562,816 B, 2026-11-18T17:15:35, job 1495 (`boot rc=0`, pipeline `7a0b9ce85b`, kernel `7538567c23`). CONFIGS: every isolation number from now on comes from this file.
+- **1503** — M10 headline run (`four-scoped-20261118b`, `scoped.py --rounds 2 --witness`, pair `pair-four-refresh-20261116`).
+- **1504** — case study 2's five injected variants (`memerr`, `scalar`, `frame-overrun`, `uninit-slot`, `logic`) under `--verified-only`, `--rounds 1`, queued `--after 1503`.
+Two changes landed for them, both runtime/measurement only (no kernel, no compiler, no unit):
+- `e42bc12a46` — the agent's scope publishes only verified versions. `image-link --verified-only` stops the trusted retry, so a version the verifier refuses is refused for that scope: no body, the verifier's errno in the receipt (`"tier":"refused"`, `refusal_error`), siblings still publish, and a batch with nothing left exits with that errno. `scoped.py` passes the flag to the changed side only.
+- `f2c33d25d8` — the mid-operation switch decided from the record, as the coordinator asked: the loader prints `control_at_ns` for publish and detach, the probe prints its own entry/exit instants for the blocked read and the deferred write, and `scoped.py` records `in_flight_at_publication`, `in_flight_operation` and the program id the witness recorded for that interval. `deferred_crossed_switch` stays as it was; this is the deciding column.
