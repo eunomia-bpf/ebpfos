@@ -7182,6 +7182,16 @@ own `pub-<n>.json` receipts: the eight guest exports under
 itself keeps only the aggregated CSVs, which is why the receipts are cited
 here by path.
 
+Every figure below is a **median of the per-pair values**, taken
+independently per column (`composed_pairs.py:126`), so the columns do not
+divide into each other: `composed/Native` is a median of
+`aot_published/native_control`, `image cost` a median of
+`aot_control/native_control`, and the two `_ns` columns medians of the raw
+times. Dividing one column by another gives a different statistic, and on
+`kv` the two forms are 0.014 apart (`image cost` 1.0458 against
+`aot_ns/native_ns` 1.060) — which is why nothing here is recomputed from
+the `_ns` columns (CORE, 2026-11-18).
+
 | mode | composed/Native | cv | publication cost in AOT | cv | image cost | cv |
 |---|---:|---:|---:|---:|---:|---:|
 | getpid | 1.0380 | 0.006 | **1.0000** | 0.000 | 1.0380 | 0.006 |
