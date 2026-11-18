@@ -199,6 +199,40 @@ def answered(folder, lines):
     return {line.split('\t')[2] for line in lines} <= names
 
 
+def carried(folder):
+    """How many objects this guest loaded before it stopped.
+
+    `image-link` prints `loaded <name>` after each object it finishes, so a
+    guest the kernel killed carried exactly the objects it printed. That count
+    is the one measurement of what this image costs in this guest, and it is
+    what `isolate_parts` cuts the next piece to.
+    """
+    try:
+        out = gzip.decompress((folder/'run/link.out.gz').read_bytes()).decode('utf-8', 'replace')
+    except OSError:
+        return 0
+    return sum(1 for line in out.splitlines() if line.startswith('loaded\t'))
+
+
+def isolate_parts(lines, capacity):
+    """Cut a piece the guest could not carry into parts it can.
+
+    A killed guest carried `capacity` objects and died on the next one, so a
+    piece of at most that many objects fits. `ceil(n/capacity)` consecutive
+    parts is the widest cut the evidence supports.
+
+    The earlier splitter removed one object per level: a piece of 133 became
+    132 whole plus the killer alone, so the level count grew with the piece
+    and the aot arm published 25 of 322 pieces in five hours (2026-11-18).
+    """
+    capacity = max(1, int(capacity))
+    count = -(-len(lines) // capacity)
+    if count <= 1:
+        return [lines]
+    size = -(-len(lines) // count)
+    return [lines[start:start+size] for start in range(0, len(lines), size)]
+
+
 def isolate_levels(pool, attempt, pending):
     """Hand each level of isolation pieces to the pool at once.
 
@@ -437,23 +471,24 @@ def main():
             if len(lines) == 1 or args.no_isolate:
                 failed.append('%s %s: %s: transaction failed' % (arm, label, lines[0].split('\t')[2]))
                 return
-            # The killed loader names the object it was loading when it died,
-            # so that object holds the definition that consumed the guest.
-            # Retrying the piece without it answers every other definition in
-            # one guest rather than walking down log2 levels: a 920-entry piece
-            # died at load 15 (/var/tmp/tune1) and a 460-entry half died too.
-            killer = loading_object(raw/arm/label)
-            parts = []
-            if killer:
-                killer_lines = [line for line in lines if line.split('\t')[0] == killer]
-                rest = [line for line in lines if line.split('\t')[0] != killer]
-                parts = [(rest, 'rest'), (killer_lines, 'killer')]
-            if not killer:
-                # Nothing names the killer (a guest that never printed): halve
-                # it, which loses nothing but time.
-                middle = len(lines) // 2
-                parts = [(lines[:middle], 'a'), (lines[middle:], 'b')]
-            for part, suffix in parts:
+            # The guest's own count of what it carried is the capacity it has
+            # for this image, so cut the piece into parts of that many objects.
+            # Removing only the object it died on left a piece of 133 as 132
+            # whole plus the killer alone, one level per object; a 920-entry
+            # piece died at load 15 (/var/tmp/tune1) for the same reason.
+            capacity = carried(raw/arm/label)
+            parts = isolate_parts(lines, capacity or max(1, len(lines)//2))
+            if len(parts) == 1 and len(lines) > 1:
+                # A piece already at the guest's capacity still died, so the
+                # count is an overestimate (a heavier object came later) and
+                # halving is the only cut left. Every level must shrink, or a
+                # piece that fits the count would recurse on itself forever.
+                parts = [lines[:len(lines)//2], lines[len(lines)//2:]]
+            for index, part in enumerate(parts):
+                # Suffixes must not prefix one another: join_arms takes a leaf
+                # to be a folder no other folder starts with, so `part1` would
+                # hide `part10`.
+                suffix = 'rest' if index == 0 else 'part%02d' % index
                 names = {name for line in part for name in (line.split('\t')[0], line.split('\t')[4])}
                 pending.add((arm, label+'-'+suffix, tuple(part),
                              tuple(sorted((n, p) for n, p in files.items() if n in names))))

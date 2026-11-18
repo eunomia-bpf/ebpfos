@@ -1254,8 +1254,7 @@ class Measurement(unittest.TestCase):
     def test_the_object_the_killed_loader_named_is_retried_alone(self):
         # The loader prints `loading <object>` before each object and writes its
         # receipt once, at the end; a guest killed mid-load leaves that line as
-        # the only record of where it died. Retrying the piece without that
-        # object answers every other definition in one guest instead of log2.
+        # the only record of where it died.
         from experiments.measure.live_transaction import loading_object
         with tempfile.TemporaryDirectory() as directory:
             folder = Path(directory)/'piece'
@@ -1267,6 +1266,36 @@ class Measurement(unittest.TestCase):
             self.assertEqual(loading_object(folder), 'object-0_7140.o')
             (folder/'run/link.out.gz').write_bytes(gzip.compress(b'no objects\n'))
             self.assertIsNone(loading_object(folder))
+
+    def test_a_killed_piece_is_cut_to_the_objects_the_guest_carried(self):
+        """The isolation level shrinks by the guest's capacity, not by one.
+
+        A 6 GiB guest carried a median of 20 objects and as many as 51 in the
+        2026-11-18 run. Removing only the object the loader died on turned a
+        133-object piece into 132 whole plus the killer alone, so the piece
+        needed one level per object: 25 of 322 pieces published in five hours.
+        """
+        from experiments.measure.live_transaction import carried, isolate_parts
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)/'piece'
+            (folder/'run').mkdir(parents=True)
+            self.assertEqual(carried(folder), 0)  # no output: no evidence
+            (folder/'run/link.out.gz').write_bytes(gzip.compress(
+                b'loading\tobject-0_1.o\nloaded\ta\tverified\t1\t2\n'
+                b'loading\tobject-0_2.o\nloaded\tb\tverified\t3\t4\n'
+                b'loading\tobject-0_3.o\n'))
+            self.assertEqual(carried(folder), 2)
+        lines = ['object-0_%d.o\tf%d\tf%d\tverified\t-' % (i, i, i) for i in range(133)]
+        parts = isolate_parts(lines, 38)
+        # ceil(133/38) = 4 parts, cut evenly: the same number of levels, and
+        # no tiny last part left to carry the heavy object alone.
+        self.assertEqual([len(part) for part in parts], [34, 34, 34, 31])
+        self.assertEqual(sum(parts, []), lines)  # every entry once, in order
+        # A part that fits the count stays whole. An unknown count (0) is one
+        # object, which still shrinks; a count of the whole piece fits it.
+        self.assertEqual(isolate_parts(lines, 200), [lines])
+        self.assertEqual(len(isolate_parts(lines, 0)), 133)
+        self.assertEqual(isolate_parts(lines, 133), [lines])
 
 
 
