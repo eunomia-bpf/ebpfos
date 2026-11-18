@@ -1,6 +1,6 @@
-# Component composition (M10) — current state, 2026-11-18 21:36 UTC
+# Component composition (M10) — current state, 2026-11-18 23:27 UTC
 
-Short status beside `analysis.md` (425 KB, appended to and never rewritten).
+Short status beside `analysis.md` (437 KB, appended to and never rewritten).
 Read this first; the long file carries the measurements and their derivations.
 
 ## Where the experiment stands
@@ -31,19 +31,30 @@ Read this first; the long file carries the measurements and their derivations.
   unknowns are the new `temporal_version_consistency` (1473 predates the
   publication instants and the timer's stamps) and `cells_read_full_file`
   without `--cells`.
-- **Queued on the freeze image**: job **1503** re-runs the 16-phase half
-  (`four-scoped-20261118b`) with the mid-operation check below, and job
-  **1509** runs case study 2's five injected variants with the flag below
-  (resubmitted for 1504, whose `--run` was a literal, so all five variants
-  would have written one directory: now `case2-v-<variant>-20261118`).
-  Their readings replace 1473's for the freeze; until they land, the numbers
-  above belong to the 23:40:55 image.
+- **Both readings landed on the freeze image** (jobs 1503 and 1509, and each
+  run's own `images.json` names `inputs/aot.bzImage` 6,562,816 B,
+  2026-11-18T17:15:35, so they belong to the isolated image):
+  - **1503** (`four-scoped-20261118b`, 16 phases): `loader_rc 0`,
+    `linked/restored 1/1`, `refused 0`, same processes, and
+    **`in_flight_at_publication True` with `bodies_recorded 1` and
+    `in_flight_body_matches_phase True` in 16 of 16**. Tiers as 1473's:
+    `filemap_get_entry`, `inet_hash_connect` verified; `alloc_pid`,
+    `loop_add` trusted. `judge.py --cells`: **0 failed / 1 unknown / 8
+    passed**, the unknown being `verified_scope_refusal` (this pair has no
+    refused body).
+  - **1509** (five variants, flag on): `frame-overrun` **refused**
+    (`loader_rc 1`, `refused 1`, `refusal_error -13`, `linked 0`, same
+    processes) while the image's own body published with status 0 and one
+    entry linked in the same boot; `memerr`, `scalar`, `uninit-slot`, `logic`
+    were **admitted**, so the flag changed one outcome in five.
 
 ## What is open
 
 1. **Only-verified publication for the agent's scope** (case study 2, the
-   approved text "普通用户提交的版本只接受已验证层") — **landed**, waiting for
-   its guest run. The publication path used to retry a refused version through
+   approved text "普通用户提交的版本只接受已验证层") — **landed and measured**
+   (job 1509: `refused 1`, `refusal_error -13`, `loader_rc 1`, `linked 0`,
+   same processes, image body unaffected; `judge.py`'s
+   `verified_scope_refusal` passes). The publication path used to retry a refused version through
    the trusted tier (`runtime/link/image_link.c`, `load_object`'s retry) and
    publish it, so a verifier-rejected body still served its scope: job 1353's
    frame-overrun body (8,784 B over the 8 KiB grant, `-13`) published as
@@ -61,13 +72,16 @@ Read this first; the long file carries the measurements and their derivations.
    observation.
 2. **The five-injected-variant run** (memerr, scalar, frame-overrun,
    uninit-slot, logic) on the frozen image, with the flag on: 1343/1348/1344
-   published verified before; 1353 must now be refused for its scope. Job
-   1509, queued behind 1503. The before-table for all five, read from each
+   published verified before; 1353 is now refused for its scope. Job 1509
+   **done**: four admitted, `frame-overrun` refused with -13, exactly as
+   predicted. The before-table for all five, read from each
    run's own `left-c0-0.loader.log`, and what the two variants named as
    memory errors actually do, are in `analysis.md` ("The five injected
    variants, before the verified-only flag").
 3. **The mid-operation check** (M10's temporal version consistency) —
-   **landed**, waiting for its guest run. The loader prints the publication's
+   **landed and measured** (job 1503: **16 of 16 phases** met all three
+   conditions; publication 7.9–17.1 ms, probe entered 21–182 ms before and
+   returned 2.81–2.97 s after it). The loader prints the publication's
    and the detach's absolute instants, and the probe prints its own entry and
    exit for the blocked read and the deferred write; both on the guest's
    CLOCK_MONOTONIC. `scoped.py` records, per phase,
