@@ -7850,3 +7850,13 @@ Two readings that have to be stated with the table:
 Every one of the five runs also passes `temporal_version_consistency` at its
 own size (2 of 2 for the four that publish both sides, 1 of 1 for
 `frame-overrun`, whose left phase published nothing to straddle).
+
+The scope half of the claim is in the same five runs: `other_task_executions`
+is **0** in all ten phases, including `frame-overrun`'s, so no phase's body ran
+on the other application's task; `shared_object_child_joined`,
+`shared_object_descriptor_received` and `shared_object_read_across_cgroups`
+are `True` on every phase that published (and the descriptor's
+`receiver_status` is 0), so the two applications did keep communicating across
+the cgroup boundary while each ran its own version. `methods_executed` reads 1
+per publishing phase and 0 on `frame-overrun`'s refused left phase, which is
+that phase having no published body to run rather than a separate finding.
