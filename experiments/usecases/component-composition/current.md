@@ -24,8 +24,13 @@ long file carries the measurements and their derivations.
     on the same image: seven modes in the 0.9976–1.0182 band with cv ≤ 0.025.
     Its `file-fault` (1.4744, cv 0.255) and `kv` (1.0251, cv 0.162) arms ran
     beside job 1466's live transaction and are that run's own noise.
-- Judge: run-only 0 failed / 1 unknown / 6 passed; with `--cells 00-generic/`
-  0/0/7 (`four-scoped-20261118/judgement{,-cells}/judgement.csv`).
+- Judge on 1473, re-read 2026-11-18 with the criteria as they now stand:
+  run-only **0 failed / 2 unknown / 6 passed**; with `--cells` pointing at
+  `raw/specialization/perfile/perfile-regression4-20261112/00-generic/rows.json`
+  (12 rows, all 1,048,576 B) **0 failed / 1 unknown / 7 passed**. The two
+  unknowns are the new `temporal_version_consistency` (1473 predates the
+  publication instants and the timer's stamps) and `cells_read_full_file`
+  without `--cells`.
 - **Queued on the freeze image**: job **1503** re-runs the 16-phase half
   (`four-scoped-20261118b`) with the mid-operation check below, and job
   **1504** runs case study 2's five injected variants with the flag below.
