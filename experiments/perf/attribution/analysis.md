@@ -1138,6 +1138,34 @@ replacement for published application/process ratios. iov_iter_zero has no
 observations in either arm, supporting deferral of that static-only class.
 Native/image host load maxima are 22.21/22.07 and summed vCPU runqueue waits
 6854.315204/7765.99868 ms; guest steal is zero. All exposure stays recorded.
+For the fuller November 18 cohort the record now carries the per-pair form of
+that exposure, and it is not noise around a constant: in
+`paired-contention-20261118-full-compiler.csv` the ten fork pairs each pair
+one Native arm with one AOT arm, and the AOT arm's summed four-vCPU runqueue
+wait exceeds the Native arm's in **nine of the ten** (median 54.278 s against
+47.298 s). Ranked against the same ten pairs' `ratio` in
+`fork-pairs-20261118-full-compiler.csv`, the difference correlates at
+**Pearson r = 0.762**, and the single pair where the AOT arm waited *less*
+(53.65 s against 57.80 s, −4.15 s) is the single pair where AOT came out
+faster (ratio 0.9743; every other pair is 1.12–1.28). So the fork ratio is
+partly an exposure difference between the arms, which is why a cross-cohort
+compiler attribution is not supported from it — the same conclusion the scope
+line states, now with the number behind it. Both computed from the two CSVs
+by CORE 2026-11-18.
+`exec` needs the same care read the other way round: its ten ratios in
+`syscall-pairs-20261118-full-compiler.csv` are bimodal, not noisy around one
+value — 1.237, 1.168, 1.216, 1.145 and 1.255 on one side, 0.714, 0.743,
+0.721, 0.772 and 0.982 on the other, with no drift by cycle order (the
+second mode starts at cycle 4 and reappears at 7, 8, 9). That is why the
+`ratio_median` (1.0632) and `ratio_of_medians` (0.9964) disagree by 6.7 %:
+each is one number drawn across two populations. Both arms drift within the
+run (Native 363,840 to 879,929 ns, AOT 449,892 to 785,354), so a `exec`
+figure from this cohort should be quoted as the pair range 0.714-1.255, or
+per mode-state, and not as either median. `mmap` is the one mode where the
+two definitions agree closely (0.9440 against 0.9435) and where AOT is
+faster in seven of ten pairs; it is also the one to re-check, not to lead
+with, since 7 of 10 below 1.0 against this run's spread is still not a claim
+that the compiled body wins on memory mapping.
 The common observer is one implementation, not a second measurement path.
 
 The existing compare_bodies image reader now optionally annotates retained
