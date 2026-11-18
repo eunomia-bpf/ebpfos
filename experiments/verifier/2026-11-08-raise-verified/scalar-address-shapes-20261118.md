@@ -109,24 +109,30 @@ refusal, which is the mark option A prints when it looked for a field and
 found none. The other 876 rows of the 958 have no option-A line at all, so the
 read never reached a field walk: they are the constant-address shape.
 
-Inside the 98 the named types say what the shape is:
+Inside the 98, counted by the row's first `beyond struct` line (a row can
+print several):
 
-| rows | base type at the refusal | reading |
+| rows | base type named first | example |
 |---:|---|---|
-| 64 | `bpf_mprog_entry` at 520..1560, step 8 | an array walked past its struct (`tcx_uninstall`) |
-| 27 | `rb_node` at 0 | `container_of`, so the member pointer is the base |
-| 18 | `virtio_device` at 832 | same as `virtblk`: base type kept across a constant add |
-| 14 | `list_head` at 0 | `container_of` |
-| 12 | `kref` at 0 | `container_of` |
-| 11 | `bpf_prog` at 64, `sock` at 704/832/1472, ... | base type kept across a constant add |
+| 19 | `list_head` | `trace_kprobe_module_callback` at +16, +200 |
+| 17 | `inode` | `trace_event_raw_event_writeback_folio` at -656 |
+| 9 | `kref` | `path_name` at 0 |
+| 9 | `sock` | `ipv4_pktinfo_prepare` at 728 |
+| 5 | `bpf_prog` | `do_jit` at 96 |
+| 5 | `rb_node` | `rt_mutex_adjust_prio_chain` at 88 |
+| 3 | `btf_type` | `btf_array_resolve` at 16 |
+| 2 | `request` | `virtblk_add_req_batch` at 280, 292 |
 
-The two readings inside the 98 are different rules: `container_of` means the
-base pointer *is* the member and the object starts at a negative offset, which
-is the family the negative-offset rule already addresses from the read side;
-an array walk past its struct means the base type is a single element and the
-offset names the next one.
+The readings inside the 98 are not one rule. `enqueue_task_fair` is the
+clearest: its base register is `trusted_ptr_task_struct`, its reads sit at 32,
+40 and 48, and the type the walk used to start is `rb_node` (24 bytes). The
+walk gives up at those offsets while the register still says `task_struct`,
+which has fields there. So these are reads where the
+register's type and the offset describe **different** levels of the same
+object tree - `p->se.group_node` rather than `node` itself.
 
-Neither is relaxed here. Which of them a rule should admit, and with what
-fault guarantee, is the next choice; the 27+14+12 `container_of` rows are the
-cheapest to argue because the object they belong to is the one the -48/-32
-reads in the negative-offset family already reach.
+None of this is relaxed. What a rule should admit, and with what fault
+guarantee, is the next choice. The cheapest to argue is the one where the
+base's *declared* type has a field at the offset the walk was asked about,
+since then the answer already exists in BTF and only the starting point was
+wrong.
