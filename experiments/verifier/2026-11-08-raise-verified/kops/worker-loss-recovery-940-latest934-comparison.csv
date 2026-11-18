@@ -1,0 +1,8 @@
+function,before934,after940,first_diagnostic
+percpu_modalloc,rejected,rejected,R3 !read_ok
+add_tracer_options,incomplete,budget_exceeded,load CPU budget exceeded: 60 seconds
+hash_cands,rejected,rejected,R2 !read_ok
+do_mount_setattr,rejected,rejected,R3 !read_ok
+verify_reserved_gdb,rejected,rejected,R4 !read_ok
+__ext4_sb_bread_gfp,rejected,rejected,R5 !read_ok
+posixtimer_get_target,rejected,rejected,R2 !read_ok

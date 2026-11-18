@@ -1,0 +1,8 @@
+function,normal_load_status,verdict_label,first_diagnostic,measured_native_kernel
+percpu_modalloc,rejected,trusted,R3 !read_ok,9472e7947e7f4f39e1c09e1c165d0ddb8fe6e924
+add_tracer_options,budget_exceeded,trusted,load CPU budget exceeded: 60 seconds,9472e7947e7f4f39e1c09e1c165d0ddb8fe6e924
+hash_cands,rejected,trusted,R2 !read_ok,9472e7947e7f4f39e1c09e1c165d0ddb8fe6e924
+do_mount_setattr,rejected,trusted,R3 !read_ok,9472e7947e7f4f39e1c09e1c165d0ddb8fe6e924
+verify_reserved_gdb,rejected,trusted,R4 !read_ok,9472e7947e7f4f39e1c09e1c165d0ddb8fe6e924
+__ext4_sb_bread_gfp,rejected,trusted,R5 !read_ok,9472e7947e7f4f39e1c09e1c165d0ddb8fe6e924
+posixtimer_get_target,rejected,trusted,R2 !read_ok,9472e7947e7f4f39e1c09e1c165d0ddb8fe6e924

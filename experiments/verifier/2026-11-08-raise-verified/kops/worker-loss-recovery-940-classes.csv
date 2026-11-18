@@ -1,0 +1,3 @@
+status,first_error_class,native_sequence,entry_programs,bodies
+rejected,register_initialization,False,6,10
+budget_exceeded,budget_exceeded,False,1,2

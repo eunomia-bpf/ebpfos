@@ -5593,3 +5593,21 @@ loader settings and the complete historic seven-entry cohort to seek a
 finished verdict for the worker-loss entry; it changes no benchmark budget.
 
 Each collector took2s. Its cohort file records selection-command defaults, not a new guest experiment: the source934 batch command specifies6144MiB, four load workers and60CPU seconds. Those actual guest settings describe the collected rows. The focused recovery retains6144MiB/three workers/60CPU seconds and states the concurrency difference.
+
+Frozen recovery940 completed all seven normal-load outcomes. Six retain their
+register-initialization refusals; add_tracer_options reaches the60CPU-second
+load budget. It is budget_exceeded, neither verified nor rejected. No entry
+is missing, incomplete or infrastructure. All seven labels remain trusted;
+new verified count is zero. The immediate934 comparison records that entry's
+transition from incomplete worker loss to a definite budget stop.
+
+Binding refresh took550s and focused loading132s. Actual13GiB budget and
+3059465216-byte PSS stayed within the limit. Source definitions and compiler
+code were reused; only existing Native bindings/pools were refreshed. Measured
+Native9472e7947 has image5014528bytes/mtime_ns1794961183027164015. Baseline934
+used6f62 and four load workers; recovery uses the frozen three-worker setting,
+so this result does not isolate a single causal resource change. It does
+resolve the prior missing verdict category without increasing its CPU budget.
+No identical recovery is queued. Further work targets an observed source-ABI
+cause in the remaining register class or the existing budget class, retaining
+the frozen measurement definitions and label rules.
