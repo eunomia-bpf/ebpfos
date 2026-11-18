@@ -362,7 +362,8 @@ For each milestone, when reached:
   `timers__*`) and `filemap_get_entry` (`exec__*`, `x86__*`) are covered. The
   LTP corpus's 2,996 rows are the general path check, and the witness runs
   (jobs 695, 714) are what put the network and driver bodies into execution. Two image cohorts were
-  measured (15:23 and 17:01); the publication-cost result agrees across both
-  to within 0.003 on eight modes, so it is not one build's artefact, but the
+  measured (15:23 and 17:01); across them seven of the eight syscall modes
+  stay within 0.006 of each other in every pair (`kv` does not, moving 0.027
+  inside one image alone), so the result is not one build's artefact, but the
   final numbers for the 11-23 freeze are to be rerun from one clean commit by
   the measurement command.

@@ -7270,8 +7270,13 @@ is visible twice.
 **The result holds across two image cohorts, which is what makes it safe to
 quote after the image moves.** Job 1443 measured a different AOT image (the
 15:23 one) with the same `--hold poll` method; comparing its per-mode
-publication cost with my four pairs on the 17:01 image, eight modes agree to
-within 0.003 in every cohort — `read` 1.0005 vs 0.9996–1.0019, `write` 1.0011
+publication cost with my four pairs on the 17:01 image, seven of the eight
+modes stay within 0.006 of 1443's value in every one of those pairs, and `kv`
+does not (it moves 0.027 inside 1446's own four pairs, wider than any cohort
+gap) — the intervals are the four `ratio` values in
+`raw/composed-perf-0{0,1,2,3}-aot/composed.csv` (1446's own per-pair files,
+written 17:30–17:31; the summarised `composed-native-pair-20261117/` keeps
+only the medians): `read` 1.0005 vs 0.9996–1.0019, `write` 1.0011
 vs 0.9983–1.0027, `getpid` 1.0015 vs 0.9983–1.0019, `file-stat` 1.0013 vs
 1.0005–1.0027, `pipe` 1.0020 vs 1.0001–1.0021, `file-write` 1.0007 vs
 0.9980–1.0016, `mmap` 1.0022 vs 0.9983–1.0082, `kv` 1.0272 vs
