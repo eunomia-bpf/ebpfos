@@ -1,0 +1,99 @@
+phase,failure_class,evidence,definitions,examples,raw
+compilation,missing_current_compile_receipt,unrecorded,172,__begin_current_label_crit_section.23295; __do_trace_consume_skb.31355; __do_trace_contention_begin.12330,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,"R2 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",observed,16,__do_trace_contention_begin.12330; __do_trace_contention_begin.5666; __do_trace_contention_begin.5675,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,program of this type cannot use helper bpf_unspec#0,observed,8,__memcg_kmem_charge_page; get_memcg; mem_cgroup_sk_free,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,R1 invalid mem access 'scalar',observed,7,__bpf_offload_dev_match; cpuhp_smt_disable; early_enable_events,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,misaligned access off (0x0; 0xffffffffffffffff)+0 size 4,observed,7,aa_replace_current_label; apparmor_ptrace_traceme; apparmor_sk_free_security,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,R0 invalid mem access 'scalar',observed,5,kmalloc_nolock_noprof; m_next.16993; native_kop_external_identity,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,R1 invalid mem access 'untrusted_ptr_or_null_',observed,5,aa_create_aafs; bpf_prog_offload_info_fill; inet_frag_pull_head,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,scalar pointer offset -9223372036854775808 is not allowed,observed,5,cgroup_iter_seq_stop; cpu_hotplug_disable_offlining; dma_pool_create_node,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,R2 invalid mem access 'scalar',observed,4,__pi_startup_64_load_idt; folio_lruvec_lock; ovl_fh_to_dentry,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,R1 invalid mem access 'mem_or_null',observed,3,__trace_bputs; rht_unlock.13221; skipn_spaces,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,math between percpu_untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed,observed,3,account_guest_time; kmem_cache_prefill_sheaf; perf_trace_tasklet,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,math between rdonly_mem pointer and register with unbounded min value is not allowed,observed,3,cpu_init_replace_early_idt; set_next_task_fair; wake_up_if_idle,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,math between trusted_ptr_ pointer and register with unbounded min value is not allowed,observed,3,__label_remove; free_pcppages_bulk; put_child,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,program must be sleepable to call sleepable kfunc _copy_from_user,observed,3,eventfd_write; lo_ioctl; security_getselfattr,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,R0 invalid mem access 'rdonly_untrusted_mem_or_null',observed,2,__warn; apply_event_filter,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,R12 invalid mem access 'scalar',observed,2,aa_compute_profile_mediates; accum_label_info,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,R2 invalid mem access 'untrusted_ptr_or_null_',observed,2,move_page_tables; native_kop_percpu_field,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,"R3 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",observed,2,balance_push; switched_to_rt,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,R4 invalid mem access 'scalar',observed,2,fib_select_path; ovl_check_origin_fh,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,R5 invalid mem access 'mem_or_null',observed,2,native_kop_preserving_bytes; proc_dointvec,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,R6 invalid mem access 'scalar',observed,2,mpage_read_folio; nexthops_dump,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,R7 invalid mem access 'scalar',observed,2,ftrace_event_write; ovl_indexdir_cleanup,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,R8 is ptr_list_head invalid negative access: off=-16,observed,2,audit_add_tree_rule; kill_rules,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,math between trusted_ptr_ pointer and 8224014511697361600 is not allowed,observed,2,bh_uptodate_or_lock; end_buffer_write_sync,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,math between untrusted_ptr_or_null_ pointer and register with unbounded min value is not allowed,observed,2,bpf_get_mem_cgroup; vmalloc_init,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,R0 invalid mem access 'ptr_or_null_',observed,1,set_root.16454,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,R1 32-bit pointer arithmetic prohibited,observed,1,nh_fill_res_bucket,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,R1 invalid mem access 'trusted_ptr_or_null_',observed,1,fsnotify_add_mark_locked,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,"R1 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",observed,1,migration_cpu_stop,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,R1 is ptr_device invalid negative access: off=-176,observed,1,disk_discard_alignment_show,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,"R1 is ptr_hlist_head invalid variable offset: off=0, var_off=(0x0; 0x7fffffff8)",observed,1,dev_map_hash_lookup_elem,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,R1 is ptr_inode invalid negative access: off=-24,observed,1,ovl_dentry_get_redirect,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,R1 is ptr_inode invalid negative access: off=-32,observed,1,ovl_dir_cache,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,R1 is ptr_inode invalid negative access: off=-48,observed,1,proc_single_open.18518,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,R1 pointer arithmetic with >>= operator prohibited,observed,1,ip_neigh_gw4.33270,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,"R1 type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",observed,1,blk_mq_dispatch_queue_requests,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,R12 !read_ok,observed,1,native_read_msr.34927,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,R12 invalid mem access 'trusted_ptr_or_null_',observed,1,memblock_add_range,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,"R12 is ptr_elf64_shdr invalid variable offset: off=24, var_off=(0x0; 0x3fffc0)",observed,1,native_kop_rmw_recovery,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,R2 is ptr_inode invalid negative access: off=-218,observed,1,ext4_ext_correct_indexes,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,"R2 is ptr_nlattr invalid variable offset: off=-1, var_off=(0x0; 0xffff)",observed,1,fib_metrics_match,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,"R2 unbounded memory access, make sure to bounds check any such access",observed,1,cpu_parse_topology,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,R3 invalid mem access 'scalar',observed,1,aa_label_sk_perm,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,R3 invalid mem access 'untrusted_ptr_or_null_',observed,1,unlink_file_vma_batch_add,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,"R3 is ptr_rule_generation invalid variable offset: off=32, var_off=(0x0; 0x7fffffff8)",observed,1,ebpfos_rule_operations,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,"R3 unbounded memory access, make sure to bounds check any such access",observed,1,find_lock_lowest_rq,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,"R4 is ptr_ invalid variable offset: off=0, var_off=(0x0; 0xff8)",observed,1,__vunmap_range_noflush,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,R4 is ptr_hlist_node invalid negative access: off=-40,observed,1,__fsnotify_recalc_mask,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,"R4 unbounded memory access, make sure to bounds check any such access",observed,1,native_kop_scalar_stack,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,"R5 is ptr_xa_node invalid variable offset: off=48, var_off=(0x0; 0x1f8)",observed,1,xas_next_entry.31006,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,R6 invalid mem access 'trusted_ptr_or_null_',observed,1,native_kop_select_cpu,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,R6 is ptr_callback_head invalid negative access: off=-8,observed,1,ext4_destroy_system_zone,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,"R6 is ptr_elf64_shdr invalid variable offset: off=4, var_off=(0x0; 0x3fffffffc0)",observed,1,native_kop_preserving_alternatives,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,R6 is ptr_list_head invalid negative access: off=-16,observed,1,__aa_lookupn_ns,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,R6 is ptr_list_head invalid negative access: off=-8,observed,1,netns_bpf_pernet_pre_exit,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,R6 is ptr_sched_entity invalid negative access: off=-108,observed,1,update_curr,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,"R6 is ptr_task_struct invalid variable offset: off=2432, var_off=(0x0; 0x7fffffff8)",observed,1,ptrace_set_debugreg,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,"R7 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",observed,1,rt_cpu_seq_start,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,R7 is ptr_inode invalid negative access: off=-48,observed,1,seq_open_net,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,R7 is ptr_list_head invalid negative access: off=-104,observed,1,rt_flush_dev,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,R8 invalid mem access 'scalar',observed,1,aa_get_newest_profile.23478,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,R8 is ptr_sched_dl_entity invalid negative access: off=-412,observed,1,task_non_contending,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,R9 invalid mem access 'scalar',observed,1,move_vma,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,"R9 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",observed,1,cpuhp_kick_ap,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,access beyond struct cgroup_subsys_state at off 212 size 4,observed,1,mem_cgroup_private_id_get_online,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,access beyond struct list_head at off 32 size 4,observed,1,mb_cache_shrink,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,access beyond struct list_head at off 40 size 8,observed,1,__next_ns,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,arg#0 reference type('UNKNOWN (anon)') candidate matching error: -22,observed,1,bpf_iter_init_seq_net,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,"invalid access to memory, mem_size=0 off=0 size=8",observed,1,__fsnotify_parent,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,"invalid access to memory, mem_size=0 off=8 size=8",observed,1,fsnotify_handle_inode_event,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,"invalid access to memory, mem_size=1 off=1 size=1",observed,1,spectre_v2_parse_cmdline,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,"invalid access to memory, mem_size=1 off=6 size=1",observed,1,__trace_find_cmdline,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,"invalid access to memory, mem_size=256 off=-108 size=4",observed,1,remove_entity_load_avg,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,"invalid access to memory, mem_size=528 off=-144 size=8",observed,1,ext4_inode_journal_mode,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,"invalid access to memory, mem_size=6 off=-8 size=8",observed,1,fib_trie_seq_show,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,"invalid access to memory, mem_size=8 off=24 size=8",observed,1,verify_table_headers,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,"invalid access to memory, mem_size=8 off=8 size=8",observed,1,ip_tunnel_netlink_parms,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,invalid func unknown#1072,observed,1,clear_pfnblock_bit,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,invalid func unknown#1168,observed,1,__pi___startup_64,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,invalid func unknown#584,observed,1,__pi_startup_64_setup_gdt_idt,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,invalid read from stack R1 off=0 size=1,observed,1,event_enable_read,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,invalid read from stack R2 off=0 size=1,observed,1,native_kop_nop_size,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,invalid size of register spill,observed,1,ext4_ext_map_blocks,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,math between mem_or_null pointer and register with unbounded min value is not allowed,observed,1,ksize,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,math between percpu_ptr_or_null_ pointer and register with unbounded min value is not allowed,observed,1,fsnotify_prepare_user_wait,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,observed,1,___kmalloc_large_node,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8,observed,1,ext4_update_super.20025,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,misaligned access off (0x0; 0xffffffffffffffff)+112 size 4,observed,1,copy_mm,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,misaligned access off (0x0; 0xffffffffffffffff)+52 size 4,observed,1,special_mapping_fault,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,misaligned access off (0x0; 0xffffffffffffffff)+60 size 4,observed,1,fib_notify,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,misaligned access off 0+39 size 4,observed,1,folio_get_anon_vma,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,recursive call from __aafs_ns_rmdir() to __aafs_ns_rmdir(),observed,1,__aafs_ns_rmdir,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,recursive call from __nla_validate_parse() to __nla_validate_parse(),observed,1,nlmsg_parse_deprecated_strict.33971,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,recursive call from __seccomp_filter() to __seccomp_filter(),observed,1,__seccomp_filter,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,same insn cannot be used with different pointers,observed,1,security_add_hooks,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,value -2147483648 makes trusted_ptr_ pointer be out of bounds,observed,1,memcg_page_state,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,value -2147483648 makes untrusted_ptr_ pointer be out of bounds,observed,1,native_kop_uaccess_recovery,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z
+loading,value -51539607552 makes untrusted_ptr_or_null_ pointer be out of bounds,observed,1,__next_mem_range,/workspaces/store/trees/edit-loop-native/raw/measure-verification-20261118T080708Z

@@ -1,0 +1,17 @@
+class,definitions,top_cause,causes,examples
+pointer_provenance,3814,R0 invalid mem access 'ptr_or_null_',140,sg_free_table; copy_page_to_iter_nofault; blake2s_update
+memory_bounds,1991,"invalid access to memory, mem_size=1 off=1 size=1",816,part_inflight_show; part_uevent; match_token
+other,1407,program of this type cannot use helper bpf_unspec#0,93,__bitmap_weighted_or; __initstub__kmod_aperfmperf__213_546_bp_init_aperfmperfearly; __find_nth_bit
+offset_bounds,1003,value -17179869184 makes rdonly_mem pointer be out of bounds,341,prev_badblocks; pci_reset_function_locked; pci_load_saved_state
+program_context,320,program must be sleepable to call sleepable kfunc _copy_from_user,46,kstrtouint_from_user; uart_set_rs485_config; copy_clone_args_from_user
+call_structure,214,recursive call from __nla_validate_parse() to __nla_validate_parse(),116,acpi_expose_nondev_subnodes; emit_bpf_dispatcher; parse_probe_arg
+ownership,78,R1 must be referenced or trusted,2,devkmsg_llseek; copy_creds; tick_check_new_device
+stack,73,invalid size of register spill,31,console_setup; print_worker_info; mapping_try_invalidate
+btf_prototype,63,arg#0 has unsupported set of tags,19,ioapic_configure_entry; try_enable_preferred_console; adjust_scalar_min_max_vals
+pointer_member_access,52,cannot access ptr member name with moff 0 in struct aa_policy with off 0 size 4,21,setup_mnt; dup_mmap; uart_startup
+memory_alignment,39,misaligned access off (0x0; 0xffffffffffffffff)+0 size 4,6,irq_matrix_assign_system; perf_ibs_stop; irq_matrix_assign
+loop_bound,17,infinite loop detected at insn 1093,17,__initstub__kmod_amd_bus__343_412_amd_postcore_init2; show_all_workqueues; setup_boot_kprobe_events
+register_initialization,8,R3 !read_ok,4,percpu_modalloc; hash_cands; module_section_image_alloc
+scalar_argument,4,R2 is not a scalar,1,__apply_microcode_amd; pt_config_buffer; perf_restore_debug_store
+return_abi,2,Global function next_tgid() return value not void or scalar. Only those are supported.,2,next_tgid; format_decode
+memory_write_authority,1,R1 cannot write into rdonly_untrusted_mem,1,d_same_name

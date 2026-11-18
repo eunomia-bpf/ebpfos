@@ -1,144 +1,120 @@
-"""Compare two retained normal-load censuses row by row.
+#!/usr/bin/env python3
+"""Attribute every changed census row to the change that caused it.
 
-The census records each load's terminating diagnostic in full
-(`diagnostics.json`). A family is counted from that line, never from a
-prefix of `first_diagnostic`: the shortened field splits one family into
-several keys (docs/lessons/census-diagnostic-full-string.md). The class of
-each row comes from the shared classifier in
-`tools/eval/whole_image/verifier_diagnostics.py`, so this script adds no
-second convention.
+A census's verified count alone cannot say which mechanism moved a row, because
+`verified-inputs` re-lowers units whenever inputs/native.vmlinux moves: a kernel
+change and a corpus repair always arrive together (record:
+census-953-confound-20261118.md). This compares two census directories by
+object and prints each changed row with its old and new full diagnostic, sorted
+into the buckets the record defines.
 
-Usage (the experiment directory is not an importable name, so run the file):
-    python3 experiments/verifier/2026-11-08-raise-verified/census_compare.py \
-        --before <census> --after <census> --out <prefix>
+Usage:
+  python3 experiments/verifier/2026-11-08-raise-verified/census_compare.py OLD NEW
 
-`--after` may be a census that is still running: its batches are read as
-they complete and the comparison covers only the batches both censuses hold,
-so the two sides always describe the same set of loads.
+Both directories hold batch-NNN/objects/verifications.json with one row per
+object carrying `object`, `function`, `status` and `diagnostic` (full text;
+`entries.csv` has first_diagnostic only and must not be used).
+
+A row that keeps its status while its diagnostic changes is the normal shape
+of progress: the mechanism let the function past the insn that refused it and
+the refusal moved to a later one (rb_erase went from insn 10 to 232 this way).
+Those are reported separately from status changes for that reason, not because
+they are noise. Only the lines two runs of one unchanged verdict may differ in
+are dropped (RUN_VARYING); per-function notes such as 'relies on verifier
+option A' can also reorder without a verdict change.
 """
-import argparse
-import collections
-import csv
+import glob
 import json
-from pathlib import Path
-
-from tools.eval.whole_image.verifier_diagnostics import verifier_failure
-
-
-def census_rows(census):
-    """Every load of a census, keyed by (batch, object, program)."""
-    census = Path(census)
-    batch_paths = sorted(census.glob('batch-*/objects/verifications.json'))
-    for path in batch_paths:
-        batch = path.parent.parent.name
-        for row in json.loads(path.read_text()):
-            yield batch, row
+import re
+import os
+import sys
+from collections import Counter
 
 
-def completed(census):
-    census = Path(census)
-    return sorted(path.parent.parent.name
-                  for path in census.glob('batch-*/objects/verifications.json'))
+def load(directory):
+    rows = {}
+    for path in sorted(glob.glob(os.path.join(directory, 'batch-*', 'objects', 'verifications.json'))):
+        with open(path) as handle:
+            for row in json.load(handle):
+                rows[row['object']] = row
+    return rows
 
 
-def reason(row):
-    """The load's own terminating diagnostic, from its full log."""
-    text = row.get('diagnostic') or ''
-    if not text:
-        return row.get('first_diagnostic') or row.get('status') or ''
-    cause, _ = verifier_failure(text)
-    return (cause or '').strip()
+# Text that differs between two runs of the same verdict. Comparing raw
+# diagnostics reported 28,502 of 31,693 rows as changed between censuses 934
+# and 950; every one of them differed only in one of these lines, or in the
+# order the verifier happened to print its per-function notes.
+RUN_VARYING = [
+    (re.compile(r'^verification time .*$', re.MULTILINE), 'verification time -'),
+    (re.compile(r'^processed .*$', re.MULTILINE), 'processed -'),
+    (re.compile(r'^stack depth .*$', re.MULTILINE), 'stack depth -'),
+    (re.compile(r'^max_states_per_insn .*$', re.MULTILINE), ''),
+]
 
 
-def family(cause):
-    """One family per distinct refusal message shape.
-
-    Digits, register numbers, types and offsets vary between loads of the
-    same family; the words do not. Keeping the words and dropping the
-    numbers is what makes the two censuses' keys comparable at all.
-    """
-    import re
-    text = re.sub(r'\bR\d+\b', 'R<n>', cause)
-    text = re.sub(r'0x[0-9a-f]+', '0x<n>', text)
-    text = re.sub(r'(?<![\w.])-?\d{2,}(?![\w.])', '<n>', text)
-    text = re.sub(r'\b(?:untrusted_ptr|trusted_ptr|percpu_ptr|rdonly_\w*?|ptr|mem|'
-                  r'mem_or_null|percpu_ptr_or_null|untrusted_ptr_or_null|'
-                  r'trusted_ptr_or_null)_\w+\b',
-                  lambda hit: hit[0].split('_')[0] + '_<t>', text)
-    text = re.sub(r'\(([\w_<>]+ vs )*[\w_<>]+\)', '(<t>)', text)
-    return text
+def verdict_text(row):
+    """The diagnostic with the lines two runs of one verdict need not share."""
+    text = str(row.get('diagnostic') or '')
+    for pattern, replacement in RUN_VARYING:
+        text = pattern.sub(replacement, text)
+    return text.rstrip()
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument('--before', type=Path, required=True)
-    parser.add_argument('--after', type=Path, required=True)
-    parser.add_argument('--out', type=Path, required=True)
-    args = parser.parse_args()
+def bucket(old, new):
+    """Name the change a row's status transition belongs to."""
+    before = verdict_text(old)
+    after = verdict_text(new)
+    was_str = "'.str." in before
+    is_str = "'.str." in after
+    if was_str and not is_str:
+        return 'corpus: stale .str name repaired'
+    if is_str and not was_str:
+        return 'corpus: new stale .str name'
+    if old['status'] == new['status'] and before != after:
+        return 'mechanism: same status, diagnostic changed'
+    if old['status'] != new['status']:
+        if was_str or is_str:
+            return 'corpus: .str text plus a status change'
+        return 'mechanism: status changed'
+    return 'other'
 
-    shared = sorted(set(completed(args.before)) & set(completed(args.after)))
-    if not shared:
-        raise SystemExit('the censuses share no completed batch')
 
-    def load(census):
-        rows = {}
-        for batch, row in census_rows(census):
-            if batch in shared:
-                rows[(batch, row['object'], row['program'])] = row
-        return rows
+def main(argv):
+    if len(argv) != 3:
+        print(__doc__.strip().splitlines()[-1], file=sys.stderr)
+        return 2
+    old, new = load(argv[1]), load(argv[2])
+    counts = Counter()
+    transitions = Counter()
+    detail = []
+    for name in sorted(set(old) | set(new)):
+        if name not in new:
+            counts['removed from the new census'] += 1
+            continue
+        if name not in old:
+            counts['new in the new census (by status %s)' % new[name]['status']] += 1
+            continue
+        if old[name]['status'] == new[name]['status'] and verdict_text(old[name]) == verdict_text(new[name]):
+            continue
+        counts[bucket(old[name], new[name])] += 1
+        transitions[(old[name]['status'], new[name]['status'])] += 1
+        detail.append((name, old[name], new[name]))
 
-    before, after = load(args.before), load(args.after)
-    if set(before) != set(after):
-        only = set(before) ^ set(after)
-        print(f'{len(only)} loads appear in one census only; comparing the rest')
-
-    pairs = [(before[key], after[key]) for key in sorted(set(before) & set(after))]
-    counts = {}
-    families = collections.defaultdict(lambda: collections.Counter())
-    for side, rows in (('before', [p[0] for p in pairs]),
-                       ('after', [p[1] for p in pairs])):
-        status = collections.Counter(row['status'] for row in rows)
-        counts[side] = dict(status)
-        for row in rows:
-            if row['status'] == 'rejected':
-                families[family(reason(row))][side] += 1
-
-    moved = collections.Counter((a['status'], b['status']) for a, b in pairs)
-
-    rows = []
-    for name, sides in sorted(families.items(),
-                              key=lambda item: -(item[1]['after'] + item[1]['before'])):
-        rows.append({'family': name,
-                     'before': sides['before'], 'after': sides['after'],
-                     'delta': sides['after'] - sides['before']})
-    with args.out.with_suffix('.csv').open('w') as stream:
-        writer = csv.DictWriter(stream, ['family', 'before', 'after', 'delta'],
-                                lineterminator='\n')
-        writer.writeheader()
-        writer.writerows(rows)
-
-    lines = [f'# Census comparison over {len(shared)} shared batches', '',
-             f'before: `{args.before}`', f'after: `{args.after}`',
-             f'loads compared: {len(pairs)}', '',
-             '## Status', '',
-             '| status | before | after | delta |', '|---|---:|---:|---:|']
-    for name in sorted(set(counts['before']) | set(counts['after'])):
-        b, a = counts['before'].get(name, 0), counts['after'].get(name, 0)
-        lines.append(f'| {name} | {b:,} | {a:,} | {a - b:+,} |')
-    lines += ['', '## Transitions', '', '| before | after | loads |', '|---|---|---:|']
-    for (b, a), n in moved.most_common(12):
-        lines.append(f'| {b} | {a} | {n:,} |')
-    verified = counts['after'].get('verified', 0)
-    lines += ['', '## Refusal families, largest first', '',
-              f'verified: {verified:,} of {len(pairs):,} '
-              f'({100.0 * verified / max(len(pairs), 1):.1f}%)', '',
-              '| family | before | after | delta |', '|---|---:|---:|---:|']
-    for row in rows:
-        lines.append(f"| `{row['family']}` | {row['before']:,} | {row['after']:,} "
-                     f"| {row['delta']:+,} |")
-    args.out.with_suffix('.md').write_text('\n'.join(lines) + '\n')
-    print('\n'.join(lines[:40]))
+    print('old verifies %d, new verifies %d'
+          % (sum(1 for r in old.values() if r['status'] == 'verified'),
+             sum(1 for r in new.values() if r['status'] == 'verified')))
+    for key, value in counts.most_common():
+        print('%6d  %s' % (value, key))
+    print('status transitions:')
+    for (a, b), value in transitions.most_common():
+        print('   %6d  %s -> %s' % (value, a, b))
+    print('changed rows, each by name:')
+    for name, a, b in detail:
+        print('--- %s  %s -> %s' % (name, a['status'], b['status']))
+        print('    old: %s' % str(a['diagnostic']).strip().splitlines()[-1][:160])
+        print('    new: %s' % str(b['diagnostic']).strip().splitlines()[-1][:160])
+    return 0
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main(sys.argv))
