@@ -1881,3 +1881,32 @@ The `.str` corpus and the Native image are not stable across today's censuses:
 
 Join through each census's own `progress.json` image mtime, not a remembered
 byte size or mtime. The image will change again when `7538567c2` is built.
+
+### VERIFIED -> CORE, CONFIGS: the verify-only census path stops rebuilding the corpus (2026-11-18 13:55Z)
+
+Coordinator, 2026-11-18 12:18Z, operator's words: "verifier 要确保不允许重新编译."
+
+What changes in `tools/aot/tree.mk` (shared with phobos-vt; the image paths
+`$(IN)/native.bzImage` and `$(IN)/native.vmlinux` stay as they are, and every
+new fact is an addition):
+
+- The corpus is packaged from content-stable facts, not from the image's
+  mtime: a `cmp`-guarded table of function -> section (the only thing
+  `tools/aot/census.py` reads out of `native.o`) and the existing
+  `native.btf`. `$(IN)/prepared/preparation.csv` and
+  `$(IN)/prepared/pools.json` stop depending on `$(IN)/native.o` by time.
+- `tools/aot/units.mk`'s `stages.mk` and `src/index.json` take the linked IR
+  through a `cmp`-guarded stamp instead of `$(NATIVE)`'s mtime, so a relink
+  does not re-extract the Source.
+- `tools/aot/census.py`'s `Inputs.current` compares that stable type fact
+  instead of `native.vmlinux`, which is what invalidates all 71,948 per-unit
+  `inputs.json` today.
+
+Unchanged: `native` still relinks, `native.bzImage`/`native.vmlinux` still
+replace their previous image, and every verify-only batch still re-runs (its
+receipt compares the image mtime) - so a verifier verdict is still measured
+on the image that holds it.
+
+Evidence and the dry-run trace:
+`experiments/verifier/2026-11-08-raise-verified/verifier-only-census-20261118.md`.
+Census 955 died on the current behaviour, not on a verdict: see the same file.
