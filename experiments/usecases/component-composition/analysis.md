@@ -7980,3 +7980,32 @@ One consequence worth stating for the case study: the 16-phase run and the five
 variant runs label tiers from the verdict record, not from the image, so a tier
 in those tables is a claim about the verifier and the measurement agrees with
 the design without re-deriving it from bytes.
+
+### `alloc_pid.__key`: one ksymbol the native table does not name
+
+The `-ENOENT` of job 1516 has a single, reproducible cause and it is worth
+recording on its own, because it is a gap in how a lock-class key is named, not
+a property of any particular injection.
+
+- The body carries a reference to the ksymbol `alloc_pid.__key`. That name is
+  the lockdep key `__init_waitqueue_head` installs for the function's own
+  `__wait_queue_head`, and it exists only in the compiled candidate
+  (`strings` over the case2 tree finds it only in
+  `case2-memerr-allocpid`'s `prepared/4/program.o`; the filemap variant's
+  body has none).
+- The native symbol table `raw/native-symbols.log` has `alloc_pid` and **zero**
+  entries containing `__key`, so `kallsyms_lookup_name("alloc_pid.__key")`
+  returns 0 and the verifier takes the `-ENOENT` branch
+  (`kernel/kernel/bpf/verifier.c:24373`) before the function's own checks.
+- It is narrow: the frozen image's verified census (31750 definitions, 37 class
+  rows) has **no `unresolved_symbol` row at all**, and `alloc_pid` itself is
+  `incomplete` there (`-62`, load worker killed by signal 9, `log_level 0`), so
+  the census never reached a normal-level verdict for it — which is why this
+  showed up in a scoped run and not in the census.
+
+What it costs the study: a component that touches a `__wait_queue_head` will
+report `-ENOENT` for a definition that may otherwise verify, and the errno is
+easily mistaken for "the function was rejected" — it was not asked. Fixing it
+means teaching the symbol table (or the compile) the lock-class key names,
+which belongs with the toolchain rather than this experiment, so it is recorded
+here and reported to CONFIGS/USECASE instead of being changed under the freeze.
