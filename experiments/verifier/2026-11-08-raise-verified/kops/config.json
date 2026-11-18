@@ -539,6 +539,14 @@
       "kops-definition-subset"
     ],
     "recovery_selection": "wholehistoric7 via931registerbaseline, including934signal9incomplete; reportlatest934outcomealongsidefixedcohortcomparison",
-    "recovery_frozen_parameters": "6144MiB/3workers/60CPU/2048batch/600timeout"
+    "recovery_frozen_parameters": "6144MiB/3workers/60CPU/2048batch/600timeout",
+    "worker_loss_recovery_job": 940,
+    "worker_loss_recovery_trial": "1794962091478716724",
+    "worker_loss_recovery_status": "RUNNING after939; commonNativebindingsrefresh thennormalhistorical7load; noSourcecompilerchange/noREPREPARE",
+    "worker_loss_recovery_output": "raw/kops-definition-subset-register-worker-loss-recovery-20261118",
+    "worker_loss_recovery_after": [
+      939
+    ],
+    "worker_loss_recovery_expected_native": "9472e7947e7f4f39e1c09e1c165d0ddb8fe6e924"
   }
 }

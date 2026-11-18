@@ -1,0 +1,50 @@
+{
+  "job": 940,
+  "trial": "1794962091478716724",
+  "after": [
+    939
+  ],
+  "request": {
+    "command": [
+      "env",
+      "RUNG=04-isolation",
+      "REV=859c51e1de8bd93a27d187367edaed3c5b5921e4",
+      "JOBS=16",
+      "PYTHON=/workspaces/.agent-state/full-test/venv/bin/python",
+      "MAKEFILES=/workspaces/repository/experiments/verifier/2026-11-08-raise-verified/kops.mk",
+      "KOPS_RUN=register-worker-loss-recovery-20261118",
+      "KOPS_OPERATION_INPUTS=/workspaces/store/trees/edit-loop-native/raw/kops-definition-subset-register-inline-prefix-views-20261117/verification",
+      "KOPS_COMPARE_BASELINE=/workspaces/store/trees/edit-loop-native/raw/kops-definition-subset-register-inline-prefix-views-20261117/verification",
+      "KOPS_ERROR_CLASS=register_initialization",
+      "KOPS_BASELINE_COHORT=1",
+      "KOPS_MEMORY_MIB=6144",
+      "KOPS_LOAD_JOBS=3",
+      "KOPS_LOAD_CPU_SECONDS=60",
+      "KOPS_BATCH_SIZE=2048",
+      "KOPS_TIMEOUT_SECONDS=600",
+      "sh",
+      "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+      "/workspaces/store/trees/edit-loop-native",
+      "/workspaces/store/trees/edit-loop-native/raw/steps-kops-register-worker-loss-recovery-20261118",
+      "kops-rebind-prepared",
+      "kops-definition-subset"
+    ],
+    "cwd": "/workspaces/repository",
+    "lane": "KOPS",
+    "group": "kvm",
+    "priority": 0,
+    "memory_gib": 20.0,
+    "task": "940",
+    "key": "job-940",
+    "cleanup": true,
+    "scratch": "/var/tmp/ebpfos/job-940"
+  },
+  "status": "RUNNING",
+  "dry_run": "passed separately; no Source extraction or Native build in expanded plan",
+  "available_memory_gib_before_submit": 25,
+  "measured_native_kernel_expected": "9472e7947e7f4f39e1c09e1c165d0ddb8fe6e924",
+  "native_image_size": 5014528,
+  "native_image_mtime_ns": 1794961183027164015,
+  "scope": "existing current compiled definitions, commonnewNativebindingsrefresh, wholepriorseven cohort normal-load recovery; noSourcepredicate orbenchmarksettingchange",
+  "latest_before": "collector937:6rejected+1incomplete onfull934;fixedselectioncomparisonstilluses931all7registerrows"
+}
