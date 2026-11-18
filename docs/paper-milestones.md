@@ -375,16 +375,18 @@ For each milestone, when reached:
     from one run to the other; each row above names the run it came from.
 - **Limits:** The composition-cost figure is stated against the same image
   with nothing published; it is not a ratio against Native, and the separate
-  composed-vs-Native column is 1.02–1.26 on **nine of the ten** modes
-  (`read` 1.0221 up to `file-stat` 1.2620, from job 1446's
+  composed-vs-Native column is 1.0221–1.2620 on **eight of the ten** modes
+  (`read` 1.0221, `getpid` 1.0380, `pipe` 1.0591, `kv` 1.0739, `mmap` 1.1058,
+  `write` 1.1215, `file-write` 1.1556, `file-stat` 1.2620, from job 1446's
   `composed-pairs.csv`), of which the publication's own share is the
   1.0000–1.0015 above and the rest is the compiled image's cost with nothing
-  published. The tenth is `socket` at **1.3773**, which is why it is treated
-  on its own: `socket` publication cost is 1.12–1.20 in the AOT arm (bimodal
-  within the run, cv 0.042) and **1.171 at cv 0.013 in the Native arm**, so
-  the cost is real on that path in both kernels while its AOT magnitude is
-  only pinned to a range; `file-fault` is unresolvable: its composed/Native ratio has cv 0.132, with
-  the Native arm alone at 0.165 and the image column at 0.116. One component
+  published. The other two are named rather than quoted: `socket` at
+  **1.3773** and `file-fault` at **1.2014**, which sits inside the band but
+  has cv 0.132 and is not a readable ratio (Native arm alone 0.165, image
+  column 0.116). `socket` is treated on its own because its publication cost
+  is 1.12–1.20 in the AOT arm (bimodal within the run, cv 0.042) and
+  **1.171 at cv 0.013 in the Native arm**, so the cost is real on that path
+  in both kernels while its AOT magnitude is only pinned to a range. One component
   candidate, `loop_add`, has no release variant among the 7.x tags (it is
   absent from the 15-release `relatives-view-6-all/relatives.csv`; the
   22-release table built 11-15 does carry `v6.12` and `v6.16`, both marked
