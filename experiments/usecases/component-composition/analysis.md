@@ -7633,3 +7633,14 @@ carries `"tier":"refused"` and `refusal_error`. The right phase is unaffected
 either way: it publishes the image's own copy in its own transaction.
 `--verified-only` is only meaningful together with `--jit-metadata`'s
 instants, which every `scoped.py` phase passes on its own.
+
+**Where that split comes from, and a figure that looks contradictory.** The
+image's own manifest (`inputs/export/manifest.json`) lists all four
+definitions **trusted** — `alloc_pid`, `filemap_get_entry`,
+`inet_hash_connect`, `loop_add`. That column describes the *image's* bodies,
+built by `image_export.c`, which takes every definition through the one
+trusted load. What a phase publishes is the pair's own package, and those
+carry `tier: "auto"` (`entries.json` of each prepared candidate), so the
+loader's verifier decides each one at publication. Two pass, two do not — and
+the two that pass are the measured split above, not the manifest's column.
+Reading the manifest for this table would report 0 verified of 4.
