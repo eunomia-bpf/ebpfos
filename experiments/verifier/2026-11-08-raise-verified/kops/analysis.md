@@ -5689,3 +5689,23 @@ The next focused load covers all6 remaining register refusals from944.
 Its new Native is945's28a07c914, while944 used cdda6bfb9; the base change will
 be captioned. Frozen6144MiB/3workers/60CPU/2048batch/600timeout and measurement
 definitions stay unchanged.
+
+Focused947 completed all6 normal-load rows in872s. None verifies; all remain
+trusted. Five retain register_initialization refusals and do_mount_setattr
+advances to pointer_provenance at instruction73: R1 invalid memory access
+through an untrusted nullable pointer. No row is missing, incomplete,
+budget_exceeded or infrastructure, and this cohort has no R12 refusal.
+
+The recovered do_mount signature now has4 debug type entries for3 physical
+parameters in Source, lowered and load IR. The measured image is945's
+28a07c914,5014528bytes/mtime_ns1794967526237030096; baseline944 used cdda6bfb9,
+with the same focused three-worker setting. Extraction changed3744units
+after that Native update, so these observations do not isolate Source-only
+causality. Actual15GiB budget and sampled PSS12396042240bytes stayed within
+the limit. All per-entry labels and transitions are published.
+
+VERIFIED receives the new pointer-provenance outcome. Owner census949
+started after947 and now holds Native, Source, prepared inputs and compiler
+products. Further KOPS diagnosis is read-only during that run; the whole
+configuration result remains the common measurement's responsibility.
+Frozen6144/3/60/2048/600 settings and measurement definitions are unchanged.

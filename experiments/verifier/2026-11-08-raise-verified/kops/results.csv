@@ -374,3 +374,4 @@ c6acd9425_owner891,will-911,layout_annotated_source_fields,20,,5,14,0,0,939,1bud
 cdda6bfb9,944,allocation_prefix_current_register_class,8,,0,8,0,0,800,complete_register8to6_offset_bounds2_R12zero
 28a07c914,946,union_pointer_view_host_controls,26,26,26,0,0,0,11,pass_existing_fixture_no_guest_claim
 28a07c914,946,union_pointer_view_native_inventory,6,,,,,,25,one_actual_pointer_projection_no_guest_claim
+28a07c914,947,union_pointer_remaining_register_class,6,,0,6,0,0,872,complete_register6to5_pointer_provenance1_R12zero

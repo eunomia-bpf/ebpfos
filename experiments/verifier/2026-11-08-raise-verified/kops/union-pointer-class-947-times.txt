@@ -1,0 +1,1 @@
+kops-definition-subset rc=0 seconds=872 start=1794967750

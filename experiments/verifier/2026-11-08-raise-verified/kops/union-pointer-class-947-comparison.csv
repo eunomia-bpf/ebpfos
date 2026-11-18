@@ -1,0 +1,7 @@
+function,before,after,first_diagnostic
+hash_cands,rejected,rejected,R2 !read_ok
+do_mount_setattr,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+verify_reserved_gdb,rejected,rejected,R4 !read_ok
+ext4_xattr_value_same,rejected,rejected,R4 !read_ok
+__ext4_sb_bread_gfp,rejected,rejected,R5 !read_ok
+posixtimer_get_target,rejected,rejected,R2 !read_ok

@@ -1,0 +1,7 @@
+function,normal_load_status,verdict_label,first_diagnostic,measured_native_kernel
+hash_cands,rejected,trusted,R2 !read_ok,28a07c9143d7969f985785551ebdf8ebc96dfa35
+do_mount_setattr,rejected,trusted,R1 invalid mem access 'untrusted_ptr_or_null_',28a07c9143d7969f985785551ebdf8ebc96dfa35
+verify_reserved_gdb,rejected,trusted,R4 !read_ok,28a07c9143d7969f985785551ebdf8ebc96dfa35
+ext4_xattr_value_same,rejected,trusted,R4 !read_ok,28a07c9143d7969f985785551ebdf8ebc96dfa35
+__ext4_sb_bread_gfp,rejected,trusted,R5 !read_ok,28a07c9143d7969f985785551ebdf8ebc96dfa35
+posixtimer_get_target,rejected,trusted,R2 !read_ok,28a07c9143d7969f985785551ebdf8ebc96dfa35

@@ -1,0 +1,17 @@
+{
+  "Source": {
+    "path": "/workspaces/store/trees/edit-loop-native/src/0_18201.bc",
+    "physical_parameters": 3,
+    "debug_type_entries": 4
+  },
+  "lowered": {
+    "path": "/workspaces/store/trees/edit-loop-native/units/0_18201/lowered.bc",
+    "physical_parameters": 3,
+    "debug_type_entries": 4
+  },
+  "load": {
+    "path": "/workspaces/store/trees/edit-loop-native/inputs/prepared/0_18201/load.bc",
+    "physical_parameters": 3,
+    "debug_type_entries": 4
+  }
+}
