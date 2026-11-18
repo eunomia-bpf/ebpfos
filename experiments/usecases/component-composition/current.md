@@ -100,7 +100,11 @@ Read this first; the long file carries the measurements and their derivations.
    `in_flight_at_publication`, the operation, and the program id the witness
    recorded for that interval, so the claim reads an interval rather than
    arguing from durations. Job 1503.
-4. **The tier table from the image bytes** (`tools/aot/link.py`
-   `.rodata.ebpfos.aot.tiers`, `manifest.py`'s verified-first choice) against
-   `docs/design/changes.md` line 175; design note belongs in
-   `coordination.md` with one line to VERIFIED.
+4. **DONE 2026-11-18 23:52**: the tier table from the image bytes
+   (`tools/aot/link.py` `.rodata.ebpfos.aot.tiers`, `manifest.py`'s
+   verified-first choice) against `docs/design/changes.md:175` — the rule
+   holds. The freeze image's record `inputs/tiers.csv` has 17093 rows of
+   `function,native_section,offset,size,replacement` and **no `tier` column**
+   (`replacement` is jit 16982, native 111), so the image carries placement
+   only; the labels the case-study tables quote are recomputed from the verdict
+   record in `tools/eval/measure.py:208-268`. Written up in `analysis.md`.
