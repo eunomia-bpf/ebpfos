@@ -2322,6 +2322,41 @@ def test_a_batch_that_wrote_every_planned_row_is_complete_despite_its_return_cod
         assert {row['batch'] for row in entries if row['status'] == 'budget_exceeded'} == {'batch-000'}
 
 
+def test_a_batch_control_reads_the_evidence_a_nonzero_batch_left(tmp_path, monkeypatch):
+    """A control that reproduces the loss it measures still reports rows.
+
+    tools/aot/export.py moves a failed batch's capture to
+    `failed-load-<stamp>` beside the run folder, so `guest/run` does not
+    exist. batch-008's control hit exactly that (2026-11-18) and died on a
+    missing loads.csv instead of reporting the 1,876 lost verdicts it set out
+    to explain.
+    """
+    from types import SimpleNamespace
+    from tools.aot import batch_control
+    batch = tmp_path/'census/batch-008'
+    batch.mkdir(parents=True)
+    (batch/'command.json').write_text(json.dumps(
+        ['image_export', '--memory-mib', '6144', '--run', 'x', '--output', 'y']))
+    (batch/'image.tsv').write_text('a.o\tp1\tf1\tauto\t-\nb.o\tp2\tf2\tauto\t-\n')
+    (batch/'files.json').write_text('{}')
+    output = tmp_path/'control'
+    def landed(command, **kwargs):
+        run = Path(command[command.index('--run')+1])
+        capture = run/'failed-load-1'/'run'
+        (capture/'objects').mkdir(parents=True)
+        with gzip.open(capture/'objects/loads.csv.gz', 'wt', newline='') as stream:
+            stream.write('function,tier\nf1,verified\n')
+        (capture/'kernel.log.gz').write_bytes(gzip.compress(b'no OOM here\n'))
+        return SimpleNamespace(returncode=1)
+    monkeypatch.setattr(batch_control.subprocess, 'run', landed)
+    code = batch_control.run(SimpleNamespace(
+        census=tmp_path/'census', batch='008', output=output, plan=None, objects=None,
+        baseline=None, load_cpu_seconds=60, memory_mib=6144, load_jobs=2, reuse_run=None))
+    summary = json.loads((output/'completeness.json').read_text())
+    assert (summary['load_rows'], summary['missing'], summary['loader_rc']) == (1, 1, 1)
+    assert code == 1  # the missing row is reported, not swallowed
+
+
 if __name__ == '__main__':
     import argparse
     parser = argparse.ArgumentParser(description='Run the existing real make/memory controls without rebuilding unrelated compiler tools.')

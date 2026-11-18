@@ -67,6 +67,13 @@ def run(args):
         command[command.index('--run')+1] = str(run_dir)
         command[command.index('--output')+1] = str(output/'objects')
         loader_rc = subprocess.run(command, check=False, cwd=Path(__file__).resolve().parents[2]).returncode
+        # A batch the loader returns nonzero for keeps its evidence in
+        # `failed-load-<stamp>` beside the run folder (tools/aot/export.py),
+        # so `guest/run` need not exist after a control that reproduced the
+        # very loss it was run to measure (batch-008, 2026-11-18).
+        landed = [run_dir] + sorted(run_dir.glob('failed-load-*'))
+        run_dir = next((folder for folder in landed if (folder/'run/objects/loads.csv.gz').is_file()),
+                       run_dir)
     loads = list(csv_rows(run_dir/'run/objects/loads.csv.gz'))
     planned = len(plan)
     summary = dict(batch=batch.name, planned=planned, load_rows=len(loads),
