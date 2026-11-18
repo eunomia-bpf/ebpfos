@@ -3849,7 +3849,12 @@ now fire.
 
 ### The complete judgement of the 18-of-18 run
 
-`judge.py --run agent-net7-20261113b`, on that run's own `scoped.csv`:
+`judge.py --run agent-net7-20261113b`, on that run's own `scoped.csv`.
+The verdict column quotes the messages the judge printed **on 2026-11-13**;
+`judge.py`'s wording for `global_change`, `deferred_crossed_switch` and
+`shared_object_crosses` was narrowed on 2026-11-18 to say what each column
+actually tests (commits `8d6063d717`, `4571925cb0`), so a fresh run prints
+different text for the same verdicts:
 
 | condition | verdict | evidence |
 |---|---|---|
