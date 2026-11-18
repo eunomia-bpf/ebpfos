@@ -7752,3 +7752,51 @@ adds `--verified-only` when `side == 'left'`. So a refusal in this run is the
 agent's submission being refused while the image's own body keeps the loader's
 default path — which is what case study 2 claims, and why the right side must
 read unchanged whatever the left reads.
+
+### The mid-operation check, measured on the frozen image (job 1503)
+
+`four-scoped-20261118b`, `scoped.py --rounds 2 --witness`, pair
+`pair-four-refresh-20261116`, on `inputs/aot.bzImage` 6,562,816 B, mtime
+2026-11-18T17:15:35 — the run's own `images.json` names that file, so the
+reading belongs to the isolated image and not to an earlier one.
+
+**16 of 16 phases met all three conditions** (`judge.py
+temporal_version_consistency`: `pass`). Per phase: `loader_rc 0`,
+`linked_entries 1`, `restored_entries 1`, `refused 0`, `same_processes
+True`, `in_flight_at_publication True`, `bodies_recorded 1`,
+`in_flight_body_matches_phase True`.
+
+How far each interval brackets its publication, from the CSV's own columns
+(`publication_ns` to `publication_end_ns` is the loader's printed
+`control_at_ns publish` interval; the probe's instants are its own):
+
+| quantity | range over the 16 phases |
+|---|---|
+| publication duration | 7.9 – 17.1 ms |
+| probe entered before the publication began | 21 – 182 ms |
+| probe returned after the publication ended | 2.81 – 2.97 s |
+| first publication to last | 585.7 s |
+| operations used | `deferred-timer` in 16 of 16 |
+| `bodies_recorded` | 1 in 16 of 16 |
+
+So every phase's evidence is an interval that encloses the whole switch with
+tens of milliseconds of margin on the entry side and seconds on the exit side,
+not a sample taken near it. The operation is the deferred timer in every
+phase — which of the three an operation is was left as a result, and the
+result is that the one-shot POSIX timer is what spans the publication here;
+the blocked read and the deferred write did not, in this run.
+
+**The tiers are the same as 1473's**: `filemap_get_entry` and
+`inet_hash_connect` **verified**; `alloc_pid` and `loop_add` **trusted**,
+identical on both sides of each component and in both rounds, read from each
+phase's own `transaction.json`.
+
+`judge.py` with `--cells` (`perfile-regression4-20261112/00-generic/rows.json`,
+12 rows): **0 failed, 1 unknown, 8 passed**. The unknown is
+`verified_scope_refusal` — this pair has no body the verifier refuses, so the
+refusal path was not exercised here by design; job 1509 is where it is.
+Everything else passes at 16 of 16, including
+`application_restart` (same processes), `deferred_inconsistency`,
+`shared_object_crosses`, `deferred_crossed_switch` and `driver_path_reached`
+(4 of 4 phases carried a loop-control ioctl the driver served, e.g.
+`loop-ctl added index 70 rc=0`).
