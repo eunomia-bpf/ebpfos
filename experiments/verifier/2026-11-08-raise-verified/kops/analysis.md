@@ -5611,3 +5611,30 @@ resolve the prior missing verdict category without increasing its CPU budget.
 No identical recovery is queued. Further work targets an observed source-ABI
 cause in the remaining register class or the existing budget class, retaining
 the frozen measurement definitions and label rules.
+
+The remaining percpu_modalloc caller exposes a distinct source-description
+conflict: module_section_image_alloc names the same allocation as both the
+complete module_section_image and its zero-offset module member in one source
+activation. The call already carries dereferenceable_or_null(1472), matching
+the complete record. The old map discarded that complete description and
+therefore could not type the subsequently loaded sechdrs pointer.
+
+Source f1c87789b7 reuses that existing call-result extent plus the exact embedded
+subobject matcher to reconcile these same-activation views in either order.
+Insufficient extent, unrelated fields, sibling activations and absent evidence
+remain unresolved. This changes source descriptions only; it adds no bound,
+permission, executable instruction or runtime/verifier check.
+
+| Job941 diagnostic | Result | Seconds |
+| --- | --- | --- |
+| Existing compiler fixture,24 modes | pass |16|
+| Shared tools refresh | pass |54|
+| Complete Native product inventory,16 shards | percpu_modalloc projects1 pointer |35|
+
+Actual memory was15GiB, peak sampled PSS4683987968bytes. The full Native
+inventory establishes that the real caller evidence now projects the missing
+physical pointer; it supplies no guest acceptance or new verified definition.
+All eight current register-class labels remain trusted pending focused loads.
+Kernel source is9472e7947; Native is the existing939 image. Next the common
+Source pipeline and whole current eight-entry class will run with the frozen
+6144MiB/three-worker/60CPU settings. Measurement definitions stay unchanged.

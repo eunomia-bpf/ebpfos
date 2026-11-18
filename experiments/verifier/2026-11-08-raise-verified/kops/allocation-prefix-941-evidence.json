@@ -1,0 +1,14 @@
+{
+  "job": 941,
+  "source": "f1c87789b76a4f20b0bdcb808d1967c5e89b34b3",
+  "kernel_source": "9472e7947e7f4f39e1c09e1c165d0ddb8fe6e924",
+  "input": "/workspaces/store/trees/edit-loop-native/inputs/linked-ir.bc",
+  "inventory_shards": 16,
+  "current_register_entries": 8,
+  "current_register_entries_projected": 1,
+  "percpu_modalloc_projected_pointer_parameters": 1,
+  "host_fixture_modes": 24,
+  "new_guest_verified": null,
+  "source_bitcode_emitted": false,
+  "measurement_definitions": "unchanged"
+}

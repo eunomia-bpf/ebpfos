@@ -1,0 +1,81 @@
+fragment_value_abi tnum_strn arguments=4
+fragment_value_abi ioperm_get arguments=4
+promoted_pointer_abi get_max_inline_xattr_value_size pointers=1
+promoted_pointer_abi rb_range_meta pointers=1
+promoted_pointer_abi invoke_bpf_prog pointers=1
+fragment_value_abi tnum_overlap arguments=4
+WK_EXTRACT_PEAK_KIB 1806264
+promoted_pointer_abi bpf_selem_free_list pointers=1
+fragment_value_abi bpf_push_jmp_history arguments=5
+promoted_pointer_abi net_dim_get_tx_moderation pointers=1
+promoted_pointer_abi sane_fdtable_size pointers=1
+promoted_pointer_abi tcp_accecn_process pointers=1
+promoted_pointer_abi tcp_accecn_option_init.33627 pointers=1
+WK_EXTRACT_PEAK_KIB 1806520
+promoted_pointer_abi net_dim_get_tx_irq_moder pointers=1
+promoted_pointer_abi rtc_ktime_to_tm pointers=1
+promoted_pointer_abi xdp_copy_frags_from_zc pointers=1
+promoted_pointer_abi find_microcode_in_initrd pointers=1
+WK_EXTRACT_PEAK_KIB 1806520
+promoted_pointer_abi rb_range_buffer pointers=1
+promoted_pointer_abi __process_kf_arg_ptr_to_graph_root pointers=1
+promoted_pointer_abi do_move_mount pointers=2
+promoted_pointer_abi net_dim_get_rx_moderation pointers=1
+fragment_value_abi tnum_is_aligned arguments=3
+promoted_pointer_abi count_tags pointers=1
+WK_EXTRACT_PEAK_KIB 1806520
+fragment_value_abi xfpregs_get arguments=4
+promoted_pointer_abi net_dim_get_rx_irq_moder pointers=1
+promoted_pointer_abi fanotify_events_supported pointers=1
+promoted_pointer_abi aot_address_name pointers=2
+fragment_value_abi tnum_in arguments=4
+promoted_pointer_abi ovl_dir_reset pointers=2
+WK_EXTRACT_PEAK_KIB 1806520
+promoted_pointer_abi net_dim_get_def_tx_moderation pointers=1
+fragment_value_abi xstateregs_get arguments=4
+fragment_value_abi __copy_xstate_to_uabi_buf arguments=6
+promoted_pointer_abi ext4_get_bitmap pointers=1
+fragment_value_abi tnum_sbin arguments=4
+promoted_pointer_abi update_protect_slice pointers=2
+WK_EXTRACT_PEAK_KIB 1806520
+promoted_pointer_abi net_dim_get_def_rx_moderation pointers=1
+fragment_value_abi copy_xstate_to_uabi_buf arguments=4
+promoted_pointer_abi bpf_mprog_tuple_put pointers=2
+promoted_pointer_abi find_cpio_data pointers=1
+WK_EXTRACT_PEAK_KIB 1806520
+promoted_pointer_abi simple_attr_write_xsigned pointers=1
+promoted_pointer_abi bd_yield_claim pointers=2
+promoted_pointer_abi match_number pointers=2
+WK_EXTRACT_PEAK_KIB 1806520
+WK_EXTRACT_PEAK_KIB 1806520
+promoted_pointer_abi pcpu_block_refresh_hint pointers=2
+promoted_pointer_abi entity_lag pointers=2
+promoted_pointer_abi write_irq_affinity pointers=1
+promoted_pointer_abi add_tracer_options pointers=2
+promoted_pointer_abi check_reg_type_with_state pointers=1
+WK_EXTRACT_PEAK_KIB 1806264
+promoted_pointer_abi inet_lhash2_bucket_sk pointers=1
+WK_EXTRACT_PEAK_KIB 1806520
+fragment_value_abi __audit_tk_injoffset arguments=2
+promoted_pointer_abi copy_map_value pointers=1
+promoted_pointer_abi __perf_pmu_remove pointers=1
+promoted_pointer_abi __parse_nl_addr pointers=1
+promoted_pointer_abi tcp_gso_tstamp pointers=1
+WK_EXTRACT_PEAK_KIB 1806520
+promoted_pointer_abi get_dirent_tail pointers=1
+promoted_pointer_abi pci_resource_io pointers=1
+promoted_pointer_abi skb_clone_fraglist pointers=1
+promoted_pointer_abi ip_mc_finish_output pointers=1
+WK_EXTRACT_PEAK_KIB 1806520
+promoted_pointer_abi build_open_how pointers=1
+promoted_pointer_abi percpu_modalloc pointers=1
+promoted_pointer_abi perf_event_groups_first pointers=1
+fragment_value_abi genregs_get arguments=4
+promoted_pointer_abi do_change_type pointers=2
+WK_EXTRACT_PEAK_KIB 1806392
+promoted_pointer_abi in_rbtree_lock_required_cb pointers=2
+fragment_value_abi tnum_step arguments=3
+promoted_pointer_abi mq_offload pointers=1
+promoted_pointer_abi netlink_allowed pointers=1
+WK_EXTRACT_PEAK_KIB 1806520
+WK_EXTRACT_PEAK_KIB 1806520

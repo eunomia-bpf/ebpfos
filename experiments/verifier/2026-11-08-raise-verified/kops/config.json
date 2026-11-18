@@ -163,7 +163,12 @@
     "register_mov_symbolic_fields_output": "raw/kops-call-model-register-mov-symbolic-fields-20261117",
     "register_mov_symbolic_fields_status": "failed syntax/simp; shelved after coordinator steering; no further MOV check queued",
     "mov_definition_gain": 0,
-    "mov_pre_freeze_definition_gain_committed": 0
+    "mov_pre_freeze_definition_gain_committed": 0,
+    "allocation_prefix_source": "f1c87789b76a4f20b0bdcb808d1967c5e89b34b3",
+    "allocation_prefix_inventory_job": 941,
+    "allocation_prefix_inventory_status": "SUCCESS24-modefixture16s/sharedtools54s/wholeNative16shardinventory35s;percpu_modalloc1pointerprojection;no guest result",
+    "allocation_prefix_inventory_output": "raw/kops-source-abi-inventory-register-allocation-prefix-20261118",
+    "allocation_prefix_next_load": "whole current934 register class, frozen6144/3/60/2048/600, after canonicalSource metadata refresh"
   },
   "source_register_contracts": {
     "kernel": "a7f4337b7",

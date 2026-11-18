@@ -1,0 +1,9 @@
+function,prior_normal_load,pointer_projection_in_complete_module,projected_pointer_parameters
+percpu_modalloc,rejected,True,1
+hash_cands,rejected,False,0
+module_section_image_alloc,rejected,False,0
+do_mount_setattr,rejected,False,0
+verify_reserved_gdb,rejected,False,0
+ext4_xattr_value_same,rejected,False,0
+__ext4_sb_bread_gfp,rejected,False,0
+posixtimer_get_target,rejected,False,0

@@ -369,3 +369,5 @@ c6acd9425_owner891,will-911,layout_annotated_source_fields,20,,5,14,0,0,939,1bud
 6f62d6e8f_owner934,will-937,historic_seven_full934_collection,7,,0,6,1,0,2,allmatched;1signal9incomplete;SourceprojectionreachesSrcLowerLoad;noextra guest;image1794941210014311661;notheadline
 6f62d6e8f_owner934,will-938,current_register_full934_collection,8,,0,8,0,0,2,R12zero;6oldplus2newregister;alltrusted;readonlycommoncollector;notheadline
 9472e7947_owner939,will-940,frozen_register_worker_loss_recovery,7,,0,6,0,0,132,1budget60CPU;0missing0infra;R12zero;alltrusted;Sourceunchanged;550sbinding;13GiBPSS3059465216;newNative+3vs4workers explicit
+9472e7947,941,allocation_prefix_host_controls,24,24,24,0,0,0,16,pass_existing_fixture_no_guest_claim
+9472e7947,941,allocation_prefix_native_inventory,8,,,,,,35,one_actual_pointer_projection_no_guest_claim
