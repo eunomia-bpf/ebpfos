@@ -7672,16 +7672,29 @@ Four of the five are admitted by the verifier as written; only
 `--verified-only` run exists: the four must stay verified, and
 `frame-overrun` must become a refusal.
 
-**One variant does not do what its name says.** `memerr` is
-`raw/components/case2-memerr-filemap/candidate/source/mm/filemap.c`: it drops
-the image's `xa_is_value(folio)` test, so a shadow or swap entry is no longer
-returned early. But `folio_try_get` still runs on it and fails, which sends the
-load round the retry — so the body reads no field of a value entry and the
-verifier admits it. The out-of-bounds memory error is the `alloc_pid` variant
-(`pid_max[ns->level - i + 1]`, `case2-memerr-allocpid`), and that run
+**The two variants named as memory errors are both admitted, for two different
+reasons.** In `scalar` the entry is dereferenced as an address on the
+value-entry path — `*(unsigned long *)(unsigned long)folio`, inside
+`if (!folio || xa_is_value(folio))`, before `goto out` — and the verifier
+accepts it, because what it checks is that `folio` came from the xarray, not
+that this path proved it a folio rather than a value. In `memerr` the
+`xa_is_value` test is dropped entirely, so a value entry is no longer returned
+early; but `folio_try_get` still runs on it and fails, which sends the load
+round the retry, so no field of a value entry is ever read as a folio and there
+is nothing for the verifier to catch. Both read `verified 1`,
+`pipeline_bugs 0`.
+
+The out-of-bounds memory error is the `alloc_pid` variant instead
+(`pid_max[ns->level - i + 1]`, `case2-memerr-allocpid`), and its run
 (`case2-inject-memerr-20261117`) read `pipeline_bugs 1` with
-`BPF program load failed: -ENOENT` — a load failure, not a verifier refusal.
+`BPF program load failed: -ENOENT`, whose own stderr line names the cause:
+`no legacy compiler stack size for alloc_pid; kernel checks BTF frames`. That
+is a load failure of the run's era, not a verifier refusal.
+
 So case study 2's stated goal ("注入的内存错误全部在运行前被拒") is not yet
-what the runs show, and the two candidate readings (a stricter verifier rule,
-or a variant that actually reads the value entry) both belong to the operator's
-design, not to this file. Recorded here as measured.
+what these runs show: of the two filemap memory errors, one is admitted
+outright and the other never reads the bad value, and of the one genuine
+out-of-bounds variant the recorded outcome is a load failure. Which reading to
+take — a stricter verifier rule, a variant that actually reads the value entry,
+or rerunning `alloc_pid` on the current loader — is the operator's design
+question, not this file's. Recorded here as measured.
