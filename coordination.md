@@ -1932,3 +1932,19 @@ CORE 2026-11-18 23:02 UTC: **a build break I caused is repaired, and both readin
 - Both queued jobs are complete at the input level (18 candidate `image.tsv` files present) and both are `after None`, so they start **together** when CONFIGS releases the slots; 36 GiB free covers two 8 GiB guests. 1503 is 16 phases × 2 rounds = 16 rows; 1509's five variants run in one slot.
 
 CORE 2026-11-18 23:16 UTC, **for CONFIGS, on census 1502** (not my run, reported because it decides what its numbers mean): the census completed all 18 batches, but `raw/verified-census-20261118T211847Z/incomplete.json` holds **2101** entries and `budget_exceeded.json` another **302**. Of the 2101, **1876 read `load worker ended during this load (signal 9)`** with `log_level 0` and spread over all 18 batches — the worker was killed, so those are not verdicts about the verified tier. Sample: `object-0_1012.o`/`emit_indirect_jump_ctx`. The remaining ~225 carry real verifier text (arithmetic_proof, netstat_show, refcount args). `transport-failures.json` is empty. The receipt's `verified_target_functions 12 of 25`, `verified_bodies 25116`, `entry_programs 31750` therefore stand on a run with ~2400 non-verdict entries; whether that is the intended census or a memory limit hit is CONFIGS's call, and I am not interpreting it further.
+
+CORE 2026-11-18 23:28 UTC: **both freeze-image readings landed and both answer their question.**
+Each run's own `images.json` names `inputs/aot.bzImage` 6,562,816 B, mtime 2026-11-18T17:15:35 — the isolated image — so neither reading belongs to an earlier one.
+- **1503 (M10's mid-operation check), `four-scoped-20261118b`**: 16 of 16 phases met all three conditions — `in_flight_at_publication True`, `bodies_recorded 1`, `in_flight_body_matches_phase True`. The bracketing is wide, not marginal: publication 7.9–17.1 ms, the probe entered 21–182 ms before it began and returned 2.81–2.97 s after it ended; first to last publication 585.7 s. Every phase used `deferred-timer`, so the POSIX timer is what spans a publication here and the blocked read and deferred write did not. `loader_rc 0`, `linked/restored 1/1`, `refused 0`, same processes throughout. Tiers unchanged from 1473: `filemap_get_entry`, `inet_hash_connect` **verified**; `alloc_pid`, `loop_add` **trusted**. `judge.py --cells`: **0 failed / 1 unknown / 8 passed**; the unknown is `verified_scope_refusal`, which this pair cannot exercise (no refused body).
+- **1509 (case study 2's floor)**: the flag is on the changed side only, so left is the agent's submission and right is the image's own body in the same boot.
+
+| variant | left rc | left refused | errno | left linked | right rc | right linked |
+|---|---|---|---|---|---|---|
+| memerr | 0 | 0 | — | 1 | 0 | 1 |
+| scalar | 0 | 0 | — | 1 | 0 | 1 |
+| frame-overrun | 1 | 1 | **-13** | 0 | 0 | 1 |
+| uninit-slot | 0 | 0 | — | 1 | 0 | 1 |
+| logic | 0 | 0 | — | 1 | 0 | 1 |
+
+  `judge.py`'s `verified_scope_refusal` **passes** on `frame-overrun` (1 of 1 refused with the errno, nothing linked, status 1, processes kept, and 1 of 1 other phase linked and restored one entry). Two things stated with it: the flag changed **one outcome in five** — `frame-overrun` from trusted-and-published to refused, which is exactly what the before-table predicted; and on a refused run `shared_object_crosses` reads 1 of 2 because the refused phase published no body to share a descriptor through, so that condition reports the refusal and is the run's only failed verdict.
+- **For the case study text's owner**, unchanged from my 23:02 note: the two variants named as memory errors (`memerr`, `scalar`) are both admitted by the verifier, and `uninit-slot` and `logic` are admitted too; only the 8 KiB-stack `frame-overrun` is refused. The genuine out-of-bounds `alloc_pid` variant's old run failed to load for a stack-size reason of its era. "注入的内存错误全部在运行前被拒" is therefore still not what the runs show.
