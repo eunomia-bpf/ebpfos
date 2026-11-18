@@ -446,19 +446,27 @@ static int defer(const char *path, unsigned seconds)
 		struct sigevent spec = {.sigev_notify = SIGEV_NONE};
 		timer_t timer;
 		int armed = timer_create(CLOCK_MONOTONIC, &spec, &timer) == 0 &&
-			    timer_settime(timer, 0, &fire, NULL) == 0;
+		    timer_settime(timer, 0, &fire, NULL) == 0;
+		/* The timer is armed before the loader publishes and the wheel
+		 * disarms it 3 s later, so its own interval is the one that
+		 * brackets the switch: armed_ns is on the guest's monotonic
+		 * clock, the same one the loader stamps with. */
+		unsigned long long armed_ns = armed ? now_ns() : 0;
 
 		printf("defer timer_armed %d\n", armed);
+		printf("defer timer_armed_ns %llu\n", armed_ns);
 		fflush(stdout);
 		if (armed) {
 			struct itimerspec left;
+			int fired;
 
 			while (nanosleep(&wait, &wait) && errno == EINTR)
 				;
 			/* A disarmed timer has a zero it_value: the wheel ran it. */
-			printf("defer timer_fired %d\n",
-			       timer_gettime(timer, &left) == 0 &&
-			       left.it_value.tv_sec == 0 && left.it_value.tv_nsec == 0);
+			fired = timer_gettime(timer, &left) == 0 &&
+				left.it_value.tv_sec == 0 && left.it_value.tv_nsec == 0;
+			printf("defer timer_fired %d\n", fired);
+			printf("defer timer_fired_ns %llu\n", now_ns());
 			fflush(stdout);
 			timer_delete(timer);
 		} else {

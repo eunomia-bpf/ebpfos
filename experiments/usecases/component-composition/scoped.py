@@ -740,32 +740,47 @@ def analyze(out, rounds, pair, components, combined=False):
         # both on the guest's CLOCK_MONOTONIC.
         published = _num('published')
         detached = _num('detached')
-        interval = None
+        # Every operation the phase's probe stamped, each as its own
+        # [entry, exit] on the guest's CLOCK_MONOTONIC: the blocked read, the
+        # one-shot timer (armed before the loader runs, disarmed by the wheel
+        # 3 s later), and the AIO write (submitted before the loader too,
+        # completing within milliseconds). The check then asks which of them
+        # brackets the publication, rather than assuming one does.
+        candidates = []
         blocked = each.get('blocked') or {}
         entered = blocked.get('entered_ns')
         left = blocked.get('returned_ns')
         if entered and left and int(entered) < int(left):
-            interval = dict(operation='block-read', entered=int(entered), returned=int(left))
-        # The deferred write is submitted BEFORE the loader publishes (the
-        # controller starts it, then runs the loader), and collected 3 s
-        # after, so the operation's own interval is [submit, completion].
-        # `started_ns` is the collect call's own start, which is after the
-        # window and would put the whole interval past the publication.
+            candidates.append(dict(operation='block-read', entered=int(entered),
+                                   returned=int(left)))
         deferred_text = read('state-defer-' + row['phase']) or ''
+        armed_ns = grabbed(r'^defer timer_armed_ns (\d+)', deferred_text, re.M)
+        fired_ns = grabbed(r'^defer timer_fired_ns (\d+)', deferred_text, re.M)
+        if armed_ns and fired_ns and int(armed_ns) < int(fired_ns):
+            candidates.append(dict(operation='deferred-timer', entered=int(armed_ns),
+                                   returned=int(fired_ns)))
         submitted = grabbed(r'^step defer-submitted (\d+)', deferred_text, re.M)
-        finished = grabbed(r'^defer events \d+ res -?\d+ res2 -?\d+ waited_ns \d+ '
-                           r'started_ns \d+ completed_ns (\d+)', deferred_text, re.M)
-        submitted, finished = submitted or started, finished
-        if submitted and finished and int(submitted) < int(finished):
-            interval = dict(operation='deferred-work', entered=int(submitted),
-                            returned=int(finished))
+        completed = grabbed(r'^defer events \d+ res -?\d+ res2 -?\d+ waited_ns \d+ '
+                            r'started_ns \d+ completed_ns (\d+)', deferred_text, re.M)
+        if submitted and completed and int(submitted) < int(completed):
+            candidates.append(dict(operation='deferred-write', entered=int(submitted),
+                                   returned=int(completed)))
+        published_end = _num('published_end')
+        def brackets(one):
+            return (published is not None and published_end is not None and
+                    one['entered'] < published and one['returned'] > published_end)
+        # Prefer an interval that spans the whole publication; otherwise the
+        # earliest one recorded, so a phase that straddled nothing still says
+        # which operation was closest to the switch.
+        interval = (next((one for one in candidates if brackets(one)), None) or
+                    (candidates[0] if candidates else None))
+        row['operations_stamped'] = len(candidates)
         # In flight at the publication: entered before it began and exited
         # after it ended. A publication the loader never stamped leaves the
         # verdict unknown rather than passing.
         row['in_flight_at_publication'] = (
-            None if (interval is None or published is None or _num('published_end') is None)
-            else int(interval['entered']) < published and
-                 int(interval['returned']) > _num('published_end'))
+            None if (interval is None or published is None or published_end is None)
+            else brackets(interval))
         row['in_flight_operation'] = interval and interval['operation']
         row['in_flight_entered_ns'] = interval and interval['entered']
         row['in_flight_returned_ns'] = interval and interval['returned']
