@@ -66,6 +66,17 @@ ARMS = {
 # One transaction allocates a fresh set of relation pages on tmpfs and then
 # frees them, so the next one allocates again: page-cache churn at a size the
 # guest can hold for the whole measured window.
+#
+# The guest is 6 GiB and /tmp names its own size. `guest()` defaults to 2 GiB
+# and a size-less tmpfs takes half of RAM, so /tmp was 1 GiB — exactly
+# PostgreSQL's default `max_wal_size`. The WAL reached its first recycle
+# boundary at 1.9 s of a 30 s window, the next segment's write found no space,
+# and the server died with `PANIC: could not write to file
+# "pg_wal/xlogtemp...": No space left on device` (2026-11-18 17:52 and 21:14,
+# every arm). A window that stops early still prints a rate, for the part it
+# covered and not for the workload; `window()` now reports that length with it.
+GUEST_MIB = 6144
+TMPFS = 'size=3G'
 WORK = '''INSERT INTO ins SELECT g, repeat('x', 100) FROM generate_series(1, 500) g;
 TRUNCATE ins;
 '''
@@ -105,15 +116,36 @@ def staged(tree):
             for name, source in json.loads((export/'files.json').read_text()).items()}
 
 
-def read_rate(folder, name):
-    """pgbench's own reported tps for one client window, or ''."""
+def window(folder, name):
+    """pgbench's own report of one client window: tps, duration, its own length.
+
+    A window that stopped early (the guest's tmpfs filled, PostgreSQL PANICed)
+    still prints a `tps =` line for the part it ran. `duration` is what the
+    window was asked for and `seconds` is the length pgbench actually covered,
+    so a rate can never stand for a window that did not happen.
+    """
     path = folder/'run'/SCOPE/(name+'.txt.gz')
+    out = dict(rate='', duration='', seconds='')
     if not path.is_file():
-        return ''
+        return out
+    transactions = 0
     for line in gzip.decompress(path.read_bytes()).decode().splitlines():
         if line.startswith('tps = ') and '(without initial connection time)' in line:
-            return float(line.split()[2])
-    return ''
+            out['rate'] = float(line.split()[2])
+        elif line.startswith('duration: '):
+            out['duration'] = int(line.split()[1])
+        elif line.startswith('number of transactions actually processed: '):
+            transactions = int(line.split(': ')[1])
+    # pgbench prints a rate, not a length; the rate is transactions over the
+    # seconds it actually ran, so that quotient is the window it measured.
+    if out['rate'] and transactions:
+        out['seconds'] = round(transactions/out['rate'], 2)
+    return out
+
+
+def read_rate(folder, name):
+    """pgbench's own reported tps for one client window, or ''."""
+    return window(folder, name)['rate']
 
 
 # The postgres account the bundle's own launch text creates; SETUP gives the
@@ -141,6 +173,9 @@ def launch_text(bound, warm, duration):
                   "/candidate/image.tsv -- /server.sh'")
     return '\n'.join([
         apps.SETUP,
+        # SETUP mounts a size-less tmpfs, which takes half of the guest's RAM;
+        # the WAL of a 30 s window is larger than that.
+        '/bin/busybox mount -o remount,' + TMPFS + ' /tmp',
         'export LD_LIBRARY_PATH="$(/bin/busybox cat /library-path)"',
         ACCOUNT,
         'mkdir -p /tmp/pg/data /tmp/pg/socket',
@@ -202,16 +237,19 @@ def run_arm(tree, raw, arm, boots, warm, duration):
         (folder/'launch.sh').write_text(launch_text(bound, warm, duration))
         files = files_for(tree, raw, folder, bound)
         guest(folder, folder/'run', tree/'inputs/native.bzImage', files,
-              (folder/'launch.sh').read_text(), SCOPE, kernel_args='pti=off',
+              (folder/'launch.sh').read_text(), SCOPE, memory_mib=GUEST_MIB,
+              kernel_args='pti=off',
               retire_staging=True,
               staging_root=Path('/var/tmp/case1-throughput-staging')/arm/('boot-%02d' % index))
         publication = folder/'run'/SCOPE/'publication.json.gz'
+        measured = window(folder, 'database')
         row = dict(arm=arm, boot=index, warm_rate=read_rate(folder, 'database-warm'),
-                   measured_rate=read_rate(folder, 'database'),
+                   measured_rate=measured['rate'],
+                   seconds=measured['seconds'], duration=measured['duration'],
                    publication=(json.dumps(json.loads(gzip.decompress(publication.read_bytes())))
                                 if publication.is_file() else None))
         rows.append(row)
-        print(json.dumps({k: row[k] for k in ('arm', 'boot', 'warm_rate', 'measured_rate')}),
+        print(json.dumps({k: row[k] for k in ('arm', 'boot', 'warm_rate', 'measured_rate', 'seconds')}),
               flush=True)
     return rows
 
@@ -245,9 +283,16 @@ def summarize(raw):
         # process running native code, and its rate is not the bound rate.
         receipts = [receipt(row['publication']) for row in rows
                     if row['arm'] == arm and row['publication'] not in ('', 'None')]
+        # A window that stopped early reports the rate of the part it ran. The
+        # covered and asked-for lengths are printed beside the rate, so a rate
+        # is never read as evidence for a window that did not happen.
+        boot_rows = [row for row in rows if row['arm'] == arm and row['measured_rate']]
+        covered = ','.join(str(row.get('seconds', '')) for row in boot_rows)
+        asked = ','.join(str(row.get('duration', '')) for row in boot_rows)
         out.append(dict(arm=arm, boots=len(mine),
                         median='%.2f' % statistics.median(mine),
                         iqr='%.2f-%.2f' % (low, high),
+                        seconds=covered, asked=asked,
                         publication=len(receipts),
                         attempted=sum(1 for r in receipts if r.get('publication_attempted')),
                         linked=','.join(str(r.get('linked_entries', '')) for r in receipts),
