@@ -186,7 +186,14 @@
     "allocation_prefix_class_actual_memory_bytes": 16106127360,
     "allocation_prefix_class_sampled_pss": 12589171712,
     "allocation_prefix_class_source_projection": "percpu_modalloc Source/lowered/load all4DIentriesfor3LLVMparameters",
-    "next_register_work": "six remaining register entries; two offset_bounds outcomes handed to VERIFIED; no identical replay"
+    "next_register_work": "six remaining register entries; two offset_bounds outcomes handed to VERIFIED; no identical replay",
+    "union_pointer_source": "5a59a3e96e72fc87ee8a70753ec7af758bf6e9ac",
+    "union_pointer_inventory_job": 946,
+    "union_pointer_inventory_after": 945,
+    "union_pointer_inventory_trial": "1794967233182714818",
+    "union_pointer_inventory_status": "QUEUED AFTER945; existing26-modefixture/sharedtools/wholeNative16shardinventory, noSourcebitcode/guest; actualprojectionpending",
+    "union_pointer_inventory_output": "raw/kops-source-abi-inventory-register-union-pointer-views-20261118",
+    "union_pointer_cause": "file anonymousunion f_path constpath and __f_path plainpath expose identical pointer fields; every-view agreement supplies source layout, no active-member choice or pointer authority"
   },
   "source_register_contracts": {
     "kernel": "a7f4337b7",
