@@ -18,7 +18,10 @@ trusted.** Job 1434, on the image linked 2026-11-17 14:58 from kernel
 all sixteen phases, from each phase's own transaction receipt. Sixteen of
 sixteen phases also read `loader_rc 0`, `linked_entries 1`,
 `restored_entries 1`, `other_task_executions 0` and
-`shared_object_read_across_cgroups True`.
+`shared_object_read_across_cgroups True`. The last of those is a possible
+observation that never ran on this harness, not a measured zero — the field
+behind it is absent on every row; see "`global_change` cannot fail on this
+harness" below (CORE, 2026-11-18).
 
 The same split was read before on job 1302 (kernel `c6acd9425e`, source
 `b25c104fa1`), and an earlier pair on job 1125's image (jobs 1145–1147) read
@@ -1631,7 +1634,7 @@ Raw: `TREE/raw/components/compose-scoped-20261112/scoped.csv` and
 | both applications continued through every phase | **36 of 36** (`same_processes` true, both round counters advancing) |
 | publication linked and restored | **18 of 36** |
 | execution observed by the witness | 15 of 36 |
-| phases whose change reached the other cgroup | **0** (`other_task_executions` 0 everywhere) |
+| phases whose change reached the other cgroup | **0**, but from a column that never carries a verdict on this harness (`other_task_executions` 0 everywhere because its witness field is absent — see the `global_change` note) |
 
 The 18 successes are exactly three components — `avg_vruntime`,
 `place_entity`, `vruntime_eligible` — publishing in both cgroups on all three

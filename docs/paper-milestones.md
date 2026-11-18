@@ -77,7 +77,9 @@ For each milestone, when reached:
     `/workspaces/store/trees/edit-loop-native`.
   - Tier and correctness: job **1434**, `raw/components/four-scoped-20261117`,
     16 phases each with `loader_rc 0`, `linked_entries 1`, `restored_entries 1`,
-    `other_task_executions 0`, `shared_object_read_across_cgroups true`;
+    `publication_error` and `restoration_error` 0, and
+    `shared_object_read_across_cgroups true` (which side that means is the
+    caveat below);
     `judge.py` **6 passed, 0 failed, 1 unknown** (`cells_read_full_file`,
     re-run by CORE 2026-11-17; the unknown is the dropped-branch check, which
     needs the per-file regression cells). Six is the count for a run-only
