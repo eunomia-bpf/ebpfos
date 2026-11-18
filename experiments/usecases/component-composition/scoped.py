@@ -669,7 +669,13 @@ def analyze(out, rounds, pair, components, combined=False):
         row['switch_after_ns'] = crossing.get('after')
         row['deferred_queued_ns'] = crossing.get('queued')
         # Queued before the switch and completed after it: the ordering the
-        # claim needs, not merely a completion.
+        # claim needs, not merely a completion. This test only compares the
+        # submit time against the window's close, and the window is ~31 s
+        # while the deferral is 3 s, so it passes whether or not the work
+        # finished before the window did (CORE, 2026-11-17). The completion
+        # claim is carried by the loader's own `control_ns publish`
+        # (7.5-11.2 ms) against `queued + 3 s`, which leaves >= 2.99 s in
+        # every phase of 1434.
         def _num(name):
             value = crossing.get(name)
             return int(value) if value and str(value).isdigit() else None

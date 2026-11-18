@@ -211,6 +211,19 @@ For each milestone, when reached:
     applications were making progress while the switch happened rather than
     being parked. Both halves read from the run's own CSV by CORE
     2026-11-17.
+  - Deferred work completing *after* the switch needs its own argument,
+    because the column that looks like it does not prove it: `scoped.py:677`
+    sets `deferred_crossed_switch` from `queued < after` alone, and with a
+    ~31 s window against a 3 s deferral that test passes whether or not the
+    work finished before the window closed. What does settle it: the loader's
+    own `control_ns publish` line gives the publication's duration,
+    **7.5–11.2 ms** across the 16 phases, while the deferral cannot complete
+    before `queued + 3 s` (the probe's `nanosleep` then `io_getevents`,
+    `state.c:443-470`) and `queued` sits at or inside the window's start
+    (`queued − before` between −0.2 ms and +0.6 ms). Every phase therefore
+    completes **at least 2.99 s after** the publication ended. Both numbers
+    come from the run's own files — `switch-before-*`, `deferred-*` and the
+    loader logs — recomputed by CORE 2026-11-17.
   - Correctness corpora on the four-component pair, both recomputed from their
     CSVs by CORE 2026-11-17: LTP job 717,
     `raw/components/scoped-cases-four-20261113/scope-correctness.csv`, **2,996
