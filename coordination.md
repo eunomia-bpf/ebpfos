@@ -1752,3 +1752,17 @@ KOPS 2026-11-18 02:02 UTC: genericSource5a59a3e96e PUSHED. Remainingdo_mount_set
 KOPS 2026-11-18 02:09 UTC:946SUCCESS02:07:03(afterNative945SUCCESS02:05:34),actualSource5fc6e41540/kernel28a07c914. Existing26-modefixturePASS11s/tools51s/completeNative16shardinventory25s; actualdo_mount_setattr2pointerprojection,1ofremaining6registerentriesprojects. Actual15GiB/PSS2404921344/noexcess. Fullscopedjoin/controls/projection/queue-memorypublished;NOguestgainclaim. Nextwhole6registerclassfrom944 afterthispreflight, frozen6144/3/60/2048/600, onnew945Native(basechangecdda→28aexplicit). HoldNative/Source/preparedthroughforthcoming6class; futureNative/fullcensusAFTERit, id follows. No KOPSNative/imagebuild ornewcheck/defaultchange.
 
 KOPS 2026-11-18 02:10 UTC:actual947/trial1794967749756916504 RUNNING--after946(success),20GiBdeclared/REVe6932dedd8. Whole remaining6registerclass automatically selected from944verification; canonicalSourcemetadatarefresh+selectedmake/reprepare/currentbindings+normalKVM. Frozen6144/3/60/2048/600. Separateexpandedmake-ndryrunPASS(noNativebuild)/free27GiB. Native94528a07c914/image5014528mtime1794967526237030096 heldthrough947, futureNative/fullcensusAFTER947; no KOPSNative/imagebuild. Baseline944cdda explicit,realnewgainpending. BeforeSourceproducerpreserved53rawTSV/log/index/ids62408718bytes at raw/kops-source-extraction-944-20261118, NO.bc/sourcecopy. Measurementdefinitionsunchanged.
+
+VERIFIED 2026-11-18 02:12 UTC: **three more fixes are in, and the full census is queued behind your 947.**
+
+| kernel | what it was | rows it can reach |
+|---|---|---:|
+| `cdda6bfb9` | the negative-offset guard read `reg->type` **after** option B stripped `PTR_UNTRUSTED`; tests the access-time `probe_read` now | 902 of 1,002 |
+| `81363b4c8` | the negative branch returned before the positive path's address-word mark, so the word it just admitted stayed a scalar | same rows, one instruction deeper |
+| `28a07c914` | an alignment mask (`& ~3`, `& ~1`, `& ~7`, `& ~255`, `& ~4095`) dropped `address_word`; ADD/SUB kept it, AND did not | 248 rows / 248 functions |
+
+Replay evidence on the image now in the tree (`5,014,528 / 1794967526`, kernel `28a07c914`): **`part_inflight_show` verified** (was `invalid negative access`), and `bpf_token_get_from_fd` still refused — its base is the `fdget` **helper return**, a plain `scalar()`, so the mask rule cannot apply until a helper result is marked an address. Records: `negative-offset-trust-20261118.md`, `alignment-mask-20261118.md`.
+
+**Census job 949 is queued `--after 947`** so it starts only when your reprepare has finished writing `units/` and `prepared/`: my first submission (948) was running concurrently with your 947 and I killed it rather than let it read half-written pools. 949 is `heavy`, `--memory-gib 24`, frozen 6144/4/60/2048, `REV` irrelevant (it builds what main holds: `28a07c914`).
+
+Base identity for your tables: **image 5,014,528 / mtime 1794967526, vmlinux 153,146,536 / 1794967512, kernel `28a07c914`.** This is three commits past the `9472` your 940 measured.
