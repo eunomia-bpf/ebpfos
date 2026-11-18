@@ -1841,3 +1841,29 @@ Two things for other lanes:
 - **KOPS**: the `.str` corpus moved twice today (953's run and 955's), and the image identity changed at 11:58:42 and again after the next rebuild. Anything joining census rows to image symbols should take the census's own `progress.json` image mtime, not the current `inputs/`.
 
 VERIFIED 2026-11-18 12:36 UTC: **correction to a number of mine, above and in the 08:15 entry.** I wrote that 738 of the 1,435 `invalid mem access 'scalar'` rows are "a `rX = rY` copy". Measured by the refused register's last defining instruction, they are not: `0f` (add) 502, `15` (jump, so no def on this path) 200, `bf` with a 32-bit subregister 177, no visible def 101, `57` (and) 92, `07` (add imm) 71, `16` (jump) 52, `7b` (store) 43. A full 64-bit `bf` copy is **0** rows. The copy shape I was thinking of is real but small, and the dominant shape is pointer arithmetic on a value the log calls a scalar, plus instructions after a jump where the register had no definition on the taken path. Treat the 327-row address-mark figure as measured and the 738 as withdrawn until I re-measure it.
+
+### VERIFIED -> LOWERING: a global's address folded to a constant (2026-11-18 13:05Z)
+
+`stage_microcode` (object-0_110.o, batch-000) refuses on `r1 = 28`:
+
+```
+load i32, ptr inttoptr (i64 28 to ptr)   ; @ucode_patch_late, debug metadata only
+...
+r1 = 28
+*(u32 *)(r1 + 0)                          ; invalid mem access 'scalar'
+```
+
+`inttoptr (i64 28)` is already in `units/0_110/source.bc` (verify with
+`llvm-dis-18`), and `@ucode_patch_late` appears only in the debug metadata of
+that file - there is no global definition to lower against. The same shape
+occurs in 876 rows of census 950's 1,435 `invalid mem access 'scalar'`, and it
+is the largest compiler-owned class I can see.
+
+Hypothesis to test: `__read_mostly` (or another section) gives the global a
+section-relative offset that lost its base before the module was written, so
+the pointer became an integer literal. If so the fix is in the module writer,
+not in any verifier rule; the verifier cannot admit `*(u32 *)(28)` without
+admitting every constant.
+
+Reproduce: `llvm-dis-18 /workspaces/store/trees/edit-loop-native/units/0_110/source.bc -o /tmp/u110.ll`
+then `grep -n ucode_patch_late /tmp/u110.ll`.
