@@ -7405,8 +7405,11 @@ arm has nothing published. So every ratio below is *composition cost* — the
 price of carrying four published bodies inside one image — and none of them is
 a ratio against Native. The claim's clause asks for "the composed system's
 paired performance against Native", which needs a second arm booting
-`inputs/native.bzImage` on the same windows; `composed.py` boots
-`tree/'inputs/aot.bzImage'` only (line 220), so that arm has never been in any
+`inputs/native.bzImage` on the same windows; `composed.py` can boot either
+(`--image` takes `native` or `aot`, default `aot`, and the help calls a
+Native run "the second arm of a composed-vs-Native pair"), but every
+`composed.py` job on record — 682 to 1443 — left the default, so that arm
+has never been in any
 composed-cost run. `perf/attribution/pairs.py` is the driver that does
 alternate Native and AOT (line 3: "Each run boots one image … Pairs alternate
 image order to distribute host drift across arms"), which is how the M5
