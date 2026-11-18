@@ -159,11 +159,11 @@ def launch_text(bound, warm, duration):
         '  /bin/busybox sleep 0.1',
         'done',
         'echo "$ready" > /output/database-ready',
-        'pgbench -h /tmp/pg/socket -U postgres -f /create.sql -t 1 -n '
+        'pgbench -h /tmp/pg/socket -U postgres -d postgres -f /create.sql -t 1 -n '
         '> /output/database-create.txt 2>&1',
-        'pgbench -h /tmp/pg/socket -U postgres -f /work.sql -c4 -j2 -T@WARM@ -n '
+        'pgbench -h /tmp/pg/socket -U postgres -d postgres -f /work.sql -c4 -j2 -T@WARM@ -n '
         '> /output/database-warm.txt 2>&1',
-        'pgbench -h /tmp/pg/socket -U postgres -f /work.sql -c4 -j2 -T@DURATION@ -n '
+        'pgbench -h /tmp/pg/socket -U postgres -d postgres -f /work.sql -c4 -j2 -T@DURATION@ -n '
         '> /output/database.txt 2>/output/database.stderr',
         "su -s /bin/sh -c 'pg_ctl -D /tmp/pg/data -m fast -w stop' postgres "
         '> /output/database-stop.txt 2>&1',
