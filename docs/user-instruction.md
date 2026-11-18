@@ -2036,3 +2036,9 @@ Recorded 2026-11-18 06:5x UTC, while the coordinator was writing docs/paper-1201
 > 论文不重要, 现在情况如何,完整说?
 
 Applied: the experiments and the freeze come first; the coordinator's paper-1201 work waits for the freeze numbers.
+
+Recorded 2026-11-18 07:5x UTC, after the coordinator reported that a verifier change rebuilds the kernel and, through make's timestamps on inputs/native.vmlinux, repackages every unit (will job 868: 1 h 24 min, 31,690 program.o rewritten, 0 bound.o changed), and that PERF's static instruction work was stopped in favour of profiling:
+
+> perf 也不需要做了? verifier 要确保不允许重新编译.
+
+Applied: a verifier change rebuilds only the verifier in the kernel the verify-only guests boot; it recompiles no unit, repackages nothing and relinks no image (docs/design/changes.md 2026-11-14 already says so). The first sentence is a question; the coordinator answered it in chat.
