@@ -7164,10 +7164,14 @@ per-arm medians):
 | 1215 | poll | 1.027 | 0.999 | 1.004 | 0.999 | 1.002 | 0.995 | 1.016 | 1.003 | 1.056 | 0.814 |
 
 `socket`, `read`, `write`, `pipe`, `mmap` and `file-write` are within ±2.1 % in
-every run once the predecessor is matched; `getpid`, `file-fault` and `kv`
-remain wide (0.73–1.03, 0.95–1.33, 0.81–4.26) and are named as the three modes
-whose per-run variance is too large at this window length to be read as a
-ratio.
+every run once the predecessor is matched (the largest is `mmap` at 2.00 % in
+1210, then `pipe`, `socket` and `file-write` at 1.90 %); `getpid`, `file-fault`
+and `kv` remain wide (0.73–1.03, 0.95–1.33, 0.81–4.26) and are named as the
+three modes whose per-run variance is too large at this window length to be
+read as a ratio. `file-stat` is the seventh mode and sits in neither list: its
+0.72 in the four FIFO runs and 1.00 in the three poll runs is the harness
+effect above, not a spread, so it is read from a poll run only (1.000 / 1.000
+/ 1.003 in 1199, 1203, 1215) and never pooled.
 
 `file-fault` remains the one mode whose control arm is unstable in every run
 (per-pair ratio 0.23–1.79 across the seven), so its ratio is always quoted with
