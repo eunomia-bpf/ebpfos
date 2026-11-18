@@ -359,28 +359,30 @@ def main():
                    'this run recorded no switch boundary; the ordering needs one')
 
         # M10's temporal version consistency, from the record rather than
-        # from durations: an operation that was in flight across the
-        # publication, and the one version the witness recorded for it. A
-        # phase whose loader stamped no publication, or whose probe recorded
-        # no operation, is unknown, and so is a phase whose recorded body is
-        # not the body that phase published.
-        moved = [row for row in run if row.get('in_flight_at_publication') in ('True', 'False')]
-        if moved:
-            held = [row for row in moved
-                    if row['in_flight_at_publication'] == 'True' and
-                    row.get('in_flight_body_matches_phase') == 'True']
+        # from durations: an operation in flight across the publication, and
+        # the one version the witness recorded for that phase. A phase whose
+        # operation did not span the publication is not evidence either way
+        # and is not counted against the claim; a phase that did span it and
+        # whose recorded body is not the body it published is a failure; a
+        # run in which no operation spanned a publication has demonstrated
+        # nothing and reads unknown.
+        spanning = [row for row in run if row.get('in_flight_at_publication') == 'True']
+        if spanning:
+            held = [row for row in spanning
+                    if row.get('in_flight_body_matches_phase') == 'True']
             record('temporal_version_consistency',
-                   'pass' if len(held) == len(moved) else 'fail',
+                   'pass' if len(held) == len(spanning) else 'fail',
                    '%d of %d phases ran an operation across their own '
-                   'publication with the version they published in flight '
-                   '(entered before the publication began, returned after it '
-                   'ended; the body is the witness\'s program id for that '
-                   'interval)' % (len(held), len(moved)))
+                   'publication, and the body the witness recorded for each '
+                   'was the body that phase published (%s)'
+                   % (len(held), len(spanning),
+                      ', '.join('%s:%s' % (row['phase'], row['in_flight_operation'])
+                                for row in spanning[:4])))
         else:
             record('temporal_version_consistency', 'unknown',
-                   'this run recorded no in-flight interval over a publication: '
-                   'the loader stamped no publication instant, or the probe '
-                   'recorded no operation inside the window')
+                   'no phase recorded an operation spanning its publication: '
+                   'the loader stamped no publication instant, or no probe '
+                   'interval enclosed it')
 
     if args.run and (args.run / 'scoped.csv').is_file():
         # Whether the call that should reach the driver's body was taken, from
