@@ -43,16 +43,26 @@ different repairs:
 
 No repair is in this table; it is the split that decides which one to write.
 
-## Why skipping offset tracking is safe (fix 4)
+## What skipping offset tracking guarantees (fix 4)
 
 An untrusted pointer's loads are already probe reads. In `check_mem_access`
 the address-word/untrusted branch sets `insn_aux_data[insn_idx].probe_load`
-when the offset is not a linked-image constant (verifier.c:10145), and
+when the offset is not a linked-image constant (verifier.c:10234), and
 `fixups.c:970` turns that instruction into `BPF_PROBE_MEM`, whose faulting
-access yields zero. So an untracked offset cannot make the load read a
-different object: the JIT's fault fixup is the guard. Trusted pointers keep
-their `check_reg_sane_offset_scalar`/`_ptr` checks unchanged, and a write
-through an untrusted pointer stays a plain store, exactly as Native's was.
+access yields zero. The guarantee is therefore exactly this: **the access does
+not fault**. An offset the verifier no longer tracks is not proven to stay
+inside its object, so it can land on another mapped object and read that
+object's bytes without faulting; the load then returns those bytes rather than
+zero. What the JIT fixup rules out is an unmapped-address fault, not a read of
+the wrong object — the source's own invariant is what says the offset names the
+object the native function meant (option B). Trusted pointers keep their
+`check_reg_sane_offset_scalar`/`_ptr` checks unchanged, and a write through an
+untrusted pointer stays a plain store, exactly as Native's was.
+
+Corrected 2026-11-18 after the six-hour audit: this file previously said an
+untracked offset "cannot make the load read a different object". That is
+stronger than the mechanism proves; the verified tier is reported with the
+"does not fault" guarantee.
 
 ## Measured split of the unbounded-min family, twelve batches
 
