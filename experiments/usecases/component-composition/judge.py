@@ -422,6 +422,62 @@ def main():
                    'served; sample result %r'
                    % (len(served_rows), len(loop),
                       (loop[0].get('loop32_result') or '')[:60]))
+        # Case study 2's own claim, in the record: a version the verifier
+        # rejects is refused for the agent's scope instead of being retried
+        # trusted, and the application carries on. A refused phase must show
+        # the verifier's errno, no entry published, a nonzero loader status,
+        # and the same processes before and after; a phase that published
+        # must show a zero status with one entry linked, and no refusal. A run
+        # that was never offered a refused body says nothing about the
+        # refusal path and reads unknown rather than pass.
+        if run and 'refused' in run[0]:
+            refused_rows = [row for row in run
+                            if (row.get('refused') or '') != '' and
+                            int(row.get('refused') or 0) > 0]
+            if not refused_rows:
+                record('verified_scope_refusal', 'unknown',
+                       'no phase was offered a body the verifier refused, so '
+                       'the refusal path was not exercised')
+            else:
+                def refusal_ok(row):
+                    err = row.get('refusal_error')
+                    return (err not in (None, '') and int(err) < 0 and
+                            not int(row.get('linked_entries') or 0) and
+                            row.get('loader_rc') not in ('0', '') and
+                            row.get('same_processes') == 'True')
+                held = [row for row in refused_rows if refusal_ok(row)]
+                keep_ids = {id(row) for row in refused_rows}
+                clean = [row for row in run if id(row) not in keep_ids]
+                dirty = [row for row in clean
+                         if row.get('loader_rc') != '0' or
+                         not int(row.get('linked_entries') or 0) or
+                         not int(row.get('restored_entries') or 0)]
+                held_ids = {id(row) for row in held}
+                missed = [row for row in refused_rows if id(row) not in held_ids]
+                record('verified_scope_refusal',
+                       'pass' if len(held) == len(refused_rows) and not dirty
+                       else 'fail',
+                       '%d of %d phases refused the body the verifier rejected '
+                       '(errno %s; %d entries linked; loader status %s) with the '
+                       'application keeping its processes, and %d of %d other '
+                       'phases linked and restored one entry: %s%s'
+                       % (len(held), len(refused_rows),
+                          ','.join(sorted({str(row.get('refusal_error')) for row in held})) or 'none',
+                          sum(int(row.get('linked_entries') or 0) for row in held),
+                          ','.join(sorted({str(row.get('loader_rc')) for row in held})) or 'none',
+                          len(clean) - len(dirty), len(clean),
+                          ', '.join('%s:%s' % (row['phase'], row.get('component'))
+                                    for row in refused_rows[:3]),
+                          '' if not missed else
+                          '; a phase carrying a refusal failed on: ' +
+                          ', '.join('%s(rc %s, linked %s, restored %s, errno %s, '
+                                    'same processes %s)'
+                                    % (row['phase'], row.get('loader_rc'),
+                                       row.get('linked_entries'),
+                                       row.get('restored_entries'),
+                                       row.get('refusal_error'),
+                                       row.get('same_processes'))
+                                    for row in missed[:3])))
 
     if args.pair and args.pair.is_file():
         pair = json.loads(args.pair.read_text())
