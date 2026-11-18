@@ -12,10 +12,21 @@ rows from full diagnostics.
 | 82 | pointer vs pointer | no |
 | 69 | pointer vs pointer | yes |
 
-The 312 are the ones with a cause: the same load instruction sees a walked
-BTF pointer on one visit and, on another, the address word that load itself
-returned. Of the 312, 84 have the admission at the very instruction that
-conflicts and the rest within a few instructions of it.
+The 394 scalar-vs-pointer rows are the ones with a cause: the same
+instruction sees a walked BTF pointer on one visit and an address word on
+another. Two shapes, both admitted by the same branch:
+
+- `sg_free_table` (a load): the scalar side is the address word a load at
+  that instruction returned, and the log carries the option-A line. 84 of the
+  312 have the admission at the conflicting instruction itself; the rest
+  within a few instructions of it.
+- `apply_wqattrs_prepare` (a store: `*(u8 *)(r6 +92) = 1`): the scalar side
+  is an address word used as a store destination, and no option-A line is
+  printed because that branch's store path prints none. The 82 rows without
+  the line are this shape.
+
+The address-word branch at `verifier.c:10231` accepts both reads and writes
+(`t == BPF_WRITE` falls through with nothing to mark), so it covers both.
 
 ## `sg_free_table` (object-0_1021.o), replayed on the current image
 
