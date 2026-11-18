@@ -971,7 +971,45 @@ a specialization gain. Detailed inputs and outcomes are in
 and
 [mixed-file-handles-same-filesystem-20261117.csv](mixed-file-handles-same-filesystem-20261117.csv).
 Raw output remains at TREE/raw/usecase-applications/
-20261117-case4-same-filesystem-native. The compiled-image counterpart is
-queued after the new full image and its paired measurements; this Native
-proof does not substitute for that execution. Paper, design and benchmark
-settings stay unchanged.
+20261117-case4-same-filesystem-native. The compiled-image counterpart
+completes separately below. Paper, design and benchmark settings stay
+unchanged.
+
+### Same-filesystem file lifetimes on the refreshed compiled image, November 18
+
+Question: does the same lifetime control pass on the new full compiler image
+after its paired workloads? Job 1463 /1794940257244549389 passes in
+102 target seconds, one real KVM guest, 00:12:24–00:14:06 UTC. Requested
+source is 7e3930f742; actual source is 2a37146113 / kernel 4e83a3af00.
+It boots the new isolation AOT image, 6,554,624 bytes / mtime_ns
+1794958855916906664, and keeps the same original operations-only package,
+target, peer and unchanged application commands/durations/switch points.
+No new image or base is built for this control.
+
+| Observation | Compiled image result |
+| --- | --- |
+| Target / peer filesystem type | tmpfs `0x1021994` / `0x1021994` |
+| Old handles / new handles during publication | Original unbound / selected bound, for both distinct inodes |
+| Retained selected target and peer after withdrawal | Published tables and callbacks retained |
+| Fresh target and peer after withdrawal | Original callbacks, unbound |
+| Exact target / peer transfers | Five / five, 4,096 / 35 bytes each |
+| Root and operations table published / restored | One / one each, zero errors |
+| Active clients in all four snapshots | nginx, Redis and PostgreSQL |
+| Worker/client statuses, sampled HTTP/Redis integrity, pg_amcheck | All zero |
+
+The eleven exact handle observations and ten byte-success markers agree
+with the same creation/lifetime semantics observed on Native 1462. The
+selected method loads and executes through the trusted tier after its
+recorded normal-verifier pipe-buffer offset rejection. This control supplies
+neither new normal verification nor arbitrary pathname/inode filtering,
+per-request selection, every-response validation or an exhaustive concurrent
+owner-lifetime proof. Both newly created matching objects are selected.
+
+Unpaired diagnostic rates are nginx 46,773.09 requests/s, Redis SET/GET
+26,254.3/110,963.16 requests/s and PostgreSQL 3,254.658795 TPS. These
+separate correctness windows have different host exposure and supply no
+paired overhead ratio or specialization gain. The result and handle CSVs
+above now include both 1462 and 1463. Raw remains at TREE/raw/
+usecase-applications/20261117-case4-same-filesystem-aot, alongside the
+unchanged Native evidence. The original-body control passes both images;
+a correct specialized body faster than its matching Native remains open.
