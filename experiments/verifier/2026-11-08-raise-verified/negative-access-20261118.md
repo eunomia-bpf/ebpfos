@@ -79,4 +79,13 @@ them with the refused register redefined after it, so the admission is not the
 one at the access), and the 91 rows with no option-B line at all. Those are
 not this cause.
 
-No rule is relaxed by this record.
+## Implemented, and proven on the object
+
+`874866b96`-era image (job 954, 11:58:42) admits the fix: `use_source_invariant`
+returns whether it applied option B, `check_mem_access` hands that to
+`check_ptr_to_btf_access`, and the negative branch tests it beside `probe_read`.
+
+Replay of `object-0_1407.o` (`alternatives_smp_module_del`, census 950
+`R1 is ptr_list_head invalid negative access: off=-48`) on that image:
+**verified**, `loader_rc` 0, no diagnostic. The same object was rejected in
+census 950 and its guest died in census 953.

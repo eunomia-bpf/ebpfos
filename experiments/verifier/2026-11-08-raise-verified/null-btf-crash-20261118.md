@@ -116,8 +116,20 @@ Two changes, both in the same commit (`874866b96`):
    NULL for `PTR_TO_MEM`, which is one of the two base types this function
    accepts, so the guard belongs in the helper and not only at the call site.
 
-Both are compiled into `btf.o` and `verifier.o`. Not measured yet; job 954
-rebuilds Native and the replay of `object-0_99.o` is the first check.
+## Replay on the rebuilt image
+
+Job 954 rebuilt Native from `520ef44cd` (image 5,018,624 B, 11:58:42). Each
+replay loads the retained object in one guest with that image.
+
+| object | function | census 950 | census 953 | rebuilt image |
+|---|---|---|---|---|
+| object-0_99.o | vmscape_update_mitigation | verified | worker died | **verified** |
+| object-0_6141.o | flush_all_cpus_locked | verified | worker died | **verified** |
+| object-0_1317.o | rb_erase | rejected (`mem access 'scalar'`) | worker died | rejected, 232 `trusted_ptr_or_null_` |
+
+No guest returned an oops, and every replay's `loader_rc` was 0. `rb_erase`
+now walks past the read the rule marks and stops at the nullable family
+(`_or_null_`, 1,116 rows in census 950), which is a different mechanism.
 
 ## What the fix does not change
 

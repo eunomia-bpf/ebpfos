@@ -71,7 +71,13 @@ a component. Facts that make this exact:
 
 ## Status
 
-Compiled (`kernel/bpf/verifier.o`, 2026-11-18 11:01). **Not yet measured**: the
-image is in use by census 953, and rebuilding it mid-census would make one
-census span two images. The rebuild, the `sg_free_table` replay and the new
-census follow 953.
+## Proven on the object
+
+Job 954 rebuilt Native with the rule (image 5,018,624 B, 11:58:42). Replay of
+`object-0_1021.o` (`sg_free_table`, census 950 `same insn cannot be used with
+different pointers (scalar vs untrusted_`) on that image: **verified**,
+`loader_rc` 0, no diagnostic, 57 instructions. The same object was rejected in
+census 950 and its guest died in census 953.
+
+The remaining 151 rows of the family are the ptr-vs-ptr half (82 unmatched, 69
+with an option-A line), which the rule does not touch.
