@@ -194,6 +194,23 @@ For each milestone, when reached:
     `vfs_read,.text.vfs_read,0,859,jit` — so the subset object and the final
     image carry the same body size. All three read from disk by CORE
     2026-11-17; `llvm-objdump-18 -d -j .text.vfs_read` gives the counts.
+  - Publish-and-roll-back per phase is a column, not a claim: in 1434's
+    `scoped.csv` all 16 rows read `publication_attempted True`,
+    `publication_error 0`, `restoration_error 0`, `linked_entries 1`,
+    `restored_entries 1`, `loader_rc 0` — so the attempt, its success and the
+    undo each happened once per phase, in every phase. The undo is attested
+    positively, not merely by a zero: `image_link.c:1091` prints
+    `restored\t<N>` only when `bpf_link_detach` returns 0, and all **16**
+    loader logs in the run's export carry exactly `linked\t1` then
+    `restored\t1` (`guest/*.loader.log.gz`), so the detach took its success
+    branch every time. That log line and `restored_entries` come from the
+    same branch (`:1091` sets the flag, `:1097` writes it into the receipt),
+    so they corroborate one event rather than witnessing it twice. "Under load" is a separate column on the same rows: `left_rounds` and `right_rounds` each
+    record a `before`/`after` pair inside the phase, and both sides advance
+    in **16 of 16** (32 deltas, minimum 1, maximum 3, none ≤ 0), so the
+    applications were making progress while the switch happened rather than
+    being parked. Both halves read from the run's own CSV by CORE
+    2026-11-17.
   - Correctness corpora on the four-component pair, both recomputed from their
     CSVs by CORE 2026-11-17: LTP job 717,
     `raw/components/scoped-cases-four-20261113/scope-correctness.csv`, **2,996
