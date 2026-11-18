@@ -7744,3 +7744,11 @@ status, and the same processes before and after — and it requires every other
 phase to show loader status 0 with one entry linked and one restored. A phase
 carrying a refusal that fails any of the four is named in the verdict with its
 own numbers, so a partial pass cannot read as clean.
+
+The flag is on the changed side only: `scoped.py:251-268` maps `left` to the
+`changed` folder (the agent's submitted bodies, published into
+`/sys/fs/cgroup/left`) and `right` to `image` (the image's own bodies), and
+adds `--verified-only` when `side == 'left'`. So a refusal in this run is the
+agent's submission being refused while the image's own body keeps the loader's
+default path — which is what case study 2 claims, and why the right side must
+read unchanged whatever the left reads.
