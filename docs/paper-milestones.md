@@ -356,11 +356,21 @@ For each milestone, when reached:
       `other_task_executions` being a *possible* observation, not on a
       measured zero.
     - on the earlier six-component run `compose-pair2-20261112` (36 phases,
-      6 components × 3 rounds × 2 cgroups): `only_tunables` pass (that run's
-      packaged pair differs in 8 method bodies, the `ext4_*` set),
-      `duplicated_objects` pass (584 definitions over one object, none
-      repeated), `removed_reachable_code` pass (none dropped),
-      `handwritten_wrappers` pass (0 symbols outside the image).
+      6 components × 3 rounds × 2 cgroups): the four structural conditions
+      were judged there but on a **different package than the run booted** —
+      `judge.py --prepared inputs/usecases/components`, the ext4 pair, which
+      is what the runner points at in every judged run of this family.
+      Re-run by CORE 2026-11-18: `only_tunables` pass (1 of 1 packaged object
+      differs, 584 definitions, **8 of the package's 13 method bodies**
+      changed of 2 required; ten of the 13 are `ext4_*`, and the judge's
+      evidence line names the first three changed,
+      `ext4_fallocate`, `ext4_file_open`, `ext4_file_write_iter`), `duplicated_objects` pass (584 definitions over one object
+      per arm, none repeated), `removed_reachable_code` pass (none dropped),
+      `handwritten_wrappers` pass (0 symbols outside the image). The run's own
+      six components are unrelated to those four rows: `avg_vruntime`,
+      `inet_ehashfn`, `pipe_poll`, `place_entity`, `str2hashbuf_signed`,
+      `vruntime_eligible`, one method each, which the judge records
+      separately as `pair_components` (6 components carry 12 versions).
     The structural conditions are per packaged pair, so they do not transfer
     from one run to the other; each row above names the run it came from.
 - **Limits:** The composition-cost figure is stated against the same image

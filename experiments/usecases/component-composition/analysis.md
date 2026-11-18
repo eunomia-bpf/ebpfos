@@ -1752,16 +1752,29 @@ claim's fail list, each from measured data:
 
 | condition | verdict | evidence |
 |---|---|---|
-| only_tunables | pass | 1 of 1 packaged object differs, and **8 method bodies** differ (`ext4_fallocate`, `ext4_file_open`, `ext4_file_write_iter`, …) — re-run by CORE 2026-11-17, the judge's own count |
-| duplicated_objects | pass | 584 definitions over 1 object in each arm, none repeated |
-| removed_reachable_code | pass | 584 definitions in each arm, none dropped |
-| handwritten_wrappers | pass | 0 candidate symbols outside the image |
+| only_tunables | pass | **on the packaged pair, not on this run's six components**: 1 of 1 packaged object differs (584 definitions) and **8 method bodies** differ (`ext4_fallocate`, `ext4_file_open`, `ext4_file_write_iter`, …) of 2 required — re-run by CORE 2026-11-18, the judge's own count |
+| duplicated_objects | pass | same pair: 584 definitions over 1 object in each arm, none repeated (judge emits one row per arm, both pass) |
+| removed_reachable_code | pass | same pair: 584 definitions in each arm, none dropped |
+| handwritten_wrappers | pass | same pair: 0 candidate symbols outside the image |
 | application_restart | pass | 36 of 36 phases kept the same processes |
 | global_change | pass | 0 of 36 phases executed in the other cgroup |
 | witnessed_execution | record | 15 of 36 phases ran a published body under their own composition |
 | deferred_inconsistency | pass, weakly | the judge's own words: "15 of 36 phases witnessed execution under their own composition (**no deferred columns in this run**)" — so it is discharged by witnessed execution here, and this run says nothing about deferred work |
 | deferred_crossed_switch | **unknown here** | "this run recorded no switch boundary; the ordering needs one". Carried instead by job 1434, which has the columns: `deferred_inconsistency` 16 of 16 completed deferred work across the switch, `deferred_crossed_switch` 16 of 16 — but read that column as `queued < after` (its test is the one line in `scoped.py` that reads `queued < after`, `:683` in the 2026-11-18 tree), which a 31 s window against a 3 s deferral satisfies regardless of when the work finished; the completion *after* the switch is the separate argument from the loader's `control_ns publish` (7.5–11.2 ms) against `queued + 3 s`, leaving ≥ 2.988 s in every phase — the minimum is `right-c2-1` at 2.9885 s, the phase whose publication was the run's longest at 11.24 ms; `queued − before` spans −0.694 ms to +0.582 ms (CORE 2026-11-18) |
 | removes_reachable_code | **unknown** | needs the per-file regression cells; that check is wired (`--cells`) and awaits a per-file run |
+
+The four structural rows above come from `judge.py --prepared
+inputs/usecases/components`, which is the **ext4** package that run also
+staged — not from the six components this run booted
+(`avg_vruntime`, `inet_ehashfn`, `pipe_poll`, `place_entity`,
+`str2hashbuf_signed`, `vruntime_eligible`, one method each, read from the
+run's own `pair.json` and from the six `functions.tsv` under its
+`staging/…/fs/changed/`). `--prepared` takes only one package per judge call
+and that runner points it at `inputs/usecases/components`, so the four
+structural conditions are measured on that package in every judged run of this
+family. `pair_components` records the run's own count: 6 components carry
+12 versions. Full judge on this run: 0 failed, 2 unknown (cells, switch
+boundary), 8 passed.
 
 The run's job exited non-zero after writing `scoped.csv`: the guest completed
 all 36 phases and then did not power off, so the driver's guest call raised
