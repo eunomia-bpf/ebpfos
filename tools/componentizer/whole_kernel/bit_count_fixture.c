@@ -45,6 +45,6 @@ __attribute__((noinline)) unsigned long mask32_immediate(unsigned int x)
 __attribute__((noinline)) unsigned long mask32_register(unsigned int x, unsigned int mask)
 { if (!(x&mask)) return count_state.bias+17; return x; }
 __attribute__((noinline)) unsigned long mask64_immediate(unsigned long x)
-{ if (!(x&0xffffffff80000000UL)) return count_state.bias+19; return x; }
+{ if (!(x&0xffffffff80000005UL)) return count_state.bias+19; return x; }
 __attribute__((noinline)) unsigned long mask64_register(unsigned long x, unsigned long mask)
 { if (!(x&mask)) return count_state.bias+23; return x; }
