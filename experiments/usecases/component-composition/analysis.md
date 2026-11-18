@@ -7637,7 +7637,10 @@ the agent's scope and the receipt carries `"tier":"refused"` and
 `refusal_error`. The right phase is unaffected either way: it publishes the
 image's own copy in its own transaction. `--verified-only` is only meaningful
 together with `--jit-metadata`'s instants, which every `scoped.py` phase
-passes on its own.
+passes on its own. The check brackets the publication with whichever of the
+three stamped operations actually spans it — `block-read`, `deferred-timer` or
+`deferred-write` — rather than assuming one does, so the operation a phase
+reads is a result, not a prediction.
 
 **Where that split comes from, and a figure that looks contradictory.** The
 image's own manifest (`inputs/export/manifest.json`) lists all four
