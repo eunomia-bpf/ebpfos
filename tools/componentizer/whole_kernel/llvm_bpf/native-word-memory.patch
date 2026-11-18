@@ -249,10 +249,10 @@
  bool BPFTargetLowering::isOffsetFoldingLegal(const GlobalAddressSDNode *GA) const {
 --- a/llvm/lib/Target/BPF/BPFInstrInfo.td
 +++ b/llvm/lib/Target/BPF/BPFInstrInfo.td
-@@ -269,4 +269,16 @@
+@@ -269,2 +269,14 @@
  defm JSET : J<BPF_JSET, "&", NoCond, NoCond>;
  }
- 
++
 +// Branch directly on the original mask operands. AND remains available for
 +// other uses; the existing JSET instruction does not overwrite either input.
 +// Immediate masks retain the ordinary signed-32 encoding contract.
@@ -264,5 +264,3 @@
 +          (JSET_ri_32 GPR32:$src, i32immSExt32:$mask, bb:$target)>;
 +def : Pat<(BPFbrcc (and GPR32:$src, GPR32:$mask), (i32 0), BPF_CC_NE_32, bb:$target),
 +          (JSET_rr_32 GPR32:$src, GPR32:$mask, bb:$target)>;
-+
- // ALU instructions
