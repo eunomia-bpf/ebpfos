@@ -7723,7 +7723,11 @@ cannot pass silently. A run in which no operation spanned a publication reads
 `unknown`, not pass.
 
 Three operations are the ones that can span a publication, and which one a
-phase actually used is a result, not a prediction: `block-read` (the probe
+phase actually used is a result, not a prediction — `scoped.py` prefers an
+interval that spans the whole publication and otherwise records the earliest
+one it stamped, so `in_flight_operation` names an operation even for a phase
+that straddled nothing, and only `in_flight_at_publication` says whether it
+spanned. The three operations are `block-read` (the probe
 blocks in a `read` the loader can publish beneath), `deferred-timer` (an
 `hrtimer` fires after the publication) and `deferred-write` (a write is
 deferred onto the agent's own context).
