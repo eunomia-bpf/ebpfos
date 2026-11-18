@@ -62,7 +62,10 @@ Read this first; the long file carries the measurements and their derivations.
 2. **The five-injected-variant run** (memerr, scalar, frame-overrun,
    uninit-slot, logic) on the frozen image, with the flag on: 1343/1348/1344
    published verified before; 1353 must now be refused for its scope. Job
-   1509, queued behind 1503.
+   1509, queued behind 1503. The before-table for all five, read from each
+   run's own `left-c0-0.loader.log`, and what the two variants named as
+   memory errors actually do, are in `analysis.md` ("The five injected
+   variants, before the verified-only flag").
 3. **The mid-operation check** (M10's temporal version consistency) —
    **landed**, waiting for its guest run. The loader prints the publication's
    and the detach's absolute instants, and the probe prints its own entry and
