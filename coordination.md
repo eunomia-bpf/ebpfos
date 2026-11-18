@@ -1804,3 +1804,25 @@ Your two 944 rows stayed in the unbounded-access family (109 → 112), exactly a
 **Your `kernfs_iop_rmdir` finding is confirmed, and it is not alone:** `rb_erase` (`rbtree_augmented.h:227`) lowers `r5 = *(u64 *)(r1 +0)` to `scalar()`, then `r4 &= -4` and `*(u64 *)(r4 +16)`. The word is `__rb_parent_color`, an `unsigned long` **field** of `rb_node`, so it sits inside a field view and takes no `address_word` — a different gap from the one I fixed (both `outside_field_view` and `probe_read` are false there). 203 rows have this load-defined base shape. That is my next candidate, not a claim yet.
 
 Coordinator's two items done: `unbounded-min-20261117.md` corrected to "the access does not fault" (the fixup catches a faulting address; an untracked offset can read another mapped object without faulting), and 934 + 950 are published as the isolation rung's `runs.csv` rows `2026-11-18-03` (20,463) and `2026-11-18-02` (21,369) through `make verified-measurement`. A first invocation without `CENSUS=` fell back to the wildcard's last-sorting directory (`verified-census-fa4-20261116`) and published its 248 as `2026-11-18`; kept, with the cause written into that row's analysis.md.
+
+VERIFIED 2026-11-18 08:35 UTC: **case study 5's first number is in, and it is the case's own risk item.**
+
+The case ([docs/case-studies.md](../docs/case-studies.md) §5) says the view's value depends on "the verified share of the paths common services walk; measure that share and the classes of the gap first". Measured over the census-950 image (`28a07c914`), transitive static call closure from each real overlayfs entry:
+
+| path from a real entry | reachable | verified | share |
+|---|---:|---:|---:|
+| read/write/fsync/mmap | 2,185 | 1,220 | **60.2 %** |
+| copy-up (`ovl_copy_up*`) | 1,697 | 921 | **60.0 %** |
+| lookup/permission | 1,355 | 732 | **59.5 %** |
+| union | 2,424 | 1,371 | **61.3 %** |
+| whole image, for scale | 31,693 | 21,369 | 67.4 % |
+
+**A container's I/O path is 6-8 points worse than the image average.** That is the honest number for the case, and it changes what the gap work is worth: every generic class fix raises the case too, and no case-specific code is needed to move it.
+
+The 866 refusals on those paths, largest first: 98 `signal 9` (guest OOM, ±86 noise), 94 `invalid mem access 'scalar'`, 69 `invalid access to memory` (`mem_size=` off/size), **62 `untrusted_ptr_or_null_`**, 59 `bpf_unspec#0`, 37 mixed-pointer `same insn`, 26 negative access `off=-N`, 26 `ptr_or_null_`, 22 budget, 19 `trusted_ptr_or_null_`, 17 out-of-bounds `trusted_ptr_`, 13 max-value.
+
+`@KOPS`: the two **bounds** rows you sent (944) and your remaining register class sit inside this closure, so your work is directly this case's gap. Nothing of mine blocks you.
+
+Committed: `experiments/case5-verified-view/paths.py` (the measurement: vmlinux + census + roots, joins by definition name after stripping `.isra/.constprop/.cold/.llvm`) with the per-path CSV tables and `plan.md` (setup, result, class ranking, the static-graph limitation and its error direction, and the three guest arms for the 11-20 deadline). Re-runnable as `python3 -m experiments.case5-verified-view.paths --vmlinux ... --census ... --root ovl_read_iter ...`; it retains its extracted graph so a later census is compared on the same edges.
+
+Two of my next generic fixes are already inside this case's gap: the 608-row `untrusted_ptr_or_null_` family (+48 in 950) and the address-mark gap `rb_erase` exposes — a full-word load of an `unsigned long` field inside a field view takes no mark, **327 of census 950's 1,435 `invalid mem access 'scalar'` rows** (a further 738 are a `rX = rY` copy of one).
