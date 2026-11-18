@@ -7860,3 +7860,26 @@ are `True` on every phase that published (and the descriptor's
 the cgroup boundary while each ran its own version. `methods_executed` reads 1
 per publishing phase and 0 on `frame-overrun`'s refused left phase, which is
 that phase having no published body to run rather than a separate finding.
+
+### What `scalar` establishes, exactly
+
+`scalar` sits on `filemap_get_entry`, one of the two components that is
+**verified in the image** (the other is `inet_hash_connect`; `alloc_pid` and
+`loop_add` are trusted). Its receipt for the changed side reads
+`tier verified`, `verified_error 0`, `rejection None` — so the body carrying
+the value-entry dereference went through the verifier and came out on the
+verified side, in a run where the scope accepted that tier and published it.
+
+That is the sharpest form of the gap: on a function the image itself proves,
+a body that dereferences an xarray value entry as an address is still admitted.
+The two-trusted components are a weaker test by construction, since a trusted
+refusal there (`alloc_pid`'s `R6 invalid mem access 'trusted_ptr_or_null_'` at
+4 insns) is the image's own pre-existing verdict and cannot be told apart from
+the variant's added defect.
+
+Why the flag does not catch it: `--verified-only` sets `verified_only`, not
+the export-time `verification_only`. `publishing` is true for `image-link`
+(`runtime/link/image_link.c:100`), so line 657 gives an `auto` candidate
+`trusted_flag = 0` — the real verifier answers first — and a refusal is then
+recorded as `object->refused` with its errno. The mechanism is doing what it
+was built to do; the verifier's verdict on this body is `verified`.
