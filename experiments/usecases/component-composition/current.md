@@ -1,6 +1,6 @@
-# Component composition (M10) — current state, 2026-11-18 23:27 UTC
+# Component composition (M10) — current state, 2026-11-18 23:45 UTC
 
-Short status beside `analysis.md` (437 KB, appended to and never rewritten).
+Short status beside `analysis.md` (443 KB, appended to and never rewritten).
 Read this first; the long file carries the measurements and their derivations.
 
 ## Where the experiment stands
@@ -47,6 +47,18 @@ Read this first; the long file carries the measurements and their derivations.
     processes) while the image's own body published with status 0 and one
     entry linked in the same boot; `memerr`, `scalar`, `uninit-slot`, `logic`
     were **admitted**, so the flag changed one outcome in five.
+- **The claim these runs test is not yet met, and it is now precise.**
+  `scalar` — a value entry dereferenced as an address — is **admitted** on
+  `filemap_get_entry`, one of the two components **verified in the image**
+  (`tier verified`, `verified_error 0`, `rejection None`). `memerr` and
+  `uninit-slot` are admitted on the same function. The one refusal in five is
+  `frame-overrun`, the 8 KiB stack bound. The genuinely out-of-bounds variant
+  (`alloc_pid`, `pid_max[level - i + 1]`) cannot stand in for the claim: job
+  1516 shows it failing inside the verifier on an unresolved ksymbol
+  (`alloc_pid.__key`, `-ENOENT`) before any memory-error verdict, and
+  `alloc_pid` is trusted in the image anyway. Which way to close this is the
+  operator's call (a rule for typed dereferences on the value-entry path, or a
+  variant the verifier tracks more loosely); nothing in `docs/` was edited.
 
 ## What is open
 
