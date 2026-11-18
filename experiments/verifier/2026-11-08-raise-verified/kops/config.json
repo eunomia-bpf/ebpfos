@@ -172,7 +172,13 @@
     "allocation_prefix_cancelled_job": 943,
     "allocation_prefix_cancelled_status": "Stopped own runner during units memory scan before extraction/guest because owner Native942 concurrently started; raw preserved, no verdict",
     "allocation_prefix_next_load_after": 942,
-    "source934_preserved_raw": "raw/kops-source-extraction-934-20261118"
+    "source934_preserved_raw": "raw/kops-source-extraction-934-20261118",
+    "allocation_prefix_class_job": 944,
+    "allocation_prefix_class_trial": "1794964696434995615",
+    "allocation_prefix_class_after": 942,
+    "allocation_prefix_class_status": "QUEUED AFTER942; wholecurrent8selectedfrom934registerclass,REPREPARE canonicalSource+selectedlowering+normalKVM; actualNativeidentity/newgainpending",
+    "allocation_prefix_class_output": "raw/kops-definition-subset-register-allocation-prefix-after942-20261118",
+    "allocation_prefix_class_requested_source": "1f8148835a8be006533f2304bc4722f2956cb5f8"
   },
   "source_register_contracts": {
     "kernel": "a7f4337b7",
