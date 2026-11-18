@@ -8009,3 +8009,31 @@ easily mistaken for "the function was rejected" — it was not asked. Fixing it
 means teaching the symbol table (or the compile) the lock-class key names,
 which belongs with the toolchain rather than this experiment, so it is recorded
 here and reported to CONFIGS/USECASE instead of being changed under the freeze.
+
+### The 1516 judgement, and which of its failures are real
+
+Judged both allocpid runs (the job does not run `judge.py`). Identical on
+`memerr` and `logic`: `3 failed, 1 unknown, 4 passed`.
+
+| condition | verdict | why |
+|---|---|---|
+| `cells_read_full_file` | pass | 0 of 12 selected-arm cells zero or short |
+| `application_restart` | pass | 2 of 2 phases kept the same processes |
+| `global_change` | pass | 0 of 2 phases in the other cgroup |
+| `witnessed_execution` | record | 0 of 2 phases ran a published body |
+| `witnessed_c0` | record | 0 of 1 ran its published body |
+| `deferred_crossed_switch` | pass | 1 of 1 queued deferred work before the switch closed |
+| `verified_scope_refusal` | **fail** | refused the body (errno -2, 0 linked) but **0 of 1 other phases linked and restored one** |
+| `deferred_inconsistency` | **fail** | 0 of 1 completed deferred work across the switch |
+| `shared_object_crosses` | **fail** | 0 of 2 read one descriptor across a process boundary |
+| `temporal_version_consistency` | unknown | no publication instant recorded |
+
+Only `verified_scope_refusal` is about the variant, and it fails for the same
+reason the run fails: the reference side also stops at `-ENOENT`, so no phase
+links. The other two failures and the two records are consequences of a phase
+that published nothing — no body to run under its composition, no deferred
+work to complete, no descriptor to pass — so they are not separate findings
+about `alloc_pid` and should not be counted as such. Compare the 1509 runs,
+where the refused `frame-overrun` phase produced exactly one such
+consequence (`shared_object_crosses`) and still passed
+`verified_scope_refusal`, because there the image side did link.
