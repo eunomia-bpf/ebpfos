@@ -7033,13 +7033,15 @@ them, so the status stands as measured until a rerun admits more.
 | job 1146 `scoped-cases-four-refresh-20261116` | LTP, 3 published/rolled-back rounds | 1,498 case rows, 2,996 scope-correctness rows | **0 outcome changes, 0 unobserved** |
 | job 1147 `scoped-kst-four-refresh-20261116` | selftests, 1 round | 375 case rows (125 binaries × 3 passes), 750 scope-correctness rows | **6 of 750 changed, 0 unobserved** (exit 1) |
 
-Job 1146 publishes all four components in one transaction (`linked 4` /
-`restored 4` in its single `published-0.transaction.json`, with the same
-one-verified/three-trusted split). Its 8 differing left/right rows are
-`mkdir09` in all seven phases — a case that fails in `plain` too — plus
+Job 1146 publishes all four components in one transaction per round
+(`linked 4` / `restored 4` in each of `published-0/1/2.transaction.json`,
+with the same one-verified/three-trusted split). Its 8 differing left/right
+rows are `mkdir09` in all seven phases — both sides `passed` in every one,
+including `plain`, so the difference is in the printed lines (`left_lines`
+and `right_lines` both 6, `same False`), not in the outcome — plus
 `rolledback-0 writev03`, whose right side reported `TBROK Test killed!
-(timeout?)`: a timeout on one side, not an outcome change against the case's own
-baseline, which is why the 2,996 scope rows show 0 changes.
+(timeout?)`: a timeout on one side, not an outcome change against the case's
+own baseline, which is why the 2,996 scope rows show 0 changes.
 
 Job 1147's six changed scope rows are two binaries, both already unstable in
 job 728: `ipc__msgque` (`skipped` → `failed` on the left in `published-0` and
