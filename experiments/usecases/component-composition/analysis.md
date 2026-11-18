@@ -7493,3 +7493,92 @@ more verified than job 1145's 1/3 on the 1125 image: `filemap_get_entry` now
 loads with `context.flags 1024` (no `BPF_F_TRUSTED_KERNEL`) while `alloc_pid`
 and `loop_add` still carry 3072. The claim's sentence in the clause table stays
 at the older, weaker split until a rerun repeats this measurement.
+
+### The same pair on the 23:40:55 image (jobs 1473 and 1474, 2026-11-18)
+
+The 1434 split above belongs to the 15:23 image. Both halves were re-read on
+the image the tree holds now, `inputs/aot.bzImage` 6,554,624 B / mtime
+2026-11-17T23:40:55 (`mtime_ns 1794958855916906664`, job 1459's relink), with
+the pair unchanged and no package rebuilt.
+
+`four-scoped-20261118` (job 1473, `scoped.py --rounds 2 --witness`, 11 min 4 s,
+`scoped_rc=0`) is 16 phases = 4 components × 2 sides × 2 rounds:
+
+| field | value |
+|---|---|
+| `images.json` | 6,554,624 B / 2026-11-17T23:40:55 |
+| `loader_rc` | 0 in 16 of 16 |
+| `publication_error` / `restoration_error` | 0 / 0 in 16 of 16 |
+| `linked_entries` / `restored_entries` | 1 / 1 in 16 of 16 |
+| `methods_executed` / `other_task_executions` | 1 / 0 in 16 of 16 |
+| `shared_object_read_across_cgroups` | True in 16 of 16 |
+| `deferred_completed`, `deferred_crossed_switch` | True in 16 of 16 |
+| `same_processes`, `execution_observed` | True in 16 of 16 |
+| `loop32_ran` | 4 phases, `loop-ctl added index 70/71/78/79 rc=0` |
+| application rounds, left | 9,761 → **98,968** |
+| application rounds, right | 10,082 → 99,278 |
+| `witness.json` | 16 rows, `hardware_hit` / `inside_jit` / `at_armed_address` True 16 of 16, `task_comm` busybox 8 / tcp-inq 4 / loop-ctl64 4 |
+| publish (`control_ns publish`) | 7.67–12.49 ms over 16 |
+| detach (`control_ns detach`) | 29.6–209.7 µs over 16 |
+
+The two ends of the rounds column are the first phase's `before` and the last
+phase's `after`; each phase's own pair moves by 1 to 3 rounds, so every switch
+happened around live work rather than between two idle processes.
+
+**Tiers and the verifier's own messages**, from the 16 receipts' `functions[]`
+and the 16 `*.loader.stderr.gz`. Both sides read the same in every component,
+which is the relaxation check: a variant's verdict is a property of the body
+and the image, not of the cgroup it was published into.
+
+| component | `context.flags` | `verified_error` | tier | verifier's message |
+|---|---:|---:|---|---|
+| `alloc_pid` | 3072 | -13 | trusted | `R6 invalid mem access 'mem_or_null'` |
+| `filemap_get_entry` | 1024 | 0 | **verified** | — |
+| `inet_hash_connect` | 1024 | 0 | **verified** | — |
+| `loop_add` | 3072 | -13 | trusted | `The function sprintf with variable args is unsupported.` then `func#0 relies on verifier option C/D` |
+
+So the two trusted placements are named causes, not unexplained refusals: an
+option-B read the argument contract does not cover (`alloc_pid`) and a
+variable-argument `sprintf` the compiler path cannot lower (`loop_add`), after
+which the function's option C and D uses stand. `load_error` is 0 in all 16,
+so the trusted retry loaded each time; nothing here is a pipeline bug.
+
+`judge.py` on this run: **0 failed, 1 unknown, 6 passed** run-only — the
+unknown is `cells_read_full_file`, the same dropped-branch check 1434 needs
+cells for. With `--cells` naming the generic arm's boot rows
+(`perfile-regression4-20261112/00-generic/rows.json`) it reads **0 failed, 0
+unknown, 7 passed**, all twelve cells at the full 1,048,576 B. Both judgements
+are kept beside the run (`judgement/`, `judgement-cells/`).
+
+`composed-native-pair-20261118` (job 1474, 4 pairs, 3 windows per arm,
+`--hold poll`, `rc 0`) is the second half on the same image: `inputs.json`
+pins `aot.bzImage` 6,554,624 B / `mtime_ns 1794958855916906664` and the same
+`native.bzImage` as job 1446 (`1794919156527520609`). Its
+`composed-pairs.csv`, `composition_cost_aot` being the column the claim's
+"with nothing published" sentence quotes:
+
+| mode | `composed_over_native` (cv) | `composition_cost_aot` (cv) | `image_cost` (cv) |
+|---|---:|---:|---:|
+| `getpid` | 1.0494 (0.016) | 1.0060 (0.025) | 1.0553 (0.024) |
+| `read` | 1.0267 (0.018) | 1.0083 (0.008) | 1.0239 (0.013) |
+| `write` | 1.1239 (0.016) | 1.0167 (0.012) | 1.1055 (0.005) |
+| `file-write` | 1.1528 (0.013) | 0.9976 (0.008) | 1.1519 (0.012) |
+| `file-stat` | 1.2594 (0.021) | 1.0029 (0.005) | 1.2582 (0.018) |
+| `pipe` | 1.0570 (0.017) | 1.0182 (0.017) | 1.0460 (0.010) |
+| `mmap` | 1.1072 (0.009) | 1.0054 (0.006) | 1.1039 (0.013) |
+| `kv` | 1.0637 (0.037) | 1.0251 (0.162) | 1.0570 (0.175) |
+| `file-fault` | 1.3964 (0.218) | 1.4744 (0.255) | 1.0654 (0.337) |
+| `socket` | 1.4248 (0.008) | 1.2029 (0.019) | 1.1853 (0.012) |
+
+Read with its own spread, seven of the ten modes sit between 0.998 and 1.019 of
+the same image with nothing published: `file-write` 0.9976, `file-stat`
+1.0029, `mmap` 1.0054, `getpid` 1.0060, `read` 1.0083, `write` 1.0167 and
+`pipe` 1.0182, each with `cv` ≤ 0.025.
+It does **not** reproduce 1446's `file-fault` 0.9734 or `kv` 1.0094: here
+`file-fault` is 1.4744 with `cv` 0.255 and `kv` 1.0251 with `cv` 0.162, and a
+median whose spread is a quarter of its own value is not a figure to quote.
+The cause is visible in the pairing: this run shared the host with job 1466's
+live transaction (its own 4-vCPU guest, 46 GiB declared) for all eight arms,
+which is exactly the drift the alternating order is meant to spread but cannot
+cancel within one window. Job 1475 repeats the same command on the same image
+once the queue is idle; the band above is not moved by this run either way.
