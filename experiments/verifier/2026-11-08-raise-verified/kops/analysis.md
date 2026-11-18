@@ -5568,3 +5568,28 @@ refresh and guest rows exist, the seven-entry cohort will be collected from
 that common run; a focused reprepare is needed only if that run omitted the
 new source projections. The latest actual seven normal-load labels remain
 trusted until a new guest result establishes otherwise.
+
+Completed census934 supplies the next real seven-entry outcome: six retain
+register-initialization refusals and add_tracer_options is incomplete after
+its load worker ended with signal9. None is verified. All seven labels remain
+trusted; the incomplete entry is neither a rejection nor a budget verdict.
+Common collector937 matches all seven without another guest.
+
+The ancestor repair is present throughout the actual product: the Source,
+lowered and load IR each have four debug type entries for three physical
+arguments. This removes metadata loss as the explanation for the incomplete
+load. The list-head view belongs to the caller's allocation prefix; the third
+physical input is a tracer_flags pointer. Source type projection is not a
+completed verifier proof.
+
+Common collector938 selects the whole current934 register class: eight
+rejected entries, zero R12 refusals. It contains six historic entries plus
+two newly reached register refusals. This is a scoped diagnostic cohort,
+not the common measurement's headline definition count. The measured Native
+is6f62d6e8f, image5014528bytes/mtime_ns1794941210014311661; the newer kernel
+checkout belongs to the queued Native936 and does not relabel these rows.
+Both collectors are read-only4GiB jobs. The next focused run keeps the frozen
+loader settings and the complete historic seven-entry cohort to seek a
+finished verdict for the worker-loss entry; it changes no benchmark budget.
+
+Each collector took2s. Its cohort file records selection-command defaults, not a new guest experiment: the source934 batch command specifies6144MiB, four load workers and60CPU seconds. Those actual guest settings describe the collected rows. The focused recovery retains6144MiB/three workers/60CPU seconds and states the concurrency difference.

@@ -1,0 +1,13 @@
+{
+  "measured_census": "verified-census-20261117T200619Z",
+  "measured_kernel": "6f62d6e8f",
+  "function": "add_tracer_options",
+  "actual_llvm_parameters": 3,
+  "source_type_array_entries": 4,
+  "lowered_type_array_entries": 4,
+  "load_type_array_entries": 4,
+  "normal_load_status": "incomplete",
+  "normal_load_diagnostic": "load worker ended during this load (signal 9)",
+  "meaning": "projection reached every compiled stage; normal verifier completion unresolved; trusted label retained",
+  "source_note": "list_head alias describes the caller allocation prefix; third physical parameter points to tracer_flags"
+}

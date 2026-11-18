@@ -519,6 +519,17 @@
     "inline_ancestor_parallel_tools_seconds": 55,
     "inline_ancestor_parallel_sampled_pss": 2382021632,
     "inline_ancestor_parallel_actual_memory_bytes": 15032385536,
-    "inline_ancestor_owner_census_job": 934
+    "inline_ancestor_owner_census_job": 934,
+    "census934_status": "SUCCESS31693rows/17batches; scope counts published by VERIFIED",
+    "census934_output": "raw/verified-census-20261117T200619Z",
+    "census934_native_kernel": "6f62d6e8f",
+    "census934_image_mtime_ns": 1794941210014311661,
+    "historic_seven934_collection_job": 937,
+    "historic_seven934_status": "7matched0verified6registerrejected1incomplete signal9; all trusted",
+    "current_register934_collection_job": 938,
+    "current_register934_entries": 8,
+    "current_register934_r12": 0,
+    "ancestor_fix934_actual_stage_projection": "Source/lowered/load all4typeentriesfor3LLVMargs; full934 Sourceextractchanged1unit; no metadata-loss defect",
+    "next_register_work": "frozen-parameter recovery of entire historic seven-entry cohort afterNative936; incomplete is not verified/rejected; base change explicit"
   }
 }

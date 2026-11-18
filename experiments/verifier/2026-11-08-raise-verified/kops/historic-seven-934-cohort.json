@@ -1,0 +1,23 @@
+{
+  "opcode": "TRAP",
+  "requires": null,
+  "source": "/workspaces/store/trees/edit-loop-native/raw/kops-definition-subset-register-inline-prefix-views-20261117/verification",
+  "native_family": null,
+  "diagnostic": null,
+  "baseline_cohort": true,
+  "batch_size": 512,
+  "memory_mib": 2048,
+  "load_jobs": 2,
+  "load_cpu_seconds": 60,
+  "timeout_seconds": 1200,
+  "selection_error_class": "register_initialization",
+  "unmapped_definitions": 0,
+  "retained_missing": false,
+  "selected_definitions": 7,
+  "prepared_entries": 7,
+  "current_manifest_unmapped_definitions": 0,
+  "observed_definitions": 7,
+  "collected_censuses": [
+    "/workspaces/store/trees/edit-loop-native/raw/verified-census-20261117T200619Z"
+  ]
+}

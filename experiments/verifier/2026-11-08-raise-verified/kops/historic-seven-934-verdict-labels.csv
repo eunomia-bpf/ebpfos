@@ -1,0 +1,8 @@
+function,normal_load_status,verdict_label,first_diagnostic,measured_native_kernel,image_mtime_ns
+percpu_modalloc,rejected,trusted,R3 !read_ok,6f62d6e8f,1794941210014311661
+add_tracer_options,incomplete,trusted,load worker ended during this load (signal 9),6f62d6e8f,1794941210014311661
+hash_cands,rejected,trusted,R2 !read_ok,6f62d6e8f,1794941210014311661
+do_mount_setattr,rejected,trusted,R3 !read_ok,6f62d6e8f,1794941210014311661
+verify_reserved_gdb,rejected,trusted,R4 !read_ok,6f62d6e8f,1794941210014311661
+__ext4_sb_bread_gfp,rejected,trusted,R5 !read_ok,6f62d6e8f,1794941210014311661
+posixtimer_get_target,rejected,trusted,R2 !read_ok,6f62d6e8f,1794941210014311661
