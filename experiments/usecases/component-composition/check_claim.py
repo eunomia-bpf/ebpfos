@@ -118,10 +118,14 @@ def main():
             and r['shared_object_read_across_cgroups'] == 'True'
             and r.get('shared_object_receiver_status') in ('0', '')]
     good &= check('714 descriptor phases done', len(done), 16, 'scoped.csv')
-    # The "rest of the kernel stays shared" clause is this column being zero in
-    # every phase: nothing ran in the other cgroup.
+    # This column is zero in every phase, but it cannot be anything else on a
+    # `scoped.py` run: its witness field is absent because no script carries
+    # `COMPOSE_TASK_CONTEXT` (CORE, 2026-11-18). The "rest of the kernel stays
+    # shared" clause therefore rests on the publication being cgroup-scoped,
+    # not on this number. Kept as a reading of the column, labelled as such.
     other = [r for r in scoped if r.get('other_task_executions') not in (None, '', '0')]
-    good &= check('714 phases with other-cgroup execution', len(other), 0, 'scoped.csv')
+    good &= check('714 phases with other-cgroup execution (column, vacuous)',
+                  len(other), 0, 'scoped.csv')
     # "Under load" is the applications' own round counters advancing inside each
     # phase, which is a different fact from the transaction succeeding.
     advanced = 0
@@ -136,7 +140,10 @@ def main():
                 pass
     good &= check('714 phases with both apps advancing', advanced, 32, 'scoped.csv')
     # Deferred work across the switch: three columns, each true in every phase.
-    good &= check('714 phases with deferred crossed switch',
+    # `deferred_crossed_switch` tests `queued < after` (scoped.py:677), so a
+    # ~31 s window against a 3 s deferral satisfies it either way; the
+    # completion side is the publish-duration argument in the analysis.
+    good &= check('714 phases queued deferred work before the switch closed',
                   sum(1 for r in scoped if r.get('deferred_crossed_switch') == 'True'), 16, 'scoped.csv')
     good &= check('714 phases with the timer fired',
                   sum(1 for r in scoped if r.get('deferred_timer_fired') == '1'), 16, 'scoped.csv')
