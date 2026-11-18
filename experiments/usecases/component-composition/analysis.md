@@ -7628,8 +7628,12 @@ done
 
 Without `--verified-only` the agent body the verifier rejects is retried
 through the trusted tier and published, which is what job 1353's frame-overrun
-body did; with it, that body is refused for the agent's scope and the receipt
-carries `"tier":"refused"` and `refusal_error`. The right phase is unaffected
+body did — run directory `case2-inject-frame-filemap-20261117`, whose two
+receipts read the agent side `filemap_get_entry` **trusted** and the image side
+**verified**, both `rc 0`, `linked/restored 1/1` (that run's `scoped.csv`
+predates the `tier` and `refused` columns, so its split is only in the
+receipts); with `--verified-only`, that body is refused for the agent's scope
+and the receipt carries `"tier":"refused"` and `refusal_error`. The right phase is unaffected
 either way: it publishes the image's own copy in its own transaction.
 `--verified-only` is only meaningful together with `--jit-metadata`'s
 instants, which every `scoped.py` phase passes on its own.
