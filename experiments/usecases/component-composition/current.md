@@ -1,6 +1,6 @@
-# Component composition (M10) — current state, 2026-11-18 23:45 UTC
+# Component composition (M10) — current state, 2026-11-18 23:56 UTC
 
-Short status beside `analysis.md` (443 KB, appended to and never rewritten).
+Short status beside `analysis.md` (445 KB, appended to and never rewritten).
 Read this first; the long file carries the measurements and their derivations.
 
 ## Where the experiment stands
