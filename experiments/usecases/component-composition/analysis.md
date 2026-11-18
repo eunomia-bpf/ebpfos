@@ -3989,7 +3989,7 @@ guest's own loop path, each checked against the four rules:
 | candidate | direct call on the boot's path | component row | release variety | verdict |
 |---|---|---|---|---|
 | `lo_ioctl` | **no** — only `lo_compat_ioctl` (32-bit compat); the 64-bit path is the `.ioctl` table entry | yes | yes (v6.12 built) | publishes, **never entered** |
-| `loop_add` | **yes** — `loop_control_ioctl:2208` and `:2219`, reached by `losetup`'s `LOOP_CTL_GET_FREE` | yes | **no** — absent from `relatives.csv`, so no release ever changed it | no variant exists |
+| `loop_add` | **yes** — `loop_control_ioctl:2208` and `:2219`, reached by `losetup`'s `LOOP_CTL_GET_FREE` | yes | **no in the 7.x tags** — absent from the 15-release `raw/components/relatives-view-6-all/relatives.csv` that this table was read from; the 22-release `inputs/usecases/components/pair/relatives.csv` (11-15) does carry two rows, `v6.12` and `v6.16`, both `changed 1` | no 7.x variant exists |
 | `pci_restore_rebar_state` | yes — `drivers/pci/pci.c:1832` | yes | yes (7 releases) | reachable only on a PCI state restore; untested in this guest |
 
 So the driver family in *this* workload needs a fifth kind of check on top of
@@ -4143,7 +4143,7 @@ script and reported `syntax error: unexpected "("`. Three facts stack up:
 |---|---|
 | `lo_ioctl`'s only direct caller is `lo_compat_ioctl` | the 64-bit path arrives through the `.ioctl` table entry |
 | the compat path needs a 32-bit caller | impossible: `CONFIG_IA32_EMULATION` is unset |
-| `loop_add`, which *is* directly called on the boot's path | has no release variant (absent from `relatives.csv`) |
+| `loop_add`, which *is* directly called on the boot's path | has no release variant among the 7.x tags (absent from the 15-release `relatives-view-6-all/relatives.csv`; the 22-release table carries `v6.12` and `v6.16`) |
 
 So **`lo_ioctl` cannot be witnessed in this configuration**, and no amount of
 helper fixing changes that. The driver family needs one of:
@@ -4173,7 +4173,7 @@ The whole driver set, checked one by one against how the boot could reach it:
 |---|---|---|
 | `lo_ioctl` | direct call, but only from `lo_compat_ioctl` | **`CONFIG_IA32_EMULATION` unset** — no 32-bit caller possible |
 | `pci_restore_rebar_state` | direct call in `pci_restore_state` | **`CONFIG_PM` unset** — the function is compiled out |
-| `loop_add` | direct call on the boot's path (`LOOP_CTL_GET_FREE` via `losetup`) | **no release variant** — absent from `relatives.csv` |
+| `loop_add` | direct call on the boot's path (`LOOP_CTL_GET_FREE` via `losetup`) | **no 7.x release variant** — absent from the 15-release `relatives-view-6-all/relatives.csv` (the 22-release table carries `v6.12` and `v6.16`) |
 | `dev_attr_store` | sysfs attribute writes | a `.store` table entry, i.e. the indirect shape |
 | `acpi_*`, `fwnode_*`, `device_set_of_node_from_dev` | firmware enumeration | runs at boot, before any publication exists |
 
