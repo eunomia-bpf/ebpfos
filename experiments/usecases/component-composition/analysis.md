@@ -7652,3 +7652,36 @@ carry `tier: "auto"` (`entries.json` of each prepared candidate), so the
 loader's verifier decides each one at publication. Two pass, two do not — and
 the two that pass are the measured split above, not the manifest's column.
 Reading the manifest for this table would report 0 verified of 4.
+
+### The five injected variants, before the verified-only flag
+
+What the five runs of 2026-11-17 measured, read from each run's own
+`left-c0-0.loader.log` inside `guest-output.tar.gz` (`functions` line), so the
+table is the loader's own count and not a reconstruction:
+
+| variant | job | run directory | left phase | right phase |
+|---|---|---|---|---|
+| `memerr` | 1343 | `case2-inject-memerr-filemap-20261117` | **verified 1**, trusted 0, pipeline_bugs 0 | verified 1 |
+| `scalar` | 1348 | `case2-inject-scalar-filemap-20261117` | **verified 1**, trusted 0, pipeline_bugs 0 | verified 1 |
+| `logic` | 1344 | `case2-inject-logic-filemap-20261117` | **verified 1**, trusted 0, pipeline_bugs 0 | verified 1 |
+| `uninit-slot` | 1350 | `case2-inject-uninit-filemap-20261117` | **verified 1**, trusted 0, pipeline_bugs 0 | verified 1 |
+| `frame-overrun` | 1353 | `case2-inject-frame-filemap-20261117` | verified 0, **trusted 1**, pipeline_bugs 0 | verified 1 |
+
+Four of the five are admitted by the verifier as written; only
+`frame-overrun` needs the trusted retry. That is the whole reason the
+`--verified-only` run exists: the four must stay verified, and
+`frame-overrun` must become a refusal.
+
+**One variant does not do what its name says.** `memerr` is
+`raw/components/case2-memerr-filemap/candidate/source/mm/filemap.c`: it drops
+the image's `xa_is_value(folio)` test, so a shadow or swap entry is no longer
+returned early. But `folio_try_get` still runs on it and fails, which sends the
+load round the retry — so the body reads no field of a value entry and the
+verifier admits it. The out-of-bounds memory error is the `alloc_pid` variant
+(`pid_max[ns->level - i + 1]`, `case2-memerr-allocpid`), and that run
+(`case2-inject-memerr-20261117`) read `pipeline_bugs 1` with
+`BPF program load failed: -ENOENT` — a load failure, not a verifier refusal.
+So case study 2's stated goal ("注入的内存错误全部在运行前被拒") is not yet
+what the runs show, and the two candidate readings (a stricter verifier rule,
+or a variant that actually reads the value entry) both belong to the operator's
+design, not to this file. Recorded here as measured.
