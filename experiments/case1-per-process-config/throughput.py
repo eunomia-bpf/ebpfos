@@ -231,11 +231,20 @@ def summarize(raw):
         half = len(mine)//2
         low = statistics.median(mine[:half]) if half else mine[0]
         high = statistics.median(mine[half+len(mine) % 2:]) if half else mine[0]
+        # The rate is the arm's evidence only when the arm's own receipt says
+        # the rule bound: a body that loaded but never published leaves the
+        # process running native code, and its rate is not the bound rate.
+        receipts = [row['publication'] for row in rows
+                    if row['arm'] == arm and row['publication'] not in ('', 'None')]
         out.append(dict(arm=arm, boots=len(mine),
                         median='%.2f' % statistics.median(mine),
                         iqr='%.2f-%.2f' % (low, high),
-                        publication=sum(1 for row in rows if row['arm'] == arm
-                                        and row['publication'] not in ('', 'None'))))
+                        publication=len(receipts),
+                        attempted=sum(1 for r in receipts if r.get('publication_attempted')),
+                        linked=','.join(str(r.get('linked_entries', '')) for r in receipts),
+                        loaded=','.join('%d/%d' % (r.get('loaded_programs', {}).get('verified', 0),
+                                                   r.get('loaded_programs', {}).get('trusted', 0))
+                                        for r in receipts)))
     write_csv(raw/'arms.csv', out)
     return out
 
