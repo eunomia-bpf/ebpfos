@@ -1,12 +1,16 @@
-# Component composition (M10) — current state, 2026-11-18 13:40 UTC
+# Component composition (M10) — current state, 2026-11-18 19:15 UTC
 
 Short status beside `analysis.md` (431 KB, unchanged). Read this first; the
 long file carries the measurements and their derivations.
 
 ## Where the experiment stands
 
-- M10's two halves both have receipts on the image the tree holds now
-  (`inputs/aot.bzImage`, 6,554,624 B, mtime 2026-11-17T23:40:55, job 1459):
+- The freeze image is built and booted: `inputs/aot.bzImage` 6,562,816 B,
+  mtime 2026-11-18T17:15:35 (job 1495, `boot rc=0`, pipeline `7a0b9ce85b`,
+  kernel `7538567c23`). Everything below is re-read on that file.
+- M10's two halves both have receipts, on the 23:40:55 image they were taken
+  on (6,554,624 B, job 1459), with the pair unchanged and no package
+  rebuilt:
   - **Per-task composition** — job 1473 (`four-scoped-20261118`,
     `scoped.py --rounds 2 --witness`): 16 phases, `loader_rc 0`, publication
     and restoration errors 0, `linked/restored 1/1`, `methods_executed 1`,
@@ -19,26 +23,48 @@ long file carries the measurements and their derivations.
   - **Performance against Native** — job 1474 (`composed-native-pair-20261118`)
     on the same image: seven modes in the 0.9976–1.0182 band with cv ≤ 0.025.
     Its `file-fault` (1.4744, cv 0.255) and `kv` (1.0251, cv 0.162) arms ran
-    beside job 1466's live transaction and are that run's own noise; job 1475
-    repeats the pair idle. Do not quote 1474's two noisy arms.
+    beside job 1466's live transaction and are that run's own noise.
 - Judge: run-only 0 failed / 1 unknown / 6 passed; with `--cells 00-generic/`
   0/0/7 (`four-scoped-20261118/judgement{,-cells}/judgement.csv`).
+- **Queued on the freeze image**: job **1503** re-runs the 16-phase half
+  (`four-scoped-20261118b`) with the mid-operation check below, and job
+  **1504** runs case study 2's five injected variants with the flag below.
+  Their readings replace 1473's for the freeze; until they land, the numbers
+  above belong to the 23:40:55 image.
 
 ## What is open
 
 1. **Only-verified publication for the agent's scope** (case study 2, the
-   approved text "普通用户提交的版本只接受已验证层"). Today the publication
-   path retries a refused version through the trusted tier
-   (`runtime/link/image_link.c`, `load_object`'s retry) and publishes it, so a
-   verifier-rejected body still serves its scope: job 1353's frame-overrun
-   body (8,784 B over the 8 KiB grant, `-13`) published as trusted. The
-   loader now takes `--verified-only` for a publishing run, which stops the
-   trusted retry and leaves the refused version's target unloaded; `scoped.py`
-   forwards it (`--verified-only`).
+   approved text "普通用户提交的版本只接受已验证层") — **landed**, waiting for
+   its guest run. The publication path used to retry a refused version through
+   the trusted tier (`runtime/link/image_link.c`, `load_object`'s retry) and
+   publish it, so a verifier-rejected body still served its scope: job 1353's
+   frame-overrun body (8,784 B over the 8 KiB grant, `-13`) published as
+   trusted. `image-link --verified-only` now stops the trusted retry: the
+   refused version's target is not published, its receipt row says
+   `"tier":"refused"` with `refusal_error -13`, its siblings in the same plan
+   still publish, and a plan with nothing left exits with the verifier's own
+   errno. `scoped.py --verified-only` forwards the flag to the changed (left)
+   side only. The reading path is proven on a copy of the frame-overrun run's
+   records with a refusal injected: the phase reads `loader_rc 1`,
+   `linked_entries 0`, `refused 1`, `refusal_error -13`, `same_processes`
+   True, and `analyze` produces a row even with every probe file that phase
+   never wrote deleted. `judge.py` reads its workload criteria on the phases
+   that served, so a refused phase is a verdict rather than a missing
+   observation.
 2. **The five-injected-variant run** (memerr, scalar, frame-overrun,
-   uninit-slot, logic) on the current image, with the flag on: 1343/1348/1344
-   published verified before; 1353 must now be refused for its scope.
-3. **The tier table from the image bytes** (`tools/aot/link.py`
+   uninit-slot, logic) on the frozen image, with the flag on: 1343/1348/1344
+   published verified before; 1353 must now be refused for its scope. Job
+   1504, queued behind 1503.
+3. **The mid-operation check** (M10's temporal version consistency) —
+   **landed**, waiting for its guest run. The loader prints the publication's
+   and the detach's absolute instants, and the probe prints its own entry and
+   exit for the blocked read and the deferred write; both on the guest's
+   CLOCK_MONOTONIC. `scoped.py` records, per phase,
+   `in_flight_at_publication`, the operation, and the program id the witness
+   recorded for that interval, so the claim reads an interval rather than
+   arguing from durations. Job 1503.
+4. **The tier table from the image bytes** (`tools/aot/link.py`
    `.rodata.ebpfos.aot.tiers`, `manifest.py`'s verified-first choice) against
    `docs/design/changes.md` line 175; design note belongs in
    `coordination.md` with one line to VERIFIED.
