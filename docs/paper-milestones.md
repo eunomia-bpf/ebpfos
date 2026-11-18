@@ -158,10 +158,24 @@ For each milestone, when reached:
     interchangeable: **1446/1443 measure the four bodies published against
     nothing published on the same image** (hence ~1.00), while
     **`20261117-full-compiler-refresh` measures the compiled image against
-    the Native build** (hence 1.01–1.27, with `mmap` at 0.9440 and `exec`'s
-    ten pairs bimodal across 0.714–1.255). A reader who sees "1.0000–1.0015"
-    and "1.1689" for the same image should know the first has published work
-    in both arms and the second has none. CORE 2026-11-18.
+    the Native build** (hence 1.017–1.270: `read` at the bottom and
+    `file-stat` at the top, ten of the eleven medians above 1.0, with `mmap`
+    at **0.9440** below it; `exec` is the one mode whose ten pairs do not
+    settle — cycles 0–3 read 1.145–1.237, then cycles 4–9 scatter over
+    0.714–1.255 — so its 1.0632 median and its 0.9964 `ratio_of_medians` are
+    pooling artefacts and neither is quoted for `exec` on its own. All from
+    `raw/attribution/20261117-full-compiler-refresh-syscalls/paired-summary.csv`
+    (`ratio_median`, `ratio_min`, `ratio_max`);
+    `raw/…/syscalls/paired.csv` holds the ten `exec` cycles.
+    A reader who sees
+    "1.0000–1.0015" and 1.19 for `socket` should know the first has the same
+    four bodies published in both arms and the second has none published, and
+    that they come from two images: 1446/1443 on the 17:01 artifact, the
+    1.017–1.270 family on the 11-17 full-compiler one (aot `1794958855916906664`,
+    6,554,624 B). The 11-16 `1.1689` some earlier text quoted for `socket` is
+    a single pair in `20261116-isolation-pinned-process-costs-syscalls/paired.csv`
+    on the older image (aot `1794817713816019509`, 6,566,912 B) — same
+    direction, different build. CORE 2026-11-18.
     Liveness is recorded in 1443's own `switches.csv`
     (8 pairs × publish/rollback, 16 rows): `publish` 0.080–0.090 s and
     `rollback` 0.000–0.050 s across the eight pairs. Its publication
