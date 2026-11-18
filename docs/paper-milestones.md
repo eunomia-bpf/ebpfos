@@ -202,12 +202,17 @@ For each milestone, when reached:
     `1794934863017505248`). That AOT file is the 17:01 relink. After 1446
     ended at 17:35:12 the tree's `aot.bzImage` was replaced three more times
     — 17:46:12, 22:31:00 and 23:40:55 — all 6,554,624 B, so the byte count
-    identifies none of them. **Identify an image by `mtime_ns`, never by the
-    clock time or the size.** The last of the three, the one on disk now, is
-    job 1459's (`raw/steps-20261117-full-compiler-image`;
-    `perf-compiler-subset-boot` rc 0 in 732 s, then
-    `perf-retained-base-image` rc 0 in 4,192 s): `aot.bzImage` mtime_ns
-    `1794958855916906664`, `aot.vmlinux` 177,506,872 B /
+    identifies none of them. Two of the three are job 1459's, one from each
+    of its steps, and its `raw/steps-20261117-full-compiler-image/times.txt`
+    pins both to the second: `perf-compiler-subset-boot` started
+    `1794953932` (22:18:52), ran 732 s and finished `1794954664` (22:31:04)
+    — the 22:31:00 file — and `perf-retained-base-image` started at that
+    same `1794954664`, ran 4,192 s and finished `1794958856`, which is the
+    23:40:55 file on disk now. The third, 17:46:12, is USECASE's case4 run
+    (`raw/usecase-applications/20261117-case4-same-filesystem-native/inputs.json`,
+    aot `1794937572386201810`). **Identify an image by `mtime_ns`, never by
+    the clock time or the size.** The file on disk is therefore `aot.bzImage`
+    mtime_ns `1794958855916906664`, `aot.vmlinux` 177,506,872 B /
     `1794958842933920810`, `native.bzImage` unchanged 5,018,624 B /
     `1794919156527520609`. A reader comparing the numbers above against the
     tree today therefore meets the 23:40 file, not the 17:01 one they
