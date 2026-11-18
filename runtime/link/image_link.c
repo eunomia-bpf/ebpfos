@@ -947,7 +947,7 @@ int main(int argc, char **argv)
  }
  if (argc > arg && !strcmp(argv[arg], "--objects")) {object_scope = true;++arg;}
  if (argc < arg+3 || strcmp(argv[arg+1], "--")) {
-  fprintf(stderr, "usage: image-link [--result PATH] [--jit-metadata] [--keep-native] [--reclaim-after SECONDS] [--module NAME] [--cgroup PATH] [--process-tree PID] [--objects] IMAGE.tsv -- COMMAND [ARG...]\n");free(cgroup);return 2;
+  fprintf(stderr, "usage: image-link [--result PATH] [--jit-metadata] [--keep-native] [--verified-only] [--reclaim-after SECONDS] [--module NAME] [--cgroup PATH] [--process-tree PID] [--objects] IMAGE.tsv -- COMMAND [ARG...]\n");free(cgroup);return 2;
  }
  setvbuf(stdout, NULL, _IOLBF, 0);
  rc = read_plan(argv[arg]);
