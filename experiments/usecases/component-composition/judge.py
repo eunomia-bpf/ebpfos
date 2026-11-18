@@ -367,17 +367,24 @@ def main():
         # run in which no operation spanned a publication has demonstrated
         # nothing and reads unknown.
         spanning = [row for row in run if row.get('in_flight_at_publication') == 'True']
-        if spanning:
-            held = [row for row in spanning
-                    if row.get('in_flight_body_matches_phase') == 'True']
+        judged = [row for row in spanning
+                  if row.get('in_flight_body_matches_phase') in ('True', 'False')]
+        if judged:
+            held = [row for row in judged
+                    if row['in_flight_body_matches_phase'] == 'True']
             record('temporal_version_consistency',
-                   'pass' if len(held) == len(spanning) else 'fail',
+                   'pass' if len(held) == len(judged) else 'fail',
                    '%d of %d phases ran an operation across their own '
-                   'publication, and the body the witness recorded for each '
+                   'publication and the body the witness recorded for each '
                    'was the body that phase published (%s)'
-                   % (len(held), len(spanning),
+                   % (len(held), len(judged),
                       ', '.join('%s:%s' % (row['phase'], row['in_flight_operation'])
-                                for row in spanning[:4])))
+                                for row in judged[:4])))
+        elif spanning:
+            record('temporal_version_consistency', 'unknown',
+                   '%d phases recorded an operation spanning their publication, '
+                   'and none of them carries a witness body to compare with '
+                   'the body it published' % len(spanning))
         else:
             record('temporal_version_consistency', 'unknown',
                    'no phase recorded an operation spanning its publication: '
