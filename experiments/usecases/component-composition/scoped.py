@@ -774,9 +774,14 @@ def analyze(out, rounds, pair, components, combined=False):
         row['in_flight_body_matches_phase'] = (
             None if (hit is None or phase_body is None)
             else row['in_flight_body'] == phase_body)
-        # The changed version is the left side's, per pair.py; the right
-        # side publishes the image's own body.
-        row['in_flight_body_changed'] = None if hit is None else row['cgroup'] == 'left'
+        # Whether the body that ran is the changed version or the image's own,
+        # read from the two sides' published program ids for that function:
+        # left publishes the pair's changed body and right the image's, and a
+        # refused phase published neither, so the identity is unknown there.
+        image_body = published_ids['right'].get(holder)
+        row['in_flight_body_changed'] = (
+            None if (row['in_flight_body'] is None or not image_body)
+            else row['in_flight_body'] != image_body)
     (out/'observations.json').write_text(json.dumps(result, indent=2)+chr(10))
     with (out/'scoped.csv').open('w', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
