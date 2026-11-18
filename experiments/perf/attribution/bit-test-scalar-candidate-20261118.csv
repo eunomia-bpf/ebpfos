@@ -1,0 +1,7 @@
+cpu,comparisons,errors,tier,static_fallbacks
+v3,4096,0,ordinary,0
+v4,4096,0,ordinary,0
+direct-v3,4096,0,ordinary,0
+direct-v4,4096,0,ordinary,0
+minsize-v3,4096,0,ordinary,0
+minsize-v4,4096,0,ordinary,0

@@ -23,3 +23,15 @@ linkage patches in that order; the clean release composition matches the built
 source. An earlier unpatched binary passing ordinary controls did not establish
 packed-stack FUNC retention. See `results/verifier-packed-arguments/` for the
 failed extended control, corrected build and real KVM execution.
+
+The November 18 BPF bit-test selection repeats the context trap. Job 1470
+applies a two-line `JSET`/closing-brace hunk with fuzz 1 at offset +873,
+beside the final brace instead of the branch definitions. That misplaced
+insertion conflicts with the following native-sequences patch, so CMake
+fails before compilation or a guest. Commit bb8199df78 includes the adjacent
+JSLE and ALU definitions as context. Job 1471 then builds and passes the
+existing six-program scalar oracle, including all four new mask forms.
+The subset image boot is separately queued; the scalar result does not
+claim it already ran. A successful patch application or line number alone
+does not establish the insertion site. Raw failure and correction stay in
+the canonical tree's raw/steps-20261118-bit-test-{selected,anchored}/.

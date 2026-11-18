@@ -3737,3 +3737,80 @@ attribution/20261117-full-compiler-refresh{-fork,-syscalls} and the shared
 refresh root. Frozen benchmarks, six definitions and paper numbers remain
 unchanged; this retained-Native/foreign-gitlink batch also remains separate
 from the final clean-commit confirmation.
+
+### Select existing mask-test branches, November 18
+
+Question: can the backend avoid materializing an AND result that only feeds
+a nonzero branch? The installed image's read bodies retain sequences such
+as copy/AND/test/branch, while LLVM's BPF instruction definitions already
+contain JSET but give it no selection pattern. The generic change adds four
+ordinary TableGen patterns for `(x & mask) != 0`: 32/64-bit values and
+immediate/register masks. Existing JSET preserves both inputs. Immediate
+selection uses the existing signed-32 encoding predicate. Zero-equality
+branches retain their ordinary lowering. No opcode, ABI, JIT behavior,
+runtime condition, verifier fact or production name list is added.
+
+The existing scalar node gains four branches whose conditional volatile
+load prevents conversion to a straight arithmetic expression. It retains
+the ten bit-count and seven quotient/remainder fields, adds four branch
+results, and compares all twenty-one fields with Native C over 4,096
+zero/boundary/bit/random inputs. Source/direct-IR/minsize v3/v4 remain six
+ordinary programs in one guest, with the existing source-splitting and
+actual runtime-ELF-preparation checks. No host test node is added.
+
+Baseline 1468 /1794961509950834426 passes in 63 target seconds,
+actual 173d47f8fd / kernel 4e83a3af00, 7.64 pytest seconds. Its contiguous
+64-bit immediate mask becomes an unsigned comparison, so c01dfe1052
+changes that test input to noncontiguous sign-extended 0xffffffff80000005.
+Corrected baseline 1469 /1794961634179915244 passes in 34 target seconds,
+actual c01dfe1052 / kernel 4e83a3af00, 8.06 pytest seconds. Both run all
+six programs with zero errors/static fallbacks; only the latter supplies
+the four matched bit-mask emission baselines.
+
+The first compiler attempt 1470 /1794961759744944898 fails in one second
+before compilation or a guest. My shortened patch context fuzz-matches
+the final brace at offset +873, then conflicts with native-sequences.patch.
+The failure is retained. Commit bb8199df78 anchors the adjacent JSLE/JSET
+and ALU definitions; the existing patch-context lesson records this
+recurrence. The corrected job 1471 /1794961850454578377 passes at actual
+bb8199df78 / kernel 4e83a3af00: 82-second affected-unit lowering,
+15-second emission cohort and 55-second scalar control (8.41 pytest
+seconds), 152 target seconds total, ending 00:33:23 UTC.
+
+| Matched fixture body, each of six programs | Old slots / AND / JSET | New slots / AND / JSET |
+| --- | ---: | ---: |
+| 32-bit immediate mask | 10 / 1 / 0 | 8 / 0 / 1 |
+| 32-bit register mask | 9 / 1 / 0 | 8 / 0 / 1 |
+| 64-bit sign-extended immediate | 8 / 1 / 0 | 7 / 0 / 1 |
+| 64-bit register mask | 8 / 1 / 0 | 7 / 0 / 1 |
+
+The new control again executes all six ordinary programs over 4,096 inputs
+and twenty-one fields with zero errors/fallbacks: 24,576 program test runs
+and 516,096 scalar comparisons in one guest. This is bounded semantic
+evidence, not a proof over all integer inputs. The baseline and candidate
+fixture JSONs retain all twenty-four body rows each; the scalar CSVs
+retain all six program outcomes.
+
+The automatic existing cohort covers forty-eight real read/fork roots,
+using unchanged Source passes and kernel 4e83a3af00. Relative to the final
+signed-constant cohort, source-ABI emission drops from 5,183 to 5,145 BPF
+slots. Twelve roots shrink, with all recorded frame metrics unchanged:
+167 stores / 255 loads, 62 introduced objects, their 92 stores / 246 loads.
+Examples are copy_process 1036→1028, cgroup_can_fork 347→338,
+atime_needs_update 76→71 and pidfd_prepare 48→44. vfs_read remains
+168 slots. The instruction selection changes pre-allocation machine
+input, so this is an emission reduction rather than isolated allocator
+improvement. The debug-stripped reserved control stays separate. All
+ninety-six current emission rows remain in bit-test-body-effects-20261118.csv;
+the older signed-constant table retains its own baseline.
+
+Conclusion: the existing instruction can replace mask materialization
+generically, with this cohort's slot savings and the bounded scalar oracle.
+Affected-image subset export/link/smoke/restoration is queued as job 1472
+after successful 1471 and actual CONFIGS 1466 input reads. It has not run
+yet. The installed full image and completed 1460 ratios remain unchanged;
+this result establishes no kernel workload speedup, six-number increase
+or Native-beating specialization. No new full export or repeated full
+timing is queued for this step. Raw remains in attribution/20261118-bit-test-
+{baseline,noncontiguous,anchored}, with failed steps-bit-test-selected
+retained separately. Benchmark, paper and design definitions stay unchanged.

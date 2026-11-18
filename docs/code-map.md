@@ -1884,7 +1884,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Per-function compilation units, or complete source closures for diagnostics. | [split.cpp](../tools/componentizer/whole_kernel/split.cpp) |
 | Run the existing compiler rule, then name measurement BTF functions uniquely. | [subprograms.cpp](../tools/componentizer/whole_kernel/subprograms.cpp) |
 | Per-function/source-closure extraction and compiled linking; host only. | [test-function-units.py](../tools/componentizer/whole_kernel/test-function-units.py) |
-| Compare expanded BPF zero counts against native C inside KVM. | [test_bit_count_guest.py](../tools/componentizer/whole_kernel/test_bit_count_guest.py) |
+| Compare BPF scalar counts, signed/unsigned constant arithmetic and immediate/register mask branches with Native C inside KVM; retain actual branch instruction forms and streamed-unit equivalence. | [test_bit_count_guest.py](../tools/componentizer/whole_kernel/test_bit_count_guest.py) |
 | Exercise test code dependencies controls; entry points `controls`, `main`, `roots`. | [test_code_dependencies.cpp](../tools/componentizer/whole_kernel/test_code_dependencies.cpp) |
 | Exercise test compiled calls controls; entry points `CompiledCalls`. | [test_compiled_calls.py](../tools/componentizer/whole_kernel/test_compiled_calls.py) |
 | Host controls: one library retains every load root and real direct call. | [test_component_driver.py](../tools/componentizer/whole_kernel/test_component_driver.py) |

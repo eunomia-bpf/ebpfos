@@ -1,0 +1,170 @@
+[
+  {
+    "program": "v3",
+    "function": "mask32_immediate",
+    "slots": 8,
+    "bit_tests": 1,
+    "bitwise_ands": 0
+  },
+  {
+    "program": "v3",
+    "function": "mask32_register",
+    "slots": 8,
+    "bit_tests": 1,
+    "bitwise_ands": 0
+  },
+  {
+    "program": "v3",
+    "function": "mask64_immediate",
+    "slots": 7,
+    "bit_tests": 1,
+    "bitwise_ands": 0
+  },
+  {
+    "program": "v3",
+    "function": "mask64_register",
+    "slots": 7,
+    "bit_tests": 1,
+    "bitwise_ands": 0
+  },
+  {
+    "program": "v4",
+    "function": "mask32_immediate",
+    "slots": 8,
+    "bit_tests": 1,
+    "bitwise_ands": 0
+  },
+  {
+    "program": "v4",
+    "function": "mask32_register",
+    "slots": 8,
+    "bit_tests": 1,
+    "bitwise_ands": 0
+  },
+  {
+    "program": "v4",
+    "function": "mask64_immediate",
+    "slots": 7,
+    "bit_tests": 1,
+    "bitwise_ands": 0
+  },
+  {
+    "program": "v4",
+    "function": "mask64_register",
+    "slots": 7,
+    "bit_tests": 1,
+    "bitwise_ands": 0
+  },
+  {
+    "program": "direct-v3",
+    "function": "mask32_immediate",
+    "slots": 8,
+    "bit_tests": 1,
+    "bitwise_ands": 0
+  },
+  {
+    "program": "direct-v3",
+    "function": "mask32_register",
+    "slots": 8,
+    "bit_tests": 1,
+    "bitwise_ands": 0
+  },
+  {
+    "program": "direct-v3",
+    "function": "mask64_immediate",
+    "slots": 7,
+    "bit_tests": 1,
+    "bitwise_ands": 0
+  },
+  {
+    "program": "direct-v3",
+    "function": "mask64_register",
+    "slots": 7,
+    "bit_tests": 1,
+    "bitwise_ands": 0
+  },
+  {
+    "program": "direct-v4",
+    "function": "mask32_immediate",
+    "slots": 8,
+    "bit_tests": 1,
+    "bitwise_ands": 0
+  },
+  {
+    "program": "direct-v4",
+    "function": "mask32_register",
+    "slots": 8,
+    "bit_tests": 1,
+    "bitwise_ands": 0
+  },
+  {
+    "program": "direct-v4",
+    "function": "mask64_immediate",
+    "slots": 7,
+    "bit_tests": 1,
+    "bitwise_ands": 0
+  },
+  {
+    "program": "direct-v4",
+    "function": "mask64_register",
+    "slots": 7,
+    "bit_tests": 1,
+    "bitwise_ands": 0
+  },
+  {
+    "program": "minsize-v3",
+    "function": "mask32_immediate",
+    "slots": 8,
+    "bit_tests": 1,
+    "bitwise_ands": 0
+  },
+  {
+    "program": "minsize-v3",
+    "function": "mask32_register",
+    "slots": 8,
+    "bit_tests": 1,
+    "bitwise_ands": 0
+  },
+  {
+    "program": "minsize-v3",
+    "function": "mask64_immediate",
+    "slots": 7,
+    "bit_tests": 1,
+    "bitwise_ands": 0
+  },
+  {
+    "program": "minsize-v3",
+    "function": "mask64_register",
+    "slots": 7,
+    "bit_tests": 1,
+    "bitwise_ands": 0
+  },
+  {
+    "program": "minsize-v4",
+    "function": "mask32_immediate",
+    "slots": 8,
+    "bit_tests": 1,
+    "bitwise_ands": 0
+  },
+  {
+    "program": "minsize-v4",
+    "function": "mask32_register",
+    "slots": 8,
+    "bit_tests": 1,
+    "bitwise_ands": 0
+  },
+  {
+    "program": "minsize-v4",
+    "function": "mask64_immediate",
+    "slots": 7,
+    "bit_tests": 1,
+    "bitwise_ands": 0
+  },
+  {
+    "program": "minsize-v4",
+    "function": "mask64_register",
+    "slots": 7,
+    "bit_tests": 1,
+    "bitwise_ands": 0
+  }
+]
