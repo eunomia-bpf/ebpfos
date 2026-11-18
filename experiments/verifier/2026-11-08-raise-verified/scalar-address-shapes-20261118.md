@@ -102,9 +102,31 @@ A verifier that admitted `*(u32 *)(28)` would admit any constant, including
 ones the source never meant as addresses. The address has to arrive with a
 type, which is the lowering's job. No rule is relaxed for that shape.
 
-The base-type shape is a verifier question - a read whose base type and constant
-offset name a field of a *different* type - and it is measured: 98 rows carry
-the `access beyond struct ... at off N` line before their scalar refusal,
-which is the mark option A prints when it looked for a field and found none.
-The other 876 rows of the 958 have no option-A line at all, so the read never
-reached a field walk: they are the constant-address shape.
+The base-type shape is a verifier question - a read whose base type and
+constant offset name a field of a *different* type - and it is measured: 98
+rows carry the `access beyond struct ... at off N` line before their scalar
+refusal, which is the mark option A prints when it looked for a field and
+found none. The other 876 rows of the 958 have no option-A line at all, so the
+read never reached a field walk: they are the constant-address shape.
+
+Inside the 98 the named types say what the shape is:
+
+| rows | base type at the refusal | reading |
+|---:|---|---|
+| 64 | `bpf_mprog_entry` at 520..1560, step 8 | an array walked past its struct (`tcx_uninstall`) |
+| 27 | `rb_node` at 0 | `container_of`, so the member pointer is the base |
+| 18 | `virtio_device` at 832 | same as `virtblk`: base type kept across a constant add |
+| 14 | `list_head` at 0 | `container_of` |
+| 12 | `kref` at 0 | `container_of` |
+| 11 | `bpf_prog` at 64, `sock` at 704/832/1472, ... | base type kept across a constant add |
+
+The two readings inside the 98 are different rules: `container_of` means the
+base pointer *is* the member and the object starts at a negative offset, which
+is the family the negative-offset rule already addresses from the read side;
+an array walk past its struct means the base type is a single element and the
+offset names the next one.
+
+Neither is relaxed here. Which of them a rule should admit, and with what
+fault guarantee, is the next choice; the 27+14+12 `container_of` rows are the
+cheapest to argue because the object they belong to is the one the -48/-32
+reads in the negative-offset family already reach.
