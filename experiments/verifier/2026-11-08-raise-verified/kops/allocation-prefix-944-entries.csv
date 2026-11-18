@@ -1,0 +1,9 @@
+object,program,function,status,first_error_class,bodies,body_count_source,diagnostic_scope,prototype_functions,prototype_entry_changed,source_invariant_metadata,native_sequence,load_error,caller_context_calls,verified_error,log_level,instruction,first_diagnostic,log_truncated,batch
+object-0_390.o,percpu_modalloc,percpu_modalloc,rejected,offset_bounds,3,load_func_info,normal,0,False,True,False,-13,0,-13,5,6,"R8 unbounded memory access, make sure to bounds check any such access",False,batch-000
+object-0_5942.o,hash_cands,hash_cands,rejected,register_initialization,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,0,R2 !read_ok,False,batch-002
+object-0_8385.o,module_section_image_alloc,module_section_image_alloc,rejected,offset_bounds,4,load_func_info,normal,0,False,True,False,-13,0,-13,5,101,"R8 unbounded memory access, make sure to bounds check any such access",False,batch-004
+object-0_18201.o,do_mount_setattr,do_mount_setattr,rejected,register_initialization,2,load_func_info,normal,0,False,True,False,-13,0,-13,5,0,R3 !read_ok,False,batch-008
+object-0_22561.o,verify_reserved_gdb,verify_reserved_gdb,rejected,register_initialization,2,load_func_info,normal,0,False,True,False,-13,0,-13,5,0,R4 !read_ok,False,batch-011
+object-0_24289.o,ext4_xattr_value_same,ext4_xattr_value_same,rejected,register_initialization,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,4,R4 !read_ok,False,batch-011
+object-0_25931.o,__ext4_sb_bread_gfp,__ext4_sb_bread_gfp,rejected,register_initialization,1,load_func_info,normal,0,False,False,False,-13,0,-13,5,5,R5 !read_ok,False,batch-012
+object-0_31401.o,posixtimer_get_target,posixtimer_get_target,rejected,register_initialization,1,load_func_info,normal,0,False,True,False,-13,0,-13,5,1,R2 !read_ok,False,batch-015

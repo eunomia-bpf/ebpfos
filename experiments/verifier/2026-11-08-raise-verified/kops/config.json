@@ -176,9 +176,17 @@
     "allocation_prefix_class_job": 944,
     "allocation_prefix_class_trial": "1794964696434995615",
     "allocation_prefix_class_after": 942,
-    "allocation_prefix_class_status": "QUEUED AFTER942; wholecurrent8selectedfrom934registerclass,REPREPARE canonicalSource+selectedlowering+normalKVM; actualNativeidentity/newgainpending",
+    "allocation_prefix_class_status": "944SUCCESS8/8normalrows0verified8rejected;register8to6,2offset_bounds;0missing0budget0incomplete0infrastructure/R12zero;alltrusted",
     "allocation_prefix_class_output": "raw/kops-definition-subset-register-allocation-prefix-after942-20261118",
-    "allocation_prefix_class_requested_source": "1f8148835a8be006533f2304bc4722f2956cb5f8"
+    "allocation_prefix_class_requested_source": "1f8148835a8be006533f2304bc4722f2956cb5f8",
+    "allocation_prefix_class_actual_source": "8587086092",
+    "allocation_prefix_class_actual_native": "cdda6bfb9850e5589ce3d7768daecef80ba771b6",
+    "allocation_prefix_class_image_mtime_ns": 1794965322322308965,
+    "allocation_prefix_class_seconds": 800,
+    "allocation_prefix_class_actual_memory_bytes": 16106127360,
+    "allocation_prefix_class_sampled_pss": 12589171712,
+    "allocation_prefix_class_source_projection": "percpu_modalloc Source/lowered/load all4DIentriesfor3LLVMparameters",
+    "next_register_work": "six remaining register entries; two offset_bounds outcomes handed to VERIFIED; no identical replay"
   },
   "source_register_contracts": {
     "kernel": "a7f4337b7",

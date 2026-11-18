@@ -1,0 +1,9 @@
+function,normal_load_status,verdict_label,first_diagnostic,measured_native_kernel
+percpu_modalloc,rejected,trusted,"R8 unbounded memory access, make sure to bounds check any such access",cdda6bfb9850e5589ce3d7768daecef80ba771b6
+hash_cands,rejected,trusted,R2 !read_ok,cdda6bfb9850e5589ce3d7768daecef80ba771b6
+module_section_image_alloc,rejected,trusted,"R8 unbounded memory access, make sure to bounds check any such access",cdda6bfb9850e5589ce3d7768daecef80ba771b6
+do_mount_setattr,rejected,trusted,R3 !read_ok,cdda6bfb9850e5589ce3d7768daecef80ba771b6
+verify_reserved_gdb,rejected,trusted,R4 !read_ok,cdda6bfb9850e5589ce3d7768daecef80ba771b6
+ext4_xattr_value_same,rejected,trusted,R4 !read_ok,cdda6bfb9850e5589ce3d7768daecef80ba771b6
+__ext4_sb_bread_gfp,rejected,trusted,R5 !read_ok,cdda6bfb9850e5589ce3d7768daecef80ba771b6
+posixtimer_get_target,rejected,trusted,R2 !read_ok,cdda6bfb9850e5589ce3d7768daecef80ba771b6

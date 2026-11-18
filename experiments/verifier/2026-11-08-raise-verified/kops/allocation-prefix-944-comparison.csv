@@ -1,0 +1,9 @@
+function,before,after,first_diagnostic
+percpu_modalloc,rejected,rejected,"R8 unbounded memory access, make sure to bounds check any such access"
+hash_cands,rejected,rejected,R2 !read_ok
+module_section_image_alloc,rejected,rejected,"R8 unbounded memory access, make sure to bounds check any such access"
+do_mount_setattr,rejected,rejected,R3 !read_ok
+verify_reserved_gdb,rejected,rejected,R4 !read_ok
+ext4_xattr_value_same,rejected,rejected,R4 !read_ok
+__ext4_sb_bread_gfp,rejected,rejected,R5 !read_ok
+posixtimer_get_target,rejected,rejected,R2 !read_ok

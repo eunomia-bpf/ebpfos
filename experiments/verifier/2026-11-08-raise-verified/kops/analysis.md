@@ -5647,3 +5647,24 @@ claimed. The replacement is explicitly ordered after942 and will record its
 actual new image identity;941's source projection used the prior9472 input.
 Before any extraction,53 Source inventory/log/index files(62408642bytes) were
 preserved in raw/kops-source-extraction-934-20261118, without bitcode copies.
+
+Focused944 completed all8 normal-load outcomes in800s on the successful942
+Native cdda6bfb9, image5014528bytes/mtime_ns1794965322322308965. All8 remain
+rejected/trusted: register_initialization falls from8 to6, while2 entries
+advance to offset_bounds(R8 unbounded memory access). They are percpu_modalloc
+and its caller module_section_image_alloc; neither is verified. No entry is
+missing, incomplete, budget_exceeded or infrastructure, and no R12 refusal
+appears in this scoped cohort.
+
+The missing percpu pointer description now reaches Source, lowered and load
+IR: each has4 debug type entries for3 physical inputs. This is the observed
+class change, not a new definition-level proof. Existing Source extraction
+changed3763units after the new Native, so comparison with934 is explicitly
+across bases6f62→cdda and full4 versus focused3 load workers. Source-only
+causality and whole-configuration coverage are not inferred. Actual15GiB
+budget, peak sampled PSS12589171712bytes, stayed within its limit.
+
+All per-entry verdict labels and class transitions are published. Native and
+prepared resources are released after944. VERIFIED receives the2 bounds
+outcomes; next Source diagnosis covers the6 remaining register refusals.
+Measurement definitions and frozen6144/3/60/2048/600 settings stay unchanged.

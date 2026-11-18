@@ -1,0 +1,3 @@
+status,first_error_class,native_sequence,entry_programs,bodies
+rejected,register_initialization,False,6,8
+rejected,offset_bounds,False,2,7

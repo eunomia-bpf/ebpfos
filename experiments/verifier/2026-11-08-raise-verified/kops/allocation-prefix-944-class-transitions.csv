@@ -1,0 +1,9 @@
+function,before_class,after_class,before_diagnostic,after_diagnostic
+percpu_modalloc,register_initialization,offset_bounds,R3 !read_ok,"R8 unbounded memory access, make sure to bounds check any such access"
+hash_cands,register_initialization,register_initialization,R2 !read_ok,R2 !read_ok
+module_section_image_alloc,register_initialization,offset_bounds,R3 !read_ok,"R8 unbounded memory access, make sure to bounds check any such access"
+do_mount_setattr,register_initialization,register_initialization,R3 !read_ok,R3 !read_ok
+verify_reserved_gdb,register_initialization,register_initialization,R4 !read_ok,R4 !read_ok
+ext4_xattr_value_same,register_initialization,register_initialization,R4 !read_ok,R4 !read_ok
+__ext4_sb_bread_gfp,register_initialization,register_initialization,R5 !read_ok,R5 !read_ok
+posixtimer_get_target,register_initialization,register_initialization,R2 !read_ok,R2 !read_ok
