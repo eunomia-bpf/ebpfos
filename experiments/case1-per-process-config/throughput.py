@@ -37,6 +37,7 @@ usage (queue it, a boot is minutes):
       codegen|run|report [--arms machine,process] [--boots N]
 """
 import argparse
+import ast
 import csv
 import gzip
 import json
@@ -207,12 +208,20 @@ def run_arm(tree, raw, arm, boots, warm, duration):
         publication = folder/'run'/SCOPE/'publication.json.gz'
         row = dict(arm=arm, boot=index, warm_rate=read_rate(folder, 'database-warm'),
                    measured_rate=read_rate(folder, 'database'),
-                   publication=(json.loads(gzip.decompress(publication.read_bytes()))
+                   publication=(json.dumps(json.loads(gzip.decompress(publication.read_bytes())))
                                 if publication.is_file() else None))
         rows.append(row)
         print(json.dumps({k: row[k] for k in ('arm', 'boot', 'warm_rate', 'measured_rate')}),
               flush=True)
     return rows
+
+
+def receipt(text):
+    """A stored publication receipt; earlier runs wrote Python's repr."""
+    try:
+        return json.loads(text)
+    except ValueError:
+        return ast.literal_eval(text)
 
 
 def summarize(raw):
@@ -234,7 +243,7 @@ def summarize(raw):
         # The rate is the arm's evidence only when the arm's own receipt says
         # the rule bound: a body that loaded but never published leaves the
         # process running native code, and its rate is not the bound rate.
-        receipts = [row['publication'] for row in rows
+        receipts = [receipt(row['publication']) for row in rows
                     if row['arm'] == arm and row['publication'] not in ('', 'None')]
         out.append(dict(arm=arm, boots=len(mine),
                         median='%.2f' % statistics.median(mine),
