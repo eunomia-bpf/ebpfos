@@ -238,12 +238,12 @@ For each milestone, when reached:
     `publication_error 0`, `restoration_error 0`, `linked_entries 1`,
     `restored_entries 1`, `loader_rc 0` — so the attempt, its success and the
     undo each happened once per phase, in every phase. The undo is attested
-    positively, not merely by a zero: `image_link.c:1091` prints
+    positively, not merely by a zero: `image_link.c:1092` prints
     `restored\t<N>` only when `bpf_link_detach` returns 0, and all **16**
     loader logs in the run's export carry exactly `linked\t1` then
     `restored\t1` (`guest/*.loader.log.gz`), so the detach took its success
     branch every time. That log line and `restored_entries` come from the
-    same branch (`:1091` sets the flag, `:1097` writes it into the receipt),
+    same branch (`:1092` sets the flag, `:1097` writes it into the receipt),
     so they corroborate one event rather than witnessing it twice. "Under load" is a separate column on the same rows: `left_rounds` and `right_rounds` each
     record a `before`/`after` pair inside the phase, and both sides advance
     in **16 of 16** (32 deltas, minimum 1, maximum 3, none ≤ 0), so the
