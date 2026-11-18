@@ -530,6 +530,15 @@
     "current_register934_entries": 8,
     "current_register934_r12": 0,
     "ancestor_fix934_actual_stage_projection": "Source/lowered/load all4typeentriesfor3LLVMargs; full934 Sourceextractchanged1unit; no metadata-loss defect",
-    "next_register_work": "frozen-parameter recovery of entire historic seven-entry cohort afterNative936; incomplete is not verified/rejected; base change explicit"
+    "next_register_work": "frozen-parameter recovery of entire historic seven-entry cohort afterNative936; incomplete is not verified/rejected; base change explicit",
+    "recovery_native_job": 939,
+    "recovery_native_status": "SUCCESS00:19:55 on9472e7947; image5014528mtime1794961183027164015",
+    "recovery_source_note": "no compiler/Source change; reuse completed934 prepared definitions, refresh commonNativeBTF/pools only before frozen7load",
+    "recovery_targets": [
+      "kops-rebind-prepared",
+      "kops-definition-subset"
+    ],
+    "recovery_selection": "wholehistoric7 via931registerbaseline, including934signal9incomplete; reportlatest934outcomealongsidefixedcohortcomparison",
+    "recovery_frozen_parameters": "6144MiB/3workers/60CPU/2048batch/600timeout"
   }
 }
