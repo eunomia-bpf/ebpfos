@@ -7608,3 +7608,28 @@ the empty publication, the nonzero status and the unchanged processes, and
 counts only the other phases as the ones that linked and restored an entry.
 A run that was never offered a refused body reads `unknown` there, so an
 unexercised refusal path cannot pass as an exercised one.
+
+**Case study 2's verified-only scope and the mid-operation check** (jobs 1503
+and 1509, 2026-11-18), the two flags a freeze-image reading needs:
+
+```
+# the 16-phase half, with the publication instants and the timer's stamps
+python3 experiments/usecases/component-composition/scoped.py \
+  --tree $T --pair $T/raw/components/pair-four-refresh-20261116/pair.json \
+  --run four-scoped-20261118b --rounds 2 --witness
+
+# each injected variant, the changed side admitting verified versions only
+for p in memerr scalar frame-overrun uninit-slot logic; do
+  python3 experiments/usecases/component-composition/scoped.py \
+    --tree $T --pair $T/raw/components/pair-case2-$p-filemap.json \
+    --run case2-v-$p-20261118 --rounds 1 --witness --verified-only
+done
+```
+
+Without `--verified-only` the agent body the verifier rejects is retried
+through the trusted tier and published, which is what job 1353's frame-overrun
+body did; with it, that body is refused for the agent's scope and the receipt
+carries `"tier":"refused"` and `refusal_error`. The right phase is unaffected
+either way: it publishes the image's own copy in its own transaction.
+`--verified-only` is only meaningful together with `--jit-metadata`'s
+instants, which every `scoped.py` phase passes on its own.
