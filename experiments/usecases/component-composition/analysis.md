@@ -7633,8 +7633,9 @@ receipts read the agent side `filemap_get_entry` **trusted** and the image side
 **verified**, both `rc 0`, `linked/restored 1/1` (that run's `scoped.csv`
 predates the `tier` and `refused` columns, so its split is only in the
 receipts); with `--verified-only`, that body is refused for the agent's scope
-and the receipt carries `"tier":"refused"` and `refusal_error`. The right phase is unaffected
-either way: it publishes the image's own copy in its own transaction.
+and the receipt carries `"tier":"refused"` and `refusal_error`. The right
+phase is unaffected either way: it publishes the image's own copy in its own
+transaction.
 `--verified-only` is only meaningful together with `--jit-metadata`'s
 instants, which every `scoped.py` phase passes on its own.
 
