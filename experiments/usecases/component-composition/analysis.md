@@ -1760,7 +1760,7 @@ claim's fail list, each from measured data:
 | global_change | pass | 0 of 36 phases executed in the other cgroup |
 | witnessed_execution | record | 15 of 36 phases ran a published body under their own composition |
 | deferred_inconsistency | pass, weakly | the judge's own words: "15 of 36 phases witnessed execution under their own composition (**no deferred columns in this run**)" — so it is discharged by witnessed execution here, and this run says nothing about deferred work |
-| deferred_crossed_switch | **unknown here** | "this run recorded no switch boundary; the ordering needs one". Carried instead by job 1434, which has the columns: `deferred_inconsistency` 16 of 16 completed deferred work across the switch, `deferred_crossed_switch` 16 of 16 — but read that column as `queued < after` (its test, `scoped.py:677`), which a 31 s window against a 3 s deferral satisfies regardless of when the work finished; the completion *after* the switch is the separate argument from the loader's `control_ns publish` (7.5–11.2 ms) against `queued + 3 s`, leaving ≥ 2.988 s in every phase — the minimum is `right-c2-1` at 2.9885 s, the phase whose publication was the run's longest at 11.24 ms; `queued − before` spans −0.694 ms to +0.582 ms (CORE 2026-11-18) |
+| deferred_crossed_switch | **unknown here** | "this run recorded no switch boundary; the ordering needs one". Carried instead by job 1434, which has the columns: `deferred_inconsistency` 16 of 16 completed deferred work across the switch, `deferred_crossed_switch` 16 of 16 — but read that column as `queued < after` (its test is the one line in `scoped.py` that reads `queued < after`, `:683` in the 2026-11-18 tree), which a 31 s window against a 3 s deferral satisfies regardless of when the work finished; the completion *after* the switch is the separate argument from the loader's `control_ns publish` (7.5–11.2 ms) against `queued + 3 s`, leaving ≥ 2.988 s in every phase — the minimum is `right-c2-1` at 2.9885 s, the phase whose publication was the run's longest at 11.24 ms; `queued − before` spans −0.694 ms to +0.582 ms (CORE 2026-11-18) |
 | removes_reachable_code | **unknown** | needs the per-file regression cells; that check is wired (`--cells`) and awaits a per-file run |
 
 The run's job exited non-zero after writing `scoped.csv`: the guest completed
@@ -3174,11 +3174,15 @@ task_matches_application is False)` (`scoped.py:460`), and the observer writes
 `percpu_offset` and `comm_offset`; the one marker that would supply
 `expected_task` (`COMPOSE_TASK_CONTEXT`) is emitted by `run.py:101` and is
 neither written into any script `scoped.py` generates nor parsed by its serial
-handler (`:759-778`). The field is therefore absent on every row, `None is
-False` is false, the sum is 0, and the judge's `> 0` test (`judge.py:271`)
-can only pass. Verified on every `witness.json` under `raw/components/` —
+handler (`def serial` at `:765`, parsing `fields` at `:777`). The field is therefore absent on every row, `None is
+False` is false, the sum is 0, and the judge's `> 0` test (`leaked = sum(...)`,
+`judge.py:276` when re-read 2026-11-18)
+can only pass. Verified on every `witness.json` in the tree's `raw/` —
 104 files, 15 of them empty, 6,322 rows in the rest, and **not one row
-carries a real verdict**; the named ones are 16 of 16 in 1434, 18 of 18 in
+carries the field at all** (`task_matches_application` is absent on all
+6,322, checked 2026-11-18; 79 of the 104 sit under `raw/components/`, the
+other 25 under `raw/e7`, `raw/usecases`, `raw/usecase-applications` and
+`raw/trace-initcalls-*`); the named ones are 16 of 16 in 1434, 18 of 18 in
 `agent-net7-20261113b`, 16 of 16 in `agent-four4-20261113`. The sibling
 filter is empty for the same reason: `expected_comm` is unset, so
 `task_matches_expected_comm` is `None` on those rows and no `other_task_hits`

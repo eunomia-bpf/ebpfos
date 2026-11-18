@@ -140,7 +140,8 @@ def main():
                 pass
     good &= check('714 phases with both apps advancing', advanced, 32, 'scoped.csv')
     # Deferred work across the switch: three columns, each true in every phase.
-    # `deferred_crossed_switch` tests `queued < after` (scoped.py:677), so a
+    # `deferred_crossed_switch` tests `queued < after` (scoped.py, `:683` in the
+    # 2026-11-18 tree), so a
     # ~31 s window against a 3 s deferral satisfies it either way; the
     # completion side is the publish-duration argument in the analysis.
     good &= check('714 phases queued deferred work before the switch closed',

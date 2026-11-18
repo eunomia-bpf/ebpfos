@@ -226,8 +226,9 @@ For each milestone, when reached:
     being parked. Both halves read from the run's own CSV by CORE
     2026-11-17.
   - Deferred work completing *after* the switch needs its own argument,
-    because the column that looks like it does not prove it: `scoped.py:677`
-    sets `deferred_crossed_switch` from `queued < after` alone, and with a
+    because the column that looks like it does not prove it: the line in
+    `scoped.py`'s `scoped()` that sets `deferred_crossed_switch` from
+    `queued < after` alone (`:683` today), and with a
     ~31 s window against a 3 s deferral that test passes whether or not the
     work finished before the window closed. What does settle it: the loader's
     own `control_ns publish` line gives the publication's duration,
@@ -308,13 +309,15 @@ For each milestone, when reached:
       `comm_offset`, and the marker that would supply it
       (`COMPOSE_TASK_CONTEXT`, emitted by `run.py:101`) is not in any script
       `scoped.py` generates, nor parsed by `scoped.py`'s serial handler
-      (`:759-778`). So the field is absent on every row, `None is False` is
-      false, the sum is 0, and the judge's test (`judge.py:271`, `> 0`) can
+      (`def serial` at `:765`, which parses `fields` at `:777`). So the field is absent on every row, `None is False` is
+      false, the sum is 0, and the judge's test (`leaked = sum(...)` in `judge.py`,
+      `:276` today, `> 0`) can
       only pass. Checked on disk: `task_matches_application` is `None` on
       16 of 16 rows of 1434, 18 of 18 of `agent-net7-20261113b`, and 16 of
       16 of `agent-four4-20261113` — and of all **104** `witness.json` files
-      under `raw/components/` taken together (15 empty, 6,322 rows in the
-      rest), not one row carries a real verdict. What the column
+      in the tree's `raw/` taken together (15 empty, 6,322 rows in the rest;
+      79 of the 104 are under `raw/components/` and 25 elsewhere under
+      `raw/`), not one row carries the field at all. What the column
       *does* prove when populated is worth keeping in mind: it compares the
       observed `current_task` pointer against the application's, so a version
       executing in a worker would show as a mismatch. That comparison has
