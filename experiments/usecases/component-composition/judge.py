@@ -359,32 +359,41 @@ def main():
                    'this run recorded no switch boundary; the ordering needs one')
 
         # M10's temporal version consistency, from the record rather than
-        # from durations: an operation in flight across the publication, and
-        # the one version the witness recorded for that phase. A phase whose
-        # operation did not span the publication is not evidence either way
-        # and is not counted against the claim; a phase that did span it and
-        # whose recorded body is not the body it published is a failure; a
-        # run in which no operation spanned a publication has demonstrated
-        # nothing and reads unknown.
+        # from durations. Three facts have to hold together for a phase:
+        # an operation of the phase's own probe was in flight across the
+        # publication, the witness recorded exactly ONE body for that phase
+        # (`bodies_recorded`, distinct program ids — a probe that ran under
+        # two bodies reads 2), and that body is the one the phase published.
+        # A phase whose operation did not span the publication is not
+        # evidence either way and is not counted against the claim; a run in
+        # which no operation spanned a publication has demonstrated nothing
+        # and reads unknown.
         spanning = [row for row in run if row.get('in_flight_at_publication') == 'True']
         judged = [row for row in spanning
-                  if row.get('in_flight_body_matches_phase') in ('True', 'False')]
+                  if row.get('in_flight_body_matches_phase') in ('True', 'False') and
+                  (row.get('bodies_recorded') or '').isdigit()]
         if judged:
-            held = [row for row in judged
-                    if row['in_flight_body_matches_phase'] == 'True']
+            def one_body(row):
+                return (row['in_flight_body_matches_phase'] == 'True' and
+                        int(row['bodies_recorded']) == 1)
+            held = [row for row in judged if one_body(row)]
+            spread = [row['phase'] for row in judged if int(row['bodies_recorded']) != 1]
             record('temporal_version_consistency',
                    'pass' if len(held) == len(judged) else 'fail',
-                   '%d of %d phases ran an operation across their own '
-                   'publication and the body the witness recorded for each '
-                   'was the body that phase published (%s)'
+                   '%d of %d phases met all three: an operation across their '
+                   'own publication, exactly one body witnessed, and that '
+                   'body the phase\'s published version (%s)%s'
                    % (len(held), len(judged),
                       ', '.join('%s:%s' % (row['phase'], row['in_flight_operation'])
-                                for row in judged[:4])))
+                                for row in judged[:4]),
+                      '' if not spread else
+                      '; witness named more than one body in: ' +
+                      ', '.join(spread)))
         elif spanning:
             record('temporal_version_consistency', 'unknown',
                    '%d phases recorded an operation spanning their publication, '
-                   'and none of them carries a witness body to compare with '
-                   'the body it published' % len(spanning))
+                   'and none of them carries both a witnessed body and the '
+                   'count of bodies the witness named' % len(spanning))
         else:
             record('temporal_version_consistency', 'unknown',
                    'no phase recorded an operation spanning its publication: '

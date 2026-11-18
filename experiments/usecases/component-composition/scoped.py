@@ -790,10 +790,15 @@ def analyze(out, rounds, pair, components, combined=False):
         # The version the witness recorded for that interval: every hardware
         # hit in a phase names the one program that phase published, and the
         # receipt's own program id says whether that is the image's body or
-        # the changed one. A pass needs the operation to have executed from
-        # one body from entry to exit, which the single hit records.
-        hit = next((hit for hit in by_phase.get(row['phase'], []) if hit.get('hardware_hit')),
-                   None)
+        # the changed one. `bodies_recorded` is the number of DISTINCT
+        # program ids the phase's hits name, so "one body from entry to exit"
+        # is a count in the record rather than a consequence of there having
+        # been a single hit: a phase whose probe ran under two bodies would
+        # read 2 here even though both hits are real.
+        hits = [hit for hit in by_phase.get(row['phase'], []) if hit.get('hardware_hit')]
+        bodies = {hit.get('program_id') for hit in hits if hit.get('program_id')}
+        row['bodies_recorded'] = len(bodies)
+        hit = hits[0] if hits else None
         row['in_flight_body'] = hit and hit.get('program_id')
         row['in_flight_body_task'] = hit and hit.get('task_comm')
         # A holder is written "function:<name>"; the receipt names the bare
