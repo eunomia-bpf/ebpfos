@@ -234,10 +234,13 @@ For each milestone, when reached:
     **7.5–11.2 ms** across the 16 phases, while the deferral cannot complete
     before `queued + 3 s` (the probe's `nanosleep` then `io_getevents`,
     `state.c:443-470`) and `queued` sits at or inside the window's start
-    (`queued − before` between −0.2 ms and +0.6 ms). Every phase therefore
-    completes **at least 2.99 s after** the publication ended. Both numbers
-    come from the run's own files — `switch-before-*`, `deferred-*` and the
-    loader logs — recomputed by CORE 2026-11-17.
+    (`queued − before` between **−0.70 ms and +0.58 ms** across the 16
+    phases; the widest is `right-c3-0` at −0.694 ms). Every phase therefore
+    completes **at least 2.988 s after** the publication ended — the minimum
+    is `right-c2-1`, 2.9885 s, where the publication took the run's longest
+    11.24 ms. Both numbers come from the run's own files — `switch-before-*`,
+    `deferred-*` and the loader logs — recomputed by CORE 2026-11-17 and
+    bounded per phase by CORE 2026-11-18.
   - Correctness corpora on the four-component pair, both recomputed from their
     CSVs by CORE 2026-11-17: LTP job 717,
     `raw/components/scoped-cases-four-20261113/scope-correctness.csv`, **2,996
