@@ -24,9 +24,15 @@ Call Trace:
 
 The same trace repeats on the retry (`PID 68`, `Oops: [#2]`, `Tainted: [D]`),
 and the worker is gone: `AOT load stopped object-0_99.o: load worker ended
-during this load (signal 9)`. Each object after it in that guest either loaded
-with the worker gone or never started, which is why the batch returned no
-verdicts at all.
+during this load (signal 9)`.
+
+Scale: **all 17 batches** have a `failed-load-*` directory, and across them
+the fault appears **199 times**. The first crashing object differs in every
+batch (`object-0_99.o`, `object-0_4092.o`, `object-0_6141.o`, ...), so the
+rule is not tripped by one unlucky function: it is tripped wherever a
+`rN = *(u64 *)(rN + 0)` load lands on a struct field. Once the worker dies the
+objects after it in that guest get no verdict, which is why every batch
+returned zero verdicts and `entries.csv` is 31,693 `incomplete`.
 
 ## Where the NULL came from
 
