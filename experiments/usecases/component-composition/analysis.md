@@ -7932,11 +7932,14 @@ verified refusal	alloc_pid	-2
 ldimm64 failed to find the address for kernel symbol 'alloc_pid.__key'.
 ```
 
-So the last line is the operative one: the body carries a ksymbol
-`alloc_pid.__key` (the `__wait_queue_head` lock-class key) that
-`raw/native-symbols.log` does not contain (it has `alloc_pid`, and 0 `__key`
-entries), so `relocate_koperations` cannot resolve it and the load fails with
-`-ENOENT` before any verifier verdict. The **right** side fails the same way
+So the last line is the operative one, and it is the **kernel verifier's own
+message** (`kernel/kernel/bpf/verifier.c:24373`), not libbpf's relocator: the
+body carries a ksymbol `alloc_pid.__key` (the `__wait_queue_head` lock-class
+key), `kallsyms_lookup_name` does not find it — it is a lockdep key name, and
+`raw/native-symbols.log` has `alloc_pid` with zero `__key` entries — and the
+verifier returns `-ENOENT` before reaching the function's own checks. So the
+failure is inside the verifier, but it is an unresolved-symbol failure, not a
+rejection of the memory error. The **right** side fails the same way
 and is not marked `refused` (the flag is on the left only), which is how the
 run itself shows that this is a loading error and not the scope's decision.
 
@@ -7951,7 +7954,7 @@ Two consequences, stated rather than smoothed over:
    `alloc_pid 336` is that frames are read only for an entry whose tier is
    `trusted` (`image_link.c:795-800`), while an `auto` candidate is
    `automatic` and stays `verified`; so the frame table is never consulted
-   here. The message is about the legacy sizes, but the failure is the
+   here. The message names the legacy sizes, but the verdict comes from the
    unresolved ksymbol.
 
 The measurement that answers the claim therefore remains `scalar` on
