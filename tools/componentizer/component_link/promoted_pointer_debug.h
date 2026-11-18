@@ -135,6 +135,34 @@ class PointerSourceDescriptions {
         if (local != result.end() && local->second &&
             embeddedObject(local->second, type, 0, zeroBasedSourceArrays(function), seen)) return;
       }
+      // A caller can name both an allocated record and its first subobject
+      // in the same activation. Its existing call-result extent distinguishes
+      // the complete record from that smaller view; it supplies no new bound
+      // or permission. Without that extent the conflicting views stay unknown.
+      if (!firstOrigin && origin->second.scope == scope &&
+          origin->second.caller == (scope == function.getSubprogram() ? nullptr : location->getInlinedAt())) {
+        auto *call = dyn_cast<CallInst>(base);
+        auto local = result.find(base);
+        if (call && !call->isInlineAsm() && !isa<IntrinsicInst>(call) &&
+            !call->hasFnAttr("ebpfos.koperation.func") &&
+            !ebpfos::existingKoperationMetadata(*call, "ebpfos.koperation.func") &&
+            local != result.end() && local->second && pointerType) {
+          uint64_t bytes = std::max(call->getRetDereferenceableBytes(),
+                                    call->getRetDereferenceableOrNullBytes());
+          auto complete = [&](DIType *outer, DIType *inner) {
+            SmallPtrSet<DIType *, 8> seen;
+            return outer->getSizeInBits() && outer->getSizeInBits() / 8 <= bytes &&
+                outer->getSizeInBits() % 8 == 0 &&
+                embeddedObject(outer, inner, 0, zeroBasedSourceArrays(function), seen);
+          };
+          if (complete(local->second, type)) return;
+          if (complete(type, local->second)) {
+            local->second = type;
+            values[base] = pointerType;
+            return;
+          }
+        }
+      }
       auto [previous, fresh] = result.try_emplace(base, type);
       if (!fresh && (!previous->second || !same(previous->second, type))) previous->second = nullptr;
       if (pointerType) {
