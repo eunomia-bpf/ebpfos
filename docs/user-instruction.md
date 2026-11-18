@@ -2030,3 +2030,9 @@ Recorded 2026-11-17. The six-hour audit of 2026-11-17 05:52 found that AGENTS.md
 > 明确反对过多的规则相互干扰
 >
 > 没做的事情你也要想办法做完…总之都做掉
+
+Recorded 2026-11-18 06:5x UTC, while the coordinator was writing docs/paper-1201 (the 12-01 version):
+
+> 论文不重要, 现在情况如何,完整说?
+
+Applied: the experiments and the freeze come first; the coordinator's paper-1201 work waits for the freeze numbers.
