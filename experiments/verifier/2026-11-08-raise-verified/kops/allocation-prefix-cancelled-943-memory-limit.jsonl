@@ -1,0 +1,1 @@
+{"budget_bytes": 16106127360, "declared_budget_bytes": 21474836480, "mechanism": "prlimit-as-and-tree-pss", "cgroup": null, "cgroup_unavailable": "[Errno 30] Read-only file system: '/sys/fs/cgroup/ebpfos-job-943-1794964579515422069'", "event": "start"}

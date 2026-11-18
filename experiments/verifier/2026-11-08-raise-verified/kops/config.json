@@ -168,7 +168,11 @@
     "allocation_prefix_inventory_job": 941,
     "allocation_prefix_inventory_status": "SUCCESS24-modefixture16s/sharedtools54s/wholeNative16shardinventory35s;percpu_modalloc1pointerprojection;no guest result",
     "allocation_prefix_inventory_output": "raw/kops-source-abi-inventory-register-allocation-prefix-20261118",
-    "allocation_prefix_next_load": "whole current934 register class, frozen6144/3/60/2048/600, after canonicalSource metadata refresh"
+    "allocation_prefix_next_load": "whole current934 register class8; canonicalSource/reprepare, frozen6144/3/60/2048/600; actualNative942 identity pending; sourceinput941was9472 and basechange must be captioned",
+    "allocation_prefix_cancelled_job": 943,
+    "allocation_prefix_cancelled_status": "Stopped own runner during units memory scan before extraction/guest because owner Native942 concurrently started; raw preserved, no verdict",
+    "allocation_prefix_next_load_after": 942,
+    "source934_preserved_raw": "raw/kops-source-extraction-934-20261118"
   },
   "source_register_contracts": {
     "kernel": "a7f4337b7",

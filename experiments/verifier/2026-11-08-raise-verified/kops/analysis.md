@@ -5638,3 +5638,12 @@ All eight current register-class labels remain trusted pending focused loads.
 Kernel source is9472e7947; Native is the existing939 image. Next the common
 Source pipeline and whole current eight-entry class will run with the frozen
 6144MiB/three-worker/60CPU settings. Measurement definitions stay unchanged.
+
+Initial class job943 was stopped during units.mk memory scanning when owner
+Native942 appeared in the other queue group. No extraction or guest had begun;
+Source index retained its November17 18:58 timestamp and all listed job
+processes were reaped. Its cancelled receipt is retained, with no verdict
+claimed. The replacement is explicitly ordered after942 and will record its
+actual new image identity;941's source projection used the prior9472 input.
+Before any extraction,53 Source inventory/log/index files(62408642bytes) were
+preserved in raw/kops-source-extraction-934-20261118, without bitcode copies.
