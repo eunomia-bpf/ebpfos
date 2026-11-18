@@ -147,13 +147,16 @@ For each milestone, when reached:
     `file-stat` 1.0010, `pipe` 1.0013, `mmap` 1.0015; `kv` 1.0094,
     `file-fault` 0.9734, `socket` 1.1613. Job **1443**
     (`raw/composed-perf-composed-current-20261117`) measured the same
-    question on the 17:01 image and reads **1.0005–1.0022** across those
-    seven (`composed.csv` `ratio`: `read` 1.0005, `file-write` 1.0007,
-    `write` 1.0011, `file-stat` 1.0013, `getpid` 1.0015, `pipe` 1.0020,
-    `mmap` 1.0022), so the two cohorts agree on the conclusion and differ by
-    at most 0.0015 on a mode (`getpid`, 1.0000 vs 1.0015; `write` 1.0011,
-    `pipe` and `file-write` 0.0007, the rest 0.0003); quote whichever run is
-    named, not both.
+    question **on the same image by a different harness** and reads
+    **1.0005–1.0022** across those seven (`composed.csv` `ratio`: `read`
+    1.0005, `file-write` 1.0007, `write` 1.0011, `file-stat` 1.0013,
+    `getpid` 1.0015, `pipe` 1.0020, `mmap` 1.0022), so the two methods agree
+    on the conclusion and differ by at most 0.0015 on a mode (`getpid`,
+    1.0000 vs 1.0015; `write` 1.0011, `pipe` and `file-write` 0.0007, the
+    rest 0.0003); quote whichever run is named, not both. The image identity
+    is checked, not assumed: 1442 relinked at 17:00:51, wrote the file at
+    17:01:03 and ended 17:01:06.2985; 1443 started 17:01:06.3467, 48 ms
+    later; and 1446's `inputs.json` pins the same `1794934863017505248`.
     These are two different questions and their numbers are not
     interchangeable: **1446/1443 measure the four bodies published against
     nothing published on the same image** (hence ~1.00), while
@@ -398,9 +401,11 @@ For each milestone, when reached:
   reached only as a by-product of `ipc__msgque`; `alloc_pid` (`pidfd__*`,
   `timers__*`) and `filemap_get_entry` (`exec__*`, `x86__*`) are covered. The
   LTP corpus's 2,996 rows are the general path check, and the witness runs
-  (jobs 695, 714) are what put the network and driver bodies into execution. Two image cohorts were
-  measured (15:23 and 17:01); across them seven of the eight syscall modes
-  stay within 0.006 of each other in every pair (`kv` does not, moving 0.027
-  inside one image alone), so the result is not one build's artefact, but the
+  (jobs 695, 714) are what put the network and driver bodies into execution. The cost was measured by two
+  independent harnesses on the same 17:01 image (1443's per-window
+  `composed.py`, 1446's per-pair `composed_pairs.py`); seven of the eight
+  syscall modes stay within 0.006 of each other in every pair (`kv` does not,
+  moving 0.027 inside 1446's four pairs alone), so the figure is not one
+  harness's arithmetic, but the
   final numbers for the 11-23 freeze are to be rerun from one clean commit by
   the measurement command.

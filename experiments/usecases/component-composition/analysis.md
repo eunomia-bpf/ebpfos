@@ -7284,24 +7284,33 @@ path in either kernel. Every other mode agrees between the arms at the 1 %
 level, so socket is the single mode where publication is visible at all, and it
 is visible twice.
 
-**The result holds across two image cohorts, which is what makes it safe to
-quote after the image moves.** Job 1443 measured a different AOT image (the
-15:23 one) with the same `--hold poll` method; comparing its per-mode
-publication cost with my four pairs on the 17:01 image, seven of the eight
+**The result holds across two independent measurement methods, which is what
+makes it safe to quote.** Jobs 1443 and 1446 both booted the **17:01** AOT (1443's `start` is 17:01:06.35, 3.3 s after 1442 wrote the file at
+17:01:03; the two differ in method, not image — 1443 used the per-window
+`composed.py` `--hold poll` harness, 1446 the per-pair `composed_pairs.py`
+one). So what the comparison establishes is **two independent methods, one
+image**, not two builds: comparing 1443's per-window `composed.csv` `ratio`
+with my four per-pair values from `composed_pairs.py`, seven of the eight
 modes stay within 0.006 of 1443's value in every one of those pairs, and `kv`
-does not (it moves 0.027 inside 1446's own four pairs, wider than any cohort
-gap) — the intervals are the four `ratio` values in
+does not (it moves 0.027 inside 1446's own four pairs, wider than any
+between-method gap) — the intervals are the four `ratio` values in
 `raw/composed-perf-0{0,1,2,3}-aot/composed.csv` (1446's own per-pair files,
 written 17:30–17:31; the summarised `composed-native-pair-20261117/` keeps
 only the medians): `read` 1.0005 vs 0.9996–1.0019, `write` 1.0011
 vs 0.9983–1.0027, `getpid` 1.0015 vs 0.9983–1.0019, `file-stat` 1.0013 vs
 1.0005–1.0027, `pipe` 1.0020 vs 1.0001–1.0021, `file-write` 1.0007 vs
 0.9980–1.0016, `mmap` 1.0022 vs 0.9983–1.0082, `kv` 1.0272 vs
-1.0002–1.0349. `file-fault` and `socket` are the two that move between
-cohorts (0.9655 vs 0.99–1.02, and 1.0605 vs 1.12–1.20). So "carrying four
-published bodies costs about nothing on the syscall modes" is a property of the
-method and of the composition, not of one build; a later full export does not
-weaken it.
+1.0002–1.0349. `file-fault` and `socket` are the two that separate the
+methods (0.9655 vs 0.99–1.02 for 1443's per-window harness and 1446's
+per-pair one, and 1.0605 vs 1.12–1.20) — the same split the per-run tables
+above show between a matched predecessor and an unmatched pair. So "carrying
+four published bodies costs about nothing on the syscall modes" is a property
+of **this composition**, reproducible by two harnesses whose measurement
+paths are independent: `composed.py` alternates whole windows and divides a
+window's published median by its control median, `composed_pairs.py` takes a
+ratio inside every pair and then a median of those. They share only the
+guest boot (`tools.kvm_guest`) and produce their `ratio` columns by different
+arithmetic.
 
 The other modes do not behave this way, which is what makes the qualifier
 specific rather than general caution. Pair by pair, the AOT control and
@@ -7362,9 +7371,11 @@ Two limits, stated plainly:
 The runs above were measured on earlier images. Job 1443 reran the same
 method (`raw/composed-perf-composed-current-20261117`, `composed_rc=0`, 8
 alternating pairs, `--hold poll`), and it booted **the restored full-image
-AOT**, not the 15:23 one: job 1442 relinked `inputs/aot.vmlinux` at 17:00:51
-and wrote `inputs/aot.bzImage` (6,554,624 B) at 17:01:03, and 1443 started at
-17:01:06.35, 3.3 s later. The publication was live in this cohort: `switches.csv` reads `publish` 0.08–0.09 s and `rollback`
+AOT**, not the 15:23 one: job 1442 relinked `inputs/aot.vmlinux` at 17:00:51,
+wrote `inputs/aot.bzImage` (6,554,624 B) at 17:01:03 and finished at
+17:01:06.2985; 1443 started at 17:01:06.3467, 48 ms after it — so the image
+1443 booted is the file 1442 had just written, and 17:01:03 is the age of the
+image, not the gap between the jobs. The publication was live in this cohort: `switches.csv` reads `publish` 0.08–0.09 s and `rollback`
 0.00–0.05 s per pair (the eight measured values: 0.00, 0.01, 0.02, 0.02,
 0.03, 0.04, 0.05, 0.05), and each of the eight publication receipts
 (`pub-<n>.json` in the guest export,
