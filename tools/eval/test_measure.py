@@ -1045,6 +1045,45 @@ class Measurement(unittest.TestCase):
             self.assertEqual(len(list(csv.DictReader((published.parent/'runs.csv').open()))), 1)
             self.assertFalse((corrected/'rungs/01-minimal').exists())
 
+    def test_resume_carries_a_stage_the_saved_attempt_lacked(self):
+        """A resume finishes the retained stages and adds the supplied one.
+
+        The isolation boot was published before its live transaction existed,
+        so its saved config has no `live` key and `--live-raw` never reached
+        measure(): the live number could not be published from the raw that
+        held the transaction (2026-11-18).
+        """
+        with tempfile.TemporaryDirectory() as directory:
+            p = Path(directory)
+            out = p/'measure/rungs/04-isolation'
+            report = out/'2026-11-18-05'
+            raw = p/'raw'
+            report.mkdir(parents=True); raw.mkdir()
+            saved = dict(staged=True, definitions='d.tsv', census=str(p), native_vmlinux='native',
+                         boot=dict(aot_vmlinux='aot'))
+            (report/'config.json').write_text(json.dumps(saved))
+            (report/'result.json').write_text(json.dumps(dict(
+                status='passed', stage='image-tiers', error='', raw=str(raw),
+                completed_items=[], timestamp='2026-11-18T17:16:28+00:00')))
+            # No tree recipe here, so the configuration comes from the label;
+            # with a tree the tree's own record decides it.
+            recipe = dict(saved, measurement_rung='04-isolation', tree=str(p/'tree'),
+                          live=dict(command=['true'], arms=dict(aot='aot'), outputs=[dict(file='during.txt')]))
+            (p/'tree/inputs').mkdir(parents=True)
+            (p/'recipe.json').write_text(json.dumps(recipe))
+            with patch.object(measure, 'measure', return_value=0) as execution:
+                self.assertEqual(measure.measurement_main([
+                    '--config', str(p/'recipe.json'), '--out', str(p/'measure'), '--raw', str(raw),
+                    '--verdicts', str(p/'manifest.json'), '--live-raw', str(raw), '--resume']), 0)
+            supplied = execution.call_args.args[0]
+            # The saved config had no `live`, so a resume without this merge
+            # publishes a boot report and leaves the live number unknown.
+            self.assertEqual(supplied['live'], recipe['live'])
+            self.assertEqual(supplied['verdicts'], str((p/'manifest.json').resolve()))
+            self.assertTrue(execution.call_args.kwargs['resume'])
+            self.assertEqual(execution.call_args.kwargs['live_raw'], raw,
+                             'the live folder reaches measure() on a resume too')
+
     def test_placement_comes_from_the_elf_and_verdicts_from_their_own_record(self):
         """The image carries placement; the tier is a label, never a byte."""
         with tempfile.TemporaryDirectory() as directory:

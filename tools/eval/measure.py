@@ -1168,8 +1168,18 @@ def measurement_main(argv=None):
         if args.resume:
             receipt = next(p for p in previous if json.loads(p.read_text()) == last)
             saved_config = json.loads((receipt.parent/'config.json').read_text())
+            # A resume reuses the stages the earlier attempt recorded, but the
+            # recipe it was given can name a stage that attempt did not have:
+            # the isolation boot was published before its live transaction
+            # existed, so the saved config has no `live` and the live number
+            # could never be published from the same raw (2026-11-18). The
+            # supplied recipe wins for a stage the saved config lacks, and
+            # --live-raw reaches it like it does on a fresh attempt.
+            for key in ('live', 'verdicts', 'verification_census'):
+                if key in config and key not in saved_config:
+                    saved_config[key] = config[key]
             return measure(dict(saved_config, measurement_rung=rung), receipt.parent.with_suffix('.csv'), Path(last['raw']),
-                           completed=last['completed_items'], resume=True)
+                           completed=last['completed_items'], resume=True, live_raw=args.live_raw)
         if not config.get('staged') and not set(completed)-set(last['completed_items']):
             print('Already measured today; no newly completed milestone.')
             return 0 if last['status'] == 'passed' and last.get('runtime_status') != 'failed' and last.get('live_status') != 'failed' else 1
