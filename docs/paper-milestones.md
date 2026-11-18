@@ -157,6 +157,9 @@ For each milestone, when reached:
     is checked, not assumed: 1442 relinked at 17:00:51, wrote the file at
     17:01:03 and ended 17:01:06.2985; 1443 started 17:01:06.3467, 48 ms
     later; and 1446's `inputs.json` pins the same `1794934863017505248`.
+    Note the claim therefore rests on **two images**: 1434 (tiers, phases,
+    snapshots, judge) on the 15:23 one, 1443/1446 (both cost figures) on
+    17:01. Nothing here measured the cost and the phases on one build.
     These are two different questions and their numbers are not
     interchangeable: **1446/1443 measure the four bodies published against
     nothing published on the same image** (hence ~1.00), while
@@ -290,9 +293,15 @@ For each milestone, when reached:
     `guest/*.transaction.json.gz`, which name `alloc_pid`,
     `filemap_get_entry`, `inet_hash_connect` and `loop_add` — so the
     correctness evidence is about this component set and not the older
-    `lo_ioctl` one. One difference to state: on those 11-13 boots
+    `lo_ioctl` one. One difference to state: on those boots
     `filemap_get_entry` sat in the **trusted** tier, so the corpora validate
-    the four bodies, not the later promotion of that one to verified.
+    the four bodies, not the later promotion of that one to verified. The two
+    corpora are also **not one boot**: their guest exports are
+    `130329-3657606` (LTP, written 11-13 13:17) and `141103-8446` (selftests,
+    written 11-13 15:59) — the folder name is the boot's own clock
+    (13:03:29, 14:11:03), not a date. Neither is 1434's image: of the three,
+    only `four-scoped-20261117/images.json` records a size and time
+    (6,550,528 B / 15:23:23 on 11-17).
   - Analysis: `experiments/usecases/component-composition/analysis.md`. C1's
     fail conditions are measured on **two different runs**, and the card must
     not merge them:
