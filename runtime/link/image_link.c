@@ -88,17 +88,25 @@ static struct entry *entries;
 static size_t count;
 static int source_fd;
 static bool keep_native_components;
-/* The publication path publishes a VERSION, so the entry's own tier decides
- * the flag: a version that only the trusted tier accepted must not reach the
- * kernel as the verified one (coordinator, 2026-11-15: case study 2 needs the
- * path to accept only verified versions). The image path (image_export.c)
- * admits every definition through the one trusted load and is a different
- * program, so nothing here models it. */
+static bool verification_only;
+/* The image path (image_export.c) admits every definition through the one
+ * trusted load, so a verifier verdict is a label there and never a byte of the
+ * image. The runtime publication path is the other way round on purpose: the
+ * scope publishes a VERSION, and a version that only the trusted tier accepted
+ * must not be published as the verified one (coordinator, 2026-11-15: case
+ * study 2 needs the path to accept only verified versions). VERIFIED measured
+ * (32aa1a0cb8) that the flag changes no emitted instruction, so keying it on the
+ * tier here costs no code bytes and restores what the flag means. */
+static bool publishing = true;
 /* A publication that accepts only the verified tier (case study 2, the
  * approved text "普通用户提交的版本只接受已验证层"): a version the verifier
  * refuses is refused for that scope, so no trusted retry follows. The image
  * path is unaffected; it takes every definition through the trusted load. */
 static bool verified_only;
+/* Verify-only loads normally run the safety proof. A byte comparison also loads
+ * the same compiled definition trusted, so the two written decisions are
+ * compared on identical inputs; the only difference is this flag. */
+static bool verify_trusted;
 static bool private_prototypes; /* Load-only comparison; no execution or export. */
 static bool observe_jit;
 /* Optional cold-path observations, outside application execution. Clock and
@@ -267,8 +275,9 @@ static int prepare_program(struct bpf_program *program,
  entry->attach_id = opts->attach_btf_id;
  /* The image path loads every entry trusted (see the flags below), so every entry
   * supplies the legacy compiler stack sizes the kernel would otherwise take from BTF
-  * alone. */
+  * alone. A verify-only run loads untrusted, so it keeps the old split. */
  opts->trusted_stack_sizes = NULL;opts->trusted_stack_size_cnt = 0;
+ if (verification_only && entry->tier != BPF_PROG_TIER_TRUSTED) return 0;
  if (!opts->func_info_cnt || opts->func_info_rec_size < sizeof(struct bpf_func_info))
   return 0; /* The kernel validates BTF and may supply native frame records. */
  free(entry->sizes);
@@ -628,12 +637,24 @@ static int load_object_attempt(struct object *object)
   bpf_program__set_autoload(program, true);
   rc = bpf_program__set_prepare_load_fn(program, prepare_program, (long)entry);
   if (rc) return rc;
-  /* The image path (a different program) takes every definition through the one
-   * trusted load, so the verifier's verdict is a label there and never a byte of
-   * the image (coordinator, 2026-11-14: 改 verifier 的部分不应该和启动镜像相交).
-   * This program publishes a VERSION, so the entry's own tier decides: a
-   * verified version is loaded for the proof and a trusted one keeps the flag. */
-  unsigned trusted_flag = entry->tier == BPF_PROG_TIER_TRUSTED ? BPF_F_TRUSTED_KERNEL : 0;
+  /* The image path takes every definition through the one trusted load, so the
+   * verifier's verdict is a label in the measurement and never a byte of the image
+   * (coordinator, 2026-11-14: 改 verifier 的部分不应该和启动镜像相交). Before this,
+   * the flag followed the entry's tier, so a verdict moving between verified and
+   * trusted changed this program's flags, hence the image and its JIT output.
+   *
+   * A verify-only run is the exception, and it must stay one: it asks for the
+   * verifier's answer, and load_object forces those entries to VERIFIED for exactly
+   * that reason. Forcing the trusted flag there would skip the proof KOPS and
+   * VERIFIED are measuring. */
+  /* Image path: always trusted. Publication path: the entry's own tier, so a
+   * verified-only version is what reaches the kernel, and a trusted one keeps
+   * the flag. A verify-only run must still ask for the verifier's answer. */
+  unsigned trusted_flag;
+  if (publishing)
+   trusted_flag = entry->tier == BPF_PROG_TIER_TRUSTED ? BPF_F_TRUSTED_KERNEL : 0;
+  else
+   trusted_flag = verification_only && !verify_trusted ? 0 : BPF_F_TRUSTED_KERNEL;
   bpf_program__set_flags(program, bpf_program__flags(program) | BPF_F_EBPFOS_COMPONENT |
                        trusted_flag);
   /* One reusable buffer bounds memory independently of image size. Preserve
@@ -682,6 +703,10 @@ static int load_object_attempt(struct object *object)
      entry->target_id = id;target = btf__name_by_offset(source_types, function->name_off);
     }
    }
+   if (verification_only && entry->tier != BPF_PROG_TIER_TRUSTED) {
+    rc = bpf_program__set_attach_target(program, 0, target);
+    if (rc) return rc;
+   }
   }
  }
  object->loading = NULL;
@@ -690,7 +715,7 @@ static int load_object_attempt(struct object *object)
  /* A log the kernel filled to the last byte has no terminator of its own. */
  object->log[VERIFIER_LOG_BYTES - 1] = 0;
  if (rc) return rc;
- if (object->loading && object->loading->automatic) {
+ if (object->loading && (object->loading->automatic || verification_only)) {
   free(object->loading->verification);
   object->loading->verification = log_text(object->log);
   if (!object->loading->verification) return -ENOMEM;
@@ -765,6 +790,10 @@ static int load_object(struct object *object)
 {
  int rc = read_object(object);
  if (rc) {object->load_error = rc;goto done;}
+ if (verification_only)
+  for (size_t i = 0; i < count; ++i) if (entries[i].object == object) {
+   entries[i].tier = BPF_PROG_TIER_VERIFIED;entries[i].automatic = false;
+  }
  bool frames_read = object->nframes != 0;
  for (size_t i = 0; i < count; ++i)
   if (entries[i].object == object && entries[i].tier == BPF_PROG_TIER_TRUSTED) {
@@ -786,7 +815,7 @@ static int load_object(struct object *object)
   free(failed->rejection);
   failed->rejection = *object->log ? log_text(object->log) : strdup(strerror(-rc));
   if (!failed->rejection) {rc = -ENOMEM;break;}
-  if (!failed->automatic) break;
+  if (!failed->automatic && !verification_only) break;
   /* A failed automatic program-load attempt receives the privileged retry.
    * An errno whitelist cannot distinguish verifier refusal from other load
    * failures. Preserve the real first error; the trusted loader/JIT decides
@@ -809,6 +838,7 @@ static int load_object(struct object *object)
     }
    }
   }
+  if (verification_only) {object->loading = failed;break;}
   if (verified_only) {
    /* The scope accepts only verified versions (case study 2's approved
     * text), so a refusal here is that version's verdict for this scope:
