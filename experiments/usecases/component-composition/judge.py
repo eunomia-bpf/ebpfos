@@ -327,8 +327,9 @@ def main():
         if timed:
             crossed = sum(1 for row in timed if row['deferred_crossed_switch'] == 'True')
             record('deferred_crossed_switch', 'pass' if crossed == len(timed) else 'fail',
-                   '%d of %d phases queued deferred work before the switch and completed it '
-                   'after (probe clock)' % (crossed, len(timed)))
+                   '%d of %d phases queued deferred work before the switch closed '
+                   '(queued < after; the completion side is the publish-duration '
+                   'argument, not this column)' % (crossed, len(timed)))
         else:
             record('deferred_crossed_switch', 'unknown',
                    'this run recorded no switch boundary; the ordering needs one')
