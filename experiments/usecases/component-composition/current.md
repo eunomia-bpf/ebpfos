@@ -33,7 +33,9 @@ long file carries the measurements and their derivations.
   without `--cells`.
 - **Queued on the freeze image**: job **1503** re-runs the 16-phase half
   (`four-scoped-20261118b`) with the mid-operation check below, and job
-  **1504** runs case study 2's five injected variants with the flag below.
+  **1509** runs case study 2's five injected variants with the flag below
+  (resubmitted for 1504, whose `--run` was a literal, so all five variants
+  would have written one directory: now `case2-v-<variant>-20261118`).
   Their readings replace 1473's for the freeze; until they land, the numbers
   above belong to the 23:40:55 image.
 
@@ -60,7 +62,7 @@ long file carries the measurements and their derivations.
 2. **The five-injected-variant run** (memerr, scalar, frame-overrun,
    uninit-slot, logic) on the frozen image, with the flag on: 1343/1348/1344
    published verified before; 1353 must now be refused for its scope. Job
-   1504, queued behind 1503.
+   1509, queued behind 1503.
 3. **The mid-operation check** (M10's temporal version consistency) —
    **landed**, waiting for its guest run. The loader prints the publication's
    and the detach's absolute instants, and the probe prints its own entry and
