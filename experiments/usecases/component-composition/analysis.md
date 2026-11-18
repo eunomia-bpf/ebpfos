@@ -7698,3 +7698,32 @@ out-of-bounds variant the recorded outcome is a load failure. Which reading to
 take — a stricter verifier rule, a variant that actually reads the value entry,
 or rerunning `alloc_pid` on the current loader — is the operator's design
 question, not this file's. Recorded here as measured.
+
+### What the temporal check reads, stated before the numbers
+
+`judge.py`'s `temporal_version_consistency` reads three facts per phase and
+requires all three, from the record rather than argued from durations:
+
+1. an operation of the phase's own probe was in flight **across** the whole
+   publication — `brackets()` compares the probe's `entered`/`returned`
+   (guest `CLOCK_MONOTONIC`) against the `control_at_ns publish <begin> <end>`
+   interval the loader prints, so being alive at the start is not enough;
+2. the witness recorded exactly **one** body for that phase
+   (`bodies_recorded`, counted as distinct `program_id` in the phase's
+   `hardware_hit` rows — a probe that ran under two bodies reads 2, which is
+   the failure the check exists to see);
+3. that body is the one the phase published —
+   `in_flight_body_matches_phase` compares the first hit's `program_id` with
+   the receipt's `program_id` for the function, `function:` prefix removed.
+
+A phase whose operation did not span its publication is not evidence either
+way and is left out rather than counted against the claim, and the judge names
+any spanning phase that carries no witnessed body, so a smaller denominator
+cannot pass silently. A run in which no operation spanned a publication reads
+`unknown`, not pass.
+
+Three operations are the ones that can span a publication, and which one a
+phase actually used is a result, not a prediction: `block-read` (the probe
+blocks in a `read` the loader can publish beneath), `deferred-timer` (an
+`hrtimer` fires after the publication) and `deferred-write` (a write is
+deferred onto the agent's own context).
