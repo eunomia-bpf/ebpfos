@@ -7731,3 +7731,16 @@ spanned. The three operations are `block-read` (the probe
 blocks in a `read` the loader can publish beneath), `deferred-timer` (an
 `hrtimer` fires after the publication) and `deferred-write` (a write is
 deferred onto the agent's own context).
+
+### What the refined-flag check reads
+
+`judge.py`'s `verified_scope_refusal` is a different question from the tier
+table: it asks whether the floor holds. The run only exercises it when a phase
+was actually offered a body the verifier refused (the `refused` column, which
+`scoped.py` writes unconditionally, so a run without one reads `unknown`
+rather than pass). For each refused phase it requires all four at once —
+the verifier's errno present and negative, no entry linked, a nonzero loader
+status, and the same processes before and after — and it requires every other
+phase to show loader status 0 with one entry linked and one restored. A phase
+carrying a refusal that fails any of the four is named in the verdict with its
+own numbers, so a partial pass cannot read as clean.
