@@ -226,11 +226,14 @@ def summarize(raw):
         if not mine:
             out.append(dict(arm=arm, boots=0, median='', iqr='', publication=''))
             continue
+        # With one boot the two halves of an interval are empty; report the
+        # boot's own value as the interval rather than raising.
         half = len(mine)//2
+        low = statistics.median(mine[:half]) if half else mine[0]
+        high = statistics.median(mine[half+len(mine) % 2:]) if half else mine[0]
         out.append(dict(arm=arm, boots=len(mine),
                         median='%.2f' % statistics.median(mine),
-                        iqr='%.2f-%.2f' % (statistics.median(mine[:half]),
-                                           statistics.median(mine[half+len(mine) % 2:])),
+                        iqr='%.2f-%.2f' % (low, high),
                         publication=sum(1 for row in rows if row['arm'] == arm
                                         and row['publication'] not in ('', 'None'))))
     write_csv(raw/'arms.csv', out)
