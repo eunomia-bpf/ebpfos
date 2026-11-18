@@ -7883,3 +7883,29 @@ the export-time `verification_only`. `publishing` is true for `image-link`
 `trusted_flag = 0` — the real verifier answers first — and a refusal is then
 recorded as `object->refused` with its errno. The mechanism is doing what it
 was built to do; the verifier's verdict on this body is `verified`.
+
+### Where this sits against the two written claims
+
+Two sentences in the tree state the requirement, and they are not the same
+sentence. `docs/case-studies.md` §2 says "注入的内存错误全部在运行前被拒";
+`docs/project-story-report.md:110` is wider — a memory error, an out-of-bounds
+write, an unbounded loop or an unauthorized field write "都应在它运行之前被
+拒绝". Both are the operator's text and neither is changed here.
+
+Measured on the frozen image, with the floor on:
+
+| variant | component's tier in the image | what the run shows |
+|---|---|---|
+| `scalar` (value entry dereferenced as an address) | **verified** | **admitted**, `tier verified`, `verified_error 0` |
+| `memerr` (value test dropped) | **verified** | admitted, and it never reads a value entry as a folio |
+| `uninit-slot` (uninitialised frame read) | **verified** | admitted |
+| `logic` (confirmation compares the entry with itself) | **verified** | admitted |
+| `frame-overrun` (8 KiB stack overrun) | **verified** | **refused**, -13 |
+| `memerr` on `alloc_pid` (`pid_max[level - i + 1]`) | **trusted** | to be read from job 1516 |
+
+So one of the five injections is refused, and it is the stack bound — which is
+a budget the verifier enforces mechanically — while the three that are memory
+errors on a proved function are admitted. Stated as measured; which way to
+close it (a verifier rule for typed pointer dereferences on the value-entry
+path, or a variant that reads through a pointer the verifier tracks more
+loosely) is a design decision for the operator, not for this file.
