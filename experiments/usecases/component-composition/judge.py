@@ -378,17 +378,30 @@ def main():
                         int(row['bodies_recorded']) == 1)
             held = [row for row in judged if one_body(row)]
             spread = [row['phase'] for row in judged if int(row['bodies_recorded']) != 1]
+            # A phase that spanned a publication and recorded no witnessed
+            # body cannot be judged either way, and leaving it out of the
+            # count silently would let a run whose witness never armed read as
+            # a clean pass over a smaller denominator. Name them.
+            judged_ids = {id(row) for row in judged}
+            unseen = [row['phase'] for row in spanning if id(row) not in judged_ids]
             record('temporal_version_consistency',
                    'pass' if len(held) == len(judged) else 'fail',
                    '%d of %d phases met all three: an operation across their '
                    'own publication, exactly one body witnessed, and that '
-                   'body the phase\'s published version (%s)%s'
+                   'body the phase\'s published version (%s)%s%s'
                    % (len(held), len(judged),
                       ', '.join('%s:%s' % (row['phase'], row['in_flight_operation'])
                                 for row in judged[:4]),
                       '' if not spread else
                       '; witness named more than one body in: ' +
-                      ', '.join(spread)))
+                      ', '.join(spread),
+                      '' if not unseen else
+                      '; %d spanning phase%s carr%s no witnessed body and %s '
+                      'not counted: %s'
+                      % (len(unseen), '' if len(unseen) == 1 else 's',
+                         'ies' if len(unseen) == 1 else 'y',
+                         'is' if len(unseen) == 1 else 'are',
+                         ', '.join(unseen[:6]))))
         elif spanning:
             record('temporal_version_consistency', 'unknown',
                    '%d phases recorded an operation spanning their publication, '
