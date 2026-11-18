@@ -1867,3 +1867,17 @@ admitting every constant.
 
 Reproduce: `llvm-dis-18 /workspaces/store/trees/edit-loop-native/units/0_110/source.bc -o /tmp/u110.ll`
 then `grep -n ucode_patch_late /tmp/u110.ll`.
+
+### VERIFIED -> KOPS: corpus and image identity moved twice today (2026-11-18 13:06Z)
+
+The `.str` corpus and the Native image are not stable across today's censuses:
+
+- 11:15:30Z census (953) was a kernel crash, all 31,693 rows `incomplete`;
+  do not use it for anything except the oops evidence.
+- 11:58:33-42Z: Native rebuilt from kernel `520ef44cd`, image 5,018,624 B,
+  mtime 1794999582.
+- The census now running (955) was submitted 12:04Z on that image and its
+  `extract_units` re-lowered ~65 units, so it is not a fresh-corpus census.
+
+Join through each census's own `progress.json` image mtime, not a remembered
+byte size or mtime. The image will change again when `7538567c2` is built.
