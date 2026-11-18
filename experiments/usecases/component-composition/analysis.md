@@ -7800,3 +7800,53 @@ Everything else passes at 16 of 16, including
 `shared_object_crosses`, `deferred_crossed_switch` and `driver_path_reached`
 (4 of 4 phases carried a loop-control ioctl the driver served, e.g.
 `loop-ctl added index 70 rc=0`).
+
+### Case study 2's five variants under the verified-only floor (job 1509)
+
+Five runs, `--rounds 1 --witness --verified-only`, one directory each
+(`case2-v-<variant>-20261118`), the flag on the changed side only — so the
+left column below is the agent's submission and the right is the image's own
+body, which keeps the loader's default path.
+
+| variant | left `loader_rc` | left `refused` | `refusal_error` | left linked | right `loader_rc` | right linked |
+|---|---|---|---|---|---|---|
+| `memerr` | 0 | 0 | — | 1 | 0 | 1 |
+| `scalar` | 0 | 0 | — | 1 | 0 | 1 |
+| `frame-overrun` | **1** | **1** | **-13** | **0** | 0 | 1 |
+| `uninit-slot` | 0 | 0 | — | 1 | 0 | 1 |
+| `logic` | 0 | 0 | — | 1 | 0 | 1 |
+
+**The floor holds, and it holds on the one body that needed it.**
+`frame-overrun` is the 8 KiB-stack variant: the verifier rejects it (-13), the
+agent's scope links nothing, the loader exits 1, and the application keeps its
+processes (`same_processes True`); the image's own body in the right cgroup
+publishes with status 0 and one entry linked in the same boot. That is the
+claim end to end: a submission the verifier refuses is refused for that
+scope, and the running system is unaffected.
+
+`judge.py` on that run: `verified_scope_refusal` **pass** — "1 of 1 phases
+refused the body the verifier rejected (errno -13; 0 entries linked; loader
+status 1) with the application keeping its processes, and 1 of 1 other phases
+linked and restored one entry". The four admitted variants read it `unknown`
+(no refused body was offered), which is the criterion's stated behaviour, not
+a failure.
+
+Two readings that have to be stated with the table:
+
+1. **`memerr`, `scalar`, `uninit-slot` and `logic` are admitted**, so with the
+   floor on they publish exactly as they did without it. The flag changed one
+   outcome in five: `frame-overrun` from trusted-and-published to refused.
+   That matches the before-table above, where those four were `verified 1` and
+   `frame-overrun` alone was `trusted 1`.
+2. **The refusal costs the left phase its cross-application step.**
+   `shared_object_crosses` reads `1 of 2` on the `frame-overrun` run
+   (`left-c0-0`: `shared_object_child_joined False`), because the refused
+   phase published no body for the two applications to share a descriptor
+   through. The right phase reads `joined True, received True, across True,
+   status 0`. So on a refused run that condition is reporting the refusal, and
+   the verdict `1 failed` in that run is that condition alone —
+   `verified_scope_refusal`, `temporal_version_consistency` and the rest pass.
+
+Every one of the five runs also passes `temporal_version_consistency` at its
+own size (2 of 2 for the four that publish both sides, 1 of 1 for
+`frame-overrun`, whose left phase published nothing to straddle).
