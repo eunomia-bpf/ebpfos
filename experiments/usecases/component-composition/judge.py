@@ -13,21 +13,6 @@ import subprocess
 from pathlib import Path
 
 
-FAILS = (
-    ('only_tunables', 'the version changes an emitted byte of at least one object'),
-    ('removed_reachable_code', 'every definition the image reached keeps a body'),
-    ('handwritten_wrappers', 'no wrapper is added around a replaced definition'),
-    ('duplicated_objects', 'no object is emitted twice for one definition'),
-    ('application_restart', 'the run recorded unchanged process identities'),
-    ('global_change', 'a change confined to one cgroup reaches no other'),
-    ('deferred_inconsistency', 'deferred work completes under one composition'),
-    ('shared_object_crosses', 'an object opened in one scope is read in another'),
-    ('cells_read_full_file', 'a cell in the specialised arm reads the file the version does not assume'),
-    ('driver_path_reached', 'the driver component is given a call to serve'),
-    ('deferred_crossed_switch', 'deferred work is queued before a switch and completes after it'),
-)
-
-
 def text_of(path):
     out = subprocess.run(['llvm-objdump-18', '-d', '--no-show-raw-insn', str(path)],
                          capture_output=True, text=True).stdout
