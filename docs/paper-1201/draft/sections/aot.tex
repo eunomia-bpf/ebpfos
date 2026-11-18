@@ -1,0 +1,23 @@
+\section{Building and Booting the Image}
+\label{sec:aot}
+
+Running the verifier and JIT at build time requires an environment that matches the target. We boot the native image of the same configuration in KVM and load every compiled program there, using the upstream verifier and JIT. Layouts, BTF and symbols are therefore the ones the final image will have. The exporter tries the normal load first, and on a rejection it records the verifier's log and loads the program in the trusted tier. It frees each load instance after export, and the complete corpus is processed in batches of guests.
+
+\paragraph{The JIT as a compiler back end.} The JIT normally produces code bound to addresses in the running kernel. We make it emit relocatable x86-64 ELF: one executable section per function under the original symbol, keeping the calling convention and binding, with RELA relocations naming native symbols. No instruction address is frozen to a guest address, and materialized BTF IDs are resolved against the final image, relinking if BTF order changed. Each object also carries its patch-site and unwind records. Boot-only bodies go in \texttt{.init.text}, so Linux frees them as usual.
+
+\paragraph{Replacing bodies in the normal link.} A small linker wrapper runs at the relocatable \texttt{vmlinux.o} step, before Kbuild's objtool pass. It removes each native body, joins the JIT section and relocations to the native link context, and compacts native patch tables by removing records for removed instructions. Aliases keep their common body, and reserved entry padding stays before its symbol. The normal objtool pass then regenerates ORC, return, call and static-call tables over the final code, kallsyms and BTF proceed as usual, and the tier table enters the image as read-only data. A grouped native section or an unresolved reference into a removed body fails the link, rather than leaving a native body behind a trusted label. No decoder or check runs in the booted image.
+
+\paragraph{Two checks.} We keep two independent checks per configuration. The \emph{load-and-export check} asks whether the complete compiled corpus loads and exports in KVM. The \emph{boot-comparison check} asks whether the image linked from exactly that manifest boots and matches a native image of the same configuration on stable outputs. Both use the complete corpus: we do not use a selected set of functions as a proxy for boot.
+
+\paragraph{What only booting finds.} Compilation and loading say little about whether the image works. Each configuration's first boots exposed failures that no earlier stage could, and each became one generic repair:
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+\item An image panicked on wrong direct-self-call relocation targets, and on the filesystem configuration the same class reappeared for a singleton recursive call, which bound to a helper instead of itself and faulted during device setup in \texttt{virtqueue\_add}.
+\item A startup GDT operand used the wrong frame base and failed before any console output.
+\item Lost callback identity faulted early on the network configuration in \texttt{queued\_spin\_lock\_slowpath}.
+\item A full retry exposed duplicate BTF line offsets, which the normal verifier refused only at whole-corpus load.
+\item A helper resolved to address zero on the filesystem configuration, once ELF extended section indices came into play.
+\end{itemize}
+Each of these looked like a one-off and was a class. Our rule is that the repair must apply to all instances, with no function-specific fallback, and no repair may lower a tier. This is slow per failure and fast overall: the minimal configuration took many attempts, the network configuration took fewer, and the repairs carry forward.
+
+\paragraph{Growing the configuration.} Each configuration composes \texttt{tinyconfig} with fragments through Kbuild's \texttt{allnoconfig}, so requested options bring only their dependencies. The minimal configuration enables BusyBox userspace with virtio console and block devices; the network configuration adds networking (virtio-net, TCP, Unix sockets); the filesystem configuration adds filesystems; the isolation configuration adds container isolation; the BPF and full configurations add the BPF subsystem and the complete saved configuration. The sequence finds bugs in the order of increasing code, and a configuration's fixes stay valid for the larger ones.

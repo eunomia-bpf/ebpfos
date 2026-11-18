@@ -1,0 +1,213 @@
+% Sources are named per result. Refresh every number from the final measurement at the freeze.
+\section{Evaluation}
+\label{sec:eval}
+
+We ask two questions first. Can processes, files and requests have their own kernel functions, and does it pay (\S\ref{sec:eval-scope})? Can a process safely change its own kernel code (\S\ref{sec:eval-usecases})? Then we ask what supports them. Which configurations run this way (\S\ref{sec:eval-coverage})? How much verifies, and what stops the rest (\S\ref{sec:eval-verified})? What does it cost (\S\ref{sec:eval-perf})?
+
+\paragraph{Setup.} All runs use real KVM on one AMD EPYC 7R12 host shared with other work; our build environment had 16 vCPUs and 32~GiB. Guests have four vCPUs and 2,048~MiB unless noted, and each native/AOT pair uses the same inputs. The host is not idle or pinned, so we report medians with full ranges or paired ratios, and we treat small differences as noise. Results from different cohorts are kept separate and never pooled. The cohorts include recorded uncommitted changes, so clean-commit reproduction remains open \todo{final numbers from one clean commit at the freeze}.
+
+\subsection{Per-Process Kernels}
+\label{sec:eval-scope}
+
+\paragraph{Component-level composition.} \todo{One boot, two long-running unmodified applications, each with its own independently selected composition of file-system, network, driver and scheduling components, sharing the rest and the same kernel objects. Repeated independent publication and rollback under load, with deferred work and blocked operations outstanding across switches and descriptors passed between the processes. Record the versions actually executed, object identities, application continuity, switching pauses and code reclamation.}
+
+% Sources: experiments/aot/aotdemo/analysis.md; experiments/aot/liveaot/current-rungs/analysis.md;
+% experiments/usecases/uc2-agent-self-change/analysis.md; rows of the function table dated 2026-11-03.
+
+\paragraph{Two containers, one file.} We boot a component-AOT image, a smaller configuration with loop and ext4, overlayfs, cgroups, namespaces and per-view mappings, in which startup code and the original \texttt{ovl\_fsync} run as AOT eBPF. Two containers have separate cgroup, mount, PID and network namespaces and overlay upper directories over one ext4 lower directory. Each keeps one file descriptor and mapping open, continuously reads and checks the bytes, and calls \texttt{fsync}. The new version of this real entry returns \texttt{-EAGAIN}, which makes selection visible without changing shared data.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Phase & A errno & B errno & Control interval\\
+\midrule
+Before selection & 0 & 0 & --\\
+Select B & 0 & 11 & 233.5 ms\\
+Select A & 11 & 11 & 536.1 ms\\
+Roll B back & 11 & 0 & 1.4 ms\\
+Restore A & 0 & 0 & 0.8 ms\\
+\bottomrule
+\end{tabular}
+\caption{Per-container versions of \texttt{ovl\_fsync} over one lower file. Selection includes verification, JIT, load and publication; rollback includes owner shutdown and detach. Elapsed intervals from one run.}
+\label{tab:scope}
+\end{table}
+
+Table~\ref{tab:scope} shows the result. Backing page frames and the lower inode and device stay identical between containers across all phases, and neither file is reopened. Worker progress and byte checks pass throughout. The original \texttt{ovl\_fsync} stays trusted after a verifier rejection, while the changed body verifies, so the two tiers co-run on shared objects. BPF program, link and map identities return to baseline after teardown. This finite workload establishes these observations, not general equivalence.
+
+In a separate experiment with verified syscall bodies, switching between mappings with \texttt{BPF\_LINK\_UPDATE} takes 46--63~$\mu$s at the median, and rollback through owner exit takes about 1~ms. A peer process in another cgroup ran 15,048,865 iterations of syscall and shared-file checks with zero errors while another process proposed, loaded, switched and restored versions.
+
+\paragraph{Whole images.} This is the largest gap. On the small image, entry replacement publishes and restores in seconds, under a current-code KVM check that passes in about 17~s, but on complete images it does not yet work. The most recent complete attempt loaded all 21,236 programs, then failed with \texttt{ENOENT} when preparing a target entry, before any publication, so 0 were published and 0 restored. The cause is that compiler-private functions were treated as public entries \todo{re-run after the holder repair; report published and restored counts}. The runtime path, which loads compiled bodies into a booted native kernel, has run full source compilation and catalog discovery to completion on a matching input, and it has failed so far during composition, most recently on cross-unit debug metadata; a focused \texttt{getuid} case runs and matches \todo{complete runtime result}. Until these pass, the live-replaceable column in Table~\ref{tab:coverage} stays unknown, and per-scope results apply to the small image.
+
+% Sources: experiments/usecases/uc1-specialized/analysis.md; experiments/usecases/uc2-agent-self-change/analysis.md;
+% experiments/usecases/uc2-agent-self-change/real-bugs/analysis.md.
+\paragraph{Per-scope specialization.} We automatically generate versions of five real functions under stable argument promises: \texttt{vfs\_read} and \texttt{vfs\_write} with count~64, \texttt{unix\_stream\_sendmsg} with length~64, \texttt{vfs\_fstatat} with flags~0, and \texttt{ovl\_fsync} with datasync~1. The compiler substitutes these into the LLVM body; nothing is written by hand, and no guard or dispatch is added. All ten bodies, generic and specialized, compile, load in the trusted tier and pass scoped checks, including restoration when a promise ends. None verifies: they first fail on native sequences or incomplete native memory contracts.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Operation & Stock & Generic & Specialized & Spec./stock\\
+\midrule
+read 64 B & 215.8 & 223.7 & 234.0 & 1.03\\
+write 64 B & 233.8 & 267.7 & 276.5 & 1.14\\
+Unix RPC & 109,437 & 109,121 & 109,242 & 0.99\\
+stat & 343.2 & 401.6 & 400.3 & 1.14\\
+overlay fsync & 85.7 & 87.6 & 86.3 & 1.00\\
+\bottomrule
+\end{tabular}
+\caption{Specialization against pristine stock Linux at O2: median ns per operation over seven boot pairs, and the median paired ratio. Specialization does not help on this path.}
+\label{tab:uc1}
+\end{table}
+
+Table~\ref{tab:uc1} shows that specialization does not beat stock on these paths: \texttt{stat} is slower than stock in all seven pairs, by a median of 14\%, and the specialization barely differs from its generic version. Fixing a scalar argument removes little from these bodies, and the AOT cost of the whole path outweighs it. We take two lessons. Code quality must improve first (\S\ref{sec:eval-perf}), and useful specialization needs transforms that remove real work, using assumptions that a process can state and the kernel can check \todo{specialization that wins on a real workload, with verified bodies, or a statement that it remains open}. This is also where prior work is strong~\cite{synthesis,synthetix,morpheus}; what we add is generation from ordinary Linux source and scoped use over shared objects, not specialization itself.
+
+\paragraph{Experiments that decide this story.} \todo{A whole private call chain specialized per file (indirect calls resolved, unused branches removed), against stock, on hot-cache reads, SQLite, RocksDB and \texttt{git status}. Two real tenants at once, each view built with its own profile, against stock and against a global PGO kernel tuned for either tenant, which shows what per-process adds over one good kernel. A different readahead policy per file, with no existing hook or knob, counting I/Os as well as time. Process, file and socket selection active together, with selection cost and peers unaffected.}
+
+\subsection{An Agent Changing Its Own Kernel}
+\label{sec:eval-usecases}
+A guest process writes a C change, and the path compiles it, runs a real verifier and JIT load without publishing, compares source effects with the original, publishes to the process's cgroup only, and later restores it. We ran this on five system calls, including one proposal generated by a locally hosted model. Every published version is verified, and from proposal to first active result takes 4.1--5.5~s with prepared inputs. Effects checks refuse a constant \texttt{getpid} or \texttt{gettid}, because each deletes a real call containing RCU operations. The experiment also shows what admission does not catch: a \texttt{getuid} returning a wrong constant is admitted and stays confined to its scope, and a constant \texttt{geteuid} becomes wrong for a child after \texttt{setresuid}. These are memory-safe, so this is the threat model working as stated. Four known-bad upstream verifier selftests stay refused. The constants bring no speed benefit (paired ratios 0.97--1.02), so this establishes the path and not its usefulness.
+
+As a benchmark for admission, we replayed 103 pairs of pre-fix and post-fix functions from 79 real Linux fixes. Of the 206 versions, 2 stopped in the compiler, 33 stopped at binding, 149 were refused before the first instruction, 20 were refused during instruction verification, and 2 were admitted. No pair has its pre-fix version refused and its post-fix version admitted because of the defect. The two admitted versions form a pair with a real logic bug, which passes the verifier as expected. Thus, today's limits are in imports, contracts and representation, which reject good code as well as bad, so this result does not yet measure bug catching at all. After the write-authority repair, post-fix versions admitted by the verifier and the effects check remain 1 of 103 \todo{final counts on the 103 pairs}.
+
+\paragraph{Experiments that decide this story.} \todo{A real coding agent with a real workload and a goal, proposing C changes through compile, verifier, effects check and scoped publish; report proposals, refusals with causes, gain and time to first gain, and rollback after a regression, on a function with no existing hook and a verified body. A peer tenant's p50 and p99 while another tenant switches thousands of times, because text patching interrupts every CPU.}
+
+\subsection{Coverage}
+\label{sec:eval-coverage}
+% Sources: experiments/measure/rungs/01-minimal/2026-11-02-02.csv; experiments/measure/rungs/02-network/2026-11-03.csv;
+% experiments/measure/rungs/03-filesystems/2026-11-03.csv; experiments/aot/a3d/rung1/analysis.md; experiments/aot/a3d/rung2/analysis.md; experiments/aot/a3d/rung3/analysis.md.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Configuration & Defs & Compiled & Running & Verified & Live & Native\\
+\midrule
+Minimal & \RoneDefinitions & \RoneCompiled & \RoneRunning & \RoneVerified & ? & \RoneNative\\
+Network & \RtwoDefinitions & \RtwoCompiled & \RtwoRunning & \RtwoVerified & ? & \RtwoNative\\
+Filesystem & \RthreeDefinitions & \RthreeCompiled & \RthreeRunning & \RthreeVerified & ? & \RthreeNative\\
+Isolation & \multicolumn{6}{c}{\todo{Source running}}\\
+\bottomrule
+\end{tabular}
+\caption{The six numbers per configuration. ``Running'' means installed as eBPF in an image that boots in KVM and matches native output; it is not a claim that a workload called every body. A question mark means unknown, not zero. Assembly-source functions and compiler aliases are outside the denominator.}
+\label{tab:coverage}
+\end{table}
+
+Table~\ref{tab:coverage} gives the published numbers. On the minimal configuration, the AOT image and its native oracle both exit cleanly and match on a BusyBox pipeline, a virtio block check and the virtio console. Further paired runs also match on gzip, tar, find, awk and filesystem operations. On the network configuration, they also match on virtio-net traffic to the host gateway, TCP HTTP over loopback and Unix-socket syslog delivery. All of these bodies are in place, with zero native C bodies in the denominator; assembly-source code remains native. The denominator also counts code we added, including 472 system-call resolver stubs \todo{report added functions separately from Linux's}.
+
+On the filesystem configuration, the image also matches on ext4, overlayfs, proc and sysfs workloads, added to the network configuration's set. It took two more repairs (\S\ref{sec:aot}), after which the corrected image passed on its next complete export. The filesystem configuration's verified count needs an explanation: it fell to \RthreeVerified{}, and 1,448 functions verified on the minimal configuration lost that tier on the filesystem configuration, including trivial ones, while the network configuration lost 165. We do not yet know why, and a larger configuration should not change a function's verdict this much \todo{cause of the filesystem configuration's verified drop, and the corrected number if it is a defect}. The isolation configuration's complete source compilation is in progress \todo{its load-and-export and boot-comparison results and numbers}. The BPF and full configurations have not been attempted with complete bodies. An earlier full-configuration image linked and booted with a small control set, which does not establish full-kernel coverage.
+
+These cost hours per configuration on the shared machine: 550~s to bind, 901~s to load and export, and 167~s to link for the minimal configuration, and for the filesystem configuration 6,329~s to bind, 1,499~s to export and 184~s to link. We treat these as observations rather than a build benchmark.
+
+\subsection{Why So Few Functions Verify}
+\label{sec:eval-verified}
+% Sources: experiments/verifier/2026-11-02/results.csv; experiments/verifier/2026-11-03-reachable/analysis.md;
+% experiments/verifier/2026-11-03-native-call/analysis.md; experiments/vpointer/2026-11-03/whole-class/analysis.md;
+% VERIFY, VPOINTER, VABI whole-class commits. These replays are not additive and do not update the whole-image count.
+
+The verifier accepts \RoneVerified{} of \RoneDefinitions{} functions on the minimal configuration (\RoneVerifiedShare{}) and \RtwoVerified{} of \RtwoDefinitions{} on the network configuration (\RtwoVerifiedShare{}). Table~\ref{tab:classes} groups the \RoneTrusted{} rejected functions of the minimal configuration by the verifier's first error. Native sequences are inline assembly carried as bytes, native-call contracts are calls to a function with no complete memory contract, and pointer provenance covers pointers the verifier sees as scalars.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+First rejection class & Functions & Verified after repair\\
+\midrule
+Native sequence & 4,956 & 0 $\to$ 14\\
+Native-call contract & 4,887 & 0 $\to$ 14\\
+Pointer provenance & 3,471 & 14 $\to$ 138\\
+Variadic native ABI & 2,638 & 0 $\to$ 0\\
+BTF prototype & 1,753 & 17 $\to$ 20\\
+All others & 1,489 & not replayed\\
+\bottomrule
+\end{tabular}
+\caption{Rejections on the minimal configuration by first error, with whole-class replays of the repairs so far. Each replay measures one mechanism against its own baseline, so the gains do not add up and do not update the whole-image count.}
+\label{tab:classes}
+\end{table}
+
+We expected to work through these classes largest-first. Whole-class replays showed why that fails. Our generic repair for one class of native-call contracts cleared the first error for 141 of 4,887 functions, and only 14 of them verified; the other 127 failed on something else. Recovering scalar storage cleared 42 pointer failures in a focused replay of 60 functions, and 4 verified, while the rest moved to native-call contracts (20), field authority (12), and return ABI (5). Carrying write authority through the AOT path dropped field-authority rejections from 157 to 6 across a 4,887-function class, with no newly verified function. Typed callback targets moved focused controls from 5 to 7 verified of 16, and left the whole class of 310 at 7. A rejection class is the first symptom a function shows, not its cause.
+
+To see past first errors, we drew a uniform sample of 250 functions from the \RoneTrusted{} rejected ones and listed every barrier that each would need cleared, reading its source, its compiled form, its direct callees and its provider chains. Each barrier belongs to one generic mechanism, and the sample contains 100 functions with their own inline assembly and 150 without. The barriers overlap heavily: 196 functions need complete memory contracts for native functions they reach, 192 need native machine, atomic or context effects, 181 need typed callback targets, 177 need pointer capability propagation, 177 are affected by mutable static-call targets, 168 need native returned-object ownership and lifetime, and 115 need field and write-scope authority. The chain behind a call can be long: \texttt{free\_pgt\_page} reaches \texttt{memblock\_free} and eventually \texttt{panic} through \texttt{vpanic}, and every step needs a contract.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\columnwidth, height=42mm,
+  ybar=0pt, bar width=5pt,
+  ymin=0, ymax=100,
+  ylabel={\footnotesize projected verified \%},
+  xtick=data,
+  symbolic x coords={now,P,A,W,E,G,C,T,M,S,D,O,V,R,B,L},
+  ticklabel style={font=\scriptsize},
+  xlabel style={font=\footnotesize},
+  xlabel={\footnotesize mechanism added, cumulative},
+  enlarge x limits=0.04,
+  ymajorgrids, major grid style={gray!30},
+  axis lines*=left,
+  nodes near coords,
+  every node near coord/.append style={font=\tiny,rotate=90,anchor=west},
+]
+\addplot[fill=black!55,draw=black!80] coordinates {
+ (now,10.3) (P,11.8) (A,13.2) (W,15.4) (E,17.6) (G,19.7) (C,23.7) (T,25.5)
+ (M,26.6) (S,30.6) (D,35.3) (O,81.2) (V,89.9) (R,93.9) (B,97.8) (L,98.6)};
+\end{axis}
+\end{tikzpicture}
+\caption{Projected verified share on the minimal configuration as generic mechanisms are added, largest gain first, from the 250-function sample. A sampled function counts only when all its identified barriers are in the set. Assumes each mechanism fully covers its cases and that no new barrier appears. P: pointer capability. A: caller machine semantics. W: write authority. E: object extents. G: storage binding. C: callbacks. T: return ABI. M: native memory contracts. S: native machine effects. D: static-call binding. O: native returned-object ownership. V: variadic transport. R: read-only provider import. B: BTF ABI. L: loops.}
+\label{fig:curve}
+\end{figure}
+
+Figure~\ref{fig:curve} shows the resulting cumulative curve. It is the main finding of this section. Because barriers are conjunctive, the first ten mechanisms each move the projected share by a few points, and one late mechanism moves it by 46. The curve starts above the measured 9.6\% because two sampled functions already verify in focused replays. It is not a forecast: it assumes that each mechanism fully covers its cases and that nothing new appears, and it ignores delivery. If the storage, pointer, extent, BTF, return, import and write-scope repairs land and compose, the sample projects about 17\% (14.1--20.5\% sampling interval), and 21\% with callbacks. The whole-image count is the only measured number, and it stays at \RoneVerifiedShare{} until the repairs compose in one image \todo{replace this sentence with the final whole-image share from one clean commit}. No sampled function was shown to be permanently unverifiable, so these limits are about the work remaining, not about Linux. Nothing here relies on forbidden shortcuts such as accepting native bytes as verified, unchecked scalar-to-pointer capabilities, or function-specific annotations. \todo{Replay the sample on current main with the landed mechanisms together, and report how many predicted functions really pass.}
+
+\subsection{Performance}
+\label{sec:eval-perf}
+% Sources: experiments/perf/2026-11-02-rung1/applications/analysis.md and extended-results.csv;
+% experiments/perf/2026-11-03-rung2/analysis.md; experiments/perf/2026-11-02-rung1/analysis.md;
+% experiments/usecases/uc1-specialized/codegen/analysis.md.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Workload & Native (s) & AOT (s) & Ratio & Paired\\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Process-heavy, minimal configuration, 256 jobs}}\\
+BusyBox batch & 0.89 & 0.99 & 1.11 & 1.11\\
+virtio batch & 1.30 & 1.47 & 1.13 & 1.17\\
+external \texttt{true} & 0.28 & 0.38 & 1.36 & 1.26\\
+nested shell & 0.29 & 0.41 & 1.41 & 1.08\\
+sort pipeline & 0.54 & 0.70 & 1.30 & 1.20\\
+block read & 0.37 & 0.44 & 1.19 & 1.19\\
+\multicolumn{5}{@{}l}{\emph{Applications, minimal configuration}}\\
+gzip round trip & 2.11 & 1.84 & 0.87 & 0.98\\
+tar tree & 0.71 & 0.75 & 1.06 & 0.98\\
+sort and uniq & 3.29 & 3.10 & 0.94 & 0.99\\
+log query & 0.61 & 0.65 & 1.07 & 1.02\\
+OpenSSL file cycle & 3.67 & 3.38 & 0.92 & 1.06\\
+Git no-index diff & 1.52 & 1.41 & 0.93 & 0.97\\
+bzip2 round trip & 11.79 & 11.58 & 0.98 & 1.02\\
+\multicolumn{5}{@{}l}{\emph{Network configuration, loopback}}\\
+HTTP 64 MiB bulk & 3.05 & 2.69 & 0.88 & 1.11\\
+HTTP small batch & 1.87 & 2.33 & 1.25 & 0.86\\
+\bottomrule
+\end{tabular}
+\caption{Median wall time over five boot pairs. ``Ratio'' divides the medians; ``Paired'' is the median of per-pair ratios. Where the two disagree in sign the difference is noise. Separate cohorts for each group; a shared host; not a general overhead bound.}
+\label{tab:perf}
+\end{table}
+
+Table~\ref{tab:perf} compares the images. Both carry our kernel changes, so this table measures eBPF code generation and not the full cost against stock Linux \todo{Stock, our native build and AOT on the same workloads}. Applications whose time goes to user space run within noise of native; the ratios of medians below one do not show a speedup, because their paired ratios straddle one. Process-heavy work is slower, by 8--41\% depending on the workload and statistic. First-prompt boot takes 2.45~s against 2.25~s (1.09x). These images are almost entirely trusted eBPF with inline native sequences, so they measure code quality and not the cost of checks, of which there are none at run time.
+
+We also saw much larger ratios once: 2.6x and 3.1x on the same batches, in a cohort run under host load 45. On the same frozen images, with a quieter host and a changed guest helper, these fell to 1.11x and 1.13x. This is consistent with sensitivity to host contention, but we cannot attribute it fully, because per-task runnable delay was not recorded. We therefore do not claim any precise general overhead, and a clean representative comparison remains to be run \todo{final controlled performance run}.
+
+\paragraph{Where the cost goes.} Sampling points at process creation, page setup, allocation and copying. Static comparison of the same functions shows code growth without added calls: \texttt{vfs\_read} has 116 native and 183 AOT instructions with the same 3 call sites, \texttt{vfs\_write} 165 and 249 with 7, and \texttt{copy\_process} 833 and 994 with 62 and 61. Three generic causes are visible: forced aligned frames, 64-bit address materialization (\texttt{copy\_process} uses \texttt{movabs} 6 times natively and 31 times in AOT), and lost memory-operation lowering (\texttt{filename\_lookup} replaces a 224-byte \texttt{memset} with 28 eight-byte stores). The profiles do not establish which is largest. We have started on frames: the JIT now honors the alignment the kernel's compiler contract declares instead of forcing 16 bytes, which shrinks one tested body from 72 to 47 bytes, with the verifier's budget computed the same way \todo{five paired boots, before and after, on the same inputs}.
+
+\paragraph{Switching views.} On a separate prototype kernel, one iteration that goes selected, global and back, with two function calls and two table loads, takes a median 768~ns with PTI on and 1,736~ns with PTI off, against 10.7 and 11.9~ns when the view is already current and 6.1~ns natively. The difference between PTI settings is not causal; the two ran in different boots under shared load. These guests have no PCID, so every switch flushes untagged translations, and a composite iteration is not an isolated switch latency \todo{matched run on a PCID-capable host}.
+

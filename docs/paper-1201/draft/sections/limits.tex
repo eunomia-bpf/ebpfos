@@ -1,0 +1,10 @@
+\section{Limitations}
+\label{sec:limits}
+
+\paragraph{Coverage.} The denominator is C function definitions. Assembly-source functions and aliases are excluded, and native assembly still runs at entry. Installed bodies need not have been called. Boots use small configurations and finite workloads under KVM, with no physical devices.
+
+\paragraph{Safety.} More than nine tenths of the running functions have no safety claim. Verified functions depend on the six options in \S\ref{sec:safety}, on native primitive contracts, and on the correctness of the verifier, compiler and JIT. Inline assembly carried as bytes is unchecked. Our differential evidence is finite. The formal results are conditional on a model, with the bridge to native execution open. Scope selection does not isolate: a version can still make allowed shared writes, and rollback does not undo past effects.
+
+\paragraph{Replacement.} Complete-image replacement has not succeeded, so the per-process results so far use a smaller image. Our shared-object experiments use unchanged layouts. Promises behind specialization are maintained externally, and a process that breaks one gets a wrong answer; we do not discover mutators automatically.
+
+\paragraph{Evidence.} Our cohorts retained uncommitted changes during development, and some raw historical data was lost in a cleanup, which we record rather than reconstruct. A shared and loaded host limits every timing here. \todo{Update after the clean-commit final run.}

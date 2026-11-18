@@ -1,0 +1,26 @@
+\section{Background and Goals}
+\label{sec:background}
+
+\paragraph{eBPF.} An eBPF program is loaded into the kernel in bytecode form. The verifier explores its paths and proves memory safety and termination using BTF, the kernel's compact type information. The JIT then translates it one instruction at a time to machine code. Programs reach kernel functions through kfuncs, whose argument contracts the verifier checks, and they call each other through typed subprograms. Links attach programs to hooks and can be updated atomically. None of this was designed to host the kernel itself. Programs are small, have five argument registers, and use a 512-byte stack, and the verifier has no model of most kernel idioms.
+
+\paragraph{What Linux already gives us.} Linux already dispatches much of its work through indirection: the system-call table, operations pointers such as \texttt{file->f\_op}, and static calls. It records patch sites for alternatives, jump labels and exception tables, and its build produces BTF and ORC unwinding data. Livepatch and RCU establish how to retire code once no thread can be inside it. \sys{} reuses these rather than adding parallel structures.
+
+\paragraph{Goals.} Five requirements shaped the design.
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+\item \textbf{Unmodified source.} Function bodies come from the Linux C source, built with the upstream Clang LTO configuration. No function is rewritten by hand or by a model.
+\item \textbf{Every instance at once.} A mechanism covers all functions, types and binding points, derived from source and BTF. A failure class gets one generic rule, however small the class. There are no per-function cases.
+\item \textbf{Nothing on the ordinary path.} Nothing is inserted on a call path that the original function did not run. Checks happen at build, load or link time. \S\ref{sec:scope} names the one known exception.
+\item \textbf{Data in place.} Every version operates on the same objects, with the same layouts, in one memory.
+\item \textbf{No early refusal.} No tool refuses a function before the compiler, verifier or JIT decides. A check that only predicts their decision is deleted when found.
+\end{itemize}
+
+\paragraph{Tiers.} Each function in an image has one recorded tier.
+\tier{Verified} programs pass the verifier under their recorded contracts and scope options (\S\ref{sec:safety}); only this tier carries a verifier safety claim.
+\tier{Trusted} programs compile but do not verify; a privileged load performs the verifier's rewriting and fixups without a proof, and the administrator trusts the source, compiler and stack sizes, as with a native kernel module.
+\tier{Native} functions run native code only where the BPF backend or JIT cannot emit them, and each carries a recorded cause.
+A verifier rejection places a function in the trusted tier, never in the native one. A function does not change tier to make a number look better.
+
+\paragraph{Measuring.} Because ``runs as eBPF'' and ``is verified'' are easy to conflate, all coverage comes from one command, which reports six numbers per kernel commit and configuration: \emph{definitions} (C function symbols in the ELF image, excluding assembly-source functions and compiler aliases), \emph{compiled}, \emph{running as eBPF from boot}, \emph{verified}, \emph{live-replaceable} and \emph{native}. A function counts as running only if the image boots in KVM and its outputs match native Linux of the same configuration. Installed is not the same as executed: the count says a body is in place, not that a workload called it. Six configurations of increasing size, from minimal to full, each report separately.
+
+\paragraph{Threat model.} Admission catches bugs, not malice. We assume a privileged, cooperative author who may make mistakes. The verifier catches memory errors in the verified tier, and an effects check catches some changes to what a function touches. A wrong answer that is memory-safe passes both, as does a locking or lifetime mistake outside the modeled contracts. A malicious author can do harm, and a scope is not a security boundary. The trusted tier, the compiler, the JIT and all native code remain in the trusted computing base.

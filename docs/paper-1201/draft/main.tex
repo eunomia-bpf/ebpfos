@@ -1,0 +1,44 @@
+\documentclass[letterpaper,twocolumn,10pt]{article}
+\usepackage{usenix-2020-09}
+\usepackage{amsmath,amssymb,booktabs,array,tikz,pgfplots}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\pgfplotsset{compat=1.17}
+\hypersetup{hidelinks,pdfauthor={},pdftitle={}}
+\pagestyle{plain}
+
+% The system name.
+\newcommand{\sys}{Tessera}
+\newcommand{\todo}[1]{\textbf{[TODO: #1]}}
+\newcommand{\tier}[1]{\textsf{#1}}
+\input{numbers}
+
+\title{\sys{}: Turning All of Linux into\\Dynamically Composable eBPF Components}
+\author{Anonymous Authors}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Operating systems built from replaceable components have existed for decades, and each of them was designed that way from the start. Linux remains one program. We show that an existing monolith can become a dynamically composable operating system automatically. \sys{} compiles unmodified Linux C to eBPF, runs the kernel's own verifier and JIT at build time, and boots the result. Components are computed from the image, and any of them, from file systems and drivers to policies and system calls, can be replaced while applications keep running. Two processes can run different compositions of the operating system, sharing part of it and differing in the rest, over the same kernel objects in one memory: the composability of the WebAssembly component model, on shared state.
+
+A mechanized mathematical model states what such a mixed-version system guarantees. Each logical operation runs under one version configuration, each scope behaves as if it had its own system, a version reaches other scopes only through declared shared data, and a switch takes effect at one instant and can be undone. These guarantees rest on static checks, with zero run-time checks on ordinary calls \todo{state which static conditions hold on the evaluated image}.
+
+In KVM, the minimal and network configurations run all \RoneDefinitions{} and \RtwoDefinitions{} C functions as eBPF and match native Linux on our workloads \todo{regenerate every count from the current tree; add the filesystem, isolation, BPF and full configurations}. \todo{component-level replacement with applications continuing, and two processes running different compositions}. Two use cases exercise the system: kernel functions defined per request and per combination of file and process, for performance, and a process, such as an agent, safely changing its own kernel code \todo{measured results}.
+\end{abstract}
+
+\input{sections/intro}
+\input{sections/background}
+\input{sections/compile}
+\input{sections/aot}
+\input{sections/scope}
+\input{sections/safety}
+\input{sections/impl}
+\input{sections/eval}
+\input{sections/limits}
+\input{sections/related}
+\input{sections/conclusion}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,4 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+A real Linux can boot with every C function compiled to eBPF, in configurations that match native Linux on our workloads, because the verifier's verdict decides a function's tier and not whether it runs. This makes a new version of any kernel function an ordinary program that can run beside the old one over the same objects. Today at most a tenth of the kernel verifies, whole-image replacement does not yet work, and specialization has not paid off. The sample of rejected functions shows that the verified share is limited by conjunctions of generic mechanisms, and it tells us which to build next. \todo{Revise once the final results land.}

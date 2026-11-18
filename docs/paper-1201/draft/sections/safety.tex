@@ -1,0 +1,44 @@
+\section{Safety and Formal Correspondence}
+\label{sec:safety}
+
+\todo{Rewrite this section to the state of the code. The pending checks exist only as standalone analysis in verifier/, unconnected to the build. In the kernel the component write-authority function is a stub that returns 0, and component BTF field writes return before btf\_struct\_access. The text below describes the design and reads as if these checks were active. See formal/mapping.md and verifier/analysis.md.}
+
+\paragraph{What the verifier claims here.} We use the stock verifier, extended only with generic rules intended to be upstreamable. The main ones check that a stored pointer has the field's BTF pointee type, is backed by a live reference or RCU scope where one is modeled, and lands in a field the function may write; apply kfunc-style argument contracts to calls between compiled global functions; and type \texttt{callx} by the field prototype. These rules add obligations. Admission comes only from static proof, with no inserted checks.
+
+``Verified'' is still weaker than unconditional memory safety, and each function records which of six options it relies on:
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+\item[A.] Reads through kernel-typed pointers use stock fault-handled loads, so a read is not proved to hit a live object.
+\item[B.] A pointer the source dereferences without a check is treated as non-NULL and trusted, under the source's own invariant.
+\item[C.] Indirect calls whose target set does not close keep the original call, and their targets are neither enumerated nor verified.
+\item[D.] Per-CPU accesses are typed, but the current CPU and preemption state follow the source's discipline.
+\item[E.] Loops bounded by a kernel protocol (lock retry, sequence retry, list walk) are accepted without a termination proof; such a loop terminates whenever the native one does.
+\item[F.] Write authority widens from the fields the function's source writes to the fields of the types it writes.
+\end{itemize}
+Object lifetime is checked only where the verifier models it. Elsewhere it follows the source's locking and reference-count discipline, which compilation preserves but we do not prove. The verifier says nothing about functional correctness. Our evidence that compiled code behaves like its source is differential testing against the native build, plus translation validation where we have it.
+
+\paragraph{Effects of changed versions.} A changed version must also pass a differential effects check against its predecessor: every effect that depends on the change stays within the original's effects. The check compares source IR, in order to catch changed writes, removed synchronization and new calls, and it has its own focused test suite. It refuses, for example, a constant \texttt{getpid} that deletes a real call containing RCU operations. It cannot tell a right answer from a wrong one.
+
+\paragraph{A mechanized model of switching.} Shared memory and true concurrency remove the usual sources of separation between versions: no address space, virtual machine or mediating runtime stands between them, so every guarantee must be established before the code runs. We model this in Lean~4: components, versions, rules, link transactions with inverses, logical operations, unmediated memory access and interleaving threads. The development has 129 files and about 15K lines, with 854 theorems and lemmas, no \texttt{sorry} and no project axioms, on no third-party proof libraries \todo{authors: recount at the freeze, and decide what to say about the model instances}. Table~\ref{tab:formal} lists the main guarantees. The proof method is local: a version is checked against the versions it runs beside or replaces, on shared invariants, on identical or independent effects, and on backward compatibility. A composition theorem then gives the guarantees for any number of versions, scopes, switches and rollbacks.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}p{22mm}p{53mm}@{}}
+\toprule
+Guarantee & Implementation mapped, and the open gap\\
+\midrule
+Version consistency & Rule-cache resolution (partial). General bodies, complete native and queued-work refinement open.\\
+Per-scope refinement & Scalar certificates and rule cache. Scalar fragment only; full footprints and native contracts open.\\
+Non-interference & Partial field-authority check. Equal visible input and permitted access; no blanket isolation theorem.\\
+Switch linearizability & Quiescent text-patch transaction. Normal TSO and serialization assumed; compiler and JIT bridge open.\\
+Rollback & Component update epoch (partial). Needs retained code and complete drain; current data and past I/O are kept.\\
+State transfer & In-place and native graph examples. No proof for arbitrary loops, allocators or root discovery.\\
+Local composition & Restricted scalar state admission. Trusted and native peer contracts are premises.\\
+\bottomrule
+\end{tabular}
+\caption{Mechanized guarantees and their mapping to code. All are conditional on model assumptions, and none is an end-to-end proof of Linux. Each row has a theorem, implementing code and a KVM or host test in the mapping document.}
+\label{tab:formal}
+\end{table}
+
+\paragraph{The gap.} These theorems concern a model. The mapping names, per theorem, the code that implements each rule and the test that exercises it, and it also lists what remains: the bridge from native execution, compiler and JIT to the model, allocator and root discovery, queued and in-flight execution, and full concurrency. We have certified only restricted instances, such as scalar fragments. Trusted and native components appear as explicit premises, so the guarantees become stronger as more components verify, and the model includes a counterexample showing that an unconditional whole-system claim is false. Rollback restores code and bindings, not history: I/O that has happened stays, and current data must remain acceptable to the old version.
