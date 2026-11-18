@@ -100,7 +100,7 @@ For each milestone, when reached:
     split is read from 1434's own 16 transaction receipts, four per
     component, and belongs to the image it booted (`images.json`: `aot`
     6,550,528 B / mtime 15:23:23). It is not a later relink of the tree's
-    `aot.bzImage` (6,554,624 B; rebuilt 23:40:55, its `inputs/counts.json`
+    `aot.bzImage` (6,554,624 B, the 23:40:55 relink; its `inputs/counts.json`
     reading `verified 0 / trusted 42,443 / native 1,214`, `mode jit` — and
     that `verified 0` is the manifest's doing, not evidence that no function
     in this image verifies: `link.py:146` sets `tiers[section]` from the
@@ -162,22 +162,19 @@ For each milestone, when reached:
     trusted. The image pair is pinned in that run's `inputs.json`
     (`native.bzImage` 5,018,624 B /
     `1794919156527520609`, `aot.bzImage` 6,554,624 B /
-    `1794934863017505248`). That AOT file is the 17:01 relink; the tree's
-    `aot.bzImage` was replaced three times after 1446 ended at 17:35:12
-    (17:46:12, 22:31:00 and 23:40:55, the same byte count each), so the run
-    measured the 17:01 file. A reader comparing against the tree today will
-    find the 23:40 file and should not read these numbers against it.
-    A note on image lineage, since the card above pins 15:23 and the tree has
-    moved on: the third of those three replacements, **23:40:55**, is job
-    1459's (`raw/steps-20261117-full-compiler-image`;
+    `1794934863017505248`). That AOT file is the 17:01 relink. After 1446
+    ended at 17:35:12 the tree's `aot.bzImage` was replaced three more times
+    — 17:46:12, 22:31:00 and 23:40:55 — all 6,554,624 B, so the byte count
+    identifies none of them. **Identify an image by `mtime_ns`, never by the
+    clock time or the size.** The last of the three, the one on disk now, is
+    job 1459's (`raw/steps-20261117-full-compiler-image`;
     `perf-compiler-subset-boot` rc 0 in 732 s, then
-    `perf-retained-base-image` rc 0 in 4,192 s; `aot.bzImage` 6,554,624 B /
-    mtime_ns `1794958855916906664`, `aot.vmlinux` 177,506,872 B /
+    `perf-retained-base-image` rc 0 in 4,192 s): `aot.bzImage` mtime_ns
+    `1794958855916906664`, `aot.vmlinux` 177,506,872 B /
     `1794958842933920810`, `native.bzImage` unchanged 5,018,624 B /
-    `1794919156527520609`). Read those mtimes, not the clock times, when
-    comparing images; the three post-1446 files have the same byte count.
-    1459's own
-    result is subset-boot level only — its `subset-result.json` scope says
+    `1794919156527520609`. A reader comparing the numbers above against the
+    tree today therefore meets the 23:40 file, not the 17:01 one they
+    measured. 1459's own result is subset-boot level only — its `subset-result.json` scope says
     "Two real KVM boots, functional fields only; not coverage or performance
     measurement", `subset_link 0`, `restore_link 0`, both arms identical on
     all six functional fields — so it neither reinforces nor supersedes the
@@ -248,8 +245,9 @@ For each milestone, when reached:
       `global_change` pass (0 of 16 phases ran in the other cgroup — but that
       pass is **vacuous** on any `scoped.py` run; see below),
       `deferred_inconsistency` pass (16 of 16 completed deferred work across
-      the switch), `deferred_crossed_switch` pass (16 of 16 queued deferred
-      work before the switch and completed it after), `shared_object_crosses`
+      the switch), `deferred_crossed_switch` pass (16 of 16 — the column
+      tests `queued < after`, which is why the completion-side proof is the
+      separate one below), `shared_object_crosses`
       pass (16 of 16 read one descriptor; on the 8 `left` phases the reader
       is in the other cgroup, on the 8 `right` phases it is not — see below), plus the four
       `witnessed_c0..c3` records. The deferred and descriptor clauses are in
