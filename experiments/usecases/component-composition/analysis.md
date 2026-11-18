@@ -7960,3 +7960,23 @@ Two consequences, stated rather than smoothed over:
 The measurement that answers the claim therefore remains `scalar` on
 `filemap_get_entry`: a value-entry dereference, admitted, on a function the
 image proves.
+
+### The frozen image carries placement, not verdicts
+
+`docs/design/changes.md` (2026-11-14) makes the verifier's result "a label in
+the measurement, never a byte of the image: a verifier change recomputes labels
+and rebuilds nothing." Checked on the freeze image's own record,
+`inputs/tiers.csv` (17093 rows): its columns are
+`function,native_section,offset,size,replacement` — **no `tier` column at
+all** — and `replacement` is `jit` for 16982 rows and `native` for 111. So the
+image records *where each body sits*, and the tiers the case-study readings
+quote (`alloc_pid` and `loop_add` trusted; `filemap_get_entry` and
+`inet_hash_connect` verified) come from the verdict record through
+`verdict_labels` (`tools/eval/measure.py:208-268`), which recomputes each row's
+label from the verdicts when one is supplied and only falls back to an embedded
+`tier` column for an image linked before 2026-11-16.
+
+One consequence worth stating for the case study: the 16-phase run and the five
+variant runs label tiers from the verdict record, not from the image, so a tier
+in those tables is a claim about the verifier and the measurement agrees with
+the design without re-deriving it from bytes.
