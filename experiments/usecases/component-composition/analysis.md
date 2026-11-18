@@ -7458,8 +7458,8 @@ the `file-stat` statement is quoted from.
 | `shared_object_read_across_cgroups` | True in 16 of 16 |
 | `deferred_completed`, `deferred_crossed_switch` | True in 16 of 16 |
 | `same_processes`, `execution_observed` | True in 16 of 16 |
-| application rounds, left | 16,673 → **172,698** |
-| application rounds, right | 16,989 → **172,627** |
+| application rounds, left (first phase's `before` → last phase's `after`) | 16,673 → **162,088** |
+| application rounds, right (same two ends) | 27,318 → **172,627** |
 
 `witness.json` holds one entry per phase: `hardware_hit` and `inside_jit` are
 **True in 16 of 16**, `at_armed_address` True in 16 of 16, with the observed
