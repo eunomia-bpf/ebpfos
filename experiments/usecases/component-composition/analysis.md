@@ -837,14 +837,24 @@ are in "Three selection defects, and the pool they changed" (27 components)
 and "The corrected pool in one boot".
 
 With the device work inside the probe window the reachable set is 293, and
-sweeping every one of them across the 15 release tags the clone carries gives:
+sweeping every one of them across the release tags gives, per
+`raw/components/pair-all-293/attempts.csv` (363 rows, 293 distinct holders):
 
-| outcome | holders |
-|---|---:|
-| two bodies, both compile, emitted code differs | **19** |
-| source differs, the image's headers refuse | 56 |
-| identical source in every release | 218 |
-| source differs but the optimizer erases the code difference | 17 |
+| outcome | rows | holders |
+|---|---:|---:|
+| two bodies, both compile, emitted code differs | 19 | **19** |
+| source differs, the image's headers refuse | 56 | 48 |
+| identical source in every release | 218 | 218 |
+| source differs but the optimizer erases the code difference | 53 | 28 |
+| compiled with the release body, code unchanged | 17 | 17 |
+
+The earlier table read these as one holder each and carried only four of the
+five outcomes, so it summed to 310 with a 53-row class missing. The file does
+not record which releases were compared — `relatives.csv` beside it stores
+only holder×release rows that *differ*, so its 11 releases are a subset of
+the comparison set, not the set itself — and the commit that wrote this
+section (`a94e331cf0`) said 15 tags, which the clone no longer corroborates
+(it carries 21). Read the counts, not the tag number.
 
 The 19, by class: file systems 5 (`__follow_mount_rcu`, `kernfs_name_compare`,
 `kernfs_name_hash`, `pipe_poll`, `str2hashbuf_signed`), network 2
@@ -1408,8 +1418,8 @@ smallest classes at least are no longer thin.
 **A version must differ across the whole closure.** Against any single
 neighbouring release, no reached holder's closure differs whole: 243 reached
 holders have at least one definition whose text differs, and every one of them
-is a single-member closure. Across all 15 release tags the widest ratio is 1
-of 2 definitions. A version therefore has to take the release's own text for
+is a single-member closure. Across every release compared the widest ratio
+is 1 of 2 definitions. A version therefore has to take the release's own text for
 every definition of the closure rather than for the one definition that
 changed; `alternate.splice(whole=True)` and `versions.py --whole-closure` do
 that, taking the closure from the selection catalog, and they reach 53 of the
@@ -4003,7 +4013,7 @@ guest's own loop path, each checked against the four rules:
 | candidate | direct call on the boot's path | component row | release variety | verdict |
 |---|---|---|---|---|
 | `lo_ioctl` | **no** — only `lo_compat_ioctl` (32-bit compat); the 64-bit path is the `.ioctl` table entry | yes | yes (v6.12 built) | publishes, **never entered** |
-| `loop_add` | **yes** — `loop_control_ioctl:2208` and `:2219`, reached by `losetup`'s `LOOP_CTL_GET_FREE` | yes | **no in the 7.x tags** — absent from the 15-release `raw/components/relatives-view-6-all/relatives.csv` that this table was read from; the 22-release `inputs/usecases/components/pair/relatives.csv` (11-15) does carry two rows, `v6.12` and `v6.16`, both `changed 1` | no 7.x variant exists |
+| `loop_add` | **yes** — `loop_control_ioctl:2208` and `:2219`, reached by `losetup`'s `LOOP_CTL_GET_FREE` | yes | **no in the 7.x tags** — absent from `raw/components/relatives-view-6-all/relatives.csv` (14 releases) that this table was read from; the 21-release `inputs/usecases/components/pair/relatives.csv` (11-15) does carry two rows, `v6.12` and `v6.16`, both `changed 1` | no 7.x variant exists |
 | `pci_restore_rebar_state` | yes — `drivers/pci/pci.c:1832` | yes | yes (7 releases) | reachable only on a PCI state restore; untested in this guest |
 
 So the driver family in *this* workload needs a fifth kind of check on top of
@@ -4157,7 +4167,7 @@ script and reported `syntax error: unexpected "("`. Three facts stack up:
 |---|---|
 | `lo_ioctl`'s only direct caller is `lo_compat_ioctl` | the 64-bit path arrives through the `.ioctl` table entry |
 | the compat path needs a 32-bit caller | impossible: `CONFIG_IA32_EMULATION` is unset |
-| `loop_add`, which *is* directly called on the boot's path | has no release variant among the 7.x tags (absent from the 15-release `relatives-view-6-all/relatives.csv`; the 22-release table carries `v6.12` and `v6.16`) |
+| `loop_add`, which *is* directly called on the boot's path | has no release variant among the 7.x tags (absent from `relatives-view-6-all/relatives.csv` (14 releases); the 21-release table carries `v6.12` and `v6.16`) |
 
 So **`lo_ioctl` cannot be witnessed in this configuration**, and no amount of
 helper fixing changes that. The driver family needs one of:
@@ -4187,7 +4197,7 @@ The whole driver set, checked one by one against how the boot could reach it:
 |---|---|---|
 | `lo_ioctl` | direct call, but only from `lo_compat_ioctl` | **`CONFIG_IA32_EMULATION` unset** — no 32-bit caller possible |
 | `pci_restore_rebar_state` | direct call in `pci_restore_state` | **`CONFIG_PM` unset** — the function is compiled out |
-| `loop_add` | direct call on the boot's path (`LOOP_CTL_GET_FREE` via `losetup`) | **no 7.x release variant** — absent from the 15-release `relatives-view-6-all/relatives.csv` (the 22-release table carries `v6.12` and `v6.16`) |
+| `loop_add` | direct call on the boot's path (`LOOP_CTL_GET_FREE` via `losetup`) | **no 7.x release variant** — absent from `relatives-view-6-all/relatives.csv` (14 releases; the 21-release table carries `v6.12` and `v6.16`) |
 | `dev_attr_store` | sysfs attribute writes | a `.store` table entry, i.e. the indirect shape |
 | `acpi_*`, `fwnode_*`, `device_set_of_node_from_dev` | firmware enumeration | runs at boot, before any publication exists |
 
@@ -4213,7 +4223,7 @@ either "indirect call" or "no variant":
 |---|---|---|
 | `virtqueue_kick_prepare_split` | `.kick_prepare` table entry (2 entries in `virtio_ring.c`) | exists |
 | `dev_attr_store` | `.store` sysfs table entry | exists |
-| `wait_for_xmitr` | **direct** from `serial8250_console_putchar` / `serial8250_console_wait_putchar` — the console putchar path, live on every print to this guest's serial console | **none** — absent from `relatives.csv` over the 15 releases it covers |
+| `wait_for_xmitr` | **direct** from `serial8250_console_putchar` / `serial8250_console_wait_putchar` — the console putchar path, live on every print to this guest's serial console | **none** — absent from `relatives.csv` over the 14 releases it covers |
 | `uart_get_baud_rate` | exported, called from `serial_core` | exists but on the termios path |
 
 So the pattern is now unambiguous across all 26 driver-family holders: the ones

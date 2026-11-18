@@ -401,9 +401,10 @@ For each milestone, when reached:
   **1.171 at cv 0.013 in the Native arm**, so the cost is real on that path
   in both kernels while its AOT magnitude is only pinned to a range. One component
   candidate, `loop_add`, has no release variant among the 7.x tags (it is
-  absent from the 15-release `relatives-view-6-all/relatives.csv`; the
-  22-release table built 11-15 does carry `v6.12` and `v6.16`, both marked
-  changed, so "no release variant" means none in the tags this pair compares),
+  absent from `raw/components/relatives-view-6-all/relatives.csv`, which
+  covers 14 releases; the 21-release table built 11-15 does carry `v6.12` and
+  `v6.16`, both marked changed, so "no release variant" means none in the
+  tags this pair compares),
   so its baseline is the image's own body; `lo_ioctl` and `pci_restore_rebar_state` are blocked by
   `CONFIG_IA32_EMULATION` and `CONFIG_PM` being unset. **The selftest corpus
   does not exercise two of the four**: no binary in it touches the loop driver
