@@ -7582,3 +7582,29 @@ live transaction (its own 4-vCPU guest, 46 GiB declared) for all eight arms,
 which is exactly the drift the alternating order is meant to spread but cannot
 cancel within one window. Job 1475 repeats the same command on the same image
 once the queue is idle; the band above is not moved by this run either way.
+
+### How a refused phase reads (case study 2, CORE 2026-11-18)
+
+The verified-only scope decides a refusal from the image's receipt, so what a
+refused phase leaves behind is worth stating before a guest run produces one.
+Established on a copy of `four-scoped-20261118` with every left phase stamped
+refused (receipt `returncode -13`, `linked_entries 0`, `restored_entries 0`,
+`refused 1`, `refusal_error -13`, `.rc` file `1`), every probe file that
+phase never wrote emptied, and its witness rows removed:
+
+| field | refused phase | what it means |
+|---|---|---|
+| `loader_rc` | `1` | `main` returns the refusal accumulator's errno (`image_link.c:1066`) |
+| `linked_entries` / `restored_entries` | `0` / `0` | the refused object contributes no entry, so nothing is published to detach |
+| `refused` / `refusal_error` | `1` / `-13` | the receipt's own verdict, read from whichever copy carries it |
+| `same_processes` | `True` | the application never stopped |
+| `publication_ns`, `in_flight_at_publication` | `None` | nothing was published, so no interval can span it |
+| `bodies_recorded` | `0` | no `jit` line, so the workload never printed `COMPOSE_WITNESS_BEGIN` |
+
+`analyze` produces a row for such a phase even with no probe output, and
+`scoped.py`'s `answered()` accepts it: a refusal is a verdict, not a missing
+observation. `judge.py`'s `verified_scope_refusal` then requires the errno,
+the empty publication, the nonzero status and the unchanged processes, and
+counts only the other phases as the ones that linked and restored an entry.
+A run that was never offered a refused body reads `unknown` there, so an
+unexercised refusal path cannot pass as an exercised one.
