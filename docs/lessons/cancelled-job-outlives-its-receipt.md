@@ -67,3 +67,16 @@ the original request and worker log remain under `queue/job-1082/trials/`.
 The existing terminating-signal handler does not retroactively own a shell
 whose supervisor was already lost. A future-dated sleeper can therefore
 restart work hours after the receipt, rather than merely continue it.
+
+On November 18, VERIFIED's `pueue kill 948` printed "Tasks are being killed"
+and the queue then showed `948 Done`; its `make` (PID 3851413, PPID 1, its own
+process group since 02:11:12) ran on for twenty more minutes. Job 949 had been
+submitted `--after 947` and started the moment 947 left the queue, so it ran
+`verified-package` on the same tree at the same time: both makes ran
+`tools.aot.tree roles`, one moved `raw/native-entry-roles.log.new` away, and
+949's `mv` failed with "No such file or directory" at `tools/aot/tree.mk:156`.
+The two jobs were in different queue groups (`kvm` and `heavy`), so pueue could
+not serialize them. Stopping by process group (`kill -TERM -3851413`) ended it;
+`ps -eo args | grep -c '[m]ake -f tools/aot'` returning 0 proves it. A queue
+slot is not a lock, and a `Done`/`Killed` label says nothing about the process
+group.
