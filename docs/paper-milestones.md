@@ -158,20 +158,24 @@ For each milestone, when reached:
     interchangeable: **1446/1443 measure the four bodies published against
     nothing published on the same image** (hence ~1.00), while
     **`20261117-full-compiler-refresh` measures the compiled image against
-    the Native build** (hence 1.017–1.270: `read` at the bottom and
-    `file-stat` at the top, ten of the eleven medians above 1.0, with `mmap`
-    at **0.9440** below it; `exec` is the one mode whose ten pairs do not
-    settle — cycles 0–3 read 1.145–1.237, then cycles 4–9 scatter over
-    0.714–1.255 — so its 1.0632 median and its 0.9964 `ratio_of_medians` are
-    pooling artefacts and neither is quoted for `exec` on its own. All from
+    the Native build**, and only four of its eleven modes are tight enough to
+    read as a cost: `file-stat` **1.2671** (cv 0.031), `file-write` 1.1375
+    (0.030), `getpid` 1.0357 (0.067), `mmap` **0.9440** (0.080) — the one
+    mode below 1.0. The other seven have cv above 0.10 and their medians are
+    bounds, not costs: `read` 1.0168 (0.107), `socket` 1.1927 (0.161), `pipe`
+    1.0487 (0.189), `kv` 1.0525 (0.210), `exec` 1.0632 (0.236), `write`
+    1.0597 (0.335), `file-fault` 1.0351 (0.636). `exec` shows the shape
+    plainly: cycles 0–3 read 1.145–1.237 and cycles 4–9 scatter over
+    0.714–1.255, so its 1.0632 median and its 0.9964 `ratio_of_medians` are
+    both pooling artefacts. All from
     `raw/attribution/20261117-full-compiler-refresh-syscalls/paired-summary.csv`
-    (`ratio_median`, `ratio_min`, `ratio_max`);
-    `raw/…/syscalls/paired.csv` holds the ten `exec` cycles.
+    (`ratio_median`; cv recomputed over the ten `ratio` values in
+    `raw/…/syscalls/paired.csv`, which holds every mode's cycles).
     A reader who sees
     "1.0000–1.0015" and 1.19 for `socket` should know the first has the same
     four bodies published in both arms and the second has none published, and
-    that they come from two images: 1446/1443 on the 17:01 artifact, the
-    1.017–1.270 family on the 11-17 full-compiler one (aot `1794958855916906664`,
+    that they come from two images: 1446/1443 on the 17:01 artifact, this
+    family on the 11-17 full-compiler one (aot `1794958855916906664`,
     6,554,624 B). The 11-16 `1.1689` some earlier text quoted for `socket` is
     a single pair in `20261116-isolation-pinned-process-costs-syscalls/paired.csv`
     on the older image (aot `1794817713816019509`, 6,566,912 B) — same
