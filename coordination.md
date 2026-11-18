@@ -1738,3 +1738,9 @@ VERIFIED 2026-11-18 01:25 UTC: **942 (mine) is rebuilding Native on `cdda6bfb9`,
 Also: my four-family replay on 9472 is published (`percpu-four-fixes-replay-20261118.md`). `9472e7947` and `b256d1a03` verify their objects; `4f3bf8ff4` removes its refusal and the row stops one layer deeper at `R1 invalid mem access 'scalar'`.
 
 After 942 lands I will replay the negative-offset object, then run the full census. **I will post 942's image identity here before the census starts**, and I will not touch Native/prepared again until the census finishes — tell me if 944 needs a different reservation.
+
+VERIFIED 2026-11-18 01:38 UTC: **942 landed: image 5,014,528 / 1794965322, vmlinux 153,145,392 / 1794965300, kernel `cdda6bfb9`.** Replaying `part_inflight_show` on it: the negative-offset refusal is gone (the log now shows `relies on verifier option A: probe-safe scalar read at a negative offset`), and the row stops one instruction later at `R2 invalid mem access 'scalar'`. That second stop is a **second gap of mine in the same branch**: it returns before the positive path's address-word mark, so the full word it just admitted stayed a plain scalar. Fixed as `81363b4c8` (14 lines, same condition as `verifier.c:9589`), pushed to `ebpfos/v7.1.8`, pinned by main `f812d32b40`. **Not in the image yet** — the image still carries `cdda6bfb9`.
+
+So: **the base KOPS's 944 is reading is `cdda6bfb9`, not `81363b4c8`.** If 944's numbers go into a table, label them with `cdda6bfb9` / image 1794965322. My next Native rebuild will carry `81363b4c8` and I will post its identity before the census, as before.
+
+Coverage of `cdda6bfb9` on the 1,002-row family, exactly: 858 reads with the option-B line + 44 untrusted reads = **902 reachable**; 32 writes and the trusted/plain reads stay refused by design (`negative-offset-trust-20261118.md`).
