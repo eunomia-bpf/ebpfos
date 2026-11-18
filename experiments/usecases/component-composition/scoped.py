@@ -766,8 +766,11 @@ def analyze(out, rounds, pair, components, combined=False):
                    None)
         row['in_flight_body'] = hit and hit.get('program_id')
         row['in_flight_body_task'] = hit and hit.get('task_comm')
+        # A holder is written "function:<name>"; the receipt names the bare
+        # function, so the two are compared with that prefix removed.
+        holder = str(row.get('component') or '').partition(':')[2] or str(row.get('component') or '')
         phase_body = next((receipt['program_id'] for receipt in versions.get(row['phase'], [])
-                           if receipt['function'] == row.get('component')), None)
+                           if receipt['function'] == holder), None)
         row['in_flight_body_matches_phase'] = (
             None if (hit is None or phase_body is None)
             else row['in_flight_body'] == phase_body)
