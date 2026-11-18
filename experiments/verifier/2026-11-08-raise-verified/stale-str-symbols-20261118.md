@@ -57,14 +57,27 @@ is a **future blocker, not 18 rows**.
 It also means the 18 rows are not a verifier gap: no rule changed them, and
 four of them were verified before the relink.
 
+Of census 950's 31,693 objects, **9,192 belong to a unit holding an absent
+name** (5,136 verified, 3,289 rejected, 595 incomplete, 154 budget, 18
+load_infrastructure). Those verdicts are not wrong today - a name that is
+never reached changes nothing - but they were measured on a unit whose string
+index no longer matches the image, so any verdict that did depend on a literal
+is not reproducible against the current link.
+
 ## The repair
 
 Re-lower the units against the current link (`make -f tools/aot/tree.mk
 T=<tree> verified-lower`), which is the pipeline's own step and rebuilds only
 what its rules select. Nothing in the verifier should be relaxed to accept a
-name the image does not have: the name is how a literal is found, and a
-lookup that "tries the id alone" would silently accept a different literal
-whose stream index matches.
+name the image does not have.
+
+Measured, because the obvious "match the id alone" idea looks safe and is not
+proven here: in this image each `<id>` occurs under exactly one stream
+(14,972 ids, 1,213 streams, 0 ids in more than one stream). So on *this*
+image an id-only lookup would resolve to the right literal for every absent
+name. That is a property of this link, not of the scheme — the id is a
+per-module index, and two modules' literals may share one. Re-lowering needs
+no such assumption and is what the pipeline already does.
 
 Until the units are re-lowered, every census number is measured on this stale
 corpus, and the `.str` rows must be read as preparation, not as refusals.
