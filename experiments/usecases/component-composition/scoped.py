@@ -156,7 +156,8 @@ def round_phases(index, components, combined):
             for component in range(components) for side in ('left', 'right')]
 
 
-def launch(rounds, hold, witness, components, combined=False, sides=('left', 'right')):
+def launch(rounds, hold, witness, components, combined=False, sides=('left', 'right'),
+           verified_only=False):
     """Start both applications, then alternate scoped publications.
 
     Every step before the first publication writes a marker to the serial
@@ -258,6 +259,13 @@ set +e
                 plan = (f'/{folder}/image.tsv' if combined
                         else f'/{folder}/{component}/image.tsv')
                 keep = '--keep-native ' if combined else ''
+                # Case study 2: the agent's scope accepts only verified
+                # versions, so the changed side's publication refuses a body
+                # the verifier rejected instead of retrying it trusted. The
+                # image's own side keeps the loader's default: those bodies
+                # are the image's, not a user's submission.
+                if verified_only and side == 'left':
+                    keep += '--verified-only '
                 # Deferred work outstanding across the switch, of two kinds:
                 # an AIO write and a one-shot POSIX timer are both queued
                 # before the link and collected after it. The probe reports
@@ -279,8 +287,8 @@ set +e
                            f'{plan} -- $bb sh /w.sh {phase} '
                            f'{hold} {int(witness)} {slot} > /output/{phase}.loader.log '
                            f'2> /output/{phase}.loader.stderr\n'
-                           f'/compose-state switch after > /output/switch-after-{phase} 2>&1 || :\n'
                            f'echo $? > /output/{phase}.rc\n'
+                           f'/compose-state switch after > /output/switch-after-{phase} 2>&1 || :\n'
                            f'$bb printf "COMPOSE_PHASE %s\\n" {phase} > /dev/ttyS0\n'
                            f'$bb sh /snap.sh published-{phase}\n'
                            f'$bb printf "COMPOSE_LOADER %s %s\\n" {phase} '
@@ -437,6 +445,14 @@ def analyze(out, rounds, pair, components, combined=False):
                 restoration_error=transaction.get('restoration_error'),
                 linked_entries=transaction.get('linked_entries'),
                 restored_entries=transaction.get('restored_entries'),
+                # The scope's own verdict for the version it was offered: the
+                # receipt's refused count (a verified-only publication keeps a
+                # refused body out of its scope) and the verifier's errno,
+                # read from the refused function's own copy.
+                refused=transaction.get('refused'),
+                refusal_error=(next((function.get('copies', [{}])[0].get('load', {}).get('refusal_error')
+                                     for function in transaction.get('functions', [])
+                                     if function.get('tier') == 'refused'), None)),
                 same_processes=staying,
                 left_rounds=dict(before=published['rounds'].get('left'),
                                  after=after['rounds'].get('left')),
@@ -706,6 +722,10 @@ def main():
                              'retains only an object whose JIT image is missing')
     parser.add_argument('--witness', action=argparse.BooleanOptionalAction, default=True,
                         help='record which version actually executed (default on)')
+    parser.add_argument('--verified-only', action='store_true',
+                        help="case study 2: the changed side's publication accepts "
+                             "only verified versions, so a body the verifier refuses "
+                             "is refused for that scope (no trusted retry)")
     args = parser.parse_args()
     tree, pair = args.tree.resolve(), json.loads(args.pair.read_text())
     out = tree/'raw/components'/args.run
@@ -756,7 +776,8 @@ def main():
                 # let the component's directory keep the names apart.
                 target = 'image.tsv' if name.startswith('image.tsv') else source.name
                 files[f'{folder}/{index}/{target}'] = source
-    script = launch(args.rounds, args.hold, args.witness, len(components), args.combined)
+    script = launch(args.rounds, args.hold, args.witness, len(components), args.combined,
+                    verified_only=args.verified_only)
     subprocess.run(['bash', '-n'], input=script, text=True, check=True)
     (out/'launch.sh').write_text(script)
     (out/'pair.json').write_text(args.pair.read_text())
@@ -851,11 +872,15 @@ def main():
                                        continuing=row['same_processes'],
                                        executed=row['methods_executed'])
                                   for row in result['phases']])))
-    return 0 if (incomplete is None and
-                  all(row['loader_rc'] == '0' and row['linked_entries'] and
-                      row['restored_entries'] and row['same_processes']
-                      for row in result['phases'])) else 1
-
-
+    # A phase completes when its publication published and restored around
+    # continuing applications, or when the scope refused the version it was
+    # offered (a verified-only publication's own verdict, errno named). Both
+    # are answers; anything else is a failure.
+    def answered(row):
+        published = (row['loader_rc'] == '0' and bool(row['linked_entries']) and
+                     bool(row['restored_entries']) and bool(row['same_processes']))
+        refused = bool(row['refused']) and row['refusal_error'] is not None
+        return published or refused
+    return 0 if (incomplete is None and all(answered(row) for row in result['phases'])) else 1
 if __name__ == '__main__':
     raise SystemExit(main())

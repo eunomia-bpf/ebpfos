@@ -44,6 +44,11 @@ struct object {
  char *log;
  int load_error;
  int native_error;
+ /* A version the verifier refused for a verified-only publication. Its own
+  * errno and log are kept, so the receipt names the refusal rather than a
+  * pipeline failure. */
+ bool refused;
+ int refused_error;
  char *native_rejection;
  char *koperations;
  size_t koperations_size;
@@ -93,6 +98,11 @@ static bool verification_only;
  * (32aa1a0cb8) that the flag changes no emitted instruction, so keying it on the
  * tier here costs no code bytes and restores what the flag means. */
 static bool publishing = true;
+/* A publication that accepts only the verified tier (case study 2, the
+ * approved text "普通用户提交的版本只接受已验证层"): a version the verifier
+ * refuses is refused for that scope, so no trusted retry follows. The image
+ * path is unaffected; it takes every definition through the trusted load. */
+static bool verified_only;
 /* Verify-only loads normally run the safety proof. A byte comparison also loads
  * the same compiled definition trusted, so the two written decisions are
  * compared on identical inputs; the only difference is this flag. */
@@ -823,6 +833,18 @@ static int load_object(struct object *object)
    }
   }
   if (verification_only) {object->loading = failed;break;}
+  if (verified_only) {
+   /* The scope accepts only verified versions (case study 2's approved
+    * text), so a refusal here is that version's verdict for this scope:
+    * no trusted retry, no published body, and the verifier's own message
+    * kept in the receipt. */
+   object->refused = true;object->refused_error = rc;
+   object->load_error = rc;
+   fprintf(stderr, "verified refusal\t%s\t%d\n%s\n", failed->target, rc, failed->rejection);
+   bpf_object__close(object->bpf);object->bpf = NULL;
+   rc = 0;
+   break;
+  }
   fprintf(stderr, "verified rejection\t%s\t%d\n%s\n", failed->target, rc, failed->rejection);
   failed->tier = BPF_PROG_TIER_TRUSTED;
   bpf_object__close(object->bpf);object->bpf = NULL;
@@ -903,6 +925,7 @@ int main(int argc, char **argv)
  }
  if (argc > arg && !strcmp(argv[arg], "--jit-metadata")) {observe_jit = true;++arg;}
  if (argc > arg && !strcmp(argv[arg], "--keep-native")) {keep_native_components = true;++arg;}
+ if (argc > arg && !strcmp(argv[arg], "--verified-only")) {verified_only = true;++arg;}
  unsigned reclamation_seconds = 0;
  if (argc > arg+1 && !strcmp(argv[arg], "--reclaim-after")) {
   reclamation_seconds = (unsigned)strtoul(argv[arg+1], NULL, 10);arg += 2;
@@ -1028,6 +1051,13 @@ int main(int argc, char **argv)
                                          !entries[i].target_binding_error) {
   targets[linked_count] = targets[i];programs[linked_count++] = entries[i].fd;
  }
+ /* A verified-only publication refuses a version the verifier rejected, so a
+  * refused object contributes no entry and nothing else changes: its siblings
+  * still publish, and the refusal is the batch's own result. */
+ int refused_error = 0;
+ for (struct object *object = objects; object; object = object->next)
+  if (object->refused && !refused_error) refused_error = object->refused_error;
+ if (!linked_count) {rc = refused_error ?: -EINVAL;goto done;}
  rc = populate_image_tables(&operations, &operations_count);if (rc) goto done;
  if (cgroup || process_scope || object_scope) {
   struct bpf_kernel_rule_function *functions = calloc(linked_count ? linked_count : 1,sizeof(*functions));

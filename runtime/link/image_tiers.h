@@ -113,7 +113,13 @@ static int read_function_members(void)
 static unsigned member_tier(const struct function_member *member)
 {
  if (!member->entry) return 2;
- if (member->entry->fd < 0) return member->entry->object->native_error ? 2 : 3;
+ if (member->entry->fd < 0) {
+  if (member->entry->object->native_error) return 2;
+  /* A version the verifier refused for a verified-only publication is that
+   * version's verdict, not a pipeline failure. */
+  if (member->entry->object->refused) return 4;
+  return 3;
+ }
  return member->entry->tier == BPF_PROG_TIER_TRUSTED ? 1 : 0;
 }
 
@@ -153,8 +159,13 @@ static void entry_receipt(FILE *file, const struct entry *entry,
    published && entry->fd >= 0 ? "true" : "false",
    restored && entry->fd >= 0 ? "true" : "false");
  }
- fprintf(file, ",\"tier\":");json_string(file, entry->fd < 0 ? entry->object->native_error ? "native" : "pipeline_bug" :
+ fprintf(file, ",\"tier\":");json_string(file, entry->fd < 0 ?
+         entry->object->native_error ? "native" :
+         entry->object->refused ? "refused" : "pipeline_bug" :
          entry->tier == BPF_PROG_TIER_TRUSTED ? "trusted" : "verified");
+ /* A refused version's own errno, so the scope's verdict names the
+  * verifier's answer rather than the batch's status. */
+ if (entry->object->refused) fprintf(file, ",\"refusal_error\":%d", entry->object->refused_error);
  /* The verdict label above is the ledger. The kernel's own answer is reported
   * beside it, because since every definition loads trusted the two differ and
   * only this one says what executed (USECASE, 2026-11-14 18:40). */
@@ -178,8 +189,8 @@ static int write_tier_result(const char *path, int rc, bool published, bool rest
 {
  FILE *file = fopen(path, "we");
  if (!file) return -errno;
- const char *tiers[] = {"verified", "trusted", "native", "pipeline_bug"};
- size_t counts[4] = {}, loaded[2] = {}, bound = 0;
+ const char *tiers[] = {"verified", "trusted", "native", "pipeline_bug", "refused"};
+ size_t counts[5] = {}, loaded[2] = {}, bound = 0;
  for (size_t i = 0; i < count; ++i) {
   if (entries[i].fd >= 0 && entries[i].load_index == i)
    /* What the load answered, not the manifest's label: this count says what
@@ -229,11 +240,12 @@ static int write_tier_result(const char *path, int rc, bool published, bool rest
   }
   fputs("]}", file);i = end;
  }
- fprintf(file, "],\"function_counts\":{\"verified\":%zu,\"trusted\":%zu,\"native\":%zu},\"pipeline_bugs\":%zu}\n",
-         counts[0], counts[1], counts[2], counts[3]);
+ fprintf(file, "],\"function_counts\":{\"verified\":%zu,\"trusted\":%zu,\"native\":%zu},\"refused\":%zu,\"pipeline_bugs\":%zu}\n",
+         counts[0], counts[1], counts[2], counts[4], counts[3]);
  int result = ferror(file) ? -EIO : 0;
  if (fclose(file) && !result) result = -errno;
- printf("functions\tverified\t%zu\ttrusted\t%zu\tnative\t%zu\tpipeline_bugs\t%zu\n", counts[0], counts[1], counts[2], counts[3]);
+ printf("functions\tverified\t%zu\ttrusted\t%zu\tnative\t%zu\tpipeline_bugs\t%zu\trefused\t%zu\n",
+        counts[0], counts[1], counts[2], counts[3], counts[4]);
  return result;
 }
 
