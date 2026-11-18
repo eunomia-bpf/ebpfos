@@ -746,13 +746,18 @@ def analyze(out, rounds, pair, components, combined=False):
         left = blocked.get('returned_ns')
         if entered and left and int(entered) < int(left):
             interval = dict(operation='block-read', entered=int(entered), returned=int(left))
-        started = grabbed(r'^defer events \d+ res -?\d+ res2 -?\d+ started_ns (\d+)',
-                          read('state-defer-' + row['phase']) or '', re.M)
+        # The deferred write is submitted BEFORE the loader publishes (the
+        # controller starts it, then runs the loader), and collected 3 s
+        # after, so the operation's own interval is [submit, completion].
+        # `started_ns` is the collect call's own start, which is after the
+        # window and would put the whole interval past the publication.
+        deferred_text = read('state-defer-' + row['phase']) or ''
+        submitted = grabbed(r'^step defer-submitted (\d+)', deferred_text, re.M)
         finished = grabbed(r'^defer events \d+ res -?\d+ res2 -?\d+ waited_ns \d+ '
-                           r'started_ns \d+ completed_ns (\d+)',
-                           read('state-defer-' + row['phase']) or '', re.M)
-        if started and finished and int(started) < int(finished):
-            interval = dict(operation='deferred-work', entered=int(started),
+                           r'started_ns \d+ completed_ns (\d+)', deferred_text, re.M)
+        submitted, finished = submitted or started, finished
+        if submitted and finished and int(submitted) < int(finished):
+            interval = dict(operation='deferred-work', entered=int(submitted),
                             returned=int(finished))
         # In flight at the publication: entered before it began and exited
         # after it ended. A publication the loader never stamped leaves the
