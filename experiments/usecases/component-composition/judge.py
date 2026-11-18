@@ -223,20 +223,40 @@ def main():
     # read by a process inside and outside the published scope.
     cells = args.cells
     if cells and Path(cells).is_file():
-        rows_of_cells = list(csv.DictReader(Path(cells).open()))
-        # measure3.py's own perfile.csv: arm, stage, handle, cycle,
-        # elapsed_ns, short_reads. A cell that reads zero bytes on the file the
-        # version does not assume is what a wrongly dropped branch looks like.
+        # Cells arrive either as measure3.py's perfile.csv (columns arm,
+        # stage, handle, cycle, short_reads) or as a per-arm `rows.json`,
+        # which measure.py and measure3.py both write. Reading that JSON as
+        # CSV counted its 12 lines as 241 unarmed cells (2026-11-18).
+        if Path(cells).suffix == '.json':
+            rows_of_cells = json.loads(Path(cells).read_text())
+        else:
+            rows_of_cells = list(csv.DictReader(Path(cells).open()))
+        # A cell that reads zero bytes on the file the version does not
+        # assume is what a wrongly dropped branch looks like. Which rows
+        # count depends on the table's shape, because two producers write
+        # these cells in two shapes (2026-11-18):
+        #   - measure3.py's whole-run perfile.csv carries every arm, so the
+        #     cells under test are the rows whose `arm` names one.
+        #   - a per-arm rows.json (`measure.py`/`measure3.py`) is already one
+        #     arm's table, so every row in it is a cell of that arm.
         def shorts(row):
             return int(row.get('disk_short') or row.get('short_reads') or 0)
-        selected = [row for row in rows_of_cells
-                    if row.get('arm') in ('selected', 'specialized') or not row.get('arm')]
+        if any(row.get('arm') in ('selected', 'specialized') for row in rows_of_cells):
+            selected = [row for row in rows_of_cells
+                        if row.get('arm') in ('selected', 'specialized')]
+        else:
+            selected = list(rows_of_cells)
         short = [row for row in selected if shorts(row) > 0]
-        record('cells_read_full_file', 'pass' if not short else 'fail',
-               '%d of %d selected-arm cells read zero or short (%s)'
-               % (len(short), len(selected),
-                  ', '.join('%s/%s/%s' % (row.get('stage', '?'), row.get('handle', '?'),
-                                          row.get('cycle', '?')) for row in short[:3]) or 'none'))
+        if not selected:
+            record('cells_read_full_file', 'unknown',
+                   '%s holds no rows, so the dropped-branch check read '
+                   'nothing' % Path(cells).name)
+        else:
+            record('cells_read_full_file', 'pass' if not short else 'fail',
+                   '%d of %d selected-arm cells read zero or short (%s)'
+                   % (len(short), len(selected),
+                      ', '.join('%s/%s/%s' % (row.get('stage', '?'), row.get('handle', '?'),
+                                              row.get('cycle', '?')) for row in short[:3]) or 'none'))
     else:
         record('cells_read_full_file', 'unknown',
                'no regression cells supplied; the dropped-branch check needs them')

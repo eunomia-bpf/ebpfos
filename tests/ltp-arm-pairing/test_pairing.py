@@ -393,7 +393,7 @@ def test_case_run_with_incomplete_boot_reports_unobserved(tmp_path, monkeypatch)
 # judge.py is a gate: its exit status must distinguish a pass from a failure and
 # from a judgement no input could decide.
 
-def _judge(tmp_path, scoped_csv=None, cells=None):
+def _judge(tmp_path, scoped_csv=None, cells=None, cells_name='cells.csv'):
     import subprocess, sys, os
     run = tmp_path / 'run'; run.mkdir()
     if scoped_csv is not None:
@@ -401,8 +401,8 @@ def _judge(tmp_path, scoped_csv=None, cells=None):
     argv = [sys.executable, str(ROOT / 'experiments' / 'usecases' / 'component-composition' / 'judge.py'),
             '--out', str(tmp_path / 'out'), '--run', str(run)]
     if cells is not None:
-        (tmp_path / 'cells.csv').write_text(cells)
-        argv += ['--cells', str(tmp_path / 'cells.csv')]
+        (tmp_path / cells_name).write_text(cells)
+        argv += ['--cells', str(tmp_path / cells_name)]
     return subprocess.run(argv, capture_output=True, text=True,
                           env=dict(os.environ, PYTHONPATH=str(ROOT)))
 
@@ -430,6 +430,29 @@ def test_judge_exits_two_when_nothing_could_decide(tmp_path):
     result = _judge(tmp_path)   # no scoped.csv at all
     assert result.returncode == 2, result.stdout
     assert 'unknown' in result.stdout
+
+
+def test_judge_reads_a_per_arm_rows_json_without_counting_its_lines_as_cells(tmp_path):
+    # measure.py/measure3.py write rows.json per arm, and its `arm` repeats
+    # the arm name ('generic') rather than naming a selected arm. Read as CSV
+    # the file once produced "0 of 241" — one bogus cell per JSON line.
+    import json
+    cells = json.dumps([dict(cycle=0, arm='generic', stage=stage, rep=rep,
+                             handle=handle, short_reads=0)
+                        for stage in ('before', 'selected', 'after')
+                        for rep in ('before', '0')
+                        for handle in ('tmpfs', 'disk')])
+    result = _judge(tmp_path, HEAD + 'p1,True,0,4,4,True,True,True,True,True,0\n',
+                    cells, cells_name='rows.json')
+    assert '0 of 12 selected-arm cells' in result.stdout, result.stdout
+
+
+def test_judge_says_unknown_when_no_cell_carries_a_selected_arm(tmp_path):
+    # An empty table used to read as "0 of 0 ... pass", a pass on nothing.
+    result = _judge(tmp_path, HEAD + 'p1,True,0,4,4,True,True,True,True,True,0\n',
+                    'arm,stage,handle,cycle,short_reads\n')
+    assert 'cells_read_full_file' in result.stdout
+    assert 'unknown' in result.stdout, result.stdout
 
 
 # The witness's metadata reads must happen inside the same lease as the guest,

@@ -1984,27 +1984,46 @@ removes_reachable_code   pass    0 of 12 selected-arm cells read zero or short (
 Zero short reads on the file the version does not assume, i.e. the removed
 branches did not drop a live path.
 
-**Which arm that 12 counts, and a trap when re-running it (CORE, 2026-11-17).**
-The 12 are the **generic** arm's selected cells. The cells file that exists in
-the tree, `raw/specialization/perfile/pf-20261110/perfile.csv`, holds 108 rows
-covering three arms; per selected-arm short reads it reads
+**Which 12 that is, and two traps in re-running it (CORE, 2026-11-17,
+extended 2026-11-18).**
+The 12 are one **single-arm** table's rows, not a stage subset: the
+`00-generic/rows.json` of `perfile-regression4-20261112` holds exactly 12
+rows, before×2 / after×2 / peer×2 / selected×2 over tmpfs and disk, and all
+twelve read 1,048,576 B. The 12 rows of `pf-20261110`'s generic arm are 3
+cycles × 4 selected-stage cells and carry the same answer. The cells file
+that exists in the tree, `raw/specialization/perfile/pf-20261110/perfile.csv`,
+holds 108 rows covering three arms; per arm it reads
 
-| arm | selected cells | cells with `short_reads > 0` |
+| arm | cells | cells with `short_reads > 0` |
 |---|---:|---:|
-| `generic` | 12 | **0** |
-| `specialized` | 12 | 6 |
-| `stock` | 12 | 0 |
+| `generic` | 36 | **0** |
+| `specialized` | 36 | 6 |
+| `stock` | 36 | 0 |
 
 so the generic arm is clean and the claim stands. Feeding that whole file to
 `judge.py --cells` reports **`fail` 6 of 36**, because the judge selects
-`row['arm'] in ('selected', 'specialized')` — it counts the `specialized` arm
-too, whose six short disk reads are E2's subject and not this claim's. A
+`row['arm'] in ('selected', 'specialized')` — it counts the `specialized` arm,
+whose six short disk reads are E2's subject and not this claim's. A
 re-runner must filter to the generic arm or read the six as a different
 question. The `specialized` arm's short reads are real (all six fully short,
 `short_bytes 0`, on the disk handle), so they are a finding about E2, not noise
 here. That is the last condition of the claim the
 judge could not resolve, and it is now measured on a kernel that ran the
 compiled body, not asserted from source.
+
+**Two defects the re-run exposed, both fixed in `judge.py` (CORE, 2026-11-18).**
+Handing `00-generic/rows.json` to `--cells` used to read it with
+`csv.DictReader`, which turned each JSON line into one row of 241 columns and
+reported **`0 of 241`**; and, once converted, its `arm` reads `generic`, so an
+arm-only predicate selected nothing and printed **`0 of 0` … pass** — a pass
+on no cell at all. The reader now takes a `.json` table as JSON, selects by
+`arm` when the table names a selected arm and otherwise takes the table as
+one arm's cells (a `rows.json` is per-arm by construction), and reports
+`unknown` when the selection is empty instead of passing it. Post-fix, run on
+the three tables: `rows.json` → `0 of 12` pass, `perfile.csv` → `6 of 36`
+fail, generic-only CSV → `0 of 12` pass. Two tests in
+`tests/ltp-arm-pairing/test_pairing.py` pin the JSON path and the empty-table
+`unknown`.
 
 #### The copy defect is fixed at the link, and the fix is tested
 

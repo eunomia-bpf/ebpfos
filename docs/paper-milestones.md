@@ -93,10 +93,17 @@ For each milestone, when reached:
     full 1,048,576 B. Those twelve are the `00-generic/rows.json` rows of
     `perfile-regression4-20261112` (before/after/peer×2/selected×2 ×
     tmpfs/disk); that run's consolidated `perfile.csv` is no longer on disk,
-    so the rows are read from the arm's own JSON. Feeding instead the
-    36-cell `specialized` arm of `pf-20261110` reports `fail 6 of 36`,
-    because six of those cells are the short disk reads that belong to E2;
-    the distinction and the table are in the analysis.
+    so the rows are read from the arm's own JSON. Feeding instead
+    `pf-20261110`'s whole `perfile.csv` reports `fail 6 of 36`, because the
+    judge selects the `specialized` arm's 36 rows there and six of those
+    cells are the short disk reads that belong to E2; the distinction and
+    the per-arm table are in the analysis. Both numbers reproduce only after
+    a reader fix (CORE, 2026-11-18): `--cells` used to parse a `.json` table
+    with `csv.DictReader` (`0 of 241`) and to select on the arm name alone,
+    which on a per-arm `rows.json` (whose `arm` reads `generic`) selected
+    nothing and printed `0 of 0` as a pass. The reader now takes a `.json`
+    table as JSON, treats a table with no `selected`/`specialized` arm as one
+    arm's cells, and reports `unknown` when nothing is selected.
     Measured split **two verified / two trusted** (`filemap_get_entry`,
     `inet_hash_connect` verified; `alloc_pid`, `loop_add` trusted). That
     split is read from 1434's own 16 transaction receipts, four per
