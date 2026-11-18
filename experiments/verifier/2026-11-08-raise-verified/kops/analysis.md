@@ -5709,3 +5709,20 @@ started after947 and now holds Native, Source, prepared inputs and compiler
 products. Further KOPS diagnosis is read-only during that run; the whole
 configuration result remains the common measurement's responsibility.
 Frozen6144/3/60/2048/600 settings and measurement definitions are unchanged.
+
+Read-only diagnosis during949 identifies a concrete unhandled path in the
+remaining register class. ext4_xattr_set_handle has7 physical arguments and
+8 matching source signature entries. Its fifth argument is the whole
+source variable value(const void pointer), described at that exact SSA
+argument with an empty expression and source argument number5. Both actual
+calls to ext4_xattr_value_same forward that argument directly.
+
+The existing recovery skips public Argument values and also drops a whole
+const void pointer when its pointee description is null. Thus it cannot use
+this already described physical value. The saved evidence records the exact
+signature, witness and both call sites. This is a source diagnosis, with no
+new projection or proof executed. A candidate generic repair would reuse an
+identified whole source formal only when its scope, physical slot and full
+existing signature agree, sharing the existing parameterTypeMatches helper.
+An opaque pointer would retain zero extent and gain no memory authority.
+No implementation or additional guest is started during owner census949.

@@ -1,0 +1,28 @@
+{
+  "mode": "read_only_source_diagnosis_not_a_proof",
+  "source_path": "/workspaces/store/trees/edit-loop-native/src/0_29869.bc",
+  "source_mtime_ns": 1794968164161054982,
+  "caller_definition": "define hidden i32 @ext4_xattr_set_handle(ptr noundef %0, ptr noundef %1, i32 noundef %2, ptr noundef %3, ptr noundef %4, i64 noundef %5, i32 noundef %6) local_unnamed_addr #0 align 16 !dbg !68217 !ebpfos.source.scopes !72017 !ebpfos.source.value-abi !72019 {",
+  "caller_scope": "distinct !DISubprogram(name: \"ext4_xattr_set_handle\", linkageName: \"ext4_xattr_set_handle\", scope: !6033, file: !6033, line: 2349, type: !68218, scopeLine: 2352, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !68213, retainedNodes: !71874)",
+  "source_signature": "!{!40, !68220, !68327, !40, !707, !563, !903, !40}",
+  "source_signature_entries": 8,
+  "physical_parameters": 7,
+  "whole_value_witnesses": [
+    {
+      "instruction": "tail call void @llvm.dbg.value(metadata ptr %4, metadata !71879, metadata !DIExpression()), !dbg !72020",
+      "variable": "!DILocalVariable(name: \"value\", arg: 5, scope: !68217, file: !6033, line: 2350, type: !563)"
+    }
+  ],
+  "actual_calls": [
+    "%105 = tail call fastcc i32 @ext4_xattr_value_same(ptr %.val19, ptr %.val20, ptr nonnull %4, i64 %5) #16, !dbg !72722",
+    "%108 = tail call fastcc i32 @ext4_xattr_value_same(ptr %.val, ptr %.val16, ptr nonnull %4, i64 %5) #16, !dbg !72724"
+  ],
+  "observed_blockers": [
+    "loadedType(Argument) only follows private incoming call sites; public arguments supply no source description",
+    "bindings discards an otherwise identified const void pointer when its pointee unqualifies to null"
+  ],
+  "proposed_generic_direction": "Reuse whole-value source formal identities only when scope, physical slot and complete existing source signature agree; preserve opaque zero-extent pointers without pointee layout or authority. Reuse existing parameterTypeMatches rather than a parallel matcher.",
+  "implemented": false,
+  "new_guest_verified": null,
+  "execution_dependency": 949
+}
