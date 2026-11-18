@@ -281,13 +281,20 @@ set +e
                 # into cgroup.procs is the probe's own after the exec.
                 script += (f'$bb sh -c "echo \\$\\$ > /sys/fs/cgroup/{side}/cgroup.procs; '
                            f'/compose-state pause 4" > /output/state-pause-{phase} 2>&1 &\n')
+                # The loader's own status is what a phase published under, and
+                # a verified-only phase may exit with the verifier's errno when
+                # the version it was offered was refused (scoped.py's answer
+                # for that phase). `set -e` would otherwise end the controller
+                # here and the phases after it would never run, so the status
+                # is captured and the script continues.
                 script += (f'/compose-state switch before > /output/switch-before-{phase} 2>&1 || :\n'
+                           f'loader_rc=0\n'
                            f'/image-link --result /output/{phase}.transaction.json '
                            f'--jit-metadata {keep}--cgroup /sys/fs/cgroup/{side} '
                            f'{plan} -- $bb sh /w.sh {phase} '
                            f'{hold} {int(witness)} {slot} > /output/{phase}.loader.log '
-                           f'2> /output/{phase}.loader.stderr\n'
-                           f'echo $? > /output/{phase}.rc\n'
+                           f'2> /output/{phase}.loader.stderr || loader_rc=$?\n'
+                           f'echo $loader_rc > /output/{phase}.rc\n'
                            f'/compose-state switch after > /output/switch-after-{phase} 2>&1 || :\n'
                            f'$bb printf "COMPOSE_PHASE %s\\n" {phase} > /dev/ttyS0\n'
                            f'$bb sh /snap.sh published-{phase}\n'
