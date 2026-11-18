@@ -1,0 +1,12 @@
+{
+  "job": 946,
+  "actual_source": "5fc6e41540",
+  "kernel_source": "28a07c914",
+  "inventory_shards": 16,
+  "current_register_entries": 6,
+  "current_register_entries_projected": 1,
+  "host_fixture_modes": 26,
+  "guest_verdicts": null,
+  "source_bitcode_emitted": false,
+  "measurement_definitions": "unchanged"
+}

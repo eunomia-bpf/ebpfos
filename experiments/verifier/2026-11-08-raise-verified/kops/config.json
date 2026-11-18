@@ -191,9 +191,15 @@
     "union_pointer_inventory_job": 946,
     "union_pointer_inventory_after": 945,
     "union_pointer_inventory_trial": "1794967233182714818",
-    "union_pointer_inventory_status": "QUEUED AFTER945; existing26-modefixture/sharedtools/wholeNative16shardinventory, noSourcebitcode/guest; actualprojectionpending",
+    "union_pointer_inventory_status": "946SUCCESS26hostmodes11s/sharedtools51s/wholeNative16shardinventory25s;do_mount_setattr2pointerprojection;no guest result",
     "union_pointer_inventory_output": "raw/kops-source-abi-inventory-register-union-pointer-views-20261118",
-    "union_pointer_cause": "file anonymousunion f_path constpath and __f_path plainpath expose identical pointer fields; every-view agreement supplies source layout, no active-member choice or pointer authority"
+    "union_pointer_cause": "file anonymousunion f_path constpath and __f_path plainpath expose identical pointer fields; every-view agreement supplies source layout, no active-member choice or pointer authority",
+    "union_pointer_inventory_actual_source": "5fc6e41540",
+    "union_pointer_inventory_actual_kernel_source": "28a07c914",
+    "union_pointer_inventory_actual_memory_bytes": 16106127360,
+    "union_pointer_inventory_sampled_pss": 2404921344,
+    "union_pointer_inventory_current_register_projected": 1,
+    "union_pointer_next_load": "whole remaining6registerclass selected from944verification, frozen6144/3/60/2048/600, newNative945 actualidentity captured"
   },
   "source_register_contracts": {
     "kernel": "a7f4337b7",

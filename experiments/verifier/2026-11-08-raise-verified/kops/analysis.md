@@ -5668,3 +5668,24 @@ All per-entry verdict labels and class transitions are published. Native and
 prepared resources are released after944. VERIFIED receives the2 bounds
 outcomes; next Source diagnosis covers the6 remaining register refusals.
 Measurement definitions and frozen6144/3/60/2048/600 settings stay unchanged.
+
+The remaining do_mount_setattr source projection failed at its second caller:
+file.f_path is an anonymous union of a const path and its mutable __f_path.
+Both views describe the same vfsmount and dentry pointer slots; the prior
+field lookup skipped every union. Source5a59a3e96e recursively reuses the
+existing lookup for every view and keeps a description only when all views
+supply the same complete pointer type. It chooses no active member and adds
+no pointer authority, executable operation or runtime/verifier check.
+
+Job946, after successful Native945, passed the existing26-mode fixture in11s,
+refreshed shared tools in51s and completed the product's full Native inventory
+with16 shards in25s. Actual15GiB budget and sampled PSS2404921344bytes stayed
+within the limit. The real do_mount_setattr now projects2 pointer inputs;
+the automatic six-entry remaining register cohort has1 projected entry.
+The conflicting pointer-view control remains unresolved. This establishes
+source-layout recovery, with no guest verdict or new verified definition.
+
+The next focused load covers all6 remaining register refusals from944.
+Its new Native is945's28a07c914, while944 used cdda6bfb9; the base change will
+be captioned. Frozen6144MiB/3workers/60CPU/2048batch/600timeout and measurement
+definitions stay unchanged.
