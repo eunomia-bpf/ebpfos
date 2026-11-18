@@ -37,8 +37,11 @@ way: `grep -cE '^\s+[0-9a-f]+:'` on
 The table sits in `.rodata` between `__ebpfos_aot_tiers_start` and
 `__ebpfos_aot_tiers_end`. Reading to `_end` instead runs past the table into
 BSS and produces 57,151 rows rather than 43,657 — a wrong row count that
-still parses as a table, because the trailing bytes happen to contain
-newline-separated text. On the current image the two symbols are
+still parses as a table, because the bytes past the table are ordinary
+`.rodata` strings: the very first ones are `\0\0\0\0Linux version 7.1.8+
+(root@coder-…)`, and 12,147,848 bytes of such text yield 13,494
+newline-separated non-empty lines that parse like table rows. On the current
+image the two symbols are
 `0xffffffff82754b3c` and `0xffffffff82a6a378` (span 3,233,852 B), while
 `_end` is `0xffffffff83600000`.
 
