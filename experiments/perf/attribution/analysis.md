@@ -3618,10 +3618,9 @@ The sole new full AOT image is 6,554,624 bytes / mtime_ns
 Full-image inputs are recorded in full-compiler-image-inputs-20261117.csv;
 the full export/bound manifest is refreshed. Job 1460, actual 0a4651c72c /
 kernel 4e83a3af00, passes its two-guest, six-mode full-image smoke in
-29 seconds. Its ten alternating pinned process/syscall pairs are running;
-the new full image has no completed paired timing claim yet. Native's
-same-filesystem control 1462 has completed independently, and the
-compiled-image counterpart 1463 remains queued after those readers. The
+29 seconds. Its completed ten alternating pinned process/syscall pairs
+are reported below. Native's same-filesystem control 1462 completes
+independently; the compiled-image counterpart 1463 follows those readers. The
 foreign parent gitlink and retained Native mean this is not the final
 official clean-commit freeze rerun. That confirmation remains separate.
 
@@ -3634,3 +3633,79 @@ number/story, design or measurement definition changes. A positive live
 specialization correct for every accessed file and faster than its own
 Native remains unestablished; these static savings are a compiler result,
 not a substitute for that claim.
+
+### Full compiler image: paired costs and host exposure, November 18
+
+Question: how close does the complete compiler batch bring the isolation
+image to its own retained Native, under the unchanged fixed-work workloads?
+Job 1460 /1794938924753954004 completes at 00:12:24 UTC, actual
+0a4651c72c / kernel 4e83a3af00. After the 29-second functional smoke and
+28-second body report, the paired target takes 1,829 seconds. It runs ten
+alternating fork pairs (300,000 forks per arm), followed by ten alternating
+syscall/application cycles, with every vCPU individually pinned to host
+CPUs 0–3. All forty per-arm input records retain the same Native and new
+AOT image identity recorded above. No arm or outlier is excluded.
+
+| Workload | Median paired AOT/Native cost | Full paired range |
+| --- | ---: | ---: |
+| fork | 1.168875 | 0.974283–1.281089 |
+| exec | 1.063190 | 0.713731–1.254835 |
+| initialized 64 KiB pread | 1.016793 | 0.694356–1.069844 |
+| key-value | 1.052533 | 0.650875–1.506809 |
+| getpid | 1.035709 | 1.024501–1.257292 |
+| mmap | 0.944030 | 0.923653–1.105683 |
+| write | 1.059732 | 0.571716–2.034386 |
+| pipe | 1.048700 | 0.516813–1.269864 |
+| socket | 1.192717 | 1.051513–1.739767 |
+| file-write | 1.137494 | 1.084864–1.211660 |
+| file-stat | 1.267062 | 1.229009–1.371577 |
+| file-fault | 1.035106 | 0.407613–3.012183 |
+
+Fork arm medians are Native 232.883333 and AOT 272.183333 microseconds.
+The syscall table retains arm medians and their ratio separately from the
+median of within-cycle ratios. For example, exec has paired median
+1.063190 and ratio of arm medians 0.996398; the former is used for the
+required-saving calculation. All exact values and observations remain in
+paired-ratios.csv, fork-pairs-20261118-full-compiler.csv,
+syscall-pairs-20261118-full-compiler.csv and
+syscall-summary-20261118-full-compiler.csv.
+
+The shared observer's retained-arm export, job 1467, takes one second and
+boots no guest. Its forty rows retain actual pins, all guest CPU counters,
+per-vCPU scheduler deltas and their covered spans, input artifacts, and
+the visible queue observations in paired-contention-20261118-full-compiler.csv.
+Both Native and AOT see CONFIGS 1466, the parallel live transaction, in
+their captured queue snapshots. The visible process samples remain in
+each arm's raw host-contention.jsonl; the process namespace can hide peers.
+
+| Captured host exposure | Native | AOT |
+| --- | ---: | ---: |
+| Fork one-minute load maximum, arm range | 9.11–13.22 | 9.20–13.20 |
+| Fork summed vCPU runqueue wait, median | 47.298370 s | 54.278056 s |
+| Syscall one-minute load maximum, arm range | 8.95–10.81 | 9.26–10.50 |
+| Syscall summed vCPU runqueue wait, median | 2.381551 s | 2.527428 s |
+| Guest aggregate and individual-CPU steal delta | Zero in all ten arms | Zero in all ten arms |
+
+Runqueue waits sum across four vCPUs and cover their retained readable
+samples; they are not elapsed workload time and are never subtracted from
+it. Host observation spans are 59.608618–89.644776 seconds for fork and
+7.512239–8.525351 seconds for syscall cycles. The final host-window sample
+can arrive after QEMU threads exit: 45 of 80 fork thread records and 8 of
+80 syscall records have that last sample readable. Each record preserves
+its actual covered span. Zero guest steal does not establish exclusive
+host execution or eliminate the recorded scheduling contention.
+
+Conclusion: this batch supplies a booting image and the recorded paired
+costs, including persistent file-stat/socket overhead and broad ranges for
+several workloads. The different host exposure and multiple batched
+compiler changes prevent assigning the change from reader 1402 to the
+constant-division optimization. Static body savings and this cohort do
+not establish a positive live specialization or a uniform close-to-Native
+claim. Matching required whole-compiled savings are greater than
+14.447641% for fork, 5.943409% for exec, 4.991104% for key-value and
+1.651562% for initialized 64 KiB pread, using 1 - 1/C on paired medians.
+Other application/file-method denominators remain separate. Raw stays at
+attribution/20261117-full-compiler-refresh{-fork,-syscalls} and the shared
+refresh root. Frozen benchmarks, six definitions and paper numbers remain
+unchanged; this retained-Native/foreign-gitlink batch also remains separate
+from the final clean-commit confirmation.

@@ -239,10 +239,45 @@ sole AOT bzImage is 6,554,624 bytes / mtime_ns 1794958855916906664. On
 the affected linked subset, vfs_read drops from 238 instructions/902 bytes
 to 218/859, with four fewer register-save push/pop pairs and unchanged
 recorded frame-slot traffic. These static differences do not lower any
-elapsed-time threshold in the table above. Job 1460 is collecting the new
+elapsed-time threshold in the table above. Job 1460 completes the new
 ten alternating pinned pairs with per-arm host/guest contention records;
-its completed results are needed before deriving a new matching threshold.
+their matching thresholds follow below.
 The same-filesystem Native object-lifetime control also passes ten exact
 splice transfers, but its original-body version supplies no specialization
 gain. The positive result against a matching Native denominator remains
 outstanding after the completed compiler work.
+
+## Full compiler refresh with recorded host contention, November 18
+
+Reader 1460 finishes ten alternating fork pairs and ten syscall/application
+cycles on the refreshed full image, actual source 0a4651c72c / kernel
+4e83a3af00. Native remains 5,018,624 bytes / mtime_ns
+1794919156527520609; AOT is 6,554,624 / 1794958855916906664. All forty
+arms retain that same image pair and individual vCPU placement on host
+CPUs 0–3. The existing workloads and all pairs are retained.
+
+| Workload shape | Median paired cost C | Required saving from that whole compiled elapsed time |
+| --- | ---: | ---: |
+| fork | 1.168875 | More than 14.447641% |
+| exec | 1.063190 | More than 5.943409% |
+| key-value | 1.052533 | More than 4.991104% |
+| initialized 64 KiB pread | 1.016793 | More than 1.651562% |
+
+These use 1 - 1/C on the paired medians. All forty arms capture the concurrent
+live-transaction job 1466; host load and vCPU runqueue waits are retained.
+Guest aggregate and per-CPU steal deltas are zero. The host still records
+substantial scheduling contention: median summed fork vCPU runqueue wait
+is 47.298370 seconds for Native and 54.278056 for AOT, across four vCPUs
+with their actual readable spans. These sums are not subtracted from
+elapsed timings. Broad paired ranges, host exposure and batched compiler
+changes preclude attributing the change from the older cohort to a single
+optimization. Full ranges, pin maps, input records and exposure are linked
+from the performance analysis.
+
+The table applies only to these exact fixed-work shapes. It establishes no
+removable-symbol fraction for 64-byte reads or an nginx/file-method
+baseline. A valid version must beat its own matching Native denominator;
+the current original-body object-lifetime controls and static code savings
+still leave that positive result outstanding. Earlier cohorts and the
+withdrawn process-wide tmpfs shortcut retain their stated scope. Benchmark
+settings, paper numbers and design remain unchanged.
