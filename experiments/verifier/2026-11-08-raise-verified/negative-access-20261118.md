@@ -1,10 +1,11 @@
 # The negative offset refused after option B already rewrote trust
 
-Census 950, `invalid negative access`. 678 rows print that text; this record
-is about the 587 of them whose log carries an option-B line **before** the
-refusal.
+Census 950, `invalid negative access`. 678 rows print that text; 587 of them
+carry an option-B line before the refusal, and 254 of those have it on the
+refusing instruction with the register unchanged after it — the subset this
+record explains.
 
-## The 587
+## The 678, by what precedes the refusal
 
 | rows | log before the refusal |
 |---:|---|
@@ -13,6 +14,7 @@ refusal.
 | 83 | option B line, and an earlier outside-view admission |
 | 82 | no option B line, no earlier admission |
 | 9 | no option B line, an earlier admission |
+| **678** | |
 
 `alternatives_smp_module_del` (object-0_1407.o) is the clean case:
 
@@ -26,43 +28,55 @@ refusal.
 
 `container_of(entry, struct module, list)` reads at `-48`, which is the normal
 shape of `list_for_each_entry`. The refusal prints **after** the option-B
-line, and `R1` is shown as `ptr_list_head` — no `PTR_UNTRUSTED`, no
-`PTR_MAYBE_NULL`.
+line. (`ptr_list_head` there carries no trust information either way: it is
+the literal `ptr_` plus the BTF name.)
 
-## The cause, and why it is narrower than it looks
+## The cause: option B runs on the same instruction, before the check reads it
 
 `use_source_invariant()` (`verifier.c:9882`) clears `PTR_MAYBE_NULL |
-PTR_UNTRUSTED` from the **register state** at a listed source coordinate and
-adds `PTR_TRUSTED`. `check_mem_access` samples `probe_read = reg->type &
-PTR_UNTRUSTED` **before** that call (`9949`), so `probe_read` itself is right.
+PTR_UNTRUSTED` from the register state at a listed source coordinate and adds
+`PTR_TRUSTED`. `check_mem_access` calls it at `9954`, and samples
+`probe_read = reg->type & PTR_UNTRUSTED` at `9949`, **before** the call.
 
-What goes wrong is the negative branch's admission test, which reads
-`reg->type` again (`9345`):
+The negative branch's admission test then reads `reg->type` again (`9345`):
 
 ```c
 if (!(probe_read || (reg->type & PTR_UNTRUSTED)) || ...)
         return -EACCES;                      /* "invalid negative access" */
 ```
 
-After option B the second disjunct is false and `probe_read` is the only thing
-keeping the branch alive. For `alternatives_smp_module_del` `probe_read` was
-true (the entry pointer arrived `untrusted_ptr_module`), so the row must be
-failing for a different reason: at insn 24 the register has been **replaced**
-by the load at insn 22, whose type is `ptr_or_null_list_head` recorded with no
-`PTR_UNTRUSTED` bit (the walk of a trusted `struct list_head *` yields an
-ordinary pointer). So for this row the negative read arrives with a pointer
-that was never untrusted, and `probe_read` is false — the refusal is correct
-for it, unless a *field view* of the containing struct is what should admit it.
+Measured, by whether the option-B line belongs to the refusing instruction
+and whether the refused register is redefined after it:
 
-## What is measured and what is not
+| rows | option B | register |
+|---:|---|---|
+| **254** | at the refusing instruction | not redefined afterwards |
+| 2 | at the refusing instruction | redefined afterwards |
+| 60 | at another instruction | not redefined afterwards |
+| 271 | at another instruction | redefined afterwards |
+| 91 | no option-B line | — |
 
-Measured: the split above, and that every one of the 587 prints the option-B
-line before the refusal, so the refusal is evaluated on state option B already
-rewrote. Not yet established: for how many of the 587 the register at the
-refusal is the **same register instance** that carried the admission (where the
-stale-state reading is the whole cause), and for how many, like
-`alternatives_smp_module_del`, it was replaced by a load in between. That
-split needs the register's last defining instruction per row and is the next
-measurement, not a conclusion.
+The 254 are the self-contained cause: one `check_mem_access` call where
+
+1. `probe_read` is sampled while the register is still untrusted;
+2. `use_source_invariant` clears `PTR_UNTRUSTED` and prints the option-B line;
+3. the negative branch re-reads `reg->type`, the bit is gone, and the refusal
+   is printed although `probe_read` is true.
+
+`alternatives_smp_module_del`'s insn 24 shows that order: its option-B line
+belongs to insn 24 and the refusal names insn 24.
+
+Note on the type text: `ptr_list_head` at the refusal does **not** mean the
+pointer is trusted. `reg_type_str` (`log.c:421`) builds `PTR_TO_BTF_ID` names
+as the literal `ptr_` plus the BTF type name, so the printed name carries no
+trust bit at all. (The `trusted_`/`untrusted_` prefixes come from
+`PTR_TRUSTED`/`PTR_UNTRUSTED`, and both are clear here.)
+
+## What remains unmeasured
+
+The 331 rows whose option-B line belongs to a different instruction (271 of
+them with the refused register redefined after it, so the admission is not the
+one at the access), and the 91 rows with no option-B line at all. Those are
+not this cause.
 
 No rule is relaxed by this record.
