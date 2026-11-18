@@ -347,6 +347,30 @@ def main():
             record('deferred_crossed_switch', 'unknown',
                    'this run recorded no switch boundary; the ordering needs one')
 
+        # M10's temporal version consistency, from the record rather than
+        # from durations: an operation that was in flight across the
+        # publication, and the one version the witness recorded for it. A
+        # phase whose loader stamped no publication, or whose probe recorded
+        # no operation, is unknown, and so is a phase whose recorded body is
+        # not the body that phase published.
+        moved = [row for row in run if row.get('in_flight_at_publication') in ('True', 'False')]
+        if moved:
+            held = [row for row in moved
+                    if row['in_flight_at_publication'] == 'True' and
+                    row.get('in_flight_body_matches_phase') == 'True']
+            record('temporal_version_consistency',
+                   'pass' if len(held) == len(moved) else 'fail',
+                   '%d of %d phases ran an operation across their own '
+                   'publication with the version they published in flight '
+                   '(entered before the publication began, returned after it '
+                   'ended; the body is the witness\'s program id for that '
+                   'interval)' % (len(held), len(moved)))
+        else:
+            record('temporal_version_consistency', 'unknown',
+                   'this run recorded no in-flight interval over a publication: '
+                   'the loader stamped no publication instant, or the probe '
+                   'recorded no operation inside the window')
+
     if args.run and (args.run / 'scoped.csv').is_file():
         # Whether the call that should reach the driver's body was taken, from
         # the probe's own output. An exit status is not enough: 708 returned
