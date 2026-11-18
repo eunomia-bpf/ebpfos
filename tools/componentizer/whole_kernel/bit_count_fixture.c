@@ -40,3 +40,11 @@ __attribute__((noinline)) unsigned int rem32_5(unsigned int x)
 { return x%5; }
 __attribute__((noinline)) SIGNED_SIZE unsigned int srem32_5(unsigned int x)
 { return (int)x%5; }
+__attribute__((noinline)) unsigned long mask32_immediate(unsigned int x)
+{ if (!(x&0x20000U)) return count_state.bias+13; return x; }
+__attribute__((noinline)) unsigned long mask32_register(unsigned int x, unsigned int mask)
+{ if (!(x&mask)) return count_state.bias+17; return x; }
+__attribute__((noinline)) unsigned long mask64_immediate(unsigned long x)
+{ if (!(x&0xffffffff80000000UL)) return count_state.bias+19; return x; }
+__attribute__((noinline)) unsigned long mask64_register(unsigned long x, unsigned long mask)
+{ if (!(x&mask)) return count_state.bias+23; return x; }

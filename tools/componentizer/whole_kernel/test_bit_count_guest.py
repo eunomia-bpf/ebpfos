@@ -7,6 +7,7 @@ import argparse
 import csv
 import gzip
 import io
+import json
 from pathlib import Path
 
 import pytest
@@ -176,12 +177,23 @@ __attribute__((noinline)) unsigned long percpu(void) {
         ' /output > /output/results.csv 2> /output/stderr\necho $? >/output/rc\n',
         'bit-counts', memory_mib=1024, timeout_seconds=180)
     raw = out / 'bit-counts'
+    branch_names = ('mask32_immediate', 'mask32_register', 'mask64_immediate', 'mask64_register')
+    forms = []
+    for label in labels:
+        image = ELF(work/(label+'.o'), machine=247)
+        for _, name, section, start, size in image.functions():
+            if name in branch_names:
+                words = list(instruction_words(image.sections[section].data[start:start+size]))
+                forms.append(dict(program=label, function=name, slots=size//8,
+                    bit_tests=sum(word[0] in (0x45,0x4d,0x46,0x4e) for _,word in words),
+                    bitwise_ands=sum(word[0] in (0x54,0x5c,0x57,0x5f) for _,word in words)))
+    (out/'branch-forms.json').write_text(json.dumps(forms, indent=2)+'\n')
     assert gzip.decompress((raw / 'rc.gz').read_bytes()).strip() == b'0'
     rows = list(csv.DictReader(io.StringIO(gzip.decompress((raw / 'results.csv.gz').read_bytes()).decode())))
     assert len(rows) == len(labels) and all(r['comparisons'] == '4096' and r['errors'] == '0' for r in rows)
     functions = ['clz32_zero', 'ctz32_zero', 'clz64_zero', 'ctz64_zero',
                  'clz32_nonzero', 'ctz32_nonzero', 'clz64_nonzero', 'ctz64_nonzero', 'pop32', 'pop64',
-                 'div32_5', 'div32_7', 'div32_high', 'sdiv32_5', 'sdiv32_neg7', 'rem32_5', 'srem32_5']
+                 'div32_5', 'div32_7', 'div32_high', 'sdiv32_5', 'sdiv32_neg7', 'rem32_5', 'srem32_5', *branch_names]
     for label in labels:
         log = gzip.decompress((raw / (label + '.verifier.gz')).read_bytes()).decode()
         for name in functions:

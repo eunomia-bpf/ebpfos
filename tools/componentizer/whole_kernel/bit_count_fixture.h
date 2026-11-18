@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 struct bit_count_context {
- unsigned long input,reserved[21],counts[17];
+ unsigned long input,reserved[21],counts[21];
 };
 #ifdef __cplusplus
 extern "C" {
@@ -23,6 +23,10 @@ unsigned int sdiv32_5(unsigned int);
 unsigned int sdiv32_neg7(unsigned int);
 unsigned int rem32_5(unsigned int);
 unsigned int srem32_5(unsigned int);
+unsigned long mask32_immediate(unsigned int);
+unsigned long mask32_register(unsigned int, unsigned int);
+unsigned long mask64_immediate(unsigned long);
+unsigned long mask64_register(unsigned long, unsigned long);
 #ifdef __cplusplus
 }
 #endif
