@@ -2042,3 +2042,11 @@ Recorded 2026-11-18 07:5x UTC, after the coordinator reported that a verifier ch
 > perf 也不需要做了? verifier 要确保不允许重新编译.
 
 Applied: a verifier change rebuilds only the verifier in the kernel the verify-only guests boot; it recompiles no unit, repackages nothing and relinks no image (docs/design/changes.md 2026-11-14 already says so). The first sentence is a question; the coordinator answered it in chat.
+
+Recorded 2026-11-18 about 15:00 UTC, after the coordinator's hourly report (three contributor lanes always at the one-hour cap; whole-image live 1466 to be stopped at 15:20 if still running; code clean-up after 11-23):
+
+> 两个 contributor, 不是 3 个
+
+> 现在具体在干嘛? 停掉所有的, 和我讲解, 按照优先级重新开. 是不是不要重新编译了
+
+Applied at about 15:05 UTC: every lane on both Workspaces stopped (STOP files, running turns ended), queue job 1466 killed with its guests, both queues paused. The kernel pin and the compiler are frozen at a9fb3c7c94 (kernel 7538567c23): no more kernel or compiler commits until the numbers are published, and each configuration's image is built once at that commit. The lanes restart by priority with two contributor lanes (CORE, CONFIGS) and the two assistant lanes (USECASE, KOPS, back when the cluster login returns at 2026-11-19 05:36 UTC); VERIFIED stays stopped.
