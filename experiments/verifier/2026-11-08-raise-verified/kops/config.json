@@ -199,7 +199,15 @@
     "union_pointer_inventory_actual_memory_bytes": 16106127360,
     "union_pointer_inventory_sampled_pss": 2404921344,
     "union_pointer_inventory_current_register_projected": 1,
-    "union_pointer_next_load": "whole remaining6registerclass selected from944verification, frozen6144/3/60/2048/600, newNative945 actualidentity captured"
+    "union_pointer_next_load": "whole remaining6registerclass selected from944verification, frozen6144/3/60/2048/600, newNative945 actualidentity captured",
+    "union_pointer_class_job": 947,
+    "union_pointer_class_trial": "1794967749756916504",
+    "union_pointer_class_status": "RUNNINGAFTER946; whole6remainingregisterclass,canonicalSource+selectedlower/reprepare/normalKVM;actualnewgainpending",
+    "union_pointer_class_output": "raw/kops-definition-subset-register-union-pointer-class-20261118",
+    "union_pointer_class_requested_source": "e6932dedd8c33a09e8f8f91548e2bec54e61d647",
+    "union_pointer_class_expected_native": "28a07c9143d7969f985785551ebdf8ebc96dfa35",
+    "union_pointer_class_expected_image_mtime_ns": 1794967526237030096,
+    "source944_preserved_raw": "raw/kops-source-extraction-944-20261118"
   },
   "source_register_contracts": {
     "kernel": "a7f4337b7",
