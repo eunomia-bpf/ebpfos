@@ -1,0 +1,7 @@
+phase,failure_class,evidence,definitions,examples,raw
+loading,missing_recorded_diagnostic,unrecorded,31747,BUG_func; HAS_UNMAPPED_ID; IO_APIC_get_PCI_irq_vector,/workspaces/store/trees/edit-loop-native/raw/measure-live-partial-20261118b
+replacement,missing_unique_source_copy_coverage,unrecorded,19827,SEQ_printf; __UNIQUE_ID_amd_disable_seq_and_redirect_scrub_417; __UNIQUE_ID_asus_disable_nvme_d3cold_597,/workspaces/store/trees/edit-loop-native/raw/measure-live-partial-20261118b
+replacement,missing_publication_record;missing_unique_source_copy_coverage,unrecorded,4662,BUG_func; I_BDEV; __UNIQUE_ID_pci_fixup_msi_k8t_onboard_sound_523,/workspaces/store/trees/edit-loop-native/raw/measure-live-partial-20261118b
+replacement,missing_same_image_transaction_receipt,unrecorded,3779,IO_APIC_get_PCI_irq_vector; __absent_pages_in_range; __accumulate_pelt_segments,/workspaces/store/trees/edit-loop-native/raw/measure-live-partial-20261118b
+replacement,missing_loaded_program_id;missing_unique_source_copy_coverage,unrecorded,3480,HAS_UNMAPPED_ID; ___d_drop; ___migrate_enable,/workspaces/store/trees/edit-loop-native/raw/measure-live-partial-20261118b
+loading,pipeline_bug_-524,observed,1,bpf_ebpfos_x86_wbnoinvd,/workspaces/store/trees/edit-loop-native/raw/measure-live-partial-20261118b
