@@ -3630,6 +3630,20 @@ Two conclusions, and the second is the one the paper must carry:
    quoted as a bound (*no effect larger than this run's cv*), not as a cost.
    The tool now prints `ratio_cv` per mode and flags every mode above 0.10.
 
+   The contention now has a measured shape, from job 1460/1463's
+   `raw/attribution/20261117-full-compiler-refresh/paired-contention.csv`
+   (40 observations, 10 target cycles plus 10 AOT/Native pairs, scope line
+   "retained observations; no timing correction or outlier"). Host `load1`
+   ran **8.95-13.22, median 10.10** across all 40, and the vCPU scheduler
+   put **22.5 s median, 62.4 s maximum** of runqueue wait inside windows of
+   7.5-89.6 s. The thing worth knowing: **`guest_steal_ticks` is 0 in every
+   one of the 40 and `guest_steal_fraction` 0.0 throughout** — the contention
+   never reached the guest's own accounting, so a run can look clean from
+   inside the guest while the host holds its vCPUs between **16 % and 73 %**
+   of each window (median **56 %**; wait/window per observation). Any future
+   "the guest saw no steal, so the host was quiet" inference
+   is wrong on this evidence; read `host_vcpu_runqueue_wait_ms` instead.
+
 `file-fault` stays excluded: bimodal in both arms in both runs.
 
 What this means for the paper's composition claim: the performance clause is
