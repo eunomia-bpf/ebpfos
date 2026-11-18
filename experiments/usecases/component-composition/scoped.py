@@ -454,12 +454,15 @@ def analyze(out, rounds, pair, components, combined=False):
                 restored_entries=transaction.get('restored_entries'),
                 # The scope's own verdict for the version it was offered: the
                 # receipt's refused count (a verified-only publication keeps a
-                # refused body out of its scope) and the verifier's errno,
-                # read from the refused function's own copy.
+                # refused body out of its scope) and the verifier's errno. A
+                # function's copies are its image and changed bodies, so the
+                # errno is read from whichever copy carries it.
                 refused=transaction.get('refused'),
-                refusal_error=(next((function.get('copies', [{}])[0].get('load', {}).get('refusal_error')
+                refusal_error=(next((copy.get('load', {}).get('refusal_error')
                                      for function in transaction.get('functions', [])
-                                     if function.get('tier') == 'refused'), None)),
+                                     for copy in function.get('copies', [])
+                                     if copy.get('load', {}).get('refusal_error') is not None),
+                                    None)),
                 same_processes=staying,
                 left_rounds=dict(before=published['rounds'].get('left'),
                                  after=after['rounds'].get('left')),
