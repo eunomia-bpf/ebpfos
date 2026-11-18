@@ -7209,10 +7209,16 @@ Job 1125's image was linked at 02:50 from unit objects that predate USECASE's
 durable-coordinate fix (unit `0_33621` rebuilt 03:01), and that kernel+AOT body
 panicked at boot (`mem_cgroup_css_alloc` reached through
 `.__bpf_native_cgroup_init_7_1`). Producer job 1300 rebuilt the image at 05:11
-from source `b25c104fa1` on kernel `c6acd9425e`; `inputs/counts.json` reads
-`{"verified":0,"trusted":42443,"native":1215,"replaced_sections":42401}`, and
-`inputs/export/receipt.json` holds exactly the two designed `-524` partial
-loads (`futex_unlock_pi`, `bpf_ebpfos_x86_wbnoinvd`, both retained native).
+from source `b25c104fa1` on kernel `c6acd9425e` (that run's `images.json`:
+6,575,104 B / 05:11:37), and `inputs/counts.json` then read
+`{"verified":0,"trusted":42443,"native":1215,"replaced_sections":42401}`.
+Both files have since been rewritten by the tree's later relinks — today
+`inputs/counts.json` says `native 1214` / `replaced_sections 42400`, and
+`inputs/export/receipt.json` holds **one** `-524` partial load
+(`bpf_ebpfos_x86_wbnoinvd`, "no resident native target; no entry binding"),
+not two. The 05:11 receipt's second entry, `futex_unlock_pi`, is not in any
+surviving product, so the "two designed partial loads" reading belongs to
+that image and cannot be re-checked here.
 Job 1302 re-ran the same pair (`pair-four-refresh-20261116/pair.json`,
 unchanged: it names `.c` source directories, not image bytes) on that image.
 
