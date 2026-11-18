@@ -72,7 +72,7 @@ def plans(tree, count, loads=None, tier=None):
     return result
 
 
-def launch(rounds, kept, many=0, idle=0):
+def launch(rounds, kept, many=0, idle=0, hold=0):
     """Load plans alone, then several in one loader, then `many` in one loader.
 
     A single loader over `many` plans is the shape the whole-image transaction
@@ -107,14 +107,30 @@ def launch(rounds, kept, many=0, idle=0):
         body.append(f'echo "rc={index} $?" >> /output/meminfo.txt')
         body.append(f'/bin/busybox sleep 1; snap after-{index}')
     if many:
-        body.append('( while :; do echo "slab $(/bin/busybox date +%s) '
-                    "$(/bin/busybox awk '/^SUnreclaim/ {u=$2} /^MemFree/ {f=$2} END {print u, f}' /proc/meminfo)"
-                    '" >> /output/samples.txt; /bin/busybox sleep 2; done ) &')
+        # 0.2 s, not 2 s: a load of a few dozen bodies finishes in about a
+        # second, so a 2 s sampler reads the baseline and then the released
+        # state and never the held peak — which is what made N<=16 look free.
+        body.append('( peak=0; round=0; while :; do '
+                    "u=$(/bin/busybox awk '/^SUnreclaim/ {u=$2} /^MemFree/ {f=$2} END {print u, f}' /proc/meminfo); "
+                    'echo "slab $(/bin/busybox date +%s) $u" >> /output/samples.txt; '
+                    'u=${u%% *}; '
+                    'if [ "$u" -gt "$peak" ]; then peak=$u; round=$((round+1)); '
+                    '/bin/busybox cp /proc/vmallocinfo /output/peak-$round.tmp; '
+                    '/bin/busybox mv /output/peak-$round.tmp /output/vmallocinfo-peak-$round.txt; '
+                    'fi; /bin/busybox sleep 0.2; done ) &')
         body.append('sampler=$!')
         body.append('/cand/image-link --result /output/many.json --cgroup /sys/fs/cgroup/a '
                     '/cand/many.tsv -- /bin/busybox true > /output/many.out 2>&1')
         body.append('echo "rc=many $?" >> /output/meminfo.txt')
-        body.append('snap after-many; /bin/busybox kill $sampler')
+        body.append('snap after-many')
+        if hold:
+            # A short load finishes inside one 2 s sampling interval, so the
+            # sampler's only reading would be the pre-load baseline. Holding
+            # the loader open past the interval is what makes the peak a
+            # measurement rather than a race.
+            body.append(f'/bin/busybox sleep {hold}')
+            body.append('snap after-hold')
+        body.append('/bin/busybox kill $sampler')
     return '\n'.join(body) + '\n'
 
 
@@ -130,6 +146,9 @@ def main():
     parser.add_argument('--timeout', type=int, default=900)
     parser.add_argument('--loads', type=Path,
                         help='a prior raw run/link.out whose loaded rows order the plans by JIT length')
+    parser.add_argument('--hold', type=int, default=0,
+                        help='seconds to keep the final loader open after it loads, '
+                             'so the 2 s sampler sees the held peak')
     parser.add_argument('--idle', type=int, default=0,
                         help='seconds sampled with no loader running, before the rounds')
     parser.add_argument('--many', type=int, default=0,
@@ -198,7 +217,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix='live-mem-', dir='/var/tmp') as scratch:
         scratch = Path(scratch)
         guest(scratch/'work', raw, tree/'inputs'/(args.image+'.bzImage'), files,
-              launch(rounds, args.kept, args.many, args.idle), 'run', memory_mib=args.memory_mib,
+              launch(rounds, args.kept, args.many, args.idle, args.hold), 'run', memory_mib=args.memory_mib,
               timeout_seconds=args.timeout, retire_staging=True, staging_root=scratch)
     print('memory probe complete', flush=True)
 
