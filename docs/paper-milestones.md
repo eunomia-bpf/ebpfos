@@ -326,8 +326,9 @@ For each milestone, when reached:
       **The reader's cgroup differs by side, and the `right` half is the
       same cgroup.** `w.sh:47` names `right/cgroup.procs` as the child's
       target on every phase, while `image-link --cgroup` (`scoped.py:279`,
-      applied at `runtime/link/image_link.c:1066`) puts that same `w.sh` into
-      the phase's own side. So a `left` phase has parent in `left`, child in
+      which `runtime/link/image_link.c:1072` applies with
+      `openat(cgroup_fd, "cgroup.procs")` in the child) puts that same `w.sh`
+      into the phase's own side. So a `left` phase has parent in `left`, child in
       `right` — two compositions, which is what the claim needs — and a
       `right` phase has both parent and child in `right`. The
       `shared_object_read_across_cgroups` column does not test membership:

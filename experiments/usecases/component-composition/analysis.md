@@ -713,7 +713,8 @@ the object's version or the receiving process's composition. `state.c` gains
 a child that has first written its own pid into `right/cgroup.procs`. That
 target is hardcoded to `right` in the `split` line `scoped.py` writes into
 `w.sh`, on **every** phase, while `image-link --cgroup` puts that same `w.sh`
-into the phase's own side (`runtime/link/image_link.c:1066`). So the two
+into the phase's own side (`runtime/link/image_link.c:1072`, the `openat`
+of `cgroup.procs` inside the child's `if (cgroup)` branch). So the two
 processes are in different cgroups on a `left` phase (parent `left`, child
 `right`) and in the **same** cgroup on a `right` phase (both `right`); both
 reach the same `struct file` and inode either way. The crossing claim rests on
