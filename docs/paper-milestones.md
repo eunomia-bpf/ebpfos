@@ -245,8 +245,15 @@ For each milestone, when reached:
     case `fcntl18`; selftests job 728,
     `raw/components/scoped-kst-four2-20261113/scope-correctness.csv`, **750
     rows over 125 binaries, 123 stable in every pass and both scopes**, the two
-    that move being `ipc__msgque` (failed/skipped) and
-    `pidfd__pidfd_autoreap_test` (failed/passed). Both corpus runs carry the
+    that move being `ipc__msgque` (baseline `skipped` → observed `failed`, on
+    the left scope in both the published and the rolled-back pass, while its
+    right-scope rows read `failed` throughout) and
+    `pidfd__pidfd_autoreap_test` (baseline `failed` → observed `passed`, on
+    the left scope in both passes and on the right in the rolled-back one).
+    Both parentheticals read baseline → observed, the direction of the CSV's
+    own columns, and neither move follows the publication: `ipc__msgque`
+    moves in the rolled-back pass exactly as in the published one, and the
+    right scope is unchanged in both. Both corpus runs carry the
     **same four components as 1434** — read from their own
     `guest/*.transaction.json.gz`, which name `alloc_pid`,
     `filemap_get_entry`, `inet_hash_connect` and `loop_add` — so the
