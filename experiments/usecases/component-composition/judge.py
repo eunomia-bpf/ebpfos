@@ -270,6 +270,14 @@ def main():
                'evaluated' % args.run)
     if args.run and (args.run / 'scoped.csv').is_file():
         run = list(csv.DictReader((args.run / 'scoped.csv').open()))
+        # A verified-only phase whose version the verifier refused publishes
+        # nothing and runs no workload, so its probe files are absent by
+        # construction. The criteria about what a phase's workload did read
+        # this subset, and the refusal is a verdict rather than a missing
+        # observation (case study 2's scope admits only verified versions).
+        serving = [row for row in run
+                   if row.get('refused') in (None, '')
+                   or int(row.get('refused') or 0) == 0]
         continuing = sum(1 for row in run if row.get('same_processes') == 'True')
         record('application_restart', 'pass' if continuing == len(run) else 'fail',
                '%d of %d phases kept the same processes' % (continuing, len(run)))
@@ -294,7 +302,7 @@ def main():
         # single miss is otherwise invisible, and which family missed is the
         # finding. The phase name is <side>-c<index>-<round>.
         tally = {}
-        for row in run:
+        for row in serving:
             parts = (row.get('phase') or '').split('-')
             if len(parts) < 3 or not parts[1].startswith('c'):
                 continue
@@ -310,7 +318,7 @@ def main():
         # reports the kernel's completion, so this reads a fact rather than a
         # witness. Run rows recorded before the probe's outcome was a column
         # fall back to execution, and say so in the evidence.
-        measured = [row for row in run if row.get('deferred_completed') in ('True', 'False')]
+        measured = [row for row in serving if row.get('deferred_completed') in ('True', 'False')]
         if measured:
             done = sum(1 for row in measured if row['deferred_completed'] == 'True')
             record('deferred_inconsistency', 'pass' if done == len(measured) else 'fail',
@@ -334,9 +342,12 @@ def main():
                    '%d of %d phases read one descriptor across a process boundary '
                    '(SCM_RIGHTS; the child target is hardcoded to `right`, so the '
                    'reader is in the other cgroup on the `left` phases only)' % (done, len(crossing)))
+        else:
+            record('shared_object_crosses', 'unknown',
+                   'no phase carried the cross-application descriptor step')
 
     if args.run and (args.run / 'scoped.csv').is_file():
-        timed = [row for row in run if row.get('deferred_crossed_switch') in ('True', 'False')]
+        timed = [row for row in serving if row.get('deferred_crossed_switch') in ('True', 'False')]
         if timed:
             crossed = sum(1 for row in timed if row['deferred_crossed_switch'] == 'True')
             record('deferred_crossed_switch', 'pass' if crossed == len(timed) else 'fail',
