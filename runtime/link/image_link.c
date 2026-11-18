@@ -121,8 +121,14 @@ static int64_t observation_ns(void)
 static void observe_control(const char *operation, int64_t begin)
 {
  int saved = errno;int64_t end = observation_ns();
+ /* The duration answers "how long did the switch pause", and the absolute
+  * instant answers "when did it happen", in the guest's own CLOCK_MONOTONIC:
+  * a probe that stamps its entry and exit on the same clock can then say
+  * whether an operation was in flight across the switch (M10's temporal
+  * version consistency). */
  printf("control_ns\t%s\t%lld\n", operation,
         (long long)(begin < 0 || end < 0 ? -1 : end - begin));
+ if (begin >= 0) printf("control_at_ns\t%s\t%lld\t%lld\n", operation, (long long)begin, (long long)end);
  errno = saved;
 }
 /* The loader's reusable verifier log buffer. A log the kernel fills to its

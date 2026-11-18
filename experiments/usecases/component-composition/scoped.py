@@ -586,6 +586,11 @@ def analyze(out, rounds, pair, components, combined=False):
         state[row['phase']] = dict(
             blocked=dict(waited_ns=grabbed(r'waited_ns (\d+)', block),
                          returned='block read 1 byte' in block,
+                         # The read's own interval, on the guest's clock: an
+                         # operation in flight across the publication is an
+                         # interval that contains it.
+                         entered_ns=grabbed(r'entered_ns (\d+)', block),
+                         returned_ns=grabbed(r'returned_ns (\d+)', block),
                          steps=re.findall(r'step (\S+)', block)),
             # Deferred work of two kinds, both queued before the link: the
             # AIO write's own completion, and whether the timer wheel fired
@@ -602,7 +607,20 @@ def analyze(out, rounds, pair, components, combined=False):
                 queued=grabbed(r'step defer-submitted (\d+)',
                                read('state-defer-' + row['phase'])),
                 completion=grabbed(r'defer events \d+ res -?\d+ res2 -?\d+ waited_ns (\d+)',
-                                   read('state-defer-' + row['phase']))),
+                                   read('state-defer-' + row['phase'])),
+                # The loader's own instants for the publication and the
+                # detach, so an operation's interval can be laid over the
+                # switch inside the record (M10's temporal version
+                # consistency). A loader log carries these only with
+                # --jit-metadata, which every scoped.py phase passes.
+                published=grabbed(r'^control_at_ns\tpublish\t(\d+)\t\d+',
+                                  read(row['phase'] + '.loader.log'), re.M),
+                published_end=grabbed(r'^control_at_ns\tpublish\t\d+\t(\d+)',
+                                      read(row['phase'] + '.loader.log'), re.M),
+                detached=grabbed(r'^control_at_ns\tdetach\t(\d+)\t\d+',
+                                 read(row['phase'] + '.loader.log'), re.M),
+                detached_end=grabbed(r'^control_at_ns\tdetach\t\d+\t(\d+)',
+                                     read(row['phase'] + '.loader.log'), re.M)),
             deferred=dict((lambda text: dict(
                 submitted='defer-submitted' in text,
                 events=grabbed(r'defer events (\d+)', text),
@@ -700,6 +718,62 @@ def analyze(out, rounds, pair, components, combined=False):
         row['deferred_completed'] = (deferral.get('events') == '1' and
                                      deferral.get('result') == '1' and
                                      deferral.get('timer_fired') == '1')
+        # M10's temporal version consistency (operator, 2026-10-28): every
+        # logical operation runs wholly in one version configuration. The
+        # deferred_crossed_switch column above only orders a queue time
+        # before the window's close, which a 31 s window against a 3 s
+        # deferral satisfies regardless. This is the deciding check: an
+        # operation that was in flight when the publication happened, and
+        # the version the witness recorded for it. The publication's own
+        # instants come from the loader's `control_at_ns publish` line, the
+        # operation's interval from the probe's own entry and exit stamps,
+        # both on the guest's CLOCK_MONOTONIC.
+        published = _num('published')
+        detached = _num('detached')
+        interval = None
+        blocked = each.get('blocked') or {}
+        entered = blocked.get('entered_ns')
+        left = blocked.get('returned_ns')
+        if entered and left and int(entered) < int(left):
+            interval = dict(operation='block-read', entered=int(entered), returned=int(left))
+        started = grabbed(r'^defer events \d+ res -?\d+ res2 -?\d+ started_ns (\d+)',
+                          read('state-defer-' + row['phase']) or '', re.M)
+        finished = grabbed(r'^defer events \d+ res -?\d+ res2 -?\d+ waited_ns \d+ '
+                           r'started_ns \d+ completed_ns (\d+)',
+                           read('state-defer-' + row['phase']) or '', re.M)
+        if started and finished and int(started) < int(finished):
+            interval = dict(operation='deferred-work', entered=int(started),
+                            returned=int(finished))
+        # In flight at the publication: entered before it began and exited
+        # after it ended. A publication the loader never stamped leaves the
+        # verdict unknown rather than passing.
+        row['in_flight_at_publication'] = (
+            None if (interval is None or published is None or _num('published_end') is None)
+            else int(interval['entered']) < published and
+                 int(interval['returned']) > _num('published_end'))
+        row['in_flight_operation'] = interval and interval['operation']
+        row['in_flight_entered_ns'] = interval and interval['entered']
+        row['in_flight_returned_ns'] = interval and interval['returned']
+        row['publication_ns'] = published
+        row['publication_end_ns'] = _num('published_end')
+        row['detach_ns'] = detached
+        # The version the witness recorded for that interval: every hardware
+        # hit in a phase names the one program that phase published, and the
+        # receipt's own program id says whether that is the image's body or
+        # the changed one. A pass needs the operation to have executed from
+        # one body from entry to exit, which the single hit records.
+        hit = next((hit for hit in by_phase.get(row['phase'], []) if hit.get('hardware_hit')),
+                   None)
+        row['in_flight_body'] = hit and hit.get('program_id')
+        row['in_flight_body_task'] = hit and hit.get('task_comm')
+        phase_body = next((receipt['program_id'] for receipt in versions.get(row['phase'], [])
+                           if receipt['function'] == row.get('component')), None)
+        row['in_flight_body_matches_phase'] = (
+            None if (hit is None or phase_body is None)
+            else row['in_flight_body'] == phase_body)
+        # The changed version is the left side's, per pair.py; the right
+        # side publishes the image's own body.
+        row['in_flight_body_changed'] = None if hit is None else row['cgroup'] == 'left'
     (out/'observations.json').write_text(json.dumps(result, indent=2)+chr(10))
     with (out/'scoped.csv').open('w', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]))

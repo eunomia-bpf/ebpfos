@@ -202,8 +202,11 @@ static int block(void)
 	step("reader-entering");
 	start = now_ns();
 	got = read(fds[0], &byte, 1);
-	printf("block read %zd byte %d waited_ns %llu\n", got,
-	       got == 1 ? byte : -1, now_ns() - start);
+	/* Entry and exit on the guest's own monotonic clock: a read outstanding
+	 * across the publication is then an interval in the record, and the
+	 * body that served it is the witness's answer for that interval. */
+	printf("block read %zd byte %d waited_ns %llu entered_ns %llu returned_ns %llu\n",
+	       got, got == 1 ? byte : -1, now_ns() - start, start, now_ns());
 	fflush(stdout);
 	waitpid(writer, &status, 0);
 	close(fds[0]);
@@ -465,9 +468,13 @@ static int defer(const char *path, unsigned seconds)
 	}
 	start = now_ns();
 	got = syscall(__NR_io_getevents, context, 0L, 1L, &event, &none);
-	printf("defer events %ld res %lld res2 %lld waited_ns %llu\n",
+	/* The absolute instants ride on the same clock the loader stamps its
+	 * publication with, so an item queued before the switch and completing
+	 * after it is an ordering inside the record, not an inference. */
+	printf("defer events %ld res %lld res2 %lld waited_ns %llu started_ns %llu completed_ns %llu\n",
 	       got, got > 0 ? (long long)event.res : -1LL,
-	       got > 0 ? (long long)event.res2 : -1LL, now_ns() - start);
+	       got > 0 ? (long long)event.res2 : -1LL, now_ns() - start,
+	       start, now_ns());
 	fflush(stdout);
 	close(fd);
 	return got > 0 ? 0 : 3;
