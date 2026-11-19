@@ -97,10 +97,21 @@ def census_tiers(census):
     verified and everything else -- refused, over budget, or never reached --
     loads trusted, which needs no verdict of its own.
     """
-    if not census or not (Path(census)/'entries.csv').is_file():
+    if not census:
         return {}
-    return {(row['object'], row['program']): 'verified' if row['status'] == 'verified' else 'trusted'
-            for row in table(Path(census)/'entries.csv')}
+    if (Path(census)/'entries.csv').is_file():
+        return {(row['object'], row['program']): 'verified' if row['status'] == 'verified' else 'trusted'
+                for row in table(Path(census)/'entries.csv')}
+    if Path(census).is_file():
+        # The exporter's manifest: one entry per admitted body with the tier it
+        # was admitted at. A rung linked from trusted bodies has no census of
+        # its own, and its own record is enough -- naming `trusted` there asks
+        # the loader for the trusted path, which runs no verifier at all.
+        # Keyed by program name: the manifest's `object` is a path in the
+        # export, not the plan's object name.
+        return {(None, row['function']): row['tier']
+                for row in json.loads(Path(census).read_text()) if row.get('tier')}
+    return {}
 
 
 def batches(tree, census=None):
@@ -137,7 +148,8 @@ def batches(tree, census=None):
             if fields[2] in native or fields[0] in retired:
                 continue
             if tiers:
-                fields[3] = tiers.get((fields[0], fields[1]), 'trusted')
+                fields[3] = (tiers.get((fields[0], fields[1]))
+                             or tiers.get((None, fields[1])) or 'trusted')
                 line = '\t'.join(fields)
             lines.append(line)
         files = {}

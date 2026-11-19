@@ -599,10 +599,11 @@ boot: aot $(IN)/measurement.json
 	  $(if $(RUNG),--rung $(RUNG),) --out experiments/measure \
 	  --raw $(RAW)/measure-$$(date -u +%Y%m%dT%H%M%SZ)
 
-# CENSUS=<dir>: the census whose verdicts the live plan names, so no live
-# guest re-runs a verification the census already answered.  Unset, the plan
-# says `auto` and every guest pays for the verifier (cont.md, 2026-11-19).
-CENSUS ?=
+# CENSUS=<dir or manifest>: the verdict record the live plan names, so no live
+# guest re-runs a verification that record already answered. It defaults to the
+# tree's own export manifest, whose per-body tier is the rung's own record; an
+# `auto` plan would make every guest pay for the verifier (cont.md, 2026-11-19).
+CENSUS ?= $(IN)/export/manifest.json
 
 # The live transaction (docs/measurement.md, number 5): every entry of the image published
 # through the component entry points while a workload runs, then restored, on the Native

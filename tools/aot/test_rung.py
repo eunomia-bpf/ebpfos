@@ -603,6 +603,16 @@ def test_a_live_plan_names_the_census_verdict_instead_of_asking_again(tmp_path):
     # Without a census the plan keeps the export's own `auto`, so an
     # existing invocation's meaning does not change under it.
     assert {line.split('\t')[3] for _, lines, _ in live_transaction.batches(tree) for line in lines} == {'auto'}
+    # A rung linked from trusted bodies has no census: its own export
+    # manifest is the record of what was admitted at which tier, so the plan
+    # names that. Keyed by program, since the manifest's `object` is a path.
+    manifest = tmp_path/'manifest.json'
+    manifest.write_text(json.dumps([dict(function='verified_one', tier='verified'),
+                                    dict(function='refused_one', tier='trusted')]))
+    from_manifest = {line.split('\t')[0]: line.split('\t')[3]
+                     for _, lines, _ in live_transaction.batches(tree, manifest) for line in lines}
+    assert from_manifest == {'object-0_1.o': 'verified', 'object-0_2.o': 'trusted',
+                             'object-0_3.o': 'trusted'}
 
 
 def test_a_rung_live_target_passes_the_census_it_was_given(tmp_path):
