@@ -1,14 +1,26 @@
 """Focused L6 rule decisions and real NET_RX callbacks; no image-wide claim."""
+import argparse
 import csv
 import gzip
 import io
 import json
-import os
 from pathlib import Path
 import subprocess
 
 import pytest
-from tools.kvm_guest import guest
+from tools.kvm_guest import case_arguments, guest
+
+
+def options(request):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--inputs', type=Path)
+    parser.add_argument('--held', action='store_true')
+    parser.add_argument('--tracing', action='store_true')
+    parser.add_argument('--workers', action='store_true')
+    parser.add_argument('--composites', action='store_true')
+    parser.add_argument('--data-baseline', action='store_true')
+    parser.add_argument('--route', choices=('stock', 'current', 'plt'))
+    return parser.parse_args(case_arguments(request.config.getoption('--guest-config'), __file__) or [])
 
 
 @pytest.mark.guest
@@ -32,9 +44,9 @@ def test_process_scope_program(request, tmp_path):
 
 @pytest.mark.guest
 def test_kernel_rule_decisions(request, tmp_path):
-    supplied = os.environ.get('EBPFOS_KERNEL_RULE_INPUTS')
+    supplied = options(request).inputs
     if not supplied:
-        pytest.skip('set EBPFOS_KERNEL_RULE_INPUTS to prepared L6 inputs')
+        pytest.skip('add prepared L6 inputs to --guest-config for this test file')
     inputs = Path(supplied)
     image = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')
@@ -127,9 +139,9 @@ exit "$rc"
 @pytest.mark.guest
 def test_shared_pointer_operation_consistency(request, tmp_path):
     """A shared object must honor both independently selected task decisions."""
-    supplied = os.environ.get('EBPFOS_KERNEL_RULE_INPUTS')
+    supplied = options(request).inputs
     if not supplied:
-        pytest.skip('set EBPFOS_KERNEL_RULE_INPUTS to prepared L6 inputs')
+        pytest.skip('add prepared L6 inputs to --guest-config for this test file')
     inputs = Path(supplied)
     output = request.config.getoption('--guest-results')
     image = request.config.getoption('--kernel-image')
@@ -170,17 +182,18 @@ exit "$rc"
 @pytest.mark.guest
 def test_task_entry_versions(request, tmp_path):
     """Four thread decisions, resume boundaries, and default non-task calls."""
-    supplied = os.environ.get('EBPFOS_KERNEL_RULE_INPUTS')
+    args = options(request)
+    supplied = args.inputs
     if not supplied:
-        pytest.skip('set EBPFOS_KERNEL_RULE_INPUTS to the prepared rule inputs')
+        pytest.skip('add prepared rule inputs to --guest-config for this test file')
     inputs = Path(supplied)
     image = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')
     assert image and output
-    held = os.environ.get('EBPFOS_PLT_HELD') == '1'
-    tracing = os.environ.get('EBPFOS_PLT_TRACING') == '1'
-    workers = os.environ.get('EBPFOS_PLT_WORKERS') == '1'
-    composites = os.environ.get('EBPFOS_PLT_COMPOSITES') == '1'
+    held = args.held
+    tracing = args.tracing
+    workers = args.workers
+    composites = args.composites
     names = ('controller', 'fixture.ko', 'body-hold.o', 'body-18.o') if held else (
         'controller', 'fixture.ko', 'body-101.o', 'body-201.o')
     if tracing:
@@ -218,7 +231,7 @@ exit "$rc"
     if workers:
         launch = launch.replace('L6_PLT_POC=1', 'L6_PLT_WORKERS=1')
     if composites:
-        launch = launch.replace('L6_PLT_POC=1', 'L6_PLT_COMPOSITES=1'+(' L6_PLT_DATA_BASELINE=1' if os.environ.get('EBPFOS_PLT_DATA_BASELINE') else ''))
+        launch = launch.replace('L6_PLT_POC=1', 'L6_PLT_COMPOSITES=1'+(' L6_PLT_DATA_BASELINE=1' if args.data_baseline else ''))
     guest(tmp_path, output, image, files, launch, 'task-entries', memory_mib=2048,
           timeout_seconds=1200, retire_staging=True, cpus=5 if held else 4,
           extra_qemu_args=('-cpu', 'host,pcid=off,la57=off'), kernel_args='pti=off')
@@ -237,7 +250,7 @@ exit "$rc"
         assert len(threads) == len({row['tid'] for row in threads}) == 4
         assert all(row['strict_pairs'] == '1000000' and int(row['load_pairs']) > 0
                    and row['wrong'] == '0' for row in threads)
-        if not os.environ.get('EBPFOS_PLT_DATA_BASELINE'):
+        if not args.data_baseline:
             data_changes = [row for row in rows if row['operation'] not in ('new_body','restore_composite')]
             assert all(row['first_reused'] == row['second_reused'] == '1' for row in data_changes)
             new_body = next(row for row in rows if row['operation'] == 'new_body')
@@ -297,9 +310,9 @@ exit "$rc"
 @pytest.mark.guest
 def test_task_entry_no_rule_cost(request, tmp_path):
     """The same no-rule syscall, fork and function controls on all three kernels."""
-    supplied = os.environ.get('EBPFOS_KERNEL_RULE_INPUTS')
+    supplied = options(request).inputs
     if not supplied:
-        pytest.skip('set EBPFOS_KERNEL_RULE_INPUTS to the prepared cost inputs')
+        pytest.skip('add prepared cost inputs to --guest-config for this test file')
     inputs = Path(supplied)
     image = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')
@@ -356,11 +369,12 @@ exit "$rc"
 @pytest.mark.guest
 def test_task_entry_dispatch_cost(request, tmp_path):
     """Same-body direct controls isolate task dispatch at 2/4/16 versions."""
-    supplied = os.environ.get('EBPFOS_KERNEL_RULE_INPUTS')
+    args = options(request)
+    supplied = args.inputs
     if not supplied:
-        pytest.skip('set EBPFOS_KERNEL_RULE_INPUTS to prepared dispatch inputs')
+        pytest.skip('add prepared dispatch inputs to --guest-config for this test file')
     inputs = Path(supplied)
-    route = os.environ.get('EBPFOS_PLT_ROUTE')
+    route = args.route
     assert route in ('stock', 'current', 'plt')
     output = request.config.getoption('--guest-results')
     image = request.config.getoption('--kernel-image')

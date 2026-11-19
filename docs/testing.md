@@ -39,6 +39,8 @@ The source check also accepts `--module`, `--callback` and
 `--expect-trusted-callx 0|1`. The canary check also accepts `--btf`, `--linker`,
 `--file-inputs` and `--global-bundle`. Inputs and image builds remain separate;
 configuration parsing does not prepare or build them.
+The kernel-rule test-file entry accepts `--inputs`, `--held`, `--tracing`,
+`--workers`, `--composites`, `--data-baseline` and `--route stock|current|plt`.
 
 
 
