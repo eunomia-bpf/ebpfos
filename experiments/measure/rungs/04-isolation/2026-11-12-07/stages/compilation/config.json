@@ -1,6 +1,6 @@
 {
   "staged": true,
-  "measurement_rung": "01-minimal",
+  "measurement_rung": "04-isolation",
   "definitions": [
     "/workspaces/store/trees/edit-loop-native/inputs/inventory/0/functions.tsv",
     "/workspaces/store/trees/edit-loop-native/inputs/inventory/1/functions.tsv",

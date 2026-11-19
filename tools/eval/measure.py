@@ -1259,6 +1259,14 @@ def republish_measurement(source, output, *, rung=None):
         shutil.copy2(page, target.with_name(target.stem+suffix))
     (target.with_suffix('')/'config.json').write_text(
         json.dumps(dict(config, measurement_rung=rung), indent=2)+'\n')
+    # A stage copy keeps the label its own attempt carried, which after a
+    # correction names the wrong configuration: republishing four misfiled
+    # attempts into 04-isolation left eight stage configs saying 01-minimal.
+    # The attempt's label decides, so its stage copies follow it.
+    for stage_config in sorted(target.with_suffix('').glob('stages/*/config.json')):
+        stage = json.loads(stage_config.read_text())
+        if stage.get('measurement_rung') != rung:
+            stage_config.write_text(json.dumps(dict(stage, measurement_rung=rung), indent=2)+'\n')
     counts = {row['metric']: row['value'] for row in saved_rows
               if row['record'] == 'summary' and not row.get('cause')}
     row = dict(run=target.stem, status=receipt['status'], **counts,

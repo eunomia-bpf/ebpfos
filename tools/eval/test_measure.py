@@ -1294,6 +1294,14 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
             saved = json.loads((report/'config.json').read_text())
             (report/'config.json').write_text(json.dumps(dict(saved, tree=str(tree),
                                                              measurement_rung='01-minimal')))
+            # A corrected attempt's stage copies carry its label too:
+            # 5809ecf0c5 left eight stage configs saying 01-minimal inside four
+            # 04-isolation attempts, so a reader could take a stage for the
+            # wrong rung.
+            (report/'stages/verification').mkdir(parents=True, exist_ok=True)
+            (report/'stages/verification/config.json').write_text(
+                json.dumps(dict(saved, measurement_rung='01-minimal')))
+            (report/'stages/verification/result.json').write_text(json.dumps(dict(status='passed')))
             for flags in ([], ['--rung', '01-minimal']):
                 with patch.object(measure, 'measure', return_value=0) as execution:
                     self.assertEqual(measure.measurement_main([
@@ -1316,6 +1324,12 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
             self.assertEqual(list(csv.DictReader(published.with_suffix('.csv').open())), original)
             self.assertEqual(json.loads((published/'config.json').read_text())['measurement_rung'], '04-isolation')
             self.assertEqual(json.loads((report/'config.json').read_text())['measurement_rung'], '01-minimal')
+            self.assertEqual(
+                json.loads((published/'stages/verification/config.json').read_text())['measurement_rung'],
+                '04-isolation')
+            self.assertEqual(
+                json.loads((report/'stages/verification/config.json').read_text())['measurement_rung'],
+                '01-minimal')
             self.assertEqual(len(list(csv.DictReader((published.parent/'runs.csv').open()))), 1)
             self.assertFalse((corrected/'rungs/01-minimal').exists())
             # A different current tree must not silently relabel old rows.
