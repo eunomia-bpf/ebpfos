@@ -63,6 +63,11 @@ Section-metadata entries select `--symbol-export-driver`, `--export-driver`,
 separate compiler/driver roles and existing fallback order. Optional Native
 dispatcher inputs use `--dispatcher-control` and `--native-object`;
 relocation controls accept `--kernel-config` and `--objtool`.
+KOperation binding entries use `--codegen`, `--export-driver`,
+`--census-compiler`, `--pahole`, optional `--target-btf`, `--count-control`
+and `--prepare-only`. The count-control value `barrier` selects the same
+fixture as before. The host current-source compilation control also accepts
+`--pahole`, retaining its canonical encoder or `/usr/bin/pahole` fallback.
 Component native/source/version/table/cgroup/epoch controls and the host epoch
 fixture read `--inputs` from that entry. Native/source/version controls also
 read comma-separated `--modes`, defaulting to `oracle,objects` as before.

@@ -60,6 +60,7 @@ repository's environment cleanup has finished.
 | Section-metadata fixture tools, shared pool preparation and its two launchers | 8 → 0 (`SECTION_*`, `WK_*`, `RT_*`) | 45 → 0 | The same guest config supplies separate compiler/driver roles and pahole; shared preparation receives explicit arguments and keeps its existing fallback |
 | Obsolete test-tools header staging, startup/forwarding and its launchers | 1 → 0 (`EBPFOS_TEST_TOOLS`) | 8 → 2 | The two header consumers use the UAPI beside the selected shared libbpf; remove 19 unused imports and the dead directory selector/forwarding while preserving unrelated environment values |
 | Legacy module-storage constant-result launcher handoff | 2 → 0 (one input already migrated above; shared pahole selection remains elsewhere) | 1 → 0 | Repair the missed caller with the same guest config; selected values, target and image stay the same |
+| KOperation binding tool/mode settings and the remaining host/guest encoder selection | 6 → 0 (`WK_*`, `KOP_*`, `RT_*`; overlaps with earlier groups) | 8 → 0 | Both make callers write guest config; preparation/count mode remain make arguments; the host encoder default moves from startup environment into its existing test-helper module |
 
 The L8 and L8b extractors and the six measurement definitions are unchanged.
 This migration changes neither the frozen kernel/compiler nor their compiled

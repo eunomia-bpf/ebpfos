@@ -14,6 +14,7 @@ from tests.toolchain import libbpf
 from tools.aot.bind_koperations import relocate
 from tools.aot.elf import ELF
 from runtime.link.pipeline import PipelineBug
+from tools.kvm_guest import case_option
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -36,14 +37,15 @@ def emit_calls(folder, mode, target_btf=None):
 
 @pytest.mark.guest
 def test_rebound_operation_exports_and_executes(request, tmp_path, *, target_btf=None):
-    compiler = os.environ.get('WK_NATIVE_SEQUENCE_CODEGEN')
-    exporter = os.environ.get('KOP_BINDING_EXPORT_DRIVER')
+    compiler = case_option(request, '--codegen')
+    exporter = case_option(request, '--export-driver')
     if not compiler or not exporter:
-        pytest.skip('set WK_NATIVE_SEQUENCE_CODEGEN and KOP_BINDING_EXPORT_DRIVER')
+        pytest.skip('provide --codegen and --export-driver in --guest-config')
     from tools.aot.link import link
     kernel = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')/'compiler-operation-bindings'
     output.mkdir(parents=True, exist_ok=True)
+    target_btf = target_btf or case_option(request, '--target-btf', type=Path)
     if not target_btf:
         from tools.kvm_guest import guest
         guest(tmp_path/'image-guest',output/'image',kernel,{},
@@ -51,7 +53,7 @@ def test_rebound_operation_exports_and_executes(request, tmp_path, *, target_btf
               memory_mib=2048,timeout_seconds=180,retire_staging=True)
         target_btf = tmp_path/'guest.btf'
         target_btf.write_bytes(gzip.decompress((output/'image/run/vmlinux.btf.gz').read_bytes()))
-    barrier = os.environ.get('KOP_PURE_COUNT_CONTROL') == 'barrier'
+    barrier = case_option(request, '--count-control') == 'barrier'
     original = emit_calls(tmp_path, 'guest-root-barrier' if barrier else 'guest-root', target_btf)
     (output/'declared-register-contract.btf').write_bytes((tmp_path/'load.bc.btf').read_bytes())
     (output/'source-contract.ll').write_bytes((tmp_path/'load.bc').read_bytes())
@@ -120,7 +122,7 @@ def test_rebound_operation_exports_and_executes(request, tmp_path, *, target_btf
     native_source.write_text((tmp_path/'calls.c').read_text()+(provider/'calls.c').read_text())
     subprocess.run(['clang-18','-O2','-g','-ffunction-sections','-c',
                     native_source,'-o',native],check=True)
-    subprocess.run([os.environ.get('RT_NATIVE_PAHOLE','pahole'),'-J',native],check=True)
+    subprocess.run([case_option(request, '--pahole', default='pahole'),'-J',native],check=True)
     ids = tmp_path/'ids'
     subprocess.run(['clang-18','-O2','-I'+str(ROOT/'kernel/tools/lib'),
                     '-I'+str(ROOT/'kernel/tools/include/uapi'),ROOT/'tools/aot/koperation_ids.c',
@@ -129,7 +131,7 @@ def test_rebound_operation_exports_and_executes(request, tmp_path, *, target_btf
     bindings = {int(r['old_id']):{k:int(v) for k,v in r.items()}
                 for r in csv.DictReader(io.StringIO(table))}
     assert bindings[32000]['new_id'] and bindings[32000]['new_id'] != 32000
-    census = os.environ.get('KOP_BINDING_CENSUS_UNIT') or toolchain.path('test-aot-census_unit')
+    census = case_option(request, '--census-compiler') or toolchain.path('test-aot-census_unit')
     source = tmp_path/'source.bc'
     (tmp_path/'load.bc').rename(source)
     subprocess.run([census,'--type-btf',target_btf,'--imports',providers,native_symbols,
@@ -153,7 +155,7 @@ def test_rebound_operation_exports_and_executes(request, tmp_path, *, target_btf
     assert len(resolved) == 2
     (output/'preparation-bindings.csv').write_bytes(
         (tmp_path/'target-bindings/koperation-bindings.csv').read_bytes())
-    if os.environ.get('KOP_BINDING_PREPARE_ONLY'):
+    if case_option(request, '--prepare-only', flag=True):
         return
     from runtime.tests.test_section_metadata_kvm import export_fixture, execute_pair
     bound = Path(json.loads((inputs/'entries.json').read_text())[0]['object'])
