@@ -1259,13 +1259,13 @@ def main():
     p.add_argument('--duration', type=int, default=60)
     p.add_argument('--read-ahead-kb', type=int,
                    help='existing device readahead control, applied before files open')
-    p.add_argument('action', nargs='?', choices=('prepare', 'prepare-switches', 'switch-discover', 'switch-component', 'switch-operations', 'switch-prepare', 'switch-run', 'file-switch-observer', 'file-switch-prepare', 'file-switch-run', 'measure', 'witness', 'summarize'), default='measure')
+    p.add_argument('action', nargs='?', choices=('prepare', 'prepare-switches', 'switch-discover', 'switch-component', 'switch-operations', 'switch-prepare', 'switch-run', 'switch-observer', 'file-switch-observer', 'file-switch-prepare', 'file-switch-run', 'measure', 'witness', 'summarize'), default='measure')
     a = p.parse_args()
-    if a.action == 'file-switch-observer':
+    if a.action in ('file-switch-observer', 'switch-observer'):
         from runtime.native.native_build import observer_module
         module = observer_module(a.tree/'build', a.tree/'kernel', a.tree/'runtime-observer',
             pahole=ROOT/'scripts/pahole-globals.sh', fixture=ROOT/'runtime/tests/handle_binding_fixture.c',
-            prepare=False, cflags=('-DHANDLE_FILE_ONLY',))
+            prepare=False, cflags=('-DHANDLE_FILE_ONLY',) if a.action == 'file-switch-observer' else ())
         print(json.dumps(dict(observer=str(module), image_build=False)))
         return
     if a.action in ('file-switch-prepare', 'file-switch-run'):
