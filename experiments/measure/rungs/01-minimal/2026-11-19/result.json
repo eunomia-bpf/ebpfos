@@ -53,11 +53,11 @@
     },
     "observed_at": "2026-11-19T12:01:52.480944+00:00",
     "copied_at": null,
-    "scope": "configuration-time source record; image producer unestablished. The tree writes this one shared file each time it prepares a configuration, so file time alone does not bind it to this attempt; it is 0.24 s older than the attempt's first raw file, which is ordering, not identity. Its `kernel` value equals the gitlink recorded in `repository.commit` and at HEAD (`7538567c23`), which is consistency between the record and the commits, not a second observation witness. Only the attempt's own retained command or job receipt could establish a different execution checkout, and this attempt wrote none. This observed_at is the later review of the shared file; its mtime is stored separately and is not an observation timestamp. The exact earlier copy time was not recorded.",
+    "scope": "configuration-time source record; image producer unestablished. The tree writes this one shared file each time it prepares a configuration, so file time alone does not bind it to this attempt; it is 0.24 s older than the attempt's first raw file, which is ordering, not identity. Its `kernel` value equals the gitlink recorded in `repository.commit` and at HEAD (`7538567c23`), which is consistency between the record and the commits, not a second observation witness. Only the attempt's own retained command or job receipt could establish a different execution checkout, and none of its 5,380 command and receipt files carries a checkout identifier. This observed_at is the later review of the shared file; its mtime is stored separately and is not an observation timestamp. The exact earlier copy time was not recorded.",
     "source_file": {
       "bytes": 195,
       "mtime_ns": 1795067548265474294
     }
   },
-  "execution_checkout": "unrecorded: this attempt wrote no command or job receipt of its own, so nothing local names the checkout that ran it; source_state_observation holds the configuration-time record only"
+  "execution_checkout": "unrecorded: the attempt's 5,380 command and receipt files carry no checkout identifier, so nothing local names the checkout that ran it; source_state_observation holds the configuration-time record only"
 }
