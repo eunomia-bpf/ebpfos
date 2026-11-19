@@ -8594,7 +8594,9 @@ So **2,399 definitions are refused for where they access memory**
 (`memory_bounds` 1,329 + `offset_bounds` 1,070), with sentences naming the
 access and its width, and no definition in the corpus carries both a rejected
 and a verified entry (0 of 31,750 functions), so a rejection is that
-definition's verdict and not a duplicate row.
+definition's verdict and not a duplicate row. The sum is a sum of disjoint
+sets, not of overlapping counts: the two classes share **0** functions and
+their union is the same 2,399.
 
 **Why the count belongs to the case study's question.** Both facts had to hold
 for it to: the proof must have run, and the branch that admits an
