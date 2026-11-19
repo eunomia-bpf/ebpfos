@@ -117,6 +117,7 @@ def test_make_build_roots_share_the_tree_and_honor_environment_overrides(tmp_pat
         'record-held-lease'], cwd=ROOT, text=True)
     assert claims_lease(positive)
     _component_tool_arguments(tmp_path, monkeypatch, recorder)
+    _encoder_arguments(tmp_path, monkeypatch)
 
 
 def _component_tool_arguments(root, monkeypatch, recorder):
@@ -164,6 +165,72 @@ def _component_tool_arguments(root, monkeypatch, recorder):
     command, options = commands[-1]
     assert command[-2:] == ['--kernel-source', str(selected)]
     assert 'env' not in options
+
+
+def _encoder_arguments(root, monkeypatch):
+    import importlib
+    import json
+    import shlex
+    import sys
+    from types import SimpleNamespace
+    from unittest.mock import patch
+    import pytest
+    from tools.aot import build
+
+    selected = root/'selected encoder'
+    work, inputs = root/'record-only-work', root/'encoder-records'
+    work.mkdir()
+    config = work/'.config'
+    config.write_text('CONFIG_LTO_CLANG_FULL=y\n')
+    arguments = ['build', '--kernel-source', str(root/'source-path'), '--work', str(work),
+                 '--inputs', str(inputs), '--config', str(config), '--pahole-binary', str(selected)]
+    with patch.object(sys, 'argv', arguments), patch.object(build, 'build', return_value={}) as launch:
+        build.main()
+    assert launch.call_args.kwargs['pahole_binary'] == selected
+
+    class MakeReached(Exception):
+        pass
+    with monkeypatch.context() as isolated:
+        isolated.setenv('PAHOLE_BINARY', 'legacy-encoder')
+        for explicit in (None, selected):
+            with patch.object(build.toolchain, 'install'), \
+                 patch.object(build, 'compiler_flags', return_value='record-only'), \
+                 patch.object(build, '_link_mode', return_value='native'), \
+                 patch.object(build, '_link_tools') as dependencies, \
+                 patch.object(build.subprocess, 'run', side_effect=MakeReached) as make, \
+                 pytest.raises(MakeReached):
+                build._build(root/'source-path', work, inputs, config,
+                             pahole_binary=explicit, native_only=True)
+            chosen = str(explicit) if explicit else 'legacy-encoder'
+            assert make.call_args.kwargs['env']['PAHOLE_BINARY'] == chosen
+            assert chosen in [str(path) for path in dependencies.call_args.args[1]]
+            assert 'bzImage' in make.call_args.args[0]
+        bisect = importlib.import_module('experiments.edit-loop.boot_bisect')
+        with patch.object(bisect.subprocess, 'run', return_value=SimpleNamespace(returncode=7)) as run:
+            assert bisect.link(root/'tree-path', [], root/'bisect-records') == 7
+        command = run.call_args.args[0]
+        assert command[command.index('--pahole-binary')+1] == str(root/'tree-path/pahole')
+        assert 'env' not in run.call_args.kwargs
+
+        storage = importlib.import_module('experiments.v-linking.l9.module-storage.prepare')
+        out = root/'storage-records'
+        out.mkdir()
+        (out/'producer.json').write_text(json.dumps(dict(state=dict(encoder=str(selected)),
+            sdk=dict(work=str(work), products=str(inputs)))))
+        with patch.object(sys, 'argv', ['prepare', '--tree', str(root/'tree-path'),
+                                      '--out', str(out), '--check-only']), \
+             patch.object(storage.toolchain, 'path', return_value=root/'sdk/libbpf.a'), \
+             patch.object(storage, 'run') as controller, patch.object(storage, 'check', return_value=0):
+            assert storage.main() == 0
+        assert controller.call_args.args[1] == 'controller'
+        assert os.environ['PAHOLE_BINARY'] == 'legacy-encoder'
+
+    command = subprocess.check_output(['make', '-n', '-f', ROOT/'tools/aot/tree.mk',
+        'T='+str(root/'tree-path'), '-o', 'sync', '-o', str(root/'tree-path/pahole'), 'native'],
+        cwd=ROOT, text=True)
+    arguments = shlex.split(command)
+    assert arguments[arguments.index('--pahole-binary')+1] == str(root/'tree-path/pahole')
+    assert not any(argument.startswith('PAHOLE_BINARY=') for argument in arguments)
 
 
 if __name__ == '__main__':

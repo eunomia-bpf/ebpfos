@@ -46,8 +46,9 @@ def link(tree, rows, out, jobs=16):
         return subprocess.run(
             [sys.executable, '-m', 'tools.aot.build', '--kernel-source', str(tree/'kernel'), '--work', str(tree/'build'),
              '--inputs', str(tree/'inputs'), '--config', str(tree/'kernel.config'), '--manifest', str(manifest),
-             '--pahole', 'scripts/pahole-globals.sh', '--link-only', '--jobs', str(jobs)],
-            cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, env=dict(os.environ, PAHOLE_BINARY=str(tree/'pahole'))).returncode
+             '--pahole', 'scripts/pahole-globals.sh', '--pahole-binary', str(tree/'pahole'),
+             '--link-only', '--jobs', str(jobs)],
+            cwd=ROOT, stdout=log, stderr=subprocess.STDOUT).returncode
 
 
 def boot(tree, out):

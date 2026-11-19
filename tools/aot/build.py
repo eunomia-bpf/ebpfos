@@ -217,7 +217,8 @@ def build(source, work, inputs, config, **options):
 
 
 def _build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=False,
-          function_pass=None, pahole=None, native_ir=None, native_only=False, objects=()):
+          function_pass=None, pahole=None, pahole_binary=None, native_ir=None,
+          native_only=False, objects=()):
     source, work, inputs = (Path(p).resolve() for p in (source, work, inputs))
     work.mkdir(parents=True, exist_ok=True)
     inputs.mkdir(parents=True, exist_ok=True)
@@ -253,6 +254,10 @@ def _build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fal
                KBUILD_BUILD_TIMESTAMP='1970-01-01 00:00:00 +0000',
                KBUILD_BUILD_USER='ebpfos', KBUILD_BUILD_HOST='ebpfos', KBUILD_BUILD_VERSION='1',
                EBPFOS_NATIVE_SOURCE_TREE=str(source), EBPFOS_NATIVE_BUILD_TREE=str(work))
+    # Kbuild still invokes the existing pahole wrapper. Keep its environment
+    # protocol local to this child; command callers select the input explicitly.
+    if pahole_binary is not None:
+        env['PAHOLE_BINARY'] = str(Path(pahole_binary).resolve())
     if objects:
         # A focused compile uses exactly the same configuration, LLVM and
         # frontend/pass recipe as the next Native build. No link or installed
@@ -273,7 +278,7 @@ def _build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fal
         if mode not in ('native', 'aot'):
             _relink(work)
         _link_tools(work, [capture['lto_pass'], ROOT/'tools/aot/ld.py',
-                           os.environ.get('PAHOLE_BINARY', ''), original_pahole,
+                           env.get('PAHOLE_BINARY', ''), original_pahole,
                            pahole, inputs/'complete-global-vars'], native if mode == 'aot' else None)
         native_make = [*make, 'LD='+str(ROOT/'tools/aot/ld.py'), 'bzImage', 'vmlinux']
         outputs = [work/'vmlinux.o', work/'vmlinux', work/'arch/x86/boot/bzImage']
@@ -412,6 +417,8 @@ def main():
     parser.add_argument('--function-pass', type=Path,
                         help='reuse the native build\'s pass path and avoid changing its compiler flags')
     parser.add_argument('--pahole', type=Path, help='BTF encoder from the source-image recipe')
+    parser.add_argument('--pahole-binary', type=Path,
+                        help='encoder executable selected for the existing pahole wrapper')
     parser.add_argument('--native-ir', type=Path,
                         help='retain the full-LTO optimized source used for the native machine code')
     parser.add_argument('--native-only', action='store_true',
@@ -422,6 +429,7 @@ def main():
     print(json.dumps(build(args.kernel_source, args.work, args.inputs, args.config,
                            jobs=args.jobs, manifest=args.manifest, link_only=args.link_only,
                            function_pass=args.function_pass, pahole=args.pahole,
+                           pahole_binary=args.pahole_binary,
                            native_ir=args.native_ir, native_only=args.native_only,
                            objects=args.object)))
 

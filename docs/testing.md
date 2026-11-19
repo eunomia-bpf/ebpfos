@@ -147,6 +147,15 @@ build-entry script retains its historical interface. The build-script host
 control records the real shell adapter's arguments and intercepts the runtime
 caller before any compiler executes.
 
+The tree and retained-prefix link command pass their encoder executable as
+`tools.aot.build --pahole-binary PATH`. That command forwards it through the
+existing child-only `PAHOLE_BINARY` protocol used by `pahole-globals.sh`;
+legacy direct callers of the wrapper retain that protocol. The module-storage
+preparation scopes the same selection to its Kbuild children. The build-script
+host control intercepts tool installation and Make, checks the real command
+entry and native recipe dry-run, and confirms that retained-input checks
+leave the caller's encoder environment alone. It does not build or boot.
+
 The retained argument/result and callback fixture interfaces are in
 [runtime/tests/test_readonly_result_kvm.py](../runtime/tests/test_readonly_result_kvm.py)
 and [runtime/tests/test_unused_arguments_kvm.py](../runtime/tests/test_unused_arguments_kvm.py).
