@@ -91,9 +91,7 @@ def main():
 
     with tempfile.TemporaryDirectory(prefix='live-projected-', dir='/var/tmp') as directory:
         scratch = Path(directory)
-        os.environ.update(TMPDIR=str(scratch), EBPFOS_TEST_TOOLS=str(scratch/'tools'),
-                          EBPFOS_SOURCE_CACHE=str(scratch/'cache'))
-        os.environ.pop('EBPFOS_LIVEAOT_CONFIG', None)
+        os.environ.update(TMPDIR=str(scratch), EBPFOS_TEST_TOOLS=str(scratch/'tools'))
         fixture = scratch/'module'
         fixture.mkdir()
         shutil.copyfile(ROOT/'runtime/tests/entry_link_fixture.c', fixture/'entry_link_fixture.c')
@@ -185,9 +183,12 @@ def main():
               ('image_link.c', 'entry_bpf.c', 'kernel_rule.c', 'cgroup_rule.c')],
             str(native/'exporter-current/libbpf/libbpf.a'), '-lelf', '-lz', '-lzstd',
             '-lpthread', '-o', str(loader)], heavy=False)
-        os.environ['EBPFOS_LIVEAOT_INPUTS'] = str(inputs)
+        guest_config = raw/'guest-config.json'
+        guest_config.write_text(json.dumps({'runtime/tests/test_aot_live_kvm.py':
+            ['--inputs', str(inputs)]}, indent=2)+'\n')
         run_step(raw, 'kvm', [sys.executable, '-m', 'pytest', '-q', '--guest',
             '--basetemp='+str(scratch/'test'), '--guest-results='+str(raw/'kvm'),
+            '--guest-config='+str(guest_config),
             'runtime/tests/test_aot_live_kvm.py::test_source_live_replace[aot-entry]'],
             minimum_memory=12)
 

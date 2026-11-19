@@ -217,9 +217,8 @@ def full(inputs, raw, scratch):
         '--output', str(compiled), '--cache', str(scratch/'cache'), '--jobs', '6']
     for source in sources:
         argv += ['--source', source]
-    # Reuse available unit-cache records without growing node scratch.
-    run_step(raw, 'full-source', argv, resume=True, minimum_memory=12,
-        env=dict(os.environ, EBPFOS_WK_CACHE_POLICY='read-only'))
+    # The command above selects its cache with the explicit --cache argument.
+    run_step(raw, 'full-source', argv, resume=True, minimum_memory=12)
     catalog = inputs/'full-catalog/catalog.json'
     argv = [sys.executable, 'tools/rt.py', 'components', 'discover',
         '--ir', sources[0], '--image', str(inputs/'native.vmlinux'),

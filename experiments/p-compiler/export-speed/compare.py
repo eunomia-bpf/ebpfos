@@ -6,7 +6,6 @@ import gzip
 import io
 from itertools import zip_longest
 import json
-import os
 import re
 from pathlib import Path
 import subprocess
@@ -21,13 +20,12 @@ sys.path.insert(0, str(ROOT))
 
 def measure(command, folder):
     folder.mkdir(parents=True, exist_ok=False)
-    environment = dict(os.environ, EBPFOS_SOURCE_CACHE=str(folder/'cache'))
     peak_rss = peak_guests = 0
     started = time.monotonic()
     with (folder/'command.log').open('wb') as log, (folder/'memory.csv').open('w') as memory:
         writer = csv.writer(memory)
         writer.writerow(['seconds','rss_bytes','guests'])
-        with subprocess.Popen(command, cwd=ROOT, env=environment,
+        with subprocess.Popen(command, cwd=ROOT,
                               stdout=log, stderr=subprocess.STDOUT) as process:
             while process.poll() is None:
                 # procps supplies only IDs, resident sizes and executable names.

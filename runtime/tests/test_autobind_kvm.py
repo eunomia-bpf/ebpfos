@@ -1,14 +1,23 @@
 """L9: shared real objects, automatic selection, deferred origin and rollback."""
+import argparse
 import csv
 import gzip
 import io
 import json
-import os
 from pathlib import Path
 import subprocess
 
 import pytest
-from tools.kvm_guest import guest
+from tools.kvm_guest import case_arguments, guest
+
+
+def options(request):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--inputs', type=Path)
+    parser.add_argument('--qmp')
+    parser.add_argument('--boot-args', default='')
+    return parser.parse_args(case_arguments(request.config.getoption('--guest-config'),
+                                            request.node.nodeid) or [])
 
 
 @pytest.mark.guest
@@ -17,11 +26,10 @@ def test_autobind(request, tmp_path, mode, *, qmp=None, autobind_boot_args=''):
     independent=mode in ('source_scopes','source_work_scopes')
     dispatch=independent or mode=='source_dispatch'
     source_mode=dispatch or mode in ('source_seek','source_callers')
-    supplied = os.environ.get('RT_LINUX_DISPATCH_INPUTS' if dispatch else
-                              'RT_SOURCE_CALLER_INPUTS' if mode=='source_callers' else
-                              'RT_LINUX_EXT4_INPUTS' if source_mode else 'EBPFOS_AUTOBIND_INPUTS')
+    args = options(request)
+    supplied = args.inputs
     if not supplied:
-        pytest.skip('set EBPFOS_AUTOBIND_INPUTS to matched L9 inputs')
+        pytest.skip('add matched L9 inputs to --guest-config for this test mode')
     inputs = Path(supplied)
     if source_mode:
         memory=subprocess.check_output(['free','-g'],text=True)
@@ -62,13 +70,14 @@ exit "$rc"
         for path in (inputs/'image').iterdir():
             if path.is_file():files['image/'+path.name]=path
         launch='echo 1 > /proc/sys/net/core/bpf_jit_kallsyms\n'+launch
+    qmp = qmp or args.qmp
     if qmp:
         extra += ('-qmp', 'unix:' + qmp + ',server=on,wait=off')
     guest(tmp_path, output, image,
           files,
           launch, mode, memory_mib=2048,
           extra_qemu_args=extra,
-          kernel_args='pti=off mitigations=off loglevel=6 ' + autobind_boot_args,
+          kernel_args='pti=off mitigations=off loglevel=6 ' + (autobind_boot_args or args.boot_args),
           timeout_seconds=180, retire_staging=True, require_tsc=False)
 
     def read(name):

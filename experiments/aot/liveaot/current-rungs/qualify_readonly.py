@@ -37,7 +37,6 @@ def main():
         (profile/'types.so').symlink_to(raw/'types.so')
         env = dict(os.environ, PYTHONPATH=str(ROOT), TMPDIR=str(scratch),
                    EBPFOS_TEST_TOOLS=str(scratch/'tools'),
-                   EBPFOS_SOURCE_CACHE=str(scratch/'source-cache'),
                    SECTION_SOURCE_COMPILER=str(profile),
                    WK_NATIVE_CODEGEN=str(compiler/'bpf-codegen'))
         with (raw/'pytest.log').open('wb') as log:
