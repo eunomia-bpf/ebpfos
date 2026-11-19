@@ -1,6 +1,6 @@
-# Component composition (M10) — current state, 2026-11-19 00:04 UTC
+# Component composition (M10) — current state, 2026-11-19 00:15 UTC
 
-Short status beside `analysis.md` (449 KB, appended to and never rewritten).
+Short status beside `analysis.md` (451 KB, appended to and never rewritten).
 Read this first; the long file carries the measurements and their derivations.
 
 ## Where the experiment stands
@@ -62,6 +62,15 @@ Read this first; the long file carries the measurements and their derivations.
   `alloc_pid` is trusted in the image anyway. Which way to close this is the
   operator's call (a rule for typed dereferences on the value-entry path, or a
   variant the verifier tracks more loosely); nothing in `docs/` was edited.
+- **The admitting mechanism is traced, not guessed.** `xas_load` returns
+  `void *` and for a component the verifier marks that return `address_word`
+  (`verifier.c:19246-19251`); `r7 = r0`; the `& 1` value-entry test keeps the
+  mark (`mask_keeps_address`, `:20990-20998`); and a load through
+  `SCALAR_VALUE && address_word` (`:10257-10282`) sets `probe_load` with no
+  range test. So instruction 24 is a fault-handled probe load — this is
+  **Option A** of `docs/design/verifier-scope.md` (approved 2026-10-25), and
+  the tension is that Option A says "kernel-typed pointers" while the rule also
+  accepts a plain scalar carrying the mark.
 
 ## What is open
 
