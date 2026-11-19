@@ -33,6 +33,17 @@ from runtime.measure.host_contention import observe_host, contention_metrics  # 
 from tools.common import write_csv_stream
 
 HERE = Path(__file__).resolve().parent
+
+
+def workload_files(tree, *, prepared=False):
+    """Use one shared set of userspace helpers for pairs and mapped profiles."""
+    if not prepared:
+        subprocess.run(['make', 'MAKEFILES=', '-f', str(HERE/'perf.mk'), 'T='+str(tree),
+                        'JOBS='+str(os.environ.get('JOBS', os.cpu_count() or 1)),
+                        'perf-workload-tools'], cwd=ROOT, check=True)
+    output = tree/'inputs/workloads'
+    return output/'syscall-bench', output/'bench-body', output/'kv-server'
+
 # Iterations per mode: enough that one call is a small part of the whole, few
 # enough that a mode finishes in seconds under the guest's 4 vCPUs.
 # One application workload: the key-value server answers 20,000 requests over a
@@ -138,6 +149,8 @@ def main():
                              'alternates the order so host drift hits both arms')
     parser.add_argument('--summarize-only', action='store_true',
                         help='read retained cycle outputs without compiling or booting')
+    parser.add_argument('--prepared-tools', action='store_true',
+                        help='consume existing shared helpers without invoking their build')
     args = parser.parse_args()
     # Pin this process, which QEMU inherits: both arms then share one CPU set.
     subprocess.run(['taskset', '-cp', args.cpus, str(__import__('os').getpid())], check=True,
@@ -146,15 +159,8 @@ def main():
     raw = tree/'raw/attribution'/args.run
     raw.mkdir(parents=True, exist_ok=True)
     if not args.summarize_only:
-        bench = raw/'syscall-bench'
-        body = raw/'bench-body'
-        subprocess.run(['clang-18', '-static', '-O2', str(HERE/'syscall-bench.c'), '-o', str(bench)], check=True)
-        kv = raw/'kv-server'
-        subprocess.run(['clang-18', '-static', '-O2', '-pthread', str(HERE/'kv-server.c'), '-o', str(kv)],
-                       check=True)
+        bench, body, kv = workload_files(tree, prepared=args.prepared_tools)
         (raw/'fio.job').write_text(FIO_JOB)
-        (raw/'body.c').write_text('int main(void) { return 0; }\n')
-        subprocess.run(['clang-18', '-static', '-O2', str(raw/'body.c'), '-o', str(body)], check=True)
         # The read mode needs a file that exists in this guest; every mode gets the
         # same environment so a missing variable can never be the difference.
         loops = '\n'.join('BENCH_FILE=/tmp/payload /syscall-bench %s %d > /output/%s.csv'
@@ -175,7 +181,7 @@ def main():
         subprocess.run(['bash', '-n'], input=launch, text=True, check=True)
     if not args.summarize_only:
         record_inputs(tree, raw, args.cpus, extra=(Path(__file__), HERE/'syscall-bench.c',
-                      HERE/'kv-server.c', bench, kv, body, tree/'inputs/workloads/low-level'))
+                      HERE/'kv-server.c', HERE/'body.c', bench, kv, body, tree/'inputs/workloads/low-level'))
     rows = []
     import gzip
     # A pair repeats with the order reversed, so a drift of the host lands on

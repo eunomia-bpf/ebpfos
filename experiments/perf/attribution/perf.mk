@@ -1,6 +1,19 @@
 # PERF uses the shared tree runner; these targets do not rebuild Source.
 # MAKEFILES=$PWD/experiments/perf/attribution/perf.mk is read before tree.mk.
 PERF_RUN ?= $(shell date -u +%Y%m%dT%H%M%SZ)
+.PHONY: perf-workload-tools perf-workload-products
+perf-workload-tools:
+	+$(MAKE) MAKEFILES= -j$(or $(JOBS),$(shell nproc)) -f $(CURDIR)/experiments/perf/attribution/perf.mk T=$(T) perf-workload-products
+perf-workload-products: $(T)/inputs/workloads/syscall-bench $(T)/inputs/workloads/kv-server $(T)/inputs/workloads/bench-body
+$(T)/inputs/workloads/syscall-bench: $(CURDIR)/experiments/perf/attribution/syscall-bench.c
+	mkdir -p "$(dir $@)"
+	clang-18 -static -O2 "$<" -o "$@"
+$(T)/inputs/workloads/kv-server: $(CURDIR)/experiments/perf/attribution/kv-server.c
+	mkdir -p "$(dir $@)"
+	clang-18 -static -O2 -pthread "$<" -o "$@"
+$(T)/inputs/workloads/bench-body: $(CURDIR)/experiments/perf/attribution/body.c
+	mkdir -p "$(dir $@)"
+	clang-18 -static -O2 "$<" -o "$@"
 .PHONY: perf-dynamic-profile-report
 perf-dynamic-profile-report:
 	$(PYTHON) experiments/perf/attribution/compare.py --profile $(PERF_PROFILE_RAW) \
@@ -237,7 +250,7 @@ perf-bodies:
 	$(PYTHON) tools/aot/compare_bodies.py $(T)/inputs/native.vmlinux $(T)/inputs/aot.vmlinux $(T)/inputs/feature-bits.tsv --manifest $(T)/inputs/export/bound-manifest.json --out $(T)/raw/attribution/$(PERF_RUN)/bodies
 perf-pairs:
 	$(PYTHON) experiments/perf/attribution/pairs.py --tree $(T) --run $(PERF_RUN)-fork --pairs 10 --cpus 0-3 $(if $(PERF_PIN_VCPUS),--pin-vcpus,)
-	$(PYTHON) experiments/perf/attribution/syscalls.py --tree $(T) --run $(PERF_RUN)-syscalls --cycles 10 --cpus 0-3 $(if $(PERF_PIN_VCPUS),--pin-vcpus,)
+	$(PYTHON) experiments/perf/attribution/syscalls.py --tree $(T) --run $(PERF_RUN)-syscalls --cycles 10 --cpus 0-3 --prepared-tools $(if $(PERF_PIN_VCPUS),--pin-vcpus,)
 
 .PHONY: perf-paired-contention
 perf-paired-contention:
