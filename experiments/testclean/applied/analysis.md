@@ -926,9 +926,13 @@ in 13.07 seconds. After direct option forwarding, 1608 passes those three
 existing host items in 11.12 seconds, eight workers and an 8 GiB bound, dry-run
 first. Real toy make graphs check one entry for multiple goals, ordered stages,
 failure/retry log retention, marker waiting and retained-corpus preparation;
-producer processes are intercepted. No new public test item, KVM execution,
-project compiler/kernel unit/image build or measurement occurs. Source refs
-identify changes; the host jobs did not record their entire runner HEAD.
+producer processes in the new scenarios are intercepted. The existing node
+also runs installed-clang C/assembly/LLVM fixtures, the real extractor and
+shared SDK incremental target lookup/install through CMake/Ninja. Earlier
+blanket no-compiler-build wording was too broad; SDK rebuild activity was
+not separately recorded. No real Linux kernel unit/image build, KVM execution,
+new public item or measurement occurs. Source refs identify changes; the host
+jobs did not record their entire runner HEAD.
 
 The thirteen-file production scope grows from 2,029 to 2,102 lines, including
 the existing profiler, compatibility path and six unchanged registered shell
@@ -939,3 +943,53 @@ contracts stay. Exact per-file counts, commands, retained failures, intentional
 diffs and limits are in build-entry-cleanup-20261119.json and the shared tree's
 raw/build-entry-cleanup-20261119. Current graph/control work is complete;
 configuration producers and final measurements remain with their named lanes.
+
+Mixed retained-reader follow-up (November 19). The entry's retained-input
+selection required every requested goal to be a retained alias. Combining
+`sync` and `verified-package` therefore restored the Source producer edge.
+Historical jobs 151/155/158 used the analogous controls-plus-census form;
+those old runs do not establish a new execution of this regression. Test
+`e2940fdb20` extends the existing make/retained-input node, and queue1612
+reproduces the unexpected dependency on a Native boot image in 7.71 seconds.
+All producer processes in the new retained-reader scenarios are intercepted;
+the failing assertion precedes the later existing compiler/extractor fixtures.
+
+`f55ef4e0c7` retains compiled-input mode when retained readers are combined
+with helpers; explicitly requested normal Source stages still select the
+normal producer graph. This replaces the request classification, adds no
+acceptance gate and changes no compiler/kernel implementation or measurement
+definition. The first confirmation, queue1613, passes the mixed-reader case
+but fails the new Source expectation: that fixture marks every producer
+input old, so make correctly did no work. `d4515a5744` forces the intercepted
+fixture graph to need work. Queue1614 then passes the existing item in
+11.46 seconds, eight workers and 8 GiB, dry-run first. It proves that helpers
+do not invoke Source and that a normal Source stage invokes its producer
+once when work is required. No public item is added. All three worker/JUnit
+records remain, including the 7.58-second fixture failure in1613. Direct
+host jobs identify source references, not a captured complete runner HEAD.
+
+| Host queue | Result | Interpretation |
+| --- | --- | --- |
+| 1612 | Expected failure, 7.71 s | Mixed reader reaches an unintended Native-image dependency |
+| 1613 | Failure, 7.58 s | New Source fixture incorrectly expects work from inputs all marked old |
+| 1614 | One item passes, 11.46 s | Mixed reader reuses inputs; explicitly stale Source fixture invokes one producer |
+
+The successful existing node also compiles temporary C/assembly/LLVM fixtures,
+runs the real extractor, and requests shared SDK incremental target checks
+and installation. It does not rebuild a Linux kernel/image or lower a real
+kernel unit corpus. SDK rebuild activity is not separately recorded; do not
+turn the mocked new scenarios into a blanket no-compiler claim for the node.
+
+Fresh pre-edit 01-minimal image/census/live previews and their post-edit
+counterparts all return zero and match byte-for-byte (75/49/75 lines).
+The mixed-reader preview intentionally changes from 48 to 31 lines, removing
+unrequested Native/tool/feature/units work; retained packaging commands stay.
+Generated includes are frozen only during dry-run. All four image/ELF files,
+configuration and generated index/stages retain their sizes and timestamps.
+Production adds one line and existing test support adds thirteen. The entry
+batch totals therefore become 2,029 -> 2,103 production lines, with fifty
+support lines added; global reduction remains open. Exact scope, controls,
+failure distinctions and command diffs are in
+`retained-mixed-entry-20261119.json` and shared-tree
+`raw/retained-mixed-entry-20261119/`. No real Linux kernel unit/image build, guest,
+new measurement, benchmark-setting or paper/story/design change occurs.

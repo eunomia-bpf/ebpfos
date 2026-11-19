@@ -50,6 +50,20 @@ verifier-only relink with identical BTF. The existing preparation recipe is
 also exposed as verified-package so queue jobs can complete it independently
 of the Native/export-driver stage; verified-inputs calls the same recipe.
 
+The November 19 one-entry conversion exposed a mixed-goal variant. Its
+retained-input mode required every requested goal to be a retained alias;
+adding `sync` beside `verified-package` selected the normal compilation.json
+producer and unexpectedly reached Native/features/units work. Source demand
+now follows the ordinary Source stage requests, while retained readers can
+share an entry with helper goals. The existing real-make fixture covers both
+that mixed reader and an explicitly stale normal Source stage. Its first
+normal-stage assertion was wrong because all producer inputs were marked
+old; forcing work in that intercepted fixture corrected the test. Fresh
+normal image/census/live previews remain byte-identical. The
+[follow-up report](../../experiments/testclean/retained-mixed-entry-20261119.json)
+keeps both failures, the passing host control and the actual compiler-fixture
+scope; these are not new kernel/image executions.
+
 The November 15 missing-symbol refresh exposes a retained-manifest case rather
 than a broken make edge. Job 732 refreshed the entire observed class through
 the existing root/provider target. All 18 remaining infrastructure roots had

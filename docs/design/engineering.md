@@ -613,6 +613,24 @@ dry-run command context; their differences are retained, not equality passes.
 The earlier CMake slice remains 1,737 -> 1,399 live lines. Frozen compiler,
 kernel, measurement definitions and benchmark settings stay unchanged.
 
+The later mixed-reader repair at `f55ef4e0c7` prevents a helper goal beside
+retained verification from selecting Source compilation. Normal explicit
+Source stages still use the producer graph. Production adds one line and
+existing test support adds thirteen: entry-slice totals are now 2,029 ->
+2,103 production lines, fifty support lines added, zero public items added.
+Queue1612 reproduces the dependency error; queue1613 exposes an up-to-date
+test-fixture expectation, corrected by `d4515a5744`. Queue1614 passes the
+existing item in 11.46 seconds. Fresh pre/post 01-minimal image/census/live
+previews match byte-for-byte (75/49/75 lines), while the mixed-reader preview
+removes the unintended producer work (48 -> 31 lines). All seven image/config/
+generated-artifact size/timestamp observations stay equal. No real Linux
+kernel/image build or guest runs. The existing node includes installed-clang
+C/assembly/LLVM fixtures, extraction, and shared SDK incremental CMake/Ninja
+checks/installation; SDK rebuild activity was not separately recorded. This
+also corrects earlier blanket no-compiler wording for that node.
+experiments/testclean/retained-mixed-entry-20261119.json records
+this follow-up and its limits; the earlier entry/cleanup cuts stay historical.
+
 Ended at 14:00 UTC by the coordinator, with the five items named at 07:00. Counts measured by the coordinator; the 11-05 baseline is in "Problem" above.
 
 | Measure | Before (11-18 or 11-19 07:00) | After (11-19 13:40) |

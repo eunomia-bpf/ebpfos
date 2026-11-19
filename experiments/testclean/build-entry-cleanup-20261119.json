@@ -178,7 +178,7 @@
       "source_revision": "480a304f7b"
     }
   ],
-  "scope": "Host dependency/recording controls and dry command expansion; no kernel/compiler/unit/image build or KVM; existing mixed disk artifacts are not a matched timing pair. Full runner checkout HEAD was not recorded by the host test job.",
+  "scope": "Host dependency/recording controls and dry command expansion; no real Linux kernel unit/image build or KVM. Existing node also runs installed-clang C/assembly/LLVM fixtures, real extraction, SDK incremental CMake/Ninja target lookup/install and synthetic link/archives; SDK rebuild activity was not separately recorded. New entry scenarios intercept producer boundaries. Existing mixed disk artifacts are not a matched timing pair. Full runner checkout HEAD unrecorded.",
   "raw": "/workspaces/store/trees/edit-loop-native/raw/build-entry-cleanup-20261119",
   "dry_run_returncodes": {
     "before": {
@@ -206,5 +206,15 @@
   "measurement_definitions_changed": false,
   "kernel_compiler_implementation_changed": false,
   "new_public_test_items": 0,
-  "global_seventy_percent_target": "open"
+  "global_seventy_percent_target": "open",
+  "mixed_retained_reader_followup": {
+    "fix_source": "f55ef4e0c7",
+    "fixture_source": "d4515a5744",
+    "config": "experiments/testclean/retained-mixed-entry-20261119.json",
+    "production_after": 2103,
+    "existing_test_support_added": 50,
+    "new_public_items": 0,
+    "real_kernel_unit_or_image_builds": 0,
+    "real_guests": 0
+  }
 }

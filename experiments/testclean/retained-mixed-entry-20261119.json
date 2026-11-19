@@ -1,0 +1,192 @@
+{
+  "baseline_revision": "bfb21cd91a0f9b22c078f3ad0914bcfc77632eab",
+  "source_revision": "f55ef4e0c73875d9713d6fa3e7e2807564619b70",
+  "rows": [
+    {
+      "target": "image",
+      "returncode": 0,
+      "before_returncode": 0,
+      "before_lines": 75,
+      "after_lines": 75,
+      "byte_equal": true
+    },
+    {
+      "target": "verified-census",
+      "returncode": 0,
+      "before_returncode": 0,
+      "before_lines": 49,
+      "after_lines": 49,
+      "byte_equal": true
+    },
+    {
+      "target": "live",
+      "returncode": 0,
+      "before_returncode": 0,
+      "before_lines": 75,
+      "after_lines": 75,
+      "byte_equal": true
+    },
+    {
+      "target": "mixed-reader",
+      "returncode": 0,
+      "before_returncode": 0,
+      "before_lines": 48,
+      "after_lines": 31,
+      "byte_equal": false
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
+      "bytes": 4404224,
+      "mtime_ns": 1795067538965799182,
+      "unchanged": true
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+      "bytes": 4146176,
+      "mtime_ns": 1795072083052130591,
+      "unchanged": true
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux",
+      "bytes": 110579552,
+      "mtime_ns": 1795067531538804813,
+      "unchanged": true
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+      "bytes": 124870864,
+      "mtime_ns": 1795072077653149620,
+      "unchanged": true
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/kernel.config",
+      "bytes": 50210,
+      "mtime_ns": 1795076679344238180,
+      "unchanged": true
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/src/index.json",
+      "bytes": 25432167,
+      "mtime_ns": 1795072537396700357,
+      "unchanged": true
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/units/stages.mk",
+      "bytes": 6554,
+      "mtime_ns": 1794656000000000000,
+      "unchanged": true
+    }
+  ],
+  "scope": "Command expansion only with old generated includes. Mixed reader is sync plus verified-package through image; its removal of unintended Source commands is the expected change. No actual image/unit/compiler/guest run.",
+  "question": "Can retained verification be combined with helper goals without selecting the Source producer, while normal Source stages retain compilation?",
+  "test_source": "e2940fdb20",
+  "fix_source": "f55ef4e0c7",
+  "fixture_correction": "d4515a5744",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/retained-mixed-entry-20261119",
+  "jobs": [
+    {
+      "job": 1612,
+      "trial": "1795113775443850766",
+      "result": "Expected failure in 7.71 s: sync plus verified-package reaches Native boot image dependency",
+      "scope": "Stops before existing C/LLVM/extractor fixtures; new scenario producers intercepted"
+    },
+    {
+      "job": 1613,
+      "trial": "1795113876457719623",
+      "result": "Mixed reader passes, new Source expectation fails in 7.58 s because all fixture producer inputs are old",
+      "scope": "Fixture expectation defect; no actual Source compilation claim"
+    },
+    {
+      "job": 1614,
+      "trial": "1795113969888638141",
+      "result": "1 existing item passed in 11.46 s",
+      "scope": "New source/retained commands intercepted. Existing node later runs installed clang fixtures, real extractor, SDK incremental lookup/install and synthetic link/archives. SDK rebuild activity not separately recorded."
+    }
+  ],
+  "test_setup": "make test, 8 workers, 8 GiB, separate make -n before every submission; direct full runner HEAD unrecorded",
+  "production_delta": 1,
+  "existing_test_support_delta": 13,
+  "new_public_items": 0,
+  "entry_batch_files": [
+    {
+      "path": "tools/aot/tree.mk",
+      "before": 718,
+      "after": 737
+    },
+    {
+      "path": "tools/aot/units.mk",
+      "before": 92,
+      "after": 92
+    },
+    {
+      "path": "tools/aot/tree.py",
+      "before": 445,
+      "after": 451
+    },
+    {
+      "path": "tools/aot/build.py",
+      "before": 438,
+      "after": 437
+    },
+    {
+      "path": "experiments/edit-loop/pipeline_run.sh",
+      "before": 48,
+      "after": 56
+    },
+    {
+      "path": "tools/componentizer/whole_kernel/build-native-backend.sh",
+      "before": 10,
+      "after": 10
+    },
+    {
+      "path": "tools/componentizer/whole_kernel/build-native-linkage.sh",
+      "before": 9,
+      "after": 9
+    },
+    {
+      "path": "tools/componentizer/whole_kernel/build-native-targets.sh",
+      "before": 14,
+      "after": 14
+    },
+    {
+      "path": "tools/componentizer/whole_kernel/build-source-image.sh",
+      "before": 39,
+      "after": 39
+    },
+    {
+      "path": "tools/componentizer/whole_kernel/build-trusted-component.sh",
+      "before": 9,
+      "after": 9
+    },
+    {
+      "path": "tools/componentizer/whole_kernel/build.sh",
+      "before": 8,
+      "after": 8
+    },
+    {
+      "path": "experiments/edit-loop/tree_steps.sh",
+      "before": 46,
+      "after": 3
+    },
+    {
+      "path": "tools/aot/step_profile.py",
+      "before": 153,
+      "after": 238
+    }
+  ],
+  "entry_batch_totals": {
+    "production_before": 2029,
+    "production_after": 2103,
+    "test_support_before": 738,
+    "test_support_after": 788,
+    "test_support_added": 50
+  },
+  "implementation_scope": "Ordinary public Source stages all/units/export/aot/boot override retained-input selection; helper goals no longer do. Explicit units producer scenario covered; no claim of arbitrary external alias-wrapper coverage. This is build goal selection, not compiler/function-name screening or a new acceptance gate.",
+  "definitions_settings_unchanged": true,
+  "kernel_compiler_implementation_changed": false,
+  "real_kernel_unit_or_image_builds": 0,
+  "real_guest_runs": 0,
+  "new_performance_samples": 0
+}
