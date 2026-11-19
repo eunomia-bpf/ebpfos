@@ -134,9 +134,9 @@ def main():
     summary = dict(native=dict(busy_samples=native['total'], elapsed=native['elapsed']),
                    aot=dict(busy_samples=aot['total'], elapsed=aot['elapsed']),
                    compiled_only_symbols=len(jit),
-                   compiled_only_percent=round(sum(row['aot_percent'] for row in jit), 2) if aot['total'] else None,
-                   native_only_percent=round(sum(row['native_percent'] for row in rows
-                                                 if row['native_samples'] and not row['aot_samples']), 2) if native['total'] else None,
+                   compiled_only_percent=round(100*sum(row['aot_samples'] for row in jit)/aot['total'], 2) if aot['total'] else None,
+                   native_only_percent=round(100*sum(row['native_samples'] for row in rows
+                                                 if row['native_samples'] and not row['aot_samples'])/native['total'], 2) if native['total'] else None,
                    top=[row for row in rows[:12]])
     summary['unmatched_symbol_scope'] = 'Observed in one histogram only; not absent from the other kernel or an isolated replacement overhead'
     if args.callers:
