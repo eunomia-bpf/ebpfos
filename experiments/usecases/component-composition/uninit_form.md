@@ -94,3 +94,38 @@ So the form to aim for is not "a local no one writes" (impossible here:
 read of a slot whose words were never initialised" — a variable-length copy
 that can run one past the array it fills. That is expressible in source, and it
 is the shape the case study's uninitialised-read half needs.
+
+## Measured: the byte-granular form IS refused, in the census's own sentence
+
+Built from the trace above and run (`raw/components/case2-uninit-byte-filemap`,
+pair file `raw/components/pair-case2-uninit-byte-filemap.json`):
+
+```c
+volatile unsigned char frame[16];
+int length = (int)((unsigned long)folio & 0x1f);   /* runtime bound */
+frame[0] = (unsigned char)index;
+for (int i = 1; i <= length; i++)
+	before += frame[i];
+```
+
+Why it has to be a runtime bound and why a plain local could not work:
+`-ftrivial-auto-var-init=zero` writes whole words **and sub-word prefixes**
+(measured in the produced body: stores to `r10-0x40`, then `*(u8 *)(r10-0x42)`,
+`*(u16 *)(r10-0x44)`, `*(u32 *)(r10-0x48)`), so **no byte inside a declared
+local is ever uninitialised in this configuration**. A compile-time index lets
+the compiler place the array where a neighbouring store covers the read
+(measured twice: the read landed on `r10-0x20` and `r10-0x40`, both written).
+A runtime bound derived from `folio` keeps the loop unbounded to the compiler,
+so the read can walk past the array — exactly what `strscpy_pad` does.
+
+Two measurements, same body (81 instructions; baseline 63):
+
+| reading | result |
+|---|---|
+| `--verify-only` load (`raw/probe-uninit-byte-20261119`) | `status rejected`, `first_error_class stack`, sentence **`invalid read from stack R3 off=0 size=1`** at `before += frame[i]; @ filemap.c:1904` |
+| `scoped.py --verified-only` rehearsal (`case2-v-uninit-byte-20261119`) | left (agent) `loader_rc 1`, `linked 0`, `refused 1`, `refusal_error -13`; right (image) `loader_rc 0`, `linked 1`, `restored 1` |
+
+The refusal sentence is the same one 44 census definitions get
+(`proc_task_name` `R1 off=0 size=1`), so the class is now admitted-into-evidence
+in the form the case study needs: an uninitialised frame read, refused by the
+verifier, with the ordinary body beside it still linking.
