@@ -2849,3 +2849,27 @@ so the labels are right and relabelling would make them wrong. The live
 is a different eight -- eight KVM boots over two helpers -- and already says what it is.
 
 Also: job 1466 is Done.
+
+KOPS 2026-11-19 12:45 UTC: tree/saved-command receipt propagation is pushed through
+source a27148bc6e. The one pipeline and step runner take explicit journal
+arguments; their make recipes share tools.eval measure, and live-in-window
+uses the same recording context. 991 passes3existing host items11.55s with
+recording make and real make -n, including quotes/dollars/spaces; no build.
+
+TEST's hook now removes all4process-environment operations. New live
+command descriptors declare their supported CLI position; older arbitrary
+commands receive the legacy value only in that child's environment, and a
+saved explicit override is preserved. Requested task argv remains the resume
+input; status.invocation and the stage log retain exact executed argv when
+recording arguments differ. A changed receiver does not replay a completed
+task. 992 passes5existing host items1.75s, including real ordinary-Python
+observers for both protocols and the override, plus existing live/resume
+controls. A presence-only probe prints no environment value. Legacy ABI is
+retained, not declared removed.
+
+All-Python source occurrences237→234, outside archive/history/proto175→172:
+4hook operations removed and1host-test presence expression added. Kernel
+7538567c23, compiler implementation, image/base, census settings and six
+measurement definitions stay unchanged. Zero guest, compiler/library/image
+builds or new definition proofs. Full scoped evidence is in testclean and
+engineering; no KOPS job remains pending.

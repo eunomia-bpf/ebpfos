@@ -500,44 +500,69 @@
       "compiler_library_image_builds": 0,
       "guest_items_executed": 0,
       "new_definition_proofs": 0
+    },
+    {
+      "name": "saved-command journal handoff and scoped pytest writer",
+      "before_revision": "7cdb5f61f9",
+      "after_revision": "a27148bc6e",
+      "process_wide_hook_os_environ_occurrences": {
+        "before": 4,
+        "after": 0
+      },
+      "new_test_presence_probe_occurrences": 1,
+      "net_os_environ_occurrences_removed": 3,
+      "all_tracked_Python_occurrences": {
+        "before": 237,
+        "after": 234
+      },
+      "outside_archive_history_proto_occurrences": {
+        "before": 175,
+        "after": 172
+      },
+      "host_control": {
+        "job": 992,
+        "trial": "1795091988788534808",
+        "result": "5 passed",
+        "pytest_seconds": 1.75
+      },
+      "validation_scope": "Real ordinary-Python child observers for explicit CLI and legacy child environment plus saved override; receiver-only resume skips replay and retains exact original invocation status; hook scopes restore without mutating inherited environment; existing live and resume controls",
+      "legacy_environment_interface_retained_at_child_boundary": true,
+      "process_environment_values_printed": false,
+      "compiler_library_image_builds": 0,
+      "guest_items_executed": 0,
+      "new_definition_proofs": 0
     }
   ],
   "remaining": [
-    "Frozen compiler environment ABI and Kbuild/link-wrapper protocols; preserve the implementation and image freeze",
-    "Receipt journaling across marked tests, subprocess commands, the tree runner and threaded guest launches; retain child observations while adding explicit boundaries",
+    "Legacy saved arbitrary commands receive EBPFOS_FUNCTION_EVENTS only through their explicit child environment adapter; external legacy readers remain compatible",
+    "Frozen compiler environment ABI and Kbuild/link-wrapper protocols; preserve implementation and image freeze",
     "Historical libbpf selection and installed guest-controller/library environment protocols",
     "Standalone effects cache configuration remains outside the migrated fixture group"
   ],
   "latest_source_observation": {
-    "revision": "ad63d290ea",
+    "revision": "a27148bc6e",
     "baseline": "36986f4bbd",
     "all_tracked_Python_occurrences": {
       "before": 468,
-      "after": 237,
-      "removed_or_consolidated": 231
+      "after": 234,
+      "removed_or_consolidated": 234
     },
     "outside_archive_history_proto_occurrences": {
       "before": 406,
-      "after": 175,
-      "removed_or_consolidated": 231
+      "after": 172,
+      "removed_or_consolidated": 234
     },
     "continuation": {
-      "before_revision": "0597100139",
-      "removed_or_consolidated": 62,
-      "standalone_fixture_removals": 52,
-      "other_removals": 8,
-      "consolidated_journal_reads": 2,
-      "outside_archive_history_proto_verifier_occurrences": {
-        "before": 183,
-        "after": 173
-      }
+      "before_revision": "810646666d",
+      "process_wide_writer_operations_removed": 4,
+      "new_test_presence_probe_occurrences": 1,
+      "net_occurrences_removed": 3
     },
-    "unit": "literal os.environ occurrences; retained-variable consolidation is separate from variable removal",
+    "unit": "literal os.environ occurrences; retained legacy child ABI and presence-only test probe are separate from a live-variable census",
     "unchanged_historical_rows_rederived": 14,
     "rederived_revision": "dc42cb2bcb",
     "extractor_unchanged_after_that_revision": true,
-    "rederived_raw": "/workspaces/store/trees/edit-loop-native/raw/environment-config-continuation-20261119",
-    "row_comparison": "all original fields identical apart from the original raw-directory prefix"
+    "rederived_raw": "/workspaces/store/trees/edit-loop-native/raw/environment-config-continuation-20261119"
   },
-  "latest_validated_code_revision": "473f9aed68"
+  "latest_validated_code_revision": "a27148bc6e"
 }
