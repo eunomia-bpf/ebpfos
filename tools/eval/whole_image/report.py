@@ -578,30 +578,38 @@ def previous_reports(results, before, inputs=None):
             if inputs is None or reports[name].get('comparison_inputs') == inputs]
 
 
+def _retained_identity(results, raw):
+    """Read a run's own identity with the existing direct/archive text contract."""
+    path = Path(results)/Path(raw).name/'identity.json.gz'
+    if path.exists():
+        with gzip.open(path, 'rt') as stream:
+            return json.load(stream)
+    for name, archive in history_archives(results):
+        if name != Path(raw).name: continue
+        for member in archive:
+            if member.name == 'identity.json.gz':
+                with gzip.open(archive.extractfile(member), 'rt') as stream:
+                    return json.load(stream)
+        break
+    return None
+
+
 def previous_source_report(results, before, canonical):
     """Find the latest production context without scanning every archived table."""
     for data in reversed(previous_reports(results, before)):
-        if 'canonical_source_inputs' not in data or 'comparison_inputs' not in data:
-            path = Path(results)/Path(data['raw']).name/'identity.json.gz'
-            identity = None
-            if path.exists():
-                with gzip.open(path, 'rt') as stream: identity = json.load(stream)
-            else:
-                for name, archive in history_archives(results):
-                    if name != Path(data['raw']).name: continue
-                    for member in archive:
-                        if member.name == 'identity.json.gz':
-                            with gzip.open(archive.extractfile(member), 'rt') as stream:
-                                identity = json.load(stream)
-                            break
-                    break
+        identity = None
+        if 'canonical_source_inputs' not in data:
+            identity = _retained_identity(results, data['raw'])
             if identity is None: continue
-            if 'canonical_source_inputs' not in data:
-                data['canonical_source_inputs'] = canonical_source_inputs(identity)
-            if 'comparison_inputs' not in data:
-                data['comparison_inputs'] = comparison_inputs(identity)
-        if data['canonical_source_inputs'] == canonical:
-            return data
+            data['canonical_source_inputs'] = canonical_source_inputs(identity)
+        if data['canonical_source_inputs'] != canonical:
+            continue
+        if 'comparison_inputs' not in data:
+            if identity is None:
+                identity = _retained_identity(results, data['raw'])
+            if identity is None: continue
+            data['comparison_inputs'] = comparison_inputs(identity)
+        return data
     return None
 
 
