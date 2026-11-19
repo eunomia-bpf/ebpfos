@@ -51,6 +51,62 @@ class Results(unittest.TestCase):
             with ZipFile(older) as raw:
                 self.assertEqual(raw.read('changed.gz'), first)
             self.assertFalse(path.exists())
+        self._history_metadata_order_contract()
+
+    def _history_metadata_order_contract(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            history = root/'wk-history'; history.mkdir()
+            identity = dict(input={'linked-ir.bc':'source', 'vmlinux.btf':'types',
+                                   'image.bzImage':'kernel'})
+            context = comparison_inputs(identity)
+            names = ['wk-202601'+str(i).zfill(2)+'T000000Z' for i in range(1, 10)]
+            summaries = [dict(raw=str(root/name), diagnostic=False) for name in names]
+            summaries[2]['comparison_inputs'] = context
+            summaries[5]['diagnostic'] = True
+            summaries[6]['benchmark'] = True
+            rows = [dict(function='f', compiled=True, admitted=True, closure_complete=False)]
+            def packed(value):
+                return gzip.compress(json.dumps(value).encode('utf-16'), mtime=0)
+            def archive(path, members):
+                with tarfile.open(path, 'w:gz') as target:
+                    for name, payload in members:
+                        member = tarfile.TarInfo(name); member.size = len(payload)
+                        target.addfile(member, io.BytesIO(payload))
+            for index, name in enumerate(names):
+                source_identity = identity if index != 4 else dict(input=dict(context, **{'image.bzImage':'other'}))
+                members = [('identity.json.gz', packed(source_identity)),
+                           ('summary.json.gz', packed(summaries[index])),
+                           ('per-function.jsonl.gz', gzip.compress((json.dumps(rows[0])+'\n').encode(), mtime=0))]
+                if index == 0:
+                    members[0], members[1] = members[1], members[0]
+                elif index == 2:
+                    # A summary carrying its own context needs no identity decode.
+                    members[0] = ('identity.json.gz', b'unneeded malformed gzip')
+                elif index == 3:
+                    members = [member for member in members if member[0] != 'identity.json.gz']
+                elif index == 7:
+                    members = [members[0]]  # Abandoned setup, no summary.
+                archive(history/(name+'.tar.gz'), members)
+            before = names[-1]
+            selected = previous_reports(root, before, context)
+            self.assertEqual([Path(r['raw']).name for r in selected], names[:3])
+            self.assertTrue(all(r['comparison_inputs'] == context for r in selected))
+            self.assertEqual([Path(r['raw']).name for r in previous_reports(root, before)], names[:5])
+            # Current saved summary still supersedes the archive of that run.
+            live = root/names[0]; live.mkdir()
+            (live/'summary.json.gz').write_bytes(packed(dict(summaries[0], source='live')))
+            (live/'identity.json.gz').write_bytes(packed(identity))
+            self.assertEqual(previous_reports(root, before, context)[0]['source'], 'live')
+            (live/'identity.json.gz').write_bytes(packed(dict(input=dict(context, **{'image.bzImage':'other'}))))
+            self.assertEqual([Path(r['raw']).name for r in previous_reports(root, before, context)], names[1:3])
+            # The same streaming lookup also supports externally bundled history.
+            outer = root/'nested'; outer.mkdir()
+            archive(outer/'wk-history.tar.gz', [('wk-history/'+names[1]+'.tar.gz',
+                (history/(names[1]+'.tar.gz')).read_bytes())])
+            self.assertEqual(previous_reports(outer, before, context)[0]['comparison_inputs'], context)
+            self.assertEqual(previous_gradients(outer/names[1], {'f'}),
+                             dict(compiled={'f'}, admitted={'f'}, closure_complete=set()))
 
     def test_host_resource_stop_is_retained_and_retried_instead_of_reused(self):
         with tempfile.TemporaryDirectory() as tmp:
