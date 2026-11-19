@@ -19,7 +19,7 @@ Definition image: `/workspaces/store/trees/edit-loop-native/inputs/native.vmlinu
 | live_replaceable | 20006 |
 | native | unknown |
 
-Live transaction: aot arm skipped: this configuration does not set CONFIG_CGROUPS, and the per-view kernel rule publishes through a cgroup (image-link --cgroup); the aot live-replaceable number is unknown for this configuration, not zero.
+Live transaction: aot arm skipped: this configuration does not set CONFIG_CGROUPS, and the per-view kernel rule publishes through a cgroup (image-link --cgroup), so this image has no aot live arm; number 5 keeps the runtime path's answer, and the aot path's number stays unknown for this configuration, not zero.
 
 Live transaction: number 5 comes from the runtime path: the aot live arm did not run on this image.
 

@@ -132,7 +132,7 @@
   "completed_items": [],
   "live_path": "runtime",
   "live_notes": [
-    "aot arm skipped: this configuration does not set CONFIG_CGROUPS, and the per-view kernel rule publishes through a cgroup (image-link --cgroup); the aot live-replaceable number is unknown for this configuration, not zero",
+    "aot arm skipped: this configuration does not set CONFIG_CGROUPS, and the per-view kernel rule publishes through a cgroup (image-link --cgroup), so this image has no aot live arm; number 5 keeps the runtime path's answer, and the aot path's number stays unknown for this configuration, not zero",
     "number 5 comes from the runtime path: the aot live arm did not run on this image"
   ]
 }
