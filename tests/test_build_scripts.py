@@ -39,7 +39,6 @@ def test_make_build_roots_share_the_tree_and_honor_environment_overrides(tmp_pat
     import shlex
     import sys
     from types import SimpleNamespace
-    from unittest.mock import patch
     from tests.compiler import run_case
     from lit.TestRunner import applySubstitutions
     row = json.loads((ROOT/'tests/compiler/cases.json').read_text())[0]
@@ -86,13 +85,20 @@ def test_make_build_roots_share_the_tree_and_honor_environment_overrides(tmp_pat
                 tmp_path/'step-records', *context, 'record-only'], check=True, capture_output=True)
         outer, inner = [json.loads(line) for line in recordings.read_text().splitlines()][-2:]
         assignment = 'FUNCTION_EVENTS='+str(selected).replace('$', '$$') if selected else None
-        assert (assignment in outer and assignment in inner) if selected else not any(
-            argument.startswith('FUNCTION_EVENTS=') for argv in (outer, inner) for argument in argv)
+        if selected:
+            assert assignment in outer
+            assert assignment in inner
+        else:
+            assert not any(argument.startswith('FUNCTION_EVENTS=')
+                           for argv in (outer, inner) for argument in argv)
         dry = subprocess.check_output(['make', '-n', '-f', ROOT/'tools/aot/tree.mk',
             'T='+str(tree), 'OUT='+str(tmp_path/'dry-records'), 'IMAGE_TARGETS=record-only',
             *([assignment] if assignment else []), 'image'], cwd=ROOT, text=True)
         arguments = shlex.split(dry)
-        assert (arguments[arguments.index('--function-events')+1] == str(selected)) if selected else '--function-events' not in arguments
+        if selected:
+            assert arguments[arguments.index('--function-events')+1] == str(selected)
+        else:
+            assert '--function-events' not in arguments
 
 
 if __name__ == '__main__':

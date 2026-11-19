@@ -614,53 +614,56 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
             failed_function=next(r for r in failed_rows if r['record']=='function')
             self.assertEqual(failed_function['live_replaceable'],'')
             self.assertIn('target_binding_error:-2',failed_function['live_cause'])
-            # Exercise the saved-command boundary with ordinary Python
-            # observers. New descriptors opt into the common CLI prefix;
-            # old arbitrary commands retain their environment protocol.
-            from tools.eval.function_table import journal_events
-            child = ('from tools.eval import cli,measure; '
-                     'from tools.eval.function_table import observe; '
-                     'measure.main=lambda args:observe("diagnostic",label="saved-child"); '
-                     'cli.main()')
-            requested = [sys.executable, '-c', child, 'measure']
-            actual_step = measure.run_step
-            def execute_live(raw, stage, argv, **kwargs):
-                if stage == 'live':
-                    return actual_step(raw, stage, argv, heavy=False, **kwargs)
-            healthy = ([dict(function='f',tier='trusted')], {'f':dict(value=1,cause='')}, '')
-            for mode, position in [('legacy', None), ('explicit', 3), ('saved-override', None)]:
-                context = p/(mode+'-events.jsonl')
-                destination = p/'saved-events.jsonl' if mode == 'saved-override' else context
-                saved = dict(command=requested, outputs=[], arms=dict(aot='aot-view'))
-                if position is not None:
-                    saved['function_events_position'] = position
-                if mode == 'saved-override':
-                    saved['env'] = {'EBPFOS_FUNCTION_EVENTS': str(destination)}
-                config['live'] = saved
-                run_raw = p/(mode+'-raw')
-                with journal_events(context), patch.object(measure, 'run_step', side_effect=execute_live), \
-                        patch.object(measure, 'compare_stderr'), \
-                        patch.object(measure, 'image_definitions', return_value=[dict(id='0',function='f')]), \
-                        patch.object(measure, 'image_tiers', return_value=[dict(function='f',tier='trusted')]), \
-                        patch.object(measure, 'replacement_rows', return_value=healthy):
-                    self.assertEqual(measure.measure(config, p/(mode+'.csv'), run_raw), 0)
-                events = [json.loads(line) for line in destination.read_text().splitlines()]
-                self.assertEqual([event['label'] for event in events if event['kind']=='diagnostic'], ['saved-child'])
-                self.assertEqual(json.loads((run_raw/'live-command.json').read_text()), requested)
-                status = (run_raw/'live-status.json').read_bytes()
-                invoked = json.loads(status).get('invocation', requested)
-                expected = ([*requested[:3], '--function-events', str(destination), *requested[3:]]
-                            if position is not None else requested)
-                self.assertEqual(invoked, expected)
-                # A different receiver is passive context, not another run.
-                resumed = p/(mode+'-resumed-events.jsonl')
-                with journal_events(resumed), patch.object(measure.subprocess, 'run',
-                        side_effect=AssertionError('unexpected workload replay')):
-                    actual_step(run_raw, 'live', requested, resume=True, heavy=False,
-                                invocation=[*requested[:3], '--function-events', str(resumed), *requested[3:]])
-                self.assertEqual((run_raw/'live-status.json').read_bytes(), status)
-                self.assertTrue(all(event['kind']=='stage' for event in
-                    map(json.loads, resumed.read_text().splitlines())))
+            self._saved_command_journal_contracts(p, config)
+
+    def _saved_command_journal_contracts(self, p, config):
+        # Exercise the saved-command boundary with ordinary Python
+        # observers. New descriptors opt into the common CLI prefix;
+        # old arbitrary commands retain their environment protocol.
+        from tools.eval.function_table import journal_events
+        child = ('from tools.eval import cli,measure; '
+                 'from tools.eval.function_table import observe; '
+                 'measure.main=lambda args:observe("diagnostic",label="saved-child"); '
+                 'cli.main()')
+        requested = [sys.executable, '-c', child, 'measure']
+        actual_step = measure.run_step
+        def execute_live(raw, stage, argv, **kwargs):
+            if stage == 'live':
+                return actual_step(raw, stage, argv, heavy=False, **kwargs)
+        healthy = ([dict(function='f',tier='trusted')], {'f':dict(value=1,cause='')}, '')
+        for mode, position in [('legacy', None), ('explicit', 3), ('saved-override', None)]:
+            context = p/(mode+'-events.jsonl')
+            destination = p/'saved-events.jsonl' if mode == 'saved-override' else context
+            saved = dict(command=requested, outputs=[], arms=dict(aot='aot-view'))
+            if position is not None:
+                saved['function_events_position'] = position
+            if mode == 'saved-override':
+                saved['env'] = {'EBPFOS_FUNCTION_EVENTS': str(destination)}
+            config['live'] = saved
+            run_raw = p/(mode+'-raw')
+            with journal_events(context), patch.object(measure, 'run_step', side_effect=execute_live), \
+                    patch.object(measure, 'compare_stderr'), \
+                    patch.object(measure, 'image_definitions', return_value=[dict(id='0',function='f')]), \
+                    patch.object(measure, 'image_tiers', return_value=[dict(function='f',tier='trusted')]), \
+                    patch.object(measure, 'replacement_rows', return_value=healthy):
+                self.assertEqual(measure.measure(config, p/(mode+'.csv'), run_raw), 0)
+            events = [json.loads(line) for line in destination.read_text().splitlines()]
+            self.assertEqual([event['label'] for event in events if event['kind']=='diagnostic'], ['saved-child'])
+            self.assertEqual(json.loads((run_raw/'live-command.json').read_text()), requested)
+            status = (run_raw/'live-status.json').read_bytes()
+            invoked = json.loads(status).get('invocation', requested)
+            expected = ([*requested[:3], '--function-events', str(destination), *requested[3:]]
+                        if position is not None else requested)
+            self.assertEqual(invoked, expected)
+            # A different receiver is passive context, not another run.
+            resumed = p/(mode+'-resumed-events.jsonl')
+            with journal_events(resumed), patch.object(measure.subprocess, 'run',
+                    side_effect=AssertionError('unexpected workload replay')):
+                actual_step(run_raw, 'live', requested, resume=True, heavy=False,
+                            invocation=[*requested[:3], '--function-events', str(resumed), *requested[3:]])
+            self.assertEqual((run_raw/'live-status.json').read_bytes(), status)
+            self.assertTrue(all(event['kind']=='stage' for event in
+                map(json.loads, resumed.read_text().splitlines())))
 
     def test_unknown_placement_and_receipt_only_function_publication(self):
         rows = list(measure.definition_rows([dict(id='0',function='f')],
