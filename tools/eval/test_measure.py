@@ -1186,6 +1186,11 @@ class Measurement(unittest.TestCase):
                 with self.assertRaises(error):
                     writer(header, [dict(value='x'*1_048_577)])
                 self.assertGreater(header.stat().st_size, 1_000_000)
+            # The legacy reports use both decimal MB and binary MiB limits.
+            for writer in (scope_native_report.write, scope_callx_report.write_csv):
+                writer(header, [dict(value='x'*1_000_001)])
+            with self.assertRaises(ValueError):
+                module_readiness.table(header, [dict(value='x'*1_000_001)])
             for writer in (scope_snapshot.write, hint_triage.write):
                 writer(header, rows, [])
                 self.assertEqual(header.read_text(), expected)
@@ -1421,6 +1426,37 @@ class Measurement(unittest.TestCase):
         self._resume_refuses_a_raw_without_image_observations()
         self._resume_refuses_when_a_read_image_changed()
         self._resume_accepts_a_raw_whose_images_still_match()
+
+    def test_a_retained_record_names_the_image_it_read_and_the_one_that_replaced_it(self):
+        """A rung's record is the only evidence once the tree replaces its image.
+
+        The persistent tree rewrites `inputs/aot.bzImage` in place, so a path in
+        a retained config names a file, not a build. The record therefore states
+        each image's size and mtime, and says whether that file predates the
+        attempt (so the attempt read it) or arrived afterwards (so it did not).
+        """
+        with tempfile.TemporaryDirectory() as directory:
+            p = Path(directory)
+            raw = p/'raw'
+            raw.mkdir()
+            read_image, later_image = p/'read.bzImage', p/'later.bzImage'
+            read_image.write_bytes(b'old')
+            later_image.write_bytes(b'new')
+            start = 1_000_000_000
+            for name in (read_image, later_image):
+                os.utime(name, ns=(start*10**9, start*10**9))
+            (raw/'first.json').write_text('{}\n')          # the attempt's own earliest file
+            os.utime(raw/'first.json', ns=((start+10)*10**9,)*2)
+            os.utime(later_image, ns=((start+60)*10**9,)*2)
+            config = dict(native_vmlinux=str(read_image),
+                          boot=dict(native_image=str(later_image),
+                                    aot_image=str(read_image)))
+            identity = measure.image_identity(config, measure.attempt_start_ns(raw))
+            state = {Path(fact['path']).name: fact['state'] for fact in identity}
+            self.assertEqual(state['read.bzImage'], 'read by this attempt')
+            self.assertEqual(state['later.bzImage'], 'replaced after this attempt')
+            self.assertEqual({Path(fact['path']).name: fact['bytes'] for fact in identity},
+                             {'read.bzImage': 3, 'later.bzImage': 3})
 
     def _resume_refuses_a_raw_without_image_observations(self):
         """Command equality does not establish the image a stage used.

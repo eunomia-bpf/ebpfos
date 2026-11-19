@@ -171,6 +171,7 @@ those original rows closed without a mapping.
 | --- | --- | ---: | ---: | --- |
 | CSV | Four scope callers delegate to existing `scope_failures.write`; five serializer bodies become one | 964 → 956 | 1563 → 1596 | One existing node passes, 0.37 s |
 | JSON | Three callers reuse `scope_interval.read` for text or `hub_checks.read` for binary; five parsing bodies become two distinct contracts | 1462 → 1459 | 1650 → 1674 | Same existing node passes, 0.42 s |
+| CSV extension | Snapshot, native/callx reports, module readiness and hint triage reuse the same writer; five more serialization bodies removed | 935 → 929 | 1754 → 1773 | Existing node passes, 1.51 s, after correcting the size fixture |
 
 Per-file counts and exact parent/after commits are in
 [merges-20261119.csv](merges-20261119.csv). These are complete file line
@@ -201,3 +202,25 @@ original failed expectation is archived with source. Five negative graphs
 are refused by the existing offline comparator, while all five same-name
 production imports still succeed and are explicitly recorded. Neither this
 cleanup nor a passing host test upgrades that production limitation.
+
+The extension preserves the native/callx reports' 1,048,576-byte limit and
+the other reports' decimal 1,000,000-byte limit, including their original
+exception types/messages and post-write files. Its first test used a value
+above the decimal limit but below the binary limit and failed as expected
+for that fixture error; the fixed fixture exceeds both. Empty explicit field
+lists retain their different behavior, and hint triage still creates parents.
+`csv-more-rederived/arms.csv` is freshly reduced from the same twenty retained
+metrics/configuration/pinning triplets. Each of the five new callers emits
+the complete published arm table byte for byte; `csv-more-rows.json` and the
+five output files retain this proof. Copied pair/summary files are not used
+as reduction evidence. Per-commit counts exclude unrelated shared edits.
+
+Measurement metadata is also corrected in `596849f10c`: `repository` is
+explicitly the measurement runner checkout. The old root-parent source-state
+guess is removed. A fresh attempt snapshots its recipe's explicit
+`source_state` into `source_state_observation`; resume uses only that
+attempt's saved snapshot, and legacy missing metadata stays null. These are
+configuration-time source facts, not an image producer certificate. Two
+existing controls pass in 1.38 seconds, with synthetic inputs and mocked
+guest stages. Historical records are not rewritten from today's mutable
+tree, and the six measurement definitions are unchanged.
