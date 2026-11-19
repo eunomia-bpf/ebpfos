@@ -77,7 +77,10 @@ For each milestone, when reached:
     `scoped.py --rounds 2 --witness`), on `inputs/aot.bzImage` 6,562,816 B /
     2026-11-18T17:15:35, built by job 1495 (`boot rc=0`, pipeline
     `7a0b9ce85b`, kernel `7538567c23`); each run's own `images.json` names
-    that file. 16 phases: every one `loader_rc 0`, `linked_entries 1`,
+    that file. **That path holds a different image from 2026-11-19T05:52:18**,
+    when the `01-minimal` rung build relinked it in place (4,404,224 B); the
+    frozen image is identified by its own `images.json` records, not by what
+    `inputs/aot.bzImage` is today. 16 phases: every one `loader_rc 0`, `linked_entries 1`,
     `restored_entries 1`, `publication_error` and `restoration_error` 0,
     `refused 0`, `same_processes True`, and **`bodies_recorded 1` with
     `in_flight_body_matches_phase True` in 16 of 16** — the operation in
