@@ -12,6 +12,7 @@
     {
       "run": "20261119-frozen-exclusive",
       "targets": [
+        "perf-image-symbols",
         "perf-pairs",
         "perf-paired-contention"
       ],
@@ -21,7 +22,8 @@
       "queue": {
         "task": "1556",
         "after": "1555",
-        "request": "/workspaces/store/queue/job-1556/trials/1795069946577815362/request.json"
+        "request": "/workspaces/store/queue/job-1556/trials/1795069946577815362/request.json",
+        "requested_revision": "0e2ca61009"
       }
     },
     {

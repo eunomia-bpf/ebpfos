@@ -39,5 +39,21 @@
     "case4_preparation": "Discover and package against restored units and image, reusing existing runtime component tools; never replay the pre-freeze closure on changed kernel layouts",
     "host_scope": "Serial Workspace dependencies prevent known guest overlap; recorded host snapshots, other guests/jobs, scheduler spans and steal decide whether the resulting cohort is quiet. Namespace visibility limits stay explicit.",
     "source_freeze": "No compiler or kernel source changes; runtime component preparation reads existing Source units and rebuilds neither a kernel nor a Source unit"
+  },
+  "recovery_identity": {
+    "original_job": "1495",
+    "original_pipeline_revision": "7a0b9ce85b",
+    "original_kernel_revision": "7538567c23",
+    "original_aot_bzimage_bytes": 6562816,
+    "original_aot_bzimage_mtime": "2026-11-18T17:15:35+00:00",
+    "original_size_record": "/workspaces/store/trees/edit-loop-native/raw/components/case2-v-uninit-byte-20261119/images.json",
+    "original_runtime_symbols": "/workspaces/store/trees/edit-loop-native/raw/measure-20261118T171550Z/live/aot/batch-015-c09-rest/run/kallsyms.gz",
+    "original_runtime_symbol_rows": 142837,
+    "original_runtime_symbol_scope": "Runtime kallsyms, not a full ELF .symtab reference; preserve module/JIT and KASLR scope when comparing",
+    "original_complete_elf_symbol_reference": null,
+    "restored_symbol_capture": "/workspaces/store/trees/edit-loop-native/raw/attribution/20261119-frozen-exclusive/image-symbols",
+    "capture_task": "1556 prepends perf-image-symbols before perf-pairs, revision 0e2ca61009",
+    "capture_format": "Unfiltered llvm-readelf-18 --symbols --wide for Native and AOT, plus existing input size/mtime records; no image copy, hash or admission gate",
+    "comparison_state": "Pending task 1555 output and a complete retained original ELF symbol-table reference; do not pre-assert equality or transfer original measured numbers"
   }
 }

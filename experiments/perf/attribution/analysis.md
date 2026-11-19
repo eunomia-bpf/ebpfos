@@ -3972,3 +3972,25 @@ invocations pass the current-revision MAKEFLAGS=n preflight, with 53 GiB
 available before submission and a 12 GiB hard budget per serial reader.
 Queue command paths, dependencies, lane and budgets match all 19 retained
 requests. This is execution scheduling evidence, not completed measurements.
+
+The coordinator's 06:39 recovery-identity instruction requires image size and
+the vmlinux symbol table to match the original frozen build before treating
+the two builds as one frozen image. Original job 1495 ran pipeline 7a0b9ce85b
+with kernel 7538567c23. Its retained case2-v-uninit-byte-20261119/images.json
+records a 6,562,816-byte AOT image with mtime 2026-11-18T17:15:35+00:00.
+The original measurement raw also retains a runtime kallsyms table with
+142,837 rows, _stext ffffffff81000000 and _end ffffffff83600000. This is useful
+original symbol evidence but does not substitute for the complete ELF
+.symtab, including its size/binding/visibility/section fields. A complete
+original ELF symbol-table reference has not yet been located.
+
+First reader 1556 now prepends the untimed perf-image-symbols target, using
+revision 0e2ca61009, before the unchanged timed pair commands. It records
+input sizes/timestamps and full unfiltered llvm-readelf-18 --symbols --wide
+output for both installed vmlinux files, in parallel. The queued request was
+updated while still Queued after 1555; its dependency and memory budget stay
+the same. This captures metadata and makes no admission decision. Focused
+host job 1575 passes in one target second on the current minimal images,
+retaining both tables and their input observations; it boots no kernel,
+builds no unit or image, and proves no match with original 1495. Actual
+restored-image equality remains pending 1555 and the original reference.
