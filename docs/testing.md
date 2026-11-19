@@ -421,7 +421,7 @@ includes retained historical code and is distinct from collected item counts.
 Live LLVM specifications change from 56 to 61: one retired specification is
 archived and six standalone CLI controls join the common adapter.
 
-The shared entry now selects 327 host items and deselects 297 guest items.
+The first shared collection selected 327 host items and deselected 297 guest items.
 Its 37 standalone verifier items retain their existing exclusion from the
 product host-test budget; the product population is 290. Six standalone CLI
 controls require prepared inputs and are explicit skips when those inputs
@@ -439,4 +439,23 @@ negative assertions remain intact. This is a visible frozen implementation
 limitation, not a passing type check. Full shared host confirmation finished: 289 passed, 1 failed, 37 skipped in
 378.37 seconds. JUnit additionally retains four passing subtests (331 records).
 The one failure is the enum case above; 37 skips retain their actual missing
-input/tool reasons. Guest execution and restored-image identity are pending.
+input/tool reasons.
+
+After the later shared-tool controls, collection selects 331 host items
+(294 product plus 37 standalone) and deselects 297 guest items. This is
+collection, not a new full passing result. Existing receipt/resume control
+passes after the live-module move (one node, 0.35 s); the shared wait/build
+and live-window entry controls pass (two nodes, 1.38 s) with actual subprocess
+execution mocked. They build no image and start no guest. Legacy test guides
+now use the shared entry; old dual-image instructions and the frame oracle
+whose runner was removed remain with their source in `archive/tests/`.
+
+Under the coordinator's November 19 08:28 no-rebuild instruction, image,
+export, config, Native and boot builds and rung switches do not execute.
+Image-building guest cases remain historical test definitions, not scheduled
+work. The isolation image has departed; restoration and its nineteen reader
+requests are closed without execution. The installed minimal compiled image
+and network Native are different configurations and cannot replace that
+pair. Compatible existing-image controls and retained raw can be used with
+their actual image labels. No restored-image identity or missing isolation
+measurement is represented as a pending rebuild.

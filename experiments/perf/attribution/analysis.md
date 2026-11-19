@@ -8,7 +8,7 @@ reader requests without execution. No `image`, `export`, `config`, `native`
 or `boot` build, rung switch or isolation rebuild will run. Read-only stat
 finds the minimal compiled artifact at 4,404,224 bytes / mtime_ns
 1795067538965799182 and network Native at 4,146,176 /
-1795072083052131199. Their configuration mismatch prevents a same-rung
+1795072083052130591. Their configuration mismatch prevents a same-rung
 comparison. The minimal label written to tree metadata at 08:24 does not
 identify the network Native build. This closeout uses completed historical
 pairs; earlier descriptions of recovery as queued or pending are historical,

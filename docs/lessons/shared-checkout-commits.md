@@ -764,8 +764,9 @@ observed shared-index race, not a new automated gate or classification rule.
 On November 19, USECASE's `git add` named only its analysis, but ordinary
 `git commit` also included another lane's two staged legacy-script removals
 (9418d4bf66). Explicit staging alone does not isolate a shared index. The
-companion destination/caller migration stayed with its owner and was disclosed
-immediately; no history rewrite or revert was used. `git commit --only --
+companion migration landed in CONFIGS cf88dbf49b; CORE subsequently removed
+its briefly restored duplicate in 174a54013a and recorded the disclosure in
+a3286c6355. No history rewrite or revert was used. `git commit --only --
 <owned paths>` selects the owned paths while retaining other staged changes
 for their owner. Check the actual commit paths before publishing, particularly
 when another lane is moving files.

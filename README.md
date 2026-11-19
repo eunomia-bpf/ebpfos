@@ -34,6 +34,10 @@ through `experiments/edit-loop/pipeline_run.sh` (see [tools/README.md](tools/REA
 see [testing.md](docs/testing.md).
 Raw guest outputs and status receipts go under untracked `results/`.
 
+The November 19 no-rebuild instruction keeps the currently installed images
+in place. Current work uses compatible retained inputs and raw runs; the
+build routes described here are not scheduled to restore a missing image.
+
 ## Repository layout
 
 | Path | Purpose |

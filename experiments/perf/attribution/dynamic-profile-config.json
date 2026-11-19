@@ -68,7 +68,7 @@
     "comparison_state": "Closed without a rebuilt image or equality verdict. No same-identity restoration is authorized; original 1495 metadata remains historical evidence."
   },
   "current_images": {
-    "observed_utc": "2026-11-19T09:00:00Z",
+    "observed_utc": "2026-11-19T09:11:18.791712+00:00",
     "aot": {
       "configuration": "01-minimal",
       "bytes": 4404224,
