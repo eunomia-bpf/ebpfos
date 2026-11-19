@@ -260,6 +260,8 @@ def ros2_metrics(output, image):
         statuses[name] = int(read(run, name+'.rc')) if path.is_file() else None
     metrics = dict(image=image, workload='ros2_control', simulated_hardware=True,
                    requested_update_rate_hz=1000, statuses=statuses, raw=str(output))
+    metrics['state_rate_observer_returncode'] = (int(read(run, 'frequency.rc'))
+        if (run/'frequency.rc.gz').is_file() else None)
     if (run/'controllers.txt.gz').is_file():
         metrics['controllers'] = {fields[0]: fields[-1] for line in read(run, 'controllers.txt').splitlines()
                                   if len(fields := line.split()) >= 3}
@@ -347,6 +349,7 @@ if [ "$spawner_status" -eq 0 ]; then
  /bin/busybox timeout 12 ros2 topic echo --once /joint_states sensor_msgs/msg/JointState --field position > /output/position.txt 2>/output/position.stderr
  echo $? > /output/position.rc
  /bin/busybox timeout -s INT 4 ros2 topic hz /joint_states > /output/frequency.txt 2>/output/frequency.stderr
+ echo $? > /output/frequency.rc
  echo CASE_REALTIME_END > /dev/console
 fi
 echo "ROS shutdown PIDs: $manager_pid $publisher_pid" > /dev/console
