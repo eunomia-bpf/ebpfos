@@ -5,6 +5,7 @@ verifier run or publication is performed. Retain compressed IR and commands.
 """
 import argparse
 import csv
+from functools import partial
 import gzip
 import json
 from pathlib import Path
@@ -13,7 +14,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
-from verifier.tools.componentizer.effects.contract import compare
+from verifier.tools.componentizer.effects.contract import compare as compare_contract
 
 
 def main(argv=None):
@@ -23,11 +24,13 @@ def main(argv=None):
     parser.add_argument('--reference', type=Path, help='prior INDEX-comparison.json.gz reports')
     parser.add_argument('--differential', action='store_true', help='match IR and resolve only affected effects')
     parser.add_argument('--checker', type=Path, help='frozen shared C++ checker')
+    parser.add_argument('--cache-root', type=Path)
     parser.add_argument('--memory-diagnostics', action='store_true', help='retain unresolved source memory accesses')
     parser.add_argument('--assembly-diagnostics', action='store_true', help='retain source inline assembly sites')
     parser.add_argument('--address-diagnostics', action='store_true', help='retain source pointer/integer conversions')
     parser.add_argument('--union-diagnostics', action='store_true', help='retain source union and negative-offset accesses')
     args = parser.parse_args(argv)
+    compare = partial(compare_contract, cache_root=args.cache_root)
     if args.differential and any([args.memory_diagnostics,args.assembly_diagnostics,args.address_diagnostics,args.union_diagnostics]):
         parser.error('differential comparisons retain their own affected-effect diagnostics')
     out = args.out.resolve()

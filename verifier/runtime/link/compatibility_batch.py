@@ -18,10 +18,11 @@ from verifier.runtime.link.compatibility import compare
 
 
 class SourceBatches:
-    def __init__(self, reader, out, *, shared=True, linux_primitives=True, differential=True):
+    def __init__(self, reader, out, *, shared=True, linux_primitives=True, differential=True, cache_root=None):
         self.reader, self.out = Path(reader).resolve(), Path(out).resolve()
         self.out.mkdir(parents=True, exist_ok=False)
         self.shared, self.linux_primitives, self.differential = shared, linux_primitives, differential
+        self.cache_root = cache_root
         self.sources, self.captured_sources, self.commands = {}, {}, []
 
     def derive(self, source, base):
@@ -77,7 +78,7 @@ class SourceBatches:
                 candidate = self.derive(member['new'], base)
                 for source in member['old']:
                     old = self.derive(source, base)
-                    comparisons.append(compare(old, candidate, member.get('extensions'))
+                    comparisons.append(compare(old, candidate, member.get('extensions'), cache_root=self.cache_root)
                         if old is not None and candidate is not None else
                         dict(allowed=False, reason='source_reader_failed', differences=[]))
                 verdict = next((r for r in comparisons if not r['allowed']), comparisons[0])

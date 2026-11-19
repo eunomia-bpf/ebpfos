@@ -15,8 +15,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from verifier.tools.componentizer.effects.contract import compare as compare_contract
 
 
-def compare(old, new, extensions=None):
-    return compare_contract(old, new, extensions)
+def compare(old, new, extensions=None, *, cache_root=None):
+    return compare_contract(old, new, extensions, cache_root=cache_root)
 
 
 def main():
@@ -38,13 +38,15 @@ def main():
                         help='export being rebound; repeat for the complete proposed batch')
     parser.add_argument('--extensions', type=Path,
                         help='JSON mapping export names to declared existing-store range extensions')
+    parser.add_argument('--cache-root', type=Path)
     args = parser.parse_args()
     if args.plan:
         if args.new or args.function or args.extensions:
             parser.error('--plan supplies its functions, sources and extensions')
-        from verifier.verifier.runtime.link.compatibility_batch import SourceBatches
+        from verifier.runtime.link.compatibility_batch import SourceBatches
         batches = SourceBatches(args.reader, args.out, shared=args.shared_state,
-                                linux_primitives=args.linux_primitives, differential=not args.complete_effects)
+                                linux_primitives=args.linux_primitives, differential=not args.complete_effects,
+                                cache_root=args.cache_root)
         data = args.plan.read_bytes()
         if args.plan.suffix == '.gz':
             data = gzip.decompress(data)
@@ -79,7 +81,7 @@ def main():
                 reports.append(None)
             else:
                 reports.append(json.loads(destination.read_text()))
-        comparisons = [(compare(old, reports[0], extensions.get(name)) if old is not None and reports[0] is not None
+        comparisons = [(compare(old, reports[0], extensions.get(name), cache_root=args.cache_root) if old is not None and reports[0] is not None
                         else dict(allowed=False, reason='source_reader_failed', differences=[]))
                        for old in reports[1:]]
         refused = next((row for row in comparisons if not row['allowed']), None)

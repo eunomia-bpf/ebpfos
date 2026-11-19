@@ -28,6 +28,22 @@ checks. The old separate test recipe is retained in
 `archive/tests/legacy-verifier-test.mk`. The standalone build target remains
 local to this directory and connects no check to the image pipeline.
 
+Standalone effect-comparison commands accept `--cache-root PATH`; the Python
+`checker`, `compare`, scalar `certify` and `SourceBatches` interfaces accept
+`cache_root`. Omission retains `/var/tmp/ebpfos-effects-cache`; the old
+`EBPFOS_EFFECTS_CACHE` selection moves to these explicit inputs. A supplied
+checker binary still bypasses cache construction. Comparison rules and C++
+implementations are unchanged.
+
+`make -C verifier effects-config-controls OUT=/path/to/raw PYTHON=python3`
+uses the existing effect-control program's `--configuration-only` mode. It
+intercepts compiler, installation, comparison, source-reader and Lean work,
+and records argument-handoff diagnostics under `OUT/effects-config-controls`.
+It adds no public test node and supplies no effect-proof or kernel verdict.
+The normal control program continues to run its original full fixture when
+the option is omitted. The standalone plan entry also uses its current
+`verifier.runtime.link.compatibility_batch` import path.
+
 Standalone guest tests use the shared `--guest-config` mapping for `--inputs`
 and the context test's optional `--results-csv`. Derived-context fixtures read
 `--derived-plugin` and `--derived-tool` from that mapping, retaining their

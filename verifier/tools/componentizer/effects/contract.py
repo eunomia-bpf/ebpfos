@@ -25,9 +25,9 @@ def compiler_dependencies():
 
 
 @functools.cache
-def checker():
+def checker(cache_root=None):
     flags=compiler_dependencies()
-    build = Path(os.environ.get('EBPFOS_EFFECTS_CACHE', '/var/tmp/ebpfos-effects-cache')) / 'contract'
+    build = Path(cache_root if cache_root is not None else '/var/tmp/ebpfos-effects-cache') / 'contract'
     build.mkdir(parents=True, exist_ok=True)
     binary = build / 'contract'
     temporary = binary.with_name(binary.name + '.' + str(os.getpid()))
@@ -36,8 +36,9 @@ def checker():
     return binary
 
 
-def compare(old, new, extensions=None, *, binary=None):
-    result = subprocess.run([str(binary or checker())], input=json.dumps(dict(old=old, new=new, extensions=extensions)),
+def compare(old, new, extensions=None, *, binary=None, cache_root=None):
+    selected = binary or (checker(cache_root) if cache_root is not None else checker())
+    result = subprocess.run([str(selected)], input=json.dumps(dict(old=old, new=new, extensions=extensions)),
                             capture_output=True, text=True, check=True)
     return json.loads(result.stdout)
 
@@ -49,9 +50,11 @@ def main(argv=None):
     parser.add_argument('--new', type=Path, required=True, help='candidate source-derived effects JSON')
     parser.add_argument('--extensions', type=Path, help='declared write_ranges: path, bits, minimum, maximum')
     parser.add_argument('--output', type=Path)
+    parser.add_argument('--cache-root', type=Path, help='standalone checker cache (default /var/tmp/ebpfos-effects-cache)')
     args = parser.parse_args(argv)
     result = compare(json.loads(args.old.read_text()), json.loads(args.new.read_text()),
-                     json.loads(args.extensions.read_text()) if args.extensions else None)
+                     json.loads(args.extensions.read_text()) if args.extensions else None,
+                     cache_root=args.cache_root)
     text = json.dumps(result, sort_keys=True) + '\n'
     if args.output:
         args.output.write_text(text)

@@ -5,6 +5,7 @@ Use pinned commits; retain the parent, full source, IR, failures and verdicts.
 """
 import argparse
 import csv
+from functools import partial
 import json
 from pathlib import Path
 import subprocess
@@ -13,7 +14,7 @@ import urllib.request
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
-from verifier.tools.componentizer.effects.contract import compare
+from verifier.tools.componentizer.effects.contract import compare as compare_contract
 
 
 def main(argv=None):
@@ -21,7 +22,9 @@ def main(argv=None):
     for name in ['config', 'reader', 'host', 'source-command', 'kernel-build', 'out']:
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--baseline', type=Path)
+    parser.add_argument('--cache-root', type=Path)
     args = parser.parse_args(argv)
+    compare = partial(compare_contract, cache_root=args.cache_root)
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     config = json.loads(args.config.read_text())

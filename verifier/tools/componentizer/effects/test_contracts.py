@@ -3,6 +3,7 @@
 import argparse
 import copy
 import csv
+from functools import partial
 import json
 from pathlib import Path
 import shlex
@@ -11,7 +12,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
-from verifier.tools.componentizer.effects.contract import compare
+from verifier.tools.componentizer.effects.contract import compare as compare_contract
 
 SOURCE = '''
 struct state { unsigned long value, other; unsigned lock, other_lock; };
@@ -25,13 +26,114 @@ void entry(struct state *p,struct state *q,unsigned long x) {
 '''
 
 
+def configuration_controls(out):
+    """Check this standalone interface without running a compiler or proof tool."""
+    from types import SimpleNamespace
+    from unittest.mock import patch
+    from verifier.tools.componentizer.effects import contract, scalar, history, replay
+    from verifier.runtime.link import compatibility, compatibility_batch
+
+    selected = out/'selected cache'
+    binary = out/'record-only-checker'
+    verdict = dict(allowed=True, reason='source_effects_equal', differences=[])
+    records = []
+    contract.checker.cache_clear()
+    try:
+        with patch.object(contract, 'compiler_dependencies', return_value=[]), \
+             patch.object(contract.subprocess, 'run') as compile_, \
+             patch.object(contract.os, 'replace') as install:
+            result = contract.checker(selected)
+        assert result == selected/'contract/contract'
+        assert Path(compile_.call_args.args[0][-1]).parent == result.parent
+        assert install.call_args.args[1] == result
+        records.append('explicit cache build path; compiler/install intercepted')
+    finally:
+        contract.checker.cache_clear()
+    for root in (None, selected):
+        with patch.object(contract, 'checker', return_value=binary) as locate, \
+             patch.object(contract.subprocess, 'run', return_value=SimpleNamespace(stdout=json.dumps(verdict))) as run:
+            assert contract.compare({}, {}, cache_root=root) == verdict
+            locate.assert_called_once_with(*([] if root is None else [root]))
+            assert run.call_args.args[0] == [str(binary)]
+        records.append('compare default' if root is None else 'compare explicit cache')
+    with patch.object(contract, 'checker') as locate, \
+         patch.object(contract.subprocess, 'run', return_value=SimpleNamespace(stdout=json.dumps(verdict))):
+        assert contract.compare({}, {}, binary=binary, cache_root=selected) == verdict
+        locate.assert_not_called()
+    records.append('explicit checker bypasses cache build')
+    old, new = out/'old.json', out/'new.json'
+    old.write_text('{}')
+    new.write_text('{}')
+    with patch.object(contract, 'compare', return_value=verdict) as compare:
+        contract.main(['--old', str(old), '--new', str(new), '--cache-root', str(selected)])
+    assert compare.call_args.kwargs['cache_root'] == selected
+    records.append('contract command cache argument')
+    output = out/'record-only.lean'
+    with patch.object(scalar, 'checker', return_value=binary) as locate, \
+         patch.object(scalar.subprocess, 'check_output', return_value=b'configuration fixture\n'), \
+         patch.object(scalar.subprocess, 'run'):
+        scalar.certify(old, new, 'entry', 'Fixture', out, output, cache_root=selected)
+    locate.assert_called_once_with(selected)
+    records.append('scalar certificate cache; checker/Lean intercepted')
+    arguments = ['scalar', '--ir', str(old), '--object', str(new), '--function', 'entry',
+                 '--namespace', 'Fixture', '--project', str(out), '--output', str(output),
+                 '--cache-root', str(selected)]
+    with patch.object(sys, 'argv', arguments), patch.object(scalar, 'certify') as certify:
+        scalar.main()
+    assert certify.call_args.kwargs['cache_root'] == selected
+    records.append('scalar command cache argument')
+
+    class Bound(Exception):
+        pass
+    def binding(function, **options):
+        assert options == dict(cache_root=selected)
+        raise Bound
+    for module, arguments in (
+        (history, [argument for name in ('config', 'reader', 'host', 'source-command', 'kernel-build', 'out')
+                   for argument in ('--'+name, str(out/name))]),
+        (replay, [argument for name in ('config', 'reader', 'host', 'out')
+                  for argument in ('--'+name, str(out/name))])):
+        with patch.object(module, 'partial', side_effect=binding):
+            try:
+                module.main([*arguments, '--cache-root', str(selected)])
+            except Bound:
+                records.append(module.__name__+' binds cache before work')
+            else:
+                raise AssertionError('cache binding not reached')
+
+    source = dict(ir='record-only.bc', function='entry')
+    plan = dict(format=1, functions=['entry'], members=[dict(function='entry', old=[source], new=source)])
+    plan_path = out/'plan.json'
+    plan_path.write_text(json.dumps(plan))
+    with patch.object(compatibility, 'compare_contract', return_value=verdict) as compare, \
+         patch.object(compatibility_batch.SourceBatches, 'derive', return_value={}):
+        with patch.object(sys, 'argv', ['compatibility', '--plan', str(plan_path), '--reader', str(binary),
+                                     '--out', str(out/'batch-records'), '--cache-root', str(selected)]):
+            compatibility.main()
+        assert compare.call_args.kwargs['cache_root'] == selected
+    records.append('standalone plan command and batch comparison cache')
+
+    summary = dict(configuration_controls=len(records), controls=records,
+                   compiler_runs=0, comparison_runs=0, lean_runs=0, kvm_runs=0)
+    (out/'configuration-controls.json').write_text(json.dumps(summary, indent=2)+'\n')
+    print(json.dumps(summary))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--reader', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--cache-root', type=Path)
+    parser.add_argument('--configuration-only', action='store_true',
+                        help='exercise host argument handoffs with compiler/comparison execution intercepted')
     args = parser.parse_args()
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
+    if args.configuration_only:
+        configuration_controls(out)
+        return
+    compare = partial(compare_contract, cache_root=args.cache_root)
+    cache_arguments = ['--cache-root', str(args.cache_root)] if args.cache_root is not None else []
     commands, reports, rows = [], {}, []
     def run(label, argv, data=None, expected_rc=0):
         argv = list(map(str, argv))
@@ -130,7 +232,7 @@ def main():
         ('contract-cli-wide-refused', 'wide', False, False),
         ('contract-cli-extension', 'wide', True, True),
     ]:
-        argv = [sys.executable, '-c', 'from verifier.tools.componentizer.effects.contract import main;main()', '--old', out / 'old.json',
+        argv = [sys.executable, '-c', 'from verifier.tools.componentizer.effects.contract import main;main()', *cache_arguments, '--old', out / 'old.json',
                 '--new', out / (candidate + '.json')]
         if declaration:
             argv += ['--extensions', out / 'extensions.json']
@@ -146,7 +248,7 @@ def main():
         ('runtime-cli-resident-extension', True, True, True),
     ]:
         candidate = 'narrow' if name == 'runtime-cli-narrow' else 'wide'
-        argv = [sys.executable, '-c', 'from verifier.runtime.link.compatibility import main;main()', '--old', out / 'old.bc',
+        argv = [sys.executable, '-c', 'from verifier.runtime.link.compatibility import main;main()', *cache_arguments, '--old', out / 'old.bc',
                 '--new', out / (candidate + '.bc'), '--reader', args.reader.resolve(), '--shared-state',
                 '--function', 'entry', '--function', 'release', '--out', out / name]
         if declaration:
@@ -304,7 +406,7 @@ int entry(struct state *p,struct state *q,unsigned long x) {
         check('guard-never-skips-' + name, candidate, False, original=original)
     for name, expected in [('guard-complete-update', True), ('guard-partial-update', False)]:
         destination = out / (name + '-runtime')
-        run(name + '-runtime', [sys.executable, '-c', 'from verifier.runtime.link.compatibility import main;main()', '--old', out / 'guard-old.bc',
+        run(name + '-runtime', [sys.executable, '-c', 'from verifier.runtime.link.compatibility import main;main()', *cache_arguments, '--old', out / 'guard-old.bc',
             '--new', out / (name + '.bc'), '--reader', args.reader.resolve(), '--shared-state', '--complete-effects', '--function', 'entry',
             '--out', destination], expected_rc=0 if expected else 1)
         receipt = json.loads((destination / 'comparison.json').read_text())
@@ -316,3 +418,7 @@ int entry(struct state *p,struct state *q,unsigned long x) {
         writer.writeheader()
         writer.writerows(rows)
     print(json.dumps(dict(controls=len(rows), host_checks=sum(r['host'] != '' for r in rows), kvm_runs=0)))
+
+
+if __name__ == '__main__':
+    main()

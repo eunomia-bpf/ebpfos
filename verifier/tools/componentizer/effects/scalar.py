@@ -10,10 +10,11 @@ import subprocess
 from .contract import checker
 
 
-def certify(ir, object_file, function, namespace, project, output, kind="scalar"):
+def certify(ir, object_file, function, namespace, project, output, kind="scalar", *, cache_root=None):
     project, output = Path(project).resolve(), Path(output).resolve()
     command = {'scalar': '--lean-scalar', 'field': '--lean-field', 'store': '--lean-store'}[kind]
-    proof = subprocess.check_output([str(checker()), command, str(Path(ir).resolve()),
+    selected = checker(cache_root) if cache_root is not None else checker()
+    proof = subprocess.check_output([str(selected), command, str(Path(ir).resolve()),
                                      str(Path(object_file).resolve()), function, namespace])
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_bytes(proof)
@@ -37,8 +38,10 @@ def main():
     parser.add_argument('--namespace', required=True)
     parser.add_argument('--project', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--cache-root', type=Path)
     args = parser.parse_args()
-    certify(args.ir, args.object, args.function, args.namespace, args.project, args.output, args.kind)
+    certify(args.ir, args.object, args.function, args.namespace, args.project, args.output, args.kind,
+            cache_root=args.cache_root)
 
 
 if __name__ == '__main__':

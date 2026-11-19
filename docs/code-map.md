@@ -2136,6 +2136,15 @@ production import outcomes are recorded separately; equal-name imports do
 not establish full type rejection. The prior expectation and fixture remain
 in [the archive](../archive/tests/enum-import/README.md).
 
+Standalone effects cache selection lives in
+[contract.py](../verifier/tools/componentizer/effects/contract.py), forwarded
+as `--cache-root`/`cache_root` through its comparison, scalar, history/replay
+and standalone runtime batch callers. The existing
+[effect control program](../verifier/tools/componentizer/effects/test_contracts.py)
+has a configuration-only mode, invoked by the local `verifier/Makefile` target;
+it intercepts tools and grants no effect or kernel proof. Product targets do
+not depend on it.
+
 Scope result CSV writers in `scope_report`, `scope_records`, `scope_body_records`
 and `scope_interval` delegate to the existing `scope_failures.write`. Their
 existing empty-table and post-write size/error behavior remains in the caller;

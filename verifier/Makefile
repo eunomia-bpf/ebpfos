@@ -1,4 +1,5 @@
 # Standalone only: no root build target includes this file.
+VERIFIER_ROOT := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))
 CXX = clang++-18
 LLVM_CONFIG = llvm-config-18
 BUILD = ../.build/verifier
@@ -24,3 +25,10 @@ $(BUILD)/enum-types: enum_types.cpp ../tools/componentizer/component_link/unit_t
 	mkdir -p $(BUILD)
 	$(CXX) -O2 $(CPPFLAGS) -std=c++17 -Wno-unused-function -MMD -MP -MF $(BUILD)/enum-types.d $< $(LDLIBS) -o $@
 -include $(BUILD)/enum-types.d
+
+PYTHON ?= python3
+OUT ?= $(VERIFIER_ROOT)/../results
+.PHONY: effects-config-controls
+effects-config-controls:
+	$(PYTHON) $(VERIFIER_ROOT)tools/componentizer/effects/test_contracts.py --reader record-only \
+	  --out "$(OUT)/effects-config-controls" --configuration-only
