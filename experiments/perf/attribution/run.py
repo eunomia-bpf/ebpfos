@@ -198,6 +198,8 @@ def main():
                         help='diagnostic only: repeat original batches for this many guest seconds')
     parser.add_argument('--fork-mapped-pages', type=int,
                         help='diagnostic only: fork a process holding this many touched 4KiB pages')
+    parser.add_argument('--prepared-tools', action='store_true',
+                        help='mapped-page diagnostic: consume existing shared helpers without invoking their build')
     parser.add_argument('--callers', action='store_true',
                         help='pause each sample round and read one ordinary caller using image ORC')
     args = parser.parse_args()
@@ -217,10 +219,8 @@ def main():
     if args.fork_mapped_pages is not None:
         if args.workload != 'fork' or not args.profile_seconds or args.fork_mapped_pages < 0:
             parser.error('mapped pages requires a fork diagnostic and a nonnegative page count')
-        bench = args.out/'syscall-bench'
-        if not replay:
-            subprocess.run(['clang-18','-O2','-static',str(Path(__file__).with_name('syscall-bench.c')),
-                            '-o',str(bench)],check=True)
+        from experiments.perf.attribution.syscalls import workload_files
+        bench, _, _ = workload_files(tree, prepared=args.prepared_tools or replay)
         files['syscall-bench'] = bench
     if args.workload=='nginx':
         if args.applications is None:

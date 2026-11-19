@@ -239,6 +239,30 @@ class GuestLifecycle(unittest.TestCase):
         from runtime.measure.host_contention import host_snapshot
         snapshot = host_snapshot([], include_processes=True)
         self.assertIn('STAT', snapshot['visible_processes']['stdout'].splitlines()[0])
+        # Prepared consumers reach the guest with the shared executable and
+        # cannot silently invoke a compiler or make while measuring.
+        from experiments.perf.attribution import syscalls, run as profile_runner
+        ordinary_run = subprocess.run
+        def no_build(command, *args, **kwargs):
+            self.assertNotIn(str(command[0]), ('make', 'clang-18'))
+            if command[0] == 'taskset':
+                return subprocess.CompletedProcess(command, 0)
+            return ordinary_run(command, *args, **kwargs)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cases = [(syscalls, ['--run', 'prepared']),
+                     (profile_runner, ['--out', str(root/'profile'), '--image', 'aot',
+                        '--workload', 'fork', '--count', '1', '--profile-seconds', '1',
+                        '--fork-mapped-pages', '0', '--samples', '0'])]
+            for controller, options in cases:
+                with patch('sys.argv', ['consumer', '--tree', str(root), '--prepared-tools', *options]), \
+                        patch.object(controller, 'record_inputs'), \
+                        patch.object(controller.subprocess, 'run', side_effect=no_build), \
+                        patch.object(controller, 'guest', side_effect=RuntimeError('guest boundary')) as consume:
+                    with self.assertRaisesRegex(RuntimeError, 'guest boundary'):
+                        controller.main()
+                self.assertEqual(consume.call_args.args[3]['syscall-bench'],
+                                 root/'inputs/workloads/syscall-bench')
         # Execute the userspace mapped-page diagnostic without creating a
         # kernel/build copy or another persistent benchmark binary.
         source = Path(__file__).resolve().parents[2]/'experiments/perf/attribution/syscall-bench.c'

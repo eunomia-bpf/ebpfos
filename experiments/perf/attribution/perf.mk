@@ -273,7 +273,7 @@ perf-image-symbols:
 # Diagnostic profiles only; these targets have no compiler/unit/image prerequisite.
 .PHONY: perf-dynamic-profile perf-profile-controls perf-profile-pilot perf-dynamic-compare
 perf-dynamic-profile:
-	$(PYTHON) experiments/perf/attribution/run.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/$(PERF_PROFILE_IMAGE) --image $(PERF_PROFILE_IMAGE) --workload $(PERF_PROFILE_WORKLOAD) --profile-seconds $(or $(PERF_PROFILE_SECONDS),2400) --samples 30000 --interval 0.1 --delay 0 --timeout 10800 --pin-vcpus --cpus 0-3 --callers $(if $(PERF_PROFILE_PAGES),--fork-mapped-pages $(PERF_PROFILE_PAGES),)
+	$(PYTHON) experiments/perf/attribution/run.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/$(PERF_PROFILE_IMAGE) --image $(PERF_PROFILE_IMAGE) --workload $(PERF_PROFILE_WORKLOAD) --profile-seconds $(or $(PERF_PROFILE_SECONDS),2400) --samples 30000 --interval 0.1 --delay 0 --timeout 10800 --pin-vcpus --cpus 0-3 --callers $(if $(PERF_PREPARED_TOOLS),--prepared-tools,) $(if $(PERF_PROFILE_PAGES),--fork-mapped-pages $(PERF_PROFILE_PAGES),)
 
 perf-profile-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q runtime/tests/test_kvm_guest.py::GuestLifecycle::test_cleanup_signals_guest_group
