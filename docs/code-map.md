@@ -84,7 +84,7 @@ than a second source of module ownership.
 | Run the finite readonly-import qualification | [experiments/aot/liveaot/current-rungs/qualify_readonly.py](../experiments/aot/liveaot/current-rungs/qualify_readonly.py) |
 | Qualify the complete projected-formal class on a finite AOT image | [experiments/aot/liveaot/current-rungs/qualify_projected_formals.py](../experiments/aot/liveaot/current-rungs/qualify_projected_formals.py) |
 
-Standalone verifier work is indexed by [verifier/README.md](../verifier/README.md). The source-module rows below describe the files present under `tools/` and `runtime/`.
+Standalone verifier work is indexed by [verifier/README.md](../verifier/README.md); its fixture input/tool choices use the shared case-config reader without connecting a verifier check to the image pipeline. The source-module rows below describe the files present under `tools/` and `runtime/`.
 
 ## Commands and build
 

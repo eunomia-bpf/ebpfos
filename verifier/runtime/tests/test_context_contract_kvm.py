@@ -3,13 +3,12 @@ import csv
 import gzip
 import io
 import json
-import os
 from pathlib import Path
 import subprocess
 import time
 
 import pytest
-from tools.kvm_guest import guest
+from tools.kvm_guest import case_option, guest
 from tests.toolchain import build
 from verifier.runtime.tests.test_derived_source_obligations import artifacts, private_writer_contract, source_sleep_contracts, source_declared_contracts, source_shared_contracts, source_multiple_contracts, source_semantic_contracts, source_blocking_contracts, source_alias_contracts, source_entry_contracts, source_interrupt_sharing, source_irq_transitions, source_irq_flag_reads, unproved_binding_contexts, immutable_callback_dispatch, recorded_entry_sleepability
 
@@ -18,9 +17,9 @@ ROOT = Path(__file__).resolve().parents[3]
 
 @pytest.mark.guest
 def test_execution_context_contracts(request, tmp_path):
-    supplied = os.environ.get('EBPFOS_CONTEXT_INPUTS')
+    supplied = case_option(request, '--inputs', type=Path)
     if not supplied:
-        pytest.skip('set EBPFOS_CONTEXT_INPUTS to the prepared F8 inputs')
+        pytest.skip('add the prepared F8 inputs to --guest-config')
     inputs = Path(supplied)
     image = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')
@@ -75,7 +74,7 @@ exit "$rc"
                                 row['native_effects'] == 'source contracts' for row in programs)
         verdict = 'passed'
     finally:
-        path = ROOT / os.environ.get('EBPFOS_CONTEXT_RESULTS_CSV', 'experiments/formal-f8/results.csv')
+        path = ROOT / case_option(request, '--results-csv', default='experiments/formal-f8/results.csv')
         path.parent.mkdir(parents=True, exist_ok=True)
         exists = path.exists()
         with path.open('a') as stream:

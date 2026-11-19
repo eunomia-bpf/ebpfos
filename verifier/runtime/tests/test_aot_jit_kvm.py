@@ -2,7 +2,6 @@
 import csv
 import gzip
 import io
-import os
 from pathlib import Path
 import subprocess
 import struct
@@ -11,16 +10,16 @@ import pytest
 
 from tools.aot.elf import ELF, RELA
 from tools.aot.jit import finish, objtool
-from tools.kvm_guest import guest
+from tools.kvm_guest import case_option, guest
 
 ROOT = Path(__file__).resolve().parents[3]
 
 
 @pytest.mark.guest
 def test_aot_jit_export(request, tmp_path):
-    supplied = os.environ.get('AOTJIT_INPUTS')
+    supplied = case_option(request, '--inputs', type=Path)
     if not supplied:
-        pytest.skip('set AOTJIT_INPUTS to the built export driver and smoke object')
+        pytest.skip('add the built export driver and smoke object to --guest-config')
     inputs = Path(supplied)
     image = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')

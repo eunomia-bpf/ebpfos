@@ -28,6 +28,12 @@ checks. The old separate test recipe is retained in
 `archive/tests/legacy-verifier-test.mk`. The standalone build target remains
 local to this directory and connects no check to the image pipeline.
 
+Standalone guest tests use the shared `--guest-config` mapping for `--inputs`
+and the context test's optional `--results-csv`. Derived-context fixtures read
+`--derived-plugin` and `--derived-tool` from that mapping, retaining their
+existing tool build defaults when omitted. These arguments select test inputs;
+they add no check to the image pipeline and change no compiled definition.
+
 The reader parses compiled source LLVM IR once per module and reports every
 defined function as JSON Lines. An optional --baseline directory supplies
 the corresponding original modules; absent originals stay unresolved. This
