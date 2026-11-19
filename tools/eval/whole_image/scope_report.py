@@ -4,10 +4,7 @@ import gzip
 import json
 from pathlib import Path
 from scope_failures import write as table
-
-
-def packed(path):
-    return json.load(gzip.open(path,'rt'))
+from scope_interval import read as packed
 
 
 def main():

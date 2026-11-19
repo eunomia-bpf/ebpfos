@@ -2135,3 +2135,8 @@ Scope result CSV writers in `scope_report`, `scope_records`, `scope_body_records
 and `scope_interval` delegate to the existing `scope_failures.write`. Their
 existing empty-table and post-write size/error behavior remains in the caller;
 field order, quoting and newline encoding have one implementation.
+
+Saved JSON readers share `hub_checks.read` for binary JSON decoding and
+`scope_interval.read` for text decoding. `hint_triage`, `scope_report` and
+`scope_rank` delegate rather than repeat decompression/parsing; the pending
+exception adapter and the distinct UTF-16/text behavior remain unchanged.

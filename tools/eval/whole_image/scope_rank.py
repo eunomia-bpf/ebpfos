@@ -12,6 +12,7 @@ from pathlib import Path
 import time
 
 from report import complete_functions
+from scope_interval import read as read_json
 
 
 class Pending(RuntimeError):
@@ -20,8 +21,7 @@ class Pending(RuntimeError):
 
 def read(path):
     try:
-        with gzip.open(path, 'rt') as stream:
-            return json.load(stream)
+        return read_json(path)
     except (FileNotFoundError, EOFError, json.JSONDecodeError) as error:
         raise Pending(str(path)) from error
 

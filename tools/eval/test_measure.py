@@ -1083,11 +1083,12 @@ class Measurement(unittest.TestCase):
             self.assertEqual(published['definitions'], '1')
             self.assertEqual(published['running_ebpf_from_boot'], '1')
             tiers.assert_called_once_with('aot', None, None)
-        self._shared_scope_csv_contracts()
+        self._shared_scope_io_contracts()
 
-    def _shared_scope_csv_contracts(self):
+    def _shared_scope_io_contracts(self):
         from tools.eval.whole_image import (scope_body_records, scope_failures,
                                            scope_interval, scope_records, scope_report)
+        from tools.eval.whole_image import hint_triage, hub_checks, scope_rank
         writers = [scope_report.table, scope_records.table,
                    scope_body_records.table, scope_interval.table]
         rows = [dict(name='a,\n"b"', value=2)]
@@ -1116,6 +1117,29 @@ class Measurement(unittest.TestCase):
                 with self.assertRaises(error):
                     writer(header, [dict(value='x'*1_000_001)])
                 self.assertGreater(header.stat().st_size, 1_000_000)
+            packed = root/'saved.json.gz'
+            value = dict(text='μ', numbers=[1, None, False])
+            packed.write_bytes(gzip.compress(json.dumps(value).encode(), mtime=0))
+            for reader in (hint_triage.read, hub_checks.read, scope_interval.read,
+                           scope_report.packed, scope_rank.read):
+                self.assertEqual(reader(packed), value)
+            # Binary JSON decoding accepts UTF-16; the existing text readers
+            # keep their UTF-8 contract rather than silently changing it.
+            packed.write_bytes(gzip.compress(json.dumps(value).encode('utf-16'), mtime=0))
+            self.assertEqual(hint_triage.read(packed), value)
+            with self.assertRaises(UnicodeDecodeError):
+                scope_report.packed(packed)
+            with self.assertRaises(UnicodeDecodeError):
+                scope_rank.read(packed)
+            packed.write_bytes(gzip.compress(b'{', mtime=0))
+            with self.assertRaises(json.JSONDecodeError):
+                scope_report.packed(packed)
+            with self.assertRaises(scope_rank.Pending) as pending:
+                scope_rank.read(packed)
+            self.assertIsInstance(pending.exception.__cause__, json.JSONDecodeError)
+            with self.assertRaises(scope_rank.Pending) as pending:
+                scope_rank.read(root/'absent.json.gz')
+            self.assertIsInstance(pending.exception.__cause__, FileNotFoundError)
 
     def test_supplied_rung_image_is_measured_without_rebuilding_its_mechanism(self):
         with tempfile.TemporaryDirectory() as directory:

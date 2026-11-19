@@ -9,11 +9,11 @@ from report import cause,owner
 from verifier_diagnostics import classify
 from module_readiness import table_parts
 from publication import locked,submit_locked
+from hub_checks import read
 OUT=ROOT/'archive/history/wk-runs/wk-open-image-hint-triage-20261017'
 GROUPS=('hint-able','not hint-able','unknown')
 PRODUCER_FIELDS=('producer_register','producer_state','producer_instruction','producer_native_call','producer_source','producer_kind','producer_detail')
 
-def read(p):return json.loads(gzip.decompress(p.read_bytes()))
 def report_out(raw):
  return OUT if Path(raw).name=='wk-open-image-20261017T055349Z'else ROOT/'archive/history/wk-runs'/(Path(raw).name+'-hint-triage')
 
