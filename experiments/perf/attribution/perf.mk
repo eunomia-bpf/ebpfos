@@ -1,6 +1,10 @@
 # PERF uses the shared tree runner; these targets do not rebuild Source.
 # MAKEFILES=$PWD/experiments/perf/attribution/perf.mk is read before tree.mk.
 PERF_RUN ?= $(shell date -u +%Y%m%dT%H%M%SZ)
+.PHONY: perf-dynamic-profile-report
+perf-dynamic-profile-report:
+	$(PYTHON) experiments/perf/attribution/compare.py --profile $(PERF_PROFILE_RAW) \
+	 --out $(T)/raw/attribution/$(PERF_RUN)/report --callers
 .PHONY: perf-case-switch-prepare perf-case-switch-run
 .PHONY: perf-case-switch-discover
 perf-case-switch-discover:

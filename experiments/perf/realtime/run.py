@@ -81,7 +81,7 @@ echo CASE_REALTIME_END > /dev/console
   kill -TERM "$cyclic_pid" "$stress_pid" 2>/output/diagnostic-stop.stderr
 ) &
 '''
-        return SETUP + before + after + '\necho done > /output/done\n'
+        return SETUP.replace('/bin/busybox ip link set lo up\n', '') + before + after + '\necho done > /output/done\n'
     return text.replace(timed, before + timed + '\n' + after)
 
 

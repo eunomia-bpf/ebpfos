@@ -216,6 +216,26 @@ class GuestLifecycle(unittest.TestCase):
             self.assertEqual(result['aot']['busy_samples'],10)
             self.assertIsNone(result['top'][0]['native_percent'])
             self.assertIsNone(result['top'][0]['difference'])
+            from experiments.perf.attribution.compare import profile_report
+            with contextlib.redirect_stdout(io.StringIO()):
+                profile_report(folders[0], root/'single', callers=True)
+            single = json.loads((root/'single/summary.json').read_text())
+            self.assertEqual(single['busy_samples'], 0)
+            self.assertEqual(single['top'], [])
+            (folders[1]/'rips.csv').write_text('symbol,samples\ndefault_idle,90\nleaf,10\n')
+            with contextlib.redirect_stdout(io.StringIO()):
+                profile_report(folders[1], root/'single', callers=True)
+            single = json.loads((root/'single/summary.json').read_text())
+            self.assertEqual(single['top'][0]['all_cpu_sample_fraction'], .1)
+            self.assertEqual(single['top'][0]['busy_sample_fraction'], 1)
+            self.assertNotIn('native', single)
+        from experiments.perf.realtime.run import launch
+        config = json.loads((Path(__file__).resolve().parents[2]/'experiments/perf/realtime/config.json').read_text())
+        tools = launch(config, 2, tools_only=True)
+        self.assertNotIn('ip link set lo up', tools)
+        self.assertIn('-i1000', tools)
+        self.assertIn('ip link set lo up', launch(config, 2))
+        subprocess.run(['sh', '-n'], input=tools, text=True, check=True)
         # Execute the userspace mapped-page diagnostic without creating a
         # kernel/build copy or another persistent benchmark binary.
         source = Path(__file__).resolve().parents[2]/'experiments/perf/attribution/syscall-bench.c'

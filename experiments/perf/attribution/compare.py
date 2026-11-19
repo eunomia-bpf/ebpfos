@@ -6,13 +6,17 @@ images, the difference in percentage points, and the perfork cost each image
 measured. It runs nothing: both halves are already measured.
 
 usage: compare.py --native DIR --aot DIR --out DIR
+       compare.py --profile DIR --out DIR [--callers]
 """
 import argparse
 import csv
 import json
 import gzip
+import sys
 from collections import Counter
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from tools.common import write_csv_stream, read_packed_json
 
 
 def load(folder):
@@ -61,13 +65,46 @@ def caller_rows(native, aot):
     return sorted(rows, key=lambda row:-abs(row['all_cpu_sample_fraction_difference'] or 0))
 
 
+def profile_report(folder, output, callers=False):
+    """Report one captured image without inventing a comparison arm."""
+    arm = load(folder)
+    rows = [dict(symbol=name, samples=n,
+                 all_cpu_sample_fraction=n/arm['all_samples'] if arm['all_samples'] else None,
+                 busy_sample_fraction=n/arm['total'] if arm['total'] else None)
+            for name, n in arm['busy'].most_common()]
+    output.mkdir(parents=True, exist_ok=True)
+    with (output/'profile.csv').open('w', newline='') as stream:
+        write_csv_stream(stream, rows, ['symbol', 'samples', 'all_cpu_sample_fraction',
+                                       'busy_sample_fraction'])
+    if callers:
+        with (folder/'callers.csv').open() as stream:
+            observed = [dict(symbol=row['symbol'], caller=row['caller'], samples=int(row['samples']),
+                all_cpu_sample_fraction=int(row['samples'])/arm['all_samples'] if arm['all_samples'] else None)
+                for row in csv.DictReader(stream)]
+        with (output/'callers.csv').open('w', newline='') as stream:
+            write_csv_stream(stream, observed, ['symbol', 'caller', 'samples', 'all_cpu_sample_fraction'])
+    summary = dict(folder=str(folder), all_samples=arm['all_samples'], busy_samples=arm['total'],
+        instrumented_elapsed=arm['elapsed'],
+        scope='Single captured image; sample shares are not per-call costs or a Native ratio', top=rows[:15])
+    for name in ('sampler', 'caller-status', 'contention'):
+        path = folder/(name+'.json')
+        summary[name] = read_packed_json(path) if path.exists() else None
+    (output/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
+    print(json.dumps(summary))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument('--native', type=Path, required=True)
-    parser.add_argument('--aot', type=Path, required=True)
+    parser.add_argument('--native', type=Path)
+    parser.add_argument('--aot', type=Path)
+    parser.add_argument('--profile', type=Path, help='report one captured image without a paired comparison')
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--callers', action='store_true', help='compare observed ORC callers separately')
     args = parser.parse_args()
+    if args.profile is not None:
+        return profile_report(args.profile, args.out, args.callers)
+    if args.native is None or args.aot is None:
+        parser.error('provide --profile or both --native and --aot')
     args.out.mkdir(parents=True, exist_ok=True)
     native, aot = load(args.native), load(args.aot)
     names = set(native['busy']) | set(aot['busy'])
