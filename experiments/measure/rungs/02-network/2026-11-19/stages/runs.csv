@@ -1,0 +1,2 @@
+run,status,definitions,compiled,running_ebpf_from_boot,verified,live_replaceable,native,step_seconds,raw
+verification,verified,26867,26867,,,,1,1.9834614768624306,/workspaces/store/trees/edit-loop-native/raw/measure-20261119T201928Z

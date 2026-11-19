@@ -1,0 +1,62 @@
+{
+  "status": "compiled",
+  "stage": "compilation",
+  "error": "",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/measure-20261119T201928Z",
+  "definition_image": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+  "step_seconds": 1.9834614768624306,
+  "completed_items": [],
+  "timestamp": "2026-11-19T20:19:36.107693+00:00",
+  "image_inputs": "/workspaces/store/trees/edit-loop-native/raw/measure-20261119T201928Z/image-inputs.json",
+  "repository": {
+    "commit": "c4c98acc852f37225c217f6dac386688c7e5eb2e",
+    "drafts": "docs/paper-milestones.md"
+  },
+  "images": [],
+  "stage_use": "fresh",
+  "image_identity": [
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
+      "bytes": 5436416,
+      "mtime_ns": 1795119554380412013,
+      "mtime": "2026-11-19T20:19:14+00:00",
+      "state": "recorded at attempt start; execution unestablished"
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux",
+      "bytes": 141422224,
+      "mtime_ns": 1795119545224424996,
+      "mtime": "2026-11-19T20:19:05+00:00",
+      "state": "recorded at attempt start; execution unestablished"
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+      "bytes": 4146176,
+      "mtime_ns": 1795072083052130591,
+      "mtime": "2026-11-19T07:08:03+00:00",
+      "state": "recorded at attempt start; execution unestablished"
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+      "bytes": 124870864,
+      "mtime_ns": 1795072077653149620,
+      "mtime": "2026-11-19T07:07:57+00:00",
+      "state": "recorded at attempt start; execution unestablished"
+    }
+  ],
+  "source_state_observation": {
+    "path": "/workspaces/store/trees/edit-loop-native/raw/source-state.json",
+    "record": {
+      "repository": {
+        "commit": "c4c98acc852f37225c217f6dac386688c7e5eb2e",
+        "status": " M docs/paper-milestones.md\n"
+      },
+      "kernel": {
+        "commit": "7538567c23e20a0480e3e0b4777359f5983dd5f4",
+        "status": ""
+      }
+    },
+    "scope": "configuration-time source record; image producer unestablished"
+  },
+  "input_use": "unrecorded"
+}
