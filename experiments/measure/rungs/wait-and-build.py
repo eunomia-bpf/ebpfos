@@ -44,6 +44,20 @@ def wait_for(marker, timeout, interval=30):
     return dict(found=True, polls=polls, waited_seconds=round(time.monotonic()-started, 1))
 
 
+def step_times(path):
+    """Read tree_steps.sh's own record: "target=NAME rc=N seconds=N start=N"."""
+    steps = []
+    if not path.is_file():
+        return steps
+    for line in path.read_text().splitlines():
+        fields = dict(field.split('=', 1) for field in line.split() if '=' in field)
+        if 'target' not in fields or 'rc' not in fields:
+            continue
+        steps.append(dict(target=fields['target'], rc=int(fields['rc']),
+                          seconds=float(fields['seconds'])))
+    return steps
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--tree', type=Path, required=True)
@@ -76,21 +90,25 @@ def main():
               'lane is still reading', flush=True)
         return 3
 
-    # The rung switch and the build, one make per target so a failing step
-    # stops the next and its own log keeps make's words.
+    # The rung switch and the build through the tree's one image entry point,
+    # so this lane does not carry a second copy of the target loop. tree.mk's
+    # `image` target runs the same targets through tree_steps.sh and records
+    # each step's rc and wall time in OUT/times.txt, which is read back into
+    # wait.json below.
     environment = dict(os.environ, RUNG=args.rung, JOBS=str(args.jobs))
-    for target in args.targets:
-        started = time.time()
-        with (args.out/(target+'.log')).open('ab') as log:
-            code = subprocess.call(['make', '-f', 'tools/aot/tree.mk', 'T='+str(args.tree), target],
-                                   cwd=str(ROOT), env=environment, stdout=log, stderr=log)
-        record.setdefault('steps', []).append(dict(target=target, rc=code,
-                                                   seconds=round(time.time()-started, 1)))
+    started = time.time()
+    code = subprocess.call(['make', '-f', 'tools/aot/tree.mk', 'T='+str(args.tree),
+                            'JOBS='+str(args.jobs), 'image', 'OUT='+str(args.out)],
+                           cwd=str(ROOT), env=environment)
+    steps = step_times(args.out/'times.txt')
+    if not steps:
+        steps = [dict(target=target, rc=code, seconds=None) for target in args.targets]
+    for step in steps:
+        record.setdefault('steps', []).append(step)
         (args.out/'wait.json').write_text(json.dumps(record, indent=2)+'\n')
-        print('target=%s rc=%d' % (target, code), flush=True)
-        if code:
-            return code
-    return 0
+        print('target=%s rc=%s' % (step['target'], step['rc']), flush=True)
+    print('steps finished in %.1f s, rc %d' % (time.time()-started, code), flush=True)
+    return code
 
 
 if __name__ == '__main__':

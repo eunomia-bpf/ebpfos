@@ -5,6 +5,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'tools'))
 from kvm_guest import GuestProcess
+from kvm_guest.command import qemu_command
 
 def read(path):return json.loads(gzip.decompress(path.read_bytes()))
 def packed(path,data):
@@ -37,7 +38,7 @@ def main():
  source=ROOT/'experiments/wk-busybox-open/definition_json.cpp';flags=shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','support'],text=True))
  command('definition-json-build',['clang++-18','-O2',*flags,'-std=c++17','-DNATIVE_DEFINITION="'+str(work/'module-native.def')+'"',source,'-o',work/'definition-json'])
  parsed=command('definition-json',[work/'definition-json']);packed(raw/'candidate-definition.json.gz',json.loads(parsed))
- image=work/'image';kernel=image/'arch/x86/boot/bzImage';argv=['qemu-system-x86_64','-enable-kvm','-cpu','host','-smp','4','-m','4096','-kernel',str(kernel),'-initrd',str(old/'registry-guest/initramfs.gz'),'-append','console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init','-nographic','-no-reboot']
+ image=work/'image';kernel=image/'arch/x86/boot/bzImage';argv=qemu_command(kernel,old/'registry-guest/initramfs.gz',options=('-enable-kvm','-cpu','host','-smp','4','-m','4096'))
  started=time.monotonic();log=work/'registry.serial.log'
  with log.open('wb') as stream:
   guest=GuestProcess(argv,timeout=180,stdout=stream,stderr=subprocess.STDOUT)

@@ -15,6 +15,7 @@ import time
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
 from kvm_guest import GuestProcess
+from kvm_guest.command import qemu_command
 HERE = Path(__file__).resolve().parent
 
 
@@ -310,11 +311,8 @@ echo V_SCALAR_RC=$status
         packed = subprocess.run(['cpio', '--null', '-o', '-H', 'newc', '--quiet'],
             cwd=fs, input=listing, capture_output=True, check=True)
         initrd.write_bytes(gzip.compress(packed.stdout, compresslevel=1))
-        argv = list(map(str, ['qemu-system-x86_64', '-enable-kvm', '-cpu', 'host',
-            '-smp', '4', '-m', '1024', '-kernel',
-            (a.native_image or a.image) if mode == 'native' else a.image, '-initrd', initrd,
-            '-append', 'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init',
-            '-nographic', '-no-reboot']))
+        argv = qemu_command((a.native_image or a.image) if mode == 'native' else a.image,
+                             initrd)
         row = {'label': mode + '-kvm', 'argv': argv}
         commands.append(row)
         path = a.out / (mode + '-kvm.log')

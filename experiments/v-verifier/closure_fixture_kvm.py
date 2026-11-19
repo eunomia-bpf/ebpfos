@@ -10,6 +10,7 @@ import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
 from kvm_guest import GuestProcess
+from kvm_guest.command import qemu_command
 
 
 def run_guest(root, out, build, image, mode, program, counts, commands):
@@ -45,9 +46,7 @@ echo V_CLOSURE_RC=$status
         packed = subprocess.run(['cpio', '--null', '-o', '-H', 'newc', '--quiet'],
             cwd=fs, input=listing, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True)
         subprocess.run(['gzip', '-1'], input=packed.stdout, stdout=archive, check=True)
-    argv = list(map(str, ['qemu-system-x86_64', '-enable-kvm', '-cpu', 'host', '-smp', '4', '-m', '1024',
-        '-kernel', image, '-initrd', build / (mode + '-initramfs.gz'),
-        '-append', 'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init', '-nographic', '-no-reboot']))
+    argv = qemu_command(image, build / (mode + '-initramfs.gz'))
     entry = {'label': mode + '-kvm', 'argv': argv}
     commands.append(entry)
     (out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')

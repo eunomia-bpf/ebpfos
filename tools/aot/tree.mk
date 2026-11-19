@@ -55,8 +55,17 @@ ifeq ($(T),)
 $(error set T to the build tree)
 endif
 
-.PHONY: all sync native tools features units export aot
+.PHONY: all sync image native tools features units export aot
 all: boot
+
+# The one image entry point: switch the rung, then build it, recording each
+# step's rc and wall time. A lane that needs a recorded build calls this, not a
+# second script -- `tools/aot/step_profile record` keeps the cpu sampler beside
+# the step times. OUT names where the records land.
+image:
+	@test -n "$(OUT)" || { echo "set OUT=<records dir> for target image" >&2; exit 2; }
+	$(PYTHON) -m tools.aot.step_profile record $(OUT) -- \
+	  sh experiments/edit-loop/tree_steps.sh $(T) $(OUT) config boot
 
 # The tree's rung: run once to switch it; a later native then rebuilds what
 # the configuration changed.

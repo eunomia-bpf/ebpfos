@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
 from kvm_guest import GuestProcess
+from kvm_guest.command import qemu_command
 HERE = Path(__file__).resolve().parent
 
 
@@ -477,11 +478,9 @@ echo V_CLOSURE_RC=$status
                 cwd=fs, input=listing.stdout, stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE, check=True)
             subprocess.run(["gzip", "-1"], input=cpio.stdout, stdout=archive, check=True)
-        argv = ["qemu-system-x86_64", "-enable-kvm",
-            "-cpu", "host", "-smp", "4", "-m", args.guest_memory,
-            "-kernel", image, "-initrd", build / "initramfs.gz",
-            "-append", "console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init",
-            "-nographic", "-no-reboot"]
+        argv = qemu_command(image, build / "initramfs.gz",
+                             options=("-enable-kvm", "-cpu", "host", "-smp", "4",
+                                      "-m", args.guest_memory))
         commands.append({"label": mode + "-kvm", "argv": [str(v) for v in argv]})
         (run / "commands.json").write_text(json.dumps(commands, indent=2) + "\n")
         log_path = run / (mode + "-kvm.log")
