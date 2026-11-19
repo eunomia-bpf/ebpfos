@@ -2296,22 +2296,25 @@ rows come out.
 
 ### What the unbuilt rungs can answer without a build (operator 08:25: no image is built again)
 
-- **02-network**: its `boot` (row `2026-11-15-02`, 26,864 definitions) and a **retained,
-  interrupted live** in the same raw `measure-20261115T092755Z`: 47 pieces planned, **38
-  wrote a receipt**, 5,008 definitions answered, **4,849 restored**, 9 pieces missing
-  (`batch-000-c01`, `-c08`, `batch-001-c11`, `batch-002-c03`, `batch-003-c00..c04`).
-  Every answered definition is real evidence; the 9 missing pieces make any whole-image
-  total a **lower bound**, not the configuration's number. It also predates the census-tier
-  plan, so its guests ran with `auto` tiers. A `--resume` on that same raw would finish
-  the 9 pieces, but it starts guests on the **01-minimal image that replaced 02-network's**
-  — the runtime arm loads into the booted Native kernel, so its image identity check
-  compares `native.bzImage` (unchanged since 07:08) and would pass while the AOT image
-  under it is not 02-network's. So: no resume without a build, and no build under 08:25.
-- **03-filesystems**: `03-filesystems` has rows from 2026-11-13 (29,904 definitions) but
-  **no live transaction at all**, and its image is not on disk. Under 08:25 it can carry
-  definitions/compiled/running/verified/native from the retained raw and nothing for
-  number 5.
-- What remains for both, in one sentence: their two unbuilt numbers (number 5 for
-  03-filesystems, a whole-image number 5 for 02-network) need an image built at
-  `a9fb3c7c94`, which the operator's 08:25 words forbid. I record the shortfalls here
-  rather than publish a lower bound as a configuration's row.
+- **02-network**: its `boot` is intact (row `2026-11-15-02`, 26,864 definitions, verified
+  26,863) and it published **no live stage, so number 5 has no evidence at all** — not a
+  lower bound, nothing. *Correction (09:30 UTC) to what I wrote here at 09:1x:* I reported a
+  "retained, interrupted live in the same raw: 47 pieces, 38 receipts, 4,849 restored". That
+  `live/` folder is **my own accidental rerun of today at 07:19–07:42**, not the 11-15
+  attempt: every file in it is dated 11-19 (`exclusions.json`, `arm-notes.json`,
+  `workload.sh`, all 47 plans, all 38 receipts), its `exclusions.json` says
+  `planned: 22217`, and its plans are **01-minimal's export**, cut off at 47 of 211 pieces
+  when the lane was killed. Those receipts ran on `native.bzImage`, which at 07:08 was the
+  **network Native**, so it is a minimal-plan workload on a network kernel: neither
+  configuration's evidence under one image and one base. 02-network's own 11-15 files are
+  untouched (`boot/`, `boot-command.json`, `final-definitions*` all 11-15 09:28) and its
+  published attempt carries only `stages/compilation` and `stages/verification`.
+- **03-filesystems**: rows from 2026-11-13 (29,904 definitions, 11,093 verified) but **no
+  live transaction at all**, and its image is not on disk, so number 5 has no evidence
+  either.
+- Under 08:25 exactly **two** configurations carry a number 5: 04-isolation (29,145, commit
+  `af71d674d5`) and 01-minimal (20,117, from its own image and raw). The other two need an
+  image built at `a9fb3c7c94`, which the operator's 08:25 words forbid. A resumed run cannot
+  stand in: the live arm's image check compares `native.bzImage`, which survives a rung
+  switch, while the aot arm publishes into `aot.bzImage`, which the switch replaces
+  (lesson `docs/lessons/a-resumed-rung-live-can-run-on-the-wrong-image.md`).
