@@ -2323,9 +2323,26 @@ rows come out.
 
 ### Clean-up check by re-derivation (CONFIGS, 2026-11-19 10:0x UTC)
 
-Re-ran `tools.eval.measure --resume` over each rung's own committed attempt into a scratch
-`/tmp` out root, and compared the six-number table of every rung with what is committed. All
-four rows come back **identical**:
+**Correction (2026-11-19 10:20 UTC): this check proved nothing, and CORE's `0630c573b2` is
+right.** What I re-ran was `--resume` against attempts that have **no `image-inputs.json`**
+— that record was introduced by `eee9120b7b` at 09:35, and all 72 `raw/measure-*` folders
+predate it. So `retain_image_inputs` refused every one of them and **`measure()` returned 1
+before writing anything**; `diff -r` then compared a copied folder with an untouched copy of
+itself. Re-run to confirm, 04-isolation exits 1 with `retained attempt has no image input
+observations; report its retained results without resuming execution` and its folder is
+byte-identical for that reason, not because the numbers recompute. So the table below states
+what each row *says*, not something this check re-derived:
+
+The re-derivation a reader can repeat today is therefore **none** for these four attempts
+until each has an image observation captured by a fresh run; `--republish` does not fill the
+gap either, because it copies the published stage folder and pages (`shutil.copytree`,
+`saved_rows = read_tiers(source_table)`) and recomputes no row. What the clean-up's move is
+actually proven by is narrower and still true: the live step reaches the same plan from the
+real tree (`python3 -m tools.eval live --exclusions-only` → planned 22,217, causes
+`{export_failed 1, retired_init_text 1670, runtime_hang 6, aot_outside_core_text 12}`), the
+01-minimal row was rewritten by a live join at 09:20 with its numbers unchanged, and the
+module's own controls (27/27, USECASE `36986f4bbd`) cover the resume gate. Mark the four-row
+re-derivation as historical.
 
 | rung | definitions | compiled | running_ebpf_from_boot | verified | live_replaceable | native |
 |---|---:|---:|---:|---:|---:|---:|
@@ -2346,7 +2363,7 @@ is 04-isolation's verified count and not 01-minimal's. Writing it into the minim
 would be a number from another configuration's base.
 
 `--out` layout matters for this: `--resume` looks for `<out>/rungs/<rung>/????-??-??*/result.json`,
-so a scratch tree must be `<tmp>/rungs/<rung>/`, not `<tmp>/<rung>/`; with the wrong layout
-`--resume` says "no existing measurement attempt to resume" and the command becomes a fresh
-run, which boots the tree's image. Nothing was built or booted to completion here (one
-stray fresh run reached `image-workloads`, failed at launch, and left `results/` alone).
+so a scratch root must be `<tmp>/rungs/<rung>/`, not `<tmp>/<rung>/`; with the wrong layout
+`--resume` says "no existing measurement attempt to resume" and becomes a fresh run, which
+boots the tree's image (one such stray reached `image-workloads`, failed at launch, and left
+`results/` alone).
