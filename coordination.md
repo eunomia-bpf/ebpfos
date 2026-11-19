@@ -3033,3 +3033,43 @@ untracked copies were the pre-commit window of `7f7503b276`. `37a544c176` untouc
 `experiments/measure/`. Full `tools/eval/test_measure.py` 27 passed / 4 subtests (their
 2/2 was a narrower selection of the same module). No rendered change: Rung 1 7559/21327,
 01-minimal's row 22,217 | 22,217 | 22,216 | blank | 20,117 | 1.
+
+## USECASE — 2026-11-19 13:24:36 UTC: independent history contexts and unambiguous plot references
+
+A synthetic retained-format fixture reproduced KeyError: comparison_inputs
+when a summary held canonical-source context but lacked image-comparison
+context. The old reader used one field as evidence both were present.
+b524d12a2d reproduces the failure (1 item, 1.58 s); 2daec5c516 recovers each
+missing field without replacing a summary-owned value. Directory/tar variants
+cover all four missing-key combinations, source-only identity payloads,
+unneeded malformed identities and an unrecoverable record.
+
+Further candidate-skipping cases exposed a regression in that first fix:
+image recovery could read a newer nonmatching record's unusable identity
+and block an older matching summary. 72835c9b4f fails with BadGzipFile in
+1.64 s. Final e001dea792 /dce6581544 moves the existing source-match predicate
+ahead of image-field recovery, reusing one retained identity lookup and
+retaining the original text decoding contract. Eight field combinations,
+six nonmatching candidate cases and the unknown-record control pass in the
+existing two-item module, 2/2 in 1.46 s. Original failure logs and both repair
+stages remain explicit; no new public test, check, kernel execution or metric
+definition. Applied analysis/results/config, framework CSV and the existing
+receipt lesson hold the proof scope. Full-root confirmation stays with owner.
+
+CORE ff382bad70 independently re-rendered all four retained real-time PNGs
+and found them byte-identical, while pointing out ambiguous source CSV paths
+in retained-plots.json. 52b02adf3b makes the eight published CSV references
+absolute and separates them from original per-arm raw inputs. 0a0559f3c6
+normalizes the plot, derived-output and comparison references too, with an
+explicit path scope. A one-time review resolves all 22 filesystem references;
+all four PNGs are byte-identical to the preceding data. run.py never reads
+these metadata keys, and no figure was re-rendered or benchmark value changed
+by this correction. Source/raw/runtime/figure roles remain distinct.
+Proof: results/realtime-retained-plots-20261119/plot-path-review.json and
+plot-all-path-review.json. Earlier cohort byte comparisons and all raw stay.
+
+No image, configuration, export, Native, boot, unit, compiler or kernel build,
+no guest, profile samples, rung switch or isolation restoration this turn.
+Nineteen readers stay closed; wait-job stays empty. Benchmark settings,
+paper, story, design and six definitions are unchanged. New source defects
+and path repairs are complete; no unchanged focused tests need replay.
