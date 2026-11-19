@@ -3,14 +3,13 @@ import csv
 import gzip
 import io
 import json
-import os
 from pathlib import Path
 import subprocess
 
 import pytest
 
 from tests.toolchain import ROOT, libbpf
-from tools.kvm_guest import guest
+from tools.kvm_guest import case_option, guest
 from tools.common import run_logged
 
 
@@ -103,10 +102,10 @@ def test_native_memory_contracts(request, tmp_path, *, supplied=None, native_mem
 @pytest.mark.guest
 def test_native_reference_contract_inference(request, tmp_path):
     """Execute the production inference tool; no synthetic release body runs."""
-    supplied = os.environ.get('NATIVE_REFERENCE_CONTRACT_INPUTS')
-    tool = os.environ.get('NATIVE_REFERENCE_CONTRACT_TOOL')
+    supplied = case_option(request, '--inputs', type=Path)
+    tool = case_option(request, '--tool', type=Path)
     if not supplied or not tool:
-        pytest.skip('set NATIVE_REFERENCE_CONTRACT_INPUTS and NATIVE_REFERENCE_CONTRACT_TOOL')
+        pytest.skip('provide --inputs and --tool in --guest-config for this test')
     inputs = Path(supplied)
     image = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')

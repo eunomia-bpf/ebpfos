@@ -1093,6 +1093,12 @@ class Measurement(unittest.TestCase):
             with patch.object(test_static_roots_kvm, 'run_epoch', side_effect=forwarded_inputs) as run:
                 test_static_roots_kvm.test_static_population_epoch(request, root/'scratch', 'native')
             run.assert_called_once()
+            from runtime.tests import test_required_declaration_kvm, test_required_explicit_kvm
+            with patch.object(test_required_declaration_kvm.controls, 'test_required_call') as run:
+                test_required_declaration_kvm.test_required_declaration(request, root/'scratch')
+                test_required_explicit_kvm.test_required_explicit(request, root/'scratch')
+            self.assertEqual([call.kwargs for call in run.call_args_list],
+                             [dict(extracted=True), dict(explicit=True)])
         with tempfile.TemporaryDirectory() as directory:
             p = Path(directory)
             (p/'definitions.tsv').write_text('id\tfunction\n0\tf\n')

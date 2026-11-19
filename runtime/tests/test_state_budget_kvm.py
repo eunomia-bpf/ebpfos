@@ -3,14 +3,13 @@ import csv
 import gzip
 import io
 import json
-import os
 from pathlib import Path
 import subprocess
 
 import pytest
 
 from tests.toolchain import libbpf
-from tools.kvm_guest import guest
+from tools.kvm_guest import case_option, guest
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -35,7 +34,7 @@ def test_state_budget(request, tmp_path, extended):
     (output / 'build.json').write_text(json.dumps(dict(argv=command,
         rc=built.returncode, stdout=built.stdout, stderr=built.stderr), indent=2))
     built.check_returncode()
-    baseline = os.environ.get('BPF_STATE_EXTENDED_BASELINE_IMAGE' if extended else 'BPF_STATE_BASELINE_IMAGE')
+    baseline = case_option(request, '--baseline')
     arms = [('baseline', Path(baseline), '--baseline')] if baseline else []
     arms.extend([('candidate', image, ''), ('invalid', image, '--invalid')])
     if extended:
