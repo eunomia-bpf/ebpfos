@@ -13,6 +13,8 @@ from contextlib import nullcontext
 import sys
 from collections import defaultdict
 from zipfile import ZIP_STORED, ZipFile
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from tools.common import json_lines
 
 

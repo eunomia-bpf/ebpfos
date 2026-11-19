@@ -250,6 +250,14 @@ class MeasurementIOAssertions:
                 {key:row[key] for key in ('function', 'compiled')},
                 separators=(',', ':')).encode()+b'\n' for row in records))
             self.assertEqual(compact[4:8], b'\0'*4)
+            # Flat imports are used by retained readers outside the repository
+            # working directory; pytest's project paths must not mask them.
+            subprocess.run([sys.executable, '-I', '-c',
+                'import sys; sys.path.insert(0, sys.argv[1]); import retention, gzip; '
+                'assert gzip.decompress(retention.comparison_table('
+                'gzip.compress(b\'{"function":"f","compiled":true}\\n\'))) '
+                '== b\'{"function":"f","compiled":true}\\n\'',
+                str(measure.ROOT/'tools/eval/whole_image')], cwd=root, check=True)
             self.assertEqual(scope_interval.rows(path), records)
             self.assertEqual(scope_arguments.read_rows(path, []), records)
             self.assertEqual(scope_arguments.read_rows(path, ['function']),
