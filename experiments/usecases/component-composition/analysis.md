@@ -8492,3 +8492,30 @@ This narrows one earlier caveat rather than confirming a new result: the
 `judge.py`'s `witnessed_*` conditions, and this table shows those were the
 right sources. The data files live under the tree's `raw/components/`, so they
 are not repository content; the reader fix is committed in `scoped.py`.
+
+### The defect was dataset-wide, and the fix checks out on all of it
+
+The read defect was not confined to the case-2 runs: the same transaction
+shape (publication under `copy['load']`) appears in the older agent runs too,
+so **77 of 84** `observations.json` files in the tree read `published: false`
+for every phase — including runs whose CSV says `linked 1 restored 1`.
+
+Refreshed all of them from their own `guest-output.tar.gz` with the corrected
+lookup: **61 runs, 797 receipts** changed (`agent-four-20261113`,
+`agent-filemap-boot-20261112` and the rest of the 2026-11-12/13 batch among
+them); 4 runs had no publication block and were left alone.
+
+Checked the result against an independent column rather than trusting the
+rewrite:
+
+- **1322 phases compared** across every run that has both a `scoped.csv` and a
+  refreshed `observations.json`, comparing `observations.published` (any
+  receipt true) with `linked_entries > 0`.
+- **0 disagreements.** The only phases reading `False` are the ones whose CSV
+  reports `linked 0` — the refused phases, as expected.
+- Separately, **0 receipts** claim a publication while their load receipt has a
+  nonzero `load_error`.
+
+So the field now carries the fact it was always meant to, and the earlier
+descoped claim in this file still holds: no verdict depended on it, because
+`judge.py` reads the CSV and the transaction directly.
