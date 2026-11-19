@@ -1,7 +1,7 @@
 """Compile retained units with the register-call ABI and compare saved objects."""
 import argparse,gzip,json,subprocess,threading
 from pathlib import Path
-from tools.common import thread_map
+from tools.common import thread_map, write_packed
 
 
 def main():
@@ -39,7 +39,7 @@ def main():
                 if actual!=saved:
                     for leaf in ['source.bc','after.bc','after.o']:(raw/(index+'-'+leaf+'.gz')).write_bytes(gzip.compress((folder/leaf).read_bytes()))
         except (OSError,ValueError) as error:result['diagnostic']=str(error)
-        (raw/(index+'-commands.json.gz')).write_bytes(gzip.compress(json.dumps(commands).encode()))
+        write_packed(raw/(index+'-commands.json.gz'), commands, parents=False, mtime=None)
         with lock:
             results.append(result)
             with (raw/'functions.jsonl').open('a') as stream:stream.write(json.dumps(result)+'\n')

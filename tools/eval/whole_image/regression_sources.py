@@ -4,7 +4,7 @@ import gzip
 import json
 from pathlib import Path
 from zipfile import ZIP_STORED, ZipFile
-from tools.common import json_lines
+from tools.common import json_lines, write_packed
 
 
 def capture(raw, previous, rows, prior_roots, regressed=()):
@@ -57,8 +57,7 @@ def capture(raw, previous, rows, prior_roots, regressed=()):
         earlier_first_stops=len(set(regressed)), retained=sum(r['status']=='retained' for r in records),
         missing=sum(r['status']=='missing' for r in records), archive_bytes=target.stat().st_size,
         compiler_calls=0, kvm_calls=0, admission_credit=0)
-    (raw/'regression-typed-inputs-summary.json.gz').write_bytes(
-        gzip.compress(json.dumps(summary, sort_keys=True).encode(), mtime=0))
+    write_packed(raw/'regression-typed-inputs-summary.json.gz', summary, parents=False, mtime=0, sort_keys=True)
     return records, summary
 
 

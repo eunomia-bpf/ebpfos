@@ -16,7 +16,7 @@ sys.path.insert(0,str(CODE))
 import run as runner
 from scope_load import verify
 from subprograms import configure_names,collect_evidence
-from tools.common import write_csv, json_lines
+from tools.common import write_csv, json_lines, write_packed
 
 
 def ready_objects(directory,excluded=(),limit=None,requested=None):
@@ -79,6 +79,6 @@ def main():
         whole_image_admission_gain_measured=False,recorded_at=time.time())
     (a.report/'results.csv').write_text('programs,own_body_admitted,complete_loads,reused,fresh_verdicts,whole_image_admission_gain_measured\n'+
         f"{len(rows)},{summary['own_body_admitted']},{summary['complete_loads']},{measured['reused']},{measured['fresh_verdicts']},False\n")
-    (destination/'summary.json.gz').write_bytes(gzip.compress(json.dumps(summary).encode(),mtime=0))
+    write_packed(destination/'summary.json.gz', summary, parents=False, mtime=0)
     (destination/'functions.jsonl.gz').write_bytes(gzip.compress((''.join(json.dumps(r)+'\n'for r in rows.values())).encode(),mtime=0))
     print(json.dumps(summary),flush=True)

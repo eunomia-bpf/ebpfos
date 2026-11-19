@@ -4,7 +4,7 @@ import gzip
 import json
 from pathlib import Path
 from zipfile import ZIP_STORED, ZipFile
-from tools.common import json_lines
+from tools.common import json_lines, write_packed
 
 
 def capture(raw, rows):
@@ -47,8 +47,7 @@ def capture(raw, rows):
     summary = dict(selected=len(records), retained=sum(r['status']=='retained' for r in records),
         missing=sum(r['status']=='missing' for r in records), archive_bytes=target.stat().st_size,
         compiler_calls=0, kvm_calls=0)
-    (raw/'admitted-sources-summary.json.gz').write_bytes(
-        gzip.compress(json.dumps(summary, sort_keys=True).encode(), mtime=0))
+    write_packed(raw/'admitted-sources-summary.json.gz', summary, parents=False, mtime=0, sort_keys=True)
     return records, summary
 
 
@@ -65,8 +64,7 @@ def extract(raw, destination):
             data = gzip.decompress(archive.read(row['member']))
             (destination/(str(row['id'])+'.bc')).write_bytes(data)
             available.append(row)
-    (destination/'artifact-manifest.json.gz').write_bytes(
-        gzip.compress(json.dumps(available, sort_keys=True).encode(), mtime=0))
+    write_packed(destination/'artifact-manifest.json.gz', available, parents=False, mtime=0, sort_keys=True)
     return available
 
 

@@ -2,7 +2,7 @@
 from pathlib import Path
 from collections import Counter
 import argparse,csv,gzip,json,sys
-from tools.common import json_lines, thread_map
+from tools.common import json_lines, thread_map, write_packed
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from retention import retained_loads, load_records
 from call_free_closure import complete_loaded
@@ -85,7 +85,7 @@ def measure(source,out,jobs=4,raw_subdir=None,reuse_from=()):
     # Preserve finished analysis before a CSV/schema error can discard it.
     for name,value in [('input-snapshot',dict(publication=snapshot,counts=counts)),
                        ('proofs',proofs),('records',records),('replays',replays)]:
-        (raw/(name+'.json.gz')).write_bytes(gzip.compress(json.dumps(value).encode(),mtime=0))
+        write_packed(raw/(name+'.json.gz'), value, parents=False, mtime=0)
     table(out,'functions',records)
     table(out,'independent-readback',replays or[dict(result='no additional emitted closure established',new_compiler_calls=0,new_KVM_calls=0)])
     table(out,'audit-stops',audit_classes(records))

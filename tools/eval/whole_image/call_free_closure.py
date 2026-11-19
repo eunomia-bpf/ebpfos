@@ -6,7 +6,7 @@ unassessed by this audit; a failed audit is not a compiler/verifier rejection.
 from tools.aot.elf import ELF, EHDR, ELFError
 from pathlib import Path
 import argparse,csv,gzip,io,json,re,struct,subprocess,sys,tempfile
-from tools.common import thread_map
+from tools.common import thread_map, write_packed
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from retention import retained_loads, load_records
 
@@ -163,9 +163,9 @@ def measure(source,out,scratch,jobs):
     summary=dict(original_functions=len(inventory),source_call_asm_free_leaves=sum(source_leaf(r)for r in inventory.values()),own_admitted_leaves=len(selected),eligible_complete_admitted_leaves=sum(complete_loaded(r)for r in selected),own_only_complete_load_rejected=sum(not complete_loaded(r)for r in selected),singleton_closures_established=len(accepted),unassessed_originals=len(inventory)-len(accepted),new_KVM_calls=0,new_original_compiles=0,scope='lower bound from exact prior KVM-loaded roots; not a complete closure census or source-equivalence proof')
     table(out,'counts',[summary])
     table(out,'causes',[dict(cause=c,functions=sum(r['status']==c for r in records))for c in sorted({r['status']for r in records},key=lambda c:-sum(r['status']==c for r in records))])
-    (raw/'proofs.json.gz').write_bytes(gzip.compress(json.dumps(proofs).encode(),mtime=0))
+    write_packed(raw/'proofs.json.gz', proofs, parents=False, mtime=0)
     (raw/'reader.py.gz').write_bytes(gzip.compress(Path(__file__).read_bytes(),mtime=0))
-    (raw/'counts.json.gz').write_bytes(gzip.compress(json.dumps(summary).encode(),mtime=0))
+    write_packed(raw/'counts.json.gz', summary, parents=False, mtime=0)
     return summary
 
 def main():

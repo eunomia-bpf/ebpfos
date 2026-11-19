@@ -7,7 +7,7 @@ import json
 import io
 from pathlib import Path
 import re
-from tools.common import write_csv as write_table
+from tools.common import write_csv as write_table, write_packed
 from tools.common import json_lines, write_csv_stream
 
 REQUESTED = ['drivers/virtio','drivers/block/virtio_blk.c','drivers/char/mem.c',
@@ -159,5 +159,5 @@ def main():
         source='canonical original IR compile units; header-origin functions owned by their original translation unit',
         full='results/wk-20261013T221458Z',latest_open='results/wk-busybox-open-scope-20261015T003254Z',
         scope='saved named KVM checks; no new module-cut verification or execution')
-    (raw/'ranking.json.gz').write_bytes(gzip.compress(json.dumps(result,sort_keys=True).encode(),mtime=0))
+    write_packed(raw/'ranking.json.gz', result, parents=False, mtime=0, sort_keys=True)
     print(json.dumps(result,indent=2))

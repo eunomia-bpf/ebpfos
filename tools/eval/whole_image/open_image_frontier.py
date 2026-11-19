@@ -2,13 +2,12 @@
 import argparse
 from collections import Counter,defaultdict
 import csv
-import gzip
 import json
 from pathlib import Path
 import subprocess
 import sys
 import time
-from tools.common import json_lines
+from tools.common import json_lines, write_packed
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from publication import locked,submit_locked
@@ -184,8 +183,8 @@ The [RT offer lists](analysis.md) remain immediately consumable and unchanged.
 [Reporting repair and host controls](frontier-reporting-fix.md) retain the initial saved-log comparison.
 ''')
     paths.append(analysis)
-    (raw/'frontier-readback.json.gz').write_bytes(gzip.compress(json.dumps(dict(
-        source_publication=published,counts=counts,corrected=changed),sort_keys=True).encode(),mtime=0))
+    write_packed(raw/'frontier-readback.json.gz', dict(
+        source_publication=published,counts=counts,corrected=changed), parents=False, mtime=0, sort_keys=True)
     return number,paths
 
 

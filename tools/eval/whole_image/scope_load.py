@@ -10,7 +10,7 @@ import sys
 import shutil
 import uuid
 import tarfile
-from tools.common import file_lock, thread_map
+from tools.common import file_lock, thread_map, write_packed
 
 CODE=Path(__file__).resolve().parent
 ROOT=CODE.parents[2]
@@ -72,7 +72,7 @@ def verify_locked(build,run,indices,rows,work,jobs,batch_size):
     protocols=VerdictProtocols(run,runner.load_protocol(run,memory_mb=runner.GUEST_MEMORY_MB))
     fresh=verify_pending(build,run,indices,rows,work,jobs,batch_size,session,protocols)
     summary=dict(inputs=len(indices),fresh_verdicts=fresh)
-    (run/'kvm'/('verification-'+session+'.json.gz')).write_bytes(gzip.compress(json.dumps(summary).encode(),mtime=0))
+    write_packed(run/'kvm'/('verification-'+session+'.json.gz'), summary, parents=False, mtime=0)
     return summary
 
 

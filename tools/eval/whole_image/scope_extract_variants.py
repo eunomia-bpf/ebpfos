@@ -8,7 +8,7 @@ import subprocess
 import shutil
 import time
 import os
-from tools.common import thread_map
+from tools.common import thread_map, write_packed
 
 
 def main():
@@ -76,8 +76,8 @@ def main():
                 if q.returncode:
                     bad=attempt_raw/'incomplete-inputs';bad.mkdir(exist_ok=True)
                     (bad/(index+'.bc.gz')).write_bytes(gzip.compress(target.read_bytes(),mtime=0))
-                    (bad/(index+'.json.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=q.args,
-                        returncode=q.returncode,stderr=q.stderr.decode(errors='replace'))).encode(),mtime=0))
+                    write_packed(bad/(index+'.json.gz'), dict(argv=q.args,
+                        returncode=q.returncode,stderr=q.stderr.decode(errors='replace')), parents=False, mtime=0)
                 return index if not q.returncode else None
             with thread_map(valid, sorted(selected), jobs=a.jobs) as mapped_results:
                 reusable={index for index in mapped_results if index is not None}
@@ -101,8 +101,8 @@ def main():
             argv=[str(a.reader.resolve()),'--input',str(path.resolve()),'--out',str(part),
                   '--select='+','.join(batches[number])]
             q=subprocess.run(argv,capture_output=True)
-            (attempt_raw/(arm+'-batch-'+str(number)+'.json.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=argv,returncode=q.returncode,
-                stdout=q.stdout.decode(errors='replace'),stderr=q.stderr.decode(errors='replace'))).encode(),mtime=0));q.check_returncode()
+            write_packed(attempt_raw/(arm+'-batch-'+str(number)+'.json.gz'), dict(argv=argv,returncode=q.returncode,
+                stdout=q.stdout.decode(errors='replace'),stderr=q.stderr.decode(errors='replace')), parents=False, mtime=0);q.check_returncode()
             manifest=part/'functions-0.tsv'
             with manifest.open()as stream:rows=list(csv.DictReader(stream,delimiter='\t'))
             for row in rows:
@@ -117,7 +117,7 @@ def main():
         with(folder/'functions-0.tsv').open('w')as stream:
             rows=[records[str(by[name]['id'])]for name in sorted(selected)]
             writer=csv.DictWriter(stream,list(rows[0]),delimiter='\t',lineterminator='\n');writer.writeheader();writer.writerows(rows)
-    (raw/'baseline-inputs.json.gz').write_bytes(gzip.compress(json.dumps(cached).encode(),mtime=0))
+    write_packed(raw/'baseline-inputs.json.gz', cached, parents=False, mtime=0)
     table=[]
     for name in sorted(selected,key=lambda n:int(by[n]['id'])):
         index=str(by[name]['id']);before=work/'before'/(index+'.bc');after=work/a.option/(index+'.bc')

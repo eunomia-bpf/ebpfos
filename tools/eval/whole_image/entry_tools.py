@@ -1,7 +1,7 @@
 """Build the existing component entry tools; retain their small source closure."""
-from tools.common import run_logged, thread_map
+from tools.common import run_logged, thread_map, write_packed
 from tools import toolchain
-import gzip, json, os, shutil, subprocess, sys, tarfile
+import json, os, shutil, subprocess, sys, tarfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[3]
 def build(work,out,compiler,jobs=4,selected_tools=None,source_root=None,source_revision=None):
@@ -30,7 +30,7 @@ def build(work,out,compiler,jobs=4,selected_tools=None,source_root=None,source_r
         link=tools/name
         if not link.exists():link.symlink_to(compiler.resolve()/target)
     data=dict(work=str(work.resolve()),source=str(source.resolve()),tools=str(tools.resolve()),compiler_tools=str(compiler.resolve()),selected_tools=[item[0]for item in tasks],tool_source_revision=source_revision or subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip())
-    (out/'tools.json.gz').write_bytes(gzip.compress(json.dumps(data).encode()));return data
+    write_packed(out/'tools.json.gz', data, parents=False, mtime=None);return data
 def main():
     import argparse
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--work',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--compiler',type=Path,required=True);p.add_argument('--jobs',type=int,default=4);a=p.parse_args();print(json.dumps(build(a.work,a.out,a.compiler,a.jobs)))

@@ -10,7 +10,7 @@ from verifier_diagnostics import classify
 from module_readiness import table_parts
 from publication import locked,submit_locked
 from hub_checks import read
-from tools.common import write_csv as write_table
+from tools.common import write_csv as write_table, write_packed
 from tools.common import json_lines
 OUT=ROOT/'archive/history/wk-runs/wk-open-image-hint-triage-20261017'
 GROUPS=('hint-able','not hint-able','unknown')
@@ -319,7 +319,7 @@ Raw source:`{raw.relative_to(ROOT)}/batches/NNNN/per-function.jsonl.gz`,with the
  evidence=raw/'hint-triage';evidence.mkdir(exist_ok=True)
  with gzip.open(evidence/(f'snapshot-{last:04d}.jsonl.gz'),'wt')as f:
   for r in functions:f.write(json.dumps(r,sort_keys=True)+'\n')
- (evidence/'latest.json.gz').write_bytes(gzip.compress(json.dumps(snapshot,sort_keys=True).encode(),mtime=0))
+ write_packed(evidence/'latest.json.gz', snapshot, parents=False, mtime=0, sort_keys=True)
  (evidence/'reader.py.gz').write_bytes(gzip.compress(Path(__file__).read_bytes(),mtime=0))
  return snapshot
 

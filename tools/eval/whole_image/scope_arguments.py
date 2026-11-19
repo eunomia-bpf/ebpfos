@@ -10,7 +10,7 @@ import gzip
 import json
 from pathlib import Path
 import subprocess
-from tools.common import thread_map, json_lines
+from tools.common import thread_map, json_lines, write_packed
 
 
 def read_rows(path, fields=None):
@@ -52,8 +52,8 @@ def scan(config, work, raw, mode):
         result = subprocess.run(argv, capture_output=True)
         (raw / f'{mode}-{number}.jsonl.gz').write_bytes(gzip.compress(result.stdout, mtime=0))
         (raw / f'{mode}-{number}.stderr.gz').write_bytes(gzip.compress(result.stderr, mtime=0))
-        (raw / f'{mode}-{number}.command.json.gz').write_bytes(gzip.compress(json.dumps(dict(
-            argv=argv, returncode=result.returncode)).encode(), mtime=0))
+        write_packed(raw / f'{mode}-{number}.command.json.gz', dict(
+            argv=argv, returncode=result.returncode), parents=False, mtime=0)
         result.check_returncode()
         return [json.loads(line) for line in result.stdout.splitlines()]
     with thread_map(shard, range(jobs), jobs=jobs) as mapped_results:
@@ -90,7 +90,7 @@ def main():
             helpers=sum(r['function']not in names for r in originals),
             compiled_originals=sum(r['compiled']and r['function']in names for r in originals),
             compiled_helpers=sum(r['compiled']and r['function']not in names for r in originals))
-    (args.raw / f'{args.mode}-summary.json.gz').write_bytes(gzip.compress(json.dumps(totals).encode(), mtime=0))
+    write_packed(args.raw / f'{args.mode}-summary.json.gz', totals, parents=False, mtime=0)
     fields = ['id', 'function', 'status', 'A_candidates', 'B_candidates', 'existing_untrusted',
               'changed_arguments', 'indirect_calls', 'cpu_named_calls', 'D_candidate', 'D_direct_operations', 'D_metadata_functions']
     compact = [{key: row.get(key, '') for key in fields} for row in sorted(scans, key=lambda row: int(row['id']))]

@@ -14,7 +14,7 @@ from pathlib import Path
 import run as runner
 from retention import load_records
 from subprograms import configure_names,collect_evidence
-from tools.common import write_csv, json_lines
+from tools.common import write_csv, json_lines, write_packed
 
 
 def write(path,rows,fields):
@@ -58,12 +58,12 @@ def main():
     summary=dict(planned_programs=a.planned,completed_programs=len(rows),unrecorded_programs=a.planned-len(rows),
         own_body_admitted=sum(r.get('admitted',False)for r in rows.values()),complete_loads=sum(r.get('rc')==0 for r in rows.values()),
         cached_records=len(cached),fresh_records=len(fresh),finite_batch_complete=False,whole_image_admission_gain_measured=False)
-    (destination/'summary.json.gz').write_bytes(gzip.compress(json.dumps(summary).encode(),mtime=0))
+    write_packed(destination/'summary.json.gz', summary, parents=False, mtime=0)
     # Account for completed fresh records even though the interrupted worker
     # never reached its session-summary write. It remains explicitly partial.
     accounting=dict(inputs=a.planned,reused=len(cached),fresh_verdicts=len(fresh),completed_records=len(rows),incomplete=True)
     account=raw/'kvm'/('verification-'+a.session+'.json.gz')
-    if not account.exists():account.write_bytes(gzip.compress(json.dumps(accounting).encode(),mtime=0))
+    if not account.exists():write_packed(account, accounting, parents=False, mtime=0)
     write(report/'results.csv',[summary],list(summary))
     write(report/'functions.csv',list(rows.values()),['id','function','verification','admitted','own_body_verdict','verdict_cached','recovered_from_archive'])
     classes=Counter((r.get('load_verifier_class')or r.get('load_verification'),r.get('own_body_verdict'))for r in rows.values()if r.get('rc')!=0)

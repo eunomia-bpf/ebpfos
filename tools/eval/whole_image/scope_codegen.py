@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 import subprocess
 from tools.aot.elf import ELF
-from tools.common import thread_map
+from tools.common import thread_map, write_packed
 
 
 def sections(data):
@@ -71,7 +71,7 @@ def main():
             variant_equals_control=control_equal,changed_sections=';'.join(differences),baseline_own_body=baseline[index][1],
             baseline_object_admitted=baseline[index][2],new_verifier_verdict=False)
         (raw/f'{mode}-codegen').mkdir(exist_ok=True)
-        (raw/f'{mode}-codegen'/(index+'.json.gz')).write_bytes(gzip.compress(json.dumps(dict(receipt=receipt,argv=command,roundtrip_argv=roundtrip_command,control_argv=control_command,diagnostic=stderr.decode(errors='replace'))).encode(),mtime=0))
+        write_packed(raw/f'{mode}-codegen'/(index+'.json.gz'), dict(receipt=receipt,argv=command,roundtrip_argv=roundtrip_command,control_argv=control_command,diagnostic=stderr.decode(errors='replace')), parents=False, mtime=0)
         if not same and candidate:(raw/f'{mode}-codegen'/(index+'.o.gz')).write_bytes(gzip.compress(candidate,mtime=0))
         return receipt
     with thread_map(compare, scans, jobs=a.jobs) as mapped_results:rows=list(mapped_results)
@@ -92,5 +92,5 @@ def main():
             originals={line.split('\t',1)[0]for line in stream if '\t'in line}
         summary.update(compiled_functions=len(rows),compiled_originals=sum(r['function']in originals for r in rows),
             compiled_helpers=sum(r['function']not in originals for r in rows))
-    (raw/f'{mode}-codegen-summary.json.gz').write_bytes(gzip.compress(json.dumps(summary).encode(),mtime=0))
+    write_packed(raw/f'{mode}-codegen-summary.json.gz', summary, parents=False, mtime=0)
     print(json.dumps(summary),flush=True)

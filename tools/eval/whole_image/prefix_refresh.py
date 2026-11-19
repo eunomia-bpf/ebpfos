@@ -7,7 +7,7 @@ sys.path.insert(0,str(ROOT));sys.path.insert(0,str(Path(__file__).parent))
 from runtime.measure.measurement import table
 from object_closure import measure,published_rows
 from checkpoint_delta import compare
-from tools.common import json_lines
+from tools.common import json_lines, write_packed
 
 def main():
  state=json.loads((ROOT/'.build/wk-whole-kernel/open-image-current.json').read_text());source=Path(state['raw'])
@@ -24,7 +24,7 @@ def main():
  with(ROOT/'experiments/wk-module-cut/large-members.csv').open()as f:scheduler={r['function']for r in csv.DictReader(f)if r['module']=='kernel/sched'}
  joined,counts,advances=compare(before,after,busybox,scheduler)
  table(out,'comparison-functions',joined);table(out,'comparison-counts',counts);table(out,'admitted-past-class',advances)
- (raw/'comparison-inputs.json.gz').write_bytes(gzip.compress(json.dumps(dict(before=before,after=after,busybox=sorted(busybox),scheduler=sorted(scheduler))).encode(),mtime=0))
+ write_packed(raw/'comparison-inputs.json.gz', dict(before=before,after=after,busybox=sorted(busybox),scheduler=sorted(scheduler)), parents=False, mtime=0)
  (raw/'prefix-reader.py.gz').write_bytes(gzip.compress(Path(__file__).read_bytes(),mtime=0))
  (out/'analysis.md').write_text('# Current prefix: actual admission deltas and emitted closure\n\nRaw: `'+str(raw.relative_to(ROOT))+'/`. The immutable published '+str(len(after))+'-function prefix is compared by canonical name with the preceding completed full run. Original compile/verifier receipts andexact P9 artifact/recipe pairs are reused;this step makes0 compiler/KVM/link calls. [Counts](comparison-counts.csv),[every name andboth own/load first stops](comparison-functions-01.csv),[admitted past previous classes](admitted-past-class.csv). Both cause andinstruction position are retained;changed recipes are not isolated compiler-rule effects.\n\nThe current emitted graph audit establishes'+str(result['current_emitted_closures'])+' closures ('+str(result['reused_same_receipt_closures'])+' exact receipt reuses/'+str(result['freshly_audited_emitted_closures'])+' fresh LLVM graph readbacks). [Closure counts](counts.csv),[all inspected roots](functions.csv),[first audit stops](audit-stops.csv),[actual missing-body ranking](missing-body-first-stops.csv). This concerns the actual emitted artifact withreal global bodies;source equivalence,independent original-callee admission andlinked-artifact closure remain unproved. The historical eligible-entry withdrawal after P\'s context repair is a separate binding obligation andcannot be repaired by an emitted closure.\n')
  (ROOT/'.build/wk-whole-kernel/prefix-refresh-current.json').write_text(json.dumps(dict(out=str(out),raw=str(raw),result=result)))

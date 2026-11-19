@@ -14,7 +14,7 @@ import sys
 ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT))
 from functools import partial
-from tools.common import run_logged
+from tools.common import run_logged, write_packed
 from tools.kvm_guest import guest
 
 
@@ -31,7 +31,7 @@ def result(raw,rejection=None,expect_mismatch=False):
             raise RuntimeError('expected '+rejection+' rejection not established')
         summary=dict(scope='synthetic C interface negative control',module_rc=module,load_rc=load,
             expected_rejection=rejection,executed_callbacks=0,whole_image_admission_gain_measured=False)
-        (raw/'summary.json.gz').write_bytes(gzip.compress(json.dumps(summary).encode(),mtime=0))
+        write_packed(raw/'summary.json.gz', summary, parents=False, mtime=0)
         print(json.dumps(summary),flush=True);return
     for label in ['module','load']:
         code=int(gzip.decompress((output/(label+'.rc.gz')).read_bytes()))
@@ -47,7 +47,7 @@ def result(raw,rejection=None,expect_mismatch=False):
         raise RuntimeError('fixture comparison failed: '+str(observed))
     summary=dict(scope='synthetic C field-call fixture; no Linux admission gain',module_rc=0,
         load_rc=0,loader_rc=1 if expect_mismatch else 0,BTF_loaded=True,expected_mismatch=expect_mismatch,**observed)
-    (raw/'summary.json.gz').write_bytes(gzip.compress(json.dumps(summary).encode(),mtime=0))
+    write_packed(raw/'summary.json.gz', summary, parents=False, mtime=0)
     print(json.dumps(summary),flush=True)
 
 

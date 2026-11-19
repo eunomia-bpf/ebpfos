@@ -10,7 +10,7 @@ import gzip
 import json
 from pathlib import Path
 from native_dependencies import ebpf_callees
-from tools.common import thread_map
+from tools.common import thread_map, write_packed
 
 
 def closed_functions(inventory, compiled):
@@ -89,5 +89,5 @@ def main():
         affected=sorted(selected),dependencies={name:sorted(targets)for name,targets in graph.items()},
         source_closure_redefined=False,new_verifier_runs=0)
     a.raw.mkdir(parents=True,exist_ok=True)
-    (a.raw/'affected.json.gz').write_bytes(gzip.compress(json.dumps(result).encode(),mtime=0))
+    write_packed(a.raw/'affected.json.gz', result, parents=False, mtime=0)
     print(json.dumps({k:result[k]for k in ['option','changed_units','affected_units']}),flush=True)

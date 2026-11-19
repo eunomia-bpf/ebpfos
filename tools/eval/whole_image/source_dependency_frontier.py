@@ -6,13 +6,12 @@ Indirect and external calls remain explicitly unresolved in this projection.
 """
 import argparse
 import csv
-import gzip
 import io
 import json
 from pathlib import Path
 
 from reachability import Reachability
-from tools.common import write_csv_stream
+from tools.common import write_csv_stream, write_packed
 
 
 def read(path, delimiter=','):
@@ -139,5 +138,5 @@ def main():
         original_edges=sum(len(list(filter(None, r['callees'].split(',')))) for r in graph.values()),
         originals=len(graph), uncompiled_callees=len(ranking), compiler_calls=0, KVM_calls=0,
         native_exemptions=0, inputs=read(args.out/'inputs.csv'))
-    (args.raw/'source-dependency-frontier.json.gz').write_bytes(gzip.compress(json.dumps(receipt).encode(), mtime=0))
+    write_packed(args.raw/'source-dependency-frontier.json.gz', receipt, parents=False, mtime=0)
     print(json.dumps(dict(counts=scopes, top=ranking[:12]), indent=2))

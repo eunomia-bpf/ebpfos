@@ -4,7 +4,7 @@ import gzip
 import io
 import json
 from pathlib import Path
-from tools.common import thread_map
+from tools.common import thread_map, write_packed
 
 
 HEADER = ['function', 'btf_id', 'offset', 'size']
@@ -95,6 +95,5 @@ def supplement(runner, build, raw, rows, jobs=1):
         added_rows=len(merged-original),
         other_function_rows_omitted=sum(row['other_function_rows_omitted'] for row in records),
         compiler_body_calls=0, kvm_calls=0)
-    (raw/'terminal-field-authority.json.gz').write_bytes(gzip.compress(
-        json.dumps(dict(summary=summary, units=records), sort_keys=True).encode(), mtime=0))
+    write_packed(raw/'terminal-field-authority.json.gz', dict(summary=summary, units=records), parents=False, mtime=0, sort_keys=True)
     return summary
