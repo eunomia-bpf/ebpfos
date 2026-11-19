@@ -1184,7 +1184,7 @@ class Measurement(unittest.TestCase):
                                   (module_readiness.table, ValueError),
                                   (hint_triage.write, AssertionError)]:
                 with self.assertRaises(error):
-                    writer(header, [dict(value='x'*1_000_001)])
+                    writer(header, [dict(value='x'*1_048_577)])
                 self.assertGreater(header.stat().st_size, 1_000_000)
             for writer in (scope_snapshot.write, hint_triage.write):
                 writer(header, rows, [])
