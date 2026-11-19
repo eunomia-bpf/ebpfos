@@ -4185,3 +4185,51 @@ host job 1575 passes in one target second on the current minimal images,
 retaining both tables and their input observations; it boots no kernel,
 builds no unit or image, and proves no match with original 1495. Actual
 restored-image equality remains pending 1555 and the original reference.
+
+
+November 19 current-image execution supersedes the earlier recovery schedule.
+The operator keeps the one existing image and explicitly permits verification,
+live replacement and supported case-study parts on it. The frozen isolation
+image was replaced; jobs 1555–1574 do not supply restored-image results. The
+current compiled image is the minimal configuration, 4,404,224 bytes at
+mtime_ns 1795067538965799182; its ELF is 110,579,552 bytes at
+1795067531538804813. The network Native is a different configuration and
+supplies no paired denominator. No image, Native, kernel, unit or config build
+is scheduled by the profile targets below.
+
+Current-image fork pilot 1578 (trial 1795099887863077810, observer checkout
+555aa69141, kernel checkout 7538567c23) boots that minimal compiled image,
+uses four vCPUs pinned to host CPUs 0–3 and the existing syscall executable.
+The two-second instrumented guest completes 17,760 units and the controller
+returns zero. The sampler retains 124 RIP observations, 26 busy observations
+and four user/unknown labels. It completes 32 of 80 requested QMP rounds,
+then records `[Errno 32] Broken pipe` as the guest exits: this is a partial
+sampler, not an error-free complete capture. Mechanical caller statuses are
+118 `orc_call`, four outside-image and two non-call-frame observations;
+these classifications do not establish complete stacks or causal costs.
+
+The pilot's three host observations report maximum one-minute load 1.89 and
+84.455616 ms summed vCPU runqueue wait over the available scheduler snapshots.
+Guest steal counters are zero. End-window scheduler snapshots are unreadable,
+so their sampled span (1.469 seconds) covers less than the 2.003-second guest
+marker window. The process namespace is limited; these observations do not
+establish host exclusivity. Raw inputs/serial/QMP/callers/contention remain in
+`raw/attribution/20261119-minimal-compiled-fork-pilot/aot` under the shared tree.
+The input receipt records paths, sizes and timestamps, not a recovered image
+producer commit. Its network Native and build/.config entries describe other
+current tree products, not the minimal image configuration. The coordinator
+identifies the image producer as frozen a9fb3c7c94; that is separate from this
+observer checkout and from the receipt's file observations.
+
+Long compiled-only profiles are queued on the same existing image:
+1579 / trial 1795100191265243526 (`20261119-minimal-compiled-fork-long`) and
+1580 / trial 1795100303365657122 (`20261119-minimal-compiled-stat-long`, after
+1579). Each uses the existing `perf-dynamic-profile` target: 2,400 instrumented
+guest seconds, 30,000 requested QMP rounds, 0.1-second interval, four vCPUs
+pinned to 0–3, caller observations and host/guest contention records. Requested
+rounds are not actual sample counts. The second waits for the first to avoid
+these two diagnostics interfering on the same pinned CPUs; no general queue
+restriction is introduced. Both exact targets passed separate make dry-runs;
+54–55 GiB was available and each has a 12 GiB hard allocation. The current
+workload does not add a mapped-page sweep or rebuild its executable. Pending
+long captures establish no new ratio, per-fork gap attribution or hot-spot fix.
