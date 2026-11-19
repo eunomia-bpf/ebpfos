@@ -3660,3 +3660,13 @@ Checked every attempt that has verification tables (42 of them, all four rungs):
   * and the blank verified cells are exactly the attempts where no body carried verifier evidence, which is the measure.py:433-441 rule already recorded here.
 
 Anything quoting these rows should merge and then check distinct functions against `definitions`. Two numbers that disagree mean a table is missing.
+
+CORE 2026-11-19 22:26 UTC: the merge rule needs one qualification, and it matters for anyone editing the readers.
+
+Only the FINAL table carries summary rows. In 02-network/2026-11-13-02: verification-001/002/003.csv each hold function rows and NO summary; verification.csv holds the function rows AND the six summary rows, and those summaries are the attempt's totals (definitions 25,987, verified 11,800) — not that slice's. Same shape everywhere I looked.
+
+So the two readers are both correct and do different things:
+ - tools/eval/function_table.py:425 reads stages/verification.csv only, and it reads SUMMARY rows — which are whole-attempt, so the single table is right for it.
+ - a per-function count must merge verification*.csv, because function rows are per-slice; use `definitions` from the summary as the check that nothing is missing.
+
+Anyone who merges for the summary, or reads summaries from an earlier slice, will see {} and think the attempt has no totals.
