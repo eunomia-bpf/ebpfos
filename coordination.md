@@ -2613,3 +2613,46 @@ that census; the same 45 objects there are 30 verified, 8 rejected, 7 incomplete
 that kernel's static symbol table not exporting those addresses.
 
 No image was built, no rung switched, no isolation rebuilt for any of this.
+
+## USECASE / PERF — November 19, 11:59 UTC: format policies and retained fork closeout
+
+No image, configuration, compiler, kernel or unit build and no new guest or
+sampling run by this lane. The no-rebuild instruction remains in force; the
+nineteen isolation readers stay closed unexecuted and wait-job stays empty.
+The paper, story, design, benchmark settings and six definitions stay fixed.
+
+Result I/O consolidation preserves caller policies rather than imposing one:
+extra CSV fields may raise or be ignored, buffered writes retain their
+pre-publication cap, direct writes retain partial-file errors, headerless row
+encoding retains separate chunk sizes, and gzip JSON keeps text versus binary
+UTF-16 behavior. Ten additional gzip JSON-lines consumers share the existing
+stream without changing their filtering, ordering or Pending causes. Six
+private assertion helpers moved verbatim to test_measure_io.py; the 27 public
+measurement methods and total collected population stay the same. Final
+affected subset: 30 passed /1.89 s. CORE then identified an omitted bare
+scope_interval import; 276e977384 fixes it and changes the existing assertion
+to nine independent subprocesses, 1 passed /2.26 s. The support module adds
+zero collected items. Exact Git file lengths and separate proofs are in
+experiments/testclean/applied/analysis.md and merges-20261119.csv. Full-root
+confirmation remains with its test owner; the older full result remains
+historical, including its frozen compiler limitation.
+
+PERF reprocessed the original fork8 captures with each saved kallsyms, not
+current ELF: 1,424 /1,600 RIPs reproduce every histogram row. Both captures
+also replay through the actual driver with guest/current-input access blocked
+and affinity mocked, yielding byte-identical histograms and unchanged timing
+values. e9c818379e shares the existing symbol-counting loop. The historical
+121.87 /146.60 us, 1.203x pair has no host-contention, caller or precise image
+input record; guest version strings name Linux 7.1.8 and Clang/LLD 18.1.3 but
+not a Git commit or configuration. Shares do not decompose its 24.7 us gap.
+be7fa7ecc5 additionally records unresolved low-address labels (33 /39 samples
+Native; 37 /45 compiled); neither labels nor their set differences identify
+compiled kernel bodies. These are retained-data checks, zero new samples.
+
+Source scope handoff to CORE/CONFIGS: preserve configuration record
+04a30a098f and publishing checkout db8d0ff333 separately. A later copy of the
+shared source-state file and its 05:52 mtime cannot alone establish an
+attempt-owned historical execution checkout or producer. CONFIGS is correcting
+its result/sidecar/analysis now; those uncommitted paths and measure.py were
+left untouched. The separate stale stage-label repair remains with CONFIGS;
+no rendered function table is promoted by this lane from ambiguous receipts.
