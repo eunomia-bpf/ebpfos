@@ -125,6 +125,7 @@ class MeasurementIOAssertions:
         self._buffered_csv_contracts()
         self._partitioned_csv_contracts()
         self._evaluation_help_contracts()
+        self._application_image_contracts()
 
     def _evaluation_help_contracts(self):
         from tools.common import thread_map
@@ -159,6 +160,22 @@ class MeasurementIOAssertions:
                     with self.assertRaisesRegex(RuntimeError, 'stop before output'):
                         context_report.main()
                 self.assertEqual(emit.call_args.args, (out, 'functions', []))
+
+    def _application_image_contracts(self):
+        from importlib import import_module
+        from types import SimpleNamespace
+        from runtime.link.components import Components
+        controller = import_module('experiments.usecases.uc1-specialized.application_cases')
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for image in ('native', 'aot'):
+                args = SimpleNamespace(tree=root, run='discovery', image=image,
+                    witness_function='function:fixture', switch_source='/fs/ramfs/file-mmu.c')
+                with patch('tools.aot.tree.modules', return_value=[root/'module.bc']), \
+                        patch.object(Components, 'discover') as discover, patch('sys.stdout', io.StringIO()):
+                    controller.discover_switch_components(args)
+                self.assertEqual(discover.call_args.args[1], root/'inputs'/(image+'.vmlinux'))
+                self.assertEqual(discover.call_args.kwargs['report_source'], args.switch_source)
 
     def _partitioned_csv_contracts(self):
         from tools.common import write_csv_stream

@@ -1090,7 +1090,7 @@ def discover_switch_components(a):
     from tools.aot.tree import modules
     listed = modules(a.tree)
     out = a.tree/'raw/usecase-applications'/a.run/'discovery'
-    Components.discover(listed[0], a.tree/'inputs/native.vmlinux', work=out,
+    Components.discover(listed[0], a.tree/'inputs'/(a.image+'.vmlinux'), work=out,
                         reader=a.tree/'compiler/link-units', source_modules=listed[1:],
                         remarks=['--inline-inputs', a.tree/'inputs/link.json',
                                  '--component-root', a.witness_function],
