@@ -615,6 +615,27 @@ def test_a_live_plan_names_the_census_verdict_instead_of_asking_again(tmp_path):
                              'object-0_3.o': 'trusted'}
 
 
+def test_an_image_without_cgroups_carries_no_aot_live_arm(tmp_path):
+    """A configuration with CONFIG_CGROUPS unset must not run the aot arm.
+
+    The per-view kernel rule publishes through a cgroup: image-link resolves
+    `--cgroup` with realpath before it reads the plan, so on an image with no
+    cgroup2 every aot guest dies at zero loads. On 2026-11-19 that was 5,138
+    guests of 01-minimal, each naming `cgroup: No such file or directory`.
+    The arm is skipped, and it says why, so the number is unknown and not 0.
+    """
+    from experiments.measure import live_transaction
+    tree = tmp_path/'tree'
+    (tree/'inputs').mkdir(parents=True)
+    (tree/'inputs/kernel.config').write_text('# CONFIG_CGROUPS is not set\nCONFIG_SMP=y\n')
+    arms, reason = live_transaction.arms_for(tree)
+    assert arms == ['runtime'], 'the runtime arm publishes through the entry link and needs no cgroup'
+    assert 'CONFIG_CGROUPS' in reason and 'unknown' in reason
+    # The isolation image sets it, and there the per-view arm is run.
+    (tree/'inputs/kernel.config').write_text('CONFIG_CGROUPS=y\n')
+    assert live_transaction.arms_for(tree) == (['runtime', 'aot'], '')
+
+
 def test_a_rung_live_target_passes_the_census_it_was_given(tmp_path):
     """The `live` make target must not quietly build an `auto` plan.
 

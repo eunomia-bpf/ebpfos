@@ -866,8 +866,27 @@ def measure(config, output, raw, *, completed=None, resume=False, live_raw=None)
             # A failed arm must not discard another arm's complete receipt,
             # or hide the actual atomic publication error behind exit 1.
             command_error, live_root = str(failure), None
+        # An arm the image could not carry is named where the live transaction
+        # left it, so its rows stay unknown instead of being read as refusals.
+        skipped_arms = {}
+        for notes in (raw/'live/arm-notes.json', Path(spec.get('retained_raw') or raw)/'live/arm-notes.json'):
+            if notes.is_file():
+                skipped_arms = json.loads(notes.read_text()).get('skipped_arms', {})
+                break
         try:
             for path, arm in spec['arms'].items():
+                if arm in skipped_arms:
+                    skipped = skipped_arms[arm]
+                    publish_measurement(dict(config, measurement_path=path),
+                        report/'stages'/('runtime.csv' if path == 'runtime' else 'aot-live.csv'), raw,
+                        list(definition_rows(native_definitions if path == 'runtime' else definitions,
+                                             compiled, [] if path == 'runtime' else tiers,
+                                             cause_rows(config), booted=path != 'runtime',
+                                             live={row['function']: dict(value='', cause=skipped)
+                                                   for row in (native_definitions if path == 'runtime' else definitions)})),
+                        'skipped', skipped, 'live', config['native_vmlinux'] if path == 'runtime' else definition_image, completed)
+                    print(skipped, file=sys.stderr, flush=True)
+                    continue
                 live_error, live_status, confirmed = '', 'passed', None
                 runtime_tiers, receipt_read = [], False
                 try:

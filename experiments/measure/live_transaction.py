@@ -18,6 +18,7 @@ usage (run by tools.eval.measure through the config's live command):
 import argparse
 import gzip
 import json
+import re
 import shutil
 import sys
 import tempfile
@@ -133,6 +134,28 @@ def census_tiers(census):
             tiers.update({(None, row['function']): row['tier']
                           for row in json.loads(source.read_text()) if row.get('tier')})
     return tiers
+
+
+def arms_for(tree, wanted=('runtime', 'aot')):
+    """The arms this image can carry, and why one cannot.
+
+    The aot arm publishes through the per-view kernel rule, whose link names a
+    cgroup (`image-link --cgroup`, `rt_cgroup_rule_create`). A configuration
+    without CONFIG_CGROUPS has no cgroup2 mount, so every aot guest dies at
+    `realpath("cgroup")` before its loader reads the plan: on 2026-11-19 that
+    was 5,138 guests of 01-minimal, every one of them at zero loads and every
+    one naming the same cause. The arm is left out instead, and the reason is
+    kept so the report says number 5 is unknown for that arm, not zero.
+    """
+    config = Path(tree)/'inputs/kernel.config'
+    if 'aot' not in wanted or not config.is_file():
+        return list(wanted), ''
+    if re.search(r'^CONFIG_CGROUPS=y$', config.read_text(), re.M):
+        return list(wanted), ''
+    return [arm for arm in wanted if arm != 'aot'], (
+        'aot arm skipped: this configuration does not set CONFIG_CGROUPS, and the '
+        'per-view kernel rule publishes through a cgroup (image-link --cgroup); '
+        'the aot live-replaceable number is unknown for this configuration, not zero')
 
 
 def batches(tree, census=None):
@@ -619,9 +642,15 @@ def main():
                 pending.add((arm, label+'-'+suffix, tuple(part),
                              tuple(sorted((n, p) for n, p in files.items() if n in names))))
 
-    # The oracle needs one guest; each linked arm one per batch.
+    # The oracle needs one guest; each linked arm one per batch. An arm this
+    # image cannot carry is not run at all, and the reason goes where the
+    # report reads it (arms_for).
+    arms, skipped = arms_for(tree)
+    if skipped:
+        (raw/'arm-notes.json').write_text(json.dumps(dict(skipped_arms={'aot': skipped}), indent=2)+'\n')
+        print(skipped, flush=True)
     jobs = [('native', cut[0][0], cut[0][1][:1], {})]
-    jobs += [(arm, label, lines, files) for arm in ('runtime', 'aot') for label, lines, files in cut]
+    jobs += [(arm, label, lines, files) for arm in arms for label, lines, files in cut]
     if args.only:
         wanted = {tuple(item.split(':')) for item in args.only}
         jobs = [job for job in jobs if any(job[0] == arm and job[1].startswith(batch) for arm, batch in wanted)]
@@ -667,7 +696,8 @@ def join_arms(raw, cut):
     own answers (USECASE 33111e3a39). The run files the workload comparison
     needs come from any guest that ran the workload.
     """
-    for arm in ('native', 'runtime', 'aot'):
+    notes = json.loads((raw/'arm-notes.json').read_text()) if (raw/'arm-notes.json').is_file() else {}
+    for arm in [arm for arm in ('native', 'runtime', 'aot') if arm not in notes.get('skipped_arms', {})]:
         folder = raw/arm
         # Every batch ran the workload, but a guest that stopped short left no
         # during.txt.gz, so only a folder that has both files can stand for the
