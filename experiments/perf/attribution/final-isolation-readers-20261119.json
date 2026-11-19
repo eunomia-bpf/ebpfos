@@ -335,5 +335,14 @@
       "role": "existing mixed-filesystem peer control, three unchanged continuing apps",
       "execution_state": "prepared_not_submitted"
     }
-  ]
+  ],
+  "cleaned_entry_preview": {
+    "source_revision": "19103844c9c80cc86a31607f419d8f35d46632ae",
+    "utc": "2026-11-19T18:19:00Z",
+    "rows": 24,
+    "all_returncodes_zero": true,
+    "parallel_preview_workers": 8,
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/final-isolation-entry-preview-20261119/preview.json",
+    "scope": "make -n of all prepared rows through image with generated includes frozen only for preview. No producer/guest/compiler/helper execution, image match or dependency binding. Actual submissions still need current dry-runs. Counts/durations/CPUs/settings unchanged."
+  }
 }
