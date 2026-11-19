@@ -509,3 +509,13 @@ keeps `enum-retained/results.json` and fixtures under the raw test folder.
 The previous full run's one failure remains historical evidence. This moves
 one existing item from product to standalone scope, not a new host item;
 full confirmation follows the cleanup batch.
+
+### Budget accounting correction, November 19
+
+Collection remains 331 host items. CORE's recorded budget accounting is
+300 shared pytest/LLVM-format integration items plus 31 standalone Python
+items collected from `verifier/`. The seven format controls whose payload
+lives under `verifier/` count in the 300 integration items. Earlier notes
+subtracting all 38 verifier-payload controls understated that budget count.
+This correction changes no collection, test body, result, exception or
+operator limit; later controls extend existing items rather than add nodes.
