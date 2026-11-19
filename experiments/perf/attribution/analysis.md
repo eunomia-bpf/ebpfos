@@ -36,6 +36,10 @@ one-arm-only set. See [the clarified historical report](fork-20261112.md)
 and raw `results/test-framework-cleanup-20261119/fork8-rederived/`.
 Its saved guest version strings report Linux 7.1.8, Clang 18.1.3 and LLD
 18.1.3; these do not identify the source commit or image configuration.
+The histograms also retain unresolved raw-address labels: 33 labels /39
+samples in Native and 37 /45 in the compiled arm, below the first saved
+kernel symbol. The one-histogram-only aggregates include those labels;
+they do not establish that these addresses belong to compiled kernel bodies.
 The driver and standalone decoder now share the same existing symbol-counting
 loop (`e9c818379e`). Both captures also replay through the actual driver with
 guest and current-input access blocked and affinity mocked: the original
