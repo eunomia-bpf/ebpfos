@@ -1063,8 +1063,9 @@ int main(int argc, char **argv)
  int refused_error = 0;
  for (struct object *object = objects; object; object = object->next)
   if (object->refused && !refused_error) refused_error = object->refused_error;
- if (!linked_count) {rc = refused_error ?: -EINVAL;goto done;}
  rc = populate_image_tables(&operations, &operations_count);if (rc) goto done;
+ /* Operations-only versions deliberately have no task-entry replacement. */
+ if (!linked_count && !operations_count) {rc = refused_error ?: -EINVAL;goto done;}
  if (cgroup || process_scope || object_scope) {
   struct bpf_kernel_rule_function *functions = calloc(linked_count ? linked_count : 1,sizeof(*functions));
   if (!functions) {rc = -ENOMEM;goto done;}
