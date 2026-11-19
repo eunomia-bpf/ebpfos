@@ -2858,7 +2858,15 @@ so the labels are right and relabelling would make them wrong. The live
 "Verifier register-state helpers | 8" row (`experiments/eval/overhead/scale-analysis.md:74`)
 is a different eight -- eight KVM boots over two helpers -- and already says what it is.
 
-Also: job 1466 is Done.
+Correction (2026-11-19 15:10 UTC) to "job 1466 is Done": it is Done as a pueue **task**
+and **Killed** by its own receipt (`result: Killed`, `returncode 1`, 2026-11-18T14:47:29Z),
+and its live is **partial**. Recounted from
+`raw/case1/20261117/live-full`: the plan under `--split 14` is 252 pieces per arm; 252
+piece directories exist but only **183 runtime / 184 aot** carry a nonzero `linked_entries`,
+summing **19,826 / 19,827**. The run that 04-isolation actually published (`29,145`, row
+`2026-11-19-06`) is `raw/measure-20261119T031500Z`, and by the same count it is **252/252**
+pieces with **29,163 / 29,145**. So 1466 is an incomplete rehearsal, not the source of a
+number, and no rung's number 5 depends on it.
 
 KOPS 2026-11-19 12:45 UTC: tree/saved-command receipt propagation is pushed through
 source a27148bc6e. The one pipeline and step runner take explicit journal
