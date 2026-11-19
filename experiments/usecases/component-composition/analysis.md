@@ -8659,3 +8659,43 @@ ordinary verdict rather than a corner case: 44 census definitions are
 rejected with an `invalid read from stack` sentence (`stack` class, e.g.
 `proc_task_name` `R1 off=0 size=1`), all 44 `rejected`
 (`raw/verified-census-20261118T211847Z/entries.csv`).
+
+### Counting the `address_word` branch's users, and what the count can and cannot settle
+
+The pending question is how many of the image's 22,061 verified definitions
+rely on Option A's `address_word` branch (`verifier.c:10257`) — the branch an
+injected memory error needs, since it admits a dereference through a value
+entry without a range test. Two facts shape how it can be answered.
+
+**The branch leaves exactly one trace, and it is not in the census.** On a
+successful load it prints nothing: it marks the register unknown and sets
+`insn_aux_data.probe_load`, and `fixups.c:970` then rewrites that access from
+`BPF_LDX | BPF_MEM` to `BPF_LDX | BPF_PROBE_MEM`. The census's `diagnostic`
+for a verified body is three lines of stats (`verification time …`, `stack
+depth …`, `processed … insns`), and its `instruction` column is empty on all
+22,061 verified rows, so neither the census nor its log states the count. The
+rewritten stream does, and `tools.aot.export --dump-jited` keeps it.
+
+**The count is of uses, not of definitions that would move.** A definition
+carrying `n` probe loads relies on the branch `n` times; narrowing the rule
+would move it from `verified` to `trusted` once. So the partition is
+`probe_reads == 0` (does not use the branch) against `probe_reads > 0` (does),
+with the per-body count kept because a body with several uses says the branch
+is structural in it rather than incidental.
+
+**The reading order is fixed before the numbers land**, so a number cannot
+choose its own criterion:
+
+1. Of the bodies sampled, the share with `probe_reads == 0`. That share is
+   the population a narrowed rule would leave alone, and it is the one figure
+   the census's own `verified` list cannot supply.
+2. Only then, the per-body histogram — 1, 2–4, 5+ — as a description of the
+   bodies that do use it.
+3. A sample is a sample: it is stated as "every body in batch N", with the
+   batch named, never as "the image's definitions". Extrapolating needs all
+   eighteen batches, which is a separate, longer run.
+
+The counting tool and its own trap are in `probe_loads.py` and
+`test_probe_loads.py`: `BPF_MEM` is 0x60 and `BPF_PROBE_MEM` 0x20
+(`include/linux/filter.h:84`), so a plain load (`0x71`) sits one bit from a
+probe load (`0x31`), and the first version of the tool counted the plain set.
