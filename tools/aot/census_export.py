@@ -1,6 +1,5 @@
 """Admit and export a census in bounded build guests, then join its manifests."""
 import argparse
-import csv
 import io
 from collections import defaultdict
 from types import SimpleNamespace
@@ -278,10 +277,9 @@ def _run(args):
                 # receipt. Per-batch diagnostics already live beside them.
                 checkpoint = io.StringIO()
                 fields = [key for key in census_rows[0] if key != 'diagnostic'] if census_rows else ['object', 'status']
-                writer = csv.DictWriter(checkpoint, fields, lineterminator='\n', extrasaction='ignore')
-                writer.writeheader()
-                writer.writerows(sorted(({key: value for key, value in row.items() if key != 'diagnostic'}
-                                         for row in census_rows), key=lambda row: (row['batch'], row['object'], row['program'])))
+                write_csv_stream(checkpoint, sorted(
+                    ({key: value for key, value in row.items() if key != 'diagnostic'} for row in census_rows),
+                    key=lambda row: (row['batch'], row['object'], row['program'])), fields, extrasaction='ignore')
                 write_if_changed(args.output/'entries.csv', checkpoint.getvalue())
                 write_if_changed(args.output/'progress.json', json.dumps(dict(
                     complete=False, completed_batches=sorted(result[0] for result in results),
