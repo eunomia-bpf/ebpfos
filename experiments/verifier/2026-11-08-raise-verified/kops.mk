@@ -8,6 +8,7 @@ kops-case5-summary:
 	  --table experiments/case5-verified-view/copy-up.csv \
 	  --table experiments/case5-verified-view/lookup-permission.csv \
 	  --table experiments/case5-verified-view/all-paths.csv \
+	  $(if $(KOPS_CASE5_PUBLISHED),--published-verification $(KOPS_CASE5_PUBLISHED)) \
 	  --summary-out $(RAW)/case5-retained-paths-$(KOPS_RUN)/summary.json
 # The experiment already records its inventory and baseline. Explicit job
 # overrides remain available; a missing override uses those recorded inputs.
