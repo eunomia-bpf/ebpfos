@@ -1,5 +1,39 @@
 # UC1 headroom: how much of the pread path could a specialization remove?
 
+
+## Retained-result closeout, November 19
+
+The positive use-case result remains unestablished after the overhead work.
+The historical matched-stock read-chain specialization measured 1.0483 times
+its Native cost over ten pinned pairs (range 1.0462–1.0502), slower in every
+pair; [the replication](codegen/e2-whole-chain/pinned2.md) retains those
+particular images and conditions. It is not a result on the frozen image
+or on the later full compiler image. The process-wide tmpfs assumption
+remains withdrawn because it does not cover other files a process touches.
+
+The latest completed whole-image paired cohort, job 1460, is the pre-freeze
+isolation Native 5,018,624 bytes / mtime_ns 1794919156527520609 and compiled
+6,554,624 / 1794958855916906664, kernel checkout `4e83a3af00`, under recorded
+host contention. Its initialized 64 KiB pread cost is 1.016793 and its
+corresponding required saving is more than 1.651562% of that whole compiled
+elapsed time. This is a different operation shape and deployment from a
+64-byte private read chain or sparse file-method replacement. Neither the
+old specialization gain nor the new whole-image threshold can be transferred
+to the other denominator. No valid matched comparison shows a live version
+exceeding its own Native threshold; the original-body file-lifetime controls
+supply correctness evidence only.
+
+Under the coordinator's November 19 08:28 instruction the isolation image
+is not rebuilt. Its nineteen planned readers are closed without execution;
+the current minimal compiled image and network Native cannot replace that
+comparison. Earlier suggestions below to change the base describe historical
+possibilities, not current work. The retained data establish the observed
+costs and these limits, not that every future specialization is impossible.
+See the [paired closeout](../../perf/attribution/analysis.md) and
+[case-study-4 writeup](analysis.md) for the separate image, host and lifetime
+scopes. Benchmark settings, paper, story, design and original measurements
+stay unchanged.
+
 ## Question
 Per-file or per-process kernel functions are only worth building if the path they
 specialize has work to remove. The earlier test (two stock kernels, one with the
