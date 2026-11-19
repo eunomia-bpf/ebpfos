@@ -81,20 +81,31 @@ Read this first; the long file carries the measurements and their derivations.
   (`verifier.c:19246-19251`); `r7 = r0`; the `& 1` value-entry test keeps the
   mark (`mask_keeps_address`, `:20990-20998`); and a load through
   `SCALAR_VALUE && address_word` (`:10257-10282`) sets `probe_load` with no
-  range test. So instruction 24 is a fault-handled probe load — this is
-  **Option A** of `docs/design/verifier-scope.md` (approved 2026-10-25), and
+  range test. **Measured correction (2026-11-19):** the branch is reachable but
+  this body does not take it. Its own `--dump-jited` stream
+  (`raw/probe-baseline-filemap-20261119`, 68 insns) carries instruction 25 as
+  `0x61` = `LDX | MEM | W` and instruction 50 as `0x79` = `LDX | MEM | DW` --
+  no probe load anywhere in the body -- so the admitting branch here is the
+  ordinary one and the mechanism above describes a path the address does not
+  reach in this definition. Across the eighteen-batch sample three bodies of
+  667 verified do take it (`uart_send_xchar`, `uart_stop`, `dev_seq_next`).
+  The branch is **Option A** of `docs/design/verifier-scope.md` (approved
+  2026-10-25), and
   the tension is that Option A says "kernel-typed pointers" while the rule also
   accepts a plain scalar carrying the mark. Option B contributes nothing here:
   the object that ran has no `source:unchecked:` tag and `codegen.log` no
   `SOURCE_INVARIANTS` line. And the mark is **not recorded in the design**:
   `grep -rl address_word docs/` finds no file and `changes.md` no entry, with
   only an implementation note at `code-map.md:797`.
-- **The image's own body takes the same branch, so this is not exotic.**
-  The baseline `filemap_get_entry` (66 insns) tests `r1 &= 0x1` and then reads
-  `r1 = *(u32 *)(r7 + 0x34)` through the marked scalar, and it is `verified`
-  on the freeze image (452 insns linked); 22,061 census definitions hold
-  `verified` this way. Narrowing the rule would therefore move definitions
-  **out of** `verified` — that is the cost side of the decision. And the
+- **The image's own body verifies, but not through this branch.** The
+  baseline `filemap_get_entry` (66 insns; 68 in its dumped stream) tests
+  `r1 &= 0x1` and then reads `r1 = *(u32 *)(r7 + 0x34)`, and it is `verified`
+  on the freeze image (452 insns linked) -- with that read left as a plain
+  `LDX | MEM` (measured above), so this definition's verification does not
+  rest on the marked-scalar rule. Narrowing the rule would move out of
+  `verified` only the definitions that measurably take it, which the sample puts
+  at roughly half a percent; that is the cost side of the decision, and it is
+  smaller than this paragraph first claimed. The
   reliance is recorded nowhere per function: this function's IR has no
   `ebpfos.verifier.scope` metadata (only `!ebpfos.source.scopes`), though
   `verifier-scope.md` promises each function records the options it relies on.
