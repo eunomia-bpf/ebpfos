@@ -533,4 +533,4 @@ a symlink and an archive look like live folders to a plain count:
 - `experiments/proto`'s **87 qemu starters are all under
   `experiments/proto/archive/`**. Its live part is two data folders
   (`bitmap-loop-step`, 7 files in the other), with no `.py` and no guest.
-
+- 2026-11-19 08:25 (operator: "禁止重新构建镜像???"): no image is built again. Results come from the images already built at a9fb3c7c94 (isolation 1495, 01-minimal) and from retained raw; network and file systems keep their last rows.
