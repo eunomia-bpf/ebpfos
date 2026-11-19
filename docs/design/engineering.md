@@ -275,6 +275,29 @@ consolidated onto the already-created child environment, and one host assertion
 is added. `PAHOLE_BINARY` is still the wrapper protocol, not an eliminated
 variable. Cumulative source reduction from468/406 is238 in both scopes.
 
+The standalone effects-cache boundary is migrated at `6f412fce2e`:
+`--cache-root`/`cache_root` reaches contract comparison, scalar certification,
+history/replay and standalone runtime batches, including the control program's
+child commands. The default remains `/var/tmp/ebpfos-effects-cache`; supplying
+an existing checker still bypasses construction. The duplicated namespace in
+the standalone plan import is also corrected. All C++ comparison/checking
+implementations remain untouched and disconnected from product compilation.
+
+The existing standalone effects control program gains a configuration-only
+mode and a verifier-local Make target, with no new public test node or product
+target dependency. Job1001 completes10configuration control groups. Compiler,
+installation, comparison, source-reader and Lean work are intercepted; emitted
+`allowed` fixture values are mock data, not effect proofs. The result records
+zero compiler/comparison/Lean/KVM runs. No image, unit, kernel or library build
+occurs. Both standalone and generic tree-wrapper dry runs select only this
+host configuration mode.
+
+The sole standalone `EBPFOS_EFFECTS_CACHE` reader is removed. Literal Python
+source counts230→229all tracked,168→167outside archive/history/proto (the
+standalone directory is included in both). Cumulative reduction from468/406
+is239 in either scope. Frozen compiler ABI, installed guest and legacy
+callback protocols remain separate from this completed cache selection.
+
 ## Principles
 
 1. **One path.** Every result (a rung's A and B, the six numbers, a function check, a lane's experiment) comes from the same stages, run by the same command, with the same tools.

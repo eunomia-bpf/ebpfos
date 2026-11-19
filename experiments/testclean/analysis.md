@@ -4614,3 +4614,36 @@ or170→168outside archive/history/proto comprise two removed producer
 references, one consolidated query and one added host assertion. The wrapper
 environment variable remains functional and is not claimed globally removed.
 The prior14historical rows and unchanged extractors are retained without replay.
+
+### Standalone effects-cache arguments, November 19
+
+The question is whether explicit cache selection can reach every current
+standalone consumer while preserving default inputs and comparison behavior.
+`6f412fce2e` replaces the sole `EBPFOS_EFFECTS_CACHE` reader with an optional
+`cache_root` argument. The comparison, scalar certificate, history/replay and
+standalone runtime/batch interfaces forward it; their commands accept
+`--cache-root`. The existing full effect-control program forwards the same
+argument to its nested command calls. The default path and explicit-binary
+bypass remain. The standalone plan command's duplicated `verifier.verifier`
+namespace is repaired to its current package path.
+
+Validation reuses that same control program with `--configuration-only` via
+the local `verifier/Makefile` target. No new public test node, checker or
+parallel implementation is added. Job1001 completes10configuration control
+groups: selected construction path, omitted/explicit comparison cache,
+explicit checker bypass, contract/scalar command arguments, scalar API
+handoff, history/replay binding and the actual standalone plan/batch path.
+Compiler, installation, comparison, source-reader and Lean execution are
+intercepted. Mock `allowed` values in the raw CLI transcript are fixtures
+and establish no source-effect or kernel proof. The result explicitly records
+zero compiler/comparison/Lean/KVM runs. Temporary outputs contain configuration,
+mock receipt and text fixtures, with no checker binary or copied source.
+
+The queue request has a four GiB limit and uses the shared tree wrapper only
+to invoke the verifier-local host target. Product targets gain no dependency
+on the standalone checker. Both target forms were dry-run before submission.
+All C++/LLVM/kernel implementations, compiled units/library/image/base,
+benchmark settings and measurement definitions remain frozen; new definition
+proofs remain zero. Source occurrences change230→229or168→167under the same
+scopes, including standalone source. The prior14historical extraction rows
+remain reproduced; unchanged extractors are not replayed here.

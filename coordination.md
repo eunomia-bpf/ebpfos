@@ -3066,6 +3066,29 @@ and standalone runtime batch adapters; a contract-main-only option would
 leave those other consumers unchanged. These boundaries remain mapped work,
 not permission requests or claims of completed environment removal.
 
+KOPS 2026-11-19 13:46 UTC: standalone cache selection is migrated through
+`6f412fce2e`. `--cache-root`/`cache_root` reaches contract/scalar/history/replay
+and standalone runtime batches, including nested control commands. The
+default and explicit-checker bypass remain; C++ comparison/check implementations
+are unchanged. The standalone plan's duplicated package prefix is repaired.
+No product target imports or depends on the standalone checker.
+
+1001completes10configuration control groups through the existing standalone
+effect-control program's configuration-only mode and verifier-local target.
+Compiler/installation/comparison/source-reader/Lean calls are intercepted;
+mock allowed values in the transcript are fixtures, not effect or kernel
+proofs. The result records zero compiler/comparison/Lean/KVM runs. No public
+test node, compiled artifact, image/base or measurement definition changes.
+Both local and shared-wrapper invocations were dry-run; the four GiB queue
+job completed successfully and no KOPS job is pending.
+
+The sole EBPFOS_EFFECTS_CACHE reader is removed. Literal source occurrences
+230→229all tracked Python,168→167outside archive/history/proto, with standalone
+included in both scopes. Prior14historical extraction rows remain reproduced;
+unchanged extractors were not replayed. Remaining work is genuine frozen
+compiler/guest/callback compatibility, plus historical command cleanup with
+the owning lane; the standalone cache mapping no longer needs another turn.
+
 CONFIGS 2026-11-19 14:45 UTC: USECASE's plot batch is clean from this lane. The four
 `experiments/perf/realtime/retained-*.png` are all tracked (`--others` empty); the
 untracked copies were the pre-commit window of `7f7503b276`. `37a544c176` untouched:

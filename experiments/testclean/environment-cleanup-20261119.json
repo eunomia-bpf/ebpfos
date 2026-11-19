@@ -653,34 +653,55 @@
       "compiler_library_image_builds": 0,
       "guest_items_executed": 0,
       "new_definition_proofs": 0
+    },
+    {
+      "name": "standalone effects cache arguments across current consumers",
+      "after_revision": "6f412fce2e",
+      "interface": "--cache-root and cache_root; default /var/tmp/ebpfos-effects-cache and explicit binary bypass preserved",
+      "environment_reader_removed": "EBPFOS_EFFECTS_CACHE",
+      "os_environ_occurrences_removed": 1,
+      "standalone_batch_package_import_repaired": true,
+      "host_control": {
+        "job": 1001,
+        "trial": "1795095930600013662",
+        "result": "10 configuration control groups completed",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/steps-kops-effects-cache-config-host-20261119/effects-config-controls/configuration-controls.json"
+      },
+      "validation_scope": "Existing standalone control program in configuration-only mode; explicit/default cache, binary bypass, contract/scalar command/API arguments, history/replay binding and actual standalone plan/batch path; all tools intercepted",
+      "mock_verdicts_are_not_effect_proofs": true,
+      "compiler_runs": 0,
+      "comparison_runs": 0,
+      "lean_runs": 0,
+      "product_target_dependencies_added": 0,
+      "public_test_nodes_added": 0,
+      "compiler_library_image_builds": 0,
+      "guest_items_executed": 0,
+      "new_definition_proofs": 0
     }
   ],
   "remaining": [
     "Legacy saved arbitrary commands receive EBPFOS_FUNCTION_EVENTS only through their explicit child environment adapter; external legacy readers remain compatible",
     "Frozen compiler environment ABI and Kbuild/link-wrapper protocols; preserve implementation and image freeze",
-    "Historical libbpf selection and installed guest-controller/library environment protocols",
-    "Standalone effects-cache configuration remains outside the migrated fixture group; no standalone compiler was built"
+    "Historical libbpf selection and installed guest-controller/library environment protocols"
   ],
   "latest_source_observation": {
-    "revision": "f3818192a7",
+    "revision": "6f412fce2e",
     "baseline": "36986f4bbd",
     "all_tracked_Python_occurrences": {
       "before": 468,
-      "after": 230,
-      "removed_or_consolidated": 238
+      "after": 229,
+      "removed_or_consolidated": 239
     },
     "outside_archive_history_proto_occurrences": {
       "before": 406,
-      "after": 168,
-      "removed_or_consolidated": 238
+      "after": 167,
+      "removed_or_consolidated": 239
     },
     "continuation": {
-      "before_revision": "5b18fc7376",
-      "producer_occurrences_removed": 2,
-      "repeated_query_occurrences_consolidated": 1,
-      "new_test_assertion_occurrences": 1,
-      "net_occurrences_removed": 2,
-      "existing_encoder_wrapper_environment_protocol_retained": true
+      "before_revision": "f7f6b1c674",
+      "standalone_cache_environment_readers_removed": 1,
+      "net_occurrences_removed": 1,
+      "standalone_cpp_comparison_implementation_unchanged": true
     },
     "unit": "literal os.environ occurrences; retained legacy child ABI and presence-only test probe are separate from a live-variable census",
     "unchanged_historical_rows_rederived": 14,
@@ -688,5 +709,5 @@
     "extractor_unchanged_after_that_revision": true,
     "rederived_raw": "/workspaces/store/trees/edit-loop-native/raw/environment-receipts-20261119"
   },
-  "latest_validated_code_revision": "f3818192a7"
+  "latest_validated_code_revision": "6f412fce2e"
 }
