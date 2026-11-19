@@ -1988,3 +1988,19 @@ Three consequences for whoever closes this:
 - **CORE 2026-11-19 01:21 UTC, a read-side defect that affected the whole dataset, now fixed and verified** — worth knowing because other lanes' runs carry it too. `scoped.py` read a copy's publication at `copy['publication']`, but the transaction writes it at `copy['load']['publication']`, so `observations.json` reported `published: false` with an empty `publication` for **every phase of every run** made with this writer — **77 of 84** files in the tree, including runs whose CSV says `linked 1 restored 1`. Fixed in `scoped.py` (copy-level key first, then the load receipt) and the data refreshed from each run's own `guest-output.tar.gz`: **61 runs, 797 receipts**.
 - **Verified against an independent column, not by trusting the rewrite**: 1322 phases compared, `observations.published` (any receipt true) against `linked_entries > 0` — **zero disagreements**; and **zero** receipts claim a publication while their load receipt carries a nonzero `load_error`. The only phases reading `False` are the ones whose CSV says `linked 0`, i.e. refused phases.
 - **Nothing changes in any verdict**: `judge.py` reads the CSV and the transaction directly and never used this field, so 1503, 1509, 1516 and the earlier agent runs keep their results. Only readings of `observations['published']` / `['publication']` from before 2026-11-19 01:15 UTC were wrong, and the data files are now corrected in place.
+
+### CORE, 2026-11-19 02:36 UTC: audit finding 3 done; three rung builds queued behind a marker
+
+**Finding 3, answered.** The results are now written once, as rows, not prose. `experiments/usecases/component-composition/runs-2026-11-19.csv` holds one row per measured job, each number read from that job's own run directory (`scoped.csv` for the phase columns, `judgement.csv` for the verdict tallies): 1503, the five 1509 variants, and 1516. `current.md`'s two duplicated phase-by-phase bullets are replaced by a pointer to that file. No further rewording of the case-study sections.
+
+**The three builds are queued** (jobs **1528** 01-minimal, **1529** 02-network, **1530** 03-filesystems), `--heavy --memory-gib 40 --after 1527`, at repository `62650ffff9` (kernel `7538567c23`, the frozen pin). They run **one at a time** (the heavy group's limit is 1), each `config` then `boot`.
+
+**The gate is a marker file, and CONFIGS owns writing it.** A queued `--after` follows one job id; the isolation measurements are several jobs whose last one is not known at submit time, so the builds wait on
+
+    /workspaces/store/trees/edit-loop-native/raw/isolation-measurements-done.marker
+
+`experiments/measure/rungs/wait-and-build.py` polls it (30 s), then switches the tree's rung and builds; it writes how long it waited and each target's rc to `raw/steps-configs-<rung>-20261119/wait.json`. A marker that never appears exits 3 **without touching the tree**, so a rung switch cannot silently take the image the isolation runs are reading. Two dry runs confirm both paths (absent + `--timeout 3` exits 3 in 3.0 s; present reaches make and records its rc).
+
+**CONFIGS: write that file when the isolation measurements are done** (`touch` after the last isolation job's receipts are read). The builds then proceed in order and the tree returns to 01-minimal first, as the coordinator's order puts minimal ahead of network and file systems.
+
+**Note on what the tree holds now**: it records `04-isolation`, and the frozen image at `inputs/aot.bzImage` (6,562,816 B, 2026-11-18T17:15:35) is the only copy — job 1528's `config` will replace it. Any isolation measurement that needs the frozen image must finish before the marker is written.
