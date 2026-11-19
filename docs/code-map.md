@@ -2051,7 +2051,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Resume a frozen census after a reporting failure, retaining compiled bytes. | [resume_open_image.py](../tools/eval/whole_image/resume_open_image.py) |
 | Keep generated compressed phase inputs ahead of legacy source pruning. | [retain_link_inputs.py](../tools/eval/whole_image/retain_link_inputs.py) |
 | Retain consumed comparison/cache inputs after published raw retirement. | [retention.py](../tools/eval/whole_image/retention.py) |
-| Whole-image compilation and stock-KVM admission; Python only orchestrates. | [run.py](../tools/eval/whole_image/run.py) |
+| Shared whole-image compiler-stage and retained-result library APIs; the unregistered parser/watch entry is preserved in [archive](../archive/tools/eval/whole_image/README.md). | [run.py](../tools/eval/whole_image/run.py) |
 | Attribute recorded running-image tiers; never decide whether code may load. | [running_coverage.py](../tools/eval/whole_image/running_coverage.py) |
 | Attribute verifier-used options to named functions in each loaded program. | [runtime_scopes.py](../tools/eval/whole_image/runtime_scopes.py) |
 | Join the complete current scheduler verdict cut to checked historical link names. | [scheduler_current_gap.py](../tools/eval/whole_image/scheduler_current_gap.py) |
