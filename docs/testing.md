@@ -181,6 +181,9 @@ installation and directory/lock operations to check default/explicit configure,
 single/group build, locator and CLI handoffs. It also expands the production
 object-publication loop with `cmake -P` and recording command/target functions,
 checking both outputs' exact commands and dependencies without compiling.
+The same argument control covers absent/present/absent ccache selection for
+both C and C++ launchers: empty values must be passed explicitly to clear a
+previously cached launcher. It retains inherited and explicit worker choices.
 Its full Ninja fixture is a separate existing item that compiles tools and is
 not part of these configuration-only controls.
 

@@ -5101,3 +5101,45 @@ builds; this completes the assigned CMake/toolchain cleanup slice. The earlier
 2016-row CSV replay remains valid for its own unchanged serializer and is not
 repeated for this unrelated recipe change. Counts and receipts are in
 [cmake-cleanup-20261119.json](cmake-cleanup-20261119.json).
+
+## CMake launcher cache recurrence, 2026-11-19
+
+VERIFIED's November16 10:02 report identified a concrete build-script defect:
+the restart dropped ccache but CMake retained `/usr/bin/ccache`, stopping every
+build at its first C object until both launchers were cleared manually.
+`configured()` passed launcher options only when ccache was present, so a later
+configure with no ccache retained the old values. Source211002dd42 makes both
+C/C++ launcher options unconditional, explicitly passing an empty value when
+the binary is unavailable. Available-ccache behavior, compiler flags, worker
+choices and all other configured inputs stay. There is no new gate/check.
+The old immutable-source branch that skips configuration remains unchanged;
+this repairs commands emitted for mutable configurations, not historical
+snapshot execution. Current inspection found ccache absent and both shared
+launcher cache entries already empty: no currently blocked build is claimed,
+and no cache/configuration/product file was changed by this inspection.
+
+The existing first-failure host item now covers absent/present/absent launcher
+selection for both languages and inherited/explicit workers, with every actual
+configure/build/install/lock operation intercepted. The extension adds5net
+support lines, no public test item, no new production source line. Queue1017
+on211002dd42 passes1item in1.20s with16workers/4GiB after its dry run; it also
+retains the previously established CMake script expansion control. Receipt:
+`/workspaces/store/queue/job-1017/trials/1795105424968835395/receipt.json`.
+Raw: `/workspaces/store/trees/edit-loop-native/raw/steps-kops-cmake-launcher-host-20261119/kops-host-controls.log`.
+This proves command arguments, not a real compiler build or cache transition.
+The earlier known failure is the reason for the fix; this host control does
+not reproduce the original failed compilation.
+
+Owned live source remains1399lines across6files (archive335lines retained).
+The six measurement definitions, frozen kernel/C++ implementation and resource
+settings stay. No compiler, unit, kernel, image or guest is run, and new
+definition proofs remain zero. Existing green serializer/raw-row controls
+are unrelated and not replayed. The linked
+[lesson](../../docs/lessons/cmake-cached-launcher.md) records the cached-option
+behavior and its current configuration boundary without adding a new rule.
+The three 01-minimal dry runs were repeated in parallel after this new source
+change and compared against the original before files: every make and cmp
+returned zero, byte-for-byte, without normalization. Those outputs stay in
+`raw/build-cleanup-cmake-20261119/after-launcher/`. This confirms unchanged
+outer make commands; the inner CMake launcher arguments change deliberately
+as described above. It supplies no full CMake project or compiled-image proof.
