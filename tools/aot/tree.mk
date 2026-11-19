@@ -69,10 +69,13 @@ all: boot
 # steps (the default config+boot). `boot` reaches every stage, so a caller that
 # only wants the image states no targets at all.
 IMAGE_TARGETS ?= config boot
+FUNCTION_EVENTS ?=
+FUNCTION_EVENT_ARGS = $(if $(FUNCTION_EVENTS),--function-events '$(subst ','"'"',$(FUNCTION_EVENTS))')
+MEASUREMENT_COMMAND = $(PYTHON) -m tools.eval $(FUNCTION_EVENT_ARGS) measure
 image:
 	@test -n "$(OUT)" || { echo "set OUT=<records dir> for target image" >&2; exit 2; }
 	$(PYTHON) -m tools.aot.step_profile record $(OUT) -- \
-	  sh experiments/edit-loop/tree_steps.sh $(T) $(OUT) $(IMAGE_TARGETS)
+	  sh experiments/edit-loop/tree_steps.sh $(T) $(OUT) $(FUNCTION_EVENT_ARGS) $(IMAGE_TARGETS)
 
 # The tree's rung: run once to switch it; a later native then rebuilds what
 # the configuration changed.
@@ -479,12 +482,12 @@ verified-measurement-controls:
 	  tools/eval/test_measure.py::Measurement::test_build_verdicts_are_published_before_boot_and_survive_boot_failure
 
 verified-measurement: $(IN)/inventory.stamp
-	$(PYTHON) -m tools.eval measure --config $(IN)/measurement.json \
+	$(MEASUREMENT_COMMAND) --config $(IN)/measurement.json \
 	  --verification-census $(or $(CENSUS),$(patsubst %/entries.csv,%,$(lastword $(sort $(wildcard $(RAW)/verified-census-*/entries.csv))))) --out experiments/measure \
 	  --raw $(RAW)/measure-verification-$$(date -u +%Y%m%dT%H%M%SZ)
 
 measurement-republish:
-	$(PYTHON) -m tools.eval.measure --out experiments/measure --republish $(REPUBLISH_REPORTS)
+	$(MEASUREMENT_COMMAND) --out experiments/measure --republish $(REPUBLISH_REPORTS)
 
 .PHONY: verified-source-controls verified-source-reemit
 verified-btf-reader:
@@ -611,7 +614,7 @@ $(IN)/aot.vmlinux: $(IN)/export/bound-manifest.json $(IN)/native.o $(IN)/native.
 # directory in experiments/measure/rungs/<rung>, as isolation publishes.
 .PHONY: boot
 boot: aot $(IN)/measurement.json
-	$(PYTHON) -m tools.eval.measure --config $(IN)/measurement.json \
+	$(MEASUREMENT_COMMAND) --config $(IN)/measurement.json \
 	  $(if $(RUNG),--rung $(RUNG),) --out experiments/measure \
 	  --raw $(RAW)/measure-$$(date -u +%Y%m%dT%H%M%SZ)
 
@@ -627,7 +630,7 @@ CENSUS ?= $(IN)/export
 .PHONY: live
 live: boot
 	$(PYTHON) -m tools.aot.tree live-config --tree $(T) $(if $(CENSUS),--census $(CENSUS),)
-	$(PYTHON) -m tools.eval.measure --config $(IN)/measurement-live.json \
+	$(MEASUREMENT_COMMAND) --config $(IN)/measurement-live.json \
 	  $(if $(RUNG),--rung $(RUNG),) --out experiments/measure \
 	  --raw $(RAW)/measure-live-$$(date -u +%Y%m%dT%H%M%SZ)
 
@@ -644,7 +647,7 @@ LIVE_IN_WINDOW_ARGS = $(if $(RAW_FOLDER),--raw $(RAW_FOLDER),) $(if $(CENSUS),--
 live-in-window:
 	@test -n "$(RUNG)" || { echo "set RUNG=<configuration> for target live-in-window" >&2; exit 2; }
 	$(PYTHON) -m tools.aot.tree live-in-window --tree $(T) --rung $(RUNG) --jobs $(JOBS) \
-	  $(LIVE_IN_WINDOW_ARGS)
+	  $(LIVE_IN_WINDOW_ARGS) $(FUNCTION_EVENT_ARGS)
 
 # Build a rung once the measurements reading the current image are done. The
 # marker is a file, not a job id: the measurements are several jobs, and their

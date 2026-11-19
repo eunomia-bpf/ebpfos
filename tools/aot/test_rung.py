@@ -24,8 +24,11 @@ def function_inputs(arguments):
 
 
 def run_tree(name, output, target):
+    from tools.eval.function_table import event_journal
+    journal = event_journal()
     subprocess.run(['sh', str(rung.ROOT/'experiments/edit-loop/pipeline_run.sh'),
                     '/workspaces/store/trees/edit-loop-native', str(output.resolve()),
+                    *(['--function-events', str(journal)] if journal else []),
                     'config', target], cwd=rung.ROOT,
                    env=dict(os.environ, RUNG=name), check=True)
 
@@ -721,8 +724,14 @@ def test_a_live_in_window_runs_in_the_boot_folder_it_was_published_to(tmp_path):
     calls = [call.args[0] for call in call.call_args_list]
     assert calls[0][:4] == [sys.executable, '-m', 'tools.aot.tree', 'live-config']
     measure = calls[1]
-    assert measure[1:4] == ['-m', 'tools.eval.measure', '--config']
+    assert measure[1:4] == [str(rung.ROOT/'tools/eval/__main__.py'), 'measure', '--config']
     # The report it finishes is the boot's own: a fresh run would re-boot the
     # same image and file the boot a second time.
     assert '--resume' in measure and measure[measure.index('--rung')+1] == '02-network'
     assert json.loads((raw/'live-in-window.json').read_text())[-1]['step'] == 'live'
+    journal = tmp_path/'owner events.jsonl'
+    with patch.object(aot_tree.subprocess, 'call', return_value=0) as call:
+        assert aot_tree.live_in_window(tree, '02-network', out=out, function_events=journal) == 0
+    measure = call.call_args.args[0]
+    assert measure[2:5] == ['--function-events', str(journal), 'measure']
+    assert '--resume' in measure
