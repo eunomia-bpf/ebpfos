@@ -15,7 +15,7 @@ import threading
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-from tools.common import thread_map, run_logged
+from tools.common import thread_map, run_logged, read_packed_json
 
 import run as runner
 from scope_object_report import code_sections
@@ -70,7 +70,7 @@ def main():
     source = Path(config['source'])
     before_source = Path(config.get('prepared_before', config['prepared']))
     canonical_ids = canonical_function_ids(source, names)
-    identity = json.load(gzip.open(source/'identity.json.gz', 'rt'))
+    identity = read_packed_json(source/'identity.json.gz')
     runner.BPF_CPU = identity['bpf_cpu']
     runner.FROZEN_STAGES = identity['lowering_stages']
     runner.KERNEL_BUILD = Path(config['source_image_BTF']).resolve().parent

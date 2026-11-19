@@ -22,6 +22,7 @@ from scope_class_load import save
 
 
 from scope_report import table as write
+from tools.common import read_packed_json
 
 
 def fields(path, names):
@@ -44,7 +45,7 @@ def main():
         p.error('scratch belongs on node disk')
     for folder in [work, raw, report]: folder.mkdir(parents=True, exist_ok=True)
     source = Path(config['source']); names = sorted(set(config['functions']))
-    original = json.load(gzip.open(source/'terminal-field-authority.json.gz', 'rt'))
+    original = read_packed_json(source/'terminal-field-authority.json.gz')
     receipts = {r['function']: r for r in original['units']}
     inventory = {r['function']: r for r in map(json.loads,
         gzip.open(source/'compilation-only.jsonl.gz', 'rt'))}

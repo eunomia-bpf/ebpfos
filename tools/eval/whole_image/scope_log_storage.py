@@ -12,7 +12,7 @@ sys.path.insert(0,str(CODE));sys.path.insert(0,str(CODE.parents[2]))
 from retention import load_records
 from scope_fields import ONE
 from tools.kvm_guest import guest
-from tools.common import write_csv_stream
+from tools.common import write_csv_stream, read_packed_json
 
 
 def packed_record(index,rows):
@@ -48,7 +48,7 @@ def main():
     with gzip.open(a.source/'compilation-only.jsonl.gz','rt')as stream:
         inventory={r['function']:int(r['id'])for line in stream if(r:=json.loads(line))}
     frozen=[]
-    for label,names in json.load(gzip.open(a.frozen,'rt')).items():
+    for label,names in read_packed_json(a.frozen).items():
         expected={inventory[name]:dict(json=json.dumps(dict(transport_only=True,function=name)).encode(),
             verifier=b'Not a verifier record\x00\xff'+name.encode(),libbpf=b'Transport fixture only')for name in names}
         path=raw/(label+'-transport.tar.gz')

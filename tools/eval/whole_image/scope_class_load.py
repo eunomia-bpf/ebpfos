@@ -13,7 +13,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-from tools.common import thread_map
+from tools.common import thread_map, read_packed_json
 
 import run as runner
 from linked_authority import emit
@@ -53,7 +53,7 @@ def main():
     if work.is_relative_to('/workspaces'): parser.error('scratch belongs on node disk')
     work.mkdir(parents=True, exist_ok=True); raw.mkdir(parents=True, exist_ok=True)
     source = Path(config['source']); compiled = Path(config['class_results'])
-    identity = json.load(gzip.open(source/'identity.json.gz', 'rt'))
+    identity = read_packed_json(source/'identity.json.gz')
     runner.BPF_CPU = identity['bpf_cpu']; runner.FROZEN_STAGES = identity['lowering_stages']
     runner.KERNEL_BUILD = kernel_directory(config)
     if args.phase == 'prepare':

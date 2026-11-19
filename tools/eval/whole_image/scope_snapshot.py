@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 
 from scope_failures import rank, writer_coverage
-from tools.common import write_csv as write_table
+from tools.common import write_csv as write_table, read_packed_json
 from verifier_diagnostics import classify
 
 
@@ -96,8 +96,7 @@ def main():
         for path in source['additions']:
             rows = records(path)
             if cohort != 'WK':
-                with gzip.open(Path(path).with_name('summary.json.gz'), 'rt') as stream:
-                    summary = json.load(stream)
+                summary = read_packed_json(Path(path).with_name('summary.json.gz'))
                 if len(rows) != summary.get('programs', summary.get('completed_programs')):
                     raise ValueError('unfinished finite batch: '+path)
             batches.append(dict(cohort=cohort, path=path, records=len(rows)))
@@ -124,12 +123,10 @@ def main():
             counts.update({label: len(subset), label+'_own_admitted': sum(admitted(r, 'own') for r in subset),
                            label+'_complete_loads': sum(admitted(r, 'load') for r in subset)})
         totals.append(counts)
-    with gzip.open(config['compiler_before'], 'rt') as stream:
-        compiler = json.load(stream)
+    compiler = read_packed_json(config['compiler_before'])
     preparation = []
     if config.get('before_preparation'):
-        with gzip.open(config['before_preparation'], 'rt') as stream:
-            preparation = json.load(stream)['rows']
+        preparation = read_packed_json(config['before_preparation'])['rows']
     before = before_rows(compiler, preparation, cohorts['WK'])
     deltas = []; subsets = []; changes = []
     for option in ['A', 'B', 'C']:

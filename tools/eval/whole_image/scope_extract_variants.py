@@ -8,7 +8,7 @@ import subprocess
 import shutil
 import time
 import os
-from tools.common import thread_map, write_packed, write_csv_stream, run_logged
+from tools.common import thread_map, write_packed, write_csv_stream, run_logged, read_packed_json
 
 
 def main():
@@ -26,12 +26,12 @@ def main():
     if work.is_relative_to('/workspaces'):p.error('compiler scratch must be on node disk')
     work.mkdir(parents=True,exist_ok=True);raw.mkdir(parents=True,exist_ok=True)
     attempt=str(time.time_ns());attempt_raw=raw/attempt;attempt_raw.mkdir()
-    identity=json.load(gzip.open(a.baseline/'identity.json.gz','rt'))
+    identity=read_packed_json(a.baseline/'identity.json.gz')
     with gzip.open(a.baseline/'functions.tsv.gz','rt')as stream:inventory=list(csv.DictReader(stream,delimiter='\t'))
     by={r['function']:r for r in inventory}
     if a.option=='C':
         if not a.calls:p.error('C requires --calls')
-        data=json.load(gzip.open(a.calls,'rt'))
+        data=read_packed_json(a.calls)
         changed={r['function']for r in data['calls']if r['status']=='candidate_emitted'}
     else:
         if not a.arguments:p.error('A/B requires --arguments')

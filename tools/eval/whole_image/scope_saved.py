@@ -14,7 +14,7 @@ from pathlib import Path
 import run as runner
 from retention import load_records
 from subprograms import configure_names,collect_evidence
-from tools.common import write_csv, json_lines, write_packed
+from tools.common import write_csv, json_lines, write_packed, read_packed_json
 
 
 def write(path,rows,fields):
@@ -70,7 +70,7 @@ def main():
     write(report/'failures.csv',[dict(rank=n,load_failure_class=key[0],own_body_verdict=key[1],programs=count)for n,(key,count)in enumerate(classes.most_common(),1)],
         ['rank','load_failure_class','own_body_verdict','programs'])
     names={r['function']:r for r in rows.values()};all_names={r['function']for r in inventory.values()};frozen=[]
-    for label,cohort in json.load(gzip.open(a.frozen,'rt')).items():
+    for label,cohort in read_packed_json(a.frozen).items():
         frozen.append(dict(list=label,names=len(cohort),source_names_found=sum(name in all_names for name in cohort),
             recovered_records=sum(name in names for name in cohort),unmeasured_names=sum(name not in names for name in cohort),
             own_body_admitted=sum(names[name].get('admitted',False)for name in cohort if name in names),new_verifier_runs=0,new_binding_replay=False))

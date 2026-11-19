@@ -1,9 +1,8 @@
 """Reuse compiler observations only across load retries of unchanged units."""
 import gzip
-import json
 from pathlib import Path
 import time
-from tools.common import json_lines
+from tools.common import json_lines, read_packed_json
 
 from tools.componentizer.scope.prepare import context_records
 
@@ -22,8 +21,7 @@ def recover_authority(run, rows):
     """A completed terminal report and its table belong to this load phase."""
     run = Path(run)
     try:
-        with gzip.open(run/'terminal-field-authority.json.gz', 'rt') as stream:
-            report = json.load(stream)
+        report = read_packed_json(run/'terminal-field-authority.json.gz')
         actual = {int(row['id']): row['function'] for row in report['units']}
         expected = {int(row['id']): row['function'] for row in rows.values()
                     if row['compiled'] and not row.get('native_entry')}

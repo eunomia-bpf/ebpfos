@@ -15,7 +15,7 @@ import sys
 import time
 
 from scope_ready import ready_objects
-from tools.common import json_lines, write_packed
+from tools.common import json_lines, write_packed, read_packed_json
 
 
 from tools.eval.cli import command as evaluation_command
@@ -34,7 +34,7 @@ def identifiers(path):
 def publish(option,raw,batch,saved):
     outcomes=saved/'functions.jsonl.gz'
     rows=list(json_lines(outcomes))
-    summary=json.load(gzip.open(saved/'summary.json.gz','rt'))
+    summary=read_packed_json(saved/'summary.json.gz')
     classes=Counter((r.get('load_verifier_class')or r.get('load_verification')or r['verification'],
         r.get('own_body_verdict','not_checked'))for r in rows if r.get('rc')!=0)
     with(batch/'failures.csv').open('w')as stream:
@@ -74,7 +74,7 @@ def main():
         whole_image_admission_gain_measured=False)
     for receipt in a.after:
         while True:
-            try:previous=json.load(gzip.open(receipt,'rt'))
+            try:previous=read_packed_json(receipt)
             except(FileNotFoundError,EOFError,json.JSONDecodeError):previous={}
             if previous.get('state')=='failed':raise RuntimeError('preceding worker failed: '+str(receipt))
             if previous.get('state')=='complete':break

@@ -2,12 +2,11 @@
 import argparse
 from collections import Counter, defaultdict
 import csv
-import gzip
 import json
 from pathlib import Path
 import re
 from tools.common import write_csv as write_table, write_packed
-from tools.common import json_lines, csv_batches
+from tools.common import json_lines, csv_batches, read_packed_json
 
 REQUESTED = ['drivers/virtio','drivers/block/virtio_blk.c','drivers/char/mem.c',
  'drivers/tty/serial/8250','fs/ramfs','mm/shmem.c','fs/pipe.c','fs/minix',
@@ -69,14 +68,14 @@ def main():
     root=Path(__file__).resolve().parents[3];raw=args.raw;out=args.out;out.mkdir(parents=True,exist_ok=True)
     records=list(json_lines(raw/'source-inventory.jsonl.gz'))
     functions={x['function']:x for x in records if x['kind']=='function'}
-    full=json.load(gzip.open(raw/'full-verdicts.json.gz','rt'));opened=json.load(gzip.open(raw/'open-verdicts.json.gz','rt'))
+    full=read_packed_json(raw/'full-verdicts.json.gz');opened=read_packed_json(raw/'open-verdicts.json.gz')
     assert len(functions)==20965 and set(functions)==set(full)
     trace={r['function']:r for r in csv.DictReader((root/'experiments/m2-busybox-set/canonical-executed.tsv').open(),delimiter='\t')};assert len(trace)==1012
     groups=defaultdict(set);owner={}
     for name,f in functions.items():
         f['source']=path(f['source']);f['unit']=path(f['unit']);owner[name]=group(f['unit'] or f['source']);groups[owner[name]].add(name)
     for name in REQUESTED: groups.setdefault(name,set())
-    metadata=json.load(gzip.open(root/'results/wk-busybox-open-scope-20261015T003254Z/candidate-definition.json.gz','rt'))
+    metadata=read_packed_json(root/'results/wk-busybox-open-scope-20261015T003254Z/candidate-definition.json.gz')
     declared={r['source'] for r in metadata['sources']}
     summary=[];failure=[];boundaries=[];entries=[]
     for module,names in sorted(groups.items()):

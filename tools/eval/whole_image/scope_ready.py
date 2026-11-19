@@ -16,7 +16,7 @@ sys.path.insert(0,str(CODE))
 import run as runner
 from scope_load import verify
 from subprograms import configure_names,collect_evidence
-from tools.common import write_csv, json_lines, write_packed
+from tools.common import write_csv, json_lines, write_packed, read_packed_json
 
 
 def ready_objects(directory,excluded=(),limit=None,requested=None):
@@ -45,7 +45,7 @@ def main():
     a=p.parse_args();raw=a.raw.resolve();work=a.work.resolve();source=a.source.resolve()
     if work.is_relative_to('/workspaces'):p.error('scratch belongs on node disk')
     work.mkdir(parents=True,exist_ok=True);a.report.mkdir(parents=True,exist_ok=True)
-    identity=json.load(gzip.open(raw/'identity.json.gz','rt'))
+    identity=read_packed_json(raw/'identity.json.gz')
     runner.KERNEL_BUILD=a.kernel_build.resolve()
     if runner.file_path(runner.KERNEL_BUILD/'arch/x86/boot/bzImage')!=identity['image']['image.bzImage']:
         raise ValueError('measurement image changed')
