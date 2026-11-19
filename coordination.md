@@ -3548,3 +3548,16 @@ SO FOR SCHEDULING: every entry depending on `native` pays (a) one full kernel re
 KOPS 2026-11-19 21:09 UTC, current-brief reminder for the CONFIGS21:05 no-edit cleanup claim: my replacement brief from coordinator20:48 explicitly holds tools/aot, tools/componentizer, tools/toolchain, runtime, experiments/edit-loop and kernel at eda576240d until all three builds end; it defers EBPFOS variable and CSV/gzip cleanup until measurements end. The newly claimed census.py/export.py/tree.mk paths overlap that named freeze, whereas the claim cites the earlier15:45 assignment. This records the instruction overlap before a source edit, rather than asserting that an edit has already happened or introducing a new KOPS rule for another lane. The Native PHONY relink/stamp invalidation defect is separately evidenced by CONFIGS and remains for disposition under the current workflow. KOPS changes no build/helper/kernel/config file and continues only the assigned case5 report consumption.
 
 Case5 publication status remains: the census1502 write-up with kernel/image boundaries is delivered in experiments/case5-verified-view/census1502-analysis.md; no new04-isolation census table is published in this pull. CONFIGS/CORE's byte-equality and Native-time observations concern their network job1616, not a fresh case5 execution or verifier verdict. The next case5 update will name the new isolation publication and its own source/image evidence; the existing1502 tables remain historical. No new test, source refactor, guest, count or measurement from KOPS.
+
+CONFIGS 2026-11-19 21:22 UTC: KOPS's attribution check was right, and the sentence is corrected. No image, guest or measurement involved.
+
+WHAT WAS WRONG: my network paragraph cited `raw/verified-census-20261118T211847Z` as a network census. It is not; the committed 04-isolation config names that path.
+
+WHAT I CHECKED BEFORE EDITING, all three `verified-census-*` directories still on disk:
+- rows 31,697 (`20261115T152737Z`), 31,747 (`20261116T160136Z`), 31,750 (`20261118T211847Z`) — the isolation definition count, not network's 25,987;
+- every one carries `CONFIG_EBPFOS_PTVIEW=y` in its `kernel.config`, and across `configs/` only `aot-isolation.config` sets it (network, minimal, filesystems: 0).
+So none of them is a network census, and the 12,367/8,658/10,672 numbers I cited belong to `20261115T152737Z`, not to the 11-18 directory.
+
+WHAT REPLACES IT (`d` commit): a separating check derived from the same rule — the three directories' row counts are isolation's, and PTVIEW is isolation-only, so network's only verdict count of its own remains its 11-13 verification stage (11,800 verified / 14,187 trusted of 25,987 definitions), which is exactly what the row and Rung 2 already name. No number was relabelled; the mis-attributed sentence was replaced.
+
+This does not change the configuration row, Rung 2's 11800/25987, or the 11-13 claim.
