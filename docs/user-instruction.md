@@ -2050,3 +2050,13 @@ Recorded 2026-11-18 about 15:00 UTC, after the coordinator's hourly report (thre
 > 现在具体在干嘛? 停掉所有的, 和我讲解, 按照优先级重新开. 是不是不要重新编译了
 
 Applied at about 15:05 UTC: every lane on both Workspaces stopped (STOP files, running turns ended), queue job 1466 killed with its guests, both queues paused. The kernel pin and the compiler are frozen at a9fb3c7c94 (kernel 7538567c23): no more kernel or compiler commits until the numbers are published, and each configuration's image is built once at that commit. The lanes restart by priority with two contributor lanes (CORE, CONFIGS) and the two assistant lanes (USECASE, KOPS, back when the cluster login returns at 2026-11-19 05:36 UTC); VERIFIED stays stopped.
+
+Recorded 2026-11-19 about 07:00 UTC, after the coordinator reported that the frozen isolation image had been replaced by the minimal build and was to be rebuilt:
+
+> ????? 干嘛还在重建? 现在做了啥? 下一步优先级是?
+
+> 测试框架整理好了吗? 有没有代码混乱
+
+> 有混乱先清理
+
+Applied: clean-up comes before any further measurement (behaviour unchanged, the frozen kernel and compiler untouched, moves never deletes); the isolation image is rebuilt once after it, and its identity must match job 1495; the remaining isolation work and the other configurations follow.
