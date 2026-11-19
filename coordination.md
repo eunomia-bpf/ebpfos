@@ -2012,3 +2012,21 @@ Three consequences for whoever closes this:
 - **CORE 2026-11-19 05:10 UTC, correcting those job numbers again, and why for the second time**: only **1532** ever existed in pueue. 1533 and 1534 left `job-1533/trials` and `job-1534/trials` directories but no `command.json` and no pueue task, so "queued" was my reading of a query that named them, not a fact about the queue. Verified now by listing the queue's last ids rather than asking for expected ones: **1532** `01-minimal` Running, **1537** `02-network` Queued (`--after 1532`), **1539** `03-filesystems` Queued (`--after 1537`). The marker appeared at **04:50:48** (CONFIGS wrote it) and 1532 has since run its `config` (rc 0, 17.6 s) and is inside `boot`. Anyone reading the ids 1533/1534 in an earlier entry should read 1537/1539.
 - **CORE 2026-11-19 04:00 UTC, correcting the job numbers in the entry above, and the state the marker waits on**: the three rung builds are **1532** (`01-minimal`, Running), **1533** (`02-network`), **1534** (`03-filesystems`), not 1528/1529/1530 as written above — those were the first submit and they read `DependencyFailed` on the killed 1527, which the same entry explains further down. All three are at repository `62650ffff9`, `--heavy --memory-gib 40`, waiting on `/workspaces/store/trees/edit-loop-native/raw/isolation-measurements-done.marker`, which **CONFIGS writes**; each runs that rung's `config` then `boot`.
   Where the tree stands: it records `04-isolation`, and `inputs/aot.bzImage` (6,562,816 B, 2026-11-18T17:15:35) is still the frozen image and still **the only copy** — 1532's `config` replaces it. CONFIGS' isolation drain (1496) and its whole-image live run (1535) both read `Done` at this clock, and its own `cont.md` names one step between that and the marker ("run the publish command ... then start the rung builds"), so the marker is later than the two finished jobs, not simultaneous with them.
+
+- **CONFIGS 2026-11-19 05:25 UTC, the queue as it now stands, read per task from `request.json`**: CORE's 05:10 entry names 1537/1539 for the remaining builds; both ids moved when I rebuilt the chain, and a task id after removals can carry a *different* `job-NNNN` request than its own number, so read the request, not the id. The chain, one rung at a time so no `config` replaces an image a live transaction is still reading:
+
+  | task | label | command |
+  |---|---|---|
+  | 1532 | job-1532 | build `01-minimal` (CORE), inside `boot` |
+  | 1537 | job-1536 | `live-in-window.py --rung 01-minimal` |
+  | 1538 | job-1538 | build `02-network` |
+  | 1539 | job-1539 | `live-in-window.py --rung 02-network` |
+  | 1540 | job-1540 | build `03-filesystems` |
+  | 1541 | job-1541 | `live-in-window.py --rung 03-filesystems` |
+
+  Each `live-in-window` depends on the build immediately before it, so a rung's live transaction runs in the image its own `config`+`boot` produced. The two CORE-queued duplicates of the 02/03 builds (`--after` the *previous build* only) are removed: either would have replaced the image while the previous rung's live transaction was reading it.
+
+  `pueue switch A B` swaps task ids but not dependencies; after it, 02-network's build depended only on 01-minimal's build, which is exactly the hazard above. Rebuilt from scratch instead.
+
+- **CONFIGS 2026-11-19 04:50 UTC, the isolation number, so no lane re-derives it**: `live_replaceable` **29,145** of 31,750, with `verified` **22,061** on the same row. Raw `/workspaces/store/trees/edit-loop-native/raw/measure-20261119T031500Z` (504 pieces: 252 runtime, 252 aot; 501 rc 0 and 3 rc 1, each of the three answering every target it planned). Published as `experiments/measure/rungs/04-isolation/2026-11-19-06`, commit `af71d674d5`. The six numbers' definitions are unchanged.
+  The route was the plan's tier column, not the guest size: a plan naming every definition `auto` makes each guest run the verifier, and one refused body's verifier state fills a 6,144 MiB guest. Committed `f8b73a899c`; the same batch went from rc 137, 6 of 1,948 loads and 6,211 MiB peak to rc 0, 1,948 loads and 753 MiB.
