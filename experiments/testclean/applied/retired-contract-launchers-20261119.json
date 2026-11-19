@@ -1,0 +1,34 @@
+{
+  "question": "Retire disconnected scope preparation and guest/worker builders while keeping saved-data readers and publishers",
+  "source_commits": ["fcf1cde57f", "ffc7dc3d5b"],
+  "integration_reference": "d36fc70a99",
+  "files": [
+    {"path": "scope_composition.py", "before": 86, "active_after": 0, "archive_reference": "aef11fbc88"},
+    {"path": "scope_extract_variants.py", "before": 127, "active_after": 0, "archive_reference": "aef11fbc88"},
+    {"path": "scope_arguments.py", "before": 100, "active_after": 25, "archive_reference": "aef11fbc88"},
+    {"path": "scope_fixture.py", "before": 106, "active_after": 44, "archive_reference": "d36fc70a99"},
+    {"path": "scope_follow.py", "before": 125, "active_after": 41, "archive_reference": "d36fc70a99"},
+    {"path": "scope_result_width.py", "before": 54, "active_after": 0, "archive_reference": "d36fc70a99"}
+  ],
+  "archive_directory": "archive/tools/eval/whole_image",
+  "archived_original_lines": 598,
+  "archive_bytes_equal": true,
+  "active_python_before": 598,
+  "active_python_after": 110,
+  "active_production_line_delta": -488,
+  "test_support_line_delta": 0,
+  "retained_functions": ["scope_arguments.read_rows", "scope_arguments.summarize", "scope_fixture.result", "scope_follow.packed", "scope_follow.identifiers", "scope_follow.publish"],
+  "retained_function_AST_equal": true,
+  "kept_mixed_report_paths": "scope_context_inventory.run/report-only and scope_body_records report/write-tiers paths remain in place",
+  "registry": "All six old handlers were already unregistered; no current registered command or production pipeline caller changed",
+  "host_jobs": [
+    {"id": 1599, "trial": "1795108062089731380", "source_reference": "fcf1cde57f", "result": "1 existing item passed in 2.83 s"},
+    {"id": 1600, "trial": "1795108225811096498", "source_reference": "ffc7dc3d5b", "result": "27 existing items passed in 2.82 s"}
+  ],
+  "proof_setup": "Independent make dry-run before each command; make test, 24 workers, 4 GiB; zero added public test or support lines",
+  "raw": "results/test-framework-cleanup-20261119/retired-contract-*; retained-scope-launcher*; retained-contract-library-imports.json; corresponding queue receipts and worker logs",
+  "identity_limit": "Source references identify the code changes; direct host jobs do not record a complete runner checkout HEAD",
+  "limits": "Existing synthetic host report contracts, five isolated library imports and source compatibility only. The 27-item module invokes installed clang-18 twice to build temporary userspace ELF reader fixtures; the focused one-item control does not. Archived modules never imported or executed. Fixture result parser AST is retained; this is no new real KVM fixture run or admission proof. No project compiler product, kernel unit, kernel image or guest build, new performance sample or current image read",
+  "global_target": "Repository-wide seventy-percent duplicated-framework target remains open; 598 historical lines remain, so bounded active-code reduction is not a global deletion claim",
+  "unchanged": "Compiler and kernel pin, measurement definitions/settings, underlying C fixtures, current report-only paths, historical configs and raw, paper, story and design"
+}

@@ -25,6 +25,6 @@
   "proof_setup": "make dry-run before each submitted host command; 24 workers, 4 GiB, existing make test entry; no new public item",
   "runner_identity_limit": "Source references identify changes, not recovered full host-runner checkout HEADs; direct host jobs do not record that HEAD",
   "raw": "results/test-framework-cleanup-20261119/retired-scope-archive-control.json; retired-scope-imports.json; retired-class-builders*; retired-scope-builders*; queue trial worker logs and receipts",
-  "execution_limits": "Synthetic metadata only. Archived modules never imported or executed; no compiler, source restoration, image build, guest, new sample or definition proof",
+  "execution_limits": "Synthetic host metadata only. The 27-item job1598 module invokes installed clang-18 twice to build temporary userspace ELF reader fixtures; the focused one-item controls do not. Archived modules never imported or executed; no project compiler product, source restoration, kernel image build, guest, new sample or definition proof",
   "unchanged": "Kernel pin, compiler, benchmark settings, measurement definitions, paper, story, design and all original raw evidence"
 }

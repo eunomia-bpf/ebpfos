@@ -754,7 +754,10 @@ pass in 2.85 seconds. JUnit contains the existing additional subcase records;
 it does not imply new public items. The source above identifies this code
 change; the host command did not record its complete runner checkout HEAD.
 Raw worker log/receipt and `gzip-text-readers*` logs/JUnit are retained. This
-host proof adds no kernel guest, image, compiler or performance measurement.
+host proof adds no kernel guest/image, project compiler build or performance
+measurement. Its 27-item module uses installed clang-18 twice for temporary
+userspace ELF reader fixtures; the earlier blanket compiler wording was too
+broad. These fixtures are separate from the frozen kernel and compiler products.
 
 Initial direct namespace-module help attempts returned zero for five modules
 and failed at old flat imports for six. These are retained discovery results,
@@ -803,6 +806,50 @@ four isolated current-library imports also pass. Terminal metadata imports no
 retired loader. Raw controls, failed/passing JUnit and queue worker/receipt
 records remain under the existing raw folder and queue trials; the companion
 `retired-scope-builders-20261119.json` records their exact scope. This proof
-does not run a compiler, restore a Source, boot a guest, create a sample or
-prove a new definition. Full-root confirmation and the separate build-entry
+does not restore a Source, build a project compiler/kernel product, boot a
+guest, create a sample or prove a new definition. The 27-item job1598 module
+uses installed clang-18 twice for temporary userspace ELF reader fixtures;
+its earlier blanket compiler wording was too broad. The focused one-item
+controls do not run those two fixture tests. Full-root confirmation and the separate build-entry
 cleanup remain with their owners; final isolation readers stay prepared.
+
+Disconnected contract/launcher follow-up (`fcf1cde57f`, `ffc7dc3d5b`). The same
+caller/registry review retires six further historical construction handlers:
+C/E preparation, prepared-variant extraction, argument scans, synthetic-fixture
+launching, finite-worker supervision and normalization/codegen comparison.
+All 598 original lines are preserved byte-for-byte in the archive. Six
+saved-data functions retain their original module paths and exact ASTs:
+argument reading/summarization, fixture outcomes and finite-batch publication.
+The mixed context-inventory and emitted-body report-only/write-tiers paths
+remain active. Underlying C fixtures, configs, original evidence, registry,
+measurement definitions, kernel/compiler and benchmark settings stay.
+
+This bounded active Python scope changes from 598 to 110 lines, net -488,
+with zero test/support additions and zero new public item. Archived source
+is retained, so this is neither a whole-tree deletion count nor completion
+of the global seventy-percent duplicate-framework goal. The code map and
+tool documentation link current readers and archived builders explicitly.
+
+Queue 1599 / trial 1795108062089731380 passes the existing host I/O item in
+2.83 seconds after the first three moves. Queue 1600 / trial
+1795108225811096498 passes all 27 existing measurement items in 2.82 seconds
+after all six moves. Both use 24 workers, a 4 GiB limit and the existing
+make-test entry after their independent dry runs. Existing controls exercise
+JSON-lines reading and saved-batch publication/format/error behavior; they
+do not execute every saved-result branch. Five isolated library imports
+also pass. The fixture parser's function AST is unchanged, not a new KVM
+fixture observation. Source refs identify these changes; direct host jobs
+did not record their full runner checkout HEADs.
+
+The paired byte/AST inspections are retained as
+`retired-contract-archive-control.json` and `retained-scope-launcher-control.json` in the existing raw
+folder, alongside dry runs, JUnit and the library import record. Full paths,
+source scopes and queue trials are in `retired-contract-launchers-20261119.json`.
+No archived module is imported, no Source/tool restored, no project compiler
+product/kernel unit/kernel image/guest built, and no current image or new
+timing sample consumed. The final 27-item module invokes installed clang-18
+twice to build temporary userspace ELF reader fixtures, as its existing tests
+require; the focused one-item control does not. This is host reader evidence.
+Completed host controls need no repetition for this report-only publication.
+Central build-entry integration and final isolation readers remain separate
+work with their recorded owners and actual future input requirements.
