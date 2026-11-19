@@ -3,22 +3,16 @@ import argparse
 import csv
 import gzip
 import io
-import os
 from pathlib import Path
 import statistics
-import subprocess
-import sys
 
-from tools.eval.ptview import ARMS
+from tools.eval.ptview import ARMS, read, run_checks
 
 FIELDS = ('run', 'pti_requested', 'kind', 'mode', 'arm', 'container', 'verdict',
           'pcid', 'invpcid', 'pcide', 'pti', 'la57', 'checks', 'iterations',
           'ns_per_iteration', 'tsc_ticks_per_pair', 'dtlb_misses_per_pair',
           'itlb_misses_per_pair', 'dtlb_errno', 'itlb_errno', 'cpu_ns_per_iteration',
           'boundary_probe_ticks', 'instruction_probe_ticks', 'data_probe_ticks', 'raw')
-
-
-from tools.eval.ptview import read
 
 
 def table(directory, name):
@@ -96,21 +90,14 @@ def main():
     parser.add_argument('--raw', required=True, type=Path)
     parser.add_argument('--pti', required=True, choices=('on', 'off'))
     parser.add_argument('--cpu', default='host,pcid=on,invpcid=on')
+    parser.add_argument('--kernel-image', type=Path, help='existing image (default: inputs/bzImage)')
     parser.add_argument('--csv', type=Path, default=Path('experiments/v-linking/l8-pcid/results.csv'))
     parser.add_argument('--extract-only', action='store_true')
     args = parser.parse_args()
     status = 0
     if not args.extract_only:
-        args.raw.mkdir(parents=True, exist_ok=True)
-        environment = dict(os.environ, EBPFOS_PTVIEW_INPUTS=str(args.inputs.resolve()),
-                           EBPFOS_PTVIEW_WHOLE='1', EBPFOS_PTVIEW_PTI=args.pti,
-                           EBPFOS_PTVIEW_CPU=args.cpu)
-        with (args.raw / 'pytest.log').open('w') as log:
-            status = subprocess.run([sys.executable, '-m', 'pytest', '-q', '--guest',
-                                     '--kernel-image=' + str(args.inputs / 'bzImage'),
-                                     '--guest-results=' + str(args.raw),
-                                     'runtime/tests/test_ptview_kvm.py'], env=environment,
-                                    stdout=log, stderr=subprocess.STDOUT).returncode
+        status = run_checks(args.inputs, args.raw, kernel_image=args.kernel_image,
+                            whole=True, pti=args.pti, cpu=args.cpu)
     good = extract(args.raw, args.csv, args.pti)
     return status or (0 if good else 1)
 

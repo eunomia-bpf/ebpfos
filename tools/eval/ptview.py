@@ -3,6 +3,7 @@ import argparse
 import csv
 import gzip
 import io
+import json
 from pathlib import Path
 import statistics
 import subprocess
@@ -14,6 +15,38 @@ FIELDS = ('run', 'mode', 'arm', 'verdict', 'checks', 'iterations', 'ns_per_pair'
           'data_probe_cycles', 'dtlb_misses_per_pair', 'itlb_misses_per_pair',
           'dtlb_errno', 'itlb_errno', 'raw')
 ARMS = {0: 'native', 1: 'l6_owner_handoff', 2: 'view_switch', 3: 'same_view'}
+GUEST_CASE = 'runtime/tests/test_ptview_kvm.py'
+
+
+def guest_parser(*, inputs_required=False):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--inputs', type=Path, required=inputs_required)
+    parser.add_argument('--whole', action='store_true')
+    parser.add_argument('--pti', choices=('on', 'off'))
+    parser.add_argument('--cpu', default='host,pcid=off,la57=off')
+    return parser
+
+
+def guest_options(config):
+    cases = json.loads(config.read_text()) if config else {}
+    return guest_parser().parse_args(cases.get(GUEST_CASE, []))
+
+
+def run_checks(inputs, raw, *, kernel_image=None, whole=False, pti=None,
+               cpu='host,pcid=off,la57=off'):
+    raw.mkdir(parents=True, exist_ok=True)
+    arguments = ['--inputs', str(inputs.resolve()), '--cpu', cpu]
+    if whole:
+        arguments.append('--whole')
+    if pti:
+        arguments += ['--pti', pti]
+    config = raw / 'guest-config.json'
+    config.write_text(json.dumps({GUEST_CASE: arguments}, indent=2) + '\n')
+    with (raw / 'pytest.log').open('w') as log:
+        return subprocess.run([sys.executable, '-m', 'pytest', '-q', '--guest',
+                               '--kernel-image=' + str(kernel_image or inputs / 'bzImage'),
+                               '--guest-results=' + str(raw), '--guest-config=' + str(config),
+                               GUEST_CASE], stdout=log, stderr=subprocess.STDOUT).returncode
 
 
 def read(directory, name):
@@ -66,23 +99,16 @@ def extract(raw, destination):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--inputs', type=Path, required=True)
+    parser = guest_parser(inputs_required=True)
+    parser.add_argument('--kernel-image', type=Path, help='existing image (default: inputs/bzImage)')
     parser.add_argument('--raw', type=Path, required=True)
     parser.add_argument('--csv', type=Path, default=Path('experiments/v-linking/l8/results.csv'))
     parser.add_argument('--extract-only', action='store_true')
     args = parser.parse_args()
     status = 0
     if not args.extract_only:
-        import os
-        environment = dict(os.environ, EBPFOS_PTVIEW_INPUTS=str(args.inputs.resolve()))
-        args.raw.mkdir(parents=True, exist_ok=True)
-        with (args.raw / 'pytest.log').open('w') as log:
-            status = subprocess.run([sys.executable, '-m', 'pytest', '-q', '--guest',
-                                     '--kernel-image=' + str(args.inputs / 'bzImage'),
-                                     '--guest-results=' + str(args.raw),
-                                     'runtime/tests/test_ptview_kvm.py'],
-                                    env=environment, stdout=log, stderr=subprocess.STDOUT).returncode
+        status = run_checks(args.inputs, args.raw, kernel_image=args.kernel_image,
+                            whole=args.whole, pti=args.pti, cpu=args.cpu)
     good = extract(args.raw, args.csv)
     return status or (0 if good else 1)
 

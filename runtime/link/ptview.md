@@ -46,7 +46,7 @@ separate Native timing boot skips preparation entirely.
 
 Build inputs use a retained L6 source snapshot plus the L8 kernel files listed
 in `experiments/v-linking/l8/config.json`. Build scratch stays on the node disk.
-The guest test consumes `EBPFOS_PTVIEW_INPUTS` with `bzImage`, `fixture.ko`,
+The guest test consumes `--inputs` with `bzImage`, `fixture.ko`,
 `controller` and `lower.img`. The lower image is ext4, made with `mkfs.ext4 -d`
 from a directory containing `data/shared`: 8192 bytes, byte i = `'a' + i % 23`.
 The guest uses its loop driver and creates separate overlay upper/work
@@ -60,6 +60,12 @@ Run and append the compact extract:
 python3 -m tools.eval.ptview --inputs MATCHED_INPUTS \
   --raw results/ptview-l8/<run>
 ```
+
+The command writes `guest-config.json` in the raw directory and passes it with
+pytest's `--guest-config`. Its `runtime/tests/test_ptview_kvm.py` entry is an
+argument list with `--inputs`, optional `--whole` and `--pti on|off`, and `--cpu`.
+Use `--kernel-image` to select an existing image explicitly. The L8b command
+uses the same config and includes both microbenchmarks and whole-read controls.
 
 Native and view arms boot separately. Each timing trial executes two calls and
 two table loads per iteration. The L6 arm uses its real inherited owner handoff;

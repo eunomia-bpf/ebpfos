@@ -32,6 +32,20 @@ Measured on 2026-11-04:
 - Of 143 review rows, 89 are duplicate implementations. Lanes do not find what exists.
 - About a fifth of a week's commits were restarts, cleanup, re-preparation or re-qualification, and roughly half of the tokens on local lanes went to turns that mostly waited.
 
+Environment cleanup, 2026-11-19 (KOPS; coordinator's 09:38 baseline: 227 distinct
+`EBPFOS_*` variables and 422 `os.environ` uses). These are a newer inventory,
+not a replacement for the November 4 observation above. Progress is recorded
+per migrated caller/consumer group; archived historical sources remain intact.
+
+| Caller/consumer group | Distinct environment variables before → after | `os.environ` occurrences before → after | Replacement |
+| --- | ---: | ---: | --- |
+| `tools/eval/ptview.py`, `ptview_pcid.py`, `runtime/tests/test_ptview_kvm.py` | 5 → 0 | 8 → 0 | Explicit inputs, whole-read mode, PTI, CPU and image arguments; shared pytest `--guest-config` file |
+
+The L8 and L8b extractors and the six measurement definitions are unchanged.
+This migration changes neither the frozen kernel/compiler nor their compiled
+products. Validation uses the existing host command control, `make -n` and
+retained raw extracts; it starts no guest and builds no image.
+
 ## Principles
 
 1. **One path.** Every result (a rung's A and B, the six numbers, a function check, a lane's experiment) comes from the same stages, run by the same command, with the same tools.

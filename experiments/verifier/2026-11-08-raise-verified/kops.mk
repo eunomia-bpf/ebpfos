@@ -30,9 +30,10 @@ kops-ranking:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m tools.eval.refusals --tree $(T) \
 	  --inline-mc-report $(KOPS_INVENTORY) --census $(KOPS_BASELINE) \
 	  --out $(RAW)/kops-ranking-$(KOPS_RUN)
+KOPS_HOST_TESTS ?= tools/eval/test_measure.py::Measurement::test_original_definitions_exclude_aliases_and_generated_helpers
 kops-host-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) \
-	  tools/eval/test_measure.py::Measurement::test_original_definitions_exclude_aliases_and_generated_helpers
+	  $(KOPS_HOST_TESTS)
 .PHONY: kops-unreachable-exit-controls
 kops-unreachable-exit-controls:
 	mkdir -p $(RAW)/kops-unreachable-exit-controls-$(KOPS_RUN)

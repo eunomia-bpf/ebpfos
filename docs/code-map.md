@@ -1959,7 +1959,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Record pytest function checks in each worker; refresh the table once in the controller after all session writers finish. | [function_receipts.py](../tools/eval/function_receipts.py) |
 | Use the eval libraries' command-line module names in pytest too. | [conftest.py](../tools/eval/conftest.py) |
 | Measure one AOT image or republish its retained report without rerunning stages; configuration comes from the tree. | [measure.py](../tools/eval/measure.py) |
-| Run and extract the focused L8 KVM comparison; raw output stays in results/. | [ptview.py](../tools/eval/ptview.py) |
+| Run and extract the focused L8 KVM comparison; share explicit launch options through the pytest guest config. Raw output stays in results/. | [ptview.py](../tools/eval/ptview.py) |
 | L8b capability-labelled microbenchmarks and concurrent read(2) controls. | [ptview_pcid.py](../tools/eval/ptview_pcid.py) |
 | Inventory final refusal diagnostics and native-sequence source forms; rank retained compiled Source without load verdicts; signatures partition definitions, and family/template/opcode rankings distinguish overlapping incidence from sole-family candidates and final marker diagnostics. | [refusals.py](../tools/eval/refusals.py) |
 | Counts use original definitions and failed evidence stays unknown. | [test_measure.py](../tools/eval/test_measure.py) |

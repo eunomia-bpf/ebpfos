@@ -969,6 +969,34 @@ class Measurement(unittest.TestCase):
 
 
     def test_measurement_reads_built_images_and_calls_only_kvm_tools(self):
+        # The L8 commands pass their prepared-input choices in the existing
+        # pytest config, including collection of the whole-read controls.
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+        from tools.eval import ptview
+        from runtime.tests import test_ptview_kvm
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for whole, pti, cpu in ((False, None, 'host,pcid=off,la57=off'),
+                                    (True, 'on', 'host,pcid=on,invpcid=on'),
+                                    (True, 'off', 'host')):
+                with patch.object(ptview.subprocess, 'run', return_value=SimpleNamespace(returncode=7)) as run:
+                    self.assertEqual(ptview.run_checks(root/'inputs', root/'raw',
+                        kernel_image=root/'existing-image', whole=whole, pti=pti, cpu=cpu), 7)
+                config = root/'raw/guest-config.json'
+                options = ptview.guest_options(config)
+                self.assertEqual((options.inputs, options.whole, options.pti, options.cpu),
+                                 ((root/'inputs').resolve(), whole, pti, cpu))
+                self.assertIn('--kernel-image=' + str(root/'existing-image'), run.call_args.args[0])
+                self.assertIn('--guest-config=' + str(config), run.call_args.args[0])
+                self.assertNotIn('env', run.call_args.kwargs)
+                metafunc = SimpleNamespace(fixturenames=['mode'],
+                    config=SimpleNamespace(getoption=lambda name: config), parametrize=Mock())
+                test_ptview_kvm.pytest_generate_tests(metafunc)
+                self.assertEqual(metafunc.parametrize.call_args.args,
+                    ('mode', ['native', 'views'] + (['whole-native', 'whole-views'] if whole else [])))
+            self.assertIsNone(ptview.guest_options(None).inputs)
+            self.assertEqual(ptview.guest_options(None).cpu, 'host,pcid=off,la57=off')
         with tempfile.TemporaryDirectory() as directory:
             p = Path(directory)
             (p/'definitions.tsv').write_text('id\tfunction\n0\tf\n')

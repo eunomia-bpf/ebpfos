@@ -2,29 +2,34 @@
 import csv
 import gzip
 import io
-import os
-from pathlib import Path
 
 import pytest
 from tools.kvm_guest import guest
+from tools.eval.ptview import guest_options
+
+
+def pytest_generate_tests(metafunc):
+    if 'mode' in metafunc.fixturenames:
+        options = guest_options(metafunc.config.getoption('--guest-config'))
+        modes = ['native', 'views'] + (['whole-native', 'whole-views'] if options.whole else [])
+        metafunc.parametrize('mode', modes)
 
 
 @pytest.mark.function_check
 @pytest.mark.guest
-@pytest.mark.parametrize('mode', ['native', 'views'] + (['whole-native', 'whole-views'] if os.environ.get('EBPFOS_PTVIEW_WHOLE') else []))
 def test_ptview(request, tmp_path, mode):
-    supplied = os.environ.get('EBPFOS_PTVIEW_INPUTS')
-    if not supplied:
-        pytest.skip('set EBPFOS_PTVIEW_INPUTS to prepared L8 inputs')
-    inputs = Path(supplied)
-    image = Path(os.environ['EBPFOS_PTVIEW_IMAGE']) if 'EBPFOS_PTVIEW_IMAGE' in os.environ else request.config.getoption('--kernel-image')
+    options = guest_options(request.config.getoption('--guest-config'))
+    inputs = options.inputs
+    if inputs is None:
+        pytest.skip('add prepared L8 inputs to --guest-config for this test file')
+    image = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')
     assert image and output
     output.mkdir(parents=True, exist_ok=True)
     files = {name: inputs / name for name in ('controller', 'fixture.ko', 'lower.img')}
     native = mode in ('native', 'whole-native')
     whole = mode.startswith('whole-')
-    pti = os.environ.get('EBPFOS_PTVIEW_PTI')
+    pti = options.pti
     controller_env = ('L8_NATIVE_ONLY=1 ' if native else '') + ('L8_WHOLE_ONLY=1 ' if whole else '')
     if pti:
         controller_env += 'L8_EXPECT_PTI=' + str(int(pti == 'on')) + ' '
@@ -55,7 +60,7 @@ echo "$rc" > /output/rmmod.rc
 exit "$rc"
 '''
     guest(tmp_path, output, image, files, launch, mode, memory_mib=2048,
-          extra_qemu_args=('-cpu', os.environ.get('EBPFOS_PTVIEW_CPU', 'host,pcid=off,la57=off')),
+          extra_qemu_args=('-cpu', options.cpu),
           kernel_args=('pti=' + pti + ' mitigations=off' if pti else ''),
           timeout_seconds=180, retire_staging=True)
 

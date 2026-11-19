@@ -41,7 +41,7 @@ def pytest_addoption(parser):
     parser.addoption('--guest', action='store_true', help='run real KVM tests')
     parser.addoption('--kernel-image', type=Path, help='existing kernel bzImage')
     parser.addoption('--guest-results', type=Path, help='raw guest output directory')
-    parser.addoption('--guest-config', type=Path, help='JSON mapping guest case directories to argument lists')
+    parser.addoption('--guest-config', type=Path, help='JSON mapping guest case directories or test files to argument lists')
 
 
 @pytest.fixture
