@@ -19,6 +19,21 @@ from runtime.link.components import Components
 from runtime.link.image_source import compile_components
 from runtime.link.pipeline import run
 from runtime.native.native_build import additional_symbols
+from tools.kvm_guest import write_case_arguments
+
+
+def check(out, native):
+    # Only the constant-result member and its holders change; the sibling
+    # method retains its native value throughout this transaction.
+    (out/'selected-values.json').write_text(json.dumps([337, 49])+chr(10))
+    raw = out/'kvm'/datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+    case = 'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[constant_results]'
+    config = write_case_arguments(raw/'guest-config.json', case,
+        ['--inputs', str(out), '--pahole', str(ROOT/'scripts/pahole-globals.sh')])
+    return subprocess.call([sys.executable, '-m', 'pytest', '--guest',
+        '--kernel-image='+str(native/'native.bzImage'), '--guest-results='+str(raw),
+        '--guest-config='+str(config), '--junitxml='+str(raw/'junit.xml'), '-q', case],
+        cwd=ROOT)
 
 
 def main():
@@ -56,17 +71,6 @@ def main():
     native = Path(sdk['products'])
     encoder = Path(state['encoder'])
     os.environ['PAHOLE_BINARY'] = str(encoder)
-    def check():
-        # Only the constant-result member and its holders change; the sibling
-        # method retains its native value throughout this transaction.
-        (out/'selected-values.json').write_text(json.dumps([337, 49])+chr(10))
-        raw = out/'kvm'/datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
-        return subprocess.call([sys.executable, '-m', 'pytest', '--guest',
-            '--kernel-image='+str(native/'native.bzImage'), '--guest-results='+str(raw),
-            '--junitxml='+str(raw/'junit.xml'), '-q',
-            'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[constant_results]'],
-            cwd=ROOT, env={**os.environ, 'RT_CONSTANT_RESULT_INPUTS':str(out),
-                'RT_NATIVE_PAHOLE':str(ROOT/'scripts/pahole-globals.sh')})
     library = toolchain.path('libbpf')
     run(out, 'controller', ['clang-18', '-O2', '-static', '-pthread',
         '-I'+str(ROOT/'kernel/tools/lib'), '-I'+str(library.parent.parent/'uapi'),
@@ -76,7 +80,7 @@ def main():
         ROOT/'runtime/link/kernel_rule.c', ROOT/'runtime/link/cgroup_rule.c',
         library, '-lelf', '-lz', '-lzstd', '-o', out/'controller'])
     if args.check_only:
-        return check()
+        return check(out, native)
     producer = out/'producer.json'
     producer.write_text(json.dumps(dict(state=state, sdk=sdk), indent=2)+chr(10))
     pin = Path('/workspaces/store/pins/function-btf-publication.json')
@@ -156,7 +160,7 @@ def main():
         environment={'EBPFOS_TYPE_BTF':str(model)})
     print(json.dumps(dict(inputs=str(out), native=str(native/'native.bzImage'), sdk=str(build))))
     if args.check:
-        return check()
+        return check(out, native)
 
 
 if __name__ == '__main__':
