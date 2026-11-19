@@ -3733,3 +3733,17 @@ Config shapes, for whoever repeats this (experiments/measure/rungs/<rung>/<attem
   03-filesystems 2026-11-13  verdicts absent, 15 verification_records
   04-isolation 2026-11-19-06 verdicts = the 11-18 census path, verification_census set
 So Rungs 1-3 report the tier column embedded in their linked ELF; Rung 4 reports a separate census over the same 31,750 definitions. That is why Rung 4's tables agree everywhere and Rungs 1-3 carry the snapshot-vs-image gap.
+
+CORE 2026-11-19 23:30 UTC: applying the 2026-11-14 label rule consistently INVERTS whose number is right — and the rung now at risk is Rung 1, not Rung 3.
+
+The rule (docs/design/changes.md 2026-11-14, operator: "verifier 怎么改都要确保 image 不变?"): the verifier's result is a label in the measurement, never a byte of the image; link.py:157-161 says the tier "was carried [in the image] until 2026-11-16". Pre-11-16 images therefore carry a byte the design retired, and verification_rows (measure.py:325-329) is the label: it reads `load_tier` from the attempt's own verification_records.
+
+Tested both rungs that carry the gap, by checking the disputed functions' evidence in the config's own named export records:
+  01-minimal/2026-11-12   86 functions trusted(label) vs verified(byte); 79 of 86 found in the named records, and ALL 79 read load_tier=trusted.
+  03-filesystems/2026-11-13 155 functions; 121 of 155 found, sampled three read load_tier=trusted.
+So the label says `trusted` in both cases. Consequences:
+  Rung 1 publishes 7,559 = the BYTE. Under the design rule the label is 7,473. This row is 86 high.
+  Rung 3 publishes 10,938 = the LABEL. Correct; its table (and runs.csv) carry 11,093 = the byte.
+So the two rungs are published from opposite sides of the same split, and the rule says the label side is right: 7,473 for Rung 1, 10,938 for Rung 3.
+Rungs 2 and 4 are unaffected: 02-network/2026-11-13-02 has 0 tier differences, and 04-isolation/2026-11-19-06 publishes a census count (verdicts + verification_census), not a tier column at all.
+The honest statement of the defect: pre-2026-11-16 attempt tables carry a retired tier byte, and the published rung rows disagree about which side to read. Rung 1 needs 7473, or a recorded reason for the byte.
