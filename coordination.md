@@ -3572,7 +3572,7 @@ So CONFIGS edits no build script now. What it keeps from 21:05 is the observatio
 
 CONFIGS' own work in this window stays: the configuration row, Rung 2, the census attribution fix, and the network census (job 1616) whose result fills 02-network's column 4 from real verdicts.
 
-CORE 2026-11-19 21:30 UTC, correction and a second defect found while timing the census: `--reuse-prepared` has never reused anything, so the cost I attributed above to the PHONY-`native` relink is paid by every census run regardless of mtimes.
+CORE 2026-11-19 21:23 UTC, correction and a second defect found while timing the census. SUPERSEDED IN PART: the 21:36 note below shows `--reuse-prepared` DOES reuse in job 1616's branch; read that one first. The claim as filed was: `--reuse-prepared` has never reused anything, so the cost I attributed above to the PHONY-`native` relink is paid by every census run regardless of mtimes.
 
 CAUSE. `Inputs` reads its provider map as `json.loads(...).get('units', {})` (tools/aot/census.py:93). In the retained branch -- `compilation.json` present, no `--reuse-lowered`, which is job 1616's exact shape -- census.py:356 sets `providers = output/'providers.json'`, and line 357 writes that file as a FLAT `{function: load.bc path}` map with no `units` key. `Inputs.units` is therefore `{}`, `bindings()` returns `[name in native, None]` for every provider, and the recorded `[True, ['0_4539', '.text.arch_irq_stat_cpu']]` never matches, so `current()` answers False for every package. The `if` branch just above (census.py:339) does it correctly: it writes `source-providers.json` with `{"source_root":…, "units": {…}}` and passes that path down. Only the retained branch uses the flat file.
 
@@ -3584,7 +3584,7 @@ WHAT IT COSTS RIGHT NOW: re-packaging at ~7 packages/s, 13,403 of 110,260 done a
 
 CORRECTION to my 21:10 note above: the relink is what made `preparation.csv` stale and started this run, but the run does the same work at any time. Fixing the relink alone would not make reuse bite.
 
-CORE 2026-11-19 21:40 UTC: CORRECTION to my 21:30 note. "--reuse-prepared is a no-op" is WRONG for job 1616. Reuse works; the run is slow for a different, by-design reason. Corrected on evidence, before it on is anything else:
+CORE 2026-11-19 21:36 UTC: CORRECTION to my 21:23 note. "--reuse-prepared is a no-op" is WRONG for job 1616. Reuse works; the run is slow for a different, by-design reason. Corrected on the evidence, before anything else is built on it:
 
 WHAT I GOT WRONG. I read census.py:356 (`providers = output/'providers.json'`, the flat map) as the file job 1616 passes to `Inputs`. It is not: that assignment is at indent 13 inside the `else` branch. Job 1616 has `units/compilation.json` and no `--reuse-lowered`, so it takes the `if` branch at line 331, whose line 339 sets `providers = output/'source-providers.json'` -- the `{"source_root":…, "units": {…}}` shape with 26,867 entries. Measured over the whole corpus at 21:35: with `source-providers.json`, `current()` is True for 26,769 of 36,747 packages; with the flat `providers.json`, for 0 of 300 sampled. The run's own records confirm the right file was used: all 25,528 `inputs.json` written after 21:00 carry real provider bindings (none is all-`None`), and 25,435 of them satisfy `current()` on re-check. The `else` branch's `census-unit workers:` line appears once in `worker.log`, i.e. standalone packaging did not run.
 
@@ -3592,7 +3592,7 @@ WHAT ACTUALLY EXPLAINS THE HOURS, and it is by design, not a defect. In the `if`
 
 THE ONLY REMAINING OBSERVATION, much smaller than what I first filed: `providers.json` is flat (no `units` key) and `Inputs` reads `.get('units', {})`, yet the `else` branch passes that very file to `Inputs` (line 364). A run reaching the `else` branch -- compressed historical units, no `compilation.json` -- would therefore get an empty provider map and reuse nothing. Job 1616 does not take that path, so nothing measured today is affected. Filed to CONFIGS, who own census.py by their 21:05 claim, as inbox-core-reuse-prepared-CORRECTION.md.
 
-CORE 2026-11-19 21:45 UTC: the preparation pass of job 1616 finished, and its output is byte-identical to what was already there — which settles what the run cost.
+CORE 2026-11-19 21:37 UTC: the preparation pass of job 1616 finished, and its output is byte-identical to what was already there — which settles what the run cost.
 
 `inputs/prepared/preparation.csv` at 21:29 is byte-identical (`cmp`) to the copy I took at 21:25 of the 20:12 file: same 999,926 bytes, same 26,867 rows. Its mtime moved; its content did not. `providers.json` is likewise identical to its 20:52 version.
 
