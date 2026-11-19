@@ -38,6 +38,19 @@ Read this first; the long file carries the measurements and their derivations.
   phases all `loader_rc 0` with 16 of 16 bodies recorded and matching; 1509's
   five variants admitted four and refused `frame-overrun` (`-13`, the 8 KiB
   stack budget), so the flag changed one outcome in five.
+- **Every row is judged on one basis.** All seven runs in that table were
+  judged with the same `--cells` table
+  (`perfile-regression4-20261112/00-generic/rows.json`, 12 rows), so
+  `cells_read_full_file` reads `pass` in all of them and the `judge_*` columns
+  compare across rows. The 1509 variants' earlier judgements were run without
+  `--cells` and read `unknown` there; those were the same runs, so the
+  difference was the invocation and not a result. A two-execution variant
+  reports ten conditions and 1503 reports fourteen: it publishes four
+  components, so it scores `witnessed_c1`-`c3` and `driver_path_reached` as
+  well as `witnessed_c0`. Row totals are therefore 10 or 14 by construction,
+  and the one remaining `unknown` in every variant is
+  `verified_scope_refusal`, which needs a refused body and only
+  `frame-overrun` supplies one.
 - **The claim these runs test is not yet met, and it is now precise.**
   `scalar` — a value entry dereferenced as an address — is **admitted** on
   `filemap_get_entry`, one of the two components **verified in the image**
