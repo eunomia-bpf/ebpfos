@@ -11,7 +11,7 @@ import time
 
 ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from scope_interval import packed as write_packed_json
+from tools.common import write_packed as write_packed_json
 
 def write_packed(path,value):
     write_packed_json(path, value, parents=False, sort_keys=True)

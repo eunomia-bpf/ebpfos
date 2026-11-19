@@ -27,7 +27,7 @@ HERE = ROOT / 'archive/experiments/wk-whole-kernel'
 from publication import submit, flush, published
 from hub_board import HUBS, merge
 from hub_sources import snapshot, build_all, assembly_passes
-from scope_interval import packed as write_packed
+from tools.common import write_packed
 
 
 from tools.eval.cli import command as evaluation_command

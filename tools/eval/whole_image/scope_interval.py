@@ -22,13 +22,7 @@ CODE = Path(__file__).resolve().parent
 sys.path.insert(0, str(CODE.parents[2]))
 from subprograms import collect_evidence, configure_names
 from scope_failures import write
-
-
-def packed(path, value, *, mtime=0, parents=True, sort_keys=False, binary=False):
-    if parents:
-        path.parent.mkdir(parents=True, exist_ok=True)
-    data = value if binary else json.dumps(value, sort_keys=sort_keys).encode()
-    path.write_bytes(gzip.compress(data, mtime=mtime))
+from tools.common import write_packed as packed
 
 
 def read(path):

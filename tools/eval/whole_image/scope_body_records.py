@@ -7,7 +7,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from tools.common import thread_map
 
 
-from scope_interval import read, packed as write_packed
+from scope_interval import read
+from tools.common import write_packed
 from scope_failures import write
 
 

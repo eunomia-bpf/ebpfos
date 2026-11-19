@@ -8,7 +8,7 @@ import subprocess
 
 from tiers import tier
 from scope_failures import write
-from scope_interval import packed as write_packed
+from tools.common import write_packed
 
 
 def packed(path, value):

@@ -29,7 +29,7 @@ def read(path):
     return json.loads(read_input(path, binary=True))
 
 
-from tools.eval.whole_image.scope_interval import packed as packed_json
+from tools.common import write_packed as packed_json
 
 packed = partial(packed_json, mtime=None)
 

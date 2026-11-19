@@ -15,7 +15,7 @@ import sys
 import time
 
 from scope_ready import ready_objects
-from scope_interval import packed as write_packed
+from tools.common import write_packed
 
 
 from tools.eval.cli import command as evaluation_command

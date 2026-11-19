@@ -292,6 +292,14 @@ def run_logged(argv, log=None, *, commands=None, record=None, label=None,
 
 
 
+def write_packed(path, value, *, mtime=0, parents=True, sort_keys=False, binary=False):
+    """Write compressed host data while retaining each caller's format policy."""
+    if parents:
+        path.parent.mkdir(parents=True, exist_ok=True)
+    data = value if binary else json.dumps(value, sort_keys=sort_keys).encode()
+    path.write_bytes(gzip.compress(data, mtime=mtime))
+
+
 @contextmanager
 def thread_map(function, items, *, jobs=None, futures=False):
     """Yield ordered values or completion-ordered futures; wait on exit."""

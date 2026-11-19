@@ -1271,6 +1271,10 @@ class Measurement(unittest.TestCase):
         self._shared_packed_output_contracts()
 
     def _shared_packed_output_contracts(self):
+        # A library consumer must not depend on another report setting sys.path.
+        subprocess.run([sys.executable, '-c',
+            'import tools.eval.whole_image.component_census; '
+            'import tools.eval.whole_image.regression_matrix'], cwd=measure.ROOT, check=True)
         from tools.eval.whole_image import (scope_interval, scope_records, scope_body_records,
             hub_checks, component_census, open_image_watch, scope_follow)
         value = dict(z='μ', a=[1, None, False])

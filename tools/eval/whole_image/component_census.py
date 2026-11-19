@@ -25,7 +25,7 @@ from tools.eval.whole_image.subprograms import verdicts
 from tools.eval.whole_image.verifier_diagnostics import classify, message, verifier_failure
 from contextlib import ExitStack
 from tools.eval.measure import read as read_input
-from tools.eval.whole_image.scope_interval import packed as write_packed
+from tools.common import write_packed
 
 ROOT = Path(__file__).resolve().parents[3]
 TIER_ORDER = {'verified': 0, 'trusted': 1, 'native': 2}
