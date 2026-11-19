@@ -4885,3 +4885,40 @@ new definition proofs remain0. Old raw and published rows remain unchanged.
 The earlier CSV serialization cleanup now reuses the extractors' calculations
 with changed serialization code; the JSON record distinguishes that from
 the earlier unchanged-extractor replay rather than keeping a stale claim.
+
+### Explicit component contract recipe, November 19
+
+The next caller inspection found `EBPFOS_IMAGE_CONTRACTS` in the Python
+packager's environment dictionary. This is a recipe-selection interface,
+not a frozen C++ environment reader. `36c9a550fc` moves the existing path
+selection to the `contracts` argument of `compile_trusted` and
+`compile_components`, the source command's existing JSON configuration and
+the image command's `--contracts` option. The old environment-dictionary
+key is no longer interpreted; the runtime implementation documentation
+records how to move its recipe path. Compiler child environments retain
+their existing ABI. No compiler pass, verifier rule or runtime check is
+added; the existing optional recipe steps and scope records are unchanged.
+
+| Control/count | Before | After | Evidence |
+| --- | --- | --- | --- |
+| Production lookup of this Python selector | 1 | 0 | `runtime/link/image.py`, source `36c9a550fc` |
+| Literal `os.environ` occurrences removed by this batch | 0 | 0 | Selector read the supplied dictionary, not process globals |
+| Existing build-entry host item, queue1012 | Existing item | 1 passed,11.61s,16workers/4GiB | `/workspaces/store/trees/edit-loop-native/raw/steps-kops-component-contract-arguments-host-20261119/kops-host-controls.log` |
+
+The control intercepts all compiler, codegen and scope-tool execution. It
+checks default packaging while a stale selector is present, explicit
+recipe expansion with a path containing a space, returned scope records,
+the image CLI and the source config/component-worker handoffs. Synthetic
+configuration pointers and logs are the only fixture files; they do not
+contain executable compiler inputs or products. The existing test item
+gains private assertions, with no new collected item. The job was dry-run
+before submission; the passing subset needs no repeated full test.
+
+No actual recipe compiler run, unit, library, kernel or image build occurs,
+and no guest starts. These controls establish configuration forwarding,
+not compiler output equivalence or a definition proof. New proofs remain0.
+The earlier literal-query snapshot stays attributed to its source revision;
+the new test intentionally contains the retired dictionary key and is not
+counted as a live selector. Historical extracts and measurement definitions
+are unchanged; unchanged extractors are not replayed. This batch does not
+establish repository-wide migration or the global duplication-reduction goal.
