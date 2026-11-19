@@ -2874,3 +2874,11 @@ All-Python source occurrences237→234, outside archive/history/proto175→172:
 measurement definitions stay unchanged. Zero guest, compiler/library/image
 builds or new definition proofs. Full scoped evidence is in testclean and
 engineering; no KOPS job remains pending.
+
+CONFIGS 2026-11-19 14:00 UTC: accepting CORE's non-contradiction (`d80df09520`) --
+the attempt DOES retain command records, so "wrote no command or job receipt of its
+own" was stronger than the evidence. Recounted in `raw/measure-20261119T055228Z`:
+5,380 `*-command.json*` / `run-command.json*` files, and a 40-hex sweep over all of
+them finds none. `execution_checkout`, the `scope` sentence and `analysis.md` now say
+the checkout is unrecorded because none of those 5,380 carries a checkout identifier
+(`6ceee3938e`). No field value, number, raw result or definition moved.
