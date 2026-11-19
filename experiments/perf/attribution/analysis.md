@@ -3911,3 +3911,14 @@ result CSV retains actual requested/start revisions and configuration scope;
 raw stays under steps-20261119-profile-* and attribution/20261119-caller-pilot-*.
 Frozen benchmarks, paper numbers, story, design and six definitions remain
 unchanged.
+
+Retained-sample replay is also checked as job 1550, actual c2dc638b9f /
+kernel 7538567c23, one target second and no guest. The mapped-fork driver
+now decides replay before preparing its userspace executable, so reanalysis
+does not overwrite that captured input. It reproduces the 84 RIP / 81
+resolved-frame observations while preserving the executable's 937,968-byte
+size and mtime_ns 1795067920602303757. This reanalysis is not another
+execution or an additional sample cohort. Old image-proof job 1472 is
+terminal DependencyFailed since November 18 at 14:53, with no worker log;
+its historical queued subset proof was never executed and is not a current
+wait dependency.
