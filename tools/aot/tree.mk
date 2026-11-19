@@ -61,11 +61,14 @@ all: boot
 # The one image entry point: switch the rung, then build it, recording each
 # step's rc and wall time. A lane that needs a recorded build calls this, not a
 # second script -- `tools/aot/step_profile record` keeps the cpu sampler beside
-# the step times. OUT names where the records land.
+# the step times. OUT names where the records land; IMAGE_TARGETS overrides the
+# steps (the default config+boot). `boot` reaches every stage, so a caller that
+# only wants the image states no targets at all.
+IMAGE_TARGETS ?= config boot
 image:
 	@test -n "$(OUT)" || { echo "set OUT=<records dir> for target image" >&2; exit 2; }
 	$(PYTHON) -m tools.aot.step_profile record $(OUT) -- \
-	  sh experiments/edit-loop/tree_steps.sh $(T) $(OUT) config boot
+	  sh experiments/edit-loop/tree_steps.sh $(T) $(OUT) $(IMAGE_TARGETS)
 
 # The tree's rung: run once to switch it; a later native then rebuilds what
 # the configuration changed.

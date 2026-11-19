@@ -37,5 +37,7 @@ echo "pipeline at $(git -C "$shared" log --oneline -1), kernel at $(git -C "$sha
 out=$2
 shift 2
 [ $# -gt 0 ] || set -- boot
-exec "${PYTHON:-python3}" -m tools.aot.step_profile record "$out" -- \
-  sh "$shared/experiments/edit-loop/tree_steps.sh" "$tree" "$out" "$@"
+# The build itself is tree.mk's `image` target, so this script carries no
+# second copy of the step loop and no second copy of where step records land.
+exec make -f "$shared/tools/aot/tree.mk" -C "$shared" T="$tree" OUT="$out" \
+  ${RUNG:+RUNG=$RUNG} IMAGE_TARGETS="$*" image
