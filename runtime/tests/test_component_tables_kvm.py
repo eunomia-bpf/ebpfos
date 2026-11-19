@@ -3,20 +3,19 @@ import csv
 import gzip
 import io
 import json
-import os
 from pathlib import Path
 import subprocess
 
 import pytest
 
-from tools.kvm_guest import guest
+from tools.kvm_guest import case_option, guest
 
 
 @pytest.mark.guest
 def test_component_table_commands(request, tmp_path):
-    supplied = os.environ.get('RT_COMPONENT_TABLE_INPUTS')
+    supplied = case_option(request, '--inputs', type=Path)
     if not supplied:
-        pytest.skip('set RT_COMPONENT_TABLE_INPUTS to the prepared component object inputs')
+        pytest.skip('add prepared component object inputs to --guest-config for this test')
     run_table_commands(request, tmp_path, Path(supplied))
 
 

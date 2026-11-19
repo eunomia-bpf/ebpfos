@@ -3,19 +3,18 @@ import csv
 import gzip
 import io
 import json
-import os
 from pathlib import Path
 import subprocess
 
 import pytest
-from tools.kvm_guest import guest
+from tools.kvm_guest import case_option, guest
 
 
 @pytest.mark.guest
 def test_component_cgroup_commands(request, tmp_path, *, component_cgroup_modes='oracle,objects'):
-    supplied = os.environ.get('RT_COMPONENT_CGROUP_INPUTS')
+    supplied = case_option(request, '--inputs', type=Path)
     if not supplied:
-        pytest.skip('set RT_COMPONENT_CGROUP_INPUTS to prepared component objects')
+        pytest.skip('add prepared component objects to --guest-config for this test')
     inputs = Path(supplied)
     image, output = request.config.getoption('--kernel-image'), request.config.getoption('--guest-results')
     assert image and output

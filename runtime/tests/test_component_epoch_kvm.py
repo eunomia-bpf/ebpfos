@@ -3,19 +3,18 @@ import csv
 import gzip
 import io
 import json
-import os
 from pathlib import Path
 import subprocess
 
 import pytest
-from tools.kvm_guest import guest
+from tools.kvm_guest import case_option, guest
 
 
 @pytest.mark.guest
 @pytest.mark.parametrize('mode',['oracle','api','cli'])
 def test_component_epoch_commands(request,tmp_path,mode):
-    supplied=os.environ.get('RT_COMPONENT_EPOCH_INPUTS')
-    if not supplied:pytest.skip('set RT_COMPONENT_EPOCH_INPUTS to prepared inputs')
+    supplied=case_option(request, '--inputs', type=Path)
+    if not supplied:pytest.skip('add prepared epoch inputs to --guest-config for this test')
     inputs=Path(supplied);image=request.config.getoption('--kernel-image');output=request.config.getoption('--guest-results')
     assert image and image.is_file() and output
     output=output/mode;output.mkdir(parents=True,exist_ok=True)
