@@ -105,7 +105,17 @@ def test_make_build_roots_share_the_tree_and_honor_environment_overrides(tmp_pat
         '-f', ROOT/'experiments/verifier/2026-11-08-raise-verified/kops.mk',
         'T='+str(tree), 'KOPS_RUN=record-only', 'PIPELINE_LOCKED_TREE='+str(tree),
         'kops-aot-boot'], cwd=ROOT, text=True)
-    assert '--tree-lock-held' not in shlex.split(dry)
+    def claims_lease(command):
+        return any(argument.lstrip('-') == 'tree-lock-held'
+                   for argument in shlex.split(command))
+    assert not claims_lease(dry)
+    # Make treats a leading '-' as a recipe prefix. Exercise the retired
+    # expression itself so its rewritten spelling cannot escape this test.
+    control = 'record-held-lease:;$(if $(filter $(T),$(PIPELINE_LOCKED_TREE)),--tree-lock-held,)'
+    positive = subprocess.check_output(['make', '-n', '-f', ROOT/'tools/aot/tree.mk',
+        '--eval='+control, 'T='+str(tree), 'PIPELINE_LOCKED_TREE='+str(tree),
+        'record-held-lease'], cwd=ROOT, text=True)
+    assert claims_lease(positive)
     _component_tool_arguments(tmp_path, monkeypatch, recorder)
 
 
@@ -114,7 +124,7 @@ def _component_tool_arguments(root, monkeypatch, recorder):
     from types import SimpleNamespace
     from unittest.mock import patch
     import pytest
-    from componentizer import driver
+    from tools.componentizer import driver
     from runtime.link import native_component
 
     selected = root/'selected kernel source'
