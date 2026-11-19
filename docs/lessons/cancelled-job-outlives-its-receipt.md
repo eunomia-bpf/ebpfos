@@ -104,3 +104,25 @@ Both 2026-11-19 deaths hit the first long step of a rung build (`boot`, the
 relink) and neither left an image behind, so a build that is interrupted there
 should be read from its `wait.json` steps (`config` present, `boot` absent)
 rather than from its `Killed`/`Failed` label.
+
+**A SIGKILL still escapes the fix, and 2026-11-19 measured it.** The handler
+above runs for SIGTERM, SIGINT and SIGHUP. A **SIGKILL** runs no handler, so the
+session is never reaped and the job's own `make` outlives its receipt exactly as
+before the fix. Measured: job 1576 (`Killed`, start `07:03:00.747`, receipt
+`ended 07:06:20.302`) left `make -f tools/aot/tree.mk ... boot` **PID 3151541,
+started 07:03:11, still building at 07:47** -- 44 minutes of a build the queue
+believed had ended. Its `ppid` was already gone. Because the queue showed no
+running task, two more makes were put on the same tree in that window, the
+interleaving `one-make-per-build-tree.md` records as corrupting `build/`.
+
+So the POST-KILL check is not optional after a `Killed` receipt or a lone `start`
+in `memory-limit.jsonl`:
+
+```
+ps -eo pid,etimes,args | grep '<tree path>' | grep make
+```
+
+Any make there whose job has already ended is an orphan: it holds the tree and
+any lock, and nothing will stop it. Name the PIDs and stop them before starting
+another build, or run the second build on the interleaved tree and accept the
+corruption risk.
