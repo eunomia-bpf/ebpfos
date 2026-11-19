@@ -4481,3 +4481,34 @@ The fixture symlinks committed test code, creating no source copy or generated
 script. The live-window call is mocked and the existing receipt host control
 passes. No compiler, library, image or guest is built or run; no source
 occurrence reduction or new definition proof is claimed for this step.
+
+### Saved commands and scoped receipt writers, November 19
+
+The marked-test hook now scopes explicit recording context without changing
+the process environment. Generated live descriptors declare their supported
+CLI argument position. Historical arbitrary commands retain their original
+argument list and receive compatibility environment only in that child;
+their saved explicit environment selection still takes precedence. This
+keeps installed inputs usable without extending the legacy setting to every
+subprocess in the test.
+
+Requested task arguments remain in `*-command.json`. If recording arguments
+change the actual execution, `*-status.json` retains its exact `invocation`,
+also printed in the stage log. A new receiver does not replay a successful
+task, and its prior execution status stays intact. This is passive recording
+metadata, with unchanged measured work and definitions.
+
+On source `a27148bc6e`, control992 passes five existing host items in1.75
+seconds. Real ordinary Python observers write records via both explicit
+parameters and the legacy child environment, including a saved override.
+Receiver-only resume changes avoid a child launch; the hook's context
+restores and a presence-only child probe confirms that its inherited
+environment stays unchanged. Existing live-result and resume controls pass.
+There is no compiler/library/image build, guest run or new definition proof.
+
+The hook's four `os.environ` occurrences become zero. A new test checks one
+variable's presence without printing its value, adding one literal reference.
+The net scopes therefore change237→234 across all tracked Python, or175→172
+outside archive/history/proto. The compatibility interface remains at the
+legacy child boundary; these are source-reference counts, not distinct
+variables or verification gains.

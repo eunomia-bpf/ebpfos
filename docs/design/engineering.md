@@ -194,6 +194,23 @@ and `live-in-window` carries the same context. Recording make fixtures and
 The fixtures execute committed test code through a symlink, not a copied or
 generated script. No environment reference is removed in this handoff step;
 it prepares the remaining receipt-writer migration.
+Saved-command step `a27148bc6e` passes control992: five existing host items in
+1.75 seconds. The pytest hook removes all four process-environment operations
+and scopes its journal explicitly. New descriptors declare the supported
+argument position; older arbitrary commands receive the legacy value only
+in their child environment, preserving a saved explicit override. The
+requested command remains the resume input; status records the exact
+`invocation` when passive recording arguments differ. Ordinary Python
+observers exercise both protocols and the override, with receiver changes
+reusing completed work and retaining its original status. No guest runs.
+
+Across the same Git scopes, all tracked Python changes237→234, and the
+archive/history/proto exclusion changes175→172. Four hook operations are
+removed; one new host-test expression checks only whether the inherited
+variable is present, using its exit status and printing no value. Net source
+reduction is three occurrences, not removal of the legacy interface itself.
+The frozen kernel/compiler, images, measurement definitions and census
+settings are unchanged.
 
 ## Principles
 
