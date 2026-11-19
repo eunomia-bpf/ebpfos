@@ -81,7 +81,7 @@ def measure(reached, status):
                 budget_exceeded=counts['budget_exceeded'], counts=counts)
 
 
-def summarize_table(path):
+def summarize_table(path, published=None):
     """Describe a retained path table, without treating missing rows as verified.
 
     This preserves the historical covered-definition share. Complete static
@@ -92,11 +92,28 @@ def summarize_table(path):
         rows = list(csv.DictReader(handle))
     counts = collections.Counter(row['status'] for row in rows)
     covered = len(rows) - counts['not-in-census']
-    return dict(table=str(path), reachable=len(rows), covered=covered,
+    result = dict(table=str(path), reachable=len(rows), covered=covered,
                 verified=counts['verified'], counts=dict(counts),
                 share=counts['verified'] / covered if covered else 0.0,
                 all_static_reachable_verified=bool(rows) and counts['verified'] == len(rows),
                 container_execution='unmeasured', image_identity='inherited_from_table_producer')
+    if published is not None:
+        matched = []
+        for row in rows:
+            candidates = published.get(row['function'], [])
+            current = candidates[0] if len(candidates) == 1 else {}
+            matched.append(dict(function=row['function'], historical_status=row['status'],
+                                match='exact' if current else 'multiple' if candidates else 'absent',
+                                published_verified=current.get('verified', ''),
+                                published_tier=current.get('tier', ''),
+                                published_cause=current.get('cause', '')))
+        result['published_comparison'] = dict(
+            scope='historical_reachable_cohort_exact_names',
+            graph_remeasured=False,
+            matches=dict(collections.Counter(row['match'] for row in matched)),
+            verified=sum(row['published_verified'] == '1' for row in matched),
+            rows=matched)
+    return result
 
 
 def main(argv=None):
@@ -110,13 +127,27 @@ def main(argv=None):
     parser.add_argument('--table', type=Path, action='append', default=[],
                         help='summarize retained historical path tables without an image rebuild')
     parser.add_argument('--summary-out', type=Path)
+    parser.add_argument('--published-verification', type=Path,
+                        help='compare retained names with the common measurement verification table')
     args = parser.parse_args(argv)
 
     if args.table:
+        published = None
+        if args.published_verification:
+            # Reuse the common reader so every paginated definition row is
+            # included. Exact names preserve the publisher's definition unit;
+            # missing and multiple matches remain explicit observations.
+            from tools.aot.link import read_tiers
+            published = collections.defaultdict(list)
+            for row in read_tiers(args.published_verification):
+                if row['record'] == 'function':
+                    published[row['function']].append(row)
         with ThreadPoolExecutor(max_workers=len(args.table)) as pool:
-            summaries = list(pool.map(summarize_table, args.table))
+            summaries = list(pool.map(lambda path: summarize_table(path, published), args.table))
         report = dict(scope='retained_static_path_tables',
                       measurement_definitions='unchanged', paths=summaries)
+        if args.published_verification:
+            report['published_verification'] = str(args.published_verification)
         text = json.dumps(report, indent=2) + '\n'
         if args.summary_out:
             args.summary_out.parent.mkdir(parents=True, exist_ok=True)
