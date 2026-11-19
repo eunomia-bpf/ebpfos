@@ -10,6 +10,15 @@ Setup: the compiler census, original definition inventory, native kernel, export
 
 Definition image: `/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux`. If linking fails, this is the native baseline; no completed AOT denominator is claimed.
 
+Image file times against this attempt's earliest own record (`2026-11-19T02:51:18+00:00`; the attempt wrote no `image-inputs.json`):
+
+- `/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage` — 4404224 B, 2026-11-19T05:52:18+00:00: written after the attempt began, so the file it read was replaced in place and its size is no longer recorded
+- `/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux` — 110579552 B, 2026-11-19T05:52:11+00:00: written after the attempt began, so the file it read was replaced in place and its size is no longer recorded
+- `/workspaces/store/trees/edit-loop-native/inputs/native.bzImage` — 4146176 B, 2026-11-19T07:08:03+00:00: written after the attempt began, so the file it read was replaced in place and its size is no longer recorded
+- `/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux` — 124870864 B, 2026-11-19T07:07:57+00:00: written after the attempt began, so the file it read was replaced in place and its size is no longer recorded
+
+The aot image this attempt read is named by a **retained observation, not the path**: `raw/components/four-scoped-20261118b/images.json` records `6562816` B at `2026-11-18T17:15:35+00:00`, which precedes this attempt's earliest own record (`2026-11-19T02:51:18+00:00`); `inputs/aot.bzImage` has since been replaced in place by 01-minimal's 4,404,224 B build.
+
 | Measure | Definitions |
 |---|---:|
 | definitions | 31750 |

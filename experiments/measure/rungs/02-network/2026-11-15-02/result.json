@@ -13,5 +13,27 @@
   },
   "images": [],
   "stage_use": "fresh",
-  "input_use": "unrecorded"
+  "input_use": "unrecorded",
+  "image_times": {
+    "earliest_own_record": "2026-11-15T09:27:55+00:00",
+    "note": "derived from file mtimes; the attempt wrote no image-inputs.json",
+    "files": [
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
+        "bytes": 4404224
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux",
+        "bytes": 110579552
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+        "bytes": 4146176
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+        "bytes": 124870864
+      }
+    ]
+  }
 }

@@ -15,5 +15,27 @@
   "stage_use": "retained",
   "input_use": "unrecorded",
   "runtime_status": "passed",
-  "live_status": "skipped"
+  "live_status": "skipped",
+  "image_times": {
+    "earliest_own_record": "2026-11-19T05:52:28+00:00",
+    "note": "derived from file mtimes; the attempt wrote no image-inputs.json",
+    "files": [
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
+        "bytes": 4404224
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux",
+        "bytes": 110579552
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+        "bytes": 4146176
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+        "bytes": 124870864
+      }
+    ]
+  }
 }

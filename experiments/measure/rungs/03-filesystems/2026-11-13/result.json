@@ -13,5 +13,10 @@
   },
   "images": [],
   "stage_use": "fresh",
-  "input_use": "unrecorded"
+  "input_use": "unrecorded",
+  "image_times": {
+    "earliest_own_record": null,
+    "note": "The attempt's raw `/workspaces/store/trees/edit-loop-native/raw/measure-20261113T062008Z` is now an empty directory: 0 entries, so the images it read can no longer be placed by file time at all.",
+    "files": null
+  }
 }

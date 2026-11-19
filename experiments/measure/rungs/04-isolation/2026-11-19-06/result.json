@@ -15,5 +15,37 @@
   "stage_use": "fresh",
   "input_use": "unrecorded",
   "runtime_status": "passed",
-  "live_status": "failed"
+  "live_status": "failed",
+  "image_times": {
+    "earliest_own_record": "2026-11-19T02:51:18+00:00",
+    "note": "derived from file mtimes; the attempt wrote no image-inputs.json",
+    "files": [
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
+        "bytes": 4404224,
+        "mtime": "2026-11-19T05:52:18+00:00"
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux",
+        "bytes": 110579552,
+        "mtime": "2026-11-19T05:52:11+00:00"
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+        "bytes": 4146176,
+        "mtime": "2026-11-19T07:08:03+00:00"
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+        "bytes": 124870864,
+        "mtime": "2026-11-19T07:07:57+00:00"
+      }
+    ],
+    "aot_image_retained_record": {
+      "record": "/workspaces/store/trees/edit-loop-native/raw/components/four-scoped-20261118b/images.json",
+      "bytes": 6562816,
+      "mtime": "2026-11-18T17:15:35+00:00",
+      "note": "written before the attempt began (02:51:18 on 11-19); the file at inputs/aot.bzImage was replaced in place afterwards, so this retained observation, not the path, names the image this attempt read"
+    }
+  }
 }

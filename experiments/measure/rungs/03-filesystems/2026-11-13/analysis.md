@@ -10,6 +10,8 @@ Setup: the compiler census, original definition inventory, native kernel, export
 
 Definition image: `/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux`. If linking fails, this is the native baseline; no completed AOT denominator is claimed.
 
+The attempt's raw `/workspaces/store/trees/edit-loop-native/raw/measure-20261113T062008Z` is now an empty directory: 0 entries, so the images it read can no longer be placed by file time at all.
+
 | Measure | Definitions |
 |---|---:|
 | definitions | 29904 |

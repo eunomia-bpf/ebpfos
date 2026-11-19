@@ -10,6 +10,13 @@ Setup: the compiler census, original definition inventory, native kernel, export
 
 Definition image: `/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux`. If linking fails, this is the native baseline; no completed AOT denominator is claimed.
 
+Image file times against this attempt's earliest own record (`2026-11-19T05:52:28+00:00`; the attempt wrote no `image-inputs.json`):
+
+- `/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage` — 4404224 B, 2026-11-19T05:52:18+00:00: written before the attempt began, so this is the file it read
+- `/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux` — 110579552 B, 2026-11-19T05:52:11+00:00: written before the attempt began, so this is the file it read
+- `/workspaces/store/trees/edit-loop-native/inputs/native.bzImage` — 4146176 B, 2026-11-19T07:08:03+00:00: written after the attempt began, so the file it read was replaced in place and its size is no longer recorded
+- `/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux` — 124870864 B, 2026-11-19T07:07:57+00:00: written after the attempt began, so the file it read was replaced in place and its size is no longer recorded
+
 | Measure | Definitions |
 |---|---:|
 | definitions | 22217 |
