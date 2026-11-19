@@ -367,14 +367,16 @@ def main():
     # boot): every workload it ran matched against Native. The rung exists as
     # one build, so a later claim that 02/03 were built can be read against
     # this record and the image identity beside it.
+    # Named, not discovered: the tree can hold several measure-* directories and
+    # only this one is the rung boot being cited.
     boot = (args.tree/'raw'/'measure-20261119T055228Z'/'boot'/'comparison.csv')
-    if boot.is_file():
-        matched = [(r['workload'], r['matched'])
-                   for r in csv.DictReader(open(boot))]
-        good &= check('01-minimal boot workloads all matched', matched,
-                      [('busybox', 'True'), ('virtio', 'True'),
-                       ('chardev:rungconsole', 'True')],
-                      'measure-20261119T055228Z/boot')
+    matched = ([(r['workload'], r['matched'])
+                for r in csv.DictReader(open(boot))]
+               if boot.is_file() else 'record missing: %s' % boot)
+    good &= check('01-minimal boot workloads all matched', matched,
+                  [('busybox', 'True'), ('virtio', 'True'),
+                   ('chardev:rungconsole', 'True')],
+                  'measure-20261119T055228Z/boot')
 
     # The case study's uninitialised-read half is one measured verdict, not a
     # claim: the sixth variant's body must be REJECTED with the census class's
