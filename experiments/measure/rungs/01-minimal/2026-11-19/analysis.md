@@ -33,6 +33,8 @@ Later observations of mutable input paths, compared with the earliest retained r
 Live transaction: aot arm skipped: this configuration does not set CONFIG_CGROUPS, and the per-view kernel rule publishes through a cgroup (image-link --cgroup), so this image has no aot live arm; number 5 keeps the runtime path's answer, and the aot path's number stays unknown for this configuration, not zero.
 
 Live transaction: number 5 comes from the runtime path: the aot live arm did not run on this image.
+Live transaction: the runtime arm set aside 1,689 of the 22,217 planned functions before loading -- 1 export failure (`bpf_ebpfos_x86_wbnoinvd`), 6 runtime hangs (`__folio_put`, `__mutex_lock_slowpath`, `console_lock`, `hrtimer_active`, `queued_write_lock_slowpath`, `unuse_temporary_mm`), 1,670 whose init text is retired, and 12 whose AOT body lies outside core text (`_stext`..`_etext`). `live/exclusions.json` in the attempt's raw directory (`/workspaces/store/trees/edit-loop-native/raw/measure-20261119T055228Z`) lists each one; `runtime_status: passed` describes the guests that did run, not the whole planned set. `definitions` still counts all 22,217 planned ones, so the exclusions leave that column untouched. The runtime arm's transactions name 20,540 distinct functions: the 22,217 planned, minus 1,677 of the 1,689 excluded, because 12 of the excluded (the ones whose AOT body lies outside core text) still appear in a runtime transaction. Of that covered set, number 5 reports 20,117 live-replaceable.
+
 
 Live-replaceable by body tier (a trusted body met no verifier):
 
