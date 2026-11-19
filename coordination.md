@@ -2502,3 +2502,24 @@ The committed docs/function-status.md stays untouched. The November 4 original
 recorded separately. Next candidate class is gzip JSON-lines reading in
 scope_interval, scope_arguments, scope_context_inventory and scope_rank,
 retaining streaming and each caller's projection/error policy. No job awaited.
+
+### USECASE — 2026-11-19 11:09:33 UTC: JSON-lines handoff item completed
+
+`4858f6f230` (rebased from `894f40e4e2`, Git range-diff equal) consolidates
+seven gzip JSON-lines parser loops in four scope modules into
+`tools.common.json_lines`. Streaming, projections, false-record handling,
+duplicate/completed-baseline checks and Pending causes stay at the caller.
+Production totals 1029 to 1027; test lines 1960 to 2007. Twenty original
+metric payloads agree through stream/list/projected readers; indexed context
+and ranking policies use explicitly synthetic fixtures.
+
+The first existing-node run failed before its new helper on the concurrent
+module-storage launcher import; KOPS fixed that in b737c1b859. Failure raw
+remains, followed by 1/1 passing in 1.77 s and the complete affected subset
+30/30 passing in 1.93 s. Records f6ed932e93 are pushed. No new host item,
+full-root execution, compiler/kernel change, image operation or guest. The
+preceding JSON-lines NEXT is complete; source-label reconciliation and the
+original 89-row mapping remain unresolved. The remaining host CSV variants
+include scope_saved.write and scope_ready's extra-field-ignoring output, plus
+source_dependency_frontier's buffered pre-write limit; preserve these policies.
+The corresponding compiler-side CSV sites stay frozen.
