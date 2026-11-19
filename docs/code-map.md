@@ -249,7 +249,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Prepare requested layouts in CO-RE, side-field, then owned-epoch order. | [layout_update.py](../runtime/link/layout_update.py) |
 | Prepare one publication from source layout users and final native units. | [layout_users.py](../runtime/link/layout_users.py) |
 | Prepare source link units independently of a version's trust tier. | [link_units.py](../runtime/link/link_units.py) |
-| Build and install staged native members through the component interface. | [native_component.py](../runtime/link/native_component.py) |
+| Build and install staged native members through the component interface; pass the description's `source_tree` as the packager's explicit `--kernel-source`. | [native_component.py](../runtime/link/native_component.py) |
 | Initialize, migrate and forget owned objects across layout epochs. | [object_epoch.h](../runtime/link/object_epoch.h) |
 | Construct, find and retire side-field storage for source objects. | [object_side.h](../runtime/link/object_side.h) |
 | Shared compiler command and outcome boundary for images and live versions. | [pipeline.py](../runtime/link/pipeline.py) |
@@ -769,7 +769,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Provide build elf implementation. | [build-elf.sh](../tools/componentizer/component_link/build-elf.sh) |
 | Provide build entry implementation. | [build-entry.sh](../tools/componentizer/component_link/build-entry.sh) |
 | Provide build link units implementation. | [build-link-units.sh](../tools/componentizer/component_link/build-link-units.sh) |
-| Provide build native component implementation. | [build-native-component.sh](../tools/componentizer/component_link/build-native-component.sh) |
+| Adapt native-component builds to the shared tool command; forward explicit options after the output path, with the repository kernel as default. | [build-native-component.sh](../tools/componentizer/component_link/build-native-component.sh) |
 | Provide build native version implementation. | [build-native-version.sh](../tools/componentizer/component_link/build-native-version.sh) |
 | Provide build implementation. | [build.sh](../tools/componentizer/component_link/build.sh) |
 | Build the C++ finite-symbol observer using the ordinary graph fixture. | [build_symbol_result_fixture.py](../tools/componentizer/component_link/build_symbol_result_fixture.py) |

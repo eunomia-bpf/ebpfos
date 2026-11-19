@@ -140,6 +140,12 @@ The shared tool command selects a backend source with `--bpf-source PATH`
 (default `auto`); `LLVM_BPF_SOURCE` remains the CMake input name, while the
 command uses its argument. The focused toolchain failure control intercepts
 the locator to check both argument choices without configuring or building.
+The native-component adapter forwards `--kernel-source PATH` after its output
+path. `NativeComponent.build` supplies it from the description's `source_tree`;
+the old `KERNEL_SRC` environment selection is retired at this boundary. The
+build-entry script retains its historical interface. The build-entry host
+control records the real shell adapter's arguments and intercepts the runtime
+caller before any compiler executes.
 
 The retained argument/result and callback fixture interfaces are in
 [runtime/tests/test_readonly_result_kvm.py](../runtime/tests/test_readonly_result_kvm.py)

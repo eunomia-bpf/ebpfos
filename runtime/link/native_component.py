@@ -3,7 +3,6 @@ from tools.common import run_logged
 import ctypes as C
 import errno
 import json
-import os
 from pathlib import Path
 import shutil
 import sys
@@ -54,8 +53,8 @@ class NativeComponent:
         run('extractor-build', [sys.executable, ROOT/'tools/compiler.py', 'component-link',
                                 'build-native-version', extractor])
         run('packager-build', [sys.executable, ROOT/'tools/compiler.py', 'component-link',
-                               'build-native-component', packager],
-            env=dict(os.environ, KERNEL_SRC=path('source_tree')))
+                               'build-native-component', packager,
+                               '--kernel-source', path('source_tree')])
         native = work/'native'
         command = [sys.executable, ROOT/'tools/rt.py', 'native-build', '--source-tree', path('source_tree'),
                    '--build', path('build'), '--module', configuration['module'], '--version', source,

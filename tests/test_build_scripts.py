@@ -106,11 +106,64 @@ def test_make_build_roots_share_the_tree_and_honor_environment_overrides(tmp_pat
         'T='+str(tree), 'KOPS_RUN=record-only', 'PIPELINE_LOCKED_TREE='+str(tree),
         'kops-aot-boot'], cwd=ROOT, text=True)
     assert '--tree-lock-held' not in shlex.split(dry)
+    _component_tool_arguments(tmp_path, monkeypatch, recorder)
+
+
+def _component_tool_arguments(root, monkeypatch, recorder):
+    import json
+    from types import SimpleNamespace
+    from unittest.mock import patch
+    import pytest
+    from componentizer import driver
+    from runtime.link import native_component
+
+    selected = root/'selected kernel source'
+    with monkeypatch.context() as isolated:
+        isolated.setenv('PYTHON', str(recorder))
+        isolated.setenv('KERNEL_SRC', 'foreign-kernel-source')
+        isolated.setenv('CXX', 'selected-cxx')
+        isolated.setenv('LLVM_CONFIG', 'selected-llvm-config')
+        for override in (None, selected):
+            output = root/('native-packager-selected' if override else 'native-packager-default')
+            options = ['--kernel-source', str(override)] if override else []
+            assert driver.main(['component-link', 'build-native-component', str(output), *options]) == 0
+            command = json.loads((output.parent/'tool-arguments.jsonl').read_text().splitlines()[-1])
+            assert command[:3] == ['-m', 'tools.toolchain', 'native-component']
+            sources = [command[index+1] for index, word in enumerate(command)
+                       if word == '--kernel-source']
+            assert sources[-1] == str(override or ROOT/'kernel')
+            assert 'foreign-kernel-source' not in sources
+            assert command[command.index('--cxx')+1] == 'selected-cxx'
+            assert command[command.index('--llvm-config')+1] == 'selected-llvm-config'
+
+    configuration = root/'native-inputs.json'
+    configuration.write_text(json.dumps(dict(source_tree=str(selected))))
+    commands = []
+    class PackagerReached(Exception):
+        pass
+    def record(command, *args, **kwargs):
+        commands.append((command, kwargs))
+        if 'build-native-component' in command:
+            raise PackagerReached
+        return SimpleNamespace(returncode=0, stdout=b'', stderr=b'')
+    with patch.object(native_component, 'run_logged', side_effect=record), \
+         pytest.raises(PackagerReached):
+        native_component.NativeComponent.build(
+            dict(members=['entry'], entry_points=['entry']), configuration,
+            work=root/'native-work', out=root/'native-output')
+    command, options = commands[-1]
+    assert command[-2:] == ['--kernel-source', str(selected)]
+    assert 'env' not in options
 
 
 if __name__ == '__main__':
     import json
     import sys
-    tree = next(argument[2:] for argument in sys.argv[1:] if argument.startswith('T='))
-    with (Path(tree).parent/'make-arguments.jsonl').open('a') as stream:
+    if sys.argv[1:3] == ['-m', 'tools.toolchain']:
+        output = Path(sys.argv[sys.argv.index('--output')+1])
+        destination = output.parent/'tool-arguments.jsonl'
+    else:
+        tree = next(argument[2:] for argument in sys.argv[1:] if argument.startswith('T='))
+        destination = Path(tree).parent/'make-arguments.jsonl'
+    with destination.open('a') as stream:
         stream.write(json.dumps(sys.argv[1:])+'\n')
