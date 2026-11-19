@@ -2,7 +2,6 @@
 from tools import toolchain
 import gzip
 import json
-import os
 from pathlib import Path
 import re
 import subprocess
@@ -17,7 +16,7 @@ from tools.aot.link import link
 from tools.aot.place_sections import place
 from tools.aot.prepare import prepare as prepare_export
 from tools.aot.sections import load_sections, read_entry_program
-from tools.kvm_guest import guest
+from tools.kvm_guest import case_option, guest
 
 
 FAMILIES = ('.init.text', '.exit.text', '.ref.text', '.noinstr.text', '.custom.text')
@@ -47,14 +46,7 @@ def prepare_fixture(folder):
     return native, entries
 
 
-def pool_codegen():
-    compiler = os.environ.get('WK_NATIVE_SEQUENCE_CODEGEN')
-    if not compiler:
-        pytest.skip('set WK_NATIVE_SEQUENCE_CODEGEN to the shared LLVM BPF backend')
-    return compiler
-
-
-def prepare_source_constant_pool(folder, *, control=False):
+def prepare_source_constant_pool(folder, *, control=False, compiler=None, codegen=None):
     import json
     from tools.aot.census import prepare as package
     from tools.aot.prepare_image_inputs import prepare as bind
@@ -101,8 +93,9 @@ def prepare_source_constant_pool(folder, *, control=False):
         rows.insert(0, dict(id='6', function='control', stage='compiled'))
     (census/'compilation.json').write_text(json.dumps(rows))
     reference = folder/'constant-reference'
-    compiler = os.environ.get('SECTION_CENSUS_COMPILER') or toolchain.path('test-aot-census_unit')
-    codegen = pool_codegen()
+    compiler = compiler or toolchain.path('test-aot-census_unit')
+    if not codegen:
+        pytest.skip('provide --pool-codegen for the shared LLVM BPF backend')
     package(census, native, reference, compiler, codegen, jobs=1,
             providers=providers)
     prepared = folder/'constant-inputs'
@@ -370,10 +363,10 @@ def execute_pair(tmp_path, output, kernel, native, linked, source, *, linker_scr
 
 @pytest.mark.guest
 def test_header_layout_refresh_keeps_current_native_fields(request, tmp_path, monkeypatch):
-    codegen = os.environ.get('WK_NATIVE_CODEGEN')
-    compiler = os.environ.get('SECTION_SOURCE_COMPILER')
+    codegen = case_option(request, '--codegen')
+    compiler = case_option(request, '--source-compiler')
     if not codegen or not compiler:
-        pytest.skip('set WK_NATIVE_CODEGEN and SECTION_SOURCE_COMPILER')
+        pytest.skip('provide --codegen and --source-compiler')
     from tests.toolchain import ROOT, build, libbpf
     kernel = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')/'header-layout'
@@ -409,7 +402,7 @@ def test_header_layout_refresh_keeps_current_native_fields(request, tmp_path, mo
     subprocess.run([*flags,'-c',source,'-o',tmp_path/'main-native.o'],check=True)
     subprocess.run([*flags,'-c',other,'-o',tmp_path/'other-native.o'],check=True)
     subprocess.run(['ld','-r',tmp_path/'main-native.o',tmp_path/'other-native.o','-o',native],check=True)
-    subprocess.run([os.environ.get('RT_NATIVE_PAHOLE', 'pahole'), '-J', native], check=True)
+    subprocess.run([case_option(request, '--pahole', default='pahole'), '-J', native], check=True)
     from tools.componentizer.whole_kernel.compile_source import compile_source
     compiled = tmp_path/'compiled'
     modules=[tmp_path/'current.bc',tmp_path/'other.bc']
@@ -497,10 +490,10 @@ def test_header_layout_refresh_keeps_current_native_fields(request, tmp_path, mo
 
 @pytest.mark.guest
 def test_runtime_immediate_keeps_original_boot_patch_table(request, tmp_path):
-    supplied = os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
-    codegen = os.environ.get('WK_NATIVE_CODEGEN')
+    supplied = case_option(request, '--symbol-export-driver')
+    codegen = case_option(request, '--codegen')
     if not supplied or not codegen:
-        pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER and WK_NATIVE_CODEGEN')
+        pytest.skip('provide --symbol-export-driver and --codegen')
     from tests.toolchain import build
     from tools.aot.capture_sites import bind
     kernel = request.config.getoption('--kernel-image')
@@ -615,8 +608,8 @@ int main(void) {
 @pytest.mark.guest
 @pytest.mark.parametrize("native_kind", ["absent", "variadic", "wide", "packed", "tail_record"])
 def test_trusted_source_keeps_native_context(request, tmp_path, native_kind):
-    if native_kind != 'absent' and not os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER'):
-        pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER for the current source-export guest')
+    if native_kind != 'absent' and not case_option(request, '--symbol-export-driver'):
+        pytest.skip('provide --symbol-export-driver for the current source-export guest')
     from tests.toolchain import ROOT, build, libbpf
     kernel = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')/('trusted-source-'+native_kind)
@@ -624,9 +617,9 @@ def test_trusted_source_keeps_native_context(request, tmp_path, native_kind):
     source, obj, check = (tmp_path/name for name in ('source.c', 'source.o', 'check.c'))
     target, program = 'section_build_only_target', 'root'
     if native_kind != "absent":
-        codegen = os.environ.get('WK_NATIVE_CODEGEN')
+        codegen = case_option(request, '--codegen')
         if not codegen:
-            pytest.skip('set WK_NATIVE_CODEGEN for native variadic source')
+            pytest.skip('provide --codegen for native variadic source')
         target, program = ('_printk' if native_kind == 'variadic' else
                            'bpf_trace_run12' if native_kind == 'wide' else
                            'section_'+native_kind+'_frame'), '__wk_load_test'
@@ -703,7 +696,7 @@ int main(int argc,char **argv) {
 
     if native_kind != "absent":
         exports = export_fixture(tmp_path, output, kernel,
-            os.environ['SECTION_SYMBOL_EXPORT_DRIVER'], native, entries)
+            case_option(request, '--symbol-export-driver'), native, entries)
         assert any(row['function'] == target and row['section'] == '.init.text.'+target
                    for row in exports)
         linked = tmp_path/'linked.o'
@@ -734,9 +727,11 @@ int main(int argc,char **argv) {
 @pytest.mark.parametrize("export_cli", [False, True])
 @pytest.mark.parametrize("native_operand", ["address", "call", "device-table"])
 def test_native_function_addresses_keep_symbol_relocations(request, tmp_path, export_cli, native_operand, *, section_kernel_config=None, section_objtool=None):
-    supplied = os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
+    section_kernel_config = section_kernel_config or case_option(request, '--kernel-config')
+    section_objtool = section_objtool or case_option(request, '--objtool')
+    supplied = case_option(request, '--symbol-export-driver')
     if not supplied:
-        pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER to the current image_export driver')
+        pytest.skip('provide --symbol-export-driver to the current image_export driver')
     from tests.toolchain import build
     kernel = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')/('native-function-'+native_operand)
@@ -745,11 +740,11 @@ def test_native_function_addresses_keep_symbol_relocations(request, tmp_path, ex
         ('source.c', 'source.bc', 'load.bc', 'program.o', 'native.o'))
     # printk is present in the minimal boot rung; ftrace_stub needs the
     # optional function tracer. Address relocation grants no callable ABI.
-    target_symbol = (os.environ.get('SECTION_DEVICE_TABLE_SYMBOL')
+    target_symbol = (case_option(request, '--device-table-symbol')
                      if native_operand == 'device-table' else
                      '_printk' if native_operand == 'address' else '__SCT__bpf_arch_pred_flush')
     if not target_symbol:
-        pytest.skip('set SECTION_DEVICE_TABLE_SYMBOL for the configured device-table control')
+        pytest.skip('provide --device-table-symbol for the configured device-table control')
     if native_operand != 'call':
         source.write_text('extern void callback(unsigned long,unsigned long,void*,void*) __asm__("'+target_symbol+'");\n'
             '__attribute__((section(".init.text"),noinline)) unsigned long native_address(void){'
@@ -810,9 +805,9 @@ def test_native_function_addresses_keep_symbol_relocations(request, tmp_path, ex
 
 @pytest.mark.guest
 def test_section_boundaries_relocate_after_jit_export(request, tmp_path):
-    supplied = os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
+    supplied = case_option(request, '--symbol-export-driver')
     if not supplied:
-        pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER to the source-symbol-aware image_export driver')
+        pytest.skip('provide --symbol-export-driver to the source-symbol-aware image_export driver')
     kernel = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')/'section-boundaries'
     output.mkdir(parents=True, exist_ok=True)
@@ -861,9 +856,9 @@ def test_section_boundaries_relocate_after_jit_export(request, tmp_path):
 
 @pytest.mark.guest
 def test_changed_source_initializers_jit_link_and_execution(request, tmp_path):
-    supplied = os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
+    supplied = case_option(request, '--symbol-export-driver')
     if not supplied:
-        pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER to the current image_export driver')
+        pytest.skip('provide --symbol-export-driver to the current image_export driver')
     from tests.toolchain import build
     kernel = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')/'source-initializers'
@@ -928,9 +923,9 @@ def test_changed_source_initializers_jit_link_and_execution(request, tmp_path):
 
 @pytest.mark.guest
 def test_section_metadata_jit_link_and_execution(request, tmp_path):
-    supplied = os.environ.get('SECTION_EXPORT_DRIVER')
+    supplied = case_option(request, '--export-driver')
     if not supplied:
-        pytest.skip('set SECTION_EXPORT_DRIVER to the image_export driver')
+        pytest.skip('provide --export-driver to the image_export driver')
     kernel = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')/'section-metadata'
     output.mkdir(parents=True, exist_ok=True)
@@ -999,9 +994,9 @@ def test_section_metadata_jit_link_and_execution(request, tmp_path):
 
 @pytest.mark.guest
 def test_retained_mixed_lifetime_helper_jit_link_and_execution(request, tmp_path):
-    supplied = os.environ.get('SECTION_EXPORT_DRIVER')
+    supplied = case_option(request, '--export-driver')
     if not supplied:
-        pytest.skip('set SECTION_EXPORT_DRIVER to the image_export driver')
+        pytest.skip('provide --export-driver to the image_export driver')
     kernel = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')/'mixed-helper'
     output.mkdir(parents=True, exist_ok=True)
@@ -1009,7 +1004,7 @@ def test_retained_mixed_lifetime_helper_jit_link_and_execution(request, tmp_path
     # Each independently packaged load sees only one caller. Its outlined
     # helper inherits init/ref text, but their final shared body is permanent.
     from tests.toolchain import build
-    compiler = os.environ.get('SECTION_SOURCE_COMPILER') or toolchain.path('test-aot-census_unit')
+    compiler = case_option(request, '--source-compiler') or toolchain.path('test-aot-census_unit')
     entries = []
     for name, family, value in [('boot', '.init.text', 11), ('resident', '.ref.text', 17)]:
         ir, load, program = (tmp_path/(name+suffix) for suffix in ('.ll', '.bc', '.o'))
@@ -1059,9 +1054,9 @@ def test_retained_mixed_lifetime_helper_jit_link_and_execution(request, tmp_path
 
 @pytest.mark.guest
 def test_reused_source_package_closes_callees_before_jit(request, tmp_path):
-    supplied = os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
+    supplied = case_option(request, '--symbol-export-driver')
     if not supplied:
-        pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER for the current source-export guest')
+        pytest.skip('provide --symbol-export-driver for the current source-export guest')
     from tools.aot.test_census import prepare_retained_source_provider
     native, previous, prepared = prepare_retained_source_provider(tmp_path)
     kernel = request.config.getoption('--kernel-image')
@@ -1083,10 +1078,12 @@ int main(void) {
 
 @pytest.mark.guest
 def test_source_constant_pools_reach_the_image_link(request, tmp_path):
-    supplied = os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
+    supplied = case_option(request, '--symbol-export-driver')
     if not supplied:
-        pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER for the current source-export guest')
-    native, prepared = prepare_source_constant_pool(tmp_path, control=True)
+        pytest.skip('provide --symbol-export-driver for the current source-export guest')
+    native, prepared = prepare_source_constant_pool(tmp_path, control=True,
+        compiler=case_option(request, '--census-compiler'),
+        codegen=case_option(request, '--pool-codegen'))
     # Original native data can remain local while a separately emitted pool
     # points to it. The weak original pointer supplies the differential arm.
     assembly = tmp_path/'private-native.S'
@@ -1154,11 +1151,11 @@ int main(void) {
 
 @pytest.mark.guest
 def test_register_call_views_do_not_replace_native_assembly_entries(request, tmp_path):
-    supplied = os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
-    compiler = os.environ.get('SECTION_SOURCE_COMPILER')
-    codegen = os.environ.get('WK_NATIVE_CODEGEN')
+    supplied = case_option(request, '--symbol-export-driver')
+    compiler = case_option(request, '--source-compiler')
+    codegen = case_option(request, '--codegen')
     if not supplied or not compiler or not codegen:
-        pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER, SECTION_SOURCE_COMPILER and WK_NATIVE_CODEGEN')
+        pytest.skip('provide --symbol-export-driver, --source-compiler and --codegen')
     import csv
     from tools.aot.test_census import prepare_register_call_source
     native, prepared = prepare_register_call_source(tmp_path, compiler, codegen)
@@ -1194,11 +1191,11 @@ int main(void) {
 
 @pytest.mark.guest
 def test_no_source_debug_info_exports_btf_and_calls_native(request, tmp_path):
-    supplied = os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
-    codegen = os.environ.get('WK_NATIVE_CODEGEN')
+    supplied = case_option(request, '--symbol-export-driver')
+    codegen = case_option(request, '--codegen')
     if not supplied or not codegen:
-        pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER and WK_NATIVE_CODEGEN')
-    compiler = (os.environ.get('SECTION_CENSUS_COMPILER') or os.environ.get('SECTION_SOURCE_COMPILER')
+        pytest.skip('provide --symbol-export-driver and --codegen')
+    compiler = (case_option(request, '--census-compiler') or case_option(request, '--source-compiler')
                 or toolchain.path('test-aot-census_unit'))
     source, load, obj = (tmp_path/n for n in ('source.ll', 'load.bc', 'program.o'))
     source.write_text('target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"\n'
@@ -1235,11 +1232,11 @@ def test_no_source_debug_info_exports_btf_and_calls_native(request, tmp_path):
 
 @pytest.mark.guest
 def test_guest_constant_import_executes_original_initializer(request, tmp_path):
-    supplied = os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
-    codegen = os.environ.get('WK_NATIVE_CODEGEN')
+    supplied = case_option(request, '--symbol-export-driver')
+    codegen = case_option(request, '--codegen')
     if not supplied or not codegen:
-        pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER and WK_NATIVE_CODEGEN')
-    compiler = (os.environ.get('SECTION_CENSUS_COMPILER') or os.environ.get('SECTION_SOURCE_COMPILER')
+        pytest.skip('provide --symbol-export-driver and --codegen')
+    compiler = (case_option(request, '--census-compiler') or case_option(request, '--source-compiler')
                 or toolchain.path('test-aot-census_unit'))
     _, provider, providers, native_names, resolved = prepare_source_constant_import(tmp_path)
     # One provider supplies both kinds of pending external. Data preparation
@@ -1286,10 +1283,10 @@ def test_guest_constant_import_executes_original_initializer(request, tmp_path):
 
 @pytest.mark.guest
 def test_in_place_guest_import_closure_executes_compiled_callees(request, tmp_path):
-    supplied = os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
-    codegen = os.environ.get('WK_NATIVE_CODEGEN')
+    supplied = case_option(request, '--symbol-export-driver')
+    codegen = case_option(request, '--codegen')
     if not supplied or not codegen:
-        pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER and WK_NATIVE_CODEGEN')
+        pytest.skip('provide --symbol-export-driver and --codegen')
     from tests.toolchain import build
     from runtime.link.components import Components
     from runtime.link.image_source import compile_components
@@ -1320,11 +1317,11 @@ def test_in_place_guest_import_closure_executes_compiled_callees(request, tmp_pa
 @pytest.mark.guest
 @pytest.mark.parametrize('kind', ['global', 'function', 'pic-global', 'pic-function'])
 def test_optional_native_import_keeps_null_guard(request, tmp_path, kind):
-    driver=os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
-    codegen=os.environ.get('WK_NATIVE_CODEGEN')
-    compiler=os.environ.get('SECTION_SOURCE_COMPILER')
+    driver=case_option(request, '--symbol-export-driver')
+    codegen=case_option(request, '--codegen')
+    compiler=case_option(request, '--source-compiler')
     if not driver or not codegen or not compiler:
-        pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER, WK_NATIVE_CODEGEN and SECTION_SOURCE_COMPILER')
+        pytest.skip('provide --symbol-export-driver, --codegen and --source-compiler')
     from tests.toolchain import build
     from tools.componentizer.whole_kernel.compile_source import compile_source
     kernel=request.config.getoption('--kernel-image')
@@ -1345,7 +1342,7 @@ def test_optional_native_import_keeps_null_guard(request, tmp_path, kind):
     if pic:flags.append('-fpie')
     relocated='volatile unsigned long base=(unsigned long)__ehdr_start;if(!base)return 2;' if pic else ''
     subprocess.run([*flags,'-ffunction-sections','-c',source,'-o',native],check=True)
-    subprocess.run([os.environ.get('RT_NATIVE_PAHOLE','pahole'),'-J',native],check=True)
+    subprocess.run([case_option(request, '--pahole', default='pahole'),'-J',native],check=True)
     subprocess.run([*flags,'-emit-llvm','-c',source,'-o',original],check=True)
     plan=tmp_path/'component.json'
     plan.write_text(json.dumps(dict(members=['section_weak_import'],entry_points=['section_weak_import'])))
@@ -1377,9 +1374,11 @@ def test_optional_native_import_keeps_null_guard(request, tmp_path, kind):
 
 @pytest.mark.guest
 def test_retained_native_dispatcher_exports_all_callee_bindings(request, tmp_path, *, control=None, native=None):
-    driver=os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
+    control = control or case_option(request, '--dispatcher-control')
+    native = native or case_option(request, '--native-object')
+    driver=case_option(request, '--symbol-export-driver')
     if not control or not driver or not native:
-        pytest.skip('set SECTION_DISPATCHER_CONTROL, SECTION_SYMBOL_EXPORT_DRIVER and SECTION_NATIVE_OBJECT')
+        pytest.skip('provide --dispatcher-control, --symbol-export-driver and --native-object')
     control=Path(control)
     entry=json.loads((control/'entry.json').read_text())
     output=request.config.getoption('--guest-results')/'native-dispatcher'
@@ -1393,11 +1392,11 @@ def test_retained_native_dispatcher_exports_all_callee_bindings(request, tmp_pat
 
 @pytest.mark.guest
 def test_native_irq_region_keeps_source_operations_at_export(request, tmp_path):
-    driver=os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
-    codegen=os.environ.get('WK_NATIVE_CODEGEN')
-    compiler=os.environ.get('SECTION_SOURCE_COMPILER')
+    driver=case_option(request, '--symbol-export-driver')
+    codegen=case_option(request, '--codegen')
+    compiler=case_option(request, '--source-compiler')
     if not driver or not codegen or not compiler:
-        pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER, WK_NATIVE_CODEGEN and SECTION_SOURCE_COMPILER')
+        pytest.skip('provide --symbol-export-driver, --codegen and --source-compiler')
     from tests.toolchain import build
     from tools.componentizer.whole_kernel.compile_source import compile_source
     output=request.config.getoption('--guest-results')/'native-irq-region'
@@ -1416,7 +1415,7 @@ unsigned long section_irq_region(unsigned long value){
     native,original,cut,load,obj=(tmp_path/n for n in ('native.o','source.bc','cut.bc','load.bc','program.o'))
     flags=['clang-18','-O2','-g','-mno-sse','-mno-sse2','-mno-mmx','-mno-80387']
     subprocess.run([*flags,'-ffunction-sections','-c',source,'-o',native],check=True)
-    subprocess.run([os.environ.get('RT_NATIVE_PAHOLE','pahole'),'-J',native],check=True)
+    subprocess.run([case_option(request, '--pahole', default='pahole'),'-J',native],check=True)
     subprocess.run([*flags,'-emit-llvm','-c',source,'-o',original],check=True)
     plan=tmp_path/'component.json';plan.write_text(json.dumps(dict(members=['section_irq_region'],entry_points=['section_irq_region'])))
     subprocess.run([toolchain.path('test-whole_kernel-trusted_component'),original,plan,cut],check=True)
@@ -1434,11 +1433,11 @@ unsigned long section_irq_region(unsigned long value){
 
 @pytest.mark.guest
 def test_native_provider_assembly_does_not_enter_bpf(request, tmp_path):
-    supplied = os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
-    codegen = os.environ.get('WK_NATIVE_CODEGEN')
+    supplied = case_option(request, '--symbol-export-driver')
+    codegen = case_option(request, '--codegen')
     if not supplied or not codegen:
-        pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER and WK_NATIVE_CODEGEN')
-    compiler = (os.environ.get('SECTION_CENSUS_COMPILER') or os.environ.get('SECTION_SOURCE_COMPILER')
+        pytest.skip('provide --symbol-export-driver and --codegen')
+    compiler = (case_option(request, '--census-compiler') or case_option(request, '--source-compiler')
                 or toolchain.path('test-aot-census_unit'))
     root_c, provider_c = tmp_path/'root.c', tmp_path/'provider.c'
     body = '__attribute__((noinline)) long imported_body(long x){return x*13;}\n'

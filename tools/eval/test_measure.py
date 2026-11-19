@@ -1109,6 +1109,29 @@ class Measurement(unittest.TestCase):
                 test_required_explicit_kvm.test_required_explicit(request, root/'scratch')
             self.assertEqual([call.kwargs for call in run.call_args_list],
                              [dict(extracted=True), dict(explicit=True)])
+            from tools.kvm_guest import write_case_arguments
+            from runtime.tests import test_section_metadata_kvm as sections
+            config = write_case_arguments(root/'section-inputs/guest-config.json',
+                'runtime/tests/test_section_metadata_kvm.py',
+                ['--symbol-export-driver', str(root/'exporter'),
+                 '--census-compiler', str(root/'census-unit'),
+                 '--pool-codegen', str(root/'codegen')])
+            request.config.getoption = lambda name: config
+            request.node.nodeid = ('runtime/tests/test_section_metadata_kvm.py::'
+                                   'test_source_constant_pools_reach_the_image_link')
+            # Stop at preparation: verify the actual entry's tool handoff
+            # without starting a compiler, creating an object or booting.
+            with patch.object(sections, 'prepare_source_constant_pool', side_effect=InterruptedError) as prepare:
+                with self.assertRaises(InterruptedError):
+                    sections.test_source_constant_pools_reach_the_image_link(request, root/'scratch')
+            self.assertEqual(prepare.call_args.kwargs,
+                dict(control=True, compiler=str(root/'census-unit'), codegen=str(root/'codegen')))
+            request.config.getoption = lambda name: None
+            import pytest
+            with patch.object(sections, 'prepare_source_constant_pool') as prepare:
+                with self.assertRaises(pytest.skip.Exception):
+                    sections.test_source_constant_pools_reach_the_image_link(request, root/'scratch')
+            prepare.assert_not_called()
         with tempfile.TemporaryDirectory() as directory:
             p = Path(directory)
             (p/'definitions.tsv').write_text('id\tfunction\n0\tf\n')

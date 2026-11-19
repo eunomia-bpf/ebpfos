@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT))
 from tools.eval.measure import run_step
 from runtime.link.components import Components
 from runtime.link.image import prepare
+from tools.kvm_guest import write_case_arguments
 
 
 def host(inputs, raw, scratch):
@@ -184,9 +185,8 @@ def finite(inputs, raw, scratch):
     (live/'module').mkdir(parents=True, exist_ok=True)
     shutil.copyfile(inputs/'sequence-observer/image_source_fixture.ko', live/'module/image_source_fixture.ko')
     shutil.copyfile(inputs/'image-link', live/'image-link')
-    guest_config = raw/'sequence-guest-config.json'
-    guest_config.write_text(json.dumps({'runtime/tests/test_image_source_kvm.py':
-        ['--inputs', str(live), '--target', 'seq_putc']}, indent=2)+'\n')
+    guest_config = write_case_arguments(raw/'sequence-guest-config.json',
+        'runtime/tests/test_image_source_kvm.py', ['--inputs', str(live), '--target', 'seq_putc'])
     run_step(raw, 'sequence-kvm', [sys.executable, '-m', 'pytest', '--guest',
         '--kernel-image', str(inputs/'native.bzImage'), '--guest-results', str(raw/'sequence-kvm'),
         '--guest-config', str(guest_config),

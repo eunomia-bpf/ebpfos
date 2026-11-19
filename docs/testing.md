@@ -54,6 +54,12 @@ Pointer-global entries use `--module` and `--btf`. Unused-argument fixtures
 share `--btf` and `--codegen` with their checks; callback-owner controls add
 `--optional-owner`. A shared option reader lets fixtures and checks consume
 their own options from the same entry.
+Section-metadata entries select `--symbol-export-driver`, `--export-driver`,
+`--source-compiler`, `--census-compiler`, `--codegen`, `--pool-codegen`,
+`--device-table-symbol` and `--pahole` (default `pahole`). These retain the
+separate compiler/driver roles and existing fallback order. Optional Native
+dispatcher inputs use `--dispatcher-control` and `--native-object`;
+relocation controls accept `--kernel-config` and `--objtool`.
 Component native/source/version/table/cgroup/epoch controls and the host epoch
 fixture read `--inputs` from that entry. Native/source/version controls also
 read comma-separated `--modes`, defaulting to `oracle,objects` as before.
