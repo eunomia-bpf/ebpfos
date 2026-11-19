@@ -36,8 +36,7 @@ def main():
             if item.name != 'types.so':
                 (profile/item.name).symlink_to(item)
         (profile/'types.so').symlink_to(raw/'types.so')
-        env = dict(os.environ, PYTHONPATH=str(ROOT), TMPDIR=str(scratch),
-                   EBPFOS_TEST_TOOLS=str(scratch/'tools'))
+        env = dict(os.environ, PYTHONPATH=str(ROOT), TMPDIR=str(scratch))
         guest_config = write_case_arguments(raw/'guest-config.json',
             'runtime/tests/test_section_metadata_kvm.py',
             ['--source-compiler', str(profile), '--codegen', str(compiler/'bpf-codegen')])

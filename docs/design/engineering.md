@@ -58,6 +58,7 @@ repository's environment cleanup has finished.
 | Minimal-holder discovery control and its tree recipe | 1 → 0 (`RT_*`) | 1 → 0 | Explicit `--minimal-holders-inputs`; preparation prerequisites, workload and image selection are unchanged |
 | Memory-move and reference-inference tools, required-call controls, profile and state-budget baselines | 14 → 0 (`WK_*`, `MEMORY_*`, `NATIVE_*`, `BPF_*`) | 9 → 0 | Shared tool/input/baseline options; required-declaration and explicit wrappers forward arguments directly to their existing control |
 | Section-metadata fixture tools, shared pool preparation and its two launchers | 8 → 0 (`SECTION_*`, `WK_*`, `RT_*`) | 45 → 0 | The same guest config supplies separate compiler/driver roles and pahole; shared preparation receives explicit arguments and keeps its existing fallback |
+| Obsolete test-tools header staging, startup/forwarding and its launchers | 1 → 0 (`EBPFOS_TEST_TOOLS`) | 8 → 2 | The two header consumers use the UAPI beside the selected shared libbpf; remove 19 unused imports and the dead directory selector/forwarding while preserving unrelated environment values |
 
 The L8 and L8b extractors and the six measurement definitions are unchanged.
 This migration changes neither the frozen kernel/compiler nor their compiled
@@ -92,13 +93,20 @@ inventory, whose scan method and source snapshot were not supplied. Distinct
 are 229 → 201, or 217 → 178 with those archive exclusions; these token
 counts include macros and historical strings and do not count live settings.
 No permanent scanner or acceptance threshold was added. Remaining work
-includes section-metadata fixture settings, transport and receipt/library
-selection, and the environment ABI still consumed by the frozen compiler.
+includes test-tools header staging, transport and receipt/library selection,
+and the environment ABI still consumed by the frozen compiler.
 The next group removes the section-metadata fixture's 45 literal occurrences
 on 42 matching lines, including two shared preparation-helper sites. Its
 launchers use the shared guest-config writer, also reused by the existing L8,
 Linux-source and live-replacement launchers. Compiler protocol variables
 consumed by frozen tools remain at that boundary; no compiled input changes.
+This group passed host control 972 (one existing item, 2.35 seconds) and
+collection 973 (39 items, 1.28 seconds, none executed). The unchanged raw
+extractors again reproduced all 14 historical L8/L8b rows apart from their
+raw-directory prefix. At `fb3fb173ea`, all tracked Python contains 314
+occurrences, or 252 outside archive/history/proto. The two completed batches
+therefore remove 154 occurrences across 16 named groups; these remain scoped
+source observations, not new verified-definition results.
 
 ## Principles
 

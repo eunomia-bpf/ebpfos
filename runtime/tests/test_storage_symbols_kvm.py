@@ -9,7 +9,7 @@ import os
 from pathlib import Path
 
 import pytest
-from tests.toolchain import ROOT, WORK, libbpf
+from tests.toolchain import ROOT, libbpf
 from tools.aot.elf import ELF
 from tools.aot.frames import frames
 from tools.aot.jit import finish
@@ -86,7 +86,7 @@ def test_storage_symbols(guest_arguments):
             'EBPFOS_STORAGE_EXPECTED_ADDRESS=$(/bin/busybox awk \'$3=="'+symbol+'" {print $1}\' /proc/kallsyms) ')
         address_commands.append('mkdir /output/'+label+'\n'+expected+
             '/check /'+label+'.o /'+label+'-frames.tsv /output/'+label+' address > /output/'+label+'.stdout 2> /output/'+label+'.stderr\n')
-    run(['clang++-18', '-O2', '-static', '-I' + str(WORK / 'uapi'), *include, toolchain.path('guest-runtime-tests-storage_symbols_check.o'), libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'check'], out / ('driver' + '.log.gz'), label='driver').stdout
+    run(['clang++-18', '-O2', '-static', '-I' + str(libbpf().parent.parent / 'uapi'), *include, toolchain.path('guest-runtime-tests-storage_symbols_check.o'), libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'check'], out / ('driver' + '.log.gz'), label='driver').stdout
     base_files = {'check':work/'check', 'storage_symbols_fixture.ko':native/'storage_symbols_fixture.ko'}
     # Each module lives in a separate guest. Guest shutdown also releases it
     # on minimal configurations that do not support module unloading.

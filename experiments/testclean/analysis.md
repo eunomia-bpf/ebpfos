@@ -4295,3 +4295,27 @@ library choices, compiler environment ABI and guest-controller switches
 remain. The frozen compiler interface must keep working; this batch changes
 neither that compiler nor any compiled definition. The six measurement
 definitions, existing census settings and all verified verdicts are unchanged.
+
+### Section-metadata tool settings, November 19
+
+The next group answers the same configuration question for shared source
+preparation: eight tool roles now come from the guest config, and pool
+preparation receives the selected compiler and backend directly. Both live
+launchers were migrated with the consumer. A shared config writer also keeps
+the earlier L8, Linux-source and live-replacement launchers on the same
+format. Existing fallback order, skipped-input decisions, native test inputs
+and frozen compiler protocols are retained.
+
+From `e963dc884e` to `fb3fb173ea`, the section module changes from 45 literal
+occurrences on 42 lines to zero. All tracked Python changes from 359 to 314
+occurrences, or 297 to 252 outside archive/history/proto. Host control 972
+passes one existing item in 2.35 seconds, including real test-entry selection
+and explicit handoff to mocked preparation; it runs no compiler. Collection
+973 finds 39 items in 1.28 seconds, executing none. The control recipe was
+dry-run with Native/tool/exporter prerequisites marked old. Fourteen retained
+L8/L8b rows re-derived identically apart from the raw-directory prefix.
+
+The completed group preserves behavior at its configuration boundary. It
+adds no test item, compiled output, guest execution or definition proof. The
+machine-readable record retains the two source snapshots and raw paths;
+the wider environment migration continues.

@@ -11,7 +11,7 @@ from pathlib import Path
 import subprocess
 from unittest.mock import patch
 import pytest
-from tests.toolchain import ROOT, WORK, libbpf
+from tests.toolchain import ROOT, libbpf
 from tools.kvm_guest import guest
 import run as pipeline
 from tools.common import run_logged

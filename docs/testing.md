@@ -7,6 +7,9 @@ host needs LLVM/Clang 18 and its AST development headers (`libclang-18-dev`), Fi
 headers, and pahole with BTF global-variable support (the retained environment uses 1.31).
 Tests reuse the shared CMake toolchain and its PIC libbpf. Compiler dependency
 files let later runs reuse unchanged tools.
+Test helpers use the UAPI directory beside the selected shared libbpf archive
+directly. The former test-tools scratch directory and header-copy selection
+are obsolete; no second header tree is staged for these checks.
 
 ```
 make test
