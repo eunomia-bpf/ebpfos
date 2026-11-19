@@ -1,11 +1,24 @@
 # Q5: steady-state application cost
 
+Status, November 19 16:26 UTC: the operator's later plan authorizes one build
+and complete measurement of each remaining configuration at the frozen source,
+with the complete isolation configuration last. The owners clean build scripts
+first and retain each configuration's image set. The 08:28 closeout below is
+historical; its nineteen closed requests stay closed. New requests are in the
+[prepared final-isolation sequence](final-isolation-readers-20261119.json),
+with no guessed build dependency or completed measurement implied.
 
-## Retained paired results and no-rebuild closeout, November 19
+The existing minimal-image diagnostic captures are complete: fork has 91,268
+RIP observations and file-stat has 90,836, with their full symbol/caller/host
+tables and limits recorded below. Their Native is unmatched, so these supply
+no cost ratio or causal per-fork gap. The final isolation pairs and profiles
+remain separate work. Benchmark definitions and paper numbers are unchanged.
+
+## Retained paired results and 08:28 closeout, November 19
 
 The November 19 08:28 order closes the isolation restoration and nineteen
-reader requests without execution. No `image`, `export`, `config`, `native`
-or `boot` build, rung switch or isolation rebuild will run. Read-only stat
+reader requests without execution. At that time, `image`, `export`, `config`,
+`native` and `boot` builds and rung switches were stopped. Read-only stat
 finds the minimal compiled artifact at 4,404,224 bytes / mtime_ns
 1795067538965799182 and network Native at 4,146,176 /
 1795072083052130591. Their configuration mismatch prevents a same-rung

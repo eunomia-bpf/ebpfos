@@ -1,9 +1,24 @@
 # UC1: automatic Linux-source specialization over shared objects
 
+Status, November 19 16:26 UTC: the supported minimal-image file controls
+1587 and 1588 pass, with nine and ten exact splice-byte checks respectively.
+They establish finite trusted original-method handle lifetimes, including
+retention after withdrawal; they do not supply full application execution on
+that image, arbitrary pathname/request selection or a Native-beating gain.
+See the current-minimal section and
+[its handle rows](minimal-file-switch-results-20261119.csv).
 
-## Case study 4 retained evidence closeout, November 19
+The operator's later configuration plan puts the complete isolation image
+last after once-only builds and measurements. Full application controls are
+prepared for that image with separate Native/AOT packages and a staged observer.
+The older application evidence below keeps its actual images and conditions.
+The 08:28 closeout remains history, rather than an instruction against the new
+plan; closed requests are not silently revived. Paper, story, design and
+benchmark settings stay unchanged.
 
-The November 19 08:28 coordinator order ends image rebuilding and rung
+## Case study 4 retained evidence closeout at 08:28, November 19
+
+The November 19 08:28 coordinator order then stopped rebuilding and rung
 switches. Isolation readers 1572–1574 and their preceding recovery chain
 never executed and are closed. The current minimal compiled image and
 network Native cannot supply the missing isolation confirmation. This

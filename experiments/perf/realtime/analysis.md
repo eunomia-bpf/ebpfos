@@ -1,10 +1,18 @@
 # Real-time workload preparation and feasibility
 
+Status, November 19 16:26 UTC: the operator's later plan supplies the complete
+isolation configuration last, after build-script cleanup and once-only builds
+and measurements of the remaining configurations. The unchanged cyclictest
+and ROS 2 controls are prepared for that image and its own Native. They are
+not new completed results. Minimal-image tools pilot 1590 was withdrawn while
+queued and yields no latency observation. The 08:28 closeout below records the
+earlier order; those closed readers remain closed. Existing measured values,
+benchmark settings, figures, paper, story and design stay unchanged.
 
-## Retained evidence closeout, November 19
+## Retained evidence closeout at 08:28, November 19
 
-The November 19 08:28 coordinator instruction ends image rebuilding and
-configuration switches. The sole installed compiled image is now the minimal
+The November 19 08:28 coordinator instruction then stopped image rebuilding
+and configuration switches. The installed compiled image at that time was the minimal
 configuration (4,404,224 bytes, November 19 05:52); the sole Native is the
 network configuration (4,146,176 bytes, 07:08). They do not form an isolation
 pair. The nineteen planned isolation readers 1556–1574 failed by dependency
