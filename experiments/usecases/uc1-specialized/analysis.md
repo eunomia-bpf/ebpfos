@@ -1220,3 +1220,46 @@ with nonzero operations_count. No kernel/compiler change, new safety check,
 per-function exception, new API or measurement-definition change is added.
 The same file diagnostic on the same image/package is the focused KVM proof;
 its result follows once executed.
+
+
+Focused KVM proof 1587 passes on the same original minimal image and prepared
+package after this runtime-only fix. It starts at 15:21:27 and ends at
+15:21:33 UTC, reader checkout 8ef4e5c8b3 containing 17e5a20ae1, kernel checkout
+7538567c23. Its receipt reports returncode zero, publication attempted, three
+operations tables published/restored and zero publication/restoration errors.
+The console correctly reports `linked 0` / `restored 0` task entries; the
+existing JSON `linked_entries=1` / `restored_entries=1` counts its one planned
+root record, including the table-only record. These are existing distinct
+receipt fields, not a claim of task-entry replacement or changed definitions.
+
+| Finite observation | Existing minimal compiled image |
+| --- | --- |
+| Target / peer filesystem | ramfs 0x858458f6 / tmpfs 0x1021994 |
+| Old target, before and during publication | Original table and callback; unbound |
+| New target while published | Same inode, distinct file; selected table; one bound operation |
+| Retained selected target after withdrawal | Selected table and callback retained |
+| Fresh target after withdrawal | Original table and callback; unbound |
+| Old/new/retained/fresh tmpfs peer | Original callback; unbound |
+| Target byte-checked splice transfers | Five, 38 bytes each |
+| Peer byte-checked splice transfers | Four, 36 bytes each |
+| Probe / publication shell statuses | Zero / zero |
+
+The selected callback address `ffffffffa0205154` exactly matches the loader's
+JIT metadata for `filemap_splice_read`, program ID 5, 1,375 JIT bytes. Together
+with the real selected callback observations and exact splice transfers,
+this establishes this finite trusted compiled-method execution. It does not
+promote the recorded normal-verifier stack-read rejection to admission.
+Nine handle rows are committed in `minimal-file-switch-results-20261119.csv`;
+nine byte-success markers, full publication/verifier receipts, input records,
+serial and host exposure remain in `...-live-operations-fix` raw. The first
+failed run is retained separately, never overwritten.
+
+This short run overlaps long fork diagnostic 1579 on the same host CPUs. Its
+single host observation has load1 4.56, guest steal deltas zero and undefined
+host marker-window duration/runqueue-wait totals. Do not read the missing
+scheduler denominator as zero or claim host exclusivity. This is a lifetime
+correctness control, with no timed gain, per-request selector, arbitrary
+pathname selector, all-file proof or application throughput result. The other
+two discovered operations tables are prepared/published but not exercised by
+this ramfs/tmpfs probe. The minimal image and ELF retain their original size
+and timestamps; no kernel, unit, configuration, Native or boot image was rebuilt.
