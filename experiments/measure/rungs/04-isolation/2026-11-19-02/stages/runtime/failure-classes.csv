@@ -1,0 +1,7 @@
+phase,failure_class,evidence,definitions,examples,raw
+replacement,missing_unique_source_copy_coverage,unrecorded,29163,HAS_UNMAPPED_ID; IO_APIC_get_PCI_irq_vector; I_BDEV,/workspaces/store/trees/edit-loop-native/raw/measure-20261119T031500Z
+loading,missing_recorded_diagnostic,unrecorded,8985,IO_APIC_get_PCI_irq_vector; ____sys_recvmsg; ____sys_sendmsg,/workspaces/store/trees/edit-loop-native/raw/measure-20261119T031500Z
+replacement,missing_same_image_transaction_receipt,unrecorded,1974,__absent_pages_in_range; __acpi_map_table; __acpi_osi_setup_darwin,/workspaces/store/trees/edit-loop-native/raw/measure-20261119T031500Z
+loading,no_prepared_source_body,unrecorded,1973,__absent_pages_in_range; __acpi_map_table; __acpi_osi_setup_darwin,/workspaces/store/trees/edit-loop-native/raw/measure-20261119T031500Z
+replacement,missing_publication_record;missing_unique_source_copy_coverage,unrecorded,613,BUG_func; ___gnet_stats_copy_basic; ___slab_alloc,/workspaces/store/trees/edit-loop-native/raw/measure-20261119T031500Z
+loading,pipeline_bug_-524,observed,1,bpf_ebpfos_x86_wbnoinvd,/workspaces/store/trees/edit-loop-native/raw/measure-20261119T031500Z

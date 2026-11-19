@@ -1,0 +1,2 @@
+phase,failure_class,evidence,definitions,examples,raw
+replacement,[Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/raw/measure-20261119T031500Z/live/runtime/run-command.json.gz'; live command: retained live transaction is absent: /workspaces/store/trees/edit-loop-native/raw/measure-20261119T031500Z/live,observed,31750,BUG_func; HAS_UNMAPPED_ID; IO_APIC_get_PCI_irq_vector,/workspaces/store/trees/edit-loop-native/raw/measure-20261119T031500Z
