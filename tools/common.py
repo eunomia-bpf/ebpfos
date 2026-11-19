@@ -298,10 +298,11 @@ def json_lines(path):
         yield from map(json.loads, stream)
 
 
-def write_csv_stream(stream, rows, fields, *, extrasaction='raise'):
+def write_csv_stream(stream, rows, fields, *, extrasaction='raise', header=True):
     """Serialize a table into the caller's open text stream."""
     writer = csv.DictWriter(stream, fields, lineterminator='\n', extrasaction=extrasaction)
-    writer.writeheader()
+    if header:
+        writer.writeheader()
     writer.writerows(rows)
 
 

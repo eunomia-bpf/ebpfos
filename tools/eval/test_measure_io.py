@@ -119,6 +119,35 @@ class MeasurementIOAssertions:
         self._shared_json_lines_contracts()
         self._extra_field_csv_contracts()
         self._buffered_csv_contracts()
+        self._partitioned_csv_contracts()
+
+    def _partitioned_csv_contracts(self):
+        from tools.common import write_csv_stream
+        from tools.eval.whole_image import module_readiness, source_dependency_frontier
+        stream = io.StringIO()
+        write_csv_stream(stream, [dict(value='a,\n"b"')], ['value'], header=False)
+        self.assertEqual(stream.getvalue(), '"a,\n""b"""\n')
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            module, source = root/'modules', root/'source'
+            module.mkdir(); source.mkdir()
+            rows = [dict(value='μ'*240_000), dict(value='y'*480_000)]
+            module_readiness.table_parts(module, 'parts', rows)
+            source_dependency_frontier.parts(source, 'parts', rows)
+            self.assertEqual(sorted(p.name for p in module.iterdir()),
+                             ['parts-01.csv', 'parts-02.csv'])
+            self.assertEqual(sorted(p.name for p in source.iterdir()), ['parts-01.csv'])
+            for path, row in zip(sorted(module.iterdir()), rows):
+                self.assertEqual(path.read_bytes(), ('value\n'+row['value']+'\n').encode())
+            self.assertEqual((source/'parts-01.csv').read_bytes(),
+                             ('value\n'+''.join(row['value']+'\n' for row in rows)).encode())
+            oversized = [dict(value='μ'*500_000)]
+            with self.assertRaisesRegex(ValueError, 'CSV exceeds 1 MB:'):
+                module_readiness.table_parts(module, 'oversized', oversized)
+            self.assertGreater((module/'oversized-01.csv').stat().st_size, 1_000_000)
+            with self.assertRaisesRegex(ValueError, 'split evidence CSV before publication:'):
+                source_dependency_frontier.parts(source, 'oversized', oversized)
+            self.assertFalse((source/'oversized-01.csv').exists())
 
     def _buffered_csv_contracts(self):
         from tools.common import write_csv

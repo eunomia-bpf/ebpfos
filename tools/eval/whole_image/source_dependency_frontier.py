@@ -92,7 +92,7 @@ def parts(directory, stem, rows):
     batch, size, number = [], len(','.join(fields).encode()) + 1, 1
     for row in rows:
         stream = io.StringIO(newline='')
-        csv.DictWriter(stream, fieldnames=fields, lineterminator='\n').writerow(row)
+        write_csv_stream(stream, [row], fields, header=False)
         length = len(stream.getvalue().encode())
         if batch and size + length > 990_000:
             write(directory / f'{stem}-{number:02}.csv', batch)
