@@ -308,6 +308,8 @@ class MeasurementIOAssertions:
                 lines(source/'scope/context-records.jsonl.gz', rows)
                 self.assertTrue(scope_results.recover_context(source, {}))
                 attach.assert_called_once_with(rows, {})
+                (source/'scope/context-records.jsonl.gz').write_bytes(gzip.compress(b'{\n', mtime=0))
+                self.assertFalse(scope_results.recover_context(source, {}))
             lines(source/'per-function.jsonl.gz', [rows[0], rows[0]])
             with self.assertRaisesRegex(ValueError, 'duplicate original function'):
                 kernel_comparison.rows(source)
@@ -367,8 +369,9 @@ class MeasurementIOAssertions:
             (root/'selection.json').write_text(json.dumps(rows))
             (root/'scope.jsonl').write_text(json.dumps(dict(function='μ,f', D_candidate=True))+'\n')
             (root/'frozen.json').write_text(json.dumps(dict(cohort=['μ,f', 'g'])))
-            (retained/'functions.jsonl').write_text('')
-            (retained/'summary.json').write_text('[]')
+            (retained/'functions.jsonl').write_text(json.dumps(dict(function='μ,f',
+                source_id=2, compiled_after=True, ELF_equal=True, preserved_calls=1))+'\n')
+            (retained/'summary.json').write_text(json.dumps([dict(cohort='all', names=1)]))
             config.write_text(json.dumps(dict(source=str(source), class_raw=str(class_raw),
                 selection=str(root/'selection.json'), class_scope=str(root/'scope.jsonl'),
                 frozen=str(root/'frozen.json'), retained_raw=str(retained),
@@ -378,6 +381,7 @@ class MeasurementIOAssertions:
                 scope_callx_report.main()
             self.assertEqual([(r['function'], r['observed_tier']) for r in table(out/'functions.csv')],
                              [('g', 'uncompiled'), ('μ,f', 'D')])
+            self.assertEqual(table(out/'all_retained-functions-001.csv')[0]['observed_tier'], 'D')
 
     def _shared_packed_output_contracts(self):
         # A library consumer must not depend on another report setting sys.path.
