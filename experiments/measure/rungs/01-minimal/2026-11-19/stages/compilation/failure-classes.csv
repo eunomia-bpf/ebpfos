@@ -1,0 +1,2 @@
+phase,failure_class,evidence,definitions,examples,raw
+compilation,missing_current_compile_receipt,unrecorded,72,___sys_recvmsg; ___sys_sendmsg; __copy_msghdr,/workspaces/store/trees/edit-loop-native/raw/measure-20261119T055228Z

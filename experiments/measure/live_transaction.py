@@ -154,8 +154,9 @@ def arms_for(tree, wanted=('runtime', 'aot')):
         return list(wanted), ''
     return [arm for arm in wanted if arm != 'aot'], (
         'aot arm skipped: this configuration does not set CONFIG_CGROUPS, and the '
-        'per-view kernel rule publishes through a cgroup (image-link --cgroup); '
-        'the aot live-replaceable number is unknown for this configuration, not zero')
+        'per-view kernel rule publishes through a cgroup (image-link --cgroup), so this '
+        'image carries no aot live arm; number 5 keeps the runtime path\'s answer and '
+        'the aot path\'s number stays unknown for this configuration, not zero')
 
 
 def batches(tree, census=None):

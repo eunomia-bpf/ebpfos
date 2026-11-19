@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "stage": "image-tiers",
+  "error": "",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/measure-20261119T055228Z",
+  "definition_image": "/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux",
+  "step_seconds": 11.84861958003603,
+  "completed_items": [],
+  "timestamp": "2026-11-19T08:11:42.620670+00:00",
+  "repository": {
+    "commit": "0982267e7cbf86ea43c59be9c373367621e8449d",
+    "drafts": "experiments/measure/live_transaction.py\nexperiments/measure/rungs/01-minimal/runs.csv\ntools/eval/measure.py"
+  },
+  "images": [],
+  "stage_use": "retained",
+  "input_use": "unrecorded",
+  "runtime_status": "passed",
+  "live_status": "skipped"
+}

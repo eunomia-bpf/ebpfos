@@ -844,7 +844,8 @@ def measure(config, output, raw, *, completed=None, resume=False, live_raw=None)
     except (OSError, ValueError, RuntimeError) as failure:
         error = str(failure)
         print(error, file=sys.stderr, flush=True)
-    live = None
+    live = runtime_live = None
+    live_notes = []
     if status == 'passed' and config.get('live'):
         spec = config['live']
         publish_measurement(config, report/'stages/aot-boot.csv', raw,
@@ -873,6 +874,7 @@ def measure(config, output, raw, *, completed=None, resume=False, live_raw=None)
             if notes.is_file():
                 skipped_arms = json.loads(notes.read_text()).get('skipped_arms', {})
                 break
+        live_notes = [skipped_arms[arm] for arm in spec['arms'].values() if arm in skipped_arms]
         try:
             for path, arm in spec['arms'].items():
                 if arm in skipped_arms:
@@ -904,8 +906,11 @@ def measure(config, output, raw, *, completed=None, resume=False, live_raw=None)
                     confirmed = {row['function']: dict(value='', cause=live_error)
                                  for row in (native_definitions if path == 'runtime' else definitions)}
                 if path == 'runtime':
-                    # A receipt that was read carries per-definition evidence
-                    # even when part of its batch failed, so the rows keep it.
+                    # The runtime path's own answer stands even where the aot
+                    # arm cannot run: an image without cgroups publishes
+                    # through the runtime path only, and that arm's receipt is
+                    # then what number 5 rests on.
+                    runtime_live = confirmed
                     live_rows = list(definition_rows(native_definitions, compiled, runtime_tiers,
                         cause_rows(config), booted=receipt_read, live=confirmed))
                 else:
@@ -928,10 +933,19 @@ def measure(config, output, raw, *, completed=None, resume=False, live_raw=None)
     # An unavailable inventory still produces a failed attempt with six
     # unknown values. Do not read secondary export diagnostics in that case.
     causes = cause_rows(config) if definitions else {}
+    # An aot arm the image cannot carry leaves number 5 to the runtime path,
+    # which measured the same image's bodies through the entry-replacement
+    # link; the report names the path it used and keeps the aot arm's own
+    # reason. A definition the runtime receipt does not name stays unknown.
+    live_path = 'aot'
+    if live is None and runtime_live is not None:
+        live, live_path = runtime_live, 'runtime'
+        live_notes = list(live_notes) + ['number 5 comes from the runtime path: ' +
+                                          'the aot live arm did not run on this image']
     rows = list(definition_rows(definitions, compiled, tiers, causes,
                                 booted=status == 'passed', live=live, admitted=admitted))
-    return publish_measurement(config, output, raw, rows, status, error, stage,
-                               definition_image, completed)
+    return publish_measurement(dict(config, live_path=live_path, live_notes=live_notes), output, raw, rows,
+                               status, error, stage, definition_image, completed)
 
 
 def cells(value):
@@ -1037,6 +1051,8 @@ def publish_measurement(config, output, raw, rows, status, error, stage, definit
         if not live:
             continue
         tier_live.append((tier, len(selected), sum(row['live_replaceable'] or 0 for row in live), len(live)))
+    for note in config.get('live_notes') or []:
+        lines += ['', 'Live transaction: '+cells(note)+'.']
     if tier_live:
         lines += ['', 'Live-replaceable by body tier (a trusted body met no verifier):', '',
                   '| Tier | Definitions | Live-replaceable | With a transaction |', '|---|---:|---:|---:|']
