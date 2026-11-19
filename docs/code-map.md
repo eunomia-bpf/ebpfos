@@ -233,7 +233,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Describe owned object populations used by epoch capture and migration. | [epoch_population.h](../runtime/link/epoch_population.h) |
 | Population snapshot/commit/restore, preserved ranges and owner-bound generation state across rollback/reapply. | [epoch_snapshot.h](../runtime/link/epoch_snapshot.h) |
 | Prepare one entry-link transaction from compiler-produced BPF objects. | [image.py](../runtime/link/image.py) |
-| Run shared compiler contract passes before component entry packaging. | [image_contracts.py](../runtime/link/image_contracts.py) |
+| Run the existing shared compiler contract recipe before component entry packaging when explicitly selected by the Python `contracts` argument, source config's `contracts` field or image CLI's `--contracts`; child compiler environments retain their own ABI. | [image_contracts.py](../runtime/link/image_contracts.py), [image.py](../runtime/link/image.py), [image_source.py](../runtime/link/image_source.py) |
 | Publish global, cgroup or process-tree transactions through the shared image binder, relocate retained KOperation names and embedded ID fields against the running image BTF, and optionally record JIT locations, publication/detach durations and post-release program-ID reachability. | [image_link.c](../runtime/link/image_link.c) |
 | List every native source member and its reason in a prepared image. | [image_native.py](../runtime/link/image_native.py) |
 | Recompile a source failure class and prepare the complete image transaction. | [image_rebuild.py](../runtime/link/image_rebuild.py) |

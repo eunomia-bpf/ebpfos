@@ -145,7 +145,8 @@ Source preparation uses the existing whole-image `units --prepare
 --preserve-source-bodies` compiler mode to retain argument contracts and the
 default E/F policy before cutting components. The scope compiler applies C,
 then the A/B argument rules to that source. D is observed from the compiled
-operations. `environment.EBPFOS_IMAGE_CONTRACTS` can name a JSON recipe with
+operations. The source configuration's `contracts` field, the Python
+`contracts` argument or `runtime.link.image --contracts` names a JSON recipe with
 `commands` (compiler command arrays using `{input}` and `{output}`),
 `scope_tool` and `image_btf`. These commands emit the existing BTF contracts
 before entry packaging. The scope tool's `--component-records IMAGE_BTF IR`
@@ -153,6 +154,9 @@ mode records every member's own policy, options and context assumptions in
 one read. Missing metadata remains unrecorded. Scope records accompany each
 function copy in the transaction result; they do not replace verifier
 acceptance or prove native callees.
+The former `environment.EBPFOS_IMAGE_CONTRACTS` selector is no longer read;
+move its existing recipe path to `contracts`. Leaving it unspecified runs
+the existing packaging path without the optional recipe.
 
 The C++ extractor reads source IR once and cuts catalog members together,
 copying only their bodies and referenced values.

@@ -119,6 +119,78 @@ def test_make_build_roots_share_the_tree_and_honor_environment_overrides(tmp_pat
     _component_tool_arguments(tmp_path, monkeypatch, recorder)
     _encoder_arguments(tmp_path, monkeypatch)
     _btf_tool_arguments(tmp_path, monkeypatch)
+    _component_contract_arguments(tmp_path)
+
+
+def _component_contract_arguments(root):
+    import json
+    import sys
+    from unittest.mock import patch
+    from runtime.link import image, image_source, image_contracts
+    from runtime.link.components import Components
+
+    source = root/'contract-input.bc'
+    source.write_bytes(b'configuration fixture; no compiler input is executed')
+    recipe = root/'contract recipe.json'
+    value = dict(commands=[['contract-pass', '{input}', '{output}']],
+                 scope_tool='scope-reader', image_btf='fixture-btf')
+    recipe.write_text(json.dumps(value))
+    environment = dict(CONTRACT_CASE='fixture', EBPFOS_IMAGE_CONTRACTS=str(root/'retired.json'))
+    entry = dict(ir=str(source), function='entry', target='entry')
+    scope = dict(function='entry', options=['A'])
+
+    def contract_command(argv, **options):
+        assert options['env']['CONTRACT_CASE'] == 'fixture'
+        if '--component-records' in argv:
+            options['stdout'].write(json.dumps(scope)+'\n')
+
+    for selected in (None, recipe):
+        out = root/('contracts-selected' if selected else 'contracts-default')
+        with patch.object(image, 'run') as driver, patch.object(image, 'emit') as emit, \
+                patch.object(image_contracts.subprocess, 'run', side_effect=contract_command) as commands:
+            prepared = image.compile_trusted([entry], out, driver='fixture-driver',
+                codegen='fixture-codegen', environment=environment, contracts=selected)
+        if selected:
+            transformed = out/'component-0.contracts-0.bc'
+            assert commands.call_args_list[0].args[0] == ['contract-pass', str(source), str(transformed)]
+            assert commands.call_args_list[1].args[0] == ['scope-reader', '--component-records',
+                                                        'fixture-btf', str(transformed)]
+            assert prepared[0]['scope_records'] == {'entry': scope}
+        else:
+            transformed = source
+            commands.assert_not_called()
+            assert 'scope_records' not in prepared[0]
+        assert driver.call_args.args[2][2] == str(transformed)
+        assert emit.call_args.args[1] == out/'component-0.load.bc'
+        assert driver.call_args.kwargs['environment'] is environment
+
+    entries = root/'contract-entries.json'
+    entries.write_text(json.dumps([entry]))
+    with patch.object(sys, 'argv', ['image', str(entries), '--out', str(root/'cli-contracts'),
+            '--driver', 'fixture-driver', '--contracts', str(recipe)]), \
+            patch.object(image, 'compile_trusted', return_value=[]) as compile_image, \
+            patch.object(image, 'prepare', return_value='fixture result'):
+        image.main()
+    assert compile_image.call_args.kwargs['contracts'] == recipe
+
+    catalog = Components(dict(components=[dict(id='fixture', members=['entry'], entry_points=['entry'])]))
+    units = root/'contract-units.tsv'
+    units.write_text('configuration fixture\n')
+    with patch.object(image_source, 'run'), \
+            patch.object(image_source, 'compile_trusted', return_value=[]) as compile_component, \
+            patch.object(image_source, 'prepare_components', return_value=([], [])):
+        image_source.compile_components(catalog, None, root/'source-contracts', units=units,
+            linker='fixture-linker', driver='fixture-driver', packager='fixture-packager',
+            contracts=recipe, jobs=2)
+    assert compile_component.call_args.kwargs['contracts'] == recipe
+
+    config = root/'source-contracts.json'
+    config.write_text(json.dumps(dict(catalog='fixture-catalog', contracts=str(recipe))))
+    with patch.object(sys, 'argv', ['image-source', '--config', str(config), '--out', str(root/'config-contracts')]), \
+            patch.object(image_source.Components, 'open', return_value=catalog), \
+            patch.object(image_source, 'compile_components') as configured:
+        image_source.main()
+    assert configured.call_args.kwargs['contracts'] == str(recipe)
 
 
 def _component_tool_arguments(root, monkeypatch, recorder):

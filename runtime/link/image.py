@@ -25,15 +25,15 @@ from .pipeline import codegen_flags, emit, run, stage
 
 
 def compile_trusted(entries, out, *, driver, codegen, packager=None, environment=None,
-                    codegen_options=()):
+                    codegen_options=(), contracts=None):
     with stage(out, 'compile'):
         return _compile_trusted(entries, out, driver=driver, codegen=codegen,
                                 packager=packager, environment=environment,
-                                codegen_options=codegen_options)
+                                codegen_options=codegen_options, contracts=contracts)
 
 
 def _compile_trusted(entries, out, *, driver, codegen, packager=None, environment=None,
-                     codegen_options=()):
+                     codegen_options=(), contracts=None):
     """Package final compiler-produced component IR, then prepare its entries.
 
     Component discovery, source lowering and native import binding precede this
@@ -48,12 +48,11 @@ def _compile_trusted(entries, out, *, driver, codegen, packager=None, environmen
     prepared = []
     for index, (ir, group) in enumerate(components.items()):
         scopes = {}
-        contract_recipe = (environment or {}).get('EBPFOS_IMAGE_CONTRACTS')
-        if contract_recipe:
+        if contracts:
             from .image_contracts import prepare_component
             with stage(out, f'component-{index}.contracts'):
                 ir, scopes = prepare_component(ir, out, index,
-                    json.loads(Path(contract_recipe).read_text()), environment=environment)
+                    json.loads(Path(contracts).read_text()), environment=environment)
         roots = out/f'component-{index}.entries'
         roots.write_text(''.join(e['function']+'\n' for e in group))
         load = out/f'component-{index}.load.bc'
@@ -427,6 +426,7 @@ def main():
     parser.add_argument('--driver', type=Path, help='shared compiler load driver, required for IR entries')
     parser.add_argument('--codegen', default='llc-18')
     parser.add_argument('--packager', type=Path, help='shared native-component packager for discovered component records')
+    parser.add_argument('--contracts', type=Path, help='existing compiler contract recipe JSON')
     parser.add_argument('--pack-objects', action='store_true',
                         help='retain each runtime object compressed until its load')
     args = parser.parse_args()
@@ -435,7 +435,8 @@ def main():
         if not args.driver:
             parser.error('IR entries require --driver')
         entries = compile_trusted(entries, args.out, driver=args.driver.resolve(), codegen=args.codegen,
-                                  packager=args.packager.resolve() if args.packager else None)
+                                  packager=args.packager.resolve() if args.packager else None,
+                                  contracts=args.contracts)
     print(prepare(entries, args.out, pack_objects=args.pack_objects, component_catalog=args.component_catalog))
 
 

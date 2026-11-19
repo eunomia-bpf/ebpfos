@@ -24,7 +24,8 @@ def compilation_entries(component):
 def compile_components(catalog, source, out, *, extractor=None, lowering=(), transforms=(), storage=(),
                        driver, packager, codegen='bpf-codegen', environment=None,
                        target_resolver=None, image_btf=None, native_image=None,
-                       jobs=1, changed_members=None, units=None, linker=None, codegen_options=None):
+                       jobs=1, changed_members=None, units=None, linker=None, codegen_options=None,
+                       contracts=None):
     """Use V's component membership and packager, P's lowering and native data binding.
 
     ``lowering`` and ``storage`` are compiler command arrays with {input} and
@@ -38,6 +39,7 @@ def compile_components(catalog, source, out, *, extractor=None, lowering=(), tra
     ``jobs`` bounds independent compiler processes; results keep catalog order.
     ``native_image`` supplies the matching ELF and its BTF to storage binding,
     including local allocations and source declarations absent in detached BTF.
+    ``contracts`` names the existing compiler contract recipe JSON, when selected.
     ``changed_members`` selects every component holding those source members.
     An update requires all holders to compile before its one L1 transaction.
     ``units`` is the shared component linker's function/unit TSV, or UNITS'
@@ -71,12 +73,12 @@ def compile_components(catalog, source, out, *, extractor=None, lowering=(), tra
         lowering=lowering, transforms=transforms, storage=storage, driver=driver, packager=packager,
         codegen=codegen, environment=environment, target_resolver=target_resolver,
         image_btf=image_btf, jobs=jobs, require_all=changed_members is not None,
-        units=units, linker=linker, codegen_options=codegen_options)
+        units=units, linker=linker, codegen_options=codegen_options, contracts=contracts)
 
 
 def _compile_components(catalog, source, out, work, *, extractor, lowering, transforms, storage,
                         driver, packager, codegen, environment, target_resolver, image_btf, jobs, require_all,
-                        units, linker, codegen_options=()):
+                        units, linker, codegen_options=(), contracts=None):
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     description = out/'catalog.json'
@@ -151,7 +153,7 @@ def _compile_components(catalog, source, out, work, *, extractor, lowering, tran
                      for name in names]
             compiled = compile_trusted(roots, scratch, driver=driver, packager=packager,
                                        codegen=codegen, environment=environment,
-                                       codegen_options=codegen_options)
+                                       codegen_options=codegen_options, contracts=contracts)
         except BackendFailure as error:
             refusal = dict(component=component['id'], members=members,
                                reason='BPF backend cannot emit component', command=list(map(str, error.cmd)),
@@ -210,7 +212,7 @@ def prepare_components(catalog, entries, native, out, *, target_resolver=None,
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', type=Path, required=True,
-                        help='catalog, driver, packager; optional whole-closure transforms; source_ir/extractor/lowering or retained units (TSV or compilation.json)/linker; optional storage/codegen/environment/jobs')
+                        help='catalog, driver, packager; optional whole-closure transforms; source_ir/extractor/lowering or retained units (TSV or compilation.json)/linker; optional storage/codegen/environment/jobs/contracts')
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
     config = json.loads(args.config.read_text())

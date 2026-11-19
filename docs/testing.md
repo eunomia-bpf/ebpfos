@@ -715,3 +715,9 @@ keywords instead of retired environment selectors. Queue1011imports and
 collects the19changed files:34guest items in4.58seconds,0executed. Skip
 conditions and dispatch stay unchanged; this adds no argument routing or
 collected item and establishes no helper/guest execution result.
+The existing build-entry item also checks explicit component contract
+recipes through Python, the image CLI and the source JSON configuration.
+It intercepts compiler, codegen and scope-tool execution, checking both
+default packaging and explicit recipe command/scoped-record forwarding.
+Only synthetic configuration files and command logs are written; no
+compiler product, image, library or guest is created by that control.
