@@ -2357,6 +2357,26 @@ def test_a_batch_control_reads_the_evidence_a_nonzero_batch_left(tmp_path, monke
     assert code == 1  # the missing row is reported, not swallowed
 
 
+def test_an_unchanged_write_leaves_no_temporary_behind(tmp_path):
+    """write_if_changed must not leak its temporary when the bytes match.
+
+    The temporary is created with delete=False so the rename can see it, and
+    the equal-bytes path keeps the old file -- which left one temp per call
+    behind. Measured 2026-11-19: 9,861,751 of them under one tree's units/,
+    from 52 call sites, most of them per-unit recipe edges.
+    """
+    from tools.aot.outputs import write_if_changed
+    target = tmp_path/'x.json'
+    write_if_changed(target, 'same\n')
+    assert [p.name for p in tmp_path.iterdir()] == ['x.json']
+    for _ in range(3):
+        write_if_changed(target, 'same\n')
+    assert [p.name for p in tmp_path.iterdir()] == ['x.json']
+    assert write_if_changed(target, 'changed\n') is None
+    assert [p.name for p in tmp_path.iterdir()] == ['x.json']
+    assert target.read_text() == 'changed\n'
+
+
 if __name__ == '__main__':
     import argparse
     parser = argparse.ArgumentParser(description='Run the existing real make/memory controls without rebuilding unrelated compiler tools.')
