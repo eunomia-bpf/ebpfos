@@ -8,6 +8,10 @@ Question: how many C definitions in the configured ELF image compile, run from b
 
 Setup: the compiler census, original definition inventory, native kernel, exporter, linker and workloads are named in [config.json](config.json). Raw commands, failures and KVM output: `/workspaces/store/trees/edit-loop-native/raw/measure-20261119T055228Z`.
 
+Source record: `result.json` names `repository.commit` from [source-state.json](source-state.json), the tree's own record written at 05:52:28, 41 seconds before this attempt's earliest raw file. The checkout HEAD at 09:20 (`db8d0ff333`) is kept beside it as `publish_checkout`, because a copy marks the report, not the run.
+
+Live transaction chronology, from the raw guests' own stamps: the runtime arm's 211 batch guests ran 05:53-06:12 and the aot arm's 10,320 guests ran 06:12-06:53, all inside this one attempt. Each aot guest recorded `link.rc 1` at zero loads (no `CONFIG_CGROUPS`), which is why the aot arm's rows are published as skipped with that reason. The published `live_replaceable 20117` sums `linked_entries` over the 211 runtime batch transactions (20,117); a separate runtime guest at 07:21 records the same 20,117 on its own.
+
 Definition image: `/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux`. If linking fails, this is the native baseline; no completed AOT denominator is claimed.
 
 Later observations of mutable input paths, compared with the earliest retained raw timestamp (`2026-11-19T05:52:28+00:00`). The attempt wrote no `image-inputs.json`; that raw timestamp is not an attempt-start receipt, and time ordering alone does not establish which image was read:

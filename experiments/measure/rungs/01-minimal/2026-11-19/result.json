@@ -8,8 +8,10 @@
   "completed_items": [],
   "timestamp": "2026-11-19T09:20:41.899245+00:00",
   "repository": {
-    "commit": "db8d0ff333cd5506862b140b43ff15e85d0a8696",
-    "drafts": ""
+    "commit": "04a30a098f0f448582c660a9f8676fec2dbe17d2",
+    "drafts": "",
+    "role": "the run's own source-state record, written at 05:52:28 (raw/source-state.json); not the publishing checkout's HEAD",
+    "publish_checkout": "db8d0ff333cd5506862b140b43ff15e85d0a8696"
   },
   "images": [],
   "stage_use": "retained",
@@ -37,5 +39,6 @@
         "bytes": 124870864
       }
     ]
-  }
+  },
+  "repository_role": "measurement runner checkout; not image producer"
 }

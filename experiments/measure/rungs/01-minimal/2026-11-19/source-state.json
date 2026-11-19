@@ -1,0 +1,13 @@
+{
+  "repository": {
+    "commit": "04a30a098f0f448582c660a9f8676fec2dbe17d2",
+    "status": ""
+  },
+  "kernel": {
+    "commit": "7538567c23e20a0480e3e0b4777359f5983dd5f4",
+    "status": ""
+  },
+  "observed_at": "2026-11-19T05:52:28+00:00",
+  "copied_from": "/workspaces/store/trees/edit-loop-native/raw/source-state.json",
+  "note": "The tree keeps this record at one shared path, so a later run overwrites it. This copy is what the tree held when this attempt started, and is the value result.json repository.commit names."
+}
