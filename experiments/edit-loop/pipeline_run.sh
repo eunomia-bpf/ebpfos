@@ -33,8 +33,6 @@ shared=/workspaces/repository
 # kops.mk's --tree-lock-held (a probe that opens the same file again would wait on its own
 # ancestor forever). LINK= is still accepted so existing job commands run unchanged.
 
-PIPELINE_LOCKED_TREE=
-export PIPELINE_LOCKED_TREE
 mkdir -p "$tree/raw"
 head=$(git -C "$shared" rev-parse HEAD)
 case ${REV:-} in

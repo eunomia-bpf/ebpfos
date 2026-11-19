@@ -99,6 +99,13 @@ def test_make_build_roots_share_the_tree_and_honor_environment_overrides(tmp_pat
             assert arguments[arguments.index('--function-events')+1] == str(selected)
         else:
             assert '--function-events' not in arguments
+    # The canonical runner has held no tree lease since its removal. Its
+    # retired hint must not make the caller claim ownership of a lock.
+    dry = subprocess.check_output(['make', '-n', '-f', ROOT/'tools/aot/tree.mk',
+        '-f', ROOT/'experiments/verifier/2026-11-08-raise-verified/kops.mk',
+        'T='+str(tree), 'KOPS_RUN=record-only', 'PIPELINE_LOCKED_TREE='+str(tree),
+        'kops-aot-boot'], cwd=ROOT, text=True)
+    assert '--tree-lock-held' not in shlex.split(dry)
 
 
 if __name__ == '__main__':
