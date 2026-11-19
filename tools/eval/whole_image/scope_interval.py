@@ -24,9 +24,9 @@ from subprograms import collect_evidence, configure_names
 from scope_failures import write
 
 
-def packed(path, value):
+def packed(path, value, *, mtime=0):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(gzip.compress(json.dumps(value).encode(), mtime=0))
+    path.write_bytes(gzip.compress(json.dumps(value).encode(), mtime=mtime))
 
 
 def read(path):

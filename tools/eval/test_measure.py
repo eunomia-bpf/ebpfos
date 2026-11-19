@@ -1238,6 +1238,12 @@ class Measurement(unittest.TestCase):
                     reader(source)
                 with self.assertRaises(FileNotFoundError):
                     reader(root/'missing.gz')
+            retained = root/'retained'/'matrix.json.gz'
+            regression_matrix.packed(retained, value)
+            self.assertEqual(regression_matrix.read(retained), value)
+            self.assertGreater(int.from_bytes(retained.read_bytes()[4:8], 'little'), 0)
+            scope_interval.packed(retained, value)
+            self.assertEqual(retained.read_bytes()[4:8], b'\0'*4)
 
     def test_supplied_rung_image_is_measured_without_rebuilding_its_mechanism(self):
         with tempfile.TemporaryDirectory() as directory:

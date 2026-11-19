@@ -6,6 +6,7 @@ Diagnostic cells never update the whole-image count.
 """
 import argparse
 import csv
+from functools import partial
 import gzip
 import io
 import json
@@ -28,7 +29,9 @@ def read(path):
     return json.loads(read_input(path, binary=True))
 
 
-from tools.eval.whole_image.rebuild_snapshot import packed
+from tools.eval.whole_image.scope_interval import packed as packed_json
+
+packed = partial(packed_json, mtime=None)
 
 
 def execute(argv,out,label,state):
