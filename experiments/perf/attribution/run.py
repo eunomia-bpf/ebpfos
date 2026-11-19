@@ -67,11 +67,11 @@ def profile_launch(workload, count, seconds, mapped_pages=None):
     else:
         action, units = LOOPS[workload].format(count=count), count
     loop = (f'units=0\nread profile_begin _ < /proc/uptime\n'
-            f'profile_until=$(( ${{profile_begin%.*}} + {seconds} ))\n'
+            f'profile_until=$(( ${{profile_begin%.*}} * 100 + 1${{profile_begin#*.}} - 100 + {seconds} * 100 ))\n'
             'while :; do\n'+action+'\n'
             f' units=$((units+{units}))\n'
             ' read profile_now _ < /proc/uptime\n'
-            ' [ "${profile_now%.*}" -lt "$profile_until" ] || break\n'
+            ' [ "$(( ${profile_now%.*} * 100 + 1${profile_now#*.} - 100 ))" -lt "$profile_until" ] || break\n'
             'done\n')
     return LAUNCH.format(loop=loop, count='$units')
 
