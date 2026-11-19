@@ -113,7 +113,7 @@ def main():
         result = subprocess.run(argv, cwd=ROOT, capture_output=True, text=True)
         (target/'export.log').write_text(result.stdout + result.stderr)
         dumps = sorted(target.glob('guest/completed-load-*/run/objects'))
-        if result.returncode or not dumps:
+        if not dumps:
             failures.append(dict(batch=batch, planned=planned, rc=result.returncode,
                                  dumps=len(dumps)))
             print(json.dumps(failures[-1]), flush=True)
@@ -127,11 +127,15 @@ def main():
         # name the function. The plan row carries both, so the join goes
         # through it, one index for both sides.
         planned_rows = [line.split('\t') for line in
-                        (census/batch/'probe-sample'/batch/'image.tsv').read_text().splitlines()]
-        label_of = {row[1]: 'entry-%d' % index for index, row in enumerate(planned_rows)}
+                        (census/'probe-sample'/batch/'image.tsv').read_text().splitlines()]
+        # (object, function) is unique per plan row; a function name alone is
+        # not, since one name can be compiled into more than one object.
+        label_of = {(row[0], row[1]): 'entry-%d' % index
+                    for index, row in enumerate(planned_rows)}
         status = {}
         for entry in verdicts:
-            status[label_of.get(entry['program'], entry['program'])] = entry['status']
+            key = (entry['object'], entry['program'])
+            status[label_of.get(key, entry['program'])] = entry['status']
         with_probe = sorted(name for name, value in found.items() if value[1])
         rows.append(dict(batch=batch, planned=planned, dumps=len(found),
                          verified=sum(1 for name in found if status.get(name) == 'verified'),

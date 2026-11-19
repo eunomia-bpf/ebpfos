@@ -8719,6 +8719,18 @@ needs no fault-handled read. So a body built from `ll`-loaded absolute
 addresses does not use the branch at all, and after verification its loads stay
 `LDX | MEM` (entry 7: 27 plain, 0 probe; entry 8: 9 plain, 0 probe).
 
+A second sample, taken by **stride** over batch 001's own plan
+(`raw/probe-census-20261119/batch-001`, 60 entries, `rc 1` from its 13
+rejections), gives the positive control the first one lacked: 45 verified, 13
+rejected, 2 incomplete, and **one verified body carries 2 probe loads** --
+`uart_send_xchar` (`object-0_3526.o`), 88 instructions, at instruction offsets
+31 and 60 both `0x49` = `LDX | PROBE_MEMSX | H` through `r1` at offset 74.
+That is the narrow-word half of the branch (`fixups.c:976`), so the count is
+not stuck at zero and the earlier all-zero reading was the join, not the
+mechanism: the verdicts name the function and the dumps name the entry, and one
+function name can belong to more than one object, so the join must be keyed
+`(object, function)`.
+
 **What this establishes, and what it does not.** It establishes that the count
 works and that the zero case is reachable and common: in this sample the branch
 has **no users**, because these definitions dereference addresses baked into
