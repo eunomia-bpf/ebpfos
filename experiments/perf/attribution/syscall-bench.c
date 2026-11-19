@@ -87,14 +87,32 @@ int main(int argc, char **argv) {
 		if ((pages && (!*pages || *end || *pages == '-')) || value > SIZE_MAX / PAGE)
 			return 2;
 		map_bytes = value * PAGE;
+		int advice_error = 0;
 		if (map_bytes) {
 			mapped = mmap(NULL, map_bytes, PROT_READ | PROT_WRITE,
 					MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
 			if (mapped == MAP_FAILED) fail("profile mapping");
-			if (madvise(mapped, map_bytes, MADV_NOHUGEPAGE)) fail("profile small pages");
+			if (madvise(mapped, map_bytes, MADV_NOHUGEPAGE)) advice_error = errno;
 			for (size_t at = 0; at < map_bytes; at += PAGE) mapped[at] = 1;
 		}
-		fprintf(stderr, "PROFILE_FORK_MAPPING pages=%lu bytes=%zu touched=1 hugepages=disabled\n", value, map_bytes);
+		fprintf(stderr, "PROFILE_FORK_MAPPING pages=%lu bytes=%zu touched=1 nohuge_advice_errno=%d\n", value, map_bytes, advice_error);
+		/* Small kernels can omit THP and reject its advice. Preserve observed
+		 * page geometry instead of claiming advice succeeded or changing a config. */
+		if (map_bytes) {
+			FILE *smaps = fopen("/proc/self/smaps", "r");
+			if (smaps) {
+				char line[512]; int selected = 0;
+				while (fgets(line, sizeof(line), smaps)) {
+					unsigned long begin, end;
+					if (sscanf(line, "%lx-%lx", &begin, &end) == 2)
+						selected = begin <= (uintptr_t)mapped && (uintptr_t)mapped < end;
+					if (selected && (!strncmp(line,"KernelPageSize:",15) ||
+						!strncmp(line,"MMUPageSize:",12) || !strncmp(line,"AnonHugePages:",14)))
+						fprintf(stderr,"PROFILE_FORK_SMAPS %s",line);
+				}
+				fclose(smaps);
+			} else fprintf(stderr,"PROFILE_FORK_SMAPS unavailable errno=%d\n",errno);
+		}
 	}
 
 	char *file = getenv("BENCH_FILE");
