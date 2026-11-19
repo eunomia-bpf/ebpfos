@@ -10,3 +10,10 @@ $(BUILD)/offline: offline.cpp $(wildcard tools/componentizer/effects/*.h) $(wild
 	mkdir -p $(BUILD)
 	$(CXX) -O2 $(CPPFLAGS) -std=c++17 -Wno-unused-function -MMD -MP -MF $(BUILD)/offline.d $< $(LDLIBS) -o $@
 -include $(BUILD)/offline.d
+
+# Explicit standalone reader; never included by the product toolchain.
+.PHONY: state-reader
+state-reader: $(BUILD)/state-contract
+$(BUILD)/state-contract: tools/componentizer/effects/state_contract.cpp tools/componentizer/effects/build-state-contract.sh $(wildcard tools/componentizer/effects/*.h)
+	mkdir -p $(BUILD)
+	LIBBPF_A="$(LIBBPF_A)" sh -c '. "$$0"; compiler_command "$$@"' "$(CURDIR)/tools/componentizer/effects/build-state-contract.sh" "$@"

@@ -5,7 +5,7 @@ import re
 import subprocess
 from pathlib import Path
 
-from tests.toolchain import build
+from tests.toolchain import libbpf
 from verifier.runtime.link.state_contract import admit
 import pytest
 
@@ -19,7 +19,9 @@ def run(argv, **kwargs):
 
 
 def test_derived_state_admission(tmp_path):
-    reader = build('effects/state_contract.cpp')
+    run(['make', '-C', ROOT / 'verifier', 'state-reader',
+         'LIBBPF_A=' + str(libbpf())])
+    reader = ROOT / '.build/verifier/state-contract'
     base = '''struct state { unsigned value, other; };
 void change(struct state *p, unsigned v) { p->value = v & MASK; }
 '''
