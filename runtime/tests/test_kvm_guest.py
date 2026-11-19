@@ -146,6 +146,34 @@ class GuestLifecycle(unittest.TestCase):
             self.assertEqual(row['aot_all_cpu_sample_fraction'],.05)
             self.assertEqual(row['all_cpu_sample_fraction_difference'],-.05)
             self.assertFalse(any('estimate' in key for key in row))
+        # Empty and all-idle captures are still reports, not a fabricated
+        # busy sample or an empty-table crash that stops later readers.
+        from experiments.perf.attribution.compare import main as compare_profiles
+        import contextlib, io, json
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            folders = [root/'native',root/'aot']
+            for folder in folders:
+                folder.mkdir()
+                (folder/'rips.csv').write_text('symbol,samples\n')
+                (folder/'elapsed.txt').write_text('no timed observations\n')
+                (folder/'callers.csv').write_text('symbol,caller,samples\n')
+                (folder/'caller-status.json').write_text('{}\n')
+            args = ['compare','--native',str(folders[0]),'--aot',str(folders[1]),
+                    '--out',str(root/'comparison'),'--callers']
+            def report():
+                with patch('sys.argv',args), contextlib.redirect_stdout(io.StringIO()):
+                    compare_profiles()
+                return json.loads((root/'comparison/summary.json').read_text())
+            self.assertEqual(report()['native']['busy_samples'],0)
+            (folders[0]/'rips.csv').write_text('symbol,samples\ndefault_idle,100\n')
+            (folders[1]/'rips.csv').write_text('symbol,samples\nleaf,10\n')
+            (folders[1]/'callers.csv').write_text('symbol,caller,samples\nleaf,parent,10\n')
+            result = report()
+            self.assertEqual(result['native']['busy_samples'],0)
+            self.assertEqual(result['aot']['busy_samples'],10)
+            self.assertIsNone(result['top'][0]['native_percent'])
+            self.assertIsNone(result['top'][0]['difference'])
         # Execute the userspace mapped-page diagnostic without creating a
         # kernel/build copy or another persistent benchmark binary.
         source = Path(__file__).resolve().parents[2]/'experiments/perf/attribution/syscall-bench.c'

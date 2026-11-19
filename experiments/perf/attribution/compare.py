@@ -22,7 +22,7 @@ def load(folder):
     idle = {'native_safe_halt', 'default_idle', 'arch_cpu_idle', 'do_idle',
             'default_idle_call', 'acpi_safe_halt'}
     busy = Counter({name: n for name, n in counts.items() if name not in idle})
-    total = sum(busy.values()) or 1
+    total = sum(busy.values())
     elapsed = (folder/'elapsed.txt').read_text().strip()
     timing = folder/'run/elapsed.gz'
     values = gzip.decompress(timing.read_bytes()).decode().split() if timing.exists() else None
@@ -53,12 +53,12 @@ def caller_rows(native, aot):
         for label, arm, counts in zip(('native','aot'),(native,aot),arms):
             n = counts.get((symbol,caller),0)
             row[label+'_samples'] = n
-            fraction = n/arm['all_samples'] if arm['all_samples'] else 0
+            fraction = n/arm['all_samples'] if arm['all_samples'] else None
             row[label+'_all_cpu_sample_fraction'] = fraction
-        row['all_cpu_sample_fraction_difference'] = (
-            row['aot_all_cpu_sample_fraction']-row['native_all_cpu_sample_fraction'])
+        n, a = (row[label+'_all_cpu_sample_fraction'] for label in ('native','aot'))
+        row['all_cpu_sample_fraction_difference'] = a-n if n is not None and a is not None else None
         rows.append(row)
-    return sorted(rows, key=lambda row:-abs(row['all_cpu_sample_fraction_difference']))
+    return sorted(rows, key=lambda row:-abs(row['all_cpu_sample_fraction_difference'] or 0))
 
 
 def main():
@@ -73,14 +73,16 @@ def main():
     names = set(native['busy']) | set(aot['busy'])
     rows = []
     for name in names:
-        n = 100.0*native['busy'].get(name, 0)/native['total']
-        a = 100.0*aot['busy'].get(name, 0)/aot['total']
-        rows.append(dict(symbol=name, native_percent=round(n, 2), aot_percent=round(a, 2),
-                         difference=round(a-n, 2),
+        n = 100.0*native['busy'].get(name, 0)/native['total'] if native['total'] else None
+        a = 100.0*aot['busy'].get(name, 0)/aot['total'] if aot['total'] else None
+        rows.append(dict(symbol=name, native_percent=round(n, 2) if n is not None else None,
+                         aot_percent=round(a, 2) if a is not None else None,
+                         difference=round(a-n, 2) if a is not None and n is not None else None,
                          native_samples=native['busy'].get(name, 0), aot_samples=aot['busy'].get(name, 0)))
-    rows.sort(key=lambda row: -abs(row['difference']))
+    rows.sort(key=lambda row: -abs(row['difference'] or 0))
     with (args.out/'paired.csv').open('w', newline='') as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(stream, fieldnames=['symbol','native_percent','aot_percent',
+                                                   'difference','native_samples','aot_samples'])
         writer.writeheader()
         writer.writerows(rows)
     # Absence from this finite histogram does not establish absence from the
@@ -90,9 +92,9 @@ def main():
     summary = dict(native=dict(busy_samples=native['total'], elapsed=native['elapsed']),
                    aot=dict(busy_samples=aot['total'], elapsed=aot['elapsed']),
                    compiled_only_symbols=len(jit),
-                   compiled_only_percent=round(sum(row['aot_percent'] for row in jit), 2),
+                   compiled_only_percent=round(sum(row['aot_percent'] for row in jit), 2) if aot['total'] else None,
                    native_only_percent=round(sum(row['native_percent'] for row in rows
-                                                 if row['native_samples'] and not row['aot_samples']), 2),
+                                                 if row['native_samples'] and not row['aot_samples']), 2) if native['total'] else None,
                    top=[row for row in rows[:12]])
     summary['unmatched_symbol_scope'] = 'Observed in one histogram only; not absent from the other kernel or an isolated replacement overhead'
     if args.callers:
