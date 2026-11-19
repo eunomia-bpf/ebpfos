@@ -2060,3 +2060,9 @@ Recorded 2026-11-19 about 07:00 UTC, after the coordinator reported that the fro
 > 有混乱先清理
 
 Applied: clean-up comes before any further measurement (behaviour unchanged, the frozen kernel and compiler untouched, moves never deletes); the isolation image is rebuilt once after it, and its identity must match job 1495; the remaining isolation work and the other configurations follow.
+
+Recorded 2026-11-19 about 08:25 UTC, after the coordinator wrote that the freeze forbids kernel and compiler changes but not image builds:
+
+> 禁止重新构建镜像??? 我们还能做啥? 还要做啥
+
+Applied: no image is built again (no isolation rebuild, no network or file systems build); the remaining work uses existing images and retained raw only.
