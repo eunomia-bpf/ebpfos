@@ -493,5 +493,3 @@ def retire_ready_scopes():
                  if (ROOT/f'docs/history/wk-runs/{raw.name}.{suffix}').is_file()}
         if len(paths)==2 and published(ROOT,paths):
             retain_scope_manifests(raw)
-
-
