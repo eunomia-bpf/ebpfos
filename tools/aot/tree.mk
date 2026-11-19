@@ -93,9 +93,9 @@ $(T)/pahole: FORCE
 	$(PYTHON) -m tools.toolchain pahole --output $@
 
 native: sync $(T)/pahole
-	PAHOLE_BINARY=$(T)/pahole $(PYTHON) -m tools.aot.build --kernel-source $(T)/kernel --work $(T)/build \
+	$(PYTHON) -m tools.aot.build --kernel-source $(T)/kernel --work $(T)/build \
 	  --inputs $(IN) --config $(T)/kernel.config --native-ir $(IN)/linked-ir.bc \
-	  --pahole scripts/pahole-globals.sh --native-only --jobs $(JOBS)
+	  --pahole scripts/pahole-globals.sh --pahole-binary $(T)/pahole --native-only --jobs $(JOBS)
 
 tools: $(T)/pahole
 	$(UNITS) tools
@@ -605,9 +605,9 @@ LINK_CODE := tools/aot/build.py tools/aot/ld.py tools/aot/link.py tools/aot/repl
 aot: export $(IN)/aot.vmlinux
 $(IN)/aot.vmlinux: $(IN)/export/bound-manifest.json $(IN)/native.o $(IN)/native.vmlinux $(T)/kernel.config \
     $(T)/pahole $(LINK_CODE)
-	PAHOLE_BINARY=$(T)/pahole $(PYTHON) -m tools.aot.build --kernel-source $(T)/kernel --work $(T)/build \
+	$(PYTHON) -m tools.aot.build --kernel-source $(T)/kernel --work $(T)/build \
 	  --inputs $(IN) --config $(T)/kernel.config --manifest $(IN)/export/bound-manifest.json \
-	  --pahole scripts/pahole-globals.sh --link-only --jobs $(JOBS)
+	  --pahole scripts/pahole-globals.sh --pahole-binary $(T)/pahole --link-only --jobs $(JOBS)
 
 # B: compare the AOT image's boot with native. A boot is an observation, so
 # every request runs it again. The report goes to the configuration's own

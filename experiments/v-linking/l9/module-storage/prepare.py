@@ -2,7 +2,6 @@
 import argparse
 from datetime import datetime, timezone
 import json
-import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -72,7 +71,6 @@ def main():
     build = Path(sdk['work'])
     native = Path(sdk['products'])
     encoder = Path(state['encoder'])
-    os.environ['PAHOLE_BINARY'] = str(encoder)
     library = toolchain.path('libbpf')
     run(out, 'controller', ['clang-18', '-O2', '-static', '-pthread',
         '-I'+str(ROOT/'kernel/tools/lib'), '-I'+str(library.parent.parent/'uapi'),
@@ -100,13 +98,15 @@ def main():
     release = (build/'include/generated/utsrelease.h').read_text().split('"')[1]
     make = ['make', '-C', source, 'O='+str(build), 'LLVM=-18',
             'KERNELRELEASE='+release, 'PAHOLE='+str(ROOT/'scripts/pahole-globals.sh')]
-    run(out, 'module-prepare', [*make, 'modules_prepare'])
+    run(out, 'module-prepare', [*make, 'modules_prepare'],
+        environment=dict(PAHOLE_BINARY=str(encoder)))
     additional = additional_symbols(build/'vmlinux.symvers',
                                     build/'Module.symvers', module/'sdk.symvers')
     run(out, 'module', [*make, 'M='+str(module),
         'KBUILD_EXTRA_SYMBOLS='+str(additional),
         'KCFLAGS=-I'+str(source/'kernel/ebpfos')+
-        ' -save-temps=obj -fsave-optimization-record -foptimization-record-passes=inline', 'modules'])
+        ' -save-temps=obj -fsave-optimization-record -foptimization-record-passes=inline', 'modules'],
+        environment=dict(PAHOLE_BINARY=str(encoder)))
     shutil.copyfile(module/'operations_entry_fixture.ko', out/'fixture.ko')
     original, selected = out/'original.bc', out/'selected.bc'
     optimizer_input = out/'original.preopt.bc'
