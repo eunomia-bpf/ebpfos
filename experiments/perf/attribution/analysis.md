@@ -34,6 +34,8 @@ the 24.7 µs gap remains unattributed. In particular, `folio_add_file_rmap_ptes`
 is sampled in both arms, so its share difference cannot place it in the
 one-arm-only set. See [the clarified historical report](fork-20261112.md)
 and raw `results/test-framework-cleanup-20261119/fork8-rederived/`.
+Its saved guest version strings report Linux 7.1.8, Clang 18.1.3 and LLD
+18.1.3; these do not identify the source commit or image configuration.
 
 ### Job 1460: fixed-work pairs on the November 18 image
 
