@@ -80,3 +80,27 @@ not serialize them. Stopping by process group (`kill -TERM -3851413`) ended it;
 `ps -eo args | grep -c '[m]ake -f tools/aot'` returning 0 proves it. A queue
 slot is not a lock, and a `Done`/`Killed` label says nothing about the process
 group.
+
+**What the fix made readable, and how to read it (2026-11-19).** Because the
+handler kills the group and *then* lets the signal through, and because the
+memory record's closing line is written after the sampling loop, a job's
+`memory-limit.jsonl` now says **which signal class** ended it:
+
+- an `end` event with `returncode 143` means the runner got **SIGTERM**: the
+  handler ran, the group was reaped, the close was written (CORE's 1537,
+  2026-11-19, 60 min 29 s into a rung `boot`);
+- **only a `start` event and no `end`** means the runner got **SIGKILL**: the
+  handler never ran, so neither the group reap nor the close was written
+  (CORE's 1576, 3 min 19 s after starting `boot`).
+
+Neither shape is a budget breach — a breach writes its own `end` with
+`aggregate_budget_exceeded: true`, and 1537's says `false` at a 2.07 GiB peak
+against 40 GiB. So before blaming memory for a dead long job, read that file:
+the presence or absence of its `end` line names the signal, and the budget line
+rules memory in or out. It still does not name the *sender*; do not claim one
+from these records alone.
+
+Both 2026-11-19 deaths hit the first long step of a rung build (`boot`, the
+relink) and neither left an image behind, so a build that is interrupted there
+should be read from its `wait.json` steps (`config` present, `boot` absent)
+rather than from its `Killed`/`Failed` label.
