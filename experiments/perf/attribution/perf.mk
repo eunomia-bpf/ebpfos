@@ -223,6 +223,17 @@ perf-pairs:
 perf-paired-contention:
 	$(PYTHON) -m runtime.measure.host_contention --cohort $(T)/raw/attribution/$(PERF_RUN)-fork --cohort $(T)/raw/attribution/$(PERF_RUN)-syscalls --output $(T)/raw/attribution/$(PERF_RUN)/paired-contention.csv
 
+# Untimed metadata capture before the first restored-image pair. This writes
+# observations only, without a kernel/unit build or an admission decision.
+.PHONY: perf-image-symbols
+perf-image-symbols:
+	$(PYTHON) -c "from pathlib import Path; from experiments.perf.attribution.run import record_inputs; record_inputs(Path('$(T)'), Path('$(T)/raw/attribution/$(PERF_RUN)/image-symbols'), 'host-only metadata')"
+	@status=0; readers=; \
+	 for image in native aot; do \
+	  llvm-readelf-18 --symbols --wide $(T)/inputs/$$image.vmlinux > $(T)/raw/attribution/$(PERF_RUN)/image-symbols/$$image.symtab.txt & readers="$$readers $$!"; \
+	 done; \
+	 for reader in $$readers; do wait $$reader || status=$$?; done; exit $$status
+
 # Diagnostic profiles only; these targets have no compiler/unit/image prerequisite.
 .PHONY: perf-dynamic-profile perf-profile-controls perf-profile-pilot perf-dynamic-compare
 perf-dynamic-profile:

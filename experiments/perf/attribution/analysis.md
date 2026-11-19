@@ -3861,13 +3861,24 @@ is rebuilt by the profiling targets.
 | Focused execution | Result | Scope |
 | --- | --- | --- |
 | Host 1542 | Pass, 1.93 pytest seconds | Existing node: ORC direct bases, unknown frames and resume after read failure |
-| Host 1543 | Pass, 2.14 pytest seconds | Same node plus actual parallel 0/256/4096-page userspace fork controls |
-| Host 1544 | Pass, 2.10 pytest seconds | Preserve advice outcome and observed page geometry |
-| Host 1545 | Pass, 2.10 pytest seconds | Indirect bases, relocated text, malformed diagnostic input, ordinary getpid mode unchanged |
+| Host 1543 | Pass, 2.14 pytest seconds | Host-only userspace fork controls; no kernel image boot |
+| Host 1544 | Pass, 2.10 pytest seconds | Host-only advice/geometry control; no kernel image boot |
+| Host 1545 | Pass, 2.10 pytest seconds | Host-only indirect/relocated ORC and input controls; no kernel image boot |
 | KVM 1546, initial file-stat calibration | 68 samples / 61 resolved CALL frames | One minimal AOT guest; 3 non-CALL, 4 outside-image |
 | KVM 1547, direct cpu-index reads | 68 / 62 | One minimal AOT guest; 1 non-CALL, 5 outside-image |
 | KVM 1548, fractional-duration repair | 96 / 86 | One minimal AOT guest, 2.02 s; 4 non-CALL, 6 outside-image |
 | KVM 1549, mapped-fork calibration | 84 / 81 | One minimal AOT guest, 2.02 s; 1 non-CALL, 2 outside-image |
+
+Configuration correction for requests 1543–1549: their RUNG=04-isolation
+invocation labels do not describe a guest booted by the first three jobs.
+1543–1545 are host-only tests and boot no kernel. The canonical Native had
+already changed to the minimal configuration while AOT was still isolation;
+neither image is an execution result of those host tests. Actual guest jobs
+1546–1549 all boot the minimal AOT image, not the isolation configuration:
+4,404,224-byte bzImage, mtime_ns 1795067538965799182, and 110,579,552-byte
+vmlinux, mtime_ns 1795067531538804813. Each guest's retained inputs.json
+and completed-inputs/inputs.json agree. No isolation result follows from
+1543–1549. Original request files and raw observations are retained unchanged.
 
 Each host target takes four pipeline seconds and adds no host test node.
 The first two KVM calibrations take seven target seconds each; 1548/1549
