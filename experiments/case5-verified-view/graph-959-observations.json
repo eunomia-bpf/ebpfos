@@ -1,0 +1,1850 @@
+{
+  "image": {
+    "path": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+    "bytes": 153152464,
+    "mtime_ns": 1795003113541800699
+  },
+  "graph_reused": false,
+  "symbols": 32980,
+  "leaf_symbols": 7896,
+  "missing_roots": [],
+  "leaf_roots": [],
+  "reachable": 3200,
+  "indirect_calls": {
+    "___neigh_create": [
+      "ffffffff816cdc48:\tff d0                \tcall   *%rax",
+      "ffffffff816cddaf:\tff d0                \tcall   *%rax",
+      "ffffffff816cddd0:\tff d0                \tcall   *%rax",
+      "ffffffff816cddea:\tff d1                \tcall   *%rcx",
+      "ffffffff816cdeba:\t41 ff 56 10          \tcall   *0x10(%r14)",
+      "ffffffff816cdf6b:\tff 53 10             \tcall   *0x10(%rbx)"
+    ],
+    "__blk_flush_plug": [
+      "ffffffff815c0bc0:\tff 57 10             \tcall   *0x10(%rdi)"
+    ],
+    "__blk_mq_end_request": [
+      "ffffffff815cc0a0:\tff 50 78             \tcall   *0x78(%rax)",
+      "ffffffff815cc0ea:\tff d0                \tcall   *%rax",
+      "ffffffff815cc105:\tff d0                \tcall   *%rax"
+    ],
+    "__blk_mq_end_request_acct": [
+      "ffffffff815cbed2:\tff d0                \tcall   *%rax"
+    ],
+    "__blk_mq_issue_directly": [
+      "ffffffff815cde86:\tff 10                \tcall   *(%rax)"
+    ],
+    "__blk_mq_requeue_request": [
+      "ffffffff815caaf2:\tff d0                \tcall   *%rax"
+    ],
+    "__blk_mq_sched_dispatch_requests": [
+      "ffffffff815d229a:\tff d0                \tcall   *%rax",
+      "ffffffff815d22d5:\tff d0                \tcall   *%rax",
+      "ffffffff815d22ec:\tff 90 88 00 00 00    \tcall   *0x88(%rax)",
+      "ffffffff815d2313:\tff d0                \tcall   *%rax",
+      "ffffffff815d23aa:\tff d0                \tcall   *%rax",
+      "ffffffff815d254f:\tff d0                \tcall   *%rax",
+      "ffffffff815d258c:\tff d0                \tcall   *%rax",
+      "ffffffff815d265d:\tff d0                \tcall   *%rax"
+    ],
+    "__break_lease": [
+      "ffffffff814d81ed:\tff 10                \tcall   *(%rax)"
+    ],
+    "__d_alloc": [
+      "ffffffff8149418f:\tff d0                \tcall   *%rax"
+    ],
+    "__d_lookup_rcu_op_compare": [
+      "ffffffff81494f1f:\tff 50 18             \tcall   *0x18(%rax)"
+    ],
+    "__d_unalias": [
+      "ffffffff814933b5:\tff d0                \tcall   *%rax",
+      "ffffffff814933e4:\tff d0                \tcall   *%rax"
+    ],
+    "__dentry_kill": [
+      "ffffffff81491f1f:\tff 50 38             \tcall   *0x38(%rax)",
+      "ffffffff81491f90:\tff d0                \tcall   *%rax"
+    ],
+    "__dev_queue_xmit": [
+      "ffffffff816c68b3:\tff 50 48             \tcall   *0x48(%rax)",
+      "ffffffff816c68f3:\tff 50 48             \tcall   *0x48(%rax)"
+    ],
+    "__do_fault": [
+      "ffffffff8143f746:\tff 50 30             \tcall   *0x30(%rax)"
+    ],
+    "__follow_mount_rcu": [
+      "ffffffff8148760f:\tff 50 58             \tcall   *0x58(%rax)"
+    ],
+    "__ioremap_caller": [
+      "ffffffff8124aa4e:\tff 15 4c 91 83 00    \tcall   *0x83914c(%rip)        # ffffffff81a83ba0 <x86_platform+0x28>"
+    ],
+    "__locks_insert_block": [
+      "ffffffff814d6416:\t41 ff d6             \tcall   *%r14"
+    ],
+    "__locks_wake_up_blocks": [
+      "ffffffff814d6353:\tff d0                \tcall   *%rax"
+    ],
+    "__lookup_slow": [
+      "ffffffff81488032:\tff 10                \tcall   *(%rax)",
+      "ffffffff8148805c:\tff 10                \tcall   *(%rax)"
+    ],
+    "__mark_inode_dirty": [
+      "ffffffff814b10b7:\tff d0                \tcall   *%rax",
+      "ffffffff814b10d3:\tff d0                \tcall   *%rax"
+    ],
+    "__mem_cgroup_charge": [
+      "ffffffff81472ee5:\tff 50 08             \tcall   *0x8(%rax)"
+    ],
+    "__mem_cgroup_handle_over_high": [
+      "ffffffff81471718:\tff 50 08             \tcall   *0x8(%rax)"
+    ],
+    "__memcg_kmem_uncharge_page": [
+      "ffffffff81472160:\tff 50 08             \tcall   *0x8(%rax)"
+    ],
+    "__memcg_slab_free_hook": [
+      "ffffffff81472c17:\tff 50 08             \tcall   *0x8(%rax)"
+    ],
+    "__memcg_slab_post_alloc_hook": [
+      "ffffffff8147289b:\tff 50 08             \tcall   *0x8(%rax)"
+    ],
+    "__ns_tree_remove": [
+      "ffffffff812852d5:\t41 ff 54 24 28       \tcall   *0x28(%r12)"
+    ],
+    "__perf_event_header__init_id": [
+      "ffffffff813f2e54:\t41 ff 97 f0 03 00 00 \tcall   *0x3f0(%r15)"
+    ],
+    "__perf_event_overflow": [
+      "ffffffff813f22c6:\tff 55 48             \tcall   *0x48(%rbp)",
+      "ffffffff813f2333:\tff 90 c0 00 00 00    \tcall   *0xc0(%rax)",
+      "ffffffff813f2400:\tff d0                \tcall   *%rax",
+      "ffffffff813f24fb:\tff 55 48             \tcall   *0x48(%rbp)"
+    ],
+    "__pmu_ctx_sched_out": [
+      "ffffffff813f7424:\tff 97 88 00 00 00    \tcall   *0x88(%rdi)"
+    ],
+    "__pskb_pull_tail": [
+      "ffffffff816a4d53:\tff 10                \tcall   *(%rax)"
+    ],
+    "__qdisc_run": [
+      "ffffffff81715881:\tff 53 08             \tcall   *0x8(%rbx)",
+      "ffffffff817158a4:\tff 53 08             \tcall   *0x8(%rbx)",
+      "ffffffff81715916:\tff 53 08             \tcall   *0x8(%rbx)"
+    ],
+    "__rb_erase_color": [
+      "ffffffff817ae3a4:\t41 ff d5             \tcall   *%r13",
+      "ffffffff817ae3ed:\t41 ff d5             \tcall   *%r13",
+      "ffffffff817ae48b:\t41 ff d5             \tcall   *%r13",
+      "ffffffff817ae4ca:\t41 ff d5             \tcall   *%r13"
+    ],
+    "__rb_insert_augmented": [
+      "ffffffff817ae2aa:\t41 ff d4             \tcall   *%r12",
+      "ffffffff817ae2d9:\t41 ff d4             \tcall   *%r12"
+    ],
+    "__remove_mapping": [
+      "ffffffff81420c2e:\t41 ff d7             \tcall   *%r15"
+    ],
+    "__rmap_walk_file": [
+      "ffffffff8144ee56:\tff d0                \tcall   *%rax",
+      "ffffffff8144ee68:\t41 ff 56 10          \tcall   *0x10(%r14)",
+      "ffffffff8144ee7c:\tff d0                \tcall   *%rax"
+    ],
+    "__schedule": [
+      "ffffffff817bdbf4:\tff 50 08             \tcall   *0x8(%rax)",
+      "ffffffff817bdd2c:\tff 50 40             \tcall   *0x40(%rax)",
+      "ffffffff817bdd41:\tff 50 48             \tcall   *0x48(%rax)",
+      "ffffffff817bde42:\tff d0                \tcall   *%rax",
+      "ffffffff817bde91:\tff d0                \tcall   *%rax",
+      "ffffffff817bdea1:\tff 51 30             \tcall   *0x30(%rcx)",
+      "ffffffff817be102:\tff 50 08             \tcall   *0x8(%rax)"
+    ],
+    "__set_cpus_allowed_ptr_locked": [
+      "ffffffff812900c9:\tff 50 68             \tcall   *0x68(%rax)"
+    ],
+    "__sk_destruct": [
+      "ffffffff8169d872:\tff d0                \tcall   *%rax"
+    ],
+    "__split_vma": [
+      "ffffffff8145a6f4:\tff d0                \tcall   *%rax",
+      "ffffffff8145a7ed:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_alloc_vmap_area": [
+      "ffffffff81451aa3:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_balance_dirty_pages": [
+      "ffffffff814b0278:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_bdi_dirty_ratelimit": [
+      "ffffffff814b01fe:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_block_bio_complete": [
+      "ffffffff815c0034:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_block_io_done": [
+      "ffffffff815bfe9c:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_block_rq_complete": [
+      "ffffffff815bfdd8:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_block_rq_error": [
+      "ffffffff815bfd88:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_block_rq_insert": [
+      "ffffffff815bfd3c:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_block_rq_requeue": [
+      "ffffffff815bfc2c:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_block_unplug": [
+      "ffffffff815bfb58:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_break_lease_block": [
+      "ffffffff814d56b4:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_break_lease_noblock": [
+      "ffffffff814d5664:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_break_lease_unblock": [
+      "ffffffff814d5614:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_cgroup_notify_frozen": [
+      "ffffffff812f599c:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_cgroup_notify_populated": [
+      "ffffffff812f593c:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_cgroup_rstat_lock_contended": [
+      "ffffffff812f57b8:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_cgroup_rstat_locked": [
+      "ffffffff812f5768:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_cgroup_rstat_unlock": [
+      "ffffffff812f5718:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_console": [
+      "ffffffff812acbe4:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_consume_skb": [
+      "ffffffff8170be74:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_contention_begin": [
+      "ffffffff812ab0b2:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_contention_end": [
+      "ffffffff812ab062:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_count_memcg_events": [
+      "ffffffff8146da39:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_csd_function_entry": [
+      "ffffffff812f2bd4:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_csd_function_exit": [
+      "ffffffff812f2b84:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_csd_queue_cpu": [
+      "ffffffff812f2b33:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_ctime_ns_xchg": [
+      "ffffffff81496083:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_ctime_xchg_skip": [
+      "ffffffff81496024:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_devres_log": [
+      "ffffffff8168699c:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_dma_sync_single_for_device": [
+      "ffffffff812cf655:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_dma_unmap_phys": [
+      "ffffffff812cf5ec:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_fib_table_lookup": [
+      "ffffffff8170bdb3:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_fill_mg_cmtime": [
+      "ffffffff81495fce:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_folio_wait_writeback": [
+      "ffffffff814b01a4:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_free_vmap_area_noflush": [
+      "ffffffff81451a2e:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_global_dirty_state": [
+      "ffffffff814b0154:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_hrtimer_cancel": [
+      "ffffffff812dde5c:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_hrtimer_setup": [
+      "ffffffff812ddd37:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_hrtimer_start": [
+      "ffffffff812ddce8:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_inet_sk_error_report": [
+      "ffffffff8170bd5c:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_inode_set_ctime_to_ts": [
+      "ffffffff81495f74:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_ipi_send_cpu": [
+      "ffffffff8128f132:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_ipi_send_cpumask": [
+      "ffffffff8128f0d2:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_kfree": [
+      "ffffffff81432014:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_kfree_skb": [
+      "ffffffff8170bcc3:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_kmalloc": [
+      "ffffffff81431fb3:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_kmem_cache_alloc": [
+      "ffffffff81431f3c:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_kmem_cache_free": [
+      "ffffffff81431ece:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_leases_conflict": [
+      "ffffffff814d545b:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_ma_op": [
+      "ffffffff817a2964:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_ma_read": [
+      "ffffffff817a2914:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_ma_write": [
+      "ffffffff817a28c5:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_mark_victim": [
+      "ffffffff8140ff22:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_memcg_flush_stats": [
+      "ffffffff8146d9e5:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_mm_filemap_add_to_page_cache": [
+      "ffffffff81408e3c:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_mm_filemap_delete_from_page_cache": [
+      "ffffffff81408dfc:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_mm_page_alloc": [
+      "ffffffff81431e33:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_mm_page_alloc_extfrag": [
+      "ffffffff81431dcc:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_mm_page_alloc_zone_locked": [
+      "ffffffff81431d63:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_mm_page_free": [
+      "ffffffff81431d02:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_mm_page_free_batched": [
+      "ffffffff81431cbc:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_mm_page_pcpu_drain": [
+      "ffffffff81431c77:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_mm_shrink_slab_end": [
+      "ffffffff8141cee2:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_mm_shrink_slab_start": [
+      "ffffffff8141ce6b:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_mm_vmscan_direct_reclaim_begin": [
+      "ffffffff8141cdf9:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_mm_vmscan_direct_reclaim_end": [
+      "ffffffff8141cda4:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_mm_vmscan_lru_isolate": [
+      "ffffffff8141cc15:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_mm_vmscan_lru_shrink_active": [
+      "ffffffff8141cb98:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_mm_vmscan_lru_shrink_inactive": [
+      "ffffffff8141cb21:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_mm_vmscan_memcg_reclaim_begin": [
+      "ffffffff8141cab9:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_mm_vmscan_memcg_reclaim_end": [
+      "ffffffff8141ca64:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_mm_vmscan_throttled": [
+      "ffffffff8141c873:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_mm_vmscan_wakeup_kswapd": [
+      "ffffffff8141c813:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_mm_vmscan_write_folio": [
+      "ffffffff8141c7bc:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_mmap_lock_acquire_returned": [
+      "ffffffff814395bb:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_mmap_lock_released": [
+      "ffffffff81439562:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_mmap_lock_start_locking": [
+      "ffffffff81439512:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_mod_memcg_lruvec_state": [
+      "ffffffff8146d989:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_mod_memcg_state": [
+      "ffffffff8146d939:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_neigh_cleanup_and_release": [
+      "ffffffff8170bb12:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_neigh_create": [
+      "ffffffff8170babd:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_net_dev_queue": [
+      "ffffffff8170b8ac:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_net_dev_start_xmit": [
+      "ffffffff8170b864:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_net_dev_xmit": [
+      "ffffffff8170b813:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_netif_rx": [
+      "ffffffff8170b62c:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_netif_rx_entry": [
+      "ffffffff8170b5ec:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_netif_rx_exit": [
+      "ffffffff8170b5aa:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_notifier_run": [
+      "ffffffff8128662c:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_page_pool_state_release": [
+      "ffffffff8170b49c:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_pelt_cfs_tp": [
+      "ffffffff8128f070:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_pelt_dl_tp": [
+      "ffffffff8128f020:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_pelt_rt_tp": [
+      "ffffffff8128ef30:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_pelt_se_tp": [
+      "ffffffff8128eee0:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_percpu_alloc_percpu": [
+      "ffffffff8142c6d6:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_percpu_alloc_percpu_fail": [
+      "ffffffff8142c656:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_percpu_create_chunk": [
+      "ffffffff8142c5fc:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_percpu_free_percpu": [
+      "ffffffff8142c579:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_purge_vmap_area_lazy": [
+      "ffffffff814519cc:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_qdisc_dequeue": [
+      "ffffffff8170b393:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_qdisc_drop": [
+      "ffffffff8170b2ec:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_qdisc_enqueue": [
+      "ffffffff8170b27e:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_rcu_stall_warning": [
+      "ffffffff812c12d4:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_rcu_utilization": [
+      "ffffffff812c128c:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_read_msr": [
+      "ffffffff815f4427:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_reclaim_retry_zone": [
+      "ffffffff8140fe80:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_rss_stat": [
+      "ffffffff81431b82:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_sched_cpu_capacity_tp": [
+      "ffffffff8128ee20:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_sched_dl_replenish_tp": [
+      "ffffffff8128edd1:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_sched_dl_throttle_tp": [
+      "ffffffff8128ecb1:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_sched_dl_update_tp": [
+      "ffffffff8128ec51:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_sched_entry_tp": [
+      "ffffffff8128ebf0:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_sched_exit_tp": [
+      "ffffffff8128eba0:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_sched_kthread_stop": [
+      "ffffffff8128eb50:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_sched_kthread_stop_ret": [
+      "ffffffff8128eafe:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_sched_kthread_work_queue_work": [
+      "ffffffff8128ea18:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_sched_migrate_task": [
+      "ffffffff8128e9c6:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_sched_set_need_resched_tp": [
+      "ffffffff8128e6e0:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_sched_set_state_tp": [
+      "ffffffff8128e686:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_sched_stat_runtime": [
+      "ffffffff8128e638:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_sched_switch": [
+      "ffffffff8128e5da:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_sched_update_nr_running_tp": [
+      "ffffffff8128e576:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_sched_util_est_se_tp": [
+      "ffffffff8128e4d0:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_sched_wait_task": [
+      "ffffffff8128e480:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_sched_wake_idle_without_ipi": [
+      "ffffffff8128e42e:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_sched_wakeup": [
+      "ffffffff8128e3e0:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_sched_waking": [
+      "ffffffff8128e340:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_signal_generate": [
+      "ffffffff8126d4cc:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_softirq_entry": [
+      "ffffffff81266e2a:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_softirq_exit": [
+      "ffffffff81266dea:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_softirq_raise": [
+      "ffffffff81266daa:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_time_out_leases": [
+      "ffffffff814d52f4:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_timer_cancel": [
+      "ffffffff812ddbac:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_timer_init": [
+      "ffffffff812ddadc:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_timer_start": [
+      "ffffffff812dda94:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_tlb_flush": [
+      "ffffffff81247fe1:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_workqueue_activate_work": [
+      "ffffffff81277d7c:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_workqueue_queue_work": [
+      "ffffffff81277ca9:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_write_msr": [
+      "ffffffff815f43d7:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_writeback_dirty_inode": [
+      "ffffffff814affa2:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_writeback_dirty_inode_enqueue": [
+      "ffffffff814aff5c:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_writeback_dirty_inode_start": [
+      "ffffffff814aff12:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_writeback_lazytime": [
+      "ffffffff814afe7c:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_writeback_mark_inode_dirty": [
+      "ffffffff814afe32:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_writeback_single_inode": [
+      "ffffffff814afcae:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_writeback_single_inode_start": [
+      "ffffffff814afc4e:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_writeback_wake_background": [
+      "ffffffff814afb5c:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_writeback_write_inode": [
+      "ffffffff814afb14:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_writeback_write_inode_start": [
+      "ffffffff814afac4:\tff d0                \tcall   *%rax"
+    ],
+    "__traceiter_x86_fpu_regs_deactivated": [
+      "ffffffff8122effc:\tff d0                \tcall   *%rax"
+    ],
+    "__traverse_mounts": [
+      "ffffffff814877b0:\tff 50 58             \tcall   *0x58(%rax)",
+      "ffffffff8148783d:\tff 50 50             \tcall   *0x50(%rax)"
+    ],
+    "__vfs_getxattr": [
+      "ffffffff814a798f:\t41 ff d2             \tcall   *%r10"
+    ],
+    "__vfs_removexattr": [
+      "ffffffff814a775c:\t41 ff d2             \tcall   *%r10"
+    ],
+    "__vfs_setxattr": [
+      "ffffffff814a738d:\t41 ff d2             \tcall   *%r10"
+    ],
+    "__wait_rcu_gp": [
+      "ffffffff812c1456:\t41 ff 14 ee          \tcall   *(%r14,%rbp,8)"
+    ],
+    "__wake_up_common": [
+      "ffffffff812a532e:\tff 50 f8             \tcall   *-0x8(%rax)"
+    ],
+    "__writeback_single_inode": [
+      "ffffffff814b0b0d:\tff d0                \tcall   *%rax"
+    ],
+    "acpi_device_notify": [
+      "ffffffff81615d69:\t41 ff 57 18          \tcall   *0x18(%r15)",
+      "ffffffff81615d85:\t41 ff 57 20          \tcall   *0x20(%r15)"
+    ],
+    "acpi_device_notify_remove": [
+      "ffffffff81615e7d:\tff d0                \tcall   *%rax"
+    ],
+    "acpi_ds_call_control_method": [
+      "ffffffff81624503:\tff 53 28             \tcall   *0x28(%rbx)"
+    ],
+    "acpi_ds_method_error": [
+      "ffffffff8162410d:\tff 15 ad 6b ea 00    \tcall   *0xea6bad(%rip)        # ffffffff824cacc0 <acpi_gbl_exception_handler>"
+    ],
+    "acpi_ev_address_space_dispatch": [
+      "ffffffff8162a66f:\tff 54 24 10          \tcall   *0x10(%rsp)",
+      "ffffffff8162a87a:\t41 ff d3             \tcall   *%r11",
+      "ffffffff8162a8aa:\t41 ff d3             \tcall   *%r11"
+    ],
+    "acpi_ns_check_return_value": [
+      "ffffffff81637b99:\tff 50 08             \tcall   *0x8(%rax)"
+    ],
+    "acpi_ns_delete_node": [
+      "ffffffff81635d41:\tff d0                \tcall   *%rax"
+    ],
+    "acpi_ns_simple_repair": [
+      "ffffffff816385b4:\t41 ff 55 10          \tcall   *0x10(%r13)"
+    ],
+    "acpi_ps_build_named_op": [
+      "ffffffff8163bb31:\t41 ff 94 24 58 04 00 \tcall   *0x458(%r12)"
+    ],
+    "acpi_ps_complete_final_op": [
+      "ffffffff8163c28d:\tff d0                \tcall   *%rax"
+    ],
+    "acpi_ps_complete_op": [
+      "ffffffff8163c16b:\tff 93 60 04 00 00    \tcall   *0x460(%rbx)"
+    ],
+    "acpi_ps_create_op": [
+      "ffffffff8163bebe:\tff 93 58 04 00 00    \tcall   *0x458(%rbx)"
+    ],
+    "acpi_ps_execute_method": [
+      "ffffffff8163d101:\tff 50 28             \tcall   *0x28(%rax)"
+    ],
+    "acpi_ps_parse_loop": [
+      "ffffffff8163b9b0:\tff d0                \tcall   *%rax"
+    ],
+    "acpi_ut_update_ref_count": [
+      "ffffffff81642808:\tff d0                \tcall   *%rax"
+    ],
+    "acpi_ut_walk_package_tree": [
+      "ffffffff816439bc:\t41 ff d4             \tcall   *%r12",
+      "ffffffff81643a0b:\t41 ff d4             \tcall   *%r12"
+    ],
+    "activate_task": [
+      "ffffffff8128fc11:\tff 10                \tcall   *(%rax)"
+    ],
+    "alloc_inode": [
+      "ffffffff81496a77:\tff d0                \tcall   *%rax",
+      "ffffffff81496abb:\tff d0                \tcall   *%rax",
+      "ffffffff81496ae2:\tff d0                \tcall   *%rax"
+    ],
+    "async_schedule_node_domain": [
+      "ffffffff81288be0:\tff d3                \tcall   *%rbx"
+    ],
+    "audit_log_subj_ctx": [
+      "ffffffff813058e5:\tff 50 08             \tcall   *0x8(%rax)"
+    ],
+    "backing_file_mmap": [
+      "ffffffff814dbb2a:\tff 50 60             \tcall   *0x60(%rax)",
+      "ffffffff814dbb48:\tff d0                \tcall   *%rax"
+    ],
+    "backing_file_read_iter": [
+      "ffffffff814db978:\tff d0                \tcall   *%rax",
+      "ffffffff814db9c1:\tff d0                \tcall   *%rax"
+    ],
+    "backing_file_write_iter": [
+      "ffffffff814db451:\tff d0                \tcall   *%rax",
+      "ffffffff814db482:\t41 ff d4             \tcall   *%r12"
+    ],
+    "bio_endio": [
+      "ffffffff815baf68:\tff d0                \tcall   *%rax"
+    ],
+    "blk_mq_dispatch_list": [
+      "ffffffff815cd9b4:\tff 90 80 00 00 00    \tcall   *0x80(%rax)",
+      "ffffffff815cdbc5:\tff 50 08             \tcall   *0x8(%rax)"
+    ],
+    "blk_mq_dispatch_queue_requests": [
+      "ffffffff815cd784:\tff 50 10             \tcall   *0x10(%rax)",
+      "ffffffff815cd7c1:\tff 50 10             \tcall   *0x10(%rax)"
+    ],
+    "blk_mq_dispatch_rq_list": [
+      "ffffffff815ced29:\tff d1                \tcall   *%rcx",
+      "ffffffff815ced52:\tff d0                \tcall   *%rax",
+      "ffffffff815cef51:\tff 10                \tcall   *(%rax)",
+      "ffffffff815cf046:\tff d0                \tcall   *%rax",
+      "ffffffff815cf0ec:\tff d0                \tcall   *%rax",
+      "ffffffff815cf10b:\tff d1                \tcall   *%rcx"
+    ],
+    "blk_mq_free_request": [
+      "ffffffff815cb9e9:\tff 50 78             \tcall   *0x78(%rax)",
+      "ffffffff815cba24:\tff d0                \tcall   *%rax"
+    ],
+    "blk_mq_get_budget_and_tag": [
+      "ffffffff815cde07:\tff d1                \tcall   *%rcx",
+      "ffffffff815cde28:\tff d0                \tcall   *%rax",
+      "ffffffff815cde51:\tff d0                \tcall   *%rax"
+    ],
+    "blk_mq_insert_request": [
+      "ffffffff815cb5fd:\tff 90 80 00 00 00    \tcall   *0x80(%rax)"
+    ],
+    "blk_queue_exit": [
+      "ffffffff815c0990:\tff 50 08             \tcall   *0x8(%rax)"
+    ],
+    "blk_stat_add": [
+      "ffffffff815d123c:\t41 ff 54 24 40       \tcall   *0x40(%r12)"
+    ],
+    "bpf_flow_dissect": [
+      "ffffffff816b7513:\t41 ff 57 48          \tcall   *0x48(%r15)",
+      "ffffffff816b75cf:\t41 ff 57 48          \tcall   *0x48(%r15)"
+    ],
+    "bpf_kernel_rule_cgroup_under": [
+      "ffffffff813e5d83:\tff 50 08             \tcall   *0x8(%rax)",
+      "ffffffff813e5da5:\tff 50 08             \tcall   *0x8(%rax)",
+      "ffffffff813e5dd1:\tff 50 08             \tcall   *0x8(%rax)"
+    ],
+    "bpf_obj_free_fields": [
+      "ffffffff81355dad:\tff 50 10             \tcall   *0x10(%rax)"
+    ],
+    "bpf_selem_unlink_storage_nolock_misc": [
+      "ffffffff813a560e:\tff d0                \tcall   *%rax",
+      "ffffffff813a5633:\tff 90 20 01 00 00    \tcall   *0x120(%rax)"
+    ],
+    "bt_for_each": [
+      "ffffffff815d084a:\tff 54 24 20          \tcall   *0x20(%rsp)"
+    ],
+    "bus_for_each_drv": [
+      "ffffffff8167a4da:\t41 ff d7             \tcall   *%r15"
+    ],
+    "bus_probe_device": [
+      "ffffffff8167a8b2:\tff d0                \tcall   *%rax"
+    ],
+    "bus_remove_device": [
+      "ffffffff8167a95e:\tff d0                \tcall   *%rax"
+    ],
+    "charge_memcg": [
+      "ffffffff81472fa6:\tff 50 08             \tcall   *0x8(%rax)"
+    ],
+    "compat_vma_mmap": [
+      "ffffffff81428631:\tff 90 08 01 00 00    \tcall   *0x108(%rax)"
+    ],
+    "complete_walk": [
+      "ffffffff81486b89:\tff 50 08             \tcall   *0x8(%rax)"
+    ],
+    "console_flush_all": [
+      "ffffffff812ad976:\t41 ff 54 24 10       \tcall   *0x10(%r12)"
+    ],
+    "console_unblank": [
+      "ffffffff812b08a4:\tff d0                \tcall   *%rax"
+    ],
+    "crash_smp_send_stop": [
+      "ffffffff8126062b:\tff 15 87 42 e4 00    \tcall   *0xe44287(%rip)        # ffffffff820a48b8 <smp_ops+0x18>"
+    ],
+    "css_rstat_flush": [
+      "ffffffff812fe7cf:\tff 50 38             \tcall   *0x38(%rax)"
+    ],
+    "current_objcg_update": [
+      "ffffffff81471866:\tff 50 08             \tcall   *0x8(%rax)"
+    ],
+    "d_same_name": [
+      "ffffffff81493c88:\t41 ff 50 18          \tcall   *0x18(%r8)"
+    ],
+    "d_walk": [
+      "ffffffff814926f2:\t41 ff d6             \tcall   *%r14",
+      "ffffffff81492751:\t41 ff d6             \tcall   *%r14"
+    ],
+    "destroy_inode": [
+      "ffffffff814976f0:\tff d0                \tcall   *%rax"
+    ],
+    "detach_task": [
+      "ffffffff81299eb3:\tff 50 08             \tcall   *0x8(%rax)"
+    ],
+    "dev_hard_start_xmit": [
+      "ffffffff816c6bd0:\tff 51 20             \tcall   *0x20(%rcx)"
+    ],
+    "dev_qdisc_enqueue": [
+      "ffffffff816c6a3f:\tff 16                \tcall   *(%rsi)"
+    ],
+    "dev_queue_xmit_nit": [
+      "ffffffff816c4001:\tff d1                \tcall   *%rcx",
+      "ffffffff816c415c:\t41 ff 57 10          \tcall   *0x10(%r15)"
+    ],
+    "device_add": [
+      "ffffffff816752b7:\tff d0                \tcall   *%rax"
+    ],
+    "device_del": [
+      "ffffffff81673cd4:\tff d0                \tcall   *%rax"
+    ],
+    "device_for_each_child": [
+      "ffffffff8167466f:\t41 ff d6             \tcall   *%r14"
+    ],
+    "device_get_devnode": [
+      "ffffffff81678f4f:\tff d0                \tcall   *%rax",
+      "ffffffff81678f7b:\tff d0                \tcall   *%rax"
+    ],
+    "device_links_flush_sync_list": [
+      "ffffffff816778c0:\tff d0                \tcall   *%rax",
+      "ffffffff816778e9:\tff d0                \tcall   *%rax"
+    ],
+    "device_release_driver_internal": [
+      "ffffffff8167beaa:\tff d0                \tcall   *%rax"
+    ],
+    "device_unbind_cleanup": [
+      "ffffffff8167bbcc:\tff d0                \tcall   *%rax",
+      "ffffffff8167bc06:\tff d0                \tcall   *%rax"
+    ],
+    "do_dentry_open": [
+      "ffffffff81475dc2:\t41 ff d7             \tcall   *%r15"
+    ],
+    "do_iter_readv_writev": [
+      "ffffffff81477c8b:\tff 54 d1 28          \tcall   *0x28(%rcx,%rdx,8)"
+    ],
+    "do_page_mkwrite": [
+      "ffffffff8143fb2e:\tff 50 50             \tcall   *0x50(%rax)"
+    ],
+    "do_sched_yield": [
+      "ffffffff8129aec6:\tff 50 10             \tcall   *0x10(%rax)"
+    ],
+    "do_set_cpus_allowed": [
+      "ffffffff8128d999:\tff 50 68             \tcall   *0x68(%rax)"
+    ],
+    "do_shrink_slab": [
+      "ffffffff81422ead:\tff 13                \tcall   *(%rbx)",
+      "ffffffff81422fd2:\tff 57 08             \tcall   *0x8(%rdi)"
+    ],
+    "do_writepages": [
+      "ffffffff81414efe:\tff d0                \tcall   *%rax"
+    ],
+    "drain_obj_stock": [
+      "ffffffff8146faaa:\tff 50 08             \tcall   *0x8(%rax)",
+      "ffffffff8146fada:\tff 50 08             \tcall   *0x8(%rax)"
+    ],
+    "drain_stock": [
+      "ffffffff8146ff75:\tff 50 08             \tcall   *0x8(%rax)"
+    ],
+    "drop_links": [
+      "ffffffff81486d00:\tff d0                \tcall   *%rax"
+    ],
+    "dst_alloc": [
+      "ffffffff816cd5ca:\tff d0                \tcall   *%rax"
+    ],
+    "dst_dev_put": [
+      "ffffffff816cd422:\tff d0                \tcall   *%rax"
+    ],
+    "ebpfos_rule_resolve": [
+      "ffffffff813e2a12:\t41 ff 56 48          \tcall   *0x48(%r14)",
+      "ffffffff813e2a97:\t41 ff 56 48          \tcall   *0x48(%r14)"
+    ],
+    "event_sched_in": [
+      "ffffffff813f6cb5:\tff 97 88 00 00 00    \tcall   *0x88(%rdi)",
+      "ffffffff813f6e8d:\tff 90 a8 00 00 00    \tcall   *0xa8(%rax)",
+      "ffffffff813f6f20:\tff 97 80 00 00 00    \tcall   *0x80(%rdi)"
+    ],
+    "event_sched_out": [
+      "ffffffff813f7008:\tff 97 88 00 00 00    \tcall   *0x88(%rdi)",
+      "ffffffff813f701c:\tff 90 b0 00 00 00    \tcall   *0xb0(%rax)"
+    ],
+    "evict": [
+      "ffffffff8149750b:\tff d0                \tcall   *%rax"
+    ],
+    "exportfs_decode_fh_raw": [
+      "ffffffff8157033c:\tff d0                \tcall   *%rax",
+      "ffffffff8157040a:\tff d0                \tcall   *%rax",
+      "ffffffff8157042e:\tff d2                \tcall   *%rdx"
+    ],
+    "exportfs_encode_inode_fh": [
+      "ffffffff815701c1:\tff 10                \tcall   *(%rax)"
+    ],
+    "fast_dput": [
+      "ffffffff81492cd2:\tff 50 20             \tcall   *0x20(%rax)"
+    ],
+    "file_update_time_flags": [
+      "ffffffff81496fd4:\tff d0                \tcall   *%rax"
+    ],
+    "filemap_free_folio": [
+      "ffffffff8140d9c4:\tff d0                \tcall   *%rax"
+    ],
+    "find_acceptable_alias": [
+      "ffffffff81570779:\t41 ff d7             \tcall   *%r15",
+      "ffffffff815707dd:\t41 ff d7             \tcall   *%r15"
+    ],
+    "find_inode": [
+      "ffffffff81497d24:\t41 ff d4             \tcall   *%r12"
+    ],
+    "finish_dput": [
+      "ffffffff81492d6a:\tff 50 20             \tcall   *0x20(%rax)"
+    ],
+    "finish_task_switch": [
+      "ffffffff8128dd35:\tff 50 08             \tcall   *0x8(%rax)",
+      "ffffffff8128dd7a:\tff d0                \tcall   *%rax"
+    ],
+    "folio_batch_move_lru": [
+      "ffffffff8141788a:\t41 ff d6             \tcall   *%r14"
+    ],
+    "free_mapping": [
+      "ffffffff813f0b70:\tff d0                \tcall   *%rax"
+    ],
+    "free_percpu": [
+      "ffffffff8142f1c7:\tff 50 08             \tcall   *0x8(%rax)"
+    ],
+    "fsnotify": [
+      "ffffffff814c5b03:\t41 ff d2             \tcall   *%r10"
+    ],
+    "fsnotify_final_mark_destroy": [
+      "ffffffff814c69ed:\tff 50 28             \tcall   *0x28(%rax)"
+    ],
+    "fsnotify_put_group": [
+      "ffffffff814c66a2:\tff d0                \tcall   *%rax",
+      "ffffffff814c6707:\tff 50 08             \tcall   *0x8(%rax)"
+    ],
+    "fw_devlink_create_devlink": [
+      "ffffffff81675f30:\tff d0                \tcall   *%rax",
+      "ffffffff81675fd0:\tff d0                \tcall   *%rax"
+    ],
+    "fw_devlink_parse_fwtree": [
+      "ffffffff81675b94:\tff d0                \tcall   *%rax"
+    ],
+    "fwnode_count_parents": [
+      "ffffffff81682663:\tff d0                \tcall   *%rax"
+    ],
+    "fwnode_full_name_string": [
+      "ffffffff817b38ef:\tff d0                \tcall   *%rax",
+      "ffffffff817b3922:\tff d0                \tcall   *%rax",
+      "ffffffff817b396b:\tff d0                \tcall   *%rax"
+    ],
+    "fwnode_get_next_available_child_node": [
+      "ffffffff81682499:\tff d0                \tcall   *%rax"
+    ],
+    "fwnode_get_next_child_node": [
+      "ffffffff81682411:\tff d0                \tcall   *%rax"
+    ],
+    "fwnode_get_next_parent": [
+      "ffffffff81681f7b:\tff d1                \tcall   *%rcx",
+      "ffffffff81681f9d:\tff d0                \tcall   *%rax"
+    ],
+    "fwnode_get_next_parent_dev": [
+      "ffffffff816762c5:\tff d0                \tcall   *%rax",
+      "ffffffff81676317:\tff d0                \tcall   *%rax"
+    ],
+    "fwnode_get_nth_parent": [
+      "ffffffff816823a5:\tff d1                \tcall   *%rcx"
+    ],
+    "fwnode_is_ancestor_of": [
+      "ffffffff8167601e:\tff d0                \tcall   *%rax",
+      "ffffffff81676057:\tff d0                \tcall   *%rax"
+    ],
+    "fwnode_property_read_int_array": [
+      "ffffffff8168185a:\tff d0                \tcall   *%rax"
+    ],
+    "fwnode_string": [
+      "ffffffff817b35e7:\tff d0                \tcall   *%rax"
+    ],
+    "generation_put": [
+      "ffffffff813e2cc1:\tff 50 08             \tcall   *0x8(%rax)"
+    ],
+    "generic_exec_single": [
+      "ffffffff812f2de5:\tff d3                \tcall   *%rbx"
+    ],
+    "handle_mm_fault": [
+      "ffffffff8143ddcf:\tff 50 40             \tcall   *0x40(%rax)",
+      "ffffffff8143ea85:\tff 50 58             \tcall   *0x58(%rax)"
+    ],
+    "handle_softirqs": [
+      "ffffffff81267392:\tff 55 00             \tcall   *0x0(%rbp)"
+    ],
+    "idr_for_each": [
+      "ffffffff8179ef10:\t41 ff d6             \tcall   *%r14"
+    ],
+    "inode_insert5": [
+      "ffffffff81497bf9:\t41 ff d7             \tcall   *%r15"
+    ],
+    "inode_permission": [
+      "ffffffff8148503a:\tff d0                \tcall   *%rax"
+    ],
+    "internal_create_group": [
+      "ffffffff814fb321:\tff d0                \tcall   *%rax",
+      "ffffffff814fb362:\tff d0                \tcall   *%rax",
+      "ffffffff814fb458:\tff d0                \tcall   *%rax",
+      "ffffffff814fb50d:\tff d0                \tcall   *%rax",
+      "ffffffff814fb52f:\tff d0                \tcall   *%rax"
+    ],
+    "iput": [
+      "ffffffff814971f2:\tff d0                \tcall   *%rax"
+    ],
+    "iterate_dir": [
+      "ffffffff8148fac2:\tff 50 40             \tcall   *0x40(%rax)"
+    ],
+    "kernfs_drain_open_files": [
+      "ffffffff814f8b3f:\tff 50 08             \tcall   *0x8(%rax)"
+    ],
+    "kick_process": [
+      "ffffffff81290e19:\tff 15 a9 3a e1 00    \tcall   *0xe13aa9(%rip)        # ffffffff820a48c8 <smp_ops+0x28>"
+    ],
+    "klist_next": [
+      "ffffffff8179fcb5:\t41 ff d4             \tcall   *%r12"
+    ],
+    "kmsg_dump_desc": [
+      "ffffffff812b0ca9:\t41 ff 56 10          \tcall   *0x10(%r14)"
+    ],
+    "kobject_add_internal": [
+      "ffffffff817a028f:\tff d0                \tcall   *%rax"
+    ],
+    "kobject_namespace": [
+      "ffffffff817a042f:\tff d0                \tcall   *%rax"
+    ],
+    "kobject_put": [
+      "ffffffff8179ffed:\tff d0                \tcall   *%rax"
+    ],
+    "kobject_uevent_env": [
+      "ffffffff817a0f7f:\tff d0                \tcall   *%rax",
+      "ffffffff817a0f95:\tff d0                \tcall   *%rax",
+      "ffffffff817a10b7:\tff d0                \tcall   *%rax"
+    ],
+    "kobject_uevent_net_broadcast": [
+      "ffffffff817a13a8:\tff d0                \tcall   *%rax",
+      "ffffffff817a13f1:\tff d0                \tcall   *%rax",
+      "ffffffff817a1425:\tff d1                \tcall   *%rcx"
+    ],
+    "ktime_get": [
+      "ffffffff812e148c:\tff 17                \tcall   *(%rdi)"
+    ],
+    "ktime_get_mono_fast_ns": [
+      "ffffffff812e0bea:\tff 17                \tcall   *(%rdi)"
+    ],
+    "ktime_get_real_ts64": [
+      "ffffffff812e0e93:\tff 17                \tcall   *(%rdi)"
+    ],
+    "ktime_get_real_ts64_mg": [
+      "ffffffff812e3313:\tff 17                \tcall   *(%rdi)"
+    ],
+    "ktime_get_with_offset": [
+      "ffffffff812e093d:\tff 17                \tcall   *(%rdi)"
+    ],
+    "leases_conflict": [
+      "ffffffff814d683d:\tff d0                \tcall   *%rax"
+    ],
+    "link_path_walk": [
+      "ffffffff814867d0:\tff 50 10             \tcall   *0x10(%rax)"
+    ],
+    "list_sort": [
+      "ffffffff815de482:\tff 54 24 10          \tcall   *0x10(%rsp)",
+      "ffffffff815de52f:\tff 54 24 10          \tcall   *0x10(%rsp)",
+      "ffffffff815de58a:\tff 54 24 10          \tcall   *0x10(%rsp)"
+    ],
+    "locks_release_private": [
+      "ffffffff814d675b:\tff d0                \tcall   *%rax",
+      "ffffffff814d6781:\tff d0                \tcall   *%rax"
+    ],
+    "lookup_dcache": [
+      "ffffffff81489a06:\tff 10                \tcall   *(%rax)"
+    ],
+    "lookup_fast": [
+      "ffffffff81487263:\tff 10                \tcall   *(%rax)",
+      "ffffffff814872f6:\tff 10                \tcall   *(%rax)"
+    ],
+    "lookup_noperm_common": [
+      "ffffffff8148942f:\tff 50 10             \tcall   *0x10(%rax)"
+    ],
+    "lookup_one_qstr_excl": [
+      "ffffffff81489959:\tff 10                \tcall   *(%rax)"
+    ],
+    "mem_cgroup_iter": [
+      "ffffffff81470d52:\tff 50 08             \tcall   *0x8(%rax)",
+      "ffffffff81470dbf:\tff 50 08             \tcall   *0x8(%rax)"
+    ],
+    "mem_cgroup_iter_break": [
+      "ffffffff81470e1f:\tff 50 08             \tcall   *0x8(%rax)"
+    ],
+    "mem_cgroup_scan_tasks": [
+      "ffffffff81470e96:\t41 ff d7             \tcall   *%r15"
+    ],
+    "mem_cgroup_sk_free": [
+      "ffffffff814735a2:\tff 50 08             \tcall   *0x8(%rax)"
+    ],
+    "mmap_action_complete": [
+      "ffffffff8142809a:\tff d0                \tcall   *%rax",
+      "ffffffff814280ba:\tff d0                \tcall   *%rax",
+      "ffffffff8142814c:\tff d0                \tcall   *%rax"
+    ],
+    "move_queued_task": [
+      "ffffffff81290a3f:\tff 50 08             \tcall   *0x8(%rax)"
+    ],
+    "nbcon_emit_next_record": [
+      "ffffffff812b1f4d:\t41 ff 94 c6 80 00 00 \tcall   *0x80(%r14,%rax,8)"
+    ],
+    "nbcon_emit_one": [
+      "ffffffff812b2471:\tff 93 90 00 00 00    \tcall   *0x90(%rbx)",
+      "ffffffff812b24bc:\tff 93 98 00 00 00    \tcall   *0x98(%rbx)"
+    ],
+    "neigh_destroy": [
+      "ffffffff816ce7b8:\tff d0                \tcall   *%rax"
+    ],
+    "neigh_lookup": [
+      "ffffffff816d1b0a:\tff 53 10             \tcall   *0x10(%rbx)",
+      "ffffffff816d1b32:\t41 ff d5             \tcall   *%r13"
+    ],
+    "netdev_core_pick_tx": [
+      "ffffffff816beb73:\tff d0                \tcall   *%rax"
+    ],
+    "netif_skb_features": [
+      "ffffffff816b8e79:\t41 ff d0             \tcall   *%r8"
+    ],
+    "netlink_broadcast_filtered": [
+      "ffffffff817174ad:\tff d0                \tcall   *%rax",
+      "ffffffff8171750b:\tff d0                \tcall   *%rax",
+      "ffffffff817175f6:\tff 93 e8 00 00 00    \tcall   *0xe8(%rbx)"
+    ],
+    "new_slab": [
+      "ffffffff814673aa:\tff d0                \tcall   *%rax",
+      "ffffffff814673f2:\tff d0                \tcall   *%rax"
+    ],
+    "nmi_trigger_cpumask_backtrace": [
+      "ffffffff817abf1f:\tff d3                \tcall   *%rbx"
+    ],
+    "notifier_call_chain": [
+      "ffffffff81286550:\tff d0                \tcall   *%rax"
+    ],
+    "notify_change": [
+      "ffffffff81499f08:\tff d0                \tcall   *%rax"
+    ],
+    "obj_cgroup_charge_pages": [
+      "ffffffff81471b87:\tff 50 08             \tcall   *0x8(%rax)"
+    ],
+    "obj_cgroup_put": [
+      "ffffffff814718c7:\tff 50 08             \tcall   *0x8(%rax)"
+    ],
+    "obj_cgroup_uncharge_pages": [
+      "ffffffff81472244:\tff 50 08             \tcall   *0x8(%rax)"
+    ],
+    "oom_kill_process": [
+      "ffffffff8141118b:\tff 50 08             \tcall   *0x8(%rax)"
+    ],
+    "ovl_change_flags": [
+      "ffffffff8157a038:\tff d0                \tcall   *%rax"
+    ],
+    "ovl_copy_up_file": [
+      "ffffffff8158044d:\tff 50 10             \tcall   *0x10(%rax)"
+    ],
+    "ovl_copy_up_flags": [
+      "ffffffff815800d6:\tff d0                \tcall   *%rax"
+    ],
+    "page_pool_return_netmem": [
+      "ffffffff816febc0:\tff 50 08             \tcall   *0x8(%rax)"
+    ],
+    "perf_adjust_period": [
+      "ffffffff813f349a:\tff 90 c0 00 00 00    \tcall   *0xc0(%rax)"
+    ],
+    "perf_clear_dirty_counters": [
+      "ffffffff8120da4a:\tff d0                \tcall   *%rax",
+      "ffffffff8120da6e:\tff d0                \tcall   *%rax"
+    ],
+    "perf_ctx_disable": [
+      "ffffffff813fc37a:\tff 97 88 00 00 00    \tcall   *0x88(%rdi)"
+    ],
+    "perf_ctx_enable": [
+      "ffffffff813fc41f:\tff 97 80 00 00 00    \tcall   *0x80(%rdi)"
+    ],
+    "perf_ctx_sched_task_cb": [
+      "ffffffff813fc3de:\tff d0                \tcall   *%rax"
+    ],
+    "perf_event_aux_pause": [
+      "ffffffff813f275d:\tff 10                \tcall   *(%rax)"
+    ],
+    "perf_event_sync_stat": [
+      "ffffffff813fc4b9:\tff 90 c8 00 00 00    \tcall   *0xc8(%rax)"
+    ],
+    "perf_event_throttle": [
+      "ffffffff813f3501:\tff 90 c0 00 00 00    \tcall   *0xc0(%rax)"
+    ],
+    "perf_event_update_userpage": [
+      "ffffffff813f724c:\tff 90 e8 00 00 00    \tcall   *0xe8(%rax)"
+    ],
+    "perf_iterate_sb": [
+      "ffffffff813fc7ad:\t41 ff d6             \tcall   *%r14",
+      "ffffffff813fc808:\t41 ff d6             \tcall   *%r14",
+      "ffffffff813fc85b:\t41 ff d6             \tcall   *%r14"
+    ],
+    "perf_log_throttle": [
+      "ffffffff813f354b:\tff 97 f0 03 00 00    \tcall   *0x3f0(%rdi)"
+    ],
+    "perf_pmu_sched_task": [
+      "ffffffff813fc24e:\t41 ff 97 88 00 00 00 \tcall   *0x88(%r15)",
+      "ffffffff813fc25f:\t41 ff 97 f0 00 00 00 \tcall   *0xf0(%r15)",
+      "ffffffff813fc281:\t41 ff 97 80 00 00 00 \tcall   *0x80(%r15)"
+    ],
+    "pfnmap_track": [
+      "ffffffff812515cf:\tff 15 cb 25 83 00    \tcall   *0x8325cb(%rip)        # ffffffff81a83ba0 <x86_platform+0x28>"
+    ],
+    "pick_link": [
+      "ffffffff81487b31:\t41 ff d7             \tcall   *%r15",
+      "ffffffff81487b41:\t41 ff d7             \tcall   *%r15",
+      "ffffffff81487b80:\tff d0                \tcall   *%rax"
+    ],
+    "pick_next_task_fair": [
+      "ffffffff81294a0c:\tff 50 40             \tcall   *0x40(%rax)",
+      "ffffffff81294a21:\tff 50 48             \tcall   *0x48(%rax)"
+    ],
+    "print_event_fields": [
+      "ffffffff8132be5b:\tff d0                \tcall   *%rax"
+    ],
+    "print_hex_fmt": [
+      "ffffffff81326313:\tff 50 10             \tcall   *0x10(%rax)"
+    ],
+    "print_trace_line": [
+      "ffffffff81326139:\tff d0                \tcall   *%rax"
+    ],
+    "put_css_set_locked": [
+      "ffffffff812f7e78:\tff 50 08             \tcall   *0x8(%rax)",
+      "ffffffff812f7f18:\tff 50 08             \tcall   *0x8(%rax)"
+    ],
+    "put_link": [
+      "ffffffff81486edb:\tff d0                \tcall   *%rax"
+    ],
+    "put_prev_set_next_task": [
+      "ffffffff8128db03:\tff 50 40             \tcall   *0x40(%rax)"
+    ],
+    "rb_get_reader_page": [
+      "ffffffff8131be3a:\tff 50 08             \tcall   *0x8(%rax)"
+    ],
+    "reconnect_path": [
+      "ffffffff815705d6:\tff d0                \tcall   *%rax"
+    ],
+    "release_nodes": [
+      "ffffffff8167f811:\t41 ff 57 10          \tcall   *0x10(%r15)",
+      "ffffffff8167f818:\t41 ff 57 18          \tcall   *0x18(%r15)"
+    ],
+    "remove_vma": [
+      "ffffffff81459399:\tff d0                \tcall   *%rax"
+    ],
+    "rhashtable_free_and_destroy": [
+      "ffffffff815e5ef3:\t41 ff d6             \tcall   *%r14",
+      "ffffffff815e5f0b:\t41 ff d6             \tcall   *%r14"
+    ],
+    "rmap_walk_anon": [
+      "ffffffff8144f0f5:\tff d0                \tcall   *%rax",
+      "ffffffff8144f1b0:\tff d0                \tcall   *%rax",
+      "ffffffff8144f1c2:\t41 ff 56 10          \tcall   *0x10(%r14)",
+      "ffffffff8144f1d6:\tff d0                \tcall   *%rax"
+    ],
+    "sched_change_begin": [
+      "ffffffff8128dee0:\tff d0                \tcall   *%rax",
+      "ffffffff8128df3b:\tff d0                \tcall   *%rax",
+      "ffffffff8128df6e:\tff 50 08             \tcall   *0x8(%rax)",
+      "ffffffff8128df8e:\tff 50 40             \tcall   *0x40(%rax)",
+      "ffffffff8128dfb0:\tff d0                \tcall   *%rax"
+    ],
+    "sched_change_end": [
+      "ffffffff8128e02d:\tff d0                \tcall   *%rax",
+      "ffffffff8128e058:\tff 10                \tcall   *(%rax)",
+      "ffffffff8128e070:\tff 50 48             \tcall   *0x48(%rax)",
+      "ffffffff8128e0ad:\tff d0                \tcall   *%rax",
+      "ffffffff8128e0d5:\tff 50 20             \tcall   *0x20(%rax)"
+    ],
+    "select_task_rq": [
+      "ffffffff8128f9a9:\tff 50 50             \tcall   *0x50(%rax)"
+    ],
+    "set_cpus_allowed_force": [
+      "ffffffff8128fec1:\tff 50 68             \tcall   *0x68(%rax)"
+    ],
+    "set_load_weight": [
+      "ffffffff8129135d:\tff d1                \tcall   *%rcx"
+    ],
+    "set_task_cpu": [
+      "ffffffff8128faaf:\tff d0                \tcall   *%rax"
+    ],
+    "shrink_folio_list": [
+      "ffffffff8141ffae:\t41 ff d0             \tcall   *%r8"
+    ],
+    "sk_error_report": [
+      "ffffffff816a1744:\tff 97 88 02 00 00    \tcall   *0x288(%rdi)"
+    ],
+    "sk_filter_trim_cap": [
+      "ffffffff816e2998:\t41 ff 55 48          \tcall   *0x48(%r13)",
+      "ffffffff816e2abf:\t41 ff 55 48          \tcall   *0x48(%r13)"
+    ],
+    "skb_copy_ubufs": [
+      "ffffffff816a5951:\tff 10                \tcall   *(%rax)"
+    ],
+    "skb_do_redirect": [
+      "ffffffff816e593d:\tff d0                \tcall   *%rax",
+      "ffffffff816e5ebb:\tff d0                \tcall   *%rax"
+    ],
+    "skb_mac_gso_segment": [
+      "ffffffff816fae79:\t41 ff d0             \tcall   *%r8"
+    ],
+    "skb_release_data": [
+      "ffffffff816a5305:\tff 10                \tcall   *(%rax)"
+    ],
+    "skb_release_head_state": [
+      "ffffffff816a525c:\tff d0                \tcall   *%rax"
+    ],
+    "skb_set_owner_edemux": [
+      "ffffffff8169d487:\tff d0                \tcall   *%rax"
+    ],
+    "skb_set_owner_w": [
+      "ffffffff8169d3a6:\tff d0                \tcall   *%rax"
+    ],
+    "smp_call_function_many_cond": [
+      "ffffffff812f34fe:\tff 54 24 08          \tcall   *0x8(%rsp)",
+      "ffffffff812f3616:\tff 15 f4 12 db 00    \tcall   *0xdb12f4(%rip)        # ffffffff820a4910 <smp_ops+0x70>",
+      "ffffffff812f3642:\tff 15 c0 12 db 00    \tcall   *0xdb12c0(%rip)        # ffffffff820a4908 <smp_ops+0x68>",
+      "ffffffff812f366b:\t41 ff d0             \tcall   *%r8",
+      "ffffffff812f368e:\t41 ff d4             \tcall   *%r12"
+    ],
+    "sock_queue_err_skb": [
+      "ffffffff816a3c37:\tff d1                \tcall   *%rcx"
+    ],
+    "splice_direct_to_actor": [
+      "ffffffff814b447d:\tff 54 24 28          \tcall   *0x28(%rsp)",
+      "ffffffff814b44fa:\tff 51 08             \tcall   *0x8(%rcx)",
+      "ffffffff814b4569:\tff d0                \tcall   *%rax"
+    ],
+    "sync_lazytime": [
+      "ffffffff814b0eb7:\tff 90 90 00 00 00    \tcall   *0x90(%rax)"
+    ],
+    "sysfs_create_dir_ns": [
+      "ffffffff814faca6:\tff d0                \tcall   *%rax"
+    ],
+    "sysfs_create_file_ns": [
+      "ffffffff814fa1b5:\tff d0                \tcall   *%rax"
+    ],
+    "time_out_leases": [
+      "ffffffff814d79cf:\tff d0                \tcall   *%rax"
+    ],
+    "touch_atime": [
+      "ffffffff8149632e:\tff d0                \tcall   *%rax"
+    ],
+    "trace_init_iter": [
+      "ffffffff81328cc2:\tff d0                \tcall   *%rax"
+    ],
+    "truncate_cleanup_folio": [
+      "ffffffff8141960b:\tff d0                \tcall   *%rax"
+    ],
+    "truncate_inode_partial_folio": [
+      "ffffffff8141977b:\tff d0                \tcall   *%rax"
+    ],
+    "try_to_wake_up": [
+      "ffffffff8128f49c:\tff 10                \tcall   *(%rax)"
+    ],
+    "ttwu_do_activate": [
+      "ffffffff8128fbad:\tff d0                \tcall   *%rax"
+    ],
+    "uncharge_batch": [
+      "ffffffff8147332f:\tff 50 08             \tcall   *0x8(%rax)"
+    ],
+    "uncharge_folio": [
+      "ffffffff81473259:\tff 50 08             \tcall   *0x8(%rax)"
+    ],
+    "vfs_clone_file_range": [
+      "ffffffff814bc97f:\tff 90 e8 00 00 00    \tcall   *0xe8(%rax)"
+    ],
+    "vfs_create": [
+      "ffffffff814890b1:\tff 50 28             \tcall   *0x28(%rax)"
+    ],
+    "vfs_fileattr_set": [
+      "ffffffff814bee1b:\tff 90 b8 00 00 00    \tcall   *0xb8(%rax)"
+    ],
+    "vfs_getattr_nosec": [
+      "ffffffff8147efd9:\tff d0                \tcall   *%rax"
+    ],
+    "vfs_iocb_iter_read": [
+      "ffffffff81478042:\tff 50 28             \tcall   *0x28(%rax)"
+    ],
+    "vfs_iocb_iter_write": [
+      "ffffffff81477e8e:\tff 50 30             \tcall   *0x30(%rax)"
+    ],
+    "vfs_link": [
+      "ffffffff81488e55:\tff 50 30             \tcall   *0x30(%rax)"
+    ],
+    "vfs_mkdir": [
+      "ffffffff81488b9c:\tff 50 48             \tcall   *0x48(%rax)"
+    ],
+    "vfs_mknod": [
+      "ffffffff81488993:\tff 50 58             \tcall   *0x58(%rax)"
+    ],
+    "vfs_rename": [
+      "ffffffff81485bb8:\tff 50 60             \tcall   *0x60(%rax)"
+    ],
+    "vfs_rmdir": [
+      "ffffffff814855f6:\tff 50 50             \tcall   *0x50(%rax)"
+    ],
+    "vfs_symlink": [
+      "ffffffff81485332:\tff 50 40             \tcall   *0x40(%rax)"
+    ],
+    "vfs_tmpfile": [
+      "ffffffff8148a85d:\tff 90 a0 00 00 00    \tcall   *0xa0(%rax)"
+    ],
+    "vfs_unlink": [
+      "ffffffff81484a64:\tff 50 38             \tcall   *0x38(%rax)"
+    ],
+    "visit_groups_merge": [
+      "ffffffff813f676c:\tff d0                \tcall   *%rax",
+      "ffffffff813f69cc:\t41 ff 95 d0 00 00 00 \tcall   *0xd0(%r13)",
+      "ffffffff813f69ff:\tff 97 d8 00 00 00    \tcall   *0xd8(%rdi)",
+      "ffffffff813f6a60:\t41 ff 95 e0 00 00 00 \tcall   *0xe0(%r13)"
+    ],
+    "vpanic": [
+      "ffffffff8120015f:\tff 15 53 47 ea 00    \tcall   *0xea4753(%rip)        # ffffffff820a48b8 <smp_ops+0x18>",
+      "ffffffff8120021d:\tff 15 dd 1d 29 01    \tcall   *0x1291ddd(%rip)        # ffffffff82492000 <panic_blink>",
+      "ffffffff81200290:\tff 15 42 33 88 00    \tcall   *0x883342(%rip)        # ffffffff81a835d8 <machine_ops+0x28>",
+      "ffffffff812002ea:\tff 15 10 1d 29 01    \tcall   *0x1291d10(%rip)        # ffffffff82492000 <panic_blink>"
+    ],
+    "wait_task_inactive": [
+      "ffffffff81291589:\tff 50 08             \tcall   *0x8(%rax)"
+    ],
+    "wakeup_preempt": [
+      "ffffffff8128f82e:\tff 50 20             \tcall   *0x20(%rax)",
+      "ffffffff8128f854:\tff 51 20             \tcall   *0x20(%rcx)"
+    ],
+    "walk_res_desc": [
+      "ffffffff81267dce:\tff 94 24 80 00 00 00 \tcall   *0x80(%rsp)"
+    ],
+    "walk_system_ram_range": [
+      "ffffffff81269405:\tff d3                \tcall   *%rbx"
+    ],
+    "workingset_refault": [
+      "ffffffff814354a2:\tff 50 08             \tcall   *0x8(%rax)"
+    ],
+    "workingset_test_recent": [
+      "ffffffff81435316:\tff 50 08             \tcall   *0x8(%rax)"
+    ],
+    "xas_alloc": [
+      "ffffffff817b5dc3:\tff d0                \tcall   *%rax"
+    ],
+    "xas_create": [
+      "ffffffff817b59da:\tff d0                \tcall   *%rax"
+    ],
+    "xas_free_nodes": [
+      "ffffffff817b5bdf:\tff d0                \tcall   *%rax"
+    ],
+    "xas_store": [
+      "ffffffff817b5644:\tff d0                \tcall   *%rax",
+      "ffffffff817b5735:\tff d0                \tcall   *%rax",
+      "ffffffff817b57a0:\tff d1                \tcall   *%rcx"
+    ]
+  },
+  "indirect_jumps": {
+    "__const_udelay": [
+      "ffffffff817b789c:\tff 25 ae 16 2d 00    \tjmp    *0x2d16ae(%rip)        # ffffffff81a88f50 <delay_fn>"
+    ],
+    "__fsnotify_recalc_mask": [
+      "ffffffff814c6e80:\tff 24 d5 00 8e 99 81 \tjmp    *-0x7e667200(,%rdx,8)"
+    ],
+    "__ioremap_caller": [
+      "ffffffff8124aaa8:\tff 24 cd 98 3a 99 81 \tjmp    *-0x7e66c568(,%rcx,8)"
+    ],
+    "__pmu_ctx_sched_out": [
+      "ffffffff813f74b5:\tff a7 80 00 00 00    \tjmp    *0x80(%rdi)"
+    ],
+    "__rb_erase_color": [
+      "ffffffff817ae529:\tff e0                \tjmp    *%rax"
+    ],
+    "__rb_insert_augmented": [
+      "ffffffff817ae329:\tff e2                \tjmp    *%rdx"
+    ],
+    "__resched_curr": [
+      "ffffffff8128e1cc:\tff 25 f6 66 e1 00    \tjmp    *0xe166f6(%rip)        # ffffffff820a48c8 <smp_ops+0x28>"
+    ],
+    "__skb_flow_dissect": [
+      "ffffffff816b6840:\tff 24 cd 98 cc 99 81 \tjmp    *-0x7e663368(,%rcx,8)",
+      "ffffffff816b6876:\tff 24 c5 60 cc 99 81 \tjmp    *-0x7e6633a0(,%rax,8)"
+    ],
+    "__skb_tstamp_tx": [
+      "ffffffff816a6ba2:\tff 24 cd f0 cb 99 81 \tjmp    *-0x7e663410(,%rcx,8)"
+    ],
+    "__smp_call_single_queue": [
+      "ffffffff812f2fb1:\tff 25 59 19 db 00    \tjmp    *0xdb1959(%rip)        # ffffffff820a4910 <smp_ops+0x70>"
+    ],
+    "acpi_device_notify": [
+      "ffffffff81615dfc:\tff e0                \tjmp    *%rax"
+    ],
+    "acpi_ds_init_callbacks": [
+      "ffffffff81626e17:\tff 24 c5 38 aa 99 81 \tjmp    *-0x7e6655c8(,%rax,8)"
+    ],
+    "acpi_ds_init_object_from_op": [
+      "ffffffff81624dc7:\t42 ff 24 c5 70 a9 99 \tjmp    *-0x7e665690(,%r8,8)"
+    ],
+    "acpi_ex_field_datum_io": [
+      "ffffffff8162e8b3:\tff 24 c5 e8 aa 99 81 \tjmp    *-0x7e665518(,%rax,8)"
+    ],
+    "acpi_ex_read_serial_bus": [
+      "ffffffff81632774:\tff 24 d5 b8 ae 99 81 \tjmp    *-0x7e665148(,%rdx,8)"
+    ],
+    "acpi_ex_resolve_node_to_value": [
+      "ffffffff81631810:\tff 24 c5 e8 ac 99 81 \tjmp    *-0x7e665318(,%rax,8)"
+    ],
+    "acpi_ex_resolve_to_value": [
+      "ffffffff81631ae8:\tff 24 c5 90 ad 99 81 \tjmp    *-0x7e665270(,%rax,8)"
+    ],
+    "acpi_hw_register_read": [
+      "ffffffff816347b5:\tff 24 c5 c8 af 99 81 \tjmp    *-0x7e665038(,%rax,8)"
+    ],
+    "acpi_hw_register_write": [
+      "ffffffff816345c5:\tff 24 c5 90 af 99 81 \tjmp    *-0x7e665070(,%rax,8)"
+    ],
+    "acpi_ns_check_object_type": [
+      "ffffffff81637d21:\tff 24 cd 48 b0 99 81 \tjmp    *-0x7e664fb8(,%rcx,8)"
+    ],
+    "acpi_ns_check_package": [
+      "ffffffff81637e76:\tff 24 c5 68 b0 99 81 \tjmp    *-0x7e664f98(,%rax,8)"
+    ],
+    "acpi_ns_check_package_list": [
+      "ffffffff81638304:\tff 24 c5 d0 b0 99 81 \tjmp    *-0x7e664f30(,%rax,8)"
+    ],
+    "acpi_os_read_iomem": [
+      "ffffffff81611750:\tff 24 d5 b0 a6 99 81 \tjmp    *-0x7e665950(,%rdx,8)"
+    ],
+    "acpi_os_write_memory": [
+      "ffffffff816118d9:\t42 ff 24 fd f0 a6 99 \tjmp    *-0x7e665910(,%r15,8)"
+    ],
+    "acpi_ps_complete_op": [
+      "ffffffff8163bf42:\tff 24 c5 80 b2 99 81 \tjmp    *-0x7e664d80(,%rax,8)"
+    ],
+    "acpi_ps_get_next_arg": [
+      "ffffffff8163ae45:\tff 24 c5 98 b1 99 81 \tjmp    *-0x7e664e68(,%rax,8)",
+      "ffffffff8163af3e:\t42 ff 24 ed 30 b2 99 \tjmp    *-0x7e664dd0(,%r13,8)"
+    ],
+    "acpi_ps_get_next_simple_arg": [
+      "ffffffff8163ad72:\tff 24 d5 10 b1 99 81 \tjmp    *-0x7e664ef0(,%rdx,8)"
+    ],
+    "acpi_ps_next_parse_state": [
+      "ffffffff8163c5b1:\tff 24 c5 c0 b2 99 81 \tjmp    *-0x7e664d40(,%rax,8)"
+    ],
+    "acpi_ut_copy_isimple_to_esimple": [
+      "ffffffff81641a1f:\tff 24 f5 08 b7 99 81 \tjmp    *-0x7e6648f8(,%rsi,8)"
+    ],
+    "acpi_ut_get_simple_object_size": [
+      "ffffffff81644263:\tff 24 cd 18 b9 99 81 \tjmp    *-0x7e6646e8(,%rcx,8)"
+    ],
+    "acpi_ut_update_object_reference": [
+      "ffffffff8164233e:\tff 24 c5 d8 b7 99 81 \tjmp    *-0x7e664828(,%rax,8)"
+    ],
+    "acpi_ut_update_ref_count": [
+      "ffffffff81642624:\tff 24 c5 60 b8 99 81 \tjmp    *-0x7e6647a0(,%rax,8)"
+    ],
+    "acpi_ut_validate_exception": [
+      "ffffffff81642063:\tff 24 c5 b0 b7 99 81 \tjmp    *-0x7e664850(,%rax,8)"
+    ],
+    "audit_comparator": [
+      "ffffffff8130ae87:\tff 24 c5 20 4f 99 81 \tjmp    *-0x7e66b0e0(,%rax,8)"
+    ],
+    "audit_filter": [
+      "ffffffff8130b0a0:\tff 24 cd e0 4f 99 81 \tjmp    *-0x7e66b020(,%rcx,8)"
+    ],
+    "audit_gid_comparator": [
+      "ffffffff8130af19:\tff 24 cd a0 4f 99 81 \tjmp    *-0x7e66b060(,%rcx,8)"
+    ],
+    "audit_uid_comparator": [
+      "ffffffff8130aed9:\tff 24 cd 60 4f 99 81 \tjmp    *-0x7e66b0a0(,%rcx,8)"
+    ],
+    "bio_endio": [
+      "ffffffff815bafe5:\tff e0                \tjmp    *%rax"
+    ],
+    "blk_flush_complete_seq": [
+      "ffffffff815c32a0:\tff 24 d5 20 9b 99 81 \tjmp    *-0x7e6664e0(,%rdx,8)"
+    ],
+    "blk_mq_commit_rqs": [
+      "ffffffff815cddc9:\tff e0                \tjmp    *%rax"
+    ],
+    "blk_mq_hctx_has_pending": [
+      "ffffffff815ca1e3:\tff e0                \tjmp    *%rax"
+    ],
+    "bpf_obj_free_fields": [
+      "ffffffff81355ce7:\tff 24 c5 88 66 99 81 \tjmp    *-0x7e669978(,%rax,8)"
+    ],
+    "bstr_printf": [
+      "ffffffff817b4ed7:\tff 24 c5 38 2d 9a 81 \tjmp    *-0x7e65d2c8(,%rax,8)"
+    ],
+    "cp_data_write": [
+      "ffffffff817a573f:\t42 ff 24 d5 e0 22 9a \tjmp    *-0x7e65dd20(,%r10,8)",
+      "ffffffff817a5882:\t42 ff 24 d5 08 23 9a \tjmp    *-0x7e65dcf8(,%r10,8)",
+      "ffffffff817a5a81:\tff 24 fd b8 22 9a 81 \tjmp    *-0x7e65dd48(,%rdi,8)"
+    ],
+    "d_path": [
+      "ffffffff814b7949:\tff e1                \tjmp    *%rcx"
+    ],
+    "deliver_skb": [
+      "ffffffff816be41e:\tff e0                \tjmp    *%rax"
+    ],
+    "dentry_unlink_inode": [
+      "ffffffff8149227e:\tff e0                \tjmp    *%rax"
+    ],
+    "device_remove": [
+      "ffffffff8167bb1e:\tff e0                \tjmp    *%rax"
+    ],
+    "do_splice_read": [
+      "ffffffff814b3ef1:\tff e0                \tjmp    *%rax"
+    ],
+    "dst_setup": [
+      "ffffffff817a54d6:\t42 ff 24 c5 90 22 9a \tjmp    *-0x7e65dd70(,%r8,8)"
+    ],
+    "escaped_string": [
+      "ffffffff817b2904:\tff 24 d5 98 2c 9a 81 \tjmp    *-0x7e65d368(,%rdx,8)"
+    ],
+    "event_sched_out": [
+      "ffffffff813f70ce:\tff a7 80 00 00 00    \tjmp    *0x80(%rdi)"
+    ],
+    "exportfs_get_name": [
+      "ffffffff8157087d:\tff e0                \tjmp    *%rax"
+    ],
+    "filemap_release_folio": [
+      "ffffffff8140cf79:\tff e0                \tjmp    *%rax"
+    ],
+    "folio_mark_dirty": [
+      "ffffffff81412927:\tff e0                \tjmp    *%rax"
+    ],
+    "fsnotify": [
+      "ffffffff814c563a:\tff 24 c5 28 8d 99 81 \tjmp    *-0x7e6672d8(,%rax,8)"
+    ],
+    "fsnotify_data_inode": [
+      "ffffffff814c5ffa:\tff 24 f5 88 8d 99 81 \tjmp    *-0x7e667278(,%rsi,8)"
+    ],
+    "fsnotify_detach_connector_from_object": [
+      "ffffffff814c6bfa:\tff 24 c5 b8 8d 99 81 \tjmp    *-0x7e667248(,%rax,8)",
+      "ffffffff814c6c4b:\tff 24 c5 d8 8d 99 81 \tjmp    *-0x7e667228(,%rax,8)"
+    ],
+    "fsnotify_free_mark": [
+      "ffffffff814c7343:\tff e0                \tjmp    *%rax"
+    ],
+    "fsnotify_handle_inode_event": [
+      "ffffffff814c5cc9:\t42 ff 24 c5 58 8d 99 \tjmp    *-0x7e6672a8(,%r8,8)",
+      "ffffffff814c5d4a:\t41 ff e3             \tjmp    *%r11"
+    ],
+    "ftrace_dump": [
+      "ffffffff813288fc:\tff 24 c5 20 56 99 81 \tjmp    *-0x7e66a9e0(,%rax,8)"
+    ],
+    "fwnode_get_next_child_node": [
+      "ffffffff81682443:\tff e0                \tjmp    *%rax"
+    ],
+    "fwnode_get_nth_parent": [
+      "ffffffff816823d7:\tff e1                \tjmp    *%rcx"
+    ],
+    "fwnode_property_read_int_array": [
+      "ffffffff816818a2:\t41 ff e1             \tjmp    *%r9"
+    ],
+    "jhash": [
+      "ffffffff8127848e:\tff 24 f5 b8 48 99 81 \tjmp    *-0x7e66b748(,%rsi,8)"
+    ],
+    "klist_node_init": [
+      "ffffffff8179fe48:\tff e0                \tjmp    *%rax"
+    ],
+    "klist_put": [
+      "ffffffff8179fa17:\tff e0                \tjmp    *%rax"
+    ],
+    "kobject_namespace": [
+      "ffffffff817a0443:\tff 60 20             \tjmp    *0x20(%rax)"
+    ],
+    "mas_find": [
+      "ffffffff817abac6:\tff 24 c5 58 29 9a 81 \tjmp    *-0x7e65d6a8(,%rax,8)"
+    ],
+    "mas_find_child": [
+      "ffffffff817a6bbe:\tff 24 fd d0 23 9a 81 \tjmp    *-0x7e65dc30(,%rdi,8)",
+      "ffffffff817a6caa:\tff 24 fd f8 23 9a 81 \tjmp    *-0x7e65dc08(,%rdi,8)"
+    ],
+    "mas_next_node": [
+      "ffffffff817aacb8:\tff 24 fd e8 27 9a 81 \tjmp    *-0x7e65d818(,%rdi,8)",
+      "ffffffff817aad32:\tff 24 cd 10 28 9a 81 \tjmp    *-0x7e65d7f0(,%rcx,8)"
+    ],
+    "mas_next_slot": [
+      "ffffffff817aaaf6:\tff 24 fd c0 27 9a 81 \tjmp    *-0x7e65d840(,%rdi,8)"
+    ],
+    "mas_preallocate": [
+      "ffffffff817ab69e:\t42 ff 24 cd 88 28 9a \tjmp    *-0x7e65d778(,%r9,8)"
+    ],
+    "mas_prev_node": [
+      "ffffffff817aa4ee:\t42 ff 24 cd 58 27 9a \tjmp    *-0x7e65d8a8(,%r9,8)",
+      "ffffffff817aa5b5:\t42 ff 24 cd 30 27 9a \tjmp    *-0x7e65d8d0(,%r9,8)"
+    ],
+    "mas_prev_setup": [
+      "ffffffff817aa0e0:\tff 24 c5 c8 26 9a 81 \tjmp    *-0x7e65d938(,%rax,8)"
+    ],
+    "mas_prev_slot": [
+      "ffffffff817aa2a9:\tff 24 fd 08 27 9a 81 \tjmp    *-0x7e65d8f8(,%rdi,8)"
+    ],
+    "mas_state_walk": [
+      "ffffffff817a81c1:\tff 24 c5 d8 25 9a 81 \tjmp    *-0x7e65da28(,%rax,8)"
+    ],
+    "mas_wmb_replace": [
+      "ffffffff817a6249:\tff 24 f5 30 23 9a 81 \tjmp    *-0x7e65dcd0(,%rsi,8)",
+      "ffffffff817a66d9:\t42 ff 24 f5 58 23 9a \tjmp    *-0x7e65dca8(,%r14,8)"
+    ],
+    "mas_wr_preallocate": [
+      "ffffffff817a2caf:\t42 ff 24 cd b0 20 9a \tjmp    *-0x7e65df50(,%r9,8)"
+    ],
+    "mas_wr_store_entry": [
+      "ffffffff817a2e59:\tff 24 c5 00 21 9a 81 \tjmp    *-0x7e65df00(,%rax,8)",
+      "ffffffff817a34d2:\tff 24 fd 50 21 9a 81 \tjmp    *-0x7e65deb0(,%rdi,8)",
+      "ffffffff817a36fc:\tff 24 f5 78 21 9a 81 \tjmp    *-0x7e65de88(,%rsi,8)",
+      "ffffffff817a3a7f:\tff 24 f5 a0 21 9a 81 \tjmp    *-0x7e65de60(,%rsi,8)",
+      "ffffffff817a43a6:\tff 24 fd 18 22 9a 81 \tjmp    *-0x7e65dde8(,%rdi,8)",
+      "ffffffff817a44e8:\t42 ff 24 c5 c8 21 9a \tjmp    *-0x7e65de38(,%r8,8)",
+      "ffffffff817a45aa:\tff 24 f5 f0 21 9a 81 \tjmp    *-0x7e65de10(,%rsi,8)",
+      "ffffffff817a47a9:\tff 24 f5 40 22 9a 81 \tjmp    *-0x7e65ddc0(,%rsi,8)",
+      "ffffffff817a48d7:\tff 24 cd 68 22 9a 81 \tjmp    *-0x7e65dd98(,%rcx,8)"
+    ],
+    "mas_wr_walk_descend": [
+      "ffffffff817a7570:\tff 24 cd 88 25 9a 81 \tjmp    *-0x7e65da78(,%rcx,8)"
+    ],
+    "may_open": [
+      "ffffffff8148a9cb:\tff 24 c5 60 89 99 81 \tjmp    *-0x7e6676a0(,%rax,8)"
+    ],
+    "mempool_free": [
+      "ffffffff8140eaa1:\tff e0                \tjmp    *%rax"
+    ],
+    "mmap_action_prepare": [
+      "ffffffff81427fbd:\tff 24 c5 b8 86 99 81 \tjmp    *-0x7e667948(,%rax,8)"
+    ],
+    "mt_destroy_walk": [
+      "ffffffff817a6d85:\t42 ff 24 c5 20 24 9a \tjmp    *-0x7e65dbe0(,%r8,8)",
+      "ffffffff817a6e76:\tff 24 c5 48 24 9a 81 \tjmp    *-0x7e65dbb8(,%rax,8)",
+      "ffffffff817a6ef0:\t42 ff 24 c5 70 24 9a \tjmp    *-0x7e65db90(,%r8,8)"
+    ],
+    "mtree_load": [
+      "ffffffff817a7b6c:\tff 24 fd b0 25 9a 81 \tjmp    *-0x7e65da50(,%rdi,8)"
+    ],
+    "node_copy": [
+      "ffffffff817a71ec:\tff 24 d5 38 25 9a 81 \tjmp    *-0x7e65dac8(,%rdx,8)",
+      "ffffffff817a7261:\tff 24 cd 60 25 9a 81 \tjmp    *-0x7e65daa0(,%rcx,8)"
+    ],
+    "ovl_create_real": [
+      "ffffffff8157a7c3:\tff 24 cd 10 96 99 81 \tjmp    *-0x7e6669f0(,%rcx,8)"
+    ],
+    "pcpu_get_vm_areas": [
+      "ffffffff814586a4:\tff 24 cd 30 87 99 81 \tjmp    *-0x7e6678d0(,%rcx,8)"
+    ],
+    "perf_adjust_period": [
+      "ffffffff813f34c9:\tff e0                \tjmp    *%rax"
+    ],
+    "pointer": [
+      "ffffffff817b1ed3:\tff 24 c5 70 2a 9a 81 \tjmp    *-0x7e65d590(,%rax,8)"
+    ],
+    "print_event_fields": [
+      "ffffffff8132bf31:\tff 24 f5 b8 56 99 81 \tjmp    *-0x7e66a948(,%rsi,8)",
+      "ffffffff8132bf43:\tff 24 d5 00 57 99 81 \tjmp    *-0x7e66a900(,%rdx,8)"
+    ],
+    "print_raw_fmt": [
+      "ffffffff81326456:\tff e1                \tjmp    *%rcx"
+    ],
+    "print_trace_fmt": [
+      "ffffffff81326619:\tff e0                \tjmp    *%rax"
+    ],
+    "print_trace_line": [
+      "ffffffff81326230:\tff e0                \tjmp    *%rax"
+    ],
+    "push_data_sib": [
+      "ffffffff817a6807:\t42 ff 24 dd 80 23 9a \tjmp    *-0x7e65dc80(,%r11,8)",
+      "ffffffff817a696a:\t42 ff 24 d5 a8 23 9a \tjmp    *-0x7e65dc58(,%r10,8)"
+    ],
+    "put_prev_set_next_task": [
+      "ffffffff8128db20:\tff e0                \tjmp    *%rax"
+    ],
+    "rb_buffer_peek": [
+      "ffffffff8131c222:\tff 24 f5 20 54 99 81 \tjmp    *-0x7e66abe0(,%rsi,8)"
+    ],
+    "ring_buffer_iter_peek": [
+      "ffffffff8131c7ff:\tff 24 cd 20 55 99 81 \tjmp    *-0x7e66aae0(,%rcx,8)"
+    ],
+    "sched_balance_rq": [
+      "ffffffff81298af7:\tff 24 f5 88 4a 99 81 \tjmp    *-0x7e66b578(,%rsi,8)",
+      "ffffffff81299097:\tff 24 c5 c0 4a 99 81 \tjmp    *-0x7e66b540(,%rax,8)",
+      "ffffffff812992f3:\tff 24 c5 e0 4a 99 81 \tjmp    *-0x7e66b520(,%rax,8)"
+    ],
+    "sched_change_end": [
+      "ffffffff8128e099:\tff e0                \tjmp    *%rax"
+    ],
+    "security_lsmprop_to_secctx": [
+      "ffffffff815906db:\tff e0                \tjmp    *%rax"
+    ],
+    "sx_hashfn": [
+      "ffffffff814a8fca:\tff 24 cd a0 8b 99 81 \tjmp    *-0x7e667460(,%rcx,8)"
+    ],
+    "task_work_add": [
+      "ffffffff812809c7:\tff 24 c5 18 49 99 81 \tjmp    *-0x7e66b6e8(,%rax,8)"
+    ],
+    "trace_print_lat_fmt": [
+      "ffffffff8132b81e:\tff 24 cd 80 56 99 81 \tjmp    *-0x7e66a980(,%rcx,8)"
+    ],
+    "unwind_next_frame": [
+      "ffffffff81247109:\tff 24 cd 08 3a 99 81 \tjmp    *-0x7e66c5f8(,%rcx,8)"
+    ],
+    "va_alloc": [
+      "ffffffff8145592d:\tff 24 c5 10 87 99 81 \tjmp    *-0x7e6678f0(,%rax,8)"
+    ],
+    "vfs_fileattr_get": [
+      "ffffffff814bee8c:\tff e0                \tjmp    *%rax"
+    ],
+    "vfs_fsync_range": [
+      "ffffffff814b6c01:\tff e0                \tjmp    *%rax"
+    ],
+    "vfs_get_link": [
+      "ffffffff81488fec:\tff e0                \tjmp    *%rax"
+    ],
+    "vfs_listxattr": [
+      "ffffffff814a77c4:\tff e0                \tjmp    *%rax"
+    ],
+    "vsnprintf": [
+      "ffffffff817b169c:\tff 24 c5 30 2a 9a 81 \tjmp    *-0x7e65d5d0(,%rax,8)"
+    ]
+  },
+  "static_graph_only": true,
+  "container_execution": "unmeasured",
+  "limits": [
+    "Indirect call and jump targets are not resolved.",
+    "Static reachability does not establish a dynamic execution boundary."
+  ]
+}

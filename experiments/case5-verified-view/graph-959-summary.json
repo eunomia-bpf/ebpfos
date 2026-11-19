@@ -1,0 +1,46 @@
+{
+  "scope": "measurement_graph_diagnostic_on_retained_image",
+  "frozen_image": false,
+  "guest_executed": false,
+  "new_verifier_proofs": null,
+  "records": [
+    {
+      "job": 958,
+      "image": {
+        "path": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+        "bytes": 153152464,
+        "mtime_ns": 1795003113541800699
+      },
+      "reachable": 2425,
+      "symbols": 32980,
+      "leaf_symbols": 12443,
+      "missing_roots": [],
+      "leaf_roots": [
+        "ovl_copy_up"
+      ],
+      "indirect_call_sites": 372,
+      "indirect_jump_sites": 0
+    },
+    {
+      "job": 959,
+      "image": {
+        "path": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+        "bytes": 153152464,
+        "mtime_ns": 1795003113541800699
+      },
+      "reachable": 3200,
+      "symbols": 32980,
+      "leaf_symbols": 7896,
+      "missing_roots": [],
+      "leaf_roots": [],
+      "indirect_call_sites": 584,
+      "indirect_jump_sites": 137
+    }
+  ],
+  "added_nodes": 775,
+  "removed_nodes": 0,
+  "ovl_copy_up_targets": [
+    "ovl_copy_up_flags"
+  ],
+  "measurement_definitions": "unchanged"
+}
