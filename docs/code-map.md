@@ -22,7 +22,7 @@ than a second source of module ownership.
 | Compare bounded Source recipes and their actual object bytes | [compare.py](../experiments/p-compiler/source-speed/compare.py) |
 | Rebuild only affected readers against retained compiler sources | [build_reader.py](../experiments/p-compiler/source-speed/build_reader.py) |
 | Dispatch compiler commands and discover their recipes | [tools/componentizer/driver.py](../tools/componentizer/driver.py) |
-| Locate shared CMake test tools and their adjacent UAPI headers | [tests/toolchain.py](../tests/toolchain.py) |
+| Locate shared CMake test tools, their adjacent UAPI headers and the host-test encoder fallback | [tests/toolchain.py](../tests/toolchain.py) |
 | Prepare retained module-storage fixtures and launch their existing constant-result control with explicit guest config | [prepare.py](../experiments/v-linking/l9/module-storage/prepare.py) |
 | Extract and assemble source-function units; shard requested parallel inventory through the same workers | [tools/componentizer/whole_kernel/batch_units.cpp](../tools/componentizer/whole_kernel/batch_units.cpp) |
 | Lower x86 inline assembly and KOperations | [tools/componentizer/plan/x86_ir_pass.cpp](../tools/componentizer/plan/x86_ir_pass.cpp); [native-sequence hardware comparisons](../tools/componentizer/whole_kernel/native_sequence_kvm.py) reuse the shared fixture with boundary/random input states and report verified/trusted execution separately. |

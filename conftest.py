@@ -26,15 +26,6 @@ os.environ['TMPDIR'] = '/var/tmp'
 resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
 
 
-def pytest_configure(config):
-    if config.getoption('--guest'):
-        return
-    if config.args and all(str(path).split('::', 1)[0].startswith('tools/eval') for path in config.args):
-        return
-    pahole = Path('/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole')
-    os.environ.setdefault('RT_NATIVE_PAHOLE', str(pahole if pahole.exists() else Path('/usr/bin/pahole')))
-
-
 def pytest_addoption(parser):
     parser.addoption('--guest', action='store_true', help='run real KVM tests')
     parser.addoption('--kernel-image', type=Path, help='existing kernel bzImage')

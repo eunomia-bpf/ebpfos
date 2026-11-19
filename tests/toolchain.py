@@ -6,6 +6,12 @@ from tools import toolchain
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def pahole():
+    """Keep the host tests' existing encoder fallback without process state."""
+    candidate = Path('/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole')
+    return candidate if candidate.exists() else Path('/usr/bin/pahole')
+
+
 def kernel_headers(directory, *headers):
     """Expose selected internal headers beside a host harness's UAPI includes.
 

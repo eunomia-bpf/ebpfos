@@ -2,7 +2,6 @@
 from tools import toolchain
 import json
 import csv
-import os
 import re
 from pathlib import Path
 import subprocess
@@ -10,7 +9,8 @@ import sys
 
 import pytest
 
-from tests.toolchain import build
+from tests.toolchain import build, pahole
+from tools.kvm_guest import case_option
 
 
 @pytest.mark.parametrize('failure_code', [7, -9])
@@ -158,7 +158,7 @@ with (out/('functions-'+str(shard)+'.tsv')).open('w') as stream:
 
 
 
-def test_current_stages_compile_the_source_set_with_its_own_native_layout(tmp_path, monkeypatch):
+def test_current_stages_compile_the_source_set_with_its_own_native_layout(request, tmp_path, monkeypatch):
     root = Path(__file__).resolve().parents[2]
     sys.path.insert(0, str(root/'tools/eval/whole_image'))
     import run as runner
@@ -208,7 +208,7 @@ unsigned invalid_source(unsigned x) { return x+9; }
     for output, flags in ((native, []), (ir, ['-emit-llvm'])):
         subprocess.run(['clang-18', '-O2', '-g', '-gdwarf-4', *flags,
                         '-c', source, '-o', output], check=True)
-    subprocess.run([os.environ.get('RT_NATIVE_PAHOLE', 'pahole'), '-J', native], check=True)
+    subprocess.run([case_option(request, '--pahole', default=str(pahole())), '-J', native], check=True)
     output = tmp_path/'compiled'
     subprocess.run([sys.executable, root/'tools/compiler.py', 'whole-kernel', 'compile-source', '--source', ir,
                     '--compiler', compiler, '--native', native, '--output', output],

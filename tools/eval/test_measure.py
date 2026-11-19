@@ -1172,6 +1172,23 @@ class Measurement(unittest.TestCase):
             self.assertEqual(selected.pahole, storage.ROOT/'scripts/pahole-globals.sh')
             self.assertEqual(json.loads((inputs/'selected-values.json').read_text()), [337, 49])
             self.assertNotIn('env', launch.call_args.kwargs)
+            from tools.aot import test_bind_koperations as bindings
+            config = write_case_arguments(root/'binding/guest-config.json',
+                'tools/aot/test_bind_koperations.py',
+                ['--codegen', str(root/'codegen'), '--export-driver', str(root/'exporter'),
+                 '--target-btf', str(root/'target.btf'), '--count-control', 'barrier',
+                 '--prepare-only', '--pahole', str(root/'pahole')])
+            settings = {'--guest-config': config, '--guest-results': root/'binding-output',
+                        '--kernel-image': root/'existing-image'}
+            request = SimpleNamespace(config=SimpleNamespace(getoption=settings.get),
+                node=SimpleNamespace(nodeid='tools/aot/test_bind_koperations.py::test_rebound_operation_exports_and_executes'))
+            with patch.object(bindings, 'emit_calls', side_effect=InterruptedError) as emit, \
+                    patch('tools.kvm_guest.guest', side_effect=AssertionError('unexpected guest')):
+                with self.assertRaises(InterruptedError):
+                    bindings.test_rebound_operation_exports_and_executes(request, root/'calls')
+            self.assertEqual(emit.call_args.args,
+                             (root/'calls', 'guest-root-barrier', root/'target.btf'))
+            self.assertTrue(case_option(request, '--prepare-only', flag=True))
         with tempfile.TemporaryDirectory() as directory:
             p = Path(directory)
             (p/'definitions.tsv').write_text('id\tfunction\n0\tf\n')

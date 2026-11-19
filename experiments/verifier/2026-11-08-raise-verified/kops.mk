@@ -592,15 +592,19 @@ kops-binding-tools:
 	git -C kernel log -1 --oneline
 	$(PYTHON) -m tools.toolchain --target census-unit --target bpf-codegen \
 	  --target units --target abi.so --target subprograms.so --target test-aot-koperation_calls --output $(C)
-kops-binding-preparation-controls: export KOP_BINDING_PREPARE_ONLY=1
+kops-binding-preparation-controls: KOP_BINDING_PREPARE_ONLY=1
 kops-binding-preparation-controls: kops-binding-controls
 kops-binding-controls: $(T)/inputs/native.btf $(if $(KOPS_BINDING_REUSE_DRIVER),,$(T)/inputs/exporter/image_export)
+	$(PYTHON) -c 'import sys; from tools.kvm_guest import write_case_arguments; write_case_arguments(sys.argv[1], "tools/aot/test_bind_koperations.py", sys.argv[2:])' \
+	  $(RAW)/kops-bindings-$(KOPS_RUN)/guest-config.json \
+	  --codegen $(C)/bpf-codegen --export-driver $(IN)/exporter/image_export \
+	  --census-compiler $(C)/census-unit --pahole $(T)/pahole \
+	  $(if $(KOP_BINDING_PREPARE_ONLY),--prepare-only) \
+	  $(if $(KOP_PURE_COUNT_CONTROL),--count-control '$(subst ','"'"',$(KOP_PURE_COUNT_CONTROL))')
 	PYTHONPATH=$(CURDIR) TMPDIR=/var/tmp \
-	  WK_NATIVE_SEQUENCE_CODEGEN=$(C)/bpf-codegen \
-	  KOP_BINDING_EXPORT_DRIVER=$(IN)/exporter/image_export \
-	  KOP_BINDING_CENSUS_UNIT=$(C)/census-unit RT_NATIVE_PAHOLE=$(T)/pahole \
 	  $(PYTHON) -m pytest -q --guest --kernel-image $(IN)/native.bzImage \
 	  --guest-results $(RAW)/kops-bindings-$(KOPS_RUN) \
+	  --guest-config $(RAW)/kops-bindings-$(KOPS_RUN)/guest-config.json \
 	  tools/aot/test_bind_koperations.py::test_rebound_operation_exports_and_executes
 
 $(T)/inputs/workloads/trusted-load: runtime/tests/trusted_load_check.c $(T)/build/tools/bpf/bpftool/libbpf/libbpf.a

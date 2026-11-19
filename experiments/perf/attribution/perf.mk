@@ -169,7 +169,13 @@ perf-koperation-register-traffic: perf-koperation-register-contract
 	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/stackuse.py --units $(T)/units --entries $(T)/inputs/usecases/specialization/specialized/package/entries.json --codegen $(T)/compiler/bpf-codegen --out $(T)/raw/attribution/$(PERF_RUN)/register-pressure --contract-btf $(T)/raw/koperation-register-contract/$(PERF_RUN)/compiler-operation-bindings/declared-register-contract.btf
 perf-koperation-register-contract: $(T)/inputs/exporter/image_export
 	$(PYTHON) -m tools.toolchain bpf-codegen --output $(T)/compiler/bpf-codegen
-	WK_NATIVE_SEQUENCE_CODEGEN=$(T)/compiler/bpf-codegen KOP_BINDING_EXPORT_DRIVER=$(T)/inputs/exporter/image_export KOP_BINDING_CENSUS_UNIT=$(T)/compiler/census-unit RT_NATIVE_PAHOLE=$(T)/pahole PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q --guest --kernel-image=$(T)/inputs/native.bzImage --guest-results=$(T)/raw/koperation-register-contract/$(PERF_RUN) tools/aot/test_bind_koperations.py::test_rebound_operation_exports_and_executes
+	$(PYTHON) -c 'import sys; from tools.kvm_guest import write_case_arguments; write_case_arguments(sys.argv[1], "tools/aot/test_bind_koperations.py", sys.argv[2:])' \
+	  $(T)/raw/koperation-register-contract/$(PERF_RUN)/guest-config.json \
+	  --codegen $(T)/compiler/bpf-codegen --export-driver $(T)/inputs/exporter/image_export \
+	  --census-compiler $(T)/compiler/census-unit --pahole $(T)/pahole \
+	  $(if $(KOP_BINDING_PREPARE_ONLY),--prepare-only) \
+	  $(if $(KOP_PURE_COUNT_CONTROL),--count-control '$(subst ','"'"',$(KOP_PURE_COUNT_CONTROL))')
+	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q --guest --kernel-image=$(T)/inputs/native.bzImage --guest-results=$(T)/raw/koperation-register-contract/$(PERF_RUN) --guest-config=$(T)/raw/koperation-register-contract/$(PERF_RUN)/guest-config.json tools/aot/test_bind_koperations.py::test_rebound_operation_exports_and_executes
 .PHONY: perf-realtime-trace-report
 PERF_TRACE_REPORT_ARMS ?= 00-native 00-aot
 PERF_TRACE_REPORT_NAME ?= latency-context-deadline.json
