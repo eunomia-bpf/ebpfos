@@ -4430,3 +4430,52 @@ stay explicit; old per-run executables remain retained historical inputs.
 The helper target's small recursive parallel make can flatten into ordinary
 prerequisites when the cleaned central job entry propagates -j JOBS. No CORE
 pipeline/toolchain source was changed here.
+
+### Aggregate sample-share rounding correction, November 19
+
+The paired profile reader summed percentages after rounding each symbol to
+two decimals. That loses small contributions and accumulates rounding error.
+`3510f644bb` adds a regression inside the existing host profile node: each arm
+has 100,000 busy samples, including twenty exclusive one-sample symbols, plus
+4,000 idle observations. The correct aggregate is 0.02 percent even though
+each individual row displays zero. Queue 1602 reproduces the old output of
+0.0, failing the new assertion in 1.65 seconds. Its original failure remains.
+
+`f472dadf07` sums raw integer samples before dividing by the existing busy
+denominator and rounding the aggregate once. This fixes both histogram-only
+aggregate fields. Per-symbol rows, existing idle exclusions, caller shares,
+sampling, six measurement definitions and benchmark settings stay unchanged.
+The same existing node passes in queue 1603 in 4.81 seconds, using 24 workers
+and 4 GiB after its independent make dry-run. No new public test is added.
+This node also runs its pre-existing installed-clang memfd userspace build
+and parallel mapped-page fork controls after the regression passes. Those
+are host diagnostics, not another kernel/compiler product or KVM guest.
+
+Queue 1604 runs the existing comparison CLI on retained historical fork8
+histograms and writes a separate corrected report. Its dry command uses
+`--help` for argument discovery only. Independent integer arithmetic agrees:
+
+| Observation in this finite histogram pair | Samples / busy total | Earlier rounded-row sum | Correct aggregate |
+| --- | ---: | ---: | ---: |
+| Symbol observed only in compiled histogram | 170 / 406 | 42.18% | 41.87% |
+| Symbol observed only in Native histogram | 136 / 340 | 39.73% | 40.00% |
+
+All paired row values agree by symbol, the count of 120 symbols observed only
+in the compiled histogram stays, and both arm summaries/timing strings agree.
+The original report is retained. Existing set iteration can reorder tied
+display rows, so this is keyed-value equality rather than a byte-order claim.
+These histograms retain 1,424 Native and 1,600 compiled RIP observations;
+their exact kernel/image configuration, host exposure and caller/image-input
+records remain unrecorded. The correction identifies neither missing kernel
+functions nor isolated compiler overhead, and supplies no new timing ratio
+or final-isolation result. No current image, kernel or guest is accessed.
+
+The config `profile-share-rounding-20261119.json`, existing results ledger
+and `results/test-framework-cleanup-20261119/profile-share-rounding-*` retain
+the failed/passing proof and independent control. Corrected output is under
+`fork8-share-rounding-corrected`, separate from the original input/report.
+Direct host jobs record source references here; a complete runner checkout
+HEAD was not captured or reconstructed. Paper, story, design, old measured
+timings and all original raw stay unchanged. This report arithmetic fix is
+complete; final paired/profile measurements still require the actual complete
+isolation image and its own Native.

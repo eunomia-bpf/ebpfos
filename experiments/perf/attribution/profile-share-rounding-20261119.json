@@ -1,0 +1,36 @@
+{
+  "question": "Does summing individually rounded symbol percentages corrupt the aggregate histogram-only sample share?",
+  "test_source": "3510f644bb",
+  "fix_source": "f472dadf07",
+  "integration_reference": "2c59303fd5",
+  "change": "Sum original integer samples, divide by the existing busy-sample denominator, then round the aggregate once to two decimal places",
+  "unchanged": "Individual rows and their rounding, idle exclusions, caller fractions, sampling, all six measurement definitions, benchmark settings, existing timing/raw reports, compiler/kernel and paper/story/design",
+  "new_public_test_items": 0,
+  "synthetic_case": {"busy_samples_per_arm": 100000, "idle_samples_per_arm": 4000, "histogram_only_symbols_per_arm": 20, "samples_per_only_symbol": 1, "old_percent": 0.0, "expected_percent": 0.02, "fixed_percent": 0.02},
+  "jobs": [
+    {"id": 1602, "trial": "1795109469062850978", "source_reference": "3510f644bb", "result": "1 failed in 1.65 s", "scope": "Intentional old-code reproduction: aggregate 0.0 != 0.02; stops before later existing host binary controls"},
+    {"id": 1603, "trial": "1795109516095151521", "source_reference": "f472dadf07", "result": "1 passed in 4.81 s", "scope": "Same existing host node, including installed clang building a memfd userspace fixture and parallel mapped-page fork controls; no persistent extra product or KVM guest"},
+    {"id": 1604, "trial": "1795109591429485658", "source_reference": "f472dadf07", "result": "retained-data report succeeded", "scope": "Existing compare.py CLI on historical fork8 histograms, separate output directory; no new capture, current input or guest"}
+  ],
+  "test_setup": "make test, one existing node, 24 workers, 4 GiB, independent make -n before each test job",
+  "report_dry_run": "Actual report CLI with --help; argument discovery only, not a claim of make graph validation or data replay",
+  "runner_identity_limit": "Source references identify the changes; direct host jobs did not record complete runner checkout HEADs",
+  "historical_inputs": "results/test-framework-cleanup-20261119/fork8-rederived/{native,aot}",
+  "historical_scope": "1424 Native and 1600 compiled recorded RIPs, exact kernel/image configuration and host/caller/image-input observations unrecorded; no final-isolation or cost-gap claim",
+  "historical_correction": {
+    "native_busy_samples": 340,
+    "compiled_busy_samples": 406,
+    "native_histogram_only_samples": 136,
+    "compiled_histogram_only_samples": 170,
+    "native_histogram_only_percent_before": 39.73,
+    "native_histogram_only_percent_after": 40.0,
+    "compiled_histogram_only_percent_before": 42.18,
+    "compiled_histogram_only_percent_after": 41.87,
+    "compiled_histogram_only_symbol_count": 120,
+    "paired_row_values_equal_by_symbol": true,
+    "arm_summary_and_timing_equal": true
+  },
+  "corrected_report": "results/test-framework-cleanup-20261119/fork8-share-rounding-corrected",
+  "control": "results/test-framework-cleanup-20261119/profile-share-rounding-retained-control.json",
+  "limits": "Only aggregate arithmetic changes. Old report retained. Existing set iteration may reorder tied display rows, so equality is keyed by symbol. Histogram-only observations do not establish absence from another kernel or isolated replacement overhead. No new latency, ratio, causal attribution or kernel execution"
+}
