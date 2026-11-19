@@ -18,7 +18,7 @@
   "live_status": "failed",
   "image_times": {
     "earliest_own_record": "2026-11-19T02:51:18+00:00",
-    "note": "derived from file mtimes; the attempt wrote no image-inputs.json",
+    "note": "Later observations of mutable input paths; the attempt wrote no image-inputs.json. The earliest retained raw mtime is not an attempt-start receipt, and time ordering does not bind these files to the historical read.",
     "files": [
       {
         "path": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
@@ -45,7 +45,7 @@
       "record": "/workspaces/store/trees/edit-loop-native/raw/components/four-scoped-20261118b/images.json",
       "bytes": 6562816,
       "mtime": "2026-11-18T17:15:35+00:00",
-      "note": "written before the attempt began (02:51:18 on 11-19); the file at inputs/aot.bzImage was replaced in place afterwards, so this retained observation, not the path, names the image this attempt read"
+      "note": "Separate component-run observation predating this measurement's earliest retained raw timestamp. That time ordering alone does not establish which image this measurement read; the recorded size and mtime remain evidence for the component run."
     }
   }
 }

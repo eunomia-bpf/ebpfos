@@ -18,7 +18,7 @@
   "live_status": "skipped",
   "image_times": {
     "earliest_own_record": "2026-11-19T05:52:28+00:00",
-    "note": "derived from file mtimes; the attempt wrote no image-inputs.json",
+    "note": "Later observations of mutable input paths; the attempt wrote no image-inputs.json. The earliest retained raw mtime is not an attempt-start receipt, and time ordering does not bind these files to the historical read.",
     "files": [
       {
         "path": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
