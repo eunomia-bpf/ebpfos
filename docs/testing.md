@@ -700,3 +700,7 @@ behavior and oversized-file failure effects. These use temporary data only.
 Queue 1007 passes this existing item in 2.94 seconds on `24ccb501ae`, using
 16 workers and a 4 GiB limit; raw is recorded in `experiments/testclean/results.csv`.
 Execution callbacks are mocked; no build, guest or new collected item is involved.
+The same existing item passes in 2.89 seconds on `719bb42543` (queue 1008)
+after eighteen retained-report binary JSON reads reuse the common decoder.
+Its decoding/error and published-prefix controls remain host evidence;
+they do not execute every report branch or add a collected item.

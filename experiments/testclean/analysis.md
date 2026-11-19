@@ -4794,3 +4794,34 @@ bounded production diff adds 24 lines and removes 21 (net +3); test support
 adds 26 lines. It establishes shared behavior, not a source-size reduction
 or completion of the whole-framework seventy-percent goal. No public test
 node, new fixed check or admission rule was added.
+
+### Retained report binary-JSON readers, November 19
+
+Source `719bb42543` replaces eighteen copies of path read → gzip decode →
+binary JSON decode across ten existing report modules with the existing
+`tools.common.read_packed_json(..., binary=True)`. The callers are checkpoint
+delta, full comparison, headline attribution, object closure, open-image
+watcher, prefix refresh/report, regression-source retention, completed-clock
+retention and terminal-authority count publication. Existing path bootstraps
+precede the new imports in directly invoked reports. The authority module's
+now-unused `json` import is removed.
+
+Binary decoding keeps JSON's UTF-16 support and the original missing-file,
+invalid-gzip and malformed-JSON errors. Selection, completion conditions,
+exception adaptation and all report calculations remain with the callers.
+Text-mode JSON, in-memory archive payloads and first-line command logs retain
+their separate contracts. Measurement definitions and benchmark settings
+are unchanged; the common reader itself was unchanged.
+
+| Control | Setup | Result | Evidence |
+| --- | --- | --- | --- |
+| Existing measurement I/O item, queue 1008 | Source `719bb42543`; 16 workers, 4 GiB; temporary data and mocked execution | 1 passed, 2.89 s | `/workspaces/store/trees/edit-loop-native/raw/steps-kops-retained-json-reads-host-20261119/kops-host-controls.log` |
+
+The existing item covers shared binary/text decoding errors and published
+prefix row-count behavior. This is focused host evidence, not execution of
+every report branch. No new helper API or test item was added. `make -n`
+selected only that host item. Production changes are +28/-24 lines (net +4,
+including imports); this is a bounded call-site consolidation, not a global
+code-size reduction. Historical tables/raw remain intact; unchanged
+extractors were not replayed. Kernel pin `7538567c23`, compiler and images
+stay frozen; builds, new guest runs and new definition proofs are zero.
