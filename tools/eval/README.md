@@ -16,6 +16,14 @@ draft paths, actual guest image paths/versions and fresh/retained stage use.
 Subprocess observations join the same per-check JSONL journal automatically.
 The kernel commit is unrecorded when the input image has no build receipt;
 the current kernel checkout is never substituted for a retained guest's commit.
+Measurement `repository` identifies the command's runner checkout, with an
+explicit `repository_role`; it does not identify the input image's producer.
+Fresh attempts snapshot the recipe's explicit `source_state` record into
+`source_state_observation` in their saved config and report. This is a
+configuration-time source observation, not an image build receipt. Resume
+keeps that attempt's saved observation; legacy attempts remain unrecorded.
+Retained republication copies the original receipt without consulting today's
+checkout or tree source record.
 Accepted cohort references and scoped historical sources are declared in
 `experiments/measure/function-table/config.json`, without verdict values.
 An explicitly cancelled replay has its own lifecycle row; an exit code never

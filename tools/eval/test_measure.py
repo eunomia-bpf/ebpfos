@@ -945,8 +945,18 @@ class Measurement(unittest.TestCase):
             identity = function_table.measurement_identity()
             self.assertEqual(identity['stage_use'], 'fresh')
             self.assertNotIn('input_use', identity)
+            self.assertEqual(identity['repository_role'],
+                             'measurement runner checkout; not image producer')
         finally:
             function_table.ACTIVE.reset(token)
+        with tempfile.TemporaryDirectory() as directory:
+            p = Path(directory)
+            (p/'source-state.json').write_text(json.dumps(dict(repository=dict(commit='unrelated'))))
+            with patch.object(function_table.subprocess, 'run', side_effect=[
+                    type('Result', (), dict(returncode=0, stdout=value))()
+                    for value in ('runner\n', 'draft.py\n')]):
+                self.assertEqual(function_table.git_state(p/'checkout'),
+                                 dict(commit='runner', drafts='draft.py'))
         mismatch = list(measure.definition_rows([dict(id='0', function='f', source_mismatch=True)],
                         dict(f=dict(compiled=True)), [dict(function='f', tier='verified')], {}, booted=True))[0]
         self.assertEqual(mismatch['tier'], 'unknown')
@@ -1324,6 +1334,10 @@ class Measurement(unittest.TestCase):
                     native_image=str(attempt/'native.bzImage'),
                     aot_images=dict(aot=str(attempt/'aot.bzImage'))))
             output, raw = attempt/'2026-11-19.csv', attempt/'raw'
+            source_state = attempt/'source-state.json'
+            source_state.write_text(json.dumps(dict(repository=dict(commit='configured'),
+                                                    kernel=dict(commit='configured-kernel'))))
+            config['source_state'] = str(source_state)
             with patch.object(measure, 'run_step') as stage, \
                     patch.object(measure, 'image_definitions',
                                  return_value=[dict(id='0', function='f')]) as definitions, \
@@ -1334,7 +1348,12 @@ class Measurement(unittest.TestCase):
                 inputs = raw/'image-inputs.json'
                 observed = inputs.read_bytes()
                 self.assertEqual(len(json.loads(observed)), 4)
+                saved_source = json.loads((raw/'config.json').read_text())['source_state_observation']
+                self.assertEqual(saved_source['record']['repository']['commit'], 'configured')
+                source_state.write_text(json.dumps(dict(repository=dict(commit='later-tree'))))
                 self.assertEqual(measure.measure(config, output, raw, resume=True), 0)
+                self.assertEqual(json.loads((output.with_suffix('')/'result.json').read_text())[
+                    'source_state_observation'], saved_source)
                 stage.reset_mock()
                 definitions.reset_mock()
                 report = output.with_suffix('')
@@ -1433,6 +1452,8 @@ class Measurement(unittest.TestCase):
             config = dict(staged=True, measurement_rung='01-minimal',
                           definitions=str(p/'d.tsv'), census=str(p),
                           native_vmlinux=str(p/'native.vmlinux'))
+            (p/'source-state.json').write_text(json.dumps(dict(repository=dict(commit='today'))))
+            config['source_state'] = str(p/'source-state.json')
             (raw/'image-inputs.json').write_text(json.dumps(measure.image_inputs(config)))
             report = p/'measure/rungs/01-minimal/2026-11-19.csv'
             # The gate is what this asserts: with a matching record the attempt
@@ -1443,6 +1464,7 @@ class Measurement(unittest.TestCase):
             measure.measure(config, report, raw, resume=True)
             published = json.loads((report.with_suffix('')/'result.json').read_text())
             self.assertEqual(published['image_inputs'], str(raw/'image-inputs.json'))
+            self.assertIsNone(published['source_state_observation'])
 
     def test_placement_comes_from_the_elf_and_verdicts_from_their_own_record(self):
         """The image carries placement; the tier is a label, never a byte."""

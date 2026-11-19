@@ -33,9 +33,7 @@ def load(path):
 
 
 def git_state(root):
-    frozen = Path(root).parent/'source-state.json'
-    if frozen.exists():
-        return json.loads(frozen.read_text())['repository']
+    """The runner checkout, never a retained image's producer identity."""
     def git(*args):
         result = subprocess.run(['git', '-C', str(root), *args], capture_output=True, text=True)
         return result.stdout.strip() if result.returncode == 0 else 'unrecorded'
@@ -589,6 +587,7 @@ def measurement_identity():
     if state is None:
         return {}
     return dict(repository=state.get('repository', {}),
+                repository_role='measurement runner checkout; not image producer',
                 images=[event for event in state['observations'] if event['kind'] == 'guest'],
                 stage_use='+'.join(sorted({event['input_use'] for event in state['observations']
                                           if 'input_use' in event})) or 'unrecorded')

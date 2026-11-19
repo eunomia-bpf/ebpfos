@@ -727,6 +727,43 @@ def image_inputs(config):
     return observations
 
 
+def image_identity(config, since_ns):
+    """Name the images a retained attempt read, without a digest.
+
+    A rung's record is the only evidence left for a configuration whose image
+    the persistent tree later replaced in place, and a path alone does not tie
+    the numbers to one build (CORE, 2026-11-19). Size and mtime are the same
+    observations `image_inputs` records for the resume gate; here they are
+    written where a reader can see them. A file whose mtime is later than the
+    attempt's own earliest record cannot be what that attempt read, so it is
+    marked as today's file rather than passed off as the measured one.
+    """
+    observed = image_inputs(config)
+    named = []
+    for path, facts in observed.items():
+        if facts is None:
+            named.append(dict(path=path, bytes=None, mtime=None, state='absent now'))
+            continue
+        after = facts['mtime_ns'] > since_ns
+        named.append(dict(path=path, bytes=facts['bytes'],
+                          mtime=datetime.fromtimestamp(facts['mtime_ns']//10**9, timezone.utc)
+                              .isoformat(timespec='seconds'),
+                          state='replaced after this attempt' if after else 'read by this attempt'))
+    return named
+
+
+def attempt_start_ns(raw):
+    """The attempt's earliest own file, which bounds what it could have read."""
+    raw = Path(raw)
+    stamps = []
+    for path in list(raw.rglob('*')):
+        try:
+            stamps.append(path.stat().st_mtime_ns)
+        except OSError:
+            continue
+    return min(stamps) if stamps else None
+
+
 def retain_image_inputs(raw, observed, *, resume=False):
     """Keep a stage cohort tied to its recorded file observations."""
     raw = Path(raw)
@@ -763,6 +800,16 @@ def measure(config, output, raw, *, completed=None, resume=False, live_raw=None)
     # without reaching this execution path, including legacy raw folders.
     if not retain_image_inputs(raw, image_inputs(config), resume=resume):
         return 1
+    from tools.eval.function_table import load
+    if resume:
+        # Only this attempt's saved observation describes its source record.
+        # Today's mutable tree must not fill a legacy attempt's missing field.
+        source_observation = (load(raw/'config.json') or {}).get('source_state_observation')
+    else:
+        source = config.get('source_state')
+        source_observation = dict(path=source, record=load(source) if source else None,
+            scope='configuration-time source record; image producer unestablished')
+    config = dict(config, source_state_observation=source_observation)
     output.parent.mkdir(parents=True, exist_ok=True)
     report = output.with_suffix('')
     report.mkdir(parents=True, exist_ok=True)
@@ -1070,6 +1117,7 @@ def publish_measurement(config, output, raw, rows, status, error, stage, definit
         receipt['image_inputs'] = str(raw/'image-inputs.json')
     from tools.eval.function_table import measurement_identity
     receipt.update(measurement_identity())
+    receipt['source_state_observation'] = config.get('source_state_observation')
     # Running a fresh metadata command does not rebuild its supplied image,
     # compiler census or compiled bodies. Cohort freshness is explicit input
     # metadata; command reuse is recorded separately as stage_use.
