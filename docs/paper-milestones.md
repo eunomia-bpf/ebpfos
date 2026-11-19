@@ -874,10 +874,12 @@ column 4, and the two figures' column 5):
   (`dc08cae9c2`'s gitlink) on 2026-11-13, and its `stages/verification.csv` splits
   11,800 `verified` from 14,187 `trusted` — the shape a verdict count has. That
   attempt then failed its boot (`result.json` stage `boot`, 19:24:41), which is why it
-  is not the row's attempt; it is the configuration's measured verified number. The
-  later census of 11-18 (`verified-census-20261118T211847Z`) states the same picture
-  at 12,367 verified of 31,697 with 8,658 rejected and 10,672 incomplete, and is not
-  published here because it is a diagnostic census, not a measurement stage.
+  is not the row's attempt; it is the configuration's measured verified number. A separating check follows from the same rule: the three `verified-census-*`
+  directories left on disk hold 31,697/31,747/31,750 rows, which is the isolation
+  configuration's definition count, not network's 25,987, and each of their
+  `kernel.config` carries `CONFIG_EBPFOS_PTVIEW=y`, which only isolation sets; so
+  none of them is a network census, and network's only verdict count of its own is the
+  11-13 stage above.
 - **03-filesystems 4 is 11,093, and 10,938 is a different stage.** The build-time
   `stages/verification.csv` summary says 10,938; the attempt's own `2026-11-13.csv`
   (`record=aot`, the after-boot stage) says 11,093, and `runs.csv` publishes 11,093.
