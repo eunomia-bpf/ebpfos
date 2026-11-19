@@ -558,6 +558,7 @@ def test_live_split_sizes_every_piece_under_the_guest_load_ceiling(tmp_path):
     (tree/'inputs/measurement.json').write_text(json.dumps(dict(definitions='d')))
     live_config(tree)
     live = json.loads((tree/'inputs/measurement-live.json').read_text())['live']
+    assert live['function_events_position'] == 3
     split = int(live['command'][live['command'].index('--split')+1])
     assert split == -(-max(sizes.values()) // live_transaction.GUEST_LOAD_CEILING)
     for size in sizes.values():
