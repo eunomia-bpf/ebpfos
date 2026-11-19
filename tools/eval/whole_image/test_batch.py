@@ -66,8 +66,8 @@ class Results(unittest.TestCase):
             summaries[5]['diagnostic'] = True
             summaries[6]['benchmark'] = True
             rows = [dict(function='f', compiled=True, admitted=True, closure_complete=False)]
-            def packed(value):
-                return gzip.compress(json.dumps(value).encode('utf-16'), mtime=0)
+            def packed(value, encoding='utf-16'):
+                return gzip.compress(json.dumps(value).encode(encoding), mtime=0)
             def archive(path, members):
                 with tarfile.open(path, 'w:gz') as target:
                     for name, payload in members:
@@ -95,10 +95,10 @@ class Results(unittest.TestCase):
             self.assertEqual([Path(r['raw']).name for r in previous_reports(root, before)], names[:5])
             # Current saved summary still supersedes the archive of that run.
             live = root/names[0]; live.mkdir()
-            (live/'summary.json.gz').write_bytes(packed(dict(summaries[0], source='live')))
-            (live/'identity.json.gz').write_bytes(packed(identity))
+            (live/'summary.json.gz').write_bytes(packed(dict(summaries[0], source='live'), 'utf-8'))
+            (live/'identity.json.gz').write_bytes(packed(identity, 'utf-8'))
             self.assertEqual(previous_reports(root, before, context)[0]['source'], 'live')
-            (live/'identity.json.gz').write_bytes(packed(dict(input=dict(context, **{'image.bzImage':'other'}))))
+            (live/'identity.json.gz').write_bytes(packed(dict(input=dict(context, **{'image.bzImage':'other'})), 'utf-8'))
             self.assertEqual([Path(r['raw']).name for r in previous_reports(root, before, context)], names[1:3])
             # The same streaming lookup also supports externally bundled history.
             outer = root/'nested'; outer.mkdir()

@@ -543,15 +543,22 @@ def previous_reports(results, before, inputs=None):
     results = Path(results); reports = {}
     for name, archive in history_archives(results):
         if name >= before: continue
-        data = None
+        data, identity_payload = None, None
         for member in archive:
             if member.name == 'summary.json.gz':
                 with gzip.GzipFile(fileobj=archive.extractfile(member)) as stream:
                     data = json.load(stream)
-                if inputs is None or 'comparison_inputs' in data: break
-            elif member.name == 'identity.json.gz' and data is not None:
-                with gzip.GzipFile(fileobj=archive.extractfile(member)) as stream:
-                    data['comparison_inputs'] = comparison_inputs(json.load(stream))
+            elif member.name == 'identity.json.gz' and inputs is not None:
+                # Streaming archives cannot seek back to an earlier member.
+                # Keep its compressed bytes, decoding only if the summary
+                # needs them; its own context may make this member irrelevant.
+                identity_payload = archive.extractfile(member).read()
+            if data is None:
+                continue
+            if inputs is None or 'comparison_inputs' in data:
+                break
+            if identity_payload is not None:
+                data['comparison_inputs'] = comparison_inputs(json.loads(gzip.decompress(identity_payload)))
                 break
         # Retention also archives abandoned setup/compilation attempts. They
         # are evidence, but have no completed report to use as a baseline.
