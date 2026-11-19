@@ -1,5 +1,137 @@
 # Q5: steady-state application cost
 
+
+## Retained paired results and no-rebuild closeout, November 19
+
+The November 19 08:28 order closes the isolation restoration and nineteen
+reader requests without execution. No `image`, `export`, `config`, `native`
+or `boot` build, rung switch or isolation rebuild will run. Read-only stat
+finds the minimal compiled artifact at 4,404,224 bytes / mtime_ns
+1795067538965799182 and network Native at 4,146,176 /
+1795072083052131199. Their configuration mismatch prevents a same-rung
+comparison. The minimal label written to tree metadata at 08:24 does not
+identify the network Native build. This closeout uses completed historical
+pairs; earlier descriptions of recovery as queued or pending are historical,
+not an active plan. [The reader plan](frozen-readers-20261119.json) and
+[profile configuration](dynamic-profile-config.json) now record that closure.
+
+**Outcome.** The latest complete isolation process/syscall pairs are job
+1460's pre-freeze, contended measurements below. The latest complete
+standalone application pairs are job 1130's earlier cohort. Neither is a
+clean frozen-commit confirmation. A broad close-to-Native result, a valid
+Native-beating live specialization, an exclusive-host rerun and a
+30,000-sample-per-arm causal profile remain unestablished. No paper number
+or benchmark definition is changed.
+
+### Job 1460: fixed-work pairs on the November 18 image
+
+Actual pipeline source is `0a4651c72c`, kernel checkout `4e83a3af00`,
+with the retained isolation Native base and refreshed compiled image.
+It predates the frozen `a9fb3c7c94` / `7538567c23` pair. All forty arm
+`inputs.json` files were read in parallel for this closeout: all record
+Native 5,018,624 bytes / mtime_ns 1794919156527520609 and compiled
+6,554,624 / 1794958855916906664. The same two artifact observations are
+constant across the twenty fork and twenty syscall arms. They are not the
+current network/minimal artifacts, or job 1495's frozen image.
+
+The unchanged benchmark uses ten alternating fork pairs (300,000
+fork/exit/wait iterations per arm) and ten alternating syscall/application
+cycles, four vCPUs individually pinned to host CPUs 0–3. These are complete
+operation costs, not isolated compiled-function timings. The ratios below
+are medians of within-pair costs; they are not ratios of population medians.
+
+| Workload | Pairs | Median compiled/Native cost | Full paired range |
+| --- | ---: | ---: | ---: |
+| fork | 10 | 1.168875 | 0.974283–1.281089 |
+| exec | 10 | 1.063190 | 0.713731–1.254835 |
+| initialized 64 KiB pread | 10 | 1.016793 | 0.694356–1.069844 |
+| key-value | 10 | 1.052533 | 0.650875–1.506809 |
+| getpid | 10 | 1.035709 | 1.024501–1.257292 |
+| mmap | 10 | 0.944030 | 0.923653–1.105683 |
+| write | 10 | 1.059732 | 0.571716–2.034386 |
+| pipe | 10 | 1.048700 | 0.516813–1.269864 |
+| socket | 10 | 1.192717 | 1.051513–1.739767 |
+| file-write | 10 | 1.137494 | 1.084864–1.211660 |
+| file-stat | 10 | 1.267062 | 1.229009–1.371577 |
+| file-fault | 10 | 1.035106 | 0.407613–3.012183 |
+
+The original [fork rows](fork-pairs-20261118-full-compiler.csv),
+[syscall rows](syscall-pairs-20261118-full-compiler.csv),
+[syscall summary](syscall-summary-20261118-full-compiler.csv) and
+[paired ratios](paired-ratios.csv) retain all reversals and outliers. Fork's
+Native arm costs span 198.933333–269.600000 us and compiled costs
+243.600000–298.800000 us; their arm medians are 232.883333 and
+272.183333 us. These figures describe this raw cohort only. For example,
+exec's median paired cost is 1.063190 while its ratio of arm medians is
+0.996398; changing between those statistics would change the claim.
+
+All forty [host records](paired-contention-20261118-full-compiler.csv)
+retain zero guest steal but show scheduling contention, including visible
+CONFIGS job 1466. Fork host-load maxima range 9.11–13.22 Native and
+9.20–13.20 compiled; summed four-vCPU runnable-wait medians are
+47.298370 and 54.278056 seconds. Syscall load maxima range 8.95–10.81
+and 9.26–10.50; wait medians are 2.381551 and 2.527428 seconds. Those
+waits cover their recorded readable thread spans, not one elapsed workload
+interval. They cannot be subtracted to manufacture uncontended costs.
+Fixed placement, alternating order and zero steal do not prove equal
+host exposure; namespace visibility can hide other activity. No pair is
+excluded and no compiler change is causally credited from these ratios.
+
+Using these paired medians, an optimization beginning at the same whole
+compiled path must save more than `1 - 1 / C`: 14.447641% for fork,
+5.943409% for exec, 4.991104% for key-value and 1.651562% for initialized
+pread. These are the observed cohort's required savings, not measured
+specialization gains, confidence bounds or thresholds transferable to a
+sparse live file-method deployment. The old 1.048 use-case result and
+read-path headroom analysis retain their own versions and denominators.
+
+### Job 1130: earlier standalone application pairs
+
+This isolation cohort uses kernel `8630c440b1`, reader `037917dc40`, and
+producer 1125. Each of twenty arms records Native 5,014,528 bytes /
+1794811815907201255 or compiled 6,566,912 / 1794817713816019509.
+The unchanged application settings below use four individually pinned
+vCPUs, 2 GiB, tmpfs and ten alternating pairs. Throughput cost is
+Native/compiled, so a value above one is slower on compiled.
+
+| Application metric | Median cost | Full paired range |
+| --- | ---: | ---: |
+| nginx requests/s | 1.130637 | 1.116313–1.158279 |
+| Redis SET requests/s | 1.099860 | 1.064337–1.199893 |
+| Redis GET requests/s | 1.094718 | 0.999871–1.138269 |
+| SQLite updates/s | 1.018964 | 1.012387–1.066641 |
+
+The [application extract](applications-symbol-load-results.csv) retains all
+seventy metric rows, including tail metrics. nginx reports zero request
+errors, Redis parsing succeeds and four SQLite integrity checks return
+“ok” per arm. Empty default Redis/SQLite error fields are not independent
+per-request error counts. This cohort lacks the later per-arm host observer
+and does not establish exclusive host CPUs. It is a SQLite comparison,
+not PostgreSQL, and is separate from case study 4's unpaired concurrent
+nginx/Redis/PostgreSQL correctness windows. The image and host conditions
+differ from later cohorts, so their numerical changes cannot isolate a
+compiler repair.
+
+### Profile evidence and final limits
+
+The planned long frozen-isolation profiles and mapping-size comparison did
+not run. Jobs 1543–1545 are host-only controls. Calibration guests
+1546–1549 booted the minimal compiled image (4,404,224 bytes /
+1795067538965799182), despite `RUNG=04-isolation` in their requests.
+They contain only 68, 68, 96 and 84 instruction observations, respectively;
+these are observer qualification, not long isolation profiles or new paired
+performance. Earlier short fork/read profiles retain their own image scope
+and small samples. A sampled symbol/caller fraction cannot be scaled by an
+unmatched scheduler-runtime window into per-call overhead, and static
+instruction differences do not explain the measured wall gap.
+
+No top-three dynamic hotspot ranking or fix is asserted without that data.
+The frozen compiler/kernel remain unchanged. Original job 1495 metadata is
+historical; no restoration, full-symbol equality verdict or clean-commit
+ratio exists here. The current mixed images are retained in place. All raw
+runs, failures and missing observations remain available for this writeup;
+there is no planned rebuild to complete its missing measurements.
+
 The question is the compiled isolation image's cost against its own Native base.
 This is a supporting measurement for M5. The latest completed application
 cohort, on November 16, has ten individually pinned pairs with zero reported nginx request errors, successful
