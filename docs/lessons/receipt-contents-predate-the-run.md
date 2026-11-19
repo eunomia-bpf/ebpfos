@@ -20,6 +20,11 @@ recovers only the missing field, using only the identity fields it needs.
 The direct-directory and tar variants pass all four missing-key combinations;
 unrecoverable records remain unknown. Existing summary values and selection
 filters are retained, with no new measurement or kernel verdict.
+The first recovery repair read identity data even for a summary already
+known to have a different source. A newer irrelevant record could therefore
+block an older matching one. Source matching now precedes image-context
+recovery; a recovered different or unrecorded source also needs no image
+decoding. Six directory/tar candidate-skipping cases retain that boundary.
 
 A durable path is not evidence that its *content* describes the run you are
 citing it for. On 2026-11-14 the composition analysis reported

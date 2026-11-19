@@ -23,3 +23,4 @@ utc,check,result,evidence
 2026-11-19T12:14:13.423656+00:00,retained_observer_decode_comparison,all records equal in 4 original streams; no new samples,results/test-framework-cleanup-20261119/report-streams-retained.json
 2026-11-19T12:54:00.035106+00:00,archive_metadata_order,2 host items passed; no new collected item; no guest,results/test-framework-cleanup-20261119/history-order-fixed.xml
 2026-11-19T13:13:31.106681+00:00,independent_history_context_fields,2 host items passed; eight transport/schema combinations; no new item or guest,results/test-framework-cleanup-20261119/history-context-fixed.xml
+2026-11-19T13:21:52.464451+00:00,history_source_match_before_image_recovery,2 host items passed; original regression retained; no kernel execution,results/test-framework-cleanup-20261119/history-candidate-fixed.xml

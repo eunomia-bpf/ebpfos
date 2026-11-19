@@ -574,3 +574,21 @@ two-item module passes in 1.58 seconds (`history-context-red.log/xml` and
 `history-context-fixed.log/xml` in the same raw directory). These are
 synthetic metadata fixtures, with zero new collected tests, kernel runs or
 measurement definitions. No historical summary or measured value is rewritten.
+
+Candidate-skipping controls then exposed a regression in that first repair:
+a newer summary whose recorded source differed from the query could cause
+an unnecessary read of an unusable identity, blocking an older matching
+summary. `72835c9b4f` reproduces the `BadGzipFile` in 1.64 seconds. The final
+reader (`e001dea792`, rebased as `dce6581544`) applies the original source
+match before recovering image context, and reuses one retained identity
+lookup. It also skips image-field decoding when a recovered source is
+different or unrecorded. Required malformed metadata still reports its
+failure; unused metadata is not decoded.
+
+Six nonmatching-candidate cases, across both directory and tar storage,
+join the eight missing-key cases and the unrecoverable-record control. The
+affected two-item module passes in 1.46 seconds
+(`history-candidate-red.log/xml`, `history-candidate-fixed.log/xml`). The
+first partial-record repair and its regression remain in the record;
+neither earlier focused pass is presented as covering these later cases.
+There is no new public test, compiler/verifier check or kernel execution.

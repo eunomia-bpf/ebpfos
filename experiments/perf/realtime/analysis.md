@@ -32,7 +32,7 @@ no current boot image. The plotting setup and source cohorts are recorded in
 The source CSV fields name the published repository reference tables with
 absolute paths. They are distinct from each `raw` directory's original
 per-arm metrics, configuration and pinning, which the report reads to render.
-Figure, derived-report, comparison and runtime paths use the same explicit
+Within the JSON record, figure, derived-report, comparison and runtime paths use the same explicit
 absolute-path scope. A one-time review resolves all 22 referenced filesystem
 paths and confirms all four PNGs remain byte-identical to their preceding
 commit; the correction changes metadata only.
