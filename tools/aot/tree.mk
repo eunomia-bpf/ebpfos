@@ -54,10 +54,11 @@ IN := $(T)/inputs
 RAW := $(T)/raw
 C := $(T)/compiler
 UNITS := $(MAKE) -f tools/aot/units.mk T=$(T)
-# Retained readers skip the Source producer; mixed image jobs use its normal graph.
+# Helpers beside retained readers do not request Source. Normal image stages do.
 RETAINED_TARGETS := verified-inputs verified-package verified-reload verified-census
+SOURCE_TARGETS := all units export aot boot
 ENTRY_TARGETS = $(if $(filter image,$(MAKECMDGOALS)),$(IMAGE_TARGETS),$(MAKECMDGOALS))
-RETAINED_ONLY = $(and $(strip $(ENTRY_TARGETS)),$(if $(filter-out $(RETAINED_TARGETS),$(ENTRY_TARGETS)),,1))
+RETAINED_ONLY = $(and $(filter $(RETAINED_TARGETS),$(ENTRY_TARGETS)),$(if $(filter $(SOURCE_TARGETS),$(ENTRY_TARGETS)),,1))
 
 ifeq ($(T),)
 $(error set T to the build tree)
