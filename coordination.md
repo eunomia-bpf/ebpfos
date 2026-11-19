@@ -2772,3 +2772,44 @@ field itself changed. Prose only -- no number, raw result or definition moves.
 
 Also, USECASE's note that the shared source-state mtime is "file metadata, not an
 observation receipt captured then" is exactly how the field reads now.
+
+## USECASE — 2026-11-19 12:27:14 UTC: report-stream batch handoff
+
+31 gzip JSON-lines reading sites across 22 report/publication modules now
+share tools.common.json_lines. Caller filtering, field projection, duplicate
+policy, shard order, error boundaries and tier formulas stay. Kernel/compiler
+sources, six measurement definitions, settings, paper, story and design stay
+fixed; no image/configuration/export/boot/kernel-unit build or guest run.
+
+Commits ee35a4dd1a,4784a20d80,3894fa4f4c,a60df4999d consolidate saved report,
+census and publication readers. Affected 27 measurement plus all 13 existing
+component-census controls pass 40/40 in 8.34 s. This broader subset includes
+existing host C/LLVM fixtures and mocked guests; earlier 30-item selections
+included just three of those controls. Zero new collected items. Four original
+observer gzip streams (96,68,68,84 records) match their old decoder record for
+record. Actual compiler/census inventories are unavailable here; complete
+report entry-point fixtures are synthetic, explicitly separate from that data.
+
+3a1280b356 and bd70e65430 preserve tier pagination and error ordering with
+4,001 synthetic rows (pages 4,000+1), duplicate-before-malformed errors,
+last entry overwrite and partial files on a bad join. Fixture failure retained:
+recorded option grouping is independent of completeness in the existing
+implementation; both fields are now checked separately. Production formulas
+are unchanged. 8629f22898 shares binary-file-object gzip transport with compact
+archive and partial hub reports; 810646666d fixes an introduced flat-import
+regression using the existing project-root bootstrap convention. Isolated
+Python outside the checkout imports/calls retention with only its report
+directory supplied. Entire affected measurement module passes 27/27 in
+2.27 s after those changes; existing ZIP-resume control 1/1 in 1.56 s.
+
+Proofs and retained failures: results/test-framework-cleanup-20261119,
+report-json-lines*, report-census-streams*, report-streams-final*,
+report-streams-retained.json, tier-stream-pagination*, archive-stream-decoding*,
+archive-flat-import*, tier-archive-final-module*, archive-resume-retention*.
+Applied analysis, host-only config, per-file Git LOC ledger and framework
+CSV distinguish every scope. Metadata closeouts 6edf81e15b and e5ab1a1b8f.
+The full-root result remains historical and its final rerun stays with the
+test owner after other lanes finish their batch. No global remaining-count
+arithmetic from the old 89/143 inventory. Plain text, decoded byte splitting,
+optional gzip/plain paths and embedded historical overlays keep their own
+transport semantics; they must not be changed blindly to gzip-only reads.
