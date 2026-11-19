@@ -11,7 +11,7 @@ import shutil
 
 import pytest
 from tests.toolchain import libbpf
-from tools.kvm_guest import guest
+from tools.kvm_guest import case_option, guest
 
 ROOT=Path(__file__).resolve().parents[2]
 
@@ -30,11 +30,7 @@ def test_readonly_profile(request,tmp_path,mode):
     _command = run(['cc','-O2','-static',*includes,ROOT/'runtime/measure/owned_scalar_load.c',library,'-lelf','-lz','-lzstd','-o',loader])
     assert _command.returncode == 0, (_command.args, _command.stdout, _command.stderr)
     plugin=output/'producer.so';shutil.copy2(toolchain.path('test-btf_type_pass-plugin'),plugin)
-    files={'loader':loader};baseline=os.environ.get(
-        'BPF_QUALIFIED_PROFILE_BASELINE' if mode=='readonly' else
-        'BPF_NONNULL_PROFILE_BASELINE' if mode=='nonnull' else
-        'BPF_FORWARDED_PROFILE_BASELINE' if mode=='forwarded' else
-        'BPF_MANDATORY_PROFILE_BASELINE' if source_only else 'BPF_READONLY_PROFILE_BASELINE')
+    files={'loader':loader};baseline=case_option(request, '--baseline')
     defines=['-D'+{'forwarded':'FORWARDED_PROFILE','nonnull':'NONNULL_PROFILE','readonly':'READONLY_PROFILE'}[mode]] if mode in ('forwarded','nonnull','readonly') else []
     passes='-passes='+('' if source_only else 'ebpfos-closed-image-nonnull,')+'ebpfos-btf-call-types,verify'
     for case in range(8 if mode=='readonly' else 7 if mode=='nonnull' else 5):

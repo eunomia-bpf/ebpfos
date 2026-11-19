@@ -8,13 +8,13 @@ from pathlib import Path
 
 import pytest
 from tests.toolchain import libbpf
-from tools.kvm_guest import guest
+from tools.kvm_guest import case_option, guest
 from tools.common import run_logged
 
 ROOT=Path(__file__).resolve().parents[2]
 
 @pytest.mark.guest
-def test_required_call(request,tmp_path, *, baseline=None):
+def test_required_call(request,tmp_path, *, baseline=None, extracted=False, explicit=False):
     image=request.config.getoption('--kernel-image');output=request.config.getoption('--guest-results')
     if image is None or output is None:pytest.fail('provide --kernel-image and --guest-results')
     output=output/'required-call';output.mkdir(parents=True,exist_ok=True)
@@ -23,9 +23,9 @@ def test_required_call(request,tmp_path, *, baseline=None):
     loader=tmp_path/'loader';run_logged(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], env=None, commands=commands, record=output / 'build.json', record_output=True, text=True)
     files={'loader':loader};source=output/'source.c';source.write_bytes((ROOT/'runtime/measure/required_call.bpf.c').read_bytes())
     plugin=toolchain.path('test-btf_type_pass-plugin')
-    extracted=os.environ.get('BPF_REQUIRED_EXTRACTED')=='1'
+    extracted=extracted or case_option(request, '--extracted', flag=True)
     splitter=toolchain.path('test-idioms-writer_unit_test') if extracted else None
-    source_flags=['-DEXPLICIT_REQUIRED'] if os.environ.get('BPF_REQUIRED_EXPLICIT')=='1' else []
+    source_flags=['-DEXPLICIT_REQUIRED'] if explicit or case_option(request, '--explicit', flag=True) else []
     arms=[('before',Path(baseline))] if baseline else []
     arms.append(('after',plugin))
     for case in range(4):

@@ -1,7 +1,6 @@
 """Compare the shared constant/dynamic overlap lowering with native memmove."""
 from tools import toolchain
 import gzip
-import os
 from pathlib import Path
 import subprocess
 
@@ -10,14 +9,14 @@ import pytest
 from tests.toolchain import ROOT
 from tools.aot.elf import ELF
 from tools.aot.frames import frames
-from tools.kvm_guest import guest
+from tools.kvm_guest import case_option, guest
 
 
 @pytest.mark.guest
 def test_memory_move(request, tmp_path):
-    compiler = os.environ.get('WK_NATIVE_SEQUENCE_CODEGEN')
-    plugin = os.environ.get('MEMORY_MOVE_PLUGIN')
-    build = os.environ.get('MEMORY_MOVE_KERNEL_BUILD')
+    compiler = case_option(request, '--codegen')
+    plugin = case_option(request, '--plugin')
+    build = case_option(request, '--kernel-build', type=Path)
     if not all((compiler, plugin, build)):
         pytest.skip('set compiler, memory-loop plugin and prepared kernel build')
     build = Path(build)

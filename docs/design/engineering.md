@@ -36,6 +36,9 @@ Environment cleanup, 2026-11-19 (KOPS; coordinator's 09:38 baseline: 227 distinc
 `EBPFOS_*` variables and 422 `os.environ` uses). These are a newer inventory,
 not a replacement for the November 4 observation above. Progress is recorded
 per migrated caller/consumer group; archived historical sources remain intact.
+Each row is scoped to its named callers and selectors; a name may remain at
+another boundary. These scoped removals are not a claim that the whole
+repository's environment cleanup has finished.
 
 | Caller/consumer group | Distinct environment variables before → after | `os.environ` occurrences before → after | Replacement |
 | --- | ---: | ---: | --- |
@@ -53,6 +56,7 @@ per migrated caller/consumer group; archived historical sources remain intact.
 | Component native/source/version/table/cgroup/epoch inputs, modes and host epoch fixture | 9 → 0 (`RT_*`) | 10 → 0 | Shared `--inputs` and `--modes` guest-config options; existing `oracle,objects` defaults retained |
 | Pointer core, side fields, enum/object epochs, object fields/lifetime, layout users and static populations | 13 → 0 (`RT_*`) | 14 → 0 | Shared guest-config inputs and declared mode flags; static populations pass the same config to the existing layout-user control, replacing the environment bridge |
 | Minimal-holder discovery control and its tree recipe | 1 → 0 (`RT_*`) | 1 → 0 | Explicit `--minimal-holders-inputs`; preparation prerequisites, workload and image selection are unchanged |
+| Memory-move and reference-inference tools, required-call controls, profile and state-budget baselines | 14 → 0 (`WK_*`, `MEMORY_*`, `NATIVE_*`, `BPF_*`) | 9 → 0 | Shared tool/input/baseline options; required-declaration and explicit wrappers forward arguments directly to their existing control |
 
 The L8 and L8b extractors and the six measurement definitions are unchanged.
 This migration changes neither the frozen kernel/compiler nor their compiled

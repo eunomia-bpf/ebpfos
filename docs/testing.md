@@ -63,6 +63,11 @@ and static-population entries also use `--inputs`. Pointer controls accept
 accept `--meaning` and `--unchanged`.
 The tree's holder-discovery control passes its prepared directory with
 `--minimal-holders-inputs`.
+Memory-move controls read `--codegen`, `--plugin` and `--kernel-build`;
+reference inference reads `--inputs` and `--tool`. Required-call entries
+accept `--extracted` and `--explicit`, with their wrapper controls passing
+these arguments directly. Profile and state-budget comparisons read
+`--baseline`; node entries retain distinct baseline choices per mode.
 
 
 
