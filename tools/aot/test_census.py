@@ -1849,6 +1849,32 @@ def test_verify_only_census_reruns_only_the_batches_that_lost_their_guest(tmp_pa
         assert cohort['current_manifest_unmapped_definitions']==1
         assert cohort['observed_definitions']==5 and cohort['unmapped_definitions']==0
 
+    # A successful load can have no diagnostic text. Comparing changed rows
+    # still completes, while nonempty diagnostic tails retain their limit.
+    import io
+    comparison = runpy.run_path('experiments/verifier/2026-11-08-raise-verified/census_compare.py')
+    for label, states, diagnostics in (
+        ('old', ['rejected', 'verified', 'rejected'], ['old refusal', ' \n ', 'first\n'+'x'*200]),
+        ('new', ['verified', 'rejected', 'rejected'], ['', 'new refusal', 'last\n'+'y'*200]),
+    ):
+        path = tmp_path/label/'batch-000/objects/verifications.json'
+        path.parent.mkdir(parents=True)
+        path.write_text(json.dumps([
+            dict(object=f'object-{index}.o', function=f'function_{index}',
+                 status=state, diagnostic=diagnostic)
+            for index, (state, diagnostic) in enumerate(zip(states, diagnostics))]))
+    output = io.StringIO()
+    with monkeypatch.context() as captured:
+        captured.setattr(sys, 'stdout', output)
+        assert comparison['main'](['census_compare.py', str(tmp_path/'old'), str(tmp_path/'new')]) == 0
+    text = output.getvalue()
+    assert text.startswith('old verifies 1, new verifies 1\n')
+    assert '     2  mechanism: status changed\n' in text
+    assert '     1  mechanism: same status, diagnostic changed\n' in text
+    assert '--- object-0.o  rejected -> verified\n    old: old refusal\n    new: \n' in text
+    assert '--- object-1.o  verified -> rejected\n    old: \n    new: new refusal\n' in text
+    assert '    old: '+'x'*160+'\n    new: '+'y'*160+'\n' in text
+
 def qualify_type_names(work):
     """Shift only BTF numbering; names and the packaged object stay equal."""
     work.mkdir()
