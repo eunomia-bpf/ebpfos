@@ -36,3 +36,10 @@ that file; never by listing the job directory. This is the same class as the
 [pueue-labels-a-started-job-with-its-dependencys-verdict.md](pueue-labels-a-started-job-with-its-dependencys-verdict.md):
 the queue's bookkeeping looks complete while the job the lane believes is
 running is not the job in the queue.
+
+The command strings above name `wait-and-build.py` and `live-in-window.py`
+because those were the scripts at the time. Both are gone now; the same two
+steps are `tree.mk`'s `rung-build` and `live-in-window` targets over
+`tools/aot/tree.py`, so a `request.json` from today reads `make -f
+tools/aot/tree.mk ... rung-build` / `live-in-window`. The trial request files
+themselves are raw evidence and stay as they were written.
