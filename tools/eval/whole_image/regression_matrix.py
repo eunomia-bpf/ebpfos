@@ -35,16 +35,33 @@ packed = partial(packed_json, mtime=None)
 
 
 def execute(argv,out,label,state):
-    # Use the census's existing live scratch guard and pipe recovery rather
-    # than another unbounded background subprocess implementation.
-    from tools.eval.whole_image import link_census as guarded
-    prior=guarded.STATE;guarded.STATE=state['out']/('process-'+label+'.json')
-    observed=serial(state)
-    try:
-        code=guarded.execute(['env','EBPFOS_LIBBPF_ARCHIVE='+state['libbpf'],*map(str,argv)],out,label,observed)
-    finally:guarded.STATE=prior
-    if observed.get('source_run'):state['source_run']=str(Path(observed['source_run']).resolve())
-    state.update(child_pid=observed.get('child_pid'),scratch_allocated_bytes=observed.get('scratch_allocated_bytes'))
+    # The census module that used to hold this scratch guard was retired in
+    # 30d105c9b8 with its STATE/execute helpers; keep the call contract here so
+    # the matrix does not import a module that no longer exists.
+    from tools.eval.whole_image.scratch_space import ROOT as scratch_root, allocated
+    environment=dict(os.environ,PYTHONPATH=str(ROOT)+(os.pathsep+os.environ['PYTHONPATH']if os.environ.get('PYTHONPATH')else''),TMPDIR=str(scratch_root/'tmp'))
+    if state.get('libbpf'):environment['EBPFOS_LIBBPF_ARCHIVE']=state['libbpf']
+    argv=list(map(str,argv));packed(out/(label+'-command.json.gz'),dict(argv=argv,started_at=time.time()))
+    with gzip.open(out/(label+'.log.gz'),'wb')as log:
+        temporary=scratch_root/'tmp';temporary.mkdir(parents=True,exist_ok=True)
+        child=subprocess.Popen(argv,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,env=environment)
+        state.update(child_pid=child.pid,scratch_allocated_bytes=allocated())
+        packed(state['out']/'state.json.gz',serial(state))
+        # The retired census read the run directory from the child's own
+        # `run <path>;` line; keep that so a source arm still records it.
+        pending=b''
+        for chunk in iter(lambda:child.stdout.read(65536),b''):
+            log.write(chunk);log.flush()
+            lines=(pending+chunk).split(b'\n');pending=lines.pop()
+            for line in lines:
+                if line.startswith(b'run '):
+                    state['source_run']=line.decode().split()[1].rstrip(';')
+                    packed(state['out']/'state.json.gz',serial(state))
+        if pending.startswith(b'run '):state['source_run']=pending.decode().split()[1].rstrip(';')
+        child.stdout.close();code=child.wait()
+        used=allocated()
+    packed(out/(label+'-exit.json.gz'),dict(returncode=code,scratch_allocated_bytes=used))
+    state.update(child_returncode=code,scratch_allocated_bytes=used)
     packed(state['out']/'state.json.gz',serial(state))
     return code
 
