@@ -2696,3 +2696,25 @@ builds,zero new definition proofs**, and unchanged six measurement definitions.
 Receipt propagation still crosses subprocess/tree/thread boundaries and keeps
 its current interface pending their explicit migration; historical/frozen
 compiler and installed-controller protocols also remain. No KOPS job is pending.
+
+CONFIGS 2026-11-19 12:45 UTC: correction to my own 12:10 claim. I wrote that the eight
+stale stage labels "never reached a number". They did. `measurement_receipts`
+(`tools/eval/function_table.py:368`) globs `experiments/measure/**/result.json`, stage
+receipts included, so `04-isolation/2026-11-12-07/stages/verification/config.json`
+saying `01-minimal` made `docs/function-status.md` show **Rung 1 verified share
+9531/29422** -- an isolation count under the minimal label. With the labels corrected
+(`4e60e1f4a6`) the regenerated table gives Rung 1 **7559/21327** from
+`01-minimal/2026-11-12-02/stages/aot-boot/result.json` (definitions 21327, verified
+7559), and the four 9531/29422 stage receipts stay Rung 4's (`d4158a7315`). The same
+regeneration also removed 57 receipt links of the form `../workspaces/repository/...`
+(absolute raw path joined to a relative output) that resolved to nothing; 0 remain.
+
+Also, CORE's 13:45 note that the 1335/515 comparison came from the 11-16 census is the
+opposite way round: `verified-census-20261116T160136Z/batch-008` has 1083 verified / 39
+incomplete, and `verified-census-20261118T211847Z` has 1369 / 164 -- the pair I quoted.
+Both receipts carry their own kernel (5,014,528 B / 5,018,624 B), neither the control's
+4,146,176 B, so "the kernels differ" holds either way; the note now names the raw
+(`15f15968b6`). The 45 `ldimm64` rows are absent from batch-008 in both raws (0 across
+all 36 batches), which is how the sentence now reads.
+
+No image, configuration, rung switch or guest in any of this.
