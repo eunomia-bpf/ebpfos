@@ -601,7 +601,15 @@ Queue1027 passes three host items in 1.84 seconds; retained 1,770-row CSV
 serialization matches all 351,392 published bytes. Its own pre/post previews
 remain byte-identical (3/47/72 lines), before USECASE's entry changes.
 experiments/testclean/census-live-cleanup-20261119.json records that scope;
-the subsequent census-cancellation correction is a separate change.
+The subsequent census-cancellation correction at `b1adb52489` adds five
+production lines, taking that scope to 2,500; existing test support adds 49
+lines, with zero new public items. Its focused control first fails queue1028,
+then passes queues1029/1030 (3.70/5.80 seconds). Normal load commands stay;
+these are controlled host processes, not real guest or signal-handler proof.
+Its later previews include the shared entry change and all return zero;
+their old/new 3/70,47/37,72/70-line outputs intentionally differ. Those
+snapshots precede USECASE's final option-forwarding commit and use a distinct
+dry-run command context; their differences are retained, not equality passes.
 The earlier CMake slice remains 1,737 -> 1,399 live lines. Frozen compiler,
 kernel, measurement definitions and benchmark settings stay unchanged.
 
