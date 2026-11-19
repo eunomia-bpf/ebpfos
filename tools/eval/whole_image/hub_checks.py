@@ -20,7 +20,7 @@ import traceback
 from datetime import datetime, timezone
 
 from tools import toolchain
-from tools.common import file_lock
+from tools.common import file_lock, json_lines
 
 ROOT = Path(__file__).resolve().parents[3]
 HERE = ROOT / 'archive/experiments/wk-whole-kernel'
@@ -427,10 +427,9 @@ def publish(raw, revision, error=None, pending=False):
             for side,value in change.items():writer.writerow(['hub diagnostic change',name,side,value])
     if error:writer.writerow(['incomplete check','','failure',error])
     if error and (raw/'per-function.jsonl.gz').is_file():
-        with gzip.open(raw/'per-function.jsonl.gz','rt') as stream:
-            for row in map(json.loads,stream):
-                for key in ('compiled','own_body_verdict','verification','compiler_stage','compiler_message'):
-                    writer.writerow(['partial measured unit',row['function'],key,row.get(key)])
+        for row in json_lines(raw/'per-function.jsonl.gz'):
+            for key in ('compiled','own_body_verdict','verification','compiler_stage','compiler_message'):
+                writer.writerow(['partial measured unit',row['function'],key,row.get(key)])
     if pending:writer.writerow(['incomplete check','','state','running; no completed measurement'])
     extract.write_text(buffer.getvalue());packed(raw/'key-data.csv.gz',extract.read_bytes())
     summary=(f"Checks {result.get('required_real_units')} required real source units: {result.get('compiled')} emit, {result.get('admitted')} own bodies admit, {result.get('closure_complete')} recorded closures complete. " if result else 'The scoped controller has no completed measurement. ')

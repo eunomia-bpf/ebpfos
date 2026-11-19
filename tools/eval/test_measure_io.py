@@ -234,7 +234,7 @@ class MeasurementIOAssertions:
     def _shared_json_lines_contracts(self):
         from tools.common import json_lines
         from tools.eval.whole_image import (scope_interval, scope_arguments,
-                                            scope_context_inventory, scope_rank)
+                                            scope_context_inventory, scope_rank, retention)
         records = [dict(id='2', function='f', compiled=True, extra='μ'),
                    dict(id='3', function='g', compiled=False)]
         with tempfile.TemporaryDirectory() as directory:
@@ -242,6 +242,14 @@ class MeasurementIOAssertions:
             path = root/'records.jsonl.gz'
             data = ''.join(json.dumps(row)+'\n' for row in records).encode()
             path.write_bytes(gzip.compress(data, mtime=0))
+            buffer = io.BytesIO(path.read_bytes())
+            self.assertEqual(list(json_lines(buffer)), records)
+            self.assertFalse(buffer.closed)
+            compact = retention.comparison_table(path.read_bytes(), ('function', 'compiled'))
+            self.assertEqual(gzip.decompress(compact), b''.join(json.dumps(
+                {key:row[key] for key in ('function', 'compiled')},
+                separators=(',', ':')).encode()+b'\n' for row in records))
+            self.assertEqual(compact[4:8], b'\0'*4)
             self.assertEqual(scope_interval.rows(path), records)
             self.assertEqual(scope_arguments.read_rows(path, []), records)
             self.assertEqual(scope_arguments.read_rows(path, ['function']),

@@ -301,7 +301,7 @@ def read_packed_json(path, *, binary=False):
 
 
 def json_lines(path):
-    """Stream gzip JSON-lines records without changing caller selection policy."""
+    """Stream a gzip path or binary file object, preserving caller selection policy."""
     with gzip.open(path, 'rt') as stream:
         yield from map(json.loads, stream)
 

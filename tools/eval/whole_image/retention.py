@@ -13,6 +13,7 @@ from contextlib import nullcontext
 import sys
 from collections import defaultdict
 from zipfile import ZIP_STORED, ZipFile
+from tools.common import json_lines
 
 
 METADATA = ('summary.json.gz', 'per-function.jsonl.gz', 'auxiliary-functions.jsonl.gz',
@@ -32,11 +33,9 @@ def comparison_table(data, fields=('function', 'compiled', 'admitted', 'closure_
     """Historical delta readers consume names and three verdict flags only."""
     output = io.BytesIO()
     with gzip.GzipFile(fileobj=output, mode='wb', mtime=0) as packed:
-        with gzip.open(io.BytesIO(data), 'rt') as source:
-            for line in source:
-                row = json.loads(line)
-                kept = {name:row[name] for name in fields if name in row}
-                packed.write((json.dumps(kept, separators=(',', ':'))+'\n').encode())
+        for row in json_lines(io.BytesIO(data)):
+            kept = {name:row[name] for name in fields if name in row}
+            packed.write((json.dumps(kept, separators=(',', ':'))+'\n').encode())
     return output.getvalue()
 
 
