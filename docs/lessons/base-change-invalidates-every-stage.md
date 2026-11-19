@@ -89,3 +89,21 @@ appearing inside a job that was asked only for a census or a live run is the tel
 The fix belongs in the `tree.mk` recipes (make `native` a file target, or copy through
 a content check); it is not a verifier or pipeline rule, and the base's bytes did not
 change either way.
+
+## Section extraction can rewrite the input ELF
+
+Network live retry 1619 refused the old boot record after another Native ELF
+mtime change, to `1795129368954836023`, while the Native boot image and both
+compiled image observations still matched. This write coincided with a BTF
+extraction described by CORE; the exact extraction arguments were not retained
+in USECASE's evidence, so that timing alone does not establish its cause.
+
+The [LLVM command guide](https://llvm.org/docs/CommandGuide/llvm-objcopy.html)
+does establish a relevant trap: omitting the output operand makes
+`llvm-objcopy` rewrite its input. `--dump-section` still performs the ordinary
+object copying operations as well as writing the requested section. For
+diagnostic extraction, supply an explicit discarded object output, for example
+`llvm-objcopy-18 --dump-section .BTF=section.raw input.vmlinux /dev/null`.
+This keeps the input ELF available to measurement readers without generating
+another retained image. Equal BTF sections establish section equality; they
+do not establish equality of the complete ELF or compressed boot image.

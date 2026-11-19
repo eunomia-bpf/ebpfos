@@ -43,3 +43,14 @@ Pure republication copies the historical receipt without filling those gaps.
 
 Seen 2026-11-19 (CONFIGS). The same reading applies to `--live-raw`: it joins
 what that raw's arms recorded, with no claim about the current tree.
+
+The network retry commands for jobs 1619 and 1620 exposed a separate invocation
+trap: `measure --resume` and `tools.eval live --resume` resume different layers.
+The former reuses measurement stages; it does not add the latter flag to the
+live subprocess. The submitted commands lacked the inner flag, so their claim
+that completed pieces would be reused was unsupported. Without it,
+`live_transaction.py` does not call `resumable_pieces` or `archive_interrupted`
+before executing a piece into its existing raw path. The existing make argument
+`RESUME_LIVE=1` adds that inner flag through `tree.live_in_window`; use it when
+continuing a transaction on its still-installed image. This is an invocation
+repair using the existing preservation mechanism, not a new resume guard.
