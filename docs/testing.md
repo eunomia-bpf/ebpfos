@@ -710,3 +710,8 @@ byte-for-byte (14 historical rows). Queue 1010 on `a08bfa6b8b` confirms the
 parallel, run-scoped extraction recipe; the host item needs no repeat after
 that recipe-only repair. Raw paths and the initial sequential control are
 retained in `experiments/testclean/results.csv`. No guest or build runs.
+The diagnostic-only follow-up `b9209fed9a` names current Python helper
+keywords instead of retired environment selectors. Queue1011imports and
+collects the19changed files:34guest items in4.58seconds,0executed. Skip
+conditions and dispatch stay unchanged; this adds no argument routing or
+collected item and establishes no helper/guest execution result.

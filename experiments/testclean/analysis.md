@@ -4859,3 +4859,29 @@ performance measurements. Other report branches were not all exercised.
 Measurement definitions, benchmark settings and frozen kernel/compiler/
 image inputs stay unchanged. Guest runs, builds and new definition proofs
 are zero; all original and intermediate raw remain.
+
+### Retired environment instructions in helper diagnostics, November 19
+
+Question: do missing-input messages still direct callers to removed
+environment selectors? `b9209fed9a` corrects23messages across19files to name
+the existing explicit Python arguments (`supplied`, `inputs`, `generator`,
+`candidate`, `check` and the two baseline-image arguments). The function
+signatures and skip conditions are unchanged. These helper entry points
+are not newly connected to `--guest-config`; the messages now describe the
+interfaces they actually accept. No compiler/guest ABI or default changes.
+
+| Observation/control | Before | After | Evidence |
+| --- | --- | --- | --- |
+| Obsolete environment-setting instructions in the changed messages | 23 | 0 | Source `b9209fed9a`, 23 line replacements in19files |
+| Live environment reads removed by this batch | 0 | 0 | Diagnostic strings only; recorded literal-query snapshot unchanged |
+| Focused import/collection, queue1011 | Existing guest items | 34 collected,0executed,4.58s | `/workspaces/store/trees/edit-loop-native/raw/steps-kops-prepared-message-collection-20261119/kops-host-controls.log` |
+
+The committed subset was dry-run first and queued with4GiB and the standard
+16-worker pytest command using `--collect-only --guest`. This proves import
+and collection, not execution of the helpers or their diagnostic branches.
+No public test item, fixed source check or argument-routing API was added.
+No compiler, library, unit, kernel or image was built and no guest ran;
+new definition proofs remain0. Old raw and published rows remain unchanged.
+The earlier CSV serialization cleanup now reuses the extractors' calculations
+with changed serialization code; the JSON record distinguishes that from
+the earlier unchanged-extractor replay rather than keeping a stale claim.

@@ -800,8 +800,32 @@
     "unit": "literal os.environ occurrences; retained legacy child ABI and presence-only test probe are separate from a live-variable census",
     "unchanged_historical_rows_rederived": 14,
     "rederived_revision": "57243342db",
-    "extractor_unchanged_after_that_revision": true,
-    "rederived_raw": "/workspaces/store/trees/edit-loop-native/raw/environment-receipts-20261119"
+    "extractor_unchanged_after_that_revision": false,
+    "extractor_calculations_unchanged_after_that_revision": true,
+    "rederived_raw": "/workspaces/store/trees/edit-loop-native/raw/environment-receipts-20261119",
+    "subsequent_csv_serialization_revision": "ed2d5818e3",
+    "subsequent_recipe_revision": "a08bfa6b8b",
+    "subsequent_byte_equal_historical_rows": 14,
+    "subsequent_rederived_raw": "/workspaces/store/trees/edit-loop-native/raw/retained-csv-observation-csv-parallel-20261119"
   },
-  "latest_validated_code_revision": "b08867c56f"
+  "latest_validated_code_revision": "b08867c56f",
+  "latest_validated_code_revision_scope": "configuration migrations above; subsequent report serialization and diagnostic-only controls are recorded separately",
+  "prepared_input_diagnostics": {
+    "revision": "b9209fed9a",
+    "files": 19,
+    "obsolete_environment_instructions_before": 23,
+    "obsolete_environment_instructions_after": 0,
+    "live_environment_reads_removed": 0,
+    "skip_conditions_changed": false,
+    "new_config_routing_added": false,
+    "replacement": "existing explicit Python helper keyword names; these helpers are not newly wired to --guest-config",
+    "validation": {
+      "job": 1011,
+      "collected_guest_items": 34,
+      "executed_guest_items": 0,
+      "collection_seconds": 4.58,
+      "memory_gib": 4,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/steps-kops-prepared-message-collection-20261119/kops-host-controls.log"
+    }
+  }
 }

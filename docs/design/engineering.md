@@ -367,6 +367,14 @@ occurrences therefore remain literal source observations, not a live-selector
 inventory. This documentation-only handoff reuses the completed controls and
 changes no count, setting, build input or measurement definition.
 
+The later diagnostic-only cleanup (`b9209fed9a`) changes23obsolete environment
+instructions to the helpers' existing keyword names across19files:23 →0in
+those messages, with0live environment readers removed. Skip conditions and
+caller routing stay unchanged; these helpers are not newly connected to
+`--guest-config`. Queue1011collects34guest items in4.58s and executes0.
+This changes neither the recorded231/169literal-query snapshot nor the
+frozen compiler/guest protocols; it is not a live-variable reduction count.
+
 ## Principles
 
 1. **One path.** Every result (a rung's A and B, the six numbers, a function check, a lane's experiment) comes from the same stages, run by the same command, with the same tools.
