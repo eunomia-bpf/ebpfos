@@ -89,8 +89,7 @@ def path(name, *, source_root=None, kernel_source=None, library=None,
 
 def _build(name, work, *, jobs=None):
     """Ninja rebuilds the target only when its inputs changed. configured() holds the folder's lock."""
-    subprocess.run(['cmake', '--build', str(work), '--target', name],
-                   check=True, stdout=sys.stderr, env=_environment(jobs))
+    _build_many([name], work, **(dict(jobs=jobs) if jobs is not None else {}))
     return work / 'libbpf/libbpf.a' if name == 'libbpf' else work / 'bin' / name
 
 def _build_many(names, work, *, jobs=None):
