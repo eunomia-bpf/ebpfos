@@ -2074,3 +2074,9 @@ Recorded 2026-11-19 about 15:00 UTC, after the coordinator listed case studies 3
 > 镜像编译一次以后就不要编译了. 记住. case study 和 verify 和动态替换之类的都可以基于当前来做对吧???
 
 Applied: an image built once is never built again (every lane prompt). The image that exists is the 01-minimal AOT build at a9fb3c7c94; the isolation build of job 1495 was replaced in place on 11-19 05:52 by the minimal build. Verification and live replacement run on the minimal image; the case-study parts minimal supports run there, and the parts that need isolation features are stated as such.
+
+Recorded 2026-11-19 about 15:55 UTC, after the coordinator listed what the 01-minimal image cannot give:
+
+> 你要确保用完整的镜像, 有网络、ext4、overlayfs、cgroups、namespaces，也没有 1 kHz 时钟等等东西, 吧数据都测试出来, 然后严格禁止重新编译了. M10 组合（网络、文件系统组件） 不能：minimal 没有这些组件 / 十组配对（编译版对原生） 不能：没有配套的 minimal Native / network、file systems 的新数 不能 也要有
+
+Applied: Plan (coordinator, from the operator words of 2026-11-19 15:5x): each remaining configuration is built exactly once at a9fb3c7c94 and fully measured before the next build, because the tree holds one image: (1) 02-network: build, boot, census, live, then its row; (2) 03-filesystems: the same; (3) 04-isolation last, the complete image (NET, EXT4, OVERLAY_FS, CGROUPS, NAMESPACES, HIGH_RES_TIMERS, HZ_1000): build, boot, its six numbers, then on it the M10 composition, case studies 1 to 5, the ten pairs against its own Native, the fork and file-stat profile. The isolation image then stays in the tree and nothing is compiled again (strictly). No step overwrites an image before its configuration work is finished; before each next build the owner lists in coordination.md every lane remaining work on the current image.
