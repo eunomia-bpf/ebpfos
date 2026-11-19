@@ -20,6 +20,40 @@ or a scoped real-time improvement. The latest complete cyclictest and ROS 2
 cohorts are jobs 1403 and 1406 on the same November 17 image/base. They are
 pre-freeze results, not results on the departed November 18 frozen image.
 
+### Retained plots, November 19
+
+The existing `report` command can optionally render `--report-plot FIGURE`
+with Matplotlib. It uses the same saved arm rows as its CSV export. The
+default report still runs on the base Python without Matplotlib and exports
+byte-identical CSV and summary files. Rendering starts no guest and reads
+no current boot image. The plotting setup and source cohorts are recorded in
+[retained-plots.json](retained-plots.json); the render-only results are in
+[retained-plot-results.csv](retained-plot-results.csv).
+
+| Original cohort | Retained figure | Host-observation scope |
+| --- | --- | --- |
+| 1102, November 16 first cohort | [Paired maxima and gaps](retained-initial.png) | Host fields unrecorded; empty panels are labelled explicitly |
+| 1129, November 16 contention cohort | [Paired maxima and host observations](retained-contention.png) | All twenty arms retain their host observations |
+| 1323, November 17 first cohort | [Paired maxima and host observations](retained-current-image.png) | All twenty arms retain their host observations |
+| 1403, November 17 restored full cohort | [Paired maxima and host observations](retained-restored-full.png) | All twenty arms retain their host observations |
+
+Each figure retains all ten pairs and gives each arm's image size and mtime.
+The first panel shows arm maxima on a logarithmic scale; the second shows
+the existing within-pair difference. Host load and summed vCPU runnable
+waits appear in separate panels. Those waits are sums over their captured
+windows, not elapsed latency, and are not subtracted. The plots neither
+pool image cohorts nor establish identical host exposure or a causal kernel
+path. Missing observations remain missing.
+
+All eighty original arm rows agree on every previously exported field, and
+all four paired CSVs remain byte-identical. The oldest arm export gains only
+three empty host columns; no observation was recovered from today's host.
+The comparison and first layout version remain under
+`results/realtime-retained-plots-20261119/`. The render used Python 3.12.3 and
+Matplotlib 3.11.2 in the shared host plotting environment. This is retained
+data presentation, with zero new workload samples and no performance gain
+or frozen-image execution claim.
+
 ### Images and complete paired cohorts
 
 Sizes below identify the actual boot artifacts recorded per arm; same-size

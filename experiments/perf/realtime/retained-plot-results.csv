@@ -1,0 +1,5 @@
+source_job,configuration,cohort,original_arms,original_pairs,arms_with_host_load,arms_with_host_runqueue_wait,figure,figure_bytes,new_guest_runs,new_samples,status
+1102,04-isolation (retained cohort),20261116-isolation-1khz-pairs,20,10,0,0,retained-initial.png,202416,0,0,retained_data_rendered
+1129,04-isolation (retained cohort),20261116-isolation-1khz-contention-pairs,20,10,20,20,retained-contention.png,254203,0,0,retained_data_rendered
+1323,04-isolation (retained cohort),20261117-current-image-1khz,20,10,20,20,retained-current-image.png,254053,0,0,retained_data_rendered
+1403,04-isolation (retained cohort),20261117-restored-full-control-loops,20,10,20,20,retained-restored-full.png,267223,0,0,retained_data_rendered
