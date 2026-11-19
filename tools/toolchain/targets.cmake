@@ -740,15 +740,15 @@ target_include_directories(field-authority-objects PRIVATE "${KERNEL_SOURCE}/too
 target_sources(typed-pointer-control PRIVATE $<TARGET_OBJECTS:field-authority-objects>)
 target_sources(loader PRIVATE $<TARGET_OBJECTS:field-authority-objects>)
 
-add_custom_command(OUTPUT "${CMAKE_BINARY_DIR}/bin/field-authority.o"
-  COMMAND "${CMAKE_COMMAND}" -E copy_if_different "${CMAKE_BINARY_DIR}/CMakeFiles/field-authority-objects.dir/source/tools/componentizer/idioms/field_authority.c.o" "${CMAKE_BINARY_DIR}/bin/field-authority.o"
-  DEPENDS field-authority-objects "${CMAKE_BINARY_DIR}/CMakeFiles/field-authority-objects.dir/source/tools/componentizer/idioms/field_authority.c.o" VERBATIM)
-add_custom_target(field-authority.o DEPENDS "${CMAKE_BINARY_DIR}/bin/field-authority.o")
-
-add_custom_command(OUTPUT "${CMAKE_BINARY_DIR}/bin/field-authority-load.o"
-  COMMAND "${CMAKE_COMMAND}" -E copy_if_different "${CMAKE_BINARY_DIR}/CMakeFiles/field-authority-objects.dir/source/tools/componentizer/idioms/field_authority_load.c.o" "${CMAKE_BINARY_DIR}/bin/field-authority-load.o"
-  DEPENDS field-authority-objects "${CMAKE_BINARY_DIR}/CMakeFiles/field-authority-objects.dir/source/tools/componentizer/idioms/field_authority_load.c.o" VERBATIM)
-add_custom_target(field-authority-load.o DEPENDS "${CMAKE_BINARY_DIR}/bin/field-authority-load.o")
+# Publish each object with the same incremental copy recipe.
+foreach(source field_authority field_authority_load)
+  string(REPLACE "_" "-" name "${source}")
+  set(object "${CMAKE_BINARY_DIR}/CMakeFiles/field-authority-objects.dir/source/tools/componentizer/idioms/${source}.c.o")
+  add_custom_command(OUTPUT "${CMAKE_BINARY_DIR}/bin/${name}.o"
+    COMMAND "${CMAKE_COMMAND}" -E copy_if_different "${object}" "${CMAKE_BINARY_DIR}/bin/${name}.o"
+    DEPENDS field-authority-objects "${object}" VERBATIM)
+  add_custom_target(${name}.o DEPENDS "${CMAKE_BINARY_DIR}/bin/${name}.o")
+endforeach()
 
 find_program(AWK awk REQUIRED)
 add_custom_command(OUTPUT "${CMAKE_BINARY_DIR}/inat-tables.c"

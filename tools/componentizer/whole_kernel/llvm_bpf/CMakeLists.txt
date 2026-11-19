@@ -14,7 +14,6 @@ function(bpf_backend)
 if(NOT LLVM_BPF_SOURCE OR LLVM_BPF_SOURCE STREQUAL "auto")
   set(upstream "${CMAKE_CURRENT_BINARY_DIR}/upstream")
   set(LLVM_BPF_SOURCE "${CMAKE_CURRENT_BINARY_DIR}/native-BPF")
-  if(TRUE)
   file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/upstream-files.txt" upstream_files)
   foreach(name IN LISTS upstream_files)
     if(NOT EXISTS "${upstream}/${name}")
@@ -22,8 +21,6 @@ if(NOT LLVM_BPF_SOURCE OR LLVM_BPF_SOURCE STREQUAL "auto")
                       "${upstream}/${name}")
     endif()
   endforeach()
-
-  endif()
   # The patched target is rebuilt from upstream whenever a patch is newer than
   # the last application (audit 2026-11-07 F06): the patches apply in a new
   # staging folder, and files whose bytes changed replace their old copies,
