@@ -536,7 +536,7 @@ class MeasurementIOAssertions:
                 gzip.compress(b'{"units": []}', mtime=0))
             (source/'compilation-only.jsonl.gz').write_bytes(gzip.compress(
                 b'{"id": 7, "function": "unfinished", "compiled": false}\n', mtime=0))
-            actual = root/'actual.tsv'; actual.write_bytes(header)
+            actual = root/'actual.tsv.gz'; actual.write_bytes(gzip.compress(header, mtime=0))
             frozen = root/'frozen.json'; frozen.write_text('{"saved": ["unfinished"]}')
             config = root/'config.json'
             config.write_text(json.dumps(dict(source=str(source), functions=['unfinished'],
