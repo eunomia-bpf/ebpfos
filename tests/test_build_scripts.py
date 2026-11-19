@@ -190,6 +190,10 @@ def _encoder_arguments(root, monkeypatch):
 
     class MakeReached(Exception):
         pass
+    def record_make(command, **options):
+        if command[-1] == 'olddefconfig':
+            return SimpleNamespace(returncode=0)
+        raise MakeReached
     with monkeypatch.context() as isolated:
         isolated.setenv('PAHOLE_BINARY', 'legacy-encoder')
         for explicit in (None, selected):
@@ -197,7 +201,7 @@ def _encoder_arguments(root, monkeypatch):
                  patch.object(build, 'compiler_flags', return_value='record-only'), \
                  patch.object(build, '_link_mode', return_value='native'), \
                  patch.object(build, '_link_tools') as dependencies, \
-                 patch.object(build.subprocess, 'run', side_effect=MakeReached) as make, \
+                 patch.object(build.subprocess, 'run', side_effect=record_make) as make, \
                  pytest.raises(MakeReached):
                 build._build(root/'source-path', work, inputs, config,
                              pahole_binary=explicit, native_only=True)
