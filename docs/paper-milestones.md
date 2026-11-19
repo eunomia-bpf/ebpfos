@@ -837,7 +837,7 @@ that block names a file and its size).
 | Configuration | Attempt | Kernel (gitlink at the receipt commit) | Image | 1 Definitions | 2 Compiled | 3 Running from boot | 4 Verified | 5 Live-replaceable | 6 Native |
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|
 | 01-minimal | `2026-11-19` (receipt commit `db8d0ff333`) | `7538567c23` | `inputs/aot.vmlinux`, 110,579,552 B; this attempt's `image_times` records the bytes but no mtime | 22,217 | 22,217 | 22,216 | unknown | 20,117 | 1 |
-| 02-network | `2026-11-15-02` (receipt commit `f4babafec5`) | `ec59ec433a` | `inputs/aot.vmlinux`, its 11-15 build; this attempt's `image_times` has no mtime and the path has been rewritten since | 26,864 | 26,864 | 26,863 | 26,863 | unknown | 1 |
+| 02-network | `2026-11-15-02` (receipt commit `f4babafec5`) | `ec59ec433a` | `inputs/aot.vmlinux`, its 11-15 build; this attempt's `image_times` has no mtime and the path has been rewritten since | 26,864 | 26,864 | 26,863 | unknown (11-13 census: 11,800) | unknown | 1 |
 | 03-filesystems | `2026-11-13` (receipt commit `7c4dcb5b45`) | `c7ed17bc56` | `inputs/aot.vmlinux`, its 11-13 build; its raw is now empty, so no bytes or mtime | 29,904 | 29,904 | 29,900 | 11,093 | unknown | 4 |
 | 04-isolation | `2026-11-19-06` (receipt commit `3506f5ecd8`) | `7538567c23` | `inputs/aot.bzImage` of the 1495 build; its **bytes are gone**, replaced in place at 05:52 by the minimal build, so no size or mtime is claimed | 31,750 | 31,750 | 31,749 | 22,061 | 29,145 | 1 |
 
@@ -859,10 +859,25 @@ column 4, and the two figures' column 5):
   (`ls stages/` shows those two directories). `result.json` for both has no
   `live_status` key. Filling column 5 needed a live transaction on each configuration's
   own image in a guest, which the 08:25 order forbids.
-- **02-network's 4 (26,863) comes from its launch-level CSV, not `runs.csv`.** The
-  attempt's `2026-11-15-02.csv` (`record=aot`) carries verified 26,863, and its
-  `stages/verification.csv` agrees; the `runs.csv` row for that run leaves the column
-  empty. Same value `docs/function-status.md` publishes for Rung 2.
+- **02-network 4 (verified) is `unknown` on the 11-15 attempt, because that run
+  measured no verdict.** Its `stages/verification.csv` says 26,863, but every one of
+  those 26,864 rows carries `tier=verified` with **zero** refused, and the number is
+  exactly its `running_ebpf_from_boot` — the image path loads every body through
+  `BPF_F_TRUSTED_KERNEL` for its JIT image and asks the verifier nothing, so the
+  export's per-body label is not a verdict (the 11-15 daily report says "verified not
+  measured (image path)"). The 18 batches of that export agree: `loads.csv` totals
+  26,863 `verified` and 1 `pipeline_bug`, with no `rejected` or `incomplete` row. The
+  `runs.csv` row for `2026-11-15-02` therefore leaves the column empty, and
+  `docs/function-status.md` now follows it (Rung 2 reads `11800/25987`).
+- **The 02-network census that did measure verdicts is 11-13: 11,800 of 25,987.**
+  `02-network/2026-11-13-02` ran a normal-verifier census on kernel `9cd6d3bb60`
+  (`dc08cae9c2`'s gitlink) on 2026-11-13, and its `stages/verification.csv` splits
+  11,800 `verified` from 14,187 `trusted` — the shape a verdict count has. That
+  attempt then failed its boot (`result.json` stage `boot`, 19:24:41), which is why it
+  is not the row's attempt; it is the configuration's measured verified number. The
+  later census of 11-18 (`verified-census-20261118T211847Z`) states the same picture
+  at 12,367 verified of 31,697 with 8,658 rejected and 10,672 incomplete, and is not
+  published here because it is a diagnostic census, not a measurement stage.
 - **03-filesystems 4 is 11,093, and 10,938 is a different stage.** The build-time
   `stages/verification.csv` summary says 10,938; the attempt's own `2026-11-13.csv`
   (`record=aot`, the after-boot stage) says 11,093, and `runs.csv` publishes 11,093.

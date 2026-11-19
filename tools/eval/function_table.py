@@ -386,6 +386,32 @@ def junit_receipts(root):
         yield from (row for row in junit_rows(path) if row['nodeid'] in documented)
 
 
+def published_verified(root, rung, path):
+    """The verified cell the configuration's own runs.csv publishes for an attempt.
+
+    `None`: no row for this attempt; `''`: the row publishes no verified count.
+    An image-path run loads every body through the trusted load and asks the
+    verifier nothing, so the export's per-body label is not a verdict. Network
+    on 2026-11-15 labelled 26,863 bodies verified with 0 refused, exactly its
+    running count, and its own daily report says "verified not measured (image
+    path)"; the same configuration's censuses of 11-13 and 11-18 refused 14,187
+    and 19,330 bodies.
+    """
+    directory = root/'experiments/measure/rungs'/rung
+    table = directory/'runs.csv'
+    if not table.is_file():
+        return None
+    for ancestor in path.parents:
+        if ancestor.parent != directory:
+            continue
+        with table.open() as stream:
+            for row in csv.DictReader(stream):
+                if row.get('run') == ancestor.name:
+                    return row.get('verified', '')
+        return None
+    return None
+
+
 def measurement_receipts(root):
     for path in (root/'experiments/measure').glob('**/result.json'):
         result, config = load(path), load(path.parent/'config.json')
@@ -410,6 +436,11 @@ def measurement_receipts(root):
         if summary.get('verified', '') == '':
             # A compilation-only receipt cannot replace an actual verification
             # result. Its counts remain available in the measurement report.
+            continue
+        published = published_verified(root, rung, path)
+        if published is not None and published.strip() == '':
+            # The configuration's own row publishes no verified count for this
+            # attempt, so the receipt's number is an export label, not a verdict.
             continue
         yield dict(result, nodeid='measure:verified:'+match[1], receipt=str(path),
                    seconds=result.get('step_seconds'), repository=result.get('repository', {}),
