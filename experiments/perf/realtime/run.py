@@ -408,12 +408,17 @@ def plot_report(raw, rows, path):
               ('host_vcpu_runqueue_wait_ms', 'Summed vCPU runnable wait (ms)')]
     for axis, (field, label) in zip((axes[0, 0], axes[1, 0], axes[1, 1]), fields):
         counts = []
+        recorded = 0
         for image, color, marker, name in [('native', '#2166ac', 'o', 'Native'),
                                             ('aot', '#d6604d', 's', 'Compiled')]:
             axis.plot(cycles, values(image, field), color=color, marker=marker, label=name)
             count = sum(arms[image].get(cycle, {}).get(field) is not None for cycle in cycles)
+            recorded += count
             counts.append(f'{name}: {count}/{len(cycles)} observations')
         axis.set_title('; '.join(counts), loc='left', fontsize=8)
+        if not recorded:
+            axis.text(.5, .5, 'Observations unrecorded', transform=axis.transAxes, ha='center')
+            axis.set_yticks([])
         axis.set_ylabel(label)
         axis.grid(alpha=.25)
     axes[0, 0].set_yscale('log')
