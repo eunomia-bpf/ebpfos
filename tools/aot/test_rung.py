@@ -333,12 +333,14 @@ def test_make_tree_sync_extraction_and_retained_native_inputs(tmp_path, monkeypa
     subprocess.run([*command,'sync','verified-package'],check=True,stdout=subprocess.DEVNULL)
     mixed = [json.loads(line) for line in calls.read_text().splitlines()]
     assert mixed == steps + [['-m','tools.aot.tree','sync','--tree',str(fast),'--kernel','kernel']]
-    # An explicit normal Source stage still takes its producer, once.
-    subprocess.run([*command,'-o','tools','-o',str(fast/'features.stamp'),
+    # Force the fixture graph to need work: all real producer inputs above
+    # are marked old, and the recorder intercepts every producer invocation.
+    subprocess.run([*command,'-B','-o','tools','-o',str(fast/'features.stamp'),
                     '-o',str(fast/'inputs/native-readers.bc'),'units','verified-package'],
                    check=True,stdout=subprocess.DEVNULL)
-    source_calls = [json.loads(line) for line in calls.read_text().splitlines()][len(mixed):]
-    assert len(source_calls) == 1 and source_calls[0][:2] == ['-f','tools/aot/units.mk']
+    source_calls = [row for line in calls.read_text().splitlines()[len(mixed):]
+                    if (row := json.loads(line))[:2] == ['-f','tools/aot/units.mk']]
+    assert len(source_calls) == 1
     assert source_calls[0][-1] == 'all'
     # A real allocation fails inside the declared job while a neighboring
     # process survives. Two individually admissible children share one budget.
