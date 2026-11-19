@@ -8355,3 +8355,31 @@ neither the design text nor the per-function record names it. A rule that
 narrowed it would move definitions out of `verified`; a rule that kept it
 should say so in `changes.md` and be recorded per function, as the design
 already promises for the other options.
+
+### The operator's own constraint points the other way
+
+Reading the decision as a design question rather than a bug report, the tree
+already records which direction the operator wanted, in
+`docs/design/changes.md:95-97` (2026-10-29, his words "以后也要记住不要加这种
+不必要的拒绝", then "作为一个设计约束写进去"):
+
+- a compiled function stays native only for three reasons (the backend cannot
+  emit it, an instruction has no eBPF form and no KOperation, or the JIT cannot
+  emit it);
+- **a verifier rejection places it in the trusted tier**;
+- "No tool refuses a function or component before the compiler, verifier or JIT
+  decides. Prediction screens, stale limits and policy checks without a design
+  reason are deleted."
+
+So tightening `address_word` is not free in the design's own terms: it adds a
+rejection, it moves definitions from `verified` to `trusted` (22,061 census
+definitions rely on the branch), and it must therefore be justified as a rule
+with a design reason rather than as a restoration of a stricter check.
+
+That does not settle the case-study question — the claim still is not met — but
+it does say what a correct fix looks like: either **keep the rule and record
+it** (a dated `changes.md` entry, plus the per-function `ebpfos.verifier.scope`
+record the design already promises), or **narrow it for a stated reason** and
+accept the tier movement, with the number of affected definitions measured
+first. The one thing the recorded constraint rules out is adding a refusal
+without a design reason.
