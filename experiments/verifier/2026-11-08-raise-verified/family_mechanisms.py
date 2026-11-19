@@ -97,12 +97,14 @@ def main():
             'the state of the operand the verifier refused.' % (family, total),
             '', '| Mechanism | Operation | Pointer class | Definitions | Examples |',
             '|---|---|---|---:|---|']
+    mechanisms = collections.Counter()
     for (kind, op, ptr), n in rows:
+        mechanisms[kind] += n
         text.append('| %s | %s | %s | %d | %s |'
                     % (kind, op, ptr or '(any)', n, '; '.join(examples[(kind, op, ptr)])))
     args.output.with_suffix('.md').write_text('\n'.join(text) + '\n')
     print(json.dumps(dict(definitions=total,
-                          mechanisms={k[0]: v for k, v in rows})), flush=True)
+                          mechanisms=dict(mechanisms))), flush=True)
 
 
 if __name__ == '__main__':

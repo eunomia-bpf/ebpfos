@@ -1875,6 +1875,40 @@ def test_verify_only_census_reruns_only_the_batches_that_lost_their_guest(tmp_pa
     assert '--- object-1.o  verified -> rejected\n    old: \n    new: new refusal\n' in text
     assert '    old: '+'x'*160+'\n    new: '+'y'*160+'\n' in text
 
+    # One mechanism can span several operation groups; the JSON total sums
+    # them while the CSV and Markdown retain each original group.
+    family = runpy.run_path('experiments/verifier/2026-11-08-raise-verified/family_mechanisms.py')
+    refusal = 'math between percpu_ptr_ pointer and register with unbounded min value'
+    records = []
+    for name, opcode, operator, scalar in (
+        ('fixture_add', '0f', '+', 'scalar()'),
+        ('fixture_sub', '1f', '-', 'scalar()'),
+        ('fixture_bound', '0f', '+', 'scalar(smin=0,smax=7)'),
+    ):
+        records.append(dict(function=name, first_diagnostic=refusal,
+            diagnostic=f'R1=percpu_ptr_ R2={scalar}\n1: ({opcode}) r1 {operator}= r2\n'+refusal))
+    path = tmp_path/'family/batch-000/objects/verifications.json'
+    path.parent.mkdir(parents=True)
+    path.write_text(json.dumps(records))
+    output = io.StringIO()
+    with monkeypatch.context() as captured:
+        captured.setattr(sys, 'argv', ['family_mechanisms.py', '--census', str(tmp_path/'family'),
+                                     '--output', str(tmp_path/'mechanisms')])
+        captured.setattr(sys, 'stdout', output)
+        family['main']()
+    summary = json.loads(output.getvalue())
+    assert summary == dict(definitions=3, mechanisms={'unknown word': 2, 'other scalar': 1})
+    assert sum(summary['mechanisms'].values()) == summary['definitions']
+    assert (tmp_path/'mechanisms.csv').read_text() == (
+        'mechanism,operation,pointer_class,definitions,examples\n'
+        'unknown word,add,percpu_ptr_,1,fixture_add\n'
+        'unknown word,sub,percpu_ptr_,1,fixture_sub\n'
+        'other scalar,add,percpu_ptr_,1,fixture_bound\n')
+    text = (tmp_path/'mechanisms.md').read_text()
+    assert 'Definitions: 3.' in text
+    assert '| unknown word | add | percpu_ptr_ | 1 | fixture_add |' in text
+    assert '| unknown word | sub | percpu_ptr_ | 1 | fixture_sub |' in text
+
 def qualify_type_names(work):
     """Shift only BTF numbering; names and the packaged object stay equal."""
     work.mkdir()
