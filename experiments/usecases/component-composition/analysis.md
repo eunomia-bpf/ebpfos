@@ -8040,6 +8040,14 @@ consequence (`shared_object_crosses`) and still passed
 
 ### The admitted dereference in the loaded object
 
+First, the object is the variant's, not the baseline's:
+`case2-scalar-filemap/versions.csv` records `source_changed True`,
+`differing_instruction_lines 59`, `baseline_bytes 1114` against
+`candidate_bytes 1147`, and the injected line is inside the
+`if (!folio || xa_is_value(folio))` branch at
+`candidate/source/mm/filemap.c:1885-1889`.
+
+
 `scalar`'s admission is not a reading error: the injected load is in the
 object that was loaded, and the verifier still said `verified`.
 
