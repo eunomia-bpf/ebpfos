@@ -2,6 +2,7 @@
 import argparse
 import ast
 from contextvars import ContextVar
+from contextlib import contextmanager
 import csv
 import gzip
 import io
@@ -20,6 +21,23 @@ from tools.common import file_lock
 
 ROOT = Path(__file__).resolve().parents[2]
 ACTIVE = ContextVar('function_receipt', default=None)
+JOURNAL = ContextVar('function_event_journal', default=None)
+
+
+def event_journal():
+    """Use the explicit receipt/command context before the legacy child ABI."""
+    active = ACTIVE.get()
+    return (JOURNAL.get() or (active or {}).get('event_journal') or
+            os.environ.get('EBPFOS_FUNCTION_EVENTS'))
+
+
+@contextmanager
+def journal_events(path):
+    token = JOURNAL.set(path)
+    try:
+        yield
+    finally:
+        JOURNAL.reset(token)
 
 
 def load(path):
@@ -41,17 +59,17 @@ def git_state(root):
                 drafts=git('diff', '--name-only', '--no-renames', '--ignore-submodules', 'HEAD'))
 
 
-def observe(kind, **fields):
+def observe(kind, *, journal=None, **fields):
     """Record an already chosen operation; never change its decision or outcome."""
     event = dict(kind=kind, **fields)
     active = ACTIVE.get()
     if active is not None:
         active['observations'].append(event)
-    elif os.environ.get('EBPFOS_FUNCTION_EVENTS'):
+    elif destination := journal or event_journal():
         # Production commands use subprocesses; retain their actual guest
         # observations in TEST's same receipt rather than losing the context.
         try:
-            with file_lock(Path(os.environ['EBPFOS_FUNCTION_EVENTS'])) as stream:
+            with file_lock(Path(destination)) as stream:
                 stream.write(json.dumps(event)+'\n')
         except Exception as error:
             print('function receipt observation: '+str(error), file=sys.stderr)

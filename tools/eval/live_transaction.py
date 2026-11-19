@@ -419,6 +419,8 @@ def tier_check(raw):
 
 
 def main(argv=None):
+    from tools.eval.function_table import event_journal
+    journal = event_journal()
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--census', type=Path,
@@ -567,6 +569,7 @@ def main(argv=None):
                                   launch(mode, args.progress), 'run',
                                   memory_mib=GUEST_MIB, timeout_seconds=bound, retire_staging=True,
                                   staging_root=Path(control)/'staging',
+                                  function_events=journal,
                                   kernel_args='loglevel=7' if args.only and args.split == 1 else '',
                                   extra_qemu_args=['-qmp', f'unix:{socket},server=on,wait=off'] if mode else [])
                         except BaseException as error:      # noqa: BLE001 - reported by the caller

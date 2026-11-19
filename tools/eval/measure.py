@@ -21,6 +21,7 @@ import time
 
 from tools.aot.link import read_tiers, write_tiers
 from tools.aot.elf import ELF
+from tools.eval.function_table import event_journal
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -843,6 +844,8 @@ def measure(config, output, raw, *, completed=None, resume=False, live_raw=None)
         if config.get('runtime'):
             stage = 'runtime'
             runtime = dict(config['runtime'])
+            if journal := event_journal():
+                runtime.setdefault('function_events', str(journal))
             if runtime.get('files_manifest'):
                 runtime['files'] = {**runtime.get('files', {}), **{'image/'+name: path for name, path in json.loads(read(runtime.pop('files_manifest'))).items()}}
             runtime_config = raw/'runtime.json'
@@ -915,7 +918,12 @@ def measure(config, output, raw, *, completed=None, resume=False, live_raw=None)
         # The shared boot tool compares separate real KVM boots. Counting
         # belongs here and reads the linked image's embedded placement table.
         boot_path = raw/'boot.json'
-        boot_path.write_text(json.dumps(boot, indent=2)+'\n')
+        boot_launch = dict(boot)
+        if journal := event_journal():
+            boot_launch.setdefault('function_events', str(journal))
+        # The passive journal belongs in launch config, not the command's
+        # resume identity: a new receipt must not force a workload replay.
+        boot_path.write_text(json.dumps(boot_launch, indent=2)+'\n')
         run_step(raw, stage, command('tools.eval', dict(config=boot_path, out=raw/'boot'), 'image-workloads'),
                  resume=resume)
         stage = 'comparison'
@@ -1195,7 +1203,7 @@ def publish_measurement(config, output, raw, rows, status, error, stage, definit
 
 
 def main(argv=None):
-    from tools.eval.function_table import ACTIVE, git_state, refresh_after_receipt
+    from tools.eval.function_table import ACTIVE, event_journal, git_state, refresh_after_receipt
     try:
         repository = git_state(ROOT)
     except Exception:
@@ -1206,7 +1214,7 @@ def main(argv=None):
         return measurement_main(argv)
     finally:
         ACTIVE.reset(token)
-        if ACTIVE.get() is None and not os.environ.get('EBPFOS_FUNCTION_EVENTS'):
+        if ACTIVE.get() is None and not event_journal():
             refresh_after_receipt(ROOT)
 
 

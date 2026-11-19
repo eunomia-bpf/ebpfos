@@ -704,6 +704,24 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
             try:
                 with patch.dict('os.environ', EBPFOS_FUNCTION_EVENTS=str(journal)):
                     functions.observe('guest', image='actual-retained-image', raw=str(raw), label='guest', input_use='retained')
+                    from tools.eval import cli
+                    from tools.kvm_guest import run_guests
+                    explicit = root/'explicit-events.jsonl'
+                    with patch.object(measure, 'main', side_effect=lambda args:
+                                      functions.observe('stage', stage='explicit-cli')):
+                        cli.main(['--function-events', str(explicit), 'measure'])
+                    assert str(functions.event_journal()) == str(journal)
+                    with functions.journal_events(explicit):
+                        run_guests(['a', 'b'], lambda arm: functions.observe(
+                            'guest', label=arm, image='host-mock-no-guest'), jobs=2,
+                            receipt=root/'threaded-context.json.gz')
+                    events = [json.loads(line) for line in explicit.read_text().splitlines()]
+                    self.assertEqual(sorted(event['kind'] for event in events), ['guest', 'guest', 'stage'])
+                    self.assertEqual(sorted(event['label'] for event in events if event['kind'] == 'guest'), ['a', 'b'])
+                    script = Path(cli.__file__).with_name('whole_image')/'image_workloads.py'
+                    self.assertEqual(cli.command(script)[2:], ['image-workloads'])
+                    self.assertEqual(cli.command(script, function_events=explicit)[2:],
+                                     ['--function-events', str(explicit), 'image-workloads'])
             finally:
                 functions.ACTIVE.reset(token)
             self.assertEqual(json.loads(journal.read_text())['image'], 'actual-retained-image')
@@ -924,6 +942,9 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
                 finally:
                     functions.ACTIVE.reset(owner)
                 self.assertEqual(measure.main([]), 0)
+                refreshed.assert_called_once_with(measure.ROOT)
+                with functions.journal_events(root/'explicit-main.jsonl'):
+                    self.assertEqual(measure.main([]), 0)
                 refreshed.assert_called_once_with(measure.ROOT)
 
     def test_failed_boot_and_missing_compile_receipt_are_unknown(self):
@@ -1254,11 +1275,22 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
             self.assertEqual(json.loads((p/'raw/boot.json').read_text())['export_transport'], 'serial')
             from tools.eval.whole_image import image_workloads
             boot = dict(native_image='native', aot_image='aot', mode='fixture',
-                        export_transport='serial', workloads=[dict(name='fixture', argv=['true'])])
+                        export_transport='serial', function_events=str(p/'events.jsonl'),
+                        workloads=[dict(name='fixture', argv=['true'])])
             with patch.object(image_workloads, 'guest', side_effect=InterruptedError) as launch:
                 with self.assertRaises(InterruptedError):
                     image_workloads.run(boot, p/'transport-raw', p/'transport-work')
             self.assertEqual(launch.call_args.kwargs['export_transport'], 'serial')
+            self.assertEqual(launch.call_args.kwargs['function_events'], str(p/'events.jsonl'))
+            from tools.eval.function_table import journal_events
+            with journal_events(p/'new-receipt.jsonl'), \
+                    patch.object(measure, 'image_definitions', return_value=[dict(id='0',function='f')]), \
+                    patch.object(measure, 'image_tiers', return_value=[dict(function='f',tier='trusted')]), \
+                    patch.object(measure, 'compare_stderr'), patch.object(measure, 'run_step') as explicit_run:
+                self.assertEqual(measure.measure(config, p/'explicit.csv', p/'raw'), 0)
+            explicit_boot = next(c.args[2] for c in explicit_run.call_args_list if c.args[1] == 'boot')
+            self.assertEqual(explicit_boot, boot_argv)
+            self.assertEqual(json.loads((p/'raw/boot.json').read_text())['function_events'], str(p/'new-receipt.jsonl'))
             row = next(r for r in csv.DictReader((p/'daily.csv').open()) if r['record']=='function')
             self.assertEqual(row['tier'], 'trusted')
             # The body met the trusted load, not the verifier: the cell is 0 and

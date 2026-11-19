@@ -133,7 +133,8 @@ def run(config, raw, work):
                   memory_mib=config.get('memory_mib', 2048), timeout_seconds=config.get('timeout_seconds', 300),
                   retire_staging=True, require_tsc=require_tsc,
                   kernel_args=config.get('kernel_args', ''), extra_qemu_args=qemu_args,
-                  export_transport=config.get('export_transport') or None)
+                  export_transport=config.get('export_transport') or None,
+                  function_events=config.get('function_events'))
 
             def read(name):
                 return gzip.decompress((raw/label/(name+'.gz')).read_bytes()).decode()

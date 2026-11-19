@@ -7,13 +7,14 @@ import sys
 from .commands import BASELINES, CENSUS
 
 
-def command(script):
+def command(script, *, function_events=None):
     """Call the evaluation command for the selected library handler."""
     script = Path(script).resolve()
     entry = script.parent.parent / '__main__.py'
     name = script.stem.replace('_', '-')
     args = ['baseline', name] if script.parent.name == 'baselines' else [name]
-    return [sys.executable, str(entry), *args]
+    context = ['--function-events', str(function_events)] if function_events else []
+    return [sys.executable, str(entry), *context, *args]
 
 
 def _select(argv, registry, prog, description):
@@ -25,6 +26,13 @@ def _select(argv, registry, prog, description):
 
 def main(argv=None):
     args = list(sys.argv[1:] if argv is None else argv)
+    if args[:1] == ['--function-events']:
+        from .function_table import journal_events
+        parser = argparse.ArgumentParser(add_help=False)
+        parser.add_argument('--function-events', type=Path)
+        selected = parser.parse_args(args[:2])
+        with journal_events(selected.function_events):
+            return main(args[2:])
     name, args = _select(args, {**CENSUS, 'baseline': None, 'measure': None, 'function-table': None},
                          'python3 -m tools.eval', __doc__)
     if name == 'function-table':

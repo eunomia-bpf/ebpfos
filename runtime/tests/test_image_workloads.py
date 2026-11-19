@@ -21,6 +21,7 @@ def test_cycles_compare_with_their_own_native_output(monkeypatch, tmp_path):
     def guest(work, raw, image, files, launch, label, **kwargs):
         cycle = int(label[1:3])
         observed.append(label)
+        assert kwargs['function_events'] == str(tmp_path/'events.jsonl')
         assert ('image/program.o' in files) == (mode != 'empty-manifest' and label.endswith('-linked'))
         assert ('image-link' in files) == label.endswith('-linked')
         assert ('--keep-native' in launch) == label.endswith('-linked')
@@ -45,6 +46,7 @@ def test_cycles_compare_with_their_own_native_output(monkeypatch, tmp_path):
     declared = tmp_path/'files.json'
     declared.write_text(json.dumps({'program.o': str(bundle/'program.o')}))
     config = dict(kernel_image=str(tmp_path/'image'), loader=str(tmp_path/'loader'),
+                  function_events=str(tmp_path/'events.jsonl'),
                   bundle=str(bundle), coverage='host_orchestration_fixture', cycles=2, keep_native=True,
                   baseline_arms={'reference': {}}, workloads=[dict(name='sample', argv=['true'],
                       timing_csv='measurement.csv', elapsed_field='wall_ns', operations=1)])

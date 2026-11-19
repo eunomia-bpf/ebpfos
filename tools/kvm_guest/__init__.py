@@ -270,10 +270,10 @@ fi
         archive, None if transport=='compare' else 'RT_COMPONENT_RESULTS')
 
 
-def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=(),kernel_args="",timeout_seconds=600,retire_staging=False,on_serial=None,require_tsc=True,cpus=4,staging_root=None,export_transport=None):
+def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=(),kernel_args="",timeout_seconds=600,retire_staging=False,on_serial=None,require_tsc=True,cpus=4,staging_root=None,export_transport=None,function_events=None):
     from tools.eval.function_table import observe
     from tools.kvm_guest.command import qemu_command
-    observe('guest', image=str(image), raw=str(out), label=label,
+    observe('guest', journal=function_events, image=str(image), raw=str(out), label=label,
             input_use='retained' if Path(image).is_file() else 'unrecorded')
     # The launch payload (initramfs, cpio listing, export helper) is rebuildable
     # scratch, 60 MB and more per guest. Under raw it duplicates the inputs once
@@ -442,11 +442,14 @@ def run_guests(arms, run, *, jobs=2, receipt):
     if jobs not in (1,2,3):raise ValueError('guest jobs must be 1, 2 or 3')
     arms=list(arms)
     if len(set(arms))!=len(arms):raise ValueError('guest arm labels must be unique')
+    from tools.eval.function_table import event_journal, journal_events
+    journal = event_journal()
     start=time.monotonic()
     def execute(arm):
         began=time.monotonic()
         try:
-            run(arm)
+            with journal_events(journal):
+                run(arm)
             return dict(arm=arm,start_seconds=began-start,
                         end_seconds=time.monotonic()-start,ok=True,error='')
         except Exception as error:
