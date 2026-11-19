@@ -275,7 +275,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Userspace reference workloads for live native entry replacement. | [low_level_workload.c](../runtime/measure/low_level_workload.c) |
 | Incremental userspace workload builds in the configured kernel tree. | [Makefile](../runtime/measure/Makefile) |
 | Provide mandatory readonly.bpf implementation; entry points `reader`, `forward`, `outer`. | [mandatory_readonly.bpf.c](../runtime/measure/mandatory_readonly.bpf.c) |
-| Write and read bounded CSV result tables. | [measurement.py](../runtime/measure/measurement.py) |
+| Write and read bounded CSV result tables; replaced tables move intact into numbered previous-data folders, outside the current pagination. | [measurement.py](../runtime/measure/measurement.py) |
 | Separate native body-entry evidence from entries into containing callers. | [native_coverage.py](../runtime/measure/native_coverage.py) |
 | Userspace integrity workload held across native entry publications. | [native_pressure.c](../runtime/measure/native_pressure.c) |
 | Userspace callers for functional coverage across native entry switches. | [native_subsystems.c](../runtime/measure/native_subsystems.c) |

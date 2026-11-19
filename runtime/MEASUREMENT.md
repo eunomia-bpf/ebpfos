@@ -96,6 +96,10 @@ differential checks remain in the workload reader.
 Long extracts are numbered `NAME-01.csv`, `NAME-02.csv`, and so on, each at
 most 1 MB. Small extracts keep `NAME.csv`. `runtime.measure.measurement.table_rows`
 reads either representation in row order; the compressed raw retains all rows.
+When an extraction changes, its complete previous CSV table moves into
+`NAME-previous/001/`, then `002/`, and so on. This includes pages replaced
+at the same filename and pages left over by a shorter extraction. Current
+readers use only the top-level table; prior result pages are retained.
 
 [First real KVM use and bounded costs](../experiments/eval/named-measure/analysis.md):
 the already-linked munmap entry, unchanged libsodium and a syscall control.

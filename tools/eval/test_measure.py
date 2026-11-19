@@ -1244,6 +1244,32 @@ class Measurement(unittest.TestCase):
             self.assertGreater(int.from_bytes(retained.read_bytes()[4:8], 'little'), 0)
             scope_interval.packed(retained, value)
             self.assertEqual(retained.read_bytes()[4:8], b'\0'*4)
+        self._retained_csv_pages_survive_republication()
+
+    def _retained_csv_pages_survive_republication(self):
+        from runtime.measure.measurement import table, table_rows
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            rows = [dict(value=str(index)+'x'*600_000) for index in range(3)]
+            table(root, 'rows', rows)
+            originals = {p.name: p.read_bytes() for p in root.glob('rows-*.csv')}
+            self.assertEqual(len(originals), 3)
+            table(root, 'rows', rows)
+            self.assertFalse((root/'rows-previous').exists())
+            table(root, 'rows', [dict(value='short')])
+            self.assertEqual(table_rows(root, 'rows'), [dict(value='short')])
+            self.assertEqual({p.name: p.read_bytes() for p in
+                             (root/'rows-previous/001').iterdir()}, originals)
+            table(root, 'rows', [dict(value='changed')])
+            self.assertEqual((root/'rows-previous/002/rows.csv').read_text(), 'value\nshort\n')
+            table(root, 'rows', rows)
+            self.assertEqual((root/'rows-previous/003/rows.csv').read_text(), 'value\nchanged\n')
+            self.assertEqual(table_rows(root, 'rows'), rows)
+            with self.assertRaises(ValueError):
+                table(root, 'rows', [dict(value='x'*1_000_001)])
+            self.assertEqual(table_rows(root, 'rows'), rows)
+            self.assertEqual(sorted(p.name for p in (root/'rows-previous').iterdir()),
+                             ['001', '002', '003'])
 
     def test_supplied_rung_image_is_measured_without_rebuilding_its_mechanism(self):
         with tempfile.TemporaryDirectory() as directory:
