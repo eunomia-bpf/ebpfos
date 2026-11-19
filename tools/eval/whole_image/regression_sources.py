@@ -4,7 +4,7 @@ import gzip
 import json
 from pathlib import Path
 from zipfile import ZIP_STORED, ZipFile
-from tools.common import json_lines, write_packed
+from tools.common import json_lines, write_packed, write_csv_stream
 
 
 def capture(raw, previous, rows, prior_roots, regressed=()):
@@ -81,9 +81,7 @@ def publish(raw, previous, output):
         (manifest, FIELDS, records),
         (counts, ['metric', 'value'], [dict(metric=k, value=v) for k, v in summary.items()])]:
         with path.open('w') as stream:
-            writer = csv.DictWriter(stream, fieldnames=fields, lineterminator='\n')
-            writer.writeheader()
-            writer.writerows(values)
+            write_csv_stream(stream, values, fields)
         if path.stat().st_size > 1_000_000:
             raise ValueError('regression input extract exceeds 1 MB')
     analysis = output/'regression-typed-inputs.md'

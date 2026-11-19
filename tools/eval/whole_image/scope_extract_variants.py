@@ -8,7 +8,7 @@ import subprocess
 import shutil
 import time
 import os
-from tools.common import thread_map, write_packed
+from tools.common import thread_map, write_packed, write_csv_stream
 
 
 def main():
@@ -124,5 +124,5 @@ def main():
         table.append(dict(id=index,function=name,original=name in original_names,
                           before=str(before),after=str(after),changed=before.read_bytes()!=after.read_bytes()))
     with(raw/'inputs.csv').open('w')as stream:
-        w=csv.DictWriter(stream,list(table[0]),lineterminator='\n');w.writeheader();w.writerows(table)
+        write_csv_stream(stream, table, list(table[0]))
     print(json.dumps(dict(changed_definitions=len(changed),selected_units=len(selected))),flush=True)

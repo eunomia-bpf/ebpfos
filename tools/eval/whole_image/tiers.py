@@ -5,7 +5,7 @@ import csv
 import gzip
 import json
 from pathlib import Path
-from tools.common import json_lines
+from tools.common import json_lines, write_csv_stream
 
 OPTIONS = frozenset('ABCDEF')
 FIELDS = ['tier', 'functions', 'compiled', 'own_body_admitted', 'closure_complete', 'verified_linked']
@@ -56,8 +56,7 @@ def project_frozen_source(cohorts, source_rows, out):
         records = [frozen_source_record(name, source_rows.get(name)) for name in names]
         path = out / ('frozen-source-' + label + '.csv')
         with path.open('w') as stream:
-            writer = csv.DictWriter(stream, fieldnames=list(frozen_source_record('', None)), lineterminator='\n')
-            writer.writeheader();writer.writerows(records)
+            write_csv_stream(stream, records, list(frozen_source_record('', None)))
         if path.stat().st_size > 1_000_000:raise ValueError('CSV exceeds repository limit: ' + str(path))
         summaries.append(dict(cohort=label, names=len(names),
             present=sum(r['present_in_census'] for r in records),
@@ -72,8 +71,7 @@ def project_frozen_source(cohorts, source_rows, out):
             entry_bindings_replayed=False))
     with (out / 'frozen-source.csv').open('w') as stream:
         if summaries:
-            writer = csv.DictWriter(stream, fieldnames=list(summaries[0]), lineterminator='\n')
-            writer.writeheader();writer.writerows(summaries)
+            write_csv_stream(stream, summaries, list(summaries[0]))
     return summaries
 
 

@@ -29,7 +29,7 @@ def read(path):
     return json.loads(read_input(path, binary=True))
 
 
-from tools.common import write_packed as packed_json
+from tools.common import write_packed as packed_json, write_csv_stream
 
 packed = partial(packed_json, mtime=None)
 
@@ -257,7 +257,7 @@ def report(config,out,destination):
     destination.mkdir(parents=True,exist_ok=True)
     temporary=destination/('results.csv.'+str(os.getpid())+'.tmp')
     with temporary.open('w')as stream:
-        writer=csv.DictWriter(stream,fieldnames=list(records[0]),lineterminator='\n');writer.writeheader();writer.writerows(records)
+        write_csv_stream(stream, records, list(records[0]))
     temporary.replace(destination/'results.csv')
     counts={}
     for compiler in ['old','new']:

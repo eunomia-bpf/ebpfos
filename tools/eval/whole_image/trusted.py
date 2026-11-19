@@ -4,7 +4,6 @@ This reuses the census's final lowered IR. It performs no safety census and
 does not convert compilation success into a load or execution claim.
 """
 import argparse
-import csv
 import gzip
 import json
 from pathlib import Path
@@ -13,7 +12,7 @@ import tempfile
 
 from scope_object_report import code_sections
 from scope_codegen import sections
-from tools.common import thread_map
+from tools.common import thread_map, write_csv_stream
 
 
 def replay(args):
@@ -52,8 +51,7 @@ def replay(args):
     with thread_map(one, chosen, jobs=args.jobs) as mapped_results:
         results = list(mapped_results)
     with (args.raw / 'replay.csv').open('w') as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(results[0]) if results else ['id'],lineterminator='\n')
-        writer.writeheader(); writer.writerows(results)
+        write_csv_stream(stream, results, list(results[0]) if results else ['id'])
     by_name = {r['function']: r for r in results}
     summary = []
     for cohort, group in cohorts.items():
@@ -64,7 +62,7 @@ def replay(args):
             changed_code=sum(r['before'] and r['after'] and not r['same_code'] for r in part),
             with_stack_metadata=sum(r['stack_metadata'] for r in part)))
     with args.summary.open('w') as stream:
-        writer=csv.DictWriter(stream,fieldnames=list(summary[0]),lineterminator='\n');writer.writeheader();writer.writerows(summary)
+        write_csv_stream(stream, summary, list(summary[0]))
     print(json.dumps(summary),flush=True)
 
 

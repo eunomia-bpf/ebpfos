@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 from scope_codegen import sections
-from tools.common import json_lines, thread_map
+from tools.common import json_lines, thread_map, write_csv_stream
 
 
 def code_sections(data):
@@ -68,7 +68,7 @@ def main():
                 BTF_changed=sum('.BTF'in r['changed_sections'].split(';')for r in common),
                 new_KVM_runs=0,admission_gain_measured=False))
     with(a.report/'objects.csv').open('w')as stream:
-        w=csv.DictWriter(stream,list(summary[0]),lineterminator='\n');w.writeheader();w.writerows(summary)
+        write_csv_stream(stream, summary, list(summary[0]))
     with(a.report/'frozen.csv').open('w')as stream:
-        w=csv.DictWriter(stream,list(frozen_summary[0]),lineterminator='\n');w.writeheader();w.writerows(frozen_summary)
+        write_csv_stream(stream, frozen_summary, list(frozen_summary[0]))
     print(json.dumps(summary),flush=True)

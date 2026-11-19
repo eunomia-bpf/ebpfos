@@ -24,7 +24,7 @@ def written(path):
 from functools import partial
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-from tools.common import run_logged
+from tools.common import run_logged, write_csv_stream
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', type=Path, required=True)
@@ -82,5 +82,5 @@ def main():
             type_pairs_added=sum(name in selected for name,typ in after-before),
             scope='source metadata/type inventory; no compiler admission or binding replay'))
     with (out/'frozen.csv').open('w') as stream:
-        writer=csv.DictWriter(stream,fieldnames=list(rows[0]),lineterminator='\n');writer.writeheader();writer.writerows(rows)
+        write_csv_stream(stream, rows, list(rows[0]))
     print(json.dumps(comparison))

@@ -12,7 +12,7 @@ from pathlib import Path
 import time
 
 from report import complete_functions
-from tools.common import read_packed_json as read_json
+from tools.common import read_packed_json as read_json, write_csv_stream
 from tools.common import json_lines
 
 
@@ -157,8 +157,7 @@ def main():
     target = args.out/'results.csv'
     temporary = args.out/'results.csv.tmp'
     with temporary.open('w') as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(result[0]), lineterminator='\n')
-        writer.writeheader(); writer.writerows(result)
+        write_csv_stream(stream, result, list(result[0]))
     temporary.replace(target)
     print(json.dumps(dict(frozen_names_covered=frozen, options_ranked=4,
                          default_pipeline_changed=False, final_tiers_recorded=False)), flush=True)

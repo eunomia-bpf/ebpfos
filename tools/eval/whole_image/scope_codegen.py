@@ -6,13 +6,12 @@ An unchanged-IR control distinguishes compiler roundtrip differences from
 the scope variant's effects.
 """
 import argparse
-import csv
 import gzip
 import json
 from pathlib import Path
 import subprocess
 from tools.aot.elf import ELF
-from tools.common import thread_map, write_packed
+from tools.common import thread_map, write_packed, write_csv_stream
 
 
 def sections(data):
@@ -78,7 +77,7 @@ def main():
     columns=list(rows[0])
     for offset in range(0,len(rows),4000):
         with(report/f'{mode}-codegen-{offset//4000:02d}.csv').open('w')as stream:
-            writer=csv.DictWriter(stream,columns,lineterminator='\n');writer.writeheader();writer.writerows(rows[offset:offset+4000])
+            write_csv_stream(stream, rows[offset:offset+4000], columns)
     summary=dict(option=mode,compiled_originals=len(rows),regenerated=sum(r['variant_emitted']for r in rows),
         codegen_invocations=sum(r['codegen_executed']for r in rows),
         compiled_ELF_equal=sum(r['compiled_ELF_equal']for r in rows),codegen_failures=sum(bool(r['codegen_rc'])for r in rows),
