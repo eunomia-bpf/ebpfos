@@ -32,6 +32,7 @@ sys.path.insert(0, str(ROOT))
 from tools.eval.measure import image_inputs, retain_image_inputs, table  # noqa: E402
 from tools.kvm_guest import guest  # noqa: E402
 from tools.kvm_guest.rip_sampler import sample_rips  # noqa: E402
+from tools.common import write_csv_stream
 
 WORKLOAD = '''echo EBPFOS | /bin/busybox cat
 /bin/busybox printf '3\\n1\\n2\\n' | /bin/busybox sort -n
@@ -395,7 +396,6 @@ def tier_check(raw):
     reached, so this table answers per definition, per arm, whether the
     publishing path loads verified definitions through the verifier.
     """
-    import csv
     rows = []
     for path in sorted(raw.glob('*/batch-*/run/transaction.json.gz')):
         receipt = json.loads(gzip.decompress(path.read_bytes()))
@@ -413,9 +413,7 @@ def tier_check(raw):
                              published=int(published)))
     if rows:
         with (raw/'tier-check.csv').open('w', newline='') as file:
-            writer = csv.DictWriter(file, list(rows[0]))
-            writer.writeheader()
-            writer.writerows(rows)
+            write_csv_stream(file, rows, list(rows[0]), lineterminator='\r\n')
 
 
 def main(argv=None):

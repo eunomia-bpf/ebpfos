@@ -12,7 +12,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from functools import partial
-from tools.common import run_logged
+from tools.common import run_logged, write_csv_stream
 from tools.kvm_guest import guest
 
 
@@ -141,8 +141,7 @@ def report(args):
         rows.append(dict(kind='summary', cycle='', arm=arm,
             metric='worker_CPU_ratio_median', value=ratios[arm], source=str(raw.relative_to(ROOT))))
     with (out / 'results.csv').open('w') as stream:
-        writer = csv.DictWriter(stream, fieldnames=['kind', 'cycle', 'arm', 'metric', 'value', 'source'], lineterminator='\n')
-        writer.writeheader(); writer.writerows(rows)
+        write_csv_stream(stream, rows, ['kind', 'cycle', 'arm', 'metric', 'value', 'source'])
     (out / 'config.json').write_text(json.dumps(dict(image_build=str(args.image_build),
         cycles=args.cycles, repeats=args.repeats, raw=str(raw.relative_to(ROOT))), indent=2) + '\n')
     (out / 'analysis.md').write_text(f'One real KVM guest compares native Linux, upstream livepatch and an ftrace IP-redirection trampoline using the same unchanged TTY source and the same nine ioctl cases. Across {args.cycles} rotating cycles, median paired whole-worker CPU ratios are {ratios["livepatch"]:.4f} for livepatch and {ratios["trampoline"]:.4f} for the trampoline; these include startup and validation, and do not measure individual-call overhead. All recorded TTY cases and module operations pass, with restoration between arms. Livepatch transition completion and both module syscall durations remain separate in the table. This is a global baseline; no per-process result, matched eBPF comparison or confidence interval is claimed. Raw `{raw.relative_to(ROOT)}/`; [CSV](results.csv).\n')

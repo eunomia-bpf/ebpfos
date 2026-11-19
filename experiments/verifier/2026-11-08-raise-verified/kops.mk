@@ -34,6 +34,21 @@ KOPS_HOST_TESTS ?= tools/eval/test_measure.py::Measurement::test_original_defini
 kops-host-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) \
 	  $(KOPS_HOST_TESTS)
+.PHONY: kops-retained-csv-controls kops-retained-l8-csv kops-retained-l8b-csv
+# Reuse retained guest observations; these extractors never launch a guest.
+kops-retained-csv-controls: kops-retained-l8-csv kops-retained-l8b-csv
+kops-retained-l8-csv:
+	mkdir -p $(RAW)/retained-csv
+	PYTHONPATH=$(CURDIR) $(PYTHON) -m tools.eval.ptview --inputs $(T)/inputs \
+	  --raw $(T)/raw/environment-cleanup-20261119/ptview-l8/kvm-10 \
+	  --csv $(RAW)/retained-csv/l8.csv --extract-only
+	cmp $(RAW)/retained-csv/l8.csv $(T)/raw/environment-receipts-20261119/l8-rederived.csv
+kops-retained-l8b-csv:
+	mkdir -p $(RAW)/retained-csv
+	PYTHONPATH=$(CURDIR) $(PYTHON) -m tools.eval.ptview_pcid --inputs $(T)/inputs \
+	  --raw $(T)/raw/environment-cleanup-20261119/ptview-l8-pcid/kvm-on-11 --pti on \
+	  --csv $(RAW)/retained-csv/l8b.csv --extract-only
+	cmp $(RAW)/retained-csv/l8b.csv $(T)/raw/environment-receipts-20261119/l8-pcid-rederived.csv
 .PHONY: kops-unreachable-exit-controls
 kops-unreachable-exit-controls:
 	mkdir -p $(RAW)/kops-unreachable-exit-controls-$(KOPS_RUN)

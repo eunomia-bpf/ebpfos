@@ -44,6 +44,7 @@ def refresh(output, previous=None, status=None):
     import csv
     import re
     from pathlib import Path
+    from tools.common import write_csv_stream
     output = Path(output)
 
     def read(directory):
@@ -68,9 +69,7 @@ def refresh(output, previous=None, status=None):
     def write(name, rows):
         path = output / name
         with path.open('w') as stream:
-            writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator='\n')
-            writer.writeheader()
-            writer.writerows(rows)
+            write_csv_stream(stream, rows, list(rows[0]))
         paths.append(path)
 
     write('function-kinds.csv', counts(current.values()))

@@ -7,6 +7,7 @@ from pathlib import Path
 import statistics
 
 from tools.eval.ptview import ARMS, read, run_checks
+from tools.common import write_csv_stream
 
 FIELDS = ('run', 'pti_requested', 'kind', 'mode', 'arm', 'container', 'verdict',
           'pcid', 'invpcid', 'pcide', 'pti', 'la57', 'checks', 'iterations',
@@ -77,10 +78,7 @@ def extract(raw, destination, pti):
     destination.parent.mkdir(parents=True, exist_ok=True)
     header = not destination.exists() or not destination.stat().st_size
     with destination.open('a', newline='') as stream:
-        writer = csv.DictWriter(stream, FIELDS, lineterminator='\n')
-        if header:
-            writer.writeheader()
-        writer.writerows(records)
+        write_csv_stream(stream, records, FIELDS, header=header)
     return all(record['verdict'] != 'failed' for record in records)
 
 

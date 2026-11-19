@@ -1,6 +1,5 @@
 """Check cold-loader record storage, without loading an eBPF program."""
 import argparse
-import csv
 import gzip
 import io
 import json
@@ -98,5 +97,5 @@ def main():
         whole_image_gain_measured=False)
     (raw/'summary.json.gz').write_bytes(gzip.compress(json.dumps(summary).encode()))
     with(report/'results.csv').open('w')as stream:
-        writer=csv.DictWriter(stream,list(summary),lineterminator='\n');writer.writeheader();writer.writerow(summary)
+        write_csv_stream(stream, [summary], list(summary))
     print(json.dumps(summary),flush=True)

@@ -11,6 +11,7 @@ import statistics
 import subprocess
 
 from tools.kvm_guest import guest
+from tools.common import write_csv_stream
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -56,8 +57,7 @@ def main():
         for row in records:
             all_rows.append(dict(copy=copy + 1, **row, source=str((output / 'sched-switch/results.csv.gz').relative_to(ROOT))))
         with (report / 'results.csv').open('w') as stream:
-            writer = csv.DictWriter(stream, fieldnames=list(all_rows[0]), lineterminator='\n')
-            writer.writeheader(); writer.writerows(all_rows)
+            write_csv_stream(stream, all_rows, list(all_rows[0]))
     with (report / 'summary.csv').open('w') as stream:
         writer = csv.writer(stream, lineterminator='\n')
         writer.writerow(['copy', 'metric', 'samples', 'median_ms', 'minimum_ms', 'maximum_ms'])

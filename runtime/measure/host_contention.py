@@ -12,7 +12,7 @@ from runtime.measure.native_trace import trace_lossless
 
 def cohort_table(cohorts, output):
     """Export retained arm observations without changing timings or filtering arms."""
-    import csv
+    from tools.common import write_csv_stream
     from concurrent.futures import ThreadPoolExecutor
 
     def one(item):
@@ -46,10 +46,7 @@ def cohort_table(cohorts, output):
         rows = list(workers.map(one, paths))
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open('w', newline='') as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(rows[0]) if rows else
-                               ['cohort', 'arm', 'raw'], lineterminator='\n')
-        writer.writeheader()
-        writer.writerows(rows)
+        write_csv_stream(stream, rows, list(rows[0]) if rows else ['cohort', 'arm', 'raw'])
     return len(rows)
 
 

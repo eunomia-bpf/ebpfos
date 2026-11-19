@@ -8,6 +8,7 @@ import statistics
 import subprocess
 import sys
 from tools.kvm_guest import case_arguments, write_case_arguments
+from tools.common import write_csv_stream
 
 
 FIELDS = ('run', 'mode', 'arm', 'verdict', 'checks', 'iterations', 'ns_per_pair',
@@ -89,10 +90,7 @@ def extract(raw, destination):
     destination.parent.mkdir(parents=True, exist_ok=True)
     header = not destination.exists() or not destination.stat().st_size
     with destination.open('a', newline='') as stream:
-        writer = csv.DictWriter(stream, FIELDS, lineterminator="\n")
-        if header:
-            writer.writeheader()
-        writer.writerows(rows)
+        write_csv_stream(stream, rows, FIELDS, header=header)
     return all(row['verdict'] == 'pass' for row in rows)
 
 
