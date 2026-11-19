@@ -298,13 +298,18 @@ def json_lines(path):
         yield from map(json.loads, stream)
 
 
+def write_csv_stream(stream, rows, fields, *, extrasaction='raise'):
+    """Serialize a table into the caller's open text stream."""
+    writer = csv.DictWriter(stream, fields, lineterminator='\n', extrasaction=extrasaction)
+    writer.writeheader()
+    writer.writerows(rows)
+
+
 def write_csv(path, rows, fields=None, *, extrasaction='raise'):
     """Serialize a host table; callers retain their size and empty-row policies."""
     with path.open('w') as stream:
         fields = list(rows[0]) if fields is None else fields
-        writer = csv.DictWriter(stream, fields, lineterminator='\n', extrasaction=extrasaction)
-        writer.writeheader()
-        writer.writerows(rows)
+        write_csv_stream(stream, rows, fields, extrasaction=extrasaction)
 
 
 def write_packed(path, value, *, mtime=0, parents=True, sort_keys=False, binary=False):

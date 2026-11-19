@@ -1311,6 +1311,42 @@ class Measurement(unittest.TestCase):
         self._shared_packed_output_contracts()
         self._shared_json_lines_contracts()
         self._extra_field_csv_contracts()
+        self._buffered_csv_contracts()
+
+    def _buffered_csv_contracts(self):
+        from tools.common import write_csv
+        from tools.eval.whole_image import source_dependency_frontier, whole_open
+        rows = [dict(name='a,\n"b"', value=2)]
+        expected = b'name,value\n"a,\n""b""",2\n'
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            direct, buffered = root/'direct.csv', root/'buffered.csv'
+            write_csv(direct, rows)
+            source_dependency_frontier.write(buffered, rows, [])
+            self.assertEqual(direct.read_bytes(), expected)
+            self.assertEqual(buffered.read_bytes(), expected)
+            self.assertEqual(whole_open.csv_bytes(['name', 'value'], rows), expected)
+            self.assertEqual(whole_open.csv_bytes([], []), b'\n')
+            with self.assertRaises(TypeError):
+                whole_open.csv_bytes(None, rows)
+            oversized = [dict(value='μ'*500_000)]
+            missing = root/'missing.csv'
+            for target in (buffered, missing):
+                with self.assertRaisesRegex(ValueError, 'split evidence CSV before publication:'):
+                    source_dependency_frontier.write(target, oversized)
+                self.assertEqual(buffered.read_bytes(), expected)
+                self.assertFalse(missing.exists())
+            with self.assertRaisesRegex(ValueError, 'key CSV exceeds 1 MB'):
+                whole_open.csv_bytes(['value'], oversized)
+            extra = [*rows, dict(name='later', value=3, unexpected=4)]
+            buffered.write_bytes(b'prior buffered output')
+            with self.assertRaises(ValueError):
+                source_dependency_frontier.write(buffered, extra)
+            self.assertEqual(buffered.read_bytes(), b'prior buffered output')
+            direct.write_bytes(b'prior direct output')
+            with self.assertRaises(ValueError):
+                write_csv(direct, extra)
+            self.assertEqual(direct.read_bytes(), expected)
 
     def _extra_field_csv_contracts(self):
         from tools.common import write_csv
