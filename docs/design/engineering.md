@@ -339,6 +339,26 @@ outside archive/history/proto, with a zero net delta for this batch. The
 archive environment ABI is retained; only its process-wide fallback writers
 are replaced by explicit adapter arguments.
 
+Shared tool-build parallelism is now an explicit `--jobs`/`jobs` input
+(`edc12fcb9d`), translated to the existing CMake child environment. Omission
+retains inherited/default behavior. The tool-build caller passes its original
+worker count; benchmark and compiler settings are unchanged. `935846524d`
+composes PYTHONPATH from the existing child-environment copy, preserving its
+prefix and inherited suffix. `b08867c56f` routes single-target builds through
+the existing grouped builder, keeping one CMake-build implementation.
+
+Controls1004/1005/1006 each pass the same existing focused host item in
+1.09/1.06/1.11seconds after their respective source changes. CMake, installation,
+directory creation and lock operations are intercepted; CLI/API configure,
+single/group builds, locator/install handoffs and the caller's first-failure
+behavior are exercised. No compiled artifact or source copy is produced.
+No public test node, kernel/image build, guest or new definition proof occurs.
+
+Literal Python environment occurrences change232→231all tracked,170→169with
+the existing exclusions: one repeated PYTHONPATH query is consolidated. The
+standard PYTHONPATH and CMake parallel environment protocols remain supported.
+Current baseline differences are237/237; no variable-removal count is inferred.
+
 ## Principles
 
 1. **One path.** Every result (a rung's A and B, the six numbers, a function check, a lane's experiment) comes from the same stages, run by the same command, with the same tools.

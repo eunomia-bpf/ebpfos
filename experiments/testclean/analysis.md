@@ -4703,3 +4703,34 @@ library/unit/image build or guest occurs; new definition proofs stay zero.
 No public test node is added. The two removed production references and two
 added test setups leave source totals232/170unchanged, under the existing
 scopes. This is removal of global writers, not of the legacy variable ABI.
+
+### Explicit tool-build workers and one CMake build path, November 19
+
+The question is whether the existing worker choice can be recorded as an
+argument while preserving CMake's child protocol. `edc12fcb9d` exposes
+`--jobs` and optional Python `jobs` across configure/lookup/install/build
+interfaces. The existing tool-build caller passes the same count it formerly
+placed in the environment. Configure and build children still receive that
+value through `CMAKE_BUILD_PARALLEL_LEVEL`; omitted arguments retain the
+inherited/default choice. No range restriction or benchmark setting changes.
+
+`935846524d` reuses the captured child environment when composing PYTHONPATH,
+keeping the repository prefix and inherited suffix. `b08867c56f` delegates the
+single-target adapter to the existing group builder. It emits the same CMake
+command, uses the same child environment and returns the same product path.
+
+Controls1004/1005/1006 each pass the same existing host item in1.09/1.06/1.11
+seconds after the corresponding source change, with four GiB limits and16
+workers. The control exercises actual command parsing and API handoff, default
+and explicit configure/build environments, single/group command shapes,
+locator/install arguments and the caller's first-failure/PYTHONPATH behavior.
+All CMake and install work is intercepted. Directory/lock operations and SDK
+reads use mocks; no build folder, source copy or binary is created. The full
+Ninja fixture remains unexecuted. This is configuration evidence, not a
+compiler-output or kernel proof, and adds no public test node.
+
+No compiler implementation, unit/library/image/base, benchmark setting or
+measurement definition changes; no guest runs and new definition proofs stay
+zero. Source occurrences232→231or170→169under the established scopes reflect
+one consolidated query, not removal of standard environment protocols. The
+prior historical rows remain reproduced without replaying unchanged extractors.

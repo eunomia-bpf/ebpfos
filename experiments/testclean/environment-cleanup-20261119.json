@@ -723,6 +723,35 @@
       "compiler_library_image_builds": 0,
       "guest_items_executed": 0,
       "new_definition_proofs": 0
+    },
+    {
+      "name": "explicit tool-build workers and shared CMake build implementation",
+      "before_revision": "4216cfb869",
+      "argument_revision": "edc12fcb9d",
+      "environment_copy_revision": "935846524d",
+      "after_revision": "b08867c56f",
+      "interface": "--jobs and optional Python jobs across existing toolchain APIs; same CMake child environment and inherited/default behavior",
+      "original_worker_count_preserved": true,
+      "standard_environment_protocols_retained": true,
+      "repeated_query_occurrences_consolidated": 1,
+      "net_occurrences_removed": 1,
+      "intermediate_controls": [
+        {"job": 1004, "trial": "1795097872417595623", "result": "1 passed", "pytest_seconds": 1.09},
+        {"job": 1005, "trial": "1795097947686800771", "result": "1 passed", "pytest_seconds": 1.06}
+      ],
+      "host_control": {
+        "job": 1006,
+        "trial": "1795098056618611657",
+        "result": "1 passed",
+        "pytest_seconds": 1.11
+      },
+      "validation_scope": "Same existing focused host item after each source change; actual CLI/API configure/single/group/locator/install handoffs, child worker/path values and first failure; all CMake/install/directory/lock work intercepted",
+      "single_and_group_builds_share_implementation": true,
+      "public_test_nodes_added": 0,
+      "actual_CMake_runs": 0,
+      "compiler_library_image_builds": 0,
+      "guest_items_executed": 0,
+      "new_definition_proofs": 0
     }
   ],
   "remaining": [
@@ -731,25 +760,24 @@
     "Historical libbpf selection and installed guest-controller/library environment protocols"
   ],
   "latest_source_observation": {
-    "revision": "080a1e1def",
+    "revision": "b08867c56f",
     "baseline": "36986f4bbd",
     "all_tracked_Python_occurrences": {
       "before": 468,
-      "after": 232,
-      "removed_or_consolidated": 236
+      "after": 231,
+      "removed_or_consolidated": 237
     },
     "outside_archive_history_proto_occurrences": {
       "before": 406,
-      "after": 170,
-      "removed_or_consolidated": 236
+      "after": 169,
+      "removed_or_consolidated": 237
     },
     "continuation": {
-      "before_revision": "830544dcc9",
-      "production_process_environment_writes_removed": 2,
-      "test_setup_occurrences_added": 2,
-      "net_occurrences_removed": 0,
-      "legacy_archive_reader_ABI_preserved": true,
-      "shared_CMake_arguments_changed": false
+      "before_revision": "4216cfb869",
+      "repeated_query_occurrences_consolidated": 1,
+      "net_occurrences_removed": 1,
+      "original_worker_count_preserved": true,
+      "standard_child_environment_protocols_retained": true
     },
     "concurrent_source_change_since_cache_snapshot": {
       "prior_snapshot": "6f412fce2e",
@@ -766,5 +794,5 @@
     "extractor_unchanged_after_that_revision": true,
     "rederived_raw": "/workspaces/store/trees/edit-loop-native/raw/environment-receipts-20261119"
   },
-  "latest_validated_code_revision": "080a1e1def"
+  "latest_validated_code_revision": "b08867c56f"
 }

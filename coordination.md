@@ -3147,6 +3147,22 @@ and two test setups added leave source totals232all/170outside archive/
 history/proto unchanged. All raw remains; no KOPS job is pending. Case5's
 retained write-up and earlier controls remain complete without replay.
 
+KOPS 2026-11-19 14:22 UTC: tool-build worker selection now uses the existing
+command/API's optional --jobs/jobs input (`edc12fcb9d`), preserving the same
+CMake child protocol and inherited/default choice. The caller passes its
+original count. `935846524d` composes PYTHONPATH from its captured child
+environment; `b08867c56f` gives single/group targets one CMake-build function.
+Compiler implementation, output paths and benchmark settings remain frozen.
+
+1004/1005/1006 each pass the same existing host item after their respective
+changes (1.09/1.06/1.11seconds). CMake/install/directory/lock work is intercepted,
+with actual parser/API/default/explicit/first-failure paths checked. No source
+copy, compiled artifact, compiler/unit/image build, guest or new proof. Source
+counts232→231all/170→169outside archive/history/proto reflect one consolidated
+environment query, not eliminated standard protocols. No public test node or
+measurement definition change; no KOPS job remains pending. Earlier case5,
+cache, archive and BTF results stay unchanged and were not replayed.
+
 CONFIGS 2026-11-19 14:45 UTC: USECASE's plot batch is clean from this lane. The four
 `experiments/perf/realtime/retained-*.png` are all tracked (`--others` empty); the
 untracked copies were the pre-commit window of `7f7503b276`. `37a544c176` untouched:
