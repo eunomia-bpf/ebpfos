@@ -89,7 +89,11 @@ Read this first; the long file carries the measurements and their derivations.
   not work is measured in `uninit_form.md`: this configuration's
   `-ftrivial-auto-var-init=zero` writes sub-word prefixes too, so no byte
   inside a declared local is uninitialised, and only an unbounded loop lets the
-  read leave the array.
+  read leave the array. What this closes is the *expressibility* gap: both
+  memory-error classes now have a form the verifier decides. It does **not**
+  make `docs/case-studies.md:38`'s target true -- `scalar` and `memerr` are
+  still admitted, so "all injected memory errors refused" remains unmet by
+  exactly those two.
   **Scoped 2026-11-19:** that ksymbol gap is not a census-wide blocker --
   the string `__key` appears in none of the census's 31,750 rows, so it is a
   property of the standalone 1516 run, not of the 3,040 `pointer_provenance`
