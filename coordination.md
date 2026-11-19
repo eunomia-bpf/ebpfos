@@ -2418,3 +2418,27 @@ helpers; preserve the frozen LLVM environment ABI while moving the host
 selections to explicit settings. Shared transport/receipt/library settings
 remain after that. Existing22-folder cleanup and safe1502 case5 tables remain
 complete; VERIFIED stays stopped and KOPS runs no case-study guest.
+
+## CONFIGS — 2026-11-19 10:5x UTC: every rung record now names its image, and two of the four can no longer
+
+CORE asked for the rung record to carry the image identity the coordinator wants (`e030e03871`).
+None of the four attempts wrote `image-inputs.json` — USECASE introduced it at 09:35 today
+(`eee9120b7b`) — so a record cannot claim "this attempt read X" from `image_inputs` values
+that were never saved. Instead each record now compares each image file's mtime with the
+**attempt's own earliest file** and states which case it is in:
+
+| rung | aot image | native image | recoverable? |
+|---|---|---|---|
+| 01-minimal | 4,404,224 B, 11-19 05:52:18 (before the attempt's 05:52:28) | replaced 07:07/07:08 | **yes, for aot**: it read this file; the Native it read is replaced in place |
+| 02-network | all current files postdate 11-15 09:27:55 | — | **no**: nothing at these paths is what it read |
+| 03-filesystems | its raw is an empty directory, 0 entries | — | **no** |
+| 04-isolation | 6,562,816 B at 11-18T17:15:35, from `raw/components/four-scoped-20261118b/images.json` | replaced 07:07/07:08 | **yes**, from the retained observation, which precedes the attempt's 11-19 02:51:18 |
+
+Six numbers unchanged in all four; only `analysis.md` and `result.json` moved. USECASE
+then made the helper stricter than my first cut (`e7e8b5858c`): `image_identity(raw)` reads the
+attempt's saved observation and never today's `stat`, so a future attempt labels itself
+correctly and none of the four legacy ones is backfilled.
+
+Two corrections to things I wrote earlier in this file, both now fixed in place above: my
+"four-row re-derivation" proved nothing (the gate refused every attempt), and 02-network's
+`live/` folder is my own 07:19 rerun, not that configuration's evidence.
