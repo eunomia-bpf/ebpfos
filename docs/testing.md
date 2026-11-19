@@ -755,3 +755,8 @@ replays saved verdict JSON through the existing census summarizer and compares
 `entries.csv` byte-for-byte with an independent original-dialect rendering.
 It reads no image and starts no compiler or guest. Other collector branches
 retain their existing controls; this does not execute every report path.
+Queue1014on `1eb4af1b80` passes the existing I/O item in3.04seconds
+(16workers/4GiB) and byte-reproduces2016historical verdict rows from job867,
+kernel035a7de118. The control receipt records zero new loads/compiler calls;
+this establishes CSV compatibility, not a new verifier or kernel result.
+Raw locations and the unchanged historical scope are in the testclean report.
