@@ -798,6 +798,13 @@ class Measurement(unittest.TestCase):
                              'old rules, not comparable')
             self.assertEqual(functions.measurement_rules(root, dict(timestamp='2026-11-07T00:00:00+00:00')),
                              'rules unrecorded')
+            with patch.object(functions.subprocess, 'run',
+                              side_effect=AssertionError('runner ancestry is not image provenance')):
+                self.assertEqual(functions.measurement_rules(root, dict(
+                    repository=dict(commit='current-runner'),
+                    timestamp='2026-11-19T00:00:00+00:00')), 'rules unrecorded')
+            self.assertIn('receipt checkout; image producer unestablished', output.read_text())
+            self.assertIn('Repository commit / role', output.read_text())
             # Companion metadata contributes only explicit values. A repair
             # commit in prose is never substituted for the tested identity.
             context.write_text(json.dumps(dict(repository=dict(commit='actual-tested', drafts='pending.py'),

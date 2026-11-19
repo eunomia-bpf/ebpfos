@@ -29,6 +29,9 @@ including exact nanosecond timestamps. A current file that predates a raw
 folder is not evidence that a historical attempt read it. Missing legacy
 observations stay empty; report publication never fills them from current
 image paths, and file observations alone establish no guest execution.
+The generated table and CSV retain that repository role. A reporting
+checkout's ancestry does not establish the compiler rules of retained input
+images; later receipts without input-build evidence say `rules unrecorded`.
 Accepted cohort references and scoped historical sources are declared in
 `experiments/measure/function-table/config.json`, without verdict values.
 An explicitly cancelled replay has its own lifecycle row; an exit code never
@@ -104,8 +107,8 @@ condition and does not change the six numbers or their counting rules.
 New measurement and live attempts write `image-inputs.json` in their raw
 folder with the kernel/ELF paths, sizes and make timestamps they read.
 `--resume` compares those observations before preparing objects, reading
-an ELF or overwriting the retained report. An in-place replacement at the
-same path cannot silently reuse the old stages. Legacy raw without this
+an ELF or overwriting the retained report. An in-place replacement that
+changes a recorded size or mtime cannot reuse the old stages. Legacy raw without this
 record remains available for retained-only reporting (`measure --republish`
 for published rows, or `tools.eval.live_summary` for live receipts); current
 files never backfill its missing observations. Size/mtime is an observation,

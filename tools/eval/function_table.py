@@ -395,6 +395,8 @@ def measurement_receipts(root):
             continue
         yield dict(result, nodeid='measure:verified:'+match[1], receipt=str(path),
                    seconds=result.get('step_seconds'), repository=result.get('repository', {}),
+                   repository_role=result.get('repository_role',
+                       'receipt checkout; image producer unestablished'),
                    images=result.get('images') or [dict(image=result['definition_image'])],
                    input_use=result.get('input_use', 'unrecorded'),
                    first_failure=result.get('error', ''), outcome=result.get('status', 'unrecorded'),
@@ -461,14 +463,8 @@ def measurement_rules(root, row):
     boundary = (load(root/'experiments/measure/function-table/config.json') or {}).get('rules_boundary', {})
     if not boundary:
         return 'rules unrecorded'
-    commit = row.get('repository', {}).get('commit')
-    if commit and commit != 'unrecorded':
-        for older, newer, label in ((boundary['commit'], commit, 'at/after '+boundary['commit'][:10]),
-                                     (commit, boundary['commit'], 'old rules, not comparable')):
-            result = subprocess.run(['git', 'merge-base', '--is-ancestor', older, newer],
-                                    cwd=root, capture_output=True)
-            if result.returncode == 0:
-                return label
+    # repository records the receipt/measurement checkout. Its ancestry cannot
+    # establish the compiler rules used to prepare retained input images.
     # A receipt predating removal necessarily used old rules. A later receipt
     # alone says nothing about when its retained compiler inputs were built.
     from datetime import datetime
@@ -513,7 +509,7 @@ def render(root, output, receipts):
              'A/B and verified shares are independent; placement is not an every-body call witness.', '']
     lines += use_case_table(root, output)
     lines += [
-             '| Function | Result | Cohort / scope | Kernel commit / image | Repository commit tested | UTC / seconds | Inputs | First failure | Raw receipt |',
+             '| Function | Result | Cohort / scope | Kernel commit / image | Repository commit / role | UTC / seconds | Inputs | First failure | Raw receipt |',
              '|---|---|---|---|---|---|---|---|---|']
     for label, nodeid in rows:
         if nodeid not in latest:
@@ -539,6 +535,8 @@ def render(root, output, receipts):
         end = row.get('repository_end', {}).get('commit')
         if end and end != commit.split(' ')[0]:
             commit += ' → '+end
+        if row.get('repository_role'):
+            commit += ' ('+row['repository_role']+')'
         failure = row.get('first_failure', '')
         if not failure:
             failure = '—' if row.get('outcome') == 'passed' or row.get('lifecycle') else 'unrecorded'
@@ -608,6 +606,7 @@ def main(argv=None):
             for row in read_receipts(ROOT):
                 records.append(dict(nodeid=row['nodeid'], outcome=row.get('outcome', 'unrecorded'),
                                     repository_commit=row.get('repository', {}).get('commit', 'unrecorded'),
+                                    repository_role=row.get('repository_role', 'unrecorded'),
                                     kernel=image_caption(row), timestamp=row.get('timestamp', 'unrecorded'),
                                     seconds=row.get('seconds'), input_use=row.get('input_use', 'unrecorded'),
                                     cohort=row.get('cohort', ''), scope=row.get('scope', ''),
