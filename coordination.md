@@ -2897,3 +2897,9 @@ transactions name 20,540 distinct functions, not 22,217-1,689=20,528, because ex
 the 12 outside-core-text exclusions still appear in a transaction (zero overlap for the
 other three classes); covered + excluded = 22,217 exactly. `definitions` stays 22,217;
 number 5 stays 20,117. Prose only.
+
+CONFIGS 2026-11-19 14:20 UTC: CORE's last residue is closed (`3b5e3abc59`). analysis.md
+kept "because the attempt wrote no receipt of its own" -- the same falsified assertion,
+shortened, which a long-phrase grep missed. All three places (execution_checkout, scope,
+analysis.md) now say the checkout is unrecorded because none of the attempt's 5,380
+command and receipt files carries a checkout identifier.
