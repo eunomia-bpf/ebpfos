@@ -15,5 +15,10 @@
   "fixtures": "Synthetic report inventories cover caller policies. Four retained observer streams test decoding equality without inventing compiler verdicts or measurements.",
   "results": "tests/framework-results.csv",
   "file_lengths": "experiments/testclean/applied/merges-20261119.csv",
-  "limits": "Existing component controls use installed host compiler helpers and synthetic C/IR fixtures; guest launchers are mocked. No kernel execution or performance gain follows."
+  "limits": "Existing component controls use installed host compiler helpers and synthetic C/IR fixtures; guest launchers are mocked. No kernel execution or performance gain follows.",
+  "followup_selected": [
+    "tools/eval/test_measure.py",
+    "tools/eval/whole_image/test_batch.py::Results::test_resumed_logs_merge_new_members_and_preserve_changed_attempts"
+  ],
+  "followup_scope": "Tier pagination and in-memory archive transport, followed by measurement module and existing archive-resume control; no full-root run."
 }

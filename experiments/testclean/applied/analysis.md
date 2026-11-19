@@ -497,3 +497,39 @@ These are saved observer records, not actual report/census inventories,
 fresh samples or a long performance profile. Conclusion: the host report
 reader class is consolidated with its distinct caller policies preserved;
 no new kernel verdict or performance ratio follows.
+
+The follow-up adds two tier-projection sites and two archive/partial-report
+sites to that same reader. Together this turn changes **31 sites in 22
+report/publication modules**, plus the shared helper's file-object docstring.
+Tier formulas, completeness flags, recorded verdicts and the six measurement
+definitions stay unchanged. `3a1280b356` preserves the 4,000-row page boundary,
+last-entry overwrite order, duplicate-name-before-later-malformed error and
+the partial page left before a bad source/entry join. Its first fixture
+incorrectly expected completeness to gate `tier()`; the existing function
+groups the recorded option list independently. `bd70e65430` corrects that
+expectation and checks the separate completeness flag stays zero. The
+original 2.23-second fixture failure and corrected 2.21-second pass both stay.
+Related production file lengths are 174 → 172; support grows 491 → 534.
+
+`8629f22898` reuses the same reader with `BytesIO` gzip input in the compact
+archive formatter and with paths in partial hub reports. Text decoding,
+compact field order, uncompressed output bytes, zero gzip timestamp and
+caller-owned buffer lifetime retain their original behavior. The existing
+item passes in 2.38 seconds. This import introduced a directory-outside-root
+dependency regression in `retention`; `810646666d` fixes its project-root
+bootstrap. An isolated Python process with only the report directory supplied
+now imports and calls it from a temporary working directory, 1 passed in
+2.29 seconds. No production verifier or compiler check is added. The decoder
+class's related production totals are 1156 → 1154; the bootstrap changes
+retention 234 → 236. Support grows 534 → 550, including both controls.
+
+After these changes the complete affected measurement module passes
+**27/27 in 2.27 seconds** (`tier-archive-final-module.log/xml`). The existing
+archive-resume item also passes in 1.56 seconds. That item exercises actual
+ZIP members and preceding changed attempts, using synthetic temporary logs.
+The existing bundler retains preceding archive versions and all merged log
+bytes before retiring their directory representation; this batch changes
+its import dependency and compact decoder, not that archival behavior. No
+project raw directory was bundled, moved or removed by this lane. The final
+module run and archive control add zero collected items, leave the full-root
+confirmation with its owner, and establish no kernel execution result.

@@ -626,3 +626,10 @@ saved publication prefixes, recovery errors and sorted observation shards;
 they add zero collected items. Four retained observer JSON-lines streams
 also decode identically, separately from the synthetic compiler inventories.
 The full-root result remains historical.
+After the tier-pagination and archive-file-object follow-up, all 27
+measurement items pass in 2.27 seconds (`tier-archive-final-module.log/xml`),
+and the existing archive-resume item passes in 1.56 seconds. Controls retain
+4,000-row pages, partial-file errors, independent option/completeness fields,
+unchanged compact payload bytes and buffer lifetime. An isolated import
+outside the checkout also passes after the archive reader's path repair.
+These remain host controls with zero new collected items.

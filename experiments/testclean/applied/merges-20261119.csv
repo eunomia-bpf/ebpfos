@@ -103,3 +103,12 @@ utc,class,commit,path,before_lines,after_lines,shared_implementation,proof
 2026-11-19T12:13:33.837607+00:00,retained-publication-streams,a60df4999d,tools/eval/whole_image/object_closure.py,104,103,tools.common.json_lines,results/test-framework-cleanup-20261119/report-streams-final.log
 2026-11-19T12:13:33.837607+00:00,retained-publication-streams,a60df4999d,tools/eval/whole_image/prefix_refresh.py,30,31,tools.common.json_lines,results/test-framework-cleanup-20261119/report-streams-final.log
 2026-11-19T12:13:33.837607+00:00,retained-publication-streams,a60df4999d,tools/eval/whole_image/scope_object_report.py,75,74,tools.common.json_lines,results/test-framework-cleanup-20261119/report-streams-final.log
+2026-11-19T12:25:32.475475+00:00,tier-pagination-streams,3a1280b356,tools/eval/test_measure_io.py,491,530,tools.common.json_lines,results/test-framework-cleanup-20261119/tier-stream-pagination.log
+2026-11-19T12:25:32.475475+00:00,tier-pagination-streams,3a1280b356,tools/eval/whole_image/tiers.py,174,172,tools.common.json_lines,results/test-framework-cleanup-20261119/tier-stream-pagination.log
+2026-11-19T12:25:32.475475+00:00,tier-fixture-completeness,bd70e65430,tools/eval/test_measure_io.py,530,534,tools.common.json_lines,results/test-framework-cleanup-20261119/tier-stream-pagination-fixed.log
+2026-11-19T12:25:32.475475+00:00,archive-stream-decoding,8629f22898,tools/common.py,358,358,tools.common.json_lines,results/test-framework-cleanup-20261119/archive-stream-decoding.log
+2026-11-19T12:25:32.475475+00:00,archive-stream-decoding,8629f22898,tools/eval/test_measure_io.py,534,542,tools.common.json_lines,results/test-framework-cleanup-20261119/archive-stream-decoding.log
+2026-11-19T12:25:32.475475+00:00,archive-stream-decoding,8629f22898,tools/eval/whole_image/hub_checks.py,563,562,tools.common.json_lines,results/test-framework-cleanup-20261119/archive-stream-decoding.log
+2026-11-19T12:25:32.475475+00:00,archive-stream-decoding,8629f22898,tools/eval/whole_image/retention.py,235,234,tools.common.json_lines,results/test-framework-cleanup-20261119/archive-stream-decoding.log
+2026-11-19T12:25:32.475475+00:00,archive-flat-import,810646666d,tools/eval/test_measure_io.py,542,550,tools.common.json_lines,results/test-framework-cleanup-20261119/archive-flat-import.log
+2026-11-19T12:25:32.475475+00:00,archive-flat-import,810646666d,tools/eval/whole_image/retention.py,234,236,tools.common.json_lines,results/test-framework-cleanup-20261119/archive-flat-import.log
