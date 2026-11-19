@@ -245,10 +245,10 @@ def build_all(build, run, jobs, *, source_root=None):
         'scope-callx', 'scope-arguments', 'result-codec', 'compiled-calls', 'linker')]
     tasks += [('field_authority.o', 'field-authority.o'),
               ('field_authority_load.o', 'field-authority-load.o')]
-    environment = dict(os.environ, CMAKE_BUILD_PARALLEL_LEVEL=str(jobs),
+    environment = dict(os.environ,
                        PYTHONPATH=str(ROOT) + os.pathsep + os.environ.get('PYTHONPATH', ''))
     command = [sys.executable, Path(toolchain.__file__).with_name('__main__.py'),
-               '--source-root', source_root, '--output', build]
+               '--source-root', source_root, '--output', build, '--jobs', str(jobs)]
     for _, target in tasks:
         command += ['--target', target]
     rc, text = invoke(command, run/'build/tools.gz', environment, timeout=None)

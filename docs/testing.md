@@ -172,6 +172,15 @@ It invokes no source capture or compiler and makes no claim about a shared
 CMake builder's archive configuration. External legacy environment readers
 remain compatible.
 
+The shared tool command accepts `--jobs`, also available as `jobs` on its
+Python APIs. The existing whole-image tool-build caller passes its original
+worker count explicitly. Configure and build children still receive the same
+`CMAKE_BUILD_PARALLEL_LEVEL`; omission retains inherited/default behavior.
+The focused first-failure host control intercepts CMake, installation and
+directory/lock operations to check default/explicit configure, single/group
+build, locator and CLI handoffs. Its full Ninja fixture is a separate existing
+item that compiles tools and is not part of these configuration-only controls.
+
 The retained argument/result and callback fixture interfaces are in
 [runtime/tests/test_readonly_result_kvm.py](../runtime/tests/test_readonly_result_kvm.py)
 and [runtime/tests/test_unused_arguments_kvm.py](../runtime/tests/test_unused_arguments_kvm.py).

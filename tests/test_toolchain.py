@@ -102,6 +102,7 @@ def test_build_all_stops_at_the_first_failure(monkeypatch, tmp_path):
     from tools.eval.whole_image import run as compiler
     calls = []
     selected = []
+    original_path = toolchain.path
     def locate(name, **options):
         selected.append((name, options))
         return tmp_path/name
@@ -112,13 +113,53 @@ def test_build_all_stops_at_the_first_failure(monkeypatch, tmp_path):
         assert toolchain.main(arguments) == 0
         assert selected[-1][0] == 'bpf-codegen'
         assert selected[-1][1]['bpf_source'] == (source or 'auto')
+    _parallel_arguments(monkeypatch, tmp_path, selected, original_path)
 
     def failed_build(command, log, environment, *, timeout):
         calls.append(command)
         assert timeout is None
+        assert command[command.index('--jobs')+1] == '2'
         return 1, 'actual first build failure'
 
     monkeypatch.setattr(compiler, 'invoke', failed_build)
     with pytest.raises(RuntimeError, match='actual first build failure'):
         compiler.build_all(tmp_path / 'outputs', tmp_path / 'logs', 2)
     assert len(calls) == 1
+
+
+def _parallel_arguments(monkeypatch, root, selected, original_path):
+    from contextlib import nullcontext
+    from unittest.mock import patch
+    monkeypatch.setenv('CMAKE_BUILD_PARALLEL_LEVEL', '17')
+    for jobs in (None, 5):
+        assert toolchain.main(['bpf-codegen', *(['--jobs', str(jobs)] if jobs is not None else [])]) == 0
+        assert selected[-1][1].get('jobs') == jobs
+    assert toolchain._environment(5)['CMAKE_BUILD_PARALLEL_LEVEL'] == '5'
+    assert toolchain._environment()['CMAKE_BUILD_PARALLEL_LEVEL'] == '17'
+    for jobs, expected in ((None, '17'), (5, '5')):
+        with patch.object(toolchain.subprocess, 'run') as run:
+            toolchain._build('record-only', root, jobs=jobs)
+            assert run.call_args.kwargs['env']['CMAKE_BUILD_PARALLEL_LEVEL'] == expected
+            toolchain._build_many(['record-only', 'peer'], root, jobs=jobs)
+            assert run.call_args.kwargs['env']['CMAKE_BUILD_PARALLEL_LEVEL'] == expected
+            assert run.call_args.args[0] == ['cmake', '--build', str(root), '--target', 'record-only', 'peer']
+        with patch.object(toolchain, 'HOME', root/'metadata-only-toolchain'), \
+             patch.object(Path, 'mkdir'), patch.object(toolchain, 'file_lock', return_value=nullcontext()), \
+             patch.object(toolchain.subprocess, 'run') as configure:
+            with toolchain.configured(source_root=root/'source-path', jobs=jobs):
+                pass
+        assert configure.call_args.kwargs['env']['CMAKE_BUILD_PARALLEL_LEVEL'] == expected
+        with patch.object(toolchain, 'configured', return_value=nullcontext(root)) as configure, \
+             patch.object(Path, 'read_text', return_value='{}'), \
+             patch.object(toolchain, '_build', return_value=root/'record-only') as build:
+            assert original_path('record-only', jobs=jobs) == root/'record-only'
+        assert configure.call_args.kwargs.get('jobs') == jobs
+        assert build.call_args.kwargs.get('jobs') == jobs
+    with patch.object(toolchain, 'configured', return_value=nullcontext(root)) as configure, \
+         patch.object(toolchain, '_build_many') as build:
+        assert toolchain.main(['--target', 'record-only', '--jobs', '5']) == 0
+    assert configure.call_args.kwargs['jobs'] == 5
+    assert build.call_args.kwargs['jobs'] == 5
+    with patch.object(toolchain, '_install'):
+        toolchain.install('record-only', root/'unused-output', jobs=5)
+    assert selected[-1][1]['jobs'] == 5

@@ -20,9 +20,11 @@ PROJECT = ROOT / 'tools/componentizer/whole_kernel/llvm_bpf'
 CCACHE = shutil.which('ccache')
 
 
-def _environment():
+def _environment(jobs=None):
     """ccache keeps compiled objects across build folders; Ninja decides what to rebuild."""
     environment = dict(os.environ)
+    if jobs is not None:
+        environment['CMAKE_BUILD_PARALLEL_LEVEL'] = str(jobs)
     if CCACHE:
         environment.update(CCACHE_DIR='/workspaces/store/ccache', CCACHE_BASEDIR='/workspaces',
                            CCACHE_NOHASHDIR='1', CCACHE_MAXSIZE='20G')
@@ -31,7 +33,8 @@ def _environment():
 
 @contextmanager
 def configured(source_root=None, kernel_source=None, library=None, *,
-               library_dir=None, cxx=None, llvm_config=None, clang_cpp_library=None, bpf_source='auto'):
+               library_dir=None, cxx=None, llvm_config=None, clang_cpp_library=None, bpf_source='auto',
+               jobs=None):
     root = ROOT if source_root is None else Path(source_root).resolve()
     source = str(bpf_source)
     kernel = root / 'kernel' if kernel_source is None else Path(kernel_source).resolve()
@@ -66,40 +69,44 @@ def configured(source_root=None, kernel_source=None, library=None, *,
                        captured_archive.read_bytes() == Path(archive).read_bytes())
         if not (frozen and kernel.resolve().is_relative_to(root) and
                 (work / 'build.ninja').is_file() and same_archive):
-            subprocess.run(command, check=True, stdout=sys.stderr, env=_environment())
+            subprocess.run(command, check=True, stdout=sys.stderr, env=_environment(jobs))
         yield work
 
 
 def path(name, *, source_root=None, kernel_source=None, library=None,
-         library_dir=None, cxx=None, llvm_config=None, clang_cpp_library=None, bpf_source='auto'):
+         library_dir=None, cxx=None, llvm_config=None, clang_cpp_library=None, bpf_source='auto',
+         jobs=None):
     """Build with Ninja, then retain the result for callers already using it."""
+    parallel = dict(jobs=jobs) if jobs is not None else {}
     with configured(source_root, kernel_source, library, library_dir=library_dir,
                     cxx=cxx, llvm_config=llvm_config, clang_cpp_library=clang_cpp_library,
-                    bpf_source=bpf_source) as work:
+                    bpf_source=bpf_source, **parallel) as work:
         sdk = json.loads((work / 'sdk.json').read_text())
         if name in sdk:
             return Path(sdk[name])
-        return _build(name, work)
+        return _build(name, work, **parallel)
 
 
-def _build(name, work):
+def _build(name, work, *, jobs=None):
     """Ninja rebuilds the target only when its inputs changed. configured() holds the folder's lock."""
     subprocess.run(['cmake', '--build', str(work), '--target', name],
-                   check=True, stdout=sys.stderr, env=_environment())
+                   check=True, stdout=sys.stderr, env=_environment(jobs))
     return work / 'libbpf/libbpf.a' if name == 'libbpf' else work / 'bin' / name
 
-def _build_many(names, work):
+def _build_many(names, work, *, jobs=None):
     """One Ninja invocation, so independent targets compile in parallel."""
     subprocess.run(['cmake', '--build', str(work), '--target', *names],
-                   check=True, stdout=sys.stderr, env=_environment())
+                   check=True, stdout=sys.stderr, env=_environment(jobs))
 
 
 def install(name, output, *, source_root=None, kernel_source=None, library=None,
-            library_dir=None, cxx=None, llvm_config=None, clang_cpp_library=None, bpf_source='auto'):
+            library_dir=None, cxx=None, llvm_config=None, clang_cpp_library=None, bpf_source='auto',
+            jobs=None):
     """Retain the old named output without overwriting a borrowed inode."""
     binary = path(name, source_root=source_root, kernel_source=kernel_source, library=library,
                   library_dir=library_dir, cxx=cxx, llvm_config=llvm_config,
-                  clang_cpp_library=clang_cpp_library, bpf_source=bpf_source)
+                  clang_cpp_library=clang_cpp_library, bpf_source=bpf_source,
+                  **(dict(jobs=jobs) if jobs is not None else {}))
     return _install(binary, output)
 
 
@@ -133,11 +140,14 @@ def main(arguments=None):
     parser.add_argument('--cxx')
     parser.add_argument('--llvm-config')
     parser.add_argument('--clang-cpp-library', type=Path)
+    parser.add_argument('--jobs', type=int, help='CMake workers; omitted retains the inherited/default choice')
     args = parser.parse_args(arguments)
     options = dict(source_root=args.source_root, kernel_source=args.kernel_source,
                    library=args.library, library_dir=args.library_dir, cxx=args.cxx,
                    llvm_config=args.llvm_config, clang_cpp_library=args.clang_cpp_library,
                    bpf_source=args.bpf_source)
+    parallel = dict(jobs=args.jobs) if args.jobs is not None else {}
+    options.update(parallel)
     if args.name:
         if args.output is None:
             print(path(args.name, **options))
@@ -151,7 +161,7 @@ def main(arguments=None):
                 query = subprocess.check_output(['ninja', '-C', str(work), '-t', 'query', 'toolchain'], text=True)
                 names = sorted({line.strip()[4:] for line in query.splitlines()
                                 if line.strip().startswith('bin/')} | {'pahole'})
-            _build_many(names, work)
+            _build_many(names, work, **parallel)
             if args.output is not None:
                 args.output.mkdir(parents=True, exist_ok=True)
                 for name in names:
