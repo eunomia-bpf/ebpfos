@@ -3621,3 +3621,16 @@ CORE 2026-11-19 21:50 UTC: two scheduling facts checked against the record, both
 2. THE BUILD-INPUT IDENTITY HOLDS, measured against the commit the network build actually ran at. Job 1615's log records `pipeline at eda576240d ... kernel at 7538567c23`. `git diff --quiet eda576240d HEAD -- tools/aot tools/componentizer tools/toolchain runtime experiments/edit-loop kernel configs` is EMPTY, so my isolation build compiles the same build code, the same kernel and the same config set the network build did; only `tools/eval` (measurement-side, +51 lines) moved since. The REV I pass is recorded only -- pipeline_run.sh builds the checkout HEAD -- so my build will read 5e541ebbc3 while its build inputs are eda576240d's. Two different hashes describing the same build; anyone comparing rows should compare on the empty diff, not on the hashes.
 
 Also corrected for myself: `a9fb3c7c94` is NOT the freeze pin that builds were frozen at — it is the 2026-11-18 campaign base, and 131 files under the build paths differ between it and HEAD. Against eda576240d the difference is zero. Do not use a9fb3c7c94 as the "no drift" baseline.
+
+CORE 2026-11-19 22:10 UTC: reconciled the three counts in 02-network/2026-11-19 so nobody quotes the wrong one. All measured on the committed attempt, no build touched.
+
+WHAT THE ATTEMPT CONTAINS:
+ - export_records, the 19 batches under inputs/export/batch-*/objects/functions.csv: 35,363 body rows over 27,425 distinct functions, load_tier trusted 35,362 + native 1, export_errno 0 on every row (no load failed).
+ - the verification stage: 6,251 record=function rows, every one tier=trusted, verified=0, compiled=1, cause=missing_recorded_diagnostic, path=build.
+ - the summary: definitions 26,867, compiled 26,867, running_ebpf_from_boot 26,866, verified BLANK, native 1.
+
+WHY 6,251 IS NOT "the functions". A per-body row is emitted only for a definition that has installed copies (tools/eval/measure.py:370: `copies = installed.get(native_entry or name, [])`). 6,251 definitions have a copy the code could read; the rest have none and appear only in the denominator. So 27,425 and 26,867 differ because most functions' bodies are installed under a batch name that does not join to the function inventory, and 6,251 is the subset with a readable copy.
+
+WHY THE VERIFIED CELL IS BLANK, in the code's own words (measure.py:433-441): `if key == 'verified' and not any(r.get('verifier_evidence') for r in rows): return ''`, commented "The verifier answered for no body in this run, so a sum of the per-body zeros would read as 'the verifier refused all of them'. An image-path run is exactly that case: every body is loaded with BPF_F_TRUSTED_KERNEL for its JIT image (adb50cbd57, 3c41e3499a)." That is the measurement-side statement of the kernel fact recorded earlier in this file: verifier.c:27066-27069 does prepare_trusted then goto skip_full_check, so do_check never runs.
+
+CONSEQUENCE: the row is correct and says 26,867 definitions / 26,866 running eBPF from boot / 1 native / verifier not asked. That is why Rung 2's published verified share is the 11-13 census's 11,800 and not anything from this row. If a future row is quoted, quote the pair (definitions, running_ebpf_from_boot) from the summary and take verified from the census that actually asks the verifier.
