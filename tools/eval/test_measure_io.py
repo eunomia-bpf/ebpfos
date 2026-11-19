@@ -126,6 +126,79 @@ class MeasurementIOAssertions:
         self._partitioned_csv_contracts()
         self._evaluation_help_contracts()
         self._application_image_contracts()
+        self._matrix_child_environments()
+
+    def _matrix_child_environments(self):
+        from concurrent.futures import ThreadPoolExecutor
+        import os
+        from types import SimpleNamespace
+        from tools.eval.whole_image import regression_matrix as matrix, scratch_space
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for index, inherited in enumerate((None, '', 'parent-tmp')):
+                captured = []
+                def child(argv, **options):
+                    captured.append((argv, options['env']['TMPDIR']))
+                    return SimpleNamespace(pid=73, stdout=io.BytesIO(b'fixture output\n'),
+                                           returncode=0, wait=lambda: 0)
+                def launch(mode):
+                    here = root/str(index)/mode
+                    matrix.main(['--config', str(root/'unused.json'), '--work', str(here/'work'),
+                        '--out', str(here/'out'), '--report', str(here/'report'), '--'+mode])
+                with patch.dict(os.environ, {'PYTHONPATH': 'fixture-python'}), \
+                        patch.object(matrix.subprocess, 'Popen', side_effect=child), \
+                        patch('sys.stdout', io.StringIO()):
+                    if inherited is None:
+                        os.environ.pop('TMPDIR', None)
+                    else:
+                        os.environ['TMPDIR'] = inherited
+                    with ThreadPoolExecutor(max_workers=2) as workers:
+                        list(workers.map(launch, ('detach', 'supervise-worker')))
+                    self.assertEqual(os.environ.get('TMPDIR'), inherited)
+                    self.assertEqual(len(captured), 2)
+                    self.assertEqual({value for _, value in captured},
+                        {str(root/str(index)/mode/'work/tmp') for mode in ('detach', 'supervise-worker')})
+                    for argv, _ in captured:
+                        self.assertNotIn('--detach', argv)
+                        self.assertIn('--config', argv)
+                    with patch.object(matrix.subprocess, 'Popen', side_effect=InterruptedError):
+                        with self.assertRaises(InterruptedError):
+                            launch('detach')
+                    self.assertEqual(os.environ.get('TMPDIR'), inherited)
+            for number, temporary in enumerate((None, root/'selected tmp')):
+                with patch.object(matrix.subprocess, 'check_output', return_value=b'[]') as command:
+                    self.assertEqual(matrix.recipe(root/'source', root/'image', None, temporary=temporary), [])
+                environment = command.call_args.kwargs['env']
+                if temporary is None:
+                    self.assertIsNone(environment)
+                else:
+                    self.assertEqual(environment['TMPDIR'], str(temporary))
+                out = root/('census-control-'+str(number));out.mkdir()
+                result = SimpleNamespace(stdout='{"fixture":true}', check_returncode=lambda: None)
+                with patch.object(matrix, 'evaluation_command', return_value=['fixture-census']), \
+                        patch.object(matrix.subprocess, 'run', return_value=result) as command:
+                    receipt = matrix.start_census(dict(images={'new': 'fixture-image'}), out, 3,
+                                                  temporary=temporary)
+                self.assertEqual(receipt['launch'], {'fixture': True})
+                environment = command.call_args.kwargs['env']
+                if temporary is None:
+                    self.assertIsNone(environment)
+                else:
+                    self.assertEqual(environment['TMPDIR'], str(temporary))
+            out = root/'worker';out.mkdir()
+            process = SimpleNamespace(pid=74, stdout=io.BytesIO(b'run fixture-source;\n'),
+                                      returncode=0, wait=lambda: 0)
+            state = dict(out=out, libbpf='fixture-archive')
+            with patch.dict(os.environ, {'PYTHONPATH': 'fixture-python'}), \
+                    patch.object(scratch_space, 'ROOT', root/'scratch'), \
+                    patch.object(scratch_space, 'allocated', return_value=0), \
+                    patch.object(matrix.subprocess, 'Popen', return_value=process) as command:
+                self.assertEqual(matrix.execute(['fixture-worker'], out, 'worker', state), 0)
+            environment = command.call_args.kwargs['env']
+            self.assertEqual(environment['TMPDIR'], str(root/'scratch/tmp'))
+            self.assertEqual(environment['PYTHONPATH'], str(matrix.ROOT)+os.pathsep+'fixture-python')
+            self.assertEqual(environment['EBPFOS_LIBBPF_ARCHIVE'], 'fixture-archive')
+            self.assertEqual(state['source_run'], 'fixture-source')
 
     def _evaluation_help_contracts(self):
         from tools.common import thread_map
