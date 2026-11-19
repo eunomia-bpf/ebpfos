@@ -1147,8 +1147,12 @@ class Measurement(unittest.TestCase):
         from tools.eval.whole_image import (scope_body_records, scope_failures,
                                            scope_interval, scope_records, scope_report)
         from tools.eval.whole_image import hint_triage, hub_checks, scope_rank
+        from tools.eval.whole_image import (scope_snapshot, scope_native_report,
+            scope_callx_report, module_readiness)
         writers = [scope_report.table, scope_records.table,
-                   scope_body_records.table, scope_interval.table]
+                   scope_body_records.table, scope_interval.table,
+                   scope_snapshot.write, scope_native_report.write,
+                   scope_callx_report.write_csv, module_readiness.table, hint_triage.write]
         rows = [dict(name='a,\n"b"', value=2)]
         expected = 'name,value\n"a,\n""b""",2\n'
         with tempfile.TemporaryDirectory() as directory:
@@ -1163,6 +1167,9 @@ class Measurement(unittest.TestCase):
                 if writer is scope_interval.table:
                     writer(path, [])
                     self.assertEqual(path.read_text(), 'observations\n')
+                elif writer is module_readiness.table:
+                    writer(path, [])
+                    self.assertEqual(path.read_text(), 'module\n')
                 else:
                     with self.assertRaises(IndexError):
                         writer(path, [])
@@ -1171,10 +1178,22 @@ class Measurement(unittest.TestCase):
             scope_failures.write(header, [], ['value', 'name'])
             self.assertEqual(header.read_text(), 'value,name\n')
             for writer, error in [(scope_records.table, ValueError),
-                                  (scope_body_records.table, AssertionError)]:
+                                  (scope_body_records.table, AssertionError),
+                                  (scope_native_report.write, ValueError),
+                                  (scope_callx_report.write_csv, ValueError),
+                                  (module_readiness.table, ValueError),
+                                  (hint_triage.write, AssertionError)]:
                 with self.assertRaises(error):
                     writer(header, [dict(value='x'*1_000_001)])
                 self.assertGreater(header.stat().st_size, 1_000_000)
+            for writer in (scope_snapshot.write, hint_triage.write):
+                writer(header, rows, [])
+                self.assertEqual(header.read_text(), expected)
+            module_readiness.table(header, [], [])
+            self.assertEqual(header.read_text(), '\n')
+            nested = root/'new'/'nested.csv'
+            hint_triage.write(nested, rows)
+            self.assertEqual(nested.read_text(), expected)
             packed = root/'saved.json.gz'
             value = dict(text='μ', numbers=[1, None, False])
             packed.write_bytes(gzip.compress(json.dumps(value).encode(), mtime=0))

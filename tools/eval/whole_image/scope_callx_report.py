@@ -1,17 +1,14 @@
 """Report the complete indirect-call class and retained compiler controls."""
 import argparse
-import csv
 import gzip
 import json
 from collections import Counter
 from pathlib import Path
+from scope_failures import write as write_table
 
 
 def write_csv(path, rows):
-    with path.open('w') as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator='\n')
-        writer.writeheader()
-        writer.writerows(rows)
+    write_table(path, rows)
     if path.stat().st_size > 1024 * 1024:
         raise ValueError('split the CSV: ' + str(path))
 

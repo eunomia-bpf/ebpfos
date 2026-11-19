@@ -11,7 +11,7 @@ import gzip
 import json
 from pathlib import Path
 
-from scope_failures import rank, writer_coverage
+from scope_failures import rank, writer_coverage, write as write_table
 from verifier_diagnostics import classify
 
 
@@ -19,9 +19,7 @@ from scope_interval import rows as records
 
 
 def write(path, rows, fields=None):
-    with path.open('w') as stream:
-        writer = csv.DictWriter(stream, fields or list(rows[0]), lineterminator='\n')
-        writer.writeheader(); writer.writerows(rows)
+    write_table(path, rows, fields or None)
 
 
 def admitted(row, scope):

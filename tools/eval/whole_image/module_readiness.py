@@ -7,6 +7,7 @@ import json
 import io
 from pathlib import Path
 import re
+from scope_failures import write as write_table
 
 REQUESTED = ['drivers/virtio','drivers/block/virtio_blk.c','drivers/char/mem.c',
  'drivers/tty/serial/8250','fs/ramfs','mm/shmem.c','fs/pipe.c','fs/minix',
@@ -52,8 +53,7 @@ def attempted(row): return row is not None and row.get('compilation_attempted') 
 
 def table(filename, rows, fields=None):
     if fields is None: fields=list(rows[0]) if rows else ['module']
-    with filename.open('w') as f:
-        w=csv.DictWriter(f,fieldnames=fields,lineterminator='\n');w.writeheader();w.writerows(rows)
+    write_table(filename, rows, fields)
     if filename.stat().st_size>1_000_000: raise ValueError('CSV exceeds 1 MB: '+str(filename))
 
 

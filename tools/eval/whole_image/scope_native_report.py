@@ -7,12 +7,11 @@ import io
 import json
 import re
 from pathlib import Path
+from scope_failures import write as write_table
 
 
 def write(path, rows):
-    with path.open('w') as stream:
-        writer = csv.DictWriter(stream, list(rows[0]), lineterminator='\n')
-        writer.writeheader(); writer.writerows(rows)
+    write_table(path, rows)
     if path.stat().st_size > 1024 * 1024:
         raise ValueError('split oversized CSV: '+str(path))
 

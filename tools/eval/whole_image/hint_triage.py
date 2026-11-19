@@ -10,6 +10,7 @@ from verifier_diagnostics import classify
 from module_readiness import table_parts
 from publication import locked,submit_locked
 from hub_checks import read
+from scope_failures import write as write_table
 OUT=ROOT/'archive/history/wk-runs/wk-open-image-hint-triage-20261017'
 GROUPS=('hint-able','not hint-able','unknown')
 PRODUCER_FIELDS=('producer_register','producer_state','producer_instruction','producer_native_call','producer_source','producer_kind','producer_detail')
@@ -26,8 +27,7 @@ def csv_rows(p):
  with p.open()as f:return list(csv.DictReader(f))
 def write(p,rows,fields=None):
  p.parent.mkdir(parents=True,exist_ok=True)
- with p.open('w')as f:
-  q=csv.DictWriter(f,fieldnames=fields or list(rows[0]),lineterminator='\n');q.writeheader();q.writerows(rows)
+ write_table(p,rows,fields or None)
  assert p.stat().st_size<=1000000,p
 
 def decision(message,category=''):
