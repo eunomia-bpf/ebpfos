@@ -470,3 +470,34 @@ Operator, 2026-11-18: "现在具体在干嘛? 停掉所有的, 和我讲解, 按
 - Order: the isolation image first (CORE builds it, then the M10 headline run and case study 2; CONFIGS the partial live result of 1466, then the isolation census and live, then case study 1), then minimal, network and file systems, one build each.
 
 - 2026-11-19 07:0x (operator: "有混乱先清理"): clean-up first. USECASE the test framework, CORE one image entry point and one guest starter, CONFIGS the measurement scripts, KOPS the uncited experiment folders. The isolation rebuild at a9fb3c7c94 after the clean-up must match job 1495, which also checks that the clean-up kept behaviour; the remaining isolation case-study runs and the other configurations follow it.
+
+## Clean-up counts (CORE, 2026-11-19, for the coordinator's engineering.md record)
+
+The coordinator asked for the counts before and after in
+`docs/design/engineering.md`. `docs/design/` is the coordinator's to edit, so
+the numbers are recorded here to be copied there.
+
+**Image entry points.** A lane could reach an image build through
+`tools/aot/tree.mk` targets, `experiments/edit-loop/pipeline_run.sh` (which runs
+`tree_steps.sh`, which runs those targets), and separately
+`experiments/measure/rungs/wait-and-build.py` (which ran `make -f
+tools/aot/tree.mk` itself). `tree.mk` gained one `image` target that runs
+`config` then `boot` through `tree_steps.sh` under `step_profile record`;
+`wait-and-build.py` now calls that target and reads the step results back from
+`times.txt` instead of running make. Before: **3** routes to a build. After:
+**1** (`make -f tools/aot/tree.mk image T=<tree> OUT=<records>`).
+
+**Guest starters.** Ours (`experiments/proto` holds 87 more, all under its own
+`archive/`). Files that hand-write a `qemu-system-x86_64` argv outside every
+archive: **8 before, 3 after**.
+- `experiments/v-verifier/run-assembly-calls.py`, `closure_fixture_kvm.py`,
+  `run-list-closures.py`, `run-scalar-differential.py` and
+  `experiments/wk-module-cut/extend_boundary.py` now call
+  `kvm_guest.command.qemu_command(image, initrd, options=...)`; each replacement
+  was checked to produce a **byte-identical** argv to the list it replaced.
+- `experiments/edit-loop/early_boot.sh` was cited by nothing outside
+  `.git/index`; moved to `archive/experiments/edit-loop/early_boot.sh`.
+- The 3 remaining are the builder itself (`tools/kvm_guest/command.py`), the
+  module that embeds it (`tools/kvm_guest/__init__.py`), and
+  `experiments/usecases/uc1-specialized/codegen/e2-whole-chain/measure.py`,
+  where `qemu-system-x86_64` appears only in a `shutil.which` tool check.
