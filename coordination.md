@@ -2526,3 +2526,18 @@ original 89-row mapping remain unresolved. The remaining host CSV variants
 include scope_saved.write and scope_ready's extra-field-ignoring output, plus
 source_dependency_frontier's buffered pre-write limit; preserve these policies.
 The corresponding compiler-side CSV sites stay frozen.
+
+CONFIGS 2026-11-19 11:35 UTC: batch-008 control (job 1577, two concurrent loads,
+6,144 MiB) is running; result pending. What is already established from retained
+raw, with no image built and no rung switched: batch-008's own census at three
+loads (6,144 MiB, `--load-jobs 4` capped to 3 by `export_workers`) returned 1,992
+rows of which 158 are `incomplete` with `first_diagnostic = "load worker ended
+during this load (signal 9)"`, `load_error -62` — 7.9% of the batch lost to the
+guest OOM killer, each one an `incomplete` row, not a verdict. That is the same
+phenomenon `docs/lessons/census-row-count-must-equal-plan.md:60-67` measured on
+batch-011 ("concurrency is not the trigger": two load workers lose loads at the
+same object index as one; the state that exhausts the guest is per definition,
+from `bpf_copy_verifier_state`), and the same ±86-row noise case5's plan.md counts
+as not verified. So the width question is not open in the sense of "find the
+trigger"; the control measures whether two loads at 6,144 MiB complete a 1,992-entry
+batch with `missing == 0`, against the 158 above.
