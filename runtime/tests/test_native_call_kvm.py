@@ -126,7 +126,7 @@ def test_native_calls(request, tmp_path, *, supplied=None, native_call_baseline=
     image = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')
     if not supplied:
-        pytest.skip('set EBPFOS_NATIVE_CALL_INPUTS to the matched kernel build')
+        pytest.skip('matched kernel build required (supplied argument)')
     inputs = Path(supplied)
     assert image and output
     output.mkdir(parents=True, exist_ok=True)

@@ -16,7 +16,7 @@ def test_entry_link_transactions(request, tmp_path, *, supplied=None, entry_link
     image = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')
     if not supplied:
-        pytest.skip('set EBPFOS_ENTRY_LINK_INPUTS to the prepared entry-link module and tools')
+        pytest.skip('prepared entry-link module and tools required (supplied argument)')
     inputs = Path(supplied)
     assert image and image.is_file() and output
     output.mkdir(parents=True, exist_ok=True)

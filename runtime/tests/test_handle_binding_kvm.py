@@ -11,7 +11,7 @@ from tools.kvm_guest import guest
 @pytest.mark.guest
 def test_container_handle_choices(request, tmp_path, *, supplied=None):
     if not supplied:
-        pytest.skip('set EBPFOS_HANDLE_INPUTS to prepared L7 inputs')
+        pytest.skip('prepared L7 inputs required (supplied argument)')
     inputs = Path(supplied)
     image = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')

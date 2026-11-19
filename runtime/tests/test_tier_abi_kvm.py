@@ -13,7 +13,7 @@ from tools.kvm_guest import guest
 @pytest.mark.guest
 def test_trusted_source_pointer_abi(request, tmp_path, *, supplied=None):
     if not supplied:
-        pytest.skip('set EBPFOS_TIER_ABI_INPUTS to the matching module and image-link')
+        pytest.skip('matching module and image-link required (supplied argument)')
     inputs = Path(supplied)
     files = {'fixture.ko': inputs/'tier_abi_fixture.ko', 'image-link': inputs/'image-link'}
     for name, extra in [('good', ''), ('bad', ', long extra')]:

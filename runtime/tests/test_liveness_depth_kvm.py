@@ -10,7 +10,7 @@ from tools.kvm_guest import guest
 @pytest.mark.guest
 def test_liveness_depth(request, tmp_path, *, check=None):
     if not check:
-        pytest.skip('set EBPFOS_LIVENESS_DEPTH_CHECK to the compiled controller')
+        pytest.skip('compiled controller required (check argument)')
     output = request.config.getoption('--guest-results')
     guest(tmp_path, output, request.config.getoption('--kernel-image'),
           {'check': Path(check)},

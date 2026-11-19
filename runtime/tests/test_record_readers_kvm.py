@@ -16,7 +16,7 @@ ROOT=Path(__file__).resolve().parents[2]
 
 @pytest.mark.guest
 def test_record_readers(request,tmp_path, *, supplied=None):
-    if not supplied:pytest.skip('set EBPFOS_RECORD_READER_BTF to the prepared guest vmlinux')
+    if not supplied:pytest.skip('prepared guest vmlinux required (supplied argument)')
     output=request.config.getoption('--guest-results')/'record-readers';output.mkdir(parents=True,exist_ok=True)
     library=libbpf();commands=[]
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),
@@ -63,7 +63,7 @@ def test_record_readers(request,tmp_path, *, supplied=None):
 @pytest.mark.guest
 def test_record_reader_environment_path(request,tmp_path, *, supplied=None):
     from runtime.link.image import compile_trusted
-    if not supplied:pytest.skip('set EBPFOS_RECORD_READER_BTF to the prepared guest vmlinux')
+    if not supplied:pytest.skip('prepared guest vmlinux required (supplied argument)')
     output=request.config.getoption('--guest-results')/'record-reader-environment';output.mkdir(parents=True,exist_ok=True)
     library=libbpf();commands=[]
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),

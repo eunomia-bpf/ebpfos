@@ -12,7 +12,7 @@ ROOT=Path(__file__).resolve().parents[2]
 
 @pytest.mark.guest
 def test_scalar_context(request,tmp_path, *, supplied=None, scalar_context_baseline=None):
-    if not supplied:pytest.skip('set EBPFOS_SCALAR_CONTEXT_INPUTS to the source-built module')
+    if not supplied:pytest.skip('source-built module required (supplied argument)')
     inputs=Path(supplied);output=request.config.getoption('--guest-results')/'scalar-context'
     output.mkdir(parents=True,exist_ok=True);library=libbpf();commands=[]
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),'-I/usr/include/x86_64-linux-gnu']

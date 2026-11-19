@@ -12,7 +12,7 @@ from tools.kvm_guest import guest
 @pytest.mark.guest
 def test_trusted_native_varargs(request, tmp_path, *, inputs=None):
     if not inputs:
-        pytest.skip('set EBPFOS_AOT_VARARGS_INPUTS to the matching fixture and controller')
+        pytest.skip('matching fixture and controller required (inputs argument)')
     inputs = Path(inputs)
     image = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')

@@ -18,7 +18,7 @@ def test_owned_epoch_transactions(request, tmp_path, mode, *, supplied=None):
     image = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')
     if not supplied:
-        pytest.skip('set EBPFOS_OWNED_EPOCH_INPUTS to the source-built inputs')
+        pytest.skip('source-built inputs required (supplied argument)')
     inputs = Path(supplied)
     output = output / mode if output else output
     assert image and image.is_file() and output

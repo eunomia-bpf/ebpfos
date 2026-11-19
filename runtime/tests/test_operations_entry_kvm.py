@@ -16,7 +16,7 @@ def test_operations_entry_transactions(request, tmp_path, *, supplied=None):
     image = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')
     if not supplied:
-        pytest.skip('set EBPFOS_OPERATIONS_ENTRY_INPUTS to the source-built inputs')
+        pytest.skip('source-built inputs required (supplied argument)')
     inputs = Path(supplied)
     assert image and image.is_file() and output
     output.mkdir(parents=True, exist_ok=True)

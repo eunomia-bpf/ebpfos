@@ -10,7 +10,7 @@ from tools.kvm_guest import guest
 @pytest.mark.guest
 def test_binding_points(request, tmp_path, *, supplied=None, source=None):
     if not supplied:
-        pytest.skip('set EBPFOS_BINDING_TOOL to the static BTF/source reader')
+        pytest.skip('static BTF/source reader required (supplied argument)')
     output = request.config.getoption('--guest-results')
     image = request.config.getoption('--kernel-image')
     assert output and image

@@ -18,11 +18,11 @@ def test_call_site_transactions(request, tmp_path, mode, *, supplied=None, call_
     if mode == 'baseline':
         old_image = call_site_baseline_image
         if not old_image:
-            pytest.skip('set EBPFOS_CALL_SITE_BASELINE_IMAGE for the original image')
+            pytest.skip('original image required (call_site_baseline_image argument)')
         image = Path(old_image)
     output = request.config.getoption('--guest-results')
     if not supplied:
-        pytest.skip('set EBPFOS_CALL_SITE_INPUTS to source-built module and tools')
+        pytest.skip('source-built module and tools required (supplied argument)')
     inputs = Path(supplied)
     assert image and image.is_file() and output
     output = output / mode

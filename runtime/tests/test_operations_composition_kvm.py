@@ -14,13 +14,13 @@ from tools.kvm_guest import guest
 @pytest.mark.parametrize('mode', ['baseline', 'composition', 'reserve', 'mixed', 'migration'])
 def test_operations_composition(request, tmp_path, mode, *, supplied=None, composition_baseline_image=None):
     if not supplied:
-        pytest.skip('set EBPFOS_COMPOSITION_INPUTS to prepared fixtures and tools')
+        pytest.skip('prepared fixtures and tools required (supplied argument)')
     inputs = Path(supplied)
     image = request.config.getoption('--kernel-image')
     if mode == 'baseline':
         supplied_image = composition_baseline_image
         if not supplied_image:
-            pytest.skip('set EBPFOS_COMPOSITION_BASELINE_IMAGE for the original image')
+            pytest.skip('original image required (composition_baseline_image argument)')
         image = Path(supplied_image)
         inputs = inputs / 'baseline'
     else:

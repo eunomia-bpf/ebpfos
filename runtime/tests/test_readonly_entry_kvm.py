@@ -22,7 +22,7 @@ def test_readonly_offset_entry(request,tmp_path, *, readonly_offset_inputs=None)
     run_readonly_entry(request,tmp_path,readonly_offset_inputs,offsets=True)
 
 def run_readonly_entry(request,tmp_path,supplied,offsets=False, *, baseline=None, readonly_offset_baseline_codegen=None):
-    if not supplied:pytest.skip('set EBPFOS_READONLY_ENTRY_INPUTS to the source-built module and image-link')
+    if not supplied:pytest.skip('source-built module and image-link required (supplied argument)')
     inputs=Path(supplied);image=request.config.getoption('--kernel-image');output=request.config.getoption('--guest-results')/('readonly-offset'if offsets else'readonly-entry')
     output.mkdir(parents=True,exist_ok=True);library=libbpf();generator=toolchain.path('test-whole_kernel-bpf_codegen');commands=[]
     files={'fixture.ko':inputs/'module/readonly_entry_native.ko','image-link':inputs/'image-link'}

@@ -74,7 +74,7 @@ def test_argument_results(request,tmp_path, *, generator=None, baseline=None):
     loader=tmp_path/'loader'
     run_logged(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands=commands, record=output / 'build.json', record_output=True, text=True)
     files={'loader':loader}
-    if not generator:pytest.skip('set EBPFOS_UNUSED_ARGUMENT_CODEGEN to the production native-ABI backend')
+    if not generator:pytest.skip('production native-ABI backend required (generator argument)')
     positive={13:2,22:2,23:7,24:7,25:2};negative=[14,15,16,17,18,19,21]
     for case in [*positive,*negative]:
         before=tmp_path/f'before-{case}.bc'
@@ -115,7 +115,7 @@ def test_boolean_results(request,tmp_path, *, candidate=None, baseline=None):
     output.mkdir(parents=True,exist_ok=True);library=libbpf();commands=[]
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),
               '-I/usr/include/x86_64-linux-gnu']
-    if not candidate:pytest.skip('set EBPFOS_UNUSED_ARGUMENT_CODEGEN to the production native-ABI backend')
+    if not candidate:pytest.skip('production native-ABI backend required (candidate argument)')
     arms=([('baseline',baseline,True)]if baseline else[])+[('candidate',candidate,True)]
     loader=tmp_path/'loader'
     run_logged(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands=commands, record=output / 'build.json', record_output=True, text=True)
