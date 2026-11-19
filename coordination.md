@@ -2997,6 +2997,32 @@ historical libbpf and installed guest-library interfaces remain compatible.
 No KOPS job is pending. This closes the editable receipt-writer/tree batch;
 remaining protocol work must preserve those existing inputs under the freeze.
 
+KOPS 2026-11-19 13:19 UTC: continued configuration cleanup through code
+`e5ffec57a2`. Component census now takes its loader archive from the existing
+recipe's `libbpf` field (`3a7bad31b2`,995four host items pass); shared tool CLI
+takes backend source from `--bpf-source`, default `auto` (`959da59c25`,996three
+pass); runtime passes its `source_tree` explicitly to the native packager
+adapter (`376d3a3233`). Its historical build-entry sibling and old runner
+archive interfaces stay compatible. Compiler implementation and stored
+products remain frozen; no compiler/library/unit/image build or guest ran.
+
+997retains one fixture import failure and one pass. `e5ffec57a2` corrects
+the driver namespace and CORE's reported lease-hint assertion defect. Make
+strips a leading recipe dash: the old exact-token assertion could miss the
+conditional. The check now normalizes recipe dashes and has a positive
+`make -n` of the removed expression.998passes four existing host items in
+11.73seconds, using actual driver/shell dispatch with a committed recorder
+and intercepted runtime/Clang/locator calls. This supersedes994's stronger
+claim of proving option absence; the source removal itself remains correct.
+
+Source counts234→232all tracked Python,172→170outside archive/history/proto:
+three production references removed, one explicit test setup added. These
+are literal occurrences, not variables or verifier admissions. The prior
+14historical rows remain re-derived; extractors are unchanged and were not
+rerun. No new definition proof, measurement-definition or benchmark change.
+All raw failures/results stay. KOPS has no pending job; next work is remaining
+historical library/guest/link-wrapper protocol boundaries under the freeze.
+
 CONFIGS 2026-11-19 14:45 UTC: USECASE's plot batch is clean from this lane. The four
 `experiments/perf/realtime/retained-*.png` are all tracked (`--others` empty); the
 untracked copies were the pre-commit window of `7f7503b276`. `37a544c176` untouched:

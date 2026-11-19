@@ -4528,7 +4528,9 @@ could not enable the tool's held-lock option through that runner. Source
 the tool's explicitly supplied CLI option. Control994 passes the affected
 host item in11.39 seconds, including its recording make and dry runs; no
 guest is started. This removes one retired shell/make selector and changes
-no Python occurrence count.
+no Python occurrence count. CORE subsequently found that the option assertion
+missed Make's removal of a leading recipe dash;994 alone did not establish
+the option's absence. The corrected998 control below supersedes that claim.
 
 The final source scopes remain234literal `os.environ` occurrences across all
 tracked Python, or172outside archive/history/proto. Relative to this turn's
@@ -4539,3 +4541,44 @@ extractors re-derived the five L8 and nine L8b published rows from retained
 raw into `raw/environment-receipts-20261119`; all original fields agree apart
 from the retained-directory prefix. No compiler/library/image build, guest
 execution or new definition proof is claimed.
+
+### Archive and native-tool configuration handoffs, November 19
+
+The question is whether the remaining host archive/kernel-source selections
+can use their existing arguments and shared recipe without changing compiled
+code or measured work. Source `3a7bad31b2` removes the component loader's
+environment fallback in favor of the existing `libbpf` recipe field. A missing
+field keeps its existing configuration error, now naming that field. Control995
+passes four host items in1.31seconds, checking exact recorded Clang arguments
+with Clang intercepted, plus existing attribution/timeout and image-input
+contracts. The archive remains a genuine input; no loader is built.
+
+Source `959da59c25` retires the shared command's ambient `LLVM_BPF_SOURCE`
+default. Its existing `--bpf-source` argument retains `auto` as default and
+still feeds the same CMake input. The native-backend adapter already passes
+the argument. Control996 passes three existing host items in1.31seconds;
+the locator is intercepted before any configuration/build. CMake and the
+compiler's implementation are unchanged.
+
+Source `376d3a3233` passes the runtime description's `source_tree` as
+`--kernel-source` to the native packager adapter, which now forwards explicit
+options after its output path. Its default repository kernel and conventional
+CXX/LLVM_CONFIG selections remain the same. The historical build-entry
+script retains its separate interface. Control997 records one import failure
+and one pass in11.46seconds: the fixture imported `componentizer` without the
+`tools` namespace. No compiler ran before that failure. Source `e5ffec57a2`
+repairs that import and the earlier lease-hint assertion. Control998 passes
+four host items in11.73seconds. It executes the real driver/shell with the
+committed recorder as its tool interpreter and intercepts the runtime caller
+at packager dispatch. A positive `make -n` evaluates the retired conditional,
+including Make's rewritten dash, so the corrected assertion detects it.
+
+All controls run on will with four GiB limits and16host workers. No test node
+is added, no guest starts, and no compiler/library/unit/image is built. The
+kernel pin, compiler implementation, stored image/base, benchmark settings
+and measurement definitions remain frozen; new definition proofs stay zero.
+The final source counts are232literal Python `os.environ` occurrences, or170
+outside archive/history/proto, compared with234/172 at this turn's start.
+Three production references were removed and one explicit test setup added.
+The unchanged extractors retain the prior14-row reproduction; it is historical
+evidence and this configuration-only continuation does not rerun it.

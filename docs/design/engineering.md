@@ -217,11 +217,40 @@ named test helper and tree assertions remain explicit; no test item was added.
 The retired `PIPELINE_LOCKED_TREE` hint is also removed: the canonical runner
 always cleared it, so its downstream conditional could never pass ownership
 of a held lease. Its standalone tool's explicit option remains available.
-Control994 on `57243342db` passes the affected host item in11.39 seconds,
-including a dry run showing that the obsolete hint cannot enable that flag.
+Control994 on `57243342db` passes the affected host item in11.39 seconds.
+CORE subsequently found that its option assertion missed Make's removal of
+a leading recipe dash. Control998 below replaces that assertion and supplies
+a positive dry-run control;994 alone did not establish the flag's absence.
 No Python occurrence count changes in this final step: all234, or172 with
 the existing archive/history/proto exclusions. The unchanged extractors
 again reproduce all14historical L8/L8b rows apart from their raw prefix.
+
+The archive/configuration continuation through `e5ffec57a2` migrates three
+further boundaries: component census selects its loader archive only from
+the existing recipe's `libbpf` field; the shared tool CLI selects backend
+source through `--bpf-source` (default `auto`); and the runtime passes its
+`source_tree` as the native packager's `--kernel-source` argument. Existing
+native-backend callers already supply their backend argument. The historical
+runner archive protocol and build-entry script remain compatible; neither
+selector is claimed removed from every historical interface.
+
+Control995 passes four host items in1.31seconds,996 three in1.31seconds.
+Control997 retains one test-import failure and one pass; `e5ffec57a2` fixes
+the namespace import and the lease-hint assertion. Control998 passes four
+existing host items in11.73seconds. Clang and tool locators are intercepted;
+the actual native shell dispatch writes arguments through the committed
+recorder, and the old lease conditional is a positive `make -n` control.
+No compiler/library/unit/image build or guest runs. Compiler implementation,
+kernel pin, stored products, benchmark settings and measurement definitions
+stay frozen.
+
+At this source snapshot, literal Python `os.environ` occurrences change
+234→232 across all tracked Python, or172→170 with the same archive/history/
+proto exclusions. Three production references are removed and one explicit
+test environment setup is added. The cumulative reductions from468/406 are
+236 in either scope. These are source occurrences, not distinct selectors
+or new verified definitions. Historical extractors are unchanged after the
+previous14-row reproduction; this continuation does not rerun their work.
 
 ## Principles
 

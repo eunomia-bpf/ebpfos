@@ -561,7 +561,66 @@
         "result": "1 passed",
         "pytest_seconds": 11.39
       },
-      "validation_scope": "Existing recording-make and dry-run host control; obsolete make hint does not claim a held lock; no actual rodata probe or guest",
+      "validation_scope": "Existing recording-make and dry-run host control; CORE found its option assertion missed Make's stripped recipe dash, so this alone did not establish option absence; corrected positive control in job 998",
+      "compiler_library_image_builds": 0,
+      "guest_items_executed": 0,
+      "new_definition_proofs": 0
+    },
+    {
+      "name": "component loader archive from existing shared recipe",
+      "after_revision": "3a7bad31b2",
+      "interface": "--component-config libbpf field",
+      "production_os_environ_occurrences_removed": 1,
+      "test_os_environ_setup_occurrences_added": 1,
+      "net_occurrences_removed": 0,
+      "historical_runner_environment_interface_retained": true,
+      "host_control": {
+        "job": 995,
+        "trial": "1795093735623328647",
+        "result": "4 passed",
+        "pytest_seconds": 1.31
+      },
+      "validation_scope": "Actual loader command and JSON record with Clang intercepted; explicit recipe beats inherited foreign archive; missing recipe field retains configuration error; existing image/attribution/timeout host controls",
+      "compiler_library_image_builds": 0,
+      "guest_items_executed": 0
+    },
+    {
+      "name": "shared tool backend source argument",
+      "after_revision": "959da59c25",
+      "interface": "existing --bpf-source argument, default auto; existing CMake LLVM_BPF_SOURCE input unchanged",
+      "os_environ_occurrences_removed": 1,
+      "host_control": {
+        "job": 996,
+        "trial": "1795093832252314202",
+        "result": "3 passed",
+        "pytest_seconds": 1.31
+      },
+      "validation_scope": "Tool locator intercepted for explicit/default source and existing build-first-failure contract; image input host controls; no CMake or compiler executed",
+      "compiler_library_image_builds": 0,
+      "guest_items_executed": 0
+    },
+    {
+      "name": "native packager source_tree argument and host-control repair",
+      "after_revision": "376d3a3233",
+      "fixed_revision": "e5ffec57a2",
+      "interface": "source_tree passed as --kernel-source after native packager output; historical build-entry interface retained",
+      "os_environ_occurrences_removed": 1,
+      "host_failure": {
+        "job": 997,
+        "trial": "1795093998278609888",
+        "result": "1 failed, 1 passed",
+        "pytest_seconds": 11.46,
+        "cause": "Fixture imported componentizer without tools namespace"
+      },
+      "host_control": {
+        "job": 998,
+        "trial": "1795094083934396215",
+        "result": "4 passed",
+        "pytest_seconds": 11.73
+      },
+      "validation_scope": "Actual driver/shell record explicit/default kernel options with committed recorder; runtime packager caller intercepted; corrected lease-hint check plus positive make dry-run of retired expression",
+      "fixture_source": "symlink to committed tests/test_build_scripts.py; no generated or copied script",
+      "test_nodes_added": 0,
       "compiler_library_image_builds": 0,
       "guest_items_executed": 0,
       "new_definition_proofs": 0
@@ -574,24 +633,25 @@
     "Standalone effects-cache configuration remains outside the migrated fixture group; no standalone compiler was built"
   ],
   "latest_source_observation": {
-    "revision": "57243342db",
+    "revision": "e5ffec57a2",
     "baseline": "36986f4bbd",
     "all_tracked_Python_occurrences": {
       "before": 468,
-      "after": 234,
-      "removed_or_consolidated": 234
+      "after": 232,
+      "removed_or_consolidated": 236
     },
     "outside_archive_history_proto_occurrences": {
       "before": 406,
-      "after": 172,
-      "removed_or_consolidated": 234
+      "after": 170,
+      "removed_or_consolidated": 236
     },
     "continuation": {
-      "before_revision": "810646666d",
-      "process_wide_writer_operations_removed": 4,
-      "new_test_presence_probe_occurrences": 1,
-      "net_occurrences_removed": 3,
-      "retired_shell_make_selectors_removed": 1
+      "before_revision": "ff382bad70",
+      "production_occurrences_removed": 3,
+      "new_test_setup_occurrences": 1,
+      "net_occurrences_removed": 2,
+      "native_packager_shell_environment_selection_removed": true,
+      "historical_build_entry_shell_interface_retained": true
     },
     "unit": "literal os.environ occurrences; retained legacy child ABI and presence-only test probe are separate from a live-variable census",
     "unchanged_historical_rows_rederived": 14,
@@ -599,5 +659,5 @@
     "extractor_unchanged_after_that_revision": true,
     "rederived_raw": "/workspaces/store/trees/edit-loop-native/raw/environment-receipts-20261119"
   },
-  "latest_validated_code_revision": "57243342db"
+  "latest_validated_code_revision": "e5ffec57a2"
 }

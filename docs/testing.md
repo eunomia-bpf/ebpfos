@@ -143,7 +143,7 @@ the locator to check both argument choices without configuring or building.
 The native-component adapter forwards `--kernel-source PATH` after its output
 path. `NativeComponent.build` supplies it from the description's `source_tree`;
 the old `KERNEL_SRC` environment selection is retired at this boundary. The
-build-entry script retains its historical interface. The build-entry host
+build-entry script retains its historical interface. The build-script host
 control records the real shell adapter's arguments and intercepts the runtime
 caller before any compiler executes.
 
