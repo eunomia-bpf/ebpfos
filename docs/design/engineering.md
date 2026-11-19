@@ -83,14 +83,18 @@ For reproducible before/after observations, compare `36986f4bbd` and
 `57928924c0` with identical Git pathspecs. All tracked `*.py` files contain
 468 → 359 literal `os.environ` occurrences. Excluding `archive/**`,
 `history/**` and `experiments/proto/**` gives 406 → 297 (the standalone
-verifier remains included). These scopes differ from the coordinator's
-09:38 inventory above, so their baselines are kept separately. Distinct
+verifier remains included). Counting matching lines instead gives 431 → 324
+for all tracked Python, or 369 → 262 with those exclusions. These explicit
+scopes and units are recorded independently of the coordinator's 09:38
+inventory, whose scan method and source snapshot were not supplied. Distinct
 `EBPFOS_` tokens in tracked py/sh/mk/c/h/cpp/cc/Makefile/CMakeLists.txt sources
 are 229 → 201, or 217 → 178 with those archive exclusions; these token
 counts include macros and historical strings and do not count live settings.
 No permanent scanner or acceptance threshold was added. Remaining work
 includes section-metadata fixture settings, transport and receipt/library
 selection, and the environment ABI still consumed by the frozen compiler.
+The section-metadata fixture has 45 literal occurrences on 42 matching lines,
+including two shared preparation-helper sites.
 
 ## Principles
 

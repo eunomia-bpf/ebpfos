@@ -4266,8 +4266,10 @@ BTF, feature table, cache arguments and compiled controller interfaces stay.
 The 15-group engineering table accounts for 118 selectors and 109 removed
 `os.environ` occurrences. These observations use identical pathspecs at both
 revisions. The coordinator's 09:38 baseline (227 variables /422 uses) is kept
-separately because its scan scope differs; token counts include macros and
-are not a count of live variables.
+separately because its original scan method and source snapshot were not
+supplied. Matching-line counts are also retained:431 →324 for all tracked
+Python, or369 →262 outside archive/history/proto. These differ from literal
+occurrence counts; token counts include macros and are not live-variable counts.
 
 Validation uses focused host controls, not a new guest campaign. Job 970,
 4 GiB and16 pytest workers, passes three existing items in1.67 s. It checks
