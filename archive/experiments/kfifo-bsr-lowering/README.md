@@ -1,3 +1,6 @@
+Archived from experiments/kfifo-bsr-lowering; canonical location: archive/experiments/kfifo-bsr-lowering.
+The original entry and historical links remain compatibility aliases.
+
 # Generic x86 bit scan compiler diagnostic
 
 The existing C++ LLVM MC lifter handles the observed BSR instruction.
@@ -14,6 +17,6 @@ sh experiments/kfifo-bsr-lowering/run.sh \
 The frozen-loader BPF guest recipe is removed. Native-only source-versus-lifted
 compiler oracle fixtures remain diagnostics; they provide no eBPF admission
 or complete kfifo lifecycle credit.
-[Previous description](../../toolchain-before-end-state/kfifo-postcodegen/BSR-COMPILER.md)
-and [earlier measurements](../../toolchain-before-end-state/kfifo-bsr-lowering.md)
+[Previous description](../../history/toolchain-before-end-state/kfifo-postcodegen/BSR-COMPILER.md)
+and [earlier measurements](../../history/toolchain-before-end-state/kfifo-bsr-lowering.md)
 remain history. No new KVM result is claimed by the recipe removal.

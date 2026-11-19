@@ -1,3 +1,6 @@
+Archived from experiments/kfifo-source-closure; canonical location: archive/experiments/kfifo-source-closure.
+The original entry and historical links remain compatibility aliases.
+
 # Unchanged Linux kfifo compiler diagnostic
 
 `run.sh CANONICAL RESULTS [BUILD]` extracts six original closures from pinned
@@ -17,6 +20,6 @@ Standalone fixture/oracle C bodies remain diagnostics; no kfifo ownership or
 complete lifecycle admission is claimed. Missing bodies and compiler failures
 remain visible. The lifter and section passes stay.
 
-[Previous description](../../toolchain-before-end-state/kfifo-postcodegen/SOURCE-COMPILER.md)
-and [earlier measurements](../../toolchain-before-end-state/kfifo-source-closure.md)
+[Previous description](../../history/toolchain-before-end-state/kfifo-postcodegen/SOURCE-COMPILER.md)
+and [earlier measurements](../../history/toolchain-before-end-state/kfifo-source-closure.md)
 are historical; their guest recipes are not current instructions.

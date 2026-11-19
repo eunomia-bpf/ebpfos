@@ -1,13 +1,16 @@
+Archived from experiments/kfifo-ir-capacity; canonical location: archive/experiments/kfifo-ir-capacity.
+The original entry and historical links remain compatibility aliases.
+
 # Historical kfifo extent experiments
 
-[Original report](../../toolchain-before-end-state/kfifo-lifecycle/IR-CAPACITY.md)
+[Original report](../../history/toolchain-before-end-state/kfifo-lifecycle/IR-CAPACITY.md)
 is archived unchanged. Its commands are historical, not current recipes.
 
 The Python-generated migration route and its generator-only runner are removed. Remaining source/IR extent diagnostics are not end-state closure admissions; their historical measurements do not establish general pointer authority or safe switching.
 
 Current migration code production is the C++ LLVM/libbpf
-[version pass](../../../../tools/componentizer/migrate/README.md).
-The [runtime reference model](../../../../runtime) keeps epoch, migration and
+[version pass](../../../tools/componentizer/migrate/README.md).
+The [runtime reference model](../../../runtime) keeps epoch, migration and
 rollback diagnostics. End-state proof still requires a complete compiled
 closure, stock admission and KVM differential execution.
 
@@ -38,4 +41,4 @@ the stopped lane's variable-element KVM recipe. The independent manual
 variable-element probe and explicit-loader driver remain diagnostic fixtures;
 they provide no native route or generated binding. Their map-state descriptor
 model is not an end-state shared-object ownership or switching proof.
-See the [inventory](../../2026-10-06-transitional-removal.md).
+See the [inventory](../../history/2026-10-06-transitional-removal.md).
