@@ -10,7 +10,7 @@ from .commands import BASELINES, CENSUS
 def command(script, *, function_events=None):
     """Call the evaluation command for the selected library handler."""
     script = Path(script).resolve()
-    entry = script.parent.parent / '__main__.py'
+    entry = (script.parent if script.parent.name == 'eval' else script.parent.parent) / '__main__.py'
     name = script.stem.replace('_', '-')
     args = ['baseline', name] if script.parent.name == 'baselines' else [name]
     context = ['--function-events', str(function_events)] if function_events else []

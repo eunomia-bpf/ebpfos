@@ -1,10 +1,16 @@
 #!/bin/sh
 # Run tree targets in order and time each one (docs/design/engineering.md,
 # "Three minutes from edit to boot"). Stops at the first failing target.
-# usage: tree_steps.sh TREE OUT TARGET...
+# usage: tree_steps.sh TREE OUT [--function-events FILE] TARGET...
 set -u
 tree=$1 out=$2
 shift 2
+function_events=
+if [ "${1:-}" = --function-events ]; then
+  function_events=$2
+  shift 2
+fi
+function_events_make=$(printf '%s' "$function_events" | sed 's/\$/$$/g')
 root=$(cd "$(dirname "$0")/../.." && pwd)
 cd "$root"
 mkdir -p "$out"
@@ -28,7 +34,8 @@ for target in "$@"; do
   # through the image target would otherwise build the tree's current rung.
   make -f tools/aot/tree.mk T="$tree" ${RUNG:+RUNG=$RUNG} ${JOBS:+JOBS=$JOBS} \
     ${EXPORT_JOBS:+EXPORT_JOBS=$EXPORT_JOBS} \
-    ${EXTRA_CONFIG:+EXTRA_CONFIG=$EXTRA_CONFIG} "$target" >> "$out/$target.log" 2>&1
+    ${EXTRA_CONFIG:+EXTRA_CONFIG=$EXTRA_CONFIG} \
+    ${function_events:+"FUNCTION_EVENTS=$function_events_make"} "$target" >> "$out/$target.log" 2>&1
   rc=$?
   echo "$target rc=$rc seconds=$(( $(date +%s) - start )) start=$start" | tee -a "$out/times.txt"
   [ $rc -eq 0 ] || exit $rc

@@ -166,6 +166,10 @@ resume, and keeps the owner's journal while establishing its own observation
 state. The legacy environment bridge remains for tree/saved-command
 boundaries that have not yet migrated; this is a compatibility step, with
 no change to test admission or measured definitions.
+Tree callers pass `TREE OUT --function-events FILE TARGET...`; the existing
+runner forwards this as a make argument, and the shared measurement command
+receives the explicit recording context. `live-in-window` accepts the same
+option. Omitted context keeps the usual targets and compiled inputs.
 
 Rung inputs and build/export commands are selected by the committed
 [function-check configuration](../experiments/testclean/config.json) and the

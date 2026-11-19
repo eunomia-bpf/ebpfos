@@ -1,4 +1,5 @@
-"""Build entry points preserve supplied outputs and configurations."""
+#!/usr/bin/env python3
+"""Build entry-point controls; the direct entry records mock make arguments."""
 import os
 from pathlib import Path
 import subprocess
@@ -9,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 
-def test_make_build_roots_share_the_tree_and_honor_environment_overrides(tmp_path, pytestconfig):
+def test_make_build_roots_share_the_tree_and_honor_environment_overrides(tmp_path, pytestconfig, monkeypatch):
     from unittest.mock import patch
     selected = tmp_path/'case-inputs.json'
     with patch.object(pytestconfig.option, 'guest_config', selected):
@@ -61,3 +62,42 @@ def test_make_build_roots_share_the_tree_and_honor_environment_overrides(tmp_pat
             expected += ['--config', str(settings)]
             assert 'case-'+row['path'].removesuffix('.py').replace('/', '__') in config.available_features
         assert shlex.split(command) == [*expected, row['path']]
+    # Exercise both existing shell boundaries with a recording make. It
+    # starts no build and preserves quotes/dollars in an explicit journal.
+    from tools.aot import test_rung
+    from tools.eval.function_table import journal_events
+    journal = tmp_path/"events with 'quotes' $(literal).jsonl"
+    with journal_events(journal), patch.object(test_rung.subprocess, 'run') as launch:
+        test_rung.run_tree('04-isolation', tmp_path/'owner-raw', 'boot')
+    assert launch.call_args.args[0][-4:] == ['--function-events', str(journal), 'config', 'boot']
+    recordings = tmp_path/'make-arguments.jsonl'
+    commands = tmp_path/'commands'
+    commands.mkdir()
+    recorder = commands/'make'
+    recorder.symlink_to(Path(__file__).resolve())
+    tree = tmp_path/'record-only-tree'
+    for selected in (None, journal):
+        context = ['--function-events', str(selected)] if selected else []
+        with monkeypatch.context() as isolated:
+            isolated.setenv('PATH', str(commands)+os.pathsep+os.defpath)
+            subprocess.run(['sh', ROOT/'experiments/edit-loop/pipeline_run.sh', tree,
+                tmp_path/'pipeline-records', *context, 'record-only'], check=True, capture_output=True)
+            subprocess.run(['sh', ROOT/'experiments/edit-loop/tree_steps.sh', tree,
+                tmp_path/'step-records', *context, 'record-only'], check=True, capture_output=True)
+        outer, inner = [json.loads(line) for line in recordings.read_text().splitlines()][-2:]
+        assignment = 'FUNCTION_EVENTS='+str(selected).replace('$', '$$') if selected else None
+        assert (assignment in outer and assignment in inner) if selected else not any(
+            argument.startswith('FUNCTION_EVENTS=') for argv in (outer, inner) for argument in argv)
+        dry = subprocess.check_output(['make', '-n', '-f', ROOT/'tools/aot/tree.mk',
+            'T='+str(tree), 'OUT='+str(tmp_path/'dry-records'), 'IMAGE_TARGETS=record-only',
+            *([assignment] if assignment else []), 'image'], cwd=ROOT, text=True)
+        arguments = shlex.split(dry)
+        assert (arguments[arguments.index('--function-events')+1] == str(selected)) if selected else '--function-events' not in arguments
+
+
+if __name__ == '__main__':
+    import json
+    import sys
+    tree = next(argument[2:] for argument in sys.argv[1:] if argument.startswith('T='))
+    with (Path(tree).parent/'make-arguments.jsonl').open('a') as stream:
+        stream.write(json.dumps(sys.argv[1:])+'\n')

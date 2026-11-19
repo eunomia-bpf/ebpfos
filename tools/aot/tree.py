@@ -309,7 +309,7 @@ def wait_and_build(tree, rung, marker, out, timeout=0, jobs=16, targets=('config
 
 
 def live_in_window(tree, rung, raw=None, census=None, verdicts=None, verdict_fallback=None,
-                   out=None, jobs=16, resume_live=False):
+                   out=None, jobs=16, resume_live=False, function_events=None):
     """Run a rung's live transaction inside the image the rung just built.
 
     A rung is one image at a time, so its live transaction must run before the
@@ -365,7 +365,10 @@ def live_in_window(tree, rung, raw=None, census=None, verdicts=None, verdict_fal
     # unchanged is reused from that raw, and the live stage -- which that
     # attempt did not have -- runs and is published into the same report. A
     # fresh run would re-boot the same image and file the boot a second time.
-    measure = [sys.executable, '-m', 'tools.eval.measure',
+    from tools.eval.cli import command
+    from tools.eval.function_table import event_journal
+    measure = [*command(ROOT/'tools/eval/measure.py',
+                        function_events=function_events or event_journal()),
                '--config', str(tree/'inputs/measurement-live.json'),
                '--out', str(out), '--rung', rung, '--resume']
     if verdicts:
@@ -400,6 +403,7 @@ def main():
                         help='second verdict record for definitions the first never answered')
     parser.add_argument('--resume-live', action='store_true',
                         help='continue completed pieces of this same installed-image live run')
+    parser.add_argument('--function-events', type=Path, help='receipt event journal for measurement')
     parser.add_argument('--extra-fragment', action='append', default=[],
                         help='a Kconfig fragment merged after the rung\'s own; '
                              'one extra file varies a symbol without '
@@ -429,7 +433,7 @@ def main():
             parser.error('live-in-window needs --rung')
         return live_in_window(tree, args.rung, raw=args.raw, census=args.census, verdicts=args.verdicts,
                               verdict_fallback=args.verdict_fallback, out=args.out, jobs=args.jobs,
-                              resume_live=args.resume_live)
+                              resume_live=args.resume_live, function_events=args.function_events)
     else:
         {'roles': roles, 'callable': callable_symbols, 'inventory': inventory,
          'percpu-layout': percpu_layout, 'components': components}[args.step](tree)

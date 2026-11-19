@@ -4,10 +4,19 @@
 # one image and one base per Workspace; no new worktree, clone or snapshot.
 # Commit before submitting: a tree job builds what the checkout holds when it
 # starts. Nothing is locked here: producers rename their outputs into place.
-# usage: [REV=commit] pipeline_run.sh TREE OUT [TARGET...]  (REV is recorded;
+# usage: [REV=commit] pipeline_run.sh TREE OUT [--function-events FILE] [TARGET...]  (REV is recorded;
 # the targets default to boot, which reaches every stage)
 set -eu
 tree=$1
+out=$2
+shift 2
+function_events=
+if [ "${1:-}" = --function-events ]; then
+  function_events=$2
+  shift 2
+fi
+# A command-line make variable expands dollars; retain the path as data.
+function_events_make=$(printf '%s' "$function_events" | sed 's/\$/$$/g')
 shared=/workspaces/repository
 
 
@@ -34,10 +43,8 @@ case ${REV:-} in
        echo "pipeline: requested $REV is not contained in the checkout HEAD $head; building HEAD" >&2 ;;
 esac
 echo "pipeline at $(git -C "$shared" log --oneline -1), kernel at $(git -C "$shared/kernel" log --oneline -1)"
-out=$2
-shift 2
 [ $# -gt 0 ] || set -- boot
 # The build itself is tree.mk's `image` target, so this script carries no
 # second copy of the step loop and no second copy of where step records land.
 exec make -f "$shared/tools/aot/tree.mk" -C "$shared" T="$tree" OUT="$out" \
-  ${RUNG:+RUNG=$RUNG} IMAGE_TARGETS="$*" image
+  ${RUNG:+RUNG=$RUNG} ${function_events:+"FUNCTION_EVENTS=$function_events_make"} IMAGE_TARGETS="$*" image
