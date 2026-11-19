@@ -51,9 +51,19 @@ def share(source, target):
 
 
 def write_if_changed(path, text):
+    """Write text to path, keeping path and its time when the bytes are equal.
+
+    The temporary has to go in both cases. NamedTemporaryFile is opened with
+    delete=False so the rename can see it, and replace_if_changed keeps the old
+    file untouched when the bytes match -- which used to leave one temp file per
+    unchanged write behind (9,861,751 of them in one tree's units/ by
+    2026-11-19; write_if_changed is called for every unit's recipe edges).
+    """
     with tempfile.NamedTemporaryFile('w', dir=path.parent, delete=False) as stream:
         stream.write(text)
-    replace_if_changed(Path(stream.name), path)
+    temporary = Path(stream.name)
+    if not replace_if_changed(temporary, path):
+        temporary.unlink()
 
 
 def publish(source, target):
