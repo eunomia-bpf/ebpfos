@@ -5034,3 +5034,23 @@ experiment control and make target add33lines, so combined source is net
 not achievement of the whole-framework seventy-percent reduction goal.
 No environment interface is migrated by this batch; live frozen/standard
 consumers found during the caller review remain supported.
+
+### Runtime test command journals, November 19
+
+`dcc3076207` replaces three local implementations of command capture,
+journal append/write and failure handling with the existing `run_logged`
+in the type-authority, field-range and owned-scalar test builders. Their
+small `build` adapters still return None. Commands and compiler flags stay;
+the journal keeps `argv`, `rc`, `stdout`, `stderr`, text capture, two-space
+JSON indentation, no trailing newline and writing before CalledProcessError.
+Unused JSON/subprocess imports are removed. The three Python files change
++9/-22lines (net -13); no helper API, test item or assertion is added.
+
+Queue1015on `dcc3076207`, dry-run first, passes the existing measurement
+I/O item in4.05seconds with16workers/4GiB. The three changed guest files
+are also included for import/collection and deselected by the existing
+host-mode selection; their compiler and guest paths are not executed.
+Raw: `/workspaces/store/trees/edit-loop-native/raw/steps-kops-runtime-build-journals-host-20261119/kops-host-controls.log`.
+This proves shared logger contracts and imports, not guest/compiler behavior.
+No build, guest or new definition proof occurs; settings and raw stay.
+No metric extractor changed, so unchanged historical extractors are not rerun.

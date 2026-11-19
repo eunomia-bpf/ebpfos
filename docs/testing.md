@@ -760,3 +760,7 @@ Queue1014on `1eb4af1b80` passes the existing I/O item in3.04seconds
 kernel035a7de118. The control receipt records zero new loads/compiler calls;
 this establishes CSV compatibility, not a new verifier or kernel result.
 Raw locations and the unchanged historical scope are in the testclean report.
+Queue1015on `dcc3076207` passes the existing I/O item in4.05seconds and
+imports the three runtime builder modules with their guest cases deselected.
+Their journals now reuse `run_logged` with the original schema and failure
+ordering. No new item or compiler/guest execution is involved.
