@@ -229,6 +229,19 @@ class GuestLifecycle(unittest.TestCase):
             self.assertEqual(single['top'][0]['all_cpu_sample_fraction'], .1)
             self.assertEqual(single['top'][0]['busy_sample_fraction'], 1)
             self.assertNotIn('native', single)
+            # Aggregate before rounding: twenty one-sample symbols are 0.02%
+            # of 100,000 busy samples even when each displayed row rounds to 0.
+            for prefix, folder in zip(('native-only-', 'aot-only-'), folders):
+                histogram = ['symbol,samples', 'default_idle,4000', 'shared,99980',
+                             *(f'{prefix}{index},1' for index in range(20))]
+                (folder/'rips.csv').write_text('\n'.join(histogram)+'\n')
+                (folder/'callers.csv').write_text('symbol,caller,samples\n')
+            result = report()
+            self.assertEqual(result['native']['busy_samples'], 100000)
+            self.assertEqual(result['aot']['busy_samples'], 100000)
+            self.assertEqual(result['compiled_only_symbols'], 20)
+            self.assertEqual(result['compiled_only_percent'], .02)
+            self.assertEqual(result['native_only_percent'], .02)
         from experiments.perf.realtime.run import launch
         config = json.loads((Path(__file__).resolve().parents[2]/'experiments/perf/realtime/config.json').read_text())
         tools = launch(config, 2, tools_only=True)
