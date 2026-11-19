@@ -1188,14 +1188,16 @@ def next_measurement_output(folder, date):
         index += 1
 
 
-def republish_measurement(source, output):
+def republish_measurement(source, output, *, rung=None):
     """Reclassify retained results without executing or reading today's image."""
     source = Path(source)
     if source.suffix == '.csv':
         source = source.with_suffix('')
     config = json.loads((source/'config.json').read_text())
     receipt = json.loads((source/'result.json').read_text())
-    rung = configured_measurement_rung(config)
+    # Today's tree may hold a different configuration. Retained publication
+    # uses the saved label; an explicit correction names a known misfiling.
+    rung = rung or config.get('measurement_rung')
     if not rung:
         raise ValueError('retained measurement has no recorded configuration: '+str(source))
     folder = Path(output)/'rungs'/rung
@@ -1252,7 +1254,7 @@ def measurement_main(argv=None):
     args = parser.parse_args(argv)
     if args.republish:
         for report in args.republish:
-            republish_measurement(report, args.out)
+            republish_measurement(report, args.out, rung=args.rung)
         return 0
     if args.ladder:
         return measure_ladder(args.ladder, args.out, raw=args.raw, resume=args.resume)

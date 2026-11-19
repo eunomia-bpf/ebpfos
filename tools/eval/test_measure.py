@@ -1194,7 +1194,8 @@ class Measurement(unittest.TestCase):
             with patch.object(measure, 'measure', side_effect=AssertionError('must not remeasure')):
                 for _ in range(2):
                     self.assertEqual(measure.measurement_main([
-                        '--republish', str(report), '--out', str(corrected)]), 0)
+                        '--republish', str(report), '--out', str(corrected),
+                        '--rung', '04-isolation']), 0)
             published = corrected/'rungs/04-isolation/today'
             self.assertEqual((published/'result.json').read_bytes(), before)
             self.assertEqual(list(csv.DictReader(published.with_suffix('.csv').open())), original)
@@ -1202,6 +1203,15 @@ class Measurement(unittest.TestCase):
             self.assertEqual(json.loads((report/'config.json').read_text())['measurement_rung'], '01-minimal')
             self.assertEqual(len(list(csv.DictReader((published.parent/'runs.csv').open()))), 1)
             self.assertFalse((corrected/'rungs/01-minimal').exists())
+            # A different current tree must not silently relabel old rows.
+            with patch.object(measure, 'configured_measurement_rung',
+                              side_effect=AssertionError('republish must not read the current tree')):
+                kept = p/'retained-label'
+                self.assertEqual(measure.measurement_main([
+                    '--republish', str(report), '--out', str(kept)]), 0)
+            kept_report = kept/'rungs/01-minimal/today'
+            self.assertEqual((kept_report/'result.json').read_bytes(), before)
+            self.assertEqual(list(csv.DictReader(kept_report.with_suffix('.csv').open())), original)
 
     def test_resume_carries_a_stage_the_saved_attempt_lacked(self):
         """A resume finishes the retained stages and adds the supplied one.
