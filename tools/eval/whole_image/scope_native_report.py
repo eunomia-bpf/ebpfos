@@ -8,6 +8,7 @@ import json
 import re
 from pathlib import Path
 from tools.common import write_csv as write_table
+from tools.common import json_lines
 
 
 def write(path, rows):
@@ -106,8 +107,7 @@ def main():
         for i,(s,n) in enumerate(Counter(r['stage']for r in after.values()if not r['compiled']).most_common())])
     write(out/'tiers.csv',[dict(observed_tier=s,functions=n,complete=False)
         for s,n in Counter(r['observed_tier']for r in functions).most_common()])
-    with gzip.open(source/'compilation-only.jsonl.gz','rt')as stream:
-        terminal=[json.loads(line)for line in stream]
+    terminal=list(json_lines(source/'compilation-only.jsonl.gz'))
     write(out/'source-failure-classes.csv',[dict(rank=i+1,stage=s,functions=n)
         for i,(s,n) in enumerate(Counter(r['compiler_stage']for r in terminal if not r['compiled']).most_common())])
     def read(label, leaf):

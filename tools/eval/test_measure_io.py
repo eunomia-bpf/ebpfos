@@ -280,7 +280,8 @@ class MeasurementIOAssertions:
 
     def _report_json_lines_contracts(self):
         from tools.eval.whole_image import (kernel_comparison, scope_follow,
-            scope_results, scope_report, scope_compiler_report, scope_callx_report)
+            scope_results, scope_report, scope_compiler_report, scope_callx_report,
+            scope_failures, scope_argument_records)
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             def lines(path, values):
@@ -303,6 +304,13 @@ class MeasurementIOAssertions:
                 kernel_comparison.VERDICT_FIELDS} for r in rows}
             self.assertEqual(kernel_comparison.rows(source), expected)
             self.assertEqual(scope_follow.identifiers(source/'per-function.jsonl.gz'), {1, 2})
+            packed(source/'summary.json.gz', dict(denominator=2, measured=2))
+            projected, originals = scope_failures.census_rows(source)
+            self.assertEqual(originals, {'μ,f', 'g'})
+            self.assertEqual([r['rc'] for r in projected], [None, None])
+            packed(source/'summary.json.gz', dict(denominator=2, measured=1))
+            with self.assertRaisesRegex(ValueError, 'census is incomplete'):
+                scope_failures.census_rows(source)
             with patch.object(scope_results, 'context_records') as attach:
                 self.assertFalse(scope_results.recover_context(source, {}))
                 lines(source/'scope/context-records.jsonl.gz', rows)
@@ -382,6 +390,32 @@ class MeasurementIOAssertions:
             self.assertEqual([(r['function'], r['observed_tier']) for r in table(out/'functions.csv')],
                              [('g', 'uncompiled'), ('μ,f', 'D')])
             self.assertEqual(table(out/'all_retained-functions-001.csv')[0]['observed_tier'], 'D')
+            # Saved argument reports keep false filtering and sorted-shard
+            # overwrite order, without applying a compiler scope or a tier.
+            historical = dict(id=2, function='μ,f', compiled=True, admitted=True,
+                verifier_tier='unrecorded', verifier_tier_complete=False,
+                scope_preparation_status='absent', scope_preparation_options=None,
+                scope_context_options=[])
+            packed(root/'rows.json.gz', {'2': historical})
+            context = dict(id=2, preparation_scope_record=dict(
+                scope_record_status='absent', verifier_scope_options=None))
+            lines(source/'scope/context-records.jsonl.gz', [None, {}, context])
+            for shard, option in [('a', 'A'), ('z', 'B')]:
+                lines(root/'facts/cohort'/(shard+'.jsonl.gz'), [None, {}, dict(
+                    id=2, function='μ,f', scope_record_status='absent',
+                    verifier_scope_options=None,
+                    scope_argument_contracts=dict(options=[option], status='observed'))])
+            config.write_text(json.dumps(dict(frozen_file=str(root/'frozen.json.gz'),
+                inputs=dict(cohort=dict(rows=str(root/'rows.json.gz'),
+                    context_records=str(source/'scope/context-records.jsonl.gz'))))))
+            with patch.object(sys, 'argv', ['argument-report', '--config', str(config),
+                    '--facts', str(root/'facts'), '--raw', str(root/'argument-raw'),
+                    '--out', str(out)]), patch('sys.stdout', io.StringIO()):
+                scope_argument_records.main()
+            argument = table(out/'cohort-functions-00.csv')[0]
+            self.assertEqual(argument['observed_argument_options'], 'B')
+            self.assertEqual(argument['tier_after'], 'unrecorded')
+            self.assertEqual(table(out/'results.csv')[0]['new_KVM_runs'], '0')
 
     def _shared_packed_output_contracts(self):
         # A library consumer must not depend on another report setting sys.path.

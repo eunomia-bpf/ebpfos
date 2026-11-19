@@ -4,6 +4,7 @@ import gzip
 import json
 from pathlib import Path
 from zipfile import ZIP_STORED, ZipFile
+from tools.common import json_lines
 
 
 def capture(raw, previous, rows, prior_roots, regressed=()):
@@ -69,8 +70,7 @@ FIELDS = ['function', 'triggers', 'previous_own_admitted', 'current_compiled',
 def publish(raw, previous, output):
     """Add retention evidence before a scoped successor can retire its inputs."""
     raw, previous, output = Path(raw), Path(previous), Path(output)
-    with gzip.open(raw/'per-function.jsonl.gz', 'rt') as stream:
-        rows = [json.loads(line) for line in stream]
+    rows = list(json_lines(raw/'per-function.jsonl.gz'))
     prior = json.loads(gzip.decompress((previous/'result.json.gz').read_bytes()))['root_rows']
     stops = output/'first-stop-functions.csv'
     with stops.open() as stream:

@@ -3,6 +3,7 @@ import argparse,csv,gzip,json,sys
 from collections import Counter
 from pathlib import Path
 from scope_body_records import read,packed,table
+from tools.common import json_lines
 
 
 def known(row):
@@ -25,10 +26,9 @@ def main():
     for label,spec in config['inputs'].items():
         rows={int(index):row for index,row in read(spec['rows']).items()}
         before={index:dict(row) for index,row in rows.items()}
-        with gzip.open(spec['context_records'],'rt') as stream:
-            contexts={int(row['id']):row for line in stream if(row:=json.loads(line))}
+        contexts={int(row['id']):row for row in json_lines(spec['context_records']) if row}
         observations={int(row['id']):row for path in sorted((args.facts/label).glob('*.jsonl.gz'))
-                      for line in gzip.open(path,'rt') if(row:=json.loads(line))}
+                      for row in json_lines(path) if row}
         assert set(contexts)==set(observations)=={index for index,row in rows.items() if row['compiled']}
         merged=[];observed={};classes=Counter();class_bodies=Counter()
         for index,observation in sorted(observations.items()):

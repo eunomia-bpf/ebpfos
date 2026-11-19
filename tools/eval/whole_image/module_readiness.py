@@ -8,7 +8,7 @@ import io
 from pathlib import Path
 import re
 from tools.common import write_csv as write_table
-from tools.common import write_csv_stream
+from tools.common import json_lines, write_csv_stream
 
 REQUESTED = ['drivers/virtio','drivers/block/virtio_blk.c','drivers/char/mem.c',
  'drivers/tty/serial/8250','fs/ramfs','mm/shmem.c','fs/pipe.c','fs/minix',
@@ -73,7 +73,7 @@ def table_parts(directory, prefix, records):
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--raw',type=Path,required=True);ap.add_argument('--out',type=Path,required=True);args=ap.parse_args()
     root=Path(__file__).resolve().parents[3];raw=args.raw;out=args.out;out.mkdir(parents=True,exist_ok=True)
-    records=[json.loads(line) for line in gzip.open(raw/'source-inventory.jsonl.gz','rt')]
+    records=list(json_lines(raw/'source-inventory.jsonl.gz'))
     functions={x['function']:x for x in records if x['kind']=='function'}
     full=json.load(gzip.open(raw/'full-verdicts.json.gz','rt'));opened=json.load(gzip.open(raw/'open-verdicts.json.gz','rt'))
     assert len(functions)==20965 and set(functions)==set(full)

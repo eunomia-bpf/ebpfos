@@ -11,6 +11,7 @@ from module_readiness import table_parts
 from publication import locked,submit_locked
 from hub_checks import read
 from tools.common import write_csv as write_table
+from tools.common import json_lines
 OUT=ROOT/'archive/history/wk-runs/wk-open-image-hint-triage-20261017'
 GROUPS=('hint-able','not hint-able','unknown')
 PRODUCER_FIELDS=('producer_register','producer_state','producer_instruction','producer_native_call','producer_source','producer_kind','producer_detail')
@@ -242,7 +243,7 @@ def render(raw,out=OUT):
  publication=read(raw/'stream-publication.json.gz');last=publication['batch'];allrows=[];functions=[];load_only=[];triaged=[]
  for i in range(last+1):
   arm=raw/'batches'/f'{i:04d}';audit=read(arm/'audit.json.gz');assert audit['own_body_evidence_matches']
-  batch_rows=[json.loads(line)for line in gzip.open(arm/'per-function.jsonl.gz','rt')]
+  batch_rows=list(json_lines(arm/'per-function.jsonl.gz'))
   candidates={r['id']:record(r,i,raw)for r in batch_rows if r['compiled']and r.get('own_body_verdict')!='admitted'}
   candidates={n:r for n,r in candidates.items()if (r['group']=='unknown'and ('[pointee STRUCT]'in r['cause']or r['saved_stop'].startswith('Caller passes invalid args')))or r['saved_stop'].startswith('Possibly NULL pointer passed to trusted arg')}
   logs=producer_logs(arm,tuple(sorted(candidates)))if candidates else{}

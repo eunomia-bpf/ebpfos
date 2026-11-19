@@ -21,6 +21,7 @@ CHECK_PASSES = {'ebpfos-checked-null-uses', 'ebpfos-checked-loop-backedges',
                 'ebpfos-checked-global-words', 'ebpfos-checked-percpu-arrays'}
 from retention import RawDirectory
 from tools.common import write_csv as write
+from tools.common import json_lines
 
 
 def recipe_policy(identity):
@@ -168,16 +169,14 @@ def census_rows(run, include_helpers=False):
             'own_body_verdict', 'verification', 'verifier_class', 'verifier_message',
             'load_verification', 'load_verifier_class', 'load_verifier_message'}
     def read(path):
-        with gzip.open(path, 'rt') as stream:
-            result = []
-            for line in stream:
-                row = json.loads(line)
-                value = {key: item for key, item in row.items() if key in keys}
-                # A source-wide body proof can exist without a root load;
-                # its verification label is not a successful load return.
-                value['rc'] = row.get('rc')
-                result.append(value)
-            return result
+        result = []
+        for row in json_lines(path):
+            value = {key: item for key, item in row.items() if key in keys}
+            # A source-wide body proof can exist without a root load;
+            # its verification label is not a successful load return.
+            value['rc'] = row.get('rc')
+            result.append(value)
+        return result
     originals = read(run/'per-function.jsonl.gz')
     rows = originals + read(run/'auxiliary-functions.jsonl.gz') if include_helpers else originals
     with gzip.open(run/'summary.json.gz', 'rt') as stream:
@@ -205,8 +204,7 @@ def main():
     if selected:
         if include_helpers:
             parser.error('include_helpers requires a completed census')
-        with gzip.open(Path(selected), 'rt') as stream:
-            rows = [json.loads(line) for line in stream]
+        rows = list(json_lines(Path(selected)))
     else:
         rows, originals = census_rows(run, include_helpers)
     stops = {}

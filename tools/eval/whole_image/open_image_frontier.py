@@ -8,6 +8,7 @@ from pathlib import Path
 import subprocess
 import sys
 import time
+from tools.common import json_lines
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from publication import locked,submit_locked
@@ -66,8 +67,7 @@ def render(raw):
         audit=read(arm/'audit.json.gz')
         if not audit['own_body_evidence_matches']:
             raise ValueError('published named-body audit disagrees')
-        with gzip.open(arm/'per-function.jsonl.gz','rt') as stream:
-            batch=[json.loads(line) for line in stream]
+        batch=list(json_lines(arm/'per-function.jsonl.gz'))
         before={r['id']:(r.get('compiled'),r.get('admitted'),r.get('rc'),
                          r.get('own_body_verdict'),cause(r) if not r.get('admitted') else '')
                 for r in batch}
