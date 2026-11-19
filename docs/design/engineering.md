@@ -391,6 +391,16 @@ entries and parser options; the examples keep their test modes/workloads.
 Runtime readers and the literal-query snapshot do not change. Historical
 experiment commands remain intact; no job, build, guest or test item is added.
 
+`5121d25a16` removes the historical controller's process-wide `TMPDIR` write
+(1 →0) and passes its existing work path explicitly to child adapters.
+The standard child setting remains. Local literal `os.environ` occurrences
+change4 →1in the controller and0 →6in test support (combined4 →7); this is
+scoping/query consolidation with added controls, not variable elimination.
+The earlier231/169whole-source observation stays attributed to its revision.
+Queue1013passes the existing item in3.11s,16workers/4GiB, with all children
+and scratch sampling intercepted. Historical compiler/source/census paths
+are not executed or restored; builds/guests/new proofs stay0.
+
 ## Principles
 
 1. **One path.** Every result (a rung's A and B, the six numbers, a function check, a lane's experiment) comes from the same stages, run by the same command, with the same tools.

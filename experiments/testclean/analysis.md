@@ -4949,3 +4949,44 @@ file keys; the live/generated-operation parsers also support node keys.
 `git diff --check` passes. This is documentation review, not execution of
 the example commands or a new test result; the results CSV gains no row.
 Existing raw/measurements and the earlier source-query snapshot stay intact.
+
+### Historical controller child environments, November 19
+
+The remaining caller inspection found a process-wide `TMPDIR` write in
+`regression_matrix.main`. `5121d25a16` scopes the same work temporary path
+to the detached/supervising children and explicitly forwards it through the
+recipe and census command adapters. Independent callers retain ordinary
+inheritance when no temporary path is supplied. The existing worker's
+scratch override, Python path prefix, archive bridge, logging and return
+code handling remain. `main(argv=None)` also permits independent argument
+lists without changing the command-line default or respawned arguments.
+No new CLI option, resource limit or benchmark setting is introduced.
+
+| Observation/control | Before | After | Evidence |
+| --- | --- | --- | --- |
+| Production process-wide TMPDIR write | 1 | 0 | Source `5121d25a16` |
+| Controller literal `os.environ` occurrences | 4 | 1 | Copies/query composition share the child adapter |
+| Private test-support literal occurrences | 0 | 6 | Controlled parent fixtures and assertions |
+| Existing measurement I/O item, queue1013 | Existing item | 1 passed,3.11s,16workers/4GiB | `/workspaces/store/trees/edit-loop-native/raw/steps-kops-matrix-child-environments-host-20261119/kops-host-controls.log` |
+
+The control checks unset/empty/set parent TMPDIR values, parallel detached
+and supervising launches, interrupted launch preservation, inherited and
+explicit recipe/census adapters and the existing worker logger's scratch,
+archive, Python-path and source-run handling. Every child process and
+scratch sample is intercepted; captured assertions use only known fixture
+values. No environment dump or stored environment dictionary is added.
+
+This establishes child-context handling, not a successful historical
+compiler matrix. The existing historical source/archive/snapshot branches
+and retired dependencies are not run or restored. No compiler/library/
+unit/kernel/image build, guest, census or source snapshot occurs. The item
+was dry-run before queue submission; no public item or fixed source gate
+was added. The passing subset needs no broader repeat. Raw and published
+extracts stay intact; unchanged extractors are not replayed.
+
+The two changed Python files gain3literal occurrences in total despite
+removing the global writer. TMPDIR remains a real standard child protocol;
+this is not a claim of removing a project variable or meeting the global
+duplication goal. Earlier whole-source counts keep their source attribution.
+Measurement definitions and the compiler/image freeze are unchanged, with
+zero new definition proofs.

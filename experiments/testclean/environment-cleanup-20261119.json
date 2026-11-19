@@ -781,6 +781,35 @@
       "new_definition_proofs": 0
     }
   ],
+  "matrix_child_environments": {
+    "revision": "5121d25a16",
+    "parent_TMPDIR_writers_before": 1,
+    "parent_TMPDIR_writers_after": 0,
+    "controller_literal_os_environ_before": 4,
+    "controller_literal_os_environ_after": 1,
+    "support_literal_os_environ_before": 0,
+    "support_literal_os_environ_after": 6,
+    "two_file_literal_occurrence_delta": 3,
+    "standard_TMPDIR_protocol_retained": true,
+    "new_project_selectors": 0,
+    "replacement": "existing --work path passed explicitly to child environments and recipe/census adapters; independent callers inherit by default",
+    "host_control": {
+      "job": 1013,
+      "trial": "1795101650557194287",
+      "result": "1 passed",
+      "pytest_seconds": 3.11,
+      "workers": 16,
+      "memory_gib": 4,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/steps-kops-matrix-child-environments-host-20261119/kops-host-controls.log"
+    },
+    "validation_scope": "Existing host item; unset/empty/set parent TMPDIR, concurrent detach/supervise, interrupted launches and recipe/census/worker adapters; all child processes and scratch sampling intercepted",
+    "historical_matrix_executed": false,
+    "source_snapshots_created": 0,
+    "public_test_nodes_added": 0,
+    "compiler_library_image_builds": 0,
+    "guest_items_executed": 0,
+    "new_definition_proofs": 0
+  },
   "remaining": [
     "Legacy saved arbitrary commands receive EBPFOS_FUNCTION_EVENTS only through their explicit child environment adapter; external legacy readers remain compatible",
     "Frozen compiler environment ABI and Kbuild/link-wrapper protocols; preserve implementation and image freeze",
@@ -835,7 +864,7 @@
     "subsequent_byte_equal_historical_rows": 14,
     "subsequent_rederived_raw": "/workspaces/store/trees/edit-loop-native/raw/retained-csv-observation-csv-parallel-20261119"
   },
-  "latest_validated_code_revision": "36c9a550fc",
+  "latest_validated_code_revision": "5121d25a16",
   "latest_validated_code_revision_scope": "configuration migrations above; subsequent report serialization and diagnostic-only controls are recorded separately",
   "current_input_documentation": {
     "reviewed_source_revision": "c97efb3231",
