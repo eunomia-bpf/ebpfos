@@ -1,6 +1,7 @@
 {
   "scope": "Analysis-only plots of retained cyclictest cohorts; no guest, kernel unit or image build",
-  "renderer": "experiments/perf/realtime/run.py report --report-plot FIGURE",
+  "renderer": "/workspaces/.agent-state/python-tools/bin/python /workspaces/repository/experiments/perf/realtime/run.py --tree /workspaces/store/trees/edit-loop-native --run RUN --report-output OUT --report-plot FIGURE report",
+  "renderer_placeholders": "For each cohort, RUN is the final directory name of raw, OUT is rendered_from, and FIGURE is figure. The report phase reads only that retained raw directory; it launches no guest and builds no image.",
   "optional_dependency": "matplotlib 3.11.2",
   "runtime": "/workspaces/.agent-state/python-tools/bin/python",
   "python": "3.12.3",

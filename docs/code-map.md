@@ -18,7 +18,6 @@ than a second source of module ownership.
 | Job | Start here |
 |---|---|
 | Compile configured Linux source into eBPF | [tools/componentizer/whole_kernel/compile_source.py](../tools/componentizer/whole_kernel/compile_source.py) |
-| Qualify per-unit locks, source keys and unchanged-output cutoff | [qualify.py](../experiments/p-compiler/source-unit-cache/qualify.py) |
 | Compare bounded Source recipes and their actual object bytes | [compare.py](../experiments/p-compiler/source-speed/compare.py) |
 | Rebuild only affected readers against retained compiler sources | [build_reader.py](../experiments/p-compiler/source-speed/build_reader.py) |
 | Dispatch compiler commands and discover their recipes | [tools/componentizer/driver.py](../tools/componentizer/driver.py) |
@@ -62,7 +61,7 @@ than a second source of module ownership.
 | Compare Native and compiled special instructions under the captured CPU alternatives and the bound replacement manifest, including canonical function names; annotate captured PCs with exact static instruction matches and conservative patch-record windows, preserving unknowns and the live-byte limitation. | [tools/aot/compare_bodies.py](../tools/aot/compare_bodies.py); the existing [addressing.py](../experiments/usecases/uc1-specialized/codegen/e2-whole-chain/addressing.py) diagnoses symbolic operands and exports/executes scalar-load controls through the shared JIT and KVM guest, retaining original compiler output separately from explicitly coalesced in-place fixtures, and compares actual component JIT bodies from the same retained IR with symbolic-load allocation hints or the constant-division policy disabled/enabled.  [boot_bisect.py](../experiments/edit-loop/boot_bisect.py) also refreshes and boots an affected-unit subset through these same compiler/export/link modules, retaining parallel special-instruction and frame/call diagnostics before restoring the one full image; its smoke-only mode compares the installed image and Native without relinking.  The existing [prepare.py](../tools/aot/prepare.py) can combine retained independent component plans for a normal-load variant comparison without recompiling their source. |
 | Build source-matched native and AOT images; `--pahole-binary` supplies the encoder to the existing child wrapper protocol | [tools/aot/build.py](../tools/aot/build.py) |
 | Replace native sections during the normal image link | [tools/aot/ld.py](../tools/aot/ld.py) |
-| Compare serial, concurrent guests and concurrent in-guest loads on retained rung inputs | [compare.py](../experiments/p-compiler/export-speed/compare.py), [warm.py](../experiments/p-compiler/export-speed/warm.py) |
+| Compare serial, concurrent guests and concurrent in-guest loads on retained rung inputs | [compare.py](../experiments/p-compiler/export-speed/compare.py) |
 | Export verifier/JIT output for AOT linking, or census every normal-verifier entry without trusted retry or export, with forked load workers and ordered records | [runtime/aot/image_export.c](../runtime/aot/image_export.c) |
 | Build retained userspace workload probes and data fixtures in the configuration tree | [runtime/measure/Makefile](../runtime/measure/Makefile); includes E1, the E7 scanner, and E4 fio/controller/ext4 inputs. |
 | Run native/AOT workload comparisons | [tools/eval/whole_image/image_workloads.py](../tools/eval/whole_image/image_workloads.py) |
@@ -80,7 +79,6 @@ than a second source of module ownership.
 | Generate function results from TEST/MEASURE receipts and use-case summaries from committed experiment records; scope explicit event-journal context without mutating the process environment, with compatibility confined to legacy saved-command children. Runner checkout identity is distinct from attempt-local source observations and image build evidence | [tools/eval/function_table.py](../tools/eval/function_table.py), [tools/eval/function_receipts.py](../tools/eval/function_receipts.py) |
 | Build QEMU commands, transport guest inputs and collect KVM output | [tools/kvm_guest/](../tools/kvm_guest/), with shared commands in `command.py` |
 | Generate the BTF publication module and selected Source from the persistent configuration tree; scope its encoder environment to the two Kbuild children | [prepare.py](../experiments/v-linking/l9/module-storage/prepare.py) |
-| Refresh per-scope Native and selected Source inputs using the shared stores | [experiments/aot/aotdemo/rebuild_native.py](../experiments/aot/aotdemo/rebuild_native.py) |
 | Run the finite readonly-import qualification | [experiments/aot/liveaot/current-rungs/qualify_readonly.py](../experiments/aot/liveaot/current-rungs/qualify_readonly.py) |
 | Qualify the complete projected-formal class on a finite AOT image | [experiments/aot/liveaot/current-rungs/qualify_projected_formals.py](../experiments/aot/liveaot/current-rungs/qualify_projected_formals.py) |
 
@@ -748,10 +746,10 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Export BTF type versions and function descriptions as JSON, with a bounded field-summary mode for refusal diagnostics. | [btf_versions.cpp](../tools/componentizer/btf/btf_versions.cpp) |
 | Provide build btf tools implementation. | [build-btf-tools.sh](../tools/componentizer/btf/build-btf-tools.sh) |
 | Provide build btf types implementation. | [build-btf-types.sh](../tools/componentizer/btf/build-btf-types.sh) |
-| Join component manifests with BTF field and ownership descriptions. | [field_ownership.cpp](../tools/componentizer/btf/field_ownership.cpp) |
+| Standalone field-ownership analysis, disconnected from the product pipeline. | [field_ownership.cpp](../verifier/tools/componentizer/btf/field_ownership.cpp) |
 | Source debug types complete shapes which the image BTF did not retain. This is discovery only: neither type reader grants an execution contract. | [source_bindings.h](../tools/componentizer/btf/source_bindings.h) |
 | Carry the source return view before ordinary inlining erases the C cast. | [source_return_types.h](../tools/componentizer/btf/source_return_types.h) |
-| Check named enum width/sign preservation through real BTF header emission. | [test_btf_c_enums.py](../tools/componentizer/btf/test_btf_c_enums.py) |
+| Standalone enum header round trips and source-graph controls, separate from frozen production import behavior. | [test_btf_c_enums.py](../verifier/test_btf_c_enums.py) |
 | Run compiled BTF/version and field-owner tools on real Clang BTF fixtures. | [test_btf_cpp.py](../tools/componentizer/btf/test_btf_cpp.py) |
 | A base containing only a void prototype distills to an empty base. | [test_btf_distill.c](../tools/componentizer/btf/test_btf_distill.c) |
 
@@ -1891,7 +1889,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Provide scalar context compiler interfaces; entry points `requireScalarContextOutputs`, `mandatoryScalarContextStore`. | [scalar_context.h](../tools/componentizer/whole_kernel/scalar_context.h) |
 | Signature-based differential driver. Source bodies and storage are cloned; the driver supplies scalar values, unobserved pointers or source-described storage for constant-offset integer and pointer-field reads, and records results. | [scalar_test_driver.cpp](../tools/componentizer/whole_kernel/scalar_test_driver.cpp) |
 | Diagnostic writer driver: clone one real direct-call unit unchanged, supply private source-sized records, and observe scalar fields / within-record link identity. Absolute addresses from independently owned guests are never compared. | [scalar_writer_test_driver.cpp](../tools/componentizer/whole_kernel/scalar_writer_test_driver.cpp) |
-| A late audit cannot recover control erased by LLVM's poison refinement. | [source_control.cpp](../tools/componentizer/whole_kernel/source_control.cpp) |
+| Archived source-control check, removed from the compiler and excluded from builds. | [source_control.cpp](../archive/tests/source-control/source_control.cpp) |
 | Read original debug source ownership without changing bodies. | [source_ownership.cpp](../tools/componentizer/whole_kernel/source_ownership.cpp) |
 | Per-function compilation units, or complete source closures for diagnostics. | [split.cpp](../tools/componentizer/whole_kernel/split.cpp) |
 | Run the existing compiler rule, then name measurement BTF functions uniquely. | [subprograms.cpp](../tools/componentizer/whole_kernel/subprograms.cpp) |
@@ -1928,7 +1926,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Only an original mandatory scalar output access supplies a source assumption. | [test_scalar_context.py](../tools/componentizer/whole_kernel/test_scalar_context.py) |
 | Check complete integer-result observations against the existing ABI fixture. | [test_scalar_result_driver.py](../tools/componentizer/whole_kernel/test_scalar_result_driver.py) |
 | Keep real C caller interfaces through extraction; invent none for externs. | [test_source_call_prototypes.py](../tools/componentizer/whole_kernel/test_source_call_prototypes.py) |
-| Host controls: source poison must be refused before LLVM can erase it. | [test_source_control.py](../tools/componentizer/whole_kernel/test_source_control.py) |
+| Archived source-control fixture, excluded from current test discovery. | [test_source_control.py](../archive/tests/source-control/test_source_control.py) |
 | A lazy function must retain its real compilation unit; unknowns stay unknown. | [test_source_ownership.py](../tools/componentizer/whole_kernel/test_source_ownership.py) |
 | Exercise test typed readonly results controls; entry points `code`, `show`, `main`. | [test_typed_readonly_results.cpp](../tools/componentizer/whole_kernel/test_typed_readonly_results.cpp) |
 | Typed permanent results describe source storage without rewriting its uses. | [test_typed_readonly_results.py](../tools/componentizer/whole_kernel/test_typed_readonly_results.py) |
@@ -2106,7 +2104,6 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Preserve selected current-image and historical canonical compiler inputs, including the explicit component-loader library recipe. | [test_cache.py](../tools/eval/whole_image/test_cache.py) |
 | Execute real compiler outputs made through the cancellable compilation queue. | [test_compile_queue_guest.py](../tools/eval/whole_image/test_compile_queue_guest.py) |
 | Component failures, private copies and tier attribution use real products. | [test_component_census.py](../tools/eval/whole_image/test_component_census.py) |
-| Committed source capture and real offline cache recipe reuse (host controls). | [test_hub_sources.py](../tools/eval/whole_image/test_hub_sources.py) |
 | Real local-Git controls for the observed concurrent shared-row trap. | [test_owned_rows.py](../tools/eval/whole_image/test_owned_rows.py) |
 | Project saved census outcomes by explicitly recorded verifier options A-F. | [tiers.py](../tools/eval/whole_image/tiers.py) |
 | Prepare trusted bytecode and compare optional LLVM frame metadata. | [trusted.py](../tools/eval/whole_image/trusted.py) |
