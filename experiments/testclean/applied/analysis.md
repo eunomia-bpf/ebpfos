@@ -632,3 +632,70 @@ of these eight references is saved as `retired-module-map.json`; it confirms
 four retired rows absent and all four moved targets present. No fixed link
 checker, restored check or compiler change is introduced. The map correction
 is `69a527f4f1`, rebased as `d773679ef5`.
+
+### Shared report serializers after the retained write-ups, November 19
+
+After handing off case studies 3/4 and the performance evidence cards, this
+batch takes up the subsequent duplicated-framework-code task. The question
+is whether remaining repeated file/stream serialization can use the existing
+implementations without changing saved bytes or the caller's policies. It
+adds no wrapper or separate pipeline, and touches no compiler/kernel source,
+image, benchmark command or measurement definition.
+
+`029bcb8617` replaces **30 pure JSON gzip file-write sites in 22 modules**
+with the existing `tools.common.write_packed`. All retain `parents=False`;
+callers that previously used a current gzip timestamp pass `mtime=None`,
+while zero timestamps and sorted-key choices remain explicit. Mixed JSON/log
+envelopes, in-memory gzip payloads and binary source captures retain their
+existing paths. No parent directory is implicitly created by this migration.
+
+`fec086a8ad` replaces twelve adjacent CSV constructor/header/rows blocks
+in nine report modules with `write_csv_stream`; `ee47e6abc0` does the same
+for three real-time reducer blocks. `856c8f623d` replaces eleven more blocks
+in workload, scope and performance reporters. To retain existing TSV and
+stdlib-default CRLF files, the same stream writer now accepts `delimiter`
+and `lineterminator`, retaining its previous comma/LF defaults. The new
+options pass directly to the existing CSV library. Caller-owned streams,
+field order, row slices, pagination, partial-file errors, size limits,
+temporary-file replacement and numeric calculations stay in place.
+
+| Scope of these four source commits | Result |
+| --- | ---: |
+| JSON file-write sites sharing the existing implementation | 30 |
+| CSV stream-write sites sharing the existing implementation | 26 |
+| Distinct production files changed, including the shared helper | 37 |
+| Net production source lines | −27 |
+| Net test-support source lines | +4 |
+| Net source lines, production plus test support | −23 |
+| New public test nodes | 0 |
+
+These are this batch's call sites and source deltas, not a repository-wide
+duplicate percentage, remaining inventory or coverage count. The operator's
+seventy-percent duplicated-framework reduction target remains open.
+`serialization-source-delta.json` retains per-commit/per-file values; its
+27 added CSV calls include one test fixture. The explicit production-only
+summary is `serialization-source-summary.json`, which records 26 production
+CSV sites and that separate fixture call. Neither record uses a digest.
+
+Dry-run commands precede both host proofs through `make test`, with 24
+workers and only the existing measurement module selected. The JSON step
+passes **27 items in 2.38 seconds**; after the CSV changes, the module passes
+**27 in 2.43 seconds**. The existing private I/O control gains four lines
+checking literal TSV/CRLF bytes with quotes, Unicode and an embedded newline.
+Existing default-format, row-cap, partial-write and report-reader controls
+remain. Logs/JUnit are `json-file-writers*` and `stream-writers-final*` under
+`results/test-framework-cleanup-20261119/`. Full-root confirmation remains
+with its owner; no unchanged subset was repeated after the final pass.
+
+The actual committed `report` and `ros2-pairs-report` commands also replay
+four retained cyclictest cohorts (1102/1129/1323/1403) and two retained ROS 2
+cohorts (1341/1406) before and after the real-time writer change. All six
+commands succeed in each phase; **all sixteen CSV/JSON files are byte-equal**.
+The earlier source is the parent of `ee47e6abc0`, the later source includes
+`856c8f623d`; those are source references, not a recovered full runner-checkout
+identity. Output folders and command logs remain under `stream-replay/` and
+`stream-before-*` / `stream-after-*`; `stream-replay-comparison.json` records
+each compared file. Original captures and reference CSVs are untouched.
+No plot, guest, trace, sample, unit or image was produced. This validates
+retained host reduction and serialization, not a new kernel performance,
+admission, publication or correctness result.

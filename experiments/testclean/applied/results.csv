@@ -27,3 +27,7 @@ utc,check,result,evidence
 2026-11-19T13:45:03.757299+00:00,retired_evaluation_cache_entry,1 existing host item passed; 2.47 s; no guest,results/test-framework-cleanup-20261119/retired-cache-entry.xml
 2026-11-19T13:45:03.757299+00:00,evaluation_help_and_historical_report_inputs,27 host items passed; 2.38 s; zero new public nodes; no guest,results/test-framework-cleanup-20261119/evaluation-help-final.xml
 2026-11-19T13:45:03.757299+00:00,retired_module_map,Four retired rows absent; four moved targets resolve; one-time review,results/test-framework-cleanup-20261119/retired-module-map.json
+2026-11-19T14:29:30.957601+00:00,shared_json_file_writers,27 existing host items passed; 2.38 s,results/test-framework-cleanup-20261119/json-file-writers.xml
+2026-11-19T14:29:30.957601+00:00,shared_csv_stream_dialects,27 existing host items passed; 2.43 s; zero new public nodes,results/test-framework-cleanup-20261119/stream-writers-final.xml
+2026-11-19T14:29:30.957601+00:00,retained_realtime_stream_replay,Six cohorts; sixteen byte-equal files; zero new guests/samples/plots,results/test-framework-cleanup-20261119/stream-replay-comparison.json
+2026-11-19T14:29:30.957601+00:00,bounded_serialization_source_delta,30 JSON plus 26 CSV production sites; production -27 lines; tests +4; net source -23; global seventy-percent target open,results/test-framework-cleanup-20261119/serialization-source-summary.json

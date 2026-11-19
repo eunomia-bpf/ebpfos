@@ -28,5 +28,11 @@
   "cli_selected": [
     "tools/eval/test_measure.py"
   ],
-  "cli_scope": "Existing measurement module; parallel actual CLI help and synthetic historical report handoffs; retired cache handler stays retired; no new collected item or guest."
+  "cli_scope": "Existing measurement module; parallel actual CLI help and synthetic historical report handoffs; retired cache handler stays retired; no new collected item or guest.",
+  "serialization_selected": [
+    "tools/eval/test_measure.py"
+  ],
+  "serialization_scope": "Existing shared serializers; timestamp/order/parent policies and CSV delimiters/endings retained; literal TSV/CRLF control; no new public test.",
+  "retained_replay_scope": "Actual report and ros2-pairs-report commands on six older cohorts; before/after outputs in stream-replay; sixteen byte-equal files, no guest, image, tracing, sampling or plotting.",
+  "serialization_source_delta": "results/test-framework-cleanup-20261119/serialization-source-summary.json"
 }
