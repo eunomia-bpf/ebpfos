@@ -59,10 +59,10 @@ echo "{count} $start $end" > /output/elapsed
 def profile_launch(workload, count, seconds, mapped_pages=None):
     """Repeat the existing workload long enough for a diagnostic sample cohort."""
     if workload == 'file-stat':
-        action, units = '/low-level file-stat > /output/last-file-stat.csv', 1048576
+        action, units = '/low-level file-stat >> /output/file-stat-batches.csv', 1048576
     elif mapped_pages is not None:
         action = (f'PROFILE_FORK_PAGES={mapped_pages} /syscall-bench fork-map {count}'
-                  ' > /output/last-fork-map.csv')
+                  ' >> /output/fork-map-batches.csv')
         units = count
     else:
         action, units = LOOPS[workload].format(count=count), count

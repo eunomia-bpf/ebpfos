@@ -1,0 +1,33 @@
+{
+  "purpose": "Serial readers after the CONFIGS same-pin isolation recovery; planning data until task ids are recorded",
+  "tree": "/workspaces/store/trees/edit-loop-native",
+  "kernel_revision": "7538567c23",
+  "compiler_revision": "a9fb3c7c94",
+  "lane": "USECASE",
+  "rung": "04-isolation",
+  "memory_gib": 12,
+  "first_dependency": "CONFIGS recovery task id pending",
+  "subsequent_dependencies": "Every row follows the preceding actual task id, never a guessed label",
+  "jobs": [
+    {"run": "20261119-frozen-exclusive", "targets": ["perf-pairs", "perf-paired-contention"], "variables": {"PERF_PIN_VCPUS": "1"}},
+    {"run": "20261119-frozen-fork", "targets": ["perf-dynamic-profile"], "variables": {"PERF_PROFILE_IMAGE": "native", "PERF_PROFILE_WORKLOAD": "fork"}},
+    {"run": "20261119-frozen-fork", "targets": ["perf-dynamic-profile"], "variables": {"PERF_PROFILE_IMAGE": "aot", "PERF_PROFILE_WORKLOAD": "fork"}},
+    {"run": "20261119-frozen-fork", "targets": ["perf-dynamic-compare"], "variables": {}},
+    {"run": "20261119-frozen-file-stat", "targets": ["perf-dynamic-profile"], "variables": {"PERF_PROFILE_IMAGE": "aot", "PERF_PROFILE_WORKLOAD": "file-stat"}},
+    {"run": "20261119-frozen-file-stat", "targets": ["perf-dynamic-profile"], "variables": {"PERF_PROFILE_IMAGE": "native", "PERF_PROFILE_WORKLOAD": "file-stat"}},
+    {"run": "20261119-frozen-file-stat", "targets": ["perf-dynamic-compare"], "variables": {}},
+    {"run": "20261119-frozen-map-0", "targets": ["perf-dynamic-profile"], "variables": {"PERF_PROFILE_IMAGE": "native", "PERF_PROFILE_WORKLOAD": "fork", "PERF_PROFILE_PAGES": "0", "PERF_PROFILE_SECONDS": "300"}},
+    {"run": "20261119-frozen-map-0", "targets": ["perf-dynamic-profile"], "variables": {"PERF_PROFILE_IMAGE": "aot", "PERF_PROFILE_WORKLOAD": "fork", "PERF_PROFILE_PAGES": "0", "PERF_PROFILE_SECONDS": "300"}},
+    {"run": "20261119-frozen-map-256", "targets": ["perf-dynamic-profile"], "variables": {"PERF_PROFILE_IMAGE": "aot", "PERF_PROFILE_WORKLOAD": "fork", "PERF_PROFILE_PAGES": "256", "PERF_PROFILE_SECONDS": "300"}},
+    {"run": "20261119-frozen-map-256", "targets": ["perf-dynamic-profile"], "variables": {"PERF_PROFILE_IMAGE": "native", "PERF_PROFILE_WORKLOAD": "fork", "PERF_PROFILE_PAGES": "256", "PERF_PROFILE_SECONDS": "300"}},
+    {"run": "20261119-frozen-map-4096", "targets": ["perf-dynamic-profile"], "variables": {"PERF_PROFILE_IMAGE": "native", "PERF_PROFILE_WORKLOAD": "fork", "PERF_PROFILE_PAGES": "4096", "PERF_PROFILE_SECONDS": "300"}},
+    {"run": "20261119-frozen-map-4096", "targets": ["perf-dynamic-profile"], "variables": {"PERF_PROFILE_IMAGE": "aot", "PERF_PROFILE_WORKLOAD": "fork", "PERF_PROFILE_PAGES": "4096", "PERF_PROFILE_SECONDS": "300"}},
+    {"run": "20261119-frozen-case3", "targets": ["perf-realtime-pairs"], "variables": {}},
+    {"run": "20261119-frozen-case3-ros2", "targets": ["perf-realtime-ros2-pairs"], "variables": {}},
+    {"run": "20261119-frozen-case3-attribution", "targets": ["perf-realtime-attribute"], "variables": {}},
+    {"run": "20261119-frozen-case4-preparation", "targets": ["perf-case-switch-discover", "perf-case-switch-component", "perf-case-switch-operations"], "variables": {"PERF_SWITCH_IMAGE": "aot", "PERF_SWITCH_FUNCTION": "shmem_file_splice_read", "PERF_SWITCH_CATALOG": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261119-frozen-case4-preparation/discovery/selection/catalog.json.gz", "PERF_SWITCH_PACKAGE": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261119-frozen-case4-preparation/component"}},
+    {"run": "20261119-frozen-case4-native", "targets": ["perf-case-switch-run"], "variables": {"PERF_SWITCH_IMAGE": "native", "PERF_SWITCH_OBJECTS": "1", "PERF_SWITCH_PROBE_FILE": "/tmp/nginx/html/index.html", "PERF_SWITCH_PEER_FILE": "/tmp/nginx/html/same-filesystem-peer.txt", "PERF_SWITCH_PEER_SAMEFS": "1", "PERF_SWITCH_PACKAGE": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261119-frozen-case4-preparation/operations"}},
+    {"run": "20261119-frozen-case4-aot", "targets": ["perf-case-switch-run"], "variables": {"PERF_SWITCH_IMAGE": "aot", "PERF_SWITCH_OBJECTS": "1", "PERF_SWITCH_PROBE_FILE": "/tmp/nginx/html/index.html", "PERF_SWITCH_PEER_FILE": "/tmp/nginx/html/same-filesystem-peer.txt", "PERF_SWITCH_PEER_SAMEFS": "1", "PERF_SWITCH_PACKAGE": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261119-frozen-case4-preparation/operations"}}
+  ],
+  "scope": "Original paired benchmark and case-study settings unchanged. Long baseline profiles target 30000 actual samples per arm; mapped-size windows are supplementary instrumented diagnostics. Case-study-3 attribution is a separate sampled diagnostic, never a causal tail trace. Case-study-4 controls remain two-file lifetime evidence rather than arbitrary request selection or a speedup. All raw outputs retained."
+}
