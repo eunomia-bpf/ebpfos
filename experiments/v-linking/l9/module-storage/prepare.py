@@ -12,7 +12,6 @@ ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
 from tools import toolchain
 from tools.aot.elf import ELF
-from tools.aot.rung import prepare_tools
 from tools.componentizer.native_set.compile_original_unit import frontend_command
 from tools.componentizer.whole_kernel.compile_source import compile_source
 from runtime.link.components import Components
@@ -50,6 +49,9 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     tree = args.tree.resolve()
     if not args.check_only:
+        # Retained-input checks do not use the retired preparation interface.
+        # Resolve the legacy dependency before any build-side operation.
+        from tools.aot.rung import prepare_tools
         make = ['make', '-f', 'tools/aot/tree.mk', 'T='+str(tree),
                 'JOBS='+str(args.jobs)]
         run(out, 'native-sync', [*make, 'sync'])
