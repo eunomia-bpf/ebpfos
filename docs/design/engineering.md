@@ -384,6 +384,13 @@ optional, its compiler passes are unchanged, and the frozen compiler ABI
 stays intact. Queue1012passes the existing host item in11.61s with compiler,
 codegen and scope-tool calls intercepted; builds/guests/new proofs stay0.
 
+The following documentation-only correction removes18obsolete selector
+instructions (13distinct retired names) from the current testing guide and
+runtime image guide. Both now describe the existing `--guest-config` file
+entries and parser options; the examples keep their test modes/workloads.
+Runtime readers and the literal-query snapshot do not change. Historical
+experiment commands remain intact; no job, build, guest or test item is added.
+
 ## Principles
 
 1. **One path.** Every result (a rung's A and B, the six numbers, a function check, a lane's experiment) comes from the same stages, run by the same command, with the same tools.

@@ -837,6 +837,21 @@
   },
   "latest_validated_code_revision": "36c9a550fc",
   "latest_validated_code_revision_scope": "configuration migrations above; subsequent report serialization and diagnostic-only controls are recorded separately",
+  "current_input_documentation": {
+    "reviewed_source_revision": "c97efb3231",
+    "paths": ["docs/testing.md", "runtime/link/image.md"],
+    "obsolete_instruction_mentions_before": 18,
+    "obsolete_instruction_mentions_after": 0,
+    "distinct_retired_names": 13,
+    "replacement": "existing --guest-config file entries and current parser options; examples retain their test modes and workloads",
+    "historical_experiment_commands_changed": false,
+    "runtime_environment_readers_changed": 0,
+    "new_test_items": 0,
+    "new_jobs": 0,
+    "guest_items_executed": 0,
+    "new_definition_proofs": 0,
+    "validation": "manual comparison with the four existing options parsers and git diff --check; no execution claimed"
+  },
   "prepared_input_diagnostics": {
     "revision": "b9209fed9a",
     "files": 19,
